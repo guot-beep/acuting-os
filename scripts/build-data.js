@@ -299,6 +299,22 @@ for (const r of regRecords) {
   (knowledge.tdisRegistry.records || []).forEach(mergeUnwired);
 }
 
+// 名稱歷史 → 搜尋別名(D38 第 8 點)—— IN THE BUNDLE ONLY。
+// name_history 是名字的正本(誰、從何時、出處);兩個搜尋入口(app.js unifiedSearch 的身分欄、
+// knowledge.js dxMatches)只讀 aliases_en。這裡把歷史裡「不是顯示名稱」的名字併進 aliases_en
+// (併集、不覆寫、不改來源檔),所以打 PMOS 或新全名都找得到 cond.pcos,而別名不會變成第二份要手動同步的副本。
+// 卡片上的「名稱歷史」那一行由 knowledge.js 直接讀 name_history 畫,不讀這裡併出來的別名。
+for (const rec of (knowledge.conditionCanon.records || [])) {
+  if (!Array.isArray(rec.name_history) || !rec.name_history.length) continue;
+  const aliases = Array.isArray(rec.aliases_en) ? rec.aliases_en.slice() : [];
+  const seen = new Set([rec.name_en, ...aliases].map((s) => String(s || "").trim().toLowerCase()));
+  for (const h of rec.name_history) {
+    const n = String((h && h.name_en) || "").trim();
+    if (n && !seen.has(n.toLowerCase())) { aliases.push(n); seen.add(n.toLowerCase()); }
+  }
+  rec.aliases_en = aliases;
+}
+
 // 藥對雙軌合流 — IN THE BUNDLE ONLY（D13：推導，絕不寫回來源檔）。2026-08-27
 //
 // 單味藥卡上「經典對藥」有兩個來源，各自半滿、往相反方向漂：

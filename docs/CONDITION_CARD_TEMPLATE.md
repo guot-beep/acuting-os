@@ -118,6 +118,7 @@ Ting 原話:「可以整合入那個四套,不用單獨自己雲端中醫一套,
 | `category` | 12 類之一(見 §3.5) | C1 |
 | `review_status` | `draft` \| `source_checked` \| `deprecated` | — |
 | `aliases_zh` / `aliases_en` | 別名,成對 | C5/C9 |
+| `name_history` | 選填。病名改過時的正本:`[{name_en, status: former｜preferred, from/until, source, corroborating_sources?}]`(D38 第 8 點)。**改 `name_en` 前先把舊名搬進來**;bundle 會把歷史名稱併進 `aliases_en` 供搜尋 | `validate-name-history.js` NH1–NH8 |
 | `domain` | 橫切專科 tag(DECISIONS D8),多選 | — |
 | `icd_hint` | ICD 提示,**僅供參考不是編碼** | — |
 | `authored_by` | `owner` \| `model_draft` | — |

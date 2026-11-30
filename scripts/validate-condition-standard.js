@@ -116,6 +116,10 @@ const TDIS_REGISTRY = "data/pathology/tdis_registry.json";
 const CORE_FIELDS = new Set([
   "id", "entity_type", "name_zh", "name_en", "aliases_zh", "aliases_en",
   "category", "domain", "icd_hint", "review_status", "authored_by",
+  // Added 2026-11-29 (template §3.1, D38 point 8). Names change, ids don't
+  // (PCOS -> PMOS). Shape/source/"move the old name before renaming" are
+  // validate-name-history.js's job, not C8's.
+  "name_history",
 ]);
 const CONTENT_FIELDS = new Set([
   "summary_zh", "summary_en",

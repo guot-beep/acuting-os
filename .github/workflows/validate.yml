@@ -364,6 +364,22 @@ jobs:
       # 病例頁與診前單真的畫得出來。虛構病例,真的知識庫,從 app.js 抽真正在跑的函式。
       - name: interaction check truth table (A label pairs, B same-risk flags, C acupuncture notes, render + pre-shift)
         run: node scripts/validate-interaction-check.js
+      # D38 第 9 點(2026-11-29):過期是缺陷。離線 —— 只看庫裡記的取得日期 × data/config/source_watch_policy.json 週期。
+      # 過期的標籤必須在 data/quality/source_recheck_queue.json(顯式佇列,CI 才綠);過期數由棘輪鎖住。
+      # 靠上面的每週排程:沒人推 commit,週一照樣會量,新過期的標籤沒進佇列就紅。負控先跑。
+      - name: source freshness (negative controls first)
+        run: node scripts/validate-source-freshness.js --self-test
+      - name: source freshness (calendar-checked, overdue labels must be queued)
+        run: node scripts/validate-source-freshness.js
+      # D38 第 8 點(2026-11-29):名稱是屬性、代碼是鍵。cond./drug. 的顯示名稱改了,舊名必須先在 name_history
+      # (先搬再改);每列要有出處;bundle 的 aliases_en 要帶到歷史名稱(搜尋得到 PMOS)。
+      # 比對基準同 UI 凍結:push 前的 tip → merge-base → HEAD~1,都問不到就 FAIL。負控先跑。
+      - name: name history (negative controls first)
+        run: node scripts/validate-name-history.js --self-test
+      - name: name history (rename must move the old name first, every entry sourced, search reaches it)
+        env:
+          NAME_HISTORY_BASE: ${{ github.event.before }}
+        run: node scripts/validate-name-history.js
       # 半年開藥回顧(D37,2026-11-14):病歷自由文字開方解析(中英並列只算中文、日期不當天數、單位未記不換算)、
       # 沒填天數不准算出罐數、自家病例不進病歷線、半年提醒到期。虛構開方,require 真正在跑的 js/rx-profile.js。
       - name: semi-annual prescription review (free-text rx parsing, bottles only from recorded or user-entered numbers)

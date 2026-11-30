@@ -243,6 +243,29 @@ const RATCHETED = [
     // 殘留盲區:不掛在 compare_with 上的散文錨點(今天 0 筆)仍只有弱檢查。
     doc: "docs/AI_CONSTITUTION.md",
   },
+  /* D38 §7(2026-11-29 接線,基準 2):藥卡標籤點名了植物、但 `with` 沒連到任何卡的交互列。
+   * 這些列進不了交互索引,病例頁的交互檢查永遠不會因它們命中 —— 只在藥卡上看得到。
+   * 降下來的唯一合法方式:建對應的 herb./supp. 卡再填 `with`(apply-label-hdi-supp-links.js 範本),不是刪列。 */
+  {
+    key: "label_hdi_rows_unlinked",
+    script: "scripts/report-label-hdi-unlinked.js",
+    args: ["--json"],
+    extract: (out) => JSON.parse(out).defects,
+    detail: (out) => JSON.parse(out).by_code,
+    doc: "docs/CLINICAL_WESTERN_LAYER_DESIGN.md",
+  },
+  /* D38 第 9 點(2026-11-29 接線,基準 52):超過查核週期的來源份數(現在只有 DailyMed 標籤,週期在
+   * data/config/source_watch_policy.json,90 天仍是 proposed)。這一層按日曆變動:沒人動資料,數字也可能因為
+   * 時間過去而上升 —— 那是真的過期,不是量測變嚴,處理方式是重查,不是 --rebaseline。
+   * 「過期但沒排進佇列」由 validate-source-freshness.js 本身在 CI 直接擋(FR1),這裡只鎖總數。 */
+  {
+    key: "source_freshness_overdue",
+    script: "scripts/validate-source-freshness.js",
+    args: ["--json"],
+    extract: (out) => JSON.parse(out).defects,
+    detail: (out) => JSON.parse(out).by_code,
+    doc: "docs/CLINICAL_WESTERN_LAYER_DESIGN.md",
+  },
   // retired_id_references sat here one day (2026-08-26, ceiling 10) while the
   // D21 herb_pairs residue and D16 pattern re-references were redirected and
   // Ting ruled on 敗毒散→人參敗毒散 (D22). Baseline hit 0 the same day — it

@@ -1,0 +1,371 @@
+{
+  "_comment": "超過查核週期、還沒重查的來源(顯式佇列;D38 第 9 點,設計 §13.3A)。scripts/validate-source-freshness.js 要求每份過期的標籤都在這裡;重查完(清單的取得日期更新)就把那一筆拿掉,閘門會擋住「已不過期還留在佇列」。不抄取得日期進來 —— 正本只在清單。狀態只有 pending。",
+  "version": 1,
+  "policy": "data/config/source_watch_policy.json",
+  "entries": [
+    {
+      "kind": "dailymed_label",
+      "setid": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+      "drug_id": "drug.acetaminophen",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "268db224-d5db-457c-86bc-972c9fe07917",
+      "drug_id": "drug.acetazolamide",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "583c6408-45cc-9121-e063-6294a90afcc4",
+      "drug_id": "drug.albuterol",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "0cf8b567-201b-44fa-8fd3-c74023aff44f",
+      "drug_id": "drug.alprazolam",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "5467eee5-1519-7859-e063-6294a90afed1",
+      "drug_id": "drug.amlodipine",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "a454cd24-0c6d-46e8-b1e4-197388606175",
+      "drug_id": "drug.apixaban",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+      "drug_id": "drug.aspirin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "b687ba81-cb24-bbdf-5dd9-ab0e53dd480b",
+      "drug_id": "drug.atorvastatin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+      "drug_id": "drug.atropine",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+      "drug_id": "drug.carbamazepine",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+      "drug_id": "drug.carbidopa_levodopa",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+      "drug_id": "drug.celecoxib",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "b56e04f0-490d-4f10-a0ed-31c288f4f4c5",
+      "drug_id": "drug.clomiphene",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "8171776a-dd14-4dcc-8860-3c27d8ea9504",
+      "drug_id": "drug.clonidine",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "c9928956-bb7b-4ec2-bc38-d3c9c4199cae",
+      "drug_id": "drug.clopidogrel",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+      "drug_id": "drug.cyclobenzaprine",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+      "drug_id": "drug.dabigatran",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "dbc0bc24-f250-47e8-8d10-6aef551823d7",
+      "drug_id": "drug.digoxin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+      "drug_id": "drug.disulfiram",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "5e7568a6-cf8a-4de2-86ba-b94c8ab4c806",
+      "drug_id": "drug.enoxaparin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "2db02476-325f-ee47-a7e5-b5aed56c364c",
+      "drug_id": "drug.escitalopram",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b",
+      "drug_id": "drug.estradiol",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+      "drug_id": "drug.ethosuximide",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "7cdcd001-ab4b-4210-a455-2e17a7bc4972",
+      "drug_id": "drug.furosemide",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "507bf6d0-e7a2-413d-9848-cd2445a1411d",
+      "drug_id": "drug.gabapentin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "9ea0a519-dc7c-42e3-939e-2a7c80eedd25",
+      "drug_id": "drug.heparin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "31a3d1cb-0f52-4818-965d-7584374bb23e",
+      "drug_id": "drug.hydrochlorothiazide",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "3a38add6-a114-4e18-836c-3bfc727db231",
+      "drug_id": "drug.ibuprofen",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "63e54b62-a30d-4a56-9215-75e7a0b0bf02",
+      "drug_id": "drug.letrozole",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+      "drug_id": "drug.lisinopril",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "6c5356b1-c199-49ad-bb00-fd67c6691f74",
+      "drug_id": "drug.lorazepam",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "9501dfaa-c8cf-46d6-8bec-936c4fd8fe03",
+      "drug_id": "drug.losartan",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "5b44e248-4b7b-4777-954a-921c7b309944",
+      "drug_id": "drug.mannitol",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+      "drug_id": "drug.metformin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "151079c5-6360-45ed-8118-885543d6a4ad",
+      "drug_id": "drug.metoprolol",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "88a548d1-97c0-46d0-825a-75ef689d6470",
+      "drug_id": "drug.naproxen",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "ded0df8b-1813-4595-ac2b-5499704bfd48",
+      "drug_id": "drug.omeprazole",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "2a30d534-4607-4882-865e-56d2364acaad",
+      "drug_id": "drug.ondansetron",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "76e1839b-7462-4344-b319-001a5f57d67a",
+      "drug_id": "drug.pantoprazole",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "fa041652-fdde-4794-a8d2-279dd309e075",
+      "drug_id": "drug.phenelzine",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+      "drug_id": "drug.phenytoin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "f51e64e0-f556-65d0-a876-fb709aaeefea",
+      "drug_id": "drug.prasugrel",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+      "drug_id": "drug.prazosin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "f392c6d9-1420-4735-aa01-f434da9b31b3",
+      "drug_id": "drug.progesterone",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "1cd914b6-b250-4b11-8404-41db3589361e",
+      "drug_id": "drug.propranolol",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "481b7802-5093-43e7-bbd9-1532197eb6e6",
+      "drug_id": "drug.rivaroxaban",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "52c88667-c67e-4d42-b319-afb354713b1e",
+      "drug_id": "drug.sertraline",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "b119ed8a-289a-46c5-9778-6b07e4c061c4",
+      "drug_id": "drug.spironolactone",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "557351f1-47b7-216d-e063-6394a90afb51",
+      "drug_id": "drug.ticagrelor",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "1f74b23d-f2eb-4c18-a583-d608b7713694",
+      "drug_id": "drug.trazodone",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+      "drug_id": "drug.warfarin",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    },
+    {
+      "kind": "dailymed_label",
+      "setid": "413b6f65-101e-e2cf-0802-711d080b851b",
+      "drug_id": "drug.zolpidem",
+      "queued_on": "2026-11-29",
+      "status": "pending"
+    }
+  ]
+}

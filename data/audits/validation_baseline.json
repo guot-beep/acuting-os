@@ -1,6 +1,6 @@
 {
   "note": "Defect-count ceiling per layer. CI fails if any count rises. Only ever lower this file — see scripts/check-validation-ratchet.js.",
-  "updated_at": "2026-09-06",
+  "updated_at": "2026-11-30",
   "rebaseline_history": [
     {
       "date": "2026-08-05",
@@ -25,6 +25,14 @@
     {
       "date": "2026-09-06",
       "reason": "mapping_unregistered_runtime_fields 加入棘輪:沙箱實跑 normalizer 讀鍵,對照表沒登記的 runtime 欄位 12 個記成天花板(只准降;每欄 status 詞待 D9-2)"
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "D38: label_hdi_rows_unlinked added — 藥卡標籤點名植物但 with 沒連到卡的交互列(14 列裡 2 列:warfarin×Goldenseal、clopidogrel×Botanicals)進不了交互索引;記成天花板只准降"
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "D38 第 9 點: source_freshness_overdue added — DailyMed 標籤取得日 × 查核週期 90 天(proposed),上線時 52/52 過期且全數列在 data/quality/source_recheck_queue.json;記成天花板只准降"
     }
   ],
   "layers": {
@@ -237,6 +245,20 @@
       "defects": 0,
       "by_code": {},
       "doc": "docs/AI_CONSTITUTION.md"
+    },
+    "label_hdi_rows_unlinked": {
+      "defects": 2,
+      "by_code": {
+        "label_hdi_row_unlinked": 2
+      },
+      "doc": "docs/CLINICAL_WESTERN_LAYER_DESIGN.md"
+    },
+    "source_freshness_overdue": {
+      "defects": 52,
+      "by_code": {
+        "dailymed_label_overdue": 52
+      },
+      "doc": "docs/CLINICAL_WESTERN_LAYER_DESIGN.md"
     }
   }
 }

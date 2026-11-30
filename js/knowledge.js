@@ -3901,12 +3901,39 @@
       return `<details class="k-condition-related"><summary>${esc(modeText(labelZh, labelEn))}</summary><p>${esc(text).replace(/\n/g, "<br>")}</p></details>`;
     };
 
+    /* 名稱歷史(D38 第 8 點):病名會改(PCOS → PMOS,Lancet 2026-05-12),代碼不改。
+       正本是 name_history;每一列都畫出狀態、日期與出處連結。沒有出處的列照畫,但標「⃠ 沒有來源」——
+       不靜默丟掉(validate-name-history.js 本來就不准沒來源的列進庫,這裡是第二道)。 */
+    const sourceLabel = (url) => {
+      const m = String(url || "").match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/);
+      if (m) return `PubMed ${m[1]}`;
+      try { return new URL(url).hostname.replace(/^www\./, ""); } catch (_) { return ""; }
+    };
+    const sourceAnchor = (url) => (/^https?:\/\//.test(String(url || ""))
+      ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceLabel(url))} ↗</a>`
+      : `<span class="k-muted">${esc(modeText("⃠ 沒有來源", "⃠ no source"))}</span>`);
+    const nameHistoryBlock = (c) => {
+      const rows = asList(c.name_history).filter((h) => h && h.name_en);
+      if (!rows.length) return "";
+      const li = rows.map((h) => {
+        const when = h.status === "preferred"
+          ? modeText(`現行共識名稱${h.from ? `(${h.from} 起)` : ""}`, `Current consensus name${h.from ? ` (since ${h.from})` : ""}`)
+          : modeText(`舊稱${h.until ? `(至 ${h.until})` : ""}`, `Former name${h.until ? ` (until ${h.until})` : ""}`);
+        const extra = asList(h.corroborating_sources).map(sourceAnchor).join(" · ");
+        return `<li><strong>${esc(when)}</strong>:${esc(h.name_en)} · ${sourceAnchor(h.source)}${extra ? ` · ${extra}` : ""}</li>`;
+      }).join("");
+      return `<div class="k-name-history"><p class="k-meta">${esc(modeText("名稱歷史", "Name history"))}</p><ul>${li}</ul></div>`;
+    };
+
     const renderConditions = (list) => list.map((c) => {
       const relatedSymptoms = asList(c.related_tcm_symptoms).map((item) =>
         tag(`${item.name_zh || ""}${item.name_en ? ` · ${item.name_en}` : ""}`)
       ).join("");
       const symptomIds = asList(c.sign_symptom_ids);
-      const aliases = [...asList(c.aliases_zh), ...asList(c.aliases_en)];
+      /* aliases_en 在 bundle 裡併進了 name_history 的名字(build-data.js,為了搜尋)。那些名字由下面的
+         「名稱歷史」區塊帶日期與出處畫出來,這裡不再當別名 chip 重複印一次;只濾掉完全相同的字串。 */
+      const historyNames = new Set(asList(c.name_history).map((h) => h && h.name_en).filter(Boolean));
+      const aliases = [...asList(c.aliases_zh), ...asList(c.aliases_en).filter((a) => !historyNames.has(a))];
       const flags = asList(c.red_flags_zh);
       return `
         <article class="k-card k-condition-card" data-record-id="${esc(c.id)}">
@@ -3914,6 +3941,7 @@
           ${contentQualityBanner(c.id)}
           <p class="k-meta">${esc(c.id)} · ICD hint ${esc(c.icd_hint || "—")}</p>
           ${aliases.length ? `<p class="k-tags">${aliases.map(tag).join("")}</p>` : ""}
+          ${nameHistoryBlock(c)}
           ${/* summary_en 有 190 張卡帶值,先前一次都沒被讀過 —— 英文模式的讀者
                 在摘要這一行看到的是中文。這是本輪補的最後一個、也是最大的一個
                 英文缺口。 */ ""}
