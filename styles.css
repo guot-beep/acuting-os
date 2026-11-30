@@ -8596,3 +8596,17 @@ html { scroll-padding-top: 92px; }
 .soap-interaction-idle { margin: 0; color: var(--muted); }
 .interaction-check-live { margin: 0.2rem 0; }
 [data-legacy-if-empty][hidden] { display: none !important; }
+/* 診前單:貼上排程(2026-11-30) */
+.ps-import { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.7rem; }
+.ps-import summary { cursor: pointer; font-weight: 600; color: var(--accent-dark); }
+.ps-import[open] { display: grid; gap: 0.45rem; }
+.ps-import textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, Consolas, monospace; font-size: 0.95rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.ps-import > button { justify-self: start; }
+.ps-imp-preview { display: grid; gap: 0.4rem; }
+.ps-imp-date { margin: 0; }
+.ps-imp-err { margin: 0; padding-left: 1.1rem; color: var(--warn); font-size: 0.88rem; }
+.ps-imp-rows { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; font-size: 0.92rem; }
+.ps-imp-rows li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: baseline; }
+.ps-imp-rows li.is-bad { color: var(--warn); }
+.ps-imp-rows small { color: var(--muted); }
+.ps-imp-preview > button { justify-self: start; }

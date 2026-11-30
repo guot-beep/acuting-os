@@ -167,6 +167,46 @@ const uiSrc = fs.readFileSync(path.join(ROOT, "js/preshift-ui.js"), "utf8");
 check("畫面:草稿區標「草稿」「不是決定」且每行印出處", /class="ps-drafts"/.test(uiSrc) && /不是決定/.test(uiSrc) && /出處:\$\{esc\(x\.source\)\}/.test(uiSrc));
 check("畫面:病歷資料與草稿是兩個區塊", /function chartHtml/.test(uiSrc) && /function draftsHtml/.test(uiSrc) && /\$\{chartHtml\(s\)\}\s*\$\{draftsHtml\(s\)\}/.test(uiSrc));
 
+// ── 4c. 貼上排程(Claude 給日期 + 時間 + 代號 → 她貼上 → 預覽 → 加入)。全部虛構代號 ──
+const schedCases = [
+  { id: "case.s1", displayCode: "QZZ", patientCode: "PT-000101", formerPatientCodes: ["OLD-9"], caseTitle: "虛構 A", soapNotes: [{ visitDate: "2026-01-01" }] },
+  { id: "case.s2", displayCode: "QYY", patientCode: "PT-000102", caseTitle: "虛構 B 舊病例", soapNotes: [{ visitDate: "2025-06-01" }] },
+  { id: "case.s3", displayCode: "QYY", patientCode: "PT-000102", caseTitle: "虛構 B 新病例", soapNotes: [{ visitDate: "2026-01-03" }] },
+  { id: "case.s4", displayCode: "QXX", patientCode: "PT-000103", caseTitle: "虛構 C(已封存)", archived: true, soapNotes: [] },
+];
+const schedSnap = JSON.stringify(schedCases);
+const txt = "2026/1/7\n09:30 QZZ · PT-000101 · F39 · Neck pain\nPT-000102 2:30 PM\nold-9\n--:-- QXX\n10:00 NOPE\n";
+const ps = P.parseSchedule(txt, "2026-01-05");
+check("日期 2026/1/7 → 2026-01-07", ps.date === "2026-01-07", ps);
+check("五行病人", ps.rows.length === 5, ps.rows);
+check("時間在前、在後、12h 都收", ps.rows[0].time === "09:30" && ps.rows[1].time === "14:30" && ps.rows[2].time === "" && ps.rows[3].time === "", ps.rows.map((r) => r.time));
+const ms = P.matchSchedule(ps, schedCases);
+check("顯示代號後面接標題照樣對到", ms[0].caseId === "case.s1" && ms[0].matchedBy === "QZZ", ms[0]);
+check("系統 ID 對到;同一位病人兩個病例 → 預設最近就診、兩個都是候選", ms[1].caseId === "case.s3" && ms[1].candidates.join() === "case.s3,case.s2", ms[1]);
+check("舊編號(formerPatientCodes)對到同一位 → 標重複、不算進加入", ms[2].caseId === "" && ms[2].dupOf === "case.s1" && ms[2].matchedBy === "old-9", ms[2]);
+check("舊編號單獨出現時對得到、大小寫不拘", P.matchSchedule(P.parseSchedule("old-9", "2026-01-05"), schedCases)[0].caseId === "case.s1");
+check("封存的病例不配", ms[3].caseId === "", ms[3]);
+check("對不到的留著標出來,不猜", ms[4].caseId === "" && ms[4].candidates.length === 0);
+check("配對不改病例", JSON.stringify(schedCases) === schedSnap);
+let sd = P.addEntry(P.emptyData(), "2026-01-07", "case.s3", "08:00", NOW, newId);
+const ap = P.applySchedule(sd, ps.date, ms, NOW, newId);
+const apList = P.dayEntries(ap.data, "2026-01-07");
+check("加入:新 1 位、已在名單的更新時間 1 位、略過 3 行(重複 QZZ / 封存 / 對不到)", ap.added === 1 && ap.updated === 1 && ap.skipped === 3, ap);
+check("已在名單的時間被更新成 14:30,沒有多一列", apList.length === 2 && apList.find((e) => e.caseId === "case.s3").time === "14:30", apList);
+check("applySchedule 不改輸入", P.dayEntries(sd, "2026-01-07").length === 1);
+check("沒日期就用目前畫面的日期", P.parseSchedule("09:00 QZZ", "2026-01-05").date === "2026-01-05");
+check("沒日期也沒預設 → 錯", P.parseSchedule("09:00 QZZ", "").errors.some((e) => /沒有日期/.test(e)));
+check("兩個不同日期 → 錯(一次只排一天)", P.parseSchedule("2026-01-07\n09:00 QZZ\n2026-01-08\n", "").errors.some((e) => /第二個日期/.test(e)));
+check("25:00 → 錯", P.parseSchedule("2026-01-07\n25:00 QZZ", "").errors.some((e) => /時間格式/.test(e)));
+check("不存在的日期 2026-02-30 → 不當日期", P.parseSchedule("2026-02-30\n09:00 QZZ", "").date === "");
+const pj = P.parseSchedule(JSON.stringify({ schema: P.SCHEDULE_SCHEMA, date: "2026-01-09", entries: [{ code: "QZZ", time: "11:00" }, { code: "QYY", time: "" }] }), "");
+check("JSON 排程檔", pj.date === "2026-01-09" && pj.rows.length === 2 && pj.errors.length === 0 && P.matchSchedule(pj, schedCases)[0].caseId === "case.s1", pj);
+const ph = P.parseSchedule(JSON.stringify({ schema: "acuting-visit-handoff-v1", items: [], preshift: { date: "2026-01-10", entries: [{ code: "PT-000101", time: "09:00" }] } }), "");
+check("週交接檔裡的 preshift 區塊也收", ph.date === "2026-01-10" && ph.rows.length === 1, ph);
+check("不是排程的 JSON → 錯", P.parseSchedule('{"a":1}', "2026-01-05").errors.length === 1);
+check("空白 → 錯", P.parseSchedule("  ", "2026-01-05").errors.length === 1);
+check("畫面:貼上排程有預覽才加入", /id="psImpPreview"/.test(uiSrc) && /P\.applySchedule\(/.test(uiSrc) && /P\.matchSchedule\(/.test(uiSrc));
+
 // ── 5. 兩台裝置 ──
 function fakeIo(initial) {
   const io = { raw: initial, writes: 0, failNext: 0, read() { return this.raw; }, write(s) { if (this.failNext > 0) { this.failNext--; throw new Error("409 模擬"); } this.writes++; this.raw = s; }, refresh() {} };

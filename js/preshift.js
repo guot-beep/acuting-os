@@ -383,8 +383,116 @@
     return { load, ensure, apply, data: () => data, error: () => error };
   }
 
+  // ── 匯入排程(2026-11-30 Ting:「我以後給你病例也會給你時間,你順便直接幫我排這個日期的所有病人 preshift list 跟時間」)──
+  // Claude 寫不進她的雲端(只有她登入的瀏覽器可以),所以 Claude 給她一段排程,她貼進診前單 → 預覽 → 加入。
+  // 接受兩種:
+  //   文字:一行日期(2026-12-01 或 2026/12/1),之後每行「時間 代號」(順序不拘、後面可以接標題,例
+  //         「14:30 WNM · PT-000123 · F39 · Neck pain」);時間可省略或寫 --:--;12h 的 9:30am / 2:30 PM 也收。
+  //   JSON:{schema:"acuting-preshift-schedule-v1", date, entries:[{code, time}]},或週交接檔裡的 preshift 區塊。
+  // 配對只用:顯示代號、系統病人 ID、舊編號(formerPatientCodes)、病例 id —— 不比姓名、不猜。
+  const SCHEDULE_SCHEMA = "acuting-preshift-schedule-v1";
+  const keyOf = (s) => str(s).trim().toUpperCase().replace(/[\s.]+/g, "");
+  function parseDateLoose(s) {
+    const m = /(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/.exec(str(s));
+    if (!m) return "";
+    const iso = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    const t = Date.parse(iso + "T00:00:00Z");
+    return isNaN(t) || new Date(t).toISOString().slice(0, 10) !== iso ? "" : iso;
+  }
+  function parseTimeLoose(s) {
+    const m = /(?:^|[^\d])(\d{1,2})[:：](\d{2})\s*(am|pm|a\.m\.|p\.m\.)?/i.exec(str(s));
+    if (!m) return { time: "", rest: str(s) };
+    let h = Number(m[1]); const min = Number(m[2]); const ap = (m[3] || "").toLowerCase().replace(/\./g, "");
+    if (ap === "pm" && h < 12) h += 12;
+    if (ap === "am" && h === 12) h = 0;
+    const time = `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
+    return { time: isTime(time) ? time : "", bad: !isTime(time), rest: str(s).replace(m[0], " ") };
+  }
+  /** → { date, rows:[{line, time, tokens, caseId?}], errors:[] } */
+  function parseSchedule(text, fallbackDate) {
+    const out = { date: "", rows: [], errors: [] };
+    const raw = str(text).trim();
+    if (!raw) { out.errors.push("是空的"); return out; }
+    if (raw[0] === "{") {
+      let j;
+      try { j = JSON.parse(raw); } catch (e) { out.errors.push("JSON 讀不懂:" + str(e && e.message)); return out; }
+      const block = j && j.schema === SCHEDULE_SCHEMA ? j : (j && j.preshift && typeof j.preshift === "object" ? j.preshift : null);
+      if (!block) { out.errors.push(`不是排程檔(schema 要是 ${SCHEDULE_SCHEMA},或週交接檔裡要有 preshift 區塊)`); return out; }
+      out.date = isISODate(block.date) ? str(block.date) : parseDateLoose(block.date);
+      for (const e of arr(block.entries)) {
+        const t = str(e && e.time).trim();
+        const ok = t === "" || isTime(t);
+        if (!ok) out.errors.push(`時間格式不對:${t}(${str(e && e.code)})`);
+        out.rows.push({ line: `${t} ${str(e && e.code)}`.trim(), time: ok ? t : "", tokens: [str(e && e.code)].filter(Boolean), caseId: str(e && e.caseId) });
+      }
+    } else {
+      for (const line of raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+        const d = parseDateLoose(line);
+        const tt = parseTimeLoose(d ? line.replace(/(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?/, " ") : line);
+        const tokens = tt.rest.split(/[\s·,,、;;|()()\[\]【】]+/).map((x) => x.trim()).filter((x) => /[A-Za-z0-9]/.test(x) && !/^(am|pm|--:?--)$/i.test(x));
+        if (d && !tokens.length && !tt.time) { if (!out.date) out.date = d; else if (d !== out.date) out.errors.push(`出現第二個日期 ${d}(一次只排一天)`); continue; }
+        if (d && !out.date) out.date = d;
+        if (tt.bad) out.errors.push(`時間格式不對:${line}`);
+        if (!tokens.length) { out.errors.push(`這行沒有代號:${line}`); continue; }
+        out.rows.push({ line, time: tt.time, tokens });
+      }
+    }
+    if (!out.date) {
+      if (isISODate(fallbackDate)) out.date = fallbackDate;
+      else out.errors.push("沒有日期");
+    }
+    if (!out.rows.length && !out.errors.length) out.errors.push("沒有任何病人");
+    return out;
+  }
+  // 一個鍵可能對到同一位病人的好幾個病例:候選照「最近就診」排,預設選第一個,畫面讓她改
+  function indexCases(cases) {
+    const idx = new Map();
+    const lastOf = (c) => { const n = lastNoteOf(c); return n ? str(n.visitDate) : ""; };
+    const put = (k, c) => { const kk = keyOf(k); if (!kk) return; if (!idx.has(kk)) idx.set(kk, []); if (!idx.get(kk).includes(c)) idx.get(kk).push(c); };
+    for (const c of arr(cases)) {
+      if (!c || !str(c.id) || c.deleted || c.archived === true) continue;
+      put(c.displayCode, c); put(c.patientCode, c); put(c.id, c);
+      for (const f of arr(c.formerPatientCodes)) put(f, c);
+    }
+    for (const list of idx.values()) list.sort((a, b) => lastOf(b).localeCompare(lastOf(a)) || str(b.updatedAt).localeCompare(str(a.updatedAt)));
+    return idx;
+  }
+  /** → rows 加上 {caseId, candidates:[caseId], matchedBy} ;caseId "" = 對不到 */
+  function matchSchedule(parsed, cases) {
+    const idx = indexCases(cases);
+    const seen = new Set();
+    return arr(parsed && parsed.rows).map((r) => {
+      const keys = r.caseId ? [r.caseId, ...r.tokens] : r.tokens;
+      for (const t of keys) {
+        const hit = idx.get(keyOf(t));
+        if (hit && hit.length) {
+          // 同一份排程裡同一個病例出現第二次(例:新編號一行、舊編號又一行)→ 標重複,預覽不算、加入時略過
+          const dup = seen.has(hit[0].id);
+          seen.add(hit[0].id);
+          return Object.assign({}, r, { caseId: dup ? "" : hit[0].id, candidates: dup ? [] : hit.map((c) => c.id), matchedBy: t, dupOf: dup ? hit[0].id : "" });
+        }
+      }
+      return Object.assign({}, r, { caseId: "", candidates: [], matchedBy: "", dupOf: "" });
+    });
+  }
+  /** 只加對得到的列;同日已在名單 = 更新時間(addEntry 的規則)。回傳 {data, added, updated, skipped} */
+  function applySchedule(data, date, rows, now, newId) {
+    if (!isISODate(date)) throw new Error("日期格式不對");
+    let d = data, added = 0, updated = 0, skipped = 0;
+    const before = new Set(arr(data.days[date] && data.days[date].entries).map((e) => e.caseId));
+    const seen = new Set();
+    for (const r of arr(rows)) {
+      if (!r.caseId || seen.has(r.caseId)) { skipped++; continue; }
+      seen.add(r.caseId);
+      d = addEntry(d, date, r.caseId, r.time || "", now, newId);
+      if (before.has(r.caseId)) updated++; else added++;
+    }
+    return { data: d, added, updated, skipped };
+  }
+
   const api = {
-    STORAGE_KEY, SCHEMA, MAX_NOTE_CHARS, KEYWORD_RULES,
+    STORAGE_KEY, SCHEMA, MAX_NOTE_CHARS, KEYWORD_RULES, SCHEDULE_SCHEMA,
+    parseSchedule, indexCases, matchSchedule, applySchedule,
     emptyData, normalize, isISODate, isTime,
     addEntry, setTime, setDone, removeEntry, addNote,
     dayEntries, caseNotes, dayNotes, datesWithEntries,

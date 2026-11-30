@@ -189,6 +189,62 @@
       <div id="psHits">${hitsHtml()}</div>
     </section>`;
   }
+  // ── 貼上排程(Claude 給的那一段)→ 預覽 → 加入 ──
+  let importText = "", importOpen = false, preview = null;   // preview = {date, rows, errors}
+  function importHtml() {
+    const P_ = preview;
+    let body = "";
+    if (P_) {
+      const ok = P_.rows.filter((r) => r.caseId).length, bad = P_.rows.length - ok;
+      const d = P_.date ? new Date(P_.date + "T12:00:00") : null;
+      body = `<div class="ps-imp-preview">
+        ${P_.errors.length ? `<ul class="ps-imp-err">${P_.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+        ${P_.date ? `<p class="ps-imp-date">排到 <b>${esc(P_.date)}(${WEEK[d.getDay()]})</b> · 對到 ${ok} 位${bad ? ` · <span class="ps-stat-warn">${bad} 行對不到或重複(不會加入)</span>` : ""}</p>` : ""}
+        <ol class="ps-imp-rows">${P_.rows.map((r, i) => {
+          if (r.dupOf) { const dc = caseById(r.dupOf); return `<li class="is-bad"><span class="ps-time">${esc(r.time || "--:--")}</span> <span>重複(跟上面的 ${esc((dc && (dc.displayCode || dc.patientCode)) || r.dupOf)} 是同一個病例),略過:「${esc(r.line)}」</span></li>`; }
+          if (!r.caseId) return `<li class="is-bad"><span class="ps-time">${esc(r.time || "--:--")}</span> <span>✗ 對不到:「${esc(r.line)}」</span></li>`;
+          const c = caseById(r.caseId), s = c ? summary(c) : null;
+          const pick = r.candidates.length > 1 ? `<select data-ps-imp-pick="${i}" aria-label="選病例">${r.candidates.map((id) => { const cc = caseById(id); return `<option value="${attr(id)}" ${id === r.caseId ? "selected" : ""}>${esc((cc && cc.caseTitle) || id)}</option>`; }).join("")}</select><small>同一位病人有 ${r.candidates.length} 個病例,預設最近就診的</small>` : "";
+          return `<li><span class="ps-time">${esc(r.time || "--:--")}</span> <span class="ps-ident">${s ? idLine(s) : esc(r.caseId)}</span> <span class="ps-hit-title">${esc(s ? (s.title || s.chiefComplaint) : "")}</span> ${pick}</li>`;
+        }).join("")}</ol>
+        ${P_.date && ok ? `<button type="button" id="psImpApply">加入 ${ok} 位到 ${esc(P_.date)}</button>` : ""}
+      </div>`;
+    }
+    return `<details class="ps-import ps-noprint" ${importOpen ? "open" : ""}>
+      <summary>貼上排程(Claude 給的日期 + 時間 + 代號)</summary>
+      <textarea id="psImpText" rows="5" placeholder="2026-12-01&#10;09:30 WNM&#10;14:30 AQZ&#10;(一行一位,時間在前在後都可以;已在名單上的只會更新時間)">${esc(importText)}</textarea>
+      <button type="button" class="ghost" id="psImpPreview">預覽</button>
+      ${body}
+    </details>`;
+  }
+  function wireImport(el) {
+    const det = el.querySelector(".ps-import");
+    det?.addEventListener("toggle", () => { importOpen = det.open; });
+    const ta = el.querySelector("#psImpText");
+    ta?.addEventListener("input", () => { importText = ta.value; });
+    el.querySelector("#psImpPreview")?.addEventListener("click", () => {
+      importText = ta ? ta.value : importText;
+      const parsed = P.parseSchedule(importText, date);
+      preview = Object.assign({}, parsed, { rows: P.matchSchedule(parsed, cases()) });
+      importOpen = true; render();
+    });
+    el.querySelectorAll("[data-ps-imp-pick]").forEach((s) => s.addEventListener("change", () => {
+      const r = preview && preview.rows[Number(s.dataset.psImpPick)];
+      if (r) r.caseId = s.value;
+    }));
+    el.querySelector("#psImpApply")?.addEventListener("click", () => {
+      if (!preview || !preview.date) return;
+      let res = null;
+      const target = preview.date;
+      const ok = run((d) => { res = P.applySchedule(d, target, preview.rows, nowStamp(), newId); return res.data; }, "");
+      if (ok && res) {
+        msg = { text: `已排到 ${target}:新加 ${res.added} 位、更新時間 ${res.updated} 位${res.skipped ? `、略過 ${res.skipped} 行(對不到或重複)` : ""}${msg.text}`, ok: true };
+        date = target; preview = null; importText = ""; importOpen = false;
+      }
+      render();
+    });
+  }
+
   function wireHits(el) {
     el.querySelectorAll("[data-ps-add]").forEach((b) => b.addEventListener("click", () => {
       const t = (root().querySelector("#psAddTime") || {}).value || "";
@@ -230,6 +286,7 @@
         ${entries.length ? `<div class="ps-progress" aria-hidden="true"><i style="width:${Math.round((done / entries.length) * 100)}%"></i></div>` : ""}
       </header>
       ${msg.text ? `<p class="ps-msg ${msg.ok ? "ok" : "bad"}" role="status">${esc(msg.text)}</p>` : ""}
+      ${importHtml()}
       ${pickerHtml()}
       <div class="ps-list">
         ${entries.length ? entries.map(entryHtml).join("") : `<div class="case-empty">這天還沒有排病人。用上面的搜尋框加入要看的病例,時間可以先留空。</div>`}
@@ -258,6 +315,7 @@
     }
     el.querySelector("#psAddTime")?.addEventListener("change", (ev) => { addTime = ev.target.value; });
     wireHits(el);
+    wireImport(el);
     el.querySelectorAll("[data-ps-time]").forEach((inp) => inp.addEventListener("change", () => {
       run((d) => P.setTime(d, date, inp.dataset.psTime, inp.value), "時間已更新"); render();
     }));
