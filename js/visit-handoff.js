@@ -20,6 +20,10 @@
   const SCHEMA = "acuting-visit-handoff-v1";
   // 顯示代號:族群字母 + 名姓縮寫(與 js/case-search.js 的 parseDisplayCode 同一條規則)。
   const DISPLAY_CODE_RE = /^([A-Za-z])([A-Za-z]{1,4})$/;
+  // 活動義診(2026-11-30):一次性病人不設顯示代號,病人編號直接用活動流水號(MRT-S26-01)。
+  // 至少一個連字號 + 含數字,才不會跟顯示代號(純字母)或舊編號以外的打字錯誤混在一起。
+  const OUTREACH_SERIAL_RE = /^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$/;
+  const isOutreachSerial = (code) => OUTREACH_SERIAL_RE.test(str(code).trim()) && /[0-9]/.test(str(code));
   const str = (v) => (v === null || v === undefined ? "" : String(v));
   const arr = (v) => (Array.isArray(v) ? v : []);
   const filled = (v) => (Array.isArray(v) ? v.length > 0 : v !== "" && v !== null && v !== undefined);
@@ -211,6 +215,18 @@
       // 系統裡沒有這個代號
       if (!it.newCase) { row.status = "code_not_found"; row.errors.push("系統裡找不到這個代號,而這筆沒有附新病人的病例資料"); return row; }
       row.status = "new_patient";
+      if (str(it.newCase.outreachEventId).trim()) {
+        // 活動義診病人:編號 = 活動流水號,沒有顯示代號;❤️★🌙 這類標註不需要(她 11/30:「病人是一次性的,所以不用標示太多」)。
+        row.outreach = true;
+        if (!isOutreachSerial(code)) row.errors.push("活動義診病人的編號要是活動流水號(大寫英數 + 連字號,例 MRT-S26-01)");
+        else if (byCode.has(code) || byFormer.has(code)) row.errors.push(`編號 ${code} 已經有病人在用 —— 活動流水號不能重複`);
+        const outLabels = pickLabels(it.newCase);
+        if (filled(outLabels.displayCode)) row.errors.push("活動義診病人不設顯示代號(編號就是活動流水號)");
+        delete outLabels.displayCode;
+        row.errors.push(...labelErrors(outLabels, false));
+        row.include = !row.errors.length && ch.createNew !== false;   // 檔案明說是活動病人:預設勾,她可以取消
+        return row;
+      }
       // 交接檔帶來的候選代號在系統裡找不到 → 擱著。要建立新病人,得由她自己打一個顯示代號,
       // 不拿交接檔的舊代號(例:上一批交接的舊代號)直接當新病人的代號。
       if (ch.code === undefined && row.candidateCode) {
@@ -286,7 +302,13 @@
           return next;
         });
       } else if (r.status === "new_patient") {
-        const nc = Object.assign({}, it.newCase, { id: caseIdFor(r.ref), patientCode: mintId(r.ref), displayCode: r.code, soapNotes: [note], createdAt: now, updatedAt: now });
+        let pc;
+        if (r.outreach) {
+          if (taken.has(r.code)) throw new Error(`編號 ${r.code} 已經有病人在用`);
+          taken.add(r.code);
+          pc = r.code;
+        } else pc = mintId(r.ref);
+        const nc = Object.assign({}, it.newCase, { id: caseIdFor(r.ref), patientCode: pc, displayCode: r.outreach ? "" : r.code, soapNotes: [note], createdAt: now, updatedAt: now });
         if (filled(nc.treatmentStage)) nc.status = legacyStatusFor(nc.treatmentStage);
         newCases.push(nc);
       }
@@ -294,7 +316,7 @@
     return [...newCases, ...out];
   }
 
-  const api = { SCHEMA, LABEL_KEYS, LABEL_NAMES, parseHandoff, planHandoff, applyHandoff, isDisplayCode, normalizeDisplay, noteIdFor, caseIdFor };
+  const api = { SCHEMA, LABEL_KEYS, LABEL_NAMES, parseHandoff, planHandoff, applyHandoff, isDisplayCode, isOutreachSerial, normalizeDisplay, noteIdFor, caseIdFor };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingVisitHandoff = api;
 })(typeof window !== "undefined" ? window : globalThis);

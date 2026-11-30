@@ -8654,3 +8654,38 @@ html { scroll-padding-top: 92px; }
 .soap-referral-choice label { display: inline-flex; align-items: center; gap: 4px; font-size: .84rem; }
 .soap-exam-view ul { margin: 2px 0 4px 1.1em; padding: 0; }
 .soap-exam-view .exam-positive strong { color: var(--warn); }
+
+/* 活動義診 Outreach events(2026-11-30,js/outreach-ui.js) */
+.outreach-app { display: grid; gap: 0.9rem; max-width: 1000px; }
+.outreach-app h3, .outreach-app h4 { font-family: var(--serif); margin: 0; }
+.outreach-app h4 { font-size: 1rem; margin-top: 0.6rem; }
+.outreach-app h4 small, .outreach-app h5 small { font-weight: 400; color: var(--muted); }
+.outreach-app h5 { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--muted); }
+.or-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: flex-start; }
+.or-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.or-tabs button { border-radius: 999px; }
+.or-tabs button.active { outline: 2px solid var(--accent, #4a7c74); }
+.or-event { display: grid; gap: 0.6rem; }
+.or-event-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: flex-start; }
+.or-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.4rem 1rem; margin: 0; }
+.or-meta dt { font-size: 0.8rem; color: var(--muted); }
+.or-meta dd { margin: 0; white-space: pre-wrap; }
+.or-patient { border: 1px solid rgba(122, 139, 137, 0.25); border-radius: 8px; padding: 0.7rem; display: grid; gap: 0.5rem; }
+.or-patient header { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.or-patient header button { margin-left: auto; }
+.or-patient small { display: block; font-size: 0.78rem; color: var(--muted); }
+.or-cols, .or-bilingual { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.7rem; }
+.or-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.or-empty { color: var(--muted); font-style: italic; }
+.or-warn { color: #a3482f; }
+.or-ok { color: #2f6b4f; }
+.or-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem; }
+.or-form-grid label { display: grid; gap: 0.2rem; }
+.or-form-grid label.wide { grid-column: 1 / -1; }
+.or-form-grid textarea, .or-form-grid input, .or-import textarea { width: 100%; box-sizing: border-box; }
+.or-actions { display: flex; gap: 0.5rem; margin-top: 0.4rem; }
+.or-index, .or-import, .or-framework { border-top: 1px solid rgba(122, 139, 137, 0.22); padding-top: 0.6rem; }
+.or-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 0.6rem; }
+.or-table th, .or-table td { border-bottom: 1px solid rgba(122, 139, 137, 0.2); padding: 0.35rem; text-align: left; vertical-align: top; white-space: pre-wrap; }
+.or-index { overflow-x: auto; }
+.or-chip { cursor: pointer; }

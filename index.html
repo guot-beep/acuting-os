@@ -50,6 +50,7 @@
           <a href="#ws/preshift" data-ws="preshift" class="nav-sub" data-mode-text data-bilingual="今日診前單 Pre-shift" data-english="Pre-shift">今日診前單 Pre-shift</a>
           <a href="#ws/cases" data-ws="cases" class="nav-sub" data-mode-text data-bilingual="病例 Cases" data-english="Cases">病例 Cases</a>
           <a href="#ws/patients" data-ws="patients" class="nav-sub" data-mode-text data-bilingual="病人 Patients" data-english="Patients">病人 Patients</a>
+          <a href="#ws/outreach" data-ws="outreach" class="nav-sub" data-mode-text data-bilingual="活動義診 Outreach" data-english="Outreach events">活動義診 Outreach</a>
           <a href="#ws/herbinv" data-ws="herbinv" class="nav-sub" data-mode-text data-bilingual="藥櫃 Inventory" data-english="Herb inventory">藥櫃 Inventory</a>
           <a href="#billingSection" class="nav-sub" data-mode-text data-bilingual="保險 Billing" data-english="Billing">保險 Billing</a>
         </div>
@@ -706,6 +707,19 @@
         <div id="preshiftApp" class="preshift-app"><p class="note">載入中…</p></div>
       </section>
 
+      <!-- 活動義診系列(2026-11-30):單次、快速、量大的義診。畫面 js/outreach-ui.js,計算 js/outreach.js(真值表 scripts/validate-outreach.js)。
+           病人是一般病例(case.outreachEventId);活動記錄(心得、下次計畫)跟病例同一個雲端、同一個通行碼。 -->
+      <section class="herbinv-section" data-workspace="outreach" id="outreachWorkspace" aria-label="活動義診 Outreach events">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Outreach Events</p>
+            <h2 data-mode-text data-bilingual="活動義診 / Outreach Events" data-english="Outreach Events">活動義診 / Outreach Events</h2>
+          </div>
+          <span class="data-pill">單次 · 快速 · 量大 · 事後反省</span>
+        </div>
+        <div id="outreachApp" class="outreach-app"><p class="note">載入中…</p></div>
+      </section>
+
       <section class="herbinv-section" data-workspace="herbinv" id="herbInventory" aria-label="藥櫃 Herb inventory">
         <div class="section-heading">
           <div>
@@ -827,6 +841,7 @@
             <label>主類別 ❤️ Primary<select name="categoryPrimary" id="caseCategoryPrimary"></select></label>
             <label>病例價值 ★ Highlight<select name="caseHighlight" id="caseHighlightSelect"></select></label>
             <label>看診地點 Clinic<select name="clinicSite" id="caseClinicSite"></select></label>
+            <label>活動義診 Event<select name="outreachEventId" id="caseOutreachEvent"></select></label>
             <div class="wide">
               <p class="race-ethnicity-title">次類別 ❤️ Secondary — 最多 2 個,不含主類別<small id="caseCategorySuggest" class="field-hint"></small></p>
               <div id="caseCategorySecondaryOptions" class="checkbox-group tag-checkbox-group" role="group" aria-label="Secondary categories"></div>
@@ -1326,6 +1341,8 @@
     <script defer src="js/router.js"></script>
     <script defer src="js/knowledge.js"></script>
     <script defer src="js/herb-inventory-ui.js"></script>
+    <script defer src="js/outreach.js"></script>
+    <script defer src="js/outreach-ui.js"></script>
     <script defer src="js/preshift-ui.js"></script>    <script type="module">
       /* module scripts 排在所有 defer script 之後執行——執行到這裡代表所有
          defer 都「被嘗試過」，不保證都成功（失敗的 defer 不會擋住後面的

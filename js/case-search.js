@@ -66,6 +66,7 @@
     bastyr: { zh: "Bastyr", short: "B" },
     external: { zh: "外部診所", short: "O" },
     home: { zh: "自家", short: "H" },   // Ting 2026-11-03:家人/自己看的病例
+    outreach: { zh: "活動義診", short: "E" },   // Ting 2026-11-30:馬拉松等單次、快速、量大的義診(js/outreach.js)
   };
 
   // 10/31 的關注度與 ICPC-2 已被上面三層取代。欄位(attentionTier / icpcChapters)還留在資料契約裡

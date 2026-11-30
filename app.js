@@ -6297,7 +6297,9 @@ function normalizeClinicalCase(value) {
     attentionSince: String(value.attentionSince || ""),     // 設成目前關注度的日期(YYYY-MM-DD)
     icpcChapters: Array.isArray(value.icpcChapters) ? value.icpcChapters.map(String) : [],   // ICPC-2 章節字母
     careContexts: Array.isArray(value.careContexts) ? value.careContexts.map(String) : [],   // oncology/fertility/...
-    clinicSite: String(value.clinicSite || ""),             // 'bastyr' | 'external'
+    clinicSite: String(value.clinicSite || ""),             // 'bastyr' | 'external' | 'home' | 'outreach'
+    // 活動義診系列(2026-11-30):病人屬於哪一場活動(js/outreach.js 的活動 id,evt.…)。"" = 不屬於活動。
+    outreachEventId: String(value.outreachEventId || ""),
     // 11/02 Ting 的病例標題標準(取代上面的關注度 / ICPC-2,那兩個欄位留著不刪)。
     // 全部 additive、預設空 = 未確認:沒標的星星、月亮畫面上不顯示,不替她假定。
     displayCode: String(value.displayCode || ""),           // 顯示代號 族群字母+名姓縮寫(AQZ);不唯一,永久鍵仍是 patientCode
@@ -8624,6 +8626,7 @@ function renderPatientHeaderBar(item) {
         ${suggestion ? `<span class="case-suggest">建議 ${S.CASE_CATEGORIES[suggestion.code].icon} ${escapeHtml(S.CASE_CATEGORIES[suggestion.code].zh)}<small>(主訴有「${escapeHtml(suggestion.hits.slice(0, 3).join("」「"))}」)</small><button type="button" class="ghost" data-accept-suggest="${suggestion.code}">採用</button></span>` : ""}
         <span class="case-tag-key case-tag-key-inline">情境</span>${chips(item.careContexts || [], (k) => S.CARE_CONTEXTS[k] ? `<span class="case-context">${escapeHtml(S.CARE_CONTEXTS[k].zh)}</span>` : "", "無")}
         ${S.CLINIC_SITES[item.clinicSite] ? `<span class="case-clinic">${escapeHtml(S.CLINIC_SITES[item.clinicSite].zh)}</span>` : ""}
+        ${window.AcuTingOutreachUI ? AcuTingOutreachUI.caseChipHtml(item) : ""}
         <button type="button" class="ghost case-tag-edit" id="editCaseTagsInline" aria-expanded="false" aria-controls="caseTagEditor">編輯標籤</button>
       </div>
       ${renderCaseTagEditor(item)}
@@ -9801,7 +9804,9 @@ function syncHandoffStatus() {
         ${r.fillFields.length ? `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-fill ${r.fillEmpty ? "checked" : ""} /> 補病例空白欄位:${escapeHtml(r.fillFields.map((k) => HANDOFF_FIELD_LABELS[k] || k).join("、"))}</label>` : ""}
         ${r.newFlags.length ? `<div class="handoff-flag">新增安全旗標 ${r.newFlags.length} 項:${escapeHtml(r.newFlags.join("；"))}</div>` : ""}`;
     } else if (r.status === "new_patient") {
-      html = r.errors.length ? "" : `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-create ${r.include ? "checked" : ""} /> 建立新病人,顯示代號 <code>${escapeHtml(r.code)}</code>(永久編號由系統產生)</label>`;
+      html = r.errors.length ? "" : r.outreach
+        ? `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-create ${r.include ? "checked" : ""} /> 建立活動義診病人,編號 <code>${escapeHtml(r.code)}</code>(活動流水號,不設顯示代號)</label>`
+        : `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-create ${r.include ? "checked" : ""} /> 建立新病人,顯示代號 <code>${escapeHtml(r.code)}</code>(永久編號由系統產生)</label>`;
     } else if (r.status === "labels") {
       const it = handoffDoc.items.find((x) => x.ref === r.ref);
       const target = r.targetChoices.find((c) => c.id === r.targetCaseId) || r.targetChoices[0];
@@ -9841,7 +9846,7 @@ function applyHandoffFromPanel() {
     ? `${label(r.ref)} → ${r.code} 加一次就診${r.newFlags.length ? `(+${r.newFlags.length} 安全旗標)` : ""}${r.fillEmpty && r.fillFields.length ? `(補 ${r.fillFields.length} 欄)` : ""}`
     : r.status === "labels"
       ? `${label(r.ref)} → ${r.code} 只補標註 ${r.fillFields.length} 欄(${r.fillFields.map((k) => HANDOFF_FIELD_LABELS[k] || k).join("、")})`
-      : `${label(r.ref)} → 新病人(顯示代號 ${r.code})`);
+      : r.outreach ? `${label(r.ref)} → 活動義診病人(編號 ${r.code})` : `${label(r.ref)} → 新病人(顯示代號 ${r.code})`);
   if (!confirm(`要寫入 ${plan.toApply.length} 筆:\n\n${lines.join("\n")}\n\n確定?`)) return;
   const snapshot = structuredClone(clinicalCases);
   const prevSelected = selectedCaseId;
@@ -10171,6 +10176,7 @@ function renderClinicalCaseDetail(item) {
   document.querySelector("#addSoapInline").addEventListener("click", () => openSoapEditor());
   wirePatientHeaderBar(item);
   if (window.AcuTingHerbInventoryUI) AcuTingHerbInventoryUI.wireCase(caseDetail);
+  if (window.AcuTingOutreachUI) AcuTingOutreachUI.wireCase(caseDetail);
   if (window.AcuTingPreshiftUI) AcuTingPreshiftUI.wireCase(caseDetail);
   // 病歷很長(手機上 SOAP 在 3000px 以下):頂端一排跳轉。用按鈕不用 #錨點,錨點會被 #ws/ 路由吃掉。
   caseDetail.querySelectorAll("[data-case-jump]").forEach((b) => b.addEventListener("click", () => {
@@ -11118,6 +11124,7 @@ function openCaseEditor(item = null) {
     categorySecondary: [],
     treatmentStage: "",
     clinicSite: "",
+    outreachEventId: "",
     careContexts: [],
     caseCategory: "",
     startDate: localDateISO(),
@@ -11160,6 +11167,8 @@ function openCaseEditor(item = null) {
   const data = { ...fallback, ...(item || {}) };
   renderRaceEthnicityOptions();                                    // build checkboxes from the bundled vocabulary before hydrating
   renderCaseTagOptions();                                          // 標籤區的選項同理:先長出來再水合
+  // 活動下拉每次重長(活動會增加);目前值不在清單裡也留一個選項,存檔不會把它清掉
+  if (window.AcuTingOutreachUI) AcuTingOutreachUI.fillCaseSelect(caseForm.elements.outreachEventId, data.outreachEventId);
   const CHECKBOX_GROUP_FIELDS = new Set(["raceEthnicity", "previousTreatment", "categorySecondary", "careContexts"]);
   Object.entries(data).forEach(([key, value]) => {
     if (CHECKBOX_GROUP_FIELDS.has(key)) return;                    // handled below — RadioNodeList.value is meaningless for checkboxes
@@ -11485,6 +11494,8 @@ function saveCaseFromForm(event) {
     categoryPrimary: String(data.categoryPrimary || ""),
     categorySecondary,
     clinicSite: (data.clinicSite || "").trim(),
+    // 表單有活動下拉(outreach-ui.js 載入)才以表單為準;沒有就原樣保留,不因為畫面少一格而清掉
+    outreachEventId: caseForm.elements.outreachEventId && caseForm.elements.outreachEventId.options.length ? String(data.outreachEventId || "").trim() : (current?.outreachEventId || ""),
     careContexts,
     genderIdentity: (data.genderIdentity || "").trim(),
     raceEthnicity,
