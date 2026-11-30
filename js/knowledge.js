@@ -3920,7 +3920,8 @@
           ? modeText(`現行共識名稱${h.from ? `(${h.from} 起)` : ""}`, `Current consensus name${h.from ? ` (since ${h.from})` : ""}`)
           : modeText(`舊稱${h.until ? `(至 ${h.until})` : ""}`, `Former name${h.until ? ` (until ${h.until})` : ""}`);
         const extra = asList(h.corroborating_sources).map(sourceAnchor).join(" · ");
-        return `<li><strong>${esc(when)}</strong>:${esc(h.name_en)} · ${sourceAnchor(h.source)}${extra ? ` · ${extra}` : ""}</li>`;
+        const zh = h.name_zh ? ` ${h.name_zh}` : "";
+        return `<li><strong>${esc(when)}</strong>:${esc(h.name_en)}${esc(zh)} · ${sourceAnchor(h.source)}${extra ? ` · ${extra}` : ""}</li>`;
       }).join("");
       return `<div class="k-name-history"><p class="k-meta">${esc(modeText("名稱歷史", "Name history"))}</p><ul>${li}</ul></div>`;
     };

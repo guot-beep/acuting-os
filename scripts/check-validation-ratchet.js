@@ -255,7 +255,7 @@ const RATCHETED = [
     doc: "docs/CLINICAL_WESTERN_LAYER_DESIGN.md",
   },
   /* D38 第 9 點(2026-11-29 接線,基準 52):超過查核週期的來源份數(現在只有 DailyMed 標籤,週期在
-   * data/config/source_watch_policy.json,90 天仍是 proposed)。這一層按日曆變動:沒人動資料,數字也可能因為
+   * data/config/source_watch_policy.json,90 天 Ting 2026-11-29 核准)。這一層按日曆變動:沒人動資料,數字也可能因為
    * 時間過去而上升 —— 那是真的過期,不是量測變嚴,處理方式是重查,不是 --rebaseline。
    * 「過期但沒排進佇列」由 validate-source-freshness.js 本身在 CI 直接擋(FR1),這裡只鎖總數。 */
   {

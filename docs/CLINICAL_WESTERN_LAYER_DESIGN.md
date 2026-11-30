@@ -456,7 +456,7 @@ D17 §5 已經定了「一條用藥時序」,所以**不另建第二套用藥清
 本庫 `cond.pcos` 目前叫「Polycystic Ovary Syndrome」,沒有別名、沒有名稱歷史(全庫有 `name_history` 的卡 = 0);
 ICD FY2027 的 E28.2 仍是舊名。所以會**同時有兩個名字**:新文獻用 PMOS,ICD 在 2028 年前用 PCOS,她的課和考試可能仍用 PCOS。
 → id 不動(D1)。先把舊名搬進 `name_history`,**再**改顯示名稱(憲法「先搬再改」);搜尋兩個名字都要找得到。
-卡片要顯示「PMOS(舊稱 PCOS)」還是反過來,由 Ting 決定(§8b 問題 8)。
+卡片要顯示「PMOS(舊稱 PCOS)」還是反過來 → **已答(Ting 2026-11-29):「PMOS 放前面」**。2026-11-29 落地:舊名(中英)先搬進 `name_history`,再改顯示名稱;中文新名沒有查到正式譯名,所以中文顯示「PMOS(舊稱多囊性卵巢症候群,PCOS)」,不自創譯名。
 閘門:顯示名稱改了、但 `name_history` 沒有舊名 → FAIL。
 
 ### 13.3 偵測:兩支腳本,一支離線、一支連網
@@ -616,8 +616,8 @@ Ting 指出 SWCS2 的課程內容在她的 ChatGPT 網站和電腦檔案裡。�
 
 ## 8b. 給 Ting 的問題(增補)
 
-8. **PCOS → PMOS**:卡片要顯示「PMOS(舊稱 PCOS)」還是「PCOS(新名 PMOS)」?ICD 到 2028 年前仍是 PCOS。
-9. **查核週期**(作業規則,不是臨床門檻):標籤 90 天可以嗎?上線時 52/52 份標籤都會過期,要不要先排一批全部重查?
+8. ~~**PCOS → PMOS**:卡片要顯示「PMOS(舊稱 PCOS)」還是「PCOS(新名 PMOS)」?~~ **已答(2026-11-29):「PMOS 放前面」**。ICD 到 2028 年前仍是 E28.2 舊名,搜尋 PCOS 仍找得到。
+9. ~~**查核週期**(作業規則,不是臨床門檻):標籤 90 天可以嗎?~~ **已答(2026-11-29):「90 天可以」** → `data/config/source_watch_policy.json` status approved。52/52 份已列在 `data/quality/source_recheck_queue.json`;要不要先排一批全部重查,仍待定。
 10. **Bastyr 有沒有給你 Natural Medicines(NatMed Pro)或 Lexicomp 的帳號?** 有的話,畫面可以記「已查 NatMed,日期」;內容仍不能抄進來。
 11. **Notion**:要我讀哪些頁或資料庫?哪些有病人資料、不能碰?
 12. **考試 app**:~~在哪裡?~~ 已找到(BoardPrep,§15.3)。剩下:BIO/FOM 711 題裡有沒有買來的題目?有的話那些只對照範圍。

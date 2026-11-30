@@ -1,8 +1,8 @@
 {
   "_comment": "來源查核週期(D38 第 9 點;docs/CLINICAL_WESTERN_LAYER_DESIGN.md §13.3A)。這是作業規則(多久要回去重查一次來源),不是臨床門檻。超過週期 = 缺陷,由 scripts/validate-source-freshness.js 計數、進棘輪;還沒重查的放進 data/quality/source_recheck_queue.json 顯式佇列,CI 才是綠的。",
   "version": 1,
-  "status": "proposed",
-  "status_note": "90 天是 Claude 2026-11-24 提的數字;Ting 尚未回答設計文件 §8b 問題 9(標籤 90 天可以嗎?)。她改數字只要改 cycle_days,閘門與佇列會跟著重算。",
+  "status": "approved",
+  "status_note": "90 天由 Claude 2026-11-24 提出;Ting 2026-11-29 核准,原話:「90 天可以」(設計文件 §8b 問題 9)。改數字只要改 cycle_days,閘門與佇列會跟著重算。",
   "sources": [
     {
       "kind": "dailymed_label",
@@ -11,7 +11,7 @@
       "date_field": "retrieved_date",
       "key_field": "setid",
       "cycle_days": 90,
-      "status": "proposed"
+      "status": "approved"
     }
   ]
 }
