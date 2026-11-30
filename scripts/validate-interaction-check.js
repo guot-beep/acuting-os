@@ -131,7 +131,8 @@ function grab(name) {
   const start = app.indexOf("function " + name + "(");
   if (start < 0) throw new Error(`app.js 裡找不到 function ${name} —— 測試必須跟著更新,不能默默跳過`);
   let depth = 0;
-  for (let j = app.indexOf("{", start); j < app.length; j++) {
+  // 參數可以有預設值 `opts = {}`:函式本體從 ") {" 開始算,不是第一個 {
+  for (let j = app.indexOf(") {", start) + 2; j < app.length; j++) {
     if (app[j] === "{") depth++;
     else if (app[j] === "}") { depth--; if (depth === 0) return app.slice(start, j + 1); }
   }
@@ -204,6 +205,46 @@ check("app.js:病例頁真的呼叫 renderInteractionCheckCard", /\$\{renderInte
 check("app.js:用藥列真的呼叫 renderAgentExposureAcuNote", /\$\{renderAgentExposureAcuNote\(exposure\)\}/.test(app));
 const psui = fs.readFileSync(path.join(ROOT, "js/preshift-ui.js"), "utf8");
 check("preshift-ui.js:有把 interactionCheck 傳給 summarizeCase", /interactionCheck:\s*\(item, last\)/.test(psui));
+
+// ── SOAP 表單處方欄下方即時檢查(真的 app.js 函式) ──
+const S = { window: { AcuTingInteractionCheck: IC, AcuTingPreshift: P }, console };
+S.globalThis = S; S.ACUTING_KNOWLEDGE = K; vm.createContext(S);
+vm.runInContext([grab("escapeHtml"), grab("splitList"), grab("renderInteractionCheckCard"), grab("soapInteractionHitsHtml"), grab("revealFilledFormExtras")].join("\n"), S);
+const fakeForm = (f, h, m) => ({ elements: { formulaLinks: { value: f || "" }, herbLinks: { value: h || "" }, medicationLinks: { value: m || "" } } });
+const live0 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.apixaban")]), fakeForm());
+check("SOAP 即時:還沒選方劑/中藥 → 一行說明,不畫空卡、不說「已比對」", /選了方劑或中藥後/.test(live0) && !/已比對/.test(live0));
+const live1 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.apixaban")]), fakeForm(FXZ));
+check("SOAP 即時:表單上選的方 × 病例用藥 → B 層出血類命中,標「即時」", /即時/.test(live1) && /出血類:/.test(live1) && /這張表單正在選的處方/.test(live1));
+check("SOAP 即時:B 層一組一行(藥材名頓號串)", (live1.match(/出血類:/g) || []).length === 1 && !/interaction-other-flags/.test(live1));
+check("SOAP 即時:沒有「無交互作用」", !/無交互作用/.test(live1));
+const live2 = S.soapInteractionHitsHtml(fixtureCase([]), fakeForm("", "herb.suan_zao_ren", "drug.sertraline"));
+check("SOAP 即時:表單西藥欄選的藥(病例清單沒有)也一起比", /鎮靜類:/.test(live2) && /酸棗仁/.test(live2), live2.slice(0, 300));
+const live3 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.warfarin", "stopped")]), fakeForm(FXZ));
+check("SOAP 即時:沒有可比的用藥 → 明說沒有比對(不靜默)", /沒有比對/.test(live3) && !/出血類/.test(live3));
+const live4 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.warfarin")]), fakeForm("", "herb.ren_shen"));
+check("SOAP 即時:A 層命中帶來源連結", /dailymed\.nlm\.nih\.gov/.test(live4) && /人參/.test(live4));
+check("病例頁:不傳 opts 時行為不變(沒有用藥 → 整張不畫)", R.renderInteractionCheckCard(fixtureCase([])) === "");
+
+// ── 表單瘦身:已有內容的欄位絕不藏(D4)── 行為真值表(假 DOM,跑真的 revealFilledFormExtras)
+const el = (value, type) => ({ value, type: type || "textarea", checked: !!value && type === "checkbox" });
+const det = (inputs) => ({ open: null, querySelectorAll: () => inputs });
+const leg = (inputs) => ({ hidden: null, querySelectorAll: () => inputs });
+const dEmpty = det([el(""), el("  ")]), dFilled = det([el(""), el("虛構病機")]), dChk = det([el("", "checkbox"), Object.assign(el("x", "checkbox"), { checked: true })]);
+const lEmpty = leg([el("")]), lFilled = leg([el("艾灸", "text")]);
+S.revealFilledFormExtras({ querySelectorAll: (sel) => (/details/.test(sel) ? [dEmpty, dFilled, dChk] : [lEmpty, lFilled]) });
+check("表單瘦身:全空的收合區保持收合", dEmpty.open === false);
+check("表單瘦身:收合區裡有任何值 → 自動展開", dFilled.open === true && dChk.open === true);
+check("表單瘦身:舊自由文字欄空的才藏,有內容一定顯示", lEmpty.hidden === true && lFilled.hidden === false);
+
+// ── 接線(表單) ──
+const iHerb = html.indexOf('name="herbLinks"'), iMed = html.indexOf('name="medicationLinks"'), iHits = html.indexOf('id="soapInteractionHits"');
+check("index.html:即時檢查框在中藥卡、藥卡欄位之後", iHerb > 0 && iMed > 0 && iHits > iHerb && iHits > iMed, { iHerb, iMed, iHits });
+check("app.js:選單選/刪時發出 linkpicker:change", /dispatchEvent\(new CustomEvent\("linkpicker:change"/.test(app));
+check("app.js:SOAP 表單聽 linkpicker:change 重算", /soapForm\.addEventListener\("linkpicker:change"[\s\S]{0,200}updateSoapInteractionHits\(\)/.test(app));
+const openSoap = grab("openSoapEditor");
+check("app.js:開 SOAP 表單與還原草稿時都重算即時檢查 + 展開有內容的收合區", (openSoap.match(/updateSoapInteractionHits\(\)/g) || []).length >= 2 && (openSoap.match(/revealFilledSoapExtras\(\)/g) || []).length >= 2);
+check("app.js:開病例表單與還原草稿時都展開有內容的收合區", (app.match(/revealFilledFormExtras\(caseForm\)/g) || []).length >= 2);
+check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 display 蓋掉)", /\[data-legacy-if-empty\]\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8")));
 
 console.log(`validate-interaction-check: ${pass} PASS / ${fail} FAIL`);
 process.exit(fail ? 1 : 0);

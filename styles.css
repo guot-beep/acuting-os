@@ -8586,3 +8586,13 @@ html { scroll-padding-top: 92px; }
 @media print { .ps-drafts { background: none; } }
 .ps-dot { color: var(--muted); margin: 0 0.1rem; }
 .ps-marker { color: var(--gold); }
+
+/* 表單瘦身(2026-11-29):視覺隱藏但螢幕閱讀器讀得到;收合區;SOAP 即時交互檢查 */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.soap-more { border-top: 1px dashed var(--line, rgba(0,0,0,.12)); padding-top: 4px; }
+.soap-more summary { cursor: pointer; font-weight: 600; padding: 4px 0; color: var(--accent-dark); font-size: .85rem; }
+.soap-more summary small { font-weight: 400; color: var(--muted); margin-left: 8px; }
+.soap-more .form-grid { margin: 0; }
+.soap-interaction-idle { margin: 0; color: var(--muted); }
+.interaction-check-live { margin: 0.2rem 0; }
+[data-legacy-if-empty][hidden] { display: none !important; }

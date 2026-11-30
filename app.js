@@ -1797,6 +1797,10 @@ form.addEventListener("submit", saveFromForm);
 deleteBtn.addEventListener("click", deleteCurrent);
 caseForm.addEventListener("submit", saveCaseFromForm);
 soapForm.addEventListener("submit", saveSoapFromForm);
+// D38 第 0 期:處方欄下方即時交互檢查 —— 方劑/中藥/西藥選單一變就重算(不擋存檔、不跳視窗)
+soapForm.addEventListener("linkpicker:change", (e) => {
+  if (["formulaLinks", "herbLinks", "medicationLinks"].includes(e.target?.name)) updateSoapInteractionHits();
+});
 // FIX A — throttled draft autosave (see wireDraftAutosave near openCaseEditor/
 // openSoapEditor for the read/restore/clear side of this).
 wireDraftAutosave(caseForm, CASE_DRAFT_KEY, () => editingCaseId || "new", caseDraftBanner);
@@ -7341,20 +7345,28 @@ function renderLifestyleAdverseEventsView(note) {
  *   藥沒有卡            → 引擎的 TEXT.noCard / noAgentId 原句
  *   方劑沒有結構化組成  → TEXT.noComposition 原句
  *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」 */
-function renderInteractionCheckCard(item) {
+/* opts(SOAP 表單即時版用;病例頁不傳):
+ *   rx              { formulaLinks, herbLinks } —— 取代「最近一次 SOAP」,即表單上正在選的處方
+ *   rxWhen          範圍句裡處方那一段的說法
+ *   extraExposures  表單「西藥」欄選的藥(病例用藥清單沒有的),當成目前用藥一起比
+ *   live            true → 沒有目前用藥時不是整張不畫,而是明說「沒有可比的用藥」(表單上靜默 = 看起來像查過沒事) */
+function renderInteractionCheckCard(item, opts = {}) {
   const IC = window.AcuTingInteractionCheck;
   const K = globalThis.ACUTING_KNOWLEDGE;
-  const exposures = item.agentExposures || [];
+  const exposures = [...(item.agentExposures || []), ...(opts.extraExposures || [])];
   const active = exposures.filter((e) => e && (e.status === "current" || e.status === "prn"));
-  if (!active.length) return "";   // 沒有目前用藥:這張卡沒有東西可比,整張不畫(用藥區自己會說「尚未記錄用藥」)
-  const head = `<div class="timeline-head"><strong>交互檢查 Interaction check</strong></div>`;
+  const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
+  if (!active.length) {
+    // 病例頁:沒有目前用藥 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
+    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⃠ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
+  }
   if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⃠ 交互檢查沒有執行:模組未載入</p></section>`;
   const P = window.AcuTingPreshift;
-  const last = P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null;
-  const rx = last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [] } : { formulaLinks: [], herbLinks: [] };
+  const last = opts.rx ? null : (P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null);
+  const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [] } : { formulaLinks: [], herbLinks: [] });
   const r = IC.check(K, { exposures, ...rx });
   const T = IC.TEXT;
-  const rxWhen = last ? (last.visitDate ? `${last.visitDate} 的處方` : "最近一次 SOAP 的處方") : "還沒有 SOAP 處方";
+  const rxWhen = opts.rxWhen || (last ? (last.visitDate ? `${last.visitDate} 的處方` : "最近一次 SOAP 的處方") : "還沒有 SOAP 處方");
   const srcHtml = (sources) => sources.map((s) => {
     const m = /^dailymed:([0-9a-f-]{36})/i.exec(s);
     return m
@@ -7379,7 +7391,10 @@ function renderInteractionCheckCard(item) {
   if (r.hasOtherSide) {
     const flagNames = (flags) => flags.map((f) => f.label).filter(Boolean).join("、");
     // 一組 = 一種藥 × 一類風險,底下列所有命中的中藥 / 補充劑(一味一行會洗版,讀不出重點)
-    const bBody = r.tierB.length
+    // 表單即時版:一組一行、藥材名用頓號串起來(開方當下只要知道「哪幾味」;各卡旗標原文在病例頁那張卡上)
+    const bBody = r.tierB.length && opts.live
+      ? `<ul>${IC.groupTierB(r.tierB).map((g) => `<li><strong>${escapeHtml(g.riskName)}:${escapeHtml(g.drugName)}</strong> × ${g.items.map((b) => escapeHtml(b.otherName)).join("、")}</li>`).join("")}</ul>`
+      : r.tierB.length
       ? `<ul>${IC.groupTierB(r.tierB).map((g) => `<li><strong>${escapeHtml(g.riskName)}:${escapeHtml(g.drugName)}</strong>${flagNames(g.drugFlags) ? `(藥卡:${escapeHtml(flagNames(g.drugFlags))})` : ""} ×
           <ul>${g.items.map((b) => `<li>${escapeHtml(b.otherName)}${b.via ? `(${escapeHtml(b.via)})` : ""}${flagNames(b.otherFlags) ? ` <span class="interaction-other-flags">${b.otherKind === "supp" ? "補充劑卡" : "中藥卡"}:${escapeHtml(flagNames(b.otherFlags))}</span>` : ""}${b.otherQuotes.map((q) => `<small>「${escapeHtml(q)}」</small>`).join("")}</li>`).join("")}</ul></li>`).join("")}</ul>`
       : `<p>沒有兩張卡都標了同一類風險的組合;這不代表安全。</p>`;
@@ -7389,7 +7404,43 @@ function renderInteractionCheckCard(item) {
   if (r.tierC.length) {
     parts.push(`<div class="interaction-tier interaction-tier-c"><h4>C · ${escapeHtml(T.tierCHeading)}</h4><ul>${r.tierC.map((c) => `<li><strong>${escapeHtml(c.drugName)}</strong>:${IC.boldMarks(escapeHtml(c.noteZh || c.noteEn))}</li>`).join("")}</ul></div>`);
   }
-  return `<section class="interaction-check" data-interaction-check>${head}${parts.join("")}</section>`;
+  return `<section class="interaction-check${opts.live ? " interaction-check-live" : ""}" data-interaction-check>${head}${parts.join("")}</section>`;
+}
+
+/* SOAP 表單處方欄下方的即時交互檢查(D38 第 0 期 §5「SOAP 表單 · 處方欄下方」)。
+ * 比的是:病例用藥清單的目前用藥 + 這張表單「西藥」欄選的藥 × 這張表單正在選的方劑/中藥。
+ * 不擋存檔、不跳視窗;只是把病例頁那張卡提早到開方的當下。
+ * 還沒選任何方劑/中藥時:一行灰字說明這裡會出現什麼(不畫空卡,也不畫「已比對 0 條」)。 */
+function soapInteractionHitsHtml(activeCase, form) {
+  if (!activeCase || !form) return "";
+  const vals = (name) => splitList(String(form.elements[name]?.value || ""));
+  const rx = { formulaLinks: vals("formulaLinks"), herbLinks: vals("herbLinks") };
+  if (!rx.formulaLinks.length && !rx.herbLinks.length) {
+    return `<p class="soap-interaction-idle"><small>選了方劑或中藥後,這裡會即時列出跟目前用藥的配對與來源。</small></p>`;
+  }
+  const listed = new Set((activeCase.agentExposures || []).filter((e) => e && (e.status === "current" || e.status === "prn")).map((e) => e.agentId));
+  const extraExposures = vals("medicationLinks").filter((id) => !listed.has(id))
+    .map((id) => ({ id: `soap_form_${id}`, agentId: id, agentType: "drug", status: "current" }));
+  return renderInteractionCheckCard(activeCase, { rx, extraExposures, live: true, rxWhen: "這張表單正在選的處方" });
+}
+
+/* 表單瘦身(Ting 2026-11-29「強力優化表單…有一些太冗長」):不常用的欄位收進 <details>,舊的自由文字欄在空的時候藏起來。
+ * 規則只有一條:**已經有內容的欄位絕不藏**(D4 —— 存在的資料不准隱形)。
+ *   details[data-open-if-filled]:裡面任何欄位(含被選單蓋住的隱藏 textarea)有值 → 展開;全空 → 收合。每次開表單重算。
+ *   [data-legacy-if-empty]      :舊自由文字欄(已有結構化欄位取代);有值才顯示,空的不顯示。 */
+function revealFilledFormExtras(form) {
+  if (!form) return;
+  const hasValue = (root) => [...root.querySelectorAll("input, textarea, select")].some((el) =>
+    el.type === "checkbox" || el.type === "radio" ? el.checked : String(el.value || "").trim() !== "");
+  form.querySelectorAll("details[data-open-if-filled]").forEach((d) => { d.open = hasValue(d); });
+  form.querySelectorAll("[data-legacy-if-empty]").forEach((el) => { el.hidden = !hasValue(el); });
+}
+function revealFilledSoapExtras() { revealFilledFormExtras(soapForm); }
+
+function updateSoapInteractionHits() {
+  const box = document.getElementById("soapInteractionHits");
+  if (!box) return;
+  box.innerHTML = soapInteractionHitsHtml(clinicalCases.find((c) => c.id === selectedCaseId), soapForm);
 }
 
 /* 用藥列下方的針刺注意 + 整合旗標(D38 C 層)。20/59 張藥卡帶 acupuncture_note_zh,過去只在藥卡上看得到。
@@ -10126,6 +10177,8 @@ function enhanceLinkField(form, fieldName, buildOptions, opts = {}) {
     const unique = [...new Set(vals.filter(Boolean))];
     textarea.value = unique.join("、");
     renderChips(unique);
+    // 只有使用者選/刪才會走到這裡(sync() 不經過 setValues),給即時檢查之類的聽眾用;自訂事件名,不觸發 input 類的自動存檔
+    textarea.dispatchEvent(new CustomEvent("linkpicker:change", { bubbles: true }));
   };
   function renderChips(vals) {
     chips.innerHTML = "";
@@ -10845,6 +10898,7 @@ function openCaseEditor(item = null) {
   syncCaseCategoryQuickPick(data.caseCategory);                    // Phase 2: quick-select assist, caseCategory itself is still the stored field
   setupCaseLinkAutocomplete();                                     // Phase 2: idempotent, reuses the SOAP chip-picker mechanism
   Object.values(linkPickerControllers).forEach((c) => c.sync());   // rebuild chips from the values just hydrated above
+  revealFilledFormExtras(caseForm);
   if (caseSaveError) { caseSaveError.hidden = true; caseSaveError.textContent = ""; }
   // FIX A — offer a draft back only if it belongs to the SAME target (this
   // exact case being edited, or "new" for a fresh case) so a draft from a
@@ -10856,6 +10910,7 @@ function openCaseEditor(item = null) {
       restoreFormDraft(caseForm, caseDraft.fields);   // handles checkbox groups (raceEthnicity/previousTreatment) via setCheckboxGroup internally
       Object.values(linkPickerControllers).forEach((c) => c.sync());
       syncCaseCategoryQuickPick(caseForm.elements.caseCategory.value);
+      revealFilledFormExtras(caseForm);
       renderDraftBanner(caseDraftBanner, null);
     }, () => {
       clearDraft(CASE_DRAFT_KEY);
@@ -10947,7 +11002,7 @@ function updatePatientCodeHint() {
     const parsed = v ? S.parseDisplayCode(v) : null;
     dHint.dataset.state = !v ? "" : parsed ? "ok" : "other";
     dHint.textContent = !v
-      ? "族群字母 + 名姓縮寫,例 AQZ(A 亞洲 / B 黑人 / W 白人 / M 墨西哥)。只填已確認的;性別/年齡會從下面的性別、出生年自動算出來。"
+      ? "族群字母 + 名姓縮寫,例 AQZ(A 亞洲 / B 黑人 / W 白人 / M 墨西哥)。"
       : parsed
         ? `${parsed.ethnicity || `族群字母 ${parsed.ethnicityLetter}(不在 A/B/W/M 裡)`} · 縮寫 ${parsed.initials} → 標題顯示 ${parsed.code}`
         : "格式不對:只用字母,族群字母 + 名姓縮寫,例 AQZ。";
@@ -10959,7 +11014,7 @@ function updatePatientCodeHint() {
     const owners = v ? clinicalCases.filter((c) => c.patientCode === v && c.id !== editingCaseId) : [];
     pHint.dataset.state = owners.length ? "ok" : "";
     pHint.textContent = !v
-      ? "新病人留空 —— 存檔時系統產生永久編號(不是縮寫、不是年齡)。同一位病人開新病例時,填他的編號。"
+      ? "新病人留空,存檔時自動產生;同一位病人開新病例時填他的編號。"
       : owners.length
         ? `這是既有病人的編號(已有 ${owners.length} 個病例:${owners.map((c) => c.caseTitle || "Untitled").slice(0, 3).join("、")})—— 這個病例會歸在同一位病人底下。`
         : "系統裡還沒有這個編號 —— 會當成一位新病人。既有病人不要改編號。";
@@ -11549,6 +11604,8 @@ function openSoapEditor(note = null) {
   }
   setupLinkAutocomplete();                                   // CS4: idempotent
   Object.values(linkPickerControllers).forEach((c) => c.sync());  // rebuild chips from hydrated values
+  revealFilledSoapExtras();
+  updateSoapInteractionHits();
   // P1 pre-visit paste-import (docs/P1_PREVISIT_INTAKE_CONTRACT_v0.md §6.2):
   // patientPerspective has no form field yet, so a pasted intake stashes it
   // here (soapForm.dataset), read by saveSoapFromForm below. Reset on every
@@ -11566,6 +11623,8 @@ function openSoapEditor(note = null) {
     renderDraftBanner(soapDraftBanner, soapDraft, () => {
       restoreFormDraft(soapForm, soapDraft.fields);
       Object.values(linkPickerControllers).forEach((c) => c.sync());
+      revealFilledSoapExtras();
+      updateSoapInteractionHits();
       renderDraftBanner(soapDraftBanner, null);
     }, () => {
       clearDraft(SOAP_DRAFT_KEY);
@@ -12178,7 +12237,7 @@ function renderAvsCheckout() {
   } else {
     const d = avsWorkingDraft;
     const sourceNote = d.modalitySource === "inferred"
-      ? `<p class="avs-co-warn">⚠ 治療項目由舊病歷自由文字推斷(legacy fallback),定稿前請確認正確。要改為結構化記錄,請在 SOAP「治療項目 Modalities performed」勾選後重新產生。</p>`
+      ? `<p class="avs-co-warn">⚠ 治療項目由舊病歷自由文字推斷(legacy fallback),定稿前請確認正確。要改為結構化記錄,請在 SOAP「治療項目 Modalities」勾選後重新產生。</p>`
       : (d.modalitySource === "none" ? `<p class="avs-co-warn">⚠ 此診未找到任何療法記錄 —— 「今天做了什麼」會是空白。</p>` : "");
     const adviceRows = d.renderedAdvice.map((a, i) => `
       <div class="avs-co-advice-row">
