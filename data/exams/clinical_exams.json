@@ -1,0 +1,856 @@
+{
+  "dataset": "clinical_exams",
+  "version": "2026-11-30",
+  "decision": "D38 §3.1 / 第 10 點(Ting 2026-11-24「Use those 50」、2026-11-25「Approve D38」)",
+  "policy": [
+    "檢查程序卡,不是診斷實體:「支持什麼」只連 cond.*(D11),邊只存在這一側(D13)。",
+    "陽性不是診斷;_zh 欄位不准出現「確診」「診斷為」。",
+    "每個 procedure / positive_finding 欄位都要在 field_sources 附原文引句(quote_en,逐字)。",
+    "accuracy 的數字沒有具名來源就是 null。",
+    "if_positive 沒有來源就整個是 null,畫面寫「轉診條件未查證」;action_tier 只有在 tier_basis 的原文引句本身寫了時效字眼時才准填(validate-exam-standard.js 擋)。",
+    "卡片文字從公開來源寫;SWCS2 校內講義不進 repo,只記 curriculum_refs 當「課程有教」的標記。",
+    "課程用名與文獻用名不同時兩個都留在 aliases。"
+  ],
+  "action_tier_vocabulary": {
+    "emergency_referral": {
+      "zh": "急診轉介",
+      "en": "Emergency referral — stop and send now"
+    },
+    "urgent_referral": {
+      "zh": "儘速就醫",
+      "en": "Urgent medical evaluation (days, not weeks)"
+    },
+    "routine_referral": {
+      "zh": "常規轉介評估",
+      "en": "Routine biomedical evaluation"
+    },
+    "monitor": {
+      "zh": "觀察追蹤",
+      "en": "Monitor"
+    }
+  },
+  "result_vocabulary": {
+    "": {
+      "zh": "沒記",
+      "en": "Not recorded"
+    },
+    "positive": {
+      "zh": "陽性",
+      "en": "Positive"
+    },
+    "negative": {
+      "zh": "陰性",
+      "en": "Negative"
+    },
+    "equivocal": {
+      "zh": "不確定",
+      "en": "Equivocal"
+    },
+    "not_done": {
+      "zh": "沒做",
+      "en": "Not done"
+    }
+  },
+  "sources": {
+    "sp_meningitis": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Meningitis",
+      "authors": "Tristram D, Kondamudi NP",
+      "updated": "2026-02-15",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459360/",
+      "retrieved_at": "2026-11-30"
+    },
+    "pm_thomas2002": {
+      "org": "Clinical Infectious Diseases (PubMed 12060874)",
+      "title": "The diagnostic accuracy of Kernig's sign, Brudzinski's sign, and nuchal rigidity in adults with suspected meningitis",
+      "authors": "Thomas KE, Hasbun R, Jekel J, Quagliarello VJ",
+      "updated": "2002",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12060874/",
+      "retrieved_at": "2026-11-30",
+      "note": "摘要經 Europe PMC API 讀取(PubMed 頁面對自動讀取回 cookie 挑戰)"
+    },
+    "cdc_meningococcal": {
+      "org": "CDC",
+      "title": "Meningococcal Disease Symptoms and Complications",
+      "authors": "",
+      "updated": "2026-03-06",
+      "url": "https://www.cdc.gov/meningococcal/symptoms/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_slr": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Straight Leg Raise Test (Lasegue sign)",
+      "authors": "Das JM, Dua A, Nadi M",
+      "updated": "2024-10-06",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545299/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_dvt": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Deep Venous Thrombosis",
+      "authors": "Waheed SM, Kudaravalli P, Hotwagner DT",
+      "updated": "2023-01-19",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507708/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_achilles": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Achilles Tendon Rupture",
+      "authors": "Shamrock AG, Dreyer MA, Varacallo MA",
+      "updated": "2023-08-17",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430844/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_meniscal": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Knee Meniscal Tears",
+      "authors": "Raj MA, Bubnis MA",
+      "updated": "2023-07-17",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK431067/",
+      "retrieved_at": "2026-11-30"
+    },
+    "orthoinfo_meniscus": {
+      "org": "AAOS OrthoInfo",
+      "title": "Meniscus Tears",
+      "authors": "Wittstein JR (peer review Mulcahey MK)",
+      "updated": "",
+      "url": "https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_acl": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Anterior Cruciate Ligament Knee Injury",
+      "authors": "Evans J, Mabrouk A, Nielson JL",
+      "updated": "2023-11-17",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_ankle_sprain": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Acute Ankle Sprain",
+      "authors": "Bergman R, Li D, Shuman VL",
+      "updated": "2025-08-02",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_babinski": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Babinski Reflex",
+      "authors": "Acharya AB, Jamil RT, Dewey JJ",
+      "updated": "2023-01-01",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519009/",
+      "retrieved_at": "2026-11-30"
+    }
+  },
+  "records": [
+    {
+      "id": "exam.kernig_sign",
+      "exam_type": "neurologic_sign",
+      "region": "neurologic",
+      "name_en": "Kernig sign",
+      "name_zh": "Kernig 徵",
+      "aliases": [
+        "Kernig's sign"
+      ],
+      "curriculum_refs": [
+        "swcs2_lab#11"
+      ],
+      "screens_for_en": "Meningeal irritation",
+      "screens_for_zh": "腦膜刺激",
+      "supports_condition_ids": [],
+      "procedure_en": "With the hip flexed, the examiner passively extends the knee.",
+      "procedure_zh": "髖關節屈曲的姿勢下,檢查者被動伸直膝關節。",
+      "positive_finding_en": "Pain or resistance to passive knee extension beyond 135 degrees with the hip flexed.",
+      "positive_finding_zh": "髖屈曲下被動伸膝,伸展超過 135 度時出現疼痛或阻力。",
+      "limitations_en": "A negative sign does not rule out meningitis: in 297 adults with suspected meningitis its sensitivity was 5%.",
+      "limitations_zh": "陰性不能排除腦膜炎:297 位疑似腦膜炎的成人中,這個徵象的敏感度只有 5%。",
+      "cautions_en": "",
+      "cautions_zh": "",
+      "accuracy": {
+        "sensitivity": "5%",
+        "specificity": null,
+        "lr_positive": "0.97",
+        "population_en": "297 adults with suspected meningitis, examined before lumbar puncture",
+        "population_zh": "297 位疑似腦膜炎的成人,腰椎穿刺前檢查",
+        "source": "pm_thomas2002",
+        "quote_en": "Kernig's sign (sensitivity, 5%; likelihood ratio for a positive test result [LR(+)], 0.97)"
+      },
+      "if_positive": {
+        "action_tier": "emergency_referral",
+        "context_zh": "懷疑腦膜炎時(這個徵象陰性也不能排除)",
+        "context_en": "When meningitis is suspected (a negative sign does not exclude it)",
+        "text_zh": "CDC:出現腦膜炎雙球菌疾病的症狀,要立即就醫。",
+        "text_en": "CDC: seek medical attention immediately for symptoms of meningococcal disease.",
+        "tier_basis": {
+          "source": "cdc_meningococcal",
+          "quote_en": "Seek medical attention immediately for symptoms of meningococcal disease."
+        },
+        "sources": [
+          "cdc_meningococcal"
+        ]
+      },
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_meningitis",
+            "quote_en": "Kernig sign occurs more frequently; passive knee extension with the hip flexed elicits pain or resistance beyond 135 degrees of extension."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_meningitis",
+            "quote_en": "Kernig sign occurs more frequently; passive knee extension with the hip flexed elicits pain or resistance beyond 135 degrees of extension."
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "pm_thomas2002",
+            "quote_en": "To determine the diagnostic accuracy of Kernig's sign, Brudzinski's sign, and nuchal rigidity for meningitis, 297 adults with suspected meningitis were prospectively evaluated"
+          },
+          {
+            "source": "pm_thomas2002",
+            "quote_en": "In the broad spectrum of adults with suspected meningitis, 3 classic meningeal signs did not have diagnostic value"
+          }
+        ],
+        "screens_for_en": [
+          {
+            "source": "sp_meningitis",
+            "quote_en": "signs of meningeal irritation, including Brudzinski and Kernig signs"
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.brudzinski_sign",
+      "exam_type": "neurologic_sign",
+      "region": "neurologic",
+      "name_en": "Brudzinski sign",
+      "name_zh": "Brudzinski 徵",
+      "aliases": [
+        "Brudzinski's sign"
+      ],
+      "curriculum_refs": [
+        "swcs2_lab#12"
+      ],
+      "screens_for_en": "Meningeal irritation",
+      "screens_for_zh": "腦膜刺激",
+      "supports_condition_ids": [],
+      "procedure_en": "The examiner flexes the patient's neck and watches the hips.",
+      "procedure_zh": "檢查者讓病人頸部前屈,同時觀察髖關節。",
+      "positive_finding_en": "Neck flexion triggers reflex flexion of the hips.",
+      "positive_finding_zh": "頸部前屈時,髖關節反射性屈曲。",
+      "limitations_en": "Uncommon even with meningeal irritation; in 297 adults with suspected meningitis its sensitivity was 5%, so a negative sign does not rule meningitis out.",
+      "limitations_zh": "即使有腦膜刺激也不常出現;297 位疑似腦膜炎的成人中敏感度只有 5%,陰性不能排除腦膜炎。",
+      "cautions_en": "",
+      "cautions_zh": "",
+      "accuracy": {
+        "sensitivity": "5%",
+        "specificity": null,
+        "lr_positive": "0.97",
+        "population_en": "297 adults with suspected meningitis, examined before lumbar puncture",
+        "population_zh": "297 位疑似腦膜炎的成人,腰椎穿刺前檢查",
+        "source": "pm_thomas2002",
+        "quote_en": "Brudzinski's sign (sensitivity, 5%; LR(+), 0.97)"
+      },
+      "if_positive": {
+        "action_tier": "emergency_referral",
+        "context_zh": "懷疑腦膜炎時(這個徵象陰性也不能排除)",
+        "context_en": "When meningitis is suspected (a negative sign does not exclude it)",
+        "text_zh": "CDC:出現腦膜炎雙球菌疾病的症狀,要立即就醫。",
+        "text_en": "CDC: seek medical attention immediately for symptoms of meningococcal disease.",
+        "tier_basis": {
+          "source": "cdc_meningococcal",
+          "quote_en": "Seek medical attention immediately for symptoms of meningococcal disease."
+        },
+        "sources": [
+          "cdc_meningococcal"
+        ]
+      },
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_meningitis",
+            "quote_en": "The Brudzinski sign appears when neck flexion triggers reflex hip flexion due to meningeal irritation, although this finding remains uncommon."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_meningitis",
+            "quote_en": "The Brudzinski sign appears when neck flexion triggers reflex hip flexion due to meningeal irritation, although this finding remains uncommon."
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "sp_meningitis",
+            "quote_en": "The Brudzinski sign appears when neck flexion triggers reflex hip flexion due to meningeal irritation, although this finding remains uncommon."
+          },
+          {
+            "source": "pm_thomas2002",
+            "quote_en": "In the broad spectrum of adults with suspected meningitis, 3 classic meningeal signs did not have diagnostic value"
+          }
+        ],
+        "screens_for_en": [
+          {
+            "source": "sp_meningitis",
+            "quote_en": "signs of meningeal irritation, including Brudzinski and Kernig signs"
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.babinski_sign",
+      "exam_type": "neurologic_sign",
+      "region": "neurologic",
+      "name_en": "Babinski sign (plantar response)",
+      "name_zh": "Babinski 徵(足底反應)",
+      "aliases": [
+        "Babinski reflex",
+        "Extensor plantar response"
+      ],
+      "curriculum_refs": [
+        "swcs2_lab#10"
+      ],
+      "screens_for_en": "Upper motor neuron (corticospinal tract) lesion",
+      "screens_for_zh": "上運動神經元(皮質脊髓徑)病變",
+      "supports_condition_ids": [
+        "cond.acute_ischemic_stroke"
+      ],
+      "procedure_en": "Run the instrument up the lateral plantar side of the foot from the heel toward the toes, then across the metatarsal pads to the base of the big toe.",
+      "procedure_zh": "用工具沿足底外側由腳跟往腳趾劃,再橫過蹠骨墊劃到大腳趾根部。",
+      "positive_finding_en": "The big toe extends (dorsiflexes, moves upward), sometimes with fanning of the other toes. The normal response is plantar flexion of the toes.",
+      "positive_finding_zh": "大腳趾伸展(背屈、往上翹),有時其他腳趾呈扇形張開。正常反應是腳趾往下屈。",
+      "limitations_en": "In infants an extensor response may be physiologic. Interpret together with strength, tone, deep tendon reflexes and the rest of the neurologic exam, not in isolation.",
+      "limitations_zh": "嬰兒的伸展反應可能是正常的。要和肌力、張力、深部肌腱反射等其他神經檢查一起判讀,不能單獨用來認定或排除上運動神經元病變。",
+      "cautions_en": "Do not perform it when a lesion (such as an infection) on the foot prevents effective testing; check the plantar surface first.",
+      "cautions_zh": "足底有病灶(例如感染)而無法有效操作時不做;先確認足底皮膚沒有病灶。",
+      "accuracy": {
+        "sensitivity": null,
+        "specificity": null,
+        "lr_positive": null,
+        "population_en": "",
+        "population_zh": "",
+        "source": null,
+        "quote_en": ""
+      },
+      "if_positive": {
+        "action_tier": "emergency_referral",
+        "context_zh": "懷疑中風或脊髓損傷時",
+        "context_en": "When spinal cord injury or stroke is suspected",
+        "text_zh": "在懷疑脊髓損傷或中風的情境下,Babinski 徵可能是這些急症的早期指標。",
+        "text_en": "When spinal cord injury or stroke is suspected, a Babinski sign may be an early indicator of these emergency conditions.",
+        "tier_basis": {
+          "source": "sp_babinski",
+          "quote_en": "A Babinski reflex is especially important in the setting where there is suspicion of spinal cord injury or stroke, as it may be an early indicator of the presence of these emergency conditions."
+        },
+        "sources": [
+          "sp_babinski"
+        ]
+      },
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_babinski",
+            "quote_en": "To test for the Babinski sign, run the instrument up the lateral plantar side of the foot from the heel to the toes, then across the metatarsal pads to the base of the big toe."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_babinski",
+            "quote_en": "The Babinski sign occurs when stimulation of the lateral plantar aspect of the foot causes extension (dorsiflexion or upward movement) of the big toe (hallux)."
+          },
+          {
+            "source": "sp_babinski",
+            "quote_en": "A positive response consists of extension of the great toe, sometimes accompanied by fanning of the remaining toes."
+          },
+          {
+            "source": "sp_babinski",
+            "quote_en": "Stimulation of the lateral plantar aspect of the foot (S1 dermatome) normally leads to plantar flexion of the toes"
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "sp_babinski",
+            "quote_en": "In infants with an immature CST, an extensor plantar response may be physiologic because descending motor pathways are still maturing."
+          },
+          {
+            "source": "sp_babinski",
+            "quote_en": "rather than used in isolation to establish or exclude an upper motor neuron lesion"
+          }
+        ],
+        "cautions_en": [
+          {
+            "source": "sp_babinski",
+            "quote_en": "The only contraindication to performing the Babinski reflex is a lesion (such as an infection) in the affected foot area that prevents effective performance of the reflex."
+          }
+        ],
+        "supports_condition_ids": [
+          {
+            "source": "sp_babinski",
+            "quote_en": "suspicion of spinal cord injury or stroke"
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.straight_leg_raise",
+      "exam_type": "physical_test",
+      "region": "lumbar",
+      "name_en": "Straight leg raise (SLR)",
+      "name_zh": "直腿抬高試驗(SLR)",
+      "aliases": [
+        "Lasègue sign",
+        "Lasegue sign"
+      ],
+      "curriculum_refs": [
+        "swcs2_lab#29"
+      ],
+      "screens_for_en": "Lumbosacral nerve root irritation",
+      "screens_for_zh": "腰薦神經根受刺激",
+      "supports_condition_ids": [
+        "cond.lumbar_disc_herniation",
+        "cond.radiculopathy",
+        "cond.sciatica"
+      ],
+      "procedure_en": "Patient supine with the head slightly extended. The affected leg is raised passively and slowly by the ankle with the knee fully extended.",
+      "procedure_zh": "病人仰臥、頭稍微後仰。檢查者握住腳踝,膝關節保持完全伸直,慢慢被動抬高患側腿。",
+      "positive_finding_en": "Radicular leg pain radiating below the knee, occurring when the leg is between 30° and 60° or 70° from horizontal.",
+      "positive_finding_zh": "抬到離水平約 30° 到 60°(或 70°)之間時,出現放射到膝蓋以下的神經根性腿痛。",
+      "limitations_en": "Pain only beyond 70° is likely from tight hamstring or gluteal muscles. The ipsilateral SLR is sensitive but not specific.",
+      "limitations_zh": "超過 70° 才痛,比較可能是膕旁肌或臀肌緊。同側 SLR 敏感度高、特異度低。",
+      "cautions_en": "A clinical chaperone is essential when performing the SLR test on a female patient.",
+      "cautions_zh": "替女性病人做 SLR 時,一定要有陪檢人員在場。",
+      "accuracy": {
+        "sensitivity": "72%–97%",
+        "specificity": "11%–66%",
+        "lr_positive": null,
+        "population_en": "Ipsilateral SLR; range across studies of lumbar disc herniation / sciatic nerve irritation (StatPearls summary)",
+        "population_zh": "同側 SLR;腰椎間盤突出/坐骨神經受刺激,各研究的範圍(StatPearls 整理)",
+        "source": "sp_slr",
+        "quote_en": "The sensitivity of the ipsilateral SLR is 72% to 97%, and specificity is 11% to 66%."
+      },
+      "if_positive": null,
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_slr",
+            "quote_en": "The patient should be positioned supine, with the head slightly extended."
+          },
+          {
+            "source": "sp_slr",
+            "quote_en": "The affected leg is then passively and slowly raised by the ankle with the knee fully extended."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_slr",
+            "quote_en": "Radicular leg pain should occur, radiating below the knee."
+          },
+          {
+            "source": "sp_slr",
+            "quote_en": "Pain occurs when the leg is between 30° and 60° or 70° from horizontal."
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "sp_slr",
+            "quote_en": "Pain occurs at an angle of more than 70° from the horizontal, likely due to tight hamstrings or gluteal muscles."
+          }
+        ],
+        "cautions_en": [
+          {
+            "source": "sp_slr",
+            "quote_en": "When performing the SLR test on a female patient, a clinical chaperone is essential."
+          }
+        ],
+        "screens_for_en": [
+          {
+            "source": "sp_slr",
+            "quote_en": "The Lasegue sign or straight leg raise (SLR) test is a clinical test to assess nerve root irritation in the lumbosacral area."
+          }
+        ],
+        "supports_condition_ids": [
+          {
+            "source": "sp_slr",
+            "quote_en": "Intervertebral disc prolapse, particularly at the L4-L5 or L5-S1 levels, is the most common cause."
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.homan_sign",
+      "exam_type": "physical_sign",
+      "region": "lower_leg",
+      "name_en": "Homan sign",
+      "name_zh": "Homan 徵",
+      "aliases": [
+        "Homan’s sign",
+        "Homans sign"
+      ],
+      "curriculum_refs": [
+        "swcs2_lab#50"
+      ],
+      "screens_for_en": "A sign that may accompany lower-extremity deep vein thrombosis",
+      "screens_for_zh": "下肢深部靜脈血栓可能出現的徵象之一",
+      "supports_condition_ids": [
+        "cond.deep_vein_thrombosis"
+      ],
+      "procedure_en": "Passively dorsiflex the patient's foot.",
+      "procedure_zh": "被動將病人的腳踝往上背屈。",
+      "positive_finding_en": "Pain with passive dorsiflexion of the foot.",
+      "positive_finding_zh": "被動背屈腳踝時疼痛。",
+      "limitations_en": "Listed among possible DVT signs; the source's first step for suspected DVT is the Wells score, not this sign. No accuracy figures in the source.",
+      "limitations_zh": "來源只把它列為 DVT 可能的徵象之一;疑似 DVT 時來源寫的第一步是 Wells 評分,不是這個徵象。來源沒有給準確度數字。",
+      "cautions_en": "",
+      "cautions_zh": "",
+      "accuracy": {
+        "sensitivity": null,
+        "specificity": null,
+        "lr_positive": null,
+        "population_en": "",
+        "population_zh": "",
+        "source": null,
+        "quote_en": ""
+      },
+      "if_positive": {
+        "action_tier": null,
+        "context_zh": "懷疑 DVT 時",
+        "context_en": "When DVT is suspected",
+        "text_zh": "來源寫的下一步:先用 Wells 評分估計臨床機率;2 分以上者 4 小時內做近端下肢靜脈超音波。這是醫療端的流程,轉介時效來源沒有直接寫,分級留空。",
+        "text_en": "Source's next step: assess clinical probability with the Wells score; at 2 or above, proximal leg vein ultrasound within 4 hours. This is the medical-side pathway; the source does not state a referral tier.",
+        "tier_basis": null,
+        "sources": [
+          "sp_dvt"
+        ]
+      },
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_dvt",
+            "quote_en": "pain with passive dorsiflexion of the foot (Homan’s sign)"
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_dvt",
+            "quote_en": "pain with passive dorsiflexion of the foot (Homan’s sign)"
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "sp_dvt",
+            "quote_en": "The first step is to assess the clinical probability of a DVT using the Wells scoring system."
+          }
+        ],
+        "if_positive.text_en": [
+          {
+            "source": "sp_dvt",
+            "quote_en": "If a patient scores 2 or above, either a proximal leg vein ultrasound scan should be done within 4 hours"
+          }
+        ],
+        "supports_condition_ids": [
+          {
+            "source": "sp_dvt",
+            "quote_en": "signs and symptoms of acute lower extremity DVT may include pain, edema, erythema, tenderness, fever, prominent superficial veins, pain with passive dorsiflexion of the foot (Homan’s sign)"
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.thompson_test",
+      "exam_type": "physical_test",
+      "region": "ankle_foot",
+      "name_en": "Thompson test (calf squeeze)",
+      "name_zh": "Thompson 試驗(小腿擠壓)",
+      "aliases": [
+        "Calf squeeze test"
+      ],
+      "curriculum_refs": [
+        "swcs2_lab#49"
+      ],
+      "screens_for_en": "Achilles tendon rupture",
+      "screens_for_zh": "阿基里斯腱斷裂",
+      "supports_condition_ids": [],
+      "procedure_en": "Patient prone with the knee on the tested side flexed to about 90 degrees and the foot and ankle at rest. Squeeze the calf and watch whether, and how much, the foot plantarflexes.",
+      "procedure_zh": "病人俯臥,受測側膝關節彎約 90 度,腳與踝放鬆。擠壓小腿,觀察腳掌有沒有往下屈、屈多少。",
+      "positive_finding_en": "An abnormal (positive) test — the expected plantarflexion on calf squeeze is not seen — is strongly associated with Achilles rupture.",
+      "positive_finding_zh": "結果異常(陽性):擠壓小腿時看不到應有的腳掌下屈。這和阿基里斯腱斷裂高度相關。",
+      "limitations_en": "",
+      "limitations_zh": "",
+      "cautions_en": "",
+      "cautions_zh": "",
+      "accuracy": {
+        "sensitivity": "96%–100%",
+        "specificity": "93%–100%",
+        "lr_positive": null,
+        "population_en": "Suspected Achilles rupture (StatPearls summary of cited study)",
+        "population_zh": "疑似阿基里斯腱斷裂(StatPearls 整理所引研究)",
+        "source": "sp_achilles",
+        "quote_en": "a positive Thompson test is 96% to 100% sensitive and 93% to 100% specific"
+      },
+      "if_positive": {
+        "action_tier": null,
+        "context_zh": "",
+        "context_en": "",
+        "text_zh": "MRI 與超音波可以確認臨床上的懷疑。來源沒有寫轉介時效,分級留空。",
+        "text_en": "MRI and ultrasound can confirm clinical suspicion. The source does not state a referral tier.",
+        "tier_basis": null,
+        "sources": [
+          "sp_achilles"
+        ]
+      },
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_achilles",
+            "quote_en": "The patient is positioned in the prone position with the ipsilateral knee flexed to about 90 degrees while the foot and ankle rest."
+          },
+          {
+            "source": "sp_achilles",
+            "quote_en": "By squeezing the calf, the examiner observes the presence and degree of plantarflexion at the foot and ankle."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_achilles",
+            "quote_en": "A positive (abnormal) test is strongly associated with Achilles rupture."
+          }
+        ],
+        "if_positive.text_en": [
+          {
+            "source": "sp_achilles",
+            "quote_en": "MRI and ultrasound can confirm clinical suspicion of Achilles tendon ruptures."
+          }
+        ],
+        "screens_for_en": [
+          {
+            "source": "sp_achilles",
+            "quote_en": "The examiner should perform the Thompson test to assess for Achilles tendon continuity in the setting of suspected rupture."
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.mcmurray",
+      "exam_type": "physical_test",
+      "region": "knee",
+      "name_en": "McMurray test",
+      "name_zh": "McMurray 試驗",
+      "aliases": [
+        "McMurray's test"
+      ],
+      "curriculum_refs": [
+        "swcs2_lab#42"
+      ],
+      "screens_for_en": "Meniscal tear",
+      "screens_for_zh": "半月板撕裂",
+      "supports_condition_ids": [
+        "cond.meniscus_injury"
+      ],
+      "procedure_en": "Patient supine. Passively extend the knee from full flexion to 90 degrees of flexion while holding the tibia in full external or internal rotation.",
+      "procedure_zh": "病人仰臥。小腿維持完全外旋或內旋,把膝關節從完全彎曲被動伸到 90 度。",
+      "positive_finding_en": "With a meniscal tear the movement may cause pain, clicking, or a clunking sensation within the joint.",
+      "positive_finding_zh": "有半月板撕裂時,這個動作可能引起關節內疼痛、喀一聲或卡噠的感覺。",
+      "limitations_en": "Moderate accuracy (sensitivity 61%). MRI is the best imaging to diagnose and characterize meniscal tears.",
+      "limitations_zh": "準確度中等(敏感度 61%)。診斷與分類半月板撕裂最好的影像是 MRI。",
+      "cautions_en": "",
+      "cautions_zh": "",
+      "accuracy": {
+        "sensitivity": "61%",
+        "specificity": "84%",
+        "lr_positive": null,
+        "population_en": "Meniscal tear (StatPearls summary)",
+        "population_zh": "半月板撕裂(StatPearls 整理)",
+        "source": "sp_meniscal",
+        "quote_en": "McMurray's test has a sensitivity of 61% and specificity of 84%."
+      },
+      "if_positive": {
+        "action_tier": "routine_referral",
+        "context_zh": "",
+        "context_en": "",
+        "text_zh": "MRI 是診斷半月板撕裂最好的影像。OrthoInfo:很多半月板撕裂不需要立即手術;沒有卡住(locking)或腫脹時,醫師可能建議非手術治療 —— 有卡住,就不在這一類。",
+        "text_en": "MRI is the best imaging for meniscal tears. OrthoInfo: many tears will not need immediate surgery; without locking or swelling the doctor may recommend nonsurgical treatment — locking falls outside that group.",
+        "tier_basis": {
+          "source": "orthoinfo_meniscus",
+          "quote_en": "Many meniscus tears will not need immediate surgery."
+        },
+        "sources": [
+          "sp_meniscal",
+          "orthoinfo_meniscus"
+        ]
+      },
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_meniscal",
+            "quote_en": "It involves passively extending the supine patient's knee from a fully flexed position to 90 degrees flexion while maintaining full external or internal rotation."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "orthoinfo_meniscus",
+            "quote_en": "If you have a meniscus tear, this movement may cause pain, clicking, or a clunking sensation within the joint."
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "sp_meniscal",
+            "quote_en": "Using arthroscopy as the gold standard, MRI is the best mode of imaging to diagnose and characterize meniscal tears."
+          }
+        ],
+        "if_positive.text_en": [
+          {
+            "source": "sp_meniscal",
+            "quote_en": "Using arthroscopy as the gold standard, MRI is the best mode of imaging to diagnose and characterize meniscal tears."
+          },
+          {
+            "source": "orthoinfo_meniscus",
+            "quote_en": "you have no locking or swelling of the knee, your doctor may recommend nonsurgical treatment"
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.anterior_drawer_knee",
+      "exam_type": "physical_test",
+      "region": "knee",
+      "name_en": "Anterior drawer test (knee)",
+      "name_zh": "前抽屜試驗(膝)",
+      "aliases": [],
+      "curriculum_refs": [
+        "swcs2_lab#39"
+      ],
+      "screens_for_en": "Anterior cruciate ligament (ACL) injury",
+      "screens_for_zh": "前十字韌帶(ACL)損傷",
+      "supports_condition_ids": [],
+      "procedure_en": "Patient supine with the affected knee flexed to 90 degrees and the foot planted (the examiner may sit on the foot to stabilize it); draw the tibia forward.",
+      "procedure_zh": "病人仰臥,患側膝彎 90 度、腳掌平放(檢查者可坐在病人腳上固定);把脛骨往前拉。",
+      "positive_finding_en": "Excessive anterior translation of the tibia relative to the femur.",
+      "positive_finding_zh": "脛骨相對股骨往前位移過多。",
+      "limitations_en": "Accurate in chronic injuries but not in acute ones.",
+      "limitations_zh": "慢性損傷時準確,急性損傷時不準。",
+      "cautions_en": "",
+      "cautions_zh": "",
+      "accuracy": {
+        "sensitivity": "92%",
+        "specificity": "91%",
+        "lr_positive": null,
+        "population_en": "Chronic ACL injuries only (not acute)",
+        "population_zh": "只適用慢性 ACL 損傷(急性不準)",
+        "source": "sp_acl",
+        "quote_en": "This test has a sensitivity of 92% and specificity of 91% in chronic injuries but not acute injuries."
+      },
+      "if_positive": {
+        "action_tier": null,
+        "context_zh": "",
+        "context_en": "",
+        "text_zh": "MRI 是診斷 ACL 病變的主要影像。來源沒有寫轉介時效,分級留空。",
+        "text_en": "MRI is the primary modality to diagnose ACL pathology. The source does not state a referral tier.",
+        "tier_basis": null,
+        "sources": [
+          "sp_acl"
+        ]
+      },
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_acl",
+            "quote_en": "The anterior drawer test is performed with the patient lying supine with their affected knee flexed to 90 degrees and the foot planted (Sometimes, it is easier for the clinician to stabilize the patient's foot by sitting on it)."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_acl",
+            "quote_en": "The test is positive if there is an excessive anterior translation of the tibia relative to the femur."
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "sp_acl",
+            "quote_en": "This test has a sensitivity of 92% and specificity of 91% in chronic injuries but not acute injuries."
+          }
+        ],
+        "if_positive.text_en": [
+          {
+            "source": "sp_acl",
+            "quote_en": "MRI is the primary modality to diagnose ACL pathology, with a sensitivity of 86% and a specificity of 95%."
+          }
+        ],
+        "screens_for_en": [
+          {
+            "source": "sp_acl",
+            "quote_en": "Multiple provocative maneuvers can be employed to assess the ACL, including the anterior drawer, pivot shift, and Lachman tests."
+          }
+        ]
+      },
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.anterior_drawer_ankle",
+      "exam_type": "physical_test",
+      "region": "ankle_foot",
+      "name_en": "Anterior drawer test (ankle)",
+      "name_zh": "前抽屜試驗(踝)",
+      "aliases": [],
+      "curriculum_refs": [
+        "swcs2_lab#46"
+      ],
+      "screens_for_en": "Anterior talofibular ligament (ATFL) laxity or rupture",
+      "screens_for_zh": "距腓前韌帶(ATFL)鬆弛或斷裂",
+      "supports_condition_ids": [
+        "cond.ankle_sprain"
+      ],
+      "procedure_en": "The patient's foot is relaxed in about 20° of plantarflexion; the talus is drawn forward.",
+      "procedure_zh": "病人的腳放鬆、維持約 20° 蹠屈;把距骨往前拉。",
+      "positive_finding_en": "Excessive forward translation of the talus (>8–10 mm, or >1 cm compared with the other side) or a soft endpoint.",
+      "positive_finding_zh": "距骨往前位移過多(超過 8–10 mm,或比對側多超過 1 cm),或終點感軟。",
+      "limitations_en": "Most specific for ATFL injuries, but may be falsely negative right after injury because of pain and muscle spasm.",
+      "limitations_zh": "對 ATFL 損傷最有特異性,但剛受傷時可能因疼痛與肌肉痙攣而出現偽陰性。",
+      "cautions_en": "",
+      "cautions_zh": "",
+      "accuracy": {
+        "sensitivity": null,
+        "specificity": null,
+        "lr_positive": null,
+        "population_en": "",
+        "population_zh": "",
+        "source": null,
+        "quote_en": ""
+      },
+      "if_positive": null,
+      "field_sources": {
+        "procedure_en": [
+          {
+            "source": "sp_ankle_sprain",
+            "quote_en": "This is performed with the patient’s foot relaxed and positioned in approximately 20° of plantarflexion."
+          }
+        ],
+        "positive_finding_en": [
+          {
+            "source": "sp_ankle_sprain",
+            "quote_en": "Excessive forward translation of the talus (>8–10 mm, or >1 cm compared to the contralateral side) or a soft endpoint indicates laxity or rupture of the ATFL."
+          }
+        ],
+        "limitations_en": [
+          {
+            "source": "sp_ankle_sprain",
+            "quote_en": "This test is most specific for ATFL injuries but may yield false negatives acutely due to pain and muscle spasm."
+          }
+        ],
+        "supports_condition_ids": [
+          {
+            "source": "sp_ankle_sprain",
+            "quote_en": "Approximately 70% of lateral ankle sprains involve injury to the ATFL, often in isolation."
+          }
+        ]
+      },
+      "review_status": "draft"
+    }
+  ]
+}

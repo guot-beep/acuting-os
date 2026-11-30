@@ -1,7 +1,7 @@
 {
   "note": "D12 臨床資料契約凍結基準。additive-only:欄位可加,不准改名/改型別/移除。",
   "frozen_at": "2026-08-27",
-  "updated_at": "2026-11-02",
+  "updated_at": "2026-11-30",
   "rebaseline_history": [],
   "schema": {
     "patients": {
@@ -484,6 +484,7 @@
         "careContexts": "array",
         "clinicSite": "string",
         "displayCode": "string",
+        "formerPatientCodes": "array",
         "categoryPrimary": "string",
         "categorySecondary": "array",
         "caseHighlight": "string",
@@ -537,6 +538,8 @@
         "symptomLinks": "array",
         "herbLinks": "array",
         "avsSnapshots": "array",
+        "examFindings": "array",
+        "referralDecision": "object",
         "cycleDay": "number",
         "fertilityPhase": "string",
         "workflowLink": "string",
@@ -599,6 +602,7 @@
       "case": {
         "id": "string",
         "patientCode": "string",
+        "formerPatientCodes": "array",
         "caseTitle": "string",
         "caseCategory": "string",
         "status": "string",
@@ -702,6 +706,8 @@
         "outcomeVerdict": "string",
         "outcomeMetrics": "array",
         "lifestyleFactors": "array",
+        "examFindings": "array",
+        "referralDecision": "object",
         "adverseEvents": "array",
         "avsSnapshots": "array",
         "effectDurationDays": "string",
@@ -799,6 +805,14 @@
         "changeSinceLast": "string",
         "notes": "string"
       },
+      "soap.examFindings": {
+        "id": "string",
+        "examId": "string",
+        "nameText": "string",
+        "result": "string",
+        "side": "string",
+        "note": "string"
+      },
       "soap.adverseEvents": {
         "id": "string",
         "eventId": "string",
@@ -815,6 +829,7 @@
       }
     },
     "classify": {
+      "case.formerPatientCodes": "scalar_array",
       "case.raceEthnicity": "scalar_array",
       "case.previousTreatment": "scalar_array",
       "case.icpcChapters": "scalar_array",
@@ -843,6 +858,7 @@
       "soap.outcomeMetricLinks": "scalar_array",
       "soap.outcomeMetrics": "captured",
       "soap.lifestyleFactors": "captured",
+      "soap.examFindings": "captured",
       "soap.adverseEvents": "captured",
       "soap.avsSnapshots": "passthrough_no_whitelist"
     },

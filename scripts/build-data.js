@@ -209,6 +209,10 @@ const knowledge = {
   // Structured safety layer (2026-08-08). Canonical red flags live here as
   // records with tier + evidence; the card arrays below are presentation.
   redFlagRegistry: readJson("data/pathology/red_flag_registry.json"),
+  // D38 第 1 期(Ting 2026-11-25「Approve D38」):西醫檢查卡 exam.* 與紅旗組合 rfp.*。
+  // 整份帶進來(含 sources 表與詞彙),畫面與 js/exam-check.js 讀同一份 —— 不重塑副本。
+  clinicalExams: readJson("data/exams/clinical_exams.json"),
+  redFlagPatterns: readJson("data/pathology/red_flag_patterns.json"),
   // Initial-intake minimum dataset (2026-08-09). Self-reported race/ethnicity
   // checkboxes are rendered from this list at runtime — see
   // docs/INTAKE_MINIMUM_DATASET_AUDIT.md — instead of being hard-coded into
@@ -397,7 +401,7 @@ const KNOWLEDGE_PARTS = {
   ],
   rx: ["formulas", "formulaHdiReview"],
   mm: ["herbs", "herbPairs", "herbPairRelations", "herbUrlMap"],
-  dx: ["conditionCanon", "tdisRegistry", "redFlagRegistry", "conditions"],
+  dx: ["conditionCanon", "tdisRegistry", "redFlagRegistry", "conditions", "clinicalExams", "redFlagPatterns"],
   pat: ["patternLibrary", "patternRegistry", "tcmPatternCanon", "symptoms", "comparisons"],
 };
 {

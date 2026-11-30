@@ -8610,3 +8610,47 @@ html { scroll-padding-top: 92px; }
 .ps-imp-rows li.is-bad { color: var(--warn); }
 .ps-imp-rows small { color: var(--muted); }
 .ps-imp-preview > button { justify-self: start; }
+
+
+/* D38 第 1 期:SOAP 西醫檢查區、紅旗框、轉診決定 */
+.soap-exam-idle, .soap-exam-hint, .soap-exam-missing { margin: 2px 0; color: var(--muted); }
+.soap-exam-missing { color: var(--warn); }
+.soap-exam-suggest-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 4px 0; font-size: .82rem; }
+.soap-exam-suggest-group small { color: var(--muted); }
+.soap-exam-suggest-group button { font-size: .78rem; padding: 2px 8px; }
+.soap-exam-rows { display: grid; gap: 6px; margin: 6px 0; }
+.soap-exam-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr) auto; gap: 6px; align-items: center; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 8px; padding: 6px 8px; }
+.soap-exam-row .soap-exam-name { font-size: .84rem; min-width: 0; }
+.soap-exam-row .soap-exam-name small { color: var(--muted); }
+.soap-exam-row select, .soap-exam-row input { min-width: 0; }
+.soap-exam-howto { grid-column: 1 / -1; font-size: .8rem; }
+.soap-exam-howto summary { cursor: pointer; color: var(--accent-dark); }
+.soap-exam-howto dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 4px 0 0; }
+.soap-exam-howto dt { color: var(--muted); }
+.soap-exam-howto dd { margin: 0; line-height: 1.45; }
+.soap-exam-add { font-size: .82rem; }
+@media (max-width: 640px) {
+  .soap-exam-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .soap-exam-row .soap-exam-name { grid-column: 1 / -1; }
+  .soap-exam-row input[data-role="note"] { grid-column: 1 / 3; }
+}
+.soap-redflag { margin: 6px 0; border-radius: 8px; padding: 6px 12px 8px; font-size: .82rem; border: 1px solid var(--line, rgba(0,0,0,.12)); }
+.soap-redflag h4 { margin: 2px 0 4px; font-size: .88rem; }
+.soap-redflag h4 small { font-weight: 400; margin-left: 8px; }
+.soap-redflag ul { margin: 2px 0 4px 1.1em; padding: 0; }
+.soap-redflag p { margin: 2px 0; }
+.soap-redflag .rf-met small, .soap-redflag-src, .soap-redflag-note { color: var(--muted); }
+.soap-redflag-full { border: 2px solid var(--warn); background: #fbefea; }
+.soap-redflag-full h4 { color: var(--warn); }
+.soap-redflag-partial { border-style: dashed; }
+.soap-referral { border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 8px; padding: 6px 12px 8px; }
+.soap-referral[hidden] { display: none !important; }
+.soap-referral-basis { margin: 4px 0 6px 1.1em; padding: 0; font-size: .82rem; }
+.soap-referral-basis li { margin: 3px 0; line-height: 1.45; }
+.soap-referral-emergency_referral b, .soap-referral-urgent_referral b { color: var(--warn); }
+.soap-referral-note { margin: 0; color: var(--muted); }
+.soap-referral-choice { display: flex; flex-wrap: wrap; gap: 4px 14px; border: 0; padding: 0; margin: 4px 0; }
+.soap-referral-choice legend { font-weight: 600; font-size: .84rem; padding: 0; margin-bottom: 2px; }
+.soap-referral-choice label { display: inline-flex; align-items: center; gap: 4px; font-size: .84rem; }
+.soap-exam-view ul { margin: 2px 0 4px 1.1em; padding: 0; }
+.soap-exam-view .exam-positive strong { color: var(--warn); }

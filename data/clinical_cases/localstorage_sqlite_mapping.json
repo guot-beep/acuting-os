@@ -35,10 +35,10 @@
     "validation": "every destination table.column is asserted to exist in schema.sql before this file is written"
   },
   "counts": {
-    "total_fields": 117,
+    "total_fields": 130,
     "by_status": {
-      "mapped": 103,
-      "no_destination_yet": 14
+      "mapped": 113,
+      "no_destination_yet": 17
     }
   },
   "status_meanings": {
@@ -1177,7 +1177,8 @@
       "nullable": true,
       "data_loss_risk": "none",
       "status": "mapped"
-    },    {
+    },
+    {
       "source_scope": "case",
       "source_field": "formerPatientCodes",
       "destination": "(NO DESTINATION)",
@@ -1186,7 +1187,6 @@
       "data_loss_risk": "low",
       "status": "no_destination_yet"
     },
-
     {
       "source_scope": "case",
       "source_field": "categoryPrimary",
@@ -1222,6 +1222,24 @@
       "nullable": true,
       "data_loss_risk": "none",
       "status": "mapped"
+    },
+    {
+      "source_scope": "soap",
+      "destination": "(NO DESTINATION)",
+      "nullable": null,
+      "data_loss_risk": "high",
+      "status": "no_destination_yet",
+      "source_field": "examFindings",
+      "transformation": "D38 第 1 期(2026-11-30):每診的西醫檢查結果陣列 {id, examId(exam.*), nameText, result(''|positive|negative|equivocal|not_done), side(''|L|R|B), note}。'' 與 not_done 是兩回事(D4),遷移不得合併。去處表未設計(將來 visit_exam_findings[],parent visit_id)。"
+    },
+    {
+      "source_scope": "soap",
+      "destination": "(NO DESTINATION)",
+      "nullable": null,
+      "data_loss_risk": "high",
+      "status": "no_destination_yet",
+      "source_field": "referralDecision",
+      "transformation": "D38 第 1 期(2026-11-30):轉診決定物件 {status(''|referred|asked_preceptor|not_now), reasonText, basisIds[](exam.*/rfp.*), decidedAt}。status '' = 還沒決定,不是「不用轉」。去處欄位未設計。"
     }
   ],
   "residual_gaps": {

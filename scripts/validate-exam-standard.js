@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+/**
+ * validate-exam-standard.js — 西醫檢查卡 exam.* 的資料閘門(D38 第 1 期,設計 §3.1 / §7)。
+ *
+ * 擋什麼(全部機器擋,不加規則文字):
+ *   - 必填:id / 名稱 / 篩什麼 / 怎麼做 / 陽性長什麼樣,中英都要
+ *   - procedure_en、positive_finding_en 一定要有 field_sources(逐字引句);limitations/cautions 有寫就要有
+ *   - accuracy 有數字 → 要有來源 + 引句,而且數字本身要出現在引句裡(不准抄錯或自己算)
+ *   - if_positive:null 或「有來源」;action_tier 只有在 tier_basis 的引句寫了時效字眼時才准填
+ *   - supports_condition_ids 指到存在、沒退役的 cond.*
+ *   - curriculum_refs 是 swcs2_lab#1–50,同一項不重複
+ *   - _zh 欄位不准出現「確診/診斷為」
+ *
+ * 用法:node scripts/validate-exam-standard.js [--json] [--self-test]
+ *   --json 印計數給 check-validation-ratchet.js(exam_unsourced_referral 等)
+ *   --self-test 對記憶體裡的壞副本跑一遍,每種破壞都必須被抓到(不寫任何檔)
+ */
+"use strict";
+const L = require("./lib/sourced-quote-checks.js");
+
+const REQUIRED = ["name_en", "name_zh", "screens_for_en", "screens_for_zh", "procedure_en", "procedure_zh", "positive_finding_en", "positive_finding_zh", "exam_type", "region"];
+const PAIRS = ["name", "screens_for", "procedure", "positive_finding", "limitations", "cautions"];
+const SOURCED = ["procedure_en", "positive_finding_en"];
+const STATUSES = ["draft", "source_checked", "clinically_reviewed"];
+
+function validate(file, conds) {
+  const errors = [];
+  const fail = (m) => errors.push(m);
+  const sources = file.sources || {};
+  const vocab = file.action_tier_vocabulary || {};
+  L.checkSourcesTable(sources, "clinical_exams", fail);
+  const seen = new Set();
+  const labs = new Map();
+  const stats = { cards: 0, if_positive_sourced: 0, if_positive_null: 0, tier_set: 0, accuracy_numeric: 0, supports_cond: 0, curriculum_refs: 0, exam_unsourced_referral: 0 };
+  for (const e of file.records || []) {
+    stats.cards++;
+    const w = e.id || "(沒有 id)";
+    if (!/^exam\.[a-z0-9_]+$/.test(String(e.id || ""))) fail(`${w}: id 必須是 exam.<小寫_底線>`);
+    if (seen.has(e.id)) fail(`${w}: id 重複`);
+    seen.add(e.id);
+    for (const k of REQUIRED) if (!String(e[k] || "").trim()) fail(`${w}: 缺 ${k}`);
+    for (const p of PAIRS) {
+      const en = String(e[`${p}_en`] || "").trim(), zh = String(e[`${p}_zh`] || "").trim();
+      if (!!en !== !!zh) fail(`${w}: ${p}_en 與 ${p}_zh 只有一邊有內容(雙語要成對)`);
+    }
+    if (!STATUSES.includes(e.review_status)) fail(`${w}: review_status 不在詞彙內`);
+    const fs_ = e.field_sources || {};
+    for (const [k, refs] of Object.entries(fs_)) {
+      if (!Array.isArray(refs) || !refs.length) { fail(`${w}: field_sources.${k} 是空的`); continue; }
+      refs.forEach((r, i) => L.checkQuoteRef(r, sources, `${w}.field_sources.${k}[${i}]`, fail));
+    }
+    for (const k of SOURCED) if (!(fs_[k] || []).length) fail(`${w}: ${k} 沒有 field_sources(怎麼做/陽性一定要有原文引句)`);
+    for (const k of ["limitations_en", "cautions_en"]) if (String(e[k] || "").trim() && !(fs_[k] || []).length) fail(`${w}: ${k} 有內容但沒有 field_sources`);
+    // curriculum
+    const cr = Array.isArray(e.curriculum_refs) ? e.curriculum_refs : [];
+    if (!cr.length) fail(`${w}: 缺 curriculum_refs(D38 第 10 點:第一批範圍 = SWCS2 Lab 50 項)`);
+    for (const r of cr) {
+      const m = String(r).match(/^swcs2_lab#(\d+)$/);
+      if (!m || +m[1] < 1 || +m[1] > 50) fail(`${w}: curriculum_refs「${r}」格式要是 swcs2_lab#1–50`);
+      else if (labs.has(r)) fail(`${w}: ${r} 已被 ${labs.get(r)} 用掉`);
+      else labs.set(r, e.id);
+    }
+    if (cr.length) stats.curriculum_refs++;
+    // conditions
+    const sc = Array.isArray(e.supports_condition_ids) ? e.supports_condition_ids : null;
+    if (!sc) fail(`${w}: supports_condition_ids 要是陣列(可以是空的)`);
+    for (const id of sc || []) {
+      const c = conds.get(id);
+      if (!c) fail(`${w}: supports_condition_ids 指到不存在的 ${id}`);
+      else if (L.isRetired(c)) fail(`${w}: supports_condition_ids 指到已退役的 ${id}`);
+    }
+    if ((sc || []).length) stats.supports_cond++;
+    // accuracy
+    const a = e.accuracy || {};
+    const nums = ["sensitivity", "specificity", "lr_positive"].filter((k) => a[k] !== null && a[k] !== undefined && a[k] !== "");
+    if (nums.length) {
+      stats.accuracy_numeric++;
+      if (!a.source || !sources[a.source]) fail(`${w}: accuracy 有數字但來源 ${a.source} 不在 sources 表`);
+      const q = String(a.quote_en || "");
+      if (!q.trim()) fail(`${w}: accuracy 有數字但沒有引句`);
+      if (!String(a.population_zh || "").trim()) fail(`${w}: accuracy 有數字但沒有 population_zh(畫面是中文,不准只有英文)`);
+      for (const k of nums) {
+        for (const n of String(a[k]).match(/\d+(\.\d+)?/g) || []) {
+          if (!q.includes(n)) fail(`${w}: accuracy.${k}「${a[k]}」的 ${n} 不在引句裡 —— 數字必須照引句`);
+        }
+      }
+    } else if (a.source || String(a.quote_en || "").trim()) {
+      fail(`${w}: accuracy 沒有數字卻掛了來源/引句(要嘛都有、要嘛都 null)`);
+    }
+    // if_positive
+    const ip = e.if_positive;
+    if (ip === null || ip === undefined) {
+      stats.if_positive_null++;
+    } else {
+      const srcs = Array.isArray(ip.sources) ? ip.sources : [];
+      if (!srcs.length) { fail(`${w}: if_positive 沒有來源 —— 沒有來源就整個留 null`); stats.exam_unsourced_referral++; }
+      for (const s of srcs) if (!sources[s]) fail(`${w}: if_positive.sources 的 ${s} 不在 sources 表`);
+      if (!String(ip.text_zh || "").trim() || !String(ip.text_en || "").trim()) fail(`${w}: if_positive 缺 text_zh / text_en`);
+      if (L.checkTier(ip.action_tier, ip.tier_basis, vocab, sources, `${w}.if_positive`, fail)) stats.tier_set++;
+      if (ip.action_tier && !srcs.length) stats.exam_unsourced_referral++;
+      if (srcs.length) stats.if_positive_sourced++;
+    }
+    L.scanZh(e, w, fail);
+  }
+  return { errors, stats };
+}
+
+function run() {
+  const file = L.readJson("data/exams/clinical_exams.json");
+  const conds = L.conditionIndex();
+  if (process.argv.includes("--self-test")) return selfTest(file, conds);
+  const { errors, stats } = validate(file, conds);
+  if (process.argv.includes("--json")) {
+    console.log(JSON.stringify({ ...stats, errors: errors.length }, null, 2));
+    process.exit(errors.length ? 1 : 0);
+  }
+  for (const e of errors) console.log(`FAIL ${e}`);
+  console.log(`exam.* 卡 ${stats.cards} 張;SWCS2 Lab 覆蓋 ${stats.curriculum_refs}/50;連到 cond ${stats.supports_cond}/${stats.cards};` +
+    `if_positive 有來源 ${stats.if_positive_sourced}/${stats.cards}(null ${stats.if_positive_null});有分級 ${stats.tier_set}/${stats.cards};accuracy 有數字 ${stats.accuracy_numeric}/${stats.cards}`);
+  console.log(errors.length ? `validate-exam-standard: FAIL (${errors.length})` : "validate-exam-standard: PASS");
+  process.exit(errors.length ? 1 : 0);
+}
+
+function selfTest(file, conds) {
+  const clone = () => JSON.parse(JSON.stringify(file));
+  const first = (f) => f.records.find((r) => r.if_positive && r.if_positive.action_tier);
+  const cases = [
+    ["拿掉 procedure 的引句", (f) => { delete f.records[0].field_sources.procedure_en; }],
+    ["引句來源不存在", (f) => { f.records[0].field_sources.positive_finding_en[0].source = "nope"; }],
+    ["accuracy 數字跟引句不符", (f) => { const r = f.records.find((x) => x.accuracy.sensitivity); r.accuracy.sensitivity = "99%"; }],
+    ["accuracy 有數字沒來源", (f) => { const r = f.records.find((x) => x.accuracy.sensitivity); r.accuracy.source = null; }],
+    ["if_positive 沒有來源", (f) => { first(f).if_positive.sources = []; }],
+    ["分級沒有 tier_basis", (f) => { first(f).if_positive.tier_basis = null; }],
+    ["分級引句沒有時效字眼", (f) => { const r = f.records.find((x) => x.if_positive && x.if_positive.action_tier === "emergency_referral"); r.if_positive.tier_basis.quote_en = "This sign may suggest meningitis."; }],
+    ["分級不在詞彙內", (f) => { first(f).if_positive.action_tier = "very_urgent"; }],
+    ["zh 寫確診", (f) => { f.records[0].positive_finding_zh = "陽性即確診腦膜炎"; }],
+    ["cond 不存在", (f) => { f.records[0].supports_condition_ids = ["cond.__nope__"]; }],
+    ["雙語只有一邊", (f) => { f.records[0].limitations_zh = ""; }],
+    ["課程編號超出範圍", (f) => { f.records[0].curriculum_refs = ["swcs2_lab#51"]; }],
+    ["課程編號重複", (f) => { f.records[1].curriculum_refs = f.records[0].curriculum_refs.slice(); }],
+    ["引句超過 60 字", (f) => { f.records[0].field_sources.procedure_en[0].quote_en = Array(70).fill("word").join(" "); }],
+  ];
+  const base = validate(clone(), conds);
+  let bad = 0;
+  if (base.errors.length) { console.log(`SELF-TEST FAIL: 原始資料本身有 ${base.errors.length} 個錯誤`); bad++; }
+  for (const [name, mutate] of cases) {
+    const f = clone();
+    mutate(f);
+    const n = validate(f, conds).errors.length;
+    console.log(`${n ? "PASS" : "FAIL"} 負控「${name}」→ ${n} 個錯誤`);
+    if (!n) bad++;
+  }
+  console.log(bad ? `validate-exam-standard --self-test: FAIL (${bad})` : `validate-exam-standard --self-test: PASS (${cases.length} 種破壞全部抓到)`);
+  process.exit(bad ? 1 : 0);
+}
+
+if (require.main === module) run();
+module.exports = { validate };

@@ -371,6 +371,20 @@ jobs:
         run: node scripts/validate-source-freshness.js --self-test
       - name: source freshness (calendar-checked, overdue labels must be queued)
         run: node scripts/validate-source-freshness.js
+      # D38 第 1 期(2026-11-30):西醫檢查卡 exam.* 與紅旗組合 rfp.*。每句怎麼做/陽性都要附原文引句;
+      # 分級只能在來源原句本身寫了時效字眼時才准填;沒有來源的 if_positive 直接 FAIL(比棘輪 0 更嚴)。負控先跑。
+      - name: exam cards (negative controls first)
+        run: node scripts/validate-exam-standard.js --self-test
+      - name: exam cards (sourced procedure/positive, accuracy numbers match quotes, tier only from source wording)
+        run: node scripts/validate-exam-standard.js
+      - name: red-flag patterns (negative controls first)
+        run: node scripts/validate-red-flag-patterns.js --self-test
+      - name: red-flag patterns (sourced tier, sym/cond ids exist, missing condition cards listed)
+        run: node scripts/validate-red-flag-patterns.js
+      # 畫面真值表:真的 bundle + 真的 js/exam-check.js + 從 app.js 抽出來的函式。拿掉來源 → 「轉診條件未查證」(突變);
+      # 否定詞、成人病歷的「孩子」不觸發兒童組合;診前單「本次要問」真的出現;接線(位置、存檔、草稿、監聽)。
+      - name: exam / red-flag / referral render truth table (SOAP + case card + pre-shift)
+        run: node scripts/validate-exam-render.js
       # D38 第 8 點(2026-11-29):名稱是屬性、代碼是鍵。cond./drug. 的顯示名稱改了,舊名必須先在 name_history
       # (先搬再改);每列要有出處;bundle 的 aliases_en 要帶到歷史名稱(搜尋得到 PMOS)。
       # 比對基準同 UI 凍結:push 前的 tip → merge-base → HEAD~1,都問不到就 FAIL。負控先跑。

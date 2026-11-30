@@ -147,7 +147,33 @@
           "modalitiesPerformed": [],
           "symptomLinks": [],
           "herbLinks": [],
-          "avsSnapshots": []
+          "avsSnapshots": [],
+          "examFindings": [
+            {
+              "id": "examfind_fixture_1",
+              "examId": "exam.mcmurray",
+              "nameText": "",
+              "result": "positive",
+              "side": "R",
+              "note": "虛構範例"
+            },
+            {
+              "id": "examfind_fixture_2",
+              "examId": "",
+              "nameText": "虛構:手寫檢查名稱",
+              "result": "not_done",
+              "side": "",
+              "note": ""
+            }
+          ],
+          "referralDecision": {
+            "status": "asked_preceptor",
+            "reasonText": "虛構範例",
+            "basisIds": [
+              "exam.mcmurray"
+            ],
+            "decidedAt": "2026-11-30"
+          }
         },
         {
           "id": "soap.fixture.v2",

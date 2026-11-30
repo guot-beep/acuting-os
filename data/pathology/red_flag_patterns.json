@@ -1,0 +1,447 @@
+{
+  "dataset": "red_flag_patterns",
+  "version": "2026-11-30",
+  "decision": "D38 第 7 點;設計 docs/CLINICAL_WESTERN_LAYER_DESIGN.md §14.2(Ting 2026-11-25「Approve D38」)",
+  "policy": [
+    "組合型紅旗:一組症狀(與情境)同時出現就該停下來,即使還沒想到那個病。",
+    "和凍結的 Safety Layer Phase 1 並排:可以用 see_also_rf_ids 引用 rf.*,但不改它、不進它的驗證器。",
+    "每筆至少一個來源;tier 只有在 tier_basis 的原文引句本身寫了時效字眼時才准填(validate-red-flag-patterns.js 擋)。",
+    "年齡切點、決策規則只能逐字照來源;來源沒給數字就不設數字 —— 兒童/青少年只用病歷文字比對,畫面要她確認。",
+    "命中不擋存檔、不跳視窗、不自動寫進 safetyFlags(D17 §6)。",
+    "比對只看症狀卡連結與 S/O 文字;文字比對會跳過前面緊接「無/沒有/否認/no/denies」的詞,而且畫面一律標「文字提到」並附原句,由她判斷。",
+    "missing_condition_cards:懷疑的病在知識庫還沒有病症卡 —— 這是缺口清單,不是用文字假裝有卡。",
+    "年齡組只比對明確描述病人是孩童的詞(患童、男童、adolescent…),不比對「孩子/小孩/child」—— 成人病歷(尤其求子)常提到孩子。病歷沒寫明時不會命中;畫面另外顯示病例算出的年齡供她判斷。"
+  ],
+  "tier_vocabulary_ref": "data/pathology/red_flag_registry.json#tier_vocabulary",
+  "sources": {
+    "sp_pe": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Acute Pulmonary Embolism",
+      "authors": "Vyas V, Sankari A, Goyal A",
+      "updated": "2024-12-11",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+      "retrieved_at": "2026-11-30"
+    },
+    "medlineplus_pe": {
+      "org": "MedlinePlus",
+      "title": "Pulmonary embolus",
+      "authors": "",
+      "updated": "2025-10-21",
+      "url": "https://medlineplus.gov/ency/article/000132.htm",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_septic_hip": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Septic Arthritis of the Pediatric Hip",
+      "authors": "Vijayan V, Mabrouk A",
+      "updated": "2026-09-14",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459284/",
+      "retrieved_at": "2026-11-30"
+    },
+    "sp_scfe": {
+      "org": "StatPearls (NCBI Bookshelf)",
+      "title": "Slipped Capital Femoral Epiphysis",
+      "authors": "Johns K, Mabrouk A, Tavarez MM",
+      "updated": "2023-07-25",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538302/",
+      "retrieved_at": "2026-11-30"
+    },
+    "medlineplus_spinal_injury": {
+      "org": "MedlinePlus",
+      "title": "Spinal injury",
+      "authors": "",
+      "updated": "",
+      "url": "https://medlineplus.gov/ency/article/000029.htm",
+      "retrieved_at": "2026-11-30"
+    }
+  },
+  "records": [
+    {
+      "id": "rfp.pleuritic_chest_pain_with_leg_swelling",
+      "name_zh": "胸痛 + 小腿痛或腫",
+      "name_en": "Chest pain + calf pain or leg swelling",
+      "requires_all": [
+        {
+          "key": "chest",
+          "label_zh": "胸痛",
+          "label_en": "Chest pain",
+          "any_of_sym": [
+            "sym.chest_pain"
+          ],
+          "any_of_text": [
+            "胸痛",
+            "胸口痛",
+            "chest pain",
+            "pleuritic"
+          ],
+          "confirm_zh": "有沒有胸痛?深呼吸時會不會更痛?",
+          "prompts_partial": true,
+          "note_zh": "來源描述肺栓塞的胸痛常在深呼吸時加重 —— 要問。"
+        },
+        {
+          "key": "leg",
+          "label_zh": "小腿痛或腫",
+          "label_en": "Calf pain or leg swelling",
+          "any_of_sym": [
+            "sym.leg_swelling"
+          ],
+          "any_of_text": [
+            "小腿痛",
+            "小腿腫",
+            "腿腫",
+            "小腿脹痛",
+            "calf pain",
+            "calf swelling",
+            "leg swelling",
+            "swollen leg"
+          ],
+          "confirm_zh": "小腿有沒有痛或腫?(單側?)",
+          "prompts_partial": true
+        }
+      ],
+      "suspect_condition_ids": [
+        "cond.pulmonary_embolism",
+        "cond.deep_vein_thrombosis"
+      ],
+      "suspect_text_zh": "",
+      "missing_condition_cards": [],
+      "tier": "emergency_referral",
+      "tier_basis": {
+        "source": "medlineplus_pe",
+        "quote_en": "Go to the emergency room or call 911 or the local emergency number, if you have symptoms of a pulmonary embolus."
+      },
+      "action_zh": "MedlinePlus:有肺栓塞症狀時,去急診或打 911。",
+      "action_en": "MedlinePlus: go to the emergency room or call 911 if you have symptoms of a pulmonary embolus.",
+      "field_sources": {
+        "requires_all.chest": [
+          {
+            "source": "sp_pe",
+            "quote_en": "The most common symptoms of PE include dyspnea, pleuritic chest pain, cough, hemoptysis, presyncope, and syncope."
+          },
+          {
+            "source": "medlineplus_pe",
+            "quote_en": "Often gets worse with deep breathing"
+          }
+        ],
+        "requires_all.leg": [
+          {
+            "source": "sp_pe",
+            "quote_en": "Other examination findings include calf swelling, tenderness, erythema, palpable cords, pedal edema"
+          }
+        ]
+      },
+      "see_also_rf_ids": [],
+      "sources": [
+        "sp_pe",
+        "medlineplus_pe"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "rfp.child_hip_pain_with_fever",
+      "name_zh": "兒童髖痛 + 發燒",
+      "name_en": "Child with hip pain + fever",
+      "requires_all": [
+        {
+          "key": "child",
+          "label_zh": "病人是兒童",
+          "label_en": "Patient is a child",
+          "any_of_sym": [],
+          "any_of_text": [
+            "患童",
+            "病童",
+            "該童",
+            "此童",
+            "男童",
+            "女童",
+            "學童",
+            "幼童",
+            "歲男孩",
+            "歲女孩",
+            "pediatric patient",
+            "boy",
+            "girl",
+            "toddler"
+          ],
+          "confirm_zh": "病人是兒童嗎?(來源沒有給年齡切點,由你判斷)",
+          "prompts_partial": false
+        },
+        {
+          "key": "hip",
+          "label_zh": "髖痛",
+          "label_en": "Hip pain",
+          "any_of_sym": [],
+          "any_of_text": [
+            "髖痛",
+            "髖關節痛",
+            "髖部痛",
+            "鼠蹊痛",
+            "腹股溝痛",
+            "hip pain",
+            "groin pain"
+          ],
+          "confirm_zh": "有沒有髖部或鼠蹊痛?",
+          "prompts_partial": false
+        },
+        {
+          "key": "fever",
+          "label_zh": "發燒",
+          "label_en": "Fever",
+          "any_of_sym": [
+            "sym.fever"
+          ],
+          "any_of_text": [
+            "發燒",
+            "發熱",
+            "fever",
+            "febrile"
+          ],
+          "confirm_zh": "有沒有發燒?",
+          "prompts_partial": false
+        }
+      ],
+      "suspect_condition_ids": [],
+      "suspect_text_zh": "兒童髖關節化膿性關節炎",
+      "suspect_text_en": "Septic arthritis of the pediatric hip",
+      "missing_condition_cards": [
+        "Septic arthritis of the pediatric hip"
+      ],
+      "tier": "emergency_referral",
+      "tier_basis": {
+        "source": "sp_septic_hip",
+        "quote_en": "Septic arthritis represents an orthopedic emergency"
+      },
+      "action_zh": "StatPearls:化膿性關節炎是骨科急症;兒童常見發燒、髖痛、跛行或拒絕負重。照顧者應帶有這些表現的孩子及時就醫。",
+      "action_en": "StatPearls: septic arthritis is an orthopedic emergency; children often present with fever, hip pain, limp, or refusal to bear weight, and should be evaluated promptly.",
+      "field_sources": {
+        "requires_all.hip": [
+          {
+            "source": "sp_septic_hip",
+            "quote_en": "Children often present with fever, hip pain, limp, or refusal to bear weight."
+          }
+        ],
+        "requires_all.fever": [
+          {
+            "source": "sp_septic_hip",
+            "quote_en": "Children often present with fever, hip pain, limp, or refusal to bear weight."
+          }
+        ],
+        "action_en": [
+          {
+            "source": "sp_septic_hip",
+            "quote_en": "Parents and caregivers should be educated to seek prompt medical evaluation for children presenting with fever, hip pain, limping, refusal to bear weight, or restricted hip movement."
+          }
+        ]
+      },
+      "see_also_rf_ids": [],
+      "sources": [
+        "sp_septic_hip"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "rfp.adolescent_hip_or_knee_pain_with_limp",
+      "name_zh": "青少年髖/大腿/膝痛 + 跛行或無法負重",
+      "name_en": "Adolescent with hip, thigh or knee pain + limp or inability to bear weight",
+      "requires_all": [
+        {
+          "key": "young",
+          "label_zh": "病人是青春期前後的孩子、青少年或年輕成人",
+          "label_en": "Pre-adolescent, adolescent or young adult",
+          "any_of_sym": [],
+          "any_of_text": [
+            "患童",
+            "病童",
+            "該童",
+            "此童",
+            "男童",
+            "女童",
+            "學童",
+            "幼童",
+            "歲男孩",
+            "歲女孩",
+            "pediatric patient",
+            "boy",
+            "girl",
+            "toddler",
+            "青少年",
+            "國中生",
+            "高中生",
+            "adolescent",
+            "teenager"
+          ],
+          "confirm_zh": "病人是青春期前後的孩子或青少年嗎?(來源沒有給年齡切點,由你判斷)",
+          "prompts_partial": false
+        },
+        {
+          "key": "pain",
+          "label_zh": "髖、大腿或膝痛(沒有外傷)",
+          "label_en": "Atraumatic hip, thigh or knee pain",
+          "any_of_sym": [
+            "sym.knee_pain"
+          ],
+          "any_of_text": [
+            "髖痛",
+            "髖關節痛",
+            "大腿痛",
+            "膝痛",
+            "膝蓋痛",
+            "鼠蹊痛",
+            "hip pain",
+            "thigh pain",
+            "knee pain",
+            "groin pain"
+          ],
+          "confirm_zh": "有沒有髖、大腿或膝蓋痛?",
+          "prompts_partial": false
+        },
+        {
+          "key": "limp",
+          "label_zh": "跛行或無法負重",
+          "label_en": "Limp or inability to bear weight",
+          "any_of_sym": [],
+          "any_of_text": [
+            "跛",
+            "一拐一拐",
+            "不能負重",
+            "無法負重",
+            "不敢踩",
+            "limp",
+            "limping",
+            "unable to bear weight",
+            "cannot bear weight",
+            "can't bear weight"
+          ],
+          "confirm_zh": "走路會不會跛?能不能用那隻腳撐體重?",
+          "prompts_partial": false
+        }
+      ],
+      "suspect_condition_ids": [],
+      "suspect_text_zh": "股骨頭骨骺滑脫(SCFE)",
+      "suspect_text_en": "Slipped capital femoral epiphysis (SCFE)",
+      "missing_condition_cards": [
+        "Slipped capital femoral epiphysis"
+      ],
+      "tier": "urgent_referral",
+      "tier_basis": {
+        "source": "sp_scfe",
+        "quote_en": "Urgent pediatric orthopedic consultation for definitive management should be prioritized."
+      },
+      "action_zh": "StatPearls:青春期前後、青少年或年輕成人出現沒有外傷的髖、大腿或膝痛,尤其合併跛行或無法負重,一定要想到 SCFE;應優先安排兒童骨科急會診。",
+      "action_en": "StatPearls: always consider SCFE in a pre-adolescent, adolescent or young adult with atraumatic hip, thigh or knee pain, particularly with limping or inability to bear weight; urgent pediatric orthopedic consultation should be prioritized.",
+      "field_sources": {
+        "requires_all.young": [
+          {
+            "source": "sp_scfe",
+            "quote_en": "The clinician should always consider SCFE in a pre-adolescent, adolescent, or young adult patient with a complaint of atraumatic hip, thigh, or knee pain, particularly if associated with limping or inability to bear weight."
+          }
+        ],
+        "requires_all.pain": [
+          {
+            "source": "sp_scfe",
+            "quote_en": "The clinician should always consider SCFE in a pre-adolescent, adolescent, or young adult patient with a complaint of atraumatic hip, thigh, or knee pain, particularly if associated with limping or inability to bear weight."
+          }
+        ],
+        "requires_all.limp": [
+          {
+            "source": "sp_scfe",
+            "quote_en": "The clinician should always consider SCFE in a pre-adolescent, adolescent, or young adult patient with a complaint of atraumatic hip, thigh, or knee pain, particularly if associated with limping or inability to bear weight."
+          }
+        ]
+      },
+      "see_also_rf_ids": [],
+      "sources": [
+        "sp_scfe"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "rfp.neck_pain_after_head_or_neck_injury",
+      "name_zh": "頭頸部外傷後頸痛",
+      "name_en": "Neck pain after a head or neck injury",
+      "requires_all": [
+        {
+          "key": "injury",
+          "label_zh": "頭部或頸部受過外傷",
+          "label_en": "Head or neck injury",
+          "any_of_sym": [],
+          "any_of_text": [
+            "頭部外傷",
+            "撞到頭",
+            "頭撞",
+            "頸部外傷",
+            "脖子受傷",
+            "車禍",
+            "摔倒",
+            "跌倒",
+            "腦震盪",
+            "head injury",
+            "hit his head",
+            "hit her head",
+            "hit their head",
+            "neck injury",
+            "car accident",
+            "motor vehicle",
+            "concussion",
+            "a fall",
+            "fell down",
+            "slipped and fell"
+          ],
+          "confirm_zh": "最近頭部或頸部有沒有受過外傷(車禍、跌倒、撞到頭)?",
+          "prompts_partial": true
+        },
+        {
+          "key": "neck",
+          "label_zh": "頸痛或頸僵",
+          "label_en": "Neck pain or stiff neck",
+          "any_of_sym": [
+            "sym.neck_pain"
+          ],
+          "any_of_text": [
+            "頸痛",
+            "脖子痛",
+            "頸部痛",
+            "頸僵",
+            "脖子僵",
+            "neck pain",
+            "stiff neck"
+          ],
+          "confirm_zh": "外傷後有沒有頸痛或頸僵?",
+          "prompts_partial": false
+        }
+      ],
+      "suspect_condition_ids": [],
+      "suspect_text_zh": "脊髓損傷(頸椎)",
+      "suspect_text_en": "Spinal cord injury (cervical)",
+      "missing_condition_cards": [
+        "Cervical spine / spinal cord injury"
+      ],
+      "tier": "emergency_referral",
+      "tier_basis": {
+        "source": "medlineplus_spinal_injury",
+        "quote_en": "Call the local emergency number (such as 911) if you think someone has a spinal cord injury."
+      },
+      "action_zh": "MedlinePlus:懷疑脊髓損傷就打急救電話(例如 911);除非有立即危險,不要移動病人。",
+      "action_en": "MedlinePlus: call the local emergency number (such as 911) if you think someone has a spinal cord injury; do not move the person unless there is urgent danger.",
+      "field_sources": {
+        "requires_all.neck": [
+          {
+            "source": "medlineplus_spinal_injury",
+            "quote_en": "Stiff neck, headache, or neck pain"
+          }
+        ],
+        "action_en": [
+          {
+            "source": "medlineplus_spinal_injury",
+            "quote_en": "Do not move the person unless there is urgent danger."
+          }
+        ]
+      },
+      "see_also_rf_ids": [],
+      "sources": [
+        "medlineplus_spinal_injury"
+      ],
+      "review_status": "draft"
+    }
+  ]
+}

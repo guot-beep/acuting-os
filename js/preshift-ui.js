@@ -67,6 +67,12 @@
         if (!IC || !K) return null;
         return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [] });
       },
+      // D38 第 1 期:上次陽性檢查 / 紅旗組合 → 本次要問。模組沒載入 → 回 [],這段不出現。
+      examQuestions: (last) => {
+        const EC = window.AcuTingExamCheck, K = globalThis.ACUTING_KNOWLEDGE;
+        if (!EC || !K || !last) return [];
+        return EC.previsitQuestions(K, last);
+      },
     });
   }
   // 命名標準:★ CODE · ID · F39(後面接病名 CC,跟 OneNote 頁名同一把鑰匙)

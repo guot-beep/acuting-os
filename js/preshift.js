@@ -243,6 +243,12 @@
     const when = str(last.visitDate) || "上次";
     const src = (field) => `${when} SOAP「${field}」`;
     d.ask.unshift(...(str(last.referralOrSupervisorQuestion).trim() ? [{ text: str(last.referralOrSupervisorQuestion).trim(), source: src("問 preceptor"), kind: "preceptor" }] : []));
+    // D38 第 1 期:上次陽性的檢查 / 紅旗組合 → 「轉了嗎?」「確認:…」。排在最前面(在看病人之前就提醒)。
+    // opts.examQuestions(last) 由 js/exam-check.js previsitQuestions 算;沒給(模組沒載入)→ 這段不出現,不假裝比對過。
+    if (typeof o.examQuestions === "function") {
+      const eq = arr(o.examQuestions(last)).map((q) => ({ text: str(q.text), source: q.kind && q.kind.indexOf("rfp") === 0 ? src("S/O 與症狀卡") + " × 紅旗組合" : src("西醫檢查"), kind: str(q.kind), level: "high" })).filter((q) => q.text);
+      d.ask.unshift(...eq);
+    }
     for (const ev of arr(last.adverseEvents)) add(d.ask, `上次的不良反應現在如何:${str(ev.nameText || ev.eventId)}${ev.severity ? "(" + ev.severity + ")" : ""}`, src("不良事件"));
     for (const m of arr(last.outcomeMetrics)) {
       if (!m || m.valueNumber === undefined || m.valueNumber === null || m.valueNumber === "") continue;

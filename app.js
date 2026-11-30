@@ -1800,6 +1800,23 @@ soapForm.addEventListener("submit", saveSoapFromForm);
 // D38 第 0 期:處方欄下方即時交互檢查 —— 方劑/中藥/西藥選單一變就重算(不擋存檔、不跳視窗)
 soapForm.addEventListener("linkpicker:change", (e) => {
   if (["formulaLinks", "herbLinks", "medicationLinks"].includes(e.target?.name)) updateSoapInteractionHits();
+  if (e.target?.name === "symptomLinks") updateSoapExamDerived();
+});
+// D38 第 1 期:S/O 文字改了 → 重算紅旗組合與建議(防抖);檢查列與轉診決定改了 → 立即重算轉診依據。
+soapForm.addEventListener("input", (e) => {
+  if (["subjective", "objective"].includes(e.target?.name)) scheduleSoapExamDerived();
+});
+soapForm.addEventListener("change", (e) => {
+  const t = e.target;
+  if (!t) return;
+  if (t.id === "soapExamAddSelect") { const v = t.value; t.value = ""; if (v) addSoapExamRow(v); return; }
+  if (t.closest?.(".soap-exam-row") || t.name === "referralDecisionStatus") updateSoapExamDerived();
+});
+soapForm.addEventListener("click", (e) => {
+  const add = e.target?.closest?.("[data-add-exam]");
+  if (add) { addSoapExamRow(add.dataset.addExam); return; }
+  const rm = e.target?.closest?.('.soap-exam-row [data-role="remove"]');
+  if (rm) { rm.closest(".soap-exam-row").remove(); updateSoapExamDerived(); }
 });
 // FIX A — throttled draft autosave (see wireDraftAutosave near openCaseEditor/
 // openSoapEditor for the read/restore/clear side of this).
@@ -6620,6 +6637,34 @@ function normalizeSoapNote(value) {
             notes: String(f.notes || "")
           }))
       : [],
+    // D38 第 1 期 —— 西醫檢查結果(設計 §5)。result 五態:'' 沒記 / positive / negative / equivocal / not_done;
+    // '' 跟 not_done 是兩回事(D4)。objective 自由文字不動、也不自動解析。
+    // 詞彙寫成字面陣列而不是引用常數:normalizeSoapNote 在開機期(loadClinicalCases)就會跑,
+    // 檔案後段才宣告的 const 會撞 TDZ(見記憶「開機期守門撞 TDZ 會靜默失效」)。
+    // 不 carry-forward:新的一診一律從空白開始(跟舌脈、療效同一條規則)。
+    examFindings: Array.isArray(value.examFindings)
+      ? value.examFindings
+          .filter((f) => f && (String(f.examId || "").trim() || String(f.nameText || "").trim()))
+          .map((f) => ({
+            id: String(f.id || createId("examfind")),
+            examId: String(f.examId || "").trim(),
+            nameText: String(f.nameText || "").trim(),
+            result: ["", "positive", "negative", "equivocal", "not_done"].includes(String(f.result || "")) ? String(f.result || "") : "",
+            side: ["", "L", "R", "B"].includes(String(f.side || "")) ? String(f.side || "") : "",
+            note: String(f.note || "")
+          }))
+      : [],
+    // 轉診決定(設計 §5、§14.3):status '' = 還沒決定(不是「不用轉」)。basisIds = 存檔當下需要決定的
+    // 陽性檢查 / 紅旗組合 id,事後回看才知道當時是根據什麼做的決定。
+    referralDecision: (() => {
+      const d = value.referralDecision && typeof value.referralDecision === "object" ? value.referralDecision : {};
+      return {
+        status: ["", "referred", "asked_preceptor", "not_now"].includes(String(d.status || "")) ? String(d.status || "") : "",
+        reasonText: String(d.reasonText || ""),
+        basisIds: Array.isArray(d.basisIds) ? d.basisIds.map(String).filter(Boolean) : [],
+        decidedAt: String(d.decidedAt || "")
+      };
+    })(),
     // D17 — adverse events / treatment tolerance, linked to the visit where
     // REPORTED (may be the visit after the causing treatment — onsetText
     // carries that). Maps to visit_adverse_events.
@@ -7441,6 +7486,240 @@ function updateSoapInteractionHits() {
   const box = document.getElementById("soapInteractionHits");
   if (!box) return;
   box.innerHTML = soapInteractionHitsHtml(clinicalCases.find((c) => c.id === selectedCaseId), soapForm);
+}
+
+/* SOAP 西醫檢查區 + 紅旗框 + 轉診決定(D38 第 1 期,Ting 2026-11-25 核准「Approve D38」;設計 §5、§6、§14.3)。
+ * 計算全在 js/exam-check.js(純函式,真值表 scripts/validate-exam-render.js);這裡只畫與收集。
+ * 不擋存檔、不跳視窗、紅旗不自動寫進安全旗標(D17 §6)。
+ * 查不到時使用者看到什麼(每一種都明說,不靜默):
+ *   模組或知識庫沒載入      → 三個區塊都寫「⃠ 西醫檢查模組未載入」
+ *   還沒有症狀卡/文字觸發   → 建議區一行灰字說明會出現什麼
+ *   有觸發但沒連到檢查卡    → EC.TEXT.noSuggestion(仍可手動加)
+ *   列上的 examId 查不到    → 名稱寫「⃠ 知識庫找不到這個檢查:<id>」,結果照樣保留
+ *   陽性但卡上沒寫怎麼辦    → EC.TEXT.referralUnverified;有寫但沒分級 → EC.TEXT.tierNotStated */
+function soapExamCtx() {
+  const EC = window.AcuTingExamCheck, K = globalThis.ACUTING_KNOWLEDGE;
+  return EC && K && K.clinicalExams ? { EC, K } : null;
+}
+const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
+
+function soapExamSourceLinks(list) {
+  const seen = new Set();
+  return (list || []).filter((s) => s && !seen.has(s.id) && seen.add(s.id)).map((s) => s.url
+    ? `<a href="${escapeAttribute(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.label)}</a>`
+    : `<span>${escapeHtml(s.label)}</span>`).join(" · ");
+}
+
+function soapExamHowtoHtml(e, ctx) {
+  const { EC, K } = ctx;
+  const file = K.clinicalExams;
+  const srcIds = [];
+  Object.values(e.field_sources || {}).forEach((refs) => (refs || []).forEach((r) => srcIds.push(r.source)));
+  if (e.accuracy && e.accuracy.source) srcIds.push(e.accuracy.source);
+  (e.if_positive?.sources || []).forEach((s) => srcIds.push(s));
+  const a = e.accuracy || {};
+  const acc = [a.sensitivity ? `敏感度 ${a.sensitivity}` : "", a.specificity ? `特異度 ${a.specificity}` : "", a.lr_positive ? `LR+ ${a.lr_positive}` : ""].filter(Boolean).join(" · ");
+  const ip = e.if_positive;
+  return `<details class="soap-exam-howto"><summary>怎麼做 · 陽性 · 來源</summary>
+    <dl>
+      <dt>篩什麼</dt><dd>${escapeHtml(e.screens_for_zh)}</dd>
+      <dt>怎麼做</dt><dd>${escapeHtml(e.procedure_zh)}</dd>
+      <dt>陽性</dt><dd>${escapeHtml(e.positive_finding_zh)}</dd>
+      ${e.limitations_zh ? `<dt>限制</dt><dd>${escapeHtml(e.limitations_zh)}</dd>` : ""}
+      ${e.cautions_zh ? `<dt>注意</dt><dd>${escapeHtml(e.cautions_zh)}</dd>` : ""}
+      <dt>準確度</dt><dd>${acc ? escapeHtml(acc) + (a.population_zh ? ` <small>(${escapeHtml(a.population_zh)})</small>` : "") : "來源沒有給數字"}</dd>
+      <dt>陽性之後</dt><dd>${ip ? `${escapeHtml(ip.action_tier ? EC.tierLabel(K, ip.action_tier) : EC.TEXT.tierNotStated)}${ip.context_zh ? `(${escapeHtml(ip.context_zh)})` : ""}:${escapeHtml(ip.text_zh)}` : escapeHtml(EC.TEXT.referralUnverified)}</dd>
+      <dt>來源</dt><dd>${soapExamSourceLinks(srcIds.map((id) => EC.resolveSource(file, id)))}</dd>
+    </dl></details>`;
+}
+
+function soapExamRowHtml(f, ctx) {
+  const { EC, K } = ctx;
+  const e = f.examId ? EC.examById(K, f.examId) : null;
+  const nameHtml = f.examId
+    ? (e ? `<strong>${escapeHtml(e.name_zh)}</strong> <small>${escapeHtml(e.name_en)}</small>` : `<strong>${escapeHtml(EC.TEXT.unknownExam)}:${escapeHtml(f.examId)}</strong>`)
+    : `<input data-role="nameText" value="${escapeAttribute(f.nameText || "")}" placeholder="檢查名稱(知識庫還沒有這張卡)" />`;
+  const vocab = K.clinicalExams.result_vocabulary || {};
+  const opt = (vals, cur, label) => vals.map((v) => `<option value="${escapeAttribute(v)}"${v === cur ? " selected" : ""}>${escapeHtml(label(v))}</option>`).join("");
+  return `<div class="soap-exam-row" data-row-id="${escapeAttribute(f.id || "")}" data-exam-id="${escapeAttribute(f.examId || "")}">
+    <div class="soap-exam-name">${nameHtml}</div>
+    <select data-role="result" aria-label="結果">${opt(EC.RESULTS, f.result || "", (v) => (vocab[v] ? vocab[v].zh : v))}</select>
+    <select data-role="side" aria-label="左右">${opt(EC.SIDES, f.side || "", (v) => EC.SIDE_LABELS[v])}</select>
+    <input data-role="note" value="${escapeAttribute(f.note || "")}" placeholder="備註" />
+    <button type="button" class="ghost" data-role="remove" aria-label="移除這一列">✕</button>
+    ${e ? soapExamHowtoHtml(e, ctx) : ""}
+  </div>`;
+}
+
+function collectSoapExamRows() {
+  const box = document.getElementById("soapExamRows");
+  if (!box) return [];
+  return [...box.querySelectorAll(".soap-exam-row")].map((row) => ({
+    id: row.dataset.rowId || "",
+    examId: row.dataset.examId || "",
+    nameText: (row.querySelector('[data-role="nameText"]')?.value || "").trim(),
+    result: row.querySelector('[data-role="result"]')?.value || "",
+    side: row.querySelector('[data-role="side"]')?.value || "",
+    note: (row.querySelector('[data-role="note"]')?.value || "").trim()
+  }));
+}
+
+function renderSoapExamSection(findings) {
+  const box = document.getElementById("soapExamSection");
+  if (!box) return;
+  const ctx = soapExamCtx();
+  if (!ctx) { box.innerHTML = SOAP_EXAM_MISSING_HTML; return; }
+  const { K } = ctx;
+  const exams = (K.clinicalExams.records || []).filter((e) => !ctx.EC.isRetired(e));
+  box.innerHTML = `
+    <div id="soapExamSuggest" class="soap-exam-suggest"></div>
+    <div id="soapExamRows" class="soap-exam-rows">${(findings || []).map((f) => soapExamRowHtml(f, ctx)).join("")}</div>
+    <label class="soap-exam-add">加一項檢查<select id="soapExamAddSelect">
+      <option value="">選一項…</option>
+      ${exams.map((e) => `<option value="${escapeAttribute(e.id)}">${escapeHtml(`${e.name_zh} ${e.name_en}`)}</option>`).join("")}
+      <option value="__other__">其他(自己打名稱)</option>
+    </select></label>`;
+  updateSoapExamDerived();
+}
+
+function addSoapExamRow(examId) {
+  const ctx = soapExamCtx();
+  const rows = document.getElementById("soapExamRows");
+  if (!ctx || !rows) return;
+  if (examId && rows.querySelector(`.soap-exam-row[data-exam-id="${CSS.escape(examId)}"]`)) return;   // 同一項只一列;左右在列裡選
+  rows.insertAdjacentHTML("beforeend", soapExamRowHtml({ id: createId("examfind"), examId: examId === "__other__" ? "" : examId, nameText: "", result: "", side: "", note: "" }, ctx));
+  updateSoapExamDerived();
+}
+
+function soapExamInputs() {
+  const val = (n) => String(soapForm?.elements[n]?.value || "");
+  return { symIds: splitList(val("symptomLinks")), text: [val("subjective"), val("objective")].join("\n") };
+}
+
+function soapRedFlagHtml(hits, ctx) {
+  const { EC, K } = ctx;
+  const pf = K.redFlagPatterns || { sources: {} };
+  const viaLabel = (g) => g.via === "link" ? `${EC.TEXT.viaLink} ${g.evidence}` : `${EC.TEXT.viaText}「${g.evidence}」`;
+  return hits.map((h) => {
+    const p = h.pattern;
+    const tier = EC.tierLabel(K, p.tier) || p.tier;
+    const groups = `<ul>${h.groups.map((g) => g.matched
+      ? `<li class="rf-met">✓ ${escapeHtml(g.label_zh)} <small>${escapeHtml(viaLabel(g))}</small>${g.note_zh ? `<br><small>${escapeHtml(g.note_zh)}</small>` : ""}</li>`
+      : `<li class="rf-ask">? ${escapeHtml(g.confirm_zh)}</li>`).join("")}</ul>`;
+    const src = soapExamSourceLinks((p.sources || []).map((s) => EC.resolveSource(pf, s)));
+    if (h.status === "partial") {
+      return `<section class="soap-redflag soap-redflag-partial" data-rfp="${escapeAttribute(p.id)}"><h4>確認:${escapeHtml(p.name_zh)}<small>紅旗組合只符合一半</small></h4>${groups}<p class="soap-redflag-src">${src}</p></section>`;
+    }
+    const suspect = [...(p.suspect_condition_ids || []).map((id) => (K.conditionCanon?.records || []).find((c) => c.id === id)?.name_zh || id), p.suspect_text_zh].filter(Boolean);
+    return `<section class="soap-redflag soap-redflag-full soap-redflag-${escapeAttribute(p.tier || "none")}" data-rfp="${escapeAttribute(p.id)}">
+      <h4>🚩 ${escapeHtml(p.name_zh)}<small>${escapeHtml(tier)}</small></h4>
+      ${suspect.length ? `<p>要想到:${escapeHtml(suspect.join("、"))}</p>` : ""}
+      ${groups}
+      <p>${escapeHtml(p.action_zh)}</p>
+      <p class="soap-redflag-note"><small>${escapeHtml(EC.TEXT.rfpNotDiagnosis)} 轉診決定在 P 區。</small></p>
+      <p class="soap-redflag-src">${src}</p>
+    </section>`;
+  }).join("");
+}
+
+function soapExamSuggestHtml(sug, findings, ctx) {
+  const { EC } = ctx;
+  if (!sug.triggerCount) return `<p class="soap-exam-idle"><small>選了症狀卡(或 S/O 寫到症狀)後,這裡會列出相關病症的建議檢查。不是必做。</small></p>`;
+  if (!sug.groups.length) return `<p class="soap-exam-idle"><small>${escapeHtml(EC.TEXT.noSuggestion)}</small></p>`;
+  const have = new Set(findings.map((f) => f.examId).filter(Boolean));
+  return `<p class="soap-exam-hint"><small>建議的檢查(依症狀推出,不是必做):</small></p>` + sug.groups.map((g) => `
+    <div class="soap-exam-suggest-group"><b>${escapeHtml(g.condName)}</b>
+      <small>${escapeHtml(g.via.map((v) => v.via === "link" ? `${EC.TEXT.viaLink}:${v.symName}` : `${EC.TEXT.viaText}「${v.snippet}」`).join(";"))}</small>
+      ${g.exams.map((e) => have.has(e.id)
+        ? `<button type="button" class="ghost" disabled>✓ ${escapeHtml(e.name_zh)}</button>`
+        : `<button type="button" class="ghost" data-add-exam="${escapeAttribute(e.id)}">+ ${escapeHtml(e.name_zh)}</button>`).join("")}
+    </div>`).join("");
+}
+
+function soapReferralBasisHtml(items, ctx) {
+  const { EC, K } = ctx;
+  if (!items.length) return `<p class="soap-exam-idle"><small>這一診目前沒有陽性檢查或完整命中的紅旗組合。</small></p>`;
+  return `<p class="soap-referral-note"><small>${escapeHtml(EC.TEXT.notDiagnosis)}</small></p><ul class="soap-referral-basis">${items.map((it) => {
+    const tier = it.unverified ? EC.TEXT.referralUnverified : (it.tier ? EC.tierLabel(K, it.tier) : EC.TEXT.tierNotStated);
+    const side = it.side ? `(${EC.SIDE_LABELS[it.side] || it.side})` : "";
+    const lead = it.kind === "rfp" ? `🚩 ${it.name}` : `${it.name}${side} 陽性`;
+    return `<li class="${it.tier ? `soap-referral-${escapeAttribute(it.tier)}` : "soap-referral-untiered"}"><b>${escapeHtml(lead)}</b> — ${escapeHtml(tier)}
+      ${it.context ? `<small>(${escapeHtml(it.context)})</small>` : ""}
+      ${!it.unverified && it.text ? `<br>${escapeHtml(it.text)}` : ""}
+      ${it.sources.length ? `<br><small>${soapExamSourceLinks(it.sources)}</small>` : ""}</li>`;
+  }).join("")}</ul>`;
+}
+
+function updateSoapExamDerived() {
+  const ctx = soapExamCtx();
+  const rfBox = document.getElementById("soapRedFlagHits");
+  const sugBox = document.getElementById("soapExamSuggest");
+  const basisBox = document.getElementById("soapReferralBasis");
+  const wrap = document.getElementById("soapReferralDecision");
+  if (!ctx) {
+    if (rfBox) rfBox.innerHTML = SOAP_EXAM_MISSING_HTML;
+    if (basisBox) basisBox.innerHTML = SOAP_EXAM_MISSING_HTML;
+    if (wrap) wrap.hidden = false;
+    return;
+  }
+  const { EC, K } = ctx;
+  const inputs = soapExamInputs();
+  const findings = collectSoapExamRows();
+  const hits = EC.matchPatterns(K, inputs);
+  if (rfBox) rfBox.innerHTML = soapRedFlagHtml(hits, ctx);
+  const sug = EC.suggestExams(K, inputs);
+  if (sugBox) sugBox.innerHTML = soapExamSuggestHtml(sug, findings, ctx);
+  const details = document.getElementById("soapExamDetails");
+  if (details && (findings.length || sug.groups.length)) details.open = true;   // 只會自動打開,不會自動收起
+  const items = EC.referralItems(K, { examFindings: findings, patternHits: hits });
+  if (basisBox) basisBox.innerHTML = soapReferralBasisHtml(items, ctx);
+  if (wrap) {
+    const status = soapForm.querySelector('input[name="referralDecisionStatus"]:checked')?.value || "";
+    const reason = String(soapForm.elements.referralDecisionReason?.value || "").trim();
+    wrap.hidden = !(items.length || status || reason);                          // 已有決定就一定顯示(D4)
+    wrap.dataset.basisIds = items.map((it) => it.id).filter(Boolean).join(",");
+  }
+}
+
+let soapExamTextTimer = null;
+function scheduleSoapExamDerived() {
+  clearTimeout(soapExamTextTimer);
+  soapExamTextTimer = setTimeout(updateSoapExamDerived, 300);
+}
+
+function setSoapReferralDecisionFields(d) {
+  const v = d && typeof d === "object" ? d : {};
+  const status = String(v.status || "");
+  soapForm.querySelectorAll('input[name="referralDecisionStatus"]').forEach((r) => { r.checked = r.value === status; });
+  if (soapForm.elements.referralDecisionReason) soapForm.elements.referralDecisionReason.value = String(v.reasonText || "");
+}
+
+function collectSoapReferralDecision(current) {
+  const prev = current?.referralDecision || {};
+  const status = soapForm.querySelector('input[name="referralDecisionStatus"]:checked')?.value || "";
+  const reasonText = String(soapForm.elements.referralDecisionReason?.value || "").trim();
+  const basisIds = String(document.getElementById("soapReferralDecision")?.dataset.basisIds || "").split(",").filter(Boolean);
+  const decidedAt = !status ? "" : (status === String(prev.status || "") && prev.decidedAt ? String(prev.decidedAt) : new Date().toISOString().slice(0, 10));
+  return { status, reasonText, basisIds, decidedAt };
+}
+
+function renderSoapExamView(note) {
+  const findings = (note.examFindings || []).filter((f) => f && (f.examId || f.nameText));
+  const d = note.referralDecision || {};
+  if (!findings.length && !d.status && !d.reasonText) return "";
+  const ctx = soapExamCtx();
+  const nameOf = (f) => {
+    if (!f.examId) return f.nameText;
+    const e = ctx ? ctx.EC.examById(ctx.K, f.examId) : null;
+    return e ? e.name_zh : `⃠ 知識庫找不到這個檢查:${f.examId}`;
+  };
+  const resLabel = { "": "沒記", positive: "陽性", negative: "陰性", equivocal: "不確定", not_done: "沒做" };
+  const sideLabel = { "": "", L: "左", R: "右", B: "雙側" };
+  const decLabel = { "": "還沒決定", referred: "已轉診", asked_preceptor: "已問 preceptor", not_now: "暫不轉" };
+  return `<div class="soap-exam-view">
+    ${findings.length ? `<div><small>西醫檢查 Exam</small><ul>${findings.map((f) => `<li class="${f.result === "positive" ? "exam-positive" : ""}"><strong>${escapeHtml(nameOf(f))}</strong> ${escapeHtml(resLabel[f.result] ?? f.result)}${f.side ? `(${escapeHtml(sideLabel[f.side] || f.side)})` : ""}${f.note ? ` — ${escapeHtml(f.note)}` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${d.status || d.reasonText ? `<div><small>轉診決定 Referral</small><span>${escapeHtml([decLabel[d.status] ?? d.status, d.reasonText, d.decidedAt].filter(Boolean).join(" · "))}</span></div>` : ""}
+  </div>`;
 }
 
 /* 用藥列下方的針刺注意 + 整合旗標(D38 C 層)。20/59 張藥卡帶 acupuncture_note_zh,過去只在藥卡上看得到。
@@ -10572,6 +10851,7 @@ function renderSoapNoteCard(note) {
         ${formatNumericOutcomeMetrics(note).map(([label, val]) => `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(val)}</span></div>`).join("")}
       </div>
       ${renderLifestyleAdverseEventsView(note)}
+      ${renderSoapExamView(note)}
       <div class="soap-link-grid">
         <div><small>Western links</small><span>${escapeHtml(formatNoteList(note.westernConditionLinks))}</span></div>
         <div><small>TCM disease links</small><span>${escapeHtml(formatNoteList(note.easternDiseaseLinks))}</span></div>
@@ -10659,7 +10939,8 @@ function serializeFormDraft(form) {
   if (form.querySelector("#lifestyleFactorRows") || form.querySelector("#adverseEventRows")) {
     fields[DRAFT_ROWS_KEY] = [JSON.stringify({
       lifestyleFactors: collectLifestyleFactorRows(),
-      adverseEvents: collectAdverseEventRows()
+      adverseEvents: collectAdverseEventRows(),
+      ...(form.querySelector("#soapExamRows") ? { examFindings: collectSoapExamRows() } : {})
     })];
   }
   return fields;
@@ -10695,6 +10976,7 @@ function restoreFormDraft(form, fields) {
       const rows = JSON.parse(rowsRaw[0]);
       if (Array.isArray(rows.lifestyleFactors)) renderLifestyleFactorRows(rows.lifestyleFactors);
       if (Array.isArray(rows.adverseEvents)) renderAdverseEventRows(rows.adverseEvents);
+      if (Array.isArray(rows.examFindings)) renderSoapExamSection(rows.examFindings);
     } catch (e) {
       console.error("draft restore: repeatable rows unreadable", e);
     }
@@ -11589,6 +11871,9 @@ function openSoapEditor(note = null) {
   renderLifestyleFactorRows(data.lifestyleFactors);
   renderAdverseEventRows(data.adverseEvents);
   renderPatternDifferentialRows(data.patternDifferentials);
+  // D38 第 1 期:西醫檢查列 + 轉診決定。examFindings 不在 carry-forward 白名單裡,新的一診從空白開始。
+  renderSoapExamSection(data.examFindings || []);
+  setSoapReferralDecisionFields(data.referralDecision);
   // TCM pattern primary/secondary: same reasoning — tcmPatternPrimary and
   // tcmPatternSecondary are UI-only form fields, no such keys exist on the
   // note object itself (the note holds tcmPatternSelections instead).
@@ -11606,6 +11891,7 @@ function openSoapEditor(note = null) {
   Object.values(linkPickerControllers).forEach((c) => c.sync());  // rebuild chips from hydrated values
   revealFilledSoapExtras();
   updateSoapInteractionHits();
+  updateSoapExamDerived();
   // P1 pre-visit paste-import (docs/P1_PREVISIT_INTAKE_CONTRACT_v0.md §6.2):
   // patientPerspective has no form field yet, so a pasted intake stashes it
   // here (soapForm.dataset), read by saveSoapFromForm below. Reset on every
@@ -11625,6 +11911,7 @@ function openSoapEditor(note = null) {
       Object.values(linkPickerControllers).forEach((c) => c.sync());
       revealFilledSoapExtras();
       updateSoapInteractionHits();
+      updateSoapExamDerived();
       renderDraftBanner(soapDraftBanner, null);
     }, () => {
       clearDraft(SOAP_DRAFT_KEY);
@@ -11919,6 +12206,9 @@ function saveSoapFromForm(event) {
     outcomeMetrics,
     lifestyleFactors,
     adverseEvents,
+    // D38 第 1 期:區塊沒畫出來(任何原因)就保留既有值,絕不退回 [] —— 同 lifestyleFactors 的守則。
+    examFindings: document.getElementById("soapExamRows") ? collectSoapExamRows() : (current?.examFindings || []),
+    referralDecision: document.getElementById("soapReferralDecision") ? collectSoapReferralDecision(current) : (current?.referralDecision || {}),
     ...legacyMetricClears,
     referralOrSupervisorQuestion: (data.referralOrSupervisorQuestion || "").trim(),
     followUp: data.followUp.trim(),

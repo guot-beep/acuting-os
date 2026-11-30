@@ -968,6 +968,8 @@
             <button type="button" class="ghost wide" id="pastePrevisitBtn" data-mode-text data-bilingual="貼上診前資料" data-english="Paste pre-visit intake">貼上診前資料 Paste pre-visit intake</button>
             <label class="wide soap-section"><span class="sr-only">S 主觀 Subjective</span><textarea name="subjective" rows="5" placeholder="主訴、變化、疼痛、睡眠、情緒、消化、月經/不孕、西藥更新、red flags"></textarea></label>
             <label class="wide">症狀卡 Symptoms<textarea name="symptomLinks" rows="2" placeholder="sym.headache, sym.insomnia"></textarea></label>
+            <!-- D38 第 1 期:紅旗組合(js/exam-check.js matchPatterns)。比對症狀卡 + S/O 文字;不擋存檔、不跳視窗、不自動寫進安全旗標 -->
+            <div id="soapRedFlagHits" class="wide" aria-live="polite"></div>
           </fieldset>
 
           <fieldset class="form-section soap-o" data-nav-label="O 客觀">
@@ -977,6 +979,11 @@
             <label>舌苔 Tongue coating<input name="tongueCoating" placeholder="薄白 / 黃膩 / 少苔 / 無苔" /></label>
             <label>脈象 Pulse<input name="pulse" placeholder="浮沉遲數 / 弦滑細澀…（可分左右寸關尺）" /></label>
             <label>生命徵象 Vitals<input name="vitals" placeholder="BP 120/80、HR 72、身高/體重、體溫（選填）" /></label>
+            <!-- D38 第 1 期:西醫檢查(app.js renderSoapExamSection)。依症狀卡推出建議,不是必做;沒做不會警告 -->
+            <details class="soap-more wide soap-exam" id="soapExamDetails">
+              <summary>西醫檢查 Exam<small>依症狀建議;有記錄或有建議會自動展開</small></summary>
+              <div id="soapExamSection"></div>
+            </details>
           </fieldset>
 
           <fieldset class="form-section soap-a" data-nav-label="A 辨證">
@@ -1052,6 +1059,18 @@
             <label>醫囑 Advice<textarea name="advice" rows="2" placeholder="作息、飲食宜忌、運動、情緒調攝"></textarea></label>
             <label>下次計畫 Next follow-up<textarea name="followUp" rows="2"></textarea></label>
             <label class="wide">轉介/督導問題 Referral / supervisor question<textarea name="referralOrSupervisorQuestion" rows="2" placeholder="需要轉介、或想問督導的問題"></textarea></label>
+            <!-- D38 第 1 期:轉診決定。檢查陽性或紅旗組合完整命中才出現;已有決定就一定顯示(D4,不藏既有資料) -->
+            <div id="soapReferralDecision" class="wide soap-referral" hidden>
+              <div id="soapReferralBasis"></div>
+              <fieldset class="soap-referral-choice">
+                <legend>轉診決定 Referral decision</legend>
+                <label><input type="radio" name="referralDecisionStatus" value="" />還沒決定</label>
+                <label><input type="radio" name="referralDecisionStatus" value="referred" />已轉診</label>
+                <label><input type="radio" name="referralDecisionStatus" value="asked_preceptor" />已問 preceptor</label>
+                <label><input type="radio" name="referralDecisionStatus" value="not_now" />暫不轉</label>
+              </fieldset>
+              <label>原因/去向 Reason<textarea name="referralDecisionReason" rows="2" placeholder="暫不轉的原因;轉去哪裡"></textarea></label>
+            </div>
           </fieldset>
 
           <fieldset class="form-section soap-lifestyle" data-nav-label="生活">
@@ -1299,6 +1318,7 @@
     <script defer src="js/visit-handoff.js"></script>
     <script defer src="js/herb-inventory.js"></script>
     <script defer src="js/interaction-check.js"></script>
+    <script defer src="js/exam-check.js"></script>
     <script defer src="js/preshift.js"></script>
     <script defer src="js/rx-profile.js"></script>
     <script defer src="js/herb-dose.js"></script>
