@@ -222,6 +222,8 @@
         else if (byCode.has(code) || byFormer.has(code)) row.errors.push(`編號 ${code} 已經有病人在用 —— 活動流水號不能重複`);
         const outLabels = pickLabels(it.newCase);
         if (filled(outLabels.displayCode)) row.errors.push("活動義診病人不設顯示代號(編號就是活動流水號)");
+        const tri = str(it.newCase.outreachTriage).trim();
+        if (tri && !["red", "yellow", "green"].includes(tri)) row.errors.push(`紅旗分級只能是 red / yellow / green(收到 ${tri})`);
         delete outLabels.displayCode;
         row.errors.push(...labelErrors(outLabels, false));
         row.include = !row.errors.length && ch.createNew !== false;   // 檔案明說是活動病人:預設勾,她可以取消

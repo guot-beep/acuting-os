@@ -842,6 +842,12 @@
             <label>病例價值 ★ Highlight<select name="caseHighlight" id="caseHighlightSelect"></select></label>
             <label>看診地點 Clinic<select name="clinicSite" id="caseClinicSite"></select></label>
             <label>活動義診 Event<select name="outreachEventId" id="caseOutreachEvent"></select></label>
+            <label>活動紅旗分級 Triage<select name="outreachTriage" id="caseOutreachTriage">
+              <option value="">沒分級 —</option>
+              <option value="red">🔴 立刻停止、轉出</option>
+              <option value="yellow">🟡 緩解 + 建議 24–72 小時內就醫</option>
+              <option value="green">🟢 治療 + 注意事項</option>
+            </select></label>
             <div class="wide">
               <p class="race-ethnicity-title">次類別 ❤️ Secondary — 最多 2 個,不含主類別<small id="caseCategorySuggest" class="field-hint"></small></p>
               <div id="caseCategorySecondaryOptions" class="checkbox-group tag-checkbox-group" role="group" aria-label="Secondary categories"></div>

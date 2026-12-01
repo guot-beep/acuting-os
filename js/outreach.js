@@ -7,6 +7,7 @@
  *     放日期、地點、合作單位、團隊、時段、角色、器材、整體心得(中/英)、下次計畫。
  *   - 病人仍是一般病例:case.outreachEventId 指向活動 id,clinicSite = "outreach"。
  *     當下處置寫在 SOAP(pointsUsed / modalities / outcomes),事後反省寫在 SOAP 既有的 reflection 與 ifIneffectivePlan。
+ *   - 現場紅旗分級 case.outreachTriage(red / yellow / green,"" = 沒分級);建議就醫寫 SOAP 既有的 referralDecision。
  *   - 心得、反省、下次計畫是 Ting 的臨床判斷:這裡只存、只排版,從不生成任何一句。
  *
  * 匯入(Claude 寫不進她的雲端,只能給她檔案):
@@ -39,6 +40,64 @@
     { key: "notes", zh: "其他", en: "Other notes", kind: "long" },
   ];
   const FIELD_KEYS = FIELDS.map((f) => f.key);
+
+  // 現場紅旗分級(2026-12-01,Ting:「對於這種活動我還是要想一個紅旗……這樣子我們好知道做到什麼程度跟之後給予什麼建議」「兩個都放進系統」)。
+  // 存在病例 case.outreachTriage;"" = 沒分級(不是「🟢」)。是否建議就醫另存 SOAP 既有的 referralDecision(D38),不另開欄位。
+  const TRIAGE = [
+    { key: "red", icon: "🔴", zh: "立刻停止、轉出", en: "Stop and send out" },
+    { key: "yellow", icon: "🟡", zh: "緩解 + 建議 24–72 小時內就醫", en: "Relieve, advise care in 24–72 h" },
+    { key: "green", icon: "🟢", zh: "治療 + 注意事項", en: "Treat with aftercare" },
+  ];
+  const TRIAGE_KEYS = TRIAGE.map((t) => t.key);
+  const normalizeTriage = (v) => (TRIAGE_KEYS.includes(String(v || "")) ? String(v) : "");
+  const triageInfo = (v) => TRIAGE.find((t) => t.key === v) || null;
+
+  // 現場紅旗清單(Ting 12/01 確認放進系統)。路跑 / 運動賽事的常規醫療站分級。
+  const RED_FLAGS = {
+    red: {
+      action: "不扎針、不按摩;陪著病人,立刻叫醫療站或 911。",
+      rows: [
+        ["胸痛、胸悶、心悸、呼吸困難、突然昏倒", "心臟問題(賽事猝死的主因)"],
+        ["意識混亂、講話不清、走路不穩、抽搐", "熱中暑、低血鈉(喝太多水)、低血糖"],
+        ["頭痛加嘔吐、全身腫(手指、手錶變緊)", "運動相關低血鈉"],
+        ["皮膚發燙乾、體溫很高 / 或發抖不止、嘴唇發紫", "熱中暑 / 失溫"],
+        ["小腿或前脛劇痛、腫脹發硬,被動牽拉更痛", "腔室症候群"],
+        ["單側小腿腫痛發熱", "深部靜脈栓塞(DVT)"],
+        ["茶色或可樂色的尿、肌肉劇痛無力", "橫紋肌溶解"],
+        ["麻木或無力持續、加重,或只有單側", "神經受壓、腰椎問題"],
+        ["骨頭壓痛、不能承重走 4 步、明顯變形", "骨折(Ottawa 踝 / 足、膝規則)"],
+        ["跌倒撞頭", "腦震盪"],
+        ["糖尿病病人發抖、冒冷汗、混亂", "低血糖"],
+      ],
+    },
+    yellow: {
+      action: "只做溫和的處理(遠端穴位、輕手法);明確告訴病人要去檢查,並記錄你有說(SOAP 轉診決定)。",
+      items: [
+        "疑似半月板或韌帶:關節卡住、交鎖、打軟腿、明顯積液",
+        "骨頭上的局部痛,特別是脛骨、足部蹠骨(疲勞性骨折)",
+        "治療後沒改善或反而更腫",
+        "足底急性腫、熱、痛,走路困難",
+        "曾經心臟不舒服、近期生病還跑完",
+      ],
+    },
+    green: {
+      items: ["肌肉痠痛、抽筋、IT band、小腿、髖、下背緊繃", "治療中症狀明顯改善"],
+      aftercare: [
+        "補水和電解質,不要一次喝太多白開水",
+        "今天到明天輕度活動、保暖",
+        "如果出現腫脹加劇、麻木、茶色尿、發燒、胸痛、走不了路 → 立刻就醫",
+      ],
+    },
+    cautions: [
+      ["剛跑完、還沒吃東西、脫水、第一次扎針", "暈針風險高", "一律躺著扎,輕刺激,先問「有吃東西嗎?」"],
+      ["吃抗凝血藥、阿斯匹靈", "出血、瘀青", "不刺血、刮痧輕一點"],
+      ["可能懷孕", "禁忌穴", "先問,避開合谷、三陰交、腰骶部"],
+      ["局部麻木、感覺變差", "燙傷、刮傷感覺不到", "拔罐和刮痧要輕、時間短"],
+      ["皮膚破損、水泡、擦傷", "感染", "避開該區"],
+      ["病人轉身或換姿勢", "針痛、彎針", "先起針再轉身"],
+    ],
+    intake: ["有吃東西、喝水嗎?", "有沒有吃抗凝血藥?有沒有可能懷孕?", "治療前痛幾分?(起針後再問一次)"],
+  };
 
   const str = (v) => (v === null || v === undefined ? "" : String(v));
   const emptyData = () => ({ schema: SCHEMA, events: [] });
@@ -178,6 +237,10 @@
         outcomes: join("outcomes"),
         reflection: join("reflection"),
         ifIneffectivePlan: join("ifIneffectivePlan"),
+        triage: normalizeTriage(c.outreachTriage),
+        advice: join("advice"),
+        // 轉診決定(D38 SOAP.referralDecision):取最後一筆有寫的
+        referral: notes.map((n) => n.referralDecision || {}).filter((d) => d.status || str(d.reasonText).trim()).map((d) => ({ status: str(d.status), reasonText: str(d.reasonText) })).pop() || null,
       };
     });
   }
@@ -235,7 +298,7 @@
   }
 
   const api = {
-    STORAGE_KEY, SCHEMA, IMPORT_SCHEMA, FIELDS, FIELD_KEYS, ID_RE,
+    STORAGE_KEY, SCHEMA, IMPORT_SCHEMA, FIELDS, FIELD_KEYS, ID_RE, TRIAGE, TRIAGE_KEYS, RED_FLAGS, normalizeTriage, triageInfo,
     emptyData, normalize, normalizeEvent, validateEvent, makeEventId, addEvent, editEvent,
     previewImport, applyImport, sortEvents, casesForEvent, caseRows, complaintIndex, orphanCases, makeSession,
   };

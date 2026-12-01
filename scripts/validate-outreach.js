@@ -110,6 +110,31 @@ ok(H.isOutreachSerial("MRT-S26-01") && !H.isOutreachSerial("AQZ") && !H.isOutrea
 const regular = H.planHandoff([], [{ ref: "n1", patientCode: "AQZ", note, newCase: { caseTitle: "x" } }], { n1: { code: "AQZ", createNew: true } });
 ok(regular.rows[0].include && !regular.rows[0].outreach, "一般新病人照舊(顯示代號 + 系統編號)");
 
+// ── 5b. 現場紅旗分級(12/01)──
+ok(O.normalizeTriage("yellow") === "yellow" && O.normalizeTriage("") === "" && O.normalizeTriage("orange") === "" && O.normalizeTriage(undefined) === "", "分級只收 red / yellow / green,其他 = 沒分級");
+ok(O.TRIAGE_KEYS.join() === "red,yellow,green" && O.TRIAGE.every((t) => t.icon && t.zh && t.en), "分級詞彙三層齊全");
+ok(O.RED_FLAGS.red.rows.length >= 10 && O.RED_FLAGS.yellow.items.length && O.RED_FLAGS.green.aftercare.length && O.RED_FLAGS.cautions.length && O.RED_FLAGS.intake.length === 3, "紅旗清單四段 + 問診三題都在");
+ok(!/[A-Z]{2,}-[A-Z0-9]+-\d/.test(JSON.stringify(O.RED_FLAGS)), "紅旗清單不帶任何病人流水號(公開 repo)");
+const triCases = [
+  { id: "t1", patientCode: "TST-X99-11", outreachEventId: ev.id, outreachTriage: "yellow",
+    soapNotes: [{ visitDate: "2099-01-01", advice: "保暖", referralDecision: { status: "referred", reasonText: "建議 72 小時內就醫" } }] },
+  { id: "t2", patientCode: "TST-X99-12", outreachEventId: ev.id, outreachTriage: "bogus", soapNotes: [{ visitDate: "2099-01-01" }] },
+];
+const triRows = O.caseRows(triCases, ev.id);
+ok(triRows[0].triage === "yellow" && triRows[0].advice === "保暖" && triRows[0].referral.status === "referred" && triRows[0].referral.reasonText === "建議 72 小時內就醫", "病人列帶分級、注意事項、轉診決定(原樣)");
+ok(triRows[1].triage === "" && triRows[1].referral === null && triRows[1].advice === "", "沒分級 / 沒轉診就是空,不假定 green");
+const triItems = [
+  { ref: "t1", patientCode: "TST-X99-21", note: Object.assign({}, note, { referralDecision: { status: "referred", reasonText: "r" } }), newCase: { caseTitle: "x", outreachEventId: ev.id, outreachTriage: "red" } },
+  { ref: "t2", patientCode: "TST-X99-22", note, newCase: { caseTitle: "x", outreachEventId: ev.id, outreachTriage: "orange" } },
+];
+const triPlan = H.planHandoff([], triItems, {});
+ok(triPlan.rows[0].include && !triPlan.rows[0].errors.length, "交接檔帶合法分級可建立");
+ok(triPlan.rows[1].errors.some((e) => e.includes("紅旗分級")) && !triPlan.rows[1].include, "交接檔分級值不合法要擋並說明");
+const triMade = H.applyHandoff([], triItems, triPlan, NOW, () => "PT-T");
+ok(!triMade.some((c) => c.id === H.caseIdFor("t2")), "分級不合法的那筆沒有建立");
+const tm = triMade.find((c) => c.id === H.caseIdFor("t1"));
+ok(tm && tm.outreachTriage === "red" && tm.soapNotes[0].referralDecision.status === "referred", "建立後分級在病例、轉診決定在 SOAP");
+
 // ── 6. 接線 ──
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
@@ -127,6 +152,12 @@ ok(/clinic_site IN \('bastyr','external','home','outreach'\)/.test(fs.readFileSy
 ok(/PROTECTED_KEYS[\s\S]{0,400}"acuting-outreach-events-v1"/.test(fs.readFileSync(path.join(ROOT, "src/clinical-handler.mjs"), "utf8")), "worker:活動記錄不可 DELETE");
 ok(/OUTREACH_KEY = "acuting-outreach-events-v1"/.test(fs.readFileSync(path.join(ROOT, "scripts/pull-clinical-from-d1.js"), "utf8")), "站外備份會拉活動記錄");
 ok(O.STORAGE_KEY === "acuting-outreach-events-v1", "STORAGE_KEY");
+const ui = fs.readFileSync(path.join(ROOT, "js/outreach-ui.js"), "utf8");
+ok(/<select name="outreachTriage"[^>]*>\s*<option value="">[\s\S]*?value="red"[\s\S]*?value="yellow"[\s\S]*?value="green"/.test(html), "病例表單有紅旗分級(空 = 沒分級)");
+ok(/outreachTriage: \["red", "yellow", "green"\]\.includes\(String\(value\.outreachTriage \|\| ""\)\) \? String\(value\.outreachTriage\) : ""/.test(app), "normalizeClinicalCase 收 outreachTriage,其他值 = 空");
+ok(/outreachTriage: caseForm\.elements\.outreachTriage \? [^:]+: \(current\?\.outreachTriage \|\| ""\)/.test(app), "表單沒有分級欄時存檔保留原值");
+ok(/\$\{redFlagHtml\(\)\}/.test(ui) && /class="or-redflags"/.test(ui), "活動頁畫出現場紅旗區");
+ok(/outreach_triage TEXT CHECK \(outreach_triage IS NULL OR outreach_triage IN \('red','yellow','green'\)\)/.test(fs.readFileSync(path.join(ROOT, "data/clinical_cases/schema.sql"), "utf8")), "schema.sql 有 outreach_triage");
 
 console.log(`validate-outreach: ${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

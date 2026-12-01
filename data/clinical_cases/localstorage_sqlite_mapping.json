@@ -1180,6 +1180,15 @@
     },
     {
       "source_scope": "case",
+      "source_field": "outreachTriage",
+      "destination": "cases.outreach_triage",
+      "transformation": "as-is. 2026年12月1日 活動現場紅旗分級:red / yellow / green;\"\" = 沒分級,經 S() 轉 NULL(不是 green)。",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped"
+    },
+    {
+      "source_scope": "case",
       "source_field": "displayCode",
       "destination": "cases.display_code",
       "transformation": "as-is. 11/02 顯示代號(族群字母 + 名姓縮寫,例 AQZ),給人看的、不唯一;病人的永久鍵仍是 patientCode / patients.id。\"\" 經 S() 轉 NULL。",

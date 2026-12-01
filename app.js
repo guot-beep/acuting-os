@@ -6300,6 +6300,8 @@ function normalizeClinicalCase(value) {
     clinicSite: String(value.clinicSite || ""),             // 'bastyr' | 'external' | 'home' | 'outreach'
     // 活動義診系列(2026-11-30):病人屬於哪一場活動(js/outreach.js 的活動 id,evt.…)。"" = 不屬於活動。
     outreachEventId: String(value.outreachEventId || ""),
+    // 活動現場紅旗分級(2026-12-01):'red' | 'yellow' | 'green';"" = 沒分級(不是 green)。建議就醫寫 SOAP 的 referralDecision。
+    outreachTriage: ["red", "yellow", "green"].includes(String(value.outreachTriage || "")) ? String(value.outreachTriage) : "",
     // 11/02 Ting 的病例標題標準(取代上面的關注度 / ICPC-2,那兩個欄位留著不刪)。
     // 全部 additive、預設空 = 未確認:沒標的星星、月亮畫面上不顯示,不替她假定。
     displayCode: String(value.displayCode || ""),           // 顯示代號 族群字母+名姓縮寫(AQZ);不唯一,永久鍵仍是 patientCode
@@ -11125,6 +11127,7 @@ function openCaseEditor(item = null) {
     treatmentStage: "",
     clinicSite: "",
     outreachEventId: "",
+    outreachTriage: "",
     careContexts: [],
     caseCategory: "",
     startDate: localDateISO(),
@@ -11496,6 +11499,7 @@ function saveCaseFromForm(event) {
     clinicSite: (data.clinicSite || "").trim(),
     // 表單有活動下拉(outreach-ui.js 載入)才以表單為準;沒有就原樣保留,不因為畫面少一格而清掉
     outreachEventId: caseForm.elements.outreachEventId && caseForm.elements.outreachEventId.options.length ? String(data.outreachEventId || "").trim() : (current?.outreachEventId || ""),
+    outreachTriage: caseForm.elements.outreachTriage ? String(data.outreachTriage || "").trim() : (current?.outreachTriage || ""),
     careContexts,
     genderIdentity: (data.genderIdentity || "").trim(),
     raceEthnicity,

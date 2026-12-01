@@ -18,6 +18,8 @@
   const catLabel = (k) => { const c = (S().CASE_CATEGORIES || {})[k]; return c ? `${c.icon} ${c.zh}` : "未分類"; };
   const caseLabel = (c) => (S().caseLabelText ? S().caseLabelText(c) : "") || c.displayCode || c.patientCode;
   const pre = (t) => (t ? `<div class="or-pre">${esc(t)}</div>` : `<div class="or-empty">未填</div>`);
+  const triageBadge = (k) => { const t = O.triageInfo(k); return t ? `<span class="or-triage or-triage-${t.key}" title="${attr(t.en)}">${t.icon} ${esc(t.zh)}</span>` : ""; };
+  const REFERRAL_LABEL = { "": "還沒決定", referred: "已轉診 / 已建議就醫", asked_preceptor: "已問 preceptor", not_now: "暫不轉" };
 
   // ── 儲存 ──
   const backend = () => { const b = window.AcuTingClinicalBackend; return b && typeof b.readKey === "function" && typeof b.writeKey === "function" ? b : null; };
@@ -62,12 +64,12 @@
     const treat = [r.points ? `<div><small>配穴 Points</small>${pre(r.points)}</div>` : "",
       (r.modalities || r.technique) ? `<div><small>手法 / 處置 Modalities</small>${pre([r.technique, r.modalities].filter(Boolean).join("\n"))}</div>` : ""].join("");
     return `<article class="or-patient">
-      <header><strong>${esc(r.code)}</strong> <span>${esc(r.caseTitle)}</span>
+      <header><strong>${esc(r.code)}</strong> ${triageBadge(r.triage)} <span>${esc(r.caseTitle)}</span>
         <button type="button" class="ghost" data-or-open="${attr(r.caseId)}">打開病例 ↗</button></header>
       ${r.chiefComplaint ? `<div><small>主訴 CC</small>${pre(r.chiefComplaint)}</div>` : ""}
       <div class="or-cols">
         <div><h5>當下處置 What I did</h5>${treat || `<div class="or-empty">SOAP 還沒有處置</div>`}</div>
-        <div><h5>反應 Response</h5>${pre(r.outcomes)}</div>
+        <div><h5>反應 Response</h5>${pre(r.outcomes)}${r.advice ? `<div><small>注意事項 Advice</small>${pre(r.advice)}</div>` : ""}${r.referral ? `<div><small>轉診 Referral</small>${pre([REFERRAL_LABEL[r.referral.status] ?? r.referral.status, r.referral.reasonText].filter(Boolean).join(" · "))}</div>` : ""}</div>
         <div><h5>事後反省 Reflection</h5>${pre(r.reflection)}${r.ifIneffectivePlan ? `<div><small>下次會怎麼做 If again</small>${pre(r.ifIneffectivePlan)}</div>` : ""}</div>
       </div>
     </article>`;
@@ -104,16 +106,43 @@
     </details>`;
   }
 
+  /** 現場紅旗清單(Ting 12/01):每場活動都看得到,預設收起 */
+  function redFlagHtml() {
+    const F = O.RED_FLAGS;
+    const t = (k) => O.triageInfo(k);
+    return `<details class="or-redflags"><summary>現場紅旗 Red flags — 做到什麼程度、之後給什麼建議</summary>
+      <h5>${t("red").icon} 第一層:${esc(t("red").zh)}(我們不處理)</h5>
+      <table class="or-table"><thead><tr><th>看到什麼</th><th>可能是什麼</th></tr></thead><tbody>
+        ${F.red.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}
+      </tbody></table>
+      <p><strong>做法:</strong>${esc(F.red.action)}</p>
+      <h5>${t("yellow").icon} 第二層:${esc(t("yellow").zh)}</h5>
+      <ul>${F.yellow.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p><strong>做法:</strong>${esc(F.yellow.action)}</p>
+      <h5>${t("green").icon} 第三層:${esc(t("green").zh)}</h5>
+      <ul>${F.green.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p><strong>治療後提醒(溫柔地提醒):</strong></p>
+      <ul>${F.green.aftercare.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <h5>⚠️ 針灸和手法本身的注意(賽後跑者特別容易出事)</h5>
+      <table class="or-table"><thead><tr><th>情況</th><th>風險</th><th>怎麼做</th></tr></thead><tbody>
+        ${F.cautions.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}
+      </tbody></table>
+      <h5>📝 現場問診加三題(30 秒)</h5>
+      <ol>${F.intake.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="note">每位病人的分級記在病例表單「標籤」區的「活動紅旗分級」;有建議就醫的,寫在那一診 SOAP 的「轉診決定」。</p>
+    </details>`;
+  }
+
   function frameworkHtml() {
     return `<details class="or-framework"><summary>下一場活動的口述框架 Framework</summary>
       <ol>
         <li><strong>整場活動</strong>:${O.FIELDS.filter((f) => !/^(summary|nextPlan|notes)/.test(f.key)).map((f) => esc(f.zh)).join("、")}</li>
         <li><strong>每位病人</strong>(一位講完再換下一位,不講姓名,用活動流水號):性別 / 年齡 / 項目 → 主訴 + 部位 + 左右 → 何時開始、怎麼來 →
-          <em>治療前分數</em>(現場就問病人 0–10、哪個動作不行)→ 當下判斷 → <em>當下處置</em>(穴位、左右、手法、留針)→
-          <em>治療後分數與反應</em>(起針後再問一次 0–10)→ 溫柔地提醒注意事項 / 轉介 → <em>事後反省</em></li>
+          <em>治療前分數</em>(現場就問病人 0–10、哪個動作不行)→ 當下判斷 + <em>紅旗分級</em>(🔴 / 🟡 / 🟢)→ <em>當下處置</em>(穴位、左右、手法、留針)→
+          <em>治療後分數與反應</em>(起針後再問一次 0–10)→ 溫柔地提醒注意事項 / 有沒有建議就醫 → <em>事後反省</em></li>
         <li><strong>整場心得與下次計畫</strong>:最常見主訴各用什麼最有效、卡在哪裡、下次要帶什麼 / 改什麼 / 先備好哪幾組配穴</li>
       </ol>
-      <p class="note">病人寫成一般病例:看診地點「活動義診」+ 標籤區選這場活動;當下處置寫 SOAP 的用穴 / 處置 / 變化,事後反省寫 SOAP 的「按語」。</p>
+      <p class="note">病人寫成一般病例:看診地點「活動義診」+ 標籤區選這場活動;當下處置寫 SOAP 的用穴 / 處置 / 變化,事後反省寫 SOAP 的「按語」;紅旗分級在標籤區,建議就醫寫 SOAP 的「轉診決定」。</p>
     </details>`;
   }
 
@@ -151,6 +180,7 @@
       <p class="note">存在:${esc(storeLabel())}</p>
       ${msg.text ? `<p class="${msg.ok ? "or-ok" : "or-warn"}">${esc(msg.text)}</p>` : ""}
       ${orphans.length ? `<p class="or-warn">${orphans.length} 個病例指向不存在的活動(${esc([...new Set(orphans.map((c) => c.outreachEventId))].join("、"))})—— 請先匯入那場活動,或在病例表單改選。</p>` : ""}
+      ${redFlagHtml()}
       ${mode === "new" ? formHtml(null) : mode === "edit" && ev ? formHtml(ev) : ev ? eventHtml(ev) : `<div class="or-empty">還沒有活動。按「+ 新增活動」或匯入活動檔。</div>`}
       ${indexHtml(data)}
       ${importHtml()}
@@ -203,7 +233,7 @@
   function caseChipHtml(item) {
     if (!item || !item.outreachEventId) return "";
     const ev = eventById(item.outreachEventId);
-    return `<button type="button" class="case-clinic or-chip" data-or-goto="${attr(item.outreachEventId)}" title="打開活動頁">活動:${esc(ev ? `${ev.date} ${ev.title}` : `${item.outreachEventId}(找不到這場活動)`)}</button>`;
+    return `<button type="button" class="case-clinic or-chip" data-or-goto="${attr(item.outreachEventId)}" title="打開活動頁">活動:${esc(ev ? `${ev.date} ${ev.title}` : `${item.outreachEventId}(找不到這場活動)`)}</button>${triageBadge(item.outreachTriage)}`;
   }
   function wireCase(container) {
     container.querySelectorAll("[data-or-goto]").forEach((b) => b.addEventListener("click", () => { selected = b.dataset.orGoto; mode = "view"; window.location.hash = "#ws/outreach"; }));
@@ -215,6 +245,13 @@
     const opts = [`<option value="">不屬於活動 —</option>`, ...evs.map((e) => `<option value="${attr(e.id)}">${esc(`${e.date} ${e.title}`)}</option>`)];
     if (currentId && !evs.some((e) => e.id === currentId)) opts.push(`<option value="${attr(currentId)}">${esc(currentId)}(找不到這場活動)</option>`);
     select.innerHTML = opts.join("");
+    // 紅旗分級只對活動病人有意義:沒選活動就收起(值照留,存檔不清)。表單水合在這之後才跑,所以下一輪再看一次。
+    const triage = select.form && select.form.elements.outreachTriage;
+    const label = triage && triage.closest("label");
+    if (!label) return;
+    const sync = () => { label.hidden = !select.value && !triage.value; };
+    select.onchange = sync;
+    setTimeout(sync, 0);
   }
 
   const onRoute = () => { if (window.location.hash === "#ws/outreach") { session.load(); render(); } };
