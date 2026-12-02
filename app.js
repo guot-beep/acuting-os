@@ -8626,9 +8626,19 @@ function renderPatientHeaderBar(item) {
     .map((k) => `<span class="case-heart-chip${k === primary ? " is-primary" : ""}">${S.CASE_CATEGORIES[k].icon} ${escapeHtml(S.CASE_CATEGORIES[k].zh)}</span>`).join("");
   const suggestion = primary ? null : S.suggestCategories(item)[0];
   const chips = (list, render, empty) => list.length ? list.map(render).join("") : `<span class="case-tag-empty">${empty}</span>`;
+  // 版面(修正:2026-12-01 Ting「Continue with layout」):三排選擇按鈕在手機上佔掉將近一個畫面,而她很少改。
+  // 收成一行摘要(目前的 ★ / 🌙 / ❤️ / 地點),點開才是原本的按鈕。開合狀態記在 window(避開開機期 TDZ)。
+  const summaryChips = [
+    highlight ? `<span class="case-sum-chip">${S.CASE_HIGHLIGHTS[highlight].icon} ${escapeHtml(S.CASE_HIGHLIGHTS[highlight].zh)}</span>` : `<span class="case-sum-chip is-empty">★ 未標</span>`,
+    stage ? `<span class="case-sum-chip">${S.CASE_STAGES[stage].icon} ${escapeHtml(S.CASE_STAGES[stage].zh)}</span>` : `<span class="case-sum-chip is-empty">🌙 進度未確認</span>`,
+    hearts || `<span class="case-sum-chip is-empty">❤️ 未分類</span>`,
+    S.CLINIC_SITES[item.clinicSite] ? `<span class="case-sum-chip">${escapeHtml(S.CLINIC_SITES[item.clinicSite].zh)}</span>` : "",
+    suggestion ? `<span class="case-sum-chip is-suggest">建議 ${S.CASE_CATEGORIES[suggestion.code].icon}</span>` : "",
+  ].join("");
   return `${tabs}
     ${siblings.length > 1 ? renderPatientCrossCaseOverview(item, siblings) : ""}
-    <div class="case-tag-bar">
+    <details class="case-tag-bar"${window.__caseTagBarOpen ? " open" : ""}>
+      <summary class="case-tag-summary"><span class="case-tag-summary-chips">${summaryChips}</span><span class="case-tag-summary-edit">標籤 ▾</span></summary>
       <div class="case-tag-line"><span class="case-tag-key">★ 價值</span>
         <span class="case-tier-pick">${Object.entries(S.CASE_HIGHLIGHTS).map(([k, v]) =>
           `<button type="button" class="case-tier-btn hl-${k}" data-set-highlight="${k}" aria-pressed="${highlight === k}" title="${escapeAttribute(v.en)}">${v.icon} ${v.zh}</button>`).join("")}</span>
@@ -8647,7 +8657,7 @@ function renderPatientHeaderBar(item) {
         <button type="button" class="ghost case-tag-edit" id="editCaseTagsInline" aria-expanded="false" aria-controls="caseTagEditor">編輯標籤</button>
       </div>
       ${renderCaseTagEditor(item)}
-    </div>`;
+    </details>`;
 }
 
 // 病人總覽併進病例頁:同一位病人有兩個以上病例時,跨病例的警訊、用藥總帳、
@@ -8675,6 +8685,8 @@ function renderPatientCrossCaseOverview(item, siblings) {
 }
 
 function wirePatientHeaderBar(item) {
+  // 標籤列開合狀態:點了某個標籤會重畫,重畫後維持她剛剛的開合
+  caseDetail.querySelector(".case-tag-bar")?.addEventListener("toggle", (e) => { window.__caseTagBarOpen = e.currentTarget.open; });
   // 手機上點病人會捲到詳情;這顆(只在窄螢幕顯示)捲回列表,不用一路往上滑過整份病歷。
   document.querySelector("#caseBackToList")?.addEventListener("click", () => {
     document.querySelector("#caseListPanel")?.scrollIntoView({ block: "start" });
@@ -11684,7 +11696,11 @@ function saveCaseFromForm(event) {
   // (searched: no other patientCode equality check in app.js expects a
   // single match). Same code, same patient → confirm, don't block.
   const existingCasesForCode = clinicalCases.filter((item) => item.patientCode === nextCase.patientCode && item.id !== editingCaseId);
-  if (existingCasesForCode.length) {
+  // 修 bug(2026-12-01 版面實測抓到):這句「要開新病例嗎?」只該在「新增病例」或「把病例改到別的病人編號」時問。
+  // 原本編輯一位有兩個病例的病人時也會跳,按取消 → 剛改的整筆沒存到。
+  const editingOriginal = editingCaseId ? clinicalCases.find((item) => item.id === editingCaseId) : null;
+  const joiningAnotherPatient = !editingOriginal || String(editingOriginal.patientCode || "") !== String(nextCase.patientCode || "");
+  if (existingCasesForCode.length && joiningAnotherPatient) {
     const titles = existingCasesForCode.map((item) => item.caseTitle || item.patientCode).join("、");
     const proceed = confirm(`此代碼已有 ${existingCasesForCode.length} 筆病例（${titles}）。要為同一位病人開新病例嗎？`);
     if (!proceed) return;

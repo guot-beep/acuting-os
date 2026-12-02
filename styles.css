@@ -8759,3 +8759,25 @@ html { scroll-padding-top: 92px; }
 .al-chip { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; border: 1px solid var(--accent); border-radius: 6px; padding: 0 0.35rem; margin: 0 0.15rem 0.15rem 0; }
 .al-miss { color: var(--warn); }
 .al-skip { color: var(--muted); }
+
+/* ── 版面第一輪(2026-12-01 Ting「Continue with layout」)── */
+/* 病例頁標籤列:一行摘要,點開才是三排選擇按鈕 */
+details.case-tag-bar { display: block; padding: 0.45rem 0.7rem; }
+details.case-tag-bar[open] { display: grid; gap: 0.45rem; padding: 0.6rem 0.75rem; }
+.case-tag-summary { list-style: none; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.case-tag-summary::-webkit-details-marker { display: none; }
+.case-tag-summary-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1 1 auto; min-width: 0; }
+.case-sum-chip { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.8rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.case-sum-chip.is-empty { color: var(--muted); border-style: dashed; }
+.case-sum-chip.is-suggest { color: var(--accent); border-color: var(--accent); }
+.case-tag-summary .case-heart-chip { font-size: 0.8rem; }
+.case-tag-summary-edit { flex: 0 0 auto; font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+details.case-tag-bar[open] .case-tag-summary-edit { color: var(--muted); }
+details.case-tag-bar[open] .case-tag-summary { padding-bottom: 0.35rem; border-bottom: 1px dashed var(--line); }
+/* 病例頁標頭:手機上兩顆按鈕並排,不再各佔一整列 */
+@media (max-width: 760px) {
+  .case-detail-head .case-actions { display: flex; flex-wrap: wrap; grid-template-columns: none; }
+  .case-detail-head .case-actions > button { flex: 1 1 0; min-width: 8.5rem; }
+}
+/* 「尚未記錄 / 未填」那一行的按鈕用小尺寸,不要比內容還搶眼 */
+.case-notyet button, .case-info-missing button { font-size: 0.8rem; padding: 0.15rem 0.6rem; min-height: 0; }

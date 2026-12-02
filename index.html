@@ -34,17 +34,7 @@
       <nav class="nav-panel__body workspace-nav" aria-label="主要工作區">
         <a href="#ws/home" data-ws="home" class="nav-home" data-mode-text data-bilingual="首頁 Home" data-english="Home">首頁 Home</a>
 
-        <div class="nav-group">
-          <p class="nav-group__title" data-mode-text data-bilingual="查詢 Lookup" data-english="Lookup">查詢 Lookup</p>
-          <a href="#ws/acu" data-ws="acu" class="nav-sub" data-mode-text data-bilingual="針灸穴位 Acupoints" data-english="Acupoints">針灸穴位 Acupoints</a>
-          <a href="#ws/formula" data-ws="formula" class="nav-sub" data-mode-text data-bilingual="方劑 Formulas" data-english="Formulas">方劑 Formulas</a>
-          <a href="#ws/herb" data-ws="herb" class="nav-sub" data-mode-text data-bilingual="中藥 Materia Medica" data-english="Materia Medica">中藥 Materia Medica</a>
-          <a href="#ws/pharm" data-ws="pharm" class="nav-sub" data-mode-text data-bilingual="西藥 Pharmacology" data-english="Pharmacology">西藥 Pharmacology</a>
-          <a href="#ws/symptom" data-ws="symptom" class="nav-sub" data-mode-text data-bilingual="症狀問診 Symptoms" data-english="Symptoms">症狀問診 Symptoms</a>
-          <a href="#ws/condition" data-ws="condition" class="nav-sub" data-mode-text data-bilingual="病症圖譜 Conditions" data-english="Conditions">病症圖譜 Conditions</a>
-          <a href="#ws/comparison" data-ws="comparison" class="nav-sub" data-mode-text data-bilingual="辨證鑑別 Comparisons" data-english="Comparisons">辨證鑑別 Comparisons</a>
-        </div>
-
+        <!-- 臨床放在查詢前面(2026-12-01 版面):她每天先開今日診前單 / 病例,知識庫是查的時候才用 -->
         <div class="nav-group">
           <p class="nav-group__title" data-mode-text data-bilingual="臨床 Clinical" data-english="Clinical">臨床 Clinical</p>
           <a href="#ws/preshift" data-ws="preshift" class="nav-sub" data-mode-text data-bilingual="今日診前單 Pre-shift" data-english="Pre-shift">今日診前單 Pre-shift</a>
@@ -54,6 +44,17 @@
           <a href="#ws/journal" data-ws="journal" class="nav-sub" data-mode-text data-bilingual="臨床月誌 Journal" data-english="Clinical journal">臨床月誌 Journal</a>
           <a href="#ws/herbinv" data-ws="herbinv" class="nav-sub" data-mode-text data-bilingual="藥櫃 Inventory" data-english="Herb inventory">藥櫃 Inventory</a>
           <a href="#billingSection" class="nav-sub" data-mode-text data-bilingual="保險 Billing" data-english="Billing">保險 Billing</a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group__title" data-mode-text data-bilingual="查詢 Lookup" data-english="Lookup">查詢 Lookup</p>
+          <a href="#ws/acu" data-ws="acu" class="nav-sub" data-mode-text data-bilingual="針灸穴位 Acupoints" data-english="Acupoints">針灸穴位 Acupoints</a>
+          <a href="#ws/formula" data-ws="formula" class="nav-sub" data-mode-text data-bilingual="方劑 Formulas" data-english="Formulas">方劑 Formulas</a>
+          <a href="#ws/herb" data-ws="herb" class="nav-sub" data-mode-text data-bilingual="中藥 Materia Medica" data-english="Materia Medica">中藥 Materia Medica</a>
+          <a href="#ws/pharm" data-ws="pharm" class="nav-sub" data-mode-text data-bilingual="西藥 Pharmacology" data-english="Pharmacology">西藥 Pharmacology</a>
+          <a href="#ws/symptom" data-ws="symptom" class="nav-sub" data-mode-text data-bilingual="症狀問診 Symptoms" data-english="Symptoms">症狀問診 Symptoms</a>
+          <a href="#ws/condition" data-ws="condition" class="nav-sub" data-mode-text data-bilingual="病症圖譜 Conditions" data-english="Conditions">病症圖譜 Conditions</a>
+          <a href="#ws/comparison" data-ws="comparison" class="nav-sub" data-mode-text data-bilingual="辨證鑑別 Comparisons" data-english="Comparisons">辨證鑑別 Comparisons</a>
         </div>
 
         <div class="nav-group">
@@ -858,21 +859,25 @@
             <label>主類別 ❤️ Primary<select name="categoryPrimary" id="caseCategoryPrimary"></select></label>
             <label>病例價值 ★ Highlight<select name="caseHighlight" id="caseHighlightSelect"></select></label>
             <label>看診地點 Clinic<select name="clinicSite" id="caseClinicSite"></select></label>
-            <label>活動義診 Event<select name="outreachEventId" id="caseOutreachEvent"></select></label>
-            <label>活動紅旗分級 Triage<select name="outreachTriage" id="caseOutreachTriage">
-              <option value="">沒分級 —</option>
-              <option value="red">🔴 立刻停止、轉出</option>
-              <option value="yellow">🟡 緩解 + 建議 24–72 小時內就醫</option>
-              <option value="green">🟢 治療 + 注意事項</option>
-            </select></label>
             <div class="wide">
               <p class="race-ethnicity-title">次類別 ❤️ Secondary — 最多 2 個,不含主類別<small id="caseCategorySuggest" class="field-hint"></small></p>
               <div id="caseCategorySecondaryOptions" class="checkbox-group tag-checkbox-group" role="group" aria-label="Secondary categories"></div>
             </div>
+            <!-- 很少用(2026-12-01 實測 55 筆:照護情境 0、活動義診只有義診病人用):收合;有填就自動展開 -->
+            <details class="soap-more wide" data-open-if-filled>
+              <summary>更多標籤:照護情境、活動義診</summary>
             <div class="wide">
               <p class="race-ethnicity-title">照護情境 Care context — 可複選</p>
               <div id="caseContextOptions" class="checkbox-group tag-checkbox-group" role="group" aria-label="Care contexts"></div>
             </div>
+              <label>活動義診 Event<select name="outreachEventId" id="caseOutreachEvent"></select></label>
+              <label>活動紅旗分級 Triage<select name="outreachTriage" id="caseOutreachTriage">
+                <option value="">沒分級 —</option>
+                <option value="red">🔴 立刻停止、轉出</option>
+                <option value="yellow">🟡 緩解 + 建議 24–72 小時內就醫</option>
+                <option value="green">🟢 治療 + 注意事項</option>
+              </select></label>
+            </details>
           </fieldset>
 
           <fieldset class="form-section" data-nav-label="背景">
@@ -880,18 +885,22 @@
             <label>出生年月 Birth (year-month)<input name="birthYearMonth" type="month" min="1900-01" max="2100-12" /></label>
             <label>出生年 Birth year<small>只知道年份時填這格;有年月時以年月為準</small><input name="birthYear" type="number" min="1900" max="2100" step="1" inputmode="numeric" /></label>
             <label>出生時性別 Sex at birth<select name="sex"><option value="">—</option><option value="F">F 女</option><option value="M">M 男</option><option value="Other">Other</option></select></label>
-            <label>性別認同 Gender identity（選填 optional）<select name="genderIdentity"><option value="">—</option><option value="woman">Woman 女性</option><option value="man">Man 男性</option><option value="nonbinary">Non-binary</option><option value="other">Other</option><option value="unknown">Unknown 不確定</option><option value="prefer_not_to_answer">Prefer not to answer 不願回答</option></select></label>
             <label>職業 Occupation<input name="occupation" placeholder="選填" /></label>
             <label>過敏狀態 Allergy status<select name="allergyStatus"><option value="">—</option><option value="none">No known allergies 無已知過敏</option><option value="has">Has allergies 有過敏史</option><option value="unknown">Unknown 不確定</option></select></label>
             <label>過敏 Allergies<input name="allergies" placeholder="藥物 / 食物 / 暈針" /></label>
             <label class="wide">目前用藥 Current meds<small>自由文字;交互檢查讀的是病例頁「用藥」區的清單</small><input name="currentMeds" placeholder="西藥 / 補充品" /></label>
             <label class="wide">月經/婦科史 Menstrual &amp; OB-Gyn<textarea name="menstrualObHistory" rows="2" placeholder="初經、週期天數、經量/經色/血塊、經痛、LMP、孕產 G_P_、避孕方式"></textarea></label>
             <label class="wide">生活習慣 Lifestyle<textarea name="lifestyle" rows="2" placeholder="睡眠、飲食、壓力、運動、菸酒、咖啡因"></textarea></label>
-            <div class="wide">
-              <p class="race-ethnicity-title">種族/族裔 Race / ethnicity — 病人自填,可複選</p>
-              <div id="raceEthnicityOptions" class="checkbox-group" role="group" aria-label="Race and/or ethnicity"></div>
-            </div>
-            <label class="wide">詳細身分認同 Detail（選填）<input name="raceEthnicityDetail" placeholder="e.g. Chinese, Taiwanese, Korean, Filipino, Mexican, Iranian…" /></label>
+            <!-- 很少用(實測:性別認同 1/55、族裔 1/55、詳細 0/55):收合;有填就自動展開 -->
+            <details class="soap-more wide" data-open-if-filled>
+              <summary>更多身分資料:性別認同、種族 / 族裔</summary>
+              <label>性別認同 Gender identity（選填 optional）<select name="genderIdentity"><option value="">—</option><option value="woman">Woman 女性</option><option value="man">Man 男性</option><option value="nonbinary">Non-binary</option><option value="other">Other</option><option value="unknown">Unknown 不確定</option><option value="prefer_not_to_answer">Prefer not to answer 不願回答</option></select></label>
+              <div class="wide">
+                <p class="race-ethnicity-title">種族/族裔 Race / ethnicity — 病人自填,可複選</p>
+                <div id="raceEthnicityOptions" class="checkbox-group" role="group" aria-label="Race and/or ethnicity"></div>
+              </div>
+              <label class="wide">詳細身分認同 Detail（選填）<input name="raceEthnicityDetail" placeholder="e.g. Chinese, Taiwanese, Korean, Filipino, Mexican, Iranian…" /></label>
+            </details>
           </fieldset>
 
           <fieldset class="form-section" data-nav-label="主訴">
