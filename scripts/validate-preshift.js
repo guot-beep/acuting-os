@@ -222,6 +222,23 @@ check("雜寫法:Du23 / Ren 12 / P6 → PC6 / Liv 3 → LR3 / UB 40 → BL40;SP6
 const rawCase = P.summarizeCase({ id: "c.raw", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "Set 1: Ren 12, 6\nSet 2: 3 yellows" }] }, { today: D });
 check("要扎的穴位永遠附病歷原文(解析漏掉的「6」「3 yellows」看得到)", rawCase.drafts.pointsRaw === "Set 1: Ren 12, 6\nSet 2: 3 yellows");
 check("畫面印出原文", /ps-pointsraw/.test(uiSrc) && /D\.pointsRaw/.test(uiSrc));
+// ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
+const ES = CS.emptyCaseSections;
+const e0 = ES({ id: "c", agentExposures: [], environmentalExposures: [], currentMeds: "" }, { outcomeRows: 0, preshiftNotes: 0 });
+check("全空 → 四區都收起", e0.outcome && e0.meds && e0.env && e0.notes, e0);
+check("只有自由文字用藥(currentMeds)也算有用藥 —— 不收", ES({ currentMeds: "虛構 aspirin" }, {}).meds === false);
+check("有結構化用藥 → 不收", ES({ agentExposures: [{ id: "x" }] }, {}).meds === false);
+check("有暴露 → 不收", ES({ environmentalExposures: [{ id: "x" }] }, {}).env === false);
+check("有成效列 / 心得 → 不收", ES({}, { outcomeRows: 2, preshiftNotes: 1 }).outcome === false && ES({}, { outcomeRows: 2, preshiftNotes: 1 }).notes === false);
+check("沒傳 item / counts 不會爆", JSON.stringify(ES(null, null)) === JSON.stringify({ outcome: true, meds: true, env: true, notes: true }));
+const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+check("病例頁用 emptyCaseSections 決定收哪幾區", /AcuTingCaseSearch\.emptyCaseSections\(item,/.test(appSrc));
+check("收起後「尚未記錄」那一行保留原本的新增按鈕 id(接線不變)", /emptySec\.meds \? `<button[^`]*id="addAgentExposureInline"/.test(appSrc) && /emptySec\.env \? `<button[^`]*id="addEnvironmentalExposureInline"/.test(appSrc));
+check("那一行明寫「尚未記錄」(沒記錄 ≠ 記了沒有)", /<small>尚未記錄<\/small>/.test(appSrc));
+check("收起的區塊,跳轉按鈕也一起收", /emptySec\.outcome \? "" : `<button[^`]*caseSecOutcome/.test(appSrc) && /emptySec\.notes \? "" : `<button[^`]*caseSecPreshiftNotes/.test(appSrc));
+check("心得沒有時 caseNotesHtml 不畫空區塊,加入今天的按鈕改由 caseQuickAddHtml 提供", /if \(!list\.length\) return "";/.test(uiSrc) && /caseQuickAddHtml/.test(uiSrc) && /caseNoteCount/.test(uiSrc));
+check("病例資料:有填的才佔一格,沒填的明寫「未填」(不是直接消失)", /const has = rows\.filter/.test(appSrc) && /<small>未填<\/small>/.test(appSrc) && /data-case-edit-missing/.test(appSrc));
+check("病例資料 12 項一項都沒少(主訴…Western Dx)", ["主訴 Chief complaint", "基本 Demographics", "目前主證型 Working pattern", "病程 Course", "就診目標 Goals", "現病史 HPI", "既往史 PMH", "月經/婦科史 OB-Gyn", "生活習慣 Lifestyle", "過敏 Allergies", "目前用藥 Meds", "西醫診斷 Western Dx"].every((k) => appSrc.includes(`["${k}",`)));
 check("JSON 排程檔", pj.date === "2026-01-09" && pj.rows.length === 2 && pj.errors.length === 0 && P.matchSchedule(pj, schedCases)[0].caseId === "case.s1", pj);
 const ph = P.parseSchedule(JSON.stringify({ schema: "acuting-visit-handoff-v1", items: [], preshift: { date: "2026-01-10", entries: [{ code: "PT-000101", time: "09:00" }] } }), "");
 check("週交接檔裡的 preshift 區塊也收", ph.date === "2026-01-10" && ph.rows.length === 1, ph);

@@ -8740,3 +8740,10 @@ html { scroll-padding-top: 92px; }
 .mj-actions { display: flex; gap: 0.5rem; }
 .mj-search, .mj-framework { border-top: 1px solid rgba(122, 139, 137, 0.22); padding-top: 0.6rem; }
 .ps-pointsraw { margin: 0.2rem 0 0; padding: 0.4rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+/* 病例頁:空區塊收成一行「尚未記錄」(2026-12-01) */
+.case-notyet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; padding: 0.45rem 0.6rem; border: 1px dashed var(--line); border-radius: 10px; background: var(--paper); font-size: 0.88rem; margin: 0.5rem 0; }
+.case-notyet > small { color: var(--muted); font-weight: 700; }
+.case-notyet .case-notyet-item { color: var(--muted); padding: 0 0.3rem; }
+.case-notyet .case-notyet-item + .case-notyet-item::before, .case-notyet button + .case-notyet-item::before { content: "·"; margin-right: 0.5rem; color: var(--line); }
+.case-info-missing { font-size: 0.85rem; color: var(--muted); padding: 0.35rem 0.6rem; border: 1px dashed var(--line); border-radius: 10px; margin: 0.4rem 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; }
+.case-info-missing > small { font-weight: 700; }

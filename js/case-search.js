@@ -415,7 +415,24 @@
     return cases.map((c) => (byCase.has(c.id) ? Object.assign({}, c, { displayCode: byCase.get(c.id) }) : c));
   }
 
+  // 病例頁哪幾區是空的(2026-12-01 Ting:「Hide empty sections」)。實測 55 個病例:成效追蹤 54 空、用藥 52 空、
+  // 環境暴露 55 空、心得 55 空 —— 每個病例頁都畫四個「尚未記錄」大區塊,中位數頁長 5,700 px。
+  // 空的區塊收成一行「尚未記錄:+ 用藥 · + 暴露 · 成效追蹤 · 心得」,不是消失:
+  // 「沒記錄」跟「記了、沒有」在畫面上必須分得出來,所以那一行明寫「尚未記錄」。
+  // counts = { outcomeRows: 結構化成效列數, preshiftNotes: 心得則數 }(這兩個要畫面那邊算,這裡只判斷)
+  function emptyCaseSections(item, counts) {
+    const c = counts || {};
+    const txt = (v) => str(v).trim();
+    return {
+      outcome: !(Number(c.outcomeRows) > 0),
+      meds: !arr(item && item.agentExposures).length && !txt(item && item.currentMeds),
+      env: !arr(item && item.environmentalExposures).length,
+      notes: !(Number(c.preshiftNotes) > 0),
+    };
+  }
+
   const api = {
+    emptyCaseSections,
     CASE_CATEGORIES, MAX_SECONDARY_CATEGORIES, CASE_STAGES, CASE_HIGHLIGHTS, CARE_CONTEXTS, CLINIC_SITES,
     CASE_TIERS, ICPC2_CHAPTERS, ETHNICITY_LETTERS,
     parseDisplayCode, normalizeDisplayCode, sexLetterOf, ageOf, sexAgeLabel, highlightOf, stageOf, categoryOf, secondaryOf,

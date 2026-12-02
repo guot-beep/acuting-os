@@ -364,10 +364,22 @@
     const data = store.ensure();
     if (!data) return "";
     const list = P.caseNotes(data, item.id);
-    const todayIn = P.dayEntries(data, today()).some((e) => e.caseId === item.id);
+    // 沒有心得就不畫整區(2026-12-01「Hide empty sections」):「心得」與「+ 加入今天診前單」改到病例頁那一行「尚未記錄」裡
+    if (!list.length) return "";
     return `<div class="timeline-head" id="caseSecPreshiftNotes"><strong>心得 Notes</strong><small class="timeline-date">${list.length} 則</small>
-        ${todayIn ? `<a class="ghost" href="#ws/preshift">已在今天名單 →</a>` : `<button type="button" class="ghost" data-ps-case-add="${attr(item.id)}">+ 加入今天診前單</button>`}</div>
-      ${list.length ? notesListHtml(list) : `<div class="case-empty">還沒有心得。在「今日診前單」每位病人下面的「心得」寫,會加上時間出現在這裡。</div>`}`;
+        ${caseQuickAddHtml(item)}</div>
+      ${notesListHtml(list)}`;
+  }
+  function caseNoteCount(item) {
+    const data = item ? store.ensure() : null;
+    return data ? P.caseNotes(data, item.id).length : 0;
+  }
+  function caseQuickAddHtml(item) {
+    const data = item ? store.ensure() : null;
+    if (!data) return "";
+    return P.dayEntries(data, today()).some((e) => e.caseId === item.id)
+      ? `<a class="ghost" href="#ws/preshift">已在今天名單 →</a>`
+      : `<button type="button" class="ghost" data-ps-case-add="${attr(item.id)}">+ 加入今天診前單</button>`;
   }
   function wireCase(container) {
     container.querySelectorAll("[data-ps-case-add]").forEach((b) => b.addEventListener("click", () => {
@@ -381,5 +393,5 @@
   window.addEventListener("hashchange", onRoute);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onRoute); else onRoute();
 
-  window.AcuTingPreshiftUI = { render, caseNotesHtml, wireCase, reload: () => store.load() };
+  window.AcuTingPreshiftUI = { render, caseNotesHtml, caseNoteCount, caseQuickAddHtml, wireCase, reload: () => store.load() };
 })();

@@ -10112,6 +10112,18 @@ function renderClinicalCaseDetail(item) {
     if (dateCompare) return dateCompare;
     return Number(b.visitNumber || 0) - Number(a.visitNumber || 0);
   });
+  // 空區塊收成一行(修正:2026-12-01 Ting「Hide empty sections」,規則在 AcuTingCaseSearch.emptyCaseSections)
+  const emptySec = AcuTingCaseSearch.emptyCaseSections(item, {
+    outcomeRows: computeOutcomeTrackingRows(item).length,
+    preshiftNotes: window.AcuTingPreshiftUI && AcuTingPreshiftUI.caseNoteCount ? AcuTingPreshiftUI.caseNoteCount(item) : 0,
+  });
+  const notYet = [
+    emptySec.meds ? `<button class="ghost" type="button" id="addAgentExposureInline">+ 用藥與補充劑</button>` : "",
+    emptySec.env ? `<button class="ghost" type="button" id="addEnvironmentalExposureInline">+ 環境暴露</button>` : "",
+    emptySec.outcome ? `<span class="case-notyet-item" title="在 SOAP 的「數值指標」填分數後,這一區會出現">成效追蹤</span>` : "",
+    emptySec.notes ? `<span class="case-notyet-item" title="在今日診前單寫心得後,這一區會出現">心得</span>${window.AcuTingPreshiftUI && AcuTingPreshiftUI.caseQuickAddHtml ? AcuTingPreshiftUI.caseQuickAddHtml(item) : ""}` : "",
+  ].filter(Boolean);
+  const notYetHtml = notYet.length ? `<div class="case-notyet" aria-label="尚未記錄的區塊"><small>尚未記錄</small>${notYet.join("")}</div>` : "";
 
   caseDetail.innerHTML = `
     <button type="button" class="ghost case-back-to-list" id="caseBackToList">← 病人列表</button>
@@ -10130,42 +10142,44 @@ function renderClinicalCaseDetail(item) {
     <nav class="case-jump" aria-label="跳到病歷段落">
       <button type="button" data-case-jump="caseSecSoap">就診紀錄 SOAP · ${notes.length}</button>
       <button type="button" class="ghost" data-case-jump="caseSecInfo">病例資料</button>
-      <button type="button" class="ghost" data-case-jump="caseSecOutcome">成效追蹤</button>
-      <button type="button" class="ghost" data-case-jump="caseSecMeds">用藥</button>
-      <button type="button" class="ghost" data-case-jump="caseSecPreshiftNotes">心得</button>
+      ${emptySec.outcome ? "" : `<button type="button" class="ghost" data-case-jump="caseSecOutcome">成效追蹤</button>`}
+      ${emptySec.meds ? "" : `<button type="button" class="ghost" data-case-jump="caseSecMeds">用藥</button>`}
+      ${emptySec.notes ? "" : `<button type="button" class="ghost" data-case-jump="caseSecPreshiftNotes">心得</button>`}
     </nav>
     ${renderPatientHeaderBar(item)}
-    <div class="clinical-mini-grid" id="caseSecInfo">
-      <div><small>主訴 Chief complaint</small><span>${escapeHtml(item.chiefComplaint || "尚未填寫")}</span></div>
-      <div><small>基本 Demographics</small><span>${escapeHtml([item.sex, (item.birthYearMonth || (item.birthYear ? String(item.birthYear) : "")), item.occupation].filter(Boolean).join(" · ") || "—")}</span></div>
-      <div><small>目前主證型 Working pattern</small><span>${escapeHtml(item.tcmPatterns.join("、") || "尚未辨證")}</span></div>
-      ${/* 發病時間 / 病程 / 病程型態 過去是三個暗欄位:表單填得進去,病例卡
-           上一個字都不顯示。三者合成一行「病程 Course」—— 分開三格會把一行
-           資訊攤成三格「—」,而它們本來就是一起讀的。 */""}
-      <div><small>病程 Course</small><span>${escapeHtml([
-        formatOnsetApprox(item.onsetApprox),
-        CHRONICITY_LABELS[item.chronicity] || item.chronicity,
-        COURSE_PATTERN_LABELS[item.coursePattern] || item.coursePattern,
-      ].filter(Boolean).join(" · ") || "—")}</span></div>
-      <div><small>就診目標 Goals</small><span>${escapeHtml(item.goals || "—")}</span></div>
-      <div><small>現病史 HPI</small><span>${escapeHtml(item.historyPresent || "—")}</span></div>
-      <div><small>既往史 PMH</small><span>${escapeHtml(item.pastHistory || "—")}</span></div>
-      <div><small>月經/婦科史 OB-Gyn</small><span>${escapeHtml(item.menstrualObHistory || "—")}</span></div>
-      <div><small>生活習慣 Lifestyle</small><span>${escapeHtml(item.lifestyle || "—")}</span></div>
-      <div><small>過敏 Allergies</small><span>${escapeHtml(item.allergies || "—")}</span></div>
-      <div><small>目前用藥 Meds</small><span>${escapeHtml(item.currentMeds || "—")}</span></div>
-      <div><small>Western Dx</small><span>${escapeHtml(item.westernConditions.join("、") || "—")}</span></div>
-    </div>
+    ${/* 病例資料:有填的才佔一格,沒填的收成一行「未填:…」(修正:2026-12-01「Hide empty sections」——
+         手機上 12 格大多是「—」)。沒填 ≠ 沒有:所以明寫「未填」,不是直接消失。
+         病程 = 發病時間 / 病程 / 病程型態合成一行(它們本來就一起讀)。 */""}
+    ${(() => {
+      const rows = [
+        ["主訴 Chief complaint", item.chiefComplaint],
+        ["基本 Demographics", [item.sex, (item.birthYearMonth || (item.birthYear ? String(item.birthYear) : "")), item.occupation].filter(Boolean).join(" · ")],
+        ["目前主證型 Working pattern", item.tcmPatterns.join("、")],
+        ["病程 Course", [formatOnsetApprox(item.onsetApprox), CHRONICITY_LABELS[item.chronicity] || item.chronicity, COURSE_PATTERN_LABELS[item.coursePattern] || item.coursePattern].filter(Boolean).join(" · ")],
+        ["就診目標 Goals", item.goals],
+        ["現病史 HPI", item.historyPresent],
+        ["既往史 PMH", item.pastHistory],
+        ["月經/婦科史 OB-Gyn", item.menstrualObHistory],
+        ["生活習慣 Lifestyle", item.lifestyle],
+        ["過敏 Allergies", item.allergies],
+        ["目前用藥 Meds", item.currentMeds],
+        ["西醫診斷 Western Dx", item.westernConditions.join("、")],
+      ];
+      const has = rows.filter(([, v]) => String(v || "").trim());
+      const missing = rows.filter(([, v]) => !String(v || "").trim()).map(([k]) => k.split(" ")[0]);
+      return `<div class="clinical-mini-grid" id="caseSecInfo">${has.map(([k, v]) => `<div><small>${escapeHtml(k)}</small><span>${escapeHtml(v)}</span></div>`).join("")}</div>
+        ${missing.length ? `<div class="case-info-missing"><small>未填</small> ${escapeHtml(missing.join("、"))} <button type="button" class="ghost" data-case-edit-missing>填寫</button></div>` : ""}`;
+    })()}
     ${renderCaseTags(item)}
+    ${notYetHtml}
     ${renderCaseReflection(item)}
     ${renderVisitBrief(item, notes)}
     ${renderCareReadinessPanel(item, notes)}
-    <span class="case-jump-anchor" id="caseSecOutcome"></span>
-    ${renderOutcomeTrackingPanel(item)}
+    ${emptySec.outcome ? "" : `<span class="case-jump-anchor" id="caseSecOutcome"></span>${renderOutcomeTrackingPanel(item)}`}
     <span class="case-jump-anchor" id="caseSecMeds"></span>
     ${renderInteractionCheckCard(item)}
-    ${renderAgentExposuresPanel(item)}
-    ${renderEnvironmentalExposuresPanel(item)}
+    ${emptySec.meds ? "" : renderAgentExposuresPanel(item)}
+    ${emptySec.env ? "" : renderEnvironmentalExposuresPanel(item)}
     ${renderCaseSwimlanes(item, [...notes].reverse())}
     ${renderCaseTimeline(notes)}
     ${/* 藥櫃(D36):只有看診地點「自家」的病例會出現(Bastyr / 外部診所走他們的藥房) */""}
@@ -10182,6 +10196,7 @@ function renderClinicalCaseDetail(item) {
   `;
 
   document.querySelector("#editCaseInline").addEventListener("click", () => openCaseEditor(item));
+  caseDetail.querySelector("[data-case-edit-missing]")?.addEventListener("click", () => openCaseEditor(item));
   document.querySelector("#addSoapInline").addEventListener("click", () => openSoapEditor());
   wirePatientHeaderBar(item);
   if (window.AcuTingHerbInventoryUI) AcuTingHerbInventoryUI.wireCase(caseDetail);
