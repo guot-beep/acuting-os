@@ -1062,16 +1062,17 @@
             <label class="wide">治法 Treatment principle<input name="treatmentPrinciple" placeholder="疏肝健脾、滋陰降火…" /></label>
             <label>用穴 Acupuncture points<textarea name="pointsUsed" rows="2" placeholder="SP6 bilateral, ST36 bilateral, LR3 bilateral"></textarea></label>
             <label>穴位卡 Point cards<textarea name="acupointLinks" rows="2" placeholder="SP6, ST36, LR3, CV4"></textarea></label>
-            <label>留針(分)Retention<input name="retentionMinutes" type="number" min="0" placeholder="25" /></label>
             <label>補瀉手法 Technique<input name="technique" placeholder="平補平瀉 / 補 / 瀉" /></label>
             <!-- STRICTA 2010 item 2 的其餘五欄。資料契約(app.js normalizeSoapNote)
                  早就有這五個欄位，但一直沒有輸入欄，於是 CARE 完整度徽章會永遠
                  顯示缺這幾項而無處可填。收在 details 裡：不是每一診都需要記到這個
                  顆粒度，但要寫個案報告時必須找得到。
                  留空 = 沒有記錄，與「0 針」「未得氣」是不同的事實（D4）。 -->
-            <details class="soap-needling wide">
-              <summary>針刺參數 Needling parameters<small>選填；寫個案報告(STRICTA)時需要</small></summary>
+            <!-- 版面(2026-12-01):留針時間(實測 2/83)併進來;有填任何一格就自動展開 -->
+            <details class="soap-needling wide" data-open-if-filled>
+              <summary>針刺參數 Needling parameters<small>留針時間、針數、深度、得氣…選填;有填會自動展開</small></summary>
               <div class="form-grid">
+                <label>留針(分)Retention<input name="retentionMinutes" type="number" min="0" placeholder="25" /></label>
                 <label>進針數 Needle count<input name="needleCount" type="number" min="0" placeholder="留空=未記錄" /></label>
                 <label>深度 Depth<input name="needleDepthText" placeholder="0.5–1.0 寸，隨穴而異" /></label>
                 <label>得氣 De qi<select name="deqiResponse">
@@ -1099,8 +1100,14 @@
             <label>方劑/中藥 Formula &amp; herbs<textarea name="formulaHerbs" rows="2"></textarea></label>
             <label>方劑卡 Formula cards<textarea name="formulaLinks" rows="2" placeholder="formula.xiao_yao_san, formula.gui_pi_tang"></textarea></label>
             <label class="wide">中藥卡 Herb cards<textarea name="herbLinks" rows="2" placeholder="herb.suan_zao_ren, herb.dang_gui"></textarea></label>
-            <label>西藥(本次變動)Western meds<textarea name="westernMeds" rows="2" placeholder="Letrozole CD3-7, progesterone support"></textarea></label>
-            <label>藥卡 Drug cards<small>完整清單在病例頁「用藥」區</small><textarea name="medicationLinks" rows="2" placeholder="drug.warfarin, drug.metoprolol"></textarea></label>
+            <!-- 版面(2026-12-01):本次西藥變動實測 0/83 → 收起;有填就自動展開。病人目前用藥的完整清單在病例頁「用藥」區 -->
+            <details class="soap-more wide" data-open-if-filled>
+              <summary>西藥(本次變動)Western meds<small>選填;有填會自動展開</small></summary>
+              <div class="form-grid">
+                <label>西藥(本次變動)Western meds<textarea name="westernMeds" rows="2" placeholder="Letrozole CD3-7, progesterone support"></textarea></label>
+                <label>藥卡 Drug cards<small>完整清單在病例頁「用藥」區</small><textarea name="medicationLinks" rows="2" placeholder="drug.warfarin, drug.metoprolol"></textarea></label>
+              </div>
+            </details>
             <!-- D38 第 0 期:處方欄下方即時交互檢查(app.js updateSoapInteractionHits);不擋存檔、不跳視窗 -->
             <div id="soapInteractionHits" class="wide" aria-live="polite"></div>
             <label>醫囑 Advice<textarea name="advice" rows="2" placeholder="作息、飲食宜忌、運動、情緒調攝"></textarea></label>
