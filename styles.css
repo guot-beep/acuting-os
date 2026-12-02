@@ -18,18 +18,18 @@
    ================================================================== */
 :root {
   color-scheme: light;
-  /* Brand Theme v3「水」(2026-12-01,Ting:「我五行缺水 需要水」)—— 水 = 黑 / 藍,金生水 = 白 / 銀灰。
-     深水墨藍導覽、靜水藍主色、帶一點藍的冷白底;安全警示保留暖朱紅,在藍底上一眼看得到。
-     對比(WCAG,實測):對 #fff —— ink 16.0、muted 6.1、accent 5.8、warn 5.7;對 paper 都 ≥ 5.2;導覽字 14.3、白字在主色上 5.8。 */
-  --ink: #172231;
-  --muted: #556476;
-  --line: #dde5ee;
-  --line-strong: #c9d5e2;
-  --paper: #f3f6f9;
+  /* Ocean Flow (Ting 2026-12-02 approved direction).
+     Deep ocean text, lake-teal actions, glacier-white reading surfaces.
+     Clinical warning colours keep their separate semantic meaning. */
+  --ink: #183b4b;
+  --muted: #4f6875;
+  --line: #dce9ee;
+  --line-strong: #b9d2dc;
+  --paper: #f6fafc;
   --panel: #ffffff;
-  --surface-2: #f7f9fc;
-  --accent: #2e6a96;
-  --accent-dark: #1d4c70;
+  --surface-2: #edf5f7;
+  --accent: #286b7e;
+  --accent-dark: #234c60;
   --warn: #b3412b;
   /* --muted/--warn 為 2026-08-11 WCAG AA 對比度修正後的值。整併三個 :root
      時它們原本只存在於後面那個(CSS later-wins)重複區塊裡,刪除該區塊會靜默
@@ -37,15 +37,15 @@
   --gold: #b98b44;
   --plum: #9a6a55;
   --clay: #b0563c;
-  --green-soft: #e7f0f7;
-  --blue-soft: #edf3f9;
-  --shadow: 0 14px 40px rgba(16, 40, 64, 0.1);
-  --shadow-soft: 0 4px 18px rgba(16, 40, 64, 0.07);
+  --green-soft: #e4f3f1;
+  --blue-soft: #dfedf2;
+  --shadow: 0 16px 44px rgba(35, 76, 96, 0.08);
+  --shadow-soft: 0 3px 14px rgba(35, 76, 96, 0.04);
   /* 導覽:深水墨藍 + 水光藍線(原本深綠 + 金線) */
-  --nav-bg: #0e2233;
-  --nav-bg-soft: #16324a;
+  --nav-bg: #183b4b;
+  --nav-bg-soft: #234c60;
   --nav-ink: #eaf2f9;
-  --nav-line: #5aa3d6;
+  --nav-line: #9dbfcf;
   --serif: "Noto Serif TC", "Songti TC", "STSong", "PMingLiU", Georgia, serif;
   --sans: "Noto Sans TC", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Segoe UI", Arial, sans-serif;
   font-family: var(--sans);
@@ -64,7 +64,7 @@
   --space-5: 1.5rem;
   --space-6: 2.5rem;
   --ease: 160ms ease;
-  --ring: #2e6a96;
+  --ring: #286b7e;
   --gold-text: #896732;
 }
 
@@ -4637,7 +4637,7 @@ section[data-workspace][hidden] {
    ================================================================== */
 
 body {
-  background: linear-gradient(180deg, #e2ebf4 0, var(--blue-soft) 300px, var(--paper) 100%);
+  background: var(--paper);
   color: var(--ink);
 }
 
@@ -6416,14 +6416,14 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
   position: fixed; top: 0; right: 0; z-index: 41;
   height: 100dvh; width: min(360px, 86vw);
   background: var(--nav-bg); color: var(--nav-ink);
-  box-shadow: -18px 0 50px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
   transform: translateX(100%);
   transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
   overflow-y: auto;
   display: flex; flex-direction: column;
   padding: 0 0 1.5rem;
 }
-body.nav-open .nav-panel { transform: none; }
+body.nav-open .nav-panel { transform: none; box-shadow: -18px 0 50px rgba(24, 59, 75, 0.18); }
 
 .nav-panel__head {
   position: sticky; top: 0;
@@ -6570,18 +6570,20 @@ body.nav-open .nav-panel { transform: none; }
 /* --- Floating action buttons (mobile-friendly) ----------------------- */
 .fab-stack {
   position: fixed; right: clamp(0.8rem, 2vw, 1.4rem); bottom: clamp(0.8rem, 2vw, 1.4rem);
-  z-index: 39; display: flex; flex-direction: column; gap: 0.7rem;
+  z-index: 39; display: flex; flex-direction: row; gap: 0.5rem;
+  padding: 6px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; box-shadow: var(--shadow);
 }
 .fab {
-  width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 12px; border: 0; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 1.35rem; color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  font-size: 1.25rem; color: #fff; box-shadow: none;
   transition: transform 0.08s ease, filter 0.12s ease;
 }
 .fab:hover { filter: brightness(1.08); }
 .fab:active { transform: translateY(1px) scale(0.97); }
 .fab--search { background: var(--accent); }
-.fab--history { background: var(--gold); color: #26200e; }
+.fab--history { background: var(--surface-2); color: var(--accent-dark); }
 .fab--menu { background: var(--nav-bg); }
 .fab--newcase { background: var(--accent-dark, var(--accent)); font-size: 1.6rem; }   /* D13(Ting 2026-09-09 選 a):手機病例入口 */
 @media (min-width: 861px) { .fab--newcase { display: none; } }   /* 裁定只涵蓋手機;桌面側欄本來就有病例入口(審查 M4) */
@@ -6603,8 +6605,12 @@ html { scroll-padding-top: 92px; }
      blowout:#globalResults 填滿結果後把 .os-intro 撐到 418px,375px 視窗下
      整頁溢出 71px。 */
   grid-template-columns: minmax(0, 1fr);
-  max-width: 720px;
+  max-width: 1200px;
   margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .home-art { margin: 1.4rem auto 0.2rem; max-width: 520px; text-align: center; }
 .home-art svg,
@@ -8030,15 +8036,84 @@ html { scroll-padding-top: 92px; }
 @media (max-width: 720px) { .kline-row { grid-template-columns: 1fr 1fr; } .kline-bar { grid-column: 1 / -1; } .kline-note { grid-column: 1 / -1; } }
 
 /* Home quick-access tiles (2026-08-11 homepage pass, atlas idiom) */
-.home-quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin-top: 18px; }
+.home-quick-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
 .home-tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); box-shadow: 0 2px 10px rgba(23,33,38,.05); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
-.home-tile:hover, .home-tile:focus-visible { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 8px 22px rgba(23,33,38,.12); outline: none; }
+.home-tile:hover, .home-tile:focus-visible { border-color: var(--accent); box-shadow: var(--shadow); }
 .home-tile small { color: var(--muted); font-size: .72em; letter-spacing: .06em; text-transform: uppercase; }
 .home-tile strong { font-family: var(--serif); font-size: 1.45em; line-height: 1.15; color: var(--accent-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-tile span { color: var(--muted); font-size: .78em; }
-.home-tile--continue { grid-column: span 2; background: linear-gradient(135deg, var(--green-soft), var(--panel)); border-color: var(--accent); }
+.home-tile--continue { background: var(--panel); border-color: var(--line); }
 .home-tile--continue strong { font-size: 1.15em; white-space: normal; }
 @media (prefers-reduced-motion: reduce) { .home-tile { transition: none; } .home-tile:hover { transform: none; } }
+
+/* Ocean Flow — shared shell and Today-first workspace. Canonical tokens above. */
+.topbar .brand-block h1 { font-size: 1.5rem; color: var(--accent-dark); letter-spacing: -.04em; }
+.topbar .brand-block .eyebrow { font-size: .65rem; letter-spacing: .22em; margin-bottom: 3px; }
+.workspace-shortcuts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.workspace-shortcuts a { padding: 12px 16px; min-height: 44px; border-radius: 12px; color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; }
+.workspace-shortcuts a:hover, .workspace-shortcuts a:focus-visible { color: var(--accent-dark); background: var(--blue-soft); }
+body[data-active-ws="home"] .workspace-shortcuts a[href="#ws/home"],
+body[data-active-ws="cases"] .workspace-shortcuts a[href="#ws/cases"],
+body[data-active-ws="outreach"] .workspace-shortcuts a[href="#ws/outreach"],
+body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { color: var(--accent-dark); background: var(--blue-soft); }
+.home-welcome { display: grid; grid-template-columns: 1.2fr 1fr; min-height: 270px; background: var(--blue-soft); border-radius: 24px 24px 64px 24px; overflow: hidden; margin-bottom: 28px; }
+.home-welcome__copy { padding: 36px; align-self: center; position: relative; z-index: 1; }
+.home-welcome .eyebrow { color: var(--accent-dark); font-size: .68rem; letter-spacing: .18em; }
+.home-welcome h2 { font-size: clamp(1.7rem, 2.5vw, 2.7rem); line-height: 1.45; font-weight: 500; margin: 12px 0; }
+.home-welcome .home-motto { color: var(--muted); font-size: 1rem; line-height: 1.8; margin: 0; }
+.home-start { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; color: var(--accent-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent); }
+.home-current { position: relative; overflow: hidden; min-width: 0; }
+.home-current img { position: absolute; width: 100%; height: 180%; bottom: 0; object-fit: cover; object-position: center bottom; }
+.home-search-label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.home-hero .hero-search { display: flex; gap: 10px; margin: 0; }
+.home-hero .hero-search input { flex: 1; min-width: 0; background: var(--panel); border-radius: 14px; padding: 14px 18px; }
+.home-hero .hero-search button { flex: 0 0 auto; width: auto; min-height: 48px; padding: 12px 24px; border-radius: 14px; }
+.home-section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.home-section-heading h3 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.home-section-heading > span { color: var(--muted); font-size: .8rem; }
+.home-action-grid { display: grid; grid-template-columns: 1.1fr 1.5fr 1fr; gap: 16px; }
+.home-action-grid .home-tile { min-width: 0; padding: 22px; gap: 10px; border-radius: 18px; box-shadow: var(--shadow-soft); }
+.home-action-grid .home-tile strong { font-family: var(--sans); font-size: 1.25rem; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+.home-action-grid .home-tile small { font-size: .8rem; }
+.home-action-grid .home-tile span { font-size: .85rem; line-height: 1.6; }
+.home-collection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
+.home-library-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.home-library-link strong { font-size: .95rem; }
+.home-library-link > span { grid-column: 1; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.home-library-link small { font-size: .8rem; margin-left: 4px; }
+.home-library-link b { grid-column: 2; grid-row: 1 / 3; font-weight: 400; color: var(--accent); }
+.home-library-link:hover { background: var(--surface-2); }
+.layout { padding-bottom: 110px; }
+@media (max-width: 520px) {
+  #acuting-sqlite-badge { bottom: 82px !important; max-width: calc(100vw - 24px); }
+}
+@media (max-width: 800px) {
+  .workspace-shortcuts { gap: 0; }
+  .workspace-shortcuts a { padding: 10px; font-size: .8rem; }
+  .home-welcome { grid-template-columns: 1.4fr 1fr; min-height: 230px; }
+  .home-welcome__copy { padding: 24px; }
+  .home-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-action-grid .home-tile--backup { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; padding: 16px 20px; }
+  .home-action-grid .home-tile--backup span { grid-column: 1 / -1; }
+  .home-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .topbar { flex-wrap: wrap; gap: 6px; }
+  .workspace-shortcuts { width: 100%; justify-content: space-between; }
+  .workspace-shortcuts a { padding: 8px 10px; }
+  .home-welcome { min-height: 210px; grid-template-columns: minmax(0, 1fr) 90px; border-radius: 20px 20px 38px 20px; }
+  .home-welcome__copy { padding: 22px 16px; }
+  .home-welcome .eyebrow { font-size: .58rem; letter-spacing: .1em; }
+  .home-welcome h2 { font-size: 1.5rem; }
+  .home-welcome .home-motto { font-size: .85rem; }
+  .home-current img { width: 320px; max-width: none; left: -110px; height: 190%; }
+  .home-action-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home-action-grid .home-tile { padding: 18px; }
+  .home-collection { column-gap: 18px; }
+  .home-hero .hero-search input { padding: 12px; font-size: 16px; }
+  .home-hero .hero-search button { padding: 12px 16px; }
+  .home-section-heading > span { font-size: .75rem; }
+}
 
 /* SOAP cycle/fertility collapsible (2026-08-11 Ting fix) */
 .soap-cycle-section summary { cursor: pointer; font-weight: 600; padding: 4px 0; color: var(--accent-dark); }

@@ -2902,14 +2902,32 @@ function renderHomeQuickGrid() {
       sub
     });
   }
-  host.innerHTML = tiles.map((t) => `
+  const renderTile = (t) => `
     <a class="home-tile ${t.cls || ""}" href="${t.href}"${t.attrs ? " " + t.attrs : ""}>
       <small>${escapeHtml(t.eyebrow)}</small>
       <strong>${escapeHtml(t.title)}</strong>
       <span>${escapeHtml(t.sub)}</span>
-    </a>`).join("");
+    </a>`;
+  // Ocean Flow: separate today's actions from the reference collection.
+  // All values still come from the existing Phase A summary APIs above.
+  const actions = tiles.filter((t) => t.cls);
+  const collection = tiles.filter((t) => !t.cls);
+  host.innerHTML = `
+    <section class="home-today" aria-labelledby="homeTodayTitle">
+      <div class="home-section-heading"><h3 id="homeTodayTitle">${en ? "Today's flow" : "今日工作"}</h3><span>${en ? "Prepare · chart · follow through" : "診前準備 · 診療紀錄 · 持續追蹤"}</span></div>
+      <div class="home-action-grid">${actions.map(renderTile).join("")}</div>
+    </section>
+    <section class="home-library" aria-labelledby="homeLibraryTitle">
+      <div class="home-section-heading"><h3 id="homeLibraryTitle">${en ? "Your clinical library" : "隨手查閱"}</h3><span>${en ? "Records and knowledge" : "病例與醫學知識"}</span></div>
+      <div class="home-collection">${collection.map((t) => `<a href="${t.href}" class="home-library-link"><strong>${escapeHtml(t.eyebrow)}</strong><span>${escapeHtml(t.title)} <small>${escapeHtml(t.sub)}</small></span><b aria-hidden="true">↗</b></a>`).join("")}</div>
+    </section>`;
   const backupTile = host.querySelector("[data-home-backup]");
   if (backupTile) backupTile.addEventListener("click", (e) => { e.preventDefault(); exportClinicalCases(); });
+  const continueTile = host.querySelector(".home-tile--continue");
+  if (continueTile && last) continueTile.addEventListener("click", () => {
+    selectedCaseId = last.id;
+    renderClinicalCases();
+  });
 }
 
 // Quality-page honesty rebuild (2026-08-11, Ting: 「那個地方很亂很假」).

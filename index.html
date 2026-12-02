@@ -20,9 +20,16 @@
   <body>
     <header class="topbar">
       <div class="brand-block">
-        <p class="eyebrow">AcuTing OS</p>
-        <h1 data-mode-text data-bilingual="AcuTing OS 中醫學習系統" data-english="AcuTing OS TCM Study System">AcuTing OS 中醫學習系統</h1>
+        <p class="eyebrow">Ocean Flow</p>
+        <h1>AcuTing OS</h1>
       </div>
+      <nav class="workspace-shortcuts" aria-label="工作區 Workspaces">
+        <a href="#ws/home" data-mode-text data-bilingual="今日" data-english="Today">今日</a>
+        <a href="#ws/cases" data-mode-text data-bilingual="臨床" data-english="Clinical">臨床</a>
+        <a href="#ws/acu" data-mode-text data-bilingual="知識" data-english="Knowledge">知識</a>
+        <a href="#ws/outreach" data-mode-text data-bilingual="義診" data-english="Outreach">義診</a>
+        <a href="#ws/journal" data-mode-text data-bilingual="學習" data-english="Learning">學習</a>
+      </nav>
     </header>
 
     <div id="navScrim" class="nav-scrim"></div>
@@ -90,22 +97,22 @@
     <main class="layout">
       <section class="os-dashboard home-hero" data-workspace="home" aria-label="AcuTing OS 模組與進度" data-mode-aria-label data-bilingual-aria-label="AcuTing OS 模組與進度" data-english-aria-label="AcuTing OS modules and progress">
         <div class="os-intro">
-          <p class="eyebrow" data-mode-text data-bilingual="Private Clinical Workspace" data-english="Private Clinical Workspace">Private Clinical Workspace</p>
-          <h2 data-mode-text data-bilingual="查資料、寫 SOAP、建立自己的臨床知識庫" data-english="Search, chart SOAP notes, and build your clinical knowledge base">查資料、寫 SOAP、建立自己的臨床知識庫</h2>
-          <p data-mode-text data-bilingual="先從病例與穴位開始；之後把中西醫病症、方藥、西藥、交互作用、保險 coding training 串成可查詢的知識圖譜。" data-english="Start with cases and acupuncture points, then connect TCM and biomedical conditions, formulas, herbs, medications, interactions, and billing documentation into one searchable study graph.">先從病例與穴位開始；之後把中西醫病症、方藥、西藥、交互作用、保險 coding training 串成可查詢的知識圖譜。</p>
+          <div class="home-welcome">
+            <div class="home-welcome__copy">
+              <p class="eyebrow">YOUR DAILY CLINICAL WORKSPACE</p>
+              <h2 data-mode-text data-bilingual="從容，開始今天。" data-english="A calmer start to your day.">從容，開始今天。</h2>
+              <p class="home-motto" data-mode-text data-bilingual="點滴經驗，匯成智慧之海。" data-english="Every drop of experience. An ocean of wisdom.">點滴經驗，匯成智慧之海。</p>
+              <a class="home-start" href="#ws/preshift" data-mode-text data-bilingual="開啟今日診前單 →" data-english="Open today's pre-shift →">開啟今日診前單 →</a>
+            </div>
+            <div class="home-current" aria-hidden="true"><img src="assets/ocean-flow-brand.png" alt="" width="1672" height="941" decoding="async"></div>
+          </div>
+          <label class="home-search-label" for="homeSearch" data-mode-text data-bilingual="需要查什麼？" data-english="What would you like to find?">需要查什麼？</label>
           <div class="hero-search">
             <input id="homeSearch" type="search" autocomplete="off" placeholder="搜尋穴位、方劑、中藥、病症、症狀、西藥… 例：SP6、四物、頭痛、warfarin" />
             <button id="homeSearchBtn" type="button" data-mode-text data-bilingual="搜尋" data-english="Search">搜尋</button>
           </div>
           <div id="globalResults" class="global-results" role="listbox" aria-label="搜尋結果" data-mode-aria-label data-bilingual-aria-label="搜尋結果" data-english-aria-label="Search results" hidden></div>
           <nav id="homeQuickGrid" class="home-quick-grid" aria-label="快速入口"></nav>
-        </div>
-        <div class="home-art">
-          <video class="home-art__video" poster="assets/home-acuting-watercolor.png" autoplay muted loop playsinline preload="metadata" aria-label="AcuTing OS watercolor video with acupuncture, herbal medicine, and classical Chinese medicine imagery">
-            <source src="assets/home-video.mp4" type="video/mp4" />
-            Your browser does not support the homepage video.
-          </video>
-          <p class="home-art__caption" data-mode-text data-bilingual="靜心求本 · 針灸 · 方劑 · 中藥 · 病症，從一個搜尋開始" data-english="Quiet study, clinical memory · Acupuncture, formulas, herbs, and conditions begin with one search">靜心求本 · 針灸 · 方劑 · 中藥 · 病症，從一個搜尋開始</p>
         </div>
       </section>
 
