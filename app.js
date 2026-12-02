@@ -297,6 +297,9 @@ const TREATMENT_CONTEXT_PICKER_ALLOWLIST = [
   "western_condition.luteal_support",
 ];
 const TREATMENT_CONTEXT_LABEL_PREFIX = "［療程背景］";
+/* D38 西醫檢查模組沒載入時的佔位字。用它的 renderSoapExam* 在 soapExamCtx 附近,
+ * 但初次 render(檔案上方)就可能畫到 SOAP 面板 —— 宣告留在那裡是 TDZ(validate-boot-order 抓到,2026-12-01 前移)。 */
+const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
 
 const KNOWLEDGE_GAP_STORAGE_KEY = "acuting-knowledge-gaps-v1";
 const KNOWLEDGE_GAP_FIELD_LABELS = {
@@ -7505,7 +7508,7 @@ function soapExamCtx() {
   const EC = window.AcuTingExamCheck, K = globalThis.ACUTING_KNOWLEDGE;
   return EC && K && K.clinicalExams ? { EC, K } : null;
 }
-const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
+// SOAP_EXAM_MISSING_HTML 宣告已前移至檔頭 boot-order 區(TDZ:初次 render 早於這裡)。
 
 function soapExamSourceLinks(list) {
   const seen = new Set();
