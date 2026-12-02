@@ -96,6 +96,7 @@
   function chartHtml(s) {
     const rows = [...s.conditions.map((c) => [c.label, c.text])];
     if (s.last) {
+      if (s.last.provider) rows.push(["上次看診", s.last.provider]);
       if (s.last.pattern) rows.push(["上次證型", s.last.pattern]);
       if (s.last.assessment) rows.push(["上次評估 A", s.last.assessment]);
     }

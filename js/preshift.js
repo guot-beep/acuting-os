@@ -126,7 +126,7 @@
     ["pneumothorax", "氣胸 Pneumothorax", /氣胸|pneumothorax/i],
     ["pregnancy", "懷孕 / 備孕 Pregnancy / TTC", /懷孕|妊娠|孕期|備孕|試孕|不孕|pregnan|\bTTC\b|trying to conceive|\bIVF\b|\bIUI\b|embryo transfer|植入|取卵/i],
     ["hypertension", "高血壓 Hypertension", /高血壓|hypertension|\bHTN\b/i],
-    ["anticoagulant", "抗凝血 / 抗血小板 Anticoagulant", /抗凝|warfarin|coumadin|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|clopidogrel|plavix|heparin|enoxaparin|lovenox/i],
+    ["anticoagulant", "抗凝血 / 抗血小板 Anticoagulant", /抗凝|抗血小板|血液稀釋|稀釋血液|blood[- ]?thinner|anticoagul|antiplatelet|warfarin|coumadin|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|clopidogrel|plavix|heparin|enoxaparin|lovenox/i],
     ["pacemaker", "心律調節器 Pacemaker", /心律調節器|節律器|pacemaker|\bICD\b|defibrillator/i],
     ["seizure", "癲癇 Seizure", /癲癇|seizure|epilep/i],
     ["bleeding", "出血傾向 Bleeding disorder", /血友病|hemophilia|出血傾向|bleeding disorder|thrombocytopenia|血小板低/i],
@@ -203,7 +203,12 @@
     for (const l of arr(note && note.acupointLinks)) { const m = /^([A-Za-z]+)\s?-?(\d{1,2})$/.exec(str(l).trim()); if (m) push(str(l).trim(), m[1] + m[2]); else if (str(l).trim()) push(str(l).trim(), str(l).trim()); }
     const text = str(note && note.pointsUsed);
     let m; POINT_CODE_RE.lastIndex = 0;
-    while ((m = POINT_CODE_RE.exec(text))) push(m[0], m[1].toUpperCase() + m[2]);
+    // 十四經代號 + 董氏奇穴編號(77.17 這種;2026-12-01 第一次實用時漏掉了整組下三皇),照病歷裡出現的順序
+    const hits = [];
+    while ((m = POINT_CODE_RE.exec(text))) hits.push({ i: m.index, raw: m[0], code: m[1].toUpperCase() + m[2] });
+    const TUNG_RE = /(?<![\d.])(\d{2}\.\d{1,3})(?![\d.])/g;
+    while ((m = TUNG_RE.exec(text))) hits.push({ i: m.index, raw: m[1], code: m[1] });
+    hits.sort((a, b) => a.i - b.i).forEach((h) => push(h.raw, h.code));
     return out;
   }
   // 知識庫的穴位代號有的用 LR、有的用 LV:兩個都查
@@ -231,6 +236,14 @@
     return attention.some((a) => (a.level === "flag" && rule && rule[2].test(a.label)) || (a.code === code && (a.level === "mention" || a.structured === true)));
   }
 
+  // 週交接檔把「Provider: 王醫師 · Visit type: … · Location: …」寫在 referralOrSupervisorQuestion 的第一行(SOAP 沒有看診者欄位)。
+  // 那是病歷事實,不是要問 preceptor 的問題:拆出來放病歷區,剩下的才是問題(2026-12-01 第一次實用時看到它冒充成「本次要問」)。
+  function splitSupervisorField(v) {
+    const lines = str(v).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const isProv = (l) => /^(provider|preceptor|supervisor|attending)\s*[::]/i.test(l);
+    return { provider: lines.filter(isProv).join(" · "), question: lines.filter((l) => !isProv(l)).join("\n") };
+  }
+
   function buildDrafts(item, last, attention, o) {
     const d = { ask: [], problems: [], points: [], suggestions: [], herbs: [] };
     const add = (list, text, source, extra) => { const t = str(text).trim(); if (t) list.push(Object.assign({ text: t, source }, extra || {})); };
@@ -242,7 +255,8 @@
     if (!last) return d;
     const when = str(last.visitDate) || "上次";
     const src = (field) => `${when} SOAP「${field}」`;
-    d.ask.unshift(...(str(last.referralOrSupervisorQuestion).trim() ? [{ text: str(last.referralOrSupervisorQuestion).trim(), source: src("問 preceptor"), kind: "preceptor" }] : []));
+    const q = splitSupervisorField(last.referralOrSupervisorQuestion).question;
+    d.ask.unshift(...(q ? [{ text: q, source: src("問 preceptor"), kind: "preceptor" }] : []));
     // D38 第 1 期:上次陽性的檢查 / 紅旗組合 → 「轉了嗎?」「確認:…」。排在最前面(在看病人之前就提醒)。
     // opts.examQuestions(last) 由 js/exam-check.js previsitQuestions 算;沒給(模組沒載入)→ 這段不出現,不假裝比對過。
     if (typeof o.examQuestions === "function") {
@@ -330,7 +344,8 @@
         assessment: clip(str(last.assessment).trim(), 160),
         plan: clip(str(last.plan).trim(), 160),
         followUp: clip(str(last.followUp).trim(), 120),
-        askPreceptor: clip(str(last.referralOrSupervisorQuestion).trim(), 160),
+        askPreceptor: clip(splitSupervisorField(last.referralOrSupervisorQuestion).question, 160),
+        provider: splitSupervisorField(last.referralOrSupervisorQuestion).provider,
       } : null,
       attention,
       // 2. 病況(病歷原文,事實)
@@ -398,8 +413,11 @@
   // 配對只用:顯示代號、系統病人 ID、舊編號(formerPatientCodes)、病例 id —— 不比姓名、不猜。
   const SCHEDULE_SCHEMA = "acuting-preshift-schedule-v1";
   const keyOf = (s) => str(s).trim().toUpperCase().replace(/[\s.]+/g, "");
+  // 日期要「單獨站著」:前後黏著英數或連字號就不算(例:新病人的病例 id「case.handoff.h1201-p01-2026-11-27」
+  // 裡的 2026-11-27 不是排程日期 —— 2026-12-01 第一次實用就被它切斷 id、整行對不到)
+  const DATE_RE = /(?<![A-Za-z0-9-])(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?(?![A-Za-z0-9-])/;
   function parseDateLoose(s) {
-    const m = /(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/.exec(str(s));
+    const m = DATE_RE.exec(str(s));
     if (!m) return "";
     const iso = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
     const t = Date.parse(iso + "T00:00:00Z");
@@ -434,7 +452,7 @@
     } else {
       for (const line of raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
         const d = parseDateLoose(line);
-        const tt = parseTimeLoose(d ? line.replace(/(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?/, " ") : line);
+        const tt = parseTimeLoose(d ? line.replace(DATE_RE, " ") : line);
         const tokens = tt.rest.split(/[\s·,,、;;|()()\[\]【】]+/).map((x) => x.trim()).filter((x) => /[A-Za-z0-9]/.test(x) && !/^(am|pm|--:?--)$/i.test(x));
         if (d && !tokens.length && !tt.time) { if (!out.date) out.date = d; else if (d !== out.date) out.errors.push(`出現第二個日期 ${d}(一次只排一天)`); continue; }
         if (d && !out.date) out.date = d;

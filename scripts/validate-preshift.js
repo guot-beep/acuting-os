@@ -200,6 +200,23 @@ check("兩個不同日期 → 錯(一次只排一天)", P.parseSchedule("2026-01
 check("25:00 → 錯", P.parseSchedule("2026-01-07\n25:00 QZZ", "").errors.some((e) => /時間格式/.test(e)));
 check("不存在的日期 2026-02-30 → 不當日期", P.parseSchedule("2026-02-30\n09:00 QZZ", "").date === "");
 const pj = P.parseSchedule(JSON.stringify({ schema: P.SCHEDULE_SCHEMA, date: "2026-01-09", entries: [{ code: "QZZ", time: "11:00" }, { code: "QYY", time: "" }] }), "");
+const idCases = [{ id: "case.handoff.h0101-p01-2026-01-02", displayCode: "", patientCode: "PTM-ZZZZZZ", soapNotes: [] }];
+const pid = P.parseSchedule("2026-01-09\n10:00 case.handoff.h0101-p01-2026-01-02", "");
+check("病例 id 裡的日期不當排程日期、不切斷 id", pid.date === "2026-01-09" && pid.errors.length === 0 && P.matchSchedule(pid, idCases)[0].caseId === "case.handoff.h0101-p01-2026-01-02", pid);
+const pid2 = P.parseSchedule("10:00 case.handoff.h0101-p01-2026-01-02", "2026-01-05");
+check("只有 id 一行時,日期用畫面上的,不從 id 裡撈", pid2.date === "2026-01-05" && P.matchSchedule(pid2, idCases)[0].caseId, pid2);
+check("2026年1月9日 這種寫法照收", P.parseSchedule("2026年1月9日\n09:00 QZZ", "").date === "2026-01-09");
+const provCase = { id: "c.prov", currentMeds: "Blood thinner (name unknown, fictional)", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "SP10",
+  referralOrSupervisorQuestion: "Provider: Dr. Fictional · Location: external clinic\n虛構:要不要避開患側" }] };
+const sp = P.summarizeCase(provCase, { today: D, pointCautions });
+check("Provider 那一行不冒充成「本次要問」,剩下的問題照列", !sp.drafts.ask.some((x) => /Provider/.test(x.text)) && sp.drafts.ask[0].text === "虛構:要不要避開患側", sp.drafts.ask);
+check("Provider 那一行改放病歷區(上次看診)", sp.last.provider === "Provider: Dr. Fictional · Location: external clinic" && sp.last.askPreceptor === "虛構:要不要避開患側");
+const provOnly = P.summarizeCase({ id: "c.p2", soapNotes: [{ visitDate: "2026-01-02", referralOrSupervisorQuestion: "Provider: Dr. Fictional" }] }, { today: D });
+check("只有 Provider 一行 → 沒有 preceptor 問題", !provOnly.drafts.ask.some((x) => x.kind === "preceptor") && provOnly.last.askPreceptor === "");
+check("英文「blood thinner」算抗凝(文字提到)", sp.attention.some((a) => a.code === "anticoagulant" && a.level === "mention"), sp.attention);
+const tung = P.pointCodesOf({ pointsUsed: "Set 1 (15 min): ST36, 77.17, 77.21, 77.19, LV3\nSet 2 (15 min): SP10" });
+check("董氏奇穴編號也列進要扎的穴位,照出現順序;「15 min」「Set 1」不算", tung.map((p) => p.code).join() === "ST36,77.17,77.21,77.19,LV3,SP10", tung);
+check("時間 09:30、日期 2026-01-02 不被當成董氏穴", P.pointCodesOf({ pointsUsed: "09:30 on 2026-01-02: 11.24" }).map((p) => p.code).join() === "11.24");
 check("JSON 排程檔", pj.date === "2026-01-09" && pj.rows.length === 2 && pj.errors.length === 0 && P.matchSchedule(pj, schedCases)[0].caseId === "case.s1", pj);
 const ph = P.parseSchedule(JSON.stringify({ schema: "acuting-visit-handoff-v1", items: [], preshift: { date: "2026-01-10", entries: [{ code: "PT-000101", time: "09:00" }] } }), "");
 check("週交接檔裡的 preshift 區塊也收", ph.date === "2026-01-10" && ph.rows.length === 1, ph);
