@@ -268,11 +268,68 @@ const envOf = (b) => JSON.parse(b.kv.get(store.STAGING_KEY));
     return r.identity.length === 1 && r.identity[0].patient.patientCode === "PT-AAAAAA";
   });
 
+  console.log("J. 字首跟著看診地點(2026-12-01:外部診所 PTM、Bastyr PTB、活動不動)");
+  const SITE = () => [
+    { id: "s1", patientCode: "PT-AB2345", clinicSite: "external", displayCode: "AXX", soapNotes: [] },
+    { id: "s2", patientCode: "WQZ", clinicSite: "external", soapNotes: [] },
+    { id: "s3", patientCode: "PTM-CDEF23", clinicSite: "external", soapNotes: [] },
+    { id: "s4", patientCode: "PT-GH2345", clinicSite: "bastyr", soapNotes: [] },
+    { id: "s5", patientCode: "P-2099-001", clinicSite: "home", soapNotes: [] },
+    { id: "s6", patientCode: "MRT-X99-01", clinicSite: "outreach", outreachEventId: "evt.x", soapNotes: [] },
+    { id: "s7", patientCode: "ZZK", clinicSite: "external", soapNotes: [] },
+    { id: "s8", patientCode: "ZZK", clinicSite: "bastyr", soapNotes: [] },
+    { id: "s9", patientCode: "PT-JK2345", clinicSite: "", soapNotes: [] },
+  ];
+  await check("prefixForSite:外部診所 PTM、Bastyr PTB、其他 PT", () => M.prefixForSite("external") === "PTM" && M.prefixForSite("bastyr") === "PTB" && M.prefixForSite("home") === "PT" && M.prefixForSite("") === "PT");
+  await check("三種系統號都算標準格式;易混字仍不算", () => M.isStandardPatientId("PTM-AB2345") && M.isStandardPatientId("PTB-AB2345") && M.isStandardPatientId("PT-AB2345") && !M.isStandardPatientId("PTX-AB2345") && !M.isStandardPatientId("PTM-AB0345"));
+  await check("要轉的病人:外部診所的 PT- 與舊格式、Bastyr 的 PT-、自家舊格式、地點不一致的;已是 PTM 的、活動病人、沒填地點的 PT- 不列", () => {
+    const keys = M.legacyPatients(SITE()).map((r) => r.oldCode).sort().join(",");
+    return keys === "P-2099-001,PT-AB2345,PT-GH2345,WQZ,ZZK" || keys;
+  });
+  await check("預填:系統號只換字首、後 6 碼不變;舊格式抽新號且字首對", () => {
+    const sug = M.suggestPatientIds(SITE(), seqBytes([0, 1, 2, 3, 4, 5]), { prefixes: ["PTM", "PTB"] });
+    return (sug["code:PT-AB2345"] === "PTM-AB2345" && sug["code:PT-GH2345"] === "PTB-GH2345" && /^PTM-[23456789A-Z]{6}$/.test(sug["code:WQZ"])) || sug;
+  });
+  await check("預填只限 PTM / PTB:自家的不預填、地點不一致的不預填", () => {
+    const sug = M.suggestPatientIds(SITE(), seqBytes([7]), { prefixes: ["PTM", "PTB"] });
+    return !("code:P-2099-001" in sug) && !("code:ZZK" in sug);
+  });
+  await check("字首跟地點不符 → 錯誤並說明", () => {
+    const pl = M.planPatientIdMigration(SITE(), { "code:WQZ": "PTB-AB2346" });
+    const r = pl.rows.find((x) => x.oldCode === "WQZ");
+    return r.status === "error" && r.errors.some((e) => e.includes("PTM-")) && pl.blocked === 1;
+  });
+  await check("地點不一致的病人填了號也擋(不猜)", () => {
+    const r = M.planPatientIdMigration(SITE(), { "code:ZZK": "PTM-AB2347" }).rows.find((x) => x.oldCode === "ZZK");
+    return r.status === "error" && r.errors.some((e) => e.includes("看診地點不一致"));
+  });
+  await check("活動病人絕不在清單、套用後編號不變、寫入前檢查通過", () => {
+    const cs = SITE();
+    const sug = M.suggestPatientIds(cs, seqBytes([0, 1, 2, 3, 4, 5]), { prefixes: ["PTM", "PTB"] });
+    const pl = M.planPatientIdMigration(cs, sug);
+    const out = M.applyPatientIdMigration(cs, pl);
+    return !pl.rows.some((r) => r.oldCode.startsWith("MRT-")) && out.find((c) => c.id === "s6").patientCode === "MRT-X99-01" && M.verifyPatientIdMigration(cs, out, pl).ok;
+  });
+  await check("PT- → PTM- 套用:舊號留成別名、搜尋舊號找得到", () => {
+    const cs = SITE();
+    const pl = M.planPatientIdMigration(cs, { "code:PT-AB2345": "PTM-AB2345" });
+    const out = M.applyPatientIdMigration(cs, pl);
+    const c = out.find((x) => x.id === "s1");
+    const r = S.searchPatients(S.groupCasesByPatient(out), "PT-AB2345");
+    return pl.blocked === 0 && c.patientCode === "PTM-AB2345" && c.formerPatientCodes.includes("PT-AB2345") && r.identity.length === 1;
+  });
+  await check("mintPatientId 帶字首;不認得的字首退回 PT", () => /^PTB-[23456789A-Z]{6}$/.test(M.mintPatientId(new Set(), seqBytes([9]), "PTB")) && /^PT-/.test(M.mintPatientId(new Set(), seqBytes([9]), "XYZ")));
+  await check("app 依看診地點發號(表單新病例與交接新病人)", () => {
+    const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+    return app.includes("(ref) => generatePatientId(((handoffDoc.items.find((it) => it.ref === ref) || {}).newCase || {}).clinicSite))")
+      && app.includes("generatePatientId(data.clinicSite)") && app.includes("prefixForSite(clinicSite)");
+  });
+
   console.log("I. app.js / index.html 接線");
   const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   await check("normalizeClinicalCase 留住 formerPatientCodes(否則下次存檔就丟)", () => /formerPatientCodes: Array\.isArray\(value\.formerPatientCodes\)/.test(app));
-  await check("generatePatientId 避開舊編號", () => /function generatePatientId\(\)[\s\S]{0,300}formerPatientCodes/.test(app));
+  await check("generatePatientId 避開舊編號", () => /function generatePatientId\(clinicSite\)[\s\S]{0,300}formerPatientCodes/.test(app));
   await check("persist 的轉換分支走 renamePatientCodes", () => /if \(renames\) AcuTingClinicalStore\.renamePatientCodes\(clinicalCases, renames, opts\.idByCode\)/.test(app));
   await check("套用前跑 verifyPatientIdMigration、失敗退回快照", () => /verifyPatientIdMigration\(snapshot, next, plan\)/.test(app) && /persistClinicalCases\(\{ renames, idByCode \}\)\)[\s\S]{0,80}clinicalCases = snapshot/.test(app));
   await check("套用要先匯出備份 + 勾核對", () => /!patientIdMigBackedUp \|\| !patientIdMigChecked \|\| plan\.blocked/.test(app));

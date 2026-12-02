@@ -1909,8 +1909,9 @@ document.querySelector("#patientIdMigBtn")?.addEventListener("click", () => {
   patientIdMigResult = null;
   patientIdMigError = "";
   if (patientIdMigOpen && globalThis.AcuTingPatientIdMigration) {
-    // 每次打開都重新預填(已經打過的保留):她可以改成別處已在用的 PT 號,或清空 = 這次不換
-    const fresh = AcuTingPatientIdMigration.suggestPatientIds(clinicalCases);
+    // 每次打開都重新預填(已經打過的保留):她可以改,或清空 = 這次不換。
+    // 只預填外部診所(PTM)與 Bastyr(PTB);自家 / 沒填地點的維持 PT-,不主動預填(2026-12-01)。
+    const fresh = AcuTingPatientIdMigration.suggestPatientIds(clinicalCases, undefined, { prefixes: ["PTM", "PTB"] });
     patientIdMigDraft = Object.assign(fresh, patientIdMigDraft);
   }
   document.querySelector("#caseMoreMenu")?.removeAttribute("open");
@@ -8442,12 +8443,14 @@ function caseLabelHtml(l, { clickable = false, fallbackCode = "" } = {}) {
 
 // 新病人的永久編號:PT- + 6 碼亂數(去掉 0/O/1/I/L 易混字)。不是縮寫、不是年齡,
 // 跟現有編號撞到就重抽(11/02 標準第 5 條)。
-function generatePatientId() {
+// 字首跟著看診地點(Ting 2026-12-01):外部診所(門醫生)PTM-、Bastyr PTB-、其他 PT-。規則在 js/patient-id-migration.js。
+function generatePatientId(clinicSite) {
   const taken = new Set(clinicalCases.flatMap((c) => [String(c.patientCode || "").trim(), ...(c.formerPatientCodes || []).map((f) => String(f).trim())]));
   const ALPHA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  const prefix = globalThis.AcuTingPatientIdMigration ? AcuTingPatientIdMigration.prefixForSite(clinicSite) : "PT";
   for (;;) {
     const bytes = crypto.getRandomValues(new Uint8Array(6));
-    const id = "PT-" + [...bytes].map((b) => ALPHA[b % ALPHA.length]).join("");
+    const id = prefix + "-" + [...bytes].map((b) => ALPHA[b % ALPHA.length]).join("");
     if (!taken.has(id)) return id;
   }
 }
@@ -9582,7 +9585,7 @@ function applyCodeMigrationFromPanel() {
   renderCodeMigrationPanel();
 }
 
-// ---- 病人編號轉換(舊編號 → PT-xxxxxx,2026-11-20)----
+// ---- 病人編號轉換(舊編號 → PT-xxxxxx,2026-11-20;2026-12-01 起字首跟著看診地點:外部診所 PTM-、Bastyr PTB-)----
 // 規則在 js/patient-id-migration.js(有真值表);寫入在 js/clinical-store.js renamePatientCodes()。
 // 這裡:預覽(舊 → 新逐列)、先匯出備份、勾「已逐列核對」才能套用(不用 confirm(),畫面本身就是確認)。
 function renderPatientIdMigrationPanel() {
@@ -9600,20 +9603,21 @@ function renderPatientIdMigrationPanel() {
       <button type="button" class="ghost" data-pim-copy>複製對照表</button></div>` : "";
   panel.innerHTML = `
     <div class="code-mig-head">
-      <strong>轉換病人編號 → PT-xxxxxx</strong>
+      <strong>轉換病人編號 → PTM- / PTB-</strong>
       <button type="button" class="ghost" data-pim-close>關閉</button>
     </div>
     <p class="code-mig-note">只改「病人編號」(永久鍵)。顯示代號、病例、SOAP 一個字都不動;同一位病人的所有病例一起換,不會被拆開。
-      舊編號會留成別名:交接檔還寫舊編號時照樣接到同一位病人。新編號已經先幫你抽好,可以改成別處已經在用的 PT 號;清空 = 這次不換。
-      ${plan.standard ? `已經是 PT- 格式的 ${plan.standard} 位不列出。` : ""}${plan.blankCases ? ` 沒有編號的病例 ${plan.blankCases} 筆不在這裡處理。` : ""}</p>
+      舊編號會留成別名:交接檔還寫舊編號時照樣接到同一位病人。字首跟著看診地點:外部診所 PTM-、Bastyr PTB-、其他 PT-;
+      本來就是系統號的只換字首、後 6 碼不變。外部診所與 Bastyr 已經先幫你填好;自家 / 沒填地點的沒預填(要換再自己填);清空 = 這次不換。活動義診病人不在這裡。
+      ${plan.standard ? `已經是正確格式的 ${plan.standard} 位不列出。` : ""}${plan.blankCases ? ` 沒有編號的病例 ${plan.blankCases} 筆不在這裡處理。` : ""}</p>
     ${resultHtml}
     ${patientIdMigError ? `<div class="code-mig-status is-error" role="alert" data-pim-error>${escapeHtml(patientIdMigError)}</div>` : ""}
     ${plan.rows.length ? `<div class="code-mig-rows">${plan.rows.map((r) => `
       <div class="code-mig-row" data-pim-row="${escapeAttribute(r.key)}">
-        <div class="code-mig-old"><code>${escapeHtml(r.oldCode)}</code><small>${escapeHtml(r.displayCodes.join("、") || "(沒有顯示代號)")} · ${r.caseIds.length} 個病例</small><small>${escapeHtml(titlesOf(r.caseIds))}</small></div>
-        <input type="text" autocomplete="off" spellcheck="false" placeholder="PT-xxxxxx" aria-label="${escapeAttribute(r.oldCode)} 的新病人編號" data-pim-input="${escapeAttribute(r.key)}" value="${escapeAttribute(patientIdMigDraft[r.key] || "")}" />
+        <div class="code-mig-old"><code>${escapeHtml(r.oldCode)}</code><small>${escapeHtml(r.displayCodes.join("、") || "(沒有顯示代號)")} · ${r.caseIds.length} 個病例 · ${escapeHtml(r.sites.map((s) => (AcuTingCaseSearch.CLINIC_SITES[s] || {}).zh || "地點沒填").join(" / "))} → ${escapeHtml(r.targetPrefix ? r.targetPrefix + "-" : "地點不一致")}</small><small>${escapeHtml(titlesOf(r.caseIds))}</small></div>
+        <input type="text" autocomplete="off" spellcheck="false" placeholder="${escapeAttribute(r.targetPrefix || "PTM")}-xxxxxx" aria-label="${escapeAttribute(r.oldCode)} 的新病人編號" data-pim-input="${escapeAttribute(r.key)}" value="${escapeAttribute(patientIdMigDraft[r.key] || "")}" />
         <div class="code-mig-status" data-pim-status="${escapeAttribute(r.key)}"></div>
-      </div>`).join("")}</div>` : `<div class="case-empty">每位病人的編號都已經是 PT- 格式。</div>`}
+      </div>`).join("")}</div>` : `<div class="case-empty">每位病人的編號都已經是看診地點對應的格式。</div>`}
     <div class="code-mig-actions">
       <button type="button" class="ghost" data-pim-backup>1. 先匯出備份</button>
       <label class="case-chip"><input type="checkbox" data-pim-check ${patientIdMigChecked ? "checked" : ""} /> 2. 我已逐列核對舊 → 新</label>
@@ -9860,7 +9864,7 @@ function applyHandoffFromPanel() {
     ...plan.toApply.map((r) => (r.status === "new_patient" ? H.caseIdFor(r.ref) : r.targetCaseId)),
     ...clinicalCases.filter((c) => labelOwners.has(String(c.patientCode || "").trim())).map((c) => c.id),   // 顯示代號補到他所有病例
   ]);
-  const next = H.applyHandoff(clinicalCases, handoffDoc.items, plan, new Date().toISOString(), () => generatePatientId())
+  const next = H.applyHandoff(clinicalCases, handoffDoc.items, plan, new Date().toISOString(), (ref) => generatePatientId(((handoffDoc.items.find((it) => it.ref === ref) || {}).newCase || {}).clinicSite))
     .map((c) => (touched.has(c.id) ? normalizeClinicalCase(c) : c));
   if (window.AcuTingClinicalStore?.checkClinicalInvariants) {
     const inv = AcuTingClinicalStore.checkClinicalInvariants(next);
@@ -11476,7 +11480,7 @@ function saveCaseFromForm(event) {
   const current = clinicalCases.find((item) => item.id === editingCaseId);
   // 病人編號:新病例留空 → 產生永久編號;既有病例被清空 → 沿用原本的(清空不能把病人拆出去)。
   const typedPatientCode = String(data.patientCode || "").trim();
-  const patientCode = typedPatientCode || current?.patientCode || generatePatientId();
+  const patientCode = typedPatientCode || current?.patientCode || generatePatientId(data.clinicSite);
   const stage = String(data.treatmentStage || "");
   const nextCase = normalizeClinicalCase({
     ...(current || {}),

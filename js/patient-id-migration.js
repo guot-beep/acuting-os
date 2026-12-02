@@ -13,12 +13,26 @@
  *     不會被當成新病人另開一位。
  *   - 新編號必須是 app 自己發號的格式(PT- + 6 碼,去掉 0/O/1/I/L);
  *     跟任何現有編號、任何舊編號、同批另一列撞到 = 錯誤,整批不能套用。
- *   - 已經是標準格式的不列出;沒有編號的病例不在這裡處理(那不是「舊編號」)。 */
+ *   - 已經是標準格式的不列出;沒有編號的病例不在這裡處理(那不是「舊編號」)。
+ *
+ * 2026-12-01 Ting:「除了西雅圖馬拉松 全部改這樣的序號 PTM-XXXXXX 這樣我可以區分門醫生的診所病患
+ * 因為以後 bastyr clinic 我會用 PTB-XXXXX」「像這種妳都幫我改吧」。
+ *   - 編號字首跟著看診地點走:外部診所(門醫生)PTM-、Bastyr PTB-、其他(自家 / 沒填)維持 PT-。
+ *     活動義診病人不在這裡處理(編號是活動流水號,例 MRT-S26-01)。
+ *   - 標準格式 = 該看診地點的字首 + 6 碼。PT-7K3QXM 在外部診所 = 還要轉 → 建議 PTM-7K3QXM(後 6 碼不變,好認);
+ *     舊格式(AJK、P-2026-101…)抽新的 6 碼。
+ *   - 一位病人的病例看診地點不一致 → 不猜,這位不預填、要她看。 */
 (function (global) {
   "use strict";
 
   const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-  const STANDARD_RE = new RegExp("^PT-[" + ALPHABET + "]{6}$");
+  const STANDARD_RE = new RegExp("^PT[MB]?-[" + ALPHABET + "]{6}$");   // 任何一種系統發號格式
+  const PREFIX_BY_SITE = { external: "PTM", bastyr: "PTB" };
+  const PREFIXES = ["PT", "PTM", "PTB"];
+  const prefixForSite = (site) => PREFIX_BY_SITE[str(site)] || "PT";
+  const isOutreachCase = (c) => !!(c && (str(c.outreachEventId).trim() || str(c.clinicSite) === "outreach"));
+  const suffixOf = (code) => { const m = new RegExp("^PT[MB]?-([" + ALPHABET + "]{6})$").exec(trimCode(code)); return m ? m[1] : ""; };
+  const prefixOf = (code) => { const m = /^(PT[MB]?)-/.exec(trimCode(code)); return m ? m[1] : ""; };
   const str = (v) => (v === undefined || v === null ? "" : String(v));
   const arr = (v) => (Array.isArray(v) ? v : []);
   const trimCode = (v) => str(v).trim();
@@ -46,36 +60,64 @@
   }
 
   // 與 app.js generatePatientId() 同一套字母與做法;taken 會被加入新發的號(同批不重複)。
-  function mintPatientId(taken, randomBytes) {
+  function mintPatientId(taken, randomBytes, prefix) {
     const rnd = randomBytes || defaultRandomBytes;
+    const pre = PREFIXES.includes(prefix) ? prefix : "PT";
     for (let i = 0; i < 1000; i++) {
       const bytes = rnd(6);
-      const id = "PT-" + [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
+      const id = pre + "-" + [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
       if (!taken.has(id)) { taken.add(id); return id; }
     }
     throw new Error("連抽 1000 次都撞號,停止(亂數來源壞了?)");
   }
 
-  // 需要轉換的病人:有編號、而且不是標準格式。一個編號一列(同編號的多個病例一起換)。
+  // 一位病人(一個編號)該用的字首。看診地點不一致 → ""(不猜)。活動病人 → null(不處理)。
+  function targetPrefixOf(casesOfPatient) {
+    if (casesOfPatient.some(isOutreachCase)) return null;
+    const pres = [...new Set(casesOfPatient.map((c) => prefixForSite(c.clinicSite)))];
+    return pres.length === 1 ? pres[0] : "";
+  }
+
+  // 需要轉換的病人:有編號、不是活動病人、而且編號不是「該看診地點的字首 + 6 碼」。一個編號一列(同編號的多個病例一起換)。
   function legacyPatients(cases) {
     const byCode = new Map();
     for (const c of arr(cases)) {
       const code = trimCode(c.patientCode);
-      if (!code || isStandardPatientId(code)) continue;
-      if (!byCode.has(code)) byCode.set(code, { key: "code:" + code, oldCode: code, caseIds: [], displayCodes: [] });
+      if (!code) continue;
+      if (!byCode.has(code)) byCode.set(code, { key: "code:" + code, oldCode: code, caseIds: [], displayCodes: [], sites: [], _cases: [] });
       const row = byCode.get(code);
       row.caseIds.push(str(c.id));
+      row._cases.push(c);
       const dc = trimCode(c.displayCode);
       if (dc && !row.displayCodes.includes(dc)) row.displayCodes.push(dc);
+      const site = str(c.clinicSite);
+      if (!row.sites.includes(site)) row.sites.push(site);
     }
-    return [...byCode.values()];
+    const out = [];
+    for (const row of byCode.values()) {
+      const target = targetPrefixOf(row._cases);
+      delete row._cases;
+      if (target === null) continue;
+      row.targetPrefix = target;   // "" = 看診地點不一致
+      if (target && prefixOf(row.oldCode) === target && suffixOf(row.oldCode)) continue;   // 已經是該有的格式
+      out.push(row);
+    }
+    return out;
   }
 
-  // 預填:每位舊編號病人先發一個新號(她可以改成別處已經在用的 PT 號,或清空 = 這次不換)。
-  function suggestPatientIds(cases, randomBytes) {
+  // 預填:每位要轉的病人先給一個新號(她可以改,或清空 = 這次不換)。
+  //   系統號只換字首(PT-7K3QXM → PTM-7K3QXM,後 6 碼不變);舊格式抽新號。
+  //   opts.prefixes = 只預填這些目標字首(例 ["PTM"]);看診地點不一致的一律不預填。
+  function suggestPatientIds(cases, randomBytes, opts) {
+    const only = opts && Array.isArray(opts.prefixes) ? opts.prefixes : null;
     const taken = takenCodes(cases);
     const out = {};
-    for (const p of legacyPatients(cases)) out[p.key] = mintPatientId(taken, randomBytes);
+    for (const p of legacyPatients(cases)) {
+      if (!p.targetPrefix || (only && !only.includes(p.targetPrefix))) continue;
+      const keep = suffixOf(p.oldCode) ? p.targetPrefix + "-" + suffixOf(p.oldCode) : "";
+      if (keep && !taken.has(keep)) { taken.add(keep); out[p.key] = keep; }
+      else out[p.key] = mintPatientId(taken, randomBytes, p.targetPrefix);
+    }
     return out;
   }
 
@@ -97,8 +139,10 @@
       const newCode = normalizeTypedId((mapping || {})[p.key]);
       const row = Object.assign({}, p, { newCode, status: "skip", errors: [], warnings: [] });
       if (!newCode) return row;
-      if (!/^PT-[A-Z0-9]{6}$/.test(newCode)) row.errors.push("格式要是 PT- 加 6 碼,例 PT-7K3QXM");
+      if (!/^PT[MB]?-[A-Z0-9]{6}$/.test(newCode)) row.errors.push("格式要是 PTM- / PTB- / PT- 加 6 碼,例 PTM-7K3QXM");
       else if (!STANDARD_RE.test(newCode)) row.errors.push("含 0 / O / 1 / I / L —— 系統發的號不用這幾個易混字(換成系統建議的號,或確認別處寫的是哪個字)");
+      else if (!p.targetPrefix) row.errors.push("這位病人的病例看診地點不一致(" + p.sites.map((x) => x || "沒填").join(" / ") + ")—— 先把看診地點改成一致,才知道該用哪個字首");
+      else if (prefixOf(newCode) !== p.targetPrefix) row.errors.push("看診地點對應的字首是 " + p.targetPrefix + "-(外部診所 PTM、Bastyr PTB、其他 PT),不是 " + prefixOf(newCode) + "-");
       if (owners.has(newCode)) row.errors.push(`${newCode} 已經是另一位病人的編號`);
       else if (former.has(newCode) && former.get(newCode) !== p.oldCode) row.errors.push(`${newCode} 是另一位病人以前用過的編號`);
       row.status = row.errors.length ? "error" : "ok";
@@ -110,7 +154,8 @@
     for (const r of rows) {
       if (r.newCode && count.get(r.newCode) > 1) { r.errors.push(`這一批有 ${count.get(r.newCode)} 位都填了 ${r.newCode}`); r.status = "error"; }
     }
-    const standard = new Set(list.map((c) => trimCode(c.patientCode)).filter(isStandardPatientId)).size;
+    const listed = new Set(rows.map((r) => r.oldCode));
+    const standard = new Set(list.filter((c) => !isOutreachCase(c)).map((c) => trimCode(c.patientCode)).filter((k) => k && isStandardPatientId(k) && !listed.has(k))).size;
     const blankCases = list.filter((c) => !trimCode(c.patientCode)).length;
     const changes = rows.filter((r) => r.status === "ok");
     return { rows, changes, blocked: rows.filter((r) => r.status === "error").length, standard, blankCases };
@@ -172,7 +217,7 @@
   }
 
   const api = {
-    ALPHABET, STANDARD_RE, isStandardPatientId, normalizeTypedId, takenCodes, mintPatientId,
+    ALPHABET, STANDARD_RE, PREFIX_BY_SITE, PREFIXES, prefixForSite, isOutreachCase, isStandardPatientId, normalizeTypedId, takenCodes, mintPatientId,
     legacyPatients, suggestPatientIds, planPatientIdMigration, applyPatientIdMigration, verifyPatientIdMigration,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
