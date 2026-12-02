@@ -1,3 +1,17 @@
+# 2026-12-02(早上)— Phase A 驗收:紀錄 + 補 A6 閘門;Codex 掃描
+
+**MEASURED TREE: origin/main @ 60831419**(CI 4 job 全綠:174 步 success、1 步依規則 skipped)
+
+- 驗收紀錄 `docs/audits/PHASE_A_ACCEPTANCE_2026-12-02.md`:A1–A7 每項的程式 commit、CI 閘門與條數、本機真瀏覽器驗了什麼、
+  **沒驗到什麼**(線上兩台裝置互看、真病例畫面、A4 對線上資料的效果)、資料安全面(新雲端鍵受保護、衝突備份不碰病例格、
+  雲端壞掉不覆蓋、病人資料不進 git 的 CI job 綠)。不含病人資訊。
+- 驗收時發現 **A6 首頁備份磁貼沒有任何 CI 閘門**,補 `scripts/test-home-backup-tile.js` 22 條進 CI:在 vm 裡跑 app.js 真的
+  `renderHomeQuickGrid`,時間固定。第一版抓不到「門檻 `>=` 改成 `>`」(測試日期多減 1 分鐘,剛好 7 天的邊界測不到),
+  改固定時間後 9 種故意弄壞 9/9 抓到。app.js 一個字沒改。
+- Codex 掃描(Ting:「5:42 開始做的時候先掃描有沒有 codex 更新」):origin 上沒有新提交、沒有 codex/* 新分支;
+  本機 `codex/ocean-flow-ui` worktree 從 60831419 開出,零提交、零未提交改動 —— 還沒開工,沒有撞到 Claude 的區塊。
+- Phase B 未開始,等 Ting 核准。
+
 # 2026-12-02 — AI 團隊分工更新(Codex 重新加入)+ Phase A 落地;補記 11/20–12/02 主線
 
 **MEASURED TREE: claude/phase-a @ 9aeed0b2(= origin/main 推送當下)**

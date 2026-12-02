@@ -367,6 +367,10 @@ jobs:
       # 雲端寫不進去本機留著自動補、409 重試、雲端壞掉不覆蓋、雲端鍵不用病例前綴。虛構筆記,在 vm 裡跑真的 notes.js。
       - name: notes and knowledge gaps cloud mirror (merge once, no resurrection, offline queue, never overwrite unreadable cloud)
         run: node scripts/validate-cloud-mirror.js
+      # 首頁備份磁貼(2026-12-02 Phase A6 驗收補的閘門):在 vm 裡跑 app.js 真的 renderHomeQuickGrid,時間固定;
+      # 天數捨去、>= 7 天才警示、沒病例不畫、字面寫「這台裝置」、點了匯出不跳頁、匯出後重畫。9 種故意弄壞全抓到。
+      - name: home backup tile (days, 7-day threshold, this-device wording, click exports)
+        run: node scripts/test-home-backup-tile.js
       # 活動義診系列(2026-11-30,Ting「這種病人只會治療一次,但是快速、多」):活動匯入只補空白不覆寫、兩台裝置不互蓋、
       # 病人列只搬她寫的欄位、交接檔的活動病人用活動流水號且不設顯示代號、表單存檔不清掉活動、worker 不准 DELETE。虛構病例。
       - name: outreach events contract (append-only import, no overwrite, serial IDs, form round-trip, protected key)

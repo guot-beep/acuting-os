@@ -14,6 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
+| 最近一次更新 | 2026-12-02 早上(Claude,Phase A 驗收);更新前 main = `60831419`(CI 4 job 全綠) | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -67,8 +68,8 @@
 
 | 項 | 誰 | 狀態 |
 |---|---|---|
-| Phase A 資料完整性與安全驗收 | Claude | 待做:線上兩台裝置(手機+電腦)各開一次,確認舊本機筆記合併上雲、兩邊看得到同一則;寫驗收紀錄 |
-| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 已指派,未確認是否已同步或開工 |
+| Phase A 資料完整性與安全驗收 | Claude | **紀錄已寫**:`docs/audits/PHASE_A_ACCEPTANCE_2026-12-02.md`(A1–A7 每項閘門、條數、瀏覽器驗了什麼、沒驗到什麼、安全面);驗收中補了 A6 的閘門 `test-home-backup-tile`(22 條)。剩線上目視(§7)要 Ting |
+| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-02 早上掃描:本機已有 `codex/ocean-flow-ui` worktree(`~/.codex/worktrees/ocean-flow-ui`),從 `60831419` 開出,**零提交、零未提交改動**;origin 上還沒有這支 |
 
 ### 尚未開始
 
@@ -114,10 +115,15 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 |---|---|---|
 | A5 筆記上雲(線上) | Ting 在手機與電腦各開一次網站 → 卡片上的「我的臨床筆記」提示寫「存在雲端」→ 在一台寫一則、另一台重新整理看得到 | Ting(Claude 陪同) |
 | A6 備份磁貼(線上) | 首頁看得到「備份(這台裝置)」;按一下會下載病例匯出檔 | Ting |
-| `9aeed0b2` CI | **紅一步**:green validators 第 118 步 `test-knowledge-gap-logging` —— 這支測試從 app.js 抽函式出來跑,沒抽到 A5 新加的 `knowledgeGapKeyOf`(ReferenceError)。功能本身沒壞(線上已部署、本機真瀏覽器驗過),是測試的抽取範圍沒跟上。修正:測試多抽三段 + 加 7 條雲端情境(21 → 28 條),跟本檔同一個 commit 推;推前在本機把整個 green job 全跑一遍 | Claude |
+| `60831419` CI | ✅ 4 job 全綠(174 步 success、1 步依規則 skipped),#61 雲端同步、#118 知識缺口都過 | Claude(已確認) |
+| `9aeed0b2` CI | **紅一步**(已由 `60831419` 修好):green validators 第 118 步 `test-knowledge-gap-logging` —— 這支測試從 app.js 抽函式出來跑,沒抽到 A5 新加的 `knowledgeGapKeyOf`(ReferenceError)。功能本身沒壞(線上已部署、本機真瀏覽器驗過),是測試的抽取範圍沒跟上。修正:測試多抽三段 + 加 7 條雲端情境(21 → 28 條),跟本檔同一個 commit 推;推前在本機把整個 green job 全跑一遍 | Claude |
 | Phase A 全批 | SOL 交叉驗收(對照 `docs/CLINICAL_LEARNING_OS_REVIEW_20261202.md`) | SOL |
 
-## 8. 最新測試結果(Claude,2026-12-02,`claude/phase-a` @ `9aeed0b2`)
+## 8. 最新測試結果(Claude,2026-12-02)
+
+**早上更新**:`60831419` main CI 全綠;新增 `test-home-backup-tile` 22/22(9 種故意弄壞 9/9 抓到);`test-knowledge-gap-logging` 28/28。
+
+**凌晨(`claude/phase-a` @ `9aeed0b2`)**:
 
 `validate-cloud-mirror` 45/45(7 種故意弄壞 7/7 抓到)· `validate-preshift` 143/143 · `validate-auto-link` 38/38 ·
 `validate-case-search` PASS · `validate-boot-order` PASS · `test-clinical-handler` 35 · `test-clinical-kv-core` 30 ·
