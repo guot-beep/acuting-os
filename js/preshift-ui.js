@@ -406,9 +406,29 @@
 
   // 瀏覽器自己的列印(Ctrl+P)也先把草稿區展開
   window.addEventListener("beforeprint", () => { document.querySelectorAll("#preshiftApp details.ps-drafts").forEach((d) => { d.open = true; }); });
+  // app.js 開機畫首頁時這支還沒載入:載入後補畫一次,首頁「今天」那格才出得來
+  // 開機時雲端可能還沒準備好(讀不到就不畫「今天」那格,不猜)→ 載入後、稍後、以及每次回到首頁都再畫一次
+  const redrawHome = () => { if (typeof renderHomeQuickGrid === "function") { try { renderHomeQuickGrid(); } catch (_) { /* 首頁沒畫出來不影響診前單 */ } } };
+  redrawHome();
+  setTimeout(redrawHome, 1500);
+  window.addEventListener("hashchange", () => { const h = window.location.hash; if (!h || h === "#ws/home") redrawHome(); });
   const onRoute = () => { if (window.location.hash === "#ws/preshift") { store.load(); render(); } };
   window.addEventListener("hashchange", onRoute);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onRoute); else onRoute();
 
-  window.AcuTingPreshiftUI = { render, caseNotesHtml, caseNoteCount, caseQuickAddHtml, wireCase, reload: () => store.load() };
+  // 首頁「今天」那格用:幾位、完成幾位、下一位(時間 + 顯示代號)。讀不到就回 null。
+  function todaySummary() {
+    const data = store.ensure();
+    if (!data) return null;
+    const entries = P.dayEntries(data, today());
+    const next = entries.find((e) => !e.done);
+    let nextText = "";
+    if (next) {
+      const c = caseById(next.caseId);
+      const s = c ? summary(c) : null;
+      nextText = [next.time, s ? (s.displayCode || s.patientId) : ""].filter(Boolean).join(" ");
+    }
+    return { total: entries.length, done: entries.filter((e) => e.done).length, next: nextText };
+  }
+  window.AcuTingPreshiftUI = { render, caseNotesHtml, caseNoteCount, caseQuickAddHtml, wireCase, todaySummary, reload: () => store.load() };
 })();

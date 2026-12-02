@@ -2824,6 +2824,14 @@ function renderHomeQuickGrid() {
   const count = (k) => ((K[k] && K[k].records) || []).length;
   const en = contentMode === "english";
   const tiles = [];
+  // 首頁第一格「今天」(修正:2026-12-01 Ting「重點一目了然」):今日診前單幾位、完成幾位、下一位是誰。
+  // 數字問 js/preshift-ui.js(它載入後會再畫一次首頁);沒載入就不畫這格,不猜。
+  const today = window.AcuTingPreshiftUI && typeof AcuTingPreshiftUI.todaySummary === "function" ? AcuTingPreshiftUI.todaySummary() : null;
+  if (today) {
+    tiles.push({ href: "#ws/preshift", cls: "home-tile--today", eyebrow: en ? "Today" : "今天",
+      title: today.total ? (en ? `${today.done}/${today.total} done` : `${today.done} / ${today.total} 位完成`) : (en ? "No list yet" : "還沒排名單"),
+      sub: today.total ? (today.next ? (en ? `Next: ${today.next}` : `下一位:${today.next}`) : (en ? "All done" : "今天都看完了")) : (en ? "Open pre-shift to add patients" : "打開今日診前單加入病人") });
+  }
   const last = [...clinicalCases].sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")))[0];
   if (last) {
     /* updatedAt 存的是 UTC 瞬間(new Date().toISOString()),不是日曆日。
