@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * pull-clinical-from-d1.js — 把雲端(D1)的整本病例拉回桌機當備份 + 建 32 張投影表供查詢。
+ * pull-clinical-from-d1.js — 把雲端(D1)的整本病例拉回桌機當備份 + 建 34 張投影表供查詢。
  *
  * 用法(通行碼只放環境變數,**不要**寫在指令列 —— 指令列會留在 shell 歷史):
  *   $env:ACUTING_CLINICAL_PASSPHRASE="…"          ← 2026-09-06 起正式站用通行碼(D1 + 通行碼上線)
@@ -13,7 +13,7 @@
  *   1. GET {url}/__clinical/kv(帶 Access service token 標頭;Access 會換成 JWT 交給 Worker)
  *   2. 寫 <out>/acuting-clinical-d1-<時間>.json(v1 信封:{schema_version:1, exported_at, source:"d1", revision, cases})
  *      —— 這份 JSON 可以直接用 app 的「匯入」還原(回滾用)。
- *   3. 用 export-clinical-to-sqlite.js 建 <out>/acuting-clinical-d1-<時間>.db(32 張表,可下 SQL)。
+ *   3. 用 export-clinical-to-sqlite.js 建 <out>/acuting-clinical-d1-<時間>.db(34 張表,可下 SQL)。
  *   4. 藥櫃(acuting-herb-inventory-v1:品項、批次、異動帳、開藥紀錄)另存 <out>/acuting-herb-inventory-d1-<時間>.json,
  *      內容就是 app「匯出藥櫃備份」的那一份。雲端沒有藥櫃資料就不寫這個檔。
  *   4b. 今日診前單(acuting-preshift-v1:哪天看誰、勾完成、心得)原文另存 <out>/acuting-preshift-d1-<時間>.json;沒有就不寫。

@@ -754,6 +754,40 @@ CREATE TABLE IF NOT EXISTS visit_lifestyle_factors (
 -- has its own status so "bruise, resolved by next visit" and "dizziness,
 -- ongoing" are both queryable — V2 §20's tolerance questions read exactly
 -- these two columns.
+-- D38 phase 1 (2026-11-30): Western exam findings recorded at a visit.
+-- exam_id points at data/exams/clinical_exams.json (exam.*); name_text is the
+-- fallback when the clinician typed an exam with no card. result:
+--   NULL        = row added but no result recorded yet (app '')
+--   'not_done'  = deliberately not performed (D4: these two never merge)
+--   'positive' | 'negative' | 'equivocal'
+-- side: NULL (not lateral / not recorded) | 'L' | 'R' | 'B'.
+-- A positive result is a finding, never a diagnosis.
+CREATE TABLE IF NOT EXISTS visit_exam_findings (
+  id TEXT PRIMARY KEY,
+  visit_id TEXT NOT NULL,
+  exam_id TEXT,
+  name_text TEXT,
+  result TEXT,
+  side TEXT,
+  note TEXT,
+  FOREIGN KEY (visit_id) REFERENCES visits(id)
+);
+
+-- D38 phase 1 (2026-11-30): referral decision for one visit (0..1 row per
+-- visit). status NULL = not decided yet (app '') — NOT "no referral needed";
+-- 'not_now' is the explicit "decided not to refer now". basis_ids is a JSON
+-- array of the exam.* / rfp.* ids that needed a decision when it was saved.
+-- No row is written when status, reason and basis are all empty.
+CREATE TABLE IF NOT EXISTS visit_referral_decisions (
+  id TEXT PRIMARY KEY,
+  visit_id TEXT NOT NULL,
+  status TEXT,                   -- NULL | 'referred' | 'asked_preceptor' | 'not_now'
+  reason_text TEXT,
+  basis_ids TEXT,                -- JSON array
+  decided_at TEXT,
+  FOREIGN KEY (visit_id) REFERENCES visits(id)
+);
+
 CREATE TABLE IF NOT EXISTS visit_adverse_events (
   id TEXT PRIMARY KEY,
   visit_id TEXT NOT NULL,

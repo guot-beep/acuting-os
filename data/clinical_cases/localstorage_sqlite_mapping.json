@@ -19,6 +19,11 @@
       "date": "2026-09-07",
       "change": "補登 12 筆 normalizer 已會寫、對照表未登記的欄位(status no_destination_yet);5 筆投影未實作欄位加 projection_note",
       "found_by": "scripts/validate-sqlite-mapping-coverage.js --runtime-json(棘輪層 mapping_unregistered_runtime_fields,2026-09-06 新增)"
+    },
+    {
+      "date": "2026-12-01",
+      "change": "soap.examFindings / soap.referralDecision 從 no_destination_yet 改為 mapped:schema.sql 加 visit_exam_findings、visit_referral_decisions(投影表 32 → 34)",
+      "found_by": "main CI:scripts/test-clinical-sqlite-service.js T5 投影 halt(20766881 起)"
     }
   ],
   "policy": [
@@ -35,10 +40,10 @@
     "validation": "every destination table.column is asserted to exist in schema.sql before this file is written"
   },
   "counts": {
-    "total_fields": 130,
+    "total_fields": 132,
     "by_status": {
-      "mapped": 113,
-      "no_destination_yet": 17
+      "mapped": 117,
+      "no_destination_yet": 15
     }
   },
   "status_meanings": {
@@ -1243,21 +1248,23 @@
     },
     {
       "source_scope": "soap",
-      "destination": "(NO DESTINATION)",
-      "nullable": null,
-      "data_loss_risk": "high",
-      "status": "no_destination_yet",
+      "destination": "visit_exam_findings[]",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
       "source_field": "examFindings",
-      "transformation": "D38 第 1 期(2026-11-30):每診的西醫檢查結果陣列 {id, examId(exam.*), nameText, result(''|positive|negative|equivocal|not_done), side(''|L|R|B), note}。'' 與 not_done 是兩回事(D4),遷移不得合併。去處表未設計(將來 visit_exam_findings[],parent visit_id)。"
+      "transformation": "array→rows (parent visit_id)",
+      "note": "D38 第 1 期(2026-11-30)。每診的西醫檢查結果 {id, examId(exam.*), nameText, result, side, note} → id/exam_id/name_text/result/side/note。result '' → NULL(還沒填);'not_done' 照存 —— 兩者不合併(D4)。2026-12-01 去處表落地:原本登 no_destination_yet,fixture 有值後 test-clinical-sqlite-service.js T5 halt(halt-not-drop 照設計運作),main CI 紅。"
     },
     {
       "source_scope": "soap",
-      "destination": "(NO DESTINATION)",
-      "nullable": null,
-      "data_loss_risk": "high",
-      "status": "no_destination_yet",
+      "destination": "visit_referral_decisions (0..1 row per visit)",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
       "source_field": "referralDecision",
-      "transformation": "D38 第 1 期(2026-11-30):轉診決定物件 {status(''|referred|asked_preceptor|not_now), reasonText, basisIds[](exam.*/rfp.*), decidedAt}。status '' = 還沒決定,不是「不用轉」。去處欄位未設計。"
+      "transformation": "object→row (parent visit_id): status ''→NULL, reasonText→reason_text, basisIds→basis_ids (JSON array), decidedAt→decided_at; status/reason/basis 全空 → 不寫列",
+      "note": "D38 第 1 期(2026-11-30)。status NULL = 還沒決定,不是「不用轉」;not_now 才是明確決定暫不轉。normalizer 永遠給預設物件,所以 exporter 不能用「有沒有值」判斷 —— 全空時不寫列。2026-12-01 去處表落地(同 examFindings 那條的原因)。"
     }
   ],
   "residual_gaps": {

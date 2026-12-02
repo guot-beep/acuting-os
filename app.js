@@ -7707,7 +7707,7 @@ function collectSoapReferralDecision(current) {
   const status = soapForm.querySelector('input[name="referralDecisionStatus"]:checked')?.value || "";
   const reasonText = String(soapForm.elements.referralDecisionReason?.value || "").trim();
   const basisIds = String(document.getElementById("soapReferralDecision")?.dataset.basisIds || "").split(",").filter(Boolean);
-  const decidedAt = !status ? "" : (status === String(prev.status || "") && prev.decidedAt ? String(prev.decidedAt) : new Date().toISOString().slice(0, 10));
+  const decidedAt = !status ? "" : (status === String(prev.status || "") && prev.decidedAt ? String(prev.decidedAt) : localDateISO());
   return { status, reasonText, basisIds, decidedAt };
 }
 

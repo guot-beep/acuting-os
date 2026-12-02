@@ -7,7 +7,7 @@
  *   T3 兩個分頁:過期分頁的寫入 409、被拒內容進 conflict-backup、refresh 後看到對方;
  *      store 自己那層樂觀鎖在 SQLite backend 上照樣觸發
  *   T4 history:每次覆寫前的舊值都在;每個 key 最多留 200 筆
- *   T5 投影:存檔後 32 張表重建、正本位元組不變;halt 情境下正本照存、投影狀態 !ok、
+ *   T5 投影:存檔後 34 張表重建、正本位元組不變;halt 情境下正本照存、投影狀態 !ok、
  *      上一版投影完好(投影失敗不擋臨床存檔)
  *   T6 真 HTTP:ping / PUT / GET 逐位元組 / 409 / 靜態 index.html / 路徑穿越 / Host 檢查
  *   T7 非 loopback 不探測(線上版一個請求都不發);SPA fallback 的 200 不算服務
@@ -183,7 +183,7 @@ function runContract(b) {
     A.removeKey("k.hist"); A.removeKey("k.prune");
   }
 
-  console.log("\nT5 投影(32 張表)");
+  console.log("\nT5 投影(34 張表)");
   {
     S.load();
     S.save(FIXTURE);
@@ -201,8 +201,38 @@ function runContract(b) {
     assert.strictEqual(svc.store.get(KEYS.STORAGE), bytes, "投影重建不得動到正本");
     ok("重建投影後正本位元組不變");
     const tables = svc.db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'clinical_%'").get().n;
-    assert.strictEqual(tables, 32, `投影表應 32 張,實際 ${tables}`);
-    ok("schema.sql 的 32 張表都在(D34 加 case_icpc_chapters、case_care_contexts;11/02 加 case_category_secondary),與 clinical_* 三張並存");
+    assert.strictEqual(tables, 34, `投影表應 34 張,實際 ${tables}`);
+    ok("schema.sql 的 34 張表都在(D34 加 case_icpc_chapters、case_care_contexts;11/02 加 case_category_secondary;12/01 加 visit_exam_findings、visit_referral_decisions),與 clinical_* 三張並存");
+
+    // D38 第 1 期:檢查結果與轉診決定有去處,而且 '' / not_done、空決定 / 不用轉 不被合併
+    {
+      const notes = FIXTURE.flatMap((c) => c.soapNotes || []);
+      const expectFindings = notes.reduce((n, s) => n + (Array.isArray(s.examFindings) ? s.examFindings.length : 0), 0);
+      const nFind = svc.db.prepare("SELECT COUNT(*) n FROM visit_exam_findings").get().n;
+      assert(expectFindings > 0, "fixture 應至少有一筆 examFindings,否則這段測不到東西");
+      assert.strictEqual(nFind, expectFindings, `visit_exam_findings 應 ${expectFindings} 列,實際 ${nFind}`);
+      const notDone = svc.db.prepare("SELECT COUNT(*) n FROM visit_exam_findings WHERE result = 'not_done'").get().n;
+      const expectNotDone = notes.flatMap((s) => s.examFindings || []).filter((f) => f.result === "not_done").length;
+      assert.strictEqual(notDone, expectNotDone, "not_done 必須照存,不得變成 NULL");
+      const decided = notes.filter((s) => { const d = s.referralDecision; return d && (d.status || d.reasonText || (d.basisIds || []).length); });
+      const nRef = svc.db.prepare("SELECT COUNT(*) n FROM visit_referral_decisions").get().n;
+      assert(decided.length > 0, "fixture 應至少有一筆有內容的 referralDecision");
+      assert.strictEqual(nRef, decided.length, `visit_referral_decisions 應 ${decided.length} 列(全空的決定不寫列),實際 ${nRef}`);
+      const basis = svc.db.prepare("SELECT basis_ids FROM visit_referral_decisions LIMIT 1").get().basis_ids;
+      assert.deepStrictEqual(JSON.parse(basis), decided[0].referralDecision.basisIds);
+      ok(`D38:visit_exam_findings=${nFind}(not_done ${notDone} 照存)、visit_referral_decisions=${nRef}(空決定不寫列)`);
+    }
+    {
+      // normalizer 永遠給轉診決定一個預設物件 —— 全空的那種不得讓投影停下,也不得寫成一列
+      const blank = FIXTURE.map((c) => ({ ...c, soapNotes: (c.soapNotes || []).map((s) => ({ ...s, examFindings: [], referralDecision: { status: "", reasonText: "", basisIds: [], decidedAt: "" } })) }));
+      S.save(blank);
+      const stb = await svc.projection.run("T5-blank-referral");
+      assert.strictEqual(stb.ok, true, "全空的轉診決定不該讓投影停下:\n" + (stb.summary || []).join("\n"));
+      assert.strictEqual(svc.db.prepare("SELECT COUNT(*) n FROM visit_referral_decisions").get().n, 0);
+      ok("預設的空轉診決定:投影成功、不寫列(還沒決定 ≠ 不用轉)");
+      S.save(FIXTURE);
+      assert.strictEqual((await svc.projection.run("T5-restore")).ok, true);
+    }
 
     // halt-not-drop:currentMeds 是 no_destination_yet
     const halting = FIXTURE.map((c) => ({ ...c, currentMeds: "aspirin 100mg" }));

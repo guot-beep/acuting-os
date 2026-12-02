@@ -29,7 +29,7 @@
  *   node scripts/export-clinical-to-sqlite.js --self-test
  *
  * `--into`(2026-09-01,遷移日加的):不砍檔、不建新檔,而是在**既有的** .db 裡
- * 把 schema.sql 的 32 張投影表整組 DROP 再重建。給 clinical-sqlite-service.js
+ * 把 schema.sql 的 34 張投影表整組 DROP 再重建。給 clinical-sqlite-service.js
  * 用 —— 那個檔案裡還有 clinical_kv(病例信封正本),這支只准碰 schema.sql
  * 列名的表,其餘一律不動。整個重建在單一交易裡,中途失敗就整組回滾,
  * 上一版投影原樣留著。
@@ -241,6 +241,8 @@ const HANDLERS = {
   "soap.medicationLinks": () => true,
   "soap.outcomes": () => true,
   "soap.safetyFlagLinks": () => true,
+  "soap.examFindings": () => true,          // D38 第 1 期:explode → visit_exam_findings
+  "soap.referralDecision": () => true,      // D38 第 1 期:0..1 列 → visit_referral_decisions
   "agentExposure.events": () => true,
   "environmentalExposure.events": () => true,
   /* 刻意**不**實作、要讓報告出聲的三條:
@@ -466,6 +468,23 @@ for (const c of cases) {
     explodeObjects("visit_pattern_differentials", s.patternDifferentials, "visit_id", vid, "vpd");
     explodeObjects("visit_lifestyle_factors", s.lifestyleFactors, "visit_id", vid, "vlf");
     explodeObjects("visit_adverse_events", s.adverseEvents, "visit_id", vid, "vae");
+    /* D38 第 1 期。result '' → NULL(還沒填),'not_done' 照存 —— 兩者不合併(D4)。 */
+    explodeObjects("visit_exam_findings", s.examFindings, "visit_id", vid, "vef");
+    /* 轉診決定永遠是物件(normalizer 給預設值),所以不能用 hasValue 判斷有沒有:
+     * status / reasonText / basisIds 全空 = 沒有決定可存 → 不寫列(不是寫一列「不用轉」)。 */
+    {
+      const d = s.referralDecision && typeof s.referralDecision === "object" ? s.referralDecision : null;
+      const basis = d && Array.isArray(d.basisIds) ? d.basisIds.map(String).filter(Boolean) : [];
+      if (d && (S(d.status) || S(d.reasonText) || basis.length)) {
+        put("visit_referral_decisions", {
+          id: nextId("vrd"), visit_id: vid,
+          status: S(d.status) || null,
+          reason_text: S(d.reasonText) || null,
+          basis_ids: basis.length ? JSON.stringify(basis) : null,
+          decided_at: S(d.decidedAt) || null,
+        });
+      }
+    }
     /* visit_outcomes.metric_name 是 NOT NULL,而 app 的 outcomeMetrics 只帶
      * metricId —— 補 metric_name = metricId(決定性,不編造人看的名稱)。 */
     explodeObjects("visit_outcomes",
@@ -545,7 +564,7 @@ db.exec("COMMIT;");   // 先提交再量檔案大小,否則 fresh 模式印出 0
 const total = [...counts.values()].reduce((a, b) => a + b, 0);
 console.log(`\n合計 ${total} 列,寫在 ${counts.size} 張表。檔案 ${(fs.statSync(outFile).size / 1024).toFixed(0)} KB`);
 console.log(`\n⚠️  ${outFile} 是臨床資料,絕對不可 commit(D7)。`);
-if (INTO) console.log("    這 32 張是查詢用的投影表,由 clinical-sqlite-service.js 在每次存檔後重建;正本是同一個檔案裡的 clinical_kv。");
+if (INTO) console.log("    這 34 張是查詢用的投影表,由 clinical-sqlite-service.js 在每次存檔後重建;正本是同一個檔案裡的 clinical_kv。");
 else console.log("    localStorage 仍是唯一正本;不要這份副本時直接刪檔,app 完全不受影響。");
 
 db.close();

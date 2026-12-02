@@ -1,7 +1,7 @@
 {
   "note": "D12 臨床資料契約凍結基準。additive-only:欄位可加,不准改名/改型別/移除。",
   "frozen_at": "2026-08-27",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "rebaseline_history": [],
   "schema": {
     "patients": {
@@ -407,6 +407,23 @@
       "frequency_text": "TEXT",
       "change_since_last": "TEXT",
       "notes": "TEXT"
+    },
+    "visit_exam_findings": {
+      "id": "TEXT",
+      "visit_id": "TEXT",
+      "exam_id": "TEXT",
+      "name_text": "TEXT",
+      "result": "TEXT",
+      "side": "TEXT",
+      "note": "TEXT"
+    },
+    "visit_referral_decisions": {
+      "id": "TEXT",
+      "visit_id": "TEXT",
+      "status": "TEXT",
+      "reason_text": "TEXT",
+      "basis_ids": "TEXT",
+      "decided_at": "TEXT"
     },
     "visit_adverse_events": {
       "id": "TEXT",

@@ -74,6 +74,9 @@ const DATE_FIELDS = new Set([
   // attentionSince = 設成目前關注度(重點/疑難/一般)的那天,app 自己蓋的時間戳
   // (setCaseAttentionTier / saveCaseFromForm 用 localDateISO())—— 2026-10-31 病例頁改版加入。
   'attentionSince',
+  // decidedAt = 轉診決定存檔那天(D38 第 1 期 referralDecision,app 存檔時蓋 localDateISO(),本地日期)。
+  // 2026-12-01 fixture 第一次帶值時被 K4 讀成出生日期 —— 是決定日,不是生日。
+  'decidedAt',
 ]);
 
 /* Matched against the FIELD the string sits in, never the whole path. Matching
