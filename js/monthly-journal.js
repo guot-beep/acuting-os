@@ -293,11 +293,42 @@
     return { load, ensure, commit, data: () => data, error: () => error };
   }
 
+  /* Phase C3(2026-12-02,Ting「核准 Phase C」):月誌「本月代表病例」連 ★ 病例。
+   * 不新增欄位:代表病例就是既有的 highlights(印象深的病例,{caseId, note});這裡只給「候選」與「反查」。
+   * 候選 = 這個月有就診的病例,★ 重要教學排最前、✨ 明顯療效其次、其餘再依當月就診數;退役不列。
+   * 只是建議清單 —— 選不選、寫什麼由她決定,這裡一個字都不產生。畫面歸 Codex。 */
+  const HIGHLIGHT_RANK = { important: 0, notable: 1 };
+  function representativeCandidates(cases, month) {
+    if (!MONTH_RE.test(str(month))) return [];
+    const out = [];
+    for (const c of arr(cases)) {
+      if (!c || c.deprecated) continue;
+      const visits = arr(c.soapNotes).filter((n) => n && str(n.visitDate).slice(0, 7) === month);
+      if (!visits.length) continue;
+      const hl = str(c.caseHighlight);
+      out.push({ caseId: str(c.id), displayCode: str(c.displayCode), caseTitle: str(c.caseTitle), caseHighlight: hl,
+        visitsThisMonth: visits.length, starred: hl === "important" });
+    }
+    const rank = (x) => (Object.prototype.hasOwnProperty.call(HIGHLIGHT_RANK, x.caseHighlight) ? HIGHLIGHT_RANK[x.caseHighlight] : 2);
+    return out.sort((a, b) => rank(a) - rank(b) || b.visitsThisMonth - a.visitsThisMonth || a.caseId.localeCompare(b.caseId));
+  }
+  /** 反查:這個病例被選為哪幾個月的代表病例(新到舊),附當月寫的那句。給病例頁 / ★ 深入研究框用。 */
+  function monthsHighlighting(data, caseId) {
+    const id = str(caseId);
+    if (!id) return [];
+    return normalize(data).months
+      .map((e) => ({ month: e.month, h: e.highlights.find((h) => h.caseId === id) }))
+      .filter((x) => x.h)
+      .map((x) => ({ month: x.month, note: x.h.note }))
+      .sort((a, b) => b.month.localeCompare(a.month));
+  }
+
   const api = {
     STORAGE_KEY, SCHEMA, MONTH_RE, FIELDS, FIELD_KEYS, REMINDER_STATUS, STATUS_KEYS,
     emptyData, normalize, normalizeEntry, getEntry, hasWriting, prevMonth, monthOf,
     saveEntry, setReminderStatus, carryReminder, mergeReminderLines,
     monthStats, monthList, pendingMonth, searchEntries, makeSession,
+    representativeCandidates, monthsHighlighting,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingMonthlyJournal = api;

@@ -1,3 +1,20 @@
+# 2026-12-02(晚上)— Phase C 資料層:病例篩選與並列比較、SOAP 依看診地點、月誌代表病例(Ting「核准 Phase C」)
+
+**MEASURED TREE: claude/phase-a,基底 origin/main @ 4864ba25**
+
+照分工(Ting:「他會大改介面所以你不碰ui」)只做資料層與規則,畫面交給 Codex(`docs/AI_TEAM_HANDOFF.md`「給 Codex:Phase C」)。
+
+- **C1 篩選**(`js/case-compare.js` `filterCases`):依穴位 / 方劑 / 中藥 / 證型 / 西醫病名 / 處置篩病例。`all` = 同一診同時有(例如 ST36 + SP6 同一次扎),
+  `any` = 任一;列出每個病例符合的是哪幾診。「這一診用了什麼」從 practice-audit 抽成 `visitLinks`,月審計數與篩選共用 —— 驗證器逐一比對
+  每個穴位、證型「月審的就診數 / 病例數 = 篩選結果」(設計報告 §9 C)。月審行為不變(33/33)。
+- **C1 並列比較**(`compareCases`,2–4 個病例):用過的穴 / 方 / 藥 / 證型(依診數)、共同與各自獨有、判定計數與空白數、指標首末值(只用有日期的就診)、
+  同一診前後分數彙總。**不補任何缺值**:沒量過的指標不出現、沒日期就是 null,不填 0。
+- **C2 SOAP 依看診地點**(`js/soap-site-modes.js`):Bastyr 預設展開西醫檢查、西醫病名 / 安全旗標;外部診所先跳到「上次治療」、強調轉介 / 督導問題;
+  活動義診交給自己的快速流;不認得的地點 = 現在的預設。只展開、不收合。區塊用欄位 name / id 定位,驗證器確認每個都在 SOAP 表單裡找得到。
+- **C3 月誌代表病例**(`js/monthly-journal.js` 新增兩支):不新增欄位,代表病例就是既有的 highlights;`representativeCandidates` 給當月候選(★ 優先、✨ 其次),
+  `monthsHighlighting` 反查一個病例被選為哪幾個月的代表。只是建議清單,一個字都不產生。
+- 閘門 `scripts/validate-phase-c.js` 83 條進 CI;11 種故意弄壞 11/11 抓到(第一輪漏「缺值補 0」—— 測試病例都有日期,補了一個日期全空的虛構病例後抓到)。
+
 # 2026-12-02(傍晚)— Phase B2 同一診治療前 / 後分數:資料層(Ting 選「SOAP 加前後欄位」)
 
 **MEASURED TREE: claude/phase-a,基底 origin/main @ 53f88c20**

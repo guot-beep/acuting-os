@@ -80,7 +80,7 @@
 | A4 第二批:權威穴位代碼 / 別名對照 | SOL 研究 → Claude 實作 | SOL 交對照來源 |
 | B2 前後分數的**輸入框與顯示** | Codex | 資料層已就緒(見下方「給 Codex:B2」) |
 | B3 ★ 病例深入研究框的**畫面** | Codex | 資料層已就緒(`window.AcuTingDeepStudy`) |
-| Phase C:C1 進階檢索與比較、C2 依看診場域的 SOAP 模式、C3 月誌與代表病例關聯 | Claude | **Ting 核准** |
+| Phase C 的**畫面**(C1 篩選 / 並列比較、C2 SOAP 依地點預設展開、C3 月誌代表病例候選) | Codex | 資料層已就緒(Ting 2026-12-02「核准 Phase C」,見下方「給 Codex:Phase C」) |
 | Ocean Flow 第二批(知識卡、搜尋、閱讀)、第三批(Outreach、月誌、Practice Audit、手機平板) | Codex | 第一批驗收後 |
 
 ## 4. 禁止修改範圍(所有 AI)
@@ -136,6 +136,17 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
   **不要**加「臨床有意義」之類的門檻字樣(沒有出處就不准寫閾值,validate-metric-interpretation);同一診前後是即時反應,不是療效結論。
 - 投影:`visit_prepost_scores`(35 張表之一),D1 備份腳本建的 .db 裡查得到。
 
+### 給 Codex:Phase C(資料層已就緒,請做畫面)
+
+- **C1 病例篩選**:`AcuTingCaseCompare.filterCases(cases, { points, formulas, herbs, patterns, conditions, modalities, mode: "all"|"any", clinicSite }, AcuTingPracticeAudit)`。
+  `all` = **同一診**同時有全部條件;回傳每個病例符合的是哪幾診(`matched[].hits`)。沒有條件 → 空陣列。「這一診用了什麼」只問 `AcuTingPracticeAudit.visitLinks`,跟月審同一套。
+- **C1 並列比較**:`compareCases(cases, [2–4 個 caseId], AcuTingPracticeAudit, { prePost: AcuTingPrePost, metricDefs })` → `{ columns, shared, unique, missing }`。
+  **紅線:不補任何缺值** —— null 就顯示「沒有紀錄」,不要顯示 0 或「無」;判定空白 ≠ 沒改善(`verdictBlank` 另列)。
+- **C2 SOAP 依看診地點**:開 SOAP 編輯框時 `AcuTingSoapSiteModes.modeFor(case)` → `{ open: [區塊], focus, emphasize, handledBy }`;區塊定位在 `SECTIONS`(用欄位 name / id,不用 class)。
+  **只展開、不收合**(有內容的區塊照舊由 data-open-if-filled 展開);活動義診 `handledBy` = 自己的快速流,不套。改了表單區塊結構時 `validate-phase-c` 會紅,照新結構改 `SECTIONS`。
+- **C3 月誌代表病例**:不新增欄位,代表病例 = 既有 `highlights`。`AcuTingMonthlyJournal.representativeCandidates(cases, "YYYY-MM")` 給當月候選(★ 優先),
+  `monthsHighlighting(journalData, caseId)` 給病例頁 / ★ 深入研究框「被選為代表病例的月份」。只是建議清單,選不選、寫什麼由 Ting 決定。
+
 ## 6. 待查證(給 SOL / Ting)
 
 - A4 第二批:穴位別名與權威代碼對照的來源(SOL)。
@@ -156,6 +167,8 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | Phase A 全批 | SOL 交叉驗收(對照 `docs/CLINICAL_LEARNING_OS_REVIEW_20261202.md`) | SOL |
 
 ## 8. 最新測試結果(Claude,2026-12-02)
+
+**傍晚更新(Phase C 資料層)**:新增 `validate-phase-c` 83/83(11 種故意弄壞 11/11);`test-practice-audit` 33/33 與 `validate-monthly-journal` 51/51(抽出 visitLinks 後行為不變)。
 
 **下午更新(B2 資料層)**:新增 `validate-prepost` 41/41(8 種故意弄壞 8/8);`test-clinical-sqlite-service` 46 條(T5 投影 35 張表,0 → 0、沒量 → NULL);契約凍結閘門「只有新增」並已收進基準。
 

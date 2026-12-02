@@ -75,6 +75,23 @@
     return { ordered: withDate, undated: without };
   }
 
+  /* 一診用了什麼(穴位 / 方劑 / 中藥 / 證型 / 處置 / 西醫病名)。月審計數與病例篩選共用這一支。
+   * 證型優先讀結構化的 tcmPatternSelections;沒有才退回扁平 tcmPatternLinks(同原本的月審規則)。
+   * 中藥只讀結構化的 herbLinks —— formulaHerbs 是自由文字,從散文切字串會是假的數字(見下方月審註解)。
+   * 空字串丟掉,順序照原陣列;同一診重複的 id 保留重複(月審原本就這樣數,不在這裡改)。 */
+  function visitLinks(n) {
+    const list = (v) => (Array.isArray(v) ? v : []).map((x) => String(x).trim()).filter(Boolean);
+    const sels = Array.isArray(n && n.tcmPatternSelections) ? n.tcmPatternSelections : [];
+    return {
+      points: list(n && n.acupointLinks),
+      formulas: list(n && n.formulaLinks),
+      herbs: list(n && n.herbLinks),
+      modalities: list(n && n.modalitiesPerformed),
+      patterns: sels.length ? sels.map((s) => String((s && s.patternId) || "").trim()).filter(Boolean) : list(n && n.tcmPatternLinks),
+      conditions: list(n && n.westernConditionLinks),
+    };
+  }
+
   function bump(map, key, note, item) {
     if (!key) return;
     const cur = map.get(key) || { id: key, visits: 0, cases: new Set() };
@@ -198,16 +215,13 @@
           if (a.modalityId) bump(aeByModality, String(a.modalityId), n, c);
         }
 
-        for (const p of (Array.isArray(n.acupointLinks) ? n.acupointLinks : [])) bump(pointUse, String(p).trim(), n, c);
-        for (const f of (Array.isArray(n.formulaLinks) ? n.formulaLinks : [])) bump(formulaUse, String(f).trim(), n, c);
-        for (const m of (Array.isArray(n.modalitiesPerformed) ? n.modalitiesPerformed : [])) bump(modalityUse, String(m).trim(), n, c);
-        // 證型優先讀結構化的 tcmPatternSelections;沒有才退回扁平 links。
-        const sels = Array.isArray(n.tcmPatternSelections) ? n.tcmPatternSelections : [];
-        if (sels.length) {
-          for (const s of sels) bump(patternUse, String((s && s.patternId) || "").trim(), n, c);
-        } else {
-          for (const p of (Array.isArray(n.tcmPatternLinks) ? n.tcmPatternLinks : [])) bump(patternUse, String(p).trim(), n, c);
-        }
+        // Phase C1(2026-12-02):每診用了什麼改由 visitLinks 一支函式決定,病例篩選(js/case-compare.js)
+        // 用同一支 —— 設計報告 §9 C:「篩選結果與 practice-audit 同一函式」。計數行為不變(test-practice-audit 守)。
+        const L = visitLinks(n);
+        for (const p of L.points) bump(pointUse, p, n, c);
+        for (const f of L.formulas) bump(formulaUse, f, n, c);
+        for (const m of L.modalities) bump(modalityUse, m, n, c);
+        for (const p of L.patterns) bump(patternUse, p, n, c);
         // 注意:formulaHerbs 是自由文字(不是 id 陣列),所以不做藥味統計 ——
         // 從散文切字串算出來的「最常用藥」會是假的數字。要算得先有結構化欄位。
       }
@@ -340,7 +354,7 @@
     };
   }
 
-  const api = { computePracticeAudit, MATURITY_RANK, MATURITY_LABEL, GAP_BELOW_RANK };
+  const api = { computePracticeAudit, visitLinks, MATURITY_RANK, MATURITY_LABEL, GAP_BELOW_RANK };
   if (typeof module === "object" && module.exports) module.exports = api;
   root.AcuTingPracticeAudit = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
