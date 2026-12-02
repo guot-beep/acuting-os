@@ -18,10 +18,12 @@
  * 2026-12-01 Ting:「除了西雅圖馬拉松 全部改這樣的序號 PTM-XXXXXX 這樣我可以區分門醫生的診所病患
  * 因為以後 bastyr clinic 我會用 PTB-XXXXX」「像這種妳都幫我改吧」。
  *   - 編號字首跟著看診地點走:外部診所(門醫生)PTM-、Bastyr PTB-、其他(自家 / 沒填)維持 PT-。
- *     活動義診病人不在這裡處理(編號是活動流水號,例 MRT-S26-01)。
+ *     活動義診病人不在這裡處理(編號是活動流水號,例 EVT-X99-01)。
  *   - 標準格式 = 該看診地點的字首 + 6 碼。PT-7K3QXM 在外部診所 = 還要轉 → 建議 PTM-7K3QXM(後 6 碼不變,好認);
  *     舊格式(AJK、P-2026-101…)抽新的 6 碼。
- *   - 一位病人的病例看診地點不一致 → 不猜,這位不預填、要她看。 */
+ *   - 一位病人的病例看診地點不一致 → 不猜,這位不預填、要她看。
+ *   - 外部診所一定 PTM-、Bastyr 一定 PTB-;自家 / 沒填地點的預設 PT-,但她可以指定 PTM- / PTB-(12/01「也改 PTM」),
+ *     不強制、不預填。 */
 (function (global) {
   "use strict";
 
@@ -100,6 +102,8 @@
       if (target === null) continue;
       row.targetPrefix = target;   // "" = 看診地點不一致
       if (target && prefixOf(row.oldCode) === target && suffixOf(row.oldCode)) continue;   // 已經是該有的格式
+      // 自家 / 沒填地點(目標 PT)不強制字首:已經是任何一種系統號就算完成(Ting 12/01:自家的病人也可以改 PTM)
+      if (target === "PT" && isStandardPatientId(row.oldCode)) continue;
       out.push(row);
     }
     return out;
@@ -142,7 +146,7 @@
       if (!/^PT[MB]?-[A-Z0-9]{6}$/.test(newCode)) row.errors.push("格式要是 PTM- / PTB- / PT- 加 6 碼,例 PTM-7K3QXM");
       else if (!STANDARD_RE.test(newCode)) row.errors.push("含 0 / O / 1 / I / L —— 系統發的號不用這幾個易混字(換成系統建議的號,或確認別處寫的是哪個字)");
       else if (!p.targetPrefix) row.errors.push("這位病人的病例看診地點不一致(" + p.sites.map((x) => x || "沒填").join(" / ") + ")—— 先把看診地點改成一致,才知道該用哪個字首");
-      else if (prefixOf(newCode) !== p.targetPrefix) row.errors.push("看診地點對應的字首是 " + p.targetPrefix + "-(外部診所 PTM、Bastyr PTB、其他 PT),不是 " + prefixOf(newCode) + "-");
+      else if (p.targetPrefix !== "PT" && prefixOf(newCode) !== p.targetPrefix) row.errors.push("看診地點對應的字首是 " + p.targetPrefix + "-(外部診所 PTM、Bastyr PTB、其他 PT),不是 " + prefixOf(newCode) + "-");
       if (owners.has(newCode)) row.errors.push(`${newCode} 已經是另一位病人的編號`);
       else if (former.has(newCode) && former.get(newCode) !== p.oldCode) row.errors.push(`${newCode} 是另一位病人以前用過的編號`);
       row.status = row.errors.length ? "error" : "ok";

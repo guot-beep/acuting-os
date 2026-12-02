@@ -318,6 +318,15 @@ const envOf = (b) => JSON.parse(b.kv.get(store.STAGING_KEY));
     const r = S.searchPatients(S.groupCasesByPatient(out), "PT-AB2345");
     return pl.blocked === 0 && c.patientCode === "PTM-AB2345" && c.formerPatientCodes.includes("PT-AB2345") && r.identity.length === 1;
   });
+  await check("自家病人可以指定 PTM-(不強制字首),套用後不再出現在清單", () => {
+    const cs = SITE();
+    const pl = M.planPatientIdMigration(cs, { "code:P-2099-001": "PTM-HM2345" });
+    const r = pl.rows.find((x) => x.oldCode === "P-2099-001");
+    if (r.status !== "ok" || pl.blocked) return r;
+    const out = M.applyPatientIdMigration(cs, pl);
+    return out.find((c) => c.id === "s5").patientCode === "PTM-HM2345" && !M.legacyPatients(out).some((x) => x.oldCode === "PTM-HM2345");
+  });
+  await check("自家病人填易混字或壞格式照樣擋", () => M.planPatientIdMigration(SITE(), { "code:P-2099-001": "PTM-HM0345" }).blocked === 1 && M.planPatientIdMigration(SITE(), { "code:P-2099-001": "XX-HM2345" }).blocked === 1);
   await check("mintPatientId 帶字首;不認得的字首退回 PT", () => /^PTB-[23456789A-Z]{6}$/.test(M.mintPatientId(new Set(), seqBytes([9]), "PTB")) && /^PT-/.test(M.mintPatientId(new Set(), seqBytes([9]), "XYZ")));
   await check("app 依看診地點發號(表單新病例與交接新病人)", () => {
     const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
