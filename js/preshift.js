@@ -195,7 +195,9 @@
   // 畫面上一律標「草稿」,跟病歷事實分開。這裡不產生任何病歷沒有的臨床內容 —— 「可能遇到的問題」的文字來自
   // 知識庫穴位卡自己的 cautions(opts.pointCautions),不是這支程式寫的。
   // 前後不能黏英文字母(「STRESS3」不是 ST),可以黏中文(「合谷LI4」)
-  const POINT_CODE_RE = /(?<![A-Za-z])(LU|LI|ST|SP|HT|SI|BL|KI|PC|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?!\d)/gi;
+  // 病歷寫法很雜:「Liv 3」「P6」「UB 40」也收(2026-12-01 星期五名單:一位病人的 11 個穴位只認出 8 個)
+  const POINT_CODE_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?!\d)/gi;
+  const CANON = { P: "PC", LIV: "LR", UB: "BL" };
   const CODE_ALIAS = { LV: "LR", TB: "SJ", TE: "SJ", DU: "GV", REN: "CV" };
   function pointCodesOf(note) {
     const out = [], seen = new Set();
@@ -205,7 +207,7 @@
     let m; POINT_CODE_RE.lastIndex = 0;
     // 十四經代號 + 董氏奇穴編號(77.17 這種;2026-12-01 第一次實用時漏掉了整組下三皇),照病歷裡出現的順序
     const hits = [];
-    while ((m = POINT_CODE_RE.exec(text))) hits.push({ i: m.index, raw: m[0], code: m[1].toUpperCase() + m[2] });
+    while ((m = POINT_CODE_RE.exec(text))) hits.push({ i: m.index, raw: m[0], code: (CANON[m[1].toUpperCase()] || m[1].toUpperCase()) + m[2] });
     const TUNG_RE = /(?<![\d.])(\d{2}\.\d{1,3})(?![\d.])/g;
     while ((m = TUNG_RE.exec(text))) hits.push({ i: m.index, raw: m[1], code: m[1] });
     hits.sort((a, b) => a.i - b.i).forEach((h) => push(h.raw, h.code));
@@ -281,6 +283,8 @@
       if (!hits.length && RISK.pneumothorax.test(caution)) d.problems.push({ text: `${raw}:「${firstSentenceWith(caution, RISK.pneumothorax)}」`, source: `穴位卡 ${code} 的注意事項(深度)`, level: "low" });
     }
     if (!d.points.length) add(d.points, firstFilled(last.pointsUsed, arr(last.acupointLinks)), src("用穴"));
+    // 解析一定會漏(「Ren 12, 6」「3 yellows」「shàng lián quán」「Zheng Jin」):畫面上永遠附病歷原文,穴位不會因為解析漏掉而從診前單消失
+    d.pointsRaw = str(last.pointsUsed).trim();
     // D38 交互檢查:目前用藥 × 上次處方 / 在用的補充劑。三層各自一行,措辭固定;判斷是醫師的。
     const ic = o.ic;
     if (ic) {

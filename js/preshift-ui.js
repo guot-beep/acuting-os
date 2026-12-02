@@ -115,7 +115,7 @@
       ? `<ul class="ps-draft-list">${list.map((x) => `<li class="${x.level === "high" ? "ps-d-high" : x.level === "low" ? "ps-d-low" : ""}"><span>${x.warn ? "⚠ " : ""}${esc(x.text)}</span><small>出處:${esc(x.source)}</small></li>`).join("")}</ul>`
       : `<div class="ps-last-empty">${esc(empty)}</div>`}`;
     const pts = D.points.length
-      ? `<div class="ps-sub">5 要扎的穴位</div><div class="ps-pointchips">${D.points.map((p) => `<span class="ps-pt${p.warn ? " is-warn" : ""}" title="${attr(p.source)}">${p.warn ? "⚠ " : ""}${esc(p.text)}</span>`).join("")}</div><small class="ps-src">出處:${esc(D.points[0].source)}(延續上次)</small>`
+      ? `<div class="ps-sub">5 要扎的穴位</div><div class="ps-pointchips">${D.points.map((p) => `<span class="ps-pt${p.warn ? " is-warn" : ""}" title="${attr(p.source)}">${p.warn ? "⚠ " : ""}${esc(p.text)}</span>`).join("")}</div><small class="ps-src">出處:${esc(D.points[0].source)}(延續上次)</small>${D.pointsRaw ? `<pre class="ps-pointsraw" aria-label="上次用穴原文">${esc(D.pointsRaw)}</pre>` : ""}`
       : `<div class="ps-sub">5 要扎的穴位</div><div class="ps-last-empty">上次 SOAP 沒有記錄用穴。</div>`;
     if (!s.last) return `<section class="ps-drafts" aria-label="草稿">
       <h5>草稿 <small>Draft · 不是決定,看診時再確認</small></h5>

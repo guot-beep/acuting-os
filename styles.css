@@ -8739,3 +8739,4 @@ html { scroll-padding-top: 92px; }
 @media (max-width: 640px) { .mj-pick-row { grid-template-columns: 1fr; } }
 .mj-actions { display: flex; gap: 0.5rem; }
 .mj-search, .mj-framework { border-top: 1px solid rgba(122, 139, 137, 0.22); padding-top: 0.6rem; }
+.ps-pointsraw { margin: 0.2rem 0 0; padding: 0.4rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }

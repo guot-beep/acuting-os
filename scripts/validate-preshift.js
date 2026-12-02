@@ -217,6 +217,11 @@ check("英文「blood thinner」算抗凝(文字提到)", sp.attention.some((a) 
 const tung = P.pointCodesOf({ pointsUsed: "Set 1 (15 min): ST36, 77.17, 77.21, 77.19, LV3\nSet 2 (15 min): SP10" });
 check("董氏奇穴編號也列進要扎的穴位,照出現順序;「15 min」「Set 1」不算", tung.map((p) => p.code).join() === "ST36,77.17,77.21,77.19,LV3,SP10", tung);
 check("時間 09:30、日期 2026-01-02 不被當成董氏穴", P.pointCodesOf({ pointsUsed: "09:30 on 2026-01-02: 11.24" }).map((p) => p.code).join() === "11.24");
+const messy = P.pointCodesOf({ pointsUsed: "Set 1: Du23, ST8\nSet 2: Ren 12, 6, ST 28\nSet 3: LI 4, P6, HT 7\nSet 4: 3 yellows, ST 36, SP 6, Liv 3, UB 40" });
+check("雜寫法:Du23 / Ren 12 / P6 → PC6 / Liv 3 → LR3 / UB 40 → BL40;SP6 不被當成 P6", messy.map((p) => p.code).join() === "DU23,ST8,REN12,ST28,LI4,PC6,HT7,ST36,SP6,LR3,BL40", messy);
+const rawCase = P.summarizeCase({ id: "c.raw", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "Set 1: Ren 12, 6\nSet 2: 3 yellows" }] }, { today: D });
+check("要扎的穴位永遠附病歷原文(解析漏掉的「6」「3 yellows」看得到)", rawCase.drafts.pointsRaw === "Set 1: Ren 12, 6\nSet 2: 3 yellows");
+check("畫面印出原文", /ps-pointsraw/.test(uiSrc) && /D\.pointsRaw/.test(uiSrc));
 check("JSON 排程檔", pj.date === "2026-01-09" && pj.rows.length === 2 && pj.errors.length === 0 && P.matchSchedule(pj, schedCases)[0].caseId === "case.s1", pj);
 const ph = P.parseSchedule(JSON.stringify({ schema: "acuting-visit-handoff-v1", items: [], preshift: { date: "2026-01-10", entries: [{ code: "PT-000101", time: "09:00" }] } }), "");
 check("週交接檔裡的 preshift 區塊也收", ph.date === "2026-01-10" && ph.rows.length === 1, ph);
