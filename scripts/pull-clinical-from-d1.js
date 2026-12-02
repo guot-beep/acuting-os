@@ -18,6 +18,7 @@
  *      內容就是 app「匯出藥櫃備份」的那一份。雲端沒有藥櫃資料就不寫這個檔。
  *   4b. 今日診前單(acuting-preshift-v1:哪天看誰、勾完成、心得)原文另存 <out>/acuting-preshift-d1-<時間>.json;沒有就不寫。
  *   4c. 活動義診(acuting-outreach-events-v1:活動資訊、整體心得、下次計畫)原文另存 <out>/acuting-outreach-d1-<時間>.json;沒有就不寫。
+ *   4d. 臨床月誌(acuting-monthly-journal-v1:每月心得、自我評估、提醒)原文另存 <out>/acuting-monthly-journal-d1-<時間>.json;沒有就不寫。
  *   5. 只留最近 --keep 份(各種檔各算)。
  * 產物是臨床資料:預設放 Documents\AcuTing\backups(repo 外),**絕不** commit(D7)。螢幕只印筆數,不印內容。
  */
@@ -38,6 +39,7 @@ const KEY = "acuting-clinical-cases-v1";
 const INVENTORY_KEY = "acuting-herb-inventory-v1";
 const PRESHIFT_KEY = "acuting-preshift-v1";   // 今日診前單:排程 + 心得(2026-11-20)
 const OUTREACH_KEY = "acuting-outreach-events-v1";   // 活動義診:活動、心得、下次計畫(2026-11-30)
+const JOURNAL_KEY = "acuting-monthly-journal-v1";   // 臨床月誌:每月心得、自我評估、提醒(2026-12-01)
 const PASSPHRASE = process.env.ACUTING_CLINICAL_PASSPHRASE || "";
 const EXPORTER = path.join(__dirname, "export-clinical-to-sqlite.js");
 
@@ -128,6 +130,16 @@ const EXPORTER = path.join(__dirname, "export-clinical-to-sqlite.js");
     console.log(`活動義診備份 → ${f}${n}`);
   }
 
+  const mjRaw = j.keys[JOURNAL_KEY];
+  if (mjRaw === undefined) console.log("臨床月誌:雲端還沒有月誌,沒有寫月誌備份。");
+  else {
+    const f = path.join(OUT, `acuting-monthly-journal-d1-${stamp}.json`);
+    fs.writeFileSync(f, mjRaw);   // 原文照存:心得是她打的字
+    let n = "";
+    try { const p = JSON.parse(mjRaw); n = `(月份 ${Array.isArray(p.months) ? p.months.length : "?"} 個)`; } catch (_) { n = "(⚠️ 不是 JSON,原文照存)"; }
+    console.log(`臨床月誌備份 → ${f}${n}`);
+  }
+
   let dbOk = false;
   try {
     const out = execFileSync(process.execPath, [EXPORTER, jsonFile, dbFile], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -140,7 +152,7 @@ const EXPORTER = path.join(__dirname, "export-clinical-to-sqlite.js");
   }
   console.log(`${dbOk ? "SQLite 投影" : "SQLite 投影(不完整)"} → ${dbFile}`);
 
-  for (const [prefix, ext] of [["acuting-clinical-d1-", ".json"], ["acuting-clinical-d1-", ".db"], ["acuting-herb-inventory-d1-", ".json"], ["acuting-herb-inventory-d1-", ".raw.txt"], ["acuting-preshift-d1-", ".json"], ["acuting-outreach-d1-", ".json"]]) {
+  for (const [prefix, ext] of [["acuting-clinical-d1-", ".json"], ["acuting-clinical-d1-", ".db"], ["acuting-herb-inventory-d1-", ".json"], ["acuting-herb-inventory-d1-", ".raw.txt"], ["acuting-preshift-d1-", ".json"], ["acuting-outreach-d1-", ".json"], ["acuting-monthly-journal-d1-", ".json"]]) {
     const files = fs.readdirSync(OUT).filter((f) => f.startsWith(prefix) && f.endsWith(ext)).sort();
     while (files.length > KEEP) { const f = files.shift(); try { fs.unlinkSync(path.join(OUT, f)); } catch (_) { /* */ } }
   }

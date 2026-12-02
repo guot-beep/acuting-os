@@ -8696,3 +8696,46 @@ html { scroll-padding-top: 92px; }
 .or-triage-red { border-color: #c0392b; }
 .or-triage-yellow { border-color: #c9a227; }
 .or-triage-green { border-color: #2f6b4f; }
+
+/* 臨床月誌 Clinical journal(2026-12-01,js/monthly-journal-ui.js) */
+.journal-app { display: grid; gap: 0.9rem; max-width: 1000px; }
+.journal-app h3, .journal-app h4 { font-family: var(--serif); margin: 0; }
+.journal-app h4 small, .journal-app h5 small { font-weight: 400; color: var(--muted); }
+.journal-app h5 { margin: 0.4rem 0 0.25rem; font-size: 0.85rem; color: var(--muted); }
+.mj-title { font-size: 1.3rem; }
+.mj-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.mj-tabs button { border-radius: 999px; }
+.mj-tabs button small { color: inherit; opacity: 0.85; }
+.mj-tabs button.active { outline: 2px solid var(--accent, #4a7c74); }
+.mj-block { border: 1px solid rgba(122, 139, 137, 0.25); border-radius: 8px; padding: 0.8rem; display: grid; gap: 0.5rem; }
+.mj-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.mj-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; }
+.mj-kpis div { display: grid; text-align: center; padding: 0.5rem; border-radius: 8px; background: rgba(122, 139, 137, 0.08); }
+.mj-kpis b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.mj-kpis small { color: var(--muted); }
+.mj-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.7rem; }
+.mj-plain, .mj-top { margin: 0; padding-left: 1.1em; }
+.mj-plain li, .mj-top li { margin: 0.15rem 0; }
+.mj-plain small, .mj-top small { color: var(--muted); }
+.mj-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.mj-table td { border-bottom: 1px solid rgba(122, 139, 137, 0.2); padding: 0.3rem; }
+.mj-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mj-reminders { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.mj-reminders li { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(122, 139, 137, 0.15); padding-bottom: 0.35rem; }
+.mj-rbtns { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.mj-rbtns button { padding: 0.15rem 0.5rem; font-size: 0.82rem; }
+.mj-rbtns button.active { outline: 2px solid var(--accent, #4a7c74); font-weight: 600; }
+.mj-field h5 { margin-top: 0.2rem; }
+.mj-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mj-snip { font-size: 0.85rem; color: var(--muted); }
+.mj-empty { color: var(--muted); font-style: italic; }
+.mj-warn { color: #a3482f; }
+.mj-ok { color: #2f6b4f; }
+.mj-form label { display: grid; gap: 0.2rem; }
+.mj-form textarea, .mj-form input:not([type="checkbox"]), .mj-search input { width: 100%; box-sizing: border-box; }
+.mj-pick { border: 1px solid rgba(122, 139, 137, 0.2); border-radius: 8px; display: grid; gap: 0.4rem; min-width: 0; }
+.mj-pick-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem; align-items: center; }
+.mj-pick-row label { display: block; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .mj-pick-row { grid-template-columns: 1fr; } }
+.mj-actions { display: flex; gap: 0.5rem; }
+.mj-search, .mj-framework { border-top: 1px solid rgba(122, 139, 137, 0.22); padding-top: 0.6rem; }

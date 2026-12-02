@@ -51,6 +51,7 @@
           <a href="#ws/cases" data-ws="cases" class="nav-sub" data-mode-text data-bilingual="病例 Cases" data-english="Cases">病例 Cases</a>
           <a href="#ws/patients" data-ws="patients" class="nav-sub" data-mode-text data-bilingual="病人 Patients" data-english="Patients">病人 Patients</a>
           <a href="#ws/outreach" data-ws="outreach" class="nav-sub" data-mode-text data-bilingual="活動義診 Outreach" data-english="Outreach events">活動義診 Outreach</a>
+          <a href="#ws/journal" data-ws="journal" class="nav-sub" data-mode-text data-bilingual="臨床月誌 Journal" data-english="Clinical journal">臨床月誌 Journal</a>
           <a href="#ws/herbinv" data-ws="herbinv" class="nav-sub" data-mode-text data-bilingual="藥櫃 Inventory" data-english="Herb inventory">藥櫃 Inventory</a>
           <a href="#billingSection" class="nav-sub" data-mode-text data-bilingual="保險 Billing" data-english="Billing">保險 Billing</a>
         </div>
@@ -720,6 +721,19 @@
         <div id="outreachApp" class="outreach-app"><p class="note">載入中…</p></div>
       </section>
 
+      <!-- 臨床月誌(2026-12-01):一個月一頁。畫面 js/monthly-journal-ui.js,計算 js/monthly-journal.js(真值表 scripts/validate-monthly-journal.js)。
+           數字由病例現算(只計數、不判斷療效);心得、自我評估、提醒是她寫的,存在跟病例同一個雲端、同一個通行碼。 -->
+      <section class="herbinv-section" data-workspace="journal" id="journalWorkspace" aria-label="臨床月誌 Clinical journal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Clinical Journal</p>
+            <h2 data-mode-text data-bilingual="臨床月誌 / Clinical Journal" data-english="Clinical Journal">臨床月誌 / Clinical Journal</h2>
+          </div>
+          <span class="data-pill">每月數字 · 心得 · 自我評估 · 下個月提醒</span>
+        </div>
+        <div id="journalApp" class="journal-app"><p class="note">載入中…</p></div>
+      </section>
+
       <section class="herbinv-section" data-workspace="herbinv" id="herbInventory" aria-label="藥櫃 Herb inventory">
         <div class="section-heading">
           <div>
@@ -1349,6 +1363,8 @@
     <script defer src="js/herb-inventory-ui.js"></script>
     <script defer src="js/outreach.js"></script>
     <script defer src="js/outreach-ui.js"></script>
+    <script defer src="js/monthly-journal.js"></script>
+    <script defer src="js/monthly-journal-ui.js"></script>
     <script defer src="js/preshift-ui.js"></script>    <script type="module">
       /* module scripts 排在所有 defer script 之後執行——執行到這裡代表所有
          defer 都「被嘗試過」，不保證都成功（失敗的 defer 不會擋住後面的

@@ -363,6 +363,11 @@ jobs:
       # 病人列只搬她寫的欄位、交接檔的活動病人用活動流水號且不設顯示代號、表單存檔不清掉活動、worker 不准 DELETE。虛構病例。
       - name: outreach events contract (append-only import, no overwrite, serial IDs, form round-trip, protected key)
         run: node scripts/validate-outreach.js
+      # 臨床月誌(2026-12-01,Ting「每個月要有個總結 寫一下心得 然後對之後的提醒」「自我評估 哪裡可以做更好」):
+      # 數字只從有日期的就診算、只有計數沒有療效判定、排行沿用 practice-audit;她的字存檔不動其他欄位 / 月份;
+      # 提醒勾選保留、帶到下個月不重複;兩台裝置不互蓋;worker 不准 DELETE。虛構病例。
+      - name: monthly clinical journal contract (counts only, her words untouched, reminder loop, concurrent writes)
+        run: node scripts/validate-monthly-journal.js
       # D38 交互檢查(2026-11-25,Ting「Approve D38」):只列配對與來源。索引不吃掉標籤列、對照表的旗標真的存在、
       # 華法林 × 血府逐瘀湯 B 層命中數 = 獨立算出的味數、「無交互作用」零次、來源被拿掉要說沒來源(突變)、
       # 病例頁與診前單真的畫得出來。虛構病例,真的知識庫,從 app.js 抽真正在跑的函式。
