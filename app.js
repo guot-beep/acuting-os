@@ -79,6 +79,7 @@ let caseDetailFlash = "";
 let codeMigrationOpen = false;
 let patientIdMigOpen = false;
 // 自動連結穴位 / 中藥(修正:2026-12-01 Ting「Auto-link points/herbs」)
+let missingDateOpen = false;   // 補就診日期面板(2026-12-02 A7)
 let autoLinkOpen = false, autoLinkBackedUp = false, autoLinkChecked = false, autoLinkResult = "", autoLinkError = "";
 let patientIdMigBackedUp = false;
 let patientIdMigChecked = false;
@@ -1919,6 +1920,12 @@ document.querySelector("#patientIdMigBtn")?.addEventListener("click", () => {
   document.querySelector("#caseMoreMenu")?.removeAttribute("open");
   renderPatientIdMigrationPanel();
   if (patientIdMigOpen) document.querySelector("#patientIdMigPanel")?.scrollIntoView({ block: "start" });
+});
+document.querySelector("#missingDateBtn")?.addEventListener("click", () => {
+  missingDateOpen = !missingDateOpen;
+  document.querySelector("#caseMoreMenu")?.removeAttribute("open");
+  renderMissingDatePanel();
+  if (missingDateOpen) document.querySelector("#missingDatePanel")?.scrollIntoView({ block: "start" });
 });
 document.querySelector("#autoLinkBtn")?.addEventListener("click", () => {
   autoLinkOpen = !autoLinkOpen;
@@ -4965,6 +4972,7 @@ function renderDetail(point) {
         ${/* 1. 定位・取穴・解剖 — first, because it is the first thing you need. */""}
         ${isAuricularPoint(point) ? `
           ${studySection(contentMode === "english" ? "Location & Anatomy Zone" : "身體部位 / 耳區解剖", pointLocationArticle(point), "location")}
+          ${window.AcuTingCases ? window.AcuTingCases.useSectionHtml("point", point.code, "穴") : ""}
           ${pointFunctionsSection(point)}
           ${(() => {
             const body = indicationArticle(point);
@@ -4978,6 +4986,7 @@ function renderDetail(point) {
              安全內容不收合，比照藥物卡「黑框警告直接展開」的先例（見 renderDrugDetail 的註解）。 */ ""}
           ${studySection(contentMode === "english" ? "Needling, Moxibustion & Safety" : "針法・艾灸・安全", needlingArticle(point), "needle")}
           ${window.AcuTingNotes ? window.AcuTingNotes.panel("point", point.code, `${point.code} ${point.nameZh || point.nameEn || ""}`.trim()) : ""}
+          ${window.AcuTingCases ? window.AcuTingCases.useSectionHtml("point", point.code, "穴") : ""}
           ${pointIdentitySection(point)}
           ${examPearlSection(point)}
           ${pointFunctionsSection(point)}
@@ -8320,7 +8329,8 @@ function createId(prefix) {
 window.AcuTingCases = {
   usedIn(kind, id) {
     if (!id) return [];
-    const field = { formula: "formulaLinks", point: "acupointLinks", drug: "medicationLinks" }[kind];
+    // 2026-12-02 Phase A:加中藥 / 證型 / 西醫病名(穴位卡、中藥卡的「我的病例」用)
+    const field = { formula: "formulaLinks", point: "acupointLinks", drug: "medicationLinks", herb: "herbLinks", pattern: "tcmPatternLinks", condition: "westernConditionLinks" }[kind];
     if (!field) return [];
     const wanted = String(id).trim().toLowerCase();
     const out = [];
@@ -8331,6 +8341,7 @@ window.AcuTingCases = {
         out.push({
           caseId: c.id,
           patientCode: c.patientCode || "",
+          displayCode: c.displayCode || "",
           caseTitle: c.caseTitle || "",
           caseCategory: c.caseCategory || "",
           visitNumber: note.visitNumber || "",
@@ -8346,6 +8357,37 @@ window.AcuTingCases = {
     }
     return out.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   },
+  /* 「我的病例」區塊(2026-12-02 Phase A,穴位卡 / 方劑卡 / 中藥卡共用一個):
+   * 哪些病例、哪幾次就診用過,以及判定的分布。**使用紀錄不是療效**:判定大多是空白,
+   * 所以一律列出「未判定」的數字並寫明這一點,不讓「用過 N 次」被讀成「有效 N 次」。
+   * 病例要在通行碼解鎖後才載入 —— 公開網址沒有病例,這一區自然不出現;不寫進任何知識卡 JSON。 */
+  useSectionHtml(kind, id, nounZh, opts) {
+    const rows = this.usedIn(kind, id);
+    if (!rows.length) return "";
+    const cases = new Set(rows.map((r) => r.caseId));
+    const tally = {};
+    for (const r of rows) { const k = r.verdict || ""; tally[k] = (tally[k] || 0) + 1; }
+    const verdictBits = Object.entries(OUTCOME_VERDICTS).filter(([k]) => tally[k]).map(([k, v]) => `${v.zh} ${tally[k]}`);
+    if (tally[""]) verdictBits.push(`未判定 ${tally[""]}`);
+    const list = rows.slice(0, 12).map((r) => `<li>
+        <button type="button" class="k-case-open" data-case-open="${escapeAttribute(r.caseId)}">
+          <span class="kc-code">${escapeHtml([r.displayCode, r.patientCode].filter(Boolean).join(" · ") || "—")}</span>
+          <span class="kc-title">${escapeHtml(r.caseTitle || "未命名病例")}</span>
+        </button>
+        <span class="kc-meta">${escapeHtml(r.date || "沒有就診日期")}</span>
+        ${r.verdictZh ? `<span class="kc-verdict kc-${escapeAttribute(r.verdict)}">${escapeHtml(r.verdictZh)}</span>` : ""}
+      </li>`).join("");
+    const body = `<p class="k-case-count">${escapeHtml(`${cases.size} 個病例 · ${rows.length} 次就診用過這個${nounZh || ""}`)}${verdictBits.length ? ` · 判定:${escapeHtml(verdictBits.join("、"))}` : ""}</p>
+      <ul class="k-case-list">${list}</ul>
+      ${rows.length > 12 ? `<p class="k-meta">另有 ${rows.length - 12} 次,見病例區</p>` : ""}
+      <p class="k-my-cases-note">這是使用紀錄,不代表療效 —— 大多數就診沒有判定,也常是多種處置一起做。</p>`;
+    // bare:呼叫端自己有標題框(方劑卡的 detailSection)時只要內容
+    if (opts && opts.bare) return body;
+    return `<section class="k-detail-section k-my-cases">
+      <h3>我的病例 <small>Visits where I used this</small></h3>
+      ${body}
+    </section>`;
+  },
   open(caseId) {
     const found = clinicalCases.find((c) => c.id === caseId);
     if (!found) return false;
@@ -8358,6 +8400,7 @@ window.AcuTingCases = {
 };
 
 function renderClinicalCases() {
+  if (missingDateOpen) renderMissingDatePanel();   // 存完一筆就少一筆
   // 病例一有變動就重算回顧,否則存完 SOAP 後面板還停在舊數字
   if (practiceAuditOpen) renderPracticeAuditPanel();
   if (learnFromMode) return renderLearnFromReview();
@@ -9873,6 +9916,39 @@ function syncHandoffStatus() {
     const waiting = plan.rows.filter((r) => !r.include && r.status !== "already_imported").length;
     summary.textContent = `加就診 ${nAppend} · 新病人 ${nNew}${nLabels ? ` · 補標註 ${nLabels}` : ""} · 暫不匯入 ${waiting}${!handoffBackedUp && plan.toApply.length ? " —— 先按「匯出備份」" : ""}`;
   }
+}
+
+// ---- 補就診日期(2026-12-02 Phase A7)----
+// 線上實測 24 / 83 筆 SOAP 沒有就診日期:時間軸、半年回顧、成效計算都會歪。這裡只列、只開原本的編輯框,不自己填日期。
+function renderMissingDatePanel() {
+  const panel = document.getElementById("missingDatePanel");
+  if (!panel) return;
+  panel.hidden = !missingDateOpen;
+  if (!missingDateOpen) { panel.innerHTML = ""; return; }
+  const rows = clinicalCases.filter((c) => c.clinicSite !== "outreach")
+    .flatMap((c) => (c.soapNotes || []).filter((n) => !String(n.visitDate || "").trim()).map((n) => ({ c, n })));
+  const label = (c) => (window.AcuTingCaseSearch ? AcuTingCaseSearch.caseLabelText(c) : "") || c.displayCode || c.patientCode || "";
+  const firstLine = (n) => String(n.subjective || n.plan || n.pointsUsed || "").split(/\r?\n/).map((x) => x.trim()).find(Boolean) || "(沒有內容)";
+  panel.innerHTML = `
+    <div class="code-mig-head"><strong>補就診日期</strong><button type="button" class="ghost" data-md-close>關閉</button></div>
+    <p class="code-mig-note">沒有日期的 SOAP 會讓時間軸、成效計算、半年回顧失準。按「編輯」打開原本那一筆,補上日期存檔就會從這裡消失。系統不會替妳猜日期。</p>
+    ${rows.length ? `<p class="al-totals"><b>${rows.length}</b> 筆 SOAP 沒有就診日期</p>
+      <div class="al-rows">${rows.map(({ c, n }) => `<div class="al-row md-row">
+        <div class="al-row-head"><strong>${escapeHtml(label(c))}</strong><small>${escapeHtml(c.caseTitle || "")}</small></div>
+        <div class="md-line">${escapeHtml(firstLine(n).slice(0, 90))}</div>
+        <div><button type="button" class="ghost" data-md-edit="${escapeAttribute(c.id)}|${escapeAttribute(n.id)}">編輯這筆</button></div>
+      </div>`).join("")}</div>` : `<div class="case-empty">每一筆 SOAP 都有就診日期了。</div>`}`;
+  panel.querySelector("[data-md-close]").addEventListener("click", () => { missingDateOpen = false; renderMissingDatePanel(); });
+  panel.querySelectorAll("[data-md-edit]").forEach((b) => b.addEventListener("click", () => {
+    const [caseId, noteId] = b.dataset.mdEdit.split("|");
+    const c = clinicalCases.find((x) => x.id === caseId);
+    const n = c && (c.soapNotes || []).find((x) => x.id === noteId);
+    if (!n) return;
+    selectedCaseId = caseId;
+    renderClinicalCases();
+    openSoapEditor(n);
+    setTimeout(() => soapForm.elements.visitDate?.focus(), 50);
+  }));
 }
 
 // ---- 自動連結穴位 / 中藥(2026-12-01):規則在 js/auto-link.js(真值表 scripts/validate-auto-link.js)----
@@ -12462,12 +12538,16 @@ function saveSoapFromForm(event) {
     updatedAt: now
   });
 
+  // 修正(2026-12-02 Phase A3):表單手打的用穴 / 方藥也自動補連結(只加不刪;選單選的連結原樣保留)。
+  // 原本只有「匯入就診交接」會連,表單存的 SOAP 連結覆蓋率會慢慢下降而不自知。模組沒載入就照原樣存。
+  const soapLinkIx = autoLinkIndexes();
+  const savedNote = soapLinkIx ? soapLinkIx.A.applyToNote(nextNote, soapLinkIx.A.planNote(nextNote, soapLinkIx.pIdx, soapLinkIx.hIdx)) : nextNote;
   const snapshot = structuredClone(clinicalCases);
   clinicalCases = clinicalCases.map((item) => {
     if (item.id !== selectedCaseId) return item;
     const notes = editingSoapId
-      ? item.soapNotes.map((entry) => entry.id === editingSoapId ? nextNote : entry)
-      : [...item.soapNotes, nextNote];
+      ? item.soapNotes.map((entry) => entry.id === editingSoapId ? savedNote : entry)
+      : [...item.soapNotes, savedNote];
     return { ...item, soapNotes: notes, updatedAt: now };
   });
   // R9 gate B: persist failure must not fire noteClinicalSave, close the

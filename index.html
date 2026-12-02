@@ -541,6 +541,7 @@
             <input id="importHandoffFile" type="file" accept="application/json" />
           </label>
           <button id="codeMigrationBtn" class="ghost" type="button" aria-controls="codeMigrationPanel">批次設定顯示代號(AQZ)</button>
+          <button id="missingDateBtn" class="ghost" type="button" aria-controls="missingDatePanel">補就診日期</button>
           <button id="autoLinkBtn" class="ghost" type="button" aria-controls="autoLinkPanel">自動連結穴位 / 中藥(回補)</button>
           <button id="patientIdMigBtn" class="ghost" type="button" aria-controls="patientIdMigPanel">轉換病人編號 → PTM- / PTB-</button>
           <button id="practiceAuditBtn" class="ghost" type="button" aria-pressed="false" aria-controls="practiceAuditPanel" data-mode-text data-bilingual="診務回顧 Practice Audit" data-english="Practice Audit">診務回顧 Practice Audit</button>
@@ -579,6 +580,8 @@
         <section class="code-migration-panel" id="codeMigrationPanel" aria-label="病人代號轉換" hidden></section>
         <!-- 病人編號轉換(11/20 標準):舊永久編號 → PT-xxxxxx,顯示代號不動;先匯出備份、逐列核對才能套用。 -->
         <!-- 自動連結穴位 / 中藥(2026-12-01):從 SOAP 自由文字補結構化連結;只加不刪,先備份、看過清單才能套用。 -->
+        <!-- 補就診日期(2026-12-02 Phase A7):沒有就診日期的 SOAP 一筆一筆列出,按「編輯」開原本那筆來補 -->
+        <section class="code-migration-panel" id="missingDatePanel" aria-label="沒有就診日期的 SOAP" hidden></section>
         <section class="code-migration-panel" id="autoLinkPanel" aria-label="自動連結穴位與中藥" hidden></section>
         <section class="code-migration-panel" id="patientIdMigPanel" aria-label="病人編號轉換" hidden></section>
         <!-- 就診交接預覽(D34 續四):只 append 新 SOAP;既有病例欄位只補空白。先匯出備份才能寫入。 -->

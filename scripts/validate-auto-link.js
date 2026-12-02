@@ -13,7 +13,7 @@ const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
 const ctx = { window: {} }; ctx.globalThis = ctx.window; vm.createContext(ctx);
-for (const s of srcs.filter((s) => s.startsWith("data/generated/knowledge") || s === "data/generated/points_361.js" || s === "data/tung/point_index.js"))
+for (const s of srcs.filter((s) => s.startsWith("data/generated/knowledge") || s === "data/generated/points_361.js" || s === "data/generated/app_data.js" || s === "data/tung/point_index.js"))
   vm.runInContext(fs.readFileSync(path.join(ROOT, s), "utf8"), ctx);
 const K = ctx.window.ACUTING_KNOWLEDGE;
 const P361 = ctx.window.ACUTING_POINTS_361;
@@ -21,7 +21,10 @@ const p361 = Array.isArray(P361) ? P361 : (P361.records || Object.values(P361));
 const tung = (ctx.window.ACUTING_TUNG_INDEX || {}).points || [];
 // app 的 points 形狀:{code, nameZh, pinyin}
 const points = [...p361.map((p) => ({ code: p.code, nameZh: p.name_zh || p.chinese, pinyin: p.pinyin, review_status: p.review_status })),
-  ...tung.map((t) => ({ code: t.code, nameZh: t.name_zh, pinyin: t.pinyin }))];
+  ...tung.map((t) => ({ code: t.code, nameZh: t.name_zh, pinyin: t.pinyin })),
+  // 經外奇穴(app_data.js extraPoints,72 個)—— app 的 points 也有;少了它「四神聰」這類測試會是空測
+  ...(((ctx.window.ACUTING_APP_DATA || {}).extraPoints) || []).map((p) => ({ code: p.code, nameZh: p.nameZh, pinyin: p.pinyin }))];
+check("經外奇穴有載入(≥ 50)", (((ctx.window.ACUTING_APP_DATA || {}).extraPoints) || []).length >= 50);
 check("分母合理:361 穴 + 董氏 ≥ 600、方劑 ≥ 200、中藥 ≥ 300", points.length >= 600 && K.formulas.records.length >= 200 && K.herbs.records.length >= 300, { points: points.length });
 const pIdx = A.buildPointIndex(points);
 const hIdx = A.buildHerbIndex(K.formulas.records, K.herbs.records);
@@ -51,6 +54,16 @@ check("中文方名也認得", lh("桂枝湯").formulas.includes("formula.gui_zh
 check("對不到的整味列出來(不切半)", lh("Gui Zhi Tang Jia Something 20").formulas.length === 0 && lh("Gui Zhi Tang Jia Something 20").unmatched.length === 1);
 check("退役卡不連", (() => { const dep = K.herbs.records.find((r) => r.review_status === "deprecated" && r.pinyin); if (!dep) return true; const r = lh(dep.pinyin); return !r.herbs.includes(dep.id); })());
 
+// ── A4 寫法正規化(2026-12-02)──
+check("異體字:風巿 → GB31(單獨出現、沒有代碼也對得到)", lp("風巿").codes.join() === "GB31", lp("風巿"));
+check("舊名多「俞」:膏肓俞 → BL43(原名對不到才試)", lp("膏肓俞").codes.join() === "BL43", lp("膏肓俞"));
+check("有「俞」的正名照常對:肺俞 → BL13", lp("肺俞").codes.join() === "BL13", lp("肺俞"));
+const sishen = points.find((p) => /四神/.test(p.nameZh || ""));
+check("別的代碼 + 中文名:「M-HN-1 四神聰」用中文名對(四神聰必須在穴位資料裡)", !!sishen && lp(`M-HN-1 ${sishen.nameZh}`).codes.join() === sishen.code, [sishen, lp(`M-HN-1 ${sishen && sishen.nameZh}`)]);
+check("對不到的別名代碼本身不猜(M-UE-48 沒有中文名時不連)", lp("M-UE-48").codes.length === 0);
+const noise = lh("Gui Zhi Tang 40, Long Gu 10\n每次 5g,一天三次,熱水溶解,服前搖勻");
+check("中文服法用語不算對不到的藥名", noise.unmatched.length === 0 && noise.formulas.includes("formula.gui_zhi_tang"), noise);
+
 // ── 只加不刪 ──
 const note = { id: "n1", pointsUsed: "GB-20 / 風池\nLI-4", formulaHerbs: "Gui Zhi Tang 40", acupointLinks: ["HT7"], formulaLinks: ["formula.ge_gen_tang"], herbLinks: [] };
 const snap = JSON.stringify(note);
@@ -72,6 +85,14 @@ const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 check("index.html 載入 js/auto-link.js(在 app.js 之前)", srcs.indexOf("js/auto-link.js") > -1 && srcs.indexOf("js/auto-link.js") < srcs.indexOf("app.js"));
 check("就診交接寫入時自動補連結", /AcuTingAutoLink[\s\S]{0,400}applyHandoff|applyHandoff[\s\S]{0,1200}AcuTingAutoLink/.test(app));
 check("回補工具:先備份、勾核對才套用(不用 confirm)", /autoLinkBackedUp/.test(app) && /autoLinkChecked/.test(app));
+// ── Phase A(2026-12-02)接線 ──
+check("A3:SOAP 表單存檔也跑自動連結(存的是連結後的那筆)", /const savedNote = soapLinkIx \? soapLinkIx\.A\.applyToNote\(nextNote/.test(app) && /entry\.id === editingSoapId \? savedNote : entry/.test(app) && /\[\.\.\.item\.soapNotes, savedNote\]/.test(app));
+check("A1/A2:usedIn 支援穴位 / 方劑 / 中藥", /point: "acupointLinks"/.test(app) && /herb: "herbLinks"/.test(app) && /formula: "formulaLinks"/.test(app));
+check("A1:穴位卡兩種版型都掛「我的病例」", (app.match(/useSectionHtml\("point", point\.code, "穴"\)/g) || []).length === 2);
+check("「我的病例」一律寫明使用紀錄不代表療效、列出未判定數", /這是使用紀錄,不代表療效/.test(app) && /未判定 \$\{tally\[""\]\}/.test(app));
+const kjs = fs.readFileSync(path.join(ROOT, "js/knowledge.js"), "utf8");
+check("A2:中藥卡與方劑卡共用同一個「我的病例」區塊", /useSectionHtml\("herb", record\.id, "藥"\)/.test(kjs) && /useSectionHtml\("formula", record\.id, "方", \{ bare: true \}\)/.test(kjs));
+check("A7:補就診日期面板只列、只開原本的編輯框,不自己填日期", /function renderMissingDatePanel/.test(app) && /openSoapEditor\(n\)/.test(app) && !/visitDate\s*=\s*localDateISO\(\)[^\n]*renderMissingDatePanel/.test(app));
 
 console.log(`validate-auto-link: ${pass} PASS / ${fail} FAIL`);
 process.exit(fail ? 1 : 0);

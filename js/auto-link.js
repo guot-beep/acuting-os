@@ -36,11 +36,32 @@
     }
     return { codes, byName };
   }
+  // 2026-12-02 Phase A4:只做有把握的寫法正規化(代碼系統對照如 M-UE-48 要有權威來源,不在這裡猜)
+  //   - 異體字:巿(fú)常被打成 市 的樣子 → 風巿 = 風市
+  //   - 舊名多一個「俞」:膏肓俞 = 膏肓(原名對不到時才試)
+  //   - 「M-HN-1 四神聰」這種「別的代碼 + 中文名」:拿中文名去對
+  const VARIANT_CHARS = [["巿", "市"]];
+  function nameKeysOf(token) {
+    const t = String(token || "");
+    const cjk = (t.match(/[一-鿿]+/g) || []).join("");
+    const bases = [t];
+    if (cjk && cjk !== t) bases.push(cjk);
+    const out = [];
+    for (const b of bases) {
+      let v = b;
+      for (const [from, to] of VARIANT_CHARS) v = v.split(from).join(to);
+      out.push(b, v);
+      if (/俞$/.test(zhKey(v))) out.push(zhKey(v).replace(/俞$/, ""));
+    }
+    return [...new Set(out)];
+  }
   function nameLookup(idx, token) {
-    for (const k of ["zh:" + zhKey(token), "py:" + compact(token)]) {
-      const hit = idx.byName.get(k);
-      if (hit && hit.size === 1) return { code: [...hit][0] };
-      if (hit && hit.size > 1) return { ambiguous: [...hit] };
+    for (const t of nameKeysOf(token)) {
+      for (const k of ["zh:" + zhKey(t), "py:" + compact(t)]) {
+        const hit = idx.byName.get(k);
+        if (hit && hit.size === 1) return { code: [...hit][0] };
+        if (hit && hit.size > 1) return { ambiguous: [...hit] };
+      }
     }
     return null;
   }
@@ -93,7 +114,8 @@
     }
     return { byKey };
   }
-  const NOISE = /\b(tid|bid|qd|qid|tib|dissolve|shake|serving|before use|hot water|each time|times?\/day|between meals|daily)\b/i;
+  // 服法用語不是藥名(2026-12-02 A4:線上 81 項對不到的中藥裡 25 項是「每次、一天三次、熱水溶解…」)
+  const NOISE = /\b(tid|bid|qd|qid|tib|dissolve|shake|serving|before use|hot water|each time|times?\/day|between meals|daily)\b|每次|每日|一天|一日|溶解|搖勻|服前|飯前|飯後|餐前|餐後|溫水|熱水|沖服|睡前|空腹/i;
   /** → { formulas:[], herbs:[], unmatched:[], ambiguous:[{token, ids}], skipped: "" } */
   function linkHerbs(text, idx) {
     const res = { formulas: [], herbs: [], unmatched: [], ambiguous: [], skipped: "" };

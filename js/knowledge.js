@@ -1329,6 +1329,8 @@
   function formulaCaseSection(record) {
     const api = window.AcuTingCases;
     if (!api || !api.usedIn) return "";
+    // 2026-12-02 Phase A:方劑 / 中藥 / 穴位卡共用 app.js 的同一個「我的病例」區塊(含判定分布與「不代表療效」)
+    if (api.useSectionHtml) return api.useSectionHtml("formula", record.id, "方", { bare: true });
     const rows = api.usedIn("formula", record.id);
     if (!rows.length) return "";
     const cases = new Set(rows.map((r) => r.caseId));
@@ -2384,7 +2386,7 @@
       },
       // 我的臨床筆記 — her own layer, deliberately its own tab so it is never
       // confused with sourced content (see js/notes.js header).
-      { id: "notes", label: "我的筆記 My Notes", content: notesPanel("herb", record) }
+      { id: "notes", label: "我的病例與筆記 My cases & notes", content: `${window.AcuTingCases && window.AcuTingCases.useSectionHtml ? window.AcuTingCases.useSectionHtml("herb", record.id, "藥") : ""}${notesPanel("herb", record)}` }
     ];
   }
 
