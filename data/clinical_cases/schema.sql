@@ -788,6 +788,23 @@ CREATE TABLE IF NOT EXISTS visit_referral_decisions (
   FOREIGN KEY (visit_id) REFERENCES visits(id)
 );
 
+-- Phase B2 (2026-12-02): within-visit before / after treatment scores.
+-- visit_outcomes holds ONE value per metric per visit ("what was measured at this
+-- visit"); it cannot hold two time points of the same visit, so this is a separate
+-- table rather than a change to visit_outcomes' meaning. metric_id points at
+-- data/clinical_cases/outcome_metrics.json (e.g. metric.pain_score). NULL = not
+-- measured; 0 is a measured zero (D4: never merged). A row always has at least one
+-- of score_before / score_after (the app does not store an entry with neither).
+CREATE TABLE IF NOT EXISTS visit_prepost_scores (
+  id TEXT PRIMARY KEY,
+  visit_id TEXT NOT NULL,
+  metric_id TEXT NOT NULL,
+  score_before REAL,
+  score_after REAL,
+  note TEXT,
+  FOREIGN KEY (visit_id) REFERENCES visits(id)
+);
+
 CREATE TABLE IF NOT EXISTS visit_adverse_events (
   id TEXT PRIMARY KEY,
   visit_id TEXT NOT NULL,

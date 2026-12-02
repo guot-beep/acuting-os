@@ -380,6 +380,11 @@ jobs:
       # 欄位清單跟 app.js CASE_REFLECTION_QUESTIONS / SOAP 正規化 / 表單逐字一致、「若無效」預測配下一診判定、不改輸入。虛構病例。
       - name: deep-study data layer for starred cases (no generated text, field lists match app.js, prediction pairing)
         run: node scripts/validate-deep-study.js
+      # 同一診治療前 / 後分數(2026-12-02 Phase B2,Ting 選「SOAP 加前後欄位」):在 vm 裡跑 app.js 真的 normalizeSoapNote ——
+      # 0 ≠ 沒量、前後都沒量不存、同指標一診一筆、表單存檔不清掉、冪等;就診交接帶得進來;方向只看 direction_good、不判讀門檻、
+      # 超出量表範圍列錯;對照表 / schema 投影表 / 契約基準 / 載入順序。投影另由 test-clinical-sqlite-service T5 守(0 → 0、沒量 → NULL)。
+      - name: within-visit before/after scores (0 vs not measured, form round-trip, handoff import, direction from metric definition)
+        run: node scripts/validate-prepost.js
       # 活動義診系列(2026-11-30,Ting「這種病人只會治療一次,但是快速、多」):活動匯入只補空白不覆寫、兩台裝置不互蓋、
       # 病人列只搬她寫的欄位、交接檔的活動病人用活動流水號且不設顯示代號、表單存檔不清掉活動、worker 不准 DELETE。虛構病例。
       - name: outreach events contract (append-only import, no overwrite, serial IDs, form round-trip, protected key)

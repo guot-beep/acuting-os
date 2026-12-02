@@ -6671,6 +6671,11 @@ function normalizeSoapNote(value) {
           // visit_outcomes.related_sym_id.
           .map((m) => ({ metricId: String(m.metricId), valueNumber: Number(m.valueNumber), relatedSymId: String(m.relatedSymId || "") }))
       : [],
+    // Phase B2(凍結例外,Ting 2026-12-02「核准 Phase B」;同日選「SOAP 加前後欄位」):同一次就診的
+    // 治療前 / 治療後分數。outcomeMetrics 是「這一診量到的一個值」(一個指標一個數字),存不下同一診的
+    // 兩個時間點,所以另開一欄,不改 outcomeMetrics 的語意。每筆 {metricId, scoreBefore, scoreAfter, note};
+    // 沒量 = ""(不是 0,D4);前後都沒量的整筆不存;同一指標一診一筆(先到先留)。投影:visit_prepost_scores。
+    prePostScores: normalizePrePostScores(value.prePostScores),
     // SOAP/Follow-up audit (2026-08-09): nullable, never fabricated. "" (not
     // 0) when absent — matches cases.baselineSeverity's D4-style distinction
     // between "not answered" and "answered zero".
@@ -6783,6 +6788,29 @@ function normalizeSoapNote(value) {
 function getOutcomeMetricValue(list, metricId) {
   const found = (list || []).find((m) => m.metricId === metricId);
   return found ? found.valueNumber : "";
+}
+
+/* Phase B2:同一診治療前 / 後分數的正規化(見 normalizeSoapNote 的 prePostScores)。
+ * function 宣告會提升,所以開機期 loadClinicalCases → normalizeSoapNote 叫得到(不能改成 const)。
+ * 數字判定:空字串 / 空白 / null / 非數字 = 沒量(""),0 是量了 0 分 —— 兩者絕不合併(D4)。 */
+function normalizePrePostScores(list) {
+  if (!Array.isArray(list)) return [];
+  const num = (v) => {
+    const s = v == null ? "" : String(v).trim();
+    return s === "" || !Number.isFinite(Number(s)) ? "" : Number(s);
+  };
+  const seen = new Set();
+  const out = [];
+  for (const e of list) {
+    if (!e || typeof e.metricId !== "string" || !e.metricId.trim()) continue;
+    const metricId = e.metricId.trim();
+    const scoreBefore = num(e.scoreBefore), scoreAfter = num(e.scoreAfter);
+    if (scoreBefore === "" && scoreAfter === "") continue;
+    if (seen.has(metricId)) continue;
+    seen.add(metricId);
+    out.push({ metricId, scoreBefore, scoreAfter, note: String(e.note || "") });
+  }
+  return out;
 }
 
 function setOutcomeMetricValue(list, metricId, value) {

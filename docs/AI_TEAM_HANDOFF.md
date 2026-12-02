@@ -71,14 +71,14 @@
 |---|---|---|
 | Phase A 資料完整性與安全驗收 | Claude | **紀錄已寫**:`docs/audits/PHASE_A_ACCEPTANCE_2026-12-02.md`(A1–A7 每項閘門、條數、瀏覽器驗了什麼、沒驗到什麼、安全面);驗收中補了 A6 的閘門 `test-home-backup-tile`(22 條)。剩線上目視(§7)要 Ting |
 | Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-02 早上掃描:本機已有 `codex/ocean-flow-ui` worktree(`~/.codex/worktrees/ocean-flow-ui`),從 `60831419` 開出,零提交;**下午已有未提交改動**(app.js `renderHomeQuickGrid`、index.html 頂端導覽、styles.css 中段、新圖 `assets/ocean-flow-brand.png`);origin 上還沒有這支 |
-| Phase B(Ting 2026-12-02「核准 Phase B」) | Claude | **B1 學習佇列已上 main**(`881dd6e7`);**B3 資料層已做**(`js/deep-study.js`,畫面等 Codex,見下方「給 Codex」);B2 卡在一個資料結構決定(見 §6) |
+| Phase B(Ting 2026-12-02「核准 Phase B」) | Claude | **B1 學習佇列已上 main**(`881dd6e7`);**B3 資料層已做**(`js/deep-study.js`,畫面等 Codex,見下方「給 Codex」);**B2 資料層已做**(Ting 選「SOAP 加前後欄位」:SOAP `prePostScores`、投影表 `visit_prepost_scores`、`js/prepost.js`;表單輸入框等 Codex) |
 
 ### 尚未開始
 
 | 項 | 誰 | 前提 |
 |---|---|---|
 | A4 第二批:權威穴位代碼 / 別名對照 | SOL 研究 → Claude 實作 | SOL 交對照來源 |
-| Phase B:B2 治療前後配對成效 | Claude | 已核准(2026-12-02);等 §6 的決定 |
+| B2 前後分數的**輸入框與顯示** | Codex | 資料層已就緒(見下方「給 Codex:B2」) |
 | B3 ★ 病例深入研究框的**畫面** | Codex | 資料層已就緒(`window.AcuTingDeepStudy`) |
 | Phase C:C1 進階檢索與比較、C2 依看診場域的 SOAP 模式、C3 月誌與代表病例關聯 | Claude | **Ting 核准** |
 | Ocean Flow 第二批(知識卡、搜尋、閱讀)、第三批(Outreach、月誌、Practice Audit、手機平板) | Codex | 第一批驗收後 |
@@ -126,13 +126,23 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 - 只在 `caseHighlight === "important"` 的病例頁出現(其他病例不出現這個框)。
 - **紅線**:畫面不得產生或預填任何反思 / 推理文字;編輯走既有的病例表單與 SOAP 編輯框(欄位都已存在),不新增欄位。`validate-deep-study` 40 條守資料層。
 
+### 給 Codex:B2 同一診治療前 / 後分數(資料層已就緒,請做輸入與顯示)
+
+- 欄位:SOAP `prePostScores: [{ metricId, scoreBefore, scoreAfter, note }]`。`metricId` 用 `data/clinical_cases/outcome_metrics.json` 的 id(例如 `metric.pain_score`);
+  分數 `""` = 沒量,`0` = 量了 0 分(**兩者絕不能合併**);前後都沒量的整筆 `normalizeSoapNote` 會丟掉;同一指標一診一筆。
+- 輸入:SOAP 編輯框(和 / 或診前單卡片)加「治療前 / 治療後」兩格 + 指標選擇。存檔前用 `AcuTingPrePost.checkEntry(entry, AcuTingPrePost.metricDefs(ACUTING_KNOWLEDGE.outcomeMetrics.records))`
+  擋掉超出量表範圍與不認得的指標(**拒絕、不要夾到範圍內**)。表單存檔是先展開原本那筆再正規化,所以表單上暫時沒有這欄也不會清掉它。
+- 顯示:`AcuTingPrePost.rowsOf(cases, defs)` 每一列有 `paired / change / direction(better|same|worse|"")`;`summarize(rows, defs)` 依指標彙總(配對數、只有前 / 只有後、好 / 沒變 / 不好、差值中位數)。
+  **不要**加「臨床有意義」之類的門檻字樣(沒有出處就不准寫閾值,validate-metric-interpretation);同一診前後是即時反應,不是療效結論。
+- 投影:`visit_prepost_scores`(35 張表之一),D1 備份腳本建的 .db 裡查得到。
+
 ## 6. 待查證(給 SOL / Ting)
 
 - A4 第二批:穴位別名與權威代碼對照的來源(SOL)。
 - 12/04 那批交接匯入裡有 6 項臨床細節待 Ting 確認(出生年、診斷代碼與檢查是否一致、劑量寫法、方劑二選一、舊編號格式)。**細節含病人資訊,只在 Claude session 裡列給 Ting,不寫進 repo。**
 - 線上 D1 的知識缺口清單目前是空的(缺口以前只存在各台瀏覽器);各台裝置第一次開新版時才會合併上來。
 
-- **B2 的資料結構決定(Ting)**:每次就診的成效指標目前「一個指標存一個數字」(例如疼痛 0–10),存不下同一次就診的「治療前 / 治療後」兩個分數。選項:(a) SOAP 加一個「本次治療前 / 後」欄位(資料結構新增,需改匯出 / 投影 / 契約測試);(b) 只在診前單存前後分數、寫 SOAP 時帶進去當參考,不進成效統計。另外量表用哪幾個(NRS、PSFS、MYMOP…)是 SOL 的題目(設計報告 §10 第 1 題)。
+- ~~B2 的資料結構決定~~ → Ting 2026-12-02 選「SOAP 加前後欄位」,資料層已做。原本的題目:每次就診的成效指標目前「一個指標存一個數字」(例如疼痛 0–10),存不下同一次就診的「治療前 / 治療後」兩個分數。選項:(a) SOAP 加一個「本次治療前 / 後」欄位(資料結構新增,需改匯出 / 投影 / 契約測試);(b) 只在診前單存前後分數、寫 SOAP 時帶進去當參考,不進成效統計。另外量表用哪幾個(NRS、PSFS、MYMOP…)是 SOL 的題目(設計報告 §10 第 1 題)。
 
 ## 7. 待驗收
 
@@ -146,6 +156,8 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | Phase A 全批 | SOL 交叉驗收(對照 `docs/CLINICAL_LEARNING_OS_REVIEW_20261202.md`) | SOL |
 
 ## 8. 最新測試結果(Claude,2026-12-02)
+
+**下午更新(B2 資料層)**:新增 `validate-prepost` 41/41(8 種故意弄壞 8/8);`test-clinical-sqlite-service` 46 條(T5 投影 35 張表,0 → 0、沒量 → NULL);契約凍結閘門「只有新增」並已收進基準。
 
 **下午更新(B3 資料層)**:新增 `validate-deep-study` 40/40(8 種故意弄壞 8/8 抓到)。
 

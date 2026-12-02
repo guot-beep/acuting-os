@@ -29,7 +29,7 @@
  *   node scripts/export-clinical-to-sqlite.js --self-test
  *
  * `--into`(2026-09-01,遷移日加的):不砍檔、不建新檔,而是在**既有的** .db 裡
- * 把 schema.sql 的 34 張投影表整組 DROP 再重建。給 clinical-sqlite-service.js
+ * 把 schema.sql 的 35 張投影表整組 DROP 再重建。給 clinical-sqlite-service.js
  * 用 —— 那個檔案裡還有 clinical_kv(病例信封正本),這支只准碰 schema.sql
  * 列名的表,其餘一律不動。整個重建在單一交易裡,中途失敗就整組回滾,
  * 上一版投影原樣留著。
@@ -243,6 +243,7 @@ const HANDLERS = {
   "soap.safetyFlagLinks": () => true,
   "soap.examFindings": () => true,          // D38 第 1 期:explode → visit_exam_findings
   "soap.referralDecision": () => true,      // D38 第 1 期:0..1 列 → visit_referral_decisions
+  "soap.prePostScores": () => true,         // Phase B2:explode → visit_prepost_scores
   "agentExposure.events": () => true,
   "environmentalExposure.events": () => true,
   /* 刻意**不**實作、要讓報告出聲的三條:
@@ -470,6 +471,10 @@ for (const c of cases) {
     explodeObjects("visit_adverse_events", s.adverseEvents, "visit_id", vid, "vae");
     /* D38 第 1 期。result '' → NULL(還沒填),'not_done' 照存 —— 兩者不合併(D4)。 */
     explodeObjects("visit_exam_findings", s.examFindings, "visit_id", vid, "vef");
+    /* Phase B2:同一診治療前 / 後分數。'' → NULL(沒量),0 照存(量了 0 分)—— 兩者不合併(D4)。 */
+    explodeObjects("visit_prepost_scores",
+      (s.prePostScores || []).map((p) => ({ metricId: p.metricId, scoreBefore: p.scoreBefore === "" ? null : p.scoreBefore, scoreAfter: p.scoreAfter === "" ? null : p.scoreAfter, note: p.note || null })),
+      "visit_id", vid, "vpp");
     /* 轉診決定永遠是物件(normalizer 給預設值),所以不能用 hasValue 判斷有沒有:
      * status / reasonText / basisIds 全空 = 沒有決定可存 → 不寫列(不是寫一列「不用轉」)。 */
     {
@@ -564,7 +569,7 @@ db.exec("COMMIT;");   // 先提交再量檔案大小,否則 fresh 模式印出 0
 const total = [...counts.values()].reduce((a, b) => a + b, 0);
 console.log(`\n合計 ${total} 列,寫在 ${counts.size} 張表。檔案 ${(fs.statSync(outFile).size / 1024).toFixed(0)} KB`);
 console.log(`\n⚠️  ${outFile} 是臨床資料,絕對不可 commit(D7)。`);
-if (INTO) console.log("    這 34 張是查詢用的投影表,由 clinical-sqlite-service.js 在每次存檔後重建;正本是同一個檔案裡的 clinical_kv。");
+if (INTO) console.log("    這 35 張是查詢用的投影表,由 clinical-sqlite-service.js 在每次存檔後重建;正本是同一個檔案裡的 clinical_kv。");
 else console.log("    localStorage 仍是唯一正本;不要這份副本時直接刪檔,app 完全不受影響。");
 
 db.close();

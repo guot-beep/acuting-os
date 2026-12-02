@@ -166,6 +166,7 @@ function createRealAppHarness(initialCases = [], initialPointer = null, initialS
   const requiredFunctions = [
     grabFunction(appCode, "v1ExportEnvelope"),
     grabFunction(appCode, "unwrapV1CasesPayload"),
+    grabFunction(appCode, "normalizePrePostScores"),   // Phase B2:normalizeSoapNote 會呼叫它
     grabFunction(appCode, "normalizeSoapNote"),
     grabFunction(appCode, "normalizeClinicalCase"),
     grabFunction(appCode, "findImportHistoryViolations"),

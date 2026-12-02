@@ -1,3 +1,21 @@
+# 2026-12-02(傍晚)— Phase B2 同一診治療前 / 後分數:資料層(Ting 選「SOAP 加前後欄位」)
+
+**MEASURED TREE: claude/phase-a,基底 origin/main @ 53f88c20**
+
+- 問題:每診的成效指標 `outcomeMetrics` 是「這一診量到的一個值」(一個指標一個數字),存不下同一診治療前、治療後兩個時間點。
+  Ting 2026-12-02 在「SOAP 加前後欄位 / 只存在診前單」之間選前者。不改 `outcomeMetrics` 的語意,另開一欄。
+- SOAP 新欄 `prePostScores: [{ metricId, scoreBefore, scoreAfter, note }]`(app.js `normalizeSoapNote` + `normalizePrePostScores`):
+  `""` = 沒量、`0` = 量了 0 分(D4 不合併);前後都沒量的整筆不存;同指標一診一筆(先到先留);非陣列 → 空陣列。
+  表單存檔先展開原本那筆再正規化 → 表單上還沒有輸入框也不會清掉它。就診交接檔的 note 帶這欄就會原樣接進病例。
+- 投影 / 契約(照 D38 檢查結果那條先例):`schema.sql` 新表 `visit_prepost_scores`(35 張)、對照表 `soap.prePostScores`、
+  exporter 展開、`sample_export_fixture.json` 加一診虛構前後分數(含「量了 0 分 / 治療後沒量」)、`validate-clinical-contract-freeze` 判「只有新增」並 `--update` 收進基準、
+  `test-clinical-sqlite-service` T5 表數 34 → 35 並驗 0 → 0、沒量 → NULL;`audit-clinical-export-contract.js` 抽取清單補上新函式(原本會 FATAL)。
+- `js/prepost.js`:`checkEntry`(不認得的指標、超出量表範圍 → 拒絕不夾)、`rowsOf`(配對 / 差值 / 方向)、`summarize`(依指標數配對、只有前 / 後、好 / 沒變 / 不好、差值中位數)。
+  方向只看 `outcome_metrics.json` 的 `direction_good`;individualized 不判方向;**不用任何門檻**判「有意義」。
+- 閘門 `scripts/validate-prepost.js` 41 條進 CI(在 vm 裡跑 app.js 真的 `normalizeSoapNote`,相依函式與多行常數自動補抓,無空函式頂替);
+  8 種故意弄壞 8/8 抓到 —— 第一輪漏了 2 種(方向測試全用「降低為好」的疼痛;一個突變寫法本身是無效的),補了「升高為好」指標的測試後抓到。
+- 畫面(SOAP / 診前單的前後兩格、顯示)交給 Codex,介面與紅線寫在 `docs/AI_TEAM_HANDOFF.md`「給 Codex:B2」。
+
 # 2026-12-02(下午)— Phase B3 ★ 病例深入研究:只做資料層(Ting「他會大改介面所以你不碰ui」)
 
 **MEASURED TREE: claude/phase-a,基底 origin/main @ 881dd6e7**

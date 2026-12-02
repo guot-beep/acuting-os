@@ -183,7 +183,7 @@ function runContract(b) {
     A.removeKey("k.hist"); A.removeKey("k.prune");
   }
 
-  console.log("\nT5 投影(34 張表)");
+  console.log("\nT5 投影(35 張表)");
   {
     S.load();
     S.save(FIXTURE);
@@ -201,8 +201,23 @@ function runContract(b) {
     assert.strictEqual(svc.store.get(KEYS.STORAGE), bytes, "投影重建不得動到正本");
     ok("重建投影後正本位元組不變");
     const tables = svc.db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'clinical_%'").get().n;
-    assert.strictEqual(tables, 34, `投影表應 34 張,實際 ${tables}`);
-    ok("schema.sql 的 34 張表都在(D34 加 case_icpc_chapters、case_care_contexts;11/02 加 case_category_secondary;12/01 加 visit_exam_findings、visit_referral_decisions),與 clinical_* 三張並存");
+    assert.strictEqual(tables, 35, `投影表應 35 張,實際 ${tables}`);
+    ok("schema.sql 的 35 張表都在(D34 加 case_icpc_chapters、case_care_contexts;11/02 加 case_category_secondary;12/01 加 visit_exam_findings、visit_referral_decisions;12/02 Phase B2 加 visit_prepost_scores),與 clinical_* 三張並存");
+
+    // Phase B2:同一診治療前 / 後分數有去處;'' = 沒量 → NULL,0 = 量了 0 分 → 0(D4 不合併)
+    {
+      const notes = FIXTURE.flatMap((c) => c.soapNotes || []);
+      const entries = notes.flatMap((s) => s.prePostScores || []);
+      assert(entries.length > 0, "fixture 應至少有一筆 prePostScores,否則這段測不到東西");
+      const nPP = svc.db.prepare("SELECT COUNT(*) n FROM visit_prepost_scores").get().n;
+      assert.strictEqual(nPP, entries.length, `visit_prepost_scores 應 ${entries.length} 列,實際 ${nPP}`);
+      const zero = svc.db.prepare("SELECT score_before, score_after FROM visit_prepost_scores WHERE metric_id = 'metric.stress_level'").get();
+      assert.strictEqual(zero.score_before, 0, "量了 0 分必須存 0,不得變成 NULL");
+      assert.strictEqual(zero.score_after, null, "沒量必須是 NULL,不得變成 0");
+      const pain = svc.db.prepare("SELECT score_before, score_after FROM visit_prepost_scores WHERE metric_id = 'metric.pain_score'").get();
+      assert.deepStrictEqual([pain.score_before, pain.score_after], [8, 5]);
+      ok(`B2:visit_prepost_scores=${nPP}(0 分照存為 0、沒量為 NULL)`);
+    }
 
     // D38 第 1 期:檢查結果與轉診決定有去處,而且 '' / not_done、空決定 / 不用轉 不被合併
     {

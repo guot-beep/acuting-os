@@ -144,6 +144,20 @@
               "relatedSymId": "sym.headache"
             }
           ],
+          "prePostScores": [
+            {
+              "metricId": "metric.pain_score",
+              "scoreBefore": 8,
+              "scoreAfter": 5,
+              "note": ""
+            },
+            {
+              "metricId": "metric.stress_level",
+              "scoreBefore": 0,
+              "scoreAfter": "",
+              "note": "fictional: not asked after treatment"
+            }
+          ],
           "modalitiesPerformed": [],
           "symptomLinks": [],
           "herbLinks": [],

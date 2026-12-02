@@ -425,6 +425,14 @@
       "basis_ids": "TEXT",
       "decided_at": "TEXT"
     },
+    "visit_prepost_scores": {
+      "id": "TEXT",
+      "visit_id": "TEXT",
+      "metric_id": "TEXT",
+      "score_before": "REAL",
+      "score_after": "REAL",
+      "note": "TEXT"
+    },
     "visit_adverse_events": {
       "id": "TEXT",
       "visit_id": "TEXT",
@@ -555,6 +563,7 @@
         "lifestyleFactors": "array",
         "adverseEvents": "array",
         "outcomeMetrics": "array",
+        "prePostScores": "array",
         "modalitiesPerformed": "array",
         "symptomLinks": "array",
         "herbLinks": "array",
@@ -728,6 +737,7 @@
         "outcomeMetricLinks": "array",
         "outcomeVerdict": "string",
         "outcomeMetrics": "array",
+        "prePostScores": "array",
         "lifestyleFactors": "array",
         "examFindings": "array",
         "referralDecision": "object",
@@ -817,6 +827,12 @@
         "valueNumber": "number",
         "relatedSymId": "string"
       },
+      "soap.prePostScores": {
+        "metricId": "string",
+        "scoreBefore": "number",
+        "scoreAfter": "number",
+        "note": "string"
+      },
       "soap.lifestyleFactors": {
         "id": "string",
         "factorId": "string",
@@ -880,6 +896,7 @@
       "soap.medicationLinks": "scalar_array",
       "soap.outcomeMetricLinks": "scalar_array",
       "soap.outcomeMetrics": "captured",
+      "soap.prePostScores": "captured",
       "soap.lifestyleFactors": "captured",
       "soap.examFindings": "captured",
       "soap.adverseEvents": "captured",
@@ -891,6 +908,7 @@
     "resolved": [
       "OUTCOME_VERDICTS",
       "createId",
+      "normalizePrePostScores",
       "normalizeStringList",
       "splitList",
       "splitSafetyFlags"
