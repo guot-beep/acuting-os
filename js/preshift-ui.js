@@ -174,7 +174,8 @@
       ${chartHtml(s)}
       ${draftsHtml(s, e.id)}
       <div class="ps-actions">
-        <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例 / 寫 SOAP</button>
+        <button type="button" data-ps-soap="${attr(c.id)}">寫今天 SOAP</button>
+        <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例</button>
         <button type="button" class="ghost" data-ps-togglenote="${attr(e.id)}" aria-expanded="${open}">心得${notes.length ? `(${notes.length})` : ""}</button>
         <button type="button" class="ghost ps-remove" data-ps-remove="${attr(e.id)}">移出名單</button>
       </div>
@@ -364,6 +365,11 @@
       render();
     });
     el.querySelectorAll("[data-ps-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.psOpen)));
+    // 「寫今天 SOAP」(2026-12-01 整合):直接開這位病人的新 SOAP(上次內容照樣帶入),不用先找病例再按「今天就診」
+    el.querySelectorAll("[data-ps-soap]").forEach((b) => b.addEventListener("click", () => {
+      openCase(b.dataset.psSoap);
+      setTimeout(() => { if (typeof openSoapEditor === "function") openSoapEditor(); }, 50);
+    }));
   }
 
   function openCase(id) {
