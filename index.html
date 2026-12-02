@@ -42,6 +42,7 @@
           <a href="#ws/patients" data-ws="patients" class="nav-sub" data-mode-text data-bilingual="病人 Patients" data-english="Patients">病人 Patients</a>
           <a href="#ws/outreach" data-ws="outreach" class="nav-sub" data-mode-text data-bilingual="活動義診 Outreach" data-english="Outreach events">活動義診 Outreach</a>
           <a href="#ws/journal" data-ws="journal" class="nav-sub" data-mode-text data-bilingual="臨床月誌 Journal" data-english="Clinical journal">臨床月誌 Journal</a>
+          <a href="#ws/learn" data-ws="learn" class="nav-sub" data-mode-text data-bilingual="學習佇列 Learning" data-english="Learning queue">學習佇列 Learning</a>
           <a href="#ws/herbinv" data-ws="herbinv" class="nav-sub" data-mode-text data-bilingual="藥櫃 Inventory" data-english="Herb inventory">藥櫃 Inventory</a>
           <a href="#billingSection" class="nav-sub" data-mode-text data-bilingual="保險 Billing" data-english="Billing">保險 Billing</a>
         </div>
@@ -715,6 +716,20 @@
         <div id="preshiftApp" class="preshift-app"><p class="note">載入中…</p></div>
       </section>
 
+      <!-- 學習佇列(Phase B1,2026-12-02 Ting「核准 Phase B」):問 preceptor / 判定無變化或加重的就診 / 知識庫找不到的詞,
+           每一題寫答案、連到卡片、一鍵狀態。畫面 js/learning-queue-ui.js,計算 js/learning-queue.js(真值表 scripts/validate-learning-queue.js)。
+           題目從病例現算(病例只讀);狀態與答案跟病例同一個雲端、同一個通行碼。 -->
+      <section class="learn-section" data-workspace="learn" id="learnWorkspace" aria-label="學習佇列 Learning queue">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Learning queue</p>
+            <h2 data-mode-text data-bilingual="學習佇列 / Learning queue" data-english="Learning queue">學習佇列 / Learning queue</h2>
+          </div>
+          <span class="data-pill">問 preceptor · 回頭看的就診 · 知識缺口</span>
+        </div>
+        <div id="learnApp" class="learn-app"><p class="note">載入中…</p></div>
+      </section>
+
       <!-- 活動義診系列(2026-11-30):單次、快速、量大的義診。畫面 js/outreach-ui.js,計算 js/outreach.js(真值表 scripts/validate-outreach.js)。
            病人是一般病例(case.outreachEventId);活動記錄(心得、下次計畫)跟病例同一個雲端、同一個通行碼。 -->
       <section class="herbinv-section" data-workspace="outreach" id="outreachWorkspace" aria-label="活動義診 Outreach events">
@@ -1379,6 +1394,7 @@
     <script defer src="js/interaction-check.js"></script>
     <script defer src="js/exam-check.js"></script>
     <script defer src="js/preshift.js"></script>
+    <script defer src="js/learning-queue.js"></script>
     <script defer src="js/rx-profile.js"></script>
     <script defer src="js/herb-dose.js"></script>
     <script defer src="app.js"></script>
@@ -1389,7 +1405,8 @@
     <script defer src="js/outreach-ui.js"></script>
     <script defer src="js/monthly-journal.js"></script>
     <script defer src="js/monthly-journal-ui.js"></script>
-    <script defer src="js/preshift-ui.js"></script>    <script type="module">
+    <script defer src="js/preshift-ui.js"></script>
+    <script defer src="js/learning-queue-ui.js"></script>    <script type="module">
       /* module scripts 排在所有 defer script 之後執行——執行到這裡代表所有
          defer 都「被嘗試過」，不保證都成功（失敗的 defer 不會擋住後面的
          script）。是否真的載到由 app.js 的 dataLoadGuard 判定並以紅 banner

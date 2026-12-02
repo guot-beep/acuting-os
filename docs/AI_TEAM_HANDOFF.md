@@ -14,7 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
-| 最近一次更新 | 2026-12-02 早上(Claude,Phase A 驗收);更新前 main = `60831419`(CI 4 job 全綠) | 同上 |
+| 最近一次更新 | 2026-12-02 下午(Claude,Phase B1 學習佇列);更新前 main = `6078612d`(CI 4 job 全綠) | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -37,8 +37,8 @@
 | 誰 | 負責 | 不碰 |
 |---|---|---|
 | **Ting** | 臨床需求、產品方向、美感選擇、最終決策、按 confirm() | — |
-| **Claude** | 核心系統架構、臨床資料整合、功能整合、Phase A 收尾與驗收、Phase B/C(經 Ting 核准後) | **不做大規模 UI 美學改版**(Ocean Flow 歸 Codex);必要的臨床功能介面照常維護,但動到 §5 共同檔案要在本檔 §5 記一行 |
-| **Codex** | Ocean Flow UI/UX:視覺、排版、資訊架構、導覽、響應式、操作效率(三批,見 §3) | 臨床資料結構、醫學內容、D1 schema / `src/**` 儲存邏輯、安全規則與閘門、病人識別規則、`js/clinical-*.js`、`js/cloud-mirror.js`、validators 的判準 |
+| **Claude** | 核心系統架構、臨床資料整合、功能整合、Phase A 收尾與驗收、Phase B/C(經 Ting 核准後) | **不碰 UI**(Ting 2026-12-02:「他會大改介面所以你不碰ui」)。新功能只做資料層 / 規則 / 驗證器 / 儲存,畫面交給 Codex。例外只有 B1 學習佇列那一頁(Ting 同日選「先上線,Codex 再改樣式」),之後不再新增畫面 |
+| **Codex** | Ocean Flow UI/UX:視覺、排版、資訊架構、導覽、響應式、操作效率(三批,見 §3);**2026-12-02 起額度用完,約三天後下午恢復**,工作區未提交改動先原樣保留 | 臨床資料結構、醫學內容、D1 schema / `src/**` 儲存邏輯、安全規則與閘門、病人識別規則、`js/clinical-*.js`、`js/cloud-mirror.js`、validators 的判準 |
 | **SOL** | 醫學研究、成效量表、辨證 illness scripts、clinical reasoning、能力評估框架、穴位別名與代碼來源研究、產品策略、UI/UX 獨立審查、Claude 與 Codex 交叉驗收、派工規劃 | 不直接推 main |
 
 ## 2. 分支 / worktree
@@ -62,6 +62,7 @@
 | A4 | 寫法正規化第一批:異體字(巿→市)、去「俞」、只取中文名、服法詞(tid/每次/溫水…)不當藥名 | `a3f723ed` |
 | A7 | 「補就診日期」面板(列出沒有就診日期的 SOAP,一鍵開編輯器) | `a3f723ed` |
 | A6 | 首頁「備份(這台裝置)」磁貼:上次匯出幾天前,≥7 天紅邊;按了即匯出。只算這個瀏覽器的匯出,字面講明 | `9aeed0b2` |
+| B1 | 學習佇列 `#ws/learn`(導覽「臨床 → 學習佇列」):問 preceptor / 判定無變化或加重的就診 / 知識庫找不到的詞,一題一個狀態(已記下 / 已解答 / 結案 / 不用處理,一鍵)與答案;同一題併成一題;答案提到的穴位代碼、方劑、中藥自動連卡;穴 / 方 / 藥卡顯示「我問過的問題與答案」。題目從病例現算,雲端鍵 `acuting-learning-queue-v1` 只存狀態 / 答案 / 連結(PROTECTED、在 D1 備份裡) | 本檔這次更新同一個 commit |
 | A5 | 「我的臨床筆記」+「知識缺口」改存病例同一本雲端,本機留副本(`js/cloud-mirror.js`):第一次接上=合併、別台刪的不復活、雲端沒接上不丟字、409 重試、雲端壞掉不覆蓋;雲端鍵 `acuting-my-notes-v1` / `acuting-knowledge-gaps-v1` 進 PROTECTED_KEYS 與 D1 備份腳本 | `9aeed0b2` |
 
 ### 進行中
@@ -69,14 +70,15 @@
 | 項 | 誰 | 狀態 |
 |---|---|---|
 | Phase A 資料完整性與安全驗收 | Claude | **紀錄已寫**:`docs/audits/PHASE_A_ACCEPTANCE_2026-12-02.md`(A1–A7 每項閘門、條數、瀏覽器驗了什麼、沒驗到什麼、安全面);驗收中補了 A6 的閘門 `test-home-backup-tile`(22 條)。剩線上目視(§7)要 Ting |
-| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-02 早上掃描:本機已有 `codex/ocean-flow-ui` worktree(`~/.codex/worktrees/ocean-flow-ui`),從 `60831419` 開出,**零提交、零未提交改動**;origin 上還沒有這支 |
+| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-02 早上掃描:本機已有 `codex/ocean-flow-ui` worktree(`~/.codex/worktrees/ocean-flow-ui`),從 `60831419` 開出,零提交;**下午已有未提交改動**(app.js `renderHomeQuickGrid`、index.html 頂端導覽、styles.css 中段、新圖 `assets/ocean-flow-brand.png`);origin 上還沒有這支 |
+| Phase B(Ting 2026-12-02「核准 Phase B」) | Claude | **B1 學習佇列已上 main**(見 §3 已完成);B2 卡在一個資料結構決定(見 §6);B3 未開始 |
 
 ### 尚未開始
 
 | 項 | 誰 | 前提 |
 |---|---|---|
 | A4 第二批:權威穴位代碼 / 別名對照 | SOL 研究 → Claude 實作 | SOL 交對照來源 |
-| Phase B:B1 Clinical Learning Queue、B2 治療前後配對成效、B3 重要病例深入研究框架 | Claude | **Ting 核准**(目前只核准到 Phase A) |
+| Phase B:B2 治療前後配對成效、B3 重要病例深入研究框架 | Claude | 已核准(2026-12-02);B2 等 §6 的決定 |
 | Phase C:C1 進階檢索與比較、C2 依看診場域的 SOAP 模式、C3 月誌與代表病例關聯 | Claude | **Ting 核准** |
 | Ocean Flow 第二批(知識卡、搜尋、閱讀)、第三批(Outreach、月誌、Practice Audit、手機平板) | Codex | 第一批驗收後 |
 
@@ -101,7 +103,19 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `js/knowledge.js` | 方劑卡病例區委派給 `AcuTingCases.useSectionHtml("formula", …, { bare: true })`;中藥卡分頁「我的病例與筆記」 |
 | `js/preshift-ui.js` | 「寫今天 SOAP」「打開病例」按鈕、草稿摺疊、`todaySummary` 匯出 |
 | `js/notes.js` | 存檔訊息依存放模式(雲端 / 只在這台)寫;雲端模式不出「只存在這個來源」橫幅 —— **文字可以改,判斷不要改** |
-| `js/router.js` `js/outreach-ui.js` `js/monthly-journal-ui.js` | Phase A 沒動 |
+| `js/router.js` | B1 在 `WORKSPACES` 加了 `"learn"` |
+| `index.html`(B1) | 導覽「臨床」群組最後一行 `#ws/learn`;`js/learning-queue.js` 在 `app.js` 前、`js/learning-queue-ui.js` 在 `js/preshift-ui.js` 後;`<section data-workspace="learn">`(在診前單段落之後) |
+| `app.js`(B1) | `useSectionHtml` 接 `AcuTingLearningQueueUI.cardQaHtml(kind, id)`(穴 / 方 / 藥卡的「我問過的問題與答案」);**首頁磁貼沒動**(Codex 正在改 `renderHomeQuickGrid`)——要加「學習佇列 N 題待處理」格,資料用 `AcuTingLearningQueueUI.summary()`(`{ open, answered, closed, skip, total, byKind }`) |
+| `styles.css`(B1) | 檔尾 `.lq-*` / `.learn-app`(只用既有 token,沒定新顏色,歡迎 Ocean Flow 統一改) |
+| `js/preshift.js` | 修 bug:Provider 行的全形冒號;匯出 `splitSupervisorField` |
+| `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
+
+### 給 Codex:B1 學習佇列頁(請照 Ocean Flow 重畫,資料層不要改)
+
+- 畫面檔:`js/learning-queue-ui.js`(`#learnApp` 的 render、知識卡 `cardQaHtml(kind, id)`、首頁用 `summary()`)、`styles.css` 檔尾 `.lq-*` / `.learn-app`。
+  這兩個可以整個重寫;**不要改** `js/learning-queue.js`(純函式,`validate-learning-queue` 58 條守著)與 UI 裡呼叫它的方式(`collect` → `view` → `applyPatch` → cloud-mirror `commit`)。
+- 必須保留的行為:題目來源標示、回到來源病例、答案框、一鍵四狀態、手動加卡、移除連結、存檔訊息講清楚存到哪(雲端 / 只在這台)、雲端讀不懂時唯讀並說原因。
+- 首頁「學習佇列 N 題待處理」磁貼還沒做(等你改完 `renderHomeQuickGrid` 再加),數字用 `AcuTingLearningQueueUI.summary().open`。
 
 ## 6. 待查證(給 SOL / Ting)
 
@@ -109,17 +123,22 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 - 12/04 那批交接匯入裡有 6 項臨床細節待 Ting 確認(出生年、診斷代碼與檢查是否一致、劑量寫法、方劑二選一、舊編號格式)。**細節含病人資訊,只在 Claude session 裡列給 Ting,不寫進 repo。**
 - 線上 D1 的知識缺口清單目前是空的(缺口以前只存在各台瀏覽器);各台裝置第一次開新版時才會合併上來。
 
+- **B2 的資料結構決定(Ting)**:每次就診的成效指標目前「一個指標存一個數字」(例如疼痛 0–10),存不下同一次就診的「治療前 / 治療後」兩個分數。選項:(a) SOAP 加一個「本次治療前 / 後」欄位(資料結構新增,需改匯出 / 投影 / 契約測試);(b) 只在診前單存前後分數、寫 SOAP 時帶進去當參考,不進成效統計。另外量表用哪幾個(NRS、PSFS、MYMOP…)是 SOL 的題目(設計報告 §10 第 1 題)。
+
 ## 7. 待驗收
 
 | 項 | 驗收方式 | 誰 |
 |---|---|---|
 | A5 筆記上雲(線上) | Ting 在手機與電腦各開一次網站 → 卡片上的「我的臨床筆記」提示寫「存在雲端」→ 在一台寫一則、另一台重新整理看得到 | Ting(Claude 陪同) |
+| B1 學習佇列(線上) | 導覽「臨床 → 學習佇列」:應該看到所有 SOAP 裡寫過「問 preceptor」的題目(同一題會合併)與判定無變化 / 加重的就診;寫一題答案(提到穴位代碼或方名)→ 到那張卡看「我問過的問題與答案」 | Ting |
 | A6 備份磁貼(線上) | 首頁看得到「備份(這台裝置)」;按一下會下載病例匯出檔 | Ting |
 | `60831419` CI | ✅ 4 job 全綠(174 步 success、1 步依規則 skipped),#61 雲端同步、#118 知識缺口都過 | Claude(已確認) |
 | `9aeed0b2` CI | **紅一步**(已由 `60831419` 修好):green validators 第 118 步 `test-knowledge-gap-logging` —— 這支測試從 app.js 抽函式出來跑,沒抽到 A5 新加的 `knowledgeGapKeyOf`(ReferenceError)。功能本身沒壞(線上已部署、本機真瀏覽器驗過),是測試的抽取範圍沒跟上。修正:測試多抽三段 + 加 7 條雲端情境(21 → 28 條),跟本檔同一個 commit 推;推前在本機把整個 green job 全跑一遍 | Claude |
 | Phase A 全批 | SOL 交叉驗收(對照 `docs/CLINICAL_LEARNING_OS_REVIEW_20261202.md`) | SOL |
 
 ## 8. 最新測試結果(Claude,2026-12-02)
+
+**下午更新(B1)**:新增 `validate-learning-queue` 58/58;`validate-preshift` 143/143(全形冒號修正後);本機 green job 全跑結果見 PROJECT_LOG 同日下午那筆。
 
 **早上更新**:`60831419` main CI 全綠;新增 `test-home-backup-tile` 22/22(9 種故意弄壞 9/9 抓到);`test-knowledge-gap-logging` 28/28。
 
@@ -140,6 +159,9 @@ DELETE 回 405、沒帶 If-Match 回 428、首頁備份格 0/3/8 天三態正確
    (2026-12-02 `9aeed0b2` 就是這樣紅的)。做法:把 yml 裡該 job 的每一行 `run: node scripts/…` 依序執行,全部 exit 0 才推。
 2. 線上 `main` 隨時被推:數字一律標 `MEASURED TREE: <branch> @ <sha>`。
 3. 本機 e2e 用 `wrangler dev --config <e2e 設定> --persist-to <短路徑>`;wrangler 會鎖 `dist/`,重建前先停;瀏覽器加 `?v=N` 破快取。
+   **Port 分開:Codex 用 8799(`wrangler.local.jsonc`),Claude 用 8811。** Windows 上兩個 wrangler 綁同一個 port 都會說 Ready,
+   請求會落到先開的那個 —— 2026-12-02 下午 Claude 的虛構種子資料因此寫進了 Codex 8799 的本機 D1(蓋掉它的病例鍵);
+   已從 `clinical_kv_history_chunks` 把原值逐字寫回(revision 4,15,860 字元相同)。開伺服器前先查 port 有沒有人用,關程序只關自己的。
 4. app 裡的原生 `confirm()` 自動化點不到,要 Ting 自己按。
 5. Ting 給病例+時間時,要另外產「日期 + HH:MM 代號」的診前排程給她貼上。
 6. 回覆 Ting 一律繁體中文。

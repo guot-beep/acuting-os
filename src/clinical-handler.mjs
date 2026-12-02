@@ -37,7 +37,8 @@ export const PROTECTED_KEYS = new Set(["acuting-clinical-cases-v1", "acuting-cli
   "acuting-outreach-events-v1",   // 活動義診(2026-11-30):整體心得與下次計畫是她的字,不能一鍵 DELETE
   "acuting-monthly-journal-v1",   // 臨床月誌(2026-12-01):心得、自我評估、提醒是她的字,同樣不能一鍵 DELETE
   "acuting-my-notes-v1",          // 我的臨床筆記(2026-12-02 Phase A5):穴/藥/方卡上她自己的心得
-  "acuting-knowledge-gaps-v1"]);  // 知識缺口(2026-12-02 Phase A5):病例裡找不到卡的詞
+  "acuting-knowledge-gaps-v1",    // 知識缺口(2026-12-02 Phase A5):病例裡找不到卡的詞
+  "acuting-learning-queue-v1"]);  // 學習佇列(2026-12-02 Phase B1):她寫的答案與狀態
   // 診前單(2026-11-20):心得只加不改,同樣不能一鍵 DELETE   // 藥櫃(D36)是只加不改的帳:同樣必帶 If-Match、不能 DELETE(2026-11-11 補;原本可以一鍵刪掉整本帳)
 
 const isLoopback = (h) => h === "127.0.0.1" || h === "localhost" || h === "[::1]" || h === "::1";

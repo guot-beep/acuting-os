@@ -8388,7 +8388,16 @@ window.AcuTingCases = {
    * 病例要在通行碼解鎖後才載入 —— 公開網址沒有病例,這一區自然不出現;不寫進任何知識卡 JSON。 */
   useSectionHtml(kind, id, nounZh, opts) {
     const rows = this.usedIn(kind, id);
-    if (!rows.length) return "";
+    /* Phase B1(凍結例外,Ting 2026-12-02「核准 Phase B」):學習佇列裡答案連到這張卡的題目,接在「我的病例」後面。
+     * 沒用過這張卡、但問過跟它有關的問題,也要看得到 —— 所以兩者都沒有才回空字串。 */
+    const qa = window.AcuTingLearningQueueUI && typeof window.AcuTingLearningQueueUI.cardQaHtml === "function"
+      ? window.AcuTingLearningQueueUI.cardQaHtml(kind, id) : "";
+    if (!rows.length && !qa) return "";
+    if (!rows.length) {
+      const only = `<p class="k-case-count">${escapeHtml(`還沒有就診用過這個${nounZh || ""}`)}</p>${qa}`;
+      if (opts && opts.bare) return only;
+      return `<section class="k-detail-section k-my-cases"><h3>我的病例 <small>Visits where I used this</small></h3>${only}</section>`;
+    }
     const cases = new Set(rows.map((r) => r.caseId));
     const tally = {};
     for (const r of rows) { const k = r.verdict || ""; tally[k] = (tally[k] || 0) + 1; }
@@ -8405,7 +8414,7 @@ window.AcuTingCases = {
     const body = `<p class="k-case-count">${escapeHtml(`${cases.size} 個病例 · ${rows.length} 次就診用過這個${nounZh || ""}`)}${verdictBits.length ? ` · 判定:${escapeHtml(verdictBits.join("、"))}` : ""}</p>
       <ul class="k-case-list">${list}</ul>
       ${rows.length > 12 ? `<p class="k-meta">另有 ${rows.length - 12} 次,見病例區</p>` : ""}
-      <p class="k-my-cases-note">這是使用紀錄,不代表療效 —— 大多數就診沒有判定,也常是多種處置一起做。</p>`;
+      <p class="k-my-cases-note">這是使用紀錄,不代表療效 —— 大多數就診沒有判定,也常是多種處置一起做。</p>${qa}`;
     // bare:呼叫端自己有標題框(方劑卡的 detailSection)時只要內容
     if (opts && opts.bare) return body;
     return `<section class="k-detail-section k-my-cases">

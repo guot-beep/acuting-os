@@ -242,7 +242,8 @@
   // 那是病歷事實,不是要問 preceptor 的問題:拆出來放病歷區,剩下的才是問題(2026-12-01 第一次實用時看到它冒充成「本次要問」)。
   function splitSupervisorField(v) {
     const lines = str(v).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    const isProv = (l) => /^(provider|preceptor|supervisor|attending)\s*[::]/i.test(l);
+    // 修 bug(2026-12-02):原本 [::] 兩個都是半形,中文輸入法的全形「：」(Provider：某醫師)會被當成要問的問題。
+    const isProv = (l) => /^(provider|preceptor|supervisor|attending)\s*[:：]/i.test(l);
     return { provider: lines.filter(isProv).join(" · "), question: lines.filter((l) => !isProv(l)).join("\n") };
   }
 
@@ -525,6 +526,7 @@
     addEntry, setTime, setDone, removeEntry, addNote,
     dayEntries, caseNotes, dayNotes, datesWithEntries,
     lastNoteOf, attentionItems, summarizeCase, daysBetween, pointCodesOf, buildDrafts,
+    splitSupervisorField,   // 學習佇列(js/learning-queue.js)用同一條「Provider 那行不是問題」規則,validate-learning-queue 比對兩支
     makeStore,
   };
   if (typeof module === "object" && module.exports) module.exports = api;

@@ -1,0 +1,206 @@
+/* learning-queue-ui.js — 學習佇列的畫面(Phase B1,2026-12-02)。計算全在 js/learning-queue.js。
+ *
+ * #ws/learn:待處理 / 已解答 / 結案 三個分頁 + 來源篩選(問 preceptor / 值得回頭看的就診 / 知識庫找不到)。
+ * 每一題:來源(病例、日期,可以點回去)、題目、答案框、答案連到的卡片、一鍵狀態。
+ * 狀態與答案存在跟病例同一本雲端(js/cloud-mirror.js;雲端鍵 acuting-learning-queue-v1),本機留副本。
+ * 病例只讀不改。
+ *
+ * 版面刻意樸素:Ocean Flow(Codex)會統一改樣式,這裡只用 lq-* class 與既有 token,不自己定顏色。
+ * 依賴 app.js 的全域:escapeHtml、escapeAttribute、clinicalCases、selectedCaseId、renderClinicalCases、
+ * readKnowledgeGaps、autoLinkIndexes、openKnowledgeRecord;選用:AcuTingCloudMirror。 */
+(function () {
+  "use strict";
+  const L = window.AcuTingLearningQueue;
+  if (!L) return;
+  const root = () => document.getElementById("learnApp");
+  const esc = (v) => (typeof escapeHtml === "function" ? escapeHtml(v) : String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])));
+  const attr = (v) => (typeof escapeAttribute === "function" ? escapeAttribute(v) : esc(v));
+  const cases = () => (typeof clinicalCases !== "undefined" && Array.isArray(clinicalCases) ? clinicalCases : []);
+  const gaps = () => { try { return typeof readKnowledgeGaps === "function" ? readKnowledgeGaps() : []; } catch (_) { return []; } };
+
+  // ── 儲存:同 js/notes.js 的雲端鏡像規則(本機先寫、雲端後補、刪除不復活、雲端壞掉不覆蓋)──
+  let mirror = null;
+  function getMirror() {
+    if (mirror) return mirror;
+    const CM = window.AcuTingCloudMirror;
+    if (!CM) return null;
+    mirror = CM.makeMirror({
+      cloudKey: L.STORAGE_KEY,
+      localKey: "acuting-learning-queue-local-v1",
+      metaKey: "acuting-learning-queue-sync-v1",
+      parse: L.parseState,
+      serialize: (v) => JSON.stringify({ version: 1, items: (v && v.items) || {} }),
+      toMap: (v) => (v && v.items) || {},
+      fromMap: (map) => ({ version: 1, items: map }),
+      stamp: (s) => s && s.updatedAt,
+    });
+    return mirror;
+  }
+  let lastLoad = { mode: "local", error: null, locked: null };
+  function loadState() {
+    const M = getMirror();
+    if (!M) return L.emptyState();
+    try {
+      const r = M.load();
+      lastLoad = { mode: r.mode, error: r.error, locked: r.cloudUnreadable ? r.error : null };
+      return r.value || L.emptyState();
+    } catch (err) {
+      lastLoad = { mode: "local", error: String((err && err.message) || err), locked: "本機副本讀不懂,唯讀保護中" };
+      return L.emptyState();
+    }
+  }
+  function saveState(next, ids) {
+    const M = getMirror();
+    if (!M) throw new Error("同步模組沒有載入,這次沒有存");
+    if (lastLoad.locked) throw new Error(lastLoad.locked);
+    const r = M.commit(next, ids, []);
+    lastLoad = { mode: r.mode, error: r.error, locked: r.cloudUnreadable ? r.error : null };
+    return r;
+  }
+  const whereText = () => lastLoad.mode === "cloud" ? "存在雲端(跟病例同一本)"
+    : lastLoad.mode === "cloud-down" ? `雲端沒接上(${lastLoad.error || "?"}),先存在這台裝置,接上後自動補上去`
+      : "存在這個瀏覽器";
+
+  function groups() { return L.view(L.collect({ cases: cases(), gaps: gaps() }), loadState()); }
+
+  // ── 卡片連結 ──
+  function linkIdx() { try { return typeof autoLinkIndexes === "function" ? autoLinkIndexes() : null; } catch (_) { return null; } }
+  function linkLabel(link) {
+    const [kind, ...rest] = link.split(":"); const id = rest.join(":");
+    const K = globalThis.ACUTING_KNOWLEDGE || {};
+    if (kind === "point") return id;
+    const rec = ((K[kind === "formula" ? "formulas" : "herbs"] || {}).records || []).find((r) => r.id === id);
+    return rec ? (rec.name_zh || rec.name || id) : id;
+  }
+  function openLink(link) {
+    const [kind, ...rest] = link.split(":"); const id = rest.join(":");
+    if (kind === "point") { window.location.hash = "#point/" + encodeURIComponent(id); return; }
+    if (typeof openKnowledgeRecord === "function") openKnowledgeRecord(kind, id);
+  }
+  const chips = (links, removable) => links.map((l) => `<span class="lq-chip"><button type="button" class="lq-link" data-lq-open-link="${attr(l)}">${esc(linkLabel(l))}</button>${removable ? `<button type="button" class="lq-x" data-lq-unlink="${attr(l)}" aria-label="移除連結">×</button>` : ""}</span>`).join("");
+
+  // ── 畫面狀態 ──
+  let tab = "open", kindFilter = "", msg = { text: "", ok: true };
+  const TABS = [
+    { key: "open", zh: "待處理", test: (g) => g.status === "noted" },
+    { key: "answered", zh: "已解答", test: (g) => g.status === "answered" },
+    { key: "done", zh: "結案 / 不用處理", test: (g) => g.status === "closed" || g.status === "skip" },
+    { key: "all", zh: "全部", test: () => true },
+  ];
+
+  function sourceHtml(s) {
+    const when = s.visitDate ? esc(s.visitDate) : "日期未填";
+    if (!s.caseId) return `<li class="lq-src"><span>${when}</span></li>`;
+    return `<li class="lq-src"><button type="button" class="lq-open-case" data-lq-case="${attr(s.caseId)}">${esc(s.caseLabel || "—")}</button>
+      <span>${esc(s.caseTitle || "")}</span><span>${when}</span>${s.detail ? `<small>${esc(s.detail)}</small>` : ""}</li>`;
+  }
+
+  function groupHtml(g) {
+    const k = L.KINDS[g.kind] || { zh: g.kind };
+    const statusBtns = L.STATUS.map((s) => `<button type="button" class="lq-status${g.status === s.key ? " is-on" : ""}" data-lq-status="${s.key}" aria-pressed="${g.status === s.key}">${esc(s.icon)} ${esc(s.zh)}</button>`).join("");
+    const many = g.sources.length > 1 ? `<span class="lq-many">同樣的問題出現在 ${g.sources.length} 診</span>` : "";
+    return `<article class="lq-item lq-kind-${attr(g.kind)}" data-lq-group="${attr(g.key)}">
+      <header class="lq-head"><span class="lq-kind">${esc(k.zh)}</span>${many}<span class="lq-state">${esc((L.STATUS.find((s) => s.key === g.status) || {}).zh || "")}</span></header>
+      <p class="lq-q">${esc(g.text)}</p>
+      <ul class="lq-srcs">${g.sources.map(sourceHtml).join("")}</ul>
+      <label class="lq-a-label">答案 / 筆記<textarea class="lq-a" rows="${g.answer ? 3 : 2}" placeholder="寫下 preceptor 的回答、查到的資料、下次的做法…(提到的穴位代碼、方劑或中藥名會自動連到卡片)">${esc(g.answer)}</textarea></label>
+      <div class="lq-links">${g.links.length ? chips(g.links, true) : `<small class="lq-nolink">還沒有連到卡片</small>`}
+        <input class="lq-link-input" type="text" placeholder="加卡片:ST36、葛根湯…" aria-label="加一張卡片連結"><button type="button" class="lq-link-add">加</button></div>
+      <div class="lq-actions"><button type="button" class="lq-save">存答案</button><span class="lq-status-row">${statusBtns}</span></div>
+    </article>`;
+  }
+
+  function render() {
+    const el = root();
+    if (!el) return;
+    const all = groups();
+    const s = L.summary(all);
+    const cur = TABS.find((t) => t.key === tab) || TABS[0];
+    const shown = all.filter(cur.test).filter((g) => !kindFilter || g.kind === kindFilter);
+    const countOf = (t) => all.filter(t.test).filter((g) => !kindFilter || g.kind === kindFilter).length;
+    el.innerHTML = `
+      <div class="lq-bar">
+        <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(t.zh)} <b>${countOf(t)}</b></button>`).join("")}</div>
+        <div class="lq-kinds">${[["", "全部來源"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh])].map(([k, zh]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(zh)}${k ? ` <small>${s.byKind[k] || 0} 待處理</small>` : ""}</button>`).join("")}</div>
+      </div>
+      <p class="lq-where">${esc(whereText())} · 題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。</p>
+      ${lastLoad.locked ? `<p class="lq-msg is-error">${esc(lastLoad.locked)}</p>` : ""}
+      ${msg.text ? `<p class="lq-msg${msg.ok ? "" : " is-error"}" role="status">${esc(msg.text)}</p>` : ""}
+      ${shown.length ? shown.map(groupHtml).join("") : `<p class="lq-empty">${tab === "open" ? "沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。" : "這一頁目前是空的。"}</p>`}`;
+    wire(el, all);
+  }
+
+  function act(group, patch, okText) {
+    try {
+      const r = saveState(L.applyPatch(loadState(), group.ids, patch, new Date().toISOString()), group.ids);
+      msg = r.mode === "cloud-down" ? { text: `${okText} —— 但${whereText()}`, ok: false } : { text: `${okText}(${whereText()})`, ok: true };
+    } catch (err) {
+      msg = { text: "沒有存到:" + String((err && err.message) || err), ok: false };
+    }
+    render();
+  }
+
+  function wire(el, all) {
+    const byKey = new Map(all.map((g) => [g.key, g]));
+    el.querySelectorAll("[data-lq-tab]").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.lqTab; msg = { text: "", ok: true }; render(); }));
+    el.querySelectorAll("[data-lq-kind]").forEach((b) => b.addEventListener("click", () => { kindFilter = b.dataset.lqKind; render(); }));
+    el.querySelectorAll("[data-lq-case]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.lqCase)));
+    el.querySelectorAll("[data-lq-open-link]").forEach((b) => b.addEventListener("click", () => openLink(b.dataset.lqOpenLink)));
+    el.querySelectorAll(".lq-item").forEach((card) => {
+      const g = byKey.get(card.dataset.lqGroup);
+      if (!g) return;
+      const ta = card.querySelector(".lq-a");
+      card.querySelector(".lq-save")?.addEventListener("click", () => {
+        const ix = linkIdx();
+        const found = ix ? L.linksFromText(ta.value, ix.A, ix.pIdx, ix.hIdx) : [];
+        const links = [...new Set([...g.links, ...found])];
+        act(g, { answer: ta.value, links }, found.length ? `已存答案,連到 ${found.length} 張卡` : "已存答案");
+      });
+      card.querySelectorAll("[data-lq-status]").forEach((b) => b.addEventListener("click", () => {
+        const st = L.STATUS.find((x) => x.key === b.dataset.lqStatus);
+        // 狀態按鈕順手把框裡還沒存的答案一起存,免得按了「結案」字不見
+        const patch = ta.value !== g.answer ? { status: b.dataset.lqStatus, answer: ta.value } : { status: b.dataset.lqStatus };
+        act(g, patch, `已標成「${st ? st.zh : b.dataset.lqStatus}」`);
+      }));
+      card.querySelectorAll("[data-lq-unlink]").forEach((b) => b.addEventListener("click", () => {
+        act(g, { links: g.links.filter((l) => l !== b.dataset.lqUnlink) }, "已移除這個連結");
+      }));
+      const inp = card.querySelector(".lq-link-input");
+      const add = () => {
+        const ix = linkIdx();
+        const found = ix ? L.linksFromText(inp.value, ix.A, ix.pIdx, ix.hIdx) : [];
+        if (!found.length) { msg = { text: `「${inp.value.trim()}」對不到唯一的一張卡(穴位寫代碼,如 ST36;方劑 / 中藥寫完整中文名)`, ok: false }; render(); return; }
+        act(g, { links: [...new Set([...g.links, ...found])] }, `已連到 ${found.map(linkLabel).join("、")}`);
+      };
+      card.querySelector(".lq-link-add")?.addEventListener("click", add);
+      inp?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    });
+  }
+
+  function openCase(id) {
+    if (typeof selectedCaseId !== "undefined") selectedCaseId = id;   // eslint-disable-line no-global-assign
+    window.location.hash = "#ws/cases";
+    if (typeof renderClinicalCases === "function") renderClinicalCases();
+    setTimeout(() => document.getElementById("caseDetail")?.scrollIntoView({ block: "start" }), 0);
+  }
+
+  /** 知識卡上的「我問過的問題與答案」。沒有就回空字串(卡片不多一行)。 */
+  function cardQaHtml(kind, id) {
+    let hits = [];
+    try { hits = L.questionsFor(groups(), kind, id); } catch (_) { return ""; }
+    if (!hits.length) return "";
+    return `<section class="lq-card-qa"><h5>我問過的問題與答案 <small>${hits.length} 題 · 學習佇列</small></h5><ul>${hits.slice(0, 8).map((g) => `<li>
+      <p class="lq-card-q"><b>問</b> ${esc(g.text)}</p><p class="lq-card-a"><b>答</b> ${esc(g.answer)}</p>
+      <small>${esc((L.KINDS[g.kind] || {}).zh || "")}${g.latestDate ? " · " + esc(g.latestDate) : ""}</small></li>`).join("")}</ul>
+      <a href="#ws/learn" class="lq-card-more">打開學習佇列</a></section>`;
+  }
+
+  /** 給首頁 / 導覽(Codex)用的數字。 */
+  function summary() { try { return L.summary(groups()); } catch (_) { return null; } }
+
+  const onRoute = () => { if (window.location.hash === "#ws/learn") { msg = { text: "", ok: true }; render(); } };
+  window.addEventListener("hashchange", onRoute);
+  if (document.readyState === "complete") onRoute(); else document.addEventListener("DOMContentLoaded", onRoute);
+
+  window.AcuTingLearningQueueUI = { render, cardQaHtml, summary };
+})();

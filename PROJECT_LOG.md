@@ -1,3 +1,24 @@
+# 2026-12-02(下午)— Phase B1 學習佇列(Ting「核准 Phase B」)
+
+**MEASURED TREE: claude/phase-a,基底 origin/main @ 6078612d**
+
+- 新頁 `#ws/learn`(導覽「臨床 → 學習佇列」)。題目三種來源,每次從病例現算:SOAP 的「問 preceptor」(去掉 Provider 那行)、
+  判定「無變化 / 加重」的就診(寫成「值得回頭看」,不寫成「無效」)、知識庫找不到的詞(A5 的知識缺口)。
+  每題:回到來源病例、答案框、一鍵狀態(已記下 / 已解答 / 結案 / 不用處理;沒紀錄 = 已記下)。同一題(去標點空白後相同)併成一題,答一次寫進每個來源。
+- 答案裡提到的穴位代碼、單獨寫的方名 / 藥名自動連卡(auto-link 同一套,只連唯一對得上的;沒空白的中文句子不切詞猜);也可以手動加。
+  穴位卡、方劑卡、中藥卡的「我的病例」區後面接「我問過的問題與答案」(只列有答案的)。
+- 儲存:雲端鍵 `acuting-learning-queue-v1` 走 `js/cloud-mirror.js`(同筆記的同步規則),**只存狀態 / 答案 / 卡片連結**,不複製病歷文字;
+  進 PROTECTED_KEYS、D1 備份腳本。月誌提醒**不收**(它有自己的「做到 / 沒做到」閉環,收進來就是兩個真相)。
+- 順手修 bug:診前單「Provider 那行不是問題」的規則不認全形冒號「：」(中文輸入法打的 `Provider：某醫師` 會被當成要問的問題)。
+- 閘門 `scripts/validate-learning-queue.js` 58 條進 CI(含與診前單規則逐字比對、真知識庫連卡、雲端不存病例文字);故意弄壞 8 種中 7 種被抓到
+  (第 8 種是我的替換字串沒套上,該條在修之前本來就是紅的)。
+- 本機 wrangler(**port 8811**)+ 真瀏覽器、虛構病例:3 題(其中一題由兩診合併)→ 寫答案自動連 GB21 與葛根湯 → 結案 → 手動加 HT7;
+  雲端只有 4 個來源鍵的狀態,沒有任何病例文字;GB21 穴位卡、葛根湯方劑卡出現問答,ST36 沒有;病例鍵逐字不變;手機 375 px 無溢出、按鈕 ≥ 32 px。
+- **事故(已修復)**:Codex 也在本機 port 8799 跑 wrangler,Windows 上兩個都說 Ready,我的虛構種子寫進了 Codex 的本機 D1(蓋掉它的病例鍵,revision 3)。
+  已從 `clinical_kv_history_chunks` 把原值逐字寫回(revision 4,15,860 字元相同),之後 Claude 一律用 8811。記在 `docs/AI_TEAM_HANDOFF.md` §9。
+- 沒動首頁磁貼(Codex 正在改 `renderHomeQuickGrid`);「學習佇列 N 題待處理」格留給 Codex,資料介面 `AcuTingLearningQueueUI.summary()`。
+- B2 卡在資料結構決定(一個指標一次就診只能存一個數字,存不下治療前 / 後),列在交接檔 §6 等 Ting;B3 未開始。
+
 # 2026-12-02(早上)— Phase A 驗收:紀錄 + 補 A6 閘門;Codex 掃描
 
 **MEASURED TREE: origin/main @ 60831419**(CI 4 job 全綠:174 步 success、1 步依規則 skipped)

@@ -8849,3 +8849,31 @@ details.case-analysis[open] > summary { margin-bottom: 0.6rem; padding-bottom: 0
 /* Phase A6:首頁「備份(這台裝置)」格。過期(>= 7 天或從未匯出)用警示色邊框,不整塊染紅 —— 安全色留給病人安全旗標。 */
 .home-tile.home-tile--backup.home-tile--warn { border-color: var(--warn); }
 .home-tile.home-tile--backup.home-tile--warn strong { color: var(--warn); }
+/* Phase B1 學習佇列(#ws/learn)與知識卡「我問過的問題與答案」。刻意只用既有 token、不定新顏色:Ocean Flow(Codex)會統一改。 */
+.learn-app { display: grid; gap: 12px; }
+.lq-bar { display: grid; gap: 8px; }
+.lq-tabs, .lq-kinds, .lq-status-row, .lq-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lq-tab, .lq-kindf, .lq-status { min-height: 36px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.lq-tab.is-on, .lq-kindf.is-on, .lq-status.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lq-where, .lq-empty { color: var(--muted); font-size: .9em; margin: 0; }
+.lq-msg { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--blue-soft); }
+.lq-msg.is-error { background: var(--panel); border: 1px solid var(--warn); color: var(--warn); }
+.lq-item { display: grid; gap: 8px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.lq-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .85em; color: var(--muted); }
+.lq-kind { font-weight: 600; color: var(--accent-dark); }
+.lq-state { margin-left: auto; }
+.lq-q { margin: 0; white-space: pre-wrap; font-weight: 600; }
+.lq-srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .88em; }
+.lq-src { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; color: var(--muted); }
+.lq-open-case, .lq-link { min-height: 32px; border: 0; background: none; padding: 4px 2px; color: var(--accent-dark); text-decoration: underline; cursor: pointer; font: inherit; }
+.lq-a-label { display: grid; gap: 4px; font-size: .88em; color: var(--muted); }
+.lq-a { width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); }
+.lq-chip { display: inline-flex; align-items: center; gap: 2px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.lq-x { border: 0; background: none; cursor: pointer; color: var(--muted); min-width: 32px; min-height: 32px; }
+.lq-link-input { min-width: 10em; flex: 1 1 10em; max-width: 18em; }
+.lq-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.lq-save { min-height: 36px; }
+.lq-card-qa { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
+.lq-card-qa h5 { margin: 0 0 6px; }
+.lq-card-qa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lq-card-q, .lq-card-a { margin: 0; white-space: pre-wrap; }
