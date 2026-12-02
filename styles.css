@@ -18,31 +18,34 @@
    ================================================================== */
 :root {
   color-scheme: light;
-  /* Brand Theme v2 — 品牌溫潤風: ivory / warm beige / sage /
-     deep brown / muted gold / soft terracotta. */
-  --ink: #33291f;
-  --muted: #786c5c;
-  --line: #e5dcc9;
-  --paper: #f6f1e7;
-  --panel: #fffdf8;
-  --accent: #6f7f58;
-  --accent-dark: #515f3e;
-  --warn: #a24f37;
+  /* Brand Theme v3「水」(2026-12-01,Ting:「我五行缺水 需要水」)—— 水 = 黑 / 藍,金生水 = 白 / 銀灰。
+     深水墨藍導覽、靜水藍主色、帶一點藍的冷白底;安全警示保留暖朱紅,在藍底上一眼看得到。
+     對比(WCAG,實測):對 #fff —— ink 16.0、muted 6.1、accent 5.8、warn 5.7;對 paper 都 ≥ 5.2;導覽字 14.3、白字在主色上 5.8。 */
+  --ink: #172231;
+  --muted: #556476;
+  --line: #dde5ee;
+  --line-strong: #c9d5e2;
+  --paper: #f3f6f9;
+  --panel: #ffffff;
+  --surface-2: #f7f9fc;
+  --accent: #2e6a96;
+  --accent-dark: #1d4c70;
+  --warn: #b3412b;
   /* --muted/--warn 為 2026-08-11 WCAG AA 對比度修正後的值。整併三個 :root
      時它們原本只存在於後面那個(CSS later-wins)重複區塊裡,刪除該區塊會靜默
      倒退無障礙修正,故於此保留。 */
   --gold: #b98b44;
   --plum: #9a6a55;
   --clay: #b0563c;
-  --green-soft: #eef0e2;
-  --blue-soft: #f2ecdd;
-  --shadow: 0 14px 40px rgba(74, 60, 38, 0.1);
-  --shadow-soft: 0 4px 18px rgba(74, 60, 38, 0.07);
-  /* Atlas shell (2026-07-25): deep-green + gold slide-out nav. */
-  --nav-bg: #16352f;
-  --nav-bg-soft: #1d443c;
-  --nav-ink: #f2ece0;
-  --nav-line: #c89033;
+  --green-soft: #e7f0f7;
+  --blue-soft: #edf3f9;
+  --shadow: 0 14px 40px rgba(16, 40, 64, 0.1);
+  --shadow-soft: 0 4px 18px rgba(16, 40, 64, 0.07);
+  /* 導覽:深水墨藍 + 水光藍線(原本深綠 + 金線) */
+  --nav-bg: #0e2233;
+  --nav-bg-soft: #16324a;
+  --nav-ink: #eaf2f9;
+  --nav-line: #5aa3d6;
   --serif: "Noto Serif TC", "Songti TC", "STSong", "PMingLiU", Georgia, serif;
   --sans: "Noto Sans TC", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Segoe UI", Arial, sans-serif;
   font-family: var(--sans);
@@ -61,7 +64,7 @@
   --space-5: 1.5rem;
   --space-6: 2.5rem;
   --ease: 160ms ease;
-  --ring: #ae8340;
+  --ring: #2e6a96;
   --gold-text: #896732;
 }
 
@@ -131,7 +134,7 @@ button:hover,
 }
 
 .ghost {
-  background: #eef5f4;
+  background: var(--blue-soft);
   color: var(--accent-dark);
 }
 
@@ -284,8 +287,8 @@ h1 {
 }
 
 .os-module.clinical {
-  background: #fbf7ed;
-  border-color: #ead8b7;
+  background: var(--blue-soft);
+  border-color: var(--line-strong);
 }
 
 .os-status-grid {
@@ -297,8 +300,8 @@ h1 {
 }
 
 .status-card {
-  background: #f8faf9;
-  border: 1px solid #e0e6e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 7px;
   padding: 0.7rem;
 }
@@ -361,7 +364,7 @@ h1 {
 .case-detail-panel {
   border: 1px solid #e1e7e8;
   border-radius: 8px;
-  background: #fbfcfb;
+  background: var(--surface-2);
   min-height: 260px;
 }
 
@@ -469,7 +472,7 @@ h1 {
 }
 
 .case-tag {
-  background: #eef5f4;
+  background: var(--blue-soft);
   border: 1px solid #d7e6e4;
   border-radius: 999px;
   color: var(--accent-dark);
@@ -534,7 +537,7 @@ h1 {
 }
 .point-cat-badge {
   border: 1px solid #cdbf99;
-  background: #f7f1e2;
+  background: var(--blue-soft);
   color: #6b5314;
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
@@ -566,7 +569,7 @@ h1 {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.12rem;
-  background: #fbf7ee;
+  background: var(--blue-soft);
   border: 1px solid #e3d9c1;
   border-radius: 8px;
   padding: 0.35rem 0.5rem;
@@ -596,18 +599,18 @@ h1 {
   width: 100%;
   margin: 0.4rem 0;
   padding: 0.4rem 0.7rem;
-  border: 1px solid #cbb98f;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: transparent;
   color: var(--accent-dark);
   font-weight: 600;
   cursor: pointer;
 }
-.learn-from-toggle.active { background: #8a5a1f; color: #fffdf8; border-color: #8a5a1f; }
+.learn-from-toggle.active { background: #8a5a1f; color: var(--panel); border-color: #8a5a1f; }
 
 /* LL1: collapsible 按語 reflection section in the SOAP form (closed by default) */
 .soap-reflection {
-  border: 1px dashed #cbb98f;
+  border: 1px dashed var(--line-strong);
   border-radius: 8px;
   padding: 0.4rem 0.7rem;
   margin-top: 0.4rem;
@@ -625,7 +628,7 @@ h1 {
 .case-reflection-panel {
   margin-top: 0.8rem;
   padding: 0.7rem 0.9rem;
-  border: 1px dashed #cbb98f;
+  border: 1px dashed var(--line-strong);
   border-radius: 10px;
 }
 .case-reflection-panel .mini-head { margin-bottom: 0.45rem; }
@@ -633,7 +636,7 @@ h1 {
 /* STRICTA 針刺參數:與按語區同款收合子區塊。不是每一診都記到這個顆粒度,
    但寫個案報告時必須找得到 —— 收起來是為了不吵,不是為了藏。 */
 .soap-needling {
-  border: 1px dashed #cbb98f;
+  border: 1px dashed var(--line-strong);
   border-radius: 8px;
   padding: 0.4rem 0.7rem;
   margin-top: 0.4rem;
@@ -663,19 +666,19 @@ h1 {
 .outcome-tracking-table { border-collapse: collapse; width: 100%; min-width: 480px; }
 .outcome-tracking-table th,
 .outcome-tracking-table td {
-  border-bottom: 1px solid #e0e6e5;
+  border-bottom: 1px solid var(--line);
   padding: 0.5rem 0.65rem;
   text-align: left;
   vertical-align: top;
   font-size: 0.86rem;
 }
 .outcome-tracking-table thead th {
-  background: #f8faf9;
+  background: var(--surface-2);
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 700;
 }
-.outcome-tracking-table tbody td:first-child { color: #20383b; font-weight: 700; }
+.outcome-tracking-table tbody td:first-child { color: var(--ink); font-weight: 700; }
 /* Change/Trend 上色(2026-08-25,dry run 現場發現):箭頭本身還是「原始數字
    動向」,不因這個上色而改變意義——上色是額外疊加的判讀層,顏色跟
    .brief-good/.brief-bad(P0.5 Visit Brief)同一套色碼,兩個面板視覺一致。
@@ -699,15 +702,15 @@ h1 {
    and .case-tag above — no dark-mode branch, matching this whole section. */
 .agent-exposure-list { display: grid; gap: 0.6rem; margin: 0.75rem 0; }
 .agent-exposure-row {
-  background: #f8faf9;
-  border: 1px solid #e0e6e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.65rem 0.75rem;
 }
 .agent-exposure-head { align-items: center; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.agent-exposure-head strong { color: #20383b; font-size: 0.92rem; }
+.agent-exposure-head strong { color: var(--ink); font-size: 0.92rem; }
 .agent-exposure-type-chip {
-  background: #eef5f4;
+  background: var(--blue-soft);
   border: 1px solid #d7e6e4;
   border-radius: 999px;
   color: var(--accent-dark);
@@ -717,7 +720,7 @@ h1 {
 }
 .agent-exposure-status { color: var(--muted); font-size: 0.78rem; margin-left: auto; }
 .agent-exposure-meta { color: var(--muted); display: flex; gap: 0.4rem; font-size: 0.82rem; margin-top: 0.3rem; }
-.agent-exposure-meta span { color: #344044; font-weight: 600; }
+.agent-exposure-meta span { color: var(--ink); font-weight: 600; }
 /* 病歷裡的用藥安全提示。黑框警告不收在 details 裡 —— FDA 最高級別的警告
    藏在要點開的地方,等於沒帶到病歷來。 */
 .agent-safety { margin-top: 0.45rem; }
@@ -759,7 +762,7 @@ h1 {
 .agent-exposure-timeline { margin-top: 0.5rem; font-size: 0.82rem; }
 .agent-exposure-timeline summary { color: var(--accent-dark); cursor: pointer; font-weight: 700; }
 .agent-exposure-timeline ul { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
-.agent-exposure-timeline li { color: #344044; }
+.agent-exposure-timeline li { color: var(--ink); }
 .agent-exposure-timeline p { color: var(--muted); margin: 0.4rem 0 0; }
 
 /* Dry Clinic log #16: intake currentMeds free text shown verbatim below the
@@ -769,7 +772,7 @@ h1 {
 .agent-exposure-unstructured > small { color: var(--muted); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
 .agent-exposure-unstructured ul { margin: 0.35rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; list-style: disc; }
 .agent-exposure-unstructured li { color: var(--muted); font-size: 0.82rem; }
-.agent-exposure-unstructured li strong { color: #344044; font-weight: 600; }
+.agent-exposure-unstructured li strong { color: var(--ink); font-weight: 600; }
 
 /* Phase D batch 3: Environmental/toxicity exposures ledger
    (environmentalExposures[]), case-level. Same light-palette row-card
@@ -779,15 +782,15 @@ h1 {
    label (SPRINT brief §5 — exposures are observations, not diagnoses). */
 .env-exposure-list { display: grid; gap: 0.6rem; margin: 0.75rem 0; }
 .env-exposure-row {
-  background: #f8faf9;
-  border: 1px solid #e0e6e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.65rem 0.75rem;
 }
 .env-exposure-head { align-items: center; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.env-exposure-head strong { color: #20383b; font-size: 0.92rem; }
+.env-exposure-head strong { color: var(--ink); font-size: 0.92rem; }
 .env-exposure-chip {
-  background: #eef5f4;
+  background: var(--blue-soft);
   border: 1px solid #d7e6e4;
   border-radius: 999px;
   color: var(--accent-dark);
@@ -798,13 +801,13 @@ h1 {
 .env-exposure-chip.certainty-confirmed { background: #fdecec; border-color: #f3c9c9; color: #a3312c; }
 .env-exposure-chip.certainty-suspected { background: #fff6e6; border-color: #f0dfb0; color: #8a6416; }
 .env-exposure-meta { color: var(--muted); display: flex; gap: 0.4rem; font-size: 0.82rem; margin-top: 0.3rem; }
-.env-exposure-meta span { color: #344044; font-weight: 600; }
+.env-exposure-meta span { color: var(--ink); font-weight: 600; }
 .env-exposure-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
 .env-exposure-actions button { padding: 0.4rem 0.6rem; font-size: 0.78rem; }
 .env-exposure-timeline { margin-top: 0.5rem; font-size: 0.82rem; }
 .env-exposure-timeline summary { color: var(--accent-dark); cursor: pointer; font-weight: 700; }
 .env-exposure-timeline ul { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
-.env-exposure-timeline li { color: #344044; }
+.env-exposure-timeline li { color: var(--ink); }
 .env-exposure-timeline p { color: var(--muted); margin: 0.4rem 0 0; }
 
 /* Phase D batch 2: visit-level Lifestyle / Adverse events repeatable rows
@@ -820,8 +823,8 @@ h1 {
 .lifestyle-factor-row,
 .adverse-event-row,
 .pattern-differential-row {
-  background: #f8faf9;
-  border: 1px solid #e0e6e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.6rem 0.7rem;
   display: grid;
@@ -860,12 +863,12 @@ h1 {
 /* Saved lifestyle/AE rows on the SOAP note display card. */
 .lifestyle-ae-view { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
 .lifestyle-ae-view ul { margin: 0.2rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; }
-.lifestyle-ae-view li { color: #344044; font-size: 0.85rem; }
+.lifestyle-ae-view li { color: var(--ink); font-size: 0.85rem; }
 
 /* LL1: rendered 按語 on a SOAP note card (only shown when filled) */
 .soap-reflection-view {
   margin-top: 0.5rem;
-  border-top: 1px dashed #cbb98f;
+  border-top: 1px dashed var(--line-strong);
   padding-top: 0.5rem;
   display: grid;
   gap: 0.4rem;
@@ -876,7 +879,7 @@ h1 {
   font-size: 0.78rem;
 }
 .soap-reflection-view span {
-  color: #344044;
+  color: var(--ink);
   font-size: 0.86rem;
   white-space: pre-line;
 }
@@ -889,7 +892,7 @@ h1 {
 }
 
 .soap-block p {
-  color: #344044;
+  color: var(--ink);
   font-size: 0.88rem;
   line-height: 1.48;
   margin: 0;
@@ -904,8 +907,8 @@ h1 {
 }
 
 .clinical-mini-grid div {
-  background: #f8faf9;
-  border: 1px solid #e0e6e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 7px;
   padding: 0.55rem;
 }
@@ -918,7 +921,7 @@ h1 {
 }
 
 .clinical-mini-grid span {
-  color: #20383b;
+  color: var(--ink);
   font-size: 0.86rem;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -945,8 +948,8 @@ h1 {
 }
 
 .data-pill {
-  background: #f7efe1;
-  border: 1px solid #ead8b7;
+  background: #e2ebf4;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   color: #755313;
   font-size: 0.78rem;
@@ -1043,7 +1046,7 @@ textarea {
 }
 
 .system-tab-btn:hover .sys-svg {
-  color: #1f5b3d;
+  color: var(--accent-dark);
 }
 
 .system-tab-btn.active .sys-svg {
@@ -1052,13 +1055,13 @@ textarea {
 
 .system-tab-btn:hover {
   background: #e5f1e8;
-  color: #1f5b3d;
+  color: var(--accent-dark);
 }
 
 .system-tab-btn.active {
-  background: #1f5b3d;
+  background: var(--accent-dark);
   color: #ffffff;
-  border-color: #1f5b3d;
+  border-color: var(--accent-dark);
   box-shadow: 0 2px 5px rgba(31, 91, 61, 0.25);
 }
 
@@ -1084,7 +1087,7 @@ textarea {
 .drawer-title {
   font-size: 0.88rem;
   font-weight: 800;
-  color: #1f5b3d;
+  color: var(--accent-dark);
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -1103,7 +1106,7 @@ textarea {
 
 .drawer-close-btn:hover {
   background: #e8f2eb;
-  color: #1f5b3d;
+  color: var(--accent-dark);
 }
 
 .drawer-grid {
@@ -1129,14 +1132,14 @@ textarea {
 
 .drawer-branch-chip:hover {
   background: #e1f0e6;
-  color: #1f5b3d;
-  border-color: #1f5b3d;
+  color: var(--accent-dark);
+  border-color: var(--accent-dark);
 }
 
 .drawer-branch-chip.active {
-  background: #1f5b3d;
+  background: var(--accent-dark);
   color: #ffffff;
-  border-color: #1f5b3d;
+  border-color: var(--accent-dark);
 }
 
 .drawer-branch-chip small {
@@ -1161,7 +1164,7 @@ textarea {
 
 .accordion-summary {
   background: #f4f8f5;
-  color: #1f5b3d;
+  color: var(--accent-dark);
   font-size: 0.85rem;
   font-weight: 800;
   padding: 0.55rem 0.75rem;
@@ -1187,7 +1190,7 @@ textarea {
 
 .directory-filter-accordion[open] .accordion-summary::after {
   content: "▾";
-  color: #1f5b3d;
+  color: var(--accent-dark);
 }
 
 .accordion-summary:hover {
@@ -1251,7 +1254,7 @@ textarea {
 
 .active-filter-summary {
   background: #f6faf5;
-  border: 1px solid #dfece4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.6rem;
@@ -1268,7 +1271,7 @@ textarea {
 
 .active-filter-header strong,
 .active-filter-empty {
-  color: #315e40;
+  color: var(--accent-dark);
   font-size: 0.9rem;
 }
 
@@ -1367,7 +1370,7 @@ footer {
 
 .directory-filter-box {
   background: #fff;
-  border: 1px solid #dfece4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: 0 10px 28px rgba(23, 33, 38, 0.06);
   padding: 0.85rem;
@@ -1375,7 +1378,7 @@ footer {
 
 .directory-filter-box h3 {
   border-left: 4px solid #c7922a;
-  color: #315e40;
+  color: var(--accent-dark);
   font-size: 0.98rem;
   margin-bottom: 0.65rem;
   padding-left: 0.55rem;
@@ -1402,7 +1405,7 @@ footer {
 .directory-filter-btn:hover,
 .directory-filter-btn.active {
   background: #eaf3e8;
-  color: #1f5b3d;
+  color: var(--accent-dark);
 }
 
 .directory-filter-btn span {
@@ -1464,7 +1467,7 @@ footer {
 .model-stage {
   background:
     radial-gradient(circle at 45% 22%, rgba(255, 255, 255, 0.76), transparent 19%),
-    linear-gradient(155deg, #edf6f4 0%, #e3edf3 48%, #f7f3ec 100%);
+    linear-gradient(155deg, #edf6f4 0%, #e3edf3 48%, var(--blue-soft) 100%);
   border: 1px solid #d4dee1;
   border-radius: 8px;
   overflow: hidden;
@@ -1506,7 +1509,7 @@ footer {
 .model-stage.use-ear-atlas {
   background:
     radial-gradient(circle at 42% 30%, rgba(255, 255, 255, 0.88), transparent 22%),
-    linear-gradient(160deg, #f8fbfb 0%, #eef4f3 54%, #f8f2ed 100%);
+    linear-gradient(160deg, #f8fbfb 0%, #eef4f3 54%, var(--blue-soft) 100%);
 }
 
 .model-stage.use-ear-atlas .ear-atlas {
@@ -1699,7 +1702,7 @@ footer {
 }
 
 .view-tab {
-  background: #eef5f4;
+  background: var(--blue-soft);
   color: var(--accent-dark);
   font-size: 0.82rem;
   padding: 0.54rem 0.35rem;
@@ -2157,8 +2160,8 @@ button.pairing-row:hover {
 }
 
 .visual-link-grid a {
-  background: #fbfcfb;
-  border: 1px solid #dfe8e3;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-left: 4px solid #d49f32;
   border-radius: 8px;
   color: #213b32;
@@ -2170,12 +2173,12 @@ button.pairing-row:hover {
 }
 
 .visual-link-grid a:hover {
-  background: #fff8eb;
-  border-color: #ead8b7;
+  background: var(--blue-soft);
+  border-color: var(--line-strong);
 }
 
 .visual-link-grid strong {
-  color: #315e40;
+  color: var(--accent-dark);
   line-height: 1.35;
 }
 
@@ -2200,7 +2203,7 @@ button.pairing-row:hover {
 
 .sidebar-box {
   background: #fff;
-  border: 1px solid #dfece4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.9rem;
   min-width: 0;
@@ -2208,7 +2211,7 @@ button.pairing-row:hover {
 
 .sidebar-box h3 {
   border-left: 4px solid #c7922a;
-  color: #315e40;
+  color: var(--accent-dark);
   font-size: 1rem;
   margin-bottom: 0.65rem;
   padding-left: 0.55rem;
@@ -2263,7 +2266,7 @@ button.pairing-row:hover {
   background: #edf8f3;
   border: 1px solid #d7e6dc;
   border-radius: 999px;
-  color: #315e40;
+  color: var(--accent-dark);
   font-size: 0.76rem;
   font-weight: 900;
   padding: 0.2rem 0.48rem;
@@ -2364,7 +2367,7 @@ button.pairing-row:hover {
 }
 
 .code-pill {
-  background: #20383b;
+  background: var(--ink);
   color: white;
   border-radius: 6px;
   font-size: 0.82rem;
@@ -2386,7 +2389,7 @@ button.pairing-row:hover {
 .card-action-row {
   align-items: center;
   border-top: 1px solid #e1e9e5;
-  color: #315e40;
+  color: var(--accent-dark);
   display: flex;
   font-size: 0.82rem;
   font-weight: 900;
@@ -2399,7 +2402,7 @@ button.pairing-row:hover {
   background: #edf8f3;
   border: 1px solid #d7e6dc;
   border-radius: 999px;
-  color: #315e40;
+  color: var(--accent-dark);
   padding: 0.18rem 0.48rem;
 }
 
@@ -2508,7 +2511,7 @@ label {
 .section-jump-chip.active {
   background: var(--accent-dark, #0a5956);
   border-color: var(--accent-dark, #0a5956);
-  color: #fffdf8;
+  color: var(--panel);
 }
 
 /* 跳過去時把吸頂導航的高度讓出來,否則區塊標題會被導航蓋住。 */
@@ -2683,7 +2686,7 @@ footer {
 
 body {
   background:
-    linear-gradient(180deg, #eef3ef 0, #f7f8f5 280px, #f5f7f4 100%);
+    linear-gradient(180deg, #e9f0f7 0, #f4f7fb 280px, #f3f6f9 100%);
 }
 
 button,
@@ -2784,7 +2787,7 @@ button:hover,
 
 .os-intro h2,
 .section-heading h2 {
-  color: #172629;
+  color: var(--ink);
   font-size: clamp(1.05rem, 1rem + 0.35vw, 1.32rem);
   line-height: 1.3;
 }
@@ -2802,7 +2805,7 @@ button:hover,
 
 .os-module {
   background: rgba(255, 255, 255, 0.9);
-  border-color: #e3e9e7;
+  border-color: var(--line);
   color: inherit;
   flex: 0 0 190px;
   min-height: 74px;
@@ -2841,7 +2844,7 @@ button:hover,
 }
 
 .os-module.clinical {
-  background: #fff8eb;
+  background: var(--blue-soft);
 }
 
 .os-module strong {
@@ -2927,8 +2930,8 @@ button:hover,
 }
 
 .library-chip.clinical {
-  background: #fff8eb;
-  border-color: #ead8b7;
+  background: var(--blue-soft);
+  border-color: var(--line-strong);
 }
 
 .content-library,
@@ -2979,7 +2982,7 @@ button:hover,
 .section-quicknav {
   align-items: center;
   background: #f7faf8;
-  border: 1px solid #dfe9e5;
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
@@ -2993,10 +2996,10 @@ button:hover,
      re-declared background/color but NOT border, so the old-palette border
      survived per-property cascade — the same per-property trap the :root
      comment at the top of this file documents. Merged into one rule. */
-  background: #f2ecdd;
+  background: #e2ebf4;
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: #5c503f;
+  color: var(--muted);
   font-size: 0.82rem;
   font-weight: 900;
   min-height: 44px;
@@ -3047,8 +3050,8 @@ button:hover,
 }
 
 .roadmap-card {
-  background: #fbfcfb;
-  border: 1px solid #e3e9e7;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: inherit;
   display: grid;
@@ -3071,7 +3074,7 @@ button:hover,
 }
 
 .roadmap-card strong {
-  color: #172629;
+  color: var(--ink);
   line-height: 1.35;
 }
 
@@ -3102,8 +3105,8 @@ button:hover,
 }
 
 .billing-grid article {
-  background: #fbfcfb;
-  border: 1px solid #dfe8e3;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.36rem;
@@ -3119,7 +3122,7 @@ button:hover,
 }
 
 .billing-grid strong {
-  color: #172629;
+  color: var(--ink);
   line-height: 1.35;
 }
 
@@ -3169,8 +3172,8 @@ button:hover,
 
 .library-card,
 .formula-preview-card {
-  background: #fbfcfb;
-  border: 1px solid #e3e9e7;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: inherit;
   display: grid;
@@ -3186,12 +3189,12 @@ button:hover,
 }
 
 .library-card.primary {
-  background: linear-gradient(180deg, #eef8f4, #fbfcfb);
+  background: linear-gradient(180deg, #eef8f4, var(--surface-2));
 }
 
 .library-card strong,
 .formula-preview-card strong {
-  color: #172629;
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.35;
 }
@@ -3209,8 +3212,8 @@ button:hover,
 }
 
 .formula-category-panel {
-  background: #fffdf8;
-  border: 1px solid #eadfcb;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   margin-top: 0.9rem;
   padding: 0.9rem;
@@ -3244,7 +3247,7 @@ button:hover,
 
 .formula-category-card {
   background: #fff;
-  border: 1px solid #eadfcb;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   display: grid;
   gap: 0.32rem;
@@ -3254,7 +3257,7 @@ button:hover,
 
 .formula-category-card span {
   align-items: center;
-  background: #fff6df;
+  background: var(--blue-soft);
   border: 1px solid #ead8ad;
   border-radius: 999px;
   color: #7a5414;
@@ -3267,7 +3270,7 @@ button:hover,
 }
 
 .formula-category-card strong {
-  color: #172629;
+  color: var(--ink);
   font-size: 0.95rem;
   line-height: 1.3;
 }
@@ -3285,8 +3288,8 @@ button:hover,
 }
 
 .formula-safety-strip div {
-  background: #f8faf8;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.22rem;
@@ -3303,8 +3306,8 @@ button:hover,
 }
 
 .formula-progress-strip {
-  background: #fff8eb;
-  border: 1px solid #ead8b7;
+  background: var(--blue-soft);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   display: grid;
   gap: 0.5rem;
@@ -3331,8 +3334,8 @@ button:hover,
 }
 
 .condition-card {
-  background: #fbfcfb;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.36rem;
@@ -3349,7 +3352,7 @@ button:hover,
 }
 
 .condition-card strong {
-  color: #172629;
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.35;
 }
@@ -3360,8 +3363,8 @@ button:hover,
 }
 
 .condition-warning {
-  background: #f8faf8;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: #2d4b46;
   display: grid;
@@ -3385,8 +3388,8 @@ button:hover,
 }
 
 .public-system-card {
-  background: #fbfcfb;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: inherit;
   display: grid;
@@ -3410,7 +3413,7 @@ button:hover,
 }
 
 .public-system-card strong {
-  color: #172629;
+  color: var(--ink);
   font-size: 1.04rem;
   line-height: 1.35;
 }
@@ -3438,8 +3441,8 @@ button:hover,
 
 .public-workflow {
   align-items: start;
-  background: #f8faf8;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: #2d4b46;
   display: grid;
@@ -3463,8 +3466,8 @@ button:hover,
 }
 
 .health-summary-card {
-  background: #fbfcfb;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.28rem;
@@ -3473,8 +3476,8 @@ button:hover,
 }
 
 .health-summary-card.warning {
-  background: #fff8eb;
-  border-color: #ead8b7;
+  background: var(--blue-soft);
+  border-color: var(--line-strong);
 }
 
 .health-summary-card span {
@@ -3484,7 +3487,7 @@ button:hover,
 }
 
 .health-summary-card strong {
-  color: #172629;
+  color: var(--ink);
   line-height: 1.3;
 }
 
@@ -3501,8 +3504,8 @@ button:hover,
 }
 
 .health-quality-grid article {
-  background: #fbfcfb;
-  border: 1px solid #dfe8e3;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.25rem;
@@ -3527,8 +3530,8 @@ button:hover,
 }
 
 .health-progress-panel {
-  background: #f8faf8;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   margin-top: 0.82rem;
   padding: 0.9rem;
@@ -3552,7 +3555,7 @@ button:hover,
 }
 
 .health-channel-row.priority {
-  border-color: #ead8b7;
+  border-color: var(--line-strong);
 }
 
 .health-channel-row.complete {
@@ -3560,7 +3563,7 @@ button:hover,
 }
 
 .health-channel-row strong {
-  color: #172629;
+  color: var(--ink);
   display: block;
 }
 
@@ -3604,8 +3607,8 @@ button:hover,
 }
 
 .health-action-grid div {
-  background: #fbfcfb;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.24rem;
@@ -3622,8 +3625,8 @@ button:hover,
 }
 
 .gb93-worklist-panel {
-  background: #fbfcfb;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
   gap: 0.72rem;
@@ -3647,7 +3650,7 @@ button:hover,
   background: #eef8f4;
   border: 1px solid #d4e7dd;
   border-radius: 999px;
-  color: #315e40;
+  color: var(--accent-dark);
   font-size: 0.78rem;
   font-weight: 800;
   line-height: 1.25;
@@ -3656,7 +3659,7 @@ button:hover,
 
 .gb93-candidate-grid a {
   background: #fff;
-  border: 1px solid #dfe8e3;
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: #213b32;
   display: grid;
@@ -3667,7 +3670,7 @@ button:hover,
 }
 
 .gb93-candidate-grid a:hover {
-  background: #fff8eb;
+  background: var(--blue-soft);
   border-color: #e4c37b;
 }
 
@@ -3689,7 +3692,7 @@ button:hover,
 }
 
 .tung-zone-card {
-  background: #fbfcfb;
+  background: var(--surface-2);
   border: 1px solid #eadfeb;
   border-radius: 8px;
   display: grid;
@@ -3713,7 +3716,7 @@ button:hover,
 }
 
 .tung-zone-card strong {
-  color: #172629;
+  color: var(--ink);
   font-size: 0.98rem;
   line-height: 1.3;
 }
@@ -3732,7 +3735,7 @@ button:hover,
 .patient-action-card {
   align-content: start;
   background: #fff;
-  border: 1px solid #dfece4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: inherit;
   display: grid;
@@ -3777,8 +3780,8 @@ button:hover,
 
 .patient-note {
   align-items: start;
-  background: #fff8eb;
-  border: 1px solid #ead8b7;
+  background: var(--blue-soft);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   color: #5d421b;
   display: grid;
@@ -3798,7 +3801,7 @@ button:hover,
 }
 
 .fertility-card {
-  background: #fbfcfb;
+  background: var(--surface-2);
   border: 1px solid #d8e5e4;
   border-radius: 8px;
   display: grid;
@@ -3816,7 +3819,7 @@ button:hover,
 }
 
 .fertility-card strong {
-  color: #172629;
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.35;
 }
@@ -3834,7 +3837,7 @@ button:hover,
 }
 
 .fertility-link-grid div {
-  background: #f8faf8;
+  background: var(--surface-2);
   border: 1px solid #d8e5e4;
   border-radius: 8px;
   display: grid;
@@ -3859,8 +3862,8 @@ button:hover,
 }
 
 .source-card {
-  background: #fbfcfb;
-  border: 1px solid #e3e9e7;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: inherit;
   display: grid;
@@ -3876,7 +3879,7 @@ button:hover,
 }
 
 .source-card.core {
-  background: #fff8eb;
+  background: var(--blue-soft);
 }
 
 .source-card span {
@@ -3888,7 +3891,7 @@ button:hover,
 }
 
 .source-card strong {
-  color: #172629;
+  color: var(--ink);
   font-size: 1rem;
 }
 
@@ -3931,15 +3934,15 @@ button:hover,
 }
 
 .data-pill {
-  background: #fff7e8;
-  border-color: #ead8b7;
+  background: var(--blue-soft);
+  border-color: var(--line-strong);
   color: #6d4a13;
 }
 
 .case-toolbar,
 .search-row {
-  background: #f8faf8;
-  border: 1px solid #e3e9e7;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.55rem;
 }
@@ -3979,7 +3982,7 @@ textarea:focus {
 }
 
 .soap-block {
-  background: #fbfcfb;
+  background: var(--surface-2);
   border: 1px solid #edf1ef;
   border-radius: 7px;
   padding: 0.55rem;
@@ -3990,7 +3993,7 @@ textarea:focus {
 }
 
 .clinical-mini-grid div {
-  background: #fbfcfb;
+  background: var(--surface-2);
 }
 
 .soap-link-grid {
@@ -4001,8 +4004,8 @@ textarea:focus {
 }
 
 .soap-link-grid div {
-  background: #f8faf8;
-  border: 1px solid #e3e9e7;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 7px;
   display: grid;
   gap: 0.18rem;
@@ -4031,7 +4034,7 @@ textarea:focus {
 }
 
 .model-stage {
-  background: linear-gradient(160deg, #f7faf8 0%, #edf4f1 48%, #faf6ee 100%);
+  background: linear-gradient(160deg, #f7faf8 0%, #edf4f1 48%, var(--blue-soft) 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
@@ -4145,7 +4148,7 @@ footer {
 
   .top-nav a {
     background: rgba(255, 255, 255, 0.75);
-    border: 1px solid #e3e9e7;
+    border: 1px solid var(--line);
     border-radius: 999px;
     flex: 0 0 auto;
     min-width: max-content;
@@ -4511,8 +4514,8 @@ footer {
 
 .point-page-toolbar {
   align-items: center;
-  background: #f8faf8;
-  border: 1px solid #dfe9e5;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: flex;
   gap: 0.75rem;
@@ -4634,7 +4637,7 @@ section[data-workspace][hidden] {
    ================================================================== */
 
 body {
-  background: linear-gradient(180deg, #f1ebdd 0, #f7f2e8 300px, var(--paper) 100%);
+  background: linear-gradient(180deg, #e2ebf4 0, var(--blue-soft) 300px, var(--paper) 100%);
   color: var(--ink);
 }
 
@@ -4649,16 +4652,16 @@ h1, h2, h3,
   letter-spacing: 0.01em;
 }
 
-.topbar h1 { color: #3a2f22; }
+.topbar h1 { color: var(--ink); }
 .top-subtitle { color: var(--muted); }
 
 .os-intro h2,
-.section-heading h2 { color: #3a2f22; }
+.section-heading h2 { color: var(--ink); }
 
 .eyebrow {
   /* --gold-text not --gold: raw gold is ~2.7:1 on --paper (fails AA);
      this darkened variant clears 4.5:1 for small bold caption text. */
-  color: var(--gold-text);
+  color: var(--accent);   /* 水:眉標改水藍(原 --gold-text) */
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4666,16 +4669,16 @@ h1, h2, h3,
 
 /* --- Top bar & workspace navigation -------------------------------- */
 .topbar {
-  background: rgba(250, 246, 238, 0.94);
+  background: rgba(246, 249, 252, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 8px 24px rgba(74, 60, 38, 0.05);
+  box-shadow: 0 8px 24px rgba(16, 40, 64, 0.05);
 }
 
 .top-nav a {
   border-bottom: 0;
   border-radius: 999px;
-  color: #5c503f;
+  color: var(--muted);
   font-weight: 600;
   padding: 0.45rem 0.85rem;
 }
@@ -4687,7 +4690,7 @@ h1, h2, h3,
 
 .workspace-nav a.active {
   background: var(--accent);
-  color: #fffdf8;
+  color: var(--panel);
 }
 
 /* --- Buttons & inputs ----------------------------------------------- */
@@ -4697,18 +4700,18 @@ button, .file-label {
 }
 
 .ghost {
-  background: #efe9da;
-  color: #5c503f;
+  background: #e2ebf4;
+  color: var(--muted);
 }
-.ghost:hover { background: #e6ddc8; }
-.ghost.active { background: var(--accent); color: #fffdf8; }
+.ghost:hover { background: #e2ebf4; }
+.ghost.active { background: var(--accent); color: var(--panel); }
 
 .danger { background: #f3e2da; color: var(--warn); }
 .danger:hover { background: #ecd2c5; }
 
 input, select, textarea {
-  background: #fffdf8;
-  border-color: #ddd3bd;
+  background: var(--panel);
+  border-color: var(--line-strong);
   border-radius: 9px;
 }
 /* Consolidated focus state (2026-08-11): the two earlier input:focus rules
@@ -4724,7 +4727,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .case-toolbar, .search-row {
-  background: #f8f4ea;
+  background: var(--blue-soft);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -4771,12 +4774,12 @@ input:focus, select:focus, textarea:focus {
 }
 
 .library-chip.clinical {
-  background: #fbf3e2;
+  background: var(--blue-soft);
   border-color: #e8d8b4;
 }
 
 .data-pill {
-  background: #f7efdc;
+  background: #e2ebf4;
   border-color: #e8d8b4;
   color: #7c5a22;
   border-radius: 999px;
@@ -4787,7 +4790,7 @@ input:focus, select:focus, textarea:focus {
 
 /* --- Tables & dialogs ------------------------------------------------ */
 table, th, td { border-color: var(--line); }
-th { color: #5c503f; }
+th { color: var(--muted); }
 
 dialog {
   background: var(--panel);
@@ -4807,7 +4810,7 @@ a { color: var(--accent-dark); }
 /* --- Knowledge records (js/knowledge.js) + data guard ----------------- */
 .data-missing-banner {
   background: #b0563c;
-  color: #fffdf8;
+  color: var(--panel);
   font-weight: 600;
   padding: 0.7rem 1rem;
   position: sticky;
@@ -4880,7 +4883,7 @@ a { color: var(--accent-dark); }
 /* CS1: clinical-cases backup reminder (localStorage-only until H2 store) */
 .backup-reminder-banner {
   background: #8a6d1f;
-  color: #fffdf8;
+  color: var(--panel);
   font-weight: 600;
   padding: 0.7rem 1rem;
   position: sticky;
@@ -4893,7 +4896,7 @@ a { color: var(--accent-dark); }
 }
 
 .backup-reminder-banner button {
-  background: #fffdf8;
+  background: var(--panel);
   color: #6b5314;
   border: none;
   border-radius: 6px;
@@ -5032,7 +5035,7 @@ a { color: var(--accent-dark); }
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: #efe7d3;
+  background: #e2ebf4;
   color: #4a3d22;
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
@@ -5053,8 +5056,8 @@ a { color: var(--accent-dark); }
   z-index: 50;
   left: 0;
   right: 0;
-  background: #fffdf8;
-  border: 1px solid #ddd3bd;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   margin-top: 2px;
   max-height: 220px;
@@ -5070,15 +5073,15 @@ a { color: var(--accent-dark); }
   gap: 0.6rem;
 }
 .link-picker-option:hover,
-.link-picker-option.active { background: #f2ead7; }
+.link-picker-option.active { background: #e2ebf4; }
 .link-picker-option small { color: #8a7d5c; }
 .link-picker-gap-option {
-  border-top: 1px dashed #ddd3bd;
+  border-top: 1px dashed var(--line-strong);
   color: #8a6d1f;
   font-size: 0.85rem;
   font-style: italic;
 }
-.link-picker-gap-option:hover { background: #fbf3e0; }
+.link-picker-gap-option:hover { background: var(--blue-soft); }
 .link-picker-gap-option.logged {
   color: #2f9e5c;
   font-style: normal;
@@ -5088,7 +5091,7 @@ a { color: var(--accent-dark); }
 .k-records { margin-top: 1rem; }
 
 .k-filter {
-  border: 1px solid #ddd3bd;
+  border: 1px solid var(--line-strong);
   border-radius: 9px;
   margin: 0.5rem 0 0.75rem;
   padding: 0.55rem 0.75rem;
@@ -5121,7 +5124,7 @@ a { color: var(--accent-dark); }
   font-size: 1.02rem;
 }
 .k-card header strong small { color: var(--muted); font-weight: 400; }
-.k-en { color: #5c503f; margin: 0.15rem 0; }
+.k-en { color: var(--muted); margin: 0.15rem 0; }
 .k-meta { color: var(--muted); font-size: 0.82rem; margin: 0.2rem 0; }
 .k-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.35rem 0 0; }
 .k-tag {
@@ -5133,7 +5136,7 @@ a { color: var(--accent-dark); }
 }
 .k-flags { color: var(--warn); font-size: 0.78rem; margin: 0.4rem 0 0; }
 .k-status {
-  background: #f2ecdd;
+  background: #e2ebf4;
   border-radius: 999px;
   color: #7c5a22;
   font-size: 0.72rem;
@@ -5147,7 +5150,7 @@ a { color: var(--accent-dark); }
    不再印出生 enum(2026-08-28)。 */
 .k-status-source_checked { background: #e3efe1; color: #3f6b3a; }
 .k-status-skeleton,
-.k-status-skeleton_unreviewed { background: #f4f2ee; color: #8a8378; }
+.k-status-skeleton_unreviewed { background: var(--blue-soft); color: #8a8378; }
 .k-status-deprecated { background: #ece9e6; color: #6d6560; text-decoration: line-through; }
 .k-status-fertility { background: #f3e2da; color: var(--warn); }
 .k-missing { color: var(--warn); font-weight: 600; }
@@ -5155,7 +5158,7 @@ a { color: var(--accent-dark); }
 /* TCM Pattern Preview Card (curriculum/Plan Specification) */
 .k-pattern-card {
   background: #fdfbf7;
-  border: 1px solid #e7dfd3;
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(43, 32, 20, 0.04);
   padding: 1rem 1.1rem;
@@ -5166,7 +5169,7 @@ a { color: var(--accent-dark); }
   font-size: 1.15rem;
 }
 .k-pattern-summary {
-  background: rgba(247, 243, 234, 0.6);
+  background: rgba(237, 243, 249, 0.6);
   border-left: 3px solid #d4c5a9;
   border-radius: 0 8px 8px 0;
   margin: 0.5rem 0;
@@ -5190,7 +5193,7 @@ a { color: var(--accent-dark); }
   margin: 0.5rem 0 0.2rem;
 }
 .k-tag-manifestation {
-  background: #f4ece0;
+  background: #e2ebf4;
   border: 1px solid #e2d5c1;
   color: #4a3825;
   font-weight: 500;
@@ -5202,8 +5205,8 @@ a { color: var(--accent-dark); }
   margin: 0.6rem 0;
 }
 .k-tp-item {
-  background: #f8f4ec;
-  border: 1px solid #e5dccb;
+  background: var(--blue-soft);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   padding: 0.45rem 0.65rem;
 }
@@ -5225,8 +5228,8 @@ a { color: var(--accent-dark); }
   font-size: 0.76rem;
 }
 .k-pattern-details {
-  background: #faf6f0;
-  border: 1px solid #e9e0d1;
+  background: var(--blue-soft);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   margin-top: 0.45rem;
   padding: 0.4rem 0.6rem;
@@ -5243,7 +5246,7 @@ a { color: var(--accent-dark); }
   padding-top: 0.35rem;
 }
 .k-entity-chip {
-  background: #ede4d3;
+  background: #e2ebf4;
   border: 1px solid #dcd0ba;
   border-radius: 6px;
   color: #3b2a1a;
@@ -5295,7 +5298,7 @@ a { color: var(--accent-dark); }
   width: 92%;
 }
 .k-big-card-close {
-  background: #f0e6d6;
+  background: #e2ebf4;
   border: 1px solid #d4c5ab;
   border-radius: 50%;
   color: #5c4731;
@@ -5316,7 +5319,7 @@ a { color: var(--accent-dark); }
   color: #1a0f05;
 }
 .k-big-card-header {
-  border-bottom: 2px solid #eae1d1;
+  border-bottom: 2px solid var(--line-strong);
   margin-bottom: 1.2rem;
   padding-bottom: 0.8rem;
 }
@@ -5333,8 +5336,8 @@ a { color: var(--accent-dark); }
   font-weight: 400;
 }
 .k-big-card-section {
-  background: #f7f2e7;
-  border: 1px solid #e7ded0;
+  background: var(--blue-soft);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   margin-bottom: 1rem;
   padding: 1rem 1.2rem;
@@ -5453,7 +5456,7 @@ body[data-content-mode="english"] .i18n-zh {
 }
 .k-row {
   align-items: start;
-  background: #fbfcfb;
+  background: var(--surface-2);
   border: 1px solid #e1e8e4;
   border-radius: 8px;
   display: grid;
@@ -5471,8 +5474,8 @@ body[data-content-mode="english"] .i18n-zh {
   justify-items: end;
 }
 .k-formula-skeleton {
-  background: #fffdf8;
-  border-color: #eadfcb;
+  background: var(--panel);
+  border-color: var(--line-strong);
 }
 .k-herb-card {
   border-color: #dce6dc;
@@ -5508,7 +5511,7 @@ body[data-content-mode="english"] .i18n-zh {
   margin-top: 0.45rem;
 }
 .k-fill-chip {
-  background: #f6efe1;
+  background: #e2ebf4;
   border: 1px solid #e4d5ba;
   border-radius: 999px;
   color: #6b5314;
@@ -5531,18 +5534,18 @@ body[data-content-mode="english"] .i18n-zh {
 }
 .k-comparison-table th,
 .k-comparison-table td {
-  border-bottom: 1px solid #eee5d4;
+  border-bottom: 1px solid var(--line-strong);
   padding: 0.55rem 0.65rem;
   text-align: left;
   vertical-align: top;
 }
 .k-comparison-table thead th {
-  background: #f8f2e6;
+  background: var(--blue-soft);
   color: #3b3326;
   font-size: 0.82rem;
 }
 .k-comparison-table tbody th {
-  background: #fbf8f0;
+  background: var(--surface-2);
   color: #6b5314;
   font-weight: 800;
   white-space: nowrap;
@@ -5590,10 +5593,10 @@ body[data-content-mode="english"] .i18n-zh {
 /* --- Formula / herb study-card detail prototype ------------------------ */
 .k-open-detail {
   align-items: center;
-  background: #244f43;
-  border: 1px solid #244f43;
+  background: var(--accent-dark);
+  border: 1px solid var(--accent-dark);
   border-radius: 6px;
-  color: #fffdf8;
+  color: var(--panel);
   cursor: pointer;
   display: inline-flex;
   font-size: 0.78rem;
@@ -5612,7 +5615,7 @@ body[data-content-mode="english"] .i18n-zh {
 .k-row-side .k-open-detail { margin-top: 0; }
 
 .k-detail-dialog {
-  background: #fffdf8;
+  background: var(--panel);
   border: 1px solid #d7c9ad;
   border-radius: 8px;
   box-shadow: 0 24px 70px rgba(55, 45, 31, 0.25);
@@ -5626,7 +5629,7 @@ body[data-content-mode="english"] .i18n-zh {
 .k-detail-shell { min-height: 32rem; }
 .k-detail-toolbar {
   align-items: center;
-  background: #fffdf8;
+  background: var(--panel);
   border-bottom: 1px solid #e3d8c4;
   display: flex;
   justify-content: space-between;
@@ -5766,7 +5769,7 @@ body[data-content-mode="english"] .i18n-zh {
 }
 .k-detail-columns { display: grid; gap: 0.85rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .k-detail-section {
-  border-bottom: 1px solid #e7dfd0;
+  border-bottom: 1px solid var(--line-strong);
   padding: 0.15rem 0 1rem;
 }
 .k-detail-columns .k-detail-section {
@@ -5778,7 +5781,7 @@ body[data-content-mode="english"] .i18n-zh {
 .k-detail-section + .k-detail-section { margin-top: 1rem; }
 .k-detail-columns .k-detail-section + .k-detail-section { margin-top: 0; }
 .k-detail-section h3 {
-  color: #244f43;
+  color: var(--accent-dark);
   font-family: var(--serif);
   font-size: 1rem;
   margin: 0 0 0.55rem;
@@ -5798,14 +5801,14 @@ body[data-content-mode="english"] .i18n-zh {
 .k-chip-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .k-chip-drawer {
   background: #fdfbf7;
-  border: 1px solid #e5dbca;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   margin: 0.35rem 0 0.65rem;
   overflow: hidden;
 }
 .k-chip-drawer summary.k-chip-drawer-summary {
   align-items: center;
-  background: #f5edd7;
+  background: #e2ebf4;
   border-bottom: 1px solid #ebdcb8;
   color: #614815;
   cursor: pointer;
@@ -5857,14 +5860,14 @@ body[data-content-mode="english"] .i18n-zh {
 /* 目標卡還沒建 —— 退成不可點的靜態樣子,並帶一個「尚未建卡」小標。
    關鍵是它**不能長得像可點的** :否則就是把死連結畫得跟活連結一樣(2026-08-28)。 */
 .k-relation-chip.is-missing {
-  background: #f4f2ee;
+  background: var(--blue-soft);
   border: 1px dashed #c9c2b6;
   color: #7a7369;
   cursor: default;
   font-weight: 600;
   gap: 0.3rem;
 }
-.k-relation-chip.is-missing:hover { background: #f4f2ee; outline: none; }
+.k-relation-chip.is-missing:hover { background: var(--blue-soft); outline: none; }
 .k-relation-chip.is-missing small { color: var(--warn); font-size: 0.9em; white-space: nowrap; }
 .k-composition-list { display: grid; gap: 0.55rem; margin: 0; padding-left: 1.5rem; }
 .k-composition-list li { color: #8a6d1f; }
@@ -5917,7 +5920,7 @@ body[data-content-mode="english"] .i18n-zh {
 .k-source-links a {
   border: 1px solid #cfc1a5;
   border-radius: 6px;
-  color: #244f43;
+  color: var(--accent-dark);
   font-size: 0.8rem;
   font-weight: 800;
   padding: 0.38rem 0.65rem;
@@ -5931,7 +5934,7 @@ body[data-content-mode="english"] .i18n-zh {
   overflow-wrap: anywhere;
 }
 .k-source-links a:hover,
-.k-source-links a:focus-visible { background: #f4ecdc; outline: 2px solid #c59631; outline-offset: 1px; }
+.k-source-links a:focus-visible { background: #e2ebf4; outline: 2px solid #c59631; outline-offset: 1px; }
 .k-condition-source-links { margin-top: 0.75rem; }
 .k-condition-source-links a {
   display: grid;
@@ -6023,7 +6026,7 @@ body[data-content-mode="english"] .i18n-zh {
   gap: 0.15rem;
   min-width: min(100%, 14rem);
 }
-.k-visual-source-links a strong { color: #244f43; }
+.k-visual-source-links a strong { color: var(--accent-dark); }
 .k-visual-source-links a small { color: #756957; font-weight: 500; }
 .k-detail-sidebar {
   display: grid;
@@ -6033,13 +6036,13 @@ body[data-content-mode="english"] .i18n-zh {
 }
 .k-detail-sidebar-box {
   background: #fff;
-  border: 1px solid #dfece4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.9rem;
 }
 .k-detail-sidebar-box h3 {
   border-left: 4px solid #c7922a;
-  color: #315e40;
+  color: var(--accent-dark);
   font-size: 1rem;
   margin: 0 0 0.55rem;
   padding-left: 0.55rem;
@@ -6050,7 +6053,7 @@ body[data-content-mode="english"] .i18n-zh {
   border: 0;
   border-bottom: 1px solid #e3eee8;
   border-radius: 0;
-  color: #315e40;
+  color: var(--accent-dark);
   cursor: pointer;
   display: grid;
   font-weight: 800;
@@ -6163,7 +6166,7 @@ body.point-detail-mode .module-drawer {
   margin: 0.5rem 0;
 }
 .tcm-dx-row > div {
-  background: #f7efdc;
+  background: #e2ebf4;
   border: 1px solid #e8d8b4;
   border-radius: 10px;
   padding: 0.45rem 0.6rem;
@@ -6612,7 +6615,7 @@ html { scroll-padding-top: 92px; }
   filter: drop-shadow(0 18px 34px rgba(72, 52, 30, 0.12));
 }
 .home-art__video {
-  background: #f7f0e4;
+  background: var(--blue-soft);
   border-radius: 28px;
   filter: drop-shadow(0 18px 34px rgba(72, 52, 30, 0.12));
   object-fit: cover;
@@ -6652,7 +6655,7 @@ html { scroll-padding-top: 92px; }
 .cat-chip__ico {
   align-items: center; display: inline-flex; justify-content: center;
   width: 1.55rem; height: 1.55rem; border-radius: 50%;
-  background: #f6edd9; border: 1px solid #e3d3ab;
+  background: #e2ebf4; border: 1px solid #e3d3ab;
   color: #7a5a17; font-size: 0.82rem; font-weight: 800;
   font-family: var(--serif); flex: 0 0 auto;
 }
@@ -6685,7 +6688,7 @@ html { scroll-padding-top: 92px; }
 .k-cond-tag small { color: #64748b; margin-left: 5px; font-weight: 400; }
 .k-cond-tag:hover small { color: #4a3f16; }
 .k-classic {
-  margin: 6px 0 0; padding: 10px 14px; background: #faf5e8;
+  margin: 6px 0 0; padding: 10px 14px; background: var(--blue-soft);
   border-left: 4px solid var(--gold); border-radius: 4px;
   font-family: var(--serif); color: #5b4a1e; line-height: 1.75;
 }
@@ -6873,7 +6876,7 @@ html { scroll-padding-top: 92px; }
   align-items: baseline;
   padding: 0.5rem 0.7rem;
   background: #fbf9f4;
-  border: 1px solid #e8e0cf;
+  border: 1px solid var(--line-strong);
   border-left: 3px solid #b08a3e;
   border-radius: 6px;
 }
@@ -6902,7 +6905,7 @@ html { scroll-padding-top: 92px; }
   border: 1px solid #d8cfa8;
   border-left: 4px solid #b8963f;
   border-radius: 8px;
-  background: #fdfaf1;
+  background: var(--surface-2);
 }
 .clinical-note__summary {
   cursor: pointer;
@@ -6915,17 +6918,17 @@ html { scroll-padding-top: 92px; }
   font-family: var(--serif);
 }
 .clinical-note__summary::-webkit-details-marker { display: none; }
-.clinical-note__summary:hover { background: #f9f3e2; }
+.clinical-note__summary:hover { background: var(--blue-soft); }
 .clinical-note__title { font-weight: 600; color: #5c4a1a; font-size: 0.97rem; }
 .clinical-note__badge {
   font-size: 0.76rem;
   color: #7a6528;
-  background: #f2e8cd;
+  background: #e2ebf4;
   border-radius: 999px;
   padding: 0.15rem 0.55rem;
   white-space: nowrap;
 }
-.clinical-note__badge.is-empty { color: #9a8c6a; background: #f4f1e6; font-style: italic; }
+.clinical-note__badge.is-empty { color: #9a8c6a; background: var(--blue-soft); font-style: italic; }
 .clinical-note__body { padding: 0 0.85rem 0.85rem; }
 .clinical-note__hint { font-size: 0.8rem; color: #8a7844; margin: 0 0 0.5rem; line-height: 1.5; }
 .clinical-note__input {
@@ -6937,7 +6940,7 @@ html { scroll-padding-top: 92px; }
   padding: 0.6rem 0.7rem;
   border: 1px solid #d8cfa8;
   border-radius: 6px;
-  background: #fffdf7;
+  background: var(--surface-2);
   color: #33301f;
   resize: vertical;
 }
@@ -6982,7 +6985,7 @@ html { scroll-padding-top: 92px; }
    中性提示 —— 它講的是「現在關掉就救不回來」。 */
 .draft-banner.draft-banner-error {
   background: #8a1f1f;
-  color: #fffdf8;
+  color: var(--panel);
   font-weight: 700;
   line-height: 1.55;
   display: block;
@@ -7298,7 +7301,7 @@ html { scroll-padding-top: 92px; }
 
 /* ── 功效組成雷達圖（類方鑑別）────────────────────────────────────────────
    兩個系列固定用第 1、2 色位，不依名次上色 —— 換一個對照方，本方的顏色不能跟著
-   變。這組色是用 dataviz 的 validate_palette.js 對這張卡真正的底色 #fffdf8 驗過
+   變。這組色是用 dataviz 的 validate_palette.js 對這張卡真正的底色 var(--panel) 驗過
    的（不是憑眼睛看）：色覺障礙下最差 ΔE 24.7、一般視覺 ΔE 33.6、兩色對比度都
    過 3:1。要換色請重跑驗證，不要直接改 hex。
    這個 app 是 color-scheme: light（styles.css 第 4 行），沒有深色版，所以這裡
@@ -7306,7 +7309,7 @@ html { scroll-padding-top: 92px; }
 .k-radar {
   --kr-s1: #2a78d6;   /* 本方 */
   --kr-s2: #eb6834;   /* 對照方 */
-  --kr-surface: #fffdf8;
+  --kr-surface: var(--panel);
   margin: 0 0 1.1rem;
 }
 .kr-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.3rem; }
@@ -7340,7 +7343,7 @@ html { scroll-padding-top: 92px; }
 .channels-launcher-title {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #1f5b3d;
+  color: var(--accent-dark);
   margin-bottom: 0.4rem;
 }
 
@@ -7368,7 +7371,7 @@ html { scroll-padding-top: 92px; }
 }
 
 .meridian-pill-btn.active {
-  background: #1f5b3d;
+  background: var(--accent-dark);
   box-shadow: 0 3px 8px rgba(31, 91, 61, 0.3);
 }
 
@@ -7481,7 +7484,7 @@ html { scroll-padding-top: 92px; }
 .channel-article-section h3 {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #1f5b3d;
+  color: var(--accent-dark);
   margin-bottom: 0.75rem;
   border-bottom: 2px solid #e5f0e8;
   padding-bottom: 0.4rem;
@@ -7510,9 +7513,9 @@ html { scroll-padding-top: 92px; }
 }
 
 .channel-point-chip:hover {
-  background: #1f5b3d;
+  background: var(--accent-dark);
   color: #ffffff;
-  border-color: #1f5b3d;
+  border-color: var(--accent-dark);
 }
 
 /* Master Matrix Table (Five Shu, Yuan-Luo-Xi-Mu-Shu) */
@@ -7552,7 +7555,7 @@ html { scroll-padding-top: 92px; }
 .master-matrix-table td.channel-name-cell {
   font-weight: 800;
   background: #f0f6f2 !important;
-  color: #1f5b3d;
+  color: var(--accent-dark);
 }
 
 .master-matrix-table a.matrix-point-link {
@@ -7577,8 +7580,8 @@ html { scroll-padding-top: 92px; }
 .kr-plot svg { width: 100%; height: auto; display: block; overflow: visible; }
 
 /* 格線要退到後面：它是刻度，不是內容 */
-.kr-ring { fill: none; stroke: #e6ddc9; stroke-width: 1; }
-.kr-spoke { stroke: #ece4d3; stroke-width: 1; }
+.kr-ring { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.kr-spoke { stroke: var(--line-strong); stroke-width: 1; }
 .kr-tick { fill: var(--muted); font-size: 9px; opacity: 0.75; }
 .kr-axis { fill: var(--ink); font-size: 12px; font-weight: 600; }
 
@@ -7600,7 +7603,7 @@ html { scroll-padding-top: 92px; }
 .kr-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.85rem; }
 .kr-table caption { caption-side: bottom; text-align: left; font-size: 0.75rem;
   color: var(--muted); padding-top: 0.4rem; line-height: 1.5; }
-.kr-table th, .kr-table td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #ece4d3; vertical-align: baseline; }
+.kr-table th, .kr-table td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line-strong); vertical-align: baseline; }
 .kr-table thead th { font-size: 0.78rem; color: var(--muted); font-weight: 650; }
 .kr-table tbody th { font-weight: 650; white-space: nowrap; }
 .kr-table tbody th small { display: block; font-weight: 400; font-size: 0.7rem; color: var(--muted); }
@@ -7686,7 +7689,7 @@ html { scroll-padding-top: 92px; }
 .subtab-btn {
   background: #ffffff;
   border: 1px solid #bce0d0;
-  color: #1f5b3d;
+  color: var(--accent-dark);
   font-size: 0.86rem;
   font-weight: 700;
   padding: 0.4rem 0.85rem;
@@ -7700,7 +7703,7 @@ html { scroll-padding-top: 92px; }
 
 .subtab-btn:hover {
   background: #e8f4ef;
-  border-color: #1f5b3d;
+  border-color: var(--accent-dark);
 }
 
 .subtab-btn:focus-visible {
@@ -7709,9 +7712,9 @@ html { scroll-padding-top: 92px; }
 }
 
 .subtab-btn.active {
-  background: #1f5b3d;
+  background: var(--accent-dark);
   color: #ffffff;
-  border-color: #1f5b3d;
+  border-color: var(--accent-dark);
   box-shadow: 0 2px 6px rgba(31, 91, 61, 0.25);
 }
 
@@ -7908,7 +7911,7 @@ html { scroll-padding-top: 92px; }
    (formula.shi_wei_san → 「Shi wei san」),兩者相加就看不出那張卡並不存在(2026-08-28)。 */
 .k-entity-chip.is-unresolved {
   opacity: .8;
-  background: #f4f2ee;
+  background: var(--blue-soft);
   border: 1px dashed #c9c2b6;
   color: #7a7369;
   cursor: default;
