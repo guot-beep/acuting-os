@@ -8846,3 +8846,6 @@ details.case-analysis[open] > summary { margin-bottom: 0.6rem; padding-bottom: 0
 .home-tile.home-tile--today strong { color: #fff; }
 .k-my-cases-note { margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--muted); }
 .k-case-count { color: var(--muted); }
+/* Phase A6:首頁「備份(這台裝置)」格。過期(>= 7 天或從未匯出)用警示色邊框,不整塊染紅 —— 安全色留給病人安全旗標。 */
+.home-tile.home-tile--backup.home-tile--warn { border-color: var(--warn); }
+.home-tile.home-tile--backup.home-tile--warn strong { color: var(--warn); }

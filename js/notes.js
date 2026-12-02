@@ -54,33 +54,96 @@
    * 而這一份原始輸入是臨床筆記(同 clinical-store 的 PHI 邊界規則)。 */
   let storeLocked = null;   // null = 正常;字串 = 唯讀原因
 
-  function readStore() {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (raw === null || raw === "") { storeLocked = null; return { version: STORE_VERSION, notes: {} }; }
+  /* Phase A5(凍結例外,Ting 2026-12-02「做 Phase A」):筆記上雲。
+   * 有病例雲端(AcuTingClinicalBackend)時,正本在雲端鍵 CLOUD_KEY(跟病例同一本、同一個通行碼),
+   * localStorage 的 STORE_KEY 變成本機副本 + 第一次合併的來源;同步規則全在 js/cloud-mirror.js。
+   * 雲端鍵刻意不用 acuting-clinical- 開頭:那個前綴的 409 衝突備份會落在病例自己的備份格,蓋掉還沒救回的病例。
+   * 沒有雲端服務(本機 dev server 以外的純靜態)時行為跟以前一模一樣。 */
+  const CLOUD_KEY = "acuting-my-notes-v1";
+  const SYNC_META_KEY = "acuting-clinical-notes-sync-v1";
+  let syncMode = "local";     // local | cloud | cloud-down
+  let syncError = null;
+
+  function parseStoreRaw(raw) {
+    if (raw === null || raw === undefined || raw === "") return { version: STORE_VERSION, notes: {} };
     let parsed;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      storeLocked = `筆記庫無法解析(${raw.length} 個字元,內容不轉述)。已進入唯讀保護:在修好之前不會寫入,以免蓋掉還救得回來的原始資料。`;
-      return { version: STORE_VERSION, notes: {}, __locked: true };
+      throw new Error(`筆記庫無法解析(${raw.length} 個字元,內容不轉述)。已進入唯讀保護:在修好之前不會寫入,以免蓋掉還救得回來的原始資料。`);
     }
     if (!parsed || typeof parsed !== "object" || !parsed.notes || typeof parsed.notes !== "object") {
-      storeLocked = "筆記庫存在但形狀不對(缺少 notes)。已進入唯讀保護,不會寫入。";
-      return { version: STORE_VERSION, notes: {}, __locked: true };
+      throw new Error("筆記庫存在但形狀不對(缺少 notes)。已進入唯讀保護,不會寫入。");
     }
-    storeLocked = null;
     return parsed;
   }
 
-  function writeStore(store) {
-    if (store && store.__locked) throw new Error(storeLocked || "筆記庫唯讀保護中");
+  let mirrorInstance = null;
+  function mirror() {
+    if (mirrorInstance) return mirrorInstance;
+    const CM = window.AcuTingCloudMirror;
+    if (!CM) return null;
+    mirrorInstance = CM.makeMirror({
+      cloudKey: CLOUD_KEY,
+      localKey: STORE_KEY,
+      metaKey: SYNC_META_KEY,
+      parse: parseStoreRaw,
+      serialize: (v) => JSON.stringify({ version: STORE_VERSION, notes: v.notes || {} }),
+      toMap: (v) => (v && v.notes) || {},
+      fromMap: (map) => ({ version: STORE_VERSION, notes: map }),
+      stamp: (n) => n && n.updated_at
+    });
+    return mirrorInstance;
+  }
+
+  function readStore() {
+    const M = mirror();
+    let r;
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      r = M ? M.load() : { value: parseStoreRaw(localStorage.getItem(STORE_KEY)), mode: "local", error: null };
+    } catch (err) {
+      storeLocked = String(err && err.message ? err.message : err);
+      return { version: STORE_VERSION, notes: {}, __locked: true };
+    }
+    syncMode = r.mode;
+    syncError = r.error;
+    if (r.cloudUnreadable) {
+      // 雲端那份讀不懂:顯示本機副本,但不准寫 —— 寫就會用本機版蓋掉雲端那份還救得回來的位元組。
+      storeLocked = `雲端的筆記讀不懂,已進入唯讀保護(不會覆蓋它):${r.error}`;
+      return Object.assign({}, r.value, { __locked: true });
+    }
+    storeLocked = null;
+    return r.value;
+  }
+
+  /* changed/deleted:這次動到的筆記 key(kind:id)。雲端同步靠它知道哪些是「這台裝置的新改動」。 */
+  function writeStore(store, changed, deleted) {
+    if (store && store.__locked) throw new Error(storeLocked || "筆記庫唯讀保護中");
+    const M = mirror();
+    try {
+      if (M) {
+        const r = M.commit(store, changed || [], deleted || []);
+        syncMode = r.mode;
+        syncError = r.error;
+      } else {
+        localStorage.setItem(STORE_KEY, JSON.stringify(store));
+        syncMode = "local";
+        syncError = null;
+      }
     } catch (err) {
       // 配額滿 / 無痕模式:過去這個例外會從 click handler 拋出去,
       // 「已儲存」那行永遠跑不到 —— 使用者看到的是「按了沒反應」。
       throw new Error(`筆記寫入失敗,資料尚未儲存:${err && err.message ? err.message : err}`);
     }
+  }
+
+  /* 存檔後那一行字:講清楚存到哪裡。雲端沒寫進去時**不能**只說「已儲存」。 */
+  function savedText(en) {
+    if (syncMode === "cloud") return en ? "Saved to cloud" : "已儲存(雲端,手機電腦同一本)";
+    if (syncMode === "cloud-down") return en
+      ? `Saved on this device only — cloud not reached (${syncError || "?"}); it will be pushed automatically next time.`
+      : `已存在這台裝置,雲端這次沒存到(${syncError || "?"})—— 下次連上會自動補上去。`;
+    return en ? "Saved (this browser)" : "已儲存(這個瀏覽器)";
   }
 
   function storeLockReason() { return storeLocked; }
@@ -97,6 +160,8 @@
     const body = String(text == null ? "" : text).trim();
     if (!body) {
       delete store.notes[key];            // empty note = no note, not a blank record
+      writeStore(store, [], [key]);
+      return null;
     } else {
       const existing = store.notes[key];
       store.notes[key] = {
@@ -108,7 +173,7 @@
         updated_at: new Date().toISOString()
       };
     }
-    writeStore(store);
+    writeStore(store, [key], []);
     return store.notes[key] || null;
   }
 
@@ -140,9 +205,15 @@
     const note = noteFor(kind, id);
     const kindLabel = KIND_LABEL[kind] || { zh: "紀錄", en: "Record" };
     const title = en ? "My Clinical Notes" : "我的臨床筆記";
+    // 存放位置照實講(readStore 剛跑過,syncMode 是這一次讀到的狀態)。
+    const where = syncMode === "cloud"
+      ? (en ? "stored in your cloud book with your cases (passphrase-protected), with a copy on this device" : "存在雲端(跟病例同一本、要通行碼),這台裝置留副本")
+      : syncMode === "cloud-down"
+        ? (en ? "cloud not reached right now — saved on this device and pushed automatically later" : "雲端暫時沒接上 —— 先存這台裝置,接上後自動補上去")
+        : (en ? "stored on this device" : "存在本機");
     const hint = en
-      ? `Your own observations for this ${kindLabel.en.toLowerCase()} — private, stored on this device, never mixed into sourced content.`
-      : `你自己對這個${kindLabel.zh}的觀察與心得 —— 私人、存在本機，不會混入有來源的內容。`;
+      ? `Your own observations for this ${kindLabel.en.toLowerCase()} — private, ${where}, never mixed into sourced content.`
+      : `你自己對這個${kindLabel.zh}的觀察與心得 —— 私人、${where}，不會混入有來源的內容。`;
     const placeholder = en
       ? "e.g. dose that worked, patient response, what to watch for, how it differed from the textbook…"
       : "例如：實際有效的劑量、病人反應、要注意什麼、和書上寫的差異…";
@@ -192,7 +263,12 @@
       const runWrite = (fn, okText) => {
         try {
           fn();
-          if (status) { status.textContent = okText; status.classList.remove("is-error"); }
+          if (typeof okText === "function") okText = okText();
+          if (status) {
+            status.textContent = okText;
+            // 雲端沒存到 = 不是失敗(本機有),但要醒目:用錯誤樣式,免得她以為另一台也看得到。
+            status.classList.toggle("is-error", syncMode === "cloud-down");
+          }
           return true;
         } catch (err) {
           if (status) { status.textContent = String(err && err.message ? err.message : err); status.classList.add("is-error"); }
@@ -208,14 +284,16 @@
         // Huang", which matters because the export is the only place the notes
         // are read outside the card.
         const displayName = root.dataset.noteDisplayName || "";
-        if (!runWrite(() => setNote(kind, id, input?.value || "", displayName), en ? "Saved" : "已儲存")) return;
+        if (!runWrite(() => setNote(kind, id, input?.value || "", displayName), () => savedText(en))) return;
         root.querySelector(".clinical-note__badge")?.classList.remove("is-empty");
         document.dispatchEvent(new CustomEvent("acuting:note-saved", { detail: { kind, id } }));
         return;
       }
 
       if (event.target.closest("[data-note-delete]")) {
-        if (!runWrite(() => setNote(kind, id, ""), en ? "Deleted" : "已刪除")) return;
+        if (!runWrite(() => setNote(kind, id, ""), () => (syncMode === "cloud-down"
+          ? (en ? `Deleted on this device; cloud not reached (${syncError || "?"}) — will sync next time.` : `這台裝置已刪除,雲端這次沒同步到(${syncError || "?"})—— 下次連上會補。`)
+          : (en ? "Deleted" : "已刪除")))) return;
         if (input) input.value = "";
         document.dispatchEvent(new CustomEvent("acuting:note-saved", { detail: { kind, id } }));
       }
@@ -268,8 +346,10 @@
     }
     const incoming = Array.isArray(parsed?.notes) ? parsed.notes : null;
     if (!incoming) throw new Error("No `notes` array in file");
-    const store = merge ? readStore() : { version: STORE_VERSION, notes: {} };
+    const before = readStore();
+    const store = merge ? before : { version: STORE_VERSION, notes: {} };
     let added = 0;
+    const changedKeys = [];
     incoming.forEach((n) => {
       if (!n?.kind || !n?.id || !n?.text) return;
       const key = keyOf(n.kind, n.id);
@@ -278,9 +358,11 @@
       // silently overwriting work that only exists on one device.
       if (existing && String(existing.updated_at || "") > String(n.updated_at || "")) return;
       store.notes[key] = n;
+      changedKeys.push(key);
       added += 1;
     });
-    writeStore(store);
+    const removedKeys = merge ? [] : Object.keys(before.notes || {}).filter((k) => !store.notes[k]);
+    writeStore(store, changedKeys, removedKeys);
     return { added, total: Object.keys(store.notes).length };
   }
 
@@ -350,13 +432,19 @@
     const store = readStore();
     const locked = storeLockReason();
     const meta = readExportMeta();
+    const M = mirror();
+    const sync = M ? M.pending() : null;
     return {
       locked,
       count: locked ? null : Object.keys(store.notes).length,
       pending: locked ? null : pendingNotes().length,
       lastExportAt: meta.lastExportAt || null,
       lastExportCount: Number.isFinite(meta.lastExportCount) ? meta.lastExportCount : null,
-      origin: originLabel()
+      origin: originLabel(),
+      // A5:存放模式。cloud = 正本在雲端;cloud-down = 有雲端服務但這次沒接上;local = 沒有雲端服務。
+      mode: syncMode,
+      syncError,
+      unsynced: sync ? sync.dirty + sync.deleted : 0
     };
   }
 
@@ -444,6 +532,8 @@
     if (!host) return;
     const s = transferSummary();
     const bits = [];
+    if (s.mode === "cloud") bits.push(`<strong>${esc(t("存在雲端(跟病例同一本,手機電腦都看得到)", "Stored in the cloud with your cases (phone and computer share it)"))}</strong>`);
+    else if (s.mode === "cloud-down") bits.push(`<strong class="notes-transfer__pending">${esc(t(`雲端沒接上,${s.unsynced} 則改動先存在這台裝置,接上後自動補`, `Cloud not reached; ${s.unsynced} change(s) kept on this device, pushed automatically later`))}</strong>`);
     bits.push(`${esc(t("目前來源", "Current source"))} <code>${esc(s.origin)}</code>`);
     bits.push(s.locked
       ? `<strong class="notes-transfer__locked">${esc(t("筆記庫唯讀保護中(筆數無法信任)", "Notes store is read-only (count cannot be trusted)"))}</strong>`
@@ -469,7 +559,8 @@
     const existing = document.querySelector(".notes-reminder-banner");
     const s = transferSummary();
     // 唯讀時不提醒匯出:此時能匯出的是一份空檔,提醒她去做那件事是在幫倒忙。
-    const stale = !s.locked && s.pending > 0
+    // A5:正本在雲端時也不叫 —— 橫幅說的是「只存在這個來源」,那句話在雲端模式是假的。
+    const stale = !s.locked && s.mode !== "cloud" && s.pending > 0
       && (!s.lastExportAt || exportAgeDays(readExportMeta()) >= EXPORT_STALE_DAYS);
     if (!stale) { if (existing) existing.remove(); return; }
 

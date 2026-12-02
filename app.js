@@ -305,6 +305,9 @@ const TREATMENT_CONTEXT_LABEL_PREFIX = "［療程背景］";
 const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
 
 const KNOWLEDGE_GAP_STORAGE_KEY = "acuting-knowledge-gaps-v1";
+// A5 缺口雲端同步(說明在 readKnowledgeGaps 上方);宣告在這裡同上面的 TDZ 理由。
+const knowledgeGapKeyOf = (g) => `${g.fieldName}␟${g.query}`;
+let knowledgeGapMirror = null;
 const KNOWLEDGE_GAP_FIELD_LABELS = {
   symptomLinks: "症狀 Symptom",
   westernConditionLinks: "西醫病名 Western condition",
@@ -2443,6 +2446,7 @@ function setBackupMeta(meta) {
 function markCasesBackedUp() {
   setBackupMeta({ lastBackupAt: new Date().toISOString(), savesSinceBackup: 0 });
   renderBackupBanner();
+  renderHomeQuickGrid();   // A6:首頁「備份」格跟著歸零
 }
 
 // Call on every case/SOAP save: counts unsaved-to-disk edits and nudges.
@@ -2850,6 +2854,20 @@ function renderHomeQuickGrid() {
     tiles.push({ href: "#ws/cases", cls: "home-tile--continue", eyebrow: en ? "Continue" : "繼續上次",
       title: last.caseTitle || last.patientCode || "Case", sub: `${last.soapNotes.length} SOAP · ${lastDate}` });
   }
+  /* Phase A6(凍結例外,Ting 2026-12-02「做 Phase A」):首頁就看得到「上次備份幾天前」。
+   * 備份紀錄(acuting-backup-meta-v1)存在這個瀏覽器的 localStorage,所以只知道「這台裝置」
+   * 匯出過沒有 —— 手機跟電腦各算各的,字面上就要講明,不能寫成全系統的備份狀態。
+   * 按這格 = 立即匯出(同頂端橫幅的「立即匯出」),不是跳頁。 */
+  if (clinicalCases.length) {
+    const bMeta = getBackupMeta();
+    const bAge = backupAgeDays(bMeta);
+    const bDays = Number.isFinite(bAge) ? Math.floor(bAge) : null;
+    const bStale = bAge >= BACKUP_STALE_DAYS;
+    tiles.push({ href: "#ws/cases", cls: "home-tile--backup" + (bStale ? " home-tile--warn" : ""), attrs: "data-home-backup",
+      eyebrow: en ? "Backup (this device)" : "備份(這台裝置)",
+      title: bDays === null ? (en ? "Never exported" : "還沒匯出過") : bDays === 0 ? (en ? "Today" : "今天") : (en ? `${bDays} d ago` : `${bDays} 天前`),
+      sub: en ? "Tap to export now" : "按這裡立即匯出" });
+  }
   tiles.push(
     { href: "#ws/cases", eyebrow: en ? "Cases" : "病例", title: String(clinicalCases.length), sub: en ? "clinical records" : "臨床病歷" },
     { href: "#ws/acu", eyebrow: en ? "Acupoints" : "穴位", title: String(getDataQualityAudit().total), sub: en ? "channel + Tung + auricular + extra" : "經穴+董氏+耳穴+奇穴" },
@@ -2865,8 +2883,13 @@ function renderHomeQuickGrid() {
   const notesSummary = window.AcuTingNotes && window.AcuTingNotes.transferSummary
     ? window.AcuTingNotes.transferSummary() : null;
   if (notesSummary) {
+    // A5:正本在雲端時「N 則尚未匯出」不是要她處理的事(雲端已有),改講存放位置;沒接上時講還有幾則待補。
     const sub = notesSummary.locked
       ? (en ? "store read-only" : "筆記庫唯讀保護中")
+      : notesSummary.mode === "cloud"
+        ? (en ? "cloud · same on phone & computer" : "雲端 · 手機電腦同一本")
+      : notesSummary.mode === "cloud-down" && notesSummary.unsynced
+        ? (en ? `${notesSummary.unsynced} waiting for cloud` : `${notesSummary.unsynced} 則待補上雲端`)
       : notesSummary.pending
         ? (en ? `${notesSummary.pending} not exported` : `${notesSummary.pending} 則尚未匯出`)
         : notesSummary.lastExportAt
@@ -2880,11 +2903,13 @@ function renderHomeQuickGrid() {
     });
   }
   host.innerHTML = tiles.map((t) => `
-    <a class="home-tile ${t.cls || ""}" href="${t.href}">
+    <a class="home-tile ${t.cls || ""}" href="${t.href}"${t.attrs ? " " + t.attrs : ""}>
       <small>${escapeHtml(t.eyebrow)}</small>
       <strong>${escapeHtml(t.title)}</strong>
       <span>${escapeHtml(t.sub)}</span>
     </a>`).join("");
+  const backupTile = host.querySelector("[data-home-backup]");
+  if (backupTile) backupTile.addEventListener("click", (e) => { e.preventDefault(); exportClinicalCases(); });
 }
 
 // Quality-page honesty rebuild (2026-08-11, Ting: 「那個地方很亂很假」).
@@ -10651,8 +10676,44 @@ function herbPickerOptions() {
 // 的匯出模式一致,她已經熟悉這個操作)。
 // KNOWLEDGE_GAP_STORAGE_KEY / KNOWLEDGE_GAP_FIELD_LABELS 宣告在檔頭
 // boot-order 區(跟 SOAP_CARRY_FORWARD_FIELDS 那組同一個 TDZ 理由)。
+//
+// Phase A5(凍結例外,Ting 2026-12-02「做 Phase A」):有病例雲端時,缺口清單也存一份到
+// 同一本雲端(鍵名同 KNOWLEDGE_GAP_STORAGE_KEY,不是 acuting-clinical- 開頭,409 備份不會
+// 落到病例那格),本機留副本;同步規則在 js/cloud-mirror.js。手機與電腦記的缺口合在一起,
+// 而且 scripts/pull-clinical-from-d1.js 備份得到 —— 不必再靠她開 F12。
+// 兩台都記過同一個缺口:次數取大的(不相加,不然同步一次就翻倍)、首次取早、最後取晚。
+// knowledgeGapKeyOf / knowledgeGapMirror 宣告在檔頭 KNOWLEDGE_GAP_STORAGE_KEY 旁(TDZ)。
+function getKnowledgeGapMirror() {
+  if (knowledgeGapMirror) return knowledgeGapMirror;
+  const CM = typeof window !== "undefined" ? window.AcuTingCloudMirror : null;
+  if (!CM) return null;
+  const pickTime = (a, b, latest) => [a, b].filter(Boolean).sort()[latest ? 1 : 0] || a || b || null;
+  knowledgeGapMirror = CM.makeMirror({
+    cloudKey: KNOWLEDGE_GAP_STORAGE_KEY,
+    localKey: KNOWLEDGE_GAP_STORAGE_KEY,
+    metaKey: "acuting-knowledge-gaps-sync-v1",
+    parse: (raw) => {
+      if (raw === null || raw === undefined || raw === "") return [];
+      const p = JSON.parse(raw);
+      if (!Array.isArray(p)) throw new Error("知識缺口不是清單");
+      return p;
+    },
+    serialize: (list) => JSON.stringify(list),
+    toMap: (list) => Object.fromEntries((list || []).filter((g) => g && g.fieldName && g.query).map((g) => [knowledgeGapKeyOf(g), g])),
+    fromMap: (map) => Object.values(map),
+    stamp: (g) => g && g.lastLoggedAt,
+    combine: (c, l) => ({ ...c, ...l,
+      count: Math.max(c.count || 1, l.count || 1),
+      firstLoggedAt: pickTime(c.firstLoggedAt, l.firstLoggedAt, false),
+      lastLoggedAt: pickTime(c.lastLoggedAt, l.lastLoggedAt, true) }),
+  });
+  return knowledgeGapMirror;
+}
+
 function readKnowledgeGaps() {
   try {
+    const M = getKnowledgeGapMirror();
+    if (M) { const v = M.load().value; return Array.isArray(v) ? v : []; }
     const raw = window.localStorage?.getItem?.(KNOWLEDGE_GAP_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
@@ -10661,8 +10722,10 @@ function readKnowledgeGaps() {
   }
 }
 
-function writeKnowledgeGaps(list) {
+function writeKnowledgeGaps(list, changedKeys, deletedKeys) {
   try {
+    const M = getKnowledgeGapMirror();
+    if (M) { M.commit(list, changedKeys || [], deletedKeys || []); return; }
     window.localStorage?.setItem?.(KNOWLEDGE_GAP_STORAGE_KEY, JSON.stringify(list));
   } catch (err) {
     // 存不進去(無痕模式/容量滿)就算了——這只是輔助記錄,不是病歷資料,
@@ -10689,7 +10752,7 @@ function logKnowledgeGap(fieldName, queryText) {
       lastLoggedAt: now,
     });
   }
-  writeKnowledgeGaps(list);
+  writeKnowledgeGaps(list, [knowledgeGapKeyOf({ fieldName, query: q })], []);
 }
 
 function knowledgeGapExportText() {
@@ -10706,7 +10769,7 @@ function knowledgeGapExportText() {
 if (typeof window !== "undefined") {
   window.AcuTingKnowledgeGaps = {
     list: readKnowledgeGaps,
-    clear() { writeKnowledgeGaps([]); },
+    clear() { writeKnowledgeGaps([], [], readKnowledgeGaps().map(knowledgeGapKeyOf)); },
     exportText: knowledgeGapExportText,
   };
 }

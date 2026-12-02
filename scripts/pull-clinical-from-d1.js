@@ -19,6 +19,7 @@
  *   4b. 今日診前單(acuting-preshift-v1:哪天看誰、勾完成、心得)原文另存 <out>/acuting-preshift-d1-<時間>.json;沒有就不寫。
  *   4c. 活動義診(acuting-outreach-events-v1:活動資訊、整體心得、下次計畫)原文另存 <out>/acuting-outreach-d1-<時間>.json;沒有就不寫。
  *   4d. 臨床月誌(acuting-monthly-journal-v1:每月心得、自我評估、提醒)原文另存 <out>/acuting-monthly-journal-d1-<時間>.json;沒有就不寫。
+ *   4e. 我的臨床筆記(acuting-my-notes-v1)與知識缺口(acuting-knowledge-gaps-v1)原文另存 <out>/acuting-my-notes-d1-<時間>.json、<out>/acuting-knowledge-gaps-d1-<時間>.json;沒有就不寫。
  *   5. 只留最近 --keep 份(各種檔各算)。
  * 產物是臨床資料:預設放 Documents\AcuTing\backups(repo 外),**絕不** commit(D7)。螢幕只印筆數,不印內容。
  */
@@ -40,6 +41,8 @@ const INVENTORY_KEY = "acuting-herb-inventory-v1";
 const PRESHIFT_KEY = "acuting-preshift-v1";   // 今日診前單:排程 + 心得(2026-11-20)
 const OUTREACH_KEY = "acuting-outreach-events-v1";   // 活動義診:活動、心得、下次計畫(2026-11-30)
 const JOURNAL_KEY = "acuting-monthly-journal-v1";   // 臨床月誌:每月心得、自我評估、提醒(2026-12-01)
+const NOTES_KEY = "acuting-my-notes-v1";   // 我的臨床筆記(穴/藥/方卡上的心得,2026-12-02 Phase A5)
+const GAPS_KEY = "acuting-knowledge-gaps-v1";   // 知識缺口(病例裡找不到卡的詞,2026-12-02 Phase A5)
 const PASSPHRASE = process.env.ACUTING_CLINICAL_PASSPHRASE || "";
 const EXPORTER = path.join(__dirname, "export-clinical-to-sqlite.js");
 
@@ -140,6 +143,26 @@ const EXPORTER = path.join(__dirname, "export-clinical-to-sqlite.js");
     console.log(`臨床月誌備份 → ${f}${n}`);
   }
 
+  const ntRaw = j.keys[NOTES_KEY];
+  if (ntRaw === undefined) console.log("我的臨床筆記:雲端還沒有筆記,沒有寫筆記備份。");
+  else {
+    const f = path.join(OUT, `acuting-my-notes-d1-${stamp}.json`);
+    fs.writeFileSync(f, ntRaw);   // 原文照存:筆記是她打的字
+    let n = "";
+    try { const p = JSON.parse(ntRaw); n = `(筆記 ${p && p.notes ? Object.keys(p.notes).length : "?"} 則)`; } catch (_) { n = "(⚠️ 不是 JSON,原文照存)"; }
+    console.log(`我的臨床筆記備份 → ${f}${n}`);
+  }
+
+  const kgRaw = j.keys[GAPS_KEY];
+  if (kgRaw === undefined) console.log("知識缺口:雲端還沒有缺口清單,沒有寫缺口備份。");
+  else {
+    const f = path.join(OUT, `acuting-knowledge-gaps-d1-${stamp}.json`);
+    fs.writeFileSync(f, kgRaw);
+    let n = "";
+    try { const p = JSON.parse(kgRaw); n = `(缺口 ${Array.isArray(p) ? p.length : "?"} 筆)`; } catch (_) { n = "(⚠️ 不是 JSON,原文照存)"; }
+    console.log(`知識缺口備份 → ${f}${n}`);
+  }
+
   let dbOk = false;
   try {
     const out = execFileSync(process.execPath, [EXPORTER, jsonFile, dbFile], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -152,7 +175,7 @@ const EXPORTER = path.join(__dirname, "export-clinical-to-sqlite.js");
   }
   console.log(`${dbOk ? "SQLite 投影" : "SQLite 投影(不完整)"} → ${dbFile}`);
 
-  for (const [prefix, ext] of [["acuting-clinical-d1-", ".json"], ["acuting-clinical-d1-", ".db"], ["acuting-herb-inventory-d1-", ".json"], ["acuting-herb-inventory-d1-", ".raw.txt"], ["acuting-preshift-d1-", ".json"], ["acuting-outreach-d1-", ".json"], ["acuting-monthly-journal-d1-", ".json"]]) {
+  for (const [prefix, ext] of [["acuting-clinical-d1-", ".json"], ["acuting-clinical-d1-", ".db"], ["acuting-herb-inventory-d1-", ".json"], ["acuting-herb-inventory-d1-", ".raw.txt"], ["acuting-preshift-d1-", ".json"], ["acuting-outreach-d1-", ".json"], ["acuting-monthly-journal-d1-", ".json"], ["acuting-my-notes-d1-", ".json"], ["acuting-knowledge-gaps-d1-", ".json"]]) {
     const files = fs.readdirSync(OUT).filter((f) => f.startsWith(prefix) && f.endsWith(ext)).sort();
     while (files.length > KEEP) { const f = files.shift(); try { fs.unlinkSync(path.join(OUT, f)); } catch (_) { /* */ } }
   }

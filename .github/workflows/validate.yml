@@ -363,6 +363,10 @@ jobs:
       # 歷史方與未確認處方不連,只加不刪、冪等。用真的知識庫 + 361 穴 + 董氏索引,病歷文字虛構。
       - name: auto-link points and herbs from SOAP text (exact, union-only, idempotent)
         run: node scripts/validate-auto-link.js
+      # 我的臨床筆記 / 知識缺口上雲(2026-12-02 Phase A5):第一次接上=合併不丟、別台刪的不復活(看待補清單不看時鐘)、
+      # 雲端寫不進去本機留著自動補、409 重試、雲端壞掉不覆蓋、雲端鍵不用病例前綴。虛構筆記,在 vm 裡跑真的 notes.js。
+      - name: notes and knowledge gaps cloud mirror (merge once, no resurrection, offline queue, never overwrite unreadable cloud)
+        run: node scripts/validate-cloud-mirror.js
       # 活動義診系列(2026-11-30,Ting「這種病人只會治療一次,但是快速、多」):活動匯入只補空白不覆寫、兩台裝置不互蓋、
       # 病人列只搬她寫的欄位、交接檔的活動病人用活動流水號且不設顯示代號、表單存檔不清掉活動、worker 不准 DELETE。虛構病例。
       - name: outreach events contract (append-only import, no overwrite, serial IDs, form round-trip, protected key)
