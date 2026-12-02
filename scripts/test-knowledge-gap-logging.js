@@ -64,12 +64,23 @@ function mockStorage() {
   };
 }
 
-function makeSandbox(storage) {
-  const sandbox = { console, window: { localStorage: storage }, JSON, String, Array, Date };
+// 2026-12-02 Phase A5:缺口可以同步到病例雲端(js/cloud-mirror.js)。opts.cloud 給一個假的雲端後端時,
+// sandbox 會載入真的 cloud-mirror.js;沒給就是原本的純本機路徑(window 上沒有 AcuTingCloudMirror)。
+function makeSandbox(storage, opts) {
+  const win = { localStorage: storage };
+  const sandbox = { console, window: win, JSON, String, Array, Date, Object, Math, Number, Error };
   vm.createContext(sandbox);
+  if (opts && opts.cloud) {
+    sandbox.globalThis = win;
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "js", "cloud-mirror.js"), "utf8").replace('typeof window !== "undefined" ? window : globalThis', "window"), sandbox);
+    win.AcuTingClinicalBackend = opts.cloud;
+  }
   const src = [
     grabConstLine("KNOWLEDGE_GAP_STORAGE_KEY"),
     grabConstBlock("KNOWLEDGE_GAP_FIELD_LABELS"),
+    grabConstLine("knowledgeGapKeyOf"),
+    (app.match(/let knowledgeGapMirror = null;/) || (() => { throw new Error("app.js 裡找不到 let knowledgeGapMirror"); })())[0],
+    grabFunction("getKnowledgeGapMirror"),
     grabFunction("readKnowledgeGaps"),
     grabFunction("writeKnowledgeGaps"),
     grabFunction("logKnowledgeGap"),
@@ -175,6 +186,38 @@ function check(label, cond) {
     threw = true;
   }
   check("localStorage 不存在時不拋錯(不中斷看診)", !threw);
+}
+
+// 情境 H —— 有病例雲端(Phase A5):缺口寫進雲端鍵,兩台裝置合在一起,次數取大不相加,清空會同步
+{
+  const kv = new Map();
+  const cloud = {
+    failWrites: 0,
+    readKey: (k) => (kv.has(k) ? kv.get(k) : null),
+    writeKey: (k, v) => { if (cloud.failWrites > 0) { cloud.failWrites--; throw new Error("409"); } kv.set(k, String(v)); },
+  };
+  const cloudList = () => JSON.parse(kv.get("acuting-knowledge-gaps-v1") || "[]");
+  const stA = mockStorage();
+  stA.setItem("acuting-knowledge-gaps-v1", JSON.stringify([{ fieldName: "symptomLinks", fieldLabel: "症狀 Symptom", query: "舊裝置上的虛構缺口", count: 3, firstLoggedAt: "2026-11-01T00:00:00.000Z", lastLoggedAt: "2026-11-02T00:00:00.000Z" }]));
+  const A = makeSandbox(stA, { cloud });
+  check("雲端:第一次讀就把這台的舊缺口合併上雲", A.readKnowledgeGaps().length === 1 && cloudList().length === 1 && cloudList()[0].count === 3);
+  A.logKnowledgeGap("symptomLinks", "虛構新缺口");
+  check("雲端:新記的缺口寫進雲端鍵 acuting-knowledge-gaps-v1", cloudList().some((g) => g.query === "虛構新缺口"));
+  const B = makeSandbox(mockStorage(), { cloud });
+  check("雲端:另一台讀得到同一份", B.readKnowledgeGaps().length === 2);
+  B.logKnowledgeGap("symptomLinks", "舊裝置上的虛構缺口");
+  const merged = cloudList().find((g) => g.query === "舊裝置上的虛構缺口");
+  check("雲端:另一台再記一次 → 次數 +1(不是兩台相加變 7)", merged && merged.count === 4);
+  cloud.failWrites = 99;
+  let threw = false;
+  try { A.logKnowledgeGap("symptomLinks", "離線時記的虛構缺口"); } catch (_) { threw = true; }
+  check("雲端寫不進去也不拋錯(不中斷看診),本機留著", !threw && JSON.parse(stA.getItem("acuting-knowledge-gaps-v1")).some((g) => g.query === "離線時記的虛構缺口"));
+  cloud.failWrites = 0;
+  A.readKnowledgeGaps();
+  check("雲端恢復後自動補上去", cloudList().some((g) => g.query === "離線時記的虛構缺口"));
+  // 跟 app.js 的 clear() 同一個呼叫(knowledgeGapKeyOf 是 const,只能在 sandbox 裡叫)
+  vm.runInContext("writeKnowledgeGaps([], [], readKnowledgeGaps().map(knowledgeGapKeyOf))", A);
+  check("清空會同步到雲端(另一台不會把它們帶回來)", cloudList().length === 0 && B.readKnowledgeGaps().length === 0);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

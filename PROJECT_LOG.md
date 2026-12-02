@@ -1,3 +1,47 @@
+# 2026-12-02 — AI 團隊分工更新(Codex 重新加入)+ Phase A 落地;補記 11/20–12/02 主線
+
+**MEASURED TREE: claude/phase-a @ 9aeed0b2(= origin/main 推送當下)**
+
+Ting 2026-12-02「TEAM UPDATE — Codex Rejoins AcuTing OS」:Claude = 核心架構、臨床功能;Codex = Ocean Flow 洋流美學 / UI/UX
+(分支 `codex/ocean-flow-ui`,本筆寫下時 origin 上還沒有);SOL = 醫學研究、策略與交叉驗收;Ting = Clinical Director。
+共同現況表改放 **`docs/AI_TEAM_HANDOFF.md`**(新檔:基準 SHA、分工、分支、已完成 / 進行中 / 未開始、共同修改檔、禁止範圍、
+待查證、待驗收、最新測試、接手注意)。Claude 暫停大規模 UI 美學改版;原本排給 Claude 的 Ocean Flow Before/After 提案改由 Codex 做。
+
+## Phase A(Ting 2026-12-02「做 Phase A」;設計 `docs/CLINICAL_LEARNING_OS_REVIEW_20261202.md` @ b047ddff)
+
+| 項 | 內容 | commit |
+|---|---|---|
+| A1 / A2 | 穴位卡、中藥卡、方劑卡「我的病例」反向連結(同一個 `AcuTingCases.useSectionHtml`;註明使用紀錄不代表療效) | a3f723ed |
+| A3 | SOAP 表單存檔時自動補穴 / 藥連結(只加不刪、唯一對得上才連、冪等) | a3f723ed |
+| A4 | 寫法正規化第一批(異體字、去「俞」、只取中文名、服法詞不當藥名);權威代碼對照待 SOL | a3f723ed |
+| A7 | 「補就診日期」面板 | a3f723ed |
+| A6 | 首頁「備份(這台裝置)」磁貼:天數、≥7 天紅邊、按了即匯出 | 9aeed0b2 |
+| A5 | 「我的臨床筆記」+「知識缺口」上雲(`js/cloud-mirror.js`;雲端鍵 `acuting-my-notes-v1` / `acuting-knowledge-gaps-v1`,進 PROTECTED_KEYS 與 D1 備份) | 9aeed0b2 |
+
+A5 的同步規則(每條對一個掉資料情境):本機先寫再寫雲端,雲端沒接上留待補、下次自動補;第一次接上=合併;
+「本機有、雲端沒有」只有待補才推,否則視為別台刪的(看待補清單,不看時鐘 —— 手機電腦時鐘差會讓刪掉的復活);
+刪除要記標記;409 重試一次;雲端那份讀不懂就唯讀不覆蓋;雲端鍵不用 `acuting-clinical-` 前綴(否則 409 備份落進病例的衝突備份格)。
+閘門 `scripts/validate-cloud-mirror.js` 45 條進 CI,其中在 vm 裡跑真的 notes.js;7 種故意弄壞 7/7 抓到。
+本機 wrangler + 真瀏覽器(虛構筆記):舊本機筆記開頁即上雲、卡片存檔進 D1、別台刪除不復活、409 重試成功、DELETE 405、缺 If-Match 428。
+
+## 補記:11/20–12/02 已在 main 的主線(細節在各 commit 訊息)
+
+- 今日診前單 Pre-shift(962f14d5 起):自選時間、加入當天病例、勾完成、心得只加不改帶時間;七段診前草稿(規則式);貼排程;「寫今天 SOAP」。
+- 病人命名標準 `CODE · ID · F39 · CC; CC`(47c37d6a、de9bc5e1)。
+- 活動義診系列(f42a9514)、臨床月誌(7652ffa3)、D38 西醫檢查 / 交互檢查第 0–1 期(另一條 Claude 線)。
+- 病例頁:空區塊收成一行(61e85464)、重點卡 + 跳轉列 + 分析摺疊(c4caefb5、8661bd8f);SOAP 表單三輪整理(a8eaaef7 等)。
+- 「水」色調 tokens(b8da9554);自動連結穴 / 藥 + 線上回填(5e9fe401)。
+
+## 誠實記下
+
+- A5 只在本機虛構資料驗過;線上要 Ting 在手機與電腦各開一次,舊本機筆記才會合併上雲,兩台互看才算驗收。
+- 知識缺口以前只在各台瀏覽器(要開 F12 才匯得出來),線上 D1 目前是空的,各台第一次開新版時才合併。
+- **9aeed0b2 的 main CI 紅一步**(green validators #118 `test-knowledge-gap-logging`):那支測試從 app.js 抽函式出來跑,
+  沒抽到 A5 新加的 `knowledgeGapKeyOf` → ReferenceError。功能沒壞(線上已部署、本機真瀏覽器驗過),是我推前只跑了
+  「看起來相關」的驗證器、沒跑整個 green job。修正跟本筆同一個 commit:測試多抽三段、加 7 條雲端情境(21 → 28);
+  推前本機把 green job 每一步都跑過。這條規矩寫進 `docs/AI_TEAM_HANDOFF.md` §9。
+- 12/04 匯入有 6 項臨床細節待 Ting 確認;含病人資訊,只在 session 裡列,不進 repo。
+
 # 2026-11-14 — 凍結例外(Ting 指示):半年開藥回顧 + 科學中藥採購建議,病歷與藥櫃分開算(D37)
 
 Ting:「根據病歷記錄來診所多半是怎樣的病人、會開藥是怎樣的病人……決定兩三年後訂購的中藥粉」「科學中藥粉」
