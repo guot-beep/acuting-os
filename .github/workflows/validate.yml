@@ -376,6 +376,10 @@ jobs:
       # Provider 行(含全形冒號)不是問題且與診前單一致、知識卡反查只回有答案的、雲端鍵受保護且在 D1 備份裡。虛構病例 + 真知識庫。
       - name: learning queue (derived items, state-only storage, merge same question, one-click status, card back-links)
         run: node scripts/validate-learning-queue.js
+      # ★ 病例深入研究資料層(2026-12-02 Phase B3;畫面歸 Codex):只看 ★、不產生任何反思文字(提示只是欄位名)、
+      # 欄位清單跟 app.js CASE_REFLECTION_QUESTIONS / SOAP 正規化 / 表單逐字一致、「若無效」預測配下一診判定、不改輸入。虛構病例。
+      - name: deep-study data layer for starred cases (no generated text, field lists match app.js, prediction pairing)
+        run: node scripts/validate-deep-study.js
       # 活動義診系列(2026-11-30,Ting「這種病人只會治療一次,但是快速、多」):活動匯入只補空白不覆寫、兩台裝置不互蓋、
       # 病人列只搬她寫的欄位、交接檔的活動病人用活動流水號且不設顯示代號、表單存檔不清掉活動、worker 不准 DELETE。虛構病例。
       - name: outreach events contract (append-only import, no overwrite, serial IDs, form round-trip, protected key)

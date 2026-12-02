@@ -71,14 +71,15 @@
 |---|---|---|
 | Phase A 資料完整性與安全驗收 | Claude | **紀錄已寫**:`docs/audits/PHASE_A_ACCEPTANCE_2026-12-02.md`(A1–A7 每項閘門、條數、瀏覽器驗了什麼、沒驗到什麼、安全面);驗收中補了 A6 的閘門 `test-home-backup-tile`(22 條)。剩線上目視(§7)要 Ting |
 | Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-02 早上掃描:本機已有 `codex/ocean-flow-ui` worktree(`~/.codex/worktrees/ocean-flow-ui`),從 `60831419` 開出,零提交;**下午已有未提交改動**(app.js `renderHomeQuickGrid`、index.html 頂端導覽、styles.css 中段、新圖 `assets/ocean-flow-brand.png`);origin 上還沒有這支 |
-| Phase B(Ting 2026-12-02「核准 Phase B」) | Claude | **B1 學習佇列已上 main**(見 §3 已完成);B2 卡在一個資料結構決定(見 §6);B3 未開始 |
+| Phase B(Ting 2026-12-02「核准 Phase B」) | Claude | **B1 學習佇列已上 main**(`881dd6e7`);**B3 資料層已做**(`js/deep-study.js`,畫面等 Codex,見下方「給 Codex」);B2 卡在一個資料結構決定(見 §6) |
 
 ### 尚未開始
 
 | 項 | 誰 | 前提 |
 |---|---|---|
 | A4 第二批:權威穴位代碼 / 別名對照 | SOL 研究 → Claude 實作 | SOL 交對照來源 |
-| Phase B:B2 治療前後配對成效、B3 重要病例深入研究框架 | Claude | 已核准(2026-12-02);B2 等 §6 的決定 |
+| Phase B:B2 治療前後配對成效 | Claude | 已核准(2026-12-02);等 §6 的決定 |
+| B3 ★ 病例深入研究框的**畫面** | Codex | 資料層已就緒(`window.AcuTingDeepStudy`) |
 | Phase C:C1 進階檢索與比較、C2 依看診場域的 SOAP 模式、C3 月誌與代表病例關聯 | Claude | **Ting 核准** |
 | Ocean Flow 第二批(知識卡、搜尋、閱讀)、第三批(Outreach、月誌、Practice Audit、手機平板) | Codex | 第一批驗收後 |
 
@@ -117,6 +118,14 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 - 必須保留的行為:題目來源標示、回到來源病例、答案框、一鍵四狀態、手動加卡、移除連結、存檔訊息講清楚存到哪(雲端 / 只在這台)、雲端讀不懂時唯讀並說原因。
 - 首頁「學習佇列 N 題待處理」磁貼還沒做(等你改完 `renderHomeQuickGrid` 再加),數字用 `AcuTingLearningQueueUI.summary().open`。
 
+### 給 Codex:B3 ★ 病例「深入研究」框(資料層已就緒,請做畫面)
+
+- 資料:`AcuTingDeepStudy.deepStudyOf(case, { learningGroups })`(learningGroups = `AcuTingLearningQueue.view(collect(...), state)`,選填)
+  回傳病程反思六問(填了 / 原文)、每診三問(鑑別考量 / 按語 / 若無效的下一步)與缺哪幾格、**預測對照**(第 k 診的「若無效」↔ 第 k+1 診的判定;
+  `waiting` / `no_verdict` / `has_verdict`)、這個病例在學習佇列的題目、只計數的事實、`prompts`(只是欄位名稱)。`deepStudyList(cases)` 給 ★ 一覽(最空的在前)。
+- 只在 `caseHighlight === "important"` 的病例頁出現(其他病例不出現這個框)。
+- **紅線**:畫面不得產生或預填任何反思 / 推理文字;編輯走既有的病例表單與 SOAP 編輯框(欄位都已存在),不新增欄位。`validate-deep-study` 40 條守資料層。
+
 ## 6. 待查證(給 SOL / Ting)
 
 - A4 第二批:穴位別名與權威代碼對照的來源(SOL)。
@@ -137,6 +146,8 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | Phase A 全批 | SOL 交叉驗收(對照 `docs/CLINICAL_LEARNING_OS_REVIEW_20261202.md`) | SOL |
 
 ## 8. 最新測試結果(Claude,2026-12-02)
+
+**下午更新(B3 資料層)**:新增 `validate-deep-study` 40/40(8 種故意弄壞 8/8 抓到)。
 
 **下午更新(B1)**:新增 `validate-learning-queue` 58/58;`validate-preshift` 143/143(全形冒號修正後);本機 green job 全跑結果見 PROJECT_LOG 同日下午那筆。
 

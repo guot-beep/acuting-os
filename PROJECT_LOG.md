@@ -1,3 +1,16 @@
+# 2026-12-02(下午)— Phase B3 ★ 病例深入研究:只做資料層(Ting「他會大改介面所以你不碰ui」)
+
+**MEASURED TREE: claude/phase-a,基底 origin/main @ 881dd6e7**
+
+- Ting 同日兩句:「codex 目前沒有 credit,下午三天才恢復」「他會大改介面所以你不碰 ui」。B1 那一頁她選「先上線,Codex 再改樣式」(已在 881dd6e7);
+  之後 Claude 只做資料層 / 規則 / 驗證器 / 儲存,不新增畫面。
+- `js/deep-study.js`:★(`caseHighlight === "important"`)病例的深入研究資料 —— 病程反思六問、每診三問(鑑別考量 / 按語 / 若無效的下一步)
+  填了哪些、缺哪些;「若無效的下一步」配下一診判定的**預測對照**(還等著 / 下一診沒判定 / 有判定,不判斷對錯);這個病例在學習佇列的題目;只計數的事實。
+  **一字不生成**:提示只是欄位名稱,填了的原文照搬。欄位清單跟 app.js `CASE_REFLECTION_QUESTIONS`、SOAP 正規化、表單逐字比對。
+- 閘門 `scripts/validate-deep-study.js` 40 條進 CI;8 種故意弄壞 8/8 抓到(含「提示夾帶內容」「改寫原文」「欄位改名」「預測配到同一診」)。
+- 畫面交給 Codex:`docs/AI_TEAM_HANDOFF.md`「給 Codex:B3」寫了資料介面與紅線(不得產生或預填反思文字、不新增欄位)。
+- index.html 只多一行 `<script defer src="js/deep-study.js">`(資料層載入,在 app.js 前)。
+
 # 2026-12-02(下午)— Phase B1 學習佇列(Ting「核准 Phase B」)
 
 **MEASURED TREE: claude/phase-a,基底 origin/main @ 6078612d**
