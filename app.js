@@ -78,6 +78,8 @@ let caseDetailFlash = "";
 // 舊代號轉換面板的狀態:草稿只在記憶體(不寫進任何儲存),關掉分頁就沒了 —— 代號本身就是半識別資訊。
 let codeMigrationOpen = false;
 let patientIdMigOpen = false;
+// 自動連結穴位 / 中藥(修正:2026-12-01 Ting「Auto-link points/herbs」)
+let autoLinkOpen = false, autoLinkBackedUp = false, autoLinkChecked = false, autoLinkResult = "", autoLinkError = "";
 let patientIdMigBackedUp = false;
 let patientIdMigChecked = false;
 let patientIdMigBusy = false;
@@ -1917,6 +1919,13 @@ document.querySelector("#patientIdMigBtn")?.addEventListener("click", () => {
   document.querySelector("#caseMoreMenu")?.removeAttribute("open");
   renderPatientIdMigrationPanel();
   if (patientIdMigOpen) document.querySelector("#patientIdMigPanel")?.scrollIntoView({ block: "start" });
+});
+document.querySelector("#autoLinkBtn")?.addEventListener("click", () => {
+  autoLinkOpen = !autoLinkOpen;
+  autoLinkResult = ""; autoLinkError = ""; autoLinkChecked = false;
+  document.querySelector("#caseMoreMenu")?.removeAttribute("open");
+  renderAutoLinkPanel();
+  if (autoLinkOpen) document.querySelector("#autoLinkPanel")?.scrollIntoView({ block: "start" });
 });
 document.querySelector("#practiceAuditBtn")?.addEventListener("click", (e) => {
   practiceAuditOpen = !practiceAuditOpen;
@@ -9846,6 +9855,96 @@ function syncHandoffStatus() {
   }
 }
 
+// ---- 自動連結穴位 / 中藥(2026-12-01):規則在 js/auto-link.js(真值表 scripts/validate-auto-link.js)----
+// 索引用畫面上同一份 points(361 + 經外奇穴 + 董氏 + 耳穴)與知識庫方劑 / 中藥;退役卡不收。
+function autoLinkIndexes() {
+  const A = globalThis.AcuTingAutoLink, K = globalThis.ACUTING_KNOWLEDGE;
+  if (!A || !K || !K.formulas || !K.herbs) return null;
+  return { A, pIdx: A.buildPointIndex(points), hIdx: A.buildHerbIndex(K.formulas.records, K.herbs.records) };
+}
+function autoLinkLabel(id) {
+  if (/^formula\./.test(id)) return resolveFormulaName(id);
+  const h = (globalThis.ACUTING_KNOWLEDGE?.herbs?.records || []).find((r) => r.id === id);
+  return h ? `${h.name_zh || ""} ${h.pinyin || ""}`.trim() : id;
+}
+function renderAutoLinkPanel() {
+  const panel = document.getElementById("autoLinkPanel");
+  if (!panel) return;
+  panel.hidden = !autoLinkOpen;
+  if (!autoLinkOpen) { panel.innerHTML = ""; return; }
+  const ix = autoLinkIndexes();
+  if (!ix) { panel.innerHTML = '<div class="case-empty">自動連結模組或知識庫沒有載入 —— 這不是「沒有可連的」,是算不出來。請重新整理。</div>'; return; }
+  const planned = ix.A.planAll(clinicalCases, ix.pIdx, ix.hIdx);
+  const T = planned.totals;
+  const titleOf = (id) => { const c = clinicalCases.find((x) => x.id === id); return c ? `${c.displayCode || c.patientCode || ""} · ${c.caseTitle || "Untitled"}` : id; };
+  const chips = (list, label) => list.map((x) => `<span class="al-chip">${escapeHtml(label ? label(x) : x)}</span>`).join("");
+  const rowsHtml = planned.rows.map((r) => {
+    const p = r.plan;
+    const miss = [...p.unmatchedPoints, ...p.ambiguousPoints.map((a) => `${a.token}(一名多穴)`), ...p.unmatchedHerbs, ...p.ambiguousHerbs.map((a) => `${a.token}(一名多藥)`)];
+    return `<div class="al-row">
+      <div class="al-row-head"><strong>${escapeHtml(titleOf(r.caseId))}</strong><small>${escapeHtml(r.visitDate || "沒有就診日期")}</small></div>
+      ${p.addPoints.length ? `<div><small>加穴位</small> ${chips(p.addPoints)}</div>` : ""}
+      ${p.addFormulas.length ? `<div><small>加方劑</small> ${chips(p.addFormulas, autoLinkLabel)}</div>` : ""}
+      ${p.addHerbs.length ? `<div><small>加中藥</small> ${chips(p.addHerbs, autoLinkLabel)}</div>` : ""}
+      ${p.herbSkipped ? `<div class="al-skip"><small>中藥不連</small> ${escapeHtml(p.herbSkipped)}</div>` : ""}
+      ${miss.length ? `<div class="al-miss"><small>對不到(不連,原文照留)</small> ${escapeHtml(miss.join("、"))}</div>` : ""}
+    </div>`;
+  }).join("");
+  panel.innerHTML = `
+    <div class="code-mig-head"><strong>自動連結穴位 / 中藥(回補)</strong><button type="button" class="ghost" data-al-close>關閉</button></div>
+    <p class="code-mig-note">從每筆 SOAP 的「用穴」與「方藥」原文,補上連到穴位卡 / 方劑卡 / 中藥卡的連結 —— 診務回顧、交互檢查、半年開藥回顧才有資料可算。
+      <b>只加不刪</b>:原文一個字不改,原本的連結都留著。只連知識庫裡唯一對得上的卡;一名多卡、對不到的都列在下面,不猜。
+      有日期的歷史方、標明「not confirmed as issued」的處方不連。</p>
+    ${autoLinkResult ? `<div class="code-mig-result" role="status">${escapeHtml(autoLinkResult)}</div>` : ""}
+    ${autoLinkError ? `<div class="code-mig-status is-error" role="alert">${escapeHtml(autoLinkError)}</div>` : ""}
+    <div class="al-totals">${T.notes} 筆 SOAP · <b>${T.notesChanged}</b> 筆會補連結:穴位 <b>${T.points}</b>、方劑 <b>${T.formulas}</b>、中藥 <b>${T.herbs}</b> · 對不到 ${T.unmatched} 項</div>
+    <div class="al-rows">${rowsHtml || '<div class="case-empty">沒有要補的連結。</div>'}</div>
+    <div class="code-mig-actions">
+      <button type="button" class="ghost" data-al-backup>${autoLinkBackedUp ? "1. 已匯出備份 ✓" : "1. 先匯出備份"}</button>
+      <label class="case-chip"><input type="checkbox" data-al-check ${autoLinkChecked ? "checked" : ""} /> 2. 我看過上面的清單</label>
+      <button type="button" data-al-apply ${autoLinkBackedUp && autoLinkChecked && T.notesChanged ? "" : "disabled"}>3. 套用到 ${T.notesChanged} 筆</button>
+    </div>`;
+  panel.querySelector("[data-al-close]").addEventListener("click", () => { autoLinkOpen = false; renderAutoLinkPanel(); });
+  panel.querySelector("[data-al-backup]").addEventListener("click", () => { exportClinicalCases(); autoLinkBackedUp = true; renderAutoLinkPanel(); });
+  panel.querySelector("[data-al-check]").addEventListener("change", (e) => { autoLinkChecked = e.target.checked; renderAutoLinkPanel(); });
+  panel.querySelector("[data-al-apply]").addEventListener("click", applyAutoLinkFromPanel);
+}
+function applyAutoLinkFromPanel() {
+  const ix = autoLinkIndexes();
+  if (!ix || !autoLinkBackedUp || !autoLinkChecked) return;
+  const fail = (msg) => { autoLinkError = msg; renderAutoLinkPanel(); };
+  if (clinicalStoreIntegrityError) return fail("唯讀保護中,什麼都沒寫:" + clinicalStoreIntegrityError);
+  const planned = ix.A.planAll(clinicalCases, ix.pIdx, ix.hIdx);
+  if (!planned.totals.notesChanged) return fail("沒有要補的連結。");
+  const snapshot = structuredClone(clinicalCases);
+  const now = new Date().toISOString();
+  const changed = new Set(planned.rows.filter((r) => r.plan.addPoints.length + r.plan.addFormulas.length + r.plan.addHerbs.length).map((r) => r.caseId));
+  const next = ix.A.applyAll(clinicalCases, planned).map((c) => (changed.has(c.id) ? normalizeClinicalCase({ ...c, updatedAt: now }) : c));
+  // 寫入前自己核一次:原文沒變、原本的連結都還在
+  for (const c of snapshot) {
+    const n2 = next.find((x) => x.id === c.id);
+    for (const n of c.soapNotes || []) {
+      const m = (n2.soapNotes || []).find((x) => x.id === n.id);
+      if (!m || m.pointsUsed !== n.pointsUsed || m.formulaHerbs !== n.formulaHerbs
+        || ["acupointLinks", "formulaLinks", "herbLinks"].some((k) => (n[k] || []).some((v) => !(m[k] || []).includes(v)))) {
+        return fail("寫入前檢查沒過(有原文或原本的連結會被改到),什麼都沒寫。");
+      }
+    }
+  }
+  if (window.AcuTingClinicalStore?.checkClinicalInvariants) {
+    const inv = AcuTingClinicalStore.checkClinicalInvariants(next);
+    if (inv.failures.length) return fail(`契約檢查沒過,什麼都沒寫:${inv.failures.slice(0, 3).join(";")}`);
+  }
+  clinicalCases = next;
+  if (!persistClinicalCases()) { clinicalCases = snapshot; return fail("存檔失敗,已整批退回。"); }
+  noteClinicalSave();
+  const T = planned.totals;
+  autoLinkResult = `已補上連結:${T.notesChanged} 筆 SOAP(穴位 ${T.points}、方劑 ${T.formulas}、中藥 ${T.herbs})。`;
+  autoLinkBackedUp = false; autoLinkChecked = false;
+  renderClinicalCases();
+  renderAutoLinkPanel();
+}
+
 function applyHandoffFromPanel() {
   const H = AcuTingVisitHandoff;
   const plan = H.planHandoff(clinicalCases, handoffDoc.items, handoffChoices);
@@ -9864,7 +9963,11 @@ function applyHandoffFromPanel() {
     ...plan.toApply.map((r) => (r.status === "new_patient" ? H.caseIdFor(r.ref) : r.targetCaseId)),
     ...clinicalCases.filter((c) => labelOwners.has(String(c.patientCode || "").trim())).map((c) => c.id),   // 顯示代號補到他所有病例
   ]);
+  // 新匯入的 SOAP 順手補穴位 / 方劑 / 中藥連結(AcuTingAutoLink,只加不刪;模組沒載入就照舊匯入、不連)
+  const linkIx = autoLinkIndexes();
+  const newNoteIds = new Set(plan.toApply.filter((r) => r.status !== "labels").map((r) => H.noteIdFor(r.ref)));
   const next = H.applyHandoff(clinicalCases, handoffDoc.items, plan, new Date().toISOString(), (ref) => generatePatientId(((handoffDoc.items.find((it) => it.ref === ref) || {}).newCase || {}).clinicSite))
+    .map((c) => (!linkIx || !touched.has(c.id) ? c : { ...c, soapNotes: (c.soapNotes || []).map((n) => (newNoteIds.has(n.id) ? linkIx.A.applyToNote(n, linkIx.A.planNote(n, linkIx.pIdx, linkIx.hIdx)) : n)) }))
     .map((c) => (touched.has(c.id) ? normalizeClinicalCase(c) : c));
   if (window.AcuTingClinicalStore?.checkClinicalInvariants) {
     const inv = AcuTingClinicalStore.checkClinicalInvariants(next);

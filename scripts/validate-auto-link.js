@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+/* validate-auto-link.js — js/auto-link.js 的真值表(穴位 / 中藥 / 方劑從 SOAP 自由文字補結構化連結)。
+ * 用真的知識庫(index.html 載入的 knowledge 片 + 361 穴 + 董氏索引);病歷文字全是虛構。
+ * 守的事:只連真的有、沒退役的卡;一名多卡不連;整味對不到不切半;歷史方 / 未確認處方不連;只加不刪。 */
+"use strict";
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const ROOT = path.join(__dirname, "..");
+const A = require("../js/auto-link.js");
+let pass = 0, fail = 0;
+const check = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log(`FAIL ${name}${detail !== undefined ? " — " + JSON.stringify(detail).slice(0, 500) : ""}`); } };
+
+// ── 真的資料 ──
+const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
+const ctx = { window: {} }; ctx.globalThis = ctx.window; vm.createContext(ctx);
+for (const s of srcs.filter((s) => s.startsWith("data/generated/knowledge") || s === "data/generated/points_361.js" || s === "data/tung/point_index.js"))
+  vm.runInContext(fs.readFileSync(path.join(ROOT, s), "utf8"), ctx);
+const K = ctx.window.ACUTING_KNOWLEDGE;
+const P361 = ctx.window.ACUTING_POINTS_361;
+const p361 = Array.isArray(P361) ? P361 : (P361.records || Object.values(P361));
+const tung = (ctx.window.ACUTING_TUNG_INDEX || {}).points || [];
+// app 的 points 形狀:{code, nameZh, pinyin}
+const points = [...p361.map((p) => ({ code: p.code, nameZh: p.name_zh || p.chinese, pinyin: p.pinyin, review_status: p.review_status })),
+  ...tung.map((t) => ({ code: t.code, nameZh: t.name_zh, pinyin: t.pinyin }))];
+check("分母合理:361 穴 + 董氏 ≥ 600、方劑 ≥ 200、中藥 ≥ 300", points.length >= 600 && K.formulas.records.length >= 200 && K.herbs.records.length >= 300, { points: points.length });
+const pIdx = A.buildPointIndex(points);
+const hIdx = A.buildHerbIndex(K.formulas.records, K.herbs.records);
+
+// ── 穴位 ──
+const lp = (t) => A.linkPoints(t, pIdx);
+check("十四經 + 中文名同一穴只算一次", lp("Set 1: 15 mins\nGB-20 / 風池\nGB-21 / 肩井").codes.join() === "GB20,GB21", lp("GB-20 / 風池\nGB-21 / 肩井"));
+const messy = lp("Set 1: 15 mins\nDu23, ST8\nSet 2: 15 mins\nRen 12, 6, ST 28\nSet 3: 15 mins\nLI 4, P6, HT 7\nSet 4: 15 mins\n3 yellows, ST 36, SP 6, Liv 3, UB 40");
+check("雜寫法:Du→GV、Ren 12, 6 的 6 → CV6、P6→PC6、Liv 3→LR3、UB→BL;「15 mins」不算", messy.codes.join() === "GV23,ST8,CV12,CV6,ST28,LI4,PC6,HT7,ST36,SP6,LR3,BL40", messy);
+check("對不到的(3 yellows)列出來,不猜", messy.unmatched.includes("3 yellows"), messy.unmatched);
+const t = lp("ST-36 / 足三里\n77.17 / 天皇穴\n77.21 / 人皇穴\nTB-5\nSJ5");
+check("董氏 77.17 → T77.17;TB-5 / SJ5 → TE5", t.codes.join() === "ST36,T77.17,T77.21,TE5", t);
+check("董氏用名字也認得(正筋 / 正宗)", lp("Zheng Jin\n正宗").codes.length === 2 || lp("正筋\n正宗").codes.length === 2, [lp("Zheng Jin\n正宗"), lp("正筋\n正宗")]);
+check("不存在的代號(GB99)不連、列出來", lp("GB99").codes.length === 0 && lp("GB99").unmatched.length === 1);
+check("字母黏著不算(STRESS3、SP6 不會變 P6)", lp("STRESS3").codes.length === 0 && lp("SP6").codes.join() === "SP6");
+
+// ── 中藥 / 方劑 ──
+const lh = (x) => A.linkHerbs(x, hIdx);
+const h1 = lh("Ge Gen Tang 60, Long Gu 10, Mu Li 10\n3g. Tid. Dissolve with hot water, Shake well before use");
+check("方劑 + 單味;劑量、服法不算", h1.formulas.includes("formula.ge_gen_tang") && h1.herbs.length >= 1 && !h1.unmatched.some((u) => /tid|dissolve|shake/i.test(u)), h1);
+const h2 = lh("Gui Zhi Tang 40, Si Ni Tang 20 Ma Huang Tang 20, Zhi Chuan Wu 20");
+check("沒有逗號、只用劑量隔開的也拆得開", ["formula.gui_zhi_tang", "formula.ma_huang_tang"].every((id) => h2.formulas.includes(id)), h2);
+check("Zhi Chuan Wu 不會被切成 Chuan Wu(生 / 製不同)", !h2.herbs.some((id) => /chuan_wu/.test(id)) || h2.herbs.includes("herb.zhi_chuan_wu"), h2);
+check("歷史方(日期開頭)與 For / Repeat 說明行不連", lh("3/14/24 Bai Hu Tang 40\nFor overweight: Fang Ji 20\nRepeat on the most recent visit.").formulas.length === 0 && lh("3/14/24 Bai Hu Tang 40").herbs.length === 0);
+check("「not confirmed as issued」整段不連、說明原因", lh("Listed in chart, not confirmed as issued at this visit:\nGui Zhi Tang 40").formulas.length === 0 && /not confirmed/.test(lh("Listed in chart, not confirmed as issued at this visit:\nGui Zhi Tang 40").skipped));
+check("中文方名也認得", lh("桂枝湯").formulas.includes("formula.gui_zhi_tang"), lh("桂枝湯"));
+check("對不到的整味列出來(不切半)", lh("Gui Zhi Tang Jia Something 20").formulas.length === 0 && lh("Gui Zhi Tang Jia Something 20").unmatched.length === 1);
+check("退役卡不連", (() => { const dep = K.herbs.records.find((r) => r.review_status === "deprecated" && r.pinyin); if (!dep) return true; const r = lh(dep.pinyin); return !r.herbs.includes(dep.id); })());
+
+// ── 只加不刪 ──
+const note = { id: "n1", pointsUsed: "GB-20 / 風池\nLI-4", formulaHerbs: "Gui Zhi Tang 40", acupointLinks: ["HT7"], formulaLinks: ["formula.ge_gen_tang"], herbLinks: [] };
+const snap = JSON.stringify(note);
+const plan = A.planNote(note, pIdx, hIdx);
+check("plan 只列新的", plan.addPoints.join() === "GB20,LI4" && plan.addFormulas.join() === "formula.gui_zhi_tang", plan);
+const after = A.applyToNote(note, plan);
+check("套用 = 併集:原本的 HT7 / 葛根湯還在", after.acupointLinks.join() === "HT7,GB20,LI4" && after.formulaLinks.join() === "formula.ge_gen_tang,formula.gui_zhi_tang", after);
+check("不改輸入、其他欄位不動", JSON.stringify(note) === snap && after.pointsUsed === note.pointsUsed && after.formulaHerbs === note.formulaHerbs);
+const twice = A.planNote(after, pIdx, hIdx);
+check("再跑一次 → 沒有要加的(冪等)", !twice.addPoints.length && !twice.addFormulas.length && !twice.addHerbs.length);
+const cases = [{ id: "c1", soapNotes: [note, { id: "n2", pointsUsed: "", formulaHerbs: "" }] }, { id: "c2", soapNotes: [] }];
+const all = A.planAll(cases, pIdx, hIdx);
+check("planAll 統計", all.totals.notes === 2 && all.totals.notesChanged === 1 && all.totals.points === 2 && all.totals.formulas === 1, all.totals);
+const applied = A.applyAll(cases, all);
+check("applyAll:只動有要加的那筆;沒變的病例是同一個物件", applied[0].soapNotes[0].acupointLinks.length === 3 && applied[0].soapNotes[1] === cases[0].soapNotes[1] && applied[1] === cases[1]);
+
+// ── 接線 ──
+const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+check("index.html 載入 js/auto-link.js(在 app.js 之前)", srcs.indexOf("js/auto-link.js") > -1 && srcs.indexOf("js/auto-link.js") < srcs.indexOf("app.js"));
+check("就診交接寫入時自動補連結", /AcuTingAutoLink[\s\S]{0,400}applyHandoff|applyHandoff[\s\S]{0,1200}AcuTingAutoLink/.test(app));
+check("回補工具:先備份、勾核對才套用(不用 confirm)", /autoLinkBackedUp/.test(app) && /autoLinkChecked/.test(app));
+
+console.log(`validate-auto-link: ${pass} PASS / ${fail} FAIL`);
+process.exit(fail ? 1 : 0);

@@ -8747,3 +8747,12 @@ html { scroll-padding-top: 92px; }
 .case-notyet .case-notyet-item + .case-notyet-item::before, .case-notyet button + .case-notyet-item::before { content: "·"; margin-right: 0.5rem; color: var(--line); }
 .case-info-missing { font-size: 0.85rem; color: var(--muted); padding: 0.35rem 0.6rem; border: 1px dashed var(--line); border-radius: 10px; margin: 0.4rem 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; }
 .case-info-missing > small { font-weight: 700; }
+/* 自動連結穴位 / 中藥(2026-12-01) */
+.al-totals { font-size: 0.92rem; margin: 0.4rem 0; }
+.al-rows { display: grid; gap: 0.4rem; max-height: 60vh; overflow: auto; padding-right: 0.2rem; }
+.al-row { border: 1px solid var(--line); border-radius: 10px; padding: 0.45rem 0.6rem; background: var(--panel); display: grid; gap: 0.2rem; font-size: 0.86rem; }
+.al-row-head { display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; }
+.al-row small { color: var(--muted); }
+.al-chip { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; border: 1px solid var(--accent); border-radius: 6px; padding: 0 0.35rem; margin: 0 0.15rem 0.15rem 0; }
+.al-miss { color: var(--warn); }
+.al-skip { color: var(--muted); }

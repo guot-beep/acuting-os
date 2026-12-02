@@ -1,0 +1,176 @@
+/* auto-link.js — 從 SOAP 自由文字補「結構化連結」(2026-12-01 Ting:「Auto-link points/herbs」)。
+ *
+ * 為什麼:她的 83 筆 SOAP 幾乎全是匯入的自由文字 —— 用穴連到穴位卡 1/83、方劑連到方劑卡 4/83。
+ * 診務回顧、交互檢查、半年開藥回顧、成效統計全靠這些連結,等於在空資料上跑。
+ *
+ * 規則(寧可不連,也不要連錯 —— 連錯的穴位/藥會被當成「病歷寫的」):
+ *   - 只加不刪:原本的連結一個不動,新的併進去(ledger-pipeline-and-union-writes)。
+ *   - 只連知識庫裡真的有、且沒退役的卡。
+ *   - 穴位:十四經代號(雜寫法 Liv 3 / P6 / UB 40 / Ren 12, 6 都收)、董氏 77.17 → T77.17、
+ *     穴名(中文或拼音)要「整個詞」對到「唯一一個」穴位才算;一名多穴 → 不連、列出來。
+ *   - 中藥/方劑:每一味(逗號或劑量數字隔開)要「整個」等於一張卡的名稱才算。
+ *     Zhi Chuan Wu 不會被切成 Chuan Wu(炮製與生品是兩回事);對不到的列出來給她看。
+ *   - 有日期開頭的歷史方、「For …」「Repeat …」說明行、標了「not confirmed as issued」的處方 → 不連。
+ * 零 DOM、node 可 require;真值表 scripts/validate-auto-link.js。 */
+(function (global) {
+  "use strict";
+  const str = (v) => (v === null || v === undefined ? "" : String(v));
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  // 拼音比對鍵:去聲調、去空白連字號撇號、小寫
+  const compact = (s) => str(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[\s\-'’·.]+/g, "");
+  const zhKey = (s) => str(s).replace(/[\s(（].*$/, "").replace(/穴$/, "").trim();
+
+  const PREFIX = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
+  const STD_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?![\d.])/gi;
+
+  /** points: [{code, nameZh, pinyin, review_status}] —— app.js 的 points(含董氏 T77.17、經外奇穴、耳穴) */
+  function buildPointIndex(points) {
+    const codes = new Set();
+    const byName = new Map();   // key → Set(code)
+    const add = (k, code) => { if (!k) return; if (!byName.has(k)) byName.set(k, new Set()); byName.get(k).add(code); };
+    for (const p of arr(points)) {
+      if (!p || !p.code || p.review_status === "deprecated") continue;
+      codes.add(p.code);
+      add("zh:" + zhKey(p.nameZh || p.name_zh), p.code);
+      add("py:" + compact(p.pinyin), p.code);
+    }
+    return { codes, byName };
+  }
+  function nameLookup(idx, token) {
+    for (const k of ["zh:" + zhKey(token), "py:" + compact(token)]) {
+      const hit = idx.byName.get(k);
+      if (hit && hit.size === 1) return { code: [...hit][0] };
+      if (hit && hit.size > 1) return { ambiguous: [...hit] };
+    }
+    return null;
+  }
+
+  /** → { codes:[...依出現順序], unmatched:[...], ambiguous:[{token, codes}] } */
+  function linkPoints(text, idx) {
+    const out = [], seen = new Set(), unmatched = [], ambiguous = [];
+    const push = (c) => { if (!seen.has(c)) { seen.add(c); out.push(c); } };
+    const tryCode = (pre, num) => {
+      const p = pre.toUpperCase(), canon = (PREFIX[p] || p) + Number(num);
+      return idx.codes.has(canon) ? canon : null;
+    };
+    for (const rawLine of str(text).split(/\r?\n/)) {
+      const line = rawLine.replace(/^\s*Set\s*\d+\s*[:：]?\s*(\d+\s*min(ute)?s?)?\s*/i, "").trim();
+      if (!line) continue;
+      let lastPrefix = "";
+      for (const tok0 of line.split(/[,;、，；]|\s\/\s|\//)) {
+        const tok = tok0.trim();
+        if (!tok) continue;
+        let looked = false;
+        STD_RE.lastIndex = 0;
+        let m;
+        while ((m = STD_RE.exec(tok))) {
+          looked = true;
+          const c = tryCode(m[1], m[2]);
+          if (c) { push(c); lastPrefix = m[1]; } else unmatched.push(m[0]);
+        }
+        if (looked) continue;
+        const t = /^(\d{2}\.\d{1,2})(?:\s*\/.*)?$/.exec(tok) || /(?<![\d.])(\d{2}\.\d{1,2})(?![\d.])/.exec(tok);
+        if (t) { const c = "T" + t[1]; if (idx.codes.has(c)) push(c); else unmatched.push(t[1]); continue; }
+        // 「Ren 12, 6」的 6:沿用同一行前一個經絡字首
+        if (/^\d{1,2}$/.test(tok) && lastPrefix) { const c = tryCode(lastPrefix, tok); if (c) push(c); else unmatched.push(lastPrefix + " " + tok); continue; }
+        const n = nameLookup(idx, tok);
+        if (n && n.code) { push(n.code); continue; }
+        if (n && n.ambiguous) { ambiguous.push({ token: tok, codes: n.ambiguous }); continue; }
+        if (/[A-Za-z一-鿿]/.test(tok)) unmatched.push(tok);
+      }
+    }
+    return { codes: out, unmatched, ambiguous };
+  }
+
+  /** formulas / herbs: ACUTING_KNOWLEDGE.formulas.records / herbs.records */
+  function buildHerbIndex(formulas, herbs) {
+    const byKey = new Map();   // key → Set("formula.x" | "herb.y")
+    const add = (k, id) => { if (!k) return; if (!byKey.has(k)) byKey.set(k, new Set()); byKey.get(k).add(id); };
+    for (const r of [...arr(formulas), ...arr(herbs)]) {
+      if (!r || !r.id || r.review_status === "deprecated") continue;
+      for (const n of [r.pinyin, r.name_en, ...arr(r.aliases_en)]) add("py:" + compact(n), r.id);
+      for (const n of [r.name_zh, ...arr(r.aliases_zh)]) add("zh:" + str(n).trim(), r.id);
+    }
+    return { byKey };
+  }
+  const NOISE = /\b(tid|bid|qd|qid|tib|dissolve|shake|serving|before use|hot water|each time|times?\/day|between meals|daily)\b/i;
+  /** → { formulas:[], herbs:[], unmatched:[], ambiguous:[{token, ids}], skipped: "" } */
+  function linkHerbs(text, idx) {
+    const res = { formulas: [], herbs: [], unmatched: [], ambiguous: [], skipped: "" };
+    const t = str(text);
+    if (/not confirmed as issued/i.test(t)) { res.skipped = "病歷標明不確定這次有開(not confirmed as issued)"; return res; }
+    const seen = new Set();
+    for (const line of t.split(/\r?\n/)) {
+      const l = line.trim();
+      if (!l || /^\d{1,2}\/\d{1,2}\/\d{2,4}\b/.test(l) || /^(for|repeat)\b/i.test(l) || /:\s*$/.test(l)) continue;
+      // 一味一項:逗號 / 頓號 / 劑量數字(含 g)都是分隔
+      for (const item0 of l.split(/[,;、，；]|\s\d+(?:\.\d+)?\s*(?:g|gm|grams?)?\b\.?/i)) {
+        const item = item0.replace(/^\s*\d+(?:\.\d+)?\s*(?:g|gm)?\s*/i, "").replace(/\s+\d+(?:\.\d+)?\s*(?:g|gm)?\s*$/i, "").trim();
+        if (!item || NOISE.test(item) || !/[A-Za-z一-鿿]/.test(item)) continue;
+        const hit = idx.byKey.get("py:" + compact(item)) || idx.byKey.get("zh:" + item);
+        if (!hit) { res.unmatched.push(item); continue; }
+        if (hit.size > 1) { res.ambiguous.push({ token: item, ids: [...hit] }); continue; }
+        const id = [...hit][0];
+        if (seen.has(id)) continue;
+        seen.add(id);
+        (id.startsWith("formula.") ? res.formulas : res.herbs).push(id);
+      }
+    }
+    return res;
+  }
+
+  /** 一筆 SOAP → 要加的連結(只回新的;既有的不算)。不改輸入。 */
+  function planNote(note, pIdx, hIdx) {
+    const p = linkPoints(note && note.pointsUsed, pIdx);
+    const h = linkHerbs(note && note.formulaHerbs, hIdx);
+    const have = (k) => new Set(arr(note && note[k]));
+    const newOf = (k, list) => { const s = have(k); return list.filter((x) => !s.has(x)); };
+    return {
+      addPoints: newOf("acupointLinks", p.codes), addFormulas: newOf("formulaLinks", h.formulas), addHerbs: newOf("herbLinks", h.herbs),
+      unmatchedPoints: p.unmatched, ambiguousPoints: p.ambiguous, unmatchedHerbs: h.unmatched, ambiguousHerbs: h.ambiguous, herbSkipped: h.skipped,
+    };
+  }
+  /** 併集套用(只加不刪)。回傳新的 note。 */
+  function applyToNote(note, plan) {
+    const u = (a, b) => [...arr(a), ...arr(b).filter((x) => !arr(a).includes(x))];
+    return Object.assign({}, note, {
+      acupointLinks: u(note.acupointLinks, plan.addPoints),
+      formulaLinks: u(note.formulaLinks, plan.addFormulas),
+      herbLinks: u(note.herbLinks, plan.addHerbs),
+    });
+  }
+  /** 全部病例 → {rows:[{caseId, noteId, plan}], totals} ;只列有東西要加或有對不到的 */
+  function planAll(cases, pIdx, hIdx) {
+    const rows = [];
+    const totals = { notes: 0, notesChanged: 0, points: 0, formulas: 0, herbs: 0, unmatched: 0 };
+    for (const c of arr(cases)) {
+      for (const n of arr(c && c.soapNotes)) {
+        totals.notes++;
+        const plan = planNote(n, pIdx, hIdx);
+        const adds = plan.addPoints.length + plan.addFormulas.length + plan.addHerbs.length;
+        const misses = plan.unmatchedPoints.length + plan.unmatchedHerbs.length + plan.ambiguousPoints.length + plan.ambiguousHerbs.length;
+        if (adds) totals.notesChanged++;
+        totals.points += plan.addPoints.length; totals.formulas += plan.addFormulas.length; totals.herbs += plan.addHerbs.length; totals.unmatched += misses;
+        if (adds || misses || plan.herbSkipped) rows.push({ caseId: c.id, noteId: n.id, visitDate: str(n.visitDate), plan });
+      }
+    }
+    return { rows, totals };
+  }
+  function applyAll(cases, planned) {
+    const byNote = new Map(planned.rows.map((r) => [r.caseId + "\u0000" + r.noteId, r.plan]));
+    return arr(cases).map((c) => {
+      let changed = false;
+      const notes = arr(c.soapNotes).map((n) => {
+        const p = byNote.get(c.id + "\u0000" + n.id);
+        if (!p || !(p.addPoints.length + p.addFormulas.length + p.addHerbs.length)) return n;
+        changed = true;
+        return applyToNote(n, p);
+      });
+      return changed ? Object.assign({}, c, { soapNotes: notes }) : c;
+    });
+  }
+
+  const api = { compact, buildPointIndex, linkPoints, buildHerbIndex, linkHerbs, planNote, applyToNote, planAll, applyAll };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else global.AcuTingAutoLink = api;
+})(typeof window !== "undefined" ? window : globalThis);
