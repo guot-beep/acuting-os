@@ -8781,3 +8781,17 @@ details.case-tag-bar[open] .case-tag-summary { padding-bottom: 0.35rem; border-b
 }
 /* 「尚未記錄 / 未填」那一行的按鈕用小尺寸,不要比內容還搶眼 */
 .case-notyet button, .case-info-missing button { font-size: 0.8rem; padding: 0.15rem 0.6rem; min-height: 0; }
+
+/* ── 版面第二輪(2026-12-01):今日診前單 ── */
+details.ps-drafts > .ps-drafts-summary { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 0.6rem; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: #7a5410; }
+details.ps-drafts > .ps-drafts-summary::-webkit-details-marker { display: none; }
+details.ps-drafts > .ps-drafts-summary::after { content: "展開 ▾"; font-size: 0.78rem; font-weight: 600; color: var(--accent); }
+details.ps-drafts[open] > .ps-drafts-summary::after { content: "收起 ▴"; color: var(--muted); }
+.ps-drafts-summary small { font-weight: 400; color: var(--muted); font-size: 0.76rem; }
+.ps-drafts-count { font-weight: 600; color: var(--ink); font-size: 0.82rem; flex: 1 1 auto; }
+.ps-sum-hi { color: var(--warn); }
+details.ps-drafts:not([open]) { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.ps-card { position: relative; }
+.ps-card.is-next { border-left-color: var(--accent); box-shadow: 0 0 0 2px rgba(46, 106, 150, 0.18), var(--shadow-soft); }
+.ps-next-badge { position: absolute; top: -0.6rem; right: 0.8rem; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.55rem; border-radius: 999px; letter-spacing: 0.04em; }
+@media print { .ps-next-badge { display: none; } details.ps-drafts > .ps-drafts-summary::after { content: none; } }

@@ -165,7 +165,10 @@ check("preceptor 問題排第一", DR.ask[0].text === "虛構問題", DR.ask);
 check("病況(事實)跟草稿是分開的欄位", Array.isArray(ds.conditions) && !ds.conditions.some((c) => /虛構計畫|虛構湯/.test(c.text)));
 const uiSrc = fs.readFileSync(path.join(ROOT, "js/preshift-ui.js"), "utf8");
 check("畫面:草稿區標「草稿」「不是決定」且每行印出處", /class="ps-drafts"/.test(uiSrc) && /不是決定/.test(uiSrc) && /出處:\$\{esc\(x\.source\)\}/.test(uiSrc));
-check("畫面:病歷資料與草稿是兩個區塊", /function chartHtml/.test(uiSrc) && /function draftsHtml/.test(uiSrc) && /\$\{chartHtml\(s\)\}\s*\$\{draftsHtml\(s\)\}/.test(uiSrc));
+check("畫面:病歷資料與草稿是兩個區塊", /function chartHtml/.test(uiSrc) && /function draftsHtml/.test(uiSrc) && /\$\{chartHtml\(s\)\}\s*\$\{draftsHtml\(s, e\.id\)\}/.test(uiSrc));
+check("草稿區預設收起,但高風險問題數寫在摘要列(收起也看得到)", /<details class="ps-drafts"/.test(uiSrc) && /ps-sum-hi/.test(uiSrc) && /x\.level === "high"/.test(uiSrc));
+check("列印前草稿全部展開(按鈕與 Ctrl+P 都是)", /beforeprint/.test(uiSrc) && /d\.open = true; \}\); window\.print\(\)/.test(uiSrc));
+check("只有今天才標「下一位」(第一位還沒勾完成的)", /date === today\(\) \? \(\(entries\.find\(\(e\) => !e\.done\)/.test(uiSrc));
 
 // ── 4c. 貼上排程(Claude 給日期 + 時間 + 代號 → 她貼上 → 預覽 → 加入)。全部虛構代號 ──
 const schedCases = [

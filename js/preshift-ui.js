@@ -37,6 +37,7 @@
 
   let date = "", q = "", addTime = "", msg = { text: "", ok: true };
   const openNotes = new Set();   // 哪幾位的心得框是打開的
+  const openDraftKeys = new Set();   // 哪幾位的草稿區是打開的(預設收起)
   const drafts = {};             // 還沒存的心得(重畫畫面時不要把她打的字吃掉)
 
   function run(op, okText) {
@@ -109,7 +110,7 @@
     </section>`;
   }
   // 3–7:草稿(依上次 SOAP + 規則整理,不是決定)。每一行都寫出處。
-  function draftsHtml(s) {
+  function draftsHtml(s, key) {
     const D = s.drafts;
     const block = (n, title, list, empty) => `<div class="ps-sub">${n} ${esc(title)}</div>${list.length
       ? `<ul class="ps-draft-list">${list.map((x) => `<li class="${x.level === "high" ? "ps-d-high" : x.level === "low" ? "ps-d-low" : ""}"><span>${x.warn ? "⚠ " : ""}${esc(x.text)}</span><small>出處:${esc(x.source)}</small></li>`).join("")}</ul>`
@@ -117,13 +118,23 @@
     const pts = D.points.length
       ? `<div class="ps-sub">5 要扎的穴位</div><div class="ps-pointchips">${D.points.map((p) => `<span class="ps-pt${p.warn ? " is-warn" : ""}" title="${attr(p.source)}">${p.warn ? "⚠ " : ""}${esc(p.text)}</span>`).join("")}</div><small class="ps-src">出處:${esc(D.points[0].source)}(延續上次)</small>${D.pointsRaw ? `<pre class="ps-pointsraw" aria-label="上次用穴原文">${esc(D.pointsRaw)}</pre>` : ""}`
       : `<div class="ps-sub">5 要扎的穴位</div><div class="ps-last-empty">上次 SOAP 沒有記錄用穴。</div>`;
-    if (!s.last) return `<section class="ps-drafts" aria-label="草稿">
-      <h5>草稿 <small>Draft · 不是決定,看診時再確認</small></h5>
+    // 版面第二輪(2026-12-01):8 位病人每張都攤開草稿,手機上要滑很久 → 預設收起,摘要列顯示數量;
+    // 高風險問題的數量用警示色寫在摘要列,收起時也看得到(安全提醒不能被摺疊藏掉)。開合記在 openDraftKeys。
+    const hi = D.problems.filter((x) => x.level === "high").length;
+    const sumBits = [
+      D.ask.length ? `要問 ${D.ask.length}` : "",
+      hi ? `<b class="ps-sum-hi">⚠ 可能問題 ${hi}</b>` : (D.problems.length ? `可能問題 ${D.problems.length}` : ""),
+      s.last && D.points.length ? `穴位 ${D.points.length}` : "",
+      s.last && D.suggestions.length ? `建議 ${D.suggestions.length}` : "",
+      s.last && D.herbs.length ? `中藥 ${D.herbs.length}` : "",
+    ].filter(Boolean).join(" · ");
+    const isOpen = key && openDraftKeys.has(key);
+    const head = `<summary class="ps-drafts-summary"><span>草稿 <small>依上次 SOAP 整理,不是決定</small></span><span class="ps-drafts-count">${sumBits || "沒有可延續的內容"}</span></summary>`;
+    if (!s.last) return `<details class="ps-drafts" aria-label="草稿" data-ps-draftkey="${attr(key || "")}"${isOpen ? " open" : ""}>${head}
       ${block(3, "本次要問", D.ask, "病歷文字裡沒有找到要特別確認的事。")}
       <div class="ps-last-empty">還沒有 SOAP —— 初診,4–7 沒有可以延續的內容。</div>
-    </section>`;
-    return `<section class="ps-drafts" aria-label="草稿">
-      <h5>草稿 <small>Draft · 依上次 SOAP 整理,不是決定,看診時再確認</small></h5>
+    </details>`;
+    return `<details class="ps-drafts" aria-label="草稿" data-ps-draftkey="${attr(key || "")}"${isOpen ? " open" : ""}>${head}
       ${block(3, "本次要問", D.ask, "上次沒有留下要追蹤的問題。")}
       ${block(4, "可能遇到的問題", D.problems, s.interaction && s.interaction.drugs.some((x) => x.section === "pharmDrugs")
         ? `沒有從病人旗標 × 穴位卡注意事項對到的問題;用藥 × 上次處方:${window.AcuTingInteractionCheck.noHitText(s.interaction.comparedA)}`
@@ -131,13 +142,13 @@
       ${pts}
       ${block(6, "建議", D.suggestions, "上次沒有填治則、計畫或醫囑。")}
       ${block(7, "中藥處方(延續上次)", D.herbs, "上次沒有開藥。")}
-    </section>`;
+    </details>`;
   }
   function notesListHtml(list) {
     return list.length ? `<ol class="ps-notes">${list.map((n) => `<li><time>${esc(fmtStamp(n.createdAt))}</time><p>${esc(n.text)}</p></li>`).join("")}</ol>` : "";
   }
 
-  function entryHtml(e) {
+  function entryHtml(e, isNext) {
     const c = caseById(e.caseId);
     const data = store.data();
     const notes = P.caseNotes(data, e.caseId);
@@ -149,7 +160,8 @@
     const s = summary(c);
     const open = openNotes.has(e.id);
     const flags = s.attention.filter((a) => a.level === "flag").length;
-    return `<article class="ps-card${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}" data-ps-entry="${attr(e.id)}">
+    return `<article class="ps-card${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}${isNext ? " is-next" : ""}" data-ps-entry="${attr(e.id)}">
+      ${isNext ? `<span class="ps-next-badge">下一位</span>` : ""}
       <div class="ps-row1">
         <label class="ps-check" title="完成 Done"><input type="checkbox" data-ps-done="${attr(e.id)}" ${e.done ? "checked" : ""} aria-label="完成"><span></span></label>
         <input type="time" class="ps-time-input" value="${attr(e.time)}" data-ps-time="${attr(e.id)}" aria-label="時間">
@@ -160,7 +172,7 @@
       <div class="ps-lastvisit">上次就診 <b>${esc(s.lastVisit || "—")}</b>${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""} · 共 ${s.visits} 診
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
       ${chartHtml(s)}
-      ${draftsHtml(s)}
+      ${draftsHtml(s, e.id)}
       <div class="ps-actions">
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例 / 寫 SOAP</button>
         <button type="button" class="ghost" data-ps-togglenote="${attr(e.id)}" aria-expanded="${open}">心得${notes.length ? `(${notes.length})` : ""}</button>
@@ -271,6 +283,7 @@
     }
     const entries = P.dayEntries(data, date);
     const done = entries.filter((e) => e.done).length;
+    const nextId = date === today() ? ((entries.find((e) => !e.done) || {}).id || "") : "";   // 只有今天標「下一位」
     const d = new Date(date + "T12:00:00");
     const flagged = entries.filter((e) => { const c = caseById(e.caseId); return c && summary(c).attention.some((a) => a.level === "flag"); }).length;
     const dayNoteList = P.dayNotes(data, date);
@@ -296,7 +309,7 @@
       ${importHtml()}
       ${pickerHtml()}
       <div class="ps-list">
-        ${entries.length ? entries.map(entryHtml).join("") : `<div class="case-empty">這天還沒有排病人。用上面的搜尋框加入要看的病例,時間可以先留空。</div>`}
+        ${entries.length ? entries.map((e) => entryHtml(e, e.id === nextId)).join("") : `<div class="case-empty">這天還沒有排病人。用上面的搜尋框加入要看的病例,時間可以先留空。</div>`}
       </div>
       <section class="ps-daynote" aria-label="當天心得">
         <h4>當天心得 Shift notes</h4>
@@ -313,7 +326,8 @@
     el.querySelectorAll("[data-ps-day]").forEach((b) => b.addEventListener("click", () => {
       const n = Number(b.dataset.psDay); date = n === 0 ? today() : shiftDate(date, n); msg = { text: "", ok: true }; render();
     }));
-    el.querySelector("#psPrint")?.addEventListener("click", () => window.print());
+    // 列印:草稿區全部展開再印(收起的 <details> 印不出內容)
+    el.querySelector("#psPrint")?.addEventListener("click", () => { root().querySelectorAll("details.ps-drafts").forEach((d) => { d.open = true; }); window.print(); });
     const qEl = el.querySelector("#psQ");
     if (qEl) {
       const refresh = () => { q = qEl.value; const box = root().querySelector("#psHits"); if (box) { box.innerHTML = hitsHtml(); wireHits(box); } };
@@ -323,6 +337,7 @@
     el.querySelector("#psAddTime")?.addEventListener("change", (ev) => { addTime = ev.target.value; });
     wireHits(el);
     wireImport(el);
+    el.querySelectorAll("details.ps-drafts[data-ps-draftkey]").forEach((d) => d.addEventListener("toggle", () => { const k = d.dataset.psDraftkey; if (!k) return; if (d.open) openDraftKeys.add(k); else openDraftKeys.delete(k); }));
     el.querySelectorAll("[data-ps-time]").forEach((inp) => inp.addEventListener("change", () => {
       run((d) => P.setTime(d, date, inp.dataset.psTime, inp.value), "時間已更新"); render();
     }));
@@ -389,6 +404,8 @@
     }));
   }
 
+  // 瀏覽器自己的列印(Ctrl+P)也先把草稿區展開
+  window.addEventListener("beforeprint", () => { document.querySelectorAll("#preshiftApp details.ps-drafts").forEach((d) => { d.open = true; }); });
   const onRoute = () => { if (window.location.hash === "#ws/preshift") { store.load(); render(); } };
   window.addEventListener("hashchange", onRoute);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onRoute); else onRoute();
