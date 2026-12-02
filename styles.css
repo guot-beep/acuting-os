@@ -8810,3 +8810,33 @@ details.ps-drafts:not([open]) { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 #modalitiesPerformedOptions label { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.08rem 0.45rem; border: 1px solid var(--line-strong, var(--line)); border-radius: 999px; font-size: 0.8rem; background: var(--panel); cursor: pointer; line-height: 1.3; }
 #modalitiesPerformedOptions label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: #fff; }
 #modalitiesPerformedOptions input { margin: 0; width: 0.9rem; height: 0.9rem; }
+
+/* ── 病例頁結構(2026-12-01):重點卡 → 就診紀錄 → 病例資料 → 分析與追蹤 ── */
+.case-key { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0.75rem; margin: 0 0 1rem; }
+.case-key-col { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.85rem; box-shadow: var(--shadow-soft); min-width: 0; }
+.case-key-col h4 { margin: 0 0 0.45rem; font-size: 0.92rem; color: var(--accent-dark); display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: baseline; }
+.case-key-col h4 small { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.case-key-att { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.88rem; }
+.case-key-att li { padding: 0.3rem 0.5rem; border-radius: 8px; line-height: 1.4; overflow-wrap: anywhere; }
+.case-key-att li small { display: block; font-size: 0.75rem; opacity: 0.85; }
+.case-key-att .is-flag { background: #fbe9e4; color: var(--warn); font-weight: 600; }
+.case-key-att .is-mention { background: var(--tier-focus-soft, #f8ecd2); color: #7a5410; }
+.case-key-att .is-maybe { background: var(--surface-2, #f7f9fc); color: var(--muted); border: 1px dashed var(--line); }
+.case-key-none { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.case-key-last { margin: 0; display: grid; gap: 0.25rem; font-size: 0.88rem; }
+.case-key-last > div { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 0.5rem; }
+.case-key-last dt { color: var(--muted); font-size: 0.8rem; padding-top: 0.1rem; }
+.case-key-last dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.case-key-pt { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; border: 1px solid var(--line-strong, var(--line)); border-radius: 6px; padding: 0 0.35rem; margin: 0 0.2rem 0.2rem 0; background: var(--surface-2, #f7f9fc); }
+.case-key-pt.is-warn { border-color: var(--warn); color: var(--warn); font-weight: 700; }
+.case-sec-head { margin-top: 1.1rem; }
+details.case-analysis { margin: 1rem 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 0.55rem 0.8rem; }
+details.case-analysis > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; }
+details.case-analysis > summary::-webkit-details-marker { display: none; }
+details.case-analysis > summary::after { content: "展開 ▾"; margin-left: auto; font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+details.case-analysis[open] > summary::after { content: "收起 ▴"; color: var(--muted); }
+details.case-analysis > summary small { color: var(--muted); font-size: 0.8rem; }
+details.case-analysis[open] > summary { margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px dashed var(--line); }
+@media (max-width: 760px) { .case-key { grid-template-columns: 1fr; } }
+.soap-missing { margin-top: 0.5rem; font-size: 0.78rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 0.35rem; }
+.soap-missing small { font-weight: 700; margin-right: 0.3rem; }

@@ -10255,13 +10255,25 @@ function renderClinicalCaseDetail(item) {
       </div>
     </div>
     <nav class="case-jump" aria-label="跳到病歷段落">
+      <button type="button" class="ghost" data-case-jump="caseSecKey">重點</button>
       <button type="button" data-case-jump="caseSecSoap">就診紀錄 SOAP · ${notes.length}</button>
       <button type="button" class="ghost" data-case-jump="caseSecInfo">病例資料</button>
+      <button type="button" class="ghost" data-case-jump="caseSecAnalysis">分析與追蹤</button>
       ${emptySec.outcome ? "" : `<button type="button" class="ghost" data-case-jump="caseSecOutcome">成效追蹤</button>`}
       ${emptySec.meds ? "" : `<button type="button" class="ghost" data-case-jump="caseSecMeds">用藥</button>`}
       ${emptySec.notes ? "" : `<button type="button" class="ghost" data-case-jump="caseSecPreshiftNotes">心得</button>`}
     </nav>
     ${renderPatientHeaderBar(item)}
+    ${renderCaseKeyCard(item)}
+    ${/* 就診紀錄(2026-12-01 版面):最常看的,從頁尾搬到重點卡下面 */""}
+    <div class="timeline-head" id="caseSecSoap">
+      <strong>就診紀錄 SOAP</strong>
+      <small class="timeline-date">${notes.length} 診</small>
+    </div>
+    <div class="soap-timeline">
+      ${notes.length ? notes.map(renderSoapNoteCard).join("") : `<div class="case-empty">尚未有 SOAP note。點「+ 今天就診」開始第一診。</div>`}
+    </div>
+    <div class="timeline-head case-sec-head"><strong>病例資料</strong></div>
     ${/* 病例資料:有填的才佔一格,沒填的收成一行「未填:…」(修正:2026-12-01「Hide empty sections」——
          手機上 12 格大多是「—」)。沒填 ≠ 沒有:所以明寫「未填」,不是直接消失。
          病程 = 發病時間 / 病程 / 病程型態合成一行(它們本來就一起讀)。 */""}
@@ -10287,25 +10299,23 @@ function renderClinicalCaseDetail(item) {
     })()}
     ${renderCaseTags(item)}
     ${notYetHtml}
-    ${renderCaseReflection(item)}
-    ${renderVisitBrief(item, notes)}
-    ${renderCareReadinessPanel(item, notes)}
-    ${emptySec.outcome ? "" : `<span class="case-jump-anchor" id="caseSecOutcome"></span>${renderOutcomeTrackingPanel(item)}`}
     <span class="case-jump-anchor" id="caseSecMeds"></span>
+    ${/* 用藥與交互檢查是安全資訊:不收進「分析」,留在病例資料下面一直看得到 */""}
     ${renderInteractionCheckCard(item)}
     ${emptySec.meds ? "" : renderAgentExposuresPanel(item)}
     ${emptySec.env ? "" : renderEnvironmentalExposuresPanel(item)}
-    ${renderCaseSwimlanes(item, [...notes].reverse())}
-    ${renderCaseTimeline(notes)}
     ${/* 藥櫃(D36):只有看診地點「自家」的病例會出現(Bastyr / 外部診所走他們的藥房) */""}
     ${window.AcuTingHerbInventoryUI ? AcuTingHerbInventoryUI.caseRxHtml(item) : ""}
-    <div class="timeline-head" id="caseSecSoap">
-      <strong>SOAP Timeline</strong>
-      <small class="timeline-date">${notes.length} notes</small>
-    </div>
-    <div class="soap-timeline">
-      ${notes.length ? notes.map(renderSoapNoteCard).join("") : `<div class="case-empty">尚未有 SOAP note。點「新增 SOAP」開始第一診。</div>`}
-    </div>
+    ${/* 分析與追蹤(2026-12-01 版面):上次以來 / 照護完整度 / 成效 / 泳道 / 時間軸 —— 大多是空的或偶爾看,收成一個可展開區 */""}
+    <details class="case-analysis" id="caseSecAnalysis"${window.__caseAnalysisOpen ? " open" : ""}>
+      <summary><strong>分析與追蹤</strong><small>上次以來 · 照護完整度 · 成效追蹤 · 病程泳道 · 時間軸</small></summary>
+      ${renderCaseReflection(item)}
+      ${renderVisitBrief(item, notes)}
+      ${renderCareReadinessPanel(item, notes)}
+      ${emptySec.outcome ? "" : `<span class="case-jump-anchor" id="caseSecOutcome"></span>${renderOutcomeTrackingPanel(item)}`}
+      ${renderCaseSwimlanes(item, [...notes].reverse())}
+      ${renderCaseTimeline(notes)}
+    </details>
     ${/* 診前單心得(2026-11-20):Ting 在今日診前單寫的心得,帶時間排在病例最後面(只讀,存在診前單那一本) */""}
     ${window.AcuTingPreshiftUI ? AcuTingPreshiftUI.caseNotesHtml(item) : ""}
   `;
@@ -10319,8 +10329,13 @@ function renderClinicalCaseDetail(item) {
   if (window.AcuTingPreshiftUI) AcuTingPreshiftUI.wireCase(caseDetail);
   // 病歷很長(手機上 SOAP 在 3000px 以下):頂端一排跳轉。用按鈕不用 #錨點,錨點會被 #ws/ 路由吃掉。
   caseDetail.querySelectorAll("[data-case-jump]").forEach((b) => b.addEventListener("click", () => {
-    document.getElementById(b.dataset.caseJump)?.scrollIntoView({ block: "start" });
+    const el = document.getElementById(b.dataset.caseJump);
+    // 目標在收起的「分析與追蹤」裡(或就是它)→ 先打開再捲過去
+    const det = el && (el.matches("details") ? el : el.closest("details"));
+    if (det && !det.open) det.open = true;
+    el?.scrollIntoView({ block: "start" });
   }));
+  caseDetail.querySelector("#caseSecAnalysis")?.addEventListener("toggle", (e) => { window.__caseAnalysisOpen = e.currentTarget.open; });
   caseDetailFlash = "";   // 一次性提示:畫過就清掉
   // Phase D: Meds & Supplements ledger (agentExposures[]) — add button opens
   // the dialog, row action buttons go through applyExposureChange (the only
@@ -10374,6 +10389,64 @@ function renderClinicalCaseDetail(item) {
  * 那一次都不會注意到。只印真的寫過的那幾問,沒寫的不留空列。 */
 // (CASE_REFLECTION_QUESTIONS 宣告已前移至檔頭 boot-order 區 ——
 //  renderCaseReflection 在首次 render 就會執行,留在這裡是 TDZ。)
+
+/* 重點卡(2026-12-01 Ting:「有架構的介面,重點一目了然」)。
+ * 病例頁最上面一張:左邊注意事項(旗標紅、文字提到黃、高風險的穴位 × 旗標),右邊上次就診做了什麼、下次要做什麼。
+ * 判斷全部借用今日診前單的 AcuTingPreshift.summarizeCase —— 同一套規則,兩個畫面不會講出不同的話;
+ * 這裡只畫、不改資料。模組沒載入就不畫(病例頁其他部分照常)。 */
+function renderCaseKeyCard(item) {
+  const P = window.AcuTingPreshift;
+  if (!P || typeof P.summarizeCase !== "function" || !item) return "";
+  let s;
+  try {
+    s = P.summarizeCase(item, {
+      today: localDateISO(),
+      caseSearch: window.AcuTingCaseSearch,
+      formulaName: (id) => resolveFormulaName(id),
+      pointCautions: (code) => {
+        const p = (typeof points !== "undefined" ? points : []).find((x) => String(x.code || "").toUpperCase() === code);
+        if (!p) return "";
+        const en = Array.isArray(p.pointCautionsEn) ? p.pointCautionsEn.join("\n") : String(p.pointCautionsEn || "");
+        return [p.cautions, en].filter(Boolean).join("\n");
+      },
+    });
+  } catch (e) {
+    return "";
+  }
+  const att = s.attention || [];
+  const hiProblems = ((s.drafts && s.drafts.problems) || []).filter((x) => x.level === "high");
+  const attHtml = (att.length || hiProblems.length)
+    ? `<ul class="case-key-att">${[
+        ...att.filter((a) => a.level === "flag").map((a) => `<li class="is-flag">⚠ ${escapeHtml(a.label)}</li>`),
+        ...hiProblems.map((x) => `<li class="is-flag">⚠ ${escapeHtml(x.text)}</li>`),
+        ...att.filter((a) => a.level === "mention").map((a) => `<li class="is-mention">⚑ ${escapeHtml(a.label)} <small>${escapeHtml(a.source)}提到,請核對</small></li>`),
+        ...att.filter((a) => a.level === "maybe").map((a) => `<li class="is-maybe">? ${escapeHtml(a.label)} <small>${escapeHtml(a.source)}:「${escapeHtml(a.snippet || "")}」可能是「沒有」</small></li>`),
+      ].join("")}</ul>`
+    : `<p class="case-key-none">沒有記錄的安全旗標或過敏 —— 不等於沒有,問診時仍要確認。</p>`;
+  const L = s.last;
+  const pts = (s.drafts && s.drafts.points) || [];
+  const row = (k, v) => (v ? `<div><dt>${escapeHtml(k)}</dt><dd>${v}</dd></div>` : "");
+  const lastHtml = !L
+    ? `<p class="case-key-none">還沒有 SOAP —— 初診。</p>`
+    : `<dl class="case-key-last">
+        ${row("證型", escapeHtml(L.pattern))}
+        ${row("穴位", pts.length ? pts.map((p) => `<span class="case-key-pt${p.warn ? " is-warn" : ""}">${p.warn ? "⚠ " : ""}${escapeHtml(p.text)}</span>`).join("") : escapeHtml(L.points))}
+        ${row("方藥", escapeHtml(L.herbs))}
+        ${row("計畫", escapeHtml(L.plan))}
+        ${row("下次", escapeHtml(L.followUp))}
+        ${row("問 preceptor", escapeHtml(L.askPreceptor))}
+      </dl>`;
+  return `<section class="case-key" id="caseSecKey" aria-label="重點">
+    <div class="case-key-col">
+      <h4>注意事項</h4>
+      ${attHtml}
+    </div>
+    <div class="case-key-col">
+      <h4>上次就診 <small>${escapeHtml(s.lastVisit || "—")}${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""} · 共 ${s.visits} 診${L && L.provider ? ` · ${escapeHtml(L.provider.replace(/^Provider:\s*/i, ""))}` : ""}</small></h4>
+      ${lastHtml}
+    </div>
+  </section>`;
+}
 
 function renderCaseReflection(item) {
   const rows = CASE_REFLECTION_QUESTIONS
@@ -10944,12 +11017,28 @@ function linkifyFormulaHerbs(value, fallback = "未填") {
 
 function renderSoapNoteCard(note) {
   const title = note.visitNumber ? `Visit ${note.visitNumber}` : "SOAP Note";
-  const linkedRecords = [
-    ...note.acupointLinks,
-    ...note.formulaLinks,
-    ...note.medicationLinks,
-    ...note.outcomeMetricLinks
-  ];
+  // 版面(修正:2026-12-01 Ting「重點一目了然,現在有點亂」):有填的才佔一格,沒填的收成最下面一行「未填:…」。
+  // 「Treatment record links」那格拿掉:它把穴位 / 方劑的內部代碼(formula.xxx)再印一次,跟上面的用穴、方藥重複。
+  const missing = [];
+  const has = (v) => (Array.isArray(v) ? v.length > 0 : String(v ?? "").trim() !== "");
+  const cell = (label, value, html) => (has(value) ? `<div><small>${escapeHtml(label)}</small><span>${html !== undefined ? html : escapeHtml(value)}</span></div>` : (missing.push(label.split(" ")[0]), ""));
+  const block = (letter, text, sub) => (has(text) ? soapBlock(letter, text, sub) : (missing.push(letter), ""));
+  const pointsText = note.pointsUsed || (note.acupointLinks || []).join("、");
+  const modalText = [note.technique, note.modalities, ...(note.modalitiesPerformed || []).map(resolveModalityName)].filter(Boolean).join(" · ");
+  const herbText = note.formulaHerbs || [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map((id) => (typeof autoLinkLabel === "function" ? autoLinkLabel(id) : id))].join("、");
+  const linkCell = (label, list) => (has(list) ? `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(formatNoteList(list))}</span></div>` : "");
+  const soapCells = [block("S", note.subjective, "主觀 Subjective"), block("O", note.objective, "客觀 Objective"), block("A", note.assessment, "評估 Assessment"), block("P", note.plan, "計畫 Plan")].join("");
+  const miniCells = [
+    cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),
+    cell("手法 Modalities", modalText),
+    cell("方藥 Formula / Herbs", herbText, linkifyFormulaHerbs(herbText)),
+    cell("生命徵象 Vitals", note.vitals),
+    cell("療效 Outcomes", note.outcomes),
+  ].join("");
+  const linkCells = [
+    linkCell("Western links", note.westernConditionLinks), linkCell("TCM disease links", note.easternDiseaseLinks),
+    linkCell("Pattern links", note.tcmPatternLinks), linkCell("Safety links", note.safetyFlagLinks), linkCell("Symptom links", note.symptomLinks),
+  ].join("");
   return `
     <article class="soap-note" id="soap-${escapeAttribute(note.id)}">
       <div class="timeline-head">
@@ -10962,50 +11051,28 @@ function renderSoapNoteCard(note) {
           <button class="ghost" type="button" data-checkout-soap="${escapeAttribute(note.id)}">結帳 Checkout</button>
         </div>
       </div>
-      <div class="soap-grid">
-        ${soapBlock("S", note.subjective, "主觀 Subjective")}
-        ${soapBlock("O", note.objective, "客觀 Objective")}
-        ${soapBlock("A", note.assessment, "評估 Assessment")}
-        ${soapBlock("P", note.plan, "計畫 Plan")}
-      </div>
+      ${soapCells ? `<div class="soap-grid">${soapCells}</div>` : ""}
       ${(note.tongueBody || note.tongueCoating || note.pulse) ? `
       <div class="tcm-dx-row">
-        <div><small>舌質 Tongue body</small><span>${escapeHtml(note.tongueBody || "—")}</span></div>
-        <div><small>舌苔 Coating</small><span>${escapeHtml(note.tongueCoating || "—")}</span></div>
-        <div><small>脈象 Pulse</small><span>${escapeHtml(note.pulse || "—")}</span></div>
+        ${cell("舌質 Tongue body", note.tongueBody)}
+        ${note.tongueCoating ? cell("舌苔 Coating", note.tongueCoating) : ""}
+        ${cell("脈象 Pulse", note.pulse)}
       </div>` : ""}
       ${(note.tcmPatternSelections?.length || note.tcmPattern || note.pathomechanism || note.treatmentPrinciple) ? `
       <div class="tcm-dx-row">
         ${note.tcmPatternSelections?.length ? `<div><small>證型 Pattern</small><span>${escapeHtml(formatPatternSelections(note.tcmPatternSelections))}</span></div>` : ""}
         ${note.tcmPattern ? `<div><small>證型/病機記錄 Dx notes</small><span>${escapeHtml(note.tcmPattern)}</span></div>` : ""}
-        <div><small>病機 Pathomechanism</small><span>${escapeHtml(note.pathomechanism || "—")}</span></div>
-        <div><small>治法 Tx principle</small><span>${escapeHtml(note.treatmentPrinciple || "—")}</span></div>
+        ${cell("病機 Pathomechanism", note.pathomechanism)}
+        ${cell("治法 Tx principle", note.treatmentPrinciple)}
       </div>` : ""}
+      ${/* 用穴 / 方藥:自由文字沒填時退回結構化連結(穴位代號、方劑卡名稱),不把內部 id 印出來 */""}
       <div class="clinical-mini-grid">
-        ${/* 自由文字沒填時退回結構化欄位 —— 用 picker 選了 SP6/ST36 卻沒有再
-             手打一次,這張卡過去會寫「用穴:未填」,而 acupointLinks 明明有值。
-             同一份程式碼在 Visit Brief 與泳道早就是這樣做的(見 renderVisitBrief
-             與 renderCaseSwimlanes),病歷卡沒跟上。「沿用上次治療」只填結構化
-             欄位,所以複診卡片幾乎必中。方藥同理:formulaLinks/herbLinks 是
-             id,先解析成名稱再顯示,不把內部 id 印在病歷卡上。 */""}
-        <div><small>用穴 Points</small><span>${linkifyPointsUsed(note.pointsUsed || (note.acupointLinks || []).join("、"))}</span></div>
-        <div><small>手法 Modalities</small><span>${escapeHtml([note.technique, note.modalities, ...(note.modalitiesPerformed || []).map(resolveModalityName)].filter(Boolean).join(" · ") || "未填")}</span></div>
-        <div><small>方藥 Formula / Herbs</small><span>${linkifyFormulaHerbs(note.formulaHerbs || [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map(resolveHerbName)].filter(Boolean).join("、"))}</span></div>
-        <div><small>生命徵象 Vitals</small><span>${escapeHtml(note.vitals || "—")}</span></div>
-        <div><small>療效 Outcomes</small><span>${escapeHtml(note.outcomes || "未填")}</span></div>
+        ${miniCells}
         ${formatNumericOutcomeMetrics(note).map(([label, val]) => `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(val)}</span></div>`).join("")}
       </div>
       ${renderLifestyleAdverseEventsView(note)}
       ${renderSoapExamView(note)}
-      <div class="soap-link-grid">
-        <div><small>Western links</small><span>${escapeHtml(formatNoteList(note.westernConditionLinks))}</span></div>
-        <div><small>TCM disease links</small><span>${escapeHtml(formatNoteList(note.easternDiseaseLinks))}</span></div>
-        <div><small>Pattern links</small><span>${escapeHtml(formatNoteList(note.tcmPatternLinks))}</span></div>
-        <div><small>Safety links</small><span>${escapeHtml(formatNoteList(note.safetyFlagLinks))}</span></div>
-        <div><small>Symptom links</small><span>${escapeHtml(formatNoteList(note.symptomLinks))}</span></div>
-        <div><small>Herb links</small><span>${escapeHtml(formatNoteList(note.herbLinks))}</span></div>
-        <div class="wide"><small>Treatment record links</small><span>${escapeHtml(formatNoteList(linkedRecords))}</span></div>
-      </div>
+      ${linkCells ? `<div class="soap-link-grid">${linkCells}</div>` : ""}
       ${(note.referralOrSupervisorQuestion) ? `
       <div class="tcm-dx-row">
         <div class="wide"><small>轉介/督導問題 Referral / supervisor question</small><span>${escapeHtml(note.referralOrSupervisorQuestion)}</span></div>
@@ -11016,6 +11083,7 @@ function renderSoapNoteCard(note) {
         ${note.reflection ? `<div><small>按語 Reflection</small><span>${escapeHtml(note.reflection)}</span></div>` : ""}
         ${note.ifIneffectivePlan ? `<div><small>若無效 If ineffective</small><span>${escapeHtml(note.ifIneffectivePlan)}</span></div>` : ""}
       </div>` : ""}
+      ${missing.length ? `<div class="soap-missing"><small>未填</small> ${escapeHtml(missing.join("、"))}</div>` : ""}
     </article>
   `;
 }
