@@ -1,3 +1,11 @@
+## 2026-12-03 — Ocean Flow UI preview
+
+```json
+{"date":"2026-12-03","branch":"codex/ocean-flow-ui","base":"9d56fa4a31025cbcc4aa1db72996619d1f9b996b","ui_commits":["eb12db5b","57623039","2ecc9b8f","3e5a7942"],"production_deployed":false,"preview":"http://localhost:8799/","data":"fictional local D1 only","report":"docs/ACUTING_OCEAN_FLOW_UI_REDESIGN.md","next":"knowledge-card reading UI; preserve private backlinks and Q&A","unmeasured":["acupoint_page_anchors: pdftotext unavailable","full English-only and AA acceptance"]}
+```
+
+依 Ting 本輪 AGENTS 同步本檔；團隊現況仍以 `AI_TEAM_HANDOFF.md` 為入口。沒有改醫學內容、schema、臨床同步或 Claude Phase C 資料層。
+
 ## 2026-09-09 給 Codex(審閱者)的交接 — 五天派工 A–E 一天落地 + 三裁定執行
 
 - main 落地序:A 3c85b7df → C 4e286c39 → B 8a3b2ba9 → D bf50aac0 → 日報 b8f7f1c8;09-09 三裁定與內容批次在 `claude/d12-d14`(對抗式審查與 CI 後落 main,SHA 見 PROJECT_LOG 頂端)。

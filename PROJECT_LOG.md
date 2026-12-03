@@ -1,3 +1,10 @@
+# 2026-12-03 — Codex Ocean Flow 第一批與 Phase B UI（獨立分支預覽）
+- 做了什麼：`codex/ocean-flow-ui` 基底 `9d56fa4a`；首頁/導覽 `eb12db5b`、B1/B2/B3 UI `57623039`、響應式修正 `2ecc9b8f` / `3e5a7942`；未部署。
+- 數字：學習來源 24 列 → 1 列 + 23 收合；本機虛構病例 8→8、SOAP 24→25（存檔測試）；醫學內容與 D1 schema 異動 0。
+- 驗證原文：`Interaction audit passed.`；`validate-preshift: 143 PASS / 0 FAIL`；手機診前單 client/scroll：375px=360/360、390px=375/375。其他本輪驗證與截圖見 `docs/ACUTING_OCEAN_FLOW_UI_REDESIGN.md`。
+- 已知未解：正式站仍舊版；完整英語模式/全站 AA 驗收待續；ratchet 的 acupoint_page_anchors 因缺 pdftotext 未量測；不把這項報綠。
+- 下一步：依 Ting「弄完就繼續 uiux 改版」續做知識卡閱讀；保留私有病例/Q&A 反向連結與 Claude keep-both、Phase C 資料模組。
+
 # 2026-12-02(晚上)— 修 bug:打到一半的字被洗掉、月誌與義診兩台互蓋
 
 **MEASURED TREE: claude/phase-a,基底 origin/main @ de0926ed**
@@ -42,6 +49,7 @@
 
 - 提示文字、註解、測試裡的範例代號與編號統一成 `XAA` / `PT-000000` 這類虛構值,行為不變。
 - 新增 `scripts/check-added-patient-codes.js`:推送前比對新增的行與 commit 訊息;名單只在執行時從本機讀,程式本身不含真資料,也沒有白名單。
+
 
 # 2026-12-02(晚上)— 修 bug:筆記上雲會弄丟文字(A5,線上從 9aeed0b2 起)
 

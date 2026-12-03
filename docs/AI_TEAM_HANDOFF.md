@@ -38,7 +38,7 @@
 |---|---|---|
 | **Ting** | 臨床需求、產品方向、美感選擇、最終決策、按 confirm() | — |
 | **Claude** | 核心系統架構、臨床資料整合、功能整合、Phase A 收尾與驗收、Phase B/C(經 Ting 核准後) | **不碰 UI**(Ting 2026-12-02:「他會大改介面所以你不碰ui」)。新功能只做資料層 / 規則 / 驗證器 / 儲存,畫面交給 Codex。例外只有 B1 學習佇列那一頁(Ting 同日選「先上線,Codex 再改樣式」),之後不再新增畫面 |
-| **Codex** | Ocean Flow UI/UX:視覺、排版、資訊架構、導覽、響應式、操作效率(三批,見 §3);**2026-12-02 起額度用完,約三天後下午恢復**,工作區未提交改動先原樣保留 | 臨床資料結構、醫學內容、D1 schema / `src/**` 儲存邏輯、安全規則與閘門、病人識別規則、`js/clinical-*.js`、`js/cloud-mirror.js`、validators 的判準 |
+| **Codex** | Ocean Flow UI/UX:視覺、排版、資訊架構、導覽、響應式、操作效率；2026-12-03 已恢復工作，第一批與 B1/B2/B3 畫面在獨立分支，接續知識卡閱讀 | 臨床資料結構、醫學內容、D1 schema / `src/**` 儲存邏輯、安全規則與閘門、病人識別規則、`js/clinical-*.js`、`js/cloud-mirror.js`、validators 的判準 |
 | **SOL** | 醫學研究、成效量表、辨證 illness scripts、clinical reasoning、能力評估框架、穴位別名與代碼來源研究、產品策略、UI/UX 獨立審查、Claude 與 Codex 交叉驗收、派工規劃 | 不直接推 main |
 
 ## 2. 分支 / worktree
@@ -70,18 +70,18 @@
 | 項 | 誰 | 狀態 |
 |---|---|---|
 | Phase A 資料完整性與安全驗收 | Claude | **紀錄已寫**:`docs/audits/PHASE_A_ACCEPTANCE_2026-12-02.md`(A1–A7 每項閘門、條數、瀏覽器驗了什麼、沒驗到什麼、安全面);驗收中補了 A6 的閘門 `test-home-backup-tile`(22 條)。剩線上目視(§7)要 Ting |
-| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-02 早上掃描:本機已有 `codex/ocean-flow-ui` worktree(`~/.codex/worktrees/ocean-flow-ui`),從 `60831419` 開出,零提交;**下午已有未提交改動**(app.js `renderHomeQuickGrid`、index.html 頂端導覽、styles.css 中段、新圖 `assets/ocean-flow-brand.png`);origin 上還沒有這支 |
+| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-03：基底已同步 `9d56fa4a`；UI commits `eb12db5b` / `57623039`，平板手機修正 `2ecc9b8f` / `3e5a7942`。本機 8799 虛構資料預覽；Before/After、驗證、限制見 `ACUTING_OCEAN_FLOW_UI_REDESIGN.md`。未進 main、未部署 |
 | Phase B(Ting 2026-12-02「核准 Phase B」) | Claude | **B1 學習佇列已上 main**(`881dd6e7`);**B3 資料層已做**(`js/deep-study.js`,畫面等 Codex,見下方「給 Codex」);**B2 資料層已做**(Ting 選「SOAP 加前後欄位」:SOAP `prePostScores`、投影表 `visit_prepost_scores`、`js/prepost.js`;表單輸入框等 Codex) |
 
-### 尚未開始
+### UI 後續 / 其他待辦
 
 | 項 | 誰 | 前提 |
 |---|---|---|
 | A4 第二批:權威穴位代碼 / 別名對照 | SOL 研究 → Claude 實作 | SOL 交對照來源 |
-| B2 前後分數的**輸入框與顯示** | Codex | 資料層已就緒(見下方「給 Codex:B2」) |
-| B3 ★ 病例深入研究框的**畫面** | Codex | 資料層已就緒(`window.AcuTingDeepStudy`) |
+| B2 前後分數的**輸入框與顯示** | Codex | `57623039` 已接上 SOAP 輸入、草稿恢復、存檔與診前單同診編輯；瀏覽器驗過 0/空白/越界/重複指標；未部署 |
+| B3 ★ 病例深入研究框的**畫面** | Codex | `57623039` 已接上六項原文反思、各診推理/預測與現有編輯入口；不代寫反思；未部署 |
 | Phase C 的**畫面**(C1 篩選 / 並列比較、C2 SOAP 依地點預設展開、C3 月誌代表病例候選) | Codex | 資料層已就緒(Ting 2026-12-02「核准 Phase C」,見下方「給 Codex:Phase C」) |
-| Ocean Flow 第二批(知識卡、搜尋、閱讀)、第三批(Outreach、月誌、Practice Audit、手機平板) | Codex | 第一批驗收後 |
+| Ocean Flow 第二批(知識卡、搜尋、閱讀)、第三批(Outreach、月誌、Practice Audit、手機平板) | Codex | Ting 2026-12-03「弄完就繼續 uiux 改版」：第一批推分支後直接續作；合併/部署仍另行驗收 |
 
 ## 4. 禁止修改範圍(所有 AI)
 
