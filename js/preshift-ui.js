@@ -160,6 +160,7 @@
     const s = summary(c);
     const open = openNotes.has(e.id);
     const flags = s.attention.filter((a) => a.level === "flag").length;
+    const dayVisits = (c.soapNotes || []).filter((n) => n.visitDate === date);
     return `<article class="ps-card${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}${isNext ? " is-next" : ""}" data-ps-entry="${attr(e.id)}">
       ${isNext ? `<span class="ps-next-badge">下一位</span>` : ""}
       <div class="ps-row1">
@@ -173,6 +174,7 @@
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
       ${chartHtml(s)}
       ${draftsHtml(s, e.id)}
+      ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">前後分數 / 編輯 ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button>`).join("")}
       <div class="ps-actions">
         <button type="button" data-ps-soap="${attr(c.id)}">寫今天 SOAP</button>
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例</button>
@@ -365,6 +367,15 @@
       render();
     });
     el.querySelectorAll("[data-ps-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.psOpen)));
+    el.querySelectorAll("[data-ps-edit-visit]").forEach((b) => b.addEventListener("click", () => {
+      const note = caseById(b.dataset.psCase)?.soapNotes.find((n) => n.id === b.dataset.psEditVisit);
+      if (!note) return;
+      openCase(b.dataset.psCase);
+      if (typeof openSoapEditor === "function") {
+        openSoapEditor(note);
+        document.querySelector(".soap-prepost")?.scrollIntoView({ block: "start" });
+      }
+    }));
     // 「寫今天 SOAP」(2026-12-01 整合):直接開這位病人的新 SOAP(上次內容照樣帶入),不用先找病例再按「今天就診」
     el.querySelectorAll("[data-ps-soap]").forEach((b) => b.addEventListener("click", () => {
       openCase(b.dataset.psSoap);

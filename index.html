@@ -28,7 +28,7 @@
         <a href="#ws/cases" data-mode-text data-bilingual="臨床" data-english="Clinical">臨床</a>
         <a href="#ws/acu" data-mode-text data-bilingual="知識" data-english="Knowledge">知識</a>
         <a href="#ws/outreach" data-mode-text data-bilingual="義診" data-english="Outreach">義診</a>
-        <a href="#ws/journal" data-mode-text data-bilingual="學習" data-english="Learning">學習</a>
+        <a href="#ws/learn" data-mode-text data-bilingual="學習" data-english="Learning">學習</a>
       </nav>
     </header>
 
@@ -124,14 +124,14 @@
           <div>
             <p class="eyebrow">My Clinical Notes · 筆記進出</p>
             <h2 data-mode-text data-bilingual="把「我的臨床筆記」帶出去 / 帶進來" data-english="Move &quot;My Clinical Notes&quot; in and out">把「我的臨床筆記」帶出去 / 帶進來</h2>
-            <p data-mode-text data-bilingual="上課時寫在卡片上的筆記只存在你當下這個瀏覽器裡。匯出成一個 JSON 檔帶走，回到網站（或換一台裝置、換一個 port）再匯入，筆記就跟著過去。這一層不上傳、不進資料庫、不混入有來源的內容。" data-english="Notes written on cards live only in the browser you wrote them in. Export one JSON file, then import it on the website (or on another device or port) to carry them across. Nothing is uploaded, nothing enters the sourced database.">上課時寫在卡片上的筆記只存在你當下這個瀏覽器裡。匯出成一個 JSON 檔帶走，回到網站（或換一台裝置、換一個 port）再匯入，筆記就跟著過去。這一層不上傳、不進資料庫、不混入有來源的內容。</p>
+            <p data-mode-text data-bilingual="查看下方目前的存放與同步狀態。匯出私人筆記備份，或匯入另一台裝置的筆記；個人筆記與具來源的醫學知識分開保存。" data-english="Check the current storage and sync status below. Export a private backup or import notes from another device. Personal notes remain separate from sourced medical knowledge.">查看下方目前的存放與同步狀態。匯出私人筆記備份，或匯入另一台裝置的筆記；個人筆記與具來源的醫學知識分開保存。</p>
           </div>
-          <span class="data-pill">local only</span>
+          <span class="data-pill" data-mode-text data-bilingual="私人筆記" data-english="Private notes">私人筆記</span>
         </div>
         <div class="notes-transfer__card">
           <p id="notesStatusLine" class="notes-transfer__status-line"></p>
           <p id="notesLockReason" class="notes-transfer__lock-reason" hidden></p>
-          <p class="notes-transfer__hint" data-mode-text data-bilingual="上面那串網址是重點：瀏覽器是按「網址 + port」分櫃子存的。用 http://localhost:8663 上課、下次改用 http://localhost:8361，上一堂課的筆記不會消失，但那一櫃看不到它 —— 要帶過去只能靠下面的匯出／匯入。" data-english="That URL matters: the browser keeps a separate box per URL and port. Notes written on http://localhost:8663 are still there if you next start the server on http://localhost:8361, but that box cannot see them — export and import is the only way across.">上面那串網址是重點：瀏覽器是按「網址 + port」分櫃子存的。用 http://localhost:8663 上課、下次改用 http://localhost:8361，上一堂課的筆記不會消失，但那一櫃看不到它 —— 要帶過去只能靠下面的匯出／匯入。</p>
+          <p class="notes-transfer__hint" data-mode-text data-bilingual="顯示「存在雲端」時，手機與電腦共用筆記。若尚未連上雲端，請留意待同步提示；也可先匯出備份。" data-english="When the status says Stored in the cloud, phone and computer share your notes. If the cloud is unavailable, watch the pending sync status; you can also export a backup.">顯示「存在雲端」時，手機與電腦共用筆記。若尚未連上雲端，請留意待同步提示；也可先匯出備份。</p>
           <div class="notes-transfer__actions">
             <button type="button" id="notesExportBtn" data-notes-export data-mode-text data-bilingual="匯出筆記檔" data-english="Export notes file">匯出筆記檔</button>
             <label class="ghost file-label">
@@ -1012,10 +1012,11 @@
         <div id="soapDraftBanner" class="draft-banner" hidden></div>
         <nav id="soapSectionNav" class="section-jump" aria-label="SOAP 表單分區導航"></nav>
         <div class="form-grid soap-form-grid">
-          <fieldset class="form-section soap-previous-visit" data-nav-label="上次">
-            <legend><span class="form-section-step">«</span>上次就診 Previous visit<small>上次的 S/O/A/P 與治療計畫已帶入下方草稿(標「沿用上次內容」);舌脈、療效、指標一律空白</small></legend>
+          <p class="soap-carry-notice wide">新就診草稿可能沿用上次的 S/O/A/P 與治療計畫，請逐項確認；舌脈、療效、指標不沿用。</p>
+          <details class="form-section soap-previous-visit" data-nav-label="上次">
+            <summary>上次就診 Previous visit<small>查看上次紀錄與帶入選項</small></summary>
             <div id="previousVisitPanel" class="wide"></div>
-          </fieldset>
+          </details>
 
           <fieldset class="form-section" data-nav-label="脈絡">
             <legend><span class="form-section-step">1</span>就診脈絡 Visit context</legend>
@@ -1150,6 +1151,13 @@
               </fieldset>
               <label>原因/去向 Reason<textarea name="referralDecisionReason" rows="2" placeholder="暫不轉的原因;轉去哪裡"></textarea></label>
             </div>
+          </fieldset>
+
+          <fieldset class="form-section soap-prepost" data-nav-label="前後分數">
+            <legend><span class="form-section-step">↔</span><span data-mode-text data-bilingual="同診治療前後" data-english="Before / after this visit">同診治療前後</span></legend>
+            <p class="wide field-hint" data-mode-text data-bilingual="空白 = 沒量；0 = 實際量得 0。只記錄同一次就診的即時反應，不代表療效結論。" data-english="Blank = not measured; 0 = measured zero. Record the immediate response within this visit, not an efficacy conclusion.">空白 = 沒量；0 = 實際量得 0。只記錄同一次就診的即時反應，不代表療效結論。</p>
+            <div id="soapPrePostRows" class="wide"></div>
+            <button type="button" class="ghost" id="addPrePostRow" data-mode-text data-bilingual="+ 加入前後指標" data-english="+ Add before / after measure">+ 加入前後指標</button>
           </fieldset>
 
           <fieldset class="form-section soap-lifestyle" data-nav-label="生活">
@@ -1407,6 +1415,7 @@
     <script defer src="js/prepost.js"></script>
     <script defer src="js/case-compare.js"></script>
     <script defer src="js/soap-site-modes.js"></script>
+    <script defer src="js/prepost-ui.js"></script>
     <script defer src="js/rx-profile.js"></script>
     <script defer src="js/herb-dose.js"></script>
     <script defer src="app.js"></script>

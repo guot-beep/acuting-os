@@ -8952,3 +8952,56 @@ details.case-analysis[open] > summary { margin-bottom: 0.6rem; padding-bottom: 0
 .lq-card-qa h5 { margin: 0 0 6px; }
 .lq-card-qa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .lq-card-q, .lq-card-a { margin: 0; white-space: pre-wrap; }
+
+/* Ocean Flow clinical surfaces: clear reading rhythm, quiet secondary content. */
+.home-learning { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; margin-top: .7rem; border-bottom: 1px solid var(--line-strong); text-decoration: none; color: var(--accent-dark); }
+.home-learning span { display: grid; gap: .25rem; }
+.home-learning small { color: var(--muted); }
+.home-learning b { white-space: nowrap; font-size: .9rem; }
+.soap-carry-notice { margin: 0; padding: .8rem 1rem; border-left: 3px solid var(--accent); background: var(--surface-2); line-height: 1.6; color: var(--ink); }
+details.soap-previous-visit { display: block; }
+.soap-previous-visit > summary { cursor: pointer; padding: .5rem 0; font-weight: 600; }
+.soap-previous-visit > summary small { display: block; color: var(--muted); font-weight: 400; }
+.soap-previous-visit[open] > summary { margin-bottom: 1rem; }
+.prepost-row { display: grid; grid-template-columns: minmax(180px, 2fr) minmax(95px, 1fr) minmax(95px, 1fr) 44px; gap: .75rem; padding: 1rem 0; border-top: 1px solid var(--line); align-items: start; }
+.prepost-row label { min-width: 0; }
+.prepost-row input, .prepost-row select { width: 100%; min-width: 0; min-height: 44px; }
+.prepost-row .prepost-note { grid-column: 1 / -1; }
+.prepost-remove { min-width: 44px; min-height: 44px; margin-top: 1.4rem; }
+.prepost-view { border-left: 3px solid var(--accent); background: var(--surface-2); padding: .8rem 1rem; margin: .75rem 0; }
+.prepost-view > small { display: block; color: var(--muted); margin-top: .6rem; }
+.prepost-result { display: flex; flex-wrap: wrap; gap: .35rem 1rem; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .6rem 0; }
+.prepost-result small { flex-basis: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prepost-error { color: var(--warn); }
+.deep-study { margin-top: 1.5rem; padding: 1.5rem; border-radius: 20px 20px 8px 20px; background: var(--surface-2); border: 1px solid var(--line); }
+.deep-study-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.deep-study-head h4 { font-family: var(--serif); font-size: 1.45rem; margin: .25rem 0; }
+.deep-study-head p { margin: .3rem 0; }
+.deep-study-count, .deep-study small { color: var(--muted); }
+.deep-study-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+.deep-study-fields > div { padding: .85rem 0; border-top: 1px solid var(--line-strong); }
+.deep-study-fields dt { color: var(--accent-dark); font-weight: 600; }
+.deep-study-fields dd { margin: .4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.deep-study details { border-top: 1px solid var(--line-strong); padding: .8rem 0; }
+.deep-study summary { cursor: pointer; min-height: 44px; align-content: center; }
+.deep-study-visit { margin: 1rem 0; }
+.deep-study-prediction { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-bottom: 1px solid var(--line); padding: 1rem 0; overflow-wrap: anywhere; }
+.deep-study-prediction p { white-space: pre-wrap; }
+.ps-card { box-shadow: none; border-radius: 16px; padding: 1.1rem; }
+.ps-actions { padding-top: .8rem; }
+.ps-actions button, .ps-card [data-ps-edit-visit] { min-height: 44px; }
+.learn-app { max-width: 980px; margin-inline: auto; gap: 1rem; }
+.lq-item { padding: 1.25rem; border-radius: 16px; gap: .8rem; box-shadow: none; }
+.lq-q { font-size: 1.1rem; line-height: 1.65; }
+.lq-source-history { font-size: .85rem; color: var(--muted); }
+.lq-source-history summary { cursor: pointer; min-height: 44px; align-content: center; }
+.lq-tab, .lq-kindf, .lq-status, .lq-save, .lq-open-case, .lq-link, .lq-x { min-height: 44px; }
+.lq-x { min-width: 44px; }
+@media (max-width: 600px) {
+  .prepost-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; }
+  .prepost-metric { grid-column: 1 / -1; }
+  .deep-study { padding: 1rem; }
+  .deep-study-fields, .deep-study-prediction { grid-template-columns: minmax(0, 1fr); }
+  .home-learning { align-items: start; }
+  .home-learning small { max-width: 17em; }
+}

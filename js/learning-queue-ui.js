@@ -103,7 +103,8 @@
     return `<article class="lq-item lq-kind-${attr(g.kind)}" data-lq-group="${attr(g.key)}">
       <header class="lq-head"><span class="lq-kind">${esc(k.zh)}</span>${many}<span class="lq-state">${esc((L.STATUS.find((s) => s.key === g.status) || {}).zh || "")}</span></header>
       <p class="lq-q">${esc(g.text)}</p>
-      <ul class="lq-srcs">${g.sources.map(sourceHtml).join("")}</ul>
+      <ul class="lq-srcs">${g.sources.slice(0, 1).map(sourceHtml).join("")}</ul>
+      ${g.sources.length > 1 ? `<details class="lq-source-history"><summary>其餘 ${g.sources.length - 1} 筆來源</summary><ul class="lq-srcs">${g.sources.slice(1).map(sourceHtml).join("")}</ul></details>` : ""}
       <label class="lq-a-label">答案 / 筆記<textarea class="lq-a" rows="${g.answer ? 3 : 2}" placeholder="寫下 preceptor 的回答、查到的資料、下次的做法…(提到的穴位代碼、方劑或中藥名會自動連到卡片)">${esc(g.answer)}</textarea></label>
       <div class="lq-links">${g.links.length ? chips(g.links, true) : `<small class="lq-nolink">還沒有連到卡片</small>`}
         <input class="lq-link-input" type="text" placeholder="加卡片:ST36、葛根湯…" aria-label="加一張卡片連結"><button type="button" class="lq-link-add">加</button></div>
@@ -213,4 +214,5 @@
   if (document.readyState === "complete") onRoute(); else document.addEventListener("DOMContentLoaded", onRoute);
 
   window.AcuTingLearningQueueUI = { render, cardQaHtml, summary };
+  if (typeof renderHomeQuickGrid === "function") renderHomeQuickGrid();
 })();

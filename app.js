@@ -2912,10 +2912,12 @@ function renderHomeQuickGrid() {
   // All values still come from the existing Phase A summary APIs above.
   const actions = tiles.filter((t) => t.cls);
   const collection = tiles.filter((t) => !t.cls);
+  const learning = window.AcuTingLearningQueueUI?.summary();
   host.innerHTML = `
     <section class="home-today" aria-labelledby="homeTodayTitle">
       <div class="home-section-heading"><h3 id="homeTodayTitle">${en ? "Today's flow" : "今日工作"}</h3><span>${en ? "Prepare · chart · follow through" : "診前準備 · 診療紀錄 · 持續追蹤"}</span></div>
       <div class="home-action-grid">${actions.map(renderTile).join("")}</div>
+      ${learning ? `<a class="home-learning" href="#ws/learn"><span><strong>${en ? "Learning queue" : "學習佇列"}</strong><small>${en ? "Questions from your clinical work" : "把臨床遇到的問題，接成下一步學習"}</small></span><b>${learning.open} ${en ? "open" : "題待處理"} ↗</b></a>` : ""}
     </section>
     <section class="home-library" aria-labelledby="homeLibraryTitle">
       <div class="home-section-heading"><h3 id="homeLibraryTitle">${en ? "Your clinical library" : "隨手查閱"}</h3><span>${en ? "Records and knowledge" : "病例與醫學知識"}</span></div>
@@ -10427,12 +10429,14 @@ function renderClinicalCaseDetail(item) {
       <button type="button" data-case-jump="caseSecSoap">就診紀錄 SOAP · ${notes.length}</button>
       <button type="button" class="ghost" data-case-jump="caseSecInfo">病例資料</button>
       <button type="button" class="ghost" data-case-jump="caseSecAnalysis">分析與追蹤</button>
+      ${item.caseHighlight === "important" ? `<button type="button" class="ghost" data-case-jump="caseSecDeepStudy">★ 深入研究</button>` : ""}
       ${emptySec.outcome ? "" : `<button type="button" class="ghost" data-case-jump="caseSecOutcome">成效追蹤</button>`}
       ${emptySec.meds ? "" : `<button type="button" class="ghost" data-case-jump="caseSecMeds">用藥</button>`}
       ${emptySec.notes ? "" : `<button type="button" class="ghost" data-case-jump="caseSecPreshiftNotes">心得</button>`}
     </nav>
     ${renderPatientHeaderBar(item)}
     ${renderCaseKeyCard(item)}
+    ${renderVisitBrief(item, notes)}
     ${/* 就診紀錄(2026-12-01 版面):最常看的,從頁尾搬到重點卡下面 */""}
     <div class="timeline-head" id="caseSecSoap">
       <strong>就診紀錄 SOAP</strong>
@@ -10477,18 +10481,23 @@ function renderClinicalCaseDetail(item) {
     ${/* 分析與追蹤(2026-12-01 版面):上次以來 / 照護完整度 / 成效 / 泳道 / 時間軸 —— 大多是空的或偶爾看,收成一個可展開區 */""}
     <details class="case-analysis" id="caseSecAnalysis"${window.__caseAnalysisOpen ? " open" : ""}>
       <summary><strong>分析與追蹤</strong><small>上次以來 · 照護完整度 · 成效追蹤 · 病程泳道 · 時間軸</small></summary>
-      ${renderCaseReflection(item)}
-      ${renderVisitBrief(item, notes)}
+      ${item.caseHighlight === "important" ? "" : renderCaseReflection(item)}
       ${renderCareReadinessPanel(item, notes)}
       ${emptySec.outcome ? "" : `<span class="case-jump-anchor" id="caseSecOutcome"></span>${renderOutcomeTrackingPanel(item)}`}
       ${renderCaseSwimlanes(item, [...notes].reverse())}
       ${renderCaseTimeline(notes)}
     </details>
+    ${renderDeepStudyPanel(item)}
     ${/* 診前單心得(2026-11-20):Ting 在今日診前單寫的心得,帶時間排在病例最後面(只讀,存在診前單那一本) */""}
     ${window.AcuTingPreshiftUI ? AcuTingPreshiftUI.caseNotesHtml(item) : ""}
   `;
 
   document.querySelector("#editCaseInline").addEventListener("click", () => openCaseEditor(item));
+  caseDetail.querySelector("[data-deep-edit]")?.addEventListener("click", () => {
+    openCaseEditor(item);
+    const section = caseForm.querySelector(".case-reflection");
+    if (section) { section.open = true; section.scrollIntoView({ block: "start" }); }
+  });
   caseDetail.querySelector("[data-case-edit-missing]")?.addEventListener("click", () => openCaseEditor(item));
   document.querySelector("#addSoapInline").addEventListener("click", () => openSoapEditor());
   wirePatientHeaderBar(item);
@@ -11221,6 +11230,22 @@ function linkifyFormulaHerbs(value, fallback = "未填") {
   }, fallback);
 }
 
+function renderDeepStudyPanel(item) {
+  const study = window.AcuTingDeepStudy?.deepStudyOf(item);
+  if (!study) return "";
+  const en = contentMode === "english";
+  const fieldNames = { reflectionWhatWorked: "What worked", reflectionWhatDidNotWork: "What did not work", reflectionWhatChanged: "What changed", reflectionWhatSurprised: "What surprised me", reflectionWhatToAdjust: "What to adjust", reflectionWhatToStudy: "What to study", differentialConsidered: "Differential considered", reflection: "Reflection", ifIneffectivePlan: "If ineffective, next step" };
+  const fields = (list) => `<dl class="deep-study-fields">${list.map((f) => `<div><dt>${escapeHtml(en ? fieldNames[f.key] : f.label)}</dt><dd>${f.filled ? escapeHtml(f.text) : `<small>${en ? "Not recorded" : "尚未記錄"}</small>`}</dd></div>`).join("")}</dl>`;
+  return `<section class="deep-study" id="caseSecDeepStudy" aria-labelledby="deepStudyTitle">
+    <div class="deep-study-head"><div><p class="eyebrow">Clinical learning</p><h4 id="deepStudyTitle">★ ${en ? "Deep study" : "深入研究"}</h4><p>${en ? "Your reasoning, reflection and follow-through." : "回看自己的判斷、反思與後續變化。"}</p></div><button type="button" class="ghost" data-deep-edit>${en ? "Write reflection" : "寫病程反思"}</button></div>
+    <p class="deep-study-count">${en ? "Reflection" : "病程反思"} ${study.reflectionFilled} / ${study.reflectionTotal} · ${study.facts.visits} ${en ? "visits" : "診"}</p>
+    ${fields(study.reflection)}
+    <details><summary>${en ? "Visit reasoning" : "每診推理"} · ${study.visits.length}</summary>${study.visits.map((v) => `<section class="deep-study-visit"><div class="mini-head"><strong>${escapeHtml(v.visitDate || (en ? "Undated" : "未填日期"))}</strong><button class="ghost" type="button" data-edit-soap="${escapeAttribute(v.soapId)}">${en ? "Edit this visit" : "編輯這一診"}</button></div>${fields(v.fields)}</section>`).join("") || `<p>${en ? "No visits yet." : "尚無就診紀錄。"}</p>`}</details>
+    <details><summary>${en ? "Plan and next visit" : "預測與下一診對照"} · ${study.predictions.length}</summary>${study.predictions.map((p) => `<div class="deep-study-prediction"><div><small>${escapeHtml(p.fromDate)}</small><p>${escapeHtml(p.plan)}</p></div><div><small>${escapeHtml(p.nextDate)}</small><p>${escapeHtml(p.status === "waiting" ? (en ? "Awaiting next visit" : "等待下一診") : p.status === "no_verdict" ? (en ? "No verdict recorded" : "下一診尚未判定") : en ? p.nextVerdict : p.nextVerdictZh || p.nextVerdict)}</p></div></div>`).join("") || `<p>${en ? "No next-step predictions recorded." : "尚未記錄「若無效的下一步」。"}</p>`}</details>
+    <a href="#ws/learn">${en ? "Open learning queue" : "查看學習佇列"} ↗</a>
+  </section>`;
+}
+
 function renderSoapNoteCard(note) {
   const title = note.visitNumber ? `Visit ${note.visitNumber}` : "SOAP Note";
   // 版面(修正:2026-12-01 Ting「重點一目了然,現在有點亂」):有填的才佔一格,沒填的收成最下面一行「未填:…」。
@@ -11277,6 +11302,7 @@ function renderSoapNoteCard(note) {
         ${formatNumericOutcomeMetrics(note).map(([label, val]) => `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(val)}</span></div>`).join("")}
       </div>
       ${renderLifestyleAdverseEventsView(note)}
+      ${window.AcuTingPrePostUI?.view(note) || ""}
       ${renderSoapExamView(note)}
       ${linkCells ? `<div class="soap-link-grid">${linkCells}</div>` : ""}
       ${(note.referralOrSupervisorQuestion) ? `
@@ -11359,6 +11385,7 @@ function serializeFormDraft(form) {
     fields[DRAFT_ROWS_KEY] = [JSON.stringify({
       lifestyleFactors: collectLifestyleFactorRows(),
       adverseEvents: collectAdverseEventRows(),
+      ...(window.AcuTingPrePostUI?.collect() !== null ? { prePostScores: window.AcuTingPrePostUI?.collect() } : {}),
       ...(form.querySelector("#soapExamRows") ? { examFindings: collectSoapExamRows() } : {})
     })];
   }
@@ -11395,6 +11422,7 @@ function restoreFormDraft(form, fields) {
       const rows = JSON.parse(rowsRaw[0]);
       if (Array.isArray(rows.lifestyleFactors)) renderLifestyleFactorRows(rows.lifestyleFactors);
       if (Array.isArray(rows.adverseEvents)) renderAdverseEventRows(rows.adverseEvents);
+      if (Array.isArray(rows.prePostScores)) window.AcuTingPrePostUI?.render(rows.prePostScores);
       if (Array.isArray(rows.examFindings)) renderSoapExamSection(rows.examFindings);
     } catch (e) {
       console.error("draft restore: repeatable rows unreadable", e);
@@ -12370,6 +12398,9 @@ function openSoapEditor(note = null) {
   // offered back for the SAME visit being edited, never a different case or
   // a different SOAP note within the same case.
   const soapDraftContext = `${selectedCaseId || ""}:${editingSoapId || "new"}`;
+  window.AcuTingPrePostUI?.render(note?.prePostScores || []);
+  const previousSection = soapForm.querySelector(".soap-previous-visit");
+  if (previousSection) previousSection.open = false;
   const soapDraft = readDraft(SOAP_DRAFT_KEY);
   if (soapDraft && soapDraft.context === soapDraftContext) {
     renderDraftBanner(soapDraftBanner, soapDraft, () => {
@@ -12537,6 +12568,15 @@ function saveSoapFromForm(event) {
   // AVS v3 Phase C:checkbox 群組要用 getAll —— fromEntries 只留最後一個值。
   const modalitiesPerformed = soapFormData.getAll("modalitiesPerformed");
   const current = activeCase.soapNotes.find((note) => note.id === editingSoapId);
+  const prePostScores = window.AcuTingPrePostUI?.collect() ?? current?.prePostScores ?? [];
+  const prePostError = window.AcuTingPrePostUI?.validate(prePostScores);
+  if (prePostError) {
+    soapSaveError.textContent = prePostError;
+    soapSaveError.hidden = false;
+    soapSaveError.setAttribute("role", "alert");
+    soapForm.querySelector(".soap-prepost")?.scrollIntoView({ block: "start" });
+    return;
+  }
   // P1 pre-visit paste-import: consume the stash exactly once, at the one
   // authorized save path (pastePrevisitImport itself never writes
   // clinicalCases/localStorage — see that function's comment).
@@ -12622,6 +12662,7 @@ function saveSoapFromForm(event) {
   const now = new Date().toISOString();
   const nextNote = normalizeSoapNote({
     ...(current || {}),
+    prePostScores,
     id: current?.id || createId("soap"),
     visitDate: data.visitDate,
     visitNumber: data.visitNumber,
