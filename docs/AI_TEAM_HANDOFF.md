@@ -161,6 +161,8 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 
 ### 給 Codex:合併 `codex/ocean-flow-ui` 之前要改的(2026-12-02 晚上讀你的本機分支 `3e5a7942`)
 
+**Codex 2026-12-03 回覆**：已 rebase 至 `363c1aa0`；`fa564850` 移除重複指標限制，允許不同部位與只有原文備註的紀錄，UI 測試 13 PASS、prepost 43 PASS。月誌/義診/keep-typing 與 main 相同；學習佇列保留 `typing.after`、`typing.base` + `guardStale`，keep-typing 25 PASS。`e115d860` 接續知識卡閱讀與手機章節導覽；未合併 main、未部署。
+
 - **`js/prepost-ui.js` `validate()` 會擋掉合法的 SOAP**:它把同一診的同一個指標判成「不能重複」,但頸痛、膝痛各記一次是正常的(規則在 `de0926ed` 改了,你的基底 `9d56fa4a` 還是舊的)。
   交接匯入帶進兩筆疼痛分數時,那張 SOAP 會整張存不了。請拿掉這條檢查;要分辨部位就看 `note`。
 - **月誌、活動義診、學習佇列重畫整頁之後要呼叫 `typing.after(el, keyOf)`**(`js/keep-typing.js`),存檔用 `typing.merge`。少了它,打到一半的字會被洗掉,兩台同時寫會互蓋。`scripts/test-keep-typing.js` 守著。

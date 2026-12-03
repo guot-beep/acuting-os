@@ -1,3 +1,9 @@
+## 2026-12-03 — Rebase / handoff checklist
+
+```json
+{"branch":"codex/ocean-flow-ui","base":"363c1aa08d0e9394b62af8c6154354b932f203b9","knowledge_ui":"e115d860","prepost_contract_fix":"fa564850","prepost_ui_tests":13,"keep_typing_tests":25,"production_deployed":false,"next":"browser multi-site save and typing retention; full branch CI"}
+```
+
 ## 2026-12-03 — Ocean Flow UI preview
 
 ```json

@@ -1,5 +1,23 @@
 # AcuTing OS — Ocean Flow UI redesign
 
+## Latest integration — 2026-12-03
+
+- Rebased onto `origin/main@363c1aa08d0e9394b62af8c6154354b932f203b9` per Ting and the handoff's pre-merge checklist. Earlier SHAs below describe the original preview; current UI history: `132490af`, `20b5fab9`, `35464bc9`, `77501031`, `6aea3472`, `e115d860`, `fa564850`.
+- **B2 contract corrected:** the latest main permits the same metric at multiple sites, distinguished by `note`. The obsolete UI duplicate-metric rejection is removed. Note-only original text with a known metric stays editable; no score is fabricated. Label now reads “部位／補充”. This supersedes the first-batch duplicate-rejection test recorded below.
+- Preserve `typing.after(el, keyOf)` in learning queue, monthly journal and outreach. Learning queue keeps main's `typing.base` + `guardStale` save path; monthly journal/outreach keep `typing.merge`. The latter two files and `keep-typing.js` are byte-identical to latest main.
+- Fresh focused results: pre/post data 43 PASS; UI 13 PASS; keep-typing 25 PASS; learning queue 62 PASS; cloud mirror 59 PASS; pre-shift 143 PASS; interaction/boot/clinical contract checks PASS. Build 53 files / 31.9 MB. Patient-code diff scanner: 0 matches (local sources not committed).
+- First push CI `47066522413` failed solely at mergeability after main moved; ratchet succeeded. Later green-validator steps were skipped, not passed. A new run is required on the rebased head.
+
+### Knowledge reading batch
+
+`e115d860`: acupoint / herb / formula detail headers now use the shared ocean tokens. Removed nested box backgrounds from reading sections; separated Chinese title, Pinyin/English and Latin typography. Existing medical text, tables, source links, private case links and question/answer blocks remain.
+
+- Fixed chapter control is usable on phones; previously the herb/formula sidebar chapter list was hidden at mobile width. Acupoint chapters derive from rendered headings (LI4: 15 chapters); private sections enter the navigation only when already rendered by their existing gate.
+- Jump moves keyboard focus to the section, opens an existing disclosure if needed, and retains the original point route/anchors. No extra navigation library or persistent observer.
+- Browser measurements at 1440/1280/768/390/375: point page has equal document client/scroll widths at all five; herb and formula dialogs likewise (1103, 1103, 720, 361, 347 respectively). Safety jump heading remains below the sticky toolbar. Composition table intentionally retains its own horizontal scroll to preserve all column labels/values.
+- LI4 private case/Q&A content verified after the change. Full English-only card content parity remains outside this visual claim.
+- Remaining: disease/pattern cards, list/search hierarchy, outreach/journal/audit, and Phase C UI. The knowledge batch does not imply a full-site redesign.
+
 ## Baseline / status — 2026-12-03
 
 - Branch: `codex/ocean-flow-ui`; isolated worktree `C:/Users/guoti/.codex/worktrees/ocean-flow-ui/acupuncture-point-app`.

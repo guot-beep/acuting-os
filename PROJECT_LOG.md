@@ -1,3 +1,10 @@
+# 2026-12-03 — Codex rebase 與知識卡閱讀批次
+- 改動：rebase 至 `363c1aa0`；知識卡 `e115d860`；B2 UI 契約修正 `fa564850`。合併前清單回覆在 AI_TEAM_HANDOFF。
+- 數字：同指標輸入由單筆限制 → 多部位；UI regression 11→13；LI4 0→15 個可直接跳轉章節；醫學內容/資料層相對最新 main 異動 0。
+- 驗證原文：`validate-prepost: 43 PASS / 0 FAIL`、`test-prepost-ui: 13 passed`、`test-keep-typing: 25 PASS / 0 FAIL`；知識三頁五種寬度無外層橫向溢位。
+- 已知未解：第一推 CI 因 main 前進導致 PROJECT_LOG 衝突而紅，已 rebase；新 CI 待跑；完整英語/AA 驗收未宣稱通過。
+- 下一步：虛構資料實測多部位 SOAP 與 typing 保留；分支 CI 全套綠後續作病症/證型、義診/月誌；不部署。
+
 # 2026-12-03 — Codex Ocean Flow 第一批與 Phase B UI（獨立分支預覽）
 - 做了什麼：`codex/ocean-flow-ui` 基底 `9d56fa4a`；首頁/導覽 `eb12db5b`、B1/B2/B3 UI `57623039`、響應式修正 `2ecc9b8f` / `3e5a7942`；未部署。
 - 數字：學習來源 24 列 → 1 列 + 23 收合；本機虛構病例 8→8、SOAP 24→25（存檔測試）；醫學內容與 D1 schema 異動 0。

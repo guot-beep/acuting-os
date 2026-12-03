@@ -388,6 +388,8 @@ jobs:
       # 超出量表範圍列錯;對照表 / schema 投影表 / 契約基準 / 載入順序。投影另由 test-clinical-sqlite-service T5 守(0 → 0、沒量 → NULL)。
       - name: within-visit before/after scores (0 vs not measured, form round-trip, handoff import, direction from metric definition)
         run: node scripts/validate-prepost.js
+      - name: before/after UI preserves zero, multiple sites and original notes
+        run: node scripts/test-prepost-ui.js
       # Phase C 資料層(2026-12-02,Ting「核准 Phase C」;畫面歸 Codex):C1 病例篩選與月審同一支 visitLinks(每個穴位 / 證型月審數字 = 篩選結果)、
       # all = 同一診同時有、並列比較不補缺值;C2 依看診地點的 SOAP 預設區塊只展開不收合、每個區塊在 SOAP 表單裡找得到;C3 月誌代表病例候選 ★ 優先與反查。
       - name: phase C data layer (filter = practice-audit, compare without filling gaps, site SOAP sections resolve, journal representative cases)
