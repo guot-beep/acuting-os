@@ -8569,7 +8569,9 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 #hiBulkText { width: 100%; white-space: pre; overflow-wrap: normal; overflow-x: auto; tab-size: 10; font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem; background: var(--paper); }
 
 /* ── 今日診前單 Pre-shift(2026-11-20)── 手機為主:單欄卡片、注意事項置頂;列印時收掉輸入框 */
-.preshift-app { display: grid; gap: 0.9rem; max-width: 880px; }
+.preshift-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; max-width: 880px; min-width: 0; }
+.preshift-app > *, .ps-list > *, .ps-card > * { min-width: 0; }
+.ps-card button, .ps-import summary { white-space: normal; overflow-wrap: anywhere; }
 .ps-head { display: grid; gap: 0.45rem; }
 .ps-datebar { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .ps-datebar input[type="date"] { font-size: 1rem; padding: 0.3rem 0.5rem; }
@@ -8624,7 +8626,7 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 .ps-lastvisit b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .ps-donetag { color: var(--accent-dark); font-weight: 600; }
 .ps-last { margin: 0; display: grid; gap: 0.2rem; font-size: 0.9rem; }
-.ps-last div { display: grid; grid-template-columns: 6.2em 1fr; gap: 0.5rem; }
+.ps-last div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 0.5rem; }
 .ps-last dt { color: var(--muted); font-size: 0.8rem; padding-top: 0.1rem; }
 .ps-last dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ps-last-empty { font-size: 0.88rem; color: var(--muted); }
