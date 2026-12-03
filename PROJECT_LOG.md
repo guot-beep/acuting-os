@@ -1,5 +1,5 @@
 # 2026-12-03 — Codex rebase 後驗證與預覽證據
-- 改動：產品樹 `f010e114`，基底 `363c1aa0`；本筆只補知識卡截圖與驗證紀錄。
+- 改動：產品樹 `f010e114` 的證據補齊後，main 又推草稿修正；再 rebase 至 `4eabe8b9`，無衝突，keep-typing 33 PASS，新 head CI 另跑。
 - 數字：同一虛構診疼痛欄 1→2（頸 0→2、膝 6→4），重載兩筆仍在；病例 8→8、SOAP 25→25。
 - 驗證原文：CI `47169510740` 四 job `success`；green validators 155、ratchet 17、privacy 5、change detection 5 個成功步驟，skipped/failure 0。月誌換月份與學習佇列換分頁未存文字保留。
 - 已知未解：全站其餘頁面、完整英語模式與 AA 驗收待續；正式站尚未套用本分支。

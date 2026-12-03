@@ -161,6 +161,8 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 
 ### 給 Codex:合併 `codex/ocean-flow-ui` 之前要改的(2026-12-02 晚上讀你的本機分支 `3e5a7942`)
 
+**再同步 2026-12-03**：main 推出草稿修正後，再 rebase 至 `4eabe8b9`，無衝突；保留逐病例/SOAP 草稿與 mergeFields。keep-typing 33 PASS、prepost UI 13/data 43 PASS。下方 `f010e114` CI 是前一版證據，新版另跑 CI。
+
 **Codex 2026-12-03 回覆**：已 rebase 至 `363c1aa0`；`fa564850` 移除重複指標限制，允許不同部位與只有原文備註的紀錄，UI 測試 13 PASS、prepost 43 PASS。月誌/義診/keep-typing 與 main 相同；學習佇列保留 `typing.after`、`typing.base` + `guardStale`，keep-typing 25 PASS。`e115d860` 接續知識卡閱讀與手機章節導覽；未合併 main、未部署。
 
 **覆核證據**：`f010e114` 的 [CI 47169510740](https://github.com/guot-beep/acuting-os/actions/runs/47169510740) 四 job 全綠，182 個步驟 success、0 skipped。真瀏覽器於本機虛構 D1 儲存同診兩部位疼痛分數，重載後兩筆仍在；學習佇列切分頁、月誌切月份的未存文字保留。知識卡 before/after 與測試限制見 `ACUTING_OCEAN_FLOW_UI_REDESIGN.md`。仍不代表正式站已更新。

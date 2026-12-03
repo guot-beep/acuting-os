@@ -2,6 +2,7 @@
 
 ## Latest integration — 2026-12-03
 
+- **Latest fetch/rebase:** main advanced once more to `4eabe8b98a9f6ae3318190b83f3cf4e0c24d07da` (per-case/SOAP drafts and field-aware restore). Rebase applied without conflicts. Keep-typing now 33 PASS; pre/post UI 13, data 43, interactions and syntax still pass. Earlier `363c1aa0` and CI results below are historical evidence; the new head requires its own CI.
 - Rebased onto `origin/main@363c1aa08d0e9394b62af8c6154354b932f203b9` per Ting and the handoff's pre-merge checklist. Earlier SHAs below describe the original preview; current UI history: `132490af`, `20b5fab9`, `35464bc9`, `77501031`, `6aea3472`, `e115d860`, `fa564850`.
 - **B2 contract corrected:** the latest main permits the same metric at multiple sites, distinguished by `note`. The obsolete UI duplicate-metric rejection is removed. Note-only original text with a known metric stays editable; no score is fabricated. Label now reads “部位／補充”. This supersedes the first-batch duplicate-rejection test recorded below.
 - Preserve `typing.after(el, keyOf)` in learning queue, monthly journal and outreach. Learning queue keeps main's `typing.base` + `guardStale` save path; monthly journal/outreach keep `typing.merge`. The latter two files and `keep-typing.js` are byte-identical to latest main.
