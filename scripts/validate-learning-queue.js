@@ -119,6 +119,18 @@ const sum = L.summary(groups);
 check("摘要:待處理 / 已解答數字對", sum.answered === 1 && sum.open === groups.length - 1 && sum.total === groups.length, sum);
 check("摘要:待處理依來源分", sum.byKind.verdict === 2 && sum.byKind.gap === 1 && sum.byKind.preceptor === 1, sum.byKind);
 
+/* ---------- 題目改寫過,舊答案不能掛到新題目底下(2026-12-02 修 bug) ---------- */
+{
+  const ask = (q) => L.collect({ cases: [{ id: "c", soapNotes: [{ id: "z1", visitDate: "2026-11-01", referralOrSupervisorQuestion: q }] }] });
+  const Q = "虛構:進針多深?", s = L.applyPatch(L.emptyState(), ["q:z1"], { answer: "虛構答案", links: ["point:GB21"] }, T1, Q);
+  const same = L.view(ask(Q + " "), s)[0], changed = L.view(ask("虛構:湯藥煎多久?"), s)[0];
+  check("題目沒改(只差標點空白):答案照舊、上知識卡", same.status === "answered" && L.questionsFor([same], "point", "GB21").length === 1);
+  check("題目改寫:退回已記下、答案留著、不上知識卡", changed.status === "noted" && changed.answer === "虛構答案" && L.questionsFor([changed], "point", "GB21").length === 0, changed);
+  const again = L.view(ask("虛構:湯藥煎多久?"), L.applyPatch(s, ["q:z1"], { answer: "虛構新答案", status: "answered" }, T2, "虛構:湯藥煎多久?"))[0];
+  check("確認後重存:恢復正常", again.status === "answered" && !again.textChanged);
+  check("雲端只存指紋,不存題目原文", !JSON.stringify(s).includes("進針"));
+}
+
 /* ---------- 接線 ---------- */
 const iLq = html.indexOf('src="js/learning-queue.js"'), iApp = html.indexOf('src="app.js"'), iUi = html.indexOf('src="js/learning-queue-ui.js"'), iCm = html.indexOf('src="js/cloud-mirror.js"');
 check("index.html:learning-queue.js 在 app.js 前、UI 在 app.js 後、cloud-mirror 更前", iLq > 0 && iLq < iApp && iUi > iApp && iCm > 0 && iCm < iLq);

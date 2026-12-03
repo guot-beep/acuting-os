@@ -6674,7 +6674,7 @@ function normalizeSoapNote(value) {
     // Phase B2(凍結例外,Ting 2026-12-02「核准 Phase B」;同日選「SOAP 加前後欄位」):同一次就診的
     // 治療前 / 治療後分數。outcomeMetrics 是「這一診量到的一個值」(一個指標一個數字),存不下同一診的
     // 兩個時間點,所以另開一欄,不改 outcomeMetrics 的語意。每筆 {metricId, scoreBefore, scoreAfter, note};
-    // 沒量 = ""(不是 0,D4);前後都沒量的整筆不存;同一指標一診一筆(先到先留)。投影:visit_prepost_scores。
+    // 沒量 = ""(不是 0,D4);前後都沒量、也沒備註的整筆不存;同一指標可以多筆(頸痛、膝痛各一,部位寫在 note)。投影:visit_prepost_scores。
     prePostScores: normalizePrePostScores(value.prePostScores),
     // SOAP/Follow-up audit (2026-08-09): nullable, never fabricated. "" (not
     // 0) when absent — matches cases.baselineSeverity's D4-style distinction
@@ -6799,16 +6799,20 @@ function normalizePrePostScores(list) {
     const s = v == null ? "" : String(v).trim();
     return s === "" || !Number.isFinite(Number(s)) ? "" : Number(s);
   };
+  // 寫成「7/10」「約 5」這種不是數字的,分數留空,原文記進備註 —— 不猜數字,也不把她寫的丟掉
+  const raw = (v, score, label) => (score === "" && v != null && String(v).trim() ? `${label}原文:${String(v).trim()}` : "");
   const seen = new Set();
   const out = [];
   for (const e of list) {
     if (!e || typeof e.metricId !== "string" || !e.metricId.trim()) continue;
     const metricId = e.metricId.trim();
     const scoreBefore = num(e.scoreBefore), scoreAfter = num(e.scoreAfter);
-    if (scoreBefore === "" && scoreAfter === "") continue;
-    if (seen.has(metricId)) continue;
-    seen.add(metricId);
-    out.push({ metricId, scoreBefore, scoreAfter, note: String(e.note || "") });
+    const note = [String(e.note || "").trim(), raw(e.scoreBefore, scoreBefore, "治療前"), raw(e.scoreAfter, scoreAfter, "治療後")].filter(Boolean).join(";");
+    if (scoreBefore === "" && scoreAfter === "" && !note) continue;
+    const same = JSON.stringify([metricId, scoreBefore, scoreAfter, note]);   // 只去掉一模一樣的重複
+    if (seen.has(same)) continue;
+    seen.add(same);
+    out.push({ metricId, scoreBefore, scoreAfter, note });
   }
   return out;
 }
@@ -12641,7 +12645,7 @@ function saveSoapFromForm(event) {
   // 修正(2026-12-02 Phase A3):表單手打的用穴 / 方藥也自動補連結(只加不刪;選單選的連結原樣保留)。
   // 原本只有「匯入就診交接」會連,表單存的 SOAP 連結覆蓋率會慢慢下降而不自知。模組沒載入就照原樣存。
   const soapLinkIx = autoLinkIndexes();
-  const savedNote = soapLinkIx ? soapLinkIx.A.applyToNote(nextNote, soapLinkIx.A.planNote(nextNote, soapLinkIx.pIdx, soapLinkIx.hIdx)) : nextNote;
+  const savedNote = soapLinkIx ? soapLinkIx.A.applyToNote(nextNote, soapLinkIx.A.planNote(nextNote, soapLinkIx.pIdx, soapLinkIx.hIdx, current)) : nextNote;
   const snapshot = structuredClone(clinicalCases);
   clinicalCases = clinicalCases.map((item) => {
     if (item.id !== selectedCaseId) return item;

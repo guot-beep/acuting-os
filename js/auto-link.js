@@ -142,10 +142,14 @@
   }
 
   /** 一筆 SOAP → 要加的連結(只回新的;既有的不算)。不改輸入。 */
-  function planNote(note, pIdx, hIdx) {
+  /* prev = 這筆 SOAP 存檔前的樣子(表單編輯時給)。之前的文字就提過的不再自動加 —— 她手動刪掉的連結,
+   * 每存一次就跑回來(2026-12-02 修 bug)。沒給 prev(新 SOAP、匯入、回補工具)= 全部照文字連。 */
+  function planNote(note, pIdx, hIdx, prev) {
     const p = linkPoints(note && note.pointsUsed, pIdx);
     const h = linkHerbs(note && note.formulaHerbs, hIdx);
-    const have = (k) => new Set(arr(note && note[k]));
+    const was = prev ? { p: linkPoints(prev.pointsUsed, pIdx), h: linkHerbs(prev.formulaHerbs, hIdx) } : null;
+    const old = new Set(was ? [...was.p.codes, ...was.h.formulas, ...was.h.herbs] : []);
+    const have = (k) => new Set([...arr(note && note[k]), ...old]);
     const newOf = (k, list) => { const s = have(k); return list.filter((x) => !s.has(x)); };
     return {
       addPoints: newOf("acupointLinks", p.codes), addFormulas: newOf("formulaLinks", h.formulas), addHerbs: newOf("herbLinks", h.herbs),

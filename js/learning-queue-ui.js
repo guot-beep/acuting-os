@@ -135,7 +135,7 @@
     try {
       const st = loadState();
       const safe = L.guardStale(st, group.ids, group.updatedAt, patch, (window.AcuTingCloudMirror || {}).SEPARATOR || "\n\n");
-      const r = saveState(L.applyPatch(st, group.ids, safe, new Date().toISOString()), group.ids);
+      const r = saveState(L.applyPatch(st, group.ids, safe, new Date().toISOString(), group.text), group.ids);
       msg = r.mode === "cloud-down" ? { text: `${okText} —— 但${whereText()}`, ok: false } : { text: `${okText}(${whereText()})`, ok: true };
     } catch (err) {
       msg = { text: "沒有存到:" + String((err && err.message) || err), ok: false };

@@ -82,6 +82,15 @@ check("applyAll:只動有要加的那筆;沒變的病例是同一個物件", app
 
 // ── 接線 ──
 const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+{
+  const prev = { pointsUsed: "ST36 SP6", formulaHerbs: "葛根湯", acupointLinks: ["ST36", "SP6"] };
+  const cut = Object.assign({}, prev, { acupointLinks: ["SP6"], formulaLinks: [] });
+  const kept = A.applyToNote(cut, A.planNote(cut, pIdx, hIdx, prev));
+  check("編輯存檔:手動刪掉的連結不會跑回來", kept.acupointLinks.join() === "SP6" && kept.formulaLinks.length === 0, kept);
+  const more = Object.assign({}, cut, { pointsUsed: "ST36 SP6 LI4" });
+  check("編輯存檔:這次新寫到的照樣連", A.applyToNote(more, A.planNote(more, pIdx, hIdx, prev)).acupointLinks.join() === "SP6,LI4");
+  check("app.js 存檔時有把原本那筆給自動連結", /planNote\(nextNote, soapLinkIx\.pIdx, soapLinkIx\.hIdx, current\)/.test(fs.readFileSync(path.join(ROOT, "app.js"), "utf8")));
+}
 check("index.html 載入 js/auto-link.js(在 app.js 之前)", srcs.indexOf("js/auto-link.js") > -1 && srcs.indexOf("js/auto-link.js") < srcs.indexOf("app.js"));
 check("就診交接寫入時自動補連結", /AcuTingAutoLink[\s\S]{0,400}applyHandoff|applyHandoff[\s\S]{0,1200}AcuTingAutoLink/.test(app));
 check("回補工具:先備份、勾核對才套用(不用 confirm)", /autoLinkBackedUp/.test(app) && /autoLinkChecked/.test(app));

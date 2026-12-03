@@ -83,6 +83,13 @@
     return out;
   }
 
+  /** 題目指紋(不存題目原文)。答案存的時候記著,SOAP 上的題目後來改寫了就看得出來。 */
+  function fingerprint(text) {
+    let h = 5381;
+    for (const ch of normalizeText(text)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;
+    return h.toString(36);
+  }
+
   const emptyState = () => ({ version: 1, items: {} });
   /** 雲端那份的形狀檢查:壞掉就 throw(呼叫端唯讀,不覆蓋)。 */
   function parseState(raw) {
@@ -98,6 +105,7 @@
       answer: str(s && s.answer),
       links: arr(s && s.links).map(str).filter(Boolean),
       updatedAt: str(s && s.updatedAt),
+      about: str(s && s.about),
     };
   }
 
@@ -116,7 +124,9 @@
       let best = states[0];
       for (const s of states) if (s.updatedAt > best.updatedAt) best = s;
       g.ids = g.sources.map((s) => s.id);
-      g.status = best.status; g.answer = best.answer; g.links = best.links; g.updatedAt = best.updatedAt;
+      // 題目改寫過:舊答案留在框裡給她看,但退回「已記下」、不上知識卡,等她確認再存 —— 不然舊答案會掛在新題目底下
+      g.textChanged = !!best.about && best.about !== fingerprint(g.text);
+      g.status = g.textChanged ? "noted" : best.status; g.answer = best.answer; g.links = best.links; g.updatedAt = best.updatedAt;
       g.sources.sort((a, b) => str(b.visitDate).localeCompare(str(a.visitDate)));
       g.latestDate = g.sources[0] ? str(g.sources[0].visitDate) : "";
       out.push(g);
@@ -128,7 +138,7 @@
 
   /** 寫狀態 / 答案 / 連結到一組的每一個來源 id。回傳新的 state(不改輸入)。
    *  patch: { status?, answer?, links? }。寫了非空答案而狀態還是「已記下」→ 自動變「已解答」(一鍵原則:寫完就算答了)。 */
-  function applyPatch(state, ids, patch, now) {
+  function applyPatch(state, ids, patch, now, text) {
     const next = { version: 1, items: Object.assign({}, (state && state.items) || {}) };
     for (const id of arr(ids)) {
       const cur = stateOf(state, id);
@@ -136,6 +146,8 @@
       if (patch && "answer" in patch && str(patch.answer).trim() && !("status" in patch) && cur.status === "noted") merged.status = "answered";
       if (!STATUS_KEYS.includes(merged.status)) throw new Error("不認得的狀態:" + merged.status);
       next.items[id] = { status: merged.status, answer: str(merged.answer), links: arr(merged.links).map(str).filter(Boolean), updatedAt: str(now) };
+      const about = text ? fingerprint(text) : cur.about;
+      if (about) next.items[id].about = about;
     }
     return next;
   }
@@ -174,7 +186,7 @@
   /** 知識卡反查:哪些題目的答案連到這張卡。只回有答案的。 */
   function questionsFor(groups, kind, id) {
     const key = `${kind}:${id}`;
-    return arr(groups).filter((g) => g.answer.trim() && g.links.includes(key));
+    return arr(groups).filter((g) => !g.textChanged && g.answer.trim() && g.links.includes(key));
   }
 
   /** 給首頁 / 導覽的數字。待處理 = 已記下。 */
@@ -190,7 +202,7 @@
     return s;
   }
 
-  const api = { STORAGE_KEY, STATUS, STATUS_KEYS, OPEN_STATUSES, KINDS, REVISIT_VERDICTS,
+  const api = { fingerprint, STORAGE_KEY, STATUS, STATUS_KEYS, OPEN_STATUSES, KINDS, REVISIT_VERDICTS,
     normalizeText, questionOf, collect, emptyState, parseState, stateOf, view, applyPatch, guardStale, linksFromText, questionsFor, summary };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.AcuTingLearningQueue = api;

@@ -129,7 +129,7 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 ### 給 Codex:B2 同一診治療前 / 後分數(資料層已就緒,請做輸入與顯示)
 
 - 欄位:SOAP `prePostScores: [{ metricId, scoreBefore, scoreAfter, note }]`。`metricId` 用 `data/clinical_cases/outcome_metrics.json` 的 id(例如 `metric.pain_score`);
-  分數 `""` = 沒量,`0` = 量了 0 分(**兩者絕不能合併**);前後都沒量的整筆 `normalizeSoapNote` 會丟掉;同一指標一診一筆。
+  分數 `""` = 沒量,`0` = 量了 0 分(**兩者絕不能合併**);前後都沒量、也沒備註的整筆 `normalizeSoapNote` 會丟掉;**同一指標一診可以多筆**(頸痛、膝痛各一,部位寫在 `note`),輸入畫面要能加多筆。
 - 輸入:SOAP 編輯框(和 / 或診前單卡片)加「治療前 / 治療後」兩格 + 指標選擇。存檔前用 `AcuTingPrePost.checkEntry(entry, AcuTingPrePost.metricDefs(ACUTING_KNOWLEDGE.outcomeMetrics.records))`
   擋掉超出量表範圍與不認得的指標(**拒絕、不要夾到範圍內**)。表單存檔是先展開原本那筆再正規化,所以表單上暫時沒有這欄也不會清掉它。
 - 顯示:`AcuTingPrePost.rowsOf(cases, defs)` 每一列有 `paired / change / direction(better|same|worse|"")`;`summarize(rows, defs)` 依指標彙總(配對數、只有前 / 只有後、好 / 沒變 / 不好、差值中位數)。

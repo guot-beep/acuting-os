@@ -1274,7 +1274,7 @@
       "status": "mapped",
       "source_field": "prePostScores",
       "transformation": "array→rows (parent visit_id): metricId→metric_id, scoreBefore→score_before, scoreAfter→score_after ('' → NULL), note→note",
-      "note": "Phase B2(2026-12-02,Ting「核准 Phase B」「SOAP 加前後欄位」)。同一次就診的治療前 / 後分數;outcomeMetrics 是一診一個值,存不下兩個時間點,所以另開一欄而不改它的語意。'' = 沒量 → NULL,0 是量了 0 分(D4,兩者不合併)。前後都沒量的整筆 normalizer 就不存,所以不會出現全 NULL 的列。"
+      "note": "Phase B2(2026-12-02,Ting「核准 Phase B」「SOAP 加前後欄位」)。同一次就診的治療前 / 後分數;outcomeMetrics 是一診一個值,存不下兩個時間點,所以另開一欄而不改它的語意。'' = 沒量 → NULL,0 是量了 0 分(D4,兩者不合併)。同一指標一診可以多筆(部位寫在 note);前後都沒量、也沒備註的整筆 normalizer 不存。"
     }
   ],
   "residual_gaps": {

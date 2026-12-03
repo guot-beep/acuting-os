@@ -76,7 +76,12 @@ const pps = n.prePostScores;
 check("正規化:有前後分數的保留", pps[0] && pps[0].metricId === "metric.pain_score" && pps[0].scoreBefore === 7 && pps[0].scoreAfter === 3 && pps[0].note === "虛構", pps);
 check("正規化:量了 0 分是 0,沒量是 \"\"(D4 不合併)", pps.find((p) => p.metricId === "metric.stress_level") && pps.find((p) => p.metricId === "metric.stress_level").scoreBefore === 0 && pps.find((p) => p.metricId === "metric.stress_level").scoreAfter === "");
 check("正規化:前後都沒量(含空白字串)的整筆不存", !pps.some((p) => p.metricId === "metric.sleep_quality"));
-check("正規化:同一指標一診一筆(先到先留)", pps.filter((p) => p.metricId === "metric.pain_score").length === 1 && pps[0].scoreBefore === 7);
+check("正規化:同一指標兩個部位都留(頸痛、膝痛)", pps.filter((p) => p.metricId === "metric.pain_score").length === 2);
+check("正規化:一模一樣的重複只留一筆", norm(Object.assign({}, base, { prePostScores: [{ metricId: "metric.pain_score", scoreBefore: 7, scoreAfter: 3, note: "頸" }, { metricId: "metric.pain_score", scoreBefore: 7, scoreAfter: 3, note: "頸" }] })).prePostScores.length === 1);
+{
+  const t = norm(norm(Object.assign({}, base, { prePostScores: [{ metricId: "metric.pain_score", scoreBefore: "7/10", scoreAfter: "3/10", note: "頸" }] }))).prePostScores;
+  check("正規化:不是數字的原文留在備註,正規化兩次也還在", t.length === 1 && t[0].scoreBefore === "" && t[0].note === "頸;治療前原文:7/10;治療後原文:3/10", t);
+}
 check("正規化:沒有指標的不存", !pps.some((p) => !p.metricId));
 check("正規化:字串數字轉數字、非數字當沒量", (() => { const m = pps.find((p) => p.metricId === "metric.mood"); return m && m.scoreBefore === 6 && m.scoreAfter === ""; })());
 check("正規化:不是陣列 → 空陣列", Array.isArray(norm(Object.assign({}, base, { prePostScores: "pain 7->3" })).prePostScores) && norm(Object.assign({}, base, { prePostScores: "pain 7->3" })).prePostScores.length === 0);
