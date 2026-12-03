@@ -1,3 +1,9 @@
+## 2026-12-03 — Rebased product CI and browser evidence
+
+```json
+{"branch":"codex/ocean-flow-ui","measured_tree":"f010e114fd19d2ae41c0de1581443ae16f684255","base":"363c1aa08d0e9394b62af8c6154354b932f203b9","ci_run":47169510740,"ci_jobs_success":4,"ci_steps_success":182,"ci_steps_skipped":0,"browser":["same-visit multi-site pain rows saved and reloaded","learning queue unsaved text retained across tabs","monthly journal unsaved text retained across months"],"preview":"http://localhost:8799/","production_deployed":false,"next":"disease/pattern and list/search UI; outreach/journal/audit"}
+```
+
 ## 2026-12-03 — Rebase / handoff checklist
 
 ```json

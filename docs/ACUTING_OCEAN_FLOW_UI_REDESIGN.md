@@ -6,7 +6,8 @@
 - **B2 contract corrected:** the latest main permits the same metric at multiple sites, distinguished by `note`. The obsolete UI duplicate-metric rejection is removed. Note-only original text with a known metric stays editable; no score is fabricated. Label now reads “部位／補充”. This supersedes the first-batch duplicate-rejection test recorded below.
 - Preserve `typing.after(el, keyOf)` in learning queue, monthly journal and outreach. Learning queue keeps main's `typing.base` + `guardStale` save path; monthly journal/outreach keep `typing.merge`. The latter two files and `keep-typing.js` are byte-identical to latest main.
 - Fresh focused results: pre/post data 43 PASS; UI 13 PASS; keep-typing 25 PASS; learning queue 62 PASS; cloud mirror 59 PASS; pre-shift 143 PASS; interaction/boot/clinical contract checks PASS. Build 53 files / 31.9 MB. Patient-code diff scanner: 0 matches (local sources not committed).
-- First push CI `47066522413` failed solely at mergeability after main moved; ratchet succeeded. Later green-validator steps were skipped, not passed. A new run is required on the rebased head.
+- Rebased product head: `f010e114fd19d2ae41c0de1581443ae16f684255`. [CI run 47169510740](https://github.com/guot-beep/acuting-os/actions/runs/47169510740): all four jobs succeeded; green validators 155 successful steps, ratchet 17, privacy 5, change detection 5; no skipped or failed steps. First push `47066522413` had failed mergeability after main moved; this run supersedes it.
+- Browser on the rebased head: saved two pain rows in the same fictional visit (neck 0→2, knee 6→4); both persisted after reload. Counts remained 8 cases / 25 SOAPs. Learning queue tab switching and monthly journal month switching retained unsaved test text; test text was then restored/cleared without saving. This is single-browser retention evidence; concurrent-save coverage comes from the existing tests, not a claimed two-device browser test.
 
 ### Knowledge reading batch
 
@@ -16,12 +17,13 @@
 - Jump moves keyboard focus to the section, opens an existing disclosure if needed, and retains the original point route/anchors. No extra navigation library or persistent observer.
 - Browser measurements at 1440/1280/768/390/375: point page has equal document client/scroll widths at all five; herb and formula dialogs likewise (1103, 1103, 720, 361, 347 respectively). Safety jump heading remains below the sticky toolbar. Composition table intentionally retains its own horizontal scroll to preserve all column labels/values.
 - LI4 private case/Q&A content verified after the change. Full English-only card content parity remains outside this visual claim.
+- Screenshots: [point before](screenshots/ocean-flow/before-knowledge-point.jpg), [point mobile after](screenshots/ocean-flow/after-knowledge-point-375.jpg), [herb before](screenshots/ocean-flow/before-knowledge-herb.jpg), [herb safety mobile after](screenshots/ocean-flow/after-knowledge-herb-safety-375.jpg), [formula desktop after](screenshots/ocean-flow/after-knowledge-formula-desktop.jpg), [learning queue mobile](screenshots/ocean-flow/after-learning-375.jpg). Desktop captures are browser-surface crops, not full 1440px evidence.
 - Remaining: disease/pattern cards, list/search hierarchy, outreach/journal/audit, and Phase C UI. The knowledge batch does not imply a full-site redesign.
 
 ## Baseline / status — 2026-12-03
 
 - Branch: `codex/ocean-flow-ui`; isolated worktree `C:/Users/guoti/.codex/worktrees/ocean-flow-ui/acupuncture-point-app`.
-- Initial inspected main: `a3f723eda67c605d432fcf753ad8c8cede1a24fa`. Current integration base after fetch/rebase: `9d56fa4a31025cbcc4aa1db72996619d1f9b996b`.
+- Initial inspected main: `a3f723eda67c605d432fcf753ad8c8cede1a24fa`. First-batch integration base was `9d56fa4a31025cbcc4aa1db72996619d1f9b996b`; latest rebased base is recorded above.
 - UI commits: `eb12db5b` (home/navigation), `57623039` (Phase B presentation), `2ecc9b8f` (tablet case overflow), `3e5a7942` (mobile pre-shift sizing). Later commits can be found with `git log --oneline -- docs/ACUTING_OCEAN_FLOW_UI_REDESIGN.md styles.css`.
 - Old `C:/Projects/acupuncture-point-app` checkout on `codex/pattern-v2` and unrelated dirty work were preserved. Its older clinical shell is not the development baseline. Latest main includes Phase A private backlinks/cloud notes, B1/B2/B3 and Phase C data modules, plus the A5 keep-both fix; all retained.
 - Local preview: `http://localhost:8799/`. Build: `node scripts/build-site.js`; run `npx wrangler dev --config wrangler.local.jsonc --local --ip 127.0.0.1 --port 8799 --persist-to C:/Projects/.ocean-flow-d1-20261202`. Restart Wrangler after a full build on Windows because replacing `dist` can invalidate its watcher. Claude uses 8811.
@@ -54,7 +56,7 @@ Knowledge, outreach, journal and audit are the next batches. The full twelve-pag
 - `app.js`: Today-first home rendering; correct last-case selection; previous visit brief visible in case detail; important-case deep-study presentation; pre/post score form, save validation, draft serialization and note readback.
 - `index.html`: workspace header, home composition, compact SOAP sections and pre/post fieldset; existing Phase C scripts preserved.
 - `styles.css`: shared tokens, homepage hierarchy, navigation, Phase B controls, responsive case/pre-shift fixes.
-- `js/prepost-ui.js`: UI adapter over `AcuTingPrePost`; empty string differs from zero, duplicate/unknown/out-of-range metrics rejected, score note preserved. No efficacy threshold or interpretation added.
+- `js/prepost-ui.js`: UI adapter over `AcuTingPrePost`; empty string differs from zero, repeated metrics for different sites allowed, unknown/out-of-range metrics rejected, score note preserved. No efficacy threshold or interpretation added.
 - `js/preshift-ui.js`: same-visit score readback and edit shortcut. Existing chart/draft adjacency retained.
 - `js/learning-queue-ui.js`: source disclosure and home summary refresh; original collect/view/applyPatch/cloud-mirror path retained.
 - `assets/ocean-flow-brand.png`: one homepage image, 1,726,221 bytes. Previous homepage video is no longer loaded. Build output measured 52 files / 31.9 MB (earlier baseline 34.7 MB).
@@ -82,7 +84,7 @@ The desktop home screenshot records the initial visual batch; subsequent Phase B
 - Case visit brief: moved from a collapsed advanced section into the initial clinical summary; one expansion removed.
 - Home Continue: opens the actual last case even when another case had been selected previously.
 - Fake local dataset started at 8 cases / 24 SOAPs; browser save test added one explicitly fictional SOAP, yielding 8 / 25. Production counts were not used or changed.
-- Browser: saved before=0 / after blank, reloaded and confirmed “not measured”; after=11 blocked by validity; after=2 saved/read back; duplicate metric rejected. Edited draft after=3 and note restored after reload, then cancelled (saved visit remained 0 → 2).
+- First-batch browser: saved before=0 / after blank, reloaded and confirmed “not measured”; after=11 blocked by validity; after=2 saved/read back. Edited draft after=3 and note restored after reload, then cancelled. The original duplicate-metric restriction was removed and re-tested as described above.
 - Browser: marked fictional case important, saw six empty reflection fields and existing visits; edit opened existing form without generating reflection text.
 - Browser: answered a queue question mentioning LI4, opened LI4 and verified the same question/answer backlink.
 - Browser: home search SP6, backup download and workspace links exercised.
@@ -97,7 +99,7 @@ Browser geometry: home and case at 1440, 1280, 768, 390, 375; SOAP dialog at the
 
 ## Remaining / coordination
 
-1. Continue knowledge-card chapters, reading hierarchy and search; preserve Phase A private use and Phase B Q&A blocks.
+1. Continue disease/pattern cards and list/search hierarchy; acupoint/herb/formula reading changes are recorded above. Preserve Phase A private use and Phase B Q&A blocks.
 2. Outreach, monthly journal, Practice Audit and remaining responsive/English-only checks.
 3. Phase C UI (case filters/comparison, SOAP context expansion, journal representative-case linking) remains separate from this Phase B presentation batch.
 4. Shared-file conflict risks: `app.js`, `index.html`, `styles.css`, `js/learning-queue-ui.js`, `js/preshift-ui.js`. Rebase before merge and preserve Claude's keep-both guards and all Phase C modules. No validator standards were relaxed.

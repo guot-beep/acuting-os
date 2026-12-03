@@ -1,3 +1,10 @@
+# 2026-12-03 — Codex rebase 後驗證與預覽證據
+- 改動：產品樹 `f010e114`，基底 `363c1aa0`；本筆只補知識卡截圖與驗證紀錄。
+- 數字：同一虛構診疼痛欄 1→2（頸 0→2、膝 6→4），重載兩筆仍在；病例 8→8、SOAP 25→25。
+- 驗證原文：CI `47169510740` 四 job `success`；green validators 155、ratchet 17、privacy 5、change detection 5 個成功步驟，skipped/failure 0。月誌換月份與學習佇列換分頁未存文字保留。
+- 已知未解：全站其餘頁面、完整英語模式與 AA 驗收待續；正式站尚未套用本分支。
+- 下一步：病症/證型與搜尋，再義診/月誌/Practice Audit；合併時再次確認 main，未獲部署授權。
+
 # 2026-12-03 — Codex rebase 與知識卡閱讀批次
 - 改動：rebase 至 `363c1aa0`；知識卡 `e115d860`；B2 UI 契約修正 `fa564850`。合併前清單回覆在 AI_TEAM_HANDOFF。
 - 數字：同指標輸入由單筆限制 → 多部位；UI regression 11→13；LI4 0→15 個可直接跳轉章節；醫學內容/資料層相對最新 main 異動 0。
