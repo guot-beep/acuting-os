@@ -21,7 +21,7 @@
       <label>${t("治療前", "Before")}<input name="${key}_before" data-pp="scoreBefore" type="number" step="any" placeholder="${t("沒量", "Not measured")}"></label>
       <label>${t("治療後", "After")}<input name="${key}_after" data-pp="scoreAfter" type="number" step="any" placeholder="${t("沒量", "Not measured")}"></label>
       <button type="button" class="ghost prepost-remove" aria-label="${t("移除此指標", "Remove measure")}">×</button>
-      <label class="prepost-note">${t("補充（選填）", "Note (optional)")}<input name="${key}_note" data-pp="note"></label>`;
+      <label class="prepost-note">${t("部位／補充（選填）", "Site / note (optional)")}<input name="${key}_note" data-pp="note"></label>`;
     root.append(row);
     for (const field of row.querySelectorAll("[data-pp]")) field.value = entry[field.dataset.pp] ?? "";
     const updateRange = () => {
@@ -59,12 +59,12 @@
   }
 
   function validate(entries) {
-    const seen = new Set();
     for (const [i, entry] of entries.entries()) {
       if (!entry.metricId && entry.scoreBefore === "" && entry.scoreAfter === "" && !entry.note) continue;
+      // Main now preserves multiple sites and note-only observations. A valid
+      // metric with an original-text note must remain editable without inventing a score.
+      if (defs().has(entry.metricId) && entry.scoreBefore === "" && entry.scoreAfter === "" && String(entry.note || "").trim()) continue;
       const errors = window.AcuTingPrePost.checkEntry(entry, defs());
-      if (seen.has(entry.metricId)) errors.push(t("同一診的指標不能重複", "A measure can appear only once per visit"));
-      seen.add(entry.metricId);
       if (errors.length) return `${t("前後分數", "Before / after")} #${i + 1}: ${errors.join("; ")}`;
     }
     return "";

@@ -22,9 +22,14 @@ check("unmeasured remains blank", () => assert.equal(ui.collect()[0].scoreAfter,
 check("one-sided score accepted", () => assert.equal(ui.validate([entry(0, "")]), ""));
 check("out of range rejected, not clamped", () => assert.match(ui.validate([entry(11, 0)]), /上限/));
 check("unknown measure rejected", () => assert.match(ui.validate([entry(1, 0, "metric.unknown")]), /不認得/));
-check("duplicates rejected", () => assert.match(ui.validate([entry(1, 0), entry(2, 1)]), /不能重複/));
+check("same measure at two sites stays valid", () => assert.equal(ui.validate([{ ...entry(1, 0), note: "neck fixture" }, { ...entry(2, 1), note: "knee fixture" }]), ""));
 check("unused empty row accepted", () => assert.equal(ui.validate([entry("", "", "")]), ""));
-check("note-only row cannot silently lose text", () => assert.notEqual(ui.validate([{ ...entry("", ""), note: "keep me" }]), ""));
+check("note-only original text stays editable", () => assert.equal(ui.validate([{ ...entry("", ""), note: "治療前原文:7/10" }]), ""));
+check("note-only row still needs a known measure", () => assert.notEqual(ui.validate([{ ...entry("", "", "metric.unknown"), note: "keep me" }]), ""));
+check("readback preserves both sites", () => {
+  const html = ui.view({ prePostScores: [{ ...entry(1, 0), note: "neck fixture" }, { ...entry(2, 1), note: "knee fixture" }] });
+  assert.match(html, /neck fixture/); assert.match(html, /knee fixture/);
+});
 check("render shows zero and missing distinctly", () => assert.match(ui.view({ prePostScores: [entry(0, "")] }), /<b>0<\/b>.*<b>沒量<\/b>/));
 check("free text is escaped", () => assert.ok(!ui.view({ prePostScores: [{ ...entry(1, 0), note: "<img src=x onerror=alert(1)>" }] }).includes("<img")));
 present = false;
