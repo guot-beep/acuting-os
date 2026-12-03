@@ -61,6 +61,40 @@ const T = "2026-12-01T00:00:00.000Z";
   check("義診:只送改過的欄位,其他欄位不動、同一欄兩段都留", out.nextPlan === "別台寫的計畫" && /別台寫的心得/.test(out.summaryZh) && /我寫的心得/.test(out.summaryZh) && out.title === "虛構活動", out);
 }
 
+/* ---------- 病例 / SOAP 草稿還原:不把存好的病歷倒回去 ---------- */
+{
+  const kind = (k) => ({ advice: "text", pulse: "line" })[k] || "";
+  const F = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [].concat(v)]));
+  const r = K.mergeFields(F({ pulse: "手機打一半", advice: "", verdict: "", date: "2026-12-01" }), F({ pulse: "", advice: "", verdict: "", date: "2026-12-01" }), F({ pulse: "", advice: "電腦寫完的", verdict: "improved", date: "2026-12-02" }), kind, "__r");
+  check("只放回她改過的欄位,電腦存好的不動", r.pulse[0] === "手機打一半" && r.advice[0] === "電腦寫完的" && r.verdict[0] === "improved" && r.date[0] === "2026-12-02", r);
+  const b = K.mergeFields(F({ advice: "手機的", verdict: "worsened" }), F({ advice: "舊", verdict: "" }), F({ advice: "電腦的", verdict: "improved" }), kind, "__r");
+  check("兩邊都改:文字兩段都留,下拉以存好的為準", /手機的/.test(b.advice[0]) && /電腦的/.test(b.advice[0]) && b.verdict[0] === "improved", b);
+  const o = K.mergeFields(F({ advice: "", pulse: "草稿" }), null, F({ advice: "存好的", pulse: "" }), kind, "__r");
+  check("舊版草稿(沒有基準):空白不會清掉存好的", o.advice[0] === "存好的" && o.pulse[0] === "草稿", o);
+  const rows = JSON.parse(K.mergeFields({ __r: [JSON.stringify({ ae: [{ t: "手機加的" }] })] }, { __r: [JSON.stringify({ ae: [] })] }, { __r: [JSON.stringify({ ae: [{ t: "電腦加的" }] })] }, kind, "__r").__r[0]);
+  check("不良反應列:兩台各加的都留", rows.ae.length === 2, rows);
+}
+
+/* ---------- app.js 真正的草稿函式(在 vm 裡跑):一筆一份、存好不留殘影 ---------- */
+{
+  const vm = require("vm"), app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+  const fn = (name) => { const i = app.indexOf("\nfunction " + name + "("); if (i < 0) throw new Error("app.js 找不到 " + name); let d = 0; for (let j = app.indexOf(") {", i) + 2; j < app.length; j++) { if (app[j] === "{") d++; else if (app[j] === "}" && --d === 0) return app.slice(i + 1, j + 1); } };
+  const m = new Map(), timers = [];
+  const form = { values: {}, elements: { pulse: { tagName: "INPUT", type: "text", dataset: {} }, advice: { tagName: "TEXTAREA", dataset: {} } }, on: null, addEventListener(e, f) { this.on = f; } };
+  const c = { console, JSON, Date, Object, String, Error, setTimeout: (f) => timers.push(f), localStorage: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }, soapForm: form, caseForm: {}, selectedCaseId: "A", editingSoapId: "1", editingCaseId: null, SOAP_DRAFT_KEY: "S", CASE_DRAFT_KEY: "C", DRAFT_ROWS_KEY: "__r", window: { AcuTingKeepTyping: K }, serializeFormDraft: (f) => JSON.parse(JSON.stringify(f.values)) };
+  vm.createContext(c);
+  vm.runInContext(["draftContextOf", "allDrafts", "flushDraft", "readDraft", "writeDraft", "clearDraft", "wireDraftAutosave"].map(fn).join("\n") + "\nwireDraftAutosave(soapForm, 'S', () => selectedCaseId + ':' + (editingSoapId || 'new'));", c);
+  const open = (cs, id, saved) => { c.selectedCaseId = cs; c.editingSoapId = id; form.values = saved; form.draftBase = JSON.parse(JSON.stringify(saved)); };
+  const type = (k, v) => { form.values[k] = [v]; form.on(); }, tick = () => timers.splice(0).forEach((f) => f());
+  open("A", "1", { pulse: [""], advice: [""] }); type("pulse", "病人 A 打一半");
+  open("B", "2", { pulse: [""], advice: [""] }); type("pulse", "病人 B"); tick();          // 一秒內就換人
+  open("A", "1", { pulse: [""], advice: ["電腦寫完的"] });
+  const a = c.readDraft("S"); check("一秒內換病人:A 的草稿還在,而且不蓋掉電腦存好的醫囑", a && a.fields.pulse[0] === "病人 A 打一半" && a.fields.advice[0] === "電腦寫完的", a);
+  open("B", "2", { pulse: [""], advice: [""] }); check("B 的草稿也在", c.readDraft("S").fields.pulse[0] === "病人 B");
+  type("pulse", "存檔前最後一個字"); c.clearDraft("S"); tick(); check("打完馬上存:不會冒出已存過的草稿", c.readDraft("S") === null);
+  open("A", "1", { pulse: [""], advice: [""] }); check("存 B 不會清掉 A 的草稿", !!c.readDraft("S"));
+}
+
 /* ---------- 接線 ---------- */
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8"), at = (s) => html.indexOf(`src="js/${s}"`);
 for (const f of ["monthly-journal-ui.js", "outreach-ui.js", "learning-queue-ui.js"]) {

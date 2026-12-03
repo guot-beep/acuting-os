@@ -29,6 +29,34 @@
     return kind === "line" ? `${v} ｜ ${c}` : v + SEPARATOR + c;
   }
 
+  /** 還原表單草稿(病例 / SOAP):只放回她真的改過的欄位。draft / base / cur 都是 { 欄名: [值…] };
+   *  base = 開始打字前表單上的值(舊版草稿沒有 → null)。cur = 現在存好的。kindOf(欄名) → "text" | "line" | ""(下拉、勾選、卡片連結)。
+   *  兩邊都改過:文字兩段都留;不是文字的以存好的為準(不把存好的病歷倒回去)。rowsKey = 可重複列(不良反應、檢查)的 JSON 欄。 */
+  function mergeFields(draft, base, cur, kindOf, rowsKey) {
+    const eq = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
+    const blank = (a) => !(a || []).some((x) => norm(x));
+    const out = {};
+    for (const k of Object.keys(draft || {})) {
+      const d = draft[k] || [], b = base ? base[k] || [] : null, c = (cur || {})[k] || [];
+      if (eq(d, c) || (b && eq(d, b)) || (!b && blank(d))) out[k] = c;
+      else if ((b && eq(c, b)) || (!b && blank(c))) out[k] = d;
+      else if (k === rowsKey) out[k] = [mergeRows(d[0], b && b[0], c[0])];
+      else if (kindOf(k)) { const m = mergeValue(b ? b[0] : "", d[0], c[0], kindOf(k)); out[k] = [m === undefined ? c[0] : m]; }
+      else out[k] = c;
+    }
+    return out;
+  }
+  function mergeRows(draft, base, cur) {
+    const read = (s) => { try { return JSON.parse(s || "{}") || {}; } catch (_) { return {}; } };
+    const D = read(draft), B = read(base), C = read(cur), out = Object.assign({}, C);
+    for (const k of Object.keys(D)) {
+      if (!Array.isArray(D[k])) continue;
+      const set = (o) => new Set((Array.isArray(o[k]) ? o[k] : []).map((x) => JSON.stringify(x))), inD = set(D), inB = set(B), inC = set(C);
+      out[k] = [...(C[k] || []).filter((x) => { const s = JSON.stringify(x); return !(inB.has(s) && !inD.has(s)); }), ...D[k].filter((x) => { const s = JSON.stringify(x); return !inB.has(s) && !inC.has(s); })];
+    }
+    return JSON.stringify(out);
+  }
+
   function make() {
     const shown = new Map();      // 最近一次畫出來的原值(來自存好的資料)
     const typed = new Map();      // 她改過的:{ base, value }
@@ -58,7 +86,7 @@
     };
   }
 
-  const api = { make, mergeValue, SEPARATOR };
+  const api = { make, mergeValue, mergeFields, SEPARATOR };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.AcuTingKeepTyping = api;
 })(typeof window !== "undefined" ? window : globalThis);

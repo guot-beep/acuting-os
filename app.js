@@ -11384,16 +11384,40 @@ function restoreFormDraft(form, fields) {
   }
 }
 
-function readDraft(key) {
+/* 2026-12-03 修 bug:草稿原本只有一格(寫病人 B 就蓋掉病人 A 的),還原時把整張表單倒回舊樣子 ——
+ * 手機寫一半、電腦寫完存好,手機按「還原」再存,電腦寫的就沒了。現在每一筆病例 / SOAP 各一份,
+ * 並記著開始打字前表單上的值(base);還原只放回她真的改過的欄位(js/keep-typing.js mergeFields)。 */
+function draftContextOf(key) {
+  return key === SOAP_DRAFT_KEY ? `${selectedCaseId || ""}:${editingSoapId || "new"}` : editingCaseId || "new";
+}
+function allDrafts(key) {
   try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || !parsed.fields) return null;
-    return parsed;
+    const p = JSON.parse(localStorage.getItem(key) || "null");
+    if (p && p.fields) return { [p.context]: p };   // 舊版:只有一格
+    return (p && p.drafts) || {};
   } catch {
-    return null;
+    return {};
   }
+}
+/* 打字當下就把「這一筆的表單」拍下來(draftPending),一秒後寫的是那份快照 —— 她可能已經關掉、開了下一位病人。 */
+function flushDraft(key, form) {
+  const mine = form.draftPending;
+  form.draftPending = null;
+  return mine ? writeDraft(key, mine) : { ok: true };
+}
+function readDraft(key) {
+  flushDraft(key, key === SOAP_DRAFT_KEY ? soapForm : caseForm);
+  const context = draftContextOf(key);
+  const d = allDrafts(key)[context];
+  if (!d || !d.fields) return null;
+  if (/(^|:)new$/.test(context) || !window.AcuTingKeepTyping) return { ...d, context };   // 新的一筆:沒有存好的內容會被蓋掉
+  const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
+  const kindOf = (name) => {
+    const el = form.elements[name];
+    if (!el || el.hidden || el.dataset?.pickerReady) return "";
+    return el.tagName === "TEXTAREA" ? "text" : el.tagName === "INPUT" && /^(text|search)$/.test(el.type) ? "line" : "";
+  };
+  return { ...d, context, fields: window.AcuTingKeepTyping.mergeFields(d.fields, d.base || null, serializeFormDraft(form), kindOf, DRAFT_ROWS_KEY) };
 }
 
 /* 自動存檔失敗過去只有 console.error。無痕模式的 setItem 一律拋例外,
@@ -11401,13 +11425,12 @@ function readDraft(key) {
  * 畫面上零提示;誤關對話框後回來,還原橫幅不會出現,而那看起來就跟
  * 「本來就沒有草稿」一模一樣。
  * 回傳成功與否,由呼叫端掛到畫面上;絕不假裝存過了。 */
-function writeDraft(key, context, form) {
+function writeDraft(key, mine) {
+  const { context } = mine;
   try {
-    localStorage.setItem(key, JSON.stringify({
-      context,
-      savedAt: new Date().toISOString(),
-      fields: serializeFormDraft(form)
-    }));
+    const rest = Object.entries(allDrafts(key)).filter(([c]) => c !== context).sort((a, b) => String(b[1].savedAt).localeCompare(String(a[1].savedAt))).slice(0, 11);
+    try { localStorage.setItem(key, JSON.stringify({ drafts: Object.fromEntries([[context, mine], ...rest]) })); }
+    catch { localStorage.setItem(key, JSON.stringify({ drafts: { [context]: mine } })); }   // 空間不夠:至少留住正在寫的這份
     return { ok: true };
   } catch (e) {
     console.error(`draft autosave failed (${key}):`, e);
@@ -11416,7 +11439,14 @@ function writeDraft(key, context, form) {
 }
 
 function clearDraft(key) {
-  try { localStorage.removeItem(key); } catch { /* best-effort only */ }
+  // 打完字一秒內就存:還沒寫的快照要一起丟掉,不然存好之後會冒出一份「未儲存草稿」
+  const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
+  if (form.draftPending && form.draftPending.context === draftContextOf(key)) form.draftPending = null;
+  try {
+    const drafts = allDrafts(key);
+    delete drafts[draftContextOf(key)];
+    if (Object.keys(drafts).length) localStorage.setItem(key, JSON.stringify({ drafts })); else localStorage.removeItem(key);
+  } catch { /* best-effort only */ }
 }
 
 // ~1s throttle: the first "input" after a save/restore starts a timer: any
@@ -11425,13 +11455,16 @@ function clearDraft(key) {
 // at write time (not bind time) so it always reflects whichever case/SOAP
 // note is currently open in the dialog.
 function wireDraftAutosave(form, key, getContext, bannerEl) {
-  let timer = null;
   let warned = false;   // 只警告一次,不要每秒重畫同一句
+  let timer = null;
   form.addEventListener("input", () => {
+    const context = getContext();
+    if (form.draftPending && form.draftPending.context !== context) flushDraft(key, form);   // 上一位病人還沒寫的先寫
+    form.draftPending = { context, savedAt: new Date().toISOString(), fields: serializeFormDraft(form), base: form.draftBase || null };
     if (timer) return;
     timer = setTimeout(() => {
       timer = null;
-      const res = writeDraft(key, getContext(), form);
+      const res = flushDraft(key, form);
       if (res.ok) { warned = false; return; }
       if (warned || !bannerEl) return;
       warned = true;
@@ -11453,6 +11486,9 @@ function formatDraftTimestamp(iso) {
 // what log #14/#6 are both reacting against). Pass draft: null to hide it.
 function renderDraftBanner(bannerEl, draft, onRestore, onDiscard) {
   if (!bannerEl) return;
+  // 對話框還沒打開 = 表單剛填好存好的內容:記下來當草稿的基準
+  const draftedForm = bannerEl.closest("form");
+  if (draftedForm && !draftedForm.closest("dialog")?.open) draftedForm.draftBase = serializeFormDraft(draftedForm);
   // 自動存檔失敗的警告會借用同一個元素,重畫時要把錯誤樣式清掉,
   // 否則正常的「找到草稿」也會頂著紅框。
   bannerEl.classList.remove("draft-banner-error");
