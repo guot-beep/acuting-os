@@ -4972,6 +4972,7 @@ function renderDetail(point) {
     <nav class="point-breadcrumb" aria-label="breadcrumb">${escapeHtml(breadcrumbText(point))}</nav>
     <div class="point-page-toolbar">
       <button class="ghost" type="button" id="backToDirectoryBtn">${contentMode === "english" ? "Back to acupoint list" : "返回穴位列表"}</button>
+      <select class="reading-chapters" id="pointChapterSelect" aria-label="${contentMode === "english" ? "Chapters" : "章節導覽"}"></select>
       <span>${escapeHtml(point.code)} ${escapeHtml(point.nameZh || point.nameEn)}</span>
     </div>
     <div class="point-study-layout">
@@ -5063,6 +5064,26 @@ function renderDetail(point) {
       </aside>
     </div>
   `;
+  // Derive navigation from rendered sections so private backlinks stay under
+  // their existing gate. No clinical text or canonical point anchors change.
+  const pointChapters = Array.from(detailCard.querySelectorAll(".point-article > section, .point-article > details"))
+    .filter((section) => section.querySelector("h3"));
+  const chapterSelect = detailCard.querySelector("#pointChapterSelect");
+  if (chapterSelect) {
+    chapterSelect.innerHTML = `<option value="">${contentMode === "english" ? "Jump to chapter…" : "跳至章節…"}</option>` + pointChapters.map((section, index) => {
+      section.tabIndex = -1;
+      section.classList.add("reading-chapter");
+      return `<option value="${index}">${String(index + 1).padStart(2, "0")} ${escapeHtml(section.querySelector("h3").textContent)}</option>`;
+    }).join("");
+    chapterSelect.addEventListener("change", () => {
+      if (chapterSelect.value === "") return;
+      const section = pointChapters[Number(chapterSelect.value)];
+      if (!section) return;
+      if (section.tagName === "DETAILS") section.open = true;
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+  }
   document.querySelector("#backToDirectoryBtn")?.addEventListener("click", () => {
     isSyncingPointHash = true;
     window.location.hash = "#acupointDirectory";

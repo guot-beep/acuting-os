@@ -885,6 +885,16 @@
     <p class="k-detail-note">外部圖文只作藥材辨識與學習參考；同名藥、炮製品與混淆品仍須核對來源。</p>`;
   }
 
+  function jumpToDetailPanel(dialog, panelId) {
+    const panel = Array.from(dialog.querySelectorAll("[data-detail-panel]"))
+      .find((item) => item.dataset.detailPanel === panelId);
+    if (!panel) return;
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ behavior: "instant", block: "start" });
+    const chapters = dialog.querySelector("[data-detail-chapters]");
+    if (chapters) chapters.value = panelId;
+  }
+
   function ensureDetailDialog() {
     let dialog = el("knowledgeDetailDialog");
     if (dialog) return dialog;
@@ -902,7 +912,7 @@
       }
       const jumpButton = event.target.closest("[data-detail-jump]");
       if (jumpButton) {
-        dialog.querySelector(`#knowledge-section-${jumpButton.dataset.detailJump}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        jumpToDetailPanel(dialog, jumpButton.dataset.detailJump);
         return;
       }
       // 換對照方：只重畫雷達圖那一塊，不重開整張卡（重開會把捲軸彈回最上面）
@@ -915,6 +925,9 @@
       }
       const relation = event.target.closest("[data-detail-kind][data-detail-id]");
       if (relation) openKnowledgeDetail(relation.dataset.detailKind, relation.dataset.detailId);
+    });
+    dialog.addEventListener("change", (event) => {
+      if (event.target.matches("[data-detail-chapters]")) jumpToDetailPanel(dialog, event.target.value);
     });
     /* Hover 層。圖上的百分比是算出來的，所以每一點都該說得出它是哪幾味藥
        堆出來的 —— 「解表 56%（15g）｜麻黃 9g、桂枝 6g」。鍵盤與螢幕報讀走
@@ -1555,7 +1568,11 @@
       <div class="k-detail-shell">
         <div class="k-detail-toolbar">
           <span>${esc(kind === "formula" ? "方劑資料庫 / Formula" : kind === "pharm" ? "西藥資料庫 / Drug label" : "中藥資料庫 / Materia Medica")}</span>
-          <button type="button" class="k-detail-close" data-detail-close aria-label="關閉詳情">返回列表</button>
+          <select class="reading-chapters" data-detail-chapters aria-label="${esc(modeText("章節導覽", "Chapters"))}">
+            <option value="">${esc(modeText("跳至章節…", "Jump to chapter…"))}</option>
+            ${panels.map((panel, index) => `<option value="${esc(panel.id)}">${String(index + 1).padStart(2, "0")} ${esc(panel.label)}</option>`).join("")}
+          </select>
+          <button type="button" class="k-detail-close" data-detail-close aria-label="${esc(modeText("關閉詳情", "Close details"))}">${esc(modeText("返回列表", "Back to list"))}</button>
         </div>
         <header class="k-detail-hero">
           <div class="k-detail-watermark" aria-hidden="true">${esc((record.name_zh || record.pinyin || "?").slice(0, 1))}</div>
@@ -1563,8 +1580,8 @@
             <div>
               <div class="k-detail-badges"><span>${esc(record.category || record.category_en || kind)}</span></div>
               ${kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(record.name_en)}</p>` : `
-              <h2>${esc(record.name_zh || record.name_en)} <small style="font-size:0.8em;font-weight:bold;color:#ffffff;margin-left:8px;">${esc(record.pinyin || record.pinyin_toned || "")} · ${esc(record.name_en || "")}</small></h2>
-              ${(record.pharmaceutical_latin || record.latin_name) ? `<p class="k-detail-en" style="color:#38bdf8;font-weight:600;margin:3px 0 0 0;font-size:0.95em;">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}
+              <h2>${esc(record.name_zh || record.name_en)} <small>${esc(record.pinyin || record.pinyin_toned || "")} · ${esc(record.name_en || "")}</small></h2>
+              ${(record.pharmaceutical_latin || record.latin_name) ? `<p class="k-detail-en k-detail-latin">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}
               `}
             </div>
           <div class="k-detail-header-actions">
@@ -1578,7 +1595,7 @@
         <div class="k-review-banner"><strong>Draft · source review pending</strong><span>私人學習參考，不是醫療建議；現代病名關聯仍需辨證與來源核對。</span></div>
         <div class="k-detail-study-layout">
           <main class="k-detail-panels">
-            ${panels.map((panel) => `<section class="k-detail-panel" id="knowledge-section-${panel.id}" data-detail-panel="${panel.id}"><h2>${esc(panel.label)}</h2>${panel.content}</section>`).join("")}
+            ${panels.map((panel) => `<section class="k-detail-panel" id="knowledge-section-${panel.id}" data-detail-panel="${panel.id}" tabindex="-1"><h2>${esc(panel.label)}</h2>${panel.content}</section>`).join("")}
           </main>
           <aside class="k-detail-sidebar" aria-label="學習卡快速導覽">
             <section class="k-detail-sidebar-box">
