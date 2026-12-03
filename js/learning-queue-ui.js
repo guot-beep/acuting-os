@@ -33,6 +33,7 @@
       toMap: (v) => (v && v.items) || {},
       fromMap: (map) => ({ version: 1, items: map }),
       stamp: (s) => s && s.updatedAt,
+      combine: (c, l) => CM.keepBoth(c, l, { text: "answer", stamp: "updatedAt", union: ["links"] }),   // 兩台都答過:兩段都留
     });
     return mirror;
   }
@@ -132,7 +133,9 @@
 
   function act(group, patch, okText) {
     try {
-      const r = saveState(L.applyPatch(loadState(), group.ids, patch, new Date().toISOString()), group.ids);
+      const st = loadState();
+      const safe = L.guardStale(st, group.ids, group.updatedAt, patch, (window.AcuTingCloudMirror || {}).SEPARATOR || "\n\n");
+      const r = saveState(L.applyPatch(st, group.ids, safe, new Date().toISOString()), group.ids);
       msg = r.mode === "cloud-down" ? { text: `${okText} —— 但${whereText()}`, ok: false } : { text: `${okText}(${whereText()})`, ok: true };
     } catch (err) {
       msg = { text: "沒有存到:" + String((err && err.message) || err), ok: false };

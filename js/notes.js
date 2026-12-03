@@ -91,7 +91,8 @@
       serialize: (v) => JSON.stringify({ version: STORE_VERSION, notes: v.notes || {} }),
       toMap: (v) => (v && v.notes) || {},
       fromMap: (map) => ({ version: STORE_VERSION, notes: map }),
-      stamp: (n) => n && n.updated_at
+      stamp: (n) => n && n.updated_at,
+      combine: (c, l) => CM.keepBoth(c, l, { text: "text", stamp: "updated_at", created: "created_at" })   // 兩台都寫過:兩段都留
     });
     return mirrorInstance;
   }
@@ -154,10 +155,17 @@
     return readStore().notes[keyOf(kind, id)] || null;
   }
 
-  function setNote(kind, id, text, displayName) {
+  /* seen = 這個輸入框畫出來時那則筆記的 updated_at。畫面開著的期間別台改過(版本不同),存檔就兩段都留、刪除就拒絕 ——
+   * 不然會用舊畫面蓋掉別台剛寫的字(2026-12-02 修 bug)。沒給 seen(程式呼叫)= 照舊。 */
+  function setNote(kind, id, text, displayName, seen) {
     const store = readStore();
     const key = keyOf(kind, id);
-    const body = String(text == null ? "" : text).trim();
+    let body = String(text == null ? "" : text).trim();
+    const now = store.notes[key];
+    if (seen !== undefined && now && String(now.updated_at || "") !== seen) {
+      if (!body) throw new Error("這則筆記在別的地方剛改過,沒有刪除。重新打開這張卡看過再刪。");
+      if (!body.includes(now.text)) body += ((window.AcuTingCloudMirror || {}).SEPARATOR || "\n\n") + now.text;
+    }
     if (!body) {
       delete store.notes[key];            // empty note = no note, not a blank record
       writeStore(store, [], [key]);
@@ -174,7 +182,7 @@
       };
     }
     writeStore(store, [key], []);
-    return store.notes[key] || null;
+    return readStore().notes[key] || null;
   }
 
   const allNotes = () => Object.values(readStore().notes)
@@ -219,7 +227,7 @@
       : "例如：實際有效的劑量、病人反應、要注意什麼、和書上寫的差異…";
 
     return `
-      <details class="clinical-note" data-note-kind="${esc(kind)}" data-note-id="${esc(id)}" data-note-display-name="${esc(displayName || id)}"${note ? " open" : ""}>
+      <details class="clinical-note" data-note-kind="${esc(kind)}" data-note-id="${esc(id)}" data-note-display-name="${esc(displayName || id)}" data-note-seen="${esc(note?.updated_at || "")}"${note ? " open" : ""}>
         <summary class="clinical-note__summary">
           <span class="clinical-note__title">📝 ${esc(title)}</span>
           ${note
@@ -284,14 +292,17 @@
         // Huang", which matters because the export is the only place the notes
         // are read outside the card.
         const displayName = root.dataset.noteDisplayName || "";
-        if (!runWrite(() => setNote(kind, id, input?.value || "", displayName), () => savedText(en))) return;
+        let saved = null;
+        if (!runWrite(() => { saved = setNote(kind, id, input?.value || "", displayName, root.dataset.noteSeen || ""); }, () => savedText(en))) return;
+        root.dataset.noteSeen = saved ? saved.updated_at : "";
+        if (saved && input && input.value.trim() !== saved.text) input.value = saved.text;
         root.querySelector(".clinical-note__badge")?.classList.remove("is-empty");
         document.dispatchEvent(new CustomEvent("acuting:note-saved", { detail: { kind, id } }));
         return;
       }
 
       if (event.target.closest("[data-note-delete]")) {
-        if (!runWrite(() => setNote(kind, id, ""), () => (syncMode === "cloud-down"
+        if (!runWrite(() => { setNote(kind, id, "", undefined, root.dataset.noteSeen || ""); root.dataset.noteSeen = ""; }, () => (syncMode === "cloud-down"
           ? (en ? `Deleted on this device; cloud not reached (${syncError || "?"}) — will sync next time.` : `這台裝置已刪除,雲端這次沒同步到(${syncError || "?"})—— 下次連上會補。`)
           : (en ? "Deleted" : "已刪除")))) return;
         if (input) input.value = "";

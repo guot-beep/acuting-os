@@ -140,6 +140,15 @@
     return next;
   }
 
+  /** 存答案前:畫面開著的期間別台改過同一題(版本跟畫出來時不同)→ 兩段答案都留。回傳新的 patch。 */
+  function guardStale(state, ids, seen, patch, sep) {
+    if (!patch || !("answer" in patch)) return patch;
+    let cur = stateOf(state, arr(ids)[0]);
+    for (const id of arr(ids)) { const s = stateOf(state, id); if (s.updatedAt > cur.updatedAt) cur = s; }
+    if (cur.updatedAt === str(seen) || !cur.answer.trim() || str(patch.answer).includes(cur.answer)) return patch;
+    return Object.assign({}, patch, { answer: (str(patch.answer).trim() ? str(patch.answer) + sep : "") + cur.answer });
+  }
+
   /** 答案文字 → 卡片連結(point:CODE / formula:id / herb:id)。用 auto-link 的索引,只取唯一對得上的;
    *  中文句子裡的詞不切開猜(auto-link 本來就是整項比對),所以一般敘述不會亂連。 */
   function linksFromText(text, A, pIdx, hIdx) {
@@ -182,7 +191,7 @@
   }
 
   const api = { STORAGE_KEY, STATUS, STATUS_KEYS, OPEN_STATUSES, KINDS, REVISIT_VERDICTS,
-    normalizeText, questionOf, collect, emptyState, parseState, stateOf, view, applyPatch, linksFromText, questionsFor, summary };
+    normalizeText, questionOf, collect, emptyState, parseState, stateOf, view, applyPatch, guardStale, linksFromText, questionsFor, summary };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.AcuTingLearningQueue = api;
 })(typeof window !== "undefined" ? window : globalThis);

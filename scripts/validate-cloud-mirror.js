@@ -218,6 +218,63 @@ const cloudNotes = (cloud) => JSON.parse(cloud.kv.get("acuting-my-notes-v1") || 
   check("雲端那份壞掉 → setNote 拋錯(唯讀),雲端原樣", threw && cloud.kv.get("acuting-my-notes-v1") === "{broken");
 }
 
+/* ---------- 兩台裝置都寫過:一個字都不能丟(2026-12-02 修 bug) ----------
+ * 上線後重讀才發現:第二台第一次同步時,同一張卡較舊的那則被直接蓋掉、沒有備份。每台各跑一份真的 notes.js,共用一個雲端;時間每次 +1 秒。 */
+{
+  let tick = Date.parse("2026-12-02T00:00:00.000Z");
+  class TickDate extends Date { constructor(...a) { if (a.length) super(...a); else super((tick += 1000)); } static now() { return (tick += 1000); } }
+  const device = (st, cloud) => {
+    const doc = { readyState: "complete", body: { dataset: {} }, addEventListener() {}, querySelector() { return null; }, getElementById() { return null; }, createElement() { return { appendChild() {}, setAttribute() {}, addEventListener() {} }; } };
+    const c = { console, JSON, Date: TickDate, Object, Array, String, Number, Math, Set, Map, Error, Blob: function () {}, URL: {}, localStorage: st, document: doc, location: { origin: "https://example.test", href: "https://example.test/" }, CustomEvent: function () {} };
+    c.window = c; c.globalThis = c; c.AcuTingClinicalBackend = cloud; vm.createContext(c);
+    for (const f of ["cloud-mirror.js", "notes.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, "js", f), "utf8"), c);
+    return c.AcuTingNotes;
+  };
+  const oldNote = (id, t, text) => JSON.stringify({ version: 1, notes: { ["point:" + id]: n(id, t, text) } });
+  const both = (text, a, b) => text.includes(a) && text.includes(b);
+  {
+    const cloud = fakeCloud(), phone = fakeStorage(), pc = fakeStorage();
+    pc.setItem("acuting-clinical-notes-v1", oldNote("LI4", T3, "電腦寫的虛構心得"));
+    phone.setItem("acuting-clinical-notes-v1", oldNote("LI4", T1, "手機寫的虛構心得"));
+    const rawPhone = phone.getItem("acuting-clinical-notes-v1");
+    device(pc, cloud); const P = device(phone, cloud);
+    check("兩台都寫過同一張卡:第二台第一次同步,兩段都留", both(cloudNotes(cloud)["point:LI4"].text, "電腦寫的", "手機寫的"), cloudNotes(cloud)["point:LI4"].text);
+    check("第一次覆寫本機之前,原始內容另存一份", phone.getItem("acuting-clinical-notes-v1-before-cloud") === rawPhone);
+    const t0 = P.noteFor("point", "LI4").text, D = device(pc, cloud);
+    check("另一台讀到的是同一份合併內容", D.noteFor("point", "LI4").text === t0);
+    for (let i = 0; i < 3; i++) { D.noteFor("point", "LI4"); P.noteFor("point", "LI4"); }
+    check("合併後反覆同步,文字不會越貼越長", P.noteFor("point", "LI4").text === t0 && D.noteFor("point", "LI4").text === t0);
+  }
+  {
+    const cloud = fakeCloud(), a = fakeStorage(), b = fakeStorage(), A = device(a, cloud), B = device(b, cloud);
+    for (const t of ["一", "二", "三"]) A.setNote("point", "ST36", "第" + t + "版");
+    check("同一台連改三次:只有最後一版,不會貼上舊文字", B.noteFor("point", "ST36").text === "第三版", B.noteFor("point", "ST36").text);
+    B.setNote("point", "ST36", "換電腦改"); A.noteFor("point", "ST36"); A.setNote("point", "ST36", "再換手機改");
+    check("兩台輪流改(中間有同步):不會貼上舊文字", B.noteFor("point", "ST36").text === "再換手機改", B.noteFor("point", "ST36").text);
+    cloud.failWrites = 99; A.setNote("point", "ST36", "手機離線改的"); cloud.failWrites = 0; B.setNote("point", "ST36", "電腦同時改的"); A.noteFor("point", "ST36");
+    check("離線期間兩台都改:接上後兩段都留", both(cloudNotes(cloud)["point:ST36"].text, "手機離線改的", "電腦同時改的"), cloudNotes(cloud)["point:ST36"].text);
+    B.setNote("point", "PC6", "會被改的"); A.noteFor("point", "PC6"); cloud.failWrites = 99; A.setNote("point", "PC6", ""); cloud.failWrites = 0; B.setNote("point", "PC6", "刪除之後別台又改"); A.noteFor("point", "PC6");
+    check("離線刪除、別台又改過:保留別台的字", cloudNotes(cloud)["point:PC6"] && cloudNotes(cloud)["point:PC6"].text === "刪除之後別台又改");
+    const seen = A.noteFor("point", "ST36").updated_at; B.noteFor("point", "ST36"); B.setNote("point", "ST36", "電腦後來改的");
+    let refused = false; try { A.setNote("point", "ST36", "", undefined, seen); } catch (_) { refused = true; }
+    check("畫面是舊的時候按刪除:拒絕,別台的字還在", refused && cloudNotes(cloud)["point:ST36"].text === "電腦後來改的");
+    A.setNote("point", "ST36", "手機舊畫面存的", undefined, seen);
+    check("畫面是舊的時候按儲存:兩段都留", both(cloudNotes(cloud)["point:ST36"].text, "手機舊畫面存的", "電腦後來改的"), cloudNotes(cloud)["point:ST36"].text);
+    const before = Object.keys(A.allNotes()).length; cloud.kv.delete("acuting-my-notes-v1"); A.noteFor("point", "ST36");
+    check("雲端那份整個不見:本機不清空,並補回雲端", before >= 2 && Object.keys(A.allNotes()).length === before && Object.keys(cloudNotes(cloud)).length === before);
+    const set = a.setItem; a.setItem = (k, v) => { if (k === "acuting-clinical-notes-sync-v1") throw new Error("quota"); set(k, v); };
+    let told = false; try { A.setNote("point", "GB20", "空間不足時寫的"); } catch (_) { told = true; } a.setItem = set;
+    check("空間不足、待補標記寫不進去:報錯,不說已儲存", told);
+  }
+  {
+    const LQ = require(path.join(ROOT, "js", "learning-queue.js")), e = (answer, links, updatedAt) => ({ status: "answered", answer, links, updatedAt });
+    const m = CM.keepBoth(e("電腦答的", ["point:LI4"], T2), e("手機答的", ["point:ST36"], T1), { text: "answer", stamp: "updatedAt", union: ["links"] }, T3);
+    check("學習佇列兩台都答過:兩段都留、卡片連結取聯集", both(m.answer, "電腦答的", "手機答的") && m.links.length === 2 && m.updatedAt === T3, m);
+    const st = { items: { q: e("別台剛答的", [], T2) } };
+    check("學習佇列舊畫面存檔:兩段都留", both(LQ.guardStale(st, ["q"], T1, { answer: "我答的" }, "|").answer, "我答的", "別台剛答的") && LQ.guardStale(st, ["q"], T2, { answer: "我改的" }, "|").answer === "我改的");
+  }
+}
+
 /* ---------- 靜態接線 ---------- */
 {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");

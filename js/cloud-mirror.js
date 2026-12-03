@@ -10,10 +10,12 @@
  *      下一次讀到雲端時自動補上去。所以雲端沒接上不會讓她寫的字消失。
  *   2. 「本機有、雲端沒有」的一筆,只有在它是待補時才推上去;否則代表別台裝置刪掉了,本機跟著丟。
  *      判斷靠「待補」清單,不靠時間戳比大小 —— 手機和電腦的時鐘差幾分鐘,就會讓刪掉的筆記復活。
- *   3. 刪除也要記(deleted),雲端那筆沒比刪除時間新才刪;不記的話,雲端寫失敗後下一次同步會把它帶回來。
- *   4. 第一次接上雲端(這台裝置從沒同步過)= 一次性合併:本機每一筆都當待補,雲端有較新的就留雲端的。
+ *   3. 刪除也要記(deleted),雲端那筆還是「刪的時候看到的那一版」才刪;別台改過就保留。
+ *   4. 第一次接上雲端(這台裝置從沒同步過)= 一次性合併:本機每一筆都當待補。覆寫本機之前,原始內容先另存到 <localKey>-before-cloud。
+ *      雲端鍵整個不見(重建 / 還原舊備份)也照第一次處理 —— 用本機補回去,絕不因為雲端是空的就清掉本機。
  *   5. 讀不懂雲端那份(壞 JSON / 形狀不對)→ 回報錯誤、不寫雲端,絕不用本機那份蓋掉它。
- *   6. 同一筆兩邊都改過:時間較新的贏(可以給 combine 自訂,例如知識缺口的次數取大的)。
+ *   6. 同一筆兩邊都改過:交給 combine,文字類一律用 keepBoth 兩段都留。2026-12-02 修 bug:原本「時間較新的贏」,
+ *      另一台寫的字直接消失、沒有備份。每筆待補記著 base(改的時候是哪一版),雲端還是那一版 = 普通修改,不會重複貼上舊文字。
  *
  * 這支只管同步,不管畫面。純函式 reconcile 可在 node 直接測(scripts/validate-cloud-mirror.js)。 */
 (function (global) {
@@ -21,7 +23,26 @@
 
   const stampOf = (stamp, entry) => String((entry && stamp(entry)) || "");
 
-  /** 純函式。cloud/local 都是 { key: entry } 物件。meta = { synced, dirty: {key: iso}, deleted: {key: iso} }。 */
+  const SEPARATOR = "\n\n――― 另一台裝置寫的 ―――\n";
+
+  /** 兩邊都改過的文字:兩段都留(新的在前)。一邊已經包含另一邊就用完整的那份。內容是新組出來的就給新時間戳,
+   *  不然別台會把它當成自己看過的那一版而蓋掉。f = { text, stamp, created?, union?: [陣列欄位] } */
+  function keepBoth(c, l, f, now) {
+    const t = (e) => String((e && e[f.text]) || "").trim();
+    const [nw, od] = String(l[f.stamp] || "") > String(c[f.stamp] || "") ? [l, c] : [c, l];
+    let base = nw, text = t(nw);
+    if (t(od) && !t(nw).includes(t(od))) { if (t(od).includes(t(nw))) base = od; text = t(od).includes(t(nw)) ? t(od) : t(nw) + SEPARATOR + t(od); }
+    const out = Object.assign({}, base, { [f.text]: text === t(base) ? base[f.text] : text });
+    if (f.created && c[f.created] && l[f.created]) out[f.created] = [c[f.created], l[f.created]].sort()[0];
+    for (const u of f.union || []) out[u] = [...new Set([...(base[u] || []), ...(nw[u] || []), ...(od[u] || [])])];
+    const same = (e) => JSON.stringify(Object.assign({}, e, { [f.created || ""]: 0 })) === JSON.stringify(Object.assign({}, out, { [f.created || ""]: 0 }));
+    if (same(c)) return c;
+    if (same(l)) return l;
+    out[f.stamp] = now || new Date().toISOString();
+    return out;
+  }
+
+  /** 純函式。cloud/local 都是 { key: entry } 物件。meta = { synced, dirty: {key: {at, base}}, deleted: {key: {at, base}} }(舊版是字串,照收)。 */
   function reconcile(cloud, local, meta, opts) {
     cloud = cloud || {}; local = local || {}; meta = meta || {};
     const stamp = (opts && opts.stamp) || ((e) => e && e.updated_at);
@@ -39,13 +60,18 @@
         continue;
       }
       if (!isDirty) continue;                                   // 沒動過的本機副本:雲端為準
+      if (JSON.stringify(l) === JSON.stringify(c)) continue;
+      const base = !firstTime && dirty[k] && typeof dirty[k] === "object" ? String(dirty[k].base || "") : "";
+      if (base && base === stampOf(stamp, c)) { out[k] = l; pushed++; continue; }   // 普通修改:雲端還是當時那一版
       if (combine) {
         const m = combine(c, l);
         if (JSON.stringify(m) !== JSON.stringify(c)) { out[k] = m; pushed++; }
       } else if (stampOf(stamp, l) > stampOf(stamp, c)) { out[k] = l; pushed++; }
     }
     for (const k of Object.keys(deleted)) {
-      if (out[k] && stampOf(stamp, out[k]) <= String(deleted[k])) { delete out[k]; removed++; }
+      const d = deleted[k];
+      const at = stampOf(stamp, out[k]);
+      if (out[k] && (d && typeof d === "object" ? at === String(d.base || "") : at <= String(d))) { delete out[k]; removed++; }
     }
     return { merged: out, cloudChanged: pushed + removed > 0, pushed, dropped, removed };
   }
@@ -104,6 +130,7 @@
         return { value: loc.value, mode: "cloud-down", error: "雲端那份讀不懂(" + String((e && e.message) || e) + "),不會覆蓋它", cloudUnreadable: true };
       }
       const meta = readMeta();
+      if (cloudRaw === null || cloudRaw === undefined || cloudRaw === "") meta.synced = false;   // 雲端鍵不見:用本機補回去,不清本機
       const r = reconcile(cfg.toMap(cloudValue), cfg.toMap(loc.value), meta, { stamp: cfg.stamp, combine: cfg.combine });
       const merged = cfg.fromMap(r.merged, cloudValue);
       let result;
@@ -115,6 +142,12 @@
           result = { value: merged, mode: "cloud-down", error: "雲端沒存到(" + String((e && e.message) || e).split("\n")[0] + "),這台裝置留著副本,下次自動補上" };
           return result;
         }
+      }
+      if (!meta.synced && loc.raw) {
+        // 第一次覆寫本機之前,原始內容另存一份;存不下來就不覆寫(雲端已有合併後的全部內容)
+        const snap = cfg.localKey + "-before-cloud";
+        try { if (storage().getItem(snap) === null) storage().setItem(snap, loc.raw); }
+        catch (_) { return { value: merged, mode: "cloud", error: null, pushed: r.pushed, dropped: r.dropped, removed: r.removed }; }
       }
       try { writeLocal(merged); } catch (_) { /* 本機副本寫不進去不影響雲端正本 */ }
       writeMeta({ synced: true, dirty: {}, deleted: {}, lastSyncAt: new Date().toISOString() });
@@ -128,12 +161,19 @@
     /** 寫:本機先寫並標待補,再同步。changed/deleted 是這次動到的 key。
      *  本機寫不進去 → throw(呼叫端顯示「沒存到」)。雲端沒寫進去 → 不 throw,回傳 mode "cloud-down" + error。 */
     function commit(value, changed, deleted) {
-      writeLocal(value);                                   // 配額滿 / 無痕 → throw,一個字都還沒宣稱存到
+      let prev = {};
+      try { prev = cfg.toMap(readLocal().value) || {}; } catch (_) { /* 讀不懂就當沒有上一版:之後會兩份都留 */ }
+      const metaBefore = storage().getItem(cfg.metaKey);
       const meta = readMeta();
-      const now = new Date().toISOString();
-      for (const k of changed || []) { meta.dirty[k] = now; delete meta.deleted[k]; }
-      for (const k of deleted || []) { meta.deleted[k] = now; delete meta.dirty[k]; }
-      writeMeta(meta);
+      const at = new Date().toISOString();
+      // 已經待補的保留原本的 base(連改兩次,基準仍是最後一次同步的那一版)
+      const mark = (k) => (meta.dirty[k] && typeof meta.dirty[k] === "object" ? { at, base: meta.dirty[k].base } : { at, base: stampOf(cfg.stamp, prev[k]) });
+      for (const k of changed || []) { meta.dirty[k] = mark(k); delete meta.deleted[k]; }
+      for (const k of deleted || []) { meta.deleted[k] = mark(k); delete meta.dirty[k]; }
+      // 待補標記一定要先寫成功:標記沒寫進去,新的一筆會被當成「別台刪的」丟掉。配額滿 / 無痕 → throw,什麼都還沒宣稱存到
+      storage().setItem(cfg.metaKey, JSON.stringify(meta));
+      try { writeLocal(value); }
+      catch (e) { if (metaBefore === null) storage().removeItem(cfg.metaKey); else storage().setItem(cfg.metaKey, metaBefore); throw e; }
       last = null;
       let r = load();
       if (r.mode === "cloud-down" && !r.cloudUnreadable && backend()) {
@@ -152,5 +192,5 @@
     return { load, commit, pending, readLocal, invalidate: () => { last = null; } };
   }
 
-  global.AcuTingCloudMirror = { reconcile, makeMirror };
+  global.AcuTingCloudMirror = { reconcile, makeMirror, keepBoth, SEPARATOR };
 })(typeof window !== "undefined" ? window : globalThis);
