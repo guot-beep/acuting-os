@@ -3801,6 +3801,8 @@ button:hover,
 }
 
 .fertility-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--surface-2);
   border: 1px solid #d8e5e4;
   border-radius: 8px;
@@ -3827,6 +3829,10 @@ button:hover,
 .fertility-card small {
   color: var(--muted);
   line-height: 1.48;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .fertility-workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .fertility-link-grid {
