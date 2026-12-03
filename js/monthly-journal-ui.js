@@ -39,6 +39,9 @@
   }
 
   let selected = "", mode = "view", query = "", msg = { text: "", ok: true };
+  // 打到一半的字:按上個月提醒、搜尋、換月份、存檔失敗都會重畫整頁(js/keep-typing.js)
+  const typing = window.AcuTingKeepTyping.make();
+  const keyOf = (t) => (t.form && t.form.id === "mjForm" && t.name ? `${selected}|${t.name}${t.type === "checkbox" ? ":" + t.value : ""}` : "");
   function commit(next, okText) {
     const r = session.commit(next);
     msg = r.ok ? { text: okText, ok: true } : { text: r.message, ok: false };
@@ -191,12 +194,13 @@
       ${searchHtml(data)}
       ${frameworkHtml()}`;
     wire(el, entry, st);
+    typing.after(el, keyOf);
   }
 
   function wire(el) {
-    el.querySelectorAll("[data-mj-select]").forEach((b) => b.addEventListener("click", () => { selected = b.dataset.mjSelect; mode = "view"; msg = { text: "" }; render(); }));
+    el.querySelectorAll("[data-mj-select]").forEach((b) => b.addEventListener("click", () => { selected = b.dataset.mjSelect; mode = typing.has(selected + "|") ? "edit" : "view"; msg = { text: "" }; render(); }));
     el.querySelector("[data-mj-edit]")?.addEventListener("click", () => { mode = "edit"; msg = { text: "" }; render(); });
-    el.querySelector("[data-mj-cancel]")?.addEventListener("click", () => { mode = "view"; render(); });
+    el.querySelector("[data-mj-cancel]")?.addEventListener("click", () => { mode = "view"; typing.clear(selected + "|"); render(); });
     el.querySelectorAll("[data-mj-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.mjOpen)));
     el.querySelectorAll("[data-mj-status]").forEach((b) => b.addEventListener("click", () => {
       const cur = (J.getEntry(session.ensure(), b.dataset.mjRmonth) || { reminders: [] }).reminders.find((r) => r.id === b.dataset.mjRid);
@@ -210,12 +214,19 @@
     }));
     el.querySelector("#mjForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const fields = {};
-      J.FIELD_KEYS.forEach((k) => { fields[k] = String(fd.get(k) || ""); });
-      fields.remindersText = String(fd.get("remindersText") || "");
-      fields.highlights = fd.getAll("hl").map((id) => ({ caseId: String(id), note: String(fd.get("hlnote:" + id) || "") }));
-      if (act((d) => J.saveEntry(d, selected, fields, nowStamp()), "已存")) mode = "view";
+      // 只送她真的改過的欄位;同一欄別台也改過就兩段都留(原本整張表單送出,會蓋掉別台剛寫的心得)
+      const f = e.target, cur = J.getEntry(session.ensure(), selected) || J.normalizeEntry({ month: selected });
+      const fields = {}, put = (k, v) => { if (v !== undefined) fields[k] = v; };
+      J.FIELD_KEYS.forEach((k) => put(k, typing.merge(`${selected}|${k}`, f.elements[k].value, cur[k])));
+      put("remindersText", typing.merge(`${selected}|remindersText`, f.elements.remindersText.value, cur.reminders.map((r) => r.text).join("\n"), "lines"));
+      const hl = new Map(cur.highlights.map((h) => [h.caseId, h.note]));
+      f.querySelectorAll('[name="hl"]').forEach((box) => {
+        const id = box.value, on = typing.merge(`${selected}|hl:${id}`, box.checked, hl.has(id));
+        const note = typing.merge(`${selected}|hlnote:${id}`, f.elements["hlnote:" + id].value, hl.get(id) || "", "line");
+        if (on === undefined ? hl.has(id) : on) hl.set(id, note === undefined ? hl.get(id) || "" : note); else hl.delete(id);
+      });
+      fields.highlights = [...hl].map(([caseId, note]) => ({ caseId, note }));
+      if (act((d) => J.saveEntry(d, selected, fields, nowStamp()), "已存")) { mode = "view"; typing.clear(selected + "|"); }
       render();
     });
     const q = el.querySelector("#mjQuery");

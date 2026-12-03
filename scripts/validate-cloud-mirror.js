@@ -271,7 +271,7 @@ const cloudNotes = (cloud) => JSON.parse(cloud.kv.get("acuting-my-notes-v1") || 
     const m = CM.keepBoth(e("電腦答的", ["point:LI4"], T2), e("手機答的", ["point:ST36"], T1), { text: "answer", stamp: "updatedAt", union: ["links"] }, T3);
     check("學習佇列兩台都答過:兩段都留、卡片連結取聯集", both(m.answer, "電腦答的", "手機答的") && m.links.length === 2 && m.updatedAt === T3, m);
     const st = { items: { q: e("別台剛答的", [], T2) } };
-    check("學習佇列舊畫面存檔:兩段都留", both(LQ.guardStale(st, ["q"], T1, { answer: "我答的" }, "|").answer, "我答的", "別台剛答的") && LQ.guardStale(st, ["q"], T2, { answer: "我改的" }, "|").answer === "我改的");
+    check("學習佇列舊畫面存檔:兩段都留", both(LQ.guardStale(st, ["q"], "", { answer: "我答的" }, "|").answer, "我答的", "別台剛答的") && LQ.guardStale(st, ["q"], "別台剛答的", { answer: "我改的" }, "|").answer === "我改的" && !("answer" in LQ.guardStale(st, ["q"], "舊的", { answer: "舊的", links: [] }, "|")));
   }
 }
 

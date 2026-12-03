@@ -30,6 +30,10 @@
   const storeLabel = () => (backend() ? (backend().state && backend().state().backend === "d1" ? "雲端(與病例同一本)" : "本機病例服務") : "這個瀏覽器(沒有雲端服務)");
 
   let selected = "", mode = "view", importPreview = null, importText = "", msg = { text: "", ok: true };
+  // 打到一半的字(js/keep-typing.js)
+  const typing = window.AcuTingKeepTyping.make();
+  const formKey = () => (mode === "new" ? "new" : selected) + "|";
+  const keyOf = (t) => (t.form && t.form.id === "orForm" && t.name ? formKey() + t.name : "");
   function commit(next, okText) {
     const r = session.commit(next);
     msg = r.ok ? { text: okText, ok: true } : { text: r.message, ok: false };
@@ -186,23 +190,29 @@
       ${importHtml()}
       ${frameworkHtml()}`;
     wire(el, ev);
+    typing.after(el, keyOf);
   }
 
   function wire(el, ev) {
-    el.querySelectorAll("[data-or-select]").forEach((b) => b.addEventListener("click", () => { selected = b.dataset.orSelect; mode = "view"; msg = { text: "" }; render(); }));
+    el.querySelectorAll("[data-or-select]").forEach((b) => b.addEventListener("click", () => { selected = b.dataset.orSelect; mode = typing.has(selected + "|") ? "edit" : "view"; msg = { text: "" }; render(); }));
     el.querySelector("[data-or-new]")?.addEventListener("click", () => { mode = "new"; msg = { text: "" }; render(); });
     el.querySelector("[data-or-edit]")?.addEventListener("click", () => { mode = "edit"; msg = { text: "" }; render(); });
-    el.querySelector("[data-or-cancel]")?.addEventListener("click", () => { mode = "view"; render(); });
+    el.querySelector("[data-or-cancel]")?.addEventListener("click", () => { typing.clear(formKey()); mode = "view"; render(); });
     el.querySelectorAll("[data-or-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.orOpen)));
     el.querySelector("#orForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const fields = Object.fromEntries(new FormData(e.target).entries());
-      const d = session.ensure();
+      const d = session.ensure(), key = formKey();
       try {
         if (mode === "new") {
           const id = O.makeEventId(d, fields.date, fields.title);
-          if (commit(O.addEvent(d, Object.assign({ id }, fields), nowStamp()), "活動已建立")) { selected = id; mode = "view"; }
-        } else if (commit(O.editEvent(d, ev.id, fields, nowStamp()), "已存")) mode = "view";
+          if (commit(O.addEvent(d, Object.assign({ id }, fields), nowStamp()), "活動已建立")) { selected = id; mode = "view"; typing.clear(key); }
+        } else {
+          // 只送她改過的欄位;同一欄別台也改過就兩段都留
+          const cur = O.normalize(d).events.find((x) => x.id === ev.id) || {}, changed = {};
+          O.FIELDS.forEach((f) => { const v = typing.merge(key + f.key, fields[f.key] ?? "", cur[f.key], f.kind === "date" ? "value" : f.kind === "line" ? "line" : "text"); if (v !== undefined) changed[f.key] = v; });
+          if (commit(O.editEvent(d, ev.id, changed, nowStamp()), "已存")) { mode = "view"; typing.clear(key); }
+        }
       } catch (err) { msg = { text: String(err && err.message || err), ok: false }; }
       render();
     });

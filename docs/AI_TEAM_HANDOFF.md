@@ -159,6 +159,13 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
   筆記卡的 `data-note-seen`(存檔時傳進 `setNote` 第 5 個參數)、學習佇列存檔前的 `guardStale`;少了它們,舊畫面按儲存會蓋掉別台剛寫的字。
   可能受影響的是 `9aeed0b2`(12/02 01:27)之後、修正之前,在第二台裝置打開過網站的筆記。
 
+### 給 Codex:合併 `codex/ocean-flow-ui` 之前要改的(2026-12-02 晚上讀你的本機分支 `3e5a7942`)
+
+- **`js/prepost-ui.js` `validate()` 會擋掉合法的 SOAP**:它把同一診的同一個指標判成「不能重複」,但頸痛、膝痛各記一次是正常的(規則在 `de0926ed` 改了,你的基底 `9d56fa4a` 還是舊的)。
+  交接匯入帶進兩筆疼痛分數時,那張 SOAP 會整張存不了。請拿掉這條檢查;要分辨部位就看 `note`。
+- **月誌、活動義診、學習佇列重畫整頁之後要呼叫 `typing.after(el, keyOf)`**(`js/keep-typing.js`),存檔用 `typing.merge`。少了它,打到一半的字會被洗掉,兩台同時寫會互蓋。`scripts/test-keep-typing.js` 守著。
+- 試合併(`git merge-tree`)與 `de0926ed` 沒有衝突;之後 main 又動過 `js/learning-queue-ui.js`,請先 rebase 再跑全套驗證器。
+
 ## 7. 待驗收
 
 | 項 | 驗收方式 | 誰 |

@@ -129,14 +129,21 @@
       ${msg.text ? `<p class="lq-msg${msg.ok ? "" : " is-error"}" role="status">${esc(msg.text)}</p>` : ""}
       ${shown.length ? shown.map(groupHtml).join("") : `<p class="lq-empty">${tab === "open" ? "沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。" : "這一頁目前是空的。"}</p>`}`;
     wire(el, all);
+    typing.after(el, keyOf);
   }
+
+  // 打到一半的字:按別題的按鈕、換分頁都會重畫整頁(js/keep-typing.js)
+  const typing = window.AcuTingKeepTyping.make();
+  const keyOf = (t) => { const c = t.closest && t.closest(".lq-item"); return c && t.classList.contains("lq-a") ? "a|" + c.dataset.lqGroup : c && t.classList.contains("lq-link-input") ? "k|" + c.dataset.lqGroup : ""; };
 
   function act(group, patch, okText) {
     try {
       const st = loadState();
-      const safe = L.guardStale(st, group.ids, group.updatedAt, patch, (window.AcuTingCloudMirror || {}).SEPARATOR || "\n\n");
+      const safe = L.guardStale(st, group.ids, typing.base("a|" + group.key), patch, (window.AcuTingCloudMirror || {}).SEPARATOR || "\n\n");
       const r = saveState(L.applyPatch(st, group.ids, safe, new Date().toISOString(), group.text), group.ids);
       msg = r.mode === "cloud-down" ? { text: `${okText} —— 但${whereText()}`, ok: false } : { text: `${okText}(${whereText()})`, ok: true };
+      if ("answer" in patch) typing.clear("a|" + group.key);
+      if ("links" in patch) typing.clear("k|" + group.key);
     } catch (err) {
       msg = { text: "沒有存到:" + String((err && err.message) || err), ok: false };
     }

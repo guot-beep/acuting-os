@@ -680,7 +680,12 @@
     renderTransfer: renderNotesTransfer
   };
 
-  function boot() { bind(); bindTransfer(); }
+  function boot() {
+    bind(); bindTransfer();
+    // 這支 defer 排在雲端連線(clinical-sqlite-backend.js)之前:此刻看到的是「沒有雲端」,橫幅會誤說「只存在這個來源」。
+    // 全部 defer 跑完再畫一次(2026-12-02 修 bug)。
+    if (document.readyState !== "complete") document.addEventListener("DOMContentLoaded", renderNotesTransfer, { once: true });
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot, { once: true });

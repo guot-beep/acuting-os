@@ -152,13 +152,15 @@
     return next;
   }
 
-  /** 存答案前:畫面開著的期間別台改過同一題(版本跟畫出來時不同)→ 兩段答案都留。回傳新的 patch。 */
-  function guardStale(state, ids, seen, patch, sep) {
+  /** 存答案前:別台在這期間改過同一題(現在存的 ≠ 她開始打字時看到的 base)→ 兩段都留;她沒改過就不送。回傳新的 patch。 */
+  function guardStale(state, ids, base, patch, sep) {
     if (!patch || !("answer" in patch)) return patch;
     let cur = stateOf(state, arr(ids)[0]);
     for (const id of arr(ids)) { const s = stateOf(state, id); if (s.updatedAt > cur.updatedAt) cur = s; }
-    if (cur.updatedAt === str(seen) || !cur.answer.trim() || str(patch.answer).includes(cur.answer)) return patch;
-    return Object.assign({}, patch, { answer: (str(patch.answer).trim() ? str(patch.answer) + sep : "") + cur.answer });
+    const a = str(patch.answer).trim(), b = str(base).trim(), c = cur.answer.trim();
+    if (a === b) { const rest = Object.assign({}, patch); delete rest.answer; return rest; }
+    if (c === b || !c || a.includes(c)) return patch;
+    return Object.assign({}, patch, { answer: (a ? a + sep : "") + c });
   }
 
   /** 答案文字 → 卡片連結(point:CODE / formula:id / herb:id)。用 auto-link 的索引,只取唯一對得上的;
