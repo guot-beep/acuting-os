@@ -413,7 +413,7 @@
   // Claude 寫不進她的雲端(只有她登入的瀏覽器可以),所以 Claude 給她一段排程,她貼進診前單 → 預覽 → 加入。
   // 接受兩種:
   //   文字:一行日期(2026-12-01 或 2026/12/1),之後每行「時間 代號」(順序不拘、後面可以接標題,例
-  //         「14:30 WNM · PT-000123 · F39 · Neck pain」);時間可省略或寫 --:--;12h 的 9:30am / 2:30 PM 也收。
+  //         「14:30 XAA · PT-000000 · F00 · Example」);時間可省略或寫 --:--;12h 的 9:30am / 2:30 PM 也收。
   //   JSON:{schema:"acuting-preshift-schedule-v1", date, entries:[{code, time}]},或週交接檔裡的 preshift 區塊。
   // 配對只用:顯示代號、系統病人 ID、舊編號(formerPatientCodes)、病例 id —— 不比姓名、不猜。
   const SCHEDULE_SCHEMA = "acuting-preshift-schedule-v1";

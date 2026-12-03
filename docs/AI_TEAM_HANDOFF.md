@@ -194,6 +194,8 @@ DELETE 回 405、沒帶 If-Match 回 428、首頁備份格 0/3/8 天三態正確
 ## 9. 下一個接手者注意
 
 1. 開工先 `git fetch --all --prune`,看 `git log <你上次的 sha>..origin/main`,別人可能剛推過同一個檔。
+1. **推 main 前先跑 `node scripts/check-added-patient-codes.js`**(所有 AI)。它用 Ting 電腦上的匯出檔比對這次新增的內容;CI 認不得真代號。
+   範例與測試一律用 `XAA` / `PT-000000` 這類虛構值。
 1. **推 main 前把 `validate.yml` 的 green validators job 整個在本機跑一遍**,不要只挑「看起來相關」的幾支 ——
    有些測試是從 `app.js` 抽函式出來跑的(例如 `test-knowledge-gap-logging`),你在函式裡多引用一個新名字它就紅
    (2026-12-02 `9aeed0b2` 就是這樣紅的)。做法:把 yml 裡該 job 的每一行 `run: node scripts/…` 依序執行,全部 exit 0 才推。

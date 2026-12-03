@@ -232,7 +232,7 @@
     }
     return `<details class="ps-import ps-noprint" ${importOpen ? "open" : ""}>
       <summary>貼上排程(Claude 給的日期 + 時間 + 代號)</summary>
-      <textarea id="psImpText" rows="5" placeholder="2026-12-01&#10;09:30 WNM&#10;14:30 AQZ&#10;(一行一位,時間在前在後都可以;已在名單上的只會更新時間)">${esc(importText)}</textarea>
+      <textarea id="psImpText" rows="5" placeholder="2026-12-01&#10;09:30 XAA&#10;14:30 XBB&#10;(一行一位,時間在前在後都可以;已在名單上的只會更新時間)">${esc(importText)}</textarea>
       <button type="button" class="ghost" id="psImpPreview">預覽</button>
       ${body}
     </details>`;

@@ -68,13 +68,13 @@ check("填顯示代號、兩位病人同代號 → 不猜,要她改填病人編�
 check("填病人編號 → 直接接上", () => row(plan({ r02: { code: "PT-M3X9" } }), "r02").targetCaseId === "c5");
 
 console.log("新病人");
-check("填了含數字的代號 → 錯誤、不匯", () => { const r = row(plan({ r02: { code: "AXM92", createNew: true } }), "r02"); return r.errors.length > 0 && !r.include; });
+check("填了含數字的代號 → 錯誤、不匯", () => { const r = row(plan({ r02: { code: "XQM92", createNew: true } }), "r02"); return r.errors.length > 0 && !r.include; });
 check("填了顯示代號但沒勾建立 → 不匯", () => !row(plan({ r02: { code: "axm" } }), "r02").include);
-check("顯示代號 + 勾建立 → 匯,代號正規化成大寫", () => { const r = row(plan({ r02: { code: "a x m", createNew: true } }), "r02"); return r.include && r.code === "AXM"; });
-check("兩筆新病人同一個顯示代號 → 不擋,但提醒可能是同一人", () => { const p = plan({ r02: { code: "AXM", createNew: true }, r03: { code: "AXM", createNew: true } }); return row(p, "r02").include && row(p, "r03").include && /同一人/.test(row(p, "r02").warnings.join()); });
+check("顯示代號 + 勾建立 → 匯,代號正規化成大寫", () => { const r = row(plan({ r02: { code: "x q m", createNew: true } }), "r02"); return r.include && r.code === "XQM"; });
+check("兩筆新病人同一個顯示代號 → 不擋,但提醒可能是同一人", () => { const p = plan({ r02: { code: "XQM", createNew: true }, r03: { code: "XQM", createNew: true } }); return row(p, "r02").include && row(p, "r03").include && /同一人/.test(row(p, "r02").warnings.join()); });
 
 console.log("寫入(只加不蓋)");
-const pA = plan({ r02: { code: "AXM", createNew: true } });
+const pA = plan({ r02: { code: "XQM", createNew: true } });
 const out = H.applyHandoff(CASES, ITEMS, pA, "2026-11-02T00:00:00.000Z", (ref, i) => ["PT-K7Q2", "PT-NEW1"][i]);
 const c1 = out.find((c) => c.id === "c1");
 check("既有 SOAP 一筆不少,新的接在後面", () => c1.soapNotes.length === 3 && c1.soapNotes[0].id === "n1" && c1.soapNotes[2].subjective === "S1");
@@ -83,7 +83,7 @@ check("既有欄位不覆蓋(historyPresent、sex 保留原值)", () => c1.histo
 check("空白欄位補上(birthYear、pastHistory)", () => c1.birthYear === 1992 && c1.pastHistory === "新既往史");
 check("補空白可關掉", () => { const o = H.applyHandoff(CASES, ITEMS, plan({ r01: { fillEmpty: false } })); const c = o.find((x) => x.id === "c1"); return !c.pastHistory && c.soapNotes.length === 3; });
 check("安全旗標只併入新的", () => c1.safetyFlags.join() === "既有旗標,新旗標");
-check("新病人建立一個病例、帶這次就診;顯示代號 AXM", () => { const c = out.find((x) => x.id === H.caseIdFor("r02")); return c && c.displayCode === "AXM" && c.soapNotes.length === 1 && c.caseTitle === "新問題"; });
+check("新病人建立一個病例、帶這次就診;顯示代號 XQM", () => { const c = out.find((x) => x.id === H.caseIdFor("r02")); return c && c.displayCode === "XQM" && c.soapNotes.length === 1 && c.caseTitle === "新問題"; });
 check("新病人的永久編號由系統給、跟現有編號撞到就換一個,不是縮寫", () => { const c = out.find((x) => x.id === H.caseIdFor("r02")); return c.patientCode === "PT-NEW1" && c.patientCode !== c.displayCode; });
 check("產生不出編號 → 整筆拒絕(不寫半套)", () => { try { H.applyHandoff(CASES, ITEMS, pA, "", () => "PT-K7Q2"); return false; } catch (e) { return true; } });
 check("沒勾的列一律不動(r03、r05)", () => out.length === CASES.length + 1 && !out.some((c) => (c.soapNotes || []).some((n) => n.subjective === "S5" || n.subjective === "S3")));

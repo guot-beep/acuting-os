@@ -106,7 +106,7 @@ ok(!off.rows[0].include, "她取消勾選就不建立");
 const out = H.applyHandoff(existing, items, plan, NOW, () => "PT-NEW" + Math.random());
 const made = out.find((c) => c.id === H.caseIdFor("o1"));
 ok(made && made.patientCode === "TST-X99-01" && made.displayCode === "" && made.outreachEventId === ev.id && made.clinicSite === "outreach", "建立後編號 = 流水號、沒有顯示代號、掛活動");
-ok(H.isOutreachSerial("MRT-S26-01") && !H.isOutreachSerial("AQZ") && !H.isOutreachSerial("MRT-S") && !H.isOutreachSerial("mrt-s26-01"), "流水號格式");
+ok(H.isOutreachSerial("EVT-S00-01") && !H.isOutreachSerial("AQZ") && !H.isOutreachSerial("MRT-S") && !H.isOutreachSerial("mrt-s26-01"), "流水號格式");
 const regular = H.planHandoff([], [{ ref: "n1", patientCode: "AQZ", note, newCase: { caseTitle: "x" } }], { n1: { code: "AQZ", createNew: true } });
 ok(regular.rows[0].include && !regular.rows[0].outreach, "一般新病人照舊(顯示代號 + 系統編號)");
 

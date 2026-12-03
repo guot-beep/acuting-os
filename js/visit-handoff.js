@@ -20,7 +20,7 @@
   const SCHEMA = "acuting-visit-handoff-v1";
   // 顯示代號:族群字母 + 名姓縮寫(與 js/case-search.js 的 parseDisplayCode 同一條規則)。
   const DISPLAY_CODE_RE = /^([A-Za-z])([A-Za-z]{1,4})$/;
-  // 活動義診(2026-11-30):一次性病人不設顯示代號,病人編號直接用活動流水號(MRT-S26-01)。
+  // 活動義診(2026-11-30):一次性病人不設顯示代號,病人編號直接用活動流水號(EVT-S00-01)。
   // 至少一個連字號 + 含數字,才不會跟顯示代號(純字母)或舊編號以外的打字錯誤混在一起。
   const OUTREACH_SERIAL_RE = /^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$/;
   const isOutreachSerial = (code) => OUTREACH_SERIAL_RE.test(str(code).trim()) && /[0-9]/.test(str(code));
@@ -218,7 +218,7 @@
       if (str(it.newCase.outreachEventId).trim()) {
         // 活動義診病人:編號 = 活動流水號,沒有顯示代號;❤️★🌙 這類標註不需要(她 11/30:「病人是一次性的,所以不用標示太多」)。
         row.outreach = true;
-        if (!isOutreachSerial(code)) row.errors.push("活動義診病人的編號要是活動流水號(大寫英數 + 連字號,例 MRT-S26-01)");
+        if (!isOutreachSerial(code)) row.errors.push("活動義診病人的編號要是活動流水號(大寫英數 + 連字號,例 EVT-S00-01)");
         else if (byCode.has(code) || byFormer.has(code)) row.errors.push(`編號 ${code} 已經有病人在用 —— 活動流水號不能重複`);
         const outLabels = pickLabels(it.newCase);
         if (filled(outLabels.displayCode)) row.errors.push("活動義診病人不設顯示代號(編號就是活動流水號)");

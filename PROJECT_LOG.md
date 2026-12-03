@@ -1,3 +1,10 @@
+# 2026-12-02(晚上)— 範例代號統一用虛構值;推送前多一道本機檢查
+
+**MEASURED TREE: claude/phase-a,基底 origin/main @ 9d56fa4a**
+
+- 提示文字、註解、測試裡的範例代號與編號統一成 `XAA` / `PT-000000` 這類虛構值,行為不變。
+- 新增 `scripts/check-added-patient-codes.js`:推送前比對新增的行與 commit 訊息;名單只在執行時從本機讀,程式本身不含真資料,也沒有白名單。
+
 # 2026-12-02(晚上)— 修 bug:筆記上雲會弄丟文字(A5,線上從 9aeed0b2 起)
 
 **MEASURED TREE: claude/phase-a,基底 origin/main @ 48f58087**
