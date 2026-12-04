@@ -127,7 +127,7 @@
     ["pregnancy", "懷孕 / 備孕 Pregnancy / TTC", /懷孕|妊娠|孕期|備孕|試孕|不孕|pregnan|\bTTC\b|trying to conceive|\bIVF\b|\bIUI\b|embryo transfer|植入|取卵/i],
     ["hypertension", "高血壓 Hypertension", /高血壓|hypertension|\bHTN\b/i],
     ["anticoagulant", "抗凝血 / 抗血小板 Anticoagulant", /抗凝|抗血小板|血液稀釋|稀釋血液|blood[- ]?thinner|anticoagul|antiplatelet|warfarin|coumadin|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|clopidogrel|plavix|heparin|enoxaparin|lovenox/i],
-    ["pacemaker", "心律調節器 Pacemaker", /心律調節器|節律器|pacemaker|\bICD\b|defibrillator/i],
+    ["pacemaker", "心律調節器 Pacemaker", /心律調節器|節律器|去顫器|pacemaker|\bAICD\b|(?:\bimplanted|\bcardiac|\bs\/p|\b(?:has|with) an)\s+ICD\b(?![\s-]*(?:9|10|code))|\bICD\s+(?:implant|placement|placed|device|in situ)|defibrillator/i],   // 單獨的 ICD 是診斷碼,不是去顫器
     ["seizure", "癲癇 Seizure", /癲癇|seizure|epilep/i],
     ["bleeding", "出血傾向 Bleeding disorder", /血友病|hemophilia|出血傾向|bleeding disorder|thrombocytopenia|血小板低/i],
     ["diabetes", "糖尿病 Diabetes", /糖尿病|diabet|\bDM\b|insulin|胰島素/i],

@@ -296,6 +296,13 @@ check("UI 不寫病例(沒有 saveClinicalCases / clinicalCases.push / 寫 acuti
 check("UI 只寫自己的 key", (ui.match(/writeKey\(/g) || []).length === 1 && /writeKey\(P\.STORAGE_KEY/.test(ui));
 
 // ── 7. 在通行碼後面:沒有通行證讀不到、寫不進、不能 DELETE(用真的 clinical-handler,通行碼驗證換成樁) ──
+// 2026-12-03:「ICD: Cervicalgia (M54.2)」是診斷碼,曾讓一半的病人在診前單掛「心律調節器」
+{
+  const pm = (t) => P.attentionItems({ soapNotes: [] }, { assessment: t }).some((a) => a.code === "pacemaker");
+  check("診斷碼的 ICD 不是心律調節器", ["ICD: Cervicalgia (M54.2)", "ICD-10 M54.5", "相關 ICD 有 M54.2", "pain with an ICD-10 code"].every((t) => !pm(t)));
+  check("真的植入裝置照樣標", ["s/p ICD 2019", "patient has an ICD", "AICD", "ICD placement 2020", "pacemaker", "裝有去顫器"].every(pm));
+}
+
 (async () => {
   const { pathToFileURL } = require("url");
   const H = await import(pathToFileURL(path.join(ROOT, "src", "clinical-handler.mjs")).href);

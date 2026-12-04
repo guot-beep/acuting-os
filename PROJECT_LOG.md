@@ -1,3 +1,11 @@
+# 2026-12-03 — 修 bug:診前單把診斷碼的「ICD」標成心律調節器
+
+**MEASURED TREE: claude/phase-a,基底 origin/main @ 56f63f52**
+
+- 錯:診前單「注意事項」看到病歷文字有 ICD 就標「心律調節器 Pacemaker」,而病歷的「ICD: …」是診斷碼。有 33/63 位病人掛著這個假警告。
+- 修正後 0/63;有正式安全旗標的病人不受影響。只有寫明植入裝置(pacemaker、AICD、s/p ICD、has an ICD、去顫器…)才標。
+- 病例資料沒有改動,錯只在畫面。
+
 # 2026-12-03 — 修 bug:句尾的穴位沒有連結
 
 **MEASURED TREE: claude/phase-a,基底 origin/main @ 59360b91**
