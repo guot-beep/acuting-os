@@ -80,6 +80,10 @@ check("planAll 統計", all.totals.notes === 2 && all.totals.notesChanged === 1 
 const applied = A.applyAll(cases, all);
 check("applyAll:只動有要加的那筆;沒變的病例是同一個物件", applied[0].soapNotes[0].acupointLinks.length === 3 && applied[0].soapNotes[1] === cases[0].soapNotes[1] && applied[1] === cases[1]);
 
+// 句尾的句點不是小數點(2026-12-03:貼上的病歷「BL40, BL65.」最後一穴沒連到)
+check("句尾有句點的穴位照樣連", A.linkPoints("LI4, SP6.", pIdx).codes.join() === "LI4,SP6" && A.linkPoints("LI4, SP6.", pIdx).unmatched.length === 0, A.linkPoints("LI4, SP6.", pIdx));
+check("小數不是穴位(ST36.5 不連 ST36 也不連 ST3)", A.linkPoints("ST36.5", pIdx).codes.length === 0, A.linkPoints("ST36.5", pIdx));
+
 // ── 接線 ──
 const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 {

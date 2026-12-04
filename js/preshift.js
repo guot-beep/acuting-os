@@ -208,7 +208,7 @@
     // 十四經代號 + 董氏奇穴編號(77.17 這種;2026-12-01 第一次實用時漏掉了整組下三皇),照病歷裡出現的順序
     const hits = [];
     while ((m = POINT_CODE_RE.exec(text))) hits.push({ i: m.index, raw: m[0], code: (CANON[m[1].toUpperCase()] || m[1].toUpperCase()) + m[2] });
-    const TUNG_RE = /(?<![\d.])(\d{2}\.\d{1,3})(?![\d.])/g;
+    const TUNG_RE = /(?<![\d.])(\d{2}\.\d{1,3})(?!\.?\d)/g;
     while ((m = TUNG_RE.exec(text))) hits.push({ i: m.index, raw: m[1], code: m[1] });
     hits.sort((a, b) => a.i - b.i).forEach((h) => push(h.raw, h.code));
     return out;

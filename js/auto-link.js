@@ -21,7 +21,7 @@
   const zhKey = (s) => str(s).replace(/[\s(（].*$/, "").replace(/穴$/, "").trim();
 
   const PREFIX = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
-  const STD_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?![\d.])/gi;
+  const STD_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?!\.?\d)/gi;
 
   /** points: [{code, nameZh, pinyin, review_status}] —— app.js 的 points(含董氏 T77.17、經外奇穴、耳穴) */
   function buildPointIndex(points) {
@@ -90,7 +90,7 @@
           if (c) { push(c); lastPrefix = m[1]; } else unmatched.push(m[0]);
         }
         if (looked) continue;
-        const t = /^(\d{2}\.\d{1,2})(?:\s*\/.*)?$/.exec(tok) || /(?<![\d.])(\d{2}\.\d{1,2})(?![\d.])/.exec(tok);
+        const t = /^(\d{2}\.\d{1,2})(?:\s*\/.*)?$/.exec(tok) || /(?<![\d.])(\d{2}\.\d{1,2})(?!\.?\d)/.exec(tok);
         if (t) { const c = "T" + t[1]; if (idx.codes.has(c)) push(c); else unmatched.push(t[1]); continue; }
         // 「Ren 12, 6」的 6:沿用同一行前一個經絡字首
         if (/^\d{1,2}$/.test(tok) && lastPrefix) { const c = tryCode(lastPrefix, tok); if (c) push(c); else unmatched.push(lastPrefix + " " + tok); continue; }

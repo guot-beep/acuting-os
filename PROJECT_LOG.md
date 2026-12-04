@@ -1,3 +1,11 @@
+# 2026-12-03 — 修 bug:句尾的穴位沒有連結
+
+**MEASURED TREE: claude/phase-a,基底 origin/main @ 59360b91**
+
+- 錯:貼上的病歷寫「BL40, BL65.」時,最後一穴因為後面有句點被當成小數,沒有連到穴位卡(`js/auto-link.js`;診前單的董氏編號同一個寫法,`js/preshift.js`)。
+- 修正:只有「點後面還接數字」才算小數。`validate-auto-link: 43 PASS / 0 FAIL`、`validate-preshift: 143 PASS / 0 FAIL`。
+- 已存的就診不會自己補連結;要補可用病例頁「自動連結穴位 / 中藥(回補)」。
+
 # 2026-12-03 — Ocean Flow 首批正式上線（Ting「上吧」授權）
 - 改動：`4eabe8b9` → `7a16e0ef` fast-forward main，Cloudflare 自動部署；首頁、Phase B UI 與穴位/方藥閱讀層級。
 - 數字：正式資產 SHA-256 一致 6/6；正式 D1 寫入 0、醫學內容異動 0。
