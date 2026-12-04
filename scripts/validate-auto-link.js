@@ -41,13 +41,21 @@ check("董氏用名字也認得(正筋 / 正宗)", lp("Zheng Jin\n正宗").codes
 check("不存在的代號(GB99)不連、列出來", lp("GB99").codes.length === 0 && lp("GB99").unmatched.length === 1);
 check("字母黏著不算(STRESS3、SP6 不會變 P6)", lp("STRESS3").codes.length === 0 && lp("SP6").codes.join() === "SP6");
 
+check("「Set 1 (15 min):」這類標題不算對不到的穴位", ["Set 1 (15 min):\nLI4", "Set 1 — 15 minutes:\nLI4", "Set 3 — Duration not documented:\nLI4", "SP6; Set 2: LI4"].every((x) => lp(x).codes.includes("LI4") && lp(x).unmatched.length === 0));
+check("左右 / 括號 / 針數不擋連結", lp("Taiyang (electrostim)").codes.join() === "EX-HN5" && lp("left Da Bai, right Fu Yuan").codes.join() === "T22.04,T11.22" && lp("Dai Mai 3 needles").codes.join() === "GB26" && lp("安眠(雙側)").codes.join() === "EX-HN16", [lp("left Da Bai, right Fu Yuan"), lp("安眠(雙側)")]);
+check("婦科 / 婦科穴 = 婦科五穴;同名多穴(腕順)與單字(耳)不猜", lp("婦科").codes.join() === "T11.24" && lp("婦科穴").codes.join() === "T11.24" && lp("腕順").codes.length === 0 && lp("腕順").ambiguous.length === 1 && lp("耳").codes.length === 0);
+check("拿掉左右後還是沒有這個名字 → 照樣列為對不到", lp("left nowhere point").codes.length === 0 && lp("left nowhere point").unmatched.length === 1);
+
 // ── 中藥 / 方劑 ──
 const lh = (x) => A.linkHerbs(x, hIdx);
 const h1 = lh("Ge Gen Tang 60, Long Gu 10, Mu Li 10\n3g. Tid. Dissolve with hot water, Shake well before use");
 check("方劑 + 單味;劑量、服法不算", h1.formulas.includes("formula.ge_gen_tang") && h1.herbs.length >= 1 && !h1.unmatched.some((u) => /tid|dissolve|shake/i.test(u)), h1);
 const h2 = lh("Gui Zhi Tang 40, Si Ni Tang 20 Ma Huang Tang 20, Zhi Chuan Wu 20");
 check("沒有逗號、只用劑量隔開的也拆得開", ["formula.gui_zhi_tang", "formula.ma_huang_tang"].every((id) => h2.formulas.includes(id)), h2);
-check("Zhi Chuan Wu 不會被切成 Chuan Wu(生 / 製不同)", !h2.herbs.some((id) => /chuan_wu/.test(id)) || h2.herbs.includes("herb.zhi_chuan_wu"), h2);
+// 2026-12-03:川烏卡的拼音欄是「Zhi Chuan Wu / Chuan Wu」(兩個名字),原本整串當一個名字,含烏頭鹼的藥從沒連到、也沒跟西藥比對過
+check("制川烏 / 製川烏 / Chuan Wu 都連到川烏卡", ["Zhi Chuan Wu 20", "製川烏 20", "制川烏", "Chuan Wu 10"].every((x) => lh(x).herbs.join() === "herb.chuan_wu"), lh("製川烏 20"));
+check("Zhi Cao Wu 連到草烏卡", lh("Zhi Cao Wu 6").herbs.join() === "herb.cao_wu");
+check("藥名不切半(Hei Chuan Wu 不連川烏);「烏頭」兩張卡都有 → 不猜", lh("Hei Chuan Wu 10").herbs.length === 0 && lh("烏頭 10").herbs.length === 0 && lh("烏頭 10").ambiguous.length === 1, lh("烏頭 10"));
 check("歷史方(日期開頭)與 For / Repeat 說明行不連", lh("3/14/24 Bai Hu Tang 40\nFor overweight: Fang Ji 20\nRepeat on the most recent visit.").formulas.length === 0 && lh("3/14/24 Bai Hu Tang 40").herbs.length === 0);
 check("「not confirmed as issued」整段不連、說明原因", lh("Listed in chart, not confirmed as issued at this visit:\nGui Zhi Tang 40").formulas.length === 0 && /not confirmed/.test(lh("Listed in chart, not confirmed as issued at this visit:\nGui Zhi Tang 40").skipped));
 check("中文方名也認得", lh("桂枝湯").formulas.includes("formula.gui_zhi_tang"), lh("桂枝湯"));

@@ -31,7 +31,9 @@
     for (const p of arr(points)) {
       if (!p || !p.code || p.review_status === "deprecated") continue;
       codes.add(p.code);
-      add("zh:" + zhKey(p.nameZh || p.name_zh), p.code);
+      const zh = str(p.nameZh || p.name_zh);
+      add("zh:" + zhKey(zh), p.code);
+      if (zh.length >= 4 && /[一二三四五六七八九十]穴$/.test(zh)) add("zh:" + zh.slice(0, -2), p.code);   // 婦科五穴 → 婦科;同名多穴會變成「不確定」
       add("py:" + compact(p.pinyin), p.code);
     }
     return { codes, byName };
@@ -55,7 +57,19 @@
     }
     return [...new Set(out)];
   }
+  // 「Set 1 (15 min):」「Set 1 — 15 minutes:」「Set 2: 」都是標題,不是穴位
+  const SET_HEAD = /^\s*Set\s*\d+\s*(?:[:：—–]\s*)?(?:[（(]?\s*\d+\s*min(?:ute)?s?\s*[)）]?|duration not documented)?\s*[:：]?\s*/i;
+  // 穴名前後的左右、括號、針數;只在原字對不到時才拿掉再試一次
+  function bareName(token) {
+    return str(token).replace(/[（(][^（）()]*[)）]/g, " ").replace(/[.。]+\s*$/, "").trim()
+      .replace(/^(?:(?:left|right|bilateral|bil|master tung)\b\.?|左側?|右側?|雙側)\s*/i, "")
+      .replace(/\s*(?:\b(?:left|right|bilateral(?:ly)?|bil|[LRB])\b\.?|\b\d+\s*needles?|左側?|右側?|雙側)\s*$/i, "").trim();
+  }
   function nameLookup(idx, token) {
+    const hit = nameLookup1(idx, token), bare = hit ? "" : bareName(token);
+    return hit || (bare && bare !== str(token).trim() ? nameLookup1(idx, bare) : null);
+  }
+  function nameLookup1(idx, token) {
     for (const t of nameKeysOf(token)) {
       for (const k of ["zh:" + zhKey(t), "py:" + compact(t)]) {
         const hit = idx.byName.get(k);
@@ -75,11 +89,11 @@
       return idx.codes.has(canon) ? canon : null;
     };
     for (const rawLine of str(text).split(/\r?\n/)) {
-      const line = rawLine.replace(/^\s*Set\s*\d+\s*[:：]?\s*(\d+\s*min(ute)?s?)?\s*/i, "").trim();
+      const line = rawLine.replace(SET_HEAD, "").trim();
       if (!line) continue;
       let lastPrefix = "";
       for (const tok0 of line.split(/[,;、，；]|\s\/\s|\//)) {
-        const tok = tok0.trim();
+        const tok = tok0.replace(SET_HEAD, "").trim();
         if (!tok) continue;
         let looked = false;
         STD_RE.lastIndex = 0;
@@ -103,14 +117,16 @@
     return { codes: out, unmatched, ambiguous };
   }
 
+  const herbZh = (v) => str(v).trim().replace(/製/g, "制").replace(/痺/g, "痹");   // 異體字:製川烏 = 制川烏
   /** formulas / herbs: ACUTING_KNOWLEDGE.formulas.records / herbs.records */
   function buildHerbIndex(formulas, herbs) {
     const byKey = new Map();   // key → Set("formula.x" | "herb.y")
     const add = (k, id) => { if (!k) return; if (!byKey.has(k)) byKey.set(k, new Set()); byKey.get(k).add(id); };
     for (const r of [...arr(formulas), ...arr(herbs)]) {
       if (!r || !r.id || r.review_status === "deprecated") continue;
-      for (const n of [r.pinyin, r.name_en, ...arr(r.aliases_en)]) add("py:" + compact(n), r.id);
-      for (const n of [r.name_zh, ...arr(r.aliases_zh)]) add("zh:" + str(n).trim(), r.id);
+      // 「Zhi Chuan Wu / Chuan Wu」是兩個名字(2026-12-03:整串當一個名字,含烏頭鹼的川烏 / 草烏從沒連到過,也就沒跟西藥比對)
+      for (const n of [r.pinyin, r.name_en, ...arr(r.aliases_en)]) for (const one of str(n).split(/\s+\/\s+/)) add("py:" + compact(one), r.id);
+      for (const n of [r.name_zh, ...arr(r.aliases_zh)]) add("zh:" + herbZh(n), r.id);
     }
     return { byKey };
   }
@@ -129,7 +145,7 @@
       for (const item0 of l.split(/[,;、，；]|\s\d+(?:\.\d+)?\s*(?:g|gm|grams?)?\b\.?/i)) {
         const item = item0.replace(/^\s*\d+(?:\.\d+)?\s*(?:g|gm)?\s*/i, "").replace(/\s+\d+(?:\.\d+)?\s*(?:g|gm)?\s*$/i, "").trim();
         if (!item || NOISE.test(item) || !/[A-Za-z一-鿿]/.test(item)) continue;
-        const hit = idx.byKey.get("py:" + compact(item)) || idx.byKey.get("zh:" + item);
+        const hit = idx.byKey.get("py:" + compact(item)) || idx.byKey.get("zh:" + herbZh(item));
         if (!hit) { res.unmatched.push(item); continue; }
         if (hit.size > 1) { res.ambiguous.push({ token: item, ids: [...hit] }); continue; }
         const id = [...hit][0];

@@ -134,7 +134,13 @@
     ["cancer", "癌症 Cancer / 化療", /癌|cancer|carcinoma|chemo|化療|放療|tumou?r|腫瘤/i],
     ["redflag", "紅旗 Red flag", /red flag|紅旗|轉診|refer(ral)? to (er|ed|md)|急診/i],
   ];
-  const NEGATION = /(無|沒有|否認|未曾|非|no|denies|denied|negative for|without|r\/o)\s*[::]?\s*$/i;
+  const NEGATION = /(無|沒有|否認|未曾|非|no|denies|denied|negative for|without|r\/o)\s*[:：]?\s*$/i;   // 全形冒號也算(原本兩個都是半形)
+  // 家人的病:「爸爸高血壓」「family history: diabetes」。只用在慢性病 / 癌症,而且只降成「?」不拿掉 ——
+  // 抗凝血、節律器、氣胸、懷孕寧可多問。「mother of two」是病人自己。
+  const FAMILY = /(?:爸|媽|父親|母親|父母|家族|家人|祖父|祖母|外公|外婆|爺爺|奶奶|阿公|阿嬤|兄弟|姊妹|姐妹|哥哥|姊姊|姐姐|弟弟|妹妹|\b(?:family (?:history|hx)|fhx|father|mother|dad|mom|parents?|brother|sister|siblings?|grand(?:father|mother|parents?)|aunt|uncle)\b(?! of\b))(?:(?!病人|患者|本人|自己|自述|\b(?:patient|pt|self|she|he)\b)[^。;；.\n]){0,24}$/i;
+  const FAMILY_CODES = new Set(["hypertension", "diabetes", "cancer"]);
+  // 較早就診寫過、最近一診沒再寫的也要提醒;懷孕會過去、紅旗字樣多半是當次的事,只看最近一診
+  const RECENT_ONLY = new Set(["pregnancy", "redflag"]);
 
   function snippetAround(text, index, len) {
     const s = Math.max(0, index - 14), e = Math.min(text.length, index + len + 14);
@@ -150,6 +156,30 @@
     if (last) out.push(["上次 S", last.subjective], ["上次 A", last.assessment], ["上次 P", last.plan], ["上次醫囑", last.advice]);
     return out.filter(([, t]) => str(t).trim());
   }
+  const questionOf = (n) => splitSupervisorField(n && n.referralOrSupervisorQuestion).question;
+  function olderSources(item, last) {
+    return arr(item.soapNotes).filter((n) => n && typeof n === "object" && n !== last)
+      .sort((a, b) => str(b.visitDate).localeCompare(str(a.visitDate)))
+      .flatMap((n) => { const w = str(n.visitDate) || "較早一診"; return [[w + " S", n.subjective], [w + " A", n.assessment], [w + " P", n.plan], [w + " 醫囑", n.advice], [w + " 問 preceptor", questionOf(n)]]; })
+      .filter(([, t]) => str(t).trim());
+  }
+  /** 在這些來源裡找一條規則:確定是病人的優先;只找到否定句或家人的 → 標「?」 */
+  function findMention(code, re, sources) {
+    const g = new RegExp(re.source, re.flags.replace("g", "") + "g");
+    let soft = null;
+    for (const [src, t] of sources) {
+      const text = str(t);
+      for (const m of text.matchAll(g)) {
+        const before = text.slice(0, m.index);
+        const negated = NEGATION.test(before.slice(-12));
+        const family = !negated && FAMILY_CODES.has(code) && FAMILY.test(before.slice(-48));
+        const hit = { source: src, snippet: snippetAround(text, m.index, m[0].length), negated, family };
+        if (!negated && !family) return hit;
+        soft = soft || hit;
+      }
+    }
+    return soft;
+  }
 
   function attentionItems(item, last, ic) {
     const out = [];
@@ -157,16 +187,14 @@
     for (const f of arr(last && last.safetyFlagLinks)) if (str(f).trim()) out.push({ level: "flag", label: str(f).trim(), source: "上次 SOAP 安全警示" });
     const allergies = str(item.allergies).trim();
     if (allergies && !/^(無|沒有|none|nkda|nka|no known.*|-|—)$/i.test(allergies)) out.push({ level: "flag", label: "過敏 " + allergies, source: "過敏" });
-    const flagText = out.map((x) => x.label).join(" ");
+    const flagText = out.map((x) => x.label).join(" "), older = olderSources(item, last);
     for (const [code, label, re] of KEYWORD_RULES) {
       if (re.test(flagText)) continue;   // 已經是旗標了,不重複
-      for (const [src, t] of textSources(item, last)) {
-        const text = str(t), m = re.exec(text);
-        if (!m) continue;
-        const negated = NEGATION.test(text.slice(Math.max(0, m.index - 12), m.index));
-        out.push({ level: negated ? "maybe" : "mention", code, label, source: src, snippet: snippetAround(text, m.index, m[0].length), negated });
-        break;
-      }
+      const sources = textSources(item, last);
+      if (code !== "redflag" && last) sources.push(["上次問 preceptor", questionOf(last)]);   // 這欄也放行政原文,紅旗字樣不算
+      if (!RECENT_ONLY.has(code)) sources.push(...older);
+      const hit = findMention(code, re, sources);
+      if (hit) out.push({ level: hit.negated || hit.family ? "maybe" : "mention", code, label: label + (hit.family ? "(可能是家人的)" : ""), source: hit.source, snippet: hit.snippet, negated: hit.negated, family: hit.family });
     }
     // D38:結構化用藥裡帶「出血風險」旗標的藥(藥卡 integrative_clinical_flags)。跟上面「文字提到」分開列,
     // 不合併成同一句 —— 一個是她記在用藥清單裡的事實,一個是自動在文字裡找到、要她核對的線索。
@@ -253,7 +281,7 @@
     // 3. 本次要問 —— 文字裡提到、但沒有正式旗標的事,初診也要問
     for (const a of attention) {
       if (a.level === "mention") add(d.ask, `確認:${a.label}`, `病歷只在「${a.source}」文字提到,沒有正式旗標`);
-      else if (a.level === "maybe") add(d.ask, `確認:${a.label}(病歷寫的可能是「沒有」:「${a.snippet}」)`, `病歷「${a.source}」`);
+      else if (a.level === "maybe") add(d.ask, a.family ? `確認:${a.label}:「${a.snippet}」` : `確認:${a.label}(病歷寫的可能是「沒有」:「${a.snippet}」)`, `病歷「${a.source}」`);
     }
     if (!last) return d;
     const when = str(last.visitDate) || "上次";

@@ -14,7 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
-| 最近一次更新 | 2026-12-02 下午(Claude,Phase B1 學習佇列);更新前 main = `6078612d`(CI 4 job 全綠) | 同上 |
+| 最近一次更新 | 2026-12-03 晚上(Claude:診前單警告與自動連結修正);更新前 main = `e011a6de`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -70,7 +70,7 @@
 | 項 | 誰 | 狀態 |
 |---|---|---|
 | Phase A 資料完整性與安全驗收 | Claude | **紀錄已寫**:`docs/audits/PHASE_A_ACCEPTANCE_2026-12-02.md`(A1–A7 每項閘門、條數、瀏覽器驗了什麼、沒驗到什麼、安全面);驗收中補了 A6 的閘門 `test-home-backup-tile`(22 條)。剩線上目視(§7)要 Ting |
-| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | 2026-12-03：基底已同步 `9d56fa4a`；UI commits `eb12db5b` / `57623039`，平板手機修正 `2ecc9b8f` / `3e5a7942`。本機 8799 虛構資料預覽；Before/After、驗證、限制見 `ACUTING_OCEAN_FLOW_UI_REDESIGN.md`。未進 main、未部署 |
+| Ocean Flow 第一批(Dashboard、全站導覽、病例詳情、SOAP Editor、Pre-shift) | Codex | **已上線** 2026-12-03(`7a16e0ef`)。限制與後續見 `ACUTING_OCEAN_FLOW_UI_REDESIGN.md` |
 | Phase B(Ting 2026-12-02「核准 Phase B」) | Claude | **B1 學習佇列已上 main**(`881dd6e7`);**B3 資料層已做**(`js/deep-study.js`,畫面等 Codex,見下方「給 Codex」);**B2 資料層已做**(Ting 選「SOAP 加前後欄位」:SOAP `prePostScores`、投影表 `visit_prepost_scores`、`js/prepost.js`;表單輸入框等 Codex) |
 
 ### UI 後續 / 其他待辦
@@ -78,8 +78,8 @@
 | 項 | 誰 | 前提 |
 |---|---|---|
 | A4 第二批:權威穴位代碼 / 別名對照 | SOL 研究 → Claude 實作 | SOL 交對照來源 |
-| B2 前後分數的**輸入框與顯示** | Codex | `57623039` 已接上 SOAP 輸入、草稿恢復、存檔與診前單同診編輯；瀏覽器驗過 0/空白/越界/重複指標；未部署 |
-| B3 ★ 病例深入研究框的**畫面** | Codex | `57623039` 已接上六項原文反思、各診推理/預測與現有編輯入口；不代寫反思；未部署 |
+| B2 前後分數的**輸入框與顯示** | Codex | **已上線**(`57623039` + `a38befb4`,同一指標可多部位) |
+| B3 ★ 病例深入研究框的**畫面** | Codex | **已上線**(`57623039`);不代寫反思 |
 | Phase C 的**畫面**(C1 篩選 / 並列比較、C2 SOAP 依地點預設展開、C3 月誌代表病例候選) | Codex | 資料層已就緒(Ting 2026-12-02「核准 Phase C」,見下方「給 Codex:Phase C」) |
 | Ocean Flow 第二批(知識卡、搜尋、閱讀)、第三批(Outreach、月誌、Practice Audit、手機平板) | Codex | Ting 2026-12-03「弄完就繼續 uiux 改版」：第一批推分支後直接續作；合併/部署仍另行驗收 |
 
@@ -110,6 +110,12 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `styles.css`(B1) | 檔尾 `.lq-*` / `.learn-app`(只用既有 token,沒定新顏色,歡迎 Ocean Flow 統一改) |
 | `js/preshift.js` | 修 bug:Provider 行的全形冒號;匯出 `splitSupervisorField` |
 | `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
+
+### 給 Codex:診前單警告多一種「可能是家人的」(2026-12-03,資料層已上線,文字可選改)
+
+- `attentionItems` 的 `level: "maybe"` 現在有兩種:`negated`(可能是「沒有」)與 `family`(可能是家人的,標籤已寫明)。
+  病例頁「一眼看懂」的「?」那行固定寫「可能是『沒有』」,`family` 時改寫成「可能是家人的病」會更清楚(`app.js` `renderCaseKeyCard`)。
+- `source` 可能是較早的就診(例「2026-01-01 S」),照印即可。
 
 ### 給 Codex:B1 學習佇列頁(請照 Ocean Flow 重畫,資料層不要改)
 

@@ -303,6 +303,23 @@ check("UI 只寫自己的 key", (ui.match(/writeKey\(/g) || []).length === 1 && 
   check("真的植入裝置照樣標", ["s/p ICD 2019", "patient has an ICD", "AICD", "ICD placement 2020", "pacemaker", "裝有去顫器"].every(pm));
 }
 
+// 2026-12-03:用真實病例掃過一輪(只讀)找到的誤報與漏報,下面全是虛構句子
+{
+  const att = (item, code) => { const c = Object.assign({ soapNotes: [] }, item); return P.attentionItems(c, P.lastNoteOf(c)).find((a) => a.code === code); };
+  const lv = (item, code) => (att(item, code) || {}).level || "none";
+  check("家人的病只標「?」", lv({ pastHistory: "爸爸高血壓糖尿病" }, "hypertension") === "maybe" && lv({ pastHistory: "爸爸高血壓糖尿病" }, "diabetes") === "maybe" && lv({ pastHistory: "Family history: cancer" }, "cancer") === "maybe");
+  check("家人的字樣寫在標籤上", /家人/.test((att({ pastHistory: "母親有糖尿病" }, "diabetes") || {}).label || ""));
+  check("家人之後另外寫到病人自己 → 照樣提醒", lv({ pastHistory: "母親高血壓;病人高血壓服藥中" }, "hypertension") === "mention" && lv({ pastHistory: "Father had stroke. Hypertension on medication" }, "hypertension") === "mention");
+  check("mother of two 是病人自己", lv({ historyPresent: "Mother of two, hypertension" }, "hypertension") === "mention");
+  check("抗凝血不管是不是家人都提醒", lv({ pastHistory: "媽媽 warfarin" }, "anticoagulant") === "mention");
+  check("全形冒號的否定", lv({ pastHistory: "否認：高血壓" }, "hypertension") === "maybe");
+  check("前面一句否定、後面一句確有 → 提醒", lv({ pastHistory: "無高血壓家族史", historyPresent: "高血壓服藥中" }, "hypertension") === "mention");
+  const two = (a, b) => ({ soapNotes: [Object.assign({ id: "o", visitDate: "2026-01-01" }, a), Object.assign({ id: "n", visitDate: "2026-02-01" }, b)] });
+  check("較早就診寫過抗凝血、最近沒寫 → 照樣提醒,寫明哪一天", (att(two({ subjective: "on warfarin" }, { subjective: "better" }), "anticoagulant") || {}).source === "2026-01-01 S");
+  check("較早就診的懷孕不沿用", lv(two({ subjective: "pregnant" }, { subjective: "better" }), "pregnancy") === "none");
+  check("問 preceptor 那欄也看,但行政的 Red Flags 字樣不算", lv(two({}, { referralOrSupervisorQuestion: "需核實抗凝藥" }), "anticoagulant") === "mention" && lv(two({}, { referralOrSupervisorQuestion: "原表 Red Flags 欄:虛構保險" }), "redflag") === "none");
+}
+
 (async () => {
   const { pathToFileURL } = require("url");
   const H = await import(pathToFileURL(path.join(ROOT, "src", "clinical-handler.mjs")).href);
