@@ -1,5 +1,12 @@
 # AcuTing OS — Ocean Flow UI redesign
 
+## Production release — 2026-12-03, Ting authorized “上吧”
+
+- Rebased product `7a16e0eff6ff67376b57c63675bdc299d7621622` fast-forwarded main from `4eabe8b9`. Cloudflare automatic deployment observed on the production URL; no manual Wrangler deployment or D1 write.
+- [Branch CI 47170869752](https://github.com/guot-beep/acuting-os/actions/runs/47170869752) succeeded. All 146 single-line Node commands in the green job ran locally. One freeze self-test initially failed because the batch runner incorrectly inherited FREEZE_BASE; rerunning that self-test in its normal isolated environment passed. No validator code or standard changed. Generated files stayed clean; patient-code scan found 0 matches.
+- Production anonymous GET: index.html, app.js, styles.css, js/prepost-ui.js, js/knowledge.js and assets/ocean-flow-brand.png each HTTP 200 and SHA-256 identical to local dist. Anonymous /__clinical/ping remained 401 with auth_mode=passphrase. No real clinical records opened or modified.
+- [Live Ocean Flow homepage](https://acuting-os.guotingru.workers.dev/?v=7a16e0ef#ws/home). The preview-only statements below describe pre-release stages. Later UI batches remain pending; this release is not a full-site acceptance claim.
+
 ## Latest integration — 2026-12-03
 
 - **Latest fetch/rebase:** main advanced once more to `4eabe8b98a9f6ae3318190b83f3cf4e0c24d07da` (per-case/SOAP drafts and field-aware restore). Rebase applied without conflicts. Keep-typing now 33 PASS; pre/post UI 13, data 43, interactions and syntax still pass. Earlier `363c1aa0` and CI results below are historical evidence; the new head requires its own CI.

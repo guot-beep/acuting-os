@@ -1,3 +1,10 @@
+# 2026-12-03 — Ocean Flow 首批正式上線（Ting「上吧」授權）
+- 改動：`4eabe8b9` → `7a16e0ef` fast-forward main，Cloudflare 自動部署；首頁、Phase B UI 與穴位/方藥閱讀層級。
+- 數字：正式資產 SHA-256 一致 6/6；正式 D1 寫入 0、醫學內容異動 0。
+- 驗證：分支 CI `47170869752` success；本機 green job 146 條 Node 命令均通過（freeze self-test 去除批次誤帶環境變數後重跑 PASS）；匿名病例 ping 401/passphrase。
+- 已知未解：全站其餘頁面、完整英語/AA 驗收待續；本次不宣稱全站改版已收斂。
+- 下一步：月誌/義診/Practice Audit 與病症/證型、搜尋；部署證據在 ACUTING_OCEAN_FLOW_UI_REDESIGN.md。
+
 # 2026-12-03 — Codex rebase 後驗證與預覽證據
 - 改動：產品樹 `f010e114` 的證據補齊後，main 又推草稿修正；再 rebase 至 `4eabe8b9`，無衝突，keep-typing 33 PASS，新 head CI 另跑。
 - 數字：同一虛構診疼痛欄 1→2（頸 0→2、膝 6→4），重載兩筆仍在；病例 8→8、SOAP 25→25。

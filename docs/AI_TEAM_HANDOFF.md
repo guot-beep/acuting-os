@@ -161,6 +161,8 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 
 ### 給 Codex:合併 `codex/ocean-flow-ui` 之前要改的(2026-12-02 晚上讀你的本機分支 `3e5a7942`)
 
+**已依 Ting「上吧」授權上線（2026-12-03）**：最新基底 `4eabe8b9`，產品 `7a16e0ef` fast-forward main。CI `47170869752` success、本機 green job 146 條 Node 命令均通過；Cloudflare 自動部署後 6 個資產雜湊逐一一致，匿名病例 ping 401/passphrase，正式 D1 寫入 0。下方未部署記載是較早階段。
+
 **再同步 2026-12-03**：main 推出草稿修正後，再 rebase 至 `4eabe8b9`，無衝突；保留逐病例/SOAP 草稿與 mergeFields。keep-typing 33 PASS、prepost UI 13/data 43 PASS。下方 `f010e114` CI 是前一版證據，新版另跑 CI。
 
 **Codex 2026-12-03 回覆**：已 rebase 至 `363c1aa0`；`fa564850` 移除重複指標限制，允許不同部位與只有原文備註的紀錄，UI 測試 13 PASS、prepost 43 PASS。月誌/義診/keep-typing 與 main 相同；學習佇列保留 `typing.after`、`typing.base` + `guardStale`，keep-typing 25 PASS。`e115d860` 接續知識卡閱讀與手機章節導覽；未合併 main、未部署。

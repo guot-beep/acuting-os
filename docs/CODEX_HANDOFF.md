@@ -1,3 +1,9 @@
+## 2026-12-03 — Ocean Flow production release
+
+```json
+{"product_sha":"7a16e0eff6ff67376b57c63675bdc299d7621622","base":"4eabe8b98a9f6ae3318190b83f3cf4e0c24d07da","authorization":"Ting: 上吧","merged":"fast-forward main","production_deployed":true,"deployment":"Cloudflare automatic build","ci_run":47170869752,"local_green_node_commands":146,"local_freeze_selftest":"rerun passed without batch env override","production_asset_hashes_matched":6,"anonymous_clinical_ping":401,"production_data_writes":0,"next":"continue journal/outreach/audit and remaining knowledge UI"}
+```
+
 ## 2026-12-03 — Rebased product CI and browser evidence
 
 Latest base: `4eabe8b98a9f6ae3318190b83f3cf4e0c24d07da`; rebase after the following measured run, no conflicts. Keep-typing 33 PASS, prepost UI 13/data 43 PASS; new CI pending. Do not mistake the earlier run below for current-head evidence.
