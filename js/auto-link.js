@@ -10,7 +10,7 @@
  *     穴名(中文或拼音)要「整個詞」對到「唯一一個」穴位才算;一名多穴 → 不連、列出來。
  *   - 中藥/方劑:每一味(逗號或劑量數字隔開)要「整個」等於一張卡的名稱才算。
  *     Zhi Chuan Wu 不會被切成 Chuan Wu(炮製與生品是兩回事);對不到的列出來給她看。
- *   - 有日期開頭的歷史方、「For …」「Repeat …」說明行、標了「not confirmed as issued」的處方 → 不連。
+ *   - 有日期開頭的歷史方、「For …」「Repeat …」說明行、標明「沒確認這次有開」的處方(unconfirmedRx)→ 不連。
  * 零 DOM、node 可 require;真值表 scripts/validate-auto-link.js。 */
 (function (global) {
   "use strict";
@@ -132,11 +132,29 @@
   }
   // 服法用語不是藥名(2026-12-02 A4:線上 81 項對不到的中藥裡 25 項是「每次、一天三次、熱水溶解…」)
   const NOISE = /\b(tid|bid|qd|qid|tib|dissolve|shake|serving|before use|hot water|each time|times?\/day|between meals|daily)\b|每次|每日|一天|一日|溶解|搖勻|服前|飯前|飯後|餐前|餐後|溫水|熱水|沖服|睡前|空腹/i;
+  // 「沒確認這次有開」的寫法 —— 唯一正本,半年開藥回顧(rx-profile.js)也讀這一條。
+  // 2026-12-08 修 bug:原本只認「not confirmed as issued」;另 6 診用「未核實X/XX新開」「not verified as a new X/XX order」
+  // 「X/XX status unverified」標同一件事,照樣被連成那天開的藥,半年回顧也照算(最近半年 32 張裡 11 張是這種)。
+  // 只認「開沒開」的說法;「劑量未核」「單位未記」不算(那些是有開、只是數字不確定)。
+  const UNCONFIRMED_RX = [
+    /not\s+(?:confirmed|verified)\s+as\b/i,                     // not confirmed as issued / as the X/XX order;not verified as a new … / as ordered
+    /\b(?:status|order)\b[^\n.;]{0,40}\bunverified\b/i,         // X/XX status unverified;status as X/XX order unverified
+    /(?:未核實?|待核|不代表確認|未確認|不確定)[^。\n]{0,14}(?:新開|續方|開方|開藥|有開|開出|處方狀態)/,
+    /(?:新開|續方|開方|開藥|處方狀態)[^。\n]{0,14}(?:未核實?|待核|未確認)/,
+  ];
+  /** 處方原文 → "" (沒說沒確認)或原因字串(含原文片段,給回補清單看) */
+  function unconfirmedRx(text) {
+    const t = str(text);
+    if (/not confirmed as issued/i.test(t)) return "病歷標明不確定這次有開(not confirmed as issued)";
+    for (const re of UNCONFIRMED_RX) { const m = t.match(re); if (m) return `病歷標明不確定這次有開(原文「${m[0].trim().slice(0, 40)}」)`; }
+    return "";
+  }
   /** → { formulas:[], herbs:[], unmatched:[], ambiguous:[{token, ids}], skipped: "" } */
   function linkHerbs(text, idx) {
     const res = { formulas: [], herbs: [], unmatched: [], ambiguous: [], skipped: "" };
     const t = str(text);
-    if (/not confirmed as issued/i.test(t)) { res.skipped = "病歷標明不確定這次有開(not confirmed as issued)"; return res; }
+    const why = unconfirmedRx(t);
+    if (why) { res.skipped = why; return res; }
     const seen = new Set();
     for (const line of t.split(/\r?\n/)) {
       const l = line.trim();
@@ -212,7 +230,7 @@
     });
   }
 
-  const api = { compact, buildPointIndex, linkPoints, buildHerbIndex, linkHerbs, planNote, applyToNote, planAll, applyAll };
+  const api = { compact, buildPointIndex, linkPoints, buildHerbIndex, linkHerbs, unconfirmedRx, planNote, applyToNote, planAll, applyAll };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingAutoLink = api;
 })(typeof window !== "undefined" ? window : globalThis);

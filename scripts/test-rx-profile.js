@@ -97,6 +97,21 @@ const CASES = [
 const nameOf = (kind, id) => ({ "formula.xiao_chai_hu_tang": "小柴胡湯" }[id] || "");
 const { visits, undated } = R.collectVisits(CASES, { from: "2026-05-16", to: "2026-11-14", today: "2026-11-14", excludeSites: ["home"], resolve, nameOf });
 ok(!visits.some((v) => v.caseId === "c3"), "V1 自家病例不進病歷線(負控:它走藥櫃線)", visits.map((v) => v.caseId));
+// 2026-12-08:病歷標明「沒確認這次有開」的處方不算(連帶裡面帶日期的舊方、從同一段原文連出來的結構化連結);就診照算
+{
+  const U = [{ id: "u1", patientCode: "PT-UUUUUU", clinicSite: "external", soapNotes: [
+    note("u-n1", "2026-10-03", "來源未標日期配方:桂枝湯 40、川烏 20;每次 5 g,一天三次。未核實10/03新開。 / Undated formula, not confirmed as the 10/03 order.", { formulaLinks: ["formula.gui_zhi_tang"], herbLinks: ["herb.chuan_wu"] }),
+    note("u-n2", "2026-10-04", "Listed in chart, not confirmed as issued at this visit:\nGui Zhi Tang 40\n8/28/24 Xiao Chai Hu Tang 60"),
+    note("u-n3", "2026-10-05", "桂枝湯 40、白芍 20;每次 5 g,一天三次(劑量單位未核)"),
+  ] }];
+  const r = R.collectVisits(U, { from: "2026-05-16", to: "2026-11-14", today: "2026-11-14", resolve, nameOf });
+  const by = (d) => r.visits.find((v) => v.date === d) || {};
+  ok(r.visits.length === 3, "U1 沒確認有開的就診照樣算一次就診", r.visits.length);
+  ok(!by("2026-10-03").prescribed && by("2026-10-03").prescriptions.length === 0 && /不確定這次有開/.test(by("2026-10-03").unconfirmedRx), "U2「未核實新開」→ 不算開方,結構化連結也不補成一張", by("2026-10-03"));
+  ok(!by("2026-10-04").prescribed && by("2026-10-04").prescriptions.length === 0, "U3「not confirmed as issued」+ 帶日期的舊方 → 都不算", by("2026-10-04").prescriptions);
+  ok(by("2026-10-05").prescribed && by("2026-10-05").prescriptions.length === 1, "U4 負控:「劑量單位未核」照算(有開,只是數字不確定)", by("2026-10-05").prescriptions);
+  ok(r.unconfirmed === 2, "U5 沒確認的照實計數 2", r.unconfirmed);
+}
 ok(undated === 1, "V2 沒有就診日期的 1 筆照實計數、不進期間", undated);
 ok(!visits.some((v) => v.date === "2026-01-10"), "V3 期間外的不算(負控)");
 ok(visits.length === 5, "V4 期間內 5 次就診(c1×2、c2×2、c5×1)", visits.length);

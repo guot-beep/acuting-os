@@ -15,6 +15,8 @@
  *     沒填之前,罐數一律算不出來、畫面照實說。原文沒寫每天幾克的方,同理用她填的 settings.fallbackGpd。
  *   - 「單位原文未記」→ 數字可能不是份數,不換算克數;「未記服法」→ 沒有每天總量。兩者都只計張數。
  *   - 中英並列的開方(中文在前、英文翻譯在後)只算中文那一份,不重複計;整段沒有中文藥名才讀英文。
+ *   - 病歷標明「沒確認這次有開」的處方不算(連帶裡面寫著日期的舊方);就診照算、unconfirmed 照實計數。
+ *     判準只有一份,在 auto-link.js 的 unconfirmedRx(2026-12-08 修 bug:之前全算,最近半年 32 張裡 11 張是這種)。
  */
 (function (global) {
   "use strict";
@@ -26,6 +28,14 @@
   const isISODate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(str(v)) && !Number.isNaN(Date.parse(v + "T00:00:00Z"));
   const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
   const daysBetween = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / DAY);
+
+  // 「這次有沒有確認開出」的規則在 auto-link.js(自動連結也用同一條);沒載到就大聲壞,不默默把沒開的也算進去
+  const AUTO_LINK = typeof module === "object" && module.exports ? require("./auto-link.js") : null;
+  function unconfirmedOf(text) {
+    const A = AUTO_LINK || global.AcuTingAutoLink;
+    if (!A || typeof A.unconfirmedRx !== "function") throw new Error("auto-link.js 沒載到,分不出哪些處方沒確認有開 —— 不算,免得把沒開的也算進去。請重新整理。");
+    return A.unconfirmedRx(text);
+  }
 
   const DEFAULTS = Object.freeze({ bottleG: 200, rxDays: "", fallbackGpd: "", periodDays: 182, lastReviewedAt: "" });
   // 設定:只認數字;空字串 = 她還沒填(不是 0)
@@ -151,32 +161,35 @@
     if (!isISODate(o.from) || !isISODate(o.to)) throw new Error("from / to 要是 YYYY-MM-DD");
     const exclude = new Set(arr(o.excludeSites));
     const visits = [];
-    let undated = 0;
+    let undated = 0, unconfirmed = 0;
     for (const c of arr(cases)) {
       if (exclude.has(str(c.clinicSite))) continue;
       for (const n of arr(c.soapNotes)) {
         const d = str(n.visitDate).slice(0, 10);
         if (!isISODate(d)) { undated++; continue; }
         if (!inRange(d, o.from, o.to)) continue;
-        const parsed = parseRxText(n.formulaHerbs, o.resolve);
+        const why = unconfirmedOf(n.formulaHerbs);
+        if (why) unconfirmed++;
+        // 沒確認有開:原文不解析、結構化連結也不補(那些連結是從同一段原文連出來的)
+        const parsed = why ? { prescriptions: [] } : parseRxText(n.formulaHerbs, o.resolve);
         const rxs = parsed.prescriptions.map((p) => Object.assign({}, p));
         // 結構化連結(formulaLinks / herbLinks)若沒被文字解析到,補成「只計張數」的一張
         const seen = new Set(rxs.flatMap((p) => p.items.map((it) => it.id)).filter(Boolean));
         const linked = [...arr(n.formulaLinks).map((id) => ["formula", id]), ...arr(n.herbLinks).map((id) => ["herb", id])]
-          .filter(([, id]) => id && !seen.has(id))
+          .filter(([, id]) => !why && id && !seen.has(id))
           .map(([kind, id]) => ({ name: typeof o.nameOf === "function" ? (o.nameOf(kind, id) || id) : id, id, kind, parts: NaN, share: null }));
         if (linked.length) rxs.push({ items: linked, gpd: null, days: null, unitsUnknown: false, doseUnknown: false, fromLinks: true });
-        const hasText = str(n.formulaHerbs).trim().length > 0;
+        const hasText = !why && str(n.formulaHerbs).trim().length > 0;
         visits.push({
           caseId: str(c.id), patientKey: str(c.patientCode || c.id), site: str(c.clinicSite) || "(未填)",
           date: d, category: str(c.categoryPrimary), sex: str(c.sex), age: ageAt(c, o.today || o.to),
           conditions: [...arr(c.westernConditions), ...arr(c.easternDiseases)].map(str).filter(Boolean),
           prescribed: rxs.length > 0 || hasText, unparsedText: hasText && !parsed.prescriptions.length,
-          prescriptions: rxs,
+          prescriptions: rxs, unconfirmedRx: why,
         });
       }
     }
-    return { visits, undated };
+    return { visits, undated, unconfirmed };
   }
 
   // ── 病例輪廓 ──

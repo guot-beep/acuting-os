@@ -47,6 +47,7 @@ check("婦科 / 婦科穴 = 婦科五穴;同名多穴(腕順)與單字(耳)不�
 check("拿掉左右後還是沒有這個名字 → 照樣列為對不到", lp("left nowhere point").codes.length === 0 && lp("left nowhere point").unmatched.length === 1);
 
 // ── 中藥 / 方劑 ──
+
 const lh = (x) => A.linkHerbs(x, hIdx);
 const h1 = lh("Ge Gen Tang 60, Long Gu 10, Mu Li 10\n3g. Tid. Dissolve with hot water, Shake well before use");
 check("方劑 + 單味;劑量、服法不算", h1.formulas.includes("formula.ge_gen_tang") && h1.herbs.length >= 1 && !h1.unmatched.some((u) => /tid|dissolve|shake/i.test(u)), h1);
@@ -58,6 +59,27 @@ check("Zhi Cao Wu 連到草烏卡", lh("Zhi Cao Wu 6").herbs.join() === "herb.ca
 check("藥名不切半(Hei Chuan Wu 不連川烏);「烏頭」兩張卡都有 → 不猜", lh("Hei Chuan Wu 10").herbs.length === 0 && lh("烏頭 10").herbs.length === 0 && lh("烏頭 10").ambiguous.length === 1, lh("烏頭 10"));
 check("歷史方(日期開頭)與 For / Repeat 說明行不連", lh("3/14/24 Bai Hu Tang 40\nFor overweight: Fang Ji 20\nRepeat on the most recent visit.").formulas.length === 0 && lh("3/14/24 Bai Hu Tang 40").herbs.length === 0);
 check("「not confirmed as issued」整段不連、說明原因", lh("Listed in chart, not confirmed as issued at this visit:\nGui Zhi Tang 40").formulas.length === 0 && /not confirmed/.test(lh("Listed in chart, not confirmed as issued at this visit:\nGui Zhi Tang 40").skipped));
+// 2026-12-08:「沒確認這次有開」的各種寫法都不連(之前只認 not confirmed as issued,另 6 診照樣連成那天開的藥)
+{
+  const UNCONF = [
+    "來源未標日期配方:Gui Zhi Tang 20, Bai Shao 20;此欄不代表確認3/03新開藥。",
+    "Gui Zhi Tang 20; Niu Xi 20;未核實3/03新開。",
+    "Gui Zhi Tang 20, Du Zhong 20 / Undated formula, not confirmed as the 3/03 order.",
+    "Gui Zhi Tang 20, Du Zhong 20 / Top undated formula; not verified as ordered on 3/03.",
+    "Gui Zhi Tang 20, Du Zhong 20 / Undated source formula, 5g TID, 3/03 status unverified.",
+    "Gui Zhi Tang 20, Du Zhong 20 / Undated chart formula, status as 3/03 order unverified.",
+    "桂枝湯 20、杜仲 20;該配方的3/03處方狀態未核實。",
+    "桂枝湯 20、杜仲 20;是否為3/03開方待核。",
+    "桂枝湯 20、杜仲 20;3/03是否續方未核。",
+  ];
+  const bad = UNCONF.filter((x) => { const r = lh(x); return r.formulas.length || r.herbs.length || !/不確定這次有開/.test(r.skipped); });
+  check("「未核實新開」「not verified as … order」「status unverified」等 9 種寫法都不連", bad.length === 0, bad);
+  check("不連時原因帶原文片段(回補清單看得到為什麼)", /原文「.*未核實/.test(lh(UNCONF[1]).skipped), lh(UNCONF[1]).skipped);
+  const KEEP = ["桂枝湯 20、杜仲 20;劑量單位未核", "Gui Zhi Tang 20, Du Zhong 20 (dose unverified)", "Gui Zhi Tang 20, Du Zhong 20; patient confirmed taking it", "桂枝湯 20、杜仲 20;處方已確認"];
+  const lost = KEEP.filter((x) => lh(x).formulas.join() !== "formula.gui_zhi_tang" || lh(x).skipped);
+  check("負控:「劑量未核」「dose unverified」「已確認」照樣連(那是有開、只是數字不確定)", lost.length === 0, lost.map((x) => [x, lh(x)]));
+  check("unconfirmedRx 有匯出,半年回顧讀同一條", typeof A.unconfirmedRx === "function" && A.unconfirmedRx("x") === "" && !!A.unconfirmedRx(UNCONF[0]));
+}
 check("中文方名也認得", lh("桂枝湯").formulas.includes("formula.gui_zhi_tang"), lh("桂枝湯"));
 check("對不到的整味列出來(不切半)", lh("Gui Zhi Tang Jia Something 20").formulas.length === 0 && lh("Gui Zhi Tang Jia Something 20").unmatched.length === 1);
 check("退役卡不連", (() => { const dep = K.herbs.records.find((r) => r.review_status === "deprecated" && r.pinyin); if (!dep) return true; const r = lh(dep.pinyin); return !r.herbs.includes(dep.id); })());

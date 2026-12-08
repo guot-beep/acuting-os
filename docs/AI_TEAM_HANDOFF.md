@@ -14,7 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
-| 最近一次更新 | 2026-12-03 晚上(Claude:診前單警告與自動連結修正);更新前 main = `e011a6de`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
+| 最近一次更新 | 2026-12-08(Claude:沒確認有開的處方不連、半年回顧不算);更新前 main = `9520049a`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -110,6 +110,13 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `styles.css`(B1) | 檔尾 `.lq-*` / `.learn-app`(只用既有 token,沒定新顏色,歡迎 Ocean Flow 統一改) |
 | `js/preshift.js` | 修 bug:Provider 行的全形冒號;匯出 `splitSupervisorField` |
 | `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
+
+### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08,資料層已上線,畫面還沒顯示)
+
+- `AcuTingRxProfile.collectVisits` 回傳多了 `unconfirmed`(筆數),每個 visit 多了 `unconfirmedRx`(原因字串,含原文片段)。
+  這些就診 `prescribed: false`、`prescriptions: []`,所以有開方的就診列表會少掉它們(Ting 的資料:27 → 19)。
+- 請在 `js/herb-inventory-ui.js` 的回顧頁、「沒日期的 N 筆」旁邊加一行「N 診病歷標明沒確認有開,沒算」,
+  不然數字變少了畫面上看不出原因。`reviewData()` 已經拿到 `col`,把 `col.unconfirmed` 帶出去即可。
 
 ### 給 Codex:診前單警告多一種「可能是家人的」(2026-12-03,資料層已上線,文字可選改)
 
