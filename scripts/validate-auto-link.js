@@ -44,6 +44,7 @@ check("字母黏著不算(STRESS3、SP6 不會變 P6)", lp("STRESS3").codes.leng
 check("「Set 1 (15 min):」這類標題不算對不到的穴位", ["Set 1 (15 min):\nLI4", "Set 1 — 15 minutes:\nLI4", "Set 3 — Duration not documented:\nLI4", "SP6; Set 2: LI4"].every((x) => lp(x).codes.includes("LI4") && lp(x).unmatched.length === 0));
 check("左右 / 括號 / 針數不擋連結", lp("Taiyang (electrostim)").codes.join() === "EX-HN5" && lp("left Da Bai, right Fu Yuan").codes.join() === "T22.04,T11.22" && lp("Dai Mai 3 needles").codes.join() === "GB26" && lp("安眠(雙側)").codes.join() === "EX-HN16", [lp("left Da Bai, right Fu Yuan"), lp("安眠(雙側)")]);
 check("婦科 / 婦科穴 = 婦科五穴;同名多穴(腕順)與單字(耳)不猜", lp("婦科").codes.join() === "T11.24" && lp("婦科穴").codes.join() === "T11.24" && lp("腕順").codes.length === 0 && lp("腕順").ambiguous.length === 1 && lp("耳").codes.length === 0);
+check("穴名後面接脊椎節段照樣連(華佗夾脊 L3–L5 / C3-C7、十七椎 L5);只有節段的不連", lp("Hua Tuo Jia Ji L3–L5").codes.join() === "EX-B2" && lp("華佗夾脊 C3-C7").codes.join() === "EX-B2" && lp("Shiqizhui L5").codes.join() === "EX-B8" && lp("L4").codes.length === 0 && lp("C6 to T2").codes.length === 0, [lp("Hua Tuo Jia Ji L3–L5"), lp("L4"), lp("C6 to T2")]);
 check("拿掉左右後還是沒有這個名字 → 照樣列為對不到", lp("left nowhere point").codes.length === 0 && lp("left nowhere point").unmatched.length === 1);
 
 // ── 中藥 / 方劑 ──
@@ -78,6 +79,7 @@ check("「not confirmed as issued」整段不連、說明原因", lh("Listed in 
   const KEEP = ["桂枝湯 20、杜仲 20;劑量單位未核", "Gui Zhi Tang 20, Du Zhong 20 (dose unverified)", "Gui Zhi Tang 20, Du Zhong 20; patient confirmed taking it", "桂枝湯 20、杜仲 20;處方已確認"];
   const lost = KEEP.filter((x) => lh(x).formulas.join() !== "formula.gui_zhi_tang" || lh(x).skipped);
   check("負控:「劑量未核」「dose unverified」「已確認」照樣連(那是有開、只是數字不確定)", lost.length === 0, lost.map((x) => [x, lh(x)]));
+  check("中文藥名之間只隔空白 → 一味一項(麥冬 酸棗仁);拼音不切(Suan Zao Ren Tang 還是方劑)", lh("麥冬 酸棗仁").herbs.join() === "herb.suan_zao_ren" && lh("麥冬 酸棗仁").unmatched.join() === "麥冬" && lh("Suan Zao Ren Tang 20").formulas.join() === "formula.suan_zao_ren_tang" && lh("酸棗仁湯 20").formulas.join() === "formula.suan_zao_ren_tang", [lh("麥冬 酸棗仁"), lh("Suan Zao Ren Tang 20")]);
   check("unconfirmedRx 有匯出,半年回顧讀同一條", typeof A.unconfirmedRx === "function" && A.unconfirmedRx("x") === "" && !!A.unconfirmedRx(UNCONF[0]));
 }
 check("中文方名也認得", lh("桂枝湯").formulas.includes("formula.gui_zhi_tang"), lh("桂枝湯"));

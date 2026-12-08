@@ -63,7 +63,9 @@
   function bareName(token) {
     return str(token).replace(/[（(][^（）()]*[)）]/g, " ").replace(/[.。]+\s*$/, "").trim()
       .replace(/^(?:(?:left|right|bilateral|bil|master tung)\b\.?|左側?|右側?|雙側)\s*/i, "")
-      .replace(/\s*(?:\b(?:left|right|bilateral(?:ly)?|bil|[LRB])\b\.?|\b\d+\s*needles?|左側?|右側?|雙側)\s*$/i, "").trim();
+      .replace(/\s*(?:\b(?:left|right|bilateral(?:ly)?|bil|[LRB])\b\.?|\b\d+\s*needles?|左側?|右側?|雙側)\s*$/i, "").trim()
+      // 穴名後面的脊椎節段(「Hua Tuo Jia Ji L3–L5」「華佗夾脊 C3-C7」)—— 2026-12-08
+      .replace(/\s*\b[CTLS]\d{1,2}\s*(?:(?:[–\-~至到]|to)\s*[CTLS]?\d{1,2})?\s*$/i, "").trim();
   }
   function nameLookup(idx, token) {
     const hit = nameLookup1(idx, token), bare = hit ? "" : bareName(token);
@@ -161,7 +163,9 @@
       if (!l || /^\d{1,2}\/\d{1,2}\/\d{2,4}\b/.test(l) || /^(for|repeat)\b/i.test(l) || /:\s*$/.test(l)) continue;
       // 一味一項:逗號 / 頓號 / 劑量數字(含 g)都是分隔
       for (const item0 of l.split(/[,;、，；]|\s\d+(?:\.\d+)?\s*(?:g|gm|grams?)?\b\.?/i)) {
-        const item = item0.replace(/^\s*\d+(?:\.\d+)?\s*(?:g|gm)?\s*/i, "").replace(/\s+\d+(?:\.\d+)?\s*(?:g|gm)?\s*$/i, "").trim();
+        const item1 = item0.replace(/^\s*\d+(?:\.\d+)?\s*(?:g|gm)?\s*/i, "").replace(/\s+\d+(?:\.\d+)?\s*(?:g|gm)?\s*$/i, "").trim();
+        // 中文藥名之間只隔空白(「麥冬 酸棗仁」)→ 一味一項;有拉丁字母的不切(拼音本來就有空白)—— 2026-12-08
+        for (const item of /[A-Za-z]/.test(item1) ? [item1] : item1.split(/\s+/)) {
         if (!item || NOISE.test(item) || !/[A-Za-z一-鿿]/.test(item)) continue;
         const hit = idx.byKey.get("py:" + compact(item)) || idx.byKey.get("zh:" + herbZh(item));
         if (!hit) { res.unmatched.push(item); continue; }
@@ -170,6 +174,7 @@
         if (seen.has(id)) continue;
         seen.add(id);
         (id.startsWith("formula.") ? res.formulas : res.herbs).push(id);
+        }
       }
     }
     return res;
