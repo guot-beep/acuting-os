@@ -14,7 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
-| 最近一次更新 | 2026-12-08(Claude:沒確認有開的處方不連、半年回顧不算);更新前 main = `9520049a`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
+| 最近一次更新 | 2026-12-08 下午(Claude:診前單用藥空白時提醒問用藥;上午:沒確認有開的處方不連、半年回顧不算);更新前 main = `6ceff716`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -110,6 +110,11 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `styles.css`(B1) | 檔尾 `.lq-*` / `.learn-app`(只用既有 token,沒定新顏色,歡迎 Ocean Flow 統一改) |
 | `js/preshift.js` | 修 bug:Provider 行的全形冒號;匯出 `splitSupervisorField` |
 | `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
+
+### 給 Codex:診前單「本次要問」多一種 `kind: "ask_meds"`(2026-12-08,資料層已上線,不用改畫面)
+
+- 用藥清單空白 + 最近 180 天處方碰到風險類別時出現,文字已寫好;照一般「本次要問」印即可。
+- 想強調可以用 `kind === "ask_meds"` 挑出來;`AcuTingInteractionCheck.check()` 回傳多了 `herbRisk`(類別 × 中藥),病例頁交互檢查卡也可以拿來顯示「用藥空白,比不到」。
 
 ### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08,資料層已上線,畫面還沒顯示)
 

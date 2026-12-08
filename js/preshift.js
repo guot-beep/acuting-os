@@ -275,6 +275,22 @@
     return { provider: lines.filter(isProv).join(" · "), question: lines.filter((l) => !isProv(l)).join("\n") };
   }
 
+  // 最近 RX_WINDOW_DAYS 天(含今天)開過的方劑 / 中藥連結。沒有 today → 全部有日期的就診。沒日期、在今天之後的不算。
+  const RX_WINDOW_DAYS = 180;
+  function recentRxLinks(item, today) {
+    const f = new Set(), h = new Set(), dates = new Set();
+    for (const n of arr(item && item.soapNotes)) {
+      if (!n || typeof n !== "object") continue;
+      const d = str(n.visitDate).slice(0, 10);
+      if (!isISODate(d)) continue;
+      if (isISODate(today)) { const ago = daysBetween(d, today); if (ago === null || ago < 0 || ago > RX_WINDOW_DAYS) continue; }
+      const fl = arr(n.formulaLinks).map(str).filter(Boolean), hl = arr(n.herbLinks).map(str).filter(Boolean);
+      if (!fl.length && !hl.length) continue;
+      fl.forEach((x) => f.add(x)); hl.forEach((x) => h.add(x)); dates.add(d);
+    }
+    return { formulaLinks: [...f], herbLinks: [...h], dates: [...dates].sort() };
+  }
+
   function buildDrafts(item, last, attention, o) {
     const d = { ask: [], problems: [], points: [], suggestions: [], herbs: [] };
     const add = (list, text, source, extra) => { const t = str(text).trim(); if (t) list.push(Object.assign({ text: t, source }, extra || {})); };
@@ -301,6 +317,18 @@
       add(d.ask, `再量一次 ${label}(上次 ${m.valueNumber})`, src("成效指標"));
     }
     add(d.ask, last.followUp ? `追蹤:${clip(str(last.followUp).trim(), 120)}` : "", src("下次計畫"));
+    // 2026-12-08:用藥清單是空的 → 中藥 × 西藥交互檢查(D38)沒東西可比。最近 180 天的處方碰到藥卡標的風險類別時提醒去問。
+    // 類別與藥名都來自中藥卡 safety_flags × integrativeFlagCrosswalk;這裡不判斷輕重、不說有沒有交互作用。
+    const icR = o.icRecent;
+    if (icR && arr(icR.herbRisk).length && !arr(icR.drugs).some((x) => x && x.section !== "supplementRecords")) {
+      const cls = arr(icR.herbRisk).map((r) => {
+        const names = arr(r.herbs).map((x) => str(x.name)).filter(Boolean);
+        return `${r.name}(${names.slice(0, 3).join("、")}${names.length > 3 ? ` 等 ${names.length} 味` : ""})`;
+      });
+      const ds = arr(o.rxDates);
+      add(d.ask, `目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ${cls.join("、")}`,
+        `中藥卡旗標 × 最近 ${RX_WINDOW_DAYS} 天的處方(${ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1] : ds[0] || ""});結構化用藥是空的`, { kind: "ask_meds" });
+    }
     // 5. 要扎的穴位(延續上次)+ 4. 可能遇到的問題(病人旗標 × 穴位卡 cautions)
     const has = { pregnancy: patientHas(attention, "pregnancy"), pneumothorax: patientHas(attention, "pneumothorax"), anticoagulant: patientHas(attention, "anticoagulant") };
     const LABEL = { pregnancy: "懷孕 / 備孕", pneumothorax: "氣胸史", anticoagulant: "抗凝血" };
@@ -356,6 +384,10 @@
     // 畫面照舊只有文字比對 —— 不會假裝比對過。
     const ic = typeof o.interactionCheck === "function" ? o.interactionCheck(item, last) : null;
     const attention = attentionItems(item, last, ic);
+    // 交互檢查只看上次那一診;「要不要問用藥」看最近 180 天開過的全部(顆粒藥常一次吃好幾週,上次沒開不代表沒在吃)
+    const recent = recentRxLinks(item, o.today);
+    const icRecent = typeof o.interactionCheck === "function" && (recent.formulaLinks.length || recent.herbLinks.length)
+      ? o.interactionCheck(item, { formulaLinks: recent.formulaLinks, herbLinks: recent.herbLinks }) : null;
     return {
       caseId: str(item.id),
       displayCode: str(lab.displayCode || item.displayCode).trim(),
@@ -391,7 +423,7 @@
         ["目前用藥", clip(str(item.currentMeds).trim(), 160)],
         ["既往史", clip(str(item.pastHistory).trim(), 160)],
       ].filter(([, v]) => str(v).trim()).map(([label, text]) => ({ label, text })),
-      drafts: buildDrafts(item, last, attention, Object.assign({}, o, { ic })),
+      drafts: buildDrafts(item, last, attention, Object.assign({}, o, { ic, icRecent, rxDates: recent.dates })),
       interaction: ic,
     };
   }

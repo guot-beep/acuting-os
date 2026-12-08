@@ -268,8 +268,19 @@
     // ── C ──
     const tierC = drugRows.filter((d) => d.acupunctureNote).map((d) => ({ drugId: d.agentId, drugName: d.name, noteZh: d.acupunctureNote.zh, noteEn: d.acupunctureNote.en }));
 
+    // 處方碰到哪些風險類別(只看中藥卡 safety_flags × 對照表,不管有沒有記用藥)。
+    // 診前單在「用藥清單是空的」時拿它提醒去問(2026-12-08:63 位病人結構化用藥 0 位,A/B/C 三層一直沒東西可比,畫面上看不出來)。
+    const herbRisk = classes.filter((rc) => arr(rc.herb_flags).length).map((rc) => ({
+      id: str(rc.id), name: str(rc.name_zh || rc.name_en),
+      herbs: herbs.filter((h) => {
+        const hr = lookup(K, h.herbId);
+        const f = arr(hr && hr.record.safety_flags).map(str);
+        return arr(rc.herb_flags).some((x) => f.includes(str(x)));
+      }).map((h) => ({ herbId: h.herbId, name: h.name, via: viaText(h.via) })),
+    })).filter((r) => r.herbs.length);
+
     return {
-      drugs, herbs, supplements: supps.map((s) => ({ suppId: s.suppId, name: s.name })),
+      drugs, herbs, supplements: supps.map((s) => ({ suppId: s.suppId, name: s.name })), herbRisk,
       unresolved: rxHerbs.unresolved,
       tierA, tierB, tierC,
       comparedA: drugRows.reduce((n, d) => n + d.comparedRows, 0),

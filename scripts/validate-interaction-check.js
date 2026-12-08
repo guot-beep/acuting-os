@@ -198,6 +198,30 @@ const s3 = P.summarizeCase(pcase, { today: "2026-01-16" });
 check("診前單:沒給引擎時不假裝比對過(沒有結構化項目、interaction 是 null)", s3.interaction === null && !s3.attention.some((a) => a.structured));
 check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSON.stringify([s1, s2, s3])));
 
+// 2026-12-08:用藥清單空的 × 最近 180 天處方碰到風險類別 → 「本次要問」提醒去問用藥
+{
+  const cw = recs("herbs").find((h) => h.id === "herb.chuan_wu");
+  check("固定測資:制川烏卡有心律類旗標", !!cw && (cw.safety_flags || []).includes("arrhythmia_risk"));
+  const askOf = (s) => s.drafts.ask.filter((a) => a.kind === "ask_meds");
+  const base = { id: "case_fixture_askmeds", agentExposures: [] };
+  // 川烏開在 60 天前,上次只扎針 —— 交互檢查(只看上次)看不到,這條要看得到
+  const sA = P.summarizeCase(Object.assign({}, base, { soapNotes: [note("2025-11-17", [], ["herb.chuan_wu"]), Object.assign(note("2026-01-09"), { pointsUsed: "LI4" })] }), { today: "2026-01-16", interactionCheck: icFn });
+  const aA = askOf(sA);
+  check("用藥空白 + 60 天前開過制川烏(上次沒開)→ 本次要問提醒問用藥,點名心律類與制川烏", aA.length === 1 && /心律類\(制川烏/.test(aA[0].text) && /180 天/.test(aA[0].source) && /2025-11-17/.test(aA[0].source), aA);
+  check("herbRisk:交互檢查結果帶出處方碰到的風險類別", IC.check(K, { exposures: [], herbLinks: ["herb.chuan_wu"] }).herbRisk.some((r) => r.id === "heart_rhythm" && r.herbs[0].herbId === "herb.chuan_wu"));
+  const sB = P.summarizeCase(Object.assign({}, base, { agentExposures: [ex("drug.warfarin")], soapNotes: [note("2026-01-09", [], ["herb.chuan_wu"])] }), { today: "2026-01-16", interactionCheck: icFn });
+  check("負控:有記西藥 → 不提醒(交互檢查自己會比)", askOf(sB).length === 0);
+  const sC = P.summarizeCase(Object.assign({}, base, { soapNotes: [note("2025-06-01", [], ["herb.chuan_wu"])] }), { today: "2026-01-16", interactionCheck: icFn });
+  check("負控:處方超過 180 天 → 不提醒", askOf(sC).length === 0);
+  const sD = P.summarizeCase(Object.assign({}, base, { soapNotes: [note("2026-01-09", [], ["herb.chuan_wu"])] }), { today: "2026-01-16" });
+  check("負控:沒給交互檢查引擎 → 不提醒、不假裝比對過", askOf(sD).length === 0 && sD.interaction === null);
+  const sE = P.summarizeCase(Object.assign({}, base, { agentExposures: [ex("drug.warfarin", "stopped")], soapNotes: [note("2026-01-09", [], ["herb.chuan_wu"])] }), { today: "2026-01-16", interactionCheck: icFn });
+  check("停用的西藥不算「有記用藥」→ 照樣提醒", askOf(sE).length === 1);
+  const sF = P.summarizeCase(Object.assign({}, base, { soapNotes: [note("2026-01-20", [], ["herb.chuan_wu"]), Object.assign(note("2026-01-09"), { pointsUsed: "LI4" })] }), { today: "2026-01-16", interactionCheck: icFn });
+  check("負控:日期在今天之後的處方不算", askOf(sF).length === 0);
+  check("措辭:不說「無交互作用」、不判斷輕重", !/無交互作用|嚴重|危險/.test(JSON.stringify(aA)));
+}
+
 // ── 接線 ──
 const iIC = html.indexOf('src="js/interaction-check.js"'), iPs = html.indexOf('src="js/preshift.js"'), iApp = html.indexOf('src="app.js"');
 check("index.html:interaction-check.js 排在 preshift.js 與 app.js 之前", iIC > 0 && iIC < iPs && iIC < iApp, { iIC, iPs, iApp });
