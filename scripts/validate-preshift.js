@@ -184,6 +184,7 @@ const brief = Brief.render(view,{fullSource:true});
 check("歷史診前不包含當日、未來、無效日期；當日仍能編輯", view.last.visitDate === "2026-01-03" && view.dayVisits.length === 1 && view.unknownDate.length === 2 && !/FUTURE|SAME DAY/.test(brief) && !brief.split("<div data-cb-record>")[0].includes("INVALID") && brief.split("<div data-cb-record>")[1].includes("INVALID"));
 check("針灸與方藥獨立日期，未核實方藥清楚註記", view.acupuncture.visitDate === "2026-01-03" && view.rx.visitDate === "2026-01-01" && /Issuance unverified/.test(brief) && brief.includes(fictional.soapNotes[4].formulaHerbs));
 check("首屏顯示警示原文及來源，且日期與病例不變", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Quick Brief") && brief.includes("安全旗標") && JSON.stringify(fictional) === originalFictional);
+check("配穴原文先於閱讀切換，不必開詳細區", brief.indexOf("Set 4: &lt;unknown&gt;") > brief.indexOf("Fixture safety flag") && brief.indexOf("Set 4: &lt;unknown&gt;") < brief.indexOf("Quick Brief"));
 check("共用摘要提供三層閱讀，完整原文進階揭露", ["quick","clinical","full"].every((mode) => brief.includes(`data-cb-set="${mode}"`)) && /data-cb-record/.test(brief));
 check("保留四組與重複穴位、分數零、完整評估並逸出原文", brief.includes("Set 1: A\nSet 2: B\nSet 3: A\nSet 4: &lt;unknown&gt;") && brief.includes("0 /10") && brief.includes("A".repeat(250)) && !brief.includes("<unknown>"));
 check("列印展開原文並恢復畫面；兩種列印入口共用瀏覽器事件", /beforeprint/.test(uiSrc) && /afterprint/.test(uiSrc) && /window\.print\(\)/.test(uiSrc));

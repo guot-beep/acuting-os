@@ -3522,8 +3522,8 @@
             ${manifests.length ? `<p><strong>${isEn ? "【Key Signs & Symptoms】" : "【主症表現 Key Signs】"}</strong> ${manifests.map(m => esc(m)).join(" · ")}</p>` : ""}
             ${supportingSigns.length ? `<p><strong>${isEn ? "【Supporting Signs】" : "【兼症 Supporting Signs】"}</strong> ${supportingSigns.map(m => esc(m)).join(" · ")}</p>` : ""}
             <ul>
-              <li><strong>👅 ${isEn ? "Tongue" : "舌象 Tongue"}：</strong> ${esc(tongueText)}</li>
-              <li><strong>💓 ${isEn ? "Pulse" : "脈象 Pulse"}：</strong> ${esc(pulseText)}</li>
+              <li><strong>${isEn ? "Tongue" : "舌象 Tongue"}：</strong> ${esc(tongueText)}</li>
+              <li><strong>${isEn ? "Pulse" : "脈象 Pulse"}：</strong> ${esc(pulseText)}</li>
             </ul>
           </div>
 
@@ -3652,7 +3652,7 @@
             ${statusPill(p.review_status || p.status)}
           </header>
           ${manifests.length ? `
-            <div class="k-pattern-manifestations" style="margin-top: 0.4rem;">
+            <div class="k-pattern-manifestations">
               <strong class="k-subhead">${isEn ? "Key Manifestations" : "核心症狀與辨徵 Key Manifestations"}</strong>
               <div class="k-tags">
                 ${manifests.map((item) => `<span class="k-tag k-tag-manifestation">${esc(item)}</span>`).join("")}
@@ -3661,18 +3661,18 @@
           ` : ""}
           <div class="k-pattern-tp-grid">
             <div class="k-tp-item">
-              <strong>👅 ${isEn ? "Tongue" : "舌象 Tongue"}</strong>
+              <strong>${isEn ? "Tongue" : "舌象 Tongue"}</strong>
               <p>${esc(tongueText)}</p>
             </div>
             <div class="k-tp-item">
-              <strong>💓 ${isEn ? "Pulse" : "脈象 Pulse"}</strong>
+              <strong>${isEn ? "Pulse" : "脈象 Pulse"}</strong>
               <p>${esc(pulseText)}</p>
             </div>
           </div>
           ${asList(p.key_signs_ids).length ? `<p class="k-tags">${symptomChips(asList(p.key_signs_ids))}</p>` : ""}
-          <div style="margin-top: 0.75rem; text-align: right;">
-            <button type="button" class="k-entity-chip" data-open-big-pattern="${esc(p.id)}" style="background: #e2d2b8; border-color: #c8b598; cursor: pointer; padding: 0.35rem 0.75rem; font-size: 0.84rem;">
-              ${isEn ? "📖 Open Big Card &rarr;" : "📖 開啟證型大卡 · Open Big Card &rarr;"}
+          <div class="k-reading-action">
+            <button type="button" class="k-entity-chip" data-open-big-pattern="${esc(p.id)}">
+              ${isEn ? "Read pattern &rarr;" : "Read pattern · 閱讀證型 &rarr;"}
             </button>
           </div>
         </article>`;
@@ -3959,9 +3959,8 @@
         <article class="k-card k-condition-card" data-record-id="${esc(c.id)}">
           <header><strong>${esc(c.name_zh)} <small>${esc(c.name_en)}</small></strong>${statusPill(c.review_status)}${hasRedFlags(c) ? "" : noFlagBadge}</header>
           ${contentQualityBanner(c.id)}
-          <p class="k-meta">${esc(c.id)} · ICD hint ${esc(c.icd_hint || "—")}</p>
-          ${aliases.length ? `<p class="k-tags">${aliases.map(tag).join("")}</p>` : ""}
-          ${nameHistoryBlock(c)}
+          ${redFlagRows(c)}
+          ${scopeBlock(c)}
           ${/* summary_en 有 190 張卡帶值,先前一次都沒被讀過 —— 英文模式的讀者
                 在摘要這一行看到的是中文。這是本輪補的最後一個、也是最大的一個
                 英文缺口。 */ ""}
@@ -3976,9 +3975,7 @@
           ${symptomIds.length ? `<div class="k-condition-related"><strong>症狀 <small>Symptoms</small></strong><p class="k-tags">${symptomChips(symptomIds)}</p></div>` : ""}
           ${relatedSymptoms ? `<div class="k-condition-related"><strong>相關中醫症狀 <small>Related TCM symptom</small></strong><p class="k-tags">${relatedSymptoms}</p><small>相關概念，不代表一對一診斷對照。</small></div>` : ""}
           ${asList(c.related_eastern_diseases).length ? `<p class="k-tags">${entityChips(c.related_eastern_diseases)}</p>` : ""}
-          ${redFlagRows(c)}
-          ${scopeBlock(c)}
-          ${treatmentBlock(c)}
+${treatmentBlock(c)}
           ${riskBlock(c)}
           ${longTextBlock(c, "西醫病理 Western pathology", "Western pathology", "western_pathology_zh", "western_pathology_en")}
           ${longTextBlock(c, "西醫脈絡 Western context", "Western context", "western_context_zh", "western_context_en")}
@@ -3986,7 +3983,11 @@
                 攤開會蓋掉卡片上其他所有東西。它是有出處的原文,不該因為長而不給。 */ ""}
           ${longTextBlock(c, "古籍引文 Classical references", "Classical references", "classical_references_zh", "classical_references_en")}
           ${removedBlock(c)}
-          ${conditionSources(c)}${cloudRefBlock(c.id)}
+          <details class="k-reading-support"><summary>${modeText("名稱、代碼與來源", "Names, identifiers and sources")}</summary>
+            <p class="k-meta">${esc(c.id)} · ICD hint ${esc(c.icd_hint || "—")}</p>
+            ${aliases.length ? `<p class="k-tags">${aliases.map(tag).join("")}</p>` : ""}${nameHistoryBlock(c)}
+            ${conditionSources(c)}${cloudRefBlock(c.id)}
+          </details>
         </article>`;
     }).join("");
 

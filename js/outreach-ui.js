@@ -69,12 +69,12 @@
       (r.modalities || r.technique) ? `<div><small>手法 / 處置 Modalities</small>${pre([r.technique, r.modalities].filter(Boolean).join("\n"))}</div>` : ""].join("");
     return `<article class="or-patient">
       <header><strong>${esc(r.code)}</strong> ${triageBadge(r.triage)} <span>${esc(r.caseTitle)}</span>
-        <button type="button" class="ghost" data-or-open="${attr(r.caseId)}">打開病例 ↗</button></header>
+        <button type="button" class="ghost" data-or-open="${attr(r.caseId)}">Open case · 打開病例 ↗</button></header>
       ${r.chiefComplaint ? `<div><small>主訴 CC</small>${pre(r.chiefComplaint)}</div>` : ""}
       <div class="or-cols">
-        <div><h5>當下處置 What I did</h5>${treat || `<div class="or-empty">SOAP 還沒有處置</div>`}</div>
-        <div><h5>反應 Response</h5>${pre(r.outcomes)}${r.advice ? `<div><small>注意事項 Advice</small>${pre(r.advice)}</div>` : ""}${r.referral ? `<div><small>轉診 Referral</small>${pre([REFERRAL_LABEL[r.referral.status] ?? r.referral.status, r.referral.reasonText].filter(Boolean).join(" · "))}</div>` : ""}</div>
-        <div><h5>事後反省 Reflection</h5>${pre(r.reflection)}${r.ifIneffectivePlan ? `<div><small>下次會怎麼做 If again</small>${pre(r.ifIneffectivePlan)}</div>` : ""}</div>
+        <div><h5>Treatment · 當下處置</h5>${treat || `<div class="or-empty">SOAP 還沒有處置</div>`}</div>
+        <div><h5>Response · 治療反應</h5>${pre(r.outcomes)}${r.advice ? `<div><small>注意事項 Advice</small>${pre(r.advice)}</div>` : ""}${r.referral ? `<div><small>轉診 Referral</small>${pre([REFERRAL_LABEL[r.referral.status] ?? r.referral.status, r.referral.reasonText].filter(Boolean).join(" · "))}</div>` : ""}</div>
+        ${r.reflection || r.ifIneffectivePlan ? `<details class="cb-full or-reflection"><summary>Reflection · 事後反省</summary>${r.reflection ? pre(r.reflection) : ""}${r.ifIneffectivePlan ? `<div><small>Next time · 下次會怎麼做</small>${pre(r.ifIneffectivePlan)}</div>` : ""}</details>` : ""}
       </div>
     </article>`;
   }

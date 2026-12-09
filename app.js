@@ -1488,7 +1488,7 @@ function renderGlobalResults(rawQuery) {
     const rows = obj.items.map(render).join("");
     const more = obj.total > obj.items.length
       ? `<p class="gr-more">${escapeHtml(modeText(`還有 ${obj.total - obj.items.length} 筆…輸入更精確的字`, `${obj.total - obj.items.length} more results… keep typing to narrow the search`))}</p>` : "";
-    groups.push({ best: obj.best, order: grGroupOrder(key), html: `<p class="gr-group__title">${title}（${obj.total}）</p>${rows}${more}` });
+    groups.push({ best: obj.best, order: grGroupOrder(key), html: `<section class="gr-group" aria-label="${escapeAttribute(title)}"><h3 class="gr-group__title">${title}（${obj.total}）</h3>${rows}${more}</section>` });
   };
 
   group("points", modeText("穴位 Acupoints", "Acupoints"), res.points, (p) =>
@@ -10268,6 +10268,7 @@ function renderPracticeAuditPanel() {
       <strong>診務回顧 Practice Audit</strong>
       <small class="timeline-date">${r.volume.firstVisitDate || "—"} → ${r.volume.lastVisitDate || "—"} · 本機資料,不外送</small>
     </div>
+    <p class="pa-study-scope">Coverage · 診次含無日期紀錄，日期範圍只取已填就診日。成效差值各以有前後值的病例數為基準。</p>
     <div class="pa-stats">
       ${stat("病人 Patients", r.volume.patients)}
       ${stat("病例 Cases", r.volume.cases)}
@@ -10280,11 +10281,11 @@ function renderPracticeAuditPanel() {
 
     <div class="pa-cols">
       <div class="pa-col">
-        <h4>療效判定分佈</h4>
+        <h4>Recorded outcomes · 原記療效判定</h4>
         ${verdictRows ? `<ul class="pa-list">${verdictRows}</ul>` : `<p class="pa-empty">還沒有任何一診填過療效判定。</p>`}
-        <h4>Outcome 變化(首診 → 末診中位數)</h4>
+        <h4>Recorded change · 首診至末診的中位數</h4>
         ${outcomeRows ? `<ul class="pa-list pa-outcome">${outcomeRows}</ul>` : `<p class="pa-empty">還沒有任何 metric 在同一病例被測過兩次以上。</p>`}
-        <h4>不良事件</h4>
+        <h4>Adverse events · 不良事件</h4>
         ${Object.keys(r.adverseEvents.bySeverity).length
           ? `<ul class="pa-list">${Object.entries(r.adverseEvents.bySeverity).map(([k, v]) => `<li><span>${escapeHtml(k)}</span><small>${v} 筆</small></li>`).join("")}</ul>`
           : `<p class="pa-empty">沒有記錄到不良事件。</p>`}
@@ -10449,7 +10450,7 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
 }
 function clinicalBriefHtml(item, date = localDateISO(), before = false) {
   return window.AcuTingClinicalBriefUI.render(clinicalBriefView(item, date, before), {
-    examView: renderSoapExamView, metricLabel: outcomeMetricPanelLabel,
+    examView: renderSoapExamView, pointLinks: linkifyPointsUsed, metricLabel: outcomeMetricPanelLabel,
     prepostView: (note) => window.AcuTingPrePostUI?.view(note) || ""
   });
 }
@@ -10494,6 +10495,7 @@ function renderClinicalCaseDetail(item) {
         <div class="case-meta">${escapeHtml([item.caseCategory, item.startDate].filter(Boolean).join(" · "))}</div>
       </div>
       <div class="case-actions">
+        <button class="ghost" type="button" data-case-acupuncture>Recent acupuncture · 最近用穴</button>
         <button class="ghost" type="button" id="editCaseInline">編輯病例</button>
         <button type="button" id="addSoapInline" title="新增一筆 SOAP;日期預設今天,可帶入上次治療">+ 今天就診 New visit</button>
       </div>
@@ -10555,6 +10557,7 @@ function renderClinicalCaseDetail(item) {
     </section>
   `;
 
+  caseDetail.querySelector("[data-case-acupuncture]")?.addEventListener("click", () => caseDetail.querySelector(".cb-acupuncture")?.scrollIntoView({block:"center"}));
   document.querySelector("#editCaseInline").addEventListener("click", () => openCaseEditor(item));
   caseDetail.querySelector("[data-deep-edit]")?.addEventListener("click", () => {
     openCaseEditor(item);
@@ -12212,7 +12215,7 @@ function renderPreviousVisitPanel(note) {
     ...formatNumericOutcomeMetrics(note),
     ["證型 Pattern", pattern],
     ["治法 Tx principle", note.treatmentPrinciple || ""],
-    ["用穴 Points", formatNoteList(note.acupointLinks, "")],
+    ["用穴 Points", note.pointsUsed || formatNoteList(note.acupointLinks, "")],
     ["方藥 Formula", formatNoteList(note.formulaLinks, "")],
     ["手法 Modalities", note.modalities || ""],
     ["醫囑 Advice", truncateText(note.advice, 60)],
@@ -12319,6 +12322,17 @@ function openSoapEditor(note = null) {
   deleteSoapBtn.hidden = !note;
   const previousNote = findPreviousSoapNote(activeCase.soapNotes, editingSoapId);
   renderPreviousVisitPanel(previousNote);
+  const recentAcupuncture = document.getElementById("soapRecentAcupuncture");
+  if (recentAcupuncture) {
+    const visit = !note || note.visitDate ? clinicalBriefView(activeCase, note ? note.visitDate : localDateISO(), !!note).acupuncture : null;
+    recentAcupuncture.innerHTML = AcuTingClinicalBriefUI.acupunctureHtml(visit,AcuTingPreshift) + `<button type="button" class="ghost" data-soap-go-points>Chart acupuncture · 填本次用穴</button>`;
+    recentAcupuncture.querySelector("[data-soap-go-points]").addEventListener("click", () => {
+      const field = soapForm.elements.pointsUsed;
+      for (let parent = field?.closest("details"); parent; parent = parent.parentElement?.closest("details")) parent.open = true;
+      field?.focus();
+      field?.scrollIntoView({ block: "center" });
+    });
+  }
   // 週期/生殖區(2026-08-11 Ting 指正):sex at birth = M 整段隱藏 —— 但
   // 若編輯中的舊 note 已有值,仍顯示且展開(已存在的資料絕不隱形,D4)。
   // F / Other / 未填(不假設)保留,預設收合;有值必展開。

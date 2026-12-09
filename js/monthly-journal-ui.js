@@ -135,7 +135,6 @@
     // 選得到的病例 = 這個月看過的 + 先前已經選過的(就算那筆就診日期後來改了也不會被默默拿掉)
     const candidates = J.representativeCandidates(cases(),selected);
     const rank = new Map(candidates.map((c,index)=>[c.caseId,index]));
-    const starred = new Set(candidates.filter((c)=>c.starred).map((c)=>c.caseId));
     const pick = st.casesSeen.slice().sort((a,b)=>(rank.get(a.caseId) ?? Infinity)-(rank.get(b.caseId) ?? Infinity));
     e.highlights.forEach((h) => { if (!pick.some((c) => c.caseId === h.caseId)) pick.push({ caseId: h.caseId, caseTitle: (cases().find((x) => x.id === h.caseId) || {}).caseTitle || "(病例已不在)", visits: 0 }); });
     return `<form class="mj-block mj-form" id="mjForm">
@@ -143,7 +142,7 @@
       <p class="note">用你自己的話;沒有就留空。上面的數字只是參考,不會自動寫進來。</p>
       ${J.FIELDS.map((f) => `<label>${esc(f.zh)} <small>${esc(f.en)}</small><textarea name="${f.key}" rows="${f.key === "notes" ? 2 : 4}" placeholder="${attr(f.hint)}">${esc(e[f.key])}</textarea></label>`).join("")}
       <fieldset class="mj-pick"><legend>印象深的病例 <small>勾選,可以加一句為什麼</small></legend>
-        ${pick.length ? pick.map((c) => `<div class="mj-pick-row"><label><input type="checkbox" name="hl" value="${attr(c.caseId)}" ${hl.has(c.caseId) ? "checked" : ""} /> ${starred.has(c.caseId) ? "★ " : ""}${esc(caseName(c))}${c.visits ? ` <small>${c.visits} 診${c.isNew ? " · 新" : ""}</small>` : ""}</label>
+        ${pick.length ? pick.map((c) => `<div class="mj-pick-row"><label><input type="checkbox" name="hl" value="${attr(c.caseId)}" ${hl.has(c.caseId) ? "checked" : ""} /> ${esc(caseName(c))}${c.visits ? ` <small>${c.visits} 診${c.isNew ? " · 新" : ""}</small>` : ""}</label>
           <input name="hlnote:${attr(c.caseId)}" value="${attr(hl.get(c.caseId) || "")}" placeholder="為什麼印象深(選填)" /></div>`).join("") : `<div class="mj-empty">這個月沒有有日期的就診可選。</div>`}
       </fieldset>
       <label>下個月提醒 <small>一行一則</small><textarea name="remindersText" rows="4" placeholder="例:每位病人治療前後都問 0–10 分">${esc(e.reminders.map((r) => r.text).join("\n"))}</textarea></label>

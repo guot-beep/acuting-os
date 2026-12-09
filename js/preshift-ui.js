@@ -107,10 +107,11 @@
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
       <div class="ps-actions ps-primary-action">
         <button type="button" data-ps-soap="${attr(c.id)}" ${date !== today() ? "disabled" : ""}>New SOAP · 今日紀錄</button>
+        <button type="button" class="ghost" data-ps-acupuncture>Recent acupuncture · 最近用穴</button>
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">Case workspace · 打開病例</button>
       </div>
       ${date !== today() ? `<p class="cb-source">New SOAP uses today's date · 此為 ${esc(date)} 的診前單；新 SOAP 僅限今天。可編輯下方當日既有紀錄。</p>` : ""}
-      ${AcuTingClinicalBriefUI.render(view,{mode:language,examView:renderSoapExamView,metricLabel:outcomeMetricPanelLabel,prepostView:(n)=>window.AcuTingPrePostUI?.view(n)||""})}
+      ${AcuTingClinicalBriefUI.render(view,{mode:language,pointLinks:linkifyPointsUsed,examView:renderSoapExamView,metricLabel:outcomeMetricPanelLabel,prepostView:(n)=>window.AcuTingPrePostUI?.view(n)||""})}
       ${view.last && P.splitSupervisorField(view.last.referralOrSupervisorQuestion).question ? `<details class="cb-full"><summary>Ask preceptor · 問醫師</summary><p class="cb-original">${esc(P.splitSupervisorField(view.last.referralOrSupervisorQuestion).question)}</p><small>${esc(view.last.visitDate)} · 原記督導問題</small></details>` : ""}
       ${dayVisits.length ? `<h4 class="ps-current-visit">Selected-day visits · ${esc(date)} 當日紀錄</h4>` : ""}
       ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}${AcuTingClinicalBriefUI.fullSource(n)}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">前後分數 / 編輯 ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button>`).join("")}
@@ -338,6 +339,7 @@
       if (run((d) => P.addNote(d, { caseId: "", date, text: dn ? dn.value : "" }, nowStamp(), newId), "當天心得已存")) delete drafts["day:" + date];
       render();
     });
+    el.querySelectorAll("[data-ps-acupuncture]").forEach((b) => b.addEventListener("click", () => b.closest(".ps-card")?.querySelector(".cb-acupuncture")?.scrollIntoView({block:"center"})));
     el.querySelectorAll("[data-ps-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.psOpen)));
     el.querySelectorAll("[data-ps-edit-visit]").forEach((b) => b.addEventListener("click", () => {
       const note = caseById(b.dataset.psCase)?.soapNotes.find((n) => n.id === b.dataset.psEditVisit);

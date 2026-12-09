@@ -37,27 +37,36 @@
     if (!note) return "";
     return `<details class="cb-full"><summary>${label("Complete source record", "完整原始紀錄")}</summary><p class="cb-source">${label("Original fields, unchanged", "原始欄位，未改寫")}</p><dl>${Object.entries(note).filter(([,v]) => has(v)).map(([k,v]) => row(k,"",v && typeof v === "object" ? JSON.stringify(v,null,2) : v)).join("")}</dl></details>`;
   }
+  function acupunctureHtml(note, P, options = {}) {
+    const values = note && (has(note.pointsUsed) ? note.pointsUsed : arr(note.acupointLinks).join(" · "));
+    const points = values && (options.pointLinks ? options.pointLinks(values) : esc(values));
+    const detail = note ? [
+      row("Technique", "手法", note.technique), row("Retention (minutes)", "留針（分鐘）", note.retentionMinutes),
+      row("Needle count", "針數", note.needleCount), row("Recorded depth", "原記刺深", note.needleDepthText),
+      row("Stimulation", "刺激", note.needleStimulation), row("Deqi", "得氣", note.deqiResponse),
+      row("Modalities", "外治", note.modalitiesPerformed || note.modalities), row("Recorded response", "原記反應", note.outcomes),
+    ].join("") : "";
+    return `<section class="cb-acupuncture" aria-label="Latest acupuncture 最近針灸用穴">
+      <header><h4>${label("Latest acupuncture", "最近針灸用穴")}</h4>${points ? `<small class="cb-source">${esc(source(note,P))}</small>` : ""}</header>
+      ${points ? `<div class="cb-acupuncture-points cb-original">${points}</div>` : `<p class="cb-empty">${label("No dated acupuncture points documented", "未記載有日期的針灸用穴")}</p>`}
+      ${detail ? `<details class="cb-full"><summary>${label("Technique, retention & response", "手法、留針與反應")}</summary><dl>${detail}</dl></details>` : ""}
+    </section>`;
+  }
+
   function render(v, options) {
     const o = options || {}, c = v.item, n = v.last || {}, s = v.summary, D = s.drafts, P = v.P;
     const src = source(v.last,P), current = "Current case record · 目前病例欄位（非歷史快照）";
     const metricRows = arr(n.outcomeMetrics).filter((m) => has(m.valueNumber)).map((m) => row(o.metricLabel ? o.metricLabel(m.metricId) : m.metricId,"",[m.valueNumber,m.unit].filter(has).join(" "),src)).join("");
-    const treatment = (t, herbal, unverified = false) => {
-      if (!t) return "";
-      const body = herbal ? row("Recorded prescription", "原記方藥",t.formulaHerbs || [...arr(t.formulaLinks),...arr(t.herbLinks)],source(t,P))
-        : row("Points / sets · original sequence", "穴位／組別・原始順序",t.pointsUsed || t.acupointLinks,source(t,P))
-          + row("Technique", "手法", t.technique,"",true) + row("Retention (minutes)", "留針（分鐘）",t.retentionMinutes,"",true)
-          + row("Needle count", "針數",t.needleCount,"",true) + row("Recorded depth", "原記刺深",t.needleDepthText,"",true)
-          + row("Stimulation", "刺激",t.needleStimulation,"",true) + row("Deqi", "得氣",t.deqiResponse,"",true)
-          + row("Modalities", "外治",t.modalitiesPerformed || t.modalities,"",true)
-          + row("Recorded response", "原記反應",t.outcomes,source(t,P),true);
-      return `<dl>${body}</dl>${herbal ? `<p class="cb-source">${unverified ? label("Issuance unverified — not a confirmed order", "是否開立未核實，不視為已開處方") : label("Historical record — current use unknown", "歷史記錄，目前是否服用未確認")}</p>` : ""}`;
-    };
+    const herbalRecord = (visit, unverified = false) => visit ? `<dl>${row("Recorded prescription", "原記方藥",visit.formulaHerbs || [...arr(visit.formulaLinks),...arr(visit.herbLinks)],source(visit,P))}</dl><p class="cb-source">${unverified ? label("Issuance unverified — not a confirmed order", "是否開立未核實，不視為已開處方") : label("Historical record — current use unknown", "歷史記錄，目前是否服用未確認")}</p>` : "";
     const quick = s.quick;
     const asks = (quick?.ask || D.ask).filter((a) => a.kind !== "preceptor" && !String(a.source || "").includes("下次計畫"));
     const isPriority = (a) => a.level === "high" || a.level === "flag" || a.kind === "ask_meds";
     // Keep the canonical quick review order. Add existing detailed safety rows only where
     // the quick projection does not already cover them, including family/negation sources.
-    const watch = arr(quick?.watch).map((w) => ({...w, level: ["point_flag", "problem", "flag"].includes(w.kind) ? "high" : "mention"}));
+    const watch = arr(quick?.watch).map((w) => {
+      const mention = w.kind === "mention" ? s.attention.find((a) => a.level === "mention" && w.text === `確認:${a.label}`) : null;
+      return {...w, snippet: mention?.snippet, level: ["point_flag", "problem", "flag"].includes(w.kind) ? "high" : "mention"};
+    });
     const cautions = [...s.attention, ...D.problems, ...D.herbs.filter((a) => a.level === "high")];
     const extraCautions = cautions.filter((a) => !(watch.some((w) => w.text === (a.text || a.label)) || (a.kind === "point_flag" && watch.some((w) => w.kind === "point_flag")) || (a.level === "mention" && watch.some((w) => w.kind === "mention" && w.text === `確認:${a.label}`))));
     const priority = [...watch, ...extraCautions.filter(isPriority), ...asks.filter(isPriority)];
@@ -73,6 +82,7 @@
     const originalVisits = [...v.history, ...v.unknownDate];
     return `<div class="clinical-brief" data-cb-mode="${esc(o.mode || "both")}" data-cb-depth="quick">
       ${safety}
+      ${acupunctureHtml(v.acupuncture,P,o)}
       <div class="cb-reading-modes" role="group" aria-label="Reading depth 閱讀層級">
         <button type="button" class="ghost" data-cb-set="quick" aria-pressed="true">${label("Quick Brief", "快速重點")}</button>
         <button type="button" class="ghost" data-cb-set="clinical" aria-pressed="false">${label("Clinical Brief", "臨床摘要")}</button>
@@ -83,16 +93,15 @@
         ${section("02","Biomedical diagnosis","西醫診斷",row("Recorded diagnosis","原記診斷",c.westernConditions,current) || row("Visit diagnosis links","就診診斷連結",n.westernConditionLinks,src) ? `<dl>${row("Recorded diagnosis","原記診斷",c.westernConditions,current)}${row("Visit diagnosis links","就診診斷連結",n.westernConditionLinks,src)}</dl>` : "")}
         ${section("03","TCM diagnosis","中醫診斷與辨證",[c.easternDiseases,c.tcmPatterns,n.tcmPattern,n.tcmPatternSelections,n.treatmentPrinciple].some(has) ? `<dl>${row("TCM disease","中醫病名",c.easternDiseases,current)}${row("Working pattern","病例證型",c.tcmPatterns,current)}${row("Visit pattern","就診辨證",n.tcmPattern || n.tcmPatternSelections,src)}${row("Treatment principle","治則",n.treatmentPrinciple,src)}</dl>` : "")}
       </div>
-      ${section("04","Latest acupuncture treatment","最近針灸治療",treatment(v.acupuncture,false))}
-      ${section("05","Latest herbal record","最近中藥紀錄",treatment(v.rx,true) + treatment(v.unverifiedRx,true,true))}
-      ${section("06","Today's focus","本次重點與問診",`<dl>${row("Recorded follow-up","原記追蹤事項",n.followUp,src)}</dl>${otherAsks.length ? `<p class="cb-source">${label("Existing rule-based prompts — verify before use", "既有規則提示，使用前請核對")}</p>${list(otherAsks)}` : !n.followUp && !asks.length ? `<p class="cb-empty">${label("No follow-up questions recorded","未記載追蹤問題")}</p>` : ""}`)}
+      ${section("04","Latest herbal record","最近中藥紀錄",herbalRecord(v.rx) + herbalRecord(v.unverifiedRx,true))}
+      ${section("05","Today's focus","本次重點與問診",`<dl>${row("Recorded follow-up","原記追蹤事項",n.followUp,src)}</dl>${otherAsks.length ? `<p class="cb-source">${label("Existing rule-based prompts — verify before use", "既有規則提示，使用前請核對")}</p>${list(otherAsks)}` : !n.followUp && !asks.length ? `<p class="cb-empty">${label("No follow-up questions recorded","未記載追蹤問題")}</p>` : ""}`)}
       <div data-cb-extra>
-        ${section("07","History & examination","病史與檢查",background + objective)}
+        ${section("06","History & examination","病史與檢查",background + objective)}
         ${v.last && (n.plan || n.advice || n.ifIneffectivePlan) ? `<details class="cb-full"><summary>${label("Prior plan and advice", "前次計畫與醫囑")}</summary><dl>${row("Plan","原記計畫",n.plan,src)}${row("Advice","原記醫囑",n.advice,src)}${row("If ineffective","若無效原記備案",n.ifIneffectivePlan,src)}</dl></details>` : ""}
         <p class="cb-language-note">${label("Original clinical text preserved · translations shown when verified", "保留臨床原文；缺可靠對照時不補譯")}</p>
       </div>
       <div data-cb-record>
-        ${section("08","Visit records and reasoning","就診原文與推理",originalVisits.length ? originalVisits.map((visit)=>`<div class="cb-record-visit"><h5>${esc(source(visit,P) || "Undated · 未填日期")}</h5>${fullSource(visit)}</div>`).join("") : "")}
+        ${section("07","Visit records and reasoning","就診原文與推理",originalVisits.length ? originalVisits.map((visit)=>`<div class="cb-record-visit"><h5>${esc(source(visit,P) || "Undated · 未填日期")}</h5>${fullSource(visit)}</div>`).join("") : "")}
       </div>
     </div>`;
   }
@@ -120,7 +129,7 @@
       return duplicate ? {...r,dupOf:r.caseId,caseId:""} : r;
     });
   }
-  const api = {build,render,fullSource,label,reviewSchedule,resolveScheduleRows};
+  const api = {build,render,acupunctureHtml,fullSource,label,reviewSchedule,resolveScheduleRows};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AcuTingClinicalBriefUI = api;
 })(typeof window !== "undefined" ? window : globalThis);
