@@ -16,6 +16,13 @@ Ting:「架構最重要就是中醫診斷 跟針灸穴位治療」「所以病�
 - **未做**:學習層、交接檔 `learning`、匯入器擋未知欄位;既有 CPT / 保險資訊怎麼處理等 Ting 決定。
 
 ---
+# 2026-12-09 — Clinical Intelligence 與 Ocean Flow 2.0
+
+- 初始基底 `027b3581`，同步 Claude 速查至 `0851949f`。共用摘要新增 3 種閱讀層級。安全提醒原文與最近針灸上移，手機病例／診前各有一鍵捷徑。
+- 接既有 SOAP 場域設定、病例 C1、月誌 C3，補半年方藥排除數及交接原始欄位預覽。`validate-preshift: 180 PASS / 0 FAIL`、`validate-phase-c: 83 PASS / 0 FAIL`。
+- 8 個虛構病例，病例與診前行動版各按 1 次進到最近用穴，SOAP 按 1 次跳到本次用穴欄。正式資料變更 0。
+- 核對依據、測量限制及 Claude 提案清單見 [Ocean Flow 2.0 驗收](docs/ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md) 與[匯入標準](docs/ACUTING_CLINICAL_IMPORT_STANDARD.md)。
+- 分支 `codex/clinical-ocean-flow-v2`，等待 Ting 核准本次部署。
 
 # 2026-12-09(下午)— 診前單速查(第一期)疊在 Ocean Flow 版面上 + 修穴位重複;拿掉 6 診沒確認處方的連結
 

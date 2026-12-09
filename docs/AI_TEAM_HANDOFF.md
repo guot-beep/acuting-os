@@ -19,6 +19,11 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-09 Ocean Flow 2.0 分支交接
+
+- `codex/clinical-ocean-flow-v2` 基於 `0851949f`（整合 Claude 速查，保留班表複習、風險順序與穴位別名去重），新增三層閱讀、警示／用穴首層、SOAP 場域捷徑與 Phase C 病例比較／月誌雙向。正式發布仍以 Ting 本次核准為準。
+- [分支驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md) 與[臨床匯入標準](ACUTING_CLINICAL_IMPORT_STANDARD.md)供 Claude 接手。優先核對既有用穴只混在計畫欄、Provider 與 Set 來源、未確認開立方藥及原文對照。任何 schema 變動集中於 Claude 的契約提案。
+
 ## 1. 分工(Ting 2026-12-02 定)
 
 ```
