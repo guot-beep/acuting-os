@@ -201,7 +201,8 @@ check("normalizeSoapNote:examFindings / referralDecision 有白名單", /examFin
 const carry = grab("soapCarryForwardFields");
 check("carry-forward:檢查結果與轉診決定不沿用到下一診", !/examFindings|referralDecision/.test(carry));
 const psui = fs.readFileSync(path.join(ROOT, "js/preshift-ui.js"), "utf8");
-check("preshift-ui.js:有把 examQuestions 傳給 summarizeCase", /examQuestions:\s*\(last\)/.test(psui));
+const briefUI = fs.readFileSync(path.join(ROOT, "js/clinical-brief-ui.js"), "utf8");
+check("診前單透過共用摘要傳入 examQuestions", /clinicalBriefView\(c, date, true\)/.test(psui) && /examQuestions:\s*\(last\)/.test(app) && /P\.summarizeCase\(scoped, \{\.\.\.o\.summaryOptions/.test(briefUI));
 
 console.log(`validate-exam-render: ${fail ? "FAIL" : "PASS"} (${pass} PASS / ${fail} FAIL)`);
 process.exit(fail ? 1 : 0);
