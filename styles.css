@@ -9151,23 +9151,6 @@ details.soap-previous-visit { display: block; }
 }
 
 /* 診前卡速查(2026-12-09):三分鐘看完 —— 需要注意 → 主要症狀 → 上次治療 → 今天要問(Codex 之後可以重做樣式) */
-.ps-q { display: grid; gap: 0.5rem; }
-.ps-q section { display: grid; gap: 0.2rem; }
-.ps-q h5 { margin: 0; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
-.ps-q p { margin: 0; font-size: 0.9rem; line-height: 1.45; }
-.ps-q p > b { color: var(--muted); font-weight: 700; font-size: 0.78rem; margin-right: 0.35rem; }
-.ps-q-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
-.ps-q-list li { display: grid; gap: 0.05rem; font-size: 0.9rem; line-height: 1.4; }
-.ps-q-list small, .ps-q .ps-src { color: var(--muted); font-size: 0.72rem; }
-.ps-q-watch.has-watch { background: #f6e3da; border-radius: 8px; padding: 0.4rem 0.55rem; }
-.ps-q-watch.has-watch h5 { color: var(--warn); }
-.ps-q-none { color: var(--muted); font-size: 0.8rem; margin: 0; }
-.ps-q-sets { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-.ps-q-sets th { text-align: left; white-space: nowrap; vertical-align: top; color: var(--muted); font-weight: 600; font-size: 0.78rem; padding: 0.2rem 0.6rem 0.2rem 0; }
-.ps-q-sets td { white-space: pre-wrap; padding: 0.2rem 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
-.ps-q-more > summary, .ps-more > summary { cursor: pointer; font-size: 0.8rem; color: var(--muted); }
-.ps-more { border-top: 1px dashed var(--line); padding-top: 0.35rem; }
-.ps-more[open] { display: grid; gap: 0.45rem; }
 .ps-review { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.8rem; display: grid; gap: 0.35rem; }
 .ps-review h4 { margin: 0; font-size: 0.95rem; }
 .ps-review h4 small { font-weight: 400; color: var(--muted); font-size: 0.76rem; }
@@ -9175,4 +9158,32 @@ details.soap-previous-visit { display: block; }
 .ps-review-table td, .ps-review-table th { padding: 0.15rem 0.6rem 0.15rem 0; text-align: left; vertical-align: top; }
 .ps-kw { display: inline-block; background: #f6e3da; color: var(--warn); border-radius: 999px; padding: 0 0.5rem; margin: 0 0.25rem 0.2rem 0; font-size: 0.8rem; }
 .ps-review-pick { min-height: 0 !important; padding: 0 0.3rem; font-weight: 700; }
-@media print { .ps-more:not([open]) { display: none; } .ps-review-pick { padding: 0; } }
+/* Clinical Ocean Flow 2.0: progressively reveal detail within one reading surface. */
+.clinical-brief[data-cb-depth="quick"] [data-cb-extra],
+.clinical-brief:not([data-cb-depth="full"]) [data-cb-record] { display: none; }
+.cb-safety { border-left: 3px solid var(--warn); background: var(--paper); padding: .85rem 1rem; margin: .75rem 0; }
+.cb-safety h4 { margin: 0 0 .5rem; font: 700 1rem/1.5 var(--sans); }
+.cb-safety .cb-guidance li { margin: .3rem 0; padding: .4rem .6rem; }
+.cb-safety .cb-guidance li strong { display: inline-block; margin-right: .35rem; }
+.cb-reading-modes, .soap-site-focus { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem 0 .9rem; }
+.cb-reading-modes > button, .soap-site-focus > button { min-height: 44px; box-shadow: none; }
+.cb-reading-modes > button[aria-pressed="true"] { color: var(--ink); background: var(--paper); border-color: var(--accent); }
+.cb-reading-modes > button .cb-zh { display: block; margin-left: 0; font-size: .82rem; }
+.clinical-brief[data-cb-mode="en"] .cb-reading-modes .cb-zh { display: none; }
+.cb-record-visit { padding: .75rem 0 .25rem; }
+.cb-record-visit h5 { margin: .25rem 0; color: var(--ink); }
+.soap-site-focus[hidden] { display: none; }
+.soap-site-focus > strong { flex-basis: 100%; }
+.handoff-review-counts { margin: .8rem 0; }
+.handoff-what pre.cb-original { font-family: var(--mono, monospace); max-height: 20rem; overflow: auto; max-width: 100%; }
+@media (max-width: 600px) {
+  .cb-reading-modes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
+  .cb-reading-modes button { padding-inline: .25rem; white-space: normal; }
+}
+@media print {
+  #preshiftApp .cb-reading-modes, #preshiftApp [data-cb-record] { display: none !important; }
+  #preshiftApp .clinical-brief [data-cb-extra] { display: revert !important; }
+  #preshiftApp .clinical-brief .cb-row[data-cb-extra], #preshiftApp .clinical-brief .cb-diagnoses[data-cb-extra] { display: grid !important; }
+}
+
+.clinical-brief:not([data-cb-depth="quick"]) [data-cb-quick] { display: none; }

@@ -181,9 +181,10 @@ const fictional = {
 const originalFictional = JSON.stringify(fictional);
 const view = Brief.build(fictional,{date:D,before:true,unconfirmedRx:(v)=>v.includes("not verified")},P);
 const brief = Brief.render(view,{fullSource:true});
-check("歷史診前不包含當日、未來、無效日期；當日仍能編輯", view.last.visitDate === "2026-01-03" && view.dayVisits.length === 1 && view.unknownDate.length === 2 && !/FUTURE|SAME DAY|INVALID/.test(brief));
+check("歷史診前不包含當日、未來、無效日期；當日仍能編輯", view.last.visitDate === "2026-01-03" && view.dayVisits.length === 1 && view.unknownDate.length === 2 && !/FUTURE|SAME DAY/.test(brief) && !brief.split("<div data-cb-record>")[0].includes("INVALID") && brief.split("<div data-cb-record>")[1].includes("INVALID"));
 check("針灸與方藥獨立日期，未核實方藥清楚註記", view.acupuncture.visitDate === "2026-01-03" && view.rx.visitDate === "2026-01-01" && /Issuance unverified/.test(brief) && brief.includes(fictional.soapNotes[4].formulaHerbs));
-check("安全提醒在主摘要，有原始來源並保持病例不變", brief.includes("Fixture safety flag") && brief.includes("安全旗標") && JSON.stringify(fictional) === originalFictional);
+check("首屏顯示警示原文及來源，且日期與病例不變", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Quick Brief") && brief.includes("安全旗標") && JSON.stringify(fictional) === originalFictional);
+check("共用摘要提供三層閱讀，完整原文進階揭露", ["quick","clinical","full"].every((mode) => brief.includes(`data-cb-set="${mode}"`)) && /data-cb-record/.test(brief));
 check("保留四組與重複穴位、分數零、完整評估並逸出原文", brief.includes("Set 1: A\nSet 2: B\nSet 3: A\nSet 4: &lt;unknown&gt;") && brief.includes("0 /10") && brief.includes("A".repeat(250)) && !brief.includes("<unknown>"));
 check("列印展開原文並恢復畫面；兩種列印入口共用瀏覽器事件", /beforeprint/.test(uiSrc) && /afterprint/.test(uiSrc) && /window\.print\(\)/.test(uiSrc));
 check("只有今天才標「下一位」(第一位還沒勾完成的)", /date === today\(\) \? \(\(entries\.find\(\(e\) => !e\.done\)/.test(uiSrc));
@@ -273,10 +274,10 @@ check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:ra
   check("上次看診只取醫師名字(Provider: … · Location: … → 名字)", sp.quick.provider === "Dr. Fictional", sp.quick.provider);
   const fresh = P.summarizeCase({ id: "c.new", chiefComplaint: "虛構腰痛", soapNotes: [] }, { today: D });
   check("初診:沒有上次治療、主要症狀用主訴", fresh.quick.treatment === null && fresh.quick.symptoms.cc === "虛構腰痛");
-  check("畫面:卡片最上面是速查,Codex 的 01–07 摘要整段收進「完整資料」(不刪)", /function quickHtml/.test(uiSrc) && /\$\{quickHtml\(s\)\}\s*<details class="ps-more">[^\n]*完整資料[^\n]*\n\s*\$\{AcuTingClinicalBriefUI\.render\(view/.test(uiSrc) && /<\/details>\n\s*\$\{dayVisits\.length/.test(uiSrc));
-  check("列印:速查全部攤開,「完整資料」維持收起", /querySelectorAll\("#preshiftApp \.ps-card details"\)\]\.filter\(\(d\)=>!d\.closest\("\.ps-more"\)\)/.test(uiSrc));
+  check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /AcuTingClinicalBriefUI\.render\(view/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
+  check("列印展開速查內容並略過完整原文", /filter\(\(d\)=>!d\.closest\("\[data-cb-record\]"\)\)/.test(uiSrc));
   check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
-  check("畫面:上次治療標明「不是今天的處方」", /不是今天的處方/.test(uiSrc));
+  check("既有一分鐘複習仍區分歷史治療與當日處方", /不是今天的處方/.test(uiSrc));
 }
 // ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
 const ES = CS.emptyCaseSections;

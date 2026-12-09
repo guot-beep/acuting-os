@@ -9925,6 +9925,7 @@ function renderHandoffPanel() {
     <p class="code-mig-note">只會<b>新增</b> SOAP;既有病例的欄位不改,只補空白(每筆可取消)。交接檔的代號只是候選,在系統裡找到才接上;
       沒代號的病人:是既有病人就填他的病人編號(或唯一的顯示代號);新病人填顯示代號(例 <code>AQZ</code>),再勾「建立新病人」—— 系統會給他一個永久編號。同一天已有 SOAP 的預設不匯。</p>
     ${resultHtml}
+    <p class="handoff-review-counts cb-source" data-ho-review role="status"></p>
     <div class="handoff-rows">${items.map((it) => {
       const d = it.display || {};
       return `
@@ -9932,6 +9933,9 @@ function renderHandoffPanel() {
         <div class="handoff-what">
           <strong>${escapeHtml(d.label || it.ref)} · ${escapeHtml(it.note ? (it.note.visitDate || "日期未填") : "只補標註")}</strong>
           <span>${escapeHtml(d.title || (it.newCase && it.newCase.caseTitle) || "")}</span>
+          <details class="cb-full"><summary>Source fields · 交接檔原始欄位</summary>
+            <pre class="cb-original">${escapeHtml(JSON.stringify(it.note || it.labels || {}, null, 2))}</pre>
+          </details>
           ${d.flags ? `<small class="handoff-flag">⚑ ${escapeHtml(d.flags)}</small>` : ""}
         </div>
         <label class="handoff-code">代號<input type="text" autocomplete="off" spellcheck="false" data-ho-code="${escapeAttribute(it.ref)}"
@@ -10012,6 +10016,13 @@ function syncHandoffStatus() {
   const apply = panel.querySelector("[data-ho-apply]");
   const summary = panel.querySelector("[data-ho-summary]");
   const backup = panel.querySelector("[data-ho-backup]");
+  const review = panel.querySelector("[data-ho-review]");
+  if (review) {
+    const duplicates = plan.rows.filter((r) => r.sameDate || r.status === "already_imported").length;
+    const identity = plan.rows.filter((r) => ["ambiguous","needs_code","code_not_found"].includes(r.status)).length;
+    const dates = handoffDoc.items.filter((item) => item.note && !item.note.visitDate).length;
+    review.textContent = `Review · 核對：同日或已匯入 ${duplicates} · 待確認身分 ${identity} · 原檔無就診日期 ${dates}`;
+  }
   const nAppend = plan.toApply.filter((r) => r.status === "append").length;
   const nNew = plan.toApply.filter((r) => r.status === "new_patient").length;
   const nLabels = plan.toApply.filter((r) => r.status === "labels").length;
@@ -10435,9 +10446,9 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
     }
   }, P);
 }
-function clinicalBriefHtml(item, date = localDateISO(), before = false, fullSource = false) {
+function clinicalBriefHtml(item, date = localDateISO(), before = false) {
   return window.AcuTingClinicalBriefUI.render(clinicalBriefView(item, date, before), {
-    fullSource, metricLabel: outcomeMetricPanelLabel,
+    examView: renderSoapExamView, metricLabel: outcomeMetricPanelLabel,
     prepostView: (note) => window.AcuTingPrePostUI?.view(note) || ""
   });
 }
@@ -12249,6 +12260,47 @@ function soapCarryForwardFields(prevNote) {
   return out;
 }
 
+// Phase C2 display preferences apply after the form is hydrated. No fields are rewritten.
+function applySoapSitePresentation(item) {
+  const api = window.AcuTingSoapSiteModes;
+  const host = document.getElementById("soapSiteFocus");
+  if (!api || !host) return;
+  const mode = api.modeFor(item);
+  host.replaceChildren();
+  host.hidden = !mode.emphasize.length || !!mode.handledBy;
+  if (host.hidden) return;
+  const targets = new Map();
+  for (const key of new Set([...mode.open, ...mode.emphasize])) {
+    const spec = api.SECTIONS[key];
+    const field = spec.field && soapForm.elements.namedItem(spec.field);
+    const target = spec.id ? soapForm.querySelector(`#${CSS.escape(spec.id)}`)
+      : field?.closest ? field.closest(spec.collapsible ? "details" : "label")
+      : soapForm.querySelector(`[data-nav-label="${CSS.escape(spec.navLabel || "")}"]`);
+    if (target) targets.set(key,target);
+  }
+  for (const key of mode.open) {
+    const target = targets.get(key);
+    if (target?.tagName === "DETAILS") target.open = true;
+  }
+  const title = document.createElement("strong");
+  title.textContent = mode.site === "bastyr" ? "Bastyr clinic · 診所重點" : "Preceptor visit · 跟診重點";
+  host.append(title);
+  const labels = {exam:"Examination · 理學檢查",dxFlags:"Diagnosis and safety · 診斷與安全",carry:"Prior treatment · 前次治療",supervisorQuestion:"Supervisor and referral · 督導與轉介"};
+  for (const key of mode.emphasize) {
+    const target = targets.get(key);
+    if (!target) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = key === mode.focus ? "soap-site-primary" : "ghost";
+    button.textContent = labels[key] || api.SECTIONS[key].zh;
+    button.addEventListener("click", () => {
+      if (target.tagName === "DETAILS") target.open = true;
+      target.scrollIntoView({ block: "start" });
+    });
+    host.append(button);
+  }
+}
+
 function openSoapEditor(note = null) {
   const activeCase = clinicalCases.find((item) => item.id === selectedCaseId);
   if (!activeCase) {
@@ -12409,6 +12461,7 @@ function openSoapEditor(note = null) {
   }
   // 週期區的 hidden 在上面依 sex 決定,導航必須在那之後畫,否則男性病例的
   // 導航會出現一個跳不到任何地方的「週期」晶片。
+  applySoapSitePresentation(activeCase);
   renderFormSectionNav(soapForm, soapSectionNav);
   soapDialog.showModal();
   if (soapForm.sectionNavMark) soapForm.sectionNavMark();

@@ -451,7 +451,7 @@
     const resolve = rxResolver();
     const cases = typeof clinicalCases !== "undefined" ? clinicalCases : [];
     const col = R.collectVisits(cases, { from: range.from, to: range.to, today: t, excludeSites: ["home"], resolve, nameOf: resolve && resolve.nameOf });
-    return { R, t, S, range, cases, visits: col.visits, undated: col.undated, mix: R.caseMix(col.visits), sum: R.summarizeRx(col.visits, inv.settings.rxReview),
+    return { R, t, S, range, cases, visits: col.visits, undated: col.undated, unconfirmed: col.unconfirmed, mix: R.caseMix(col.visits), sum: R.summarizeRx(col.visits, inv.settings.rxReview),
       plan: R.inventoryPlan(H, inv, t, inv.settings.rxReview), rem: R.reminderState(inv.settings.rxReview, t) };
   }
   // 這個分頁算的是任意病歷;算到一半出錯時只壞這一頁、大聲說原因 —— 不能讓整個藥櫃停在「載入中…」(2026-11-14 實測過一次)
@@ -464,7 +464,7 @@
   }
   function reviewHtmlInner() {
     if (!RXP()) return `<section class="hi-panel hi-error"><b>半年回顧模組沒載到</b><p class="hi-hint">重新整理頁面。</p></section>`;
-    const { R, t, S, range, cases, visits, undated, mix, sum, plan, rem } = reviewData();
+    const { R, t, S, range, cases, visits, undated, unconfirmed, mix, sum, plan, rem } = reviewData();
     const remText = rem.due
       ? (rem.firstTime ? "還沒做過半年回顧。看完按最下面的「我看過了」,半年後系統會再提醒。" : `已到半年(上次 ${esc(S.lastReviewedAt)})。看完按「我看過了」。`)
       : `上次看過 ${esc(S.lastReviewedAt)},下次提醒 ${esc(rem.nextDue)}(還有 ${rem.daysLeft} 天)。`;
@@ -507,6 +507,7 @@
         <tr><th>接觸的病人</th><td class="num">${mix.patients}</td><th>就診次數</th><td class="num">${mix.visits}</td></tr>
         <tr><th>有開藥的病人</th><td class="num">${mix.prescribedPatients}</td><th>有開藥的就診</th><td class="num">${mix.prescribedVisits}</td></tr>
       </tbody></table></div>
+      ${unconfirmed ? `<p class="hi-hint">Unverified issuance excluded · ${unconfirmed} 診病歷標明尚未確認開立，未計入處方統計。</p>` : ""}
       ${undated ? `<p class="hi-hint">另有 ${undated} 筆 SOAP 沒有就診日期,沒算進任何期間(不拿建立日期頂替 —— 那是匯入那天,不是看診那天)。補上就診日期就會算。</p>` : ""}
       <div class="hi-two">
         <div><h3>看診地點</h3>${distRows(mix.bySite, siteLabel)}<h3>年齡</h3>${distRows(mix.byAge, (k) => k)}</div>
