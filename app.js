@@ -9354,6 +9354,7 @@ function renderPatientDetail(row) {
     </div>
     ${renderPatientConflictsHtml(patient)}
     ${renderPatientCaseListHtml(sortedCases)}
+    ${sortedCases.map((c)=>`<details class="cb-full"><summary>Clinical summary · 病例摘要 — ${escapeHtml(c.caseTitle || "Untitled")}</summary>${clinicalBriefHtml(c)}</details>`).join("")}
     ${renderPatientSafetyRollupHtml(cases)}
     ${renderPatientAgentLedgerHtml(cases)}
   `;
@@ -10400,6 +10401,47 @@ function renderVisitBrief(item, notesDesc) {
     </div>`;
 }
 
+// Presentation adapter only: existing clinical rules and storage are unchanged.
+function clinicalBriefView(item, date = localDateISO(), before = false) {
+  const P = window.AcuTingPreshift;
+  return window.AcuTingClinicalBriefUI.build(item, { date, before,
+    unconfirmedRx: window.AcuTingAutoLink?.unconfirmedRx,
+    summaryOptions: {
+      today: date,
+      caseSearch: window.AcuTingCaseSearch,
+      // 「可能遇到的問題」只引用知識庫穴位卡自己的注意事項(中文 + 英文都看)
+      pointCautions: (code) => {
+        const list = typeof points !== "undefined" && Array.isArray(points) ? points : [];
+        const p = list.find((x) => String(x.code || "").toUpperCase() === code);
+        if (!p) return "";
+        const en = Array.isArray(p.pointCautionsEn) ? p.pointCautionsEn.join("\n") : String(p.pointCautionsEn || "");
+        return [p.cautions, en].filter(Boolean).join("\n");
+      },
+      metricLabel: (id) => (typeof outcomeMetricPanelLabel === "function" ? outcomeMetricPanelLabel(id) : String(id).replace(/^metric\./, "")),
+      formulaName: (id) => (typeof resolveFormulaName === "function" ? resolveFormulaName(id) : id),
+      // D38 交互檢查:目前用藥 × 上次處方。模組或知識庫沒載入 → 回 null,診前單只剩文字比對(不假裝比對過)。
+      interactionCheck: (item, last) => {
+        const IC = window.AcuTingInteractionCheck, K = globalThis.ACUTING_KNOWLEDGE;
+        if (!IC || !K) return null;
+        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [] });
+      },
+      // D38 第 1 期:上次陽性檢查 / 紅旗組合 → 本次要問。模組沒載入 → 回 [],這段不出現。
+      examQuestions: (last) => {
+        const EC = window.AcuTingExamCheck, K = globalThis.ACUTING_KNOWLEDGE;
+        if (!EC || !K || !last) return [];
+        return EC.previsitQuestions(K, last);
+      },
+
+    }
+  }, P);
+}
+function clinicalBriefHtml(item, date = localDateISO(), before = false, fullSource = false) {
+  return window.AcuTingClinicalBriefUI.render(clinicalBriefView(item, date, before), {
+    fullSource, metricLabel: outcomeMetricPanelLabel,
+    prepostView: (note) => window.AcuTingPrePostUI?.view(note) || ""
+  });
+}
+
 function renderClinicalCaseDetail(item) {
   if (!item) {
     caseDetail.innerHTML = `
@@ -10427,7 +10469,6 @@ function renderClinicalCaseDetail(item) {
     emptySec.meds ? `<button class="ghost" type="button" id="addAgentExposureInline">+ 用藥與補充劑</button>` : "",
     emptySec.env ? `<button class="ghost" type="button" id="addEnvironmentalExposureInline">+ 環境暴露</button>` : "",
     emptySec.outcome ? `<span class="case-notyet-item" title="在 SOAP 的「數值指標」填分數後,這一區會出現">成效追蹤</span>` : "",
-    emptySec.notes ? `<span class="case-notyet-item" title="在今日診前單寫心得後,這一區會出現">心得</span>${window.AcuTingPreshiftUI && AcuTingPreshiftUI.caseQuickAddHtml ? AcuTingPreshiftUI.caseQuickAddHtml(item) : ""}` : "",
   ].filter(Boolean);
   const notYetHtml = notYet.length ? `<div class="case-notyet" aria-label="尚未記錄的區塊"><small>尚未記錄</small>${notYet.join("")}</div>` : "";
 
@@ -10445,72 +10486,60 @@ function renderClinicalCaseDetail(item) {
         <button type="button" id="addSoapInline" title="新增一筆 SOAP;日期預設今天,可帶入上次治療">+ 今天就診 New visit</button>
       </div>
     </div>
-    <nav class="case-jump" aria-label="跳到病歷段落">
-      <button type="button" class="ghost" data-case-jump="caseSecKey">重點</button>
-      <button type="button" data-case-jump="caseSecSoap">就診紀錄 SOAP · ${notes.length}</button>
-      <button type="button" class="ghost" data-case-jump="caseSecInfo">病例資料</button>
-      <button type="button" class="ghost" data-case-jump="caseSecAnalysis">分析與追蹤</button>
-      ${item.caseHighlight === "important" ? `<button type="button" class="ghost" data-case-jump="caseSecDeepStudy">★ 深入研究</button>` : ""}
-      ${emptySec.outcome ? "" : `<button type="button" class="ghost" data-case-jump="caseSecOutcome">成效追蹤</button>`}
-      ${emptySec.meds ? "" : `<button type="button" class="ghost" data-case-jump="caseSecMeds">用藥</button>`}
-      ${emptySec.notes ? "" : `<button type="button" class="ghost" data-case-jump="caseSecPreshiftNotes">心得</button>`}
+    <nav class="case-jump case-primary-nav" aria-label="Case sections 病例區域">
+      <button type="button" class="ghost" data-case-jump="caseSecKey">Overview <small>病例總覽</small></button>
+      <button type="button" class="ghost" data-case-jump="caseSecSoap">Visit History <small>歷史 SOAP · ${notes.length}</small></button>
+      <button type="button" class="ghost" data-case-jump="caseSecLearning">Clinical Learning <small>中西醫臨床學習</small></button>
+      <button type="button" class="ghost" data-case-jump="caseSecMyNotes">My Notes <small>臨床心得</small></button>
     </nav>
     ${renderPatientHeaderBar(item)}
-    ${renderCaseKeyCard(item)}
-    ${renderVisitBrief(item, notes)}
-    ${/* 就診紀錄(2026-12-01 版面):最常看的,從頁尾搬到重點卡下面 */""}
-    <div class="timeline-head" id="caseSecSoap">
-      <strong>就診紀錄 SOAP</strong>
-      <small class="timeline-date">${notes.length} 診</small>
-    </div>
-    <div class="soap-timeline">
-      ${notes.length ? notes.map(renderSoapNoteCard).join("") : `<div class="case-empty">尚未有 SOAP note。點「+ 今天就診」開始第一診。</div>`}
-    </div>
-    <div class="timeline-head case-sec-head"><strong>病例資料</strong></div>
-    ${/* 病例資料:有填的才佔一格,沒填的收成一行「未填:…」(修正:2026-12-01「Hide empty sections」——
-         手機上 12 格大多是「—」)。沒填 ≠ 沒有:所以明寫「未填」,不是直接消失。
-         病程 = 發病時間 / 病程 / 病程型態合成一行(它們本來就一起讀)。 */""}
-    ${(() => {
-      const rows = [
-        ["主訴 Chief complaint", item.chiefComplaint],
-        ["基本 Demographics", [item.sex, (item.birthYearMonth || (item.birthYear ? String(item.birthYear) : "")), item.occupation].filter(Boolean).join(" · ")],
-        ["目前主證型 Working pattern", item.tcmPatterns.join("、")],
-        ["病程 Course", [formatOnsetApprox(item.onsetApprox), CHRONICITY_LABELS[item.chronicity] || item.chronicity, COURSE_PATTERN_LABELS[item.coursePattern] || item.coursePattern].filter(Boolean).join(" · ")],
-        ["就診目標 Goals", item.goals],
-        ["現病史 HPI", item.historyPresent],
-        ["既往史 PMH", item.pastHistory],
-        ["月經/婦科史 OB-Gyn", item.menstrualObHistory],
-        ["生活習慣 Lifestyle", item.lifestyle],
-        ["過敏 Allergies", item.allergies],
-        ["目前用藥 Meds", item.currentMeds],
-        ["西醫診斷 Western Dx", item.westernConditions.join("、")],
-      ];
-      const has = rows.filter(([, v]) => String(v || "").trim());
-      const missing = rows.filter(([, v]) => !String(v || "").trim()).map(([k]) => k.split(" ")[0]);
-      return `<div class="clinical-mini-grid" id="caseSecInfo">${has.map(([k, v]) => `<div><small>${escapeHtml(k)}</small><span>${escapeHtml(v)}</span></div>`).join("")}</div>
-        ${missing.length ? `<div class="case-info-missing"><small>未填</small> ${escapeHtml(missing.join("、"))} <button type="button" class="ghost" data-case-edit-missing>填寫</button></div>` : ""}`;
-    })()}
-    ${renderCaseTags(item)}
-    ${notYetHtml}
-    <span class="case-jump-anchor" id="caseSecMeds"></span>
-    ${/* 用藥與交互檢查是安全資訊:不收進「分析」,留在病例資料下面一直看得到 */""}
-    ${renderInteractionCheckCard(item)}
-    ${emptySec.meds ? "" : renderAgentExposuresPanel(item)}
-    ${emptySec.env ? "" : renderEnvironmentalExposuresPanel(item)}
-    ${/* 藥櫃(D36):只有看診地點「自家」的病例會出現(Bastyr / 外部診所走他們的藥房) */""}
-    ${window.AcuTingHerbInventoryUI ? AcuTingHerbInventoryUI.caseRxHtml(item) : ""}
-    ${/* 分析與追蹤(2026-12-01 版面):上次以來 / 照護完整度 / 成效 / 泳道 / 時間軸 —— 大多是空的或偶爾看,收成一個可展開區 */""}
-    <details class="case-analysis" id="caseSecAnalysis"${window.__caseAnalysisOpen ? " open" : ""}>
-      <summary><strong>分析與追蹤</strong><small>上次以來 · 照護完整度 · 成效追蹤 · 病程泳道 · 時間軸</small></summary>
-      ${item.caseHighlight === "important" ? "" : renderCaseReflection(item)}
-      ${renderCareReadinessPanel(item, notes)}
-      ${emptySec.outcome ? "" : `<span class="case-jump-anchor" id="caseSecOutcome"></span>${renderOutcomeTrackingPanel(item)}`}
-      ${renderCaseSwimlanes(item, [...notes].reverse())}
-      ${renderCaseTimeline(notes)}
-    </details>
-    ${renderDeepStudyPanel(item)}
-    ${/* 診前單心得(2026-11-20):Ting 在今日診前單寫的心得,帶時間排在病例最後面(只讀,存在診前單那一本) */""}
-    ${window.AcuTingPreshiftUI ? AcuTingPreshiftUI.caseNotesHtml(item) : ""}
+    <section class="case-region" id="caseSecKey" aria-label="Overview 病例總覽">
+      <h3 class="case-region-title">Overview <small>病例總覽</small></h3>
+      ${[item.sex,item.birthYearMonth || item.birthYear,item.occupation].some(Boolean) ? `<p class="cb-source">Patient profile · 病人資料 <strong>${escapeHtml([item.sex,item.birthYearMonth || item.birthYear,item.occupation].filter(Boolean).join(" · "))}</strong></p>` : ""}
+      ${clinicalBriefHtml(item)}
+      <details class="cb-full" id="caseSecInfo"><summary>Patient profile <span lang="zh-Hant">完整病例資料</span></summary>
+        <dl class="cb-profile">${[
+          ["Course · 病程",[formatOnsetApprox(item.onsetApprox),CHRONICITY_LABELS[item.chronicity] || item.chronicity,COURSE_PATTERN_LABELS[item.coursePattern] || item.coursePattern].filter(Boolean).join(" · ")],
+          ["Goals · 就診目標",item.goals],["HPI · 現病史",item.historyPresent],["PMH · 既往史",item.pastHistory],
+          ["OB-Gyn · 月經／婦科史",item.menstrualObHistory],["Lifestyle · 生活習慣",item.lifestyle]
+        ].filter(([,v])=>String(v || "").trim()).map(([k,v])=>`<div class="cb-row"><dt>${escapeHtml(k)}</dt><dd class="cb-original">${escapeHtml(v)}</dd></div>`).join("")}</dl>
+        <button class="ghost" type="button" data-case-edit-missing>Edit profile · 編輯資料</button>
+      </details>
+      ${notYetHtml}
+      <span class="case-jump-anchor" id="caseSecMeds"></span>
+      ${(() => {
+        const rx = clinicalBriefView(item).rx;
+        return renderInteractionCheckCard(item, {
+          rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [] },
+          rxWhen: rx ? `${rx.visitDate} 原記處方` : "未記載可採用的歷史處方",
+        });
+      })()}
+      ${emptySec.meds ? "" : renderAgentExposuresPanel(item)}
+      ${emptySec.env ? "" : renderEnvironmentalExposuresPanel(item)}
+      ${window.AcuTingHerbInventoryUI ? AcuTingHerbInventoryUI.caseRxHtml(item) : ""}
+      ${emptySec.outcome ? "" : `<details class="cb-full" id="caseSecOutcome"><summary>Outcome trends · 成效追蹤</summary>${renderOutcomeTrackingPanel(item)}</details>`}
+    </section>
+    <section class="case-region" id="caseSecSoap" aria-label="Visit History 歷史 SOAP">
+      <h3 class="case-region-title">Visit History <small>歷史 SOAP · ${notes.length}</small></h3>
+      <p class="cb-source">Newest first · 由新到舊；展開查看完整記錄與編輯入口。</p>
+      <div class="case-visit-timeline">${notes.length ? notes.map((n)=>`<details class="case-visit"><summary><time>${escapeHtml(n.visitDate || "Undated · 未填日期")}</time><span>Visit ${escapeHtml(n.visitNumber || "—")} · ${escapeHtml(AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).provider || "Provider not recorded · 未記錄醫師")}</span>${verdictBadge(n.outcomeVerdict)}</summary>${renderSoapNoteCard(n)}${AcuTingClinicalBriefUI.fullSource(n)}</details>`).join("") : `<p class="cb-empty">No SOAP notes yet · 尚無就診紀錄。</p>`}</div>
+      <details class="cb-full" id="caseSecAnalysis"${window.__caseAnalysisOpen ? " open" : ""}><summary>Longitudinal review · 病程回顧與照護完整度</summary>
+        ${renderVisitBrief(item, notes)}${renderCareReadinessPanel(item, notes)}${renderCaseSwimlanes(item,[...notes].reverse())}${renderCaseTimeline(notes)}
+      </details>
+    </section>
+    <section class="case-region" id="caseSecLearning" aria-label="Clinical Learning 中西醫臨床學習">
+      <h3 class="case-region-title">Clinical Learning <small>中西醫臨床學習</small></h3>
+      <p class="cb-source">Learning and documented differential reasoning; not a confirmed diagnosis or treatment order.<br>學習與原記鑑別推理，非確診或治療醫囑；來源未標 AI／醫師時不自行歸因。</p>
+      ${notes.filter((n)=>n.differentialConsidered || AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).question).map((n)=>`<details class="cb-full"><summary>${escapeHtml(n.visitDate || "Undated")} · Reasoning &amp; preceptor questions 推理與督導問題</summary><dl class="cb-profile">${[["Recorded differential · 原記鑑別",n.differentialConsidered],["Ask preceptor · 問醫師",AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).question]].filter(([,v])=>v).map(([k,v])=>`<div class="cb-row"><dt>${k}</dt><dd class="cb-original">${escapeHtml(v)}</dd></div>`).join("")}</dl></details>`).join("")}
+      ${item.caseHighlight === "important" ? renderDeepStudyPanel(item, { reasoningOnly: true }) : `<a href="#ws/learn">Learning queue · 查看學習佇列 →</a>`}
+    </section>
+    <section class="case-region" id="caseSecMyNotes" aria-label="My Notes 臨床心得">
+      <h3 class="case-region-title">My Notes <small>臨床心得</small></h3>
+      ${renderCaseReflection(item)}
+      ${window.AcuTingPreshiftUI ? AcuTingPreshiftUI.caseNotesHtml(item) : ""}
+      <div class="case-actions"><button type="button" class="ghost" data-reflection-edit>Write reflection · 寫臨床心得</button>
+        ${window.AcuTingPreshiftUI?.caseQuickAddHtml(item) || ""}</div>
+    </section>
   `;
 
   document.querySelector("#editCaseInline").addEventListener("click", () => openCaseEditor(item));
@@ -10521,6 +10550,11 @@ function renderClinicalCaseDetail(item) {
   });
   caseDetail.querySelector("[data-case-edit-missing]")?.addEventListener("click", () => openCaseEditor(item));
   document.querySelector("#addSoapInline").addEventListener("click", () => openSoapEditor());
+  caseDetail.querySelector("[data-reflection-edit]")?.addEventListener("click", () => {
+    openCaseEditor(item);
+    const section = caseForm.querySelector(".case-reflection");
+    if (section) { section.open = true; section.scrollIntoView({block:"start"}); }
+  });
   wirePatientHeaderBar(item);
   if (window.AcuTingHerbInventoryUI) AcuTingHerbInventoryUI.wireCase(caseDetail);
   if (window.AcuTingOutreachUI) AcuTingOutreachUI.wireCase(caseDetail);
@@ -10575,6 +10609,7 @@ function renderClinicalCaseDetail(item) {
     node.addEventListener("click", () => {
       const card = document.getElementById(`soap-${node.dataset.jumpSoap}`);
       if (!card) return;
+      for (let parent = card.parentElement; parent; parent = parent.parentElement) if (parent.matches("details")) parent.open = true;
       card.scrollIntoView({ behavior: "smooth", block: "center" });
       card.classList.add("soap-note-flash");
       setTimeout(() => card.classList.remove("soap-note-flash"), 1200);
@@ -10588,64 +10623,6 @@ function renderClinicalCaseDetail(item) {
 // (CASE_REFLECTION_QUESTIONS 宣告已前移至檔頭 boot-order 區 ——
 //  renderCaseReflection 在首次 render 就會執行,留在這裡是 TDZ。)
 
-/* 重點卡(2026-12-01 Ting:「有架構的介面,重點一目了然」)。
- * 病例頁最上面一張:左邊注意事項(旗標紅、文字提到黃、高風險的穴位 × 旗標),右邊上次就診做了什麼、下次要做什麼。
- * 判斷全部借用今日診前單的 AcuTingPreshift.summarizeCase —— 同一套規則,兩個畫面不會講出不同的話;
- * 這裡只畫、不改資料。模組沒載入就不畫(病例頁其他部分照常)。 */
-function renderCaseKeyCard(item) {
-  const P = window.AcuTingPreshift;
-  if (!P || typeof P.summarizeCase !== "function" || !item) return "";
-  let s;
-  try {
-    s = P.summarizeCase(item, {
-      today: localDateISO(),
-      caseSearch: window.AcuTingCaseSearch,
-      formulaName: (id) => resolveFormulaName(id),
-      pointCautions: (code) => {
-        const p = (typeof points !== "undefined" ? points : []).find((x) => String(x.code || "").toUpperCase() === code);
-        if (!p) return "";
-        const en = Array.isArray(p.pointCautionsEn) ? p.pointCautionsEn.join("\n") : String(p.pointCautionsEn || "");
-        return [p.cautions, en].filter(Boolean).join("\n");
-      },
-    });
-  } catch (e) {
-    return "";
-  }
-  const att = s.attention || [];
-  const hiProblems = ((s.drafts && s.drafts.problems) || []).filter((x) => x.level === "high");
-  const attHtml = (att.length || hiProblems.length)
-    ? `<ul class="case-key-att">${[
-        ...att.filter((a) => a.level === "flag").map((a) => `<li class="is-flag">⚠ ${escapeHtml(a.label)}</li>`),
-        ...hiProblems.map((x) => `<li class="is-flag">⚠ ${escapeHtml(x.text)}</li>`),
-        ...att.filter((a) => a.level === "mention").map((a) => `<li class="is-mention">⚑ ${escapeHtml(a.label)} <small>${escapeHtml(a.source)}提到,請核對</small></li>`),
-        ...att.filter((a) => a.level === "maybe").map((a) => `<li class="is-maybe">? ${escapeHtml(a.label)} <small>${escapeHtml(a.source)}:「${escapeHtml(a.snippet || "")}」可能是「沒有」</small></li>`),
-      ].join("")}</ul>`
-    : `<p class="case-key-none">沒有記錄的安全旗標或過敏 —— 不等於沒有,問診時仍要確認。</p>`;
-  const L = s.last;
-  const pts = (s.drafts && s.drafts.points) || [];
-  const row = (k, v) => (v ? `<div><dt>${escapeHtml(k)}</dt><dd>${v}</dd></div>` : "");
-  const lastHtml = !L
-    ? `<p class="case-key-none">還沒有 SOAP —— 初診。</p>`
-    : `<dl class="case-key-last">
-        ${row("證型", escapeHtml(L.pattern))}
-        ${row("穴位", pts.length ? pts.map((p) => `<span class="case-key-pt${p.warn ? " is-warn" : ""}">${p.warn ? "⚠ " : ""}${escapeHtml(p.text)}</span>`).join("") : escapeHtml(L.points))}
-        ${row("方藥", escapeHtml(L.herbs))}
-        ${row("計畫", escapeHtml(L.plan))}
-        ${row("下次", escapeHtml(L.followUp))}
-        ${row("問 preceptor", escapeHtml(L.askPreceptor))}
-      </dl>`;
-  return `<section class="case-key" id="caseSecKey" aria-label="重點">
-    <div class="case-key-col">
-      <h4>注意事項</h4>
-      ${attHtml}
-    </div>
-    <div class="case-key-col">
-      <h4>上次就診 <small>${escapeHtml(s.lastVisit || "—")}${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""} · 共 ${s.visits} 診${L && L.provider ? ` · ${escapeHtml(L.provider.replace(/^Provider:\s*/i, ""))}` : ""}</small></h4>
-      ${lastHtml}
-    </div>
-  </section>`;
-}
-
 function renderCaseReflection(item) {
   const rows = CASE_REFLECTION_QUESTIONS
     .map(([key, label]) => [label, String(item[key] || "").trim()])
@@ -10657,14 +10634,6 @@ function renderCaseReflection(item) {
       `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(value)}</span></div>`
     ).join("")}</div>
   </div>`;
-}
-
-function renderCaseTags(item) {
-  const tags = [
-    ...item.easternDiseases.map((value) => `中醫病名 ${value}`),
-    ...item.safetyFlags.map((value) => `Safety ${value}`)
-  ];
-  return tags.length ? `<div class="case-tags">${tags.map((tag) => `<span class="case-tag">${escapeHtml(tag)}</span>`).join("")}</div>` : "";
 }
 
 // --- CS4: autocomplete chip pickers so SOAP link fields never need typed ids ---
@@ -11251,7 +11220,7 @@ function linkifyFormulaHerbs(value, fallback = "未填") {
   }, fallback);
 }
 
-function renderDeepStudyPanel(item) {
+function renderDeepStudyPanel(item, opts = {}) {
   const study = window.AcuTingDeepStudy?.deepStudyOf(item);
   if (!study) return "";
   const en = contentMode === "english";
@@ -11260,7 +11229,7 @@ function renderDeepStudyPanel(item) {
   return `<section class="deep-study" id="caseSecDeepStudy" aria-labelledby="deepStudyTitle">
     <div class="deep-study-head"><div><p class="eyebrow">Clinical learning</p><h4 id="deepStudyTitle">★ ${en ? "Deep study" : "深入研究"}</h4><p>${en ? "Your reasoning, reflection and follow-through." : "回看自己的判斷、反思與後續變化。"}</p></div><button type="button" class="ghost" data-deep-edit>${en ? "Write reflection" : "寫病程反思"}</button></div>
     <p class="deep-study-count">${en ? "Reflection" : "病程反思"} ${study.reflectionFilled} / ${study.reflectionTotal} · ${study.facts.visits} ${en ? "visits" : "診"}</p>
-    ${fields(study.reflection)}
+    ${opts.reasoningOnly ? "" : fields(study.reflection)}
     <details><summary>${en ? "Visit reasoning" : "每診推理"} · ${study.visits.length}</summary>${study.visits.map((v) => `<section class="deep-study-visit"><div class="mini-head"><strong>${escapeHtml(v.visitDate || (en ? "Undated" : "未填日期"))}</strong><button class="ghost" type="button" data-edit-soap="${escapeAttribute(v.soapId)}">${en ? "Edit this visit" : "編輯這一診"}</button></div>${fields(v.fields)}</section>`).join("") || `<p>${en ? "No visits yet." : "尚無就診紀錄。"}</p>`}</details>
     <details><summary>${en ? "Plan and next visit" : "預測與下一診對照"} · ${study.predictions.length}</summary>${study.predictions.map((p) => `<div class="deep-study-prediction"><div><small>${escapeHtml(p.fromDate)}</small><p>${escapeHtml(p.plan)}</p></div><div><small>${escapeHtml(p.nextDate)}</small><p>${escapeHtml(p.status === "waiting" ? (en ? "Awaiting next visit" : "等待下一診") : p.status === "no_verdict" ? (en ? "No verdict recorded" : "下一診尚未判定") : en ? p.nextVerdict : p.nextVerdictZh || p.nextVerdict)}</p></div></div>`).join("") || `<p>${en ? "No next-step predictions recorded." : "尚未記錄「若無效的下一步」。"}</p>`}</details>
     <a href="#ws/learn">${en ? "Open learning queue" : "查看學習佇列"} ↗</a>

@@ -1,3 +1,11 @@
+# 2026-12-09 — Ocean Flow 病例與診前工作區
+
+- 基底 `34204085`。病例詳情統一為四區，PreShift 八位虛構排程從八份摘要改成顯示選中一份。
+- 三個工作區共用只讀摘要，保留日期、最新針灸／方藥來源、完整 SOAP 及安全提醒。
+- `validate-preshift: 156 PASS / 0 FAIL`、`validate-interaction-check: 125 PASS / 0 FAIL`。瀏覽器 5 種寬度無水平溢出。
+- 雙語臨床原文、Provider、組別及處方仍需來源對照，資料格式缺口與截圖見 [驗收報告](docs/ACUTING_CLINICAL_WORKSPACES_20261209.md)。
+- Ting 已授權正式上線。分支 `codex/preshift-workspace` 通過 CI 後沿用 Cloudflare Worker 發布。
+
 # 2026-12-08(下午 2)— 自動連結:穴名後面的脊椎節段、中文藥名之間的空白
 
 **MEASURED TREE: claude/phase-a,基底 origin/main @ 1ba4f750**

@@ -1,3 +1,9 @@
+## 2026-12-09 — Clinical workspace consolidation
+
+```json
+{"branch":"codex/preshift-workspace","base":"342040855c8ab4d594dba4407bf102269ebd4259","report":"docs/ACUTING_CLINICAL_WORKSPACES_20261209.md","local_fictional_cases":8,"local_preshift_pass":156,"local_interaction_check_pass":125,"production_authorization":"更新到網路上的acuting os不要只在local"}
+```
+
 ## 2026-12-03 — Ocean Flow production release
 
 ```json

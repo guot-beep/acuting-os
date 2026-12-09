@@ -164,10 +164,28 @@ check("否定句的確認寫出原句、說可能是「沒有」", first.ask.som
 check("preceptor 問題排第一", DR.ask[0].text === "虛構問題", DR.ask);
 check("病況(事實)跟草稿是分開的欄位", Array.isArray(ds.conditions) && !ds.conditions.some((c) => /虛構計畫|虛構湯/.test(c.text)));
 const uiSrc = fs.readFileSync(path.join(ROOT, "js/preshift-ui.js"), "utf8");
-check("畫面:草稿區標「草稿」「不是決定」且每行印出處", /class="ps-drafts"/.test(uiSrc) && /不是決定/.test(uiSrc) && /出處:\$\{esc\(x\.source\)\}/.test(uiSrc));
-check("畫面:病歷資料與草稿是兩個區塊", /function chartHtml/.test(uiSrc) && /function draftsHtml/.test(uiSrc) && /\$\{chartHtml\(s\)\}\s*\$\{draftsHtml\(s, e\.id\)\}/.test(uiSrc));
-check("草稿區預設收起,但高風險問題數寫在摘要列(收起也看得到)", /<details class="ps-drafts"/.test(uiSrc) && /ps-sum-hi/.test(uiSrc) && /x\.level === "high"/.test(uiSrc));
-check("列印前草稿全部展開(按鈕與 Ctrl+P 都是)", /beforeprint/.test(uiSrc) && /d\.open = true; \}\); window\.print\(\)/.test(uiSrc));
+const Brief = require("../js/clinical-brief-ui.js");
+const fictional = {
+  chiefComplaint:"Fixture complaint", safetyFlags: ["Fixture safety flag"], westernConditions:["Fixture biomedical"], tcmPatterns:["Fixture TCM"],
+  soapNotes:[
+    {visitDate:"2026-01-06", subjective:"FUTURE must not appear"},
+    {visitDate:D, subjective:"SAME DAY goes in actual visits"},
+    {visitDate:"2026-01-03", assessment:"A".repeat(250), outcomes:"Recorded fixture response", chiefComplaint:"Fixture complaint", outcomeMetrics:[{metricId:"pain",valueNumber:0,unit:"/10"}],
+      pointsUsed:"Set 1: A\nSet 2: B\nSet 3: A\nSet 4: <unknown>", referralOrSupervisorQuestion:"Provider：Demo clinician\nSeparate learning question"},
+    {visitDate:"2026-01-02", formulaHerbs:"not verified as issued"},
+    {visitDate:"2026-01-01", formulaHerbs:"Fixture herb 12 (unit unspecified)"},
+    {visitDate:"2026-02-30", subjective:"INVALID must not appear"},
+    {visitDate:"", subjective:"Undated retained"},
+  ]
+};
+const originalFictional = JSON.stringify(fictional);
+const view = Brief.build(fictional,{date:D,before:true,unconfirmedRx:(v)=>v.includes("not verified")},P);
+const brief = Brief.render(view,{fullSource:true});
+check("歷史診前不包含當日、未來、無效日期；當日仍能編輯", view.last.visitDate === "2026-01-03" && view.dayVisits.length === 1 && view.unknownDate.length === 2 && !/FUTURE|SAME DAY|INVALID/.test(brief));
+check("針灸與方藥獨立日期，未核實方藥清楚註記", view.acupuncture.visitDate === "2026-01-03" && view.rx.visitDate === "2026-01-01" && /Issuance unverified/.test(brief) && brief.includes(fictional.soapNotes[4].formulaHerbs));
+check("安全提醒在主摘要，有原始來源並保持病例不變", brief.includes("Fixture safety flag") && brief.includes("安全旗標") && JSON.stringify(fictional) === originalFictional);
+check("保留四組與重複穴位、分數零、完整評估並逸出原文", brief.includes("Set 1: A\nSet 2: B\nSet 3: A\nSet 4: &lt;unknown&gt;") && brief.includes("0 /10") && brief.includes("A".repeat(250)) && !brief.includes("<unknown>"));
+check("列印展開原文並恢復畫面；兩種列印入口共用瀏覽器事件", /beforeprint/.test(uiSrc) && /afterprint/.test(uiSrc) && /window\.print\(\)/.test(uiSrc));
 check("只有今天才標「下一位」(第一位還沒勾完成的)", /date === today\(\) \? \(\(entries\.find\(\(e\) => !e\.done\)/.test(uiSrc));
 
 // ── 4c. 貼上排程(Claude 給日期 + 時間 + 代號 → 她貼上 → 預覽 → 加入)。全部虛構代號 ──
@@ -224,7 +242,7 @@ const messy = P.pointCodesOf({ pointsUsed: "Set 1: Du23, ST8\nSet 2: Ren 12, 6, 
 check("雜寫法:Du23 / Ren 12 / P6 → PC6 / Liv 3 → LR3 / UB 40 → BL40;SP6 不被當成 P6", messy.map((p) => p.code).join() === "DU23,ST8,REN12,ST28,LI4,PC6,HT7,ST36,SP6,LR3,BL40", messy);
 const rawCase = P.summarizeCase({ id: "c.raw", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "Set 1: Ren 12, 6\nSet 2: 3 yellows" }] }, { today: D });
 check("要扎的穴位永遠附病歷原文(解析漏掉的「6」「3 yellows」看得到)", rawCase.drafts.pointsRaw === "Set 1: Ren 12, 6\nSet 2: 3 yellows");
-check("畫面印出原文", /ps-pointsraw/.test(uiSrc) && /D\.pointsRaw/.test(uiSrc));
+check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:rawCase.drafts.pointsRaw}).includes(rawCase.drafts.pointsRaw));
 // ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
 const ES = CS.emptyCaseSections;
 const e0 = ES({ id: "c", agentExposures: [], environmentalExposures: [], currentMeds: "" }, { outcomeRows: 0, preshiftNotes: 0 });
@@ -238,16 +256,17 @@ const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 check("病例頁用 emptyCaseSections 決定收哪幾區", /AcuTingCaseSearch\.emptyCaseSections\(item,/.test(appSrc));
 check("收起後「尚未記錄」那一行保留原本的新增按鈕 id(接線不變)", /emptySec\.meds \? `<button[^`]*id="addAgentExposureInline"/.test(appSrc) && /emptySec\.env \? `<button[^`]*id="addEnvironmentalExposureInline"/.test(appSrc));
 check("那一行明寫「尚未記錄」(沒記錄 ≠ 記了沒有)", /<small>尚未記錄<\/small>/.test(appSrc));
-check("收起的區塊,跳轉按鈕也一起收", /emptySec\.outcome \? "" : `<button[^`]*caseSecOutcome/.test(appSrc) && /emptySec\.notes \? "" : `<button[^`]*caseSecPreshiftNotes/.test(appSrc));
+check("病例四個主要區域皆有入口", ["caseSecKey","caseSecSoap","caseSecLearning","caseSecMyNotes"].every((id) => appSrc.includes(`data-case-jump="${id}"`) && appSrc.includes(`id="${id}"`)));
 check("心得沒有時 caseNotesHtml 不畫空區塊,加入今天的按鈕改由 caseQuickAddHtml 提供", /if \(!list\.length\) return "";/.test(uiSrc) && /caseQuickAddHtml/.test(uiSrc) && /caseNoteCount/.test(uiSrc));
-check("病例資料:有填的才佔一格,沒填的明寫「未填」(不是直接消失)", /const has = rows\.filter/.test(appSrc) && /<small>未填<\/small>/.test(appSrc) && /data-case-edit-missing/.test(appSrc));
-check("病例資料 12 項一項都沒少(主訴…Western Dx)", ["主訴 Chief complaint", "基本 Demographics", "目前主證型 Working pattern", "病程 Course", "就診目標 Goals", "現病史 HPI", "既往史 PMH", "月經/婦科史 OB-Gyn", "生活習慣 Lifestyle", "過敏 Allergies", "目前用藥 Meds", "西醫診斷 Western Dx"].every((k) => appSrc.includes(`["${k}",`)));
+check("病例詳情保留完整資料入口", /id="caseSecInfo"/.test(appSrc) && /data-case-edit-missing/.test(appSrc));
+check("病例總覽分開呈現西醫、中醫與原記成效", ["Biomedical diagnosis", "TCM diagnosis", "Recorded outcome", "Chief complaint"].every((label)=>brief.includes(label)));
 check("JSON 排程檔", pj.date === "2026-01-09" && pj.rows.length === 2 && pj.errors.length === 0 && P.matchSchedule(pj, schedCases)[0].caseId === "case.s1", pj);
 const ph = P.parseSchedule(JSON.stringify({ schema: "acuting-visit-handoff-v1", items: [], preshift: { date: "2026-01-10", entries: [{ code: "PT-000101", time: "09:00" }] } }), "");
 check("週交接檔裡的 preshift 區塊也收", ph.date === "2026-01-10" && ph.rows.length === 1, ph);
 check("不是排程的 JSON → 錯", P.parseSchedule('{"a":1}', "2026-01-05").errors.length === 1);
 check("空白 → 錯", P.parseSchedule("  ", "2026-01-05").errors.length === 1);
-check("畫面:貼上排程有預覽才加入", /id="psImpPreview"/.test(uiSrc) && /P\.applySchedule\(/.test(uiSrc) && /P\.matchSchedule\(/.test(uiSrc));
+const review = Brief.reviewSchedule(ps,schedCases,P);
+check("預覽歧義病例需選；確定列和重複行分開", review[1].caseId === "" && review[1].candidates.length === 2 && Brief.resolveScheduleRows(review)[2].dupOf === "case.s1" && /P\.applySchedule\(/.test(uiSrc));
 
 // ── 5. 兩台裝置 ──
 function fakeIo(initial) {
