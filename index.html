@@ -594,6 +594,18 @@
         <section class="code-migration-panel" id="patientIdMigPanel" aria-label="病人編號轉換" hidden></section>
         <!-- 就診交接預覽(D34 續四):只 append 新 SOAP;既有病例欄位只補空白。先匯出備份才能寫入。 -->
         <section class="code-migration-panel handoff-panel" id="handoffPanel" aria-label="就診交接預覽" hidden></section>
+        <details id="caseComparePanel" class="cc-panel">
+          <summary>Find &amp; compare visits · 篩選與比較就診</summary>
+          <form class="cc-form">
+            <p class="cb-source">Use recorded codes or dropdown suggestions. Separate multiple terms with commas.<br>可選既有代碼，或以逗號分隔多項條件。</p>
+            <div class="cc-fields" data-cc-fields></div>
+            <div class="cc-fields"><label>Match · 條件<select name="mode"><option value="all">All in one visit · 同診全部符合</option><option value="any">Any term · 任一條件</option></select></label>
+            <label>Setting · 場域<select name="clinicSite"><option value="">All · 全部</option><option value="external">Preceptor · 外部跟診</option><option value="bastyr">Bastyr</option><option value="home">Home · 自家</option><option value="outreach">Outreach · 義診</option></select></label></div>
+            <button type="submit">Find visits · 查找就診</button>
+          </form>
+          <div data-cc-results></div>
+          <div data-cc-report></div>
+        </details>
         <div class="case-grid">
           <aside class="case-list-panel" id="caseListPanel">
             <div class="mini-head">
@@ -1430,6 +1442,7 @@
     <script defer src="js/monthly-journal.js"></script>
     <script defer src="js/monthly-journal-ui.js"></script>
     <script defer src="js/preshift-ui.js"></script>
+    <script defer src="js/case-compare-ui.js"></script>
     <script defer src="js/learning-queue-ui.js"></script>    <script type="module">
       /* module scripts 排在所有 defer script 之後執行——執行到這裡代表所有
          defer 都「被嘗試過」，不保證都成功（失敗的 defer 不會擋住後面的

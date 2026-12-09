@@ -8507,6 +8507,7 @@ window.AcuTingCases = {
 };
 
 function renderClinicalCases() {
+  window.AcuTingCaseCompareUI?.refresh();
   if (missingDateOpen) renderMissingDatePanel();   // 存完一筆就少一筆
   // 病例一有變動就重算回顧,否則存完 SOAP 後面板還停在舊數字
   if (practiceAuditOpen) renderPracticeAuditPanel();
@@ -10546,6 +10547,7 @@ function renderClinicalCaseDetail(item) {
     </section>
     <section class="case-region" id="caseSecMyNotes" aria-label="My Notes 臨床心得">
       <h3 class="case-region-title">My Notes <small>臨床心得</small></h3>
+      ${window.AcuTingMonthlyJournalUI?.caseLinks(item.id) || ""}
       ${renderCaseReflection(item)}
       ${window.AcuTingPreshiftUI ? AcuTingPreshiftUI.caseNotesHtml(item) : ""}
       <div class="case-actions"><button type="button" class="ghost" data-reflection-edit>Write reflection · 寫臨床心得</button>
@@ -10561,6 +10563,9 @@ function renderClinicalCaseDetail(item) {
   });
   caseDetail.querySelector("[data-case-edit-missing]")?.addEventListener("click", () => openCaseEditor(item));
   document.querySelector("#addSoapInline").addEventListener("click", () => openSoapEditor());
+  caseDetail.querySelectorAll("[data-case-journal]").forEach((button) => {
+    button.addEventListener("click", () => window.AcuTingMonthlyJournalUI?.openMonth(button.dataset.caseJournal));
+  });
   caseDetail.querySelector("[data-reflection-edit]")?.addEventListener("click", () => {
     openCaseEditor(item);
     const section = caseForm.querySelector(".case-reflection");

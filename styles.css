@@ -9187,3 +9187,16 @@ details.soap-previous-visit { display: block; }
 }
 
 .clinical-brief:not([data-cb-depth="quick"]) [data-cb-quick] { display: none; }
+.cc-panel { margin: .75rem 0 1rem; border: 1px solid var(--line); border-radius: .7rem; padding: .65rem 1rem; background: var(--panel); }
+.cc-panel summary { min-height: 44px; padding-block: .55rem; cursor: pointer; font-weight: 650; color: var(--accent); }
+.cc-form { display: grid; gap: .75rem; justify-items: start; }
+.cc-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap: .65rem; width: 100%; }
+.cc-fields label { min-width: 0; }
+.cc-fields input, .cc-fields select { width: 100%; min-height: 44px; }
+.cc-matches { list-style: none; margin: 0; padding: 0; }
+.cc-matches > li { border-top: 1px solid var(--line); padding: .45rem 0; }
+.cc-matches label { min-height: 44px; display: flex; align-items: center; gap: .6rem; }
+.cc-table-wrap { overflow: auto; max-width: 100%; }
+.cc-table { border-collapse: collapse; width: 100%; min-width: 36rem; }
+.cc-table th,.cc-table td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.cc-table ul { margin: 0; padding-left: 1rem; }
