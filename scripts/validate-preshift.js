@@ -243,6 +243,41 @@ check("雜寫法:Du23 / Ren 12 / P6 → PC6 / Liv 3 → LR3 / UB 40 → BL40;SP6
 const rawCase = P.summarizeCase({ id: "c.raw", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "Set 1: Ren 12, 6\nSet 2: 3 yellows" }] }, { today: D });
 check("要扎的穴位永遠附病歷原文(解析漏掉的「6」「3 yellows」看得到)", rawCase.drafts.pointsRaw === "Set 1: Ren 12, 6\nSet 2: 3 yellows");
 check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:rawCase.drafts.pointsRaw}).includes(rawCase.drafts.pointsRaw));
+// ── 速查(2026-12-09 Ting:「三分鐘看完 —— 能回答主治醫師、問病人狀況、幫忙下針」)──
+{
+  const dup = P.pointCodesOf({ pointsUsed: "LV-3, SJ5, Du 20, P6", acupointLinks: ["LR3", "TE5", "GV20", "PC6"] });
+  check("修 bug:病歷寫 LV-3、連結寫 LR3 只列一次(SJ/TE、Du/GV、P/PC 同理)", dup.map((p) => p.code).join() === "LR3,TE5,GV20,PC6", dup);
+  const sets = P.pointSets("Set 1 (15 min): ST36, 77.17 (B)\nSet 2: Shen Men, Point Zero (ear)\n頭皮針 運動區\n");
+  check("用穴照 Set 分組,原文不改;Set 後面沒標題的行併進那一組", sets.length === 2 && sets[0].head === "Set 1 (15 min)" && sets[0].items === "ST36, 77.17 (B)" && sets[1].items === "Shen Men, Point Zero (ear)\n頭皮針 運動區", sets);
+  check("沒有 Set 標題的行各自一列", P.pointSets("耳穴 神門\nLI4").map((x) => x.head + "|" + x.items).join("/") === "|耳穴 神門/|LI4");
+  const Q = ds.quick;
+  check("summarizeCase 有 quick", !!Q && Array.isArray(Q.watch) && Array.isArray(Q.keywords) && Array.isArray(Q.ask));
+  const preg = Q.watch.find((w) => w.kind === "point_flag" && /備孕/.test(w.text));
+  check("同一個風險的穴位併成一句(GB21、LI4 × 備孕),排在需要注意最前面", !!preg && /GB21/.test(preg.text) && /LI4/.test(preg.text) && Q.watch[0].kind === "point_flag", Q.watch);
+  check("需要注意每一句都有出處", Q.watch.length > 0 && Q.watch.every((w) => String(w.source || "").trim()), Q.watch);
+  check("關鍵字最多 3 個", Q.keywords.length > 0 && Q.keywords.length <= 3, Q.keywords);
+  const pg = P.summarizeCase({ id: "c.pg", safetyFlags: ["懷孕 20 週(虛構)"], allergies: "虛構過敏", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "GB21, LI4" }] }, { today: D, pointCautions });
+  check("關鍵字不重複講同一件事(有「GB21/LI4 × 懷孕」就不再單列「懷孕」)", pg.quick.keywords.join("|") === "GB21/LI4 × 懷孕|過敏 虛構過敏", pg.quick.keywords);
+  check("「確認:…」列在需要注意,今天要問不重複", !Q.ask.some((x) => x.kind === "mention") && Q.watch.some((w) => w.kind === "mention" || w.kind === "point_flag"), Q.ask);
+  check("耳穴 / 董氏原文留在上次治療(不只代號)", ds.quick.treatment.sets.map((x) => x.items).join() === "GB21 合谷LI4 LV3 STRESS3");
+  check("主要症狀帶上次分數", Q.symptoms.scores.length === 1 && /6/.test(Q.symptoms.scores[0]), Q.symptoms);
+  check("上次治療帶中藥原文與出處", Q.treatment.herbs === "虛構湯" && /2026-01-02/.test(Q.treatment.source));
+  const many = P.summarizeCase({ id: "c.many", safetyFlags: ["虛構旗標甲", "虛構旗標乙", "虛構旗標丙", "虛構旗標丁"], allergies: "虛構過敏", historyPresent: "高血壓 糖尿病 癲癇", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "LI4" }] }, { today: D, pointCautions });
+  check("旗標再多,一分鐘複習還是最多 3 個", many.quick.keywords.length === 3 && many.quick.watch.length > 3, many.quick);
+  const old = P.summarizeCase({ id: "c.old", soapNotes: [{ visitDate: "2025-01-02", pointsUsed: "LI4" }] }, { today: D });
+  check("超過半年沒來 → 需要注意寫重新問診", old.quick.watch.some((w) => w.kind === "gap" && /重新問/.test(w.text)) && old.quick.keywords.some((k) => /個月沒來/.test(k)), old.quick.watch);
+  const recent = P.summarizeCase({ id: "c.rec", soapNotes: [{ visitDate: "2026-01-02", pointsUsed: "LI4" }] }, { today: D });
+  check("最近來過的不寫重新問診;沒旗標 → 需要注意是空的(畫面講「不等於沒有」)", recent.quick.watch.length === 0 && recent.quick.keywords.length === 0, recent.quick);
+  const cpt = P.summarizeCase({ id: "c.cpt", soapNotes: [{ visitDate: "2026-01-02", plan: "虛構:每週一次\nCPT 97810, 97811\nBilling: 99213" }] }, { today: D });
+  check("帳單碼(CPT / billing)不當建議", cpt.drafts.suggestions.some((x) => /每週一次/.test(x.text)) && !cpt.drafts.suggestions.some((x) => /CPT|97810|Billing/i.test(x.text)), cpt.drafts.suggestions);
+  check("上次看診只取醫師名字(Provider: … · Location: … → 名字)", sp.quick.provider === "Dr. Fictional", sp.quick.provider);
+  const fresh = P.summarizeCase({ id: "c.new", chiefComplaint: "虛構腰痛", soapNotes: [] }, { today: D });
+  check("初診:沒有上次治療、主要症狀用主訴", fresh.quick.treatment === null && fresh.quick.symptoms.cc === "虛構腰痛");
+  check("畫面:卡片最上面是速查,Codex 的 01–07 摘要整段收進「完整資料」(不刪)", /function quickHtml/.test(uiSrc) && /\$\{quickHtml\(s\)\}\s*<details class="ps-more">[^\n]*完整資料[^\n]*\n\s*\$\{AcuTingClinicalBriefUI\.render\(view/.test(uiSrc) && /<\/details>\n\s*\$\{dayVisits\.length/.test(uiSrc));
+  check("列印:速查全部攤開,「完整資料」維持收起", /querySelectorAll\("#preshiftApp \.ps-card details"\)\]\.filter\(\(d\)=>!d\.closest\("\.ps-more"\)\)/.test(uiSrc));
+  check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
+  check("畫面:上次治療標明「不是今天的處方」", /不是今天的處方/.test(uiSrc));
+}
 // ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
 const ES = CS.emptyCaseSections;
 const e0 = ES({ id: "c", agentExposures: [], environmentalExposures: [], currentMeds: "" }, { outcomeRows: 0, preshiftNotes: 0 });

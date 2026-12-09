@@ -62,6 +62,50 @@
       s.sexAgeStd ? `<span class="ps-sexage">${esc(s.sexAgeStd)}</span>` : "",
     ].filter(Boolean).join(dot);
   }
+  // 速查(2026-12-09 Ting:「三分鐘看完 —— 能回答主治醫師、問病人狀況、幫忙下針」)。卡片最上面攤開,不用點:
+  // 需要注意 → 主要症狀 → 上次治療(照 Set 原文)→ 今天要問。內容全在 P.summarizeCase().quick,這裡只畫。
+  // 原本的 01–07 摘要(診斷、證型、病史…)收進下面的「完整資料」,一個字沒刪。
+  const QUICK_WATCH = 3, QUICK_ASK = 4;
+  function quickHtml(s) {
+    const Q = s.quick;
+    if (!Q) return "";
+    const li = (x) => `<li><span>${esc(x.text)}</span><small>出處:${esc(x.source)}</small></li>`;
+    const more = (list, n) => (list.length > n ? `<details class="ps-q-more"><summary>另外 ${list.length - n} 項</summary><ul class="ps-q-list">${list.slice(n).map(li).join("")}</ul></details>` : "");
+    const S = Q.symptoms, T = Q.treatment;
+    const treat = !T ? `<p class="ps-q-none">還沒有 SOAP —— 初診。</p>` : `
+        ${T.sets.length ? `<table class="ps-q-sets"><tbody>${T.sets.map((x) => `<tr><th scope="row">${esc(x.head)}</th><td>${esc(x.items)}</td></tr>`).join("")}</tbody></table>` : `<p class="ps-q-none">上次 SOAP 沒有記錄用穴。</p>`}
+        ${T.method ? `<p><b>手法</b>${esc(T.method)}</p>` : ""}
+        ${T.pattern ? `<p><b>辨證</b>${esc(T.pattern)}</p>` : ""}
+        ${T.herbs ? `<p><b>中藥</b>${esc(T.herbs)}</p>` : ""}
+        <small class="ps-src">出處:${esc(T.source)} —— 上次病歷記的,不是今天的處方</small>`;
+    const sym = S.scores.length || S.lastS
+      ? `${S.scores.length ? `<p><b>分數</b>${esc(S.scores.join(" · "))}</p>` : ""}${S.lastS ? `<p><b>上次 S${S.lastDate ? `(${esc(S.lastDate)})` : ""}</b>${esc(S.lastS)}</p>` : ""}`
+      : `<p class="ps-q-none">上次沒有記錄分數或主觀描述。</p>`;
+    return `<div class="ps-q">
+      <section class="ps-q-watch${Q.watch.length ? " has-watch" : ""}" aria-label="需要注意"><h5>⚠ 需要注意</h5>
+        ${Q.watch.length ? `<ul class="ps-q-list">${Q.watch.slice(0, QUICK_WATCH).map(li).join("")}</ul>${more(Q.watch, QUICK_WATCH)}` : `<p class="ps-q-none">沒有記錄的安全旗標或過敏 —— 不等於沒有,問診時仍要確認。</p>`}
+      </section>
+      <section aria-label="主要症狀"><h5>主要症狀</h5>${sym}</section>
+      <section aria-label="上次治療"><h5>上次治療</h5>${treat}</section>
+      <section aria-label="今天要問"><h5>今天要問 / 觀察</h5>
+        ${Q.ask.length ? `<ul class="ps-q-list">${Q.ask.slice(0, QUICK_ASK).map(li).join("")}</ul>${more(Q.ask, QUICK_ASK)}` : `<p class="ps-q-none">上次沒有留下要追蹤的問題。</p>`}
+      </section>
+    </div>`;
+  }
+  // 班表上面:一分鐘安全複習(每人最多 3 個關鍵字,跟各自的「需要注意」同一份清單;點代號跳到那一位)
+  function reviewHtml(entries) {
+    const rows = entries.map((e) => { const c = caseById(e.caseId); return c ? { e, s: summary(c) } : null; }).filter(Boolean);
+    if (!rows.length) return "";
+    const any = rows.some((r) => r.s.quick && r.s.quick.keywords.length);
+    return `<section class="ps-review" aria-label="一分鐘安全複習">
+      <h4>一分鐘安全複習 <small>每人最多 3 個;詳細在各自的「需要注意」</small></h4>
+      ${any ? `<table class="ps-review-table"><tbody>${rows.map(({ e, s }) => `<tr><td class="ps-time">${esc(e.time || "--:--")}</td>
+        <th scope="row"><button type="button" class="ghost ps-review-pick" data-ps-select="${attr(e.id)}">${esc(s.displayCode || s.patientId || "—")}</button></th>
+        <td>${s.quick && s.quick.keywords.length ? s.quick.keywords.map((k) => `<span class="ps-kw">${esc(k)}</span>`).join("") : `<span class="ps-q-none">沒有記錄的</span>`}</td></tr>`).join("")}</tbody></table>`
+        : `<p class="ps-q-none">這天的病人都沒有記錄的安全重點 —— 不等於沒有,問診時仍要確認。</p>`}
+      <p class="ps-q-none">每張卡的「上次治療」都是上次病歷記的,不是今天的處方。</p>
+    </section>`;
+  }
   function notesListHtml(list) {
     return list.length ? `<ol class="ps-notes">${list.map((n) => `<li><time>${esc(fmtStamp(n.createdAt))}</time><p>${esc(n.text)}</p></li>`).join("")}</ol>` : "";
   }
@@ -89,16 +133,19 @@
       </div>
       <div class="ps-title"><strong>${esc(s.title || s.chiefComplaint || "未命名病例")}</strong>
         ${s.title && s.chiefComplaint && s.chiefComplaint !== s.title ? `<small>主訴 ${esc(s.chiefComplaint)}</small>` : ""}</div>
-      <div class="ps-lastvisit">上次就診 <b>${esc(s.lastVisit || "—")}</b>${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""} · 共 ${s.visits} 診
+      <div class="ps-lastvisit">上次就診 <b>${esc(s.lastVisit || "—")}</b>${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""}${s.quick && s.quick.provider ? ` · ${esc(s.quick.provider)}` : ""} · 共 ${s.visits} 診
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
       <div class="ps-actions ps-primary-action">
         <button type="button" data-ps-soap="${attr(c.id)}" ${date !== today() ? "disabled" : ""}>New SOAP · 今日紀錄</button>
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">Case workspace · 打開病例</button>
       </div>
       ${date !== today() ? `<p class="cb-source">New SOAP uses today's date · 此為 ${esc(date)} 的診前單；新 SOAP 僅限今天。可編輯下方當日既有紀錄。</p>` : ""}
+      ${quickHtml(s)}
+      <details class="ps-more"><summary>完整資料 Full record <small>診斷、證型、病史、歷史治療、原始紀錄 —— 原文都在這裡</small></summary>
       ${AcuTingClinicalBriefUI.render(view,{mode:language,fullSource:true,metricLabel:outcomeMetricPanelLabel,prepostView:(n)=>window.AcuTingPrePostUI?.view(n)||""})}
       ${view.history.length > 1 || view.unknownDate.length ? `<details class="cb-full"><summary>Treatment history · 歷史治療 (${view.history.length + view.unknownDate.length})</summary>${[...view.history.slice(1),...view.unknownDate].map((n)=>`<section><h5>${esc(n.visitDate || "Undated · 未填日期")}</h5>${AcuTingClinicalBriefUI.fullSource(n)}</section>`).join("")}</details>` : ""}
       ${view.last && P.splitSupervisorField(view.last.referralOrSupervisorQuestion).question ? `<details class="cb-full"><summary>Ask preceptor · 問醫師</summary><p class="cb-original">${esc(P.splitSupervisorField(view.last.referralOrSupervisorQuestion).question)}</p><small>${esc(view.last.visitDate)} · 原記督導問題</small></details>` : ""}
+      </details>
       ${dayVisits.length ? `<h4 class="ps-current-visit">Selected-day visits · ${esc(date)} 當日紀錄</h4>` : ""}
       ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}${AcuTingClinicalBriefUI.fullSource(n)}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">前後分數 / 編輯 ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button>`).join("")}
       <div class="ps-actions">
@@ -254,6 +301,7 @@
       </header>
       ${msg.text ? `<p class="ps-msg ${msg.ok ? "ok" : "bad"}" role="status">${esc(msg.text)}</p>` : ""}
       <details class="ps-manage ps-noprint" ${manageOpen ? "open" : ""}><summary>Add / import · 加入病例與匯入排程</summary>${pickerHtml()}${importHtml()}</details>
+      ${reviewHtml(entries)}
       <div class="ps-workspace">${rosterHtml(entries)}<div class="ps-list">
         ${entries.length ? entries.map((e) => entryHtml(e, e.id === nextId)).join("") : `<div class="case-empty">這天還沒有排病人。用上面的搜尋框加入要看的病例,時間可以先留空。</div>`}
       </div>
@@ -383,7 +431,8 @@
   // 瀏覽器自己的列印(Ctrl+P)也先把草稿區展開
   let printState = [];
   window.addEventListener("beforeprint", () => {
-    printState = [...document.querySelectorAll("#preshiftApp .ps-card details")].map((d)=>[d,d.open]);
+    // 速查全部攤開(含「另外 N 項」);「完整資料」維持收起 —— 整天的原始紀錄印出來太長(2026-12-09)
+    printState = [...document.querySelectorAll("#preshiftApp .ps-card details")].filter((d)=>!d.closest(".ps-more")).map((d)=>[d,d.open]);
     printState.forEach(([d])=>{d.open=true;});
   });
   window.addEventListener("afterprint", () => { printState.forEach(([d,open])=>{d.open=open;});printState=[]; });

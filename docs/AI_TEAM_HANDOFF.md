@@ -14,7 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
-| 最近一次更新 | 2026-12-08 下午(Claude:診前單用藥空白時提醒問用藥;上午:沒確認有開的處方不連、半年回顧不算);更新前 main = `6ceff716`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
+| 最近一次更新 | 2026-12-09 下午(Claude:診前單速查第一期疊在 Codex 的 Ocean Flow 版面上;修穴位重複;拿掉 6 診沒確認處方的 15 個連結);12/08 下午(診前單用藥空白時提醒問用藥;上午:沒確認有開的處方不連、半年回顧不算);更新前 main = `6ceff716`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -110,6 +110,18 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `styles.css`(B1) | 檔尾 `.lq-*` / `.learn-app`(只用既有 token,沒定新顏色,歡迎 Ocean Flow 統一改) |
 | `js/preshift.js` | 修 bug:Provider 行的全形冒號;匯出 `splitSupervisorField` |
 | `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
+
+### 給 Codex:診前單速查版面(2026-12-09,已上線,樣式歡迎照 Ocean Flow 重做)
+
+- 疊在你 12/09 的 Ocean Flow 診前單上(`65e0c98c`):班表、一次一位、上一位 / 下一位、標題語言都沒動;速查接在卡片的主要按鈕後面,
+  你的 01–07 摘要 + 歷史治療 + 問醫師整段包進 `<details class="ps-more">`「完整資料」。速查標題目前只有中文,`language` 切換還沒接。
+- 列印:`beforeprint` 不展開 `.ps-more`(整天的原始紀錄太長),速查照樣全部攤開。
+- 待 Ting 決定:她的範本是「每人一塊、全部攤開」,你的版面是一次一位 —— 現在螢幕一次一位、紙本全部攤開,班表上面另有一分鐘複習。
+- Ting:「先上線,Codex 再改樣式」。資料全在 `P.summarizeCase().quick`:`watch`(需要注意,每句 text/source/kind)、`keywords`(≤3)、
+  `symptoms`、`treatment.sets`(Set 原文)、`ask`、`provider`。`js/preshift-ui.js` 的 `quickHtml` / `reviewHtml` 只畫。
+- CSS 在 `styles.css` 檔尾 `.ps-q*` / `.ps-review*` / `.ps-kw` / `.ps-more`,只用既有 token。
+- 規則:需要注意最多攤開 3 句(`QUICK_WATCH`),今天要問 4 句,其餘在「另外 N 項」;01–07 摘要收在「完整資料」——
+  **不要刪**,那是唯一還看得到診斷碼、上次 A、既往史、完整原始紀錄的地方。安全句的順序是規則決定的,改樣式請不要重排。
 
 ### 給 Codex:診前單「本次要問」多一種 `kind: "ask_meds"`(2026-12-08,資料層已上線,不用改畫面)
 

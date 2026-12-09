@@ -227,9 +227,12 @@
   const POINT_CODE_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?!\d)/gi;
   const CANON = { P: "PC", LIV: "LR", UB: "BL" };
   const CODE_ALIAS = { LV: "LR", TB: "SJ", TE: "SJ", DU: "GV", REN: "CV" };
+  // 去重鍵:病歷寫 LV-3、連結寫 LR3 是同一個穴(2026-12-09 修 bug:重點卡與診前單都列兩次)。對照照 auto-link 的寫法。
+  const KEY_ALIAS = { P: "PC", LIV: "LR", LV: "LR", UB: "BL", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
+  const dedupeKey = (code) => { const m = /^([A-Z]+)(\d+)$/.exec(code); return m && KEY_ALIAS[m[1]] ? KEY_ALIAS[m[1]] + m[2] : code; };
   function pointCodesOf(note) {
     const out = [], seen = new Set();
-    const push = (raw, canon) => { const k = canon.toUpperCase(); if (!seen.has(k)) { seen.add(k); out.push({ raw, code: k }); } };
+    const push = (raw, canon) => { const k = canon.toUpperCase(), key = dedupeKey(k); if (!seen.has(key)) { seen.add(key); out.push({ raw, code: k }); } };
     for (const l of arr(note && note.acupointLinks)) { const m = /^([A-Za-z]+)\s?-?(\d{1,2})$/.exec(str(l).trim()); if (m) push(str(l).trim(), m[1] + m[2]); else if (str(l).trim()) push(str(l).trim(), str(l).trim()); }
     const text = str(note && note.pointsUsed);
     let m; POINT_CODE_RE.lastIndex = 0;
@@ -296,8 +299,8 @@
     const add = (list, text, source, extra) => { const t = str(text).trim(); if (t) list.push(Object.assign({ text: t, source }, extra || {})); };
     // 3. 本次要問 —— 文字裡提到、但沒有正式旗標的事,初診也要問
     for (const a of attention) {
-      if (a.level === "mention") add(d.ask, `確認:${a.label}`, `病歷只在「${a.source}」文字提到,沒有正式旗標`);
-      else if (a.level === "maybe") add(d.ask, a.family ? `確認:${a.label}:「${a.snippet}」` : `確認:${a.label}(病歷寫的可能是「沒有」:「${a.snippet}」)`, `病歷「${a.source}」`);
+      if (a.level === "mention") add(d.ask, `確認:${a.label}`, `病歷只在「${a.source}」文字提到,沒有正式旗標`, { kind: "mention" });
+      else if (a.level === "maybe") add(d.ask, a.family ? `確認:${a.label}:「${a.snippet}」` : `確認:${a.label}(病歷寫的可能是「沒有」:「${a.snippet}」)`, `病歷「${a.source}」`, { kind: "maybe" });
     }
     if (!last) return d;
     const when = str(last.visitDate) || "上次";
@@ -336,7 +339,7 @@
       const caution = cautionFor(code, o.pointCautions);
       const hits = Object.keys(RISK).filter((k) => has[k] && RISK[k].test(caution));
       d.points.push({ text: raw, code, source: src("用穴"), warn: hits.length > 0 });
-      for (const k of hits) d.problems.push({ text: `${raw}:病人有${LABEL[k]},穴位卡寫「${firstSentenceWith(caution, RISK[k])}」`, source: `穴位卡 ${code} 的注意事項 × 病人${LABEL[k]}`, level: "high" });
+      for (const k of hits) { const quote = firstSentenceWith(caution, RISK[k]); d.problems.push({ text: `${raw}:病人有${LABEL[k]},穴位卡寫「${quote}」`, source: `穴位卡 ${code} 的注意事項 × 病人${LABEL[k]}`, level: "high", kind: "point_flag", risk: k, riskLabel: LABEL[k], raw, code, quote }); }
       if (!hits.length && RISK.pneumothorax.test(caution)) d.problems.push({ text: `${raw}:「${firstSentenceWith(caution, RISK.pneumothorax)}」`, source: `穴位卡 ${code} 的注意事項(深度)`, level: "low" });
     }
     if (!d.points.length) add(d.points, firstFilled(last.pointsUsed, arr(last.acupointLinks)), src("用穴"));
@@ -359,7 +362,9 @@
     for (const ev of arr(last.adverseEvents)) add(d.problems, `上次發生過:${str(ev.nameText || ev.eventId)}`, src("不良事件"), { level: "high" });
     // 6. 建議(上次的治則 / 計畫 / 醫囑 / 無效時的備案,原文)
     add(d.suggestions, last.treatmentPrinciple ? `治則:${clip(str(last.treatmentPrinciple).trim(), 120)}` : "", src("治則"));
-    add(d.suggestions, last.plan ? clip(str(last.plan).trim(), 200) : "", src("P 計畫"));
+    // 帳單碼(CPT …)不是建議(2026-12-09 Ting:診前卡上沒用)
+    const planText = str(last.plan).split(/\r?\n/).filter((l) => !/\bCPT\b|\bbilling\b/i.test(l)).join("\n").trim();
+    add(d.suggestions, planText ? clip(planText, 200) : "", src("P 計畫"));
     add(d.suggestions, last.advice ? `醫囑:${clip(str(last.advice).trim(), 160)}` : "", src("醫囑"));
     add(d.suggestions, last.ifIneffectivePlan ? `若沒效:${clip(str(last.ifIneffectivePlan).trim(), 160)}` : "", src("若無效的備案"));
     // 7. 中藥處方(延續上次,原文)
@@ -367,6 +372,83 @@
     add(d.herbs, firstFilled(last.formulaHerbs, arr(last.formulaLinks).map(fname), arr(last.herbLinks)), src("方藥"));
     if (d.herbs.length && has.pregnancy) d.herbs.push({ text: "病人有懷孕 / 備孕紀錄:處方要請 preceptor 確認", source: "規則:懷孕 / 備孕 × 有處方", level: "high" });
     return d;
+  }
+
+  // ── 速查(2026-12-09 Ting:「三分鐘看完 —— 能回答主治醫師、問病人狀況、幫忙下針」;她每天在 ChatGPT 做的速查表)──
+  // 順序:需要注意 → 主要症狀 + 分數 → 上次治療(照 Set 原文)→ 今天要問。全部從既有欄位搬,或沿用上面的規則句;每句帶出處,
+  // 不產生病歷沒有的臨床內容。整天最上面的「一分鐘安全複習」用 keywords(每人最多 3 個)。
+  const LONG_GAP_DAYS = 180;
+  const RISK_SHORT = { pregnancy: "懷孕", pneumothorax: "氣胸", anticoagulant: "抗凝血" };
+  const shortRule = (text) => { for (const [, label, re] of KEYWORD_RULES) if (re.test(str(text))) return label.split(" ")[0]; return ""; };
+  /** 用穴原文照「Set 1 (15 min):」分組;沒有 Set 標題的行各自一列。原文一個字不改。 */
+  function pointSets(text) {
+    const out = [];
+    let cur = null;
+    for (const raw of str(text).split(/\r?\n/)) {
+      const l = raw.trim();
+      if (!l) continue;
+      const m = /^(Set\s*\d+\b[^:：]*?)\s*[:：]\s*(.*)$/i.exec(l);
+      if (m) { cur = { head: m[1].trim(), items: m[2].trim() }; out.push(cur); }
+      else if (cur) cur.items = cur.items ? cur.items + "\n" + l : l;
+      else out.push({ head: "", items: l });
+    }
+    return out;
+  }
+  /** 「Provider: 某醫師 · Visit type: …」→ 「某醫師」 */
+  const providerName = (v) => { const m = /(?:provider|preceptor|supervisor|attending)\s*[:：]\s*([^·|;\n]+)/i.exec(str(v)); return m ? m[1].trim() : ""; };
+  function buildQuick(item, last, attention, d, o, extra) {
+    const lastVisit = last ? str(last.visitDate) : "";
+    const gap = lastVisit && o.today ? daysBetween(lastVisit, o.today) : null;
+    const watch = [];
+    const W = (text, source, kind, keyword) => { const t = str(text).trim(); if (t) watch.push({ text: t, source: str(source), kind, keyword: str(keyword).trim() }); };
+    // 1. 上次扎過、而穴位卡寫了病人這個風險不能扎 —— 同一個風險併成一句(孕婦的 LI4、GB21)
+    const byRisk = new Map();
+    for (const p of arr(d.problems)) if (p.level === "high" && p.kind === "point_flag") { const g = byRisk.get(p.risk) || []; g.push(p); byRisk.set(p.risk, g); }
+    for (const [risk, list] of byRisk) {
+      const pts = [...new Set(list.map((p) => p.raw))];
+      W(`上次扎過 ${pts.join("、")},病人有${list[0].riskLabel} —— 穴位卡:${list.map((p) => `${p.raw}「${p.quote}」`).join(";")}`,
+        `穴位卡 ${[...new Set(list.map((p) => p.code))].join("、")} 的注意事項 × 病人${list[0].riskLabel}`, "point_flag", `${pts.join("/")} × ${RISK_SHORT[risk] || list[0].riskLabel}`);
+    }
+    // 2. 其他高風險:藥卡交互 A 層 / 針刺注意 C 層、上次的不良反應
+    for (const p of arr(d.problems)) if (p.level === "high" && p.kind !== "point_flag") W(p.text, p.source, "problem", clip(str(p.text).split(/[::]/)[0], 12));
+    // 3. 她記的安全旗標 / 過敏(原文)
+    for (const a of arr(attention)) if (a.level === "flag") W(a.label, a.source, "flag", a.structured ? "抗凝血藥" : (shortRule(a.label) || clip(a.label, 10)));
+    // 4. 最近開過心律類中藥(制川烏 / 制草烏;類別來自中藥卡旗標)
+    const heart = arr(extra.icRecent && extra.icRecent.herbRisk).find((r) => r.id === "heart_rhythm");
+    if (heart) {
+      const names = [...new Set(arr(heart.herbs).map((h) => str(h.name)).filter(Boolean))];
+      W(`最近 ${RX_WINDOW_DAYS} 天開過 ${names.join("、")}(中藥卡標:${heart.name})`, "中藥卡旗標 × 最近處方", "herb", `${names[0]}(${heart.name})`);
+    }
+    // 5. 很久沒來
+    if (gap !== null && gap > LONG_GAP_DAYS) W(`上次就診是 ${gap} 天前:近況、用藥、旗標都要重新問`, `上次就診 ${lastVisit}`, "gap", `${Math.floor(gap / 30)} 個月沒來`);
+    // 6. 文字提到、沒有正式旗標(⚑)
+    for (const a of arr(attention)) if (a.level === "mention") W(`確認:${a.label}`, `${a.source}文字提到,沒有正式旗標`, "mention", (shortRule(a.label) || clip(a.label, 8)) + "?");
+    // 被前面關鍵字包含的不再占名額(「GB21/LI4 × 懷孕」已經講了「懷孕」)
+    const keywords = [];
+    for (const w of watch) { const k = w.keyword; if (k && !keywords.some((x) => x.includes(k) || k.includes(x))) keywords.push(k); }
+    keywords.splice(3);
+    const metric = typeof o.metricLabel === "function" ? o.metricLabel : (id) => str(id).replace(/^metric\./, "");
+    const has = (v) => v !== undefined && v !== null && str(v).trim() !== "";
+    const scores = !last ? [] : [
+      ...arr(last.outcomeMetrics).filter((m) => m && has(m.valueNumber)).map((m) => `${metric(m.metricId)} ${m.valueNumber}`),
+      ...arr(last.prePostScores).filter((m) => m && (has(m.scoreBefore) || has(m.scoreAfter))).map((m) => `${metric(m.metricId)} 治療前 ${has(m.scoreBefore) ? m.scoreBefore : "—"} → 後 ${has(m.scoreAfter) ? m.scoreAfter : "—"}`),
+    ];
+    const sets = last ? pointSets(last.pointsUsed) : [];
+    if (last && !sets.length && arr(last.acupointLinks).length) sets.push({ head: "", items: arr(last.acupointLinks).join(", ") });
+    const fname = typeof o.formulaName === "function" ? o.formulaName : (x) => x;
+    return {
+      watch, keywords, gap, provider: last ? providerName(last.referralOrSupervisorQuestion) : "",
+      symptoms: { cc: str(item.chiefComplaint).trim() || str(item.caseTitle).trim(), scores, lastS: last ? clip(str(last.subjective).trim(), 240) : "", lastDate: lastVisit },
+      treatment: last ? {
+        sets,
+        method: clip([str(last.modalities).trim(), str(last.technique).trim()].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · "), 140),
+        pattern: clip(firstFilled(last.tcmPattern, arr(last.tcmPatternSelections).map((s) => (s && typeof s === "object" ? str(s.label || s.name_zh || s.id) : str(s))), arr(item.tcmPatterns)), 90),
+        herbs: clip(firstFilled(last.formulaHerbs, arr(last.formulaLinks).map(fname), arr(last.herbLinks)), 180),
+        source: `${lastVisit || "上次"} SOAP`,
+      } : null,
+      // 「確認:…」已列在需要注意,不重複
+      ask: arr(d.ask).filter((x) => x.kind !== "mention"),
+    };
   }
 
   /** opts: { today: "YYYY-MM-DD", caseSearch: js/case-search.js 的 api(可省), formulaName(id), pointCautions(code) → 字串, metricLabel(id) }
@@ -388,6 +470,7 @@
     const recent = recentRxLinks(item, o.today);
     const icRecent = typeof o.interactionCheck === "function" && (recent.formulaLinks.length || recent.herbLinks.length)
       ? o.interactionCheck(item, { formulaLinks: recent.formulaLinks, herbLinks: recent.herbLinks }) : null;
+    const drafts = buildDrafts(item, last, attention, Object.assign({}, o, { ic, icRecent, rxDates: recent.dates }));
     return {
       caseId: str(item.id),
       displayCode: str(lab.displayCode || item.displayCode).trim(),
@@ -423,7 +506,8 @@
         ["目前用藥", clip(str(item.currentMeds).trim(), 160)],
         ["既往史", clip(str(item.pastHistory).trim(), 160)],
       ].filter(([, v]) => str(v).trim()).map(([label, text]) => ({ label, text })),
-      drafts: buildDrafts(item, last, attention, Object.assign({}, o, { ic, icRecent, rxDates: recent.dates })),
+      drafts,
+      quick: buildQuick(item, last, attention, drafts, o, { icRecent }),
       interaction: ic,
     };
   }
@@ -580,6 +664,7 @@
   }
 
   const api = {
+    pointSets, LONG_GAP_DAYS,
     STORAGE_KEY, SCHEMA, MAX_NOTE_CHARS, KEYWORD_RULES, SCHEDULE_SCHEMA,
     parseSchedule, indexCases, matchSchedule, applySchedule,
     emptyData, normalize, isISODate, isTime,
