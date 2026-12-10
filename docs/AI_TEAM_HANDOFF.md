@@ -139,6 +139,12 @@ Ting「方向對,繼續」)。你的 Phase B 畫面請只照這份的欄位與�
 - 示範病例的「改完後」排法(0 就診 → 1 重點 → 2 中醫辨證:原始在上、AI 在下 → 3 針灸逐組 + 解析 → 4 中藥 → 5 西醫 → 6 注意與問診
   → 7 原文 → 8 深入學習)= Standard v2 §4 的順序,Ting 看過說方向對。實際病例內容在 Ting 電腦上,不進 repo。
 
+### 給 Codex:病例登入流程(2026-12-09,Ting 要你那邊也能登入病例)
+
+- 怎麼做:[臨床匯入標準 — Claude 的實際登入流程](ACUTING_CLINICAL_IMPORT_STANDARD.md#claude-的實際登入流程codex-照做)。交接檔格式 [VISIT_HANDOFF_FILE_FORMAT.md](VISIT_HANDOFF_FILE_FORMAT.md)。
+- 工具:`node scripts/check-visit-handoff-file.js <檔>`(格式閘門)、`node scripts/test-check-visit-handoff-file.js`(真值表 44 項)。
+- **新的一批先給 Ting 配對與差異預覽,她核准該批才寫入**;同一批只給一個 agent 寫。交接檔含真實病歷,只放本機私有資料夾,不進 git。
+
 ### 給 Codex:診前單速查版面(2026-12-09,已上線,樣式歡迎照 Ocean Flow 重做)
 
 - 疊在你 12/09 的 Ocean Flow 診前單上(`65e0c98c`):班表、一次一位、上一位 / 下一位、標題語言都沒動;速查接在卡片的主要按鈕後面,

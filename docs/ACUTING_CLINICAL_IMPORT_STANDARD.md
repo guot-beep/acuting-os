@@ -57,3 +57,101 @@ Set 2: Duration not documented
 舊病例若分組只寫在 `technique`，整理預覽同時列原值和建議的 `pointsUsed`。兩欄用穴不一致、學生觀察混入實作、日期／Provider 不明、方藥缺單位或開立狀態時逐項列為待確認，保留原值。Ting 核准指定批次後，再依 D39 流程處理與回讀。
 
 測試只使用虛構素材。執行 `node scripts/validate-visit-handoff.js`、`node scripts/validate-clinical-contract-freeze.js`、`node scripts/validate-auto-link.js`。
+
+## Claude 的實際登入流程（Codex 照做）
+
+Ting 給已簽名的病歷（或 ChatGPT 交接包），要寫進線上病例時，照下面做。這是登入病例視窗 2026-12-04～12-09 實際跑過的流程。
+**Ting 2026-12-09 定：新的一批先給她配對與差異預覽，她核准該批才寫入。**
+
+### 架構
+
+```text
+簽名病歷（Ting 貼上）
+  → 私有資料夾：交接檔 acuting-visit-handoff-v1 ＋ Import_Review.md ＋ Clinical_Master.md（REVIEW_ONLY）   ← 不進 git
+  → 格式閘門 scripts/check-visit-handoff-file.js
+  → 原文覆蓋比對（英文逐行對簽名病歷）
+  → 線上唯讀試算（planHandoff／AcuSets.parse／linkHerbs）
+  → 配對與差異預覽 → Ting 核准該批
+  → 匯出備份 → 病例 → ⋯ 更多 → 匯入就診交接 → Ting 按確定
+  → 重新載入回讀 → 開卡片讀 → 逐項數字回報
+```
+
+- 病例正本在 Cloudflare D1，網址就是線上站，用通行碼登入。
+- AI 只透過 Ting 已登入的瀏覽器分頁操作。不繞過匯入器直接寫 D1。
+- 寫入一律由 Ting 在確認框按「確定」。
+- 交接檔格式：[VISIT_HANDOFF_FILE_FORMAT.md](VISIT_HANDOFF_FILE_FORMAT.md)，一份簽名病歷 = 一筆 item。
+
+### 步驟
+
+1. **收件。** 病歷原文、交接檔、審閱稿都放本機私有資料夾（例 `Downloads/AcuTing_Import_<日期>/`），先分三層：
+   - 簽名病歷原文
+   - 翻譯
+   - 分析（REVIEW_ONLY）
+2. **格式閘門。** `node scripts/check-visit-handoff-file.js <檔案>` 要 PASS。
+   - 擋：ref 含姓名、CPT、Provider／Source 行留在 S、譯者評語、單行欄位換行、陣列項目含逗號、未知欄位、`learning`、完整生日、電話與 email。
+   - 真值表：`node scripts/test-check-visit-handoff-file.js`（44 項）。
+3. **原文覆蓋。** 兩個方向都要比：
+   - 交接檔每一行英文都要在簽名病歷裡找得到（空白正規化後做子字串比對）。
+   - 簽名病歷每個片段都要收進交接檔，缺漏 0。
+   - ChatGPT 會改寫英文，這一步抓得到。拿不到原文的批次，在預覽寫明「未對原文」。
+4. **身分核對**（線上唯讀）。核對這四件事：
+   - `patientCode` 存在
+   - 顯示代號相符
+   - 同日沒有 SOAP
+   - `soap.handoff.<ref>` 還不存在
+
+   對不到人就擱著，回報原因，**不猜代號、不建新病人**。
+5. **試算**（線上唯讀，在 Ting 已登入的分頁）：
+
+   ```js
+   const H = AcuTingVisitHandoff, doc = H.parseHandoff(text);
+   const plan = H.planHandoff(clinicalCases, doc.items, { "<新病人 ref>": { code: "<顯示代號>", createNew: true } });
+   const X = autoLinkIndexes();                                            // app.js 同一份穴位／方藥索引
+   AcuTingAcuSets.parse(note.pointsUsed, { index: X.pIdx, autoLink: X.A }); // 不給 index，全部會變 descriptive
+   X.A.linkHerbs(note.formulaHerbs, X.hIdx);                               // 有 not confirmed as issued 就 skipped
+   ```
+
+   - 檔案用頁面上暫時加的 `<input type=file>` 讀進去，不要把病歷貼進程式碼。
+   - 上傳前在 `#importCasesFile` 掛 capture listener 擋掉，免得誤觸一般「匯入病例」（那條路以 id 合併，會覆蓋）。
+6. **配對與差異預覽**（私有檔，給 Ting）。內容：
+   - 配對表：每筆的目標病人、同日、重複 ref、試算結果。
+   - 和來源檔的差異：搬欄位、拿掉評語、改 ref，逐條列。
+   - 每筆的 Set 數與對到卡的數目。
+   - 要她決定的事。
+   - 待核清單。
+   - 匯入後預期的病人數與 SOAP 數。
+7. **寫入**（她核准後）。
+   - 路徑：病例 → ⋯ 更多 → 匯入就診交接（只加新 SOAP）。
+   - 依序按「1. 先匯出備份」→「2. 寫入 N 筆」→ Ting 按確定。
+   - 不用一般「匯入病例」。
+8. **回讀。** 重新載入，從 D1 讀，比對：
+   - 病人數、SOAP 數
+   - 每筆 19 個 note 欄位和交接檔逐字相同
+   - Set 數、方藥、日期
+   - 其他病例 0 變動：寫入前先記 hash。
+9. **開卡片讀。** Cases 與 PreShift 各開一次。殘留評語、CPT、假中文、看不見的英文，只有眼睛抓得到。
+10. **回報。** 逐項列數字，例「SOAP 104 → 107、用穴 8/10 對到卡」；另列未匯的列與原因、待核清單放在哪。不寫「完成」。
+
+### 修改已在系統裡的 SOAP（只在 Ting 核准指定欄位之後）
+
+1. 做 apply 檔：每個欄位的新值，加上「現在應該是的值」。
+2. 現值不符就停。符合就留快照，`exportClinicalCases()` 匯出備份。
+3. 用 app 自己的表單存：
+   - SOAP：`selectedCaseId = c.id; openSoapEditor(note)` → 設 `soapForm.elements[k].value` → `soapForm.requestSubmit()`。
+   - 病例欄位：`openCaseEditor(c)` → `caseForm.requestSubmit()`。
+4. 前後逐欄比對：只有指定欄位和 `updatedAt` 會變（autolink 可能多出 `acupointLinks`）。
+5. 重新載入，比 hash。
+
+### 紅線
+
+- 病人代號、姓名、主訴、病歷內容不進 git、commit 訊息、PROJECT_LOG、測試（repo 公開）。測試只用虛構病人（`PTM-ZZ0001` 這類）。
+- 不覆蓋既有 SOAP，不批次改舊病例，不搬既有欄位內容。要改走逐欄預覽，Ting 核准後才動。
+- 顯示代號與 ❤️／★／🌙 只由 Ting 決定。
+- D39 學習層往返驗證通過前，交接檔不帶 `learning`、AI 證型選擇、`pathomechanism`、`reflection`、`differentialConsidered`。
+
+### 分工
+
+- 同一批只給一個 agent 寫入，由 Ting 指定（目前是 Claude 的登入病例視窗）。
+- Codex 可以照這份做全部步驟：產交接檔、跑閘門、試算、寫預覽。寫入前一樣等 Ting 核准。
+- 同 ref 重匯 0 筆、同日 SOAP 預設不勾，是匯入器的最後一道防線，不是分工方式。
+- 發現匯入器或畫面的 bug：寫在 [AI_TEAM_HANDOFF.md](AI_TEAM_HANDOFF.md)，不要在登入病例的同時改程式。
