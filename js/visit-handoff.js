@@ -183,6 +183,41 @@
     row.learning = summary;
   }
 
+  // 2026-12-09 Ting「一班只匯入一次」:同一份交接檔裡,同一位病人同一天有兩筆以上 → 這幾筆全部擋下(都不匯)。
+  // 多段錄音要在交接檔產出前合成一筆。病人身分用「解析之後」的:既有病人 = 病人編號(交接檔寫顯示代號、舊編號也會對到同一位);
+  // 早就匯入過的 = 當初那筆所在病例的病人編號;新病人 = 預覽填的顯示代號(活動義診 = 活動流水號)。還沒對上身分的列不算。
+  // 格式閘門 scripts/check-visit-handoff-file.js 擋同一條(訊息同樣寫 one visit = one item)。
+  function sameVisitInFile(rows, cases) {
+    const caseOfNote = new Map(), caseById = new Map(cases.map((c) => [c.id, c]));
+    for (const c of cases) for (const n of arr(c.soapNotes)) if (n && n.id) caseOfNote.set(n.id, c);
+    const groups = new Map();
+    for (const r of rows) {
+      if (!r.visitDate) continue;
+      let who = "";
+      if (r.status === "append") who = "pt:" + r.code;
+      else if (r.status === "already_imported") {
+        const c = caseOfNote.get(noteIdFor(r.ref)) || caseById.get(caseIdFor(r.ref));
+        who = c && str(c.patientCode).trim() ? "pt:" + str(c.patientCode).trim() : "";
+      } else if (r.status === "new_patient") {
+        if (r.outreach) who = isOutreachSerial(r.code) ? "pt:" + r.code : "";
+        else who = isDisplayCode(r.code) ? "new:" + normalizeDisplay(r.code) : "";
+      }
+      if (!who) continue;
+      const k = who + "|" + r.visitDate;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(r);
+    }
+    for (const list of groups.values()) {
+      if (list.length < 2) continue;
+      for (const r of list) {
+        const others = list.filter((x) => x !== r).map((x) => x.ref).join("、");
+        r.errors.push(`同一位病人同一天(${r.visitDate})在這份交接檔有 ${list.length} 筆(另見 ${others})—— 一次就診只能一筆(one visit = one item):`
+          + `請 Ting 先把多段錄音合成一筆再交,這幾筆都不匯入`
+          + (r.status === "new_patient" && !r.outreach ? "。如果其實是兩位不同的新病人、只是顯示代號相同:先匯入一位,下一批再匯入另一位" : ""));
+      }
+    }
+  }
+
   // choices[ref] = { code, caseId, include, createNew, fillEmpty }(都可省略)
   // opts = { learningDoc, learningError }(都可省略;D39 學習層)
   function planHandoff(cases, items, choices, opts) {
@@ -327,6 +362,7 @@
     const newCodes = new Map();
     for (const r of rows) if (r.status === "new_patient" && !r.errors.length) newCodes.set(r.code, (newCodes.get(r.code) || 0) + 1);
     for (const r of rows) if (r.status === "new_patient" && newCodes.get(r.code) > 1) r.warnings.push(`另一筆新病人也填了 ${r.code} —— 如果是同一人,先建立一筆、寫入後再把另一筆接上`);
+    sameVisitInFile(rows, cases);
     rows.forEach((r, i) => noteContract(r, items[i]));
     rows.forEach((r, i) => planRowLearning(r, items[i], cases, opts));
     for (const r of rows) if (r.errors.length) r.include = false;
@@ -415,7 +451,81 @@
     return [...newCases, ...out];
   }
 
+  // ── Import Receipt acuting-import-receipt-v1(2026-12-09 Workflow Update「一班只匯入一次」)──
+  // 寫入成功、雲端確認之後才由呼叫端產生(app.js applyHandoffFromPanel)。純函式:不改 plan / before / after。
+  // 只含代號與狀態,不含病歷內容;reason 是系統訊息(欄位名、日期、代號),不轉述病歷文字。
+  // 新病人的永久編號只在這裡出現 —— 登入病例視窗依 ref 更新私人 Patient Identity Registry,收據是唯一的回填來源。
+  const RECEIPT_SCHEMA = "acuting-import-receipt-v1";
+  const RECEIPT_STATUSES = ["appended", "new_patient", "skipped_same_date", "already_imported", "not_selected", "error"];
+  function importReceipt(input) {
+    const o = input || {};
+    const plan = o.plan || { rows: [] };
+    const before = arr(o.before), after = arr(o.after);
+    const count = (list) => ({ cases: list.length, soap: list.reduce((s, c) => s + arr(c && c.soapNotes).length, 0) });
+    const index = (list) => {
+      const byId = new Map(), noteCase = new Map(), codes = new Set();
+      for (const c of list) {
+        if (!c) continue;
+        byId.set(c.id, c);
+        const pc = str(c.patientCode).trim();
+        if (pc) codes.add(pc);
+        for (const n of arr(c.soapNotes)) if (n && n.id) noteCase.set(n.id, c);
+      }
+      return { byId, noteCase, codes };
+    };
+    const B = index(before), A = index(after);
+    const pick = (c) => ({ patientCode: c ? str(c.patientCode).trim() : "", displayCode: c ? normalizeDisplay(c.displayCode) : "", caseId: c ? str(c.id) : "" });
+    const rows = arr(plan.rows).map((r) => {
+      const noteId = noteIdFor(r.ref);
+      const base = { ref: str(r.ref), status: "", patientCode: "", displayCode: "", caseId: "", noteId: "", visitDate: str(r.visitDate), reason: "" };
+      if (r.errors && r.errors.length) {
+        // 有錯的列沒有寫入;代號只填「系統裡真的有」的(或新病人在預覽填的顯示代號),不把交接檔的候選代號當成身分
+        const known = r.status === "append" || r.status === "labels" ? B.byId.get(r.targetCaseId)
+          : r.status === "already_imported" ? B.noteCase.get(noteId) || B.byId.get(caseIdFor(r.ref)) : null;
+        const id = known ? pick(known) : { patientCode: B.codes.has(r.code) ? r.code : "",
+          displayCode: r.status === "new_patient" && !r.outreach && isDisplayCode(r.code) ? normalizeDisplay(r.code) : "" };
+        return Object.assign(base, id, { status: "error", noteId: B.noteCase.has(noteId) ? noteId : "", reason: r.errors.join(" / ") });
+      }
+      if (r.status === "already_imported") {
+        const c = B.noteCase.get(noteId) || B.byId.get(caseIdFor(r.ref)) || A.noteCase.get(noteId) || A.byId.get(caseIdFor(r.ref));
+        const hasNote = !!(B.noteCase.get(noteId) || A.noteCase.get(noteId));
+        return Object.assign(base, pick(c), { status: "already_imported", noteId: hasNote ? noteId : "", reason: "這一筆早就匯入過,這次沒有再寫" });
+      }
+      if (r.include) {
+        if (r.status === "new_patient") {
+          const c = A.byId.get(caseIdFor(r.ref));
+          const ok = !!c && !B.byId.has(caseIdFor(r.ref)) && A.noteCase.get(noteId) === c;
+          return ok ? Object.assign(base, pick(c), { status: "new_patient", noteId })
+            : Object.assign(base, { status: "error", displayCode: str(r.code), reason: "寫入後在病例裡找不到這位新病人(請回報,不要重匯)" });
+        }
+        if (r.status === "labels") {
+          const c = A.byId.get(r.targetCaseId);
+          return Object.assign(base, pick(c), { status: c ? "appended" : "error",
+            reason: c ? `只補標註 ${arr(r.fillFields).length} 欄(沒有新增 SOAP)` : "寫入後找不到要補標註的病例(請回報)" });
+        }
+        const c = A.noteCase.get(noteId);
+        const ok = !!c && c.id === r.targetCaseId && !B.noteCase.has(noteId);
+        return ok ? Object.assign(base, pick(c), { status: "appended", noteId })
+          : Object.assign(base, pick(B.byId.get(r.targetCaseId)), { status: "error", reason: "寫入後在病例裡找不到這筆 SOAP(請回報,不要重匯)" });
+      }
+      if (r.status === "append") {
+        const c = B.byId.get(r.targetCaseId);
+        return Object.assign(base, pick(c), r.sameDate
+          ? { status: "skipped_same_date", reason: `這個病例 ${r.visitDate} 已經有一筆 SOAP,預設不匯入` }
+          : { status: "not_selected", reason: "預覽沒有勾選" });
+      }
+      if (r.status === "new_patient") return Object.assign(base, { status: "not_selected", displayCode: r.outreach ? "" : str(r.code), patientCode: r.outreach ? str(r.code) : "",
+        reason: r.outreach ? "活動義診病人沒有勾選建立" : "沒有勾「建立新病人」" });
+      if (r.status === "labels") return Object.assign(base, pick(B.byId.get(r.targetCaseId)), { status: "not_selected", reason: arr(r.fillFields).length ? "預覽沒有勾選" : "沒有空白的標註欄位可補" });
+      if (r.status === "needs_code") return Object.assign(base, { status: "not_selected", reason: "沒有填代號" });
+      return Object.assign(base, { status: "not_selected", reason: "沒有寫入" });
+    });
+    const file = str(o.file).split(/[\\/]/).pop();
+    return { schema: RECEIPT_SCHEMA, importedAt: str(o.importedAt), file, before: count(before), after: count(after), rows };
+  }
+
   const api = { SCHEMA, LABEL_KEYS, LABEL_NAMES, NOTE_KEYS_V1, FORBIDDEN_NOTE_KEYS, parseHandoff, planHandoff, applyHandoff, applyHandoffLearning,
+    RECEIPT_SCHEMA, RECEIPT_STATUSES, importReceipt,
     isDisplayCode, isOutreachSerial, normalizeDisplay, noteIdFor, caseIdFor };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingVisitHandoff = api;

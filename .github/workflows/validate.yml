@@ -376,6 +376,15 @@ jobs:
       # 匯入 → 重匯 → 回讀往返;v1 欄位清單 = normalizeSoapNote 白名單。全部虛構病例。
       - name: case learning layer (read-only forNote, handoff learning import, replay idempotent, round trip)
         run: node scripts/validate-case-learning.js
+      # 一班只匯入一次(2026-12-09 Ting Workflow Update):同一份交接檔同一位病人同一天兩筆 → 兩筆都擋(跟格式閘門同一句
+      # one visit = one item);Import Receipt acuting-import-receipt-v1 六種狀態、新病人永久編號、只含代號不含病歷、純函式、
+      # 寫入沒落地不宣稱 appended、重放編號不變;app.js 只在寫入成功後產生收據。全部虛構病例。
+      - name: import receipt + same-day duplicate guard (one import per shift)
+        run: node scripts/validate-import-receipt.js
+      # 診前唯讀匯出 acuting-preshift-export-v1:跟診前單同一個 clinicalBriefView(item, date, true) 切面、不另寫判讀;
+      # 不帶生日 / 聯絡方式 / 保險 / 計費碼 / 未審閱 AI 推論;輸入 deep-freeze、儲存 spy 寫入 0 次、同輸入逐字相同。全部虛構病例。
+      - name: pre-shift read-only export (JSON + Markdown, no writes, deterministic)
+        run: node scripts/validate-preshift-export.js
       # 我的臨床筆記 / 知識缺口上雲(2026-12-02 Phase A5):第一次接上=合併不丟、別台刪的不復活(看待補清單不看時鐘)、
       # 雲端寫不進去本機留著自動補、409 重試、雲端壞掉不覆蓋、雲端鍵不用病例前綴。虛構筆記,在 vm 裡跑真的 notes.js。
       - name: notes and knowledge gaps cloud mirror (merge once, no resurrection, offline queue, never overwrite unreadable cloud)

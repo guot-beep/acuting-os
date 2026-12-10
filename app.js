@@ -95,6 +95,10 @@ let handoffDoc = null;
 let handoffChoices = {};
 let handoffBackedUp = false;
 let handoffResult = null;
+let handoffFileName = "";
+// Import Receipt acuting-import-receipt-v1(js/visit-handoff.js importReceipt):最近一次寫入成功、雲端存檔確認之後才有。
+// 只含代號不含病歷;新病人的永久編號只在這裡。畫面(顯示 / 下載)歸 Codex。換一份交接檔才清掉。
+let handoffReceipt = null;
 // 預覽裡「補病例空白欄位」顯示用的欄位中文名(交接檔 newCase 的 key)。
 const HANDOFF_FIELD_LABELS = {
   caseTitle: "病例名稱", caseCategory: "分類", startDate: "起始日", birthYear: "出生年", sex: "性別", occupation: "職業",
@@ -1897,6 +1901,8 @@ document.querySelector("#importHandoffFile")?.addEventListener("change", (event)
     handoffChoices = {};
     handoffBackedUp = false;
     handoffResult = null;
+    handoffFileName = file.name || "";
+    handoffReceipt = null;
     document.querySelector("#caseMoreMenu")?.removeAttribute("open");
     renderHandoffPanel();
     document.querySelector("#handoffPanel")?.scrollIntoView({ block: "start" });
@@ -10177,7 +10183,10 @@ function applyHandoffFromPanel() {
   const learnLines = plan.learningToApply.map((r) => `${label(r.ref)} → 學習層 +${r.learning.add} 項(掛在 ${r.learning.visitDate} 那筆 SOAP;不改病歷欄位)`);
   const total = plan.toApply.length + plan.learningToApply.length;
   if (!confirm(`要寫入 ${total} 筆:\n\n${[...lines, ...learnLines].join("\n")}\n\n確定?`)) return;
+  const casesBefore = clinicalCases;   // applyHandoffCases 換成新陣列,不改這一份
   if (plan.toApply.length && !applyHandoffCases(H, plan)) return;
+  // 收據:病例寫入成功(persistClinicalCases 回 true = 雲端存檔沒有丟錯)之後才產生;寫入失敗上一行就 return,不會有收據。
+  handoffReceipt = H.importReceipt({ plan, before: casesBefore, after: clinicalCases, file: handoffFileName, importedAt: new Date().toISOString() });
   // D39 §6:病例寫好之後才寫學習層。學習層沒寫進去 → 病例照樣在;重新匯入同一份交接檔會補上(同一個 ref、同一個 item id 不重複)。
   let learnResult = [];
   if (plan.learningToApply.length) {
@@ -10443,6 +10452,17 @@ function renderVisitBrief(item, notesDesc) {
 // 病例 id 與就診日期都跟那筆 SOAP 逐字相同才回傳;沒有學習層(舊資料)或讀不到 = null,畫面照舊只讀紀錄層。
 function clinicalLearningForNote(soapId) {
   return window.AcuTingCaseLearning ? window.AcuTingCaseLearning.forNote(soapId, clinicalCases) : null;
+}
+// 2026-12-09 Workflow Update「一班只匯入一次」:診前唯讀匯出 acuting-preshift-export-v1(js/preshift-export.js)。
+// picks = [{ caseId, time }](今天勾的病人與班表時段)。跟診前單同一個切面:clinicalBriefView(item, date, true)。
+// 只讀:不建 Visit、不寫病例、不寫診前單。回傳 { data, json, markdown };模組沒載入 → null。畫面(勾選 / 預覽 / 複製 / 下載)歸 Codex。
+function preshiftExport(date, picks, generatedAt) {
+  const X = window.AcuTingPreshiftExport;
+  if (!X) return null;
+  return X.build({ date, picks, cases: clinicalCases, generatedAt: generatedAt || new Date().toISOString(),
+    view: (item) => clinicalBriefView(item, date, true),
+    metricLabel: (id) => (typeof outcomeMetricPanelLabel === "function" ? outcomeMetricPanelLabel(id) : String(id).replace(/^metric\./, "")),
+    formulaName: (id) => (typeof resolveFormulaName === "function" ? resolveFormulaName(id) : id) });
 }
 // Presentation adapter only: existing clinical rules and storage are unchanged.
 // PreShift、Cases、Patients 都經過這裡 → 同一套紀錄層 + 學習層來源。

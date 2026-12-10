@@ -80,6 +80,55 @@
 - 可識別病人資料不進公開 repo。
 - 沿用既有資料契約、備份、安全驗證與同步機制。
 
+### Claude 回填:一班只匯入一次的資料層(2026-12-09,實際 API;畫面歸 Codex)
+
+**分支 `claude/d39-learning-layer`,疊在 D39 兩個 commit 之上(還沒上 main,推 main 等 Ting)。** `src/**`、D1 綱要、PROTECTED_KEYS 沒動;正式 D1 寫入 0、正式病例讀取 0。
+
+| 做什麼 | API | 回傳 / 規則 |
+|---|---|---|
+| 診前唯讀匯出 | `preshiftExport(date, picks, generatedAt?)`(app.js 全域函式;`picks = [{ caseId, time }]`) | `{ data, json, markdown }`;模組沒載入 → `null`。內部 = `AcuTingPreshiftExport.build({ date, picks, cases: clinicalCases, view, generatedAt, metricLabel, formulaName })`,`view = (item) => clinicalBriefView(item, date, true)` —— 跟 `js/preshift-ui.js` 診前單**同一個呼叫**,所以 summaryOptions、forNote、交互檢查都同一組 |
+| 同日重複擋下 | `AcuTingVisitHandoff.planHandoff`(沒有新參數) | 同一份交接檔、同一位病人、同一天兩筆以上 → **每一筆**都 `errors`、都不匯;訊息含 `one visit = one item` 與另一筆的 ref(跟格式閘門同一句)。身分用**解析之後**的:編號 / 顯示代號 / 舊編號對到同一位都算;早就匯入過的用當初那筆所在病例;新病人用預覽填的顯示代號;活動義診用流水號;還沒填代號的列不算 |
+| Import Receipt | `AcuTingVisitHandoff.importReceipt({ plan, before, after, file, importedAt })`;app.js 全域 `handoffReceipt` | 形狀照上面草案,`status` 六種(`RECEIPT_STATUSES`)。app.js 在 `applyHandoffCases` 回 true(= `persistClinicalCases` 沒丟錯 = 雲端存檔成功)**之後**才算;寫入失敗就沒有收據。`handoffReceipt` 換一份交接檔才清(改代號輸入不清)。`file` 只留檔名 |
+
+**`acuting-preshift-export-v1` 的 data 形狀**(每位病人一筆,照 picks 順序;找不到 / 重複勾的列在 `skipped`):
+`{ schema, date, generatedAt, notice, patients: [{ time, identity: { patientCode, caseId, displayCode, sexAge, caseTitle }, chiefComplaint,
+diagnosis: { western, tcmDisease, tcmPattern: { items, source: "recorded", field }, lastRecordedPattern: { text, visitDate, provider, source } | null },
+safety: { flags, allergies: { status, text }, currentMeds, structuredMeds, attention: [{ level, label, source, snippet, negated, family }], interactionChecked, problems: [{ level, text, source }] },
+lastTreatment: { visitDate, daysSince, provider, pattern, treatmentPrinciple, pathomechanism, sets: [{ head, items }], method, herbs: { issued, notConfirmed } } | null,
+recentPoints: [≤3 { visitDate, provider, sets }], outcomes: [≤5 { visitDate, outcomes, verdict, prePost, metrics }], ask: [{ text, source }], learning: [...], redactedLines }], skipped: [{ caseId, reason }], redactedLines }`
+- 切面 = 診前單的 `before`:**今天與之後的就診不進來**(含當天的學習項目)。初診 → `lastTreatment: null`,Markdown 寫「初診」。
+- 每個欄位都是 `build()` / `summarizeCase()` 已經算好的,或原欄位照搬:`sets` = `summary.quick.treatment.sets`、`ask` = `summary.quick.ask`、`attention` / `problems` = summarizeCase 的、方藥開立狀態 = build 的 `rx` / `unverifiedRx`。治則、病機用原欄位全文(summarizeCase 的 `principle` 會截在 80 字)。
+- 學習層只帶 `review` 是 `reviewed` / `confirmed_by_preceptor` 的;**沒標 review 的一律不帶**(D39 預設就是 unreviewed)。不帶 `author` / `createdAt`。
+- 自由文字裡含計費碼(規則同格式閘門)/ 電話 / email / 生日 / 保險字樣的**那一行整行拿掉**,只記行數 `redactedLines`,Markdown 開頭寫「另有 N 行…已整行拿掉」。同一行的臨床字也會一起拿掉 —— 這是刻意的(寧可少,不外流)。
+- `interactionChecked: false`(模組或知識庫沒載入)→ Markdown 寫「沒有跑,不代表沒有交互作用」。
+- 產生時間由呼叫端傳(`preshiftExport` 預設 `new Date().toISOString()`);模組本身不讀時鐘,同一個輸入逐字相同。
+
+**收據的對應規則**(六種狀態外不加新狀態):
+- `appended`:SOAP 接到既有病人。**只補標註的列寫入後也是 `appended`**,`noteId` 空、`reason`「只補標註 N 欄(沒有新增 SOAP)」。
+- `new_patient`:`patientCode` = 系統剛發的永久編號(從寫入後的病例讀,不是預覽填的顯示代號);`displayCode` = 預覽填的。
+- `skipped_same_date`:系統裡那個病例同日已有 SOAP、預設不匯;`caseId` 指那個病例,`noteId` 空。
+- `already_imported`:`noteId` / `caseId` 指回當初那筆。
+- `not_selected`:沒勾 / 新病人沒勾「建立新病人」/ 沒填代號,`reason` 寫哪一種。
+- `error`:這一列有錯沒寫(`reason` = 錯誤訊息,只有欄位名、日期、代號,不轉述病歷);**計畫要寫、寫入後卻找不到的也是 `error`**,收據不會宣稱沒落地的 `appended` / `new_patient`。
+- 有錯的列,`patientCode` 只填系統裡真的有的編號,不把交接檔的候選代號當身分。
+
+**給 Codex(畫面)**:
+- 診前單「AI Handoff Export」:勾選 → `preshiftExport(date, picks)` → 預覽 `markdown`、複製 `markdown`、下載 `json` 與 `markdown`(私有檔,不進 git)。picks 可以從當天班表 `AcuTingPreshift.dayEntries(data, date)` 的 `caseId` / `time` 來。
+- 匯入面板:寫入後 `handoffReceipt` 有值 → 顯示列表、提供下載 `JSON.stringify(handoffReceipt, null, 2)`。
+- 預覽狀態格:同日重複的列,錯誤訊息前面還會先印「接到 … 加這次就診」(既有排版);有錯時要不要隱藏那句,請你決定。
+
+**驗證**(全部虛構病例):
+- `node scripts/validate-import-receipt.js`:**42 PASS / 0 FAIL**(S 同日重複 16、R 收據 20、W 接線 6)。S15–S16 用同一份虛構檔跑格式閘門與匯入器,兩邊都擋、同一句 `one visit = one item`。
+- `node scripts/validate-preshift-export.js`:**45 PASS / 0 FAIL**(X 內容 31、Y 唯讀 8、W 接線 6)。Y:輸入 deep-freeze 照跑、localStorage / 雲端 writeKey / 學習層 writeDoc 的 spy 寫入 0 次、同輸入兩次 JSON 與 Markdown 逐字相同。
+- 兩支都加進 validate.yml(接在 validate-case-learning 後面)。
+- 負控:故意弄壞 18 種(同日重複不擋、用原始代號比、新病人不比、只擋第二筆、收據不認錯誤列、不檢查落地、收據帶病歷文字、新病人編號寫成顯示代號、收據在寫入前產生、未審閱 AI 也帶、不拿掉計費碼、不檢查切面、偷寫 localStorage、改到輸入、自己讀時鐘、治則用截斷版、匯出不走診前單切面、收據搬到寫入前)→ **18/18 轉紅**。
+- 真瀏覽器(本機 wrangler + 本機 D1,`127.0.0.1:8811`,虛構病例):`preshiftExport` 匯出 2 位、找不到的 1 個列在 skipped、兩次輸出逐字相同;匯入一份 4 筆的虛構交接檔 → 同日兩筆都擋、寫入 2 筆,收據 `error, error, appended, new_patient`,新病人編號 `PTM-` 開頭且跟雲端那份病例一致,病例 2 → 3、SOAP 4 → 6,收據裡沒有病歷文字,console 0 錯誤。
+
+**仍待確認**:
+1. 只補標註寫入記成 `appended`(六種狀態不夠分)—— 登入病例視窗的名冊如果要分開,收據要加欄位。
+2. 收據不記學習層寫了幾項(形狀照草案);要的話加一個欄位。
+3. 匯出的 `attention.snippet`、`problems.text` 是病歷原句片段(診前要用),Markdown 會帶進 ChatGPT 對話 —— 跟草案一致,列出來讓 Ting 知道。
+
 ## 2026-12-09 Ocean Flow 2.0 分支交接
 
 - `codex/clinical-ocean-flow-v2` 基於 `0851949f`（整合 Claude 速查，保留班表複習、風險順序與穴位別名去重），新增三層閱讀、警示／用穴首層、SOAP 場域捷徑與 Phase C 病例比較／月誌雙向。正式發布仍以 Ting 本次核准為準。
@@ -96,7 +145,7 @@
 
 ### Claude 回填:D39 學習層資料層(2026-12-09,給 Codex 接續驗收畫面)
 
-**分支 `claude/d39-learning-layer`,程式 commit `fcc9118f`(已 rebase 到 `origin/main` @ `b55902aa`;之後再 rebase sha 會變,以分支為準)。還沒上 main**:
+**分支 `claude/d39-learning-layer`,程式 commit `97f05313`(已 rebase 到 `origin/main` @ `7cf48928`;之後再 rebase sha 會變,以分支為準)。還沒上 main**:
 Ting 這輪說只改程式與契約實作,推 main 前要她確認。src/**、D1 綱要、PROTECTED_KEYS 沒動;正式 D1 寫入 0、正式病例讀取 0。
 
 **實際 API**(`js/case-learning.js`,全域 `window.AcuTingCaseLearning`;index.html 在 `acu-sets.js` 之後、`app.js` 之前載入):
@@ -247,6 +296,9 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `app.js`(D39 學習層,分支 `claude/d39-learning-layer`) | `clinicalLearningForNote` + `clinicalBriefView` 裡的 `forNote:`;`handoffPlan()`(面板與寫入共用);`applyHandoffFromPanel` 先 `applyHandoffCases` 再寫學習層;`syncHandoffStatus` 狀態格的學習層那一行與按鈕文字 |
 | `index.html`(D39) | `js/case-learning.js` 在 `js/acu-sets.js` 之後、`app.js` 之前 |
 | `js/visit-handoff.js`(D39) | `NOTE_KEYS_V1` / `FORBIDDEN_NOTE_KEYS`、`noteContract`、`planRowLearning`、`applyHandoffLearning`;`planHandoff` 第 4 個參數 `opts` |
+| `js/visit-handoff.js`(一班只匯入一次) | `sameVisitInFile`(planHandoff 內呼叫)、`importReceipt` / `RECEIPT_SCHEMA` / `RECEIPT_STATUSES` |
+| `app.js`(一班只匯入一次) | 全域 `handoffFileName` / `handoffReceipt`;交接檔載入時設檔名、清收據;`applyHandoffFromPanel` 寫入成功後 `handoffReceipt = H.importReceipt(...)`;新函式 `preshiftExport(date, picks, generatedAt)`(在 `clinicalBriefView` 前面) |
+| `index.html`(一班只匯入一次) | `js/preshift-export.js` 在 `js/case-learning.js` 之後 |
 | `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
 
 ### 給 Codex:病例資料契約 D39(2026-12-09,**你畫病例 / 診前單之前先讀**)

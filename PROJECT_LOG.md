@@ -1,6 +1,18 @@
+# 2026-12-09 — 一班只匯入一次:同日重複擋下 + Import Receipt + 診前唯讀匯出(分支,未上 main;沒有改任何病例)
+
+**MEASURED TREE: claude/d39-learning-layer,基底 origin/main @ 7cf48928**(疊在 D39 兩個 commit 之上;全部用虛構病例;正式 D1 寫入 0)
+
+Ting 12/09 Workflow Update:「將 Pre-Shift 改為支援唯讀資料匯出」;一班只匯入一次。契約草案在 `docs/AI_TEAM_HANDOFF.md`(登入病例視窗 `7cf48928`)。
+
+- **同日重複**(實測過的 bug):同一份交接檔同一位病人同一天兩筆 → 以前兩筆都寫入、同一天兩次就診;現在兩筆都擋。身分用解析後的(編號 / 顯示代號 / 舊編號 / 新病人預覽代號)。訊息跟格式閘門同一句 `one visit = one item`。
+- **Import Receipt** `acuting-import-receipt-v1`:`AcuTingVisitHandoff.importReceipt` 純函式;app.js 在雲端存檔成功之後才產生(`handoffReceipt`)。只含代號;新病人的永久編號從寫入後的病例讀;沒落地的列記 `error`,不宣稱 `appended`。
+- **診前唯讀匯出** `acuting-preshift-export-v1`:新模組 `js/preshift-export.js`,app.js `preshiftExport(date, picks)` 走 `clinicalBriefView(item, date, true)`(跟診前單同一個呼叫)。JSON + Markdown;不帶出生年月、聯絡方式、保險、計費碼、未審閱 AI 推論(整行拿掉,只記行數)。
+- **驗證**:`validate-import-receipt` 42/0、`validate-preshift-export` 45/0(新,掛進 validate.yml);突變負控 18/18 轉紅;本機 wrangler 8811 虛構 D1:同日兩筆擋下、新病人 PTM 收據與雲端一致、病例 2→3 / SOAP 4→6、console 0 錯誤。
+- **畫面歸 Codex**:診前單「AI Handoff Export」(勾選 → 預覽 → 複製 / 下載)、匯入後顯示 / 下載收據。
+
 # 2026-12-09 — D39 學習層資料層:唯讀 forNote + 交接檔 learning 匯入(分支,未上 main;沒有改任何病例)
 
-**MEASURED TREE: claude/d39-learning-layer,基底 origin/main @ b55902aa(原 9b7506d7,已 rebase)**(全部用虛構病例;正式 D1 寫入 0)
+**MEASURED TREE: claude/d39-learning-layer,基底 origin/main @ 7cf48928(原 9b7506d7,已 rebase 兩次)**(全部用虛構病例;正式 D1 寫入 0)
 
 - **新** `js/case-learning.js`:`AcuTingCaseLearning.forNote(soapId, cases)` → `{ learning: { caseId, visitDate, items } }` 或 `null`。
   caseId / visitDate 跟原 SOAP 不完全一致就不給;沒有學習層的舊病例照常顯示紀錄層。雲端 key `acuting-case-learning-v1`(跟病例同一個 D1 kv)。
