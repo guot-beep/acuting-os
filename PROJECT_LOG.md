@@ -1,3 +1,11 @@
+# 2026-12-10 — 病例閱讀精簡與診前交接
+
+- 病例、病人及診前三處共用速查。來源移至展開區，歷次就診可先讀日期和已記錄的療效摘要。
+- 正式病例、SOAP、資料契約與同步規則的寫入 0。50 例的私人預覽只使用本機匯出。
+- 驗證 `validate-preshift: 185 PASS / 0 FAIL`、`validate-acu-sets: 38 PASS, 0 FAIL`、`validate-interaction-check: 125 PASS / 0 FAIL`。
+- AI Handoff Export 已有選取、預覽和本機下載介面。缺正式隱私投影時不顯示。
+- 下一步由 Claude 接唯讀匯出、Import Receipt 和 D39 學習層。歷史病例逐欄調整依 D39 §7。
+
 # 2026-12-09 — D39 正式更新與 Claude 病例規格
 
 - Ting 授權於 CI 通過後更新正式站。正式程式 `ef2183fd`，核對 Cloudflare 前端資產 SHA-256 **6／6**。

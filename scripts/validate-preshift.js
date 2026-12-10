@@ -195,9 +195,9 @@ const brief = Brief.render(view,{fullSource:true});
 check("歷史診前不包含當日、未來、無效日期；當日仍能編輯", view.last.visitDate === "2026-01-03" && view.dayVisits.length === 1 && view.unknownDate.length === 2 && !/FUTURE|SAME DAY/.test(brief) && !brief.split("<div data-cb-record>")[0].includes("INVALID") && brief.split("<div data-cb-record>")[1].includes("INVALID"));
 check("病人頁最近就診只取有效且已到期的 SOAP 日期", Brief.latestRecordedDate([fictional], D) === D && Brief.latestRecordedDate([{updatedAt:D, soapNotes:[{visitDate:"2026-02-30"},{visitDate:"2026-01-06"}]}], D) === "");
 check("針灸與方藥獨立日期，未核實方藥清楚註記", view.acupuncture.visitDate === "2026-01-03" && view.rx.visitDate === "2026-01-01" && /Issuance unverified/.test(brief) && brief.includes(fictional.soapNotes[4].formulaHerbs));
-check("首屏顯示警示原文及來源，且日期與病例不變", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Quick Brief") && brief.includes("安全旗標") && JSON.stringify(fictional) === originalFictional);
-check("辨證與實際配穴在展開控制前，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));
-check("治療思路與西醫診斷各自呈現來源，SOAP A 保留原記評估", /Treatment reasoning[\s\S]*Demo treatment principle[\s\S]*Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(brief));
+check("警示保留在重點之前，依據收在可展開區，病例不被改寫", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Clinical highlights") && /cb-evidence-sources[\s\S]*安全旗標/.test(brief) && JSON.stringify(fictional) === originalFictional);
+check("辨證與實際配穴保留原始關係，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));
+check("治療思路標原記日期，西醫診斷保留原記評估", /Treatment reasoning[\s\S]*datetime="2026-01-03"[\s\S]*Demo treatment principle/.test(brief) && /Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(brief));
 const setsOnly = brief.split('class="cb-acupuncture-points"')[1].split('data-cb-original')[0];
 check("配穴逐組按原順序、保留未對應項目與跨組重複；解析綁正確組", [1,2,3,4].every((n,i,a) => setsOnly.indexOf(`Set ${n}`) > (i ? setsOnly.indexOf(`Set ${a[i-1]}`) : -1)) && setsOnly.includes("&lt;unknown&gt;") && (setsOnly.match(/>A<\/span>/g) || []).length === 2 && /Set 2[\s\S]*Set two reasoning[\s\S]*Set 3/.test(setsOnly));
 check("反證引用、翻譯待補、已署名督導與待核資料保留；無來源督導不呈現", ["2026-01-03.subjective", "Translation pending", "Attributed teaching", "Disputed original note"].every((part) => brief.includes(part)) && !brief.includes("Unattributed teaching"));
@@ -298,7 +298,7 @@ check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:ra
   check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view\)/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
   check("列印使用速查並還原各病例原文的展開狀態", /\.ps-card details\[open\]/.test(uiSrc) && /d\.open = false/.test(uiSrc) && /d\.open=open/.test(uiSrc));
   check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
-  check("既有一分鐘複習仍區分歷史治療與當日處方", /不是今天的處方/.test(uiSrc));
+  check("診前單用穴標明為前次紀錄並保留日期，排除同日治療", /Prior acupuncture[\s\S]*datetime="2026-01-03"/.test(brief) && !brief.includes("SAME DAY"));
 }
 // ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
 const ES = CS.emptyCaseSections;
@@ -316,7 +316,7 @@ check("那一行明寫「尚未記錄」(沒記錄 ≠ 記了沒有)", /<small>�
 check("病例四個主要區域皆有入口", ["caseSecKey","caseSecSoap","caseSecLearning","caseSecMyNotes"].every((id) => appSrc.includes(`data-case-jump="${id}"`) && appSrc.includes(`id="${id}"`)));
 check("心得沒有時 caseNotesHtml 不畫空區塊,加入今天的按鈕改由 caseQuickAddHtml 提供", /if \(!list\.length\) return "";/.test(uiSrc) && /caseQuickAddHtml/.test(uiSrc) && /caseNoteCount/.test(uiSrc));
 check("病例詳情保留完整資料入口", /id="caseSecInfo"/.test(appSrc) && /data-case-edit-missing/.test(appSrc));
-check("病例總覽分開呈現西醫、中醫與原記成效", ["Biomedical diagnosis", "TCM diagnosis", "Recorded outcome", "Chief complaint"].every((label)=>brief.includes(label)));
+check("病例總覽分開呈現西醫、中醫與原記成效", ["Biomedical diagnosis", "TCM diagnosis", "Treatment response", "Chief complaint"].every((label)=>brief.includes(label)));
 check("JSON 排程檔", pj.date === "2026-01-09" && pj.rows.length === 2 && pj.errors.length === 0 && P.matchSchedule(pj, schedCases)[0].caseId === "case.s1", pj);
 const ph = P.parseSchedule(JSON.stringify({ schema: "acuting-visit-handoff-v1", items: [], preshift: { date: "2026-01-10", entries: [{ code: "PT-000101", time: "09:00" }] } }), "");
 check("週交接檔裡的 preshift 區塊也收", ph.date === "2026-01-10" && ph.rows.length === 1, ph);

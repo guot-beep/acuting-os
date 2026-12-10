@@ -10476,7 +10476,16 @@ function renderClinicalCaseDetail(item) {
   });
   const brief = clinicalBriefView(item);
   const mode = AcuTingClinicalBriefUI.labelMode();
-  const visitRow = (n) => `<details class="case-visit"><summary><time>${escapeHtml(n.visitDate || "Undated · 未填日期")}</time><span>Visit ${escapeHtml(n.visitNumber || "—")} · ${escapeHtml(AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).provider || "Provider not recorded · 未記錄醫師")}</span>${verdictBadge(n.outcomeVerdict)}</summary>${renderSoapNoteCard(n)}${AcuTingClinicalBriefUI.fullSource(n)}</details>`;
+  const visitRow = (note) => {
+    const validDate = AcuTingClinicalBriefUI.isVisitDate(note.visitDate);
+    const heading = validDate ? `<time datetime="${escapeAttribute(note.visitDate)}">${escapeHtml(note.visitDate)}</time>`
+      : `<span>${escapeHtml(note.visitDate || "Undated · 未填日期")}</span>`;
+    const outcome = String(note.outcomes || "").trim().replace(/\s+/g, " ");
+    const excerpt = outcome.length > 90 ? outcome.slice(0, 90).trimEnd() + "…" : outcome;
+    return `<details class="case-visit"><summary>${heading}${note.visitNumber ? `<span>#${escapeHtml(note.visitNumber)}</span>` : ""}${verdictBadge(note.outcomeVerdict)}
+      ${excerpt ? `<span class="case-visit-outcome">${escapeHtml(excerpt)}</span>` : ""}</summary>
+      ${renderSoapNoteCard(note)}${AcuTingClinicalBriefUI.fullSource(note)}</details>`;
+  };
   // 空區塊收成一行(修正:2026-12-01 Ting「Hide empty sections」,規則在 AcuTingCaseSearch.emptyCaseSections)
   const emptySec = AcuTingCaseSearch.emptyCaseSections(item, {
     outcomeRows: computeOutcomeTrackingRows(item).length,
@@ -10506,15 +10515,14 @@ function renderClinicalCaseDetail(item) {
       </div>
     </div>
     <nav class="case-jump case-primary-nav" aria-label="Case sections 病例區域">
-      <button type="button" class="ghost" data-case-jump="caseSecKey">Overview <small>病例總覽</small></button>
-      <button type="button" class="ghost" data-case-jump="caseSecSoap">Visit History <small>歷史 SOAP · ${notes.length}</small></button>
-      <button type="button" class="ghost" data-case-jump="caseSecLearning">Clinical Learning <small>中西醫臨床學習</small></button>
-      <button type="button" class="ghost" data-case-jump="caseSecMyNotes">My Notes <small>臨床心得</small></button>
+      <button type="button" class="ghost" data-case-jump="caseSecKey">病例總覽 <span lang="en">Overview</span></button>
+      <button type="button" class="ghost" data-case-jump="caseSecSoap">就診歷程 <span lang="en">Visits · ${notes.length}</span></button>
+      <button type="button" class="ghost" data-case-jump="caseSecLearning">臨床學習 <span lang="en">Learning</span></button>
+      <button type="button" class="ghost" data-case-jump="caseSecMyNotes">心得 <span lang="en">Notes</span></button>
     </nav>
     ${renderPatientHeaderBar(item)}
     <section class="case-region" id="caseSecKey" aria-label="Overview 病例總覽">
-      <h3 class="case-region-title">Overview <small>病例總覽</small></h3>
-      ${[item.sex,item.birthYearMonth || item.birthYear,item.occupation].some(Boolean) ? `<p class="cb-source">Patient profile · 病人資料 <strong>${escapeHtml([item.sex,item.birthYearMonth || item.birthYear,item.occupation].filter(Boolean).join(" · "))}</strong></p>` : ""}
+      ${[item.sex,item.birthYearMonth || item.birthYear,item.occupation].some(Boolean) ? `<p class="cb-source"><strong>${escapeHtml([item.sex,item.birthYearMonth || item.birthYear,item.occupation].filter(Boolean).join(" · "))}</strong></p>` : ""}
       ${clinicalBriefHtml(brief, {
         mode, includeHistory: false, includeLearning: false,
         fullRecordAction: `<button type="button" class="ghost" data-case-jump="caseSecSoap">${AcuTingClinicalBriefUI.label("Full Record", "完整紀錄")}</button>`
@@ -10543,7 +10551,6 @@ function renderClinicalCaseDetail(item) {
     </section>
     <section class="case-region" id="caseSecSoap" aria-label="Visit History 歷史 SOAP">
       <h3 class="case-region-title">Visit History <small>歷史 SOAP · ${notes.length}</small></h3>
-      <p class="cb-source">Newest first · 由新到舊；展開查看完整記錄與編輯入口。</p>
       <div class="case-visit-timeline">
         ${notes.filter((n) => !brief.unknownDate.includes(n)).map(visitRow).join("") || (!notes.length ? `<p class="cb-empty">No SOAP notes yet · 尚無就診紀錄。</p>` : "")}
         ${brief.unknownDate.length ? `<div class="cb-date-review"><h4>Visit dates to verify · 待確認就診日期</h4>${brief.unknownDate.map(visitRow).join("")}</div>` : ""}
@@ -11272,17 +11279,14 @@ function renderDeepStudyPanel(item, opts = {}) {
 }
 
 function renderSoapNoteCard(note) {
-  const title = note.visitNumber ? `Visit ${note.visitNumber}` : "SOAP Note";
-  // 版面(修正:2026-12-01 Ting「重點一目了然,現在有點亂」):有填的才佔一格,沒填的收成最下面一行「未填:…」。
-  // 「Treatment record links」那格拿掉:它把穴位 / 方劑的內部代碼(formula.xxx)再印一次,跟上面的用穴、方藥重複。
-  const missing = [];
-  const has = (v) => (Array.isArray(v) ? v.length > 0 : String(v ?? "").trim() !== "");
-  const cell = (label, value, html) => (has(value) ? `<div><small>${escapeHtml(label)}</small><span>${html !== undefined ? html : escapeHtml(value)}</span></div>` : (missing.push(label.split(" ")[0]), ""));
-  const block = (letter, text, sub) => (has(text) ? soapBlock(letter, text, sub) : (missing.push(letter), ""));
+  const context = AcuTingPreshift.splitSupervisorField(note.referralOrSupervisorQuestion);
+  const has = (value) => Array.isArray(value) ? value.length > 0 : String(value ?? "").trim() !== "";
+  const cell = (label, value, html) => has(value)
+    ? `<div><small>${escapeHtml(label)}</small><span>${html ?? escapeHtml(value)}</span></div>` : "";
+  const block = (letter, text, sub) => has(text) ? soapBlock(letter, text, sub) : "";
   const pointsText = note.pointsUsed || (note.acupointLinks || []).join("、");
   const modalText = [note.technique, note.modalities, ...(note.modalitiesPerformed || []).map(resolveModalityName)].filter(Boolean).join(" · ");
   const herbText = note.formulaHerbs || [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map((id) => (typeof autoLinkLabel === "function" ? autoLinkLabel(id) : id))].join("、");
-  const linkCell = (label, list) => (has(list) ? `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(formatNoteList(list))}</span></div>` : "");
   const soapCells = [block("S", note.subjective, "主觀 Subjective"), block("O", note.objective, "客觀 Objective"), block("A", note.assessment, "評估 Assessment"), block("P", note.plan, "計畫 Plan")].join("");
   const miniCells = [
     cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),
@@ -11291,17 +11295,13 @@ function renderSoapNoteCard(note) {
     cell("生命徵象 Vitals", note.vitals),
     cell("療效 Outcomes", note.outcomes),
   ].join("");
-  const linkCells = [
-    linkCell("Western links", note.westernConditionLinks), linkCell("TCM disease links", note.easternDiseaseLinks),
-    linkCell("Pattern links", note.tcmPatternLinks), linkCell("Safety links", note.safetyFlagLinks), linkCell("Symptom links", note.symptomLinks),
-  ].join("");
   return `
     <article class="soap-note" id="soap-${escapeAttribute(note.id)}">
       <div class="timeline-head">
-        <h4>${escapeHtml(title)}</h4>
         <div class="case-actions">
-          <small class="timeline-date">${escapeHtml([note.visitDate, note.fertilityPhase, note.cyclePhase, note.workflowLink, note.cycleDay ? `CD${note.cycleDay}` : ""].filter(Boolean).join(" · "))}</small>
-          ${verdictBadge(note.outcomeVerdict)}
+          ${context.provider ? `<span class="timeline-date">${escapeHtml(context.provider)}</span>` : ""}
+          ${[note.fertilityPhase, note.cyclePhase, note.workflowLink, note.cycleDay ? `CD${note.cycleDay}` : ""].some(Boolean)
+            ? `<small class="timeline-date">${escapeHtml([note.fertilityPhase, note.cyclePhase, note.workflowLink, note.cycleDay ? `CD${note.cycleDay}` : ""].filter(Boolean).join(" · "))}</small>` : ""}
           ${avsStatusBadge(note)}
           <button class="ghost" type="button" data-edit-soap="${escapeAttribute(note.id)}">編輯</button>
           <button class="ghost" type="button" data-checkout-soap="${escapeAttribute(note.id)}">結帳 Checkout</button>
@@ -11329,10 +11329,9 @@ function renderSoapNoteCard(note) {
       ${renderLifestyleAdverseEventsView(note)}
       ${window.AcuTingPrePostUI?.view(note) || ""}
       ${renderSoapExamView(note)}
-      ${linkCells ? `<div class="soap-link-grid">${linkCells}</div>` : ""}
-      ${(note.referralOrSupervisorQuestion) ? `
+      ${context.question ? `
       <div class="tcm-dx-row">
-        <div class="wide"><small>轉介/督導問題 Referral / supervisor question</small><span>${escapeHtml(note.referralOrSupervisorQuestion)}</span></div>
+        <div class="wide"><small>轉介／督導問題 Referral</small><span>${escapeHtml(context.question)}</span></div>
       </div>` : ""}
       ${(note.differentialConsidered || note.reflection || note.ifIneffectivePlan) ? `
       <div class="soap-reflection-view">
@@ -11340,7 +11339,6 @@ function renderSoapNoteCard(note) {
         ${note.reflection ? `<div><small>按語 Reflection</small><span>${escapeHtml(note.reflection)}</span></div>` : ""}
         ${note.ifIneffectivePlan ? `<div><small>若無效 If ineffective</small><span>${escapeHtml(note.ifIneffectivePlan)}</span></div>` : ""}
       </div>` : ""}
-      ${missing.length ? `<div class="soap-missing"><small>未填</small> ${escapeHtml(missing.join("、"))}</div>` : ""}
     </article>
   `;
 }
