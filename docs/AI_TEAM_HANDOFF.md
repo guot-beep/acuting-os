@@ -19,6 +19,67 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-09 Workflow Update：一班只匯入一次（Ting 定）
+
+**決策**
+- 每個跟診日用一個 ChatGPT 對話。
+- 診前不正式匯入病例；診中不要求持續更新 OS。
+- 正式 SOAP 完成後，診後一次批次整理、匯入。
+- OneNote 退出每日臨床工作流程。
+
+成功指標不是功能數，而是減少 Ting 每次跟診的行政時間、提高臨床學習價值。
+
+```text
+診前（唯讀）  診前單勾今天的病人 → AI Handoff Export → acuting-preshift-export-v1（私有檔，貼進當天 ChatGPT 對話）
+診中          觀察留在當天 ChatGPT 對話，不寫 OS
+診後（一次）  正式 SOAP → 交接檔 acuting-visit-handoff-v1 → 閘門 + 配對差異預覽 → Ting 核准該批 → 匯入
+              → Import Receipt → 私人 Patient Identity Registry
+```
+
+**分工**
+
+| | Claude（資料層） | Codex（畫面） |
+|---|---|---|
+| 診前 | 唯讀匯出純函式：不建 Visit、不寫病例、不寫診前單 | 診前單**不刪**，分兩種用法：Clinical Brief（既有速查）與 AI Handoff Export（勾選病人 → 預覽 → 複製／下載）。沿用排程、摘要、知識速查、心得；減少多層卡片、重複資訊與不必要的操作，保留 Ocean Flow |
+| 診後 | 同日重複擋下、Import Receipt、D39 學習層 | 寫入後顯示收據、下載收據 |
+
+**診前匯出 `acuting-preshift-export-v1`（契約草案，實作時在這裡回填實際 API）**
+- 每位病人帶這些：
+  - 身分：`patientCode`、`caseId`、`displayCode`、性別年齡（`F39`）、`caseTitle`、今天時段。
+  - 診斷：西醫、中醫病名、證型，各標來源。
+  - 安全：`safetyFlags`、目前用藥、過敏、交互檢查結果。
+  - 最近一次治療：日期、Provider、證型、治則、逐組用穴原文、方藥與開立狀態（`not confirmed as issued` 照實標）。
+  - 最近 3 次的用穴摘要。
+  - 歷史療效：`outcomes`、前後分數。
+  - 本次要問：`summarizeCase` 已算出的追問項。
+  - 學習層：只帶已審閱的（D39 `forNote`）。
+- **來源**：`AcuTingPreshift.summarizeCase` 與 `AcuTingClinicalBriefUI.build` 已經算好的東西，不另寫一套判讀。
+- **不帶**：姓名（OS 本來就沒存）、完整生日、聯絡方式、保險、CPT、未審閱的 AI 推論。
+- **唯讀要能驗**：輸入 deep-freeze、儲存 spy 寫入 0 次；同一輸入輸出逐字相同。
+- **兩種格式**：JSON（給程式）＋ Markdown（貼進對話）。
+
+**診後匯入**
+- **一次就診只有一筆**：
+  - 同一檔案裡同一病人同一天有兩筆：這兩筆都不匯。多段錄音要在交接檔產出前合成一筆。
+  - 系統裡同日已有 SOAP：照舊預設不匯。
+- 新病人的 PTM 由 OS 發號（現行做法）。
+- **Import Receipt `acuting-import-receipt-v1`**：
+  - 寫入成功、雲端確認之後才產生。
+  - 只含代號，不含病歷內容：`{ schema, importedAt, file, before: {cases, soap}, after: {cases, soap}, rows: [{ ref, status, patientCode, displayCode, caseId, noteId, visitDate, reason }] }`。
+  - `status` 只有六種：`appended`、`new_patient`、`skipped_same_date`、`already_imported`、`not_selected`、`error`。
+  - 畫面顯示，也可下載。
+- **私人 Patient Identity Registry**：
+  - 是姓名 ↔ PTM ↔ 顯示代號的對照表，只在 Ting 電腦的私有資料夾，不進 OS、D1、git。
+  - 登入病例視窗每次拿到收據，就依 `ref` 更新它。新病人的 PTM 只在收據出現，收據是唯一的回填來源。
+
+**驗收**
+- 一次診前唯讀準備，一次診後匯入。
+- 新病人 PTM 由 OS 產生，匯入後自動回傳身分對照。
+- 同一次就診不重複建立。
+- Ting 不必手動維護多份病例文件。
+- 可識別病人資料不進公開 repo。
+- 沿用既有資料契約、備份、安全驗證與同步機制。
+
 ## 2026-12-09 Ocean Flow 2.0 分支交接
 
 - `codex/clinical-ocean-flow-v2` 基於 `0851949f`（整合 Claude 速查，保留班表複習、風險順序與穴位別名去重），新增三層閱讀、警示／用穴首層、SOAP 場域捷徑與 Phase C 病例比較／月誌雙向。正式發布仍以 Ting 本次核准為準。

@@ -51,6 +51,7 @@ const NEG = [
   ["translator remark in Chinese", (d) => { d.items[0].note.subjective += "（原文照錄）"; }, "translator / review remark"],
   ["review marker", (d) => { d.items[0].note.plan = "【待核】Weekly x 4"; }, "translator / review remark"],
   ["English review note", (d) => { d.items[0].note.objective += "\n[Source text ends mid-sentence above; not reconstructed.]"; }, "translator / review remark"],
+  ["same patient twice on one day (multi-segment recording)", (d) => { d.items.push(JSON.parse(JSON.stringify(d.items[0]))); }, "one visit = one item"],
   ["learning before Phase C", (d) => { d.items[0].learning = { items: [] }; }, "learning"],
 ];
 for (const [name, mut, want] of NEG) {

@@ -43,6 +43,7 @@ if (doc.schema !== "acuting-visit-handoff-v1") err("(file)", "schema must be exa
 if (!Array.isArray(doc.items) || !doc.items.length) err("(file)", "items must be a non-empty array");
 const isISO = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s + "T00:00:00Z")) && new Date(s + "T00:00:00Z").toISOString().slice(0, 10) === s;
 const refs = new Set();
+const visitKeys = new Map();   // patientCode|visitDate → first ref (one visit = one item; merge multi-segment recordings first)
 const scanPHI = (ref, where, v) => { const s = typeof v === "string" ? v : JSON.stringify(v); for (const [re, what] of PHI) if (re.test(s)) err(ref, `${where} contains ${what}`); };
 
 for (const [i, it] of (doc.items || []).entries()) {
@@ -68,6 +69,7 @@ for (const [i, it] of (doc.items || []).entries()) {
   for (const k of Object.keys(n)) if (typeof n[k] !== "string") err(ref, `note.${k} must be a string`);
   if (!isISO(n.visitDate || "")) err(ref, "note.visitDate must be a real YYYY-MM-DD");
   if (mRef && n.visitDate !== mRef[1]) err(ref, "ref date differs from note.visitDate");
+  if (!isNew && n.visitDate) { const vk = pc + "|" + n.visitDate; if (visitKeys.has(vk)) err(ref, `same patient and visitDate as ${visitKeys.get(vk)}: one visit = one item (merge recordings first)`); else visitKeys.set(vk, ref); }
   if (n.visitNumber !== undefined && n.visitNumber !== "") err(ref, "note.visitNumber must be \"\"");
   for (const k of Object.keys(n)) if (ONE_LINE.has(k) && /[\r\n]/.test(n[k] || "")) err(ref, `note.${k} is a one-line field but has a line break`);
   const q = String(n.referralOrSupervisorQuestion || "").split(/\r?\n/)[0].trim();
