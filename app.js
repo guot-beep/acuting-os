@@ -9087,25 +9087,6 @@ function casesForPatient(patient) {
   return clinicalCases.filter((c) => ids.has(c.id));
 }
 
-function patientMostRecentVisitDate(cases) {
-  let latest = "";
-  for (const c of cases) {
-    for (const note of c.soapNotes || []) {
-      if (note.visitDate && note.visitDate > latest) latest = note.visitDate;
-    }
-  }
-  if (!latest) {
-    // No dated SOAP notes anywhere for this patient — fall back to the most
-    // recent case-level timestamp so the row still sorts sanely, rather than
-    // silently sinking to the bottom next to patients with zero data.
-    for (const c of cases) {
-      const t = (c.updatedAt || c.startDate || "").slice(0, 10);
-      if (t && t > latest) latest = t;
-    }
-  }
-  return latest;
-}
-
 function patientTrackedMetricsCount(cases) {
   const ids = new Set();
   for (const c of cases) for (const note of c.soapNotes || []) for (const m of note.outcomeMetrics || []) if (m.metricId) ids.add(m.metricId);
@@ -9146,16 +9127,20 @@ function getFilteredPatientRows() {
     // as "zero patients", which would look like a healthy, empty clinic.
     return { rows: [], error: e.message };
   }
+  const today = localDateISO();
   const rows = patients.map((patient) => {
     const cases = casesForPatient(patient);
+    const mostRecentVisit = AcuTingClinicalBriefUI.latestRecordedDate(cases, today);
+    // Profile edits may order rows without being displayed as clinical visits.
+    const sortDate = mostRecentVisit || cases.map((item) => String(item.updatedAt || item.startDate || "").slice(0, 10)).sort().at(-1) || "";
     return {
       patient, cases,
-      mostRecentVisit: patientMostRecentVisitDate(cases),
+      mostRecentVisit, sortDate,
       trackedMetrics: patientTrackedMetricsCount(cases),
       needsReview: patientNeedsReview(patient)
     };
   });
-  rows.sort((a, b) => String(b.mostRecentVisit || "").localeCompare(String(a.mostRecentVisit || "")));
+  rows.sort((a, b) => b.sortDate.localeCompare(a.sortDate));
   const query = (patientSearch?.value || "").trim().toLowerCase();
   const filtered = query ? rows.filter((r) => String(r.patient.patientCode || "").toLowerCase().includes(query)) : rows;
   // totalRows = 未經搜尋過濾的病人數。空清單時要分辨「搜尋沒命中」與

@@ -193,6 +193,7 @@ const learning = {
 const view = Brief.build(fictional,{date:D,before:true,unconfirmedRx:(v)=>v.includes("not verified"),forNote:()=>({learning})},P);
 const brief = Brief.render(view,{fullSource:true});
 check("歷史診前不包含當日、未來、無效日期；當日仍能編輯", view.last.visitDate === "2026-01-03" && view.dayVisits.length === 1 && view.unknownDate.length === 2 && !/FUTURE|SAME DAY/.test(brief) && !brief.split("<div data-cb-record>")[0].includes("INVALID") && brief.split("<div data-cb-record>")[1].includes("INVALID"));
+check("病人頁最近就診只取有效且已到期的 SOAP 日期", Brief.latestRecordedDate([fictional], D) === D && Brief.latestRecordedDate([{updatedAt:D, soapNotes:[{visitDate:"2026-02-30"},{visitDate:"2026-01-06"}]}], D) === "");
 check("針灸與方藥獨立日期，未核實方藥清楚註記", view.acupuncture.visitDate === "2026-01-03" && view.rx.visitDate === "2026-01-01" && /Issuance unverified/.test(brief) && brief.includes(fictional.soapNotes[4].formulaHerbs));
 check("首屏顯示警示原文及來源，且日期與病例不變", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Quick Brief") && brief.includes("安全旗標") && JSON.stringify(fictional) === originalFictional);
 check("辨證與實際配穴在展開控制前，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));

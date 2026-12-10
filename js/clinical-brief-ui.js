@@ -37,13 +37,24 @@
   const hasRecordedPattern = (n) => has(n.tcmPattern) || arr(n.tcmPatternSelections).length > 0;
   const isTcmLearning = (entry) => entry.source === "ai_learning" && entry.section.startsWith("tcm.");
   const isReasoning = (entry) => ["tcm.pathogenesis", "tcm.principle"].includes(entry.section);
+  function isVisitDate(date) {
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const day = new Date(`${date}T00:00:00Z`);
+    return Number.isFinite(+day) && day.toISOString().slice(0,10) === date;
+  }
+  function latestRecordedDate(cases, upTo) {
+    let latest = "";
+    for (const item of cases) {
+      for (const note of arr(item.soapNotes)) {
+        const date = note?.visitDate;
+        if (isVisitDate(date) && date <= upTo && date > latest) latest = date;
+      }
+    }
+    return latest;
+  }
   function build(item, opts, P) {
     const o = opts || {}, date = o.date;
-    const valid = (n) => {
-      if (!n || !P.isISODate(n.visitDate)) return false;
-      const day = new Date(`${n.visitDate}T00:00:00Z`);
-      return Number.isFinite(+day) && day.toISOString().slice(0,10) === n.visitDate;
-    };
+    const valid = (n) => isVisitDate(n.visitDate);
     const all = arr(item.soapNotes).filter(Boolean);
     const history = all.filter((n) => valid(n) && (!date || (o.before ? n.visitDate < date : n.visitDate <= date)))
       .slice().sort((a,b) => b.visitDate.localeCompare(a.visitDate) || Number(b.visitNumber || 0)-Number(a.visitNumber || 0) || String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
@@ -330,7 +341,7 @@
       return duplicate ? {...r,dupOf:r.caseId,caseId:""} : r;
     });
   }
-  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,reviewSchedule,resolveScheduleRows};
+  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,latestRecordedDate,reviewSchedule,resolveScheduleRows};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AcuTingClinicalBriefUI = api;
 })(typeof window !== "undefined" ? window : globalThis);

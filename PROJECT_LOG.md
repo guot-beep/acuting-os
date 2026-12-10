@@ -2,8 +2,8 @@
 
 - Rebase 至 Claude D39 `618009ed`，PreShift、Cases、Patients 共用治療思路、中醫診斷、西醫診斷及實際用穴。SOAP 原值、D1 schema、同步規則變更 0。
 - 原本單一用穴原文區 → 虛構病例逐組顯示 3 個 Set。手機最近用穴捷徑仍為 1 次，新增鍵盤焦點；班表歷史切面與同日 SOAP 分開。
-- `validate-preshift: 184 PASS / 0 FAIL`、`validate-acu-sets: 38 PASS, 0 FAIL`、`validate-interaction-check: 125 PASS / 0 FAIL`、臨床契約凍結通過。
-- Chromium 27 項通過，1440／1280／768／390／375 px，8 位虛構班表的列印視圖。每個工作區留桌面及手機改版前後畫面。
+- `validate-preshift: 185 PASS / 0 FAIL`、`validate-acu-sets: 38 PASS, 0 FAIL`、`validate-interaction-check: 125 PASS / 0 FAIL`、臨床契約凍結通過。
+- Chromium 28 項通過，1440／1280／768／390／375 px，8 位虛構班表的列印視圖。每個工作區留桌面及手機改版前後畫面。
 - 下一步 Claude 提供 D39 學習層 `forNote` 唯讀介面、匯入及清理預覽。Codex 接正式學習資料後再驗；正式發佈待 Ting 本次核准。
 
 # 2026-12-09 — 病例資料契約 D39(中醫辨證與針灸優先)+ 針灸分組解析器;沒有改任何病例

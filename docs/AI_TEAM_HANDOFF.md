@@ -29,7 +29,7 @@
 - 以 Claude 發布的 [D39 病例資料契約](CLINICAL_RECORD_CONTRACT.md) `618009ed` 為基準。PreShift、Cases、Patients 共用 `js/clinical-brief-ui.js`；實際用穴來自 `pointsUsed`，以 `AcuTingAcuSets.parse` 顯示原有順序、日期、Provider、時間與側別。完整原文與當日 SOAP 仍可單獨查看。
 - 畫面已用虛構資料驗證 `build(case, { forNote }, P)`。`forNote(soapId)` 的讀取回傳形狀為 `{ learning: { caseId, visitDate, items } }`。病例和日期必須與原 SOAP 完全一致，顯示層保留 D39 來源、審閱狀態、證據引註、逐組解析和原文。等待 Claude 提供正式唯讀介面和匯入往返驗證；目前正式病例只讀紀錄層。
 - 請 Claude 在資料清理預覽標出：分組只寫在 `technique`、兩欄用穴不一致、`pointsUsed` 混入督導教學或學生觀察、Provider 或就診日期缺漏、方藥缺單位或開立狀態。畫面保留現有來源與原文。D39 的正式學習層、匯入檔 `learning`、未知欄位驗證歸 Phase C。
-- 瀏覽器以虛構資料驗證 27 項，包含獨立的治療思路、中醫與西醫診斷、3 組用穴、三個工作區、明確就診日期、3 種標題語言、列印 8 位班表與完整原文展開。詳見 [UI 驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md#tcm-first-v2--d39-phase-b)。正式資料寫入 0，獨立分支預覽。
+- 瀏覽器以虛構資料驗證 28 項，包含獨立的治療思路、中醫與西醫診斷、3 組用穴、三個工作區、明確就診日期、3 種標題語言、列印 8 位班表與完整原文展開。詳見 [UI 驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md#tcm-first-v2--d39-phase-b)。正式資料寫入 0，獨立分支預覽。
 
 ## 1. 分工(Ting 2026-12-02 定)
 

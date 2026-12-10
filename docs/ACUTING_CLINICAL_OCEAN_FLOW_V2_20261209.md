@@ -46,8 +46,8 @@
 | 治療思路 | 病歷有寫才顯示原記治則、病機及日期。原記計畫與醫囑可展開。AI 病機與治則歸學習區並顯示來源，保留舊有原文。 |
 | 西醫診斷 | 病例診斷與就診連結可直接看。原記 SOAP 評估保留為原文，未記載結構化診斷時給一行說明。 |
 | 實際配穴與方藥 | 使用 D39 解析器逐組顯示日期、醫師、明確記載的時間與側別。保留未對應穴位、董氏、阿是、耳穴、跨組同穴及完整原文。方藥獨立按日期選取，保留未確認開立狀態。 |
-| 三個工作區 | PreShift 保留安全優先並分開歷史與所選日實際 SOAP。Cases 的完整紀錄直達訪視時間軸，無效日期另列。Patients 預先打開近期相關病例摘要。Clinical Learning、My Notes 及原本的編輯與同步流程保留。 |
+| 三個工作區 | PreShift 保留安全優先並分開歷史與所選日實際 SOAP。Cases 的完整紀錄直達訪視時間軸，無效日期另列。Patients 預先打開近期相關病例摘要，最近就診只採已到日期且有效的 SOAP。Clinical Learning、My Notes 及原本的編輯與同步流程保留。 |
 
-瀏覽器以 Chromium 驗證 27 項，檢查 1440、1280、768、390、375 px、英語／繁中／雙語標題、鍵盤焦點、精確 SOAP 日期及印出整天八位。正式 SOAP、D1 綱要及資料層變更 0。Playwright 在本機預覽注入 D39 虛構學習資料；Claude 的正式學習讀取介面與匯入往返仍待整合。原有學習佇列與正式紀錄照既有資料層讀取。
+瀏覽器以 Chromium 驗證 28 項，檢查 1440、1280、768、390、375 px、英語／繁中／雙語標題、鍵盤焦點、精確 SOAP 日期及印出整天八位。正式 SOAP、D1 綱要及資料層變更 0。Playwright 在本機預覽注入 D39 虛構學習資料；Claude 的正式學習讀取介面與匯入往返仍待整合。原有學習佇列與正式紀錄照既有資料層讀取。
 
-本機 `validate-preshift` 184，`validate-acu-sets` 38，`validate-exam-render` 74，`validate-interaction-check` 125，`validate-phase-c` 83，`test-keep-typing` 33，均零失敗。臨床資料契約凍結 35 表／390 欄吻合；defect ratchet 已量測層無回歸，本機缺 `pdftotext`，穴位卡頁碼層未量。程式及交接在 `codex/clinical-ocean-flow-v2`，本批未部署正式站。
+本機 `validate-preshift` 185，`validate-acu-sets` 38，`validate-exam-render` 74，`validate-interaction-check` 125，`validate-phase-c` 83，`test-keep-typing` 33，均零失敗。臨床資料契約凍結 35 表／390 欄吻合；defect ratchet 已量測層無回歸，本機缺 `pdftotext`，穴位卡頁碼層未量。程式及交接在 `codex/clinical-ocean-flow-v2`，本批未部署正式站。

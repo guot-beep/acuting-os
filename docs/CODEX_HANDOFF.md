@@ -1,7 +1,7 @@
 ## 2026-12-09 — TCM First v2 · D39 Phase B
 
 ```json
-{"branch":"codex/clinical-ocean-flow-v2","base":"618009ed","contract":"docs/CLINICAL_RECORD_CONTRACT.md","workspaces":["PreShift","Cases","Patients"],"browser_checks":27,"local_preshift_pass":184,"local_acu_sets_pass":38,"clinical_data_writes":0,"production_deployed":false,"pending":["Claude forNote read adapter","learning import round-trip","legacy source cleanup preview"]}
+{"branch":"codex/clinical-ocean-flow-v2","base":"618009ed","contract":"docs/CLINICAL_RECORD_CONTRACT.md","workspaces":["PreShift","Cases","Patients"],"browser_checks":28,"local_preshift_pass":185,"local_acu_sets_pass":38,"clinical_data_writes":0,"production_deployed":false,"pending":["Claude forNote read adapter","learning import round-trip","legacy source cleanup preview"]}
 ```
 
 ## 2026-12-09 — Clinical workspace consolidation
