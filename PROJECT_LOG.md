@@ -1,3 +1,11 @@
+# 2026-12-09 — D39 正式更新與 Claude 病例規格
+
+- Ting 授權於 CI 通過後更新正式站。正式程式 `ef2183fd`，核對 Cloudflare 前端資產 SHA-256 **6／6**。
+- PreShift、Cases、Patients 提供治療思路、中醫診斷、西醫診斷及實際配穴逐組呈現。瀏覽器合成驗收 28 項。
+- 匿名病例入口回 `401`、`auth_mode: passphrase`。正式病例、D1 綱要及資料寫入 0。
+- 將 [D39 病例撰寫與上線介面對照](docs/ACUTING_CLINICAL_IMPORT_STANDARD.md#d39-病例撰寫與上線介面對照) 加入 `CLAUDE.md` 與團隊交接。
+- 下一步由 Claude 回填正式學習資料讀取與往返結果，舊病例欄位整理另行逐筆預覽。
+
 # 2026-12-09 — TCM First v2 · D39 Phase B UI
 
 - Rebase 至 Claude D39 `618009ed`，PreShift、Cases、Patients 共用治療思路、中醫診斷、西醫診斷及實際用穴。SOAP 原值、D1 schema、同步規則變更 0。

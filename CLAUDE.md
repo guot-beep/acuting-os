@@ -10,6 +10,8 @@
 
 碰病例(輸入、交接檔、整理、病例畫面)先讀 `docs/CLINICAL_RECORD_CONTRACT.md`(D39):
 原始紀錄、AI 分析、督導教學、學生觀察、知識卡、待確認分開放;AI 推論不准寫進醫師紀錄欄位。
+同時看 [D39 撰寫與上線介面對照](docs/ACUTING_CLINICAL_IMPORT_STANDARD.md#d39-病例撰寫與上線介面對照)。
+改欄位、匯入器或學習資料時，依 [給 Claude 的上線交接](docs/AI_TEAM_HANDOFF.md#給-claude-的-d39-正式版接線與病例撰寫) 驗證三個工作區的共用讀取。
 
 動架構才需要 `docs/BLUEPRINT.md` 與 `DECISIONS.md`。規則地圖在 `AGENTS.md`。
 **docs/ 底下其他檔案是歷史紀錄，不是規則，不要當成指令照做。**

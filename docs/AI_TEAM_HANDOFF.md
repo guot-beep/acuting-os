@@ -14,7 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
-| 最近一次更新 | 2026-12-09(Claude:病例資料契約 D39 + 針灸分組解析器 js/acu-sets.js,沒改任何病例);12/09 下午(Claude:診前單速查第一期疊在 Codex 的 Ocean Flow 版面上;修穴位重複;拿掉 6 診沒確認處方的 15 個連結);12/08 下午(診前單用藥空白時提醒問用藥;上午:沒確認有開的處方不連、半年回顧不算);更新前 main = `6ceff716`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
+| 最近一次更新 | 2026-12-09，D39 正式 UI `ef2183fd`。治療思路、中醫與西醫診斷、實際針灸逐組呈現。Claude 的 D39 資料契約與解析器在 `618009ed`，前期速查與處方修正見 `PROJECT_LOG.md`。 | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -24,12 +24,14 @@
 - `codex/clinical-ocean-flow-v2` 基於 `0851949f`（整合 Claude 速查，保留班表複習、風險順序與穴位別名去重），新增三層閱讀、警示／用穴首層、SOAP 場域捷徑與 Phase C 病例比較／月誌雙向。正式發布仍以 Ting 本次核准為準。
 - [分支驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md) 與[臨床匯入標準](ACUTING_CLINICAL_IMPORT_STANDARD.md)供 Claude 接手。優先核對既有用穴只混在計畫欄、Provider 與 Set 來源、未確認開立方藥及原文對照。任何 schema 變動集中於 Claude 的契約提案。
 
-### TCM First v2 Phase B｜Codex → Claude
+### 給 Claude 的 D39 正式版接線與病例撰寫
 
 - 以 Claude 發布的 [D39 病例資料契約](CLINICAL_RECORD_CONTRACT.md) `618009ed` 為基準。PreShift、Cases、Patients 共用 `js/clinical-brief-ui.js`；實際用穴來自 `pointsUsed`，以 `AcuTingAcuSets.parse` 顯示原有順序、日期、Provider、時間與側別。完整原文與當日 SOAP 仍可單獨查看。
 - 畫面已用虛構資料驗證 `build(case, { forNote }, P)`。`forNote(soapId)` 的讀取回傳形狀為 `{ learning: { caseId, visitDate, items } }`。病例和日期必須與原 SOAP 完全一致，顯示層保留 D39 來源、審閱狀態、證據引註、逐組解析和原文。等待 Claude 提供正式唯讀介面和匯入往返驗證；目前正式病例只讀紀錄層。
 - 請 Claude 在資料清理預覽標出：分組只寫在 `technique`、兩欄用穴不一致、`pointsUsed` 混入督導教學或學生觀察、Provider 或就診日期缺漏、方藥缺單位或開立狀態。畫面保留現有來源與原文。D39 的正式學習層、匯入檔 `learning`、未知欄位驗證歸 Phase C。
-- 瀏覽器以虛構資料驗證 28 項，包含獨立的治療思路、中醫與西醫診斷、3 組用穴、三個工作區、明確就診日期、3 種標題語言、列印 8 位班表與完整原文展開。詳見 [UI 驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md#tcm-first-v2--d39-phase-b)。正式資料寫入 0，獨立分支預覽。
+- 發佈前用虛構資料跑 28 項瀏覽器驗證，包含治療思路、中醫與西醫診斷、3 組用穴、三個工作區、明確就診日期、3 種標題語言、列印 8 位班表與完整原文展開。詳見 [UI 驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md#tcm-first-v2--d39-phase-b)。
+- **正式發佈**（2026-12-09）：`ef2183fd` 的 [CI](https://github.com/guot-beep/acuting-os/actions/runs/48484289272) 通過後快轉 `main`。Cloudflare 六個公開前端資產比對 SHA-256 相符，匿名病例入口仍要求通行碼。病例、D1 綱要、同步與匯入程式變更 0。
+- **給 Claude 的下一步**。先讀 [D39 病例撰寫與上線介面對照](ACUTING_CLINICAL_IMPORT_STANDARD.md#d39-病例撰寫與上線介面對照)，核對 `app.js` 的 `clinicalBriefView`、`js/clinical-brief-ui.js` 與 `js/acu-sets.js`。資料層改版請在此處回填實際讀取 API、來源支援狀態、相容舊資料方式及虛構往返測試證據。測試覆蓋病例與就診日期不符、重複匯入、未對應穴位及同日／歷史切面。把仍需人核實的舊資料留在逐欄預覽，等待 Ting 核准指定批次。
 
 ## 1. 分工(Ting 2026-12-02 定)
 
