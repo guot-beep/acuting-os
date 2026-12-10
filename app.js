@@ -9966,11 +9966,20 @@ function renderHandoffPanel() {
   });
 }
 
+// D39 §6:交接檔有 learning 才讀學習層(算「新加幾項」;讀不到 / 讀不懂 → 那幾列報錯不寫,不拿空的蓋雲端)。
+function handoffPlan() {
+  const L = window.AcuTingCaseLearning;
+  const wantsLearning = handoffDoc.items.some((it) => it && it.learning !== undefined);
+  const read = wantsLearning && L ? L.readDoc() : { doc: null, error: null };
+  return AcuTingVisitHandoff.planHandoff(clinicalCases, handoffDoc.items, handoffChoices,
+    wantsLearning ? { learningDoc: read.doc, learningError: read.error } : {});
+}
+
 // 每次選擇改變只重畫各列的狀態格與底部按鈕;代號輸入框不重畫(游標不跳)。
 function syncHandoffStatus() {
   const panel = document.getElementById("handoffPanel");
   if (!panel || panel.hidden || !handoffDoc) return;
-  const plan = AcuTingVisitHandoff.planHandoff(clinicalCases, handoffDoc.items, handoffChoices);
+  const plan = handoffPlan();
   for (const r of plan.rows) {
     const cell = panel.querySelector(`[data-ho-status="${CSS.escape(r.ref)}"]`);
     if (!cell) continue;
@@ -10001,8 +10010,10 @@ function syncHandoffStatus() {
             只補標註到 <code>${escapeHtml(r.code)}</code> 的 <b>${escapeHtml(target.title || "Untitled")}</b>(不加 SOAP、只填空白):</label>
           <div>${r.fillFields.map((k) => `${escapeHtml(HANDOFF_FIELD_LABELS[k] || k)} ${escapeHtml(handoffLabelValue(k, it.labels[k]))}`).join(" · ")}</div>`;
     } else if (r.status === "code_not_found") html = "";
-    cell.className = `handoff-status ${r.include ? "will-write" : ""}`;
-    cell.innerHTML = html + err + warn;
+    const L = r.learning;
+    const learnHtml = L ? `<div class="${L.apply ? "is-ok" : "handoff-muted"}">學習層(D39,不進病歷欄位):${L.total} 項 —— 新 ${L.add}、已在 ${L.same}${L.conflicts.length ? `、id 相同內容不同 ${L.conflicts.length}(保留原本)` : ""}${L.apply ? "" : " · 這次不寫"}</div>` : "";
+    cell.className = `handoff-status ${r.include || (L && L.apply) ? "will-write" : ""}`;
+    cell.innerHTML = html + learnHtml + err + warn;
     panel.querySelector(`[data-ho-row="${CSS.escape(r.ref)}"]`)?.classList.toggle("is-included", r.include);
   }
   const apply = panel.querySelector("[data-ho-apply]");
@@ -10019,13 +10030,14 @@ function syncHandoffStatus() {
   const nNew = plan.toApply.filter((r) => r.status === "new_patient").length;
   const nLabels = plan.toApply.filter((r) => r.status === "labels").length;
   if (backup) backup.textContent = handoffBackedUp ? "1. 已匯出備份 ✓" : "1. 先匯出備份";
+  const nLearn = plan.learningToApply.length;
   if (apply) {
-    apply.disabled = !handoffBackedUp || !plan.toApply.length;
-    apply.textContent = `2. 寫入 ${plan.toApply.length} 筆`;
+    apply.disabled = !handoffBackedUp || (!plan.toApply.length && !nLearn);
+    apply.textContent = `2. 寫入 ${plan.toApply.length} 筆${nLearn ? ` + 學習層 ${nLearn} 筆` : ""}`;
   }
   if (summary) {
     const waiting = plan.rows.filter((r) => !r.include && r.status !== "already_imported").length;
-    summary.textContent = `加就診 ${nAppend} · 新病人 ${nNew}${nLabels ? ` · 補標註 ${nLabels}` : ""} · 暫不匯入 ${waiting}${!handoffBackedUp && plan.toApply.length ? " —— 先按「匯出備份」" : ""}`;
+    summary.textContent = `加就診 ${nAppend} · 新病人 ${nNew}${nLabels ? ` · 補標註 ${nLabels}` : ""}${nLearn ? ` · 學習層 ${nLearn}` : ""} · 暫不匯入 ${waiting}${!handoffBackedUp && (plan.toApply.length || nLearn) ? " —— 先按「匯出備份」" : ""}`;
   }
 }
 
@@ -10154,15 +10166,40 @@ function applyAutoLinkFromPanel() {
 
 function applyHandoffFromPanel() {
   const H = AcuTingVisitHandoff;
-  const plan = H.planHandoff(clinicalCases, handoffDoc.items, handoffChoices);
-  if (!handoffBackedUp || !plan.toApply.length) return;
+  const plan = handoffPlan();
+  if (!handoffBackedUp || (!plan.toApply.length && !plan.learningToApply.length)) return;
   const label = (ref) => (handoffDoc.items.find((it) => it.ref === ref)?.display?.label) || ref;
   const lines = plan.toApply.map((r) => r.status === "append"
     ? `${label(r.ref)} → ${r.code} 加一次就診${r.newFlags.length ? `(+${r.newFlags.length} 安全旗標)` : ""}${r.fillEmpty && r.fillFields.length ? `(補 ${r.fillFields.length} 欄)` : ""}`
     : r.status === "labels"
       ? `${label(r.ref)} → ${r.code} 只補標註 ${r.fillFields.length} 欄(${r.fillFields.map((k) => HANDOFF_FIELD_LABELS[k] || k).join("、")})`
       : r.outreach ? `${label(r.ref)} → 活動義診病人(編號 ${r.code})` : `${label(r.ref)} → 新病人(顯示代號 ${r.code})`);
-  if (!confirm(`要寫入 ${plan.toApply.length} 筆:\n\n${lines.join("\n")}\n\n確定?`)) return;
+  const learnLines = plan.learningToApply.map((r) => `${label(r.ref)} → 學習層 +${r.learning.add} 項(掛在 ${r.learning.visitDate} 那筆 SOAP;不改病歷欄位)`);
+  const total = plan.toApply.length + plan.learningToApply.length;
+  if (!confirm(`要寫入 ${total} 筆:\n\n${[...lines, ...learnLines].join("\n")}\n\n確定?`)) return;
+  if (plan.toApply.length && !applyHandoffCases(H, plan)) return;
+  // D39 §6:病例寫好之後才寫學習層。學習層沒寫進去 → 病例照樣在;重新匯入同一份交接檔會補上(同一個 ref、同一個 item id 不重複)。
+  let learnResult = [];
+  if (plan.learningToApply.length) {
+    try {
+      const L = window.AcuTingCaseLearning;
+      const read = L.readDoc();
+      if (read.error) throw new Error(read.error);
+      const out = H.applyHandoffLearning(read.doc, handoffDoc.items, plan);
+      L.writeDoc(out.doc);
+      learnResult = out.results.map((x) => `${label(x.ref)} → 學習層 +${x.added} 項${x.same ? `(已在 ${x.same})` : ""}${x.conflicts.length ? `(id 相同內容不同 ${x.conflicts.length},保留原本)` : ""}`);
+    } catch (e) {
+      alert(`${plan.toApply.length ? "病例已寫入;" : ""}學習層沒有寫進去:${e.message}\n\n重新匯入同一份交接檔會補上(同一個 ref 不會重複)。`);
+    }
+  }
+  handoffResult = [...lines, ...learnResult];
+  handoffBackedUp = false;   // 下一批寫入前再備份一次
+  renderClinicalCases();
+  renderHandoffPanel();
+}
+
+// 就診交接的病例寫入(原本 applyHandoffFromPanel 的本體,行為不變)。寫入失敗 → 回滾、回 false。
+function applyHandoffCases(H, plan) {
   const snapshot = structuredClone(clinicalCases);
   const prevSelected = selectedCaseId;
   const labelOwners = new Set(plan.toApply.filter((r) => r.status === "labels").map((r) => r.code));
@@ -10180,20 +10217,17 @@ function applyHandoffFromPanel() {
     const inv = AcuTingClinicalStore.checkClinicalInvariants(next);
     if (inv.failures.length) {
       alert(`寫入被拒絕 —— ${inv.failures.length} 筆契約違規,沒有寫入任何資料:\n\n${inv.failures.slice(0, 5).join("\n")}`);
-      return;
+      return false;
     }
   }
   clinicalCases = next;
   if (!persistClinicalCases()) {
     clinicalCases = snapshot;
     selectedCaseId = prevSelected;
-    return;
+    return false;
   }
   noteClinicalSave();
-  handoffResult = lines;
-  handoffBackedUp = false;   // 下一批寫入前再備份一次
-  renderClinicalCases();
-  renderHandoffPanel();
+  return true;
 }
 
 function renderPracticeAuditPanel() {
@@ -10405,10 +10439,17 @@ function renderVisitBrief(item, notesDesc) {
     </div>`;
 }
 
+// D39 學習層(js/case-learning.js,雲端鍵 acuting-case-learning-v1):唯讀。SOAP id 在系統裡要剛好一筆、
+// 病例 id 與就診日期都跟那筆 SOAP 逐字相同才回傳;沒有學習層(舊資料)或讀不到 = null,畫面照舊只讀紀錄層。
+function clinicalLearningForNote(soapId) {
+  return window.AcuTingCaseLearning ? window.AcuTingCaseLearning.forNote(soapId, clinicalCases) : null;
+}
 // Presentation adapter only: existing clinical rules and storage are unchanged.
+// PreShift、Cases、Patients 都經過這裡 → 同一套紀錄層 + 學習層來源。
 function clinicalBriefView(item, date = localDateISO(), before = false) {
   const P = window.AcuTingPreshift;
   return window.AcuTingClinicalBriefUI.build(item, { date, before,
+    forNote: clinicalLearningForNote,
     unconfirmedRx: window.AcuTingAutoLink?.unconfirmedRx,
     summaryOptions: {
       today: date,

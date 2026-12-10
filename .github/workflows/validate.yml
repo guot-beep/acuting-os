@@ -371,6 +371,11 @@ jobs:
       # 分鐘數不是穴位、側別只認括號、散文不切、舊格式(Set 1 (15 min)、第1組 15 分)也吃。寫法全部虛構。
       - name: acupuncture set parser (raw text preserved, unmapped kept, legacy headers)
         run: node scripts/validate-acu-sets.js
+      # 病例學習層 acuting-case-learning-v1(2026-12-09,D39):forNote 病例 / 就診日期逐字相符才回傳、沒有學習層 = 摘要 HTML 逐字不變;
+      # 交接檔 learning 擋未知欄位 / 禁帶欄位 / teaching 缺 by·date / 數字信心度 / setIndex 超組數;重放不重複、同 id 不覆蓋;
+      # 匯入 → 重匯 → 回讀往返;v1 欄位清單 = normalizeSoapNote 白名單。全部虛構病例。
+      - name: case learning layer (read-only forNote, handoff learning import, replay idempotent, round trip)
+        run: node scripts/validate-case-learning.js
       # 我的臨床筆記 / 知識缺口上雲(2026-12-02 Phase A5):第一次接上=合併不丟、別台刪的不復活(看待補清單不看時鐘)、
       # 雲端寫不進去本機留著自動補、409 重試、雲端壞掉不覆蓋、雲端鍵不用病例前綴。虛構筆記,在 vm 裡跑真的 notes.js。
       - name: notes and knowledge gaps cloud mirror (merge once, no resurrection, offline queue, never overwrite unreadable cloud)
