@@ -9343,6 +9343,7 @@ function renderPatientDetail(row) {
   }
   const { patient, cases } = row;
   const sortedCases = [...cases].sort((a, b) => String(b.startDate || b.updatedAt || "").localeCompare(String(a.startDate || a.updatedAt || "")));
+  const latestCase = sortedCases.find((c) => c.soapNotes.some((n) => n.visitDate && n.visitDate === row.mostRecentVisit)) || sortedCases[0];
   const band = patientBirthYearBand(patient);
   const sex = patientFieldValue(patient, "sex");
   patientDetail.innerHTML = `
@@ -9352,11 +9353,16 @@ function renderPatientDetail(row) {
         <h3>${cases.length} case${cases.length === 1 ? "" : "s"} · 最近就診 ${escapeHtml(row.mostRecentVisit || "—")}</h3>
         <div class="case-meta">${escapeHtml([band && `出生年段 Birth decade ${band}`, sex && `Sex ${sex}`, `發表同意 Consent: ${patientConsentSummary(cases)}`].filter(Boolean).join(" · "))}</div>
       </div>
+      ${AcuTingClinicalBriefUI.languageControl(AcuTingClinicalBriefUI.labelMode())}
     </div>
     ${renderPatientConflictsHtml(patient)}
-    ${renderPatientCaseListHtml(sortedCases)}
-    ${sortedCases.map((c)=>`<details class="cb-full"><summary>Clinical summary · 病例摘要 — ${escapeHtml(c.caseTitle || "Untitled")}</summary>${clinicalBriefHtml(c)}</details>`).join("")}
     ${renderPatientSafetyRollupHtml(cases)}
+    ${renderPatientCaseListHtml(sortedCases)}
+    ${sortedCases.map((c) => `<details class="cb-full cb-patient-case"${c === latestCase ? " open" : ""}><summary>Clinical summary · 病例摘要 — ${escapeHtml(c.caseTitle || "Untitled")}</summary>${
+      clinicalBriefHtml(clinicalBriefView(c), {
+        includeHistory: false, includeLearning: false,
+        fullRecordAction: `<button type="button" class="ghost" data-open-case="${escapeAttribute(c.id)}">${AcuTingClinicalBriefUI.label("Full case", "完整病例")}</button>`
+      })}</details>`).join("")}
     ${renderPatientAgentLedgerHtml(cases)}
   `;
   patientDetail.querySelectorAll("[data-open-case]").forEach((btn) => {
@@ -10448,10 +10454,20 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
     }
   }, P);
 }
-function clinicalBriefHtml(item, date = localDateISO(), before = false) {
-  return window.AcuTingClinicalBriefUI.render(clinicalBriefView(item, date, before), {
-    examView: renderSoapExamView, pointLinks: linkifyPointsUsed, metricLabel: outcomeMetricPanelLabel,
-    prepostView: (note) => window.AcuTingPrePostUI?.view(note) || ""
+function clinicalAcuPointOptions() {
+  const autoLink = window.AcuTingAutoLink;
+  if (!autoLink) return {};
+  return {
+    autoLink,
+    index: autoLink.buildPointIndex(points),
+    names: Object.fromEntries(points.map((point) => [point.code, point.nameZh])),
+  };
+}
+function clinicalBriefHtml(view, options) {
+  return window.AcuTingClinicalBriefUI.render(view, {
+    examView: renderSoapExamView, acuPointOptions: clinicalAcuPointOptions, metricLabel: outcomeMetricPanelLabel,
+    patternName: resolvePatternName, prepostView: (note) => window.AcuTingPrePostUI?.view(note) || "",
+    ...options,
   });
 }
 
@@ -10473,6 +10489,9 @@ function renderClinicalCaseDetail(item) {
     if (dateCompare) return dateCompare;
     return Number(b.visitNumber || 0) - Number(a.visitNumber || 0);
   });
+  const brief = clinicalBriefView(item);
+  const mode = AcuTingClinicalBriefUI.labelMode();
+  const visitRow = (n) => `<details class="case-visit"><summary><time>${escapeHtml(n.visitDate || "Undated · 未填日期")}</time><span>Visit ${escapeHtml(n.visitNumber || "—")} · ${escapeHtml(AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).provider || "Provider not recorded · 未記錄醫師")}</span>${verdictBadge(n.outcomeVerdict)}</summary>${renderSoapNoteCard(n)}${AcuTingClinicalBriefUI.fullSource(n)}</details>`;
   // 空區塊收成一行(修正:2026-12-01 Ting「Hide empty sections」,規則在 AcuTingCaseSearch.emptyCaseSections)
   const emptySec = AcuTingCaseSearch.emptyCaseSections(item, {
     outcomeRows: computeOutcomeTrackingRows(item).length,
@@ -10495,6 +10514,7 @@ function renderClinicalCaseDetail(item) {
         <div class="case-meta">${escapeHtml([item.caseCategory, item.startDate].filter(Boolean).join(" · "))}</div>
       </div>
       <div class="case-actions">
+        ${AcuTingClinicalBriefUI.languageControl(mode)}
         <button class="ghost" type="button" data-case-acupuncture>Recent acupuncture · 最近用穴</button>
         <button class="ghost" type="button" id="editCaseInline">編輯病例</button>
         <button type="button" id="addSoapInline" title="新增一筆 SOAP;日期預設今天,可帶入上次治療">+ 今天就診 New visit</button>
@@ -10510,7 +10530,10 @@ function renderClinicalCaseDetail(item) {
     <section class="case-region" id="caseSecKey" aria-label="Overview 病例總覽">
       <h3 class="case-region-title">Overview <small>病例總覽</small></h3>
       ${[item.sex,item.birthYearMonth || item.birthYear,item.occupation].some(Boolean) ? `<p class="cb-source">Patient profile · 病人資料 <strong>${escapeHtml([item.sex,item.birthYearMonth || item.birthYear,item.occupation].filter(Boolean).join(" · "))}</strong></p>` : ""}
-      ${clinicalBriefHtml(item)}
+      ${clinicalBriefHtml(brief, {
+        mode, includeHistory: false, includeLearning: false,
+        fullRecordAction: `<button type="button" class="ghost" data-case-jump="caseSecSoap">${AcuTingClinicalBriefUI.label("Full Record", "完整紀錄")}</button>`
+      })}
       <details class="cb-full" id="caseSecInfo"><summary>Patient profile <span lang="zh-Hant">完整病例資料</span></summary>
         <dl class="cb-profile">${[
           ["Course · 病程",[formatOnsetApprox(item.onsetApprox),CHRONICITY_LABELS[item.chronicity] || item.chronicity,COURSE_PATTERN_LABELS[item.coursePattern] || item.coursePattern].filter(Boolean).join(" · ")],
@@ -10522,7 +10545,7 @@ function renderClinicalCaseDetail(item) {
       ${notYetHtml}
       <span class="case-jump-anchor" id="caseSecMeds"></span>
       ${(() => {
-        const rx = clinicalBriefView(item).rx;
+        const rx = brief.rx;
         return renderInteractionCheckCard(item, {
           rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [] },
           rxWhen: rx ? `${rx.visitDate} 原記處方` : "未記載可採用的歷史處方",
@@ -10536,7 +10559,10 @@ function renderClinicalCaseDetail(item) {
     <section class="case-region" id="caseSecSoap" aria-label="Visit History 歷史 SOAP">
       <h3 class="case-region-title">Visit History <small>歷史 SOAP · ${notes.length}</small></h3>
       <p class="cb-source">Newest first · 由新到舊；展開查看完整記錄與編輯入口。</p>
-      <div class="case-visit-timeline">${notes.length ? notes.map((n)=>`<details class="case-visit"><summary><time>${escapeHtml(n.visitDate || "Undated · 未填日期")}</time><span>Visit ${escapeHtml(n.visitNumber || "—")} · ${escapeHtml(AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).provider || "Provider not recorded · 未記錄醫師")}</span>${verdictBadge(n.outcomeVerdict)}</summary>${renderSoapNoteCard(n)}${AcuTingClinicalBriefUI.fullSource(n)}</details>`).join("") : `<p class="cb-empty">No SOAP notes yet · 尚無就診紀錄。</p>`}</div>
+      <div class="case-visit-timeline">
+        ${notes.filter((n) => !brief.unknownDate.includes(n)).map(visitRow).join("") || (!notes.length ? `<p class="cb-empty">No SOAP notes yet · 尚無就診紀錄。</p>` : "")}
+        ${brief.unknownDate.length ? `<div class="cb-date-review"><h4>Visit dates to verify · 待確認就診日期</h4>${brief.unknownDate.map(visitRow).join("")}</div>` : ""}
+      </div>
       <details class="cb-full" id="caseSecAnalysis"${window.__caseAnalysisOpen ? " open" : ""}><summary>Longitudinal review · 病程回顧與照護完整度</summary>
         ${renderVisitBrief(item, notes)}${renderCareReadinessPanel(item, notes)}${renderCaseSwimlanes(item,[...notes].reverse())}${renderCaseTimeline(notes)}
       </details>
@@ -10544,6 +10570,7 @@ function renderClinicalCaseDetail(item) {
     <section class="case-region" id="caseSecLearning" aria-label="Clinical Learning 中西醫臨床學習">
       <h3 class="case-region-title">Clinical Learning <small>中西醫臨床學習</small></h3>
       <p class="cb-source">Learning and documented differential reasoning; not a confirmed diagnosis or treatment order.<br>學習與原記鑑別推理，非確診或治療醫囑；來源未標 AI／醫師時不自行歸因。</p>
+      <div class="clinical-brief" data-cb-mode="${escapeAttribute(mode)}">${AcuTingClinicalBriefUI.deeperLearning(brief)}</div>
       ${notes.filter((n)=>n.differentialConsidered || AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).question).map((n)=>`<details class="cb-full"><summary>${escapeHtml(n.visitDate || "Undated")} · Reasoning &amp; preceptor questions 推理與督導問題</summary><dl class="cb-profile">${[["Recorded differential · 原記鑑別",n.differentialConsidered],["Ask preceptor · 問醫師",AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).question]].filter(([,v])=>v).map(([k,v])=>`<div class="cb-row"><dt>${k}</dt><dd class="cb-original">${escapeHtml(v)}</dd></div>`).join("")}</dl></details>`).join("")}
       ${item.caseHighlight === "important" ? renderDeepStudyPanel(item, { reasoningOnly: true }) : `<a href="#ws/learn">Learning queue · 查看學習佇列 →</a>`}
     </section>
@@ -10557,7 +10584,11 @@ function renderClinicalCaseDetail(item) {
     </section>
   `;
 
-  caseDetail.querySelector("[data-case-acupuncture]")?.addEventListener("click", () => caseDetail.querySelector(".cb-acupuncture")?.scrollIntoView({block:"center"}));
+  caseDetail.querySelector("[data-case-acupuncture]")?.addEventListener("click", () => {
+    const acupuncture = caseDetail.querySelector(".cb-acupuncture");
+    acupuncture?.focus({ preventScroll: true });
+    acupuncture?.scrollIntoView({ block: "start" });
+  });
   document.querySelector("#editCaseInline").addEventListener("click", () => openCaseEditor(item));
   caseDetail.querySelector("[data-deep-edit]")?.addEventListener("click", () => {
     openCaseEditor(item);
@@ -12325,7 +12356,9 @@ function openSoapEditor(note = null) {
   const recentAcupuncture = document.getElementById("soapRecentAcupuncture");
   if (recentAcupuncture) {
     const visit = !note || note.visitDate ? clinicalBriefView(activeCase, note ? note.visitDate : localDateISO(), !!note).acupuncture : null;
-    recentAcupuncture.innerHTML = AcuTingClinicalBriefUI.acupunctureHtml(visit,AcuTingPreshift) + `<button type="button" class="ghost" data-soap-go-points>Chart acupuncture · 填本次用穴</button>`;
+    recentAcupuncture.innerHTML = AcuTingClinicalBriefUI.acupunctureHtml(visit, AcuTingPreshift, {
+      acuPointOptions: clinicalAcuPointOptions, showPrinciple: true, prior: true,
+    }) + `<button type="button" class="ghost" data-soap-go-points>Chart acupuncture · 填本次用穴</button>`;
     recentAcupuncture.querySelector("[data-soap-go-points]").addEventListener("click", () => {
       const field = soapForm.elements.pointsUsed;
       for (let parent = field?.closest("details"); parent; parent = parent.parentElement?.closest("details")) parent.open = true;

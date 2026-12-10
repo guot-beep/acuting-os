@@ -9181,9 +9181,7 @@ details.soap-previous-visit { display: block; }
   .cb-reading-modes button { padding-inline: .25rem; white-space: normal; }
 }
 @media print {
-  #preshiftApp .cb-reading-modes, #preshiftApp [data-cb-record] { display: none !important; }
-  #preshiftApp .clinical-brief [data-cb-extra] { display: revert !important; }
-  #preshiftApp .clinical-brief .cb-row[data-cb-extra], #preshiftApp .clinical-brief .cb-diagnoses[data-cb-extra] { display: grid !important; }
+  #preshiftApp :is(.cb-reading-modes, [data-cb-record], [data-cb-extra], .ps-card details, .ps-stats .hi-hint) { display: none !important; }
 }
 
 .clinical-brief:not([data-cb-depth="quick"]) [data-cb-quick] { display: none; }
@@ -9216,12 +9214,75 @@ details.soap-previous-visit { display: block; }
   .or-index, .or-redflags { overflow-x: auto; }
 }
 
-.cb-acupuncture { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: .8rem 1rem; border-radius: .7rem; margin: .65rem 0 .85rem; }
-.cb-acupuncture > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .65rem; }
-.cb-acupuncture h4 { margin: 0; font: 700 1rem/1.5 var(--sans); }
-.cb-acupuncture .cb-source { margin: 0; }
-.cb-acupuncture-points { margin-top: .45rem; color: var(--ink); font-weight: 600; }
-.cb-acupuncture details { margin-bottom: 0; padding-bottom: 0; }
+.cb-tcm-core {
+  display: grid;
+  gap: 1rem;
+  margin-block: .85rem;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.cb-tcm-core > .cb-section { min-width: 0; margin: 0; padding: 1rem; border-top: 0; }
+.cb-tcm-core > .cb-acupuncture { border-top: 1px solid var(--line); }
+.cb-tcm-core .cb-row { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+.cb-tcm-core .cb-row dt .cb-en, .cb-tcm-core .cb-row dt .cb-zh { display: inline; }
+.cb-tcm-core .cb-row dt .cb-zh { margin-inline-start: .3rem; }
+.cb-tcm-core .cb-section h4, .soap-recent-acupuncture h4 { font-size: 1.15rem; }
+.cb-tcm-core .cb-section h4 .cb-zh { display: block; flex-basis: 100%; }
+[data-cb-mode="en"] .cb-tcm-core .cb-section h4 .cb-zh,
+[data-cb-mode="en"] .cb-tcm-core .cb-row dt .cb-zh,
+[data-cb-mode="zh"] .cb-tcm-core .cb-row dt .cb-en,
+[data-cb-mode="en"] [data-available-language="en"],
+[data-cb-mode="zh"] [data-available-language="zh"] { display: none; }
+.cb-metadata { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
+.cb-provenance { color: var(--ink); font-weight: 700; }
+.cb-provenance[data-source="verification_needed"] { color: var(--warn); }
+.cb-case-context { border-top: 1px solid var(--line); }
+.cb-acupuncture { min-width: 0; scroll-margin-top: 8rem; }
+.cb-acupuncture:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cb-acu-set { padding-block: .7rem; }
+.cb-acu-set + .cb-acu-set, .cb-herbal-record + .cb-herbal-record { border-top: 1px solid var(--line); }
+.cb-acu-set h5 { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: baseline; margin: 0 0 .5rem; font-size: 1rem; }
+.cb-acu-set h5 small { color: var(--muted); font-weight: 400; }
+.cb-point-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.cb-point { display: flex; flex-wrap: wrap; gap: 0 .5rem; align-items: baseline; max-width: 100%; min-height: 44px; padding: .28rem .5rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); overflow-wrap: anywhere; }
+.cb-point small { color: var(--muted); }
+.cb-point.is-mapped { padding-block: 0; }
+.cb-point a { display: inline-flex; flex-wrap: wrap; gap: .3rem; align-items: center; min-height: 44px; font-weight: 650; }
+.cb-tcm-learning { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.cb-tcm-learning h5, .cb-learning-entry h5 { margin: .15rem 0; font-size: inherit; }
+.cb-learning-entry { margin-block: .65rem; border-inline-start: 2px solid var(--line); padding-inline-start: .75rem; }
+.cb-learning-entry .cb-bilingual .cb-zh { display: block; margin: 0; }
+[data-cb-mode="en"] .cb-learning-entry .cb-bilingual .cb-zh { display: none; }
+.cb-evidence > div { padding-block: .35rem; }
+.cb-evidence dt { color: var(--muted); font-weight: 650; }
+.cb-evidence dd, .cb-evidence ul { margin: 0; }
+.cb-evidence ul { padding-inline-start: 1.2rem; }
+.cb-date-review { margin-top: 1rem; border-top: 1px solid var(--line); }
+.cb-date-review h4 { color: var(--warn); margin: .65rem 0; }
+.cb-patient-case summary { overflow-wrap: anywhere; }
+@media (min-width: 1150px) {
+  .cb-tcm-core { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0; }
+  .cb-tcm-core > .cb-acupuncture { border-top: 0; border-inline-start: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .cb-tcm-core { gap: 0; }
+  .cb-tcm-core > .cb-section { padding: .8rem; }
+}
+@media print {
+  body[data-active-ws="preshift"] :is(.backup-reminder-banner, .rx-review-banner, .fab-stack, #acuting-sqlite-badge, footer) { display: none !important; }
+  #preshiftApp .clinical-brief { font-size: 10pt; line-height: 1.35; }
+  #preshiftApp .cb-section { padding-block: .5rem; }
+  #preshiftApp .cb-section h4 { margin-bottom: .35rem; }
+  #preshiftApp .cb-safety, #preshiftApp .cb-row { padding-block: .25rem; }
+  #preshiftApp .cb-tcm-core { display: block; }
+  #preshiftApp .cb-point { min-height: 0; }
+  #preshiftApp .cb-point a { min-height: 0; }
+  #preshiftApp .cb-point { break-inside: avoid; }
+  #preshiftApp .cb-acu-set { padding-block: .35rem; }
+  #preshiftApp .cb-acu-set h5 { break-after: avoid; }
+  #preshiftApp [data-cb-original], #preshiftApp .ps-pid { display: none; }
+}
 .soap-recent-acupuncture { padding-bottom: .55rem; }
 .soap-recent-acupuncture button { min-height: 44px; }
 #previousVisitPanel .clinical-mini-grid span { white-space: pre-wrap; }

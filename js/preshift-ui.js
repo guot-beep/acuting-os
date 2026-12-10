@@ -37,8 +37,6 @@
   let date = "", q = "", addTime = "", msg = { text: "", ok: true };
   const openNotes = new Set();   // 哪幾位的心得框是打開的
   const activeByDate = {};
-  let language = "both";
-  try { language = localStorage.getItem("acuting-clinical-label-language") || "both"; } catch (_) { /* UI preference only */ }
   const expandedBriefs = new Set();
   const drafts = {};             // 還沒存的心得(重畫畫面時不要把她打的字吃掉)
 
@@ -93,7 +91,7 @@
     const s = view.summary;
     const open = openNotes.has(e.id);
     const flags = s.attention.filter((a) => a.level === "flag").length;
-    const dayVisits = (c.soapNotes || []).filter((n) => n.visitDate === date);
+    const dayVisits = view.dayVisits;
     return `<article class="ps-card${activeByDate[date] === e.id ? " is-active" : ""}${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}${isNext ? " is-next" : ""}" data-ps-entry="${attr(e.id)}">
       ${isNext ? `<span class="ps-next-badge">下一位</span>` : ""}
       <div class="ps-row1">
@@ -106,13 +104,12 @@
       <div class="ps-lastvisit">上次就診 <b>${esc(s.lastVisit || "—")}</b>${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""}${s.quick && s.quick.provider ? ` · ${esc(s.quick.provider)}` : ""} · 共 ${s.visits} 診
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
       <div class="ps-actions ps-primary-action">
-        <button type="button" data-ps-soap="${attr(c.id)}" ${date !== today() ? "disabled" : ""}>New SOAP · 今日紀錄</button>
+        <button type="button" data-ps-soap="${attr(c.id)}" title="${attr(date)}" ${date !== today() ? "disabled" : ""}>New SOAP · 今日紀錄</button>
         <button type="button" class="ghost" data-ps-acupuncture>Recent acupuncture · 最近用穴</button>
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">Case workspace · 打開病例</button>
       </div>
       ${date !== today() ? `<p class="cb-source">New SOAP uses today's date · 此為 ${esc(date)} 的診前單；新 SOAP 僅限今天。可編輯下方當日既有紀錄。</p>` : ""}
-      ${AcuTingClinicalBriefUI.render(view,{mode:language,pointLinks:linkifyPointsUsed,examView:renderSoapExamView,metricLabel:outcomeMetricPanelLabel,prepostView:(n)=>window.AcuTingPrePostUI?.view(n)||""})}
-      ${view.last && P.splitSupervisorField(view.last.referralOrSupervisorQuestion).question ? `<details class="cb-full"><summary>Ask preceptor · 問醫師</summary><p class="cb-original">${esc(P.splitSupervisorField(view.last.referralOrSupervisorQuestion).question)}</p><small>${esc(view.last.visitDate)} · 原記督導問題</small></details>` : ""}
+      ${clinicalBriefHtml(view)}
       ${dayVisits.length ? `<h4 class="ps-current-visit">Selected-day visits · ${esc(date)} 當日紀錄</h4>` : ""}
       ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}${AcuTingClinicalBriefUI.fullSource(n)}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">前後分數 / 編輯 ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button>`).join("")}
       <div class="ps-actions">
@@ -255,7 +252,7 @@
           <button type="button" class="ghost" data-ps-day="1" aria-label="後一天">›</button>
           ${date !== today() ? `<button type="button" class="ghost" data-ps-day="0">回今天</button>` : ""}
           <button type="button" class="ghost" id="psPrint">Print day · 列印整天</button>
-          <label class="ps-language">Labels · 標題<select id="psLanguage"><option value="both" ${language==="both"?"selected":""}>EN + 繁中</option><option value="en" ${language==="en"?"selected":""}>English</option><option value="zh" ${language==="zh"?"selected":""}>繁體中文</option></select></label>
+          ${AcuTingClinicalBriefUI.languageControl(AcuTingClinicalBriefUI.labelMode())}
         </div>
         <h3 class="ps-dayline">${esc(date)}(${WEEK[d.getDay()]})${date === today() ? " · 今天" : ""}</h3>
         <div class="ps-stats">
@@ -297,7 +294,6 @@
     };
     el.querySelectorAll("[data-ps-select]").forEach((b)=>b.addEventListener("click",()=>choose(b.dataset.psSelect)));
     el.querySelector("#psPatientSelect")?.addEventListener("change",(e)=>choose(e.target.value,true));
-    el.querySelector("#psLanguage")?.addEventListener("change",(e)=>{ language=e.target.value;try{localStorage.setItem("acuting-clinical-label-language",language);}catch(_){}render(); });
     const keepDraft = (k, v) => { if (v) drafts[k] = v; else delete drafts[k]; };
     el.querySelector("#psDate")?.addEventListener("change", (ev) => { if (P.isISODate(ev.target.value)) { date = ev.target.value; msg = { text: "", ok: true }; preview = null; render(); } });
     el.querySelectorAll("[data-ps-day]").forEach((b) => b.addEventListener("click", () => {
@@ -339,7 +335,11 @@
       if (run((d) => P.addNote(d, { caseId: "", date, text: dn ? dn.value : "" }, nowStamp(), newId), "當天心得已存")) delete drafts["day:" + date];
       render();
     });
-    el.querySelectorAll("[data-ps-acupuncture]").forEach((b) => b.addEventListener("click", () => b.closest(".ps-card")?.querySelector(".cb-acupuncture")?.scrollIntoView({block:"center"})));
+    el.querySelectorAll("[data-ps-acupuncture]").forEach((b) => b.addEventListener("click", () => {
+      const acupuncture = b.closest(".ps-card")?.querySelector(".cb-acupuncture");
+      acupuncture?.focus({ preventScroll: true });
+      acupuncture?.scrollIntoView({ block: "start" });
+    }));
     el.querySelectorAll("[data-ps-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.psOpen)));
     el.querySelectorAll("[data-ps-edit-visit]").forEach((b) => b.addEventListener("click", () => {
       const note = caseById(b.dataset.psCase)?.soapNotes.find((n) => n.id === b.dataset.psEditVisit);
@@ -396,12 +396,12 @@
     }));
   }
 
-  // 瀏覽器自己的列印(Ctrl+P)也先把草稿區展開
+  // 列印整天採用共用速查。還原每位病人的畫面展開狀態。
   let printState = [];
   window.addEventListener("beforeprint", () => {
-    // 印刷包含摘要與安全來源，保留完整原文摺疊狀態。
-    printState = [...document.querySelectorAll("#preshiftApp .ps-card details")].filter((d)=>!d.closest("[data-cb-record]")).map((d)=>[d,d.open]);
-    printState.forEach(([d])=>{d.open=true;});
+    if (printState.length) return;
+    printState = [...document.querySelectorAll("#preshiftApp .ps-card details[open]")].map((d) => [d, d.open]);
+    printState.forEach(([d]) => { d.open = false; });
   });
   window.addEventListener("afterprint", () => { printState.forEach(([d,open])=>{d.open=open;});printState=[]; });
   // app.js 開機畫首頁時這支還沒載入:載入後補畫一次,首頁「今天」那格才出得來

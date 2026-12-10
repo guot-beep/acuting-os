@@ -166,11 +166,12 @@ check("病況(事實)跟草稿是分開的欄位", Array.isArray(ds.conditions) 
 const uiSrc = fs.readFileSync(path.join(ROOT, "js/preshift-ui.js"), "utf8");
 const Brief = require("../js/clinical-brief-ui.js");
 const fictional = {
+  id:"case.synthetic-brief",
   chiefComplaint:"Fixture complaint", safetyFlags: ["Fixture safety flag"], westernConditions:["Fixture biomedical"], tcmPatterns:["Fixture TCM"],
   soapNotes:[
     {visitDate:"2026-01-06", subjective:"FUTURE must not appear"},
     {visitDate:D, subjective:"SAME DAY goes in actual visits"},
-    {visitDate:"2026-01-03", assessment:"A".repeat(250), outcomes:"Recorded fixture response", chiefComplaint:"Fixture complaint", outcomeMetrics:[{metricId:"pain",valueNumber:0,unit:"/10"}],
+    {id:"soap.synthetic-brief", visitDate:"2026-01-03", tcmPattern:"Original provider wording", treatmentPrinciple:"Demo treatment principle", assessment:"A".repeat(250), outcomes:"Recorded fixture response", chiefComplaint:"Fixture complaint", outcomeMetrics:[{metricId:"pain",valueNumber:0,unit:"/10"}],
       pointsUsed:"Set 1: A\nSet 2: B\nSet 3: A\nSet 4: <unknown>", referralOrSupervisorQuestion:"Provider：Demo clinician\nSeparate learning question"},
     {visitDate:"2026-01-02", formulaHerbs:"not verified as issued"},
     {visitDate:"2026-01-01", formulaHerbs:"Fixture herb 12 (unit unspecified)"},
@@ -179,12 +180,30 @@ const fictional = {
   ]
 };
 const originalFictional = JSON.stringify(fictional);
-const view = Brief.build(fictional,{date:D,before:true,unconfirmedRx:(v)=>v.includes("not verified")},P);
+const learning = {
+  caseId:fictional.id, visitDate:"2026-01-03",
+  items:[
+    {source:"ai_learning", section:"tcm.candidate", en:"Fictional hypothesis", zh:"虛構假設", against:[{zh:"反證", cite:"2026-01-03.subjective"}]},
+    {source:"ai_learning", section:"acu.set", setIndex:2, en:"Set two reasoning"},
+    {source:"preceptor_teaching", section:"teaching", en:"Unattributed teaching must not appear"},
+    {source:"preceptor_teaching", section:"teaching", en:"Attributed teaching", by:"Demo clinician", date:"2026-01-03",mode:"paraphrase"},
+    {source:"verification_needed", section:"verify", en:"Disputed original note"},
+  ],
+};
+const view = Brief.build(fictional,{date:D,before:true,unconfirmedRx:(v)=>v.includes("not verified"),forNote:()=>({learning})},P);
 const brief = Brief.render(view,{fullSource:true});
 check("歷史診前不包含當日、未來、無效日期；當日仍能編輯", view.last.visitDate === "2026-01-03" && view.dayVisits.length === 1 && view.unknownDate.length === 2 && !/FUTURE|SAME DAY/.test(brief) && !brief.split("<div data-cb-record>")[0].includes("INVALID") && brief.split("<div data-cb-record>")[1].includes("INVALID"));
 check("針灸與方藥獨立日期，未核實方藥清楚註記", view.acupuncture.visitDate === "2026-01-03" && view.rx.visitDate === "2026-01-01" && /Issuance unverified/.test(brief) && brief.includes(fictional.soapNotes[4].formulaHerbs));
 check("首屏顯示警示原文及來源，且日期與病例不變", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Quick Brief") && brief.includes("安全旗標") && JSON.stringify(fictional) === originalFictional);
-check("配穴原文先於閱讀切換，不必開詳細區", brief.indexOf("Set 4: &lt;unknown&gt;") > brief.indexOf("Fixture safety flag") && brief.indexOf("Set 4: &lt;unknown&gt;") < brief.indexOf("Quick Brief"));
+check("辨證與實際配穴在展開控制前，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));
+check("治療思路與西醫診斷各自呈現來源，SOAP A 保留原記評估", /Treatment reasoning[\s\S]*Demo treatment principle[\s\S]*Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(brief));
+const setsOnly = brief.split('class="cb-acupuncture-points"')[1].split('data-cb-original')[0];
+check("配穴逐組按原順序、保留未對應項目與跨組重複；解析綁正確組", [1,2,3,4].every((n,i,a) => setsOnly.indexOf(`Set ${n}`) > (i ? setsOnly.indexOf(`Set ${a[i-1]}`) : -1)) && setsOnly.includes("&lt;unknown&gt;") && (setsOnly.match(/>A<\/span>/g) || []).length === 2 && /Set 2[\s\S]*Set two reasoning[\s\S]*Set 3/.test(setsOnly));
+check("反證引用、翻譯待補、已署名督導與待核資料保留；無來源督導不呈現", ["2026-01-03.subjective", "Translation pending", "Attributed teaching", "Disputed original note"].every((part) => brief.includes(part)) && !brief.includes("Unattributed teaching"));
+check("來源病例或日期不一致的學習項目不投到病歷上", ["caseId", "visitDate"].every((key) => {
+  const mismatch = Brief.build(fictional, {date:D,before:true,forNote:()=>({learning:{...learning,[key]:"mismatch"}})},P);
+  return !Brief.render(mismatch).includes("Fictional hypothesis");
+}));
 check("共用摘要提供三層閱讀，完整原文進階揭露", ["quick","clinical","full"].every((mode) => brief.includes(`data-cb-set="${mode}"`)) && /data-cb-record/.test(brief));
 check("保留四組與重複穴位、分數零、完整評估並逸出原文", brief.includes("Set 1: A\nSet 2: B\nSet 3: A\nSet 4: &lt;unknown&gt;") && brief.includes("0 /10") && brief.includes("A".repeat(250)) && !brief.includes("<unknown>"));
 check("列印展開原文並恢復畫面；兩種列印入口共用瀏覽器事件", /beforeprint/.test(uiSrc) && /afterprint/.test(uiSrc) && /window\.print\(\)/.test(uiSrc));
@@ -275,8 +294,8 @@ check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:ra
   check("上次看診只取醫師名字(Provider: … · Location: … → 名字)", sp.quick.provider === "Dr. Fictional", sp.quick.provider);
   const fresh = P.summarizeCase({ id: "c.new", chiefComplaint: "虛構腰痛", soapNotes: [] }, { today: D });
   check("初診:沒有上次治療、主要症狀用主訴", fresh.quick.treatment === null && fresh.quick.symptoms.cc === "虛構腰痛");
-  check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /AcuTingClinicalBriefUI\.render\(view/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
-  check("列印展開速查內容並略過完整原文", /filter\(\(d\)=>!d\.closest\("\[data-cb-record\]"\)\)/.test(uiSrc));
+  check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view\)/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
+  check("列印使用速查並還原各病例原文的展開狀態", /\.ps-card details\[open\]/.test(uiSrc) && /d\.open = false/.test(uiSrc) && /d\.open=open/.test(uiSrc));
   check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
   check("既有一分鐘複習仍區分歷史治療與當日處方", /不是今天的處方/.test(uiSrc));
 }

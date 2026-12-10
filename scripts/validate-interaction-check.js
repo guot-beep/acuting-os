@@ -225,7 +225,7 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
 // ── 接線 ──
 const iIC = html.indexOf('src="js/interaction-check.js"'), iPs = html.indexOf('src="js/preshift.js"'), iApp = html.indexOf('src="app.js"');
 check("index.html:interaction-check.js 排在 preshift.js 與 app.js 之前", iIC > 0 && iIC < iPs && iIC < iApp, { iIC, iPs, iApp });
-check("app.js:病例總覽使用既有交互檢查及明確處方來源", /const rx = clinicalBriefView\(item\)\.rx;\s*return renderInteractionCheckCard\(item,/.test(app));
+check("app.js:病例總覽使用共用摘要處方與既有交互檢查", /const brief = clinicalBriefView\(item\)/.test(app) && /const rx = brief\.rx;\s*return renderInteractionCheckCard\(item,/.test(app));
 check("app.js:用藥列真的呼叫 renderAgentExposureAcuNote", /\$\{renderAgentExposureAcuNote\(exposure\)\}/.test(app));
 const psui = fs.readFileSync(path.join(ROOT, "js/preshift-ui.js"), "utf8");
 const briefUi = fs.readFileSync(path.join(ROOT, "js/clinical-brief-ui.js"), "utf8");
