@@ -14,7 +14,7 @@
 |---|---|---|
 | 正式主線 | GitHub `main`(唯一) | — |
 | 本檔建立時的 main | `9aeed0b2`(Phase A 第二批),本檔自己的 commit 在它之上 | `git log origin/main --oneline -3` |
-| 最近一次更新 | 2026-12-09 下午(Claude:診前單速查第一期疊在 Codex 的 Ocean Flow 版面上;修穴位重複;拿掉 6 診沒確認處方的 15 個連結);12/08 下午(診前單用藥空白時提醒問用藥;上午:沒確認有開的處方不連、半年回顧不算);更新前 main = `6ceff716`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
+| 最近一次更新 | 2026-12-09(Claude:病例資料契約 D39 + 針灸分組解析器 js/acu-sets.js,沒改任何病例);12/09 下午(Claude:診前單速查第一期疊在 Codex 的 Ocean Flow 版面上;修穴位重複;拿掉 6 診沒確認處方的 15 個連結);12/08 下午(診前單用藥空白時提醒問用藥;上午:沒確認有開的處方不連、半年回顧不算);更新前 main = `6ceff716`(CI 全綠)。**Ocean Flow 第一批、B1/B2/B3 畫面、知識卡閱讀已上線**(`7a16e0ef`,Ting「上吧」) | 同上 |
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
@@ -110,6 +110,20 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `styles.css`(B1) | 檔尾 `.lq-*` / `.learn-app`(只用既有 token,沒定新顏色,歡迎 Ocean Flow 統一改) |
 | `js/preshift.js` | 修 bug:Provider 行的全形冒號;匯出 `splitSupervisorField` |
 | `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
+
+### 給 Codex:病例資料契約 D39(2026-12-09,**你畫病例 / 診前單之前先讀**)
+
+Ting 給你我同一份 `AcuTing_OS_TCM_First_Clinical_Standard_v2.md`;我把它落成 `docs/CLINICAL_RECORD_CONTRACT.md`(DECISIONS D39,
+Ting「方向對,繼續」)。你的 Phase B 畫面請只照這份的欄位與來源類別,不另訂解讀;有對不上的地方寫在這一節下面,我來改契約。
+
+- **針灸分組已有共用解析器**:`window.AcuTingAcuSets.parse(note.pointsUsed, { index, autoLink: window.AcuTingAutoLink, names })`
+  → `{ grouped, sets:[{ index, label, minutes, minutesNote, items:[{ raw, text, code, nameZh, side, system, mapped }] }], counts }`。
+  `index 0` 是沒分組的;`side` 空字串 = 未記載;`mapped:false` 的項目**要照樣顯示 raw**(耳穴、影像取穴、阿是穴、M-UE-48 這類)。
+  `js/preshift.js` 的 `pointSets` 是舊的簡化版,你改診前單時可以換成這支(資料層我不動你的畫面)。真值表 `scripts/validate-acu-sets.js`。
+- **來源標籤**用文字:原始紀錄 / AI 學習性分析 / 督導教學 / 學生觀察 / 知識卡 / 待確認(契約 §2)。
+- **學習層 `acuting-case-learning-v1` 還沒實作**;先用契約 §5 的虛構形狀做畫面,我做好資料層會在這裡寫 API。
+- 示範病例的「改完後」排法(0 就診 → 1 重點 → 2 中醫辨證:原始在上、AI 在下 → 3 針灸逐組 + 解析 → 4 中藥 → 5 西醫 → 6 注意與問診
+  → 7 原文 → 8 深入學習)= Standard v2 §4 的順序,Ting 看過說方向對。實際病例內容在 Ting 電腦上,不進 repo。
 
 ### 給 Codex:診前單速查版面(2026-12-09,已上線,樣式歡迎照 Ocean Flow 重做)
 

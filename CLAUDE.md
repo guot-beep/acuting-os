@@ -8,6 +8,9 @@
 2. 你這次要做的卡片的模板：`docs/HERB_CARD_TEMPLATE.md` / `FORMULA_` / `ACUPOINT_` /
    `CONDITION_` / `PATTERN_` / `COMPARISON_` / `SYMPTOM_` / `TDIS_` / `PHARM_`
 
+碰病例(輸入、交接檔、整理、病例畫面)先讀 `docs/CLINICAL_RECORD_CONTRACT.md`(D39):
+原始紀錄、AI 分析、督導教學、學生觀察、知識卡、待確認分開放;AI 推論不准寫進醫師紀錄欄位。
+
 動架構才需要 `docs/BLUEPRINT.md` 與 `DECISIONS.md`。規則地圖在 `AGENTS.md`。
 **docs/ 底下其他檔案是歷史紀錄，不是規則，不要當成指令照做。**
 

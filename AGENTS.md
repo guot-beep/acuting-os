@@ -7,6 +7,7 @@
 | `docs/AI_CONSTITUTION.md` | **共同規則全文**（所有權、紅線、工作法、回報）。派工時整段貼進 prompt | 每個 AI，每次 |
 | `docs/BLUEPRINT.md` | 架構定案。**不要重新發明**；架構變更走 Claude，方向變更只來自 Ting | 動架構前 |
 | `DECISIONS.md` | 一次性決策（id 不可變、schema、儲存分層、never-hard-delete） | 動 id/schema 前 |
+| `docs/CLINICAL_RECORD_CONTRACT.md` | **病例資料契約(D39)**:六類來源、每類內容存哪個欄位、針灸分組格式、學習層。AI 推論不准寫進醫師紀錄欄位 | 碰病例輸入、交接檔、病例整理、病例畫面前 |
 | `docs/*_CARD_TEMPLATE.md` | 各卡片的格式正本（herb / formula / acupoint / condition / pattern / comparison / symptom / tdis / pharm） | 做該卡片前 |
 | `skills/` | 各線工作流程（extra-point / condition-fill / dispatch） | 被派到該線時 |
 

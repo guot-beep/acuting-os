@@ -363,6 +363,10 @@ jobs:
       # 歷史方與未確認處方不連,只加不刪、冪等。用真的知識庫 + 361 穴 + 董氏索引,病歷文字虛構。
       - name: auto-link points and herbs from SOAP text (exact, union-only, idempotent)
         run: node scripts/validate-auto-link.js
+      # 針灸分組解析器(2026-12-09,D39):pointsUsed 原文 → 組別 / 分鐘 / 側別 / 穴位視圖。原文不改寫、對不到的照樣回傳原文、
+      # 分鐘數不是穴位、側別只認括號、散文不切、舊格式(Set 1 (15 min)、第1組 15 分)也吃。寫法全部虛構。
+      - name: acupuncture set parser (raw text preserved, unmapped kept, legacy headers)
+        run: node scripts/validate-acu-sets.js
       # 我的臨床筆記 / 知識缺口上雲(2026-12-02 Phase A5):第一次接上=合併不丟、別台刪的不復活(看待補清單不看時鐘)、
       # 雲端寫不進去本機留著自動補、409 重試、雲端壞掉不覆蓋、雲端鍵不用病例前綴。虛構筆記,在 vm 裡跑真的 notes.js。
       - name: notes and knowledge gaps cloud mirror (merge once, no resurrection, offline queue, never overwrite unreadable cloud)

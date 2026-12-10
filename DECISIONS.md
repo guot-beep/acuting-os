@@ -1342,3 +1342,23 @@ PASS(composition 查無藥材維持 1 味次 `formula.huang_tu_tang` 的「灶�
 - **不重開 Safety Layer Phase 1**;這是另一條線。
 - **Reconsider only if**:檢查卡需要連到尚未存在的解剖層(屆時 `exam.*` 加 `muscle_ids`,不改 `supports_condition_ids`);
   或要依證據等級自動算嚴重度(要先有來源本身給的分級,不由系統推)。
+
+## D39 — 病例資料契約:中醫辨證與針灸優先,六類來源 + 一個學習層 · ACCEPTED(Claude 設計 2026-12-09;Ting 看過示範病例的修改預覽後核准原話:「方向對,繼續」)
+
+Context: Ting 的 `AcuTing_OS_TCM_First_Clinical_Standard_v2.md`(2026-12-09)與她的話:「架構最重要就是中醫診斷 跟針灸穴位治療」
+「所以病例很混亂」。量到的亂源(12/08 匯出,94 筆 SOAP):針灸分組寫在手法欄 46 筆、計費碼在督導問題欄 36 筆 / 計畫欄 14 筆、
+草稿待核標記混在臨床欄位 31 筆、結構化證型 1/91。全文:`docs/CLINICAL_RECORD_CONTRACT.md`。
+
+1. **六類來源**:`recorded / ai_learning / preceptor_teaching / student_observation / knowledge_reference / verification_needed`。
+   每則臨床內容只屬於一類;標籤一定是文字,不靠顏色。
+2. **紀錄層沿用現有欄位,不加分析欄位。** 醫師辨證在 `tcmPattern / treatmentPrinciple`(與病例 `tcmPatterns / easternDiseases`),
+   實際治療在 `pointsUsed / modalities / technique / formulaHerbs`。`tcmPatternSelections` 只連醫師寫的、唯一對得上一張卡的證型(D17 §6)。
+3. **只新增一個學習層**:雲端 key `acuting-case-learning-v1`,以 SOAP id 為鍵,一筆一個 `{ section, source, en, zh, … }`。
+   AI 辨證、配穴解析、方證、教學、觀察、問診、待確認都放這裡;SOAP 一個字不改,刪掉學習層病歷不受影響。
+   信心度只用質性 `supported / possible / insufficient`,不准數字。
+4. **針灸分組是從原文解析出來的視圖,不另存。** 共用解析器 `js/acu-sets.js`;結果只畫畫面與產生 `acupointLinks`,從不寫回 `pointsUsed`。
+5. **交接檔 v1 不變**,之後加選填 `learning`;實作並通過往返測試之前,AI 分析留在 `Clinical_Master.md`(REVIEW_ONLY)。
+   匯入器把「v1 清單以外的 note key」從靜默丟掉改成報錯。
+6. **舊病例整理**:唯讀盤點 → 欄位層級預覽 → Ting 核准一批 → 交給登入病例視窗寫入(主線不寫病例) → 前後比對。搬欄位先搬再改。
+- **待 Ting 決定**:既有病歷裡的 CPT 與保險資訊刪除或標「行政·非臨床」;學習層內容的產生者(暫照 Standard v2:ChatGPT 產、Claude 驗證)。
+- **Reconsider only if**:學習層需要跨病例查詢(屆時再拆表,不回頭塞進 SOAP);或醫師開始在病歷寫結構化辨證(那就是 recorded,直接進紀錄層)。
