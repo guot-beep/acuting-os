@@ -24,6 +24,20 @@
 - `codex/clinical-ocean-flow-v2` 基於 `0851949f`（整合 Claude 速查，保留班表複習、風險順序與穴位別名去重），新增三層閱讀、警示／用穴首層、SOAP 場域捷徑與 Phase C 病例比較／月誌雙向。正式發布仍以 Ting 本次核准為準。
 - [分支驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md) 與[臨床匯入標準](ACUTING_CLINICAL_IMPORT_STANDARD.md)供 Claude 接手。優先核對既有用穴只混在計畫欄、Provider 與 Set 來源、未確認開立方藥及原文對照。任何 schema 變動集中於 Claude 的契約提案。
 
+### TCM First v2 交給 Claude 的欄位核對
+
+依 Ting 2026-12-09 的 TCM First Clinical Standard v2，Phase A 由 Claude 發布共同欄位與來源契約。目前 `origin/main` 為 `0851949f`。下表是待 Claude 核對的缺口。
+
+| 範圍 | Claude 契約要回答 |
+|---|---|
+| 原記辨證 | `tcmPattern`、`tcmPatternSelections`、`patternDifferentials` 各自的臨床含義及原始歸屬。既有 `isPrimary` 如何與明確記載的本標角色並存。 |
+| 來源及審閱 | 正式原記、AI 學習、督導教學及待查證如何標示來源、作者、日期、狀態及病人／就診關聯。無來源的歷史自由文字如何保留給使用者查閱。 |
+| 最近實際治療 | `pointsUsed`、`acupointLinks`、`formulaHerbs`、`unconfirmedRx` 的讀取優先序。確認 Set 原順序、日期、Provider、已開立狀態、董氏／阿是原文及取穴理由的來源，同時定義各欄格式缺漏的回退。 |
+| 有結構的學習內容 | 辨證證據與反證、病機、本標、各 Set 配穴分析的儲存／讀取契約，及其與正式 SOAP 的分界。 |
+| 班表與多病例 | 診前單所選日期之前的訪視、同日實際紀錄及日後紀錄如何區分。遇到多個病例、缺日期或來源矛盾時，匯入預覽如何保留原文並避免自動歸錯。 |
+
+請在交接回填契約路徑及 commit、各欄位的 canonical read path、目前不支援的欄位，以及只用虛構病例的 round-trip 證據。Phase B 使用同一契約調整 PreShift、Cases、Patients 的共用呈現。這次基線畫面可見原記日期與安全區，手機上的 PreShift 和 Cases 都有最近用穴的一鍵入口。
+
 ## 1. 分工(Ting 2026-12-02 定)
 
 ```

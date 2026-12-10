@@ -16,6 +16,14 @@ Ting:「架構最重要就是中醫診斷 跟針灸穴位治療」「所以病�
 - **未做**:學習層、交接檔 `learning`、匯入器擋未知欄位;既有 CPT / 保險資訊怎麼處理等 Ting 決定。
 
 ---
+# 2026-12-09 — TCM First v2 基線與欄位交接
+
+- 同步 `origin/main` 至 `0851949f` 核對交接，補五項 [TCM First v2 來源契約核對](docs/AI_TEAM_HANDOFF.md#tcm-first-v2-交給-claude-的欄位核對)。
+- 本機虛構資料重驗診前與病例，一次點擊到最近實際用穴，桌面 1440 px 與手機 375 px 各留影。診前手機視窗／頁寬為 375／375 px。
+- 驗證原文 `validate-preshift: 180 PASS / 0 FAIL`、`Interaction audit passed.`。
+- UI 程式變更 0，臨床資料變更 0。這批留作改版前基準。
+- 下一步由 Claude 回填 Phase A 欄位契約與虛構 round-trip；本分支接三個共用工作區。
+
 # 2026-12-09 — Clinical Intelligence 與 Ocean Flow 2.0
 
 - 初始基底 `027b3581`，同步 Claude 速查至 `0851949f`。共用摘要新增 3 種閱讀層級。安全提醒原文與最近針灸上移，手機病例／診前各有一鍵捷徑。
