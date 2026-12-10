@@ -1,3 +1,17 @@
+# 2026-12-09 — D39 學習層資料層:唯讀 forNote + 交接檔 learning 匯入(分支,未上 main;沒有改任何病例)
+
+**MEASURED TREE: claude/d39-learning-layer,基底 origin/main @ b55902aa(原 9b7506d7,已 rebase)**(全部用虛構病例;正式 D1 寫入 0)
+
+- **新** `js/case-learning.js`:`AcuTingCaseLearning.forNote(soapId, cases)` → `{ learning: { caseId, visitDate, items } }` 或 `null`。
+  caseId / visitDate 跟原 SOAP 不完全一致就不給;沒有學習層的舊病例照常顯示紀錄層。雲端 key `acuting-case-learning-v1`(跟病例同一個 D1 kv)。
+  PreShift / Cases / Patients 都走 `clinicalBriefView` 的 `forNote:`,同一個來源。
+- **改** `js/visit-handoff.js`:交接檔 `learning` 以 `noteIdFor(ref)` 為鍵,重放不重複;擋未知欄位、五個禁用欄位、teaching 缺 by/date、
+  數字信心度、setIndex 超過實際組數。`app.js` 的交接面板多一行學習層預覽,寫入順序是先病例、再學習層。
+- **驗證**:`validate-case-learning` 124/0(新,掛進 validate.yml);突變負控 12/12 轉紅;既有臨床測試全綠;ratchet 19 層持平;
+  `FREEZE_BASE=origin/main validate-ui-freeze` PASS;本機 wrangler 8811 虛構 D1 往返(匯入 → 重放 add 0 → 讀回 3/3)。
+- **未做 / 待裁**:`PROTECTED_KEYS` 要不要加這把 key(動 `src/**` 前要問 Ting);契約禁 `pathomechanism` 但 SOAP 白名單有這個欄位;
+  舊病例清理預覽;正式發佈待 Ting。交接細節見 `docs/AI_TEAM_HANDOFF.md`「Claude 回填:D39 學習層資料層」。
+
 # 2026-12-09 — D39 正式更新與 Claude 病例規格
 
 - Ting 授權於 CI 通過後更新正式站。正式程式 `ef2183fd`，核對 Cloudflare 前端資產 SHA-256 **6／6**。
