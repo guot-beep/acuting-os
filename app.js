@@ -8631,9 +8631,11 @@ function generatePatientId(clinicSite) {
 
 function patientRowHtml(p, hit, tokens) {
   const S = AcuTingCaseSearch;
-  const when = p.lastVisit
-    ? `${caseRelativeDate(p.lastVisit)} · 共 ${p.visitCount} 診`
-    : (p.visitCount ? `日期未填 · ${p.visitCount} 診` : "尚無就診");
+  const future = p.futureVisitCount ? `${p.futureVisitCount} 筆未來紀錄` : "";
+  let when = "尚無就診";
+  if (p.lastVisit) when = [caseRelativeDate(p.lastVisit), `共 ${p.visitCount - p.futureVisitCount} 診`, future].filter(Boolean).join(" · ");
+  else if (future) when = `尚無過往或當日就診 · ${future}`;
+  else if (p.visitCount) when = p.undatedCount === p.visitCount ? `日期未填 · ${p.visitCount} 診` : `尚無有效就診日期 · ${p.visitCount} 筆 SOAP`;
   const active = p.cases.some((c) => c.id === selectedCaseId);
   const titles = p.cases.map((c) => c.caseTitle || "Untitled case").join(" / ");
   // 病人列:星星取所有病例最高的那顆;代號/性別年齡取有填的;❤️ 與 🌙 跟著主要病例

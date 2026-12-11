@@ -3,6 +3,7 @@
 (function (root) {
   "use strict";
   const acuSets = typeof module === "object" && module.exports ? require("./acu-sets.js") : root.AcuTingAcuSets;
+  const {isVisitDate, latestRecordedDate} = typeof module === "object" && module.exports ? require("./case-search.js") : root.AcuTingCaseSearch;
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const arr = (v) => Array.isArray(v) ? v : [];
   const has = (v) => v !== null && v !== undefined && v !== "" && (typeof v !== "string" || v.trim() !== "") && (!Array.isArray(v) || v.length > 0);
@@ -37,21 +38,6 @@
   const hasRecordedPattern = (n) => has(n.tcmPattern) || arr(n.tcmPatternSelections).length > 0;
   const isTcmLearning = (entry) => entry.source === "ai_learning" && entry.section.startsWith("tcm.");
   const isReasoning = (entry) => ["tcm.pathogenesis", "tcm.principle"].includes(entry.section);
-  function isVisitDate(date) {
-    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
-    const day = new Date(`${date}T00:00:00Z`);
-    return Number.isFinite(+day) && day.toISOString().slice(0,10) === date;
-  }
-  function latestRecordedDate(cases, upTo) {
-    let latest = "";
-    for (const item of cases) {
-      for (const note of arr(item.soapNotes)) {
-        const date = note?.visitDate;
-        if (isVisitDate(date) && date <= upTo && date > latest) latest = date;
-      }
-    }
-    return latest;
-  }
   function build(item, opts, P) {
     const o = opts || {}, date = o.date;
     const valid = (n) => isVisitDate(n.visitDate);

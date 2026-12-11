@@ -114,6 +114,28 @@ check("★ 優先:重要 → 療效 → 一般 → 未標", () => { const t = li
 check("最近就診:WJD(10/30) 第一", () => codes(list({ sort: "recent" }).identity)[0] === "PT-0002");
 check("舊排序鍵 tier 照樣能用", () => codes(list({ sort: "tier" }).identity)[0] === "PT-0001");
 
+console.log("病例最近就診日期");
+const DATED_CASES = [
+  { id: "past", patientCode: "DEMO-DATE-A", soapNotes: [note("2026-10-27")] },
+  { id: "future", patientCode: "DEMO-DATE-A", soapNotes: [note("2026-11-01", { id: "future-soap", subjective: "Synthetic future visit" })] },
+  { id: "today", patientCode: "DEMO-DATE-B", soapNotes: [note("2026-10-31")] },
+  { id: "future-only", patientCode: "DEMO-DATE-C", soapNotes: [note("2026-11-01"), note("2026-10-99")] },
+];
+const datedList = (o) => S.buildPatientList(DATED_CASES, { today: TODAY, sort: "recent", ...o });
+check("最近就診採本機當日以前的有效 SOAP，未來 SOAP 不抬高排序", () => {
+  const rows = datedList({}).identity.map((row) => row.patient);
+  return rows.map((p) => p.lastVisit).join() === "2026-10-31,2026-10-27," &&
+    rows[1].primaryCaseId === "past" && rows[1].visitCount === 2 &&
+    rows[2].futureVisitCount === 1 && rows[2].undatedCount === 0;
+});
+check("最近三天篩選不計未來 SOAP，當日仍算", () =>
+  codes(datedList({ filters: { recentDays: 3 } }).identity).join() === "DEMO-DATE-B");
+check("未來 SOAP 保留原日期與內容，可從病例查找", () => {
+  const row = datedList({ query: "Synthetic future visit" }).content[0];
+  return row?.hit.noteId === "future-soap" && row.patient.cases.some((c) =>
+    c.soapNotes.some((n) => n.id === "future-soap" && n.visitDate === "2026-11-01"));
+});
+
 console.log("分類建議");
 const sug = (cc) => S.suggestCategories({ chiefComplaint: cc }).map((x) => x.code);
 check("下背痛 + 坐骨神經痛 → 只有 🧡(「神經」「經痛」不誤中婦科/神經)", () => sug("右下背痛放射至小腿,坐骨神經痛").join() === "musculoskeletal");

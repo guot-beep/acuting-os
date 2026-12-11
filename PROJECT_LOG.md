@@ -1,3 +1,11 @@
+# 2026-12-10 — D39 驗收修正（本機）
+
+- 本機組合基準 `53e1bf9a`（main）與 `1725d493`（Claude D39）。PreShift 匯出預覽接上 `preshiftExport`，選案、Markdown 複製與 JSON 檔案使用同一份唯讀投影。
+- Cases 最近就診僅採有效且不晚於當地今天的日期。未來 SOAP 留在原始歷程並另列筆數，手機的病例代號與日期可換行。
+- `validate-preshift: 191 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`validate-case-learning: 124 PASS / 0 FAIL`。病例搜尋 68 項通過。
+- 4 筆虛構病例在 1440／375 px 通過 50 項 Chromium 驗證。沒有呼叫寫入端點，無正式臨床資料存取或部署。
+- 修正保留於本機 `codex/d39-acceptance-fixes`。
+
 # 2026-12-10 — 首批 50 例閱讀整理與正式發布核准
 
 - Ting 核准正式站發布，並要求保留原始 SOAP 及臨床內容。閱讀調整只在 subjective、referralOrSupervisorQuestion 的顯示層處理。

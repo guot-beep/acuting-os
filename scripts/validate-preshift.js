@@ -378,6 +378,8 @@ check("STORAGE_KEY", P.STORAGE_KEY === "acuting-preshift-v1");
 const ui = read("js/preshift-ui.js");
 check("UI 不寫病例(沒有 saveClinicalCases / clinicalCases.push / 寫 acuting-clinical-)", !/saveClinicalCases|persistClinicalCases|clinicalCases\.(push|splice)|writeKey\(\s*["']acuting-clinical/.test(ui));
 check("UI 只寫自己的 key", (ui.match(/writeKey\(/g) || []).length === 1 && /writeKey\(P\.STORAGE_KEY/.test(ui));
+check("交接預覽走 app 共用的唯讀投影、使用 data.schema 與 Markdown", ui.includes("await preshiftExport(requestDate, picks)") && ui.includes("packet?.data?.schema") && ui.includes("preview.value = packet.markdown"));
+check("交接下載直接使用 API 回傳的 JSON 字串", ui.includes("new Blob([result.json], { type: \"application/json\" })") && !ui.includes("JSON.stringify(result.json"));
 
 // ── 7. 在通行碼後面:沒有通行證讀不到、寫不進、不能 DELETE(用真的 clinical-handler,通行碼驗證換成樁) ──
 // 2026-12-03:「ICD: Cervicalgia (M54.2)」是診斷碼,曾讓一半的病人在診前單掛「心律調節器」

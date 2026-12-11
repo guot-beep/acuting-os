@@ -8329,7 +8329,7 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 
 .patient-group-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: #8a6630; padding: 0.35rem 0.2rem 0; }
 .case-list-item.patient-row {
-  grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.6rem; padding: 0.6rem 0.7rem 0.6rem 0.95rem;
+  grid-template-columns: minmax(0, 1fr) fit-content(60%); gap: 0.15rem 0.6rem; padding: 0.6rem 0.7rem 0.6rem 0.95rem;
   box-shadow: inset 5px 0 0 var(--row-tier, transparent);
 }
 .patient-row.tier-focus { --row-tier: var(--tier-focus); }
@@ -8339,7 +8339,7 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 .patient-row .patient-row-who { display: flex; gap: 0.4rem; align-items: baseline; min-width: 0; }
 .case-list-item.patient-row .patient-row-code { font-family: ui-monospace, Consolas, monospace; font-weight: 700; color: var(--accent-dark); font-size: 0.88rem; }
 .case-list-item.patient-row .patient-row-flag { color: var(--warn); font-weight: 800; }
-.case-list-item.patient-row .patient-row-when { color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+.case-list-item.patient-row .patient-row-when { color: var(--muted); text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; font-size: 0.75rem; }
 .case-list-item.patient-row .patient-row-when.undated, .case-list-item.patient-row .undated { color: #8a6630; }
 .patient-row .patient-row-title { grid-column: 1 / -1; font-size: 0.92rem; }
 .case-list-item.patient-row .patient-row-cc { grid-column: 1 / -1; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -8470,6 +8470,7 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 /* ── 病例標題標準(2026-11-02):[★] [AQZ] [F/41] [主❤️] [次❤️] [🌙] ───────────────── */
 .case-label { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.4rem; min-width: 0; }
 .case-label .cl-code { font-family: ui-monospace, Consolas, monospace; font-weight: 700; color: var(--accent-dark); white-space: nowrap; letter-spacing: 0.02em; }
+.patient-row .cl-code { white-space: normal; overflow-wrap: anywhere; }
 .case-label .cl-code-fallback { font-weight: 500; color: var(--muted); }
 .case-label .cl-sexage { font-family: ui-monospace, Consolas, monospace; color: var(--ink); white-space: nowrap; font-size: 0.92em; }
 .case-label .cl-star { color: #b7862f; font-weight: 700; }
@@ -9319,7 +9320,9 @@ details.soap-previous-visit { display: block; }
 
 .ps-export { border-block-end: 1px solid var(--line); padding: .6rem 0; }
 .ps-export summary { color: var(--accent); cursor: pointer; font-weight: 650; }
-.ps-export fieldset { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: .5rem 0; border: 1px solid var(--line); }
+.ps-export fieldset { display: flex; flex-wrap: wrap; gap: .15rem 1rem; min-width: 0; margin: .5rem 0; border: 1px solid var(--line); }
+.ps-export fieldset label { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; overflow-wrap: anywhere; }
+.ps-export input[type="checkbox"] { flex: none; inline-size: 1rem; block-size: 1rem; margin: 0; }
 .ps-export textarea { width: 100%; }
 .ps-export [hidden] { display: none; }
 .case-visit-outcome { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }

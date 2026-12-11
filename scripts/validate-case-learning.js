@@ -152,7 +152,14 @@ const viewOf = (cases, item, date, before, reader) => B.build(item, { date, befo
   const html = B.render(viewOf(CASES, CASE_A, "2026-11-20", false, r), RENDER_OPTS);
   const pointsHtml = html.split('class="cb-acupuncture-points"')[1].split("data-cb-original")[0];
   check("D2 對不到的耳穴 / 阿是 / M-UE-48 照樣顯示原文", ["耳穴神門（示意）", "Ashi points / 阿是穴 (R upper trapezius)", "M-UE-48 / 肩前"].every((t) => pointsHtml.includes(t)));
-  check("D3 對得到的連到穴位卡、側別照原記", pointsHtml.includes('href="#point/LI15"') && pointsHtml.includes("Left") && pointsHtml.includes("Bilateral"));
+  const mappedChips = pointsHtml.match(/<li class="cb-point is-mapped">[\s\S]*?<\/li>/g) || [];
+  const recordedSides = [
+    ["LI15", "LI-15 / 肩髃 (L)"],
+    ["ST36", "ST-36 / 足三里 (B)"],
+  ];
+  check("D3 穴位連結保留同一項原記的側別，不重複顯示", recordedSides.every(([code, raw]) =>
+    mappedChips.some((chip) => chip.includes(`href="#point/${code}"`) && chip.includes(`>${raw}</a>`)
+      && !/>(?:Left|Bilateral|左|雙側)</.test(chip))));
   check("D4 第 2 組的解析掛在第 2 組(那組含對不到的項目)", /Set 2[\s\S]*耳穴神門[\s\S]*Set two pairs distal/.test(pointsHtml) && !/Set two pairs distal[\s\S]*Set 2/.test(pointsHtml));
 }
 
