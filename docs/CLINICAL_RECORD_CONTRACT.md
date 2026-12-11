@@ -160,8 +160,10 @@ image / descriptive`;對不到卡的項目 `mapped: false` 但**照樣顯示原�
 
 ## 8. Codex 的介面
 
-- 畫面讀兩個來源:紀錄層(病例 + SOAP)與學習層(`acuting-case-learning-v1`),用同一支選取器
-  (實作時提供:`forNote(soapId) → { recorded, learning }`)。診前單、病例頁、列印共用。
+- 畫面讀兩個來源:紀錄層(病例 + SOAP)與學習層(`acuting-case-learning-v1`),用同一支選取器。診前單、病例頁、列印共用。
+  紀錄層直接讀 SOAP;學習層的唯讀介面是 `AcuTingCaseLearning.forNote(soapId, cases) → { learning: { caseId, visitDate, items } } | null`
+  (js/case-learning.js,app.js 的 `clinicalBriefView` 已把它交給 `AcuTingClinicalBriefUI.build`)。
+  SOAP id 在系統裡要剛好一筆、病例 id 與就診日期都跟那筆 SOAP 逐字相同才回傳;沒有學習層、對不上、讀不到 → `null`。
 - 預設看得到:原始醫師辨證、AI 辨證摘要、實際配穴(依 Set)、最近中藥、必問問題。
   證據表、病機、逐組配穴解析、完整原文可在原處展開。
 - 解析器回傳 `mapped: false` 的穴位要照樣顯示原文,不能因為連不到卡就消失。
@@ -185,6 +187,8 @@ image / descriptive`;對不到卡的項目 `mapped: false` 但**照樣顯示原�
 |---|---|
 | 六類來源、一個學習層、v1 加選填 `learning` | **已定**(Ting 2026-12-09「方向對,繼續」) |
 | 針灸分組解析器 | 已實作:`js/acu-sets.js`,真值表 `scripts/validate-acu-sets.js` |
-| 學習層、交接檔 `learning`、匯入器擋未知欄位 | 未實作 |
+| 學習層、交接檔 `learning`、匯入器擋未知欄位 | 已實作於分支 `claude/d39-learning-layer`(`97f05313`,基底 `7cf48928`),虛構往返測試 `scripts/validate-case-learning.js` 124/124;**還沒上 main**,推之前等 Ting 確認。上 main 之前 §6 最後一條照舊:交接檔不帶 `learning` |
+| 學習層要不要列為 Worker 保護鍵(PROTECTED_KEYS:必帶 If-Match、不能 DELETE) | **等 Ting 決定**(要改 `src/**`);app 自己寫入一律帶 If-Match |
+| 交接檔 note 帶「醫師明記的病機」`pathomechanism` | 現行照 §6 擋下(有內容才擋,空值只提醒);匯入標準的對照表寫可以放 —— 兩份不一致,**等 Ting 決定**哪一份為準 |
 | 既有病歷裡的 CPT 計費碼與保險資訊:刪除,還是保留但標「行政·非臨床」 | **等 Ting 決定**;在那之前不動,只在預覽裡列出 |
 | 學習層內容由誰產生 | 暫照 Standard v2 §1:ChatGPT 產生、Claude 驗證匯入;Ting 另有指定就改這一列 |

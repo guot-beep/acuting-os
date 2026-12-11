@@ -87,6 +87,55 @@
 - 可識別病人資料不進公開 repo。
 - 沿用既有資料契約、備份、安全驗證與同步機制。
 
+### Claude 回填:一班只匯入一次的資料層(2026-12-09,實際 API;畫面歸 Codex)
+
+**分支 `claude/d39-learning-layer`,疊在 D39 兩個 commit 之上(還沒上 main,推 main 等 Ting)。** `src/**`、D1 綱要、PROTECTED_KEYS 沒動;正式 D1 寫入 0、正式病例讀取 0。
+
+| 做什麼 | API | 回傳 / 規則 |
+|---|---|---|
+| 診前唯讀匯出 | `preshiftExport(date, picks, generatedAt?)`(app.js 全域函式;`picks = [{ caseId, time }]`) | `{ data, json, markdown }`;模組沒載入 → `null`。內部 = `AcuTingPreshiftExport.build({ date, picks, cases: clinicalCases, view, generatedAt, metricLabel, formulaName })`,`view = (item) => clinicalBriefView(item, date, true)` —— 跟 `js/preshift-ui.js` 診前單**同一個呼叫**,所以 summaryOptions、forNote、交互檢查都同一組 |
+| 同日重複擋下 | `AcuTingVisitHandoff.planHandoff`(沒有新參數) | 同一份交接檔、同一位病人、同一天兩筆以上 → **每一筆**都 `errors`、都不匯;訊息含 `one visit = one item` 與另一筆的 ref(跟格式閘門同一句)。身分用**解析之後**的:編號 / 顯示代號 / 舊編號對到同一位都算;早就匯入過的用當初那筆所在病例;新病人用預覽填的顯示代號;活動義診用流水號;還沒填代號的列不算 |
+| Import Receipt | `AcuTingVisitHandoff.importReceipt({ plan, before, after, file, importedAt })`;app.js 全域 `handoffReceipt` | 形狀照上面草案,`status` 六種(`RECEIPT_STATUSES`)。app.js 在 `applyHandoffCases` 回 true(= `persistClinicalCases` 沒丟錯 = 雲端存檔成功)**之後**才算;寫入失敗就沒有收據。`handoffReceipt` 換一份交接檔才清(改代號輸入不清)。`file` 只留檔名 |
+
+**`acuting-preshift-export-v1` 的 data 形狀**(每位病人一筆,照 picks 順序;找不到 / 重複勾的列在 `skipped`):
+`{ schema, date, generatedAt, notice, patients: [{ time, identity: { patientCode, caseId, displayCode, sexAge, caseTitle }, chiefComplaint,
+diagnosis: { western, tcmDisease, tcmPattern: { items, source: "recorded", field }, lastRecordedPattern: { text, visitDate, provider, source } | null },
+safety: { flags, allergies: { status, text }, currentMeds, structuredMeds, attention: [{ level, label, source, snippet, negated, family }], interactionChecked, problems: [{ level, text, source }] },
+lastTreatment: { visitDate, daysSince, provider, pattern, treatmentPrinciple, pathomechanism, sets: [{ head, items }], method, herbs: { issued, notConfirmed } } | null,
+recentPoints: [≤3 { visitDate, provider, sets }], outcomes: [≤5 { visitDate, outcomes, verdict, prePost, metrics }], ask: [{ text, source }], learning: [...], redactedLines }], skipped: [{ caseId, reason }], redactedLines }`
+- 切面 = 診前單的 `before`:**今天與之後的就診不進來**(含當天的學習項目)。初診 → `lastTreatment: null`,Markdown 寫「初診」。
+- 每個欄位都是 `build()` / `summarizeCase()` 已經算好的,或原欄位照搬:`sets` = `summary.quick.treatment.sets`、`ask` = `summary.quick.ask`、`attention` / `problems` = summarizeCase 的、方藥開立狀態 = build 的 `rx` / `unverifiedRx`。治則、病機用原欄位全文(summarizeCase 的 `principle` 會截在 80 字)。
+- 學習層只帶 `review` 是 `reviewed` / `confirmed_by_preceptor` 的;**沒標 review 的一律不帶**(D39 預設就是 unreviewed)。不帶 `author` / `createdAt`。
+- 自由文字裡含計費碼(規則同格式閘門)/ 電話 / email / 生日 / 保險字樣的**那一行整行拿掉**,只記行數 `redactedLines`,Markdown 開頭寫「另有 N 行…已整行拿掉」。同一行的臨床字也會一起拿掉 —— 這是刻意的(寧可少,不外流)。
+- `interactionChecked: false`(模組或知識庫沒載入)→ Markdown 寫「沒有跑,不代表沒有交互作用」。
+- 產生時間由呼叫端傳(`preshiftExport` 預設 `new Date().toISOString()`);模組本身不讀時鐘,同一個輸入逐字相同。
+
+**收據的對應規則**(六種狀態外不加新狀態):
+- `appended`:SOAP 接到既有病人。**只補標註的列寫入後也是 `appended`**,`noteId` 空、`reason`「只補標註 N 欄(沒有新增 SOAP)」。
+- `new_patient`:`patientCode` = 系統剛發的永久編號(從寫入後的病例讀,不是預覽填的顯示代號);`displayCode` = 預覽填的。
+- `skipped_same_date`:系統裡那個病例同日已有 SOAP、預設不匯;`caseId` 指那個病例,`noteId` 空。
+- `already_imported`:`noteId` / `caseId` 指回當初那筆。
+- `not_selected`:沒勾 / 新病人沒勾「建立新病人」/ 沒填代號,`reason` 寫哪一種。
+- `error`:這一列有錯沒寫(`reason` = 錯誤訊息,只有欄位名、日期、代號,不轉述病歷);**計畫要寫、寫入後卻找不到的也是 `error`**,收據不會宣稱沒落地的 `appended` / `new_patient`。
+- 有錯的列,`patientCode` 只填系統裡真的有的編號,不把交接檔的候選代號當身分。
+
+**給 Codex(畫面)**:
+- 診前單「AI Handoff Export」:勾選 → `preshiftExport(date, picks)` → 預覽 `markdown`、複製 `markdown`、下載 `json` 與 `markdown`(私有檔,不進 git)。picks 可以從當天班表 `AcuTingPreshift.dayEntries(data, date)` 的 `caseId` / `time` 來。
+- 匯入面板:寫入後 `handoffReceipt` 有值 → 顯示列表、提供下載 `JSON.stringify(handoffReceipt, null, 2)`。
+- 預覽狀態格:同日重複的列,錯誤訊息前面還會先印「接到 … 加這次就診」(既有排版);有錯時要不要隱藏那句,請你決定。
+
+**驗證**(全部虛構病例):
+- `node scripts/validate-import-receipt.js`:**42 PASS / 0 FAIL**(S 同日重複 16、R 收據 20、W 接線 6)。S15–S16 用同一份虛構檔跑格式閘門與匯入器,兩邊都擋、同一句 `one visit = one item`。
+- `node scripts/validate-preshift-export.js`:**45 PASS / 0 FAIL**(X 內容 31、Y 唯讀 8、W 接線 6)。Y:輸入 deep-freeze 照跑、localStorage / 雲端 writeKey / 學習層 writeDoc 的 spy 寫入 0 次、同輸入兩次 JSON 與 Markdown 逐字相同。
+- 兩支都加進 validate.yml(接在 validate-case-learning 後面)。
+- 負控:故意弄壞 18 種(同日重複不擋、用原始代號比、新病人不比、只擋第二筆、收據不認錯誤列、不檢查落地、收據帶病歷文字、新病人編號寫成顯示代號、收據在寫入前產生、未審閱 AI 也帶、不拿掉計費碼、不檢查切面、偷寫 localStorage、改到輸入、自己讀時鐘、治則用截斷版、匯出不走診前單切面、收據搬到寫入前)→ **18/18 轉紅**。
+- 真瀏覽器(本機 wrangler + 本機 D1,`127.0.0.1:8811`,虛構病例):`preshiftExport` 匯出 2 位、找不到的 1 個列在 skipped、兩次輸出逐字相同;匯入一份 4 筆的虛構交接檔 → 同日兩筆都擋、寫入 2 筆,收據 `error, error, appended, new_patient`,新病人編號 `PTM-` 開頭且跟雲端那份病例一致,病例 2 → 3、SOAP 4 → 6,收據裡沒有病歷文字,console 0 錯誤。
+
+**仍待確認**:
+1. 只補標註寫入記成 `appended`(六種狀態不夠分)—— 登入病例視窗的名冊如果要分開,收據要加欄位。
+2. 收據不記學習層寫了幾項(形狀照草案);要的話加一個欄位。
+3. 匯出的 `attention.snippet`、`problems.text` 是病歷原句片段(診前要用),Markdown 會帶進 ChatGPT 對話 —— 跟草案一致,列出來讓 Ting 知道。
+
 ## 2026-12-09 Ocean Flow 2.0 分支交接
 
 - `codex/clinical-ocean-flow-v2` 基於 `0851949f`（整合 Claude 速查，保留班表複習、風險順序與穴位別名去重），新增三層閱讀、警示／用穴首層、SOAP 場域捷徑與 Phase C 病例比較／月誌雙向。正式發布仍以 Ting 本次核准為準。
@@ -100,6 +149,66 @@
 - 發佈前用虛構資料跑 28 項瀏覽器驗證，包含治療思路、中醫與西醫診斷、3 組用穴、三個工作區、明確就診日期、3 種標題語言、列印 8 位班表與完整原文展開。詳見 [UI 驗收](ACUTING_CLINICAL_OCEAN_FLOW_V2_20261209.md#tcm-first-v2--d39-phase-b)。
 - **正式發佈**（2026-12-09）：`ef2183fd` 的 [CI](https://github.com/guot-beep/acuting-os/actions/runs/48484289272) 通過後快轉 `main`。Cloudflare 六個公開前端資產比對 SHA-256 相符，匿名病例入口仍要求通行碼。病例、D1 綱要、同步與匯入程式變更 0。
 - **給 Claude 的下一步**。先讀 [D39 病例撰寫與上線介面對照](ACUTING_CLINICAL_IMPORT_STANDARD.md#d39-病例撰寫與上線介面對照)，核對 `app.js` 的 `clinicalBriefView`、`js/clinical-brief-ui.js` 與 `js/acu-sets.js`。資料層改版請在此處回填實際讀取 API、來源支援狀態、相容舊資料方式及虛構往返測試證據。測試覆蓋病例與就診日期不符、重複匯入、未對應穴位及同日／歷史切面。把仍需人核實的舊資料留在逐欄預覽，等待 Ting 核准指定批次。
+
+### Claude 回填:D39 學習層資料層(2026-12-09,給 Codex 接續驗收畫面)
+
+**分支 `claude/d39-learning-layer`,程式 commit `97f05313`(已 rebase 到 `origin/main` @ `7cf48928`;之後再 rebase sha 會變,以分支為準)。還沒上 main**:
+Ting 這輪說只改程式與契約實作,推 main 前要她確認。src/**、D1 綱要、PROTECTED_KEYS 沒動;正式 D1 寫入 0、正式病例讀取 0。
+
+**實際 API**(`js/case-learning.js`,全域 `window.AcuTingCaseLearning`;index.html 在 `acu-sets.js` 之後、`app.js` 之前載入):
+
+| API | 回傳 | 說明 |
+|---|---|---|
+| `forNote(soapId, cases)` | `{ learning: { caseId, visitDate, items } }` 或 `null` | 就是你 `build(case, { forNote }, P)` 期待的形狀。app.js 的 `clinicalBriefView` 已傳 `forNote: clinicalLearningForNote`(內部 = `AcuTingCaseLearning.forNote(soapId, clinicalCases)`),PreShift / Cases / Patients 三處都經過它,**你那邊不用改** |
+| `status()` | `{ key, ok, error, notes, items }` | 學習層讀不到 / 讀不懂時 `ok:false` + 中文原因;要在畫面標「學習層暫時讀不到」可以用它 |
+| `audit(doc, cases)` | `{ orphans, mismatched, invalidItems, notes, items }` | 整理畫面用:SOAP 不在的孤兒、病例或日期對不上的、形狀不合格的項目。只列不刪(契約 §5)。**還沒有畫面** |
+| `readDoc()` / `writeDoc(doc)` | — | 只給匯入用,畫面不要呼叫 `writeDoc` |
+
+**相容與規則**(畫面可以依賴這些):
+- 回傳條件:SOAP id 在病例清單裡**剛好一筆**,而且學習層記的 `caseId`、`visitDate` 跟那筆 SOAP **逐字相同**;沒日期的 SOAP 一律 `null`。
+  你的 `build()` 本來也檢查這兩個 —— 現在是兩層都擋。
+- 舊資料(雲端沒有這個鍵):每筆 `null`,三個日期切面的摘要 HTML 跟沒接學習層時**逐字相同**(測試 A24)。
+- 雲端那份壞掉 / 版本不認得 / 後端毒丸(沒登入):`null`、不拋錯,病例頁照常打開,紀錄層照常顯示(本機 D1 實測過)。
+- `items` 只回形狀合格的(例:督導教學沒有 by/date/mode 的不回);回傳的是副本。來源只有五類,`recorded` 不會出現在學習層。
+- Patients 頁現在傳 `includeLearning: false`,所以督導教學 / 就診學習在 Patients 看不到(資料有給,是畫面選擇);要不要開由你和 Ting 決定。
+
+**交接檔 `learning` 匯入**(契約 §6;`js/visit-handoff.js`,沿用既有「匯入就診交接」面板):
+- 以 `noteIdFor(ref)` 為鍵。同一份重放 → SOAP `already_imported`、學習項目 0 新;多一項只加一項;同一個 item id 內容不同 → 保留原本(Ting 標過的 `reviewed` 不會被打回)、列提醒。從不刪除。
+- 擋下(這一列不匯,其他列照常):note 的 v1 清單外欄位、禁帶欄位(`tcmPatternSelections / patternDifferentials / pathomechanism / reflection / differentialConsidered`)、
+  learning 未知 key、teaching 缺 `by / date / mode`、數字信心度(數字值、confidence/score 類欄位、「信心 80%」這類文字)、`acu.set` 的 `setIndex` 超過 `pointsUsed` 實際組數、
+  learning 的 `caseId / visitDate` 跟 SOAP 不符、`tcm.candidate` 的 `for` 沒有 cite 或 cite 指不到有內容的病歷欄位(或指到這次之後的就診)、學習層讀不懂。
+  禁帶 / 未知欄位**是空值**時只提醒不擋(沒有內容會丟)。v1 欄位清單 = `normalizeSoapNote` 白名單,測試 G1 比對不准漂移。
+- 寫入順序:病例先寫(原本的程式,抽成 `applyHandoffCases`,行為不變)→ 再讀學習層、合併、寫回(帶 If-Match)。學習層沒寫到 → 病例照樣在,重匯同一份會補上(測試 C7–C8)。
+- 面板只多了文字:每列狀態格一行「學習層(D39,不進病歷欄位):N 項 —— 新 x、已在 y」、寫入按鈕「寫入 N 筆 + 學習層 M 筆」、確認框多列學習層幾項。
+  **「交接檔原始欄位」只顯示 note,沒顯示 learning 原文** —— 要不要在預覽展開 learning 原文,請你排版。
+- **上游格式閘門目前擋 `learning`**:`scripts/check-visit-handoff-file.js`(`b55902aa`,登入病例視窗)對 item 上的 `learning` 一律報錯,
+  所以匯入器雖然收得下,**Ting 核准開放之前交接檔一律不帶 `learning`**。開放時同一個 commit 改兩處:閘門改成驗 learning 形狀
+  (建議直接 require `js/case-learning.js` 的同一套靜態規則,不要另寫一份;閘門沒有病例資料,cite 與 caseId 仍由匯入器對病例驗),
+  真值表 `scripts/test-check-visit-handoff-file.js` 的「learning before Phase C」換成正向案例。
+
+**虛構驗證結果**(一行重現:`node scripts/validate-case-learning.js`):**124 PASS / 0 FAIL**,已加進 validate.yml。
+- A 唯讀介面 28:形狀、副本、病例不符 / 日期不符 / SOAP 不在 / 同 id 兩個病例 / 沒日期 → null;舊資料 3 種空值;壞 JSON、版本 2、後端讀不到、毒丸都不拋錯;摘要 HTML 逐字相同 3 個切面。
+- B 匯入擋下 52:上面每一種擋下情況各一條以上(禁帶欄位 5 個各一條、數字信心度 7 條、setIndex 4 條、cite 6 條),加上合格放行、新病人、同日不匯、沒帶 learning 的列行為不變。
+- C 重複匯入 13:重放零變化(位元組相同)、多一項、同 id 改內容、reviewed 不被覆蓋、學習層沒寫到後重放補上、匯入後改就診日期 → 重放擋下且回讀 null、新病人匯入→重放。
+- D 未對應穴位 4:耳穴、阿是、M-UE-48 照樣顯示原文;第 2 組解析掛在第 2 組(那組有對不到的項目)。
+- E 同日與歷史切面 6:診前(before)看不到當天學習項目、看得到上一次;當天切面看得到;更早切面沒有;沒日期的不進切面。
+- F 往返 7:匯入 → 回讀逐項相同、SOAP 醫師欄位逐字照交接檔、`tcmPatternSelections / pathomechanism / reflection` 沒被 AI 填、既有 SOAP 沒變、學習層形狀 = §5。
+- G 接線 14:三個工作區共用 `clinicalBriefView`(app.js 只有一處呼叫 `build`)、載入順序、匯入先病例後學習層、備份腳本含學習層。
+- 負控:把實作故意弄壞 12 種(拿掉日期 / 病例檢查、重複 SOAP id 不擋、不檢查 note 欄位、不檢查 setIndex、不擋數字、同 id 覆蓋、重放重複、沒接 forNote、teaching 不檢查、cite 可指未來、v1 清單漂移)→ **12/12 轉紅**。第 13 種刻意預期仍綠:拿掉依據欄位的型別檢查後,依據裡的數字照樣被數字信心度那一層擋掉(兩層重疊,不是單點失守)。重現:`node <scratchpad>/mutate.js <worktree>`(工具不在 repo)。
+- 既有測試照樣綠:visit-handoff、outreach 63、patient-id 73、prepost 43、preshift 185、acu-sets 38、auto-link 55、learning-queue 62、cloud-mirror、herb-inventory-guards 12、臨床契約凍結。
+- 真瀏覽器(本機 wrangler + 本機 D1,`127.0.0.1:8811`,虛構病例 2 位):PreShift / Cases / Patients 三處都讀到學習層,第 2 組解析在第 2 組,日期故意不符的那筆三處都沒出現;
+  雲端那份改成壞 JSON / 刪掉鍵 → 紀錄層照常、學習層不顯示、console 0 錯誤;匯入面板預覽(合格列「新 3」、壞列擋下 reflection / 數字信心度 / setIndex)、
+  直接呼叫 `applyHandoffCases` + 學習層寫入(沒點確認框)→ SOAP 3 筆、既有 SOAP 不變、回讀 h1–h3、重匯 0 新。
+
+**仍待確認**:
+1. 學習層要不要進 PROTECTED_KEYS(要改 `src/**`,Ting 決定)。
+2. 交接檔能不能帶「醫師明記的病機」`pathomechanism`:契約 §6 擋、匯入標準說可以 —— 目前照契約擋。
+3. ChatGPT 的交接檔帶 `review: "reviewed"` / `"confirmed_by_preceptor"` 目前照收(只檢查是三個值之一);要不要匯入時一律當 `unreviewed`。
+4. `refs` / `patternId` 只檢查格式,沒查知識卡在不在;卡不存在要進知識缺口(契約 §5)還沒做。
+5. 登入病例視窗的轉換器:note 有內容的清單外欄位現在會整列擋下(以前靜默丟掉)。上游格式閘門(`b55902aa`)本來就只收 19 個 note 欄位,比匯入器的 61 個窄,過了閘門的檔不會撞到這條。
+6. 舊病例逐欄清理預覽(分組只在 `technique`、兩欄用穴不一致、Provider / 日期缺漏、方藥缺單位或開立狀態)**這輪沒做**,照舊等 Ting 核准批次。
+7. 本機 e2e 的 D1 測試資料夾 `C:\wr-d39-e2e`(全是虛構)我刪不掉(系統保護路徑),Ting 可以直接刪。
+8. 開放交接檔帶 `learning` 的時間點:Ting 核准後,閘門與真值表同一個 commit 改(見上面「上游格式閘門」)。
 
 ## 1. 分工(Ting 2026-12-02 定)
 
@@ -191,6 +300,12 @@ Codex 合併前請對下列檔案跑 `git log <你的分支基底>..origin/main 
 | `app.js`(B1) | `useSectionHtml` 接 `AcuTingLearningQueueUI.cardQaHtml(kind, id)`(穴 / 方 / 藥卡的「我問過的問題與答案」);**首頁磁貼沒動**(Codex 正在改 `renderHomeQuickGrid`)——要加「學習佇列 N 題待處理」格,資料用 `AcuTingLearningQueueUI.summary()`(`{ open, answered, closed, skip, total, byKind }`) |
 | `styles.css`(B1) | 檔尾 `.lq-*` / `.learn-app`(只用既有 token,沒定新顏色,歡迎 Ocean Flow 統一改) |
 | `js/preshift.js` | 修 bug:Provider 行的全形冒號;匯出 `splitSupervisorField` |
+| `app.js`(D39 學習層,分支 `claude/d39-learning-layer`) | `clinicalLearningForNote` + `clinicalBriefView` 裡的 `forNote:`;`handoffPlan()`(面板與寫入共用);`applyHandoffFromPanel` 先 `applyHandoffCases` 再寫學習層;`syncHandoffStatus` 狀態格的學習層那一行與按鈕文字 |
+| `index.html`(D39) | `js/case-learning.js` 在 `js/acu-sets.js` 之後、`app.js` 之前 |
+| `js/visit-handoff.js`(D39) | `NOTE_KEYS_V1` / `FORBIDDEN_NOTE_KEYS`、`noteContract`、`planRowLearning`、`applyHandoffLearning`;`planHandoff` 第 4 個參數 `opts` |
+| `js/visit-handoff.js`(一班只匯入一次) | `sameVisitInFile`(planHandoff 內呼叫)、`importReceipt` / `RECEIPT_SCHEMA` / `RECEIPT_STATUSES` |
+| `app.js`(一班只匯入一次) | 全域 `handoffFileName` / `handoffReceipt`;交接檔載入時設檔名、清收據;`applyHandoffFromPanel` 寫入成功後 `handoffReceipt = H.importReceipt(...)`;新函式 `preshiftExport(date, picks, generatedAt)`(在 `clinicalBriefView` 前面) |
+| `index.html`(一班只匯入一次) | `js/preshift-export.js` 在 `js/case-learning.js` 之後 |
 | `js/outreach-ui.js` `js/monthly-journal-ui.js` | 沒動 |
 
 ### 給 Codex:病例資料契約 D39(2026-12-09,**你畫病例 / 診前單之前先讀**)
@@ -203,7 +318,7 @@ Ting「方向對,繼續」)。你的 Phase B 畫面請只照這份的欄位與�
   `index 0` 是沒分組的;`side` 空字串 = 未記載;`mapped:false` 的項目**要照樣顯示 raw**(耳穴、影像取穴、阿是穴、M-UE-48 這類)。
   `js/preshift.js` 的 `pointSets` 是舊的簡化版,你改診前單時可以換成這支(資料層我不動你的畫面)。真值表 `scripts/validate-acu-sets.js`。
 - **來源標籤**用文字:原始紀錄 / AI 學習性分析 / 督導教學 / 學生觀察 / 知識卡 / 待確認(契約 §2)。
-- **學習層 `acuting-case-learning-v1` 還沒實作**;先用契約 §5 的虛構形狀做畫面,我做好資料層會在這裡寫 API。
+- **學習層 `acuting-case-learning-v1` 資料層已在分支 `claude/d39-learning-layer` 實作(還沒上 main)**;API 見本檔上方「Claude 回填:D39 學習層資料層」。
 - 示範病例的「改完後」排法(0 就診 → 1 重點 → 2 中醫辨證:原始在上、AI 在下 → 3 針灸逐組 + 解析 → 4 中藥 → 5 西醫 → 6 注意與問診
   → 7 原文 → 8 深入學習)= Standard v2 §4 的順序,Ting 看過說方向對。實際病例內容在 Ting 電腦上,不進 repo。
 
