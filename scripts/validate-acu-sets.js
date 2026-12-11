@@ -16,7 +16,11 @@ const idx = A.buildPointIndex([
   { code: "LI4", nameZh: "合谷", pinyin: "he gu" }, { code: "LI15", nameZh: "肩髃", pinyin: "jian yu" },
   { code: "SI11", nameZh: "天宗", pinyin: "tian zong" }, { code: "ST36", nameZh: "足三里", pinyin: "zu san li" },
   { code: "SP9", nameZh: "陰陵泉", pinyin: "yin ling quan" }, { code: "GB20", nameZh: "風池", pinyin: "feng chi" },
-  { code: "T22.05", nameZh: "靈骨", pinyin: "ling gu" }, { code: "EX-UE9", nameZh: "八邪", pinyin: "ba xie" }
+  { code: "T22.05", nameZh: "靈骨", pinyin: "ling gu" }, { code: "EX-UE9", nameZh: "八邪", pinyin: "ba xie" },
+  // 奇穴卡用 WHO EX 代號;病歷常寫 M 代號(第 10 段)
+  { code: "EX-HN1", nameZh: "四神聰", pinyin: "Sishencong" }, { code: "EX-HN4", nameZh: "魚腰", pinyin: "Yuyao" },
+  { code: "EX-HN5", nameZh: "太陽", pinyin: "Taiyang" }, { code: "EX-HN8", nameZh: "上迎香", pinyin: "Shangyingxiang" },
+  { code: "EX-HN12", nameZh: "金津", pinyin: "Jinjin" }, { code: "EX-HN13", nameZh: "玉液", pinyin: "Yuye" }
 ]);
 const O = { index: idx, autoLink: A };
 const flat = (p) => p.sets.flatMap((s) => s.items);
@@ -107,6 +111,39 @@ const flat = (p) => p.sets.flatMap((s) => s.items);
   check("教學 / 觀察的出處標記不拆散", q.counts.items === 2 && /^老師指導/.test(q.sets[0].items[0].raw) && /^Observed by/.test(q.sets[0].items[1].raw), JSON.stringify(q.sets[0].items.map((i) => i.raw)));
   const r = S.parse("合谷、足三里、三陰交", O);
   check("純中文穴名清單照樣切", r.counts.items === 3);
+}
+
+// 10. M 代號(O'Connor & Bensky)→ EX 卡(2026-12-11;對照表在 js/auto-link.js 的 M_CODE_ALIASES,來源由 validate-auto-link.js 核)
+{
+  const one = (t, o = O) => S.parse(t, o).sets.flatMap((s) => s.items)[0];
+  const t = "Set 1: 15 mins\nM-HN-06 / 魚腰 (B)\nM-HN-09 / 太陽\nM-HN-14 / 鼻通 (L)";
+  const p = S.parse(t, O), it = flat(p);
+  check("M 代號:魚腰 / 太陽 / 鼻通 連到 EX-HN4 / EX-HN5 / EX-HN8", it.map((i) => i.code).join() === "EX-HN4,EX-HN5,EX-HN8" && p.counts.unmapped === 0, JSON.stringify(it.map((i) => [i.raw, i.code])));
+  check("M 代號:原文一字不改(raw 照抄,只有 code / mapped 變)", it.map((i) => i.raw).join("\n") === t.split("\n").slice(1).join("\n"), JSON.stringify(it.map((i) => i.raw)));
+  check("M 代號:分類是奇穴、側別照括號", it.every((i) => i.system === "extra") && it.map((i) => i.side).join() === "B,,L");
+  check("M 代號:中文名照原文(鼻通不改寫成上迎香)", it[2].nameZh === "鼻通");
+  // 補零:M-HN-06 ≡ M-HN-6 ≡ M-HN-006
+  check("補零:M-HN-6 / M-HN-06 / M-HN-006 同一穴", ["M-HN-6 / 魚腰", "M-HN-06 / 魚腰", "M-HN-006 / 魚腰", "M-HN-06"].every((x) => one(x).code === "EX-HN4"),
+    JSON.stringify(["M-HN-6 / 魚腰", "M-HN-06 / 魚腰", "M-HN-006 / 魚腰", "M-HN-06"].map((x) => one(x).code)));
+  check("單一 token 寫法:「M-HN-01 四神聰」「M-HN-1 / 四神聰」「M-HN-06(Yuyao)」", one("M-HN-01 四神聰").code === "EX-HN1" && one("M-HN-1 / 四神聰").code === "EX-HN1" && one("M-HN-06(Yuyao)").code === "EX-HN4");
+  check("拼音別名(來源寫在 M 代號旁):M-HN-14(Bitong)、M-HN-14 / Bitong", one("M-HN-14(Bitong)").code === "EX-HN8" && one("M-HN-14 / Bitong").code === "EX-HN8");
+  // 寧可不連,也不要連錯
+  check("代號跟名字對到不同卡 → 不連(M-HN-06 / 太陽、M-HN-6 太陽、M-HN-06(Taiyang))", ["M-HN-06 / 太陽", "M-HN-6 太陽", "M-HN-06(Taiyang)"].every((x) => !one(x).mapped),
+    JSON.stringify(["M-HN-06 / 太陽", "M-HN-6 太陽", "M-HN-06(Taiyang)"].map((x) => one(x).code)));
+  check("別名單獨出現不連(「鼻通」沒寫 M-HN-14)", !one("鼻通").mapped);
+  check("一碼兩卡(M-HN-20 金津玉液):只寫代號不猜;有名字才連", !one("M-HN-20").mapped && one("M-HN-20 / 金津").code === "EX-HN12" && one("M-HN-20 / 玉液").code === "EX-HN13");
+  check("表上沒有的 M 代號照舊對不到(M-UE-48 / 肩前)", !one("M-UE-48 / 肩前").mapped && one("M-UE-48 / 肩前").system === "extra");
+  check("子穴寫法不當成主穴(M-HN-6a 不是 M-HN-6)", !one("M-HN-6a").mapped && !one("M-HN-6a / 魚腰").mapped);
+  check("代號前黏字母不算(XM-HN-6)", !one("XM-HN-6").mapped);
+  const noCard = A.buildPointIndex([{ code: "LI4", nameZh: "合谷", pinyin: "he gu" }]);
+  check("索引裡沒有那張卡(退役 / 沒載到)→ 不連", !one("M-HN-14 / 鼻通", { index: noCard, autoLink: A }).mapped);
+  const dep = A.buildPointIndex([{ code: "EX-HN4", nameZh: "魚腰", pinyin: "Yuyao", review_status: "deprecated" }]);
+  check("卡已退役 → 不連", !one("M-HN-06", { index: dep, autoLink: A }).mapped);
+  check("沒給索引:照樣分類成奇穴、不連", !one("M-HN-06 / 魚腰", {}).mapped && one("M-HN-06 / 魚腰", {}).system === "extra");
+  // 一行好幾個穴(逗號清單)照樣切開,各自連
+  const q = S.parse("M-HN-06 魚腰、M-HN-09 太陽、LI4 合谷", O);
+  check("逗號清單裡的 M 代號各自連", flat(q).map((i) => i.code).join() === "EX-HN4,EX-HN5,LI4", JSON.stringify(flat(q).map((i) => [i.raw, i.code])));
+  check("標準格式往返:M 代號原文照抄", S.toCanonical(p) === t);
 }
 
 console.log(`validate-acu-sets: ${pass} PASS, ${fail} FAIL`);

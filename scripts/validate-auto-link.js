@@ -139,5 +139,70 @@ const kjs = fs.readFileSync(path.join(ROOT, "js/knowledge.js"), "utf8");
 check("A2:中藥卡與方劑卡共用同一個「我的病例」區塊", /useSectionHtml\("herb", record\.id, "藥"\)/.test(kjs) && /useSectionHtml\("formula", record\.id, "方", \{ bare: true \}\)/.test(kjs));
 check("A7:補就診日期面板只列、只開原本的編輯框,不自己填日期", /function renderMissingDatePanel/.test(app) && /openSoapEditor\(n\)/.test(app) && !/visitDate\s*=\s*localDateISO\(\)[^\n]*renderMissingDatePanel/.test(app));
 
+// ── M 代號對照表(2026-12-11):每一列都要有 repo 內來源,而且來源真的這樣寫 ──
+// 卡 = data/acupoints/extra_points.json 該 EX 卡的 pointIdentityZh(穴位線寫的身分宣告);
+// pdf = curriculum/acupoints/Techniques 3 points.md 的「## p.N」那一頁(抽取文字,頁碼即 PDF #pN)。
+{
+  const MT = A.M_CODE_ALIASES, EXCL = A.M_CODE_EXCLUDED;
+  const cards = JSON.parse(fs.readFileSync(path.join(ROOT, "data/acupoints/extra_points.json"), "utf8"));
+  const byCode = new Map(cards.map((c) => [c.code, c]));
+  const M_ANY = /(?<![A-Za-z])M-(HN|UE|LE|BW|CA)-0*(\d{1,3})(?![\dA-Za-z])/g;
+  const mIn = (s) => [...String(s || "").matchAll(M_ANY)].map((x) => A.mCodeKey(x[1], x[2]));
+  const identity = (c) => [].concat(c.pointIdentityZh || []).join("\n");
+  const nomen = (c) => [].concat((c.field_sources || {}).nomenclature || []).join("\n");
+  const pdfMd = fs.readFileSync(path.join(ROOT, "curriculum/acupoints/Techniques 3 points.md"), "utf8");
+  const pages = new Map();
+  const parts = pdfMd.split(/^## p\.(\d+)\s*$/m);   // [頁前, "1", 第1頁, "2", 第2頁, …]
+  for (let i = 1; i < parts.length; i += 2) pages.set(Number(parts[i]), parts[i + 1]);
+
+  // 抽到 0 筆 = 量測壞了,不是「全部都對」
+  check("M 對照表:分母合理(≥ 20 列;課件抽得到 ≥ 12 頁)", MT.length >= 20 && pages.size >= 12, { rows: MT.length, pages: pages.size });
+  check("M 對照表:代號寫法一律不補零、不重複", MT.every((r) => mIn(r.m).join() === r.m) && new Set(MT.map((r) => r.m)).size === MT.length, MT.map((r) => r.m));
+  const noCard = [], notSaid = [], noPage = [], noAlias = [], notLoaded = [], clash = [];
+  for (const r of MT) {
+    for (const ex of r.ex) {
+      const c = byCode.get(ex);
+      if (!c || c.review_status === "deprecated") { noCard.push(r.m + "→" + ex); continue; }
+      if (!mIn(identity(c)).includes(r.m)) notSaid.push(r.m + "→" + ex);
+      if (!pIdx.codes.has(ex)) notLoaded.push(ex);
+      for (const n of r.names || []) if (!(identity(c) + "\n" + nomen(c)).includes(n)) noAlias.push(r.m + " " + n);
+    }
+    if (r.pdf !== undefined && !mIn(pages.get(r.pdf)).includes(r.m)) noPage.push(r.m + " #p" + r.pdf);
+    // 別名不准撞到別張卡的名字:撞了的話「M-HN-14 / 鼻通」會被當成自相矛盾、或更糟,連錯
+    for (const n of r.names || []) { const hit = A.linkPoints(n, pIdx).codes; if (hit.length && !hit.every((c) => r.ex.includes(c))) clash.push(n + "→" + hit.join("|")); }
+  }
+  check("M 對照表:每個 EX 代號都有卡、沒退役", noCard.length === 0, noCard);
+  check("M 對照表:每一列的 EX 卡自己的 pointIdentityZh 寫了這個 M 代號", notSaid.length === 0, notSaid);
+  check("M 對照表:標了課件頁的,那一頁真的有這個 M 代號", noPage.length === 0, noPage);
+  check("M 對照表:別名寫在那張卡的身分宣告或命名來源裡", noAlias.length === 0, noAlias);
+  check("M 對照表:EX 卡有載進 app 的穴位索引(不然連不到)", notLoaded.length === 0, notLoaded);
+  check("M 對照表:別名沒有撞到別張卡", clash.length === 0, clash);
+  // 反掃:卡上宣告的每個 M 代號,都要在表上(對到這張卡)或在排除清單(寫明理由)。穴位線新增 M 代號時這裡會紅。
+  const missing = [];
+  let declared = 0;
+  for (const c of cards) for (const m of new Set(mIn(identity(c)))) {
+    declared++;
+    const row = MT.find((r) => r.m === m);
+    if (!(row && row.ex.includes(c.code)) && !EXCL[m]) missing.push(c.code + " " + m);
+  }
+  check("M 對照表反掃:卡上宣告的 M 代號都有列(或寫明排除理由)", declared >= 20 && missing.length === 0, { declared, missing });
+  check("M 對照表:排除清單每條都有理由、也真的是卡上宣告過的", Object.entries(EXCL).every(([m, why]) => why.length > 10 && cards.some((c) => mIn(identity(c)).includes(m))));
+
+  // 真的索引:任務的驗收三例 + acu-sets 同一條路
+  const S = require("../js/acu-sets.js");
+  const done = S.parse("M-HN-06 / 魚腰\nM-HN-09 / 太陽\nM-HN-14 / 鼻通", { index: pIdx, autoLink: A }).sets.flatMap((s) => s.items);
+  check("真的索引:M-HN-06 魚腰 / M-HN-09 太陽 / M-HN-14 鼻通 → EX-HN4 / EX-HN5 / EX-HN8", done.map((i) => i.mapped && i.code).join() === "EX-HN4,EX-HN5,EX-HN8", done.map((i) => [i.raw, i.code]));
+  // 只寫代號、而且補零(M-HN-06 寫法):每一列都要連到它的卡
+  const padded = (m) => m.replace(/-(\d)$/, "-0$1");
+  const offRows = MT.filter((r) => r.ex.length === 1 && lp(padded(r.m)).codes.join() !== r.ex[0]).map((r) => [padded(r.m), lp(padded(r.m))]);
+  check("真的索引:表上每一列只寫代號(含補零)都連得到(一碼兩卡的除外)", offRows.length === 0, offRows);
+  check("真的索引:一碼兩卡(M-HN-20)只寫代號不猜", lp("M-HN-20").codes.length === 0 && lp("M-HN-20").ambiguous.length === 1);
+  check("真的索引:沒來源的 M-UE-48 / 肩前 照舊列為對不到", lp("M-UE-48 / 肩前").codes.length === 0 && lp("M-UE-48 / 肩前").unmatched.length === 2, lp("M-UE-48 / 肩前"));
+  check("真的索引:代號跟名字對到不同卡 → 不連、列出來", lp("M-HN-06 / 太陽").codes.length === 0 && lp("M-HN-06 / 太陽").ambiguous.length === 1, lp("M-HN-06 / 太陽"));
+  check("真的索引:「M 代號 / 另一個代號」兩個都列,不吞掉另一個(畫面上因此不判成單一穴)", (() => { const x = lp("M-HN-06 / ST2"); return x.codes.join() === "EX-HN4,ST2"; })(), lp("M-HN-06 / ST2"));
+  check("真的索引:一個 token 裡混經穴與 M 代號,依出現順序都連;沒來源的 M 代號列出來", (() => { const x = lp("ST4 ST6 M-HN-06(Yuyao) M-UE-48(Jianqian)"); return x.codes.join() === "ST4,ST6,EX-HN4" && x.unmatched.includes("M-UE-48"); })(),
+    lp("ST4 ST6 M-HN-06(Yuyao) M-UE-48(Jianqian)"));
+}
+
 console.log(`validate-auto-link: ${pass} PASS / ${fail} FAIL`);
 process.exit(fail ? 1 : 0);
