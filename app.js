@@ -11279,7 +11279,11 @@ function renderDeepStudyPanel(item, opts = {}) {
 }
 
 function renderSoapNoteCard(note) {
-  const context = AcuTingPreshift.splitSupervisorField(note.referralOrSupervisorQuestion);
+  const { readingProjection } = AcuTingClinicalBriefUI;
+  const subjective = readingProjection(note.subjective);
+  const referral = readingProjection(note.referralOrSupervisorQuestion);
+  const providers = [...new Set([...subjective.metadata, ...referral.metadata]
+    .filter((entry) => entry.kind === "provider").map((entry) => entry.value))];
   const has = (value) => Array.isArray(value) ? value.length > 0 : String(value ?? "").trim() !== "";
   const cell = (label, value, html) => has(value)
     ? `<div><small>${escapeHtml(label)}</small><span>${html ?? escapeHtml(value)}</span></div>` : "";
@@ -11287,7 +11291,7 @@ function renderSoapNoteCard(note) {
   const pointsText = note.pointsUsed || (note.acupointLinks || []).join("、");
   const modalText = [note.technique, note.modalities, ...(note.modalitiesPerformed || []).map(resolveModalityName)].filter(Boolean).join(" · ");
   const herbText = note.formulaHerbs || [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map((id) => (typeof autoLinkLabel === "function" ? autoLinkLabel(id) : id))].join("、");
-  const soapCells = [block("S", note.subjective, "主觀 Subjective"), block("O", note.objective, "客觀 Objective"), block("A", note.assessment, "評估 Assessment"), block("P", note.plan, "計畫 Plan")].join("");
+  const soapCells = [block("S", subjective.text, "主觀 Subjective"), block("O", note.objective, "客觀 Objective"), block("A", note.assessment, "評估 Assessment"), block("P", note.plan, "計畫 Plan")].join("");
   const miniCells = [
     cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),
     cell("手法 Modalities", modalText),
@@ -11299,7 +11303,7 @@ function renderSoapNoteCard(note) {
     <article class="soap-note" id="soap-${escapeAttribute(note.id)}">
       <div class="timeline-head">
         <div class="case-actions">
-          ${context.provider ? `<span class="timeline-date">${escapeHtml(context.provider)}</span>` : ""}
+          ${providers.length ? `<span class="timeline-date">${escapeHtml(providers.join(" · "))}</span>` : ""}
           ${[note.fertilityPhase, note.cyclePhase, note.workflowLink, note.cycleDay ? `CD${note.cycleDay}` : ""].some(Boolean)
             ? `<small class="timeline-date">${escapeHtml([note.fertilityPhase, note.cyclePhase, note.workflowLink, note.cycleDay ? `CD${note.cycleDay}` : ""].filter(Boolean).join(" · "))}</small>` : ""}
           ${avsStatusBadge(note)}
@@ -11329,9 +11333,9 @@ function renderSoapNoteCard(note) {
       ${renderLifestyleAdverseEventsView(note)}
       ${window.AcuTingPrePostUI?.view(note) || ""}
       ${renderSoapExamView(note)}
-      ${context.question ? `
+      ${referral.text ? `
       <div class="tcm-dx-row">
-        <div class="wide"><small>轉介／督導問題 Referral</small><span>${escapeHtml(context.question)}</span></div>
+        <div class="wide"><small>轉介／督導問題 Referral</small><span>${escapeHtml(referral.text)}</span></div>
       </div>` : ""}
       ${(note.differentialConsidered || note.reflection || note.ifIneffectivePlan) ? `
       <div class="soap-reflection-view">

@@ -92,18 +92,53 @@
   const uniqueValues = (value, against) => arr(value).filter((item) =>
     !arr(against).some((other) => text(other).trim() === text(item).trim()));
   const sameText = (a, b) => has(a) && text(a).trim() === text(b).trim();
+  function readingMetadata(segment) {
+    const cpt = /^CPT\s*[:：]?\s*\d{5}(?:\s*[x×]\s*\d+)?(?:\s*[,，/+&]\s*\d{5}(?:\s*[x×]\s*\d+)?)*\.?$/i;
+    if (cpt.test(segment)) return { kind: "billing", value: segment };
+    const match = /^(provider|visit\s+type|location)\s*[:：]\s*(.+)$/i.exec(segment);
+    if (!match) return null;
+    const field = match[1].toLowerCase().replace(/\s+/g, " ");
+    const value = match[2].trim();
+    // A source field with extra prose, punctuation or numbers is ambiguous.
+    const plain = value.replace(/\b(?:dr|mr|mrs|ms)\.\s+/gi, "").replace(/(?:^|\s)\p{Lu}\.(?=\s|$)/gu, " ").replace(/\.$/, "");
+    if (!plain || plain.length > 80 || !/^[\p{L}\p{M}'’() /-]+$/u.test(plain) ||
+      /\b(?:reports?|recommended|pain|numbness|reassess(?:ed)?|prescribed|denies|administered)\b/i.test(plain)) return null;
+    return { kind: field, value };
+  }
+
+  function readingProjection(value) {
+    const original = typeof value === "string" ? value : "";
+    const visible = [];
+    const metadata = [];
+    const seen = new Set();
+    const duplicateLines = [];
+    for (const raw of original.split(/\r?\n/)) {
+      // Keep the original delimiters inside the clinical remainder.
+      const parts = raw.split(/(\s+·\s+)/);
+      const segments = parts.filter((_, i) => i % 2 === 0).map((part) => readingMetadata(part.trim()));
+      if (segments.every(Boolean)) { metadata.push(...segments); continue; }
+      const keep = (part) => !part || part.kind === "billing";
+      const first = segments.findIndex(keep);
+      const last = segments.findLastIndex(keep);
+      metadata.push(...segments.slice(0, first), ...segments.slice(last + 1));
+      const content = parts.slice(first * 2, last * 2 + 1).join("");
+      if (content.trim().length >= 12 && seen.has(content)) { duplicateLines.push(content); continue; }
+      seen.add(content);
+      visible.push(content);
+    }
+    return {text: metadata.length || duplicateLines.length ? visible.join("\n").trim() : original, metadata, duplicateLines};
+  }
+
   function symptomRow(value) {
-    if (!has(value)) return "";
-    const original = text(value);
-    if (original.length <= 360) return row("Symptoms", "症狀", original);
-    const preview = original.split(/\r?\n/).filter((line) =>
-      !/^\s*(provider|visit type|source|醫師|來源)\s*[:：]/i.test(line)).join("\n").trim() || original;
-    const limit = Math.min(preview.length, 320);
-    const exact = preview.slice(0, limit).trimEnd();
+    const reading = readingProjection(value);
+    if (!has(reading.text)) return "";
+    if (reading.text.length <= 360) return row("Symptoms", "症狀", reading.text);
+    const limit = Math.min(reading.text.length, 320);
+    const excerpt = reading.text.slice(0, limit).trimEnd();
     return `<div class="cb-row"><dt>${label("Symptoms", "症狀")}</dt><dd>
-      <details class="cb-symptoms"><summary><span class="cb-original">${esc(exact)}${preview.length > limit ? "…" : ""}</span>
-        <span class="cb-symptoms-more">${label("Full symptoms", "症狀原文")}</span></summary>
-        <div class="cb-original">${esc(original)}</div>
+      <details class="cb-symptoms"><summary><span class="cb-original">${esc(excerpt)}…</span>
+        <span class="cb-symptoms-more">${label("Full symptoms", "症狀全文")}</span></summary>
+        <div class="cb-original">${esc(reading.text)}</div>
       </details></dd></div>`;
   }
   function list(items) {
@@ -309,7 +344,7 @@
     const priorityQuestions = interview.filter((e) => e.section === "ask.must");
     const optionalQuestions = interview.filter((e) => e.section !== "ask.must");
     const recordedQuestions = row("Recorded follow-up","原記追蹤事項",n.followUp) +
-      row("Recorded question for the preceptor", "原記督導問題", P.splitSupervisorField(n.referralOrSupervisorQuestion).question);
+      row("Recorded question for the preceptor", "原記督導問題", readingProjection(n.referralOrSupervisorQuestion).text);
     const followup = (recordedQuestions ? `<dl>${recordedQuestions}</dl>` : "") +
       priorityQuestions.map((e) => learningEntry(e)).join("") +
       (otherAsks.length ? `<h5>${label("Ask at visit", "問診核對")}</h5>${list(otherAsks)}` : "") +
@@ -376,7 +411,7 @@
       return duplicate ? {...r,dupOf:r.caseId,caseId:""} : r;
     });
   }
-  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,isVisitDate,latestRecordedDate,reviewSchedule,resolveScheduleRows};
+  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,isVisitDate,readingProjection,latestRecordedDate,reviewSchedule,resolveScheduleRows};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AcuTingClinicalBriefUI = api;
 })(typeof window !== "undefined" ? window : globalThis);
