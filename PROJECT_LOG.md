@@ -1,3 +1,11 @@
+# 2026-12-11 — D39 PR #132 對齊最新 main
+
+- 整合 main `ef492e10` 與 Claude D39 `1725d493`，保留 main 新增的診前班表、病人代號與病例速查行為。
+- 交接匯出的勾選清單與預覽都使用有效班表。取消／未到仍可在班表恢復。無 D1 migration 或正式病例改寫。
+- `validate-preshift: 216 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`validate-import-receipt: 42 PASS / 0 FAIL`、`validate-case-learning: 124 PASS / 0 FAIL`、`validate-acu-sets: 56 PASS, 0 FAIL`。
+- 4 筆虛構病例在 Chromium 1440／375 px 驗收 52 項，寫入請求 0。加入取消與未到的交接選項回歸測試。
+- PR #132 的新版 CI 通過後合併，發布後以公開檔案及匿名病例入口核對。
+
 # 2026-12-10 — D39 驗收修正（本機）
 
 - 本機組合基準 `53e1bf9a`（main）與 `1725d493`（Claude D39）。PreShift 匯出預覽接上 `preshiftExport`，選案、Markdown 複製與 JSON 檔案使用同一份唯讀投影。
@@ -5,6 +13,14 @@
 - `validate-preshift: 191 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`validate-case-learning: 124 PASS / 0 FAIL`。病例搜尋 68 項通過。
 - 4 筆虛構病例在 1440／375 px 通過 50 項 Chromium 驗證。沒有呼叫寫入端點，無正式臨床資料存取或部署。
 - 修正保留於本機 `codex/d39-acceptance-fixes`。
+
+# 2026-12-10 — 速查集中就診日期與折疊方藥計費
+
+- 同一次就診的日期在速查只顯示一次，較早的治療來源仍可辨識。診前單沿用頁首的上次就診日期。歷程各筆就診與展開原文保留日期。
+- 方藥速查及 SOAP 摘要收起可明確辨識的計費字樣；展開可回看完整方藥與 SOAP。
+- 資料欄位、病例庫、匯入及同步寫入 0。未加入真實病例樣本。
+- validate-preshift: 192 PASS / 0 FAIL。validate-acu-sets: 38 PASS, 0 FAIL。Interaction audit passed。私人備份回歸 47/47 原值相符。
+- 正式站以登入後的病例頁抽查。
 
 # 2026-12-10 — 首批 50 例閱讀整理與正式發布核准
 

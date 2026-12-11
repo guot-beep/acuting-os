@@ -24,6 +24,10 @@
   const isISODate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(str(s));
   // 時間可以留空(還不知道幾點);有填就要是 HH:MM
   const isTime = (s) => s === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(str(s));
+  // 班表當天會變(2026-12-11 Ting:「當天的班表有可能會改,所以也要增加彈性更改的空間」)。
+  // 取消 / 沒來 不刪那一列:留著、標起來、可以恢復;移出名單才是真的拿掉。
+  const STATUSES = { cancelled: "已取消 Cancelled", noshow: "沒來 No-show" };
+  const isStatus = (s) => s === "" || Object.prototype.hasOwnProperty.call(STATUSES, s);
 
   function emptyData() { return { schema: SCHEMA, days: {}, notes: [] }; }
 
@@ -43,6 +47,8 @@
           done: e.done === true,
           doneAt: e.done === true ? str(e.doneAt) : "",
           addedAt: str(e.addedAt),
+          status: isStatus(str(e.status)) && e.done !== true ? str(e.status) : "",
+          statusAt: isStatus(str(e.status)) && str(e.status) && e.done !== true ? str(e.statusAt) : "",
         }));
       d.days[date] = { entries };
     }
@@ -70,7 +76,7 @@
     // 同一天同一個病例只排一次:重複加 = 更新時間(另一台裝置剛好也加了同一位時不會出現兩列)
     const dup = day.entries.find((e) => e.caseId === caseId);
     if (dup) { if (str(time)) dup.time = str(time); return d; }
-    day.entries.push({ id: newId("ps"), caseId: str(caseId), time: str(time), done: false, doneAt: "", addedAt: now });
+    day.entries.push({ id: newId("ps"), caseId: str(caseId), time: str(time), done: false, doneAt: "", addedAt: now, status: "", statusAt: "" });
     return d;
   }
   function setTime(data, date, entryId, time) {
@@ -83,10 +89,32 @@
   function setDone(data, date, entryId, done, now) {
     const d = clone(data), e = arr(d.days[date] && d.days[date].entries).find((x) => x.id === entryId);
     if (!e) throw new Error("這一列已經不在名單上(可能另一台裝置移除了)");
+    if (done && e.status) throw new Error("這位標成「" + STATUSES[e.status] + "」,先按恢復再勾完成");
     e.done = !!done;
     e.doneAt = done ? now : "";
     return d;
   }
+  // 取消 / 沒來 / 恢復("")。標了就不算完成;恢復只清狀態,時間與心得都不動。
+  function setStatus(data, date, entryId, status, now) {
+    if (!isStatus(str(status))) throw new Error("狀態只能是取消、沒來或恢復");
+    const d = clone(data), e = arr(d.days[date] && d.days[date].entries).find((x) => x.id === entryId);
+    if (!e) throw new Error("這一列已經不在名單上(可能另一台裝置移除了)");
+    e.status = str(status);
+    e.statusAt = e.status ? now : "";
+    if (e.status) { e.done = false; e.doneAt = ""; }
+    return d;
+  }
+  // 改到別天:從這天拿掉、加到那天(那天已經有這位 → 只更新時間,不多一列)。心得跟著病例,不用搬。
+  function moveEntry(data, fromDate, entryId, toDate, time, now, newId) {
+    if (!isISODate(toDate)) throw new Error("要改到哪一天?日期格式不對");
+    if (toDate === fromDate) throw new Error("同一天不用改,直接改時間就好");
+    if (!isTime(str(time))) throw new Error("時間格式要像 14:30");
+    const e = arr(data.days[fromDate] && data.days[fromDate].entries).find((x) => x.id === entryId);
+    if (!e) throw new Error("這一列已經不在名單上(可能另一台裝置移除了)");
+    return addEntry(removeEntry(data, fromDate, entryId), toDate, e.caseId, str(time) || e.time, now, newId);
+  }
+  // 還算數的人(沒取消、沒標沒來):計數與「下一位」只看這些
+  const activeEntries = (entries) => arr(entries).filter((e) => !e.status);
   // 移出名單只動排程,不碰心得,也不碰病例
   function removeEntry(data, date, entryId) {
     const d = clone(data), day = d.days[date];
@@ -668,7 +696,7 @@
     STORAGE_KEY, SCHEMA, MAX_NOTE_CHARS, KEYWORD_RULES, SCHEDULE_SCHEMA,
     parseSchedule, indexCases, matchSchedule, applySchedule,
     emptyData, normalize, isISODate, isTime,
-    addEntry, setTime, setDone, removeEntry, addNote,
+    addEntry, setTime, setDone, removeEntry, addNote, setStatus, moveEntry, STATUSES, activeEntries,
     dayEntries, caseNotes, dayNotes, datesWithEntries,
     lastNoteOf, attentionItems, summarizeCase, daysBetween, pointCodesOf, buildDrafts,
     splitSupervisorField,   // 學習佇列(js/learning-queue.js)用同一條「Provider 那行不是問題」規則,validate-learning-queue 比對兩支

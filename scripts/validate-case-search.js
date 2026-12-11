@@ -173,6 +173,36 @@ check("套用:只寫 displayCode,patientCode 一個字都不變、不改原陣�
 });
 check("有錯誤時套用一律拒絕", () => { try { S.applyDisplayCodes(MIG, plan({ [keyOf("OLD1")]: "1" })); return false; } catch (e) { return true; } });
 
+console.log("診前單:新病人 / 單一病人改代號(值班時沒人審第二眼,比批次面板嚴)");
+const PS = [
+  { id: "p1", patientCode: "PTM-AAAA01", displayCode: "WXQ", caseTitle: "Neck pain", soapNotes: [] },
+  { id: "p2", patientCode: "PTM-AAAA01", displayCode: "WXQ", caseTitle: "Knee pain", soapNotes: [] },
+  { id: "p3", patientCode: "PTM-BBBB02", displayCode: "AQV", caseTitle: "Low back pain", soapNotes: [] },
+  { id: "p4", patientCode: "PTM-CCCC03", displayCode: "", caseTitle: "Headache", soapNotes: [] },
+];
+const NP = (o) => S.planNewPatient(PS, o);
+check("新病人:合格 → ok,大寫正規化,地點預設外部診所,主訴留空放佔位標題", () => { const r = NP({ displayCode: "b vq" }); return r.ok && r.fields.displayCode === "BVQ" && r.fields.clinicSite === "external" && r.fields.caseTitle === S.NEW_PATIENT_PLACEHOLDER_TITLE && r.fields.placeholderTitle === true; });
+check("新病人:有填主訴 → 用她的字,不是佔位", () => { const r = NP({ displayCode: "BVQ", caseTitle: " Right shoulder pain " }); return r.ok && r.fields.caseTitle === "Right shoulder pain" && r.fields.placeholderTitle === false; });
+check("新病人:沒填代號 → 擋", () => !NP({}).ok);
+check("新病人:族群字母不是 A/B/W/M → 擋(批次面板只警告,這裡擋)", () => { const r = NP({ displayCode: "ZQV" }); return !r.ok && /A \/ B \/ W \/ M/.test(r.errors.join()); });
+check("新病人:跟別人同代號 → 擋,並提示撞名規則與佔用者編號", () => { const r = NP({ displayCode: "aqv" }); return !r.ok && /AQV 已經有人用/.test(r.errors.join()) && /PTM-BBBB02/.test(r.errors.join()) && /前兩個字母/.test(r.errors.join()); });
+check("新病人:格式錯(數字、太短)→ 擋", () => !NP({ displayCode: "B1" }).ok && !NP({ displayCode: "B" }).ok);
+check("新病人:性別只收 空/F/M/Other", () => NP({ displayCode: "BVQ", sex: "M" }).ok && !NP({ displayCode: "BVQ", sex: "male" }).ok);
+check("新病人:地點只收 外部/Bastyr/自家(義診不從這裡建)", () => NP({ displayCode: "BVQ", clinicSite: "bastyr" }).ok && !NP({ displayCode: "BVQ", clinicSite: "outreach" }).ok);
+check("新病人:planNewPatient 不改原陣列", () => { const before = JSON.stringify(PS); NP({ displayCode: "BVQ" }); return JSON.stringify(PS) === before; });
+const RC = (id, code) => S.planPatientDisplayCode(PS, id, code);
+check("改代號:換開頭字母 → 同一位病人兩個病例一起改,patientCode 不動", () => {
+  const r = RC("p2", "axq");
+  if (!r.ok || r.from !== "WXQ" || r.to !== "AXQ" || r.caseIds.length !== 2) return r;
+  const out = S.applyDisplayCodes(PS, r.plan);
+  return out.filter((c) => c.displayCode === "AXQ").map((c) => c.id).join() === "p1,p2" && out.every((c, i) => c.patientCode === PS[i].patientCode) && out[2] === PS[2];
+});
+check("改代號:跟自己現在一樣 → unchanged,不算錯", () => { const r = RC("p1", "WXQ"); return !r.ok && r.unchanged === true; });
+check("改代號:撞別人 → 擋", () => { const r = RC("p1", "AQV"); return !r.ok && /已經有人用/.test(r.errors.join()); });
+check("改代號:撞自己另一個病例的舊代號不算撞(同一人)", () => { const mixed = [Object.assign({}, PS[0], { displayCode: "AXQ" }), PS[1], PS[2]]; const r = S.planPatientDisplayCode(mixed, "p1", "WXQ"); return r.ok && r.caseIds.length === 2 && S.applyDisplayCodes(mixed, r.plan).slice(0, 2).every((c) => c.displayCode === "WXQ"); });
+check("改代號:原本沒有代號的病人也能設", () => { const r = RC("p4", "AXV"); return r.ok && r.from === "" && r.to === "AXV"; });
+check("改代號:字母不是 A/B/W/M、格式錯、找不到病例 → 擋", () => !RC("p1", "ZXQ").ok && !RC("p1", "W2Q").ok && !RC("nope", "AXQ").ok);
+
 if (failures.length) {
   console.error(`\nFAIL — ${failures.length} 項`);
   process.exit(1);

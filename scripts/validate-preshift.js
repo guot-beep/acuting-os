@@ -205,7 +205,23 @@ check("尾端 Provider 收起時，前面的臨床片段與間隔不變", Brief.
 check("原始來源保留重複文字與臨床混合行", Brief.fullSource({referralOrSupervisorQuestion: projectionInput}).split("Ask about current symptoms.").length === 3 && Brief.fullSource({referralOrSupervisorQuestion: projectionInput}).includes(mixedLine));
 check("警示保留在重點之前，依據收在可展開區，病例不被改寫", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Clinical highlights") && /cb-evidence-sources[\s\S]*安全旗標/.test(brief) && JSON.stringify(fictional) === originalFictional);
 check("辨證與實際配穴保留原始關係，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));
-check("治療思路標原記日期，西醫診斷保留原記評估", /Treatment reasoning[\s\S]*datetime="2026-01-03"[\s\S]*Demo treatment principle/.test(brief) && /Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(brief));
+const atAGlance = brief.split('<div data-cb-record>')[0];
+check("同一次就診日期只在病例重點標一次，治療思路與西醫評估仍可讀",
+  /Clinical highlights[^\n]*datetime="2026-01-03"/.test(atAGlance)
+  && (atAGlance.match(/datetime="2026-01-03"/g) || []).length === 1
+  && /Treatment reasoning[\s\S]*Demo treatment principle/.test(atAGlance)
+  && /Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(atAGlance));
+check("不同就診的方藥仍各有日期", ["2026-01-01", "2026-01-02"].every((date) =>
+  (atAGlance.match(new RegExp(`datetime="${date}"`, "g")) || []).length === 1));
+const herbalOriginal = "Herbs Rx (CPT 1000 Herbal Medicine billed):\nFixture herb 12 (unit unspecified)\nCPT: 1000\nFictional instructions\nCPT 1000 — treatment note follows.";
+const herbalNote = Object.freeze({visitDate:"2026-01-03", formulaHerbs:herbalOriginal});
+const herbalView = Brief.render(Brief.build({id:"case.synthetic-billing", soapNotes:[herbalNote]}, {}, P), {includeHistory:false});
+check("方藥速查折疊計費，保留臨床括號、服法與不明確的混合句",
+  Brief.herbalReading(herbalOriginal) === "Herbs Rx:\nFixture herb 12 (unit unspecified)\nFictional instructions\nCPT 1000 — treatment note follows."
+  && /Fictional instructions[\s\S]*<details class="cb-full" data-cb-original>/.test(herbalView)
+  && !herbalView.split('<details class="cb-full" data-cb-original>')[0].includes("Herbal Medicine billed"));
+check("方藥與 SOAP 原文逐字保留", herbalView.includes(herbalOriginal)
+  && Brief.fullSource(herbalNote).includes(herbalOriginal) && herbalNote.formulaHerbs === herbalOriginal);
 const setsOnly = brief.split('class="cb-acupuncture-points"')[1].split('data-cb-original')[0];
 check("配穴逐組按原順序、保留未對應項目與跨組重複；解析綁正確組", [1,2,3,4].every((n,i,a) => setsOnly.indexOf(`Set ${n}`) > (i ? setsOnly.indexOf(`Set ${a[i-1]}`) : -1)) && setsOnly.includes("&lt;unknown&gt;") && (setsOnly.match(/>A<\/span>/g) || []).length === 2 && /Set 2[\s\S]*Set two reasoning[\s\S]*Set 3/.test(setsOnly));
 check("反證引用、翻譯待補、已署名督導與待核資料保留；無來源督導不呈現", ["2026-01-03.subjective", "Translation pending", "Attributed teaching", "Disputed original note"].every((part) => brief.includes(part)) && !brief.includes("Unattributed teaching"));
@@ -216,7 +232,7 @@ check("來源病例或日期不一致的學習項目不投到病歷上", ["caseI
 check("共用摘要提供三層閱讀，完整原文進階揭露", ["quick","clinical","full"].every((mode) => brief.includes(`data-cb-set="${mode}"`)) && /data-cb-record/.test(brief));
 check("保留四組與重複穴位、分數零、完整評估並逸出原文", brief.includes("Set 1: A\nSet 2: B\nSet 3: A\nSet 4: &lt;unknown&gt;") && brief.includes("0 /10") && brief.includes("A".repeat(250)) && !brief.includes("<unknown>"));
 check("列印展開原文並恢復畫面；兩種列印入口共用瀏覽器事件", /beforeprint/.test(uiSrc) && /afterprint/.test(uiSrc) && /window\.print\(\)/.test(uiSrc));
-check("只有今天才標「下一位」(第一位還沒勾完成的)", /date === today\(\) \? \(\(entries\.find\(\(e\) => !e\.done\)/.test(uiSrc));
+check("只有今天才標「下一位」(第一位還沒勾完成、也沒取消/沒來的)", /date === today\(\) \? \(\(active\.find\(\(e\) => !e\.done\)/.test(uiSrc));
 
 // ── 4c. 貼上排程(Claude 給日期 + 時間 + 代號 → 她貼上 → 預覽 → 加入)。全部虛構代號 ──
 const schedCases = [
@@ -303,10 +319,13 @@ check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:ra
   check("上次看診只取醫師名字(Provider: … · Location: … → 名字)", sp.quick.provider === "Dr. Fictional", sp.quick.provider);
   const fresh = P.summarizeCase({ id: "c.new", chiefComplaint: "虛構腰痛", soapNotes: [] }, { today: D });
   check("初診:沒有上次治療、主要症狀用主訴", fresh.quick.treatment === null && fresh.quick.symptoms.cc === "虛構腰痛");
-  check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view\)/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
+  check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view,/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
   check("列印使用速查並還原各病例原文的展開狀態", /\.ps-card details\[open\]/.test(uiSrc) && /d\.open = false/.test(uiSrc) && /d\.open=open/.test(uiSrc));
   check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
-  check("診前單用穴標明為前次紀錄並保留日期，排除同日治療", /Prior acupuncture[\s\S]*datetime="2026-01-03"/.test(brief) && !brief.includes("SAME DAY"));
+  const preshiftBrief = Brief.render(view, {latestDateInHeader:true}).split('<div data-cb-record>')[0];
+  check("診前單沿用頁首上次就診日期，摘要不重印並保留較早紀錄日期", uiSrc.includes("latestDateInHeader: s.lastVisit === view.last?.visitDate")
+    && !preshiftBrief.includes('datetime="2026-01-03"') && preshiftBrief.includes('datetime="2026-01-01"')
+    && preshiftBrief.includes("Prior acupuncture") && !preshiftBrief.includes("SAME DAY"));
 }
 // ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
 const ES = CS.emptyCaseSections;
@@ -362,6 +381,43 @@ const ioBad = fakeIo("{not json");
 const stBad = P.makeStore(ioBad);
 check("壞 JSON → 讀不到、不寫", stBad.load() === null && !stBad.apply((x) => x).ok && ioBad.writes === 0);
 
+// ── 5b. 班表當天的變動(2026-12-11):取消 / 沒來 留著可恢復、改到別天、計數只算還在的人 ──
+{
+  let x = P.emptyData();
+  x = P.addEntry(x, D, "case.s1", "09:00", NOW, newId);
+  x = P.addEntry(x, D, "case.s2", "10:00", NOW, newId);
+  x = P.addNote(x, { caseId: "case.s2", date: D, text: "心得一則" }, NOW, newId);
+  const [s1, s2] = P.dayEntries(x, D);
+  const c1 = P.setStatus(x, D, s1.id, "cancelled", "2026-01-05T08:00:00.000Z");
+  const e1 = P.dayEntries(c1, D).find((e) => e.id === s1.id);
+  check("取消:那一列還在、狀態與時間戳都記下", P.dayEntries(c1, D).length === 2 && e1.status === "cancelled" && e1.statusAt === "2026-01-05T08:00:00.000Z" && e1.time === "09:00");
+  check("取消:activeEntries 不算它", P.activeEntries(P.dayEntries(c1, D)).map((e) => e.caseId).join() === "case.s2");
+  check("取消:不改輸入那本", P.dayEntries(x, D)[0].status === "");
+  const r1 = P.setStatus(c1, D, s1.id, "", NOW);
+  check("恢復:狀態與時間戳清空,時間不動", P.dayEntries(r1, D)[0].status === "" && P.dayEntries(r1, D)[0].statusAt === "" && P.dayEntries(r1, D)[0].time === "09:00");
+  const dn = P.setDone(x, D, s1.id, true, NOW);
+  const ns = P.setStatus(dn, D, s1.id, "noshow", NOW);
+  check("已勾完成再標沒來 → 完成被清掉(不會同時完成又沒來)", P.dayEntries(ns, D)[0].done === false && P.dayEntries(ns, D)[0].doneAt === "" && P.dayEntries(ns, D)[0].status === "noshow");
+  check("標了取消的不能直接勾完成(要先恢復)", throws(() => P.setDone(c1, D, s1.id, true, NOW)));
+  check("不認得的狀態 → 拒絕", throws(() => P.setStatus(x, D, s1.id, "deleted", NOW)));
+  check("不在名單上的列 → 拒絕", throws(() => P.setStatus(x, D, "ps.nope", "cancelled", NOW)));
+  check("normalize 保留合法狀態、丟掉不認得的狀態", P.normalize(JSON.parse(JSON.stringify(c1))).days[D].entries.find((e) => e.id === s1.id).status === "cancelled"
+    && P.normalize({ days: { [D]: { entries: [{ id: "a", caseId: "b", status: "weird" }] } } }).days[D].entries[0].status === "");
+  check("normalize:同時 done 又有狀態的壞資料 → 以完成為準、狀態清掉", P.normalize({ days: { [D]: { entries: [{ id: "a", caseId: "b", done: true, doneAt: NOW, status: "noshow" }] } } }).days[D].entries[0].status === "");
+  check("舊資料沒有 status 欄 → 讀成空字串(還在名單上)", P.normalize({ days: { [D]: { entries: [{ id: "a", caseId: "b", time: "09:00" }] } } }).days[D].entries[0].status === "");
+  const D2 = "2026-01-07";
+  const mv = P.moveEntry(x, D, s2.id, D2, "", NOW, newId);
+  check("改到別天:這天少一列、那天多一列、時間沒填就沿用原本的", P.dayEntries(mv, D).length === 1 && P.dayEntries(mv, D2).length === 1 && P.dayEntries(mv, D2)[0].caseId === "case.s2" && P.dayEntries(mv, D2)[0].time === "10:00");
+  check("改到別天:心得跟著病例,一則都沒少", P.caseNotes(mv, "case.s2").length === 1);
+  const mv2 = P.moveEntry(x, D, s2.id, D2, "15:30", NOW, newId);
+  check("改到別天:有填時間就用新時間", P.dayEntries(mv2, D2)[0].time === "15:30");
+  const pre = P.addEntry(x, D2, "case.s2", "08:00", NOW, newId);
+  const mv3 = P.moveEntry(pre, D, s2.id, D2, "11:00", NOW, newId);
+  check("改到別天:那天已經有這位 → 只更新時間,不多一列", P.dayEntries(mv3, D2).length === 1 && P.dayEntries(mv3, D2)[0].time === "11:00");
+  check("改到別天:同一天 / 日期錯 / 時間錯 → 拒絕", throws(() => P.moveEntry(x, D, s2.id, D, "", NOW, newId)) && throws(() => P.moveEntry(x, D, s2.id, "2026/1/7", "", NOW, newId)) && throws(() => P.moveEntry(x, D, s2.id, D2, "25:00", NOW, newId)));
+  check("STATUSES 只有取消與沒來", Object.keys(P.STATUSES).join() === "cancelled,noshow");
+}
+
 // ── 6. 接線 ──
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = read("index.html");
@@ -373,6 +429,14 @@ check("router 白名單有 preshift", /WORKSPACES\s*=\s*\[[^\]]*"preshift"/.test
 const app = read("app.js");
 check("病例頁畫心得", app.includes("AcuTingPreshiftUI.caseNotesHtml(item)"));
 check("病例頁接線", app.includes("AcuTingPreshiftUI.wireCase(caseDetail)"));
+{
+  const ui = read("js/preshift-ui.js");
+  check("診前單只經過 AcuTingCaseWrite 寫病例(畫面這支不直接指派 clinicalCases)", ui.includes("window.AcuTingCaseWrite") && !/clinicalCases\s*=[^=]/.test(ui));
+  check("app.js 提供 AcuTingCaseWrite 的兩個函式,且都走 persist 失敗退回", /window\.AcuTingCaseWrite = \{[\s\S]*createNewPatient\(input\)[\s\S]*setPatientDisplayCode\(caseId, code\)/.test(app)
+    && (app.match(/if \(!persistClinicalCases\(\)\) \{\s*clinicalCases = snapshot;\s*return \{ ok: false/g) || []).length === 2);
+  check("新病人與改代號都用 case-search 的嚴格檢查(不是批次面板的只警告)", app.includes("S.planNewPatient(clinicalCases, input)") && app.includes("S.planPatientDisplayCode(clinicalCases, caseId, code)"));
+  check("診前單計數 / 下一位只算還在的人", ui.includes("P.activeEntries(entries)") && /const nextId = [^\n]*active\.find/.test(ui));
+}
 check("worker:acuting-preshift-v1 不可 DELETE", /PROTECTED_KEYS[\s\S]{0,300}"acuting-preshift-v1"/.test(read("src/clinical-handler.mjs")));
 check("STORAGE_KEY", P.STORAGE_KEY === "acuting-preshift-v1");
 const ui = read("js/preshift-ui.js");
@@ -380,6 +444,7 @@ check("UI 不寫病例(沒有 saveClinicalCases / clinicalCases.push / 寫 acuti
 check("UI 只寫自己的 key", (ui.match(/writeKey\(/g) || []).length === 1 && /writeKey\(P\.STORAGE_KEY/.test(ui));
 check("交接預覽走 app 共用的唯讀投影、使用 data.schema 與 Markdown", ui.includes("await preshiftExport(requestDate, picks)") && ui.includes("packet?.data?.schema") && ui.includes("preview.value = packet.markdown"));
 check("交接下載直接使用 API 回傳的 JSON 字串", ui.includes("new Blob([result.json], { type: \"application/json\" })") && !ui.includes("JSON.stringify(result.json"));
+check("診前交接的可選病例和預覽接線都用有效班表", ui.includes("exportHtml(active)") && ui.includes("wireExport(el, active)"));
 
 // ── 7. 在通行碼後面:沒有通行證讀不到、寫不進、不能 DELETE(用真的 clinical-handler,通行碼驗證換成樁) ──
 // 2026-12-03:「ICD: Cervicalgia (M54.2)」是診斷碼,曾讓一半的病人在診前單掛「心律調節器」

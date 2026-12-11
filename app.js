@@ -9765,6 +9765,61 @@ function applyCodeMigrationFromPanel() {
   renderCodeMigrationPanel();
 }
 
+// ---- 診前單的病例寫入窗口(2026-12-11 Ting:值班時看到病人可以改 A/M/W、可以先加新病人;下班後照樣由 ChatGPT 整合病歷再匯入)----
+// 診前單本身不碰病例;它只能經過這兩個函式寫。檢查全在 js/case-search.js(planNewPatient / planPatientDisplayCode,有真值表);
+// 寫入沿用病例頁的 R9 模式:快照 → 改 → persistClinicalCases → 失敗整筆退回,畫面照舊。
+// 兩個函式都不跳原生 confirm:按鈕本身就是她的決定,而且值班時要快。
+window.AcuTingCaseWrite = {
+  // 新病人:只有病人,沒有 SOAP。回傳 {ok, errors, caseId, patientCode, displayCode, placeholderTitle}
+  createNewPatient(input) {
+    const S = globalThis.AcuTingCaseSearch;
+    if (!S || typeof S.planNewPatient !== "function") return { ok: false, errors: ["病例模組沒載入,什麼都沒寫。請重新整理。"] };
+    const plan = S.planNewPatient(clinicalCases, input);
+    if (!plan.ok) return { ok: false, errors: plan.errors };
+    const now = new Date().toISOString();
+    const f = plan.fields;
+    const nextCase = normalizeClinicalCase({
+      id: createId("case"),
+      patientCode: generatePatientId(f.clinicSite),
+      displayCode: f.displayCode,
+      caseTitle: f.caseTitle,
+      clinicSite: f.clinicSite,
+      sex: f.sex,
+      createdAt: now,
+      updatedAt: now,
+      soapNotes: [],
+    });
+    const snapshot = structuredClone(clinicalCases);
+    clinicalCases = [nextCase, ...clinicalCases];
+    if (!persistClinicalCases()) {
+      clinicalCases = snapshot;
+      return { ok: false, errors: ["沒有存到(雲端拒絕或唯讀保護),什麼都沒建。"] };
+    }
+    noteClinicalSave();
+    renderClinicalCases();
+    return { ok: true, errors: [], caseId: nextCase.id, patientCode: nextCase.patientCode, displayCode: nextCase.displayCode, placeholderTitle: f.placeholderTitle };
+  },
+  // 改顯示代號:用這位病人任一個病例 id;他所有病例一起改,病人編號一個字都不動。回傳 {ok, errors, from, to, patientCode}
+  setPatientDisplayCode(caseId, code) {
+    const S = globalThis.AcuTingCaseSearch;
+    if (!S || typeof S.planPatientDisplayCode !== "function") return { ok: false, errors: ["病例模組沒載入,什麼都沒改。請重新整理。"] };
+    const r = S.planPatientDisplayCode(clinicalCases, caseId, code);
+    if (!r.ok) return { ok: false, unchanged: !!r.unchanged, errors: r.errors };
+    const snapshot = structuredClone(clinicalCases);
+    const now = new Date().toISOString();
+    const changed = new Set(r.caseIds);
+    clinicalCases = S.applyDisplayCodes(clinicalCases, r.plan)
+      .map((c) => (changed.has(c.id) ? normalizeClinicalCase({ ...c, updatedAt: now }) : c));
+    if (!persistClinicalCases()) {
+      clinicalCases = snapshot;
+      return { ok: false, errors: ["沒有存到(雲端拒絕或唯讀保護),代號沒改。"] };
+    }
+    noteClinicalSave();
+    renderClinicalCases();
+    return { ok: true, errors: [], from: r.from, to: r.to, patientCode: r.patientCode };
+  },
+};
+
 // ---- 病人編號轉換(舊編號 → PT-xxxxxx,2026-11-20;2026-12-01 起字首跟著看診地點:外部診所 PTM-、Bastyr PTB-)----
 // 規則在 js/patient-id-migration.js(有真值表);寫入在 js/clinical-store.js renamePatientCodes()。
 // 這裡:預覽(舊 → 新逐列)、先匯出備份、勾「已逐列核對」才能套用(不用 confirm(),畫面本身就是確認)。
@@ -11342,7 +11397,7 @@ function renderDeepStudyPanel(item, opts = {}) {
 }
 
 function renderSoapNoteCard(note) {
-  const { readingProjection } = AcuTingClinicalBriefUI;
+  const { herbalReading, readingProjection } = AcuTingClinicalBriefUI;
   const subjective = readingProjection(note.subjective);
   const referral = readingProjection(note.referralOrSupervisorQuestion);
   const providers = [...new Set([...subjective.metadata, ...referral.metadata]
@@ -11353,7 +11408,7 @@ function renderSoapNoteCard(note) {
   const block = (letter, text, sub) => has(text) ? soapBlock(letter, text, sub) : "";
   const pointsText = note.pointsUsed || (note.acupointLinks || []).join("、");
   const modalText = [note.technique, note.modalities, ...(note.modalitiesPerformed || []).map(resolveModalityName)].filter(Boolean).join(" · ");
-  const herbText = note.formulaHerbs || [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map((id) => (typeof autoLinkLabel === "function" ? autoLinkLabel(id) : id))].join("、");
+  const herbText = note.formulaHerbs ? herbalReading(note.formulaHerbs) : [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map((id) => (typeof autoLinkLabel === "function" ? autoLinkLabel(id) : id))].join("、");
   const soapCells = [block("S", subjective.text, "主觀 Subjective"), block("O", note.objective, "客觀 Objective"), block("A", note.assessment, "評估 Assessment"), block("P", note.plan, "計畫 Plan")].join("");
   const miniCells = [
     cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),

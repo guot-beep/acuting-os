@@ -8,6 +8,7 @@
  *   - 只連知識庫裡真的有、且沒退役的卡。
  *   - 穴位:十四經代號(雜寫法 Liv 3 / P6 / UB 40 / Ren 12, 6 都收)、董氏 77.17 → T77.17、
  *     穴名(中文或拼音)要「整個詞」對到「唯一一個」穴位才算;一名多穴 → 不連、列出來。
+ *     奇穴 M 代號(M-HN-06 = EX-HN4)只認有來源的對照表 M_CODE_ALIASES;代號跟同處的名字對到不同卡 → 不連。
  *   - 中藥/方劑:每一味(逗號或劑量數字隔開)要「整個」等於一張卡的名稱才算。
  *     Zhi Chuan Wu 不會被切成 Chuan Wu(炮製與生品是兩回事);對不到的列出來給她看。
  *   - 有日期開頭的歷史方、「For …」「Repeat …」說明行、標明「沒確認這次有開」的處方(unconfirmedRx)→ 不連。
@@ -38,7 +39,54 @@
     }
     return { codes, byName };
   }
-  // 2026-12-02 Phase A4:只做有把握的寫法正規化(代碼系統對照如 M-UE-48 要有權威來源,不在這裡猜)
+  // ── M 代號(O'Connor & Bensky 的奇穴編號)→ 本庫 WHO EX 代號 —— 2026-12-11 ──
+  // 病歷寫「M-HN-06 / 魚腰」,卡用 EX-HN4:12/10 匯入試跑有 4/15、1/16 個穴只因代號系統不同而對不到。
+  // 每一列都要有 repo 內來源:EX 卡自己的 pointIdentityZh 寫了這個 M 代號;pdf = 課件
+  // curriculum/acupoints/Techniques 3 points.pdf#p<頁>(也列這個代號的才填)。
+  // scripts/validate-auto-link.js 逐列核對來源真的這樣寫,並反掃卡上宣告的 M 代號沒有漏列。
+  // 沒有來源的不列、不猜:M-UE-48 肩前(庫裡沒有卡)、M-LE-*(下肢奇穴卡沒寫 M 代號)照舊列為對不到。
+  // names = 來源寫在這個 M 代號旁的別名(卡名以外,例 M-HN-14 鼻通 = 上迎香);
+  //         只在同一行寫了這個 M 代號時才認,單獨寫「鼻通」不連。
+  const M_CODE_ALIASES = [
+    { m: "M-HN-1", ex: ["EX-HN1"], pdf: 12 },
+    { m: "M-HN-3", ex: ["EX-HN3"], pdf: 8 },
+    { m: "M-HN-6", ex: ["EX-HN4"], pdf: 9 },
+    { m: "M-HN-8", ex: ["EX-HN7"] },
+    { m: "M-HN-9", ex: ["EX-HN5"], pdf: 9 },
+    { m: "M-HN-10", ex: ["EX-HN6"] },
+    { m: "M-HN-13", ex: ["EX-HN14"] },
+    { m: "M-HN-14", ex: ["EX-HN8"], pdf: 9, names: ["鼻通", "Bitong"] },
+    { m: "M-HN-18", ex: ["EX-HN19"] },
+    { m: "M-HN-20", ex: ["EX-HN12", "EX-HN13"] },   // AD 把金津玉液合成一碼:只寫代號分不出哪一個 → 要靠名字
+    { m: "M-HN-30", ex: ["EX-HN15"], names: ["Bailao"] },
+    { m: "M-CA-18", ex: ["EX-CA1"], pdf: 13 },
+    { m: "M-BW-1", ex: ["EX-B1"] },
+    { m: "M-BW-12", ex: ["EX-B3"], names: ["胰俞", "Yishu"] },
+    { m: "M-BW-16", ex: ["EX-B4"] },
+    { m: "M-BW-24", ex: ["EX-B7"] },
+    { m: "M-BW-25", ex: ["EX-B8"], names: ["Shiqizhuixia"] },
+    { m: "M-BW-29", ex: ["EX-B9"] },
+    { m: "M-BW-35", ex: ["EX-B2"], pdf: 6 },
+    { m: "M-UE-1", ex: ["EX-UE11"] },
+    { m: "M-UE-9", ex: ["EX-UE10"] },
+    { m: "M-UE-15", ex: ["EX-UE5"] },
+    { m: "M-UE-16", ex: ["EX-UE4"] },
+    { m: "M-UE-22", ex: ["EX-UE9"] },
+    { m: "M-UE-24", ex: ["EX-UE8"], names: ["落枕穴", "Luozhen"] },
+    { m: "M-UE-29", ex: ["EX-UE2"] },
+    { m: "M-UE-46", ex: ["EX-UE1"] },
+  ];
+  // 卡上提到、但刻意不列的 M 代號(驗證器反掃時,卡上宣告的每個 M 代號都要在上表或這裡)
+  const M_CODE_EXCLUDED = {
+    "M-BW-17": "EX-B12 坐骨:AD 頁面正文是 N-BW-17,只有搜尋標題顯示 M-BW-17 —— 來源自相矛盾,不連",
+  };
+  // M-HN-06 ≡ M-HN-6;M-LE-16a 這種子穴不算 M-LE-16(後面不准黏字母或數字)
+  const M_RE = /(?<![A-Za-z])M-(HN|UE|LE|BW|CA)-0*(\d{1,3})(?![\dA-Za-z])/gi;
+  const M_PAIR = /^M-(HN|UE|LE|BW|CA)-0*(\d{1,3})\s*\/\s*([^,;、，；/]+)$/i;   // 「M-HN-14 / 鼻通 (B)」一行一穴
+  const mCodeKey = (sec, num) => `M-${String(sec).toUpperCase()}-${Number(num)}`;
+  const M_ROWS = new Map(M_CODE_ALIASES.map((r) => [r.m, r]));
+
+  // 2026-12-02 Phase A4:只做有把握的寫法正規化(代碼系統對照只用上面有來源的表,不在這裡猜)
   //   - 異體字:巿(fú)常被打成 市 的樣子 → 風巿 = 風市
   //   - 舊名多一個「俞」:膏肓俞 = 膏肓(原名對不到時才試)
   //   - 「M-HN-1 四神聰」這種「別的代碼 + 中文名」:拿中文名去對
@@ -90,22 +138,56 @@
       const p = pre.toUpperCase(), canon = (PREFIX[p] || p) + Number(num);
       return idx.codes.has(canon) ? canon : null;
     };
+    const aliasName = (row, name) => {
+      const n = bareName(name) || str(name).trim();
+      return !!n && (row.names || []).some((a) => zhKey(a) === zhKey(n) || compact(a) === compact(n));
+    };
+    // 一個有來源的 M 代號(+ 同一處寫的名字)。名字對到別張卡 = 病歷自相矛盾 → 不連,兩個都列進 ambiguous;
+    // 名字對不到任何卡(英文描述、側別)→ 照代號連;一碼多卡(M-HN-20)只寫代號 → 不猜。
+    const resolveM = (row, rest, token) => {
+      const targets = row.ex.filter((c) => idx.codes.has(c));
+      if (!targets.length) { unmatched.push(token); return; }   // 卡退役或不在索引:只連真的有的卡
+      const name = str(rest).replace(/[()（）[\]]/g, " ").replace(/\s+/g, " ").trim();
+      let byName = [];
+      if (name && aliasName(row, name)) byName = targets;
+      else if (name) { const n = nameLookup(idx, name); byName = n ? (n.code ? [n.code] : n.ambiguous) : []; }
+      const agree = byName.length ? targets.filter((c) => byName.includes(c)) : targets;
+      if (agree.length === 1) push(agree[0]);
+      else ambiguous.push({ token, codes: [...new Set([...targets, ...byName])] });
+    };
     for (const rawLine of str(text).split(/\r?\n/)) {
       const line = rawLine.replace(SET_HEAD, "").trim();
       if (!line) continue;
+      // 名字那段有數字(「M-HN-06 / ST2」「… 2 needles」)不走這條:逐 token 判,另一個代號才不會被默默吞掉
+      const pair = M_PAIR.exec(line), pairRow = pair && !/\d/.test(pair[3]) && M_ROWS.get(mCodeKey(pair[1], pair[2]));
+      if (pairRow) { resolveM(pairRow, pair[3], line); continue; }
+      const lineRows = [...line.matchAll(M_RE)].map((x) => M_ROWS.get(mCodeKey(x[1], x[2]))).filter(Boolean);
       let lastPrefix = "";
       for (const tok0 of line.split(/[,;、，；]|\s\/\s|\//)) {
         const tok = tok0.replace(SET_HEAD, "").trim();
         if (!tok) continue;
-        let looked = false;
-        STD_RE.lastIndex = 0;
+        const hits = [];
         let m;
-        while ((m = STD_RE.exec(tok))) {
-          looked = true;
-          const c = tryCode(m[1], m[2]);
-          if (c) { push(c); lastPrefix = m[1]; } else unmatched.push(m[0]);
+        STD_RE.lastIndex = 0;
+        while ((m = STD_RE.exec(tok))) hits.push({ at: m.index, std: m });
+        M_RE.lastIndex = 0;
+        while ((m = M_RE.exec(tok))) hits.push({ at: m.index, mc: m, row: M_ROWS.get(mCodeKey(m[1], m[2])) });
+        // 只有一個代號、而且是有來源的 M 代號:「M-HN-1 四神聰」「M-HN-06(Yuyao)」—— 代號跟旁邊的名字一起判
+        if (hits.length === 1 && hits[0].row) {
+          const h = hits[0];
+          resolveM(h.row, tok.slice(0, h.at) + " " + tok.slice(h.at + h.mc[0].length), tok);
+          continue;
         }
-        if (looked) continue;
+        // 一個 token 裡有經穴代號或有來源的 M 代號:各自照代號連(依出現順序),沒來源的 M 代號列為對不到
+        if (hits.some((h) => h.std || h.row)) {
+          for (const h of hits.sort((a, b) => a.at - b.at)) {
+            if (h.std) { const c = tryCode(h.std[1], h.std[2]); if (c) { push(c); lastPrefix = h.std[1]; } else unmatched.push(h.std[0]); }
+            else if (h.row) resolveM(h.row, "", h.mc[0]);
+            else unmatched.push(h.mc[0]);
+          }
+          continue;
+        }
+        // 只有沒來源的 M 代號(M-UE-48)→ 往下照舊:拿旁邊的中文名去對(「M-HN-1 四神聰」舊規則),對不到就列出來
         const t = /^(\d{2}\.\d{1,2})(?:\s*\/.*)?$/.exec(tok) || /(?<![\d.])(\d{2}\.\d{1,2})(?!\.?\d)/.exec(tok);
         if (t) { const c = "T" + t[1]; if (idx.codes.has(c)) push(c); else unmatched.push(t[1]); continue; }
         // 「Ren 12, 6」的 6:沿用同一行前一個經絡字首
@@ -113,6 +195,9 @@
         const n = nameLookup(idx, tok);
         if (n && n.code) { push(n.code); continue; }
         if (n && n.ambiguous) { ambiguous.push({ token: tok, codes: n.ambiguous }); continue; }
+        // 來源寫在 M 代號旁的別名(鼻通 = M-HN-14):同一行寫了那個 M 代號才認
+        const ar = lineRows.find((r) => aliasName(r, tok));
+        if (ar) { resolveM(ar, "", tok); continue; }
         if (/[A-Za-z一-鿿]/.test(tok)) unmatched.push(tok);
       }
     }
@@ -235,7 +320,8 @@
     });
   }
 
-  const api = { compact, buildPointIndex, linkPoints, buildHerbIndex, linkHerbs, unconfirmedRx, planNote, applyToNote, planAll, applyAll };
+  const api = { compact, buildPointIndex, linkPoints, buildHerbIndex, linkHerbs, unconfirmedRx, planNote, applyToNote, planAll, applyAll,
+    M_CODE_ALIASES, M_CODE_EXCLUDED, mCodeKey };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingAutoLink = api;
 })(typeof window !== "undefined" ? window : globalThis);
