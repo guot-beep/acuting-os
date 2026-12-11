@@ -1,3 +1,11 @@
+# 2026-12-10 — 速查集中就診日期與折疊方藥計費
+
+- 同一次就診的日期在速查只顯示一次，較早的治療來源仍可辨識。歷程各筆就診與展開原文保留日期。
+- 方藥速查及 SOAP 摘要收起可明確辨識的計費字樣；展開可回看完整方藥與 SOAP。
+- 資料欄位、病例庫、匯入及同步寫入 0。未加入真實病例樣本。
+- validate-preshift: 192 PASS / 0 FAIL。validate-acu-sets: 38 PASS, 0 FAIL。Interaction audit passed。私人備份回歸 47/47 原值相符。
+- 正式站以登入後的病例頁抽查。
+
 # 2026-12-10 — 首批 50 例閱讀整理與正式發布核准
 
 - Ting 核准正式站發布，並要求保留原始 SOAP 及臨床內容。閱讀調整只在 subjective、referralOrSupervisorQuestion 的顯示層處理。

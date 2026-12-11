@@ -11279,7 +11279,7 @@ function renderDeepStudyPanel(item, opts = {}) {
 }
 
 function renderSoapNoteCard(note) {
-  const { readingProjection } = AcuTingClinicalBriefUI;
+  const { herbalReading, readingProjection } = AcuTingClinicalBriefUI;
   const subjective = readingProjection(note.subjective);
   const referral = readingProjection(note.referralOrSupervisorQuestion);
   const providers = [...new Set([...subjective.metadata, ...referral.metadata]
@@ -11290,7 +11290,7 @@ function renderSoapNoteCard(note) {
   const block = (letter, text, sub) => has(text) ? soapBlock(letter, text, sub) : "";
   const pointsText = note.pointsUsed || (note.acupointLinks || []).join("、");
   const modalText = [note.technique, note.modalities, ...(note.modalitiesPerformed || []).map(resolveModalityName)].filter(Boolean).join(" · ");
-  const herbText = note.formulaHerbs || [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map((id) => (typeof autoLinkLabel === "function" ? autoLinkLabel(id) : id))].join("、");
+  const herbText = note.formulaHerbs ? herbalReading(note.formulaHerbs) : [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map((id) => (typeof autoLinkLabel === "function" ? autoLinkLabel(id) : id))].join("、");
   const soapCells = [block("S", subjective.text, "主觀 Subjective"), block("O", note.objective, "客觀 Objective"), block("A", note.assessment, "評估 Assessment"), block("P", note.plan, "計畫 Plan")].join("");
   const miniCells = [
     cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),
