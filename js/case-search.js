@@ -171,6 +171,8 @@
 
   // 病例 → 病人列。一個 patientCode 一列;沒有代號的病例各自一列(不把它們湊成同一個人)。
   function groupCasesByPatient(cases, today) {
+    const now = today || new Date();
+    const upTo = localIso(now);
     const byKey = new Map();
     for (const item of arr(cases)) {
       const code = str(item.patientCode).trim();
@@ -178,20 +180,19 @@
       if (!byKey.has(key)) byKey.set(key, { key, patientCode: code, cases: [] });
       byKey.get(key).cases.push(item);
     }
-    return [...byKey.values()].map((row) => summarizePatient(row, today));
+    return [...byKey.values()].map((row) => summarizePatient(row, now, upTo));
   }
 
-  function summarizePatient(row, today) {
+  function summarizePatient(row, today, upTo) {
     const cases = row.cases;
-    const notes = cases.flatMap((c) => arr(c.soapNotes).map((n) => ({ caseId: c.id, note: n })));
-    const dates = notes.map((x) => str(x.note.visitDate)).filter(Boolean).sort();
-    const lastVisit = dates.length ? dates[dates.length - 1] : "";
+    const notes = cases.flatMap((c) => arr(c.soapNotes));
+    const datedCases = cases.map((item) => ({ item, date: latestRecordedDate([item], upTo) }));
+    const lastVisit = datedCases.reduce((latest, c) => c.date > latest ? c.date : latest, "");
     // 主要病例:治療中(含初診)的病例裡最近就診的那一個;沒有的話用最近就診的。
-    const lastOf = (c) => arr(c.soapNotes).map((n) => str(n.visitDate)).filter(Boolean).sort().pop() || "";
-    const ordered = [...cases].sort((a, b) => {
-      const act = inTreatment(b) - inTreatment(a);
-      return act || lastOf(b).localeCompare(lastOf(a)) || str(b.updatedAt).localeCompare(str(a.updatedAt));
-    });
+    const ordered = datedCases.sort((a, b) => {
+      const act = inTreatment(b.item) - inTreatment(a.item);
+      return act || b.date.localeCompare(a.date) || str(b.item.updatedAt).localeCompare(str(a.item.updatedAt));
+    }).map((row) => row.item);
     const primary = ordered[0];
     // 病人層的顯示代號 / 性別年齡:主要病例有就用它的,沒有就找其他病例有填的。
     const firstWith = (fn) => ordered.find((c) => fn(c)) || null;
@@ -220,7 +221,8 @@
       chiefComplaint: str(primary && primary.chiefComplaint),
       lastVisit,
       visitCount: notes.length,
-      undatedCount: notes.filter((x) => !str(x.note.visitDate)).length,
+      undatedCount: notes.filter((n) => !str(n?.visitDate)).length,
+      futureVisitCount: notes.filter((n) => isVisitDate(n?.visitDate) && n.visitDate > upTo).length,
     };
   }
 
@@ -283,6 +285,23 @@
   function daysBetween(fromIso, today) {
     return Math.round((Date.parse(localIso(today)) - Date.parse(fromIso)) / 86400000);
   }
+  function isVisitDate(date) {
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const day = new Date(`${date}T00:00:00Z`);
+    return Number.isFinite(+day) && day.toISOString().slice(0, 10) === date;
+  }
+
+  function latestRecordedDate(cases, upTo) {
+    let latest = "";
+    for (const item of cases) {
+      for (const note of arr(item.soapNotes)) {
+        const date = note?.visitDate;
+        if (isVisitDate(date) && date <= upTo && date > latest) latest = date;
+      }
+    }
+    return latest;
+  }
+
   function localIso(d) {
     const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
     return z.toISOString().slice(0, 10);
@@ -333,9 +352,10 @@
   // 一次做完:分組 → 搜尋 → 篩選 → 排序。app.js 的列表只呼叫這一個。
   function buildPatientList(cases, opts) {
     opts = opts || {};
-    const patients = groupCasesByPatient(cases, opts.today);
+    const today = opts.today || new Date();
+    const patients = groupCasesByPatient(cases, today);
     const res = searchPatients(patients, opts.query || "");
-    const pass = (x) => patientPassesFilters(x.patient, opts.filters, opts.today);
+    const pass = (x) => patientPassesFilters(x.patient, opts.filters, today);
     const identity = sortPatients(res.identity.filter(pass), opts.sort || "highlight", (x) => x.patient);
     const content = sortPatients(res.content.filter(pass), opts.sort || "highlight", (x) => x.patient);
     return {
@@ -492,7 +512,7 @@
     parseDisplayCode, normalizeDisplayCode, sexLetterOf, ageOf, sexAgeLabel, highlightOf, stageOf, categoryOf, secondaryOf,
     caseLabel, caseLabelText,
     groupCasesByPatient, searchPatients, patientPassesFilters, sortPatients, buildPatientList, suggestCategories,
-    tokenize, daysBetween, isUntagged, planDisplayCodes, applyDisplayCodes,
+    tokenize, daysBetween, isVisitDate, latestRecordedDate, isUntagged, planDisplayCodes, applyDisplayCodes,
     planNewPatient, planPatientDisplayCode, NEW_PATIENT_SITES, NEW_PATIENT_PLACEHOLDER_TITLE,
   };
   if (typeof module === "object" && module.exports) module.exports = api;

@@ -1,3 +1,19 @@
+# 2026-12-11 — D39 PR #132 對齊最新 main
+
+- 整合 main `ef492e10` 與 Claude D39 `1725d493`，保留 main 新增的診前班表、病人代號與病例速查行為。
+- 交接匯出的勾選清單與預覽都使用有效班表。取消／未到仍可在班表恢復。無 D1 migration 或正式病例改寫。
+- `validate-preshift: 216 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`validate-import-receipt: 42 PASS / 0 FAIL`、`validate-case-learning: 124 PASS / 0 FAIL`、`validate-acu-sets: 56 PASS, 0 FAIL`。
+- 4 筆虛構病例在 Chromium 1440／375 px 驗收 52 項，寫入請求 0。加入取消與未到的交接選項回歸測試。
+- PR #132 的新版 CI 通過後合併，發布後以公開檔案及匿名病例入口核對。
+
+# 2026-12-10 — D39 驗收修正（本機）
+
+- 本機組合基準 `53e1bf9a`（main）與 `1725d493`（Claude D39）。PreShift 匯出預覽接上 `preshiftExport`，選案、Markdown 複製與 JSON 檔案使用同一份唯讀投影。
+- Cases 最近就診僅採有效且不晚於當地今天的日期。未來 SOAP 留在原始歷程並另列筆數，手機的病例代號與日期可換行。
+- `validate-preshift: 191 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`validate-case-learning: 124 PASS / 0 FAIL`。病例搜尋 68 項通過。
+- 4 筆虛構病例在 1440／375 px 通過 50 項 Chromium 驗證。沒有呼叫寫入端點，無正式臨床資料存取或部署。
+- 修正保留於本機 `codex/d39-acceptance-fixes`。
+
 # 2026-12-10 — 速查集中就診日期與折疊方藥計費
 
 - 同一次就診的日期在速查只顯示一次，較早的治療來源仍可辨識。診前單沿用頁首的上次就診日期。歷程各筆就診與展開原文保留日期。
@@ -21,6 +37,32 @@
 - 驗證 `validate-preshift: 185 PASS / 0 FAIL`、`validate-acu-sets: 38 PASS, 0 FAIL`、`validate-interaction-check: 125 PASS / 0 FAIL`。
 - AI Handoff Export 已有選取、預覽和本機下載介面。缺正式隱私投影時不顯示。
 - 下一步由 Claude 接唯讀匯出、Import Receipt 和 D39 學習層。歷史病例逐欄調整依 D39 §7。
+
+# 2026-12-09 — 一班只匯入一次:同日重複擋下 + Import Receipt + 診前唯讀匯出(分支,未上 main;沒有改任何病例)
+
+**MEASURED TREE: claude/d39-learning-layer,基底 origin/main @ 7cf48928**(疊在 D39 兩個 commit 之上;全部用虛構病例;正式 D1 寫入 0)
+
+Ting 12/09 Workflow Update:「將 Pre-Shift 改為支援唯讀資料匯出」;一班只匯入一次。契約草案在 `docs/AI_TEAM_HANDOFF.md`(登入病例視窗 `7cf48928`)。
+
+- **同日重複**(實測過的 bug):同一份交接檔同一位病人同一天兩筆 → 以前兩筆都寫入、同一天兩次就診;現在兩筆都擋。身分用解析後的(編號 / 顯示代號 / 舊編號 / 新病人預覽代號)。訊息跟格式閘門同一句 `one visit = one item`。
+- **Import Receipt** `acuting-import-receipt-v1`:`AcuTingVisitHandoff.importReceipt` 純函式;app.js 在雲端存檔成功之後才產生(`handoffReceipt`)。只含代號;新病人的永久編號從寫入後的病例讀;沒落地的列記 `error`,不宣稱 `appended`。
+- **診前唯讀匯出** `acuting-preshift-export-v1`:新模組 `js/preshift-export.js`,app.js `preshiftExport(date, picks)` 走 `clinicalBriefView(item, date, true)`(跟診前單同一個呼叫)。JSON + Markdown;不帶出生年月、聯絡方式、保險、計費碼、未審閱 AI 推論(整行拿掉,只記行數)。
+- **驗證**:`validate-import-receipt` 42/0、`validate-preshift-export` 45/0(新,掛進 validate.yml);突變負控 18/18 轉紅;本機 wrangler 8811 虛構 D1:同日兩筆擋下、新病人 PTM 收據與雲端一致、病例 2→3 / SOAP 4→6、console 0 錯誤。
+- **畫面歸 Codex**:診前單「AI Handoff Export」(勾選 → 預覽 → 複製 / 下載)、匯入後顯示 / 下載收據。
+
+# 2026-12-09 — D39 學習層資料層:唯讀 forNote + 交接檔 learning 匯入(分支,未上 main;沒有改任何病例)
+
+**MEASURED TREE: claude/d39-learning-layer,基底 origin/main @ 7cf48928(原 9b7506d7,已 rebase 兩次)**(全部用虛構病例;正式 D1 寫入 0)
+
+- **新** `js/case-learning.js`:`AcuTingCaseLearning.forNote(soapId, cases)` → `{ learning: { caseId, visitDate, items } }` 或 `null`。
+  caseId / visitDate 跟原 SOAP 不完全一致就不給;沒有學習層的舊病例照常顯示紀錄層。雲端 key `acuting-case-learning-v1`(跟病例同一個 D1 kv)。
+  PreShift / Cases / Patients 都走 `clinicalBriefView` 的 `forNote:`,同一個來源。
+- **改** `js/visit-handoff.js`:交接檔 `learning` 以 `noteIdFor(ref)` 為鍵,重放不重複;擋未知欄位、五個禁用欄位、teaching 缺 by/date、
+  數字信心度、setIndex 超過實際組數。`app.js` 的交接面板多一行學習層預覽,寫入順序是先病例、再學習層。
+- **驗證**:`validate-case-learning` 124/0(新,掛進 validate.yml);突變負控 12/12 轉紅;既有臨床測試全綠;ratchet 19 層持平;
+  `FREEZE_BASE=origin/main validate-ui-freeze` PASS;本機 wrangler 8811 虛構 D1 往返(匯入 → 重放 add 0 → 讀回 3/3)。
+- **未做 / 待裁**:`PROTECTED_KEYS` 要不要加這把 key(動 `src/**` 前要問 Ting);契約禁 `pathomechanism` 但 SOAP 白名單有這個欄位;
+  舊病例清理預覽;正式發佈待 Ting。交接細節見 `docs/AI_TEAM_HANDOFF.md`「Claude 回填:D39 學習層資料層」。
 
 # 2026-12-09 — D39 正式更新與 Claude 病例規格
 

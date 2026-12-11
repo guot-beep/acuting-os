@@ -282,13 +282,8 @@
     }));
   }
 
-  function exportAdapter() {
-    const api = window.AcuTingPreshiftExport;
-    return typeof api?.build === "function" ? api : null;
-  }
-
   function exportHtml(entries) {
-    if (!exportAdapter()) return "";
+    if (typeof preshiftExport !== "function" || typeof window.AcuTingPreshiftExport?.build !== "function") return "";
     const seen = new Set();
     const choices = entries.flatMap((entry) => {
       const item = caseById(entry.caseId);
@@ -328,19 +323,16 @@
     panel.querySelector("[data-ps-export-preview]").addEventListener("click", async () => {
       result = null;
       reset();
-      const controls = [...panel.querySelectorAll("[data-ps-export-case]")];
-      const selected = () => controls.filter((input) => input.checked).map((input) => input.value);
-      const requested = selected();
-      if (!requested.length) { status.textContent = "請先選取病例。"; return; }
+      const selection = new Set([...panel.querySelectorAll("[data-ps-export-case]:checked")].map((input) => input.value));
+      if (!selection.size) { status.textContent = "請先選取病例。"; return; }
       const requestVersion = ++version;
       const requestDate = date;
-      const selection = new Set(requested);
-      const requestedEntries = entries.filter((entry) => selection.has(entry.caseId));
+      const picks = entries.filter((entry) => selection.has(entry.caseId)).map(({ caseId, time }) => ({ caseId, time }));
       try {
-        const request = { date: requestDate, entries: requestedEntries, cases: cases().filter((item) => selection.has(item.id)) };
-        const packet = await exportAdapter().build(structuredClone(request));
+        const packet = await preshiftExport(requestDate, picks);
         if (!panel.isConnected || date !== requestDate || requestVersion !== version) return;
-        if (packet?.json?.schema !== "acuting-preshift-export-v1" || typeof packet.markdown !== "string" || !packet.markdown.trim()) {
+        if (packet?.data?.schema !== "acuting-preshift-export-v1" || typeof packet.json !== "string"
+            || typeof packet.markdown !== "string" || !packet.markdown.trim()) {
           throw new Error("No approved export packet");
         }
         result = packet;
@@ -358,7 +350,7 @@
     });
     panel.querySelector("[data-ps-export-download]").addEventListener("click", () => {
       if (!result) return;
-      const url = URL.createObjectURL(new Blob([JSON.stringify(result.json, null, 2)], { type: "application/json" }));
+      const url = URL.createObjectURL(new Blob([result.json], { type: "application/json" }));
       const link = document.createElement("a");
       link.href = url;
       link.download = `acuting-preshift-${date}.json`;
@@ -407,7 +399,7 @@
       </header>
       ${msg.text ? `<p class="ps-msg ${msg.ok ? "ok" : "bad"}" role="status">${esc(msg.text)}</p>` : ""}
       <details class="ps-manage ps-noprint" ${manageOpen ? "open" : ""}><summary>＋ 加人 · 新病人 · 匯入排程 <span lang="en">Add / new patient / import</span></summary>${pickerHtml()}${newPatientHtml()}${importHtml()}</details>
-      ${exportHtml(entries)}
+      ${exportHtml(active)}
       ${reviewHtml(entries)}
       <div class="ps-workspace">${rosterHtml(entries)}<div class="ps-list">
         ${entries.length ? entries.map((e) => entryHtml(e, e.id === nextId)).join("") : `<div class="case-empty">這天還沒有排病人。用上面的搜尋框加入要看的病例,時間可以先留空。</div>`}
@@ -425,7 +417,7 @@
       d.addEventListener("toggle",()=>{if(d.open) expandedBriefs.add(key);else expandedBriefs.delete(key);});
     });
     wire(el);
-    wireExport(el, entries);
+    wireExport(el, active);
   }
 
   function wire(el) {
