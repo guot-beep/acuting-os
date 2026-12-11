@@ -206,6 +206,15 @@ check("原始來源保留重複文字與臨床混合行", Brief.fullSource({refe
 check("警示保留在重點之前，依據收在可展開區，病例不被改寫", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Clinical highlights") && /cb-evidence-sources[\s\S]*安全旗標/.test(brief) && JSON.stringify(fictional) === originalFictional);
 check("辨證與實際配穴保留原始關係，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));
 const atAGlance = brief.split('<div data-cb-record>')[0];
+const caseOverview = Brief.render(view, {caseOverview:true, includeHistory:false, includeLearning:false});
+const caseLearning = Brief.deeperLearning(view, {caseOverview:true});
+check("病例首屏保留安全、原記中西醫診斷、治則、實際用穴和施作日期",
+  caseOverview.indexOf("Fixture safety flag") < caseOverview.indexOf("cb-case-core")
+  && ["Original provider wording", "Fixture biomedical", "Demo treatment principle", "Set 4"].every((v) => caseOverview.includes(v))
+  && /cb-acupuncture-visit[\s\S]*datetime="2026-01-03"[\s\S]*Demo clinician/.test(caseOverview));
+check("病例的 AI 辨證及指定組解析移至學習區，原記分組仍直接呈現",
+  ["Fictional hypothesis", "Set two reasoning"].every((v) => caseLearning.includes(v) && !caseOverview.includes(v))
+  && caseLearning.includes("逐組配穴解析") && caseLearning.includes(" · 2") && JSON.stringify(fictional) === originalFictional);
 check("同一次就診日期只在病例重點標一次，治療思路與西醫評估仍可讀",
   /Clinical highlights[^\n]*datetime="2026-01-03"/.test(atAGlance)
   && (atAGlance.match(/datetime="2026-01-03"/g) || []).length === 1

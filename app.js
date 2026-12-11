@@ -94,7 +94,7 @@ const codeMigrationDraft = {};
 let handoffDoc = null;
 let handoffChoices = {};
 let handoffBackedUp = false;
-let handoffResult = null;
+let handoffLearningResult = null;
 let handoffFileName = "";
 // Import Receipt acuting-import-receipt-v1(js/visit-handoff.js importReceipt):最近一次寫入成功、雲端存檔確認之後才有。
 // 只含代號不含病歷;新病人的永久編號只在這裡。畫面(顯示 / 下載)歸 Codex。換一份交接檔才清掉。
@@ -1900,7 +1900,7 @@ document.querySelector("#importHandoffFile")?.addEventListener("change", (event)
     }
     handoffChoices = {};
     handoffBackedUp = false;
-    handoffResult = null;
+    handoffLearningResult = null;
     handoffFileName = file.name || "";
     handoffReceipt = null;
     document.querySelector("#caseMoreMenu")?.removeAttribute("open");
@@ -8778,9 +8778,9 @@ function wireCaseListFilters() {
 }
 
 // 詳情頁頂端:同一位病人的其他病例分頁 + 標籤列(★ / 🌙 一鍵切換,❤️ 就地編輯)。
-function renderPatientHeaderBar(item) {
+function renderPatientCaseContext(item) {
   const S = globalThis.AcuTingCaseSearch;
-  if (!S || !item) return "";
+  if (!S || !item) return { relatedCases: "", tags: "" };
   const siblings = item.patientCode ? clinicalCases.filter((c) => c.patientCode === item.patientCode) : [item];
   const tabs = siblings.length > 1
     ? `<div class="case-sibling-tabs" role="tablist" aria-label="同一位病人的病例">${siblings.map((c) => {
@@ -8802,9 +8802,7 @@ function renderPatientHeaderBar(item) {
     S.CLINIC_SITES[item.clinicSite] ? `<span class="case-sum-chip">${escapeHtml(S.CLINIC_SITES[item.clinicSite].zh)}</span>` : "",
     suggestion ? `<span class="case-sum-chip is-suggest">建議 ${S.CASE_CATEGORIES[suggestion.code].icon}</span>` : "",
   ].join("");
-  return `${tabs}
-    ${siblings.length > 1 ? renderPatientCrossCaseOverview(item, siblings) : ""}
-    <details class="case-tag-bar"${window.__caseTagBarOpen ? " open" : ""}>
+  const tags = `<details class="case-tag-bar"${window.__caseTagBarOpen ? " open" : ""}>
       <summary class="case-tag-summary"><span class="case-tag-summary-chips">${summaryChips}</span><span class="case-tag-summary-edit">標籤 ▾</span></summary>
       <div class="case-tag-line"><span class="case-tag-key">★ 價值</span>
         <span class="case-tier-pick">${Object.entries(S.CASE_HIGHLIGHTS).map(([k, v]) =>
@@ -8825,6 +8823,8 @@ function renderPatientHeaderBar(item) {
       </div>
       ${renderCaseTagEditor(item)}
     </details>`;
+  const relatedCases = siblings.length > 1 ? tabs + renderPatientCrossCaseOverview(item, siblings) : "";
+  return { relatedCases, tags };
 }
 
 // 病人總覽併進病例頁:同一位病人有兩個以上病例時,跨病例的警訊、用藥總帳、
@@ -9962,6 +9962,52 @@ async function applyPatientIdMigrationFromPanel() {
 
 // ---- 就診交接匯入 ----
 // 配對/寫入規則在 js/visit-handoff.js(有真值表);這裡只負責預覽畫面與 R9 寫入。
+function handoffReceiptSummary(receipt) {
+  const written = receipt.rows.filter(({ status }) => status === "appended" || status === "new_patient").length;
+  const errors = receipt.rows.filter(({ status }) => status === "error").length;
+  return `共 ${receipt.rows.length} 筆 · 已寫入 ${written} · 未寫入 ${receipt.rows.length - written - errors} · 錯誤 ${errors}`;
+}
+
+function handoffReceiptHtml(receipt) {
+  if (!receipt) return "";
+  const statusLabels = {
+    appended: "已新增就診",
+    new_patient: "已建立新病人",
+    skipped_same_date: "略過同日就診",
+    already_imported: "先前已匯入",
+    not_selected: "未匯入",
+    error: "需要處理",
+  };
+  const rows = receipt.rows.map((row) => {
+    const successful = row.status === "appended" || row.status === "new_patient";
+    const status = row.status === "appended" && !row.noteId ? "已補標註" : statusLabels[row.status];
+    const fields = [];
+    if (row.caseId) {
+      if (row.patientCode) fields.push(["病人編號", row.patientCode]);
+      fields.push(["病例 ID", row.caseId]);
+      if (row.noteId) fields.push(["SOAP ID", row.noteId]);
+    }
+    if (row.visitDate) fields.push([successful ? "就診日期" : "交接檔日期", row.visitDate]);
+    return `<li class="handoff-receipt-row" data-status="${escapeAttribute(row.status)}">
+      <div class="handoff-receipt-row-head"><strong>${escapeHtml(row.ref)}</strong><span>${escapeHtml(status)}</span></div>
+      ${fields.length ? `<dl class="handoff-receipt-ids">${fields.map(([label, value]) => `<div><dt>${label}</dt><dd><code>${escapeHtml(value)}</code></dd></div>`).join("")}</dl>` : ""}
+      ${row.reason ? `<p class="handoff-receipt-reason">${escapeHtml(row.reason)}</p>` : ""}
+    </li>`;
+  }).join("");
+  return `<section class="handoff-receipt" id="handoffImportReceipt" aria-labelledby="handoffReceiptTitle">
+    <div class="handoff-receipt-head">
+      <h3 id="handoffReceiptTitle" tabindex="-1">匯入回執 <span lang="en">Import Receipt</span></h3>
+      <div class="handoff-receipt-actions">
+        <button type="button" class="ghost" data-ho-receipt-download>下載回執 JSON</button>
+        <button type="button" class="ghost" data-ho-receipt-copy>複製去識別摘要</button>
+      </div>
+    </div>
+    <p class="handoff-receipt-summary">最近一批回執 · ${handoffReceiptSummary(receipt)}</p>
+    <p class="handoff-receipt-status" data-ho-receipt-status role="status"></p>
+    <ul class="handoff-receipt-rows">${rows}</ul>
+  </section>`;
+}
+
 function renderHandoffPanel() {
   const panel = document.getElementById("handoffPanel");
   if (!panel) return;
@@ -9969,17 +10015,19 @@ function renderHandoffPanel() {
   if (!handoffDoc) { panel.innerHTML = ""; return; }
   const items = handoffDoc.items;
   const meta = handoffDoc.meta || {};
-  const resultHtml = handoffResult ? `
-    <div class="code-mig-result" role="status"><strong>已寫入 ${handoffResult.length} 筆:</strong>
-      <ul>${handoffResult.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : "";
+  const receipt = handoffReceipt;
+  const learning = handoffLearningResult;
   panel.innerHTML = `
     <div class="code-mig-head">
       <strong>就診交接預覽 · ${items.length} 筆${meta.dates ? ` · ${escapeHtml(meta.dates)}` : ""}</strong>
       <button type="button" class="ghost" data-ho-close>關閉</button>
     </div>
+    ${handoffReceiptHtml(receipt)}
+    ${learning?.error ? '<p class="code-mig-status is-error" role="alert">學習層未寫入。可重新匯入同一份交接檔補寫。</p>' : ""}
+    ${learning?.messages.length ? `<div class="code-mig-result"><strong>學習層匯入結果</strong>
+      <ul>${learning.messages.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : ""}
     <p class="code-mig-note">只會<b>新增</b> SOAP;既有病例的欄位不改,只補空白(每筆可取消)。交接檔的代號只是候選,在系統裡找到才接上;
       沒代號的病人:是既有病人就填他的病人編號(或唯一的顯示代號);新病人填顯示代號(例 <code>AQZ</code>),再勾「建立新病人」—— 系統會給他一個永久編號。同一天已有 SOAP 的預設不匯。</p>
-    ${resultHtml}
     <p class="handoff-review-counts cb-source" data-ho-review role="status"></p>
     <div class="handoff-rows">${items.map((it) => {
       const d = it.display || {};
@@ -10005,6 +10053,20 @@ function renderHandoffPanel() {
   panel.querySelector("[data-ho-close]").addEventListener("click", () => { handoffDoc = null; renderHandoffPanel(); });
   panel.querySelector("[data-ho-backup]").addEventListener("click", () => { exportClinicalCases(); handoffBackedUp = true; syncHandoffStatus(); });
   panel.querySelector("[data-ho-apply]").addEventListener("click", applyHandoffFromPanel);
+  panel.querySelector("[data-ho-receipt-download]")?.addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "acuting-import-receipt.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  });
+  panel.querySelector("[data-ho-receipt-copy]")?.addEventListener("click", () => {
+    const status = panel.querySelector("[data-ho-receipt-status]");
+    copyTextToClipboard(`匯入回執 · ${handoffReceiptSummary(receipt)}`, (copied) => {
+      status.textContent = copied ? "已複製去識別摘要。" : "請從提示視窗手動複製摘要。";
+    });
+  });
   syncHandoffStatus();
   // 面板元素本身一直在,事件委派只掛一次(每次重畫都掛會疊加)。
   if (panel.dataset.wired) return;
@@ -10013,7 +10075,6 @@ function renderHandoffPanel() {
     const ref = e.target.dataset.hoCode;
     if (ref === undefined) return;
     handoffChoices[ref] = { ...(handoffChoices[ref] || {}), code: e.target.value, caseId: undefined };
-    handoffResult = null;
     syncHandoffStatus();
   });
   panel.addEventListener("change", (e) => {
@@ -10056,8 +10117,8 @@ function syncHandoffStatus() {
       const choicesHtml = r.targetChoices.length > 1
         ? `<select data-ho-ref="${ref}" data-ho-case>${r.targetChoices.map((c) => `<option value="${escapeAttribute(c.id)}" ${c.id === r.targetCaseId ? "selected" : ""}>${escapeHtml(c.title || "Untitled")}(${escapeHtml(c.status)} · ${c.visits} 診)</option>`).join("")}</select>`
         : `<b>${escapeHtml(r.targetChoices[0].title || "Untitled")}</b>(現有 ${r.targetChoices[0].visits} 診)`;
-      html = `<div>接到 <code>${escapeHtml(r.code)}</code> 的 ${choicesHtml}</div>
-        <label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-include ${r.include ? "checked" : ""} /> 加這次就診</label>
+      html = `<div>${r.errors.length ? "核對候選" : "接到"} <code>${escapeHtml(r.code)}</code> 的 ${choicesHtml}</div>`;
+      if (!r.errors.length) html += `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-include ${r.include ? "checked" : ""} /> 加這次就診</label>
         ${r.fillFields.length ? `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-fill ${r.fillEmpty ? "checked" : ""} /> 補病例空白欄位:${escapeHtml(r.fillFields.map((k) => HANDOFF_FIELD_LABELS[k] || k).join("、"))}</label>` : ""}
         ${r.newFlags.length ? `<div class="handoff-flag">新增安全旗標 ${r.newFlags.length} 項:${escapeHtml(r.newFlags.join("；"))}</div>` : ""}`;
     } else if (r.status === "new_patient") {
@@ -10067,7 +10128,7 @@ function syncHandoffStatus() {
     } else if (r.status === "labels") {
       const it = handoffDoc.items.find((x) => x.ref === r.ref);
       const target = r.targetChoices.find((c) => c.id === r.targetCaseId) || r.targetChoices[0];
-      html = !target ? "" : !r.fillFields.length
+      html = !target || r.errors.length ? "" : !r.fillFields.length
         ? `<div class="handoff-muted">只補標註:<code>${escapeHtml(r.code)}</code> 沒有空白的標註欄位可補 —— 不會寫入。</div>`
         : `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-include ${r.include ? "checked" : ""} />
             只補標註到 <code>${escapeHtml(r.code)}</code> 的 <b>${escapeHtml(target.title || "Untitled")}</b>(不加 SOAP、只填空白):</label>
@@ -10076,7 +10137,7 @@ function syncHandoffStatus() {
     const L = r.learning;
     const learnHtml = L ? `<div class="${L.apply ? "is-ok" : "handoff-muted"}">學習層(D39,不進病歷欄位):${L.total} 項 —— 新 ${L.add}、已在 ${L.same}${L.conflicts.length ? `、id 相同內容不同 ${L.conflicts.length}(保留原本)` : ""}${L.apply ? "" : " · 這次不寫"}</div>` : "";
     cell.className = `handoff-status ${r.include || (L && L.apply) ? "will-write" : ""}`;
-    cell.innerHTML = html + learnHtml + err + warn;
+    cell.innerHTML = (r.errors.length ? '<div class="is-error">本筆暫不寫入</div>' : "") + err + html + learnHtml + warn;
     panel.querySelector(`[data-ho-row="${CSS.escape(r.ref)}"]`)?.classList.toggle("is-included", r.include);
   }
   const apply = panel.querySelector("[data-ho-apply]");
@@ -10246,6 +10307,7 @@ function applyHandoffFromPanel() {
   handoffReceipt = H.importReceipt({ plan, before: casesBefore, after: clinicalCases, file: handoffFileName, importedAt: new Date().toISOString() });
   // D39 §6:病例寫好之後才寫學習層。學習層沒寫進去 → 病例照樣在;重新匯入同一份交接檔會補上(同一個 ref、同一個 item id 不重複)。
   let learnResult = [];
+  let learnFailed = false;
   if (plan.learningToApply.length) {
     try {
       const L = window.AcuTingCaseLearning;
@@ -10255,13 +10317,15 @@ function applyHandoffFromPanel() {
       L.writeDoc(out.doc);
       learnResult = out.results.map((x) => `${label(x.ref)} → 學習層 +${x.added} 項${x.same ? `(已在 ${x.same})` : ""}${x.conflicts.length ? `(id 相同內容不同 ${x.conflicts.length},保留原本)` : ""}`);
     } catch (e) {
+      learnFailed = true;
       alert(`${plan.toApply.length ? "病例已寫入;" : ""}學習層沒有寫進去:${e.message}\n\n重新匯入同一份交接檔會補上(同一個 ref 不會重複)。`);
     }
   }
-  handoffResult = [...lines, ...learnResult];
+  handoffLearningResult = { messages: learnResult, error: learnFailed };
   handoffBackedUp = false;   // 下一批寫入前再備份一次
   renderClinicalCases();
   renderHandoffPanel();
+  document.getElementById("handoffReceiptTitle")?.focus();
 }
 
 // 就診交接的病例寫入(原本 applyHandoffFromPanel 的本體,行為不變)。寫入失敗 → 回滾、回 false。
@@ -10594,13 +10658,16 @@ function renderClinicalCaseDetail(item) {
   });
   const brief = clinicalBriefView(item);
   const mode = AcuTingClinicalBriefUI.labelMode();
+  const L = AcuTingClinicalBriefUI.label;
+  const patientContext = renderPatientCaseContext(item);
+  const latestProvider = AcuTingPreshift.splitSupervisorField(brief.last?.referralOrSupervisorQuestion).provider;
   const visitRow = (note) => {
     const validDate = AcuTingClinicalBriefUI.isVisitDate(note.visitDate);
     const heading = validDate ? `<time datetime="${escapeAttribute(note.visitDate)}">${escapeHtml(note.visitDate)}</time>`
       : `<span>${escapeHtml(note.visitDate || "Undated · 未填日期")}</span>`;
     const outcome = String(note.outcomes || "").trim().replace(/\s+/g, " ");
     const excerpt = outcome.length > 90 ? outcome.slice(0, 90).trimEnd() + "…" : outcome;
-    return `<details class="case-visit"><summary>${heading}${note.visitNumber ? `<span>#${escapeHtml(note.visitNumber)}</span>` : ""}${verdictBadge(note.outcomeVerdict)}
+    return `<details class="case-visit"${note === brief.last ? " data-case-latest-visit" : ""}><summary>${heading}${note.visitNumber ? `<span>#${escapeHtml(note.visitNumber)}</span>` : ""}${verdictBadge(note.outcomeVerdict)}
       ${excerpt ? `<span class="case-visit-outcome">${escapeHtml(excerpt)}</span>` : ""}</summary>
       ${renderSoapNoteCard(note)}${AcuTingClinicalBriefUI.fullSource(note)}</details>`;
   };
@@ -10615,36 +10682,46 @@ function renderClinicalCaseDetail(item) {
     emptySec.outcome ? `<span class="case-notyet-item" title="在 SOAP 的「數值指標」填分數後,這一區會出現">成效追蹤</span>` : "",
   ].filter(Boolean);
   const notYetHtml = notYet.length ? `<div class="case-notyet" aria-label="尚未記錄的區塊"><small>尚未記錄</small>${notYet.join("")}</div>` : "";
+  const sectionNavigation = `<nav class="case-jump case-primary-nav" aria-label="Case sections 病例區域">
+    <button type="button" class="ghost" data-case-jump="caseSecKey">病例總覽 <span lang="en">Overview</span></button>
+    <button type="button" class="ghost" data-case-jump="caseSecSoap">就診歷程 <span lang="en">Visits · ${notes.length}</span></button>
+    <button type="button" class="ghost" data-case-jump="caseSecLearning">臨床學習 <span lang="en">Learning</span></button>
+    <button type="button" class="ghost" data-case-jump="caseSecMyNotes">心得 <span lang="en">Notes</span></button>
+  </nav>`;
 
   caseDetail.innerHTML = `
-    <button type="button" class="ghost case-back-to-list" id="caseBackToList">← 病人列表</button>
     ${caseDetailFlash ? `<div class="case-flash" role="status">${escapeHtml(caseDetailFlash)}</div>` : ""}
-    <div class="case-detail-head">
+    <div class="case-detail-head case-reading-head">
       <div>
-        <p class="eyebrow case-detail-label">${caseLabelHtml(AcuTingCaseSearch.caseLabel(item), { clickable: true, fallbackCode: item.patientCode || "Patient" })}${item.displayCode ? `<small class="case-permanent-id" title="病人編號(永久、系統用)">${escapeHtml(item.patientCode || "")}</small>` : ""}</p>
+        <div class="case-identity-line">
+          <button type="button" class="ghost case-back-to-list" id="caseBackToList">← 病人列表</button>
+          <p class="eyebrow case-detail-label">${caseLabelHtml(AcuTingCaseSearch.caseLabel(item), { clickable: true, fallbackCode: item.patientCode || "Patient" })}${item.displayCode ? `<small class="case-permanent-id" title="病人編號(永久、系統用)">${escapeHtml(item.patientCode || "")}</small>` : ""}</p>
+        </div>
         <h3>${escapeHtml(item.caseTitle || "Untitled case")}</h3>
-        <div class="case-meta">${escapeHtml([item.caseCategory, item.startDate].filter(Boolean).join(" · "))}</div>
+        <div class="case-meta">
+          ${[item.sex, item.birthYearMonth || item.birthYear, item.occupation].some(Boolean) ? `<span>${escapeHtml([item.sex, item.birthYearMonth || item.birthYear, item.occupation].filter(Boolean).join(" · "))}</span>` : ""}
+          ${brief.last ? `<span>${L("Last visit", "最近就診")} <time datetime="${escapeAttribute(brief.last.visitDate)}">${escapeHtml(brief.last.visitDate)}</time></span>` : ""}
+          ${latestProvider ? `<span>${escapeHtml(latestProvider)}</span>` : ""}
+        </div>
       </div>
       <div class="case-actions">
-        ${AcuTingClinicalBriefUI.languageControl(mode)}
-        <button class="ghost" type="button" data-case-acupuncture>Recent acupuncture · 最近用穴</button>
-        <button class="ghost" type="button" id="editCaseInline">編輯病例</button>
-        <button type="button" id="addSoapInline" title="新增一筆 SOAP;日期預設今天,可帶入上次治療">+ 今天就診 New visit</button>
+        <button class="ghost" type="button" data-case-acupuncture>用穴 <span lang="en">Points</span></button>
+        <button type="button" id="addSoapInline" title="新增一筆 SOAP;日期預設今天,可帶入上次治療">+ 就診 <span lang="en">New visit</span></button>
+        <details class="case-reading-tools"><summary>更多 <span lang="en">More</span></summary>
+          ${AcuTingClinicalBriefUI.languageControl(mode)}
+          <button class="ghost" type="button" id="editCaseInline">編輯病例</button>
+        </details>
       </div>
     </div>
-    <nav class="case-jump case-primary-nav" aria-label="Case sections 病例區域">
-      <button type="button" class="ghost" data-case-jump="caseSecKey">病例總覽 <span lang="en">Overview</span></button>
-      <button type="button" class="ghost" data-case-jump="caseSecSoap">就診歷程 <span lang="en">Visits · ${notes.length}</span></button>
-      <button type="button" class="ghost" data-case-jump="caseSecLearning">臨床學習 <span lang="en">Learning</span></button>
-      <button type="button" class="ghost" data-case-jump="caseSecMyNotes">心得 <span lang="en">Notes</span></button>
-    </nav>
-    ${renderPatientHeaderBar(item)}
+    ${patientContext.relatedCases}
     <section class="case-region" id="caseSecKey" aria-label="Overview 病例總覽">
-      ${[item.sex,item.birthYearMonth || item.birthYear,item.occupation].some(Boolean) ? `<p class="cb-source"><strong>${escapeHtml([item.sex,item.birthYearMonth || item.birthYear,item.occupation].filter(Boolean).join(" · "))}</strong></p>` : ""}
       ${clinicalBriefHtml(brief, {
-        mode, includeHistory: false, includeLearning: false,
-        fullRecordAction: `<button type="button" class="ghost" data-case-jump="caseSecSoap">${AcuTingClinicalBriefUI.label("Full Record", "完整紀錄")}</button>`
+        mode, caseOverview: true, sectionNavigation, latestDateInHeader: true, includeHistory: false, includeLearning: false,
+        fullRecordAction: brief.last
+          ? `<button type="button" class="ghost" data-case-record>${L("Latest full SOAP", "最近完整紀錄")}</button>`
+          : `<button type="button" class="ghost" data-case-jump="caseSecSoap">${L("Visit history", "就診歷程")}</button>`
       })}
+      ${patientContext.tags}
       <details class="cb-full" id="caseSecInfo"><summary>Patient profile <span lang="zh-Hant">完整病例資料</span></summary>
         <dl class="cb-profile">${[
           ["Course · 病程",[formatOnsetApprox(item.onsetApprox),CHRONICITY_LABELS[item.chronicity] || item.chronicity,COURSE_PATTERN_LABELS[item.coursePattern] || item.coursePattern].filter(Boolean).join(" · ")],
@@ -10680,7 +10757,7 @@ function renderClinicalCaseDetail(item) {
     <section class="case-region" id="caseSecLearning" aria-label="Clinical Learning 中西醫臨床學習">
       <h3 class="case-region-title">Clinical Learning <small>中西醫臨床學習</small></h3>
       <p class="cb-source">Learning and documented differential reasoning; not a confirmed diagnosis or treatment order.<br>學習與原記鑑別推理，非確診或治療醫囑；來源未標 AI／醫師時不自行歸因。</p>
-      <div class="clinical-brief" data-cb-mode="${escapeAttribute(mode)}">${AcuTingClinicalBriefUI.deeperLearning(brief)}</div>
+      <div class="clinical-brief" data-cb-mode="${escapeAttribute(mode)}">${AcuTingClinicalBriefUI.deeperLearning(brief, { caseOverview: true })}</div>
       ${notes.filter((n)=>n.differentialConsidered || AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).question).map((n)=>`<details class="cb-full"><summary>${escapeHtml(n.visitDate || "Undated")} · Reasoning &amp; preceptor questions 推理與督導問題</summary><dl class="cb-profile">${[["Recorded differential · 原記鑑別",n.differentialConsidered],["Ask preceptor · 問醫師",AcuTingPreshift.splitSupervisorField(n.referralOrSupervisorQuestion).question]].filter(([,v])=>v).map(([k,v])=>`<div class="cb-row"><dt>${k}</dt><dd class="cb-original">${escapeHtml(v)}</dd></div>`).join("")}</dl></details>`).join("")}
       ${item.caseHighlight === "important" ? renderDeepStudyPanel(item, { reasoningOnly: true }) : `<a href="#ws/learn">Learning queue · 查看學習佇列 →</a>`}
     </section>
@@ -10698,6 +10775,15 @@ function renderClinicalCaseDetail(item) {
     const acupuncture = caseDetail.querySelector(".cb-acupuncture");
     acupuncture?.focus({ preventScroll: true });
     acupuncture?.scrollIntoView({ block: "start" });
+  });
+  caseDetail.querySelector("[data-case-record]")?.addEventListener("click", () => {
+    const visit = caseDetail.querySelector("[data-case-latest-visit]");
+    const original = visit?.querySelector("details[data-cb-original]");
+    if (!visit || !original) return;
+    visit.open = true;
+    original.open = true;
+    original.querySelector("summary")?.focus({ preventScroll: true });
+    original.scrollIntoView({ block: "start" });
   });
   document.querySelector("#editCaseInline").addEventListener("click", () => openCaseEditor(item));
   caseDetail.querySelector("[data-deep-edit]")?.addEventListener("click", () => {

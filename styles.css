@@ -9328,6 +9328,94 @@ details.soap-previous-visit { display: block; }
 .case-visit-outcome { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
 .ps-review > summary { cursor: pointer; font-weight: 650; }
 
+/* Cases overview and import receipt. */
+.case-reading-head { align-items: end; gap: .65rem 1rem; }
+.case-reading-head h3 { margin-block: .25rem; overflow-wrap: anywhere; }
+.case-identity-line { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; }
+.case-identity-line .case-detail-label { margin-block: 0; }
+.case-reading-head .case-meta { display: flex; flex-wrap: wrap; gap: .2rem .85rem; }
+.case-reading-head .case-meta time { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 650; }
+.case-reading-head .case-actions { display: flex; align-items: start; flex-wrap: wrap; gap: .35rem; }
+.case-reading-head .case-actions > button, .case-reading-tools > summary { min-height: 44px; }
+.case-reading-tools { position: relative; }
+.case-reading-tools > summary { display: flex; align-items: center; gap: .35rem; cursor: pointer; color: var(--accent-dark); padding: .35rem .6rem; }
+.case-reading-tools[open] { padding-inline: .4rem; border-radius: .45rem; background: var(--paper); }
+.case-reading-tools .ps-language { margin: 0 0 .35rem; flex-wrap: wrap; }
+.case-reading-tools button { min-height: 44px; }
+#caseSecKey { margin-block-start: .6rem; }
+.cb-case-overview .cb-safety { margin: .4rem 0 .65rem; }
+.cb-case-overview .cb-safety h4, .cb-case-overview .cb-safety .cb-empty { margin-block: .25rem; }
+.cb-case-overview .cb-evidence-sources { margin-block: .25rem; padding-block: 0; }
+.cb-case-overview .cb-evidence-sources > summary { padding-block: .5rem; }
+.cb-case-core { display: grid; grid-template-columns: minmax(0,1fr); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: .85rem; overflow-wrap: anywhere; }
+.cb-case-findings { min-width: 0; padding-inline: .9rem; }
+.cb-case-diagnoses { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.cb-case-diagnoses .cb-section { border-top: 0; min-width: 0; }
+.cb-case-core .cb-section { padding-block: .75rem; }
+.cb-case-core h4 { margin-block-end: .35rem; }
+.cb-case-core h4 .cb-zh, .cb-case-core h4 .cb-en { margin-inline: 0; }
+.cb-case-core .cb-row { grid-template-columns: minmax(0,1fr); gap: .1rem; padding-block: .2rem; }
+.cb-case-core .cb-row dt { color: var(--muted); }
+.cb-case-core .cb-empty { margin-block: .25rem; }
+.cb-case-core > .cb-acupuncture { min-width: 0; padding-inline: .9rem; background: var(--paper); scroll-margin-top: 5rem; border-end-start-radius: .8rem; border-end-end-radius: .8rem; }
+.cb-acupuncture-visit { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; margin: 0 0 .25rem; color: var(--muted); font-size: .875rem; }
+.cb-acupuncture-visit .cb-date { margin-inline-start: 0; color: var(--ink); }
+.cb-case-core .cb-acu-set { padding-block: .45rem; }
+.cb-case-core .cb-acu-set h5 { margin-block-end: .3rem; }
+.cb-case-core .cb-point-list { gap: .25rem .35rem; }
+.cb-case-core .cb-point-list .cb-original { line-height: 1.4; }
+.cb-case-overview .cb-reading-modes { padding-block: .65rem; }
+[data-case-latest-visit] > [data-cb-original] { scroll-margin-top: 5rem; }
+@media (min-width: 1280px) {
+  .cb-case-core { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .cb-case-core > .cb-acupuncture { border-block-start: 0; border-inline-start: 1px solid var(--line); border-start-end-radius: .8rem; border-end-start-radius: 0; }
+}
+@media (max-width: 600px) {
+  .case-reading-head .case-actions > button { flex: 0 1 auto; min-width: 0; padding-inline: .55rem; font-size: .85rem; }
+  .case-reading-head .case-back-to-list { min-height: 44px; align-items: center; margin: 0; }
+  .case-reading-tools:not([open]) > summary > span { display: none; }
+  .cb-case-overview .case-primary-nav button { padding-inline: .25rem; }
+  .cb-case-overview .case-primary-nav button span { display: block; }
+  .cb-case-overview .cb-safety:not(:has(details[open])) { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+  .cb-case-overview .cb-safety > :not(h4,.cb-evidence-sources) { grid-column: 1 / -1; }
+  .cb-case-overview .cb-safety > .cb-evidence-sources { grid-row: 1; grid-column: 2; border: 0; }
+  .cb-case-overview .cb-safety .cb-guidance { margin-block: 0; }
+  .cb-case-findings, .cb-case-core > .cb-acupuncture { padding-inline: .65rem; }
+  .cb-case-diagnoses { display: block; }
+  .cb-case-findings .cb-section { padding-block: .5rem; }
+  .cb-case-findings .cb-section + .cb-section { border-top: 1px solid var(--line); }
+  .cb-case-findings .cb-row { display: block; padding-block: .12rem; }
+  .cb-case-findings .cb-row :is(dt,dd,.cb-original) { display: inline; }
+  .cb-case-findings .cb-row dt { font-size: .8rem; margin-inline-end: .35rem; }
+  .cb-case-core .cb-original { line-height: 1.45; }
+  .cb-case-findings h4 { margin-block-end: .2rem; gap: .25rem; }
+  .cb-case-findings h4 .cb-en { font-size: .83rem; font-weight: 500; }
+  .cb-case-findings h4 .cb-zh { order: -1; }
+  .cb-case-findings h4 .cb-date { margin-inline-start: 0; }
+}
+
+.handoff-receipt { margin-block: 1.1rem; padding: .9rem; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: .8rem; scroll-margin-top: 5rem; }
+.handoff-receipt-head, .handoff-receipt-actions, .handoff-receipt-row-head { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem; }
+.handoff-receipt-head { justify-content: space-between; margin-block-end: .55rem; }
+.handoff-receipt-head h3 { margin: 0; font-size: 1.1rem; }
+.handoff-receipt-head h3 span { display: inline-block; color: var(--muted); font-size: .9rem; font-weight: 500; }
+.handoff-receipt-actions button { min-height: 44px; text-align: start; }
+.handoff-receipt-summary { margin-block: .45rem; }
+.handoff-receipt-rows { list-style: none; padding: 0; margin: .5rem 0 0; }
+.handoff-receipt-row { border-top: 1px solid var(--line); padding-block: .65rem; overflow-wrap: anywhere; }
+.handoff-receipt-row-head { justify-content: space-between; }
+.handoff-receipt-row[data-status="error"] .handoff-receipt-row-head { color: var(--warn); }
+.handoff-receipt-ids { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem .75rem; margin: .35rem 0 0; }
+.handoff-receipt-ids dt { color: var(--muted); font-size: .8rem; }
+.handoff-receipt-ids dd { margin: 0; font-variant-numeric: tabular-nums; }
+.handoff-receipt-reason { margin: .25rem 0 0; color: var(--muted); }
+.handoff-receipt-status:empty { margin: 0; }
+.code-migration-panel:has(#handoffImportReceipt) .code-mig-actions { position: static; }
+@media (max-width: 600px) {
+  .handoff-receipt { padding: .7rem; }
+  .handoff-receipt-ids { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
 /* 診前單:值班時的身分與班表變動(2026-12-11,功能先上線,樣式交給 Codex 再整理) */
 .ps-card.is-cancelled .ps-title strong { text-decoration: line-through; text-decoration-thickness: 1px; }
 .ps-card.is-cancelled > :not(.ps-status-tag):not(.ps-row1):not(.ps-actions) { opacity: .55; }
