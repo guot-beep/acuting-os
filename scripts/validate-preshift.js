@@ -205,7 +205,23 @@ check("尾端 Provider 收起時，前面的臨床片段與間隔不變", Brief.
 check("原始來源保留重複文字與臨床混合行", Brief.fullSource({referralOrSupervisorQuestion: projectionInput}).split("Ask about current symptoms.").length === 3 && Brief.fullSource({referralOrSupervisorQuestion: projectionInput}).includes(mixedLine));
 check("警示保留在重點之前，依據收在可展開區，病例不被改寫", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Clinical highlights") && /cb-evidence-sources[\s\S]*安全旗標/.test(brief) && JSON.stringify(fictional) === originalFictional);
 check("辨證與實際配穴保留原始關係，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));
-check("治療思路標原記日期，西醫診斷保留原記評估", /Treatment reasoning[\s\S]*datetime="2026-01-03"[\s\S]*Demo treatment principle/.test(brief) && /Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(brief));
+const atAGlance = brief.split('<div data-cb-record>')[0];
+check("同一次就診日期只在病例重點標一次，治療思路與西醫評估仍可讀",
+  /Clinical highlights[^\n]*datetime="2026-01-03"/.test(atAGlance)
+  && (atAGlance.match(/datetime="2026-01-03"/g) || []).length === 1
+  && /Treatment reasoning[\s\S]*Demo treatment principle/.test(atAGlance)
+  && /Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(atAGlance));
+check("不同就診的方藥仍各有日期", ["2026-01-01", "2026-01-02"].every((date) =>
+  (atAGlance.match(new RegExp(`datetime="${date}"`, "g")) || []).length === 1));
+const herbalOriginal = "Herbs Rx (CPT 1000 Herbal Medicine billed):\nFixture herb 12 (unit unspecified)\nCPT: 1000\nFictional instructions\nCPT 1000 — treatment note follows.";
+const herbalNote = Object.freeze({visitDate:"2026-01-03", formulaHerbs:herbalOriginal});
+const herbalView = Brief.render(Brief.build({id:"case.synthetic-billing", soapNotes:[herbalNote]}, {}, P), {includeHistory:false});
+check("方藥速查折疊計費，保留臨床括號、服法與不明確的混合句",
+  Brief.herbalReading(herbalOriginal) === "Herbs Rx:\nFixture herb 12 (unit unspecified)\nFictional instructions\nCPT 1000 — treatment note follows."
+  && /Fictional instructions[\s\S]*<details class="cb-full" data-cb-original>/.test(herbalView)
+  && !herbalView.split('<details class="cb-full" data-cb-original>')[0].includes("Herbal Medicine billed"));
+check("方藥與 SOAP 原文逐字保留", herbalView.includes(herbalOriginal)
+  && Brief.fullSource(herbalNote).includes(herbalOriginal) && herbalNote.formulaHerbs === herbalOriginal);
 const setsOnly = brief.split('class="cb-acupuncture-points"')[1].split('data-cb-original')[0];
 check("配穴逐組按原順序、保留未對應項目與跨組重複；解析綁正確組", [1,2,3,4].every((n,i,a) => setsOnly.indexOf(`Set ${n}`) > (i ? setsOnly.indexOf(`Set ${a[i-1]}`) : -1)) && setsOnly.includes("&lt;unknown&gt;") && (setsOnly.match(/>A<\/span>/g) || []).length === 2 && /Set 2[\s\S]*Set two reasoning[\s\S]*Set 3/.test(setsOnly));
 check("反證引用、翻譯待補、已署名督導與待核資料保留；無來源督導不呈現", ["2026-01-03.subjective", "Translation pending", "Attributed teaching", "Disputed original note"].every((part) => brief.includes(part)) && !brief.includes("Unattributed teaching"));
@@ -306,7 +322,7 @@ check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:ra
   check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view\)/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
   check("列印使用速查並還原各病例原文的展開狀態", /\.ps-card details\[open\]/.test(uiSrc) && /d\.open = false/.test(uiSrc) && /d\.open=open/.test(uiSrc));
   check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
-  check("診前單用穴標明為前次紀錄並保留日期，排除同日治療", /Prior acupuncture[\s\S]*datetime="2026-01-03"/.test(brief) && !brief.includes("SAME DAY"));
+  check("診前單用穴標明為前次紀錄，病例重點標日期，排除同日治療", /Clinical highlights[^\n]*datetime="2026-01-03"/.test(brief) && brief.includes("Prior acupuncture") && !brief.includes("SAME DAY"));
 }
 // ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
 const ES = CS.emptyCaseSections;

@@ -88,7 +88,7 @@
   }
   const row = (en, zh, value) => has(value) ? `<div class="cb-row"><dt>${label(en,zh)}</dt><dd><div class="cb-original">${esc(text(value))}</div></dd></div>` : "";
   const dateMark = (note) => note?.visitDate ? `<time class="cb-date" datetime="${esc(note.visitDate)}">${esc(note.visitDate)}</time>` : "";
-  const section = (en, zh, body, note) => body ? `<section class="cb-section"><h4>${label(en,zh)}${dateMark(note)}</h4>${body}</section>` : "";
+  const section = (en, zh, body, stamp = "") => body || stamp ? `<section class="cb-section"><h4>${label(en,zh)}${stamp}</h4>${body}</section>` : "";
   const uniqueValues = (value, against) => arr(value).filter((item) =>
     !arr(against).some((other) => text(other).trim() === text(item).trim()));
   const sameText = (a, b) => has(a) && text(a).trim() === text(b).trim();
@@ -127,6 +127,18 @@
       visible.push(content);
     }
     return {text: metadata.length || duplicateLines.length ? visible.join("\n").trim() : original, metadata, duplicateLines};
+  }
+
+  function herbalReading(value) {
+    if (typeof value !== "string") return value;
+    // Keep clinical text around a self-contained billing notice.
+    const herbalBilling = String.raw`(?:CPT\s*[:：]?\s*\d{4,5}(?:\s+Herbal Medicine(?:\s+billed)?)?|Herbal Medicine\s+billed|Billing\s*[:：]\s*\d{4,5})`;
+    const inlineBilling = new RegExp(`[ \\t]*\\(${herbalBilling}\\)`, "gi");
+    const wholeLineBilling = new RegExp(`^${herbalBilling}[.:：]?$`, "i");
+    return value.split(/(?<=\n)/).filter((line) => {
+      const part = line.trim();
+      return !wholeLineBilling.test(part) && readingMetadata(part)?.kind !== "billing";
+    }).map((line) => line.replace(inlineBilling, "")).join("");
   }
 
   function symptomRow(value) {
@@ -214,7 +226,7 @@
     </article>`;
   }
 
-  function tcmHtml(v, o) {
+  function tcmHtml(v, o, visitStamp) {
     const n = v.tcm || {}, c = v.item;
     const notePatterns = arr(n.tcmPatternSelections).map((p) => o.patternName?.(p.patternId) || p.patternId).filter(Boolean);
     const shown = [n.tcmPattern, ...notePatterns];
@@ -229,27 +241,28 @@
     const detail = learning.filter((e) => e.section !== "tcm.candidate");
     if (!stored && !context && !learning.length) return "";
     return `<section class="cb-section cb-tcm" aria-label="TCM diagnosis 中醫辨證">
-      <h4>${label("TCM diagnosis", "中醫辨證")}${dateMark(v.tcm)}</h4>
+      <h4>${label("TCM diagnosis", "中醫辨證")}${visitStamp(v.tcm)}</h4>
       ${stored ? `<dl data-source="recorded">${stored}</dl>` : ""}
       ${context ? `<dl class="cb-case-context">${context}</dl>` : ""}
-      ${learning.length ? `<div class="cb-tcm-learning"><h5>${label("AI differentiation", "AI 辨證")}${dateMark(v.tcmLearningVisit)}</h5>
+      ${learning.length ? `<div class="cb-tcm-learning"><h5>${label("AI differentiation", "AI 辨證")}${visitStamp(v.tcmLearningVisit)}</h5>
         ${candidates.map((e) => learningEntry(e, true)).join("")}
         ${detail.length ? `<details class="cb-full"><summary>${label("Root & branch and differentiation", "本標與鑑別")}</summary>${detail.map((e) => learningEntry(e)).join("")}</details>` : ""}
       </div>` : ""}
     </section>`;
   }
-  function reasoningHtml(v) {
+  function reasoningHtml(v, visitStamp) {
     const reason = v.reasoning || {}, last = v.last || {};
     const clinical = row("Treatment principle", "原記治則", reason.treatmentPrinciple) +
       row("Pathogenesis", "原記病機", reason.pathomechanism);
     const plan = row("Plan", "原記計畫", last.plan) + row("Advice", "原記醫囑", last.advice) +
       row("If ineffective", "若無效原記備案", last.ifIneffectivePlan);
     const learning = arr(v.learningByVisit.get(v.tcmLearningVisit)).filter((e) => isTcmLearning(e) && isReasoning(e));
+    const stamp = clinical ? visitStamp(v.reasoning) : "";
     return section("Treatment reasoning", "治療思路",
       (clinical ? `<dl data-source="recorded">${clinical}</dl>` : "") +
-      (plan ? `<details class="cb-full"><summary>${label("Plan & advice", "計畫與醫囑")}${dateMark(v.last)}</summary><dl data-source="recorded">${plan}</dl></details>` : "") +
-      (learning.length ? `<details class="cb-full"><summary>${label("AI reasoning", "AI 治療思路")}${dateMark(v.tcmLearningVisit)}</summary>${learning.map((entry) => learningEntry(entry)).join("")}</details>` : ""),
-      v.reasoning);
+      (plan ? `<details class="cb-full"><summary>${label("Plan & advice", "計畫與醫囑")}</summary><dl data-source="recorded">${plan}</dl></details>` : "") +
+      (learning.length ? `<details class="cb-full"><summary>${label("AI reasoning", "AI 治療思路")}${visitStamp(v.tcmLearningVisit)}</summary>${learning.map((entry) => learningEntry(entry)).join("")}</details>` : ""),
+      stamp);
   }
   function acupunctureHtml(note, _P, options = {}) {
     const values = has(note?.pointsUsed) ? String(note.pointsUsed) : "";
@@ -284,7 +297,7 @@
       row("Documented modalities", "原記外治項目", note.modalitiesPerformed),
     ].join("") : "";
     return `<section class="cb-acupuncture cb-section" tabindex="-1" aria-label="Latest acupuncture 最近針灸用穴">
-      <h4>${options.prior ? label("Prior acupuncture", "前次用穴") : label("Latest acupuncture", "最近用穴")}${dateMark(note)}</h4>
+      <h4>${options.prior ? label("Prior acupuncture", "前次用穴") : label("Latest acupuncture", "最近用穴")}${(options.visitStamp || dateMark)(note)}</h4>
       ${values ? `<div data-source="recorded">
         ${options.showPrinciple ? `<dl>${row("Treatment principle for this visit", "該次原記治則",note.treatmentPrinciple)}</dl>` : ""}
         <div class="cb-acupuncture-points">${points || `<div class="cb-original">${esc(values)}</div>`}</div>
@@ -309,9 +322,24 @@
   function render(v, options) {
     const o = options || {}, c = v.item, n = v.last || {}, s = v.summary, D = s.drafts, P = v.P;
     const metricRows = arr(n.outcomeMetrics).filter((m) => has(m.valueNumber)).map((m) => row(o.metricLabel ? o.metricLabel(m.metricId) : m.metricId,"",[m.valueNumber,m.unit].filter(has).join(" "))).join("");
-    const herbalRecord = (visit, unverified = false) => visit ? `<div class="cb-herbal-record">
-      <div class="cb-metadata">${dateMark(visit)} ${unverified ? label("Issuance unverified", "未確認開立") : label("Prior record · Current use unknown", "歷史紀錄 · 服用未確認")}</div>
-      <div class="cb-original">${esc(text(visit.formulaHerbs || [...arr(visit.formulaLinks), ...arr(visit.herbLinks)]))}</div></div>` : "";
+    const datedVisits = new Set([v.last]);
+    const visitStamp = (visit) => {
+      if (!visit?.visitDate || visit === v.last) return "";
+      if (datedVisits.has(visit)) {
+        return `<span class="cb-date" title="${esc(visit.visitDate)}">${label("Earlier visit", "較早就診")}</span>`;
+      }
+      datedVisits.add(visit);
+      return dateMark(visit);
+    };
+    const herbalRecord = (visit, unverified = false) => {
+      if (!visit) return "";
+      const original = text(visit.formulaHerbs || [...arr(visit.formulaLinks), ...arr(visit.herbLinks)]);
+      const reading = herbalReading(original);
+      const source = reading === original ? "" : `<details class="cb-full" data-cb-original><summary>${label("Source record", "原文")}</summary><div class="cb-original">${esc(original)}</div></details>`;
+      return `<div class="cb-herbal-record">
+        <div class="cb-metadata">${visitStamp(visit)} ${unverified ? label("Issuance unverified", "未確認開立") : label("Prior record · Current use unknown", "歷史紀錄 · 服用未確認")}</div>
+        ${has(reading) ? `<div class="cb-original">${esc(reading)}</div>` : ""}${source}</div>`;
+    };
     const quick = s.quick;
     const asks = (quick?.ask || D.ask).filter((a) => a.kind !== "preceptor" && !String(a.source || "").includes("下次計畫"));
     const isPriority = (a) => a.level === "high" || a.level === "flag" || a.kind === "ask_meds";
@@ -339,7 +367,7 @@
     const biomedical = row("Case diagnoses","病例西醫診斷",c.westernConditions) +
       row("Visit diagnosis","就診診斷",uniqueValues(n.westernConditionLinks, c.westernConditions));
     const assessment = has(n.assessment) ? `<details class="cb-full"><summary>${label("Original SOAP assessment", "原記 SOAP 評估")}</summary>
-      <div data-source="recorded">${dateMark(v.last)}<p class="cb-original">${esc(n.assessment)}</p></div></details>` : "";
+      <div data-source="recorded"><p class="cb-original">${esc(n.assessment)}</p></div></details>` : "";
     const interview = arr(v.learningByVisit.get(v.last)).filter((e) => ["ask.must", "ask.if_time", "ask.preceptor"].includes(e.section));
     const priorityQuestions = interview.filter((e) => e.section === "ask.must");
     const optionalQuestions = interview.filter((e) => e.section !== "ask.must");
@@ -360,15 +388,15 @@
         ${o.fullRecordAction || `<button type="button" class="ghost" data-cb-set="full" aria-pressed="false">${label("History", "歷程")}</button>`}
       </div>
       ${safety}
-      ${section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", v.last)}
+      ${section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", dateMark(v.last))}
       <div class="cb-tcm-core">
-        ${tcmHtml(v,o)}
-        ${acupunctureHtml(v.acupuncture,P,{ ...o, showPrinciple: v.acupuncture !== v.reasoning, acuLearning: v.learningByVisit.get(v.acupuncture), prior: v.before })}
+        ${tcmHtml(v, o, visitStamp)}
+        ${acupunctureHtml(v.acupuncture,P,{ ...o, visitStamp, showPrinciple: v.acupuncture !== v.reasoning, acuLearning: v.learningByVisit.get(v.acupuncture), prior: v.before })}
       </div>
       ${section("Biomedical diagnosis", "西醫診斷", (biomedical ? `<dl>${biomedical}</dl>` : "") + assessment)}
-      ${reasoningHtml(v)}
+      ${reasoningHtml(v, visitStamp)}
       ${section("Herbs", "方藥", herbalRecord(v.rx) + herbalRecord(v.unverifiedRx,true))}
-      ${section("Treatment response", "治療反應", (progress ? `<dl>${progress}</dl>` : "") + (o.prepostView && v.last ? o.prepostView(v.last) : ""), v.last)}
+      ${section("Treatment response", "治療反應", (progress ? `<dl>${progress}</dl>` : "") + (o.prepostView && v.last ? o.prepostView(v.last) : ""))}
       ${section("Follow-up", "下次追蹤", followup)}
       <div data-cb-extra>
         ${section("History & examination","病史與檢查",(background || objective ? `<dl>${background}${objective}</dl>` : "") + (o.examView && v.last ? o.examView(v.last) : ""))}
@@ -411,7 +439,7 @@
       return duplicate ? {...r,dupOf:r.caseId,caseId:""} : r;
     });
   }
-  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,isVisitDate,readingProjection,latestRecordedDate,reviewSchedule,resolveScheduleRows};
+  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,isVisitDate,readingProjection,herbalReading,latestRecordedDate,reviewSchedule,resolveScheduleRows};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AcuTingClinicalBriefUI = api;
 })(typeof window !== "undefined" ? window : globalThis);
