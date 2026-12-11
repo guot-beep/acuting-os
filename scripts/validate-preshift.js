@@ -319,10 +319,13 @@ check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:ra
   check("上次看診只取醫師名字(Provider: … · Location: … → 名字)", sp.quick.provider === "Dr. Fictional", sp.quick.provider);
   const fresh = P.summarizeCase({ id: "c.new", chiefComplaint: "虛構腰痛", soapNotes: [] }, { today: D });
   check("初診:沒有上次治療、主要症狀用主訴", fresh.quick.treatment === null && fresh.quick.symptoms.cc === "虛構腰痛");
-  check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view\)/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
+  check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view,/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
   check("列印使用速查並還原各病例原文的展開狀態", /\.ps-card details\[open\]/.test(uiSrc) && /d\.open = false/.test(uiSrc) && /d\.open=open/.test(uiSrc));
   check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
-  check("診前單用穴標明為前次紀錄，病例重點標日期，排除同日治療", /Clinical highlights[^\n]*datetime="2026-01-03"/.test(brief) && brief.includes("Prior acupuncture") && !brief.includes("SAME DAY"));
+  const preshiftBrief = Brief.render(view, {latestDateInHeader:true}).split('<div data-cb-record>')[0];
+  check("診前單沿用頁首上次就診日期，摘要不重印並保留較早紀錄日期", uiSrc.includes("latestDateInHeader: s.lastVisit === view.last?.visitDate")
+    && !preshiftBrief.includes('datetime="2026-01-03"') && preshiftBrief.includes('datetime="2026-01-01"')
+    && preshiftBrief.includes("Prior acupuncture") && !preshiftBrief.includes("SAME DAY"));
 }
 // ── 病例頁空區塊收成一行(2026-12-01 Ting「Hide empty sections」)──
 const ES = CS.emptyCaseSections;

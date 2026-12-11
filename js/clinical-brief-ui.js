@@ -388,7 +388,7 @@
         ${o.fullRecordAction || `<button type="button" class="ghost" data-cb-set="full" aria-pressed="false">${label("History", "歷程")}</button>`}
       </div>
       ${safety}
-      ${section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", dateMark(v.last))}
+      ${section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", o.latestDateInHeader ? "" : dateMark(v.last))}
       <div class="cb-tcm-core">
         ${tcmHtml(v, o, visitStamp)}
         ${acupunctureHtml(v.acupuncture,P,{ ...o, visitStamp, showPrinciple: v.acupuncture !== v.reasoning, acuLearning: v.learningByVisit.get(v.acupuncture), prior: v.before })}

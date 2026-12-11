@@ -107,7 +107,7 @@
         <button type="button" class="ghost" data-ps-acupuncture>最近用穴 · Points</button>
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例 · Case</button>
       </div>
-      ${clinicalBriefHtml(view)}
+      ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate})}
       ${dayVisits.length ? `<h4 class="ps-current-visit">Selected-day visits · ${esc(date)} 當日紀錄</h4>` : ""}
       ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}${AcuTingClinicalBriefUI.fullSource(n)}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">前後分數 / 編輯 ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button>`).join("")}
       <div class="ps-actions">
