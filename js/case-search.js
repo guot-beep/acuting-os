@@ -415,6 +415,60 @@
     return cases.map((c) => (byCase.has(c.id) ? Object.assign({}, c, { displayCode: byCase.get(c.id) }) : c));
   }
 
+  // ---- 診前單上的兩個身分操作(2026-12-11 Ting:「preshift 要開放可以更改的空間,讓我看到病人之後可以改 A M W」
+  //      「或是添加新病人」;「結束後我一樣會讓 ChatGPT 整合病歷給你,只是值班的時候可以先預覽」)----
+  // 值班時沒有人審第二眼,所以這兩條路比批次面板嚴:族群字母只收 A/B/W/M、跟別的病人同代號直接擋
+  // (交接檔可以只寫顯示代號來對病人,同代號兩位就對不到 —— 12/08 撞名的規則是改用名字前兩個字母)。
+  const NEW_PATIENT_SITES = ["external", "bastyr", "home"];   // 活動義診有自己的流水號,不從這裡建
+  const NEW_PATIENT_PLACEHOLDER_TITLE = "New patient — chief complaint pending";
+  const NEW_PATIENT_SEXES = ["", "F", "M", "Other"];
+  function codeOwners(cases, code, exceptKey) {
+    return groupCasesByPatient(cases).filter((p) => p.key !== exceptKey && arr(p.cases).some((c) => normalizeDisplayCode(c.displayCode) === code));
+  }
+  function strictCodeErrors(cases, code, exceptKey) {
+    const parsed = parseDisplayCode(code);
+    if (!parsed) return ["顯示代號格式:族群字母 + 名姓縮寫,例 AQZ(只用字母,2–5 個)"];
+    if (!ETHNICITY_LETTERS[parsed.ethnicityLetter]) return [`開頭字母只能是 A / B / W / M(現在是 ${parsed.ethnicityLetter})`];
+    const owners = codeOwners(cases, parsed.code, exceptKey);
+    if (owners.length) return [`${parsed.code} 已經有人用(${owners.map((p) => p.patientCode || "無編號").join("、")});照撞名規則改用名字前兩個字母,例 A + XI + Q = AXIQ`];
+    return [];
+  }
+  // 新病人:只建病人(顯示代號 + 永久編號由畫面那邊產生),沒有 SOAP。主訴留空就放佔位標題,
+  // 診後匯入時要手動換成真正的主訴(匯入只補空白欄位,不會改標題)。
+  function planNewPatient(cases, input) {
+    const i = input || {};
+    const code = normalizeDisplayCode(str(i.displayCode).replace(/[\s.-]+/g, ""));
+    const sex = str(i.sex).trim();
+    const site = str(i.clinicSite).trim() || "external";
+    const title = str(i.caseTitle).trim();
+    const errors = [];
+    if (!code) errors.push("要填顯示代號(族群字母 + 名姓縮寫)");
+    else errors.push(...strictCodeErrors(cases, code, null));
+    if (!NEW_PATIENT_SEXES.includes(sex)) errors.push("性別只能留空、F、M 或 Other");
+    if (!NEW_PATIENT_SITES.includes(site)) errors.push("看診地點只能是外部診所、Bastyr 或自家");
+    return {
+      ok: !errors.length, errors,
+      fields: { displayCode: code, sex, clinicSite: site, caseTitle: title || NEW_PATIENT_PLACEHOLDER_TITLE, placeholderTitle: !title },
+    };
+  }
+  // 改一位病人的顯示代號(用他任一個病例 id 指到這位病人;他所有病例一起改,病人編號不動)。
+  function planPatientDisplayCode(cases, caseId, code) {
+    const patient = groupCasesByPatient(cases).find((p) => arr(p.cases).some((c) => c.id === caseId));
+    if (!patient) return { ok: false, errors: ["找不到這個病例(可能還沒同步)"], plan: null };
+    const next = normalizeDisplayCode(str(code).replace(/[\s.-]+/g, ""));
+    if (!next) return { ok: false, errors: ["要填顯示代號(族群字母 + 名姓縮寫)"], plan: null };
+    if (next === patient.displayCode && arr(patient.cases).every((c) => normalizeDisplayCode(c.displayCode) === next)) {
+      return { ok: false, unchanged: true, errors: ["代號沒有變"], plan: null };
+    }
+    const errors = strictCodeErrors(cases, next, patient.key);
+    if (errors.length) return { ok: false, errors, plan: null };
+    const plan = planDisplayCodes(cases, { [patient.key]: next });
+    const row = plan.rows.find((r) => r.key === patient.key);
+    // planDisplayCodes 只在「跟目前主要代號不同」時才算變更;病人底下有幾個病例代號不一致時,這裡補齊全部病例
+    if (row.status !== "ok") { row.status = "ok"; row.newCode = next; plan.changes = [row]; plan.blocked = 0; }
+    return { ok: true, errors: [], from: patient.displayCode, to: next, patientCode: patient.patientCode, caseIds: row.caseIds, plan };
+  }
+
   // 病例頁哪幾區是空的(2026-12-01 Ting:「Hide empty sections」)。實測 55 個病例:成效追蹤 54 空、用藥 52 空、
   // 環境暴露 55 空、心得 55 空 —— 每個病例頁都畫四個「尚未記錄」大區塊,中位數頁長 5,700 px。
   // 空的區塊收成一行「尚未記錄:+ 用藥 · + 暴露 · 成效追蹤 · 心得」,不是消失:
@@ -439,6 +493,7 @@
     caseLabel, caseLabelText,
     groupCasesByPatient, searchPatients, patientPassesFilters, sortPatients, buildPatientList, suggestCategories,
     tokenize, daysBetween, isUntagged, planDisplayCodes, applyDisplayCodes,
+    planNewPatient, planPatientDisplayCode, NEW_PATIENT_SITES, NEW_PATIENT_PLACEHOLDER_TITLE,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingCaseSearch = api;

@@ -232,7 +232,7 @@ check("來源病例或日期不一致的學習項目不投到病歷上", ["caseI
 check("共用摘要提供三層閱讀，完整原文進階揭露", ["quick","clinical","full"].every((mode) => brief.includes(`data-cb-set="${mode}"`)) && /data-cb-record/.test(brief));
 check("保留四組與重複穴位、分數零、完整評估並逸出原文", brief.includes("Set 1: A\nSet 2: B\nSet 3: A\nSet 4: &lt;unknown&gt;") && brief.includes("0 /10") && brief.includes("A".repeat(250)) && !brief.includes("<unknown>"));
 check("列印展開原文並恢復畫面；兩種列印入口共用瀏覽器事件", /beforeprint/.test(uiSrc) && /afterprint/.test(uiSrc) && /window\.print\(\)/.test(uiSrc));
-check("只有今天才標「下一位」(第一位還沒勾完成的)", /date === today\(\) \? \(\(entries\.find\(\(e\) => !e\.done\)/.test(uiSrc));
+check("只有今天才標「下一位」(第一位還沒勾完成、也沒取消/沒來的)", /date === today\(\) \? \(\(active\.find\(\(e\) => !e\.done\)/.test(uiSrc));
 
 // ── 4c. 貼上排程(Claude 給日期 + 時間 + 代號 → 她貼上 → 預覽 → 加入)。全部虛構代號 ──
 const schedCases = [
@@ -381,6 +381,43 @@ const ioBad = fakeIo("{not json");
 const stBad = P.makeStore(ioBad);
 check("壞 JSON → 讀不到、不寫", stBad.load() === null && !stBad.apply((x) => x).ok && ioBad.writes === 0);
 
+// ── 5b. 班表當天的變動(2026-12-11):取消 / 沒來 留著可恢復、改到別天、計數只算還在的人 ──
+{
+  let x = P.emptyData();
+  x = P.addEntry(x, D, "case.s1", "09:00", NOW, newId);
+  x = P.addEntry(x, D, "case.s2", "10:00", NOW, newId);
+  x = P.addNote(x, { caseId: "case.s2", date: D, text: "心得一則" }, NOW, newId);
+  const [s1, s2] = P.dayEntries(x, D);
+  const c1 = P.setStatus(x, D, s1.id, "cancelled", "2026-01-05T08:00:00.000Z");
+  const e1 = P.dayEntries(c1, D).find((e) => e.id === s1.id);
+  check("取消:那一列還在、狀態與時間戳都記下", P.dayEntries(c1, D).length === 2 && e1.status === "cancelled" && e1.statusAt === "2026-01-05T08:00:00.000Z" && e1.time === "09:00");
+  check("取消:activeEntries 不算它", P.activeEntries(P.dayEntries(c1, D)).map((e) => e.caseId).join() === "case.s2");
+  check("取消:不改輸入那本", P.dayEntries(x, D)[0].status === "");
+  const r1 = P.setStatus(c1, D, s1.id, "", NOW);
+  check("恢復:狀態與時間戳清空,時間不動", P.dayEntries(r1, D)[0].status === "" && P.dayEntries(r1, D)[0].statusAt === "" && P.dayEntries(r1, D)[0].time === "09:00");
+  const dn = P.setDone(x, D, s1.id, true, NOW);
+  const ns = P.setStatus(dn, D, s1.id, "noshow", NOW);
+  check("已勾完成再標沒來 → 完成被清掉(不會同時完成又沒來)", P.dayEntries(ns, D)[0].done === false && P.dayEntries(ns, D)[0].doneAt === "" && P.dayEntries(ns, D)[0].status === "noshow");
+  check("標了取消的不能直接勾完成(要先恢復)", throws(() => P.setDone(c1, D, s1.id, true, NOW)));
+  check("不認得的狀態 → 拒絕", throws(() => P.setStatus(x, D, s1.id, "deleted", NOW)));
+  check("不在名單上的列 → 拒絕", throws(() => P.setStatus(x, D, "ps.nope", "cancelled", NOW)));
+  check("normalize 保留合法狀態、丟掉不認得的狀態", P.normalize(JSON.parse(JSON.stringify(c1))).days[D].entries.find((e) => e.id === s1.id).status === "cancelled"
+    && P.normalize({ days: { [D]: { entries: [{ id: "a", caseId: "b", status: "weird" }] } } }).days[D].entries[0].status === "");
+  check("normalize:同時 done 又有狀態的壞資料 → 以完成為準、狀態清掉", P.normalize({ days: { [D]: { entries: [{ id: "a", caseId: "b", done: true, doneAt: NOW, status: "noshow" }] } } }).days[D].entries[0].status === "");
+  check("舊資料沒有 status 欄 → 讀成空字串(還在名單上)", P.normalize({ days: { [D]: { entries: [{ id: "a", caseId: "b", time: "09:00" }] } } }).days[D].entries[0].status === "");
+  const D2 = "2026-01-07";
+  const mv = P.moveEntry(x, D, s2.id, D2, "", NOW, newId);
+  check("改到別天:這天少一列、那天多一列、時間沒填就沿用原本的", P.dayEntries(mv, D).length === 1 && P.dayEntries(mv, D2).length === 1 && P.dayEntries(mv, D2)[0].caseId === "case.s2" && P.dayEntries(mv, D2)[0].time === "10:00");
+  check("改到別天:心得跟著病例,一則都沒少", P.caseNotes(mv, "case.s2").length === 1);
+  const mv2 = P.moveEntry(x, D, s2.id, D2, "15:30", NOW, newId);
+  check("改到別天:有填時間就用新時間", P.dayEntries(mv2, D2)[0].time === "15:30");
+  const pre = P.addEntry(x, D2, "case.s2", "08:00", NOW, newId);
+  const mv3 = P.moveEntry(pre, D, s2.id, D2, "11:00", NOW, newId);
+  check("改到別天:那天已經有這位 → 只更新時間,不多一列", P.dayEntries(mv3, D2).length === 1 && P.dayEntries(mv3, D2)[0].time === "11:00");
+  check("改到別天:同一天 / 日期錯 / 時間錯 → 拒絕", throws(() => P.moveEntry(x, D, s2.id, D, "", NOW, newId)) && throws(() => P.moveEntry(x, D, s2.id, "2026/1/7", "", NOW, newId)) && throws(() => P.moveEntry(x, D, s2.id, D2, "25:00", NOW, newId)));
+  check("STATUSES 只有取消與沒來", Object.keys(P.STATUSES).join() === "cancelled,noshow");
+}
+
 // ── 6. 接線 ──
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = read("index.html");
@@ -392,6 +429,14 @@ check("router 白名單有 preshift", /WORKSPACES\s*=\s*\[[^\]]*"preshift"/.test
 const app = read("app.js");
 check("病例頁畫心得", app.includes("AcuTingPreshiftUI.caseNotesHtml(item)"));
 check("病例頁接線", app.includes("AcuTingPreshiftUI.wireCase(caseDetail)"));
+{
+  const ui = read("js/preshift-ui.js");
+  check("診前單只經過 AcuTingCaseWrite 寫病例(畫面這支不直接指派 clinicalCases)", ui.includes("window.AcuTingCaseWrite") && !/clinicalCases\s*=[^=]/.test(ui));
+  check("app.js 提供 AcuTingCaseWrite 的兩個函式,且都走 persist 失敗退回", /window\.AcuTingCaseWrite = \{[\s\S]*createNewPatient\(input\)[\s\S]*setPatientDisplayCode\(caseId, code\)/.test(app)
+    && (app.match(/if \(!persistClinicalCases\(\)\) \{\s*clinicalCases = snapshot;\s*return \{ ok: false/g) || []).length === 2);
+  check("新病人與改代號都用 case-search 的嚴格檢查(不是批次面板的只警告)", app.includes("S.planNewPatient(clinicalCases, input)") && app.includes("S.planPatientDisplayCode(clinicalCases, caseId, code)"));
+  check("診前單計數 / 下一位只算還在的人", ui.includes("P.activeEntries(entries)") && /const nextId = [^\n]*active\.find/.test(ui));
+}
 check("worker:acuting-preshift-v1 不可 DELETE", /PROTECTED_KEYS[\s\S]{0,300}"acuting-preshift-v1"/.test(read("src/clinical-handler.mjs")));
 check("STORAGE_KEY", P.STORAGE_KEY === "acuting-preshift-v1");
 const ui = read("js/preshift-ui.js");

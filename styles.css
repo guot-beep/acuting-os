@@ -9324,3 +9324,23 @@ details.soap-previous-visit { display: block; }
 .ps-export [hidden] { display: none; }
 .case-visit-outcome { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
 .ps-review > summary { cursor: pointer; font-weight: 650; }
+
+/* 診前單:值班時的身分與班表變動(2026-12-11,功能先上線,樣式交給 Codex 再整理) */
+.ps-card.is-cancelled .ps-title strong { text-decoration: line-through; text-decoration-thickness: 1px; }
+.ps-card.is-cancelled > :not(.ps-status-tag):not(.ps-row1):not(.ps-actions) { opacity: .55; }
+.ps-status-tag { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .6rem; color: var(--warn); font-weight: 650; }
+.ps-recode-btn { margin-left: auto; min-height: 36px; font-size: .85rem; }
+.ps-recode, .ps-move { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .6rem 0; padding: .6rem; border: 1px solid var(--line); border-radius: 8px; }
+.ps-recode small, .ps-move small { flex-basis: 100%; color: var(--muted); }
+.ps-recode input[type="text"] { width: 7rem; text-transform: uppercase; }
+.ps-letter-btn { min-width: 44px; min-height: 44px; font-weight: 700; }
+.ps-letter-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--paper); }
+.ps-newpt { margin: .8rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: 8px; }
+.ps-newpt h5 { margin: 0 0 .3rem; font-size: 1rem; }
+.ps-newpt-letters { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .5rem 0; border: 1px solid var(--line); }
+.ps-newpt-letters label { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
+.ps-newpt-row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: end; }
+.ps-newpt-row label { display: grid; gap: .2rem; font-size: .85rem; }
+.ps-newpt-row #psNpInitials { width: 6rem; text-transform: uppercase; }
+.ps-newpt-title { flex: 1 1 16rem; }
+.ps-newpt-preview { margin: .5rem 0; }
