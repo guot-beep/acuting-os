@@ -10008,6 +10008,37 @@ function handoffReceiptHtml(receipt) {
   </section>`;
 }
 
+const HANDOFF_REVIEW_LABELS = {
+  blocked: "已阻擋",
+  identity: "核對身分",
+  attention: "其他待核對",
+  ready: "一般待寫入",
+  skipped: "略過或未勾選",
+};
+
+function handoffReviewStatus(row, item) {
+  if (["needs_code", "ambiguous", "code_not_found"].includes(row.status)) return "identity";
+  if (row.errors.length) return "blocked";
+  if (row.status === "new_patient" || row.targetChoices.length > 1) return "identity";
+  if (row.sameDate || row.warnings.length || row.newFlags.length || (item?.note && !row.visitDate)) return "attention";
+  return row.include || row.learning?.apply ? "ready" : "skipped";
+}
+
+function layoutHandoffReview(panel) {
+  const review = panel.querySelector("[data-ho-review-group]");
+  const routine = panel.querySelector("[data-ho-routine-group]");
+  if (!review || !routine) return;
+  for (const row of panel.querySelectorAll("[data-ho-review-priority]")) {
+    const target = row.dataset.hoReviewPriority === "exception" ? review : routine;
+    // 等焦點離開才移動，避免打代號或核對候選時跳到另一組。
+    if (row.parentElement !== target && !row.contains(document.activeElement)) target.append(row);
+  }
+  panel.querySelector("[data-ho-review-empty]").hidden = review.childElementCount > 0;
+  const details = panel.querySelector("[data-ho-routine-details]");
+  details.hidden = routine.childElementCount === 0 && !details.contains(document.activeElement);
+  panel.querySelector("[data-ho-show-all]").textContent = `查看全部 · ${routine.childElementCount} 筆一般項目`;
+}
+
 function renderHandoffPanel() {
   const panel = document.getElementById("handoffPanel");
   if (!panel) return;
@@ -10026,15 +10057,21 @@ function renderHandoffPanel() {
     ${learning?.error ? '<p class="code-mig-status is-error" role="alert">學習層未寫入。可重新匯入同一份交接檔補寫。</p>' : ""}
     ${learning?.messages.length ? `<div class="code-mig-result"><strong>學習層匯入結果</strong>
       <ul>${learning.messages.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : ""}
-    <p class="code-mig-note">只會<b>新增</b> SOAP;既有病例的欄位不改,只補空白(每筆可取消)。交接檔的代號只是候選,在系統裡找到才接上;
-      沒代號的病人:是既有病人就填他的病人編號(或唯一的顯示代號);新病人填顯示代號(例 <code>AQZ</code>),再勾「建立新病人」—— 系統會給他一個永久編號。同一天已有 SOAP 的預設不匯。</p>
-    <p class="handoff-review-counts cb-source" data-ho-review role="status"></p>
-    <div class="handoff-rows">${items.map((it) => {
+    <details class="handoff-rules"><summary>匯入規則 <span lang="en">Import rules</span></summary>
+      <p class="code-mig-note">只會<b>新增</b> SOAP；病例的空白欄位可逐筆選擇是否補上。既有病人請核對病人編號或唯一的顯示代號。
+        新病人填顯示代號，再確認建立，永久編號由系統產生。同一天已有 SOAP 的紀錄預設略過。</p>
+    </details>
+    <dl class="handoff-review-counts" data-ho-review aria-label="匯入批次核對"></dl>
+    <section class="handoff-review-group" aria-labelledby="handoffReviewHeading">
+      <h3 class="handoff-review-heading" id="handoffReviewHeading">需我處理 <span lang="en">Review needed</span></h3>
+      <p class="handoff-review-empty" data-ho-review-empty hidden>這批沒有需人工核對的項目。</p>
+      <div class="handoff-rows" data-ho-review-group>${items.map((it) => {
       const d = it.display || {};
       return `
       <div class="handoff-row" data-ho-row="${escapeAttribute(it.ref)}">
         <div class="handoff-what">
           <strong>${escapeHtml(d.label || it.ref)} · ${escapeHtml(it.note ? (it.note.visitDate || "日期未填") : "只補標註")}</strong>
+          <small class="handoff-review-badge" data-ho-review-badge></small>
           <span>${escapeHtml(d.title || (it.newCase && it.newCase.caseTitle) || "")}</span>
           <details class="cb-full"><summary>Source fields · 交接檔原始欄位</summary>
             <pre class="cb-original">${escapeHtml(JSON.stringify(it.note || it.labels || {}, null, 2))}</pre>
@@ -10045,6 +10082,11 @@ function renderHandoffPanel() {
           value="${escapeAttribute(handoffChoices[it.ref]?.code ?? it.patientCode ?? "")}" placeholder="AQZ 或病人編號" /></label>
         <div class="handoff-status" data-ho-status="${escapeAttribute(it.ref)}"></div>
       </div>`; }).join("")}</div>
+    </section>
+    <details class="handoff-routine-group" data-ho-routine-details>
+      <summary data-ho-show-all>查看全部</summary>
+      <div class="handoff-rows" data-ho-routine-group></div>
+    </details>
     <div class="code-mig-actions">
       <button type="button" class="ghost" data-ho-backup>1. 先匯出備份</button>
       <button type="button" data-ho-apply disabled>2. 寫入</button>
@@ -10088,6 +10130,13 @@ function renderHandoffPanel() {
     if (t.dataset.hoFill !== undefined) ch.fillEmpty = t.checked;
     syncHandoffStatus();
   });
+  panel.addEventListener("focusout", (e) => {
+    const row = e.target.closest("[data-ho-row]");
+    if (!row || row.contains(e.relatedTarget)) return;
+    queueMicrotask(() => {
+      if (row.isConnected && !row.contains(document.activeElement)) layoutHandoffReview(panel);
+    });
+  });
 }
 
 // D39 §6:交接檔有 learning 才讀學習層(算「新加幾項」;讀不到 / 讀不懂 → 那幾列報錯不寫,不拿空的蓋雲端)。
@@ -10104,9 +10153,18 @@ function syncHandoffStatus() {
   const panel = document.getElementById("handoffPanel");
   if (!panel || panel.hidden || !handoffDoc) return;
   const plan = handoffPlan();
+  const itemsByRef = new Map(handoffDoc.items.map((item) => [item.ref, item]));
+  const counts = Object.fromEntries(Object.keys(HANDOFF_REVIEW_LABELS).map((status) => [status, 0]));
   for (const r of plan.rows) {
-    const cell = panel.querySelector(`[data-ho-status="${CSS.escape(r.ref)}"]`);
-    if (!cell) continue;
+    const status = handoffReviewStatus(r, itemsByRef.get(r.ref));
+    counts[status] += 1;
+    const row = panel.querySelector(`[data-ho-row="${CSS.escape(r.ref)}"]`);
+    if (!row) continue;
+    const cell = row.querySelector("[data-ho-status]");
+    row.dataset.hoReviewPriority = status === "ready" || status === "skipped" ? "routine" : "exception";
+    const badge = row.querySelector("[data-ho-review-badge]");
+    badge.textContent = HANDOFF_REVIEW_LABELS[status];
+    badge.dataset.status = status;
     const ref = escapeAttribute(r.ref);
     const warn = r.warnings.map((w) => `<div class="is-warn">⚠ ${escapeHtml(w)}</div>`).join("");
     const err = r.errors.map((w) => `<div class="is-error">${escapeHtml(w)}</div>`).join("");
@@ -10115,7 +10173,7 @@ function syncHandoffStatus() {
     else if (r.status === "needs_code") html = `<div class="handoff-muted">沒有代號 —— 不會匯入。既有病人填病人編號;新病人填顯示代號(例 AQZ)。</div>`;
     else if (r.status === "append") {
       const choicesHtml = r.targetChoices.length > 1
-        ? `<select data-ho-ref="${ref}" data-ho-case>${r.targetChoices.map((c) => `<option value="${escapeAttribute(c.id)}" ${c.id === r.targetCaseId ? "selected" : ""}>${escapeHtml(c.title || "Untitled")}(${escapeHtml(c.status)} · ${c.visits} 診)</option>`).join("")}</select>`
+        ? `<select data-ho-ref="${ref}" data-ho-case aria-label="目標病例">${r.targetChoices.map((c) => `<option value="${escapeAttribute(c.id)}" ${c.id === r.targetCaseId ? "selected" : ""}>${escapeHtml(c.title || "Untitled")}(${escapeHtml(c.status)} · ${c.visits} 診)</option>`).join("")}</select>`
         : `<b>${escapeHtml(r.targetChoices[0].title || "Untitled")}</b>(現有 ${r.targetChoices[0].visits} 診)`;
       html = `<div>${r.errors.length ? "核對候選" : "接到"} <code>${escapeHtml(r.code)}</code> 的 ${choicesHtml}</div>`;
       if (!r.errors.length) html += `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-include ${r.include ? "checked" : ""} /> 加這次就診</label>
@@ -10126,7 +10184,7 @@ function syncHandoffStatus() {
         ? `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-create ${r.include ? "checked" : ""} /> 建立活動義診病人,編號 <code>${escapeHtml(r.code)}</code>(活動流水號,不設顯示代號)</label>`
         : `<label class="handoff-check"><input type="checkbox" data-ho-ref="${ref}" data-ho-create ${r.include ? "checked" : ""} /> 建立新病人,顯示代號 <code>${escapeHtml(r.code)}</code>(永久編號由系統產生)</label>`;
     } else if (r.status === "labels") {
-      const it = handoffDoc.items.find((x) => x.ref === r.ref);
+      const it = itemsByRef.get(r.ref);
       const target = r.targetChoices.find((c) => c.id === r.targetCaseId) || r.targetChoices[0];
       html = !target || r.errors.length ? "" : !r.fillFields.length
         ? `<div class="handoff-muted">只補標註:<code>${escapeHtml(r.code)}</code> 沒有空白的標註欄位可補 —— 不會寫入。</div>`
@@ -10136,19 +10194,23 @@ function syncHandoffStatus() {
     } else if (r.status === "code_not_found") html = "";
     const L = r.learning;
     const learnHtml = L ? `<div class="${L.apply ? "is-ok" : "handoff-muted"}">學習層(D39,不進病歷欄位):${L.total} 項 —— 新 ${L.add}、已在 ${L.same}${L.conflicts.length ? `、id 相同內容不同 ${L.conflicts.length}(保留原本)` : ""}${L.apply ? "" : " · 這次不寫"}</div>` : "";
+    const active = document.activeElement;
+    const focusedControl = cell.contains(active)
+      ? ["data-ho-case", "data-ho-include", "data-ho-create", "data-ho-fill"].find((attr) => active.hasAttribute(attr)) : null;
     cell.className = `handoff-status ${r.include || (L && L.apply) ? "will-write" : ""}`;
     cell.innerHTML = (r.errors.length ? '<div class="is-error">本筆暫不寫入</div>' : "") + err + html + learnHtml + warn;
-    panel.querySelector(`[data-ho-row="${CSS.escape(r.ref)}"]`)?.classList.toggle("is-included", r.include);
+    if (focusedControl) (cell.querySelector(`[${focusedControl}]`) || row.querySelector("[data-ho-code]")).focus({ preventScroll: true });
+    row.classList.toggle("is-included", r.include);
   }
+  layoutHandoffReview(panel);
   const apply = panel.querySelector("[data-ho-apply]");
   const summary = panel.querySelector("[data-ho-summary]");
   const backup = panel.querySelector("[data-ho-backup]");
   const review = panel.querySelector("[data-ho-review]");
   if (review) {
-    const duplicates = plan.rows.filter((r) => r.sameDate || r.status === "already_imported").length;
-    const identity = plan.rows.filter((r) => ["ambiguous","needs_code","code_not_found"].includes(r.status)).length;
-    const dates = handoffDoc.items.filter((item) => item.note && !item.note.visitDate).length;
-    review.textContent = `Review · 核對：同日或已匯入 ${duplicates} · 待確認身分 ${identity} · 原檔無就診日期 ${dates}`;
+    const countHtml = (key, label, count) => `<div data-ho-review-count="${key}"><dt>${label}</dt><dd>${count}</dd></div>`;
+    review.innerHTML = countHtml("total", "共", plan.rows.length) + Object.entries(HANDOFF_REVIEW_LABELS)
+      .map(([key, label]) => countHtml(key, label, counts[key])).join("");
   }
   const nAppend = plan.toApply.filter((r) => r.status === "append").length;
   const nNew = plan.toApply.filter((r) => r.status === "new_patient").length;

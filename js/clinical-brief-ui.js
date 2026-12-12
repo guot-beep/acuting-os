@@ -390,8 +390,9 @@
     const reasoning = reasoningHtml(v, visitStamp, o.caseOverview);
     const highlights = section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", o.latestDateInHeader ? "" : dateMark(v.last));
     return `<div class="clinical-brief${o.caseOverview ? " cb-case-overview" : ""}" data-cb-mode="${esc(o.mode || labelMode())}" data-cb-depth="quick">
-      ${o.caseOverview ? "" : readingModes}
+      ${o.caseOverview || o.safetyFirst ? "" : readingModes}
       ${safety}
+      ${o.safetyFirst ? (o.patientActions || "") + readingModes : ""}
       ${o.caseOverview ? `<div class="cb-case-core">
         <div class="cb-case-findings"><div class="cb-case-diagnoses">${tcm}${western}</div>${reasoning}</div>
         ${acupuncture}

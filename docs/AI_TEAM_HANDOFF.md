@@ -21,6 +21,8 @@
 
 ## 2026-12-11 病例首屏與匯入回執（Codex 預覽）
 
+- PreShift 先顯示所選病人的安全事項。匯出沿用 `preshiftExport(date, picks)`，同日換病人會保留勾選、清掉舊預覽。匯出結果顯示既有資料投影的版本、筆數及移除行數。
+- 匯入審查的阻擋、身分待核對與注意事項來自現有 plan。一列只計入一類，一般列可展開。既有備份、確認與匯入仍是唯一寫入流程。
 - Cases 以現有 `clinicalBriefView` 顯示原記辨證、西醫診斷、治療思路與實際用穴。AI 辨證及逐組分析仍綁定原就診和組號，入口在臨床學習。未記載的原記資料不以學習資料補值。
 - 匯入面板直接呈現 `handoffReceipt`，下載 `acuting-import-receipt-v1` JSON，並可複製僅含筆數的摘要。病例寫入失敗不產生新的回執。學習層失敗由既有寫入結果另行顯示。
 - Claude 待確認上游 `scripts/check-visit-handoff-file.js` 的 learning 入口何時可開，並釐清將來要否提供結構化學習層寫入筆數和部分失敗狀態。現行 REVIEW_ONLY 閘門維持。

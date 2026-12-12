@@ -9411,9 +9411,70 @@ details.soap-previous-visit { display: block; }
 .handoff-receipt-reason { margin: .25rem 0 0; color: var(--muted); }
 .handoff-receipt-status:empty { margin: 0; }
 .code-migration-panel:has(#handoffImportReceipt) .code-mig-actions { position: static; }
+.handoff-review-counts { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .4rem 1rem; margin: .8rem 0; padding: .6rem .8rem; border-block: 1px solid var(--line); background: var(--paper); }
+.handoff-review-counts > div { display: grid; align-content: start; min-width: 0; gap: .08rem; }
+.handoff-review-counts dt { color: var(--muted); font-size: .8rem; }
+.handoff-review-counts dd { grid-row: 1; margin: 0; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.handoff-review-counts [data-ho-review-count="blocked"] dd { color: var(--warn); }
+.handoff-review-heading { margin: .75rem 0 .35rem; font-size: 1.05rem; }
+.handoff-review-heading span { font-size: .85rem; color: var(--muted); font-weight: 500; }
+.handoff-review-empty { color: var(--muted); font-size: .875rem; }
+.handoff-review-badge { color: var(--muted); }
+[data-ho-review-priority="exception"] .handoff-review-badge { color: var(--warn); font-weight: 650; }
+.handoff-rules > summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--accent-dark); }
+.handoff-routine-group { margin-block: .55rem; border-block: 1px solid var(--line); }
+.handoff-routine-group > summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--accent-dark); font-weight: 650; }
+.handoff-routine-group .handoff-rows { padding-block-end: .45rem; }
 @media (max-width: 600px) {
   .handoff-receipt { padding: .7rem; }
   .handoff-receipt-ids { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .handoff-review-counts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem .6rem; }
+  #handoffPanel .code-mig-actions { position: static; }
+  #handoffPanel .code-mig-actions button { scroll-margin-block-end: 5rem; }
+}
+
+/* Follow the selected patient first; shift-wide tools open on demand. */
+.preshift-section .section-heading { margin-block-end: .45rem; }
+.preshift-app { gap: .65rem; }
+.ps-headline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
+.ps-datebar button, .ps-datebar input, .ps-patient-step button, .ps-prep-tools > details > summary { min-height: 44px; }
+.ps-datebar button[data-ps-day="-1"], .ps-datebar button[data-ps-day="1"], .ps-patient-step button { min-width: 44px; }
+.ps-datebar #psDate { width: auto; min-width: 0; }
+.ps-print-date { display: none; }
+.ps-stats { gap: .25rem .65rem; color: var(--muted); }
+.ps-stats b { color: var(--ink); }
+.ps-prep-tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+.ps-prep-tools > details { min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); }
+.ps-prep-tools > details[open] { grid-column: 1 / -1; padding: 0 .65rem .6rem; }
+.ps-prep-tools > details > summary { cursor: pointer; align-content: center; padding: .45rem .55rem; line-height: 1.35; }
+.ps-prep-tools > details:not([open]) > summary { height: 100%; }
+.ps-prep-tools > .ps-export:not([open]) { background: var(--paper); border-color: var(--accent); }
+.ps-tool-options { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; margin-block: .1rem .55rem; }
+.ps-tool-options .ps-language { margin: 0; }
+.ps-tool-options > button { min-height: 44px; }
+.ps-tool-options > small, .ps-export-note { color: var(--muted); font-size: .875rem; }
+.ps-export-note { margin-block: .35rem; }
+.ps-export [data-ps-export-status] { overflow-wrap: anywhere; }
+.ps-export [data-ps-export-status]:empty { margin: 0; }
+.ps-export [data-ps-export-preview] { min-height: 44px; }
+.ps-workspace .ps-primary-action { margin: .45rem 0 0; padding: 0; }
+@media (max-width: 1023px) {
+  .ps-roster > h4, .ps-patient-step .ps-step-count { display: none; }
+  .ps-patient-step { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: .35rem; margin: 0; }
+  .ps-workspace { gap: .5rem; }
+}
+@media (max-width: 600px) {
+  .ps-prep-tools > details > summary { font-size: .86rem; }
+  .ps-prep-tools > details > summary [lang="en"] { font-size: .75rem; }
+  .ps-prep-tools > details > summary .ps-stat-warn { display: block; padding-inline-start: .35rem; }
+  .ps-datebar { gap: .3rem; }
+  .ps-stats { font-size: .85rem; }
+  .ps-list > .ps-card { padding: .7rem; }
+  .ps-card > .ps-title { margin-block: .45rem .3rem; }
+  .ps-card .cb-safety { margin-block: .5rem; }
+}
+@media print {
+  .ps-print-date { display: block; }
 }
 
 /* 診前單:值班時的身分與班表變動(2026-12-11,功能先上線,樣式交給 Codex 再整理) */
