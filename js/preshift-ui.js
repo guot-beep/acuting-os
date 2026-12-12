@@ -40,6 +40,8 @@
   const activeByDate = {};
   let rosterQuery = "";
   let safetyReviewOpen = false;
+  let exportOpen = false;
+  const exportSelectionByDate = new Map();
   const expandedBriefs = new Set();
   const drafts = {};             // 還沒存的心得(重畫畫面時不要把她打的字吃掉)
   let recodeEntry = "", recodeDraft = "";            // 哪一列正在改顯示代號
@@ -70,12 +72,12 @@
     ].filter(Boolean).join(dot);
   }
   // 班表上面:一分鐘安全複習(每人最多 3 個關鍵字,跟各自的「需要注意」同一份清單;點代號跳到那一位)
-  function reviewHtml(entries) {
+  function reviewHtml(entries, flagged) {
     const rows = entries.map((e) => { const c = caseById(e.caseId); return c ? { e, s: summary(c) } : null; }).filter(Boolean);
     if (!rows.length) return "";
     const any = rows.some((r) => r.s.quick && r.s.quick.keywords.length);
     return `<details class="ps-review" aria-label="全班安全速查" ${safetyReviewOpen ? "open" : ""}>
-      <summary>全班安全速查 <span lang="en">Shift safety</span></summary>
+      <summary>全班安全 <span lang="en">Shift safety</span>${flagged ? ` <strong class="ps-stat-warn">${flagged} 位待核</strong>` : ""}</summary>
       ${any ? `<table class="ps-review-table"><tbody>${rows.map(({ e, s }) => `<tr><td class="ps-time">${esc(e.time || "--:--")}</td>
         <th scope="row"><button type="button" class="ghost ps-review-pick" data-ps-select="${attr(e.id)}">${esc(s.displayCode || s.patientId || "—")}</button></th>
         <td>${s.quick && s.quick.keywords.length ? s.quick.keywords.map((k) => `<span class="ps-kw">${esc(k)}</span>`).join("") : `<span class="ps-q-none">沒有記錄的</span>`}</td></tr>`).join("")}</tbody></table>`
@@ -114,11 +116,11 @@
       <div class="ps-title"><strong>${esc(s.title || s.chiefComplaint || "未命名病例")}</strong></div>
       <div class="ps-lastvisit">上次就診 <b>${esc(s.lastVisit || "—")}</b>${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""} · 共 ${s.visits} 診
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
+      ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate, safetyFirst: true, patientActions: `
       <div class="ps-actions ps-primary-action">
         <button type="button" class="ghost" data-ps-acupuncture>最近用穴 · Points</button>
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例 · Case</button>
-      </div>
-      ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate})}
+      </div>`})}
       ${dayVisits.length ? `<h4 class="ps-current-visit">Selected-day visits · ${esc(date)} 當日紀錄</h4>` : ""}
       ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}${AcuTingClinicalBriefUI.fullSource(n)}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">前後分數 / 編輯 ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button>`).join("")}
       <div class="ps-actions">
@@ -181,10 +183,14 @@
     const title = (e) => { const c = caseById(e.caseId); return [e.time || "—", c?.displayCode || c?.patientCode || "Missing case", c?.caseTitle || ""].filter(Boolean).join(" · "); };
     return `<aside class="ps-roster ps-noprint" aria-label="Schedule 今日班表"><h4>班表 <span lang="en">Schedule</span></h4>
       ${entries.length > 4 ? `<input type="search" id="psRosterSearch" placeholder="搜尋代號、主訴 Search" aria-label="搜尋班表 Search schedule" autocomplete="off" value="${attr(rosterQuery)}">` : ""}
-      <div class="ps-mobile-picker"><label for="psPatientSelect">Patient · 選擇病例</label><select id="psPatientSelect">${entries.map((e)=>`<option value="${attr(e.id)}" ${e.id===active?"selected":""}>${esc(title(e))}</option>`).join("")}</select></div>
       <p id="psRosterEmpty" class="hi-hint" role="status" hidden>找不到符合的病例 No matches</p>
       <nav class="ps-roster-list" aria-label="Patients 班表病例">${entries.map((e)=>{ const c=caseById(e.caseId),v=c?summary(c):null; return `<button type="button" class="ghost ps-roster-item" data-ps-select="${attr(e.id)}" aria-pressed="${e.id===active}" data-ps-search="${attr([title(e), v?.patientId, v?.chiefComplaint].filter(Boolean).join(" "))}"><time>${esc(e.time || "—")}</time><span><strong>${esc(v?.displayCode || v?.patientId || "Missing case")}</strong><span>${esc(c?.caseTitle || "病例尚未同步")}</span>${e.done || e.status || v?.attention.some((a) => a.level === "flag") ? `<small>${[e.done ? "✓ 已完成" : "", statusLabel(e), v?.attention.some((a) => a.level === "flag") ? "⚠ 先確認" : ""].filter(Boolean).join(" · ")}</small>` : ""}</span></button>`; }).join("")}</nav>
-      ${entries.length ? `<div class="ps-patient-step"><button class="ghost" type="button" data-ps-select="${attr(entries[index-1]?.id || "")}" ${index<=0?"disabled":""}>← Previous</button><span>${index+1} / ${entries.length}</span><button class="ghost" type="button" data-ps-select="${attr(entries[index+1]?.id || "")}" ${index>=entries.length-1?"disabled":""}>Next →</button></div>` : ""}
+      ${entries.length ? `<div class="ps-patient-step">
+        <button class="ghost" type="button" data-ps-select="${attr(entries[index-1]?.id || "")}" ${index<=0?"disabled":""} aria-label="上一位 Previous">‹</button>
+        <span class="ps-step-count">${index+1} / ${entries.length}</span>
+        <div class="ps-mobile-picker"><label class="sr-only" for="psPatientSelect">選擇病例 Patient</label><select id="psPatientSelect">${entries.map((e)=>`<option value="${attr(e.id)}" ${e.id===active?"selected":""}>${esc([title(e), statusLabel(e)].filter(Boolean).join(" · "))}</option>`).join("")}</select></div>
+        <button class="ghost" type="button" data-ps-select="${attr(entries[index+1]?.id || "")}" ${index>=entries.length-1?"disabled":""} aria-label="下一位 Next">›</button>
+      </div>` : ""}
     </aside>`;
   }
 
@@ -284,18 +290,20 @@
 
   function exportHtml(entries) {
     if (typeof preshiftExport !== "function" || typeof window.AcuTingPreshiftExport?.build !== "function") return "";
+    const chosen = exportSelectionByDate.get(date);
     const seen = new Set();
     const choices = entries.flatMap((entry) => {
       const item = caseById(entry.caseId);
       if (!item?.patientCode || seen.has(item.id)) return [];
       seen.add(item.id);
       const title = [entry.time, item.displayCode, item.patientCode].filter(Boolean).join(" · ");
-      return [`<label><input type="checkbox" value="${attr(item.id)}" data-ps-export-case checked> ${esc(title)}</label>`];
+      return [`<label><input type="checkbox" value="${attr(item.id)}" data-ps-export-case ${!chosen || chosen.has(item.id) ? "checked" : ""}> ${esc(title)}</label>`];
     });
     if (!choices.length) return "";
-    return `<details id="psHandoffExport" class="ps-noprint ps-export">
-      <summary>AI Handoff Export · 診前交接</summary>
+    return `<details id="psHandoffExport" class="ps-noprint ps-export"${exportOpen ? " open" : ""}>
+      <summary>診前匯出 <span lang="en">AI Handoff</span></summary>
       <fieldset><legend>選取病例 Select cases</legend>${choices.join("")}</fieldset>
+      <p class="ps-export-note">交接唯讀。提供給外部 AI 前，請在核准環境人工複核自由文字與身分資料。</p>
       <button type="button" class="ghost" data-ps-export-preview>預覽 Preview</button>
       <p data-ps-export-status role="status"></p>
       <textarea data-ps-export-text aria-label="交接預覽 Handoff preview" rows="8" readonly hidden></textarea>
@@ -312,6 +320,7 @@
     const status = panel.querySelector("[data-ps-export-status]");
     const preview = panel.querySelector("[data-ps-export-text]");
     const actions = panel.querySelector("[data-ps-export-actions]");
+    const checkedCases = () => new Set([...panel.querySelectorAll("[data-ps-export-case]:checked")].map((input) => input.value));
     const reset = () => {
       preview.value = "";
       preview.hidden = actions.hidden = true;
@@ -319,11 +328,15 @@
     };
     let result = null;
     let version = 0;
-    panel.addEventListener("change", () => { version++; result = null; reset(); });
+    panel.addEventListener("toggle", () => { exportOpen = panel.open; });
+    panel.addEventListener("change", () => {
+      exportSelectionByDate.set(date, checkedCases());
+      version++; result = null; reset();
+    });
     panel.querySelector("[data-ps-export-preview]").addEventListener("click", async () => {
       result = null;
       reset();
-      const selection = new Set([...panel.querySelectorAll("[data-ps-export-case]:checked")].map((input) => input.value));
+      const selection = checkedCases();
       if (!selection.size) { status.textContent = "請先選取病例。"; return; }
       const requestVersion = ++version;
       const requestDate = date;
@@ -338,7 +351,9 @@
         result = packet;
         preview.value = packet.markdown;
         preview.hidden = actions.hidden = false;
-        status.textContent = `已選 ${selection.size} 個病例 · ${requestDate}`;
+        const {patients, skipped, redactedLines, schema} = packet.data;
+        const noHistory = patients.filter((entry) => !entry.lastTreatment).length;
+        status.textContent = `${requestDate} · 匯出 ${patients.length} 位 · 移除 ${redactedLines} 行${skipped.length ? ` · 略過 ${skipped.length} 筆` : ""}${noHistory ? ` · ${noHistory} 位無歷史就診` : ""} · ${schema}`;
       } catch (_) {
         if (panel.isConnected && requestVersion === version) status.textContent = "目前無法產生交接檔。";
       }
@@ -379,30 +394,38 @@
     const dayNoteList = P.dayNotes(data, date);
     el.innerHTML = `
       <header class="ps-head">
-        <div class="ps-datebar ps-noprint">
-          <button type="button" class="ghost" data-ps-day="-1" aria-label="前一天">‹</button>
-          <input type="date" id="psDate" value="${attr(date)}" aria-label="日期">
-          <button type="button" class="ghost" data-ps-day="1" aria-label="後一天">›</button>
-          ${date !== today() ? `<button type="button" class="ghost" data-ps-day="0">回今天</button>` : ""}
-          <button type="button" class="ghost" id="psPrint">Print day · 列印整天</button>
-          ${AcuTingClinicalBriefUI.languageControl(AcuTingClinicalBriefUI.labelMode())}
-        </div>
-        <h3 class="ps-dayline">${esc(date)}(${WEEK[d.getDay()]})${date === today() ? " · 今天" : ""}</h3>
-        <div class="ps-stats">
-          <span><b>${active.length}</b> Scheduled · 排程</span>
-          <span><b>${done}</b> / ${active.length} Marked done · 已勾完成</span>
-          ${offList ? `<span><b>${offList}</b> 取消 / 沒來</span>` : ""}
-          ${flagged ? `<span class="ps-stat-warn"><b>${flagged}</b> 位有安全旗標</span>` : ""}
-          <small class="hi-hint">存在:${esc(storeLabel())}</small>
+        <div class="ps-headline">
+          <div class="ps-datebar ps-noprint">
+            <button type="button" class="ghost" data-ps-day="-1" aria-label="前一天">‹</button>
+            <input type="date" id="psDate" value="${attr(date)}" aria-label="診前日期 Shift date">
+            <button type="button" class="ghost" data-ps-day="1" aria-label="後一天">›</button>
+            ${date !== today() ? `<button type="button" class="ghost" data-ps-day="0">回今天</button>` : ""}
+          </div>
+          <h3 class="ps-dayline ps-print-date">${esc(date)} 週${WEEK[d.getDay()]}</h3>
+          <div class="ps-stats">
+            <span class="ps-noprint">${date === today() ? "今天 · " : ""}週${WEEK[d.getDay()]}</span>
+            <span><b>${done}</b> / ${active.length} <span lang="en">Done</span> · 已完成</span>
+            ${offList ? `<span>${offList} 取消／未到</span>` : ""}
+          </div>
         </div>
         ${active.length ? `<div class="ps-progress" aria-hidden="true"><i style="width:${Math.round((done / active.length) * 100)}%"></i></div>` : ""}
       </header>
       ${msg.text ? `<p class="ps-msg ${msg.ok ? "ok" : "bad"}" role="status">${esc(msg.text)}</p>` : ""}
-      <details class="ps-manage ps-noprint" ${manageOpen ? "open" : ""}><summary>＋ 加人 · 新病人 · 匯入排程 <span lang="en">Add / new patient / import</span></summary>${pickerHtml()}${newPatientHtml()}${importHtml()}</details>
-      ${exportHtml(active)}
-      ${reviewHtml(entries)}
+      <div class="ps-prep-tools ps-noprint">
+        ${exportHtml(active)}
+        ${reviewHtml(entries, flagged)}
+        <details class="ps-manage" ${manageOpen ? "open" : ""}>
+          <summary>班表工具 <span lang="en">Tools</span></summary>
+          <div class="ps-tool-options">
+            <button type="button" class="ghost" id="psPrint">列印整天 <span lang="en">Print</span></button>
+            ${AcuTingClinicalBriefUI.languageControl(AcuTingClinicalBriefUI.labelMode())}
+            <small>儲存位置 · ${esc(storeLabel())}</small>
+          </div>
+          ${pickerHtml()}${newPatientHtml()}${importHtml()}
+        </details>
+      </div>
       <div class="ps-workspace">${rosterHtml(entries)}<div class="ps-list">
-        ${entries.length ? entries.map((e) => entryHtml(e, e.id === nextId)).join("") : `<div class="case-empty">這天還沒有排病人。用上面的搜尋框加入要看的病例,時間可以先留空。</div>`}
+        ${entries.length ? entries.map((e) => entryHtml(e, e.id === nextId)).join("") : `<div class="case-empty">這天還沒有排病人。可從「班表工具」加入病例，時間可稍後填寫。</div>`}
       </div>
       </div>
       <section class="ps-daynote" aria-label="當天心得">

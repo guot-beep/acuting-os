@@ -170,7 +170,7 @@
     insufficient: ["Insufficient evidence", "證據不足"]};
   const roles = {possible_primary: ["Possible primary pattern", "可能主證"], possible_secondary: ["Possible secondary pattern", "可能兼證"]};
   const learningTitles = {
-    "tcm.disease": ["TCM disease", "中醫病名"], "tcm.eight_principles": ["Eight principles", "八綱"],
+    "tcm.candidate": ["TCM pattern candidate", "中醫證型候選"], "tcm.disease": ["TCM disease", "中醫病名"], "tcm.eight_principles": ["Eight principles", "八綱"],
     "tcm.zang_fu": ["Zang-fu", "臟腑"], "tcm.channel": ["Channels", "經絡"],
     "tcm.qi_blood_fluids": ["Qi, blood & fluids", "氣血津液"], "tcm.root_branch": ["Root & branch", "本標辨證"],
     "tcm.pathogenesis": ["Pathogenesis", "病機"], "tcm.differential": ["Differential", "辨證鑑別"],
@@ -222,31 +222,36 @@
     ].join("");
     const context = row("Case-level TCM disease", "病例中醫病名", c.easternDiseases) +
       row("Case pattern", "病例證型", uniqueValues(c.tcmPatterns, shown));
-    const learning = arr(v.learningByVisit.get(v.tcmLearningVisit)).filter((e) => isTcmLearning(e) && !isReasoning(e));
+    const learning = o.caseOverview ? [] : arr(v.learningByVisit.get(v.tcmLearningVisit)).filter((e) => isTcmLearning(e) && !isReasoning(e));
     const candidates = learning.filter((e) => e.section === "tcm.candidate");
     const detail = learning.filter((e) => e.section !== "tcm.candidate");
-    if (!stored && !context && !learning.length) return "";
+    const empty = !stored && !context && !learning.length;
+    if (empty && !o.caseOverview) return "";
     return `<section class="cb-section cb-tcm" aria-label="TCM diagnosis 中醫辨證">
       <h4>${label("TCM diagnosis", "中醫辨證")}${visitStamp(v.tcm)}</h4>
       ${stored ? `<dl data-source="recorded">${stored}</dl>` : ""}
       ${context ? `<dl class="cb-case-context">${context}</dl>` : ""}
+      ${empty ? `<p class="cb-empty">${label("No recorded TCM diagnosis", "未記載中醫辨證")}</p>` : ""}
       ${learning.length ? `<div class="cb-tcm-learning"><h5>${label("AI differentiation", "AI 辨證")}${visitStamp(v.tcmLearningVisit)}</h5>
         ${candidates.map((e) => learningEntry(e, true)).join("")}
         ${detail.length ? `<details class="cb-full"><summary>${label("Root & branch and differentiation", "本標與鑑別")}</summary>${detail.map((e) => learningEntry(e)).join("")}</details>` : ""}
       </div>` : ""}
     </section>`;
   }
-  function reasoningHtml(v, visitStamp) {
+  function reasoningHtml(v, visitStamp, caseOverview) {
     const reason = v.reasoning || {}, last = v.last || {};
     const clinical = row("Treatment principle", "原記治則", reason.treatmentPrinciple) +
       row("Pathogenesis", "原記病機", reason.pathomechanism);
     const plan = row("Plan", "原記計畫", last.plan) + row("Advice", "原記醫囑", last.advice) +
       row("If ineffective", "若無效原記備案", last.ifIneffectivePlan);
-    const learning = arr(v.learningByVisit.get(v.tcmLearningVisit)).filter((e) => isTcmLearning(e) && isReasoning(e));
+    const learning = caseOverview ? [] : arr(v.learningByVisit.get(v.tcmLearningVisit)).filter((e) => isTcmLearning(e) && isReasoning(e));
     const stamp = clinical ? visitStamp(v.reasoning) : "";
+    const recordedPlan = plan && `<dl data-source="recorded">${plan}</dl>`;
     return section("Treatment reasoning", "治療思路",
       (clinical ? `<dl data-source="recorded">${clinical}</dl>` : "") +
-      (plan ? `<details class="cb-full"><summary>${label("Plan & advice", "計畫與醫囑")}</summary><dl data-source="recorded">${plan}</dl></details>` : "") +
+      (caseOverview && !clinical && !plan ? `<p class="cb-empty">${label("No recorded treatment reasoning", "未記載治療思路")}</p>` : "") +
+      (plan ? (caseOverview && !clinical ? recordedPlan :
+        `<details class="cb-full"><summary>${label("Plan & advice", "計畫與醫囑")}</summary>${recordedPlan}</details>`) : "") +
       (learning.length ? `<details class="cb-full"><summary>${label("AI reasoning", "AI 治療思路")}${visitStamp(v.tcmLearningVisit)}</summary>${learning.map((entry) => learningEntry(entry)).join("")}</details>` : ""),
       stamp);
   }
@@ -283,7 +288,9 @@
       row("Documented modalities", "原記外治項目", note.modalitiesPerformed),
     ].join("") : "";
     return `<section class="cb-acupuncture cb-section" tabindex="-1" aria-label="Latest acupuncture 最近針灸用穴">
-      <h4>${options.prior ? label("Prior acupuncture", "前次用穴") : label("Latest acupuncture", "最近用穴")}${(options.visitStamp || dateMark)(note)}</h4>
+      <h4>${options.caseOverview ? label("Performed acupuncture", "最近實際用穴") :
+        options.prior ? label("Prior acupuncture", "前次用穴") : label("Latest acupuncture", "最近用穴")}${options.caseOverview ? "" : (options.visitStamp || dateMark)(note)}</h4>
+      ${options.caseOverview && note ? `<p class="cb-acupuncture-visit">${dateMark(note)}${options.provider ? `<span>${esc(options.provider)}</span>` : ""}</p>` : ""}
       ${values ? `<div data-source="recorded">
         ${options.showPrinciple ? `<dl>${row("Treatment principle for this visit", "該次原記治則",note.treatmentPrinciple)}</dl>` : ""}
         <div class="cb-acupuncture-points">${points || `<div class="cb-original">${esc(values)}</div>`}</div>
@@ -294,11 +301,11 @@
     </section>`;
   }
 
-  function deeperLearning(v) {
+  function deeperLearning(v, { caseOverview = false } = {}) {
     return v.history.map((visit) => {
-      const sets = visit === v.acupuncture && has(visit.pointsUsed) ? (acuSets?.parse(visit.pointsUsed).sets || []) : [];
+      const sets = !caseOverview && visit === v.acupuncture && has(visit.pointsUsed) ? (acuSets?.parse(visit.pointsUsed).sets || []) : [];
       const entries = arr(v.learningByVisit.get(visit)).filter((e) =>
-        !(visit === v.tcmLearningVisit && isTcmLearning(e)) &&
+        !(!caseOverview && visit === v.tcmLearningVisit && isTcmLearning(e)) &&
         !(visit === v.last && ["ask.must","ask.if_time","ask.preceptor"].includes(e.section)) &&
         !(e.section === "acu.set" && sets.filter((set) => set.index > 0 && set.index === e.setIndex).length === 1));
       return entries.length ? `<details class="cb-full"><summary>${label("Visit learning", "就診學習")}${esc(source(visit, v.P))}</summary>${entries.map((e) => learningEntry(e)).join("")}</details>` : "";
@@ -367,20 +374,30 @@
     const chief = sameText(c.chiefComplaint, c.caseTitle) ? "" : row("Chief complaint", "主訴", c.chiefComplaint);
     const symptoms = sameText(n.subjective, c.chiefComplaint) ? "" : symptomRow(n.subjective);
     const progress = row("Outcome", "療效", n.outcomes) + metricRows;
-    return `<div class="clinical-brief" data-cb-mode="${esc(o.mode || labelMode())}" data-cb-depth="quick">
-      <div class="cb-reading-modes" role="group" aria-label="Reading depth 閱讀層級">
+    const readingModes = `<div class="cb-reading-modes" role="group" aria-label="Reading depth 閱讀層級">
         <button type="button" class="ghost" data-cb-set="quick" aria-pressed="true">${label("Brief", "速查")}</button>
         <button type="button" class="ghost" data-cb-set="clinical" aria-pressed="false">${label("Details", "詳情")}</button>
         ${o.fullRecordAction || `<button type="button" class="ghost" data-cb-set="full" aria-pressed="false">${label("History", "歷程")}</button>`}
-      </div>
+      </div>`;
+    const tcm = tcmHtml(v, o, visitStamp);
+    const acupuncture = acupunctureHtml(v.acupuncture, P, { ...o, visitStamp, showPrinciple: v.acupuncture !== v.reasoning,
+      acuLearning: o.caseOverview ? [] : v.learningByVisit.get(v.acupuncture), prior: v.before,
+      provider: o.caseOverview ? P.splitSupervisorField(v.acupuncture?.referralOrSupervisorQuestion).provider : "" });
+    const western = section("Biomedical diagnosis", "西醫診斷", (biomedical ? `<dl data-source="recorded">${biomedical}</dl>`
+      : o.caseOverview ? `<p class="cb-empty">${has(n.assessment)
+        ? label("See the recorded assessment", "西醫診斷未結構化，見原記評估")
+        : label("No recorded biomedical diagnosis", "未記載西醫診斷")}</p>` : "") + assessment);
+    const reasoning = reasoningHtml(v, visitStamp, o.caseOverview);
+    const highlights = section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", o.latestDateInHeader ? "" : dateMark(v.last));
+    return `<div class="clinical-brief${o.caseOverview ? " cb-case-overview" : ""}" data-cb-mode="${esc(o.mode || labelMode())}" data-cb-depth="quick">
+      ${o.caseOverview || o.safetyFirst ? "" : readingModes}
       ${safety}
-      ${section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", o.latestDateInHeader ? "" : dateMark(v.last))}
-      <div class="cb-tcm-core">
-        ${tcmHtml(v, o, visitStamp)}
-        ${acupunctureHtml(v.acupuncture,P,{ ...o, visitStamp, showPrinciple: v.acupuncture !== v.reasoning, acuLearning: v.learningByVisit.get(v.acupuncture), prior: v.before })}
-      </div>
-      ${section("Biomedical diagnosis", "西醫診斷", (biomedical ? `<dl>${biomedical}</dl>` : "") + assessment)}
-      ${reasoningHtml(v, visitStamp)}
+      ${o.safetyFirst ? (o.patientActions || "") + readingModes : ""}
+      ${o.caseOverview ? `<div class="cb-case-core">
+        <div class="cb-case-findings"><div class="cb-case-diagnoses">${tcm}${western}</div>${reasoning}</div>
+        ${acupuncture}
+      </div>${o.sectionNavigation || ""}${readingModes}${highlights}`
+        : `${highlights}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
       ${section("Herbs", "方藥", herbalRecord(v.rx) + herbalRecord(v.unverifiedRx,true))}
       ${section("Treatment response", "治療反應", (progress ? `<dl>${progress}</dl>` : "") + (o.prepostView && v.last ? o.prepostView(v.last) : ""))}
       ${section("Follow-up", "下次追蹤", followup)}
