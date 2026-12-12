@@ -63,7 +63,25 @@
       </tbody></table></div>`;
   }
   form.addEventListener("submit", (event) => { event.preventDefault(); searched = true; paintResults(); });
-  panel.addEventListener("toggle", () => { if (panel.open) { loadChoices(); paintResults(); } });
+  const opener = document.querySelector("#caseOpenCompare");
+  const menu = opener?.closest("details");
+  const heading = panel.querySelector("summary");
+  opener?.addEventListener("click", () => {
+    menu.open = false;
+    panel.hidden = false;
+    panel.open = true;
+    heading.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "start" });
+  });
+  panel.addEventListener("toggle", () => {
+    if (panel.open) {
+      loadChoices();
+      paintResults();
+    } else if (opener) {
+      if (panel.contains(document.activeElement)) menu.querySelector("summary").focus();
+      panel.hidden = true;
+    }
+  });
   results.addEventListener("change", (event) => {
     if (!event.target.matches("[data-cc-pick]")) return;
     const count = results.querySelectorAll("[data-cc-pick]:checked").length;

@@ -1881,8 +1881,10 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = (document.activeElement && document.activeElement.tagName) || "";
   if (/INPUT|TEXTAREA|SELECT/.test(tag) || document.activeElement?.isContentEditable) return;
-  if (!caseSearch.offsetParent || document.querySelector("dialog[open]")) return;
+  const workspace = caseSearch.closest("#caseWorkspace");
+  if (!workspace?.offsetParent || document.querySelector("dialog[open]")) return;
   e.preventDefault();
+  workspace.classList.remove("case-detail-open");
   caseSearch.focus();
 });
 patientSearch?.addEventListener("input", () => renderPatientsWorkspace());
@@ -8707,8 +8709,11 @@ function renderPatientCaseList() {
       // 點同一位病人不換病例分頁;點別人 → 看他的主要病例
       if (!p || !p.cases.some((c) => c.id === selectedCaseId)) selectedCaseId = button.dataset.primaryCase;
       renderClinicalCases();
-      document.querySelector(".case-workspace[data-workspace='cases']")?.classList.add("case-detail-open");
-      if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) caseDetail.scrollIntoView({ block: "start" });
+      if (window.matchMedia("(max-width: 860px)").matches) {
+        caseDetail.closest("#caseWorkspace").classList.add("case-detail-open");
+        caseDetail.querySelector(".case-reading-head h3")?.focus({ preventScroll: true });
+        caseDetail.scrollIntoView({ block: "start" });
+      }
     });
   });
 }
@@ -8861,9 +8866,10 @@ function renderPatientCrossCaseOverview(item, siblings) {
 function wirePatientHeaderBar(item) {
   // 標籤列開合狀態:點了某個標籤會重畫,重畫後維持她剛剛的開合
   caseDetail.querySelector(".case-tag-bar")?.addEventListener("toggle", (e) => { window.__caseTagBarOpen = e.currentTarget.open; });
-  // 手機上點病人會捲到詳情;這顆(只在窄螢幕顯示)捲回列表,不用一路往上滑過整份病歷。
   document.querySelector("#caseBackToList")?.addEventListener("click", () => {
-    document.querySelector("#caseListPanel")?.scrollIntoView({ block: "start" });
+    caseDetail.closest("#caseWorkspace").classList.remove("case-detail-open");
+    const activeRow = caseList.querySelector(".patient-row.active");
+    (activeRow || caseSearch).focus();
   });
   caseDetail.querySelectorAll("[data-sibling-case]").forEach((b) => b.addEventListener("click", () => {
     selectedCaseId = b.dataset.siblingCase;
@@ -10761,10 +10767,10 @@ function renderClinicalCaseDetail(item) {
     <div class="case-detail-head case-reading-head">
       <div>
         <div class="case-identity-line">
-          <button type="button" class="ghost case-back-to-list" id="caseBackToList">← 病人列表</button>
+          <button type="button" class="ghost case-back-to-list" id="caseBackToList" data-mode-text data-bilingual="← 病例列表" data-english="← Case list">← 病例列表</button>
           <p class="eyebrow case-detail-label">${caseLabelHtml(AcuTingCaseSearch.caseLabel(item), { clickable: true, fallbackCode: item.patientCode || "Patient" })}${item.displayCode ? `<small class="case-permanent-id" title="病人編號(永久、系統用)">${escapeHtml(item.patientCode || "")}</small>` : ""}</p>
         </div>
-        <h3>${escapeHtml(item.caseTitle || "Untitled case")}</h3>
+        <h3 tabindex="-1">${escapeHtml(item.caseTitle || "Untitled case")}</h3>
         <div class="case-meta">
           ${[item.sex, item.birthYearMonth || item.birthYear, item.occupation].some(Boolean) ? `<span>${escapeHtml([item.sex, item.birthYearMonth || item.birthYear, item.occupation].filter(Boolean).join(" · "))}</span>` : ""}
           ${brief.last ? `<span>${L("Last visit", "最近就診")} <time datetime="${escapeAttribute(brief.last.visitDate)}">${escapeHtml(brief.last.visitDate)}</time></span>` : ""}
