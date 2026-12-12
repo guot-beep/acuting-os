@@ -519,23 +519,18 @@
       </section>
 
       <section class="case-workspace" data-workspace="cases" id="caseWorkspace" aria-label="Clinical Cases 病例紀錄">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Clinical Case Notebook</p>
-            <h2 data-mode-text data-bilingual="病例紀錄 / SOAP Notes" data-english="Clinical Cases / SOAP Notes">病例紀錄 / SOAP Notes</h2>
-          </div>
-          <span class="data-pill" data-mode-text data-bilingual="去識別化紀錄" data-english="De-identified records">去識別化紀錄</span>
+        <div class="section-heading case-workspace-heading">
+          <h2 data-mode-text data-bilingual="病例 / Cases" data-english="Cases">病例 / Cases</h2>
+          <nav class="case-workspace-links" aria-label="病例快速導覽 Case workspace navigation">
+            <a href="#caseListPanel">病例列表 <span lang="en">List</span></a>
+            <a href="#caseDetail">目前病例 <span lang="en">Selected</span></a>
+            <a href="#billingSection">計費 <span lang="en">Billing</span></a>
+          </nav>
         </div>
-        <nav class="section-quicknav" aria-label="Clinical case workspace quick navigation">
-          <a href="#caseToolbar">Actions</a>
-          <a href="#caseListPanel">Case List</a>
-          <a href="#caseDetail">Selected Case</a>
-          <a href="#billingSection">Billing Scaffold</a>
-        </nav>
         <!-- 病例頁改版(2026-10-31):工具列只留每天用的兩樣(搜尋、新增病例);
              匯入/匯出/診務回顧/新增 SOAP 收進「⋯ 更多」。所有 id 不變,既有接線與驗證器照舊找得到。 -->
         <div class="case-toolbar" id="caseToolbar">
-          <input id="caseSearch" type="search" autocomplete="off" placeholder="搜尋代號、病名、證型、穴位、方藥… 例:AQZ、SP6 失眠(按 / 跳到這裡)" />
+          <input id="caseSearch" type="search" autocomplete="off" aria-label="搜尋病例 Search cases" placeholder="搜尋代號、病名、穴位、方藥…" />
           <button id="newCaseBtn" type="button" data-mode-text data-bilingual="+ 新增病例" data-english="+ New case">+ 新增病例</button>
           <!-- 手機上篩選列預設收起(只有窄螢幕看得到這顆),讓病人列表一進頁就在第一個畫面;有套用篩選時按鈕上顯示數量。 -->
           <button id="caseFiltersToggle" class="ghost case-filters-toggle" type="button" aria-expanded="false" aria-controls="caseFilters">篩選</button>

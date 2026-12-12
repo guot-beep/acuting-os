@@ -1,3 +1,9 @@
+## 2026-12-12 — Cases and visit reading
+
+```json
+{"branch":"codex/clinical-visit-reading","main_base":"f9d3ca73","fictional_browser_checks":53,"preshift_validator_pass":222,"production_data_writes":0,"next":"return from point and formula cards to case reading position"}
+```
+
 ## 2026-12-11 — PreShift prep and handoff review
 
 ```json

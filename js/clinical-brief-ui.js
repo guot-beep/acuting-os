@@ -74,6 +74,11 @@
   }
   const row = (en, zh, value) => has(value) ? `<div class="cb-row"><dt>${label(en,zh)}</dt><dd><div class="cb-original">${esc(text(value))}</div></dd></div>` : "";
   const dateMark = (note) => note?.visitDate ? `<time class="cb-date" datetime="${esc(note.visitDate)}">${esc(note.visitDate)}</time>` : "";
+  const treatmentVisit = (note, P, stamp = dateMark) => {
+    if (!note) return "";
+    const provider = P?.splitSupervisorField?.(note.referralOrSupervisorQuestion)?.provider;
+    return `${stamp(note)}${provider ? `<span class="cb-treatment-provider">${esc(provider)}</span>` : ""}`;
+  };
   const section = (en, zh, body, stamp = "") => body || stamp ? `<section class="cb-section"><h4>${label(en,zh)}${stamp}</h4>${body}</section>` : "";
   const uniqueValues = (value, against) => arr(value).filter((item) =>
     !arr(against).some((other) => text(other).trim() === text(item).trim()));
@@ -255,8 +260,9 @@
       (learning.length ? `<details class="cb-full"><summary>${label("AI reasoning", "AI 治療思路")}${visitStamp(v.tcmLearningVisit)}</summary>${learning.map((entry) => learningEntry(entry)).join("")}</details>` : ""),
       stamp);
   }
-  function acupunctureHtml(note, _P, options = {}) {
+  function acupunctureHtml(note, P, options = {}) {
     const values = has(note?.pointsUsed) ? String(note.pointsUsed) : "";
+    const references = arr(note?.acupointLinks);
     const parsed = values ? acuSets?.parse(values, options.acuPointOptions?.()) : null;
     const sets = parsed?.sets || [];
     const pointRow = (point) => {
@@ -265,14 +271,15 @@
       const display = point.mapped
         ? `<a class="note-term-link" href="#point/${esc(encodeURIComponent(point.code))}" title="${esc(point.code)}">${esc(point.raw)}${name ? ` <span lang="zh-Hant">${esc(name)}</span>` : ""}</a>`
         : `<span class="cb-original">${esc(point.raw)}</span>`;
-      // Preserve recognized laterality when it was supplied at group level.
-      const sideInRaw = side && /(?:\((?:left|right|bilateral|[lrb])\)|左|右|雙側)/i.test(point.raw);
+      // The parser already stripped explicit side markers from text. Keep the original marker in raw.
+      const sideInRaw = point.raw.trim() !== point.text || /\bbilateral(?:ly)?\b/i.test(point.raw);
       return `<li class="cb-point${point.mapped ? " is-mapped" : ""}"><span>${display}</span>
         ${side && !sideInRaw ? `<small>${label(...side)}</small>` : ""}</li>`;
     };
     const points = sets.map((set) => {
       const heading = set.index ? label(`Set ${set.index}`, `第 ${set.index} 組`) : label("Ungrouped in record", "原記未分組");
-      const timing = set.index && (set.minutes !== null ? label(`${set.minutes} min`, `${set.minutes} 分鐘`) : "");
+      const timing = set.index && (set.minutes !== null ? label(`${set.minutes} min`, `${set.minutes} 分鐘`) :
+        set.minutesNote === "not_documented" ? label("Duration not recorded", "留針時間未記載") : "");
       const rationale = set.index && sets.filter((other) => other.index === set.index).length === 1
         ? arr(options.acuLearning).filter((e) => e.section === "acu.set" && e.setIndex === set.index) : [];
       return `<section class="cb-acu-set"><h5>${heading} ${timing ? `<small>${timing}</small>` : ""}</h5>
@@ -287,16 +294,19 @@
       row("Recorded modalities & parameters", "原記外治與參數", note.modalities),
       row("Documented modalities", "原記外治項目", note.modalitiesPerformed),
     ].join("") : "";
-    return `<section class="cb-acupuncture cb-section" tabindex="-1" aria-label="Latest acupuncture 最近針灸用穴">
-      <h4>${options.caseOverview ? label("Performed acupuncture", "最近實際用穴") :
-        options.prior ? label("Prior acupuncture", "前次用穴") : label("Latest acupuncture", "最近用穴")}${options.caseOverview ? "" : (options.visitStamp || dateMark)(note)}</h4>
-      ${options.caseOverview && note ? `<p class="cb-acupuncture-visit">${dateMark(note)}${options.provider ? `<span>${esc(options.provider)}</span>` : ""}</p>` : ""}
+    const visit = treatmentVisit(note, P, options.visitStamp);
+    const heading = !values && references.length ? label("Acupuncture references", "穴位連結") :
+      options.caseOverview ? label("Performed acupuncture", "最近實際用穴") :
+        options.prior ? label("Prior acupuncture", "前次用穴") : label("Latest acupuncture", "最近用穴");
+    return `<section class="cb-acupuncture cb-section" tabindex="-1" aria-label="Acupuncture records 針灸紀錄">
+      <h4>${heading}</h4>
+      ${visit ? `<p class="cb-acupuncture-visit">${visit}</p>` : ""}
       ${values ? `<div data-source="recorded">
         ${options.showPrinciple ? `<dl>${row("Treatment principle for this visit", "該次原記治則",note.treatmentPrinciple)}</dl>` : ""}
         <div class="cb-acupuncture-points">${points || `<div class="cb-original">${esc(values)}</div>`}</div>
         <details class="cb-full" data-cb-original><summary>${label("Original point and technique record", "穴位與手法原文")}</summary><dl>${row("Recorded points", "用穴原文", values)}${detail}</dl></details></div>`
         : `<p class="cb-empty">${label("No points recorded", "未記載用穴")}</p>
-          ${arr(note?.acupointLinks).length ? `<dl>${row("Linked references only", "僅有穴位連結可核對",note.acupointLinks)}</dl>` : ""}
+          ${references.length ? `<dl>${row("Linked references only", "僅有穴位連結可核對",references)}</dl>` : ""}
           ${detail ? `<details class="cb-full"><summary>${label("Treatment details", "治療欄位")}</summary><dl>${detail}</dl></details>` : ""}`}
     </section>`;
   }
@@ -324,13 +334,22 @@
       datedVisits.add(visit);
       return dateMark(visit);
     };
+    const treatmentStamp = (visit) => {
+      if (visit === v.last && !o.caseOverview) return `<span class="cb-date">${label("Same visit", "同次就診")}</span>`;
+      datedVisits.add(visit);
+      return dateMark(visit);
+    };
     const herbalRecord = (visit, unverified = false) => {
       if (!visit) return "";
-      const original = text(visit.formulaHerbs || [...arr(visit.formulaLinks), ...arr(visit.herbLinks)]);
+      const recorded = has(visit.formulaHerbs);
+      const original = text(recorded ? visit.formulaHerbs : [...arr(visit.formulaLinks), ...arr(visit.herbLinks)]);
       const reading = herbalReading(original);
       const source = reading === original ? "" : `<details class="cb-full" data-cb-original><summary>${label("Source record", "原文")}</summary><div class="cb-original">${esc(original)}</div></details>`;
-      return `<div class="cb-herbal-record">
-        <div class="cb-metadata">${visitStamp(visit)} ${unverified ? label("Issuance unverified", "未確認開立") : label("Prior record · Current use unknown", "歷史紀錄 · 服用未確認")}</div>
+      const [status, caption] = unverified ? ["unverified", label("Issuance unverified", "未確認開立")] :
+        recorded ? ["recorded", label("Recorded herbs · Current use unknown", "原記方藥 · 服用未確認")] :
+          ["references", label("Herbal references only", "僅有方藥連結")];
+      return `<div class="cb-herbal-record" data-rx-status="${status}">
+        <div class="cb-metadata cb-herbal-visit">${treatmentVisit(visit, P, treatmentStamp)} <span class="cb-herbal-status">${caption}</span></div>
         ${has(reading) ? `<div class="cb-original">${esc(reading)}</div>` : ""}${source}</div>`;
     };
     const quick = s.quick;
@@ -380,9 +399,8 @@
         ${o.fullRecordAction || `<button type="button" class="ghost" data-cb-set="full" aria-pressed="false">${label("History", "歷程")}</button>`}
       </div>`;
     const tcm = tcmHtml(v, o, visitStamp);
-    const acupuncture = acupunctureHtml(v.acupuncture, P, { ...o, visitStamp, showPrinciple: v.acupuncture !== v.reasoning,
-      acuLearning: o.caseOverview ? [] : v.learningByVisit.get(v.acupuncture), prior: v.before,
-      provider: o.caseOverview ? P.splitSupervisorField(v.acupuncture?.referralOrSupervisorQuestion).provider : "" });
+    const acupuncture = acupunctureHtml(v.acupuncture, P, { ...o, visitStamp: treatmentStamp, showPrinciple: v.acupuncture !== v.reasoning,
+      acuLearning: o.caseOverview ? [] : v.learningByVisit.get(v.acupuncture), prior: v.before });
     const western = section("Biomedical diagnosis", "西醫診斷", (biomedical ? `<dl data-source="recorded">${biomedical}</dl>`
       : o.caseOverview ? `<p class="cb-empty">${has(n.assessment)
         ? label("See the recorded assessment", "西醫診斷未結構化，見原記評估")

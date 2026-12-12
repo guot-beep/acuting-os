@@ -227,6 +227,24 @@ check("同一次就診日期只在病例重點標一次，治療思路與西醫�
   && /Biomedical diagnosis[\s\S]*Fixture biomedical[\s\S]*Original SOAP assessment/.test(atAGlance));
 check("不同就診的方藥仍各有日期", ["2026-01-01", "2026-01-02"].every((date) =>
   (atAGlance.match(new RegExp(`datetime="${date}"`, "g")) || []).length === 1));
+const treatmentFixture = {
+  id: "case.synthetic-treatment-sources",
+  soapNotes: [
+    { visitDate: "2026-01-04", subjective: "Later fictional SOAP" },
+    { visitDate: "2026-01-03", pointsUsed: "Set 1 (Duration not documented): LI4（L）", referralOrSupervisorQuestion: "Provider: Demo Needling" },
+    { visitDate: "2026-01-02", formulaHerbs: "Fictional formula, issuance unverified", referralOrSupervisorQuestion: "Provider: Demo Review" },
+    { visitDate: "2026-01-01", formulaLinks: ["formula.fictional"], referralOrSupervisorQuestion: "Provider: Demo Herbs" },
+  ],
+};
+const treatmentsBefore = JSON.stringify(treatmentFixture);
+const treatments = Brief.render(Brief.build(treatmentFixture, {unconfirmedRx: (s) => s.includes("unverified")}, P), {caseOverview:true});
+check("最近針灸的施作日期與原記醫師取自同一筆，原始側別與未記時間不改",
+  /cb-acupuncture-visit[^]*datetime="2026-01-03"[^]*Demo Needling[^]*Duration not recorded[^]*LI4（L）/.test(treatments)
+  && !/LI4（L）[\s\S]{0,35}>Left</.test(treatments));
+check("方藥未確認開立與僅有方藥連結各保留自己來源，不改病例",
+  /data-rx-status="references"[^]*datetime="2026-01-01"[^]*Demo Herbs[^]*Herbal references only/.test(treatments)
+  && /data-rx-status="unverified"[^]*datetime="2026-01-02"[^]*Demo Review[^]*Issuance unverified/.test(treatments)
+  && JSON.stringify(treatmentFixture) === treatmentsBefore);
 const herbalOriginal = "Herbs Rx (CPT 1000 Herbal Medicine billed):\nFixture herb 12 (unit unspecified)\nCPT: 1000\nFictional instructions\nCPT 1000 — treatment note follows.";
 const herbalNote = Object.freeze({visitDate:"2026-01-03", formulaHerbs:herbalOriginal});
 const herbalView = Brief.render(Brief.build({id:"case.synthetic-billing", soapNotes:[herbalNote]}, {}, P), {includeHistory:false});
