@@ -206,6 +206,20 @@ check("原始來源保留重複文字與臨床混合行", Brief.fullSource({refe
 check("警示保留在重點之前，依據收在可展開區，病例不被改寫", brief.indexOf("Fixture safety flag") > 0 && brief.indexOf("Fixture safety flag") < brief.indexOf("Clinical highlights") && /cb-evidence-sources[\s\S]*安全旗標/.test(brief) && JSON.stringify(fictional) === originalFictional);
 check("辨證與實際配穴保留原始關係，原來源與 AI 分開", brief.indexOf("Fixture safety flag") < brief.indexOf("Original provider wording") && brief.indexOf("Original provider wording") < brief.indexOf("Fictional hypothesis") && brief.indexOf("Fictional hypothesis") < brief.indexOf('class="cb-acupuncture cb-section"') && brief.includes('data-source="recorded"') && brief.includes('data-source="ai_learning"'));
 const atAGlance = brief.split('<div data-cb-record>')[0];
+const prep = Brief.render(view, {safetyFirst:true, patientActions:'<button type="button">Prep actions</button>'});
+check("診前先讀安全再看單筆操作與閱讀層級",
+  prep.indexOf("Fixture safety flag") < prep.indexOf("Prep actions")
+  && prep.indexOf("Prep actions") < prep.indexOf('data-cb-set="quick"')
+  && !prep.includes("SAME DAY"));
+const caseOverview = Brief.render(view, {caseOverview:true, includeHistory:false, includeLearning:false});
+const caseLearning = Brief.deeperLearning(view, {caseOverview:true});
+check("病例首屏保留安全、原記中西醫診斷、治則、實際用穴和施作日期",
+  caseOverview.indexOf("Fixture safety flag") < caseOverview.indexOf("cb-case-core")
+  && ["Original provider wording", "Fixture biomedical", "Demo treatment principle", "Set 4"].every((v) => caseOverview.includes(v))
+  && /cb-acupuncture-visit[\s\S]*datetime="2026-01-03"[\s\S]*Demo clinician/.test(caseOverview));
+check("病例的 AI 辨證及指定組解析移至學習區，原記分組仍直接呈現",
+  ["Fictional hypothesis", "Set two reasoning"].every((v) => caseLearning.includes(v) && !caseOverview.includes(v))
+  && caseLearning.includes("逐組配穴解析") && caseLearning.includes(" · 2") && JSON.stringify(fictional) === originalFictional);
 check("同一次就診日期只在病例重點標一次，治療思路與西醫評估仍可讀",
   /Clinical highlights[^\n]*datetime="2026-01-03"/.test(atAGlance)
   && (atAGlance.match(/datetime="2026-01-03"/g) || []).length === 1
@@ -321,7 +335,9 @@ check("完整來源保留尚未辨識的穴位", Brief.fullSource({pointsUsed:ra
   check("初診:沒有上次治療、主要症狀用主訴", fresh.quick.treatment === null && fresh.quick.symptoms.cc === "虛構腰痛");
   check("診前卡由共用摘要呈現，保留速查、原文及當日既有就診", /clinicalBriefHtml\(view,/.test(uiSrc) && /const dayVisits = view\.dayVisits/.test(uiSrc) && /dayVisits\.map/.test(uiSrc) && brief.includes('data-cb-record'));
   check("列印使用速查並還原各病例原文的展開狀態", /\.ps-card details\[open\]/.test(uiSrc) && /d\.open = false/.test(uiSrc) && /d\.open=open/.test(uiSrc));
-  check("畫面:班表上面有一分鐘安全複習,點代號跳到那一位", /function reviewHtml/.test(uiSrc) && /\$\{reviewHtml\(entries\)\}\s*<div class="ps-workspace">/.test(uiSrc) && /ps-review-pick" data-ps-select=/.test(uiSrc));
+  check("畫面:班表上面有全班安全速查，點代號跳到那一位", /function reviewHtml/.test(uiSrc) &&
+    /<div class="ps-prep-tools ps-noprint">[\s\S]*?\$\{reviewHtml\(entries, flagged\)\}[\s\S]*?<div class="ps-workspace">/.test(uiSrc) &&
+    /ps-review-pick" data-ps-select=/.test(uiSrc));
   const preshiftBrief = Brief.render(view, {latestDateInHeader:true}).split('<div data-cb-record>')[0];
   check("診前單沿用頁首上次就診日期，摘要不重印並保留較早紀錄日期", uiSrc.includes("latestDateInHeader: s.lastVisit === view.last?.visitDate")
     && !preshiftBrief.includes('datetime="2026-01-03"') && preshiftBrief.includes('datetime="2026-01-01"')
@@ -445,6 +461,9 @@ check("UI 只寫自己的 key", (ui.match(/writeKey\(/g) || []).length === 1 && 
 check("交接預覽走 app 共用的唯讀投影、使用 data.schema 與 Markdown", ui.includes("await preshiftExport(requestDate, picks)") && ui.includes("packet?.data?.schema") && ui.includes("preview.value = packet.markdown"));
 check("交接下載直接使用 API 回傳的 JSON 字串", ui.includes("new Blob([result.json], { type: \"application/json\" })") && !ui.includes("JSON.stringify(result.json"));
 check("診前交接的可選病例和預覽接線都用有效班表", ui.includes("exportHtml(active)") && ui.includes("wireExport(el, active)"));
+check("切換診前病人時沿用該日匯出勾選，待匯出內容仍用最新唯讀投影",
+  ui.includes("exportSelectionByDate.get(date)") && ui.includes("exportSelectionByDate.set(date, checkedCases())")
+  && ui.includes("!panel.isConnected || date !== requestDate || requestVersion !== version"));
 
 // ── 7. 在通行碼後面:沒有通行證讀不到、寫不進、不能 DELETE(用真的 clinical-handler,通行碼驗證換成樁) ──
 // 2026-12-03:「ICD: Cervicalgia (M54.2)」是診斷碼,曾讓一半的病人在診前單掛「心律調節器」

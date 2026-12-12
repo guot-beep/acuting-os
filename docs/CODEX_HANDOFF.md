@@ -1,3 +1,9 @@
+## 2026-12-11 — PreShift prep and handoff review
+
+```json
+{"branch":"codex/clinical-brief-receipt","main_base":"995ea4f6","preview_base":"b2922cba","preview":"http://localhost:8797/#ws/preshift","preshift_browser_checks":36,"handoff_browser_checks":131,"preshift_validator_pass":220,"production_deployed":false,"production_data_writes":0,"pending":["Claude D39 upstream learning gate"]}
+```
+
 ## 2026-12-09 — TCM First v2 · D39 Phase B
 
 ```json
