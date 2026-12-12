@@ -96,6 +96,13 @@ let handoffChoices = {};
 let handoffBackedUp = false;
 let handoffLearningResult = null;
 let handoffFileName = "";
+const HANDOFF_REVIEW_LABELS = {
+  blocked: "已阻擋",
+  identity: "核對身分",
+  attention: "其他待核對",
+  ready: "一般待寫入",
+  skipped: "略過或未勾選",
+};
 // Import Receipt acuting-import-receipt-v1(js/visit-handoff.js importReceipt):最近一次寫入成功、雲端存檔確認之後才有。
 // 只含代號不含病歷;新病人的永久編號只在這裡。畫面(顯示 / 下載)歸 Codex。換一份交接檔才清掉。
 let handoffReceipt = null;
@@ -10007,14 +10014,6 @@ function handoffReceiptHtml(receipt) {
     <ul class="handoff-receipt-rows">${rows}</ul>
   </section>`;
 }
-
-const HANDOFF_REVIEW_LABELS = {
-  blocked: "已阻擋",
-  identity: "核對身分",
-  attention: "其他待核對",
-  ready: "一般待寫入",
-  skipped: "略過或未勾選",
-};
 
 function handoffReviewStatus(row, item) {
   if (["needs_code", "ambiguous", "code_not_found"].includes(row.status)) return "identity";
