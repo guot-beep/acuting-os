@@ -1,3 +1,9 @@
+## 2026-12-13 — Return from case knowledge links
+
+```json
+{"branch":"codex/case-knowledge-return","main_base":"1c8785a4","fictional_browser_checks":14,"production_data_writes":0,"covers":["direct point and formula link round trips","browser Back and mobile Back"]}
+```
+
 ## 2026-12-12 — Cases and visit reading
 
 ```json

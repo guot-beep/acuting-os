@@ -19,6 +19,10 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-13 病例知識連結返回
+
+- 病例內直接往返穴位詳情或方劑工作區時，保留原閱讀畫面並恢復焦點及位置。沒有新增病例資料或儲存鍵。中途切到其他工作區走一般導覽。
+
 ## 2026-12-12 治療與就診歷程閱讀
 
 - 病例清單與閱讀區在桌面並排。手機點選病例後可從頂端返回清單，保留查詢及焦點。比較就診保留原流程，入口在「更多」。
