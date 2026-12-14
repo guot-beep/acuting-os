@@ -7,6 +7,9 @@ Ting 說「Claude 輸入病例檔案」時，`YYYY-MM-DD_Visit_Handoff.json` 照
 檔案產出後先跑格式閘門：`node scripts/check-visit-handoff-file.js <檔案>`（只印 ref 與欄位名，不印內容）。
 整條登入流程見 [臨床匯入標準](ACUTING_CLINICAL_IMPORT_STANDARD.md#claude-的實際登入流程codex-照做)。
 
+**2026-12-14 起交接檔由 Claude 產生**，ChatGPT 改做中醫思路、診前準備與跟診紀錄，格式見
+[AI_TEAM_HANDOFF「2026-12-14 給 ChatGPT」](AI_TEAM_HANDOFF.md)。
+
 **交接檔含真實病歷，永遠不進 git**（repo 是公開的）。只放在本機私有資料夾，例 `Downloads/AcuTing_Import_<日期>/`。
 
 匯入程式的行為（你不用寫程式，但要知道它會怎麼處理你的檔案）：

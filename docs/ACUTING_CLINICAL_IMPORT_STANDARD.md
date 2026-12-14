@@ -2,6 +2,8 @@
 
 適用於新病例及新增就診交接。依 [D39 病例資料契約](CLINICAL_RECORD_CONTRACT.md) 區分來源，用 `acuting-visit-handoff-v1` 和既有就診交接預覽。參照 `js/visit-handoff.js`、`app.js` 的 `normalizeSoapNote`／`renderHandoffPanel`／`applyHandoffFromPanel`、`scripts/validate-visit-handoff.js` 與 `data/clinical_cases/localstorage_sqlite_mapping.json`。正式內容、身份核定與醫療判斷由 Ting 核對。
 
+> 2026-12-14 更新：簽名病歷的整理與交接檔改由 Claude 做，ChatGPT 的工作與 End Shift 格式見 [AI_TEAM_HANDOFF「2026-12-14 給 ChatGPT」](AI_TEAM_HANDOFF.md)。
+
 ## 產出與確認
 
 1. **原始紀錄**。保留原始文字、記錄時間與來源。先區分診前病人自述、診中觀察與診後補記。只在私有工作區處理可識別資料。
