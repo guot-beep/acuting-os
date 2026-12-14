@@ -1957,6 +1957,19 @@ document.querySelector("#practiceAuditBtn")?.addEventListener("click", (e) => {
   e.currentTarget.classList.toggle("active", practiceAuditOpen);
   renderPracticeAuditPanel();
 });
+let caseKnowledgeVisit = null;
+caseDetail.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest("a.note-term-link");
+  const destination = link?.getAttribute("href") || "";
+  if (!destination.startsWith("#point/") && destination !== "#ws/formula") return;
+  caseKnowledgeVisit = {
+    link,
+    source: window.location.hash,
+    destination,
+    top: link.getBoundingClientRect().top
+  };
+});
 window.addEventListener("hashchange", handlePointHashChange);
 
 searchInput?.addEventListener("keydown", (event) => {
@@ -2243,9 +2256,23 @@ function applyPointHash() {
   return true;
 }
 
-function handlePointHashChange() {
+function handlePointHashChange(event) {
   if (isSyncingPointHash) return;
   const hash = window.location.hash || "";
+  const previousHash = event.oldURL ? new URL(event.oldURL).hash : "";
+  const referenceVisit = caseKnowledgeVisit?.link.isConnected ? caseKnowledgeVisit : null;
+  const openingReference = referenceVisit && previousHash === referenceVisit.source && hash === referenceVisit.destination;
+  const returningToCase = referenceVisit && previousHash === referenceVisit.destination && hash === referenceVisit.source;
+  if (!openingReference) caseKnowledgeVisit = null;
+  if (returningToCase) {
+    // Wait for the router's workspace activation and queued anchor scroll.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const { link, top } = referenceVisit;
+      if (window.location.hash !== hash || !link.offsetParent) return;
+      link.focus({ preventScroll: true });
+      window.scrollBy({ top: link.getBoundingClientRect().top - top, behavior: "instant" });
+    }));
+  }
   if (hash === "#ws/channels" || hash === "#channelsWorkspace") {
     document.querySelectorAll(".system-tab-btn").forEach((b) => b.classList.remove("active"));
     document.querySelector('.system-tab-btn[data-system-link="channels"]')?.classList.add("active");
@@ -2256,12 +2283,9 @@ function handlePointHashChange() {
     });
     return;
   }
-  if (!applyPointHash()) {
-    render();
-    return;
-  }
-  render();
-  document.querySelector("#acupunctureWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const openedPoint = applyPointHash();
+  render({ keepCaseReading: Boolean(openingReference || returningToCase) });
+  if (openedPoint) document.querySelector("#acupunctureWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // Pointer-aware runtime + persist guard (2026-08-11, INDEPENDENT_AUDIT items
@@ -2679,14 +2703,14 @@ function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(points, null, 2));
 }
 
-function render() {
+function render(options) {
   updateContentModeUI();
   updateModuleNavigation();
   hydrateFilters();
   renderOsStatus();
   renderDatabaseHealth();
   renderKnowledgeCounts();   // CS2
-  renderClinicalCases();
+  if (!options?.keepCaseReading) renderClinicalCases();
   renderPatientsWorkspace();   // Patient Workspace W1
   renderBackupBanner();   // CS1
   // D37 半年開藥回顧提醒。藥櫃 UI 是較晚載入的 defer 腳本:開機第一次 render 時還不在 → 跳過,下一次 render 補上。
