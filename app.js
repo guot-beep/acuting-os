@@ -2703,14 +2703,14 @@ function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(points, null, 2));
 }
 
-function render({ keepCaseReading = false } = {}) {
+function render(options) {
   updateContentModeUI();
   updateModuleNavigation();
   hydrateFilters();
   renderOsStatus();
   renderDatabaseHealth();
   renderKnowledgeCounts();   // CS2
-  if (!keepCaseReading) renderClinicalCases();
+  if (!options?.keepCaseReading) renderClinicalCases();
   renderPatientsWorkspace();   // Patient Workspace W1
   renderBackupBanner();   // CS1
   // D37 半年開藥回顧提醒。藥櫃 UI 是較晚載入的 defer 腳本:開機第一次 render 時還不在 → 跳過,下一次 render 補上。
