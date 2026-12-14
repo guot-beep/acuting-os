@@ -1881,8 +1881,10 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = (document.activeElement && document.activeElement.tagName) || "";
   if (/INPUT|TEXTAREA|SELECT/.test(tag) || document.activeElement?.isContentEditable) return;
-  if (!caseSearch.offsetParent || document.querySelector("dialog[open]")) return;
+  const workspace = caseSearch.closest("#caseWorkspace");
+  if (!workspace?.offsetParent || document.querySelector("dialog[open]")) return;
   e.preventDefault();
+  workspace.classList.remove("case-detail-open");
   caseSearch.focus();
 });
 patientSearch?.addEventListener("input", () => renderPatientsWorkspace());
@@ -8707,8 +8709,11 @@ function renderPatientCaseList() {
       // 點同一位病人不換病例分頁;點別人 → 看他的主要病例
       if (!p || !p.cases.some((c) => c.id === selectedCaseId)) selectedCaseId = button.dataset.primaryCase;
       renderClinicalCases();
-      document.querySelector(".case-workspace[data-workspace='cases']")?.classList.add("case-detail-open");
-      if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) caseDetail.scrollIntoView({ block: "start" });
+      if (window.matchMedia("(max-width: 860px)").matches) {
+        caseDetail.closest("#caseWorkspace").classList.add("case-detail-open");
+        caseDetail.querySelector(".case-reading-head h3")?.focus({ preventScroll: true });
+        caseDetail.scrollIntoView({ block: "start" });
+      }
     });
   });
 }
@@ -8861,9 +8866,10 @@ function renderPatientCrossCaseOverview(item, siblings) {
 function wirePatientHeaderBar(item) {
   // 標籤列開合狀態:點了某個標籤會重畫,重畫後維持她剛剛的開合
   caseDetail.querySelector(".case-tag-bar")?.addEventListener("toggle", (e) => { window.__caseTagBarOpen = e.currentTarget.open; });
-  // 手機上點病人會捲到詳情;這顆(只在窄螢幕顯示)捲回列表,不用一路往上滑過整份病歷。
   document.querySelector("#caseBackToList")?.addEventListener("click", () => {
-    document.querySelector("#caseListPanel")?.scrollIntoView({ block: "start" });
+    caseDetail.closest("#caseWorkspace").classList.remove("case-detail-open");
+    const activeRow = caseList.querySelector(".patient-row.active");
+    (activeRow || caseSearch).focus();
   });
   caseDetail.querySelectorAll("[data-sibling-case]").forEach((b) => b.addEventListener("click", () => {
     selectedCaseId = b.dataset.siblingCase;
@@ -10722,15 +10728,21 @@ function renderClinicalCaseDetail(item) {
   const L = AcuTingClinicalBriefUI.label;
   const patientContext = renderPatientCaseContext(item);
   const latestProvider = AcuTingPreshift.splitSupervisorField(brief.last?.referralOrSupervisorQuestion).provider;
-  const visitRow = (note) => {
-    const validDate = AcuTingClinicalBriefUI.isVisitDate(note.visitDate);
-    const heading = validDate ? `<time datetime="${escapeAttribute(note.visitDate)}">${escapeHtml(note.visitDate)}</time>`
+  const futureVisits = notes.filter((note) => AcuTingClinicalBriefUI.isVisitDate(note.visitDate) && note.visitDate > brief.date);
+  const visitRow = (note, state) => {
+    const reading = recordedSoapReading(note);
+    const heading = state !== "unverified" ? `<time datetime="${escapeAttribute(note.visitDate)}">${escapeHtml(note.visitDate)}</time>`
       : `<span>${escapeHtml(note.visitDate || "Undated · 未填日期")}</span>`;
-    const outcome = String(note.outcomes || "").trim().replace(/\s+/g, " ");
-    const excerpt = outcome.length > 90 ? outcome.slice(0, 90).trimEnd() + "…" : outcome;
-    return `<details class="case-visit"${note === brief.last ? " data-case-latest-visit" : ""}><summary>${heading}${note.visitNumber ? `<span>#${escapeHtml(note.visitNumber)}</span>` : ""}${verdictBadge(note.outcomeVerdict)}
-      ${excerpt ? `<span class="case-visit-outcome">${escapeHtml(excerpt)}</span>` : ""}</summary>
-      ${renderSoapNoteCard(note)}${AcuTingClinicalBriefUI.fullSource(note)}</details>`;
+    const stateLabel = state === "future" ? L("Future date", "未來日期")
+      : state === "unverified" ? L("Date to verify", "日期待確認") : "";
+    return `<details class="case-visit" data-case-visit="${state}"${note === brief.last ? " data-case-latest-visit" : ""}><summary>
+      <span class="case-visit-meta">
+        ${heading}${note.visitNumber ? `<span>#${escapeHtml(note.visitNumber)}</span>` : ""}
+        ${reading.providers.length ? `<span class="case-visit-provider">${L("Provider", "記錄醫師")} ${escapeHtml(reading.providers.join(" · "))}</span>` : ""}
+        ${stateLabel ? `<span class="case-visit-state">${stateLabel}</span>` : verdictBadge(note.outcomeVerdict)}
+      </span>
+      ${state === "recorded" ? renderCaseVisitFacts(note) : ""}
+      </summary>${renderSoapNoteCard(note, reading)}${AcuTingClinicalBriefUI.fullSource(note)}</details>`;
   };
   // 空區塊收成一行(修正:2026-12-01 Ting「Hide empty sections」,規則在 AcuTingCaseSearch.emptyCaseSections)
   const emptySec = AcuTingCaseSearch.emptyCaseSections(item, {
@@ -10755,10 +10767,10 @@ function renderClinicalCaseDetail(item) {
     <div class="case-detail-head case-reading-head">
       <div>
         <div class="case-identity-line">
-          <button type="button" class="ghost case-back-to-list" id="caseBackToList">← 病人列表</button>
+          <button type="button" class="ghost case-back-to-list" id="caseBackToList" data-mode-text data-bilingual="← 病例列表" data-english="← Case list">← 病例列表</button>
           <p class="eyebrow case-detail-label">${caseLabelHtml(AcuTingCaseSearch.caseLabel(item), { clickable: true, fallbackCode: item.patientCode || "Patient" })}${item.displayCode ? `<small class="case-permanent-id" title="病人編號(永久、系統用)">${escapeHtml(item.patientCode || "")}</small>` : ""}</p>
         </div>
-        <h3>${escapeHtml(item.caseTitle || "Untitled case")}</h3>
+        <h3 tabindex="-1">${escapeHtml(item.caseTitle || "Untitled case")}</h3>
         <div class="case-meta">
           ${[item.sex, item.birthYearMonth || item.birthYear, item.occupation].some(Boolean) ? `<span>${escapeHtml([item.sex, item.birthYearMonth || item.birthYear, item.occupation].filter(Boolean).join(" · "))}</span>` : ""}
           ${brief.last ? `<span>${L("Last visit", "最近就診")} <time datetime="${escapeAttribute(brief.last.visitDate)}">${escapeHtml(brief.last.visitDate)}</time></span>` : ""}
@@ -10805,14 +10817,23 @@ function renderClinicalCaseDetail(item) {
       ${window.AcuTingHerbInventoryUI ? AcuTingHerbInventoryUI.caseRxHtml(item) : ""}
       ${emptySec.outcome ? "" : `<details class="cb-full" id="caseSecOutcome"><summary>Outcome trends · 成效追蹤</summary>${renderOutcomeTrackingPanel(item)}</details>`}
     </section>
-    <section class="case-region" id="caseSecSoap" aria-label="Visit History 歷史 SOAP">
-      <h3 class="case-region-title">Visit History <small>歷史 SOAP · ${notes.length}</small></h3>
+    <section class="case-region clinical-brief" id="caseSecSoap" data-cb-mode="${escapeAttribute(mode)}" aria-label="Visit History 歷史 SOAP">
+      <div class="case-visit-header">
+        <h3 class="case-region-title">${L("Visit history", "就診歷程")}</h3>
+        ${brief.history.length > 1 ? `<select data-case-visit-order aria-label="Sort visits · 就診排序">
+          <option value="newest">最新優先 · Newest first</option>
+          <option value="oldest">最早優先 · Oldest first</option>
+        </select>` : ""}
+      </div>
       <div class="case-visit-timeline">
-        ${notes.filter((n) => !brief.unknownDate.includes(n)).map(visitRow).join("") || (!notes.length ? `<p class="cb-empty">No SOAP notes yet · 尚無就診紀錄。</p>` : "")}
-        ${brief.unknownDate.length ? `<div class="cb-date-review"><h4>Visit dates to verify · 待確認就診日期</h4>${brief.unknownDate.map(visitRow).join("")}</div>` : ""}
+        <div class="case-visit-sequence" data-case-visit-sequence>
+          ${brief.history.map((note) => visitRow(note, "recorded")).join("") || `<p class="cb-empty">${L("No past or current dated visits", "尚無已到日期的就診紀錄")}</p>`}
+        </div>
+        ${futureVisits.length ? `<section class="case-visit-excluded" data-case-visit-excluded="future"><h4>${L("Future dates", "未來日期紀錄")} · ${futureVisits.length}</h4>${futureVisits.map((note) => visitRow(note, "future")).join("")}</section>` : ""}
+        ${brief.unknownDate.length ? `<section class="case-visit-excluded cb-date-review" data-case-visit-excluded="unverified"><h4>${L("Visit dates to verify", "待確認就診日期")} · ${brief.unknownDate.length}</h4>${brief.unknownDate.map((note) => visitRow(note, "unverified")).join("")}</section>` : ""}
       </div>
       <details class="cb-full" id="caseSecAnalysis"${window.__caseAnalysisOpen ? " open" : ""}><summary>Longitudinal review · 病程回顧與照護完整度</summary>
-        ${renderVisitBrief(item, notes)}${renderCareReadinessPanel(item, notes)}${renderCaseSwimlanes(item,[...notes].reverse())}${renderCaseTimeline(notes)}
+        ${renderVisitBrief(item, brief.history)}${renderCareReadinessPanel(item, brief.history)}${renderCaseSwimlanes(item,[...brief.history].reverse())}${renderCaseTimeline(brief.history)}
       </details>
     </section>
     <section class="case-region" id="caseSecLearning" aria-label="Clinical Learning 中西醫臨床學習">
@@ -10846,6 +10867,14 @@ function renderClinicalCaseDetail(item) {
     original.querySelector("summary")?.focus({ preventScroll: true });
     original.scrollIntoView({ block: "start" });
   });
+  const visitOrder = caseDetail.querySelector("[data-case-visit-order]");
+  const visitSequence = caseDetail.querySelector("[data-case-visit-sequence]");
+  if (visitOrder && visitSequence) {
+    const newestFirst = [...visitSequence.children];
+    visitOrder.addEventListener("change", () => {
+      visitSequence.append(...(visitOrder.value === "oldest" ? [...newestFirst].reverse() : newestFirst));
+    });
+  }
   document.querySelector("#editCaseInline").addEventListener("click", () => openCaseEditor(item));
   caseDetail.querySelector("[data-deep-edit]")?.addEventListener("click", () => {
     openCaseEditor(item);
@@ -11543,12 +11572,45 @@ function renderDeepStudyPanel(item, opts = {}) {
   </section>`;
 }
 
-function renderSoapNoteCard(note) {
-  const { herbalReading, readingProjection } = AcuTingClinicalBriefUI;
+function recordedSoapReading(note) {
+  const { readingProjection } = AcuTingClinicalBriefUI;
   const subjective = readingProjection(note.subjective);
   const referral = readingProjection(note.referralOrSupervisorQuestion);
   const providers = [...new Set([...subjective.metadata, ...referral.metadata]
     .filter((entry) => entry.kind === "provider").map((entry) => entry.value))];
+  return { subjective, referral, providers };
+}
+
+function renderCaseVisitFacts(note) {
+  const { label: L, herbalReading } = AcuTingClinicalBriefUI;
+  const fact = (label, value, modifier = "") => `<span class="case-visit-fact${modifier}">
+    <span class="case-visit-field-label">${label}</span> <span class="case-visit-text">${value}</span></span>`;
+  const facts = [];
+  const pointText = String(note.pointsUsed || "").trim();
+  if (pointText) {
+    const count = window.AcuTingAcuSets?.parse(pointText).sets.filter((set) => set.index > 0 && set.items.length).length || 0;
+    facts.push(fact(L("Recorded points", "原記用穴"), count ? L(`${count} ${count === 1 ? "set" : "sets"}`, `${count} 組`)
+      : L("See source record", "查看原文")));
+  } else if (note.acupointLinks?.length) {
+    facts.push(fact(L("Point references", "穴位參照"), escapeHtml(truncateText(note.acupointLinks.join(" · "), 90))));
+  }
+  const herbText = herbalReading(note.formulaHerbs || "").replace(/\s+/g, " ").trim();
+  const herbRefs = [...(note.formulaLinks || []).map(resolveFormulaName), ...(note.herbLinks || []).map(resolveHerbName)];
+  const unverified = window.AcuTingAutoLink?.unconfirmedRx?.(note.formulaHerbs);
+  if (herbText || herbRefs.length) {
+    const title = unverified ? L("Issuance unverified", "方藥開立待核")
+      : herbText ? L("Herbal record", "原記方藥") : L("Herbal references", "方藥參照");
+    facts.push(fact(title, escapeHtml(truncateText(herbText || herbRefs.join(" · "), 105))));
+  }
+  const outcome = truncateText(String(note.outcomes ?? "").replace(/\s+/g, " "), 120);
+  if (outcome) facts.push(fact(L("Recorded response", "本次記錄反應"), escapeHtml(outcome), " case-visit-outcome"));
+  if (note.prePostScores?.length) facts.push(fact(L("Same-visit before / after", "同診前後記錄"), L("See details", "查看詳細紀錄")));
+  if (note.adverseEvents?.length) facts.push(fact(L("Adverse event records", "不良事件紀錄"), escapeHtml(note.adverseEvents.length)));
+  return facts.length ? `<span class="case-visit-scan">${facts.join("")}</span>` : "";
+}
+
+function renderSoapNoteCard(note, { subjective, referral } = recordedSoapReading(note)) {
+  const { herbalReading } = AcuTingClinicalBriefUI;
   const has = (value) => Array.isArray(value) ? value.length > 0 : String(value ?? "").trim() !== "";
   const cell = (label, value, html) => has(value)
     ? `<div><small>${escapeHtml(label)}</small><span>${html ?? escapeHtml(value)}</span></div>` : "";
@@ -11568,7 +11630,6 @@ function renderSoapNoteCard(note) {
     <article class="soap-note" id="soap-${escapeAttribute(note.id)}">
       <div class="timeline-head">
         <div class="case-actions">
-          ${providers.length ? `<span class="timeline-date">${escapeHtml(providers.join(" · "))}</span>` : ""}
           ${[note.fertilityPhase, note.cyclePhase, note.workflowLink, note.cycleDay ? `CD${note.cycleDay}` : ""].some(Boolean)
             ? `<small class="timeline-date">${escapeHtml([note.fertilityPhase, note.cyclePhase, note.workflowLink, note.cycleDay ? `CD${note.cycleDay}` : ""].filter(Boolean).join(" · "))}</small>` : ""}
           ${avsStatusBadge(note)}

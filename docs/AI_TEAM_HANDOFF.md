@@ -19,6 +19,12 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-12 治療與就診歷程閱讀
+
+- 病例清單與閱讀區在桌面並排。手機點選病例後可從頂端返回清單，保留查詢及焦點。比較就診保留原流程，入口在「更多」。
+- 針灸與方藥依原始就診標示日期與 Provider。方藥的原記、未確認開立與僅有連結分開。舊病例若只在手法欄記載組別，保留手法原文。
+- 病例歷程只將已到日期列入速查。未來或待核日期仍可查看原始 SOAP。療效文字只呈現同筆原記；跨診歸因尚無可靠欄位。
+
 ## 2026-12-11 病例首屏與匯入回執（Codex 預覽）
 
 - PreShift 先顯示所選病人的安全事項。匯出沿用 `preshiftExport(date, picks)`，同日換病人會保留勾選、清掉舊預覽。匯出結果顯示既有資料投影的版本、筆數及移除行數。
