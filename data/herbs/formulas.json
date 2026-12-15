@@ -61486,6 +61486,123 @@
       ]
     },
     {
+      "id": "formula.ji_sheng_shen_qi_wan",
+      "name_zh": "濟生腎氣丸",
+      "name_en": "Ji Sheng Shen Qi Wan",
+      "pinyin": "Ji Sheng Shen Qi Wan",
+      "review_status": "draft",
+      "category": "補益劑 / Tonify",
+      "category_en": "Tonify",
+      "category_zh": "補益劑",
+      "public_safe": false,
+      "on_board_list": false,
+      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
+      "exam_star": 0,
+      "pattern_indications_zh": [
+        "腎陽虛水腫"
+      ],
+      "pattern_indications_en": [
+        "Edema due to Kidney Yang deficiency"
+      ],
+      "composition": [
+        {
+          "herb_id": "herb.shu_di_huang",
+          "herb_zh": "熟地黃",
+          "pinyin": "Shu Di Huang",
+          "herb_en": "Prepared Rehmannia Root"
+        },
+        {
+          "herb_id": "herb.shan_zhu_yu",
+          "herb_zh": "山茱萸",
+          "pinyin": "Shan Zhu Yu",
+          "herb_en": "Cornus Fruit"
+        },
+        {
+          "herb_id": "herb.shan_yao",
+          "herb_zh": "山藥",
+          "pinyin": "Shan Yao",
+          "herb_en": "Dioscorea Rhizome"
+        },
+        {
+          "herb_id": "herb.fu_zi",
+          "herb_zh": "製附子",
+          "pinyin": "Zhi Fu Zi",
+          "herb_en": "Prepared Aconite Root"
+        },
+        {
+          "herb_id": "herb.gui_zhi",
+          "herb_zh": "桂枝",
+          "pinyin": "Gui Zhi",
+          "herb_en": "Cinnamon Twig"
+        },
+        {
+          "herb_id": "herb.ze_xie",
+          "herb_zh": "澤瀉",
+          "pinyin": "Ze Xie",
+          "herb_en": "Alisma Rhizome"
+        },
+        {
+          "herb_id": "herb.fu_ling",
+          "herb_zh": "茯苓",
+          "pinyin": "Fu Ling",
+          "herb_en": "Poria Sclerotium"
+        },
+        {
+          "herb_id": "herb.mu_dan_pi",
+          "herb_zh": "牡丹皮",
+          "pinyin": "Mu Dan Pi",
+          "herb_en": "Moutan Cortex"
+        },
+        {
+          "herb_id": "herb.chuan_niu_xi",
+          "herb_zh": "川牛膝",
+          "pinyin": "Chuan Niu Xi",
+          "herb_en": "Cyathula Root"
+        },
+        {
+          "herb_id": "herb.che_qian_zi",
+          "herb_zh": "車前子",
+          "pinyin": "Che Qian Zi",
+          "herb_en": "Plantago Seed"
+        }
+      ],
+      "curation_note": "2026-12-15 依課件新建（Ting 要藥櫃缺的卡補做）。課件只寫「金匱腎氣丸 + 川牛膝、車前子（利尿）」與主治「腎陽虛水腫」：沒有加味劑量、沒有君臣佐使、沒有獨立功效，這些欄位留空不補。原方關係由金匱腎氣丸的 formula_family（方剂学汇总 Table 291）鏡射成 derived_from。",
+      "field_sources": {
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "category_zh": [
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p19"
+        ],
+        "composition": [
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p19",
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p69"
+        ],
+        "pattern_indications_zh": [
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p19",
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p69"
+        ],
+        "pattern_indications_en": [
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p19",
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p69"
+        ]
+      },
+      "derived_from": {
+        "formula_id": "formula.jin_gui_shen_qi_wan",
+        "name_zh": "金匱腎氣丸",
+        "relation": "加",
+        "change": [
+          "+川牛膝",
+          "+車前子"
+        ],
+        "indication_zh": "腎陽虛水腫",
+        "source": "curriculum 方剂学汇总 Table 291 (Jin Gui Shen Qi Wan)"
+      }
+    },
+    {
       "id": "formula.zhi_gan_cao_tang",
       "name_zh": "炙甘草湯",
       "name_en": "Honey-Fried Licorice Decoction",
@@ -142849,6 +142966,194 @@
           "ruling": "D28/A1(a). after=[脾虛者慎用。]; needs_review(1)=[若服用本方導致腹瀉未能痊癒，宜改用他方。 <no_direction_token>]"
         }
       ]
+    },
+    {
+      "id": "formula.gui_lu_er_xian_jiao",
+      "name_zh": "龜鹿二仙膠",
+      "name_en": "Tortoise Shell and Deer Antler Syrup",
+      "pinyin": "Gui Lu Er Xian Jiao",
+      "review_status": "draft",
+      "category": "補益劑 / Tonify",
+      "category_en": "Tonify",
+      "category_zh": "補益劑",
+      "source_classic": "《醫方考》",
+      "public_safe": false,
+      "on_board_list": false,
+      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
+      "exam_star": 0,
+      "actions_zh": [
+        "滋陰",
+        "填精",
+        "益氣",
+        "壯陽"
+      ],
+      "actions_en": [
+        "Nourishes and replenishes Yin",
+        "Tonifies Essence",
+        "Augments Qi",
+        "Tonifies and strengthens Yang"
+      ],
+      "pattern_indications_zh": [
+        "腎陰陽兩虛",
+        "任督精血不足"
+      ],
+      "pattern_indications_en": [
+        "Kidney Yin and Yang deficiency",
+        "Insufficiency of essence and blood in the Ren and Du vessels"
+      ],
+      "clinical_manifestations_zh": "形體消瘦、乏力、遺精、陽痿、視力減退、腰膝痠軟無力、久不孕育。",
+      "clinical_manifestations_en": "Emaciation, weakness, spermatorrhea, impotence, diminished visual acuity, achy and weak lower back and knees, long-term infertility.",
+      "pulse_zh": "細弱。",
+      "pulse_en": "Thready, frail",
+      "composition": [
+        {
+          "herb_zh": "鹿角",
+          "pinyin": "Lu Jiao",
+          "herb_en": "Deer Antler",
+          "role_zh": "君",
+          "role_en": "Chief",
+          "dose_range": "5000g",
+          "dose_basis": "formula_batch_amount",
+          "dose_basis_note_zh": "課件表格 Amount 欄是熬膠的整批用量；成膠後每次服 3–9 g。",
+          "in_formula_zh": "溫腎壯陽，入督脈。",
+          "in_formula_en": "Warms the Kidneys, tonifies Yang, enters the Du vessel"
+        },
+        {
+          "herb_id": "herb.gui_ban",
+          "herb_zh": "龜板",
+          "pinyin": "Gui Ban",
+          "herb_en": "Tortoise Plastron",
+          "role_zh": "君",
+          "role_en": "Chief",
+          "dose_range": "2500g",
+          "dose_basis": "formula_batch_amount",
+          "dose_basis_note_zh": "課件表格 Amount 欄是熬膠的整批用量；成膠後每次服 3–9 g。",
+          "in_formula_zh": "滋陰養血，入任脈。",
+          "in_formula_en": "Nourishes Yin and Blood, enters the Ren vessel"
+        },
+        {
+          "herb_id": "herb.gou_qi_zi",
+          "herb_zh": "枸杞子",
+          "pinyin": "Gou Qi Zi",
+          "herb_en": "Lycium Fruit",
+          "role_zh": "臣",
+          "role_en": "Deputy",
+          "dose_range": "1500g",
+          "dose_basis": "formula_batch_amount",
+          "dose_basis_note_zh": "課件表格 Amount 欄是熬膠的整批用量；成膠後每次服 3–9 g。",
+          "in_formula_zh": "助補肝腎精血。",
+          "in_formula_en": "Helps tonify the Liver and Kidneys, essence and blood"
+        },
+        {
+          "herb_id": "herb.ren_shen",
+          "herb_zh": "人參",
+          "pinyin": "Ren Shen",
+          "herb_en": "Ginseng Root",
+          "role_zh": "臣",
+          "role_en": "Deputy",
+          "dose_range": "500g",
+          "dose_basis": "formula_batch_amount",
+          "dose_basis_note_zh": "課件表格 Amount 欄是熬膠的整批用量；成膠後每次服 3–9 g。",
+          "in_formula_zh": "補元氣以生陰血。",
+          "in_formula_en": "Tonifies source Qi to generate Yin and Blood"
+        }
+      ],
+      "preparation_zh": "熬膏：久煎至全部藥材化成膏，密封貯存；每次 3–9 g，以酒或淡鹽溫開水送服。",
+      "preparation_en": "Prepared as a syrup (reduction): cook for hours until all ingredients melt into a paste and store in a sealed vessel; take 3–9 g per dose with wine or lightly salted warm water.",
+      "applications_zh": [
+        "陰陽、氣血、精俱虛，任督空虛",
+        "久病或長期體弱所致的嚴重虧損",
+        "低血壓",
+        "重症肌無力",
+        "心絞痛",
+        "早衰（二十多歲即見衰象）",
+        "陽痿",
+        "青少年子宮出血"
+      ],
+      "applications_en": [
+        "Yin and Yang, Qi and Blood, and Essence deficiency; emptiness of the Ren and Du vessels",
+        "Severe depletion due to prolonged disease or long-term general debility",
+        "Hypotension",
+        "Myasthenia gravis",
+        "Angina pectoris",
+        "Early aging (in the 20s)",
+        "Impotence",
+        "Uterine bleeding in teenagers"
+      ],
+      "modifications_zh": [
+        "頭暈、視物模糊：加菊花、天麻。",
+        "遺精頻繁：加金櫻子、益智仁。"
+      ],
+      "modifications_en": [
+        "Dizziness, blurred vision: add Ju Hua and Tian Ma.",
+        "Frequent nocturnal emissions: add Jin Ying Zi and Yi Zhi Ren."
+      ],
+      "curation_note": "2026-12-15 依課件新建（Ting 要藥櫃缺的卡補做）。鹿角在中藥庫（herb_canon_shortlist）沒有記錄，F12 不准組成有查無藥材的卡標成已整理，所以 field_sources 不掛 actions_zh；功效中文直譯自 actions_en（課件原文）。中藥庫有了 herb.lu_jiao 再升級。課件沒有寫禁忌、舌象，這兩欄留空不補。",
+      "field_sources": {
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "source_classic": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "category_zh": [
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "actions_en": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "pattern_indications_zh": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "pattern_indications_en": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "clinical_manifestations_zh": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "clinical_manifestations_en": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "pulse_zh": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "pulse_en": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "composition": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79",
+          "curriculum/formulas/Formulations Summary Chart.docx.md#p24"
+        ],
+        "preparation_zh": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79"
+        ],
+        "preparation_en": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79"
+        ],
+        "applications_zh": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79"
+        ],
+        "applications_en": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79"
+        ],
+        "modifications_zh": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79"
+        ],
+        "modifications_en": [
+          "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79"
+        ]
+      }
     }
   ]
 }
