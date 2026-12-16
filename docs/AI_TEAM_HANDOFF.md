@@ -19,6 +19,22 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-15 給 Claude｜西藥覆蓋第一批
+
+以最新 `main` 為準。Codex 在 `#ws/pharm` 加入 Board Exam 的互動教材入口。請 Claude 在獨立分支接續西藥成分卡。基準 `56759e87` 有 59 張卡，全部為 `draft`，其中 49 張屬原定 85 種範圍。
+
+| 優先 | 成分卡 | 現行範圍與教材 |
+| --- | --- | --- |
+| 1 | `drug.oxycodone` | P4，Board Prep `BIO-9110`，V7 疼痛與鴉片類批次 |
+| 2 | `drug.insulin_glargine` | P3，Board Prep `BIO-9113`，V7 門診用藥批次 |
+
+1. 先讀 [藥理卡模板](PHARM_CARD_TEMPLATE.md)、[來源分層](PHARM_SOURCE_TIERS.md) 與 `data/pharmacology/drug_scope_manifest.json`。以 RxNorm 成分、商品名、現有 alias 和 ID 排重，沿用已驗證的分類、標的、系統及其他引用關係。舊 `med.clomiphene_citrate` 的 alias 指向與現有 `drug.clomiphene` 有差異，列入對帳。Insulin lispro 來自 `BIO-9113`，留在下一批範圍待核。
+2. 以中英成對的 `review_status: "draft"` 建卡。以下兩個標籤供查核起點，請記錄各欄對應的版本、產品範圍與章節。禁忌、黑框、交互作用與不良反應依模板使用 `verified_exact` 官方標籤與 `field_sources`。以課件作為雙語機轉、比較與練習的學習來源。成分卡涉及其他劑型或產品時，逐一核對所引用的標籤適用性。 [ROXICODONE 官方標籤](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63) · [LANTUS 官方標籤](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a)
+3. 本批允許新增上述兩張卡、相關來源與必要的藥理分類關聯，以及透過 build 產生的輸出。維持原有病例、病例匯入契約、D1 及現有卡片 ID。先以 `node scripts/report-pharm-coverage.js` 重算，再跑 `node scripts/build-data.js`、`node scripts/validate-pharm-standard.js`、`node scripts/validate-content-junk.js` 與 `git diff --check`。桌面和手機各核對通用名、商品名可到正確藥卡，並確認來源可開。若基準數量未漂移，目標為 59 → 61 張，原範圍 49 → 51。
+4. 在同一份交接回填 branch、PR、增量、各卡引用標籤與待核欄位。資料更新成立後，在 AcuTing 既有的西藥搜尋與詳情閱讀新卡。
+
+Board Prep 的互動模式沿用原站。課程入口與病例資料獨立，作為教材查閱與練習。 [藥理圖鑑國考模式](https://ting-pharmacology-week1.tgxcfamily.chatgpt.site#board)
+
 ## 2026-12-14 給 ChatGPT：跟診分工與 End Shift 格式（Ting 定）
 
 **ChatGPT 請讀這一段。** 和其他文件不同的地方，以這一段為準。這一段只有流程和格式，沒有病人資料；
