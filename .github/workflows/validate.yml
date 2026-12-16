@@ -917,6 +917,9 @@ jobs:
       #    board-pair 原本正本缺檔時 exit 0(看不見就報綠),接線前已改成 exit 2。
       - name: board exam pair attribution matches the outline in repo (source missing = FAIL, not PASS)
         run: node scripts/validate-board-pair-attribution.js
+      # 2026-12-16 Package 06 驗收:方劑卡考試橫幅只讀 on_board_list,22 首錯標 ★、10 首漏標。
+      - name: formula board banner matches NCBAHM 2026 CH Appendix C (source missing = FAIL, not PASS)
+        run: node scripts/validate-formula-board-list.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: found_in_formulas counts stay within bounds

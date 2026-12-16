@@ -1,3 +1,25 @@
+## 2026-12-16 Claude — Package 06 驗收 + 方劑考綱標記修正 + 症狀卡 30 張 + 文件分工
+
+Ting:「Package 06 … 請補登正式 dispatch,直接審核現有成果」;「統一 AI 協作規範」;「Codex 恢復前的準備」;「繼續做那30張症狀卡」。
+完整驗收內容在 `docs/ANTIGRAVITY_HANDOFF.md` 派工索引;Codex 交接與下一階段清單在 `docs/AI_TEAM_HANDOFF.md`。
+
+- **方劑考綱標記**:`on_board_list` 22 首錯標 ★、10 首漏標 → 0 / 0。CH Appendix C 解析數 169 → 181。
+  新閘門 `validate-formula-board-list` 已接上 CI。重現:`node scripts/validate-formula-board-list.js`。
+- **P06 B/C/D 落庫**:病症 508 → 511,新增 3、修改 21,損失 0 行。25 個 PMID 全部核到。A/E 留 staging。
+- **症狀卡**:124 → 154 張(新增 30)。95 個網址全部回 200;Bastyr 只引檔名,共 247 處。重現:`node scripts/validate-symptom-standard.js`。
+- **修 bug**:病症卡症狀 chip 帶中文 0/369 → 369/369。原因是 `ENTITY_NAMES` 取到 `K.symptoms.policy`,不是 records。
+- **文件分工**:
+  - 憲法 §一 所有權表加兩列;
+  - AGENTS.md 收工流程改寫;
+  - AI_TEAM_HANDOFF 檔頭改寫。
+  - 結果:四份文件各管一件事,一件任務的內容只寫一處。
+- **驗證**:condition / symptom / formula standard、content-junk、bilingual-index-pairing、card-text-audience、
+  rendered-reference 全 PASS;ratchet 沒有退步;UI 凍結 PASS;病人代號新增命中 0。
+- **未解**:
+  - 中藥考綱只標了 48/296;
+  - 考綱上兩首方劑還沒有卡(桂枝加龍骨牡蠣湯、蠲痹湯);
+  - `board_tags` 契約還沒定;
+  - P07/P08 等 Ting 確認授權。
 # 2026-12-16 — Package 05 整合:理學檢查 9 → 50、西藥 59 → 65(RxNorm 修 11)、病症卡 26 張加深 + 69 張樣板封存
 
 Ting:「審核最新三條成果分支 … 建立 PR、執行正式 CI … 依既有授權流程合併及部署」。
