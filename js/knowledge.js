@@ -2959,6 +2959,19 @@
   }
 
   // ---- Comparisons ---------------------------------------------------------
+  // Keep the source cards and safety text accessible if the optional explorer
+  // script was blocked or a cached page only loaded knowledge.js.
+  function mountReader(options, rows) {
+    if (globalThis.AcuTingExplorer) return globalThis.AcuTingExplorer.mount(options);
+    const { input, host, search, render } = options;
+    const refresh = () => {
+      const q = String(input.value || "").trim().toLowerCase();
+      const hits = q ? rows.filter(r => search(r).toLowerCase().includes(q)) : rows;
+      host.innerHTML = render(hits) || '<p class="k-missing">查無資料 / No matches</p>';
+    };
+    input.addEventListener("input", refresh);
+    return refresh;
+  }
   const comparisonHost = el("comparisonRecords");
   if (comparisonHost) {
     const comparisons = (K.comparisons && K.comparisons.records) || [];
@@ -3117,13 +3130,13 @@
 
     let comparisonReader;
     const updateComparisonGrid = () => {
-      comparisonReader ||= globalThis.AcuTingExplorer.mount({
+      comparisonReader ||= mountReader({
         K, kind: "comparison", host: el("comparisonGrid"), input: el("comparisonFilter"),
         render: renderComparisons, esc, english: isEnglishMode,
         search: r => [r.id, r.title_zh, r.title_en, r.authored_by, r.status, r.review_status,
           r.source_condition_id, conditionLabel(r.source_condition_id), ...(r.compares || []),
           ...(r.compares || []).map(patternLabel), ...(r.dimensions || []), JSON.stringify(r.cells)].join(" ")
-      });
+      }, comparisons);
       comparisonReader();
     };
     const refreshComparisons = renderWhenWorkspaceOpens("comparison", updateComparisonGrid);
@@ -3252,12 +3265,12 @@
 
     let symptomReader;
     const updateSymptoms = () => {
-      symptomReader ||= globalThis.AcuTingExplorer.mount({
+      symptomReader ||= mountReader({
         K, kind: "symptom", host: symptomHost, input: el("symptomFilter"),
         render: renderSymptoms, esc, english: isEnglishMode,
         search: s => JSON.stringify([s.name_zh, s.name_en, s.aliases_zh, s.aliases_en, s.pinyin,
           s.patient_words_zh, s.patient_words_en, s.id, s.definition_zh, s.definition_en])
-      });
+      }, symptoms);
       symptomReader();
     };
     const rerenderSymptoms = renderWhenWorkspaceOpens("symptom", updateSymptoms);

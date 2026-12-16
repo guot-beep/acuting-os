@@ -1650,7 +1650,8 @@ function openSearchTarget(kind, data) {
     return;
   }
   if (kind === "symptom" || kind === "comparison") {
-    globalThis.AcuTingExplorer.navigate(kind, data.id);
+    if (globalThis.AcuTingExplorer) return globalThis.AcuTingExplorer.navigate(kind, data.id);
+    goToSectionAndFlashCard(kind + "Section", data.id);
   }
 }
 
