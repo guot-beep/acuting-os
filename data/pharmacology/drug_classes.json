@@ -2733,6 +2733,155 @@
       },
       "review_status": "draft",
       "gap_note_zh": "本分類為診所常用頻率擴充新建;機轉/警語轉錄自 ondansetron 標籤,無課件來源可引。本診所常見的孕吐(hyperemesis gravidarum)仿單外使用已於 drug.ondansetron 卡片說明。"
+    },
+    {
+      "id": "drugclass.full_opioid_agonists",
+      "name_en": "Full opioid agonist analgesics",
+      "name_zh": "全致效型鴉片類鎮痛藥",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system",
+        "drugsystem.musculoskeletal_pain"
+      ],
+      "drugtarget_id": "drugtarget.mu_opioid_receptor",
+      "representative_drug_ids": [
+        "drug.oxycodone"
+      ],
+      "prototype_drug_id": "drug.oxycodone",
+      "sources": [
+        "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63"
+      ],
+      "field_sources": {
+        "mechanism_overview_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "mechanism_overview_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "site_of_action_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "site_of_action_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "indications_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#INDICATIONS_AND_USAGE",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "indications_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#INDICATIONS_AND_USAGE",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "shared_adverse_effects_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#ADVERSE_REACTIONS"
+        ],
+        "shared_adverse_effects_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#ADVERSE_REACTIONS"
+        ],
+        "class_warnings_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "class_warnings_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS"
+        ]
+      },
+      "review_status": "draft",
+      "mechanism_overview_en": "Oxycodone is a full opioid agonist with relative preference for μ receptors. It relieves pain, though the exact analgesic mechanism is uncertain.",
+      "mechanism_overview_zh": "羥考酮是鴉片受體完全致效劑，對 μ 受體具相對選擇性。可緩解疼痛，確切鎮痛機轉尚未完全釐清。",
+      "site_of_action_en": "Central nervous system",
+      "site_of_action_zh": "中樞神經系統",
+      "indications_en": [
+        "ROXICODONE immediate-release oral tablets for severe pain requiring an opioid when other options are inadequate."
+      ],
+      "indications_zh": [
+        "ROXICODONE 口服速放錠用於其他療法不足、嚴重到需要鴉片類鎮痛藥的疼痛。"
+      ],
+      "shared_adverse_effects_en": [
+        "Constipation, nausea, somnolence"
+      ],
+      "shared_adverse_effects_zh": [
+        "便祕、噁心、嗜睡"
+      ],
+      "class_warnings_en": [
+        "Risk of addiction and life-threatening respiratory depression"
+      ],
+      "class_warnings_zh": [
+        "有成癮與危及生命的呼吸抑制風險"
+      ]
+    },
+    {
+      "id": "drugclass.long_acting_insulins",
+      "name_en": "Long-acting insulin analogs",
+      "name_zh": "長效型胰島素類似物",
+      "drugsystem_ids": [
+        "drugsystem.endocrine"
+      ],
+      "drugtarget_id": "drugtarget.insulin_receptor",
+      "representative_drug_ids": [
+        "drug.insulin_glargine"
+      ],
+      "prototype_drug_id": "drug.insulin_glargine",
+      "sources": [
+        "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a"
+      ],
+      "field_sources": {
+        "mechanism_overview_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE"
+        ],
+        "mechanism_overview_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE"
+        ],
+        "site_of_action_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION"
+        ],
+        "site_of_action_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION"
+        ],
+        "indications_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "indications_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "shared_adverse_effects_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#ADVERSE_REACTIONS"
+        ],
+        "shared_adverse_effects_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#ADVERSE_REACTIONS"
+        ],
+        "class_warnings_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "class_warnings_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ]
+      },
+      "review_status": "draft",
+      "mechanism_overview_en": "Insulin glargine is a long-acting insulin analog. It increases glucose uptake in muscle and fat and reduces glucose production in the liver.",
+      "mechanism_overview_zh": "甘精胰島素是長效型胰島素類似物，促進肌肉與脂肪組織攝取葡萄糖，同時減少肝臟製造葡萄糖。",
+      "site_of_action_en": "Skeletal muscle, adipose tissue and liver",
+      "site_of_action_zh": "骨骼肌、脂肪組織與肝臟",
+      "indications_en": [
+        "LANTUS U-100 subcutaneous injection improves glycemic control in adults and children with diabetes. The label advises against its use to treat diabetic ketoacidosis."
+      ],
+      "indications_zh": [
+        "LANTUS U-100 皮下注射用於改善成人及兒童糖尿病患者的血糖控制。標籤不建議用於治療糖尿病酮酸中毒。"
+      ],
+      "shared_adverse_effects_en": [
+        "Hypoglycemia, weight gain"
+      ],
+      "shared_adverse_effects_zh": [
+        "低血糖、體重增加"
+      ],
+      "class_warnings_en": [
+        "Severe hypoglycemia or hypokalemia can be life-threatening."
+      ],
+      "class_warnings_zh": [
+        "嚴重低血糖或低血鉀可能危及生命。"
+      ]
     }
   ]
 }

@@ -120,12 +120,26 @@ try {
   const pass10 = hasUnverified && hasMachineMeta && hasHumanRev && hasNoDraftState;
   results.push({ code: 'Test 10', name: 'Template verification enum == validator verification enum contract match', expected: 'PASS', actual: pass10 ? 'PASS' : 'FAIL', pass: pass10 });
 
+  for (const [id, ingredient] of [
+    ['drug.insulin_glargine', 'Insulin Lispro'],
+    ['drug.insulin_glargine', 'Insulin Glargine / Lixisenatide'],
+    ['drug.oxycodone', 'Oxycodone Hydrochloride / Acetaminophen'],
+  ]) {
+    restore();
+    const api = JSON.parse(origApiResp);
+    api.find(row => row.drug_id === id).active_ingredient = ingredient;
+    fs.writeFileSync(API_RESP_PATH, JSON.stringify(api), 'utf8');
+    const accepted = runValidator();
+    results.push({ code: 'Test ' + (results.length + 1), name: id + ' rejects ' + ingredient,
+      expected: 'FAIL', actual: accepted ? 'PASS' : 'FAIL', pass: !accepted });
+  }
+
 } finally {
   restore();
 }
 
 console.log('\n======================================================================');
-console.log('PHARMACOLOGY EXTERNAL RESOURCE & SCOPE EVIDENCE TEST SUITE (1 - 10)');
+console.log('PHARMACOLOGY EXTERNAL RESOURCE & SCOPE EVIDENCE TEST SUITE');
 console.log('======================================================================');
 results.forEach(r => {
   const icon = r.pass ? '✅' : '❌';
@@ -135,7 +149,7 @@ results.forEach(r => {
 const allPassed = results.every(r => r.pass);
 console.log('======================================================================');
 if (allPassed) {
-  console.log('ALL REQUIRED TESTS (1 THROUGH 10) PASSED SUCCESSFULLY 100%!');
+  console.log('Passed ' + results.length + ' source integrity tests.');
 } else {
   console.error('SOME TESTS FAILED!');
   process.exitCode = 1;

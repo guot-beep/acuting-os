@@ -144,6 +144,10 @@ function normalizeIngredient(str) {
 
 function verifyStrictIngredientMatch(expectedDrugId, activeIngredientText) {
   if (!activeIngredientText) return false;
+  // Match the complete SPL ingredient. Glargine is a qualifier, not a second
+  // ingredient. Neither card covers combination products.
+  if (expectedDrugId === 'drug.insulin_glargine') return /^insulin\s+glargine$/i.test(activeIngredientText.trim());
+  if (expectedDrugId === 'drug.oxycodone') return /^oxycodone\s+hydrochloride$/i.test(activeIngredientText.trim());
   const normActive = normalizeIngredient(activeIngredientText);
 
   const expectedMap = {
