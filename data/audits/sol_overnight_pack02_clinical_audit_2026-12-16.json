@@ -1,0 +1,540 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "sol_overnight_pack02_clinical_audit_2026-12-16",
+  "date": "2026-12-16",
+  "base_sha": "a3827477949beb244b17d37b96998abd826a7f8d",
+  "branch": "antigravity/sol-overnight-pack02-clinical-20261216",
+  "review_status": "draft",
+  "human_clinical_review_claimed": false,
+  "summary": {
+    "part_a_condition_links_applied": 8,
+    "part_a_symptom_safety_revisions_applied": 1,
+    "part_b_tdis_links_applied": 4,
+    "total_records_modified_on_review_branch": 13,
+    "unintended_mutations": 0,
+    "review_only_audit_items": 8
+  },
+  "part_a_condition_sign_symptom_links": [
+    {
+      "record_id": "cond.frozen_shoulder",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.shoulder_pain"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/frozen-shoulder/ (Introduction / Symptoms; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/frozen-shoulder/"
+      ],
+      "source_locator": "Introduction / Symptoms",
+      "rationale_zh": "肩痛與漸進性僵硬是常見表現；不等同所有肩痛。",
+      "rationale_en": "Pain and progressive stiffness are characteristic; shoulder pain alone is not diagnostic."
+    },
+    {
+      "record_id": "cond.shoulder_labral_tear",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.shoulder_pain"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/slap-tears/ (Symptoms; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/slap-tears/"
+      ],
+      "source_locator": "Symptoms",
+      "rationale_zh": "SLAP 型關節唇損傷可因抬舉或特定姿勢誘發肩痛；可能伴機械性卡頓。",
+      "rationale_en": "SLAP injury may cause pain with elevation or specific positions and mechanical catching. Evidence is specific to SLAP, a subtype of labral tear."
+    },
+    {
+      "record_id": "cond.cervical_spondylosis",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.neck_pain"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/cervical-spondylosis-arthritis-of-the-neck/ (Introduction / Symptoms; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/cervical-spondylosis-arthritis-of-the-neck/"
+      ],
+      "source_locator": "Introduction / Symptoms",
+      "rationale_zh": "頸椎退化可伴頸痛，但許多影像退化者無症狀。",
+      "rationale_en": "Neck pain may accompany cervical spondylosis; degenerative imaging findings may also be asymptomatic."
+    },
+    {
+      "record_id": "cond.lumbar_disc_herniation",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.low_back_pain",
+          "sym.numbness",
+          "sym.weakness"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/ (Symptoms of a Herniated Disk; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/"
+      ],
+      "source_locator": "Symptoms of a Herniated Disk",
+      "rationale_zh": "可出現下背痛，神經根受累可伴腿足麻木或無力。",
+      "rationale_en": "Low back pain may occur, with leg or foot sensory loss or weakness when a nerve root is affected."
+    },
+    {
+      "record_id": "cond.lumbar_spinal_stenosis",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.low_back_pain",
+          "sym.numbness",
+          "sym.weakness"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/lumbar-spinal-stenosis/ (Introduction / Description; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/lumbar-spinal-stenosis/"
+      ],
+      "source_locator": "Introduction / Description",
+      "rationale_zh": "腰椎狹窄可伴腰痛及下肢麻木或無力；關聯不代表所有狹窄均有症狀。",
+      "rationale_en": "Lumbar stenosis may be associated with back pain, leg numbness or weakness; not every stenosis is symptomatic."
+    },
+    {
+      "record_id": "cond.sciatica",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.numbness",
+          "sym.weakness"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://medlineplus.gov/ency/article/000686.htm (Symptoms / Treatment; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://medlineplus.gov/ency/article/000686.htm"
+      ],
+      "source_locator": "Symptoms / Treatment",
+      "rationale_zh": "坐骨神經痛可伴下肢麻木或無力；需辨識原因，不強制連結腰痛。",
+      "rationale_en": "Sciatic symptoms may include leg sensory disturbance or weakness; identify the underlying cause. Low back pain is not required."
+    },
+    {
+      "record_id": "cond.piriformis_syndrome",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.numbness"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://medlineplus.gov/ency/patientinstructions/000776.htm (Symptoms / Exams and Tests; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://medlineplus.gov/ency/patientinstructions/000776.htm"
+      ],
+      "source_locator": "Symptoms / Exams and Tests",
+      "rationale_zh": "臀部或腿後側可有麻木；其他坐骨神經痛病因須鑑別。",
+      "rationale_en": "Buttock or posterior leg numbness may occur; evaluate competing causes of sciatic symptoms."
+    },
+    {
+      "record_id": "cond.acute_ischemic_stroke",
+      "operation": "append_unique_if_missing",
+      "review_status": "draft",
+      "before": {
+        "sign_symptom_ids": null,
+        "field_sources_sign_symptom_ids": null
+      },
+      "after": {
+        "sign_symptom_ids": [
+          "sym.facial_deviation",
+          "sym.slurred_speech",
+          "sym.weakness",
+          "sym.numbness",
+          "sym.unsteady_gait"
+        ],
+        "field_sources_sign_symptom_ids": [
+          "https://www.cdc.gov/stroke/signs-symptoms/index.html (Signs and symptoms / B.E. F.A.S.T.; general stroke signs, subtype not established by symptoms; checked 2026-12-16; descriptive association only)"
+        ]
+      },
+      "source_refs": [
+        "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+      ],
+      "source_locator": "Signs and symptoms / B.E. F.A.S.T.; general stroke signs, subtype not established by symptoms",
+      "rationale_zh": "突發顏面歪斜、言語異常、肢體無力或麻木、步態不穩可提示中風；不能單靠症狀區分缺血或出血。",
+      "rationale_en": "Sudden facial droop, speech change, weakness, numbness or gait disturbance may signal stroke; symptoms alone do not distinguish ischemic from hemorrhagic stroke."
+    }
+  ],
+  "part_a_facial_deviation_safety_revision": {
+    "record_id": "sym.facial_deviation",
+    "operation": "reviewed_replacement_candidate",
+    "review_status": "draft",
+    "preserved_fields": [
+      "red_flags_zh",
+      "red_flags_en",
+      "safety_flags",
+      "inquiry_zh[1..2]",
+      "inquiry_en[1..2]",
+      "legacy sources/safety_review_sources"
+    ],
+    "before": {
+      "definition_zh": "一側面部肌肉無力，導致口角、眼裂不對稱或下垂。西醫鑑別兩大機轉：周邊性（第七對腦神經病變，如貝爾氏麻痺，前額肌肉同側受累）與中樞性（腦血管病變，前額肌肉因雙側皮質支配而不受影響）——前額是否受累是床邊鑑別要點。",
+      "definition_en": "One-sided facial muscle weakness causing asymmetry or drooping of the mouth corner and eye. Biomedicine distinguishes two mechanisms: peripheral (facial/cranial nerve VII lesion, e.g. Bell's palsy — the forehead on the weak side is also affected) versus central (stroke — the forehead is spared due to bilateral cortical innervation). Whether the forehead is affected is the key bedside distinguishing sign.",
+      "inquiry_zh_0": {
+        "dimension": "部位",
+        "why": "前額是否同側受累（皺眉、抬眉是否對稱）是鑑別周邊性（貝爾氏麻痺）與中樞性（中風）的床邊要點"
+      },
+      "inquiry_en_0": {
+        "dimension": "Location",
+        "why": "Whether the forehead on the same side is affected (symmetric brow-raise or not) is the key bedside distinguisher between peripheral (Bell's palsy) and central (stroke) causes"
+      },
+      "differentiation_zh_0_2": [
+        {
+          "variant": "口眼喎斜突發，前額受累",
+          "points_to": [
+            "pattern.wind_external"
+          ],
+          "distinguishing": "突然口角歪斜，患側額紋消失、眼裂變大、鼓腮漏氣，多因風邪中絡，即周邊性面癱"
+        },
+        {
+          "variant": "口眼喎斜，兼半身不遂",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "口眼喎斜伴半身不遂、言語謇澀，患側額紋不消失（前額不受累），多屬中風中經絡"
+        }
+      ],
+      "differentiation_en_0_2": [
+        {
+          "variant": "Sudden facial droop with forehead involvement",
+          "points_to": [
+            "pattern.wind_external"
+          ],
+          "distinguishing": "Sudden facial droop with loss of forehead wrinkles on the affected side, widened palpebral fissure, air leaking when puffing the cheeks — typically wind invading the channel, i.e. peripheral facial palsy"
+        },
+        {
+          "variant": "Facial droop with hemiplegia",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "Facial droop with hemiplegia and slurred speech, forehead wrinkles preserved on the affected side (forehead spared) — typically stroke affecting the channels"
+        }
+      ],
+      "sources": [
+        "Cleveland Clinic, Bell's Palsy (https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11)",
+        "American Stroke Association B.E. F.A.S.T. materials — sourced via search index, direct fetch blocked (2026-08-11), needs manual verification",
+        "中醫內科學 面癱／中風辨證內容"
+      ],
+      "safety_review_sources": [
+        "Cleveland Clinic, \"Bell's Palsy\", https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11",
+        "American Stroke Association B.E. F.A.S.T. materials — corroborated via indexed search excerpts of https://www.stroke.org/en/help-and-support/resource-library/be-fast-materials/be-fast-infographic (direct fetch blocked, HTTP 403); not independently confirmed by direct page render"
+      ],
+      "review_status": "draft"
+    },
+    "after": {
+      "definition_zh": "單側顏面肌肉無力可造成口角或眼部不對稱。突發顏面無力或下垂應視為可能中風，立即撥打911（或當地急救電話）。額部受累、眼瞼閉合及口角活動可提供神經定位線索，但單憑前額是否受累不能排除中風。檢查或中醫辨證不得延誤急救。",
+      "definition_en": "Unilateral facial weakness may cause asymmetry around the mouth or eye. Sudden facial weakness or drooping is a possible stroke: call 911 (or the local emergency number) immediately. Forehead movement, eyelid closure and mouth movement can aid neurologic localization, but forehead involvement or sparing alone cannot rule out stroke. Examination or TCM differentiation must not delay emergency care.",
+      "inquiry_zh_0": {
+        "dimension": "部位",
+        "why": "在不延誤急救的前提下，記錄額部、眼瞼閉合與口角活動。前額是否受累僅為神經定位線索，不是排除中風的依據。"
+      },
+      "inquiry_en_0": {
+        "dimension": "Location",
+        "why": "Without delaying emergency care, document forehead movement, eyelid closure and mouth movement. Forehead involvement is a localization clue, not a stroke exclusion rule."
+      },
+      "differentiation_zh_0_2": [
+        {
+          "variant": "口眼喎斜，前額受累（急症評估後辨證）",
+          "points_to": [
+            "pattern.wind_external"
+          ],
+          "distinguishing": "傳統中醫可考慮風邪中絡，但此類表現亦可出現在中風。突發症狀立即啟動急救，病因釐清後才進行中醫辨證。"
+        },
+        {
+          "variant": "口眼喎斜，兼肢體無力或言語、視力、平衡異常",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "突發合併神經症狀應立即撥打911或當地急救電話，不論額紋是否保留。中醫風證僅為急症處置後的學習辨證方向，不可據此確診中風。"
+        }
+      ],
+      "differentiation_en_0_2": [
+        {
+          "variant": "Facial droop with forehead involvement (differentiate after emergency evaluation)",
+          "points_to": [
+            "pattern.wind_external"
+          ],
+          "distinguishing": "External wind obstructing the channels is a traditional TCM consideration, but this appearance may also occur in stroke. Sudden symptoms require emergency response; TCM differentiation follows medical evaluation."
+        },
+        {
+          "variant": "Facial droop with limb weakness or speech, vision or balance changes",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "Sudden accompanying neurologic symptoms require an immediate call to 911 or the local emergency number, regardless of forehead movement. TCM wind-pattern reasoning is for learning after emergency care, not a diagnosis of stroke."
+        }
+      ],
+      "sources": [
+        "Cleveland Clinic, Bell's Palsy (https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11)",
+        "American Stroke Association B.E. F.A.S.T. materials — sourced via search index, direct fetch blocked (2026-08-11), needs manual verification",
+        "中醫內科學 面癱／中風辨證內容",
+        "CDC, Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html; Signs and symptoms / Emergency help, verified 2026-12-16)",
+        "Wongwandee M, Hongdusit K. Neurol Int. 2025;17(1):11 (https://pubmed.ncbi.nlm.nih.gov/39852776/; abstract and discussion, verified 2026-12-16; single-center cross-sectional study, forehead sparing does not reliably exclude stroke)",
+        "AAO-HNS Clinical Practice Guideline: Bell's Palsy Update reference (https://www.entnet.org/resource/cpg-bells-palsy-update/; supplemental follow-up reference, verified 2026-12-16)"
+      ],
+      "safety_review_sources": [
+        "Cleveland Clinic, \"Bell's Palsy\", https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11",
+        "American Stroke Association B.E. F.A.S.T. materials — corroborated via indexed search excerpts of https://www.stroke.org/en/help-and-support/resource-library/be-fast-materials/be-fast-infographic (direct fetch blocked, HTTP 403); not independently confirmed by direct page render",
+        "CDC, \"Signs and Symptoms of Stroke\", https://www.cdc.gov/stroke/signs-symptoms/index.html (Signs and symptoms / Emergency help, verified 2026-12-16 — biomedical emergency guidance; does not validate traditional TCM pattern labels)",
+        "Wongwandee M, Hongdusit K, Neurol Int 2025, https://pubmed.ncbi.nlm.nih.gov/39852776/ (abstract and discussion, verified 2026-12-16 — single-center cross-sectional evidence against relying on forehead involvement alone to exclude stroke)"
+      ],
+      "review_status": "draft"
+    },
+    "source_refs": [
+      "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+      "https://pubmed.ncbi.nlm.nih.gov/39852776/"
+    ],
+    "source_locator": "CDC Signs and Symptoms / Emergency help; Wongwandee & Hongdusit, Neurol Int 2025, abstract and discussion; existing TCM pattern directions retained as traditional concepts, not validated by these biomedical sources."
+  },
+  "part_b_tdis_key_manifestation_links": [
+    {
+      "record_id": "tdis.jian_ning",
+      "name_zh": "肩凝症（漏肩風）",
+      "review_status": "draft",
+      "curriculum_file_verified": "curriculum/conditions/SHOULDER.md",
+      "before": {
+        "key_manifestation_ids": null,
+        "field_sources_key_manifestation_ids": null
+      },
+      "after": {
+        "key_manifestation_ids": [
+          "sym.shoulder_pain"
+        ],
+        "field_sources_key_manifestation_ids": [
+          "structured from existing key_manifestations; corroborated by curriculum/conditions/SHOULDER.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Frozen Shoulder / 五十肩 — Differentiation (lines 29-39; local file verified 2026-12-16)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification"
+        ]
+      },
+      "rationale_zh": "既有主症為肩痛及活動受限；分期不同，治則不同。",
+      "rationale_en": "Shoulder pain and restricted mobility are existing core manifestations; distinguish pain- and stiffness-dominant stages."
+    },
+    {
+      "record_id": "tdis.luo_zhen",
+      "name_zh": "落枕",
+      "review_status": "draft",
+      "curriculum_file_verified": "curriculum/conditions/NECK.md",
+      "before": {
+        "key_manifestation_ids": null,
+        "field_sources_key_manifestation_ids": null
+      },
+      "after": {
+        "key_manifestation_ids": [
+          "sym.neck_pain"
+        ],
+        "field_sources_key_manifestation_ids": [
+          "structured from existing key_manifestations; corroborated by curriculum/conditions/NECK.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Stiff Neck / luo zhen 落枕 — Main manifestations & MD evaluation note (lines 18-25; local file verified 2026-12-16)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification"
+        ]
+      },
+      "rationale_zh": "既有主症晨起頸痛、轉側不利；神經症狀不應直接歸落枕。",
+      "rationale_en": "Acute neck pain with restricted rotation is described; neurologic symptoms warrant separate assessment."
+    },
+    {
+      "record_id": "tdis.yao_tong",
+      "name_zh": "腰痛",
+      "review_status": "draft",
+      "curriculum_file_verified": "curriculum/conditions/LBP1.md",
+      "before": {
+        "key_manifestation_ids": null,
+        "field_sources_key_manifestation_ids": null
+      },
+      "after": {
+        "key_manifestation_ids": [
+          "sym.low_back_pain"
+        ],
+        "field_sources_key_manifestation_ids": [
+          "structured from existing key_manifestations; corroborated by curriculum/conditions/LBP1.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Lower Back Pain / yao tong — Introduction & Differentiation (lines 11-38; local file verified 2026-12-16)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification"
+        ]
+      },
+      "rationale_zh": "既有腰痛為主症；寒濕、濕熱、瘀血、腎虛依四診區分。",
+      "rationale_en": "Lumbar pain is the core manifestation; distinguish traditional patterns using the four examinations."
+    },
+    {
+      "record_id": "tdis.mian_tan",
+      "name_zh": "面癱／口僻",
+      "review_status": "draft",
+      "curriculum_file_verified": "curriculum/conditions/BELL.md",
+      "before": {
+        "key_manifestation_ids": null,
+        "field_sources_key_manifestation_ids": null
+      },
+      "after": {
+        "key_manifestation_ids": [
+          "sym.facial_deviation"
+        ],
+        "field_sources_key_manifestation_ids": [
+          "structured from existing key_manifestations; corroborated by curriculum/conditions/BELL.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Deviation of Eye and Mouth / kou yan wai xie — Differentiation (lines 21-25; local file verified 2026-12-16; note older textbook forehead-sparing wording in lines 36-40 is superseded by biomedical emergency safety rule)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification",
+          "https://www.cdc.gov/stroke/signs-symptoms/index.html (Signs and symptoms / Emergency help, verified 2026-12-16 — sudden facial droop requires immediate emergency evaluation regardless of traditional TCM label)"
+        ]
+      },
+      "rationale_zh": "既有口眼歪斜為主症；突發必先急救評估，傳統病名不能排除中風。",
+      "rationale_en": "Facial deviation is an existing manifestation; emergency assessment takes precedence with sudden onset."
+    }
+  ],
+  "review_only_candidates": {
+    "cond_bells_palsy_western_context_safety": {
+      "record_id": "cond.bells_palsy",
+      "status": "REVIEW_ONLY_NO_CANONICAL_MUTATION",
+      "risk_identified": "Existing western_context_zh/_en says '表現不典型時須排除中風' / 'stroke must be excluded when presentation is atypical', which can be misread as implying a typical peripheral/forehead-involving presentation excludes stroke.",
+      "current_sentence_zh": "重要特徵：周邊型態涵蓋前額肌無力；表現不典型時須排除中風；保護眼睛很重要；多數在數週至數月內改善。",
+      "current_sentence_en": "Key features: peripheral pattern includes forehead; stroke must be excluded when presentation is atypical; eye protection matters; often improves over weeks-months.",
+      "proposed_sentence_zh": "重要特徵：周邊型態常涵蓋前額肌無力，但單憑前額是否受累不能排除中風——突發單側顏面無力須立即撥打 911（或當地急救電話）接受急症評估；保護眼睛很重要；多數在數週至數月內改善。",
+      "proposed_sentence_en": "Key features: a peripheral pattern typically includes forehead weakness, but forehead involvement alone cannot exclude stroke — sudden unilateral facial weakness requires calling 911 (or the local emergency number) immediately for emergency evaluation; eye protection matters; often improves over weeks-months.",
+      "source_refs": [
+        "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+        "https://pubmed.ncbi.nlm.nih.gov/39852776/",
+        "https://www.entnet.org/resource/cpg-bells-palsy-update/"
+      ],
+      "verified_exact_match_in_head": true
+    },
+    "legacy_three_formula_template_5_cards": [
+      {
+        "record_id": "cond.rotator_cuff",
+        "name_zh": "旋轉肌袖肌腱病變",
+        "name_en": "Rotator Cuff Tendinopathy",
+        "audit_flag": "unsupported_as_universal_protocol",
+        "canonical_mutated": false,
+        "current_common_formulas": null,
+        "current_common_formulas_en": null,
+        "current_common_patterns_count": 0,
+        "current_sources": [
+          "AAOS / ASES — Shoulder Impingement/Rotator Cuff Tendinitis: https://orthoinfo.aaos.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis",
+          "https://medlineplus.gov/rotatorcuffinjuries.html"
+        ],
+        "note": "Audit record only (not a new canonical enum). Identical 3-formula trio ['八珍湯','補中益氣湯','柴胡疏肝散'] also appears verbatim across 69 condition cards in the repository; existing values preserved untouched pending owner/SOL decision."
+      },
+      {
+        "record_id": "cond.neck_pain_stiff",
+        "name_zh": "急性頸痛／落枕",
+        "name_en": "Acute Neck Pain / Stiff Neck",
+        "audit_flag": "unsupported_as_universal_protocol",
+        "canonical_mutated": false,
+        "current_common_formulas": null,
+        "current_common_formulas_en": null,
+        "current_common_patterns_count": 0,
+        "current_sources": [
+          "AAOS — Neck Pain: https://orthoinfo.aaos.org/diseases--conditions/neck-pain",
+          "AAOS — Neck Sprains and Strains: https://orthoinfo.aaos.org/diseases--conditions/neck-sprain/",
+          "https://medlineplus.gov/neckinjuriesanddisorders.html"
+        ],
+        "note": "Audit record only (not a new canonical enum). Identical 3-formula trio ['八珍湯','補中益氣湯','柴胡疏肝散'] also appears verbatim across 69 condition cards in the repository; existing values preserved untouched pending owner/SOL decision."
+      },
+      {
+        "record_id": "cond.chronic_low_back_pain",
+        "name_zh": "慢性下背痛",
+        "name_en": "Chronic Low Back Pain",
+        "audit_flag": "unsupported_as_universal_protocol",
+        "canonical_mutated": false,
+        "current_common_formulas": null,
+        "current_common_formulas_en": null,
+        "current_common_patterns_count": 0,
+        "current_sources": [
+          "https://cloudtcm.com/disease/tcm/9070",
+          "https://www.ninds.nih.gov/health-information/patient-caregiver-education/fact-sheets/low-back-pain-fact-sheet",
+          "https://medlineplus.gov/backpain.html"
+        ],
+        "note": "Audit record only (not a new canonical enum). Identical 3-formula trio ['八珍湯','補中益氣湯','柴胡疏肝散'] also appears verbatim across 69 condition cards in the repository; existing values preserved untouched pending owner/SOL decision."
+      },
+      {
+        "record_id": "cond.acute_lumbar_sprain",
+        "name_zh": "急性腰扭傷",
+        "name_en": "Acute Lumbar Sprain",
+        "audit_flag": "unsupported_as_universal_protocol",
+        "canonical_mutated": false,
+        "current_common_formulas": null,
+        "current_common_formulas_en": null,
+        "current_common_patterns_count": 0,
+        "current_sources": [
+          "AAOS — Sprains, Strains, and Other Soft-Tissue Injuries: https://orthoinfo.aaos.org/en/diseases--conditions/sprains-strains-and-other-soft-tissue-injuries",
+          "NCCIH/NIH — Low-Back Pain and Complementary Health Approaches: https://www.nccih.nih.gov/health/low-back-pain-and-complementary-health-approaches-what-you-need-to-know",
+          "https://medlineplus.gov/backinjuries.html"
+        ],
+        "note": "Audit record only (not a new canonical enum). Identical 3-formula trio ['八珍湯','補中益氣湯','柴胡疏肝散'] also appears verbatim across 69 condition cards in the repository; existing values preserved untouched pending owner/SOL decision."
+      },
+      {
+        "record_id": "cond.piriformis_syndrome",
+        "name_zh": "梨狀肌症候群",
+        "name_en": "Piriformis Syndrome",
+        "audit_flag": "unsupported_as_universal_protocol",
+        "canonical_mutated": false,
+        "current_common_formulas": null,
+        "current_common_formulas_en": null,
+        "current_common_patterns_count": 0,
+        "current_sources": [
+          "PubMed systematic review — Four symptoms define the piriformis syndrome: https://pubmed.ncbi.nlm.nih.gov/28836092/",
+          "https://medlineplus.gov/sciatica.html"
+        ],
+        "note": "Audit record only (not a new canonical enum). Identical 3-formula trio ['八珍湯','補中益氣湯','柴胡疏肝散'] also appears verbatim across 69 condition cards in the repository; existing values preserved untouched pending owner/SOL decision."
+      }
+    ],
+    "blocked_extra_points": [
+      {
+        "proposal_zh": "肩內陵",
+        "status": "blocked",
+        "reason": "Not present in canonical extra_points.json or NCBAHM Appendix A scope; requires owner approval and exact source verification before creating any ID."
+      }
+    ],
+    "alias_verification_gaps": [
+      {
+        "existing_id": "ex.ue7",
+        "existing_name_zh": "腰痛點",
+        "existing_pinyin": "Yaotongxue",
+        "missing_alias_zh": "腰痛穴",
+        "status": "REVIEW_ONLY_ALIAS_CHECK_REQUIRED",
+        "note": "Existing canonical card ex.ue7 is '腰痛點' (Yaotongxue). Do not mint a duplicate ID; verify standard nomenclature source before adding alias '腰痛穴'."
+      }
+    ]
+  }
+}

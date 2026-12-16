@@ -10504,6 +10504,9 @@
         ],
         "acupuncture_scope_en": [
           "AcuTing OS Disease Knowledge Research Pack — AAOS/NICE-derived"
+        ],
+        "sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/ (Symptoms of a Herniated Disk; checked 2026-12-16; descriptive association only)"
         ]
       },
       "acupoint_code_normalization": {
@@ -10621,7 +10624,12 @@
         "collected_by": null,
         "assessed": false,
         "no_source_found": false
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.low_back_pain",
+        "sym.numbness",
+        "sym.weakness"
+      ]
     },
     {
       "id": "cond.sciatica",
@@ -11186,6 +11194,9 @@
         ],
         "acupuncture_scope_en": [
           "AcuTing OS Disease Knowledge Research Pack — MedlinePlus/NICE-derived"
+        ],
+        "sign_symptom_ids": [
+          "https://medlineplus.gov/ency/article/000686.htm (Symptoms / Treatment; checked 2026-12-16; descriptive association only)"
         ]
       },
       "acupoint_code_normalization": {
@@ -11285,7 +11296,11 @@
         "collected_by": null,
         "assessed": false,
         "no_source_found": false
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.numbness",
+        "sym.weakness"
+      ]
     },
     {
       "id": "cond.cervical_spondylosis",
@@ -11747,6 +11762,9 @@
         ],
         "acupuncture_scope_en": [
           "AcuTing OS Disease Knowledge Research Pack — AAOS/NICE-derived"
+        ],
+        "sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/cervical-spondylosis-arthritis-of-the-neck/ (Introduction / Symptoms; checked 2026-12-16; descriptive association only)"
         ]
       },
       "acupoint_code_normalization": {
@@ -11882,7 +11900,10 @@
         "collected_by": null,
         "assessed": false,
         "no_source_found": false
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.neck_pain"
+      ]
     },
     {
       "id": "cond.neck_pain_stiff",
@@ -12793,6 +12814,9 @@
         ],
         "acupuncture_scope_en": [
           "AcuTing OS Disease Knowledge Research Pack — AAOS-derived + Qin et al. 2023 J Evid Based Med"
+        ],
+        "sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/frozen-shoulder/ (Introduction / Symptoms; checked 2026-12-16; descriptive association only)"
         ]
       },
       "acupoint_code_normalization": {
@@ -12874,7 +12898,10 @@
         "collected_by": null,
         "assessed": false,
         "no_source_found": false
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.shoulder_pain"
+      ]
     },
     {
       "id": "cond.rotator_cuff",
@@ -17686,6 +17713,9 @@
         ],
         "acupuncture_scope_en": [
           "PubMed systematic review — Four symptoms define piriformis syndrome"
+        ],
+        "sign_symptom_ids": [
+          "https://medlineplus.gov/ency/patientinstructions/000776.htm (Symptoms / Exams and Tests; checked 2026-12-16; descriptive association only)"
         ]
       },
       "acupuncture_scope_zh": {
@@ -17746,7 +17776,10 @@
         "collected_by": null,
         "assessed": false,
         "no_source_found": false
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.numbness"
+      ]
     },
     {
       "id": "cond.fibromyalgia",
@@ -68629,8 +68662,16 @@
         ],
         "acupuncture_scope_en": [
           "established biomedical/scope-of-practice knowledge, not source-verified for LSS specifically — flag for Ting to source-check"
+        ],
+        "sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/lumbar-spinal-stenosis/ (Introduction / Description; checked 2026-12-16; descriptive association only)"
         ]
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.low_back_pain",
+        "sym.numbness",
+        "sym.weakness"
+      ]
     },
     {
       "id": "cond.pseudogout",
@@ -69625,8 +69666,14 @@
         ],
         "acupuncture_scope_en": [
           "clinical/scope-of-practice judgment — no guideline or RCT source found for acupuncture specifically in labral tear; evidence marked unknown"
+        ],
+        "sign_symptom_ids": [
+          "https://orthoinfo.aaos.org/en/diseases--conditions/slap-tears/ (Symptoms; checked 2026-12-16; descriptive association only)"
         ]
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.shoulder_pain"
+      ]
     },
     {
       "id": "cond.tfcc_injury",
@@ -83131,8 +83178,18 @@
         ],
         "risk_factors_en": [
           "NCBI StatPearls: Ischemic Stroke (NBK499997, retrieved 2026-08)"
+        ],
+        "sign_symptom_ids": [
+          "https://www.cdc.gov/stroke/signs-symptoms/index.html (Signs and symptoms / B.E. F.A.S.T.; general stroke signs, subtype not established by symptoms; checked 2026-12-16; descriptive association only)"
         ]
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.facial_deviation",
+        "sym.slurred_speech",
+        "sym.weakness",
+        "sym.numbness",
+        "sym.unsteady_gait"
+      ]
     },
     {
       "id": "cond.intracerebral_hemorrhage",

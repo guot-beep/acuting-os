@@ -15646,8 +15646,8 @@
         "examiner_observed"
       ],
       "primary_mode": "examiner_observed",
-      "definition_zh": "一側面部肌肉無力，導致口角、眼裂不對稱或下垂。西醫鑑別兩大機轉：周邊性（第七對腦神經病變，如貝爾氏麻痺，前額肌肉同側受累）與中樞性（腦血管病變，前額肌肉因雙側皮質支配而不受影響）——前額是否受累是床邊鑑別要點。",
-      "definition_en": "One-sided facial muscle weakness causing asymmetry or drooping of the mouth corner and eye. Biomedicine distinguishes two mechanisms: peripheral (facial/cranial nerve VII lesion, e.g. Bell's palsy — the forehead on the weak side is also affected) versus central (stroke — the forehead is spared due to bilateral cortical innervation). Whether the forehead is affected is the key bedside distinguishing sign.",
+      "definition_zh": "單側顏面肌肉無力可造成口角或眼部不對稱。突發顏面無力或下垂應視為可能中風，立即撥打911（或當地急救電話）。額部受累、眼瞼閉合及口角活動可提供神經定位線索，但單憑前額是否受累不能排除中風。檢查或中醫辨證不得延誤急救。",
+      "definition_en": "Unilateral facial weakness may cause asymmetry around the mouth or eye. Sudden facial weakness or drooping is a possible stroke: call 911 (or the local emergency number) immediately. Forehead movement, eyelid closure and mouth movement can aid neurologic localization, but forehead involvement or sparing alone cannot rule out stroke. Examination or TCM differentiation must not delay emergency care.",
       "patient_words_zh": "「一邊嘴角垂下來」「照鏡子發現臉歪了」「一邊眼睛閉不緊」「喝水會從嘴角漏出來」",
       "patient_words_en": "\"One side of my mouth is drooping\", \"I noticed my face looks crooked in the mirror\", \"I can't close one eye all the way\", \"water dribbles out of one side of my mouth when I drink\"",
       "clinical_attributes": {
@@ -15679,7 +15679,7 @@
       "inquiry_zh": [
         {
           "dimension": "部位",
-          "why": "前額是否同側受累（皺眉、抬眉是否對稱）是鑑別周邊性（貝爾氏麻痺）與中樞性（中風）的床邊要點"
+          "why": "在不延誤急救的前提下，記錄額部、眼瞼閉合與口角活動。前額是否受累僅為神經定位線索，不是排除中風的依據。"
         },
         {
           "dimension": "病程",
@@ -15693,7 +15693,7 @@
       "inquiry_en": [
         {
           "dimension": "Location",
-          "why": "Whether the forehead on the same side is affected (symmetric brow-raise or not) is the key bedside distinguisher between peripheral (Bell's palsy) and central (stroke) causes"
+          "why": "Without delaying emergency care, document forehead movement, eyelid closure and mouth movement. Forehead involvement is a localization clue, not a stroke exclusion rule."
         },
         {
           "dimension": "Course",
@@ -15706,40 +15706,42 @@
       ],
       "differentiation_zh": [
         {
-          "variant": "口眼喎斜突發，前額受累",
+          "variant": "口眼喎斜，前額受累（急症評估後辨證）",
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "突然口角歪斜，患側額紋消失、眼裂變大、鼓腮漏氣，多因風邪中絡，即周邊性面癱"
+          "distinguishing": "傳統中醫可考慮風邪中絡，但此類表現亦可出現在中風。突發症狀立即啟動急救，病因釐清後才進行中醫辨證。"
         },
         {
-          "variant": "口眼喎斜，兼半身不遂",
+          "variant": "口眼喎斜，兼肢體無力或言語、視力、平衡異常",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "口眼喎斜伴半身不遂、言語謇澀，患側額紋不消失（前額不受累），多屬中風中經絡"
+          "distinguishing": "突發合併神經症狀應立即撥打911或當地急救電話，不論額紋是否保留。中醫風證僅為急症處置後的學習辨證方向，不可據此確診中風。"
         }
       ],
       "differentiation_en": [
         {
-          "variant": "Sudden facial droop with forehead involvement",
+          "variant": "Facial droop with forehead involvement (differentiate after emergency evaluation)",
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "Sudden facial droop with loss of forehead wrinkles on the affected side, widened palpebral fissure, air leaking when puffing the cheeks — typically wind invading the channel, i.e. peripheral facial palsy"
+          "distinguishing": "External wind obstructing the channels is a traditional TCM consideration, but this appearance may also occur in stroke. Sudden symptoms require emergency response; TCM differentiation follows medical evaluation."
         },
         {
-          "variant": "Facial droop with hemiplegia",
+          "variant": "Facial droop with limb weakness or speech, vision or balance changes",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "Facial droop with hemiplegia and slurred speech, forehead wrinkles preserved on the affected side (forehead spared) — typically stroke affecting the channels"
+          "distinguishing": "Sudden accompanying neurologic symptoms require an immediate call to 911 or the local emergency number, regardless of forehead movement. TCM wind-pattern reasoning is for learning after emergency care, not a diagnosis of stroke."
         }
       ],
       "safety_review_status": "specific_red_flags_present",
       "safety_review_sources": [
         "Cleveland Clinic, \"Bell's Palsy\", https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11",
-        "American Stroke Association B.E. F.A.S.T. materials — corroborated via indexed search excerpts of https://www.stroke.org/en/help-and-support/resource-library/be-fast-materials/be-fast-infographic (direct fetch blocked, HTTP 403); not independently confirmed by direct page render"
+        "American Stroke Association B.E. F.A.S.T. materials — corroborated via indexed search excerpts of https://www.stroke.org/en/help-and-support/resource-library/be-fast-materials/be-fast-infographic (direct fetch blocked, HTTP 403); not independently confirmed by direct page render",
+        "CDC, \"Signs and Symptoms of Stroke\", https://www.cdc.gov/stroke/signs-symptoms/index.html (Signs and symptoms / Emergency help, verified 2026-12-16 — biomedical emergency guidance; does not validate traditional TCM pattern labels)",
+        "Wongwandee M, Hongdusit K, Neurol Int 2025, https://pubmed.ncbi.nlm.nih.gov/39852776/ (abstract and discussion, verified 2026-12-16 — single-center cross-sectional evidence against relying on forehead involvement alone to exclude stroke)"
       ],
       "safety_flags": [
         "neurologic_red_flags"
@@ -15765,7 +15767,10 @@
       "sources": [
         "Cleveland Clinic, Bell's Palsy (https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11)",
         "American Stroke Association B.E. F.A.S.T. materials — sourced via search index, direct fetch blocked (2026-08-11), needs manual verification",
-        "中醫內科學 面癱／中風辨證內容"
+        "中醫內科學 面癱／中風辨證內容",
+        "CDC, Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html; Signs and symptoms / Emergency help, verified 2026-12-16)",
+        "Wongwandee M, Hongdusit K. Neurol Int. 2025;17(1):11 (https://pubmed.ncbi.nlm.nih.gov/39852776/; abstract and discussion, verified 2026-12-16; single-center cross-sectional study, forehead sparing does not reliably exclude stroke)",
+        "AAO-HNS Clinical Practice Guideline: Bell's Palsy Update reference (https://www.entnet.org/resource/cpg-bells-palsy-update/; supplemental follow-up reference, verified 2026-12-16)"
       ],
       "field_sources": {
         "red_flags_zh/en": "Cleveland Clinic Bell's Palsy (directly fetched) + ASA B.E. F.A.S.T. (search-index sourced only, flagged, 2026-08-11)"
