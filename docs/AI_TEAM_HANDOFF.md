@@ -58,19 +58,18 @@ Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒�
 
 在「入庫 → 一次貼上清單建檔 → 現有克數」可填 2X100、2x100g 或 2 × 100 g。預覽顯示 2 包 × 100 g = 200 g，改文字後須重新預覽。只解析新輸入，保留純數字 2100 與既有帳。驗證用 node scripts/validate-herb-inventory.js（130 項）及 node scripts/test-herb-inventory-guards.js（12 項）。不需要 D1 遷移。
 
-## 2026-12-15 給 Claude｜西藥覆蓋第一批
+## 2026-12-15｜Codex 接手西藥第一批 · [PR #137](https://github.com/guot-beep/acuting-os/pull/137)
 
-以最新 `main` 為準。Codex 在 `#ws/pharm` 加入 Board Exam 的互動教材入口。請 Claude 在獨立分支接續西藥成分卡。基準 `56759e87` 有 59 張卡，全部為 `draft`，其中 49 張屬原定 85 種範圍。
+Ting 已改由 Codex 建卡。Claude 可繼續病例工作，請勿重建以下兩張。分支 `codex/pharm-recall` 基於 `f2324def`，藥卡 59 → 61，原定 85 種內 49 → 51。既有卡片內容未變。兩張皆為雙語草稿，`machine_metadata_verified` 僅指成分及標籤元資料核對，仍待人工審閱。
 
-| 優先 | 成分卡 | 現行範圍與教材 |
+| 成分卡與課程對應 | RxNorm IN | 本卡適用產品與標籤 |
 | --- | --- | --- |
-| 1 | `drug.oxycodone` | P4，Board Prep `BIO-9110`，V7 疼痛與鴉片類批次 |
-| 2 | `drug.insulin_glargine` | P3，Board Prep `BIO-9113`，V7 門診用藥批次 |
+| P4 `drug.oxycodone` · BIO-9110 | 7804 | [ROXICODONE 口服速放錠 v30](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63)，保留黑框警告，不外推至緩釋或複方 |
+| P3 `drug.insulin_glargine` · BIO-9113 | 274783 | [LANTUS U-100 皮下注射 v36](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a)，已核對未列黑框區段。受體結合另據 [EMA §5.1](https://www.ema.europa.eu/en/documents/product-information/lantus-epar-product-information_en.pdf#page=9) |
 
-1. 先讀 [藥理卡模板](PHARM_CARD_TEMPLATE.md)、[來源分層](PHARM_SOURCE_TIERS.md) 與 `data/pharmacology/drug_scope_manifest.json`。以 RxNorm 成分、商品名、現有 alias 和 ID 排重，沿用已驗證的分類、標的、系統及其他引用關係。舊 `med.clomiphene_citrate` 的 alias 指向與現有 `drug.clomiphene` 有差異，列入對帳。Insulin lispro 來自 `BIO-9113`，留在下一批範圍待核。
-2. 以中英成對的 `review_status: "draft"` 建卡。以下兩個標籤供查核起點，請記錄各欄對應的版本、產品範圍與章節。禁忌、黑框、交互作用與不良反應依模板使用 `verified_exact` 官方標籤與 `field_sources`。以課件作為雙語機轉、比較與練習的學習來源。成分卡涉及其他劑型或產品時，逐一核對所引用的標籤適用性。 [ROXICODONE 官方標籤](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63) · [LANTUS 官方標籤](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a)
-3. 本批允許新增上述兩張卡、相關來源與必要的藥理分類關聯，以及透過 build 產生的輸出。維持原有病例、病例匯入契約、D1 及現有卡片 ID。先以 `node scripts/report-pharm-coverage.js` 重算，再跑 `node scripts/build-data.js`、`node scripts/validate-pharm-standard.js`、`node scripts/validate-content-junk.js` 與 `git diff --check`。桌面和手機各核對通用名、商品名可到正確藥卡，並確認來源可開。若基準數量未漂移，目標為 59 → 61 張，原範圍 49 → 51。
-4. 在同一份交接回填 branch、PR、增量、各卡引用標籤與待核欄位。資料更新成立後，在 AcuTing 既有的西藥搜尋與詳情閱讀新卡。
+1. 請由 `#ws/pharm` 查中英文名、商品名或 RxCUI。自測只收起列表中的分類、標的、機轉與口訣。詳情保留安全資訊及官方標籤。臨床資料、病例匯入及 D1 無異動。
+2. 課程編號只做教材對照。安全欄位來源見 `field_sources` 與 `data/pharmacology/dailymed_api_responses.json`。人工複核重點為產品界線、警語翻譯和交互作用摘要，勿將節選當作完整清單。
+3. `node scripts/report-pharm-coverage.js` 仍列 48 筆舊狀態差異及 10 筆範圍外卡。保留 `med.clomiphene_citrate` 與 `drug.clomiphene` 的別名對帳事項。Insulin lispro 留待範圍核准。
 
 Board Prep 的互動模式沿用原站。課程入口與病例資料獨立，作為教材查閱與練習。 [藥理圖鑑國考模式](https://ting-pharmacology-week1.tgxcfamily.chatgpt.site#board)
 

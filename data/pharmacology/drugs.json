@@ -8675,6 +8675,367 @@
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 2a30d534-4607-4882-865e-56d2364acaad)未標記黑框警語區段(LOINC 34066-1)。",
       "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 2a30d534-4607-4882-865e-56d2364acaad), no boxed-warning section (LOINC 34066-1) is coded."
+    },
+    {
+      "id": "drug.oxycodone",
+      "name_en": "Oxycodone",
+      "name_zh": "羥考酮",
+      "brand_names_en": [
+        "Roxicodone"
+      ],
+      "drugclass_id": "drugclass.full_opioid_agonists",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system",
+        "drugsystem.musculoskeletal_pain"
+      ],
+      "drugtarget_id": "drugtarget.mu_opioid_receptor",
+      "rxnorm_rxcui": "7804",
+      "rx_otc_status": "Rx",
+      "verification_status": "machine_metadata_verified",
+      "prototype_drug": true,
+      "dailymed_setid": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+      "dailymed_label_title": "ROXICODONE (OXYCODONE HYDROCHLORIDE) TABLET [SPECGX LLC]",
+      "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+      "dailymed_url_kind": "verified_exact",
+      "field_sources": {
+        "rxnorm_rxcui": [
+          "https://rxnav.nlm.nih.gov/REST/rxcui/7804/properties.json"
+        ],
+        "mechanism_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "mechanism_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "site_of_action_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "site_of_action_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "indications_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#INDICATIONS_AND_USAGE",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "indications_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#INDICATIONS_AND_USAGE",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "boxed_warning_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#BOXED_WARNING"
+        ],
+        "boxed_warning_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#BOXED_WARNING"
+        ],
+        "contraindications_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#CONTRAINDICATIONS"
+        ],
+        "contraindications_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#CONTRAINDICATIONS"
+        ],
+        "warnings_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "warnings_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "serious_adverse_effects_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "serious_adverse_effects_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "adverse_effects_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#ADVERSE_REACTIONS"
+        ],
+        "adverse_effects_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#ADVERSE_REACTIONS"
+        ],
+        "pregnancy_lactation_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#PREGNANCY",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#LACTATION"
+        ],
+        "pregnancy_lactation_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#PREGNANCY",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#LACTATION"
+        ],
+        "drug_interactions_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
+        ],
+        "drug_interactions_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
+        ],
+        "board_high_yield_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#PHARMACODYNAMICS"
+        ],
+        "board_high_yield_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#PHARMACODYNAMICS"
+        ],
+        "drug_interactions_graded": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
+        ]
+      },
+      "review_status": "draft",
+      "authored_by": "Codex",
+      "updated_at": "2026-12-15",
+      "mechanism_en": "Oxycodone is a full opioid agonist with relative preference for μ receptors. It relieves pain, though the exact analgesic mechanism is uncertain.",
+      "mechanism_zh": "羥考酮是鴉片受體完全致效劑，對 μ 受體具相對選擇性。可緩解疼痛，確切鎮痛機轉尚未完全釐清。",
+      "site_of_action_en": "Central nervous system",
+      "site_of_action_zh": "中樞神經系統",
+      "indications_en": [
+        "ROXICODONE immediate-release oral tablets for severe pain requiring an opioid when other options are inadequate."
+      ],
+      "indications_zh": [
+        "ROXICODONE 口服速放錠用於其他療法不足、嚴重到需要鴉片類鎮痛藥的疼痛。"
+      ],
+      "boxed_warning_en": "Addiction, abuse and misuse can lead to fatal overdose. Breathing can stop, especially at initiation or after a dose increase. Accidental ingestion can kill a child. Benzodiazepines, alcohol and other CNS depressants increase the risk of deep sedation, coma and death. Prolonged exposure during pregnancy risks life-threatening neonatal withdrawal. Adding a CYP3A4 inhibitor or stopping an inducer risks fatal overdose. The label urges REMS training and patient counseling.",
+      "boxed_warning_zh": "成癮、濫用及誤用可能造成致命過量。初用或加量時尤其須注意呼吸抑制。兒童誤服可致死。併用苯二氮平類、酒精或其他中樞抑制劑可導致深度鎮靜、昏迷及死亡。孕期長期使用可能引起危及生命的新生兒戒斷症候群。加入 CYP3A4 抑制劑或停用誘導劑可能導致致命過量。標籤強調 REMS 教育與病人衛教。",
+      "contraindications_en": [
+        "Significant respiratory depression or hypercarbia",
+        "Acute or severe bronchial asthma without monitoring or resuscitation equipment",
+        "Known or suspected gastrointestinal obstruction, including paralytic ileus",
+        "Known hypersensitivity to oxycodone"
+      ],
+      "contraindications_zh": [
+        "明顯呼吸抑制或高碳酸血症",
+        "缺乏監測或急救設備時的急性或重度支氣管氣喘",
+        "已知或疑似胃腸道阻塞，包括麻痺性腸阻塞",
+        "已知對羥考酮過敏"
+      ],
+      "warnings_en": [
+        "Abrupt withdrawal in a physically dependent patient can cause severe withdrawal and uncontrolled pain.",
+        "Alertness and driving ability may be impaired."
+      ],
+      "warnings_zh": [
+        "已有身體依賴時突然停藥可能導致嚴重戒斷症狀與疼痛失控。",
+        "可能影響警覺性與駕駛能力。"
+      ],
+      "serious_adverse_effects_en": [
+        "Respiratory depression, severe hypotension, adrenal insufficiency"
+      ],
+      "serious_adverse_effects_zh": [
+        "呼吸抑制、嚴重低血壓、腎上腺功能不全"
+      ],
+      "adverse_effects_en": [
+        "Nausea, constipation, vomiting, headache, itching, insomnia, dizziness, weakness and somnolence"
+      ],
+      "adverse_effects_zh": [
+        "噁心、便祕、嘔吐、頭痛、搔癢、失眠、頭暈、無力及嗜睡"
+      ],
+      "pregnancy_lactation_en": "Prolonged exposure in pregnancy can cause withdrawal in the newborn. Oxycodone enters milk. Monitor exposed infants for excessive sedation and respiratory depression.",
+      "pregnancy_lactation_zh": "孕期長期暴露可造成新生兒戒斷。羥考酮會進入乳汁，須觀察哺乳嬰兒是否出現過度鎮靜或呼吸抑制。",
+      "drug_interactions_en": [
+        "The label advises avoiding MAO inhibitors during use and for 14 days after stopping the inhibitor. Serotonergic medicines can trigger serotonin syndrome.",
+        "Mixed or partial opioid agonists can reduce analgesia or precipitate withdrawal."
+      ],
+      "drug_interactions_zh": [
+        "標籤建議避免在使用單胺氧化酶抑制劑期間及停用該抑制劑後 14 天內使用羥考酮。併用血清素相關藥物可能引發血清素症候群。",
+        "混合致效／拮抗劑或部分致效型鴉片類藥物可能降低鎮痛效果或誘發戒斷。"
+      ],
+      "board_high_yield_en": "Link μ agonism to analgesia and brainstem respiratory depression.",
+      "board_high_yield_zh": "把 μ 受體致效與鎮痛、腦幹呼吸中樞抑制一起記。",
+      "drug_interactions_graded": [
+        {
+          "with": null,
+          "with_label_en": "CYP3A4 inhibitors",
+          "with_label_zh": "CYP3A4 抑制劑",
+          "effect_en": "Increased exposure may cause fatal respiratory depression.",
+          "effect_zh": "可能提高羥考酮濃度，導致致命呼吸抑制。",
+          "evidence": "pharmacokinetic",
+          "sources": [
+            "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Benzodiazepines or alcohol",
+          "with_label_zh": "苯二氮平類或酒精",
+          "effect_en": "Additive sedation and respiratory depression.",
+          "effect_zh": "鎮靜與呼吸抑制作用相加。",
+          "evidence": "pharmacodynamic",
+          "sources": [
+            "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drug.insulin_glargine",
+      "name_en": "Insulin glargine",
+      "name_zh": "甘精胰島素",
+      "brand_names_en": [
+        "Lantus",
+        "Lantus SoloStar"
+      ],
+      "drugclass_id": "drugclass.long_acting_insulins",
+      "drugsystem_ids": [
+        "drugsystem.endocrine"
+      ],
+      "drugtarget_id": "drugtarget.insulin_receptor",
+      "rxnorm_rxcui": "274783",
+      "rx_otc_status": "Rx",
+      "verification_status": "machine_metadata_verified",
+      "prototype_drug": true,
+      "dailymed_setid": "d5e07a0c-7e14-4756-9152-9fea485d654a",
+      "dailymed_label_title": "LANTUS (INSULIN GLARGINE) INJECTION, SOLUTION LANTUS SOLOSTAR (INSULIN GLARGINE) INJECTION, SOLUTION [SANOFI-AVENTIS U.S. LLC]",
+      "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a",
+      "dailymed_url_kind": "verified_exact",
+      "field_sources": {
+        "rxnorm_rxcui": [
+          "https://rxnav.nlm.nih.gov/REST/rxcui/274783/properties.json"
+        ],
+        "mechanism_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE"
+        ],
+        "mechanism_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE"
+        ],
+        "site_of_action_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION"
+        ],
+        "site_of_action_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION"
+        ],
+        "indications_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "indications_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#INDICATIONS_AND_USAGE",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "contraindications_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#CONTRAINDICATIONS"
+        ],
+        "contraindications_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#CONTRAINDICATIONS"
+        ],
+        "warnings_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "warnings_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "serious_adverse_effects_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "serious_adverse_effects_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "adverse_effects_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#ADVERSE_REACTIONS"
+        ],
+        "adverse_effects_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#ADVERSE_REACTIONS"
+        ],
+        "pregnancy_lactation_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#PREGNANCY",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#LACTATION"
+        ],
+        "pregnancy_lactation_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#PREGNANCY",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#LACTATION"
+        ],
+        "drug_interactions_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "drug_interactions_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "board_high_yield_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#PHARMACOKINETICS",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#PHARMACODYNAMICS",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "board_high_yield_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#PHARMACOKINETICS",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#PHARMACODYNAMICS",
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "boxed_warning_checked_note_en": [
+          "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d5e07a0c-7e14-4756-9152-9fea485d654a.xml"
+        ],
+        "boxed_warning_checked_note_zh": [
+          "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d5e07a0c-7e14-4756-9152-9fea485d654a.xml"
+        ],
+        "drug_interactions_graded": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS"
+        ]
+      },
+      "review_status": "draft",
+      "authored_by": "Codex",
+      "updated_at": "2026-12-15",
+      "mechanism_en": "Insulin glargine is a long-acting insulin analog. It increases glucose uptake in muscle and fat and reduces glucose production in the liver.",
+      "mechanism_zh": "甘精胰島素是長效型胰島素類似物，促進肌肉與脂肪組織攝取葡萄糖，同時減少肝臟製造葡萄糖。",
+      "site_of_action_en": "Skeletal muscle, adipose tissue and liver",
+      "site_of_action_zh": "骨骼肌、脂肪組織與肝臟",
+      "indications_en": [
+        "LANTUS U-100 subcutaneous injection improves glycemic control in adults and children with diabetes. The label advises against its use to treat diabetic ketoacidosis."
+      ],
+      "indications_zh": [
+        "LANTUS U-100 皮下注射用於改善成人及兒童糖尿病患者的血糖控制。標籤不建議用於治療糖尿病酮酸中毒。"
+      ],
+      "contraindications_en": [
+        "During an episode of hypoglycemia",
+        "Hypersensitivity to insulin glargine or any LANTUS excipient"
+      ],
+      "contraindications_zh": [
+        "低血糖發作期間",
+        "對甘精胰島素或 LANTUS 任一賦形劑過敏"
+      ],
+      "warnings_en": [
+        "Check the product label before injection to prevent mix-ups with rapid-acting insulin. Never share a SoloStar pen, even after changing needles.",
+        "Changes in the insulin regimen may cause high or low blood glucose. Long action can delay recovery from hypoglycemia."
+      ],
+      "warnings_zh": [
+        "注射前核對標籤，以免與速效型胰島素混淆。即使更換針頭也不可共用 SoloStar 注射筆。",
+        "更改胰島素療程可能造成高血糖或低血糖。長效作用可能延緩低血糖恢復。"
+      ],
+      "serious_adverse_effects_en": [
+        "Severe hypoglycemia, hypokalemia and anaphylaxis can be life-threatening."
+      ],
+      "serious_adverse_effects_zh": [
+        "嚴重低血糖、低血鉀及全身性過敏反應可能危及生命。"
+      ],
+      "adverse_effects_en": [
+        "Hypoglycemia is most common. Other reactions include injection-site reactions, lipodystrophy, edema and weight gain."
+      ],
+      "adverse_effects_zh": [
+        "最常見為低血糖。其他反應包括注射部位反應、脂肪組織異常、水腫及體重增加。"
+      ],
+      "pregnancy_lactation_en": "Published studies have found no clear link to adverse developmental outcomes. Poor glycemic control carries maternal and fetal risks. Data on glargine in human milk, milk production and infant effects are limited or unavailable.",
+      "pregnancy_lactation_zh": "已發表研究未顯示與不良發育結果有明確關聯。孕期血糖控制不佳對母體與胎兒均有風險。甘精胰島素進入乳汁、影響泌乳及哺乳嬰兒的資料有限或缺乏。",
+      "drug_interactions_en": [
+        "Corticosteroids can weaken glucose lowering. Alcohol can increase or decrease it.",
+        "Thiazolidinediones combined with insulin can cause fluid retention and precipitate or worsen heart failure."
+      ],
+      "drug_interactions_zh": [
+        "皮質類固醇可能削弱降血糖作用，酒精可能增強或減弱此作用。",
+        "噻唑烷二酮類與胰島素併用可能引起體液滯留，誘發或加重心衰竭。"
+      ],
+      "board_high_yield_en": "After subcutaneous injection, the LANTUS concentration curve has no pronounced peak compared with NPH. Duration varies, and hypoglycemia remains possible.",
+      "board_high_yield_zh": "相較於 NPH，LANTUS 皮下注射後的血中濃度曲線沒有明顯尖峰。作用時間有個體差異，仍可能發生低血糖。",
+      "boxed_warning_checked_note_en": "LANTUS U-100 SPL v36 has no coded boxed warning (LOINC 34066-1). Checked 2026-12-15.",
+      "boxed_warning_checked_note_zh": "2026-12-15 核對 LANTUS U-100 第 36 版標籤，未列黑框警告區段（LOINC 34066-1）。",
+      "drug_interactions_graded": [
+        {
+          "with": null,
+          "with_label_en": "Beta blockers and clonidine",
+          "with_label_zh": "β 受體阻斷劑與可樂定",
+          "effect_en": "Signs of hypoglycemia may be less noticeable or absent.",
+          "effect_zh": "可能減弱或掩蓋低血糖徵象。",
+          "evidence": "pharmacodynamic",
+          "sources": [
+            "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS"
+          ]
+        }
+      ]
     }
   ]
 }

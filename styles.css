@@ -5444,6 +5444,53 @@ a { color: var(--accent-dark); }
   background: var(--surface-2);
   text-decoration: underline;
 }
+.k-pharm-card, .pharm-label-link {
+  overflow-wrap: anywhere;
+}
+.k-detail-fact-grid article:has(.pharm-label-link) {
+  grid-column: span 2;
+}
+.k-detail-fact-grid .pharm-label-link {
+  display: inline-block;
+  min-height: 44px;
+  color: inherit;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#pharmRecords .pharm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pharm-tools .k-filter {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.pharm-recall, .pharm-answer summary {
+  color: var(--accent-dark);
+  cursor: pointer;
+  min-height: 44px;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.pharm-recall {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+.pharm-recall input {
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent-dark);
+}
+.pharm-answer summary {
+  padding: .7rem;
+  border-radius: .6rem;
+  background: var(--surface-2);
+}
 .k-category-drawer {
   background: rgba(255, 252, 246, 0.92);
   border: 1px solid #e4d8bf;
