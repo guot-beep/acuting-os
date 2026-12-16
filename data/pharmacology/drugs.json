@@ -669,13 +669,17 @@
           "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#ADVERSE_REACTIONS"
         ],
         "monitoring_requirements_en": [
-          "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#WARNINGS_AND_PRECAUTIONS"
+          "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#DOSAGE_AND_ADMINISTRATION"
         ],
         "site_of_action_en": [
           "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#CLINICAL_PHARMACOLOGY"
         ],
         "physiologic_effect_en": [
           "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#CLINICAL_PHARMACOLOGY"
+        ],
+        "warnings_en": [
+          "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "gap_note_zh": "交互作用已分級(19 條藥物 + 7 條植物藥,全部引用標籤)。作用部位與生理效應已於 2026-08-11 自標籤補入。仍待補:孕期詳述、以及丹參/當歸等標籤未提及之中藥的查證。",
@@ -990,7 +994,24 @@
       "site_of_action_en": "The C1 subunit of the vitamin K epoxide reductase (VKORC1) enzyme complex",
       "site_of_action_zh": "維生素 K 環氧化物還原酶複合體的 C1 次單元 (VKORC1)",
       "physiologic_effect_en": "Reduced synthesis of the vitamin K-dependent clotting factors II, VII, IX and X and of the anticoagulant proteins C and S; an anticoagulant effect generally occurs within 24 hours, but peak effect may be delayed 72 to 96 hours",
-      "physiologic_effect_zh": "減少維生素 K 依賴性凝血因子 II、VII、IX、X 以及抗凝蛋白 C 與 S 的合成;抗凝血作用通常在 24 小時內出現,但作用高峰可能延遲至 72 至 96 小時"
+      "physiologic_effect_zh": "減少維生素 K 依賴性凝血因子 II、VII、IX、X 以及抗凝蛋白 C 與 S 的合成;抗凝血作用通常在 24 小時內出現,但作用高峰可能延遲至 72 至 96 小時",
+      "warnings_zh": [
+        "組織壞死與壞疽：少見但嚴重，多見於開始治療數日內（尤見於蛋白 C 或蛋白 S 缺乏者），可致清創、截肢或死亡；疑似壞死須立即停用華法林並考慮替代抗凝劑。",
+        "鈣化防禦（calciphylaxis）：少見但高致死率，主要見於末期腎病透析患者；一旦發生應停用華法林並改採替代抗凝方案。",
+        "抗凝劑相關急性腎損傷（AKI）：INR 過高合併血尿患者可能發生腎小球出血與急性腎損傷，須監測腎功能。",
+        "全身性動脈粥樣硬化栓塞與膽固醇微栓塞（如紫趾症候群）：可能引發皮膚壞死或內臟缺血，發生時須停藥並改換抗凝劑。",
+        "肝素誘發血小板減少症（HIT/HITT）急性期不可單獨起始華法林，須待血小板回升且併用非肝素注射型抗凝劑過渡，避免肢體壞死加重。",
+        "基因多型性（CYP2C9、VKORC1）與飲食維生素 K 波動會顯著影響劑量反應；高齡（≥65 歲）與 INR >4.0 顯著增加重大出血風險。"
+      ],
+      "warnings_en": [
+        "Tissue necrosis and gangrene: uncommon but serious (typically within days of initiation, especially in protein C or S deficiency); discontinue warfarin immediately if suspected and consider alternative anticoagulation.",
+        "Calciphylaxis: rare but often fatal, primarily in patients with end-stage renal disease on dialysis; discontinue warfarin and initiate alternative anticoagulation if calciphylaxis develops.",
+        "Anticoagulant-related acute kidney injury (AKI): glomerular hemorrhage with AKI can occur during periods of excessive anticoagulation and hematuria; monitor renal function.",
+        "Systemic atheroemboli and cholesterol microemboli (including purple toes syndrome): may cause necrosis or organ ischemia; discontinue warfarin if observed.",
+        "Heparin-induced thrombocytopenia (HIT/HITT): do not initiate warfarin as initial therapy during acute HIT; wait until platelet count recovers while bridged with a non-heparin anticoagulant to avoid limb gangrene.",
+        "Genetic variation (CYP2C9, VKORC1) and dietary vitamin K fluctuations markedly alter dose response; age >=65 years and INR >4.0 substantially increase major bleeding risk."
+      ],
+      "monitoring_note_zh": "所有用藥病人皆須常規監測 INR（一般目標 2.0–3.0；機械心臟瓣膜 2.5–3.5）：起始期每日測至穩定，之後每 1–4 週追蹤；調整劑量、加減併用藥物／中草藥或飲食維生素 K 變動時須加密測 INR，並同步注意出血徵象與血紅素／腎功能。"
     },
     {
       "id": "drug.clopidogrel",
@@ -1041,6 +1062,12 @@
         "integrative_clinical_flags": [
           "dailymed:c9928956-bb7b-4ec2-bc38-d3c9c4199cae#CONTRAINDICATIONS",
           "dailymed:c9928956-bb7b-4ec2-bc38-d3c9c4199cae#ADVERSE_REACTIONS"
+        ],
+        "warnings_en": [
+          "dailymed:c9928956-bb7b-4ec2-bc38-d3c9c4199cae#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:c9928956-bb7b-4ec2-bc38-d3c9c4199cae#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "gap_note_zh": "交互作用已分級(10 條,全部引用標籤)。植物藥標記為 unknown 並記錄已查來源。機轉、不良反應、作用部位與生理效應已於 2026-08-11 自標籤補入。孕期仍待補。",
@@ -1222,7 +1249,23 @@
       "physiologic_effect_zh": "不可逆地抑制 ADP 誘發的血小板凝集,作用持續至該批血小板生命週期結束,約 7 至 10 天;每日 75 mg 於穩定狀態的平均抑制率為 40% 至 60%,停藥後約 5 天凝集功能回到基線",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "warnings_zh": [
+        "CYP2C19 低代謝者療效顯著下降（黑框警語）：clopidogrel 為前驅藥，須經 CYP2C19 活化；避免併用強／中效 CYP2C19 抑制劑（如 omeprazole、esomeprazole），並考慮其他 P2Y12 抑制劑。",
+        "一般出血風險：不可逆抑制血小板功能持續整個血小板壽命（7–10 天）；擇期手術若不希望持續抗血小板作用，通常須於術前停藥 5 天，並儘早於止血穩定後恢復。",
+        "提前停用風險：任意停藥（特別是冠狀動脈支架置入後）顯著升高心血管栓塞與支架血栓風險；須儘量縮短必要停藥時間。",
+        "血栓性血小板減少性紫斑症（TTP）：罕見但可致命，可於用藥 2 週內即發作，表現為血小板減少、微血管病性溶血性貧血、神經症狀、腎功能惡化與發燒，須緊急血漿置換。",
+        "Thienopyridine 類交叉過敏（如對 prasugrel 或 ticlopidine 曾有過敏／皮疹／血管性水腫／血液異常者須審慎評估）。"
+      ],
+      "warnings_en": [
+        "Diminished antiplatelet effect in CYP2C19 poor metabolizers (boxed warning): clopidogrel is a prodrug requiring CYP2C19 activation; avoid concomitant omeprazole or esomeprazole and consider an alternative P2Y12 inhibitor.",
+        "General risk of bleeding: platelet inhibition is irreversible for the lifespan of the platelet (7-10 days); interrupt therapy 5 days prior to elective surgery when an antiplatelet effect is not desired, and resume as soon as hemostasis is achieved.",
+        "Premature discontinuation: increases risk of cardiovascular events and stent thrombosis; minimize lapses in therapy.",
+        "Thrombotic thrombocytopenic purpura (TTP): rare, potentially fatal, may occur within 2 weeks of initiation (thrombocytopenia, microangiopathic hemolytic anemia, neurologic findings, renal dysfunction, fever); requires urgent plasmapheresis.",
+        "Cross-reactivity among thienopyridines: hypersensitivity (rash, angioedema, hematologic reactions) has been reported in patients with prior hypersensitivity to prasugrel or ticlopidine."
+      ],
+      "monitoring_requirements_en": "No routine coagulation or platelet-function testing required (not INR). Consider CYP2C19 genetic testing when poor metabolizer status is suspected; monitor for signs of bleeding and TTP (bruising, petechiae, fever, neurologic changes), and plan a 5-day preoperative hold before elective surgery when appropriate.",
+      "monitoring_note_zh": "無常規凝血監測（非 INR）。懷疑 CYP2C19 低代謝時可考慮基因檢測；追蹤出血與 TTP 警訊（瘀斑、發燒、神經學變化），並於擇期手術前規劃 5 天停藥評估。"
     },
     {
       "id": "drug.apixaban",
@@ -1279,10 +1322,22 @@
         "integrative_clinical_flags": [
           "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#CONTRAINDICATIONS",
           "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#ADVERSE_REACTIONS"
+        ],
+        "warnings_en": [
+          "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "renal_considerations_en": [
+          "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#USE_IN_SPECIFIC_POPULATIONS"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#USE_IN_SPECIFIC_POPULATIONS"
         ]
       },
       "acupuncture_note_zh": "黑框第二段講的是**神經軸麻醉與脊椎穿刺**,不是針灸。標籤沒有針對針刺給任何門檻,不要把這一條讀成「不能針」,也不要縮成「比較會出血」—— 它指名的後果是長期或永久癱瘓。臨床上可用的判斷是:督脈與夾脊等近脊椎深刺要特別謹慎,並確認最近一次服藥時間。DOAC 沒有 INR 可查,這是它與 warfarin 最大的差別。",
-      "monitoring_note_zh": "無常規凝血監測指標 —— 不像 warfarin 有 INR。判斷依據是腎功能、劑量與末次服藥時間。",
+      "monitoring_note_zh": "無常規凝血指標監測（不同於 warfarin，不可用 INR 評估藥效）。應追蹤腎功能（血清肌酸酐／CrCl）、年齡（≥80 歲）與體重（≤60 kg）以判斷非瓣膜性心房顫動是否須減量至 2.5 mg BID（三項達兩項），並觀察血紅素與出血徵象及末次服藥時間。",
       "rxnorm_rxcui": "1364430",
       "indications_en": [
         "Reduction of risk of stroke and systemic embolism in nonvalvular atrial fibrillation",
@@ -1321,7 +1376,62 @@
       "physiologic_effect_zh": "減少凝血酶生成與血栓形成;對血小板凝集沒有直接作用,但可間接抑制凝血酶誘發的血小板凝集",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "warnings_zh": [
+        "增加重大與致命出血風險：與其他抗凝劑、抗血小板藥、NSAIDs 或 SSRI/SNRI 併用會進一步提高出血風險；出現活動性病理性出血時應立即停藥（危及生命或失控出血可考慮特異性逆轉劑 andexanet alfa）。",
+        "不建議用於人工心臟瓣膜（機械瓣膜或生物瓣膜）病人，因未建立其安全與療效。",
+        "不建議用於三陽性抗磷脂症候群（triple-positive APS）病人，相較維生素 K 拮抗劑其復發血栓率較高。",
+        "不建議用於血流動力學不穩定或需溶栓／肺動脈取栓之急性肺栓塞病人作為未分級肝素的替代。",
+        "提前停用且未銜接適當替代抗凝治療會顯著升高腦中風與血栓事件風險；椎管內麻醉或腰椎穿刺須嚴格評估硬膜外／脊髓血腫風險。"
+      ],
+      "warnings_en": [
+        "Serious and fatal bleeding risk: concomitant anticoagulants, antiplatelets, NSAIDs, or SSRIs/SNRIs further increase bleeding risk; discontinue for active pathological hemorrhage (andexanet alfa is a specific reversal agent for life-threatening or uncontrolled bleeding).",
+        "Prosthetic heart valves: safety and efficacy have not been established; use is not recommended in patients with mechanical or bioprosthetic heart valves.",
+        "Triple-positive antiphospholipid syndrome (APS): not recommended because DOAC therapy is associated with higher recurrent thrombosis rates than vitamin K antagonists.",
+        "Acute pulmonary embolism with hemodynamic instability or need for thrombolysis/embolectomy: not recommended as an alternative to unfractionated heparin.",
+        "Premature discontinuation without adequate alternative anticoagulation increases stroke and thrombotic event risk; neuraxial anesthesia or spinal puncture carries epidural/spinal hematoma risk."
+      ],
+      "drug_interactions_graded": [
+        {
+          "with": null,
+          "with_label_en": "Combined P-gp and strong CYP3A4 inhibitors (e.g., ketoconazole, itraconazole, ritonavir)",
+          "with_label_zh": "強效雙重 P-gp 與 CYP3A4 抑制劑（如 ketoconazole、itraconazole、ritonavir）",
+          "effect_en": "Significantly increases apixaban exposure and bleeding risk. For patients on 5 mg or 10 mg BID, reduce dose by 50%; if already on 2.5 mg BID, avoid coadministration.",
+          "effect_zh": "顯著升高 apixaban 血中濃度與出血風險。原服 5 mg 或 10 mg BID 者減量 50%；原服 2.5 mg BID 者避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Reduce dose 50% or avoid",
+          "sources": [
+            "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Combined P-gp and strong CYP3A4 inducers (e.g., rifampin, carbamazepine, phenytoin, St. John's wort)",
+          "with_label_zh": "強效雙重 P-gp 與 CYP3A4 誘導劑（如 rifampin、carbamazepine、phenytoin、聖約翰草）",
+          "effect_en": "Significantly decreases apixaban exposure and increases thrombotic/stroke risk; avoid concomitant use.",
+          "effect_zh": "顯著降低 apixaban 濃度並提高中風／血栓風險；避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Avoid",
+          "sources": [
+            "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Anticoagulants, antiplatelets (e.g., aspirin, clopidogrel), NSAIDs, and SSRIs/SNRIs",
+          "with_label_zh": "其他抗凝劑、抗血小板藥（如 aspirin、clopidogrel）、NSAIDs 與 SSRIs/SNRIs",
+          "effect_en": "Additive pharmacodynamic bleeding risk; evaluate bleeding signs promptly and avoid unnecessary concomitant antithrombotics or chronic NSAIDs.",
+          "effect_zh": "藥效學加成顯著增加出血風險；須密切觀察出血徵象並避免非必要併用。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor closely / minimize concomitant use",
+          "sources": [
+            "dailymed:a454cd24-0c6d-46e8-b1e4-197388606175#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "No routine coagulation monitoring (unlike warfarin, INR does NOT reflect apixaban anticoagulation). Assess renal function (serum creatinine/CrCl), age (>=80 years), and body weight (<=60 kg) for nonvalvular AF dose reduction (2.5 mg BID if >=2 of 3 criteria met), plus periodic hemoglobin/hematocrit and clinical bleeding signs.",
+      "renal_considerations_en": "In nonvalvular AF, reduce dose to 2.5 mg BID if >=2 of: serum creatinine >=1.5 mg/dL, age >=80 years, body weight <=60 kg. Clinical efficacy/safety data in ESRD on hemodialysis are limited; monitor closely for bleeding.",
+      "hepatic_considerations_en": "No dose adjustment required in mild hepatic impairment (Child-Pugh A); limited data in moderate (Child-Pugh B); NOT recommended in severe hepatic impairment (Child-Pugh C)."
     },
     {
       "id": "drug.rivaroxaban",
@@ -1378,10 +1488,22 @@
         "integrative_clinical_flags": [
           "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#CONTRAINDICATIONS",
           "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#ADVERSE_REACTIONS"
+        ],
+        "warnings_en": [
+          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "renal_considerations_en": [
+          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#USE_IN_SPECIFIC_POPULATIONS"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#USE_IN_SPECIFIC_POPULATIONS"
         ]
       },
       "acupuncture_note_zh": "黑框第二段講的是**神經軸麻醉與脊椎穿刺**,不是針灸。標籤沒有針對針刺給任何門檻,不要把這一條讀成「不能針」,也不要縮成「比較會出血」—— 它指名的後果是長期或永久癱瘓。臨床上可用的判斷是:督脈與夾脊等近脊椎深刺要特別謹慎,並確認最近一次服藥時間。DOAC 沒有 INR 可查,這是它與 warfarin 最大的差別。",
-      "monitoring_note_zh": "無常規凝血監測指標 —— 不像 warfarin 有 INR。判斷依據是腎功能、劑量與末次服藥時間。",
+      "monitoring_note_zh": "無常規凝血指標監測（不同於 warfarin，不可用 INR 評估藥效）。用藥前及期間須追蹤腎功能（CrCl）與肝功能（避免 Child-Pugh B/C），確認 15 mg／20 mg 隨餐服用，並監測血紅素與出血徵象及末次服藥時間。",
       "indications_en": [
         "Reduction of risk of stroke and systemic embolism in nonvalvular atrial fibrillation",
         "Treatment of deep vein thrombosis (DVT) and pulmonary embolism (PE)",
@@ -1417,7 +1539,62 @@
       "physiologic_effect_zh": "呈劑量依賴性地抑制 FXa 活性,凝血酶原時間與活化部分凝血活酶時間也隨劑量延長;但不建議以抗 FXa 活性或凝血試驗來監測其抗凝血效果",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "warnings_zh": [
+        "重大與致命出血風險：合併抗凝劑、抗血小板藥、NSAIDs 或 SSRI/SNRI 風險更高；發生失控或危及生命出血可考慮逆轉劑 andexanet alfa。",
+        "肝功能異常：中度至重度肝功能不全（Child-Pugh B 與 C）或合併凝血異常之肝病病人應避免使用，因藥品暴露量上升且出血風險顯著增加。",
+        "不建議用於人工心臟瓣膜（機械或生物瓣膜）病人，亦不可用於近期經導管主動脈瓣置換術（TAVR）後抗凝（GALILEO 試驗顯示全因死亡與出血較高）。",
+        "不建議用於三陽性抗磷脂症候群（triple-positive APS）病人，復發血栓風險高於維生素 K 拮抗劑。",
+        "15 mg 與 20 mg 錠劑必須隨餐服用以確保吸收（生體可用率顯著受食物影響）；提前停藥增加血栓風險，椎管內處置具硬膜外／脊髓血腫風險。"
+      ],
+      "warnings_en": [
+        "Serious and fatal bleeding risk: concomitant anticoagulants, antiplatelets, NSAIDs, or SSRIs/SNRIs increase bleeding risk; andexanet alfa is available for life-threatening or uncontrolled bleeding.",
+        "Hepatic impairment: avoid use in patients with moderate (Child-Pugh B) or severe (Child-Pugh C) hepatic impairment or any hepatic disease associated with coagulopathy.",
+        "Prosthetic heart valves & recent TAVR: not recommended in patients with prosthetic heart valves and not recommended after transcatheter aortic valve replacement (higher mortality and bleeding observed in GALILEO).",
+        "Triple-positive antiphospholipid syndrome (APS): not recommended due to higher recurrent thrombosis rates compared with vitamin K antagonists.",
+        "Food requirement & discontinuation: 15 mg and 20 mg tablets must be taken with food to ensure adequate absorption; premature discontinuation increases thrombotic risk and neuraxial procedures carry epidural/spinal hematoma risk."
+      ],
+      "drug_interactions_graded": [
+        {
+          "with": null,
+          "with_label_en": "Combined P-gp and strong CYP3A4 inhibitors (e.g., ketoconazole, ritonavir)",
+          "with_label_zh": "強效雙重 P-gp 與 CYP3A4 抑制劑（如 ketoconazole、ritonavir）",
+          "effect_en": "Increases rivaroxaban exposure and bleeding risk; avoid concomitant use.",
+          "effect_zh": "升高 rivaroxaban 暴露量與出血風險；避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Avoid",
+          "sources": [
+            "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Combined P-gp and strong CYP3A4 inducers (e.g., carbamazepine, phenytoin, rifampin, St. John's wort)",
+          "with_label_zh": "強效雙重 P-gp 與 CYP3A4 誘導劑（如 carbamazepine、phenytoin、rifampin、聖約翰草）",
+          "effect_en": "Decreases rivaroxaban exposure and reduces antithrombotic efficacy; avoid concomitant use.",
+          "effect_zh": "降低 rivaroxaban 血中濃度並削弱抗血栓療效；避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Avoid",
+          "sources": [
+            "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Anticoagulants, antiplatelets (aspirin, clopidogrel), NSAIDs, and SSRIs/SNRIs",
+          "with_label_zh": "其他抗凝劑、抗血小板藥（aspirin、clopidogrel）、NSAIDs 與 SSRIs/SNRIs",
+          "effect_en": "Increases bleeding risk; avoid unnecessary concomitant antithrombotics or chronic NSAIDs and evaluate bleeding signs promptly.",
+          "effect_zh": "加成增加出血風險；避免非必要併用並密切監測出血徵象。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor closely / avoid unnecessary combination",
+          "sources": [
+            "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "No routine coagulation monitoring (unlike warfarin, INR does NOT measure rivaroxaban effect). Assess renal function (CrCl) before initiation and periodically during therapy, screen hepatic function (avoid Child-Pugh B/C), verify 15 mg/20 mg doses are taken with food, and monitor hemoglobin/bleeding signs.",
+      "renal_considerations_en": "Renally cleared (~36% unchanged). Nonvalvular AF: reduce to 15 mg daily with evening meal if CrCl <=50 mL/min. VTE treatment/prophylaxis: avoid use if CrCl <30 mL/min (per indication thresholds in label).",
+      "hepatic_considerations_en": "Avoid in moderate (Child-Pugh B) and severe (Child-Pugh C) hepatic impairment or any hepatic disease with coagulopathy."
     },
     {
       "id": "drug.dabigatran",
@@ -1480,12 +1657,24 @@
         "integrative_clinical_flags": [
           "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#CONTRAINDICATIONS",
           "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#ADVERSE_REACTIONS"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/1037042/properties.json (dabigatran etexilate, tty=IN, verified 2026-12-16) — Marketed oral product SPL (DABIGATRAN ETEXILATE CAPSULE, COATED PELLETS [ASCEND LABORATORIES, LLC]) uses the oral prodrug dabigatran etexilate (IN 1037042; mesylate salt PIN 1037041); active moiety after hydrolysis is dabigatran (IN 1546356, https://rxnav.nlm.nih.gov/REST/rxcui/1546356/properties.json). Both prodrug and active moiety relationship explicitly preserved."
+        ],
+        "warnings_en": [
+          "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#DOSAGE_AND_ADMINISTRATION"
+        ],
+        "renal_considerations_en": [
+          "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#USE_IN_SPECIFIC_POPULATIONS"
         ]
       },
       "exam_trap_zh": "⚠️ 機械性人工心臟瓣膜:達比加群是禁忌,華法林是適應症 —— 方向完全相反。這是 DOAC 不能一律取代 warfarin 的具體例子。",
       "exam_trap_en": "Mechanical prosthetic heart valve: contraindicated for dabigatran, but an indication for warfarin. DOACs do not simply replace warfarin.",
       "acupuncture_note_zh": "黑框第二段指的是神經軸麻醉與脊椎穿刺,不是針灸。無常規凝血監測指標。",
-      "monitoring_note_zh": "無常規監測 —— 與其他 DOAC 相同,不像 warfarin 有 INR。",
+      "monitoring_note_zh": "無常規凝血指標監測（不同於 warfarin，INR 不靈敏且不可用於調劑量）。用藥前與臨床腎功能可能下降時須追蹤 CrCl，確認整顆吞服不拆開膠囊，並觀察出血與血紅素變化。",
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a610024.html",
       "medlineplus_url_kind": "verified_exact",
       "medlineplus_title": "Dabigatran",
@@ -1529,7 +1718,62 @@
       "physiologic_effect_zh": "阻斷纖維蛋白原轉為纖維蛋白,藉此防止血栓形成;治療劑量下會延長 aPTT、ECT、TT 與 dTT,而 INR 對其相對不敏感,不能比照 warfarin 的方式判讀",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "rxnorm_rxcui": "1037042",
+      "warnings_zh": [
+        "重大與致命出血風險：約 80% 經腎臟排泄，腎功能下降會顯著累積並升高出血風險；危及生命或緊急手術出血可使用特異性逆轉劑 idarucizumab。",
+        "機械人工心臟瓣膜為絕對禁忌（RE-ALIGN 試驗顯示較高血栓與出血）；亦不建議用於生物人工心臟瓣膜。",
+        "不建議用於三陽性抗磷脂症候群（triple-positive APS）病人，復發血栓率高於維生素 K 拮抗劑。",
+        "膠囊不可打開、咀嚼或倒出顆粒：拆開膠囊會使口服生體可用率上升約 75%，大幅增加出血風險；須以原裝防潮瓶保存避免吸濕失效。",
+        "提前停用會提高中風與血栓風險；椎管內麻醉或腰椎穿刺具硬膜外／脊髓血腫風險。"
+      ],
+      "warnings_en": [
+        "Serious and fatal bleeding risk: primarily renally cleared (~80%), so declining renal function markedly increases exposure and bleeding; idarucizumab is a specific reversal agent for emergency surgery or life-threatening bleeding.",
+        "Mechanical prosthetic heart valves are contraindicated (higher thromboembolism and bleeding in RE-ALIGN); use is also not recommended in bioprosthetic heart valves.",
+        "Triple-positive antiphospholipid syndrome (APS): not recommended due to higher recurrent thrombosis rates than vitamin K antagonists.",
+        "Do not break, chew, or open capsules: removing pellets increases oral bioavailability by ~75% and raises bleeding risk; store in original moisture-protective container.",
+        "Premature discontinuation increases thrombotic/stroke risk; neuraxial anesthesia or spinal puncture carries epidural/spinal hematoma risk."
+      ],
+      "drug_interactions_graded": [
+        {
+          "with": null,
+          "with_label_en": "P-gp inducers (e.g., rifampin)",
+          "with_label_zh": "P-gp 誘導劑（如 rifampin）",
+          "effect_en": "Reduces systemic dabigatran exposure and increases stroke/thrombosis risk; avoid coadministration.",
+          "effect_zh": "降低 dabigatran 全身暴露量並增加中風／血栓風險；避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Avoid",
+          "sources": [
+            "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "P-gp inhibitors in renal impairment (e.g., dronedarone, systemic ketoconazole)",
+          "with_label_zh": "腎功能不全者併用 P-gp 抑制劑（如 dronedarone、全身性 ketoconazole）",
+          "effect_en": "Markedly increases dabigatran exposure. In NVAF with CrCl 30-50 mL/min, reduce dose to 75 mg BID; avoid in NVAF with CrCl <30 mL/min and avoid in VTE/DVT-PE with CrCl <50 mL/min.",
+          "effect_zh": "顯著升高血中濃度。非瓣膜性心房顫動 CrCl 30–50 mL/min 須減量至 75 mg BID；CrCl <30 mL/min（或 VTE 適應症 CrCl <50 mL/min）避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Reduce dose or avoid per CrCl",
+          "sources": [
+            "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Anticoagulants, antiplatelets (aspirin, clopidogrel), NSAIDs",
+          "with_label_zh": "其他抗凝劑、抗血小板藥（aspirin、clopidogrel）、NSAIDs",
+          "effect_en": "Additive bleeding risk; avoid unnecessary concomitant antithrombotics or chronic NSAIDs and monitor for bleeding.",
+          "effect_zh": "加成增加出血風險；避免非必要併用並密切觀察出血徵象。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor closely",
+          "sources": [
+            "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "No routine coagulation monitoring (unlike warfarin, INR is insensitive and NOT used to guide dosing; aPTT/ECT/dTT are qualitative/specialized only). Assess renal function (CrCl) before initiation and periodically when clinical decline is suspected; verify capsules are swallowed whole and monitor for bleeding.",
+      "renal_considerations_en": "Predominantly renally eliminated (~80%). NVAF: 150 mg BID if CrCl >30 mL/min; 75 mg BID if CrCl 15-30 mL/min; dosing cannot be recommended if CrCl <15 mL/min or on dialysis. VTE indications: avoid if CrCl <=30 mL/min."
     },
     {
       "id": "drug.ticagrelor",
@@ -1590,6 +1834,18 @@
           "dailymed:557351f1-47b7-216d-e063-6394a90afb51#BOXED_WARNING",
           "dailymed:557351f1-47b7-216d-e063-6394a90afb51#CONTRAINDICATIONS",
           "dailymed:557351f1-47b7-216d-e063-6394a90afb51#ADVERSE_REACTIONS"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/1116632/properties.json (ticagrelor, tty=IN, verified 2026-12-16) — Bound SPL: TICAGRELOR TABLET, FILM COATED [REDPHARM DRUG] — matches ticagrelor (IN 1116632)."
+        ],
+        "warnings_en": [
+          "dailymed:557351f1-47b7-216d-e063-6394a90afb51#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:557351f1-47b7-216d-e063-6394a90afb51#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:557351f1-47b7-216d-e063-6394a90afb51#USE_IN_SPECIFIC_POPULATIONS"
         ]
       },
       "exam_trap_zh": "⚠️ 禁忌是**顱內出血**病史,不是 TIA／中風 —— 那是普拉格雷。兩者常被對調。另外黑框特別寫「若可能不要停藥」,因為停藥本身會增加心血管事件。",
@@ -1626,7 +1882,87 @@
       "physiologic_effect_zh": "可逆地抑制血小板凝集;給予負荷劑量後約 2 小時達最大抑制並可維持至少 8 小時,末次給藥後 5 天抑制程度已與安慰劑相當",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "rxnorm_rxcui": "1116632",
+      "warnings_zh": [
+        "重大與致命出血（黑框警語）及阿斯匹靈劑量限制：併用 aspirin 維持劑量超過 100 mg/day 會降低 ticagrelor 療效，維持劑量應控制於 75–100 mg/day；擇期手術前通常停藥 5 天。",
+        "呼吸困難（dyspnea）：發生率約 14%，多為輕至中度且常自行緩解，但若持續加重或影響耐受度須評估心肺病因並考慮換藥。",
+        "緩脈性心律不整（bradyarrhythmias）：可能引起心室暫停或房室傳導阻滯，原有病竇症候群或二／三度房室傳導阻滯而無節律器者須慎用。",
+        "重度肝功能不全（Child-Pugh C）應避免使用：ticagrelor 經肝臟代謝，重度肝損會升高血中暴露量並加重凝血合成不足之出血風險。",
+        "提前停用風險：任意停藥會升高心肌梗塞、中風及支架血栓風險；亦可能引起無症狀血清肌酸酐或尿酸輕度升高（痛風風險者須留意）。"
+      ],
+      "warnings_en": [
+        "Significant/fatal bleeding and aspirin maintenance dose limit (boxed warning): aspirin maintenance doses >100 mg/day reduce ticagrelor effectiveness — keep concomitant aspirin at 75-100 mg/day; interrupt 5 days before elective surgery when possible.",
+        "Dyspnea: reported in ~14% of patients, typically mild-to-moderate and self-limiting; evaluate underlying cardiopulmonary causes if severe or persistent.",
+        "Bradyarrhythmias: ventricular pauses and AV block can occur; use with caution in patients with sick sinus syndrome or 2nd/3rd-degree AV block without a pacemaker.",
+        "Severe hepatic impairment: avoid use due to increased ticagrelor exposure and reduced coagulation factor synthesis.",
+        "Premature discontinuation: increases risk of MI, stroke, and stent thrombosis; mild serum creatinine and uric acid elevations may also occur."
+      ],
+      "drug_interactions_graded": [
+        {
+          "with": null,
+          "with_label_en": "Strong CYP3A inhibitors (e.g., ketoconazole, itraconazole, clarithromycin, ritonavir)",
+          "with_label_zh": "強效 CYP3A 抑制劑（如 ketoconazole、itraconazole、clarithromycin、ritonavir）",
+          "effect_en": "Substantially increases ticagrelor exposure and bleeding risk; avoid concomitant use.",
+          "effect_zh": "顯著升高 ticagrelor 暴露量與出血風險；避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Avoid",
+          "sources": [
+            "dailymed:557351f1-47b7-216d-e063-6394a90afb51#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Strong CYP3A inducers (e.g., rifampin, phenytoin, carbamazepine, phenobarbital)",
+          "with_label_zh": "強效 CYP3A 誘導劑（如 rifampin、phenytoin、carbamazepine、phenobarbital）",
+          "effect_en": "Substantially reduces ticagrelor exposure and antithrombotic efficacy; avoid concomitant use.",
+          "effect_zh": "顯著降低 ticagrelor 暴露量與療效；避免併用。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Avoid",
+          "sources": [
+            "dailymed:557351f1-47b7-216d-e063-6394a90afb51#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.simvastatin",
+          "with_label_en": "Simvastatin and lovastatin (>40 mg/day)",
+          "with_label_zh": "辛伐他汀（simvastatin）與 lovastatin（>40 mg/day）",
+          "effect_en": "Ticagrelor increases serum concentrations of simvastatin and lovastatin; avoid doses exceeding 40 mg/day to prevent myopathy/rhabdomyolysis.",
+          "effect_zh": "Ticagrelor 會升高 simvastatin 與 lovastatin 血中濃度；避免每日劑量超過 40 mg 以防肌病變／橫紋肌溶解。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Limit to <=40 mg/day",
+          "sources": [
+            "dailymed:557351f1-47b7-216d-e063-6394a90afb51#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.digoxin",
+          "with_label_en": "Digoxin",
+          "with_label_zh": "地高辛（digoxin）",
+          "effect_en": "Ticagrelor inhibits P-gp and increases digoxin levels; monitor digoxin levels when initiating or changing ticagrelor.",
+          "effect_zh": "Ticagrelor 抑制 P-gp 並升高 digoxin 濃度；起始或調整用藥時須監測 digoxin 血中濃度。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Monitor digoxin levels",
+          "sources": [
+            "dailymed:557351f1-47b7-216d-e063-6394a90afb51#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Aspirin (>100 mg/day maintenance)",
+          "with_label_zh": "阿斯匹靈（維持劑量 >100 mg/day）",
+          "effect_en": "Maintenance aspirin doses >100 mg/day reduce ticagrelor clinical effectiveness (boxed warning).",
+          "effect_zh": "阿斯匹靈維持劑量 >100 mg/day 會降低 ticagrelor 臨床療效（黑框警語）。",
+          "evidence": "documented_clinical",
+          "label_recommendation_en": "Keep aspirin <=100 mg/day",
+          "sources": [
+            "dailymed:557351f1-47b7-216d-e063-6394a90afb51#BOXED_WARNING"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "No routine coagulation monitoring (not INR). Verify concomitant aspirin maintenance dose stays at 75-100 mg/day, monitor for bleeding, dyspnea, and bradyarrhythmias, monitor digoxin levels if coadministered, and hold 5 days before elective surgery when possible.",
+      "monitoring_note_zh": "無常規凝血監測（非 INR）。務必核對併用 aspirin 維持劑量不超過 75–100 mg/day；追蹤出血、呼吸困難與緩脈症狀；併用 digoxin 時監測其血中濃度；擇期手術前規劃停藥 5 天。",
+      "hepatic_considerations_en": "Avoid use in severe hepatic impairment (Child-Pugh C); no dose adjustment for mild impairment."
     },
     {
       "id": "drug.prasugrel",
@@ -1687,6 +2023,15 @@
           "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#BOXED_WARNING",
           "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#CONTRAINDICATIONS",
           "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#ADVERSE_REACTIONS"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/613391/properties.json (prasugrel, tty=IN, verified 2026-12-16) — Bound SPL: PRASUGREL TABLET, FILM COATED [APOTEX CORP.] (hydrochloride salt PIN 847020) — general ingredient card uses IN 613391."
+        ],
+        "warnings_en": [
+          "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#DOSAGE_AND_ADMINISTRATION"
         ]
       },
       "exam_trap_zh": "⚠️ TIA／中風病史是普拉格雷的禁忌 —— 這一條 clopidogrel 與 ticagrelor 都沒有。三個 P2Y12 抑制劑不可互換。",
@@ -1723,7 +2068,62 @@
       "physiologic_effect_zh": "給予 60 mg 負荷劑量後 1 小時內,約 90% 的病人血小板凝集抑制達 50% 以上,最大抑制約 80%;停藥後 5 至 9 天凝集功能回到基線,反映的是新血小板生成而非藥物本身的藥動學",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "rxnorm_rxcui": "613391",
+      "warnings_zh": [
+        "重大與致命出血及高風險族群（黑框警語）：曾有中風或暫時性腦缺血（TIA）病史為絕對禁忌；≥75 歲一般不建議使用（高風險如糖尿病或既往心梗例外）；體重 <60 kg 出血風險高，應考慮降至 5 mg/day 維持劑量。",
+        "冠狀動脈繞道手術（CABG）相關大出血：可能需緊急 CABG 者不應起始 prasugrel；擇期手術前應儘可能停藥至少 7 天。",
+        "提前停用風險：ACS 支架置入後任意停用顯著增加支架血栓、心肌梗塞與死亡風險。",
+        "血栓性血小板減少性紫斑症（TTP）：罕見但可致命，常於起始 2 週內發生，須緊急血漿置換。",
+        "過敏反應（含血管性水腫）：曾對其他 thienopyridine（如 clopidogrel）過敏者有交叉過敏風險。"
+      ],
+      "warnings_en": [
+        "Significant/fatal bleeding and high-risk groups (boxed warning): contraindicated with prior TIA or stroke; generally not recommended in patients >=75 years (except high-risk diabetes or prior MI); consider lowering maintenance dose to 5 mg daily in patients <60 kg.",
+        "CABG-related bleeding: do not start in patients likely to undergo urgent CABG; discontinue at least 7 days prior to any elective surgery when possible.",
+        "Premature discontinuation: increases risk of stent thrombosis, MI, and death after PCI/ACS.",
+        "Thrombotic thrombocytopenic purpura (TTP): rare and potentially fatal, can occur after brief exposure (<2 weeks); requires urgent plasmapheresis.",
+        "Hypersensitivity including angioedema: reported in patients with a history of hypersensitivity to other thienopyridines (e.g., clopidogrel)."
+      ],
+      "drug_interactions_graded": [
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Warfarin",
+          "with_label_zh": "華法林（warfarin）",
+          "effect_en": "Coadministration increases risk of bleeding; use with caution and monitor closely.",
+          "effect_zh": "併用顯著增加出血風險；須謹慎評估並密切監測。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Use with caution / monitor bleeding",
+          "sources": [
+            "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.ibuprofen",
+          "with_label_en": "Chronic NSAIDs (e.g., ibuprofen, naproxen, diclofenac)",
+          "with_label_zh": "長期併用 NSAIDs（如 ibuprofen、naproxen、diclofenac）",
+          "effect_en": "Chronic coadministration of NSAIDs increases bleeding risk.",
+          "effect_zh": "長期併用 NSAIDs 會顯著升高出血風險。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Avoid chronic coadministration if possible",
+          "sources": [
+            "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.oxycodone",
+          "with_label_en": "Opioids (e.g., morphine, oxycodone)",
+          "with_label_zh": "鴉片類止痛藥（如 morphine、oxycodone）",
+          "effect_en": "Opioids delay and reduce absorption of prasugrel active metabolite by slowing gastric emptying; consider parenteral antiplatelet in ACS patients requiring morphine/opioids.",
+          "effect_zh": "鴉片類延緩胃排空會延遲並降低 prasugrel 活性代謝物吸收；ACS 併用時須留意起效延遲。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Be aware of delayed onset / consider parenteral agent in ACS",
+          "sources": [
+            "dailymed:f51e64e0-f556-65d0-a876-fb709aaeefea#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "No routine coagulation monitoring (not INR). Screen for prior TIA/stroke (contraindicated), age >=75 years, and body weight <60 kg (consider 5 mg maintenance dose); monitor for bleeding and TTP signs, and hold >=7 days prior to elective surgery when possible.",
+      "monitoring_note_zh": "無常規凝血監測（非 INR）。用藥前務必核對無 TIA／中風史（禁忌）、年齡（≥75 歲一般不建議）與體重（<60 kg 考慮 5 mg 維持劑量）；追蹤出血與 TTP 警訊，擇期手術前規劃停藥至少 7 天。"
     },
     {
       "id": "drug.aspirin",
@@ -1785,9 +2185,12 @@
         ],
         "integrative_clinical_flags": [
           "dailymed:ac94cce3-9a39-41de-bb8b-10a5e5b8e83b#WARNINGS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:ac94cce3-9a39-41de-bb8b-10a5e5b8e83b#WARNINGS"
         ]
       },
-      "label_format_note_zh": "本筆引用的是 OTC「Drug Facts」格式標籤,不是處方藥的 PLR/舊格式 —— 沒有 BOXED WARNING 區段,對應內容在 Do not use 與 Warnings。欄位對照時要注意,不要因為沒有 boxed_warning 就以為漏查。",
+      "label_format_note_zh": "產品適用範圍分層說明：本卡現行綁定 DailyMed SPL（ac94cce3-9a39-41de-bb8b-10a5e5b8e83b）為 Hawaii Repack OTC 81 mg 延釋錠 Drug Facts（僅含 Do Not Use、Warnings、Indications、Directions 四區段），不等同處方級專業藥理標籤。OTC 標籤中的「Ask a doctor before use」條款不可升格為絕對禁忌；機轉（不可逆乙醯化 COX-1/COX-2）、完整不良反應與分級交互作用待 SOL 指定專業藥理／FDA 21 CFR 343 來源後另層補入。",
       "acupuncture_note_zh": "標籤明列「正在服用抗凝血藥者使用前應諮詢醫師」—— 病人自行買 OTC 阿斯匹靈加上處方抗凝劑是很常見的組合,問診時要主動問,因為病人常不把 OTC 當成「藥」。",
       "exam_trap_zh": "⚠️ 雷氏症候群:兒童與青少年在水痘或類流感期間禁用 —— 這是 OTC 標籤上明列的,考題常出。",
       "exam_trap_en": "Reye syndrome: contraindicated in children and teenagers with or recovering from chicken pox or flu-like symptoms.",
@@ -1810,7 +2213,9 @@
       "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid ac94cce3-9a39-41de-bb8b-10a5e5b8e83b), no boxed-warning section (LOINC 34066-1) is coded.",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "monitoring_requirements_en": "OTC 81 mg Drug Facts scope only (no routine INR/aPTT monitoring): watch for stomach bleeding warning signs (feeling faint, bloody/black stools, vomiting blood, persistent stomach pain), severe allergic reaction (hives, facial swelling, shock, asthma/wheezing), or ringing in ears/hearing loss — stop use and seek medical evaluation promptly. Professional antiplatelet monitoring and graded drug interactions remain pending designation of a professional Rx monograph.",
+      "monitoring_note_zh": "【OTC 81 mg Drug Facts 範圍，無常規 INR/aPTT】監測胃出血警訊（頭暈欲厥、血便／黑便、吐血、持續胃痛）、嚴重過敏反應（蕁麻疹、臉腫、休克、氣喘喘鳴）與耳鳴／聽力下降，出現即停藥就醫。專業處方級抗血小板機轉與分級交互作用與 OTC 分層管理，待 SOL 核定專業來源後補齊。"
     },
     {
       "id": "drug.enoxaparin",
@@ -1871,6 +2276,15 @@
         "integrative_clinical_flags": [
           "dailymed:5e7568a6-cf8a-4de2-86ba-b94c8ab4c806#CONTRAINDICATIONS",
           "dailymed:5e7568a6-cf8a-4de2-86ba-b94c8ab4c806#ADVERSE_REACTIONS"
+        ],
+        "warnings_en": [
+          "dailymed:5e7568a6-cf8a-4de2-86ba-b94c8ab4c806#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:5e7568a6-cf8a-4de2-86ba-b94c8ab4c806#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "renal_considerations_en": [
+          "dailymed:5e7568a6-cf8a-4de2-86ba-b94c8ab4c806#DOSAGE_AND_ADMINISTRATION"
         ]
       },
       "acupuncture_note_zh": "這是全 P1 層唯一列出**風險因子清單**的黑框,其中兩條值得注意:①「併用影響止血的藥物(NSAID、抗血小板藥、其他抗凝劑)」——雙重抗凝／抗血小板的病人風險更高;②「曾有創傷性或反覆的硬膜外／脊椎穿刺病史」。第②條講的是硬膜外與脊椎穿刺,**不是針灸**,標籤沒有把針刺納入。但它說明了「反覆穿刺」本身是風險因子,近脊椎深刺時值得納入判斷。標籤未給任何針灸門檻,不要自行推導一個。",
@@ -1922,7 +2336,50 @@
       "physiologic_effect_zh": "抗 FXa 活性明顯強於抗 FIIa 活性,平均比值為 14.0,而未分餾肝素僅 1.22;凝血酶時間與 aPTT 最多可延長至對照值的 1.8 倍",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "warnings_zh": [
+        "增加出血風險：高齡、腎功能不全、近期胃腸道潰瘍、近期腦／脊髓／眼科手術、未控制高血壓或合併抗血小板／NSAID 病人出血風險上升；不可與未分級肝素或其他低分子量肝素依單位等量互換。",
+        "肝素誘發血小板減少症（HIT/HITT）：曾有 HIT 病史（100 天內或檢出循環抗體為禁忌）者須高度警覺；血小板降至 <100,000/mm3 時須立即停藥並改用非肝素抗凝劑。",
+        "人工心臟瓣膜（特別是孕婦）：尚未證實長期使用之血栓預防安全與療效；曾報告孕婦機械瓣膜血栓致母嬰死亡案例。",
+        "嚴重腎功能不全（CrCl <30 mL/min）會造成抗 Xa 暴露顯著增加與出血風險上升，必須依標籤調整減量；低體重病人（女性 <45 kg、男性 <57 kg）暴露量亦較高。",
+        "椎管內／硬膜外血腫黑框警語：執行硬膜外／脊髓麻醉或穿刺須嚴格遵守給藥與導管置入／拔除時間間隔，並密切觀察下肢麻木無力或大小便失禁。"
+      ],
+      "warnings_en": [
+        "Increased risk of hemorrhage: heightened in elderly, renal impairment, recent GI ulceration, recent brain/spinal/ophthalmic surgery, uncontrolled hypertension, or concomitant antiplatelets/NSAIDs; NOT interchangeable unit-for-unit with unfractionated heparin or other LMWHs.",
+        "Heparin-induced thrombocytopenia (HIT/HITT): contraindicated with HIT within 100 days or circulating antibodies; discontinue immediately if platelets fall below 100,000/mm3 and switch to a non-heparin anticoagulant.",
+        "Prosthetic heart valves (especially in pregnant women): safety and efficacy for thromboprophylaxis have not been adequately studied; valve thrombosis resulting in maternal and fetal deaths has been reported.",
+        "Severe renal impairment (CrCl <30 mL/min): anti-Xa exposure increases substantially, requiring mandatory dosage reduction; low-weight patients (<45 kg women, <57 kg men) also have higher exposure.",
+        "Spinal/epidural hematoma boxed warning: observe strict timing intervals for neuraxial catheter placement/removal and monitor frequently for lower-extremity numbness/weakness or bowel/bladder dysfunction."
+      ],
+      "drug_interactions_graded": [
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Agents enhancing hemorrhage risk (anticoagulants, antiplatelets, aspirin, NSAIDs, thrombolytics)",
+          "with_label_zh": "增加出血風險藥物（其他抗凝劑、抗血小板藥、aspirin、NSAIDs、溶栓劑）",
+          "effect_en": "Discontinue agents that enhance hemorrhage risk prior to initiation unless essential; if coadministration is required, perform close clinical and laboratory monitoring.",
+          "effect_zh": "用藥前除臨床必要外應停用增加出血風險之藥物；若必須併用，須密切追蹤臨床出血徵象與實驗室檢驗。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Discontinue if non-essential or monitor closely",
+          "sources": [
+            "dailymed:5e7568a6-cf8a-4de2-86ba-b94c8ab4c806#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Oral anticoagulants (e.g., warfarin during bridging)",
+          "with_label_zh": "口服抗凝劑（如橋接治療期間之華法林）",
+          "effect_en": "Additive bleeding risk during overlap; discontinue enoxaparin once therapeutic INR is achieved.",
+          "effect_zh": "重疊橋接期出血風險增加；INR 達標後應即時停用 enoxaparin。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor bleeding & INR during bridging",
+          "sources": [
+            "dailymed:5e7568a6-cf8a-4de2-86ba-b94c8ab4c806#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Routine aPTT or INR monitoring is NOT used. Monitor periodic CBC including platelet counts (for HIT), stool occult blood, and baseline/periodic renal function (CrCl <30 mL/min requires dose adjustment). Consider peak anti-Xa levels only in selected populations (severe renal impairment, pregnancy, extremes of body weight).",
+      "monitoring_note_zh": "不以常規 aPTT 或 INR 監測。須定期追蹤 CBC 含血小板計數（偵測 HIT）、糞便潛血與腎功能（CrCl <30 mL/min 須減量）；僅於重度腎不全、孕婦或極端體重等特定族群考慮監測峰值 anti-Xa 活性。",
+      "renal_considerations_en": "CrCl <30 mL/min: mandatory dose reduction (e.g., 30 mg SC once daily for prophylaxis; 1 mg/kg SC once daily for DVT/PE/ACS treatment per label); monitor closely for bleeding."
     },
     {
       "id": "drug.heparin",
@@ -1954,11 +2411,15 @@
       ],
       "warnings_en": [
         "Heparin-induced thrombocytopenia (HIT) is a serious antibody-mediated reaction that may progress to venous and arterial thrombosis (HITT). If the platelet count falls below 100,000/mm3 or recurrent thrombosis develops, promptly discontinue heparin, evaluate for HIT and HITT, and administer an alternative anticoagulant.",
-        "Fatal hemorrhages have occurred in pediatric patients due to medication errors in which 1 mL heparin sodium injection vials were confused with catheter lock flush vials."
+        "Fatal hemorrhages have occurred in pediatric patients due to medication errors in which 1 mL heparin sodium injection vials were confused with catheter lock flush vials.",
+        "Hemorrhage: bleeding can occur at virtually any site; an unexplained fall in hematocrit, fall in blood pressure, or any other unexplained symptom should lead to serious consideration of a hemorrhagic event.",
+        "Delayed-onset HIT/HITT and hyperkalemia: HIT/HITT may occur weeks after heparin discontinuation; heparin can suppress adrenal aldosterone secretion causing hyperkalemia (monitor potassium in renal disease, diabetes, or potassium-sparing therapy)."
       ],
       "warnings_zh": [
         "肝素誘發血小板減少症(HIT)是抗體媒介的嚴重反應,可能進展為靜脈與動脈血栓(HITT)。血小板降至 100,000/mm3 以下或再發血栓時,應立即停用肝素、評估 HIT 與 HITT,並改用其他抗凝劑。",
-        "曾發生兒科病人致命出血 —— 因 1 mL 肝素注射瓶與導管沖洗瓶混淆的給藥錯誤。"
+        "曾發生兒科病人致命出血 —— 因 1 mL 肝素注射瓶與導管沖洗瓶混淆的給藥錯誤。",
+        "出血風險：治療劑量下任何部位皆可能出血；若血比容不明原因下降、血壓下降或任何不明症狀，應高度懷疑隱性出血。",
+        "延遲發作型 HIT/HITT 與高血鉀：HIT/HITT 可在停用肝素數週後才發生；肝素可抑制醛固酮分泌引起高血鉀，糖尿病、腎病或併用保鉀藥者須監測血鉀。"
       ],
       "has_boxed_warning": false,
       "boxed_warning_checked_note_zh": "本標籤**沒有**黑框警告 —— 已查證,不是漏查。低分子量肝素(依諾肝素)反而有脊椎血腫黑框,兩者不同,不要互相套用。",
@@ -2001,6 +2462,12 @@
           "dailymed:9ea0a519-dc7c-42e3-939e-2a7c80eedd25#CONTRAINDICATIONS",
           "dailymed:9ea0a519-dc7c-42e3-939e-2a7c80eedd25#WARNINGS_AND_PRECAUTIONS",
           "dailymed:9ea0a519-dc7c-42e3-939e-2a7c80eedd25#ADVERSE_REACTIONS"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json (heparin, tty=IN, verified 2026-12-16) — Card represents unfractionated heparin class (IN 5224); bound SPL is porcine heparin sodium injection (PIN 235473, https://rxnav.nlm.nih.gov/REST/rxcui/235473/properties.json). Collision cleared by repairing drug.losartan 5224 -> 52175 in same patch."
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:9ea0a519-dc7c-42e3-939e-2a7c80eedd25#DOSAGE_AND_ADMINISTRATION"
         ]
       },
       "exam_trap_zh": "⚠️ 禁忌明列「無法在適當間隔進行凝血檢驗時」—— 肝素需要監測(aPTT),這與 DOAC 無監測、warfarin 用 INR 各不相同。三種抗凝劑三種監測方式。",
@@ -2058,7 +2525,48 @@
       "boxed_warning_checked_note_en": "This label carries **no** boxed warning — verified, not an omission. Low-molecular-weight heparin (enoxaparin), by contrast, carries a spinal/epidural hematoma boxed warning; the two are different drugs — do not carry one over to the other.",
       "integrative_clinical_flags": [
         "bleeding_risk"
-      ]
+      ],
+      "rxnorm_rxcui": "5224",
+      "drug_interactions_graded": [
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Oral anticoagulants (e.g., warfarin)",
+          "with_label_zh": "口服抗凝劑（如華法林）",
+          "effect_en": "Heparin may prolong one-stage prothrombin time (PT/INR); draw PT/INR at least 5 hours after IV bolus or 24 hours after SC dose for valid warfarin assessment, and monitor for additive bleeding.",
+          "effect_zh": "肝素可能延長 PT/INR 干擾判讀；須於靜脈注射後至少 5 小時或皮下注射後 24 小時抽血評估，並注意出血加成。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Time PT/INR draw properly & monitor bleeding",
+          "sources": [
+            "dailymed:9ea0a519-dc7c-42e3-939e-2a7c80eedd25#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Platelet inhibitors (NSAIDs, aspirin, clopidogrel, dextran, dipyridamole)",
+          "with_label_zh": "抗血小板藥與 NSAIDs（如 aspirin、NSAIDs、clopidogrel）",
+          "effect_en": "Interfere with platelet aggregation and may induce bleeding in heparinized patients; use with caution.",
+          "effect_zh": "抑制血小板凝集並顯著增加肝素治療病人出血風險；須謹慎併用。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Use with caution / monitor bleeding",
+          "sources": [
+            "dailymed:9ea0a519-dc7c-42e3-939e-2a7c80eedd25#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Intravenous nitroglycerin",
+          "with_label_zh": "靜脈注射硝酸甘油（IV nitroglycerin）",
+          "effect_en": "May weaken the anticoagulant effect of heparin (rebound anticoagulation possible upon stopping nitroglycerin); monitor aPTT closely and adjust heparin dose.",
+          "effect_zh": "可能減弱肝素抗凝效應（停用硝酸甘油時可能反彈性抗凝過度）；須密切追蹤 aPTT 並調整肝素劑量。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor aPTT closely",
+          "sources": [
+            "dailymed:9ea0a519-dc7c-42e3-939e-2a7c80eedd25#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Monitor aPTT (target typically 1.5-2.0x control for therapeutic IV dosing; ACT for high-dose procedures), periodic platelet counts (evaluate for HIT/HITT if <100,000/mm3 or >=50% drop), hematocrit, and occult blood in stool; verify vial concentration and total dose before every administration.",
+      "monitoring_note_zh": "治療性給藥須定期監測 aPTT（高劑量手術用 ACT）、血小板計數（偵測 HIT/HITT，低於 100,000/mm3 或再發血栓須立即停藥）、血比容與糞便潛血；每次給藥前務必雙重核對藥瓶濃度與劑量以防致命給藥錯誤。"
     },
     {
       "id": "drug.losartan",
@@ -2073,7 +2581,7 @@
       ],
       "drugtarget_id": "drugtarget.at1_receptor",
       "suffix_en": "-sartan",
-      "rxnorm_rxcui": "5224",
+      "rxnorm_rxcui": "52175",
       "mechanism_en": "Selectively blocks angiotensin II binding to AT1 receptors, preventing vasoconstriction and aldosterone release.",
       "mechanism_zh": "選擇性阻斷血管緊張素 II 與 AT1 受體結合，抑制血管收縮與醛固酮釋放。",
       "indications_en": [
@@ -2165,6 +2673,9 @@
         "physiologic_effect_en": [
           "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#MECHANISM_OF_ACTION",
           "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#PHARMACODYNAMICS"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json (losartan, tty=IN, verified 2026-12-16) — Bound SPL: LOSARTAN POTASSIUM TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.] — matches losartan (IN 52175)."
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a695008.html",
@@ -2199,7 +2710,7 @@
         "drugsystem.cardiovascular_renal"
       ],
       "drugtarget_id": "drugtarget.ace",
-      "rxnorm_rxcui": "6448",
+      "rxnorm_rxcui": "29046",
       "rx_otc_status": "Rx",
       "suffix_en": "-pril",
       "verification_status": "machine_metadata_verified",
@@ -2304,6 +2815,9 @@
         "physiologic_effect_en": [
           "dailymed:ab561d21-7466-4d8b-8d06-291c1d4d82ff#MECHANISM_OF_ACTION",
           "dailymed:ab561d21-7466-4d8b-8d06-291c1d4d82ff#PHARMACODYNAMICS"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/29046/properties.json (lisinopril, tty=IN, verified 2026-12-16) — Bound SPL: LISINOPRIL TABLET — matches lisinopril (IN 29046)."
         ]
       },
       "review_status": "draft",
@@ -3656,7 +4170,7 @@
         "drugsystem.central_nervous_system"
       ],
       "drugtarget_id": "drugtarget.aldehyde_dehydrogenase",
-      "rxnorm_rxcui": "3568",
+      "rxnorm_rxcui": "3554",
       "rx_otc_status": "Rx",
       "suffix_en": null,
       "verification_status": "machine_metadata_verified",
@@ -3795,6 +4309,9 @@
         ],
         "physiologic_effect_en": [
           "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#CLINICAL_PHARMACOLOGY"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/3554/properties.json (disulfiram, tty=IN, verified 2026-12-16) — Bound SPL: DISULFIRAM TABLET [GOLDEN STATE MEDICAL SUPPLY, INC.] — matches disulfiram (IN 3554)."
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682602.html",
@@ -4168,7 +4685,7 @@
         "drugsystem.central_nervous_system"
       ],
       "drugtarget_id": "drugtarget.t_type_calcium_channels",
-      "rxnorm_rxcui": "4181",
+      "rxnorm_rxcui": "4135",
       "rx_otc_status": "Rx",
       "suffix_en": "-suximide",
       "verification_status": "machine_metadata_verified",
@@ -4305,6 +4822,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.ethosuximide",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/19c924c2-f558-4c78-9277-2d7e0df2f505.xml"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/4135/properties.json (ethosuximide, tty=IN, verified 2026-12-16) — Bound SPL: ETHOSUXIMIDE SOLUTION [MYLAN PHARMACEUTICALS INC.] — matches ethosuximide (IN 4135)."
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682327.html",
@@ -4514,7 +5034,7 @@
         "drugsystem.central_nervous_system"
       ],
       "drugtarget_id": "drugtarget.dopamine_receptors",
-      "rxnorm_rxcui": "2368",
+      "rxnorm_rxcui": "103990",
       "rx_otc_status": "Rx",
       "suffix_en": null,
       "verification_status": "machine_metadata_verified",
@@ -4656,6 +5176,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.carbidopa_levodopa",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4ace5274-b6cf-414c-b9c0-f60e28a9cea5.xml"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/103990/properties.json (carbidopa / levodopa, tty=MIN, verified 2026-12-16) — Fixed-dose combination card; bound SPL: CARBIDOPA AND LEVODOPA TABLET [TEVA PHARMACEUTICALS USA, INC.] — matches MIN 103990 (component INs: carbidopa 2019 + levodopa 6375)."
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a601068.html",
@@ -5090,7 +5613,7 @@
         "drugsystem.endocrine"
       ],
       "drugtarget_id": "drugtarget.glp1_receptor",
-      "rxnorm_rxcui": "2200732",
+      "rxnorm_rxcui": "1991302",
       "mechanism_en": "GLP-1 receptor agonist. Activates GLP-1 receptors to stimulate glucose-dependent insulin secretion, suppress glucagon release, slow gastric emptying, and reduce appetite. Also reduces hepatic glucose output. Has cardiovascular and renal protective effects independent of glucose lowering.",
       "mechanism_zh": "GLP-1受體促效劑。激活GLP-1受體，促進葡萄糖依賴性胰島素分泌，抑制升糖素釋放，延緩胃排空，降低食慾。亦減少肝臟葡萄糖輸出。具有獨立於降糖作用的心血管與腎臟保護效果。",
       "indications_en": [
@@ -5181,6 +5704,9 @@
         ],
         "boxed_warning_en": [
           "dailymed:adec4fd2-6858-4c99-91d4-531f5f2a2d79#BOXED_WARNING"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/1991302/properties.json (semaglutide, tty=IN, verified 2026-12-16) — Bound SPL: OZEMPIC- semaglutide injection, solution [Novo Nordisk] — matches semaglutide (IN 1991302)."
         ]
       },
       "review_status": "draft",
@@ -6296,7 +6822,7 @@
         "drugsystem.endocrine"
       ],
       "drugtarget_id": "drugtarget.estrogen_receptor",
-      "rxnorm_rxcui": "24395",
+      "rxnorm_rxcui": "4083",
       "rx_otc_status": "Rx",
       "verification_status": "machine_metadata_verified",
       "mechanism_en": "Estradiol is the principal, most potent intracellular human estrogen; endogenous estrogens are largely responsible for development/maintenance of the female reproductive system and secondary sexual characteristics. Acts via binding to nuclear estrogen receptors (two subtypes identified) in estrogen-responsive tissues; modulates pituitary secretion of LH and FSH through negative feedback.",
@@ -6410,6 +6936,9 @@
         ],
         "overdose_en": [
           "dailymed:5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b#OVERDOSAGE"
+        ],
+        "rxnorm_rxcui": [
+          "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/4083/properties.json (estradiol, tty=IN, verified 2026-12-16) — Card is Estradiol (oral micronized), bound SPL: ESTRADIOL TABLET [A-S MEDICATION SOLUTIONS] (not valerate ester) — matches estradiol (IN 4083)."
         ]
       },
       "overdose_en": "Serious ill effects have not been reported following acute ingestion of large doses of estrogen-containing oral contraceptives by young children; overdosage may cause nausea/vomiting and withdrawal bleeding in females.",
