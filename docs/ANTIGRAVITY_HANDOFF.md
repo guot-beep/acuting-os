@@ -1,3 +1,30 @@
+## 🔍 巡檢旗標(2026-12-16,自動巡檢,只記不審)——14 支分支今天推上來,這份檔案沒有對應派工單
+
+這份檔案裡上一條在案的進行中任務是 2026-09 的 11I(已結案),之後沒有新派工記錄。但今天
+(2026-12-16,00:53–09:42 各時段)遠端多了 14 支 `antigravity/*` 分支,沒有一支在這份檔案
+或 `PROJECT_LOG.md` 裡找得到對應的派工單:
+
+- **pharm 系**(6 支,跟 `PROJECT_LOG.md` 2026-12-16 條目裡 Ting 原話「我請他們忙西藥卡」對得上):
+  `pharm-sol-b01-20261216`、`pharm-rxnorm-integrity-65-20261216`、`pharm-p1-recheck-20261216`、
+  `pharm-repair-integration-20261216`、`p05-pharm-expansion-20261216`、
+  `integrate-p0-p11-pharm65-20261216`(這支還自稱合併了 Claude `6da5c167`、Codex PR #137 `3ea0e851`
+  與自己的 Pharm Batch 01 `c6b00f8f`,湊成 65 味藥)。
+- **clinical／exam 系**(8 支,範圍在「西藥卡」之外,`clinical-safety-a1-p12-20261216` 這支動到
+  中風分診用詞與五十肩連結,屬於病人安全字句):`clinical-knowledge-b01-20261216`、
+  `clinical-knowledge-b01-enrichment-20261216`、`clinical-legacy-formula-msk-audit-20261216`、
+  `clinical-repair-integration-20261216`、`clinical-safety-a1-p12-20261216`、
+  `p05-clinical-expansion-20261216`、`p05-swcs2-exams-50-20261216`、
+  `sol-overnight-pack02-clinical-20261216`。
+
+14 支全部還是分支,**沒有一支推進或合併到 `origin/main`**(逐支核對
+`git merge-base --is-ancestor <branch> origin/main` 皆為否),所以不是繞過審查直接上 main;
+改動量很大(14 支合計增刪約 3.4 萬行,單支最大 `pharm-repair-integration-20261216` 改 16 檔
++5364/-1678)。這輪巡檢範圍只鎖定派工單對不對得上,**沒有逐條驗證任何一支分支的內容或來源**,
+所以不落地、不駁回,只記這一筆讓 Ting 看到:要不要把 pharm 系那 6 支收進正式派工單走驗收流程、
+clinical/exam 系那 8 支是否在授權範圍內,等 Ting 裁定。
+
+---
+
 ## ✅ Task 11I 已驗收落地(Claude,2026-09-01)——`origin/main`(下方巡檢旗標已結案)
 
 下面這條巡檢旗標記的那支自發延續分支,我已經獨立驗收並落地。用真的瀏覽器(不是 curl——
