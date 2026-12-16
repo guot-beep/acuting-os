@@ -1,0 +1,841 @@
+{
+  "audit_id": "p05_archive_reason_reader_rewrite_2026-12-16",
+  "date": "2026-12-16",
+  "author": "Claude (Package 05 integration)",
+  "why": "These import_artifacts reasons render on the condition card (js/knowledge.js removedBlock). The originals carried field names and audit jargon (import_artifacts, field_sources.*, unsupported_as_universal_protocol, SOL package ids). The card text is for the reader, so the reasons were rewritten in plain language; the archived text itself (`text`) was not touched. Every original reason is kept here verbatim, one row per archive entry.",
+  "counts": {
+    "entries": 138,
+    "cards": 69,
+    "distinct_original_reasons": 4
+  },
+  "rows": [
+    {
+      "condition_id": "cond.menorrhagia",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.menorrhagia",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.amenorrhea",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.amenorrhea",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.diminished_ovarian_reserve",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.diminished_ovarian_reserve",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.menopause_syndrome",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.menopause_syndrome",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.postpartum_hypolactation",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.postpartum_hypolactation",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.pid_chronic",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.pid_chronic",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.vulvovaginal_candidiasis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.vulvovaginal_candidiasis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.pmdd",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.pmdd",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.secondary_dysmenorrhea",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.secondary_dysmenorrhea",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.chronic_low_back_pain",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.chronic_low_back_pain",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.acute_lumbar_sprain",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.acute_lumbar_sprain",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.neck_pain_stiff",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.neck_pain_stiff",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.whiplash",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.whiplash",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.rotator_cuff",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.rotator_cuff",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.lateral_epicondylitis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.lateral_epicondylitis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.medial_epicondylitis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.medial_epicondylitis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.carpal_tunnel",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.carpal_tunnel",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.meniscus_injury",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.meniscus_injury",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.achilles_tendinopathy",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.achilles_tendinopathy",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.hip_osteoarthritis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.hip_osteoarthritis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.piriformis_syndrome",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.piriformis_syndrome",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.gout",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.gout",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.ibd",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.ibd",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.nafld",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.nafld",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.gallbladder_dysfunction",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.gallbladder_dysfunction",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.cinv",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.cinv",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.post_op_ileus",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.post_op_ileus",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.food_sensitivity",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.food_sensitivity",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.anxiety",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.anxiety",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.panic_disorder",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.panic_disorder",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.ptsd",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.ptsd",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.adhd",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.adhd",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.stress_burnout",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.stress_burnout",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.chronic_fatigue",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.chronic_fatigue",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.restless_legs",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.restless_legs",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.smoking_cessation",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.smoking_cessation",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.somatic_symptom",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.somatic_symptom",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.poor_memory",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.poor_memory",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.alcohol_use",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.alcohol_use",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.eating_disorder",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.eating_disorder",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.common_cold",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.common_cold",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.influenza",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.influenza",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.chronic_sinusitis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.chronic_sinusitis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.acute_bronchitis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.acute_bronchitis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.sleep_apnea",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.sleep_apnea",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.stroke_rehab",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.stroke_rehab",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.peripheral_neuropathy",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.peripheral_neuropathy",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.diabetic_neuropathy",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.diabetic_neuropathy",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.postherpetic_neuralgia",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.postherpetic_neuralgia",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.parkinsons",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.parkinsons",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.multiple_sclerosis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.multiple_sclerosis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.essential_tremor",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.essential_tremor",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.menieres",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.menieres",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.alopecia",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.alopecia",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.rosacea",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.rosacea",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.pruritus",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.pruritus",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.metabolic_syndrome",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.metabolic_syndrome",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.hashimoto",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.hashimoto",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.obesity",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.obesity",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.dyslipidemia",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.dyslipidemia",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.osteoporosis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.osteoporosis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.hpa_dysregulation",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.hpa_dysregulation",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.edema_fluid",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.edema_fluid",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.cad",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.cad",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.raynaud",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.raynaud",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.varicose_veins",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.varicose_veins",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.poor_circulation",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.poor_circulation",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.interstitial_cystitis",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.interstitial_cystitis",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.urinary_retention",
+      "field": "herb_formulas",
+      "original_reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+      "reader_reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。"
+    },
+    {
+      "condition_id": "cond.urinary_retention",
+      "field": "tcm_patterns",
+      "original_reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+      "reader_reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。"
+    }
+  ]
+}

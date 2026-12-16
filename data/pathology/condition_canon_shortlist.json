@@ -3738,14 +3738,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -4315,14 +4315,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -5676,14 +5676,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -6905,14 +6905,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -7505,14 +7505,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -8430,14 +8430,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -8620,14 +8620,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -9165,14 +9165,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -9330,14 +9330,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -9427,14 +9427,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -9756,14 +9756,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -11974,14 +11974,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -12162,14 +12162,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -12939,14 +12939,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -13169,14 +13169,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -13369,14 +13369,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -13642,14 +13642,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -16051,14 +16051,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -17133,14 +17133,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -17345,14 +17345,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -17536,14 +17536,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -21641,14 +21641,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證,還跟這張卡登錄的相關證型互相矛盾。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -24714,14 +24714,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -26538,14 +26538,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -26691,14 +26691,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -26823,14 +26823,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -27019,14 +27019,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -27201,14 +27201,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -27922,14 +27922,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -28766,14 +28766,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -29219,14 +29219,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -29675,14 +29675,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -29919,14 +29919,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -30133,14 +30133,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -30630,14 +30630,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -31488,14 +31488,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -31777,14 +31777,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -32035,14 +32035,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -32408,14 +32408,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -32849,14 +32849,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -33055,14 +33055,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -33409,14 +33409,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -33851,14 +33851,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -37203,14 +37203,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -37471,14 +37471,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -38002,14 +38002,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -38475,14 +38475,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -38663,14 +38663,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -39207,14 +39207,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -39603,14 +39603,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -39974,14 +39974,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -40157,14 +40157,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -40655,14 +40655,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -42974,14 +42974,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -43084,14 +43084,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -43195,14 +43195,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -43652,14 +43652,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -44658,14 +44658,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -44736,14 +44736,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -44845,14 +44845,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -45152,14 +45152,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -45223,14 +45223,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -45333,14 +45333,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -46915,14 +46915,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -47889,14 +47889,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -47960,14 +47960,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -48072,14 +48072,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -48805,14 +48805,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
@@ -49477,14 +49477,14 @@
         {
           "field": "herb_formulas",
           "archived_at": "2026-12-16",
-          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "reason": "八珍湯、補中益氣湯、柴胡疏肝散這三個方,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的用方。留在方劑欄,會讓人以為這些病都用同樣三個方。沒有拿新的通用方頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
         },
         {
           "field": "tcm_patterns",
           "archived_at": "2026-12-16",
-          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "reason": "「氣血不和證、臟腑虛弱證」加上固定穴方這組辨證,在全庫 69 張病症卡上一字不差,而且沒有任何來源 —— 是匯入時的預設值,不是本病的辨證。沒有拿新的通用辨證頂替:要等找到本病的具名來源再補。原文保留於此。",
           "belongs_to": null,
           "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }

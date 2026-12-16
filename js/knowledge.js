@@ -3977,6 +3977,10 @@
         western_pathology_zh: "西醫病理", western_pathology_en: "西醫病理(英)",
         etiology_zh: "病因", etiology_en: "病因(英)",
         acupoint_protocols: "針灸處方", herb_formulas: "方劑", aliases_zh: "別名",
+        /* 2026-12-16:Package 05 把 69 張卡共用的「氣血不和證／臟腑虛弱證」樣板封存,
+         * 這是 tcm_patterns 第一次出現在封存紀錄裡。沒有這一行,下面的
+         * `LABEL[...] || fieldOf(a)` 會把欄位名 tcm_patterns 原樣印在 69 張卡上。 */
+        tcm_patterns: "辨證分型",
         "acupuncture_scope_zh.note": "針灸範圍備註", "acupuncture_scope_en.note": "針灸範圍備註(英)",
       };
       const rows = arts.map((a) => {
