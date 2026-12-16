@@ -5860,9 +5860,9 @@
       "fetched_at": "2026-07-23",
       "tags_fetched_at": "2026-07-23",
       "safety_fetched_at": "2026-07-23",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -5925,6 +5925,9 @@
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯;覆核 agent 被 API 限額打掉,由主線 Claude 逐列人眼核 + 機械段數比對;獨立覆核待補跑);未新增 zh 沒有的症狀",
           "2026-09-10 獨立覆核補跑:ok"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_url": "https://cloudtcm.com/formula/183",
@@ -6263,7 +6266,8 @@
       "tongue_en": "Normal",
       "coating_en": "Thin and white",
       "pulse_en": "Floating or floating and rapid",
-      "clinical_manifestations_en": "Fever and aversion to cold, absence of sweating, painful stiff head and neck, nasal congestion, bloodshot eyes, red swollen painful sores, body aches, headache, swollen eyes, with or without thirst."
+      "clinical_manifestations_en": "Fever and aversion to cold, absence of sweating, painful stiff head and neck, nasal congestion, bloodshot eyes, red swollen painful sores, body aches, headache, swollen eyes, with or without thirst.",
+      "board_name_en": "Schizonepeta and Saposhnikovia Powder to Overcome Pathogenic Influences"
     },
     {
       "id": "formula.chai_ge_jie_ji_tang",
@@ -25922,9 +25926,9 @@
       "tags_fetched_at": "2026-07-23",
       "safety_fetched_at": "2026-07-23",
       "composition_cleared_note": "原本的組成是方名去掉劑型後綴，並非真實藥材（scripts/fix-formula-name-as-ingredient.js）",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -25967,6 +25971,9 @@
         ],
         "coating_en": [
           "2026-09-09 譯自本筆 coating_zh「薄白」(Claude 譯 + 對抗式覆核);未新增 zh 沒有的主張"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_url": "https://cloudtcm.com/formula/559",
@@ -26031,7 +26038,8 @@
         "Promotes intestinal motility, increases intestinal fluid secretion",
         "Immunomodulatory, improves lower-extremity circulation"
       ],
-      "coating_en": "Thin and white"
+      "coating_en": "Thin and white",
+      "board_name_en": "Benefit the River (Flow) Decoction"
     },
     {
       "id": "formula.xiao_chai_hu_tang",
@@ -54586,9 +54594,9 @@
       "tags_fetched_at": "2026-07-23T07:43:48.697Z",
       "tags_source_url": "https://cloudtcm.com/formula/81",
       "cloudtcm_url": "https://cloudtcm.com/formula/81",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -54655,6 +54663,9 @@
         ],
         "modern_diseases_en": [
           "2026-09-10 逐項譯自本筆 modern_diseases_zh(病名字典 15 項,Claude 譯 + 對抗式覆核);順序與 zh 相同,未新增病名"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_id": 81,
@@ -55067,7 +55078,8 @@
         "Alzheimer's disease",
         "Parkinson's disease",
         "Ankylosing spondylitis"
-      ]
+      ],
+      "board_name_en": "Restore the Left (Kidney) Pill"
     },
     {
       "id": "formula.zuo_gui_yin",
@@ -55231,9 +55243,9 @@
       "tags_fetched_at": "2026-07-23",
       "safety_fetched_at": "2026-07-23",
       "composition_cleared_note": "原本的組成是方名去掉劑型後綴，並非真實藥材（scripts/fix-formula-name-as-ingredient.js）",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -55275,6 +55287,9 @@
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯;覆核 agent 被 API 限額打掉,由主線 Claude 逐列人眼核 + 機械段數比對;獨立覆核待補跑);未新增 zh 沒有的症狀",
           "2026-09-10 獨立覆核補跑:ok"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "clinical_classification_zh": "臨床常用專病處方",
@@ -55462,7 +55477,8 @@
       ],
       "tongue_en": "Red",
       "coating_en": "Peeled or mirror-like",
-      "clinical_manifestations_en": "Sore lower back, seminal emission or leakage, night sweats, dry mouth and throat, thirst."
+      "clinical_manifestations_en": "Sore lower back, seminal emission or leakage, night sweats, dry mouth and throat, thirst.",
+      "board_name_en": "Restore the Left (Kidney) Drink"
     },
     {
       "id": "formula.you_gui_wan",
@@ -55903,9 +55919,9 @@
       "tags_fetched_at": "2026-07-23T07:43:45.695Z",
       "tags_source_url": "https://cloudtcm.com/formula/70",
       "cloudtcm_url": "https://cloudtcm.com/formula/70",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -55959,6 +55975,9 @@
         ],
         "modern_diseases_en": [
           "2026-09-10 逐項譯自本筆 modern_diseases_zh(病名字典 15 項,Claude 譯 + 對抗式覆核);順序與 zh 相同,未新增病名"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_id": 70,
@@ -56443,7 +56462,8 @@
         "Occlusion of cerebral arteries",
         "Cerebral thromboembolism",
         "Pyelonephritis"
-      ]
+      ],
+      "board_name_en": "Restore the Right (Kidney) Pill"
     },
     {
       "id": "formula.you_gui_yin",
@@ -56647,9 +56667,9 @@
       "tags_fetched_at": "2026-07-23",
       "safety_fetched_at": "2026-07-23",
       "composition_cleared_note": "原本的組成是方名去掉劑型後綴，並非真實藥材（scripts/fix-formula-name-as-ingredient.js）",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -56703,6 +56723,9 @@
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯;覆核 agent 被 API 限額打掉,由主線 Claude 逐列人眼核 + 機械段數比對;獨立覆核待補跑);未新增 zh 沒有的症狀",
           "2026-09-10 獨立覆核補跑:ok"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "clinical_classification_zh": "臨床常用專病處方",
@@ -56947,7 +56970,8 @@
       },
       "tongue_en": "Pale",
       "coating_en": "White",
-      "clinical_manifestations_en": "Weak and exhausted, abdominal pain, lower back pain, low energy and lethargy, impotence, cold painful knees, premature ejaculation, cold limbs, shortness of breath and fatigue, nocturnal emission, frequent copious clear urine, possibly signs of yang collapse."
+      "clinical_manifestations_en": "Weak and exhausted, abdominal pain, lower back pain, low energy and lethargy, impotence, cold painful knees, premature ejaculation, cold limbs, shortness of breath and fatigue, nocturnal emission, frequent copious clear urine, possibly signs of yang collapse.",
+      "board_name_en": "Restore the Right (Kidney) Drink"
     },
     {
       "id": "formula.qi_ju_di_huang_wan",
@@ -68567,9 +68591,9 @@
       "fetched_at": "2026-07-23",
       "tags_fetched_at": "2026-07-23",
       "safety_fetched_at": "2026-07-23",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -68624,6 +68648,9 @@
           "data/imports/cloudtcm/formula_url_map.json#柴胡加龍骨牡蠣湯/pageData.ActionIndication",
           "https://cloudtcm.com/formula/168",
           "translated 2026-09-07 from modifications_zh (Claude)"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_url": "https://cloudtcm.com/formula/168",
@@ -68695,7 +68722,8 @@
       ],
       "modifications_en": [
         "For irascibility and irritability, a delicate red complexion, tidal fever, deficiency vexation with inability to sleep, and a crimson or red tongue, remove Gui Zhi and Da Huang, and add Huang Lian, E Jiao, Ji Zi Huang, Shao Yao, Bai He and Sheng Di Huang."
-      ]
+      ],
+      "board_name_en": "Bupleurum plus Dragon Bone and Oyster Shell Decoction"
     },
     {
       "id": "formula.yue_ju_wan",
@@ -70237,9 +70265,9 @@
       "fetched_at": "2026-07-23",
       "tags_fetched_at": "2026-07-23",
       "safety_fetched_at": "2026-07-23",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -70274,6 +70302,9 @@
         ],
         "derived_from": [
           "curriculum 方剂学汇总 Table 416 (Gua Lou Xie Bai Bai Jiu Tang)"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_url": "https://cloudtcm.com/formula/357",
@@ -70327,7 +70358,8 @@
         ],
         "indication_zh": "胸痹疼痛較甚、痰濁明顯者",
         "source": "curriculum 方剂学汇总 Table 416 (Gua Lou Xie Bai Bai Jiu Tang)"
-      }
+      },
+      "board_name_en": "Trichosanthes Fruit, Chinese Garlic, and Pinellia Decoction"
     },
     {
       "id": "formula.ban_xia_hou_po_tang",
@@ -73958,9 +73990,9 @@
       "tags_fetched_at": "2026-07-23T07:43:29.230Z",
       "tags_source_url": "https://cloudtcm.com/formula/264",
       "cloudtcm_url": "https://cloudtcm.com/formula/264",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -74021,6 +74053,9 @@
         ],
         "modern_diseases_en": [
           "2026-09-10 逐項譯自本筆 modern_diseases_zh(病名字典 12 項,Claude 譯 + 對抗式覆核);順序與 zh 相同,未新增病名"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_id": 264,
@@ -74403,7 +74438,8 @@
         "Myocardial infarction",
         "Systemic lupus erythematosus",
         "Nephritis"
-      ]
+      ],
+      "board_name_en": "Tonify the Yang to Restore Five (-Tenths) Decoction"
     },
     {
       "id": "formula.sheng_hua_tang",
@@ -88280,9 +88316,9 @@
       "tags_source_url": "https://cloudtcm.com/formula/7",
       "cloudtcm_url": "https://cloudtcm.com/formula/7",
       "mojibake_repaired": "匯入時編碼遺失，內容無法還原，已清空待補（見 scripts/clean-formula-mojibake.js）",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -88354,6 +88390,9 @@
         ],
         "modern_diseases_en": [
           "2026-09-10 逐項譯自本筆 modern_diseases_zh(病名字典 15 項,Claude 譯 + 對抗式覆核);順序與 zh 相同,未新增病名"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_id": 7,
@@ -88825,7 +88864,8 @@
         "Urethritis",
         "Gastric ulcer",
         "Frozen shoulder"
-      ]
+      ],
+      "board_name_en": "Two-Aged (Herb) Decoction"
     },
     {
       "id": "formula.wen_dan_tang",
@@ -98901,9 +98941,9 @@
         "硃砂不可大量服用，亦不可加熱。",
         "硃砂不宜大量服用或加熱使用"
       ],
-      "on_board_list": true,
-      "exam_importance": "★ NCBAHM 2026 CH Appendix C 相關高優先方劑；開竅劑重點考組成、君臣佐使、涼開三寶鑑別、熱閉 vs 寒閉／脫證，以及雄黃、硃砂等毒性安全。",
-      "exam_star": 1,
+      "on_board_list": false,
+      "exam_importance": "臨床與課程重點（本方不在 NCBAHM 2026 CH 考綱 Appendix C 列表）；開竅劑重點考組成、君臣佐使、涼開三寶鑑別、熱閉 vs 寒閉／脫證，以及雄黃、硃砂等毒性安全。",
+      "exam_star": 0,
       "source_classic": "溫病條辨 / Wen Bing Tiao Bian",
       "exact_source_url": "https://cloudtcm.com/formula/4361",
       "cloudtcm_url": "https://cloudtcm.com/formula/4361",
@@ -99007,7 +99047,6 @@
       ],
       "field_sources": {
         "on_board_list": [
-          "docs/FORMULA_CONTENT_FILL_QUEUE.md",
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ],
         "actions_zh": [
@@ -134237,7 +134276,7 @@
       "pinyin": "Wei Jing Tang",
       "name_en": "Reed Decoction",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -134357,6 +134396,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -134534,7 +134576,8 @@
       "tongue_en": "Red",
       "coating_en": "Yellow and greasy",
       "pulse_en": "Slippery and rapid",
-      "clinical_manifestations_en": "Cough, thick foul-smelling phlegm that is difficult to expectorate or no phlegm, blood-streaked phlegm, mild chest pain, dry flaky skin, mild fever, red rash, thirst."
+      "clinical_manifestations_en": "Cough, thick foul-smelling phlegm that is difficult to expectorate or no phlegm, blood-streaked phlegm, mild chest pain, dry flaky skin, mild fever, red rash, thirst.",
+      "exam_star": 0
     },
     {
       "id": "formula.xian_fang_huo_ming_yin",
@@ -134542,7 +134585,7 @@
       "pinyin": "Xian Fang Huo Ming Yin",
       "name_en": "Immortal Formula for Sustaining Life Drink",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -134827,6 +134870,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -135097,7 +135143,8 @@
       "tongue_en": "Normal",
       "coating_en": "Thin and white or yellow",
       "pulse_en": "Rapid and forceful",
-      "clinical_manifestations_en": "Localized redness, swelling, heat, pain, possibly with fever and aversion to cold."
+      "clinical_manifestations_en": "Localized redness, swelling, heat, pain, possibly with fever and aversion to cold.",
+      "exam_star": 0
     },
     {
       "id": "formula.si_miao_yong_an_tang",
@@ -135105,7 +135152,7 @@
       "pinyin": "Si Miao Yong An Tang",
       "name_en": "Four-Valiant Decoction for Well-Being",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -135228,6 +135275,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -135412,7 +135462,8 @@
       "tongue_en": "Red",
       "coating_en": "Normal",
       "pulse_en": "Rapid",
-      "clinical_manifestations_en": "Dark red ulcers of the extremities that do not heal for a long time, mild local swelling and warmth, possibly with a putrid odor; gangrene of the fingers and toes with abscesses, severe pain, local inflammatory swelling, possibly copious pus, burning heat, fever, thirst."
+      "clinical_manifestations_en": "Dark red ulcers of the extremities that do not heal for a long time, mild local swelling and warmth, possibly with a putrid odor; gangrene of the fingers and toes with abscesses, severe pain, local inflammatory swelling, possibly copious pus, burning heat, fever, thirst.",
+      "exam_star": 0
     },
     {
       "id": "formula.dang_gui_nian_tong_tang",
@@ -135420,7 +135471,7 @@
       "pinyin": "Dang Gui Nian Tong Tang",
       "name_en": "Tangkuei Decoction to Pry Out Pain",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -135772,6 +135823,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -136131,7 +136185,8 @@
         "Severe swelling and pain of the lower limbs",
         "Shoulder stiffness"
       ],
-      "clinical_manifestations_en": "Pain of the body, joints or limbs; heavy vexing shoulder and back pain, chest and diaphragm tightness, sores, abscesses, boils and swellings, redness and itching, unresolving swelling, chest pain, fever and thirst, severe lower limb swelling and pain, shoulder stiffness."
+      "clinical_manifestations_en": "Pain of the body, joints or limbs; heavy vexing shoulder and back pain, chest and diaphragm tightness, sores, abscesses, boils and swellings, redness and itching, unresolving swelling, chest pain, fever and thirst, severe lower limb swelling and pain, shoulder stiffness.",
+      "exam_star": 0
     },
     {
       "id": "formula.san_miao_wan",
@@ -136139,7 +136194,7 @@
       "pinyin": "San Miao Wan",
       "name_en": "Three-Marvel Pill",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -136282,6 +136337,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -136442,7 +136500,8 @@
       "tongue_en": "Pink, possibly swollen",
       "coating_en": "Yellow and greasy",
       "pulse_en": "Rapid",
-      "clinical_manifestations_en": "Red, hot, swollen and painful joints, leg numbness and pain, burning soles, weak lower back and lower limbs, flaccid lower limbs, scanty yellow urine, lower back pain, yellow thick foul vaginal discharge, damp sores of the lower limbs."
+      "clinical_manifestations_en": "Red, hot, swollen and painful joints, leg numbness and pain, burning soles, weak lower back and lower limbs, flaccid lower limbs, scanty yellow urine, lower back pain, yellow thick foul vaginal discharge, damp sores of the lower limbs.",
+      "exam_star": 0
     },
     {
       "id": "formula.shen_su_yin",
@@ -136450,7 +136509,7 @@
       "pinyin": "Shen Su Yin",
       "name_en": "Ginseng and Perilla Drink",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -136750,6 +136809,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -136964,7 +137026,8 @@
       "tongue_en": "Pale and thick",
       "coating_en": "White or white and greasy",
       "pulse_en": "Floating and weak",
-      "clinical_manifestations_en": "Fever and aversion to cold, headache, nasal congestion, phlegm-laden cough, chest fullness, lethargy, abdominal fullness, loose stools, spontaneous sweating, shortness of breath, laconic speech, chest and diaphragm distension, bloated stomach, nausea and vomiting, poor appetite."
+      "clinical_manifestations_en": "Fever and aversion to cold, headache, nasal congestion, phlegm-laden cough, chest fullness, lethargy, abdominal fullness, loose stools, spontaneous sweating, shortness of breath, laconic speech, chest and diaphragm distension, bloated stomach, nausea and vomiting, poor appetite.",
+      "exam_star": 0
     },
     {
       "id": "formula.zai_zao_san",
@@ -136972,7 +137035,7 @@
       "pinyin": "Zai Zao San",
       "name_en": "Renewal Powder",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -137247,6 +137310,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -137388,7 +137454,8 @@
       "tongue_en": "Pale",
       "coating_en": "White",
       "pulse_en": "Floating, large and forceless or deep and forceless",
-      "clinical_manifestations_en": "Mild fever, severe aversion to cold, no sweating, headache, cold limbs, tiredness with a desire to lie down, somnolence, pale complexion, fatigue, low and weak voice."
+      "clinical_manifestations_en": "Mild fever, severe aversion to cold, no sweating, headache, cold limbs, tiredness with a desire to lie down, somnolence, pale complexion, fatigue, low and weak voice.",
+      "exam_star": 0
     },
     {
       "id": "formula.cong_chi_tang",
@@ -137396,7 +137463,7 @@
       "pinyin": "Cong Chi Tang",
       "name_en": "Scallion and Prepared Soybean Decoction",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -137474,6 +137541,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -137565,7 +137635,8 @@
       "tongue_en": "Normal",
       "coating_en": "Thin and white",
       "pulse_en": "Floating",
-      "clinical_manifestations_en": "Mild fever, mild aversion to cold, no sweating, headache, nasal congestion."
+      "clinical_manifestations_en": "Mild fever, mild aversion to cold, no sweating, headache, nasal congestion.",
+      "exam_star": 0
     },
     {
       "id": "formula.tong_qiao_huo_xue_tang",
@@ -137573,7 +137644,7 @@
       "pinyin": "Tong Qiao Huo Xue Tang",
       "name_en": "Open the Portals and Quicken the Blood Decoction",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -137790,6 +137861,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數,採覆核修正版);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -138067,7 +138141,8 @@
       "tongue_en": "Dusky or with purple spots",
       "coating_en": "Normal",
       "pulse_en": "Choppy",
-      "clinical_manifestations_en": "Headache, vertigo, chronic tinnitus, hair loss, dark purple or greenish complexion, possibly with rosacea, white patches, darkness around the eyes; progressive emaciation, abdominal distension, purple vessels, tidal fever, dizziness and deafness, pale complexion, cyanosis, consumption-like emaciation, muscle weakness, sudden blindness."
+      "clinical_manifestations_en": "Headache, vertigo, chronic tinnitus, hair loss, dark purple or greenish complexion, possibly with rosacea, white patches, darkness around the eyes; progressive emaciation, abdominal distension, purple vessels, tidal fever, dizziness and deafness, pale complexion, cyanosis, consumption-like emaciation, muscle weakness, sudden blindness.",
+      "exam_star": 0
     },
     {
       "id": "formula.jiu_xian_san",
@@ -138075,7 +138150,7 @@
       "pinyin": "Jiu Xian San",
       "name_en": "Nine-Immortal Powder",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -138382,6 +138457,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -138538,7 +138616,8 @@
       ],
       "tongue_en": "Red and tender",
       "pulse_en": "Deficient and rapid",
-      "clinical_manifestations_en": "Persistent cough, wheezing, pale lustrous complexion, shortness of breath, difficulty breathing, spontaneous sweating."
+      "clinical_manifestations_en": "Persistent cough, wheezing, pale lustrous complexion, shortness of breath, difficulty breathing, spontaneous sweating.",
+      "exam_star": 0
     },
     {
       "id": "formula.tao_hua_tang",
@@ -138546,7 +138625,7 @@
       "pinyin": "Tao Hua Tang",
       "name_en": "Peach Blossom Decoction",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -138650,6 +138729,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -138824,7 +138906,8 @@
       "tongue_en": "Pale",
       "coating_en": "Normal",
       "pulse_en": "Slow and weak, faint and thin",
-      "clinical_manifestations_en": "Dysentery with dark blood and pus, abdominal pain eased by warmth and pressure, difficult urination."
+      "clinical_manifestations_en": "Dysentery with dark blood and pus, abdominal pain eased by warmth and pressure, difficult urination.",
+      "exam_star": 0
     },
     {
       "id": "formula.gua_lou_xie_bai_bai_jiu_tang",
@@ -138832,7 +138915,7 @@
       "pinyin": "Gua Lou Xie Bai Bai Jiu Tang",
       "name_en": "Trichosanthes Fruit, Chinese Garlic and Wine Decoction",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -138962,6 +139045,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -139217,7 +139303,8 @@
       "tongue_en": "Pale or pink",
       "coating_en": "Thick and greasy",
       "pulse_en": "Deep and wiry or deep and tight",
-      "clinical_manifestations_en": "Chest pain radiating to upper back, possibly to shoulder and neck or epigastrium; asthma, wheezing, cough, spontaneous sweating, shortness of breath, drooling, coughing up much phlegm."
+      "clinical_manifestations_en": "Chest pain radiating to upper back, possibly to shoulder and neck or epigastrium; asthma, wheezing, cough, spontaneous sweating, shortness of breath, drooling, coughing up much phlegm.",
+      "exam_star": 0
     },
     {
       "id": "formula.hou_po_wen_zhong_tang",
@@ -139225,7 +139312,7 @@
       "pinyin": "Hou Po Wen Zhong Tang",
       "name_en": "Magnolia Bark Decoction for Warming the Middle",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -139424,6 +139511,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -139594,7 +139684,8 @@
       "tongue_en": "Pale",
       "coating_en": "White and slippery",
       "pulse_en": "Deep and wiry or slippery and thin",
-      "clinical_manifestations_en": "Epigastric and abdominal distension, poor appetite, tired limbs, loose stools and diarrhea, abdominal pain, abdominal distension with much flatus, vomiting clear fluid, vaginal discharge, lethargy."
+      "clinical_manifestations_en": "Epigastric and abdominal distension, poor appetite, tired limbs, loose stools and diarrhea, abdominal pain, abdominal distension with much flatus, vomiting clear fluid, vaginal discharge, lethargy.",
+      "exam_star": 0
     },
     {
       "id": "formula.da_xian_xiong_tang",
@@ -139602,7 +139693,7 @@
       "pinyin": "Da Xian Xiong Tang",
       "name_en": "Major Decoction for Pathogens Stuck in the Chest",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -139709,6 +139800,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -139879,7 +139973,8 @@
       "tongue_en": "Normal",
       "coating_en": "Very dry",
       "pulse_en": "Deep, tight and forceful",
-      "clinical_manifestations_en": "Hard full epigastrium and abdomen, lower abdominal pain, severe pain worse on pressure, evening tidal fever, shortness of breath, severe constipation, thirst, vexation and restlessness."
+      "clinical_manifestations_en": "Hard full epigastrium and abdomen, lower abdominal pain, severe pain worse on pressure, evening tidal fever, shortness of breath, severe constipation, thirst, vexation and restlessness.",
+      "exam_star": 0
     },
     {
       "id": "formula.da_huang_fu_zi_tang",
@@ -139887,7 +139982,7 @@
       "pinyin": "Da Huang Fu Zi Tang",
       "name_en": "Rhubarb and Prepared Aconite Decoction",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -139997,6 +140092,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -140305,7 +140403,8 @@
       "tongue_en": "Normal",
       "coating_en": "White and greasy",
       "pulse_en": "Deep, tight and wiry",
-      "clinical_manifestations_en": "Abdominal pain, constipation, hypochondriac pain, aversion to cold, low fever, cold extremities, fear of cold, armpit pain, one-sided abdominal or hypochondriac pain, stiff periumbilical spasm, lumbar and leg pain."
+      "clinical_manifestations_en": "Abdominal pain, constipation, hypochondriac pain, aversion to cold, low fever, cold extremities, fear of cold, armpit pain, one-sided abdominal or hypochondriac pain, stiff periumbilical spasm, lumbar and leg pain.",
+      "exam_star": 0
     },
     {
       "id": "formula.wen_pi_tang",
@@ -140313,7 +140412,7 @@
       "pinyin": "Wen Pi Tang",
       "name_en": "Warm the Spleen Decoction",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -140458,6 +140557,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -140667,7 +140769,8 @@
       "tongue_en": "Pale",
       "coating_en": "White",
       "pulse_en": "Deep and wiry",
-      "clinical_manifestations_en": "Constipation, or chronic red and white dysentery, diarrhea with pus and blood, abdominal pain eased by warmth, epigastric rigidity, cold limbs."
+      "clinical_manifestations_en": "Constipation, or chronic red and white dysentery, diarrhea with pus and blood, abdominal pain eased by warmth, epigastric rigidity, cold limbs.",
+      "exam_star": 0
     },
     {
       "id": "formula.hao_qin_qing_dan_tang",
@@ -140675,7 +140778,7 @@
       "pinyin": "Hao Qin Qing Dan Tang",
       "name_en": "Sweet Wormwood and Scutellaria Decoction to Clear the Gallbladder",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -140913,6 +141016,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -141173,7 +141279,8 @@
       "tongue_en": "Red",
       "coating_en": "Yellow or white and yellow intermixed, and greasy",
       "pulse_en": "Left wiry and rapid, right slippery and rapid",
-      "clinical_manifestations_en": "Alternating chills and predominant fever, bitter taste in the mouth, nausea, dry heaves, hiccup, chest oppression, chest and hypochondriac distending pain, epigastric distending pain, yellow sticky bitter sour vomit, acid reflux, thirst."
+      "clinical_manifestations_en": "Alternating chills and predominant fever, bitter taste in the mouth, nausea, dry heaves, hiccup, chest oppression, chest and hypochondriac distending pain, epigastric distending pain, yellow sticky bitter sour vomit, acid reflux, thirst.",
+      "exam_star": 0
     },
     {
       "id": "formula.fu_ling_wan",
@@ -141181,7 +141288,7 @@
       "pinyin": "Zhi Mi Fu Ling Wan",
       "name_en": "Poria Pill to Direct Confusion (Zhi Mi Fu Ling Wan)",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -141307,6 +141414,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_zh": [
@@ -141437,7 +141547,8 @@
       "tongue_en": "Normal",
       "coating_en": "White and greasy",
       "pulse_en": "Deep and thin, or thin and wiry",
-      "clinical_manifestations_en": "Pain of both arms and shoulders, difficulty raising the arms, possibly more severe on one side; numbness of both hands, or numbness of all four limbs."
+      "clinical_manifestations_en": "Pain of both arms and shoulders, difficulty raising the arms, possibly more severe on one side; numbness of both hands, or numbness of all four limbs.",
+      "exam_star": 0
     },
     {
       "id": "formula.zhu_sha_an_shen_wan",
@@ -141445,7 +141556,7 @@
       "pinyin": "Zhu Sha An Shen Wan",
       "name_en": "Cinnabar Pill to Calm the Spirit",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -141593,6 +141704,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -141839,7 +141953,8 @@
       "tongue_en": "Red or red tip",
       "coating_en": "Normal",
       "pulse_en": "Thin and rapid",
-      "clinical_manifestations_en": "Insomnia, persistent palpitations, vexing heat in the chest, urge to vomit without vomiting, excessive dreaming, anxiety, tongue sores, fidgety restlessness, irritability or resentment, fright and fear, night sweats, shortness of breath, nausea."
+      "clinical_manifestations_en": "Insomnia, persistent palpitations, vexing heat in the chest, urge to vomit without vomiting, excessive dreaming, anxiety, tongue sores, fidgety restlessness, irritability or resentment, fright and fear, night sweats, shortness of breath, nausea.",
+      "exam_star": 0
     },
     {
       "id": "formula.zhen_zhu_mu_wan",
@@ -141847,7 +141962,7 @@
       "pinyin": "Zhen Zhu Mu Wan",
       "name_en": "Mother of Pearl Pill",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -142067,6 +142182,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -142229,7 +142347,8 @@
       "tongue_en": "Red, pale or pink",
       "coating_en": "Scanty or none",
       "pulse_en": "Thin and wiry",
-      "clinical_manifestations_en": "Vexation and agitation, restless sleep, occasional palpitations, anxiety, dizziness, easily startled, insomnia, vertigo."
+      "clinical_manifestations_en": "Vexation and agitation, restless sleep, occasional palpitations, anxiety, dizziness, easily startled, insomnia, vertigo.",
+      "exam_star": 0
     },
     {
       "id": "formula.ci_zhu_wan",
@@ -142237,7 +142356,7 @@
       "pinyin": "Ci Zhu Wan",
       "name_en": "Magnetite and Cinnabar Pill",
       "review_status": "draft",
-      "on_board_list": true,
+      "on_board_list": false,
       "nccaom_high_yield": true,
       "composition": [
         {
@@ -142354,6 +142473,9 @@
         ],
         "clinical_manifestations_en": [
           "2026-09-09 譯自本筆 clinical_manifestations_zh(Claude 譯 + 對抗式覆核逐症狀對數);未新增 zh 沒有的症狀"
+        ],
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "actions_en": [
@@ -142557,7 +142679,8 @@
         "deafness",
         "blurred vision"
       ],
-      "clinical_manifestations_en": "Palpitations, insomnia, tinnitus, dizziness, decreased vision or hearing, epileptic seizures, headache, deafness, blurred vision."
+      "clinical_manifestations_en": "Palpitations, insomnia, tinnitus, dizziness, decreased vision or hearing, epileptic seizures, headache, deafness, blurred vision.",
+      "exam_star": 0
     },
     {
       "id": "formula.du_qi_wan_import_stub",
