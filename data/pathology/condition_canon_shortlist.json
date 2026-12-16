@@ -4384,8 +4384,8 @@
       ],
       "western_context_zh": "評估與處置常涵蓋排卵監測、輸卵管與精液檢查，並依病因採排卵誘導或輔助生殖技術；此為文件對照用語，非治療指示。",
       "western_context_en": "Evaluation and management commonly include ovulation tracking, tubal and semen assessment, and — by cause — ovulation induction or assisted reproductive technology. Documentation context only, not a treatment instruction.",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "常見原因包含排卵障礙（PCOS 為首要病因）、輸卵管阻塞或沾黏（既往披衣菌／淋病骨盆腔發炎、子宮內膜異位症）、卵巢儲備下降與高齡、子宮解剖異常、內分泌疾病（甲狀腺異常、高泌乳素血症）及混合男女雙因素或不明原因。",
+      "western_pathology_zh": "女性不孕症臨床上通常指未避孕規律性生活滿 12 個月（女性年齡 ≥35 歲為 6 個月）仍未受孕，其病理機轉涵蓋四大環節：排卵功能障礙（下視丘-腦垂體-卵巢軸失調、PCOS、高泌乳素血症、甲狀腺異常或早發性卵巢功能不全導致卵泡成熟／排卵受阻）、輸卵管與腹膜因子（骨盆腔感染、子宮內膜異位症或手術沾黏妨礙拾卵與受精卵運送）、子宮結構與內膜容受性異常（黏膜下肌瘤、瘜肉、宮腔沾黏或先天畸形），以及隨年齡增長造成的卵母細胞數量減少與染色體非整倍體率上升。",
       "tcm_patterns": [
         {
           "pattern_zh": "心脾兩虛",
@@ -4823,7 +4823,10 @@
         "https://medlineplus.gov/femaleinfertility.html",
         "https://www.nichd.nih.gov/health/topics/infertility/conditioninfo/causes",
         "https://www.nichd.nih.gov/health/topics/infertility/conditioninfo/causes/lifestyle",
-        "curriculum/conditions/INFERTI.md"
+        "curriculum/conditions/INFERTI.md",
+        "NICHD — Infertility and Fertility: https://www.nichd.nih.gov/health/topics/infertility",
+        "MedlinePlus — Female Infertility: https://medlineplus.gov/femaleinfertility.html",
+        "StatPearls (Walker MH & Tobler KJ, 2026) — Female Infertility: https://pubmed.ncbi.nlm.nih.gov/32310493/"
       ],
       "red_flag_refs": [
         "rf.female_infertility.legacy01",
@@ -4879,13 +4882,28 @@
           "curriculum/conditions/INFERTI.md"
         ],
         "etiology_zh": [
-          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/INFERTI.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Kidney deficiency Blood, essence, Chong and Ren deficiency Mingmen fire fading Qi and blood stagnation Damp and phlegm blockage\" \"Infertility refers to inability of a couple to conceive after one year of unprotected intercourse. It affects about 1 of 5 couples in the USA.\""
+          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/INFERTI.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Kidney deficiency Blood, essence, Chong and Ren deficiency Mingmen fire fading Qi and blood stagnation Damp and phlegm blockage\" \"Infertility refers to inability of a couple to conceive after one year of unprotected intercourse. It affects about 1 of 5 couples in the USA.\"",
+          "MedlinePlus — Female Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32310493 (2026)"
         ],
         "western_pathology_zh": [
-          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/INFERTI.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Kidney deficiency Blood, essence, Chong and Ren deficiency Mingmen fire fading Qi and blood stagnation Damp and phlegm blockage\" \"Infertility refers to inability of a couple to conceive after one year of unprotected intercourse. It affects about 1 of 5 couples in the USA.\""
+          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/INFERTI.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Kidney deficiency Blood, essence, Chong and Ren deficiency Mingmen fire fading Qi and blood stagnation Damp and phlegm blockage\" \"Infertility refers to inability of a couple to conceive after one year of unprotected intercourse. It affects about 1 of 5 couples in the USA.\"",
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32310493 (2026)"
         ],
         "classical_references_zh": [
           "A18-4(D28 補裁,2026-08-27):《景岳全書.婦人規》此段之病機鏈(衝任受損→腎氣日消→漸成枯閉)同時支持月經先後無定期與不孕論述,Ting 裁定雙卡並存 cross-reference —— 一份出典可同時支持多張卡,字面病名命中規則(N5)不得再自動搬移本段。姊妹卡:cond.irregular_menstruation。"
+        ],
+        "western_pathology_en": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32310493 (2026)"
+        ],
+        "etiology_en": [
+          "MedlinePlus — Female Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32310493 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "StatPearls PMID 32310493 (2026)"
         ]
       },
       "risk_factors_zh": [
@@ -5079,9 +5097,14 @@
         "assessed": false,
         "no_source_found": false
       },
-      "etiology_en": "",
-      "western_pathology_en": "",
-      "classical_references_zh": "《景岳全書.婦人規》：「凡欲念不遂，沉思積鬱，心脾氣結致傷衝任之源，而腎氣日消，輕則或早或遲，重則漸成枯閉，此宜兼治心脾腎。」"
+      "etiology_en": "Major etiologies include ovulatory disorders (most commonly PCOS), tubal obstruction or pelvic adhesions (prior pelvic inflammatory disease, endometriosis), age-related diminished ovarian reserve, uterine anomalies (fibroids, polyps, Asherman syndrome), endocrine disorders (thyroid disease, hyperprolactinemia), and combined or unexplained factors.",
+      "western_pathology_en": "Female infertility—clinically evaluated after 12 months of unprotected intercourse (or 6 months at age ≥35)—stems from disruption along four physiologic steps: ovulatory dysfunction (HPO-axis dysregulation, PCOS, hyperprolactinemia, thyroid disease, or diminished ovarian reserve impairing folliculogenesis/ovulation), tubal or peritoneal factors (prior pelvic infection, endometriosis, or adhesions blocking oocyte pickup and transport), uterine structural/endometrial factors (submucosal fibroids, polyps, synechiae, congenital anomalies), and age-related declines in oocyte quantity and chromosomal competence.",
+      "classical_references_zh": "《景岳全書.婦人規》：「凡欲念不遂，沉思積鬱，心脾氣結致傷衝任之源，而腎氣日消，輕則或早或遲，重則漸成枯閉，此宜兼治心脾腎。」",
+      "sign_symptom_ids": [
+        "sym.irregular_menses",
+        "sym.amenorrhea",
+        "sym.dysmenorrhea"
+      ]
     },
     {
       "id": "cond.male_infertility",
@@ -5121,8 +5144,8 @@
       ],
       "western_context_zh": "處置依病因，可能包含矯正精索靜脈曲張、荷爾蒙處理、生活型態改善或輔助生殖；此為文件對照用語，非治療指示。",
       "western_context_en": "Management is cause-specific and may include varicocele correction, hormonal treatment, lifestyle change, or assisted reproduction. Documentation context only, not a treatment instruction.",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "常見可識別病因包含精索靜脈曲張、內分泌失調與外源性睪固酮／合成類固醇暴露、生殖道感染或阻塞、隱睪或陰囊創傷史、遺傳染色體異常、化放療或熱／毒素暴露，以及吸菸、重度飲酒與肥胖；另有相當比例屬特發性。",
+      "western_pathology_zh": "男性不育症指男性生殖因素單獨或共同導致伴侶無法自然受孕，依解剖與內分泌層級分為三類病理機轉：睪丸前（pre-testicular，下視丘-腦垂體促性腺激素分泌不足、高泌乳素血症或外源性睪固酮抑制內源性精子發生）、睪丸本身（testicular，精索靜脈曲張造成陰囊高溫與氧化壓力、隱睪症、染色體異常如 Klinefelter 症候群／Y 染色體微缺失、感染或化放療損害生精上皮），以及睪丸後（post-testicular，輸精管／副睪阻塞、先天性雙側輸精管缺失或逆行性射精）。臨床表現為精液參數異常（少精、弱精、畸精或無精症）。",
       "tcm_patterns": [
         {
           "pattern_zh": "腎陽虛",
@@ -5396,7 +5419,10 @@
         "ASRM / AUA — Diagnosis and treatment of infertility in men: guideline part I: https://www.asrm.org/practice-guidance/practice-committee-documents/diagnosis-and-treatment-of-infertility-in-men-auaasrm-guideline-part-i-2020/",
         "https://medlineplus.gov/maleinfertility.html",
         "curriculum/conditions/2.1 Male Infertility - handouts on canvas.md",
-        "https://www.nichd.nih.gov/health/topics/infertility/conditioninfo/causes/causes-male"
+        "https://www.nichd.nih.gov/health/topics/infertility/conditioninfo/causes/causes-male",
+        "NICHD — Infertility and Fertility: https://www.nichd.nih.gov/health/topics/infertility",
+        "MedlinePlus — Male Infertility: https://medlineplus.gov/maleinfertility.html",
+        "StatPearls (Leslie SW et al., 2026) — Male Infertility: https://pubmed.ncbi.nlm.nih.gov/32965929/"
       ],
       "red_flag_refs": [
         "rf.male_infertility.legacy01",
@@ -5432,10 +5458,25 @@
           "curriculum/conditions/2.1 Male Infertility - handouts on canvas.md"
         ],
         "etiology_zh": [
-          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/2.1 Male Infertility - handouts on canvas.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Male infertility refers to the inability of a male to achieve a pregnancy in a fertile female after one year of unprotected intercourse.\" \"Factors related to male infertility are Pre-testicular, Testicular and Post-testicular\""
+          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/2.1 Male Infertility - handouts on canvas.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Male infertility refers to the inability of a male to achieve a pregnancy in a fertile female after one year of unprotected intercourse.\" \"Factors related to male infertility are Pre-testicular, Testicular and Post-testicular\"",
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32965929 (2026)"
         ],
         "western_pathology_zh": [
-          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/2.1 Male Infertility - handouts on canvas.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Male infertility refers to the inability of a male to achieve a pregnancy in a fertile female after one year of unprotected intercourse.\" \"Factors related to male infertility are Pre-testicular, Testicular and Post-testicular\""
+          "原值為 C10 全庫共用樣板句(該句仍存於其他未修記錄);替換內容取自 /home/user/acuting-os/curriculum/conditions/2.1 Male Infertility - handouts on canvas.md（2026-08-19 課件萃取,經對抗驗證);evidence: \"Male infertility refers to the inability of a male to achieve a pregnancy in a fertile female after one year of unprotected intercourse.\" \"Factors related to male infertility are Pre-testicular, Testicular and Post-testicular\"",
+          "MedlinePlus — Male Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32965929 (2026)"
+        ],
+        "western_pathology_en": [
+          "MedlinePlus — Male Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32965929 (2026)"
+        ],
+        "etiology_en": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "StatPearls PMID 32965929 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "StatPearls PMID 32965929 (2026)"
         ]
       },
       "import_artifacts": [
@@ -5516,8 +5557,11 @@
         "evidence": "unknown",
         "note": "This batch did not independently verify effects on semen parameters, spontaneous conception, or live birth."
       },
-      "etiology_en": "",
-      "western_pathology_en": ""
+      "etiology_en": "Identifiable causes include varicocele, endocrine dysfunction or exogenous testosterone/anabolic steroid use, genital tract infection or obstruction, cryptorchidism or testicular trauma, genetic anomalies, gonadotoxic chemotherapy/radiation, environmental heat/toxins, smoking, heavy alcohol use, and obesity; many cases remain idiopathic.",
+      "western_pathology_en": "Male factor infertility arises across three pathophysiologic tiers: pre-testicular (hypogonadotropic hypogonadism, hyperprolactinemia, or exogenous testosterone suppressing endogenous spermatogenesis), testicular (varicocele-induced scrotal hyperthermia/oxidative stress, cryptorchidism, genetic causes such as Klinefelter syndrome or Y-chromosome microdeletions, orchitis, or gonadotoxic therapy), and post-testicular (epididymal/vasal obstruction, congenital bilateral absence of the vas deferens, or ejaculatory dysfunction). These manifest as abnormal semen concentration, motility, morphology, or azoospermia.",
+      "sign_symptom_ids": [
+        "sym.low_libido"
+      ]
     },
     {
       "id": "cond.diminished_ovarian_reserve",
@@ -26227,8 +26271,8 @@
         "pattern.phlegm_stasis_binding"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "主要源自慢性便祕與排便用力、久坐馬桶、低纖維飲食、妊娠子宮壓迫與荷爾蒙變化、肥胖、慢性腹瀉及隨年齡增長之骨盆支持組織退化。",
+      "western_pathology_zh": "正常肛門血管墊（anal cushions）協助精細控便；長期腹內壓升高（用力排便、慢性便祕、妊娠）削弱支持懸韌帶與平滑肌纖維，促使肛門直腸靜脈叢鬱血擴張並向下滑移。齒狀線以上之內痔受內臟神經支配，典型表現為無痛性鮮紅便血與依嚴重度分級（I–IV 級）之脫垂；齒狀線以下之外痔受體感覺神經支配，一旦形成血栓性外痔即引發劇烈急性肛周疼痛與藍紫色硬結。",
       "tcm_patterns": [
         {
           "pattern_zh": "大腸濕熱",
@@ -26418,7 +26462,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/143"
+        "https://cloudtcm.com/disease/tcm/143",
+        "NIDDK — Hemorrhoids: https://www.niddk.nih.gov/health-information/digestive-diseases/hemorrhoids",
+        "BMC Gastroenterology (2026) — The global prevalence of hemorrhoids: https://pubmed.ncbi.nlm.nih.gov/43155541/"
       ],
       "import_artifacts": [
         {
@@ -26490,9 +26536,117 @@
         "assessed": false,
         "no_source_found": false
       },
-      "western_pathology_en": "",
-      "field_sources": {},
-      "etiology_en": ""
+      "western_pathology_en": "Normal anal cushions assist fine continence; chronically elevated intra-abdominal pressure (straining, constipation, pregnancy) weakens supporting connective tissue and causes vascular plexus engorgement and sliding. Internal hemorrhoids (above the dentate line, visceral innervation) typically cause painless bright-red hematochezia and graded prolapse (Grades I–IV), whereas external hemorrhoids (below the dentate line, somatic innervation) cause severe acute pain when thrombosed.",
+      "field_sources": {
+        "summary_zh": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "western_pathology_en": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "western_context_zh": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "western_context_en": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "etiology_zh": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)",
+          "BMC Gastroenterol PMID 43155541 (2026)"
+        ],
+        "risk_factors_en": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)",
+          "BMC Gastroenterol PMID 43155541 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        ]
+      },
+      "etiology_en": "Driven by chronic constipation and straining, prolonged toilet sitting, low-fiber diet, pregnancy, obesity, chronic diarrhea, and age-related weakening of anal supporting tissues.",
+      "summary_zh": "痔瘡是指肛管與直腸下端黏膜下靜脈叢與支持結締組織發生腫脹、擴張或脫垂的常見肛門直腸疾病，依齒狀線位置分為內痔與外痔。",
+      "summary_en": "Hemorrhoids are swollen, engorged vascular cushions and supporting connective tissue in the lower rectum and anal canal, classified relative to the dentate line as internal or external.",
+      "western_context_zh": "臨床表現：排便時或便後滴鮮紅血、肛周搔癢潮濕、內痔脫垂腫塊或血栓性外痔之急性劇痛。臨床核心原則：絕不可未經評估便把所有直腸出血一律歸咎於痔瘡，須依年齡與紅旗篩檢排除大腸直腸癌與發炎性腸道疾病。\n\n診斷評估：視診、肛門指診與肛門鏡檢查；若出現黑便、暗紅血混於糞便中、排便習慣改變、缺鐵性貧血、體重減輕或達大腸癌篩檢年齡／家族史，須轉腸胃科安排大腸鏡檢查。\n\n鑑別診斷：大腸直腸癌或瘜肉、肛裂（排便撕裂劇痛）、肛周膿瘍／瘻管、發炎性腸道疾病、憩室出血、直腸脫垂及肛門皮膚病變。\n\n西醫治療：第一線為高纖飲食、充足水分、軟便、避免久坐如廁用力與溫水坐浴；持續出血或脫垂內痔可由專科行橡皮筋結紮術、硬化劑、紅外線凝固或手術痔瘡切除。",
+      "western_context_en": "Clinical presentation: Bright-red blood on toilet tissue or dripping after defecation, perianal pruritus, prolapsing tissue, or acute severe pain in thrombosed external hemorrhoids. Crucially, rectal bleeding must never be presumed benign hemorrhoids without evaluating age-based and alarm-feature colorectal cancer risk.\n\nDiagnostic workup: Perianal inspection, digital rectal exam, and anoscopy; colonoscopy is indicated for melena, blood mixed in stool, altered bowel habits, iron-deficiency anemia, weight loss, or screening age/family history.\n\nDifferential diagnosis: Colorectal carcinoma or polyps, anal fissure (sharp tearing pain during defecation), perianal abscess/fistula, inflammatory bowel disease, diverticular bleeding, rectal prolapse, and perianal dermatoses.\n\nWestern management: High-fiber diet, hydration, stool softeners, avoiding straining, and sitz baths; persistent bleeding or prolapse is treated by office procedures (rubber band ligation, infrared coagulation) or surgical hemorrhoidectomy.",
+      "risk_factors_zh": [
+        {
+          "factor": "慢性便祕、長期排便用力與低纖飲食",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        },
+        {
+          "factor": "妊娠、肥胖及長期久坐或重度負重",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Hemorrhoids; BMC Gastroenterol PMID 43155541 (2026)"
+        },
+        {
+          "factor": "充足膳食纖維、水分攝取與規律排便習慣",
+          "direction": "decreases",
+          "modifiable": true,
+          "source": "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Chronic constipation, straining at stool, and low-fiber diet",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Pregnancy, obesity, and prolonged sitting or heavy lifting",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Hemorrhoids; BMC Gastroenterol PMID 43155541 (2026)"
+        },
+        {
+          "factor": "Adequate dietary fiber, hydration, and regular bowel habits",
+          "direction": "decreases",
+          "modifiable": true,
+          "source": "NIDDK — Hemorrhoids (accessed 2026-12-16)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "經西醫確認為良性輕中度痔瘡且排除下消化道出血急症與大腸腫瘤後，可輔助緩解便祕與肛周不適",
+        "precautions": "首次便血、暗紅／黑便、大量出血頭暈、脫垂嵌頓壞死劇痛、發燒膿瘍或合併不明體重減輕與貧血者，必須先轉診腸胃科、大腸直腸外科或急診；使用抗凝血／抗血小板藥病人出血風險較高",
+        "co_management": "與家庭醫師或腸胃科配合大腸癌篩檢、鐵質評估及飲食軟便方案，切勿自行建議停用抗凝血藥，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "NIDDK — Hemorrhoids (accessed 2026-12-16)",
+        "note": "不把直腸出血自動視為良性痔瘡而延誤大腸鏡評估為首要臨床安全原則"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive bowel-regulation and comfort support for confirmed benign mild-to-moderate hemorrhoids after serious GI bleeding and colorectal malignancy have been evaluated",
+        "precautions": "Refer promptly for first-time rectal bleeding, dark/melena stools, brisk bleeding with dizziness, strangulated/necrotic prolapse, fever/abscess, weight loss, or anemia; bleeding risk is elevated in anticoagulated patients",
+        "co_management": "Coordinate with primary care or gastroenterology for colorectal screening and medical management; never advise stopping anticoagulants without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "NIDDK — Hemorrhoids (accessed 2026-12-16)",
+        "note": "Never presumptively attribute rectal bleeding to hemorrhoids without appropriate colorectal evaluation"
+      },
+      "sign_symptom_ids": [
+        "sym.bloody_stool",
+        "sym.rectal_prolapse",
+        "sym.pruritus",
+        "sym.constipation"
+      ]
     },
     {
       "id": "cond.nafld",
@@ -28116,8 +28270,8 @@
         "pattern.phlegm_qi_binding"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "源於遺傳易感性與環境心理社會因子（重大失落、童年逆境、長期壓力、孤立）之交互作用，並常與慢性內科疾病、慢性疼痛、產後荷爾蒙劇烈波動、睡眠障礙、物質使用及特定處方藥副作用交織。",
+      "western_pathology_zh": "重度憂鬱症（MDD）屬於多系統交互作用的神經精神障礙，現行實證模型指出其涉及前額葉皮質—邊緣系統情緒調控迴路功能失調、單胺類神經傳導物質（血清素、正腎上腺素、多巴胺）與穀胺酸／GABA 訊號失衡、下視丘-腦垂體-腎上腺（HPA）軸過度活化併慢性皮質醇升高、神經可塑性與腦源性神經營養因子（BDNF）下降，以及部分病人之系統性低度發炎反應。診斷為臨床症候群評估，無單一檢驗可確立，且須排除雙相情緒障礙症、甲狀腺低下、貧血與藥物／物質誘發因素。",
       "tcm_patterns": [
         {
           "pattern_zh": "心血虛",
@@ -28414,7 +28568,9 @@
       "entity_type": "biomedical_condition",
       "sources": [
         "https://cloudtcm.com/disease/tcm/1659",
-        "NIMH — Depression: https://www.nimh.nih.gov/health/topics/depression"
+        "NIMH — Depression: https://www.nimh.nih.gov/health/topics/depression",
+        "MedlinePlus — Depression: https://medlineplus.gov/depression.html",
+        "JAMA (2026) — Treatment Approach to Major Depressive Disorder: https://pubmed.ncbi.nlm.nih.gov/42931753/"
       ],
       "aliases_zh": [
         "重度憂鬱症"
@@ -28424,8 +28580,8 @@
         "MDD",
         "Clinical Depression"
       ],
-      "etiology_en": "",
-      "western_pathology_en": "",
+      "etiology_en": "Arises from gene-environment interactions combining heritable vulnerability with psychosocial stressors, trauma, chronic medical illness or pain, peripartum hormonal shifts, sleep disruption, substance use, and medication effects.",
+      "western_pathology_en": "Major depressive disorder (MDD) is a multifactorial neuropsychiatric disorder involving dysregulation of prefrontal-limbic affective circuitry, altered monoaminergic (serotonin, norepinephrine, dopamine) and glutamatergic/GABAergic neurotransmission, hypothalamic-pituitary-adrenal (HPA) axis hyperactivity, impaired neuroplasticity/BDNF signaling, and low-grade neuroinflammation in subsets of patients. Diagnosis is clinical and requires excluding bipolar disorder, medical mimics (such as hypothyroidism or anemia), and substance- or medication-induced mood states.",
       "summary_zh": "重度憂鬱症是一種情緒障礙，特徵為持續憂鬱情緒與／或興趣喪失，並合併認知、生理與功能症狀，造成顯著臨床損害。",
       "summary_en": "Major depressive disorder is a mood disorder with persistent depressed mood and/or loss of interest plus cognitive, physical and functional symptoms that cause clinically significant impairment.",
       "western_context_zh": "臨床定位：憂鬱症不同於一般的悲傷情緒，可能與焦慮、慢性疼痛、物質使用及內科疾病共病。\n\n臨床表現：情緒低落、興趣缺乏、睡眠／食慾改變、疲勞、罪惡感／無價值感、注意力困難、精神運動改變，可能出現死亡或自傷念頭。\n\n重要特徵：情緒／興趣喪失為核心、造成功能損害、須評估自殺風險、須篩檢躁鬱病史。\n\n診斷方法：臨床評估症狀、持續時間、功能損害，並鑑別雙相／物質／內科病因與自殺風險。\n\n鑑別診斷：雙相情感障礙、喪親反應、甲狀腺功能低下／貧血、物質誘發疾病、創傷後壓力症。\n\n西醫治療：心理治療、抗憂鬱藥物、合併治療，嚴重／頑固個案可考慮神經調控治療。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
@@ -28565,16 +28721,20 @@
           "NIMH — Depression"
         ],
         "etiology_zh": [
-          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659"
+          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659",
+          "MedlinePlus — Depression (accessed 2026-12-16)"
         ],
         "etiology_en": [
-          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659"
+          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659",
+          "MedlinePlus — Depression (accessed 2026-12-16)"
         ],
         "western_pathology_zh": [
-          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659"
+          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659",
+          "MedlinePlus — Depression (accessed 2026-12-16)"
         ],
         "western_pathology_en": [
-          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659"
+          "CloudTCM disease record (content currently describes neurasthenia/自律神經失調 — topic-mismatch flagged, not corrected this batch): https://cloudtcm.com/disease/tcm/1659",
+          "MedlinePlus — Depression (accessed 2026-12-16)"
         ],
         "summary_zh": [
           "NIMH — Depression"
@@ -30914,8 +31074,8 @@
         "pattern.heart_fire"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "包含內源性時鐘基因與年齡相關相位偏移（青少年偏延遲、長者偏提前）、全盲缺乏光照校準，以及外源性夜班／輪班工作、跨時區旅行與夜間過度螢幕強光暴露。",
+      "western_pathology_zh": "人體主生物時鐘位於下視丘視交叉上核（SCN），經視網膜感光神經節細胞接收光線訊號並調控松果體褪黑激素分泌、核心體溫曲線與皮質醇節律。當內源性節律相位延遲（延遲睡眠相位障礙，DSWPD）、提前（ASWPD）、自由運行（非 24 小時節律，常見於全盲者）或因輪班／跨時區飛行反覆與光照不同步時，即使總睡眠潛能正常，病人仍在要求睡眠時段清醒、在要求清醒時段極度嗜睡，長期失調與代謝、心血管及情緒障礙風險上升相關。",
       "tcm_patterns": [
         {
           "pattern_zh": "心腎不交",
@@ -31291,7 +31451,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/1666"
+        "https://cloudtcm.com/disease/tcm/1666",
+        "NHLBI — Circadian Rhythm Disorders: https://www.nhlbi.nih.gov/health/circadian-rhythm-disorders",
+        "StatPearls (Meyer N et al., 2023) — Circadian Rhythm Sleep-Wake Disorders: https://pubmed.ncbi.nlm.nih.gov/30480971/"
       ],
       "import_artifacts": [
         {
@@ -31331,6 +31493,53 @@
         ],
         "red_flags_en": [
           "AASM 晝夜節律疾患通說"
+        ],
+        "summary_zh": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "western_pathology_en": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "western_context_zh": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "western_context_en": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "etiology_zh": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "risk_factors_en": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "acupuncture_scope_zh": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "acupuncture_scope_en": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)",
+          "StatPearls PMID 30480971 (2023)"
+        ],
+        "sign_symptom_ids": [
+          "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)"
         ]
       },
       "acupoint_code_normalization": {
@@ -31443,8 +31652,74 @@
         "assessed": false,
         "no_source_found": false
       },
-      "western_pathology_en": "",
-      "etiology_en": ""
+      "western_pathology_en": "The master circadian pacemaker in the hypothalamic suprachiasmatic nucleus (SCN) entrains pineal melatonin secretion, core body temperature, and cortisol rhythms via retinal light signals. Misalignment—whether endogenous (delayed or advanced sleep-wake phase, non-24-hour rhythm in blind individuals) or extrinsic (shift work, jet lag)—produces insomnia at desired sleep times and excessive sleepiness during wake periods, with chronic circadian disruption linked to cardiometabolic and mood morbidity.",
+      "etiology_en": "Includes endogenous clock-gene/age-related phase shifts (adolescent delay, older-adult advance), loss of photic entrainment in blindness, shift work, jet lag, and late-evening bright-screen light exposure.",
+      "summary_zh": "晝夜節律睡眠—覺醒障礙是指內在生物時鐘與外界日夜環境或社會作息需求持續失調，引發難入睡、過早醒來或日間過度嗜睡與功能受損。",
+      "summary_en": "Circadian rhythm sleep-wake disorders occur when the endogenous biological clock is chronically misaligned with environmental light-dark cues or required social/work schedules, causing insomnia, excessive daytime sleepiness, and functional impairment.",
+      "western_context_zh": "臨床表現：難以於預期時間入睡或過早清醒、日間嗜睡、注意力下降、頭痛或消化不適；若於假期允許照自身節律作息，睡眠品質與時長常恢復正常（與原發性慢性失眠之核心區別）。\n\n診斷評估：以 1–2 週睡眠日誌搭配腕動儀（actigraphy）評估作息相位，並排除阻塞性睡眠呼吸中止症、不寧腿症候群、憂鬱症與藥物／咖啡因影響。\n\n鑑別診斷：慢性失眠障礙、阻塞性睡眠呼吸中止症、猝睡症、重度憂鬱症及睡眠剝奪。\n\n西醫治療：核心為精準時間點之定時光照治療（bright light therapy）、睡前避免藍光、行為作息調整（chronotherapy／固定起床時間）及醫師指導下之低劑量定時褪黑激素。",
+      "western_context_en": "Clinical presentation: Difficulty initiating sleep or early awakening, daytime sleepiness, poor concentration, and fatigue; sleep duration and quality often normalize when allowed to follow the internal schedule (distinguishing it from primary insomnia).\n\nDiagnostic workup: 1–2 week sleep diary and actigraphy to document phase timing, while screening out obstructive sleep apnea, restless legs syndrome, depression, and stimulant/medication effects.\n\nDifferential diagnosis: Chronic insomnia disorder, obstructive sleep apnea, narcolepsy, major depression, and insufficient sleep syndrome.\n\nWestern management: Timed bright light therapy, evening light avoidance, structured sleep-wake scheduling, and clinician-guided timed melatonin.",
+      "risk_factors_zh": [
+        {
+          "factor": "長期輪班／夜班工作或頻繁跨時區飛行",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)"
+        },
+        {
+          "factor": "夜間長時間藍光／強光暴露與不規律作息",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Circadian Rhythm Disorders; StatPearls PMID 30480971 (2023)"
+        },
+        {
+          "factor": "青少年生理相位延遲、老化或視覺光感喪失",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NHLBI — Circadian Rhythm Disorders; StatPearls PMID 30480971 (2023)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Night/rotating shift work or frequent transmeridian travel",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Circadian Rhythm Disorders (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Late-night bright/blue light exposure and irregular sleep schedules",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Circadian Rhythm Disorders; StatPearls PMID 30480971 (2023)"
+        },
+        {
+          "factor": "Adolescent phase delay, aging, or complete loss of retinal light perception",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NHLBI — Circadian Rhythm Disorders; StatPearls PMID 30480971 (2023)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "可作為作息衛教與光照／睡眠行為調整外的輔助放鬆與睡眠支持照護",
+        "precautions": "若病人出現打鼾呼吸暫停、猝倒、駕車嗜睡危及安全或嚴重憂鬱／躁期表現，須優先轉診睡眠醫學或精神科評估",
+        "co_management": "與家庭醫師或睡眠專科協調光照治療、褪黑激素或鎮靜安眠處方，切勿自行指示停用處方安眠藥，任何調整須聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "NHLBI — Circadian Rhythm Disorders; StatPearls PMID 30480971 (2023)",
+        "note": "光照時間點與固定作息為晝夜節律再校準的基石，針灸屬輔助定位"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive relaxation and sleep-quality support alongside behavioral circadian scheduling and timed light therapy",
+        "precautions": "Refer promptly to sleep medicine or psychiatry for witnessed apneas, cataplexy, drowsy-driving safety hazards, or severe mood/manic symptoms",
+        "co_management": "Coordinate with primary care or sleep specialists regarding light therapy, melatonin, or prescribed hypnotics; never advise stopping prescription sleep medications without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "NHLBI — Circadian Rhythm Disorders; StatPearls PMID 30480971 (2023)",
+        "note": "Photic entrainment and schedule stabilization anchor circadian treatment; acupuncture serves an adjunctive role"
+      },
+      "sign_symptom_ids": [
+        "sym.insomnia",
+        "sym.hypersomnia",
+        "sym.fatigue",
+        "sym.poor_concentration"
+      ]
     },
     {
       "id": "cond.smoking_cessation",
@@ -41916,8 +42191,8 @@
         "pattern.spleen_stomach_yang_deficiency"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "與青春期或內分泌相關雄性素波動、遺傳體質、毛囊角化與微生物發炎反應相關；誘發或加重因素包含致粉刺性護膚品、局部摩擦壓迫、部分藥物（全身性類固醇、鋰鹽、雄性素）及壓力。",
+      "western_pathology_zh": "痤瘡的四大核心病理生理機轉相互串聯：(1) 雄性素刺激皮脂腺過度分泌皮脂；(2) 毛囊漏斗部角質細胞異常過度角化與脫落不良形成微粉刺阻塞；(3) 厭氧共生菌痤瘡丙酸桿菌（Cutibacterium acnes）於阻塞富含皮脂之毛囊內增殖；(4) 先天與適應性免疫發炎反應誘發紅腫丘疹、膿皰，甚至毛囊壁破裂引發深層結節囊腫性發炎與真皮纖維化疤痕。",
       "tcm_patterns": [
         {
           "pattern_zh": "濕熱瀰漫三焦",
@@ -42093,7 +42368,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/19"
+        "https://cloudtcm.com/disease/tcm/19",
+        "NIAMS — Acne: https://www.niams.nih.gov/health-topics/acne",
+        "StatPearls (Sutaria AH et al., 2026) — Acne Vulgaris: https://pubmed.ncbi.nlm.nih.gov/29083670/"
       ],
       "import_artifacts": [
         {
@@ -42127,10 +42404,122 @@
         ],
         "red_flags_en": [
           "AAD 痤瘡指引通說（isotretinoin 安全)"
+        ],
+        "summary_zh": [
+          "NIAMS — Acne (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NIAMS — Acne (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "western_pathology_en": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "western_context_zh": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "western_context_en": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "etiology_zh": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "etiology_en": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "risk_factors_zh": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "risk_factors_en": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "NIAMS — Acne (accessed 2026-12-16)",
+          "StatPearls PMID 29083670 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "StatPearls PMID 29083670 (2026)"
         ]
       },
-      "western_pathology_en": "",
-      "etiology_en": ""
+      "western_pathology_en": "Acne vulgaris reflects four interconnected pathophysiologic drivers: androgen-stimulated excess sebum production, abnormal follicular hyperkeratinization obstructing the pilosebaceous duct (microcomedone formation), proliferation of Cutibacterium acnes within obstructed follicles, and innate/adaptive inflammatory cascades causing papules, pustules, or follicular rupture with deep nodulocystic inflammation and dermal scarring.",
+      "etiology_en": "Driven by androgen-mediated sebaceous activity, genetic predisposition, follicular hyperkeratinization, and C. acnes inflammation; exacerbating factors include comedogenic cosmetics, mechanical friction, certain medications (systemic steroids, lithium, androgens), and stress.",
+      "summary_zh": "尋常性痤瘡（青春痘）是毛囊皮脂腺單位的慢性發炎性皮膚疾病，表現為粉刺、發炎丘疹、膿皰，嚴重時出現深層結節囊腫並遺留色素沉著或疤痕。",
+      "summary_en": "Acne vulgaris is a chronic inflammatory disorder of the pilosebaceous unit presenting with comedones, inflammatory papules, pustules, and—in severe cases—nodules or cysts that risk scarring.",
+      "western_context_zh": "臨床表現：好發於皮脂腺密集區（臉部、前胸、上背），含非發炎病灶（開放性黑頭與閉鎖性白頭粉刺）及發炎病灶（丘疹、膿皰、結節、囊腫）。\n\n診斷評估：以視診臨床診斷為主；成年女性伴多毛、月經不規則或雄性禿特徵時，應評估高雄性素病因（如 PCOS）；急性爆發伴高燒關節痛須排除暴發性痤瘡（acne fulminans）。\n\n鑑別診斷：酒糟性皮膚炎（rosacea，無粉刺且常伴臉部潮紅與血管擴張）、毛囊炎、口周皮膚炎、藥物性痤瘡樣疹（類固醇、鋰鹽、EGFR 抑制劑）及化膿性汗腺炎。\n\n西醫治療：依嚴重度分級，第一線外用包含 A 酸類（retinoids）、過氧化苯甲醯（benzoyl peroxide）及局部抗生素（常併用過氧化苯甲醯降抗藥性）；中重度加口服抗生素、荷爾蒙療法（複合避孕藥、spironolactone）或皮膚科嚴格監測下之口服 isotretinoin（具致畸風險，須嚴格避孕監控）。",
+      "western_context_en": "Clinical presentation: Affects sebaceous-rich areas (face, chest, upper back) with non-inflammatory lesions (open/closed comedones) and inflammatory lesions (papules, pustules, nodules, cysts).\n\nDiagnostic workup: Clinical visual diagnosis; evaluate hyperandrogenism (e.g., PCOS) in women with hirsutism or oligomenorrhea, and screen for systemic acne fulminans when severe sudden ulceration with fever/arthralgias occurs.\n\nDifferential diagnosis: Rosacea (lacks comedones; features flushing/telangiectasias), folliculitis, perioral dermatitis, drug-induced acneiform eruptions (steroids, lithium, EGFR inhibitors), and hidradenitis suppurativa.\n\nWestern management: Severity-graded regimen using topical retinoids, benzoyl peroxide, and combination topicals; moderate-to-severe disease utilizes oral antibiotics, hormonal therapy (COCs, spironolactone), or dermatologist-monitored oral isotretinoin (strict teratogenicity monitoring).",
+      "risk_factors_zh": [
+        {
+          "factor": "青春期荷爾蒙波動、PCOS 或家族史",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NIAMS — Acne; StatPearls PMID 29083670 (2026)"
+        },
+        {
+          "factor": "使用致粉刺油性化妝品、反覆擠壓病灶或局部頭盔／口罩摩擦",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIAMS — Acne (accessed 2026-12-16)"
+        },
+        {
+          "factor": "全身性類固醇、鋰鹽或雄性素類藥物暴露",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIAMS — Acne; StatPearls PMID 29083670 (2026)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Pubertal hormonal shifts, PCOS, or family history of severe acne",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NIAMS — Acne; StatPearls PMID 29083670 (2026)"
+        },
+        {
+          "factor": "Comedogenic topical products, lesion picking, or occlusive friction",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIAMS — Acne (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Exposure to systemic corticosteroids, lithium, or androgenic agents",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIAMS — Acne; StatPearls PMID 29083670 (2026)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "輕中度痤瘡可作為輔助調理與壓力管理支持；結節囊腫型、廣泛疤痕風險或暴發性痤瘡須由皮膚科主導治療",
+        "precautions": "嚴禁針刺穿過活動性膿皰、感染或發炎破潰皮損（CNT 感控紅線）；若病人正服用口服 isotretinoin，須留意皮膚乾燥脆弱、光敏感與嚴格避孕監控，避免過度刺激皮膚處置",
+        "co_management": "與皮膚科配合標準外用或系統藥物治療，切勿自行建議停用皮膚科處方藥，任何疑慮須聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "NIAMS — Acne (accessed 2026-12-16); StatPearls PMID 29083670 (2026)",
+        "note": "避開感染皮損與及早轉介防範永久疤痕為針灸執業首要界線"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive constitutional/stress support for mild-to-moderate acne; nodulocystic, scarring, or fulminant acne requires dermatology-led medical management",
+        "precautions": "Never needle through active pustules, infected lesions, or non-intact skin (CNT infection-control boundary); in patients on oral isotretinoin, respect skin fragility, photosensitivity, and strict teratogenicity safeguards",
+        "co_management": "Coordinate with dermatology on topical/systemic medical plans; never advise stopping prescribed dermatologic medications without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "NIAMS — Acne (accessed 2026-12-16); StatPearls PMID 29083670 (2026)",
+        "note": "Avoiding needling through active skin lesions and referring severe scarring acne early govern safe care"
+      },
+      "sign_symptom_ids": [
+        "sym.facial_redness"
+      ]
     },
     {
       "id": "cond.psoriasis",
@@ -45422,8 +45811,8 @@
       "review_status": "draft",
       "etiology_zh": "肝陽上亢，肝腎陰虛，痰濕中阻，陰陽兩虛。",
       "etiology_en": "Liver yang rising, liver-kidney yin deficiency, phlegm-dampness obstructing the middle, and dual deficiency of yin and yang.",
-      "western_pathology_zh": "體循環動脈血壓持續升高（收縮壓≥140mmHg和/或舒張壓≥90mmHg）為特徵的臨床綜合徵。",
-      "western_pathology_en": "A clinical syndrome characterized by persistently elevated systemic arterial blood pressure (systolic ≥140 mmHg and/or diastolic ≥90 mmHg).",
+      "western_pathology_zh": "原發性高血壓是以體循環動脈血壓持續升高為特徵的慢性心血管狀態，涉及交感神經活性亢進、腎素—血管張力素—醛固酮系統（RAAS）失衡、鈉水滯留與內皮功能障礙引發周邊血管阻力上升，長期增加冠心病、中風、心臟衰竭、慢性腎病與視網膜病變風險。依美國 2025 AHA/ACC 高血壓指引（沿用 2017 成人血壓分類切點）：正常為 <120/<80 mmHg、血壓偏高為 120–129/<80 mmHg、第一期高血壓為收縮壓 130–139 或舒張壓 80–89 mmHg、第二期高血壓為 ≥140 或 ≥90 mmHg，且須以標準化姿勢、正確袖帶尺寸於多次不同回診或居家／動態血壓監測確認，單次偶發讀數不等同確診。註：世界衛生組織（WHO）及歐洲（ESH）等部分國際指引仍以診間 ≥140/90 mmHg 作為高血壓診斷起點，跨國判讀須明示所依指引。",
+      "western_pathology_en": "Essential hypertension is a chronic elevation in systemic arterial pressure driven by sympathetic overactivity, RAAS dysregulation, impaired renal sodium handling, and endothelial dysfunction increasing systemic vascular resistance—elevating risk for stroke, coronary disease, heart failure, CKD, and retinopathy. Under the US 2025 AHA/ACC High Blood Pressure Guideline (retaining 2017 adult category thresholds): Normal <120/<80 mmHg, Elevated 120–129/<80 mmHg, Stage 1 hypertension SBP 130–139 or DBP 80–89 mmHg, and Stage 2 hypertension ≥140 or ≥90 mmHg; diagnosis requires repeated standardized measurements with proper cuff sizing and out-of-office confirmation, never a single incidental reading. Note: WHO and European (ESH) guidelines retain ≥140/90 mmHg as the clinic hypertension threshold, so jurisdiction-specific guideline context should be stated explicitly.",
       "tcm_patterns": [
         {
           "pattern_zh": "肝陽上亢證",
@@ -45479,7 +45868,10 @@
       "sources": [
         "https://cloudtcm.com/disease/tcm/296",
         "https://www.nhlbi.nih.gov/health/high-blood-pressure",
-        "https://www.nhlbi.nih.gov/news/2023/beyond-salt-research-highlights-underappreciated-sources-high-blood-pressure"
+        "https://www.nhlbi.nih.gov/news/2023/beyond-salt-research-highlights-underappreciated-sources-high-blood-pressure",
+        "NHLBI — High Blood Pressure: https://www.nhlbi.nih.gov/health/high-blood-pressure",
+        "Cleveland Clinic J Med (2026) — 2025 AHA/ACC high blood pressure guideline update: What matters in practice: https://pubmed.ncbi.nlm.nih.gov/43119449/",
+        "AHA 2025 High Blood Pressure Guideline Overview (S01 entry point): https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline/top-things-to-know"
       ],
       "entity_type": "biomedical_condition",
       "field_sources": {
@@ -45516,10 +45908,16 @@
           "AcuTing OS Disease Knowledge Research Pack — NHLBI-derived"
         ],
         "western_pathology_en": [
-          "translated 2026-08-19 from the record's own western_pathology_zh"
+          "translated 2026-08-19 from the record's own western_pathology_zh",
+          "NHLBI — High Blood Pressure (accessed 2026-12-16)",
+          "Cleveland Clinic J Med PMID 43119449 (2026)"
         ],
         "etiology_en": [
           "translated 2026-08-19 from the record's own etiology_zh"
+        ],
+        "western_pathology_zh": [
+          "NHLBI — High Blood Pressure (accessed 2026-12-16)",
+          "Cleveland Clinic J Med PMID 43119449 (2026)"
         ]
       },
       "summary_zh": "原發性高血壓是體循環動脈血壓持續升高（多數指引以收縮壓 ≥130 mmHg 或舒張壓 ≥80 mmHg 為異常門檻，各家標準略有差異）且找不到單一可逆病因的慢性病，是心臟病、中風與腎臟病的主要可改變風險因子。",
@@ -48896,8 +49294,8 @@
         "pattern.spleen_stomach_yang_deficiency"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "多數屬特發性；次發性原因與誘因包含老化、神經疾病（中風、多發性硬化症、帕金森氏症）、停經後泌尿生殖道萎縮、攝護腺肥大繼發逼尿肌變化、利尿劑、咖啡因／酒精攝取及慢性便祕。",
+      "western_pathology_zh": "正常儲尿期由交感神經抑制逼尿肌並收縮膀胱頸；OAB 核心生理病理為儲尿期出現非自主性逼尿肌過度活動（detrusor overactivity）或膀胱尿路上皮傳入感覺訊號過度敏感，可能源自肌源性收縮異常、副交感神經乙醯膽鹼／β3 受體訊號失調，或中樞排尿抑制路徑減弱（老化、中風、帕金森氏症、多發性硬化症）。診斷為臨床排除性評估，須先排除尿路感染、結石、膀胱出口阻塞或膀胱腫瘤。",
       "tcm_patterns": [
         {
           "pattern_zh": "五苓散證",
@@ -49258,7 +49656,10 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/28507"
+        "https://cloudtcm.com/disease/tcm/28507",
+        "NIDDK — Bladder Control Problems: https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems",
+        "MedlinePlus — Overactive Bladder: https://medlineplus.gov/overactivebladder.html",
+        "Int Urogynecol J (2026) — Association of Urinary Biomarkers with Overactive Bladder: https://pubmed.ncbi.nlm.nih.gov/43130793/"
       ],
       "import_artifacts": [
         {
@@ -49294,6 +49695,49 @@
         ],
         "red_flags_en": [
           "AUA/ICS 膀胱過動症評估通說"
+        ],
+        "summary_zh": [
+          "MedlinePlus — Overactive Bladder (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Overactive Bladder (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)",
+          "Int Urogynecol J PMID 43130793 (2026)"
+        ],
+        "western_pathology_en": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)",
+          "Int Urogynecol J PMID 43130793 (2026)"
+        ],
+        "western_context_zh": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)",
+          "MedlinePlus — Overactive Bladder (accessed 2026-12-16)"
+        ],
+        "western_context_en": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)",
+          "MedlinePlus — Overactive Bladder (accessed 2026-12-16)"
+        ],
+        "etiology_zh": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        ],
+        "risk_factors_en": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_zh": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "MedlinePlus — Overactive Bladder (accessed 2026-12-16)"
         ]
       },
       "acupoint_code_normalization": {
@@ -49430,8 +49874,74 @@
         "assessed": false,
         "no_source_found": false
       },
-      "western_pathology_en": "",
-      "etiology_en": ""
+      "western_pathology_en": "During normal bladder filling, sympathetic signaling relaxes the detrusor and tightens the bladder neck. OAB reflects involuntary detrusor contractions (detrusor overactivity) and/or heightened urothelial afferent sensory signaling during storage, arising from myogenic instability, autonomic imbalance, or diminished central inhibitory control (aging, stroke, Parkinson disease, multiple sclerosis). It is a clinical diagnosis of exclusion requiring ruling out infection, stones, outlet obstruction, or bladder malignancy.",
+      "etiology_en": "Often idiopathic; secondary contributors include aging, neurologic disease (stroke, MS, Parkinson disease), genitourinary syndrome of menopause, BPH-related detrusor remodeling, diuretics, caffeine/alcohol, and chronic constipation.",
+      "summary_zh": "膀胱過動症（OAB）是以突發難忍之尿急感為核心的症狀症候群，常伴隨日間頻尿與夜尿，可能合併或不合併急迫性尿失禁，且須先排除泌尿道感染或明確器質性病變。",
+      "summary_en": "Overactive bladder (OAB) is a symptom syndrome defined by sudden, compelling urinary urgency—typically accompanied by daytime frequency and nocturia, with or without urgency incontinence—in the absence of urinary tract infection or other obvious pathology.",
+      "western_context_zh": "臨床表現：突發強烈尿意難延遲（urgency）、日間排尿次數過多（frequency）、夜間醒來排尿（nocturia），部分病人伴來不及到廁所之急迫性漏尿（UUI）。\n\n診斷評估：以排尿日誌、病史、理學檢查與尿液分析（必先排除 UTI 與血尿）為基礎；特定病人測排尿後餘尿（PVR）排除溢流性尿失禁或阻塞；出現血尿、反覆感染、骨盆劇痛或神經學缺損者轉泌尿科評估膀胱鏡或尿動力學。\n\n鑑別診斷：泌尿道感染、應力性尿失禁、攝護腺肥大併出口阻塞、溢流性尿失禁、間質性膀胱炎／膀胱疼痛症候群、糖尿病多尿、膀胱結石、膀胱癌及馬尾症候群（急症）。\n\n西醫治療：第一線為行為療法（膀胱訓練、骨盆底肌訓練、節制咖啡因／酒精與調整液體時間）；第二線為口服抗膽鹼藥（注意長者認知與口乾／便祕風險）或 β3 促效劑（如 mirabegron，注意血壓）；難治個案由泌尿科評估肉毒桿菌注射或脛神經／薦神經調節。",
+      "western_context_en": "Clinical presentation: Compelling sudden urgency, daytime frequency, nocturia, and optional urgency urinary incontinence.\n\nDiagnostic workup: Bladder diary, focused exam, and mandatory urinalysis to exclude UTI and hematuria; post-void residual (PVR) rules out retention/overflow when indicated, and hematuria, recurrent UTIs, pelvic pain, or neurologic signs warrant urology referral.\n\nDifferential diagnosis: Urinary tract infection, stress urinary incontinence, BPH/bladder outlet obstruction, overflow incontinence, interstitial cystitis, diabetes-induced polyuria, bladder stones, bladder cancer, and cauda equina syndrome (emergency).\n\nWestern management: First-line behavioral therapy (bladder training, pelvic floor muscle exercises, caffeine/fluid timing); second-line oral antimuscarinics (anticholinergic burden caution in older adults) or beta-3 agonists; third-line urology procedures (botulinum toxin, tibial or sacral neuromodulation).",
+      "risk_factors_zh": [
+        {
+          "factor": "高齡、停經後雌激素下降或神經系統疾病（中風、帕金森氏症）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NIDDK — Bladder Control Problems; MedlinePlus — Overactive Bladder (accessed 2026-12-16)"
+        },
+        {
+          "factor": "過量咖啡因、酒精、碳酸飲料攝取、肥胖與慢性便祕",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        },
+        {
+          "factor": "骨盆底肌訓練與膀胱行為訓練",
+          "direction": "decreases",
+          "modifiable": true,
+          "source": "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Older age, postmenopausal hypoestrogenism, or neurologic disorders (stroke, Parkinson disease)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NIDDK — Bladder Control Problems; MedlinePlus — Overactive Bladder (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Excess caffeine, alcohol, carbonated beverages, obesity, and chronic constipation",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Pelvic floor muscle training and behavioral bladder retraining",
+          "direction": "decreases",
+          "modifiable": true,
+          "source": "NIDDK — Bladder Control Problems (accessed 2026-12-16)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "經尿液檢查排除感染、血尿與神經急症後，可作為行為療法外的輔助排尿症狀照護（脛神經刺激相關取穴須依證據審慎定位）",
+        "precautions": "若出現無痛性肉眼血尿、排尿灼痛發燒、急性尿瀦留、下肢無力或鞍區麻木（馬尾症候群警訊），須立即轉診泌尿科或急診；下腹部穴位進針前請病人先排空膀胱並嚴守深度",
+        "co_management": "與家庭醫師或泌尿科配合尿液檢查、排尿日誌與藥物評估，切勿自行建議停用泌尿科處方藥或利尿劑，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "NIDDK — Bladder Control Problems; MedlinePlus — Overactive Bladder (accessed 2026-12-16)",
+        "note": "進針前排空膀胱與排除血尿／感染／神經紅旗為臨床基本安全規範"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive symptom support alongside behavioral bladder retraining only after UTI, hematuria, and neurologic red flags have been excluded",
+        "precautions": "Refer promptly for painless gross hematuria, dysuria with fever, acute urinary retention, or lower-extremity weakness/saddle anesthesia (cauda equina warning); ensure bladder emptying before lower abdominal needling",
+        "co_management": "Coordinate with primary care or urology on urinalysis, bladder diaries, and medication review; never advise stopping urologic medications or diuretics without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "NIDDK — Bladder Control Problems; MedlinePlus — Overactive Bladder (accessed 2026-12-16)",
+        "note": "Pre-treatment bladder emptying and excluding hematuria, infection, and spinal cord compression guide safe care"
+      },
+      "sign_symptom_ids": [
+        "sym.urinary_urgency",
+        "sym.urinary_frequency",
+        "sym.nocturia",
+        "sym.urinary_incontinence"
+      ]
     },
     {
       "id": "cond.urinary_retention",
@@ -50824,8 +51334,8 @@
         "pattern.kidney_yang_deficiency_water_flooding"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "多具顯著家族遺傳傾向，與中樞覺醒機制、夜間 AVP 分泌與膀胱容量發育成熟速度相關；次發因素包括慢性便祕、UTI、腺樣體肥大所致睡眠呼吸中止、糖尿病及心理壓力事件。",
+      "western_pathology_zh": "原發性單症狀夜間遺尿屬發展成熟延遲的多因素現象，核心機轉由三大環節交織：(1) 夜間抗利尿激素（AVP）生理上升不足造成夜間多尿（nocturnal polyuria）；(2) 功能性膀胱容量偏小或夜間逼尿肌過度活動；(3) 高睡眠覺醒門檻使大腦無法在膀胱脹滿訊號下醒來。次發性（曾持續乾床 ≥6 個月後復發）或非單症狀（合併日間漏尿／尿急／便祕）則須高度排查泌尿道感染、便祕直腸壓迫、阻塞性睡眠呼吸中止症、糖尿病、尿崩症或脊柱裂等神經泌尿病變。",
       "tcm_patterns": [
         {
           "pattern_zh": "腎陽虛",
@@ -51041,7 +51551,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/28508"
+        "https://cloudtcm.com/disease/tcm/28508",
+        "NIDDK — Bladder Control Problems & Bedwetting in Children: https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems-bedwetting-children",
+        "StatPearls (Gomez Rincon M et al., 2024) — Enuresis: https://pubmed.ncbi.nlm.nih.gov/31424765/"
       ],
       "import_artifacts": [
         {
@@ -51077,6 +51589,55 @@
         ],
         "red_flags_en": [
           "ICCS 兒童遺尿通說；curriculum/conditions/NOC_ENU handout 轉介精神"
+        ],
+        "summary_zh": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "western_pathology_en": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "western_context_zh": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "western_context_en": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "etiology_zh": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "etiology_en": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "risk_factors_zh": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "risk_factors_en": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "acupuncture_scope_zh": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "acupuncture_scope_en": [
+          "NIDDK — Bedwetting in Children (accessed 2026-12-16)",
+          "StatPearls PMID 31424765 (2024)"
+        ],
+        "sign_symptom_ids": [
+          "StatPearls PMID 31424765 (2024)"
         ]
       },
       "acupoint_code_normalization": {
@@ -51147,8 +51708,61 @@
         "assessed": false,
         "no_source_found": false
       },
-      "western_pathology_en": "",
-      "etiology_en": ""
+      "western_pathology_en": "Primary monosymptomatic nocturnal enuresis is a multifactorial maturational delay driven by three mechanisms: blunted nocturnal antidiuretic hormone (AVP) surge causing nocturnal polyuria, reduced functional nocturnal bladder capacity or detrusor overactivity, and elevated sleep arousal thresholds preventing awakening to bladder fullness. Secondary enuresis (relapse after ≥6 dry months) or non-monosymptomatic cases (with daytime incontinence/urgency) require screening for UTI, constipation, obstructive sleep apnea, diabetes mellitus, diabetes insipidus, or neurogenic bladder.",
+      "etiology_en": "Strong familial heritability with delayed maturation of nocturnal AVP rhythms, bladder capacity, and sleep arousal; secondary contributors include constipation, UTI, adenotonsillar sleep apnea, diabetes, and psychosocial stress.",
+      "summary_zh": "夜間遺尿（夜尿床）是指達預期控尿年齡（一般為 ≥5 歲）之兒童（或少數成人）於睡眠中反覆不自主排尿，區分為原發性單症狀與次發性／非單症狀兩類以引導病因排查。",
+      "summary_en": "Nocturnal enuresis (bedwetting) is intermittent involuntary urination during sleep in children aged ≥5 years (or rarely adults), classified into primary monosymptomatic vs secondary or non-monosymptomatic forms to guide medical evaluation.",
+      "western_context_zh": "臨床表現：睡眠中不自主排尿；問診重點在於區分原發 vs 次發、是否伴日間尿急／漏尿、便祕／大便失禁、多渴多尿、打鼾或心理壓力。\n\n診斷評估：詳盡病史、排尿與排便日誌、體格檢查（含腰薦部皮膚檢查排除隱性脊柱裂）與尿液分析（檢查比重、糖尿、感染徵象）；單純原發單症狀多無須常規影像。\n\n鑑別診斷：泌尿道感染、慢性便祕、第一型糖尿病、尿崩症、阻塞性睡眠呼吸中止症、結構性泌尿異常、神經性膀胱及心理壓力／虐待評估。\n\n西醫治療：首要去污名化衛教（嚴禁懲罰責罵）與積極治療便祕；行為處置包含夜間遺尿鬧鈴（enuresis alarm，長期復發率較低）與睡前排尿管理；特定需求由兒科／泌尿科處方 desmopressin（注意夜間限水防低血鈉）。",
+      "western_context_en": "Clinical presentation: Involuntary voiding during sleep; intake differentiates primary vs secondary onset and screens for daytime LUTS, constipation/encopresis, polydipsia/polyuria, snoring, and psychosocial stressors.\n\nDiagnostic workup: Detailed history, voiding/bowel diary, physical exam (including lumbosacral spine inspection for occult dysraphism), and urinalysis (specific gravity, glucose, infection); routine imaging is unnecessary for uncomplicated primary monosymptomatic cases.\n\nDifferential diagnosis: UTI, chronic constipation, type 1 diabetes mellitus, diabetes insipidus, obstructive sleep apnea, structural urologic anomalies, neurogenic bladder, and psychosocial stress.\n\nWestern management: Non-punitive reassurance, treating comorbid constipation, bedwetting alarm therapy (high durable response), structured bedtime voiding, and clinician-prescribed desmopressin when indicated (with strict evening fluid precautions to avoid hyponatremia).",
+      "risk_factors_zh": [
+        {
+          "factor": "父母幼時有夜間遺尿家族史及男性兒童（發育成熟差異）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NIDDK — Bedwetting in Children; StatPearls PMID 31424765 (2024)"
+        },
+        {
+          "factor": "慢性便祕（直腸糞便壓迫膀胱）、腺樣體肥大打鼾或睡前過量含咖啡因／含糖飲料",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Bedwetting in Children; StatPearls PMID 31424765 (2024)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Parental history of childhood bedwetting and male sex",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NIDDK — Bedwetting in Children; StatPearls PMID 31424765 (2024)"
+        },
+        {
+          "factor": "Chronic constipation, adenotonsillar sleep-disordered breathing, or evening caffeine/excess fluids",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NIDDK — Bedwetting in Children; StatPearls PMID 31424765 (2024)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "經兒科或家庭醫師以尿液分析排除糖尿病、感染、便祕與神經泌尿病因之原發性單症狀兒童或成人，可作溫和非侵入式（如小兒推拿、穴位按壓或溫灸）或輔助支持照護",
+        "precautions": "若為原本長期乾床後新發遺尿、合併明顯多渴多尿體重減輕（第一型糖尿病警訊）、排尿痛、下肢無力步態異常或嚴重打鼾窒息，須優先轉診兒科或泌尿科；兒童治療重視家長知情同意、無痛溫和與心理支持",
+        "co_management": "與兒科／泌尿科配合行為鬧鈴、便祕處置或 desmopressin 治療，切勿自行建議停用處方藥，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "NIDDK — Bedwetting in Children; StatPearls PMID 31424765 (2024)",
+        "note": "先排查次發性內分泌／感染／結構病因並避免對兒童造成心理壓力為臨床原則"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Gentle adjunctive care (such as pediatric tuina/acupressure or supportive treatment) only after pediatrics/primary care has excluded diabetes, UTI, constipation, and neuro-urologic causes via urinalysis",
+        "precautions": "Refer promptly for new-onset secondary enuresis, polydipsia/polyuria/weight loss (type 1 diabetes warning), dysuria, gait/neurologic abnormalities, or severe snoring; use gentle, trauma-informed pediatric care with guardian consent",
+        "co_management": "Coordinate with pediatrics/urology on alarm therapy, constipation management, or desmopressin; never advise stopping prescribed medications without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "NIDDK — Bedwetting in Children; StatPearls PMID 31424765 (2024)",
+        "note": "Excluding secondary metabolic, infectious, or structural pathology precedes supportive care"
+      },
+      "sign_symptom_ids": [
+        "sym.enuresis",
+        "sym.urinary_incontinence",
+        "sym.nocturia"
+      ]
     },
     {
       "id": "cond.tinnitus",
@@ -52587,8 +53201,8 @@
         "pattern.liver_kidney_yin_deficiency"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "長時間近距離數位螢幕使用或閱讀、未矯正屈光不正（散光、遠視、老花）、眨眼減少與空調乾燥環境、螢幕眩光對比不佳，以及不良頭頸前傾姿勢。",
+      "western_pathology_zh": "主要涉及兩條互動機轉：(1) 眼表淚膜不穩定——專注螢幕時自主眨眼頻率與眨眼完整度顯著下降，加速淚液蒸發導致角結膜乾燥刺激與反射流淚；(2) 睫狀肌與眼外肌負荷——長時間近距調節與會聚（accommodation/convergence）使睫狀肌持續收縮疲勞，尤於未矯正之遠視、散光、老花或雙眼融像異常時更為顯著，並常伴隨螢幕姿勢不良引發的頸肩肌筋膜緊繃與額顳頭痛。",
       "tcm_patterns": [
         {
           "pattern_zh": "肝血虛",
@@ -52836,7 +53450,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/92969"
+        "https://cloudtcm.com/disease/tcm/92969",
+        "Ophthalmic Physiol Opt (2026) — Global Prevalence and Risk Factors of Digital Eye Strain: https://pubmed.ncbi.nlm.nih.gov/43024191/",
+        "Cureus (2026) — Physiotherapy Management of Computer Vision Syndrome and Associated Musculoskeletal Dysfunction: https://pubmed.ncbi.nlm.nih.gov/42893341/"
       ],
       "import_artifacts": [
         {
@@ -52872,6 +53488,56 @@
         ],
         "red_flags_en": [
           "AAO 視覺症狀紅旗通說（RD、青光眼急症）"
+        ],
+        "summary_zh": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Cureus PMID 42893341 (2026)"
+        ],
+        "summary_en": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Cureus PMID 42893341 (2026)"
+        ],
+        "western_pathology_zh": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Cureus PMID 42893341 (2026)"
+        ],
+        "western_pathology_en": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Cureus PMID 42893341 (2026)"
+        ],
+        "western_context_zh": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Front Public Health PMID 42787951 (2026)"
+        ],
+        "western_context_en": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Front Public Health PMID 42787951 (2026)"
+        ],
+        "etiology_zh": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)"
+        ],
+        "etiology_en": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)"
+        ],
+        "risk_factors_zh": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Front Public Health PMID 42787951 (2026)"
+        ],
+        "risk_factors_en": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Front Public Health PMID 42787951 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Cureus PMID 42893341 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Cureus PMID 42893341 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "Ophthalmic Physiol Opt PMID 43024191 (2026)",
+          "Cureus PMID 42893341 (2026)"
         ]
       },
       "acupoint_code_normalization": {
@@ -52978,8 +53644,74 @@
         "assessed": false,
         "no_source_found": false
       },
-      "western_pathology_en": "",
-      "etiology_en": ""
+      "western_pathology_en": "Two primary mechanisms interact: ocular surface instability—reduced blink rate and incomplete blinking during screen focus accelerate tear film evaporation causing dryness and irritation—and accommodative/vergence fatigue from sustained ciliary muscle contraction and convergence, exacerbated by uncorrected refractive errors (hyperopia, astigmatism, presbyopia) or binocular dysfunction, often paired with screen-posture cervicogenic neck and shoulder strain.",
+      "etiology_en": "Prolonged near-work/digital screen time, uncorrected refractive error or binocular imbalance, decreased blink rate in dry air-conditioned environments, screen glare/poor contrast, and forward-head workstation ergonomics.",
+      "summary_zh": "數位視覺疲勞（視疲勞／電腦視覺症候群）是指長時間近距離專注螢幕或閱讀所引起的暫時性眼部不適、乾澀、對焦模糊與伴隨頭頸肩緊繃症狀群。",
+      "summary_en": "Digital eye strain (asthenopia / computer vision syndrome) is a cluster of temporary ocular surface, accommodative, visual, and neck/shoulder musculoskeletal symptoms triggered by prolonged near-work or digital screen exposure.",
+      "western_context_zh": "臨床表現：眼部痠脹乾澀、異物感、短暫視物模糊或複視感、畏光、前額頭痛及頸肩痠痛；症狀多隨螢幕工作時數累積而加重、休息後緩解。須注意：突發單眼視力下降、劇烈眼痛、閃光飛蚊或紅眼畏光絕非單純視疲勞。\n\n診斷評估：透過病史與眼科／視光全面視力檢查（驗光屈光狀態、雙眼調節會聚功能、淚膜破裂時間與眼表檢查）確認並排除青光眼或視網膜病變。\n\n鑑別診斷：乾眼症（瞼板腺功能障礙）、未矯正屈光不正／老花、結膜炎、前葡萄膜炎、急性閉角型青光眼、偏頭痛、頸因性頭痛及重症肌無力（伴波動性眼瞼下垂與真性複視）。\n\n西醫治療：矯正屈光與雙眼視覺問題、落實視覺工學（20-20-20 休息原則、螢幕略低於視線、減少眩光與適度距離）、人工淚液潤滑及改善工作站姿勢。",
+      "western_context_en": "Clinical presentation: Ocular aching, dryness, grittiness, transient blurred vision, glare sensitivity, frontal headache, and neck/shoulder tension worsening across prolonged screen hours and easing with rest. Sudden vision loss, severe ocular pain, flashes/floaters, or painful red eye are NOT benign eye strain.\n\nDiagnostic workup: Comprehensive eye/optometric exam checking refraction, binocular accommodation/vergence, and tear-film stability while excluding glaucoma or retinal pathology.\n\nDifferential diagnosis: Dry eye disease (meibomian gland dysfunction), uncorrected refractive error/presbyopia, conjunctivitis, anterior uveitis, acute angle-closure glaucoma, migraine, cervicogenic headache, and myasthenia gravis (fluctuating ptosis/true diplopia).\n\nWestern management: Optical correction, ergonomic/visual hygiene (20-20-20 breaks, glare reduction, downward gaze screen placement), preservative-free artificial tears, and postural ergonomics.",
+      "risk_factors_zh": [
+        {
+          "factor": "每日長時間連續使用電腦、平板或手機螢幕（超過 2–4 小時未中斷）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "Ophthalmic Physiol Opt PMID 43024191 (2026)"
+        },
+        {
+          "factor": "未適當矯正之屈光不正、老花或乾眼體質",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "Ophthalmic Physiol Opt PMID 43024191 (2026); Cureus PMID 42893341 (2026)"
+        },
+        {
+          "factor": "定時遠眺休息（20-20-20）、改善螢幕工學與配戴合適度數眼鏡",
+          "direction": "decreases",
+          "modifiable": true,
+          "source": "Front Public Health PMID 42787951 (2026)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Prolonged continuous daily digital screen exposure without breaks",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "Ophthalmic Physiol Opt PMID 43024191 (2026)"
+        },
+        {
+          "factor": "Uncorrected refractive error, presbyopia, or underlying dry eye",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "Ophthalmic Physiol Opt PMID 43024191 (2026); Cureus PMID 42893341 (2026)"
+        },
+        {
+          "factor": "Scheduled visual breaks (20-20-20), workstation ergonomics, and proper refraction correction",
+          "direction": "decreases",
+          "modifiable": true,
+          "source": "Front Public Health PMID 42787951 (2026)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "經眼科或視光評估排除青光眼、視網膜病變與神經性複視後，可作舒緩眼周肌肉緊繃、伴隨頸肩肌痛與乾澀不適的輔助照護",
+        "precautions": "若出現突發視力模糊不退、視野缺損、閃光飛蚊、劇烈眼痛紅眼、持續複視或眼瞼下垂，立即轉診眼科或急診；眼眶周邊取穴風險極高（球後出血、眼球穿刺），須嚴守安全角度深度或優先採用遠端／頸項穴位替代",
+        "co_management": "鼓勵定期接受視光／眼科驗光與眼底檢查，並結合人工淚液與螢幕工學調整",
+        "evidence": "unknown",
+        "source": "Ophthalmic Physiol Opt PMID 43024191 (2026); Cureus PMID 42893341 (2026)",
+        "note": "眼周進針解剖風險與排除急性眼科紅旗為臨床首要考量"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive relief for periocular tension, concurrent neck/shoulder strain, and eye fatigue after eye-care evaluation excludes glaucoma, retinal disease, and true neurologic diplopia",
+        "precautions": "Refer immediately for persistent sudden vision change, visual field loss, flashes/floaters, severe eye pain/redness, true diplopia, or ptosis; periocular needling carries high orbital/bleeding risk—observe strict anatomy or favor distal/cervical points",
+        "co_management": "Coordinate with optometry/ophthalmology for refractive correction, dry-eye management, and ergonomic adjustments",
+        "evidence": "unknown",
+        "source": "Ophthalmic Physiol Opt PMID 43024191 (2026); Cureus PMID 42893341 (2026)",
+        "note": "Orbital needling safety and acute ocular red-flag triage govern clinical care"
+      },
+      "sign_symptom_ids": [
+        "sym.dry_eyes",
+        "sym.blurred_vision",
+        "sym.headache",
+        "sym.neck_pain"
+      ]
     },
     {
       "id": "cond.globus_pharyngitis",
@@ -54562,8 +55294,8 @@
         "pattern.kidney_yang_deficiency"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "源於特應性遺傳體質與環境暴露（花粉、塵蟎、黴菌孢子、寵物皮屑、特定食物、昆蟲毒液、藥物或乳膠）交互作用所致的免疫耐受失衡。",
+      "western_pathology_zh": "典型第一型即發性過敏反應分兩階段：初次暴露於過敏原（花粉、塵蟎、動物皮屑、特定食物）時，抗原呈現促使 Th2 細胞活化與 B 細胞產生過敏原特異性 IgE，結合於肥大細胞（mast cells）與嗜鹼性球表面完成致敏；再次暴露時過敏原交聯 IgE 觸發肥大細胞去顆粒，迅速釋放組織胺、白三烯與前列腺素，引發血管擴張、通透性增加、黏液分泌與平滑肌收縮，並於數小時後吸引嗜酸性球造成慢性黏膜發炎（遲發相反應）。多數特應性體質患者同時合併過敏性鼻炎、氣喘與異位性皮膚炎。",
       "acupoint_protocols": [
         {
           "name_zh": "血海",
@@ -54670,7 +55402,8 @@
         }
       ],
       "sources": [
-        "https://cloudtcm.com/disease/tcm/971"
+        "https://cloudtcm.com/disease/tcm/971",
+        "MedlinePlus — Allergies: https://medlineplus.gov/allergy.html"
       ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
@@ -54711,6 +55444,45 @@
         ],
         "red_flags_en": [
           "AAAAI/EAACI 過敏照護通說"
+        ],
+        "summary_zh": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "western_pathology_en": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "western_context_zh": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "western_context_en": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "etiology_zh": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "risk_factors_en": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_zh": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "MedlinePlus — Allergies (accessed 2026-12-16)"
         ]
       },
       "acupoint_code_normalization": {
@@ -54751,8 +55523,62 @@
         "assessed": false,
         "no_source_found": false
       },
-      "western_pathology_en": "",
-      "etiology_en": ""
+      "western_pathology_en": "Type I immediate hypersensitivity unfolds in two phases: initial allergen sensitization stimulates Th2-driven allergen-specific IgE binding to mast cells and basophils; re-exposure cross-links surface IgE to trigger mast-cell degranulation releasing histamine, leukotrienes, and prostaglandins (vasodilation, vascular permeability, mucus secretion, bronchospasm), followed hours later by eosinophil-rich late-phase chronic mucosal inflammation. Atopic individuals frequently exhibit overlapping allergic rhinitis, asthma, and atopic dermatitis.",
+      "etiology_en": "Results from atopic genetic susceptibility interacting with environmental allergens (pollens, dust mites, molds, pet dander, foods, insect venoms, medications, or latex).",
+      "summary_zh": "慢性過敏反應（特應性過敏體質）是免疫系統對通常無害之環境、食物或藥物過敏原產生過度 IgE 介導免疫反應的慢性狀態，表現跨越鼻結膜、氣道、皮膚與腸胃，嚴重急性反應可危及生命（過敏性休克）。",
+      "summary_en": "Chronic allergies (atopic hypersensitivity) represent exaggerated IgE-mediated immune reactivity to ordinarily harmless environmental, food, or drug allergens, manifesting across sinonasal, airway, cutaneous, or GI systems, with acute anaphylaxis representing a life-threatening emergency.",
+      "western_context_zh": "臨床表現：依受累系統表現為打噴嚏、流清涕、鼻塞、眼癢流淚、蕁麻疹風團、濕疹搔癢、喘鳴或腸胃不適；若於接觸食物、藥物、昆蟲叮咬或乳膠後迅速出現唇舌喉腫脹、喘鳴呼吸困難、全身蕁麻疹、頭暈昏厥或血壓驟降，即屬過敏性休克（anaphylaxis），須立即施打腎上腺素並撥打 911。\n\n診斷評估：以詳細暴露史搭配皮膚點刺試驗（SPT）或血清特異性 IgE 檢驗辨識誘因；過敏檢測陽性僅代表致敏，必須與實際臨床暴露症狀吻合方具診斷意義。\n\n鑑別診斷：非過敏性／血管運動性鼻炎、病毒性上呼吸道感染、乳糖／食物不耐受（非免疫性）、遺傳性或 ACEI 誘發血管性水腫、肥大細胞增多症及氣喘。\n\n西醫治療：避免明確過敏原、鼻用皮質類固醇與第二代非鎮靜抗組織胺、白三烯調節劑、嚴重過敏者隨身攜帶腎上腺素自動注射器（EpiPen），以及由過敏免疫科評估過敏原免疫治療（減敏治療）。",
+      "western_context_en": "Clinical presentation: Sneezing, rhinorrhea, nasal congestion, ocular pruritus, urticaria, eczematous itch, wheezing, or GI symptoms depending on target organ. Rapid onset of lip/tongue/throat swelling, stridor, wheezing, generalized hives, hypotension, or syncope after food, drug, sting, or latex exposure signals anaphylaxis requiring immediate epinephrine and 911 activation.\n\nDiagnostic workup: Exposure history paired with skin prick testing or allergen-specific serum IgE; positive tests indicate sensitization only and must correlate with clinical symptoms.\n\nDifferential diagnosis: Nonallergic/vasomotor rhinitis, viral URI, non-immune food intolerance, hereditary or ACE-inhibitor angioedema, mastocytosis, and non-allergic asthma.\n\nWestern management: Allergen avoidance, intranasal corticosteroids, second-generation antihistamines, leukotriene modifiers, self-injectable epinephrine for anaphylaxis-risk patients, and allergist-guided immunotherapy.",
+      "risk_factors_zh": [
+        {
+          "factor": "家族特應性病史（過敏性鼻炎、氣喘、異位性皮膚炎）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus — Allergy (accessed 2026-12-16)"
+        },
+        {
+          "factor": "室內塵蟎、黴菌、二手菸及高濃度季節性花粉暴露",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus — Allergy (accessed 2026-12-16)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Personal or family history of atopy (allergic rhinitis, asthma, eczema)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus — Allergy (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Indoor dust mites, mold, tobacco smoke, and high seasonal pollen exposure",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus — Allergy (accessed 2026-12-16)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "慢性非危急過敏症狀（如季節性鼻過敏）可於常規西醫管理之外作輔助症狀減緩；急性氣道水腫、嚴重喘鳴或過敏性休克絕對不可用針灸替代急救",
+        "precautions": "問診必查嚴重食物／藥物／乳膠／金屬（含不鏽鋼／鎳）與草藥過敏史（如菊科、蜂膠、甲殼類／蟲類中藥）及是否隨身攜帶腎上腺素自動注射器；診間一旦出現喉頭緊縮、喘鳴、全身風團或低血壓立即啟動 911 過敏性休克急救",
+        "co_management": "與家庭醫師或過敏免疫科配合標準抗過敏藥物、氣喘控制或減敏療程；切勿自行建議停用吸入類固醇或急救藥物，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "MedlinePlus — Allergy (accessed 2026-12-16)",
+        "note": "過敏史完整核對（含草藥與乳膠／金屬）與過敏性休克急救準備為診間必要紅線"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive symptom relief for chronic non-emergent allergic symptoms (e.g., allergic rhinitis) alongside standard care; never a substitute for emergency anaphylaxis management",
+        "precautions": "Screen thoroughly for severe food, drug, latex, metal, and botanical/animal-herb allergies (e.g., Asteraceae, shellfish) and confirm epinephrine auto-injector availability; activate 911 immediately for throat tightness, stridor, wheezing, generalized hives, or hypotension",
+        "co_management": "Coordinate with primary care or allergy/immunology on controllers, antihistamines, or immunotherapy; never advise stopping asthma controllers or rescue medications without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "MedlinePlus — Allergy (accessed 2026-12-16)",
+        "note": "Comprehensive allergen screening (including herbal cross-reactivity) and anaphylaxis emergency readiness anchor clinic safety"
+      },
+      "sign_symptom_ids": [
+        "sym.sneezing",
+        "sym.nasal_congestion",
+        "sym.pruritus",
+        "sym.urticaria"
+      ]
     },
     {
       "id": "cond.cancer_supportive",
@@ -54778,8 +55604,8 @@
         "pattern.phlegm_qi_binding"
       ],
       "review_status": "draft",
-      "etiology_zh": "",
-      "western_pathology_zh": "",
+      "etiology_zh": "症狀負擔源自惡性腫瘤本身（組織壓迫、發炎代謝消耗、荷爾蒙／副腫瘤效應）及多模式抗癌治療（手術、化療、放療、標靶、免疫與荷爾蒙療法）之預期或非預期毒性。",
+      "western_pathology_zh": "癌症支持照護涵蓋多重生理病理機轉：腫瘤局部浸潤或轉移造成的傷害性／神經病變性疼痛、細胞毒性化療與放療引發之骨髓抑制（嗜中性球低下感染風險、血小板低下出血風險、貧血）、化療藥物對背根神經節與周圍軸突造成的化療誘發周圍神經病變（CIPN）、腸道黏膜炎與 CTZ 刺激引發之噁心嘔吐、促發炎細胞激素驅動的癌因性疲勞、內分泌剝奪療法引發之血管舒縮潮熱，以及淋巴結清除或放療後的淋巴水腫。",
       "tcm_patterns": [
         {
           "pattern_zh": "心血虛",
@@ -55075,7 +55901,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/1659"
+        "https://cloudtcm.com/disease/tcm/1659",
+        "NCI — Palliative Care in Cancer: https://www.cancer.gov/about-cancer/advanced-cancer/care-choices/palliative-care-fact-sheet",
+        "NCI — Acupuncture (PDQ) Health Professional Version: https://www.cancer.gov/about-cancer/treatment/cam/hp/acupuncture-pdq"
       ],
       "import_artifacts": [
         {
@@ -55117,6 +55945,49 @@
         ],
         "red_flags_en": [
           "NCCN/ASCO 腫瘤急症通說（FN、脊髓壓迫、SVC）;腫瘤患者針灸安全通說（血象）"
+        ],
+        "summary_zh": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)",
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "western_pathology_en": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)",
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "western_context_zh": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)",
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "western_context_en": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)",
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "etiology_zh": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "risk_factors_en": [
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_zh": [
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "NCI — Acupuncture PDQ (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "NCI — Palliative Care in Cancer (accessed 2026-12-16)"
         ]
       },
       "acupoint_code_normalization": {
@@ -55207,8 +56078,74 @@
         "assessed": false,
         "no_source_found": false
       },
-      "western_pathology_en": "",
-      "etiology_en": ""
+      "western_pathology_en": "Oncology supportive care addresses overlapping symptom mechanisms: nociceptive/neuropathic tumor pain, cytotoxic myelosuppression (neutropenia infection risk, thrombocytopenia bleeding risk, anemia), chemotherapy-induced peripheral neuropathy (CIPN) from dorsal root ganglion/axonal injury, mucosal toxicity and CTZ-mediated nausea/vomiting, cytokine-associated cancer-related fatigue, endocrine-therapy vasomotor symptoms, and lymphedema after lymph node dissection or radiation.",
+      "etiology_en": "Symptom burden arises from malignancy itself (mass effect, inflammatory catabolism, paraneoplastic effects) and multimodal anticancer treatments (surgery, chemotherapy, radiation, targeted, immune, and endocrine therapies).",
+      "summary_zh": "腫瘤支持與緩和照護（輔助文件情境）聚焦於減輕癌症本身及化療、放療、免疫或內分泌治療引發之症狀負擔（如疼痛、噁心、疲勞、周圍神經病變、潮熱與焦慮），提升生活品質並嚴守腫瘤安全界線。",
+      "summary_en": "Oncology supportive and palliative care (adjunctive clinical context) focuses on relieving symptom burden from cancer and its treatments (pain, nausea, fatigue, chemotherapy-induced peripheral neuropathy, hot flashes, anxiety) alongside active oncology care under strict safety safeguards.",
+      "western_context_zh": "臨床表現：因癌別與治療週期而異，常見化療後噁心嘔吐、疲勞、手足麻木刺痛（CIPN）、關節肌肉痛（芳香環酶抑制劑相關）、潮熱失眠、口乾與情緒壓力；急症警訊包括嗜中性球低下發燒（febrile neutropenia，≥38.0–38.3°C 立即急診）、脊髓壓迫（新發背痛併下肢無力或大小便失禁）、上腔靜脈症候群、高血鈣症及嚴重出血或血栓。\n\n診斷評估：每次支持照護就診前須確認最新全血球計數（ANC、血小板、血紅素）、目前化放療／免疫／標靶治療週期與用藥清單、轉移部位（尤其骨轉移）、手術淋巴結清掃側及導管（Port-A / PICC）位置。\n\n鑑別診斷：新發或加重之疼痛、呼吸困難、頭痛或神經症狀必須優先由腫瘤科排除疾病進展、骨轉移病理性骨折、脊髓壓迫、肺栓塞、感染或免疫檢查點抑制劑相關免疫不良反應（irAEs）。\n\n西醫治療：由腫瘤多專科團隊主導原發癌症治療與實證緩和支持處置（止痛、止吐、造血生長因子、復健與心理支持）；NCI PDQ 指出針灸在特定腫瘤症狀（如化療／術後噁心嘔吐、部分癌痛與芳香環酶抑制劑關節痛）具輔助研究支持，但絕非治癌療法。",
+      "western_context_en": "Clinical presentation: Varies by malignancy and treatment cycle—chemotherapy-induced nausea/vomiting, fatigue, CIPN numbness/paresthesias, aromatase-inhibitor arthralgias, hot flashes, xerostomia, and distress. Oncologic emergencies include febrile neutropenia (immediate ED), malignant spinal cord compression (new back pain with weakness/incontinence), superior vena cava syndrome, hypercalcemia, hemorrhage, or VTE.\n\nDiagnostic workup: Prior to supportive sessions, verify current CBC (ANC, platelets, hemoglobin), active chemo/radiation/immunotherapy/endocrine cycle timing, bone/visceral metastasis sites, lymphadenectomy limbs, and indwelling ports/lines.\n\nDifferential diagnosis: New or escalating pain, dyspnea, headache, or neurologic deficits require prompt oncology assessment to rule out progression, pathologic fracture, cord compression, PE, infection, or immune-related adverse events (irAEs).\n\nWestern management: Oncology-directed primary cancer therapy combined with multidisciplinary palliative care; NCI PDQ summarizes supportive evidence for acupuncture in selected symptoms (such as chemotherapy/postoperative nausea and certain pain syndromes), strictly as an adjunct and never as cancer cure.",
+      "risk_factors_zh": [
+        {
+          "factor": "活動期骨髓抑制（低絕對嗜中性球數 ANC 或低血小板計數）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NCI PDQ — Acupuncture (accessed 2026-12-16)"
+        },
+        {
+          "factor": "淋巴結清除或放療側肢體（淋巴水腫與蜂窩性組織炎風險）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NCI PDQ — Acupuncture (accessed 2026-12-16)"
+        },
+        {
+          "factor": "未經腫瘤科確認即自行併用草藥或高劑量抗氧化補充劑（潛在干擾化放療／CYP 代謝風險）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NCI — Palliative Care & Acupuncture PDQ (accessed 2026-12-16)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Active myelosuppression (low ANC or severe thrombocytopenia)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NCI PDQ — Acupuncture (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Limbs affected by lymph node dissection or radiation (lymphedema/infection risk)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NCI PDQ — Acupuncture (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Unverified concurrent herbal or high-dose antioxidant supplements during active chemo/radiation",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NCI — Palliative Care & Acupuncture PDQ (accessed 2026-12-16)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "僅作為腫瘤科主導治療下之實證症狀輔助照護（如噁心、特定疼痛或潮熱），絕不宣稱針灸或中藥可治療或治癒癌症",
+        "precautions": "嚴守腫瘤針灸紅線：不可進針於原發或轉移腫瘤處、放療皮膚受損處、淋巴水腫／淋巴結清除側肢體（視腫瘤機構規範避免）、留置人工血管或導管附近；嚴重嗜中性球低下或血小板低下時避免進針並採極嚴格 CNT；出現發燒（化療期）、新發劇烈背痛伴無力或大小便失禁、突發喘或單側腿腫立即轉急診／腫瘤科",
+        "co_management": "所有治療與任何中藥／補充劑考量均須主動與腫瘤科團隊溝通核對最新 CBC、凝血功能與藥物交互作用；絕不建議延遲或停用化放療／標靶／免疫／荷爾蒙治療，任何疑慮須聯絡原腫瘤科處方醫師",
+        "evidence": "guideline",
+        "source": "NCI — Palliative Care in Cancer & Acupuncture PDQ (accessed 2026-12-16)",
+        "note": "NCI PDQ 確認腫瘤支持照護僅為輔助症狀管理，血球低下與腫瘤急症為不可逾越之安全界線"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Strictly adjunctive symptom management (e.g., nausea, selected pain, hot flashes) integrated with oncology-led care; never claim acupuncture or herbs cure or replace anticancer therapy",
+        "precautions": "Strict oncology needling boundaries: never needle tumor/metastatic sites, irradiated skin, indwelling ports/lines, or compromised lymphatic limbs per oncology protocols; withhold needling in severe neutropenia or thrombocytopenia and enforce rigorous CNT; escalate immediately for chemo-period fever, new back pain with neurologic deficits, acute dyspnea, or unilateral leg swelling",
+        "co_management": "Coordinate proactively with the oncology team on current CBC, coagulation status, and any herb/supplement interaction risks; never advise delaying or stopping anticancer therapy without consulting the treating oncologist",
+        "evidence": "guideline",
+        "source": "NCI — Palliative Care in Cancer & Acupuncture PDQ (accessed 2026-12-16)",
+        "note": "NCI PDQ frames oncology acupuncture strictly as supportive symptom care governed by hematologic and oncologic-emergency safeguards"
+      },
+      "sign_symptom_ids": [
+        "sym.fatigue",
+        "sym.nausea",
+        "sym.numbness",
+        "sym.hot_flash"
+      ]
     },
     {
       "id": "cond.anemia",
@@ -60191,10 +61128,10 @@
       "summary_en": "Pyelonephritis is an infection of the kidney, usually bacterial and often ascending from the lower urinary tract.",
       "etiology_zh": "多數病例源自泌尿道細菌上行至腎臟；阻塞、懷孕、膀胱輸尿管逆流、導尿管與泌尿道結構異常會提高風險。",
       "etiology_en": "Most cases arise from urinary bacteria ascending to the kidney; obstruction, pregnancy, reflux, catheters and urinary abnormalities can increase risk.",
-      "western_pathology_zh": "細菌感染造成腎組織與集尿系統發炎，可能併發菌血症／敗血症。",
-      "western_pathology_en": "Bacterial infection produces inflammation of renal tissue and collecting system; bacteremia/sepsis can occur.",
-      "western_context_zh": "臨床定位：腎臟感染比單純膀胱炎更為嚴重，可能導致敗血症或腎臟併發症。\n\n臨床表現：發燒寒顫、側腹或背痛、噁心嘔吐與泌尿道症狀常見。\n\n重要特徵：屬上泌尿道感染；發燒合併側腹痛為高辨識度組合；尿液檢驗／培養重要；有敗血症風險。\n\n診斷方法：尿液分析與尿液培養；病情嚴重、表現不典型、反覆發作或疑似阻塞時加做血液檢查與影像。\n\n鑑別診斷：膀胱炎、腎結石、闌尾炎、肌肉骨骼側腹痛、骨盆腔發炎疾病。\n\n西醫治療：依嚴重度與抗藥性風險選擇抗生素及給藥途徑／照護場所，並處理阻塞或結構性病因。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對亞型、急性度與併發症。",
-      "western_context_en": "Clinical definition: Kidney infection is more serious than uncomplicated cystitis and can cause sepsis or renal complications.\n\nClinical presentation: Fever/chills, flank or back pain, nausea/vomiting and urinary symptoms are common.\n\nKey features: upper urinary tract infection; fever plus flank pain is high-yield; urine testing/culture important; sepsis risk.\n\nDiagnostic approach: Urinalysis and urine culture; blood tests and imaging when severe, atypical, recurrent or obstruction is suspected.\n\nDifferential diagnosis: cystitis, nephrolithiasis, appendicitis, musculoskeletal flank pain, pelvic inflammatory disease.\n\nWestern treatment: Antibiotics with route/setting based on severity and resistance risk; address obstruction or structural cause.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
+      "western_pathology_zh": "急性腎盂腎炎是累及腎盂、腎盞與腎間質實質的上泌尿道細菌感染，最常源於大腸桿菌（E. coli）等腸道革蘭氏陰性桿菌由下泌尿道上行侵入，少數經血行播散。細菌黏附腎小管上皮並誘發劇烈急性化膿性間質發炎與組織水腫，若併發尿路阻塞（結石、攝護腺肥大或妊娠輸尿管受壓），腎盂壓力升高會加速細菌進入血流引發尿源性敗血症（urosepsis）、腎膿瘍或氣腫性腎盂腎炎。",
+      "western_pathology_en": "Acute pyelonephritis is an upper urinary tract bacterial infection involving the renal pelvis, calyces, and tubulointerstitial parenchyma, most commonly caused by ascending Escherichia coli or other gram-negative uropathogens (less often hematogenous spread). Bacterial adherence triggers intense neutrophilic interstitial inflammation and renal edema; concurrent urinary obstruction (stones, BPH, or pregnancy) accelerates progression to urosepsis, renal abscess, or emphysematous pyelonephritis.",
+      "western_context_zh": "臨床定位：腎臟感染比單純膀胱炎更為嚴重，可能導致敗血症或腎臟併發症。\n\n臨床表現：典型為發燒、寒顫、單側或雙側側腹／肋脊角痛（CVA 叩痛陽性）、噁心嘔吐，常伴或不伴排尿灼痛、頻尿、急尿或混濁血尿；高齡者可能缺乏典型腰痛而僅見譫妄或低血壓。\n\n診斷評估：尿液常規分析（白血球酯酶、亞硝酸鹽、膿尿與白血球圓柱）與給藥前尿液細菌培養及藥敏試驗為標準核心；合併高燒、嘔吐、結石疑慮、糖尿病、懷孕或治療 48–72 小時未改善者加做血液培養、腎功能／電解質及腎臟超音波或 CT 排除阻塞性腎水腫與膿瘍。\n\n鑑別診斷：單純性膀胱炎（無發燒與側腹痛）、輸尿管結石腎絞痛（注意兩者可並存且屬急症）、骨盆腔發炎、闌尾炎、急性膽囊炎、下葉肺炎及機械性下背痛。\n\n轉診時效與西醫治療：疑似敗血症、妊娠期、尿路阻塞／結石、無法口服水分或免疫低下者須立即急診住院靜脈抗生素與減壓引流；單純穩定門診個案亦須當日緊急由西醫啟動目標抗生素治療。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對亞型、急性度與併發症。",
+      "western_context_en": "Clinical presentation: Fever, chills, flank or costovertebral angle (CVA) pain/tenderness, and nausea/vomiting, with or without lower urinary symptoms (dysuria, urgency, frequency, hematuria); older adults may present primarily with confusion or hemodynamic instability.\n\nDiagnostic workup: Urinalysis (pyuria, leukocyte esterase, nitrites, white blood cell casts) plus pre-antibiotic urine culture and susceptibility testing; obtain blood cultures, serum creatinine/electrolytes, and renal ultrasound or CT when obstruction, stones, pregnancy, diabetes, sepsis, or treatment failure is suspected.\n\nDifferential diagnosis: Uncomplicated cystitis, nephrolithiasis (which can coexist as an obstructed infected stone emergency), pelvic inflammatory disease, appendicitis, cholecystitis, lower-lobe pneumonia, and musculoskeletal low back pain.\n\nReferral timing & Western management: Immediate emergency referral for sepsis, pregnancy, suspected obstruction, persistent vomiting, or immunocompromise; same-day urgent medical evaluation and targeted antibiotic therapy for all suspected acute cases.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
       "risk_factors_zh": [
         {
           "factor": "女性、性行為活躍",
@@ -60342,11 +61279,15 @@
         "sym.low_back_pain",
         "sym.nausea",
         "sym.vomiting",
-        "sym.urinary_urgency"
+        "sym.urinary_urgency",
+        "sym.chills",
+        "sym.dysuria"
       ],
       "sources": [
         "NIDDK — Kidney Infection: https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis",
-        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/"
+        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+        "NIDDK — Kidney Infection (Pyelonephritis): https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis",
+        "StatPearls (Belyayeva M et al., 2024) — Acute Pyelonephritis: https://pubmed.ncbi.nlm.nih.gov/30137822/"
       ],
       "source_type": "sourced_research_pack",
       "content_source": [
@@ -60354,7 +61295,68 @@
         "ncbahm_biomedicine_appendix_a",
         "research_pack_batch_f_respiratory_renal_sleep"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "field_sources": {
+        "summary_zh": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "summary_en": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "western_pathology_zh": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "western_pathology_en": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "western_context_zh": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "western_context_en": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "etiology_zh": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "etiology_en": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "risk_factors_zh": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "risk_factors_en": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "red_flags_zh": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "red_flags_en": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "acupuncture_scope_zh": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "acupuncture_scope_en": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)",
+          "StatPearls PMID 30137822 (2024)"
+        ],
+        "sign_symptom_ids": [
+          "NIDDK — Kidney Infection (accessed 2026-12-16)"
+        ]
+      }
     },
     {
       "id": "cond.cystitis",
@@ -60553,10 +61555,10 @@
       "summary_en": "Pneumonia is infection/inflammation of lung air sacs and surrounding tissue caused by bacteria, viruses, fungi or other pathogens.",
       "etiology_zh": "常見病因包括細菌與病毒病原體；吸入性肺炎與免疫低下狀態會改變致病菌與風險輪廓。",
       "etiology_en": "Common causes include bacterial and viral pathogens; aspiration and immunocompromised states alter the pathogen/risk profile.",
-      "western_pathology_zh": "肺泡發炎與滲出液堆積影響氣體交換，並可能引發全身性發炎反應。",
-      "western_pathology_en": "Alveolar inflammation and fluid/cellular exudate impair gas exchange and can provoke systemic inflammatory response.",
-      "western_context_zh": "臨床定位：肺炎屬下呼吸道感染，與急性支氣管炎及單純上呼吸道感染不同。\n\n臨床表現：咳嗽、發燒寒顫、呼吸困難、胸痛、疲勞與痰液可能出現；老年或免疫低下病人表現可能不典型。\n\n重要特徵：屬下呼吸道感染；可能影響氣體交換；影像檢查常有助診斷；嚴重度決定門診或住院照護。\n\n診斷方法：病史／理學檢查、血氧評估，常搭配胸部影像；依嚴重度與情境加做病原學檢測。\n\n鑑別診斷：急性支氣管炎、流感／COVID、氣喘／慢性阻塞性肺病急性惡化、肺栓塞、心衰竭。\n\n西醫治療：依病因與嚴重度給予抗微生物藥物及支持性照護；重症可能需住院與呼吸支持。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對病原、亞型與併發症。",
-      "western_context_en": "Clinical definition: Pneumonia is a lower respiratory infection and is distinct from acute bronchitis and uncomplicated upper respiratory infection.\n\nClinical presentation: Cough, fever/chills, dyspnea, chest pain, fatigue and sputum may occur; older or immunocompromised patients can present atypically.\n\nKey features: lower respiratory infection; gas-exchange impairment possible; imaging often supports diagnosis; severity determines outpatient vs hospital care.\n\nDiagnostic approach: History/exam, oxygen assessment and often chest imaging; microbiologic testing depends on severity and context.\n\nDifferential diagnosis: acute bronchitis, influenza/COVID, asthma/COPD exacerbation, pulmonary embolism, heart failure.\n\nWestern treatment: Cause- and severity-specific antimicrobials when indicated plus supportive care; severe disease may require hospitalization and respiratory support.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
+      "western_pathology_zh": "肺炎是下呼吸道肺實質（肺泡與終末細支氣管）受細菌（如肺炎鏈球菌、非典型菌 Mycoplasma/Legionella）、病毒（流感、RSV、SARS-CoV-2）或黴菌侵犯所引發的急性感染發炎。當宿主黏膜纖毛清除與肺泡巨噬細胞防禦失守，大量嗜中性球、纖維素與滲出液充填肺泡腔造成實變（consolidation），導致通氣／灌流（V/Q）失衡、低血氧及肺順應性下降；重症可併發胸腔積液／膿胸、菌血症、敗血性休克或急性呼吸窘迫症候群（ARDS）。",
+      "western_pathology_en": "Pneumonia is an acute infection of the lung parenchyma caused by bacteria (such as Streptococcus pneumoniae or atypical pathogens), viruses (influenza, RSV, SARS-CoV-2), or fungi. When mucociliary and alveolar macrophage defenses are overwhelmed, inflammatory exudate, neutrophils, and fibrin fill alveolar spaces (consolidation), impairing gas exchange via ventilation-perfusion mismatch and shunting. Severe disease can progress to parapneumonic effusion/empyema, bacteremia, septic shock, or acute respiratory distress syndrome (ARDS).",
+      "western_context_zh": "臨床定位：肺炎屬下呼吸道感染，與急性支氣管炎及單純上呼吸道感染不同。\n\n臨床表現：常見發燒、寒顫、咳嗽（伴膿痰或乾咳）、呼吸急促、肋膜性胸痛及疲倦；高齡或免疫低下病人可能無明顯發燒，反而以意識混亂、跌倒或食慾不振呈現。肺部理學檢查可見叩診濁音、觸覺震顫增強、爆裂音（crackles）或支氣管呼吸音，但聽診正常不能單獨排除早期肺炎。\n\n診斷評估：胸部 X 光確認新發肺浸潤影為診斷關鍵，輔以脈搏血氧飽和度、全血球計數、基礎代謝與發炎指標，住院或重症個案採痰液／血液培養與病毒分子檢測，並以 CURB-65 或 PSI 評估嚴重度與住院需求。\n\n鑑別診斷：急性支氣管炎、心臟衰竭併肺水腫、肺栓塞、氣喘／COPD 急性惡化、肺結核及肺癌併阻塞性肺炎。\n\n轉診時效與西醫治療：出現低血氧、呼吸窘迫、低血壓、意識改變或高齡高風險者立即轉急診；穩定門診病人須儘速由西醫評估並依病原／嚴重度給予實證抗生素或抗病毒治療與支持照護。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對病原、亞型與併發症。",
+      "western_context_en": "Clinical presentation: Fever, chills, productive or dry cough, dyspnea, pleuritic chest pain, and fatigue; older or immunocompromised adults may present atypically with confusion or functional decline without fever. Exam may show dullness to percussion, increased tactile fremitus, crackles, or bronchial breath sounds, though clear auscultation does not exclude early pneumonia.\n\nDiagnostic workup: Chest radiography confirming a new pulmonary infiltrate anchors diagnosis, paired with pulse oximetry, CBC/BMP, severity scoring (e.g., CURB-65), and microbiologic testing (blood/sputum cultures, respiratory viral PCR) when hospitalized or severe.\n\nDifferential diagnosis: Acute bronchitis, decompensated heart failure/pulmonary edema, pulmonary embolism, asthma or COPD exacerbation, tuberculosis, and post-obstructive malignancy.\n\nReferral timing & Western management: Immediate emergency referral for hypoxia, severe dyspnea, hypotension, or confusion; prompt medical evaluation for all suspected cases to initiate guideline-directed antimicrobial/antiviral therapy and oxygenation support.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
       "risk_factors_zh": [
         {
           "factor": "高齡",
@@ -60703,11 +61705,14 @@
         "sym.cough",
         "sym.fever",
         "sym.shortness_of_breath",
-        "sym.fatigue"
+        "sym.fatigue",
+        "sym.chills",
+        "sym.chest_pain"
       ],
       "sources": [
         "NHLBI — Pneumonia: https://www.nhlbi.nih.gov/health/pneumonia",
-        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/"
+        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+        "StatPearls (Regunath H & Oba Y, 2026) — Community-Acquired Pneumonia: https://pubmed.ncbi.nlm.nih.gov/28613500/"
       ],
       "source_type": "sourced_research_pack",
       "content_source": [
@@ -60715,7 +61720,68 @@
         "ncbahm_biomedicine_appendix_a",
         "research_pack_batch_f_respiratory_renal_sleep"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "field_sources": {
+        "summary_zh": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "summary_en": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "western_pathology_zh": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "western_pathology_en": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "western_context_zh": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "western_context_en": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "etiology_zh": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "etiology_en": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "risk_factors_zh": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "risk_factors_en": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "red_flags_zh": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "red_flags_en": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)",
+          "StatPearls PMID 28613500 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "NHLBI — Pneumonia (accessed 2026-12-16)"
+        ]
+      }
     },
     {
       "id": "cond.epilepsy",
@@ -61303,10 +62369,10 @@
       "summary_en": "Appendicitis is inflammation of the appendix, usually from luminal obstruction, and is a common cause of acute abdominal pain requiring urgent evaluation.",
       "etiology_zh": "淋巴組織腫脹、糞石或其他原因造成的管腔阻塞可誘發發炎與感染。",
       "etiology_en": "Obstruction by lymphoid swelling, fecal material or other causes can initiate inflammation and infection.",
-      "western_pathology_zh": "管腔阻塞使壓力升高、血流受損並促進細菌增生；可能進展為缺血與穿孔。",
-      "western_pathology_en": "Luminal obstruction increases pressure, impairs blood flow and promotes bacterial overgrowth; ischemia and perforation can follow.",
-      "western_context_zh": "臨床定位：未治療的闌尾炎可能穿孔，造成膿瘍或腹膜炎。\n\n臨床表現：疼痛常始於臍周並轉移至右下腹，伴隨食慾不振、噁心嘔吐與發燒；表現不典型的情況也存在。\n\n重要特徵：屬急腹症；轉移至右下腹為典型但非絕對；有穿孔風險；影像與檢驗有助診斷。\n\n診斷方法：病史／理學檢查、全血球計數／尿液分析，並依年齡／懷孕／臨床情境選擇超音波或電腦斷層。\n\n鑑別診斷：腸胃炎、腎結石、子宮外孕、骨盆腔發炎疾病、卵巢扭轉、克隆氏病。\n\n西醫治療：多數病人以闌尾切除術為標準治療；部分未複雜化病例可在外科／內科指導下以抗生素治療。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
-      "western_context_en": "Clinical definition: Untreated appendicitis can perforate, causing abscess or peritonitis.\n\nClinical presentation: Pain often begins near the umbilicus and migrates to right lower abdomen, with anorexia, nausea/vomiting and fever; atypical presentations occur.\n\nKey features: acute abdomen; migration to RLQ is classic but not universal; perforation risk; imaging/labs support diagnosis.\n\nDiagnostic approach: History/exam, CBC/urinalysis and ultrasound or CT depending on age/pregnancy/context.\n\nDifferential diagnosis: gastroenteritis, kidney stone, ectopic pregnancy, PID, ovarian torsion, Crohn disease.\n\nWestern treatment: Appendectomy is standard for many patients; selected uncomplicated cases may be managed with antibiotics under surgical/medical guidance.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
+      "western_pathology_zh": "急性闌尾炎多由糞石（fecalith）、淋巴濾泡增生、異物或腫瘤阻塞盲腸端闌尾管腔起始。管腔持續分泌黏液使腔內壓力急升，先阻斷靜脈與淋巴回流引發黏膜水腫及內臟痛（臍周模糊痛），繼而細菌大量增殖侵犯全層管壁並波及壁層腹膜（轉移至右下腹定位痛）。若動脈灌流受阻，管壁於 24–72 小時內進展至壞疽與穿孔，造成局部膿瘍或瀰漫性化膿性腹膜炎與敗血症。",
+      "western_pathology_en": "Acute appendicitis typically begins with appendiceal luminal obstruction by a fecalith, lymphoid hyperplasia, foreign body, or neoplasm. Ongoing mucosal secretion elevates intraluminal pressure, impairing venous/lymphatic outflow (producing visceral periumbilical pain) and promoting bacterial invasion across the appendiceal wall onto the parietal peritoneum (migrating to focal right lower quadrant pain). Compromised arterial perfusion leads to transmural ischemia, gangrene, and perforation with abscess or diffuse peritonitis/sepsis.",
+      "western_context_zh": "臨床定位：未治療的闌尾炎可能穿孔，造成膿瘍或腹膜炎。\n\n臨床表現：經典病程為臍周隱痛於數小時至一日內轉移並定位至右下腹（McBurney 點），伴食慾喪失、噁心嘔吐、低度發燒及腹膜刺激徵象（反彈痛、肌衛、Rovsing／psoas／obturator 徵象）；妊娠期因盲腸上移、盲腸後位闌尾或高齡病人表現常不典型。\n\n診斷評估：由急診與外科結合臨床評分、全血球計數、尿液檢查、生育年齡女性必做驗孕（排除子宮外孕），並依年齡與懷孕狀態選擇腹部電腦斷層（成人首選）或超音波／MRI（兒童與孕婦）。\n\n鑑別診斷：子宮外孕、卵巢扭轉、骨盆腔發炎、右側輸尿管結石、克隆氏症迴腸炎、美克爾憩室炎、右側憩室炎、腸系膜淋巴結炎及急性腸胃炎。\n\n轉診時效與西醫治療：疑似急性闌尾炎一律立即轉急診外科評估（禁食、靜脈輸液、抗生素）；多數採腹腔鏡闌尾切除術，特定經影像證實之單純未穿孔成人個案可由外科評估抗生素治療策略。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
+      "western_context_en": "Clinical presentation: Classic progression from vague periumbilical pain migrating to focal right lower quadrant (McBurney point) tenderness with anorexia, nausea/vomiting, low-grade fever, and peritoneal signs (guarding, rebound, Rovsing/psoas/obturator signs); presentations may be atypical in pregnancy (superiorly displaced appendix), retrocecal location, or older adults.\n\nDiagnostic workup: Emergency surgical evaluation combining clinical exam, CBC, urinalysis, mandatory pregnancy testing in patients of childbearing potential (to exclude ectopic pregnancy), and CT abdomen/pelvis (adults) or ultrasound/MRI (children and pregnant patients).\n\nDifferential diagnosis: Ectopic pregnancy, ovarian torsion, pelvic inflammatory disease, right ureterolithiasis, Crohn ileitis, Meckel diverticulitis, mesenteric adenitis, and acute gastroenteritis.\n\nReferral timing & Western management: Immediate emergency/surgical referral for all suspected cases (NPO, IV fluids, antibiotics); standard definitive management is laparoscopic appendectomy, with clinician-selected nonoperative antibiotic protocols considered only in verified uncomplicated adult cases.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
       "risk_factors_zh": [
         {
           "factor": "年齡 10-30 歲",
@@ -61426,11 +62492,14 @@
       "sign_symptom_ids": [
         "sym.abdominal_pain",
         "sym.nausea",
-        "sym.vomiting"
+        "sym.vomiting",
+        "sym.fever",
+        "sym.poor_appetite"
       ],
       "sources": [
         "NIDDK — Appendicitis: https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis",
-        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/"
+        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+        "StatPearls (2026) — Appendicitis in Pregnancy: https://pubmed.ncbi.nlm.nih.gov/31869106/"
       ],
       "source_type": "sourced_research_pack",
       "content_source": [
@@ -61438,7 +62507,58 @@
         "ncbahm_biomedicine_appendix_a",
         "research_pack_batch_h_gi_liver"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "field_sources": {
+        "summary_zh": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "western_pathology_en": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "western_context_zh": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)",
+          "StatPearls PMID 31869106 (2026)"
+        ],
+        "western_context_en": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)",
+          "StatPearls PMID 31869106 (2026)"
+        ],
+        "etiology_zh": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "risk_factors_en": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "red_flags_zh": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)",
+          "StatPearls PMID 31869106 (2026)"
+        ],
+        "red_flags_en": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)",
+          "StatPearls PMID 31869106 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "NIDDK — Appendicitis (accessed 2026-12-16)"
+        ]
+      }
     },
     {
       "id": "cond.acute_pancreatitis",
@@ -63713,10 +64833,10 @@
       "summary_en": "Acute angle-closure glaucoma is sudden obstruction of aqueous outflow causing a rapid rise in intraocular pressure and threat to vision.",
       "etiology_zh": "解剖上房角較窄者易感；瞳孔散大或其他誘發因子可促發房角關閉。",
       "etiology_en": "Anatomically narrow angles predispose; pupillary dilation or other triggers can precipitate closure.",
-      "western_pathology_zh": "虹膜阻塞小樑網引流，使眼內壓急速上升並損傷視神經與眼部結構。",
-      "western_pathology_en": "Iris blocks trabecular drainage, rapidly increasing intraocular pressure and injuring optic nerve/ocular structures.",
-      "western_context_zh": "臨床定位：屬於眼科急症，與慢性隅角開放性青光眼為不同狀態。\n\n臨床表現：劇烈眼痛、紅眼、視力模糊／光暈、頭痛、噁心嘔吐。\n\n重要特徵：眼科急症、眼內壓急速上升、疼痛性紅眼、視力可能快速喪失。\n\n診斷方法：緊急眼科檢查，測量眼內壓並評估房角與視神經。\n\n鑑別診斷：葡萄膜炎、角膜炎、偏頭痛、結膜炎、眼眶蜂窩性組織炎。\n\n西醫治療：快速降眼壓藥物，隨後接受雷射虹膜切開術等眼科處置。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
-      "western_context_en": "Clinical definition: It is a medical emergency and distinct from chronic open-angle glaucoma.\n\nClinical presentation: Severe eye pain, red eye, blurred vision/halos, headache, nausea/vomiting.\n\nKey features: ocular emergency, rapid IOP rise, painful red eye, vision loss can occur quickly.\n\nDiagnostic approach: Urgent eye exam with intraocular pressure and angle/optic evaluation.\n\nDifferential diagnosis: uveitis, keratitis, migraine, conjunctivitis, orbital cellulitis.\n\nWestern treatment: Rapid pressure-lowering medication followed by laser iridotomy and other ophthalmic treatment.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
+      "western_pathology_zh": "急性閉角型青光眼最常因瞳孔阻滯（pupillary block）使後房房水無法順暢流向前房，推擠周邊虹膜向前膨隆並堵塞前房角小樑網（trabecular meshwork），導致房水排出驟停、眼內壓（IOP）於數小時內急遽飆升。極高眼壓引發角膜內皮泵負荷過度造成角膜水腫（虹視／視力模糊），並壓迫視神經盤與視網膜血管，若未緊急降壓將造成不可逆視神經萎縮與永久失明。",
+      "western_pathology_en": "Acute angle-closure glaucoma most commonly results from pupillary block impeding aqueous humor flow from the posterior to anterior chamber, bowing the peripheral iris forward to occlude the trabecular meshwork. Rapidly escalating intraocular pressure (IOP) causes corneal edema (halos around lights and blurred vision) and compresses optic nerve head fibers and vasculature, leading to irreversible optic neuropathy and permanent blindness without emergency decompression.",
+      "western_context_zh": "臨床定位：屬於眼科急症，與慢性隅角開放性青光眼為不同狀態。\n\n臨床表現：突發劇烈單側眼痛與同側前額頭痛、明顯結膜充血紅眼、視力模糊、看燈光周圍出現彩虹暈環，常伴隨噁心與嘔吐（易被誤認為偏頭痛或腸胃急症）。理學檢查可見角膜混濁、瞳孔中度散大且對光反應遲鈍或固定、眼球觸診如石硬；床邊手電筒陰影測試（eclipse sign）僅為歷史篩檢線索，絕不可單獨確診或排除。\n\n診斷評估：由眼科緊急執行眼壓測量（tonometry）、裂隙燈檢查及前房角鏡（gonioscopy）。\n\n鑑別診斷：前葡萄膜炎（虹彩炎）、角膜潰瘍／感染性角膜炎、鞏膜炎、叢發性頭痛或偏頭痛、蜘蛛膜下腔出血及眼眶蜂窩性組織炎。\n\n轉診時效與西醫治療：屬眼科最高級別急症，立即送急診或緊急眼科。先以局部／全身降眼壓藥（乙型阻斷劑、α2 致效劑、碳酸酐酶抑制劑、滲透性降壓劑及縮瞳劑）迅速降壓，角膜清澈後施行雷射周邊虹膜切開術（LPI）建立替代引流通道，並常評估對側眼預防性處置。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
+      "western_context_en": "Clinical presentation: Abrupt severe unilateral eye pain and ipsilateral frontal headache, conjunctival redness, blurred vision, halos around lights, and frequent nausea/vomiting (which can mimic migraine or GI illness). Exam typically reveals a hazy cornea, fixed mid-dilated pupil, and rock-hard globe; bedside penlight eclipse sign is only a historical screening cue and cannot confirm or exclude angle closure.\n\nDiagnostic workup: Emergent ophthalmology assessment with tonometry, slit-lamp biomicroscopy, and gonioscopy.\n\nDifferential diagnosis: Anterior uveitis, infectious keratitis/corneal ulcer, scleritis, cluster headache or migraine, subarachnoid hemorrhage, and orbital cellulitis.\n\nReferral timing & Western management: Immediate emergency/ophthalmic referral. Initial medical therapy lowers IOP acutely (topical/systemic carbonic anhydrase inhibitors, beta-blockers, alpha-agonists, hyperosmotics, and miotics once IOP begins falling), followed by definitive laser peripheral iridotomy (LPI) and evaluation of the fellow eye.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
       "risk_factors_zh": [
         {
           "factor": "解剖上房角較窄",
@@ -63780,7 +64900,10 @@
         "note": "This is an ocular emergency; acupuncture's role is limited to recovery-phase support after emergency referral"
       },
       "sign_symptom_ids": [
-        "sym.blurred_vision"
+        "sym.blurred_vision",
+        "sym.headache",
+        "sym.nausea",
+        "sym.vomiting"
       ],
       "related_eastern_diseases": [],
       "related_patterns": [],
@@ -63788,13 +64911,71 @@
       "acupoint_protocols": [],
       "sources": [
         "NEI — Glaucoma: https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma",
-        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/"
+        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+        "StatPearls (Khazaeni B & Khazaeni L, 2026) — Acute Angle-Closure Glaucoma: https://pubmed.ncbi.nlm.nih.gov/28613607/"
       ],
       "content_source": [
         "nih_nei_overview",
         "research_pack_batch_l_ent_ophthalmic_emergencies"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "field_sources": {
+        "summary_zh": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "summary_en": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "western_pathology_zh": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "western_pathology_en": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "western_context_zh": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "western_context_en": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "risk_factors_zh": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "risk_factors_en": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "red_flags_zh": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "red_flags_en": [
+          "NEI — Glaucoma (accessed 2026-12-16)",
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "StatPearls PMID 28613607 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "StatPearls PMID 28613607 (2026)"
+        ]
+      }
     },
     {
       "id": "cond.retinal_detachment",
@@ -63811,10 +64992,10 @@
       "summary_en": "Retinal detachment occurs when the retina separates from its normal position and is a vision-threatening emergency.",
       "etiology_zh": "視網膜裂孔、糖尿病牽引、發炎／滲出性疾病、外傷及既往眼科手術皆可能造成不同類型的視網膜剝離。",
       "etiology_en": "Retinal tears, diabetic traction, inflammatory/exudative disease, trauma and prior eye surgery can cause different types.",
-      "western_pathology_zh": "神經感覺層視網膜自下方支持組織分離，干擾光受器功能並可能造成永久性視力喪失。",
-      "western_pathology_en": "Separation of neurosensory retina from underlying support disrupts photoreceptor function and can cause permanent vision loss.",
-      "western_context_zh": "臨床定位：主要類型包括裂孔性、牽引性與滲出性；玻璃體後脫離為風險因子／鑑別診斷，非相同疾病。\n\n臨床表現：突發新發飛蚊症、閃光感與視野出現陰影／簾幕感；黃斑部剝離時中心視力可能下降。\n\n重要特徵：醫療急症、飛蚊症＋閃光＋簾幕感為高指標性表現、須散瞳檢查、早期手術／雷射可保護視力。\n\n診斷方法：散瞳眼底檢查；必要時輔以眼部超音波或 OCT。\n\n鑑別診斷：玻璃體後脫離、眼性偏頭痛、玻璃體出血、視網膜血管阻塞。\n\n西醫治療：依類型選擇雷射／冷凍治療裂孔，或氣體視網膜固定術、鞏膜扣壓術、玻璃體切除術等處置。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
-      "western_context_en": "Clinical definition: Major types are rhegmatogenous, tractional and exudative; posterior vitreous detachment is a risk/differential but not the same condition.\n\nClinical presentation: Sudden new floaters, flashes of light and a shadow/curtain over vision; central acuity may decline as macula detaches.\n\nKey features: medical emergency, floaters + flashes + curtain high-yield, dilated exam, early surgery/laser protects vision.\n\nDiagnostic approach: Dilated retinal exam; ocular ultrasound/OCT when needed.\n\nDifferential diagnosis: posterior vitreous detachment, ocular migraine, vitreous hemorrhage, retinal vascular occlusion.\n\nWestern treatment: Laser/cryo for tears and procedures such as pneumatic retinopexy, scleral buckle or vitrectomy for detachment depending type.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
+      "western_pathology_zh": "視網膜剝離是指神經感覺層視網膜自下方視網膜色素上皮（RPE）與脈絡膜血流分離，使光受器喪失營養供應並迅速走向凋亡。依機轉分為三型：裂孔性（rhegmatogenous，最常見，液化玻璃體經視網膜裂孔進入視網膜下腔）、牽引性（tractional，增殖性糖尿病視網膜病變等纖維血管膜拉扯視網膜）及滲出性／漿液性（exudative，脈絡膜腫瘤、發炎或血管病變導致液體滲漏，無視網膜裂孔）。黃斑部尚未剝離（macula-on）者及早手術預後遠優於已波及黃斑部（macula-off）者。",
+      "western_pathology_en": "Retinal detachment occurs when the neurosensory retina separates from the underlying retinal pigment epithelium (RPE) and choroidal blood supply, depriving photoreceptors of metabolic support and risking irreversible vision loss. Three mechanisms exist: rhegmatogenous (most common; liquefied vitreous enters the subretinal space through a retinal break), tractional (fibrovascular membranes, such as in proliferative diabetic retinopathy, pull the retina away), and exudative/serous (subretinal fluid accumulates from inflammation, vascular disease, or neoplasm without a retinal tear). Visual prognosis is substantially better when repaired before macular detachment (macula-on vs macula-off).",
+      "western_context_zh": "臨床定位：主要類型包括裂孔性、牽引性與滲出性；玻璃體後脫離為風險因子／鑑別診斷，非相同疾病。\n\n臨床表現：典型為突發大量新發飛蚊症、閃光感（photopsia）及視野周邊向中央推進之陰影或簾幕感；通常無眼痛。須強調：突發視力喪失並非只有視網膜剝離，亦須急診排除視網膜中央動脈阻塞（CRAO）、急性閉角型青光眼、玻璃體出血或腦中風。\n\n診斷評估：緊急散瞳眼底檢查為確認核心；若屈光介質混濁（如玻璃體出血）無法看清眼底，以眼部 B-mode 超音波評估，並輔以 OCT 確認黃斑部狀態。\n\n鑑別診斷：急性玻璃體後脫離（PVD，本身即高危前驅病變）、視網膜中央動脈／靜脈阻塞、玻璃體出血、急性閉角型青光眼、眼型偏頭痛及枕葉中風。\n\n轉診時效與西醫治療：屬眼科急症，新發閃光／飛蚊／視野簾幕應當日緊急轉診眼科或急診。裂孔尚未剝離可行雷射光凝或冷凍固定術；已剝離者依型別採氣體視網膜固定術、鞏膜扣壓術或玻璃體切除術。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
+      "western_context_en": "Clinical presentation: Classic symptoms are sudden new floaters, flashes of light (photopsia), and a progressive peripheral shadow or curtain across the visual field, typically painless. Critically, sudden vision loss is not synonymous with retinal detachment alone and also requires urgent exclusion of central retinal artery occlusion, acute angle-closure glaucoma, vitreous hemorrhage, or stroke.\n\nDiagnostic workup: Urgent dilated fundoscopic examination is essential; ocular B-scan ultrasound evaluates the retina when vitreous hemorrhage obscures the view, and OCT assesses macular involvement.\n\nDifferential diagnosis: Acute posterior vitreous detachment (PVD, also a major precursor), retinal vascular occlusion, vitreous hemorrhage, acute angle-closure glaucoma, ocular migraine, and occipital stroke.\n\nReferral timing & Western management: Same-day emergency ophthalmic/ED referral is required for acute flashes, floaters, or visual curtain. Retinal tears may be sealed with laser photocoagulation or cryopexy; detachments require pneumatic retinopexy, scleral buckle, or vitrectomy depending on etiology.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
       "risk_factors_zh": [
         {
           "factor": "高度近視",
@@ -63898,13 +65079,63 @@
       "acupoint_protocols": [],
       "sources": [
         "NEI — Retinal Detachment: https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment",
-        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/"
+        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+        "StatPearls (2024) — Exudative Retinal Detachment: https://pubmed.ncbi.nlm.nih.gov/36944005/"
       ],
       "content_source": [
         "nih_nei_overview",
         "research_pack_batch_l_ent_ophthalmic_emergencies"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "field_sources": {
+        "summary_zh": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)",
+          "StatPearls PMID 36944005 (2024)"
+        ],
+        "western_pathology_en": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)",
+          "StatPearls PMID 36944005 (2024)"
+        ],
+        "western_context_zh": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "western_context_en": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "etiology_zh": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "risk_factors_en": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "red_flags_zh": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "red_flags_en": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_zh": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "NEI — Retinal Detachment (accessed 2026-12-16)"
+        ]
+      }
     },
     {
       "id": "cond.sudden_sensorineural_hearing_loss",
@@ -64011,10 +65242,10 @@
       "summary_en": "Acute bacterial rhinosinusitis is bacterial infection/inflammation of the paranasal sinuses, usually following a viral URI, and must be distinguished from viral rhinosinusitis.",
       "etiology_zh": "常見細菌病原體於病毒性上呼吸道感染後或其他易感因子下，感染阻塞發炎的鼻竇。",
       "etiology_en": "Common bacterial pathogens infect obstructed/inflamed sinuses after viral URI or other predisposition.",
-      "western_pathology_zh": "黏膜水腫阻塞引流，使細菌得以感染並造成壓力與發炎。",
-      "western_pathology_en": "Mucosal edema obstructs drainage, allowing bacterial infection and pressure/inflammation.",
-      "western_context_zh": "臨床定位：與慢性鼻竇炎為不同的臨床狀態（此為急性、通常繼發於病毒感染），也與單純病毒性鼻竇炎不同；單純膿性分泌物不足以證實細菌感染，須依病程與惡化型態判斷。\n\n臨床表現：鼻塞／鼻分泌物、顏面疼痛／壓迫感、嗅覺減退，可能合併發燒。\n\n重要特徵：病毒與細菌鑑別重要、持續／嚴重／雙重惡化型態具意義、眼眶／顱內併發症少見但嚴重、抗生素使用須有選擇性。\n\n診斷方法：多以臨床診斷為主；影像保留於併發症或替代診斷之評估。\n\n鑑別診斷：病毒性上呼吸道感染、過敏性鼻炎、牙源性感染、偏頭痛、慢性鼻竇炎。\n\n西醫治療：症狀治療，並依細菌感染條件／嚴重度選擇性使用抗生素；併發症須緊急處置。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
-      "western_context_en": "Clinical definition: Distinct from chronic sinusitis (this is acute, usually secondary to viral infection) and from simple viral rhinosinusitis; purulent discharge alone does not prove bacterial infection — duration/severity/worsening pattern guides diagnosis.\n\nClinical presentation: Nasal obstruction/discharge, facial pain/pressure, reduced smell and sometimes fever.\n\nKey features: viral vs bacterial distinction, persistent/severe/double-worsening patterns matter, orbital/intracranial complications rare but serious, antibiotics selective.\n\nDiagnostic approach: Usually clinical; imaging reserved for complications/alternative diagnosis.\n\nDifferential diagnosis: viral URI, allergic rhinitis, dental infection, migraine, chronic rhinosinusitis.\n\nWestern treatment: Symptomatic care and antibiotics when bacterial criteria/severity indicate; treat complications urgently.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
+      "western_pathology_zh": "急性鼻竇炎絕大多數原發於病毒性上呼吸道感染；僅少部分因鼻竇開口（ostiomeatal complex）黏膜水腫與纖毛清除受損造成分泌物長期滯留，進而繼發細菌感染（以肺炎鏈球菌、流感嗜血桿菌及卡他莫拉菌為主）。化膿性滲出增加鼻竇腔內壓力並引發臉頰／前額脹痛與膿性鼻涕；罕見但危險的併發症包括感染穿透篩竇紙板或額竇壁導致眼眶蜂窩性組織炎、眼眶膿瘍、海綿竇血栓或腦膜炎。",
+      "western_pathology_en": "Most acute rhinosinusitis is viral; acute bacterial rhinosinusitis (ABRS) develops in a minority of cases when mucosal edema and impaired mucociliary clearance obstruct the ostiomeatal complex, causing mucus stasis and secondary bacterial overgrowth (primarily Streptococcus pneumoniae, Haemophilus influenzae, and Moraxella catarrhalis). Purulent pressure produces facial fullness and discharge; rare serious complications arise from contiguous spread causing orbital cellulitis/abscess, cavernous sinus thrombosis, or intracranial infection.",
+      "western_context_zh": "臨床定位：與慢性鼻竇炎為不同的臨床狀態（此為急性、通常繼發於病毒感染），也與單純病毒性鼻竇炎不同；單純膿性分泌物不足以證實細菌感染，須依病程與惡化型態判斷。\n\n臨床表現：鼻塞、膿性鼻分泌物、顏面壓迫脹痛（彎腰常加劇）、嗅覺減退、咳嗽及發燒。臨床上區分細菌性與單純病毒性的三大常見模式為：症狀持續 ≥10 天未見好轉、初起高燒伴膿涕與顏面痛 ≥3–4 天，或初步好轉後再度明顯惡化（double sickening）。鼻竇壓痛或透光檢查（transillumination）準確度有限，不可單憑其確診細菌感染。\n\n診斷評估：單純無併發症急性鼻竇炎以臨床病史與檢查診斷，不常規安排鼻竇 X 光或 CT；若出現眼周腫脹、複視、視力改變、劇烈頭痛、頸僵或免疫低下，立即行顯影劑 CT／MRI 評估併發症。\n\n鑑別診斷：急性病毒性上呼吸道感染、過敏性鼻炎、牙源性上頷竇炎、偏頭痛／緊張型頭痛、三叉神經痛及侵襲性黴菌性鼻竇炎（免疫低下或糖尿病酮酸中毒病人急症）。\n\n轉診時效與西醫治療：眼眶或顱內紅旗須立即急診；多數非複雜性個案由醫師視病程決定支持治療（生理食鹽水沖洗、鼻用類固醇、止痛）或目標抗生素治療。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
+      "western_context_en": "Clinical presentation: Nasal congestion, purulent nasal discharge, facial pressure/pain (often worse bending forward), hyposmia, cough, and fever. Clinical patterns favoring bacterial over viral etiology include persistent symptoms ≥10 days without improvement, severe onset (high fever with purulent discharge/facial pain ≥3–4 days), or worsening after initial improvement (\"double sickening\"). Sinus palpation and transillumination have limited diagnostic accuracy.\n\nDiagnostic workup: Uncomplicated ABRS is diagnosed clinically without routine X-ray or CT; contrast CT/MRI is urgently indicated when orbital, intracranial, or invasive fungal complications are suspected.\n\nDifferential diagnosis: Viral URI, allergic rhinitis, odontogenic maxillary sinusitis, migraine or tension headache, trigeminal neuralgia, and acute invasive fungal rhinosinusitis (emergency in immunocompromised/DKA hosts).\n\nReferral timing & Western management: Immediate emergency referral for orbital edema, visual changes, severe headache, or neurologic signs; uncomplicated cases are managed medically with symptomatic care (saline irrigation, analgesics, intranasal steroids) and guideline-based antibiotics when indicated.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
       "risk_factors_zh": [
         {
           "factor": "近期病毒性上呼吸道感染",
@@ -64094,7 +65325,10 @@
         "note": "No acupuncture-specific efficacy guideline for acute bacterial rhinosinusitis was located; this is a scope-of-practice caution"
       },
       "sign_symptom_ids": [
-        "sym.nasal_congestion"
+        "sym.nasal_congestion",
+        "sym.headache",
+        "sym.fever",
+        "sym.cough"
       ],
       "related_eastern_diseases": [],
       "related_patterns": [],
@@ -64102,13 +65336,72 @@
       "acupoint_protocols": [],
       "sources": [
         "MedlinePlus — Sinusitis: https://medlineplus.gov/sinusitis.html",
-        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/"
+        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+        "StatPearls (DeBoer DL & Kwon E, 2025) — Acute Sinusitis: https://pubmed.ncbi.nlm.nih.gov/31613481/"
       ],
       "content_source": [
         "medlineplus_overview",
         "research_pack_batch_l_ent_ophthalmic_emergencies"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "field_sources": {
+        "summary_zh": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "western_pathology_zh": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "western_pathology_en": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "western_context_zh": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "western_context_en": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "risk_factors_zh": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "risk_factors_en": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "red_flags_zh": [
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "red_flags_en": [
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "acupuncture_scope_zh": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "acupuncture_scope_en": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ],
+        "sign_symptom_ids": [
+          "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+          "StatPearls PMID 31613481 (2025)"
+        ]
+      }
     },
     {
       "id": "cond.otitis_media",
@@ -64125,10 +65418,10 @@
       "summary_en": "Otitis media is inflammation/infection of the middle ear; acute otitis media and otitis media with effusion are distinct.",
       "etiology_zh": "病毒性上呼吸道感染後常出現耳咽管功能障礙，使中耳積液並可能合併細菌／病毒感染，兒童尤其常見。",
       "etiology_en": "Eustachian-tube dysfunction after viral URI can permit middle-ear fluid and bacterial/viral infection, especially in children.",
-      "western_pathology_zh": "中耳壓力與積液合併發炎，造成耳痛與傳導性聽力改變。",
-      "western_pathology_en": "Middle-ear pressure/fluid and inflammation cause pain and conductive hearing changes.",
-      "western_context_zh": "臨床定位：中耳疾病與外耳炎及突發性感音神經性聽力損失為不同狀態。\n\n臨床表現：耳痛、發燒、易怒、聽力減退及鼓膜變化；積水可在無急性感染下持續存在。\n\n重要特徵：急性中耳炎與積水須區分、耳鏡檢查為核心、聽力變化多為傳導性、乳突炎併發症少見但嚴重。\n\n診斷方法：耳鏡檢查確認中耳積液／發炎；持續積水或聽力損失須加做聽力檢測。\n\n鑑別診斷：外耳炎、耳垢阻塞、顳顎關節／牙源性疼痛、突發性感音神經性聽力損失、乳突炎。\n\n西醫治療：依年齡、嚴重度與診斷確定性選擇止痛與觀察或抗生素治療；反覆／持續積水個案可考慮中耳通氣管置入。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
-      "western_context_en": "Clinical definition: Middle-ear disease is distinct from otitis externa and sudden sensorineural hearing loss.\n\nClinical presentation: Ear pain, fever, irritability, reduced hearing and tympanic-membrane changes; effusion can persist without acute infection.\n\nKey features: AOM vs effusion, otoscopy central, hearing changes usually conductive, mastoid complications uncommon but serious.\n\nDiagnostic approach: Otoscopy showing middle-ear effusion/inflammation; hearing testing for persistent effusion/loss.\n\nDifferential diagnosis: otitis externa, cerumen, TMJ/dental pain, SSHL, mastoiditis.\n\nWestern treatment: Analgesia and observation or antibiotics based on age/severity/diagnostic certainty; tubes for selected recurrent/persistent disease.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
+      "western_pathology_zh": "急性中耳炎（AOM）多繼發於病毒性上呼吸道感染造成的耳咽管黏膜水腫與功能障礙，使中耳腔產生負壓、積液滯留並使鼻咽部病原（肺炎鏈球菌、未分型流感嗜血桿菌、卡他莫拉菌或呼吸道病毒）得以移生繁殖，引起化膿性中耳發炎、鼓膜膨隆充血、耳痛與傳導性聽力減退。少數未控感染可擴散至乳突氣室（急性乳突炎）、顏面神經管（CN VII 麻痺）或顱內（腦膜炎、腦膿瘍）。須與無急性感染發炎徵象之漿液性中耳積液（OME）區分。",
+      "western_pathology_en": "Acute otitis media (AOM) typically follows viral upper respiratory infection causing Eustachian tube mucosal edema and dysfunction, which creates negative middle-ear pressure, effusion stasis, and microbial colonization by nasopharyngeal bacteria (Streptococcus pneumoniae, nontypeable Haemophilus influenzae, Moraxella catarrhalis) or viruses. Purulent middle-ear inflammation produces tympanic membrane bulging, erythema, otalgia, and conductive hearing loss; rare complications include mastoiditis, CN VII palsy, or intracranial spread. Distinct from otitis media with effusion (OME), which lacks acute inflammatory signs.",
+      "western_context_zh": "臨床定位：中耳疾病與外耳炎及突發性感音神經性聽力損失為不同狀態。\n\n臨床表現：耳痛（兒童常見拉扯耳朵、煩躁夜哭）、發燒、耳悶塞感與傳導性聽力模糊；若鼓膜自發穿孔可見膿血性耳漏並伴疼痛驟減。\n\n診斷評估：以耳鏡（必要時氣動耳鏡）見中度至重度鼓膜膨隆、活動度受限或新發非外耳炎性耳漏為關鍵；單憑外耳道壓痛（耳屏壓痛較指向外耳炎）不能區分中耳與外耳感染。\n\n鑑別診斷：急性外耳炎（游泳耳，伴明顯牽拉耳廓／按壓耳屏痛）、漿液性中耳積液（OME）、急性乳突炎（耳後紅腫壓痛、耳廓外推）、顳顎關節障礙或咽部轉移痛、以及突發性感音神經性聽損。\n\n轉診時效與西醫治療：耳後紅腫壓痛、高燒劇烈頭痛、頸僵、面癱、眩暈或突發感音性聽損須緊急／急診轉介；一般個案由醫師處方止痛藥並依年齡與嚴重度決定立即抗生素或短期密切觀察。\n\n編碼備註：實際 ICD-10-CM 編碼須於個案登錄時依當年度 CDC/NCHS 版本核對。",
+      "western_context_en": "Clinical presentation: Otalgia (ear tugging or irritability in young children), fever, aural fullness, and muffled conductive hearing; spontaneous tympanic membrane perforation produces otorrhea with abrupt pain relief.\n\nDiagnostic workup: Pneumatic otoscopy demonstrating moderate-to-severe tympanic membrane bulging, reduced mobility, or new-onset non-otitis-externa otorrhea; tragal tenderness instead favors otitis externa.\n\nDifferential diagnosis: Acute otitis externa, otitis media with effusion (OME), acute mastoiditis (postauricular erythema/tenderness/protruding pinna), referred TMJ/pharyngeal pain, and sudden sensorineural hearing loss.\n\nReferral timing & Western management: Urgent/emergency referral for postauricular swelling, severe headache/neurologic signs, facial weakness, vertigo, or sudden sensorineural loss; medical management prioritizes analgesia and age/severity-guided antibiotic therapy vs watchful waiting.\n\nCoding note: exact ICD-10-CM code selection requires the current fiscal-year CDC/NCHS review at the time of coding.",
       "risk_factors_zh": [
         {
           "factor": "近期病毒性上呼吸道感染",
@@ -64239,13 +65532,77 @@
       "acupoint_protocols": [],
       "sources": [
         "MedlinePlus — Ear Infections: https://medlineplus.gov/earinfections.html",
-        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/"
+        "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+        "NIDCD — Ear Infections in Children: https://www.nidcd.nih.gov/health/ear-infections-children",
+        "StatPearls (Danishyar A & Ashurst JV, 2026) — Acute Otitis Media: https://pubmed.ncbi.nlm.nih.gov/29262176/"
       ],
       "content_source": [
         "medlineplus_overview",
         "research_pack_batch_l_ent_ophthalmic_emergencies"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "sign_symptom_ids": [
+        "sym.fever",
+        "sym.hearing_loss"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "western_pathology_zh": [
+          "NIDCD — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "western_pathology_en": [
+          "NIDCD — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "western_context_zh": [
+          "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "western_context_en": [
+          "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "risk_factors_zh": [
+          "NIDCD — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "risk_factors_en": [
+          "NIDCD — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "red_flags_zh": [
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "red_flags_en": [
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+          "StatPearls PMID 29262176 (2026)"
+        ]
+      }
     },
     {
       "id": "cond.covid_19",
@@ -108279,7 +109636,116 @@
       "review_status": "skeleton",
       "entity_type": "biomedical_condition",
       "authored_by": "claude_d23_skeleton",
-      "content_source": "skeleton_only_no_content_claimed"
+      "content_source": "skeleton_only_no_content_claimed",
+      "summary_zh": "無排卵是指月經週期中卵巢未能釋放成熟卵母細胞，為女性排卵障礙性不孕與異常子宮出血的最常見核心機轉。",
+      "summary_en": "Anovulation is the failure of the ovary to release a mature oocyte during a menstrual cycle, representing the primary mechanism of ovulatory infertility and chronic anovulatory uterine bleeding.",
+      "western_pathology_zh": "正常排卵仰賴下視丘脈衝式 GnRH 驅動腦垂體 FSH/LH 協調分泌、單一優勢卵泡成熟與雌二醇正回饋觸發 LH 峰。任何層級訊號中斷皆可造成無排卵：下視丘性（功能性下視丘閉經：低能量攝取、過度運動或嚴重壓力致低 FSH/LH）、正常促性腺激素性（PCOS 佔最大宗：胰島素阻抗與高雄性素阻斷卵泡成熟）、高促性腺激素性（早發性卵巢功能不全，高 FSH、低雌二醇），以及內分泌干擾（甲狀腺異常或高泌乳素血症）。長期無排卵缺乏黃體素拮抗雌激素，除不孕外亦升高子宮內膜增生與內膜癌風險。",
+      "western_pathology_en": "Normal ovulation requires pulsatile hypothalamic GnRH, coordinated pituitary FSH/LH secretion, dominant follicle selection, and an estradiol-triggered LH surge. Disruption at any level produces anovulation: hypogonadotropic (functional hypothalamic amenorrhea from energy deficit, excess exercise, or severe stress), normogonadotropic (predominantly PCOS, where hyperandrogenism and insulin resistance arrest folliculogenesis), hypergonadotropic (primary ovarian insufficiency with high FSH/low estradiol), or secondary endocrine interference (thyroid dysfunction, hyperprolactinemia). Chronic unopposed estrogen without luteal progesterone increases endometrial hyperplasia and cancer risk.",
+      "western_context_zh": "臨床表現：月經稀發（週期 >35 天）、閉經、完全不規則或量多且無預警之無排卵性出血及受孕困難；部分病人伴痤瘡、多毛（PCOS）或溢乳（高泌乳素血症）。\n\n診斷評估：首先驗孕排除妊娠，再以黃體中期血清黃體素（mid-luteal progesterone）評估排卵狀態，並依臨床分類檢測 TSH、泌乳素、FSH/LH、雌二醇、AMH 及雄性素與骨盆超音波。\n\n鑑別診斷：妊娠、PCOS、功能性下視丘閉經、高泌乳素血症／腦垂體腺瘤、甲狀腺機能異常、早發性卵巢功能不全、庫欣症候群及子宮內膜病變。\n\n西醫治療：針對病因矯正（甲狀腺素、多巴胺促效劑降泌乳素、能量營養恢復或 PCOS 生活型態與代謝介入）；有備孕需求者由生殖專科評估排卵誘導藥物（letrozole、clomiphene citrate 或促性腺激素）；無備孕需求之慢性無排卵須以黃體素保護子宮內膜。",
+      "western_context_en": "Clinical presentation: Oligomenorrhea, amenorrhea, unpredictable heavy anovulatory bleeding, and difficulty conceiving; associated clues may include acne/hirsutism (PCOS) or galactorrhea (hyperprolactinemia).\n\nDiagnostic workup: Exclude pregnancy first, assess ovulation (e.g., mid-luteal serum progesterone), and evaluate etiology with TSH, prolactin, FSH/LH, estradiol, AMH, androgens, and pelvic ultrasound.\n\nDifferential diagnosis: Pregnancy, PCOS, functional hypothalamic amenorrhea, hyperprolactinemia/pituitary adenoma, thyroid dysfunction, primary ovarian insufficiency, Cushing syndrome, and endometrial pathology.\n\nWestern management: Treat the root cause (thyroid normalization, dopamine agonists, nutritional recovery, or PCOS metabolic care); fertility-seeking patients undergo specialist-directed ovulation induction (letrozole, clomiphene, gonadotropins), while non-fertility chronic anovulation requires progestin endometrial protection.",
+      "etiology_zh": "最常見為多囊性卵巢症候群（PCOS）；其他包括功能性下視丘閉經（低體重、過量運動、壓力）、甲狀腺機能異常、高泌乳素血症、早發性卵巢功能不全及高齡卵巢儲備下降。",
+      "etiology_en": "Most commonly PCOS; other etiologies include functional hypothalamic amenorrhea (low energy availability, intense exercise, stress), thyroid disorders, hyperprolactinemia, primary ovarian insufficiency, and advancing reproductive age.",
+      "risk_factors_zh": [
+        {
+          "factor": "多囊性卵巢症候群（PCOS）或早發性卵巢功能不全家族史",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NICHD — Infertility; Gynecol Endocrinol PMID 41863134 (2026)"
+        },
+        {
+          "factor": "極端體重過輕或肥胖、過度高強度運動與慢性高壓",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NICHD — Infertility; MedlinePlus — Female Infertility (accessed 2026-12-16)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "PCOS or family history of primary ovarian insufficiency",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NICHD — Infertility; Gynecol Endocrinol PMID 41863134 (2026)"
+        },
+        {
+          "factor": "Severe underweight or obesity, excessive exercise energy deficit, and chronic stress",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NICHD — Infertility; MedlinePlus — Female Infertility (accessed 2026-12-16)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "經婦產科或生殖內分泌完成基本內分泌與影像檢查後，可作為壓力調節、週期追蹤與生活型態支持之輔助照護",
+        "precautions": "停經或月經異常育齡女性一律先確認驗孕狀態（排除正常或子宮外孕）；慢性無排卵伴大量異常出血、劇烈骨盆痛或 45 歲以上異常出血須轉婦產科排除子宮內膜增生或腫瘤；備孕期與誘導排卵療程中須審慎考量妊娠安全與禁針／草藥交互",
+        "co_management": "與婦產科／生殖醫學科配合內分泌檢驗與排卵誘導用藥（letrozole／clomiphene），切勿自行建議停用處方荷爾蒙或黃體素保護療程，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "NICHD — Infertility (accessed 2026-12-16); Gynecol Endocrinol PMID 41863134 (2026)",
+        "note": "排除妊娠與保護長期無排卵子宮內膜免於增生風險為生殖婦科安全重點"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive stress, cycle-tracking, and lifestyle support alongside gynecologic or reproductive-endocrine workup and care",
+        "precautions": "Verify pregnancy status first in reproductive-age patients with missed/irregular bleeding (to exclude intrauterine or ectopic pregnancy); refer heavy/persistent abnormal bleeding or age ≥45 bleeding to gynecology to rule out endometrial hyperplasia/cancer; observe pregnancy-safe precautions during active ovulation-induction cycles",
+        "co_management": "Coordinate with OB/GYN or reproductive endocrinology regarding hormonal labs, ovulation induction (letrozole/clomiphene), and endometrial protection; never advise stopping prescribed hormonal therapy without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "NICHD — Infertility (accessed 2026-12-16); Gynecol Endocrinol PMID 41863134 (2026)",
+        "note": "Excluding pregnancy and ensuring endometrial protection in chronic anovulation anchor clinical safety"
+      },
+      "sign_symptom_ids": [
+        "sym.irregular_menses",
+        "sym.amenorrhea",
+        "sym.heavy_menstrual_bleeding"
+      ],
+      "sources": [
+        "NICHD — Infertility and Fertility: https://www.nichd.nih.gov/health/topics/infertility",
+        "MedlinePlus — Female Infertility: https://medlineplus.gov/femaleinfertility.html",
+        "Gynecol Endocrinol (2026) — Clomiphene citrate in the management of anovulation: https://pubmed.ncbi.nlm.nih.gov/41863134/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "Gynecol Endocrinol PMID 41863134 (2026)"
+        ],
+        "western_pathology_en": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "Gynecol Endocrinol PMID 41863134 (2026)"
+        ],
+        "western_context_zh": [
+          "MedlinePlus — Female Infertility (accessed 2026-12-16)",
+          "Gynecol Endocrinol PMID 41863134 (2026)"
+        ],
+        "western_context_en": [
+          "MedlinePlus — Female Infertility (accessed 2026-12-16)",
+          "Gynecol Endocrinol PMID 41863134 (2026)"
+        ],
+        "etiology_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "etiology_en": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "risk_factors_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "risk_factors_en": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "Gynecol Endocrinol PMID 41863134 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "Gynecol Endocrinol PMID 41863134 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "MedlinePlus — Female Infertility (accessed 2026-12-16)"
+        ]
+      }
     },
     {
       "id": "cond.unexplained_infertility",
@@ -108298,7 +109764,111 @@
       "review_status": "skeleton",
       "entity_type": "biomedical_condition",
       "authored_by": "claude_d23_skeleton",
-      "content_source": "skeleton_only_no_content_claimed"
+      "content_source": "skeleton_only_no_content_claimed",
+      "summary_zh": "不明原因不孕症是排除性臨床診斷，指伴侶接受標準排卵評估、輸卵管通暢度與子宮腔檢查及精液分析後均未發現明確單一異常，但仍無法於預期時間內受孕。",
+      "summary_en": "Unexplained infertility is a diagnosis of exclusion applied when a couple cannot conceive despite normal standard evaluations of ovulation, tubal patency, uterine cavity anatomy, and semen parameters.",
+      "western_pathology_zh": "標準基礎不孕檢查雖正常，研究指出不明原因不孕仍可能涉及常規檢查難以量測的微觀功能異常：例如卵母細胞或精子功能／DNA 碎片化細微缺陷、受精或早期胚胎發育能力下降、子宮內膜蛻膜化（decidualization）與著床窗容受性失調、輸卵管纖毛運送微小障礙，以及尚未經腹腔鏡診斷之輕微子宮內膜異位症或亞臨床免疫／發炎微環境改變。",
+      "western_pathology_en": "Although routine fertility workup appears normal, unexplained infertility likely reflects subclinical deficits below the resolution of standard testing, including subtle oocyte or sperm functional/DNA-fragmentation defects, impaired fertilization or early embryo competence, altered endometrial decidualization and implantation receptivity, subtle tubal transport dysfunction, or undiagnosed minimal endometriosis.",
+      "western_context_zh": "臨床表現：規律月經、未發現明顯解剖或精液異常卻持續未孕（<35 歲滿 12 個月、≥35 歲滿 6 個月），常伴顯著心理焦慮與生殖壓力。\n\n診斷評估：必須完整確認四大標準項目皆正常——客觀排卵證據、輸卵管通暢（HSG 等）、子宮腔正常與標準精液分析，並評估女性年齡與卵巢儲備（AMH／AFC）以掌握治療時間窗。\n\n鑑別診斷：未診斷之輕微子宮內膜異位症、隱匿性卵巢儲備下降、細微男方精子功能障礙、性交時機／頻率不足及未檢出之輕微甲狀腺或代謝異常。\n\n西醫治療：依女性年齡與不孕年數制定分階方案，包含優化排卵期同房與生活型態、卵巢刺激合併子宮內人工授精（OS-IUI，如 letrozole/clomiphene + IUI），以及試管嬰兒（IVF，具較高單週期活產率並可提供受精與胚胎發育資訊）。",
+      "western_context_en": "Clinical presentation: Regular cycles with unremarkable basic fertility evaluation yet persistent inability to conceive (≥12 months if age <35, ≥6 months if age ≥35), frequently carrying high emotional stress.\n\nDiagnostic workup: Requires documented completion of all core pillars—confirmed ovulation, tubal patency (e.g., HSG), normal uterine cavity, and normal semen analysis—alongside age and ovarian reserve (AMH/AFC) counseling.\n\nDifferential diagnosis: Undiagnosed minimal endometriosis, occult diminished ovarian reserve, subtle male sperm dysfunction, suboptimal intercourse timing, and subclinical endocrine/metabolic contributors.\n\nWestern management: Stepwise age-guided options ranging from timed intercourse/lifestyle optimization to ovarian stimulation with intrauterine insemination (OS-IUI) and in vitro fertilization (IVF), which both improves per-cycle live-birth rates and reveals fertilization/embryo quality.",
+      "etiology_zh": "本質屬排除性診斷，可能由多重輕微亞臨床配子、胚胎、內膜蛻膜化、輕微內膜異位或年齡相關因子疊加所致，目前標準門診檢查無法單一歸因。",
+      "etiology_en": "By definition a diagnosis of exclusion, potentially combining subtle gamete, embryo, endometrial decidualization, minimal endometriosis, or age-related factors undetectable on routine testing.",
+      "risk_factors_zh": [
+        {
+          "factor": "女性年齡 ≥35 歲（自然受孕率下降且時間窗縮短）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NICHD — Infertility (accessed 2026-12-16)"
+        },
+        {
+          "factor": "吸菸、過量飲酒、極端 BMI 及長期心理壓力",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NICHD — Infertility (accessed 2026-12-16)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Female age ≥35 years (declining fecundity and narrower fertility window)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NICHD — Infertility (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Smoking, heavy alcohol intake, extreme BMI, and chronic stress",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NICHD — Infertility (accessed 2026-12-16)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "可作為備孕期壓力調節、睡眠與整體身心支持的輔助照護，須尊重女性年齡時間窗並避免延誤生殖醫學介入",
+        "precautions": "若接受人工授精（IUI）或試管嬰兒（IVF）週期，取卵前後與胚胎植入後須遵循生殖針灸安全原則（避免腹部深刺與刺激性處置，留意卵巢過度刺激症候群 OHSS 腹脹呼吸困難警訊）；切勿未經生殖醫師核對即於刺激排卵或植入期併用活血／荷爾蒙活性中藥",
+        "co_management": "與生殖內分泌醫師密切協作確認週期階段（排卵誘導、IUI、IVF）與用藥清單，切勿自行建議停用生殖處方藥，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "NICHD — Infertility (accessed 2026-12-16); Hum Reprod Update / PubMed PMID 41265774 (2026)",
+        "note": "高齡備孕時間窗與 ART 週期安全共管為臨床核心考量"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive stress-reduction and holistic wellness support during preconception or ART cycles without delaying time-sensitive reproductive endocrinology care",
+        "precautions": "During active IUI/IVF cycles, observe ART safety boundaries (avoid deep abdominal needling around retrieval/transfer; watch for OHSS red flags such as severe abdominal distension, dyspnea, or oliguria) and avoid unvetted herbal formulas with hormonal or anticoagulant activity during stimulation/transfer",
+        "co_management": "Coordinate closely with the reproductive endocrinologist on cycle phase and medication schedules; never advise stopping prescribed fertility medications without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "NICHD — Infertility (accessed 2026-12-16); PubMed PMID 41265774 (2026)",
+        "note": "Respecting age-related fertility timelines and ART cycle safety boundaries anchors co-management"
+      },
+      "sign_symptom_ids": [
+        "sym.restlessness"
+      ],
+      "sources": [
+        "NICHD — Infertility and Fertility: https://www.nichd.nih.gov/health/topics/infertility",
+        "PubMed (2026) — Unexplained infertility and impaired decidualization: https://pubmed.ncbi.nlm.nih.gov/41265774/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "PubMed PMID 41265774 (2026)"
+        ],
+        "western_pathology_en": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "PubMed PMID 41265774 (2026)"
+        ],
+        "western_context_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "western_context_en": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "etiology_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "PubMed PMID 41265774 (2026)"
+        ],
+        "etiology_en": [
+          "NICHD — Infertility (accessed 2026-12-16)",
+          "PubMed PMID 41265774 (2026)"
+        ],
+        "risk_factors_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "risk_factors_en": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_zh": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "NICHD — Infertility (accessed 2026-12-16)"
+        ]
+      }
     },
     {
       "id": "cond.insulin_resistance",
@@ -108453,6 +110023,503 @@
         ],
         "sign_symptom_ids": [
           "NIDDK — Insulin Resistance & Prediabetes (accessed 2026-12-16)"
+        ]
+      }
+    },
+    {
+      "id": "cond.meningitis",
+      "entity_type": "biomedical_condition",
+      "name_zh": "腦膜炎",
+      "name_en": "Meningitis",
+      "category": "neuro",
+      "review_status": "draft",
+      "aliases_zh": [
+        "急性細菌性腦膜炎",
+        "病毒性腦膜炎",
+        "無菌性腦膜炎"
+      ],
+      "aliases_en": [
+        "Acute bacterial meningitis",
+        "Viral meningitis",
+        "Aseptic meningitis"
+      ],
+      "summary_zh": "腦膜炎是覆蓋腦部與脊髓之軟腦膜與蜘蛛膜下腔發生急性發炎的嚴重中樞神經感染急症；急性細菌性腦膜炎病程兇險，未及時啟動急診靜脈抗生素可能迅速致死或遺留永久神經缺損。",
+      "summary_en": "Meningitis is inflammation of the meninges and subarachnoid space surrounding the brain and spinal cord; acute bacterial meningitis is a rapidly fatal medical emergency requiring immediate emergency evaluation and empiric antimicrobial therapy.",
+      "etiology_zh": "分為細菌性（肺炎鏈球菌、腦膜炎雙球菌、李斯特菌等）、病毒性（腸病毒最常見，另有 HSV、VZV、腮腺炎等，通常預後較佳但臨床初期無法單憑外觀與細菌性區分）、黴菌性（隱球菌，多見於免疫低下）、結核性及非感染性（藥物、自體免疫或癌性腦膜炎）。",
+      "etiology_en": "Classified into bacterial (S. pneumoniae, N. meningitidis, L. monocytogenes), viral (enteroviruses, HSV, VZV—often self-limited but clinically indistinguishable at initial triage), fungal (Cryptococcus in immunocompromised hosts), tuberculous, and non-infectious causes (medications, autoimmune, neoplastic).",
+      "western_pathology_zh": "病原體（細菌如肺炎鏈球菌、腦膜炎雙球菌、B 型流感嗜血桿菌、單核球增多性李斯特菌；病毒如腸病毒、單純皰疹病毒；或黴菌如隱球菌於免疫低下宿主）多經鼻咽部定殖後血行播散跨越血腦障壁，或由鄰近鼻竇炎、中耳炎、乳突炎及顱底骨折直接侵入蜘蛛膜下腔。由於腦脊髓液（CSF）體液免疫防禦有限，病原快速增殖引發劇烈發炎細胞激素風暴、血腦障壁通透性大增、血管源性與細胞毒性腦水腫、顱內壓急劇升高及腦血流灌流受損，可導致癲癇、腦梗塞、聽力喪失、敗血性休克與腦疝。",
+      "western_pathology_en": "Pathogens—bacterial (Streptococcus pneumoniae, Neisseria meningitidis, Haemophilus influenzae, Listeria monocytogenes), viral (enteroviruses, HSV), or fungal (Cryptococcus in immunocompromised hosts)—reach the subarachnoid space via hematogenous spread across the blood-brain barrier or contiguous spread from sinusitis, otitis media, mastoiditis, or skull fracture. Limited CSF humoral defense permits rapid proliferation, intense cytokine inflammation, blood-brain barrier breakdown, cerebral edema, rising intracranial pressure, and impaired cerebral perfusion, risking seizures, stroke, hearing loss, septic shock, and herniation.",
+      "western_context_zh": "臨床表現：典型警訊包括突發發燒、劇烈頭痛、頸部僵硬、畏光、噁心嘔吐、意識混亂／嗜睡或癲癇，腦膜炎雙球菌敗血症可伴壓之不褪色瘀點／紫斑皮疹（petechial/purpuric rash）。高齡、嬰幼兒與免疫低下病人表現常不典型，可能缺乏典型發燒或頸僵。\n\n床邊檢查安全限制：Kernig 氏徵象（swcs2_lab#11）與 Brudzinski 氏徵象（swcs2_lab#12）敏感度低，**陰性絕對不可用來排除腦膜炎**，亦不可因完成理學檢查而延誤轉診急救。\n\n診斷評估：急診立即評估氣道與生命徵象、採血液培養、依指徵先行頭部 CT 排除佔位效應後施行腰椎穿刺（CSF 細胞數、糖、蛋白、革蘭氏染色與培養／PCR）；但高度懷疑細菌性腦膜炎時絕不因等待影像或腰穿而延遲首劑靜脈抗生素與類固醇。\n\n鑑別診斷：蜘蛛膜下腔出血（雷擊頭痛）、腦炎、腦膿瘍、硬膜外膿瘍、敗血症伴譫妄、重症流感／系統性感染、偏頭痛與頸椎肌肉拉傷。",
+      "western_context_en": "Clinical presentation: Key warning signs include acute fever, severe headache, neck stiffness, photophobia, nausea/vomiting, altered mental status/lethargy, seizures, and non-blanching petechial or purpuric rash (meningococcemia). Older adults, infants, and immunocompromised patients frequently lack the classic triad.\n\nBedside exam limitation: Kernig sign (swcs2_lab#11) and Brudzinski sign (swcs2_lab#12) have low sensitivity; **absent meningeal signs NEVER rule out meningitis**, and routine testing must never delay emergency referral.\n\nDiagnostic workup: Emergent ED stabilization, blood cultures, lumbar puncture for CSF cell count, glucose, protein, Gram stain, culture/PCR (preceded by head CT when mass-effect risks exist), without delaying empiric IV antibiotics and adjunctive dexamethasone when bacterial meningitis is suspected.\n\nDifferential diagnosis: Subarachnoid hemorrhage (thunderclap headache), encephalitis, brain abscess, spinal epidural abscess, sepsis-associated encephalopathy, severe systemic viral illness, migraine, and cervical muscle strain.",
+      "risk_factors_zh": [
+        {
+          "factor": "未接種肺炎鏈球菌、腦膜炎雙球菌或 B 型流感嗜血桿菌疫苗",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        },
+        {
+          "factor": "群聚居住環境（大學宿舍、軍營）、免疫功能低下、無脾症、嬰幼兒或高齡",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus — Meningitis; StatPearls PMID 29261975 (2023)"
+        },
+        {
+          "factor": "近期中耳炎、鼻竇炎、乳突炎、顱底骨折或神經外科手術",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Lack of recommended pneumococcal, meningococcal, or Hib vaccination",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Congregate living (dormitories, barracks), immunocompromise, asplenia, infancy, or older age",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus — Meningitis; StatPearls PMID 29261975 (2023)"
+        },
+        {
+          "factor": "Recent otitis media, sinusitis, mastoiditis, basilar skull fracture, or neurosurgery",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "red_flags_zh": [
+        {
+          "finding": "發燒合併劇烈頭痛、頸部僵硬、畏光、意識混亂、嗜睡、癲癇或壓不褪色紫斑皮疹",
+          "urgency_level": "emergency",
+          "recommended_action": "立即撥打 911 或緊急送急診，絕不以陰性 Kernig/Brudzinski 徵象排除",
+          "rationale": "急性細菌性腦膜炎可於數小時內進展為敗血性休克、腦水腫與死亡，延誤抗生素顯著升高死亡率",
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "red_flags_en": [
+        {
+          "finding": "Fever with severe headache, neck stiffness, photophobia, confusion/lethargy, seizures, or non-blanching petechial/purpuric rash",
+          "urgency_level": "emergency",
+          "recommended_action": "Call 911 or transfer immediately to the emergency department; never exclude based on negative Kernig or Brudzinski signs",
+          "rationale": "Acute bacterial meningitis can progress within hours to septic shock, cerebral edema, and death; delayed antibiotics markedly increase mortality",
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "不適用——疑似急性腦膜炎屬危及生命之醫療急症，嚴禁以針灸處理或延誤就醫",
+        "precautions": "門診遇急性發燒伴頭痛、頸僵、意識改變或紫斑皮疹立即停止評估並啟動 911／急診轉診，並落實標準與飛沫感控防護及依法通報公衛單位（如確診腦膜炎雙球菌）",
+        "co_management": "立即轉急診由西醫主導靜脈抗生素與重症照護；後續康復期若有遺留神經或疼痛症狀，須待感染完全治癒並聯絡原主治醫師確認穩定後方可考量輔助復健",
+        "evidence": "unknown",
+        "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)",
+        "note": "此為急症辨識、感控與立即轉診安全規範，非針灸治療適應症"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Not applicable — suspected acute meningitis is a life-threatening emergency; never treat with acupuncture or delay emergency transfer",
+        "precautions": "Immediately halt routine exam and activate 911/ED transfer for acute fever with headache, neck stiffness, altered mentation, or petechial rash; apply standard/droplet infection precautions and public-health reporting where required",
+        "co_management": "Immediate emergency medical transfer for IV antimicrobials and critical care; consult the treating physician before considering any post-recovery supportive care",
+        "evidence": "unknown",
+        "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)",
+        "note": "Emergency recognition, infection-control, and immediate-referral safety boundary"
+      },
+      "sign_symptom_ids": [
+        "sym.fever",
+        "sym.headache",
+        "sym.neck_pain",
+        "sym.altered_consciousness",
+        "sym.nausea",
+        "sym.vomiting"
+      ],
+      "sources": [
+        "MedlinePlus — Meningitis: https://medlineplus.gov/meningitis.html",
+        "StatPearls (Hersi K et al., 2023) — Bacterial Meningitis: https://pubmed.ncbi.nlm.nih.gov/29261975/",
+        "StatPearls (2026) — Viral Meningitis: https://pubmed.ncbi.nlm.nih.gov/31424801/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "western_pathology_en": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "western_context_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "western_context_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "risk_factors_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "risk_factors_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "red_flags_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "red_flags_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "acupuncture_scope_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ]
+      }
+    },
+    {
+      "id": "cond.acute_coronary_syndrome",
+      "entity_type": "biomedical_condition",
+      "name_zh": "急性冠心症",
+      "name_en": "Acute Coronary Syndrome",
+      "category": "cardio",
+      "review_status": "draft",
+      "aliases_zh": [
+        "急性冠狀動脈症候群",
+        "心肌梗塞（STEMI／NSTEMI）",
+        "不穩定型心絞痛"
+      ],
+      "aliases_en": [
+        "ACS",
+        "ST-elevation myocardial infarction (STEMI)",
+        "Non-ST-elevation myocardial infarction (NSTEMI)",
+        "Unstable angina"
+      ],
+      "summary_zh": "急性冠心症（ACS）涵蓋因冠狀動脈血流急劇減少導致急性心肌缺血或壞死的一組危急臨床症候群，包含 ST 段上升型心肌梗塞（STEMI）、非 ST 段上升型心肌梗塞（NSTEMI）與不穩定型心絞痛。",
+      "summary_en": "Acute coronary syndrome (ACS) encompasses acute myocardial ischemia or infarction from abrupt reduction in coronary blood flow, spanning STEMI, NSTEMI, and unstable angina—all requiring immediate emergency evaluation.",
+      "etiology_zh": "絕大多數源自冠狀動脈粥狀硬化斑塊破裂或侵蝕伴血栓形成；少數非動脈硬化機轉包括冠狀動脈痙攣（變異型心絞痛）、自發性冠狀動脈剝離（SCAD）、冠狀動脈栓塞或嚴重供需失衡（第二型心肌梗塞，如嚴重貧血、低血壓或心搏過速）。",
+      "etiology_en": "Predominantly coronary atherosclerotic plaque rupture or erosion with superimposed thrombosis; less common causes include coronary vasospasm, spontaneous coronary artery dissection (SCAD), coronary embolism, or severe oxygen supply-demand mismatch (Type 2 MI).",
+      "western_pathology_zh": "最常見機轉為冠狀動脈粥狀硬化斑塊破裂或內皮侵蝕，暴露富含脂質核心與組織因子，迅速誘發血小板沾黏聚集與凝血級聯活化形成腔內血栓。完全急性閉塞常引發透壁性心肌缺血壞死（STEMI），次全閉塞或遠端微栓塞多造成心內膜下心肌損傷（NSTEMI，血清心肌旋轉蛋白 troponin 升高）或無顯著壞死之重度缺血（不穩定型心絞痛）。心肌缺血與壞死可於數分鐘內誘發致命性心室心律不整、心因性休克、急性心臟衰竭或機械性破裂。",
+      "western_pathology_en": "ACS most commonly arises from atherosclerotic plaque rupture or erosion in a coronary artery, exposing thrombogenic lipid core and tissue factor to trigger acute platelet aggregation and fibrin thrombosis. Complete occlusion typically produces transmural ischemia/infarction (STEMI), whereas subtotal occlusion or microembolization produces subendocardial injury with elevated cardiac troponin (NSTEMI) or severe ischemia without necrosis (unstable angina). Acute ischemia can rapidly precipitate lethal ventricular arrhythmias, cardiogenic shock, acute heart failure, or mechanical rupture.",
+      "western_context_zh": "臨床表現：典型為胸骨後壓榨、緊束或重壓感（常持續 >10–20 分鐘或於休息時發作），可放射至左臂、雙肩、背部、頸部、下顎或上腹部，常伴冒冷汗、呼吸急促、噁心嘔吐或頭暈昏厥。**女性、高齡與糖尿病病人常出現非典型表現**（如單純呼吸困難、極度疲倦、上腹不適或噁心而無明顯胸痛）。**重要安全警訊：舌下硝酸甘油（nitroglycerin）是否緩解症狀，絕不能用來排除急性冠心症**（食道痙攣也可緩解，而真性心肌梗塞有時無效或部分緩解）。\n\n診斷評估：急診於到院 10 分鐘內完成 12 導程心電圖（ECG）並追蹤序列高敏感度心肌旋轉蛋白（hs-troponin）；單次初期正常 ECG 或 troponin 不能排除早期 ACS，須依急診標準序列複驗。\n\n鑑別診斷：主動脈剝離（撕裂劇痛放射至背部、雙臂血壓差）、肺栓塞（突發喘、胸膜痛、低血氧）、張力性氣胸、心包膜炎、食道破裂、胃食道逆流／膽絞痛與肌肉骨骼胸壁痛。\n\n轉診時效與西醫治療：疑似 ACS **立即撥打 911 啟動救護車轉送急診**（勿讓病人自行駕車）。急診依分型啟動抗血小板／抗凝血治療、STEMI 緊急經皮冠狀動脈介入（primary PCI）或溶栓再灌流，以及 NSTEMI 風險分層導管評估。",
+      "western_context_en": "Clinical presentation: Classic substernal chest pressure, squeezing, or heaviness (often lasting >10–20 minutes or occurring at rest) radiating to the arm(s), shoulder, back, neck, jaw, or epigastrium, with diaphoresis, dyspnea, nausea, or lightheadedness. **Women, older adults, and patients with diabetes frequently present atypically** (isolated dyspnea, fatigue, epigastric discomfort, or nausea without classic chest pain). **Critical safety check: symptom relief after nitroglycerin NEVER rules out ACS.**\n\nDiagnostic workup: Immediate 12-lead ECG (within 10 minutes of ED arrival) and serial high-sensitivity cardiac troponins; a single early normal ECG or troponin does not exclude evolving ACS.\n\nDifferential diagnosis: Aortic dissection, pulmonary embolism, tension pneumothorax, pericarditis, esophageal rupture, GERD/biliary colic, and musculoskeletal chest wall pain.\n\nReferral timing & Western management: **Activate 911 EMS immediately** (do not let the patient drive). Emergency management includes antiplatelet/anticoagulant therapy and rapid reperfusion (primary PCI or fibrinolysis for STEMI; risk-stratified invasive strategy for NSTEMI/unstable angina).",
+      "risk_factors_zh": [
+        {
+          "factor": "高齡、男性（及停經後女性）與早發冠心病家族史",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)"
+        },
+        {
+          "factor": "高血壓、高血脂（高 LDL）、糖尿病、吸菸與肥胖／缺乏運動",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)"
+        },
+        {
+          "factor": "慢性腎臟病、系統性發炎疾病及古柯鹼／興奮劑暴露",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Advancing age, male sex (and postmenopausal female risk), and family history of premature CAD",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)"
+        },
+        {
+          "factor": "Hypertension, dyslipidemia, diabetes mellitus, smoking, and obesity/inactivity",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Chronic kidney disease, systemic inflammatory disease, and cocaine/stimulant exposure",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "red_flags_zh": [
+        {
+          "finding": "急性胸痛／胸悶壓榨感（尤伴放射至手臂、下顎、背或上腹）、突發呼吸急促、冒冷汗、噁心嘔吐或暈厥／近暈厥",
+          "urgency_level": "emergency",
+          "recommended_action": "立即撥打 911 啟動緊急醫療服務（EMS），絕不以硝酸甘油反應排除，亦不讓病人自行開車",
+          "rationale": "急性心肌缺血可迅速引發致命心室顫動與不可逆心肌壞死，縮短再灌流時間直接決定存活率",
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16); StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "red_flags_en": [
+        {
+          "finding": "Acute chest pressure/pain (especially radiating to arm, jaw, neck, back, or epigastrium), sudden dyspnea, diaphoresis, nausea/vomiting, or syncope/presyncope",
+          "urgency_level": "emergency",
+          "recommended_action": "Call 911 immediately for EMS transport; never rule out ACS by nitroglycerin response and do not allow self-driving",
+          "rationale": "Acute myocardial ischemia risks immediate lethal arrhythmias and irreversible myocardial necrosis; time to reperfusion directly governs survival",
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16); StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "不適用——疑似急性冠心症屬最高優先級急症，嚴禁以針灸處理或延誤 911 急救",
+        "precautions": "診間遇急性胸痛、非典型喘／冒冷汗／上腹不適或疑似心肌梗塞，立即停止所有療程並撥打 911；針對已出院穩定期之冠心病／支架術後病人，須核對雙重抗血小板藥物（aspirin + clopidogrel/ticagrelor/prasugrel）之出血風險並避免過度刺激或電針干擾植入裝置",
+        "co_management": "立即 911 急診轉送；康復期病人須由心臟科主導藥物與心臟復健，絕不建議停用抗血小板藥、乙型阻斷劑、statin 或硝酸鹽，任何用藥疑問須聯絡原心臟科處方醫師",
+        "evidence": "unknown",
+        "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)",
+        "note": "急性冠心症唯一正確行動是立即啟動 911 急救系統"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Not applicable — suspected acute coronary syndrome is an immediate life-threatening emergency; never treat with acupuncture or delay 911 activation",
+        "precautions": "Halt any session immediately and call 911 for suspected ACS or atypical ischemic symptoms; in stable post-MI/post-stent patients, verify dual antiplatelet bleeding precautions and pacemaker/ICD electroacupuncture contraindications",
+        "co_management": "Immediate 911 EMS activation; during stable cardiac rehabilitation, coordinate with cardiology and never advise stopping antiplatelets, beta-blockers, statins, or nitrates without consulting the prescribing cardiologist",
+        "evidence": "unknown",
+        "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)",
+        "note": "Immediate EMS activation is the sole appropriate clinical response to suspected ACS"
+      },
+      "sign_symptom_ids": [
+        "sym.chest_pain",
+        "sym.chest_tightness",
+        "sym.shortness_of_breath",
+        "sym.cold_sweating",
+        "sym.nausea",
+        "sym.syncope"
+      ],
+      "sources": [
+        "NHLBI — Heart Attack: https://www.nhlbi.nih.gov/health/heart-attack",
+        "MedlinePlus Medical Encyclopedia — Acute Coronary Syndrome: https://medlineplus.gov/ency/article/007639.htm",
+        "StatPearls (Singh A et al., 2026) — Acute Coronary Syndrome: https://pubmed.ncbi.nlm.nih.gov/29083796/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_pathology_zh": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_pathology_en": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_context_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_context_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "risk_factors_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "risk_factors_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "red_flags_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "red_flags_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)"
+        ]
+      }
+    },
+    {
+      "id": "cond.morton_neuroma",
+      "entity_type": "biomedical_condition",
+      "name_zh": "莫頓神經瘤",
+      "name_en": "Morton Neuroma",
+      "category": "pain_msk",
+      "review_status": "draft",
+      "aliases_zh": [
+        "莫頓氏神經瘤",
+        "趾間神經瘤",
+        "蹠骨間神經壓迫纖維化"
+      ],
+      "aliases_en": [
+        "Interdigital neuroma",
+        "Intermetatarsal neuroma",
+        "Plantar interdigital neuritis"
+      ],
+      "summary_zh": "莫頓神經瘤並非真正腫瘤，而是足底趾間總神經於蹠骨頭之間受反覆機械壓迫與摩擦所致的良性神經周圍纖維化與退化性增厚，最常發生於第三與第四趾之間。",
+      "summary_en": "Morton neuroma is not a true neoplasm, but benign perineural fibrosis and degenerative thickening of a plantar common digital nerve compressed between metatarsal heads—most commonly in the third web space between the third and fourth toes.",
+      "etiology_zh": "源於反覆前足生物力學壓迫與微創傷，常與窄楦頭或高跟鞋、高衝擊跑跳運動、拇趾外翻、錘狀趾、高足弓或扁平足等足部力學異常相關。",
+      "etiology_en": "Driven by repetitive forefoot mechanical compression and traction, associated with narrow toe-box or high-heeled footwear, high-impact running/sports, and structural foot deformities (hallux valgus, hammertoes, cavus or planus foot).",
+      "western_pathology_zh": "第三趾間神經通常由內側與外側足底神經分支匯合而成，解剖直徑較粗且活動度較受限，經過深橫蹠韌帶（deep transverse metatarsal ligament）下方時易在步行推進期趾背屈及穿窄楦／高跟鞋時遭受壓迫與反覆微創傷。慢性壓迫引發神經內水腫、血管玻璃樣變、軸突脫髓鞘與神經周圍結締組織纖維化增厚（偽神經瘤），進而產生神經病變性灼痛與感覺異常。",
+      "western_pathology_en": "The third common digital nerve—often receiving anastomotic branches from both medial and lateral plantar nerves—is relatively thick and tethered beneath the deep transverse metatarsal ligament. Repetitive compression and traction during toe dorsiflexion or narrow/high-heeled footwear induce intraneural edema, vascular hyalinization, demyelination, and perineural fibrosis (pseudoneuroma), producing neuropathic forefoot pain and paresthesias.",
+      "western_context_zh": "臨床表現：前足底（特別是第三與第四趾間）灼熱痛、刺痛、麻木或「鞋裡踩到小石頭／襪子捲起來」之異物感，行走、站立或穿窄頭硬底鞋時加劇，脫鞋揉腳後常暫時緩解。\n\n診斷評估：以臨床病史與前足理學檢查為主，包括趾間隙局部壓痛及莫頓擠壓測試（Morton test / Mulder click，對應 `exam.mortons_test` swcs2_lab#48：橫向擠壓蹠骨頭誘發銳痛或可觸及彈響）；單一理學測試陽性僅提供臨床線索而非確診。足部 X 光用於排除蹠骨疲勞性骨折或關節炎；必要時以動態超音波或 MRI 確認神經瘤大小與排除其他軟組織病灶。\n\n鑑別診斷：蹠骨疲勞性骨折（骨性局部叩壓痛與負重劇痛）、蹠趾關節滑膜炎／蹠板撕裂（plantar plate tear）、痛風性關節炎（尤第一蹠趾關節急性紅腫熱痛）、跗管症候群（tarsal tunnel syndrome）、糖尿病周圍神經病變、腰椎神經根病變（L5/S1）及周圍動脈缺血性足痛。\n\n西醫治療：第一線保守處置為更換寬楦低跟鞋、使用蹠骨墊（metatarsal pad）分散壓力、減少高衝擊負荷與冰敷／短期止痛；持續疼痛由足科或骨科評估超音波導引局部類固醇注射，難治個案考量神經減壓或切除手術。",
+      "western_context_en": "Clinical presentation: Plantar forefoot burning, sharp pain, numbness, or a \"pebble in the shoe\" sensation—most commonly radiating into the 3rd and 4th toes—aggravated by weight-bearing or tight/high-heeled shoes and relieved by removing footwear and massaging the foot.\n\nDiagnostic workup: Clinical diagnosis supported by web-space tenderness and forefoot squeeze testing (`exam.mortons_test`, swcs2_lab#48; Mulder click), remembering a single provocative test is not definitive alone. Weight-bearing radiographs exclude metatarsal stress fracture or arthritis; ultrasound or MRI confirms neuroma dimensions when surgical/injection planning is needed.\n\nDifferential diagnosis: Metatarsal stress fracture, MTP synovitis or plantar plate tear, gout, tarsal tunnel syndrome, diabetic peripheral neuropathy, lumbar radiculopathy, and peripheral arterial ischemia.\n\nWestern management: First-line conservative care uses wide toe-box low-heeled footwear, metatarsal pads, activity modification, and analgesics; persistent cases may receive clinician-guided corticosteroid injection or podiatric/orthopedic decompression or neurectomy.",
+      "risk_factors_zh": [
+        {
+          "factor": "長期穿著窄楦頭、緊繃或高跟鞋款",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "拇趾外翻、錘狀趾、扁平足或高足弓等足部生物力學異常",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "高衝擊前足負重運動（如長跑、球拍運動）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Habitual narrow toe-box, tight, or high-heeled footwear",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "Structural foot deformities (hallux valgus, hammertoes, pes planus or cavus)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "High-impact forefoot-loading athletics (running, court sports)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "red_flags_zh": [
+        {
+          "finding": "足部急性紅腫熱痛伴發燒、開放性潰瘍（尤其糖尿病病人）、足趾發紺冰冷缺血或明確外傷後無法負重",
+          "urgency_level": "urgent",
+          "recommended_action": "優先轉診足科／骨科或急診排除感染性關節炎、糖尿病足感染、動脈缺血或骨折",
+          "rationale": "上述表現非良性莫頓神經瘤特徵，延誤評估可能導致組織壞死、骨髓炎或骨折移位",
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "red_flags_en": [
+        {
+          "finding": "Acute erythema/warmth/swelling with fever, open foot ulceration (especially in diabetes), cold cyanotic ischemic toes, or inability to bear weight after trauma",
+          "urgency_level": "urgent",
+          "recommended_action": "Refer promptly to podiatry, orthopedics, or urgent/ED care to exclude septic arthritis, diabetic foot infection, critical limb ischemia, or fracture",
+          "rationale": "These findings are inconsistent with benign Morton neuroma and risk tissue loss, osteomyelitis, or displaced fracture if missed",
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "經排除骨折、感染、痛風與缺血後，可作為鞋具調整與蹠骨墊保守處置外的疼痛舒緩輔助照護",
+        "precautions": "避免直接猛力穿刺或刺激腫大發炎之趾間神經瘤本身以免加重神經痛；糖尿病周圍神經病變或周邊動脈疾病病人足部進針風險極高，須嚴格評估末梢循環與皮膚完整性並落實 CNT",
+        "co_management": "與足科或骨科協作鞋墊／蹠骨墊調整、影像確認及必要時注射／手術評估；切勿自行建議停用醫師處方藥物，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "StatPearls PMID 29262171 (2026)",
+        "note": "建議於整合進 canonical shortlist 後，同步更新 exam.mortons_test (swcs2_lab#48) 的 supports_condition_ids 指向 cond.morton_neuroma"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive pain-relief support alongside footwear modification and metatarsal padding after excluding fracture, infection, gout, and ischemia",
+        "precautions": "Avoid aggressive direct needling into the irritated interdigital nerve trunk; exercise extreme caution in patients with diabetes or peripheral arterial disease (verify distal perfusion and intact skin under strict CNT)",
+        "co_management": "Coordinate with podiatry or orthopedics for orthotics, imaging, or injection/surgical evaluation; never advise stopping prescribed medications without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "StatPearls PMID 29262171 (2026)",
+        "note": "Once ratified into canonical shortlist, update exam.mortons_test (swcs2_lab#48) supports_condition_ids to link cond.morton_neuroma"
+      },
+      "sign_symptom_ids": [
+        "sym.numbness"
+      ],
+      "sources": [
+        "StatPearls (Munir U et al., 2026) — Morton Neuroma: https://pubmed.ncbi.nlm.nih.gov/29262171/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "summary_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_pathology_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_pathology_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_context_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_context_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "risk_factors_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "risk_factors_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "red_flags_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "red_flags_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "StatPearls PMID 29262171 (2026)"
         ]
       }
     }
