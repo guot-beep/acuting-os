@@ -2354,12 +2354,19 @@
     ],
     "red_flags": [
      "reused from data/pathology/red_flag_registry.json entity cond.bells_palsy (direct 1:1 clinical match — facial palsy)"
+    ],
+    "key_manifestation_ids": [
+     "structured from existing key_manifestations; corroborated by curriculum/conditions/BELL.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Deviation of Eye and Mouth / kou yan wai xie — Differentiation (lines 21-25; local file verified 2026-12-16; note older textbook forehead-sparing wording in lines 36-40 is superseded by biomedical emergency safety rule)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification",
+     "https://www.cdc.gov/stroke/signs-symptoms/index.html (Signs and symptoms / Emergency help, verified 2026-12-16 — sudden facial droop requires immediate emergency evaluation regardless of traditional TCM label)"
     ]
    },
    "source_type": "textbook_standard_plus_reused_redflags",
    "review_status": "draft",
    "authored_by": "model_draft",
-   "classical_source": "針灸治療學"
+   "classical_source": "針灸治療學",
+   "key_manifestation_ids": [
+    "sym.facial_deviation"
+   ]
   },
   {
    "id": "tdis.chan_zheng",
@@ -4463,11 +4470,17 @@
     ],
     "red_flags": [
      "reused from data/pathology/red_flag_registry.json entity cond.chronic_low_back_pain, cond.acute_lumbar_sprain, cond.lumbar_disc_herniation, cond.sciatica"
+    ],
+    "key_manifestation_ids": [
+     "structured from existing key_manifestations; corroborated by curriculum/conditions/LBP1.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Lower Back Pain / yao tong — Introduction & Differentiation (lines 11-38; local file verified 2026-12-16)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification"
     ]
    },
    "source_type": "textbook_standard_plus_reused_redflags",
    "review_status": "draft",
-   "authored_by": "model_draft"
+   "authored_by": "model_draft",
+   "key_manifestation_ids": [
+    "sym.low_back_pain"
+   ]
   },
   {
    "id": "tdis.bi_zheng",
@@ -4876,12 +4889,18 @@
     ],
     "red_flags": [
      "reused from data/pathology/red_flag_registry.json entity cond.neck_pain_stiff (direct 1:1 clinical match)"
+    ],
+    "key_manifestation_ids": [
+     "structured from existing key_manifestations; corroborated by curriculum/conditions/NECK.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Stiff Neck / luo zhen 落枕 — Main manifestations & MD evaluation note (lines 18-25; local file verified 2026-12-16)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification"
     ]
    },
    "source_type": "textbook_standard_plus_reused_redflags",
    "review_status": "draft",
    "authored_by": "model_draft",
-   "classical_source": "針灸治療學"
+   "classical_source": "針灸治療學",
+   "key_manifestation_ids": [
+    "sym.neck_pain"
+   ]
   },
   {
    "id": "tdis.jian_ning",
@@ -4987,12 +5006,18 @@
     ],
     "red_flags": [
      "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (direct 1:1 clinical match)"
+    ],
+    "key_manifestation_ids": [
+     "structured from existing key_manifestations; corroborated by curriculum/conditions/SHOULDER.md (Bastyr University AOM Therapeutics 1 (Dr. Liu), Frozen Shoulder / 五十肩 — Differentiation (lines 29-39; local file verified 2026-12-16)); does not equate TCM disease name with biomedical diagnosis or assert page-by-page textbook re-verification"
     ]
    },
    "source_type": "textbook_standard_plus_reused_redflags",
    "review_status": "draft",
    "authored_by": "model_draft",
-   "classical_source": "針灸治療學"
+   "classical_source": "針灸治療學",
+   "key_manifestation_ids": [
+    "sym.shoulder_pain"
+   ]
   },
   {
    "id": "tdis.tong_jing",
