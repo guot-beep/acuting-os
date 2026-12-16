@@ -1,3 +1,14 @@
+## 2026-12-16 — D40 考綱標記格式第一期(Claude)
+
+Ting:「繼續做考綱標記的欄位格式」。
+
+- **契約**:DECISIONS D40(PROPOSED,結構性部分待 Ting 核准)。考綱軸與課程軸(D38 `curriculum_refs`)分開；考綱軸是產生檔 `data/exams/board_tags.json`,以紀錄 id 為鍵，由 `scripts/build-board-tags.js` 從 `curriculum/board/` 考綱副本產生,CI `--check` 擋過期與手改。
+- **數字**(`node scripts/build-board-tags.js` 可重現):CH Appendix A 304/304(拼音 299 + 別名 5,其中沙參一條對到北/南沙參兩筆)、Appendix C 178/181,共 483 筆紀錄。缺卡 3:桂枝加龍骨牡蠣湯、蠲痺湯、羚角鉤藤飲(庫裡 Yin 卡已退役、Tang 卡在用，是否同方仍待 Ting 裁，所以不寫別名)。
+- **旗標改成衍生值**:方劑 `on_board_list` ⇔ Appendix C;中藥 `ncbahm_2026_official` 只准標在 Appendix A。兩者現況 0 衝突，有負向測試。
+- **解析器**:`parseAppendix("A"|"C")`,排除三行 PDF 頁尾。舊版會讓 7 個方劑英文名黏上版權頁尾;已查 `board_name_en` 0 筆受影響。
+- **未做**:沒有 UI(留給 Codex);ACPL/BIO 附錄;Track A domain 對照。舊旗標待清:方劑 `ncbahm_2026_official` 3、`exam_rating` 3 筆不在考綱,`nccaom_high_yield` 41 筆無來源，且印在列表卡上。
+- P07 / P07 Batch 2 / P08 授權已補登進 ANTIGRAVITY_HANDOFF(`20686c12`)。SOL 第一輪審查中,Claude 不重複審、不合併。
+
 ## 2026-12-16 Claude — Package 06 驗收 + 方劑考綱標記修正 + 症狀卡 30 張 + 文件分工
 
 Ting:「Package 06 … 請補登正式 dispatch,直接審核現有成果」;「統一 AI 協作規範」;「Codex 恢復前的準備」;「繼續做那30張症狀卡」。
