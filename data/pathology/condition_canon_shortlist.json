@@ -9498,31 +9498,6 @@
       "acupoint_protocols": [],
       "fetched_at": "2026-07-23T07:45:58.710Z",
       "source_type": "sourced_cloudtcm_record",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "sources": [
         "https://cloudtcm.com/disease/tcm/9070",
         "https://www.ninds.nih.gov/health-information/patient-caregiver-education/fact-sheets/low-back-pain-fact-sheet",
@@ -9547,6 +9522,20 @@
           "text": "相關系統功能障礙及發炎或代謝異常導致的臨床症狀。",
           "reason": "Verbatim-shared boilerplate sentence duplicated across 57 other cond.* records (\"相關系統功能障礙及發炎或代謝異常導致的臨床症狀。\") — not condition-specific content. Replaced with condition-specific Western pathology sourced to NINDS.",
           "moved_at": "2026-08-11"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -9702,26 +9691,6 @@
       "authored_by": "model_draft",
       "etiology_zh": "常見機轉包括突然搬重物、扭轉、跌倒或其他使腰部軟組織過度牽拉的急性負荷。",
       "western_pathology_zh": "急性腰扭傷／拉傷是腰部韌帶、肌肉或肌腱的突然軟組織損傷，可造成局部疼痛、痙攣與活動受限，但本身不代表神經根或脊椎結構性疾病。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "水溝",
@@ -9743,11 +9712,6 @@
           "name_zh": "腰痛點",
           "code": "EX-UE7"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -9887,6 +9851,20 @@
           "text": "NCCIH 頁面本次查證僅用於危險因子引用，未特別評估急性腰扭傷之針灸實證等級；本次查證未找到專屬系統性回顧來源",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -11940,36 +11918,11 @@
       "authored_by": "model_draft",
       "etiology_zh": "常見機械誘因包括頸部突然異常屈伸／扭轉、跌倒、碰撞／揮鞭樣損傷，或持續姿勢負荷；部分患者另有頸椎退化性疾病作為替代或共同原因。",
       "western_pathology_zh": "急性頸痛與僵硬可來自頸部肌肉或韌帶拉傷／扭傷及其他機械性軟組織刺激；此症狀性診斷本身不能直接確定來源是肌肉、韌帶、椎間盤、關節、神經根或其他疾病。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "後谿",
           "code": "SI3"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -12113,6 +12066,20 @@
           "text": "本次查證未找到急性頸痛／落枕針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -12164,32 +12131,7 @@
       "authored_by": "model_draft",
       "etiology_zh": "揮鞭式頸部損傷多因車禍追撞、急煞或其他造成頸部瞬間過度前屈後仰之外力所致,屬中醫「傷筋」範疇。外力驟然牽拉頸項部經筋,尤以督脈、足太陽膀胱經、手足少陽經循行所過為著,造成局部脈絡受損、血溢脈外而成瘀血,氣血運行受阻,不通則痛,故見頸項強直、轉側不利。急性期以氣滯血瘀為主;若失治或反覆發作,正氣耗傷,衛外不固,風寒之邪易乘虛侵襲受傷經絡,轉為虛實夾雜;遷延日久,復傷及肝腎,肝主筋、腎主骨,肝腎精血不足則筋脈失於濡養,可致頭暈、頸部痠軟乏力等慢性症狀。",
       "western_pathology_zh": "揮鞭式頸部損傷是由頸椎受到快速加速-減速力量(常見於車輛後方碰撞)所致,頸部先過度後仰(伸展)、再迅速前屈,造成頸部軟組織超出生理活動範圍的拉傷。受累結構包括頸部椎旁肌肉與韌帶(前縱韌帶尤然)的拉傷或微小撕裂、小面關節囊損傷,亦可能刺激頸神經根或造成顳顎關節、前庭系統的伴隨症狀。多數患者影像學檢查(X光、電腦斷層)並無明顯骨折或脫位,診斷主要依賴臨床病史與理學檢查,常依魁北克分級(Quebec Task Force Classification, WAD I-IV級)區分嚴重度。若未妥善處理,部分患者可演變為慢性肌筋膜疼痛或頸源性頭痛。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.whiplash.legacy01",
@@ -12312,6 +12254,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -12939,32 +12895,7 @@
       ],
       "etiology_zh": "旋轉肌袖肌腱病變好發於長期反覆上舉、外展或過頭動作者(如運動員、粗重勞動者),亦常見於中老年正氣漸衰之人,屬中醫「肩痹」、「筋痹」範疇。肩部為手三陽經、手太陰肺經循行交會之處,因勞損過度或年老氣血漸虧,肩部經筋失於濡養,復加風寒濕邪乘虛侵襲局部經絡,阻遏氣血運行,不通則痛,故見肩部活動時疼痛、上舉受限。病久氣血瘀滯與虛損並見,肝腎不足、氣血虧虛則筋脈失養,可致肩部肌力減退、遷延難癒。",
       "western_pathology_zh": "旋轉肌袖由棘上肌、棘下肌、小圓肌與肩胛下肌肌腱組成,負責穩定肩關節並協助手臂外展與旋轉。本病主因反覆過頭動作造成肌腱慢性微小損傷,或因肩峰下空間狹窄使肌腱(尤其棘上肌腱)於上舉時受肩峰與肱骨大結節夾擠(肩夾擠症候群);此外,棘上肌腱止端附近血流相對不足的「臨界區」隨年齡增長易發生退化性變化,膠原纖維排列紊亂、微小撕裂逐漸累積,嚴重時可進展為部分或全層肌腱撕裂。臨床表現為上舉、外展時肩部疼痛及夜間疼痛加劇,常見「疼痛弧」徵象與肌力減退。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.rotator_cuff.legacy01",
@@ -13100,6 +13031,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -13154,26 +13099,6 @@
       ],
       "etiology_zh": "網球肘多因手部反覆抓握、伸腕動作(如持拍運動、粗重手工作業)勞損所致,屬中醫「肘勞」、「筋痹」範疇。肘外側為手陽明大腸經循行所過(曲池、手三里一帶),長期勞損使局部經筋反覆受力,氣血運行不暢,復加風寒濕邪乘虛侵襲,阻滯經絡,不通則痛,故見肘外側疼痛、握力減弱。病程遷延者,氣血瘀滯日久兼見氣血虧虛,經筋失於濡養,則疼痛纏綿、遇勞加重、遇寒尤甚。",
       "western_pathology_zh": "網球肘為橈側伸腕短肌(extensor carpi radialis brevis)起始於肱骨外上髁處肌腱的慢性退化性病變,病理本質為血管纖維母細胞增生所致之肌腱變性(tendinosis),而非典型發炎反應。長期反覆的腕伸與抓握動作造成肌腱起端反覆微小撕裂,超過自身修復能力,逐漸形成膠原纖維排列紊亂、血管新生異常之退化組織。臨床表現為肱骨外上髁處壓痛,抗阻力伸腕或伸中指時疼痛加劇,握力下降,好發於30-50歲從事重複性腕部動作者。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "合谷",
@@ -13203,11 +13128,6 @@
           "name_zh": "阿是穴",
           "code": "ASHI"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -13341,6 +13261,20 @@
           "text": "本次查證未找到網球肘針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -13392,32 +13326,7 @@
       "authored_by": "model_draft",
       "etiology_zh": "高爾夫球肘多因手部反覆屈腕、前臂旋前動作(如揮桿運動、投擲、粗重手工作業)勞損所致,屬中醫「肘勞」、「筋痹」範疇。肘內側為手太陰肺經、手厥陰心包經循行所過,長期勞損使局部經筋反覆受力,氣血運行不暢,復加風寒濕邪乘虛侵襲,阻滯經絡,不通則痛,故見肘內側疼痛、屈腕與握力減弱。病程遷延者,氣血瘀滯日久兼見氣血虧虛,經筋失於濡養,則疼痛纏綿、遇勞加重。",
       "western_pathology_zh": "高爾夫球肘為屈腕肌與旋前圓肌共同起始於肱骨內上髁處肌腱的慢性退化性病變,病理本質同樣為肌腱變性(tendinosis),而非單純發炎。反覆的腕屈與前臂旋前動作造成肌腱起端反覆微小撕裂與退化,膠原纖維排列紊亂。因尺神經緊鄰肱骨內上髁後方走行,本病亦可能合併尺神經刺激或激惹症狀(如環指、小指麻木)。臨床表現為肱骨內上髁處壓痛,抗阻力屈腕或前臂旋前時疼痛加劇,發生率較網球肘為低。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.medial_epicondylitis.legacy01",
@@ -13552,6 +13461,20 @@
           "text": "本次查證未找到高爾夫球肘針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -13607,26 +13530,6 @@
       ],
       "etiology_zh": "腕隧道症候群多因反覆腕部屈伸動作勞損,或妊娠、痰濕內停等因素使局部水濕停聚所致,屬中醫「痹證」、「麻木」範疇。手部三陰經(尤以手厥陰心包經、手太陰肺經)循行掌側,長期勞損或濕濁內停,使腕部經脈氣血運行不暢,經絡痹阻,不通則痛、不榮則麻,故見拇指、食指、中指及無名指橈側麻木刺痛,夜間尤甚。病程日久者,氣血虧虛,兼夾痰濕、瘀血阻滯經絡,可致大魚際肌萎縮無力。",
       "western_pathology_zh": "腕隧道症候群是正中神經在腕部屈肌支持帶深面之腕隧道內受壓迫所致的周邊神經病變。常見致病因素包括腕部肌腱滑膜炎使隧道內壓力升高、反覆腕部屈伸動作(如打字、裝配作業)、妊娠期體液瀦留、甲狀腺功能低下及糖尿病等代謝性疾病。受壓迫的正中神經支配區域(拇指、食指、中指及無名指橈側)出現感覺異常、麻木刺痛,夜間常因腕部彎曲姿勢而加劇;病程日久可見大魚際肌無力與萎縮。理學檢查常見 Tinel 徵象及 Phalen 測試陽性。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "大陵",
@@ -13648,11 +13551,6 @@
           "name_zh": "勞宮",
           "code": "PC8"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -13836,6 +13734,20 @@
           "text": "尚未於本次查證中確認腕隧道症候群針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -16088,32 +16000,7 @@
       "authored_by": "model_draft",
       "etiology_zh": "半月板損傷多因膝關節於負重屈曲狀態下驟然旋轉之外力所致(急性外傷型),或因長期勞損、反覆蹲跪動作使膝部組織漸進退化(慢性勞損型),屬中醫「筋傷」、「膝痹」範疇。膝為「筋之府」,足三陰三陽經皆循行過膝,外力驟然扭轉損傷局部經筋脈絡,血溢脈外而成瘀,氣血痹阻,不通則痛,故見膝關節疼痛、腫脹、活動受限,甚或絞鎖感。若反覆發作或年老體衰者,肝腎精血虧虛,筋骨失於濡養,則膝部退化加速、痠軟乏力,遷延難癒。",
       "western_pathology_zh": "膝關節內側與外側半月板為介於股骨與脛骨之間的纖維軟骨結構,負責分散負重、吸收震盪並提供關節穩定性。急性撕裂常見於運動中膝關節屈曲負重時合併旋轉的動作(如籃球、足球之急停變向),內側半月板因與內側副韌帶相連、活動度較外側半月板受限,故較常受傷;退化性撕裂則好發於中老年人,因半月板組織隨年齡增長而彈性下降、纖維退化,輕微動作即可致撕裂。臨床表現為關節線壓痛、腫脹積液,及機械性症狀如卡感、絞鎖或膝關節無法完全伸直,McMurray test 與 Thessaly test 常呈陽性。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.meniscus_injury.legacy01",
@@ -16249,6 +16136,20 @@
           "text": "本次查證未找到半月板損傷針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -17185,36 +17086,11 @@
       ],
       "etiology_zh": "阿基里斯腱病變多因久站久行、劇烈運動或反覆蹠屈動作(如跑跳運動)勞損所致,屬中醫「傷筋」、「筋痹」範疇。足太陽膀胱經循行小腿後側直達足跟,長期勞損使跟腱部經筋反覆受力,氣血運行不暢,不通則痛;肝主筋、腎主骨,中老年肝腎精血漸虧,跟腱失於濡養,更易發本病,故見足跟後方腫脹疼痛、晨起僵硬、活動後緩解而過度負重後又加重之特徵。病程遷延者,可觸及跟腱局部增粗結節,嚴重者有斷裂之虞。",
       "western_pathology_zh": "阿基里斯腱病變是跟腱本體發生的過度使用性退化病變(tendinosis),病理特徵為膠原纖維排列紊亂、黏液樣變性及血管新生,而非典型發炎反應,好發於跟骨附著處近端約2至6公分處——此區域相對血流供應較差(watershed zone),癒合能力較弱。危險因子包括跑跳量突然增加、腓腸肌與比目魚肌柔軟度不足、體重過重及氟喹諾酮類抗生素使用史。臨床表現為漸進性足跟後方疼痛、晨起僵硬、跟腱局部增厚或觸痛結節,嚴重過度負荷下有跟腱斷裂之風險。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "阿是穴",
           "code": "ASHI"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -17335,6 +17211,20 @@
           "text": "本次查證未找到跟腱病變針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -17388,32 +17278,7 @@
       "authored_by": "model_draft",
       "etiology_zh": "髖骨關節炎屬中醫「骨痹」、「髖痹」範疇,好發於中老年人。腎主骨、肝主筋,足少陽膽經、足厥陰肝經、足太陰脾經皆循行過髖,年老肝腎精血漸虧,筋骨失於濡養,加以長期負重勞損或風寒濕邪乘虛侵襲髖部經絡,氣血痹阻,不通則痛、不榮亦痛,故見髖部及腹股溝疼痛、屈伸不利,晨起或久坐後尤甚。病程遷延者,肝腎虧虛加重,髖關節活動範圍漸減,步履艱難,甚或跛行。",
       "western_pathology_zh": "髖骨關節炎是髖臼與股骨頭關節軟骨進行性退化的疾病,伴隨軟骨下骨重塑、骨贅增生及關節間隙變窄。原發性者與年齡增長、長期磨損有關;續發性者可因髖臼發育不良、股骨髖臼夾擠症候群(FAI)、外傷或股骨頭缺血性壞死等結構性異常所致。臨床表現為髖部或腹股溝疼痛,活動或負重時加劇,髖關節內旋角度受限最早出現,晨僵通常少於30分鐘,X光可依 Kellgren-Lawrence 分級評估關節間隙變窄、骨贅及軟骨下硬化程度。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.hip_osteoarthritis.legacy01",
@@ -17558,6 +17423,20 @@
           "text": "本次查證未找到髖骨關節炎針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -17611,32 +17490,7 @@
       "authored_by": "model_draft",
       "etiology_zh": "梨狀肌症候群多因久坐、臀部外傷或反覆勞損(如長跑、久蹲)所致,屬中醫「痹證」範疇,病位在臀部,與足少陽膽經、足太陽膀胱經循行相關。久坐或勞損使臀部經筋氣血瘀滯,復加風寒濕邪乘虛侵襲,痹阻經絡,壓迫下行經氣,故見臀部疼痛,並沿下肢後外側放射至大腿,甚則麻木不仁,遇寒加重、得溫則減。病程遷延者,氣血瘀滯日久,兼見氣血虧虛,經筋失養,則疼痛纏綿反覆。",
       "western_pathology_zh": "梨狀肌症候群是坐骨神經於穿行梨狀肌下緣(或因解剖變異穿經肌腹)處,因梨狀肌痙攣、肥厚或發炎而受壓迫或激惹所致。常見誘發因素包括久坐(尤其坐於堅硬表面或錢包置於後褲袋)、臀部直接外傷、過度使用(長跑、爬階)及先天解剖變異(坐骨神經走行異常)。臨床表現為臀部深層疼痛,可放射至大腿後側,類似腰椎神經根病變,梨狀肌處觸診壓痛,FAIR test(屈曲、內收、內旋誘發疼痛)常呈陽性。診斷須先排除腰椎椎間盤突出等其他造成坐骨神經痛之病因,屬排除性診斷。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.piriformis_syndrome.legacy01",
@@ -17760,6 +17614,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-14 由 SOL canonical 查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,該類說法在本專案已被推翻過一次。原句保留備查。",
           "archived_at": "2026-08-14"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -21650,31 +21518,6 @@
       "source_type": "sourced_research_pack",
       "etiology_zh": "痛風屬中醫「痹證」、「歷節」範疇,主因飲食不節——嗜食肥甘厚味、飲酒過度,致脾失健運,水濕運化不利,濕濁內生;復加外感風寒濕熱之邪,或勞倦過度、關節局部感受外邪,使濕濁流注關節、壅滯經絡,氣血痹阻,不通則痛,故見關節猝然紅腫熱痛,以足大趾第一蹠趾關節為多見。濕濁久蘊化熱,則見濕熱痹之紅腫灼痛;若反覆發作、遷延不癒,濕濁凝聚為痰,痰瘀互結於關節,可觸及痛風石;久病耗傷脾腎,脾虛則濕濁生化無窮,腎虛則氣化不利、濕濁難以排泄,故病情纏綿反覆,虛實夾雜。",
       "western_pathology_zh": "痛風是因高尿酸血症(尿酸生成過多或腎臟排泄不足)導致單鈉尿酸鹽結晶沉積於關節及周邊軟組織所引起之發炎性關節炎。急性發作是由於結晶活化 NLRP3 發炎小體(inflammasome),引發白介素-1β(IL-1β)為主之發炎級聯反應,典型好發於第一蹠趾關節(足痛風,podagra),亦可侵犯踝、膝等關節,表現為關節突發劇烈紅腫熱痛,常於夜間發作。危險因子包括高普林飲食、過量飲酒、利尿劑使用、腎功能不全、肥胖及代謝症候群。若長期未妥善控制,可反覆發作並進展為慢性痛風石性關節炎,伴隨關節破壞與變形。確診依賴關節液抽吸,於偏光顯微鏡下可見針狀、負性雙折光之尿酸鹽結晶。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "sources": [
         "https://cloudtcm.com/disease/tcm/1400",
         "NIAMS — Gout: https://www.niams.nih.gov/health-topics/gout",
@@ -21869,6 +21712,20 @@
           "reason": "全庫 73 卡共用的樣板句(憲法紅線 6)——非本卡內容,無所屬家卡;依 §3.5.5 封存並以本卡專屬內容取代。",
           "belongs_to": null,
           "text": "相關系統功能障礙及發炎或代謝異常導致的臨床症狀。"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns，且與本卡 canonical related_patterns 矛盾）—— 依 §3.5.5 與 SOL Work Package 04 P1-C 封存原值至 import_artifacts，不刪除原始資料。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ]
     },

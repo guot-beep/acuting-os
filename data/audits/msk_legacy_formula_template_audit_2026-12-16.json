@@ -3,7 +3,7 @@
   "audit_id": "msk_legacy_formula_template_audit_2026-12-16",
   "date": "2026-12-16",
   "base_sha": "a3827477949beb244b17d37b96998abd826a7f8d",
-  "branch": "antigravity/clinical-legacy-formula-msk-audit-20261216",
+  "branch": "antigravity/clinical-repair-integration-20261216",
   "canonical_files_mutated": [],
   "policy": "Audit & candidate disposition only. Zero deletion of original data; zero replacement with another generic template; audit_flag 'unsupported_as_universal_protocol' is an audit label only, not a new canonical enum.",
   "summary": {
@@ -1100,5 +1100,149 @@
         }
       }
     }
-  ]
+  ],
+  "base_main_sha": "6da5c167",
+  "w04_p1c_migration_applied_on_review_branch": {
+    "migrated_count": 13,
+    "priority_4_migrated": [
+      "cond.gout",
+      "cond.acute_lumbar_sprain",
+      "cond.whiplash",
+      "cond.meniscus_injury"
+    ],
+    "remaining_9_msk_migrated": [
+      "cond.chronic_low_back_pain",
+      "cond.neck_pain_stiff",
+      "cond.rotator_cuff",
+      "cond.hip_osteoarthritis",
+      "cond.piriformis_syndrome",
+      "cond.achilles_tendinopathy",
+      "cond.lateral_epicondylitis",
+      "cond.medial_epicondylitis",
+      "cond.carpal_tunnel"
+    ],
+    "remaining_non_msk_cards_in_69_cohort": 56,
+    "original_data_deleted": 0,
+    "replacement_templates_added": 0,
+    "migrated_records": [
+      {
+        "id": "cond.gout",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.heat_bi",
+          "pattern.damp_heat_spleen_stomach",
+          "pattern.phlegm_damp"
+        ],
+        "import_artifacts_total_after": 4
+      },
+      {
+        "id": "cond.acute_lumbar_sprain",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.whiplash",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.meniscus_injury",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.chronic_low_back_pain",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.kidney_yang_deficiency",
+          "pattern.kidney_yin_deficiency",
+          "pattern.wind_damp_bi",
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 4
+      },
+      {
+        "id": "cond.neck_pain_stiff",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.rotator_cuff",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.hip_osteoarthritis",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.wind_damp_bi",
+          "pattern.kidney_yang_deficiency",
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.piriformis_syndrome",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.achilles_tendinopathy",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.kidney_yin_deficiency",
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.lateral_epicondylitis",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.medial_epicondylitis",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.carpal_tunnel",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_blood_deficiency",
+          "pattern.phlegm_damp"
+        ],
+        "import_artifacts_total_after": 6
+      }
+    ]
+  }
 }
