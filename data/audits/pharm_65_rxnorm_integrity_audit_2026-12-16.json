@@ -1,0 +1,2008 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "pharm_65_rxnorm_integrity_audit_2026-12-16",
+  "date": "2026-12-16",
+  "base_sha": "a3827477949beb244b17d37b96998abd826a7f8d",
+  "integrated_65_sha": "2d272e6b83c4de5692dce413b191605b8c844f1f",
+  "branch": "antigravity/pharm-rxnorm-integrity-65-20261216",
+  "canonical_drugs_json_mutated_on_this_branch": [
+    "drug.losartan (5224 -> 52175, authorized precision fix candidate on independent review branch; origin/main untouched)"
+  ],
+  "other_9_rxnorm_defects_mutated": false,
+  "summary": {
+    "total_drugs_audited": 65,
+    "from_origin_main": 59,
+    "from_codex_pr137": 2,
+    "from_antigravity_b01": 4,
+    "rxnorm_verified_ok": 55,
+    "rxnorm_critical_entity_mismatch": 2,
+    "rxnorm_invalid_or_retired_cui": 4,
+    "rxnorm_missing_cui": 4,
+    "duplicate_rxcuis": 0,
+    "dailymed_label_title_mismatches": 2,
+    "tty_breakdown": {
+      "IN": 52,
+      "MISSING_RXCUI": 4,
+      "INVALID_RXCUI": 4,
+      "PIN": 5
+    }
+  },
+  "critical_entity_mismatches": [
+    {
+      "drug_id": "drug.losartan",
+      "name_en": "Losartan",
+      "name_zh": "氯沙坦",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "5224",
+      "stored_rxnorm_live": {
+        "rxcui": "5224",
+        "name": "heparin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json"
+      },
+      "rxnorm_status": "CRITICAL_ENTITY_MISMATCH",
+      "rxnorm_candidates": {
+        "query": "Losartan",
+        "candidates": [
+          {
+            "rxcui": "52175",
+            "name": "losartan",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "9501dfaa-c8cf-46d6-8bec-936c4fd8fe03",
+      "dailymed_label_title": "LOSARTAN POTASSIUM TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "losartan",
+          "rxcui": "52175",
+          "name": "losartan",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.lisinopril",
+      "name_en": "Lisinopril",
+      "name_zh": "李斯諾普",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "6448",
+      "stored_rxnorm_live": {
+        "rxcui": "6448",
+        "name": "lithium",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/6448/properties.json"
+      },
+      "rxnorm_status": "CRITICAL_ENTITY_MISMATCH",
+      "rxnorm_candidates": {
+        "query": "Lisinopril",
+        "candidates": [
+          {
+            "rxcui": "29046",
+            "name": "lisinopril",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/29046/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+      "dailymed_label_title": "LISINOPRIL TABLET",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "lisinopril",
+          "rxcui": "29046",
+          "name": "lisinopril",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/29046/properties.json"
+        }
+      ]
+    }
+  ],
+  "invalid_or_retired_rxcuis": [
+    {
+      "drug_id": "drug.disulfiram",
+      "name_en": "Disulfiram",
+      "name_zh": "雙硫崙",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "3568",
+      "stored_rxnorm_live": {
+        "rxcui": "3568",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3568/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Disulfiram",
+        "candidates": [
+          {
+            "rxcui": "3554",
+            "name": "disulfiram",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3554/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+      "dailymed_label_title": "DISULFIRAM TABLET [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/3568/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "disulfiram",
+          "rxcui": "3554",
+          "name": "disulfiram",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3554/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.ethosuximide",
+      "name_en": "Ethosuximide",
+      "name_zh": "乙琥胺",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "4181",
+      "stored_rxnorm_live": {
+        "rxcui": "4181",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4181/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Ethosuximide",
+        "candidates": [
+          {
+            "rxcui": "4135",
+            "name": "ethosuximide",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4135/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+      "dailymed_label_title": "ETHOSUXIMIDE SOLUTION [MYLAN PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/4181/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "ethosuximide",
+          "rxcui": "4135",
+          "name": "ethosuximide",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4135/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.carbidopa_levodopa",
+      "name_en": "Carbidopa / Levodopa",
+      "name_zh": "卡比多巴 / 左旋多巴",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "2368",
+      "stored_rxnorm_live": {
+        "rxcui": "2368",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2368/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Carbidopa / Levodopa",
+        "candidates": [
+          {
+            "rxcui": "103990",
+            "name": "carbidopa / levodopa",
+            "tty": "MIN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/103990/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+      "dailymed_label_title": "CARBIDOPA AND LEVODOPA TABLET [TEVA PHARMACEUTICALS USA, INC.]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/2368/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "carbidopa / levodopa",
+          "rxcui": "103990",
+          "name": "carbidopa / levodopa",
+          "tty": "MIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/103990/properties.json"
+        },
+        {
+          "query": "carbidopa",
+          "rxcui": "2019",
+          "name": "carbidopa",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2019/properties.json"
+        },
+        {
+          "query": "levodopa",
+          "rxcui": "6375",
+          "name": "levodopa",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/6375/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.semaglutide",
+      "name_en": "Semaglutide",
+      "name_zh": "司美格魯肽",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "2200732",
+      "stored_rxnorm_live": {
+        "rxcui": "2200732",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2200732/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Semaglutide",
+        "candidates": [
+          {
+            "rxcui": "1991302",
+            "name": "semaglutide",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1991302/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+      "dailymed_label_title": "OZEMPIC- semaglutide injection, solution [Novo Nordisk]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/2200732/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "semaglutide",
+          "rxcui": "1991302",
+          "name": "semaglutide",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1991302/properties.json"
+        }
+      ]
+    }
+  ],
+  "missing_rxcuis": [
+    {
+      "drug_id": "drug.dabigatran",
+      "name_en": "Dabigatran",
+      "name_zh": "達比加群",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Dabigatran",
+        "candidates": [
+          {
+            "rxcui": "1546356",
+            "name": "dabigatran",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1546356/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+      "dailymed_label_title": "DABIGATRAN ETEXILATE CAPSULE, COATED PELLETS [ASCEND LABORATORIES, LLC]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "dabigatran",
+          "rxcui": "1546356",
+          "name": "dabigatran",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1546356/properties.json"
+        },
+        {
+          "query": "dabigatran etexilate",
+          "rxcui": "1037041",
+          "name": "dabigatran etexilate mesylate",
+          "tty": "PIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1037041/properties.json"
+        },
+        {
+          "query": "dabigatran etexilate",
+          "rxcui": "1037042",
+          "name": "dabigatran etexilate",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1037042/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.ticagrelor",
+      "name_en": "Ticagrelor",
+      "name_zh": "替格瑞洛",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Ticagrelor",
+        "candidates": [
+          {
+            "rxcui": "1116632",
+            "name": "ticagrelor",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1116632/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "557351f1-47b7-216d-e063-6394a90afb51",
+      "dailymed_label_title": "TICAGRELOR TABLET, FILM COATED [REDPHARM DRUG]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "ticagrelor",
+          "rxcui": "1116632",
+          "name": "ticagrelor",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1116632/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.prasugrel",
+      "name_en": "Prasugrel",
+      "name_zh": "普拉格雷",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Prasugrel",
+        "candidates": [
+          {
+            "rxcui": "613391",
+            "name": "prasugrel",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/613391/properties.json"
+          },
+          {
+            "rxcui": "847020",
+            "name": "prasugrel hydrochloride",
+            "tty": "PIN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/847020/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "f51e64e0-f556-65d0-a876-fb709aaeefea",
+      "dailymed_label_title": "PRASUGREL TABLET, FILM COATED [APOTEX CORP.]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "prasugrel",
+          "rxcui": "613391",
+          "name": "prasugrel",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/613391/properties.json"
+        },
+        {
+          "query": "prasugrel",
+          "rxcui": "847020",
+          "name": "prasugrel hydrochloride",
+          "tty": "PIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/847020/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.heparin",
+      "name_en": "Heparin",
+      "name_zh": "肝素",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Heparin",
+        "candidates": [
+          {
+            "rxcui": "235473",
+            "name": "heparin, porcine",
+            "tty": "PIN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/235473/properties.json"
+          },
+          {
+            "rxcui": "5224",
+            "name": "heparin",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "9ea0a519-dc7c-42e3-939e-2a7c80eedd25",
+      "dailymed_label_title": "HEPARIN SODIUM INJECTION, SOLUTION [CARDINAL HEALTH 107, LLC]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "heparin",
+          "rxcui": "235473",
+          "name": "heparin, porcine",
+          "tty": "PIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/235473/properties.json"
+        },
+        {
+          "query": "heparin",
+          "rxcui": "5224",
+          "name": "heparin",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json"
+        }
+      ]
+    }
+  ],
+  "special_identity_checks": {
+    "losartan": {
+      "current_wrong_cui": "5224 (heparin, IN)",
+      "verified_correct": {
+        "rxcui": "52175",
+        "name": "losartan",
+        "synonym": "",
+        "tty": "IN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": "",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json"
+      },
+      "status": "PRECISION_FIX_APPLIED_ON_REVIEW_BRANCH"
+    },
+    "ticagrelor": {
+      "current_cui": null,
+      "verified_correct": {
+        "rxcui": "1116632",
+        "name": "ticagrelor",
+        "synonym": "",
+        "tty": "IN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": "",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1116632/properties.json"
+      },
+      "status": "CANDIDATE_AWAITING_AUTHORIZATION"
+    },
+    "prasugrel": {
+      "current_cui": null,
+      "verified_correct": {
+        "rxcui": "613391",
+        "name": "prasugrel",
+        "synonym": "",
+        "tty": "IN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": "",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/613391/properties.json"
+      },
+      "status": "CANDIDATE_AWAITING_AUTHORIZATION"
+    },
+    "heparin": {
+      "current_cui": null,
+      "ingredient_in": {
+        "rxcui": "5224",
+        "name": "heparin",
+        "synonym": "",
+        "tty": "IN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": "",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json"
+      },
+      "precise_ingredient_pin": {
+        "rxcui": "235473",
+        "name": "heparin, porcine",
+        "synonym": "",
+        "tty": "PIN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": "",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/235473/properties.json"
+      },
+      "status": "CANDIDATE_AWAITING_AUTHORIZATION",
+      "note": "RxNorm IN is 5224 (heparin); bound SPL is porcine heparin sodium (PIN 235473). Must fix drug.losartan (5224 -> 52175) before assigning 5224 to drug.heparin to avoid duplicate RxCUI collision."
+    },
+    "dabigatran": {
+      "current_cui": null,
+      "active_moiety_in": {
+        "rxcui": "1546356",
+        "name": "dabigatran",
+        "synonym": "",
+        "tty": "IN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": "",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1546356/properties.json"
+      },
+      "prodrug_in_spl_in": {
+        "rxcui": "1037042",
+        "name": "dabigatran etexilate",
+        "synonym": "",
+        "tty": "IN",
+        "language": "ENG",
+        "suppress": "N",
+        "umlscui": "",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1037042/properties.json"
+      },
+      "status": "CANDIDATE_DO_NOT_ARBITRARILY_SELECT",
+      "note": "Active moiety is dabigatran (1546356, IN) while the marketed oral prodrug in DailyMed SPL is dabigatran etexilate mesylate (prodrug IN = 1037042, dabigatran etexilate). Both are distinct RxNorm IN concepts; SOL/owner must set canonical rule (active moiety vs administered prodrug) before writing."
+    }
+  },
+  "dailymed_title_review_items": [
+    {
+      "drug_id": "drug.progesterone",
+      "name_en": "Progesterone (oral micronized)",
+      "name_zh": "黃體素(口服微粒化)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "8727",
+      "stored_rxnorm_live": {
+        "rxcui": "8727",
+        "name": "progesterone",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/8727/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "f392c6d9-1420-4735-aa01-f434da9b31b3",
+      "dailymed_label_title": "PROGESTERONE CAPSULE [NORTHSTAR RX LLC]",
+      "dailymed_title_matches_name_en": false
+    },
+    {
+      "drug_id": "drug.estradiol",
+      "name_en": "Estradiol (oral micronized)",
+      "name_zh": "雌二醇(口服微粒化)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "24395",
+      "stored_rxnorm_live": {
+        "rxcui": "24395",
+        "name": "estradiol valerate",
+        "tty": "PIN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/24395/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b",
+      "dailymed_label_title": "ESTRADIOL TABLET [A-S MEDICATION SOLUTIONS]",
+      "dailymed_title_matches_name_en": false
+    }
+  ],
+  "all_65_drugs": [
+    {
+      "drug_id": "drug.furosemide",
+      "name_en": "Furosemide",
+      "name_zh": "呋塞米",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "4603",
+      "stored_rxnorm_live": {
+        "rxcui": "4603",
+        "name": "furosemide",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4603/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "7cdcd001-ab4b-4210-a455-2e17a7bc4972",
+      "dailymed_label_title": "FUROSEMIDE (FUROSEMIDE) TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.hydrochlorothiazide",
+      "name_en": "Hydrochlorothiazide",
+      "name_zh": "氫氯噻嗪",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "5487",
+      "stored_rxnorm_live": {
+        "rxcui": "5487",
+        "name": "hydrochlorothiazide",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5487/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "31a3d1cb-0f52-4818-965d-7584374bb23e",
+      "dailymed_label_title": "HYDROCHLOROTHIAZIDE TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.spironolactone",
+      "name_en": "Spironolactone",
+      "name_zh": "螺內酯",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "9997",
+      "stored_rxnorm_live": {
+        "rxcui": "9997",
+        "name": "spironolactone",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/9997/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "b119ed8a-289a-46c5-9778-6b07e4c061c4",
+      "dailymed_label_title": "SPIRONOLACTONE TABLET, COATED",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.acetazolamide",
+      "name_en": "Acetazolamide",
+      "name_zh": "乙醯唑胺",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "167",
+      "stored_rxnorm_live": {
+        "rxcui": "167",
+        "name": "acetazolamide",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/167/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "268db224-d5db-457c-86bc-972c9fe07917",
+      "dailymed_label_title": "ACETAZOLAMIDE TABLET [PD-RX PHARMACEUTICALS, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.mannitol",
+      "name_en": "Mannitol",
+      "name_zh": "甘露醇",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "6628",
+      "stored_rxnorm_live": {
+        "rxcui": "6628",
+        "name": "mannitol",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/6628/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "0d914965-7001-45cb-ba51-d7c5964b05bc",
+      "dailymed_label_title": "OSMITROL (MANNITOL) INJECTION, SOLUTION [BAXTER HEALTHCARE COMPANY]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.warfarin",
+      "name_en": "Warfarin",
+      "name_zh": "華法林",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "11289",
+      "stored_rxnorm_live": {
+        "rxcui": "11289",
+        "name": "warfarin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/11289/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+      "dailymed_label_title": "WARFARIN SODIUM (WARFARIN) TABLET [A-S MEDICATION SOLUTIONS]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.clopidogrel",
+      "name_en": "Clopidogrel",
+      "name_zh": "氯吡格雷",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "32968",
+      "stored_rxnorm_live": {
+        "rxcui": "32968",
+        "name": "clopidogrel",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/32968/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "c9928956-bb7b-4ec2-bc38-d3c9c4199cae",
+      "dailymed_label_title": "CLOPIDOGREL (CLOPIDOGREL BISULFATE) TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.apixaban",
+      "name_en": "Apixaban",
+      "name_zh": "阿哌沙班",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "1364430",
+      "stored_rxnorm_live": {
+        "rxcui": "1364430",
+        "name": "apixaban",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1364430/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "a454cd24-0c6d-46e8-b1e4-197388606175",
+      "dailymed_label_title": "ELIQUIS (APIXABAN) TABLET, FILM COATED [CARDINAL HEALTH 107, LLC]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.rivaroxaban",
+      "name_en": "Rivaroxaban",
+      "name_zh": "利伐沙班",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "1114195",
+      "stored_rxnorm_live": {
+        "rxcui": "1114195",
+        "name": "rivaroxaban",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1114195/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "481b7802-5093-43e7-bbd9-1532197eb6e6",
+      "dailymed_label_title": "RIVAROXABAN (RIVAROXABAN) TABLET [MICRO LABS LIMITED]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.dabigatran",
+      "name_en": "Dabigatran",
+      "name_zh": "達比加群",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Dabigatran",
+        "candidates": [
+          {
+            "rxcui": "1546356",
+            "name": "dabigatran",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1546356/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+      "dailymed_label_title": "DABIGATRAN ETEXILATE CAPSULE, COATED PELLETS [ASCEND LABORATORIES, LLC]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "dabigatran",
+          "rxcui": "1546356",
+          "name": "dabigatran",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1546356/properties.json"
+        },
+        {
+          "query": "dabigatran etexilate",
+          "rxcui": "1037041",
+          "name": "dabigatran etexilate mesylate",
+          "tty": "PIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1037041/properties.json"
+        },
+        {
+          "query": "dabigatran etexilate",
+          "rxcui": "1037042",
+          "name": "dabigatran etexilate",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1037042/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.ticagrelor",
+      "name_en": "Ticagrelor",
+      "name_zh": "替格瑞洛",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Ticagrelor",
+        "candidates": [
+          {
+            "rxcui": "1116632",
+            "name": "ticagrelor",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1116632/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "557351f1-47b7-216d-e063-6394a90afb51",
+      "dailymed_label_title": "TICAGRELOR TABLET, FILM COATED [REDPHARM DRUG]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "ticagrelor",
+          "rxcui": "1116632",
+          "name": "ticagrelor",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1116632/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.prasugrel",
+      "name_en": "Prasugrel",
+      "name_zh": "普拉格雷",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Prasugrel",
+        "candidates": [
+          {
+            "rxcui": "613391",
+            "name": "prasugrel",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/613391/properties.json"
+          },
+          {
+            "rxcui": "847020",
+            "name": "prasugrel hydrochloride",
+            "tty": "PIN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/847020/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "f51e64e0-f556-65d0-a876-fb709aaeefea",
+      "dailymed_label_title": "PRASUGREL TABLET, FILM COATED [APOTEX CORP.]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "prasugrel",
+          "rxcui": "613391",
+          "name": "prasugrel",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/613391/properties.json"
+        },
+        {
+          "query": "prasugrel",
+          "rxcui": "847020",
+          "name": "prasugrel hydrochloride",
+          "tty": "PIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/847020/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.aspirin",
+      "name_en": "Aspirin",
+      "name_zh": "阿斯匹靈",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "1191",
+      "stored_rxnorm_live": {
+        "rxcui": "1191",
+        "name": "aspirin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1191/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+      "dailymed_label_title": "ASPIRIN 81 MG (ASPIRIN) TABLET, COATED [HAWAII REPACK, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.enoxaparin",
+      "name_en": "Enoxaparin",
+      "name_zh": "依諾肝素",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "67108",
+      "stored_rxnorm_live": {
+        "rxcui": "67108",
+        "name": "enoxaparin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/67108/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "5e7568a6-cf8a-4de2-86ba-b94c8ab4c806",
+      "dailymed_label_title": "ENOXAPARIN SODIUM INJECTION [CARDINAL HEALTH 107, LLC]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.heparin",
+      "name_en": "Heparin",
+      "name_zh": "肝素",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": null,
+      "stored_rxnorm_live": null,
+      "rxnorm_status": "MISSING_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Heparin",
+        "candidates": [
+          {
+            "rxcui": "235473",
+            "name": "heparin, porcine",
+            "tty": "PIN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/235473/properties.json"
+          },
+          {
+            "rxcui": "5224",
+            "name": "heparin",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "9ea0a519-dc7c-42e3-939e-2a7c80eedd25",
+      "dailymed_label_title": "HEPARIN SODIUM INJECTION, SOLUTION [CARDINAL HEALTH 107, LLC]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "heparin",
+          "rxcui": "235473",
+          "name": "heparin, porcine",
+          "tty": "PIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/235473/properties.json"
+        },
+        {
+          "query": "heparin",
+          "rxcui": "5224",
+          "name": "heparin",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.losartan",
+      "name_en": "Losartan",
+      "name_zh": "氯沙坦",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "5224",
+      "stored_rxnorm_live": {
+        "rxcui": "5224",
+        "name": "heparin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5224/properties.json"
+      },
+      "rxnorm_status": "CRITICAL_ENTITY_MISMATCH",
+      "rxnorm_candidates": {
+        "query": "Losartan",
+        "candidates": [
+          {
+            "rxcui": "52175",
+            "name": "losartan",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "9501dfaa-c8cf-46d6-8bec-936c4fd8fe03",
+      "dailymed_label_title": "LOSARTAN POTASSIUM TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "losartan",
+          "rxcui": "52175",
+          "name": "losartan",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.lisinopril",
+      "name_en": "Lisinopril",
+      "name_zh": "李斯諾普",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "6448",
+      "stored_rxnorm_live": {
+        "rxcui": "6448",
+        "name": "lithium",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/6448/properties.json"
+      },
+      "rxnorm_status": "CRITICAL_ENTITY_MISMATCH",
+      "rxnorm_candidates": {
+        "query": "Lisinopril",
+        "candidates": [
+          {
+            "rxcui": "29046",
+            "name": "lisinopril",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/29046/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+      "dailymed_label_title": "LISINOPRIL TABLET",
+      "dailymed_title_matches_name_en": true,
+      "verified_live_candidates": [
+        {
+          "query": "lisinopril",
+          "rxcui": "29046",
+          "name": "lisinopril",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/29046/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.metoprolol",
+      "name_en": "Metoprolol",
+      "name_zh": "美托洛爾",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "6918",
+      "stored_rxnorm_live": {
+        "rxcui": "6918",
+        "name": "metoprolol",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/6918/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "151079c5-6360-45ed-8118-885543d6a4ad",
+      "dailymed_label_title": "TOPROL XL (METOPROLOL SUCCINATE) TABLET, EXTENDED RELEASE",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.amlodipine",
+      "name_en": "Amlodipine",
+      "name_zh": "氨氯地平",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "17767",
+      "stored_rxnorm_live": {
+        "rxcui": "17767",
+        "name": "amlodipine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/17767/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "5467eee5-1519-7859-e063-6294a90afed1",
+      "dailymed_label_title": "AMLODIPINE BESYLATE TABLET",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.atorvastatin",
+      "name_en": "Atorvastatin",
+      "name_zh": "阿托伐他汀",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "83367",
+      "stored_rxnorm_live": {
+        "rxcui": "83367",
+        "name": "atorvastatin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/83367/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "b687ba81-cb24-bbdf-5dd9-ab0e53dd480b",
+      "dailymed_label_title": "ATORVASTATIN CALCIUM TABLET, FILM COATED",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.digoxin",
+      "name_en": "Digoxin",
+      "name_zh": "地高辛",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "3407",
+      "stored_rxnorm_live": {
+        "rxcui": "3407",
+        "name": "digoxin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3407/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "dbc0bc24-f250-47e8-8d10-6aef551823d7",
+      "dailymed_label_title": "DIGOXIN TABLET",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.albuterol",
+      "name_en": "Albuterol",
+      "name_zh": "沙丁胺醇",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "435",
+      "stored_rxnorm_live": {
+        "rxcui": "435",
+        "name": "albuterol",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/435/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "583c6408-45cc-9121-e063-6294a90afcc4",
+      "dailymed_label_title": "ALBUTEROL SULFATE AEROSOL, METERED [NUCARE PHARMACEUTICALS, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.atropine",
+      "name_en": "Atropine",
+      "name_zh": "阿托品",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "1223",
+      "stored_rxnorm_live": {
+        "rxcui": "1223",
+        "name": "atropine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1223/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+      "dailymed_label_title": "ATROPINE (ATROPINE SULFATE) SOLUTION/ DROPS [GLAND PHARMA LIMITED]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.prazosin",
+      "name_en": "Prazosin",
+      "name_zh": "哌唑嗪",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "8629",
+      "stored_rxnorm_live": {
+        "rxcui": "8629",
+        "name": "prazosin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/8629/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+      "dailymed_label_title": "PRAZOSIN HYDROCHLORIDE CAPSULE [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.propranolol",
+      "name_en": "Propranolol",
+      "name_zh": "普萘洛爾",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "8787",
+      "stored_rxnorm_live": {
+        "rxcui": "8787",
+        "name": "propranolol",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/8787/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "1cd914b6-b250-4b11-8404-41db3589361e",
+      "dailymed_label_title": "PROPRANOLOL HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.clonidine",
+      "name_en": "Clonidine",
+      "name_zh": "可樂定",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "2599",
+      "stored_rxnorm_live": {
+        "rxcui": "2599",
+        "name": "clonidine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2599/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "8171776a-dd14-4dcc-8860-3c27d8ea9504",
+      "dailymed_label_title": "CLONIDINE HYDROCHLORIDE TABLET [MAJOR PHARMACEUTICALS]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.disulfiram",
+      "name_en": "Disulfiram",
+      "name_zh": "雙硫崙",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "3568",
+      "stored_rxnorm_live": {
+        "rxcui": "3568",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3568/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Disulfiram",
+        "candidates": [
+          {
+            "rxcui": "3554",
+            "name": "disulfiram",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3554/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+      "dailymed_label_title": "DISULFIRAM TABLET [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/3568/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "disulfiram",
+          "rxcui": "3554",
+          "name": "disulfiram",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3554/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.phenytoin",
+      "name_en": "Phenytoin",
+      "name_zh": "苯妥英",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "8183",
+      "stored_rxnorm_live": {
+        "rxcui": "8183",
+        "name": "phenytoin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/8183/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+      "dailymed_label_title": "PHENYTOIN SODIUM CAPSULE, EXTENDED RELEASE [A-S MEDICATION SOLUTIONS]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.carbamazepine",
+      "name_en": "Carbamazepine",
+      "name_zh": "卡馬西平",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "2002",
+      "stored_rxnorm_live": {
+        "rxcui": "2002",
+        "name": "carbamazepine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2002/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+      "dailymed_label_title": "CARBAMAZEPINE TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.ethosuximide",
+      "name_en": "Ethosuximide",
+      "name_zh": "乙琥胺",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "4181",
+      "stored_rxnorm_live": {
+        "rxcui": "4181",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4181/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Ethosuximide",
+        "candidates": [
+          {
+            "rxcui": "4135",
+            "name": "ethosuximide",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4135/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+      "dailymed_label_title": "ETHOSUXIMIDE SOLUTION [MYLAN PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/4181/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "ethosuximide",
+          "rxcui": "4135",
+          "name": "ethosuximide",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4135/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.gabapentin",
+      "name_en": "Gabapentin",
+      "name_zh": "加巴噴丁",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "25480",
+      "stored_rxnorm_live": {
+        "rxcui": "25480",
+        "name": "gabapentin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/25480/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "507bf6d0-e7a2-413d-9848-cd2445a1411d",
+      "dailymed_label_title": "GABAPENTIN CAPSULE [AMNEAL PHARMACEUTICALS LLC]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.carbidopa_levodopa",
+      "name_en": "Carbidopa / Levodopa",
+      "name_zh": "卡比多巴 / 左旋多巴",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "2368",
+      "stored_rxnorm_live": {
+        "rxcui": "2368",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2368/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Carbidopa / Levodopa",
+        "candidates": [
+          {
+            "rxcui": "103990",
+            "name": "carbidopa / levodopa",
+            "tty": "MIN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/103990/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+      "dailymed_label_title": "CARBIDOPA AND LEVODOPA TABLET [TEVA PHARMACEUTICALS USA, INC.]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/2368/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "carbidopa / levodopa",
+          "rxcui": "103990",
+          "name": "carbidopa / levodopa",
+          "tty": "MIN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/103990/properties.json"
+        },
+        {
+          "query": "carbidopa",
+          "rxcui": "2019",
+          "name": "carbidopa",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2019/properties.json"
+        },
+        {
+          "query": "levodopa",
+          "rxcui": "6375",
+          "name": "levodopa",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/6375/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.phenelzine",
+      "name_en": "Phenelzine",
+      "name_zh": "苯乙肼",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "8123",
+      "stored_rxnorm_live": {
+        "rxcui": "8123",
+        "name": "phenelzine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/8123/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "fa041652-fdde-4794-a8d2-279dd309e075",
+      "dailymed_label_title": "PHENELZINE SULFATE TABLET, FILM COATED [MYLAN PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.levothyroxine",
+      "name_en": "Levothyroxine",
+      "name_zh": "左旋甲狀腺素",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "10582",
+      "stored_rxnorm_live": {
+        "rxcui": "10582",
+        "name": "levothyroxine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/10582/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "42a26f8a-dc67-42e4-abb0-d2602afb1b7d",
+      "dailymed_label_title": "LEVOTHYROXINE SODIUM tablet [Asclemed USA, Inc.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.prednisone",
+      "name_en": "Prednisone",
+      "name_zh": "潑尼松",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "8640",
+      "stored_rxnorm_live": {
+        "rxcui": "8640",
+        "name": "prednisone",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/8640/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "d6df3295-3118-49af-be05-b1fab0d4adaa",
+      "dailymed_label_title": "PREDNISONE TABLETS, USP, 5 MG [Hikma Pharmaceuticals]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.semaglutide",
+      "name_en": "Semaglutide",
+      "name_zh": "司美格魯肽",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "2200732",
+      "stored_rxnorm_live": {
+        "rxcui": "2200732",
+        "error": "NO_PROPERTIES",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/2200732/properties.json"
+      },
+      "rxnorm_status": "INVALID_RXCUI",
+      "rxnorm_candidates": {
+        "query": "Semaglutide",
+        "candidates": [
+          {
+            "rxcui": "1991302",
+            "name": "semaglutide",
+            "tty": "IN",
+            "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1991302/properties.json"
+          }
+        ]
+      },
+      "dailymed_setid": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+      "dailymed_label_title": "OZEMPIC- semaglutide injection, solution [Novo Nordisk]",
+      "dailymed_title_matches_name_en": true,
+      "stored_rxnorm_status_api": {
+        "url": "https://rxnav.nlm.nih.gov/REST/rxcui/2200732/status.json",
+        "response": {
+          "_http": 404
+        }
+      },
+      "verified_live_candidates": [
+        {
+          "query": "semaglutide",
+          "rxcui": "1991302",
+          "name": "semaglutide",
+          "tty": "IN",
+          "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1991302/properties.json"
+        }
+      ]
+    },
+    {
+      "drug_id": "drug.rosuvastatin",
+      "name_en": "Rosuvastatin",
+      "name_zh": "瑞舒伐他汀",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "301542",
+      "stored_rxnorm_live": {
+        "rxcui": "301542",
+        "name": "rosuvastatin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/301542/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "d58f1f63-4bb6-413c-9730-ded3e8078618",
+      "dailymed_label_title": "ROSUVASTATIN CALCIUM tablet, film coated",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.diltiazem",
+      "name_en": "Diltiazem",
+      "name_zh": "地爾硫卓",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "3443",
+      "stored_rxnorm_live": {
+        "rxcui": "3443",
+        "name": "diltiazem",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3443/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "196fc367-330e-4d15-b1d6-084ad3f97ae7",
+      "dailymed_label_title": "DILTIAZEM HYDROCHLORIDE tablet [ScieGen Pharmaceuticals, Inc.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.atenolol",
+      "name_en": "Atenolol",
+      "name_zh": "阿替洛爾",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "1202",
+      "stored_rxnorm_live": {
+        "rxcui": "1202",
+        "name": "atenolol",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/1202/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "4ca8dd77-cdac-41fe-a742-b1b32551203b",
+      "dailymed_label_title": "ATENOLOL tablet",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.carvedilol",
+      "name_en": "Carvedilol",
+      "name_zh": "卡維地洛",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "20352",
+      "stored_rxnorm_live": {
+        "rxcui": "20352",
+        "name": "carvedilol",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/20352/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "32098c09-7580-4975-a3e1-31b619c04c69",
+      "dailymed_label_title": "CARVEDILOL tablet, film coated [Zydus Pharmaceuticals USA Inc.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.letrozole",
+      "name_en": "Letrozole",
+      "name_zh": "萊翠唑",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "72965",
+      "stored_rxnorm_live": {
+        "rxcui": "72965",
+        "name": "letrozole",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/72965/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "63e54b62-a30d-4a56-9215-75e7a0b0bf02",
+      "dailymed_label_title": "LETROZOLE TABLET [BRECKENRIDGE PHARMACEUTICAL, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.clomiphene",
+      "name_en": "Clomiphene citrate",
+      "name_zh": "可洛米分(檸檬酸鹽)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "142431",
+      "stored_rxnorm_live": {
+        "rxcui": "142431",
+        "name": "clomiphene citrate",
+        "tty": "PIN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/142431/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "b56e04f0-490d-4f10-a0ed-31c288f4f4c5",
+      "dailymed_label_title": "CLOMIPHENE CITRATE TABLET [ANI PHARMACEUTICALS, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.metformin",
+      "name_en": "Metformin",
+      "name_zh": "二甲雙胍(美福明)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "235743",
+      "stored_rxnorm_live": {
+        "rxcui": "235743",
+        "name": "metformin hydrochloride",
+        "tty": "PIN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/235743/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+      "dailymed_label_title": "METFORMIN HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.progesterone",
+      "name_en": "Progesterone (oral micronized)",
+      "name_zh": "黃體素(口服微粒化)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "8727",
+      "stored_rxnorm_live": {
+        "rxcui": "8727",
+        "name": "progesterone",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/8727/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "f392c6d9-1420-4735-aa01-f434da9b31b3",
+      "dailymed_label_title": "PROGESTERONE CAPSULE [NORTHSTAR RX LLC]",
+      "dailymed_title_matches_name_en": false
+    },
+    {
+      "drug_id": "drug.estradiol",
+      "name_en": "Estradiol (oral micronized)",
+      "name_zh": "雌二醇(口服微粒化)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "24395",
+      "stored_rxnorm_live": {
+        "rxcui": "24395",
+        "name": "estradiol valerate",
+        "tty": "PIN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/24395/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b",
+      "dailymed_label_title": "ESTRADIOL TABLET [A-S MEDICATION SOLUTIONS]",
+      "dailymed_title_matches_name_en": false
+    },
+    {
+      "drug_id": "drug.zolpidem",
+      "name_en": "Zolpidem",
+      "name_zh": "唑吡坦",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "39993",
+      "stored_rxnorm_live": {
+        "rxcui": "39993",
+        "name": "zolpidem",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/39993/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "413b6f65-101e-e2cf-0802-711d080b851b",
+      "dailymed_label_title": "ZOLPIDEM TARTRATE TABLET [BRYANT RANCH PREPACK]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.lorazepam",
+      "name_en": "Lorazepam",
+      "name_zh": "勞拉西泮",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "6470",
+      "stored_rxnorm_live": {
+        "rxcui": "6470",
+        "name": "lorazepam",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/6470/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "6c5356b1-c199-49ad-bb00-fd67c6691f74",
+      "dailymed_label_title": "LORAZEPAM TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.alprazolam",
+      "name_en": "Alprazolam",
+      "name_zh": "阿普唑侖",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "596",
+      "stored_rxnorm_live": {
+        "rxcui": "596",
+        "name": "alprazolam",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/596/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "0cf8b567-201b-44fa-8fd3-c74023aff44f",
+      "dailymed_label_title": "ALPRAZOLAM TABLET [CLINICAL SOLUTIONS WHOLESALE, LLC]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.sertraline",
+      "name_en": "Sertraline",
+      "name_zh": "舍曲林",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "155137",
+      "stored_rxnorm_live": {
+        "rxcui": "155137",
+        "name": "sertraline hydrochloride",
+        "tty": "PIN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/155137/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "52c88667-c67e-4d42-b319-afb354713b1e",
+      "dailymed_label_title": "SERTRALINE HYDROCHLORIDE TABLET [PD-RX PHARMACEUTICALS, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.escitalopram",
+      "name_en": "Escitalopram",
+      "name_zh": "艾司西酞普蘭",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "321988",
+      "stored_rxnorm_live": {
+        "rxcui": "321988",
+        "name": "escitalopram",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/321988/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "2db02476-325f-ee47-a7e5-b5aed56c364c",
+      "dailymed_label_title": "ESCITALOPRAM (ESCITALOPRAM OXALATE) TABLET, FILM COATED [JUBILANT CADISTA PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.trazodone",
+      "name_en": "Trazodone",
+      "name_zh": "曲唑酮",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "10737",
+      "stored_rxnorm_live": {
+        "rxcui": "10737",
+        "name": "trazodone",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/10737/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "1f74b23d-f2eb-4c18-a583-d608b7713694",
+      "dailymed_label_title": "TRAZODONE HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.ibuprofen",
+      "name_en": "Ibuprofen",
+      "name_zh": "布洛芬",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "5640",
+      "stored_rxnorm_live": {
+        "rxcui": "5640",
+        "name": "ibuprofen",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/5640/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "3a38add6-a114-4e18-836c-3bfc727db231",
+      "dailymed_label_title": "IBUPROFEN TABLET, FILM COATED [PD-RX PHARMACEUTICALS, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.naproxen",
+      "name_en": "Naproxen",
+      "name_zh": "萘普生",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "7258",
+      "stored_rxnorm_live": {
+        "rxcui": "7258",
+        "name": "naproxen",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/7258/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "88a548d1-97c0-46d0-825a-75ef689d6470",
+      "dailymed_label_title": "NAPROXEN TABLET [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.acetaminophen",
+      "name_en": "Acetaminophen",
+      "name_zh": "乙醯胺酚(對乙醯胺基酚)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "161",
+      "stored_rxnorm_live": {
+        "rxcui": "161",
+        "name": "acetaminophen",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/161/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+      "dailymed_label_title": "Timely Extra Strength Acetaminophen 500 mg Gelcaps [TIME CAP LABORATORIES, INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.cyclobenzaprine",
+      "name_en": "Cyclobenzaprine",
+      "name_zh": "環苯扎林",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "21949",
+      "stored_rxnorm_live": {
+        "rxcui": "21949",
+        "name": "cyclobenzaprine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/21949/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+      "dailymed_label_title": "CYCLOBENZAPRINE HYDROCHLORIDE TABLET, FILM COATED [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.celecoxib",
+      "name_en": "Celecoxib",
+      "name_zh": "希樂葆(塞來昔布)",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "140587",
+      "stored_rxnorm_live": {
+        "rxcui": "140587",
+        "name": "celecoxib",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/140587/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+      "dailymed_label_title": "CELECOXIB CAPSULE [A-S MEDICATION SOLUTIONS]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.omeprazole",
+      "name_en": "Omeprazole",
+      "name_zh": "奧美拉唑",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "283742",
+      "stored_rxnorm_live": {
+        "rxcui": "283742",
+        "name": "esomeprazole",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/283742/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "ded0df8b-1813-4595-ac2b-5499704bfd48",
+      "dailymed_label_title": "OMEPRAZOLE CAPSULE, DELAYED RELEASE [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.pantoprazole",
+      "name_en": "Pantoprazole",
+      "name_zh": "泮托拉唑",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "40790",
+      "stored_rxnorm_live": {
+        "rxcui": "40790",
+        "name": "pantoprazole",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/40790/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "76e1839b-7462-4344-b319-001a5f57d67a",
+      "dailymed_label_title": "PANTOPRAZOLE SODIUM TABLET, DELAYED RELEASE [REMEDYREPACK INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.ondansetron",
+      "name_en": "Ondansetron",
+      "name_zh": "昂丹司瓊",
+      "source_branch": "origin/main",
+      "stored_rxnorm_rxcui": "203148",
+      "stored_rxnorm_live": {
+        "rxcui": "203148",
+        "name": "ondansetron hydrochloride",
+        "tty": "PIN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/203148/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "2a30d534-4607-4882-865e-56d2364acaad",
+      "dailymed_label_title": "ONDANSETRON HYDROCHLORIDE TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.oxycodone",
+      "name_en": "Oxycodone",
+      "name_zh": "羥考酮",
+      "source_branch": "origin/codex/pharm-recall (PR #137)",
+      "stored_rxnorm_rxcui": "7804",
+      "stored_rxnorm_live": {
+        "rxcui": "7804",
+        "name": "oxycodone",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/7804/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+      "dailymed_label_title": "ROXICODONE (OXYCODONE HYDROCHLORIDE) TABLET [SPECGX LLC]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.insulin_glargine",
+      "name_en": "Insulin glargine",
+      "name_zh": "甘精胰島素",
+      "source_branch": "origin/codex/pharm-recall (PR #137)",
+      "stored_rxnorm_rxcui": "274783",
+      "stored_rxnorm_live": {
+        "rxcui": "274783",
+        "name": "insulin glargine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/274783/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "d5e07a0c-7e14-4756-9152-9fea485d654a",
+      "dailymed_label_title": "LANTUS (INSULIN GLARGINE) INJECTION, SOLUTION LANTUS SOLOSTAR (INSULIN GLARGINE) INJECTION, SOLUTION [SANOFI-AVENTIS U.S. LLC]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.valsartan",
+      "name_en": "Valsartan",
+      "name_zh": "纈沙坦",
+      "source_branch": "origin/antigravity/pharm-sol-b01-20261216",
+      "stored_rxnorm_rxcui": "69749",
+      "stored_rxnorm_live": {
+        "rxcui": "69749",
+        "name": "valsartan",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/69749/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "5ddba454-f3e6-43c2-a7a6-58365d297213",
+      "dailymed_label_title": "DIOVAN (VALSARTAN) TABLET [NOVARTIS PHARMACEUTICALS CORPORATION]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.simvastatin",
+      "name_en": "Simvastatin",
+      "name_zh": "辛伐他汀",
+      "source_branch": "origin/antigravity/pharm-sol-b01-20261216",
+      "stored_rxnorm_rxcui": "36567",
+      "stored_rxnorm_live": {
+        "rxcui": "36567",
+        "name": "simvastatin",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/36567/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+      "dailymed_label_title": "ZOCOR (SIMVASTATIN) TABLET, FILM COATED [ORGANON LLC]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.fluoxetine",
+      "name_en": "Fluoxetine",
+      "name_zh": "氟西汀",
+      "source_branch": "origin/antigravity/pharm-sol-b01-20261216",
+      "stored_rxnorm_rxcui": "4493",
+      "stored_rxnorm_live": {
+        "rxcui": "4493",
+        "name": "fluoxetine",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/4493/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "c88f33ed-6dfb-4c5e-bc01-d8e36dd97299",
+      "dailymed_label_title": "PROZAC (FLUOXETINE HYDROCHLORIDE) CAPSULE [DISTA PRODUCTS COMPANY]",
+      "dailymed_title_matches_name_en": true
+    },
+    {
+      "drug_id": "drug.diclofenac",
+      "name_en": "Diclofenac",
+      "name_zh": "雙氯芬酸",
+      "source_branch": "origin/antigravity/pharm-sol-b01-20261216",
+      "stored_rxnorm_rxcui": "3355",
+      "stored_rxnorm_live": {
+        "rxcui": "3355",
+        "name": "diclofenac",
+        "tty": "IN",
+        "properties_url": "https://rxnav.nlm.nih.gov/REST/rxcui/3355/properties.json"
+      },
+      "rxnorm_status": "OK",
+      "rxnorm_candidates": null,
+      "dailymed_setid": "363764a0-e0a8-3e3f-e063-6294a90ad672",
+      "dailymed_label_title": "DICLOFENAC SODIUM DELAYED RELEASE (DICLOFENAC SODIUM) TABLET, DELAYED RELEASE [CARLSBAD TECHNOLOGY, INC.]",
+      "dailymed_title_matches_name_en": true
+    }
+  ]
+}
