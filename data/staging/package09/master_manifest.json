@@ -1,0 +1,61 @@
+{
+  "schema_version": "p09_master_manifest_v1",
+  "package_id": "package09",
+  "content_version": "1.0.0",
+  "title": "AcuTing OS Package 09 — Global Localization Integrity Audit & Repair Blueprint",
+  "dispatch": "Ting Accelerated Workstream B -> Antigravity (2026-12-16)",
+  "branch": "antigravity/p09-global-localization-audit-20261216",
+  "base_main_commit": "d897565f",
+  "generated_at": "2026-12-16",
+  "review_status": "REVIEW_ONLY",
+  "authorization_status": "Research audit, machine-readable localization inventory, repair blueprint, and executable acceptance tests ONLY. Zero frozen UI or canonical files modified; pending SOL/Claude/Codex/Ting review.",
+  "boundary_compliance": {
+    "ui_freeze_respected": true,
+    "canonical_data_modified": false,
+    "generated_files_modified": false,
+    "handoff_ownership_respected_no_antigravity_handoff_write": true,
+    "real_patient_phi_included": false,
+    "duplicate_markdown_reports_created": false
+  },
+  "deliverables": [
+    {
+      "file": "data/staging/package09/global_localization_inventory.json",
+      "bytes": 179172,
+      "sha256": "e685450426969a2bd37b1bad348127d1f5e5bcba0b40e467d59cde9fbad774a5"
+    },
+    {
+      "file": "data/staging/package09/localization_repair_candidates.json",
+      "bytes": 29341,
+      "sha256": "fb4faba63e95b3331187609547df7fd09a8a0fd6c1f6ec0b5b8d9da1d1af50b6"
+    },
+    {
+      "file": "data/staging/package09/run_localization_acceptance_tests.mjs",
+      "bytes": 4998,
+      "sha256": "ce2c0c4f98365a0ad2a50a13a6883ff2995682b09f861b7bcca738b7fd93c50e",
+      "command": "node data/staging/package09/run_localization_acceptance_tests.mjs"
+    }
+  ],
+  "measured_denominators": {
+    "ui_files_scanned": 43,
+    "ui_files_with_lang_switch": 5,
+    "ui_files_without_lang_switch": 38,
+    "ui_zh_only_line_hits": 2399,
+    "ui_en_only_control_line_hits": 215,
+    "ui_fallback_operator_traps": 111,
+    "ui_control_findings_total": 913,
+    "canonical_data_files_scanned": 59,
+    "canonical_records_scanned": 8956,
+    "data_missing_en_has_zh_cells": 4152,
+    "data_missing_zh_has_en_cells": 476,
+    "data_en_with_cjk_cells": 113,
+    "data_zh_without_cjk_cells": 399,
+    "data_array_length_mismatch_cells": 1333,
+    "high_priority_data_gap_groups": 15,
+    "validate_encoding_baseline_items_mapped": 43
+  },
+  "acceptance_tests": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  }
+}

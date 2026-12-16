@@ -1,0 +1,5369 @@
+{
+  "schema_version": "p09_global_localization_inventory_v1",
+  "package_id": "package09",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "d897565f",
+  "review_status": "REVIEW_ONLY",
+  "summary": {
+    "ui_files_scanned": 43,
+    "ui_files_with_lang_switch": 5,
+    "ui_files_without_lang_switch": 38,
+    "ui_zh_only_line_hits": 2399,
+    "ui_en_only_control_line_hits": 215,
+    "ui_fallback_operator_traps": 111,
+    "ui_control_findings_total": 913,
+    "canonical_data_files_scanned": 59,
+    "canonical_records_scanned": 8956,
+    "data_missing_en_has_zh_cells": 4152,
+    "data_missing_zh_has_en_cells": 476,
+    "data_en_with_cjk_cells": 113,
+    "data_zh_without_cjk_cells": 399,
+    "data_array_length_mismatch_cells": 1333,
+    "high_priority_data_gap_groups": 15,
+    "validate_encoding_baseline_items_mapped": 43
+  },
+  "avs_patient_language_independence_audit": {
+    "file": "js/avs.js",
+    "has_patient_language_selector_independent_of_app_lang": false,
+    "reads_global_app_lang": false,
+    "zh_only_hits": 25,
+    "finding": "Check whether AVS output language is decoupled from global app UI display language; Package 08 Rev 3 contract requires explicit independent patient_preferred_language."
+  },
+  "ui_surface_inventory": [
+    {
+      "file": "index.html",
+      "surface": "navigation_dashboard_search",
+      "line_count": 1449,
+      "uses_lang_mode_switch": true,
+      "zh_only_ui_line_hits": 228,
+      "en_only_control_line_hits": 104,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 27,
+          "snippet": "<a href=\"#ws/home\" data-mode-text data-bilingual=\"今日\" data-english=\"Today\">今日</a>"
+        },
+        {
+          "line": 28,
+          "snippet": "<a href=\"#ws/cases\" data-mode-text data-bilingual=\"臨床\" data-english=\"Clinical\">臨床</a>"
+        },
+        {
+          "line": 29,
+          "snippet": "<a href=\"#ws/acu\" data-mode-text data-bilingual=\"知識\" data-english=\"Knowledge\">知識</a>"
+        },
+        {
+          "line": 30,
+          "snippet": "<a href=\"#ws/outreach\" data-mode-text data-bilingual=\"義診\" data-english=\"Outreach\">義診</a>"
+        },
+        {
+          "line": 31,
+          "snippet": "<a href=\"#ws/learn\" data-mode-text data-bilingual=\"學習\" data-english=\"Learning\">學習</a>"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 8,
+          "snippet": "<title>AcuTing OS</title>"
+        },
+        {
+          "line": 23,
+          "snippet": "<p class=\"eyebrow\">Ocean Flow</p>"
+        },
+        {
+          "line": 24,
+          "snippet": "<h1>AcuTing OS</h1>"
+        },
+        {
+          "line": 78,
+          "snippet": "<button id=\"modeEnglishBtn\" class=\"ghost\" type=\"button\">Public EN</button>"
+        },
+        {
+          "line": 147,
+          "snippet": "<section class=\"database-health\" data-workspace=\"quality\" id=\"databaseHealth\" aria-label=\"Database health and completion tracking\">"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "app.js",
+      "surface": "navigation_dashboard_search",
+      "line_count": 15253,
+      "uses_lang_mode_switch": true,
+      "zh_only_ui_line_hits": 873,
+      "en_only_control_line_hits": 69,
+      "fallback_operator_traps": 43,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 26,
+          "snippet": "if (trimmed.includes('原穴')) { badgeClass = 'badge-yuan'; label = isEn ? 'Yuan-Source' : trimmed; }"
+        },
+        {
+          "line": 27,
+          "snippet": "else if (trimmed.includes('合穴')) { badgeClass = 'badge-he'; label = isEn ? 'He-Sea' : trimmed; }"
+        },
+        {
+          "line": 33,
+          "snippet": "else if (trimmed.includes('絡穴')) { badgeClass = 'badge-luo'; label = isEn ? 'Luo-Connecting' : trimmed; }"
+        },
+        {
+          "line": 34,
+          "snippet": "else if (trimmed.includes('郄穴')) { badgeClass = 'badge-xi'; label = isEn ? 'Xi-Cleft' : trimmed; }"
+        },
+        {
+          "line": 35,
+          "snippet": "else if (trimmed.includes('井穴')) { badgeClass = 'badge-jing'; label = isEn ? 'Jing-Well' : trimmed; }"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 74,
+          "snippet": "const caseListFilters = { highlight: \"all\", category: \"\", clinic: \"all\", stage: \"all\", recentDays: \"\", flagged: false, undated: false, untag"
+        },
+        {
+          "line": 83,
+          "snippet": "let autoLinkOpen = false, autoLinkBackedUp = false, autoLinkChecked = false, autoLinkResult = \"\", autoLinkError = \"\";"
+        },
+        {
+          "line": 580,
+          "snippet": "const cleanCautions = (record.contraindications || []).filter(c => !c.includes(\"Draft index record\"));"
+        },
+        {
+          "line": 1853,
+          "snippet": "if (!raw) { hint.textContent = \"\"; hint.className = \"onset-hint\"; return; }"
+        },
+        {
+          "line": 1951,
+          "snippet": "autoLinkResult = \"\"; autoLinkError = \"\"; autoLinkChecked = false;"
+        }
+      ],
+      "sample_fallback_traps": [
+        {
+          "line": 585,
+          "snippet": "nameZh: record.name_zh || record.name_en,"
+        },
+        {
+          "line": 589,
+          "snippet": "region: `${record.zone_zh || record.zone_en} · ${record.region_zh || record.region_en}`,"
+        },
+        {
+          "line": 1450,
+          "snippet": "if (key === \"symptoms\") return { id: rec.id, name: rec.name_zh || rec.name_en || \"\" };"
+        },
+        {
+          "line": 1511,
+          "snippet": "grItem(\"formula\", modeText(\"方劑\", \"Formula\"), \"\", `${f.name_zh || f.name_en || f.id}`,"
+        },
+        {
+          "line": 1514,
+          "snippet": "grItem(\"herb\", modeText(\"中藥\", \"Herb\"), \"\", `${h.name_zh || h.name_en || h.id}`,"
+        }
+      ]
+    },
+    {
+      "file": "js/acu-sets.js",
+      "surface": "acupoints_meridians",
+      "line_count": 124,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 0,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "LOW",
+      "sample_zh_only_lines": [],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/auto-link.js",
+      "surface": "acupoints_meridians",
+      "line_count": 328,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 8,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 22,
+          "snippet": "const zhKey = (s) => str(s).replace(/[\\s(（].*$/, \"\").replace(/穴$/, \"\").trim();"
+        },
+        {
+          "line": 58,
+          "snippet": "{ m: \"M-HN-14\", ex: [\"EX-HN8\"], pdf: 9, names: [\"鼻通\", \"Bitong\"] },"
+        },
+        {
+          "line": 64,
+          "snippet": "{ m: \"M-BW-12\", ex: [\"EX-B3\"], names: [\"胰俞\", \"Yishu\"] },"
+        },
+        {
+          "line": 75,
+          "snippet": "{ m: \"M-UE-24\", ex: [\"EX-UE8\"], names: [\"落枕穴\", \"Luozhen\"] },"
+        },
+        {
+          "line": 81,
+          "snippet": "\"M-BW-17\": \"EX-B12 坐骨:AD 頁面正文是 N-BW-17,只有搜尋標題顯示 M-BW-17 —— 來源自相矛盾,不連\","
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/avs.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 643,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 25,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 356,
+          "snippet": "? `<table><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${meds.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.dose) || \"—\"}</td><td>${esc(r."
+        },
+        {
+          "line": 368,
+          "snippet": "\"症狀明顯加重、或出現新的劇烈疼痛\","
+        },
+        {
+          "line": 369,
+          "snippet": "\"發燒、持續頭暈、異常出血或瘀腫擴大\","
+        },
+        {
+          "line": 370,
+          "snippet": "\"服用調理品後噁心、皮疹或任何過敏反應\""
+        },
+        {
+          "line": 383,
+          "snippet": "<div class=\"date\">日期:${esc(visitDate)}${Number(snapshot.version) > 1 ? `　<span class=\"version\">(更正版 v${esc(snapshot.version)})</span>` : \"\"}"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/care-draft.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 642,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 115,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 61,
+          "snippet": "return `〔缺:${careItem} — ${field}〕`;"
+        },
+        {
+          "line": 78,
+          "snippet": "{ id: \"K1\", label: \"電話號碼 phone\", re: /(?:\\+?\\d{1,2}[\\s.-]?)?\\(?\\d{3}\\)?[\\s.-]\\d{3}[\\s.-]\\d{4}\\b/g },"
+        },
+        {
+          "line": 80,
+          "snippet": "{ id: \"K3\", label: \"社會安全號碼 SSN\", re: /\\b\\d{3}-\\d{2}-\\d{4}\\b/g },"
+        },
+        {
+          "line": 81,
+          "snippet": "{ id: \"K5\", label: \"病歷號/保險號 MRN\", re: /\\b(?:MRN|Member\\s*ID|Policy\\s*(?:No|Number|#)|Chart\\s*(?:No|#)|病歷號碼|病歷編號|病歷號|健保卡號)\\s*[:：#]?\\s*[A-Za-z"
+        },
+        {
+          "line": 82,
+          "snippet": "{ id: \"K6\", label: \"疑似姓名 probable name\", re: /(?:\\b(?:Mr|Mrs|Ms|Miss|Dr)\\.?\\s+[A-Z][a-z]{1,20}\\b)|(?:[一-鿿]{1,3}(?:先生|女士|小姐|太太))/g },"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 588,
+          "snippet": "const parts = notes.filter((n) => has(n.plan)).map((n) => `${n.visitDate || n.id}: ${n.plan}`);"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/case-compare-ui.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 110,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 6,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 12,
+          "snippet": "const labels = {points:\"Acupoints · 穴位\",formulas:\"Formulas · 方劑\",herbs:\"Herbs · 中藥\",patterns:\"Patterns · 證型\",conditions:\"Conditions · 病症\",mo"
+        },
+        {
+          "line": 20,
+          "snippet": "const noRecord = \"Not documented · 未記載\";"
+        },
+        {
+          "line": 47,
+          "snippet": "<details><summary>${row.matched.length} matching visits · 符合就診</summary><ul>${row.matched.map((visit)=>`<li>${escapeHtml(visit.visitDate || "
+        },
+        {
+          "line": 58,
+          "snippet": "<div class=\"cc-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Case comparison 病例並列比較\"><table class=\"cc-table\"><thead><tr><th scope=\"col\""
+        },
+        {
+          "line": 59,
+          "snippet": "${row(\"Setting · 場域\", (c)=>display(c.clinicSite))}"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 35,
+          "snippet": "panel.querySelector(`#cc-list-${key}`).innerHTML = [...choices[key]].sort().map((value) => `<option value=\"${escapeAttribute(value)}\"></opti"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/case-compare.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 128,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 2,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 21,
+          "snippet": "if (!L) throw new Error(\"需要 AcuTingPracticeAudit.visitLinks(篩選與月審必須同一套規則)\");"
+        },
+        {
+          "line": 110,
+          "snippet": "if (ids.length < 2 || ids.length > 4) throw new Error(\"並列比較要 2 到 4 個病例\");"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/case-learning.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 368,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 56,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 80,
+          "snippet": "throw new Error(`學習層形狀不對(需要 { version: ${VERSION}, notes: {} })`);"
+        },
+        {
+          "line": 88,
+          "snippet": "if (typeof v === \"number\" && path[path.length - 1] !== \"setIndex\") out.push(`${path.join(\".\")} 是數字 —— 學習層不收數字信心度,support 只用 ${SUPPORT.join(\""
+        },
+        {
+          "line": 90,
+          "snippet": "if ([\"en\", \"zh\"].includes(path[path.length - 1]) && CONFIDENCE_TEXT.some((re) => re.test(v))) out.push(`${path.join(\".\")} 寫了數字信心度(例「信心 80%」)"
+        },
+        {
+          "line": 93,
+          "snippet": "if (CONFIDENCE_KEY.test(k)) out.push(`${path.concat(k).join(\".\")}:學習層不收數字信心度 / 分數欄位`);   "
+        },
+        {
+          "line": 109,
+          "snippet": "const at = `第 ${Number.isInteger(i) ? i + 1 : \"?\"} 項`;"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 53,
+          "snippet": "const nonEmpty = (v) => typeof v === \"string\" ? v.trim() !== \"\" : Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined && v !== \""
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/case-search.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 521,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 27,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 88,
+          "snippet": "const ETHNICITY_LETTERS = { A: \"亞洲 Asian\", B: \"黑人 Black\", W: \"白人 White\", M: \"墨西哥 Mexican / Latino\" };"
+        },
+        {
+          "line": 231,
+          "snippet": "[\"chiefComplaint\", \"主訴\"], [\"caseCategory\", \"類別\"], [\"westernConditions\", \"西醫診斷\"], [\"easternDiseases\", \"中醫病名\"],"
+        },
+        {
+          "line": 232,
+          "snippet": "[\"tcmPatterns\", \"證型\"], [\"safetyFlags\", \"紅旗\"], [\"historyPresent\", \"現病史\"], [\"currentMeds\", \"目前用藥\"], [\"summary\", \"摘要\"],"
+        },
+        {
+          "line": 235,
+          "snippet": "[\"pointsUsed\", \"用穴\"], [\"acupointLinks\", \"用穴\"], [\"formulaHerbs\", \"方藥\"], [\"formulaLinks\", \"方劑\"], [\"herbLinks\", \"中藥\"],"
+        },
+        {
+          "line": 237,
+          "snippet": "[\"treatmentPrinciple\", \"治法\"], [\"pathomechanism\", \"病機\"], [\"tongueBody\", \"舌\"], [\"tongueCoating\", \"苔\"], [\"pulse\", \"脈\"],"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/clinical-brief-ui.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 467,
+      "uses_lang_mode_switch": true,
+      "zh_only_ui_line_hits": 43,
+      "en_only_control_line_hits": 3,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 30,
+          "snippet": "recorded: [\"Record\", \"原記\"],"
+        },
+        {
+          "line": 31,
+          "snippet": "ai_learning: [\"AI learning\", \"AI 學習\"],"
+        },
+        {
+          "line": 32,
+          "snippet": "preceptor_teaching: [\"Teaching\", \"督導教學\"],"
+        },
+        {
+          "line": 138,
+          "snippet": "if (reading.text.length <= 360) return row(\"Symptoms\", \"症狀\", reading.text);"
+        },
+        {
+          "line": 141,
+          "snippet": "return `<div class=\"cb-row\"><dt>${label(\"Symptoms\", \"症狀\")}</dt><dd>"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 155,
+          "snippet": "<ul>${evidence.map((a) => `<li>${esc([a.label || a.text, a.source, a.snippet].filter(Boolean).join(\" · \"))}</li>`).join(\"\")}</ul></details>`"
+        },
+        {
+          "line": 210,
+          "snippet": "${title && !compact ? `<h5>${label(...title)}${entry.section === \"acu.set\" && Number.isInteger(entry.setIndex) ? ` · ${esc(entry.setIndex)}`"
+        },
+        {
+          "line": 272,
+          "snippet": "? `<a class=\"note-term-link\" href=\"#point/${esc(encodeURIComponent(point.code))}\" title=\"${esc(point.code)}\">${esc(point.raw)}${name ? ` <sp"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/clinical-sqlite-backend.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 554,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 67,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 76,
+          "snippet": "throw new Error(\"SQLite 服務有回應但讀不到資料(HTTP \" + r.status + (r.error ? \",  \" + r.error : \"\") + \")。\" +"
+        },
+        {
+          "line": 77,
+          "snippet": "\"已進入唯讀保護 —— 重新載入本頁;若持續,看服務視窗印的錯誤。\");"
+        },
+        {
+          "line": 80,
+          "snippet": "try { j = JSON.parse(r.text); } catch (_) { throw new Error(\"SQLite 服務回了不是 JSON 的內容,拒絕載入(唯讀保護)。\"); }"
+        },
+        {
+          "line": 82,
+          "snippet": "throw new Error(\"SQLite 服務快照形狀不對,拒絕載入(唯讀保護)。\");"
+        },
+        {
+          "line": 96,
+          "snippet": "return new Error(\"SQLite 服務沒有回應 —— 這次\" + what + \"**沒有**寫入。\\n\" +"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 415,
+          "snippet": "el.textContent = (cloud ? \"☁ D1\" : \"🗄 SQLite\") + \" · \" + (st.db || \"\") + \" · rev \" + st.revision +"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/clinical-store.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 1090,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 4,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 98,
+          "snippet": "return `unparseable JSON, ${bytes} char(s) present (內容不轉述,避免病歷資料出現在錯誤訊息)`;"
+        },
+        {
+          "line": 1039,
+          "snippet": "const ok = stashConflict(cases, \"另一個分頁在本分頁載入之後寫入過\");"
+        },
+        {
+          "line": 1042,
+          "snippet": "`本分頁的內容${ok ? `已備份到病例儲存的 \"${CONFLICT_BACKUP_KEY}\"(沒有遺失;這個分頁用的是 localStorage 就在 localStorage,用雲端就在雲端)` : \"**備份也失敗了**(配額滿或服務沒回應?)\"}。\\n` +"
+        },
+        {
+          "line": 1043,
+          "snippet": "`做法:先在另一個分頁按「匯出病例」備份,再重新載入本頁。`);"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/cloud-mirror.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 197,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 3,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 124,
+          "snippet": "catch (e) { return { value: loc.value, mode: \"cloud-down\", error: \"雲端讀不到(\" + String((e && e.message) || e).split(\"\\n\")[0] + \")\" }; }"
+        },
+        {
+          "line": 130,
+          "snippet": "return { value: loc.value, mode: \"cloud-down\", error: \"雲端那份讀不懂(\" + String((e && e.message) || e) + \"),不會覆蓋它\", cloudUnreadable: true };"
+        },
+        {
+          "line": 142,
+          "snippet": "result = { value: merged, mode: \"cloud-down\", error: \"雲端沒存到(\" + String((e && e.message) || e).split(\"\\n\")[0] + \"),這台裝置留著副本,下次自動補上\" };"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/deep-study.js",
+      "surface": "board_exam_learning_quiz",
+      "line_count": 111,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 12,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 22,
+          "snippet": "[\"reflectionWhatWorked\", \"哪些有效\"],"
+        },
+        {
+          "line": 23,
+          "snippet": "[\"reflectionWhatDidNotWork\", \"哪些沒效\"],"
+        },
+        {
+          "line": 24,
+          "snippet": "[\"reflectionWhatChanged\", \"病人身上變了什麼\"],"
+        },
+        {
+          "line": 25,
+          "snippet": "[\"reflectionWhatSurprised\", \"哪裡出乎意料\"],"
+        },
+        {
+          "line": 26,
+          "snippet": "[\"reflectionWhatToAdjust\", \"下次會怎麼改\"],"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/exam-check.js",
+      "surface": "physical_examination",
+      "line_count": 268,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 14,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 28,
+          "snippet": "referralUnverified: \"轉診條件未查證:這張檢查卡的來源沒有寫陽性之後怎麼做\","
+        },
+        {
+          "line": 29,
+          "snippet": "tierNotStated: \"分級:來源沒有寫轉介時效,不代填\","
+        },
+        {
+          "line": 30,
+          "snippet": "unknownExam: \"⃠ 知識庫找不到這個檢查\","
+        },
+        {
+          "line": 31,
+          "snippet": "unknownSource: \"⃠ 來源表找不到\","
+        },
+        {
+          "line": 32,
+          "snippet": "viaText: \"文字提到\","
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 71,
+          "snippet": "if (!s) return { id: srcId, missing: true, label: `${TEXT.unknownSource} ${srcId}`, url: \"\" };"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/fonts.js",
+      "surface": "navigation_dashboard_search",
+      "line_count": 54,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 0,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "LOW",
+      "sample_zh_only_lines": [],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/herb-dose.js",
+      "surface": "herbs_formulas_pharmacology",
+      "line_count": 106,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 17,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 65,
+          "snippet": "if (SAFETY_HOLD_IDS.includes(record.id)) return held(\"具名列管(SAFETY_HOLD)\");"
+        },
+        {
+          "line": 67,
+          "snippet": "if (!flags) return held(\"整形紀錄沒有旗標\");"
+        },
+        {
+          "line": 68,
+          "snippet": "if (dn.no_new_numbers !== true) return held(\"整形紀錄沒有聲明「未新增數字」\");"
+        },
+        {
+          "line": 69,
+          "snippet": "if (flags.route_contradiction) return held(\"給法矛盾\");"
+        },
+        {
+          "line": 70,
+          "snippet": "if (flags.magnitude_suspicious) return held(\"量級可疑\");"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 46,
+          "snippet": "if (/americandragon/i.test(a)) return { label: \"American Dragon\", url: /^https?:\\/\\//.test(a) ? a : \"\" };"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/herb-inventory-ui.js",
+      "surface": "herbs_formulas_pharmacology",
+      "line_count": 930,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 117,
+      "en_only_control_line_hits": 6,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 44,
+          "snippet": "msg = r.ok ? { text: okText || \"已存\", ok: true } : { text: r.message, ok: false };"
+        },
+        {
+          "line": 47,
+          "snippet": "const storeLabel = () => (backend() ? (backend().state && backend().state().backend === \"d1\" ? \"雲端(與病例同一本)\" : \"本機病例服務\") : \"這個瀏覽器(沒有雲端服務)\");"
+        },
+        {
+          "line": 51,
+          "snippet": "const originText = (p) => [p.madeIn ? `${p.madeIn}製` : \"\", p.origin ? `產地 ${p.origin}` : \"\", p.organic ? \"有機\" : \"\"].filter(Boolean).join(\" ·"
+        },
+        {
+          "line": 56,
+          "snippet": "return `<button type=\"button\" class=\"hi-kb\" data-hi-kb=\"${attr(kind)}|${attr(id)}\" title=\"打開${kind === \"formula\" ? \"方劑\" : \"中藥\"}卡\">${esc(text"
+        },
+        {
+          "line": 59,
+          "snippet": "return `${p.frequent ? `<span class=\"hi-star\" title=\"常用\">★</span> ` : \"\"}${esc(p.nameZh)}${p.organic ? ` <span class=\"hi-pill hi-ok\">有機</spa"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 174,
+          "snippet": "<button type=\"button\" data-hi-edit-product=\"${attr(p.id)}\" aria-expanded=\"${editingProduct === p.id}\">編輯品項</button>"
+        },
+        {
+          "line": 259,
+          "snippet": "<label class=\"hi-f\"><span>英文 / 拼音</span><input id=\"hiNEn\" placeholder=\"Dang Gui Shao Yao San\"></label>"
+        },
+        {
+          "line": 325,
+          "snippet": "return `<button type=\"button\" class=\"hi-pick\" data-hi-rx-pick=\"${attr(k)}\" aria-pressed=\"${k === rxPick}\"><span class=\"hi-name\">${label}</sp"
+        },
+        {
+          "line": 345,
+          "snippet": "${picked.length ? `<h3>${rxLens === \"patient\" ? `${esc(rxPick)} 的開藥時間軸` : `${esc(picked[0].condition)}:誰、開了什麼`}</h3>${summary}<div class=\"hi"
+        },
+        {
+          "line": 646,
+          "snippet": "[[\"hiKind\", \"kind\"], [\"hiSource\", \"source\"]].forEach(([id, k]) => el.querySelector(\"#\" + id)?.addEventListener(\"change\", (e) => { stockFilte"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/herb-inventory.js",
+      "surface": "herbs_formulas_pharmacology",
+      "line_count": 534,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 69,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 20,
+          "snippet": "const SOURCES = { taiwan: \"台灣帶回\", canada: \"加拿大\", baijia: \"百家中藥行\", us_online: \"美國網購\", other: \"其他\" };"
+        },
+        {
+          "line": 21,
+          "snippet": "const KINDS = { formula: \"方劑\", single: \"單味藥\" };"
+        },
+        {
+          "line": 22,
+          "snippet": "const FORMS = { granule: \"科中(濃縮顆粒)\", powder: \"濃縮散\", capsule: \"膠囊\", honeypill: \"蜜丸\", raw: \"水藥(飲片)\", other: \"其他\" };"
+        },
+        {
+          "line": 23,
+          "snippet": "const MADE_IN = [\"台灣\", \"美國\", \"中國\", \"加拿大\", \"日本\", \"韓國\", \"其他\"];"
+        },
+        {
+          "line": 26,
+          "snippet": "\"台灣科中\": [\"順天堂 Sun Ten\", \"勝昌 Sheng Chang\", \"莊松榮 Chuang Song Zong\", \"港香蘭 KPC\", \"科達\", \"明通 Ming Tong\", \"天明\", \"仙豐\"],"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/interaction-check.js",
+      "surface": "herbs_formulas_pharmacology",
+      "line_count": 312,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 20,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 5,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 27,
+          "snippet": "noCard: \"⃠ 未做安全檢查:知識庫沒有這張卡\","
+        },
+        {
+          "line": 28,
+          "snippet": "noAgentId: \"⃠ 未做安全檢查:這筆用藥沒有連到知識庫卡片\","
+        },
+        {
+          "line": 29,
+          "snippet": "noComposition: \"⃠ 此方沒有結構化組成,未比對\","
+        },
+        {
+          "line": 30,
+          "snippet": "notInKnowledge: \"⃠ 知識庫裡找不到這個項目,未比對\","
+        },
+        {
+          "line": 31,
+          "snippet": "tierAHeading: \"有記載的配對\","
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": [
+        {
+          "line": 49,
+          "snippet": "const nameOf = (r) => str(r && (r.name_zh || r.name_en || r.generic_name_en)).trim() || \"(卡片沒有名稱)\";"
+        },
+        {
+          "line": 108,
+          "snippet": "return l ? str(l.name_zh || l.name_en) : \"\";"
+        },
+        {
+          "line": 114,
+          "snippet": "return f ? str(f.name_zh || f.name_en) : \"\";"
+        },
+        {
+          "line": 258,
+          "snippet": "otherQuotes: notes.map((n) => str(n.note_zh || n.note_en).trim()).filter(Boolean),"
+        },
+        {
+          "line": 274,
+          "snippet": "id: str(rc.id), name: str(rc.name_zh || rc.name_en),"
+        }
+      ]
+    },
+    {
+      "file": "js/keep-typing.js",
+      "surface": "navigation_dashboard_search",
+      "line_count": 93,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 0,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "LOW",
+      "sample_zh_only_lines": [],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/knowledge.js",
+      "surface": "knowledge_cards_conditions_symptoms_patterns_points_herbs_pharm_exams",
+      "line_count": 4346,
+      "uses_lang_mode_switch": true,
+      "zh_only_ui_line_hits": 217,
+      "en_only_control_line_hits": 13,
+      "fallback_operator_traps": 58,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 54,
+          "snippet": "console.error(`AcuTing: ${ws} 清單第一次渲染失敗,下次進頁會重試`, e);"
+        },
+        {
+          "line": 152,
+          "snippet": "return `<div class=\"k-active-filter\">${esc(modeText(\"篩選中\", \"Filtering\"))} <strong>${esc(conceptLabel(activeConcept))}</strong>"
+        },
+        {
+          "line": 153,
+          "snippet": "<button type=\"button\" data-concept-clear>${esc(modeText(\"清除 Clear\", \"Clear\"))}</button></div>`;"
+        },
+        {
+          "line": 191,
+          "snippet": "title=\"顯示所有含此項目的方劑與中藥\">${esc(text)}</button>`;"
+        },
+        {
+          "line": 198,
+          "snippet": "block(\"現代病名\", \"Conditions\", groups.condition, \"is-condition\"),"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 383,
+          "snippet": "return ` class=\"k-entity-chip is-unresolved\" title=\"${esc(String(id))} — ${esc(whatZh)} / ${esc(whatEn)}\"`;"
+        },
+        {
+          "line": 666,
+          "snippet": "if (!items.length) return `<p class=\"k-detail-empty\">${esc(emptyText)}</p>`;"
+        },
+        {
+          "line": 690,
+          "snippet": "if (!z.length && !e.length) return `<p class=\"k-detail-empty\">${esc(emptyText)}</p>`;"
+        },
+        {
+          "line": 752,
+          "snippet": "return `<span class=\"k-relation-chip is-missing\" title=\"${esc(String(id))}\">${esc(label)}`"
+        },
+        {
+          "line": 911,
+          "snippet": "dialog.innerHTML = '<div id=\"knowledgeDetailContent\"></div>';"
+        }
+      ],
+      "sample_fallback_traps": [
+        {
+          "line": 525,
+          "snippet": "const keyPairsNote = usableText(contentMode === \"english\" ? (record.key_pairs_note_en || record.key_pairs_note_zh) : (record.key_pairs_note_"
+        },
+        {
+          "line": 1044,
+          "snippet": "? (record.clinical_manifestations_en || record.clinical_manifestations_zh)"
+        },
+        {
+          "line": 1045,
+          "snippet": ": (record.clinical_manifestations_zh || record.clinical_manifestations_en));"
+        },
+        {
+          "line": 1110,
+          "snippet": "[\"煎法 Preparation\", usableText(contentMode === \"english\" ? (record.preparation_en || record.preparation_zh) : (record.preparation_zh || recor"
+        },
+        {
+          "line": 1527,
+          "snippet": "const base = c ? (c.name_zh && c.name_en ? `${c.name_zh} / ${c.name_en}` : (c.name_zh || c.name_en)) : \"\";"
+        }
+      ]
+    },
+    {
+      "file": "js/learning-queue-ui.js",
+      "surface": "board_exam_learning_quiz",
+      "line_count": 219,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 18,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 49,
+          "snippet": "lastLoad = { mode: \"local\", error: String((err && err.message) || err), locked: \"本機副本讀不懂,唯讀保護中\" };"
+        },
+        {
+          "line": 55,
+          "snippet": "if (!M) throw new Error(\"同步模組沒有載入,這次沒有存\");"
+        },
+        {
+          "line": 61,
+          "snippet": "const whereText = () => lastLoad.mode === \"cloud\" ? \"存在雲端(跟病例同一本)\""
+        },
+        {
+          "line": 62,
+          "snippet": ": lastLoad.mode === \"cloud-down\" ? `雲端沒接上(${lastLoad.error || \"?\"}),先存在這台裝置,接上後自動補上去`"
+        },
+        {
+          "line": 63,
+          "snippet": ": \"存在這個瀏覽器\";"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 129,
+          "snippet": "${lastLoad.locked ? `<p class=\"lq-msg is-error\">${esc(lastLoad.locked)}</p>` : \"\"}"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/learning-queue.js",
+      "surface": "board_exam_learning_quiz",
+      "line_count": 212,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 6,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 37,
+          "snippet": "const REVISIT_VERDICTS = { no_change: \"無變化\", worsened: \"加重\" };"
+        },
+        {
+          "line": 71,
+          "snippet": "text: `這一診判定「${REVISIT_VERDICTS[v]}」:當時的辨證與處置,下次要不要調整?`,"
+        },
+        {
+          "line": 79,
+          "snippet": "out.push({ id: \"g:\" + key, kind: \"gap\", text: `知識庫找不到「${str(g.query)}」`,"
+        },
+        {
+          "line": 80,
+          "snippet": "detail: `${str(g.fieldLabel || g.fieldName)} · 記了 ${Number(g.count) || 1} 次`,"
+        },
+        {
+          "line": 98,
+          "snippet": "if (!p || typeof p !== \"object\" || !p.items || typeof p.items !== \"object\" || Array.isArray(p.items)) throw new Error(\"學習佇列的雲端資料形狀不對(缺少 item"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 81,
+          "snippet": "caseId: \"\", soapId: \"\", caseLabel: \"\", caseTitle: \"\", visitDate: str(g.lastLoggedAt).slice(0, 10), groupKey: \"g#\" + key });"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/monthly-journal-ui.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 266,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 35,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 21,
+          "snippet": "const catLabel = (k) => { const c = (S().CASE_CATEGORIES || {})[k]; return c ? `${c.icon} ${c.zh}` : \"未分類\"; };"
+        },
+        {
+          "line": 22,
+          "snippet": "const monthLabel = (m) => { const [y, mm] = m.split(\"-\"); return `${y} 年 ${Number(mm)} 月`; };"
+        },
+        {
+          "line": 33,
+          "snippet": "const storeLabel = () => (backend() ? (backend().state && backend().state().backend === \"d1\" ? \"雲端(與病例同一本)\" : \"本機病例服務\") : \"這個瀏覽器(沒有雲端服務)\");"
+        },
+        {
+          "line": 65,
+          "snippet": "<span class=\"mj-rtext\">${esc(r.text)}${r.carriedFrom ? ` <small>(從 ${esc(r.carriedFrom)} 帶過來)</small>` : \"\"}</span>"
+        },
+        {
+          "line": 67,
+          "snippet": "${r.status !== \"done\" ? (carried.has(r.text) ? `<small class=\"mj-ok\">已帶到這個月</small>` : `<button type=\"button\" class=\"ghost\" data-mj-carry=\"$"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 126,
+          "snippet": "return `<li><button type=\"button\" class=\"ghost\" data-mj-open=\"${attr(h.caseId)}\">${esc(caseName(cs))} ↗</button>${h.note ? `<div class=\"mj-p"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/monthly-journal.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 336,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 8,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 95,
+          "snippet": "if (!MONTH_RE.test(str(month))) throw new Error(\"月份格式要是 YYYY-MM:\" + month);"
+        },
+        {
+          "line": 130,
+          "snippet": "if (status && !STATUS_KEYS.includes(status)) throw new Error(\"提醒狀態只能是 \" + STATUS_KEYS.join(\" / \"));"
+        },
+        {
+          "line": 132,
+          "snippet": "if (!cur) throw new Error(month + \" 沒有月誌\");"
+        },
+        {
+          "line": 134,
+          "snippet": "if (i < 0) throw new Error(\"找不到這則提醒\");"
+        },
+        {
+          "line": 144,
+          "snippet": "if (!r) throw new Error(\"找不到這則提醒\");"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/notes.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 696,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 32,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 73,
+          "snippet": "throw new Error(`筆記庫無法解析(${raw.length} 個字元,內容不轉述)。已進入唯讀保護:在修好之前不會寫入,以免蓋掉還救得回來的原始資料。`);"
+        },
+        {
+          "line": 76,
+          "snippet": "throw new Error(\"筆記庫存在但形狀不對(缺少 notes)。已進入唯讀保護,不會寫入。\");"
+        },
+        {
+          "line": 113,
+          "snippet": "storeLocked = `雲端的筆記讀不懂,已進入唯讀保護(不會覆蓋它):${r.error}`;"
+        },
+        {
+          "line": 122,
+          "snippet": "if (store && store.__locked) throw new Error(storeLocked || \"筆記庫唯讀保護中\");"
+        },
+        {
+          "line": 137,
+          "snippet": "throw new Error(`筆記寫入失敗,資料尚未儲存:${err && err.message ? err.message : err}`);"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 145,
+          "snippet": "? `Saved on this device only — cloud not reached (${syncError || \"?\"}); it will be pushed automatically next time.`"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/outreach-ui.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 273,
+      "uses_lang_mode_switch": true,
+      "zh_only_ui_line_hits": 24,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 18,
+          "snippet": "const catLabel = (k) => { const c = (S().CASE_CATEGORIES || {})[k]; return c ? `${c.icon} ${c.zh}` : \"未分類\"; };"
+        },
+        {
+          "line": 20,
+          "snippet": "const pre = (t) => (t ? `<div class=\"or-pre\">${esc(t)}</div>` : `<div class=\"or-empty\">未填</div>`);"
+        },
+        {
+          "line": 30,
+          "snippet": "const storeLabel = () => (backend() ? (backend().state && backend().state().backend === \"d1\" ? \"雲端(與病例同一本)\" : \"本機病例服務\") : \"這個瀏覽器(沒有雲端服務)\");"
+        },
+        {
+          "line": 51,
+          "snippet": "<h3>${isNew ? \"新增活動 New event\" : \"編輯活動 Edit event\"}</h3>"
+        },
+        {
+          "line": 68,
+          "snippet": "const treat = [r.points ? `<div><small>配穴 Points</small>${pre(r.points)}</div>` : \"\","
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/outreach.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 308,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 41,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 58,
+          "snippet": "action: \"不扎針、不按摩;陪著病人,立刻叫醫療站或 911。\","
+        },
+        {
+          "line": 60,
+          "snippet": "[\"胸痛、胸悶、心悸、呼吸困難、突然昏倒\", \"心臟問題(賽事猝死的主因)\"],"
+        },
+        {
+          "line": 61,
+          "snippet": "[\"意識混亂、講話不清、走路不穩、抽搐\", \"熱中暑、低血鈉(喝太多水)、低血糖\"],"
+        },
+        {
+          "line": 62,
+          "snippet": "[\"頭痛加嘔吐、全身腫(手指、手錶變緊)\", \"運動相關低血鈉\"],"
+        },
+        {
+          "line": 63,
+          "snippet": "[\"皮膚發燙乾、體溫很高 / 或發抖不止、嘴唇發紫\", \"熱中暑 / 失溫\"],"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 135,
+          "snippet": "const body = [DATE_RE.test(str(date)) ? date : \"\", slug(title)].filter(Boolean).join(\"-\");"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/patient-id-migration.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 230,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 9,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 60,
+          "snippet": "if (!g || typeof g.getRandomValues !== \"function\") throw new Error(\"這個環境沒有 crypto.getRandomValues,無法發新編號\");"
+        },
+        {
+          "line": 73,
+          "snippet": "throw new Error(\"連抽 1000 次都撞號,停止(亂數來源壞了?)\");"
+        },
+        {
+          "line": 146,
+          "snippet": "if (!/^PT[MB]?-[A-Z0-9]{6}$/.test(newCode)) row.errors.push(\"格式要是 PTM- / PTB- / PT- 加 6 碼,例 PTM-7K3QXM\");"
+        },
+        {
+          "line": 147,
+          "snippet": "else if (!STANDARD_RE.test(newCode)) row.errors.push(\"含 0 / O / 1 / I / L —— 系統發的號不用這幾個易混字(換成系統建議的號,或確認別處寫的是哪個字)\");"
+        },
+        {
+          "line": 148,
+          "snippet": "else if (!p.targetPrefix) row.errors.push(\"這位病人的病例看診地點不一致(\" + p.sites.map((x) => x || \"沒填\").join(\" / \") + \")—— 先把看診地點改成一致,才知道該用哪個字首\");"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/practice-audit.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 361,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 16,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 4,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 41,
+          "snippet": "__missing__: \"知識庫沒有這張卡\","
+        },
+        {
+          "line": 42,
+          "snippet": "skeleton: \"只有骨架\","
+        },
+        {
+          "line": 45,
+          "snippet": "draft_reviewed: \"draft(已看過)\","
+        },
+        {
+          "line": 46,
+          "snippet": "reviewed: \"已審\","
+        },
+        {
+          "line": 47,
+          "snippet": "source_checked: \"來源已查\","
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": [
+        {
+          "line": 113,
+          "snippet": "name: found ? String(found.card.name_zh || found.card.name_en || v.id) : v.id,"
+        },
+        {
+          "line": 148,
+          "snippet": "name: found ? String(found.card.name_zh || found.card.name_en || u.id) : u.id,"
+        },
+        {
+          "line": 261,
+          "snippet": "label: def ? String(def.label_zh || def.label_en || id) : id,"
+        },
+        {
+          "line": 292,
+          "snippet": "text: String(def.reference_range.text_zh || def.reference_range.text_en || \"\"),"
+        }
+      ]
+    },
+    {
+      "file": "js/prepost-ui.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 86,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 4,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 1,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 20,
+          "snippet": "row.innerHTML = `<label class=\"prepost-metric\">${t(\"指標\", \"Measure\")}<select name=\"${key}_metric\" data-pp=\"metricId\"><option value=\"\">${t(\"選擇"
+        },
+        {
+          "line": 21,
+          "snippet": "<label>${t(\"治療前\", \"Before\")}<input name=\"${key}_before\" data-pp=\"scoreBefore\" type=\"number\" step=\"any\" placeholder=\"${t(\"沒量\", \"Not measured\""
+        },
+        {
+          "line": 22,
+          "snippet": "<label>${t(\"治療後\", \"After\")}<input name=\"${key}_after\" data-pp=\"scoreAfter\" type=\"number\" step=\"any\" placeholder=\"${t(\"沒量\", \"Not measured\")}\""
+        },
+        {
+          "line": 68,
+          "snippet": "if (errors.length) return `${t(\"前後分數\", \"Before / after\")} #${i + 1}: ${errors.join(\"; \")}`;"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": [
+        {
+          "line": 18,
+          "snippet": "const options = records().map((r) => `<option value=\"${esc(r.id)}\">${esc(en() ? r.label_en || r.label_zh : r.label_zh || r.name)}</option>`)"
+        }
+      ]
+    },
+    {
+      "file": "js/prepost.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 113,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 6,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 39,
+          "snippet": "if (!id) errs.push(\"缺指標(metricId)\");"
+        },
+        {
+          "line": 40,
+          "snippet": "else if (!def) errs.push(`不認得的指標:${id}(要用 outcome_metrics.json 裡的 id)`);"
+        },
+        {
+          "line": 41,
+          "snippet": "for (const [k, zh] of [[\"scoreBefore\", \"治療前\"], [\"scoreAfter\", \"治療後\"]]) {"
+        },
+        {
+          "line": 44,
+          "snippet": "if (!isNum(v)) { errs.push(`${zh}分數不是數字:${JSON.stringify(v)}`); continue; }"
+        },
+        {
+          "line": 45,
+          "snippet": "if (def && def.min !== null && v < def.min) errs.push(`${zh}分數 ${v} 低於量表下限 ${def.min}`);"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/preshift-export.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 223,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 32,
+      "en_only_control_line_hits": 2,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 21,
+          "snippet": "recorded: \"原始紀錄\", ai_learning: \"AI 學習性分析\", preceptor_teaching: \"督導教學\","
+        },
+        {
+          "line": 22,
+          "snippet": "student_observation: \"學生觀察\", knowledge_reference: \"知識卡\", verification_needed: \"待確認\","
+        },
+        {
+          "line": 64,
+          "snippet": "if (!v || !v.summary || !v.P || typeof v.P.pointSets !== \"function\") throw new Error(\"view(item) 要回傳 AcuTingClinicalBriefUI.build() 的結果\");"
+        },
+        {
+          "line": 65,
+          "snippet": "if (v.date !== o.date || v.before !== true) throw new Error(\"view(item) 要用匯出日期、before = true(診前單同一個切面)\");"
+        },
+        {
+          "line": 90,
+          "snippet": "structuredMeds: condition(\"結構化用藥\"),"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 168,
+          "snippet": "L.push(`## ${i + 1}. ${[p.time || \"—\", id.displayCode || \"—\", id.patientCode, id.sexAge, id.caseTitle].filter(Boolean).join(\" · \")}`, \"\");"
+        },
+        {
+          "line": 212,
+          "snippet": "for (const x of p.learning) L.push(`- ${x.visitDate} · ${SOURCE_LABELS[x.source] || x.source} · ${x.section}${x.by ? ` · ${x.by}` : \"\"}:${in"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/preshift-ui.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 678,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 61,
+      "en_only_control_line_hits": 5,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 36,
+          "snippet": "const storeLabel = () => (backend() ? (backend().state && backend().state().backend === \"d1\" ? \"雲端(與病例同一本)\" : \"本機病例服務\") : \"這個瀏覽器(沒有雲端服務)\");"
+        },
+        {
+          "line": 56,
+          "snippet": "msg = r.ok ? { text: okText + (r.retried ? \"(另一台裝置剛更新過,已疊在最新內容上)\" : \"\"), ok: true } : { text: r.message, ok: false };"
+        },
+        {
+          "line": 69,
+          "snippet": "`<span class=\"ps-code\">${s.marker ? `<span class=\"ps-marker\">${esc(s.marker)}</span> ` : \"\"}${esc(s.displayCode || \"(未設顯示代號)\")}</span>`,"
+        },
+        {
+          "line": 70,
+          "snippet": "s.patientId ? `<span class=\"ps-pid\" title=\"系統病人 ID\">${esc(s.patientId)}</span>` : \"\","
+        },
+        {
+          "line": 79,
+          "snippet": "return `<details class=\"ps-review\" aria-label=\"全班安全速查\" ${safetyReviewOpen ? \"open\" : \"\"}>"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 113,
+          "snippet": "<button type=\"button\" class=\"ghost ps-recode-btn ps-noprint\" data-ps-recode=\"${attr(e.id)}\" aria-expanded=\"${recodeEntry === e.id}\">改代號</but"
+        },
+        {
+          "line": 131,
+          "snippet": "<button type=\"button\" class=\"ghost ps-noprint\" data-ps-move=\"${attr(e.id)}\" aria-expanded=\"${moveEntryId === e.id}\">改到別天</button>"
+        },
+        {
+          "line": 154,
+          "snippet": "${LETTERS.map(([L, name]) => `<button type=\"button\" class=\"ghost ps-letter-btn\" data-ps-recode-letter=\"${L}\" title=\"${attr(name)}\" aria-pres"
+        },
+        {
+          "line": 183,
+          "snippet": "const title = (e) => { const c = caseById(e.caseId); return [e.time || \"—\", c?.displayCode || c?.patientCode || \"Missing case\", c?.caseTitle"
+        },
+        {
+          "line": 191,
+          "snippet": "<div class=\"ps-mobile-picker\"><label class=\"sr-only\" for=\"psPatientSelect\">選擇病例 Patient</label><select id=\"psPatientSelect\">${entries.map((e"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/preshift.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 708,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 84,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 29,
+          "snippet": "const STATUSES = { cancelled: \"已取消 Cancelled\", noshow: \"沒來 No-show\" };"
+        },
+        {
+          "line": 72,
+          "snippet": "if (!isISODate(date)) throw new Error(\"日期格式不對\");"
+        },
+        {
+          "line": 73,
+          "snippet": "if (!str(caseId)) throw new Error(\"沒有選病例\");"
+        },
+        {
+          "line": 74,
+          "snippet": "if (!isTime(str(time))) throw new Error(\"時間格式要像 14:30\");"
+        },
+        {
+          "line": 83,
+          "snippet": "if (!isTime(str(time))) throw new Error(\"時間格式要像 14:30\");"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 461,
+          "snippet": "...arr(last.outcomeMetrics).filter((m) => m && has(m.valueNumber)).map((m) => `${metric(m.metricId)} ${m.valueNumber}`),"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/previsit-validator.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 387,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 24,
+      "en_only_control_line_hits": 1,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 111,
+          "snippet": "return `${n} 字元,內容不轉述`;"
+        },
+        {
+          "line": 217,
+          "snippet": "return { ok: false, errors: [`不是合法的 JSON(${parseFailureDetail(rawText)})。Not valid JSON.`], data: null };"
+        },
+        {
+          "line": 220,
+          "snippet": "return { ok: false, errors: [\"資料格式錯誤,不是一個物件。Invalid payload — not an object.\"], data: null };"
+        },
+        {
+          "line": 231,
+          "snippet": "errors.push(`kind 欄位不是 \"acuting-previsit-v1\"(實際型別 ${typeof data.kind})。kind is not \"acuting-previsit-v1\".`);"
+        },
+        {
+          "line": 234,
+          "snippet": "errors.push(`patientCode 必須是文字(實際型別:\"${typeof data.patientCode}\")。patientCode must be a string.`);"
+        }
+      ],
+      "sample_en_only_lines": [
+        {
+          "line": 289,
+          "snippet": "errors.push(`metrics[${i}](${labelOf(m.metricId)}):valueNumber 必須是 JSON 數字(不接受字串/null/布林/空值,實際型別 \"${typeof m.valueNumber}\")。valueNumber must"
+        }
+      ],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/review.js",
+      "surface": "board_exam_learning_quiz",
+      "line_count": 188,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 3,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 19,
+          "snippet": "confirmed: { label: \"內容正確\", glyph: \"✓\", tone: \"ok\" },"
+        },
+        {
+          "line": 20,
+          "snippet": "issue: { label: \"有問題\", glyph: \"!\", tone: \"warn\" }"
+        },
+        {
+          "line": 89,
+          "snippet": "<span class=\"rv-label\">這筆內容${done ? \"已標記\" : \"看過了嗎？\"}</span>"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/router.js",
+      "surface": "navigation_dashboard_search",
+      "line_count": 164,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 0,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "LOW",
+      "sample_zh_only_lines": [],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/rx-profile.js",
+      "surface": "herbs_formulas_pharmacology",
+      "line_count": 306,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 7,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "MED",
+      "sample_zh_only_lines": [
+        {
+          "line": 36,
+          "snippet": "if (!A || typeof A.unconfirmedRx !== \"function\") throw new Error(\"auto-link.js 沒載到,分不出哪些處方沒確認有開 —— 不算,免得把沒開的也算進去。請重新整理。\");"
+        },
+        {
+          "line": 58,
+          "snippet": "if (!isISODate(today)) throw new Error(\"today 要是 YYYY-MM-DD\");"
+        },
+        {
+          "line": 156,
+          "snippet": "const ageBand = (a) => (a === null ? \"未填\" : (AGE_BANDS.find(([, lo, hi]) => a >= lo && a <= hi) || [\"未填\"])[0]);"
+        },
+        {
+          "line": 161,
+          "snippet": "if (!isISODate(o.from) || !isISODate(o.to)) throw new Error(\"from / to 要是 YYYY-MM-DD\");"
+        },
+        {
+          "line": 184,
+          "snippet": "caseId: str(c.id), patientKey: str(c.patientCode || c.id), site: str(c.clinicSite) || \"(未填)\","
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/soap-site-modes.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 50,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 0,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "LOW",
+      "sample_zh_only_lines": [],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    },
+    {
+      "file": "js/visit-handoff.js",
+      "surface": "clinical_cases_preshift_soap_avs",
+      "line_count": 562,
+      "uses_lang_mode_switch": false,
+      "zh_only_ui_line_hits": 66,
+      "en_only_control_line_hits": 0,
+      "fallback_operator_traps": 0,
+      "severity": "HIGH",
+      "sample_zh_only_lines": [
+        {
+          "line": 41,
+          "snippet": "const LABEL_NAMES = { displayCode: \"顯示代號\", categoryPrimary: \"主類別\", categorySecondary: \"次類別\", treatmentStage: \"治療進度\","
+        },
+        {
+          "line": 42,
+          "snippet": "caseHighlight: \"病例價值\", careContexts: \"照護情境\", birthYear: \"出生年\" };"
+        },
+        {
+          "line": 46,
+          "snippet": "throw new Error(\"找不到 AcuTingCaseSearch 詞彙表\");"
+        },
+        {
+          "line": 52,
+          "snippet": "if (onlyLabelKeys) for (const k of Object.keys(l)) if (!LABEL_KEYS.includes(k)) e.push(`只補標註不收「${k}」`);"
+        },
+        {
+          "line": 53,
+          "snippet": "if (filled(l.displayCode) && !isDisplayCode(l.displayCode)) e.push(`顯示代號格式不對:${str(l.displayCode)}(族群字母 + 名姓縮寫,例 AQZ)`);"
+        }
+      ],
+      "sample_en_only_lines": [],
+      "sample_fallback_traps": []
+    }
+  ],
+  "ui_control_findings_top_120": [
+    {
+      "file": "index.html",
+      "line": 24,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<h1>AcuTing OS</h1>"
+    },
+    {
+      "file": "index.html",
+      "line": 36,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<aside id=\"navPanel\" class=\"nav-panel\" aria-label=\"主選單\">"
+    },
+    {
+      "file": "index.html",
+      "line": 39,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"navClose\" class=\"nav-close\" type=\"button\" aria-label=\"關閉選單\">×</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 41,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<nav class=\"nav-panel__body workspace-nav\" aria-label=\"主要工作區\">"
+    },
+    {
+      "file": "index.html",
+      "line": 77,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"modeBilingualBtn\" class=\"ghost active\" type=\"button\">中英版</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 78,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<button id=\"modeEnglishBtn\" class=\"ghost\" type=\"button\">Public EN</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 83,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<span data-mode-text data-bilingual=\"匯入穴位 JSON\" data-english=\"Import points JSON\" title=\"匯入穴位資料(不是病例;病例請到病例頁的「⋯ 更多 → 匯入病例」)\">匯入穴位 JSON</span"
+    },
+    {
+      "file": "index.html",
+      "line": 86,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"resetBtn\" class=\"danger\" type=\"button\" data-mode-text data-bilingual=\"還原範例\" data-english=\"Reset demo\">還原範例</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 103,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<h2 data-mode-text data-bilingual=\"從容，開始今天。\" data-english=\"A calmer start to your day.\">從容，開始今天。</h2>"
+    },
+    {
+      "file": "index.html",
+      "line": 112,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"homeSearchBtn\" type=\"button\" data-mode-text data-bilingual=\"搜尋\" data-english=\"Search\">搜尋</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 115,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<nav id=\"homeQuickGrid\" class=\"home-quick-grid\" aria-label=\"快速入口\"></nav>"
+    },
+    {
+      "file": "index.html",
+      "line": 126,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<h2 data-mode-text data-bilingual=\"把「我的臨床筆記」帶出去 / 帶進來\" data-english=\"Move &quot;My Clinical Notes&quot; in and out\">把「我的臨床筆記」帶出去 / 帶進來</h2>"
+    },
+    {
+      "file": "index.html",
+      "line": 136,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"button\" id=\"notesExportBtn\" data-notes-export data-mode-text data-bilingual=\"匯出筆記檔\" data-english=\"Export notes file\">匯出筆記檔</bu"
+    },
+    {
+      "file": "index.html",
+      "line": 147,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<section class=\"database-health\" data-workspace=\"quality\" id=\"databaseHealth\" aria-label=\"Database health and completion tracking\">"
+    },
+    {
+      "file": "index.html",
+      "line": 161,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"knowledgeLineMatrix\" class=\"kline-matrix\" aria-label=\"Knowledge line coverage\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 170,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<div id=\"progressMatrix\" class=\"progress-matrix-wrap\" aria-label=\"製作與驗證進度\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 171,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div class=\"health-quality-grid\" aria-label=\"Data quality status\">"
+    },
+    {
+      "file": "index.html",
+      "line": 241,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div class=\"gb93-worklist-panel\" aria-label=\"GB93 candidate verification links\">"
+    },
+    {
+      "file": "index.html",
+      "line": 288,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<h2 data-mode-text data-bilingual=\"穴位資料庫\" data-english=\"Acupoint Directory\">穴位資料庫</h2>"
+    },
+    {
+      "file": "index.html",
+      "line": 295,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<input id=\"searchInput\" type=\"search\" placeholder=\"搜尋：中文、英文、代碼、位置、功效、證型... (例：ST36, 太衝, 運動區, 神門)\" />"
+    },
+    {
+      "file": "index.html",
+      "line": 300,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<div class=\"system-tabs-bar\" id=\"systemTabsBar\" aria-label=\"針灸體系分類\">"
+    },
+    {
+      "file": "index.html",
+      "line": 391,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"formulaRecords\" class=\"k-records\" aria-label=\"Formula records\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 402,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"herbRecords\" class=\"k-records\" aria-label=\"Herb records\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 419,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"pharmRecords\" class=\"k-records\" aria-label=\"Pharmacology records\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 436,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"symptomRecords\" class=\"k-records\" aria-label=\"Symptom records\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 447,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"comparisonRecords\" class=\"k-records\" aria-label=\"Comparison records\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 451,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<section class=\"condition-graph-section\" data-workspace=\"condition\" id=\"conditionGraph\" aria-label=\"Condition knowledge graph\">"
+    },
+    {
+      "file": "index.html",
+      "line": 459,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"conditionRecords\" class=\"k-records\" aria-label=\"Condition records\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 475,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<nav class=\"section-quicknav\" aria-label=\"Source registry quick navigation\">"
+    },
+    {
+      "file": "index.html",
+      "line": 522,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"sourceRegistry\" class=\"k-records\" aria-label=\"Source registry\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 538,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<section class=\"code-migration-panel\" id=\"codeMigrationPanel\" aria-label=\"病人代號轉換\" hidden></section>"
+    },
+    {
+      "file": "index.html",
+      "line": 543,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<section class=\"code-migration-panel\" id=\"autoLinkPanel\" aria-label=\"自動連結穴位與中藥\" hidden></section>"
+    },
+    {
+      "file": "index.html",
+      "line": 544,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<section class=\"code-migration-panel\" id=\"patientIdMigPanel\" aria-label=\"病人編號轉換\" hidden></section>"
+    },
+    {
+      "file": "index.html",
+      "line": 546,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<section class=\"code-migration-panel handoff-panel\" id=\"handoffPanel\" aria-label=\"就診交接預覽\" hidden></section>"
+    },
+    {
+      "file": "index.html",
+      "line": 563,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"newCaseBtn\" type=\"button\" data-mode-text data-bilingual=\"+ 新增病例\" data-english=\"+ New case\">+ 新增病例</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 564,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"caseFiltersToggle\" class=\"ghost case-filters-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"caseFilters\">篩選</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 566,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<summary aria-label=\"更多病例功能\">⋯ 更多</summary>"
+    },
+    {
+      "file": "index.html",
+      "line": 570,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"exportCasesBtn\" class=\"ghost\" type=\"button\" data-mode-text data-bilingual=\"匯出病例\" data-english=\"Export cases\">匯出病例</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 571,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"ghost file-label\" title=\"每週交接檔:替既有病人加一次就診、或建立新病人;先預覽再寫入\">"
+    },
+    {
+      "file": "index.html",
+      "line": 576,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"missingDateBtn\" class=\"ghost\" type=\"button\" aria-controls=\"missingDatePanel\">補就診日期</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 577,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"autoLinkBtn\" class=\"ghost\" type=\"button\" aria-controls=\"autoLinkPanel\">自動連結穴位 / 中藥(回補)</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 587,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<div class=\"case-filters\" id=\"caseFilters\" role=\"group\" aria-label=\"病人篩選\">"
+    },
+    {
+      "file": "index.html",
+      "line": 588,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<div class=\"case-seg\" role=\"group\" aria-label=\"★ 病例價值\">"
+    },
+    {
+      "file": "index.html",
+      "line": 589,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"button\" data-case-highlight-filter=\"all\" aria-pressed=\"true\">全部</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 590,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"button\" data-case-highlight-filter=\"important\" aria-pressed=\"false\" title=\"重要教學\">★</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 591,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"button\" data-case-highlight-filter=\"notable\" aria-pressed=\"false\" title=\"明顯療效\">✨</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 592,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"button\" data-case-highlight-filter=\"routine\" aria-pressed=\"false\" title=\"一般\">☆</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 593,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"button\" data-case-highlight-filter=\"unset\" aria-pressed=\"false\" title=\"還沒標星星\">未標</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 595,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<select id=\"caseCategoryFilter\" aria-label=\"❤️ 疾病類別\"><option value=\"\">❤️ 全部類別</option></select>"
+    },
+    {
+      "file": "index.html",
+      "line": 596,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<select id=\"caseClinicFilter\" aria-label=\"看診地點\"><option value=\"all\">全部地點</option><option value=\"bastyr\">Bastyr</option><option value=\"extern"
+    },
+    {
+      "file": "index.html",
+      "line": 597,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<select id=\"caseStageFilter\" aria-label=\"🌙 治療進度\"><option value=\"all\">🌙 全部進度</option><option value=\"new\">🌑 初診</option><option value=\"activ"
+    },
+    {
+      "file": "index.html",
+      "line": 598,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<select id=\"caseRecentFilter\" aria-label=\"最近就診\"><option value=\"\">不限時間</option><option value=\"7\">7 天內(這週)</option><option value=\"30\">30 天內有就診"
+    },
+    {
+      "file": "index.html",
+      "line": 599,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"case-chip\"><input type=\"checkbox\" id=\"caseFlagFilter\" /> 🚩 紅旗</label>"
+    },
+    {
+      "file": "index.html",
+      "line": 600,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"case-chip case-chip-gold\"><input type=\"checkbox\" id=\"caseUndatedFilter\" /> 日期未填</label>"
+    },
+    {
+      "file": "index.html",
+      "line": 601,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"case-chip case-chip-gold\" title=\"還沒選主要疾病類別(❤️)的病人\"><input type=\"checkbox\" id=\"caseUntaggedFilter\" /> 未分類 <span id=\"caseUntagge"
+    },
+    {
+      "file": "index.html",
+      "line": 618,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<section class=\"patient-system\" data-workspace=\"cases\" id=\"patientSystem\" aria-label=\"我的病歷系統\">"
+    },
+    {
+      "file": "index.html",
+      "line": 656,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<section class=\"billing-section\" data-workspace=\"cases\" id=\"billingSection\" aria-label=\"Billing documentation workflow\">"
+    },
+    {
+      "file": "index.html",
+      "line": 660,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<h2>Insurance documentation / Coding-ready Notes</h2>"
+    },
+    {
+      "file": "index.html",
+      "line": 673,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<section class=\"fertility-section\" data-workspace=\"cases\" id=\"fertilityWorkflow\" aria-label=\"Fertility clinical workflow\">"
+    },
+    {
+      "file": "index.html",
+      "line": 786,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<nav class=\"section-quicknav\" aria-label=\"Patient workspace quick navigation\">"
+    },
+    {
+      "file": "index.html",
+      "line": 821,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<h2 id=\"dialogTitle\" data-mode-text data-bilingual=\"新增穴位\" data-english=\"Add Point\">新增穴位</h2>"
+    },
+    {
+      "file": "index.html",
+      "line": 826,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>國標/國際代碼<input name=\"standardCode\" placeholder=\"AT4\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 827,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>中文名<input name=\"nameZh\" required placeholder=\"合谷\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 828,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>英文名<input name=\"nameEn\" required placeholder=\"Joining Valley\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 829,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label>拼音 Pinyin<input name=\"pinyin\" placeholder=\"Hegu\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 830,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">別名 Aliases<textarea name=\"aliases\" rows=\"2\" placeholder=\"以逗號分隔\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 834,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>部位 Region<input name=\"region\" required placeholder=\"手部\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 840,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">適用證型 Patterns<textarea name=\"patterns\" rows=\"2\" placeholder=\"以逗號分隔\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 841,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">英文證型 English patterns<textarea name=\"patternsEn\" rows=\"2\" placeholder=\"以逗號分隔\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 843,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">手法建議 Technique notes<textarea name=\"techniqueNotes\" rows=\"4\" placeholder=\"例：針刺深度、角度/方向、補瀉、艾灸、禁忌與禁止操作。\"></textarea></labe"
+    },
+    {
+      "file": "index.html",
+      "line": 844,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">圖像參考 Visual reference URLs<textarea name=\"visualLinks\" rows=\"2\" placeholder=\"每行一個定位圖、圖譜或來源頁網址\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 845,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">資料來源 Reference URLs<textarea name=\"sources\" rows=\"2\" placeholder=\"每行一個網址\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 851,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"deleteBtn\" class=\"danger\" type=\"button\" data-mode-text data-bilingual=\"刪除\" data-english=\"Delete\">刪除</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 853,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button class=\"ghost\" type=\"button\" id=\"cancelBtn\" data-mode-text data-bilingual=\"取消\" data-english=\"Cancel\">取消</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 854,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"submit\" data-mode-text data-bilingual=\"儲存\" data-english=\"Save\">儲存</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 862,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<h2 id=\"caseDialogTitle\" data-mode-text data-bilingual=\"新增病例\" data-english=\"New Case\">新增病例</h2>"
+    },
+    {
+      "file": "index.html",
+      "line": 868,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<nav id=\"caseSectionNav\" class=\"section-jump\" aria-label=\"病例表單分區導航\"></nav>"
+    },
+    {
+      "file": "index.html",
+      "line": 872,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label>顯示代號 Display code<input name=\"displayCode\" placeholder=\"AQZ\" autocomplete=\"off\" spellcheck=\"false\" /><small id=\"displayCodeHint\" clas"
+    },
+    {
+      "file": "index.html",
+      "line": 873,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>病人編號 Patient ID<input name=\"patientCode\" placeholder=\"新病人留空 = 系統自動產生\" autocomplete=\"off\" spellcheck=\"false\" /><small id=\"patientCodeH"
+    },
+    {
+      "file": "index.html",
+      "line": 874,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label>病例標題 Case title<input name=\"caseTitle\" required placeholder=\"PCOS fertility support\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 876,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label>分類 Category<input name=\"caseCategory\" placeholder=\"fertility / pain / internal medicine\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 890,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"caseCategorySecondaryOptions\" class=\"checkbox-group tag-checkbox-group\" role=\"group\" aria-label=\"Secondary categories\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 897,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"caseContextOptions\" class=\"checkbox-group tag-checkbox-group\" role=\"group\" aria-label=\"Care contexts\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 914,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>職業 Occupation<input name=\"occupation\" placeholder=\"選填\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 916,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>過敏 Allergies<input name=\"allergies\" placeholder=\"藥物 / 食物 / 暈針\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 917,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">目前用藥 Current meds<small>自由文字;交互檢查讀的是病例頁「用藥」區的清單</small><input name=\"currentMeds\" placeholder=\"西藥 / 補充品\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 919,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">生活習慣 Lifestyle<textarea name=\"lifestyle\" rows=\"2\" placeholder=\"睡眠、飲食、壓力、運動、菸酒、咖啡因\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 926,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div id=\"raceEthnicityOptions\" class=\"checkbox-group\" role=\"group\" aria-label=\"Race and/or ethnicity\"></div>"
+    },
+    {
+      "file": "index.html",
+      "line": 928,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label class=\"wide\">詳細身分認同 Detail（選填）<input name=\"raceEthnicityDetail\" placeholder=\"e.g. Chinese, Taiwanese, Korean, Filipino, Mexican, Iran"
+    },
+    {
+      "file": "index.html",
+      "line": 934,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">主訴 Chief complaint<textarea name=\"chiefComplaint\" rows=\"2\" placeholder=\"主要不適 + 病程長短\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 939,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<input name=\"onsetApprox\" placeholder=\"5年 / 半年 / 10年以上 / 天生 / 2020-03 / 不確定\" autocomplete=\"off\" />"
+    },
+    {
+      "file": "index.html",
+      "line": 944,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>初診嚴重度 0–10 Baseline severity<input name=\"baselineSeverity\" type=\"number\" min=\"0\" max=\"10\" step=\"1\" placeholder=\"不適用留空\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 945,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">現病史 History of present illness<textarea name=\"historyPresent\" rows=\"3\" placeholder=\"發病時間、經過、誘因、加重/緩解因素、伴隨症狀\"></textarea>"
+    },
+    {
+      "file": "index.html",
+      "line": 948,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<div class=\"checkbox-group\" role=\"group\" aria-label=\"Previous treatment tried\">"
+    },
+    {
+      "file": "index.html",
+      "line": 962,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">先前治療備註 Previous treatment notes<textarea name=\"previousTreatmentNotes\" rows=\"2\" placeholder=\"例：物理治療 6 週、稍有改善後停滯\"></texta"
+    },
+    {
+      "file": "index.html",
+      "line": 963,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">既往史 Past medical history<textarea name=\"pastHistory\" rows=\"2\" placeholder=\"慢性病、手術、家族史\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 968,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label class=\"wide\">西醫病名 Western conditions<textarea name=\"westernConditions\" rows=\"2\" placeholder=\"PCOS, unexplained infertility\"></textare"
+    },
+    {
+      "file": "index.html",
+      "line": 969,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">中醫病名 Eastern diseases<textarea name=\"easternDiseases\" rows=\"2\" placeholder=\"不孕、月經後期\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 970,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">目前主證型 Working pattern（摘要，每次看診可再細分）<textarea name=\"tcmPatterns\" rows=\"2\" placeholder=\"痰濕阻滯、肝氣鬱結\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 971,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label class=\"wide\">安全提醒 Safety flags<textarea name=\"safetyFlags\" rows=\"2\" placeholder=\"possible pregnancy, anticoagulant use, heavy bleedin"
+    },
+    {
+      "file": "index.html",
+      "line": 976,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">就診目標 Goals（病人想改善什麼）<input name=\"goals\" placeholder=\"想改善睡眠 / 助孕 / 減痛…\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 988,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">哪些有效 What worked?<textarea name=\"reflectionWhatWorked\" rows=\"2\" placeholder=\"哪一組穴、哪個方、哪次調整之後有明顯變化\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 989,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">哪些沒效 What did not work?<textarea name=\"reflectionWhatDidNotWork\" rows=\"2\" placeholder=\"做了但沒反應的部分\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 990,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">病人身上變了什麼 What changed?<textarea name=\"reflectionWhatChanged\" rows=\"2\" placeholder=\"症狀、舌脈、生活、情緒 —— 不只是主訴分數\"></textarea></"
+    },
+    {
+      "file": "index.html",
+      "line": 991,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">哪裡出乎意料 What surprised me?<textarea name=\"reflectionWhatSurprised\" rows=\"2\" placeholder=\"與課本或預期不同的地方，往往是最值得記的一段\"></textar"
+    },
+    {
+      "file": "index.html",
+      "line": 992,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">下次會怎麼改 What would I change next time?<textarea name=\"reflectionWhatToAdjust\" rows=\"2\" placeholder=\"換穴、改頻率、先問什麼、什麼時候該轉介\">"
+    },
+    {
+      "file": "index.html",
+      "line": 993,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide\">我需要補什麼 What do I need to study?<textarea name=\"reflectionWhatToStudy\" rows=\"2\" placeholder=\"這個病例暴露出來的知識缺口\"></textarea></"
+    },
+    {
+      "file": "index.html",
+      "line": 999,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button id=\"deleteCaseBtn\" class=\"danger\" type=\"button\" data-mode-text data-bilingual=\"刪除病例\" data-english=\"Delete case\">刪除病例</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 1001,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button class=\"ghost\" type=\"button\" id=\"cancelCaseBtn\" data-mode-text data-bilingual=\"取消\" data-english=\"Cancel\">取消</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 1002,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<button type=\"submit\" data-mode-text data-bilingual=\"儲存病例\" data-english=\"Save case\">儲存病例</button>"
+    },
+    {
+      "file": "index.html",
+      "line": 1036,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label>Cycle phase<input name=\"cyclePhase\" placeholder=\"menses / follicular / ovulation / luteal\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1037,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label>Fertility phase<input name=\"fertilityPhase\" placeholder=\"follicular / ovulation induction / IVF\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1038,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label>Workflow link<input name=\"workflowLink\" placeholder=\"fertility.workflow.pcos_ovulation_induction\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1046,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "en_only_html_control",
+      "severity": "MED",
+      "snippet": "<label class=\"wide\">症狀卡 Symptoms<textarea name=\"symptomLinks\" rows=\"2\" placeholder=\"sym.headache, sym.insomnia\"></textarea></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1054,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>舌質 Tongue body<input name=\"tongueBody\" placeholder=\"淡紅 / 紅 / 淡白 / 紫暗；胖大 / 齒痕 / 裂紋\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1055,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>舌苔 Tongue coating<input name=\"tongueCoating\" placeholder=\"薄白 / 黃膩 / 少苔 / 無苔\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1056,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>脈象 Pulse<input name=\"pulse\" placeholder=\"浮沉遲數 / 弦滑細澀…（可分左右寸關尺）\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1057,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>生命徵象 Vitals<input name=\"vitals\" placeholder=\"BP 120/80、HR 72、身高/體重、體溫（選填）\" /></label>"
+    },
+    {
+      "file": "index.html",
+      "line": 1067,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label class=\"wide soap-section\"><span class=\"sr-only\">A 評估 Assessment</span><textarea name=\"assessment\" rows=\"2\" placeholder=\"四診合參、西醫診斷、安全判"
+    },
+    {
+      "file": "index.html",
+      "line": 1068,
+      "surface": "navigation_dashboard_search",
+      "issue_type": "zh_only_html_control",
+      "severity": "HIGH",
+      "snippet": "<label>主證型 Primary pattern<small>選一個</small><textarea name=\"tcmPatternPrimary\" rows=\"1\" placeholder=\"搜尋主證型…\"></textarea></label>"
+    }
+  ],
+  "canonical_data_inventory": [
+    {
+      "file": "data/pathology/cloudtcm_disease_categories.json",
+      "record_count": 14,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pathology/cloudtcm_disease_entries.json",
+      "record_count": 190,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_count": 511,
+      "paired_bilingual_field_bases": 9,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "classical_references_zh",
+          "populated_records": 40,
+          "missing_counterpart": "classical_references_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 10,
+        "zh_missing_cjk": 1,
+        "array_length_mismatch": 14
+      },
+      "fields_with_gaps": {
+        "aliases": {
+          "both_populated": 149,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 362,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 1,
+          "array_length_mismatch": 14,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": [
+            "cond.multiple_sclerosis"
+          ]
+        },
+        "etiology": {
+          "both_populated": 233,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 278,
+          "en_has_cjk": 8,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "western_context": {
+          "both_populated": 470,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 41,
+          "en_has_cjk": 2,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/pathology/conditions.json",
+      "record_count": 12,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "red_flags_en",
+          "populated_records": 12,
+          "missing_counterpart": "red_flags_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pathology/pattern_library.json",
+      "record_count": 154,
+      "paired_bilingual_field_bases": 14,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "exam_pearls_zh",
+          "populated_records": 16,
+          "missing_counterpart": "exam_pearls_en"
+        },
+        {
+          "field": "deprecated_note_zh",
+          "populated_records": 3,
+          "missing_counterpart": "deprecated_note_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 2,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "mechanism": {
+          "both_populated": 148,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 6,
+          "en_has_cjk": 2,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/pathology/pattern_registry.json",
+      "record_count": 151,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "category_note_zh",
+          "populated_records": 10,
+          "missing_counterpart": "category_note_en"
+        },
+        {
+          "field": "system_zh",
+          "populated_records": 151,
+          "missing_counterpart": "system_en"
+        },
+        {
+          "field": "relation_note_zh",
+          "populated_records": 2,
+          "missing_counterpart": "relation_note_en"
+        },
+        {
+          "field": "registration_note_zh",
+          "populated_records": 90,
+          "missing_counterpart": "registration_note_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pathology/red_flag_patterns.json",
+      "record_count": 4,
+      "paired_bilingual_field_bases": 3,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_count": 233,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pathology/tcm_pattern_lin_syndrome.json",
+      "record_count": 6,
+      "paired_bilingual_field_bases": 6,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "exam_pearls_zh",
+          "populated_records": 6,
+          "missing_counterpart": "exam_pearls_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 1
+      },
+      "fields_with_gaps": {
+        "aliases": {
+          "both_populated": 6,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 1,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/pathology/tcm_pattern_prototypes.json",
+      "record_count": 4,
+      "paired_bilingual_field_bases": 5,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pathology/tdis_registry.json",
+      "record_count": 160,
+      "paired_bilingual_field_bases": 10,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 52,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "associated_manifestations": {
+          "both_populated": 84,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 76,
+          "en_has_cjk": 1,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "definition": {
+          "both_populated": 159,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 1,
+          "en_has_cjk": 41,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "etiology": {
+          "both_populated": 159,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 1,
+          "en_has_cjk": 1,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "pathomechanism": {
+          "both_populated": 159,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 1,
+          "en_has_cjk": 5,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "red_flags": {
+          "both_populated": 159,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 1,
+          "en_has_cjk": 4,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/symptoms/symptoms.json",
+      "record_count": 154,
+      "paired_bilingual_field_bases": 7,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 9,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "definition": {
+          "both_populated": 152,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 2,
+          "en_has_cjk": 9,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/knowledge/comparisons.json",
+      "record_count": 43,
+      "paired_bilingual_field_bases": 2,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "authored_by_note_zh",
+          "populated_records": 9,
+          "missing_counterpart": "authored_by_note_en"
+        },
+        {
+          "field": "medical_disclaimer_en",
+          "populated_records": 9,
+          "missing_counterpart": "medical_disclaimer_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 32,
+        "missing_zh_has_en": 10,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "notes": {
+          "both_populated": 1,
+          "missing_en_has_zh": 32,
+          "missing_zh_has_en": 10,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "cmp.exterior_wind_cold",
+            "cmp.exterior_wind_heat",
+            "cmp.heat_qi_ying_blood",
+            "cmp.heat_toxin_fire",
+            "cmp.calm_spirit"
+          ],
+          "sample_missing_zh_ids": [
+            "cmp.pcos_patterns",
+            "cmp.unexplained_infertility_patterns",
+            "cmp.ovulatory_factor_patterns",
+            "cmp.ivf_cycle_patterns",
+            "cmp.luteal_support_patterns"
+          ],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/herbs/cloudtcm_formula_function_tags.json",
+      "record_count": 139,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/herbs/cloudtcm_formula_indication_tags.json",
+      "record_count": 2473,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 2415,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "name": {
+          "both_populated": 58,
+          "missing_en_has_zh": 2415,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "cloudtcm.formula_indication.38631",
+            "cloudtcm.formula_indication.23695",
+            "cloudtcm.formula_indication.1348",
+            "cloudtcm.formula_indication.1107",
+            "cloudtcm.formula_indication.29264"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/herbs/formula_canon_shortlist.json",
+      "record_count": 115,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "deprecated_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "deprecated_note_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/herbs/formula_categories.json",
+      "record_count": 18,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "clinical_focus_en",
+          "populated_records": 18,
+          "missing_counterpart": "clinical_focus_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/herbs/formula_pattern_links.json",
+      "record_count": 10,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_count": 225,
+      "paired_bilingual_field_bases": 29,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "pharmacology_zh",
+          "populated_records": 42,
+          "missing_counterpart": "pharmacology_en"
+        },
+        {
+          "field": "syndromes_zh",
+          "populated_records": 91,
+          "missing_counterpart": "syndromes_en"
+        },
+        {
+          "field": "formula_song_zh",
+          "populated_records": 201,
+          "missing_counterpart": "formula_song_en"
+        },
+        {
+          "field": "formula_song_source_zh",
+          "populated_records": 43,
+          "missing_counterpart": "formula_song_source_en"
+        },
+        {
+          "field": "taiwan_pharmacopeia_zh",
+          "populated_records": 98,
+          "missing_counterpart": "taiwan_pharmacopeia_en"
+        },
+        {
+          "field": "tier_zh",
+          "populated_records": 58,
+          "missing_counterpart": "tier_en"
+        },
+        {
+          "field": "clinical_classification_zh",
+          "populated_records": 57,
+          "missing_counterpart": "clinical_classification_en"
+        },
+        {
+          "field": "composition_source_note_zh",
+          "populated_records": 41,
+          "missing_counterpart": "composition_source_note_en"
+        },
+        {
+          "field": "deprecated_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "deprecated_note_en"
+        },
+        {
+          "field": "hierarchy_source_zh",
+          "populated_records": 1,
+          "missing_counterpart": "hierarchy_source_en"
+        },
+        {
+          "field": "pattern_focus_en",
+          "populated_records": 211,
+          "missing_counterpart": "pattern_focus_zh"
+        },
+        {
+          "field": "board_name_en",
+          "populated_records": 180,
+          "missing_counterpart": "board_name_zh"
+        },
+        {
+          "field": "ad_syndromes_en",
+          "populated_records": 211,
+          "missing_counterpart": "ad_syndromes_zh"
+        },
+        {
+          "field": "course_level_en",
+          "populated_records": 188,
+          "missing_counterpart": "course_level_zh"
+        },
+        {
+          "field": "ad_modifications_en",
+          "populated_records": 5,
+          "missing_counterpart": "ad_modifications_zh"
+        },
+        {
+          "field": "ad_treats_en",
+          "populated_records": 15,
+          "missing_counterpart": "ad_treats_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 189,
+        "missing_zh_has_en": 16,
+        "en_has_cjk": 4,
+        "zh_missing_cjk": 34,
+        "array_length_mismatch": 1
+      },
+      "fields_with_gaps": {
+        "actions": {
+          "both_populated": 223,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 2,
+          "en_has_cjk": 1,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "administration": {
+          "both_populated": 4,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "both_empty": 220,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.qing_hao_bie_jia_tang"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "applications": {
+          "both_populated": 11,
+          "missing_en_has_zh": 15,
+          "missing_zh_has_en": 8,
+          "both_empty": 191,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.da_cheng_qi_tang",
+            "formula.xiao_cheng_qi_tang",
+            "formula.xiao_chai_hu_tang",
+            "formula.xiao_yao_san",
+            "formula.ban_xia_xie_xin_tang"
+          ],
+          "sample_missing_zh_ids": [
+            "formula.chai_ge_jie_ji_tang",
+            "formula.ren_shen_bai_du_san",
+            "formula.qing_hao_bie_jia_tang",
+            "formula.tiao_wei_cheng_qi_tang",
+            "formula.li_zhong_wan"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "ba_fa": {
+          "both_populated": 90,
+          "missing_en_has_zh": 98,
+          "missing_zh_has_en": 0,
+          "both_empty": 37,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.mu_li_san",
+            "formula.zhen_ren_yang_zang_tang",
+            "formula.si_shen_wan",
+            "formula.jin_suo_gu_jing_wan",
+            "formula.sang_piao_xiao_san"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "category": {
+          "both_populated": 177,
+          "missing_en_has_zh": 48,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.bu_fei_tang",
+            "formula.da_bu_yin_wan",
+            "formula.da_jian_zhong_tang",
+            "formula.da_qing_long_tang",
+            "formula.dan_shen_yin"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "cautions": {
+          "both_populated": 132,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "both_empty": 92,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.gui_zhi_fu_ling_wan"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "clinical_manifestations": {
+          "both_populated": 196,
+          "missing_en_has_zh": 3,
+          "missing_zh_has_en": 0,
+          "both_empty": 26,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.bai_du_san",
+            "formula.du_qi_wan_import_stub",
+            "formula.fu_yuan_huo_xue_tang_import_stub"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "coating": {
+          "both_populated": 187,
+          "missing_en_has_zh": 3,
+          "missing_zh_has_en": 0,
+          "both_empty": 35,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.bai_du_san",
+            "formula.ling_jiao_gou_teng_yin",
+            "formula.du_qi_wan_import_stub"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "constitutional_note": {
+          "both_populated": 2,
+          "missing_en_has_zh": 7,
+          "missing_zh_has_en": 0,
+          "both_empty": 216,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.gui_zhi_tang",
+            "formula.yin_qiao_san",
+            "formula.sang_ju_yin",
+            "formula.bai_hu_tang",
+            "formula.huang_lian_jie_du_tang"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "constitutional_types": {
+          "both_populated": 8,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "both_empty": 216,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.gui_zhi_tang"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "modern_applications": {
+          "both_populated": 198,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 27,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 17,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": [
+            "formula.xie_bai_san",
+            "formula.huang_qi_jian_zhong_tang",
+            "formula.xiang_sha_liu_jun_zi_tang",
+            "formula.ba_zhen_tang",
+            "formula.shi_quan_da_bu_tang"
+          ]
+        },
+        "modern_diseases": {
+          "both_populated": 97,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "both_empty": 127,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.bai_du_san"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "modifications": {
+          "both_populated": 124,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 3,
+          "both_empty": 98,
+          "en_has_cjk": 3,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "formula.chai_ge_jie_ji_tang",
+            "formula.xiao_cheng_qi_tang",
+            "formula.shi_quan_da_bu_tang"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "pulse": {
+          "both_populated": 205,
+          "missing_en_has_zh": 4,
+          "missing_zh_has_en": 0,
+          "both_empty": 16,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.yu_nu_jian",
+            "formula.ling_jiao_gou_teng_yin",
+            "formula.du_qi_wan_import_stub",
+            "formula.fu_yuan_huo_xue_tang_import_stub"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "source_text": {
+          "both_populated": 9,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "both_empty": 215,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.chai_hu_jia_long_gu_mu_li_tang"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "symptoms": {
+          "both_populated": 200,
+          "missing_en_has_zh": 3,
+          "missing_zh_has_en": 0,
+          "both_empty": 22,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 1,
+          "sample_missing_en_ids": [
+            "formula.bai_du_san",
+            "formula.du_qi_wan_import_stub",
+            "formula.fu_yuan_huo_xue_tang_import_stub"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "tongue": {
+          "both_populated": 202,
+          "missing_en_has_zh": 3,
+          "missing_zh_has_en": 5,
+          "both_empty": 15,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "formula.ling_jiao_gou_teng_yin",
+            "formula.du_qi_wan_import_stub",
+            "formula.fu_yuan_huo_xue_tang_import_stub"
+          ],
+          "sample_missing_zh_ids": [
+            "formula.liu_yi_san",
+            "formula.ji_chuan_jian",
+            "formula.bai_du_san",
+            "formula.ding_chuan_tang",
+            "formula.xuan_fu_dai_zhe_tang"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "treats": {
+          "both_populated": 198,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 27,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 17,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": [
+            "formula.xie_bai_san",
+            "formula.huang_qi_jian_zhong_tang",
+            "formula.xiang_sha_liu_jun_zi_tang",
+            "formula.ba_zhen_tang",
+            "formula.shi_quan_da_bu_tang"
+          ]
+        }
+      }
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_count": 366,
+      "paired_bilingual_field_bases": 21,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "property_channel_source_note_zh",
+          "populated_records": 80,
+          "missing_counterpart": "property_channel_source_note_en"
+        },
+        {
+          "field": "key_pairs_display_note_zh",
+          "populated_records": 2,
+          "missing_counterpart": "key_pairs_display_note_en"
+        },
+        {
+          "field": "taste_temperature_zh",
+          "populated_records": 143,
+          "missing_counterpart": "taste_temperature_en"
+        },
+        {
+          "field": "function_tags_zh",
+          "populated_records": 7,
+          "missing_counterpart": "function_tags_en"
+        },
+        {
+          "field": "name_header_note_zh",
+          "populated_records": 89,
+          "missing_counterpart": "name_header_note_en"
+        },
+        {
+          "field": "review_notes_zh",
+          "populated_records": 78,
+          "missing_counterpart": "review_notes_en"
+        },
+        {
+          "field": "deprecated_note_zh",
+          "populated_records": 6,
+          "missing_counterpart": "deprecated_note_en"
+        },
+        {
+          "field": "review_status_note_zh",
+          "populated_records": 41,
+          "missing_counterpart": "review_status_note_en"
+        },
+        {
+          "field": "category_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "category_note_en"
+        },
+        {
+          "field": "actions_en",
+          "populated_records": 366,
+          "missing_counterpart": "actions_zh"
+        },
+        {
+          "field": "key_indications_en",
+          "populated_records": 13,
+          "missing_counterpart": "key_indications_zh"
+        },
+        {
+          "field": "primary_actions_en",
+          "populated_records": 6,
+          "missing_counterpart": "primary_actions_zh"
+        },
+        {
+          "field": "related_formulas_note_en",
+          "populated_records": 1,
+          "missing_counterpart": "related_formulas_note_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 953,
+        "missing_zh_has_en": 253,
+        "en_has_cjk": 7,
+        "zh_missing_cjk": 1,
+        "array_length_mismatch": 43
+      },
+      "fields_with_gaps": {
+        "aliases": {
+          "both_populated": 71,
+          "missing_en_has_zh": 32,
+          "missing_zh_has_en": 10,
+          "both_empty": 253,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 43,
+          "sample_missing_en_ids": [
+            "herb.ma_huang",
+            "herb.bai_dou_kou",
+            "herb.chen_pi",
+            "herb.san_leng",
+            "herb.gua_lou"
+          ],
+          "sample_missing_zh_ids": [
+            "herb.ma_huang_gen",
+            "herb.ou_jie",
+            "herb.qing_dai",
+            "herb.she_chuang_zi",
+            "herb.si_gua_luo"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "category": {
+          "both_populated": 29,
+          "missing_en_has_zh": 289,
+          "missing_zh_has_en": 0,
+          "both_empty": 48,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.ma_huang",
+            "herb.gui_zhi",
+            "herb.zi_su_ye",
+            "herb.sheng_jiang",
+            "herb.xiang_ru"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "channels": {
+          "both_populated": 351,
+          "missing_en_has_zh": 6,
+          "missing_zh_has_en": 0,
+          "both_empty": 9,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.su_zi",
+            "herb.han_lian_cao",
+            "herb.wu_zei_gu",
+            "herb.sha_shen",
+            "herb.qian_cao_gen"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "classical_text": {
+          "both_populated": 39,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "both_empty": 326,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 1,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.fu_shen"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": [
+            "herb.chen_xiang"
+          ]
+        },
+        "contraindications": {
+          "both_populated": 360,
+          "missing_en_has_zh": 6,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.su_zi",
+            "herb.fu_xiao_mai",
+            "herb.han_lian_cao",
+            "herb.wu_zei_gu",
+            "herb.sha_shen"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "functions": {
+          "both_populated": 1,
+          "missing_en_has_zh": 365,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.ma_huang",
+            "herb.gui_zhi",
+            "herb.zi_su_ye",
+            "herb.sheng_jiang",
+            "herb.xiang_ru"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "indications": {
+          "both_populated": 356,
+          "missing_en_has_zh": 5,
+          "missing_zh_has_en": 0,
+          "both_empty": 5,
+          "en_has_cjk": 7,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.su_zi",
+            "herb.han_lian_cao",
+            "herb.wu_zei_gu",
+            "herb.sha_shen",
+            "herb.qian_cao_gen"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "modern_functions_detail": {
+          "both_populated": 3,
+          "missing_en_has_zh": 195,
+          "missing_zh_has_en": 0,
+          "both_empty": 168,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.ma_huang",
+            "herb.gui_zhi",
+            "herb.zi_su_ye",
+            "herb.sheng_jiang",
+            "herb.xiang_ru"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "modern_pharmacology": {
+          "both_populated": 78,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "both_empty": 287,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.zhu_ling"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "part_used": {
+          "both_populated": 97,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 243,
+          "both_empty": 26,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "herb.ma_huang",
+            "herb.gui_zhi",
+            "herb.zi_su_ye",
+            "herb.sheng_jiang",
+            "herb.xiang_ru"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "traditional_functions": {
+          "both_populated": 6,
+          "missing_en_has_zh": 53,
+          "missing_zh_has_en": 0,
+          "both_empty": 307,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "herb.ma_huang",
+            "herb.gui_zhi",
+            "herb.zi_su_ye",
+            "herb.sheng_jiang",
+            "herb.xiang_ru"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/herbs/high_yield_formula_seeds.json",
+      "record_count": 23,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "category_en",
+          "populated_records": 23,
+          "missing_counterpart": "category_zh"
+        },
+        {
+          "field": "pattern_focus_en",
+          "populated_records": 23,
+          "missing_counterpart": "pattern_focus_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pharmacology/dailymed_api_responses.json",
+      "record_count": 65,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pharmacology/drug_classes.json",
+      "record_count": 50,
+      "paired_bilingual_field_bases": 11,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "gap_note_zh",
+          "populated_records": 16,
+          "missing_counterpart": "gap_note_en"
+        },
+        {
+          "field": "adverse_effect_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "adverse_effect_note_en"
+        },
+        {
+          "field": "target_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "target_note_en"
+        },
+        {
+          "field": "bleeding_risk_zh",
+          "populated_records": 3,
+          "missing_counterpart": "bleeding_risk_en"
+        },
+        {
+          "field": "class_boxed_warning_zh",
+          "populated_records": 1,
+          "missing_counterpart": "class_boxed_warning_en"
+        },
+        {
+          "field": "monitoring_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "monitoring_note_en"
+        },
+        {
+          "field": "note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "note_en"
+        },
+        {
+          "field": "suffix_en",
+          "populated_records": 31,
+          "missing_counterpart": "suffix_zh"
+        },
+        {
+          "field": "mnemonic_en",
+          "populated_records": 3,
+          "missing_counterpart": "mnemonic_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pharmacology/drug_scope_manifest.json",
+      "record_count": 85,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "acupuncture_note_zh",
+          "populated_records": 14,
+          "missing_counterpart": "acupuncture_note_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pharmacology/drug_systems.json",
+      "record_count": 7,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "note_zh",
+          "populated_records": 3,
+          "missing_counterpart": "note_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/pharmacology/drug_targets.json",
+      "record_count": 40,
+      "paired_bilingual_field_bases": 4,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 4,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "mechanism_note": {
+          "both_populated": 11,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 4,
+          "both_empty": 25,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drugtarget.carbonic_anhydrase",
+            "drugtarget.glp1_receptor",
+            "drugtarget.thyroid_hormone_receptor",
+            "drugtarget.glucocorticoid_receptor"
+          ],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_count": 65,
+      "paired_bilingual_field_bases": 19,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "clinical_use_note_zh",
+          "populated_records": 4,
+          "missing_counterpart": "clinical_use_note_en"
+        },
+        {
+          "field": "gap_note_zh",
+          "populated_records": 33,
+          "missing_counterpart": "gap_note_en"
+        },
+        {
+          "field": "adverse_effect_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "adverse_effect_note_en"
+        },
+        {
+          "field": "target_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "target_note_en"
+        },
+        {
+          "field": "acupuncture_note_zh",
+          "populated_records": 20,
+          "missing_counterpart": "acupuncture_note_en"
+        },
+        {
+          "field": "tcm_relation_note_zh",
+          "populated_records": 35,
+          "missing_counterpart": "tcm_relation_note_en"
+        },
+        {
+          "field": "herb_drug_interaction_note_zh",
+          "populated_records": 20,
+          "missing_counterpart": "herb_drug_interaction_note_en"
+        },
+        {
+          "field": "monitoring_note_zh",
+          "populated_records": 21,
+          "missing_counterpart": "monitoring_note_en"
+        },
+        {
+          "field": "dual_role_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "dual_role_note_en"
+        },
+        {
+          "field": "label_format_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "label_format_note_en"
+        },
+        {
+          "field": "cultural_note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "cultural_note_en"
+        },
+        {
+          "field": "brand_names_en",
+          "populated_records": 59,
+          "missing_counterpart": "brand_names_zh"
+        },
+        {
+          "field": "suffix_en",
+          "populated_records": 23,
+          "missing_counterpart": "suffix_zh"
+        },
+        {
+          "field": "monitoring_requirements_en",
+          "populated_records": 35,
+          "missing_counterpart": "monitoring_requirements_zh"
+        },
+        {
+          "field": "renal_considerations_en",
+          "populated_records": 22,
+          "missing_counterpart": "renal_considerations_zh"
+        },
+        {
+          "field": "hepatic_considerations_en",
+          "populated_records": 21,
+          "missing_counterpart": "hepatic_considerations_zh"
+        },
+        {
+          "field": "subclass_en",
+          "populated_records": 14,
+          "missing_counterpart": "subclass_zh"
+        },
+        {
+          "field": "pharmacodynamics_summary_en",
+          "populated_records": 13,
+          "missing_counterpart": "pharmacodynamics_summary_zh"
+        },
+        {
+          "field": "overdose_en",
+          "populated_records": 10,
+          "missing_counterpart": "overdose_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 57,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "board_high_yield": {
+          "both_populated": 2,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 15,
+          "both_empty": 48,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drug.warfarin",
+            "drug.lisinopril",
+            "drug.metoprolol",
+            "drug.albuterol",
+            "drug.atropine"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "classic_association": {
+          "both_populated": 15,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 14,
+          "both_empty": 36,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drug.furosemide",
+            "drug.hydrochlorothiazide",
+            "drug.clopidogrel",
+            "drug.losartan",
+            "drug.amlodipine"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "exam_trap": {
+          "both_populated": 36,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 2,
+          "both_empty": 27,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drug.apixaban",
+            "drug.rivaroxaban"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "mnemonic": {
+          "both_populated": 15,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 19,
+          "both_empty": 31,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drug.furosemide",
+            "drug.hydrochlorothiazide",
+            "drug.spironolactone",
+            "drug.clopidogrel",
+            "drug.apixaban"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "pregnancy_lactation": {
+          "both_populated": 33,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 3,
+          "both_empty": 29,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drug.warfarin",
+            "drug.lisinopril",
+            "drug.metoprolol"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "serious_adverse_effects": {
+          "both_populated": 32,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 3,
+          "both_empty": 30,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drug.warfarin",
+            "drug.lisinopril",
+            "drug.metoprolol"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "warnings": {
+          "both_populated": 55,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 1,
+          "both_empty": 9,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "drug.losartan"
+          ],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/pharmacology/medlineplus_verified_links.json",
+      "record_count": 40,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "name_en",
+          "populated_records": 40,
+          "missing_counterpart": "name_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/exams/clinical_exams.json",
+      "record_count": 50,
+      "paired_bilingual_field_bases": 6,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/acupoints/361.json",
+      "record_count": 361,
+      "paired_bilingual_field_bases": 17,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "other_names_zh",
+          "populated_records": 251,
+          "missing_counterpart": "other_names_en"
+        },
+        {
+          "field": "name_intro_zh",
+          "populated_records": 360,
+          "missing_counterpart": "name_intro_en"
+        },
+        {
+          "field": "exam_pearl_en",
+          "populated_records": 361,
+          "missing_counterpart": "exam_pearl_zh"
+        },
+        {
+          "field": "contraindications_en",
+          "populated_records": 361,
+          "missing_counterpart": "contraindications_zh"
+        },
+        {
+          "field": "exam_importance_en",
+          "populated_records": 2,
+          "missing_counterpart": "exam_importance_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 423,
+        "missing_zh_has_en": 70,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 361,
+        "array_length_mismatch": 481
+      },
+      "fields_with_gaps": {
+        "cautions": {
+          "both_populated": 237,
+          "missing_en_has_zh": 67,
+          "missing_zh_has_en": 57,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 120,
+          "sample_missing_en_ids": [
+            "BL1",
+            "BL2",
+            "BL3",
+            "BL4",
+            "BL5"
+          ],
+          "sample_missing_zh_ids": [
+            "CV24",
+            "GV3",
+            "GV4",
+            "GV5",
+            "GV17"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "diagram_urls": {
+          "both_populated": 361,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 361,
+          "array_length_mismatch": 361,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": [
+            "BL1",
+            "BL2",
+            "BL3",
+            "BL4",
+            "BL5"
+          ]
+        },
+        "modern_research": {
+          "both_populated": 348,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 13,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "BL21",
+            "BL22",
+            "BL23",
+            "BL25",
+            "BL36"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "moxa": {
+          "both_populated": 4,
+          "missing_en_has_zh": 356,
+          "missing_zh_has_en": 0,
+          "both_empty": 1,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "BL1",
+            "BL2",
+            "BL3",
+            "BL4",
+            "BL5"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/acupoints/extra_points.json",
+      "record_count": 72,
+      "paired_bilingual_field_bases": 2,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "exam_importance_en",
+          "populated_records": 50,
+          "missing_counterpart": "exam_importance_zh"
+        },
+        {
+          "field": "exam_pearl_en",
+          "populated_records": 50,
+          "missing_counterpart": "exam_pearl_zh"
+        },
+        {
+          "field": "clinical_pearls_en",
+          "populated_records": 35,
+          "missing_counterpart": "clinical_pearls_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/channels/channels_and_charts.json",
+      "record_count": 20,
+      "paired_bilingual_field_bases": 13,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "aliases_en",
+          "populated_records": 20,
+          "missing_counterpart": "aliases_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 54,
+        "en_has_cjk": 29,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 1
+      },
+      "fields_with_gaps": {
+        "applications": {
+          "both_populated": 20,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 1,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "channel_rhyme": {
+          "both_populated": 14,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 6,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "Chong",
+            "Dai",
+            "Yangqiao",
+            "Yinqiao",
+            "Yangwei"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "dermatome": {
+          "both_populated": 13,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 7,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "LU",
+            "Chong",
+            "Dai",
+            "Yangqiao",
+            "Yinqiao"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "divergent_channel": {
+          "both_populated": 14,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 6,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "Chong",
+            "Dai",
+            "Yangqiao",
+            "Yinqiao",
+            "Yangwei"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "luo_channel": {
+          "both_populated": 13,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 7,
+          "both_empty": 0,
+          "en_has_cjk": 3,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "LU",
+            "Chong",
+            "Dai",
+            "Yangqiao",
+            "Yinqiao"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "muscle_channel": {
+          "both_populated": 14,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 6,
+          "both_empty": 0,
+          "en_has_cjk": 2,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "Chong",
+            "Dai",
+            "Yangqiao",
+            "Yinqiao",
+            "Yangwei"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "pathomechanism": {
+          "both_populated": 20,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 6,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "point_song": {
+          "both_populated": 2,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 18,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "ST",
+            "SP",
+            "HT",
+            "SI",
+            "BL"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "preservation": {
+          "both_populated": 20,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 14,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "qihua": {
+          "both_populated": 18,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 2,
+          "both_empty": 0,
+          "en_has_cjk": 4,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "LU",
+            "LI"
+          ],
+          "sample_zh_no_cjk_ids": []
+        },
+        "seam_anatomy": {
+          "both_populated": 18,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 2,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "LU",
+            "LI"
+          ],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/auricular/auricular_prescriptions.json",
+      "record_count": 23,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/auricular/gb93_index.json",
+      "record_count": 13,
+      "paired_bilingual_field_bases": 3,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "aliases_zh",
+          "populated_records": 3,
+          "missing_counterpart": "aliases_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/tung/elotus_all_12_zones.json",
+      "record_count": 12,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 12,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "name": {
+          "both_populated": 0,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 12,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [
+            "BrowseallTung",
+            "BrowseallTung",
+            "BrowseallTung",
+            "BrowseallTung",
+            "BrowseallTung"
+          ],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/tung/elotus_all_points.json",
+      "record_count": 222,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "name_en",
+          "populated_records": 222,
+          "missing_counterpart": "name_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/tung/elotus_master_list.json",
+      "record_count": 12,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/tung/point_index.json",
+      "record_count": 277,
+      "paired_bilingual_field_bases": 11,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "aliases_zh",
+          "populated_records": 69,
+          "missing_counterpart": "aliases_en"
+        },
+        {
+          "field": "reaction_area_zh",
+          "populated_records": 277,
+          "missing_counterpart": "reaction_area_en"
+        },
+        {
+          "field": "channels_zh",
+          "populated_records": 190,
+          "missing_counterpart": "channels_en"
+        },
+        {
+          "field": "combinations_zh",
+          "populated_records": 104,
+          "missing_counterpart": "combinations_en"
+        },
+        {
+          "field": "needle_sensation_zh",
+          "populated_records": 155,
+          "missing_counterpart": "needle_sensation_en"
+        },
+        {
+          "field": "application_zh",
+          "populated_records": 66,
+          "missing_counterpart": "application_en"
+        },
+        {
+          "field": "explanation_zh",
+          "populated_records": 134,
+          "missing_counterpart": "explanation_en"
+        },
+        {
+          "field": "source_provenance_note_zh",
+          "populated_records": 112,
+          "missing_counterpart": "source_provenance_note_en"
+        },
+        {
+          "field": "contraindications_en",
+          "populated_records": 277,
+          "missing_counterpart": "contraindications_zh"
+        },
+        {
+          "field": "diagram_urls_en",
+          "populated_records": 277,
+          "missing_counterpart": "diagram_urls_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 792
+      },
+      "fields_with_gaps": {
+        "action_tags": {
+          "both_populated": 277,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 247,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "disease_tags": {
+          "both_populated": 277,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 185,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "indications": {
+          "both_populated": 277,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 183,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        },
+        "traditional_functions": {
+          "both_populated": 277,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 177,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": []
+        }
+      }
+    },
+    {
+      "file": "data/tung/tungs_website_raw.json",
+      "record_count": 472,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/tung/tungs_website_structured.json",
+      "record_count": 472,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/learn/content_architecture_seed.json",
+      "record_count": 8,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "description_en",
+          "populated_records": 8,
+          "missing_counterpart": "description_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 1,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "title": {
+          "both_populated": 8,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 1,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": [
+            "learn.category.master_tung"
+          ]
+        }
+      }
+    },
+    {
+      "file": "data/learn/source_alignment.json",
+      "record_count": 6,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/adverse_event_vocabulary.json",
+      "record_count": 8,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/avs_advice_library.json",
+      "record_count": 13,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "advice_zh",
+          "populated_records": 13,
+          "missing_counterpart": "advice_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/clinical_term_zh_map.json",
+      "record_count": 1207,
+      "paired_bilingual_field_bases": 0,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/cloudtcm_formula_indication_en.json",
+      "record_count": 58,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/condition_category_vocabulary.json",
+      "record_count": 12,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/exposure_vocabulary.json",
+      "record_count": 9,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/lifestyle_factor_vocabulary.json",
+      "record_count": 26,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "value_hint_en",
+          "populated_records": 26,
+          "missing_counterpart": "value_hint_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/modality_vocabulary.json",
+      "record_count": 11,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/pattern_family_vocabulary.json",
+      "record_count": 8,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "scope_zh",
+          "populated_records": 8,
+          "missing_counterpart": "scope_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/point_category_vocabulary.json",
+      "record_count": 20,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "alt_en",
+          "populated_records": 14,
+          "missing_counterpart": "alt_zh"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/supplement_category_vocabulary.json",
+      "record_count": 8,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/symptom_laterality.json",
+      "record_count": 6,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "note_zh",
+          "populated_records": 1,
+          "missing_counterpart": "note_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/symptom_quality.json",
+      "record_count": 14,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/symptom_taxonomy.json",
+      "record_count": 13,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/symptom_timing.json",
+      "record_count": 15,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/tcm_disease_taxonomy.json",
+      "record_count": 11,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [],
+      "totals": {
+        "missing_en_has_zh": 0,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 0,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {}
+    },
+    {
+      "file": "data/config/tcm_pattern_canon.json",
+      "record_count": 140,
+      "paired_bilingual_field_bases": 1,
+      "solo_unpaired_language_fields": [
+        {
+          "field": "formula_zh",
+          "populated_records": 140,
+          "missing_counterpart": "formula_en"
+        },
+        {
+          "field": "symptoms_zh",
+          "populated_records": 108,
+          "missing_counterpart": "symptoms_en"
+        }
+      ],
+      "totals": {
+        "missing_en_has_zh": 140,
+        "missing_zh_has_en": 0,
+        "en_has_cjk": 0,
+        "zh_missing_cjk": 1,
+        "array_length_mismatch": 0
+      },
+      "fields_with_gaps": {
+        "name": {
+          "both_populated": 0,
+          "missing_en_has_zh": 140,
+          "missing_zh_has_en": 0,
+          "both_empty": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 1,
+          "array_length_mismatch": 0,
+          "sample_missing_en_ids": [
+            "pat.氣血不和",
+            "pat.臟腑虛弱",
+            "pat.肝氣鬱結",
+            "pat.氣滯血瘀",
+            "pat.腎陽虛"
+          ],
+          "sample_missing_zh_ids": [],
+          "sample_zh_no_cjk_ids": [
+            "pat.1"
+          ]
+        }
+      }
+    }
+  ],
+  "high_priority_data_gaps": [
+    {
+      "file": "data/pathology/tdis_registry.json",
+      "field_base": "definition",
+      "records_total": 160,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 41,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": []
+    },
+    {
+      "file": "data/pathology/tdis_registry.json",
+      "field_base": "red_flags",
+      "records_total": 160,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 4,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "HIGH",
+      "sample_ids": []
+    },
+    {
+      "file": "data/symptoms/symptoms.json",
+      "field_base": "definition",
+      "records_total": 154,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 9,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": []
+    },
+    {
+      "file": "data/herbs/cloudtcm_formula_indication_tags.json",
+      "field_base": "name",
+      "records_total": 2473,
+      "missing_en_has_zh": 2415,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": [
+        "cloudtcm.formula_indication.38631",
+        "cloudtcm.formula_indication.23695",
+        "cloudtcm.formula_indication.1348",
+        "cloudtcm.formula_indication.1107",
+        "cloudtcm.formula_indication.29264"
+      ]
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "field_base": "actions",
+      "records_total": 225,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 1,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": []
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "field_base": "cautions",
+      "records_total": 225,
+      "missing_en_has_zh": 1,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "HIGH",
+      "sample_ids": [
+        "formula.gui_zhi_fu_ling_wan"
+      ]
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "field_base": "contraindications",
+      "records_total": 366,
+      "missing_en_has_zh": 6,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "HIGH",
+      "sample_ids": [
+        "herb.su_zi",
+        "herb.fu_xiao_mai",
+        "herb.han_lian_cao",
+        "herb.wu_zei_gu",
+        "herb.sha_shen"
+      ]
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "field_base": "indications",
+      "records_total": 366,
+      "missing_en_has_zh": 5,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 7,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": [
+        "herb.su_zi",
+        "herb.han_lian_cao",
+        "herb.wu_zei_gu",
+        "herb.sha_shen",
+        "herb.qian_cao_gen"
+      ]
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "field_base": "serious_adverse_effects",
+      "records_total": 65,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 3,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": [
+        "drug.warfarin",
+        "drug.lisinopril",
+        "drug.metoprolol"
+      ]
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "field_base": "warnings",
+      "records_total": 65,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 1,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "HIGH",
+      "sample_ids": [
+        "drug.losartan"
+      ]
+    },
+    {
+      "file": "data/acupoints/361.json",
+      "field_base": "cautions",
+      "records_total": 361,
+      "missing_en_has_zh": 67,
+      "missing_zh_has_en": 57,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 120,
+      "severity": "HIGH",
+      "sample_ids": [
+        "BL1",
+        "BL2",
+        "BL3",
+        "BL4",
+        "BL5",
+        "CV24"
+      ]
+    },
+    {
+      "file": "data/tung/elotus_all_12_zones.json",
+      "field_base": "name",
+      "records_total": 12,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 12,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": [
+        "BrowseallTung"
+      ]
+    },
+    {
+      "file": "data/tung/point_index.json",
+      "field_base": "action_tags",
+      "records_total": 277,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 247,
+      "severity": "MED",
+      "sample_ids": []
+    },
+    {
+      "file": "data/tung/point_index.json",
+      "field_base": "indications",
+      "records_total": 277,
+      "missing_en_has_zh": 0,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 0,
+      "array_length_mismatch": 183,
+      "severity": "MED",
+      "sample_ids": []
+    },
+    {
+      "file": "data/config/tcm_pattern_canon.json",
+      "field_base": "name",
+      "records_total": 140,
+      "missing_en_has_zh": 140,
+      "missing_zh_has_en": 0,
+      "en_has_cjk": 0,
+      "zh_missing_cjk": 1,
+      "array_length_mismatch": 0,
+      "severity": "MED",
+      "sample_ids": [
+        "pat.氣血不和",
+        "pat.臟腑虛弱",
+        "pat.肝氣鬱結",
+        "pat.氣滯血瘀",
+        "pat.腎陽虛",
+        "pat.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,815 @@
+{
+  "schema_version": "p09_localization_repair_candidates_v1",
+  "package_id": "package09",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "d897565f",
+  "review_status": "REVIEW_ONLY",
+  "authorization_boundary": "Staging repair candidates and prototype i18n specification ONLY. Does NOT modify frozen js/**, index.html, styles.css, or canonical data/**.json without Ting/Claude/Codex approval.",
+  "language_specification": {
+    "en_mode": "Complete English across navigation, knowledge cards, buttons, modals, tooltips, filters, empty states, errors, and safety warnings; ZERO silent fallback to Chinese paragraphs.",
+    "zh_hant_mode": "Complete Traditional Chinese retaining essential standardized clinical/drug English terminology (e.g., INR, DOAC, PPI, CBT-I, international acupoint codes).",
+    "bilingual_mode": "Complete parallel Traditional Chinese + English across titles, definitions, clinical content, and mandatory safety warnings (NEVER title-only translation).",
+    "patient_education_language_independence": "Patient handout / AVS output language (`patient_preferred_language`) MUST be stored and rendered strictly independent of `app_display_language`, with zero automatic inheritance and zero ethnicity/surname inference."
+  },
+  "prioritized_work_packages_by_owner": {
+    "p0_safety_and_patient_facing": [
+      {
+        "candidate_id": "LOC_P0_01",
+        "owner": "Claude + Codex (requires UI freeze exception or Codex 12/19 IA V3)",
+        "target_files": [
+          "js/avs.js",
+          "js/care-draft.js",
+          "js/preshift-ui.js"
+        ],
+        "severity": "HIGH",
+        "issue": "Decouple AVS / patient-facing handout language (`patient_preferred_language`) from clinician `app_display_language` and eliminate single-language hardcoded strings in AVS/care-draft outputs.",
+        "acceptance_criteria": "Clinician viewing UI in zh-Hant can export an English-only AVS/handout with 0 CJK characters, and vice versa."
+      },
+      {
+        "candidate_id": "LOC_P0_02",
+        "owner": "Claude (data/knowledge.js contract)",
+        "target_files": [
+          "js/knowledge.js",
+          "app.js"
+        ],
+        "severity": "HIGH",
+        "issue": "Audit and replace 111 raw fallback expressions (`_zh || _en` / `_en || _zh`) with explicit mode-aware renderers (`renderLocalizedText(en, zh, mode, { safetyCritical })`) that never silently render Chinese prose in English mode and never omit either language on safety fields in bilingual mode.",
+        "acceptance_criteria": "Zero silent Chinese fallback in English mode; explicit missing-translation diagnostic token in dev/audit mode only."
+      }
+    ],
+    "p1_data_encoding_baseline_43_cleanup": {
+      "owner": "Claude / content lines (after Ting confirmation)",
+      "severity": "MED",
+      "baseline_count": 43,
+      "summary": "Exact file & JSON path ledger of all 43 baseline validate-encoding.js items (formulas.json English disease terms in _zh, herb_canon_shortlist.json 4 English draft notes in _zh, content_architecture_seed.json corrupted question-mark placeholder, patient_record_system_map.json SOAP Note in title_zh).",
+      "proposed_safe_bilingual_repairs_sample": [
+        {
+          "file": "data/clinical_cases/patient_record_system_map.json",
+          "json_path": "$.modules[1].title_zh",
+          "old_val": "SOAP Note",
+          "proposed_val": "SOAP 病歷紀錄"
+        },
+        {
+          "file": "data/learn/content_architecture_seed.json",
+          "json_path": "$.categories[1].title_zh",
+          "old_val": "[4-literal-question-marks]",
+          "proposed_val": "待補分類標題（SOURCE_PENDING）"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[52].treats_zh[31]",
+          "old_val": "Inflammatory bowel syndrome",
+          "proposed_val": "發炎性腸病／腸躁症候群（原 English import 待原典覆核）"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[59].treats_zh[42]",
+          "old_val": "Obstruction",
+          "proposed_val": "梗阻／閉阻（原 English import 待原典覆核）"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[147].treats_zh[17]",
+          "old_val": "Low back",
+          "proposed_val": "下背痛／腰部不適（原 English import 待原典覆核）"
+        }
+      ],
+      "full_encoding_item_ledger": [
+        {
+          "file": "data/clinical_cases/patient_record_system_map.json",
+          "json_path": "$.modules[1].title_zh",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "SOAP Note"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[25].modern_applications_zh[30]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Loffler’s Syndrome"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[25].treats_zh[30]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Loffler’s Syndrome"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[52].modern_applications_zh[31]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Inflammatory bowel syndrome"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[52].treats_zh[31]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Inflammatory bowel syndrome"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[59].modern_applications_zh[42]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Obstruction"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[59].treats_zh[42]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Obstruction"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[69].modern_applications_zh[51]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Nervous ulcers"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[69].treats_zh[51]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Nervous ulcers"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[70].modern_applications_zh[76]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Shwachman syndrome"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[70].treats_zh[76]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Shwachman syndrome"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[77].modern_applications_zh[61]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Bronchiaesthenia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[77].treats_zh[61]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Bronchiaesthenia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[78].modern_applications_zh[73]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Bronchiaesthenia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[78].treats_zh[73]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Bronchiaesthenia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[79].modern_applications_zh[101]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Cystic tuberculosis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[79].treats_zh[101]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Cystic tuberculosis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[103].modern_applications_zh[18]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Metrypertrophia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[103].treats_zh[18]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Metrypertrophia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[112].modern_applications_zh[50]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Dacrystitis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[112].modern_applications_zh[57]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Vital conjunctivitis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[112].treats_zh[50]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Dacrystitis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[112].treats_zh[57]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Vital conjunctivitis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[113].modern_applications_zh[35]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Thrombocytic purpura"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[113].treats_zh[35]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Thrombocytic purpura"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[124].modern_applications_zh[42]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Labyrinths"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[124].treats_zh[42]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Labyrinths"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[147].modern_applications_zh[17]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Low back"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[147].treats_zh[17]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Low back"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[194].modern_applications_zh[52]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Noctiphobia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[194].treats_zh[52]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Noctiphobia"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[197].modern_applications_zh[11]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Acute icteric nephroatrophy"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[197].treats_zh[11]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Acute icteric nephroatrophy"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[204].modern_applications_zh[20]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Herpetiformis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[204].treats_zh[20]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Herpetiformis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[211].modern_applications_zh[16]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Periproctosis"
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "json_path": "$.records[211].treats_zh[16]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Periproctosis"
+        },
+        {
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "json_path": "$.records[81].chinese_depth_track.summary_zh",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Draft Chinese-depth note pending CloudTCM or institutional Chinese source review."
+        },
+        {
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "json_path": "$.records[102].chinese_depth_track.summary_zh",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Draft Chinese-depth note pending CloudTCM or institutional Chinese source review."
+        },
+        {
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "json_path": "$.records[111].chinese_depth_track.summary_zh",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "Draft Chinese-depth note pending CloudTCM or institutional Chinese source review."
+        },
+        {
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "json_path": "$.records[282].classical_text_zh[1]",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "American Dragon notes: warm but not dry, flowing and not astringing."
+        },
+        {
+          "file": "data/learn/content_architecture_seed.json",
+          "json_path": "$.categories[1].title_zh",
+          "issue": "question_mark_only",
+          "current_value": "[literal-question-marks-placeholder]"
+        },
+        {
+          "file": "data/learn/content_architecture_seed.json",
+          "json_path": "$.categories[1].title_zh",
+          "issue": "chinese_field_without_cjk",
+          "current_value": "[literal-question-marks-placeholder]"
+        }
+      ]
+    },
+    "p1_canonical_data_bilingual_gaps": {
+      "owner": "Antigravity content batches + Claude review",
+      "severity": "MED",
+      "high_priority_gap_groups": [
+        {
+          "file": "data/pathology/tdis_registry.json",
+          "field_base": "definition",
+          "records_total": 160,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 41,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": []
+        },
+        {
+          "file": "data/pathology/tdis_registry.json",
+          "field_base": "red_flags",
+          "records_total": 160,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 4,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "HIGH",
+          "sample_ids": []
+        },
+        {
+          "file": "data/symptoms/symptoms.json",
+          "field_base": "definition",
+          "records_total": 154,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 9,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": []
+        },
+        {
+          "file": "data/herbs/cloudtcm_formula_indication_tags.json",
+          "field_base": "name",
+          "records_total": 2473,
+          "missing_en_has_zh": 2415,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": [
+            "cloudtcm.formula_indication.38631",
+            "cloudtcm.formula_indication.23695",
+            "cloudtcm.formula_indication.1348",
+            "cloudtcm.formula_indication.1107",
+            "cloudtcm.formula_indication.29264"
+          ]
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "field_base": "actions",
+          "records_total": 225,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 1,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": []
+        },
+        {
+          "file": "data/herbs/formulas.json",
+          "field_base": "cautions",
+          "records_total": 225,
+          "missing_en_has_zh": 1,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "HIGH",
+          "sample_ids": [
+            "formula.gui_zhi_fu_ling_wan"
+          ]
+        },
+        {
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "field_base": "contraindications",
+          "records_total": 366,
+          "missing_en_has_zh": 6,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "HIGH",
+          "sample_ids": [
+            "herb.su_zi",
+            "herb.fu_xiao_mai",
+            "herb.han_lian_cao",
+            "herb.wu_zei_gu",
+            "herb.sha_shen"
+          ]
+        },
+        {
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "field_base": "indications",
+          "records_total": 366,
+          "missing_en_has_zh": 5,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 7,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": [
+            "herb.su_zi",
+            "herb.han_lian_cao",
+            "herb.wu_zei_gu",
+            "herb.sha_shen",
+            "herb.qian_cao_gen"
+          ]
+        },
+        {
+          "file": "data/pharmacology/drugs.json",
+          "field_base": "serious_adverse_effects",
+          "records_total": 65,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 3,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": [
+            "drug.warfarin",
+            "drug.lisinopril",
+            "drug.metoprolol"
+          ]
+        },
+        {
+          "file": "data/pharmacology/drugs.json",
+          "field_base": "warnings",
+          "records_total": 65,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 1,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "HIGH",
+          "sample_ids": [
+            "drug.losartan"
+          ]
+        },
+        {
+          "file": "data/acupoints/361.json",
+          "field_base": "cautions",
+          "records_total": 361,
+          "missing_en_has_zh": 67,
+          "missing_zh_has_en": 57,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 120,
+          "severity": "HIGH",
+          "sample_ids": [
+            "BL1",
+            "BL2",
+            "BL3",
+            "BL4",
+            "BL5",
+            "CV24"
+          ]
+        },
+        {
+          "file": "data/tung/elotus_all_12_zones.json",
+          "field_base": "name",
+          "records_total": 12,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 12,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": [
+            "BrowseallTung"
+          ]
+        },
+        {
+          "file": "data/tung/point_index.json",
+          "field_base": "action_tags",
+          "records_total": 277,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 247,
+          "severity": "MED",
+          "sample_ids": []
+        },
+        {
+          "file": "data/tung/point_index.json",
+          "field_base": "indications",
+          "records_total": 277,
+          "missing_en_has_zh": 0,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 0,
+          "array_length_mismatch": 183,
+          "severity": "MED",
+          "sample_ids": []
+        },
+        {
+          "file": "data/config/tcm_pattern_canon.json",
+          "field_base": "name",
+          "records_total": 140,
+          "missing_en_has_zh": 140,
+          "missing_zh_has_en": 0,
+          "en_has_cjk": 0,
+          "zh_missing_cjk": 1,
+          "array_length_mismatch": 0,
+          "severity": "MED",
+          "sample_ids": [
+            "pat.氣血不和",
+            "pat.臟腑虛弱",
+            "pat.肝氣鬱結",
+            "pat.氣滯血瘀",
+            "pat.腎陽虛",
+            "pat.1"
+          ]
+        }
+      ]
+    },
+    "p2_ui_surface_i18n_catalog_for_codex_1219": {
+      "owner": "Codex (12/19 UI/UX track; UI freeze respected today)",
+      "severity": "MED",
+      "modules_without_lang_switch_count": 38,
+      "modules_without_lang_switch": [
+        {
+          "file": "js/auto-link.js",
+          "surface": "acupoints_meridians",
+          "zh_only_hits": 8,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/avs.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 25,
+          "en_only_control_hits": 0,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/care-draft.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 115,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/case-compare-ui.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 6,
+          "en_only_control_hits": 1,
+          "severity": "MED"
+        },
+        {
+          "file": "js/case-compare.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 2,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/case-learning.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 56,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/case-search.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 27,
+          "en_only_control_hits": 0,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/clinical-sqlite-backend.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 67,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/clinical-store.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 4,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/cloud-mirror.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 3,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/deep-study.js",
+          "surface": "board_exam_learning_quiz",
+          "zh_only_hits": 12,
+          "en_only_control_hits": 0,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/exam-check.js",
+          "surface": "physical_examination",
+          "zh_only_hits": 14,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/herb-dose.js",
+          "surface": "herbs_formulas_pharmacology",
+          "zh_only_hits": 17,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/herb-inventory-ui.js",
+          "surface": "herbs_formulas_pharmacology",
+          "zh_only_hits": 117,
+          "en_only_control_hits": 6,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/herb-inventory.js",
+          "surface": "herbs_formulas_pharmacology",
+          "zh_only_hits": 69,
+          "en_only_control_hits": 0,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/interaction-check.js",
+          "surface": "herbs_formulas_pharmacology",
+          "zh_only_hits": 20,
+          "en_only_control_hits": 0,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/learning-queue-ui.js",
+          "surface": "board_exam_learning_quiz",
+          "zh_only_hits": 18,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/learning-queue.js",
+          "surface": "board_exam_learning_quiz",
+          "zh_only_hits": 6,
+          "en_only_control_hits": 1,
+          "severity": "MED"
+        },
+        {
+          "file": "js/monthly-journal-ui.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 35,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/monthly-journal.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 8,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/notes.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 32,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/outreach.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 41,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/patient-id-migration.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 9,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/practice-audit.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 16,
+          "en_only_control_hits": 0,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/prepost-ui.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 4,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/prepost.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 6,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/preshift-export.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 32,
+          "en_only_control_hits": 2,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/preshift-ui.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 61,
+          "en_only_control_hits": 5,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/preshift.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 84,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/previsit-validator.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 24,
+          "en_only_control_hits": 1,
+          "severity": "HIGH"
+        },
+        {
+          "file": "js/review.js",
+          "surface": "board_exam_learning_quiz",
+          "zh_only_hits": 3,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/rx-profile.js",
+          "surface": "herbs_formulas_pharmacology",
+          "zh_only_hits": 7,
+          "en_only_control_hits": 0,
+          "severity": "MED"
+        },
+        {
+          "file": "js/visit-handoff.js",
+          "surface": "clinical_cases_preshift_soap_avs",
+          "zh_only_hits": 66,
+          "en_only_control_hits": 0,
+          "severity": "HIGH"
+        }
+      ],
+      "proposed_pure_i18n_helper_prototype_spec": {
+        "note": "Non-invasive specification for Codex/Claude adoption — NOT wired into frozen app.js/js/** yet.",
+        "function_signature": "renderLocalizedField({ en, zh, mode, isSafetyCritical, extendedOverlays })",
+        "rules": [
+          "mode === \"en\": return en ONLY; if en missing, NEVER return zh — return structured missing-en marker for audit and fail-closed on safetyCritical.",
+          "mode === \"zh-Hant\": return zh ONLY; if zh missing, NEVER silently return untranslated en paragraph — return structured missing-zh marker and fail-closed on safetyCritical.",
+          "mode === \"bilingual\": return parallel { zh, en }; on safetyCritical, reject if either side is empty.",
+          "patient handout rendering MUST accept explicit `patientPreferredLanguage` parameter independent of `appDisplayLanguage`."
+        ]
+      }
+    }
+  }
+}
