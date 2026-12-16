@@ -1,3 +1,53 @@
+# ANTIGRAVITY HANDOFF — Antigravity 的派工單與驗收狀態
+
+> **這份檔案只管兩件事:Antigravity 的派工單,以及每張派工單的驗收狀態。**(2026-12-16 Ting 裁定,正本在憲法 §一)
+> - 派工單由 Ting 或 Claude 開;驗收結果由 Claude 填。Antigravity 只讀這份,不寫。
+> - 一件任務的完整內容只寫在這裡。`AI_TEAM_HANDOFF.md` 和 `PROJECT_LOG.md` 只放一行連結。
+> - **沒有派工單的分支,不審、不落地。** 開工前先確認下方索引有你的 Package 編號。
+>   如果 Ting 是在別處(例如跟 SOL)口頭授權,請 Ting 或 Claude 先在這裡補登,再開始做。
+> - 巡檢旗標(🔍)只記錄有新分支,不是派工單。
+
+## 派工索引
+
+| Package | 分支 @ HEAD | 狀態 | 結果 |
+|---|---|---|---|
+| P05 | exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8` | ✅ 已落地 `66b404d2` | 見 AI_TEAM_HANDOFF「Package 05 整合」 |
+| **P06** | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | ✅ 已驗收(補登,見下) | B/C/D 落庫;A 只取方劑考綱標記修正;A/E 其餘留 staging |
+| P07 · P07 Batch 2 · P08 | 見下方 🔍 巡檢旗標 | ⏸ 等 Ting 確認授權 | 確認後由 Claude 在此補登派工單,再驗收 |
+
+---
+
+## ✅ Package 06 派工單(補登)與驗收結果 — 2026-12-16 Claude
+
+**派工單(補登)。** Ting 原話:「Package 06 是我與 SOL 今天早上安排給 Antigravity 的 SWCS 1–3 與
+Board Exam 知識整合任務,已有我的授權,只是派工紀錄沒有同步寫入 GitHub。請補登正式 dispatch,
+直接審核現有成果,不要要求 Antigravity 重做。」
+- 允許的檔案:`data/staging/package06/**`(只放 staging)
+- 禁止的檔案:canonical `data/**.json`、`data/generated/**`、UI、scripts
+- 範圍:Track A 考綱對照、B 急症卡加深 7、C 空病理卡 13、D 新病症 3 + 高血壓修訂、E SWCS1/3 檢驗
+- 完成的定義:Claude 驗收,能落庫的落庫,證據不足的留 staging
+
+**驗收結果**(MEASURED TREE:`claude/symptom-cards-batch1-2026-12-16`,基底 `origin/main`):
+
+| 軌 | 結果 | 依據 |
+|---|---|---|
+| A 考綱對照 | 考綱權重(BIO 16 / FOM 7 / ACPL 9 / CH 8 個節點)與 repo 正本 `curriculum/board/*.md` 全部相符;1719 個 locator 都解析得到 | 這一軌讓 Claude 抓到 repo 方劑考綱標記的錯:22 首不在 Appendix C 卻標 ★、10 首在表上卻沒標。已修,並加閘門 `validate-formula-board-list`(舊資料跑 FAIL 33)。對照本體留在 staging:沒有正式欄位、也沒有渲染端 |
+| B 急症 7 張 | ✅ 落庫 | 新版較深;舊版的「臨床定位」與「編碼備註」兩段新版拿掉了,已補回(只加深不刪除)。重要特徵與診斷方法逐張讀過,新版都有涵蓋 |
+| C 空病理 13 張 | ✅ 落庫 | 只填空欄,0 個有值欄位被覆寫。depression 的 SAFETY_HOLD 不動 |
+| D 新病症 3 張 + 高血壓 | ✅ 落庫 | 腦膜炎、急性冠心症、莫頓神經瘤。`_staged_*` 中繼欄位沒帶進正式庫。高血壓改依 2025 AHA/ACC,舊的 140/90 保留,註明是 WHO/ESH 標準 |
+| E SWCS1/3 檢驗 | ⏸ 留 staging | 沒有正式入庫契約;它自己的治理說明也寫了「pending Claude schema contract」 |
+
+**A/E 放在哪裡**:原分支 `d78be22f` 的 `data/staging/package06/`,沒有合進 main。原因是 Track A 引用了 7 個已退役的 id(例如 `pattern.liver_fire_flaring`、`herb.sha_shen`),main 的閘門 `validate-retired-id-references` 會擋。等 `board_tags` 契約定好,Claude 會把 id 改指到正式卡,再落庫。
+
+- 來源:B/C/D 引用的 25 個 PubMed 編號,在 Europe PMC 全部核到,標題相符;沒有禁用網站。
+- 數字:病症 508 → 511,新增 3、修改 21,逐筆比對損失 0 行。
+- **給 Antigravity 的回饋**(不用重做,下次照做):
+  1. 加深既有欄位時,舊段落不要整段拿掉。改寫可以,但每一段原有的重點要留在新文字裡。
+  2. 新卡不要帶 `_staged_*` 欄位,staging 中繼資料放 manifest。
+  3. 自寫的 Appendix 解析器漏抓了跨行條目(桂枝加龍骨牡蠣湯、蠲痹湯);下次解析數要先對總數。
+
+---
+
 ## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——又多 3 支新分支(P07、P07 Batch 2、P08),分支自己在 `ANTIGRAVITY_HANDOFF.md` 寫「Ting/SOL 正式派工授權」,但這份檔案(main 版本)跟 `PROJECT_LOG.md` 都查不到對應派工記錄
 
 繼上一條 P06 旗標(未裁定)之後,遠端這段時間(2026-12-16 11:38–12:40 PT)又多推 3 支分支,
