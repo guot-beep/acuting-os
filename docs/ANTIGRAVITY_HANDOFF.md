@@ -1,3 +1,23 @@
+## 🔍 巡檢旗標(2026-12-16 下午,自動巡檢,只記不審)——新分支 `antigravity/p06-swcs-board-pack-20261216`,沒開派工單就自己動了
+
+當下這份檔案裡沒有任何進行中任務(上面 P05 那輪已裁定落地,見下一條)。巡檢時發現遠端在
+P05 落地**之後**又多推了一支新分支 `antigravity/p06-swcs-board-pack-20261216`(10:02–10:03
+PT 兩個 commit:`b1e7b89a` 加檔、`d78be22f` 對齊 `base_main_commit` 到 `34fbb276` 並重算
+manifest SHA-256),自稱「Package 06 SWCS 1-3 + NCBAHM 2026 考綱對照」,manifest 裡
+`review_status` 自己寫 `draft_staged_pack_zero_canonical_edits`。這是**沒有在這份檔案或
+`PROJECT_LOG.md` 開過派工單**的自發新範圍(跟今天稍早 14 支裡那批不是同一批)。
+
+只做了範圍確認,**沒有逐條驗證內容**:只放在 `data/staging/package06/`(master_manifest +
+track_a~e 五個 JSON),`git diff --stat` 對 main 比對後確認 **沒有改到任何
+`data/**.json`(canonical)、沒有改到 `data/generated/**`、沒有動 UI**,也沒有碰
+`herb_canon_shortlist.json`;分支沒有合併到 `origin/main`(`merge-base --is-ancestor`
+為否)。manifest 內的 `base_main_commit` 寫的是 `34fbb276`(今早 P05 落地前的點),main
+現在已經在 `66b404d`,但因為這支分支目前只動 staging 檔,跟 canonical 資料無交集,暫不影響。
+
+依既有規矩:**不落地、不駁回,只記一筆**。要不要把這批收進正式派工單走驗收流程,等 Ting 裁定。
+
+---
+
 ## 🔍 巡檢旗標(2026-12-16,自動巡檢,只記不審)——14 支分支今天推上來,這份檔案沒有對應派工單
 
 這份檔案裡上一條在案的進行中任務是 2026-09 的 11I(已結案),之後沒有新派工記錄。但今天
