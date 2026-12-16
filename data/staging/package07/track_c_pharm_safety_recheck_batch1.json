@@ -1,0 +1,2009 @@
+{
+  "schema_version": "p07_track_c_pharm_safety_recheck_v1",
+  "package_id": "package07",
+  "track": "Track C — Remaining 42 Overdue Western Drugs Safety Recheck (Batch 1 Deep XML + 42/42 Live Metadata Audit)",
+  "generated_at": "2026-12-16",
+  "base_commit": "f81dfd8f",
+  "review_status": "draft",
+  "canonical_writes_performed": false,
+  "queue_reconciliation": {
+    "total_overdue_in_source_recheck_queue": 52,
+    "previously_deep_audited_p03_p04_anticoag_antiplatelet": 10,
+    "remaining_overdue_scope_for_p07": 42,
+    "live_dailymed_metadata_and_product_scope_audited": "42/42",
+    "full_spl_xml_section_by_section_audited_batch1": "20/42",
+    "queued_for_batch2_full_xml_audit": "22/42",
+    "opioids_in_overdue_queue_count": 0,
+    "opioids_and_recent_antidiabetics_note": "drug.oxycodone, drug.insulin_glargine, drug.semaglutide, drug.empagliflozin, drug.duloxetine, and drug.meloxicam were added in 2026-12 (fresh, not in the 52-entry source_recheck_queue.json). Among the 42 remaining overdue entries, Tier 1 has 1 antidiabetic (drug.metformin) and Tier 3 has 0 opioids."
+  },
+  "systemic_findings_across_all_42": {
+    "post_retrieval_republished_labels_after_2026_08_09": [
+      {
+        "drug_id": "drug.acetazolamide",
+        "live_published_date": "2026-11-27",
+        "spl_version": 13,
+        "in_batch1_xml": false
+      },
+      {
+        "drug_id": "drug.carbamazepine",
+        "live_published_date": "2026-11-23",
+        "spl_version": 12,
+        "in_batch1_xml": true
+      },
+      {
+        "drug_id": "drug.carbidopa_levodopa",
+        "live_published_date": "2026-10-23",
+        "spl_version": 22,
+        "in_batch1_xml": false
+      },
+      {
+        "drug_id": "drug.hydrochlorothiazide",
+        "live_published_date": "2026-11-16",
+        "spl_version": 6,
+        "in_batch1_xml": true
+      },
+      {
+        "drug_id": "drug.ibuprofen",
+        "live_published_date": "2026-09-02",
+        "spl_version": 26,
+        "in_batch1_xml": true
+      },
+      {
+        "drug_id": "drug.letrozole",
+        "live_published_date": "2026-08-19",
+        "spl_version": 13,
+        "in_batch1_xml": false
+      },
+      {
+        "drug_id": "drug.lorazepam",
+        "live_published_date": "2026-11-18",
+        "spl_version": 11,
+        "in_batch1_xml": true
+      },
+      {
+        "drug_id": "drug.metoprolol",
+        "live_published_date": "2026-09-16",
+        "spl_version": 5,
+        "in_batch1_xml": true
+      },
+      {
+        "drug_id": "drug.spironolactone",
+        "live_published_date": "2026-08-17",
+        "spl_version": 9,
+        "in_batch1_xml": true
+      }
+    ],
+    "critical_product_or_route_mismatches": [
+      "drug.mannitol: attached setid 5b44e248-4b7b-4777-954a-921c7b309944 is URETHRAL IRRIGANT (SORBITOL-MANNITOL IRRIGANT), NOT IV OSMITROL INJECTION! Replace with 0d914965-7001-45cb-ba51-d7c5964b05bc.",
+      "drug.atropine: attached setid a116af5c-ba4c-408c-9a02-4bc33772aa8d is 1% OPHTHALMIC EYE DROPS, NOT parenteral ATROPINE SULFATE INJECTION! Replace with fbfdf718-befe-ad22-e053-6294a90a3715.",
+      "drug.acetaminophen: attached setid 58840cf4-aceb-c7cf-e063-6294a90a5ff4 is OTC Drug Facts label — requires dual-layer professional pharmacology sourcing (like Aspirin OTC)."
+    ],
+    "missing_drug_interactions_en_count": "28/42",
+    "missing_warnings_en_count": "8/42",
+    "missing_pregnancy_lactation_en_count": "9/42",
+    "legacy_fda_pregnancy_category_letters_count": "16/42",
+    "queue_removal_policy_note": "Zero drugs may have retrieved_date bumped without applying their verified field-level safety patches. Even among the 5 minor-enrichment Batch 1 drugs (metformin, alprazolam, lorazepam, sertraline, ibuprofen), small SPL updates should be reviewed by Claude/SOL prior to removing entries from data/quality/source_recheck_queue.json."
+  },
+  "batch1_outcome_breakdown": {
+    "total_batch1_xml_audited": 20,
+    "product_or_route_mismatch_replace_setid": 2,
+    "substantive_safety_update_candidate": 13,
+    "minor_enrichment_and_version_refresh_candidate": 5
+  },
+  "batch1_deep_xml_audit": [
+    {
+      "drug_id": "drug.metformin",
+      "name_en": "Metformin",
+      "name_zh": "二甲雙胍(美福明)",
+      "priority_tier": 1,
+      "clinical_category": "Antidiabetics & Insulins",
+      "setid": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 17,
+      "live_published_date": "2026-08-06",
+      "live_title": "METFORMIN HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "lactation"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": true,
+      "mismatch_detail": null,
+      "delta_summary_zh": "核心黑框（乳酸中毒）、禁忌（eGFR < 30、代謝性酸中毒）、警語（B12 缺乏與監測頻率）、DDI（碳酸酐酶抑制劑、OCT2/MATE 抑制劑、酒精）及 PLLR 懷孕哺乳敘述均與 2026-08-06 v17 標籤高度一致；建議補強 §8.3 育齡女性排卵恢復之意外懷孕提示、§8.5 高齡更頻繁腎功能監測與 §8.7 肝功能不全避免使用。",
+      "delta_summary_en": "Core Boxed Warning (lactic acidosis), CI (eGFR <30, metabolic acidosis), warnings (B12 monitoring q2-3y), DDI (CAIs, OCT2/MATE inhibitors, alcohol), and PLLR pregnancy/lactation align closely with 2026-08-06 v17 SPL. Minor additions staged for §8.3 reproductive potential (unintended pregnancy in premenopausal anovulatory patients), §8.5 geriatric renal monitoring, and §8.7 avoid in hepatic impairment.",
+      "field_deltas": [
+        {
+          "field": "pregnancy_lactation_en / special_populations",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.3, 8.5, 8.7)",
+          "change_type": "minor_addition",
+          "old_state": "Covers §8.1 Pregnancy and §8.2 Lactation cleanly; omits §8.3 reproductive potential & §8.7 hepatic avoidance.",
+          "new_candidate_en": "Add §8.3: advise premenopausal females of unintended pregnancy risk due to restored ovulation; §8.5: assess renal function more frequently in geriatric patients; §8.7: avoid use in hepatic impairment due to lactic acidosis risk.",
+          "new_candidate_zh": "補充 §8.3：無排卵之更年期前女性可能恢復排卵而有意外懷孕風險；§8.5：高齡者須更頻繁追蹤腎功能；§8.7：肝功能不全者應避免使用（增加乳酸中毒風險）。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.digoxin",
+      "name_en": "Digoxin",
+      "name_zh": "地高辛",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "dbc0bc24-f250-47e8-8d10-6aef551823d7",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/dbc0bc24-f250-47e8-8d10-6aef551823d7.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=dbc0bc24-f250-47e8-8d10-6aef551823d7",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 5,
+      "live_published_date": "2026-03-19",
+      "live_title": "DIGOXIN TABLET [REMEDYREPACK INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "重大安全欄位缺口：現有卡片 warnings_en、drug_interactions_en 與 pregnancy_lactation_en 全數為空（null）！對照 2026-03-19 v5 SPL，必須補入窄治療指數警語（§5.1 WPW 旁道加速致心室顫動、§5.2 房室傳導阻滯、§5.3 低血鉀/低血鎂/高血鈣誘發中毒）、§7 關鍵交互作用（P-gp/CYP 抑制劑如 amiodarone、verapamil、巨環類、排鉀利尿劑及 FDA 標籤點名之亞洲人參／丹參檢驗干擾）與 §8 腎功能／高齡／懷孕敘述。",
+      "delta_summary_en": "MAJOR SAFETY OMISSIONS: warnings_en, drug_interactions_en, and pregnancy_lactation_en are all NULL on current card. Live 2026-03-19 v5 SPL requires adding §5.1 AV accessory pathway/VF risk, §5.2 sinus node/AV block, §5.3 digoxin toxicity (hypokalemia/hypomagnesemia/hypercalcemia, visual/GI/arrhythmia signs), §7 narrow therapeutic index DDI (serum digoxin monitoring + assay interference explicitly naming Asian Ginseng & Danshen!), and §8 PLLR pregnancy/geriatric renal dosing.",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "5 WARNINGS AND PRECAUTIONS (5.1, 5.2, 5.3)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Risk of rapid ventricular response leading to ventricular fibrillation in patients with AV accessory pathway (WPW syndrome) (§5.1).",
+            "Risk of advanced or complete heart block in patients with sinus node disease or preexisting AV block (§5.2).",
+            "Digoxin toxicity (nausea, vomiting, visual disturbances, arrhythmias): heightened by hypokalemia, hypomagnesemia, hypercalcemia, hypothyroidism, advanced age, and renal impairment (§5.3)."
+          ],
+          "new_candidate_zh": [
+            "房室旁道（如 WPW 症候群）患者可能誘發快速心室反應甚至心室顫動（§5.1）。",
+            "竇房結病變或既有房室傳導阻滯者可能進展為高度或完全性房室傳導阻滯（§5.2）。",
+            "地高辛中毒警訊（噁心、嘔吐、視覺異常／黃綠視、心律不整）：低血鉀、低血鎂、高血鈣、甲狀腺功能低下、高齡及腎功能不全者風險大增（§5.3）。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Narrow therapeutic index: monitor serum digoxin concentrations and clinical toxicity whenever initiating, adjusting, or stopping interacting drugs (§7).",
+            "Potassium-depleting diuretics (loop/thiazide), corticosteroids, amphotericin B: hypokalemia/hypomagnesemia precipitates digoxin toxicity.",
+            "P-glycoprotein inhibitors (amiodarone, dronedarone, verapamil, quinidine, clarithromycin, erythromycin, itraconazole): markedly increase serum digoxin levels.",
+            "Immunoassay interference (FDA label-named): spironolactone and TCM herbs including Chan Su, Siberian Ginseng, Asian Ginseng, and Danshen can interfere with digoxin assays."
+          ],
+          "new_candidate_zh": [
+            "窄治療指數藥物：啟用、調量或停用交互作用藥物時須監測血清地高辛濃度與中毒症狀（§7）。",
+            "排鉀利尿劑（袢利尿劑／噻嗪類）、類固醇：低血鉀／低血鎂會誘發地高辛中毒。",
+            "P-gp 抑制劑（amiodarone、verapamil、clarithromycin 等）：顯著升高血中地高辛濃度。",
+            "檢驗干擾（FDA 標籤明確點名）：spironolactone 及部分中草藥（蟾酥、刺五加、亞洲人參、丹參）可干擾血清地高辛免疫分析。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.1, 8.4, 8.5)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": "Pregnancy (§8.1): Experience with digoxin in pregnant women has not identified a drug-associated risk of major birth defects or miscarriage; untreated maternal arrhythmias/heart failure carry risk. Geriatric (§8.5): Consider renal function in dose selection and monitor closely for toxicity.",
+          "new_candidate_zh": "懷孕（§8.1）：既有臨床經驗未證實顯著致畸胎或流產風險，但母體未控制之心律不整或心衰竭本身具風險；高齡族群（§8.5）須依腎功能調整劑量並密切監測中毒徵象。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.furosemide",
+      "name_en": "Furosemide",
+      "name_zh": "呋塞米",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "7cdcd001-ab4b-4210-a455-2e17a7bc4972",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/7cdcd001-ab4b-4210-a455-2e17a7bc4972.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=7cdcd001-ab4b-4210-a455-2e17a7bc4972",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 6,
+      "live_published_date": "2026-07-27",
+      "live_title": "FUROSEMIDE (FUROSEMIDE) TABLET [REMEDYREPACK INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "drug_interactions_en 與 pregnancy_lactation_en 為空，且 warnings_en 缺肝硬化誘發肝昏迷、耳毒性與磺胺過敏交叉反應警語！另對照 2026-07-27 v6 SPL：標籤明確點名「大量甘草（licorice in large amounts）與長期瀉藥（prolonged use of laxatives）」會加重低血鉀與毛地黃心臟毒性，具極高中西醫結合價值。",
+      "delta_summary_en": "drug_interactions_en and pregnancy_lactation_en are NULL, and warnings_en omits hepatic cirrhosis coma risk and ototoxicity from 2026-07-27 v6 SPL. Notably, live SPL explicitly warns of additive hypokalemia with \"licorice in large amounts\" and \"prolonged use of laxatives\" (cross-linked to Track D herb.gan_cao & herb.da_huang!).",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "WARNINGS & PRECAUTIONS",
+          "change_type": "substantive_addition",
+          "old_state": "Only contains Profound Diuresis Warning.",
+          "new_candidate_en": [
+            "Hepatic cirrhosis/ascites: Initiate in hospital; sudden fluid/electrolyte shifts may precipitate hepatic coma.",
+            "Ototoxicity (tinnitus, reversible/irreversible hearing loss): Increased with rapid IV dosing, severe renal impairment, or concomitant aminoglycosides/ethacrynic acid.",
+            "Electrolyte depletion (hypokalemia, hyponatremia, hypomagnesemia, hypocalcemia): Risk heightened with corticosteroids, ACTH, large amounts of licorice, or prolonged laxative use; potentiates digitalis cardiac toxicity."
+          ],
+          "new_candidate_zh": [
+            "肝硬化腹水：宜住院起始治療，體液電解質驟變可誘發肝性腦病變（肝昏迷）。",
+            "耳毒性（耳鳴、暫時或永久聽損）：高劑量靜注、腎功能不全或併胺基醣苷類／ethacrynic acid 風險大增。",
+            "電解質耗竭（低血鉀、低血鈉、低血鎂）：併用類固醇、大量甘草或長期瀉藥時風險加重，且放大地高辛心臟毒性。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "Drug Interactions",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Aminoglycoside antibiotics & ethacrynic acid: Synergistic ototoxicity (avoid concomitant use except life-threatening settings).",
+            "Cisplatin / nephrotoxic cephalosporins: Increased nephrotoxicity and ototoxicity.",
+            "Lithium: Reduced renal clearance; high risk of lithium toxicity (generally avoid).",
+            "Digoxin / potassium-depleting agents (steroids, licorice, prolonged laxatives): Hypokalemia-triggered arrhythmias.",
+            "NSAIDs / sucralfate: Reduced diuretic and antihypertensive response; ACEi/ARB: severe hypotension/renal deterioration."
+          ],
+          "new_candidate_zh": [
+            "胺基醣苷類抗生素／ethacrynic acid：協同耳毒性（非危及生命應避免）。",
+            "Cisplatin／腎毒性頭孢菌素：腎毒性與耳毒性增加。",
+            "鋰鹽：腎清除下降致鋰中毒（通常避免合用）。",
+            "地高辛及排鉀因素（類固醇、大量甘草、長期瀉藥）：低血鉀誘發心律不整。",
+            "NSAIDs／sucralfate：減弱利尿療效；ACEi／ARB：嚴重低血壓與腎功能惡化。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "PRECAUTIONS — Pregnancy / Nursing Mothers",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": "Pregnancy: Animal studies (rabbits at 2–8× MRHD) showed unexplained maternal deaths and abortions; no adequate controlled human studies — use only if potential benefit justifies fetal risk. Lactation: Excreted in breast milk and may inhibit lactation.",
+          "new_candidate_zh": "懷孕：兔動物試驗見母體死亡與流產，人類對照研究不足，僅於效益大於風險時使用。哺乳：可排入乳汁並可能抑制泌乳。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.hydrochlorothiazide",
+      "name_en": "Hydrochlorothiazide",
+      "name_zh": "氫氯噻嗪",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "31a3d1cb-0f52-4818-965d-7584374bb23e",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/31a3d1cb-0f52-4818-965d-7584374bb23e.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=31a3d1cb-0f52-4818-965d-7584374bb23e",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": "2026-08-07",
+      "live_spl_version": 6,
+      "live_published_date": "2026-11-16",
+      "live_title": "HYDROCHLOROTHIAZIDE TABLET [REMEDYREPACK INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "標籤已於 2026-11-16 更新至 v6（晚於 2026-08-09 擷取日），且現有卡片 warnings_en、drug_interactions_en 與 pregnancy_lactation_en 全數為空！補入腎病氮質血症、肝病電解質誘發昏迷、急性近視／繼發性閉角型青光眼、非黑色素瘤皮膚癌光敏感、以及 §7 酒精/降血糖藥/鋰鹽/NSAIDs/類固醇交互作用。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-11-16 v6) AND warnings_en, drug_interactions_en, pregnancy_lactation_en are all NULL on current card. Stage warnings (renal azotemia, hepatic coma, acute myopia/secondary angle-closure glaucoma, electrolyte/metabolic disturbances, photosensitivity/non-melanoma skin cancer), DDI (alcohol/narcotics, antidiabetics, lithium, NSAIDs, corticosteroids, cholestyramine), and pregnancy/lactation.",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "WARNINGS & PRECAUTIONS",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Severe renal disease: Thiazides may precipitate azotemia and cumulative effects.",
+            "Impaired hepatic function / progressive liver disease: Minor fluid/electrolyte shifts may precipitate hepatic coma.",
+            "Acute myopia and secondary acute angle-closure glaucoma (sulfonamide idiosyncratic reaction): Discontinue promptly if ocular pain or acute visual acuity drop occurs.",
+            "Electrolyte & metabolic disturbances: Hypokalemia, hyponatremia, hypochloremic alkalosis, hyperuricemia/gout, hyperglycemia, hypercalcemia; photosensitivity."
+          ],
+          "new_candidate_zh": [
+            "嚴重腎臟疾病：可能誘發氮質血症與藥物蓄積。",
+            "肝功能不全或進行性肝病：輕微體液電解質變化即可誘發肝昏迷。",
+            "急性近視與繼發性急性閉角型青光眼（磺胺類特異體質反應）：突發眼痛或視力驟降須立即停藥就醫。",
+            "電解質與代謝異常：低血鉀、低血鈉、高尿酸／痛風、高血糖、高血鈣及光敏感性。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "Drug Interactions",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Alcohol, barbiturates, narcotics: Potentiation of orthostatic hypotension.",
+            "Antidiabetic drugs (oral/insulin): Thiazide-induced hyperglycemia may require antidiabetic dose adjustment.",
+            "Lithium: Reduced renal clearance and high risk of lithium toxicity.",
+            "NSAIDs: May attenuate diuretic/antihypertensive effects; Corticosteroids/ACTH: intensified hypokalemia; Cholestyramine/colestipol: impaired HCTZ absorption."
+          ],
+          "new_candidate_zh": [
+            "酒精、巴比妥類、鴉片類：加重姿勢性低血壓。",
+            "降血糖藥／胰島素：噻嗪類可升高血糖，可能需要調整降糖劑量。",
+            "鋰鹽：腎清除下降致鋰中毒風險。",
+            "NSAIDs：減弱利尿降壓效果；類固醇：加重低血鉀；膽酸結合樹脂：降低吸收。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "PRECAUTIONS — Pregnancy / Nursing Mothers",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": "Pregnancy: Thiazides cross the placenta and appear in cord blood; risk of fetal/neonatal jaundice, thrombocytopenia, and maternal electrolyte imbalance (do not use for routine gestational edema). Lactation: Excreted in breast milk; weigh maternal benefit vs infant risk.",
+          "new_candidate_zh": "懷孕：可穿透胎盤，有胎兒／新生兒黃疸與血小板低下風險（不應用於單純妊娠生理水腫）。哺乳：排入乳汁，須權衡母嬰利弊。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.lisinopril",
+      "name_en": "Lisinopril",
+      "name_zh": "李斯諾普",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ab561d21-7466-4d8b-8d06-291c1d4d82ff.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 9,
+      "live_published_date": "2026-06-01",
+      "live_title": "LISINOPRIL TABLET [PREFERRED PHARMACEUTICALS INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "三項實質修復：(1) warnings_en 與 drug_interactions_en 為空（缺 §5.2 血管性水腫、§5.3 腎功能、§5.4 低血壓、§5.5 高血鉀及 §7 利尿劑/NSAIDs/雙重 RAS 阻斷/鋰鹽交互作用）；(2) pregnancy_lactation_en 殘留過時「Category D」字母分類，須改寫為現行 PLLR 敘述並補上 §8.2 不建議哺乳提示。",
+      "delta_summary_en": "Three substantive updates against 2026-06-01 v9 SPL: (1) warnings_en and drug_interactions_en are NULL (missing §5.2 angioedema, §5.3 renal impairment, §5.4 hypotension, §5.5 hyperkalemia, and §7 diuretics/NSAIDs/dual RAS/lithium); (2) pregnancy_lactation_en still contains legacy \"Category D\" letter — replace with PLLR Risk Summary + §8.2 advise not to breastfeed.",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "5 WARNINGS AND PRECAUTIONS (5.1-5.5)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Fetal Toxicity (§5.1): Discontinue as soon as possible when pregnancy is detected.",
+            "Angioedema (§5.2): Head/neck or intestinal angioedema can occur at any time (higher incidence in Black patients); discontinue immediately and manage airway.",
+            "Renal Impairment (§5.3): Monitor renal function periodically; risk of acute renal failure in bilateral renal artery stenosis or volume depletion.",
+            "Hypotension (§5.4): Especially in heart failure, volume/salt-depleted, or dialysis patients.",
+            "Hyperkalemia (§5.5): Monitor serum potassium periodically."
+          ],
+          "new_candidate_zh": [
+            "胎兒毒性（§5.1）：發現懷孕應儘速停藥。",
+            "血管性水腫（§5.2）：可於治療任何時期發生於頭頸部或腸道，立即停藥並保護氣道。",
+            "腎功能惡化（§5.3）：定期追蹤腎功能；雙側腎動脈狹窄或血容量不足者風險高。",
+            "低血壓（§5.4）：心衰竭或脫水／缺鹽患者首劑後須留意血壓。",
+            "高血鉀（§5.5）：定期監測血鉀。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS (7.1-7.5)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Diuretics (§7.1): Excessive drop in blood pressure on initiation.",
+            "NSAIDs (§7.3): Increased risk of renal impairment (triple whammy with diuretics) and attenuated antihypertensive efficacy.",
+            "Dual RAS blockade (§7.4): Increased hypotension, hyperkalemia, and renal impairment; aliskiren contraindicated in diabetes.",
+            "Lithium (§7.5): Reversible increases in serum lithium and lithium toxicity.",
+            "Agents raising serum potassium / mTOR inhibitors / sacubitril (36-hour washout CI)."
+          ],
+          "new_candidate_zh": [
+            "利尿劑（§7.1）：初期合用可能引起過度降壓。",
+            "NSAIDs（§7.3）：增加急性腎損傷風險並削弱降壓效果。",
+            "雙重 RAS 阻斷（§7.4）：增加低血壓、高血鉀與腎損傷；糖尿病患禁用 aliskiren 合用。",
+            "鋰鹽（§7.5）：升高血中鋰濃度致鋰中毒。",
+            "升鉀藥物／保鉀利尿劑、mTOR 抑制劑（增加血管性水腫）、sacubitril（須間隔 36 小時，禁用）。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.1, 8.2)",
+          "change_type": "pllr_modernization",
+          "old_state": "Boxed warning for fetal toxicity (Category D in 2nd/3rd trimesters). Discontinue immediately if pregnancy detected.",
+          "new_candidate_en": "PLLR Pregnancy (§8.1): Drugs acting directly on the renin-angiotensin system during the 2nd and 3rd trimesters reduce fetal renal function and increase fetal/neonatal morbidity and death (oligohydramnios, skull hypoplasia, anuria, renal failure); discontinue as soon as possible. Lactation (§8.2): Advise not to breastfeed during lisinopril therapy.",
+          "new_candidate_zh": "懷孕（PLLR §8.1，移除舊 Category D 字母）：第二、三孕期使用可直接損害胎兒腎功能並致羊水過少、胎兒／新生兒發病或死亡，發現懷孕應儘速停藥。哺乳（§8.2）：標籤建議服藥期間不建議哺乳。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.losartan",
+      "name_en": "Losartan",
+      "name_zh": "氯沙坦",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "9501dfaa-c8cf-46d6-8bec-936c4fd8fe03",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9501dfaa-c8cf-46d6-8bec-936c4fd8fe03.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=9501dfaa-c8cf-46d6-8bec-936c4fd8fe03",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 1,
+      "live_published_date": "2026-07-20",
+      "live_title": "LOSARTAN POTASSIUM (LOSARTAN) TABLET [PREFERRED PHARMACEUTICALS INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "雖然已填黑框與基本警語，但 drug_interactions_en 與 pregnancy_lactation_en 均為空（null），對具胎兒毒性黑框之藥物而言屬必要補件！依 2026-07-20 v1 SPL 補入 §7（升鉀劑、鋰鹽、NSAIDs、雙重 RAS）及 §8（懷孕 PLLR、兒科 <6 歲或 eGFR <30 不建議、肝功能不全起始劑量 25 mg QD）。",
+      "delta_summary_en": "Boxed warning and core warnings match 2026-07-20 v1 SPL, but drug_interactions_en and pregnancy_lactation_en are NULL (critical gap for a fetal-toxicity Boxed Warning drug). Stage §7 DDI (potassium-raising agents, lithium, NSAIDs, dual RAS) and §8 PLLR pregnancy + pediatric <6y/eGFR<30 exclusion + hepatic impairment 25 mg starting dose.",
+      "field_deltas": [
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS (7.1-7.4)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Agents increasing serum potassium (potassium-sparing diuretics, K+ supplements, salt substitutes) (§7.1): Hyperkalemia risk.",
+            "Lithium (§7.2): Increased serum lithium and toxicity.",
+            "NSAIDs (§7.3): Worsening renal function (including acute renal failure) and reduced antihypertensive effect.",
+            "Dual RAS inhibition (§7.4): Higher risk of hypotension, hyperkalemia, and renal failure; aliskiren contraindicated in diabetes."
+          ],
+          "new_candidate_zh": [
+            "升鉀藥物／保鉀利尿劑／鉀補充劑（§7.1）：高血鉀風險。",
+            "鋰鹽（§7.2）：升高血鋰濃度致中毒。",
+            "NSAIDs（§7.3）：腎功能惡化並削弱降壓效果。",
+            "雙重 RAS 抑制（§7.4）：增加低血壓、高血鉀與腎衰竭；糖尿病患禁用 aliskiren 合用。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.1, 8.2, 8.4, 8.6)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": "Pregnancy (§8.1): Fetal toxicity (oligohydramnios, fetal/neonatal renal failure, death) with 2nd/3rd-trimester RAS blockade; discontinue as soon as pregnancy is detected. Lactation (§8.2): Advise not to breastfeed. Pediatric (§8.4): Not recommended in children <6 years or eGFR <30 mL/min/1.73m². Hepatic impairment (§8.6): Start at 25 mg once daily.",
+          "new_candidate_zh": "懷孕（§8.1）：具胎兒毒性黑框（第二、三孕期致羊水過少、胎兒腎衰竭與死亡），發現懷孕須儘速停藥。哺乳（§8.2）：不建議哺乳。兒科（§8.4）：未滿 6 歲或 eGFR <30 不建議使用。肝功能不全（§8.6）：起始劑量減為 25 mg 每日一次。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.metoprolol",
+      "name_en": "Metoprolol",
+      "name_zh": "美托洛爾",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "151079c5-6360-45ed-8118-885543d6a4ad",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/151079c5-6360-45ed-8118-885543d6a4ad.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=151079c5-6360-45ed-8118-885543d6a4ad",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-05-10",
+      "live_spl_version": 5,
+      "live_published_date": "2026-09-16",
+      "live_title": "METOPROLOL SUCCINATE TABLET, EXTENDED RELEASE [ORYZA PHARMACEUTICALS INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "標籤已於 2026-09-16 更新至 v5（晚於擷取日）；三項實質修復：(1) warnings_en 僅有驟停警語，缺 §5.2 心衰惡化、§5.3 支氣管痙攣、§5.4 併用毛地黃/clonidine/CCB 致嚴重心搏過緩、§5.5 嗜鉻細胞瘤、§5.6 遮蔽低血糖徵象；(2) drug_interactions_en 為空（缺 CYP2D6 抑制劑、clonidine 反彈性高血壓）；(3) pregnancy_lactation_en 殘留過時「Category C」，須改為 PLLR 敘述。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-09-16 v5). Three substantive updates: (1) warnings_en lacks §5.2 worsening HF, §5.3 bronchospastic disease, §5.4 bradycardia with digoxin/clonidine/diltiazem/verapamil, §5.5 pheochromocytoma, §5.6 masking hypoglycemia; (2) drug_interactions_en is NULL (missing CYP2D6 inhibitors, catecholamine-depleting agents, clonidine withdrawal rebound HTN); (3) legacy \"Category C\" in pregnancy_lactation_en must migrate to PLLR.",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "5 WARNINGS AND PRECAUTIONS (5.1-5.6)",
+          "change_type": "substantive_addition",
+          "old_state": "Only lists abrupt cessation warning.",
+          "new_candidate_en": [
+            "Abrupt cessation (§5.1): Taper over 1–2 weeks to avoid rebound angina/MI.",
+            "Worsening heart failure (§5.2) & Bronchospastic disease (§5.3): Generally avoid beta-blockers in bronchospastic disease; if unavoidable use lowest cardioselective dose with beta-2 agonist available.",
+            "Bradycardia (§5.4): Concomitant digoxin, clonidine, diltiazem, or verapamil increases severe bradycardia/AV block risk.",
+            "Pheochromocytoma (§5.5): Always initiate alpha-blocker first. Hypoglycemia (§5.6): May mask tachycardia of hypoglycemia."
+          ],
+          "new_candidate_zh": [
+            "驟停風險（§5.1）：須於 1–2 週內漸減，避免反彈性心絞痛或心肌梗塞。",
+            "心衰竭惡化（§5.2）與支氣管痙攣疾病（§5.3）：氣喘／COPD 一般避免使用。",
+            "心搏過緩（§5.4）：併用地高辛、clonidine、diltiazem 或 verapamil 增加嚴重心搏過緩與傳導阻滯。",
+            "嗜鉻細胞瘤（§5.5）：須先給 α 阻斷劑；低血糖（§5.6）：可能遮蔽低血糖所致心搏過速。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS (7.1-7.3)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "CYP2D6 inhibitors (fluoxetine, paroxetine, bupropion, quinidine, propafenone) (§7.2): Increase metoprolol plasma levels and loss of cardioselectivity.",
+            "Clonidine withdrawal (§7.3): Beta-blockers exacerbate rebound hypertension when clonidine is discontinued (withdraw beta-blocker several days before tapering clonidine).",
+            "Catecholamine-depleting drugs / non-DHP CCBs / digoxin (§7.1, 5.4): Additive hypotension and bradycardia."
+          ],
+          "new_candidate_zh": [
+            "CYP2D6 抑制劑（fluoxetine、paroxetine、bupropion 等）（§7.2）：升高血中濃度並喪失心臟選擇性。",
+            "Clonidine 停藥（§7.3）：β 阻斷劑會加重 clonidine 停藥後反彈性高血壓（須先停 β 阻斷劑數日再減 clonidine）。",
+            "非二氫吡啶 CCB／地高辛／兒茶酚胺耗竭劑（§7.1）：加成低血壓與心搏過緩。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.1, 8.6)",
+          "change_type": "pllr_modernization",
+          "old_state": "Pregnancy Category C; may cause fetal bradycardia and hypoglycemia near term.",
+          "new_candidate_en": "PLLR Pregnancy (§8.1): Untreated hypertension/HF carries maternal/fetal risk; metoprolol crosses placenta — monitor neonates for bradycardia, hypotension, and hypoglycemia. Hepatic impairment (§8.6): Initiate at low dose and titrate slowly.",
+          "new_candidate_zh": "懷孕（PLLR §8.1，移除舊 Category C 字母）：可通過胎盤，須監測新生兒心搏過緩、低血壓與低血糖。肝功能不全（§8.6）：低劑量起始並緩慢滴定。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.spironolactone",
+      "name_en": "Spironolactone",
+      "name_zh": "螺內酯",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "b119ed8a-289a-46c5-9778-6b07e4c061c4",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b119ed8a-289a-46c5-9778-6b07e4c061c4.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=b119ed8a-289a-46c5-9778-6b07e4c061c4",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 9,
+      "live_published_date": "2026-08-17",
+      "live_title": "SPIRONOLACTONE TABLET, COATED [REMEDYREPACK INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "lactation"
+      ],
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "標籤已於 2026-08-17 更新至 v9（晚於 2026-08-09 擷取日），且現有卡片 warnings_en、drug_interactions_en 與 pregnancy_lactation_en 全數為空！補入 §5.1 啟用一週內監測血鉀、§5.2 低血壓與腎功能、§5.3 電解質/尿酸/血糖、§7 升鉀劑/鋰鹽/NSAIDs/地高辛（清除率下降＋檢驗干擾）與 §8.1 動物資料顯示抗雄性素致雄胎性別分化風險。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-08-17 v9) AND warnings_en, drug_interactions_en, pregnancy_lactation_en are all NULL on current card. Stage §5.1 serum K+ monitoring within 1 week of initiation, §5.2 hypotension/renal, §5.3 electrolytes/uric acid/glucose, §7 K+-raising agents/lithium/NSAIDs/digoxin (decreased clearance + assay interference), and §8.1 antiandrogenic fetal male sex-differentiation warning.",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "5 WARNINGS AND PRECAUTIONS (5.1-5.4)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Hyperkalemia (§5.1): Monitor serum potassium within 1 week of initiation/titration and regularly thereafter.",
+            "Hypotension and Worsening Renal Function (§5.2): Monitor volume status and renal function periodically.",
+            "Electrolyte and Metabolic Abnormalities (§5.3): Monitor serum electrolytes (hyponatremia, hypomagnesemia, hypocalcemia), uric acid, and blood glucose.",
+            "Gynecomastia (§5.4): Dose- and duration-dependent; usually reversible upon discontinuation."
+          ],
+          "new_candidate_zh": [
+            "高血鉀（§5.1）：啟用或調量後 1 週內即應檢測血鉀並定期追蹤。",
+            "低血壓與腎功能惡化（§5.2）：定期監測體液容積與腎功能。",
+            "電解質與代謝異常（§5.3）：追蹤血鈉、血鎂、血鈣、尿酸及血糖。",
+            "男性女乳症（§5.4）：與劑量及療程相關，停藥後通常可逆。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS (7.1-7.5)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Agents increasing serum potassium (ACEi, ARB, K+ supplements, heparin, trimethoprim) (§7.1): Severe hyperkalemia.",
+            "Lithium (§7.2): Reduced renal clearance of lithium; toxicity risk.",
+            "NSAIDs (§7.3): Reduced diuretic/antihypertensive efficacy and worsened hyperkalemia/renal risk.",
+            "Digoxin (§7.4): Reduces digoxin clearance and interferes with digoxin immunoassays."
+          ],
+          "new_candidate_zh": [
+            "升鉀藥物（ACEi、ARB、鉀補充劑、heparin、trimethoprim）（§7.1）：嚴重高血鉀風險。",
+            "鋰鹽（§7.2）：降低腎清除率致鋰中毒。",
+            "NSAIDs（§7.3）：減弱利尿降壓療效並增加高血鉀與腎傷風險。",
+            "地高辛（§7.4）：降低地高辛清除並干擾血清濃度檢驗。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.1, 8.2)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": "Pregnancy (§8.1): Based on antiandrogenic mechanism and animal data, spironolactone may affect male fetal sex differentiation during embryogenesis; avoid use in pregnant women when alternatives exist. Lactation (§8.2): Canrenone metabolite is present in human milk in low amounts.",
+          "new_candidate_zh": "懷孕（§8.1）：依抗雄性素機轉與動物試驗，可能影響胚胎期男性胎兒性別分化，孕期應避免使用。哺乳（§8.2）：代謝物 canrenone 可少量進入乳汁。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.alprazolam",
+      "name_en": "Alprazolam",
+      "name_zh": "阿普唑侖",
+      "priority_tier": 4,
+      "clinical_category": "Psychiatric",
+      "setid": "0cf8b567-201b-44fa-8fd3-c74023aff44f",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0cf8b567-201b-44fa-8fd3-c74023aff44f.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=0cf8b567-201b-44fa-8fd3-c74023aff44f",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 1,
+      "live_published_date": "2026-07-30",
+      "live_title": "ALPRAZOLAM TABLET [CLINICAL SOLUTIONS WHOLESALE, LLC]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": true,
+      "mismatch_detail": null,
+      "delta_summary_zh": "黑框（鴉片併用/濫用/依賴戒斷）、禁忌（過敏、強效 CYP3A 抑制劑除 ritonavir 外）及警語已與 2026-07-30 v1 SPL 吻合；建議補齊 §7.1 併用 Digoxin 增加地高辛中毒風險、§8.1 孕期登錄與 §8.2 不建議哺乳提示。",
+      "delta_summary_en": "3 Boxed Warnings, CI (hypersensitivity, strong CYP3A inhibitors except ritonavir), and core warnings match 2026-07-30 v1 SPL. Minor additions staged: §7.1 digoxin toxicity risk, §8.1 National Pregnancy Registry for Psychiatric Medications, and §8.2 breastfeeding not recommended.",
+      "field_deltas": [
+        {
+          "field": "drug_interactions_en / pregnancy_lactation_en",
+          "spl_section": "7.1 DRUG INTERACTIONS & 8 USE IN SPECIFIC POPULATIONS (8.1, 8.2)",
+          "change_type": "minor_addition",
+          "old_state": "Check digoxin interaction and explicit §8.2 breastfeeding recommendation.",
+          "new_candidate_en": "Add §7.1 Digoxin (increased risk of digoxin toxicity, especially in patients >65 years); §8.2 Lactation: breastfeeding is not recommended during alprazolam treatment.",
+          "new_candidate_zh": "補充 §7.1 與地高辛合用增加地高辛中毒風險（尤見於 >65 歲）；§8.2 哺乳：服藥期間不建議哺乳。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.lorazepam",
+      "name_en": "Lorazepam",
+      "name_zh": "勞拉西泮",
+      "priority_tier": 4,
+      "clinical_category": "Psychiatric",
+      "setid": "6c5356b1-c199-49ad-bb00-fd67c6691f74",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6c5356b1-c199-49ad-bb00-fd67c6691f74.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=6c5356b1-c199-49ad-bb00-fd67c6691f74",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 11,
+      "live_published_date": "2026-11-18",
+      "live_title": "LORAZEPAM TABLET [REMEDYREPACK INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": true,
+      "mismatch_detail": null,
+      "delta_summary_zh": "標籤已於 2026-11-18 更新至 v11（晚於 2026-08-09 擷取日）；經逐節比對 XML，三項黑框、禁忌（過敏、急性閉角型青光眼）、警語與鴉片交互作用均與現有卡片核心一致，屬「版本日更新、核心安全規則無重大偏移」，建議補註 §8 精神科用藥孕期登錄及新生兒鎮靜／戒斷監測。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-11-18 v11). Full XML check confirms all 3 Boxed Warnings, CI (hypersensitivity, acute narrow-angle glaucoma), warnings, and opioid respiratory depression DDI remain consistent with card. Minor addition: National Pregnancy Registry & neonatal sedation/withdrawal monitoring.",
+      "field_deltas": [
+        {
+          "field": "pregnancy_lactation_en",
+          "spl_section": "PRECAUTIONS — Pregnancy",
+          "change_type": "minor_addition",
+          "old_state": "Verify neonatal sedation/withdrawal and pregnancy registry reference.",
+          "new_candidate_en": "Note National Pregnancy Registry for Psychiatric Medications and risk of neonatal sedation/withdrawal syndrome with late-pregnancy benzodiazepine exposure.",
+          "new_candidate_zh": "補註精神科用藥孕期登錄資訊，以及妊娠晚期暴露可能導致新生兒鎮靜與戒斷症候群。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.phenelzine",
+      "name_en": "Phenelzine",
+      "name_zh": "苯乙肼",
+      "priority_tier": 4,
+      "clinical_category": "Psychiatric",
+      "setid": "fa041652-fdde-4794-a8d2-279dd309e075",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/fa041652-fdde-4794-a8d2-279dd309e075.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=fa041652-fdde-4794-a8d2-279dd309e075",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-07-30",
+      "live_spl_version": 14,
+      "live_published_date": "2026-05-25",
+      "live_title": "PHENELZINE SULFATE TABLET, FILM COATED [MYLAN PHARMACEUTICALS INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "高風險 MAOI：現有卡片 drug_interactions_en 為空（null），且 pregnancy_lactation_en 殘留「Category C」；另 contraindications_en 僅寫「severe hepatic impairment」，而 2026-05-25 v14 SPL 明確將「任何肝病史或肝功能異常（history of liver disease or abnormal LFTs）」即列為禁忌！須補齊血清素藥物、擬交感藥（含麻黃素／麻黃 Ma Huang）、bupropion、buspirone、全身麻醉劑等致命交互作用。",
+      "delta_summary_en": "High-risk MAOI (2026-05-25 v14 SPL): drug_interactions_en is NULL; legacy \"Category C\" present; and CI states \"severe hepatic impairment\" whereas live SPL contraindicates ANY \"history of liver disease, or abnormal liver function tests.\" Stage full DDI list (serotonergics, sympathomimetics including ephedrine/Ma Huang, meperidine, buspirone, general anesthetics) and CI correction.",
+      "field_deltas": [
+        {
+          "field": "contraindications_en / contraindications_zh",
+          "spl_section": "CONTRAINDICATIONS",
+          "change_type": "substantive_correction",
+          "old_state": "Severe hepatic impairment",
+          "new_candidate_en": "History of liver disease or abnormal liver function tests (broader than \"severe hepatic impairment\" per live SPL).",
+          "new_candidate_zh": "肝臟疾病病史或肝功能檢驗異常（現行 SPL 禁忌範圍較原卡「嚴重肝功能不全」更嚴格）。"
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "CONTRAINDICATIONS & Drug Interactions",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Serotonergic drugs (SSRIs, SNRIs, TCAs, tramadol, meperidine, dextromethorphan, linezolid, St. John's wort): Fatal serotonin syndrome; require 14-day washout (5 weeks after fluoxetine).",
+            "Sympathomimetics (amphetamines, pseudoephedrine, phenylephrine, ephedrine / Ma Huang) & tyramine-rich foods: Fatal hypertensive crisis.",
+            "Bupropion, buspirone, guanethidine, reserpine, methyldopa, levodopa, dopamine, general anesthetics (hold ≥10 days before elective surgery when feasible)."
+          ],
+          "new_candidate_zh": [
+            "血清素能藥物（SSRI、SNRI、TCA、tramadol、meperidine、dextromethorphan、聖約翰草）：致命血清素症候群，須間隔 14 天（fluoxetine 後須 5 週）。",
+            "擬交感神經藥（含麻黃素／中藥麻黃 Ma Huang、pseudoephedrine、phenylephrine）與高酪胺食物：致命高血壓危象。",
+            "Bupropion、buspirone、levodopa、全身麻醉劑（擇期手術前依醫囑評估停藥洗脫）。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "PRECAUTIONS — Pregnancy",
+          "change_type": "pllr_modernization",
+          "old_state": "Pregnancy Category C. Safety in pregnancy and lactation has not been established.",
+          "new_candidate_en": "Pregnancy/Lactation (remove legacy Category C letter): Safe use in pregnancy and lactation has not been established; weigh maternal psychiatric stability against potential fetal/neonatal risk.",
+          "new_candidate_zh": "懷孕／哺乳（移除舊 Category C 字母）：孕期與哺乳安全性尚未確立，須由專科醫師權衡母體病情與胎兒風險。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.sertraline",
+      "name_en": "Sertraline",
+      "name_zh": "舍曲林",
+      "priority_tier": 4,
+      "clinical_category": "Psychiatric",
+      "setid": "52c88667-c67e-4d42-b319-afb354713b1e",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/52c88667-c67e-4d42-b319-afb354713b1e.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=52c88667-c67e-4d42-b319-afb354713b1e",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 18,
+      "live_published_date": "2026-08-10",
+      "live_title": "SERTRALINE HYDROCHLORIDE TABLET [PD-RX PHARMACEUTICALS, INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": true,
+      "mismatch_detail": null,
+      "delta_summary_zh": "2026-08-10 v18 SPL 之黑框、禁忌（14 天內 MAOI/linezolid/靜脈亞甲藍、pimozide）、警語（血清素症候群、出血、躁鬱、青光眼、QTc）皆已覆蓋；建議補齊 §7.1 高蛋白結合藥（warfarin）與 CYP2D6 受質調量、以及 §8.1 第三孕期新生兒持續性肺動脈高壓（PPHN）與停藥症候群提示。",
+      "delta_summary_en": "2026-08-10 v18 SPL Boxed Warning, CI (MAOI/linezolid/IV methylene blue within 14d, pimozide), and core warnings align well. Minor additions staged: §7.1 protein-bound drugs (warfarin) & CYP2D6 substrates, and §8.1 third-trimester neonatal PPHN/withdrawal risk.",
+      "field_deltas": [
+        {
+          "field": "drug_interactions_en / pregnancy_lactation_en",
+          "spl_section": "7.1 DRUG INTERACTIONS & 8.1 Pregnancy",
+          "change_type": "minor_addition",
+          "old_state": "Verify protein-bound drug (warfarin), CYP2D6 substrate dosing, and §8.1 third-trimester PPHN.",
+          "new_candidate_en": "Add §7.1: monitor warfarin/protein-bound drugs and reduce CYP2D6 substrate doses as warranted; §8.1: third-trimester exposure may increase risk of neonatal persistent pulmonary hypertension (PPHN) and withdrawal.",
+          "new_candidate_zh": "補充 §7.1 高蛋白結合藥物（warfarin）與 CYP2D6 受質之監測／減量；§8.1 第三孕期使用可能增加新生兒持續性肺動脈高壓（PPHN）與戒斷症狀風險。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.zolpidem",
+      "name_en": "Zolpidem",
+      "name_zh": "唑吡坦",
+      "priority_tier": 4,
+      "clinical_category": "Psychiatric / Sedative-Hypnotic",
+      "setid": "413b6f65-101e-e2cf-0802-711d080b851b",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/413b6f65-101e-e2cf-0802-711d080b851b.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=413b6f65-101e-e2cf-0802-711d080b851b",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 17,
+      "live_published_date": "2026-08-11",
+      "live_title": "ZOLPIDEM TARTRATE TABLET [BRYANT RANCH PREPACK]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "2026-08-11 v17 SPL 黑框（複雜睡眠行為）與禁忌完全吻合，但須補入兩項具體臨床安全細節：(1) §7.1 併用鴉片類增加呼吸抑制風險與 CYP3A4 誘導／抑制影響；(2) §8.1 第三孕期新生兒呼吸抑制／鎮靜，以及 §8.2 哺乳期「服藥期間與服藥後 23 小時內擠出棄置母乳（pump and discard for 23 hours）」之精確指引！",
+      "delta_summary_en": "2026-08-11 v17 SPL Boxed Warning (complex sleep behaviors) and CI align, but two specific clinical safety directives should be added: (1) §7.1 opioid co-administration respiratory depression risk (plus imipramine/chlorpromazine/CYP3A4); (2) §8.1 late 3rd-trimester neonatal respiratory depression/sedation and §8.2 specific lactation guidance (\"pump and discard breast milk during treatment and for 23 hours after administration\").",
+      "field_deltas": [
+        {
+          "field": "drug_interactions_en / pregnancy_lactation_en",
+          "spl_section": "7.1 DRUG INTERACTIONS & 8.1/8.2 Pregnancy and Lactation",
+          "change_type": "substantive_addition",
+          "old_state": "Check opioid respiratory depression DDI and explicit 23-hour lactation pump-and-discard rule.",
+          "new_candidate_en": "§7.1: Concomitant opioids increase respiratory depression risk (§5.7, 7.1); CNS depressants/alcohol cause additive impairment. §8.1: Late 3rd-trimester exposure may cause neonatal respiratory depression/sedation. §8.2: A lactating woman may pump and discard breast milk during treatment and for 23 hours after zolpidem administration.",
+          "new_candidate_zh": "§7.1：併用鴉片類增加呼吸抑制風險（§5.7, 7.1），併用其他中樞抑制劑／酒精加重次日損傷。§8.1：第三孕期晚期暴露可致新生兒呼吸抑制與鎮靜。§8.2：哺乳婦女可於用藥期間及服藥後 23 小時內擠出並棄置乳汁。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.carbamazepine",
+      "name_en": "Carbamazepine",
+      "name_zh": "卡馬西平",
+      "priority_tier": 5,
+      "clinical_category": "Antiepileptics",
+      "setid": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/52cf3ba9-0a7c-4809-830e-af93d1532726.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=52cf3ba9-0a7c-4809-830e-af93d1532726",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2024-01-22",
+      "live_spl_version": 12,
+      "live_published_date": "2026-11-23",
+      "live_title": "CARBAMAZEPINE TABLET [REMEDYREPACK INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "標籤已於 2026-11-23 更新至 v12（晚於擷取日）！四項實質更新：(1) drug_interactions_en 完全為空（缺強效 CYP3A4 誘導導致避孕藥、warfarin、DOACs、免疫抑制劑失效，以及 CYP3A4 抑制劑致中毒）；(2) warnings_en 缺 HLA-A*3101、DRESS、自殺意念、低血鈉／SIADH 與肝毒性；(3) contraindications_en 補註 nefazodone 與 NNRTIs（delavirdine）；(4) pregnancy_lactation_en 移除過時「Category D」字母。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-11-23 v12). Four substantive updates: (1) drug_interactions_en is NULL (critical strong CYP3A4 inducer causing failure of oral contraceptives, warfarin, DOACs, and CYP3A4 inhibitors raising carbamazepine toxicity); (2) warnings_en omits HLA-A*3101, DRESS, suicidal ideation, hyponatremia/SIADH, and hepatotoxicity; (3) CI verify nefazodone/NNRTIs; (4) remove legacy \"Category D\" letter.",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "WARNINGS & PRECAUTIONS",
+          "change_type": "substantive_addition",
+          "old_state": "Only lists HLA-B*1502 screening and CYP3A4 auto-induction.",
+          "new_candidate_en": [
+            "Serious dermatologic reactions (SJS/TEN): HLA-B*1502 screening before initiation in at-risk Asian ancestry populations; HLA-A*3101 also associated with hypersensitivity/DRESS.",
+            "Hematologic toxicity (aplastic anemia, agranulocytosis): Obtain baseline & periodic CBC; instruct patients to report fever, sore throat, rash, petechiae, or bruising.",
+            "Suicidal behavior/ideation (AED class warning), hyponatremia/SIADH, hepatotoxicity, and AV block/cardiac conduction disturbances."
+          ],
+          "new_candidate_zh": [
+            "嚴重皮膚不良反應（SJS/TEN）：亞裔高風險族群用藥前須篩檢 HLA-B*1502；HLA-A*3101 亦與過敏／DRESS 相關。",
+            "血液毒性（再生不良性貧血、顆粒球缺乏）：基線與定期 CBC；發燒、喉痛、瘀青或皮疹立即就醫。",
+            "抗癲癇藥自殺意念警語、低血鈉／SIADH、肝毒性與房室傳導異常。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "Drug Interactions",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Strong CYP3A4 inducer: Markedly reduces levels/efficacy of hormonal contraceptives, warfarin, DOACs (apixaban/rivaroxaban), calcium channel blockers, corticosteroids, and many psychotropics.",
+            "CYP3A4 inhibitors (erythromycin, clarithromycin, fluconazole, ketoconazole, verapamil, diltiazem, grapefruit juice): Increase carbamazepine plasma levels and neurotoxicity.",
+            "MAOIs (14-day washout CI) & nefazodone (contraindicated)."
+          ],
+          "new_candidate_zh": [
+            "強效 CYP3A4 誘導劑：顯著降低口服避孕藥、warfarin、DOACs（apixaban/rivaroxaban）、CCB 與類固醇療效。",
+            "CYP3A4 抑制劑（巨環類、唑類抗黴菌藥、verapamil、diltiazem、葡萄柚汁）：升高血藥濃度致神經毒性。",
+            "MAOI（禁用，須間隔 14 天）與 nefazodone（禁用）。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "WARNINGS — Usage in Pregnancy",
+          "change_type": "pllr_modernization",
+          "old_state": "Pregnancy Category D. Causes major congenital malformations (neural tube defects / spina bifida).",
+          "new_candidate_en": "Pregnancy (remove legacy Category D letter): Causes major congenital malformations including neural tube defects (spina bifida), craniofacial defects, and cardiovascular malformations; enroll in North American Antiepileptic Drug Pregnancy Registry and consider folate/specialist planning.",
+          "new_candidate_zh": "懷孕（移除舊 Category D 字母）：具致畸胎風險（神經管缺陷／脊柱裂、顱顏與心血管畸形），須專科評估替代方案與孕期登錄。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.gabapentin",
+      "name_en": "Gabapentin",
+      "name_zh": "加巴噴丁",
+      "priority_tier": 5,
+      "clinical_category": "Antiepileptics",
+      "setid": "507bf6d0-e7a2-413d-9848-cd2445a1411d",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/507bf6d0-e7a2-413d-9848-cd2445a1411d.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=507bf6d0-e7a2-413d-9848-cd2445a1411d",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2024-02-18",
+      "live_spl_version": 37,
+      "live_published_date": "2026-08-07",
+      "live_title": "GABAPENTIN CAPSULE [AMNEAL PHARMACEUTICALS LLC]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "三項實質修復（2026-08-07 v37 SPL）：(1) drug_interactions_en 為空（缺 §7.1 鴉片類併用致致命呼吸抑制與 morphine 升高 gabapentin 暴露、制酸劑降低吸收）；(2) warnings_en 缺 §5.1 DRESS 多器官過敏、§5.2 過敏性休克／血管性水腫、§5.3 駕駛損傷與自殺意念警語；(3) pregnancy_lactation_en 殘留「Category C」字母，須遷移至 PLLR 敘述與 AED 孕期登錄。",
+      "delta_summary_en": "Three substantive updates against 2026-08-07 v37 SPL: (1) drug_interactions_en is NULL (missing §7.1 opioids fatal respiratory depression + morphine increasing gabapentin AUC + aluminum/magnesium antacids reducing bioavailability); (2) warnings_en omits §5.1 DRESS, §5.2 anaphylaxis/angioedema, §5.3 driving impairment, and AED suicidal ideation; (3) replace legacy \"Category C\" with PLLR + AED Pregnancy Registry.",
+      "field_deltas": [
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "5 WARNINGS AND PRECAUTIONS (5.1-5.6)",
+          "change_type": "substantive_addition",
+          "old_state": "Covers respiratory depression and 1-week taper; omits DRESS, anaphylaxis/angioedema, driving impairment, suicidal ideation.",
+          "new_candidate_en": [
+            "DRESS / multiorgan hypersensitivity (§5.1): Evaluate fever/lymphadenopathy promptly and discontinue if no alternative etiology.",
+            "Anaphylaxis and angioedema (§5.2): Discontinue immediately and seek emergency care.",
+            "Driving impairment / somnolence / dizziness (§5.3) & AED suicidal behavior/ideation warning (§5.5)."
+          ],
+          "new_candidate_zh": [
+            "DRESS 多器官過敏反應（§5.1）：發燒／淋巴結腫大須立即評估停藥。",
+            "過敏性休克與血管性水腫（§5.2）：立即停藥並急診處置。",
+            "嗜睡頭暈影響駕駛安全（§5.3）及抗癲癇藥自殺意念警語（§5.5）。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS (7.1-7.2)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Opioids (morphine, hydrocodone, oxycodone, buprenorphine) (§7.1): Life-threatening respiratory depression and CNS sedation; morphine also increases gabapentin AUC — monitor closely and reduce dose.",
+            "Aluminum/magnesium hydroxide antacids: Reduce gabapentin bioavailability by ~20% (separate administration by at least 2 hours)."
+          ],
+          "new_candidate_zh": [
+            "鴉片類藥物（§7.1）：可能引發致命呼吸抑制與深度鎮靜，且 morphine 會升高 gabapentin 血中暴露量，須減量密切監測。",
+            "含鋁／鎂制酸劑：降低生體可用率約 20%，須至少間隔 2 小時服用。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.1, 8.2)",
+          "change_type": "pllr_modernization",
+          "old_state": "Pregnancy Category C. Excreted in human milk; use caution.",
+          "new_candidate_en": "PLLR Pregnancy (§8.1): Based on animal data, may cause fetal harm; encourage enrollment in North American Antiepileptic Drug Pregnancy Registry. Lactation (§8.2): Secreted in human milk (~1.3–3.8% weight-adjusted infant dose); weigh benefits vs risks.",
+          "new_candidate_zh": "懷孕（PLLR §8.1，移除舊 Category C 字母）：動物資料提示潛在胎兒風險，鼓勵登錄北美抗癲癇藥孕期登錄系統。哺乳（§8.2）：少量排入乳汁，權衡利弊使用。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.phenytoin",
+      "name_en": "Phenytoin",
+      "name_zh": "苯妥英",
+      "priority_tier": 5,
+      "clinical_category": "Antiepileptics",
+      "setid": "ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ef4e97a7-cd18-47a9-a016-2eca5481a87e.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-12-01",
+      "live_spl_version": 10,
+      "live_published_date": "2026-07-27",
+      "live_title": "PHENYTOIN SODIUM CAPSULE, EXTENDED RELEASE [A-S MEDICATION SOLUTIONS]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "lactation"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "重大臨床安全缺漏（2026-07-27 v10 口服緩釋膠囊 SPL）：(1) 現有 contraindications_en 放的是靜脈注射心臟傳導禁忌，反而漏掉口服 SPL §4 兩大禁忌——「既往 phenytoin 所致急性肝毒性病史」與「併用 delavirdine」！(2) drug_interactions_en 為空（缺高蛋白結合置換、CYP2C9/2C19 飽和動力學及強力誘導）；(3) warnings_en 缺 §5.1 驟停誘發癲癇重積、§5.2 自殺風險、DRESS、HLA-B*1502；(4) pregnancy_lactation_en 殘留「Category D」且缺 §8.6 低白蛋白／肝腎不全須測游離（unbound）血藥濃度！",
+      "delta_summary_en": "CRITICAL SAFETY GAPS against 2026-07-27 v10 Oral ER Capsule SPL: (1) Current CI lists IV cardiac-conduction CI while OMITTING oral SPL §4 contraindications — prior acute phenytoin-induced hepatotoxicity and concomitant delavirdine! (2) drug_interactions_en is NULL (protein-binding displacement, nonlinear CYP2C9/2C19 saturation kinetics, strong CYP induction); (3) warnings_en lacks §5.1 withdrawal status epilepticus, §5.2 suicidal ideation, DRESS, HLA-B*1502; (4) legacy \"Category D\" must migrate to PLLR + add §8.6 monitor UNBOUND phenytoin in renal/hepatic impairment or hypoalbuminemia.",
+      "field_deltas": [
+        {
+          "field": "contraindications_en / contraindications_zh",
+          "spl_section": "4 CONTRAINDICATIONS",
+          "change_type": "substantive_correction",
+          "old_state": "Lists IV cardiac blocks (sinus bradycardia, SA/AV block, Stokes-Adams) + hypersensitivity; omits oral SPL §4 hepatotoxicity & delavirdine.",
+          "new_candidate_en": [
+            "Hypersensitivity to phenytoin, inactive ingredients, or other hydantoins (including angioedema) (§4).",
+            "History of prior acute hepatotoxicity attributable to phenytoin (§4 — MISSING from current card!).",
+            "Coadministration with delavirdine (§4 — potential loss of virologic response and resistance).",
+            "Note: Sinus bradycardia, SA block, 2nd/3rd-degree AV block, and Stokes-Adams syndrome are contraindications specific to parenteral IV phenytoin."
+          ],
+          "new_candidate_zh": [
+            "對 phenytoin 或其他乙內醯脲類過敏（含血管性水腫）（§4）。",
+            "既往曾發生 phenytoin 所致急性肝毒性病史（§4 —— 原卡遺漏！）。",
+            "併用 delavirdine（§4 —— 原卡遺漏！）。",
+            "註：竇性心搏過緩、竇房／二三度房室阻滯及 Stokes-Adams 症候群係「靜脈注射劑型」專屬禁忌，須標明劑型區別。"
+          ]
+        },
+        {
+          "field": "warnings_en / warnings_zh",
+          "spl_section": "5 WARNINGS AND PRECAUTIONS (5.1-5.13)",
+          "change_type": "substantive_addition",
+          "old_state": "Only lists SJS/TEN and CYP induction.",
+          "new_candidate_en": [
+            "Withdrawal-precipitated status epilepticus (§5.1): Taper gradually.",
+            "Suicidal behavior and ideation (§5.2), DRESS / multiorgan hypersensitivity, acute hepatotoxicity, hematopoietic complications, and HLA-B*1502 / CYP2C9*3 pharmacogenomic risk for SJS/TEN."
+          ],
+          "new_candidate_zh": [
+            "驟停誘發癲癇重積狀態（§5.1）：須緩慢減量。",
+            "自殺意念警語（§5.2）、DRESS 多器官過敏、急性肝毒性、血液毒性與 HLA-B*1502／CYP2C9*3 之 SJS/TEN 風險。"
+          ]
+        },
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Nonlinear saturable CYP2C9/2C19 metabolism: CYP2C9/2C19 inhibitors (amiodarone, fluconazole, fluoxetine, isoniazid, omeprazole) sharply raise phenytoin toxicity.",
+            "High plasma protein binding (~90%): Displaced by valproate, salicylates, sulfonamides (measure free/unbound phenytoin).",
+            "Potent CYP3A4/2C9/P-gp inducer: Decreases warfarin, DOACs, oral contraceptives, corticosteroids, cyclosporine, vitamin D."
+          ],
+          "new_candidate_zh": [
+            "非線性飽和 CYP2C9/2C19 代謝：抑制劑（amiodarone、fluconazole、isoniazid、omeprazole 等）易致血藥濃度驟升中毒。",
+            "高血漿蛋白結合率：valproate、水楊酸類可置換結合，須監測游離濃度。",
+            "強效誘導劑：降低 warfarin、DOACs、避孕藥、類固醇與維生素 D 濃度。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en / pregnancy_lactation_zh",
+          "spl_section": "8 USE IN SPECIFIC POPULATIONS (8.1, 8.6)",
+          "change_type": "pllr_modernization",
+          "old_state": "Pregnancy Category D. Fetal hydantoin syndrome...",
+          "new_candidate_en": "PLLR Pregnancy (§8.1): Prenatal exposure increases major congenital malformations (fetal hydantoin syndrome) and adverse neurodevelopmental outcomes; enroll in AED Pregnancy Registry. Renal/Hepatic Impairment or Hypoalbuminemia (§8.6): Monitor UNBOUND phenytoin concentrations.",
+          "new_candidate_zh": "懷孕（PLLR §8.1，移除舊 Category D 字母）：產前暴露增加先天畸形（胎兒乙內醯脲症候群）與神經發育風險。肝／腎功能不全或低白蛋白血症（§8.6）：必須監測「游離態（unbound）」phenytoin 濃度。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.celecoxib",
+      "name_en": "Celecoxib",
+      "name_zh": "希樂葆(塞來昔布)",
+      "priority_tier": 6,
+      "clinical_category": "NSAIDs",
+      "setid": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d799328f-9ea0-4b64-9667-8feaa97f150c.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=d799328f-9ea0-4b64-9667-8feaa97f150c",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 1,
+      "live_published_date": "2026-08-10",
+      "live_title": "CELECOXIB CAPSULE [A-S MEDICATION SOLUTIONS]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "lactation"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": null,
+      "delta_summary_zh": "黑框、禁忌（含磺胺過敏、CABG）、警語與 2020 FDA ≥20 週羊水過少／≥30 週動脈導管早閉之 PLLR 懷孕敘述均已正確覆蓋；主要缺口是 drug_interactions_en 完全為空（null），須依 2026-08-10 v1 SPL §7 補入抗凝血劑／抗血小板（warfarin 協同出血）、ACEi/ARB/利尿劑（降壓減弱＋急性腎損傷）、鋰鹽、methotrexate、CYP2C9 抑制劑（fluconazole 須減半量），並補註 §8.3 可逆性女性不孕風險。",
+      "delta_summary_en": "Boxed warning, CI (incl. sulfonamide allergy & CABG), warnings, and PLLR ≥20w oligohydramnios / ≥30w ductus arteriosus closure already match 2026-08-10 v1 SPL. Primary gap: drug_interactions_en is NULL — stage §7 Table 3 (warfarin/anticoagulants bleeding, ACEi/ARB/diuretics renal/BP, lithium, methotrexate, CYP2C9 inhibitors such as fluconazole requiring 50% dose reduction) + §8.3 reversible female infertility.",
+      "field_deltas": [
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "7 DRUG INTERACTIONS (Table 3)",
+          "change_type": "missing_field_fill",
+          "old_state": "null",
+          "new_candidate_en": [
+            "Anticoagulants (warfarin, DOACs), antiplatelets, SSRIs/SNRIs: Synergistic risk of serious GI and systemic bleeding.",
+            "ACE inhibitors, ARBs, beta-blockers, diuretics: Diminished antihypertensive/natriuretic effects and heightened acute kidney injury risk.",
+            "CYP2C9 inhibitors (fluconazole): Double celecoxib exposure — initiate at half the lowest recommended dose; CYP2C9 poor metabolizers also need half starting dose.",
+            "Lithium & Methotrexate: Reduced renal clearance leading to toxicity; Cyclosporine: increased nephrotoxicity."
+          ],
+          "new_candidate_zh": [
+            "抗凝血劑（warfarin、DOACs）、抗血小板藥、SSRI／SNRI：協同增加嚴重腸胃道與全身出血風險。",
+            "ACEi／ARB／β 阻斷劑／利尿劑：減弱降壓利尿效果並增加急性腎損傷風險。",
+            "CYP2C9 抑制劑（fluconazole）或 CYP2C9 慢代謝基因型：血中暴露倍增，起始劑量須減半。",
+            "鋰鹽／methotrexate：腎清除下降致中毒；cyclosporine：腎毒性增加。"
+          ]
+        },
+        {
+          "field": "pregnancy_lactation_en",
+          "spl_section": "8.3 Females and Males of Reproductive Potential",
+          "change_type": "minor_addition",
+          "old_state": "Covers §8.1 (20w/30w) and §8.2 lactation; omits §8.3 reversible infertility.",
+          "new_candidate_en": "Add §8.3: NSAIDs may delay/prevent ovarian follicle rupture (reversible female infertility); consider withdrawal in women experiencing difficulty conceiving.",
+          "new_candidate_zh": "補充 §8.3：NSAIDs 可能造成可逆性女性排卵受阻／不孕，備孕困難者應考慮停藥。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.ibuprofen",
+      "name_en": "Ibuprofen",
+      "name_zh": "布洛芬",
+      "priority_tier": 6,
+      "clinical_category": "NSAIDs",
+      "setid": "3a38add6-a114-4e18-836c-3bfc727db231",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3a38add6-a114-4e18-836c-3bfc727db231.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=3a38add6-a114-4e18-836c-3bfc727db231",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 26,
+      "live_published_date": "2026-09-02",
+      "live_title": "IBUPROFEN TABLET, FILM COATED [PD-RX PHARMACEUTICALS, INC.]",
+      "live_routes_from_xml": [
+        "ORAL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "product_scope_ok": true,
+      "queue_removal_ready_after_patch": true,
+      "mismatch_detail": null,
+      "delta_summary_zh": "標籤已於 2026-09-02 更新至 v26（晚於擷取日）；逐節核對 XML 後確認黑框、禁忌、警語、DDI（含低劑量 aspirin 血小板干擾、ACEi、利尿劑）及 PLLR 懷孕（≥20 週羊水過少、≥30 週動脈導管早閉）皆與現有卡片一致；僅建議於 drug_interactions_en 補入 warfarin/抗凝血劑、鋰鹽與 methotrexate 三項經典 NSAID 交互作用後即可申請移出佇列。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-09-02 v26). Full XML audit confirms Boxed Warning, CI, warnings, aspirin interference DDI, and PLLR ≥20w/≥30w pregnancy risks align with current card. Minor addition: append warfarin/anticoagulants, lithium, and methotrexate to drug_interactions_en.",
+      "field_deltas": [
+        {
+          "field": "drug_interactions_en / drug_interactions_zh",
+          "spl_section": "Drug Interactions",
+          "change_type": "minor_addition",
+          "old_state": "Currently lists ACE inhibitors, Aspirin interference, and Diuretics.",
+          "new_candidate_en": "Add Warfarin/anticoagulants (synergistic serious GI bleeding risk), Lithium (elevated plasma lithium levels), and Methotrexate (competitive inhibition of renal elimination / toxicity).",
+          "new_candidate_zh": "補充 Warfarin／抗凝血劑（協同腸胃出血風險）、鋰鹽（升高血鋰濃度）及 Methotrexate（降低腎排除致毒性）。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.atropine",
+      "name_en": "Atropine",
+      "name_zh": "阿托品",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a116af5c-ba4c-408c-9a02-4bc33772aa8d.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-11-20",
+      "live_spl_version": 4,
+      "live_published_date": "2026-08-04",
+      "live_title": "ATROPINE (ATROPINE SULFATE) SOLUTION/ DROPS [GLAND PHARMA LIMITED]",
+      "live_routes_from_xml": [
+        "OPHTHALMIC"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "product_or_route_mismatch_replace_setid",
+      "product_scope_ok": false,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": {
+        "card_clinical_scope": "Systemic parenteral antimuscarinic — severe bradycardia/bradyarrhythmias, organophosphate/mushroom poisoning antidote, preoperative antisialagogue",
+        "attached_wrong_setid": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+        "attached_wrong_title": "ATROPINE (ATROPINE SULFATE) SOLUTION/ DROPS [GLAND PHARMA LIMITED]",
+        "attached_wrong_route": "OPHTHALMIC (1% mydriatic eye drops)",
+        "recommended_replacement_setid": "fbfdf718-befe-ad22-e053-6294a90a3715",
+        "recommended_replacement_title": "ATROPINE SULFATE (ATROPINE SULFATE INJECTION) INJECTION, SOLUTION [MEDEFIL, INC.]",
+        "recommended_replacement_spl_version": 2,
+        "recommended_replacement_published_date": "2025-12-25",
+        "alternate_replacement_setid": "4a4fa6e8-0e0a-0e76-e054-00144ff8d46c (RAFA auto-injector v9, 2026-12-14)"
+      },
+      "delta_summary_zh": "產品／給藥途徑錯配！drugs.json 卡面教學內容為「全身注射用阿托品」（心搏過緩、有機磷農藥中毒解毒、術前抑制分泌），但綁定的 DailyMed setid（a116af5c...）卻是「1% 眼科散瞳眼藥水（OPHTHALMIC SOLUTION/DROPS）」！另卡面 drug_interactions_en 為空且殘留過時「Category C」。應先更換為靜脈注射標籤（fbfdf718-befe-ad22-e053-6294a90a3715）再進行全身劑型安全欄位查證。",
+      "delta_summary_en": "PRODUCT/ROUTE MISMATCH! Card teaches systemic parenteral atropine (bradycardia, organophosphate/muscarinic poisoning antidote, preoperative antisialagogue), but attached setid a116af5c-ba4c-408c-9a02-4bc33772aa8d is 1% OPHTHALMIC EYE DROPS! Additionally, drug_interactions_en is NULL and pregnancy_lactation_en retains legacy \"Category C\". Replace setid with parenteral ATROPINE SULFATE INJECTION (fbfdf718-befe-ad22-e053-6294a90a3715) before finalizing systemic §5/§7/§8 safety fields.",
+      "field_deltas": [
+        {
+          "field": "dailymed_setid / pregnancy_lactation_en / drug_interactions_en",
+          "spl_section": "PRODUCT IDENTITY & ROUTE",
+          "change_type": "setid_replacement_required",
+          "old_state": "a116af5c-ba4c-408c-9a02-4bc33772aa8d (OPHTHALMIC EYE DROPS) + legacy Category C + null DDI",
+          "new_candidate_en": "Replace setid with parenteral ATROPINE SULFATE INJECTION (fbfdf718-befe-ad22-e053-6294a90a3715), populate systemic §7 DDI (mexiletine absorption delay, additive anticholinergics, MAOI caution), and migrate pregnancy_lactation_en to PLLR.",
+          "new_candidate_zh": "更換為注射液標籤 fbfdf718-befe-ad22-e053-6294a90a3715，補齊全身給藥 §7 交互作用，並移除舊 Category C 改為 PLLR 懷孕敘述。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.mannitol",
+      "name_en": "Mannitol",
+      "name_zh": "甘露醇",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "5b44e248-4b7b-4777-954a-921c7b309944",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5b44e248-4b7b-4777-954a-921c7b309944.xml",
+      "dailymed_api_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=5b44e248-4b7b-4777-954a-921c7b309944",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 8,
+      "live_published_date": "2026-06-22",
+      "live_title": "SORBITOL-MANNITOL (SORBITOL AND MANNITOL) IRRIGANT [ICU MEDICAL INC.]",
+      "live_routes_from_xml": [
+        "URETHRAL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "adverse_reactions"
+      ],
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "product_or_route_mismatch_replace_setid",
+      "product_scope_ok": false,
+      "queue_removal_ready_after_patch": false,
+      "mismatch_detail": {
+        "card_clinical_scope": "Intravenous osmotic diuretic — OSMITROL (MANNITOL) INJECTION for cerebral edema / elevated ICP & intraocular pressure",
+        "attached_wrong_setid": "5b44e248-4b7b-4777-954a-921c7b309944",
+        "attached_wrong_title": "SORBITOL-MANNITOL (SORBITOL AND MANNITOL) IRRIGANT [ICU MEDICAL INC.]",
+        "attached_wrong_route": "URETHRAL (explicitly labeled: \"NOT FOR INJECTION BY USUAL PARENTERAL ROUTES. FOR UROLOGIC IRRIGATION ONLY.\")",
+        "recommended_replacement_setid": "0d914965-7001-45cb-ba51-d7c5964b05bc",
+        "recommended_replacement_title": "OSMITROL (MANNITOL) INJECTION, SOLUTION [BAXTER HEALTHCARE COMPANY]",
+        "recommended_replacement_spl_version": 17,
+        "recommended_replacement_published_date": "2026-12-02"
+      },
+      "delta_summary_zh": "嚴重產品／給藥途徑錯配！drugs.json 卡面內容為靜脈滲透壓利尿劑（OSMITROL 腦水腫／眼壓降壓注射液），但 source_recheck_queue.json 與 manifest 所綁定的 setid（5b44e248...）實為「泌尿道沖洗液 SORBITOL-MANNITOL IRRIGANT（URETHRAL，明文標註禁止靜脈注射）」！嚴禁直接刷新日期移出佇列；須先更換為正版靜脈注射標籤 setid 0d914965-7001-45cb-ba51-d7c5964b05bc（OSMITROL INJECTION, Baxter, v17, 2026-12-02）後再補齊空白的 warnings_en、drug_interactions_en 與 pregnancy_lactation_en。",
+      "delta_summary_en": "CRITICAL PRODUCT/ROUTE MISMATCH! Card covers IV osmotic diuretic (OSMITROL INJECTION for cerebral edema/glaucoma), whereas manifest/queue setid 5b44e248-4b7b-4777-954a-921c7b309944 is SORBITOL-MANNITOL UROLOGIC IRRIGANT (route=URETHRAL, explicitly marked \"NOT FOR INJECTION\"). DO NOT bump date! Replace setid with verified parenteral OSMITROL INJECTION 0d914965-7001-45cb-ba51-d7c5964b05bc (Baxter, v17, 2026-12-02), then populate currently NULL warnings_en, drug_interactions_en, and pregnancy_lactation_en.",
+      "field_deltas": [
+        {
+          "field": "dailymed_setid / manifest entry",
+          "spl_section": "PRODUCT IDENTITY & ROUTE",
+          "change_type": "setid_replacement_required",
+          "old_state": "5b44e248-4b7b-4777-954a-921c7b309944 (URETHRAL IRRIGANT)",
+          "new_candidate_en": "Replace with 0d914965-7001-45cb-ba51-d7c5964b05bc — OSMITROL (MANNITOL) INJECTION, SOLUTION [BAXTER HEALTHCARE COMPANY], v17, published 2026-12-02; then audit §5/§7/§8.",
+          "new_candidate_zh": "更換為 0d914965-7001-45cb-ba51-d7c5964b05bc（OSMITROL 靜脈注射液，Baxter v17，2026-12-02），再補齊 §5/§7/§8 空白欄位。"
+        }
+      ],
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    }
+  ],
+  "batch2_pending_xml_queue": [
+    {
+      "drug_id": "drug.amlodipine",
+      "name_en": "Amlodipine",
+      "name_zh": "氨氯地平",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "5467eee5-1519-7859-e063-6294a90afed1",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 1,
+      "live_published_date": "2026-06-18",
+      "live_title": "AMLODIPINE BESYLATE TABLET [UNIT DOSE SOLUTIONS, INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.atorvastatin",
+      "name_en": "Atorvastatin",
+      "name_zh": "阿托伐他汀",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "b687ba81-cb24-bbdf-5dd9-ab0e53dd480b",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 10,
+      "live_published_date": "2026-03-26",
+      "live_title": "ATORVASTATIN CALCIUM TABLET, FILM COATED [AVPAK]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.clonidine",
+      "name_en": "Clonidine",
+      "name_zh": "可樂定",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "8171776a-dd14-4dcc-8860-3c27d8ea9504",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-10-12",
+      "live_spl_version": 4,
+      "live_published_date": "2026-08-07",
+      "live_title": "CLONIDINE HYDROCHLORIDE TABLET [MAJOR PHARMACEUTICALS]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.prazosin",
+      "name_en": "Prazosin",
+      "name_zh": "哌唑嗪",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2024-02-10",
+      "live_spl_version": 8,
+      "live_published_date": "2026-08-07",
+      "live_title": "PRAZOSIN HYDROCHLORIDE CAPSULE [REMEDYREPACK INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.propranolol",
+      "name_en": "Propranolol",
+      "name_zh": "普萘洛爾",
+      "priority_tier": 2,
+      "clinical_category": "Antihypertensives & Cardiovascular",
+      "setid": "1cd914b6-b250-4b11-8404-41db3589361e",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2024-03-01",
+      "live_spl_version": 9,
+      "live_published_date": "2026-08-07",
+      "live_title": "PROPRANOLOL HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.escitalopram",
+      "name_en": "Escitalopram",
+      "name_zh": "艾司西酞普蘭",
+      "priority_tier": 4,
+      "clinical_category": "Psychiatric",
+      "setid": "2db02476-325f-ee47-a7e5-b5aed56c364c",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 15,
+      "live_published_date": "2026-07-27",
+      "live_title": "ESCITALOPRAM (ESCITALOPRAM OXALATE) TABLET, FILM COATED [JUBILANT CADISTA PHARMACEUTICALS INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.trazodone",
+      "name_en": "Trazodone",
+      "name_zh": "曲唑酮",
+      "priority_tier": 4,
+      "clinical_category": "Psychiatric",
+      "setid": "1f74b23d-f2eb-4c18-a583-d608b7713694",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 12,
+      "live_published_date": "2026-08-11",
+      "live_title": "TRAZODONE HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.ethosuximide",
+      "name_en": "Ethosuximide",
+      "name_zh": "乙琥胺",
+      "priority_tier": 5,
+      "clinical_category": "Antiepileptics",
+      "setid": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-08-14",
+      "live_spl_version": 17,
+      "live_published_date": "2026-07-27",
+      "live_title": "ETHOSUXIMIDE SOLUTION [MYLAN PHARMACEUTICALS INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.naproxen",
+      "name_en": "Naproxen",
+      "name_zh": "萘普生",
+      "priority_tier": 6,
+      "clinical_category": "NSAIDs",
+      "setid": "88a548d1-97c0-46d0-825a-75ef689d6470",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 19,
+      "live_published_date": "2026-08-11",
+      "live_title": "NAPROXEN TABLET [REMEDYREPACK INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.acetaminophen",
+      "name_en": "Acetaminophen",
+      "name_zh": "乙醯胺酚(對乙醯胺基酚)",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 3,
+      "live_published_date": "2026-08-10",
+      "live_title": "EXTRA STRENGTH ACETAMINOPHEN (ACETAMINOPHEN) TABLET [TIME CAP LABORATORIES, INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": "OTC Drug Facts label (EXTRA STRENGTH ACETAMINOPHEN TABLET [TIME CAP LABORATORIES]) — separate OTC Drug Facts vs professional hepatic/NAPQI pharmacology source layer (same rule as Aspirin OTC).",
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.acetazolamide",
+      "name_en": "Acetazolamide",
+      "name_zh": "乙醯唑胺",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "268db224-d5db-457c-86bc-972c9fe07917",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-01-01",
+      "live_spl_version": 13,
+      "live_published_date": "2026-11-27",
+      "live_title": "ACETAZOLAMIDE TABLET [PD-RX PHARMACEUTICALS, INC.]",
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [
+        "warnings_en",
+        "drug_interactions_en",
+        "pregnancy_lactation_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.albuterol",
+      "name_en": "Albuterol",
+      "name_zh": "沙丁胺醇",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "583c6408-45cc-9121-e063-6294a90afcc4",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2024-01-15",
+      "live_spl_version": 1,
+      "live_published_date": "2026-08-06",
+      "live_title": "ALBUTEROL SULFATE AEROSOL, METERED [NUCARE PHARMACEUTICALS, INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.carbidopa_levodopa",
+      "name_en": "Carbidopa / Levodopa",
+      "name_zh": "卡比多巴 / 左旋多巴",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-11-05",
+      "live_spl_version": 22,
+      "live_published_date": "2026-10-23",
+      "live_title": "CARBIDOPA AND LEVODOPA TABLET [TEVA PHARMACEUTICALS USA, INC.]",
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.clomiphene",
+      "name_en": "Clomiphene citrate",
+      "name_zh": "可洛米分(檸檬酸鹽)",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "b56e04f0-490d-4f10-a0ed-31c288f4f4c5",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 2,
+      "live_published_date": "2026-06-15",
+      "live_title": "CLOMIPHENE CITRATE TABLET [ANI PHARMACEUTICALS, INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.cyclobenzaprine",
+      "name_en": "Cyclobenzaprine",
+      "name_zh": "環苯扎林",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 14,
+      "live_published_date": "2026-08-11",
+      "live_title": "CYCLOBENZAPRINE HYDROCHLORIDE TABLET, FILM COATED [REMEDYREPACK INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.disulfiram",
+      "name_en": "Disulfiram",
+      "name_zh": "雙硫崙",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+      "stored_retrieved_date": "2026-08-09",
+      "stored_label_published_date": "2023-09-05",
+      "live_spl_version": 11,
+      "live_published_date": "2026-06-01",
+      "live_title": "DISULFIRAM TABLET [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.estradiol",
+      "name_en": "Estradiol (oral micronized)",
+      "name_zh": "雌二醇(口服微粒化)",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 3,
+      "live_published_date": "2026-07-02",
+      "live_title": "ESTRADIOL TABLET [A-S MEDICATION SOLUTIONS]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.letrozole",
+      "name_en": "Letrozole",
+      "name_zh": "萊翠唑",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "63e54b62-a30d-4a56-9215-75e7a0b0bf02",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 13,
+      "live_published_date": "2026-08-19",
+      "live_title": "LETROZOLE TABLET [BRECKENRIDGE PHARMACEUTICAL, INC.]",
+      "post_retrieval_label_republished": true,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.omeprazole",
+      "name_en": "Omeprazole",
+      "name_zh": "奧美拉唑",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "ded0df8b-1813-4595-ac2b-5499704bfd48",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 12,
+      "live_published_date": "2026-08-07",
+      "live_title": "OMEPRAZOLE CAPSULE, DELAYED RELEASE [REMEDYREPACK INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.ondansetron",
+      "name_en": "Ondansetron",
+      "name_zh": "昂丹司瓊",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "2a30d534-4607-4882-865e-56d2364acaad",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 3,
+      "live_published_date": "2026-08-10",
+      "live_title": "ONDANSETRON HYDROCHLORIDE TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.pantoprazole",
+      "name_en": "Pantoprazole",
+      "name_zh": "泮托拉唑",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "76e1839b-7462-4344-b319-001a5f57d67a",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 21,
+      "live_published_date": "2026-07-15",
+      "live_title": "PANTOPRAZOLE SODIUM TABLET, DELAYED RELEASE [REMEDYREPACK INC.]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": false,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.progesterone",
+      "name_en": "Progesterone (oral micronized)",
+      "name_zh": "黃體素(口服微粒化)",
+      "priority_tier": 7,
+      "clinical_category": "Other High-Risk / Remaining Rx",
+      "setid": "f392c6d9-1420-4735-aa01-f434da9b31b3",
+      "stored_retrieved_date": "2026-08-11",
+      "stored_label_published_date": null,
+      "live_spl_version": 1,
+      "live_published_date": "2026-08-03",
+      "live_title": "PROGESTERONE CAPSULE [NORTHSTAR RX LLC]",
+      "post_retrieval_label_republished": false,
+      "structural_gaps_detected": [
+        "drug_interactions_en"
+      ],
+      "legacy_pregnancy_letter_present": true,
+      "scope_flag": null,
+      "audit_depth": "live_metadata_and_structural_gap_audit_only_pending_batch2_xml",
+      "queue_removal_ready": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    }
+  ]
+}

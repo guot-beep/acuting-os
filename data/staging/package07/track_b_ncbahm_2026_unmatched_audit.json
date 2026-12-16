@@ -1,0 +1,1542 @@
+{
+  "schema_version": "p07_track_b_ncbahm_unmatched_audit_v1",
+  "package_id": "package07",
+  "track": "Track B — NCBAHM 2026 Unmatched & Obsolete Substances Audit",
+  "generated_at": "2026-12-16",
+  "base_commit": "f81dfd8f",
+  "review_status": "draft",
+  "canonical_writes_performed": false,
+  "audit_sources": {
+    "acpl_outline": {
+      "file": "curriculum/board/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.md",
+      "title": "NCBAHM 2026 Acupuncture with Point Location (ACPL) Content Outline (Jan 2026)",
+      "appendix_a_page": 5
+    },
+    "ch_outline": {
+      "file": "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.md",
+      "title": "NCBAHM 2026 Chinese Herbology (CH) Content Outline (Jan 2026)",
+      "appendix_a_pages": "5-16",
+      "appendix_c_pages": "18-24",
+      "appendix_d_page": 25
+    }
+  },
+  "summary": {
+    "total_items_audited": 22,
+    "by_section": {
+      "acpl_appendix_a_extra_points": {
+        "audited": 7,
+        "existing_canonical_alias_or_mapping_only": 6,
+        "true_canonical_gap": 1,
+        "gap_items": [
+          "Jianqian/Jianneiling (M-UE-48)"
+        ]
+      },
+      "ch_appendix_c_formulas": {
+        "audited": 2,
+        "existing_canonical_alias_or_mapping_only": 0,
+        "true_canonical_gap": 2,
+        "gap_items": [
+          "Gui Zhi Jia Long Gu Mu Li Tang",
+          "Juan Bi Tang (Yi Xue Xin Wu)"
+        ]
+      },
+      "ch_appendix_a_herbs": {
+        "audited": 4,
+        "existing_canonical_alias_or_mapping_only": 4,
+        "true_canonical_gap": 0,
+        "gap_items": []
+      },
+      "ch_appendix_d_obsolete_substances": {
+        "audited": 9,
+        "existing_canonical_cards_needing_flag_or_substitute_hardening": 4,
+        "missing_obsolete_reference_cards": 5,
+        "bonus_cross_audit_flag": "herb.qing_mu_xiang (Aristolochiae Radix) exists in herb_canon_shortlist.json with aristolochic_acid_risk and should be cross-linked under FDA Import Alert 54-10 safety rules even though not listed individually on CH Appendix D."
+      }
+    },
+    "duplicate_cards_prevented": 10,
+    "true_new_cards_proposed_clinical": 3,
+    "obsolete_reference_only_cards_proposed": 5
+  },
+  "acpl_appendix_a_extra_points": [
+    {
+      "ncbahm_term": "Baichongwo",
+      "outline_ref": "NCBAHM_ACPL_Jan_2026#p5 (Appendix A, line 133)",
+      "chinese_name": "百蟲窩",
+      "english_name": "Hundred Insect Burrow",
+      "standard_codes": {
+        "who_1991": "EX-LE3",
+        "legacy": "M-LE-34"
+      },
+      "audit_verdict": "existing_canonical_alias_and_typo_fix",
+      "canonical_id": "ex.le3",
+      "current_repo_state": {
+        "id": "ex.le3",
+        "code": "EX-LE3",
+        "nameZh": "百蟲窩",
+        "nameEn": "Baizhongwo",
+        "pinyin": "Baizhongwo",
+        "location": "大腿內側，血海（SP10）上1寸。"
+      },
+      "finding_zh": "既有卡片 ex.le3（EX-LE3 百蟲窩）即為本穴，定位「血海 SP10 上 1 寸」完全吻合。未匹配原因是卡面 pinyin 與 nameEn 拼寫為「Baizhongwo」（z/c 異寫，沿自 eLotus URL baizhongwo-ex-le3），缺少標準拼音「Baichongwo」。不得重複建卡。",
+      "finding_en": "Canonical card ex.le3 (EX-LE3, 百蟲窩, 1 cun superior to SP10 Xuehai) is an exact match. Unmatched in P06 because pinyin/nameEn are spelled \"Baizhongwo\" (eLotus URL variant) instead of standard Pinyin \"Baichongwo\". Do NOT create a duplicate card.",
+      "proposed_patch": {
+        "target_file": "data/acupoints/extra_points.json",
+        "target_id": "ex.le3",
+        "action": "update_aliases_and_primary_pinyin",
+        "fields": {
+          "pinyin_candidate": "Baichongwo",
+          "otherNamesEn_add": [
+            "Baichongwo",
+            "Baizhongwo",
+            "Hundred Insect Burrow"
+          ],
+          "otherNamesZh_add": [
+            "百蟲窩"
+          ],
+          "ncbahm_mapping": {
+            "exam": "ACPL",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 5,
+            "term": "Baichongwo"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 ACPL Content Outline Appendix A",
+          "locator": "p.5"
+        },
+        {
+          "type": "public_web",
+          "title": "eLotus EX-LE3 Baizhongwo (verified existing card source)",
+          "url": "https://www.mastertungacupuncture.org/acupuncture/traditional/points/baizhongwo-ex-le3",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Bailao",
+      "outline_ref": "NCBAHM_ACPL_Jan_2026#p5 (Appendix A, line 134)",
+      "chinese_name": "百勞（頸百勞）",
+      "english_name": "Hundred Taxations / Neck Hundred Taxations",
+      "standard_codes": {
+        "who_1991": "EX-HN15",
+        "legacy": "M-HN-30"
+      },
+      "audit_verdict": "existing_canonical_alias_mapping",
+      "canonical_id": "ex.hn15",
+      "current_repo_state": {
+        "id": "ex.hn15",
+        "code": "EX-HN15",
+        "nameZh": "頸百勞",
+        "nameEn": "Jingbailao",
+        "pinyin": "Jingbailao",
+        "location": "頸部，大椎穴（GV14）直上2寸，後正中線旁開1寸。"
+      },
+      "finding_zh": "既有卡片 ex.hn15（EX-HN15 頸百勞）即為本穴，且已引用 American Dragon Bailao.html 與 WHO 1991 標準命名。未匹配僅因主拼音為 Jingbailao、缺結構化 alias「Bailao」。不得重複建卡。",
+      "finding_en": "Canonical card ex.hn15 (EX-HN15, Jingbailao, 2 cun above GV14 and 1 cun lateral to posterior midline) is the exact match and already cites American Dragon Bailao.html and WHO 1991. Unmatched only because \"Bailao\" was not indexed as an alias. Do NOT duplicate.",
+      "proposed_patch": {
+        "target_file": "data/acupoints/extra_points.json",
+        "target_id": "ex.hn15",
+        "action": "add_alias_and_board_mapping",
+        "fields": {
+          "otherNamesEn_add": [
+            "Bailao"
+          ],
+          "otherNamesZh_add": [
+            "百勞"
+          ],
+          "ncbahm_mapping": {
+            "exam": "ACPL",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 5,
+            "term": "Bailao"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 ACPL Content Outline Appendix A",
+          "locator": "p.5"
+        },
+        {
+          "type": "public_web",
+          "title": "WHO 1991 Standard Acupuncture Nomenclature (cited on ex.hn15)",
+          "url": "https://iris.who.int/handle/10665/40001"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Bailao",
+          "url": "https://www.americandragon.com/Points/Bailao.html"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Bitong",
+      "outline_ref": "NCBAHM_ACPL_Jan_2026#p5 (Appendix A, line 136)",
+      "chinese_name": "鼻通（上迎香）",
+      "english_name": "Penetrating the Nose / Upper Welcome Fragrance",
+      "standard_codes": {
+        "who_1991": "EX-HN8",
+        "legacy": "M-HN-14"
+      },
+      "audit_verdict": "existing_canonical_already_has_alias",
+      "canonical_id": "ex.hn8",
+      "current_repo_state": {
+        "id": "ex.hn8",
+        "code": "EX-HN8",
+        "nameZh": "上迎香",
+        "nameEn": "Shangyingxiang",
+        "pinyin": "Shangyingxiang",
+        "otherNamesZh": [
+          "鼻通",
+          "鼻穿",
+          "穿鼻"
+        ],
+        "otherNamesEn": [
+          "Bitong",
+          "Bichuan",
+          "Chuanbi"
+        ]
+      },
+      "finding_zh": "既有卡片 ex.hn8（EX-HN8 上迎香）已完整收錄 otherNamesEn: [\"Bitong\", ...] 及 M-HN-14 定位說明。P06 比對腳本未索引 otherNamesEn 才列為待審。僅需補入考綱映射，不建新卡。",
+      "finding_en": "Canonical card ex.hn8 (EX-HN8, Shangyingxiang) ALREADY includes otherNamesEn: [\"Bitong\", ...] and M-HN-14 location text. P06 string matcher only scanned primary pinyin/nameEn. Register NCBAHM mapping only; do NOT duplicate.",
+      "proposed_patch": {
+        "target_file": "data/acupoints/extra_points.json",
+        "target_id": "ex.hn8",
+        "action": "add_board_mapping_only",
+        "fields": {
+          "ncbahm_mapping": {
+            "exam": "ACPL",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 5,
+            "term": "Bitong"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 ACPL Content Outline Appendix A",
+          "locator": "p.5"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Bitong (M-HN-14)",
+          "url": "https://www.americandragon.com/Points/Bitong.html"
+        },
+        {
+          "type": "public_web",
+          "title": "WHO 1991 Standard Acupuncture Nomenclature",
+          "url": "https://iris.who.int/handle/10665/40001"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Jianqian/Jianneiling",
+      "outline_ref": "NCBAHM_ACPL_Jan_2026#p5 (Appendix A, line 143)",
+      "chinese_name": "肩前／肩內陵",
+      "english_name": "Front of the Shoulder / Inner Mound of the Shoulder",
+      "standard_codes": {
+        "who_1991": null,
+        "legacy": "M-UE-48",
+        "note": "Not assigned a WHO 1991 EX-UE1..11 code; classically designated M-UE-48 (O'Connor/Bensky/Deadman/American Dragon)."
+      },
+      "audit_verdict": "true_canonical_gap",
+      "canonical_id": null,
+      "proposed_canonical_id": "ex.ue.jianqian",
+      "disambiguation_warning_zh": "嚴禁與大腸經 LI15（肩髃 Jianyu）、小腸經 SI9（肩貞 Jianzhen）或庫內既有 ex.ue15（EX-UE15 橈骨 Raogu，前臂橈骨莖突上 2 寸）合併！肩前（Jianqian）與肩內陵（Jianneiling）為同一經外奇穴 M-UE-48 之異名，位於肩前部、腋前皺襞盡端與肩髃（LI15）連線中點。",
+      "disambiguation_warning_en": "NEVER conflate with LI15 (Jianyu), SI9 (Jianzhen), or existing repo record ex.ue15 (EX-UE15 Raogu, 2 cun above radial styloid). Jianqian and Jianneiling are classical synonyms for the same anterior-shoulder extra point (M-UE-48), midway between the anterior axillary crease end and LI15.",
+      "candidate_card": {
+        "proposed_id": "ex.ue.jianqian",
+        "code": "M-UE-48",
+        "display_code": "M-UE-48",
+        "nameZh": "肩前（肩內陵）",
+        "nameEn": "Jianqian (Jianneiling)",
+        "pinyin": "Jianqian",
+        "otherNamesZh": [
+          "肩內陵",
+          "肩前穴"
+        ],
+        "otherNamesEn": [
+          "Jianneiling",
+          "Inner Mound of the Shoulder",
+          "Front of the Shoulder"
+        ],
+        "region": "upper_extremity_shoulder",
+        "location_zh": "肩前部，上肢自然下垂時，腋前皺襞盡端與肩髃穴（LI15）連線的中點凹陷處。",
+        "location_en": "On the anterior aspect of the shoulder, with the arm hanging freely at the side, midway between the upper end of the anterior axillary crease and Jianyu (LI15).",
+        "anatomy_zh": "針經皮膚、皮下組織及三角肌前部纖維；深層偏內側鄰近肱骨結節間溝、肱二頭肌長頭肌腱及其腱鞘，並有胸外側神經與腋神經分支分布。",
+        "anatomy_en": "Passes through skin, subcutaneous tissue, and anterior fibers of the deltoid muscle; deep and slightly medial lie the bicipital groove and long head of the biceps brachii tendon/sheath, with branches of the lateral pectoral and axillary nerves.",
+        "needling_zh": "來源變體並列，不可跨方向拼接：直刺向肩後方 1.0–1.5 寸（American Dragon 另列直刺 0.8–1.2 寸）；向肘部遠端斜刺／透刺 2.0–3.0 寸（用於肱二頭肌長頭腱鞘炎或肩周軟組織受限時，須具備解剖評估）；可灸。",
+        "needling_en": "Source variants retained separately (do not combine depth across angles): perpendicular insertion directed posteriorly 1.0–1.5 cun (American Dragon also cites 0.8–1.2 cun); oblique/transverse insertion distally toward the elbow 2.0–3.0 cun for biceps tendon/anterior shoulder soft-tissue conditions; moxibustion applicable.",
+        "cautions_zh": "避免過度用力提插或直刺傷及肱二頭肌長頭肌腱及腱鞘；若出現向臂部放射之尖銳電擊感，應稍退針並調整角度；肩部急性紅腫熱痛、外傷懷疑骨折脫位或感染須先完成西醫排除評估。",
+        "cautions_en": "Avoid aggressive manipulation into the long head of biceps tendon/sheath; withdraw slightly and redirect if sharp electric radiation occurs down the arm; evaluate for fracture, dislocation, septic arthritis, or referred cardiac/diaphragmatic pain before treating acute shoulder pain.",
+        "functions_zh": [
+          "通經活絡",
+          "利肩關節",
+          "祛風散寒除濕"
+        ],
+        "functions_en": [
+          "Activates Qi and Blood in the channel",
+          "Benefits the shoulder joint",
+          "Dispels Wind-Cold-Damp obstruction"
+        ],
+        "indications_zh": [
+          "肩周炎（五十肩／沾黏性關節囊炎）",
+          "肩前部疼痛與活動受限",
+          "肱二頭肌長頭肌腱炎",
+          "上肢麻木無力／偏癱後遺症"
+        ],
+        "indications_en": [
+          "Frozen shoulder (adhesive capsulitis)",
+          "Anterior shoulder joint pain and stiffness",
+          "Bicipital tendinopathy",
+          "Upper-extremity numbness/weakness (post-stroke hemiplegia adjunct)"
+        ],
+        "related_condition_ids": [
+          "cond.frozen_shoulder",
+          "cond.rotator_cuff",
+          "cond.subacromial_impingement"
+        ],
+        "related_symptom_ids": [
+          "sym.shoulder_pain"
+        ],
+        "ncbahm_mapping": {
+          "exam": "ACPL",
+          "version": "Jan 2026",
+          "section": "Appendix A",
+          "page": 5,
+          "term": "Jianqian/Jianneiling"
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 ACPL Content Outline Appendix A",
+          "locator": "p.5"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Jianneiling (Jianqian) M-UE-48",
+          "url": "https://www.americandragon.com/Points/Jianneiling.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "title": "Comparative study on curative effect and recurrence rate of chronic scapulohumeral periarthritis treated with different acupuncture techniques.",
+          "pmid": "38413037",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38413037/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Luozhen",
+      "outline_ref": "NCBAHM_ACPL_Jan_2026#p5 (Appendix A, line 131)",
+      "chinese_name": "落枕（外勞宮）",
+      "english_name": "Stiff Neck Point / Outer Laogong",
+      "standard_codes": {
+        "who_1991": "EX-UE8",
+        "legacy": "M-UE-24"
+      },
+      "audit_verdict": "existing_canonical_alias_mapping",
+      "canonical_id": "ex.ue8",
+      "current_repo_state": {
+        "id": "ex.ue8",
+        "code": "EX-UE8",
+        "nameZh": "外勞宮（落枕穴）",
+        "nameEn": "Outer Laogong (Luozhen)",
+        "pinyin": "Wailaogong",
+        "location": "手背，第2、3掌骨間，掌指關節後0.5寸處。"
+      },
+      "disambiguation_warning_zh": "切勿與頸部奇穴 ex.hn20（EX-HN20 新設 Xinshe，僅主治落枕）混淆；NCBAHM Appendix A 的 Luozhen 係指手背第 2、3 掌骨間、掌指關節後 0.5 寸的 EX-UE8（外勞宮／落枕穴）。",
+      "disambiguation_warning_en": "Do NOT conflate with neck extra point ex.hn20 (EX-HN20 Xinshe, which merely lists stiff neck among indications). NCBAHM Appendix A \"Luozhen\" refers to EX-UE8 Wailaogong on the dorsum of the hand, 0.5 cun proximal to the 2nd–3rd MCP joints.",
+      "proposed_patch": {
+        "target_file": "data/acupoints/extra_points.json",
+        "target_id": "ex.ue8",
+        "action": "add_alias_and_board_mapping",
+        "fields": {
+          "otherNamesEn_add": [
+            "Luozhen",
+            "Luozhenxue",
+            "M-UE-24"
+          ],
+          "otherNamesZh_add": [
+            "落枕",
+            "落枕穴"
+          ],
+          "ncbahm_mapping": {
+            "exam": "ACPL",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 5,
+            "term": "Luozhen"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 ACPL Content Outline Appendix A",
+          "locator": "p.5"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Shiqizhuixue/Shiqizhuixia",
+      "outline_ref": "NCBAHM_ACPL_Jan_2026#p5 (Appendix A, line 133)",
+      "chinese_name": "十七椎／十七椎下",
+      "english_name": "Seventeenth Vertebra / Below the Seventeenth Vertebra",
+      "standard_codes": {
+        "who_1991": "EX-B8",
+        "legacy": "M-BW-25"
+      },
+      "audit_verdict": "existing_canonical_alias_mapping",
+      "canonical_id": "ex.b8",
+      "current_repo_state": {
+        "id": "ex.b8",
+        "code": "EX-B8",
+        "nameZh": "十七椎",
+        "nameEn": "Below the Seventeenth Vertebra",
+        "pinyin": "Shiqizhui",
+        "location": "腰部，後正中線上，第5腰椎棘突下。"
+      },
+      "finding_zh": "既有卡片 ex.b8（EX-B8 十七椎，L5 棘突下後正中線）即為本穴，且已引用 eLotus shiqizhuixia-ex-b8 與 American Dragon Shiqizhuixia.html。僅需補入結構化 alias「Shiqizhuixue」「Shiqizhuixia」及考綱映射，不建新卡。",
+      "finding_en": "Canonical card ex.b8 (EX-B8, Shiqizhui, posterior midline inferior to L5 spinous process) is an exact match and already cites eLotus shiqizhuixia-ex-b8 and American Dragon Shiqizhuixia.html. Add structured aliases and board mapping only.",
+      "proposed_patch": {
+        "target_file": "data/acupoints/extra_points.json",
+        "target_id": "ex.b8",
+        "action": "add_alias_and_board_mapping",
+        "fields": {
+          "otherNamesEn_add": [
+            "Shiqizhuixue",
+            "Shiqizhuixia",
+            "M-BW-25"
+          ],
+          "otherNamesZh_add": [
+            "十七椎穴",
+            "十七椎下"
+          ],
+          "ncbahm_mapping": {
+            "exam": "ACPL",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 5,
+            "term": "Shiqizhuixue/Shiqizhuixia"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 ACPL Content Outline Appendix A",
+          "locator": "p.5"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Shiqizhuixia (cited on ex.b8)",
+          "url": "https://www.americandragon.com/Points/Shiqizhuixia.html"
+        },
+        {
+          "type": "public_web",
+          "title": "eLotus — Shiqizhuixia EX-B8 (cited on ex.b8)",
+          "url": "https://www.mastertungacupuncture.org/acupuncture/traditional/points/shiqizhuixia-ex-b8"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Yaotongxue",
+      "outline_ref": "NCBAHM_ACPL_Jan_2026#p5 (Appendix A, line 140)",
+      "chinese_name": "腰痛點（腰痛穴）",
+      "english_name": "Lumbar Pain Points",
+      "standard_codes": {
+        "who_1991": "EX-UE7",
+        "legacy": "M-UE-19 (Weiling + Jingling)"
+      },
+      "audit_verdict": "verified_existing_canonical_with_disambiguation",
+      "canonical_id": "ex.ue7",
+      "current_repo_state": {
+        "id": "ex.ue7",
+        "code": "EX-UE7",
+        "nameZh": "腰痛點",
+        "nameEn": "Lumbar Pain Points",
+        "pinyin": "Yaotongxue",
+        "location": "手背，腕背橫紋與掌指關節的中點：一穴在第2、3掌骨間，另一穴在第4、5掌骨間；雙手共4穴。"
+      },
+      "disambiguation_warning_zh": "既有卡片 ex.ue7（EX-UE7 腰痛點，每手 2 穴、雙手共 4 穴）為精確正本，並已妥善保留 eLotus 中點定位與 American Dragon Yaotong 1/3（掌骨基底變體）之來源差異，不可強制合併成單一深度。嚴禁與腰背部奇穴（EX-B6 腰宜、EX-B7 腰眼、EX-B8 十七椎、EX-B9 腰奇）或相鄰手背落枕穴（EX-UE8 外勞宮，第 2、3 掌骨間掌指關節後 0.5 寸）混淆。",
+      "disambiguation_warning_en": "Canonical card ex.ue7 (EX-UE7 Yaotongxue, 2 points/hand = 4 bilaterally) is the exact match and already preserves the source conflict between the eLotus/WHO midpoint location and American Dragon Yaotong 1/3 metacarpal-base location without conflating depths. NEVER confuse with lumbar-back extra points (EX-B6/B7/B8/B9) or adjacent EX-UE8 Luozhen (0.5 cun proximal to 2nd–3rd MCP).",
+      "proposed_patch": {
+        "target_file": "data/acupoints/extra_points.json",
+        "target_id": "ex.ue7",
+        "action": "add_alias_and_board_mapping",
+        "fields": {
+          "otherNamesEn_add": [
+            "Yaotongdian",
+            "M-UE-19",
+            "Yaotong 1/3 (AD variant)"
+          ],
+          "otherNamesZh_add": [
+            "腰痛穴",
+            "威靈／精靈（古名）"
+          ],
+          "ncbahm_mapping": {
+            "exam": "ACPL",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 5,
+            "term": "Yaotongxue"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 ACPL Content Outline Appendix A",
+          "locator": "p.5"
+        },
+        {
+          "type": "public_web",
+          "title": "eLotus — Yaotongxue EX-UE7 (cited on ex.ue7)",
+          "url": "https://www.mastertungacupuncture.org/acupuncture/traditional/points/yaotongxue-ex-ue7"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Yaotong 1 & 3 (cited on ex.ue7)",
+          "url": "https://www.americandragon.com/Points/Yaotong1.html"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "ch_appendix_c_formulas": [
+    {
+      "ncbahm_term": "Gui Zhi Jia Long Gu Mu Li Tang (Cinnamon Twig Decoction plus Dragon Bone and Oyster Shell)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p20 (Appendix C, lines 640-641)",
+      "chinese_name": "桂枝加龍骨牡蠣湯",
+      "source_classic": "《金匱要略》（Jin Gui Yao Lue / Essentials from the Golden Cabinet）",
+      "audit_verdict": "true_canonical_gap",
+      "canonical_id": null,
+      "proposed_canonical_id": "formula.gui_zhi_jia_long_gu_mu_li_tang",
+      "disambiguation_warning_zh": "庫內僅有 formula.chai_hu_jia_long_gu_mu_li_tang（柴胡加龍骨牡蠣湯，和解少陽、重鎮安神、清熱化痰），與本方（桂枝湯底加龍骨、牡蠣，調和陰陽、潛陽固澀，治虛勞陰陽兩虛之失精、夢遺、悸動、失眠、自汗盜汗）為完全不同之經方，嚴禁合併！",
+      "disambiguation_warning_en": "Repo currently has ONLY formula.chai_hu_jia_long_gu_mu_li_tang (Bupleurum plus Dragon Bone and Oyster Shell, Shaoyang harmonizing + heat-phlegm clearing). Gui Zhi Jia Long Gu Mu Li Tang (Jin Gui Yao Lue) is a completely distinct Gui Zhi Tang–based formula harmonizing Yin/Yang and anchoring floating Yang for deficiency exhaustion, nocturnal emissions, palpitations, insomnia, and sweating. NEVER merge.",
+      "candidate_card": {
+        "proposed_id": "formula.gui_zhi_jia_long_gu_mu_li_tang",
+        "name_zh": "桂枝加龍骨牡蠣湯",
+        "name_en": "Cinnamon Twig Decoction plus Dragon Bone and Oyster Shell",
+        "pinyin": "Gui Zhi Jia Long Gu Mu Li Tang",
+        "category_en": "Formulas that Stabilize and Bind / Harmonize Yin and Yang",
+        "source_classic": "Jin Gui Yao Lue (Essentials from the Golden Cabinet)",
+        "composition_refs": [
+          {
+            "herb_id": "herb.gui_zhi",
+            "pinyin": "Gui Zhi",
+            "name_zh": "桂枝",
+            "dose_ref_g": "4.5-9g"
+          },
+          {
+            "herb_id": "herb.bai_shao",
+            "pinyin": "Bai Shao",
+            "name_zh": "白芍",
+            "dose_ref_g": "4.5-9g"
+          },
+          {
+            "herb_id": "herb.sheng_jiang",
+            "pinyin": "Sheng Jiang",
+            "name_zh": "生薑",
+            "dose_ref_g": "4.5-9g"
+          },
+          {
+            "herb_id": "herb.da_zao",
+            "pinyin": "Da Zao",
+            "name_zh": "大棗",
+            "dose_ref_g": "3-5 pieces"
+          },
+          {
+            "herb_id": "herb.zhi_gan_cao",
+            "pinyin": "Zhi Gan Cao",
+            "name_zh": "炙甘草",
+            "dose_ref_g": "3-6g"
+          },
+          {
+            "herb_id": "herb.long_gu",
+            "pinyin": "Long Gu",
+            "name_zh": "龍骨",
+            "dose_ref_g": "15-30g (pre-decoct)"
+          },
+          {
+            "herb_id": "herb.mu_li",
+            "pinyin": "Mu Li",
+            "name_zh": "牡蠣",
+            "dose_ref_g": "15-30g (pre-decoct)"
+          }
+        ],
+        "actions_zh": "調和陰陽，潛陽補虛，固精止汗，重鎮安神。",
+        "actions_en": "Harmonizes Yin and Yang, anchors floating Yang, tonifies deficiency, stabilizes Essence, stops sweating, and calms the Shen.",
+        "pattern_indications_zh": "虛勞陰陽兩虛、陽浮於上、陰損於下：夢遺失精、少腹弦急、陰頭寒、目眩髮落、心悸失眠、自汗盜汗、脈極虛芤遲。",
+        "pattern_indications_en": "Deficiency exhaustion with Yin–Yang disharmony and unanchored Yang: nocturnal emissions/spermatorrhea, lower abdominal tension, coldness of genitalia, dizziness, hair loss, palpitations, insomnia, spontaneous/night sweats, extremely deficient/hollow/slow pulse.",
+        "contraindications_zh": "實熱證、濕熱下注遺精或陰虛火旺（舌紅少苔、脈細數）者忌單用本方。",
+        "contraindications_en": "Contraindicated in excess heat, damp-heat pouring downward, or prominent Yin deficiency with blazing fire (red tongue with little coating, rapid thin pulse).",
+        "ncbahm_mapping": {
+          "exam": "CH",
+          "version": "Jan 2026",
+          "section": "Appendix C",
+          "page": 20
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix C",
+          "locator": "p.20"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Gui Zhi Jia Long Gu Mu Li Tang",
+          "url": "https://www.americandragon.com/Herb%20Formulas%20copy/GuiZhiJiaLongGuMuLiTang.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Juan Bi Tang (Remove Painful Obstructions from Awakening of the Mind in Medical Studies)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p20 (Appendix C, lines 658-659)",
+      "chinese_name": "蠲痹湯（《醫學心悟》）",
+      "source_classic": "《醫學心悟》（Yi Xue Xin Wu / Awakening of the Mind in Medical Studies, Cheng Zhong-Ling, 1732）",
+      "audit_verdict": "true_canonical_gap",
+      "canonical_id": null,
+      "proposed_canonical_id": "formula.juan_bi_tang",
+      "disambiguation_warning_zh": "極重要版本區分：中醫史上共有兩首「蠲痹湯」。NCBAHM 2026 CH Appendix C（p.20）明確指名「from Awakening of the Mind in Medical Studies（《醫學心悟》程鍾齡方）」——組成含羌活、獨活、秦艽、桂枝、海風藤、桑枝、當歸、川芎、乳香、木香、炙甘草，治全身／上下肢風寒濕痹。切勿混寫成《百一選方》（嚴用和方：羌活、薑黃、當歸、黃耆、赤芍、防風、甘草、薑棗，偏治上肢肩臂痹痛）！建議於備註並列區分兩版本。",
+      "disambiguation_warning_en": "CRITICAL SOURCE DISAMBIGUATION: Two classical formulas share the name Juan Bi Tang. NCBAHM 2026 CH Appendix C (p.20) explicitly specifies \"from Awakening of the Mind in Medical Studies\" (Yi Xue Xin Wu, Cheng Zhong-Ling: Qiang Huo, Du Huo, Qin Jiao, Gui Zhi, Hai Feng Teng, Sang Zhi, Dang Gui, Chuan Xiong, Ru Xiang, Mu Xiang, Zhi Gan Cao — treating generalized upper & lower Wind-Cold-Damp Bi). Do NOT substitute the Bai Yi Xuan Fang version (Qiang Huo, Jiang Huang, Huang Qi, Chi Shao, Fang Feng — upper-limb shoulder/arm Bi).",
+      "candidate_card": {
+        "proposed_id": "formula.juan_bi_tang",
+        "name_zh": "蠲痹湯（《醫學心悟》）",
+        "name_en": "Remove Painful Obstruction Decoction (Yi Xue Xin Wu)",
+        "pinyin": "Juan Bi Tang",
+        "category_en": "Formulas that Expel Wind-Dampness",
+        "source_classic": "Yi Xue Xin Wu (Awakening of the Mind in Medical Studies, 1732)",
+        "composition_refs": [
+          {
+            "herb_id": "herb.qiang_huo",
+            "pinyin": "Qiang Huo",
+            "name_zh": "羌活",
+            "dose_ref_g": "3-10g"
+          },
+          {
+            "herb_id": "herb.du_huo",
+            "pinyin": "Du Huo",
+            "name_zh": "獨活",
+            "dose_ref_g": "3-10g"
+          },
+          {
+            "herb_id": "herb.qin_jiao",
+            "pinyin": "Qin Jiao",
+            "name_zh": "秦艽",
+            "dose_ref_g": "3-10g"
+          },
+          {
+            "herb_id": "herb.gui_zhi",
+            "pinyin": "Gui Zhi",
+            "name_zh": "桂枝",
+            "dose_ref_g": "1.5-10g"
+          },
+          {
+            "herb_id": "herb.hai_feng_teng",
+            "pinyin": "Hai Feng Teng",
+            "name_zh": "海風藤",
+            "dose_ref_g": "9-30g"
+          },
+          {
+            "herb_id": "herb.sang_zhi",
+            "pinyin": "Sang Zhi",
+            "name_zh": "桑枝",
+            "dose_ref_g": "9-30g"
+          },
+          {
+            "herb_id": "herb.dang_gui",
+            "pinyin": "Dang Gui",
+            "name_zh": "當歸",
+            "dose_ref_g": "6-10g"
+          },
+          {
+            "herb_id": "herb.chuan_xiong",
+            "pinyin": "Chuan Xiong",
+            "name_zh": "川芎",
+            "dose_ref_g": "2-10g"
+          },
+          {
+            "herb_id": "herb.ru_xiang",
+            "pinyin": "Ru Xiang",
+            "name_zh": "乳香",
+            "dose_ref_g": "2.5-7.5g"
+          },
+          {
+            "herb_id": "herb.mu_xiang",
+            "pinyin": "Mu Xiang",
+            "name_zh": "木香",
+            "dose_ref_g": "2.5-10g"
+          },
+          {
+            "herb_id": "herb.zhi_gan_cao",
+            "pinyin": "Zhi Gan Cao",
+            "name_zh": "炙甘草",
+            "dose_ref_g": "1.5-4.5g"
+          }
+        ],
+        "actions_zh": "祛風除濕，散寒通絡，活血行氣止痛。",
+        "actions_en": "Expels Wind-Dampness, disperses Cold, unblocks channels, invigorates Blood, regulates Qi, and alleviates Bi pain.",
+        "pattern_indications_zh": "風寒濕痹：肢體關節疼痛（腕、踝、膝、肘等全身關節皆可見）、沉重麻木、屈伸不利、遇寒加重。",
+        "pattern_indications_en": "Wind-Cold-Damp Bi syndrome: aching/pain in joints (wrists, ankles, knees, elbows, upper & lower extremities), heaviness, numbness, restricted motion, worse with cold/dampness.",
+        "contraindications_zh": "熱痹（關節紅腫灼熱）或陰虛血熱者忌用；孕婦慎用（含活血破瘀藥如乳香、川芎、當歸，及溫經桂枝）；合併抗凝血藥時留意當歸、川芎、乳香之出血風險。",
+        "contraindications_en": "Contraindicated in Heat Bi (hot, red, swollen joints) or Yin deficiency with Blood heat; use caution in pregnancy (contains blood-invigorating Ru Xiang, Chuan Xiong, Dang Gui and warming Gui Zhi); review bleeding risk with anticoagulants.",
+        "ncbahm_mapping": {
+          "exam": "CH",
+          "version": "Jan 2026",
+          "section": "Appendix C",
+          "page": 20
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix C",
+          "locator": "p.20"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Juan Bi Tang (Yi Xue Xin Wu composition)",
+          "url": "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "ch_appendix_a_herbs": [
+    {
+      "ncbahm_term": "Ci Ji Li (Tribuli Fructus)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p7 (Appendix A, line 198)",
+      "chinese_name": "刺蒺藜（白蒺藜）",
+      "pharmaceutical_latin": "Tribuli Fructus",
+      "audit_verdict": "existing_canonical_alias_mapping",
+      "canonical_id": "herb.bai_ji_li",
+      "current_repo_state": {
+        "id": "herb.bai_ji_li",
+        "name_zh": "白蒺藜",
+        "name_en": "Puncture-vine Fruit",
+        "pinyin": "Bai Ji Li / Ci Ji Li",
+        "pharmaceutical_latin": "Tribuli Fructus / Fructus Tribuli Terrestris"
+      },
+      "finding_zh": "既有卡片 herb.bai_ji_li 已寫明「Bai Ji Li / Ci Ji Li」與「Tribuli Fructus」，完全一致。未匹配僅因字串精確比對未使用拆分 alias 陣列。嚴禁與沙苑蒺藜（herb.sha_yuan_zi，Astragali complanati Semen）混淆！不建新卡。",
+      "finding_en": "Canonical card herb.bai_ji_li already lists \"Bai Ji Li / Ci Ji Li\" and \"Tribuli Fructus\". Do NOT duplicate, and NEVER confuse with Sha Yuan Ji Li (herb.sha_yuan_zi, Astragali complanati Semen).",
+      "proposed_patch": {
+        "target_file": "data/herbs/herb_canon_shortlist.json",
+        "target_id": "herb.bai_ji_li",
+        "action": "add_structured_aliases_and_board_mapping",
+        "fields": {
+          "aliases_add": [
+            "Ci Ji Li",
+            "刺蒺藜",
+            "Ji Li",
+            "Tribuli Fructus"
+          ],
+          "ncbahm_mapping": {
+            "exam": "CH",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 7,
+            "term": "Ci Ji Li (Tribuli Fructus)"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix A",
+          "locator": "p.7"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Bai Ji Li (Ci Ji Li) Fructus Tribuli",
+          "url": "https://www.americandragon.com/Individualherbsupdate/BaiJiLi.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Huai Niu Xi (Achyranthis bidentatae Radix)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p9 (Appendix A, line 282)",
+      "chinese_name": "懷牛膝（牛膝）",
+      "pharmaceutical_latin": "Achyranthis bidentatae Radix",
+      "audit_verdict": "existing_canonical_alias_mapping",
+      "canonical_id": "herb.niu_xi",
+      "current_repo_state": {
+        "id": "herb.niu_xi",
+        "name_zh": "牛膝",
+        "name_en": "Achyranthes Root / Huai Niu Xi",
+        "pinyin": "Niu Xi"
+      },
+      "disambiguation_warning_zh": "必須精確對應至 herb.niu_xi（牛膝／懷牛膝，Achyranthes bidentata，補肝腎強筋骨兼活血引血下行），嚴禁對應至 herb.chuan_niu_xi（川牛膝，Cyathula officinalis，偏活血通經祛風濕——CH Appendix A 已另列「Chuan Niu Xi (Cyathulae Radix)」）。不建新卡。",
+      "disambiguation_warning_en": "Must map strictly to herb.niu_xi (Achyranthes bidentata — tonifies Liver/Kidney & strengthens sinews/bones + moves blood downward), NEVER to herb.chuan_niu_xi (Cyathula officinalis, separately listed in CH Appendix A as \"Chuan Niu Xi (Cyathulae Radix)\"). Do NOT duplicate.",
+      "proposed_patch": {
+        "target_file": "data/herbs/herb_canon_shortlist.json",
+        "target_id": "herb.niu_xi",
+        "action": "add_structured_aliases_latin_and_board_mapping",
+        "fields": {
+          "aliases_add": [
+            "Huai Niu Xi",
+            "懷牛膝",
+            "Achyranthis bidentatae Radix"
+          ],
+          "pharmaceutical_latin_candidate": "Achyranthis bidentatae Radix",
+          "ncbahm_mapping": {
+            "exam": "CH",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 9,
+            "term": "Huai Niu Xi (Achyranthis bidentatae Radix)"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix A",
+          "locator": "p.9"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Niu Xi (Radix Achyranthis Bidentatae)",
+          "url": "https://www.americandragon.com/Individualherbsupdate/NiuXi.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Sha Yuan Ji Li (Astragali complanati Semen)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p12 (Appendix A, line 389)",
+      "chinese_name": "沙苑蒺藜（沙苑子）",
+      "pharmaceutical_latin": "Astragali complanati Semen",
+      "audit_verdict": "existing_canonical_alias_mapping",
+      "canonical_id": "herb.sha_yuan_zi",
+      "current_repo_state": {
+        "id": "herb.sha_yuan_zi",
+        "name_zh": "沙苑子",
+        "name_en": "Astragalus Seed",
+        "pinyin": "Sha Yuan Zi",
+        "category": "補虛藥 / Tonify Yang"
+      },
+      "disambiguation_warning_zh": "既有卡片 herb.sha_yuan_zi（沙苑子，補腎助陽、固精縮尿、養肝明目）與「沙苑蒺藜」為同藥異名（皆為 Astragalus complanatus 種子）。切勿與平肝息風藥白蒺藜／刺蒺藜（herb.bai_ji_li，Tribulus terrestris）混用。不建新卡。",
+      "disambiguation_warning_en": "Canonical card herb.sha_yuan_zi (Sha Yuan Zi, Tonify Yang/astringe Jing/brighten eyes) is an exact synonym for Sha Yuan Ji Li (Astragali complanati Semen). Never confuse with Ci Ji Li / Bai Ji Li (herb.bai_ji_li, Tribuli Fructus). Do NOT duplicate.",
+      "proposed_patch": {
+        "target_file": "data/herbs/herb_canon_shortlist.json",
+        "target_id": "herb.sha_yuan_zi",
+        "action": "add_structured_aliases_latin_and_board_mapping",
+        "fields": {
+          "aliases_add": [
+            "Sha Yuan Ji Li",
+            "沙苑蒺藜",
+            "Tong Ji Li",
+            "Astragali complanati Semen"
+          ],
+          "pharmaceutical_latin_candidate": "Astragali complanati Semen",
+          "ncbahm_mapping": {
+            "exam": "CH",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 12,
+            "term": "Sha Yuan Ji Li (Astragali complanati Semen)"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix A",
+          "locator": "p.12"
+        },
+        {
+          "type": "public_web",
+          "title": "American Dragon — Sha Yuan Zi (Semen Astragali Complanati)",
+          "url": "https://www.americandragon.com/Individualherbsupdate/ShaYuanZi.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Yin Chen (Artemisiae scopariae Herba)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p15 (Appendix A, line 473)",
+      "chinese_name": "茵陳（茵陳蒿）",
+      "pharmaceutical_latin": "Artemisiae scopariae Herba",
+      "audit_verdict": "existing_canonical_alias_mapping",
+      "canonical_id": "herb.yin_chen_hao",
+      "current_repo_state": {
+        "id": "herb.yin_chen_hao",
+        "name_zh": "茵陳蒿",
+        "name_en": "Virgate Wormwood",
+        "pinyin": "Yin Chen Hao",
+        "category": "利水滲濕藥 / Drain Dampness"
+      },
+      "finding_zh": "既有卡片 herb.yin_chen_hao（茵陳蒿，清利濕熱、利膽退黃）即為 NCBAHM 所列 Yin Chen（Artemisiae scopariae Herba / Artemisiae capillaris Herba）。未匹配僅因簡稱 Yin Chen 與全稱 Yin Chen Hao 差異。不建新卡。",
+      "finding_en": "Canonical card herb.yin_chen_hao (Yin Chen Hao, Virgate Wormwood) is an exact match for NCBAHM \"Yin Chen (Artemisiae scopariae Herba)\". Unmatched solely due to short vs full pinyin name. Do NOT duplicate.",
+      "proposed_patch": {
+        "target_file": "data/herbs/herb_canon_shortlist.json",
+        "target_id": "herb.yin_chen_hao",
+        "action": "add_structured_aliases_latin_and_board_mapping",
+        "fields": {
+          "aliases_add": [
+            "Yin Chen",
+            "茵陳",
+            "Artemisiae scopariae Herba",
+            "Artemisiae capillaris Herba"
+          ],
+          "pharmaceutical_latin_candidate": "Artemisiae scopariae Herba",
+          "ncbahm_mapping": {
+            "exam": "CH",
+            "version": "Jan 2026",
+            "section": "Appendix A",
+            "page": 15,
+            "term": "Yin Chen (Artemisiae scopariae Herba)"
+          }
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix A",
+          "locator": "p.15"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "ch_appendix_d_obsolete_substances": [
+    {
+      "ncbahm_term": "Chuan Shan Jia (Manitis Squama)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 807)",
+      "chinese_name": "穿山甲",
+      "canonical_id": "herb.chuan_shan_jia",
+      "repo_presence": "exists_in_herb_canon_shortlist",
+      "formula_composition_refs": [
+        "formula.fu_yuan_huo_xue_tang",
+        "formula.xian_fang_huo_ming_yin"
+      ],
+      "hazard_classification": [
+        "endangered_wildlife_cites_appendix_i",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "所有 8 種穿山甲（Manis spp. 等）均列 CITES 附錄 I（Appendix I），嚴禁國際商業貿易；中國藥典 2020 年版亦已除名。美國臨床與國考禁用。",
+      "regulatory_status_en": "All 8 pangolin species are listed under CITES Appendix I, strictly prohibiting international commercial trade; removed from Chinese Pharmacopoeia (2020). Obsolete/prohibited in US clinical practice.",
+      "classical_actions_for_board": "活血消癥、通經下乳、消腫排膿（歷史考點）。",
+      "modern_substitutions": [
+        {
+          "indication": "通經下乳 (lactation / channel unblocking)",
+          "substitute_ids": [
+            "herb.wang_bu_liu_xing",
+            "herb.lu_lu_tong"
+          ]
+        },
+        {
+          "indication": "消腫排膿 (abscesses / sores, e.g., Xian Fang Huo Ming Yin)",
+          "substitute_ids": [
+            "herb.zao_jiao_ci"
+          ]
+        },
+        {
+          "indication": "活血破瘀 (blood stasis / masses)",
+          "substitute_ids": [
+            "herb.e_zhu",
+            "herb.san_leng",
+            "herb.tao_ren",
+            "herb.hong_hua"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "target_id": "herb.chuan_shan_jia",
+        "action": "harden_safety_flags_and_substitutes",
+        "add_safety_flags": [
+          "prohibited_endangered_species",
+          "cites_appendix_i",
+          "ncbahm_appendix_d"
+        ],
+        "formula_note": "Ensure formula.fu_yuan_huo_xue_tang and formula.xian_fang_huo_ming_yin display explicit obsolete-substitution banners alongside classical composition."
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "U.S. Fish & Wildlife Service — CITES Appendices",
+          "url": "https://www.fws.gov/program/cites/cites-appendices",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Guan Mu Tong (Aristolochiae manshuriensis Caulis)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 808)",
+      "chinese_name": "關木通",
+      "canonical_id": null,
+      "proposed_obsolete_reference_id": "herb.guan_mu_tong",
+      "repo_presence": "missing_obsolete_reference_card (safe substitutes herb.mu_tong & herb.chuan_mu_tong exist; 7 formulas use herb.mu_tong)",
+      "safe_substitute_ids_in_repo": [
+        "herb.mu_tong",
+        "herb.chuan_mu_tong",
+        "herb.tong_cao"
+      ],
+      "formulas_using_safe_mu_tong": [
+        "formula.dao_chi_san",
+        "formula.long_dan_xie_gan_tang",
+        "formula.dang_gui_si_ni_tang",
+        "formula.ba_zheng_san",
+        "formula.xiao_feng_san",
+        "formula.gan_lu_xiao_du_dan",
+        "formula.xiao_ji_yin_zi"
+      ],
+      "hazard_classification": [
+        "aristolochic_acid_nephrotoxin_carcinogen",
+        "fda_import_alert_54_10",
+        "iarc_group_1_carcinogen",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "含馬兜鈴酸（Aristolochic acid），為強烈腎毒性物質（馬兜鈴酸腎病／終末期腎衰竭）及 IARC 第一類致癌物（上尿路上皮癌）。美國 FDA Import Alert 54-10 免檢扣留禁用。",
+      "regulatory_status_en": "Contains aristolochic acids — potent nephrotoxin (aristolochic acid nephropathy / end-stage renal disease) and IARC Group 1 carcinogen (upper tract urothelial carcinoma). Detained without physical examination under US FDA Import Alert 54-10.",
+      "classical_actions_for_board": "清心火、利小便、通經下乳（歷史誤代木通造成嚴重腎損傷）。",
+      "modern_substitutions": [
+        {
+          "indication": "清熱利尿／通淋",
+          "substitute_ids": [
+            "herb.mu_tong",
+            "herb.chuan_mu_tong",
+            "herb.tong_cao",
+            "herb.che_qian_zi",
+            "herb.dan_zhu_ye"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "action": "stage_obsolete_reference_only_card",
+        "card_status": "obsolete_prohibited_reference_only",
+        "never_prescribe": true,
+        "safety_flags": [
+          "prohibited_obsolete_substance",
+          "aristolochic_acid_risk",
+          "fda_import_alert_54_10",
+          "ncbahm_appendix_d"
+        ]
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "FDA Import Alert 54-10 (Aristolochic Acid)",
+          "url": "https://www.accessdata.fda.gov/cms_ia/importalert_141.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "title": "Aristolochic acid nephropathy: a worldwide problem.",
+          "journal": "Kidney Int",
+          "pubdate": "2008 Jul",
+          "pmid": "18418355",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18418355/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "title": "Beyond Tradition: An Integrated Toxicological, Ecological, and Public Health Perspective on Aristolochic Acids.",
+          "pmid": "41883181",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41883181/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Guang Fang Ji (Aristolochiae Fangchi Radix)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 809)",
+      "chinese_name": "廣防己",
+      "canonical_id": null,
+      "proposed_obsolete_reference_id": "herb.guang_fang_ji",
+      "repo_presence": "missing_obsolete_reference_card (safe substitutes herb.fang_ji & herb.han_fang_ji exist; formula.fang_ji_huang_qi_tang uses herb.han_fang_ji)",
+      "safe_substitute_ids_in_repo": [
+        "herb.han_fang_ji",
+        "herb.fang_ji"
+      ],
+      "formulas_using_safe_han_fang_ji": [
+        "formula.fang_ji_huang_qi_tang"
+      ],
+      "hazard_classification": [
+        "aristolochic_acid_nephrotoxin_carcinogen",
+        "fda_import_alert_54_10",
+        "iarc_group_1_carcinogen",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "含馬兜鈴酸（Aristolochia fangchi），即 1990 年代比利時減肥診所誤代防己引爆「中草藥腎病變（馬兜鈴酸腎病）」與尿路上皮癌事件之元兇。美國 FDA Import Alert 54-10 全面禁用。",
+      "regulatory_status_en": "Contains aristolochic acid (Aristolochia fangchi); inadvertent substitution for Stephania tetrandra caused the 1990s Belgian slimming-clinic aristolochic acid nephropathy and urothelial carcinoma epidemic. Prohibited under FDA Import Alert 54-10.",
+      "classical_actions_for_board": "祛風除濕、利水消腫止痛（歷史混用，必須以漢防己 Stephania tetrandra 驗證無馬兜鈴酸替代）。",
+      "modern_substitutions": [
+        {
+          "indication": "祛風除濕利水消腫",
+          "substitute_ids": [
+            "herb.han_fang_ji",
+            "herb.fang_ji"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "action": "stage_obsolete_reference_only_card",
+        "card_status": "obsolete_prohibited_reference_only",
+        "never_prescribe": true,
+        "safety_flags": [
+          "prohibited_obsolete_substance",
+          "aristolochic_acid_risk",
+          "fda_import_alert_54_10",
+          "ncbahm_appendix_d"
+        ]
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "FDA Import Alert 54-10 (Aristolochic Acid)",
+          "url": "https://www.accessdata.fda.gov/cms_ia/importalert_141.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "title": "Aristolochic acid nephropathy: a worldwide problem.",
+          "journal": "Kidney Int",
+          "pubdate": "2008 Jul",
+          "pmid": "18418355",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18418355/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Hu Gu (Tigris Os)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 810)",
+      "chinese_name": "虎骨",
+      "canonical_id": null,
+      "proposed_obsolete_reference_id": "herb.hu_gu",
+      "repo_presence": "missing_obsolete_reference_card (0 formulas in formulas.json contain herb.hu_gu)",
+      "formula_composition_refs": [],
+      "hazard_classification": [
+        "endangered_wildlife_cites_appendix_i",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "虎（Panthera tigris）全亞種列 CITES 附錄 I（Appendix I），國際商業貿易全面禁止；中國自 1993 年起明令禁止虎骨入藥及貿易。",
+      "regulatory_status_en": "All tiger subspecies (Panthera tigris) are listed under CITES Appendix I, completely prohibiting international commercial trade; banned from medicinal use in China since 1993 and strictly illegal in US practice.",
+      "classical_actions_for_board": "祛風止痛、強筋健骨（歷史用於風寒濕痹、腰膝痿軟，如虎潛丸）。",
+      "modern_substitutions": [
+        {
+          "indication": "強筋健骨／補肝腎",
+          "substitute_ids": [
+            "herb.du_zhong",
+            "herb.xu_duan",
+            "herb.gu_sui_bu",
+            "herb.sang_ji_sheng",
+            "herb.niu_xi",
+            "herb.gou_ji"
+          ]
+        },
+        {
+          "indication": "祛風除濕通絡",
+          "substitute_ids": [
+            "herb.mu_gua",
+            "herb.wu_jia_pi",
+            "herb.wei_ling_xian"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "action": "stage_obsolete_reference_only_card",
+        "card_status": "obsolete_prohibited_reference_only",
+        "never_prescribe": true,
+        "safety_flags": [
+          "prohibited_obsolete_substance",
+          "prohibited_endangered_species",
+          "cites_appendix_i",
+          "ncbahm_appendix_d"
+        ]
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "U.S. Fish & Wildlife Service — CITES Appendices",
+          "url": "https://www.fws.gov/program/cites/cites-appendices",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Ma Dou Ling (Aristolochiae Fructus)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 811)",
+      "chinese_name": "馬兜鈴",
+      "canonical_id": null,
+      "proposed_obsolete_reference_id": "herb.ma_dou_ling",
+      "repo_presence": "missing_obsolete_reference_card (0 formulas in formulas.json contain herb.ma_dou_ling; related herb.qing_mu_xiang exists)",
+      "formula_composition_refs": [],
+      "hazard_classification": [
+        "aristolochic_acid_nephrotoxin_carcinogen",
+        "fda_import_alert_54_10",
+        "iarc_group_1_carcinogen",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "馬兜鈴科（Aristolochia debilis / A. contorta）果實，天然含馬兜鈴酸（腎毒性＋IARC Group 1 致癌物），美國 FDA Import Alert 54-10 嚴格禁用；其同株藤莖天仙藤與根部青木香（庫內 herb.qing_mu_xiang）亦屬馬兜鈴酸禁限範圍。",
+      "regulatory_status_en": "Fruit of Aristolochia debilis / A. contorta containing aristolochic acid (nephrotoxic + IARC Group 1 carcinogen). Prohibited under US FDA Import Alert 54-10 (along with related Aristolochia parts such as Tian Xian Teng and Qing Mu Xiang / herb.qing_mu_xiang).",
+      "classical_actions_for_board": "清肺降氣、止咳平喘、清腸消痔（歷史用於肺熱咳喘，如補肺阿膠湯）。",
+      "modern_substitutions": [
+        {
+          "indication": "清肺熱止咳平喘",
+          "substitute_ids": [
+            "herb.sang_bai_pi",
+            "herb.pi_pa_ye",
+            "herb.xing_ren",
+            "herb.zi_wan",
+            "herb.kuan_dong_hua",
+            "herb.bai_bu"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "action": "stage_obsolete_reference_only_card",
+        "card_status": "obsolete_prohibited_reference_only",
+        "never_prescribe": true,
+        "safety_flags": [
+          "prohibited_obsolete_substance",
+          "aristolochic_acid_risk",
+          "fda_import_alert_54_10",
+          "ncbahm_appendix_d"
+        ]
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "FDA Import Alert 54-10 (Aristolochic Acid)",
+          "url": "https://www.accessdata.fda.gov/cms_ia/importalert_141.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "title": "Beyond Tradition: An Integrated Toxicological, Ecological, and Public Health Perspective on Aristolochic Acids.",
+          "pmid": "41883181",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41883181/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Xi Jiao (Rhinocerotis Cornu)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 812)",
+      "chinese_name": "犀角",
+      "canonical_id": "herb.xi_jiao",
+      "repo_presence": "exists_in_herb_canon_shortlist (already well-tagged with prohibited_endangered_species, ncbahm_appendix_d, substitute_with_shui_niu_jiao)",
+      "formula_composition_refs": [
+        "formula.qing_ying_tang",
+        "formula.xi_jiao_di_huang_tang",
+        "formula.an_gong_niu_huang_wan",
+        "formula.zi_xue_dan",
+        "formula.zhi_bao_dan",
+        "formula.su_he_xiang_wan",
+        "formula.xi_jiao_di_huang_wan"
+      ],
+      "hazard_classification": [
+        "endangered_wildlife_cites_appendix_i",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "犀牛科（Rhinocerotidae）絕大多數種群列 CITES 附錄 I，犀角國際商業貿易全面禁止；中國自 1993 年禁用，現代標準處方以水牛角（herb.shui_niu_jiao，劑量約 10 倍，如 15–30 g）替代。",
+      "regulatory_status_en": "Rhinocerotidae species are predominantly listed on CITES Appendix I with international commercial horn trade strictly banned; prohibited since 1993 in China. Standard modern substitute: Shui Niu Jiao (herb.shui_niu_jiao, water buffalo horn, typically at ~10× higher dose, e.g., 15–30 g).",
+      "classical_actions_for_board": "清熱涼血、解毒定驚、開竅醒神（溫病營血分證）。",
+      "modern_substitutions": [
+        {
+          "indication": "清熱涼血解毒",
+          "substitute_ids": [
+            "herb.shui_niu_jiao",
+            "herb.sheng_di_huang",
+            "herb.xuan_shen",
+            "herb.mu_dan_pi",
+            "herb.chi_shao"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "target_id": "herb.xi_jiao",
+        "action": "verify_existing_flags_add_cites_tag",
+        "add_safety_flags": [
+          "cites_appendix_i"
+        ]
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "U.S. Fish & Wildlife Service — CITES Appendices",
+          "url": "https://www.fws.gov/program/cites/cites-appendices",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Xiong Dan (Vesica Fellea Ursi)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 813)",
+      "chinese_name": "熊膽",
+      "canonical_id": null,
+      "proposed_obsolete_reference_id": "herb.xiong_dan",
+      "repo_presence": "missing_obsolete_reference_card (0 formulas in formulas.json contain herb.xiong_dan)",
+      "formula_composition_refs": [],
+      "hazard_classification": [
+        "endangered_wildlife_cites_appendix_i_ii",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "亞洲黑熊（Ursus thibetanus）等瀕危熊種列 CITES 附錄 I（其餘部分熊種列附錄 II），嚴禁野生熊膽國際商業貿易；美國多州及聯邦野生動物法規嚴格禁止熊膽交易，且涉及重大動物福利問題。",
+      "regulatory_status_en": "Asiatic black bear (Ursus thibetanus) and several other bear species are CITES Appendix I (others Appendix II); international commercial trade in wild bear bile is illegal, restricted under US federal/state wildlife laws, and obsolete in US herbal practice.",
+      "classical_actions_for_board": "清熱解毒、息風止痙、清肝明目（歷史用於高熱驚厥、肝火目赤腫痛、瘡癰）。",
+      "modern_substitutions": [
+        {
+          "indication": "清熱瀉火解毒／清肝明目",
+          "substitute_ids": [
+            "herb.huang_lian",
+            "herb.huang_qin",
+            "herb.long_dan_cao",
+            "herb.da_huang",
+            "herb.zhi_zi",
+            "herb.jue_ming_zi",
+            "herb.xia_ku_cao",
+            "herb.ju_hua"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "action": "stage_obsolete_reference_only_card",
+        "card_status": "obsolete_prohibited_reference_only",
+        "never_prescribe": true,
+        "safety_flags": [
+          "prohibited_obsolete_substance",
+          "prohibited_endangered_species",
+          "cites_appendix_i",
+          "ncbahm_appendix_d"
+        ]
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "U.S. Fish & Wildlife Service — CITES Appendices",
+          "url": "https://www.fws.gov/program/cites/cites-appendices",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Ying Su Ke (Papaveris Pericarpium)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 814)",
+      "chinese_name": "罌粟殼",
+      "canonical_id": "herb.ying_su_ke",
+      "repo_presence": "exists_in_herb_canon_shortlist (MISSING prohibited_obsolete_substance, controlled_substance_dea_schedule_ii, ncbahm_appendix_d flags!)",
+      "formula_composition_refs": [
+        "formula.zhen_ren_yang_zang_tang",
+        "formula.jiu_xian_san"
+      ],
+      "hazard_classification": [
+        "controlled_opioid_substance_dea_schedule_ii",
+        "addiction_respiratory_depression_risk",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "罌粟（Papaver somniferum）乾燥果殼，含嗎啡（morphine）、可待因（codeine）、罌粟鹼等鴉片類生物鹼，具成癮性、呼吸抑制與中樞抑制風險；美國聯邦《管制物質法》（CSA）將鴉片罌粟及罌粟草列為 DEA Schedule II 管制物質，針灸中醫師不可於美國處方使用。",
+      "regulatory_status_en": "Dried capsule of Papaver somniferum containing opioid alkaloids (morphine, codeine, papaverine) with abuse/dependence and CNS/respiratory depression risk. Opium poppy and poppy straw are US DEA Schedule II controlled substances (21 CFR 1308.12); illegal/obsolete in US acupuncture/herbal practice.",
+      "classical_actions_for_board": "斂肺止咳、澀腸止瀉、止痛（歷史方如真人養臟湯、九仙散）。",
+      "modern_substitutions": [
+        {
+          "indication": "澀腸止瀉（如真人養臟湯）",
+          "substitute_ids": [
+            "herb.wu_mei",
+            "herb.he_zi",
+            "herb.rou_dou_kou",
+            "herb.chi_shi_zhi",
+            "herb.shi_liu_pi"
+          ]
+        },
+        {
+          "indication": "斂肺止咳（如九仙散）",
+          "substitute_ids": [
+            "herb.wu_wei_zi",
+            "herb.wu_mei",
+            "herb.he_zi",
+            "herb.bai_bu"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "target_id": "herb.ying_su_ke",
+        "action": "harden_safety_flags_and_substitutes",
+        "add_safety_flags": [
+          "prohibited_obsolete_substance",
+          "controlled_substance_dea_schedule_ii",
+          "ncbahm_appendix_d"
+        ],
+        "formula_note": "Flag formula.zhen_ren_yang_zang_tang and formula.jiu_xian_san with explicit DEA Schedule II / NCBAHM Appendix D substitution notes."
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "regulatory",
+          "title": "U.S. DEA — Drug Scheduling (Controlled Substances Act Schedule II)",
+          "url": "https://www.dea.gov/drug-information/drug-scheduling",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "ncbahm_term": "Zhu Sha (Cinnabaris)",
+      "outline_ref": "NCBAHM_CH_Jan_2026#p25 (Appendix D, line 815)",
+      "chinese_name": "硃砂（朱砂）",
+      "canonical_id": "herb.zhu_sha",
+      "repo_presence": "exists_in_herb_canon_shortlist (MISSING prohibited_obsolete_substance, heavy_metal_mercury_toxicity, ncbahm_appendix_d flags!)",
+      "formula_composition_refs": [
+        "formula.an_gong_niu_huang_wan",
+        "formula.zi_xue_dan",
+        "formula.su_he_xiang_wan",
+        "formula.zhu_sha_an_shen_wan",
+        "formula.ci_zhu_wan"
+      ],
+      "hazard_classification": [
+        "heavy_metal_mercury_toxicity",
+        "prohibited_obsolete_substance"
+      ],
+      "regulatory_status_zh": "主成分為硫化汞（mercuric sulfide, HgS ≥96%），雖難溶於水但仍可部分吸收並在腎臟、中樞神經與肝臟蓄積（加熱更會釋出劇毒汞蒸氣）；孕婦、兒童及腎功能不全者風險尤高。美國中藥實務禁用／列為 NCBAHM Appendix D 停用毒劇藥，切勿加熱煎煮或長期內服。",
+      "regulatory_status_en": "Mineral composed primarily of mercuric sulfide (HgS); despite low aqueous solubility, mercury absorption and accumulation cause renal, neurological, and hepatic toxicity (heating releases toxic mercury vapor; high fetal/pediatric risk). Obsolete/prohibited in US herbal practice and NCBAHM Appendix D.",
+      "classical_actions_for_board": "清心鎮驚、安神解毒（歷史用於硃砂安神丸、天王補心丹外衣、安宮牛黃丸）。",
+      "modern_substitutions": [
+        {
+          "indication": "重鎮安神（替代硃砂鎮靜）",
+          "substitute_ids": [
+            "herb.ci_shi",
+            "herb.long_gu",
+            "herb.mu_li",
+            "herb.zhen_zhu_mu"
+          ],
+          "non_canonical_note": "Classical textbooks also cite Hu Po (琥珀, Succinum / amber), which is not currently a canonical card in herb_canon_shortlist.json."
+        },
+        {
+          "indication": "養心清熱安神（如硃砂安神丸現代加減）",
+          "substitute_ids": [
+            "herb.suan_zao_ren",
+            "herb.bai_zi_ren",
+            "herb.ye_jiao_teng",
+            "herb.fu_shen"
+          ]
+        }
+      ],
+      "proposed_patch": {
+        "target_id": "herb.zhu_sha",
+        "action": "harden_safety_flags_and_substitutes",
+        "add_safety_flags": [
+          "prohibited_obsolete_substance",
+          "heavy_metal_mercury_toxicity",
+          "ncbahm_appendix_d"
+        ],
+        "pinyin_normalization": "Zhu Sha (currently lowercase \"zhu sha\" in herb_canon_shortlist.json)",
+        "formula_note": "Flag all 5 containing formulas (an_gong_niu_huang_wan, zi_xue_dan, su_he_xiang_wan, zhu_sha_an_shen_wan, ci_zhu_wan) with mercury/Appendix D substitution notes."
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "title": "NCBAHM 2026 CH Content Outline Appendix D",
+          "locator": "p.25"
+        },
+        {
+          "type": "pubmed",
+          "title": "Mercury in traditional medicines: is cinnabar toxicologically similar to common mercurials?",
+          "journal": "Exp Biol Med (Maywood)",
+          "pubdate": "2008 Jul",
+          "pmid": "18445765",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18445765/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "title": "Nephrotoxicity and innovative risk assessment of cinnabar-containing An-Gong-Niu-Huang Wan based on bioavailability and speciation using on an IPBET/small intestinal organ-on-a-chip.",
+          "pmid": "42546910",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42546910/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ]
+}

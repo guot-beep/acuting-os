@@ -1,0 +1,122 @@
+{
+  "schema_version": "p07_master_manifest_v1",
+  "package_id": "package07",
+  "title": "AcuTing OS Package 07 — Academic Coverage & Clinical Safety Research (Staged Pack)",
+  "authorized_by": "Ting (2026-12-16 explicit dispatch)",
+  "authored_by": "Antigravity",
+  "branch": "antigravity/p07-academic-safety-research-20261216",
+  "base_main_commit": "f81dfd8f",
+  "generated_at": "2026-12-16",
+  "review_status": "draft",
+  "boundary_compliance": {
+    "package05_frozen_branches_touched": false,
+    "package06_branch_touched": false,
+    "canonical_data_modified": false,
+    "generated_data_modified": false,
+    "ui_files_modified": false,
+    "clinical_records_or_d1_touched": false,
+    "validators_or_baselines_modified": false,
+    "copyrighted_pdf_body_committed": false
+  },
+  "deliverables": [
+    {
+      "track": "Track A",
+      "title": "SWCS 1–3 Academic Coverage (incl. Authorized WCS3 PDF Parse)",
+      "file": "data/staging/package07/track_a_swcs123_academic_coverage.json",
+      "bytes": 32731,
+      "sha256": "ccd075e99728c01c135c8177a6c6a389506db965922804a194c0c40c32e744e8",
+      "coverage_metrics": {
+        "wcs3_pdf_pages_parsed": "36/36",
+        "wcs1_pdf_pages_parsed": "34/34",
+        "swcs3_units_indexed": 7,
+        "swcs3_topics_audited_against_main": {
+          "total": 63,
+          "covered": 38,
+          "partially_covered": 19,
+          "missing": 6
+        },
+        "swcs2_lab50_live_on_main": "50/50",
+        "swcs2_lecture_9_10_status": "SOURCE_PENDING (zero fabrication)",
+        "p06_track_e_revision_candidates_staged": 0,
+        "wcs1_safety_drift_flagged": "WCS1_Notes.pdf#p2 legacy JNC 7 BP thresholds flagged vs 2025 AHA/ACC"
+      }
+    },
+    {
+      "track": "Track B",
+      "title": "NCBAHM 2026 Unmatched & Obsolete Substances Audit (22/22 Items)",
+      "file": "data/staging/package07/track_b_ncbahm_2026_unmatched_audit.json",
+      "bytes": 68273,
+      "sha256": "6fb8cf6aabdcc37dabd9b709f0ddf15f0d3d0607dbdfd04df59391de6b542535",
+      "coverage_metrics": {
+        "total_items_audited": "22/22",
+        "acpl_appendix_a_extra_points": "7/7 (6 existing canonical alias/mapping fixes incl. ex.le3 Baizhongwo->Baichongwo & ex.ue7 Yaotongxue disambiguation; 1 true canonical gap: Jianqian/Jianneiling M-UE-48)",
+        "ch_appendix_c_formulas": "2/2 true canonical gaps (Gui Zhi Jia Long Gu Mu Li Tang; Juan Bi Tang pinned strictly to Yi Xue Xin Wu per CH#p20)",
+        "ch_appendix_a_herbs": "4/4 existing canonical cards (0 duplicates needed: bai_ji_li, niu_xi, sha_yuan_zi, yin_chen_hao)",
+        "ch_appendix_d_obsolete_substances": "9/9 audited (4 existing cards needing hardened FDA/CITES/DEA/Hg flags; 5 missing obsolete-reference-only cards; bonus cross-audit note on herb.qing_mu_xiang)"
+      }
+    },
+    {
+      "track": "Track C",
+      "title": "Western Pharmacology Safety Recheck (Remaining 42 Overdue Queue — Batch 1 Deep XML)",
+      "file": "data/staging/package07/track_c_pharm_safety_recheck_batch1.json",
+      "bytes": 117610,
+      "sha256": "48f05b35960109d434e8c867945685fc678ff04fc82a58e35f229a59b7e52286",
+      "coverage_metrics": {
+        "source_recheck_queue_total": 52,
+        "previously_audited_p03_p04": 10,
+        "p07_scope_remaining_overdue": 42,
+        "live_dailymed_metadata_and_scope_audited": "42/42",
+        "full_spl_xml_section_audited_batch1": "20/42",
+        "pending_batch2_full_xml_audit": "22/42",
+        "critical_product_or_route_mismatches_caught": 2,
+        "otc_dual_layer_scope_flagged": 1,
+        "substantive_safety_update_candidates_batch1": 13,
+        "minor_enrichment_candidates_batch1": 5,
+        "systemic_gaps_across_42": {
+          "missing_drug_interactions_en": "28/42",
+          "missing_warnings_en": "8/42",
+          "missing_pregnancy_lactation_en": "9/42",
+          "legacy_fda_pregnancy_letters": "16/42"
+        }
+      }
+    },
+    {
+      "track": "Track D",
+      "title": "High-Risk TCM Herb Safety & Herb–Drug Interaction Research (Batch 1: 10 Priority Herbs)",
+      "file": "data/staging/package07/track_d_herb_drug_safety_batch1.json",
+      "bytes": 72545,
+      "sha256": "f6dc3552534bb7431a3c0581829b7c458b9db97cd7f83dc6d0716b38c1627cc5",
+      "coverage_metrics": {
+        "priority_herbs_researched": "10/10",
+        "existing_canonical_safety_defects_discovered": 5,
+        "candidate_herb_drug_edges": 21,
+        "edges_by_evidence_tier": {
+          "human_case_report": 6,
+          "pharmacokinetic_study": 1,
+          "theoretical": 5,
+          "label_named": 6,
+          "animal_in_vitro": 2,
+          "human_clinical_trial": 1
+        },
+        "exact_repo_formula_composition_refs": 202
+      }
+    }
+  ],
+  "self_validation_results": {
+    "all_staging_json_valid": true,
+    "broken_canonical_id_references": 0,
+    "all_pubmed_pmids_and_fda_spls_live_verified": true,
+    "verified_on": "2026-12-16"
+  },
+  "pending_and_next_batches": [
+    "SWCS2 Lecture 9–10 remain SOURCE_PENDING until Ting provides original Bastyr slides/notes.",
+    "Track C Batch 2: remaining 22/42 overdue drugs in source_recheck_queue.json need full SPL XML section-by-section audit (and drug.acetaminophen needs OTC vs professional pharmacology dual-layer sourcing).",
+    "Track D Batch 2: next high-risk TCM herbs (e.g., Xi Xin, Ban Xia, Lei Gong Teng, Huang Yao Zi, San Qi, Hong Hua, Tao Ren, Chuan Xiong, Chai Hu, Huang Qin) after Claude/SOL review Batch 1."
+  ],
+  "claude_integration_checklist": [
+    "1. Review Track B alias patches (10 duplicate cards prevented!) and 3 true clinical gaps (M-UE-48 Jianqian/Jianneiling, Gui Zhi Jia Long Gu Mu Li Tang, Juan Bi Tang [Yi Xue Xin Wu]) + 9 Appendix D safety flags/obsolete reference cards.",
+    "2. Review Track C critical route/product setid replacements (drug.mannitol -> 0d914965-7001-45cb-ba51-d7c5964b05bc; drug.atropine -> fbfdf718-befe-ad22-e053-6294a90a3715) and Batch 1 field-level safety patches (incl. drug.phenytoin oral CI hepatotoxicity/delavirdine & PLLR migration) before updating manifest/queue.",
+    "3. Review Track D 5 high-severity canonical herb card fixes (especially herb.gan_cao inverted 假性醛固酮減少症->增多症, herb.dan_shen contradictory BP text, herb.he_shou_wu missing DILI warning, herb.chuan_wu & herb.cao_wu empty cautions) and 21 evidence-graded herb-drug edges.",
+    "4. Review Track A SWCS3 syllabus alignment & 4 P06 Track E revision candidates when integrating Package 06."
+  ]
+}

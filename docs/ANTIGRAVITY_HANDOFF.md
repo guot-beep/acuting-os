@@ -1,3 +1,19 @@
+## 📋 正式派工 Package 07（2026-12-16，Ting 正式授權，Batch 1 Staging 已交付待審）—— Academic Coverage & Clinical Safety Research（Staging Pack）
+
+- **授權依據**：Ting 2026-12-16 正式派工授權（「本訊息為 Ting 正式派工授權」），同步備註 Package 06（`antigravity/p06-swcs-board-pack-20261216` @ `d78be22f`）為 Ting 與 SOL 同日上午規劃並留待 Claude 驗收，本輪未觸碰 Package 06 與已凍結之三條 Package 05 分支。
+- **獨立研究分支**：`antigravity/p07-academic-safety-research-20261216`（基底 `origin/main` @ `f81dfd8f`）
+- **跨線邊界確認**：Codex 執行 Knowledge Architecture V3 / UI 整改；Claude 負責 Package 06 驗收與資料整合；本派工僅改動 `docs/ANTIGRAVITY_HANDOFF.md` 與 `data/staging/package07/` 5 份結構化 JSON，零觸碰 canonical／generated／UI／D1／驗證器。
+- **實際交付成果（`data/staging/package07/`，全數 `draft`，0 筆無效 canonical ID）**：
+  - `master_manifest.json`：總索引、SHA-256 校驗、覆蓋矩陣與 Claude 整合清單。
+  - `track_a_swcs123_academic_coverage.json`：授權解析本機 `Western Clinical Science 3 Notes.pdf`（36/36 頁）與 `WCS1 Notes.pdf`（34/34 頁）；索引 SWCS3 實際 7 單元／63 主題對照 `origin/main`（38 covered / 19 partially_covered / 6 missing）；SWCS2 Lab 50/50 已於 main；SWCS2 Lecture 9–10 維持 `SOURCE_PENDING`；提出 4 筆 P06 Track E 修正候選（未改動 P06）；標記 WCS1 p.2 舊 JNC 7 血壓分級偏移。
+  - `track_b_ncbahm_2026_unmatched_audit.json`：逐一核查 NCBAHM Jan 2026 附錄 22/22 項 —— ACPL Appendix A 7/7（6 筆為既有 canonical card 僅需 alias/拼寫映射，含 `ex.le3` `Baizhongwo→Baichongwo` 與 `ex.ue7` `Yaotongxue` 防混淆；1 筆真正缺口：`Jianqian/Jianneiling` `M-UE-48`）；CH Appendix C 2/2 真正缺口（`桂枝加龍骨牡蠣湯`、`《醫學心悟》蠲痹湯`）；CH Appendix A 4/4 全為既有 canonical card（0 重複建卡：`bai_ji_li`、`niu_xi`、`sha_yuan_zi`、`yin_chen_hao`）；CH Appendix D 9/9（4 筆既有卡須強化 FDA/CITES/DEA/Hg 旗標，5 筆待建停用參考卡，另附 `herb.qing_mu_xiang` 馬兜鈴酸交叉提醒）。
+  - `track_c_pharm_safety_recheck_batch1.json`：核對 `source_recheck_queue.json` 52 筆扣除 P03/P04 10 筆抗凝／抗血小板後之剩餘 **42 筆** —— 42/42 即時 DailyMed API 版本與產品範圍核查，其中 **Batch 1 高風險 20/42** 逐節比對 2026 即時 SPL XML（抓出 2 筆嚴重給藥途徑錯配：`drug.mannitol` 綁到泌尿道沖洗液 `URETHRAL`→建議更換靜注 `OSMITROL 0d914965-...`、`drug.atropine` 綁到 1% 眼科眼藥水 `OPHTHALMIC`→建議更換注射液 `fbfdf718-...`；13 筆實質安全更新候選含 `drug.phenytoin` 漏口服肝毒／delavirdine 禁忌；5 筆輕度補強；42 筆全體盤點出 28/42 缺 `drug_interactions_en`、16/42 殘留舊 FDA 懷孕字母分類、1 筆 `drug.acetaminophen` OTC 雙層來源需求）。剩餘 **22/42** 列入 Batch 2 待辦，未提前申請移出佇列。
+  - `track_d_herb_drug_safety_batch1.json`：10/10 優先高風險中藥（麻黃、附子、制川烏、制草烏、何首烏、甘草、丹參、當歸、大黃、人參）以即時 FDA SPL、NIH NCCIH、LiverTox 與 PubMed 查證，標出 5 筆既有中藥正本卡臨床錯誤／缺漏（`herb.gan_cao`「假性醛固酮減少症」方向寫反、`herb.dan_shen` 擴張血管卻寫血壓升高之矛盾、`herb.he_shou_wu` 完全漏寫肝毒性、`herb.chuan_wu` 與 `herb.cao_wu` `cautions` 空白），產出 21 條嚴格分層候選交互邊（`6 label_named`、`1 human_clinical_trial`、`1 pharmacokinetic_study`、`6 human_case_report`、`2 animal_in_vitro`、`5 theoretical`），並精確對應庫內 202 筆方劑組成參照。
+- **驗證紀錄（本機實跑）**：`validate-ui-freeze`、`check-validation-ratchet`、`check-branch-mergeable origin/main`、`git diff --check`、離線 JSON 與 canonical ID 參照驗證（0 筆無效 ID）；GitHub Actions CI 待推上遠端後檢視。
+- **尚未結案／下一批次**：SWCS2 Lecture 9–10 維持 `SOURCE_PENDING`；Track C Batch 2 剩餘 22/42 藥物全 XML 比對；Track D Batch 2 次高風險中藥；所有候選待 Claude 與 SOL 審核裁定後方可進入 canonical 寫入。
+
+---
+
 ## 🔍 巡檢旗標(2026-12-16 下午,自動巡檢,只記不審)——新分支 `antigravity/p06-swcs-board-pack-20261216`,沒開派工單就自己動了
 
 當下這份檔案裡沒有任何進行中任務(上面 P05 那輪已裁定落地,見下一條)。巡檢時發現遠端在

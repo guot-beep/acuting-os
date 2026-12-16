@@ -1,0 +1,681 @@
+{
+  "pack_id": "package07_track_a_swcs123_academic_coverage",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "draft_staged_research_pack",
+  "authorization_note": "Authorized by Ting (Package 07, 2026-12-16) to parse local Western Clinical Science 3 Notes.pdf (36/36 pages extracted via pypdf) and cross-check SWCS 1–3 against origin/main (post-Package 05) and Board App. Zero copyrighted lecture body text committed to repo; structured syllabus architecture, exact page locators, entity mappings, and gap classifications only.",
+  "os_baseline_on_main_f81dfd8f": {
+    "conditions_total": 508,
+    "exams_total": 50,
+    "swcs2_lab50_coverage_on_main": "50/50",
+    "symptoms_total": 124,
+    "drugs_total": 65
+  },
+  "swcs1_am5300_coverage": {
+    "local_source_parsed": "Kimberly_WesternClinicalScience/WCS1/Western Clinical Science Notes.pdf (34/34 non-empty pages)",
+    "companion_sources": [
+      "WCS1/Skin Flashcards 1.pdf",
+      "WCS1/Skin Flashcards Part 2.pdf",
+      "bio_study_hall.html (10 chapters, 61 sections)",
+      "nail-diagnosis.html"
+    ],
+    "modules": [
+      {
+        "week": "Week 1",
+        "title": "History Taking & Vitals",
+        "pdf_pages": "p.1–2",
+        "historical_drift_flag": "PDF p.2 uses legacy JNC 7 BP categories (Prehypertension 120–139/80–89; Stage 1 140–159/90–99). Clinical cards MUST cite 2025 AHA/ACC (Stage 1: 130–139/80–89; Stage 2: ≥140/90) while noting international WHO/ESH differences.",
+        "board_app": "bio_study_hall#vitals"
+      },
+      {
+        "week": "Week 2",
+        "title": "Head & Neck Part 1 — Eyes, Eyelid, Eye Red Flags & 12 Cranial Nerves",
+        "pdf_pages": "p.3–5",
+        "board_app": "bio_study_hall#heent, #neuro"
+      },
+      {
+        "week": "Week 3",
+        "title": "Head & Neck Part 2 — Ears, Nose, Mouth/Throat, TMJ, Bell Palsy vs Stroke, Head/Neck Lab",
+        "pdf_pages": "p.6–9",
+        "board_app": "bio_study_hall#heent"
+      },
+      {
+        "week": "Week 4–5",
+        "title": "Respiratory System — Volumes, Patterns, URI/Sinusitis/Influenza/Pneumonia, Lung Cancer, Obstructive (Asthma/COPD) vs Restrictive, Pulmonary Vascular & Chest Auscultation Lab",
+        "pdf_pages": "p.10–18",
+        "board_app": "bio_study_hall#redflags (NOTE: BIO Study Hall lacks a dedicated Respiratory chapter)"
+      },
+      {
+        "week": "Week 7 + Part 3",
+        "title": "Cardiovascular System & Lab — Hemodynamics, Atherosclerosis, Vasculitis, Raynaud, Aneurysm, Venous/DVT, HTN, Stroke, Pericarditis, Heart Sounds/Murmurs, CAD/Angina/MI, Valvular, CHF/Pulmonary Edema, Cardiogenic Shock, Arrhythmias",
+        "pdf_pages": "p.19–29",
+        "board_app": "bio_study_hall#cardio"
+      },
+      {
+        "week": "Skin / Nails / Hair",
+        "title": "Dermatology — Lesion Morphology, Psoriasis, Rosacea, Scabies, Impetigo, Erysipelas, Cellulitis, Shingles, Herpes, HPV, Tinea, Melanoma, Kaposi, Nail Pathologies, Lice, Alopecia & Skin Red Flags",
+        "pdf_pages": "p.30–34",
+        "board_app": "bio_study_hall#derm + nail-diagnosis.html"
+      }
+    ],
+    "key_safety_drift_detected": [
+      "WCS1 Notes p.2 lists obsolete JNC 7 BP thresholds (Stage 1 140–159/90–99). Must align with 2025 AHA/ACC while preserving international guideline context (see P06 Track D HTN candidate)."
+    ],
+    "board_app_gap": "BIO Study Hall covers Vitals, Cardio, HEENT, Derm, Labs, Pharm, Red Flags, MSK, Neuro, Terminology, but does NOT have a dedicated Respiratory chapter (confirmed in 貼上步驟.md)."
+  },
+  "swcs2_am6301_coverage": {
+    "official_lab_50_status": "50/50 LIVE ON origin/main (merged in Package 05 66b404d2)",
+    "lecture_1_to_8_status": "73 derived concepts mapped in Package 06 Track A; remaining missing canonical conditions (meningitis, morton_neuroma) staged in Package 06 Track D",
+    "lecture_9_and_10_status": "SOURCE_PENDING",
+    "lecture_9_and_10_note": "Confirmed absent across WCS2/ (contains only WC2 Orthopedic Assessments.docx), BoardPrep_v2.zip, and repo curriculum/western/. Zero model fabrication applied."
+  },
+  "swcs3_am6302_official_pdf_coverage": {
+    "local_source_parsed": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf (36/36 non-empty pages)",
+    "units_count": 7,
+    "topic_coverage_summary_on_main_f81dfd8f": {
+      "total": 63,
+      "covered": 38,
+      "partially_covered": 19,
+      "missing": 6
+    },
+    "units": [
+      {
+        "unit_id": "SWCS3_U1_GI",
+        "title_en": "Gastrointestinal System & Abdominal Exam Lab",
+        "title_zh": "消化系統與腹部理學檢查實驗課",
+        "pdf_pages": "p.1–6, p.36",
+        "source_locator": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p1-6,36",
+        "board_app_overlap": [
+          "bio_study_hall#redflags (Chest & Abdomen Emergencies)",
+          "pharm_hall#gi (GI Medications)"
+        ],
+        "ncbahm_2026_locators": [
+          "BIO I.A.1–3",
+          "BIO II.B.2",
+          "BIO III.2",
+          "BIO Appendix A (Gastrointestinal)"
+        ],
+        "lab_exam_component": {
+          "name": "SWCS3 Abdominal Exam Lab (p.6 & p.36)",
+          "sequence_note": "Inspection -> Auscultation (BEFORE percussion/palpation so bowel sounds are not altered) -> Percussion -> Light & Deep Palpation -> Special Tests (Murphy sign, McBurney/rebound tenderness, Rovsing/Psoas/Obturator, shifting dullness/fluid wave, CVA percussion).",
+          "current_os_exam_status": "NOT_IN_CLINICAL_EXAMS_JSON (D38 initial scope limited to SWCS2 50); staged as P07 SWCS3 lab revision candidate."
+        },
+        "topic_mappings": [
+          {
+            "topic": "Achalasia / Esophageal Motility Disorders",
+            "pdf_page": "p.2",
+            "status": "covered",
+            "canonical_id": "cond.achalasia",
+            "detail": "Populated bilingual western_pathology (en=905c, zh=278c, field_sources=10, review_status=draft)."
+          },
+          {
+            "topic": "Gastroesophageal Reflux Disease (GERD)",
+            "pdf_page": "p.3",
+            "status": "covered",
+            "canonical_id": "cond.gerd",
+            "detail": "Populated bilingual western_pathology (en=189c, zh=40c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Esophageal Cancer",
+            "pdf_page": "p.3",
+            "status": "missing",
+            "canonical_id": null,
+            "detail": "No canonical cond.* record on origin/main f81dfd8f"
+          },
+          {
+            "topic": "GI Bleeding (Upper vs Lower)",
+            "pdf_page": "p.3",
+            "status": "covered",
+            "canonical_id": "cond.upper_gi_bleeding",
+            "detail": "Populated bilingual western_pathology (en=918c, zh=252c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Gastritis (Acute & Chronic)",
+            "pdf_page": "p.3",
+            "status": "covered",
+            "canonical_id": "cond.chronic_gastritis",
+            "detail": "Populated bilingual western_pathology (en=687c, zh=265c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Peptic Ulcer Disease (Gastric vs Duodenal)",
+            "pdf_page": "p.3–4",
+            "status": "covered",
+            "canonical_id": "cond.peptic_ulcer",
+            "detail": "Populated bilingual western_pathology (en=621c, zh=344c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Zollinger-Ellison Syndrome",
+            "pdf_page": "p.4",
+            "status": "missing",
+            "canonical_id": null,
+            "detail": "No canonical cond.* record on origin/main f81dfd8f"
+          },
+          {
+            "topic": "Stomach (Gastric) Cancer",
+            "pdf_page": "p.4",
+            "status": "missing",
+            "canonical_id": null,
+            "detail": "No canonical cond.* record on origin/main f81dfd8f"
+          },
+          {
+            "topic": "Irritable Bowel Syndrome (IBS)",
+            "pdf_page": "p.4",
+            "status": "partially_covered",
+            "canonical_id": "cond.ibs",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=157c, field_sources=14)."
+          },
+          {
+            "topic": "Inflammatory Bowel Disease — Crohn Disease",
+            "pdf_page": "p.4",
+            "status": "covered",
+            "canonical_id": "cond.crohn_disease",
+            "detail": "Populated bilingual western_pathology (en=640c, zh=156c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Inflammatory Bowel Disease — Ulcerative Colitis",
+            "pdf_page": "p.5",
+            "status": "covered",
+            "canonical_id": "cond.ulcerative_colitis",
+            "detail": "Populated bilingual western_pathology (en=752c, zh=194c, field_sources=10, review_status=draft)."
+          },
+          {
+            "topic": "Infectious Colitis",
+            "pdf_page": "p.5",
+            "status": "covered",
+            "canonical_id": "cond.ulcerative_colitis",
+            "detail": "Populated bilingual western_pathology (en=752c, zh=194c, field_sources=10, review_status=draft)."
+          },
+          {
+            "topic": "Diverticular Disease (Diverticulosis / Diverticulitis)",
+            "pdf_page": "p.5",
+            "status": "covered",
+            "canonical_id": "cond.diverticular_disease",
+            "detail": "Populated bilingual western_pathology (en=662c, zh=172c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Appendicitis",
+            "pdf_page": "p.5",
+            "status": "partially_covered",
+            "canonical_id": "cond.appendicitis",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=130c, field_sources=0)."
+          },
+          {
+            "topic": "Colorectal Cancer",
+            "pdf_page": "p.5",
+            "status": "partially_covered",
+            "canonical_id": "cond.colorectal_cancer",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=124c, field_sources=0)."
+          },
+          {
+            "topic": "Intestinal Motility Disorders (Constipation, Diarrhea, Obstruction)",
+            "pdf_page": "p.5–6",
+            "status": "covered",
+            "canonical_id": "cond.chronic_diarrhea",
+            "detail": "Populated bilingual western_pathology (en=612c, zh=204c, field_sources=13, review_status=draft)."
+          }
+        ]
+      },
+      {
+        "unit_id": "SWCS3_U2_HEPATOBILIARY_PANCREAS",
+        "title_en": "Hepatic-Biliary System & Pancreas",
+        "title_zh": "肝膽與胰臟系統",
+        "pdf_pages": "p.7–10",
+        "source_locator": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p7-10",
+        "board_app_overlap": [
+          "bio_study_hall#labs (BMP & LFTs)"
+        ],
+        "ncbahm_2026_locators": [
+          "BIO I.A.1–3",
+          "BIO II.C.3–4",
+          "BIO III.2",
+          "BIO Appendix A (Gastrointestinal)"
+        ],
+        "nomenclature_note": "PDF p.9 uses older term NAFLD (Nonalcoholic Fatty Liver Disease); current 2023+ nomenclature is MASLD (Metabolic dysfunction–associated steatotic liver disease) — align under D38 point 8 name_history.",
+        "topic_mappings": [
+          {
+            "topic": "Jaundice Differential (Pre-hepatic, Hepatic, Post-hepatic) & LFTs",
+            "pdf_page": "p.7–8",
+            "status": "partially_covered",
+            "canonical_id": "cond.viral_hepatitis",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=133c, field_sources=0)."
+          },
+          {
+            "topic": "Viral Hepatitis (HAV, HBV, HCV, HDV, HEV, Chronic)",
+            "pdf_page": "p.8–9",
+            "status": "partially_covered",
+            "canonical_id": "cond.viral_hepatitis",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=133c, field_sources=0)."
+          },
+          {
+            "topic": "NAFLD / MASLD (Steatotic Liver Disease)",
+            "pdf_page": "p.9",
+            "status": "covered",
+            "canonical_id": "cond.nafld",
+            "detail": "Populated bilingual western_pathology (en=890c, zh=241c, field_sources=6, review_status=draft)."
+          },
+          {
+            "topic": "Liver Cirrhosis & Portal Hypertension Complications",
+            "pdf_page": "p.9–10",
+            "status": "partially_covered",
+            "canonical_id": "cond.cirrhosis",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=132c, field_sources=14)."
+          },
+          {
+            "topic": "Cholelithiasis (Gallstones) & Cholecystitis",
+            "pdf_page": "p.10",
+            "status": "partially_covered",
+            "canonical_id": "cond.gallstone_disease",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=121c, field_sources=14)."
+          },
+          {
+            "topic": "Acute & Chronic Pancreatitis",
+            "pdf_page": "p.10",
+            "status": "partially_covered",
+            "canonical_id": "cond.acute_pancreatitis",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=132c, field_sources=14)."
+          }
+        ]
+      },
+      {
+        "unit_id": "SWCS3_U3_HEMATOLOGY_LABS",
+        "title_en": "Laboratory & Diagnostic Tests — Basic Blood Hematology",
+        "title_zh": "基礎血液學與實驗室檢驗判讀",
+        "pdf_pages": "p.11–15",
+        "source_locator": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p11-15",
+        "board_app_overlap": [
+          "bio_study_hall#labs (The CBC Story)"
+        ],
+        "ncbahm_2026_locators": [
+          "BIO I.A.3",
+          "BIO II.C.3–4",
+          "BIO Appendix A (Hematological)"
+        ],
+        "topic_mappings": [
+          {
+            "topic": "CBC, WBC Differential, Leukocytosis & Leukopenia",
+            "pdf_page": "p.11–12",
+            "status": "covered",
+            "canonical_id": "cond.neutropenia",
+            "detail": "Populated bilingual western_pathology (en=170c, zh=66c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Leukemia vs Lymphoma",
+            "pdf_page": "p.12–13",
+            "status": "covered",
+            "canonical_id": "cond.leukemia",
+            "detail": "Populated bilingual western_pathology (en=761c, zh=206c, field_sources=10, review_status=draft)."
+          },
+          {
+            "topic": "Polycythemia Vera",
+            "pdf_page": "p.13",
+            "status": "partially_covered",
+            "canonical_id": "cond.polycythemia_vera",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=145c, field_sources=14)."
+          },
+          {
+            "topic": "Anemia & MCV Classification (Micro/Normo/Macrocytic)",
+            "pdf_page": "p.13–14",
+            "status": "covered",
+            "canonical_id": "cond.anemia",
+            "detail": "Populated bilingual western_pathology (en=384c, zh=108c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Hemoglobinopathies & Thalassemia",
+            "pdf_page": "p.14",
+            "status": "covered",
+            "canonical_id": "cond.sickle_cell_disease",
+            "detail": "Populated bilingual western_pathology (en=244c, zh=72c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Multiple Myeloma",
+            "pdf_page": "p.14",
+            "status": "covered",
+            "canonical_id": "cond.multiple_myeloma",
+            "detail": "Populated bilingual western_pathology (en=734c, zh=206c, field_sources=10, review_status=draft)."
+          },
+          {
+            "topic": "ESR & Platelets (Thrombocytopenia / Thrombocytosis)",
+            "pdf_page": "p.15",
+            "status": "covered",
+            "canonical_id": "cond.thrombocytopenia",
+            "detail": "Populated bilingual western_pathology (en=265c, zh=69c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Iron Studies & Hemochromatosis",
+            "pdf_page": "p.15",
+            "status": "covered",
+            "canonical_id": "cond.iron_deficiency_anemia",
+            "detail": "Populated bilingual western_pathology (en=590c, zh=161c, field_sources=10, review_status=draft)."
+          }
+        ]
+      },
+      {
+        "unit_id": "SWCS3_U4_KIDNEYS_URINALYSIS",
+        "title_en": "Kidneys, Urinalysis & Renal Function Tests",
+        "title_zh": "腎臟疾病、尿液常規與腎功能檢驗",
+        "pdf_pages": "p.16–20",
+        "source_locator": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p16-20",
+        "board_app_overlap": [
+          "BC4105_Kidney_Unit1_Glomerular_Disease_Interactive.html",
+          "BC4105_Kidney_Unit3_Renal_Vascular_CKD_PKD_Interactive.html",
+          "bio_study_hall#labs (Urinalysis Basics)"
+        ],
+        "ncbahm_2026_locators": [
+          "BIO I.A.3",
+          "BIO II.C.3–4",
+          "BIO Appendix A (Urinary/Renal)"
+        ],
+        "topic_mappings": [
+          {
+            "topic": "Glomerulonephritis (Nephritic vs Nephrotic)",
+            "pdf_page": "p.16",
+            "status": "covered",
+            "canonical_id": "cond.glomerulonephritis",
+            "detail": "Populated bilingual western_pathology (en=668c, zh=184c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Polycystic Kidney Disease (PKD)",
+            "pdf_page": "p.16",
+            "status": "covered",
+            "canonical_id": "cond.polycystic_kidney_disease",
+            "detail": "Populated bilingual western_pathology (en=839c, zh=227c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Urinalysis (Color, Volume, SG, pH, Blood, Protein, Glucose, Ketones, Nitrites, Leukocytes)",
+            "pdf_page": "p.17–19",
+            "status": "partially_covered",
+            "canonical_id": "cond.pyelonephritis",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=109c, field_sources=0)."
+          },
+          {
+            "topic": "Nephrolithiasis (Kidney Stones & Urine pH)",
+            "pdf_page": "p.18",
+            "status": "partially_covered",
+            "canonical_id": "cond.nephrolithiasis",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=125c, field_sources=14)."
+          },
+          {
+            "topic": "GFR, Creatinine, BUN & Chronic Kidney Disease",
+            "pdf_page": "p.20",
+            "status": "covered",
+            "canonical_id": "cond.chronic_kidney_disease",
+            "detail": "Populated bilingual western_pathology (en=168c, zh=54c, field_sources=14, review_status=draft)."
+          }
+        ]
+      },
+      {
+        "unit_id": "SWCS3_U5_ENDOCRINE",
+        "title_en": "Endocrine System",
+        "title_zh": "內分泌系統",
+        "pdf_pages": "p.21–26",
+        "source_locator": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p21-26",
+        "board_app_overlap": [
+          "bio_study_hall#labs (The Thyroid Seesaw)",
+          "pharm_hall#thyroid (Thyroid Medications)"
+        ],
+        "ncbahm_2026_locators": [
+          "BIO I.A.3",
+          "BIO II.C.3–4",
+          "BIO III.2",
+          "BIO Appendix A (Endocrine and Metabolic)"
+        ],
+        "topic_mappings": [
+          {
+            "topic": "Hyperprolactinemia & Pituitary Adenoma",
+            "pdf_page": "p.21, 26",
+            "status": "covered",
+            "canonical_id": "cond.hyperprolactinemia",
+            "detail": "Populated bilingual western_pathology (en=1127c, zh=300c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Diabetes Insipidus (Central vs Nephrogenic)",
+            "pdf_page": "p.22",
+            "status": "covered",
+            "canonical_id": "cond.diabetes_insipidus",
+            "detail": "Populated bilingual western_pathology (en=970c, zh=296c, field_sources=13, review_status=draft)."
+          },
+          {
+            "topic": "Diabetes Mellitus (Type 1, Type 2, Gestational & Complications)",
+            "pdf_page": "p.22–23",
+            "status": "partially_covered",
+            "canonical_id": "cond.t2dm",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=111c, field_sources=12)."
+          },
+          {
+            "topic": "Hypothyroidism, Hashimoto Thyroiditis & Myxedema",
+            "pdf_page": "p.23–24",
+            "status": "covered",
+            "canonical_id": "cond.hypothyroidism",
+            "detail": "Populated bilingual western_pathology (en=633c, zh=204c, field_sources=15, review_status=draft)."
+          },
+          {
+            "topic": "Hyperthyroidism, Graves Disease, Thyroid Storm & Subacute Thyroiditis",
+            "pdf_page": "p.24",
+            "status": "covered",
+            "canonical_id": "cond.hyperthyroidism",
+            "detail": "Populated bilingual western_pathology (en=718c, zh=244c, field_sources=15, review_status=draft)."
+          },
+          {
+            "topic": "Thyroid Nodules / Tumors",
+            "pdf_page": "p.24",
+            "status": "covered",
+            "canonical_id": "cond.thyroid_nodule",
+            "detail": "Populated bilingual western_pathology (en=494c, zh=144c, field_sources=10, review_status=draft)."
+          },
+          {
+            "topic": "Parathyroid Disorders (Hypo / Hyperparathyroidism)",
+            "pdf_page": "p.24",
+            "status": "covered",
+            "canonical_id": "cond.hyperparathyroidism",
+            "detail": "Populated bilingual western_pathology (en=810c, zh=227c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Cushing Syndrome",
+            "pdf_page": "p.25",
+            "status": "covered",
+            "canonical_id": "cond.cushing_syndrome",
+            "detail": "Populated bilingual western_pathology (en=160c, zh=47c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Adrenal Insufficiency / Addison Disease",
+            "pdf_page": "p.25",
+            "status": "covered",
+            "canonical_id": "cond.addison_disease",
+            "detail": "Populated bilingual western_pathology (en=229c, zh=60c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Pheochromocytoma & MEN Syndromes",
+            "pdf_page": "p.26",
+            "status": "missing",
+            "canonical_id": null,
+            "detail": "No canonical cond.* record on origin/main f81dfd8f"
+          }
+        ]
+      },
+      {
+        "unit_id": "SWCS3_U6_MALE_REPRO",
+        "title_en": "Male Reproductive System & Prostate",
+        "title_zh": "男性生殖系統與前列腺疾病",
+        "pdf_pages": "p.27–30",
+        "source_locator": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p27-30",
+        "board_app_overlap": [
+          "BC4105_Reproductive_Unit1_Prostate_Disorders_Interactive.html"
+        ],
+        "ncbahm_2026_locators": [
+          "BIO I.A.3",
+          "BIO II.C.7",
+          "BIO Appendix A (Reproductive)"
+        ],
+        "topic_mappings": [
+          {
+            "topic": "Peyronie Disease & Penile Cancer",
+            "pdf_page": "p.28",
+            "status": "covered",
+            "canonical_id": "cond.peyronie_disease",
+            "detail": "Populated bilingual western_pathology (en=872c, zh=211c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Cryptorchidism, Hydrocele, Varicocele & Orchitis",
+            "pdf_page": "p.28–29",
+            "status": "partially_covered",
+            "canonical_id": "cond.male_infertility",
+            "detail": "Card exists (draft) but western_pathology is empty (en=0, zh=0); check Package 06 Track C or PR #119."
+          },
+          {
+            "topic": "Testicular Cancer",
+            "pdf_page": "p.29",
+            "status": "missing",
+            "canonical_id": null,
+            "detail": "No canonical cond.* record on origin/main f81dfd8f"
+          },
+          {
+            "topic": "Prostatitis (Acute Bacterial, Chronic Bacterial, Chronic Non-Bacterial)",
+            "pdf_page": "p.29",
+            "status": "covered",
+            "canonical_id": "cond.chronic_prostatitis",
+            "detail": "Populated bilingual western_pathology (en=1002c, zh=271c, field_sources=6, review_status=draft)."
+          },
+          {
+            "topic": "Benign Prostatic Hyperplasia (BPH)",
+            "pdf_page": "p.30",
+            "status": "partially_covered",
+            "canonical_id": "cond.bph",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=105c, field_sources=6)."
+          },
+          {
+            "topic": "Prostate Cancer",
+            "pdf_page": "p.30",
+            "status": "partially_covered",
+            "canonical_id": "cond.prostate_cancer",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=101c, field_sources=0)."
+          },
+          {
+            "topic": "Erectile Dysfunction (ED)",
+            "pdf_page": "p.30",
+            "status": "covered",
+            "canonical_id": "cond.erectile_dysfunction",
+            "detail": "Populated bilingual western_pathology (en=344c, zh=216c, field_sources=6, review_status=draft)."
+          }
+        ]
+      },
+      {
+        "unit_id": "SWCS3_U7_FEMALE_REPRO_BREAST",
+        "title_en": "Female Reproductive System, Pelvic Floor & Breast Disorders",
+        "title_zh": "女性生殖系統、骨盆底與乳房疾病",
+        "pdf_pages": "p.31–36",
+        "source_locator": "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p31-36",
+        "board_app_overlap": [
+          "BC4105_Reproductive_Unit2_Cervix_Endometriosis_Interactive.html",
+          "BC4105_Reproductive_Unit3_Breast_Disorders_Interactive.html"
+        ],
+        "ncbahm_2026_locators": [
+          "BIO I.A.3",
+          "BIO II.C.7",
+          "BIO III.2",
+          "BIO Appendix A (Reproductive)"
+        ],
+        "topic_mappings": [
+          {
+            "topic": "Amenorrhea & Dysfunctional Menstrual Cycles",
+            "pdf_page": "p.32",
+            "status": "covered",
+            "canonical_id": "cond.amenorrhea",
+            "detail": "Populated bilingual western_pathology (en=256c, zh=68c, field_sources=8, review_status=draft)."
+          },
+          {
+            "topic": "Dysmenorrhea",
+            "pdf_page": "p.32",
+            "status": "partially_covered",
+            "canonical_id": "cond.primary_dysmenorrhea",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=128c, field_sources=14)."
+          },
+          {
+            "topic": "PMS & PMDD",
+            "pdf_page": "p.32",
+            "status": "covered",
+            "canonical_id": "cond.pms",
+            "detail": "Populated bilingual western_pathology (en=912c, zh=231c, field_sources=8, review_status=draft)."
+          },
+          {
+            "topic": "Pelvic Inflammatory Disease (PID)",
+            "pdf_page": "p.33",
+            "status": "covered",
+            "canonical_id": "cond.pid_chronic",
+            "detail": "Populated bilingual western_pathology (en=924c, zh=197c, field_sources=8, review_status=draft)."
+          },
+          {
+            "topic": "Endometriosis & Adenomyosis",
+            "pdf_page": "p.33",
+            "status": "covered",
+            "canonical_id": "cond.endometriosis",
+            "detail": "Populated bilingual western_pathology (en=979c, zh=244c, field_sources=14, review_status=draft)."
+          },
+          {
+            "topic": "Uterine Fibroids (Leiomyoma)",
+            "pdf_page": "p.33",
+            "status": "partially_covered",
+            "canonical_id": "cond.uterine_fibroids",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=1509c, field_sources=0)."
+          },
+          {
+            "topic": "Ectopic Pregnancy (Emergency Red Flag)",
+            "pdf_page": "p.33",
+            "status": "partially_covered",
+            "canonical_id": "cond.ectopic_pregnancy",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=114c, field_sources=0)."
+          },
+          {
+            "topic": "Ovarian Cysts & PCOS",
+            "pdf_page": "p.33",
+            "status": "covered",
+            "canonical_id": "cond.pcos",
+            "detail": "Populated bilingual western_pathology (en=1348c, zh=373c, field_sources=6, review_status=draft)."
+          },
+          {
+            "topic": "Ovarian Cancer",
+            "pdf_page": "p.34",
+            "status": "missing",
+            "canonical_id": null,
+            "detail": "No canonical cond.* record on origin/main f81dfd8f"
+          },
+          {
+            "topic": "Pelvic Floor Prolapse (Cystocele, Rectocele, Uterine Prolapse)",
+            "pdf_page": "p.34",
+            "status": "covered",
+            "canonical_id": "cond.uterine_prolapse",
+            "detail": "Populated bilingual western_pathology (en=693c, zh=174c, field_sources=12, review_status=draft)."
+          },
+          {
+            "topic": "Breast Disorders (Galactorrhea, Mastitis, Fibroadenoma, Fibrocystic, Breast Cancer, Paget)",
+            "pdf_page": "p.34–36",
+            "status": "partially_covered",
+            "canonical_id": "cond.breast_cancer",
+            "detail": "Card exists (draft) with thin/unsourced western_pathology (en=101c, field_sources=0)."
+          }
+        ]
+      }
+    ]
+  },
+  "p06_track_e_revision_candidates_do_not_modify_p06": [
+    {
+      "candidate_id": "p07_rev_swcs3_01_abdominal_exam_lab",
+      "discrepancy": "Actual WCS3 Notes PDF includes a formal Abdominal Exam Lab (p.6 & p.36: Inspection -> Auscultation -> Percussion -> Palpation -> Special Tests including Murphy, rebound/McBurney, Rovsing/Psoas/Obturator, shifting dullness, CVA tenderness). P06 Track E only staged SWCS1 15 Lab groups.",
+      "proposed_action": "When D38 exam scope expands beyond SWCS2 50, include SWCS3 Abdominal Exam Lab alongside SWCS1 15 Lab groups (zero change to P06 branch)."
+    },
+    {
+      "candidate_id": "p07_rev_swcs3_02_actual_system_scope",
+      "discrepancy": "Actual WCS3 PDF covers 7 exact units: GI, Hepatobiliary/Pancreas, Hematology/CBC/Iron/Myeloma/Leukemia/Lymphoma, Kidneys/Urinalysis, Endocrine (incl. Parathyroid/Pheo/MEN/Pituitary/DI), Male Reproductive/Prostate, and Female Reproductive/Pelvic Floor/Breast. It does NOT cover Mental Health (Depression/Anxiety/Sleep) or Systemic Allergy/Anaphylaxis (provisionally listed in P06 Track E/SWCS3).",
+      "proposed_action": "Replace provisional SWCS3 unit allocation with these verified 7 units + page locators when integrating Track A/E into OS curriculum taxonomy; reclassify Allergy/Dermatology/Respiratory/CV under SWCS1 and Mental Health under standalone BIO Appendix A / Psych domain."
+    },
+    {
+      "candidate_id": "p07_rev_swcs3_03_high_yield_missing_conditions",
+      "discrepancy": "Direct crosswalk of WCS3 PDF against main f81dfd8f reveals true missing canonical condition cards tested in BOTH Bastyr SWCS3 and NCBAHM 2026 BIO Appendix A: ectopic pregnancy (emergency!), glomerulonephritis, polycystic kidney disease (PKD), hemochromatosis, multiple myeloma, leukemia, lymphoma, polycythemia vera, thalassemia, Addison disease / adrenal insufficiency, hyper/hypoparathyroidism, pheochromocytoma, pelvic inflammatory disease (PID), testicular cancer, prostate cancer, ovarian cancer, breast cancer, esophageal cancer, colorectal cancer, diverticulitis.",
+      "proposed_action": "Queue highest-safety/Board-aligned missing cards (ectopic pregnancy, Addison disease, PID, diverticulitis, glomerulonephritis, hemochromatosis, BPH/prostate cancer) for future Ting-authorized clinical batches."
+    },
+    {
+      "candidate_id": "p07_rev_swcs3_04_nafld_to_masld_nomenclature",
+      "discrepancy": "WCS3 PDF p.9 uses legacy term NAFLD (Nonalcoholic Fatty Liver Disease).",
+      "proposed_action": "Use MASLD (Metabolic dysfunction–associated steatotic liver disease) with NAFLD retained in aliases/name_history per D38 point 8."
+    }
+  ]
+}

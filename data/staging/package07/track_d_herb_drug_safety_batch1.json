@@ -1,0 +1,1194 @@
+{
+  "schema_version": "p07_track_d_herb_drug_safety_v1",
+  "package_id": "package07",
+  "track": "Track D — High-Risk TCM Herb Safety & Herb–Drug Interaction Research (Batch 1: 10 Priority Herbs)",
+  "generated_at": "2026-12-16",
+  "base_commit": "f81dfd8f",
+  "review_status": "draft",
+  "canonical_writes_performed": false,
+  "evidence_tier_taxonomy": {
+    "label_named": "Explicitly named in a live U.S. FDA / DailyMed SPL prescribing label.",
+    "human_clinical_trial": "Randomized controlled trial, controlled clinical study, or meta-analysis of human clinical trials.",
+    "pharmacokinetic_study": "Human pharmacokinetic/pharmacodynamic interaction or clinical cohort study.",
+    "human_case_report": "Published human case report(s) or pharmacovigilance case series (causal strength lower than controlled trials).",
+    "animal_in_vitro": "Preclinical animal, cellular, or enzyme-assay data only — MUST NOT be written as an established human clinical contraindication.",
+    "theoretical": "Mechanistic/pharmacological extrapolation without direct human clinical confirmation — MUST NOT be written as an established human clinical contraindication."
+  },
+  "existing_canonical_defects_discovered": [
+    {
+      "herb_id": "herb.gan_cao",
+      "severity": "high_clinical_accuracy_error",
+      "current_text_excerpt": "可能產生「假性醛固酮減少症」",
+      "issue_zh": "病生理方向完全寫反！甘草甜素抑制腎臟 11β-HSD2 所致為「假性醛固酮增多症（pseudohyperaldosteronism）」（高血壓、低血鉀、水腫、代謝性鹼中毒、腎素與醛固酮受抑），絕非「減少症」。",
+      "issue_en": "Inverted pathophysiology on existing canonical card! Glycyrrhizin inhibits renal 11β-HSD2, causing pseudohyperaldosteronism (hypertension, hypokalemia, edema, metabolic alkalosis), NOT pseudohypoaldosteronism."
+    },
+    {
+      "herb_id": "herb.dan_shen",
+      "severity": "high_clinical_accuracy_error",
+      "current_text_excerpt": "血壓過高者忌用：丹參擴張血管，血壓過高者使用恐導致血壓進一步升高",
+      "issue_zh": "語意自我矛盾！血管擴張作用會降低血壓（與降壓藥併用須防低血壓），而非導致血壓進一步升高。",
+      "issue_en": "Self-contradictory statement on existing card: vasodilation lowers blood pressure (additive hypotension caution with antihypertensives), not raises it."
+    },
+    {
+      "herb_id": "herb.he_shou_wu",
+      "severity": "high_clinical_safety_omission",
+      "current_text_excerpt": "Only lists classical folk food taboos (pork blood, iron, garlic/scallion); zero mention of DILI/hepatotoxicity.",
+      "issue_zh": "重大安全遺漏：何首烏為中藥誘發肝損傷（HILI/DILI）最重要代表藥之一（LiverTox 收錄；生首烏與製首烏均有報告），但現有卡片完全未提及肝毒性警示與監測！",
+      "issue_en": "Major safety omission: He Shou Wu (Polygonum multiflorum) is a leading documented cause of idiosyncratic herb-induced liver injury (LiverTox PMID 31644102; both raw and processed), yet current cautions contain zero hepatotoxicity warning."
+    },
+    {
+      "herb_id": "herb.chuan_wu",
+      "severity": "high_clinical_safety_omission",
+      "current_text_excerpt": "cautions: \"\", contraindications: \"\"",
+      "issue_zh": "劇毒烏頭鹼類中藥（制川烏），現有卡片 cautions 與 contraindications 均為空白字串。",
+      "issue_en": "Lethal aconitine-containing herb (Zhi Chuan Wu) currently has empty cautions and contraindications fields."
+    },
+    {
+      "herb_id": "herb.cao_wu",
+      "severity": "high_clinical_safety_omission",
+      "current_text_excerpt": "cautions: \"\", contraindications: \"\"",
+      "issue_zh": "劇毒烏頭鹼類中藥（制草烏），現有卡片 cautions 與 contraindications 均為空白字串；且與制川烏同時出現在 formula.xiao_huo_luo_dan 具疊加風險。",
+      "issue_en": "Lethal aconitine-containing herb (Zhi Cao Wu) currently has empty cautions and contraindications fields, and co-occurs with herb.chuan_wu in formula.xiao_huo_luo_dan."
+    }
+  ],
+  "herbs": [
+    {
+      "herb_id": "herb.ma_huang",
+      "name_zh": "麻黃",
+      "name_en": "Ephedra Stem (Ma Huang)",
+      "pharmaceutical_latin": "Ephedrae Herba",
+      "botanical_species": "Ephedra sinica / E. intermedia / E. equisetina",
+      "repo_formula_count": 9,
+      "repo_formula_ids": [
+        "formula.ma_huang_tang",
+        "formula.xiao_qing_long_tang",
+        "formula.ge_gen_tang",
+        "formula.yang_he_tang",
+        "formula.ding_chuan_tang",
+        "formula.ma_xing_shi_gan_tang",
+        "formula.da_qing_long_tang",
+        "formula.fang_feng_tong_sheng_san",
+        "formula.gui_zhi_shao_yao_zhi_mu_tang"
+      ],
+      "processing_and_toxicity_zh": "生麻黃發汗峻烈、麻黃鹼／偽麻黃鹼（ephedrine/pseudoephedrine）含量高，擬交感神經與中樞興奮風險最大；蜜炙麻黃（Mi Zhi Ma Huang）發汗力減弱、偏潤肺平喘，但仍含麻黃鹼類生物鹼，心血管與藥物交互風險並未消除。美國 FDA 自 2004 年起禁止含麻黃鹼生物鹼之膳食補充劑（21 CFR 119.1）。",
+      "processing_and_toxicity_en": "Raw Ma Huang carries the highest sympathomimetic potency (ephedrine/pseudoephedrine alkaloids). Honey-fried Ma Huang (Mi Zhi Ma Huang) softens diaphoretic force for wheezing but STILL contains ephedrine alkaloids — cardiovascular and drug-interaction risks persist. US FDA prohibited dietary supplements containing ephedrine alkaloids in 2004 (21 CFR 119.1).",
+      "priority_risk_profile": {
+        "cardiovascular": "High — tachycardia, hypertension, myocardial infarction, arrhythmia, hemorrhagic/ischemic stroke (human clinical/pharmacovigilance evidence; PMID 15991150, NCCIH).",
+        "hepatotoxicity": "Reported rare cases in LiverTox (PMID 31644021), mostly multi-ingredient ephedra weight-loss products.",
+        "cns": "Insomnia, agitation, tremor, anxiety, seizures, psychosis.",
+        "special_populations": "Avoid in pregnancy (uterine/placental vasoconstriction & maternal HTN), lactation, uncontrolled HTN, CAD, arrhythmias, hyperthyroidism, angle-closure glaucoma, BPH with urinary retention."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.ma_huang.phenelzine",
+          "herb_id": "herb.ma_huang",
+          "drug_id": "drug.phenelzine",
+          "drug_class": "Nonselective MAOIs",
+          "direction": "contraindicated_class_mechanism",
+          "mechanism_type": "pharmacodynamic_sympathomimetic_noradrenergic",
+          "evidence_level": "human_case_report",
+          "label_basis_note": "FDA Phenelzine SPL (fa041652-fdde-4794-a8d2-279dd309e075) explicitly contraindicates sympathomimetics; ephedrine/Ma Huang is an indirect-acting sympathomimetic capable of triggering severe hypertensive crisis.",
+          "effect_zh": "麻黃含麻黃鹼類擬交感成分，與非選擇性 MAOI（如 phenelzine）合用可引發嚴重甚至致命的高血壓危象與心律不整；須比照 MAOI 禁忌並遵守停藥 14 天洗脫期。",
+          "effect_en": "Indirect sympathomimetic ephedrine alkaloids combined with MAOIs (e.g., phenelzine) can precipitate severe/fatal hypertensive crisis and arrhythmias; treat as contraindicated with a 14-day MAOI washout.",
+          "sources": [
+            {
+              "type": "dailymed_spl",
+              "setid": "fa041652-fdde-4794-a8d2-279dd309e075",
+              "section": "CONTRAINDICATIONS",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "15991150",
+              "title": "Cardiovascular effects of ephedra alkaloids: a comprehensive review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/15991150/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "nccih",
+              "title": "Ephedra: Usefulness and Safety | NCCIH",
+              "url": "https://www.nccih.nih.gov/health/ephedra",
+              "http_status": 200,
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.ma_huang.antihypertensives_beta_blockers",
+          "herb_id": "herb.ma_huang",
+          "drug_id": "drug.metoprolol",
+          "drug_class": "Beta-blockers / Antihypertensives (also drug.propranolol, drug.lisinopril, drug.amlodipine)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_antagonism",
+          "evidence_level": "pharmacokinetic_study",
+          "effect_zh": "麻黃之 α/β 擬交感升壓作用會抵銷降壓藥療效；與非選擇性 β 阻斷劑（如 propranolol）併用可能因 α 受體未被拮抗而致反常性血壓升高。",
+          "effect_en": "Sympathomimetic pressor activity antagonizes antihypertensive control; co-use with nonselective beta-blockers (e.g., propranolol) may cause unopposed alpha-mediated hypertension.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "15991150",
+              "title": "Cardiovascular effects of ephedra alkaloids: a comprehensive review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/15991150/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "nccih",
+              "title": "Ephedra: Usefulness and Safety | NCCIH",
+              "url": "https://www.nccih.nih.gov/health/ephedra",
+              "http_status": 200,
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.ma_huang.digoxin",
+          "herb_id": "herb.ma_huang",
+          "drug_id": "drug.digoxin",
+          "drug_class": "Cardiac Glycosides / Stimulants (caffeine, amphetamines)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_arrhythmogenic",
+          "evidence_level": "theoretical",
+          "effect_zh": "理論與藥理機轉提示麻黃鹼增加心肌興奮性，與地高辛或咖啡因／中樞興奮劑併用可能加重心律不整風險（屬機轉性警戒，臨床以避免併用高風險患者為原則）。",
+          "effect_en": "Mechanistic/pharmacological concern: sympathomimetic stimulation increases myocardial excitability and may sensitize myocardium to digoxin-related arrhythmias or additive stimulant toxicity with caffeine.",
+          "sources": [
+            {
+              "type": "nccih",
+              "title": "Ephedra: Usefulness and Safety | NCCIH",
+              "url": "https://www.nccih.nih.gov/health/ephedra",
+              "http_status": 200,
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "18983221",
+              "title": "Safety of ephedra and related anorexic medications.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/18983221/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "nccih",
+          "title": "Ephedra: Usefulness and Safety | NCCIH",
+          "url": "https://www.nccih.nih.gov/health/ephedra",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "15991150",
+          "title": "Cardiovascular effects of ephedra alkaloids: a comprehensive review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15991150/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "31644021",
+          "title": "LiverTox: Ephedra",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31644021/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.fu_zi",
+      "name_zh": "附子",
+      "name_en": "Processed Aconite Lateral Root (Fu Zi)",
+      "pharmaceutical_latin": "Aconiti Lateralis Radix Praeparata",
+      "botanical_species": "Aconitum carmichaelii Debeaux (lateral root)",
+      "repo_formula_count": 17,
+      "repo_formula_ids": [
+        "formula.fu_zi_li_zhong_wan",
+        "formula.si_ni_tang",
+        "formula.shen_fu_tang",
+        "formula.you_gui_wan",
+        "formula.you_gui_yin",
+        "formula.shen_qi_wan",
+        "formula.jin_gui_shen_qi_wan",
+        "formula.ji_sheng_shen_qi_wan",
+        "formula.zhen_wu_tang",
+        "formula.shi_pi_yin",
+        "formula.huang_tu_tang",
+        "formula.shi_pi_san",
+        "formula.wu_mei_wan",
+        "formula.gui_zhi_shao_yao_zhi_mu_tang",
+        "formula.zai_zao_san",
+        "formula.da_huang_fu_zi_tang",
+        "formula.wen_pi_tang"
+      ],
+      "processing_and_toxicity_zh": "生附子劇毒，禁直接內服！主毒成分為雙酯型二萜類生物鹼（烏頭鹼 aconitine、次烏頭鹼 hypaconitine、新烏頭鹼 mesaconitine），可持續激活心肌與神經細胞電壓門控鈉離子通道（voltage-gated Na+ channels），引發致死性多形性室性心搏過速／雙向室速、嚴重心搏過緩、低血壓、口周四肢麻木與呼吸麻痺。炮製（黑順片、白附片、淡附片）及入煎先煎 30–60 分鐘以上可將雙酯型水解為毒性顯著較低的單酯型（苯甲醯烏頭原鹼）與醇胺型；然而煎煮不足、過量或誤用生品仍屢見中毒致死（PMID 42147340, 40528738）。",
+      "processing_and_toxicity_en": "Raw Fu Zi is lethally toxic and must NEVER be ingested unprocessed. Diester-diterpenoid alkaloids (aconitine, mesaconitine, hypaconitine) persistently activate voltage-gated sodium channels, causing fatal ventricular arrhythmias (including bidirectional VT), severe bradycardia/hypotension, perioral/limb paresthesias, and respiratory paralysis. Proper processing (pao zhi) and prolonged pre-decoction (30–60+ min) hydrolyze diester alkaloids to far less toxic monoester/unesterified alkaloids, but under-processing, short decoction, or overdosing remains a leading cause of severe TCM poisoning (PMID 42147340, 40528738).",
+      "priority_risk_profile": {
+        "cardiovascular": "CRITICAL — lethal ventricular arrhythmias (VT/VF, bidirectional VT), AV block, refractory hypotension/cardiogenic shock (human poisoning case series; PMID 40528738, 42778893).",
+        "cns_neuro": "CRITICAL — perioral and extremity paresthesias, muscle weakness, diaphoresis, seizures, respiratory paralysis.",
+        "special_populations": "Contraindicated in pregnancy (teratogenic/embryotoxic + maternal arrhythmia risk) and lactation (2026 human case report of acute aconite poisoning in a breastfeeding mother, PMID 43127315); avoid in structural heart disease, baseline arrhythmias, or unsupervised self-treatment."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.fu_zi.digoxin_antiarrhythmics",
+          "herb_id": "herb.fu_zi",
+          "drug_id": "drug.digoxin",
+          "drug_class": "Cardiac Glycosides & Antiarrhythmics / Beta-blockers (drug.metoprolol, drug.propranolol)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_cardiotoxic_electrophysiologic",
+          "evidence_level": "theoretical",
+          "effect_zh": "機轉性高風險：烏頭鹼類持續開啟心肌鈉通道致自律性亢進與傳導異常，與地高辛或抗心律不整藥／β 阻斷劑併用可能放大致命性心律不整、嚴重心搏過緩或難治性低血壓風險（臨床建議避免併用或嚴格監測）。",
+          "effect_en": "High-stakes mechanistic concern: aconitine sodium-channel activation combined with digoxin, antiarrhythmics, or beta-blockers can potentiate fatal ventricular arrhythmias, severe bradycardia/AV block, or refractory hypotension. Avoid co-use in cardiac patients.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "42147340",
+              "title": "Toxicology and detoxification processing of Fuzi (Aconitum carmichaelii Debeaux lateral root): a comprehensive review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42147340/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "40528738",
+              "title": "Derivation and internal validation of a clinical diagnostic score for acute Chinese medicine poisoning involving aconite.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/40528738/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "42147340",
+          "title": "Toxicology and detoxification processing of Fuzi (Aconitum carmichaelii Debeaux lateral root): a comprehensive review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42147340/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42440987",
+          "title": "Aconitum carmichaelii: a clinical-regulatory synthesis of traditional use, toxicological evidence, and global safety governance.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42440987/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "40528738",
+          "title": "Derivation and internal validation of a clinical diagnostic score for acute Chinese medicine poisoning involving aconite.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40528738/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "43127315",
+          "title": "Accidental acute aconite poisoning in a breastfeeding mother following ingestion of herbal soup.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43127315/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.chuan_wu",
+      "name_zh": "制川烏",
+      "name_en": "Prepared Sichuan Aconite Main Root (Zhi Chuan Wu)",
+      "pharmaceutical_latin": "Aconiti Radix Praeparata",
+      "botanical_species": "Aconitum carmichaelii Debeaux (mother/main root)",
+      "repo_formula_count": 1,
+      "repo_formula_ids": [
+        "formula.xiao_huo_luo_dan"
+      ],
+      "existing_card_patch_needed": "Currently cautions=\"\" and contraindications=\"\" in herb_canon_shortlist.json — populate full aconitine safety block.",
+      "processing_and_toxicity_zh": "川烏為烏頭母根，生品雙酯型烏頭鹼含量高於附子，嚴禁直接內服或泡藥酒飲用（酒精大幅提高烏頭鹼溶出且不經水煎水解，為最常見致命原因之一！）。必須經嚴格炮製（制川烏）並久煎，且傳統配伍忌與半夏、瓜蔞、貝母、白蘞、白及同用（十八反）。",
+      "processing_and_toxicity_en": "Mother root of Aconitum carmichaelii with higher raw diester-diterpenoid alkaloid content than lateral root (Fu Zi). NEVER use raw internally and NEVER extract in alcohol/tinctures for oral use (ethanol extracts aconitine without hydrolytic detoxification — a frequent cause of fatal poisoning). Requires strict processing (Zhi Chuan Wu) and prolonged decoction.",
+      "priority_risk_profile": {
+        "cardiovascular": "CRITICAL — lethal ventricular arrhythmias (VT/VF), bradycardia, conduction block, refractory shock.",
+        "cns_neuro": "CRITICAL — rapid-onset perioral/tongue/limb numbness, nausea/vomiting, weakness, respiratory depression.",
+        "special_populations": "Contraindicated in pregnancy, lactation, children, cardiac arrhythmia/structural heart disease; extreme caution when co-formulated with herb.cao_wu (e.g. formula.xiao_huo_luo_dan)."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.chuan_wu.digoxin_antiarrhythmics",
+          "herb_id": "herb.chuan_wu",
+          "drug_id": "drug.digoxin",
+          "drug_class": "Cardiac Glycosides / Antiarrhythmics / Beta-blockers",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_cardiotoxic_electrophysiologic",
+          "evidence_level": "theoretical",
+          "effect_zh": "與附子同屬烏頭鹼劇毒機制：併用毛地黃、抗心律不整藥或 β 阻斷劑具疊加致心律不整與傳導阻滯風險，且嚴禁以酒精製劑內服。",
+          "effect_en": "Shares lethal aconitine sodium-channel mechanism with Fu Zi; avoid combining with digoxin, antiarrhythmics, or beta-blockers, and avoid ethanol co-ingestion/tinctures.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "42440987",
+              "title": "Aconitum carmichaelii: a clinical-regulatory synthesis.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42440987/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "26481590",
+              "title": "Aconitum Alkaloid Poisoning Because of Contamination of Herbs by Aconite Roots.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/26481590/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "42440987",
+          "title": "Aconitum carmichaelii: a clinical-regulatory synthesis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42440987/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "26481590",
+          "title": "Aconitum Alkaloid Poisoning Because of Contamination of Herbs by Aconite Roots.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26481590/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "40528738",
+          "title": "Derivation and internal validation of a clinical diagnostic score for acute Chinese medicine poisoning involving aconite.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40528738/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.cao_wu",
+      "name_zh": "制草烏",
+      "name_en": "Processed Wild Aconite Root (Zhi Cao Wu)",
+      "pharmaceutical_latin": "Aconiti Kusnezoffii Radix Praeparata",
+      "botanical_species": "Aconitum kusnezoffii Reichb.",
+      "repo_formula_count": 1,
+      "repo_formula_ids": [
+        "formula.xiao_huo_luo_dan"
+      ],
+      "existing_card_patch_needed": "Currently cautions=\"\" and contraindications=\"\" in herb_canon_shortlist.json — populate full wild-aconite toxicity block and formula.xiao_huo_luo_dan dual-aconite stack alert.",
+      "processing_and_toxicity_zh": "草烏（北烏頭 Aconitum kusnezoffii）野生種雙酯型烏頭鹼含量更高且批次波動大，毒性更峻烈於川烏與附子。生品嚴禁內服，亦禁自製藥酒內服或外敷於破損皮膚（經皮吸收亦可致嚴重心律不整中毒）。須注意庫內 formula.xiao_huo_luo_dan（小活絡丹）同時含制川烏與制草烏，具雙重烏頭鹼累積毒性風險！",
+      "processing_and_toxicity_en": "Wild aconite (Aconitum kusnezoffii) typically contains even higher and more variable diester-diterpenoid alkaloid concentrations than Chuan Wu or Fu Zi. Strictly prohibited raw orally, in oral herbal wines/tinctures, or topically on broken skin (transdermal systemic poisoning reported). Note: formula.xiao_huo_luo_dan contains BOTH herb.chuan_wu and herb.cao_wu — additive aconitine toxicity warning required!",
+      "priority_risk_profile": {
+        "cardiovascular": "CRITICAL — rapid lethal ventricular tachyarrhythmias, AV block, cardiogenic shock (human poisoning cases; PMID 25184557, 42778893).",
+        "cns_neuro": "CRITICAL — paresthesias, paralysis, seizures, respiratory arrest.",
+        "special_populations": "Contraindicated in pregnancy, lactation, pediatric patients, cardiac disease, broken skin (topical)."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.cao_wu.digoxin_antiarrhythmics",
+          "herb_id": "herb.cao_wu",
+          "drug_id": "drug.digoxin",
+          "drug_class": "Cardiac Glycosides / Antiarrhythmics / Beta-blockers / CNS depressants",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_cardiotoxic_electrophysiologic",
+          "evidence_level": "theoretical",
+          "effect_zh": "強烈烏頭鹼心肌鈉通道毒性：與地高辛、抗心律不整藥或 β 阻斷劑併用可加重致命性心律不整與低血壓；與制川烏同方（如小活絡丹）具疊加風險。",
+          "effect_en": "Potent aconitine cardiotoxicity: mechanistic risk of synergistic fatal arrhythmias and hypotension with digoxin, antiarrhythmics, or beta-blockers; additive risk when combined with herb.chuan_wu.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "25184557",
+              "title": "Aconitum alkaloid poisoning related to the culinary uses of aconite roots.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25184557/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "42778893",
+              "title": "Aconitine accidental poisoning: two case reports and literature review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42778893/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "25184557",
+          "title": "Aconitum alkaloid poisoning related to the culinary uses of aconite roots.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25184557/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42778893",
+          "title": "Aconitine accidental poisoning: two case reports and literature review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42778893/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "40528738",
+          "title": "Derivation and internal validation of a clinical diagnostic score for acute Chinese medicine poisoning involving aconite.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40528738/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.he_shou_wu",
+      "name_zh": "何首烏",
+      "name_en": "Fleeceflower Root / Fo-Ti (He Shou Wu)",
+      "pharmaceutical_latin": "Polygoni Multiflori Radix / Praeparata",
+      "botanical_species": "Reynoutria multiflora (Thunb.) Moldenke (syn. Polygonum multiflorum)",
+      "repo_formula_count": 1,
+      "repo_formula_ids": [
+        "formula.dang_gui_yin_zi"
+      ],
+      "existing_card_patch_needed": "CRITICAL OMISSION: Current cautions mention zero hepatotoxicity/DILI warning! Add LiverTox-backed HILI/DILI safety section.",
+      "processing_and_toxicity_zh": "何首烏為全球文獻記載最明確之中藥誘發肝損傷（HILI/DILI）來源之一（NIH LiverTox 專章收錄，PMID 31644102；系統回顧 PMID 34307603、36247379）。生何首烏（Sheng He Shou Wu）含較高蒽醌類（emodin 等）與二苯乙烯苷，導瀉與直接肝毒風險較高；黑豆蒸製之製何首烏（Zhi He Shou Wu）雖降低部分成分，但「仍會引起特異體質型免疫介導肝損傷（與 HLA-B*35:01 基因易感性高度相關），炮製並不能完全消除肝毒性！」常於服藥後 2–12 週出現急性肝細胞型黃疸、ALT/AST 顯著升高，重者可致急性肝衰竭。",
+      "processing_and_toxicity_en": "One of the best-documented causes of idiosyncratic herb-induced liver injury (HILI/DILI) worldwide (NIH LiverTox chapter PMID 31644102; clinical guidelines/reviews PMID 36247379, 42278266). Raw He Shou Wu has higher anthraquinone/stilbene glycoside toxicity and laxative effects; steaming with black beans (Zhi He Shou Wu) lowers some constituents but DOES NOT ELIMINATE idiosyncratic immune-mediated hepatotoxicity (linked to HLA-B*35:01 susceptibility). Typical latency is 2–12 weeks with hepatocellular jaundice; severe cases progress to acute liver failure.",
+      "priority_risk_profile": {
+        "hepatotoxicity": "HIGH (Established Human Clinical Causality — LiverTox PMID 31644102, PMID 36247379): monitor baseline & periodic LFTs; discontinue immediately if jaundice, dark urine, right-upper-quadrant pain, or unexplained fatigue develops.",
+        "gi_electrolyte": "Raw form contains anthraquinones causing diarrhea and electrolyte loss.",
+        "special_populations": "Avoid in preexisting liver disease, prior unexplained hepatitis/HILI, heavy alcohol use, pregnancy, and lactation."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.he_shou_wu.hepatotoxic_drugs",
+          "herb_id": "herb.he_shou_wu",
+          "drug_id": "drug.acetaminophen",
+          "drug_class": "Hepatotoxic Drugs (high-dose acetaminophen, statins such as drug.atorvastatin, drug.carbamazepine, drug.phenytoin, methotrexate, isoniazid)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_additive_hepatotoxicity",
+          "evidence_level": "human_case_report",
+          "effect_zh": "何首烏具明確人類特異體質肝毒性（LiverTox 收錄），併用具肝毒性潛力之西藥（過量 acetaminophen、statins、抗癲癇藥、抗結核藥等）可能增加累積肝損傷風險並混淆 DILI 病因判別；服藥前與服藥期間須監測肝功能。",
+          "effect_en": "Established human idiosyncratic hepatotoxicity (LiverTox PMID 31644102): co-use with potentially hepatotoxic medications (high-dose acetaminophen, statins, antiepileptics, antituberculars) increases cumulative hepatic injury risk and complicates DILI attribution. Monitor LFTs and avoid in liver disease.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "31644102",
+              "title": "LiverTox: Polygonum Multiflorum",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/31644102/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "36247379",
+              "title": "Diagnosis and Management of Drug-Induced Liver Injury After the Use of Polygonum multiflorum.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/36247379/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "42278266",
+              "title": "Hepatotoxic Compounds and Mechanisms of Polygonum Multiflorum: A Narrative Review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42278266/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "31644102",
+          "title": "LiverTox: Polygonum Multiflorum",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31644102/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "36247379",
+          "title": "Diagnosis and Management of Drug-Induced Liver Injury After the Use of Polygonum multiflorum.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36247379/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "34307603",
+          "title": "Herb-induced liver injury: Systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34307603/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42278266",
+          "title": "Hepatotoxic Compounds and Mechanisms of Polygonum Multiflorum: A Narrative Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42278266/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.gan_cao",
+      "name_zh": "甘草",
+      "name_en": "Licorice Root (Gan Cao)",
+      "pharmaceutical_latin": "Glycyrrhizae Radix et Rhizoma",
+      "botanical_species": "Glycyrrhiza uralensis / G. glabra / G. inflata",
+      "repo_formula_count": 56,
+      "repo_formula_ids": [
+        "formula.jiu_wei_qiang_huo_tang",
+        "formula.yin_qiao_san",
+        "formula.sang_ju_yin",
+        "formula.jing_fang_bai_du_san",
+        "formula.chai_ge_jie_ji_tang",
+        "formula.sheng_ma_ge_gen_tang",
+        "formula.ren_shen_bai_du_san",
+        "formula.liang_ge_san",
+        "formula.dao_chi_san",
+        "formula.long_dan_xie_gan_tang",
+        "formula.shao_yao_tang",
+        "formula.qing_gu_san",
+        "formula.liu_yi_san",
+        "formula.qing_wen_bai_du_yin",
+        "formula.tiao_wei_cheng_qi_tang",
+        "...total_113_formulas"
+      ],
+      "existing_card_patch_needed": "CRITICAL PATHOPHYSIOLOGY FIX: Correct 「假性醛固酮減少症」 -> 「假性醛固酮增多症（pseudohyperaldosteronism / acquired apparent mineralocorticoid excess）」!",
+      "processing_and_toxicity_zh": "生甘草與炙甘草（蜜炙 Zhi Gan Cao）均含甘草甜素（glycyrrhizin / glycyrrhizic acid）；其活性代謝物甘草次酸（glycyrrhetinic acid）抑制腎小管 11β-羥基類固醇去氫酶第 2 型（11β-HSD2），使皮質醇（cortisol）無法失活而持續活化鹽皮質素受體，導致「假性醛固酮增多症（pseudohyperaldosteronism）」：高血壓、低血鉀、鈉水瀦留水腫、代謝性鹼中毒、QT 延長／多形性室速與失代償心衰竭（PMID 42923347, 42544526, NCCIH）。庫內多達 113 首方劑含甘草，長期或疊方使用須評估累積劑量。去甘草甜素甘草（DGL）則幾乎無此風險。",
+      "processing_and_toxicity_en": "Both raw Gan Cao and honey-fried Zhi Gan Cao contain glycyrrhizin, whose metabolite glycyrrhetinic acid inhibits renal 11β-HSD2, allowing cortisol to activate mineralocorticoid receptors and causing pseudohyperaldosteronism (acquired apparent mineralocorticoid excess): hypertension, hypokalemia, sodium/fluid retention, metabolic alkalosis, QT prolongation/torsades, and decompensated heart failure (PMID 42923347, 42544526, NCCIH). Present in 113/225 repo formulas — monitor cumulative dose in chronic/stacked prescriptions. Deglycyrrhizinated licorice (DGL) lacks this mineralocorticoid risk.",
+      "priority_risk_profile": {
+        "cardiovascular_electrolyte": "HIGH (Established Human Clinical Causality & FDA Label-Named) — hypertension, hypokalemia, edema, heart failure exacerbation, hypokalemic arrhythmias.",
+        "hepatotoxicity": "LiverTox (PMID 37043593): rare/unlikely intrinsic hepatotoxin (glycyrrhizin is even used parenterally in Asia for hepatitis, though chronic excess causes severe mineralocorticoid toxicity).",
+        "special_populations": "Avoid large/chronic doses in hypertension, heart failure, CKD, hypokalemia, and pregnancy (high maternal glycyrrhizin intake linked in observational cohorts to preterm birth/adverse fetal outcomes per NCCIH)."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.gan_cao.furosemide_thiazides",
+          "herb_id": "herb.gan_cao",
+          "drug_id": "drug.furosemide",
+          "drug_class": "Potassium-Depleting Diuretics (loop: drug.furosemide; thiazide: drug.hydrochlorothiazide) & Corticosteroids",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_additive_hypokalemia",
+          "evidence_level": "label_named",
+          "label_basis_note": "FDA Furosemide SPL (7cdcd001-ab4b-4210-a455-2e17a7bc4972) EXPLICITLY NAMES \"licorice in large amounts\" as a precipitant of severe hypokalemia and digitalis myocardial toxicity!",
+          "effect_zh": "FDA 呋塞米標籤明確點名：大量甘草與排鉀利尿劑（furosemide、hydrochlorothiazide）或類固醇併用可引發嚴重低血鉀、肌無力／橫紋肌溶解與心律不整；並抵銷降壓／利尿療效。",
+          "effect_en": "EXPLICITLY NAMED on FDA Furosemide SPL: large amounts of licorice combined with loop/thiazide diuretics or corticosteroids precipitate severe hypokalemia, arrhythmias, and diminished antihypertensive/diuretic control.",
+          "sources": [
+            {
+              "type": "dailymed_spl",
+              "setid": "7cdcd001-ab4b-4210-a455-2e17a7bc4972",
+              "section": "PRECAUTIONS — Electrolyte Depletion",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "nccih",
+              "title": "Licorice Root: Usefulness and Safety | NCCIH",
+              "url": "https://www.nccih.nih.gov/health/licorice-root",
+              "http_status": 200,
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "42923347",
+              "title": "Glycyrrhizin-Induced Pseudoaldosteronism Contributing to Decompensated Heart Failure.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42923347/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.gan_cao.digoxin",
+          "herb_id": "herb.gan_cao",
+          "drug_id": "drug.digoxin",
+          "drug_class": "Cardiac Glycosides",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_hypokalemia_digoxin_toxicity",
+          "evidence_level": "label_named",
+          "label_basis_note": "FDA Furosemide SPL links licorice-induced hypokalemia directly to exaggerated digitalis myocardial toxicity; Digoxin SPL §5.3 flags hypokalemia as a primary trigger of digoxin arrhythmias.",
+          "effect_zh": "甘草引起之低血鉀會顯著放大地高辛心肌毒性，誘發致命性心律不整；併用時須避免長期／高劑量甘草並密切追蹤血鉀。",
+          "effect_en": "Licorice-induced hypokalemia markedly increases risk of digoxin toxicity and life-threatening arrhythmias. Avoid chronic/high-dose glycyrrhizin and monitor serum potassium closely.",
+          "sources": [
+            {
+              "type": "dailymed_spl",
+              "setid": "7cdcd001-ab4b-4210-a455-2e17a7bc4972",
+              "section": "PRECAUTIONS",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "dailymed_spl",
+              "setid": "dbc0bc24-f250-47e8-8d10-6aef551823d7",
+              "section": "5.3 Digoxin Toxicity",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.gan_cao.spironolactone_antihypertensives",
+          "herb_id": "herb.gan_cao",
+          "drug_id": "drug.spironolactone",
+          "drug_class": "Aldosterone Antagonists & Antihypertensives (drug.lisinopril, drug.losartan, drug.amlodipine)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_mineralocorticoid_antagonism",
+          "evidence_level": "human_case_report",
+          "effect_zh": "甘草次酸所致假性醛固酮增多作用（鈉水瀦留、血壓上升）與降壓藥及螺內酯之藥理作用相拮抗。",
+          "effect_en": "Glycyrrhetinic acid–induced sodium retention and mineralocorticoid receptor activation can antagonize antihypertensive therapy and aldosterone antagonists.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "42544526",
+              "title": "Acquired apparent mineralocorticoid excess induced by compound glycyrrhizin.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42544526/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "nccih",
+              "title": "Licorice Root: Usefulness and Safety | NCCIH",
+              "url": "https://www.nccih.nih.gov/health/licorice-root",
+              "http_status": 200,
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "nccih",
+          "title": "Licorice Root: Usefulness and Safety | NCCIH",
+          "url": "https://www.nccih.nih.gov/health/licorice-root",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "37043593",
+          "title": "LiverTox: Licorice",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37043593/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42923347",
+          "title": "Glycyrrhizin-Induced Pseudoaldosteronism Contributing to Decompensated Heart Failure.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42923347/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.dan_shen",
+      "name_zh": "丹參",
+      "name_en": "Salvia Root / Danshen",
+      "pharmaceutical_latin": "Salviae Miltiorrhizae Radix et Rhizoma",
+      "botanical_species": "Salvia miltiorrhiza Bunge",
+      "repo_formula_count": 3,
+      "repo_formula_ids": [
+        "formula.qing_ying_tang",
+        "formula.tian_wang_bu_xin_dan",
+        "formula.dan_shen_yin"
+      ],
+      "existing_card_patch_needed": "CRITICAL ACCURACY FIX: Correct self-contradictory \"丹參擴張血管，血壓過高者使用恐導致血壓進一步升高\" -> vasodilation lowers BP (caution for additive hypotension with antihypertensives, NOT raising BP!).",
+      "processing_and_toxicity_zh": "生丹參涼血活血化瘀力強；酒炙丹參偏行血通絡。主要活性成分含脂溶性丹參酮（tanshinones，影響 CYP1A2/2C9/3A4 等代謝酶）與水溶性酚酸類（丹酚酸 salvianolic acids，具抗血小板聚集與血管舒張作用）；水煎劑與醇提／濃縮複方製劑之丹參酮含量差異會影響藥物交互強度（PMID 22718621, 37214448）。",
+      "processing_and_toxicity_en": "Raw Dan Shen emphasizes cooling/invigorating blood; wine-fried Dan Shen enhances channel-moving activity. Lipophilic tanshinones modulate CYP enzymes (1A2/2C9/3A4) while hydrophilic salvianolic acids exert antiplatelet and vasodilatory effects — extraction solvent (aqueous decoction vs ethanol/concentrated extract) alters interaction potency (PMID 22718621, 37214448).",
+      "priority_risk_profile": {
+        "bleeding_anticoagulation": "HIGH for Warfarin (human case reports + PK/PD evidence of INR elevation and bleeding; PMID 22718621, 37214448); precautionary additive bleeding concern with antiplatelets/DOACs (preclinical/theoretical — do not overstate as proven human CI).",
+        "cardiovascular": "Vasodilation may cause additive hypotension with antihypertensives; FDA Digoxin SPL explicitly names Danshen (\"Dashen\") for serum digoxin immunoassay interference.",
+        "special_populations": "Avoid in pregnancy (blood-invigorating), active bleeding, and perioperatively (consider holding 7–14 days pre-surgery per clinical caution)."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.dan_shen.warfarin",
+          "herb_id": "herb.dan_shen",
+          "drug_id": "drug.warfarin",
+          "drug_class": "Vitamin K Antagonists",
+          "direction": "caution",
+          "mechanism_type": "pharmacokinetic_cyp2c9_and_pharmacodynamic_antiplatelet",
+          "evidence_level": "human_case_report",
+          "effect_zh": "人類病例報告與藥動研究顯示丹參（含複方丹參滴丸等製劑）可降低 warfarin 清除率並具抗血小板作用，導致 INR 異常升高與嚴重出血風險；合用時須避免或密集監測 INR 與出血徵兆。",
+          "effect_en": "Human case reports and PK/PD studies document elevated INR and bleeding when Danshen is taken with warfarin (decreased warfarin clearance + antiplatelet effects). Avoid concurrent use or monitor INR closely.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "22718621",
+              "title": "Herb-drug interactions with Danshen (Salvia miltiorrhiza): a review on the role of cytochrome P450 enzymes.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/22718621/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "37214448",
+              "title": "Evaluation and clinical implications of interactions between compound Danshen dripping pills and warfarin.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/37214448/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "21558883",
+              "title": "Effect of herbal consumption on time in therapeutic range of warfarin therapy in patients with atrial fibrillation.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21558883/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.dan_shen.digoxin_assay",
+          "herb_id": "herb.dan_shen",
+          "drug_id": "drug.digoxin",
+          "drug_class": "Cardiac Glycosides (Laboratory Assay Interference)",
+          "direction": "caution",
+          "mechanism_type": "immunoassay_interference",
+          "evidence_level": "label_named",
+          "label_basis_note": "FDA Digoxin SPL (dbc0bc24-f250-47e8-8d10-6aef551823d7) explicitly lists \"Dashen\" [Danshen] as a TCM substance interfering with serum digoxin immunoassays (up to ~0.5 ng/mL artifact).",
+          "effect_zh": "FDA 地高辛標籤明確點名：丹參可干擾血清地高辛免疫分析（造成假性偏高或偏低判讀，影響調量安全）；必要時須改測游離態地高辛或非免疫法。",
+          "effect_en": "EXPLICITLY NAMED on FDA Digoxin SPL: Danshen can interfere with serum digoxin immunoassays, causing misleading concentration measurements; use free-digoxin/ultrafiltrate assay if concurrent exposure is suspected.",
+          "sources": [
+            {
+              "type": "dailymed_spl",
+              "setid": "dbc0bc24-f250-47e8-8d10-6aef551823d7",
+              "section": "7 DRUG INTERACTIONS / Assay Interference",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.dan_shen.antiplatelets_doacs",
+          "herb_id": "herb.dan_shen",
+          "drug_id": "drug.clopidogrel",
+          "drug_class": "Antiplatelets & DOACs (drug.aspirin, drug.clopidogrel, drug.apixaban, drug.rivaroxaban)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_antiplatelet",
+          "evidence_level": "animal_in_vitro",
+          "effect_zh": "動物／體外與藥理研究提示丹酚酸類具抗血小板聚集作用，與抗血小板藥或 DOACs 併用具理論性出血風險增加（人類大型臨床試驗禁忌證據不足，臨床宜留意瘀青與黏膜出血）。",
+          "effect_en": "Preclinical/in vitro evidence of antiplatelet inhibition suggests potential additive bleeding with antiplatelets or DOACs; human RCT contraindication evidence is limited — monitor for bruising/bleeding rather than overstating as proven contraindication.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "25839871",
+              "title": "The influence of herbal medicine on platelet function and coagulation: a narrative review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25839871/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "22718621",
+          "title": "Herb-drug interactions with Danshen (Salvia miltiorrhiza): a review on the role of cytochrome P450 enzymes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22718621/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "37214448",
+          "title": "Evaluation and clinical implications of interactions between compound Danshen dripping pills and warfarin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37214448/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "dailymed_spl",
+          "setid": "dbc0bc24-f250-47e8-8d10-6aef551823d7",
+          "section": "7 DRUG INTERACTIONS",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.dang_gui",
+      "name_zh": "當歸",
+      "name_en": "Chinese Angelica Root / Dong Quai (Dang Gui)",
+      "pharmaceutical_latin": "Angelicae Sinensis Radix",
+      "botanical_species": "Angelica sinensis (Oliv.) Diels",
+      "repo_formula_count": 48,
+      "repo_formula_ids": [
+        "formula.long_dan_xie_gan_tang",
+        "formula.qing_wei_san",
+        "formula.shao_yao_tang",
+        "formula.dang_gui_liu_huang_tang",
+        "formula.run_chang_wan",
+        "formula.ji_chuan_jian",
+        "formula.xiao_yao_san",
+        "formula.jia_wei_xiao_yao_san",
+        "formula.dang_gui_si_ni_tang",
+        "formula.bu_zhong_yi_qi_tang",
+        "formula.ren_shen_yang_rong_tang",
+        "formula.si_wu_tang",
+        "formula.tao_hong_si_wu_tang",
+        "formula.jiao_ai_tang",
+        "formula.dang_gui_bu_xue_tang",
+        "...total_48_formulas"
+      ],
+      "processing_and_toxicity_zh": "當歸頭偏補血、當歸尾偏破血行瘀、全當歸補血活血兼潤腸、酒當歸增強活血通絡、當歸炭偏止血。含阿魏酸（ferulic acid）與香豆素衍生物（osthole 等，非直接等於 warfarin 但具抗血小板／血管活性）；高劑量偶見光敏感性（呋喃香豆素）與便溏。",
+      "processing_and_toxicity_en": "Dang Gui Tou emphasizes blood tonification, Dang Gui Wei invigorates/breaks stasis, wine-fried enhances blood movement, and charred Dang Gui Tan moderates bleeding. Contains ferulic acid and coumarin derivatives (distinct from warfarin but pharmacologically active on platelets); mild GI looseness and rare photosensitivity reported.",
+      "priority_risk_profile": {
+        "bleeding_anticoagulation": "Moderate caution with Warfarin based on human case report (Page & Lawrence 1999, PMID 10417036) + antiplatelet pharmacology (PMID 25233607, 25839871) — grade strictly as human_case_report, NOT established RCT contraindication.",
+        "endocrine_oncology": "Preclinical/theoretical estrogenic/uterotonic signals in hormone-sensitive cancers (breast/endometrial) — mixed human evidence; advise oncology consultation rather than claiming proven human causality.",
+        "special_populations": "Caution/avoid unmonitored use in pregnancy (traditional uterotonic caution; limited human lactation data per LactMed PMID 30000896), heavy menstrual bleeding, and perioperative period."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.dang_gui.warfarin",
+          "herb_id": "herb.dang_gui",
+          "drug_id": "drug.warfarin",
+          "drug_class": "Vitamin K Antagonists",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_antiplatelet_and_coumarin_derivatives",
+          "evidence_level": "human_case_report",
+          "effect_zh": "人類病例報告（Page & Lawrence 1999, PMID 10417036）記載穩定服用 warfarin 者加服當歸後 INR 顯著升高並伴廣泛瘀斑；機制與阿魏酸抗血小板及香豆素衍生物相關。屬病例報告層級證據——合併使用時須密切追蹤 INR 與出血徵象，不誇大為隨機試驗確立之絕對禁忌。",
+          "effect_en": "Human case report (Page & Lawrence 1999, PMID 10417036) documented marked INR elevation and bruising after adding dong quai to stable warfarin therapy. Graded strictly as human_case_report — monitor INR closely or avoid unmonitored co-use.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "10417036",
+              "title": "Potentiation of warfarin by dong quai.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/10417036/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "25233607",
+              "title": "Warfarin interactions with medicinal herbs.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25233607/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.dang_gui.antiplatelets_nsaids",
+          "herb_id": "herb.dang_gui",
+          "drug_id": "drug.aspirin",
+          "drug_class": "Antiplatelets / NSAIDs / DOACs",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_antiplatelet",
+          "evidence_level": "animal_in_vitro",
+          "effect_zh": "體外與動物研究顯示阿魏酸具抑制血小板聚集活性；與抗血小板藥或 NSAIDs 併用具理論性出血風險疊加（目前缺乏大型人類臨床試驗確認）。",
+          "effect_en": "In vitro/animal evidence of ferulic acid antiplatelet activity creates theoretical additive bleeding risk with aspirin, clopidogrel, NSAIDs, or DOACs; human clinical confirmation remains limited.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "25839871",
+              "title": "The influence of herbal medicine on platelet function and coagulation: a narrative review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25839871/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "10417036",
+          "title": "Potentiation of warfarin by dong quai.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10417036/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "25233607",
+          "title": "Warfarin interactions with medicinal herbs.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25233607/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "30000896",
+          "title": "Drugs and Lactation Database (LactMed): Dong Quai",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30000896/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.da_huang",
+      "name_zh": "大黃",
+      "name_en": "Rhubarb Root and Rhizome (Da Huang)",
+      "pharmaceutical_latin": "Rhei Radix et Rhizoma",
+      "botanical_species": "Rheum palmatum / R. tanguticum / R. officinale",
+      "repo_formula_count": 20,
+      "repo_formula_ids": [
+        "formula.xie_xin_tang",
+        "formula.liang_ge_san",
+        "formula.shao_yao_tang",
+        "formula.da_cheng_qi_tang",
+        "formula.xiao_cheng_qi_tang",
+        "formula.tiao_wei_cheng_qi_tang",
+        "formula.zeng_ye_cheng_qi_tang",
+        "formula.da_huang_mu_dan_tang",
+        "formula.ma_zi_ren_wan",
+        "formula.da_chai_hu_tang",
+        "formula.chai_hu_jia_long_gu_mu_li_tang",
+        "formula.shi_hui_san",
+        "formula.yin_chen_hao_tang",
+        "formula.ba_zheng_san",
+        "formula.tao_he_cheng_qi_tang",
+        "formula.fang_feng_tong_sheng_san",
+        "formula.fu_yuan_huo_xue_tang",
+        "formula.da_xian_xiong_tang",
+        "formula.da_huang_fu_zi_tang",
+        "formula.wen_pi_tang"
+      ],
+      "processing_and_toxicity_zh": "炮製差異顯著：生大黃（後下）番瀉苷（sennosides）與游離蒽醌含量高，峻下攻積力最強，最易致腹痛腹瀉與電解質流失；酒大黃（Jiu Da Huang）瀉力稍緩、偏清上焦血分熱；熟大黃（蒸製）瀉下大減、偏活血化瘀；大黃炭（Da Huang Tan）番瀉苷破壞、鞣質相對突出，轉為涼血止血。長期濫用蒽醌類瀉劑可導致結腸黑變病（melanosis coli，PMID 29630198）、低血鉀與瀉劑依賴；高劑量長期暴露於游離蒽醌（emodin、rhein 等）及草酸鹽亦見動物與文獻警示之肝腎毒性風險（PMID 42170519, 41158982）。",
+      "processing_and_toxicity_en": "Processing dramatically shifts toxicity and pharmacology: Raw Da Huang (added late) retains peak sennosides/anthraquinones with strongest catharsis and electrolyte loss; wine-fried reduces purgation; steamed Shu Da Huang shifts toward mild blood-invigoration; charred Da Huang Tan loses purgative potency for hemostasis. Chronic anthraquinone laxative overuse causes melanosis coli (PMID 29630198), hypokalemia, and laxative dependence; high-dose prolonged anthraquinones/oxalates raise hepatorenal and nephrolithiasis concerns (PMID 42170519, 41158982).",
+      "priority_risk_profile": {
+        "electrolyte_cardiac": "HIGH with prolonged/excess use — diarrhea-induced hypokalemia potentiates digoxin arrhythmias and loop/thiazide diuretic potassium loss (FDA Furosemide SPL explicitly warns on \"prolonged use of laxatives\").",
+        "hepatotoxicity_nephrotoxicity": "Preclinical/dose-dependent anthraquinone hepatorenal toxicity (PMID 42170519) + oxalate kidney stone risk in susceptible patients.",
+        "gi_absorption": "Accelerated GI transit can reduce absorption of narrow-therapeutic-index oral drugs.",
+        "special_populations": "Contraindicated in pregnancy (uterotonic/pelvic congestion), lactation (anthraquinones enter breast milk causing infant diarrhea), intestinal obstruction, undiagnosed acute abdominal pain, and active GI bleeding."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.da_huang.furosemide_digoxin",
+          "herb_id": "herb.da_huang",
+          "drug_id": "drug.furosemide",
+          "drug_class": "Potassium-Depleting Diuretics (drug.furosemide, drug.hydrochlorothiazide) & Cardiac Glycosides (drug.digoxin)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_laxative_hypokalemia",
+          "evidence_level": "label_named",
+          "label_basis_note": "FDA Furosemide SPL (7cdcd001-ab4b-4210-a455-2e17a7bc4972) explicitly warns that \"prolonged use of laxatives\" precipitates severe hypokalemia and exaggerates digitalis myocardial toxicity.",
+          "effect_zh": "長期或大劑量使用生大黃等刺激性蒽醌瀉藥會造成低血鉀，與排鉀利尿劑（furosemide、HCTZ）併用加重電解質耗竭，與地高辛併用顯著增加致命性心律不整風險。",
+          "effect_en": "FDA Furosemide SPL explicitly flags prolonged laxative use: anthraquinone-induced diarrhea/hypokalemia compounds loop/thiazide diuretic potassium depletion and precipitates digoxin toxicity/arrhythmias.",
+          "sources": [
+            {
+              "type": "dailymed_spl",
+              "setid": "7cdcd001-ab4b-4210-a455-2e17a7bc4972",
+              "section": "PRECAUTIONS — Electrolyte Depletion",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "42170519",
+              "title": "Comprehensive Review on the Toxicity of Five Main AQ Constituents from Rhubarb.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42170519/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.da_huang.oral_drugs_absorption",
+          "herb_id": "herb.da_huang",
+          "drug_id": "drug.warfarin",
+          "drug_class": "Oral Narrow-Therapeutic-Index Drugs (warfarin, levothyroxine, phenytoin, oral contraceptives)",
+          "direction": "caution",
+          "mechanism_type": "pharmacokinetic_gi_transit_and_tannin_binding",
+          "evidence_level": "theoretical",
+          "effect_zh": "機轉性交互：瀉下加速腸道排空且鞣質可能影響吸收，可能降低同時口服之窄治療指數藥物吸收率（建議至少間隔 2 小時服藥，且避免長期併用）。",
+          "effect_en": "Mechanistic absorption concern: accelerated GI transit and tannin binding may reduce absorption of co-administered oral medications; separate dosing by ≥2 hours and avoid prolonged cathartic use.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "41158982",
+              "title": "Rhubarb: Traditional Uses, Phytochemistry, Multiomics-Based Novel Pharmacological and Toxicological Mechanisms.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41158982/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "42170519",
+          "title": "Comprehensive Review on the Toxicity of Five Main AQ Constituents from Rhubarb.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42170519/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "41158982",
+          "title": "Rhubarb: Traditional Uses, Phytochemistry, Multiomics-Based Novel Pharmacological and Toxicological Mechanisms.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41158982/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "29630198",
+          "title": "StatPearls: Melanosis Coli",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29630198/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.ren_shen",
+      "name_zh": "人參",
+      "name_en": "Asian Ginseng Root (Ren Shen)",
+      "pharmaceutical_latin": "Ginseng Radix et Rhizoma",
+      "botanical_species": "Panax ginseng C.A.Mey. (distinguish from American ginseng Panax quinquefolius!)",
+      "repo_formula_count": 46,
+      "repo_formula_ids": [
+        "formula.ren_shen_bai_du_san",
+        "formula.zhu_ye_shi_gao_tang",
+        "formula.xiao_chai_hu_tang",
+        "formula.chai_hu_gui_zhi_tang",
+        "formula.ban_xia_xie_xin_tang",
+        "formula.li_zhong_wan",
+        "formula.fu_zi_li_zhong_wan",
+        "formula.shen_fu_tang",
+        "formula.wu_zhu_yu_tang",
+        "formula.si_jun_zi_tang",
+        "formula.liu_jun_zi_tang",
+        "formula.xiang_sha_liu_jun_zi_tang",
+        "formula.shen_ling_bai_zhu_san",
+        "formula.bu_zhong_yi_qi_tang",
+        "formula.sheng_mai_san",
+        "...total_46_formulas"
+      ],
+      "processing_and_toxicity_zh": "生曬參（白參）性平偏微溫，補氣生津較平和；紅參（蒸製 Hong Shen）性溫燥，皂苷組成轉化（Rg3、Rh2、Rg5 增加），對高血壓控制不佳、失眠煩躁或陰虛火旺者刺激性較強。另臨床查證必須嚴格區分「亞洲人參（Panax ginseng）」與「西洋參（Panax quinquefolius）」——前者與後者在 warfarin 隨機試驗表現並不完全相同！",
+      "processing_and_toxicity_en": "Sun-dried White Ginseng is milder/neutral; steamed Red Ginseng (Hong Shen) is warmer with altered ginsenoside profile (Rg3/Rh2/Rg5) and greater potential for insomnia/agitation in uncontrolled HTN or heat patterns. Clinical evidence must also distinguish Asian ginseng (Panax ginseng) from American ginseng (Panax quinquefolius), as warfarin RCT outcomes differ between species.",
+      "priority_risk_profile": {
+        "anticoagulation_assay": "FDA Warfarin SPL explicitly names \"ginseng\" (decreased warfarin effect); FDA Digoxin SPL explicitly names \"Asian Ginseng\" (serum digoxin immunoassay interference).",
+        "hypoglycemia": "Meta-analysis of human RCTs (PMID 25265315) shows modest fasting blood glucose reduction — monitor capillary glucose when paired with insulin or insulin secretagogues.",
+        "cns": "Insomnia, nervousness; rare manic-like/headache case reports with MAOI phenelzine (strictly human_case_report).",
+        "hepatotoxicity": "LiverTox (PMID 31643526): unlikely cause of clinically apparent liver injury."
+      },
+      "candidate_herb_drug_edges": [
+        {
+          "proposed_edge_id": "hde.ren_shen.warfarin",
+          "herb_id": "herb.ren_shen",
+          "drug_id": "drug.warfarin",
+          "drug_class": "Vitamin K Antagonists",
+          "direction": "caution",
+          "mechanism_type": "pharmacokinetic_cyp_induction_species_dependent",
+          "evidence_level": "label_named",
+          "label_basis_note": "FDA Warfarin SPL (541c9a70-adaf-4ef3-94ba-ad4e70dfa057) explicitly lists \"ginseng\" as a botanical that may decrease warfarin effect. Species nuance: RCT PMID 15238367 showed reduced INR with American ginseng (Panax quinquefolius), whereas healthy-volunteer study PMID 15089812 found no significant PK/PD change with Asian ginseng (Panax ginseng) — clinically, monitor INR when starting or stopping ANY ginseng product.",
+          "effect_zh": "FDA Warfarin 標籤明確點名「ginseng」可能降低抗凝效果。精確證據分層：西洋參（Panax quinquefolius）於人類隨機試驗確認降低 INR（PMID 15238367）；亞洲人參（Panax ginseng）在健康受試者 PK/PD 試驗未見顯著變化（PMID 15089812）。因市售品種與劑量差異大，啟用或停用任何人參製品皆須追蹤 INR。",
+          "effect_en": "EXPLICITLY NAMED on FDA Warfarin SPL (\"may decrease the effects of warfarin\"). Nuanced human evidence: American ginseng reduced INR in an RCT (PMID 15238367), whereas Panax ginseng did not significantly alter warfarin PK/PD in healthy subjects (PMID 15089812). Monitor INR whenever starting or stopping any ginseng product.",
+          "sources": [
+            {
+              "type": "dailymed_spl",
+              "setid": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+              "section": "7 DRUG INTERACTIONS — Botanicals",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "15238367",
+              "title": "Brief communication: American ginseng reduces warfarin's effect in healthy patients: a randomized, controlled Trial.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/15238367/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "15089812",
+              "title": "Effect of St John's wort and ginseng on the pharmacokinetics and pharmacodynamics of warfarin in healthy subjects.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/15089812/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.ren_shen.digoxin_assay",
+          "herb_id": "herb.ren_shen",
+          "drug_id": "drug.digoxin",
+          "drug_class": "Cardiac Glycosides (Laboratory Assay Interference)",
+          "direction": "caution",
+          "mechanism_type": "immunoassay_interference",
+          "evidence_level": "label_named",
+          "label_basis_note": "FDA Digoxin SPL (dbc0bc24-f250-47e8-8d10-6aef551823d7) explicitly names \"Asian Ginseng\" among TCM herbs interfering with serum digoxin immunoassays.",
+          "effect_zh": "FDA 地高辛標籤明確點名：亞洲人參（Asian Ginseng）可干擾血清地高辛免疫分析檢驗值，判讀血藥濃度時須詢問用藥史並考量游離地高辛檢測。",
+          "effect_en": "EXPLICITLY NAMED on FDA Digoxin SPL: Asian Ginseng can interfere with serum digoxin immunoassays; screen herbal history when interpreting unexpected digoxin levels.",
+          "sources": [
+            {
+              "type": "dailymed_spl",
+              "setid": "dbc0bc24-f250-47e8-8d10-6aef551823d7",
+              "section": "7 DRUG INTERACTIONS / Assay Interference",
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.ren_shen.antidiabetics",
+          "herb_id": "herb.ren_shen",
+          "drug_id": "drug.metformin",
+          "drug_class": "Antidiabetics & Insulins (drug.insulin_glargine, sulfonylureas, drug.metformin)",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_additive_glucose_lowering",
+          "evidence_level": "human_clinical_trial",
+          "effect_zh": "人類隨機試驗統合分析（PMID 25265315）顯示人參屬可輕度降低空腹血糖；與胰島素或促胰島素分泌劑併用時可能增加低血糖風險，建議加強自我血糖監測（屬監測警示，非絕對禁忌）。",
+          "effect_en": "Meta-analysis of human RCTs (PMID 25265315) shows modest fasting blood glucose reduction; monitor blood glucose more closely when paired with insulin or sulfonylureas (additive monitoring caution, not contraindication).",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "25265315",
+              "title": "The effect of ginseng (the genus panax) on glycemic control: a systematic review and meta-analysis of randomized controlled clinical trials.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25265315/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "nccih",
+              "title": "Asian Ginseng: Usefulness and Safety | NCCIH",
+              "url": "https://www.nccih.nih.gov/health/asian-ginseng",
+              "http_status": 200,
+              "accessed": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "proposed_edge_id": "hde.ren_shen.phenelzine",
+          "herb_id": "herb.ren_shen",
+          "drug_id": "drug.phenelzine",
+          "drug_class": "Nonselective MAOIs",
+          "direction": "caution",
+          "mechanism_type": "pharmacodynamic_cns_stimulation",
+          "evidence_level": "human_case_report",
+          "effect_zh": "文獻綜述記載零星人類病例報告（phenelzine 併用人參出現頭痛、顫抖、失眠或輕躁樣症狀；PMID 19719333、15916450）；屬低層級病例報告證據，併用時宜留意情緒／中樞亢奮徵兆。",
+          "effect_en": "Isolated human case reports (reviewed in PMID 19719333, 15916450) describe headache, tremor, insomnia, or manic-like symptoms when ginseng was combined with phenelzine. Strictly human_case_report level — monitor CNS/mood symptoms.",
+          "sources": [
+            {
+              "type": "pubmed",
+              "pmid": "19719333",
+              "title": "Interactions between herbal medicines and prescribed drugs: an updated systematic review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+              "accessed": "2026-12-16"
+            },
+            {
+              "type": "pubmed",
+              "pmid": "15916450",
+              "title": "Herb-drug interactions: a literature review.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/15916450/",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "nccih",
+          "title": "Asian Ginseng: Usefulness and Safety | NCCIH",
+          "url": "https://www.nccih.nih.gov/health/asian-ginseng",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "31643526",
+          "title": "LiverTox: Ginseng",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31643526/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "15238367",
+          "title": "American ginseng reduces warfarin's effect in healthy patients: RCT.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15238367/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "15089812",
+          "title": "Effect of St John's wort and ginseng on warfarin PK/PD.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15089812/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "summary": {
+    "herbs_researched": 10,
+    "existing_canonical_safety_defects_flagged": 5,
+    "candidate_herb_drug_edges_total": 21,
+    "edges_by_evidence_tier": {
+      "human_case_report": 6,
+      "pharmacokinetic_study": 1,
+      "theoretical": 5,
+      "label_named": 6,
+      "animal_in_vitro": 2,
+      "human_clinical_trial": 1
+    },
+    "repo_formula_cross_references_total": 202
+  }
+}
