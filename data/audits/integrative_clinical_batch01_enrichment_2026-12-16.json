@@ -1,0 +1,557 @@
+{
+  "batch": "clinical-knowledge-b01-enrichment-20261216",
+  "base_sha": "a3827477949beb244b17d37b96998abd826a7f8d",
+  "checked_on": "2026-12-16",
+  "policy": [
+    "Candidate review artifact for SOL approval — zero unapproved canonical data mutations.",
+    "Track A (antigravity/clinical-safety-a1-p12-20261216 @ 8ffe4043) already implements approved A1 (cond.frozen_shoulder.sign_symptom_ids) and P1.2 (sym.facial_deviation).",
+    "This file converts the 13 Batch 01 REVIEW_ONLY records into source-backed bilingual candidate increments and documents the 5-card (and full 69-card) legacy 3-formula placeholder audit.",
+    "Strictly separates course_teaching, traditional_tcm, and modern_clinical_guideline; never fabricates protocols or missing sym.* IDs."
+  ],
+  "legacy_3_formula_template_audit": {
+    "exact_placeholder_value": [
+      "八珍湯",
+      "補中益氣湯",
+      "柴胡疏肝散"
+    ],
+    "total_affected_conditions_in_repo": 69,
+    "affected_batch01_conditions": [
+      {
+        "id": "cond.rotator_cuff",
+        "field": "herb_formulas",
+        "before": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "field_sources_herb_formulas": null,
+        "has_import_artifacts": true,
+        "finding": "Verbatim bulk default placeholder identical across 69 conditions in 10 categories; zero clinical/source basis for rotator cuff tendinopathy; also carries acupoint_protocols=[] with stale unassessed F-07 note.",
+        "recommended_disposition": "Archive into import_artifacts (never hard-delete per D6/Constitution §2.3) and clear herb_formulas until source-backed TCM/pattern links are reviewed by SOL/Ting."
+      },
+      {
+        "id": "cond.neck_pain_stiff",
+        "field": "herb_formulas",
+        "before": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "field_sources_herb_formulas": null,
+        "has_import_artifacts": true,
+        "finding": "Verbatim bulk default placeholder (same 69-card cohort); incompatible with acute stiff neck / wind-cold-qi-blood stagnation.",
+        "recommended_disposition": "Archive into import_artifacts and clear pending SOL/Ting disposition."
+      },
+      {
+        "id": "cond.chronic_low_back_pain",
+        "field": "herb_formulas",
+        "before": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "field_sources_herb_formulas": null,
+        "has_import_artifacts": true,
+        "finding": "Verbatim bulk default placeholder (same 69-card cohort); lacks pattern-specific basis.",
+        "recommended_disposition": "Archive into import_artifacts and defer formula links to pattern_library (e.g., Du Huo Ji Sheng Tang / Shen Zhuo Tang / Shen Tong Zhu Yu Tang via pattern cards)."
+      },
+      {
+        "id": "cond.acute_lumbar_sprain",
+        "field": "herb_formulas",
+        "before": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "field_sources_herb_formulas": null,
+        "has_import_artifacts": true,
+        "finding": "Verbatim bulk default placeholder (same 69-card cohort); tonifying/harmonizing placeholder is clinically inappropriate for acute traumatic lumbar sprain (qi stagnation & blood stasis).",
+        "recommended_disposition": "Archive into import_artifacts and clear pending SOL/Ting disposition."
+      },
+      {
+        "id": "cond.piriformis_syndrome",
+        "field": "herb_formulas",
+        "before": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "field_sources_herb_formulas": null,
+        "has_import_artifacts": true,
+        "finding": "Verbatim bulk default placeholder (same 69-card cohort); also carries acupoint_protocols=[] with stale unassessed F-07 note.",
+        "recommended_disposition": "Archive into import_artifacts and clear pending SOL/Ting disposition."
+      }
+    ],
+    "all_69_affected_condition_ids": [
+      "cond.menorrhagia",
+      "cond.amenorrhea",
+      "cond.diminished_ovarian_reserve",
+      "cond.menopause_syndrome",
+      "cond.postpartum_hypolactation",
+      "cond.pid_chronic",
+      "cond.vulvovaginal_candidiasis",
+      "cond.pmdd",
+      "cond.secondary_dysmenorrhea",
+      "cond.chronic_low_back_pain",
+      "cond.acute_lumbar_sprain",
+      "cond.neck_pain_stiff",
+      "cond.whiplash",
+      "cond.rotator_cuff",
+      "cond.lateral_epicondylitis",
+      "cond.medial_epicondylitis",
+      "cond.carpal_tunnel",
+      "cond.meniscus_injury",
+      "cond.achilles_tendinopathy",
+      "cond.hip_osteoarthritis",
+      "cond.piriformis_syndrome",
+      "cond.gout",
+      "cond.ibd",
+      "cond.nafld",
+      "cond.gallbladder_dysfunction",
+      "cond.cinv",
+      "cond.post_op_ileus",
+      "cond.food_sensitivity",
+      "cond.anxiety",
+      "cond.panic_disorder",
+      "cond.ptsd",
+      "cond.adhd",
+      "cond.stress_burnout",
+      "cond.chronic_fatigue",
+      "cond.restless_legs",
+      "cond.smoking_cessation",
+      "cond.somatic_symptom",
+      "cond.poor_memory",
+      "cond.alcohol_use",
+      "cond.eating_disorder",
+      "cond.common_cold",
+      "cond.influenza",
+      "cond.chronic_sinusitis",
+      "cond.acute_bronchitis",
+      "cond.sleep_apnea",
+      "cond.stroke_rehab",
+      "cond.peripheral_neuropathy",
+      "cond.diabetic_neuropathy",
+      "cond.postherpetic_neuralgia",
+      "cond.parkinsons",
+      "cond.multiple_sclerosis",
+      "cond.essential_tremor",
+      "cond.menieres",
+      "cond.alopecia",
+      "cond.rosacea",
+      "cond.pruritus",
+      "cond.metabolic_syndrome",
+      "cond.hashimoto",
+      "cond.obesity",
+      "cond.dyslipidemia",
+      "cond.osteoporosis",
+      "cond.hpa_dysregulation",
+      "cond.edema_fluid",
+      "cond.cad",
+      "cond.raynaud",
+      "cond.varicose_veins",
+      "cond.poor_circulation",
+      "cond.interstitial_cystitis",
+      "cond.urinary_retention"
+    ]
+  },
+  "verified_live_sources": {
+    "pmid_28192789": {
+      "title": "Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain: A Clinical Practice Guideline From the American College of Physicians.",
+      "source": "Ann Intern Med",
+      "pubdate": "2017 Apr 4",
+      "authors": [
+        "Qaseem A",
+        "Wilt TJ",
+        "McLean RM"
+      ]
+    },
+    "pmid_39852776": {
+      "title": "Analysis of Upper Facial Weakness in Central Facial Palsy Following Acute Ischemic Stroke.",
+      "source": "Neurol Int",
+      "pubdate": "2025 Jan 19",
+      "authors": [
+        "Wongwandee M",
+        "Hongdusit K"
+      ]
+    },
+    "urls": {
+      "aaos_labral": {
+        "status": 200,
+        "final_url": "https://www.orthoinfo.org/bodypart/shoulder/slap-tears/",
+        "title": "SLAP Tears in the Shoulder - OrthoInfo - AAOS"
+      },
+      "aaos_cervical": {
+        "status": 200,
+        "final_url": "https://www.orthoinfo.org/bodypart/neck/cervical-spondylosis-arthritis-of-the-neck/",
+        "title": "Cervical Spondylosis (Arthritis of the Neck) - OrthoInfo - AAOS"
+      },
+      "aaos_herniated": {
+        "status": 200,
+        "final_url": "https://www.orthoinfo.org/bodypart/back/herniated-disk-in-the-lower-back/",
+        "title": "Herniated Disk in the Lower Back - OrthoInfo - AAOS"
+      },
+      "aaos_sciatica": {
+        "status": 200,
+        "final_url": "https://www.orthoinfo.org/bodypart/back/sciatica/",
+        "title": "Sciatica - Causes &amp; Treatment - OrthoInfo - AAOS"
+      },
+      "aaos_stenosis": {
+        "status": 200,
+        "final_url": "https://www.orthoinfo.org/bodypart/back/lumbar-spinal-stenosis/",
+        "title": "Lumbar Spinal Stenosis - OrthoInfo - AAOS"
+      },
+      "medlineplus_sciatica": {
+        "status": 200,
+        "final_url": "https://medlineplus.gov/sciatica.html",
+        "title": "Sciatica | MedlinePlus"
+      },
+      "medlineplus_stenosis": {
+        "status": 200,
+        "final_url": "https://medlineplus.gov/spinalstenosis.html",
+        "title": "Spinal Stenosis | MedlinePlus"
+      },
+      "medlineplus_neck": {
+        "status": 200,
+        "final_url": "https://medlineplus.gov/neckinjuriesanddisorders.html",
+        "title": "Neck Injuries | Neck Disorders | MedlinePlus"
+      },
+      "medlineplus_stroke": {
+        "status": 200,
+        "final_url": "https://medlineplus.gov/ischemicstroke.html",
+        "title": "Ischemic Stroke: MedlinePlus"
+      },
+      "nice_ng59": {
+        "status": 200,
+        "final_url": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+        "title": "Recommendations | Low back pain and sciatica in over 16s: assessment and management | Guidance | NICE"
+      },
+      "who_lbp": {
+        "status": 200,
+        "final_url": "https://www.who.int/publications/i/item/9789240081789",
+        "title": "WHO guideline for non-surgical management of chronic primary low back pain in adults in primary and community care setti"
+      },
+      "ninds_piriformis": {
+        "status": 403,
+        "final_url": "https://www.ninds.nih.gov/health-information/disorders/piriformis-syndrome",
+        "title": null
+      }
+    }
+  },
+  "missing_symptom_id_proposals": [
+    {
+      "proposed_concept": "Radiating leg pain / sciatic distribution pain",
+      "needed_by": [
+        "cond.sciatica",
+        "cond.lumbar_disc_herniation",
+        "cond.piriformis_syndrome"
+      ],
+      "status": "new_id_proposal_pending_sol",
+      "note": "symptoms.json currently has sym.low_back_pain, sym.numbness, sym.weakness, sym.claudication, but no dedicated radiating leg pain or buttock pain sym.* card. Do NOT flatten sciatica or piriformis syndrome into sym.low_back_pain alone."
+    },
+    {
+      "proposed_concept": "Extra point 肩內陵 / 肩前 (Jianneiling / Jianqian)",
+      "needed_by": [
+        "tdis.jian_ning"
+      ],
+      "status": "blocked_missing_extra_point_id",
+      "note": "0 hits in data/acupoints/extra_points.json and 361.json; requires verified WHO/standard code before any link."
+    }
+  ],
+  "review_13_enrichment_candidates": [
+    {
+      "record_id": "cond.shoulder_labral_tear",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "sign_symptom_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.shoulder_pain"
+          ],
+          "source": "AAOS OrthoInfo — SLAP Tears in the Shoulder (https://www.orthoinfo.org/bodypart/shoulder/slap-tears/, HTTP 200 checked 2026-12-16)"
+        },
+        "clinical_differentiation_note": {
+          "evidence_layer": "modern_clinical_reference",
+          "zh": "肩關節唇撕裂（如 SLAP 損傷）常表現為深部肩痛、過頭動作痛或卡響不穩感，屬結構性病變，需骨科／影像評估；不可直接等同中醫肩凝症或痺證，亦不可將五十肩穴組套用至本病。",
+          "en": "Shoulder labral tears (e.g., SLAP lesions) commonly present with deep shoulder pain, overhead pain, or catching/instability and represent structural pathology warranting orthopedic/imaging evaluation; do not equate with TCM frozen shoulder/bi syndrome or reuse frozen-shoulder point protocols.",
+          "source": "AAOS OrthoInfo — SLAP Tears in the Shoulder (https://www.orthoinfo.org/bodypart/shoulder/slap-tears/, checked 2026-12-16); Private SWCS2 notes pp. 14-16"
+        }
+      }
+    },
+    {
+      "record_id": "cond.cervical_spondylosis",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "sign_symptom_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.neck_pain",
+            "sym.numbness",
+            "sym.weakness"
+          ],
+          "qualification_zh": "可出現頸痛及神經壓迫所致上肢麻木／無力，但許多影像學頸椎退化患者可無症狀，症狀存在非必然對應影像變化。",
+          "qualification_en": "May present with neck pain and radicular/myelopathic numbness or weakness, though many people with radiographic cervical spondylosis remain asymptomatic.",
+          "source": "AAOS OrthoInfo — Cervical Spondylosis (https://www.orthoinfo.org/bodypart/neck/cervical-spondylosis-arthritis-of-the-neck/, HTTP 200 checked 2026-12-16); MedlinePlus Neck Injuries and Disorders (https://medlineplus.gov/neckinjuriesanddisorders.html, HTTP 200)"
+        }
+      }
+    },
+    {
+      "record_id": "cond.lumbar_disc_herniation",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "sign_symptom_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.low_back_pain",
+            "sym.numbness",
+            "sym.weakness"
+          ],
+          "existing_exam_reverse_link": [
+            "exam.straight_leg_raise"
+          ],
+          "source": "AAOS OrthoInfo — Herniated Disk in the Lower Back (https://www.orthoinfo.org/bodypart/back/herniated-disk-in-the-lower-back/, HTTP 200 checked 2026-12-16); NICE NG59 (https://www.nice.org.uk/guidance/ng59/chapter/Recommendations, HTTP 200)"
+        },
+        "evidence_scope_note": {
+          "evidence_layer": "modern_clinical_guideline",
+          "zh": "須與一般非特異性慢性下背痛區分：NICE NG59 不建議使用針灸治療下背痛或坐骨神經痛；WHO 2023 指引僅適用慢性原發性下背痛，不可外推至所有神經根病變；合併馬尾症候群或進行性神經缺損須緊急轉診。",
+          "en": "Distinguish from nonspecific chronic primary LBP: NICE NG59 recommends against acupuncture for LBP or sciatica; WHO 2023 applies specifically to chronic primary LBP and cannot be extrapolated to all radiculopathies; cauda equina or progressive neurologic deficits require emergency referral.",
+          "source": "NICE NG59 (HTTP 200); WHO 2023 Chronic Primary LBP (https://www.who.int/publications/i/item/9789240081789, HTTP 200); ACP 2017 (PMID 28192789)"
+        }
+      }
+    },
+    {
+      "record_id": "cond.sciatica",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "sign_symptom_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.low_back_pain",
+            "sym.numbness",
+            "sym.weakness"
+          ],
+          "gap_note": "Pending new sym.* for radiating leg pain; do NOT equate sciatica to isolated low back pain.",
+          "existing_exam_reverse_link": [
+            "exam.straight_leg_raise"
+          ],
+          "source": "AAOS OrthoInfo — Sciatica (https://www.orthoinfo.org/bodypart/back/sciatica/, HTTP 200 checked 2026-12-16); MedlinePlus Sciatica (https://medlineplus.gov/sciatica.html, HTTP 200)"
+        }
+      }
+    },
+    {
+      "record_id": "cond.lumbar_spinal_stenosis",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "sign_symptom_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.low_back_pain",
+            "sym.claudication",
+            "sym.numbness",
+            "sym.weakness"
+          ],
+          "source": "AAOS OrthoInfo — Lumbar Spinal Stenosis (https://www.orthoinfo.org/bodypart/back/lumbar-spinal-stenosis/, HTTP 200 checked 2026-12-16); MedlinePlus Spinal Stenosis (https://medlineplus.gov/spinalstenosis.html, HTTP 200)"
+        }
+      }
+    },
+    {
+      "record_id": "cond.piriformis_syndrome",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "sign_symptom_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.numbness"
+          ],
+          "gap_note": "Deliberately omitted sym.low_back_pain because piriformis syndrome presents primarily with buttock/sciatic-distribution pain and paresthesia; pending dedicated buttock/radiating leg pain sym.* ID. NINDS page returned HTTP 403 to automated check; primary citation uses existing card PubMed 28836092 + MedlinePlus Sciatica (HTTP 200).",
+          "source": "PubMed 28836092 (existing card source); MedlinePlus Sciatica (https://medlineplus.gov/sciatica.html, HTTP 200 checked 2026-12-16)"
+        }
+      }
+    },
+    {
+      "record_id": "cond.acute_ischemic_stroke",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "sign_symptom_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.facial_deviation",
+            "sym.hemiplegia",
+            "sym.slurred_speech",
+            "sym.blurred_vision",
+            "sym.unsteady_gait",
+            "sym.numbness"
+          ],
+          "source": "CDC Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html, HTTP 200 checked 2026-12-16); MedlinePlus Ischemic Stroke (https://medlineplus.gov/ischemicstroke.html, HTTP 200); Wongwandee & Hongdusit 2025 (PMID 39852776)"
+        }
+      }
+    },
+    {
+      "record_id": "sym.shoulder_pain",
+      "target_file": "data/symptoms/symptoms.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "inquiry_enrichment_candidate": {
+          "evidence_layer": "course_and_specialty_reference",
+          "before_inquiry_count": 7,
+          "proposed_additional_dimension_zh": {
+            "dimension": "功能受限與全身病史",
+            "why": "評估主動與被動外旋／抬手／梳頭／穿衣受限、是否無力或頸臂放射，並詢問糖尿病或甲狀腺病史（五十肩相關風險因子）"
+          },
+          "proposed_additional_dimension_en": {
+            "dimension": "Functional limitation & systemic history",
+            "why": "Assess active vs passive external rotation and overhead/dressing limitations, weakness or neck-to-arm radiation, and history of diabetes or thyroid disease (risk factors associated with adhesive capsulitis)"
+          },
+          "source": "AAOS OrthoInfo Frozen Shoulder (HTTP 200) & Rotator Cuff Tears; Private SWCS2 notes pp. 14-16"
+        }
+      }
+    },
+    {
+      "record_id": "tdis.jian_ning",
+      "target_file": "data/pathology/tdis_registry.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "key_manifestation_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.shoulder_pain",
+            "sym.limb_stiffness"
+          ],
+          "source": "Bastyr AOM Therapeutics 1: curriculum/conditions/SHOULDER.md (Etiology / Differentiation)"
+        },
+        "course_teaching_note": {
+          "evidence_layer": "course_teaching",
+          "verified_361_points": [
+            "LI15",
+            "SI9",
+            "TE14",
+            "SI11",
+            "ST38"
+          ],
+          "blocked_point": "肩內陵 (0 hits in extra_points.json — do not insert until canonical ID exists)",
+          "note": "Keep traditional course teaching separate from modern clinical trial efficacy; do not populate typical_points without SOL ruling on whether tdis.typical_points should carry course examples."
+        }
+      }
+    },
+    {
+      "record_id": "tdis.bi_zheng",
+      "target_file": "data/pathology/tdis_registry.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "key_manifestation_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.polyarthralgia",
+            "sym.limb_stiffness",
+            "sym.numbness",
+            "sym.joint_swelling"
+          ],
+          "source": "Traditional TCM internal medicine / Bastyr curriculum/conditions/SHOULDER.md & LBP1.md"
+        }
+      }
+    },
+    {
+      "record_id": "tdis.luo_zhen",
+      "target_file": "data/pathology/tdis_registry.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "key_manifestation_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.neck_pain",
+            "sym.limb_stiffness"
+          ],
+          "source": "Bastyr AOM Therapeutics 1: curriculum/conditions/NECK.md"
+        },
+        "course_teaching_note": {
+          "evidence_layer": "course_teaching",
+          "verified_361_points": [
+            "GV14",
+            "BL10",
+            "SI3",
+            "GB20",
+            "GB39"
+          ],
+          "safety_guardrail": "Exclude legacy course manipulation/depth directives from modern clinical safety guidance."
+        }
+      }
+    },
+    {
+      "record_id": "tdis.yao_tong",
+      "target_file": "data/pathology/tdis_registry.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "key_manifestation_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.low_back_pain",
+            "sym.lumbar_soreness"
+          ],
+          "source": "Bastyr AOM Therapeutics 1: curriculum/conditions/LBP1.md"
+        },
+        "course_teaching_note": {
+          "evidence_layer": "course_teaching",
+          "verified_points": [
+            "BL23",
+            "GV3",
+            "BL40",
+            "BL25",
+            "BL26",
+            "LI11",
+            "GV14",
+            "ST40",
+            "SP10",
+            "BL17",
+            "ex.ue7"
+          ],
+          "alias_gap_note": "ex.ue7 (EX-UE7 腰痛點) exists in extra_points.json but lacks alias 腰痛穴."
+        }
+      }
+    },
+    {
+      "record_id": "tdis.mian_tan",
+      "target_file": "data/pathology/tdis_registry.json",
+      "decision": "ready_for_sol_review",
+      "proposed_changes": {
+        "key_manifestation_ids": {
+          "operation": "add_if_missing",
+          "before": null,
+          "proposed": [
+            "sym.facial_deviation"
+          ],
+          "source": "Bastyr AOM Therapeutics 1: curriculum/conditions/BELL.md"
+        },
+        "course_teaching_note": {
+          "evidence_layer": "course_teaching",
+          "verified_361_points": [
+            "TE17",
+            "GB14",
+            "SI18",
+            "ST7",
+            "ST6",
+            "ST4",
+            "LI4"
+          ],
+          "safety_guardrail": "Always direct sudden facial weakness to call 911 / local emergency services first; AAO-HNS 2013 made no recommendation for acupuncture and 2026-12-14 update tracks it as a research gap."
+        }
+      }
+    }
+  ]
+}
