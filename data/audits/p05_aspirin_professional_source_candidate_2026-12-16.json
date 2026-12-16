@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "p05_aspirin_professional_source_candidate_2026-12-16",
+  "date": "2026-12-16",
+  "drug_id": "drug.aspirin",
+  "rxnorm_rxcui": "1191 (aspirin, tty=IN)",
+  "current_bound_otc_spl": {
+    "setid": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+    "title": "ASPIRIN 81 MG (ASPIRIN) TABLET, DELAYED RELEASE [HAWAII REPACK, INC.]",
+    "scope": "OTC_DRUG_FACTS_ONLY",
+    "loinc_sections_present": [
+      "DOSAGE_AND_ADMINISTRATION",
+      "DO_NOT_USE",
+      "INDICATIONS_AND_USAGE",
+      "WARNINGS"
+    ],
+    "rule": "Retain strictly for OTC 81 mg Drug Facts warnings/directions; NEVER promote OTC 'Ask a doctor' clauses to absolute contraindications."
+  },
+  "verified_professional_source_candidates": {
+    "dailymed_rx_aspirin_durlaza_candidates": [
+      {
+        "setid": "4c2a1403-3862-1efd-0a91-444989222b37",
+        "title": "DURLAZA (ACETYLSALICYLIC ACID) CAPSULE, EXTENDED RELEASE [NEW HAVEN PHARMACEUTICALS, INC.]",
+        "published_date": "Oct 15, 2015",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37"
+      }
+    ],
+    "statpearls_aspirin_pharmacology": {
+      "pmid": "30020646",
+      "book_accession": "NBK513274",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30020646/",
+      "abstract_preview": "The fixed-dose combination of acetylsalicylic acid (aspirin; 250 mg), acetaminophen (250 mg), and caffeine (65 mg) is an over-the-counter analgesic used for acute migraine and tension-type headaches. Aspirin inhibits cyclooxygenase-mediated prostaglandin synthesis, acetaminophen produces primarily central analgesic effects, and caffeine enhances analgesia through adenosine receptor antagonism. Although generally well tolerated when used as directed, this combination carries risks of gastrointestinal bleeding, acetaminophen-related hepatotoxicity, caffeine-related adverse effects, and medication-overuse headache with frequent use. Safe prescribing and counseling require consideration of contraindications, comorbidities, drug interactions, and special populations, including pregnant and brea"
+    },
+    "medlineplus_aspirin": {
+      "url": "https://medlineplus.gov/druginfo/meds/a682878.html",
+      "http_status": 200,
+      "role": "NIH/NLM patient/clinical drug monograph (supplementary, non-SPL)"
+    },
+    "dailymed_generic_aspirin_count_sampled": 30
+  },
+  "proposed_professional_layer_draft_pending_sol_authorization": {
+    "mechanism_en": "Irreversibly acetylates serine residues in cyclooxygenase-1 (COX-1) and COX-2, blocking thromboxane A2 (TXA2) synthesis in anucleate platelets for the full 7–10 day platelet lifespan (antiplatelet effect at low doses) and inhibiting prostaglandin synthesis (analgesic/antipyretic/anti-inflammatory at higher doses).",
+    "mechanism_zh": "不可逆乙醯化環氧化酶 COX-1 與 COX-2：低劑量即抑制無核血小板合成血栓素 A2（TXA2），抗血小板作用持續整個血小板壽命（7–10 天）；較高劑量抑制前列腺素合成達止痛、退燒與抗發炎作用。",
+    "key_professional_interactions_to_add_after_source_approval": [
+      "Warfarin / DOACs / P2Y12 inhibitors (synergistic bleeding risk; ticagrelor efficacy reduced if aspirin maintenance >100 mg/day)",
+      "Ibuprofen / naproxen (competitive COX-1 binding can blunt low-dose aspirin antiplatelet effect + additive GI bleeding)",
+      "Methotrexate (reduced renal clearance / toxicity at high aspirin doses)"
+    ],
+    "canonical_mutated": false,
+    "source_recheck_queue_mutated": false,
+    "decision_needed_from_sol": "Confirm whether to bind drug.aspirin to an FDA Rx professional SPL (e.g., Durlaza ER 162.5 mg if applicable or keep OTC 81 mg bound + allow StatPearls/FDA 21 CFR 343 for mechanism/adverse/interactions in field_sources)."
+  }
+}

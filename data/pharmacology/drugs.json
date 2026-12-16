@@ -4932,7 +4932,7 @@
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. Excreted in human milk; use caution.",
       "pregnancy_lactation_zh": "懷孕級別 C。分泌至母乳中；慎用。",
-      "renal_considerations_en": "Mandatory dosage reduction based on creatinine clearance (CrCl < 60 mL/min). Supplemental dose required post-hemodialysis.",
+      "renal_considerations_en": "Eliminated almost entirely unchanged by the kidneys: mandatory dose reduction based on CrCl (<60 mL/min) and supplemental post-hemodialysis dosing in ESRD.",
       "hepatic_considerations_en": "No dosage adjustment required (drug is not metabolized by the liver).",
       "monitoring_requirements_en": "Monitor renal function (CrCl), sedation, dizziness, peripheral edema, and respiratory status when combined with opioids.",
       "drug_interactions_graded": [
@@ -4943,6 +4943,30 @@
           "evidence": "pharmacodynamic",
           "sources": [
             "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#WARNINGS_AND_PRECAUTIONS"
+          ]
+        },
+        {
+          "with": "drug.oxycodone",
+          "with_label_en": "Opioids (e.g., oxycodone, morphine, hydrocodone) and other CNS depressants",
+          "with_label_zh": "鴉片類止痛藥（如 oxycodone、morphine）與其他中樞抑制劑",
+          "effect_en": "Increases risk of serious, life-threatening respiratory depression, profound sedation, and overdose (FDA safety warning); monitor respiratory status and sedation closely.",
+          "effect_zh": "顯著升高嚴重甚至致命之呼吸抑制與深度鎮靜風險；須密切監測呼吸與意識狀態。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor closely for respiratory depression & sedation",
+          "sources": [
+            "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#WARNINGS_AND_PRECAUTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Aluminum/magnesium-containing antacids",
+          "with_label_zh": "含鋁／鎂制酸劑",
+          "effect_en": "Reduces gabapentin bioavailability by ~20%; administer gabapentin at least 2 hours after antacid.",
+          "effect_zh": "降低 gabapentin 吸收約 20%；應於服用制酸劑至少 2 小時後再服 gabapentin。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Separate by >=2 hours",
+          "sources": [
+            "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#DRUG_INTERACTIONS"
           ]
         }
       ],
@@ -4986,7 +5010,8 @@
           "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#WARNINGS_AND_PRECAUTIONS"
         ],
         "renal_considerations_en": [
-          "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#USE_IN_SPECIFIC_POPULATIONS"
+          "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#USE_IN_SPECIFIC_POPULATIONS",
+          "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#DOSAGE_AND_ADMINISTRATION"
         ],
         "hepatic_considerations_en": [
           "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d#USE_IN_SPECIFIC_POPULATIONS"
@@ -5580,6 +5605,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.prednisone",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d6df3295-3118-49af-be05-b1fab0d4adaa.xml"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#WARNINGS"
         ]
       },
       "review_status": "draft",
@@ -5597,7 +5625,59 @@
       "physiologic_effect_en": "Glucocorticoids cause profound and varied metabolic effects and modify the body's immune responses to diverse stimuli. Naturally occurring glucocorticoids, which also have salt-retaining properties, are used as replacement therapy in adrenocortical deficiency states, while their synthetic analogs are used primarily for their potent anti-inflammatory effects in disorders of many organ systems.",
       "physiologic_effect_zh": "糖皮質素會造成廣泛而深遠的代謝影響,並改變人體對各種刺激的免疫反應。天然的糖皮質素兼具留鹽作用,用於腎上腺皮質功能不足的補充治療;其合成類似物則主要取其強效抗發炎作用,用於多種器官系統的疾病。",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid d6df3295-3118-49af-be05-b1fab0d4adaa)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid d6df3295-3118-49af-be05-b1fab0d4adaa), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid d6df3295-3118-49af-be05-b1fab0d4adaa), no boxed-warning section (LOINC 34066-1) is coded.",
+      "drug_interactions_graded": [
+        {
+          "with": "drug.ibuprofen",
+          "with_label_en": "NSAIDs (ibuprofen, naproxen, diclofenac) and aspirin",
+          "with_label_zh": "NSAIDs（ibuprofen、naproxen、diclofenac）與阿斯匹靈",
+          "effect_en": "Additive risk of gastrointestinal ulceration and bleeding; monitor for GI bleeding and consider gastroprotection when combined.",
+          "effect_zh": "加成升高消化道潰瘍與出血風險；併用須留意胃腸道症狀並評估護胃策略。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Use cautiously / monitor GI bleeding",
+          "sources": [
+            "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#PRECAUTIONS"
+          ]
+        },
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Anticoagulants (e.g., warfarin)",
+          "with_label_zh": "抗凝劑（如華法林）",
+          "effect_en": "Corticosteroids may variably alter coagulation response (often enhancing warfarin effect); monitor INR frequently during initiation, dose changes, and tapering.",
+          "effect_zh": "類固醇可能波動抗凝反應（常增強華法林效應）；起始、調量與減藥期間須密集追蹤 INR。",
+          "evidence": "documented_clinical",
+          "label_recommendation_en": "Monitor INR frequently",
+          "sources": [
+            "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#PRECAUTIONS"
+          ]
+        },
+        {
+          "with": "drug.furosemide",
+          "with_label_en": "Potassium-depleting diuretics (e.g., furosemide, HCTZ)",
+          "with_label_zh": "排鉀利尿劑（如 furosemide、HCTZ）",
+          "effect_en": "Additive risk of hypokalemia; monitor serum potassium closely.",
+          "effect_zh": "加成增加低血鉀風險；須密切監測血鉀。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor serum potassium",
+          "sources": [
+            "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#PRECAUTIONS"
+          ]
+        },
+        {
+          "with": "drug.insulin_glargine",
+          "with_label_en": "Antidiabetic agents (insulin, oral hypoglycemics)",
+          "with_label_zh": "降血糖藥（胰島素、口服降糖藥）",
+          "effect_en": "Corticosteroids elevate blood glucose; antidiabetic dose adjustments and closer glucose monitoring are commonly required.",
+          "effect_zh": "類固醇易致血糖升高；通常須密切測血糖並由醫師調整降糖藥劑量。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor blood glucose & adjust therapy",
+          "sources": [
+            "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#PRECAUTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Monitor blood pressure, blood glucose, serum electrolytes (potassium), body weight/edema, mood/psychiatric changes, and signs of infection (corticosteroids mask fever/inflammation); for prolonged therapy also monitor bone mineral density (osteoporosis risk), ocular pressure/cataracts, and taper gradually to prevent HPA-axis adrenal crisis.",
+      "monitoring_note_zh": "監測血壓、血糖、血鉀、體重水腫、情緒變化與隱性感染（類固醇可能掩蓋發燒發炎）；長期療程另須追蹤骨密度、眼壓／白內障，且停藥必須漸進減量以防 HPA 軸腎上腺危象。"
     },
     {
       "id": "drug.semaglutide",
@@ -8190,6 +8270,12 @@
         ],
         "drug_interactions_en": [
           "dailymed:3a38add6-a114-4e18-836c-3bfc727db231#DRUG_INTERACTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:3a38add6-a114-4e18-836c-3bfc727db231#WARNINGS"
+        ],
+        "renal_considerations_en": [
+          "dailymed:3a38add6-a114-4e18-836c-3bfc727db231#PRECAUTIONS"
         ]
       },
       "drug_interactions_en": [
@@ -8224,13 +8310,40 @@
           "sources": [
             "dailymed:541c9a70-adaf-4ef3-94ba-ad4e70dfa057#WARNINGS_AND_PRECAUTIONS"
           ]
+        },
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Low-dose aspirin (cardioprotective)",
+          "with_label_zh": "低劑量阿斯匹靈（心血管保護）",
+          "effect_en": "Ibuprofen competitively blocks aspirin access to platelet COX-1, attenuating aspirin's antiplatelet effect, while increasing GI bleeding risk; separate timing or avoid chronic coadministration.",
+          "effect_zh": "Ibuprofen 競爭性阻斷血小板 COX-1 位點而削弱低劑量 aspirin 抗血小板效果，且加重胃出血風險。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Avoid regular coadministration / separate timing",
+          "sources": [
+            "dailymed:3a38add6-a114-4e18-836c-3bfc727db231#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.lisinopril",
+          "with_label_en": "ACE inhibitors (lisinopril), ARBs (losartan, valsartan), and diuretics",
+          "with_label_zh": "ACEi、ARB 與利尿劑",
+          "effect_en": "Diminishes antihypertensive/diuretic efficacy and increases acute kidney injury risk in volume-depleted or CKD patients.",
+          "effect_zh": "削弱降壓與利尿療效，並提高脫水／高齡／腎病者急性腎損傷風險。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor BP and renal function",
+          "sources": [
+            "dailymed:3a38add6-a114-4e18-836c-3bfc727db231#DRUG_INTERACTIONS"
+          ]
         }
       ],
       "herb_drug_interaction_note_zh": "本標籤 DRUG INTERACTIONS 段落未指名任何中藥或植物藥。未查得即為未查得,不推論已排除。",
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。本標籤為處方箋強度(300-800mg)舊格式標籤;OTC 200mg 版本另有 Drug Facts 格式,未逐一比對差異。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "monitoring_requirements_en": "Use lowest effective dose for shortest duration; monitor blood pressure, renal function (serum creatinine/eGFR), hemoglobin/hematocrit during chronic use, and clinical signs of GI ulceration/bleeding or fluid retention.",
+      "monitoring_note_zh": "採最低有效劑量與最短療程；慢性使用者須追蹤血壓、腎功能、血紅素及消化道潰瘍出血或水腫警訊，並留意與低劑量阿斯匹靈的競爭拮抗。",
+      "renal_considerations_en": "Avoid in advanced renal disease; monitor renal function closely in CKD, elderly, heart failure, or concomitant RAS-blocker/diuretic use."
     },
     {
       "id": "drug.naproxen",
@@ -8361,13 +8474,60 @@
         ],
         "drug_interactions_en": [
           "dailymed:88a548d1-97c0-46d0-825a-75ef689d6470#DRUG_INTERACTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:88a548d1-97c0-46d0-825a-75ef689d6470#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "renal_considerations_en": [
+          "dailymed:88a548d1-97c0-46d0-825a-75ef689d6470#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "herb_drug_interaction_note_zh": "本標籤未查得指名中藥或植物藥之交互作用段落內容。未查得即為未查得,不推論已排除。",
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。標籤為 PLR 新格式(較 ibuprofen 舊格式詳盡),孕期資料位於 WARNINGS_AND_PRECAUTIONS 之 Fetal Toxicity 小節而非獨立 PREGNANCY 段落,已如實標註來源。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "drug_interactions_graded": [
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Anticoagulants (warfarin, DOACs), antiplatelets, corticosteroids (prednisone), SSRIs/SNRIs",
+          "with_label_zh": "抗凝劑（華法林、DOACs）、抗血小板藥、類固醇（prednisone）與 SSRIs/SNRIs",
+          "effect_en": "Synergistically increases risk of serious GI bleeding and ulceration; monitor for GI bleeding signs.",
+          "effect_zh": "協同升高嚴重消化道出血與潰瘍穿孔風險；須密切監測出血警訊。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor closely / gastroprotection if required",
+          "sources": [
+            "dailymed:88a548d1-97c0-46d0-825a-75ef689d6470#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.aspirin",
+          "with_label_en": "Low-dose aspirin",
+          "with_label_zh": "低劑量阿斯匹靈（aspirin）",
+          "effect_en": "Concomitant naproxen can interfere with aspirin's irreversible COX-1 antiplatelet effect and increases GI bleeding risk; avoid regular concomitant use when possible.",
+          "effect_zh": "併用 naproxen 可能干擾低劑量 aspirin 不可逆抗血小板保護效應，並加重胃出血風險。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Avoid regular concomitant use",
+          "sources": [
+            "dailymed:88a548d1-97c0-46d0-825a-75ef689d6470#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.lisinopril",
+          "with_label_en": "ACE inhibitors, ARBs, and diuretics (furosemide, HCTZ)",
+          "with_label_zh": "ACEi、ARB 與利尿劑（furosemide、HCTZ）",
+          "effect_en": "Diminishes antihypertensive/diuretic effect and raises acute kidney injury risk in volume-depleted, elderly, or CKD patients.",
+          "effect_zh": "減弱降壓與利尿效果，並提高急性腎損傷風險；須追蹤血壓與腎功能。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor BP and renal function",
+          "sources": [
+            "dailymed:88a548d1-97c0-46d0-825a-75ef689d6470#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Use lowest effective dose for shortest duration; monitor blood pressure, renal function (CrCl/serum creatinine), CBC/hemoglobin, liver enzymes during chronic use, and clinical signs of GI bleeding or edema/heart failure exacerbation.",
+      "monitoring_note_zh": "採最低有效劑量與最短療程；長期使用須追蹤血壓、腎功能、血紅素／CBC、肝功能及胃腸道出血或水腫心衰惡化警訊。",
+      "renal_considerations_en": "Not recommended in moderate-to-severe renal impairment (CrCl <30 mL/min); monitor renal function closely in CKD or volume depletion."
     },
     {
       "id": "drug.acetaminophen",
@@ -8460,6 +8620,12 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.acetaminophen",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/58840cf4-aceb-c7cf-e063-6294a90a5ff4.xml"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:58840cf4-aceb-c7cf-e063-6294a90a5ff4#WARNINGS"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:58840cf4-aceb-c7cf-e063-6294a90a5ff4#WARNINGS"
         ]
       },
       "overdose_en": "Overdose warning: in case of overdose, get medical help or contact a Poison Control Center right away (1-800-222-1222). Quick medical attention is critical for adults as well as children even without obvious signs/symptoms.",
@@ -8469,7 +8635,36 @@
       "authored_by": "Claude",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 58840cf4-aceb-c7cf-e063-6294a90a5ff4)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 58840cf4-aceb-c7cf-e063-6294a90a5ff4), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 58840cf4-aceb-c7cf-e063-6294a90a5ff4), no boxed-warning section (LOINC 34066-1) is coded.",
+      "drug_interactions_graded": [
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Warfarin (with regular high-dose acetaminophen)",
+          "with_label_zh": "華法林（併用規律高劑量乙醯胺酚）",
+          "effect_en": "Regular use of acetaminophen (especially >=2–4 g/day over consecutive days) can elevate INR and increase bleeding risk in warfarin-treated patients; monitor INR closely.",
+          "effect_zh": "連續數日規律使用較高劑量乙醯胺酚可能升高華法林病人之 INR 並增加出血風險；須追蹤 INR。",
+          "evidence": "documented_clinical",
+          "label_recommendation_en": "Monitor INR closely",
+          "sources": [
+            "dailymed:58840cf4-aceb-c7cf-e063-6294a90a5ff4#WARNINGS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Alcohol (chronic heavy intake >=3 drinks/day) and duplicate acetaminophen-containing combination products",
+          "with_label_zh": "長期飲酒（每日 ≥3 杯）及含乙醯胺酚複方藥物（重複用藥）",
+          "effect_en": "Markedly increases risk of severe acute hepatotoxicity and liver failure; audit ALL OTC cold/flu/pain combinations and prescription opioid-acetaminophen tablets.",
+          "effect_zh": "大幅增加嚴重急性肝毒性與肝衰竭風險；務必核對所有感冒藥、止痛複方與處方鴉片複方，避免累加超量。",
+          "evidence": "documented_clinical",
+          "label_recommendation_en": "Avoid duplicate products & heavy alcohol",
+          "sources": [
+            "dailymed:58840cf4-aceb-c7cf-e063-6294a90a5ff4#WARNINGS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Verify total 24-hour acetaminophen intake from ALL single-ingredient and combination OTC/prescription products (do not exceed labeled adult daily maximum—commonly 3,000–4,000 mg/day, lower in hepatic impairment or chronic alcohol use); monitor AST/ALT and bilirubin in patients with liver disease or suspected overdose.",
+      "monitoring_note_zh": "務必加總所有單方與複方成藥／處方藥的 24 小時總劑量（成人不超過標示日上限，肝病或長期飲酒者須更嚴格減量）；肝病或疑過量者須監測 AST/ALT 與膽紅素。",
+      "hepatic_considerations_en": "Severe hepatic impairment or active severe liver disease carries heightened hepatotoxicity risk; reduce maximum daily dose or consult prescriber."
     },
     {
       "id": "drug.cyclobenzaprine",
@@ -8589,6 +8784,12 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.cyclobenzaprine",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b09ca979-ab6b-441b-a66f-41ca32eae6cb.xml"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#PRECAUTIONS"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#PRECAUTIONS"
         ]
       },
       "overdose_en": "Most common effects: drowsiness and tachycardia. Less frequent: tremor, agitation, coma, ataxia, hypertension, slurred speech, confusion, dizziness, nausea, vomiting, hallucinations. Rare but critical: cardiac arrest, chest pain, cardiac dysrhythmias, severe hypotension, seizures, neuroleptic malignant syndrome. QRS widening on ECG is a clinically significant toxicity indicator; contact poison control center for management.",
@@ -8628,6 +8829,30 @@
           "sources": [
             "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#DRUG_INTERACTIONS"
           ]
+        },
+        {
+          "with": "drug.fluoxetine",
+          "with_label_en": "Serotonergic drugs (SSRIs such as fluoxetine/sertraline, SNRIs, tramadol, TCAs)",
+          "with_label_zh": "血清素作用藥物（SSRI 如 fluoxetine／sertraline、SNRI、tramadol、三環抗憂鬱劑）",
+          "effect_en": "Cyclobenzaprine is structurally related to TCAs and carries serotonin syndrome risk when combined with SSRIs/SNRIs/tramadol; monitor closely and discontinue if symptoms emerge.",
+          "effect_zh": "Cyclobenzaprine 結構近似三環抗憂鬱劑，併用 SSRI／SNRI／tramadol 具血清素症候群風險，須密切監測。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor for serotonin syndrome",
+          "sources": [
+            "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.oxycodone",
+          "with_label_en": "CNS depressants (opioids, benzodiazepines, alcohol, barbiturates)",
+          "with_label_zh": "中樞神經抑制劑（鴉片類、苯二氮平類、酒精）",
+          "effect_en": "Additive sedation, dizziness, fall risk, and psychomotor impairment; avoid alcohol and use extreme caution with opioids/benzodiazepines.",
+          "effect_zh": "加成鎮靜、暈眩、跌倒與認知操作受損風險；避免飲酒，併用鴉片類或鎮靜劑須高度謹慎。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Avoid alcohol / caution with CNS depressants",
+          "sources": [
+            "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#DRUG_INTERACTIONS"
+          ]
         }
       ],
       "herb_drug_interaction_note_zh": "本標籤未指名任何中藥或植物藥。未查得即為未查得,不推論已排除。",
@@ -8636,7 +8861,10 @@
       "authored_by": "Claude",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid b09ca979-ab6b-441b-a66f-41ca32eae6cb)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b09ca979-ab6b-441b-a66f-41ca32eae6cb), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b09ca979-ab6b-441b-a66f-41ca32eae6cb), no boxed-warning section (LOINC 34066-1) is coded.",
+      "monitoring_requirements_en": "Intended for short-term use only (typically 2–3 weeks). Monitor for excessive sedation, anticholinergic effects (urinary retention, blurred vision, dry mouth, confusion—avoid in older adults per Beers criteria), serotonin syndrome with serotonergic agents, and cardiac arrhythmias/conduction abnormalities.",
+      "monitoring_note_zh": "僅供短期使用（通常 2–3 週）。監測過度嗜睡、抗膽鹼副作用（尿瀦留、視力模糊、譫妄——高齡者依 Beers 準則多建議避免）、血清素症候群及心律傳導異常。",
+      "hepatic_considerations_en": "Start at 5 mg and titrate slowly in mild hepatic impairment; NOT recommended in moderate-to-severe hepatic impairment."
     },
     {
       "id": "drug.celecoxib",
@@ -8749,13 +8977,60 @@
         "pregnancy_lactation_en": [
           "dailymed:d799328f-9ea0-4b64-9667-8feaa97f150c#PREGNANCY",
           "dailymed:d799328f-9ea0-4b64-9667-8feaa97f150c#LACTATION"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:d799328f-9ea0-4b64-9667-8feaa97f150c#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:d799328f-9ea0-4b64-9667-8feaa97f150c#USE_IN_SPECIFIC_POPULATIONS"
         ]
       },
       "herb_drug_interaction_note_zh": "本標籤 DRUG INTERACTIONS 段落內容本批未逐字擷取比對是否指名中藥或植物藥,drug_interactions_en/zh 暫留空而非虛構;之後批次可補齊。",
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。磺胺類過敏禁忌為塞來昔布獨有(結構含磺胺基),與其他 NSAID 不同,已個別標註。drug_interactions_en/zh 本次未展開,誠實留空,不虛構內容。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "drug_interactions_graded": [
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Warfarin, anticoagulants, antiplatelets (aspirin), SSRIs/SNRIs",
+          "with_label_zh": "華法林、抗凝劑、抗血小板藥與 SSRIs/SNRIs",
+          "effect_en": "Increases bleeding risk (serious/fatal bleeding reported with warfarin plus celecoxib); monitor INR and bleeding signs closely.",
+          "effect_zh": "顯著升高出血風險（併用華法林曾報告嚴重出血）；須密切監測 INR 與消化道出血。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor INR and bleeding",
+          "sources": [
+            "dailymed:d799328f-9ea0-4b64-9667-8feaa97f150c#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "CYP2C9 inhibitors (e.g., fluconazole) and CYP2C9 poor metabolizers",
+          "with_label_zh": "CYP2C9 抑制劑（如 fluconazole）及 CYP2C9 低代謝者",
+          "effect_en": "Substantially increases celecoxib exposure; reduce celecoxib dose by 50% (lowest recommended dose) with fluconazole or in known CYP2C9 poor metabolizers.",
+          "effect_zh": "顯著升高 celecoxib 暴露量；併用 fluconazole 或已知 CYP2C9 低代謝者須減量 50%。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Reduce dose 50%",
+          "sources": [
+            "dailymed:d799328f-9ea0-4b64-9667-8feaa97f150c#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.lisinopril",
+          "with_label_en": "ACE inhibitors, ARBs, and diuretics",
+          "with_label_zh": "ACEi、ARB 與利尿劑",
+          "effect_en": "Attenuates antihypertensive/natriuretic response and increases acute renal injury risk (COX-2 selectivity does NOT eliminate renal prostaglandin dependence).",
+          "effect_zh": "削弱降壓與利尿療效並增加急性腎損傷風險（選擇性 COX-2 抑制仍具腎臟與心血管風險）。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor BP and renal function",
+          "sources": [
+            "dailymed:d799328f-9ea0-4b64-9667-8feaa97f150c#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Monitor blood pressure, cardiovascular symptoms (boxed warning: CV thrombotic risk—contraindicated for CABG perioperative pain), renal function, CBC, and GI bleeding signs; screen for sulfonamide allergy and CYP2C9 poor metabolizer status.",
+      "monitoring_note_zh": "監測血壓、心血管血栓警訊（黑框警語，禁用於 CABG 圍術期止痛）、腎功能、CBC 與胃出血徵象；用藥前核對磺胺類藥物過敏史與 CYP2C9 代謝狀態。",
+      "hepatic_considerations_en": "Reduce daily dose by 50% in moderate hepatic impairment (Child-Pugh B); NOT recommended in severe hepatic impairment (Child-Pugh C)."
     },
     {
       "id": "drug.omeprazole",
@@ -9304,6 +9579,15 @@
         ],
         "drug_interactions_graded": [
           "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#BOXED_WARNING"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#USE_IN_SPECIFIC_POPULATIONS"
+        ],
+        "renal_considerations_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#USE_IN_SPECIFIC_POPULATIONS"
         ]
       },
       "review_status": "draft",
@@ -9388,7 +9672,11 @@
             "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
           ]
         }
-      ]
+      ],
+      "monitoring_requirements_en": "Monitor closely for respiratory depression and sedation (especially within the first 24–72 hours of initiation or dose escalation, boxed warning), bowel function (prophylactic bowel regimen for opioid-induced constipation), signs of misuse/opioid use disorder, orthostatic hypotension, and ensure naloxone rescue availability for high-risk patients.",
+      "monitoring_note_zh": "起始或增量後前 24–72 小時須密切監測呼吸抑制與過度鎮靜（黑框警語）；追蹤便秘預防、姿勢性低血壓、濫用風險，並對高風險病人評估備用 naloxone 解毒劑。",
+      "hepatic_considerations_en": "Initiate at lower doses (1/3 to 1/2 of usual starting dose) in hepatic impairment and titrate cautiously while monitoring for respiratory depression.",
+      "renal_considerations_en": "Oxycodone and metabolites accumulate in renal impairment; initiate with a lower dose and titrate slowly while monitoring sedation and respiratory status."
     },
     {
       "id": "drug.insulin_glargine",
@@ -9685,8 +9973,63 @@
         ],
         "drug_interactions_zh": [
           "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#DRUG_INTERACTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS"
         ]
-      }
+      },
+      "drug_interactions_graded": [
+        {
+          "with": "drug.spironolactone",
+          "with_label_en": "Potassium-sparing diuretics (e.g., spironolactone), potassium supplements, and salt substitutes",
+          "with_label_zh": "保鉀利尿劑（如 spironolactone）、鉀補充劑與含鉀代鹽",
+          "effect_en": "Increases risk of hyperkalemia; monitor serum potassium periodically.",
+          "effect_zh": "升高高血鉀風險；須定期追蹤血鉀。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor serum potassium",
+          "sources": [
+            "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.ibuprofen",
+          "with_label_en": "NSAIDs (e.g., ibuprofen, naproxen, diclofenac, celecoxib)",
+          "with_label_zh": "非類固醇消炎止痛藥（NSAIDs，如 ibuprofen、naproxen、diclofenac、celecoxib）",
+          "effect_en": "May attenuate antihypertensive effect and worsen renal function (including acute renal failure in volume-depleted or elderly patients); monitor blood pressure and renal function.",
+          "effect_zh": "可能削弱降壓療效並增加急性腎損傷風險（尤其高齡、脫水或合併利尿劑者）；須監測血壓與腎功能。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor BP and renal function",
+          "sources": [
+            "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.lisinopril",
+          "with_label_en": "Dual RAS blockade: ACE inhibitors (e.g., lisinopril) or aliskiren",
+          "with_label_zh": "雙重腎素-血管收縮素阻斷：ACE 抑制劑（如 lisinopril）或 aliskiren",
+          "effect_en": "Increases risks of hypotension, hyperkalemia, and renal impairment; avoid dual RAS blockade (aliskiren contraindicated in diabetes).",
+          "effect_zh": "顯著升高低血壓、高血鉀與腎功能惡化風險；避免雙重 RAS 阻斷（糖尿病者禁用 aliskiren 併用）。",
+          "evidence": "documented_clinical",
+          "label_recommendation_en": "Avoid dual RAS blockade",
+          "sources": [
+            "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Lithium",
+          "with_label_zh": "鋰鹽（lithium）",
+          "effect_en": "Reversible increases in serum lithium concentrations and toxicity; monitor serum lithium levels closely.",
+          "effect_zh": "可使血清鋰濃度升高並引發中毒；併用時須密切監測血鋰濃度。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Monitor serum lithium levels",
+          "sources": [
+            "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Monitor blood pressure, renal function (serum creatinine/eGFR), and serum potassium after initiation and dose titration; confirm pregnancy status in patients of childbearing potential (boxed warning: fetal toxicity—discontinue immediately if pregnancy is detected).",
+      "monitoring_note_zh": "起始與調量後須追蹤血壓、腎功能（肌酸酐／eGFR）與血鉀；具生育能力者須確認無懷孕（黑框警語：胎兒毒性，發現懷孕應立即停藥）。"
     },
     {
       "id": "drug.simvastatin",
@@ -9809,8 +10152,51 @@
         ],
         "drug_interactions_zh": [
           "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#DRUG_INTERACTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#WARNINGS_AND_PRECAUTIONS"
         ]
-      }
+      },
+      "drug_interactions_graded": [
+        {
+          "with": null,
+          "with_label_en": "Strong CYP3A4 inhibitors (e.g., itraconazole, ketoconazole, clarithromycin, HIV protease inhibitors), cyclosporine, danazol, gemfibrozil",
+          "with_label_zh": "強效 CYP3A4 抑制劑（itraconazole、ketoconazole、clarithromycin 等）、cyclosporine、danazol、gemfibrozil",
+          "effect_en": "Contraindicated due to markedly elevated simvastatin exposure and severe myopathy/rhabdomyolysis risk.",
+          "effect_zh": "大幅升高 simvastatin 血中濃度與橫紋肌溶解風險，標籤列為絕對禁忌。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Contraindicated",
+          "sources": [
+            "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.amlodipine",
+          "with_label_en": "Amlodipine, amiodarone, diltiazem, verapamil",
+          "with_label_zh": "Amlodipine、amiodarone、diltiazem、verapamil",
+          "effect_en": "Increases simvastatin exposure and myopathy risk; cap simvastatin dose per label (max 20 mg/day with amlodipine/amiodarone; max 10 mg/day with diltiazem/verapamil).",
+          "effect_zh": "升高肌肉病變風險，標籤嚴格限縮 simvastatin 最高劑量（併用 amlodipine／amiodarone 上限 20 mg/day；併用 diltiazem／verapamil 上限 10 mg/day）。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Strict maximum dose limit",
+          "sources": [
+            "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Coumarin anticoagulants (e.g., warfarin)",
+          "with_label_zh": "香豆素類抗凝劑（如華法林）",
+          "effect_en": "Modest potentiation of anticoagulant effect; monitor INR before starting and frequently during early simvastatin therapy or dose changes.",
+          "effect_zh": "可能輕度增強抗凝效應；起始或調整 simvastatin 劑量期間須追蹤 INR。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor INR",
+          "sources": [
+            "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Assess fasting lipid panel at baseline and 4–12 weeks after initiation/titration, baseline liver enzymes (and as clinically indicated for hepatotoxicity signs), and counsel patients to report unexplained muscle pain, tenderness, or weakness promptly (check CK if myopathy suspected).",
+      "monitoring_note_zh": "用藥前與調量後 4–12 週追蹤血脂，檢查基線肝功能（有肝損症狀時再驗），並提醒出現不明原因肌肉痠痛、壓痛或無力須立即回報評估肌酸激酶（CK）。"
     },
     {
       "id": "drug.fluoxetine",
@@ -9943,8 +10329,63 @@
         "drug_interactions_zh": [
           "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#DRUG_INTERACTIONS",
           "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
         ]
-      }
+      },
+      "drug_interactions_graded": [
+        {
+          "with": "drug.phenelzine",
+          "with_label_en": "MAOIs (e.g., phenelzine, linezolid, IV methylene blue)",
+          "with_label_zh": "單胺氧化酶抑制劑（MAOI，如 phenelzine、linezolid、靜脈亞甲藍）",
+          "effect_en": "Contraindicated due to life-threatening serotonin syndrome. Requires >=14 days after stopping MAOI before starting fluoxetine, and >=5 weeks after stopping fluoxetine before starting an MAOI (long norfluoxetine half-life).",
+          "effect_zh": "具致命血清素症候群風險，列為禁忌。停用 MAOI 須間隔至少 14 天始可用 fluoxetine；因活性代謝物 norfluoxetine 半衰期極長，停用 fluoxetine 後須間隔至少 5 週始可用 MAOI。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Contraindicated (strict washout)",
+          "sources": [
+            "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Warfarin, aspirin, NSAIDs (e.g., ibuprofen, naproxen, diclofenac)",
+          "with_label_zh": "抗凝劑（華法林）、阿斯匹靈與 NSAIDs",
+          "effect_en": "SSRIs impair platelet serotonin uptake and increase upper GI and procedural bleeding risk when combined with NSAIDs/anticoagulants; monitor closely.",
+          "effect_zh": "SSRI 抑制血小板血清素攝取，併用 NSAIDs 或抗凝劑會顯著升高上消化道與出血風險。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor for bleeding",
+          "sources": [
+            "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.trazodone",
+          "with_label_en": "Other serotonergic agents (triptans, tramadol, trazodone, St. John's wort)",
+          "with_label_zh": "其他血清素作用藥物（triptans、tramadol、trazodone、聖約翰草）",
+          "effect_en": "Additive risk of serotonin syndrome (agitation, clonus, hyperthermia, autonomic instability); monitor closely.",
+          "effect_zh": "加成提高血清素症候群風險；須密切監測精神狀態與自主神經警訊。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor for serotonin syndrome",
+          "sources": [
+            "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Pimozide / thioridazine and CYP2D6 substrates (e.g., tamoxifen, TCAs)",
+          "with_label_zh": "Pimozide／thioridazine（QT 延長禁忌）與 CYP2D6 受質（如 tamoxifen、三環抗憂鬱劑）",
+          "effect_en": "Fluoxetine is a potent CYP2D6 inhibitor: pimozide and thioridazine are contraindicated (QT prolongation/torsades); reduces tamoxifen endoxifen activation and raises TCA levels.",
+          "effect_zh": "Fluoxetine 為強效 CYP2D6 抑制劑：禁用 pimozide 與 thioridazine（QT 延長風險），並降低 tamoxifen 活化或升高三環抗憂鬱劑血中濃度。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Contraindicated (pimozide/thioridazine) / adjust or avoid",
+          "sources": [
+            "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Monitor closely for clinical worsening, suicidality, or unusual behavioral changes (especially during initial weeks and dose changes in adolescents/young adults, boxed warning); monitor for serotonin syndrome, bleeding signs, hyponatremia/SIADH in older adults, and QT prolongation risk factors.",
+      "monitoring_note_zh": "特別在起始數週與調量期密切觀察憂鬱惡化、自殺意念或行為異常（青少年與年輕成人黑框警語）；另監測血清素症候群、出血徵象與高齡低血鈉（SIADH）。"
     },
     {
       "id": "drug.diclofenac",
@@ -10071,8 +10512,59 @@
         "drug_interactions_zh": [
           "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#PRECAUTIONS",
           "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#DRUG_INTERACTIONS"
+        ],
+        "monitoring_requirements_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
+        ],
+        "renal_considerations_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#PRECAUTIONS"
+        ],
+        "hepatic_considerations_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
         ]
-      }
+      },
+      "drug_interactions_graded": [
+        {
+          "with": "drug.warfarin",
+          "with_label_en": "Anticoagulants (warfarin, DOACs), antiplatelets (aspirin, clopidogrel), SSRIs/SNRIs",
+          "with_label_zh": "抗凝劑（華法林、DOACs）、抗血小板藥（aspirin、clopidogrel）與 SSRIs/SNRIs",
+          "effect_en": "Synergistic increase in serious gastrointestinal bleeding risk (boxed warning); monitor closely for GI bleeding and avoid unnecessary combination.",
+          "effect_zh": "協同大幅提高嚴重胃腸道出血與潰瘍風險（黑框警語）；須密切監測並避免非必要併用。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor closely / avoid if possible",
+          "sources": [
+            "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "drug.lisinopril",
+          "with_label_en": "ACE inhibitors (lisinopril), ARBs (losartan, valsartan), and diuretics (furosemide, HCTZ)",
+          "with_label_zh": "ACEi（lisinopril）、ARB（losartan、valsartan）與利尿劑（furosemide、HCTZ）",
+          "effect_en": "Blunts antihypertensive/natriuretic response and precipitates acute kidney injury ('triple whammy') in elderly, volume-depleted, or CKD patients; monitor BP and renal function.",
+          "effect_zh": "削弱降壓與利尿作用，且於高齡、脫水或慢性腎病者易引發急性腎損傷（腎臟三重打擊）；須追蹤血壓與腎功能。",
+          "evidence": "pharmacodynamic",
+          "label_recommendation_en": "Monitor renal function and BP",
+          "sources": [
+            "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": null,
+          "with_label_en": "Lithium and methotrexate",
+          "with_label_zh": "鋰鹽（lithium）與甲氨蝶呤（methotrexate）",
+          "effect_en": "NSAIDs reduce renal clearance of lithium and methotrexate, raising risk of severe toxicity; monitor lithium levels and watch for methotrexate hematologic/renal/hepatic toxicity.",
+          "effect_zh": "NSAID 降低鋰鹽與 methotrexate 腎臟排除導致中毒風險上升；須監測血鋰濃度與 methotrexate 毒性。",
+          "evidence": "pharmacokinetic",
+          "label_recommendation_en": "Monitor levels / toxicity",
+          "sources": [
+            "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#DRUG_INTERACTIONS"
+          ]
+        }
+      ],
+      "monitoring_requirements_en": "Use the lowest effective dose for the shortest duration. Monitor blood pressure, renal function (serum creatinine/eGFR), liver transaminases (diclofenac carries higher hepatotoxicity signal among NSAIDs—measure AST/ALT periodically during long-term therapy), CBC, and signs of GI bleeding or cardiovascular events.",
+      "monitoring_note_zh": "採最低有效劑量與最短療程。長期用藥須監測血壓、腎功能（肌酸酐／eGFR）、肝功能轉胺酶（diclofenac 肝毒性訊號在 NSAID 中較顯著）、CBC 及胃腸道出血／心血管警訊。",
+      "renal_considerations_en": "Avoid in advanced renal disease unless benefits outweigh risks; monitor renal function closely in CKD, heart failure, or concomitant RAS-blocker/diuretic therapy.",
+      "hepatic_considerations_en": "Monitor AST/ALT within 4–8 weeks of initiating long-term diclofenac therapy and discontinue immediately if hepatic signs/symptoms or persistent transaminase elevation develop."
     }
   ]
 }
