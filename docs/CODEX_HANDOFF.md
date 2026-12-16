@@ -1,3 +1,9 @@
+## 2026-12-15 — Pharmacology study entry and Claude handoff
+
+```json
+{"branch":"codex/pharm-study","main_base":"56759e87","workspace":"#ws/pharm","browser_checks":16,"card_count":59,"production_data_writes":0,"claude_handoff":"docs/AI_TEAM_HANDOFF.md","pending_drug_ids":["drug.oxycodone","drug.insulin_glargine"]}
+```
+
 ## 2026-12-13 — Return from case knowledge links
 
 ```json

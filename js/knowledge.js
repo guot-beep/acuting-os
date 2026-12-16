@@ -2891,7 +2891,7 @@
 
     pharmHost.innerHTML = `
       <div class="k-toolbar k-toolbar--single">
-        <input type="search" id="pharmFilter" placeholder="${esc(modeText("搜尋藥名、分類、機轉、適應症、記憶法… Search drug, class, mechanism, indication...", "Search drugs, class, mechanism, indications, mnemonics..."))}" class="k-filter" />
+        <input type="search" id="pharmFilter" aria-label="${esc(modeText("搜尋西藥 Search drugs", "Search drugs"))}" data-mode-aria-label data-bilingual-aria-label="搜尋西藥 Search drugs" data-english-aria-label="Search drugs" placeholder="${esc(modeText("搜尋藥名、分類、機轉、適應症、記憶法…", "Search drugs, class, mechanism, indications, mnemonics…"))}" class="k-filter" />
       </div>
       <details class="k-category-drawer">
         <summary>

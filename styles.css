@@ -5420,6 +5420,30 @@ a { color: var(--accent-dark); }
 .k-toolbar--single .k-filter {
   max-width: 52rem;
 }
+.pharm-heading {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+.pharm-study-link {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: .6rem;
+  color: var(--accent-dark);
+  display: inline-flex;
+  font-size: .9rem;
+  font-weight: 650;
+  gap: .4rem;
+  justify-self: start;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  text-decoration: none;
+}
+.pharm-study-link:hover {
+  background: var(--surface-2);
+  text-decoration: underline;
+}
 .k-category-drawer {
   background: rgba(255, 252, 246, 0.92);
   border: 1px solid #e4d8bf;
