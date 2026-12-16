@@ -13,7 +13,13 @@
 |---|---|---|---|
 | P05 | exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8` | ✅ 已落地 `66b404d2` | 見 AI_TEAM_HANDOFF「Package 05 整合」 |
 | **P06** | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | ✅ 已驗收(補登,見下) | B/C/D 落庫;A 只取方劑考綱標記修正;A/E 其餘留 staging |
-| P07 · P07 Batch 2 · P08 | 見下方 🔍 巡檢旗標 | ⏸ 等 Ting 確認授權 | 確認後由 Claude 在此補登派工單,再驗收 |
+| P07 | `antigravity/p07-academic-safety-research-20261216` @ `54fefd67` | 🟡 已授權(補登),SOL 第一輪審查中 | 研究與 staging。Antigravity 依 SOL 意見修正;SOL 驗收後才交 Claude 做架構/安全/整合審核。**未驗收前不合併** |
+| P07 Batch 2 | `antigravity/p07-batch2-safety-research-20261216` @ `4dca96ae` | 🟡 同上 | 同上 |
+| P08 | `antigravity/p08-patient-education-research-20261216` @ `41fcdc04` | 🟡 同上 | 同上(病人衛教;衛教語言獨立於介面語言) |
+
+**P07 / P07 Batch 2 / P08 授權補登(2026-12-16)。** Ting 原話:「正式確認:Package 07、Package 07 Batch 2、Package 08 均為 Ting 授權、SOL 派工的研究及 staging 任務,並非 Antigravity 擅自開工。」「目前 SOL 負責 P07/P08 的第一輪獨立審查,Antigravity 負責修正。Claude 不需要立即重複審查,也不要直接合併未驗收資料。」下方對應的 🔍 巡檢旗標因此結案。
+允許的檔案:各自的 `data/staging/package07*/`、`data/staging/package08/`。禁止:canonical `data/**.json`、`data/generated/**`、UI、scripts。
+**流程(之後的 P09–P11 同樣適用):** SOL 派工 → Antigravity 在獨立分支做 → SOL 第一輪驗收 → Claude 做架構、安全與正式整合審核 → 落庫。新的 Package 編號開工前先在這張表登記。
 
 ---
 
