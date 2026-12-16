@@ -1654,13 +1654,16 @@ function openSearchTarget(kind, data) {
     goToSection("symptomSection");
     requestAnimationFrame(() => {
       const f = document.getElementById("symptomFilter");
-      if (f) { f.value = data.name || ""; f.dispatchEvent(new Event("input", { bubbles: true })); }
+      if (f && data.id) f.dispatchEvent(new CustomEvent("knowledge-select", { detail: data.id }));
+      else if (f) { f.value = data.name || ""; f.dispatchEvent(new Event("input", { bubbles: true })); }
     });
     return;
   }
   if (kind === "comparison") {
     // 鑑別卡樣板的 data-record-id 是 e22b7f9c 才補的(RENDER_COST_2026-09-07 §7-1);時序見 goToSectionAndFlashCard
-    goToSectionAndFlashCard("comparisonSection", data.id);
+    goToSection("comparisonSection");
+    requestAnimationFrame(() => document.getElementById("comparisonFilter")
+      ?.dispatchEvent(new CustomEvent("knowledge-select", { detail: data.id })));
   }
 }
 
