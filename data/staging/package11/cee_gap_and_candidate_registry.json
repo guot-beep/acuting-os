@@ -1,0 +1,109 @@
+{
+  "schema_version": "p11_cee_gap_and_candidate_registry_v1",
+  "package_id": "package11",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "d897565f",
+  "review_status": "REVIEW_ONLY",
+  "source_pending_blockers": [
+    {
+      "id": "CEE_BLK_01",
+      "item": "Official Bastyr Acupuncture Clinic Entry Exam Blueprint & domain weights",
+      "status": "SOURCE_PENDING",
+      "action_needed": "Ting to upload official Bastyr Acupuncture CEE syllabus/blueprint PDF into curriculum/ (not git-committed if proprietary; reference filename + page per D38)."
+    },
+    {
+      "id": "CEE_BLK_02",
+      "item": "SWCS2 Lecture 9–10 original lecture notes",
+      "status": "SOURCE_PENDING",
+      "action_needed": "Carry-over from P07 Track A; do not infer Bastyr course scope without original notes."
+    }
+  ],
+  "source_backed_canonical_enrichment_candidates": [
+    {
+      "candidate_id": "CEE_CAND_01",
+      "target_file": "data/config/point_category_members.json",
+      "gap": "Missing structured keys for Four/Six Command Points, Four Seas (ACPL III.B.4.e + Bastyr Checklist p.1), Window to the Sky (Bastyr Checklist p.1), and Crossing Points.",
+      "proposed_addition": {
+        "four_command": [
+          "ST36",
+          "BL40",
+          "LU7",
+          "LI4"
+        ],
+        "six_command_additional": [
+          "PC6",
+          "GV26"
+        ],
+        "four_seas_candidates": {
+          "sea_of_qi": [
+            "CV17",
+            "GV15",
+            "GV14",
+            "ST9"
+          ],
+          "sea_of_blood": [
+            "BL11",
+            "ST37",
+            "ST39"
+          ],
+          "sea_of_water_and_grain": [
+            "ST30",
+            "ST36"
+          ],
+          "sea_of_marrow": [
+            "GV20",
+            "GV16"
+          ]
+        }
+      },
+      "sources": [
+        "Deadman A Manual of Acupuncture 2nd ed. (NCBAHM ACPL Primary Bibliography)",
+        "CAM 4th ed. (NCBAHM ACPL Primary Bibliography)",
+        "curriculum/acupoints/Wk 8 entry exit 4 seas.pdf",
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1"
+      ],
+      "status": "REVIEW_ONLY_PENDING_CLAUDE_SCHEMA_APPROVAL"
+    },
+    {
+      "candidate_id": "CEE_CAND_02",
+      "target_file": "data/acupoints/extra_points.json",
+      "gap": "Jianqian / Jianneiling (M-UE-48) appears on BOTH Bastyr Competency Checklist p.3 and NCBAHM ACPL 2026 Appendix A p.5, but has no canonical card in extra_points.json.",
+      "sources": [
+        "curriculum/board/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf#p5",
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p3",
+        "Deadman 2nd ed. M-UE-48 Jianqian"
+      ],
+      "status": "REVIEW_ONLY_PENDING_CANONICAL_AUTHORIZATION"
+    },
+    {
+      "candidate_id": "CEE_CAND_02B",
+      "target_file": "data/acupoints/extra_points.json (ex.le3)",
+      "gap": "Canonical card ex.le3 (EX-LE3 百蟲窩) spells pinyin as \"Baizhongwo\" instead of official NCBAHM ACPL Appendix A / Bastyr Checklist spelling \"Baichongwo\".",
+      "sources": [
+        "curriculum/board/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf#p5 (Baichongwo)",
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p3 (Bai Chong Wo)"
+      ],
+      "status": "REVIEW_ONLY_ALIAS_OR_PINYIN_REPAIR"
+    },
+    {
+      "candidate_id": "CEE_CAND_03",
+      "target_file": "data/staging/package11 (future CNT & Emergency Safety canonical module proposal)",
+      "gap": "No dedicated structured JSON for CCAHM CNT 7th ed. clinical safety & needling emergencies (fainting/needle shock, stuck/bent/broken needle, hematoma, pneumothorax, pregnancy/pacemaker/anticoagulant/diabetes precautions — 15% of NCBAHM ACPL Domain II).",
+      "sources": [
+        "CCAHM Clean Needle Technique Manual 7th ed. (2020 — NCBAHM ACPL Primary Bibliography)",
+        "curriculum/board/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf#p1,p6",
+        "Package 08 Rev 3 crit_04 & crit_06"
+      ],
+      "status": "REVIEW_ONLY_PENDING_CLAUDE_SCHEMA_CONTRACT"
+    },
+    {
+      "candidate_id": "CEE_CAND_04",
+      "target_file": "data/acupoints/361.json & data/acupoints/extra_points.json",
+      "gap": "English safety/contraindication parity gap: 361/361 standard 361 points have English safety cautions; 72/72 extra points have cautionsEn.",
+      "sources": [
+        "Measured directly from d897565f canonical files"
+      ],
+      "status": "REVIEW_ONLY_LINKED_TO_P09_LOCALIZATION"
+    }
+  ]
+}

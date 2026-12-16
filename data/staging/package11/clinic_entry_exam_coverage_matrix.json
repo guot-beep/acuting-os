@@ -1,0 +1,929 @@
+{
+  "schema_version": "p11_clinic_entry_exam_coverage_matrix_v1",
+  "package_id": "package11",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "d897565f",
+  "review_status": "REVIEW_ONLY",
+  "official_bastyr_acupuncture_cee_blueprint_status": "SOURCE_PENDING",
+  "official_bastyr_acupuncture_cee_blueprint_note": "No official Bastyr Acupuncture Clinic Entry Exam Blueprint PDF or exam-weighting sheet is present in curriculum/ or data/bastyr/ (workspace holds Bastyr Acupuncture Competency Checklist [Competency+checklist+-+Acupuncture.pdf] and Herbal Clinic Entry Exam Study Guide [Herbal Clinic Entry Exam Study Guide.docx.pdf] only). School-exam weights and passing thresholds remain strictly SOURCE_PENDING; never fabricate or conflate with NCBAHM 2026 ACPL weights.",
+  "three_axis_provenance_policy": {
+    "school_exam_axis": "Bastyr University Acupuncture Competency Checklist + Bastyr acupoint/meridian/SWCS course files + explicit SOURCE_PENDING for missing official Acupuncture CEE Blueprint.",
+    "national_board_axis": "Official NCBAHM 2026 ACPL (effective Sept 1, 2026: Domain I 15%, Domain II 15%, Domain III 40%, Domain IV 30%, Appendix A 28 Extra Points), FOM, and BIO outlines.",
+    "supplementary_study_axis": "AcuTing OS canonical JSON registries (361 standard points, 72 extra points, 20 meridians, 50 SWCS2 physical exams, 511 conditions, 154 symptoms, 151 patterns) and staged research packs."
+  },
+  "summary_denominators": {
+    "required_cee_domains_mapped": 13,
+    "official_bastyr_acupuncture_cee_blueprint_available": false,
+    "standard_acupoints_audited": 361,
+    "extra_points_audited": 72,
+    "channels_audited": 20,
+    "acpl_appendix_a_extra_points_matched": "26/28",
+    "bastyr_competency_extra_points_matched": "25/27",
+    "missing_point_category_keys_in_pcm": 5
+  },
+  "domains_13": [
+    {
+      "domain_number": 1,
+      "domain_id": "cee_01_five_shu_points",
+      "name_en": "Five Shu (Antique / Transporting) Points",
+      "name_zh": "五輸穴（井、滎、輸、經、合）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1 (5 Shu points)",
+          "curriculum/acupoints/5E and 5 Shu points updated.pdf"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.4.a (Five Transporting/Shu/Antique points) & III.B.4.j (Five Elements points) — ACPL_Jan_2026.pdf#p2-p3"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/config/point_category_members.json (five_shu) + data/acupoints/361.json",
+        "board_app_reuse": "curriculum/acupoints/5E and 5 Shu points updated.md"
+      },
+      "coverage_metrics": {
+        "category_registry_present": true,
+        "expected_count": 60,
+        "canonical_present": 60,
+        "missing_canonical_ids": [],
+        "location_zh_populated": 60,
+        "location_en_populated": 60,
+        "needling_zh_or_base_populated": 60,
+        "needling_en_or_base_populated": 60,
+        "safety_caution_any_populated": 60,
+        "safety_en_populated": 60,
+        "coverage_status": "CANONICAL_POINTS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 2,
+      "domain_id": "cee_02_yuan_luo_points",
+      "name_en": "Yuan-Source and Luo-Connecting Points",
+      "name_zh": "原穴與絡穴（含原絡配穴）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1 (Yuan source points; Luo connecting points)",
+          "curriculum/acupoints/Wk 2 Yuan source and luo.pdf"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.4.h (Source Yuan and Connecting Luo points) — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/config/point_category_members.json (membership.yuan=12, membership.luo=15) + data/acupoints/361.json"
+      },
+      "coverage_metrics": {
+        "category_registry_present": true,
+        "yuan_source_12": {
+          "expected_count": 12,
+          "canonical_present": 12,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 12,
+          "location_en_populated": 12,
+          "needling_zh_or_base_populated": 12,
+          "needling_en_or_base_populated": 12,
+          "safety_caution_any_populated": 12,
+          "safety_en_populated": 12
+        },
+        "luo_connecting_15": {
+          "expected_count": 15,
+          "canonical_present": 15,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 15,
+          "location_en_populated": 15,
+          "needling_zh_or_base_populated": 15,
+          "needling_en_or_base_populated": 15,
+          "safety_caution_any_populated": 15,
+          "safety_en_populated": 15
+        },
+        "coverage_status": "CANONICAL_POINTS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 3,
+      "domain_id": "cee_03_xi_cleft_points",
+      "name_en": "Xi-Cleft Points (12 Primary + 4 Extraordinary)",
+      "name_zh": "十六郄穴（十二正經＋陰陽維／蹺脈）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1 (Xi-cleft points)",
+          "curriculum/acupoints/Window to the Sky & Xi-Cleft points.pdf"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.4.k (Xi-Cleft points) — ACPL_Jan_2026.pdf#p3"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/config/point_category_members.json (membership.xi=16) + data/acupoints/361.json"
+      },
+      "coverage_metrics": {
+        "category_registry_present": true,
+        "expected_count": 16,
+        "canonical_present": 16,
+        "missing_canonical_ids": [],
+        "location_zh_populated": 16,
+        "location_en_populated": 16,
+        "needling_zh_or_base_populated": 16,
+        "needling_en_or_base_populated": 16,
+        "safety_caution_any_populated": 16,
+        "safety_en_populated": 16,
+        "coverage_status": "CANONICAL_POINTS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 4,
+      "domain_id": "cee_04_eight_influential_points",
+      "name_en": "Eight Influential (Hui-Meeting) Points",
+      "name_zh": "八會穴（臟、腑、氣、血、筋、脈、骨、髓）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1 (Eight influential points)"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.4.c (Eight Influential points) — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/config/point_category_members.json (membership.influential.*=8) + data/acupoints/361.json"
+      },
+      "coverage_metrics": {
+        "category_registry_present": true,
+        "expected_count": 8,
+        "canonical_present": 8,
+        "missing_canonical_ids": [],
+        "location_zh_populated": 8,
+        "location_en_populated": 8,
+        "needling_zh_or_base_populated": 8,
+        "needling_en_or_base_populated": 8,
+        "safety_caution_any_populated": 8,
+        "safety_en_populated": 8,
+        "coverage_status": "CANONICAL_POINTS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 5,
+      "domain_id": "cee_05_eight_confluent_points",
+      "name_en": "Eight Confluent (Master-Couple Extraordinary Vessel) Points",
+      "name_zh": "八脈交會穴（四對主客配穴）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1 (Eight confluent points)",
+          "curriculum/acupoints/8 confluent p2021.pdf",
+          "curriculum/acupoints/wk 7 8 confluent points.pdf"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.4.d (Eight Confluent points) — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/config/point_category_members.json (membership.confluent=8) + data/acupoints/361.json"
+      },
+      "coverage_metrics": {
+        "category_registry_present": true,
+        "expected_count": 8,
+        "canonical_present": 8,
+        "missing_canonical_ids": [],
+        "location_zh_populated": 8,
+        "location_en_populated": 8,
+        "needling_zh_or_base_populated": 8,
+        "needling_en_or_base_populated": 8,
+        "safety_caution_any_populated": 8,
+        "safety_en_populated": 8,
+        "coverage_status": "CANONICAL_POINTS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 6,
+      "domain_id": "cee_06_front_mu_back_shu",
+      "name_en": "Front-Mu (Alarm) and Back-Shu (Associated) Points",
+      "name_zh": "十二募穴與十二背俞穴（俞募配穴）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1 (Front mu points; Back shu points)"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.4.f (Front-Mu) & III.B.4.g (Back-Shu) — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/config/point_category_members.json (membership.front_mu=12, membership.back_shu=12) + data/acupoints/361.json"
+      },
+      "coverage_metrics": {
+        "category_registry_present": true,
+        "front_mu_12": {
+          "expected_count": 12,
+          "canonical_present": 12,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 12,
+          "location_en_populated": 12,
+          "needling_zh_or_base_populated": 12,
+          "needling_en_or_base_populated": 12,
+          "safety_caution_any_populated": 12,
+          "safety_en_populated": 12
+        },
+        "back_shu_12": {
+          "expected_count": 12,
+          "canonical_present": 12,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 12,
+          "location_en_populated": 12,
+          "needling_zh_or_base_populated": 12,
+          "needling_en_or_base_populated": 12,
+          "safety_caution_any_populated": 12,
+          "safety_en_populated": 12
+        },
+        "coverage_status": "CANONICAL_POINTS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 7,
+      "domain_id": "cee_07_lower_he_sea_points",
+      "name_en": "Lower He-Sea Points of the Six Fu",
+      "name_zh": "六腑下合穴（ST36、ST37、ST39、BL39、BL40、GB34）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/5E and 5 Shu points updated.pdf (Lower He-Sea table)"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.4.a (Transporting/He-Sea & Lower He-Sea clinical application) — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/config/point_category_members.json (membership.lower_he=6) + data/acupoints/361.json"
+      },
+      "coverage_metrics": {
+        "category_registry_present": true,
+        "expected_count": 6,
+        "canonical_present": 6,
+        "missing_canonical_ids": [],
+        "location_zh_populated": 6,
+        "location_en_populated": 6,
+        "needling_zh_or_base_populated": 6,
+        "needling_en_or_base_populated": 6,
+        "safety_caution_any_populated": 6,
+        "safety_en_populated": 6,
+        "coverage_status": "CANONICAL_POINTS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 8,
+      "domain_id": "cee_08_four_command_points",
+      "name_en": "Four (and Six) Command Points",
+      "name_zh": "四總穴（與六總穴：ST36、BL40、LU7、LI4；PC6、GV26）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1 (Command points)"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.1–3 (Actions, indications & classic point combinations) — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "MISSING dedicated key in data/config/point_category_members.json (points exist in 361.json; category registry gap identified!)"
+      },
+      "coverage_metrics": {
+        "category_registry_present": false,
+        "four_command_4": {
+          "expected_count": 4,
+          "canonical_present": 4,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 4,
+          "location_en_populated": 4,
+          "needling_zh_or_base_populated": 4,
+          "needling_en_or_base_populated": 4,
+          "safety_caution_any_populated": 4,
+          "safety_en_populated": 4
+        },
+        "six_command_6": {
+          "expected_count": 6,
+          "canonical_present": 6,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 6,
+          "location_en_populated": 6,
+          "needling_zh_or_base_populated": 6,
+          "needling_en_or_base_populated": 6,
+          "safety_caution_any_populated": 6,
+          "safety_en_populated": 6
+        },
+        "coverage_status": "PARTIAL_POINTS_EXIST_CATEGORY_KEY_MISSING"
+      }
+    },
+    {
+      "domain_number": 9,
+      "domain_id": "cee_09_crossing_points",
+      "name_en": "Crossing (Intersection / Jiao Hui) Points",
+      "name_zh": "交會穴（多經交會關鍵穴位）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/1..14 channel notes & AP Point Book (1).pdf (per-point crossing annotations)"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.3.a (Channel Jing Luo theory & intersections) — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "MISSING structured crossing_points map in data/config/point_category_members.json; prose tags detected on 45/361 points in 361.json"
+      },
+      "coverage_metrics": {
+        "category_registry_present": false,
+        "points_with_crossing_tag_in_361": 45,
+        "coverage_status": "PARTIAL_PROSE_TAGS_ONLY_STRUCTURED_MAP_MISSING"
+      }
+    },
+    {
+      "domain_number": 10,
+      "domain_id": "cee_10_meridian_pathways",
+      "name_en": "Meridian Pathways (12 Primary, 8 Extraordinary, Divergent, Sinew & Luo)",
+      "name_zh": "經絡循行（十二正經、奇經八脈、經別、經筋、絡脈）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/1..14 channel PDFs",
+          "curriculum/acupoints/Divergent, muscle and primary - boards.docx.pdf",
+          "curriculum/acupoints/任脈..陽蹺脈_完整整理.md"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III.B.3.a (Channel theory) & FOM Meridian/Channel Theory — ACPL_Jan_2026.pdf#p2"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/channels/channels_and_charts.json (20 channels: 12 primary + 8 extraordinary)"
+      },
+      "coverage_metrics": {
+        "total_channels": 20,
+        "primary_12_present": 12,
+        "extraordinary_8_present": 8,
+        "pathway_zh_populated": 20,
+        "pathway_en_populated": 20,
+        "divergent_zh_populated": 14,
+        "divergent_en_populated": 20,
+        "muscle_zh_populated": 14,
+        "muscle_en_populated": 20,
+        "luo_channel_en_populated": 20,
+        "coverage_status": "CANONICAL_20_CHANNELS_PRESENT_CEE_WEIGHTS_SOURCE_PENDING"
+      }
+    },
+    {
+      "domain_number": 11,
+      "domain_id": "cee_11_point_location_and_needling_safety",
+      "name_en": "Point Location, Cun Measurement, Needling Depth/Angle & Extra Points",
+      "name_zh": "取穴定位、骨度分寸、針刺深淺角度與奇穴安全",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p3 (27 Extra Points)",
+          "curriculum/acupoints/AP Point Book (1).pdf",
+          "curriculum/acupoints/Techniques 1 & 2 Notes.md",
+          "curriculum/acupoints/Techniques 3 points.pdf"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain I (15%: Point Location on images, cun & landmarks), Domain IV.A (15%: needling angle/depth/precautions), Appendix A (28 Extra Points) — ACPL_Jan_2026.pdf#p1,p3,p5"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/acupoints/361.json (361) + data/acupoints/extra_points.json (72) + point_id_manifest.json (925 total incl. Tung & auricular)"
+      },
+      "coverage_metrics": {
+        "standard_361_audit": {
+          "expected_count": 361,
+          "canonical_present": 361,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 361,
+          "location_en_populated": 361,
+          "needling_zh_or_base_populated": 361,
+          "needling_en_or_base_populated": 361,
+          "safety_caution_any_populated": 361,
+          "safety_en_populated": 361
+        },
+        "extra_72_audit": {
+          "total_extra_points": 72,
+          "location_zh_populated": 72,
+          "location_en_populated": 72,
+          "needling_zh_populated": 72,
+          "needling_en_populated": 72,
+          "cautions_zh_populated": 72,
+          "cautions_en_populated": 72
+        },
+        "acpl_appendix_a_28_matched": "26/28",
+        "acpl_appendix_a_unmatched": [
+          "Jianqian/Jianneiling",
+          "Luozhen"
+        ],
+        "bastyr_checklist_27_matched": "25/27",
+        "bastyr_checklist_27_unmatched": [
+          "Jian Qian",
+          "Luo Zhen"
+        ],
+        "coverage_status": "PARTIAL_EN_SAFETY_FIELDS_AND_JIANQIAN_CARD_GAP"
+      }
+    },
+    {
+      "domain_number": 12,
+      "domain_id": "cee_12_cnt_contraindications_emergencies",
+      "name_en": "Clean Needle Technique (CNT), Contraindications & Emergency Management",
+      "name_zh": "潔針技術（CNT）、針灸禁忌與臨床緊急處置",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1-p2 (room safety, moxa, bleeding, electro-acupuncture)",
+          "curriculum/acupoints/Techniques 1 & 2 Notes.md"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain II (15%: Safety, risk factors pregnancy/pacemaker/anticoagulants/diabetes/hypoglycemia, adverse events burns/pneumothorax/hemorrhage/needle shock/stuck needle, CNT 7th ed., CDC/OSHA) & BIO Universal Precautions — ACPL_Jan_2026.pdf#p1,p6"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "data/acupoints/361.json safety fields + P08 Rev 3 staged safety governance (crit_06 post-acupuncture pneumothorax, crit_04 anticoagulant bleeding, diabetic neuropathy thermal burn guardrails)",
+        "structured_cnt_module_in_canonical": false
+      },
+      "coverage_metrics": {
+        "thoracic_neck_eye_organ_points_audited": {
+          "expected_count": 18,
+          "canonical_present": 18,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 18,
+          "location_en_populated": 18,
+          "needling_zh_or_base_populated": 18,
+          "needling_en_or_base_populated": 18,
+          "safety_caution_any_populated": 18,
+          "safety_en_populated": 18
+        },
+        "pregnancy_forbidden_or_caution_points_audited": {
+          "expected_count": 14,
+          "canonical_present": 14,
+          "missing_canonical_ids": [],
+          "location_zh_populated": 14,
+          "location_en_populated": 14,
+          "needling_zh_or_base_populated": 14,
+          "needling_en_or_base_populated": 14,
+          "safety_caution_any_populated": 14,
+          "safety_en_populated": 14
+        },
+        "dedicated_canonical_cnt_protocol_json": false,
+        "coverage_status": "PARTIAL_HIGH_RISK_POINTS_PRESENT_DEDICATED_CNT_EMERGENCY_MODULE_PENDING"
+      }
+    },
+    {
+      "domain_number": 13,
+      "domain_id": "cee_13_clinical_point_selection_and_ddx",
+      "name_en": "Clinical Point Selection, Pattern Differentiation & Western Red-Flag Differential Diagnosis",
+      "name_zh": "臨床辨證選穴與中西醫鑑別診斷（含 SWCS 1–3）",
+      "school_exam_axis": {
+        "bastyr_official_cee_blueprint_status": "SOURCE_PENDING",
+        "bastyr_verified_curriculum_refs": [
+          "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf#p1-p2 (Point selection theories & Diagnosis frameworks)",
+          "curriculum/acupoints/Point Selection - Channel.pdf",
+          "curriculum/acupoints/Therapeutics Notes Comprehensive (1).pdf",
+          "SWCS 1–3 (SWCS2 Lab 50/50 on main; SWCS2 Lecture 9–10 SOURCE_PENDING)"
+        ]
+      },
+      "national_board_axis": {
+        "ncbahm_2026_outline_refs": [
+          "ACPL Domain III (40%: Treatment Planning & Point Selection), FOM Pattern Differentiation & Diagnosis, BIO Red Flags & Physical Exam — ACPL_Jan_2026.pdf#p1-p3"
+        ]
+      },
+      "supplementary_study_axis": {
+        "canonical_registry": "511 conditions + 154 symptoms + 151 patterns + 50 SWCS2 physical exams + 43 pattern comparisons"
+      },
+      "coverage_metrics": {
+        "conditions_canonical": 511,
+        "symptoms_canonical": 154,
+        "patterns_canonical": 151,
+        "swcs2_physical_exams_canonical": 50,
+        "pattern_comparisons_canonical": 43,
+        "additional_checklist_categories_missing_in_pcm": [
+          "four_seas (四海)",
+          "window_to_sky (天窗穴)",
+          "tonification_sedation (母子補瀉穴)"
+        ],
+        "coverage_status": "SUBSTANTIAL_CANONICAL_FOUNDATION_CEE_BLUEPRINT_SOURCE_PENDING"
+      }
+    }
+  ],
+  "extra_point_crosswalk": {
+    "acpl_2026_appendix_a_28": [
+      {
+        "official_acpl_name": "Anmian",
+        "matched": true,
+        "canonical_id": "ex.hn16",
+        "name_zh": "安眠",
+        "pinyin": "Anmian"
+      },
+      {
+        "official_acpl_name": "Bafeng",
+        "matched": true,
+        "canonical_id": "ex.le10",
+        "name_zh": "八風",
+        "pinyin": "Bafeng"
+      },
+      {
+        "official_acpl_name": "Baichongwo",
+        "matched": true,
+        "canonical_id": "ex.le3",
+        "name_zh": "百蟲窩",
+        "pinyin": "Baizhongwo",
+        "note": "Canonical card ex.le3 (百蟲窩) currently spells pinyin as \"Baizhongwo\" — pinyin alias/correction candidate logged."
+      },
+      {
+        "official_acpl_name": "Bailao",
+        "matched": true,
+        "canonical_id": "ex.hn15",
+        "name_zh": "頸百勞",
+        "pinyin": "Jingbailao",
+        "note": "Canonical card ex.hn15 (頸百勞 / Jingbailao)."
+      },
+      {
+        "official_acpl_name": "Baxie",
+        "matched": true,
+        "canonical_id": "ex.ue9",
+        "name_zh": "八邪",
+        "pinyin": "Baxie"
+      },
+      {
+        "official_acpl_name": "Bitong",
+        "matched": true,
+        "canonical_id": "ex.hn8",
+        "name_zh": "上迎香",
+        "pinyin": "Shangyingxiang",
+        "note": "Canonical card ex.hn8 (上迎香 / Shangyingxiang, alias Bitong)."
+      },
+      {
+        "official_acpl_name": "Dannangxue",
+        "matched": true,
+        "canonical_id": "ex.le6",
+        "name_zh": "膽囊穴",
+        "pinyin": "Dannangxue"
+      },
+      {
+        "official_acpl_name": "Dingchuan",
+        "matched": true,
+        "canonical_id": "ex.b1",
+        "name_zh": "定喘",
+        "pinyin": "Dingchuan"
+      },
+      {
+        "official_acpl_name": "Erbai",
+        "matched": true,
+        "canonical_id": "ex.ue2",
+        "name_zh": "二白",
+        "pinyin": "Erbai"
+      },
+      {
+        "official_acpl_name": "Erjian",
+        "matched": true,
+        "canonical_id": "ex.hn6",
+        "name_zh": "耳尖",
+        "pinyin": "Erjian"
+      },
+      {
+        "official_acpl_name": "Heding",
+        "matched": true,
+        "canonical_id": "ex.le2",
+        "name_zh": "鶴頂",
+        "pinyin": "Heding"
+      },
+      {
+        "official_acpl_name": "Huatuojiaji",
+        "matched": true,
+        "canonical_id": "ex.b2",
+        "name_zh": "華佗夾脊",
+        "pinyin": "Huatuojiaji"
+      },
+      {
+        "official_acpl_name": "Jianqian/Jianneiling",
+        "matched": false,
+        "canonical_id": null,
+        "note": "CONFIRMED MISSING CARD: M-UE-48 Jianqian / Jianneiling (肩前／肩內陵) has no canonical card in extra_points.json; do NOT conflate with LI15."
+      },
+      {
+        "official_acpl_name": "Lanweixue",
+        "matched": true,
+        "canonical_id": "ex.le7",
+        "name_zh": "闌尾穴",
+        "pinyin": "Lanweixue"
+      },
+      {
+        "official_acpl_name": "Luozhen",
+        "matched": false,
+        "canonical_id": null
+      },
+      {
+        "official_acpl_name": "Pigen",
+        "matched": true,
+        "canonical_id": "ex.b4",
+        "name_zh": "痞根",
+        "pinyin": "Pigen"
+      },
+      {
+        "official_acpl_name": "Shiqizhuixue/Shiqizhuixia",
+        "matched": true,
+        "canonical_id": "ex.b8",
+        "name_zh": "十七椎",
+        "pinyin": "Shiqizhui",
+        "note": "Canonical card ex.b8 (十七椎 / Shiqizhui)."
+      },
+      {
+        "official_acpl_name": "Shixuan",
+        "matched": true,
+        "canonical_id": "ex.ue11",
+        "name_zh": "十宣",
+        "pinyin": "Shixuan"
+      },
+      {
+        "official_acpl_name": "Sifeng",
+        "matched": true,
+        "canonical_id": "ex.ue10",
+        "name_zh": "四縫",
+        "pinyin": "Sifeng"
+      },
+      {
+        "official_acpl_name": "Sishencong",
+        "matched": true,
+        "canonical_id": "ex.hn1",
+        "name_zh": "四神聰",
+        "pinyin": "Sishencong"
+      },
+      {
+        "official_acpl_name": "Taiyang",
+        "matched": true,
+        "canonical_id": "ex.hn5",
+        "name_zh": "太陽",
+        "pinyin": "Taiyang"
+      },
+      {
+        "official_acpl_name": "Tituo",
+        "matched": true,
+        "canonical_id": "ex.ca2",
+        "name_zh": "提托",
+        "pinyin": "Tituo"
+      },
+      {
+        "official_acpl_name": "Xiyan/Neixiyan",
+        "matched": true,
+        "canonical_id": "ex.le4",
+        "name_zh": "內膝眼",
+        "pinyin": "Neixiyan"
+      },
+      {
+        "official_acpl_name": "Yaotongxue",
+        "matched": true,
+        "canonical_id": "ex.ue7",
+        "name_zh": "腰痛點",
+        "pinyin": "Yaotongxue"
+      },
+      {
+        "official_acpl_name": "Yaoyan",
+        "matched": true,
+        "canonical_id": "ex.b7",
+        "name_zh": "腰眼",
+        "pinyin": "Yaoyan"
+      },
+      {
+        "official_acpl_name": "Yintang",
+        "matched": true,
+        "canonical_id": "ex.hn3",
+        "name_zh": "印堂",
+        "pinyin": "Yintang"
+      },
+      {
+        "official_acpl_name": "Yuyao",
+        "matched": true,
+        "canonical_id": "ex.hn4",
+        "name_zh": "魚腰",
+        "pinyin": "Yuyao"
+      },
+      {
+        "official_acpl_name": "Zigong",
+        "matched": true,
+        "canonical_id": "ex.ca1",
+        "name_zh": "子宮",
+        "pinyin": "Zigong"
+      }
+    ],
+    "bastyr_competency_checklist_27": [
+      {
+        "bastyr_checklist_name": "An Mian",
+        "matched": true,
+        "canonical_id": "ex.hn16",
+        "name_zh": "安眠",
+        "pinyin": "Anmian"
+      },
+      {
+        "bastyr_checklist_name": "Ba Feng",
+        "matched": true,
+        "canonical_id": "ex.le10",
+        "name_zh": "八風",
+        "pinyin": "Bafeng"
+      },
+      {
+        "bastyr_checklist_name": "Bai Chong Wo",
+        "matched": true,
+        "canonical_id": "ex.le3",
+        "name_zh": "百蟲窩",
+        "pinyin": "Baizhongwo",
+        "note": "Canonical card ex.le3 (百蟲窩) currently spells pinyin as \"Baizhongwo\" — pinyin alias/correction candidate logged."
+      },
+      {
+        "bastyr_checklist_name": "Bai Lao",
+        "matched": true,
+        "canonical_id": "ex.hn15",
+        "name_zh": "頸百勞",
+        "pinyin": "Jingbailao",
+        "note": "Canonical card ex.hn15 (頸百勞 / Jingbailao)."
+      },
+      {
+        "bastyr_checklist_name": "Ba Xie",
+        "matched": true,
+        "canonical_id": "ex.ue9",
+        "name_zh": "八邪",
+        "pinyin": "Baxie"
+      },
+      {
+        "bastyr_checklist_name": "Bi Tong",
+        "matched": true,
+        "canonical_id": "ex.hn8",
+        "name_zh": "上迎香",
+        "pinyin": "Shangyingxiang",
+        "note": "Canonical card ex.hn8 (上迎香 / Shangyingxiang, alias Bitong)."
+      },
+      {
+        "bastyr_checklist_name": "DanNangXue",
+        "matched": true,
+        "canonical_id": "ex.le6",
+        "name_zh": "膽囊穴",
+        "pinyin": "Dannangxue"
+      },
+      {
+        "bastyr_checklist_name": "Ding Chuan",
+        "matched": true,
+        "canonical_id": "ex.b1",
+        "name_zh": "定喘",
+        "pinyin": "Dingchuan"
+      },
+      {
+        "bastyr_checklist_name": "Er Bai",
+        "matched": true,
+        "canonical_id": "ex.ue2",
+        "name_zh": "二白",
+        "pinyin": "Erbai"
+      },
+      {
+        "bastyr_checklist_name": "Er Jian",
+        "matched": true,
+        "canonical_id": "ex.hn6",
+        "name_zh": "耳尖",
+        "pinyin": "Erjian"
+      },
+      {
+        "bastyr_checklist_name": "He Ding",
+        "matched": true,
+        "canonical_id": "ex.le2",
+        "name_zh": "鶴頂",
+        "pinyin": "Heding"
+      },
+      {
+        "bastyr_checklist_name": "Hua Tuo Jia ji",
+        "matched": true,
+        "canonical_id": "ex.b2",
+        "name_zh": "華佗夾脊",
+        "pinyin": "Huatuojiaji"
+      },
+      {
+        "bastyr_checklist_name": "Jian Qian",
+        "matched": false,
+        "canonical_id": null,
+        "note": "CONFIRMED MISSING CARD: M-UE-48 Jianqian / Jianneiling (肩前／肩內陵) has no canonical card in extra_points.json; do NOT conflate with LI15."
+      },
+      {
+        "bastyr_checklist_name": "Lan Wei Xue",
+        "matched": true,
+        "canonical_id": "ex.le7",
+        "name_zh": "闌尾穴",
+        "pinyin": "Lanweixue"
+      },
+      {
+        "bastyr_checklist_name": "Luo Zhen",
+        "matched": false,
+        "canonical_id": null
+      },
+      {
+        "bastyr_checklist_name": "Pi Gen",
+        "matched": true,
+        "canonical_id": "ex.b4",
+        "name_zh": "痞根",
+        "pinyin": "Pigen"
+      },
+      {
+        "bastyr_checklist_name": "Shi Qi Zhui Xia",
+        "matched": true,
+        "canonical_id": "ex.b8",
+        "name_zh": "十七椎",
+        "pinyin": "Shiqizhui",
+        "note": "Canonical card ex.b8 (十七椎 / Shiqizhui)."
+      },
+      {
+        "bastyr_checklist_name": "Si Feng",
+        "matched": true,
+        "canonical_id": "ex.ue10",
+        "name_zh": "四縫",
+        "pinyin": "Sifeng"
+      },
+      {
+        "bastyr_checklist_name": "Si Shen Cong",
+        "matched": true,
+        "canonical_id": "ex.hn1",
+        "name_zh": "四神聰",
+        "pinyin": "Sishencong"
+      },
+      {
+        "bastyr_checklist_name": "Tai Yang",
+        "matched": true,
+        "canonical_id": "ex.hn5",
+        "name_zh": "太陽",
+        "pinyin": "Taiyang"
+      },
+      {
+        "bastyr_checklist_name": "Wei Guan Xia Shu",
+        "matched": true,
+        "canonical_id": "ex.b3",
+        "name_zh": "胃脘下俞（胰俞）",
+        "pinyin": "Weiwanxiashu",
+        "note": "Canonical card ex.b3 (胃脘下俞 / Weiwanxiashu; Bastyr checklist writes Wei Guan Xia Shu)."
+      },
+      {
+        "bastyr_checklist_name": "Xi Yan",
+        "matched": true,
+        "canonical_id": "ex.le5",
+        "name_zh": "膝眼（雙側膝眼）",
+        "pinyin": "Xiyan"
+      },
+      {
+        "bastyr_checklist_name": "Yao Tong Xue",
+        "matched": true,
+        "canonical_id": "ex.ue7",
+        "name_zh": "腰痛點",
+        "pinyin": "Yaotongxue"
+      },
+      {
+        "bastyr_checklist_name": "Yao Yan",
+        "matched": true,
+        "canonical_id": "ex.b7",
+        "name_zh": "腰眼",
+        "pinyin": "Yaoyan"
+      },
+      {
+        "bastyr_checklist_name": "Yin Tang",
+        "matched": true,
+        "canonical_id": "ex.hn3",
+        "name_zh": "印堂",
+        "pinyin": "Yintang"
+      },
+      {
+        "bastyr_checklist_name": "Yu Yao",
+        "matched": true,
+        "canonical_id": "ex.hn4",
+        "name_zh": "魚腰",
+        "pinyin": "Yuyao"
+      },
+      {
+        "bastyr_checklist_name": "Zi Gong Xue",
+        "matched": true,
+        "canonical_id": "ex.ca1",
+        "name_zh": "子宮",
+        "pinyin": "Zigong"
+      }
+    ]
+  }
+}

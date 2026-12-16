@@ -1,0 +1,45 @@
+{
+  "schema_version": "p11_master_manifest_v1",
+  "package_id": "package11",
+  "content_version": "1.0.0",
+  "title": "AcuTing OS Package 11 — Clinic Entry Exam Knowledge Coverage Matrix (3-Axis Provenance)",
+  "dispatch": "Ting Accelerated Workstream D -> Antigravity (2026-12-16)",
+  "branch": "antigravity/p11-clinic-entry-exam-matrix-20261216",
+  "base_main_commit": "d897565f",
+  "generated_at": "2026-12-16",
+  "review_status": "REVIEW_ONLY",
+  "authorization_status": "Research coverage matrix, gap audit, and source-backed candidates ONLY. Official Bastyr Acupuncture CEE Blueprint honestly marked SOURCE_PENDING; zero canonical, UI, or handoff edits.",
+  "deliverables": [
+    {
+      "file": "data/staging/package11/clinic_entry_exam_coverage_matrix.json",
+      "bytes": 34184,
+      "sha256": "005ecd6fc846c79271b8b2de775517796f05b32dc8e063c83cad92f1e5edfde5"
+    },
+    {
+      "file": "data/staging/package11/cee_gap_and_candidate_registry.json",
+      "bytes": 4531,
+      "sha256": "a25063b0d72e1ecacc047231b873583627d86434a182119b2c18baf6a27d4dec"
+    },
+    {
+      "file": "data/staging/package11/run_cee_matrix_tests.mjs",
+      "bytes": 2436,
+      "sha256": "2e18698c5f1f192834895580b6d8a3f9bb5d2f10bd3b8df7f40cae0b8506378f",
+      "command": "node data/staging/package11/run_cee_matrix_tests.mjs"
+    }
+  ],
+  "measured_denominators": {
+    "required_cee_domains_mapped": 13,
+    "official_bastyr_acupuncture_cee_blueprint_available": false,
+    "standard_acupoints_audited": 361,
+    "extra_points_audited": 72,
+    "channels_audited": 20,
+    "acpl_appendix_a_extra_points_matched": "26/28",
+    "bastyr_competency_extra_points_matched": "25/27",
+    "missing_point_category_keys_in_pcm": 5
+  },
+  "acceptance_tests": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  }
+}
