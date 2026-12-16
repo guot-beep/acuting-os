@@ -1,3 +1,38 @@
+# 2026-12-16 — Package 05 整合:理學檢查 9 → 50、西藥 59 → 65(RxNorm 修 11)、病症卡 26 張加深 + 69 張樣板封存
+
+Ting:「審核最新三條成果分支 … 建立 PR、執行正式 CI … 依既有授權流程合併及部署」。
+**MEASURED TREE: claude/p05-integration-2026-12-16(基底 main @ 6da5c167,另併入 main 34fbb276 巡檢旗標)**
+
+合併的三條(各自 tip 全數在內,其餘舊分支已被這三條涵蓋,不重複合併):
+`antigravity/p05-swcs2-exams-50-20261216` @ d5e93161 · `antigravity/p05-pharm-expansion-20261216` @ aee2669b(含 Codex PR #137 `3ea0e851`)·
+`antigravity/p05-clinical-expansion-20261216` @ 5a6a44d8(整合途中又推上一筆「補 10 張空卡」,已一併審)。
+
+| 模組 | main → 本分支 | 逐筆比對(record id 為鍵) |
+|---|---|---|
+| 理學檢查 clinicalExams | 9 → 50 | 新增 41、刪 0、改 0;50 張同一組欄位;引用的 67 個來源全部登錄在 sources 表 |
+| 西藥 pharmDrugs | 59 → 65 | 新增 6(oxycodone、insulin glargine、valsartan、simvastatin、fluoxetine、diclofenac)、改 24、欄位變短 0 |
+| 西藥分類 / 標的 | 48 → 50 / 38 → 40 | 只新增 |
+| 病症 conditionCanon | 508 → 508 | 改 94:內容加深 26、只封存樣板 68;欄位被刪 138 筆全數搬進 import_artifacts(原文保留) |
+| TDIS | 160 → 160 | 改 4、變短 0 |
+| 症狀 | 124 → 124 | 改 1(sym.facial_deviation 補 field_sources + 中風分診字句) |
+
+**核對過的(不是只看驗證器)**
+- RxNorm:17 個新/改 RxCUI 逐一查 NIH RxNav,全部名稱相符(IN;carbidopa/levodopa 為 MIN)。原本 main 上的錯:losartan 掛 heparin 的 5224、lisinopril 掛 lithium 的 6448、estradiol 掛 estradiol valerate(PIN)。
+- 病症樣板:被移除的 tcm_patterns / herb_formulas 在 69 張卡上只有 1 種值(八珍湯/補中益氣湯 + 固定穴方),逐字相同、無來源 → 依 §3.5.5 封存是對的。
+- 中風字句:`clinical-safety-a1-p12` 的面癱中風分診改寫與本分支版本安全訊息一致(突發顏面無力 → 疑似中風 → 立即 911;前額是否受累不能排除中風),本分支版本另帶 CDC + PubMed 來源;其五十肩連結本分支已有 → 該分支不需合併。
+- 理學檢查引句:新增 41 張卡的 181 句英文引句,179 句引 PubMed/StatPearls,逐句比對 Europe PMC 摘要:逐字 127、只差標點或重音 50、部分改寫 2、**找不到 0**;另 2 句引 CDC 未比對。
+- 真瀏覽器(隔離 port 8697):西藥頁 65 張卡、詳情開得起來、黑框警告與交互作用都在;理學檢查由主訴推得到 30/50 張(腰痛 → slump/SLR/反射;膝、肩各自的新檢查);病症頁 508 張。
+
+**修掉的(修 bug,`5275ff21`)**
+1. 卡上「這張卡有 N 個欄位是空的」提示的標籤表缺 `tcm_patterns`,`LABEL[...] || fieldOf(a)` 把欄位名印在卡上 —— main 上原本 4 張(臀位、妊娠劇吐、黃體期不足、IVF 輔助),Package 05 後會變 73 張 → 補「辨證分型」。
+2. Package 05 這批 138 筆封存理由夾著 `import_artifacts`、`field_sources.herb_formulas`、`unsupported_as_universal_protocol` → 改寫成讀者語言;封存原文 text 一字未動;138 筆原理由逐筆保留於 `data/audits/p05_archive_reason_reader_rewrite_2026-12-16.json`。修正後瀏覽器量測:有「被移出」提示的病症卡 105 張,提示裡仍出現這類字樣的 9 張,9 張全是 8/11–8/12 的舊理由(不在本批範圍);Package 05 的 69 張 0 張。
+
+**本機 CI**:green job 只有 `test-pharm-source-integrity-negative-cases.js` 紅 —— Windows 寫檔鎖(`UNKNOWN open drugs.json`),該測試會改真實資料檔、鎖住時連 finally 還原也失敗,兩次都留下被改的 `medlineplus_verified_links.json` / `drugs.json`,已 `git checkout` 還原;Linux 上的正式 CI 為準。ratchet 只有 `sudo apt install pdftotext` 本機不能跑。
+
+**還開著的**
+- 理學檢查 50 張中 20 張由主訴推不到(其中 15 張新):它們支持的病症沒有登錄症狀(如網球肘、足底);症狀卡新增那條(肘痛、髖痛、踝足痛、足跟痛)會補一部分。
+- 9 張病症卡的舊封存理由(8/11–8/12)仍有欄位名;`validate-card-text-audience` 只掃藥對學習提示,沒掃病症封存理由。
+- 新增症狀卡 30 張(五組草稿)在 Package 05 之後續做。
 # 2026-12-16 — 修 bug:症狀頁中英並列 + 安全審查上畫面(Ting:「這個沒有中英文」)
 
 **MEASURED TREE: claude/symptom-bilingual-2026-12-16(基底 main @ a3827477)**

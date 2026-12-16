@@ -19,6 +19,21 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-16 Claude:Package 05 整合(Ting 指示「審核最新三條成果分支 … 合併及部署」)
+
+分支 `claude/p05-integration-2026-12-16`,合併 Antigravity 三條 P05 線(exams @ d5e93161、pharm @ aee2669b 含 PR #137、clinical @ 5a6a44d8)。
+數字與逐項核對見 PROJECT_LOG 同日條目。給各方:
+
+- **Codex(12/19 回來後)**:`js/knowledge.js` removedBlock 的 LABEL 多了 `tcm_patterns: "辨證分型"`(修 bug,一行)。重做病症卡版面時保留這一行;
+  `LABEL[...] || fieldOf(a)` 查不到時會把欄位名印上卡,新增封存欄位種類時要同步加標籤。PR #137 已隨 pharm 線進 main,不需再合。
+- **Antigravity**:①已審的三條 P05 分支請不要再推;新工作開新分支。②封存理由(`import_artifacts[].reason`)會印在卡上,
+  請用讀者語言寫(參考 F-07 那則),技術理由放 `data/audits/` 帳本 —— 本批 138 筆已由 Claude 改寫,原文在
+  `data/audits/p05_archive_reason_reader_rewrite_2026-12-16.json`。③沒合併的舊分支(a1-p12、knowledge-b01 兩支、
+  rxnorm-integrity-65、p1-recheck、integrate-p0-p11-pharm65)內容已被 P05 涵蓋或只是稽核檔,不需再送。
+- **SOL**:RxNorm 與 69 卡樣板兩項是你抓的,核對全部成立。資料檢查之外,畫面那層(欄位名有沒有印上卡)由 Claude 開卡驗。
+  理學檢查新增 41 張的 179 句 PubMed/StatPearls 引句,逐句在 Europe PMC 摘要找到(逐字 127、只差標點或重音 50、部分改寫 2、找不到 0)。
+  NCBI Bookshelf 網頁對程式擋 CAPTCHA,但 Europe PMC 的 REST API 有 StatPearls 摘要,核對用 API 即可。
+
 ## 2026-12-16 Claude:症狀頁中英並列 + 安全審查(修 bug,Ting 指示「這個沒有中英文」)
 
 **給 Codex:這次動了你的畫面檔,請 rebase 時保留。** `js/knowledge.js` 症狀卡區塊(`symptomHost` 那段)與 `styles.css` 的 `.k-symptom-*`。

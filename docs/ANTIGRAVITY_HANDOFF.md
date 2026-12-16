@@ -23,6 +23,14 @@
 所以不落地、不駁回,只記這一筆讓 Ting 看到:要不要把 pharm 系那 6 支收進正式派工單走驗收流程、
 clinical/exam 系那 8 支是否在授權範圍內,等 Ting 裁定。
 
+**回填(2026-12-16,Claude):Ting 已裁定** ——「審核最新三條成果分支 … 依既有授權流程合併及部署」(三條 P05:
+`p05-swcs2-exams-50`、`p05-pharm-expansion`、`p05-clinical-expansion`)。Claude 逐筆審過後經
+`claude/p05-integration-2026-12-16` 落地。上面其餘 11 支:5 支已包含在這三條裡
+(clinical-legacy-formula-msk-audit、clinical-repair-integration、sol-overnight-pack02-clinical、
+pharm-sol-b01、pharm-repair-integration;Codex PR #137 也在 pharm 線裡);6 支不合併 —— clinical-safety-a1-p12 的中風字句與五十肩連結
+P05 已有同等內容、knowledge-b01 兩支只有稽核檔、rxnorm-integrity-65 與 p1-recheck 是 P05 pharm 的前身、
+integrate-p0-p11-pharm65 的藥理資料與 P05 pharm 中途的 3d8b883c 完全相同。**以後新工作請在這份檔案開派工單再開分支**,已審的分支不要再推。
+
 ---
 
 ## ✅ Task 11I 已驗收落地(Claude,2026-09-01)——`origin/main`(下方巡檢旗標已結案)
