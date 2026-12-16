@@ -1625,7 +1625,10 @@
     const showGranule = (record.composition || []).some(
       (i) => usableText(i.granule_reference_g) || usableText(i.granule_dose_g));
     const composition = (record.composition || []).map((item) => {
-      const herb = (item.pinyin && herbByPinyin.get(normalizeKey(item.pinyin))) || (item.herb_zh && herbByNameZh.get(usableText(item.herb_zh))) || (item.herbZh && herbByNameZh.get(usableText(item.herbZh)));
+      /* herb_id 先(2026-12-15):組成表的 herb_id 是結構化的身分,名字比對只是退路。
+         只認名字時,製附子/制附子(herb.fu_zi,卡名「附子」)這類炮製寫法連不到卡,
+         沙參、茜草根、旱蓮草還會連到已退役的卡。實測 1653 列:連到卡 1512 → 1652。 */
+      const herb = (item.herb_id && herbById.get(item.herb_id)) || (item.pinyin && herbByPinyin.get(normalizeKey(item.pinyin))) || (item.herb_zh && herbByNameZh.get(usableText(item.herb_zh))) || (item.herbZh && herbByNameZh.get(usableText(item.herbZh)));
       const label = [usableText(item.herb_zh), usableText(item.pinyin), usableText(item.herb_en)].filter(Boolean).join(" • ") || "Composition item pending";
       const role = [usableText(item.role_zh), usableText(item.role_en)].filter(Boolean).join(" • ");
       // 原典用量 dropped from the table on Ting's call (「原典用量不用，全部

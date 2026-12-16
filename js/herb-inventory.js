@@ -234,6 +234,27 @@
     d.products[i] = normalize({ schema: SCHEMA, products: [next] }).products[0];
     return d;
   }
+  // 品項 → 知識庫卡的 id(建立、編輯、畫面連結共用這一支)。
+  // 1. 中文全名或卡上的中文別名完全相同;2. 英文名等於卡的拼音或英文名(都沿用舊規則)。
+  // 3. 都對不到、而且是方劑:兩邊各拿掉結尾一個劑型字(丸湯膠散丹飲膏)再比,只有剛好一張卡對得上才連
+  //    (Ting 2026-12-15:同一個方做成丸、湯、膠,算同一張卡 —— 龜鹿二仙丸 → 龜鹿二仙膠、獨活寄生丸 → 獨活寄生湯)。
+  //    對到兩張以上就不連:寧可沒連,不要連錯。退役卡(review_status deprecated)不收。全名先比,所以腎氣丸、濟生腎氣丸不會互搶。
+  const FORM_SUFFIX = /[丸湯膠散丹飲膏]$/;
+  function matchKnowledgeId(records, kind, nameZh, nameEn) {
+    const recs = (Array.isArray(records) ? records : []).filter((r) => r && r.id);
+    const zh = str(nameZh).trim(), en = str(nameEn).trim().toLowerCase();
+    const exact = zh && (recs.find((r) => r.name_zh === zh) ||
+      recs.find((r) => r.review_status !== "deprecated" && Array.isArray(r.aliases_zh) && r.aliases_zh.some((a) => str(a).trim() === zh)));
+    if (exact) return exact.id;
+    const byEn = en && recs.find((r) => str(r.pinyin).toLowerCase() === en || str(r.name_en).toLowerCase() === en);
+    if (byEn) return byEn.id;
+    if (kind !== "formula" || !zh) return "";
+    const base = (s) => s.replace(FORM_SUFFIX, "");
+    const want = base(zh);
+    if (want.length < 2) return "";
+    const hits = recs.filter((r) => r.review_status !== "deprecated" && str(r.name_zh).trim() && base(str(r.name_zh).trim()) === want);
+    return hits.length === 1 ? hits[0].id : "";
+  }
   // 批次:批號、效期、購買日、價格、地點、開封日可改;克數不能改(克數錯了用盤點調整,帳才對得起來)
   const LOT_EDITABLE = ["lotNo", "expiry", "purchaseDate", "price", "place", "openedDate"];
   function editLot(data, id, patch) {
@@ -482,7 +503,7 @@
     emptyData, normalize, isoOf, addDays, addMonths, daysBetween,
     lotRemaining, costPerGram, lotsOf, fefo, isExpired, usableG, isISODate, shelfMonths, usageTxns, usageG, stats,
     receiveLot, use, adjust, prescribe, rxTotal, rxCost, groupRx, conditionSummary, shoppingList, frequentLowEmail,
-    editProduct, editLot, voidRx, parseBulk, applyBulk, bulkDate,
+    editProduct, editLot, voidRx, parseBulk, applyBulk, bulkDate, matchKnowledgeId,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingHerbInventory = api;

@@ -246,6 +246,34 @@ console.log("撤銷的方不算用量(各個時間窗都一樣)");
   check("撤銷後不再算「最後一次使用」(久未使用從購買日算)", () => H.stats(V, V.products[0], T).lastUse === "");
 }
 
+// ── 品項 → 知識庫卡(Ting 2026-12-15:同一個方的丸、湯、膠算同一張卡)──
+// 卡片是虛構的小清單,但名字照真實會撞的情況排:散、丹本身就是卡名的一部分;腎氣丸與濟生腎氣丸兩張都在。
+{
+  const F = [
+    { id: "f.glexj", name_zh: "龜鹿二仙膠" }, { id: "f.dhjst", name_zh: "獨活寄生湯" },
+    { id: "f.sqw", name_zh: "腎氣丸" }, { id: "f.jssqw", name_zh: "濟生腎氣丸" },
+    { id: "f.xys", name_zh: "逍遙散" }, { id: "f.jwxys", name_zh: "加味逍遙散" },
+    { id: "f.twbxd", name_zh: "天王補心丹" }, { id: "f.xyis", name_zh: "辛夷散" },
+    { id: "f.lzw", name_zh: "理中丸" }, { id: "f.lzt", name_zh: "理中湯" },
+    { id: "f.old", name_zh: "舊方湯", review_status: "deprecated" }, { id: "f.alias", name_zh: "某某湯", aliases_zh: ["別名丸"] },
+    { id: "f.en", name_zh: "英文方", pinyin: "Ying Wen Fang" },
+  ];
+  const M = (zh, en, kind) => H.matchKnowledgeId(F, kind || "formula", zh, en || "");
+  check("全名先比:龜鹿二仙膠 → 龜鹿二仙膠卡", () => M("龜鹿二仙膠") === "f.glexj");
+  check("丸對到膠:龜鹿二仙丸 → 龜鹿二仙膠卡", () => M("龜鹿二仙丸") === "f.glexj");
+  check("丸對到湯:獨活寄生丸 → 獨活寄生湯卡", () => M("獨活寄生丸") === "f.dhjst");
+  check("全名先比,不互搶:腎氣丸 → 腎氣丸、濟生腎氣丸 → 濟生腎氣丸", () => M("腎氣丸") === "f.sqw" && M("濟生腎氣丸") === "f.jssqw");
+  check("散、丹是卡名的一部分:逍遙丸 → 逍遙散(不是加味逍遙散)、天王補心丸 → 天王補心丹、辛夷散 全名", () => M("逍遙丸") === "f.xys" && M("天王補心丸") === "f.twbxd" && M("辛夷散") === "f.xyis");
+  check("對到兩張以上就不連:理中膠(理中丸、理中湯都對得上)→ 空", () => M("理中膠") === "");
+  check("但全名對得上的照連:理中丸 → 理中丸卡", () => M("理中丸") === "f.lzw");
+  check("退役卡不收:舊方丸 → 空", () => M("舊方丸") === "");
+  check("卡上的中文別名算全名:別名丸 → 某某湯卡", () => M("別名丸") === "f.alias");
+  check("英文名等於拼音照舊能連", () => M("找不到的名字", "ying wen fang") === "f.en");
+  check("單味藥不拿掉劑型字:中藥品項「龜鹿二仙丸」不會連到方劑卡", () => M("龜鹿二仙丸", "", "single") === "");
+  check("拿掉劑型字後少於兩個字不比:「丸」「湯丸」→ 空", () => M("丸") === "" && M("湯丸") === "");
+  check("沒有名字 → 空,不丟錯", () => M("", "") === "" && H.matchKnowledgeId(null, "formula", "龜鹿二仙丸", "") === "");
+}
+
 // ── 兩台裝置:真的病例服務 + 真的 backend adapter ──
 async function twoDevices() {
   console.log("兩台裝置(真的病例服務 + adapter;另一台寫過就拒絕,不蓋掉對方的帳)");

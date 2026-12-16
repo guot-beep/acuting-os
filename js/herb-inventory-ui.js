@@ -51,7 +51,9 @@
   const originText = (p) => [p.madeIn ? `${p.madeIn}製` : "", p.origin ? `產地 ${p.origin}` : "", p.organic ? "有機" : ""].filter(Boolean).join(" · ");
   function kbLink(p, text) {
     const kind = p.kind === "formula" ? "formula" : "herb";
-    return `<button type="button" class="hi-kb" data-hi-kb="${attr(kind)}|${attr(p.knowledgeId)}" title="打開${kind === "formula" ? "方劑" : "中藥"}卡">${esc(text || (kind === "formula" ? "方劑卡" : "中藥卡"))} ↗</button>`;
+    // 舊品項沒存 knowledgeId(建立時規則還認不得)就現場比對一次:只影響連結,不寫雲端;下次編輯存檔才會存進去
+    const id = p.knowledgeId || (p.nameZh ? findKnowledgeId(p.kind, p.nameZh, p.nameEn) : "");
+    return `<button type="button" class="hi-kb" data-hi-kb="${attr(kind)}|${attr(id)}" title="打開${kind === "formula" ? "方劑" : "中藥"}卡">${esc(text || (kind === "formula" ? "方劑卡" : "中藥卡"))} ↗</button>`;
   }
   function productName(p) {
     return `${p.frequent ? `<span class="hi-star" title="常用">★</span> ` : ""}${esc(p.nameZh)}${p.organic ? ` <span class="hi-pill hi-ok">有機</span>` : ""}
@@ -67,12 +69,10 @@
     if (s.slow) out.push(`<span class="hi-pill">久未使用</span>`);
     return out.join(" ") || `<span class="hi-pill hi-ok">正常</span>`;
   }
-  // 依名稱找知識庫的方劑 / 中藥 id(建立品項時用)
+  // 依名稱找知識庫的方劑 / 中藥 id(建立、編輯品項時用;規則在 H.matchKnowledgeId,真值表測得到)
   function findKnowledgeId(kind, nameZh, nameEn) {
     const recs = (window.ACUTING_KNOWLEDGE && window.ACUTING_KNOWLEDGE[kind === "formula" ? "formulas" : "herbs"] || {}).records || [];
-    const zh = String(nameZh || "").trim(), en = String(nameEn || "").trim().toLowerCase();
-    const hit = recs.find((r) => r.name_zh === zh) || (en ? recs.find((r) => String(r.pinyin || "").toLowerCase() === en || String(r.name_en || "").toLowerCase() === en) : null);
-    return hit ? hit.id : "";
+    return H.matchKnowledgeId(recs, kind, nameZh, nameEn);
   }
 
   // ── 警示條 ──
@@ -483,7 +483,7 @@
       return `<tr><td>${name}</td><td class="num">${r.rxCount}</td><td class="num">${r.patients}</td><td class="num">${gTxt(r.grams)}</td>
         <td class="num">${r.bottles === null ? "—" : r.bottles}</td><td class="num"><b>${r.bottlesToBuy === null ? "—" : r.bottlesToBuy}</b></td><td class="num">${r.bottlesPerYear === null ? "—" : r.bottlesPerYear}</td><td>${notes.join(" ")}</td></tr>`;
     }).join("");
-    const planRows = plan.map((r) => `<tr><td>${r.frequent ? `<span class="hi-star">★</span> ` : ""}${r.knowledgeId ? kbLink({ kind: r.kind, knowledgeId: r.knowledgeId }, r.name) : esc(r.name)} <small class="hi-hint">${esc(r.brand)}</small></td>
+    const planRows = plan.map((r) => `<tr><td>${r.frequent ? `<span class="hi-star">★</span> ` : ""}${r.knowledgeId || findKnowledgeId(r.kind, r.name, r.nameEn) ? kbLink({ kind: r.kind, knowledgeId: r.knowledgeId, nameZh: r.name, nameEn: r.nameEn }, r.name) : esc(r.name)} <small class="hi-hint">${esc(r.brand)}</small></td>
       <td class="num">${fmtG(r.used)}</td><td class="num">${fmtG(r.usable)}</td><td class="num">${r.packageG} g</td><td class="num">${r.bottlesUsed}</td><td class="num"><b>${r.bottlesToBuy}</b></td></tr>`).join("");
     return `<section class="hi-panel rv-head">
       <h3>半年開藥回顧與科中採購建議</h3>
@@ -673,7 +673,7 @@
       if (patch.reorderG !== "") patch.reorderG = Number(patch.reorderG);
       if (patch.openedShelfMonths !== "") patch.openedShelfMonths = Number(patch.openedShelfMonths);
       const old = product(e.target.dataset.hiEpSave);
-      if (patch.nameZh !== old.nameZh || patch.kind !== old.kind) patch.knowledgeId = findKnowledgeId(patch.kind, patch.nameZh, patch.nameEn) || "";
+      if (patch.nameZh !== old.nameZh || patch.kind !== old.kind || !old.knowledgeId) patch.knowledgeId = findKnowledgeId(patch.kind, patch.nameZh, patch.nameEn) || "";
       try { if (commit(H.editProduct(inv, old.id, patch), `已更新 ${patch.nameZh}`)) editingProduct = ""; } catch (err) { msg = { text: err.message, ok: false }; }
       render();
     });
