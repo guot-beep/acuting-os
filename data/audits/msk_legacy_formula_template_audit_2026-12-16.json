@@ -1,0 +1,1248 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "msk_legacy_formula_template_audit_2026-12-16",
+  "date": "2026-12-16",
+  "base_sha": "a3827477949beb244b17d37b96998abd826a7f8d",
+  "branch": "antigravity/clinical-repair-integration-20261216",
+  "canonical_files_mutated": [],
+  "policy": "Audit & candidate disposition only. Zero deletion of original data; zero replacement with another generic template; audit_flag 'unsupported_as_universal_protocol' is an audit label only, not a new canonical enum.",
+  "summary": {
+    "total_repo_cards_with_legacy_3_formula_template": 69,
+    "pain_msk_cohort_audited": 13,
+    "priority_shoulder_neck_back_leg_cards": 9,
+    "additional_pain_msk_cards_included": 4,
+    "cards_with_real_source_for_legacy_trio": 0,
+    "cards_with_verbatim_boilerplate_tcm_patterns_also_detected": 13,
+    "safety_severity_breakdown": {
+      "HIGH": 1,
+      "MEDIUM_HIGH": 3,
+      "MEDIUM": 5,
+      "LOW_MEDIUM": 4
+    },
+    "remaining_non_msk_cards_in_69_cohort": 56
+  },
+  "records": [
+    {
+      "record_id": "cond.chronic_low_back_pain",
+      "name_zh": "慢性下背痛",
+      "name_en": "Chronic Low Back Pain",
+      "category": "pain_msk",
+      "region_group": "back_spine (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.kidney_yang_deficiency",
+            "name_zh": "腎陽虛",
+            "canonical_pattern_formulas": [
+              "formula.jin_gui_shen_qi_wan",
+              "formula.you_gui_wan"
+            ]
+          },
+          {
+            "pattern_id": "pattern.kidney_yin_deficiency",
+            "name_zh": "腎陰虛",
+            "canonical_pattern_formulas": [
+              "formula.liu_wei_di_huang_wan",
+              "formula.zhi_bai_di_huang_wan"
+            ]
+          },
+          {
+            "pattern_id": "pattern.wind_damp_bi",
+            "name_zh": "風寒濕痺",
+            "canonical_pattern_formulas": []
+          },
+          {
+            "pattern_id": "pattern.blood_stasis",
+            "name_zh": "瘀血內阻",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_he_cheng_qi_tang",
+              "formula.shao_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.yao_tong",
+            "name_zh": "腰痛"
+          },
+          {
+            "tdis_id": "tdis.bi_zheng",
+            "name_zh": "痺證"
+          }
+        ],
+        "existing_sources": [
+          "https://cloudtcm.com/disease/tcm/9070",
+          "https://www.ninds.nih.gov/health-information/patient-caregiver-education/fact-sheets/low-back-pain-fact-sheet",
+          "https://medlineplus.gov/backpain.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM",
+        "3_safety_note_zh": "慢性下背痛須排除紅旗（馬尾症候群、惡性腫瘤、壓迫性骨折、感染）；未辨寒濕／濕熱／瘀血／腎虛即套用補氣血三方，可能延誤辨證或使濕熱／實證滯膩。",
+        "3_safety_note_en": "Chronic LBP requires ruling out red flags (cauda equina, malignancy, fracture, infection); applying Qi/Blood tonics without differentiating Cold-Damp/Damp-Heat/Blood Stasis/Kidney Xu risks cloying excess patterns.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "curriculum/conditions/LBP1.md (Bastyr AOM Therapeutics 1, Dr. Liu — Lower Back Pain: Cold-Damp, Damp-Heat, Blood Stasis, Kidney Xu patterns; lists pattern-specific patent herbs Liu Wei Di Huang Wan / Jin Gui Shen Qi Wan for Kidney Xu, NOT the legacy 3-formula trio)",
+          "guidance": "Defer herbal formulas to canonical pattern_library links (pattern.kidney_yang_deficiency -> Jin Gui Shen Qi Wan/You Gui Wan; pattern.kidney_yin_deficiency -> Liu Wei Di Huang Wan/Zhi Bai Di Huang Wan; pattern.blood_stasis -> Blood-invigorating formulas) plus verify Cold-Damp Bi formula from authoritative TCM Internal Medicine textbook before writing any card-level herb list."
+        }
+      }
+    },
+    {
+      "record_id": "cond.acute_lumbar_sprain",
+      "name_zh": "急性腰扭傷",
+      "name_en": "Acute Lumbar Sprain",
+      "category": "pain_msk",
+      "region_group": "back_spine (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.qi_stagnation_blood_stasis",
+            "name_zh": "氣滯血瘀",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang",
+              "formula.wen_jing_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.yao_tong",
+            "name_zh": "腰痛"
+          },
+          {
+            "tdis_id": "tdis.jin_shang",
+            "name_zh": "筋傷"
+          }
+        ],
+        "existing_sources": [
+          "AAOS — Sprains, Strains, and Other Soft-Tissue Injuries: https://orthoinfo.aaos.org/en/diseases--conditions/sprains-strains-and-other-soft-tissue-injuries",
+          "NCCIH/NIH — Low-Back Pain and Complementary Health Approaches: https://www.nccih.nih.gov/health/low-back-pain-and-complementary-health-approaches-what-you-need-to-know",
+          "https://medlineplus.gov/backinjuries.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM_HIGH",
+        "3_safety_note_zh": "急性腰扭傷屬急性外傷性氣滯血瘀，首重排除骨折、內臟損傷與馬尾症候群；以溫補氣血（八珍湯、補中益氣湯）作為首要方劑既不符『活血化瘀、舒筋通絡』治則，亦有實證誤補（閉門留寇）風險。",
+        "3_safety_note_en": "Acute lumbar sprain is acute traumatic Qi/Blood stasis requiring exclusion of fracture, visceral injury, and cauda equina; prescribing Qi/Blood tonics contradicts acute blood-moving/sinew-relaxing principles and risks cloying acute stasis.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "curriculum/conditions/LBP1.md lines 69-101 (Acute Sprain of the LB: emphasizes fracture/organ triage, acupuncture moving Qi/Blood, external Hong Hua You / Yun Nan Bai Yao — NOT the legacy 3-formula trio)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Keep card primarily acupuncture/triage + pattern.qi_stagnation_blood_stasis link; only add herbal formulas if verified from an authoritative TCM Traumatology (中醫傷科學) source."
+        }
+      }
+    },
+    {
+      "record_id": "cond.neck_pain_stiff",
+      "name_zh": "急性頸痛／落枕",
+      "name_en": "Acute Neck Pain / Stiff Neck",
+      "category": "pain_msk",
+      "region_group": "neck (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.wind_damp_bi",
+            "name_zh": "風寒濕痺",
+            "canonical_pattern_formulas": []
+          },
+          {
+            "pattern_id": "pattern.qi_stagnation_blood_stasis",
+            "name_zh": "氣滯血瘀",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang",
+              "formula.wen_jing_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.luo_zhen",
+            "name_zh": "落枕"
+          }
+        ],
+        "existing_sources": [
+          "AAOS — Neck Pain: https://orthoinfo.aaos.org/diseases--conditions/neck-pain",
+          "AAOS — Neck Sprains and Strains: https://orthoinfo.aaos.org/diseases--conditions/neck-sprain/",
+          "https://medlineplus.gov/neckinjuriesanddisorders.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM",
+        "3_safety_note_zh": "落枕／急性頸痛須排除頸椎神經根壓迫、脊髓病變、腦膜刺激或動脈剝離警訊；本病主因風寒阻絡或筋脈氣血瘀滯，非氣血兩虛或脾胃氣虛。",
+        "3_safety_note_en": "Acute stiff neck requires ruling out cervical radiculopathy, myelopathy, meningism, or arterial dissection; core TCM etiology is external Wind-Cold or local Qi/Blood stasis, not systemic Qi/Blood deficiency.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "curriculum/conditions/NECK.md (Bastyr AOM Therapeutics 1, Dr. Liu — Stiff Neck / luo zhen: acupuncture-focused handout with >1-week MD referral rule; lists NO herbal formulas)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Retain pattern-based links (pattern.wind_damp_bi, pattern.qi_stagnation_blood_stasis) and leave card-level herb_formulas empty until verified against TCM Traumatology/Acupuncture textbook."
+        }
+      }
+    },
+    {
+      "record_id": "cond.whiplash",
+      "name_zh": "揮鞭式頸部損傷（文件情境）",
+      "name_en": "Whiplash-Associated Disorder (context)",
+      "category": "pain_msk",
+      "region_group": "neck (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.qi_stagnation_blood_stasis",
+            "name_zh": "氣滯血瘀",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang",
+              "formula.wen_jing_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.jin_shang",
+            "name_zh": "筋傷"
+          }
+        ],
+        "existing_sources": [
+          "AAPM&R — Cervical Whiplash: https://now.aapmr.org/cervical-whiplash/"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM_HIGH",
+        "3_safety_note_zh": "揮鞭式頸部損傷屬創傷情境，首要為頸椎穩定度、骨折、神經學缺損與腦震盪紅旗評估；套用通用補虛三方具臨床誤導風險。",
+        "3_safety_note_en": "Whiplash-associated disorder is a trauma presentation requiring cervical spine stability, fracture, neurologic deficit, and concussion screening first; generic tonic formulas are clinically inappropriate as a default.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None (source_missing for herbal protocol; AAPM&R Cervical Whiplash covers biomedical triage/rehab only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Do NOT invent herbal formulas; retain pattern.qi_stagnation_blood_stasis link and biomedical triage focus."
+        }
+      }
+    },
+    {
+      "record_id": "cond.rotator_cuff",
+      "name_zh": "旋轉肌袖肌腱病變",
+      "name_en": "Rotator Cuff Tendinopathy",
+      "category": "pain_msk",
+      "region_group": "shoulder (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.qi_stagnation_blood_stasis",
+            "name_zh": "氣滯血瘀",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang",
+              "formula.wen_jing_tang"
+            ]
+          },
+          {
+            "pattern_id": "pattern.wind_damp_bi",
+            "name_zh": "風寒濕痺",
+            "canonical_pattern_formulas": []
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.jin_shang",
+            "name_zh": "筋傷"
+          },
+          {
+            "tdis_id": "tdis.bi_zheng",
+            "name_zh": "痺證"
+          }
+        ],
+        "existing_sources": [
+          "AAOS / ASES — Shoulder Impingement/Rotator Cuff Tendinitis: https://orthoinfo.aaos.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis",
+          "https://medlineplus.gov/rotatorcuffinjuries.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "LOW_MEDIUM",
+        "3_safety_note_zh": "須排除急性全層撕裂、脫臼、感染或心因性牽涉痛；本卡 field_sources.etiology_zh 已明言不可逕引五十肩課件，更不應留存無來源之通用補虛三方。",
+        "3_safety_note_en": "Requires excluding acute full-thickness tear, dislocation, septic joint, or cardiac referred pain; card's own etiology_zh already warns against borrowing frozen-shoulder material, so unsourced tonic boilerplate should not remain active.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None direct (curriculum/conditions/SHOULDER.md is Frozen Shoulder / 五十肩, explicitly distinct from rotator cuff tendinopathy)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Leave herbal formulas empty unless sourced from an authoritative TCM Traumatology/Bi-syndrome text specific to shoulder sinew injury."
+        }
+      }
+    },
+    {
+      "record_id": "cond.lateral_epicondylitis",
+      "name_zh": "網球肘",
+      "name_en": "Lateral Epicondylitis (Tennis Elbow)",
+      "category": "pain_msk",
+      "region_group": "upper_limb_elbow (Additional pain_msk)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.qi_stagnation_blood_stasis",
+            "name_zh": "氣滯血瘀",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang",
+              "formula.wen_jing_tang"
+            ]
+          },
+          {
+            "pattern_id": "pattern.wind_damp_bi",
+            "name_zh": "風寒濕痺",
+            "canonical_pattern_formulas": []
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.jin_shang",
+            "name_zh": "筋傷"
+          },
+          {
+            "tdis_id": "tdis.bi_zheng",
+            "name_zh": "痺證"
+          }
+        ],
+        "existing_sources": [
+          "AAOS — Tennis Elbow (Lateral Epicondylitis): https://orthoinfo.aaos.org/en/diseases--conditions/tennis-elbow-lateral-epicondylitis/",
+          "https://medlineplus.gov/elbowinjuriesanddisorders.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "LOW_MEDIUM",
+        "3_safety_note_zh": "肘外側過度使用性肌腱病變，屬筋傷／經絡氣滯血瘀與風寒濕痺；無來源之補虛三方偏離局部筋傷辨證。",
+        "3_safety_note_en": "Overuse extensor tendinopathy (local sinew injury / Qi-Blood stasis / Wind-Damp Bi); unsourced Qi/Blood tonic boilerplate mismatches local channel pathology.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None (AAOS Tennis Elbow & MedlinePlus only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts; retain acupuncture/rehab focus and related_patterns links."
+        }
+      }
+    },
+    {
+      "record_id": "cond.medial_epicondylitis",
+      "name_zh": "高爾夫球肘",
+      "name_en": "Medial Epicondylitis (Golfer's Elbow)",
+      "category": "pain_msk",
+      "region_group": "upper_limb_elbow (Additional pain_msk)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.qi_stagnation_blood_stasis",
+            "name_zh": "氣滯血瘀",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang",
+              "formula.wen_jing_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.jin_shang",
+            "name_zh": "筋傷"
+          }
+        ],
+        "existing_sources": [
+          "AAOS — Golf Injury Prevention – Golfer's Elbow section: https://orthoinfo.aaos.org/staying-healthy/golf-injury-prevention",
+          "AAOS — Sprains, Strains, and Other Soft-Tissue Injuries: https://orthoinfo.aaos.org/en/diseases--conditions/sprains-strains-and-other-soft-tissue-injuries"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "LOW_MEDIUM",
+        "3_safety_note_zh": "肘內側屈肌腱病變，須注意尺神經受累麻木；無來源之補虛三方不符筋傷局部氣滯血瘀病機。",
+        "3_safety_note_en": "Flexor-pronator tendinopathy requiring ulnar nerve symptom check; unsourced Qi/Blood tonic boilerplate does not reflect local sinew stasis.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None (AAOS Golfer's Elbow & soft-tissue injuries only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts; retain related_patterns links."
+        }
+      }
+    },
+    {
+      "record_id": "cond.carpal_tunnel",
+      "name_zh": "腕隧道症候群",
+      "name_en": "Carpal Tunnel Syndrome",
+      "category": "pain_msk",
+      "region_group": "upper_limb_wrist (Additional pain_msk)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.wind_damp_bi",
+            "name_zh": "風寒濕痺",
+            "canonical_pattern_formulas": []
+          },
+          {
+            "pattern_id": "pattern.qi_blood_deficiency",
+            "name_zh": "氣血兩虛",
+            "canonical_pattern_formulas": [
+              "formula.ba_zhen_tang",
+              "formula.ren_shen_yang_rong_tang"
+            ]
+          },
+          {
+            "pattern_id": "pattern.phlegm_damp",
+            "name_zh": "痰濕內蘊",
+            "canonical_pattern_formulas": [
+              "formula.er_chen_tang",
+              "formula.ban_xia_bai_zhu_tian_ma_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.ma_mu",
+            "name_zh": "麻木"
+          },
+          {
+            "tdis_id": "tdis.bi_zheng",
+            "name_zh": "痺證"
+          }
+        ],
+        "existing_sources": [
+          "NINDS/NIH — Peripheral Neuropathy: https://www.ninds.nih.gov/health-information/disorders/peripheral-neuropathy",
+          "NIH/NCBI — Carpal Tunnel Syndrome: A Review of Literature (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC7164699/",
+          "AAOS OrthoInfo — Carpal Tunnel Syndrome: https://orthoinfo.aaos.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+          "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+          "https://medlineplus.gov/carpaltunnelsyndrome.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM",
+        "3_safety_note_zh": "須評估大魚際肌萎縮與進行性感覺運動缺損（需轉介神經傳導檢查或外科減壓）；通用補虛三方缺乏本病特異來源，且未區分痰濕阻絡、氣血兩虛或風寒濕痺。",
+        "3_safety_note_en": "Must assess thenar atrophy and progressive sensorimotor deficit (electrodiagnostic/surgical referral); generic tonic boilerplate lacks condition-specific provenance and omits Phlegm-Damp / channel-obstruction differentiation.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None direct in curriculum/conditions (NINDS, PMC7164699, AAOS, MedlinePlus only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Note pattern.qi_blood_deficiency is ONE of three related_patterns (alongside wind_damp_bi and phlegm_damp), so Ba Zhen Tang could only ever appear as a sourced pattern-level option for Qi-Blood deficiency — NEVER as a universal CTS protocol."
+        }
+      }
+    },
+    {
+      "record_id": "cond.meniscus_injury",
+      "name_zh": "半月板損傷（文件情境）",
+      "name_en": "Meniscus Injury (context)",
+      "category": "pain_msk",
+      "region_group": "leg_knee (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.blood_stasis",
+            "name_zh": "瘀血內阻",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_he_cheng_qi_tang",
+              "formula.shao_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.jin_shang",
+            "name_zh": "筋傷"
+          }
+        ],
+        "existing_sources": [
+          "AAOS — Meniscus Tears: https://orthoinfo.aaos.org/en/diseases--conditions/meniscus-tears/",
+          "https://medlineplus.gov/kneeinjuriesanddisorders.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM_HIGH",
+        "3_safety_note_zh": "半月板損傷屬結構性關節內傷，若伴關節鎖死（locked knee）、急性關節積血或韌帶斷裂須轉骨科；以補益氣血三方作為預設治療缺乏依據且可能誤導急性創傷處置。",
+        "3_safety_note_en": "Meniscus tear is structural intra-articular injury requiring orthopedic evaluation for locked knee, acute hemarthrosis, or ligament tear; default tonic formulas lack basis and risk misleading acute trauma management.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None (AAOS Meniscus Tears & MedlinePlus only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Do NOT add a universal herbal formula; keep structural triage + pattern.blood_stasis reference."
+        }
+      }
+    },
+    {
+      "record_id": "cond.achilles_tendinopathy",
+      "name_zh": "阿基里斯腱病變",
+      "name_en": "Achilles Tendinopathy",
+      "category": "pain_msk",
+      "region_group": "leg_ankle (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.kidney_yin_deficiency",
+            "name_zh": "腎陰虛",
+            "canonical_pattern_formulas": [
+              "formula.liu_wei_di_huang_wan",
+              "formula.zhi_bai_di_huang_wan"
+            ]
+          },
+          {
+            "pattern_id": "pattern.blood_stasis",
+            "name_zh": "瘀血內阻",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_he_cheng_qi_tang",
+              "formula.shao_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.jin_shang",
+            "name_zh": "筋傷"
+          }
+        ],
+        "existing_sources": [
+          "AAOS — Sprains, Strains, and Other Soft-Tissue Injuries: https://orthoinfo.aaos.org/en/diseases--conditions/sprains-strains-and-other-soft-tissue-injuries"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM",
+        "3_safety_note_zh": "須排除阿基里斯腱斷裂（Thompson test 陽性）及氟喹諾酮類藥物誘發之肌腱病變／斷裂風險；通用補虛三方無本病來源支持。",
+        "3_safety_note_en": "Must exclude Achilles tendon rupture (positive Thompson test) and fluoroquinolone-associated tendinopathy/rupture; generic tonic boilerplate has no condition-specific provenance.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None (AAOS soft-tissue injuries only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Keep herb_formulas empty until verified against an authoritative TCM sinew-injury source."
+        }
+      }
+    },
+    {
+      "record_id": "cond.hip_osteoarthritis",
+      "name_zh": "髖骨關節炎",
+      "name_en": "Hip Osteoarthritis",
+      "category": "pain_msk",
+      "region_group": "leg_hip (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.wind_damp_bi",
+            "name_zh": "風寒濕痺",
+            "canonical_pattern_formulas": []
+          },
+          {
+            "pattern_id": "pattern.kidney_yang_deficiency",
+            "name_zh": "腎陽虛",
+            "canonical_pattern_formulas": [
+              "formula.jin_gui_shen_qi_wan",
+              "formula.you_gui_wan"
+            ]
+          },
+          {
+            "pattern_id": "pattern.blood_stasis",
+            "name_zh": "瘀血內阻",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_he_cheng_qi_tang",
+              "formula.shao_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.bi_zheng",
+            "name_zh": "痺證"
+          }
+        ],
+        "existing_sources": [
+          "AAOS — Osteoarthritis of the Hip: https://orthoinfo.aaos.org/en/diseases--conditions/osteoarthritis-of-the-hip/",
+          "https://medlineplus.gov/osteoarthritis.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "LOW_MEDIUM",
+        "3_safety_note_zh": "須排除髖部骨折、股骨頭缺血性壞死與化膿性關節炎；退化性關節炎在中醫屬痺證／肝腎虧虛夾風寒濕瘀，與無差異化之補虛三方來源不符。",
+        "3_safety_note_en": "Requires excluding hip fracture, avascular necrosis, and septic arthritis; TCM framing is Bi-syndrome with Kidney/Liver deficiency plus Wind-Cold-Damp/Stasis, not the unsourced generic 3-formula trio.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None direct in curriculum/conditions (biomedical sources AAOS & MedlinePlus only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Rely on canonical related_patterns (pattern.wind_damp_bi, pattern.kidney_yang_deficiency, pattern.blood_stasis) until an authoritative TCM Bi-syndrome formula source (e.g., Du Huo Ji Sheng Tang verified with exact textbook citation) is reviewed."
+        }
+      }
+    },
+    {
+      "record_id": "cond.piriformis_syndrome",
+      "name_zh": "梨狀肌症候群",
+      "name_en": "Piriformis Syndrome",
+      "category": "pain_msk",
+      "region_group": "leg_gluteal (Priority 1: shoulder/neck/back/leg)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.qi_stagnation_blood_stasis",
+            "name_zh": "氣滯血瘀",
+            "canonical_pattern_formulas": [
+              "formula.xue_fu_zhu_yu_tang",
+              "formula.tao_hong_si_wu_tang",
+              "formula.wen_jing_tang"
+            ]
+          },
+          {
+            "pattern_id": "pattern.wind_damp_bi",
+            "name_zh": "風寒濕痺",
+            "canonical_pattern_formulas": []
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.bi_zheng",
+            "name_zh": "痺證"
+          }
+        ],
+        "existing_sources": [
+          "PubMed systematic review — Four symptoms define the piriformis syndrome: https://pubmed.ncbi.nlm.nih.gov/28836092/",
+          "https://medlineplus.gov/sciatica.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "MEDIUM",
+        "3_safety_note_zh": "梨狀肌症候群為排除性診斷，須與腰椎神經根壓迫、馬尾症候群及骨盆病變鑑別；通用補虛三方無臨床依據且偏離筋傷氣滯血瘀與經絡痺痛病機。",
+        "3_safety_note_en": "Piriformis syndrome is a diagnosis of exclusion requiring differentiation from lumbar radiculopathy, cauda equina, and pelvic pathology; generic Qi/Blood tonics lack evidence and diverge from local sinew/channel stasis.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None direct in curriculum/conditions (biomedical sources PubMed 28836092 + MedlinePlus patient instructions only)",
+          "guidance": "Move legacy 3-formula trio + generic tcm_patterns to import_artifacts. Keep card-level herb_formulas empty pending verified TCM source; retain related_patterns (pattern.qi_stagnation_blood_stasis, pattern.wind_damp_bi)."
+        }
+      }
+    },
+    {
+      "record_id": "cond.gout",
+      "name_zh": "痛風",
+      "name_en": "Gout",
+      "category": "pain_msk",
+      "region_group": "pain_msk_inflammatory (Additional pain_msk — HIGH SAFETY FLAG)",
+      "canonical_mutated": false,
+      "audit_flag": "unsupported_as_universal_protocol",
+      "observed_legacy_boilerplate": {
+        "herb_formulas": [
+          "八珍湯",
+          "補中益氣湯",
+          "柴胡疏肝散"
+        ],
+        "tcm_patterns": [
+          {
+            "pattern_zh": "氣血不和證",
+            "formula_zh": "八珍湯",
+            "acupoints_zh": [
+              "足三里 (ST36)",
+              "合谷 (LI4)",
+              "三陰交 (SP6)"
+            ]
+          },
+          {
+            "pattern_zh": "臟腑虛弱證",
+            "formula_zh": "補中益氣湯",
+            "acupoints_zh": [
+              "中脘 (CV12)",
+              "氣海 (CV6)",
+              "脾俞 (BL20)"
+            ]
+          }
+        ],
+        "field_sources_herb_formulas": null,
+        "field_sources_tcm_patterns": null
+      },
+      "card_own_canonical_links": {
+        "related_patterns": [
+          {
+            "pattern_id": "pattern.heat_bi",
+            "name_zh": "熱痺",
+            "canonical_pattern_formulas": []
+          },
+          {
+            "pattern_id": "pattern.damp_heat_spleen_stomach",
+            "name_zh": "脾胃濕熱",
+            "canonical_pattern_formulas": [
+              "formula.lian_po_yin",
+              "formula.gan_lu_xiao_du_dan"
+            ]
+          },
+          {
+            "pattern_id": "pattern.phlegm_damp",
+            "name_zh": "痰濕內蘊",
+            "canonical_pattern_formulas": [
+              "formula.er_chen_tang",
+              "formula.ban_xia_bai_zhu_tian_ma_tang"
+            ]
+          }
+        ],
+        "related_eastern_diseases": [
+          {
+            "tdis_id": "tdis.bi_zheng",
+            "name_zh": "痺證"
+          }
+        ],
+        "existing_sources": [
+          "https://cloudtcm.com/disease/tcm/1400",
+          "NIAMS — Gout: https://www.niams.nih.gov/health-topics/gout",
+          "CDC/NCHS ICD-10-CM: https://www.cdc.gov/nchs/icd/icd-10-cm/",
+          "https://medlineplus.gov/gout.html"
+        ]
+      },
+      "evaluation_5_criteria": {
+        "1_has_real_source": false,
+        "1_source_evidence": "field_sources.herb_formulas and field_sources.tcm_patterns are absent; identical 3-formula list ['八珍湯','補中益氣湯','柴胡疏肝散'] and identical 2-pattern stub ('氣血不和證'/'臟腑虛弱證' + [ST36,LI4,SP6]/[CV12,CV6,BL20]) appear verbatim across 69 condition cards.",
+        "2_traditional_pattern_vs_universal_western_protocol": "Non-differentiated universal placeholder bolted onto Western disease cards; directly contradicts each card's own canonical related_patterns.",
+        "3_safety_level": "HIGH",
+        "3_safety_note_zh": "高風險安全與辨證矛盾：急性痛風屬濕熱痺／熱痺（紅腫熱痛），本卡自身 related_patterns 即為 pattern.heat_bi / damp_heat_spleen_stomach / phlegm_damp；套用溫補滋膩之八珍湯與升提溫補之補中益氣湯違反清熱利濕治則，屬典型誤補留邪（閉門留寇），且急性單關節紅腫熱痛首須排除化膿性關節炎。",
+        "3_safety_note_en": "HIGH clinical/TCM contradiction: acute gout presents as Damp-Heat / Heat-Bi (erythema, warmth, severe swelling), matching the card's own related_patterns (heat_bi, damp_heat_spleen_stomach, phlegm_damp). Warm/cloying tonics (Ba Zhen Tang, Bu Zhong Yi Qi Tang) directly contradict clearing Heat-Damp and risk exacerbating acute inflammation; septic arthritis must also be excluded first.",
+        "4_move_to_legacy_or_import_artifacts": "YES_PENDING_OWNER_AUTHORIZATION — relocate verbatim legacy herb_formulas and boilerplate tcm_patterns to import_artifacts (preserving full history without hard-deleting per D6), instead of overwriting with another template.",
+        "5_more_appropriate_sourced_content": {
+          "local_curriculum_checked": "None direct in curriculum/conditions (NIAMS, MedlinePlus, CloudTCM 1400 reference only)",
+          "guidance": "URGENT priority for owner/SOL authorization to move legacy 3-formula trio + generic tcm_patterns out of active fields into import_artifacts. Any future herbal entries must come from verified Heat-Bi / Damp-Heat TCM Internal Medicine sources (distinct acute flare vs intercritical stage)."
+        }
+      }
+    }
+  ],
+  "base_main_sha": "6da5c167",
+  "w04_p1c_migration_applied_on_review_branch": {
+    "migrated_count": 13,
+    "priority_4_migrated": [
+      "cond.gout",
+      "cond.acute_lumbar_sprain",
+      "cond.whiplash",
+      "cond.meniscus_injury"
+    ],
+    "remaining_9_msk_migrated": [
+      "cond.chronic_low_back_pain",
+      "cond.neck_pain_stiff",
+      "cond.rotator_cuff",
+      "cond.hip_osteoarthritis",
+      "cond.piriformis_syndrome",
+      "cond.achilles_tendinopathy",
+      "cond.lateral_epicondylitis",
+      "cond.medial_epicondylitis",
+      "cond.carpal_tunnel"
+    ],
+    "remaining_non_msk_cards_in_69_cohort": 56,
+    "original_data_deleted": 0,
+    "replacement_templates_added": 0,
+    "migrated_records": [
+      {
+        "id": "cond.gout",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.heat_bi",
+          "pattern.damp_heat_spleen_stomach",
+          "pattern.phlegm_damp"
+        ],
+        "import_artifacts_total_after": 4
+      },
+      {
+        "id": "cond.acute_lumbar_sprain",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.whiplash",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.meniscus_injury",
+        "priority_tier": "P1_URGENT_4",
+        "related_patterns_verified": [
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.chronic_low_back_pain",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.kidney_yang_deficiency",
+          "pattern.kidney_yin_deficiency",
+          "pattern.wind_damp_bi",
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 4
+      },
+      {
+        "id": "cond.neck_pain_stiff",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.rotator_cuff",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.hip_osteoarthritis",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.wind_damp_bi",
+          "pattern.kidney_yang_deficiency",
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.piriformis_syndrome",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.achilles_tendinopathy",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.kidney_yin_deficiency",
+          "pattern.blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.lateral_epicondylitis",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.medial_epicondylitis",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "import_artifacts_total_after": 6
+      },
+      {
+        "id": "cond.carpal_tunnel",
+        "priority_tier": "P2_REMAINING_9_MSK",
+        "related_patterns_verified": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_blood_deficiency",
+          "pattern.phlegm_damp"
+        ],
+        "import_artifacts_total_after": 6
+      }
+    ]
+  }
+}
