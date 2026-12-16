@@ -12793,6 +12793,9 @@
         ],
         "acupuncture_scope_en": [
           "AcuTing OS Disease Knowledge Research Pack — AAOS-derived + Qin et al. 2023 J Evid Based Med"
+        ],
+        "sign_symptom_ids": [
+          "AAOS OrthoInfo — Frozen Shoulder (https://www.orthoinfo.org/bodypart/shoulder/frozen-shoulder/, checked 2026-12-16)"
         ]
       },
       "acupoint_code_normalization": {
@@ -12874,7 +12877,10 @@
         "collected_by": null,
         "assessed": false,
         "no_source_found": false
-      }
+      },
+      "sign_symptom_ids": [
+        "sym.shoulder_pain"
+      ]
     },
     {
       "id": "cond.rotator_cuff",

@@ -15646,8 +15646,8 @@
         "examiner_observed"
       ],
       "primary_mode": "examiner_observed",
-      "definition_zh": "一側面部肌肉無力，導致口角、眼裂不對稱或下垂。西醫鑑別兩大機轉：周邊性（第七對腦神經病變，如貝爾氏麻痺，前額肌肉同側受累）與中樞性（腦血管病變，前額肌肉因雙側皮質支配而不受影響）——前額是否受累是床邊鑑別要點。",
-      "definition_en": "One-sided facial muscle weakness causing asymmetry or drooping of the mouth corner and eye. Biomedicine distinguishes two mechanisms: peripheral (facial/cranial nerve VII lesion, e.g. Bell's palsy — the forehead on the weak side is also affected) versus central (stroke — the forehead is spared due to bilateral cortical innervation). Whether the forehead is affected is the key bedside distinguishing sign.",
+      "definition_zh": "一側面部肌肉無力，導致口角或眼裂不對稱、下垂。突發顏面無力須視為疑似中風並立即撥打 911 或當地急救電話。臨床上雖常觀察前額是否同側受累作為周邊性（如貝爾氏麻痺）與中樞性病變之線索，但急性缺血性中風引起的中樞性面癱亦可能出現上半臉／前額無力，因此前額受累與否不可用於安全排除中風，額部檢查亦絕不得延誤急救。",
+      "definition_en": "One-sided facial muscle weakness causing asymmetry or drooping of the mouth corner or eye. Sudden-onset facial weakness must be treated as possible stroke — call 911 or local emergency services immediately. Although ipsilateral forehead involvement is commonly noted as a clue between peripheral (e.g., Bell's palsy) and central causes, central facial palsy after acute ischemic stroke can also present with upper facial/forehead weakness; forehead pattern cannot safely exclude stroke, and forehead checking must never delay emergency care.",
       "patient_words_zh": "「一邊嘴角垂下來」「照鏡子發現臉歪了」「一邊眼睛閉不緊」「喝水會從嘴角漏出來」",
       "patient_words_en": "\"One side of my mouth is drooping\", \"I noticed my face looks crooked in the mirror\", \"I can't close one eye all the way\", \"water dribbles out of one side of my mouth when I drink\"",
       "clinical_attributes": {
@@ -15679,11 +15679,11 @@
       "inquiry_zh": [
         {
           "dimension": "部位",
-          "why": "前額是否同側受累（皺眉、抬眉是否對稱）是鑑別周邊性（貝爾氏麻痺）與中樞性（中風）的床邊要點"
+          "why": "記錄口角、眼瞼閉合與前額（抬眉、皺眉）是否受累以利交班與評估眼部保護需求；前額受累與否不可用於安全排除中風，額部檢查絕不得延誤撥打 911 或當地急救電話"
         },
         {
           "dimension": "病程",
-          "why": "突然發生須立即視為可能中風；醫療指引明確指出不應自行判斷是貝爾氏麻痺還是中風，一律儘速就醫"
+          "why": "突發顏面無力須立即撥打 911 或當地急救電話並記錄最後正常時間；醫療指引明確指出不可自行分辨是貝爾氏麻痺或中風"
         },
         {
           "dimension": "伴隨症",
@@ -15693,11 +15693,11 @@
       "inquiry_en": [
         {
           "dimension": "Location",
-          "why": "Whether the forehead on the same side is affected (symmetric brow-raise or not) is the key bedside distinguisher between peripheral (Bell's palsy) and central (stroke) causes"
+          "why": "Document involvement of the mouth corner, eyelid closure, and forehead (brow-raise) for handoff and eye-protection assessment; forehead involvement cannot safely exclude stroke, and checking the forehead must never delay calling 911 or local emergency services"
         },
         {
           "dimension": "Course",
-          "why": "Sudden onset must be treated as possible stroke immediately; guidance explicitly advises against self-distinguishing Bell's palsy from stroke — seek care right away regardless"
+          "why": "For sudden-onset facial weakness, call 911 or local emergency services immediately and note the time last known well; guidance explicitly advises against trying to self-distinguish Bell's palsy from stroke"
         },
         {
           "dimension": "Accompanying signs",
@@ -15706,46 +15706,50 @@
       ],
       "differentiation_zh": [
         {
-          "variant": "口眼喎斜突發，前額受累",
+          "variant": "突發口眼喎斜、伴前額無力（須先完成現代醫學急症排除）",
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "突然口角歪斜，患側額紋消失、眼裂變大、鼓腮漏氣，多因風邪中絡，即周邊性面癱"
+          "distinguishing": "現代醫學處置：突發顏面無力應立即撥打 911 或當地急救電話排除中風，額部檢查不得延誤急救，且前額受累不能安全排除中風。傳統中醫辨證：排除中風等急症後，單純周邊性口角歪斜、額紋變淺、閉目不全、鼓腮漏氣多歸屬風邪中絡之面癱範疇。"
         },
         {
-          "variant": "口眼喎斜，兼半身不遂",
+          "variant": "突發口眼喎斜，合併半身無力或言語／視力／平衡異常（急症急救）",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "口眼喎斜伴半身不遂、言語謇澀，患側額紋不消失（前額不受累），多屬中風中經絡"
+          "distinguishing": "現代醫學處置：不論額紋是否受累，立即撥打 911 或當地急救電話，急性期以標準中風急救為最優先。傳統中醫辨證：口眼喎斜兼半身不遂、言語謇澀等，歸屬中風中經絡（肝風內動等）範疇，中醫介入僅能於急症評估與標準治療穩定後配合。"
         }
       ],
       "differentiation_en": [
         {
-          "variant": "Sudden facial droop with forehead involvement",
+          "variant": "Sudden facial droop with forehead weakness (modern emergency stroke exclusion required first)",
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "Sudden facial droop with loss of forehead wrinkles on the affected side, widened palpebral fissure, air leaking when puffing the cheeks — typically wind invading the channel, i.e. peripheral facial palsy"
+          "distinguishing": "Modern emergency care: sudden facial weakness requires calling 911 or local emergency services immediately to rule out stroke; forehead checking must never delay emergency care, and forehead involvement cannot safely exclude stroke. Traditional TCM differentiation: only after stroke and other urgent causes are excluded is isolated peripheral facial droop (reduced forehead wrinkles, incomplete eye closure, cheek air leak) framed as external wind invading the channels."
         },
         {
-          "variant": "Facial droop with hemiplegia",
+          "variant": "Sudden facial droop with limb weakness or speech/vision/balance deficits (emergency)",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "Facial droop with hemiplegia and slurred speech, forehead wrinkles preserved on the affected side (forehead spared) — typically stroke affecting the channels"
+          "distinguishing": "Modern emergency care: regardless of forehead involvement, call 911 or local emergency services immediately — standard emergency stroke care takes absolute priority. Traditional TCM differentiation: facial droop accompanied by hemiplegia and slurred speech is framed under Wind-Stroke affecting the channels (e.g., internal Liver wind), with TCM care considered only after acute medical stabilization."
         }
       ],
       "safety_review_status": "specific_red_flags_present",
       "safety_review_sources": [
         "Cleveland Clinic, \"Bell's Palsy\", https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11",
-        "American Stroke Association B.E. F.A.S.T. materials — corroborated via indexed search excerpts of https://www.stroke.org/en/help-and-support/resource-library/be-fast-materials/be-fast-infographic (direct fetch blocked, HTTP 403); not independently confirmed by direct page render"
+        "American Stroke Association B.E. F.A.S.T. materials — corroborated via indexed search excerpts of https://www.stroke.org/en/help-and-support/resource-library/be-fast-materials/be-fast-infographic (direct fetch blocked, HTTP 403); not independently confirmed by direct page render",
+        "Wongwandee M, Hongdusit K. Analysis of Upper Facial Weakness in Central Facial Palsy Following Acute Ischemic Stroke. Neurol Int. 2025 Jan 19 (https://pubmed.ncbi.nlm.nih.gov/39852776/, checked 2026-12-16)",
+        "CDC, Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html, checked 2026-12-16)",
+        "American Stroke Association, Stroke Symptoms (https://www.stroke.org/en/about-stroke/stroke-symptoms, referenced 2026-12-16)",
+        "AAO-HNS, CPG Bell's Palsy Update research-gaps page (https://www.entnet.org/resource/cpg-bells-palsy-update/, 2026-12-14, for subsequent guideline tracking)"
       ],
       "safety_flags": [
         "neurologic_red_flags"
       ],
       "red_flags_zh": [
-        "突然出現面部下垂 → 視為中風可能，立即就醫（醫療指引明確不建議自行分辨是貝爾氏麻痺或中風）",
+        "突然出現面部下垂或無力 → 視為疑似中風，立即撥打 911 或當地急救電話（不可自行分辨是貝爾氏麻痺或中風，額部檢查亦絕不得延誤急救）",
         "合併言語喪失（失語）",
         "合併突發視力喪失或複視",
         "合併突發平衡或協調喪失",
@@ -15754,7 +15758,7 @@
         "合併視覺、聽覺、嗅覺、味覺或觸覺任何一種突然喪失"
       ],
       "red_flags_en": [
-        "Facial drooping appearing suddenly → treat as possible stroke, seek care immediately (guidance explicitly advises against trying to self-distinguish Bell's palsy from stroke)",
+        "Sudden facial drooping or weakness → treat as possible stroke and call 911 or local emergency services immediately (do not try to self-distinguish Bell's palsy from stroke, and never let forehead checking delay emergency care)",
         "Accompanying loss of speech (aphasia)",
         "Accompanying sudden vision loss or double vision",
         "Accompanying sudden loss of balance/coordination",
@@ -15765,10 +15769,17 @@
       "sources": [
         "Cleveland Clinic, Bell's Palsy (https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11)",
         "American Stroke Association B.E. F.A.S.T. materials — sourced via search index, direct fetch blocked (2026-08-11), needs manual verification",
-        "中醫內科學 面癱／中風辨證內容"
+        "中醫內科學 面癱／中風辨證內容",
+        "Wongwandee M, Hongdusit K. Analysis of Upper Facial Weakness in Central Facial Palsy Following Acute Ischemic Stroke. Neurol Int. 2025 (https://pubmed.ncbi.nlm.nih.gov/39852776/, checked 2026-12-16)",
+        "CDC, Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html, checked 2026-12-16)",
+        "American Stroke Association, Stroke Symptoms (https://www.stroke.org/en/about-stroke/stroke-symptoms, referenced 2026-12-16)",
+        "AAO-HNS, CPG Bell's Palsy Update (https://www.entnet.org/resource/cpg-bells-palsy-update/, 2026-12-14, update tracking reference)"
       ],
       "field_sources": {
-        "red_flags_zh/en": "Cleveland Clinic Bell's Palsy (directly fetched) + ASA B.E. F.A.S.T. (search-index sourced only, flagged, 2026-08-11)"
+        "definition_zh/en": "Wongwandee & Hongdusit, Neurol Int 2025 (https://pubmed.ncbi.nlm.nih.gov/39852776/) + CDC Stroke Signs and Symptoms (https://www.cdc.gov/stroke/signs-symptoms/index.html) + ASA Stroke Symptoms (https://www.stroke.org/en/about-stroke/stroke-symptoms), checked 2026-12-16",
+        "inquiry_zh/en": "CDC Stroke Signs and Symptoms (https://www.cdc.gov/stroke/signs-symptoms/index.html) + Wongwandee & Hongdusit 2025 (https://pubmed.ncbi.nlm.nih.gov/39852776/) + ASA Stroke Symptoms (https://www.stroke.org/en/about-stroke/stroke-symptoms), checked 2026-12-16",
+        "differentiation_zh/en": "CDC Stroke Signs and Symptoms (https://www.cdc.gov/stroke/signs-symptoms/index.html) + Wongwandee & Hongdusit 2025 (https://pubmed.ncbi.nlm.nih.gov/39852776/) + 中醫內科學 面癱／中風辨證 + AAO-HNS Bell's Palsy Update tracking (https://www.entnet.org/resource/cpg-bells-palsy-update/), checked 2026-12-16",
+        "red_flags_zh/en": "CDC Stroke Signs and Symptoms (https://www.cdc.gov/stroke/signs-symptoms/index.html) + ASA Stroke Symptoms (https://www.stroke.org/en/about-stroke/stroke-symptoms) + Cleveland Clinic Bell's Palsy (https://my.clevelandclinic.org/health/diseases/5457-bells-palsy), checked 2026-12-16"
       },
       "source_type": "source_assisted_draft_pending_ting_verification",
       "review_status": "draft",
