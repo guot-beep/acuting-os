@@ -143,6 +143,42 @@ check("撤銷的量不算日均用量(用量 = 用掉 − 退回)", () => H.usag
 
 console.log("一次貼上清單建檔");
 check("效期格式:2027-05-31 / 2027/5/31 / 2027-05 / 05/2027", () => H.bulkDate("2027-05-31") === "2027-05-31" && H.bulkDate("2027/5/31") === "2027-05-31" && H.bulkDate("2027-05") === "2027-05-31" && H.bulkDate("05/2027") === "2027-05-31" && H.bulkDate("明年") === "");
+// 批次建檔的包裝算式，以及原先會被串成另一個數字的輸入。
+{
+  const parse = (stock, pack = "", count = "", price = "20") => H.parseBulk(
+    ["品名", "現有克數", "每包克數", "包數", "價格", "效期"].join("\t") + "\n" +
+    ["測試方", stock, pack, count, price, "2029-01"].join("\t"), []).rows[0];
+  for (const raw of ["2X100", "2x100g", "2 × 100 g", "2X100克"]) {
+    check("包裝算式 " + raw + " → 2 包、每包 100 g、回讀 200 g", () => {
+      const row = parse(raw), a = H.applyBulk(H.emptyData(), [row], newId, T);
+      return !row.errors.length && row.product.packageG === 100 && row.lot.boughtG === 200 &&
+        row.lot.stockG === 200 && a.lots === 1 && a.data.txns.length === 1 &&
+        H.lotRemaining(a.data, a.data.lots[0].id) === 200 && H.costPerGram(a.data.lots[0]) === 0.1;
+    });
+  }
+  check("試算表首欄為空時保留位置，品牌不能代替品名", () => H.parseBulk("品名\t品牌\t現有克數\t效期\n\tDEMO\t2x100\t2028-01").rows[0].errors.includes("沒有品名"));
+  check("同品項預覽 2X100 不動原帳，另入一批仍保留原批 2100 g", () => {
+    const old = H.applyBulk(H.emptyData(), [parse("2100")], newId, T).data;
+    const snapshot = JSON.stringify(old);
+    const rows = H.parseBulk("品名\t現有克數\t價格\t效期\n測試方\t2X100\t20\t2029-01", old.products).rows;
+    const result = H.applyBulk(old, rows, newId, T);
+    const after = result.data;
+    return JSON.stringify(old) === snapshot && result.products === 0 && result.lots === 1 &&
+      JSON.stringify(after.lots[0]) === JSON.stringify(old.lots[0]) &&
+      JSON.stringify(after.txns[0]) === JSON.stringify(old.txns[0]) &&
+      H.lotRemaining(after, old.lots[0].id) === 2100 && H.lotRemaining(after, after.lots[1].id) === 200;
+  });
+  check("純數字 2100 保持原值", () => parse("2100").lot.stockG === 2100);
+  check("每包克數與包數分欄照常相乘", () => parse("", "100", "2").lot.stockG === 200);
+  check("兩包合計 200 g、剩 80 g 的盤點不被改成 200 g", () => parse("80", "100", "2").lot.stockG === 80);
+  check("包裝算式以明示的包裝重量為準", () => parse("3x25.5g").product.packageG === 25.5 && parse("3x25.5g").lot.stockG === 76.5);
+  for (const args of [["2X100", "50"], ["2X100", "", "3"], ["-12"], ["1 kg"], ["2X100X3"], ["2X0"], ["12", "", "", "-18"], ["12", "2x100"], ["12", "100", "-3"]]) {
+    check("有疑義的輸入 " + JSON.stringify(args) + " 不建檔", () => {
+      const row = parse(...args), a = H.applyBulk(H.emptyData(), [row], newId, T);
+      return row.errors.length > 0 && a.products === 0 && a.lots === 0 && !a.data.txns.length;
+    });
+  }
+}
 const TSV = ["品名\t品牌\t劑型\t每包克數\t包數\t現有克數\t價格\t效期\t購買地\t產地\t有機\t常用",
   "虛構丸\t品牌C\t蜜丸\t150\t1\t60\t$30\t2027/12\t台灣\t\t\t是",
   "虛構藥丙\t散裝\t水藥\t300\t\t250\t12.5\t2028-03-31\t百家中藥行\t甘肅\t有\t",

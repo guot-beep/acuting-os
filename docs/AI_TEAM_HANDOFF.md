@@ -19,6 +19,10 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-15 藥櫃批次包裝算式（Codex）
+
+在「入庫 → 一次貼上清單建檔 → 現有克數」可填 2X100、2x100g 或 2 × 100 g。預覽顯示 2 包 × 100 g = 200 g，改文字後須重新預覽。只解析新輸入，保留純數字 2100 與既有帳。驗證用 node scripts/validate-herb-inventory.js（130 項）及 node scripts/test-herb-inventory-guards.js（12 項）。不需要 D1 遷移。
+
 ## 2026-12-15 給 Claude｜西藥覆蓋第一批
 
 以最新 `main` 為準。Codex 在 `#ws/pharm` 加入 Board Exam 的互動教材入口。請 Claude 在獨立分支接續西藥成分卡。基準 `56759e87` 有 59 張卡，全部為 `draft`，其中 49 張屬原定 85 種範圍。

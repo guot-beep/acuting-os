@@ -323,7 +323,7 @@
     return fallback;
   }
   function parseBulk(text, existing) {
-    const lines = str(text).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+    const lines = str(text).split(/\r?\n/).filter((l) => l.trim() && !l.trimStart().startsWith("#"));
     if (!lines.length) return { rows: [], usedHeader: false };
     const split = (l) => (l.includes("\t") ? l.split("\t") : l.split(/\s*[,，]\s*/)).map((c) => c.trim());
     const head = split(lines[0]).map((h) => h.toLowerCase());
@@ -343,16 +343,39 @@
       const kindRaw = get("kind");
       // 沒寫種類:名字結尾是 湯/散/丸/飲/丹/膏/方 → 方劑,否則單味藥(預覽會顯示,可回頭在試算表改)
       const kind = /方劑|formula/i.test(kindRaw) ? "formula" : /單味|single/i.test(kindRaw) ? "single" : (/[湯散丸飲丹膏方]$/.test(nameZh) ? "formula" : "single");
-      const packageG = num(get("packageG").replace(/[^\d.]/g, "")) || 100;
-      const packs = num(get("packs").replace(/[^\d.]/g, ""));
+      // 現有克數允許「包數 × 每包克數」。不把運算符、負號或未知單位直接刪掉。
+      const readNumber = (raw, pattern, label, fallback = 0) => {
+        if (!raw) return fallback;
+        const match = raw.match(pattern);
+        const value = match ? Number(match[1]) : NaN;
+        if (!Number.isFinite(value) || value > Number.MAX_SAFE_INTEGER) {
+          errors.push(label + "格式有誤，請確認「" + raw + "」");
+          return 0;
+        }
+        return value;
+      };
+      const grams = /^(\d+(?:\.\d+)?|\.\d+)\s*(?:g|公克|克)?$/i;
       const stockRaw = get("stockG");
-      const stockG = stockRaw === "" ? (packs > 0 ? packs * packageG : 0) : num(stockRaw.replace(/[^\d.]/g, ""));
-      const price = num(get("price").replace(/[^\d.]/g, ""));
+      const combo = stockRaw.match(/^([1-9]\d*)\s*[xX×]\s*(\d+(?:\.\d+)?|\.\d+)\s*(?:g|公克|克)?$/i);
+      const packageG = readNumber(get("packageG"), grams, "每包克數", combo ? Number(combo[2]) : 100);
+      const packs = readNumber(get("packs"), /^(\d+)\s*(?:包|瓶|罐)?$/, "包數", combo ? Number(combo[1]) : 0);
+      if (packageG <= 0) errors.push("每包克數必須大於 0");
+      if (combo && (packs !== Number(combo[1]) || packageG !== Number(combo[2]))) {
+        errors.push("現有克數的包裝算式與包數或每包克數不符，請核對");
+      }
+      const totalG = Math.round(packs * packageG * 100) / 100;
+      if (!Number.isSafeInteger(packs) || !Number.isFinite(packageG) || packageG > Number.MAX_SAFE_INTEGER ||
+          !Number.isFinite(totalG) || totalG > Number.MAX_SAFE_INTEGER || (packs > 0 && totalG <= 0)) {
+        errors.push("包裝數量或總克數無效");
+      }
+      const stockG = !stockRaw || combo ? totalG : readNumber(stockRaw, grams, "現有克數");
+      if (combo && !errors.length) warnings.push(packs + " 包 × " + packageG + " g = " + totalG + " g");
+      const price = readNumber(get("price"), /^(?:(?:US)?\$|USD)?\s*(\d+(?:\.\d+)?|\.\d+)$/i, "價格");
       const expiry = bulkDate(get("expiry"));
       if (stockG > 0 && !expiry) errors.push(get("expiry") ? `看不懂效期「${get("expiry")}」(用 2027-05-31 或 2027/05)` : "有庫存就要有效期");
       if (stockG > 0 && !get("price")) warnings.push("沒有價格,每克成本會是 0");
       // 現有克數比「包數 × 每包克數」還多:原本悄悄只入「包數 × 每包」那麼多(寫 130 g 只記 100 g)。照她寫的現有克數入,並提醒。
-      if (packs > 0 && stockG > packs * packageG + 1e-9) warnings.push(`現有 ${stockG} g 比 ${packs} 包 × ${packageG} g 還多 —— 照現有克數入庫,請確認包數`);
+      if (packs > 0 && stockG > totalG + 1e-9) warnings.push(`現有 ${stockG} g 比 ${packs} 包 × ${packageG} g 還多 —— 照現有克數入庫,請確認包數`);
       const purchaseRaw = get("purchaseDate");
       if (purchaseRaw && !bulkDate(purchaseRaw)) errors.push(`看不懂購買日「${purchaseRaw}」`);
       const brand = get("brand");
@@ -363,7 +386,7 @@
         product: { nameZh, nameEn: get("nameEn"), kind, form, brand, code: get("code"), ratio: form === "raw" || form === "honeypill" ? "" : "5:1", packageG,
           source: wordMatch(SOURCE_WORDS, sourceText, sourceText ? "other" : "other"), madeIn: get("madeIn"), origin: get("origin"),
           organic: truthy(get("organic")), frequent: truthy(get("frequent")), reorderG: "", openedShelfMonths: "", knowledgeId: "", archived: false },
-        lot: stockG > 0 ? { boughtG: packs > 0 ? Math.max(packs * packageG, stockG) : stockG, stockG, price, expiry, purchaseDate: bulkDate(purchaseRaw),
+        lot: stockG > 0 ? { boughtG: packs > 0 ? Math.max(totalG, stockG) : stockG, stockG, price, expiry, purchaseDate: bulkDate(purchaseRaw),
           place: get("place") || (wordMatch(SOURCE_WORDS, sourceText, "") ? "" : sourceText), lotNo: get("lotNo") } : null };
     });
     return { rows, usedHeader };

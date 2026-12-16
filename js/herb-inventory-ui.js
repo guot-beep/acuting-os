@@ -286,7 +286,7 @@
     const ok = rows.filter((r) => !r.errors.length);
     return `<section class="hi-panel" id="hiBulk"><h3>一次貼上清單建檔</h3>
       <p class="hi-hint">從 Excel / Google 試算表選取整張表複製貼上(第一列放標題),或照下面範例一行一筆。認得的標題:品名、品牌、種類、劑型、品牌編號、每包克數、包數、現有克數、價格(美金)、效期、購買日、購買地、地點、產地、製造地、有機、常用、批號。
-        效期可寫 2027-08-31、2027/8/31 或只寫 2027-08(當月最後一天)。有「包數」又有「現有克數」時,會先入買的量、再記一筆「建檔時已用掉」,每克成本才算得對。</p>
+        效期可寫 2027-08-31、2027/8/31 或只寫 2027-08(當月最後一天)。「現有克數」可填 2X100（2 包 × 100 g，共 200 g）。有「包數」又有「現有克數」時,會先入買的量、再記一筆「建檔時已用掉」,每克成本才算得對。</p>
       <textarea id="hiBulkText" rows="7" spellcheck="false" placeholder="${attr(BULK_EXAMPLE)}">${esc(bulkText)}</textarea>
       <div class="hi-toolbar"><button type="button" id="hiBulkPreview">預覽</button><button type="button" id="hiBulkExample">放入範例</button>
         ${bulkPreview ? `<button type="button" class="hi-primary" id="hiBulkApply" ${ok.length ? "" : "disabled"}>建立 ${ok.length} 筆</button><span class="hi-hint">${rows.length - ok.length ? `${rows.length - ok.length} 列有錯,不會建立` : "全部可以建立"}</span>` : ""}</div>
@@ -699,6 +699,19 @@
     }));
     wireVoid(el, render);
     // 一次貼上清單
+    const bulkInput = el.querySelector("#hiBulkText");
+    bulkInput?.addEventListener("input", () => {
+      bulkText = bulkInput.value;
+      if (!bulkPreview) return;
+      bulkPreview = null;
+      const apply = el.querySelector("#hiBulkApply");
+      if (apply) {
+        apply.disabled = true;
+        apply.textContent = "請重新預覽";
+        if (apply.nextElementSibling) apply.nextElementSibling.textContent = "貼上的內容已變更";
+      }
+      el.querySelector("#hiBulk .hi-table-wrap")?.remove();
+    });
     el.querySelector("#hiBulkExample")?.addEventListener("click", () => { bulkText = BULK_EXAMPLE; bulkPreview = null; render(); root().querySelector("#hiBulk")?.scrollIntoView({ block: "start" }); });
     el.querySelector("#hiBulkPreview")?.addEventListener("click", () => {
       bulkText = val(el, "hiBulkText");
@@ -708,6 +721,7 @@
     });
     el.querySelector("#hiBulkApply")?.addEventListener("click", () => {
       try {
+        if (!bulkPreview || bulkText !== bulkInput?.value) throw new Error("內容已變更，請重新預覽");
         const res = H.applyBulk(inv, H.parseBulk(bulkText, inv.products).rows, newId, today(), findKnowledgeId);
         if (commit(res.data, `已建立 ${res.products} 個品項、入庫 ${res.lots} 批`)) { bulkText = ""; bulkPreview = null; tab = "stock"; }
       } catch (err) { msg = { text: err.message, ok: false }; }
