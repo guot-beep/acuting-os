@@ -3585,32 +3585,7 @@
       "western_context_en": "Commonly managed with iron repletion, hormonal or non-hormonal agents to reduce bleeding, and treatment of structural causes. Documentation context only, not a treatment instruction.",
       "etiology_zh": "可能原因包括排卵功能異常、子宮肌瘤或息肉、子宮腺肌症、出血性疾病、藥物以及其他子宮／內分泌因素；妊娠相關出血需走不同評估路徑。",
       "western_pathology_zh": "月經過多屬異常子宮出血，指月經出血量或持續時間過多而影響健康或日常生活；它是多病因的出血表現，不是單一病理機轉。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.menorrhagia.legacy01",
@@ -3759,6 +3734,20 @@
           "text": "本次查證未找到月經過多針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -4160,32 +4149,7 @@
       "western_context_en": "Management is cause-specific and may include correcting prolactin or thyroid abnormalities, hormonal support, and nutritional/weight restoration. Documentation context only, not a treatment instruction.",
       "etiology_zh": "首先需排除懷孕；其他原因包括低體重或快速減重、飲食疾患、下視丘或腦下垂體問題、PCOS、甲狀腺疾病、原發性卵巢功能不全、壓力、慢性疾病，以及部分藥物或荷爾蒙避孕。",
       "western_pathology_zh": "繼發性閉經是原本已有月經後停止月經，屬多病因臨床表現，可來自生殖、內分泌、下視丘－腦下垂體、全身疾病、藥物或生理因素，而非單一病理機轉。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "classical_references_zh": "《蘭室秘藏．婦人門》：「婦人脾胃久虛，或形羸氣血俱衰，而致經水斷絕不行。或病中消胃熱，善食漸瘦，津液不生。夫經者血脈津液所化，津液既絕，為熱所灼，肌肉消瘦，時見渴燥，血海枯竭，病名曰血枯經絕。宜瀉胃之燥熱，補益氣血，經自行矣。…或因勞心，心火上行，月事不來，安心和血、瀉火，經自行矣。故《內經》云：月事不來者，胞脈閉也。胞脈者，屬心而絡於胞中，今氣上迫肺，心氣不得下通，故月事不來也。」",
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -4347,6 +4311,20 @@
           "text": "本次查證未找到繼發性閉經針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -5573,32 +5551,7 @@
       "western_context_en": "Commonly discussed within reproductive care regarding stimulation-protocol adjustment, fertility timing, and available options. Documentation context only, not a treatment instruction.",
       "etiology_zh": "卵巢儲備功能下降之中醫病機以「腎精虧虛」為核心。腎藏精,主生殖,腎中精氣是卵子生成與胞宮孕育之根本;先天稟賦不足,或後天房勞多產、久病失養、情志過極耗傷腎精,均使天癸漸衰、沖任氣血不充,卵泡生長與排出隨之減少,常見月經量少、週期縮短或提前、腰膝酸軟、頭暈耳鳴、夜尿頻多。腎陰虛者兼見五心煩熱、口乾咽燥、經色鮮紅量少;久病及氣血,兼夾氣血兩虛則面色無華、神疲乏力,受孕與著床能力隨之下降。",
       "western_pathology_zh": "卵巢儲備功能下降指女性卵子數量與品質較同齡女性提前下降,反映卵巢對排卵刺激反應能力減退,是年齡相關生育力下降的主要機轉,亦可因遺傳(如脆折 X 症候群前突變)、自體免疫疾病、骨盆腔手術、化學治療或放射治療而提前發生。臨床常以抗穆勒氏管荷爾蒙(AMH)偏低、月經週期第三天卵泡刺激素(FSH)偏高及超音波竇卵泡數減少作為評估指標,惟其與實際生育結果之相關性仍有限。此族群對排卵誘導藥物反應較差、取卵數較少,懷孕率與活產率隨儲備下降而降低,流產率則相對上升。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.diminished_ovarian_reserve.legacy01",
@@ -5719,6 +5672,20 @@
           "text": "本次查證未找到 DOR 針灸療效之系統性回顧來源；ASRM 強調卵巢儲備指標不能準確預測自然生育力，須避免將針灸療效宣稱延伸超出證據",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -6808,32 +6775,7 @@
       "western_context_en": "Depending on symptoms and risk, management may include lifestyle measures, non-hormonal agents, hormone therapy, and local treatments. Documentation context only, not a treatment instruction.",
       "etiology_zh": "自然生殖老化與卵巢濾泡功能逐步下降推動此轉變；症狀部分來自雌激素變化及相關神經內分泌效應。",
       "western_pathology_zh": "更年期轉變與卵巢荷爾蒙產生下降及波動有關，直到月經永久停止；可能出現血管舒縮、睡眠、情緒、泌尿生殖與月經型態改變，個體差異很大。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.menopause_syndrome.legacy01",
@@ -6959,6 +6901,20 @@
           "text": "本次查證未找到更年期症候群針灸療效之系統性回顧來源，此為執業範圍謹慎建議",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -7394,26 +7350,6 @@
       "western_context_en": "Commonly managed with lactation guidance, increasing effective feeding, and whole-person support, evaluating underlying causes when needed. Documentation context only, not a treatment instruction.",
       "etiology_zh": "因素包括刺激／排乳不足、含乳或轉乳問題、泌乳延遲、母體生理／內分泌、部分藥物疾病與嬰兒因素。",
       "western_pathology_zh": "可指主觀或實際乳量／轉乳不足；需區分產乳不足與排乳／轉乳效率不佳，並同時評估母嬰。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "膻中",
@@ -7431,11 +7367,6 @@
           "name_zh": "足三里",
           "code": "ST36"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -7570,6 +7501,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -8359,32 +8304,7 @@
       "western_context_en": "Acute infection is treated with antibiotics; chronic sequelae often need pain management and fertility-related evaluation. Documentation context only, not a treatment instruction.",
       "etiology_zh": "慢性骨盆腔炎後遺之中醫病機多屬「濕熱瘀阻」與「氣滯血瘀」並見。急性感染期濕熱毒邪內侵胞宮胞脈,若失於清解或治不徹底,濕熱與氣血相搏,日久蘊結為瘀,阻滯胞脈胞絡,形成癥瘕沾黏;臨床可見下腹墜痛或刺痛、腰骶酸痛、帶下量多色黃質稠、經行或勞累後疼痛加劇。病久濕熱漸清而瘀滯未化,或素體脾腎不足者,可轉為氣血兩虛兼夾瘀滯,疼痛轉為隱痛喜按,並因胞脈沾黏、輸卵管閉阻而影響攝精成孕。",
       "western_pathology_zh": "慢性骨盆腔炎後遺指急性骨盆腔發炎性疾病(多由披衣菌、淋病雙球菌等上行性感染子宮、輸卵管及周邊組織所致)未獲及時或完整治療後所遺留之長期併發症,包括輸卵管沾黏與阻塞、卵巢周圍沾黏、慢性骨盆腔疼痛及輸卵管性不孕;曾患骨盆腔炎者子宮外孕風險亦隨之上升,且風險隨感染次數增加而遞增。診斷多依病史與骨盆腔檢查,必要時以影像或腹腔鏡評估沾黏程度,治療重點在於預防復發感染並視生育需求評估是否需輔助生殖介入。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.pid_chronic.legacy01",
@@ -8506,6 +8426,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -8556,32 +8490,7 @@
       "western_context_en": "Commonly managed with antifungal agents and addressing contributors. Documentation context only, not a treatment instruction.",
       "etiology_zh": "外陰陰道念珠菌感染屬中醫「帶下病」範疇,病機以脾虛濕盛、濕鬱化熱下注為主。脾主運化水濕,脾氣虛弱、運化失職,水濕內停,復感外邪或濕鬱化熱,濕熱穢濁下注胞宮胞脈,損傷帶脈約束功能,故見帶下量多、色白如豆渣狀或黃稠、外陰搔癢灼熱;若脾虛為主而濕邪偏盛,則帶下色白清稀、綿綿不絕,伴神疲乏力、食少便溏,遇勞加重,反覆發作。",
       "western_pathology_zh": "外陰陰道念珠菌感染為念珠菌屬(以白色念珠菌為主)過度增生所致之陰道炎,約七至八成女性一生中至少發作一次,好發於使用抗生素、妊娠、控制不良之糖尿病及免疫功能低下者。典型表現為外陰搔癢、灼熱感、性交疼痛,合併白色濃稠似凝乳狀分泌物,陰道黏膜紅腫,陰道酸鹼值通常維持正常範圍(有別於細菌性陰道炎)。診斷可依臨床表現配合陰道分泌物顯微鏡檢或培養確認,反覆發作(一年四次以上)者宜評估潛在誘因並考慮延長療程。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.vulvovaginal_candidiasis.legacy01",
@@ -8707,6 +8616,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -9113,26 +9036,6 @@
       "western_context_en": "Commonly managed with serotonergic agents, hormonal approaches, and psychological support. Documentation context only, not a treatment instruction.",
       "etiology_zh": "經前不悅症之中醫病機為經前症候群之重症化,以肝鬱化火與心脾兩虛為主要類型。素體肝鬱氣滯者,經前氣血下注沖任、肝失條達,鬱久化火,肝火上擾心神,故見經前情緒劇烈波動、易怒暴躁、失控感明顯,伴口苦咽乾、頭脹目赤;心脾兩虛者,氣血生化不足,心神失養,經前更顯情緒低落、焦慮不安、失眠健忘、疲倦乏力。諸症均具明顯週期性,隨月經來潮氣火得瀉、心神漸安而緩解,經淨後如常人,此規律性發作為辨證關鍵。",
       "western_pathology_zh": "經前不悅症為經前症候群之嚴重亞型,以黃體期顯著且致殘性之情緒症狀為主要表現,包括明顯情緒不穩、易怒或憤怒加劇、抑鬱或絕望感、焦慮或緊張,並合併軀體症狀如乳房脹痛與腹脹,顯著影響人際關係與日常功能,月經來潮後數日內症狀緩解。目前認為並非單純荷爾蒙濃度異常,而與部分女性中樞神經系統對排卵後黃體素代謝物(如異孕烯醇酮)之血清素與 GABA-A 受體敏感性異常有關。診斷需以連續至少兩個週期之前瞻性症狀日誌確認症狀之週期性,並排除其他潛在精神疾病之經前惡化。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "三陰交",
@@ -9146,11 +9049,6 @@
           "name_zh": "關元",
           "code": "CV4"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
@@ -9263,6 +9161,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -9313,32 +9225,7 @@
       "western_context_en": "Management targets the underlying cause with adjunctive pain control. Documentation context only, not a treatment instruction.",
       "etiology_zh": "繼發性痛經之中醫病機以氣滯血瘀為核心,因骨盆腔器質病變(如子宮內膜異位、子宮腺肌症、肌瘤或骨盆腔發炎沾黏)導致胞脈氣血運行受阻,不通則痛,故經行小腹脹痛拒按,經色紫暗夾血塊,血塊排出後痛減;寒凝血瘀者,遇冷加劇、得溫則舒;濕熱瘀阻者,則痛連腰骶、帶下黃稠、經行發熱。與原發性痛經多屬功能性不同,繼發性痛經之疼痛型態常隨病程進展或病灶變化,且好發於初經多年後新發或既往經痛型態明顯改變者,提示需進一步查明潛在器質病因。",
       "western_pathology_zh": "繼發性痛經指伴隨可辨識骨盆腔器質病變之經期疼痛,常見病因包括子宮內膜異位症、子宮腺肌症、子宮肌瘤、骨盆腔發炎性疾病後遺沾黏、子宮內避孕器使用,以及子宮頸狹窄、子宮息肉等結構異常。與好發於初經後二至三年內、以子宮收縮相關前列腺素分泌過多為主要機轉之原發性經痛不同,繼發性經痛常於成年後新發、疼痛型態隨月經週期以外時間持續存在,或既有經痛忽然加劇及改變性質,故臨床評估重點在於透過病史、理學檢查及影像(必要時腹腔鏡)確認並處理潛在病灶,而非僅止痛。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "red_flag_refs": [
         "rf.secondary_dysmenorrhea.legacy01",
@@ -9439,6 +9326,20 @@
           "text": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。",
           "reason": "2026-08-12 由 SOL 逐病查證結果取代。舊註記多為「本次查證未找到系統性回顧來源」,而該類說法在本專案已被推翻過一次(胎位不正卡宣稱查不到,實則 Cochrane CD003928 自 2005 年即存在)。原句保留備查。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -24604,32 +24505,7 @@
       "review_status": "draft",
       "etiology_zh": "發炎性腸道疾病屬中醫「久痢」「腸澼」「臟毒」範疇。素體脾胃虛弱，復因飲食不節、外感濕熱之邪，濕熱蘊結大腸，壅遏氣機，腐灼腸絡，而見腹痛、下痢膿血；若情志失調，肝鬱乘脾，則見腹痛即瀉、瀉後痛減；病久脾傷及腎，火不暖土，可見五更瀉、完穀不化；久病入絡，氣血瘀滯，腸絡受損，可見腹部包塊、便血反覆不止；病程遷延則氣血兩虛，正氣愈虛，邪愈難去，形成虛實夾雜之候。",
       "western_pathology_zh": "發炎性腸道疾病包括潰瘍性結腸炎與克隆氏症，是腸道黏膜對腸道菌叢產生異常免疫反應所致的慢性復發性發炎疾病，與遺傳易感性（如 NOD2 基因變異）、腸道屏障功能缺損及環境因子（吸菸、感染、飲食）有關。潰瘍性結腸炎病灶連續分布於大腸黏膜層，以直腸為起點向近端蔓延；克隆氏症則可侵犯自口腔至肛門的全消化道，呈跳躍性分布並可深達腸壁全層，產生廔管、狹窄與膿瘍等併發症。主要表現為腹痛、腹瀉、黏液血便、體重減輕及疲倦，長期發炎亦增加大腸癌風險。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "炎症性腸病"
@@ -24810,6 +24686,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -26372,32 +26262,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫無此病名,依「脅痛」「積聚」「肥氣」「痰濁」論。病機:過食肥甘,久坐少動,脾失健運——水穀精微不歸正化,聚而為濕,凝而為痰,膏脂內蓄,浸淫於肝;肝失疏泄,氣機鬱滯,痰氣互結於脅下;久則痰瘀互結,漸成積聚(纖維化之象)。本在脾(運化失司),標在痰瘀,樞在肝(疏泄不利)。多無明顯自覺症,或右脅悶脹、身重倦怠、舌苔厚膩——「無症狀而有形」正是痰濁膏脂之性。治重健脾化痰、疏肝消滯,病久佐活血化瘀軟堅。",
       "western_pathology_zh": "非酒精性脂肪肝(國際命名已更新為代謝功能障礙相關脂肪性肝病)是肝細胞內脂肪過度堆積而無大量飲酒史,核心機轉是胰島素阻抗:脂肪組織脂解失抑制,游離脂肪酸湧入肝臟,肝內脂質新生上調,輸出與氧化不及,三酸甘油酯堆積。疾病是一個譜:單純脂肪變(預後良好)→脂肪肝炎(肝細胞氣球樣變與發炎——脂毒性、氧化壓力、腸-肝軸參與)→纖維化→肝硬化與肝細胞癌;纖維化分期是預後的最強預測指標。它與肥胖、第2型糖尿病、血脂異常互為表裡,心血管疾病是這群患者的首位死因——治療的主軸是減重與代謝共病管理。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -26419,6 +26284,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine has no name for this; it is reasoned through flank pain, accumulations (ji ju), \"fat qi,\" and phlegm turbidity. Mechanism: rich eating and sedentary living defeat the spleen's transport — food essence fails to transform properly, gathering into damp, congealing into phlegm, and fatty turbidity stores up and soaks the liver; the liver loses free-coursing, qi constrains, and phlegm and qi bind beneath the flank; with time phlegm and stasis interlock, gradually forming accumulation (the image of fibrosis). Root in the spleen (failed transport), branch in phlegm and stasis, pivot at the liver (impaired coursing). Most cases have no complaint, or dull right-flank fullness, heavy body, fatigue, and a thick greasy tongue coat — \"formed yet symptomless\" is precisely the nature of turbid phlegm and fat. Treatment stresses fortifying the spleen and transforming phlegm, coursing the liver and dispersing stagnation, adding blood-invigorating and softening methods late.",
@@ -26536,32 +26415,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「脅痛」「膽脹」。膽為中清之腑,附於肝,司貯泄膽汁,其用全賴肝之疏泄——病機軸心即肝膽疏泄失常:情志不遂,肝氣鬱結,膽失通降,脅痛脘悶、噯氣太息,痛勢隨情緒起伏;過食肥甘,濕熱內生,蘊結肝膽,口苦嘔惡、右脅脹痛;氣鬱日久化火,或久病入絡夾瘀。「餐後痛作」正合食入肝膽當疏而不疏之象。治以疏肝利膽為軸,佐清熱化濕、理氣和胃;情志調攝是防復之本——此病之身心相關,兩醫學圖像一致。",
       "western_pathology_zh": "膽道功能障礙指無結石而有膽源性疼痛的功能性疾病,主要兩型:膽囊功能障礙——膽囊收縮排空不良,肝膽閃爍造影射出分數偏低,餐後(尤其油膩)右上腹痛而超音波無結石;Oddi 括約肌功能障礙——括約肌張力異常使膽汁胰液排出受阻,膽道型疼痛可伴肝酶或膽管擴張,亦是膽囊切除後疼痛持續的原因之一。機轉涉及膽道平滑肌動力異常、內臟高敏感與腸-膽神經調節失衡,與功能性消化疾病譜相連。診斷是排除性的:先排除結石、微結石與腫瘤;膽囊切除對典型膽囊型有效,但對不典型者獲益不確定——選擇病人比手術本身更關鍵。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -26583,6 +26437,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's flank pain and \"gallbladder distension.\" The gallbladder is the bowel of central clarity, attached to the liver, storing and releasing bile — its function rides entirely on the liver's free-coursing, so the mechanism's axis is disturbed liver-gallbladder coursing: emotional frustration knots liver qi, the gallbladder loses its descent — flank pain with epigastric oppression, belching and sighing, the pain tracking mood; rich fatty food breeds damp-heat that smolders in liver and gallbladder — bitter mouth, nausea, distending right-flank pain; long constraint transforms into fire, or chronic disease enters the collaterals with stasis. Pain after meals fits the image of food arriving when the liver-gallbladder should course but does not. Treatment pivots on coursing the liver and disinhibiting the gallbladder, assisted by clearing heat, transforming damp, and harmonizing the stomach; emotional regulation is the root of prevention — here the mind-body linkage of the two medical pictures coincides.",
@@ -26674,36 +26542,11 @@
       "review_status": "draft",
       "etiology_zh": "中醫視化療藥為攻伐之「藥毒」:毒傷脾胃,運化失司,胃氣不降反升——嘔吐之總病機仍是「胃失和降,氣逆於上」(課件嘔吐綱要同此)。分層:藥毒直傷,胃氣上逆,得藥即吐;脾胃素虛者,中氣受戕更甚,食入即吐、納呆倦怠;久療耗氣傷陰,胃陰虧虛,乾嘔少津;痰濕中阻者嘔吐痰涎、胸脘痞悶。預期性嘔吐屬肝鬱犯胃——未藥先嘔,情志所觸。治重和胃降逆、顧護中氣,扶正以耐攻伐;內關為代表性介入穴(療效證據屬治療層,不在此述)。",
       "western_pathology_zh": "化療引起的噁心嘔吐有清楚的神經藥理迴路:化療藥損傷腸黏膜使腸嗜鉻細胞釋放血清素,刺激迷走傳入的 5-HT3 受體;藥物與其代謝物同時作用於延髓最後區的化學受體觸發區;訊號匯聚於孤束核與中樞嘔吐模式發生器。急性型(給藥24小時內)以血清素/5-HT3 路徑為主,延遲型(24小時後,順鉑類典型)以 P 物質/NK-1 受體為主——止吐藥組合即按此雙路徑設計。預期性嘔吐是條件反射(進醫院聞到氣味即噁心),一旦形成極難消除,故第一週期就把急性期控制好是最重要的預防。風險分層看藥物致吐性與病人因素(年輕、女性、暈動症史、低飲酒史者風險高)。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "內關",
           "code": "PC6"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
@@ -26726,6 +26569,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine reads chemotherapy as an attacking \"drug toxin\": the toxin wounds spleen and stomach, transport fails, and stomach qi ascends instead of descending — the governing mechanism of all vomiting, \"the stomach losing harmonious descent, qi rebelling upward\" (the course vomiting outline says the same). Layers: direct toxin injury with stomach qi rebelling — vomiting on dosing; in the constitutionally spleen-stomach weak, middle qi is cut down further — vomiting on eating, no appetite, exhaustion; long courses consume qi and yin — stomach-yin deficiency with dry retching and scant fluids; phlegm-damp obstructing the middle — vomiting phlegmy drool with chest-epigastric oppression. Anticipatory vomiting is liver constraint invading the stomach — retching before the drug, triggered by emotion. Treatment stresses harmonizing the stomach, downbearing rebellion, and guarding middle qi so the patient can withstand the attack; PC6 is the representative intervention point (efficacy evidence belongs to the treatment layer, not here).",
@@ -26877,26 +26734,6 @@
       "review_status": "draft",
       "etiology_zh": "中醫論此,綱在「六腑以通為用,以降為順」:金刃所傷,耗氣動血——氣虛則大腸傳送無力,血瘀則腑氣澀滯;麻醉攻伐,脾胃受抑,運化暫廢;臥床少動,氣機不行。腑氣壅滯於中,濁陰不降,故腹脹、噁心、便閉不轉矢氣——此非燥屎內結之實秘,乃氣虛氣滯為主、虛實夾雜之證,攻下峻劑反傷正氣。治重補氣運脾、理氣通腑,佐活血;早進飲食、早下床即中醫「動則氣行」之理——兩醫學在此完全同向。",
       "western_pathology_zh": "術後腸麻痺是腹部(及其他)手術後腸蠕動的暫時性停擺:腸道操作觸發腸壁巨噬細胞發炎反應,抑制平滑肌;手術應激活化交感抑制反射弧(內臟傳入-脊髓-交感傳出),抑制蠕動;鴉片類鎮痛藥作用於腸道 μ 受體,雪上加霜。三者疊加,小腸最先恢復、胃次之、結腸最晚——臨床以排氣排便恢復為終點。表現為腹脹、噁心、無排氣;超過預期時程(結腸性通常數日)須與機械性腸阻塞及腹腔併發症鑑別。加速康復外科的多項措施——微創、限制性輸液、減鴉片多模式鎮痛、早期進食與下床——都是針對上述機轉,咀嚼口香糖亦作為假飼刺激被研究。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "足三里",
@@ -26906,11 +26743,6 @@
           "name_zh": "內關",
           "code": "PC6"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
@@ -26933,6 +26765,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's frame here is \"the six bowels function by flowing through; descent is their proper order\": the metal blade's injury consumes qi and stirs blood — with qi deficient the large intestine lacks force to convey, with blood static the bowel qi runs astringed; anesthesia's assault suppresses spleen and stomach, halting transport; bed rest stills the qi dynamic. Bowel qi congests in the middle, turbid yin fails to descend — hence distension, nausea, and closure without passing gas. This is not the excess constipation of dry stool binding within, but a mixed pattern led by qi deficiency and qi stagnation, where drastic purgatives would only wound the upright. Treatment stresses boosting qi and moving the spleen, regulating qi and unblocking the bowels, with blood-invigorating assistance; early feeding and early ambulation are precisely the Chinese principle that \"movement moves qi\" — the two medicines point the same way here.",
@@ -27079,32 +26925,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫依「食滯」「腹痛」「泄瀉」論,病機重心在脾:脾胃素虛,運化無權,特定飲食(乳、麥、生冷肥甘)超其所能,水穀不化,清濁不分,混雜而下——脘腹脹痛、腸鳴泄瀉,量多則發、量少則安,正合「劑量依賴」之象。肝鬱乘脾者,症狀隨情志緊張波動,與腸躁重疊;寒濕困脾者遇生冷即發。此屬「脾虛不運、食滯不化」,非中醫「毒」之概念——治重健脾助運、消食化滯,佐溫中或疏肝隨證;脾運得復,所耐漸廣,不以長期禁絕為務。",
       "western_pathology_zh": "食物不耐與食物過敏是不同機轉,鑑別是這張卡的臨床核心:過敏是免疫反應(IgE 介導者可致蕁麻疹、血管性水腫乃至過敏性休克,微量即發);不耐是非免疫機轉,症狀劑量依賴、多限於消化道。常見不耐機轉:乳糖酶缺乏——未分解乳糖進入結腸,滲透性腹瀉加細菌發酵產氣;FODMAP 類短鏈可發酵碳水化合物——同理引起脹氣腹瀉,是腸躁症飲食策略的標靶;組織胺不耐(DAO 酶活性不足)與食品添加物反應。乳糜瀉又另當別論——它是麩質觸發的自體免疫腸病,須血清學與切片確診,不可僅憑「吃了不舒服」歸類。自我報告的食物不耐盛行率遠高於客觀證實率,盲測激發才是金標準;長期無依據的剔除飲食有營養風險。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -27126,6 +26947,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine reasons from food stagnation, abdominal pain, and diarrhea, centering the mechanism on the spleen: a constitutionally weak spleen-stomach lacks transport capacity, so particular foods (dairy, wheat, raw-cold, rich-greasy) exceed what it can transform — grain and water go unprocessed, clear and turbid fail to separate and descend mixed — distending pain, borborygmi, diarrhea, flaring with larger amounts and quiet with small ones, exactly the dose-dependent image. Where liver constraint overrides the spleen, symptoms swing with emotional tension, overlapping irritable bowel; where cold-damp encumbers the spleen, raw-cold food sets it off. This is \"spleen deficiency failing to transport, food stagnating untransformed\" — not a Chinese-medicine notion of \"toxin.\" Treatment stresses fortifying the spleen and aiding transport, dispersing food and transforming stagnation, warming the middle or coursing the liver by pattern; as spleen transport recovers, tolerance widens — permanent prohibition is not the goal.",
@@ -27614,26 +27449,6 @@
       "source_type": "sourced_cloudtcm_record",
       "etiology_zh": "焦慮症屬中醫「鬱證」、「臟躁」範疇，病機多因情志所傷、肝失疏泄，氣機鬱結日久化火，上擾心神，發為心煩易怒、坐臥不安；或思慮勞倦傷及心脾，氣血生化不足，心神失養而見忐忑不安、易驚善恐；素體陰虛或病久傷陰者，肝腎陰虛、虛火內擾，心神不寧尤甚；痰熱內蘊、上蒙清竅亦可見胸悶煩躁、坐臥難安。臨床以肝鬱化火、心脾兩虛、陰虛火旺、痰熱擾心為常見證型。",
       "western_pathology_zh": "西醫認為廣泛性焦慮症與恐懼、擔憂相關腦區的功能失調有關，涉及杏仁核過度活化與前額葉調控功能不足，導致對威脅性刺激的評估與抑制失衡；神經傳導物質方面與 GABA 抑制性訊號不足、麩胺酸系統失調及血清素、正腎上腺素路徑異常有關；下視丘—腦垂體—腎上腺軸（HPA 軸）長期過度活化，皮質醇分泌失調，亦與慢性焦慮狀態相關。發病為遺傳體質與慢性壓力、創傷等環境因素交互作用的結果，常合併自律神經症狀如心悸、肌肉緊繃、腸胃不適。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "神門",
@@ -27643,11 +27458,6 @@
           "name_zh": "百會",
           "code": "GV20"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "sources": [
         "https://cloudtcm.com/disease/tcm/319",
@@ -27858,6 +27668,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -28666,32 +28490,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫依「驚悸」「奔豚」論——奔豚氣「從少腹起,上衝咽喉,發作欲死,復還止」(《金匱要略》),與恐慌發作氣自下衝、瀕死感、發過即止的形態驚人相合。病機:「驚則氣亂,恐則氣下」——猝受驚恐,心氣逆亂;心膽氣虛者,觸事易驚,發作後惕惕不安;腎氣虛於下,水寒之氣挾衝脈上逆凌心,即奔豚之象;陰虛火旺、痰火擾心者,發時心悸煩熱。發作期平衝降逆、鎮驚安神,緩解期補益心膽腎、固其本——本虛(心膽腎)標實(氣逆痰火)之判是辨證軸。",
       "western_pathology_zh": "恐慌症的單位事件是恐慌發作:數分鐘內衝頂的強烈恐懼,伴心悸、胸悶、呼吸困難、頭暈、出汗、瀕死感或失控感——一場突發的自主神經風暴;恐慌「症」則是反覆發作加上對再發作的持續預期焦慮與迴避行為(嚴重者發展為懼曠症)。機轉假說:腦幹對二氧化碳與窒息訊號的化學敏感性過高(「窒息假警報」理論——過度換氣與二氧化碳激發試驗的證據)、藍斑去甲腎上腺素系統不穩定、恐懼迴路條件化。發作本身良性但極似急症——首次發作須排除心肌梗塞、心律不整、氣胸、甲亢、低血糖;確診後的衛教(「這不會致死」)本身就有治療效果。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -28713,6 +28512,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine reasons from fright palpitations and ben tun (running piglet) — the qi that \"rises from the lower abdomen, surges to the throat, feels like dying, then subsides and stops\" (Jin Gui Yao Lue), astonishingly congruent with a panic attack's surge from below, sense of death, and complete remission after the episode. Mechanism: \"fright throws qi into chaos; fear makes qi descend\" — sudden terror deranges heart qi; in those with heart-gallbladder qi deficiency, any stimulus startles and post-attack apprehension lingers; where kidney qi is weak below, cold-water qi rides the Chong mai upward to assault the heart — the running-piglet image itself; yin deficiency with flaring fire or phlegm-fire harassing the heart gives hot, agitated palpitations at attack. During attacks: calm the surging, downbear rebellion, settle fright, quiet the spirit; between attacks: supplement heart, gallbladder, and kidney to secure the root — the deficiency-root/excess-branch split is the axis of differentiation.",
@@ -28941,26 +28754,6 @@
       "review_status": "draft",
       "etiology_zh": "創傷後壓力症屬中醫「驚悸」、「臟躁」範疇，病機以卒受驚恐、驚則氣亂為先導，致心神浮越、不能自主，反覆出現創傷情境的閃回與惡夢；病久不解，耗傷心膽之氣，心膽氣虛則見易驚善恐、聞聲即驚；肝失疏泄，氣鬱化火，可見煩躁易怒、情緒難以自控；病程遷延，氣血陰精暗耗，心脾兩虛或心腎不交，則見神情淡漠、恍惚不安、夜寐不寧、記憶反覆閃回而難以自制。臨床以心膽氣虛、肝鬱化火、心脾兩虛為常見證型。",
       "western_pathology_zh": "PTSD 的西醫病理機轉涉及杏仁核對威脅相關線索的過度活化、海馬迴體積縮小導致情境記憶與時間脈絡整合功能受損，使創傷記憶片段化並在不當情境下被觸發（閃回）；前額葉皮質對杏仁核的下行抑制功能減弱，恐懼消除（extinction）機制失效；下視丘—腦垂體—腎上腺軸調節異常，部分患者呈現基礎皮質醇偏低而正腎上腺素反應性過高的型態，形成過度警覺、驚跳反應增強等交感神經亢奮症狀。發病與創傷嚴重度、既往創傷史、社會支持及遺傳體質等因素相關。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "太衝",
@@ -29014,11 +28807,6 @@
           "name_zh": "腎俞",
           "code": "BL23"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
@@ -29177,6 +28965,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -29473,32 +29275,7 @@
       "review_status": "draft",
       "etiology_zh": "注意力不足過動症屬中醫兒科「健忘」、「躁動」範疇，病機多為先天稟賦不足，腎精未充，腦髓失養，故見注意力難以集中、學習遲鈍；後天脾虛則生化乏源，氣血不足以養心神，加之肝常有餘，肝陽偏亢、肝風內動，可見坐立不安、衝動易怒、動作難以自控；脾虛生濕，濕聚成痰，痰火上擾心神，則見情緒躁動、言行冒失。臨床以腎虛肝旺、心脾兩虛、痰火擾心為常見證型，治療重在補腎填精、健脾益氣、平肝潛陽、清心化痰。",
       "western_pathology_zh": "ADHD 的西醫病理機轉主要涉及前額葉—紋狀體神經迴路中多巴胺與正腎上腺素傳導不足，影響執行功能、抑制控制與工作記憶，導致注意力難以持續、衝動控制不佳與過動行為；影像學研究顯示部分患者大腦皮質成熟速度較同齡兒童延遲；遺傳率高，屬多基因交互作用之神經發展性疾患，亦與孕期環境因子（如早產、菸酒暴露）有關。症狀通常在學齡前後顯現，可持續至成年，常合併學習或情緒調節困難。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "過動症"
@@ -29644,6 +29421,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -29852,32 +29643,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫置於「虛勞」與「鬱證」之交界。「勞則氣耗」「思則氣結」——長期勞倦思慮,先耗心脾:氣血暗損,神疲乏力、寐差健忘、納減;肝鬱氣滯與之並行:責任糾結,情志不暢,胸脅悶脹、太息易怒;久則由氣及陰、由脾及腎——腎精漸虧,腰酸耳鳴、晨起不振,陰陽俱損者畏寒與虛熱交見。此病是「漸耗」之象:非一日之損,亦非一日可復;治以補益心脾、益氣養血為基,疏肝解鬱為輔,及腎者填精固本——而節勞、寐足、有時有節,即是最根本的「補」。",
       "western_pathology_zh": "過勞不是正式醫學診斷——國際疾病分類將其定位為「職業現象」:長期工作壓力未獲妥善管理的結果,三個維度是能量耗竭、對工作的心理距離或憤世態度、專業效能感下降。生理基礎是慢性壓力反應:HPA 軸與交感系統長期活化,皮質醇節律紊亂,睡眠結構受損,發炎指標偏高,免疫與代謝隨之受累——「壓力荷爾蒙的長期洪水」侵蝕本應急用的系統。它與憂鬱症有重疊但不等同(境遇特異性是鑑別線索);軀體表現(頭痛、腸胃不適、血壓上升、易感染)常是就醫主訴。恢復依賴負荷-恢復平衡的重建:睡眠、邊界、運動與社會支持——單靠意志力撐過去正是致病邏輯的延續。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -29899,6 +29665,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine places burnout at the border of deficiency-taxation (xu lao) and constraint. \"Taxation consumes qi; worry knots it\" — prolonged toil and rumination first drain heart and spleen: qi and blood are silently spent — exhaustion of spirit, poor sleep, forgetfulness, reduced appetite; liver constraint runs alongside: duties knotted, emotions uncoursed — chest and flank oppression, sighing, irritability; with time the damage moves from qi to yin and from spleen to kidney — kidney essence dwindles, with lumbar soreness, tinnitus, mornings without lift, and in dual yin-yang injury, chills alternating with deficient heat. This is the image of gradual depletion: not one day's damage, nor one day's repair. Treatment rests on supplementing heart and spleen and boosting qi-blood, assisted by coursing the liver, and where the kidney is reached, replenishing essence to secure the root — while measured work, sufficient sleep, and rhythm in daily life are themselves the most fundamental \"tonic.\"",
@@ -30068,26 +29848,6 @@
       "review_status": "draft",
       "etiology_zh": "中醫「虛勞」,而課件的分層很關鍵:非純虛——外感之後「餘邪未清」與正虛並存。餘邪留戀少陽,寒熱往來、胸脅苦滿、脈弦;或滯於陽明,身熱心煩。正虛之層:脾氣虛——四肢困倦、納呆便溏,「脾主四肢肌肉」,勞動後倦怠之象與此最合;腎虛——精虧則腦轉耳鳴、腰膝酸軟,晨起不振;肝鬱——久病情志抑鬱,加重氣機不暢;兼痰濕者頭重如裹。「虛不受補」是此病常見陷阱:餘邪未清而峻補,反致纏綿——先清透餘邪、再緩緩補益,分階施治是課件與臨床的共同結論。",
       "western_pathology_zh": "慢性疲勞症候群(肌痛性腦脊髓炎)的定義性特徵:持續超過六個月、休息不能緩解的重度疲勞,加上「勞動後倦怠」——體力或腦力活動後症狀不成比例地惡化,可延遲一兩天出現、持續數日,這是與一般疲勞和憂鬱的關鍵區分;伴認知困難(腦霧)、無恢復感的睡眠、直立不耐。課件指其常於病毒感染後起病(EB 病毒、HHV-6 為代表),機轉研究指向免疫調節異常、自主神經失衡與細胞能量代謝受損,但尚無確立的單一機轉與生物標記——診斷仍靠症狀標準加排除(甲狀腺、貧血、睡眠呼吸中止、憂鬱等)。照護核心是節律管理(pacing)——在能量包絡內活動,避免推撞-崩潰循環;分級運動療法的證據與爭議並存,勞動後倦怠明顯者不宜強推。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "足三里",
@@ -30097,11 +29857,6 @@
           "name_zh": "關元",
           "code": "CV4"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
@@ -30124,6 +29879,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's deficiency-taxation (xu lao) — but the handout's layering is the key point: not pure deficiency, rather \"residual pathogen unresolved\" after an external contraction coexisting with upright deficiency. The lingering evil may rest in Shaoyang — alternating chills and fever, chest-flank oppression, wiry pulse — or lodge in Yangming with body heat and vexation. The deficient layer: spleen qi deficiency — heavy weary limbs, poor appetite, loose stools; \"the spleen governs the four limbs and flesh,\" the closest match to post-exertional malaise; kidney deficiency — essence depletion with dizzy head, tinnitus, sore lumbar and knees, mornings without lift; liver constraint — long illness with depressed mood worsening the qi dynamic; phlegm-damp adds a head wrapped in cloth. \"Deficiency that cannot accept tonics\" is this disease's standing trap: heavy tonification before the residual evil clears only entrenches it — vent the residual first, then supplement slowly, in stages: the shared conclusion of handout and clinic.",
@@ -30341,26 +30110,6 @@
       "review_status": "draft",
       "etiology_zh": "不寧腿症候群屬中醫「血痺」、「著痺」範疇，病機以肝血不足、筋脈失於濡養為主，血虛生風，虛風內動，故見夜臥則下肢酸脹麻痛、蟲行蟻走感，必欲移動或捶打方能稍緩；脾腎兩虛、氣血生化不足者，血不養筋之象尤甚，常兼見面色萎黃、倦怠乏力；病久夾瘀夾寒者，經絡阻滯不通，症狀入夜加重，得溫得動則減。臨床以肝血不足、脾腎兩虛、血虛夾瘀為常見證型。",
       "western_pathology_zh": "西醫認為不寧腿症候群與中樞多巴胺系統功能失調有關，症狀多呈現明顯的日夜節律（傍晚至夜間加重），與多巴胺傳導在此時段相對不足有關；另一項重要機轉為腦部鐵蛋白儲存不足（即使周邊血清鐵正常），影響多巴胺合成所需之酪胺酸羥化酶活性。次發性不寧腿症候群常見於缺鐵性貧血、慢性腎臟病（尿毒症）、妊娠及周邊神經病變患者；家族遺傳傾向亦已於部分病例中被證實。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "腎俞",
@@ -30414,11 +30163,6 @@
           "name_zh": "懸鐘",
           "code": "GB39"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "etiology_en": "Restless legs syndrome falls within the TCM categories of \"blood impediment\" (xue bi) and \"fixed impediment\" (zhuo bi). The pathogenesis is primarily liver blood insufficiency failing to nourish the sinews and vessels; blood deficiency generates internal wind, so at night — when blood is even more depleted — the lower limbs develop an aching, distended, crawling sensation that compels movement or rubbing for temporary relief. In those with combined spleen-kidney deficiency and insufficient generation of qi and blood, the inability of blood to nourish the sinews is more pronounced, often accompanied by sallow complexion and fatigue. In long-standing cases complicated by blood stasis or cold, obstruction of the channels and collaterals worsens symptoms at night, which ease with warmth and movement. Commonly seen clinical patterns include liver blood insufficiency, combined spleen-kidney deficiency, and blood deficiency with stasis.",
@@ -30632,6 +30376,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -31454,32 +31212,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫視菸草為辛溫燥熱之品:「菸為辛熱之魁」,久吸燻灼肺道,耗傷肺陰,釀痰生熱——戒前之體,多是肺陰不足兼痰熱內蘊。戒斷期的病機重心轉至肝與心神:所嗜驟斷,肝失疏泄,氣機鬱滯——煩躁易怒、胸悶太息;心神失於所倚,虛煩不寧、寐差;脾胃之氣乍蘇,納增而易生濕滯,體重之增即此。治以清肺潤燥化痰為底,疏肝解鬱、寧心安神為主軸,佐健脾化濕;耳穴與體針即循此設計(療效證據屬治療層)。渴求隨情境而發,正合「肝隨境動」——避境與調肝並行。",
       "western_pathology_zh": "戒菸輔助的對象不是疾病而是依賴與戒斷過程。尼古丁作用於中腦邊緣系統的 α4β2 菸鹼受體,觸發多巴胺釋放——吸入後數秒即達腦,快進快出的藥物動力學正是高成癮性的來源;長期使用受體上調,停用即現戒斷:煩躁、焦慮、注意渙散、食慾增加與強烈渴求,於數日達峰、數週漸緩,但情境線索(飯後、咖啡、壓力)觸發的渴求可持續數月——複吸多發生於此。實證輔助:尼古丁替代、varenicline、bupropion 與行為支持,合併使用成功率最高;體重增加與情緒波動是可預告的過渡現象。任何年齡戒菸都有健康獲益——這句話本身就是最有證據的衛教。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -31501,6 +31234,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine classes tobacco as acrid, warm, dry, and hot: \"tobacco heads the acrid-hot class\" — long smoking scorches the lung passages, wears lung yin, and brews phlegm-heat, so the pre-quit constitution is typically lung-yin deficiency with phlegm-heat within. In withdrawal the mechanism's weight shifts to the liver and the heart-spirit: the craved substance cut off abruptly, the liver loses coursing and qi constrains — irritability, chest oppression, sighing; the spirit loses its accustomed prop — empty restlessness and poor sleep; as the spleen-stomach qi reawakens, appetite grows and damp stagnation follows — the familiar weight gain. Treatment lays clearing the lung and moistening dryness beneath, makes coursing the liver and quieting the spirit the axis, and assists with fortifying the spleen and transforming damp; ear and body acupuncture protocols are designed along exactly these lines (efficacy evidence belongs to the treatment layer). Craving that fires with situations fits \"the liver moves with circumstance\" — avoiding cues and regulating the liver proceed together.",
@@ -31754,32 +31501,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫依「鬱證」論,「百合病」「臟躁」之象亦通——「意欲食復不能食,常默默,欲臥不能臥,欲行不能行……如有神靈者,身形如和」(《金匱要略》百合病),諸症游移而查體如常,與此病之象千年相照。病機:情志不遂,氣機鬱滯為軸——肝鬱不舒,氣滯於胸脅脘腹,悶脹走竄諸症由生;鬱久化火,擾動心神,則健康之慮愈盛;思慮傷脾,運化失司,症狀繫於腸胃;心陰不足、神失所養者,悲憂善慮、症隨情轉。「症狀隨情志消長」是辨證之錨。治以疏肝解鬱為軸,養心安神、健脾和中隨證;醫者恆常之關係本身,即中醫「移情易性」之治。",
       "western_pathology_zh": "身體症狀障礙的診斷重心是 DSM-5 的轉向:不再要求「醫學無法解釋」,而看患者對症狀的反應——與症狀嚴重度不成比例的持續思慮、對健康的高度焦慮、投入過多時間精力;症狀本身可以有或沒有器質基礎。機轉理解:中樞對內感受訊號的放大(同樣的內臟訊號被更強地感知與威脅化)、注意偏向與災難化解讀的認知迴路、早期經驗與依附型態的塑形;與焦慮憂鬱高度共病。照護的實證要點:單一固定的主責醫師、規律而非按需的回診、認可症狀真實性(「痛是真的」)同時避免重複檢查——反覆檢查不僅無效,且會強化疾病焦慮,是這個病最常見的醫源性加重。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -31801,6 +31523,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine reasons from constraint (yu zheng), with the images of lily disease (bai he bing) and visceral agitation equally apt — \"wishing to eat yet unable to eat, silent and withdrawn, wishing to lie down yet unable to lie, wishing to walk yet unable to walk … as if possessed, yet the body appears well\" (Jin Gui Yao Lue on lily disease): wandering complaints with an unremarkable examination, mirroring this disorder across a millennium. Mechanism: emotional frustration constraining the qi dynamic is the axis — liver constraint lodges qi in chest, flanks, and abdomen, breeding the oppressive, distending, wandering complaints; long constraint transforms into fire that stirs the heart-spirit, and health worry swells; worry wounds the spleen and transport falters, tying symptoms to the gut; with heart yin insufficient and the spirit unnourished, sorrow and rumination follow, symptoms turning with mood. \"Symptoms waxing and waning with the emotions\" anchors the differentiation. Treatment pivots on coursing the liver and resolving constraint, nourishing the heart and fortifying the spleen by pattern — and the steady clinician relationship is itself the classical cure of \"shifting emotion and changing disposition.\"",
@@ -31966,26 +31702,6 @@
       "review_status": "draft",
       "etiology_zh": "中醫「健忘」。《內經》「腎主骨生髓,腦為髓之海」——腎精虧虛,髓海不足,是年老善忘之本:記近事難而遠事尚存,兼腰酸耳鳴;心脾兩虛——思慮勞倦,暗耗氣血,神失所養:健忘與心悸失眠、食少倦怠並見,勞心之人多此型;痰濁蒙竅——形盛痰多,清陽不升,頭重如裹而善忘;瘀血阻絡——久病或外傷之後,腦絡失榮,健忘而舌黯。虛者十之七八:補腎填精、養心健脾為主軸,化痰開竅、活血通絡隨證——年高精衰之忘為生理之漸,驟然之忘與日進之忘,則須警其為病。",
       "western_pathology_zh": "記憶力減退是症狀情境,評估軸是三分:正常年齡相關遺忘(找詞變慢、提示能想起、不影響功能)、輕度認知障礙(客觀測驗低於同齡常模但日常功能保留——其中遺忘型有較高失智轉化率,但相當比例維持穩定甚至回復)、失智前驅。第一要務是可逆原因的篩查:憂鬱(假性失智——「不知道」多於錯答、抱怨多於掩飾)、甲狀腺功能低下、維生素 B12 缺乏、睡眠呼吸中止、藥物(抗膽鹼類、苯二氮平、鴉片類)、酗酒、慢性壓力與睡眠剝奪。主觀抱怨與客觀表現的落差本身有意義:自己焦慮而測驗正常者多屬情緒與注意問題;家屬察覺而本人否認者更需警惕退化性病程。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "百會",
@@ -32044,11 +31760,6 @@
           "code": "BL45"
         }
       ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -32070,6 +31781,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's jian wang (poor memory). The Inner Classic teaches \"the kidney governs bone and engenders marrow; the brain is the sea of marrow\" — kidney essence depletion leaving the marrow sea unfilled is the root of elderly forgetfulness: recent events slip while the distant past holds, with lumbar soreness and tinnitus; heart-spleen dual deficiency — rumination and toil silently spend qi and blood and the spirit goes unnourished: forgetfulness with palpitations, insomnia, poor appetite, and weariness, the pattern of brain-workers; turbid phlegm clouding the orifices — a stout, phlegm-rich habitus where clear yang fails to rise, the head heavy as if wrapped; blood stasis obstructing the collaterals — after long illness or trauma, the brain's collaterals lose nourishment, with a dusky tongue. Deficiency accounts for the great majority: tonifying kidney essence and nourishing heart-spleen is the axis, with phlegm-transforming, orifice-opening, and blood-invigorating methods by pattern — the slow forgetting of advanced age is a physiological gradient, but abrupt or steadily progressive forgetting must be suspected as disease.",
@@ -32407,32 +32132,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫論酒,性辛甘大熱,其氣慓悍——「酒為濕熱之最」。久飲之害循三焦而布:濕熱蘊脾胃,納呆嘔惡、脘痞;熏蒸肝膽,脅痛口苦、目黃(酒疸之屬);久則傷肝體,氣滯血瘀,漸成癥積(肝硬化之象);濕熱釀痰,蒙蔽心竅,神識昏亂。耗傷之層:酒性燥烈,劫傷陰血,肝腎俱損——手顫、健忘、痿弱,即陰傷風動、精虧髓減之象。戒斷期驟失所依,肝風內動兼心神浮越——震顫、驚惕、不寐,重者神昏譫語,正合「風火痰擾神」之急候。治分兩程:清利濕熱、化痰醒神以安其標,滋養肝腎陰血以復其本;而「斷酒」本身,是一切治法的前提。",
       "western_pathology_zh": "酒精使用問題的藥理軸:急性期增強 GABA-A 抑制、拮抗 NMDA 麩胺酸傳導——鎮靜、去抑制、判斷受損;長期使用觸發神經適應,GABA 下調、NMDA 上調,形成耐受;驟停時失衡反轉為過度興奮——戒斷症候群從震顫焦慮失眠,到癲癇發作,重者震顫譫妄(意識混亂、幻覺、自主神經風暴,有死亡率,是內科急症);獎賞迴路的長期重塑造成渴求與復發傾向。全身損害譜廣:肝(脂肪肝-肝炎-硬化)、胰、心肌、周邊神經、小腦,與硫胺素缺乏之 Wernicke-Korsakoff 症候群;致癌性確立(口咽、食道、肝、乳)。戒斷處置與長期復發預防是兩個不同的醫療問題——重度使用者驟然自行斷酒有真實風險,須醫療監督。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -32454,6 +32154,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine reads alcohol as acrid-sweet and greatly hot, its qi fierce — \"liquor is the extreme of damp-heat.\" Long drinking spreads its harm through the three burners: damp-heat smolders in spleen-stomach — poor appetite, nausea, epigastric glomus; steams liver and gallbladder — flank pain, bitter mouth, yellowed eyes (the liquor-jaundice class); with time it wounds the liver's substance, qi stagnates and blood congeals, gradually forming accumulations (the cirrhosis image); damp-heat brews phlegm that clouds the heart's orifices — confused spirit. The depletion layer: alcohol's scorching nature plunders yin-blood, injuring liver and kidney both — tremor, forgetfulness, weakness: yin injured with wind stirring, essence short and marrow reduced. In withdrawal, the accustomed prop suddenly gone, liver wind stirs within while the heart-spirit floats loose — trembling, startling, sleeplessness, and in the severe, clouded spirit with delirious speech: the acute picture of \"wind, fire, and phlegm harassing the spirit.\" Treatment runs in two stages: clear damp-heat and transform phlegm to settle the branch, then enrich liver-kidney yin-blood to restore the root — and stopping the drink is itself the precondition of every method.",
@@ -32730,32 +32444,7 @@
       "review_status": "draft",
       "etiology_zh": "飲食失調屬中醫「厭食」、「食亦」範疇，病機以肝鬱脾虛為主軸：情志不遂，肝失疏泄，橫逆犯脾，脾胃運化失常，可見食慾減退、脘悶不舒，或情緒性暴食交替出現；思慮傷脾，脾胃虛弱，生化乏源，久則氣血兩虛，形體消瘦、面色萎黃、月經失調；若鬱久化火，胃熱熾盛，則見多食易饑、嘈雜似饑；病程日久，心神失養，情緒不穩，常兼焦慮抑鬱之象。臨床以肝鬱脾虛、脾胃虛弱、胃熱鬱火為常見證型。",
       "western_pathology_zh": "飲食失調（如厭食症、暴食症）的西醫病理機轉屬多因子交互作用：遺傳體質、完美主義人格特質與身體意象扭曲為重要促發因素；血清素系統調節食慾、飽足感與情緒之功能異常，可能參與症狀之維持；下視丘—腦垂體—性腺軸受長期營養不足與體重過低影響而受抑制，厭食症患者常見停經；暴食症則以反覆暴食後代償行為（如催吐、瀉劑濫用）為特徵，長期可導致電解質失衡（如低血鉀）之風險，須留意心律不整等併發症；社會文化對體態之壓力與共病之焦慮、強迫特質亦扮演重要角色。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [],
       "aliases_en": [],
@@ -32906,6 +32595,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -33073,32 +32776,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「感冒」「傷風」。衛外不固,風邪乘虛襲表——風為百病之長,常挾寒挾熱挾濕而入:風寒束表,惡寒重發熱輕、無汗、清涕、脈浮緊;風熱犯衛,發熱重惡寒輕、咽痛、黃涕、脈浮數;暑濕當令(夏月),身熱不揚、頭重胸悶。肺主皮毛,邪客肌表則肺衛失宣——鼻塞流涕咳嗽諸症皆宣降失司之象。體虛感冒另立一格:氣虛者衛弱,感邪頻仍、纏綿難癒;陰虛者感後易化熱傷津。治以解表達邪為要,辨寒熱而異其法;「虛人感冒」扶正解表並行,不可峻汗再傷其表。",
       "western_pathology_zh": "感冒是最常見的急性上呼吸道病毒感染,鼻病毒為首(尚有冠狀、副流感、呼吸道融合、腺病毒等多種),飛沫與接觸(手-鼻眼)傳播。症狀不是病毒破壞的直接結果,而主要是宿主發炎反應:病毒感染鼻咽上皮後,緩激肽與細胞激素引起血管通透與腺體分泌——鼻塞、流涕、噴嚏、咽痛、輕咳,約一週餘自限;鼻涕由清轉稠轉黃綠是病程常態,不是細菌感染指標。抗生素無效且有害是最需要反覆傳達的一句;須警覺的轉折:症狀十天不癒或好轉後再惡化(續發鼻竇炎、中耳炎)、高燒、呼吸困難——由自限病走向併發症的分界。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "sign_symptom_ids": [
         "sym.fever"
@@ -33123,6 +32801,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's gan mao — wind invasion. When defensive qi fails to secure the exterior, wind exploits the gap — wind, \"chief of the hundred diseases,\" enters carrying cold, heat, or damp: wind-cold fettering the exterior — chills heavy, fever light, no sweat, clear discharge, floating-tight pulse; wind-heat assailing the defense — fever heavy, chills light, sore throat, yellow discharge, floating-rapid pulse; summerheat-damp in season — smoldering heat, heavy head, chest oppression. The lung governs skin and body hair, so a pathogen lodged at the surface un-diffuses lung defense — congestion, discharge, and cough are all failures of diffusing and descending. Deficient-host colds stand apart: the qi-deficient have weak defense — frequent, lingering colds; the yin-deficient transform to heat and injure fluids after contraction. Treatment centers on releasing the exterior and expelling the evil, methods split by cold versus heat; in the deficient, support the upright while releasing — never drastic sweating that would wound the exterior further.",
@@ -33247,32 +32939,7 @@
       "review_status": "draft",
       "etiology_zh": "流行性感冒屬中醫「時行感冒」範疇,多因時令疫癘之氣(風熱夾毒或風寒夾疫)乘正氣不足、衛外失固之際侵襲肺衛,較一般感冒發病急、傳變快、症情重。臨床常見發熱高、惡寒甚、周身痠痛、頭痛劇烈、咽痛、乾咳少痰,苔黃或黃燥,脈浮數而有力;素體氣陰不足、老幼體弱者易內傳氣分,甚或傳變為肺熱壅盛、邪陷心包等重症。",
       "western_pathology_zh": "流行性感冒由流感病毒(以A、B型為主)引起,經飛沫傳播,潛伏期短、傳染力強,好發於冬春季並可群聚流行。病毒感染呼吸道上皮後引發全身性發炎反應,典型表現為突發高熱、明顯肌肉痠痛、極度倦怠,症狀較普通感冒更為劇烈;年幼、年長或合併慢性心肺疾病者可併發病毒性或續發性細菌性肺炎等重症,需及早辨識與治療,必要時使用抗病毒藥物。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "流感"
@@ -33488,6 +33155,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -33894,32 +33575,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「鼻淵」——「鼻淵者,濁涕下不止也」(《素問》),以濁涕長流如泉下滲而名。病機三線:肺氣虛寒——肺開竅於鼻,肺虛則宣降無力,邪滯鼻竅,涕白量多、遇寒加重;膽經鬱熱——膽熱循經上蒸於腦,「膽移熱於腦,則辛頞鼻淵」,涕黃濁而腥、頭脹口苦;脾虛濕蘊——脾失健運,濕濁內生,上泛鼻竅,涕濁纏綿、頭重如裹、經久不癒——慢性遷延之象與此最合。虛實常互轉:熱鬱久而傷氣,氣虛又易停濕。治分溫肺散寒、清泄膽熱、健脾滲濕,佐以芳香通竅;病久入絡者兼活血。",
       "western_pathology_zh": "慢性鼻竇炎指鼻竇黏膜發炎持續十二週以上,核心症狀四項:鼻塞、鼻漏(前流或後滴)、面部脹痛、嗅覺減退。病理不是「感染沒好」那麼簡單,而是黏膜發炎的慢性化:竇口鼻道複合體阻塞→通氣引流受阻→黏液纖毛清除失能→分泌物滯留與微生物膜形成,互為因果成環。表型二分有治療意義:伴鼻息肉型多為第2型發炎(嗜酸性球、IL-4/5/13 主導),常合併氣喘與阿斯匹靈加重性呼吸道疾病,對類固醇反應好、易復發,生物製劑的適應症在此;不伴息肉型發炎譜較雜。過敏、纖毛功能障礙、免疫缺損是背景因素;齒源性感染與真菌球是單側病變須排除的特殊型——單側症狀本身是影像檢查的指徵。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -33941,6 +33597,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's bi yuan — \"nasal deep-source: turbid discharge descending without cease\" (Su Wen), named for turbid discharge seeping like a spring. Three mechanistic lines: lung qi deficient and cold — the lung opens into the nose, and a weak lung cannot diffuse and descend, so the evil lodges in the nasal orifice: copious white discharge, worse in cold; gallbladder-channel constrained heat — gallbladder heat steams upward along its channel to the head, \"when the gallbladder shifts heat to the brain, there is acrid nose-bridge and bi yuan\": yellow, turbid, fishy discharge with head distension and bitter mouth; spleen deficiency with damp accumulation — failed transport breeds damp turbidity that floods up into the nose: turbid lingering discharge, head heavy as if wrapped, unhealed for years — the closest match to the chronic protracted course. Deficiency and excess interconvert: long-constrained heat wounds qi, and deficient qi in turn retains damp. Methods divide among warming the lung and scattering cold, clearing and draining gallbladder heat, and fortifying the spleen and percolating damp, assisted by aromatic orifice-openers; where long disease enters the collaterals, add blood-invigoration.",
@@ -37105,32 +36775,7 @@
       "review_status": "draft",
       "etiology_zh": "急性支氣管炎多屬中醫「咳嗽」範疇,因外感風寒或風熱之邪侵襲肺衛,肺失宣降,肺氣上逆而咳。風寒襲肺者咳嗽聲重、痰白清稀、鼻塞流清涕、惡寒發熱無汗,苔薄白,脈浮緊;風熱犯肺者咳嗽氣粗、痰黃黏稠、咽痛口渴、發熱惡風,苔薄黃,脈浮數。若邪戀不去、痰濕內生,可見咳嗽痰多、胸悶,病程遷延則轉為痰濕蘊肺之證。",
       "western_pathology_zh": "急性支氣管炎為氣管與支氣管黏膜之急性發炎,約九成由病毒感染引起,常見於上呼吸道感染之後,少數為細菌感染或吸入刺激性物質所致。黏膜發炎導致纖毛清除功能受損、痰液分泌增加,臨床以咳嗽為主要表現,可伴咳痰、胸骨後不適,通常於1至3週內自行緩解;若咳嗽持續超過3週,或痰呈膿性、伴發熱不退,則需排除肺炎或其他病因。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [],
       "aliases_en": [],
@@ -37304,6 +36949,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -37395,32 +37054,7 @@
       "review_status": "draft",
       "etiology_zh": "阻塞性睡眠呼吸中止屬中醫「鼾症」範疇,多因形體肥胖、恣食肥甘,脾失健運,痰濕內生,壅塞氣道咽喉;或痰濁鬱久化熱,痰熱互結,咽喉不利,鼾聲雷動;病程日久,痰瘀互結,阻滯氣道脈絡,更兼夜間反覆缺氧耗氣傷陰,可見晨起頭脹頭痛、神疲嗜睡、健忘、心悸等心脾兩虛或痰瘀阻絡之象。",
       "western_pathology_zh": "阻塞性睡眠呼吸中止是睡眠中咽喉部軟組織反覆塌陷,造成上呼吸道部分或完全阻塞,常見危險因子包括肥胖、扁桃腺肥大、下顎後縮及頸部脂肪堆積。反覆阻塞導致間歇性缺氧與睡眠片段化,病人常有大聲鼾聲、睡眠中呼吸暫停、白天嗜睡與晨起頭痛,長期未治療與高血壓、心律不整、代謝症候群及心血管疾病風險增加相關,診斷需依睡眠多項生理檢查(polysomnography)確認。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "睡眠呼吸中止症"
@@ -37583,6 +37217,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -38041,26 +37689,6 @@
       "review_status": "draft",
       "etiology_zh": "中醫「中風」後遺,課件以「風痰瘀血,痹阻經絡」為恢復期總綱。急性期風陽痰火之勢已過,留下的是絡損之局:氣虛血瘀——正氣虧於大病,氣不帥血,瘀滯經絡,半身不遂、肢軟無力(補陽還五湯所主之象);風痰阻絡——痰濁流竄,舌強言蹇、口眼喎斜;肝腎虧虛——年高精衰,筋骨失養,患肢攣縮僵硬、步履不穩;心脾兩虛者情志低落、倦怠寡言(中風後鬱之象)。恢復之理在「通」與「養」並進:益氣活血、化痰通絡為軸,滋補肝腎為本;針灸取穴循經導氣,配合肢體用進——「用進廢退」,與神經可塑性之理不謀而合。",
       "western_pathology_zh": "中風後復健的生物學基礎是神經可塑性:梗塞核心的神經元不可復生,但半暗帶存活組織、病灶周邊皮質與對側半球可經突觸重塑與功能重組接手部分功能——重組由使用驅動,任務導向、高重複度的訓練是驅動訊號,恢復速度以發病後早期數月最快,其後趨緩但不歸零。復健醫學的常見標的各有機轉:痙攣(上運動神經元損傷後脊髓反射去抑制)、偏癱肩痛(肩半脫位、痙攣、沾黏並存)、失語與吞嚥障礙(誤吸與肺炎風險所在)、中風後憂鬱(發生率高且直接拖累參與度)。「習得性廢用」是可塑性的反面教訓——不用的患肢被大腦邊緣化,故限制健側、強迫使用患側自成一派療法;二級預防(血壓、抗栓、血脂、心房顫動)與復健並行,是防再中風的另一半。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "肩髃",
@@ -38091,11 +37719,6 @@
           "code": "LI4"
         }
       ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -38117,6 +37740,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "The sequela stage of Chinese medicine's wind stroke (zhong feng); the handout's formula for recovery is \"wind, phlegm, and static blood obstructing channels and collaterals.\" The acute blaze of wind-yang and phlegm-fire has passed; what remains is injured collaterals: qi deficiency with blood stasis — the upright depleted by the great illness, qi failing to marshal blood, stasis lodged in the channels: hemiplegia with soft, powerless limbs (the pattern Bu Yang Huan Wu Tang governs); wind-phlegm obstructing the collaterals — phlegm turbidity roaming, stiff tongue with slurred speech, deviated mouth and eye; liver-kidney depletion — advanced age with waning essence, sinew and bone unnourished: contracted rigid limbs, unsteady gait; heart-spleen deficiency bringing low mood and weary silence (the post-stroke depression image). Recovery proceeds by \"unblocking\" and \"nourishing\" together: boosting qi and invigorating blood, transforming phlegm and opening collaterals as the axis, enriching liver and kidney as the root; acupuncture guides qi along the channels while the limb is put to use — \"use advances, disuse withers,\" arriving at neuroplasticity's own law by another road.",
@@ -38357,32 +37994,7 @@
       "review_status": "draft",
       "etiology_zh": "周邊神經病變在中醫多歸屬「痺證」與「痿證」範疇，依麻木、疼痛為主或以萎軟無力為主而異。痺證者，多因風寒濕三氣雜至，或久病氣血虧虛，肌膚經絡失於溫養，以致血行不暢、脈絡瘀阻，發為肢端麻木、刺痛；痿證者，多因久病耗傷，肺熱津傷不能布散精微，或脾胃虛弱，運化無權，氣血生化不足，不能榮養四肢肌肉、經筋，或肝腎虧虛，精血不能滋養筋脈，皆可致肢體萎軟、感覺遲鈍、肌力減退。飲食不節、嗜食肥甘釀生痰濕，痰瘀互結，阻滯脈絡，亦為常見病理環節。臨床常見氣血兩虛、痰瘀阻絡、肝腎虧虛、脾虛濕困等證型。",
       "western_pathology_zh": "周邊神經病變是指周邊感覺、運動或自主神經纖維受損所致的一組疾病，成因多元，包括糖尿病及其他代謝性疾病、化學治療藥物或其他神經毒性物質、自體免疫疾病、維生素缺乏（如維生素 B12）、遺傳性神經病變、感染（如帶狀皰疹、萊姆病）、酒精濫用及局部神經壓迫等。病理機轉主要涉及軸突變性及／或髓鞘脫失，導致神經傳導速度減慢或訊號中斷。臨床上常表現為對稱性、由遠端向近端發展的感覺異常（麻木、刺痛、灼熱感）、疼痛及肌力減退，呈現典型的「手套襪套型」分布，嚴重者可伴隨自主神經功能障礙（如姿勢性低血壓、排汗異常）。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [],
       "aliases_en": [],
@@ -38601,6 +38213,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -38724,26 +38350,6 @@
       "source_type": "sourced_cloudtcm_record",
       "etiology_zh": "中醫置於「消渴」變證,古人已見:「消渴日久,可致雀目、癰疽、麻木不仁」。病機主線是氣陰兩傷、絡脈瘀阻:消渴燥熱傷陰,陰虛則燥熱愈熾,久則氣隨陰耗——氣虛不運,血行澀滯,瘀阻絡脈,四末失榮,麻木由足而起;陰損及陽者,肢冷如冰、得溫不減(陽虛絡瘀之重象);肝腎虧虛,筋脈失養,則麻木入痿。灼痛夜甚者,陰虛絡熱;胃輕癱之嘔脹,脾虛胃逆之象;汗出異常,營衛失和。「治消渴必兼治絡」是此變證之訓:益氣養陰為本,活血通絡貫穿始終——而控糖即中醫「治其本病」,足部護理即「既病防變」。",
       "western_pathology_zh": "糖尿病周邊神經病變是高血糖長期毒性的多路徑總和:多元醇路徑亢進(葡萄糖經醛糖還原酶轉為山梨醇,滲透壓與氧化還原失衡)、糖化終產物沉積(蛋白質功能受損、發炎受體活化)、蛋白激酶 C 活化與微血管病變(神經滋養血管缺血)、氧化壓力與粒線體損傷——共同指向軸突能量代謝崩潰,故最長纖維最先犧牲。臨床型態:遠端對稱感覺運動多神經病變最常見(足部麻木為主——「無感」比疼痛更危險,是潰瘍與截肢的上游);痛性小纖維神經病變(灼痛夜甚);自主神經病變(胃輕癱、體位性低血壓、無症狀低血糖——低血糖警覺喪失是用藥安全的直接變數);單神經病變(動眼神經、股神經)。血糖控制在第1型糖尿病明確延緩進展,第2型效果較弱——提示代謝症候群其他成分共同參與;足部檢查與衛教是實證最強的傷害預防。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "梁丘",
@@ -38770,11 +38376,6 @@
           "code": "EX-LE10"
         }
       ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "sources": [
         "https://cloudtcm.com/disease/tcm/88",
         "https://medlineplus.gov/diabeticnerveproblems.html"
@@ -38800,6 +38401,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine places this among the transmuted patterns of xiao ke (wasting-thirst); the ancients saw it — \"long-standing wasting-thirst can bring sparrow-eye blindness, abscesses, and numbness without feeling.\" The mainline mechanism is dual injury of qi and yin with stasis blocking the collaterals: wasting-thirst's dryness-heat wounds yin, deficient yin feeds the heat, and in time qi drains away with yin — qi too weak to move, blood running astringed, stasis lodging in the collaterals, the extremities unnourished, numbness rising from the feet; where yin damage reaches yang, limbs ice-cold and unrelieved by warmth (the grave image of yang deficiency with collateral stasis); liver-kidney depletion starving the sinews carries numbness into atrophy. Burning pain worse at night is yin deficiency with collateral heat; the bloating and retching of gastroparesis, spleen weakness with stomach counterflow; disordered sweating, disharmony of nutritive and defensive. \"Treating wasting-thirst, one must also treat the collaterals\" is this pattern's teaching: boost qi and nourish yin at the root, invigorate blood and unblock collaterals throughout — glycemic control is Chinese medicine's \"treating the root disease,\" and foot care its \"preventing transmutation once ill.\"",
@@ -39295,26 +38910,6 @@
       "review_status": "draft",
       "etiology_zh": "帶狀皰疹中醫稱「蛇串瘡」「纏腰火丹」,多屬肝經濕熱火毒;皰疹後之痛,則病機已轉——「餘毒未清,絡脈已傷」:火毒雖退,經絡為毒邪灼傷,瘀血阻於絡道,不通則痛——痛處固定、如針如電,舌黯或有瘀斑,正是瘀象;年老體弱者氣血本虛,正不勝邪,餘邪與瘀互結,絡損難復——「不榮」與「不通」並病,故老人痛久難癒;陰血受灼者,絡脈失濡,灼熱之痛夜間尤甚;輕觸即痛,是絡虛不任邪擾之象。治重活血通絡、化瘀止痛,佐益氣養血扶正;初病清餘毒,久病專於通養——與西醫「急性期抗病毒、慢性期神經痛處置」的分期相映。",
       "western_pathology_zh": "帶狀皰疹後神經痛慣以皮疹癒合後疼痛持續三個月為界,是帶狀皰疹最常見的併發症。機轉是病毒性神經破壞的後果:水痘-帶狀皰疹病毒自背根神經節再活化、沿神經下行時造成神經節出血性發炎與周邊神經纖維喪失——去傳入化使中樞失去正常輸入,脊髓背角神經元自發放電與敏感化;殘存纖維異常再生與交感耦聯加入,構成三種疼痛型態並存:自發性灼痛、陣發電擊痛、輕觸誘發之異痛(allodynia——衣物拂過即痛,是中樞敏感化的臨床印記)。年齡是壓倒性風險因子,急性期疼痛與皮疹嚴重度次之;帶狀皰疹疫苗大幅降低發生——預防是這個病最有效的「治療」;急性期抗病毒藥降低神經損傷程度,但能否預防後神經痛證據較弱。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "支溝",
@@ -39328,11 +38923,6 @@
           "name_zh": "阿是穴",
           "code": "ASHI"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
@@ -39355,6 +38945,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Shingles is Chinese medicine's \"snake-string sores\" / \"fire cord around the waist,\" mostly liver-channel damp-heat fire toxin; once the rash is gone and pain remains, the mechanism has shifted — \"residual toxin not yet cleared, the collaterals already injured\": the fire toxin has receded, but the channels are scorched, and static blood blocks the collateral pathways — blockage causes pain: pain fixed in place, needling and electric, with a dusky tongue or stasis macules, the stasis image itself. In the old and weak, qi and blood are deficient to begin with, the upright cannot overcome the evil, residual toxin and stasis bind, and the injured collaterals cannot mend — \"non-nourishment\" and \"non-passage\" ill together, which is why the elderly hurt longest; where yin-blood was scorched, the unmoistened collaterals burn worse at night; pain at the lightest touch is the deficient collateral unable to bear disturbance. Treatment stresses invigorating blood, opening the collaterals, transforming stasis to stop pain, assisted by boosting qi and nourishing blood; early, clear the residual toxin — late, devote treatment to unblocking and nourishing, mirroring biomedicine's acute-antiviral versus chronic-neuralgia staging.",
@@ -39544,26 +39148,6 @@
       "review_status": "draft",
       "etiology_zh": "帕金森氏症在中醫歸屬「顫證」（顫振）範疇，其病位在筋脈，與肝、腎、脾關係最為密切。多因年老體衰，肝腎陰虧，精血不能榮養筋脈，陰虛不能制陽，虛風內動，發為肢體震顫、動作遲緩；或情志失調，肝氣鬱結，久鬱化火，耗傷陰血，肝陽偏亢，化風而動；或飲食不節、勞倦傷脾，脾失健運，痰濕內生，痰鬱化熱，痰熱動風，亦可擾動筋脈；病程日久，氣血運行不暢，兼夾瘀血阻絡，筋脈失於濡養，震顫愈加難已。臨床常見肝腎陰虛、氣血兩虛、痰熱動風、瘀血阻絡等證型，其中「內風」為貫穿全程的核心病機，與外感風邪之「中風」病機有別而理法相通。",
       "western_pathology_zh": "帕金森氏症是一種進行性神經退化性疾病，其核心病理特徵為中腦黑質緻密部多巴胺神經元進行性喪失，導致紋狀體多巴胺分泌不足，造成基底核運動迴路失衡。病理上可見殘存神經元內出現路易氏體（Lewy body，由 α-突觸核蛋白異常聚集而成）。典型臨床四大主徵為靜止性震顫、動作遲緩、肌強直與姿勢不穩，常合併非運動症狀，如嗅覺減退、便秘、睡眠障礙及憂鬱等，部分可先於運動症狀多年出現。確切病因尚未完全明瞭，一般認為與年齡老化、遺傳易感性及環境因素交互作用有關。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [
         {
           "name_zh": "申脈",
@@ -39585,11 +39169,6 @@
           "name_zh": "華佗夾脊",
           "code": "EX-B2"
         }
-      ],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
       ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [],
@@ -39762,6 +39341,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -39927,32 +39520,7 @@
       "review_status": "draft",
       "etiology_zh": "病因為多因子性，涉及免疫失調、遺傳易感性與環境因子。",
       "western_pathology_zh": "發炎性免疫損傷破壞髓鞘與軸突，造成多發性中樞神經病灶與不一致的恢復／疤痕化程度。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "MS"
@@ -40144,6 +39712,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "field_sources": {
@@ -40291,32 +39873,7 @@
       "review_status": "draft",
       "etiology_zh": "原發性顫抖症同屬中醫「顫證」範疇，然其震顫多見於動作或維持姿勢時（動作性震顫），與帕金森氏症以靜止性震顫為主者有別。病機多因稟賦不足，肝腎精血素虛，筋脈失於濡養，虛風內動，故常見家族傾向；亦可因情志緊張、勞倦耗氣，氣血兩虛，筋脈失養而顫動加劇；部分患者因肝陽偏旺、心肝火熱上擾，遇情緒激動、飲用咖啡或酒精戒斷時震顫明顯加重，而少量飲酒後反可暫時減輕，此與肝陽偏亢、氣血逆亂之機轉相應。臨床常見肝腎虧虛、氣血兩虛、肝陽上擾三型。",
       "western_pathology_zh": "原發性顫抖症是最常見的動作障礙之一,核心特徵與帕金森氏症相反而常被混淆:動作性與姿勢性顫抖——持物、寫字、端杯時明顯,靜止時減輕(帕金森為靜止顫、動作時減輕);多為雙側、以手為主,可及頭與聲音;無僵直與動作遲緩。約半數有家族史,呈體染色體顯性樣式;小量酒精短暫緩解是特徵性病史。機轉定位於小腦-丘腦-皮質迴路的節律性振盪,小腦浦金氏細胞病理與 GABA 系統功能下降是主要研究線索——「良性」之名已被棄用:進行性加重可致書寫、進食、社交的實質失能。藥物以 propranolol 與 primidone 為一線;重症的深部腦刺激與聚焦超音波丘腦燒灼有效。鑑別要點:藥物性顫抖(氣管擴張劑、鋰鹽、丙戊酸)、甲亢、生理性顫抖增強——可逆原因先排。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -40338,6 +39895,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Essential tremor likewise falls under the 'tremor disorder' category in Chinese medicine, but the tremor typically occurs with action or sustained posture (action tremor), distinguishing it from Parkinson's disease, in which resting tremor predominates. Its pathomechanism commonly involves constitutional insufficiency, with inherently deficient Liver-Kidney essence and blood leaving the sinews and vessels unnourished and internal wind stirring — which is why a family tendency is often observed. It may also arise from emotional tension or overexertion depleting qi, producing combined qi-blood deficiency that leaves the sinews and vessels unnourished and worsens the tremor. In some patients, Liver yang hyperactivity or Heart-Liver fire-heat disturbing upward causes the tremor to worsen markedly with emotional excitement, coffee intake, or alcohol withdrawal, while a small amount of alcohol can temporarily reduce it — corresponding to the mechanism of Liver yang hyperactivity with disordered qi-blood movement. Clinically the three commonly seen patterns are Liver-Kidney deficiency, qi-blood deficiency, and Liver yang disturbing upward.",
@@ -40627,32 +40198,7 @@
       "review_status": "draft",
       "etiology_zh": "梅尼爾氏症屬中醫「眩暈」範疇，病機以「痰濕中阻」型最為切合其反覆發作、動則加劇、如坐舟車、伴胸悶噁心之特徵——多因飲食不節、脾失健運，水濕內停，聚而成痰，痰濁上蒙清竅，清陽不升而致眩暈欲仆。然臨床亦可見他型：肝陽上亢者，眩暈遇怒遇勞加重，兼頭痛、口苦、耳鳴、失眠；瘀血阻竅者，眩暈久治不癒，兼頭痛固定、面唇色暗；氣血兩虛者，眩暈勞累即發，兼面色蒼白、心悸、乏力；腎精不足者，眩暈伴腰膝痠軟、耳鳴健忘，多見於病程遷延、反覆發作日久者。臨床當依發作誘因、伴隨症狀及舌脈綜合辨證。",
       "western_pathology_zh": "梅尼爾氏症是一種原因未明的內耳疾病，其病理特徵為「內淋巴水腫」，即膜性迷路內淋巴液異常蓄積、壓力增高，進而影響耳蝸與前庭系統的正常功能。臨床上以反覆發作性眩暈（每次持續數十分鐘至數小時）、波動性感音神經性聽力下降（早期常侷限於低頻）、耳鳴及耳脹滿感四大症狀為特徵，發作時常伴噁心、嘔吐。確切病因尚未完全闡明，可能與內淋巴囊功能異常、自體免疫反應、病毒感染、血管因素或內耳解剖變異等多重機轉有關。診斷需排除其他可引起類似症狀之疾病（如前庭性偏頭痛、聽神經瘤等）。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "美尼爾氏症"
@@ -40847,6 +40393,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -43130,32 +42690,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「油風」,俗名「鬼舐頭」——《外科正宗》:「油風乃血虛不能隨氣榮養肌膚,故毛髮根空,脫落成片。」病機以血虛風動為綱:「髮為血之餘」——血虛不榮,髮失所養,根空而脫;「腎其華在髮」——肝腎不足,精血虧虛,脫髮成片、久不復生,兼腰酸耳鳴;情志化火——驟遭憂恐,五志化火,血熱生風,風動髮落,起病急驟者多此型;瘀血阻絡——久病瘀滯,新血不達髮根,斑禿日久、舌黯。血虛肝腎虛為本,風火瘀為標:養血滋腎為軸,佐涼血熄風、活血通絡;梅花針叩刺局部即「通絡引血達巔」之法(療效證據屬治療層)。",
       "western_pathology_zh": "斑禿是自體免疫性非瘢痕性脫髮:毛囊本是「免疫豁免」部位——低表達組織相容性抗原、局部免疫抑制環境;豁免崩潰後,T 細胞群攻毛囊球部,毛髮斷裂脫落成界限清楚的圓斑。關鍵在於攻擊不毀毛囊幹細胞——毛囊保留再生能力,故任何階段都可能再生,也可能復發;疾病譜由單斑至全頭(全禿)至全身(普禿),範圍愈大、病程愈久、起病愈早,預後愈差。甲點蝕與甲粗糙是常見伴徵;與其他自體免疫病(甲狀腺炎、白斑)共病,家族聚集明確。急性期拔毛試驗陽性、「驚嘆號毛」是活動性標誌;精神壓力可為誘因之一,但「壓力致禿」的單因敘事並不成立。JAK 抑制劑的出現改變了重症治療版圖——機轉正是切斷毛囊周的干擾素-γ迴路。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -43177,6 +42712,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's \"oil wind\" (you feng), colloquially \"ghost-licked head\" — the Wai Ke Zheng Zong: \"oil wind is blood deficiency unable to follow qi and nourish skin, so the hair roots empty and shed in patches.\" The governing formula is blood deficiency with wind stirring: \"hair is the surplus of blood\" — deficient blood cannot nourish, roots empty and hair falls; \"the kidney's flowering is in the hair\" — liver-kidney insufficiency with depleted essence-blood: patchy loss slow to regrow, with lumbar soreness and tinnitus; the emotions transforming into fire — sudden grief or fright, the five minds turning to fire, blood heat engendering wind and shaking the hair loose: the abrupt-onset type; blood stasis obstructing collaterals — chronic stasis keeping fresh blood from the roots: long-standing patches, dusky tongue. Blood and liver-kidney deficiency at the root, wind, fire, and stasis at the branch: nourishing blood and enriching the kidney as the axis, with blood-cooling wind-extinguishing and collateral-opening assistance; plum-blossom needling of the patch is the method of \"opening the collaterals to draw blood to the summit\" (efficacy evidence belongs to the treatment layer).",
@@ -43251,32 +42800,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「酒齄鼻」「赤鼻」。《外科正宗》謂:「肺風、粉刺、酒齄鼻,三名同種……總皆血熱鬱滯不散所致。」病機三層:肺胃積熱上蒸——面鼻屬肺胃所主,嗜食辛辣炙煿、飲酒,積熱循經上熏,顏面潮紅陣作;血熱鬱滯——熱伏血分,遇熱遇酒遇情志則面赤如燃,久之紅斑不退(潮紅固定化之象);氣滯血瘀——鬱熱久滯,經絡壅遏,鼻頭暗紅增厚(鼻瘤型之象)。脾胃濕熱為底盤者,丘疹膿皰纏綿。治分層而施:清泄肺胃、涼血活血為主軸,瘀重者化瘀散結;忌酒辛辣炙煿——中醫之「忌口」與西醫之誘因管理,同一張處方。",
       "western_pathology_zh": "酒糟是顏面中央的慢性發炎皮膚病,機轉是三線交織:神經血管失調——溫度、辛辣、酒精、情緒觸發的過度潮紅反應,TRP 通道敏感化參與,反覆潮紅漸成持久紅斑與微血管擴張;先天免疫異常——皮膚抗菌肽(cathelicidin/LL-37)處理異常,產生促發炎促血管生成片段;微生物因素——蠕形蟎密度增高及其共生菌觸發免疫反應。臨床四型常混合:紅斑血管擴張型、丘疹膿皰型(易誤為痤瘡——但無粉刺)、鼻瘤型(皮脂腺與纖維增生,男性為主)、眼型(瞼緣炎、乾澀異物感,易漏診)。誘因管理是治療的地基:日曬、高溫環境、熱飲、酒精、辛辣為五大常見觸發;外用與口服抗發炎為主軸,血管雷射處理固定紅斑——「治紅」與「治丘疹」是兩條不同的路徑。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -43298,6 +42822,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's jiu zha bi (drinker's nose) / red nose. The Wai Ke Zheng Zong: \"lung wind, acne, and drinker's nose are three names of one kind … all caused by blood heat constrained and failing to disperse.\" Three mechanistic layers: accumulated lung-stomach heat steaming upward — face and nose belong to lung and stomach, and a taste for spice, roasted fare, and liquor sends accumulated heat up the channels: flushing in waves; blood heat with constraint — heat lying in the blood level, so heat, alcohol, or emotion sets the face burning red, and with time the erythema no longer recedes (flushing consolidated); qi stagnation with blood stasis — constrained heat long stagnant congests the channels, the nose tip darkening and thickening (the phymatous image). On a base of spleen-stomach damp-heat, papules and pustules linger. Treatment is layered: clearing and draining lung-stomach heat with blood-cooling and blood-invigoration as the axis, adding stasis-transforming and dispersing where stasis is heavy; abstaining from liquor, spice, and roasted food — Chinese medicine's dietary interdiction and biomedicine's trigger management are one and the same prescription.",
@@ -43373,32 +42911,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「風瘙癢」——癢而無疹,古人謂之「癢風」。「諸癢皆屬於風」為總綱,而風有內外虛實:血虛生風化燥——年老血虛,肌膚失濡,燥而作癢,入夜衣被溫暖則甚(老年乾燥性搔癢之象),「治風先治血,血行風自滅」正為此設;風濕熱客於肌膚——浴後受風、汗出當風,或濕熱內蘊外發,癢而竄走;血熱風盛——體質陽盛或嗜辛辣,血分伏熱,遇熱癢劇;久病入絡,瘀血阻滯,肌膚甲錯而癢。內傷之癢(黃疸之癢、消渴之癢)責在臟腑,不獨治皮——與西醫「無疹搔癢查全身」之訓完全同構。治以養血潤燥、祛風止癢為軸,濕熱者清利,血熱者涼血,瘀者化之。",
       "western_pathology_zh": "慢性搔癢(超過六週)是症狀而非診斷,神經生理已明確:癢有專屬傳導路徑——組織胺性與非組織胺性(蛋白酶、IL-31 等介質)兩線,後者解釋了抗組織胺常無效的大宗病例;「癢-抓循環」有其迴路基礎:搔抓以痛抑癢、同時觸發發炎與表皮損傷,癢愈演愈烈,久之中樞敏感化——輕觸即癢(alloknesis),與慢性痛驚人平行。無疹搔癢的鑑別是臨床重點:全身性原因——膽汁鬱積(手足癢先起)、尿毒、缺鐵、紅血球增多症(浴後癢)、淋巴瘤(夜汗體重減輕為伴)、甲狀腺疾病、藥物(鴉片類);神經性——帶狀皰疹後癢、感覺異常性背痛;心因性居末且為排除診斷。老年最常見的仍是乾燥性搔癢——皮脂與屏障功能隨齡下降;保濕是所有治療的地基。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -43420,6 +42933,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's feng sao yang (wind itching) — itch without eruption, the ancients' \"itch wind.\" \"All itching belongs to wind\" is the governing line, but wind divides into external and internal, deficient and excess: blood deficiency engendering wind and dryness — the aged and blood-deficient, skin unmoistened, dry and itching, worse at night under warm bedding (the elderly xerotic image); \"to treat wind, first treat blood — when blood moves, wind extinguishes of itself\" was written for exactly this; wind-damp-heat lodging in the skin — wind caught after bathing or sweating, or internal damp-heat venting outward: wandering itch; blood heat with wind exuberant — a yang-replete constitution or spicy diet banking heat in the blood level, itch raging on warmth; long disease entering the collaterals, stasis blocking, skin scaled like armor and itching. The itch of internal damage (jaundice itch, wasting-thirst itch) is charged to the organs, never treated at the skin alone — structurally identical to biomedicine's rule that itch without rash demands a systemic search. Treatment takes nourishing blood and moistening dryness with wind-dispelling as its axis; clear and drain the damp-heat type, cool the blood-heat type, transform the stasis type.",
@@ -43837,32 +43364,7 @@
       "source_type": "sourced_cloudtcm_record",
       "etiology_zh": "中醫無此名,而「肥滿」「痰濕」「膏濁」之論正相對應。病機:過食肥甘厚味,久坐少動,脾失健運——水穀精微不歸正化,化為膏脂痰濁,積於腹裡(中心性肥胖即「膏聚於中」);痰濁困脾,運化愈弱,惡性相循;肝失疏泄,氣機鬱滯,鬱而化熱——痰熱互結;久則入絡為瘀,痰瘀濁互阻,漸釀消渴(血糖)、眩暈(血壓)、胸痺(心脈)諸病之基。本虛標實:脾虛(運化)腎虛(氣化)為本,痰濕膏濁瘀為標。治重健脾化痰、消膏降濁,佐疏肝清熱、活血通絡;而「節飲食、常運動」即治其生痰之源——中醫養生之教與生活型態醫學,在此病幾乎逐句對譯。",
       "western_pathology_zh": "代謝症候群不是單一疾病,而是心血管與糖尿病風險因子的聚集:中心性肥胖、血壓偏高、空腹血糖偏高、三酸甘油酯偏高、高密度脂蛋白偏低——五項中滿足三項即成立(各指標切點依指引與族群而異,亞洲腰圍切點較低)。聚集不是巧合,共同土壤是內臟脂肪與胰島素阻抗:內臟脂肪組織不是惰性倉庫而是內分泌器官——脂肪細胞肥大缺氧、巨噬細胞浸潤,釋放發炎細胞激素與游離脂肪酸,全身胰島素敏感性下降;高胰島素血症代償之下,肝臟脂質輸出增加(高三酸甘油酯、低 HDL)、腎鈉重吸收與交感活性增加(血壓上升)、β 細胞漸不堪負荷(血糖上升)。它把「還不是病」的人標記出來:向第2型糖尿病與動脈粥樣硬化心血管病的轉化風險成倍——而生活型態介入(減重、運動)對它的證據強度,勝過任何單一藥物。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "sources": [
         "https://cloudtcm.com/disease/tcm/1657",
         "https://medlineplus.gov/metabolicsyndrome.html"
@@ -43888,6 +43390,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine lacks the name, but its discourse on \"obesity-fullness,\" phlegm-damp, and \"fatty turbidity\" (gao zhuo) maps precisely. Mechanism: rich food in excess and sedentary living defeat the spleen's transport — food essence fails to transform properly and becomes fatty phlegm turbidity accumulating in the abdomen (central obesity as \"fat gathering at the center\"); phlegm turbidity encumbers the spleen, transport weakens further — a vicious circle; the liver loses coursing, qi constrains and transforms into heat — phlegm and heat binding; with time it enters the collaterals as stasis, and phlegm, stasis, and turbidity together lay the base for wasting-thirst (glucose), dizziness (pressure), and chest bi (heart vessels). Root-deficiency, branch-excess: spleen (transport) and kidney (qi transformation) deficient at the root, phlegm-damp, fat-turbidity, and stasis at the branch. Treatment stresses fortifying the spleen, transforming phlegm, dispersing fat, and lowering turbidity, with liver-coursing, heat-clearing, and blood-invigorating assistance — and \"moderate the diet, move the body\" treats the very source that breeds the phlegm: Chinese preventive teaching and lifestyle medicine translate almost line for line at this disease.",
@@ -44415,32 +43931,7 @@
       "review_status": "draft",
       "etiology_zh": "橋本氏甲狀腺炎依其臨床表現，屬中醫「癭病」與「虛勞」範疇。初期或見頸前腫大者，多因情志不遂，肝失疏泄，氣機鬱滯，津液不歸正化，凝聚成痰，痰氣互結於頸前而成癭；病久痰氣鬱結，兼夾血行不暢，痰瘀互結，腫塊質地漸硬。隨病程進展，脾腎陽氣漸損，脾陽不振則運化失司，腎陽不足則溫煦失職，症見畏寒肢冷、神疲乏力、面浮肢腫、大便溏薄，屬脾腎陽虛之候；亦有病久陰血暗耗，肝腎陰虛，虛熱內擾者。臨床當依甲狀腺功能狀態及全身症狀，分虛實而治，病程日久者多以脾腎陽虛為主要病機。",
       "western_pathology_zh": "橋本氏甲狀腺炎是最常見的自體免疫性甲狀腺疾病，也是已開發國家甲狀腺功能低下最常見的病因。其病理機轉為體內產生抗甲狀腺過氧化酶抗體（anti-TPO）及抗甲狀腺球蛋白抗體（anti-Tg）等自體抗體，並伴隨淋巴細胞浸潤甲狀腺組織，造成慢性發炎反應，逐漸破壞甲狀腺濾泡結構與功能，多數病患最終發展為甲狀腺功能低下。臨床上常見甲狀腺腫大（質地可呈結節狀或瀰漫性腫大）、疲倦、怕冷、體重增加、皮膚乾燥、便秘、月經紊亂等甲狀腺功能低下相關症狀，好發於女性，且常與其他自體免疫疾病並存。診斷主要依據甲狀腺自體抗體檢測及甲狀腺功能檢查。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "自體免疫性甲狀腺炎",
@@ -44648,6 +44139,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -44686,32 +44191,7 @@
       "source_type": "sourced_cloudtcm_record",
       "etiology_zh": "中醫「肥滿」,《內經》已言:「肥貴人,則膏粱之疾也」「久臥傷氣,久坐傷肉」。「肥人多痰濕」為體質總綱:脾失健運是軸——過食肥甘,勞逸失度,脾運不及,水穀精微不化精血、反聚為膏脂痰濕,充於肌膚腹裡;痰濕既成,反困脾陽,愈胖愈倦、愈倦愈胖——與「調定點」之頑固互為註腳;胃熱滯脾者,消穀善飢而食愈多(食慾亢進之象);脾腎陽虛者,代謝遲滯,雖食不多而形盛浮腫;肝鬱者,情志觸動則暴食(壓力性進食之象)。稟賦厚薄,古人亦知——「人有肥有膏有肉」之分。治重健脾化痰利濕,佐清胃熱、溫腎陽、疏肝鬱,隨證而異;而節食有度、起居有常、形勞而不倦,是《內經》開出的第一張處方。",
       "western_pathology_zh": "肥胖是能量恆定系統的慢性疾病,不是意志力的簡單失敗:體重由下視丘迴路主動調節——脂肪組織的瘦素、胃的飢餓素、腸道的 GLP-1 與 PYY 匯報能量狀態,下視丘弓狀核的 POMC/AgRP 神經元調控食慾與消耗;肥胖者常見瘦素抵抗——訊號在而腦不應。「調定點」現象解釋復胖之頑固:減重後瘦素下降、飢餓素上升、基礎代謝下調,生理全力把體重拉回——復胖是生理反撲,不是品格缺陷,這句話本身就有治療意義。遺傳度高(雙生子研究),現代食物環境(高能量密度、超加工食品)是易感基因的扣板機;睡眠剝奪、壓力(皮質醇)、藥物(類固醇、部分精神科藥)、內分泌病(甲低、庫欣)是可辨識的促因。脂肪組織過載後異位沉積(肝、肌肉、胰島)與發炎脂肪激素,是通向糖尿病與心血管病的機轉橋;GLP-1 受體促效劑的成功,正證明「這是生理學,可以用生理學對付」。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "sources": [
         "https://cloudtcm.com/disease/tcm/1657",
         "https://medlineplus.gov/obesity.html"
@@ -44737,6 +44217,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's obesity-fullness (fei man); the Inner Classic already says \"the corpulent noble — a disease of rich fare,\" and \"long lying wounds qi, long sitting wounds flesh.\" \"The obese have much phlegm-damp\" is the constitutional formula, with spleen transport failure the axis: rich food in excess and disordered work-rest outrun the spleen, food essence fails to become essence and blood and gathers instead as fatty phlegm-damp filling skin and abdomen; once formed, phlegm-damp encumbers spleen yang in turn — the heavier, the wearier; the wearier, the heavier — an annotation, from the other tradition, on the set point's stubbornness. Stomach heat stagnating the spleen consumes grain and hungers fast (the hyperphagic image); spleen-kidney yang deficiency slows the whole metabolism — little eaten, yet the form swells and puffs; liver constraint erupts into bingeing at emotional touch (stress eating). Endowment thick or thin, the ancients knew too — their taxonomy of \"the fat, the greasy, the fleshy.\" Treatment stresses fortifying the spleen, transforming phlegm, and disinhibiting damp, assisted by clearing stomach heat, warming kidney yang, or coursing liver constraint by pattern — while measured eating, regular living, and \"labor of the body short of exhaustion\" are the first prescription, written in the Inner Classic.",
@@ -44810,32 +44304,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫無「血脂」之名,依「痰濁」「膏脂」論——膏脂入血、凝而不化,即「痰濁入絡」之象。病機:脾失健運為源——肥甘過度,運化不及,精微不歸正化,變生膏脂痰濁,混處血脈;腎虛氣化不利為本——年高腎衰,清濁泌別失司,濁脂內留;肝鬱疏泄失常者,膏濁隨氣鬱滯。痰濁伏於脈絡,初則無形無症(血脂異常之「無症狀」正合「痰之為物,隨氣升降,無處不到」而未發之象);久則痰瘀互結,脈絡壅塞——胸痺、中風由此而成,「痰瘀同病」是動脈粥樣硬化最貼切的中醫轉譯。治重健脾化痰、消膏降濁,佐補腎、疏肝、活血;膏粱之變,仍以節食運動為第一義——他汀既立為主軸者,中醫居輔,不代降脂之任。",
       "western_pathology_zh": "血脂異常的臨床意義幾乎全繫於動脈粥樣硬化:低密度脂蛋白(LDL)與其他含 apoB 脂蛋白滯留於動脈內皮下、氧化修飾、被巨噬細胞吞噬成泡沫細胞——斑塊的起點;LDL 的因果地位由三線證據釘死(家族性高膽固醇血症的自然實驗、孟德爾隨機化、降脂試驗的線性獲益),「累積暴露量」概念解釋了為何早控優於晚控。高三酸甘油酯的意義兩層:重度升高致急性胰臟炎;中度升高標記富含三酸甘油酯的殘餘脂蛋白——同樣致粥樣硬化,且常與低 HDL、小而密 LDL 同現(胰島素阻抗的血脂三聯徵)。HDL 數值低是風險標記,但拉高 HDL 的藥物試驗一再失敗——「好膽固醇」的因果神話已破。續發原因先查:甲低、糖尿病、腎病症候群、膽汁鬱積、酒精、藥物(類固醇、部分利尿劑與精神科藥);家族性高膽固醇血症(LDL 極高+家族早發心血管病+肌腱黃色瘤)須辨識——它改變整個家系的篩檢與治療強度。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -44857,6 +44326,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine has no term for \"blood lipids\"; it reasons through phlegm turbidity and gao zhi (fatty deposits) — fat entering the blood and congealing untransformed is the image of \"phlegm turbidity entering the collaterals.\" Mechanism: spleen transport failure as the source — rich excess outruns transformation, food essence goes astray into fatty phlegm turbidity mingling in the vessels; kidney deficiency with failed qi transformation as the root — with age the kidney's separation of clear and turbid falters and turbid fat is retained; where liver constraint disorders coursing, the fatty turbidity stagnates with the qi. Phlegm turbidity lying hidden in the vessel network is at first formless and symptomless (dyslipidemia's \"asymptomatic\" nature matching \"phlegm rides the qi up and down, reaching everywhere\" before it strikes); with time phlegm and stasis interlock and the vessel network congests — chest bi and wind stroke are built from this; \"phlegm and stasis diseased together\" is atherosclerosis's most faithful Chinese translation. Treatment stresses fortifying the spleen, transforming phlegm, dispersing fat, and lowering turbidity, with kidney-supplementing, liver-coursing, and blood-invigorating assistance; for this disease of rich fare, diet and exercise remain the first duty — and where statins anchor the regimen, Chinese medicine assists without assuming the lipid-lowering charge.",
@@ -44932,32 +44415,7 @@
       "review_status": "draft",
       "etiology_zh": "骨質疏鬆屬中醫「骨痿」「骨痺」範疇，其病位在骨，與腎關係最為密切，兼涉肝、脾。腎主骨生髓，腎精充盈則骨髓得養、骨骼強健；若先天稟賦不足，或年老體衰，或久病傷腎，腎精漸虧，骨髓失於充養，則骨枯而髓減，骨質脆弱易於折損，此為本病之根本病機。婦女經、孕、產、乳皆易耗傷精血，尤以絕經前後天癸漸竭、腎精更虛，故本病好發於停經後婦女及老年人。肝腎同源，肝血不足亦可累及骨骼失養；脾為後天之本、氣血生化之源，脾虛則氣血生化不足，骨骼失於後天滋養，亦促使骨質疏鬆加重。臨床常見腎陽虛、腎陰虛、脾腎兩虛、肝腎不足兼血瘀等證型。",
       "western_pathology_zh": "骨質疏鬆是一種以骨質密度降低及骨微結構破壞為特徵的骨骼疾病，其病理核心為蝕骨細胞（osteoclast）主導之骨吸收作用與造骨細胞（osteoblast）主導之骨形成作用兩者失衡，導致骨吸收速率超過骨形成速率。停經後婦女因雌激素急遽下降，蝕骨細胞活性明顯增加，骨質流失加速，為停經後骨質疏鬆之主要機轉；隨年齡增長，造骨細胞功能亦逐漸衰退，加重骨質流失。其他危險因子包括鈣質及維生素D攝取不足、缺乏負重運動、長期使用糖皮質激素、吸菸、過量飲酒及家族史等。骨質疏鬆本身通常無明顯症狀，多於發生脆弱性骨折（常見部位為脊椎、髖部及腕部）後方才被發現，對高齡族群之生活品質及死亡率影響甚大。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [],
       "aliases_en": [],
@@ -45175,6 +44633,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -45210,32 +44682,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫不設此名,依「虛勞」「鬱證」論,而其症狀群在中醫框架內連貫可解:長期勞倦思慮,先傷心脾——氣血暗耗,神疲乏力、健忘寐差;累及於腎,腎精漸虧——晨起不振、腰酸耳鳴、性慾減退(晨峰鈍化之象,中醫讀為「陽氣不得順時而升」);腎陰虛者夜間虛煩、入睡困難(暮值偏高之象,讀為「陰不斂陽」);肝鬱貫穿其間——壓力觸發,氣機鬱滯,「wired but tired」正是「肝鬱化火於上、脾腎兩虛於下」的虛實夾雜圖景。治以補益心脾、滋腎填精為本,疏肝解鬱為樞,重建起居節律為基——「起居有常」即皮質醇節律之中醫語言;唯此病之「治」首在排除器質(甲狀腺、貧血、Addison),中醫調攝居其後,不代檢查之責。",
       "western_pathology_zh": "這張卡須先誠實劃界:「腎上腺疲勞」不是公認醫學診斷——內分泌學會明確聲明缺乏證據,號稱檢測與補充劑市場走在證據前面;但「長期壓力下 HPA 軸調節改變」有真實文獻:慢性壓力人群可見皮質醇晝夜節律平坦化(晨峰鈍化、暮值偏高)、覺醒反應異常、對急性壓力的反應遲鈍——是「調節型態改變」而非「腺體衰竭」,與真正的腎上腺功能不全(Addison 病:自體免疫或其他破壞,皮質醇絕對缺乏,有低血壓、低鈉、色素沉著,是會致命的器質病)是兩件事,鑑別是這張卡存在的第一理由。求診者的疲勞、腦霧、睡眠障礙、「wired but tired」症狀真實存在,常見的可治底病依序是:睡眠障礙與呼吸中止、憂鬱焦慮、甲狀腺疾病、貧血缺鐵、圍絕經期——逐項排查勝過一個標籤。照護方向與過勞同構:壓力源管理、睡眠節律、運動、社會支持;「腎上腺補充劑」含腺體萃取物者有外源性皮質醇風險,是主動勸阻項。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -45257,6 +44704,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine sets up no such name; it reasons through deficiency-taxation and constraint — and the symptom cluster reads coherently in that frame: long toil and rumination first wound heart and spleen — qi and blood silently spent: weary spirit, forgetfulness, broken sleep; the damage reaches the kidney and essence dwindles — mornings without lift, lumbar soreness, tinnitus, fading libido (the blunted morning peak, read as \"yang qi failing to rise with its hour\"); kidney yin deficiency brings empty vexation at night and difficulty falling asleep (the raised evening cortisol, read as \"yin failing to contain yang\"); liver constraint threads throughout — stress-triggered, the qi dynamic knotted: \"wired but tired\" is precisely the mixed picture of liver constraint flaring above with spleen-kidney deficiency below. Treatment rests on supplementing heart-spleen and enriching kidney essence, pivots on coursing the liver, and grounds itself in rebuilt daily rhythm — \"regularity in rising and resting\" is the cortisol rhythm in Chinese; but this condition's first \"treatment\" is excluding the organic (thyroid, anemia, Addison's) — Chinese regulation follows after and never substitutes for the work-up.",
@@ -45328,32 +44789,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「水腫」之「陰水」輕型。《內經》定總綱:「諸濕腫滿,皆屬於脾」;肺脾腎三臟主水——肺失通調、脾失轉輸、腎失開闔,水濕乃停。此病之型:脾虛不運為軸——勞倦思慮傷脾,水濕不化,晨輕暮重、身重倦怠,正合「脾主四肢肌肉、至暮陽氣漸衰」之律;氣滯水停為輔——久坐久立,氣機不行,水隨氣滯,經前情志之際加重(氣滯水停與肝鬱相引);腎陽不足者,氣化不利,下肢腫而畏寒。「久服利水之劑,傷脾耗氣,水反難制」——中醫早有峻利傷正之誡,與利尿劑依賴循環之理相合。治以健脾益氣、化濕利水為本,佐理氣、溫腎;節鹽、抬腿、有時而動,即「治水先治氣、氣行水自行」的日常化。",
       "western_pathology_zh": "特發性水腫是排除診斷:週期性、直立位加重的水鈉滯留,幾乎僅見於育齡至中年女性——晨輕暮重、日間體重可明顯上升,手指腫脹戒指變緊、面部與下肢浮腫,而心、肝、腎、甲狀腺與靜脈淋巴系統檢查皆無異常。機轉假說:直立時毛細血管通透性異常增加,血漿外滲,有效血容量下降,RAAS 與抗利尿激素代償性活化——鈉水瀦留過度;部分患者與節食-暴食循環相關(碳水化合物再攝入時胰島素促鈉重吸收);利尿劑濫用是重要的醫源性環節——長期利尿劑使 RAAS 慢性活化,停藥後反彈性水腫更劇,形成依賴循環,漸進停用反而是治療。必須先排除的清單:心衰、腎病症候群、肝硬化、甲低(黏液水腫)、靜脈功能不全、淋巴水腫、藥物(鈣離子阻斷劑、NSAID、雌激素、甘草)。處置:限鹽、間歇平臥抬腿、彈性襪、體重日記;預後良性,但「良性」須以完整排除為前提。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "sign_symptom_ids": [
         "sym.edema"
@@ -45378,6 +44814,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "The mild yin-water form of Chinese medicine's shui zhong (edema). The Inner Classic sets the rule: \"all damp with swelling and fullness belongs to the spleen\"; lung, spleen, and kidney govern water — when the lung fails to regulate the waterways, the spleen to transport, the kidney to open and close, water-damp comes to rest. This condition's shape: spleen deficiency failing to transport as the axis — toil and rumination wound the spleen, damp goes untransformed: light mornings, heavy evenings, weary heaviness, matching \"the spleen governs limbs and flesh, and yang qi wanes toward dusk\"; qi stagnation with water arrest as the wing — long sitting or standing stills the qi dynamic and water lodges where qi stalls, worse premenstrually and at emotional strain (qi-stagnant water inviting liver constraint); where kidney yang runs short, qi transformation fails — swollen cold legs. \"Long service of harsh water-draining drugs wounds the spleen and spends qi, and the water grows harder to govern\" — Chinese medicine's old warning against drastic diuresis, agreeing exactly with the diuretic-dependence loop. Treatment rests on fortifying the spleen, boosting qi, transforming damp, and disinhibiting water, assisted by qi-regulation and kidney-warming; salt moderation, raised legs, and timely movement are the daily form of \"to govern water, first govern qi — when qi moves, water moves of itself.\"",
@@ -46679,32 +46129,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「胸痺」「心痛」,《金匱要略》立綱:「陽微陰弦,即胸痺而痛」——上焦陽氣不振(陽微),陰邪乘居陽位(陰弦),是此病千年不移的病機總綱。本虛:心氣不足、胸陽不振,漸及氣陰兩虛、心腎陽虛;標實:痰濁盤踞胸中(與膏脂斑塊之意象相合)、瘀血阻滯心脈(「心痛如刺、固定不移」)、寒凝(遇寒痛作,得溫則減)、氣滯(情志誘發,脹悶走竄)。勞力誘發者,勞則耗氣,氣虛血行愈滯——與「需氧-供氧失衡」同構;痰瘀互結日深,脈道愈窄,則病勢日進。治法:通陽宣痺、豁痰化瘀為標,益氣溫陽養陰為本,分期權衡;而「猝然劇痛、汗出肢冷」之真心痛,古人已識其危——「旦發夕死」,今即急性冠心症候群,屬急救轉診,非針藥緩圖之地。",
       "western_pathology_zh": "冠狀動脈疾病的底層是動脈粥樣硬化的數十年演進:內皮功能障礙(高血壓、吸菸、高血糖的共同打擊面)使含 apoB 脂蛋白滯留內膜、氧化修飾,單核球浸潤成泡沫細胞,平滑肌遷移形成纖維帽——斑塊既成,兩條出事路徑:管腔漸窄,需氧超過供氧時發生穩定型心絞痛(勞力誘發、休息或含硝酸甘油緩解);或斑塊破裂/侵蝕觸發血栓,驟然閉塞即急性冠心症候群——而破裂風險取決於斑塊性質(薄帽、大脂核、發炎活躍)而非狹窄程度,「輕度狹窄也能心肌梗塞」是這個病最重要的臨床事實。危險因子即治療靶:血脂(LDL 為因果軸)、血壓、血糖、吸菸;運動與心臟復健有堅實證據。此卡的針灸情境定位於穩定期輔助(症狀與生活品質、心臟復健之協同);任何新發、加劇、休息時胸痛屬急性冠心症候群之疑,是紅旗層的事,不在輔助範圍。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -46726,6 +46151,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's chest bi (xiong bi) / heart pain; the Jin Gui Yao Lue sets the rule: \"yang faint, yin string-taut — chest bi with pain\" — upper-burner yang unstirred (yang faint) with yin evils occupying yang's seat (yin string-taut), the mechanism formula unmoved for two millennia. Root deficiency: heart qi insufficient, chest yang unstirred, advancing to dual qi-yin deficiency and heart-kidney yang deficiency; branch excess: phlegm turbidity entrenched in the chest (meeting the image of fatty plaque), static blood obstructing the heart vessels (\"heart pain like an awl, fixed and unmoving\"), cold congealing (pain on cold exposure, easing with warmth), qi stagnation (emotion-triggered, distending and wandering). Exertional pain: labor spends qi, and deficient qi moves blood still worse — structurally the demand-supply mismatch; as phlegm and stasis interlock deeper, the vessel path narrows and the disease advances. Methods: free the yang and diffuse the bi, sweep phlegm and transform stasis at the branch; boost qi, warm yang, nourish yin at the root, weighed by stage. And the \"sudden violent pain with sweating and cold limbs\" of true heart pain the ancients already knew as mortal — \"onset at dawn, death by dusk\" — today's acute coronary syndrome: emergency referral, no ground for the slow work of needle and herb.",
@@ -47461,32 +46900,7 @@
       "review_status": "draft",
       "etiology_zh": "雷諾氏現象屬中醫「脈痹」「厥證」範疇，病機以陽氣不足、寒凝血瘀為主，病位在四末，與心、肝、脾、腎相關。素體陽虛，尤以脾腎陽虛為主，溫煦推動無力，復感寒邪，寒性收引凝滯，經脈氣血運行不暢，而見手足遇冷即現蒼白、青紫，溫暖後轉紅漸復；情志不遂，肝氣鬱結，氣滯則血行不暢，亦可致氣滯血瘀，加重四末血行障礙；病程日久，氣血兩虛，血脈失於充養，推動無力，則發作頻繁、恢復遲緩，兼見神疲乏力、面色少華；若寒凝血瘀日久不解，絡脈瘀阻，甚可見肢端麻木刺痛、膚色紫暗。",
       "western_pathology_zh": "雷諾氏現象是指手指、腳趾等肢體末梢小動脈於寒冷刺激或情緒緊張時發生陣發性血管痙攣，導致局部血流驟減，皮膚依序呈現蒼白（缺血）、發紺（缺氧）、發紅（血流恢復充血）三階段變化，常伴隨麻木或刺痛感。原發性（雷諾氏病）好發於年輕女性，無合併其他疾病，機轉與血管平滑肌對交感神經刺激及低溫過度敏感有關；續發性（雷諾氏症候群）則與結締組織疾病（如硬皮症、紅斑性狼瘡、類風濕性關節炎）、血管疾病、藥物（如乙型阻斷劑、化療藥物）或職業性振動傷害相關，症狀往往較嚴重，可能併發指端潰瘍或壞疽，須積極排查潛在病因。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "aliases_zh": [
         "雷諾氏症"
@@ -47711,6 +47125,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "acupoint_protocol_evidence": {
@@ -47746,32 +47174,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「筋瘤」——《外科正宗》:「筋瘤者,堅而色紫,壘壘青筋,盤曲甚者,結若蚯蚓。」盤曲如蚯蚓之描述,與曲張靜脈之形一字不差。病機:久站負重,勞倦傷氣——氣虛下陷,無力帥血上行,血行遲緩,滯於下肢絡脈;氣滯血瘀,脈絡擴張迂曲,結成筋瘤;妊娠胎氣壓迫,血行受阻,同理成之。久病之變:瘀久化熱,或濕熱下注——局部紅腫熱痛(血栓性淺靜脈炎之象);瘀阻肌膚,失於榮養——色素沉著、肌膚甲錯,潰而成「臁瘡」(小腿潰瘍),瘡口經久難斂,正是氣虛血瘀之互為因果。治以益氣活血、化瘀通絡為軸,濕熱者清利,臁瘡者益氣托瘡生肌;抬腿、束縛(彈性襪之理)、動則氣行——保守處置之理,兩醫學互通。",
       "western_pathology_zh": "靜脈曲張是下肢淺靜脈系統的瓣膜功能不全:靜脈瓣膜關閉不全→血液逆流→靜脈高壓→管壁擴張迂曲,而擴張又使瓣葉更難對合——自我強化的環;管壁本身的細胞外基質重塑(膠原與彈性纖維比例改變)是易感基礎。危險因子:家族史(最強)、久站職業、妊娠(孕酮鬆弛管壁+子宮壓迫回流+血容量增加)、肥胖、年齡。它是慢性靜脈疾病譜的一段:毛細血管擴張→曲張靜脈→水腫→皮膚變化(色素沉著、脂性硬皮症、白色萎縮)→靜脈性潰瘍(內踝好發)——皮膚變化是「該積極處理」的分界;併發症尚有血栓性淺靜脈炎與曲張破裂出血。長時間靜脈高壓的傳導主要走深淺交通支——評估靠都卜勒超音波定逆流位置。彈性襪與腿部肌肉幫浦運動是保守基石;熱消融取代大隱靜脈剝離為介入主流。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -47793,6 +47196,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's \"sinew tumor\" (jin liu) — the Wai Ke Zheng Zong: \"sinew tumors are firm and purple, heaped green-blue cords, and when greatly coiled, knotted like earthworms.\" The earthworm-coil description matches the varicose vein to the letter. Mechanism: long standing under load wears qi — qi deficient and sinking cannot marshal blood upward, flow slows and settles in the leg collaterals; qi stagnation with blood stasis dilates and coils the vessel network into the sinew tumor; in pregnancy the fetal qi presses the flow, forming it by the same logic. The turns of chronicity: stasis transforming into heat, or damp-heat pouring downward — local red, hot, painful swelling (the superficial thrombophlebitis image); stasis starving the skin — pigmentation, scaled skin, and ulceration into lian chuang (the shin ulcer), whose mouth will not close for months: qi deficiency and blood stasis feeding each other exactly. Treatment takes boosting qi and invigorating blood, transforming stasis and opening collaterals as its axis; clear and drain the damp-heat type; for shin ulcers, boost qi to support the sore and engender flesh; raised legs, binding (the logic of compression stockings), and \"movement moves qi\" — the conservative reasoning runs common between the two medicines.",
@@ -47869,32 +47286,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫依「血痺」「四末不溫」論,而以辨證拆解諸型,恰與鑑別清單同構:陽虛失煦——素體陽虛,溫煦不及,四末冰冷、得溫則舒、畏寒踡臥(甲低與體質性肢冷之象);氣虛血弱——氣不帥血,血不榮末,冷而蒼白、倦怠脈弱(貧血之象);寒凝血瘀——寒客脈絡,血行凝澀,冷痛並見、膚色紫黯、行走則痠痛加重(動脈缺血跛行之象,「不通則痛」);氣滯——情志而發,時冷時溫(痙攣之象)。「四末者,諸陽之末」——陽氣血液所以不達,或因虛(陽虛氣虛)、或因阻(寒凝瘀滯),虛實之辨即治法之分:虛者溫陽益氣養血,阻者溫經散寒活血;而「行走痠痛、趾端紫黑不退」屬脫疽之漸(嚴重肢體缺血),古人已知其能致「脫」——急轉血管科,非灸熨可任。",
       "western_pathology_zh": "「末梢循環不良」是主訴不是診斷——手腳冰冷、麻木、發白發紫、間歇性痠痛的背後,是一張必須拆開的鑑別清單:動脈性——周邊動脈疾病(粥樣硬化致下肢供血不足:間歇性跛行、患肢抬高蒼白下垂潮紅、足背脈搏減弱,踝肱指數是床邊定量工具;它同時標記全身動脈粥樣硬化,心腦血管風險同級上調);血管痙攣性——雷諾氏現象(指端三相變色,另卡詳述);靜脈性——功能不全之沉重腫脹;神經性——周邊神經病變的「冷感」實為感覺異常,血流可正常;此外,甲狀腺功能低下、貧血、藥物(β 阻斷劑)、單純體質性肢冷(年輕女性常見,檢查全陰性)各占一席。分流的第一步是動脈危險分層:年長、吸菸、糖尿病者先查脈搏與踝肱指數——跛行病史比「冰冷」本身更具警示價值;運動訓練是周邊動脈疾病證據最強的保守治療,與「怕冷少動」的直覺相反。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -47916,6 +47308,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine reasons from blood bi and \"the four extremities unwarmed,\" and its pattern-splitting maps one-to-one onto the differential: yang deficiency failing to warm — a yang-weak constitution, warmth not reaching: ice-cold extremities eased by warmth, huddled chill (the image of hypothyroidism and constitutional coldness); qi deficiency with thin blood — qi failing to marshal blood, blood failing to nourish the tips: cold and pale with weariness and a weak pulse (the anemia image); cold congealing with blood stasis — cold lodged in the vessel network, flow congealed: cold with pain, dusky-purple skin, aching worse with walking (the arterial claudication image — \"blockage causes pain\"); qi stagnation — emotion-fired, cold by fits and warm by fits (the vasospastic image). \"The four extremities are the ends of all yang\" — yang and blood fail to arrive either from deficiency (yang, qi) or from obstruction (cold congealing, stasis), and that deficiency-obstruction split is the treatment split: warm yang, boost qi, nourish blood for the former; warm the channels, scatter cold, invigorate blood for the latter. And \"aching on walking with toe tips turning black and not recovering\" is the gradient into tuo ju (gangrene of severe limb ischemia) — the ancients knew it could cost the limb: urgent vascular referral, no task for moxa and compress.",
@@ -48613,32 +48019,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫屬「淋證」,而以「勞淋」「氣淋」為其歸——課件淋證綱要之因(濕熱、心熱、肝鬱、脾腎兩虛)在此病呈慢性化組合:病久濕熱傷陰——初似熱淋而無邪可清,腎陰虧虛,虛火擾動膀胱,溺頻而澀痛隱隱、夜尿頻仍;肝鬱氣滯——情志不遂,少腹氣機鬱滯,脹痛連及前陰,症隨情緒起伏(氣淋之象);脾腎兩虛——中氣下陷,膀胱氣化無權,「勞則即發」正是勞淋定義性特徵,與此病壓力勞累加重之節律相合;久痛入絡,膀胱血瘀,痛有定處。「充盈則痛」,中醫讀為膀胱絡脈失濡、不任充撐——陰虛絡損之象。治忌苦寒通利之過(無濕熱可清而徒傷正),重在滋腎陰、益中氣、疏肝鬱、通絡止痛,分型而施;骨盆底攣急者,兼取筋會經筋之治——與西醫「膀胱與骨盆底並治」同構。",
       "western_pathology_zh": "間質性膀胱炎/膀胱疼痛症候群的定義是:與膀胱充盈相關的骨盆疼痛、壓迫或不適,伴頻尿夜尿等下泌尿道症狀,持續超過六週且無感染或其他可辨識原因——「充盈痛、排尿緩解」的節律是與膀胱過動症(急迫為主、漏尿)分野的問診軸。機轉是多層假說的疊加:尿路上皮 GAG 黏多醣保護層缺損——尿中鉀離子等刺激物滲入間質;肥大細胞活化與神經源性發炎互相餵養;久之周邊與中樞敏感化——疼痛脫離局部病理自走,與慢性骨盆痛、腸躁、纖維肌痛的高共病即此背景。亞型有治療意義:有 Hunner 病灶型(膀胱鏡下發炎病灶,對局部燒灼與類固醇注射反應好)與無病灶型(佔多數,處置偏向整體疼痛管理)。診斷須排除感染、結石、癌(血尿者膀胱鏡不可省)、放射性與酮胺類膀胱炎;飲食觸發(咖啡因、酸性食物、酒精)個體差異大,飲食日記勝過一刀切禁單;骨盆底肌筋膜功能障礙常伴行——「治膀胱」與「治骨盆底」是兩條並行的路。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "entity_type": "biomedical_condition",
       "import_artifacts": [
         {
@@ -48660,6 +48041,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine files this under lin syndrome, assigning it to \"taxation lin\" and \"qi lin\" — the handout's causes of lin (damp-heat, heart heat, liver constraint, spleen-kidney deficiency) here combine in chronic form: long disease with damp-heat wounding yin — once like heat lin but with no evil left to clear, kidney yin depleted, deficient fire stirring the bladder: frequent urination with dull rough pain and busy nights; liver constraint with qi stagnation — emotional frustration knotting the lower abdomen's qi dynamic, distending pain reaching the genitals, symptoms swinging with mood (the qi-lin image); spleen-kidney deficiency — middle qi sinking, the bladder's qi transformation unempowered: \"flaring upon taxation\" is taxation lin's defining trait, matching this disease's worsening with stress and fatigue; long pain entering the collaterals leaves bladder blood stasis with fixed pain. \"Pain upon filling\" reads in Chinese as the bladder's collaterals unmoistened and unable to bear distension — the image of yin deficiency with collateral injury. Treatment shuns excess bitter-cold draining (no damp-heat left to clear — it would only wound the upright), and stresses enriching kidney yin, boosting middle qi, coursing liver constraint, and opening collaterals to stop pain, by subtype; where the pelvic floor cramps, add the sinew-treatment approach — structurally the same as biomedicine's bladder-plus-pelvic-floor road.",
@@ -49295,32 +48690,7 @@
       "review_status": "draft",
       "etiology_zh": "中醫「癃閉」——「癃」者小便不利、點滴而短少,「閉」者小便閉塞、點滴不通,正合慢性滯留與急性滯留之分。總綱是「膀胱氣化失司」,而氣化之權分屬三焦:腎陽虛衰——命門火衰,「無陽則陰無以化」,溺不得出而色清、腰膝冷(神經性與老年逼尿肌無力之象);中氣下陷——脾虛氣陷,升降失司,氣虛無力以運溺(產後術後氣血驟虛之象,故補中益氣為其正治);肝鬱氣滯——情志不舒,三焦水道氣機閉塞,脹急而溺不行(功能性與心因性滯留之象);濕熱蘊結膀胱、或尿路瘀阻者屬實——然「非阻塞性」之滯留,虛證居多,苦寒通利反傷其氣。「上竅開則下竅自通」——提壺揭蓋(宣肺以通溺)之法,是中醫治癃閉的特色思路;急性點滴不通、少腹脹急欲裂,古人亦知針藥不及之時當用導法(導尿之謂)——急則治標,與今之急診導尿一義。",
       "western_pathology_zh": "非阻塞性尿滯留是排空功能的失敗而非通道的堵塞——逼尿肌收縮無力或逼尿肌-括約肌協同失調,使膀胱無法有效排空。神經性原因為主軸:糖尿病自主神經病變(感覺遲鈍→慢性過度充盈→肌源性失代償的惡性環)、骶髓與馬尾病變(急性尿滯留伴鞍區麻木、下肢無力者是外科急症)、多發性硬化、帕金森氏症、骨盆手術後神經損傷;藥物是最可逆的一環——抗膽鹼藥(含第一代抗組織胺、三環抗憂鬱劑)、鴉片類、擬交感神經藥;產後與術後尿滯留(麻醉、疼痛反射抑制)多為暫時性;Fowler 症候群(年輕女性括約肌鬆弛失敗)少見而特殊。慢性滯留的下游:溢流性失禁、反覆感染、結石、腎水腫與腎功能受損——殘尿量測定(超音波)是分層基礎,導尿(間歇自導優於留置)是保護上尿路的地基;急性完全無法排尿伴脹痛,是急診導尿之事。",
-      "tcm_patterns": [
-        {
-          "pattern_zh": "氣血不和證",
-          "formula_zh": "八珍湯",
-          "acupoints_zh": [
-            "足三里 (ST36)",
-            "合谷 (LI4)",
-            "三陰交 (SP6)"
-          ]
-        },
-        {
-          "pattern_zh": "臟腑虛弱證",
-          "formula_zh": "補中益氣湯",
-          "acupoints_zh": [
-            "中脘 (CV12)",
-            "氣海 (CV6)",
-            "脾俞 (BL20)"
-          ]
-        }
-      ],
       "acupoint_protocols": [],
-      "herb_formulas": [
-        "八珍湯",
-        "補中益氣湯",
-        "柴胡疏肝散"
-      ],
       "classical_references_zh": "《丹溪心法.小便不通》：「小便不通，有氣虛、血虛、有痰、風閉、實熱。氣虛用參、耆、升麻等，先服後吐，或參、耆藥中探吐之。血虛四物湯先服後吐，或芎歸湯中探吐亦可。痰多二陳湯先服後吐。已上皆用探吐。若瘀氣閉塞，二陳湯加木通、香附探吐之，以提其氣，氣升則水自降下，蓋氣承載其水也。有實熱者當利之，砂糖湯調牽牛末二三分，或山梔之類。有熱、有濕、有氣結於下，宜清宜燥宜升。」\n\n《辨證錄.小便不通門》：「人有小便不通，點滴不能出，急悶欲死，心煩意躁，口渴索飲，飲而愈急，人以為小腸之熱極也，誰知是心火之亢極乎。夫心與小腸為表裡，小腸熱極而癃閉，乃熱在心而癃閉也。蓋小腸之能開合者，全責之心腎之氣相通也。今心火亢熱，則清氣不交於小腸，惟烈火之相迫，小腸有陽無陰，何能傳化乎？小腸既不能傳化，膀胱何能代小腸以傳化邪？況心腎之氣既不入小腸，亦何能入於膀胱，以傳化夫水哉。治法瀉心中之火，兼利其膀胱，即心腎氣通，小便亦通矣。」\n\n《備急千金要方.膀胱腑》中記載導尿法： 「胞囊者，腎膀胱候也，儲津液并尿。若臟中熱病者，胞澀，小便不通，…為胞屈僻，津液不通。以蔥葉除尖頭，內陰莖孔中深三寸，微用口吹之，胞脹，津液大通，便愈。」",
       "entity_type": "biomedical_condition",
       "import_artifacts": [
@@ -49343,6 +48713,20 @@
           "text": "足三里 (ST36)、合谷 (LI4)、三陰交 (SP6)、中脘 (CV12)",
           "reason": "F-07 全庫共用樣板:這組穴(足三里／合谷／三陰交／中脘)在 67 張條件卡上逐字相同,是匯入時的預設值,不是本病的處方。留在處方欄會讓讀的人以為這些病共用同一組穴。未以模型知識代寫替代處方 —— 逐病重建需要逐病來源(寧缺勿造)。原文保留於此,補到來源即可放回。",
           "archived_at": "2026-08-12"
+        },
+        {
+          "field": "herb_formulas",
+          "archived_at": "2026-12-16",
+          "reason": "全庫 69 卡共用無來源通用三方樣板（unsupported_as_universal_protocol，無 field_sources.herb_formulas）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，移除有效臨床推薦資格；不以新通用樣板替代，回歸 canonical related_patterns 與具名實證來源。",
+          "belongs_to": null,
+          "text": "[\"八珍湯\",\"補中益氣湯\",\"柴胡疏肝散\"]"
+        },
+        {
+          "field": "tcm_patterns",
+          "archived_at": "2026-12-16",
+          "reason": "全庫共用無來源空殼辨證樣板（氣血不和證／臟腑虛弱證 + 固定穴方，無 field_sources.tcm_patterns）—— 依 §3.5.5 與 SOL Package 05 Priority 1 封存原值至 import_artifacts，保留完整歷史不硬刪。",
+          "belongs_to": null,
+          "text": "[{\"pattern_zh\":\"氣血不和證\",\"formula_zh\":\"八珍湯\",\"acupoints_zh\":[\"足三里 (ST36)\",\"合谷 (LI4)\",\"三陰交 (SP6)\"]},{\"pattern_zh\":\"臟腑虛弱證\",\"formula_zh\":\"補中益氣湯\",\"acupoints_zh\":[\"中脘 (CV12)\",\"氣海 (CV6)\",\"脾俞 (BL20)\"]}]"
         }
       ],
       "etiology_en": "Chinese medicine's long bi — long is unfree urination in drops and short measure, bi is complete blockage with not a drop through: precisely the chronic-versus-acute retention split. The governing formula is \"the bladder's qi transformation has lost its office,\" with that transformation's authority distributed across the burners: kidney yang decline — mingmen fire fading, \"without yang, yin cannot transform\": urine will not issue, runs clear, with cold lumbar and knees (the image of neurogenic and elderly detrusor weakness); middle qi sinking — spleen deficiency with sunken qi, ascent and descent disordered, qi too weak to move the urine (the image of postpartum and postoperative sudden depletion — hence Bu Zhong Yi Qi as its proper method); liver constraint with qi stagnation — emotions unstretched, the triple burner's waterway choked at the level of qi: distended urgency with no flow (the functional and psychogenic image); damp-heat smoldering in the bladder or stasis blocking the urinary path belong to excess — but in non-obstructive retention deficiency predominates, and bitter-cold draining only wounds the qi further. \"Open the upper orifice and the lower opens of itself\" — lifting the pot's lid (diffusing the lung to free the urine) is Chinese medicine's signature maneuver for long bi; and when not a drop passes and the lower abdomen distends near to bursting, the ancients knew the moment beyond needle and herb called for the guiding method — catheterization — treating the branch in the emergency, one meaning with today's emergency catheter.",
