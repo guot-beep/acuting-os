@@ -1,0 +1,579 @@
+{
+  "pack_id": "package06_track_d_missing_conditions_and_htn_candidate",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "6da5c167",
+  "review_status": "draft_staged_candidate_pending_claude_sol_approval",
+  "integration_policy": "All 3 new canonical condition candidates strictly adhere to CONDITION_CARD_TEMPLATE.md (C1-C13). None have been written to data/pathology/condition_canon_shortlist.json yet pending scope approval. cond.hypertension revision is delivered as an explicit old-vs-new candidate preserving international guideline context.",
+  "new_canonical_condition_candidates": [
+    {
+      "id": "cond.meningitis",
+      "entity_type": "biomedical_condition",
+      "name_zh": "腦膜炎",
+      "name_en": "Meningitis",
+      "aliases_zh": [
+        "急性細菌性腦膜炎",
+        "病毒性腦膜炎",
+        "無菌性腦膜炎"
+      ],
+      "aliases_en": [
+        "Acute bacterial meningitis",
+        "Viral meningitis",
+        "Aseptic meningitis"
+      ],
+      "category": "neuro",
+      "review_status": "draft",
+      "summary_zh": "腦膜炎是覆蓋腦部與脊髓之軟腦膜與蜘蛛膜下腔發生急性發炎的嚴重中樞神經感染急症；急性細菌性腦膜炎病程兇險，未及時啟動急診靜脈抗生素可能迅速致死或遺留永久神經缺損。",
+      "summary_en": "Meningitis is inflammation of the meninges and subarachnoid space surrounding the brain and spinal cord; acute bacterial meningitis is a rapidly fatal medical emergency requiring immediate emergency evaluation and empiric antimicrobial therapy.",
+      "western_pathology_zh": "病原體（細菌如肺炎鏈球菌、腦膜炎雙球菌、B 型流感嗜血桿菌、單核球增多性李斯特菌；病毒如腸病毒、單純皰疹病毒；或黴菌如隱球菌於免疫低下宿主）多經鼻咽部定殖後血行播散跨越血腦障壁，或由鄰近鼻竇炎、中耳炎、乳突炎及顱底骨折直接侵入蜘蛛膜下腔。由於腦脊髓液（CSF）體液免疫防禦有限，病原快速增殖引發劇烈發炎細胞激素風暴、血腦障壁通透性大增、血管源性與細胞毒性腦水腫、顱內壓急劇升高及腦血流灌流受損，可導致癲癇、腦梗塞、聽力喪失、敗血性休克與腦疝。",
+      "western_pathology_en": "Pathogens—bacterial (Streptococcus pneumoniae, Neisseria meningitidis, Haemophilus influenzae, Listeria monocytogenes), viral (enteroviruses, HSV), or fungal (Cryptococcus in immunocompromised hosts)—reach the subarachnoid space via hematogenous spread across the blood-brain barrier or contiguous spread from sinusitis, otitis media, mastoiditis, or skull fracture. Limited CSF humoral defense permits rapid proliferation, intense cytokine inflammation, blood-brain barrier breakdown, cerebral edema, rising intracranial pressure, and impaired cerebral perfusion, risking seizures, stroke, hearing loss, septic shock, and herniation.",
+      "western_context_zh": "臨床表現：典型警訊包括突發發燒、劇烈頭痛、頸部僵硬、畏光、噁心嘔吐、意識混亂／嗜睡或癲癇，腦膜炎雙球菌敗血症可伴壓之不褪色瘀點／紫斑皮疹（petechial/purpuric rash）。高齡、嬰幼兒與免疫低下病人表現常不典型，可能缺乏典型發燒或頸僵。\n\n床邊檢查安全限制：Kernig 氏徵象（swcs2_lab#11）與 Brudzinski 氏徵象（swcs2_lab#12）敏感度低，**陰性絕對不可用來排除腦膜炎**，亦不可因完成理學檢查而延誤轉診急救。\n\n診斷評估：急診立即評估氣道與生命徵象、採血液培養、依指徵先行頭部 CT 排除佔位效應後施行腰椎穿刺（CSF 細胞數、糖、蛋白、革蘭氏染色與培養／PCR）；但高度懷疑細菌性腦膜炎時絕不因等待影像或腰穿而延遲首劑靜脈抗生素與類固醇。\n\n鑑別診斷：蜘蛛膜下腔出血（雷擊頭痛）、腦炎、腦膿瘍、硬膜外膿瘍、敗血症伴譫妄、重症流感／系統性感染、偏頭痛與頸椎肌肉拉傷。",
+      "western_context_en": "Clinical presentation: Key warning signs include acute fever, severe headache, neck stiffness, photophobia, nausea/vomiting, altered mental status/lethargy, seizures, and non-blanching petechial or purpuric rash (meningococcemia). Older adults, infants, and immunocompromised patients frequently lack the classic triad.\n\nBedside exam limitation: Kernig sign (swcs2_lab#11) and Brudzinski sign (swcs2_lab#12) have low sensitivity; **absent meningeal signs NEVER rule out meningitis**, and routine testing must never delay emergency referral.\n\nDiagnostic workup: Emergent ED stabilization, blood cultures, lumbar puncture for CSF cell count, glucose, protein, Gram stain, culture/PCR (preceded by head CT when mass-effect risks exist), without delaying empiric IV antibiotics and adjunctive dexamethasone when bacterial meningitis is suspected.\n\nDifferential diagnosis: Subarachnoid hemorrhage (thunderclap headache), encephalitis, brain abscess, spinal epidural abscess, sepsis-associated encephalopathy, severe systemic viral illness, migraine, and cervical muscle strain.",
+      "etiology_zh": "分為細菌性（肺炎鏈球菌、腦膜炎雙球菌、李斯特菌等）、病毒性（腸病毒最常見，另有 HSV、VZV、腮腺炎等，通常預後較佳但臨床初期無法單憑外觀與細菌性區分）、黴菌性（隱球菌，多見於免疫低下）、結核性及非感染性（藥物、自體免疫或癌性腦膜炎）。",
+      "etiology_en": "Classified into bacterial (S. pneumoniae, N. meningitidis, L. monocytogenes), viral (enteroviruses, HSV, VZV—often self-limited but clinically indistinguishable at initial triage), fungal (Cryptococcus in immunocompromised hosts), tuberculous, and non-infectious causes (medications, autoimmune, neoplastic).",
+      "risk_factors_zh": [
+        {
+          "factor": "未接種肺炎鏈球菌、腦膜炎雙球菌或 B 型流感嗜血桿菌疫苗",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        },
+        {
+          "factor": "群聚居住環境（大學宿舍、軍營）、免疫功能低下、無脾症、嬰幼兒或高齡",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus — Meningitis; StatPearls PMID 29261975 (2023)"
+        },
+        {
+          "factor": "近期中耳炎、鼻竇炎、乳突炎、顱底骨折或神經外科手術",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Lack of recommended pneumococcal, meningococcal, or Hib vaccination",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Congregate living (dormitories, barracks), immunocompromise, asplenia, infancy, or older age",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus — Meningitis; StatPearls PMID 29261975 (2023)"
+        },
+        {
+          "factor": "Recent otitis media, sinusitis, mastoiditis, basilar skull fracture, or neurosurgery",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "red_flags_zh": [
+        {
+          "finding": "發燒合併劇烈頭痛、頸部僵硬、畏光、意識混亂、嗜睡、癲癇或壓不褪色紫斑皮疹",
+          "urgency_level": "emergency",
+          "recommended_action": "立即撥打 911 或緊急送急診，絕不以陰性 Kernig/Brudzinski 徵象排除",
+          "rationale": "急性細菌性腦膜炎可於數小時內進展為敗血性休克、腦水腫與死亡，延誤抗生素顯著升高死亡率",
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "red_flags_en": [
+        {
+          "finding": "Fever with severe headache, neck stiffness, photophobia, confusion/lethargy, seizures, or non-blanching petechial/purpuric rash",
+          "urgency_level": "emergency",
+          "recommended_action": "Call 911 or transfer immediately to the emergency department; never exclude based on negative Kernig or Brudzinski signs",
+          "rationale": "Acute bacterial meningitis can progress within hours to septic shock, cerebral edema, and death; delayed antibiotics markedly increase mortality",
+          "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "不適用——疑似急性腦膜炎屬危及生命之醫療急症，嚴禁以針灸處理或延誤就醫",
+        "precautions": "門診遇急性發燒伴頭痛、頸僵、意識改變或紫斑皮疹立即停止評估並啟動 911／急診轉診，並落實標準與飛沫感控防護及依法通報公衛單位（如確診腦膜炎雙球菌）",
+        "co_management": "立即轉急診由西醫主導靜脈抗生素與重症照護；後續康復期若有遺留神經或疼痛症狀，須待感染完全治癒並聯絡原主治醫師確認穩定後方可考量輔助復健",
+        "evidence": "unknown",
+        "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)",
+        "note": "此為急症辨識、感控與立即轉診安全規範，非針灸治療適應症"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Not applicable — suspected acute meningitis is a life-threatening emergency; never treat with acupuncture or delay emergency transfer",
+        "precautions": "Immediately halt routine exam and activate 911/ED transfer for acute fever with headache, neck stiffness, altered mentation, or petechial rash; apply standard/droplet infection precautions and public-health reporting where required",
+        "co_management": "Immediate emergency medical transfer for IV antimicrobials and critical care; consult the treating physician before considering any post-recovery supportive care",
+        "evidence": "unknown",
+        "source": "MedlinePlus — Meningitis (accessed 2026-12-16); StatPearls PMID 29261975 (2023)",
+        "note": "Emergency recognition, infection-control, and immediate-referral safety boundary"
+      },
+      "sign_symptom_ids": [
+        "sym.fever",
+        "sym.headache",
+        "sym.neck_pain",
+        "sym.altered_consciousness",
+        "sym.nausea",
+        "sym.vomiting"
+      ],
+      "sources": [
+        "MedlinePlus — Meningitis: https://medlineplus.gov/meningitis.html",
+        "StatPearls (Hersi K et al., 2023) — Bacterial Meningitis: https://pubmed.ncbi.nlm.nih.gov/29261975/",
+        "StatPearls (2026) — Viral Meningitis: https://pubmed.ncbi.nlm.nih.gov/31424801/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "western_pathology_zh": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "western_pathology_en": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "western_context_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "western_context_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 29261975 (2023)",
+          "StatPearls PMID 31424801 (2026)"
+        ],
+        "risk_factors_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "risk_factors_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "red_flags_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "red_flags_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)",
+          "StatPearls PMID 29261975 (2023)"
+        ],
+        "acupuncture_scope_zh": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "acupuncture_scope_en": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ],
+        "sign_symptom_ids": [
+          "MedlinePlus — Meningitis (accessed 2026-12-16)"
+        ]
+      },
+      "_staged_board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO II.B.4",
+          "BIO III.2",
+          "BIO III.5",
+          "BIO IV.B.1"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_immediate_911_emergency"
+      }
+    },
+    {
+      "id": "cond.acute_coronary_syndrome",
+      "entity_type": "biomedical_condition",
+      "name_zh": "急性冠心症",
+      "name_en": "Acute Coronary Syndrome",
+      "aliases_zh": [
+        "急性冠狀動脈症候群",
+        "心肌梗塞（STEMI／NSTEMI）",
+        "不穩定型心絞痛"
+      ],
+      "aliases_en": [
+        "ACS",
+        "ST-elevation myocardial infarction (STEMI)",
+        "Non-ST-elevation myocardial infarction (NSTEMI)",
+        "Unstable angina"
+      ],
+      "category": "cardio",
+      "review_status": "draft",
+      "summary_zh": "急性冠心症（ACS）涵蓋因冠狀動脈血流急劇減少導致急性心肌缺血或壞死的一組危急臨床症候群，包含 ST 段上升型心肌梗塞（STEMI）、非 ST 段上升型心肌梗塞（NSTEMI）與不穩定型心絞痛。",
+      "summary_en": "Acute coronary syndrome (ACS) encompasses acute myocardial ischemia or infarction from abrupt reduction in coronary blood flow, spanning STEMI, NSTEMI, and unstable angina—all requiring immediate emergency evaluation.",
+      "western_pathology_zh": "最常見機轉為冠狀動脈粥狀硬化斑塊破裂或內皮侵蝕，暴露富含脂質核心與組織因子，迅速誘發血小板沾黏聚集與凝血級聯活化形成腔內血栓。完全急性閉塞常引發透壁性心肌缺血壞死（STEMI），次全閉塞或遠端微栓塞多造成心內膜下心肌損傷（NSTEMI，血清心肌旋轉蛋白 troponin 升高）或無顯著壞死之重度缺血（不穩定型心絞痛）。心肌缺血與壞死可於數分鐘內誘發致命性心室心律不整、心因性休克、急性心臟衰竭或機械性破裂。",
+      "western_pathology_en": "ACS most commonly arises from atherosclerotic plaque rupture or erosion in a coronary artery, exposing thrombogenic lipid core and tissue factor to trigger acute platelet aggregation and fibrin thrombosis. Complete occlusion typically produces transmural ischemia/infarction (STEMI), whereas subtotal occlusion or microembolization produces subendocardial injury with elevated cardiac troponin (NSTEMI) or severe ischemia without necrosis (unstable angina). Acute ischemia can rapidly precipitate lethal ventricular arrhythmias, cardiogenic shock, acute heart failure, or mechanical rupture.",
+      "western_context_zh": "臨床表現：典型為胸骨後壓榨、緊束或重壓感（常持續 >10–20 分鐘或於休息時發作），可放射至左臂、雙肩、背部、頸部、下顎或上腹部，常伴冒冷汗、呼吸急促、噁心嘔吐或頭暈昏厥。**女性、高齡與糖尿病病人常出現非典型表現**（如單純呼吸困難、極度疲倦、上腹不適或噁心而無明顯胸痛）。**重要安全警訊：舌下硝酸甘油（nitroglycerin）是否緩解症狀，絕不能用來排除急性冠心症**（食道痙攣也可緩解，而真性心肌梗塞有時無效或部分緩解）。\n\n診斷評估：急診於到院 10 分鐘內完成 12 導程心電圖（ECG）並追蹤序列高敏感度心肌旋轉蛋白（hs-troponin）；單次初期正常 ECG 或 troponin 不能排除早期 ACS，須依急診標準序列複驗。\n\n鑑別診斷：主動脈剝離（撕裂劇痛放射至背部、雙臂血壓差）、肺栓塞（突發喘、胸膜痛、低血氧）、張力性氣胸、心包膜炎、食道破裂、胃食道逆流／膽絞痛與肌肉骨骼胸壁痛。\n\n轉診時效與西醫治療：疑似 ACS **立即撥打 911 啟動救護車轉送急診**（勿讓病人自行駕車）。急診依分型啟動抗血小板／抗凝血治療、STEMI 緊急經皮冠狀動脈介入（primary PCI）或溶栓再灌流，以及 NSTEMI 風險分層導管評估。",
+      "western_context_en": "Clinical presentation: Classic substernal chest pressure, squeezing, or heaviness (often lasting >10–20 minutes or occurring at rest) radiating to the arm(s), shoulder, back, neck, jaw, or epigastrium, with diaphoresis, dyspnea, nausea, or lightheadedness. **Women, older adults, and patients with diabetes frequently present atypically** (isolated dyspnea, fatigue, epigastric discomfort, or nausea without classic chest pain). **Critical safety check: symptom relief after nitroglycerin NEVER rules out ACS.**\n\nDiagnostic workup: Immediate 12-lead ECG (within 10 minutes of ED arrival) and serial high-sensitivity cardiac troponins; a single early normal ECG or troponin does not exclude evolving ACS.\n\nDifferential diagnosis: Aortic dissection, pulmonary embolism, tension pneumothorax, pericarditis, esophageal rupture, GERD/biliary colic, and musculoskeletal chest wall pain.\n\nReferral timing & Western management: **Activate 911 EMS immediately** (do not let the patient drive). Emergency management includes antiplatelet/anticoagulant therapy and rapid reperfusion (primary PCI or fibrinolysis for STEMI; risk-stratified invasive strategy for NSTEMI/unstable angina).",
+      "etiology_zh": "絕大多數源自冠狀動脈粥狀硬化斑塊破裂或侵蝕伴血栓形成；少數非動脈硬化機轉包括冠狀動脈痙攣（變異型心絞痛）、自發性冠狀動脈剝離（SCAD）、冠狀動脈栓塞或嚴重供需失衡（第二型心肌梗塞，如嚴重貧血、低血壓或心搏過速）。",
+      "etiology_en": "Predominantly coronary atherosclerotic plaque rupture or erosion with superimposed thrombosis; less common causes include coronary vasospasm, spontaneous coronary artery dissection (SCAD), coronary embolism, or severe oxygen supply-demand mismatch (Type 2 MI).",
+      "risk_factors_zh": [
+        {
+          "factor": "高齡、男性（及停經後女性）與早發冠心病家族史",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)"
+        },
+        {
+          "factor": "高血壓、高血脂（高 LDL）、糖尿病、吸菸與肥胖／缺乏運動",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)"
+        },
+        {
+          "factor": "慢性腎臟病、系統性發炎疾病及古柯鹼／興奮劑暴露",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Advancing age, male sex (and postmenopausal female risk), and family history of premature CAD",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)"
+        },
+        {
+          "factor": "Hypertension, dyslipidemia, diabetes mellitus, smoking, and obesity/inactivity",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)"
+        },
+        {
+          "factor": "Chronic kidney disease, systemic inflammatory disease, and cocaine/stimulant exposure",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "red_flags_zh": [
+        {
+          "finding": "急性胸痛／胸悶壓榨感（尤伴放射至手臂、下顎、背或上腹）、突發呼吸急促、冒冷汗、噁心嘔吐或暈厥／近暈厥",
+          "urgency_level": "emergency",
+          "recommended_action": "立即撥打 911 啟動緊急醫療服務（EMS），絕不以硝酸甘油反應排除，亦不讓病人自行開車",
+          "rationale": "急性心肌缺血可迅速引發致命心室顫動與不可逆心肌壞死，縮短再灌流時間直接決定存活率",
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16); StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "red_flags_en": [
+        {
+          "finding": "Acute chest pressure/pain (especially radiating to arm, jaw, neck, back, or epigastrium), sudden dyspnea, diaphoresis, nausea/vomiting, or syncope/presyncope",
+          "urgency_level": "emergency",
+          "recommended_action": "Call 911 immediately for EMS transport; never rule out ACS by nitroglycerin response and do not allow self-driving",
+          "rationale": "Acute myocardial ischemia risks immediate lethal arrhythmias and irreversible myocardial necrosis; time to reperfusion directly governs survival",
+          "source": "NHLBI — Heart Attack; MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16); StatPearls PMID 29083796 (2026)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "不適用——疑似急性冠心症屬最高優先級急症，嚴禁以針灸處理或延誤 911 急救",
+        "precautions": "診間遇急性胸痛、非典型喘／冒冷汗／上腹不適或疑似心肌梗塞，立即停止所有療程並撥打 911；針對已出院穩定期之冠心病／支架術後病人，須核對雙重抗血小板藥物（aspirin + clopidogrel/ticagrelor/prasugrel）之出血風險並避免過度刺激或電針干擾植入裝置",
+        "co_management": "立即 911 急診轉送；康復期病人須由心臟科主導藥物與心臟復健，絕不建議停用抗血小板藥、乙型阻斷劑、statin 或硝酸鹽，任何用藥疑問須聯絡原心臟科處方醫師",
+        "evidence": "unknown",
+        "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)",
+        "note": "急性冠心症唯一正確行動是立即啟動 911 急救系統"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Not applicable — suspected acute coronary syndrome is an immediate life-threatening emergency; never treat with acupuncture or delay 911 activation",
+        "precautions": "Halt any session immediately and call 911 for suspected ACS or atypical ischemic symptoms; in stable post-MI/post-stent patients, verify dual antiplatelet bleeding precautions and pacemaker/ICD electroacupuncture contraindications",
+        "co_management": "Immediate 911 EMS activation; during stable cardiac rehabilitation, coordinate with cardiology and never advise stopping antiplatelets, beta-blockers, statins, or nitrates without consulting the prescribing cardiologist",
+        "evidence": "unknown",
+        "source": "NHLBI — Heart Attack; StatPearls PMID 29083796 (2026)",
+        "note": "Immediate EMS activation is the sole appropriate clinical response to suspected ACS"
+      },
+      "sign_symptom_ids": [
+        "sym.chest_pain",
+        "sym.chest_tightness",
+        "sym.shortness_of_breath",
+        "sym.cold_sweating",
+        "sym.nausea",
+        "sym.syncope"
+      ],
+      "sources": [
+        "NHLBI — Heart Attack: https://www.nhlbi.nih.gov/health/heart-attack",
+        "MedlinePlus Medical Encyclopedia — Acute Coronary Syndrome: https://medlineplus.gov/ency/article/007639.htm",
+        "StatPearls (Singh A et al., 2026) — Acute Coronary Syndrome: https://pubmed.ncbi.nlm.nih.gov/29083796/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "summary_en": [
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_pathology_zh": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_pathology_en": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_context_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "western_context_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "risk_factors_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "risk_factors_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "red_flags_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "red_flags_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "StatPearls PMID 29083796 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "NHLBI — Heart Attack (accessed 2026-12-16)",
+          "MedlinePlus — Acute Coronary Syndrome (accessed 2026-12-16)"
+        ]
+      },
+      "_staged_board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.2",
+          "BIO III.5",
+          "BIO IV.F.1"
+        ],
+        "bio_appendix_a_ref": "bp.myocardial_infarction",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_immediate_911_emergency"
+      }
+    },
+    {
+      "id": "cond.morton_neuroma",
+      "entity_type": "biomedical_condition",
+      "name_zh": "莫頓神經瘤",
+      "name_en": "Morton Neuroma",
+      "aliases_zh": [
+        "莫頓氏神經瘤",
+        "趾間神經瘤",
+        "蹠骨間神經壓迫纖維化"
+      ],
+      "aliases_en": [
+        "Interdigital neuroma",
+        "Intermetatarsal neuroma",
+        "Plantar interdigital neuritis"
+      ],
+      "category": "pain_msk",
+      "review_status": "draft",
+      "summary_zh": "莫頓神經瘤並非真正腫瘤，而是足底趾間總神經於蹠骨頭之間受反覆機械壓迫與摩擦所致的良性神經周圍纖維化與退化性增厚，最常發生於第三與第四趾之間。",
+      "summary_en": "Morton neuroma is not a true neoplasm, but benign perineural fibrosis and degenerative thickening of a plantar common digital nerve compressed between metatarsal heads—most commonly in the third web space between the third and fourth toes.",
+      "western_pathology_zh": "第三趾間神經通常由內側與外側足底神經分支匯合而成，解剖直徑較粗且活動度較受限，經過深橫蹠韌帶（deep transverse metatarsal ligament）下方時易在步行推進期趾背屈及穿窄楦／高跟鞋時遭受壓迫與反覆微創傷。慢性壓迫引發神經內水腫、血管玻璃樣變、軸突脫髓鞘與神經周圍結締組織纖維化增厚（偽神經瘤），進而產生神經病變性灼痛與感覺異常。",
+      "western_pathology_en": "The third common digital nerve—often receiving anastomotic branches from both medial and lateral plantar nerves—is relatively thick and tethered beneath the deep transverse metatarsal ligament. Repetitive compression and traction during toe dorsiflexion or narrow/high-heeled footwear induce intraneural edema, vascular hyalinization, demyelination, and perineural fibrosis (pseudoneuroma), producing neuropathic forefoot pain and paresthesias.",
+      "western_context_zh": "臨床表現：前足底（特別是第三與第四趾間）灼熱痛、刺痛、麻木或「鞋裡踩到小石頭／襪子捲起來」之異物感，行走、站立或穿窄頭硬底鞋時加劇，脫鞋揉腳後常暫時緩解。\n\n診斷評估：以臨床病史與前足理學檢查為主，包括趾間隙局部壓痛及莫頓擠壓測試（Morton test / Mulder click，對應 `exam.mortons_test` swcs2_lab#48：橫向擠壓蹠骨頭誘發銳痛或可觸及彈響）；單一理學測試陽性僅提供臨床線索而非確診。足部 X 光用於排除蹠骨疲勞性骨折或關節炎；必要時以動態超音波或 MRI 確認神經瘤大小與排除其他軟組織病灶。\n\n鑑別診斷：蹠骨疲勞性骨折（骨性局部叩壓痛與負重劇痛）、蹠趾關節滑膜炎／蹠板撕裂（plantar plate tear）、痛風性關節炎（尤第一蹠趾關節急性紅腫熱痛）、跗管症候群（tarsal tunnel syndrome）、糖尿病周圍神經病變、腰椎神經根病變（L5/S1）及周圍動脈缺血性足痛。\n\n西醫治療：第一線保守處置為更換寬楦低跟鞋、使用蹠骨墊（metatarsal pad）分散壓力、減少高衝擊負荷與冰敷／短期止痛；持續疼痛由足科或骨科評估超音波導引局部類固醇注射，難治個案考量神經減壓或切除手術。",
+      "western_context_en": "Clinical presentation: Plantar forefoot burning, sharp pain, numbness, or a \"pebble in the shoe\" sensation—most commonly radiating into the 3rd and 4th toes—aggravated by weight-bearing or tight/high-heeled shoes and relieved by removing footwear and massaging the foot.\n\nDiagnostic workup: Clinical diagnosis supported by web-space tenderness and forefoot squeeze testing (`exam.mortons_test`, swcs2_lab#48; Mulder click), remembering a single provocative test is not definitive alone. Weight-bearing radiographs exclude metatarsal stress fracture or arthritis; ultrasound or MRI confirms neuroma dimensions when surgical/injection planning is needed.\n\nDifferential diagnosis: Metatarsal stress fracture, MTP synovitis or plantar plate tear, gout, tarsal tunnel syndrome, diabetic peripheral neuropathy, lumbar radiculopathy, and peripheral arterial ischemia.\n\nWestern management: First-line conservative care uses wide toe-box low-heeled footwear, metatarsal pads, activity modification, and analgesics; persistent cases may receive clinician-guided corticosteroid injection or podiatric/orthopedic decompression or neurectomy.",
+      "etiology_zh": "源於反覆前足生物力學壓迫與微創傷，常與窄楦頭或高跟鞋、高衝擊跑跳運動、拇趾外翻、錘狀趾、高足弓或扁平足等足部力學異常相關。",
+      "etiology_en": "Driven by repetitive forefoot mechanical compression and traction, associated with narrow toe-box or high-heeled footwear, high-impact running/sports, and structural foot deformities (hallux valgus, hammertoes, cavus or planus foot).",
+      "risk_factors_zh": [
+        {
+          "factor": "長期穿著窄楦頭、緊繃或高跟鞋款",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "拇趾外翻、錘狀趾、扁平足或高足弓等足部生物力學異常",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "高衝擊前足負重運動（如長跑、球拍運動）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Habitual narrow toe-box, tight, or high-heeled footwear",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "Structural foot deformities (hallux valgus, hammertoes, pes planus or cavus)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "StatPearls PMID 29262171 (2026)"
+        },
+        {
+          "factor": "High-impact forefoot-loading athletics (running, court sports)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "red_flags_zh": [
+        {
+          "finding": "足部急性紅腫熱痛伴發燒、開放性潰瘍（尤其糖尿病病人）、足趾發紺冰冷缺血或明確外傷後無法負重",
+          "urgency_level": "urgent",
+          "recommended_action": "優先轉診足科／骨科或急診排除感染性關節炎、糖尿病足感染、動脈缺血或骨折",
+          "rationale": "上述表現非良性莫頓神經瘤特徵，延誤評估可能導致組織壞死、骨髓炎或骨折移位",
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "red_flags_en": [
+        {
+          "finding": "Acute erythema/warmth/swelling with fever, open foot ulceration (especially in diabetes), cold cyanotic ischemic toes, or inability to bear weight after trauma",
+          "urgency_level": "urgent",
+          "recommended_action": "Refer promptly to podiatry, orthopedics, or urgent/ED care to exclude septic arthritis, diabetic foot infection, critical limb ischemia, or fracture",
+          "rationale": "These findings are inconsistent with benign Morton neuroma and risk tissue loss, osteomyelitis, or displaced fracture if missed",
+          "source": "StatPearls PMID 29262171 (2026)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "經排除骨折、感染、痛風與缺血後，可作為鞋具調整與蹠骨墊保守處置外的疼痛舒緩輔助照護",
+        "precautions": "避免直接猛力穿刺或刺激腫大發炎之趾間神經瘤本身以免加重神經痛；糖尿病周圍神經病變或周邊動脈疾病病人足部進針風險極高，須嚴格評估末梢循環與皮膚完整性並落實 CNT",
+        "co_management": "與足科或骨科協作鞋墊／蹠骨墊調整、影像確認及必要時注射／手術評估；切勿自行建議停用醫師處方藥物，須先聯絡原處方醫師",
+        "evidence": "unknown",
+        "source": "StatPearls PMID 29262171 (2026)",
+        "note": "建議於整合進 canonical shortlist 後，同步更新 exam.mortons_test (swcs2_lab#48) 的 supports_condition_ids 指向 cond.morton_neuroma"
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Adjunctive pain-relief support alongside footwear modification and metatarsal padding after excluding fracture, infection, gout, and ischemia",
+        "precautions": "Avoid aggressive direct needling into the irritated interdigital nerve trunk; exercise extreme caution in patients with diabetes or peripheral arterial disease (verify distal perfusion and intact skin under strict CNT)",
+        "co_management": "Coordinate with podiatry or orthopedics for orthotics, imaging, or injection/surgical evaluation; never advise stopping prescribed medications without consulting the prescriber",
+        "evidence": "unknown",
+        "source": "StatPearls PMID 29262171 (2026)",
+        "note": "Once ratified into canonical shortlist, update exam.mortons_test (swcs2_lab#48) supports_condition_ids to link cond.morton_neuroma"
+      },
+      "sign_symptom_ids": [
+        "sym.numbness"
+      ],
+      "sources": [
+        "StatPearls (Munir U et al., 2026) — Morton Neuroma: https://pubmed.ncbi.nlm.nih.gov/29262171/"
+      ],
+      "field_sources": {
+        "summary_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "summary_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_pathology_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_pathology_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_context_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "western_context_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "etiology_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "etiology_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "risk_factors_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "risk_factors_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "red_flags_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "red_flags_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "acupuncture_scope_zh": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "acupuncture_scope_en": [
+          "StatPearls PMID 29262171 (2026)"
+        ],
+        "sign_symptom_ids": [
+          "StatPearls PMID 29262171 (2026)"
+        ]
+      },
+      "_staged_board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO II.B.3"
+        ],
+        "bio_appendix_a_ref": "bp.acute_subacute_and_chronic_musculoskeletal_conditions",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "routine_ortho_differential"
+      },
+      "_staged_exam_backlink_note": "Links with exam.mortons_test (swcs2_lab#48) per D13 edge stored on exam side once cond.morton_neuroma is ratified."
+    }
+  ],
+  "hypertension_2025_aha_acc_revision_candidate": {
+    "id": "cond.hypertension",
+    "merge_mode": "canonical_overwrite_requires_sol_claude_ting_approval",
+    "current_main_6da5c167": {
+      "western_pathology_zh": "體循環動脈血壓持續升高（收縮壓≥140mmHg和/或舒張壓≥90mmHg）為特徵的臨床綜合徵。",
+      "western_pathology_en": "A clinical syndrome characterized by persistently elevated systemic arterial blood pressure (systolic ≥140 mmHg and/or diastolic ≥90 mmHg)."
+    },
+    "proposed_revision": {
+      "western_pathology_zh": "原發性高血壓是以體循環動脈血壓持續升高為特徵的慢性心血管狀態，涉及交感神經活性亢進、腎素—血管張力素—醛固酮系統（RAAS）失衡、鈉水滯留與內皮功能障礙引發周邊血管阻力上升，長期增加冠心病、中風、心臟衰竭、慢性腎病與視網膜病變風險。依美國 2025 AHA/ACC 高血壓指引（沿用 2017 成人血壓分類切點）：正常為 <120/<80 mmHg、血壓偏高為 120–129/<80 mmHg、第一期高血壓為收縮壓 130–139 或舒張壓 80–89 mmHg、第二期高血壓為 ≥140 或 ≥90 mmHg，且須以標準化姿勢、正確袖帶尺寸於多次不同回診或居家／動態血壓監測確認，單次偶發讀數不等同確診。註：世界衛生組織（WHO）及歐洲（ESH）等部分國際指引仍以診間 ≥140/90 mmHg 作為高血壓診斷起點，跨國判讀須明示所依指引。",
+      "western_pathology_en": "Essential hypertension is a chronic elevation in systemic arterial pressure driven by sympathetic overactivity, RAAS dysregulation, impaired renal sodium handling, and endothelial dysfunction increasing systemic vascular resistance—elevating risk for stroke, coronary disease, heart failure, CKD, and retinopathy. Under the US 2025 AHA/ACC High Blood Pressure Guideline (retaining 2017 adult category thresholds): Normal <120/<80 mmHg, Elevated 120–129/<80 mmHg, Stage 1 hypertension SBP 130–139 or DBP 80–89 mmHg, and Stage 2 hypertension ≥140 or ≥90 mmHg; diagnosis requires repeated standardized measurements with proper cuff sizing and out-of-office confirmation, never a single incidental reading. Note: WHO and European (ESH) guidelines retain ≥140/90 mmHg as the clinic hypertension threshold, so jurisdiction-specific guideline context should be stated explicitly.",
+      "sources_add": [
+        "NHLBI — High Blood Pressure: https://www.nhlbi.nih.gov/health/high-blood-pressure",
+        "Cleveland Clinic J Med (2026) — 2025 AHA/ACC high blood pressure guideline update: What matters in practice: https://pubmed.ncbi.nlm.nih.gov/43119449/",
+        "AHA 2025 High Blood Pressure Guideline Overview (S01 entry point): https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline/top-things-to-know"
+      ],
+      "field_sources_update": {
+        "western_pathology_zh": [
+          "NHLBI — High Blood Pressure (accessed 2026-12-16)",
+          "Cleveland Clinic J Med PMID 43119449 (2026)"
+        ],
+        "western_pathology_en": [
+          "NHLBI — High Blood Pressure (accessed 2026-12-16)",
+          "Cleveland Clinic J Med PMID 43119449 (2026)"
+        ]
+      }
+    },
+    "board_mapping": {
+      "exam": "BIO",
+      "official_locators": [
+        "BIO I.A.3",
+        "BIO II.B.1",
+        "BIO III.2"
+      ],
+      "bio_appendix_a_ref": "bp.blood_pressure_disorders",
+      "outline_version": "2026-09-01",
+      "clinical_safety_priority": "high_hypertensive_emergency_triage"
+    }
+  }
+}

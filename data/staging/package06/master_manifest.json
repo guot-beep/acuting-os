@@ -1,0 +1,158 @@
+{
+  "manifest_id": "acuting_package06_swcs_board_master_manifest",
+  "generated_at": "2026-12-16",
+  "author_agent": "Antigravity",
+  "coordinator": "SOL",
+  "integration_owner": "Claude Code",
+  "base_main_commit": "6da5c167",
+  "branch": "antigravity/p06-swcs-board-pack-20261216",
+  "review_status": "draft_staged_pack_zero_canonical_edits",
+  "guardrail_verification": {
+    "canonical_json_files_modified": 0,
+    "generated_files_modified": 0,
+    "ui_files_modified": 0,
+    "d1_or_private_cases_touched": false,
+    "schema_or_validator_modified": false,
+    "pr119_4_cards_overlap": 0,
+    "swcs1_or_swcs3_exam_refs_invented_in_clinical_exams": 0,
+    "legacy_fda_pregnancy_letters_used_as_current_labeling": 0,
+    "simulated_canonical_dry_run_c1_to_c12_errors": 0
+  },
+  "tracks": {
+    "track_a_curriculum_board_mapping": {
+      "path": "data/staging/package06/track_a_curriculum_board_mapping.json",
+      "bytes": 279944,
+      "sha256": "f7c13ea9704736ec2971175aea5d20a4eb6bb091cddfa16b42c625d0632daca9",
+      "highlights": {
+        "swcs2_exams_mapped_to_bio": 50,
+        "western_drugs_mapped_to_bio_acpl": 65,
+        "p05_p06_conditions_mapped_to_bio": 34,
+        "ch_appendix_c_formulas_exact_matched": "179/181",
+        "ch_appendix_c_unmatched_count": 2,
+        "ch_appendix_a_herbs_exact_matched": "300/304",
+        "ch_appendix_a_unmatched_count": 4,
+        "ch_appendix_d_obsolete_audited": 9,
+        "acpl_appendix_a_extra_points_verified": 21,
+        "acpl_appendix_a_pending_review": 7,
+        "fom_patterns_mapped": 154,
+        "formula_comparison_skeletons_untouched_per_template_rule": "32/32 skeleton formula_comparison cards in data/knowledge/comparisons.json left untouched per COMPARISON_CARD_TEMPLATE §0 (cells strictly owner-only)"
+      },
+      "local_board_app_assets_inventoried": {
+        "bio_study_hall_chapters": 10,
+        "bio_study_hall_sections": 61,
+        "pharm_hall_chapters": 13,
+        "pharm_hall_sections": 76,
+        "bc4105_interactive_html_units": 6,
+        "other_bilingual_html_guides": 2,
+        "repo_curriculum_indexed_files": 129
+      }
+    },
+    "track_b_swcs13_batch2": {
+      "path": "data/staging/package06/track_b_swcs13_batch2_patches.json",
+      "bytes": 44515,
+      "sha256": "0805f0994bd66e29d1d3b03d571db8e841a67802993af2efcd1018aca4bada4f",
+      "cards_count": 7,
+      "card_ids": [
+        "cond.retinal_detachment",
+        "cond.acute_angle_closure_glaucoma",
+        "cond.pneumonia",
+        "cond.pyelonephritis",
+        "cond.appendicitis",
+        "cond.otitis_media",
+        "cond.acute_bacterial_sinusitis"
+      ],
+      "merge_mode": "deepen_existing_pending_review"
+    },
+    "track_c_remaining_13_empty_pathology": {
+      "path": "data/staging/package06/track_c_remaining_13_empty_pathology_patches.json",
+      "bytes": 113125,
+      "sha256": "050df713a3b9a005847f8899fc53a7dc95197fd2c98d6bdf0caf756a26550871",
+      "cards_count": 13,
+      "empty_fields_populated_in_dry_run": 132,
+      "card_ids": [
+        "cond.female_infertility",
+        "cond.male_infertility",
+        "cond.depression",
+        "cond.circadian_disorder",
+        "cond.acne",
+        "cond.overactive_bladder",
+        "cond.nocturnal_enuresis",
+        "cond.eye_strain",
+        "cond.chronic_allergies",
+        "cond.cancer_supportive",
+        "cond.hemorrhoids",
+        "cond.anovulation",
+        "cond.unexplained_infertility"
+      ],
+      "merge_mode": "fill_empty_only (0 populated fields overwritten; F-02 depression SAFETY_HOLD preserved)"
+    },
+    "track_d_missing_conditions_and_htn": {
+      "path": "data/staging/package06/track_d_missing_conditions_and_htn_candidate.json",
+      "bytes": 41970,
+      "sha256": "2a22cf6039c7ee0d92ebe77ad0fb750aa508c7cb3e8060df12b08de323fd1558",
+      "new_canonical_candidates_count": 3,
+      "new_candidate_ids": [
+        "cond.meningitis",
+        "cond.acute_coronary_syndrome",
+        "cond.morton_neuroma"
+      ],
+      "revision_candidates": [
+        "cond.hypertension (2025 AHA/ACC vs WHO/ESH international threshold context)"
+      ]
+    },
+    "track_e_swcs1_lab_and_swcs3_diagnostics": {
+      "path": "data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+      "bytes": 87844,
+      "sha256": "af0f74c83d4fe32a1edf069f8532daa927664185a1a5b17247848b794e096cc3",
+      "swcs1_lab_skill_groups_count": 15,
+      "swcs3_lab_diagnostic_families_count": 9
+    }
+  },
+  "curriculum_coverage_matrix": {
+    "SWCS1_AM5300": {
+      "lab_scope": "15 skill groups staged in Track E (pending D38 scope expansion approval)",
+      "disease_coverage": "SWCS1 Batch 1 (5 cards on p05-clinical) + Track B (5 SWCS1 cards) + Track C (2 SWCS1 cards) + Track D (cond.acute_coronary_syndrome + cond.hypertension AHA 2025 candidate)",
+      "total_course_denominator": "UNKNOWN_UNTIL_FULL_OFFICIAL_SYLLABUS_AUDITED"
+    },
+    "SWCS2_AM6301": {
+      "official_lab_50": "50/50 on antigravity/p05-swcs2-exams-50-20261216 (d5e93161); all 50 mapped to NCBAHM 2026 BIO II.B in Track A",
+      "lecture_1_to_8_concepts": "73 derived concepts mapped; Track D adds missing cond.meningitis & cond.morton_neuroma candidates (latter links exam.mortons_test swcs2_lab#48)",
+      "lecture_9_to_10_gap": "MISSING_PENDING_SOURCE_FILE (confirmed absent from OneDrive WCS2/, BoardPrep_v2.zip, and repo curriculum/western/)"
+    },
+    "SWCS3_AM6302": {
+      "official_syllabus_status": "LOCAL_PDF_LOCATED_UNEXTRACTED (OneDrive/.../Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf, 12.4 MB) — retained as PROVISIONAL until extracted",
+      "lab_diagnostics_bridge": "9 major lab families staged in Track E (all MedlinePlus Lab Tests / NIH ODS / FDA PLLR live-verified HTTP 200)",
+      "disease_coverage": "SWCS3 Batch 1 (5 cards on p05-clinical) + Track B (2 SWCS3 cards) + Track C (11 SWCS3/repro/psych/uro/gi/oncology cards)"
+    },
+    "NCBAHM_2026_Board_Mapping_Effective_2026_09_01": {
+      "total_unique_canonical_entities_mapped_in_sidecar": 812,
+      "breakdown": {
+        "BIO_exams_swcs2": "50/50",
+        "BIO_ACPL_drugs": "65/65",
+        "BIO_conditions_p05_p06": "34/34",
+        "CH_appendix_c_formulas": "179/181 (2 unmatched listed)",
+        "CH_appendix_a_herbs": "300/304 (4 unmatched listed)",
+        "CH_appendix_d_obsolete": "9/9 audited",
+        "ACPL_appendix_a_extra_points": "21/28 verified (7 pending incl. Jianqian/Jianneiling & Yaotongxue)",
+        "FOM_patterns_library": "154/154"
+      }
+    }
+  },
+  "unresolved_items_and_pending_decisions": [
+    "SWCS2 Lecture 9–10 source files not located in local library or repo; marked pending.",
+    "SWCS3 Western Clinical Science 3 Notes.pdf (12.4 MB) located locally in OneDrive WCS3/ but requires text extraction before replacing provisional SWCS3 headings.",
+    "D38 scope authorization needed from Ting/Claude before promoting SWCS1 15 lab groups into clinical_exams.json or creating a lab-diagnostics schema contract for SWCS3 9 lab families.",
+    "Scope & clinical authorization needed from SOL/Claude/Ting for Track D new canonical IDs (cond.meningitis, cond.acute_coronary_syndrome, cond.morton_neuroma) and cond.hypertension 2025 AHA/ACC wording update.",
+    "ACPL Appendix A 7 pending extra points (including Jianqian/Jianneiling & Yaotongxue alias disambiguation), CH Appendix C 2 unmatched formulas, and CH Appendix A 4 unmatched herbs listed explicitly in Track A for alias/identity review.",
+    "32/32 skeleton formula_comparison cards in data/knowledge/comparisons.json intentionally untouched per docs/COMPARISON_CARD_TEMPLATE.md §0 (cells are strictly Ting-authored).",
+    "cond.depression carries existing content_quality SAFETY_HOLD F-02; Track C fills only its 4 empty fields (western_pathology/etiology) without modifying its safety fields."
+  ],
+  "claude_integration_steps_after_package05_merges": [
+    "1. Complete Package 05 merges (p05-swcs2-exams-50, p05-clinical-expansion, p05-pharm-expansion) and PR #119 (trigger_finger, patellofemoral_pain, plantar_fasciitis, tmd) onto main.",
+    "2. Review Track C (13 fill_empty_only cards — zero overwrite risk) and apply to data/pathology/condition_canon_shortlist.json, promoting anovulation & unexplained_infertility from skeleton -> draft.",
+    "3. Review Track B (7 SWCS1/3 cards — deepened pathology/context + complete field_sources) and apply approved field updates.",
+    "4. Review Track D (3 new canonical IDs + cond.hypertension AHA 2025 revision); once cond.morton_neuroma is ratified, link exam.mortons_test (swcs2_lab#48) supports_condition_ids -> [\"cond.morton_neuroma\"].",
+    "5. Decide data contract for Track A NCBAHM 2026 board mapping sidecar and Track E SWCS1 lab / SWCS3 lab diagnostics (passing schema to Codex for post-12/19 Board filter / Tree UI).",
+    "6. After each canonical ingestion commit: run node scripts/build-content-quality-overlay.js, node scripts/build-data.js, validate-condition-standard.js, validate-relations.js, validate-bilingual-index-pairing.js, validate-bilingual-render-parity.js, check-canon-no-loss.js, validate-content-junk.js, and check-validation-ratchet.js."
+  ]
+}

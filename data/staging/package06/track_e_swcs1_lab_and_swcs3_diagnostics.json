@@ -1,0 +1,1139 @@
+{
+  "pack_id": "package06_track_e_swcs1_lab_and_swcs3_diagnostics",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "6da5c167",
+  "review_status": "draft_staged_pending_d38_and_schema_approval",
+  "governance_note": "Strictly respects D38 §10: ZERO swcs1_lab#N or swcs3_lab#N identifiers written to data/exams/clinical_exams.json. SWCS3 lab diagnostics are staged pending Claude schema contract approval and official AM6302 syllabus extraction. Reference range caveats explicitly note lab/population/assay variability; NO single abnormal value equals a diagnosis; DOACs are NOT monitored via routine INR.",
+  "swcs1_15_lab_skill_groups": [
+    {
+      "staged_id": "swcs1_lab_group.01_vitals",
+      "group_en": "Vitals",
+      "group_zh": "生命徵象",
+      "skills": [
+        "Blood pressure (seated/orthostatic)",
+        "Temperature",
+        "Pulse (rate/rhythm/quality)",
+        "Respiration (rate/effort)"
+      ],
+      "purpose_zh": "建立客觀生理基準、偵測血流動力學不穩定、發燒／低體溫、心律異常、呼吸窘迫及姿態性低血壓。",
+      "purpose_en": "Establish objective physiologic baseline and detect hemodynamic instability, fever/hypothermia, pulse irregularity, respiratory distress, and orthostatic hypotension.",
+      "technique_summary_zh": "血壓須靜坐 5 分鐘、雙腳平放、手臂支撐與心臟同高並選用正確袖帶寬度；脈搏量測橈動脈速率與節律（不規則須計滿 60 秒）；呼吸於病人不知情下默數避免刻意改變節奏。",
+      "technique_summary_en": "Measure BP after 5 minutes seated rest, feet flat, arm supported at heart level, with properly sized cuff; palpate radial pulse for rate and rhythm (count full 60s if irregular); count respirations unobtrusively.",
+      "limitations_caveats_zh": "單次偏高血壓不等同高血壓確診；袖帶過小會假性偏高、過大假性偏低；單次正常生命徵象亦不能排除早期嚴重疾病。",
+      "limitations_caveats_en": "A single elevated reading does not diagnose hypertension; undersized cuffs falsely elevate readings and oversized cuffs falsely lower them; normal initial vitals do not rule out early serious illness.",
+      "red_flags_referral_zh": "嚴重低血壓伴意識改變／濕冷（休克）、血壓極度升高（≥180/120）伴胸痛／喘／神經缺損（高血壓急症）、呼吸窘迫或嚴重低血氧、高燒伴敗血症特徵 → 立即 911／急診。",
+      "red_flags_referral_en": "Severe hypotension with altered mentation/shock, BP ≥180/120 with end-organ symptoms (hypertensive emergency), respiratory distress/hypoxia, or sepsis features → immediate 911/ED.",
+      "related_condition_ids": [
+        "cond.hypertension",
+        "cond.hypotension",
+        "cond.palpitations"
+      ],
+      "related_symptom_ids": [
+        "sym.fever",
+        "sym.dizziness",
+        "sym.shortness_of_breath",
+        "sym.palpitations"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.1",
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_baseline_triage"
+      },
+      "sources": [
+        "NHLBI — High Blood Pressure (accessed 2026-12-16)",
+        "NHLBI — Low Blood Pressure (accessed 2026-12-16)",
+        "Cleveland Clinic J Med PMID 43119449 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.02_head",
+      "group_en": "Head",
+      "group_zh": "頭部（毛髮、頭皮、顱骨）",
+      "skills": [
+        "Hair inspection and palpation",
+        "Scalp and skull inspection and palpation"
+      ],
+      "purpose_zh": "評估掉髮型態（瀰漫性、斑塊性或雄性禿）、頭皮發炎／鱗屑／感染病灶，以及顱骨壓痛、腫塊或外傷徵象。",
+      "purpose_en": "Assess alopecia patterns, scalp inflammation/scaling/lesions, and skull tenderness, masses, or trauma signs.",
+      "technique_summary_zh": "分撥毛髮系統檢視頭皮色澤、脫屑、結痂、寄生蟲或可疑色素病灶，並輕柔雙手觸診顱骨輪廓、顳動脈（高齡新發頭痛時）及壓痛點。",
+      "technique_summary_en": "Part hair systematically to inspect scalp skin, scaling, lesions, or infestations; gently palpate skull contour, deformities, tenderness, and temporal arteries when giant cell arteritis is considered.",
+      "limitations_caveats_zh": "外觀脫髮型態不能單獨區分內分泌（甲狀腺）、缺鐵或自體免疫病因，須結合病史與檢驗；外傷懷疑顱骨骨折時切忌強力按壓。",
+      "limitations_caveats_en": "Visual alopecia pattern alone cannot establish endocrine, hematologic, or autoimmune etiology; avoid firm palpation over suspected skull fracture.",
+      "red_flags_referral_zh": "急性頭部外傷伴意識改變／熊貓眼／Battle 徵象／腦脊液漏、50 歲以上新發顳側壓痛伴視力改變（巨細胞動脈炎） → 立即急診。",
+      "red_flags_referral_en": "Head trauma with altered mentation or basilar skull fracture signs, or new temporal tenderness with visual symptoms in age >50 (GCA) → immediate emergency referral.",
+      "related_condition_ids": [
+        "cond.giant_cell_arteritis",
+        "cond.concussion_mtbi",
+        "cond.psoriasis"
+      ],
+      "related_symptom_ids": [
+        "sym.headache"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "moderate_trauma_gca_screen"
+      },
+      "sources": [
+        "BIO 2026 Outline Domain II.B (Bates 13e bibliography)",
+        "MedlinePlus — Allergies / Dermatology entry (accessed 2026-12-16)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.03_eyes1",
+      "group_en": "Eyes 1",
+      "group_zh": "眼部檢查 1（結膜鞏膜與眼外肌運動）",
+      "skills": [
+        "Conjunctiva and sclera inspection",
+        "Extraocular movements (EOMs / H-pattern, CN III/IV/VI)"
+      ],
+      "purpose_zh": "辨識結膜充血、蒼白、黃疸、分泌物性質及眼外肌麻痺、複視或眼球震顫。",
+      "purpose_en": "Detect conjunctival injection, pallor, scleral icterus, discharge type, extraocular palsy, diplopia, or nystagmus.",
+      "technique_summary_zh": "輕拉下眼瞼視診瞼結膜與鞏膜，再以 H 字形六大注視方向追蹤眼外肌協同運動（涵蓋 CN III、IV、VI），觀察眼瞼下垂與末端眼震。",
+      "technique_summary_en": "Retract lower lid gently to inspect palpebral conjunctiva and sclera; test six cardinal fields of gaze (H-pattern) for conjugate tracking, ptosis, diplopia, and nystagmus.",
+      "limitations_caveats_zh": "肉眼檢查無法取代裂隙燈或眼壓測量；痛性紅眼不可簡化視為良性結膜炎。",
+      "limitations_caveats_en": "Gross inspection cannot replace slit-lamp exam or tonometry; never presume a painful red eye is benign conjunctivitis.",
+      "red_flags_referral_zh": "痛性紅眼伴視力下降／畏光／角膜混濁、突發複視伴瞳孔散大（CN III 壓迫／動脈瘤）、新發閃光飛蚊視野簾幕 → 立即眼科／急診。",
+      "red_flags_referral_en": "Painful red eye with vision loss/photophobia/hazy cornea, acute diplopia with dilated pupil (CN III aneurysm), or acute flashes/floaters/curtain → immediate ophthalmology/ED.",
+      "related_condition_ids": [
+        "cond.acute_angle_closure_glaucoma",
+        "cond.retinal_detachment",
+        "cond.myasthenia_gravis"
+      ],
+      "related_symptom_ids": [
+        "sym.blurred_vision",
+        "sym.dry_eyes",
+        "sym.jaundice"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.4",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_ocular_neuro_emergency"
+      },
+      "sources": [
+        "NEI — Retinal Detachment & Glaucoma (accessed 2026-12-16)",
+        "StatPearls PMID 28613607 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.04_eyes2",
+      "group_en": "Eyes 2",
+      "group_zh": "眼部檢查 2（角膜光反射、瞳孔對光反射與日蝕徵象）",
+      "skills": [
+        "Corneal light reflection (Hirschberg)",
+        "Pupillary light reflex (direct/consensual, swinging flashlight/RAPD)",
+        "Eclipse sign (oblique penlight anterior chamber depth screen)"
+      ],
+      "purpose_zh": "篩檢斜視眼位對齊、視神經傳入與動眼神經傳出路徑（CN II/III）、相對性傳入瞳孔缺損（RAPD）及淺前房線索。",
+      "purpose_en": "Screen ocular alignment, afferent/efferent pupillary pathways (CN II/III), relative afferent pupillary defect (RAPD), and shallow anterior chamber cues.",
+      "technique_summary_zh": "暗光環境下測雙側瞳孔大小對稱性、直接與間接對光縮瞳反應與交替手電筒測試；日蝕徵象係自顳側水平照射虹膜觀察鼻側是否出現新月陰影。",
+      "technique_summary_en": "In dim lighting assess pupil symmetry, direct/consensual light reflexes, and swinging-flashlight test; oblique temporal illumination checks for nasal iris shadow (eclipse sign).",
+      "limitations_caveats_zh": "日蝕徵象屬歷史床邊淺前房篩檢，敏感度與特異度有限，**絕不可用來確診或排除閉角型青光眼**（須靠眼科前房角鏡與眼壓測量）。",
+      "limitations_caveats_en": "The eclipse sign is a historical screening maneuver with limited diagnostic accuracy and **cannot diagnose or exclude angle-closure glaucoma** (requires gonioscopy and tonometry).",
+      "red_flags_referral_zh": "固定中度散大瞳孔伴劇烈眼痛紅眼、新發不等大瞳孔（anisocoria）伴神經缺損、陽性 RAPD 伴突發視力喪失 → 立即眼科／急診。",
+      "red_flags_referral_en": "Fixed mid-dilated pupil with painful red eye, acute anisocoria with neurologic signs, or new RAPD with vision loss → immediate ED/ophthalmology.",
+      "related_condition_ids": [
+        "cond.acute_angle_closure_glaucoma",
+        "cond.retinal_detachment"
+      ],
+      "related_symptom_ids": [
+        "sym.blurred_vision"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.4",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_ocular_neuro_emergency"
+      },
+      "sources": [
+        "NEI — Glaucoma (accessed 2026-12-16)",
+        "StatPearls PMID 28613607 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.05_neck",
+      "group_en": "Neck",
+      "group_zh": "頸部（甲狀腺與頸部淋巴結觸診）",
+      "skills": [
+        "Thyroid gland inspection and palpation (with swallowing)",
+        "Cervical and supraclavicular lymph node palpation"
+      ],
+      "purpose_zh": "偵測甲狀腺腫大、不對稱結節或壓痛，以及反應性感染 vs 疑似惡性腫瘤之淋巴結腫大。",
+      "purpose_en": "Detect goiter, thyroid nodules, or tenderness, and distinguish reactive inflammatory vs suspicious malignant lymphadenopathy.",
+      "technique_summary_zh": "由後方或前方輕柔觸診環狀軟骨下方之甲狀腺峽部與左右葉並請病人吞嚥感受腺體上移；依耳前、耳後、枕部、扁桃體、下頷下、頦下、前／後頸鏈及鎖骨上順序觸診大小、質地、壓痛與活動度。",
+      "technique_summary_en": "Palpate thyroid isthmus and lobes below the cricoid while patient swallows; systematically palpate pre/postauricular, occipital, tonsillar, submandibular, submental, anterior/posterior cervical, and supraclavicular chains noting size, consistency, tenderness, and mobility.",
+      "limitations_caveats_zh": "觸診無法判斷甲狀腺機能亢進或低下（須靠 TSH/游離 T4），亦無法排除小型甲狀腺癌或深部淋巴結轉移（須超音波／切片）。",
+      "limitations_caveats_en": "Palpation cannot determine thyroid functional status (requires TSH/free T4) or exclude small nodules or malignancy (requires ultrasound/biopsy).",
+      "red_flags_referral_zh": "堅硬固定無痛淋巴結、任何**鎖骨上淋巴結腫大**（尤左側 Virchow node）、持續擴大超過 2–4 週、伴聲音沙啞／吞嚥困難／氣管偏移或 B 症狀（發燒、盜汗、體重減輕） → 儘速轉診醫療／影像與切片評估。",
+      "red_flags_referral_en": "Hard, fixed, nontender nodes, **any supraclavicular lymphadenopathy**, persistence >2–4 weeks, hoarseness/dysphagia/tracheal deviation, or B-symptoms → urgent medical evaluation.",
+      "related_condition_ids": [
+        "cond.hypothyroidism",
+        "cond.hyperthyroidism",
+        "cond.globus_pharyngitis"
+      ],
+      "related_symptom_ids": [
+        "sym.lymphadenopathy",
+        "sym.hoarseness",
+        "sym.weight_loss"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_malignancy_screen"
+      },
+      "sources": [
+        "NIDDK — Hypothyroidism & Hyperthyroidism (accessed 2026-12-16)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.06_ears1",
+      "group_en": "Ears 1",
+      "group_zh": "耳部檢查 1（外耳、乳突觸診與耳道視診）",
+      "skills": [
+        "Auricle, tragus, and mastoid palpation",
+        "External auditory canal otoscopic inspection"
+      ],
+      "purpose_zh": "區分外耳炎（牽拉耳廓／耳屏壓痛）、耳垢栓塞、異物與急性乳突炎。",
+      "purpose_en": "Differentiate otitis externa (tragal/pinna tenderness), cerumen impaction, foreign body, and acute mastoiditis.",
+      "technique_summary_zh": "先視診並觸診耳廓、耳屏與耳後乳突區有無紅腫壓痛；成人向後上方輕拉耳廓（幼兒向後下方）以穩定握持耳鏡緩慢視診耳道壁。",
+      "technique_summary_en": "Inspect and palpate pinna, tragus, and postauricular mastoid process; pull pinna up-and-back in adults (down-and-back in young children) with braced otoscope hand to inspect canal walls.",
+      "limitations_caveats_zh": "嚴重耳垢阻塞時無法評估鼓膜；耳道劇痛水腫時勿強行推進耳鏡。",
+      "limitations_caveats_en": "Impacted cerumen prevents tympanic membrane visualization; do not force speculum into a severely swollen painful canal.",
+      "red_flags_referral_zh": "耳後乳突紅腫壓痛併耳廓外推（急性乳突炎）、糖尿病／免疫低下伴劇烈持續耳痛與耳道肉芽（壞死性外耳炎）、外傷後耳漏血水或 Battle 徵象 → 緊急／急診轉診。",
+      "red_flags_referral_en": "Postauricular erythema/tenderness with protruding pinna (mastoiditis), severe refractory otalgia in diabetes/immunocompromise (malignant otitis externa), or bloody/CSF otorrhea after trauma → urgent/ED referral.",
+      "related_condition_ids": [
+        "cond.otitis_media"
+      ],
+      "related_symptom_ids": [
+        "sym.fever",
+        "sym.hearing_loss"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "moderate_mastoiditis_screen"
+      },
+      "sources": [
+        "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+        "StatPearls PMID 29262176 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.07_ears2",
+      "group_en": "Ears 2",
+      "group_zh": "耳部檢查 2（鼓膜視診與粗略聽力篩檢）",
+      "skills": [
+        "Tympanic membrane inspection (color, light reflex, landmarks, bulging/retraction/perforation)",
+        "Gross hearing screen (whispered voice / finger rub; bridges to SWCS2 Weber & Rinne)"
+      ],
+      "purpose_zh": "辨識急性中耳炎、中耳積液、鼓膜穿孔與聽力下降線索。",
+      "purpose_en": "Identify acute otitis media, middle-ear effusion, tympanic membrane perforation, and gross hearing impairment.",
+      "technique_summary_zh": "耳鏡辨認珍珠灰半透明鼓膜、光錐與鎚骨柄地標；輕聲耳語測試於遮蔽對側耳屏下雙側分別篩檢（進一步音叉分類銜接 swcs2_lab#6）。",
+      "technique_summary_en": "Identify pearly-gray translucent tympanic membrane, cone of light, and malleus landmarks; perform whispered-voice screen while masking opposite tragus (tuning-fork differentiation links to swcs2_lab#6).",
+      "limitations_caveats_zh": "床邊粗略聽力與音叉檢查皆僅為篩檢，**不可取代正式純音聽力檢查（audiometry）**。",
+      "limitations_caveats_en": "Bedside whispered-voice and tuning-fork tests are screening tools only and **cannot replace formal pure-tone audiometry**.",
+      "red_flags_referral_zh": "72 小時內突發單側聽損（突發性感音神經性耳聾，須緊急 ENT 評估類固醇治療窗）、耳漏伴眩暈或面癱 → 緊急轉診 ENT／急診。",
+      "red_flags_referral_en": "Sudden unilateral hearing loss developing within 72 hours (SSNHL corticosteroid window) or otorrhea with vertigo/facial palsy → urgent ENT/ED referral.",
+      "related_condition_ids": [
+        "cond.otitis_media",
+        "cond.hearing_loss"
+      ],
+      "related_symptom_ids": [
+        "sym.hearing_loss",
+        "sym.tinnitus",
+        "sym.vertigo"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.4",
+          "BIO II.B.6",
+          "BIO III.5"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_ssnhl_72h_window"
+      },
+      "sources": [
+        "NIDCD — Sudden Deafness (accessed 2026-12-16)",
+        "StatPearls PMID 29083835 (2026)",
+        "StatPearls PMID 29262176 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.08_nose",
+      "group_en": "Nose",
+      "group_zh": "鼻部與副鼻竇檢查",
+      "skills": [
+        "External nose, nasal mucosa, septum, and turbinate inspection",
+        "Frontal and maxillary sinus palpation"
+      ],
+      "purpose_zh": "評估鼻黏膜蒼白水腫（過敏）vs 充血膿涕（感染）、鼻中隔偏曲／穿孔／血腫、鼻瘜肉與副鼻竇壓痛。",
+      "purpose_en": "Evaluate nasal mucosa (pale/boggy allergic vs erythematous/purulent infectious), septal deviation/perforation/hematoma, polyps, and frontal/maxillary sinus tenderness.",
+      "technique_summary_zh": "光源輕抬鼻尖視診前庭、鼻中隔與下鼻甲（避觸碰敏感鼻中隔黏膜）；對稱輕按眉弓內下方（額竇）與顴骨下方（上頷竇）。",
+      "technique_summary_en": "Illuminate vestibule, septum, and inferior turbinates without touching the tender septum; gently palpate over frontal (below medial brows) and maxillary (over cheeks) sinuses.",
+      "limitations_caveats_zh": "鼻竇觸壓痛與透光檢查（sinus transillumination）診斷準確度低，無法單獨確認細菌性鼻竇炎。",
+      "limitations_caveats_en": "Sinus palpation tenderness and transillumination have poor diagnostic accuracy and cannot alone confirm bacterial sinusitis.",
+      "red_flags_referral_zh": "眼眶周圍紅腫、眼球運動痛／複視、視力改變、鼻外傷後鼻中隔血腫、免疫低下／DKA 伴鼻黏膜黑痂壞死（侵襲性黴菌） → 立即急診。",
+      "red_flags_referral_en": "Periorbital swelling, painful extraocular movement/diplopia, visual changes, post-traumatic septal hematoma, or necrotic black mucosa in DKA/immunocompromise → immediate ED.",
+      "related_condition_ids": [
+        "cond.acute_bacterial_sinusitis",
+        "cond.allergic_rhinitis"
+      ],
+      "related_symptom_ids": [
+        "sym.nasal_congestion",
+        "sym.sneezing",
+        "sym.epistaxis"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "moderate_orbital_intracranial_screen"
+      },
+      "sources": [
+        "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+        "StatPearls PMID 31613481 (2025)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.09_mouth_throat",
+      "group_en": "Mouth / Throat",
+      "group_zh": "口腔與咽喉檢查",
+      "skills": [
+        "Lips, oral mucosa, gums, tongue, floor of mouth inspection",
+        "Soft palate/uvula elevation (CN IX/X), tonsils and posterior pharynx inspection"
+      ],
+      "purpose_zh": "辨識口腔潰瘍、念珠菌白斑、白斑／紅斑癌前病灶、扁桃體腫大滲出物、懸雍垂偏移及吞嚥／氣道安全紅旗。",
+      "purpose_en": "Inspect for aphthous/malignant lesions, oral candidiasis, tonsillar hypertrophy/exudates, uvular deviation, palate symmetry (CN IX/X), and airway safety red flags.",
+      "technique_summary_zh": "光源搭配壓舌板系統視診頰黏膜、牙齦、舌面／舌側／舌底、硬軟顎與扁桃體窩，請病人發「啊」音確認軟顎對稱上抬與懸雍垂居中。",
+      "technique_summary_en": "Use light and tongue blade to inspect buccal mucosa, gingiva, dorsal/lateral/ventral tongue, palate, and tonsillar pillars; have patient say \"ah\" to verify symmetric palate rise and midline uvula.",
+      "limitations_caveats_zh": "無明顯病毒特徵時，單憑咽喉視診（含扁桃體滲出物）**不能可靠確診或排除 A 族鏈球菌咽炎**，須配合快速抗原檢測（RADT）或喉拭子培養（S03）。懷疑急性會厭炎時**嚴禁使用壓舌板**刺激咽喉以免誘發喉痙攣氣道阻塞。",
+      "limitations_caveats_en": "Visual pharyngeal exam alone **cannot reliably distinguish Group A Strep from viral pharyngitis** without microbiologic testing (S03). **Never use a tongue depressor** if acute epiglottitis is suspected (risk of acute laryngospasm/airway obstruction).",
+      "red_flags_referral_zh": "吸氣喘鳴（stridor）、流口水、無法平躺（三腳架姿勢）、含糊熱洋芋聲（hot-potato voice）、牙關緊閉或懸雍垂偏離中線（扁桃體周圍膿瘍／會厭炎） → 立即 911／急診；單一口腔潰瘍 >2–3 週不癒 → 轉診排除口腔癌。",
+      "red_flags_referral_en": "Stridor, drooling, tripod posture, muffled voice, trismus, or uvular deviation (epiglottitis / peritonsillar abscess) → immediate 911/ED; non-healing solitary oral ulcer >2–3 weeks → prompt oncology/dental biopsy referral.",
+      "related_condition_ids": [
+        "cond.acute_pharyngitis",
+        "cond.aphthous_ulcers",
+        "cond.globus_pharyngitis"
+      ],
+      "related_symptom_ids": [
+        "sym.sore_throat",
+        "sym.globus_sensation",
+        "sym.hoarseness"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.4",
+          "BIO III.2",
+          "BIO III.5"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_airway_safety"
+      },
+      "sources": [
+        "MedlinePlus — Sore Throat & Canker Sores (accessed 2026-12-16)",
+        "CDC GAS Pharyngitis S03 (entry point)",
+        "Mayo Clinic Proc PMID 42383934 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.10_lungs1",
+      "group_en": "Lungs 1",
+      "group_zh": "肺部檢查 1（視診呼吸型態、膚色指端與觸覺震顫）",
+      "skills": [
+        "Inspection of breathing effort, chest symmetry, skin/lips cyanosis, and nail clubbing",
+        "Thoracic expansion and tactile fremitus palpation"
+      ],
+      "purpose_zh": "觀察呼吸功增加（輔助肌使用、肋間凹陷、桶狀胸）、發紺、杵狀指及肺實質實變 vs 肋膜積液／氣胸之傳導差異。",
+      "purpose_en": "Observe work of breathing (accessory muscles, retractions, barrel chest), cyanosis, digital clubbing, asymmetric excursion, and vibratory transmission (increased in consolidation; decreased in effusion/pneumothorax).",
+      "technique_summary_zh": "坐姿充分暴露背部，先靜觀呼吸頻率與胸廓對稱；雙手拇指置於下胸肋緣比較吸氣對稱擴張；以掌指關節面／尺側緣對稱輕觸前後胸壁同時請病人說「99」比較左右震顫強度。",
+      "technique_summary_en": "Observe posterior/anterior chest symmetry and respiratory effort; assess lower thoracic expansion symmetrically; compare bilateral tactile fremitus with ulnar/ball of palm while patient repeats \"ninety-nine\".",
+      "limitations_caveats_zh": "單憑外觀或觸覺震顫無法確立氣流阻塞或區分氣喘與 COPD（須肺功能 spirometry，S05/S06）。",
+      "limitations_caveats_en": "Inspection and tactile fremitus alone cannot establish airflow obstruction or differentiate asthma from COPD (requires spirometry, S05/S06).",
+      "red_flags_referral_zh": "明顯發紺、呼吸窘迫不能說完整句子、單側胸廓活動消失併氣管偏移（張力性氣胸，亦為胸背針灸最嚴重併發症） → 立即 911／急診。",
+      "red_flags_referral_en": "Central cyanosis, inability to speak full sentences, asymmetric chest rise with tracheal deviation (tension pneumothorax—also a critical acupuncture adverse event) → immediate 911/ED.",
+      "related_condition_ids": [
+        "cond.pneumonia",
+        "cond.asthma",
+        "cond.copd"
+      ],
+      "related_symptom_ids": [
+        "sym.shortness_of_breath",
+        "sym.cough",
+        "sym.wheezing"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "ACPL II.3"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_pneumothorax_hypoxia_screen"
+      },
+      "sources": [
+        "NHLBI — Pneumonia (accessed 2026-12-16)",
+        "StatPearls PMID 28613500 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.11_lungs2",
+      "group_en": "Lungs 2",
+      "group_zh": "肺部檢查 2（胸廓叩診與肺部聽診）",
+      "skills": [
+        "Systematic ladder percussion (resonance, dullness, hyperresonance)",
+        "Systematic bilateral auscultation (vesicular/bronchial sounds, wheezes, crackles, rhonchi, stridor)"
+      ],
+      "purpose_zh": "辨識肺實變／積液（叩診濁音、爆裂音）、氣胸／肺氣腫（過度反響音）、氣道痙攣（喘鳴音）及上氣道阻塞（吸氣哮鳴）。",
+      "purpose_en": "Identify consolidation/effusion (dullness, crackles), pneumothorax/emphysema (hyperresonance), bronchospasm (wheezes), and upper-airway obstruction (stridor).",
+      "technique_summary_zh": "沿肩胛間與肺底採梯形左右對稱比較叩診與聽診（請病人微張口深呼吸，避開肩胛骨），涵蓋肺尖、前胸、側胸與後背肺底。",
+      "technique_summary_en": "Percuss and auscultate in a symmetric ladder pattern across anterior, lateral, and posterior lung fields (avoiding scapulae) while patient breathes deeply through an open mouth.",
+      "limitations_caveats_zh": "聽診清澈正常**不能排除肺栓塞、早期肺炎、氣喘間歇期或輕度氣胸**；發現異常須配合血氧、胸部影像或肺功能判讀。",
+      "limitations_caveats_en": "Clear auscultation **does not exclude pulmonary embolism, early pneumonia, interval asthma, or small pneumothorax**; correlate with oximetry, imaging, or spirometry.",
+      "red_flags_referral_zh": "單側呼吸音消失併突發胸痛喘（氣胸）、重度氣喘「寂靜胸（silent chest）」、吸氣 stridor 或雙側廣泛爆裂音伴端坐呼吸（急性肺水腫） → 立即 911／急診。",
+      "red_flags_referral_en": "Absent unilateral breath sounds with acute chest pain/dyspnea (pneumothorax), silent chest in severe asthma, stridor, or diffuse crackles with orthopnea (pulmonary edema) → immediate 911/ED.",
+      "related_condition_ids": [
+        "cond.pneumonia",
+        "cond.asthma",
+        "cond.copd",
+        "cond.heart_failure",
+        "cond.pulmonary_embolism"
+      ],
+      "related_symptom_ids": [
+        "sym.shortness_of_breath",
+        "sym.wheezing",
+        "sym.cough",
+        "sym.orthopnea"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_respiratory_emergency"
+      },
+      "sources": [
+        "NHLBI — Pneumonia (accessed 2026-12-16)",
+        "StatPearls PMID 28613500 (2026)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.12_cardio1",
+      "group_en": "Cardiovascular 1",
+      "group_zh": "心血管檢查 1（心音聽診與頸動脈雜音）",
+      "skills": [
+        "Cardiac auscultation (aortic, pulmonic, Erb point, tricuspid, mitral — plus course 6-location sequence)",
+        "Carotid pulse palpation (one side at a time) and carotid bruit auscultation"
+      ],
+      "purpose_zh": "評估心率、心律規則性、S1/S2、額外心音（S3/S4）、心雜音分期位置與頸動脈血管雜音線索。",
+      "purpose_en": "Evaluate heart rate/rhythm, S1/S2, extra heart sounds (S3/S4), murmurs, and carotid vascular bruit cues.",
+      "technique_summary_zh": "以聽診器膜面與鐘面依序聽診主瓣區、肺瓣區、Erb 點、三尖瓣區與心尖二尖瓣區；觸診頸動脈**嚴禁同時雙側按壓**（防腦缺血與頸動脈竇反射心搏驟停）；請病人暫時屏氣聽診頸動脈雜音。",
+      "technique_summary_en": "Auscultate standard precordial areas with diaphragm and bell; **NEVER palpate both carotid arteries simultaneously** (risk of cerebral ischemia/carotid sinus bradycardia); auscultate carotid with bell while patient briefly holds breath.",
+      "limitations_caveats_zh": "頸動脈雜音敏感度與特異度均有限，存在或缺失皆不能確診或排除顯著頸動脈狹窄；心音聽診正常亦不能排除冠心症或陣發性心律不整。",
+      "limitations_caveats_en": "Carotid bruits lack sufficient sensitivity/specificity to diagnose or rule out clinically significant stenosis; normal auscultation does not exclude CAD or paroxysmal arrhythmia.",
+      "red_flags_referral_zh": "新發明顯不規則脈律伴胸痛／喘／暈厥、疑似急性冠心症、新發收縮期雜音伴暈厥／勞力喘（嚴重主動脈瓣狹窄）或發燒伴新雜音（感染性心內膜炎） → 緊急／急診轉介。",
+      "red_flags_referral_en": "Acute irregular rhythm with chest pain/dyspnea/syncope, suspected ACS, murmur with exertional syncope/dyspnea, or fever with new murmur (endocarditis) → urgent/ED referral.",
+      "related_condition_ids": [
+        "cond.acute_coronary_syndrome",
+        "cond.heart_failure",
+        "cond.palpitations"
+      ],
+      "related_symptom_ids": [
+        "sym.palpitations",
+        "sym.chest_pain",
+        "sym.syncope"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_cardiac_safety"
+      },
+      "sources": [
+        "NHLBI — Arrhythmias & Heart Attack (accessed 2026-12-16)",
+        "MedlinePlus — Heart Palpitations (accessed 2026-12-16)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.13_cardio2",
+      "group_en": "Cardiovascular 2",
+      "group_zh": "心血管檢查 2（腹主動脈寬度評估與足背／脛後動脈脈搏）",
+      "skills": [
+        "Abdominal aortic width palpation",
+        "Posterior tibial (PT) and dorsalis pedis (DP) peripheral pulse palpation"
+      ],
+      "purpose_zh": "篩檢明顯擴張性搏動性腹部腫塊（腹主動脈瘤 AAA 線索）與下肢周邊動脈灌流（PAD）。",
+      "purpose_en": "Screen for an expansile pulsatile abdominal mass (AAA cue) and assess distal lower-extremity arterial perfusion (PAD).",
+      "technique_summary_zh": "仰臥屈膝放鬆腹壁，於肚臍上方偏左輕柔雙手平行評估主動脈搏動寬度；雙側對稱觸診內踝後方（脛後動脈 PT）與足背第一、二蹠骨間（足背動脈 DP）脈搏並分級（0–3+），留意雙側膚溫與毛髮／潰瘍。",
+      "technique_summary_en": "With knees flexed to relax abdomen, gently estimate supraumbilical aortic pulsation width; symmetrically palpate posterior tibial (behind medial malleolus) and dorsalis pedis pulses (0–3+), noting skin temperature, color, and ischemic ulcers.",
+      "limitations_caveats_zh": "**腹部觸診無法排除腹主動脈瘤**（肥胖或腹壁緊繃時敏感度低）；懷疑 AAA 或出現急性腹／背撕裂痛時**嚴禁反覆深壓腹部**。部分健康人先天無法觸及單側足背動脈，須搭配脛後動脈與踝肱指數（ABI）評估。",
+      "limitations_caveats_en": "**Abdominal palpation NEVER excludes an abdominal aortic aneurysm (AAA)**; avoid vigorous deep palpation if AAA is suspected. Absence of a single DP pulse can occur congenitally; assess PT pulses and ABI when PAD is suspected.",
+      "red_flags_referral_zh": "搏動性腹塊伴突發劇烈腹／腰背痛或低血壓（AAA 破裂，立即 911）；急性肢體缺血 6P（Pain, Pallor, Pulselessness, Poikilothermia, Paresthesia, Paralysis） → 立即 911／急診血管外科。",
+      "red_flags_referral_en": "Pulsatile abdominal mass with acute severe abdominal/back pain or hypotension (ruptured AAA) or acute limb ischemia (6 Ps) → immediate 911/ED.",
+      "related_condition_ids": [
+        "cond.peripheral_arterial_disease",
+        "cond.hypotension"
+      ],
+      "related_symptom_ids": [
+        "sym.claudication",
+        "sym.cold_extremities",
+        "sym.abdominal_pain"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_aaa_limb_ischemia_screen"
+      },
+      "sources": [
+        "BIO 2026 Outline Domain II.B (Bates 13e bibliography)",
+        "NHLBI — Low Blood Pressure (accessed 2026-12-16)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.14_cardio3",
+      "group_en": "Cardiovascular 3",
+      "group_zh": "心血管檢查 3（下肢凹陷性水腫與雙側小腿圍測量）",
+      "skills": [
+        "Lower extremity pitting edema grading (1+ to 4+)",
+        "Bilateral calf circumference measurement (measured 10 cm below tibial tuberosity)"
+      ],
+      "purpose_zh": "區分雙側對稱水腫（心臟衰竭、腎病、肝硬化、靜脈功能不全、藥物）與單側不對稱腫脹（深部靜脈栓塞 DVT、蜂窩性組織炎、淋巴水腫）。",
+      "purpose_en": "Distinguish symmetric bilateral edema (HF, renal/hepatic disease, venous insufficiency, medications) from asymmetric unilateral swelling (DVT, cellulitis, lymphedema).",
+      "technique_summary_zh": "以拇指穩壓內踝後方或脛骨前緣約 5 秒觀察凹陷深度與回彈時間；以軟尺於兩側脛骨粗隆下方固定距離（常用 10 cm）量測小腿圍並比較左右差值（常以 ≥3 cm 作為 Wells DVT 臨床評分項之一）。",
+      "technique_summary_en": "Press firmly for ~5 seconds over medial malleolus or pretibial area to assess pitting; measure bilateral calf circumference at a fixed landmark (typically 10 cm below tibial tuberosity) to quantify asymmetry (≥3 cm contributes to Wells DVT scoring).",
+      "limitations_caveats_zh": "**小腿圍對稱與否及 Homan 徵象（swcs2_lab#50）皆不可單獨確診或排除 DVT**；臨床懷疑 DVT 須轉診依檢前機率（Wells score）結合 D-dimer 與下肢靜脈壓迫超音波評估，且切忌強力按摩或壓迫疑似血栓小腿。",
+      "limitations_caveats_en": "**Neither calf circumference nor Homan sign (swcs2_lab#50) alone can diagnose or rule out DVT**; suspected DVT requires pretest probability scoring (Wells), D-dimer, and venous duplex ultrasound—never vigorously massage a suspected DVT calf.",
+      "red_flags_referral_zh": "單側小腿突發紅腫熱痛伴發喘／胸痛／咳血（疑似 DVT 併肺栓塞）或快速惡化之雙側水腫伴端坐呼吸 → 立即 911／急診。",
+      "red_flags_referral_en": "Acute unilateral leg swelling with dyspnea, chest pain, or hemoptysis (suspected DVT/PE) or rapidly worsening bilateral edema with orthopnea → immediate 911/ED.",
+      "related_condition_ids": [
+        "cond.deep_vein_thrombosis",
+        "cond.pulmonary_embolism",
+        "cond.heart_failure",
+        "cond.chronic_venous_insufficiency"
+      ],
+      "related_symptom_ids": [
+        "sym.leg_swelling",
+        "sym.edema",
+        "sym.shortness_of_breath"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.B.2",
+          "BIO II.B.5",
+          "BIO II.B.6",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_dvt_pe_triage"
+      },
+      "sources": [
+        "BIO 2026 Outline Domain II.B",
+        "SWCS2 exam.homans_sign verified sources (2026-12-16)"
+      ]
+    },
+    {
+      "staged_id": "swcs1_lab_group.15_dermatology",
+      "group_en": "Dermatology",
+      "group_zh": "皮膚病灶形態學描述與紅旗辨識",
+      "skills": [
+        "Primary lesion morphology (macule/patch, papule/plaque, nodule, vesicle/bulla, pustule, wheal)",
+        "Secondary changes (scale, crust, erosion, ulcer, fissure, scar), configuration/distribution, and ABCDE melanoma screen"
+      ],
+      "purpose_zh": "以標準客觀形態學語言記錄皮膚發現，先區分感染／傳染性、發炎性、過敏／嚴重藥物反應及惡性皮膚腫瘤紅旗。",
+      "purpose_en": "Document skin findings objectively using standard primary/secondary morphology and distribution to screen infectious/contagious, inflammatory, severe drug-reaction, and skin-cancer red flags.",
+      "technique_summary_zh": "充足光線下系統記錄病灶類型、大小（mm/cm）、顏色、邊界、排列（帶狀皮節、環狀、群集）與分布位置，並以 ABCDE 原則（不對稱、邊界不規則、多色、直徑 >6 mm、持續變化 Evolving）篩檢色素病灶。",
+      "technique_summary_en": "Under good lighting document primary/secondary morphology, size, color, borders, configuration (dermatomal, annular, grouped), and distribution; apply ABCDE criteria (Asymmetry, Border, Color, Diameter >6 mm, Evolving) to pigmented lesions.",
+      "limitations_caveats_zh": "肉眼形態學描述不等同組織病理確診；不可疑色素病灶須皮膚科皮膚鏡與切片；嚴禁針刺穿過任何發炎、感染、水皰或破損皮膚（CNT 紅線）。",
+      "limitations_caveats_en": "Visual morphology is descriptive, not histopathologic diagnosis; suspicious pigmented lesions require dermatology dermoscopy/biopsy; never needle through inflamed, infected, vesicular, or non-intact skin (CNT rule).",
+      "red_flags_referral_zh": "廣泛疼痛紅斑伴口腔／眼／生殖器黏膜潰瘍或表皮剝脫（SJS/TEN）、伴發燒之快速擴散紅腫熱痛或出血水皰（蜂窩性組織炎／壞死性筋膜炎）、壓不褪色紫斑併發燒（腦膜炎雙球菌敗血症）、唇舌腫伴喘（過敏性休克） → 立即急診；符合 ABCDE 或持續變化出血病灶 → 儘速轉診皮膚科。",
+      "red_flags_referral_en": "Painful rash with mucosal ulcers or skin sloughing (SJS/TEN), rapidly spreading erythema with fever/bullae/severe pain (cellulitis/necrotizing fasciitis), febrile petechiae/purpura (meningococcemia), or angioedema with airway symptoms → immediate ED; ABCDE/evolving pigmented lesions → prompt dermatology referral.",
+      "related_condition_ids": [
+        "cond.eczema",
+        "cond.psoriasis",
+        "cond.urticaria",
+        "cond.cellulitis",
+        "cond.herpes_zoster",
+        "cond.acne"
+      ],
+      "related_symptom_ids": [
+        "sym.pruritus",
+        "sym.urticaria",
+        "sym.withered_skin"
+      ],
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO II.B.2",
+          "BIO III.2",
+          "BIO IV.B.2",
+          "ACPL IV.A.1"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_sjs_infection_melanoma_screen"
+      },
+      "sources": [
+        "NIAMS — Acne (accessed 2026-12-16)",
+        "MedlinePlus — Allergies (accessed 2026-12-16)",
+        "BIO 2026 Outline Domain II.B / IV.B"
+      ]
+    }
+  ],
+  "swcs3_9_lab_diagnostic_families": [
+    {
+      "staged_id": "swcs3_lab_family.01_cbc",
+      "family_en": "Complete Blood Count (CBC with Differential)",
+      "family_zh": "全血球計數與白血球分類（CBC w/ diff）",
+      "abbreviations": [
+        "CBC",
+        "RBC",
+        "Hb/Hgb",
+        "Hct",
+        "MCV",
+        "WBC",
+        "ANC",
+        "PLT"
+      ],
+      "specimen": "Whole blood (EDTA lavender-top tube)",
+      "standard_units": "Hb: g/dL; Hct: %; MCV: fL; WBC: ×10^3/µL (or ×10^9/L); PLT: ×10^3/µL (or ×10^9/L)",
+      "physiology_pathology_zh": "評估骨髓造血三大細胞系：紅血球攜氧能力（Hb/Hct）與紅血球平均體積（MCV 分類小球性、正球性、大球性貧血）、白血球與五項分類（嗜中性球、淋巴球、單核球、嗜酸性球、嗜鹼性球）反映感染發炎與免疫狀態，以及血小板評估初期止血凝塊能力。",
+      "physiology_pathology_en": "Assesses all three hematopoietic lineages: red cells and oxygen-carrying capacity (Hb/Hct) with mean corpuscular volume (MCV classifying microcytic, normocytic, macrocytic anemia), white cells and differential (neutrophils, lymphocytes, monocytes, eosinophils, basophils) reflecting infection/inflammation/immune status, and platelets for primary hemostasis.",
+      "elevated_causes_zh": "Hb/Hct 升高：脫水血液濃縮、慢性低血氧、真性紅血球增多症。WBC 升高：細菌感染（嗜中性球）、病毒感染（淋巴球）、過敏／寄生蟲（嗜酸性球）、類固醇、生理壓力或白血病。PLT 升高：反應性（缺鐵、發炎、感染）或骨髓增生異常。",
+      "elevated_causes_en": "High Hb/Hct: dehydration/hemoconcentration, chronic hypoxia, polycythemia vera. High WBC: bacterial infection (neutrophils), viral infection (lymphocytes), allergy/parasites (eosinophils), steroids, stress, or leukemia. High PLT: reactive (iron deficiency, inflammation) or myeloproliferative disease.",
+      "decreased_causes_zh": "Hb/Hct 下降（貧血）：失血、缺鐵（低 MCV）、B12／葉酸缺乏（高 MCV）、慢性發炎／腎病、溶血或骨髓抑制。WBC/ANC 下降：化療骨髓抑制、病毒感染、藥物毒性、嚴重敗血症。PLT 下降：化療、肝硬化脾亢、ITP、藥物或 DIC。",
+      "decreased_causes_en": "Low Hb/Hct (anemia): hemorrhage, iron deficiency (low MCV), B12/folate deficiency (high MCV), chronic inflammation/CKD, hemolysis, or marrow failure. Low WBC/ANC: chemotherapy myelosuppression, viral suppression, drug toxicity, sepsis. Low PLT: chemo, cirrhosis/hypersplenism, ITP, medications, DIC.",
+      "reference_range_caveat_zh": "參考區間隨性別（男性 Hb/Hct 高於女性）、年齡、妊娠（生理稀釋性貧血）、海拔與各實驗室儀器方法而異，須依檢驗報告所附實驗室區間與變化趨勢判讀。**單一異常 CBC 數值不能確立貧血或感染之確切病因**（須進一步鐵質、網狀紅血球、抹片或臨床評估）。",
+      "reference_range_caveat_en": "Reference intervals vary by sex, age, pregnancy (physiologic hemodilution), altitude, and analyzer methodology; always interpret against the reporting laboratory range and clinical trends. **A CBC alone establishes pattern, NOT the underlying cause of anemia or infection.**",
+      "limitations_confounders_zh": "急性大量失血初期 Hb/Hct 可暫時正常（待體液重新平衡後才下降）；脫水可掩蓋貧血；EDTA 抗凝劑偶致血小板聚集假性低下（pseudothrombocytopenia）。",
+      "limitations_confounders_en": "Acute hemorrhage may initially show normal Hb/Hct before plasma equilibration; dehydration masks anemia; EDTA-induced platelet clumping can cause pseudothrombocytopenia.",
+      "related_condition_ids": [
+        "cond.iron_deficiency_anemia",
+        "cond.anemia",
+        "cond.cancer_supportive",
+        "cond.pneumonia",
+        "cond.appendicitis"
+      ],
+      "related_symptom_ids": [
+        "sym.fatigue",
+        "sym.spontaneous_bruising",
+        "sym.fever",
+        "sym.shortness_of_breath"
+      ],
+      "clinical_safety_referral_zh": "針灸臨床安全高度關鍵：嚴重血小板低下（出血／血腫風險）與嚴重嗜中性球低下（ANC 極低，化療期感染與發燒急症風險）須先與主治／腫瘤科確認再決定是否適合進針；重度貧血伴胸痛或呼吸困難、全血球減少或化療後發燒立即轉急診。",
+      "clinical_safety_referral_en": "High acupuncture safety relevance: severe thrombocytopenia (bleeding/hematoma risk) and severe neutropenia (infection/febrile neutropenia emergency in chemotherapy) require medical/oncology clearance before needling; severe symptomatic anemia, pancytopenia, or febrile neutropenia warrants immediate ED evaluation.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "BIO III.2",
+          "ACPL II.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_cytopenia_bleeding_infection"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — Complete Blood Count (CBC) (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/complete-blood-count-cbc/",
+        "NHLBI — Anemia Diagnosis (HTTP 200, accessed 2026-12-16): https://www.nhlbi.nih.gov/health/anemia/diagnosis"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.02_iron_studies",
+      "family_en": "Iron Studies",
+      "family_zh": "鐵質代謝檢查（鐵蛋白、血清鐵、總鐵結合力、運鐵蛋白飽和度）",
+      "abbreviations": [
+        "Ferritin",
+        "Serum Iron",
+        "TIBC",
+        "TSAT"
+      ],
+      "specimen": "Serum (fasting morning specimen commonly preferred for serum iron/TSAT)",
+      "standard_units": "Ferritin: ng/mL (µg/L); Serum Iron & TIBC: µg/dL; TSAT: %",
+      "physiology_pathology_zh": "鐵蛋白（ferritin）反映體內貯存鐵量；血清鐵為血液循環中與運鐵蛋白結合之鐵；TIBC 反映循環運鐵蛋白總量（缺鐵時代償上升）；運鐵蛋白飽和度（TSAT = 鐵/TIBC）衡量可供骨髓紅血球生成利用之鐵比例。",
+      "physiology_pathology_en": "Ferritin reflects body iron stores; serum iron measures circulating transferrin-bound iron; TIBC reflects transferrin capacity (rises compensatorily in iron deficiency); transferrin saturation (TSAT) gauges iron available for erythropoiesis.",
+      "elevated_causes_zh": "Ferritin／TSAT 升高：遺傳性血色素沉著症（hemochromatosis）、反覆輸血鐵過載、過量鐵劑補充；Ferritin 單獨升高常見於急性／慢性發炎、感染、肝病、肥胖或惡性腫瘤。",
+      "elevated_causes_en": "High ferritin/TSAT: hereditary hemochromatosis, transfusional iron overload, excess iron supplementation; isolated high ferritin frequently reflects inflammation, infection, liver injury, obesity, or malignancy.",
+      "decreased_causes_zh": "Ferritin 下降為體內貯存鐵耗竭最具特異性指標（缺鐵與缺鐵性貧血：低 ferritin、低血清鐵、高 TIBC、低 TSAT）；慢性發炎性貧血常見低血清鐵但正常或偏高 ferritin 與低／正常 TIBC。",
+      "decreased_causes_en": "Low ferritin is the most specific indicator of depleted iron stores (iron-deficiency anemia: low ferritin, low iron, high TIBC, low TSAT); anemia of inflammation typically shows low iron with normal/elevated ferritin and low/normal TIBC.",
+      "reference_range_caveat_zh": "鐵蛋白參考下限依實驗室、性別、月經／妊娠與是否合併發炎（如 CKD 或心衰）而有顯著差異，不可只看單一實驗室通用數字。缺鐵性貧血在成人（尤停經後女性與男性）須追查慢性腸胃道出血病因。",
+      "reference_range_caveat_en": "Ferritin cutoffs vary substantially by lab, sex, pregnancy, and comorbid inflammation (e.g., CKD/HF). Confirmed iron-deficiency anemia in adult men or postmenopausal women requires medical evaluation for occult GI blood loss.",
+      "limitations_confounders_zh": "**鐵蛋白為急性期反應蛋白（acute-phase reactant）**：發炎、感染、肝病或癌症會假性拉高 ferritin，掩蓋並存的缺鐵；血清鐵日內波動大且受近期飲食／鐵劑影響；維生素 C 促進非血基質鐵吸收而鈣／茶咖啡抑制吸收（NIH ODS）。",
+      "limitations_confounders_en": "**Ferritin is an acute-phase reactant**: inflammation, infection, liver disease, or malignancy can falsely normalize or elevate ferritin despite true iron deficiency; serum iron fluctuates diurnally and with recent intake. Vitamin C enhances nonheme iron absorption whereas calcium can reduce it (NIH ODS).",
+      "related_condition_ids": [
+        "cond.iron_deficiency_anemia",
+        "cond.anemia"
+      ],
+      "related_symptom_ids": [
+        "sym.fatigue",
+        "sym.heavy_menstrual_bleeding",
+        "sym.sallow_complexion"
+      ],
+      "clinical_safety_referral_zh": "不明原因缺鐵性貧血須轉診西醫排查消化道出血（含大腸鏡／胃鏡）；鐵劑過量（尤兒童誤食或血色素沉著症未確診前盲補）具嚴重器官毒性風險。",
+      "clinical_safety_referral_en": "Unexplained iron-deficiency anemia requires medical GI blood-loss evaluation; avoid empirical iron supplementation without lab confirmation due to iron-overload and pediatric toxicity risks.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.C.4",
+          "BIO II.C.3",
+          "BIO II.C.4"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "moderate_occult_bleed_screen"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — Ferritin Blood Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/ferritin-blood-test/",
+        "MedlinePlus Lab Tests — Iron Tests (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/iron-tests/",
+        "NIH ODS — Iron Health Professional Fact Sheet (HTTP 200, accessed 2026-12-16): https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.03_bmp_cmp",
+      "family_en": "Basic / Comprehensive Metabolic Panel (BMP / CMP)",
+      "family_zh": "基礎與全面代謝套組（BMP／CMP）",
+      "abbreviations": [
+        "BMP",
+        "CMP",
+        "Na+",
+        "K+",
+        "Cl-",
+        "CO2/HCO3-",
+        "BUN",
+        "Cr",
+        "Glucose",
+        "Ca2+"
+      ],
+      "specimen": "Serum or plasma (fasting often requested for glucose)",
+      "standard_units": "Electrolytes: mEq/L (mmol/L); BUN/Glucose/Ca: mg/dL; Cr: mg/dL",
+      "physiology_pathology_zh": "BMP（8 項）評估體液電解質平衡（鈉、鉀、氯、碳酸氫根）、酸鹼狀態、腎臟過濾排泄（BUN、肌酸酐）、血糖與鈣；CMP（14 項）在此基礎上加上肝膽蛋白質與酵素（白蛋白、總蛋白、膽紅素、ALP、ALT、AST）。",
+      "physiology_pathology_en": "BMP (8 analytes) evaluates fluid/electrolyte balance (Na, K, Cl, CO2/bicarbonate), acid-base status, renal waste clearance (BUN, creatinine), glucose, and calcium; CMP (14 analytes) adds hepatic proteins and enzymes (albumin, total protein, bilirubin, ALP, ALT, AST).",
+      "elevated_causes_zh": "高血鉀：腎衰竭、ACEI/ARB/保鉀利尿劑、酸中毒、組織破壞或檢體溶血。高血鈉：失水脫水。高血鈣：副甲狀腺亢進、惡性腫瘤。高血糖：糖尿病、壓力、類固醇。",
+      "elevated_causes_en": "Hyperkalemia: renal failure, ACEI/ARB/potassium-sparing diuretics, acidosis, tissue breakdown, or hemolyzed sample. Hypernatremia: free-water deficit. Hypercalcemia: hyperparathyroidism, malignancy. Hyperglycemia: diabetes, stress, steroids.",
+      "decreased_causes_zh": "低血鉀：利尿劑（loop/thiazide）、嘔吐腹瀉、甘草酸（甘草過量假性醛固酮增多症）。低血鈉：SIADH、心衰／肝硬化體液過載、利尿劑、過量飲水。低血糖：胰島素或磺醯脲類過量、空腹過久。",
+      "decreased_causes_en": "Hypokalemia: loop/thiazide diuretics, vomiting/diarrhea, excess glycyrrhizin (licorice/Gan Cao pseudoaldosteronism). Hyponatremia: SIADH, HF/cirrhosis volume overload, diuretics. Hypoglycemia: insulin/sulfonylurea excess, fasting.",
+      "reference_range_caveat_zh": "依實驗室方法、空腹狀態與白蛋白校正（總鈣受白蛋白影響）而異；危險危急值（如嚴重高／低血鉀、重度低血鈉、嚴重低血糖）屬立即急診處置範圍，單一數值須核對有無檢體溶血並與臨床症狀比對。",
+      "reference_range_caveat_en": "Intervals depend on assay, fasting status, and albumin (for total calcium); critical derangements (severe dyskalemia, severe hyponatremia, severe hypoglycemia) require urgent/emergency evaluation, confirming sample integrity (e.g., pseudohyperkalemia from hemolysis).",
+      "limitations_confounders_zh": "採血止血帶綁過久或檢體溶血易致假性高血鉀；低白蛋白使總血鈣假性偏低（須看游離鈣或校正鈣）；血糖受進食時間與壓力影響。",
+      "limitations_confounders_en": "Prolonged tourniquet or hemolysis causes pseudohyperkalemia; hypoalbuminemia lowers total serum calcium despite normal ionized calcium; glucose varies with recent meals.",
+      "related_condition_ids": [
+        "cond.chronic_kidney_disease",
+        "cond.heart_failure",
+        "cond.t2dm",
+        "cond.chronic_diarrhea",
+        "cond.nausea_vomiting"
+      ],
+      "related_symptom_ids": [
+        "sym.fatigue",
+        "sym.muscle_cramp",
+        "sym.palpitations",
+        "sym.edema"
+      ],
+      "clinical_safety_referral_zh": "重度高／低血鉀具致命心律不整風險；中藥**甘草（Gan Cao）**長期高劑量可能導致低血鉀與血壓升高，併用利尿劑／digoxin 時須特別警覺；糖尿病用藥病人若於診間出現冒冷汗顫抖意識模糊立即按低血糖急救處理。",
+      "clinical_safety_referral_en": "Severe hypo/hyperkalemia risks fatal arrhythmias; prolonged high-dose licorice (Gan Cao) can provoke hypokalemia and hypertension (high risk with diuretics or digoxin); treat in-clinic hypoglycemia symptoms immediately.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.B.2",
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "BIO IV.F.1"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_electrolyte_glucose_safety"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — Basic Metabolic Panel (BMP) (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/basic-metabolic-panel-bmp/",
+        "MedlinePlus Lab Tests — Comprehensive Metabolic Panel (CMP) (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.04_liver_panel",
+      "family_en": "Liver Function / Hepatic Panel",
+      "family_zh": "肝功能與膽道酵素檢查（LFTs）",
+      "abbreviations": [
+        "AST",
+        "ALT",
+        "ALP",
+        "GGT",
+        "Bilirubin",
+        "Albumin",
+        "PT/INR"
+      ],
+      "specimen": "Serum or plasma",
+      "standard_units": "AST/ALT/ALP/GGT: U/L; Bilirubin: mg/dL; Albumin: g/dL",
+      "physiology_pathology_zh": "臨床必須區分三大功能維度：(1) **肝細胞損傷型**（ALT 較具肝特異性、AST 亦存在心肌與骨骼肌）；(2) **膽汁鬱積型**（ALP 與 GGT、直接膽紅素升高）；(3) **肝臟合成功能**（真正反映肝功能者為白蛋白與凝血時間 PT/INR，而非單看轉氨酶）。",
+      "physiology_pathology_en": "Separate three distinct hepatic dimensions: (1) **hepatocellular injury** (ALT more liver-specific; AST also in cardiac/skeletal muscle), (2) **cholestasis/biliary obstruction** (ALP with GGT and direct bilirubin), and (3) **true hepatic synthetic function** (albumin and PT/INR, rather than transaminases alone).",
+      "elevated_causes_zh": "AST/ALT 顯著升高：病毒性肝炎、藥物或草藥／補充劑誘發肝損傷（DILI/HILI，如乙醯胺酚過量、何首烏等）、缺血性肝炎、脂肪肝、酒精性肝病（常見 AST > ALT）。ALP/膽紅素升高：膽結石阻塞、膽管炎、膽汁鬱積或骨質轉換增加（ALP 來源須以 GGT 區分）。",
+      "elevated_causes_en": "High AST/ALT: viral hepatitis, drug- or herb/supplement-induced liver injury (DILI/HILI, e.g., acetaminophen overdose, Polygonum multiflorum/He Shou Wu), ischemic hepatitis, steatotic liver disease, alcohol-related injury. High ALP/bilirubin: biliary obstruction, cholangitis, cholestasis, or bone turnover (verify hepatic ALP with GGT).",
+      "decreased_causes_zh": "白蛋白下降與 PT/INR 延長：晚期肝硬化或急性肝衰竭（合成功能受損）、營養不良或腎病症候群流失蛋白。",
+      "decreased_causes_en": "Low albumin and prolonged PT/INR: advanced cirrhosis or acute liver failure (impaired synthesis), malnutrition, or nephrotic protein loss.",
+      "reference_range_caveat_zh": "正常上限依實驗室、性別及年齡（青少年生長期與妊娠期 ALP 生理性升高）差異甚大；輕度異常須結合趨勢、用藥／草藥史與影像，單一數值不足以確診肝病。",
+      "reference_range_caveat_en": "Upper limits vary by assay, sex, and life stage (physiologically higher ALP in growing children and pregnancy); interpret with trends, medication/supplement history, and imaging rather than a single value.",
+      "limitations_confounders_zh": "劇烈運動或橫紋肌溶解可大幅拉高 AST（伴 CK 升高）而與肝病無關；晚期肝硬化時 AST/ALT 可能因殘存肝細胞甚少而看似「正常」；骨骼／胎盤來源 ALP 可在無肝膽病變時升高。",
+      "limitations_confounders_en": "Vigorous exercise or rhabdomyolysis elevates AST (and mildly ALT) from muscle without liver injury; end-stage cirrhosis may show near-normal transaminases; bone or placental sources raise ALP without biliary disease.",
+      "related_condition_ids": [
+        "cond.viral_hepatitis",
+        "cond.cirrhosis",
+        "cond.gallstone_disease"
+      ],
+      "related_symptom_ids": [
+        "sym.jaundice",
+        "sym.fatigue",
+        "sym.nausea",
+        "sym.pruritus"
+      ],
+      "clinical_safety_referral_zh": "中醫臨床核心安全：服用具肝毒性風險之西藥（如高劑量 acetaminophen、statin、methotrexate、抗結核藥）或草藥／補充劑（LiverTox HDS 警示）病人若出現黃疸、深茶色尿、右上腹痛、嚴重噁心疲倦或意識改變，立即停用非處方草本補充劑並轉診急診／肝膽科（不可自行停用處方藥而未聯絡醫師）。",
+      "clinical_safety_referral_en": "Critical integrative safety: patients on hepatotoxic drugs or herbal/dietary supplements (LiverTox HDS) developing jaundice, dark urine, RUQ pain, marked nausea/fatigue, or confusion need prompt medical/ED evaluation for DILI/HILI or acute liver failure.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.B.2",
+          "BIO I.C.2",
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "CH II.4"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_dili_hili_liver_failure"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — Liver Function Tests (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/liver-function-tests/",
+        "NIDDK — Viral Hepatitis / Liver Disease (HTTP 200, accessed 2026-12-16): https://www.niddk.nih.gov/health-information/"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.05_renal_panel",
+      "family_en": "Renal & Urinary Diagnostics",
+      "family_zh": "腎功能與尿液檢查（肌酸酐、eGFR、尿白蛋白／肌酸酐比值、尿液分析）",
+      "abbreviations": [
+        "Cr",
+        "BUN",
+        "eGFR",
+        "uACR",
+        "UA"
+      ],
+      "specimen": "Serum/plasma (Cr/BUN/eGFR) and clean-catch midstream urine (uACR, UA)",
+      "standard_units": "Cr: mg/dL; eGFR: mL/min/1.73m²; uACR: mg/g",
+      "physiology_pathology_zh": "血清肌酸酐與估算腎絲球過濾率（eGFR）衡量腎臟濾過功能；尿白蛋白／肌酸酐比值（uACR）偵測早期腎絲球屏障損傷；尿液常規分析（UA）檢查比重、酸鹼、蛋白、糖、酮體、血紅素、白血球酯酶、亞硝酸鹽與顯微沉渣（紅／白血球與圓柱體），協助區分腎前性、腎實質（腎炎／腎病／腎盂腎炎）與腎後性阻塞病變。",
+      "physiology_pathology_en": "Serum creatinine and estimated GFR (eGFR) estimate glomerular filtration; urine albumin-to-creatinine ratio (uACR) detects early glomerular barrier injury; urinalysis (UA) evaluates specific gravity, pH, protein, glucose, ketones, blood, leukocyte esterase, nitrites, and microscopy (cells/casts) across prerenal, intrinsic renal, and postrenal processes.",
+      "elevated_causes_zh": "Cr/BUN 升高與 eGFR 下降：急性腎損傷（脫水、NSAIDs、顯影劑、感染、尿路阻塞）或慢性腎臟病（糖尿病、高血壓、腎絲球腎炎）。uACR 升高：糖尿病腎病、高血壓腎損、腎絲球疾病。UA 陽性白血球／亞硝酸鹽：UTI／腎盂腎炎；紅血球圓柱：腎絲球腎炎。",
+      "elevated_causes_en": "High Cr/low eGFR: acute kidney injury (dehydration, NSAIDs, contrast, sepsis, obstruction) or CKD (diabetes, hypertension, glomerulonephritis). High uACR: diabetic/hypertensive nephropathy or glomerular disease. UA pyuria/nitrites: UTI/pyelonephritis; RBC casts: glomerulonephritis.",
+      "decreased_causes_zh": "低血清肌酸酐：肌肉量極低（高齡肌少症、營養不良、截肢）可能掩蓋實際腎功能衰退；妊娠期因生理高濾過肌酸酐較低。",
+      "decreased_causes_en": "Low creatinine: reduced muscle mass (sarcopenia, frailty, amputation) can mask true renal impairment; pregnancy physiologically lowers creatinine via hyperfiltration.",
+      "reference_range_caveat_zh": "**eGFR 與尿白蛋白必須共同判讀，且單次異常絕不等同慢性腎臟病（CKD）**——須確認異常持續至少 3 個月以區分急性腎損傷（AKI）與 CKD（KDIGO 原則，S15）。實驗室公式（現行採無種族係數 CKD-EPI）與肌肉量均影響估算值。",
+      "reference_range_caveat_en": "**Interpret eGFR and albuminuria together; a single abnormal result NEVER establishes CKD**—persistence (≥3 months per KDIGO principles, S15) is required to separate acute kidney injury from chronic kidney disease. Race-free estimating equations still have limitations at extremes of muscle mass.",
+      "limitations_confounders_zh": "eGFR 公式在急性腎功能劇烈變動（AKI）時不準確；高蛋白飲食、肌酸補充劑或特定藥物（如 trimethoprim）可使肌酸酐上升而無真實 GFR 下降；劇烈運動、發燒或 UTI 可致暫時性尿白蛋白升高；月經血或留尿汙染會干擾 UA 血尿與白血球判讀。",
+      "limitations_confounders_en": "eGFR equations are unreliable during rapidly changing AKI; creatine supplements, high meat intake, or trimethoprim can raise creatinine without reducing true GFR; fever, intense exercise, or UTI transiently raises uACR; menstruation or skin flora contaminates UA.",
+      "related_condition_ids": [
+        "cond.chronic_kidney_disease",
+        "cond.pyelonephritis",
+        "cond.nephrolithiasis",
+        "cond.overactive_bladder"
+      ],
+      "related_symptom_ids": [
+        "sym.edema",
+        "sym.dysuria",
+        "sym.hematuria",
+        "sym.scanty_urination"
+      ],
+      "clinical_safety_referral_zh": "腎功能低下者使用 NSAIDs、部分經腎排泄西藥（如 DOACs、gabapentin、metformin）與含馬兜鈴酸偽品／高鉀中藥具高風險；少尿／無尿、高血鉀、無痛性肉眼血尿（排查泌尿腫瘤）或發燒側腹痛立即轉診醫療。",
+      "clinical_safety_referral_en": "Reduced renal function heightens toxicity risk from NSAIDs, renally cleared drugs (DOACs, gabapentin, metformin), and nephrotoxic/high-potassium herbs (including aristolochic-acid adulterants); refer promptly for oliguria, painless gross hematuria, or febrile flank pain.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.B.2",
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "CH II.4"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_aki_nephrotoxicity_screen"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — eGFR Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/glomerular-filtration-rate-gfr-test/",
+        "MedlinePlus Lab Tests — Creatinine Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/creatinine-test/",
+        "MedlinePlus — Urinalysis (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/urinalysis.html"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.06_endocrine_panel",
+      "family_en": "Endocrine & Metabolic Panel (Thyroid & Glycemic)",
+      "family_zh": "內分泌與代謝檢驗（甲狀腺軸 TSH/Free T4 與血糖 HbA1c／空腹血糖）",
+      "abbreviations": [
+        "TSH",
+        "Free T4",
+        "HbA1c",
+        "FPG",
+        "Lipid Panel"
+      ],
+      "specimen": "Serum/plasma (TSH, Free T4, FPG, Lipids); Whole blood EDTA (HbA1c)",
+      "standard_units": "TSH: mIU/L; Free T4: ng/dL; HbA1c: %; Glucose & Lipids: mg/dL",
+      "physiology_pathology_zh": "下視丘—腦垂體—甲狀腺（HPT）負回饋蹺蹺板：原發性甲低見高 TSH 伴低游離 T4，原發性甲亢見低 TSH 伴高游離 T4／T3；中樞性垂體病變則見不適當偏低／正常 TSH 伴低游離 T4。HbA1c 反映過去約 2–3 個月紅血球血紅素糖化平均血糖負荷，與空腹血糖／OGTT 互補。",
+      "physiology_pathology_en": "The HPT negative-feedback axis creates an inverse relationship: primary hypothyroidism yields high TSH with low free T4, primary hyperthyroidism yields suppressed TSH with high free T4/T3, while central pituitary disease shows inappropriately low/normal TSH with low free T4. HbA1c reflects average glycemia over ~2–3 months of RBC lifespan, complementing fasting glucose and OGTT.",
+      "elevated_causes_zh": "高 TSH：原發性甲狀腺低下、恢復期甲狀腺炎、左旋甲狀腺素劑量不足或服藥依從性差。高 HbA1c／血糖：糖尿病前期、第一型／第二型糖尿病、庫欣症候群、類固醇。",
+      "elevated_causes_en": "High TSH: primary hypothyroidism, recovering thyroiditis, inadequate levothyroxine dosing/adherence. High HbA1c/glucose: prediabetes, type 1/2 diabetes, Cushing syndrome, glucocorticoid therapy.",
+      "decreased_causes_zh": "低 TSH：原發性甲亢（Graves、毒性結節）、過度甲狀腺素補充、妊娠早期（hCG 交叉刺激）或中樞性垂體低下。低血糖：降糖藥過量、胰島素瘤、嚴重肝腎衰竭。",
+      "decreased_causes_en": "Low TSH: primary hyperthyroidism, excess levothyroxine, early pregnancy (hCG stimulation), or central hypopituitarism. Low glucose: insulin/sulfonylurea excess, severe hepatic/renal failure.",
+      "reference_range_caveat_zh": "TSH 目標與區間依年齡、妊娠期各孕期及檢測平台而異；糖尿病診斷須依現行 ADA 指南標準確認重複檢測，且**不可僅依年齡或 BMI 推斷第一型 vs 第二型糖尿病**（S14）。",
+      "reference_range_caveat_en": "TSH ranges differ by assay, age, and pregnancy trimester; diabetes diagnosis requires guideline-defined confirmation testing, and **diabetes type must NOT be inferred from age or BMI alone** (S14).",
+      "limitations_confounders_zh": "**高劑量生物素（biotin，常見於護髮美甲補充劑）會嚴重干擾多數免疫檢測造成假性甲亢結果（假低 TSH、假高 Free T4）**！任何改變紅血球壽命之狀態（溶血性貧血、近期失血／輸血、血紅素變異體、嚴重缺鐵性貧血、晚期 CKD）都會使 HbA1c 失準。",
+      "limitations_confounders_en": "**High-dose biotin supplements (hair/nail vitamins) can severely distort thyroid immunoassays, mimicking hyperthyroidism (falsely low TSH, falsely high free T4)**! Conditions altering RBC turnover (hemolysis, transfusion, hemoglobinopathies, severe iron deficiency, advanced CKD) make HbA1c unreliable.",
+      "related_condition_ids": [
+        "cond.hypothyroidism",
+        "cond.hyperthyroidism",
+        "cond.insulin_resistance",
+        "cond.t2dm",
+        "cond.type_1_diabetes"
+      ],
+      "related_symptom_ids": [
+        "sym.fatigue",
+        "sym.weight_loss",
+        "sym.excessive_thirst",
+        "sym.heat_intolerance",
+        "sym.aversion_to_cold"
+      ],
+      "clinical_safety_referral_zh": "嚴重高血糖伴噁心嘔吐、深快呼吸或意識改變（DKA/HHS）、嚴重低血糖、疑似甲狀腺風暴或黏液水腫昏迷立即急診；詢問病人是否服用含生物素補充劑或含碘海藻類中藥具高度臨床價值。",
+      "clinical_safety_referral_en": "Immediate ED for suspected DKA/HHS, severe hypoglycemia, thyroid storm, or myxedema coma; screening for biotin supplements and iodine-rich herbs prevents diagnostic confusion and thyroid destabilization.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.C.2",
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_endocrine_metabolic_emergency"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — TSH Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/",
+        "MedlinePlus Lab Tests — Thyroxine (T4) Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/thyroxine-t4-test/",
+        "MedlinePlus Lab Tests — HbA1c Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+        "MedlinePlus Lab Tests — Cholesterol Levels (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.07_inflammatory_markers",
+      "family_en": "Inflammatory Markers (CRP & ESR)",
+      "family_zh": "發炎指標（C-反應蛋白 CRP 與紅血球沉降速率 ESR）",
+      "abbreviations": [
+        "CRP",
+        "hs-CRP",
+        "ESR"
+      ],
+      "specimen": "Serum/plasma (CRP); Whole blood (ESR)",
+      "standard_units": "CRP: mg/L (or mg/dL); ESR: mm/hr",
+      "physiology_pathology_zh": "CRP 由肝臟受 IL-6 等發炎細胞激素刺激合成，於急性感染或組織損傷後數小時內快速上升並隨發炎消退迅速下降；ESR 測量抗凝血中紅血球一小時內沉降速率，受纖維蛋白原與免疫球蛋白影響，上升與回落均較 CRP 緩慢。",
+      "physiology_pathology_en": "CRP is synthesized rapidly by the liver under IL-6 stimulation, rising and falling quickly with acute inflammation or infection; ESR indirectly measures fibrinogen and immunoglobulins via RBC settling rate, changing more slowly than CRP.",
+      "elevated_causes_zh": "急性細菌／系統性感染、自體免疫與風濕發炎（類風濕關節炎、巨細胞動脈炎 GCA、風濕性多肌痛症 PMR、僵直性脊椎炎、IBD 活動期）、組織壞死／外傷、惡性腫瘤。",
+      "elevated_causes_en": "Acute bacterial/systemic infection, autoimmune/rheumatic flares (RA, giant cell arteritis, polymyalgia rheumatica, ankylosing spondylitis, active IBD), tissue injury/necrosis, and malignancy.",
+      "decreased_causes_zh": "低值一般屬無明顯急性全身發炎反應；鐮狀紅血球或真性紅血球增多症可使 ESR 假性偏低。",
+      "decreased_causes_en": "Low values generally indicate absence of overt acute systemic inflammation; sickle cell disease or polycythemia can artifactually suppress ESR.",
+      "reference_range_caveat_zh": "**高度非特異性**：CRP 與 ESR 升高無法區分感染、自體免疫或腫瘤；ESR 隨年齡增長與女性、妊娠期生理性升高；須區分標準發炎 CRP 與心血管風險分層用高敏感 hs-CRP 之單位與用途。",
+      "reference_range_caveat_en": "**Highly nonspecific**: elevated CRP/ESR cannot differentiate infection, autoimmunity, or cancer; ESR rises physiologically with age, female sex, and pregnancy; distinguish standard inflammatory CRP from cardiovascular hs-CRP units and indications.",
+      "limitations_confounders_zh": "貧血、肥胖、高齡、妊娠與腎病會非特異性拉高 ESR；早期或局限性感染（及少數 GCA 個案）發炎指標可能暫時正常——**正常 ESR/CRP 不能單獨排除嚴重臨床懷疑（如巨細胞動脈炎伴視力改變）**。",
+      "limitations_confounders_en": "Anemia, obesity, aging, pregnancy, and renal disease nonspecifically raise ESR; normal initial ESR/CRP **does not completely exclude serious conditions like GCA when classic clinical red flags exist**.",
+      "related_condition_ids": [
+        "cond.giant_cell_arteritis",
+        "cond.ankylosing_spondylitis",
+        "cond.pneumonia",
+        "cond.meningitis"
+      ],
+      "related_symptom_ids": [
+        "sym.fever",
+        "sym.headache",
+        "sym.morning_stiffness",
+        "sym.polyarthralgia"
+      ],
+      "clinical_safety_referral_zh": "50 歲以上新發單側頭痛／咀嚼跛行／視力模糊（GCA）或急性發燒背痛／關節紅腫熱痛須緊急轉診醫療並檢測 ESR/CRP 與進一步影像／關節抽液，切勿等待結果而延誤急症轉送。",
+      "clinical_safety_referral_en": "Age >50 with new headache/jaw claudication/vision change (GCA) or febrile spine/joint pain requires urgent medical evaluation without delaying emergency referral for lab results.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "BIO III.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_gca_septic_arthritis_screen"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — CRP Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
+        "MedlinePlus Lab Tests — ESR Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/erythrocyte-sedimentation-rate-esr/"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.08_cardiac_coag",
+      "family_en": "Cardiac Biomarkers & Coagulation Panel",
+      "family_zh": "心臟生物標記與凝血功能檢查（Troponin、BNP/NT-proBNP、PT/INR、aPTT）",
+      "abbreviations": [
+        "hs-cTnI/T",
+        "BNP",
+        "NT-proBNP",
+        "PT",
+        "INR",
+        "aPTT"
+      ],
+      "specimen": "Plasma/serum (troponin, BNP); Citrated blue-top plasma (PT/INR, aPTT)",
+      "standard_units": "hs-Troponin: ng/L; BNP/NT-proBNP: pg/mL; PT/aPTT: seconds; INR: dimensionless ratio",
+      "physiology_pathology_zh": "心肌旋轉蛋白（Troponin I/T）為心肌細胞損傷高度特異標記；BNP/NT-proBNP 於心室壁牽張負荷上升時分泌，輔助評估急性呼吸困難是否源自心臟衰竭；PT/INR 評估外在與共同凝血路徑（標準化監測 **warfarin** 抗凝強度），aPTT 評估內在與共同凝血路徑（監測未分餾肝素 UFH 與篩檢凝血因子缺乏）。",
+      "physiology_pathology_en": "Cardiac troponin I/T is highly specific for cardiomyocyte injury; BNP/NT-proBNP rises with ventricular wall stretch to aid dyspnea/heart-failure evaluation; PT/INR assesses extrinsic/common coagulation pathways (standardized for **warfarin** monitoring), while aPTT evaluates intrinsic/common pathways (unfractionated heparin monitoring and factor deficiency screening).",
+      "elevated_causes_zh": "Troponin 升高：急性心肌梗塞（ACS）、心肌炎、肺栓塞、敗血症、重度腎衰或嚴重心搏過速。BNP/NT-proBNP 升高：心臟衰竭、肺栓塞、肺高壓、腎功能衰退。PT/INR 延長：warfarin、維生素 K 缺乏、肝衰竭、DIC。aPTT 延長：未分餾肝素、血友病、抗磷脂抗體。",
+      "elevated_causes_en": "High troponin: acute MI (ACS), myocarditis, PE, sepsis, advanced CKD, severe tachyarrhythmia. High BNP/NT-proBNP: heart failure, PE, pulmonary hypertension, CKD. Prolonged PT/INR: warfarin, vitamin K deficiency, liver failure, DIC. Prolonged aPTT: UFH, hemophilia, lupus anticoagulant.",
+      "decreased_causes_zh": "BNP 在肥胖病人可能相對偏低；凝血時間偏短一般不單獨代表血栓診斷。",
+      "decreased_causes_en": "Obesity can blunt BNP elevation in heart failure; shortened clotting times do not independently diagnose thrombosis.",
+      "reference_range_caveat_zh": "**關鍵藥理與急症規範**：(1) **PT/INR 僅用於監測 warfarin，絕非 DOACs（apixaban、rivaroxaban、dabigatran）或低分子量肝素（enoxaparin）之常規監測工具**（DOACs 可使 INR 正常或不可預測輕升，切勿誤以為安全無出血風險）；(2) 單次初期正常 troponin 不能排除剛發作之 ACS，須依急診序列複驗看動態上升／下降趨勢。",
+      "reference_range_caveat_en": "**Critical pharmacology & emergency guardrails**: (1) **PT/INR monitors warfarin, NOT DOACs (apixaban, rivaroxaban, dabigatran) or LMWH (enoxaparin)**—a normal INR on a DOAC NEVER implies absence of bleeding risk; (2) a single early normal troponin cannot exclude acute ACS (serial delta trend required).",
+      "limitations_confounders_zh": "心肌旋轉蛋白升高代表心肌損傷但非全等於斑塊破裂梗塞（須配合 ECG 與症狀區分 Type 1 vs Type 2 MI 或非缺血損傷）；CKD 與高齡可墊高基準 troponin 與 NT-proBNP；服用 warfarin 病人若併用活血化瘀或影響 CYP2C9／維生素 K 之草藥／食物可能大幅波動 INR。",
+      "limitations_confounders_en": "Troponin elevation indicates myocardial injury, not automatically plaque-rupture MI (correlate with ECG/symptoms); CKD and older age elevate baseline troponin and NT-proBNP; warfarin INR is highly sensitive to dietary vitamin K shifts and CYP2C9/bleeding herb-drug interactions.",
+      "related_condition_ids": [
+        "cond.acute_coronary_syndrome",
+        "cond.heart_failure",
+        "cond.pulmonary_embolism",
+        "cond.deep_vein_thrombosis"
+      ],
+      "related_symptom_ids": [
+        "sym.chest_pain",
+        "sym.shortness_of_breath",
+        "sym.spontaneous_bruising",
+        "sym.orthopnea"
+      ],
+      "clinical_safety_referral_zh": "門診遇服用 warfarin 病人須確認近期 INR 穩定於治療窗內（INR 顯著過高或出現異常瘀青／血尿／黑便／牙齦不止血時避免進針並轉診原開藥醫師）；任何疑似 ACS 或急性肺水腫立即 911。",
+      "clinical_safety_referral_en": "Verify stable therapeutic INR in warfarin patients and withhold needling/refer to the prescriber if INR is supratherapeutic or abnormal bleeding occurs; activate 911 immediately for suspected ACS or acute pulmonary edema.",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.B.2",
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "BIO III.2",
+          "ACPL II.2"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_acs_anticoagulation_bleeding"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — Troponin Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/troponin-test/",
+        "MedlinePlus Lab Tests — BNP/NT-proBNP (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/natriuretic-peptide-tests-bnp-nt-probnp/",
+        "MedlinePlus Lab Tests — PT/INR (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/",
+        "MedlinePlus Lab Tests — PTT Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/partial-thromboplastin-time-ptt-test/"
+      ]
+    },
+    {
+      "staged_id": "swcs3_lab_family.09_reproductive",
+      "family_en": "Reproductive & Pregnancy Diagnostics",
+      "family_zh": "生殖內分泌與妊娠檢測（hCG、FSH/LH、雌二醇、黃體素、泌乳素、AMH）",
+      "abbreviations": [
+        "β-hCG",
+        "FSH",
+        "LH",
+        "E2",
+        "P4",
+        "PRL",
+        "AMH"
+      ],
+      "specimen": "Urine or serum (β-hCG); Timed cycle-day serum (FSH/LH/E2/P4/PRL/AMH)",
+      "standard_units": "β-hCG: mIU/mL; FSH/LH: mIU/mL; E2: pg/mL; P4: ng/mL; PRL: ng/mL; AMH: ng/mL",
+      "physiology_pathology_zh": "人絨毛膜促性腺激素（β-hCG）由著床滋養層分泌以確認妊娠；早卵泡期（第 2–4 天）FSH/E2 與 AMH 評估卵巢儲備；LH 峰觸發排卵；黃體中期黃體素（P4）確認排卵發生；泌乳素（PRL）與 TSH 排查無排卵與閉經原因。",
+      "physiology_pathology_en": "Beta-hCG secreted by implanting trophoblast confirms pregnancy; early follicular (cycle day 2–4) FSH/estradiol and AMH gauge ovarian reserve; LH surge triggers ovulation; mid-luteal progesterone confirms ovulation; prolactin and TSH screen secondary causes of anovulation/amenorrhea.",
+      "elevated_causes_zh": "β-hCG 陽性：正常宮內妊娠、子宮外孕、妊娠滋養細胞疾病（葡萄胎）或罕見生殖細胞腫瘤。高 FSH／低 E2：停經或早發性卵巢功能不全。高 PRL：泌乳素瘤、甲低、抗精神病藥／metoclopramide。",
+      "elevated_causes_en": "Positive β-hCG: intrauterine pregnancy, ectopic pregnancy, gestational trophoblastic disease, or rare germ-cell tumors. High FSH/low E2: menopause or primary ovarian insufficiency. High PRL: prolactinoma, hypothyroidism, dopamine-antagonist drugs.",
+      "decreased_causes_zh": "低 FSH/LH 與低 E2：功能性下視丘閉經或垂體功能低下。低 AMH：卵巢儲備下降（注意低 AMH 不等同零自然受孕能力）。低黃體期 P4：無排卵。",
+      "decreased_causes_en": "Low FSH/LH and E2: functional hypothalamic amenorrhea or hypopituitarism. Low AMH: diminished ovarian reserve (does NOT independently predict inability to conceive spontaneously). Low mid-luteal P4: anovulation.",
+      "reference_range_caveat_zh": "**週期時相高度依賴**：FSH、LH、E2 與 P4 參考區間依卵泡期、排卵期、黃體期、停經或妊娠階段劇烈變動，脫離月經週期天數與實驗室區間即無法判讀；單次尿液 β-hCG 無法區分正常宮內孕與子宮外孕（須序列定量血清 β-hCG 與陰道超音波）。",
+      "reference_range_caveat_en": "**Strictly cycle-phase dependent**: FSH, LH, E2, and P4 reference intervals shift dramatically across follicular, ovulatory, luteal, pregnant, and postmenopausal states—uninterpretable without cycle timing. A positive urine hCG cannot localize intrauterine vs ectopic pregnancy (requires serial quantitative serum β-hCG and ultrasound).",
+      "limitations_confounders_zh": "驗孕過早（著床前）可呈假陰性；稀釋尿液降低尿檢敏感度；外源性 hCG 破卵針（IVF/IUI 週期）在注射後約 10–14 天內可致假陽性驗孕；壓力、乳頭刺激或抽血緊張可輕度拉高泌乳素。",
+      "limitations_confounders_en": "Testing too early or with dilute urine risks false-negative hCG; exogenous hCG trigger shots in IVF/IUI produce false-positive pregnancy tests for ~10–14 days; stress or recent breast stimulation transiently elevates prolactin.",
+      "related_condition_ids": [
+        "cond.female_infertility",
+        "cond.anovulation",
+        "cond.unexplained_infertility",
+        "cond.male_infertility"
+      ],
+      "related_symptom_ids": [
+        "sym.amenorrhea",
+        "sym.irregular_menses",
+        "sym.galactorrhea",
+        "sym.heavy_menstrual_bleeding"
+      ],
+      "clinical_safety_referral_zh": "育齡期女性伴停經／異常出血合併下腹劇痛、肩尖轉移痛或頭暈休克，一律優先立即急診排除**子宮外孕破裂**！確診或疑似妊娠期所有針灸（避開妊娠禁忌穴與下腹腰薦深刺）與西藥／中藥（依 FDA PLLR 敘述標籤 S17，廢除舊 A/B/C/D/X 字母分類）皆須嚴守妊娠安全規範。",
+      "clinical_safety_referral_en": "Reproductive-age patients with missed/abnormal bleeding plus severe abdominal pain, shoulder-tip pain, or dizziness require immediate ED evaluation to exclude **ruptured ectopic pregnancy**! Confirmed/possible pregnancy mandates pregnancy-safe needling and FDA PLLR narrative medication safety evaluation (S17, never legacy A/B/C/D/X letters).",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.B.2",
+          "BIO II.C.3",
+          "BIO II.C.4",
+          "BIO III.2",
+          "ACPL II.2",
+          "ACPL IV.A.1"
+        ],
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_ectopic_pregnancy_pllr_safety"
+      },
+      "sources": [
+        "MedlinePlus Lab Tests — Pregnancy Test (HTTP 200, accessed 2026-12-16): https://medlineplus.gov/lab-tests/pregnancy-test/",
+        "NICHD — Infertility and Fertility (HTTP 200, accessed 2026-12-16): https://www.nichd.nih.gov/health/topics/infertility",
+        "FDA — Questions and Answers on PLLR (S17, HTTP 200, accessed 2026-12-16): https://www.fda.gov/drugs/labeling-information-drug-products/questions-and-answers-pregnancy-and-lactation-labeling-rule"
+      ]
+    }
+  ]
+}

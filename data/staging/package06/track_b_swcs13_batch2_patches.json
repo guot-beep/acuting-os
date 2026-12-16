@@ -1,0 +1,621 @@
+{
+  "pack_id": "package06_track_b_swcs13_batch2",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "6da5c167",
+  "review_status": "draft",
+  "integration_policy": "Staged review patch only; canonical data/pathology/condition_canon_shortlist.json NOT modified. Existing valid red_flags, risk_factors, and acupuncture_scope are preserved; western_pathology, western_context, sign_symptom_ids, sources, and complete per-field field_sources are deepened/populated for Claude integration after Package 05 merges.",
+  "records": [
+    {
+      "id": "cond.retinal_detachment",
+      "merge_mode": "deepen_existing_pending_review",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.2",
+          "BIO III.5"
+        ],
+        "bio_appendix_a_ref": "bp.conditions_of_the_eye",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_ocular_emergency"
+      },
+      "patch": {
+        "western_pathology_zh": "視網膜剝離是指神經感覺層視網膜自下方視網膜色素上皮（RPE）與脈絡膜血流分離，使光受器喪失營養供應並迅速走向凋亡。依機轉分為三型：裂孔性（rhegmatogenous，最常見，液化玻璃體經視網膜裂孔進入視網膜下腔）、牽引性（tractional，增殖性糖尿病視網膜病變等纖維血管膜拉扯視網膜）及滲出性／漿液性（exudative，脈絡膜腫瘤、發炎或血管病變導致液體滲漏，無視網膜裂孔）。黃斑部尚未剝離（macula-on）者及早手術預後遠優於已波及黃斑部（macula-off）者。",
+        "western_pathology_en": "Retinal detachment occurs when the neurosensory retina separates from the underlying retinal pigment epithelium (RPE) and choroidal blood supply, depriving photoreceptors of metabolic support and risking irreversible vision loss. Three mechanisms exist: rhegmatogenous (most common; liquefied vitreous enters the subretinal space through a retinal break), tractional (fibrovascular membranes, such as in proliferative diabetic retinopathy, pull the retina away), and exudative/serous (subretinal fluid accumulates from inflammation, vascular disease, or neoplasm without a retinal tear). Visual prognosis is substantially better when repaired before macular detachment (macula-on vs macula-off).",
+        "western_context_zh": "臨床表現：典型為突發大量新發飛蚊症、閃光感（photopsia）及視野周邊向中央推進之陰影或簾幕感；通常無眼痛。須強調：突發視力喪失並非只有視網膜剝離，亦須急診排除視網膜中央動脈阻塞（CRAO）、急性閉角型青光眼、玻璃體出血或腦中風。\n\n診斷評估：緊急散瞳眼底檢查為確認核心；若屈光介質混濁（如玻璃體出血）無法看清眼底，以眼部 B-mode 超音波評估，並輔以 OCT 確認黃斑部狀態。\n\n鑑別診斷：急性玻璃體後脫離（PVD，本身即高危前驅病變）、視網膜中央動脈／靜脈阻塞、玻璃體出血、急性閉角型青光眼、眼型偏頭痛及枕葉中風。\n\n轉診時效與西醫治療：屬眼科急症，新發閃光／飛蚊／視野簾幕應當日緊急轉診眼科或急診。裂孔尚未剝離可行雷射光凝或冷凍固定術；已剝離者依型別採氣體視網膜固定術、鞏膜扣壓術或玻璃體切除術。",
+        "western_context_en": "Clinical presentation: Classic symptoms are sudden new floaters, flashes of light (photopsia), and a progressive peripheral shadow or curtain across the visual field, typically painless. Critically, sudden vision loss is not synonymous with retinal detachment alone and also requires urgent exclusion of central retinal artery occlusion, acute angle-closure glaucoma, vitreous hemorrhage, or stroke.\n\nDiagnostic workup: Urgent dilated fundoscopic examination is essential; ocular B-scan ultrasound evaluates the retina when vitreous hemorrhage obscures the view, and OCT assesses macular involvement.\n\nDifferential diagnosis: Acute posterior vitreous detachment (PVD, also a major precursor), retinal vascular occlusion, vitreous hemorrhage, acute angle-closure glaucoma, ocular migraine, and occipital stroke.\n\nReferral timing & Western management: Same-day emergency ophthalmic/ED referral is required for acute flashes, floaters, or visual curtain. Retinal tears may be sealed with laser photocoagulation or cryopexy; detachments require pneumatic retinopexy, scleral buckle, or vitrectomy depending on etiology.",
+        "sign_symptom_ids_add": [
+          "sym.blurred_vision"
+        ],
+        "sources_add": [
+          "NEI — Retinal Detachment: https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment",
+          "StatPearls (2024) — Exudative Retinal Detachment: https://pubmed.ncbi.nlm.nih.gov/36944005/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "summary_en": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "western_pathology_zh": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)",
+            "StatPearls PMID 36944005 (2024)"
+          ],
+          "western_pathology_en": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)",
+            "StatPearls PMID 36944005 (2024)"
+          ],
+          "western_context_zh": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "western_context_en": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "etiology_zh": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "etiology_en": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "risk_factors_zh": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "risk_factors_en": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "red_flags_zh": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "red_flags_en": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "acupuncture_scope_zh": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "acupuncture_scope_en": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ],
+          "sign_symptom_ids": [
+            "NEI — Retinal Detachment (accessed 2026-12-16)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cond.acute_angle_closure_glaucoma",
+      "merge_mode": "deepen_existing_pending_review",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.2",
+          "BIO III.5"
+        ],
+        "bio_appendix_a_ref": "bp.conditions_of_the_eye",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_ocular_emergency"
+      },
+      "patch": {
+        "western_pathology_zh": "急性閉角型青光眼最常因瞳孔阻滯（pupillary block）使後房房水無法順暢流向前房，推擠周邊虹膜向前膨隆並堵塞前房角小樑網（trabecular meshwork），導致房水排出驟停、眼內壓（IOP）於數小時內急遽飆升。極高眼壓引發角膜內皮泵負荷過度造成角膜水腫（虹視／視力模糊），並壓迫視神經盤與視網膜血管，若未緊急降壓將造成不可逆視神經萎縮與永久失明。",
+        "western_pathology_en": "Acute angle-closure glaucoma most commonly results from pupillary block impeding aqueous humor flow from the posterior to anterior chamber, bowing the peripheral iris forward to occlude the trabecular meshwork. Rapidly escalating intraocular pressure (IOP) causes corneal edema (halos around lights and blurred vision) and compresses optic nerve head fibers and vasculature, leading to irreversible optic neuropathy and permanent blindness without emergency decompression.",
+        "western_context_zh": "臨床表現：突發劇烈單側眼痛與同側前額頭痛、明顯結膜充血紅眼、視力模糊、看燈光周圍出現彩虹暈環，常伴隨噁心與嘔吐（易被誤認為偏頭痛或腸胃急症）。理學檢查可見角膜混濁、瞳孔中度散大且對光反應遲鈍或固定、眼球觸診如石硬；床邊手電筒陰影測試（eclipse sign）僅為歷史篩檢線索，絕不可單獨確診或排除。\n\n診斷評估：由眼科緊急執行眼壓測量（tonometry）、裂隙燈檢查及前房角鏡（gonioscopy）。\n\n鑑別診斷：前葡萄膜炎（虹彩炎）、角膜潰瘍／感染性角膜炎、鞏膜炎、叢發性頭痛或偏頭痛、蜘蛛膜下腔出血及眼眶蜂窩性組織炎。\n\n轉診時效與西醫治療：屬眼科最高級別急症，立即送急診或緊急眼科。先以局部／全身降眼壓藥（乙型阻斷劑、α2 致效劑、碳酸酐酶抑制劑、滲透性降壓劑及縮瞳劑）迅速降壓，角膜清澈後施行雷射周邊虹膜切開術（LPI）建立替代引流通道，並常評估對側眼預防性處置。",
+        "western_context_en": "Clinical presentation: Abrupt severe unilateral eye pain and ipsilateral frontal headache, conjunctival redness, blurred vision, halos around lights, and frequent nausea/vomiting (which can mimic migraine or GI illness). Exam typically reveals a hazy cornea, fixed mid-dilated pupil, and rock-hard globe; bedside penlight eclipse sign is only a historical screening cue and cannot confirm or exclude angle closure.\n\nDiagnostic workup: Emergent ophthalmology assessment with tonometry, slit-lamp biomicroscopy, and gonioscopy.\n\nDifferential diagnosis: Anterior uveitis, infectious keratitis/corneal ulcer, scleritis, cluster headache or migraine, subarachnoid hemorrhage, and orbital cellulitis.\n\nReferral timing & Western management: Immediate emergency/ophthalmic referral. Initial medical therapy lowers IOP acutely (topical/systemic carbonic anhydrase inhibitors, beta-blockers, alpha-agonists, hyperosmotics, and miotics once IOP begins falling), followed by definitive laser peripheral iridotomy (LPI) and evaluation of the fellow eye.",
+        "sign_symptom_ids_add": [
+          "sym.blurred_vision",
+          "sym.headache",
+          "sym.nausea",
+          "sym.vomiting"
+        ],
+        "sources_add": [
+          "NEI — Glaucoma: https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma",
+          "StatPearls (Khazaeni B & Khazaeni L, 2026) — Acute Angle-Closure Glaucoma: https://pubmed.ncbi.nlm.nih.gov/28613607/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "summary_en": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "western_pathology_zh": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "western_pathology_en": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "western_context_zh": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "western_context_en": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "risk_factors_zh": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "risk_factors_en": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "red_flags_zh": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "red_flags_en": [
+            "NEI — Glaucoma (accessed 2026-12-16)",
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "acupuncture_scope_zh": [
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "acupuncture_scope_en": [
+            "StatPearls PMID 28613607 (2026)"
+          ],
+          "sign_symptom_ids": [
+            "StatPearls PMID 28613607 (2026)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cond.pneumonia",
+      "merge_mode": "deepen_existing_pending_review",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.2",
+          "BIO III.5"
+        ],
+        "bio_appendix_a_ref": "bp.respiratory_tract_infections",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_respiratory_sepsis_triage"
+      },
+      "patch": {
+        "western_pathology_zh": "肺炎是下呼吸道肺實質（肺泡與終末細支氣管）受細菌（如肺炎鏈球菌、非典型菌 Mycoplasma/Legionella）、病毒（流感、RSV、SARS-CoV-2）或黴菌侵犯所引發的急性感染發炎。當宿主黏膜纖毛清除與肺泡巨噬細胞防禦失守，大量嗜中性球、纖維素與滲出液充填肺泡腔造成實變（consolidation），導致通氣／灌流（V/Q）失衡、低血氧及肺順應性下降；重症可併發胸腔積液／膿胸、菌血症、敗血性休克或急性呼吸窘迫症候群（ARDS）。",
+        "western_pathology_en": "Pneumonia is an acute infection of the lung parenchyma caused by bacteria (such as Streptococcus pneumoniae or atypical pathogens), viruses (influenza, RSV, SARS-CoV-2), or fungi. When mucociliary and alveolar macrophage defenses are overwhelmed, inflammatory exudate, neutrophils, and fibrin fill alveolar spaces (consolidation), impairing gas exchange via ventilation-perfusion mismatch and shunting. Severe disease can progress to parapneumonic effusion/empyema, bacteremia, septic shock, or acute respiratory distress syndrome (ARDS).",
+        "western_context_zh": "臨床表現：常見發燒、寒顫、咳嗽（伴膿痰或乾咳）、呼吸急促、肋膜性胸痛及疲倦；高齡或免疫低下病人可能無明顯發燒，反而以意識混亂、跌倒或食慾不振呈現。肺部理學檢查可見叩診濁音、觸覺震顫增強、爆裂音（crackles）或支氣管呼吸音，但聽診正常不能單獨排除早期肺炎。\n\n診斷評估：胸部 X 光確認新發肺浸潤影為診斷關鍵，輔以脈搏血氧飽和度、全血球計數、基礎代謝與發炎指標，住院或重症個案採痰液／血液培養與病毒分子檢測，並以 CURB-65 或 PSI 評估嚴重度與住院需求。\n\n鑑別診斷：急性支氣管炎、心臟衰竭併肺水腫、肺栓塞、氣喘／COPD 急性惡化、肺結核及肺癌併阻塞性肺炎。\n\n轉診時效與西醫治療：出現低血氧、呼吸窘迫、低血壓、意識改變或高齡高風險者立即轉急診；穩定門診病人須儘速由西醫評估並依病原／嚴重度給予實證抗生素或抗病毒治療與支持照護。",
+        "western_context_en": "Clinical presentation: Fever, chills, productive or dry cough, dyspnea, pleuritic chest pain, and fatigue; older or immunocompromised adults may present atypically with confusion or functional decline without fever. Exam may show dullness to percussion, increased tactile fremitus, crackles, or bronchial breath sounds, though clear auscultation does not exclude early pneumonia.\n\nDiagnostic workup: Chest radiography confirming a new pulmonary infiltrate anchors diagnosis, paired with pulse oximetry, CBC/BMP, severity scoring (e.g., CURB-65), and microbiologic testing (blood/sputum cultures, respiratory viral PCR) when hospitalized or severe.\n\nDifferential diagnosis: Acute bronchitis, decompensated heart failure/pulmonary edema, pulmonary embolism, asthma or COPD exacerbation, tuberculosis, and post-obstructive malignancy.\n\nReferral timing & Western management: Immediate emergency referral for hypoxia, severe dyspnea, hypotension, or confusion; prompt medical evaluation for all suspected cases to initiate guideline-directed antimicrobial/antiviral therapy and oxygenation support.",
+        "sign_symptom_ids_add": [
+          "sym.cough",
+          "sym.fever",
+          "sym.shortness_of_breath",
+          "sym.fatigue",
+          "sym.chills",
+          "sym.chest_pain"
+        ],
+        "sources_add": [
+          "NHLBI — Pneumonia: https://www.nhlbi.nih.gov/health/pneumonia",
+          "StatPearls (Regunath H & Oba Y, 2026) — Community-Acquired Pneumonia: https://pubmed.ncbi.nlm.nih.gov/28613500/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "summary_en": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "western_pathology_zh": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "western_pathology_en": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "western_context_zh": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "western_context_en": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "etiology_zh": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "etiology_en": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "risk_factors_zh": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "risk_factors_en": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "red_flags_zh": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "red_flags_en": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "acupuncture_scope_zh": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "acupuncture_scope_en": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)",
+            "StatPearls PMID 28613500 (2026)"
+          ],
+          "sign_symptom_ids": [
+            "NHLBI — Pneumonia (accessed 2026-12-16)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cond.pyelonephritis",
+      "merge_mode": "deepen_existing_pending_review",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.2",
+          "BIO III.5"
+        ],
+        "bio_appendix_a_ref": "bp.infections",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "high_sepsis_pregnancy_triage"
+      },
+      "patch": {
+        "western_pathology_zh": "急性腎盂腎炎是累及腎盂、腎盞與腎間質實質的上泌尿道細菌感染，最常源於大腸桿菌（E. coli）等腸道革蘭氏陰性桿菌由下泌尿道上行侵入，少數經血行播散。細菌黏附腎小管上皮並誘發劇烈急性化膿性間質發炎與組織水腫，若併發尿路阻塞（結石、攝護腺肥大或妊娠輸尿管受壓），腎盂壓力升高會加速細菌進入血流引發尿源性敗血症（urosepsis）、腎膿瘍或氣腫性腎盂腎炎。",
+        "western_pathology_en": "Acute pyelonephritis is an upper urinary tract bacterial infection involving the renal pelvis, calyces, and tubulointerstitial parenchyma, most commonly caused by ascending Escherichia coli or other gram-negative uropathogens (less often hematogenous spread). Bacterial adherence triggers intense neutrophilic interstitial inflammation and renal edema; concurrent urinary obstruction (stones, BPH, or pregnancy) accelerates progression to urosepsis, renal abscess, or emphysematous pyelonephritis.",
+        "western_context_zh": "臨床表現：典型為發燒、寒顫、單側或雙側側腹／肋脊角痛（CVA 叩痛陽性）、噁心嘔吐，常伴或不伴排尿灼痛、頻尿、急尿或混濁血尿；高齡者可能缺乏典型腰痛而僅見譫妄或低血壓。\n\n診斷評估：尿液常規分析（白血球酯酶、亞硝酸鹽、膿尿與白血球圓柱）與給藥前尿液細菌培養及藥敏試驗為標準核心；合併高燒、嘔吐、結石疑慮、糖尿病、懷孕或治療 48–72 小時未改善者加做血液培養、腎功能／電解質及腎臟超音波或 CT 排除阻塞性腎水腫與膿瘍。\n\n鑑別診斷：單純性膀胱炎（無發燒與側腹痛）、輸尿管結石腎絞痛（注意兩者可並存且屬急症）、骨盆腔發炎、闌尾炎、急性膽囊炎、下葉肺炎及機械性下背痛。\n\n轉診時效與西醫治療：疑似敗血症、妊娠期、尿路阻塞／結石、無法口服水分或免疫低下者須立即急診住院靜脈抗生素與減壓引流；單純穩定門診個案亦須當日緊急由西醫啟動目標抗生素治療。",
+        "western_context_en": "Clinical presentation: Fever, chills, flank or costovertebral angle (CVA) pain/tenderness, and nausea/vomiting, with or without lower urinary symptoms (dysuria, urgency, frequency, hematuria); older adults may present primarily with confusion or hemodynamic instability.\n\nDiagnostic workup: Urinalysis (pyuria, leukocyte esterase, nitrites, white blood cell casts) plus pre-antibiotic urine culture and susceptibility testing; obtain blood cultures, serum creatinine/electrolytes, and renal ultrasound or CT when obstruction, stones, pregnancy, diabetes, sepsis, or treatment failure is suspected.\n\nDifferential diagnosis: Uncomplicated cystitis, nephrolithiasis (which can coexist as an obstructed infected stone emergency), pelvic inflammatory disease, appendicitis, cholecystitis, lower-lobe pneumonia, and musculoskeletal low back pain.\n\nReferral timing & Western management: Immediate emergency referral for sepsis, pregnancy, suspected obstruction, persistent vomiting, or immunocompromise; same-day urgent medical evaluation and targeted antibiotic therapy for all suspected acute cases.",
+        "sign_symptom_ids_add": [
+          "sym.fever",
+          "sym.low_back_pain",
+          "sym.nausea",
+          "sym.vomiting",
+          "sym.urinary_urgency",
+          "sym.chills",
+          "sym.dysuria"
+        ],
+        "sources_add": [
+          "NIDDK — Kidney Infection (Pyelonephritis): https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis",
+          "StatPearls (Belyayeva M et al., 2024) — Acute Pyelonephritis: https://pubmed.ncbi.nlm.nih.gov/30137822/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "summary_en": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "western_pathology_zh": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "western_pathology_en": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "western_context_zh": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "western_context_en": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "etiology_zh": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "etiology_en": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "risk_factors_zh": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "risk_factors_en": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "red_flags_zh": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "red_flags_en": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "acupuncture_scope_zh": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "acupuncture_scope_en": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)",
+            "StatPearls PMID 30137822 (2024)"
+          ],
+          "sign_symptom_ids": [
+            "NIDDK — Kidney Infection (accessed 2026-12-16)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cond.appendicitis",
+      "merge_mode": "deepen_existing_pending_review",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.2",
+          "BIO III.5"
+        ],
+        "bio_appendix_a_ref": "bp.appendicitis",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "critical_surgical_emergency"
+      },
+      "patch": {
+        "western_pathology_zh": "急性闌尾炎多由糞石（fecalith）、淋巴濾泡增生、異物或腫瘤阻塞盲腸端闌尾管腔起始。管腔持續分泌黏液使腔內壓力急升，先阻斷靜脈與淋巴回流引發黏膜水腫及內臟痛（臍周模糊痛），繼而細菌大量增殖侵犯全層管壁並波及壁層腹膜（轉移至右下腹定位痛）。若動脈灌流受阻，管壁於 24–72 小時內進展至壞疽與穿孔，造成局部膿瘍或瀰漫性化膿性腹膜炎與敗血症。",
+        "western_pathology_en": "Acute appendicitis typically begins with appendiceal luminal obstruction by a fecalith, lymphoid hyperplasia, foreign body, or neoplasm. Ongoing mucosal secretion elevates intraluminal pressure, impairing venous/lymphatic outflow (producing visceral periumbilical pain) and promoting bacterial invasion across the appendiceal wall onto the parietal peritoneum (migrating to focal right lower quadrant pain). Compromised arterial perfusion leads to transmural ischemia, gangrene, and perforation with abscess or diffuse peritonitis/sepsis.",
+        "western_context_zh": "臨床表現：經典病程為臍周隱痛於數小時至一日內轉移並定位至右下腹（McBurney 點），伴食慾喪失、噁心嘔吐、低度發燒及腹膜刺激徵象（反彈痛、肌衛、Rovsing／psoas／obturator 徵象）；妊娠期因盲腸上移、盲腸後位闌尾或高齡病人表現常不典型。\n\n診斷評估：由急診與外科結合臨床評分、全血球計數、尿液檢查、生育年齡女性必做驗孕（排除子宮外孕），並依年齡與懷孕狀態選擇腹部電腦斷層（成人首選）或超音波／MRI（兒童與孕婦）。\n\n鑑別診斷：子宮外孕、卵巢扭轉、骨盆腔發炎、右側輸尿管結石、克隆氏症迴腸炎、美克爾憩室炎、右側憩室炎、腸系膜淋巴結炎及急性腸胃炎。\n\n轉診時效與西醫治療：疑似急性闌尾炎一律立即轉急診外科評估（禁食、靜脈輸液、抗生素）；多數採腹腔鏡闌尾切除術，特定經影像證實之單純未穿孔成人個案可由外科評估抗生素治療策略。",
+        "western_context_en": "Clinical presentation: Classic progression from vague periumbilical pain migrating to focal right lower quadrant (McBurney point) tenderness with anorexia, nausea/vomiting, low-grade fever, and peritoneal signs (guarding, rebound, Rovsing/psoas/obturator signs); presentations may be atypical in pregnancy (superiorly displaced appendix), retrocecal location, or older adults.\n\nDiagnostic workup: Emergency surgical evaluation combining clinical exam, CBC, urinalysis, mandatory pregnancy testing in patients of childbearing potential (to exclude ectopic pregnancy), and CT abdomen/pelvis (adults) or ultrasound/MRI (children and pregnant patients).\n\nDifferential diagnosis: Ectopic pregnancy, ovarian torsion, pelvic inflammatory disease, right ureterolithiasis, Crohn ileitis, Meckel diverticulitis, mesenteric adenitis, and acute gastroenteritis.\n\nReferral timing & Western management: Immediate emergency/surgical referral for all suspected cases (NPO, IV fluids, antibiotics); standard definitive management is laparoscopic appendectomy, with clinician-selected nonoperative antibiotic protocols considered only in verified uncomplicated adult cases.",
+        "sign_symptom_ids_add": [
+          "sym.abdominal_pain",
+          "sym.nausea",
+          "sym.vomiting",
+          "sym.fever",
+          "sym.poor_appetite"
+        ],
+        "sources_add": [
+          "NIDDK — Appendicitis: https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis",
+          "StatPearls (2026) — Appendicitis in Pregnancy: https://pubmed.ncbi.nlm.nih.gov/31869106/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "summary_en": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "western_pathology_zh": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "western_pathology_en": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "western_context_zh": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)",
+            "StatPearls PMID 31869106 (2026)"
+          ],
+          "western_context_en": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)",
+            "StatPearls PMID 31869106 (2026)"
+          ],
+          "etiology_zh": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "etiology_en": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "risk_factors_zh": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "risk_factors_en": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "red_flags_zh": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)",
+            "StatPearls PMID 31869106 (2026)"
+          ],
+          "red_flags_en": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)",
+            "StatPearls PMID 31869106 (2026)"
+          ],
+          "acupuncture_scope_zh": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "acupuncture_scope_en": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ],
+          "sign_symptom_ids": [
+            "NIDDK — Appendicitis (accessed 2026-12-16)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cond.otitis_media",
+      "merge_mode": "deepen_existing_pending_review",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.4"
+        ],
+        "bio_appendix_a_ref": "bp.conditions_of_the_ear",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "moderate_complication_screen"
+      },
+      "patch": {
+        "western_pathology_zh": "急性中耳炎（AOM）多繼發於病毒性上呼吸道感染造成的耳咽管黏膜水腫與功能障礙，使中耳腔產生負壓、積液滯留並使鼻咽部病原（肺炎鏈球菌、未分型流感嗜血桿菌、卡他莫拉菌或呼吸道病毒）得以移生繁殖，引起化膿性中耳發炎、鼓膜膨隆充血、耳痛與傳導性聽力減退。少數未控感染可擴散至乳突氣室（急性乳突炎）、顏面神經管（CN VII 麻痺）或顱內（腦膜炎、腦膿瘍）。須與無急性感染發炎徵象之漿液性中耳積液（OME）區分。",
+        "western_pathology_en": "Acute otitis media (AOM) typically follows viral upper respiratory infection causing Eustachian tube mucosal edema and dysfunction, which creates negative middle-ear pressure, effusion stasis, and microbial colonization by nasopharyngeal bacteria (Streptococcus pneumoniae, nontypeable Haemophilus influenzae, Moraxella catarrhalis) or viruses. Purulent middle-ear inflammation produces tympanic membrane bulging, erythema, otalgia, and conductive hearing loss; rare complications include mastoiditis, CN VII palsy, or intracranial spread. Distinct from otitis media with effusion (OME), which lacks acute inflammatory signs.",
+        "western_context_zh": "臨床表現：耳痛（兒童常見拉扯耳朵、煩躁夜哭）、發燒、耳悶塞感與傳導性聽力模糊；若鼓膜自發穿孔可見膿血性耳漏並伴疼痛驟減。\n\n診斷評估：以耳鏡（必要時氣動耳鏡）見中度至重度鼓膜膨隆、活動度受限或新發非外耳炎性耳漏為關鍵；單憑外耳道壓痛（耳屏壓痛較指向外耳炎）不能區分中耳與外耳感染。\n\n鑑別診斷：急性外耳炎（游泳耳，伴明顯牽拉耳廓／按壓耳屏痛）、漿液性中耳積液（OME）、急性乳突炎（耳後紅腫壓痛、耳廓外推）、顳顎關節障礙或咽部轉移痛、以及突發性感音神經性聽損。\n\n轉診時效與西醫治療：耳後紅腫壓痛、高燒劇烈頭痛、頸僵、面癱、眩暈或突發感音性聽損須緊急／急診轉介；一般個案由醫師處方止痛藥並依年齡與嚴重度決定立即抗生素或短期密切觀察。",
+        "western_context_en": "Clinical presentation: Otalgia (ear tugging or irritability in young children), fever, aural fullness, and muffled conductive hearing; spontaneous tympanic membrane perforation produces otorrhea with abrupt pain relief.\n\nDiagnostic workup: Pneumatic otoscopy demonstrating moderate-to-severe tympanic membrane bulging, reduced mobility, or new-onset non-otitis-externa otorrhea; tragal tenderness instead favors otitis externa.\n\nDifferential diagnosis: Acute otitis externa, otitis media with effusion (OME), acute mastoiditis (postauricular erythema/tenderness/protruding pinna), referred TMJ/pharyngeal pain, and sudden sensorineural hearing loss.\n\nReferral timing & Western management: Urgent/emergency referral for postauricular swelling, severe headache/neurologic signs, facial weakness, vertigo, or sudden sensorineural loss; medical management prioritizes analgesia and age/severity-guided antibiotic therapy vs watchful waiting.",
+        "sign_symptom_ids_add": [
+          "sym.fever",
+          "sym.hearing_loss"
+        ],
+        "sources_add": [
+          "MedlinePlus — Ear Infections: https://medlineplus.gov/earinfections.html",
+          "NIDCD — Ear Infections in Children: https://www.nidcd.nih.gov/health/ear-infections-children",
+          "StatPearls (Danishyar A & Ashurst JV, 2026) — Acute Otitis Media: https://pubmed.ncbi.nlm.nih.gov/29262176/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "summary_en": [
+            "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "western_pathology_zh": [
+            "NIDCD — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "western_pathology_en": [
+            "NIDCD — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "western_context_zh": [
+            "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "western_context_en": [
+            "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "risk_factors_zh": [
+            "NIDCD — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "risk_factors_en": [
+            "NIDCD — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "red_flags_zh": [
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "red_flags_en": [
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "acupuncture_scope_zh": [
+            "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "acupuncture_scope_en": [
+            "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ],
+          "sign_symptom_ids": [
+            "MedlinePlus — Ear Infections (accessed 2026-12-16)",
+            "StatPearls PMID 29262176 (2026)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cond.acute_bacterial_sinusitis",
+      "merge_mode": "deepen_existing_pending_review",
+      "board_mapping": {
+        "exam": "BIO",
+        "official_locators": [
+          "BIO I.A.3",
+          "BIO III.4"
+        ],
+        "bio_appendix_a_ref": "bp.conditions_of_the_nose_and_throat",
+        "outline_version": "2026-09-01",
+        "clinical_safety_priority": "moderate_orbital_intracranial_screen"
+      },
+      "patch": {
+        "western_pathology_zh": "急性鼻竇炎絕大多數原發於病毒性上呼吸道感染；僅少部分因鼻竇開口（ostiomeatal complex）黏膜水腫與纖毛清除受損造成分泌物長期滯留，進而繼發細菌感染（以肺炎鏈球菌、流感嗜血桿菌及卡他莫拉菌為主）。化膿性滲出增加鼻竇腔內壓力並引發臉頰／前額脹痛與膿性鼻涕；罕見但危險的併發症包括感染穿透篩竇紙板或額竇壁導致眼眶蜂窩性組織炎、眼眶膿瘍、海綿竇血栓或腦膜炎。",
+        "western_pathology_en": "Most acute rhinosinusitis is viral; acute bacterial rhinosinusitis (ABRS) develops in a minority of cases when mucosal edema and impaired mucociliary clearance obstruct the ostiomeatal complex, causing mucus stasis and secondary bacterial overgrowth (primarily Streptococcus pneumoniae, Haemophilus influenzae, and Moraxella catarrhalis). Purulent pressure produces facial fullness and discharge; rare serious complications arise from contiguous spread causing orbital cellulitis/abscess, cavernous sinus thrombosis, or intracranial infection.",
+        "western_context_zh": "臨床表現：鼻塞、膿性鼻分泌物、顏面壓迫脹痛（彎腰常加劇）、嗅覺減退、咳嗽及發燒。臨床上區分細菌性與單純病毒性的三大常見模式為：症狀持續 ≥10 天未見好轉、初起高燒伴膿涕與顏面痛 ≥3–4 天，或初步好轉後再度明顯惡化（double sickening）。鼻竇壓痛或透光檢查（transillumination）準確度有限，不可單憑其確診細菌感染。\n\n診斷評估：單純無併發症急性鼻竇炎以臨床病史與檢查診斷，不常規安排鼻竇 X 光或 CT；若出現眼周腫脹、複視、視力改變、劇烈頭痛、頸僵或免疫低下，立即行顯影劑 CT／MRI 評估併發症。\n\n鑑別診斷：急性病毒性上呼吸道感染、過敏性鼻炎、牙源性上頷竇炎、偏頭痛／緊張型頭痛、三叉神經痛及侵襲性黴菌性鼻竇炎（免疫低下或糖尿病酮酸中毒病人急症）。\n\n轉診時效與西醫治療：眼眶或顱內紅旗須立即急診；多數非複雜性個案由醫師視病程決定支持治療（生理食鹽水沖洗、鼻用類固醇、止痛）或目標抗生素治療。",
+        "western_context_en": "Clinical presentation: Nasal congestion, purulent nasal discharge, facial pressure/pain (often worse bending forward), hyposmia, cough, and fever. Clinical patterns favoring bacterial over viral etiology include persistent symptoms ≥10 days without improvement, severe onset (high fever with purulent discharge/facial pain ≥3–4 days), or worsening after initial improvement (\"double sickening\"). Sinus palpation and transillumination have limited diagnostic accuracy.\n\nDiagnostic workup: Uncomplicated ABRS is diagnosed clinically without routine X-ray or CT; contrast CT/MRI is urgently indicated when orbital, intracranial, or invasive fungal complications are suspected.\n\nDifferential diagnosis: Viral URI, allergic rhinitis, odontogenic maxillary sinusitis, migraine or tension headache, trigeminal neuralgia, and acute invasive fungal rhinosinusitis (emergency in immunocompromised/DKA hosts).\n\nReferral timing & Western management: Immediate emergency referral for orbital edema, visual changes, severe headache, or neurologic signs; uncomplicated cases are managed medically with symptomatic care (saline irrigation, analgesics, intranasal steroids) and guideline-based antibiotics when indicated.",
+        "sign_symptom_ids_add": [
+          "sym.nasal_congestion",
+          "sym.headache",
+          "sym.fever",
+          "sym.cough"
+        ],
+        "sources_add": [
+          "MedlinePlus — Sinusitis: https://medlineplus.gov/sinusitis.html",
+          "StatPearls (DeBoer DL & Kwon E, 2025) — Acute Sinusitis: https://pubmed.ncbi.nlm.nih.gov/31613481/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "summary_en": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "western_pathology_zh": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "western_pathology_en": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "western_context_zh": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "western_context_en": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "risk_factors_zh": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "risk_factors_en": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "red_flags_zh": [
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "red_flags_en": [
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "acupuncture_scope_zh": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "acupuncture_scope_en": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ],
+          "sign_symptom_ids": [
+            "MedlinePlus — Sinusitis (accessed 2026-12-16)",
+            "StatPearls PMID 31613481 (2025)"
+          ]
+        }
+      }
+    }
+  ]
+}
