@@ -1,0 +1,395 @@
+{
+  "schema_version": "p08_contract_candidate_v1",
+  "package_id": "package08",
+  "title_en": "Candidate Data Contract for Future Personalized Patient Education (For Claude Architectural Review)",
+  "title_zh": "未來個人化患者衛教資料契約候選（供 Claude 架構審核）",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "REVIEW_ONLY",
+  "design_constraints": {
+    "max_core_actions_per_patient_visit": "2 to 3 core actions MAXIMUM per patient handout/visit. Runtime MUST NEVER dump the entire condition knowledge base to a patient.",
+    "zero_real_phi_in_research_and_templates": "Per DECISIONS.md D4, research staging and reusable education templates contain zero patient identifiers (no names, DOBs, MRNs, or identifying free text).",
+    "bilingual_completeness_gate": "Chinese mode requires complete Traditional Chinese; English mode requires complete English (zero Chinese fallback); Bilingual mode renders complete parallel ZH + EN, with zero omissions permitted on safety/red-flag fields.",
+    "anti_stereotyping_gate": "No schema field may map race, ethnicity, surname, or nationality to automatic dietary or language defaults; language and dietary preferences must be explicitly patient-stated.",
+    "d1_d38_d39_compatibility": "References existing immutable cond.* / sym.* / drug.* / herb.* IDs (D1); aligns escalation_level cleanly with D38 referral tiers; remains strictly read-only relative to D39 recorded SOAP layer and AVS runtime until Claude/Ting approve."
+  },
+  "proposed_record_schema": {
+    "proposed_id_format": "edu.<domain_slug>.<topic_slug>.<action_slug> (opaque immutable ID per D1; subject to Claude namespace ratification)",
+    "required_fields": {
+      "id": {
+        "type": "string",
+        "description": "Immutable education module identifier."
+      },
+      "condition_refs": {
+        "type": "string[]",
+        "description": "Non-empty array of verified canonical cond.* (and optional sym.*) IDs on main."
+      },
+      "domain": {
+        "type": "enum",
+        "allowed": [
+          "diet_nutrition",
+          "sleep_hygiene",
+          "stretching_mobility",
+          "exercise_strength",
+          "home_self_care",
+          "post_treatment_aftercare",
+          "red_flags_escalation",
+          "personalized_cultural_adaptation"
+        ]
+      },
+      "evidence_layer": {
+        "type": "enum",
+        "allowed": [
+          "modern_biomedical",
+          "tcm_traditional_yangsheng"
+        ],
+        "description": "Strict separation of biomedical evidence vs traditional yangsheng concepts."
+      },
+      "patient_stated_goals": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "prompt_en",
+            "type": "string"
+          },
+          {
+            "name": "prompt_zh",
+            "type": "string"
+          },
+          {
+            "name": "goal_tags",
+            "type": "string[]"
+          }
+        ],
+        "description": "Captures patient-elicited functional/symptom goals and preferred language/foodways (NEVER inferred from ethnicity/name/appearance)."
+      },
+      "applicability": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "criteria_en",
+            "type": "string[]"
+          },
+          {
+            "name": "criteria_zh",
+            "type": "string[]"
+          },
+          {
+            "name": "applicable_population_en",
+            "type": "string"
+          },
+          {
+            "name": "applicable_population_zh",
+            "type": "string"
+          }
+        ],
+        "description": "Equal-length EN/ZH inclusion criteria."
+      },
+      "exclusions": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "criteria_en",
+            "type": "string[]"
+          },
+          {
+            "name": "criteria_zh",
+            "type": "string[]"
+          }
+        ],
+        "description": "Equal-length EN/ZH conditions/scenarios where this guidance MUST NOT be selected."
+      },
+      "comorbidity_constraints": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "items_en",
+            "type": "string[]"
+          },
+          {
+            "name": "items_zh",
+            "type": "string[]"
+          }
+        ],
+        "description": "Equal-length EN/ZH organ/systemic comorbidity guardrails (e.g., CKD, HF, diabetes neuropathy, osteoporosis, pregnancy)."
+      },
+      "medication_constraints": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "drug_ids",
+            "type": "string[]"
+          },
+          {
+            "name": "items_en",
+            "type": "string[]"
+          },
+          {
+            "name": "items_zh",
+            "type": "string[]"
+          }
+        ],
+        "description": "Linked canonical drug.* IDs and mechanism-specific medication/herb interaction guardrails (NO blanket 1–2h spacing rule)."
+      },
+      "recommendation_zh": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "headline",
+            "type": "string"
+          },
+          {
+            "name": "action_steps",
+            "type": "string[]"
+          },
+          {
+            "name": "dose_or_frequency",
+            "type": "string"
+          },
+          {
+            "name": "cultural_adaptation_prompt",
+            "type": "string"
+          }
+        ],
+        "description": "Complete Traditional Chinese plain-language guidance; zero English sentence leakage."
+      },
+      "recommendation_en": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "headline",
+            "type": "string"
+          },
+          {
+            "name": "action_steps",
+            "type": "string[]"
+          },
+          {
+            "name": "dose_or_frequency",
+            "type": "string"
+          },
+          {
+            "name": "cultural_adaptation_prompt",
+            "type": "string"
+          }
+        ],
+        "description": "Complete English plain-language guidance; zero Chinese fallback."
+      },
+      "evidence_refs": {
+        "type": "object[]",
+        "item_fields": [
+          {
+            "name": "source_type",
+            "type": "cpg | systematic_review | rct | regulatory | professional_standard"
+          },
+          {
+            "name": "pmid",
+            "type": "string|null"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "section_locator",
+            "type": "string"
+          },
+          {
+            "name": "evidence_level",
+            "type": "string"
+          },
+          {
+            "name": "url",
+            "type": "string"
+          },
+          {
+            "name": "accessed",
+            "type": "YYYY-MM-DD"
+          }
+        ],
+        "description": "Direct supporting evidence with explicit section locator (HTTP 200 alone is invalid)."
+      },
+      "red_flags": {
+        "type": "object[]",
+        "item_fields": [
+          {
+            "name": "trigger_en",
+            "type": "string"
+          },
+          {
+            "name": "trigger_zh",
+            "type": "string"
+          },
+          {
+            "name": "escalation_level",
+            "type": "emergency | same_day | routine_follow_up"
+          },
+          {
+            "name": "action_en",
+            "type": "string"
+          },
+          {
+            "name": "action_zh",
+            "type": "string"
+          },
+          {
+            "name": "source_pmid_or_ref",
+            "type": "string"
+          }
+        ],
+        "description": "Stop-activity and seek-care criteria with mandatory bilingual parity."
+      },
+      "escalation_level": {
+        "type": "enum",
+        "allowed": [
+          "emergency",
+          "same_day",
+          "routine_follow_up"
+        ],
+        "description": "Highest escalation tier represented in the record's red_flags block."
+      },
+      "teach_back_prompt": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "prompt_en",
+            "type": "string"
+          },
+          {
+            "name": "prompt_zh",
+            "type": "string"
+          }
+        ],
+        "description": "Plain-language clinician teach-back verification question confirming patient understanding."
+      },
+      "review_status": {
+        "type": "enum",
+        "allowed": [
+          "draft",
+          "REVIEW_ONLY",
+          "clinician_approved",
+          "deprecated"
+        ],
+        "default": "draft"
+      }
+    },
+    "visit_selection_envelope_proposal": {
+      "description": "Runtime selection wrapper (for future AVS integration ONLY after Claude & Ting approve):",
+      "max_selected_recommendations": 3,
+      "min_selected_recommendations": 1,
+      "recommended_count": "2–3 core actions",
+      "required_safety_footer": "Always attach matched topic red_flags (tiered emergency / same_day / routine_follow_up) in patient-chosen language(s).",
+      "forbid_full_dump_assertion": "Validator rejects any generated patient packet containing >3 core lifestyle actions."
+    }
+  },
+  "synthetic_non_phi_example": {
+    "note": "Illustrative schema instance ONLY — zero real patient data, NOT an approved patient handout.",
+    "id": "edu.diet_nutrition.gerd.evening_meal_timing",
+    "condition_refs": [
+      "cond.gerd"
+    ],
+    "domain": "diet_nutrition",
+    "evidence_layer": "modern_biomedical",
+    "patient_stated_goals": {
+      "prompt_en": "Ask patient: What evening meals/beverages do you usually enjoy, what time do you eat relative to bedtime, and what relief matters most right now?",
+      "prompt_zh": "詢問病人：您平時晚餐常吃哪些食物與飲品？晚餐與就寢間隔多久？目前最希望改善哪一項不適？",
+      "goal_tags": [
+        "reduce_nocturnal_heartburn",
+        "improve_sleep_comfort"
+      ]
+    },
+    "applicability": {
+      "criteria_en": [
+        "Adults with diagnosed or clinician-assessed typical GERD symptoms (heartburn/regurgitation), particularly nocturnal symptoms."
+      ],
+      "criteria_zh": [
+        "經醫師評估為典型胃食道逆流（火燒心／反酸）之成人，尤以夜間症狀明顯者。"
+      ],
+      "applicable_population_en": "Non-pregnant and pregnant adults with uncomplicated reflux symptoms.",
+      "applicable_population_zh": "無併發症胃食道逆流症狀之成人。"
+    },
+    "exclusions": {
+      "criteria_en": [
+        "Dysphagia, odynophagia, GI bleeding, unexplained weight loss, or suspected cardiac chest pain (require medical/emergency workup first)."
+      ],
+      "criteria_zh": [
+        "吞嚥困難、吞嚥疼痛、腸胃道出血、不明原因體重減輕或疑似心因性胸痛（須優先完成西醫或急診排除評估）。"
+      ]
+    },
+    "comorbidity_constraints": {
+      "items_en": [
+        "Insulin-treated diabetes or hypoglycemia risk: adjust meal timing only with prescriber guidance to prevent nocturnal hypoglycemia."
+      ],
+      "items_zh": [
+        "使用胰島素或具夜間低血糖風險之糖尿病患者：調整晚餐時間前須與處方醫師確認，避免夜間低血糖。"
+      ]
+    },
+    "medication_constraints": {
+      "drug_ids": [
+        "drug.omeprazole",
+        "drug.pantoprazole"
+      ],
+      "items_en": [
+        "PPIs (e.g., omeprazole, pantoprazole) are typically timed 30–60 minutes before a meal per prescriber/pharmacist directions; do not stop prescribed acid suppression without medical advice."
+      ],
+      "items_zh": [
+        "質子幫浦抑制劑（如 omeprazole、pantoprazole）通常須依醫藥師指示於餐前 30–60 分鐘服用；切勿未經醫師同意自行停用處方抑酸藥。"
+      ]
+    },
+    "recommendation_en": {
+      "headline": "Finish evening meals 2–3 hours before lying down and elevate the head of the bed for nighttime reflux",
+      "action_steps": [
+        "Aim to finish dinner and evening snacks 2–3 hours before lying flat.",
+        "If nighttime reflux persists, raise the head of the bed by 6–8 inches (wedge pillow or bed risers) and try sleeping on the left side.",
+        "Track only the specific foods/beverages that trigger YOUR symptoms rather than cutting out long lists unnecessarily."
+      ],
+      "dose_or_frequency": "Daily evening routine for 2–4 weeks while tracking symptom frequency.",
+      "cultural_adaptation_prompt": "Ask which evening staples, broths, spices, or teas the patient regularly consumes and explore gentler portion/timing adjustments within those exact foods."
+    },
+    "recommendation_zh": {
+      "headline": "睡前 2–3 小時結束進食，夜間反酸時抬高床頭",
+      "action_steps": [
+        "盡量於平躺就寢前 2–3 小時完成晚餐與宵夜。",
+        "若夜間反酸持續，可將床頭抬高約 15–20 公分（楔形枕或墊高床頭腳），並嘗試左側臥睡姿。",
+        "記錄真正會誘發「您個人」症狀的特定食物或飲品，不必盲目戒除一整張清單。"
+      ],
+      "dose_or_frequency": "每日晚間持續執行 2–4 週並記錄症狀頻率。",
+      "cultural_adaptation_prompt": "詢問病人日常晚餐習慣的主食、湯品、辛香料或茶飲，並在病人既有飲食習慣內討論份量與時間調整。"
+    },
+    "evidence_refs": [
+      {
+        "source_type": "cpg",
+        "pmid": "34807007",
+        "title": "ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease (Katz et al., Am J Gastroenterol 2022)",
+        "section_locator": "Lifestyle Modifications (Avoid meals within 2–3h of bedtime; head-of-bed elevation; left lateral decubitus; individualized trigger avoidance)",
+        "evidence_level": "Conditional recommendation; low-to-moderate quality evidence (CPG)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+        "accessed": "2026-12-16"
+      }
+    ],
+    "red_flags": [
+      {
+        "trigger_en": "Chest pressure/pain radiating to jaw/arm/back, shortness of breath, sweating, or vomiting blood / black tarry stools",
+        "trigger_zh": "胸悶胸痛放射至下巴／手臂／背部、呼吸困難、冒冷汗，或吐血／解黑便",
+        "escalation_level": "emergency",
+        "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
+        "action_zh": "立即撥打 911 或前往最近急診室。",
+        "source_pmid_or_ref": "PMID:34807007 (alarm symptoms) + CDC Heart Attack Warning Signs"
+      },
+      {
+        "trigger_en": "New difficulty or pain swallowing (dysphagia/odynophagia), persistent vomiting, or unintentional weight loss",
+        "trigger_zh": "新發吞嚥困難或吞嚥疼痛、持續嘔吐或不明原因體重減輕",
+        "escalation_level": "same_day",
+        "action_en": "Contact your physician promptly for urgent medical evaluation (endoscopy assessment).",
+        "action_zh": "儘速於當日／近期聯繫醫師安排醫療評估（含胃鏡檢查評估）。",
+        "source_pmid_or_ref": "PMID:34807007 (Alarm Features for EGD)"
+      }
+    ],
+    "escalation_level": "emergency",
+    "teach_back_prompt": {
+      "prompt_en": "In your own words, what one or two evening changes feel realistic for your schedule this week, and which warning signs would tell you to seek emergency care?",
+      "prompt_zh": "請您用自己的話說看看，這週晚間哪 1 到 2 項調整對您的作息最可行？又出現哪些警訊時需要立即就醫？"
+    },
+    "review_status": "REVIEW_ONLY"
+  }
+}

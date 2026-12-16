@@ -1,0 +1,85 @@
+{
+  "schema_version": "p08_master_manifest_v1",
+  "package_id": "package08",
+  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Staging Pack)",
+  "dispatch": "SOL -> Antigravity (2026-12-16)",
+  "authorization_status": "Research staging only; pending Ting clinical sign-off and Claude architectural contract review.",
+  "branch": "antigravity/p08-patient-education-research-20261216",
+  "base_main_commit": "f81dfd8f",
+  "generated_at": "2026-12-16",
+  "review_status": "REVIEW_ONLY",
+  "boundary_compliance": {
+    "p05_p06_p07_branches_touched": false,
+    "canonical_cards_modified_or_created": false,
+    "generated_files_modified": false,
+    "ui_or_avs_runtime_modified": false,
+    "d1_or_real_cases_touched": false,
+    "validators_or_baselines_modified": false,
+    "formal_patient_handouts_generated": false,
+    "real_patient_phi_included": false
+  },
+  "deliverables": [
+    {
+      "section": "Sections B & C",
+      "title": "Revised Safety Governance, 3-Tier Escalation Standard (6 Re-Verified Emergencies) & 8 Knowledge Domains",
+      "file": "data/staging/package08/safety_governance_and_escalation.json",
+      "bytes": 26554,
+      "sha256": "58c40cf7047122da83cfe1c9f2f33c6d14be7197d778fd15fe7dc4312b2b4e1e",
+      "metrics": {
+        "blanket_1_2h_herb_drug_spacing_rule_removed": true,
+        "escalation_tiers_defined": 3,
+        "critical_safety_scenarios_reverified_as_emergency": 6,
+        "knowledge_domains_defined": 8,
+        "anti_stereotyping_policy_enforced": true,
+        "tcm_vs_biomed_layer_separation_enforced": true
+      }
+    },
+    {
+      "section": "Sections D & F",
+      "title": "First Batch Research: 15 Common Clinical Topics (Complete Bilingual Parity)",
+      "file": "data/staging/package08/clinical_topics_batch1_15.json",
+      "bytes": 161730,
+      "sha256": "a2e5f8827954a992852a1fcc19a4f213198d0d52df35528a31a583c766caa701",
+      "metrics": {
+        "topics_total": 15,
+        "topics_mapped_to_existing_canonical_conditions": "15/15",
+        "unique_canonical_condition_ids_referenced": 31,
+        "unique_canonical_symptom_ids_referenced": 12,
+        "unique_canonical_drug_ids_referenced": 27,
+        "subdomains_explicitly_marked_source_pending": 8,
+        "total_tiered_red_flag_triggers": 45
+      }
+    },
+    {
+      "section": "Section E",
+      "title": "Candidate Data Contract for Future Personalized Patient Education (For Claude Review)",
+      "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
+      "bytes": 15706,
+      "sha256": "1927bc89e0efa9b30c93c08c5d22ee8b03c60f8d36df8706a8cebf8cdef021cf",
+      "metrics": {
+        "required_fields_defined": 16,
+        "max_core_actions_per_visit_cap": 3,
+        "forbids_full_knowledge_dump": true,
+        "synthetic_non_phi_example_included": true
+      }
+    }
+  ],
+  "canonical_id_audit": {
+    "topics_mapped_to_existing_conditions": "15/15",
+    "duplicate_condition_cards_created": 0,
+    "broken_condition_symptom_or_drug_ids": 0,
+    "notable_shared_mapping": "Topic #2 (Cervical radiculopathy) maps cleanly to existing shared canonical card cond.radiculopathy (no separate cond.cervical_radiculopathy on main; zero duplicate created)."
+  },
+  "bilingual_parity_audit": {
+    "topics_checked": "15/15",
+    "english_fields_with_chinese_fallback": 0,
+    "chinese_fields_missing_chinese_content": 0,
+    "unpaired_en_zh_arrays": 0,
+    "red_flags_missing_either_language": 0
+  },
+  "pending_authorizations_and_next_steps": [
+    "Ting clinical review of Section B safety governance, 6 emergency triage rules, TCM yangsheng boundary wording, and 15 topic recommendations.",
+    "Claude architectural review of Section E contract candidate (edu.* namespace, AVS runtime integration, max 2–3 core action enforcement, and bilingual validator rules).",
+    "Sub-domains honestly marked SOURCE_PENDING (condition-specific diets for neck pain, cervical radiculopathy, low back pain, sciatica, frozen shoulder, rotator cuff, dysmenorrhea; isolated sleep trials for constipation) remain pending direct RCT/CPG evidence rather than fabricated."
+  ]
+}

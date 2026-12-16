@@ -1,0 +1,272 @@
+{
+  "schema_version": "p08_safety_governance_and_8domains_v1",
+  "package_id": "package08",
+  "title_en": "Package 08 — Revised Safety Governance, 3-Tier Escalation Standard & 8-Domain Knowledge Architecture",
+  "title_zh": "Package 08 — 修訂版安全治理、三層就醫升級標準與八大知識領域架構",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "REVIEW_ONLY",
+  "authorization_status": "Research staging only; pending Ting clinical sign-off and Claude contract review. No patient handouts, UI, or canonical records modified.",
+  "section_b_governance_revisions": {
+    "b1_herb_drug_spacing_rule_rescinded": {
+      "rule_id": "P08_GOV_01",
+      "status": "ENFORCED_REVISION",
+      "rescinded_rule_en": "REMOVED: Generic advice to \"separate Chinese herbs and Western medications by 1–2 hours to take them safely together.\"",
+      "rescinded_rule_zh": "已移除：通用之「中西藥間隔 1–2 小時即可安全併用」說法。",
+      "clinical_rationale_en": "Time separation (1–2 hours) ONLY mitigates localized gastrointestinal absorption/chelation or tannin-binding interactions (e.g., iron salts, calcium, aluminum/magnesium antacids, levothyroxine, or high-tannin herbs). It provides ZERO protection against systemic pharmacokinetic enzyme/transporter modulation (CYP450, OATP1B1, P-gp — e.g., St. John's wort, baicalin–rosuvastatin, Dan Shen–warfarin) or systemic pharmacodynamic/electrolyte/bleeding/arrhythmia/pneumonitis interactions (e.g., Ma Huang + phenelzine, Gan Cao + furosemide/digoxin, Xiao Chai Hu Tang + interferon). Presenting 1–2 hour spacing as a general safety rule creates a dangerous false sense of security.",
+      "clinical_rationale_zh": "間隔 1–2 小時僅能緩解局部腸胃道吸收、螯合或鞣質結合交互作用（如鐵劑、鈣劑、含鋁鎂制酸劑、左旋甲狀腺素或高鞣質藥材）；對於全身性藥動學代謝／轉運調控（CYP450、OATP1B1、P-gp，如聖約翰草、黃芩苷與 rosuvastatin、丹參與 warfarin）以及全身性藥效學／電解質／出血／心律不整／間質性肺炎風險（如麻黃與 phenelzine、甘草與呋塞米／地高辛、小柴胡湯與干擾素）完全無保護作用。將間隔 1–2 小時寫作通用安全原則會造成嚴重錯誤安全感。",
+      "replacement_rule_en": "Perform mechanism-specific herb–drug reconciliation with the prescribing clinician or pharmacist before combining therapies. Recommend dosing separation ONLY for specific documented GI-absorption interactions (explicitly stating that spacing does NOT resolve systemic interactions).",
+      "replacement_rule_zh": "併用任何中藥或補充劑前，必須與處方醫師或藥師完成「機轉特異性」用藥整合評估；僅於明確屬腸胃吸收／螯合交互時才建議錯開服藥時間，且須明文加註「間隔服藥無法消除全身性交互風險」。"
+    },
+    "b2_three_tier_escalation_standard": {
+      "rule_id": "P08_GOV_02",
+      "d38_alignment_note": "Aligns cleanly with DECISIONS.md D38 referral tiers (emergency <-> emergency_referral; same_day <-> urgent_referral; routine_follow_up <-> routine_referral / monitor).",
+      "tiers": [
+        {
+          "tier_id": "emergency",
+          "d38_equivalent": "emergency_referral",
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately. Do NOT drive yourself if unstable, breathless, dizzy, or having neurological/cardiac symptoms; do NOT wait to see if symptoms improve.",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室；若出現頭暈、呼吸困難、神經或心臟症狀切勿自行開車，且不可觀察等待症狀緩解。",
+          "scope_en": "Immediate threat to life, airway, breathing, circulation, brain, spinal cord, vision, limb, or severe acute organ/skin/hematologic emergency.",
+          "scope_zh": "立即危及生命、氣道、呼吸、循環、腦部、脊髓、視力、肢體或急性重度器官／皮膚／血液危急事件。"
+        },
+        {
+          "tier_id": "same_day",
+          "d38_equivalent": "urgent_referral",
+          "action_en": "Contact your physician/prescriber or visit urgent care / clinic the SAME DAY (within hours). Hold the suspected self-care activity or non-essential herb/supplement pending medical review; do NOT abruptly stop critical prescription medications without prescriber instruction unless specifically directed for an allergic/emergency reaction.",
+          "action_zh": "於「當日」聯繫主治／處方醫師或前往急門診評估；先暫停可疑之居家活動或非必要中藥／補充劑以待評估，除急性過敏或緊急指示外，切勿未經醫師指示自行驟停關鍵處方西藥。",
+          "scope_en": "Time-sensitive clinical deterioration, non-life-threatening bleeding or DILI warning signs, severe asymptomatic blood pressure elevation without target-organ symptoms, new localized infection, or progressive neurological deficit without emergency instability.",
+          "scope_zh": "具時效性之病情惡化、非危及生命之輕微異常出血或疑似藥物性肝損傷警訊、無靶器官症狀之重度血壓升高、局部新發感染或漸進性神經症狀但生命徵象穩定者。"
+        },
+        {
+          "tier_id": "routine_follow_up",
+          "d38_equivalent": "routine_referral_or_monitor",
+          "action_en": "Schedule a routine follow-up with your primary care clinician or licensed practitioner within days to weeks (or at next planned visit) and track symptoms/logs.",
+          "action_zh": "安排例行門診追蹤（數日至數週內或下次約診），並持續記錄症狀日誌供醫師評估。",
+          "scope_en": "Persistent non-improving symptoms without red flags, mild self-limited post-treatment soreness/bruising, lifestyle adjustment plateaus, or chronic condition optimization.",
+          "scope_zh": "無紅旗之持續未改善症狀、治療後輕度自限性痠痛或瘀青、生活型態調整瓶頸或慢性病長期優化。"
+        }
+      ]
+    },
+    "b3_six_reverified_critical_safety_scenarios": [
+      {
+        "scenario_id": "crit_01_febrile_neutropenia",
+        "name_en": "Febrile Neutropenia (Oncology / Immunosuppressed Patient)",
+        "name_zh": "嗜中性白血球低下合併發燒（癌症化療／免疫抑制病人）",
+        "verified_escalation_level": "emergency",
+        "correction_from_p07b2_note": "UPGRADED & LOCKED AS EMERGENCY (NEVER same_day!): Oncology/neutropenic fever is a medical emergency requiring immediate ED evaluation and empiric broad-spectrum IV antibiotics (target within 60 minutes).",
+        "clinical_triggers_en": "In any patient receiving cytotoxic chemotherapy, marrow-suppressive therapy, or known neutropenia: single oral temperature ≥38.3°C (101.0°F) OR ≥38.0°C (100.4°F) sustained for ≥1 hour (do NOT take acetaminophen/NSAIDs to mask fever before calling oncology/ED; avoid rectal temperature/enemas).",
+        "clinical_triggers_zh": "正在接受細胞毒性化療、骨髓抑制治療或已知嗜中性白血球低下之病人：單次口溫 ≥38.3°C（101.0°F）或 ≥38.0°C（100.4°F）持續 ≥1 小時，須立即前往急診接受經驗性靜脈廣效抗生素評估（切勿先服退燒藥掩蓋發燒，亦忌肛溫與灌腸）。",
+        "direct_sources": [
+          {
+            "pmid": "21258094",
+            "title": "IDSA Clinical Practice Guideline for the Use of Antimicrobial Agents in Neutropenic Patients with Cancer (Freifeld et al., Clin Infect Dis 2011)",
+            "section_locator": "Definitions of Fever & Neutropenia + Initial Risk Assessment & Empiric Antibacterial Therapy",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21258094/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "pmid": "29461916",
+            "title": "ASCO/IDSA Clinical Practice Guideline Update: Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy (Taplitz et al., J Clin Oncol 2018)",
+            "section_locator": "Recommendation 1.1–1.2 (initial urgent clinical evaluation & empiric antimicrobials within 1 hour of triage)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29461916/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      {
+        "scenario_id": "crit_02_sjs_ten",
+        "name_en": "Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis (SJS/TEN)",
+        "name_zh": "史蒂芬強森症候群／毒性表皮壞死鬆解症（SJS/TEN）",
+        "verified_escalation_level": "emergency",
+        "correction_from_p07b2_note": "UPGRADED & LOCKED AS EMERGENCY (NEVER same_day!): Rapidly progressive life-threatening mucocutaneous reaction requiring immediate culprit-drug withdrawal and ED / specialized burn or dermatology ICU management.",
+        "clinical_triggers_en": "Prodromal fever, malaise, sore throat, or ocular burning followed by painful dusky/targetoid rash, blistering, skin peeling/sloughing, or painful mucosal erosions (mouth/lips, eyes/conjunctiva, genitals) — especially within days to 8 weeks of starting a new drug (e.g., carbamazepine, phenytoin, lamotrigine, sulfonamides, allopurinol, NSAIDs, acetaminophen, antibiotics).",
+        "clinical_triggers_zh": "發燒、倦怠、喉痛或眼部灼痛後出現疼痛性暗紅／靶狀皮疹、水泡、表皮剝脫，或口腔／眼結膜／生殖器黏膜潰爛（尤見啟用新藥數日至 8 週內，如 carbamazepine、phenytoin、磺胺類、NSAIDs、acetaminophen 等）——立即停用可疑藥物並前往急診！",
+        "direct_sources": [
+          {
+            "pmid": "27317286",
+            "title": "U.K. Guidelines for the Management of Stevens-Johnson Syndrome/Toxic Epidermal Necrolysis in Adults 2016 (Creamer et al., Br J Dermatol 2016)",
+            "section_locator": "Initial Assessment, Culprit Drug Withdrawal & Immediate Transfer to Specialist Care",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27317286/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "pmid": "30829411",
+            "title": "British Association of Dermatologists Guidelines for SJS/TEN in Children and Young People 2018 (Br J Dermatol 2019)",
+            "section_locator": "Acute Recognition & Urgent Escalation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30829411/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      {
+        "scenario_id": "crit_03_hypertensive_emergency",
+        "name_en": "Hypertensive Emergency vs Severe Asymptomatic BP Elevation",
+        "name_zh": "高血壓急症（合併急性靶器官損傷）vs 無症狀重度血壓升高",
+        "verified_escalation_level": "emergency",
+        "tier_boundary_note_en": "EMERGENCY (911/ED): BP >180/120 mmHg WITH any acute target-organ damage symptoms (chest pain, shortness of breath, neurological deficit/facial droop/slurred speech/weakness, sudden vision change, severe headache/confusion/seizure, acute back tearing pain, oliguria). SAME_DAY: BP >180/120 mmHg repeated after 5 min rest WITHOUT any target-organ symptoms -> contact physician same day for medication review.",
+        "tier_boundary_note_zh": "急診（emergency，立即撥打 911）：血壓 >180/120 mmHg 且合併任一急性靶器官損傷症狀（胸痛、呼吸困難、口齒不清／臉歪／單側無力、突發視力改變、劇烈頭痛／意識混亂、撕裂樣背痛、少尿）。當日評估（same_day）：休息 5 分鐘重測仍 >180/120 mmHg 但完全無上述症狀者，當日聯繫醫師評估調藥。",
+        "direct_sources": [
+          {
+            "pmid": "43119449",
+            "title": "2025 AHA/ACC High Blood Pressure Guideline Update: What Matters in Practice (Cleve Clin J Med 2026)",
+            "section_locator": "Severe Hypertension & Hypertensive Emergency Triage (BP >180/120 mmHg with vs without acute target-organ damage)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43119449/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      {
+        "scenario_id": "crit_04_anticoagulant_major_bleeding",
+        "name_en": "Anticoagulant-Associated Major Bleeding vs Minor Nuisance Bleeding",
+        "name_zh": "抗凝血藥相關重大出血 vs 輕微自限性出血",
+        "verified_escalation_level": "emergency",
+        "tier_boundary_note_en": "EMERGENCY (911/ED): Hemodynamic instability (dizziness/syncope, tachycardia, hypotension), critical-site bleeding (suspected intracranial/head trauma with headache or confusion, spinal/epidural pain with leg weakness, intraocular vision loss, airway/hemoptysis), overt GI bleeding (vomiting blood/coffee grounds, black tarry stools/melena, brisk rectal bleeding), heavy hematuria with clots, or uncontrolled bleeding. SAME_DAY: Minor self-limited bruising, small gum ooze, or brief epistaxis stopping within 10–15 min -> call prescriber/anticoagulation clinic same day for INR/medication/herb review.",
+        "tier_boundary_note_zh": "急診（emergency，立即撥打 911）：生命徵象不穩（暈厥、心跳過速、低血壓）、關鍵部位出血（頭部外傷或劇烈頭痛／意識改變疑顱內出血、脊椎背痛伴下肢無力、眼內出血視力喪失、咳血）、明顯腸胃道出血（吐血／咖啡渣樣嘔吐、黑便、鮮血便）、大量血尿伴血塊或止不住的出血。當日評估（same_day）：小片瘀青、刷牙輕微滲血或 10–15 分鐘內自行止血之鼻血，當日聯繫抗凝門診／處方醫師複核 INR 與併用中藥。",
+        "direct_sources": [
+          {
+            "pmid": "32680646",
+            "title": "2020 ACC Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants (Tomaselli et al., J Am Coll Cardiol 2020)",
+            "section_locator": "Section 3.1 Assessment of Bleed Severity (Major vs Nonmajor Bleeding; Critical-Site Bleeding & Hemodynamic Instability)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32680646/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      {
+        "scenario_id": "crit_05_suicidal_crisis",
+        "name_en": "Suicidal Crisis / Imminent Self-Harm Risk",
+        "name_zh": "自殺危機／立即自我傷害風險",
+        "verified_escalation_level": "emergency",
+        "clinical_triggers_en": "Active suicidal thoughts with intent, plan, or access to lethal means; acute self-harm behavior; or severe hopelessness/agitation where patient safety cannot be ensured -> Call/Text 988 (U.S. Suicide & Crisis Lifeline, 24/7 free & confidential) or call 911 / go to the nearest Emergency Department immediately; do not leave an acutely suicidal person alone.",
+        "clinical_triggers_zh": "出現積極自殺念頭並伴隨意圖、計畫或致死工具、急性自傷行為，或無法確保人身安全之極度絕望／激動狀態——立即撥打或簡訊聯繫 988（美國 24 小時免費心理危機專線）或撥打 911／前往最近急診室（台灣可撥 1925 安心專線或 119），勿讓高危機個案獨處。",
+        "direct_sources": [
+          {
+            "pmid": "37338876",
+            "title": "USPSTF Recommendation Statement: Screening for Depression and Suicide Risk in Adults (JAMA 2023)",
+            "section_locator": "Practice Considerations — Crisis Intervention & Immediate Risk Escalation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37338876/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "pmid": "43137966",
+            "title": "988 Suicide and Crisis Lifeline Operations & Access Analysis (2026)",
+            "section_locator": "988 National Crisis Access Framework",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43137966/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      {
+        "scenario_id": "crit_06_post_acupuncture_pneumothorax",
+        "name_en": "Post-Acupuncture Pneumothorax",
+        "name_zh": "針灸後氣胸警訊",
+        "verified_escalation_level": "emergency",
+        "clinical_triggers_en": "New or worsening sharp/pleuritic chest or upper-back pain (worse with deep breath), shortness of breath/dyspnea, rapid breathing, persistent dry cough, lightheadedness, or chest tightness occurring during treatment OR hours to 24–48 hours after acupuncture over the chest, supraclavicular fossa, upper back, scapular, or flank/rib regions -> Call 911 or go to the Emergency Department immediately (explicitly inform ED staff of recent thoracic/back acupuncture so upright chest radiograph / lung ultrasound is performed).",
+        "clinical_triggers_zh": "於針灸胸部、鎖骨上窩、上背、肩胛或脅肋區域期間，或治療後數小時至 24–48 小時內出現新發或惡化之尖銳／吸氣加重胸背痛、呼吸困難、呼吸急促、持續乾咳、頭暈或胸悶——立即撥打 911 或前往急診（並主動告知急診醫師近期曾接受胸背部針灸，以便立即安排胸部 X 光或肺部超音波評估）。",
+        "direct_sources": [
+          {
+            "pmid": "36096724",
+            "title": "Case series: acupuncture-related pneumothorax (Int J Emerg Med 2022)",
+            "section_locator": "Clinical Presentation, Delayed Onset Window & Emergency ED Management",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36096724/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "pmid": "41276393",
+            "title": "Acupuncture-induced Pneumothorax Clinical Case Report (2026)",
+            "section_locator": "Acute Thoracic Needling Complication Recognition",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41276393/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "type": "professional_standard",
+            "title": "CCAHM Clean Needle Technique Manual (7th ed., 2020 — NCBAHM ACPL Primary Bibliography)",
+            "section_locator": "Pneumothorax Prevention & Post-Needling Emergency Protocol"
+          }
+        ]
+      }
+    ],
+    "b4_evidence_verification_rule": {
+      "rule_id": "P08_GOV_04",
+      "requirement_en": "Every clinical claim must cite a direct supporting study, clinical practice guideline, or regulatory document with an explicit section/recommendation locator. An HTTP 200 status code on a general organization homepage does NOT verify a clinical claim.",
+      "requirement_zh": "每一項臨床主張必須具備直接支持之研究、臨床實務指引或法規文件及明確章節／建議定位；一般機構首頁回傳 HTTP 200 不等於臨床證據通過。"
+    },
+    "b5_tcm_vs_biomed_layer_separation": {
+      "rule_id": "P08_GOV_05",
+      "requirement_en": "All recommendations MUST explicitly tag `evidence_layer`: `\"modern_biomedical\"` (RCTs, CPGs, systematic reviews) vs `\"tcm_traditional_yangsheng\"` (traditional seasonal/dietary/self-care concepts). Traditional concepts may never override biomedical red flags, medication rules, or organ-disease dietary restrictions.",
+      "requirement_zh": "所有建議必須明確標註 `evidence_layer`：`modern_biomedical`（現代臨床指引與實證研究）與 `tcm_traditional_yangsheng`（傳統中醫養生觀念）嚴格分層，傳統養生不得凌駕現代急症紅旗、用藥安全或器官疾病飲食限制。"
+    },
+    "b6_anti_stereotyping_equity_rule": {
+      "rule_id": "P08_GOV_06",
+      "requirement_en": "PROHIBITED: Never infer a patient's dietary habits, staple foods, cultural preferences, spoken/written language, or treatment needs from ethnicity, race, surname, physical appearance, or national origin. Always elicit preferred language and actual household dietary patterns directly from the patient.",
+      "requirement_zh": "硬性禁止：嚴禁依據族裔、種族、姓名、外貌或國籍推定患者之飲食習慣、主食偏好、使用語言或治療需求。必須直接詢問患者偏好的語言、實際日常餐點、烹調環境、食材可近性、過敏忌口與個人目標。"
+    }
+  },
+  "section_c_eight_knowledge_domains": [
+    {
+      "domain_id": "dom_01_diet_nutrition",
+      "name_en": "Diet & Nutrition",
+      "name_zh": "飲食營養",
+      "scope_en": "Condition-specific evidence-based nutrition patterns (fiber/fluid for constipation, reflux trigger & meal-timing hygiene for GERD, anti-inflammatory/weight-management nutrition for knee OA, regular meal timing for migraine), always subordinate to renal/cardiac/anticoagulant/allergy medical limits.",
+      "scope_zh": "針對病症之實證營養原則（便秘膳食纖維與水分、胃食道逆流進食時間與誘因、膝退化性關節炎體重與抗發炎飲食、偏頭痛規律進食），並嚴格服從腎病／心衰／抗凝／過敏等醫療飲食限制。",
+      "evidence_layer_rules": "Separate biomedical nutrition guidelines from traditional TCM thermal/energetic food categories."
+    },
+    {
+      "domain_id": "dom_02_sleep_hygiene",
+      "name_en": "Sleep Hygiene",
+      "name_zh": "睡眠衛生",
+      "scope_en": "CBT-I aligned behavioral sleep practices (consistent wake time, stimulus control, sleep environment, evening light/caffeine/alcohol timing) plus medical sleep-disorder red-flag screening (OSA, restless legs, REM behavior disorder).",
+      "scope_zh": "對齊失眠認知行為治療（CBT-I）之行為原則（固定起床時間、刺激控制、睡眠環境、咖啡因／酒精／藍光時段），並涵蓋呼吸中止症（OSA）與不寧腿等須轉診醫療篩檢邊界。",
+      "evidence_layer_rules": "Prioritize AASM CBT-I evidence (PMID 33164742); explicitly note that sleep hygiene alone is insufficient monotherapy for chronic insomnia disorder."
+    },
+    {
+      "domain_id": "dom_03_stretching_mobility",
+      "name_en": "Stretching & Mobility",
+      "name_zh": "伸展活動度",
+      "scope_en": "Pain-free range-of-motion, pendulum/gentle capsular stretches (frozen shoulder), jaw relaxation/gentle ROM (TMD), and nerve-tension caution boundaries (avoid aggressive neural stretching during acute cervical/lumbar radiculopathy flare).",
+      "scope_zh": "無痛活動度練習、鐘擺與漸進關節囊伸展（五十肩）、下顎放鬆活動（顳顎關節）及神經張力警戒邊界（急性頸／腰神經根壓迫發作期避免過度暴力牽拉神經）。",
+      "evidence_layer_rules": "Cite JOSPT/BMJ/AAOS rehabilitation guidelines; include explicit stop-activity pain/paresthesia thresholds."
+    },
+    {
+      "domain_id": "dom_04_exercise_strength",
+      "name_en": "Exercise & Strength",
+      "name_zh": "運動肌力",
+      "scope_en": "Graded resistance, neuromuscular/quadriceps strengthening (knee OA), scapular/rotator cuff progressive loading, aerobic activity (low back pain, migraine, dysmenorrhea, anxiety), and pacing/deconditioning precautions.",
+      "scope_zh": "漸進式阻力與神經肌肉強化（膝退化性關節炎股四頭肌訓練、肩袖與肩胛穩定漸進負荷）、有氧運動（下背痛、偏頭痛、原發性痛經、焦慮）與循序漸進防過度訓練原則。",
+      "evidence_layer_rules": "Cite ACR/AAOS/ACP/Cochrane exercise RCT meta-analyses; include cardiopulmonary/fall/osteoporosis exercise precautions."
+    },
+    {
+      "domain_id": "dom_05_home_self_care",
+      "name_en": "Home Self-care",
+      "name_zh": "居家照護",
+      "scope_en": "Safe superficial heat/cold therapy (with neuropathy/PAD/skin-integrity exclusions), ergonomic pacing, breathwork/relaxation, safe bowel positioning (footstool), and clear OTC/herb non-substitution guardrails.",
+      "scope_zh": "安全表淺熱敷／冰敷（含糖尿病神經病變／周邊動脈疾病／皮膚破損禁忌）、人體工學與節奏管理、呼吸放鬆、排便姿勢（踏凳），以及非處方藥／中藥不可取代就醫之邊界。",
+      "evidence_layer_rules": "Clearly flag where home remedies carry moderate vs low certainty (e.g., heat in primary dysmenorrhea vs acute LBP)."
+    },
+    {
+      "domain_id": "dom_06_post_treatment_aftercare",
+      "name_en": "Post-treatment Aftercare",
+      "name_zh": "治療後照護",
+      "scope_en": "Expected normal post-acupuncture/cupping/moxa/gua sha responses vs abnormal complication triggers (pneumothorax, expanding hematoma on anticoagulants, infection, moxa burn), plus mechanism-specific herb–drug reconciliation (NO blanket 1–2h spacing rule!).",
+      "scope_zh": "針灸、拔罐、艾灸、刮痧後正常反應與異常併發症辨識（氣胸、抗凝者持續擴大血腫、感染、艾灸燙傷），以及機轉特異性中西藥整合原則（嚴禁套用通用 1–2 小時間隔規則）。",
+      "evidence_layer_rules": "Cite CCAHM CNT 7th ed. & acupuncture safety case series (PMID 36096724)."
+    },
+    {
+      "domain_id": "dom_07_red_flags_escalation",
+      "name_en": "Red Flags & Escalation",
+      "name_zh": "紅旗警訊與分級升級",
+      "scope_en": "Standardized 3-tier escalation (`emergency` / `same_day` / `routine_follow_up`) embedded across every topic with direct verified clinical criteria and complete bilingual parity.",
+      "scope_zh": "全主題統一採用三層升級標準（`emergency`／`same_day`／`routine_follow_up`），每項紅旗具直接臨床來源並維持中英文完整並列。",
+      "evidence_layer_rules": "Mandatory bilingual parity: zero safety item may omit either English or Traditional Chinese."
+    },
+    {
+      "domain_id": "dom_08_personalized_cultural_adaptation",
+      "name_en": "Personalized Cultural Adaptation",
+      "name_zh": "個人化文化飲食適配",
+      "scope_en": "Patient-elicited inquiry protocol: ask directly about preferred language, usual household meals, cooking resources, budget/food security, religious/ethical practices, and allergies before adapting nutrition/lifestyle recommendations to the patient's own stated foods.",
+      "scope_zh": "病人自述導向詢問架構：先直接詢問偏好語言、日常家庭餐點、烹調條件、預算與食材可近性、宗教／倫理飲食規範及過敏史，再將實證建議適配至病人自身習慣食物。",
+      "evidence_layer_rules": "Hard prohibition on ethnicity/name/appearance/nationality assumptions (P08_GOV_06)."
+    }
+  ]
+}

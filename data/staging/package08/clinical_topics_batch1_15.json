@@ -1,0 +1,2272 @@
+{
+  "schema_version": "p08_clinical_topics_batch1_15_v1",
+  "package_id": "package08",
+  "title_en": "Package 08 — First Batch Research: 15 Common Clinical Topics (Bilingual Staging Candidates)",
+  "title_zh": "Package 08 — 第一批研究：15 個常見臨床主題（中英文研究候選）",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "REVIEW_ONLY",
+  "canonical_condition_cards_created": 0,
+  "summary": {
+    "topics_total": 15,
+    "topics_mapped_to_existing_canonical_conditions": "15/15",
+    "unique_canonical_condition_ids_referenced": 31,
+    "unique_canonical_symptom_ids_referenced": 12,
+    "unique_canonical_drug_ids_referenced": 27,
+    "subdomains_explicitly_marked_source_pending": 8,
+    "total_tiered_red_flag_triggers": 45
+  },
+  "topics": [
+    {
+      "topic_number": 1,
+      "topic_id": "p08_topic_01_neck_pain",
+      "title_en": "Neck Pain (Nonspecific / Mechanical)",
+      "title_zh": "頸痛（非特異性／機械性頸痛）",
+      "canonical_condition_refs": [
+        "cond.neck_pain_stiff",
+        "cond.cervical_spondylosis",
+        "cond.whiplash"
+      ],
+      "canonical_symptom_refs": [
+        "sym.neck_pain"
+      ],
+      "mapping_note_en": "Maps to existing mechanical neck pain canonical cards; excludes red-flag spinal cord or vascular pathology.",
+      "mapping_note_zh": "對應既有機械性頸痛正本卡；排除脊髓壓迫或血管性紅旗病變。",
+      "applicability": {
+        "en": [
+          "Adults with acute, subacute, or chronic nonspecific mechanical neck pain without neurological deficit or red-flag trauma."
+        ],
+        "zh": [
+          "無神經功能缺損或重大外傷紅旗之急性、亞急性或慢性非特異性機械性頸痛成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "High-energy trauma/suspected cervical fracture, cervical myelopathy (gait ataxia, hand clumsiness, bowel/bladder changes), fever/meningism/infection, suspected cervical artery dissection, or malignancy."
+        ],
+        "zh": [
+          "高能量外傷或疑頸椎骨折、頸椎脊髓病變（步態不穩、手部精細動作笨拙、大小便異常）、發燒／腦膜炎／感染、疑似頸動脈剝離或惡性腫瘤。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING: No specific curative diet is established by JOSPT 2017 or 2025 nonspecific neck pain CPGs; support general balanced anti-inflammatory nutrition aligned to patient comorbidities.",
+          "zh": "SOURCE_PENDING（來源待補）：JOSPT 2017 與 2025 非特異性頸痛指引未確立特定療效飲食；建議依共病維持均衡營養。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Use a supportive pillow keeping cervical spine neutral (avoid overly stacked pillows or prone neck-rotated sleeping); address poor sleep quality which predicts neck pain persistence.",
+          "zh": "選用可維持頸椎中立位之支撐枕頭（避免枕頭過高或俯臥大幅轉頸睡姿），並改善睡眠品質以降低慢性化風險。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Gentle pain-free active cervical range of motion (rotation, chin tucks/retraction) and thoracic mobility breaks every 30–60 minutes during desk work (JOSPT 2017 CPG).",
+          "zh": "久坐每 30–60 分鐘進行溫和無痛主動頸椎活動（輕柔轉頭、收下巴縮頷）與胸椎伸展（JOSPT 2017 指引）。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Progressive deep cervical flexor endurance and scapulothoracic/upper-back strengthening plus regular aerobic activity are strongly supported for subacute/chronic neck pain (JOSPT 2017; 2025 CPG).",
+          "zh": "漸進式深層頸屈肌耐力訓練、肩胛胸廓與上背肌力強化及規律有氧運動對亞急性／慢性頸痛具明確實證（JOSPT 2017；2025 指引）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Adjust monitor height to eye level, stay active rather than using prolonged rigid cervical collars, and use brief superficial heat (15–20 min with towel barrier) for muscle spasm if skin sensation is intact.",
+          "zh": "調整螢幕至平視高度、維持日常活動避免長期配戴硬式頸圈；感覺正常者可用隔巾表淺溫敷 15–20 分鐘舒緩肌緊繃。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Mild transient soreness or small bruising for 24–48h after needling/manual care is common; avoid heavy overhead strain the same day; watch for upper-back/supraclavicular pneumothorax red flags if thoracic/trapezius points were needled.",
+          "zh": "針灸或徒手治療後 24–48 小時輕度痠脹或小瘀青屬常見反應，當日避免重度舉重；若針刺上背或鎖骨上區須留意氣胸紅旗。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask directly about the patient's daily work/caregiving postures, sleeping surfaces, preferred movement practices, and preferred language before tailoring home routines.",
+          "zh": "直接詢問患者日常工作／照護姿勢、睡眠寢具、偏好的活動方式與偏好語言，再調整居家練習。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng advises protecting the posterior neck from direct cold air/drafts (Cold-Wind obstruction of Taiyang channel) and avoiding prolonged forward-head strain; labeled as traditional self-care context.",
+        "zh": "傳統中醫養生建議避免後頸直吹冷風（防風寒阻滯太陽經）並減少久視低頭勞損（屬傳統養生觀念，非取代現代醫療評估）。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Forceful self-manipulation/neck cracking, aggressive end-range stretching into sharp radiating arm pain, or heat over insensate/inflamed skin."
+        ],
+        "zh": [
+          "自行暴力扳動甩頸、忍痛強拉至手臂放射痛加劇，或於感覺遲鈍／發炎皮膚熱敷。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Rheumatoid arthritis / Down syndrome (atlantoaxial instability risk — avoid aggressive end-range cervical mobilization), severe osteoporosis, anticoagulant use (bruising precautions)."
+        ],
+        "zh": [
+          "類風濕性關節炎（寰樞椎不穩風險，避免大幅度頸椎活動）、嚴重骨質疏鬆、抗凝血用藥者（留意瘀青血腫）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.cyclobenzaprine"
+        ],
+        "en": [
+          "If using OTC NSAIDs (ibuprofen/naproxen), observe GI/renal/CV warnings; cyclobenzaprine carries sedation/fall/anticholinergic risk especially in older adults; reconcile any herbs with prescriber/pharmacist (NO generic 1–2h spacing rule)."
+        ],
+        "zh": [
+          "若使用非處方 NSAIDs（ibuprofen／naproxen）須留意腸胃／腎／心血管警語；cyclobenzaprine 具嗜睡跌倒與抗膽鹼風險；併用中藥須與醫藥師核對機轉（不套用通用 1–2 小時間隔）。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Post-trauma severe neck pain, thunderclap headache, new facial droop/slurred speech/diplopia/vertigo (cervical artery dissection), fever with stiff neck (meningitis), or pleuritic chest pain/shortness of breath after upper-back needling",
+          "trigger_zh": "外傷後劇烈頸痛、雷擊樣頭痛、臉歪／口齒不清／複視／劇烈眩暈（疑頸動脈剝離）、發燒合併頸強直（腦膜炎），或上背針灸後胸痛呼吸困難",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911 或前往最近急診室。",
+          "source_ref": "PMID:28666405; PMID:36096724"
+        },
+        {
+          "trigger_en": "New or progressive arm weakness, hand clumsiness, gait unsteadiness, or electric shock sensation down the spine when bending the neck (Lhermitte sign)",
+          "trigger_zh": "新發或惡化之上肢無力、手部不靈活、走路不穩，或低頭時沿脊椎放射電擊感",
+          "escalation_level": "same_day",
+          "action_en": "Stop neck exercises and contact your physician the same day for neurological evaluation.",
+          "action_zh": "停止頸部練習並於當日聯繫醫師接受神經學評估。",
+          "source_ref": "PMID:28666405"
+        },
+        {
+          "trigger_en": "Mechanical neck pain failing to improve after 2–4 weeks of conservative self-care without red flags",
+          "trigger_zh": "無紅旗之機械性頸痛保守照護 2–4 週仍未見改善",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine follow-up with primary care or physical therapy for reassessment.",
+          "action_zh": "安排門診或物理治療例行追蹤重新評估。",
+          "source_ref": "PMID:40665902"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "28666405",
+          "title": "Neck Pain: Revision 2017 — Clinical Practice Guidelines (Blanpied et al., JOSPT 2017)",
+          "section_locator": "Interventions: Exercise, Mobility, Patient Education & Red Flag Screening",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28666405/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "40665902",
+          "title": "Clinical Practice Guideline: Nonspecific Neck Pain (2025)",
+          "section_locator": "Conservative Active Self-Management & Exercise Recommendations",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40665902/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "High-to-moderate certainty CPG evidence supporting active mobility, strengthening, and staying active; low/insufficient evidence for specific curative diets.",
+      "evidence_level_summary_zh": "臨床指引具中高強度證據支持主動活動、肌力強化與維持日常活動；特定療效飲食證據不足。",
+      "applicable_population_en": "Adults with uncomplicated mechanical neck pain.",
+      "applicable_population_zh": "無併發症機械性頸痛成人。",
+      "uncertainty_en": "Optimal exercise dosage/frequency varies across trials; specific pillow shapes lack universal superiority across all sleepers.",
+      "uncertainty_zh": "最佳運動劑量與頻率因研究而異；單一枕頭造型尚無適用所有人的絕對優越證據。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 2,
+      "topic_id": "p08_topic_02_cervical_radiculopathy",
+      "title_en": "Cervical Radiculopathy",
+      "title_zh": "頸椎神經根病變",
+      "canonical_condition_refs": [
+        "cond.radiculopathy"
+      ],
+      "canonical_symptom_refs": [
+        "sym.neck_pain"
+      ],
+      "mapping_note_en": "Maps to existing shared canonical card cond.radiculopathy (repo has no separate cond.cervical_radiculopathy; do NOT duplicate).",
+      "mapping_note_zh": "對應既有共用正本卡 cond.radiculopathy（庫內無獨立頸神經根病變卡，不重複建卡）。",
+      "applicability": {
+        "en": [
+          "Adults with clinician-evaluated cervical radiculopathy (arm pain/paresthesia following a dermatomal distribution) who are neurologically stable without myelopathy."
+        ],
+        "zh": [
+          "經醫師評估為頸椎神經根病變（沿皮節放射至上肢之疼痛或麻木）、神經功能穩定且無脊髓壓迫徵象之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Cervical myelopathy (bilateral hand numbness/clumsiness, spastic gait, bowel/bladder dysfunction), rapidly progressive motor weakness, trauma, fever/epidural abscess, or known cancer with new spinal pain."
+        ],
+        "zh": [
+          "頸脊髓病變（雙手麻木笨拙、步態痙攣不穩、大小便功能異常）、快速進展之肌力喪失、外傷、發燒疑硬膜外膿瘍或癌症新發脊痛。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING: No condition-specific dietary intervention is established in NASS cervical radiculopathy guidelines; maintain adequate protein/nutrition for recovery and manage comorbid diabetes.",
+          "zh": "SOURCE_PENDING（來源待補）：NASS 頸神經根病變指引無特定飲食療法；維持均衡營養並妥善控制糖尿病等共病。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Support the neck in slight neutral alignment and rest the symptomatic arm supported on a pillow across the chest/side to avoid prolonged traction on the affected nerve root.",
+          "zh": "睡眠時維持頸部中立支撐，並以枕頭墊托患側手臂以減少神經根夜間牽拉壓迫。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid repetitive cervical extension/ipsilateral rotation positions that reproduce arm radiation; gentle clinician-guided directional preference or gentle neural gliding only if symptoms centralize rather than peripheralize (NASS; JOSPT).",
+          "zh": "避免重複仰頭或向患側轉頭誘發手臂放射痛；僅於專業指導下進行使症狀向中心收斂（非向遠端惡化）之溫和活動。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Once acute irritable radicular pain calms, graded scapular stabilization, deep neck flexor endurance, and general walking/aerobic conditioning support functional recovery (NASS 2011; JOSPT 2017).",
+          "zh": "待急性劇烈放射痛緩解後，漸進式肩胛穩定、深頸屈肌耐力訓練與步行有氧有助功能恢復（NASS 2011；JOSPT 2017）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Temporarily reduce heavy overhead lifting or carrying heavy bags on the affected shoulder; brief soft-collar rest only short-term if prescribed during acute flare (avoid prolonged collar dependence).",
+          "zh": "急性期暫減重物提舉與患側肩背重包；軟式頸圈僅於醫師建議下短期使用，避免長期依賴致肌萎縮。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Monitor arm numbness/strength for 24–48h after acupuncture/manual therapy; report any new spreading weakness immediately; avoid aggressive self-stretching the same day.",
+          "zh": "針灸或徒手治療後 24–48 小時觀察手臂麻木與肌力變化，切勿當日自行猛拉頸部；若無力感加劇須立即回報。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask about daily occupational lifting, childcare, driving, or kitchen tasks that trigger arm pain so pacing fits the patient's real life.",
+          "zh": "詢問日常工作搬運、育兒、開車或家務中哪些動作會誘發臂痛，依實際生活調整負荷。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng emphasizes keeping the neck/shoulders warm and avoiding cold damp exposure; clearly distinguished from neurological nerve-root decompression care.",
+        "zh": "傳統中醫養生重視頸肩保暖防風寒濕邪（僅為傳統日常照護，不可替代神經壓迫醫療追蹤）。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Aggressive home over-the-door cervical traction without PT/physician supervision, forceful neck manipulation, or exercises causing worsening distal numbness/weakness."
+        ],
+        "zh": [
+          "未經醫師／物理治療師評估自行進行強烈居家頸椎牽引、暴力整脊，或任何導致遠端麻木無力加劇的運動。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Diabetes mellitus (peripheral neuropathy may overlap and mask heat-pack burns), rheumatoid arthritis, severe osteoporosis, spinal malignancy history."
+        ],
+        "zh": [
+          "糖尿病（周邊神經病變易混淆症狀並增熱敷燙傷風險）、類風濕性關節炎、嚴重骨質疏鬆或脊椎腫瘤病史。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.gabapentin",
+          "drug.ibuprofen",
+          "drug.naproxen"
+        ],
+        "en": [
+          "Gabapentin carries sedation/dizziness/fall risk and life-threatening respiratory depression with opioids (do NOT abruptly stop — taper per prescriber); NSAIDs carry GI/renal/CV risks; reconcile all herbs with prescriber/pharmacist."
+        ],
+        "zh": [
+          "Gabapentin 具嗜睡跌倒風險且併用鴉片類有致命呼吸抑制風險（不可驟停，須醫囑漸減）；NSAIDs 須防腸胃／腎／心血管風險；中藥併用須由醫藥師核對。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Loss of bowel/bladder control, progressive gait instability/balance loss, bilateral hand clumsiness, or severe unremitting pain with fever",
+          "trigger_zh": "大小便失禁或瀦留、進行性步態不穩、雙手精細動作退化，或劇痛伴發燒",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately (suspected spinal cord compression or epidural infection).",
+          "action_zh": "立即撥打 911 或前往急診（高度懷疑脊髓壓迫或硬膜外感染）。",
+          "source_ref": "PMID:21168100"
+        },
+        {
+          "trigger_en": "New or worsening arm/wrist/grip weakness (dropping objects) or rapidly spreading numbness",
+          "trigger_zh": "新發或惡化之手臂／手腕／握力下降（頻繁掉物）或麻木範圍快速擴大",
+          "escalation_level": "same_day",
+          "action_en": "Stop provocative exercises and contact your physician the same day for neurological/imaging evaluation.",
+          "action_zh": "停止誘發動作並於當日聯繫醫師進行神經與影像評估。",
+          "source_ref": "PMID:21168100"
+        },
+        {
+          "trigger_en": "Stable mild radicular pain not improving over 4–6 weeks of conservative care",
+          "trigger_zh": "穩定輕度神經根痛經 4–6 週保守治療無改善",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule follow-up with physician or spine specialist to review imaging/rehab plan.",
+          "action_zh": "安排主治醫師或脊椎專科門診檢討復健與影像計畫。",
+          "source_ref": "PMID:21168100; PMID:43073357"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "21168100",
+          "title": "NASS Evidence-Based Clinical Guideline for Diagnosis and Treatment of Cervical Radiculopathy from Degenerative Disorders (Bono et al., Spine J 2011)",
+          "section_locator": "Natural History, Nonoperative Rehabilitation & Surgical Red-Flag Indications",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21168100/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "43073357",
+          "title": "Prognostic Factors and Recovery Models in Cervical Radiculopathy (2026)",
+          "section_locator": "Conservative Recovery Prognosis & Follow-up Stratification",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43073357/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Most uncomplicated cases improve with conservative care over weeks to months; moderate guideline support for graded rehab, low certainty for home traction.",
+      "evidence_level_summary_zh": "多數無脊髓壓迫個案於數週至數月保守照護改善；漸進復健具中度指引支持，居家牽引證據確定性較低。",
+      "applicable_population_en": "Neurologically stable adults with degenerative cervical radiculopathy.",
+      "applicable_population_zh": "神經功能穩定之退化性頸神經根病變成人。",
+      "uncertainty_en": "Optimal timing and intensity of neural mobilization vs exercise progression remains variable across studies.",
+      "uncertainty_zh": "神經鬆動與運動進階之最佳時機與強度在不同研究間仍有差異。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 3,
+      "topic_id": "p08_topic_03_low_back_pain",
+      "title_en": "Low Back Pain (Acute & Chronic Nonspecific)",
+      "title_zh": "下背痛（急性與慢性非特異性下背痛）",
+      "canonical_condition_refs": [
+        "cond.chronic_low_back_pain",
+        "cond.acute_lumbar_sprain",
+        "cond.lumbar_spinal_stenosis"
+      ],
+      "canonical_symptom_refs": [
+        "sym.low_back_pain",
+        "sym.lumbar_soreness"
+      ],
+      "mapping_note_en": "Maps to existing lumbar pain canonical cards; excludes red-flag cauda equina, fracture, infection, or vascular causes.",
+      "mapping_note_zh": "對應既有下背痛與腰扭傷正本卡；排除馬尾症候群、骨折、感染或主動脈急症。",
+      "applicability": {
+        "en": [
+          "Adults with acute, subacute, or chronic nonspecific low back pain without red flags."
+        ],
+        "zh": [
+          "無紅旗警訊之急性、亞急性或慢性非特異性下背痛成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Cauda equina syndrome (saddle anesthesia, new urinary retention/incontinence, fecal incontinence, progressive bilateral leg weakness), major trauma/suspected fracture, fever/IV drug use/infection, history of cancer with new unexplained back pain, or tearing abdominal/back pain (AAA)."
+        ],
+        "zh": [
+          "馬尾症候群（鞍區麻木、新發尿瀦留或大小便失禁、雙下肢進行性無力）、重大外傷／疑骨折、發燒／感染風險、癌症病史新發背痛或撕裂樣腹背痛（腹主動脈瘤）。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING: ACP 2017 LBP CPG does not establish a specific curative diet for LBP; general healthy weight support and adequate hydration/fiber (to avoid constipation straining) are practical adjuncts.",
+          "zh": "SOURCE_PENDING（來源待補）：ACP 2017 下背痛指引未確立特定療效飲食；維持健康體重與避免便秘用力為合理輔助。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Place a pillow under knees when supine or between knees when side-lying to reduce lumbar torque; address coexisting sleep disturbance which worsens chronic pain sensitivity.",
+          "zh": "仰臥時膝下墊枕、側臥時雙膝間夾枕以減輕腰椎扭轉壓力；同步改善睡眠以降低疼痛敏感度。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Gentle movement breaks every 30–60 min; avoid prolonged strict bed rest (bed rest delays recovery per ACP 2017 CPG). Gentle cat-camel or pelvic tilts within comfortable range.",
+          "zh": "每 30–60 分鐘起身溫和活動；切勿長期絕對臥床（ACP 2017 指引指出臥床延緩復原），可於舒適範圍內做骨盆傾轉或貓牛伸展。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "ACP 2017 CPG strongly recommends nonpharmacologic first-line care for chronic LBP: regular walking/aerobic exercise, motor-control/core strengthening, tai chi, or yoga scaled to individual tolerance.",
+          "zh": "ACP 2017 指引強烈建議慢性下背痛優先採非藥物治療：規律步行有氧、核心動作控制訓練、太極或瑜珈（依個人耐受度漸進）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Superficial heat wrap/pad (15–20 min with skin barrier) has moderate-quality evidence for short-term relief in acute/subacute LBP (ACP 2017 Recommendation 1); lift close to body hinging at hips rather than twisting under load.",
+          "zh": "急性／亞急性下背痛使用表淺溫熱敷（隔巾 15–20 分鐘）具中度實證支持短期止痛（ACP 2017 建議 1）；搬物貼近身體屈髖勿彎腰扭轉。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Light walking after acupuncture/manual care is encouraged; avoid heavy deadlifts or twisting strain for 24h; monitor for abnormal bruising if taking anticoagulants.",
+          "zh": "針灸或徒手治療後鼓勵輕鬆散步，24 小時內避免大重量硬舉或劇烈扭腰；服用抗凝藥者留意局部血腫。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask about daily floor-sitting, gardening, caregiving, or work lifting habits and preferred movement styles (walking, tai chi, swimming, dance, gym) rather than assuming.",
+          "zh": "詢問日常是否有席地坐姿、園藝、照顧家人或搬運需求，以及偏好之運動形式（步行、太極、游泳等），不預設偏好。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng favors keeping the lower back/abdomen warm and gentle rhythmic movement (e.g., Baduanjin/Tai Chi); separated from modern medical red-flag triage.",
+        "zh": "傳統中醫養生強調腰腹保暖與溫和導引（如八段錦、太極），須與現代急症紅旗篩檢明確分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Prolonged bed rest (>1–2 days), high-load spinal flexion/twisting during acute flare, or heat pads over neuropathic/insensate skin or while sleeping (burn hazard)."
+        ],
+        "zh": [
+          "長期臥床（超過 1–2 天）、急性期負重彎腰扭轉，或於神經病變感覺遲鈍處／睡著時使用熱敷墊（燙傷風險）。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Osteoporosis (avoid forceful spinal flexion/crunches due to vertebral compression fracture risk), lumbar spinal stenosis (extension often provokes symptoms — flexion-biased cycling/walking tolerated better), pregnancy, CKD/GI ulcer (NSAID limits)."
+        ],
+        "zh": [
+          "骨質疏鬆（避免劇烈彎腰仰臥起坐防壓迫性骨折）、腰椎管狹窄（後仰常加重症狀，前傾步行／腳踏車較耐受）、懷孕、腎病／潰瘍（NSAIDs 限制）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.diclofenac",
+          "drug.cyclobenzaprine"
+        ],
+        "en": [
+          "NSAIDs (ibuprofen, naproxen, diclofenac) carry boxed GI/CV and renal risks (avoid in CKD/active ulcer/CABG); cyclobenzaprine causes drowsiness/falls/anticholinergic effects; if prescribed an SNRI (e.g., duloxetine) or opioid, observe suicidality/serotonin/respiratory precautions and never abruptly stop or stack sedatives."
+        ],
+        "zh": [
+          "NSAIDs（ibuprofen、naproxen、diclofenac）具腸胃／心血管黑框與腎毒風險（腎病／潰瘍／CABG 禁用）；cyclobenzaprine 致嗜睡跌倒與抗膽鹼反應；若醫師處方 SNRI 或鴉片類須守自殺／血清素／呼吸抑制警語且切勿驟停或混用鎮靜劑。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Saddle numbness (groin/buttocks), new difficulty urinating or urinary/fecal incontinence, progressive bilateral leg weakness, or sudden tearing abdominal/back pain with lightheadedness",
+          "trigger_zh": "鞍區（會陰／臀部）麻木、新發排尿困難或大小便失禁、雙腿進行性無力，或突發撕裂樣腹背痛伴頭暈",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately (suspected cauda equina syndrome or aortic emergency).",
+          "action_zh": "立即撥打 911 或前往急診（高度懷疑馬尾症候群或主動脈急症）。",
+          "source_ref": "PMID:28192789"
+        },
+        {
+          "trigger_en": "New foot drop / progressive single-leg weakness, fever/chills with back pain, or severe back pain after fall in an older adult/osteoporosis patient",
+          "trigger_zh": "新發垂足或單側下肢進行性無力、背痛伴發燒畏寒，或高齡／骨鬆患者跌倒後劇烈背痛",
+          "escalation_level": "same_day",
+          "action_en": "Stop exercise and contact your physician the same day for urgent evaluation.",
+          "action_zh": "停止運動並於當日聯繫醫師接受緊急門診評估。",
+          "source_ref": "PMID:28192789"
+        },
+        {
+          "trigger_en": "Uncomplicated low back pain persisting >4–6 weeks without red flags",
+          "trigger_zh": "無紅旗之單純下背痛持續逾 4–6 週未緩解",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine follow-up for structured rehabilitation review.",
+          "action_zh": "安排例行門診追蹤與復健計畫調整。",
+          "source_ref": "PMID:28192789"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "28192789",
+          "title": "ACP Clinical Practice Guideline: Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain (Qaseem et al., Ann Intern Med 2017)",
+          "section_locator": "Recommendations 1 & 2 (Superficial heat, exercise, tai chi, yoga, mindfulness, staying active)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28192789/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Strong ACP recommendation for staying active and nonpharmacologic exercise/mind-body modalities in chronic LBP; moderate evidence for superficial heat in acute/subacute LBP.",
+      "evidence_level_summary_zh": "ACP 強烈建議維持活動與慢性下背痛非藥物運動／身心訓練；急性／亞急性表淺熱敷具中度實證。",
+      "applicable_population_en": "Adults with acute, subacute, or chronic nonspecific LBP.",
+      "applicable_population_zh": "急性、亞急性或慢性非特異性下背痛成人。",
+      "uncertainty_en": "No single exercise modality is universally superior for every LBP phenotype; adherence and individual tolerance drive outcomes.",
+      "uncertainty_zh": "尚無單一運動流派對所有下背痛亞型絕對最優，長期持續性與個別耐受度為關鍵。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 4,
+      "topic_id": "p08_topic_04_sciatica",
+      "title_en": "Sciatica (Lumbar Radicular Pain)",
+      "title_zh": "坐骨神經痛（腰椎神經根痛）",
+      "canonical_condition_refs": [
+        "cond.sciatica",
+        "cond.lumbar_disc_herniation",
+        "cond.piriformis_syndrome"
+      ],
+      "canonical_symptom_refs": [
+        "sym.low_back_pain"
+      ],
+      "mapping_note_en": "Maps to existing sciatica, lumbar disc herniation, and piriformis syndrome canonical cards.",
+      "mapping_note_zh": "對應既有坐骨神經痛、腰椎間盤突出與梨狀肌症候群正本卡。",
+      "applicability": {
+        "en": [
+          "Adults with unilateral radiating leg pain below the knee (sciatica/lumbar radiculopathy) who are neurologically stable without cauda equina signs."
+        ],
+        "zh": [
+          "單側下肢放射過膝痛（坐骨神經痛／腰神經根病變）、神經功能穩定且無馬尾徵象之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Cauda equina syndrome, acute/progressive foot drop or severe motor weakness, fever/epidural abscess, spinal fracture, or cancer-related spinal compression."
+        ],
+        "zh": [
+          "馬尾症候群、急性或惡化之垂足／重度肌無力、發燒／硬膜外膿瘍、脊椎骨折或腫瘤壓迫。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING: No specific diet cures sciatica (BMJ 2019); adequate fiber/hydration helps avoid constipation straining that acutely spikes intradiscal/radicular pain.",
+          "zh": "SOURCE_PENDING（來源待補）：BMJ 2019 指引無特定療效飲食；補充足夠纖維與水分避免排便過度用力誘發神經根劇痛。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Try side-lying on the unaffected side with a pillow between knees/ankles, or supine with calves elevated on pillows (90/90 rest position) to reduce sciatic tension at night.",
+          "zh": "夜間可嘗試健側側臥並於雙膝與腳踝間夾枕，或仰臥墊高小腿減輕坐骨神經張力。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid aggressive straight-leg hamstring stretching during acute irritable flares (stretches an inflamed nerve root!). Use short, gentle position changes and clinician-guided directional mobility only if pain centralizes (BMJ 2019; 2026 exercise framework).",
+          "zh": "急性劇痛期切勿強力直腿拉筋（會過度牽拉發炎神經根！）；改以短時溫和姿勢切換，並在專業指導下進行症狀收斂導向活動（BMJ 2019）。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Short, frequent pain-tolerable walks (e.g., 5–10 min intervals) beat strict bed rest (BMJ 2019); progress gradually to hip/gluteal and core stabilization as acute leg pain subsides.",
+          "zh": "短時多次之可耐受步行（如每次 5–10 分鐘）優於絕對臥床（BMJ 2019）；待急性腿痛緩解後漸進加強臀肌與核心穩定。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Limit prolonged slouched sitting (>20–30 min); use lumbar support roll when seated; short superficial heat or cold over lumbar/gluteal muscles (15 min with barrier) for comfort if sensation is intact.",
+          "zh": "避免連續久坐癱坐逾 20–30 分鐘並加用腰靠；局部感覺正常者可於腰臀肌短時隔巾溫敷或冷敷 15 分鐘舒緩。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Walk gently for 5–10 min post-session if comfortable; avoid long car rides or heavy bending the same day; track whether radiating symptoms move closer to the back vs further down the foot.",
+          "zh": "治療後若舒適可輕鬆散步 5–10 分鐘，當日避免長途開車與彎腰搬重；記錄放射痛是向腰部收斂或向足部加重。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask about commute duration, work sitting/standing demands, and daily home squatting/floor tasks to design realistic movement breaks.",
+          "zh": "詢問通勤時間、工作久坐／久站比例與居家蹲跪／地板動作需求，設計可行活動間隔。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng emphasizes keeping the lower back and lower limbs warm and avoiding sitting on cold/damp ground (Cold-Damp Bi concept).",
+        "zh": "傳統中醫養生提醒腰腿保暖、避免久坐陰冷潮濕地面（寒濕痹觀念，須與現代神經學評估分層）。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Aggressive toe-touch/hamstring stretching into sharp shooting leg pain, prolonged bed rest, heavy loaded flexion, or hot packs over numb dermatomes (burn risk!)."
+        ],
+        "zh": [
+          "強行彎腰碰腳尖／猛拉腿後肌誘發劇烈放射痛、長期臥床、負重屈腰，以及於麻木皮節熱敷（極易燙傷！）。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Diabetes (diabetic amyotrophy/neuropathy differential + thermal burn risk), peripheral arterial disease (vascular claudication mimics neurogenic claudication), pregnancy (avoid supine vena cava compression after 20 weeks)."
+        ],
+        "zh": [
+          "糖尿病（須鑑別神經病變且防熱敷燙傷）、周邊動脈疾病（須鑑別血管性間歇跛行）、懷孕逾 20 週避免長時間平躺。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.gabapentin",
+          "drug.ibuprofen",
+          "drug.naproxen"
+        ],
+        "en": [
+          "Note BMJ 2019 & clinical trials show limited efficacy of gabapentinoids/NSAIDs for sciatica while carrying sedation/fall/respiratory (with opioids) or GI/renal risks; never self-escalate doses or mix sedatives/alcohol."
+        ],
+        "zh": [
+          "BMJ 2019 指出 NSAIDs 與 gabapentinoids 對坐骨神經痛療效有限但具嗜睡跌倒、呼吸抑制（併鴉片）或腸胃腎風險；切勿自行加量或混用酒精鎮靜劑。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Saddle numbness (groin/perineum), inability to urinate or new urinary/bowel incontinence, or rapidly progressive weakness in both legs",
+          "trigger_zh": "鞍區（會陰／胯下）麻木、無法排尿或新發大小便失禁、雙下肢快速進行性無力",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately (cauda equina emergency).",
+          "action_zh": "立即撥打 911 或前往急診（馬尾症候群急症）。",
+          "source_ref": "PMID:31744805"
+        },
+        {
+          "trigger_en": "New foot drop (toes catching when walking), leg buckling/giving way, or intolerable escalating pain unresponsive to rest",
+          "trigger_zh": "新發垂足（走路腳尖拖地絆倒）、患肢軟腳無力或休息亦無法緩解之持續劇痛",
+          "escalation_level": "same_day",
+          "action_en": "Stop exercises and seek same-day physician evaluation.",
+          "action_zh": "停止運動並於當日就醫接受神經學評估。",
+          "source_ref": "PMID:31744805"
+        },
+        {
+          "trigger_en": "Persistent radiating leg pain interfering with function beyond 6–8 weeks without red flags",
+          "trigger_zh": "無紅旗但影響日常功能之坐骨神經痛持續超過 6–8 週",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine follow-up with physician to discuss imaging, physical therapy, or specialist options.",
+          "action_zh": "安排例行門診與醫師討論影像、物理治療或專科選項。",
+          "source_ref": "PMID:31744805; PMID:38832179"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "31744805",
+          "title": "Diagnosis and Treatment of Sciatica (Jensen et al., BMJ 2019)",
+          "section_locator": "Initial Conservative Management, Staying Active, Medication Limitations & Cauda Equina Red Flags",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31744805/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "42578611",
+          "title": "Exercise-Based Framework for Sciatica Rehabilitation (2026)",
+          "section_locator": "Graded Loading & Symptom-Guided Progression",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42578611/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Favorable natural history in most patients; moderate support for staying active and graded activity while avoiding prolonged bed rest.",
+      "evidence_level_summary_zh": "多數個案自然病程趨向改善；中度實證支持維持溫和活動並避免長期臥床。",
+      "applicable_population_en": "Neurologically stable adults with lumbar radicular pain.",
+      "applicable_population_zh": "神經功能穩定之腰神經根痛成人。",
+      "uncertainty_en": "Evidence does not favor one rigid exercise protocol over individualized symptom-guided activity; surgical vs conservative timing after >3 months is individualized (PMID 38832179).",
+      "uncertainty_zh": "尚無單一固定運動處方優於個別化症狀導向活動；逾 3 個月之手術與保守選擇須個別評估（PMID 38832179）。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 5,
+      "topic_id": "p08_topic_05_frozen_shoulder",
+      "title_en": "Frozen Shoulder (Adhesive Capsulitis)",
+      "title_zh": "五十肩（沾黏性肩關節囊炎）",
+      "canonical_condition_refs": [
+        "cond.frozen_shoulder"
+      ],
+      "canonical_symptom_refs": [
+        "sym.shoulder_pain"
+      ],
+      "mapping_note_en": "Exact match to canonical card cond.frozen_shoulder and sym.shoulder_pain.",
+      "mapping_note_zh": "精確對應正本卡 cond.frozen_shoulder 與 sym.shoulder_pain。",
+      "applicability": {
+        "en": [
+          "Adults with clinician-diagnosed primary or secondary adhesive capsulitis (progressive restriction of BOTH active and passive shoulder range of motion, notably external rotation)."
+        ],
+        "zh": [
+          "經醫師評估為原發性或次發性沾黏性肩關節囊炎（主動與被動肩關節活動度皆受限，尤以外旋明顯）之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Acute shoulder fracture or dislocation, septic arthritis (red/hot/swollen joint + fever), acute full-thickness rotator cuff tear after trauma, malignancy, or referred cardiac/diaphragmatic pain."
+        ],
+        "zh": [
+          "急性肩部骨折或脫位、化膿性關節炎（關節紅腫熱痛伴發燒）、外傷後急性肩袖全層斷裂、腫瘤或心因性／橫膈牽涉痛。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING for curative diet; however, optimal glycemic control in patients with diabetes mellitus is clinically relevant because diabetes increases frozen shoulder incidence and prolongs stiffness (JOSPT 2013).",
+          "zh": "SOURCE_PENDING（無特定療效飲食試驗）；但糖尿病為五十肩重要危險因子並延緩復原，維持穩定血糖控制具明確臨床意義（JOSPT 2013）。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid lying directly on the painful shoulder; when supine, place a small pillow under the affected elbow/arm so the humeral head does not sag backward into pain; when side-lying on unaffected side, hug a pillow with the affected arm.",
+          "zh": "避免壓迫患肩側睡；仰臥時於患側肘臂下墊小枕防肱骨頭後墜牽痛，健側側臥時患臂環抱枕頭減輕夜間痛。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Stage-matched stretching is critical (JOSPT 2013 CPG): during high-irritability \"freezing\" phase, do ONLY gentle short-duration pain-free pendulum swings and table slides (aggressive stretching worsens capsulitis!); during moderate/low-irritability \"frozen/thawing\" phases, progress to sustained gentle flexion, external rotation (cane/doorway), and cross-body stretches.",
+          "zh": "依分期與激惹度調整伸展極為關鍵（JOSPT 2013 指引）：高激惹「冰凍期」僅做溫和無痛鐘擺與桌面滑動（暴力拉筋反加重發炎！）；進入中低激惹「凍結／解凍期」再漸進進行手杖上舉、門框外旋與交叉伸展。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Introduce gentle pain-free isometric scapular and rotator cuff strengthening as pain irritability decreases; avoid heavy overhead loading until passive ROM improves.",
+          "zh": "隨疼痛激惹下降後加入無痛肩胛與肩袖等長強化，被動活動度改善前避免重度過頭舉重。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Brief warm shower or moist heat (10–15 min with barrier) BEFORE gentle mobility exercises may improve tissue comfort if skin sensation is normal (JOSPT 2013); dress the painful arm first to avoid sudden jerky reaches.",
+          "zh": "皮膚感覺正常者可於溫和伸展前先溫熱淋浴或熱敷 10–15 分鐘放鬆組織（JOSPT 2013）；穿衣先穿患側臂避免突發猛扯。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Perform gentle pain-free ROM within 1–2 hours after acupuncture/joint mobilization while tissue feels looser; stop if post-stretch aching lasts >2 hours.",
+          "zh": "針灸或關節鬆動後 1–2 小時內趁組織較鬆時進行溫和無痛活動；若活動後痠痛持續超過 2 小時代表過度刺激，下次須減量。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask which daily reaching tasks matter most to the patient (dressing, grooming, cooking, reaching high shelves, prayer/spiritual postures) and build stage-safe goals around those exact tasks.",
+          "zh": "詢問患者最在意哪些日常伸手動作（穿衣、梳洗、烹調、取高物或宗教姿勢），圍繞患者實際目標設定安全進度。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng notes protecting the shoulder from direct nighttime air-conditioning/cold drafts (Lou Jian Feng / \"fifty-year shoulder\" concept); distinct from biomedical capsular staging.",
+        "zh": "傳統中醫養生重視夜間肩部保暖防風寒直吹（「漏肩風」觀念），須與現代關節囊分期復健區分。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "\"No pain, no gain\" forceful hanging from a bar or aggressive pulling during high-irritability freezing phase; heat over diabetic neuropathic/insensate skin."
+        ],
+        "zh": [
+          "高激惹發炎期強忍劇痛拉單槓或暴力扯肩；糖尿病神經感覺遲鈍皮膚直接高溫熱敷。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Diabetes mellitus & thyroid disorders (higher prevalence, slower recovery — check endocrine control), prior breast cancer/axillary lymph node dissection (lymphedema precautions on affected arm!)."
+        ],
+        "zh": [
+          "糖尿病與甲狀腺疾病（盛行率高且復原慢，須檢視內分泌控制）、乳癌術後腋下淋巴結清除史（患側手臂須嚴守淋巴水腫防護！）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.metformin"
+        ],
+        "en": [
+          "If oral/intra-articular corticosteroids are prescribed by physician, monitor blood glucose closely in patients with diabetes; observe NSAID GI/renal/CV precautions."
+        ],
+        "zh": [
+          "若醫師處方口服或關節內類固醇，糖尿病患須嚴密監測血糖飆升；使用 NSAIDs 遵守腸胃／腎／心血管警語。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Left or bilateral shoulder pain accompanied by chest pressure, shortness of breath, sweating, jaw pain, or nausea; OR red, hot, swollen shoulder with fever",
+          "trigger_zh": "左肩或雙肩痛伴胸悶壓迫、呼吸困難、冒冷汗、下巴痛或噁心；或肩關節紅腫發熱合併發燒",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out acute coronary syndrome or septic arthritis).",
+          "action_zh": "立即撥打 911 或前往急診（排除急性冠心症或化膿性關節炎）。",
+          "source_ref": "CDC Heart Attack Signs; PMID:23636125"
+        },
+        {
+          "trigger_en": "Sudden severe shoulder pain/deformity or inability to lift the arm after a fall, or new arm numbness/weakness",
+          "trigger_zh": "跌倒後突發劇烈肩痛／變形或完全無法抬臂，或新發手臂麻木無力",
+          "escalation_level": "same_day",
+          "action_en": "Stop shoulder stretches and seek same-day medical/imaging evaluation.",
+          "action_zh": "停止伸展並於當日就醫接受影像與骨科評估。",
+          "source_ref": "PMID:23636125"
+        },
+        {
+          "trigger_en": "Unremitting severe night pain or plateaued ROM despite 6–12 weeks of stage-appropriate therapy",
+          "trigger_zh": "經 6–12 週分期適度治療仍持續嚴重夜痛或活動度停滯",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Follow up with physician/orthopedics to reassess diagnosis and discuss adjunctive options (e.g., PT, corticosteroid injection).",
+          "action_zh": "回診主治／骨科重新確認診斷並討論物理治療或注射等輔助選項。",
+          "source_ref": "PMID:23636125"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "23636125",
+          "title": "JOSPT Clinical Practice Guidelines: Shoulder Pain and Mobility Deficits — Adhesive Capsulitis (Kelley et al., JOSPT 2013)",
+          "section_locator": "Irritability-Matched Stretching Intensity, Patient Education & Diabetes Risk",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23636125/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Strong CPG consensus for irritability-matched stretching and patient education; recovery typically spans 12–24 months.",
+      "evidence_level_summary_zh": "臨床指引支持依激惹度分級伸展與衛教；自然復原期常需 12–24 個月。",
+      "applicable_population_en": "Adults with primary or secondary adhesive capsulitis.",
+      "applicable_population_zh": "原發性或次發性五十肩成人。",
+      "uncertainty_en": "Optimal comparative effectiveness of hydrodilatation vs corticosteroid injection vs PT alone continues to evolve (PMID 43166910).",
+      "uncertainty_zh": "關節囊擴張術、類固醇注射與單純物理治療之長期相對優勢仍有演進證據（PMID 43166910）。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 6,
+      "topic_id": "p08_topic_06_rotator_cuff",
+      "title_en": "Rotator Cuff Disorders (Tendinopathy / Subacromial Pain)",
+      "title_zh": "肩袖肌群病變（肌腱病變／肩峰下夾擠痛）",
+      "canonical_condition_refs": [
+        "cond.rotator_cuff",
+        "cond.subacromial_impingement"
+      ],
+      "canonical_symptom_refs": [
+        "sym.shoulder_pain"
+      ],
+      "mapping_note_en": "Maps to existing cond.rotator_cuff and cond.subacromial_impingement canonical cards.",
+      "mapping_note_zh": "對應既有正本卡 cond.rotator_cuff 與 cond.subacromial_impingement。",
+      "applicability": {
+        "en": [
+          "Adults with atraumatic rotator cuff–related shoulder pain (painful arc, pain with overhead reach/resisted abduction or external rotation) without acute traumatic full-thickness tear."
+        ],
+        "zh": [
+          "非外傷性肩袖相關肩痛（疼痛弧、過頭伸手或阻力外展／外旋痛）且無急性外傷全層斷裂之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Acute traumatic tear with sudden loss of active elevation (pseudoparalysis), fracture/dislocation, septic arthritis, cervical radiculopathy mimicking shoulder pain, or visceral/cardiac referred pain."
+        ],
+        "zh": [
+          "外傷後突發無法主動抬臂（假性麻痺）疑急性全層斷裂、骨折脫位、化膿性關節炎、頸神經根牽涉痛或心臟／內臟牽涉痛。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING: No specific dietary regimen is established for rotator cuff tendinopathy; general smoking cessation and metabolic health support tendon healing.",
+          "zh": "SOURCE_PENDING（來源待補）：肩袖肌腱病變無特定飲食處方；戒菸與良好代謝控制有助肌腱修復。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid sleeping directly on the symptomatic shoulder or with the arm tucked overhead under the pillow; support the arm on a chest pillow when side-lying on the opposite side.",
+          "zh": "避免壓迫患肩睡覺或手臂高舉壓於枕下；健側側臥時以抱枕托住患臂減輕肌腱壓迫。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Thoracic extension mobility and gentle posterior shoulder stretch (sleeper/cross-body only within mild stretch, zero pinching at anterior/top shoulder).",
+          "zh": "胸椎伸展活動度訓練與溫和後肩囊伸展（僅輕微拉感，嚴禁引發肩前／肩頂尖銳夾擠痛）。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "First-line evidence-based treatment: progressive, load-managed rotator cuff external-rotation and scapular stabilizer strengthening (3–4×/week for ≥8–12 weeks, keeping exercise pain mild ≤3–4/10 and settling within 24h; PMID 43091336, 42260441).",
+          "zh": "第一線實證處置：漸進式負荷管理之肩袖外旋與肩胛穩定肌力訓練（每週 3–4 次持續至少 8–12 週，訓練痛感維持輕微 ≤3–4/10 且 24 小時內消退；PMID 43091336, 42260441）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Modify repetitive overhead reaching/heavy lifting temporarily (use step-stool instead of reaching overhead); brief ice (10–15 min with cloth) after aggravating flares if sensation is intact.",
+          "zh": "暫時減少反覆高舉過頭與舉重動作（以踏凳取高物）；激惹發作後感覺正常者可隔布冰敷 10–15 分鐘。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid heavy overhead pressing for 24h after acupuncture/rehab; resume prescribed low-load cuff exercises once post-needling soreness settles.",
+          "zh": "針灸或復健後 24 小時內避免過頭重訓；待針後輕微痠感退去再恢復低負荷肩袖訓練。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask about specific overhead tasks in the patient's job, household chores, or sports (lifting cookware, childcare, swimming, racket sports) to customize load modification.",
+          "zh": "詢問工作、家務（如舉重鍋、抱孩童）或運動中的過頭動作，量身調整負荷。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM emphasizes gentle continuous tendon-nourishing movement and avoiding sudden cold exposure after sweating; separate from biomedical progressive tendon loading.",
+        "zh": "傳統中醫強調汗出當風防寒與溫和舒筋活動，須與現代肌腱漸進負荷原則分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Painful overhead upright rows, behind-the-neck presses, or pushing through sharp impingement pain that worsens night pain."
+        ],
+        "zh": [
+          "忍痛進行直立划船、頸後推舉或任何使夜間痛惡化之尖銳夾擠動作。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Diabetes mellitus & smoking (impaired tendon healing), anticoagulant use, prior breast/axillary surgery (lymphedema arm precautions)."
+        ],
+        "zh": [
+          "糖尿病與吸菸（減緩肌腱修復）、抗凝血用藥、乳癌／腋下術後淋巴水腫風險側防護。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.celecoxib"
+        ],
+        "en": [
+          "Short-term NSAIDs carry GI/renal/CV risks; fluoroquinolone antibiotics carry FDA boxed warning for tendinopathy/tendon rupture — pause heavy loading and notify prescriber if taking fluoroquinolones!"
+        ],
+        "zh": [
+          "短期 NSAIDs 具腸胃／腎／心血管風險；Fluoroquinolone 類抗生素具肌腱炎／斷裂黑框警告，服藥期間須暫停高負荷訓練並告知醫師！"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Shoulder pain with chest pressure/tightness, dyspnea, diaphoresis, or jaw/arm radiation; OR hot/red/swollen shoulder with fever",
+          "trigger_zh": "肩痛伴胸悶、呼吸困難、冒冷汗或下巴放射痛；或肩部紅腫熱痛伴發燒",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911 或前往急診室。",
+          "source_ref": "CDC Heart Attack Warning Signs"
+        },
+        {
+          "trigger_en": "Sudden \"pop\" and abrupt loss of ability to raise the arm after a fall or heavy lift",
+          "trigger_zh": "跌倒或提重物時突感「啪」聲並立即無法主動抬臂",
+          "escalation_level": "same_day",
+          "action_en": "Stop shoulder loading and obtain same-day orthopedic/medical evaluation for acute full-thickness cuff tear.",
+          "action_zh": "停止負重並於當日就醫評估急性肩袖全層斷裂。",
+          "source_ref": "PMID:43091336"
+        },
+        {
+          "trigger_en": "No functional improvement after 8–12 weeks of consistent progressive exercise therapy",
+          "trigger_zh": "規律漸進肌力訓練 8–12 週仍無功能改善",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Follow up with physician/orthopedics to evaluate imaging or further management.",
+          "action_zh": "回診主治／骨科評估影像檢查與後續處置。",
+          "source_ref": "PMID:42260441"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "43091336",
+          "title": "Shoulder-Focused Exercise for External-Rotator Capacity and Rotator-Cuff Tendinopathy (2026)",
+          "section_locator": "Progressive External-Rotator Loading & Symptom-Guided Progression",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43091336/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "42260441",
+          "title": "Exercise Interventions for Rotator Cuff-Related Shoulder Pain: Systematic Review/Meta-Analysis (2026)",
+          "section_locator": "Resistance Exercise Efficacy vs Passive Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42260441/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Strong consistent evidence for progressive resistance exercise as first-line care for atraumatic rotator cuff–related pain.",
+      "evidence_level_summary_zh": "強烈一致證據支持漸進式阻力訓練作為非外傷性肩袖痛第一線處置。",
+      "applicable_population_en": "Adults with atraumatic rotator cuff tendinopathy or subacromial pain syndrome.",
+      "applicable_population_zh": "非外傷性肩袖肌腱病變或肩峰下疼痛症候群成人。",
+      "uncertainty_en": "Relative superiority of high-load vs low-load cuff protocols and exact pain-monitoring cutoffs remain under investigation.",
+      "uncertainty_zh": "高負荷與低負荷肩袖訓練之相對優劣及精確疼痛容許上限仍持續研究中。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 7,
+      "topic_id": "p08_topic_07_knee_oa",
+      "title_en": "Knee Osteoarthritis",
+      "title_zh": "膝關節退化性關節炎",
+      "canonical_condition_refs": [
+        "cond.knee_osteoarthritis"
+      ],
+      "canonical_symptom_refs": [
+        "sym.knee_pain"
+      ],
+      "mapping_note_en": "Exact match to canonical card cond.knee_osteoarthritis and sym.knee_pain.",
+      "mapping_note_zh": "精確對應正本卡 cond.knee_osteoarthritis 與 sym.knee_pain。",
+      "applicability": {
+        "en": [
+          "Adults with symptomatic knee osteoarthritis (activity-related knee pain, brief morning stiffness <30 min, crepitus/reduced ROM)."
+        ],
+        "zh": [
+          "具症狀之膝退化性關節炎成人（活動相關膝痛、晨僵 <30 分鐘、關節摩擦感或活動受限）。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Hot, red, acutely swollen knee with fever (rule out septic arthritis / crystal arthropathy), acute traumatic locked knee or hemarthrosis, unilateral calf swelling/redness/warmth (DVT), or suspected bone tumor."
+        ],
+        "zh": [
+          "膝關節紅腫發熱合併發燒（排除化膿性關節炎或痛風／假痛風急性發作）、外傷後急性卡鎖或關節積血、單側小腿腫脹發紅發熱（深層靜脈栓塞 DVT）或疑似骨腫瘤。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "For patients with overweight or obesity, sustainable modest weight loss (≥5% body weight, dose-response benefit up to ≥10%) is STRONGLY recommended by ACR 2019 & AAOS CPGs to reduce knee joint loading and pain; pair nutrition adjustments with exercise rather than restrictive crash dieting.",
+          "zh": "體重過重或肥胖者，持續適度減重（減少 ≥5% 體重即具實證效益，達 ≥10% 效果更顯著）為 ACR 2019 與 AAOS 指引強烈建議之核心處置，宜結合運動而非極端節食。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Place a pillow between knees when side-lying to avoid bone-on-bone medial knee pressure; address disturbed sleep which amplifies OA pain sensitivity.",
+          "zh": "側臥時雙膝間夾枕減少內側膝關節壓迫，並改善睡眠以降低關節炎疼痛敏感度。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Daily gentle knee flexion/extension range-of-motion (heel slides, seated gentle knee swings) and calf/hamstring flexibility help prevent flexion contractures.",
+          "zh": "每日溫和膝屈伸活動（床面足跟滑動、坐姿輕擺）及小腿／腿後肌伸展，預防關節屈曲攣縮。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "ACR 2019 & AAOS STRONGLY recommend regular land-based or aquatic aerobic exercise (walking, cycling, swimming), quadriceps/hip strengthening, neuromuscular balance training, and Tai Chi (strongly recommended in ACR 2019!).",
+          "zh": "ACR 2019 與 AAOS 強烈建議規律陸上或水中低衝擊有氧運動（步行、單車、游泳）、股四頭肌與髖肌強化、神經肌肉平衡訓練以及太極（ACR 2019 列為強烈建議！）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Wear well-cushioned, stable flat footwear; use a cane in the CONTRALATERAL hand when gait stability or pain requires unloading (ACR 2019 strong recommendation when indicated); brief heat for morning stiffness or ice for post-activity flare (barrier protection, intact skin sensation).",
+          "zh": "穿著緩震穩定平底鞋；步態不穩或明顯疼痛時以「健側手」持拐杖減壓（ACR 2019 強烈建議）；感覺正常者晨僵可用溫敷、活動後腫脹可用隔布冰敷。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid deep squats, prolonged kneeling, or high-impact stairs immediately after needling; resume low-impact walking/quad sets next day.",
+          "zh": "針灸後當日避免深蹲、久跪或高衝擊爬樓梯；隔日可恢復低衝擊步行與股四頭肌收縮練習。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask about daily squatting/kneeling routines (cooking, toilet/floor habits, gardening, religious practices) and preferred foods/beverages before offering joint-friendly alternatives or weight-support nutrition.",
+          "zh": "詢問日常是否有深蹲、跪姿（烹調、如廁、園藝或宗教禮拜）及個人飲食習慣，在不預設族裔的前提下提供護膝替代方案與飲食支持。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM emphasizes keeping the knees warm against wind-cold-dampness and practicing Tai Chi; Tai Chi is uniquely supported by BOTH traditional practice and ACR 2019 strong biomedical evidence.",
+        "zh": "傳統中醫強調膝部保暖防風寒濕及練習太極；其中太極同時獲得傳統養生與 ACR 2019 現代指引強烈實證支持。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "High-impact plyometrics/jumping during painful flares, prolonged deep kneeling on hard floors, or thermal packs on insensate/edematous/infected skin."
+        ],
+        "zh": [
+          "疼痛發作期進行跳躍等高衝擊訓練、硬地長時間深跪，或於感覺異常／紅腫感染皮膚熱敷。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Cardiovascular disease (pace aerobic exercise per medical clearance), diabetes neuropathy (foot/thermal inspection), CKD/HTN/peptic ulcer (strict oral NSAID limits; topical NSAIDs preferred first per ACR 2019 when appropriate)."
+        ],
+        "zh": [
+          "心血管疾病（依醫囑循序有氧）、糖尿病神經病變（注意足部與熱敷安全）、腎病／高血壓／消化性潰瘍（口服 NSAIDs 受限，ACR 2019 建議膝 OA 優先考慮外用 NSAIDs）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.diclofenac",
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.celecoxib",
+          "drug.acetaminophen"
+        ],
+        "en": [
+          "ACR 2019 strongly recommends topical NSAIDs (e.g., topical diclofenac) for knee OA before oral NSAIDs (especially in age ≥75 or GI/renal/CV risk); acetaminophen max 4g/day (lower in liver disease/alcohol); note ACR 2019 recommends AGAINST glucosamine and chondroitin for knee OA due to lack of consistent benefit."
+        ],
+        "zh": [
+          "ACR 2019 強烈建議膝 OA 優先考慮外用 NSAIDs（如外用 diclofenac，尤其 ≥75 歲或腸胃／腎／心血管高風險者）；乙醯胺酚遵守肝病／飲酒上限；另 ACR 2019 基於缺乏一致療效而不建議膝 OA 常規使用葡萄糖胺與軟骨素。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Hot, red, severely swollen knee with fever/chills and inability to bear weight; OR new unilateral calf swelling, warmth, redness, and pain (plus chest pain/dyspnea)",
+          "trigger_zh": "膝關節發熱發紅劇烈腫脹伴發燒畏寒且無法承重；或單側小腿腫脹發熱發紅疼痛（尤伴胸痛氣喘）",
+          "escalation_level": "emergency",
+          "action_en": "Go to the nearest Emergency Department immediately (rule out septic arthritis or DVT/PE).",
+          "action_zh": "立即前往急診（排除化膿性關節炎或深層靜脈栓塞／肺栓塞）。",
+          "source_ref": "PMID:31908163"
+        },
+        {
+          "trigger_en": "Sudden mechanical knee locking (unable to straighten), acute swelling after trauma, or repeated knee buckling causing falls",
+          "trigger_zh": "膝關節突發機械性卡鎖（無法伸直）、外傷後急性腫脹或反覆軟腳跌倒",
+          "escalation_level": "same_day",
+          "action_en": "Stop weight-bearing exercise and contact your physician the same day.",
+          "action_zh": "停止承重運動並於當日聯繫醫師評估。",
+          "source_ref": "PMID:42825585"
+        },
+        {
+          "trigger_en": "Progressive functional decline limiting walking or sleep despite consistent exercise and conservative measures",
+          "trigger_zh": "規律運動與保守治療下步行或睡眠功能仍持續惡化",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine orthopedic/primary care follow-up to review treatment options.",
+          "action_zh": "安排主治／骨科門診追蹤評估後續方案。",
+          "source_ref": "PMID:31908163; PMID:42825585"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "31908163",
+          "title": "2019 ACR/Arthritis Foundation Guideline for Management of Osteoarthritis of Hand, Hip, and Knee (Kolasinski et al., Arthritis Rheumatol 2020)",
+          "section_locator": "Strong Recommendations: Exercise, Weight Loss, Tai Chi, Cane, Topical NSAIDs; Against Glucosamine/Chondroitin",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31908163/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "42825585",
+          "title": "AAOS Clinical Practice Guideline Summary: Management of Osteoarthritis of the Knee (2026)",
+          "section_locator": "Non-Arthroplasty Self-Management, Exercise & Weight Management",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42825585/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "High-certainty strong guideline evidence for exercise, weight loss (when overweight/obese), Tai Chi, self-efficacy education, and topical NSAIDs.",
+      "evidence_level_summary_zh": "高強度指引證據支持運動、過重者減重、太極、自我效能衛教與外用 NSAIDs。",
+      "applicable_population_en": "Adults with symptomatic knee osteoarthritis.",
+      "applicable_population_zh": "具症狀之膝退化性關節炎成人。",
+      "uncertainty_en": "Optimal exercise supervision format and magnitude of benefit from individual knee braces/insoles vary across subgroups.",
+      "uncertainty_zh": "運動監督模式與各式護膝／鞋墊在不同亞群之效益幅度仍有變異。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 8,
+      "topic_id": "p08_topic_08_headache_migraine",
+      "title_en": "Headache and Migraine (Primary)",
+      "title_zh": "頭痛與偏頭痛（原發性）",
+      "canonical_condition_refs": [
+        "cond.migraine",
+        "cond.tension_headache",
+        "cond.cervicogenic_headache",
+        "cond.medication_overuse_headache",
+        "cond.menstrual_migraine"
+      ],
+      "canonical_symptom_refs": [
+        "sym.headache"
+      ],
+      "mapping_note_en": "Maps to existing primary headache/migraine canonical cards; strictly excludes secondary emergency headaches (SNOOP10 red flags).",
+      "mapping_note_zh": "對應既有原發性頭痛與偏頭痛正本卡；嚴格排除 SNOOP10 次發性急症頭痛。",
+      "applicability": {
+        "en": [
+          "Adults with clinician-diagnosed primary headache (migraine, tension-type, or cervicogenic headache) without secondary neurological red flags."
+        ],
+        "zh": [
+          "經醫師評估為原發性頭痛（偏頭痛、緊縮型或頸源性頭痛）且無次發性神經紅旗之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Thunderclap sudden worst headache (\"worst headache of life\"), fever/stiff neck/rash, focal neurological deficit/vision loss/confusion/seizure, new headache age >50 with jaw claudication/scalp tenderness (giant cell arteritis), head trauma, pregnancy/postpartum new severe headache (preeclampsia/CVST), or cancer/immunosuppression."
+        ],
+        "zh": [
+          "突發雷擊樣劇烈頭痛（一生最痛）、發燒／頸強直／皮疹、局部神經缺損／視力喪失／意識混亂／抽搐、50 歲以上新發頭痛伴咀嚼痛／頭皮壓痛（巨細胞動脈炎）、頭部外傷、孕期或產後新發劇烈頭痛（子癇前症／腦靜脈竇血栓）或癌症／免疫抑制病史。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Maintain regular meal timing (avoid skipping meals/fasting which triggers migraine), steady daily hydration, and stable moderate caffeine intake (avoid sudden caffeine swings/withdrawal); keep a personalized headache diary to test suspected triggers rather than imposing universal restrictive diets (PMID 43158636).",
+          "zh": "維持規律三餐（避免空腹跳餐誘發偏頭痛）、穩定水分攝取及穩定適量咖啡因（避免忽高忽低或戒斷誘發）；以個人頭痛日誌驗證真實誘因，不盲目施行廣泛忌口（PMID 43158636）。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Consistent sleep and wake schedule every day including weekends (both sleep deprivation and oversleeping trigger migraine; screen for sleep apnea in morning-headache patients; PMID 43158636).",
+          "zh": "每日（含週末）固定就寢與起床時間（睡眠不足與補眠過久皆易誘發偏頭痛；晨間頭痛須篩檢睡眠呼吸中止症；PMID 43158636）。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Gentle neck/upper-trapezius and jaw relaxation breaks for tension-type and cervicogenic headache components.",
+          "zh": "針對緊縮型與頸源性頭痛成分，進行溫和頸肩與下顎放鬆伸展。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Regular moderate aerobic exercise (30–40 min, 3×/week, with gradual warm-up and hydration) reduces migraine frequency and severity in RCT meta-analyses (PMID 43158636).",
+          "zh": "規律中度有氧運動（每週 3 次、每次 30–40 分鐘，搭配暖身與補水）於隨機試驗統合分析證實可減少偏頭痛發作頻率與強度（PMID 43158636）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Rest in a dark, quiet room with cool forehead/neck compress during acute migraine attacks; practice slow paced breathing or mindfulness-based stress reduction; track acute medication days per month to prevent Medication-Overuse Headache (MOH)!",
+          "zh": "急性偏頭痛發作時於暗室安靜休息並局部冷敷額頸；平時練習緩慢呼吸或正念減壓；務必記錄每月止痛藥天數以防「藥物過度使用頭痛（MOH）」！"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Hydrate well and avoid bright screens/intense exertion for several hours after acupuncture; log attack frequency and intensity over 4–8 weeks to evaluate preventive response.",
+          "zh": "針灸後補充水分並暫避強光螢幕與劇烈運動數小時；持續記錄 4–8 週發作頻率與強度供評估。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask directly about daily coffee/tea/caffeinated beverages, fasting practices (religious or work-shift), and work screen schedules before suggesting meal or caffeine pacing.",
+          "zh": "直接詢問日常茶／咖啡飲用習慣、輪班或宗教禁食安排及螢幕工時，以個人作息微調規律進食與咖啡因節奏。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM links recurrent headaches to emotional stress, irregular rest, and wind-cold exposure; separated clearly from biomedical MOH limits and SNOOP10 emergency triage.",
+        "zh": "傳統中醫養生重視情志調暢、作息規律與頭頸避風寒，須與現代藥物過度使用頭痛警界與急症紅旗嚴格分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Taking acute analgesics/NSAIDs ≥15 days/month or triptans/opioids/combination analgesics ≥10 days/month (high Medication-Overuse Headache risk!); sudden high-intensity unconditioned exertion in exertion-triggered migraine."
+        ],
+        "zh": [
+          "單純止痛藥／NSAIDs 每月服用 ≥15 天或 triptans／鴉片類／複方止痛藥每月 ≥10 天（極高藥物過度使用頭痛風險！）；未暖身驟然劇烈運動。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Migraine WITH aura + estrogen-containing contraceptives/HRT (elevated ischemic stroke risk — discuss with prescriber!), uncontrolled hypertension, pregnancy (many migraine preventives & NSAIDs contraindicated/restricted)."
+        ],
+        "zh": [
+          "預兆型偏頭痛合併含雌激素避孕藥／荷爾蒙（缺血性中風風險升高，須與醫師討論！）、未控制高血壓、懷孕（多數偏頭痛藥物受限）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.acetaminophen",
+          "drug.propranolol",
+          "drug.estradiol"
+        ],
+        "en": [
+          "Monitor monthly acute-medication days (MOH prevention); propranolol (migraine preventive) must not be abruptly stopped and is contraindicated in asthma; avoid estrogen in migraine with aura per medical guidance."
+        ],
+        "zh": [
+          "嚴控每月急性止痛用藥天數（防 MOH）；預防用藥 propranolol 不可驟停且氣喘禁用；預兆型偏頭痛須與醫師評估雌激素風險。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Sudden explosive \"worst headache of your life\" (thunderclap), headache with fever/stiff neck/rash, facial droop/slurred speech/arm weakness/confusion/seizure, sudden vision loss, OR new severe headache during pregnancy/postpartum",
+          "trigger_zh": "突發雷擊樣「一生最劇烈頭痛」、合併發燒／頸僵／皮疹、臉歪／口齒不清／單側無力／意識混亂／抽搐、突發視力喪失，或孕期／產後新發劇烈頭痛",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911 或前往急診室。",
+          "source_ref": "CDC Stroke Signs; PMID:43158636"
+        },
+        {
+          "trigger_en": "New headache onset after age 50 (especially with temple tenderness, jaw pain while chewing, or visual blurring — giant cell arteritis), or rapidly worsening headache over days",
+          "trigger_zh": "50 歲以上新發頭痛（尤伴太陽穴壓痛、咀嚼下顎痠痛或視力模糊，須排除巨細胞動脈炎）或數日內快速惡化之頭痛",
+          "escalation_level": "same_day",
+          "action_en": "Contact your physician the same day for urgent evaluation (ESR/CRP/neurological assessment).",
+          "action_zh": "當日聯繫醫師接受緊急評估（含發炎指標與神經學檢查）。",
+          "source_ref": "PMID:43158636"
+        },
+        {
+          "trigger_en": "Increasing headache days (≥4–8 days/month) or relying on acute pain medicines >2 days/week",
+          "trigger_zh": "頭痛天數增加（每月 ≥4–8 天）或每週依賴止痛藥超過 2 天",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine follow-up with primary care or neurology to discuss preventive treatment.",
+          "action_zh": "安排主治或神經科門診評估預防性治療方案。",
+          "source_ref": "PMID:41721442"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "43158636",
+          "title": "Lifestyle and Migraine: Neurobiological Mechanisms and Clinical Evidence (2026)",
+          "section_locator": "SEEDS Framework: Sleep Regularity, Exercise, Regular Meals/Hydration, Stress Management & Trigger Diary",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43158636/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "41721442",
+          "title": "Unmet Treatment Needs in Migraine: OVERCOME (US) Study (Headache 2026)",
+          "section_locator": "Preventive Care Escalation & Acute Medication Overuse Prevention",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41721442/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Moderate-to-high evidence for regular sleep/meals, aerobic exercise, behavioral relaxation, and MOH prevention; low certainty for universal food-elimination diets.",
+      "evidence_level_summary_zh": "中高強度證據支持規律作息與進食、有氧運動、放鬆訓練與預防藥物過度使用頭痛；廣泛食物忌口證據不足。",
+      "applicable_population_en": "Adults with primary migraine, tension-type, or cervicogenic headache.",
+      "applicable_population_zh": "原發性偏頭痛、緊縮型或頸源性頭痛成人。",
+      "uncertainty_en": "Individual dietary triggers vary widely and are often confounded by premonitory migraine cravings rather than true causation.",
+      "uncertainty_zh": "個人食物誘因差異極大，且常與偏頭痛前驅期食慾變化混淆，未必皆為真實致因。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 9,
+      "topic_id": "p08_topic_09_tmj",
+      "title_en": "Temporomandibular Joint Disorders (TMD / TMJ)",
+      "title_zh": "顳顎關節障礙（TMD／TMJ）",
+      "canonical_condition_refs": [
+        "cond.tmd"
+      ],
+      "canonical_symptom_refs": [],
+      "mapping_note_en": "Exact match to canonical card cond.tmd (no separate TMJ symptom card in symptoms.json).",
+      "mapping_note_zh": "精確對應正本卡 cond.tmd（symptoms.json 無獨立顳顎症狀卡）。",
+      "applicability": {
+        "en": [
+          "Adults with chronic or subacute myofascial or intra-articular TMD (jaw aching, masticatory muscle tenderness, painful clicking, or reduced mouth opening) without acute trauma or dental infection."
+        ],
+        "zh": [
+          "無急性外傷或牙源性感染之亞急性／慢性肌筋膜或關節內顳顎關節障礙成人（咀嚼肌痠痛、張口疼痛彈響或受限）。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Suspected mandibular fracture/dislocation, acute odontogenic abscess/facial cellulitis (fever, swelling, trismus), giant cell arteritis (jaw claudication in age >50 with headache/vision changes), trigeminal neuralgia, or cardiac exertional jaw pain."
+        ],
+        "zh": [
+          "下頷骨折或急性脫臼、牙源性膿瘍／顏面蜂窩性組織炎（發燒、腫脹、牙關緊閉）、50 歲以上巨細胞動脈炎（咀嚼間歇痛伴頭痛／視力異常）、三叉神經痛或心因性運動誘發下顎痛。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "During painful flares, choose soft, easy-to-chew foods cut into small bites; temporarily avoid hard/chewy foods (nuts, tough meats, crusty bread, chewy candy, gum) and wide biting into thick sandwiches/whole apples (BMJ 2023 TMD CPG).",
+          "zh": "疼痛發作期選擇軟質易咀嚼食物並切成小塊，暫避堅果、韌肉、口香糖與過度張大口咬硬果或厚三明治（BMJ 2023 TMD 指引）。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid stomach sleeping with chin/jaw pressed into the pillow; screen for nocturnal bruxism and sleep apnea with dentist/physician if waking with jaw tightness or morning headache.",
+          "zh": "避免俯臥壓迫下巴或側臉；若晨起牙關緊繃或頭痛，建議由牙醫／醫師評估夜間磨牙與睡眠呼吸中止症。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "BMJ 2023 TMD Guideline strongly supports supervised jaw exercises and gentle stretching (controlled hinge opening with tongue lightly on the palate behind upper front teeth, stopping BEFORE clicking or sharp pain) plus postural/neck mobility.",
+          "zh": "BMJ 2023 指引強烈支持指導下之溫和下顎運動與伸展（舌尖輕抵上門牙後方顎部做受控張合，於彈響或尖銳痛前停止）並配合頸部姿勢放鬆。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Gentle therapist-guided isometric jaw stabilization and cervical/scapular postural endurance exercises reduce chronic TMD pain (BMJ 2023; PMID 42930579).",
+          "zh": "溫和下顎等長穩定與頸肩姿勢耐力訓練有助減輕慢性 TMD 疼痛（BMJ 2023；PMID 42930579）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Maintain resting jaw posture (\"lips together, teeth slightly apart, tongue resting gently on palate\"); eliminate parafunctional habits (daytime clenching, nail/pen biting, resting chin on hand); brief warm moist compress (10–15 min) over masseter/temporalis muscles for myofascial tension.",
+          "zh": "維持下顎休息位（「雙唇輕閉、上下牙齒微開不咬合、舌輕抵上顎」）；戒除日間咬牙、咬筆／指甲與托腮習慣；肌緊繃可用溫濕敷咬肌／顳肌 10–15 分鐘。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Eat soft foods for 24h after jaw/facial acupuncture or manual release; avoid wide yawning (support chin gently when yawning); monitor for minor facial bruising.",
+          "zh": "臉頰或下顎針灸／放鬆後 24 小時改吃軟食，打哈欠時輕托下巴避免過度張大口，並留意輕微臉部瘀青。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask which everyday foods and snacks are part of the patient's household meals and suggest softer preparations of THOSE same preferred foods (e.g., slow-cooked proteins, stewed vegetables, soft grains/soups) during flares.",
+          "zh": "詢問病人日常餐點與點心內容，於發作期在病人原有喜愛食材中選擇燉軟、切小塊或湯粥等軟質烹調方式。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng links jaw clenching to emotional constraint and advises gentle facial relaxation and warmth; distinct from BMJ 2023 dental/conservative TMD guidance.",
+        "zh": "傳統中醫認為牙關緊咬常與情緒緊繃有關，重視局部保暖與放鬆，須與 BMJ 2023 現代保守治療建議分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Forcing a locked jaw open, chewing gum to \"exercise\" the jaw, or pursuing irreversible occlusal grinding/bite alteration (BMJ 2023 recommends AGAINST irreversible dental procedures for chronic TMD!)."
+        ],
+        "zh": [
+          "強行扳開卡住的下顎、以嚼口香糖「訓練」咬肌，或進行不可逆磨牙調咬合處置（BMJ 2023 明確反對不可逆牙科處置！）。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Rheumatoid/inflammatory arthritis (TMJ erosive involvement), severe anxiety/bruxism, obstructive sleep apnea, anticoagulant use (facial needle bruising)."
+        ],
+        "zh": [
+          "類風濕性關節炎（可能侵犯顳顎關節）、重度焦慮／磨牙、阻塞性睡眠呼吸中止症、抗凝血用藥（臉部針後易瘀青）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.sertraline",
+          "drug.escitalopram"
+        ],
+        "en": [
+          "SSRIs (sertraline/escitalopram) can occasionally worsen nocturnal bruxism — discuss with prescriber rather than stopping abruptly; short-term NSAIDs subject to GI/renal/CV limits."
+        ],
+        "zh": [
+          "SSRI 類抗鬱藥（如 sertraline／escitalopram）偶可加重夜間磨牙，須與處方醫師討論切勿擅停；短期 NSAIDs 遵守腸胃／腎／心血管警語。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Exertional jaw pain with chest tightness/shortness of breath/sweating; OR fever with facial swelling, difficulty swallowing, or inability to open mouth",
+          "trigger_zh": "活動誘發下顎痛伴胸悶／氣喘／冒冷汗；或發燒合併臉部腫脹、吞嚥困難或牙關緊閉",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out cardiac ischemia or deep-space dental infection).",
+          "action_zh": "立即撥打 911 或前往急診（排除心肌缺血或深層顏面感染）。",
+          "source_ref": "CDC Heart Attack Signs; PMID:38101929"
+        },
+        {
+          "trigger_en": "Acute jaw locking (stuck open or stuck closed), trauma, OR new jaw chewing fatigue/pain in age >50 with headache or visual changes (giant cell arteritis)",
+          "trigger_zh": "急性下顎卡住（張開合不上或閉合打不開）、外傷，或 50 歲以上新發咀嚼無力痠痛伴頭痛／視力改變（疑巨細胞動脈炎）",
+          "escalation_level": "same_day",
+          "action_en": "Seek same-day dental/medical evaluation.",
+          "action_zh": "當日接受牙科或內科緊急評估。",
+          "source_ref": "PMID:38101929"
+        },
+        {
+          "trigger_en": "Persistent jaw pain lasting >4–6 weeks despite self-care",
+          "trigger_zh": "居家照護逾 4–6 週仍持續下顎疼痛",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Follow up with dentist/orofacial pain specialist or physical therapist for conservative multimodal care (CBT, PT, splint evaluation).",
+          "action_zh": "安排牙科／口腔顏面疼痛專科或物理治療門診評估保守整合方案。",
+          "source_ref": "PMID:38101929"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "38101929",
+          "title": "BMJ Clinical Practice Guideline: Management of Chronic Pain Associated with Temporomandibular Disorders (Busse et al., BMJ 2023)",
+          "section_locator": "Strong Recommendations for CBT, Therapist-Assisted Jaw Mobilization/Exercise, Self-Care; Against Irreversible Procedures",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38101929/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "42930579",
+          "title": "Conservative and Minimally Invasive Treatments for Temporomandibular Disorders (2026)",
+          "section_locator": "Conservative First-Line Pathways",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42930579/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Strong BMJ 2023 CPG evidence for conservative multimodal self-care, jaw exercises, and CBT; strong recommendation against irreversible occlusal interventions.",
+      "evidence_level_summary_zh": "BMJ 2023 強烈支持保守居家照護、下顎運動與認知行為治療，並反對不可逆牙科調咬合。",
+      "applicable_population_en": "Adults with chronic/subacute non-infectious, non-traumatic TMD.",
+      "applicable_population_zh": "非感染、非外傷性亞急性／慢性 TMD 成人。",
+      "uncertainty_en": "Standalone occlusal splints without behavioral/exercise care show conditional/lower certainty benefit in BMJ 2023.",
+      "uncertainty_zh": "未搭配行為與運動治療之單獨咬合板在 BMJ 2023 中屬於條件性低中度確定性證據。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 10,
+      "topic_id": "p08_topic_10_insomnia",
+      "title_en": "Chronic Insomnia Disorder",
+      "title_zh": "慢性失眠障礙",
+      "canonical_condition_refs": [
+        "cond.insomnia"
+      ],
+      "canonical_symptom_refs": [
+        "sym.insomnia",
+        "sym.dream_disturbed_sleep"
+      ],
+      "mapping_note_en": "Maps to cond.insomnia and sym.insomnia / sym.dream_disturbed_sleep; excludes untreated OSA, parasomnias, or acute psychiatric crisis.",
+      "mapping_note_zh": "對應正本卡 cond.insomnia 與 sym.insomnia／sym.dream_disturbed_sleep；排除未治療呼吸中止症或急性精神危機。",
+      "applicability": {
+        "en": [
+          "Adults with difficulty initiating or maintaining sleep or early-morning awakening causing daytime impairment, without untreated primary sleep apnea or acute mania/suicidality."
+        ],
+        "zh": [
+          "入睡困難、難以維持睡眠或早醒並影響日間功能，且無未治療呼吸中止症或急性躁期／自殺危機之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Active suicidal ideation/crisis, acute mania/psychosis, suspected obstructive sleep apnea (loud snoring, witnessed gasping/apneas, severe daytime sleepiness/drowsy driving), restless legs/severe iron deficiency, or acute alcohol/benzodiazepine withdrawal."
+        ],
+        "zh": [
+          "積極自殺念頭／危機、急性躁症／精神病、疑似阻塞性睡眠呼吸中止症（劇烈打鼾、目擊呼吸暫停、嚴重嗜睡／疲勞駕駛）、不寧腿／重度缺鐵，或急性酒精／鎮靜劑戒斷。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid caffeine at least 6–8 hours before bedtime; avoid alcohol as a sleep aid (fragments second-half sleep and worsens snoring/apnea); avoid heavy/spicy late meals within 2–3 hours of bed (AASM 2021; CDC Sleep).",
+          "zh": "睡前至少 6–8 小時避免咖啡因；切勿以酒精助眠（破壞後半夜睡眠並惡化打鼾與呼吸暫停）；睡前 2–3 小時避免油膩大餐（AASM 2021；CDC 睡眠指引）。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "AASM 2021 CPG STRONGLY recommends multi-component Cognitive Behavioral Therapy for Insomnia (CBT-I) as first-line treatment (NOTE: sleep hygiene alone is NOT recommended as standalone monotherapy for chronic insomnia!). Core behavioral anchors: fixed wake time 7 days/week, stimulus control (leave bed if awake >15–20 min and return only when sleepy), dark/cool/quiet bedroom, and limiting daytime naps.",
+          "zh": "AASM 2021 指引強烈建議「失眠認知行為治療（CBT-I）」為第一線處置（註：指引明載單獨睡眠衛生不足以作為慢性失眠單一療法！）。核心行為包含：每週 7 天固定起床時間、刺激控制（清醒逾 15–20 分鐘先離床，有睡意再回床）、涼暗安靜臥室與減少日間長睡。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Gentle restorative stretching or progressive muscle relaxation 30–60 minutes before bed lowers somatic arousal.",
+          "zh": "睡前 30–60 分鐘進行溫和伸展或漸進式肌肉放鬆有助降低身體覺醒度。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Regular daytime aerobic or resistance exercise with morning natural light exposure strengthens circadian drive; avoid vigorous stimulating exercise right before bedtime if it delays sleep onset.",
+          "zh": "規律日間有氧／肌力運動配合早晨自然日照可強化晝夜節律；避免臨睡前劇烈運動延遲入睡。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Establish a 30–60 min screen-free wind-down routine; avoid clock-watching during nighttime awakenings; write down next-day worries earlier in the evening.",
+          "zh": "建立 30–60 分鐘無螢幕睡前緩衝儀式；夜間醒來避免盯看時鐘；於傍晚提早寫下待辦憂慮。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Some patients feel pleasantly drowsy after acupuncture — avoid rushing into high-alert driving if groggy; track sleep latency/awakenings in a simple 2-week sleep diary.",
+          "zh": "針灸後部分人會感放鬆嗜睡，若感昏沉先休息再駕車；以簡易 2 週睡眠日誌追蹤入睡與夜醒變化。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask directly about evening tea/herbal-drink habits, shift work, multi-generational household noise/caregiving schedules, and preferred language before proposing wind-down timing.",
+          "zh": "詢問夜間茶飲習慣、輪班作息、家庭照護與居住環境，在不預設文化前提下調整睡前作息。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng suggests warm foot soaking before bed and calming emotional activity at night (Nourishing Heart Shen); separated cleanly from AASM CBT-I clinical therapy.",
+        "zh": "傳統中醫養生常建議睡前溫水泡腳（糖尿病周邊神經病變者嚴防燙傷！）與夜間靜心養神，須與 AASM CBT-I 臨床療法明確分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Strict unguided sleep restriction therapy in patients with bipolar disorder (sleep loss can trigger mania!), seizure disorders, high fall risk, or safety-sensitive commercial driving; hot foot soaks in diabetic neuropathy."
+        ],
+        "zh": [
+          "躁鬱症（睡眠剝奪可能誘發躁期！）、癲癇、高跌倒風險或職業駕駛者，未經專科指導切勿自行進行嚴格睡眠限制；糖尿病神經病變禁高溫泡腳。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Bipolar disorder, seizure disorder, obstructive sleep apnea, GERD/nocturia/chronic pain (treat underlying nocturnal disruptors!), hyperthyroidism, depression/anxiety."
+        ],
+        "zh": [
+          "躁鬱症、癲癇、阻塞性睡眠呼吸中止症、胃食道逆流／夜尿／慢性疼痛（須同步處理夜間干擾源）、甲狀腺機能亢進、憂鬱／焦慮。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.zolpidem",
+          "drug.alprazolam",
+          "drug.lorazepam",
+          "drug.trazodone"
+        ],
+        "en": [
+          "Zolpidem carries FDA Boxed Warning for complex sleep behaviors (sleep-driving/walking — stop immediately if occurs!); benzodiazepines (alprazolam/lorazepam) carry 3 Boxed Warnings (opioid respiratory depression, abuse, life-threatening abrupt withdrawal — NEVER stop abruptly!); review activating medications (steroids, decongestants, stimulants, Ma Huang, late-day diuretics) with prescriber."
+        ],
+        "zh": [
+          "Zolpidem 具複雜睡眠行為黑框警告（夢遊／夢駕即刻停藥就醫）；苯二氮平類（alprazolam／lorazepam）具鴉片呼吸抑制與驟停致命戒斷黑框，切勿自行驟停！並與醫師檢視干擾睡眠藥物（類固醇、減充血劑、麻黃、晚間利尿劑）。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Suicidal thoughts/self-harm intent, episodes of sleep-driving or complex sleep behaviors on sleep medication, or acute severe confusion/hallucinations",
+          "trigger_zh": "出現自殺念頭／自傷意圖、服用安眠藥後出現夢遊／夢駕等複雜睡眠行為，或急性嚴重意識混亂／幻覺",
+          "escalation_level": "emergency",
+          "action_en": "Call/Text 988 (U.S. Suicide & Crisis Lifeline) or call 911 / go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打／簡訊 988（美國危機專線）或撥打 911／前往最近急診室。",
+          "source_ref": "PMID:37338876; FDA Zolpidem SPL"
+        },
+        {
+          "trigger_en": "Severe daytime drowsiness causing near-miss driving accidents, or sudden emergence of racing thoughts/decreased need for sleep (suspected mania)",
+          "trigger_zh": "嚴重日間嗜睡危及駕車安全，或突發思緒奔馳／不睡仍極度亢奮（疑躁期發作）",
+          "escalation_level": "same_day",
+          "action_en": "Do not drive; contact your physician/psychiatrist the same day.",
+          "action_zh": "立即停止駕車並於當日聯繫主治或精神科醫師。",
+          "source_ref": "PMID:33164742"
+        },
+        {
+          "trigger_en": "Loud snoring/gasping (possible OSA) or insomnia persisting >3 months despite behavioral changes",
+          "trigger_zh": "大聲打鼾／夜間憋氣（疑呼吸中止症）或行為調整下失眠持續逾 3 個月",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine medical visit for sleep study screening or formal CBT-I referral.",
+          "action_zh": "安排例行門診評估睡眠呼吸檢查或正式 CBT-I 轉介。",
+          "source_ref": "PMID:33164742; PMID:41975142"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "33164742",
+          "title": "AASM Clinical Practice Guideline: Behavioral and Psychological Treatments for Chronic Insomnia Disorder in Adults (Edinger et al., J Clin Sleep Med 2021)",
+          "section_locator": "Strong Recommendation for Multi-Component CBT-I; Conditional Against Sleep Hygiene Alone as Monotherapy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33164742/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "41975142",
+          "title": "AASM Combination Treatment Guidance for Chronic Insomnia Disorder in Adults (2026)",
+          "section_locator": "Behavioral + Pharmacologic Safety Coordination",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41975142/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "High-certainty strong guideline evidence for multi-component CBT-I; low certainty for standalone sleep hygiene tips without behavioral therapy.",
+      "evidence_level_summary_zh": "高強度指引證據支持多面向 CBT-I；單純睡眠衛生衛教作單一療法之證據不足。",
+      "applicable_population_en": "Adults with chronic insomnia disorder.",
+      "applicable_population_zh": "慢性失眠障礙成人。",
+      "uncertainty_en": "Response to standalone non-CBT-I relaxation or acupuncture varies individually; combining CBT-I with pharmacotherapy requires clinician oversight (PMID 41975142).",
+      "uncertainty_zh": "單獨放鬆或針灸之個別反應差異較大；合併藥物與行為治療須醫師監督（PMID 41975142）。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 11,
+      "topic_id": "p08_topic_11_constipation",
+      "title_en": "Chronic Constipation (Functional / Idiopathic)",
+      "title_zh": "慢性便秘（功能性／原發性便秘）",
+      "canonical_condition_refs": [
+        "cond.chronic_constipation"
+      ],
+      "canonical_symptom_refs": [
+        "sym.constipation"
+      ],
+      "mapping_note_en": "Exact match to canonical card cond.chronic_constipation and sym.constipation.",
+      "mapping_note_zh": "精確對應正本卡 cond.chronic_constipation 與 sym.constipation。",
+      "applicability": {
+        "en": [
+          "Adults with uncomplicated functional/idiopathic chronic constipation (<3 bowel movements/week, hard/lumpy stools, straining) without alarm features or bowel obstruction."
+        ],
+        "zh": [
+          "無警訊徵象或腸梗阻之單純功能性／慢性便秘成人（每週排便 <3 次、硬便或排便費力）。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Suspected bowel obstruction (severe abdominal pain/distension, vomiting, inability to pass gas/stool), rectal bleeding/melena, unexplained weight loss, iron-deficiency anemia, new-onset constipation age ≥50 without up-to-date colorectal screening, or pelvic floor dyssynergia unresponsive to fiber."
+        ],
+        "zh": [
+          "疑似腸梗阻（劇烈腹痛腹脹、嘔吐、停止排氣排便）、血便／黑便、不明原因體重減輕、缺鐵性貧血、50 歲以上新發便秘未完成大腸篩檢，或對高纖反應不佳之骨盆底協同障礙。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "AGA/ACG 2023 Guideline conditionally recommends soluble fiber supplementation (specifically psyllium >10 g/day, titrated gradually over 1–2 weeks to limit bloating) paired with adequate daily hydration (for patients without fluid restrictions); whole fruits/vegetables/legumes/oats/kiwifruit/prunes as tolerated (PMID 37211380).",
+          "zh": "AGA/ACG 2023 指引建議優先補充水溶性膳食纖維（尤以洋車前子 psyllium >10 g/日，於 1–2 週漸進加量以防脹氣）並搭配充足水分（無限水共病者）；依耐受度攝取蔬果、豆類、燕麥、奇異果或黑棗（PMID 37211380）。"
+        },
+        "sleep": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING: Direct trials linking isolated sleep hygiene to chronic constipation resolution are limited; consistent morning wake/breakfast routines harness the gastrocolic reflex.",
+          "zh": "SOURCE_PENDING（來源待補）：單獨睡眠干預治療便秘之直接試驗有限；固定晨起與早餐時間有助啟動胃結腸反射。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Gentle abdominal clockwise self-massage (avoid in acute abdominal pain, pregnancy without approval, or AAA) and hip-flexed squatting posture (placing a small footstool under feet on the toilet) straightens the anorectal angle and reduces straining.",
+          "zh": "排便時於腳下墊小踏凳抬高雙膝（模擬蹲姿拉直直腸肛門角）減少用力；無腹痛／懷孕／主動脈瘤禁忌者可輕柔順時針腹部按摩。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Regular moderate physical activity (e.g., daily brisk walking 20–30 min) supports colonic motility in sedentary adults.",
+          "zh": "久坐成人維持規律中度體能活動（如每日快走 20–30 分鐘）有助促進腸道蠕動。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Do not ignore the urge to defecate; allow unhurried toilet time 15–30 min after breakfast without prolonged straining (>5–10 min risks hemorrhoids); avoid chronic unsupervised anthraquinone stimulant laxatives (senna, Da Huang/rhubarb — hypokalemia & melanosis coli risk!).",
+          "zh": "有便意勿忍耐，早餐後 15–30 分鐘保留充裕如廁時間但避免用力久蹲（逾 5–10 分鐘易致痔瘡）；切勿長期自行依賴蒽醌類刺激性瀉藥（番瀉葉、生大黃——有低血鉀與結腸黑變病風險！）。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Drink water after acupuncture and track stool consistency using the Bristol Stool Form Scale (goal Type 3–4); report severe cramping or watery diarrhea if taking herbal formulas.",
+          "zh": "針灸後補充水分並以布里斯托大便分類（目標第 3–4 型）記錄排便；服用中藥後若現劇烈絞痛或水瀉應暫停並回報。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask what fibrous foods, fruits, legumes, soups, and fluids the patient already eats and enjoys, and increase soluble fiber gradually within those exact foods rather than prescribing unfamiliar Western-only items.",
+          "zh": "詢問病人平常習慣攝取哪些蔬果、豆類、雜糧、湯品與飲水，於病人原有飲食中漸進增加水溶性纖維。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM differentiates dry/heat vs Qi-deficiency constipation and uses warm fluids/moistening seeds (e.g., sesame); separated from AGA/ACG biomedical fiber/osmotic guidelines and bowel-obstruction exclusions.",
+        "zh": "傳統中醫區分燥熱與氣虛便秘並重視溫飲潤腸，須與 AGA/ACG 實證指針及腸梗阻紅旗排除分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "High-dose bulk-forming fiber (psyllium) WITHOUT adequate fluid intake (esophageal/bowel impaction hazard!), bulk fiber in suspected bowel obstruction or severe opioid-induced constipation, and chronic stimulant anthraquinone overuse."
+        ],
+        "zh": [
+          "服用車前子等膨脹性纖維未搭配足量飲水（食道／腸道阻塞風險！）、疑似腸梗阻或嚴重鴉片類便秘單用高纖，以及長期濫用蒽醌類刺激瀉藥。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Heart failure / CKD / cirrhosis (STRICT fluid and potassium/magnesium limits — avoid magnesium oxide laxatives in CKD CrCl <20–30 per AGA/ACG 2023!), hypothyroidism, Parkinson disease, diabetes, pregnancy."
+        ],
+        "zh": [
+          "心衰竭／慢性腎病／肝硬化（嚴守限水與鉀／鎂上限——AGA/ACG 2023 警示腎功能不全避免氧化鎂瀉藥！）、甲狀腺低下、巴金森氏症、糖尿病、懷孕。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.oxycodone",
+          "drug.ondansetron",
+          "drug.amlodipine",
+          "drug.furosemide",
+          "drug.digoxin"
+        ],
+        "en": [
+          "Review constipating drugs with prescriber (opioids like oxycodone, iron supplements, calcium channel blockers, anticholinergics, ondansetron); prolonged stimulant laxatives (incl. Da Huang/senna) cause hypokalemia potentiating furosemide/digoxin arrhythmias (FDA Furosemide SPL)."
+        ],
+        "zh": [
+          "與醫師盤點致便秘藥物（鴉片類、鐵劑、CCB、抗膽鹼藥、ondansetron）；長期刺激性瀉藥（含生大黃／番瀉葉）致低血鉀會放大 furosemide 與地高辛心律不整風險（FDA 標籤明確點名）。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Severe escalating abdominal pain/distension, persistent vomiting, inability to pass gas or stool, fever, OR heavy rectal bleeding/black tarry stools",
+          "trigger_zh": "劇烈惡化腹痛腹脹、持續嘔吐、完全無法排氣排便、發燒，或大量血便／解黑便",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out bowel obstruction, perforation, or GI hemorrhage).",
+          "action_zh": "立即撥打 911 或前往急診（排除腸梗阻、腸穿孔或腸胃道出血）。",
+          "source_ref": "PMID:37211380"
+        },
+        {
+          "trigger_en": "New rectal bleeding, unintentional weight loss, or persistent severe constipation in older/medically complex patients",
+          "trigger_zh": "新發少量血便、不明原因體重減輕，或高齡／共病患者持續嚴重便秘",
+          "escalation_level": "same_day",
+          "action_en": "Contact your physician promptly for urgent evaluation and colorectal screening review.",
+          "action_zh": "儘速聯繫醫師接受評估與大腸檢查確認。",
+          "source_ref": "PMID:37211380"
+        },
+        {
+          "trigger_en": "Uncomplicated constipation failing to improve after 2–4 weeks of fiber/hydration/lifestyle adjustment",
+          "trigger_zh": "無紅旗之便秘經 2–4 週纖維與生活調整仍未改善",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Follow up with primary care/gastroenterology to discuss OTC osmotic options (e.g., PEG) or pelvic floor evaluation.",
+          "action_zh": "安排主治／腸胃科門診討論滲透性瀉藥（如 PEG）或骨盆底功能評估。",
+          "source_ref": "PMID:37211380; PMID:39886333"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "37211380",
+          "title": "AGA–ACG Clinical Practice Guideline: Pharmacological Management of Chronic Idiopathic Constipation (Chang et al., Gastroenterology 2023)",
+          "section_locator": "Recommendation 1 (Psyllium soluble fiber >10 g/d with hydration) & Magnesium Oxide CKD Caution",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37211380/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "39886333",
+          "title": "Highlights From the Joint AGA/ACG Guideline on Chronic Idiopathic Constipation (2024)",
+          "section_locator": "First-Line Fiber/Osmotic Stratification & Alarm Symptoms",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39886333/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Moderate evidence for soluble fiber (psyllium) with hydration and osmotic agents; low certainty for insoluble bran alone (often increases bloating).",
+      "evidence_level_summary_zh": "中度證據支持水溶性纖維（洋車前子）配水分及滲透性製劑；單純非水溶性麩皮常增脹氣且證據較弱。",
+      "applicable_population_en": "Adults with uncomplicated chronic functional/idiopathic constipation.",
+      "applicable_population_zh": "無併發症慢性功能性便秘成人。",
+      "uncertainty_en": "Pelvic floor dyssynergia responds poorly to fiber/laxatives alone and requires specialized anorectal biofeedback.",
+      "uncertainty_zh": "骨盆底排便協同障礙對單純高纖或瀉藥反應差，須轉介專科生物回饋治療。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 12,
+      "topic_id": "p08_topic_12_gerd",
+      "title_en": "Gastroesophageal Reflux Disease (GERD)",
+      "title_zh": "胃食道逆流（GERD）",
+      "canonical_condition_refs": [
+        "cond.gerd",
+        "cond.laryngopharyngeal_reflux"
+      ],
+      "canonical_symptom_refs": [
+        "sym.reflux"
+      ],
+      "mapping_note_en": "Maps to canonical cards cond.gerd, cond.laryngopharyngeal_reflux, and sym.reflux.",
+      "mapping_note_zh": "對應正本卡 cond.gerd、cond.laryngopharyngeal_reflux 與 sym.reflux。",
+      "applicability": {
+        "en": [
+          "Adults with typical heartburn or acid regurgitation without alarm symptoms or suspected cardiac chest pain."
+        ],
+        "zh": [
+          "無警訊徵象或心因性胸痛疑慮之典型火燒心／反酸成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Suspected acute coronary syndrome (chest pressure/pain with exertion, radiation, dyspnea, diaphoresis), dysphagia/odynophagia, GI bleeding (hematemesis/melena), persistent vomiting, iron-deficiency anemia, or unexplained weight loss."
+        ],
+        "zh": [
+          "疑似急性冠心症（活動誘發胸悶痛、放射痛、氣喘、冒冷汗）、吞嚥困難或疼痛、腸胃出血（吐血／黑便）、持續嘔吐、缺鐵性貧血或不明原因體重減輕。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "ACG 2022 Guideline recommendations: avoid meals within 2–3 hours of bedtime; pursue weight loss if overweight/obese; avoid smoking/tobacco; individualize trigger reduction (limit coffee, chocolate, carbonated/acidic beverages, alcohol, high-fat/spicy foods ONLY if they trigger YOUR symptoms rather than blanket bans; PMID 34807007).",
+          "zh": "ACG 2022 指引建議：睡前 2–3 小時結束進食、過重／肥胖者減重、戒菸，以及「個人化避開誘因」（咖啡、巧克力、氣泡／酸性飲料、酒精、高脂／辛辣僅針對確實誘發個人症狀者減量，不必全面盲目禁食；PMID 34807007）。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "For nocturnal reflux, elevate the head of the bed by 6–8 inches (wedge pillow or bed risers — NOT simply stacking extra flat pillows that bend the waist) and sleep on the LEFT lateral side (ACG 2022).",
+          "zh": "夜間逆流者將床頭抬高約 15–20 公分（楔形枕或墊高床腳，勿僅疊平枕折腰），並優先採左側臥睡姿（ACG 2022）。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid deep forward inversions, crunches, or tight abdominal compression within 2 hours of eating; gentle upright diaphragmatic breathing supports crural diaphragm tone.",
+          "zh": "餐後 2 小時內避免倒立、深前彎或腹部壓迫動作；溫和直立腹式呼吸有助橫膈腳張力。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Light upright walking after meals aids gastric emptying; schedule vigorous/high-impact exercise before meals or ≥2 hours after eating.",
+          "zh": "餐後輕鬆散步有助胃排空；劇烈或高衝擊運動宜排在餐前或餐後 ≥2 小時。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid tight waistbands/belts after eating; smaller, paced meals reduce gastric distension and transient lower esophageal sphincter relaxations.",
+          "zh": "餐後避免過緊腰帶束腹；少量慢食可減少胃膨脹與下食道括約肌短暫鬆弛。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Avoid lying flat immediately after a heavy meal prior to or following acupuncture; report any worsening acid/stomach irritation if taking herbal formulas.",
+          "zh": "針灸前後避免飽餐後立即平躺；若服中藥後胃酸或上腹不適加劇應立即回報調整。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask directly about the patient's usual evening dinner time, favorite broths/spices/teas, and family meal routines to adapt meal timing/portion size without banning cultural staples wholesale.",
+          "zh": "直接詢問晚餐時間、常吃湯品／辛香料／茶飲與家庭共餐習慣，在不一概禁止文化主食的前提下調整時間與份量。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM emphasizes unhurried mindful eating, avoiding eating while angry/stressed, and warm easily digestible meals; clearly separated from ACG 2022 endoscopy alarm criteria.",
+        "zh": "傳統中醫強調細嚼慢嚥、情緒平穩進食與溫熱易消化飲食，須與 ACG 2022 胃鏡紅旗明確分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Abruptly stopping long-term prescribed PPI therapy without physician tapering guidance (rebound acid hypersecretion!); relying on lifestyle alone when dysphagia, bleeding, or cardiac-like chest pain is present."
+        ],
+        "zh": [
+          "未經醫師指導自行驟停長期質子幫浦抑制劑（易致反彈性胃酸過多！）；出現吞嚥困難、出血或胸痛時僅靠居家照護延誤就醫。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Coronary artery disease (ALWAYS rule out cardiac chest pain first!), insulin-treated diabetes (adjust evening meal timing safely to avoid nocturnal hypoglycemia), pregnancy (avoid supine vena cava compression; check medication safety)."
+        ],
+        "zh": [
+          "冠狀動脈疾病（胸悶灼痛務必優先排除心因性！）、使用胰島素之糖尿病（調整晚餐時間須防夜間低血糖）、懷孕（用藥須審核）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.omeprazole",
+          "drug.pantoprazole",
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.aspirin"
+        ],
+        "en": [
+          "Take prescribed PPIs 30–60 min before a meal for optimal efficacy; avoid NSAIDs/aspirin irritation when possible (review with prescriber); note omeprazole–clopidogrel CYP2C19 interaction and PPI lab interferences (Chromogranin A; pantoprazole urine THC screen)."
+        ],
+        "zh": [
+          "處方 PPI 通常於餐前 30–60 分鐘服用效果最佳；盡量避免 NSAIDs 傷胃（與醫師核對）；注意 omeprazole 與 clopidogrel 交互及 PPI 檢驗干擾（CgA；pantoprazole 尿液 THC 偽陽性）。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Chest pressure/pain radiating to jaw/neck/arm/back, shortness of breath, sweating, or vomiting blood / black tarry stools",
+          "trigger_zh": "胸悶胸痛放射至下巴／頸／臂／背、呼吸困難、冒冷汗，或吐血／解黑便",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911 或前往急診室。",
+          "source_ref": "PMID:34807007; CDC Heart Attack Signs"
+        },
+        {
+          "trigger_en": "New difficulty swallowing (food sticking), painful swallowing, persistent vomiting, or unintentional weight loss",
+          "trigger_zh": "新發吞嚥困難（食物卡住感）、吞嚥疼痛、持續嘔吐或不明原因體重減輕",
+          "escalation_level": "same_day",
+          "action_en": "Contact your physician promptly for urgent GI/endoscopy evaluation.",
+          "action_zh": "儘速聯繫醫師安排腸胃科與胃鏡評估。",
+          "source_ref": "PMID:34807007"
+        },
+        {
+          "trigger_en": "Typical heartburn persisting >4–8 weeks despite lifestyle changes or OTC therapy",
+          "trigger_zh": "無紅旗之典型火燒心經 4–8 週調整或短期成藥仍持續",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine primary care/GI follow-up to confirm diagnosis and long-term plan.",
+          "action_zh": "安排主治／腸胃科門診確認診斷與長期處置。",
+          "source_ref": "PMID:34807007"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "34807007",
+          "title": "ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease (Katz et al., Am J Gastroenterol 2022)",
+          "section_locator": "Lifestyle Modifications (Weight Loss, 2–3h Pre-Bed Meal Cutoff, Head-of-Bed Elevation, Left Side Sleeping, Individualized Triggers) & Alarm Features",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Strong/conditional ACG 2022 evidence for weight loss, avoiding late meals, head-of-bed elevation, left lateral sleeping, and tobacco cessation; individualized rather than blanket dietary elimination.",
+      "evidence_level_summary_zh": "ACG 2022 明確支持減重、睡前 2–3 小時禁食、抬高床頭、左側臥與戒菸；食物誘因採個人化評估。",
+      "applicable_population_en": "Adults with uncomplicated GERD symptoms.",
+      "applicable_population_zh": "無併發症胃食道逆流成人。",
+      "uncertainty_en": "Individual food-trigger evidence is largely observational; response to lifestyle measures alone is modest in erosive esophagitis.",
+      "uncertainty_zh": "個別食物誘因多屬觀察性資料；糜爛性食道炎單靠生活調整之緩解幅度有限。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 13,
+      "topic_id": "p08_topic_13_dysmenorrhea",
+      "title_en": "Primary Dysmenorrhea (Menstrual Cramping)",
+      "title_zh": "原發性痛經",
+      "canonical_condition_refs": [
+        "cond.primary_dysmenorrhea",
+        "cond.secondary_dysmenorrhea"
+      ],
+      "canonical_symptom_refs": [
+        "sym.dysmenorrhea"
+      ],
+      "mapping_note_en": "Maps to cond.primary_dysmenorrhea (and cond.secondary_dysmenorrhea for exclusion/differential) plus sym.dysmenorrhea.",
+      "mapping_note_zh": "對應正本卡 cond.primary_dysmenorrhea（並以 cond.secondary_dysmenorrhea 區分次發性排除）與 sym.dysmenorrhea。",
+      "applicability": {
+        "en": [
+          "Adolescents and adults with cyclic cramping lower abdominal pain beginning around menses onset, consistent with primary dysmenorrhea after ruling out pregnancy or secondary pelvic pathology."
+        ],
+        "zh": [
+          "排除懷孕與次發性骨盆病變後，符合原發性經期下腹痙攣痛之青少年與成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Positive or possible pregnancy (ALWAYS rule out ectopic pregnancy in acute severe pelvic pain!), fever/foul vaginal discharge/cervical motion tenderness (PID), sudden severe unilateral pelvic pain (ovarian torsion/ruptured cyst), severe hemorrhage (soaking ≥1 pad/tampon per hour for ≥2 consecutive hours), or progressive worsening dysmenorrhea/dyspareunia suggesting endometriosis/adenomyosis/fibroids."
+        ],
+        "zh": [
+          "確認或可能懷孕（急性劇烈下腹痛務必排除子宮外孕！）、發燒／異味分泌物（骨盆腔發炎 PID）、突發單側劇痛（卵巢扭轉／囊腫破裂）、大量經血（連續 ≥2 小時每小時浸透 ≥1 片衛生棉）或漸進惡化性交痛疑子宮內膜異位／肌腺症／肌瘤。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "SOURCE_PENDING",
+          "en": "SOURCE_PENDING (low-certainty dietary evidence): Small trials explore omega-3 fatty acids, ginger, and anti-inflammatory eating patterns, but Cochrane/systematic reviews rate dietary evidence low certainty; focus on steady hydration and iron-rich foods if menstrual flow is moderate-to-heavy.",
+          "zh": "SOURCE_PENDING（飲食實證確定性較低）：小型試驗探討 Omega-3、生薑與抗發炎飲食，但系統回顧評為低確定性證據；經量偏多者宜確保水分與富含鐵質之均衡飲食。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Prioritize restful sleep during menses; pain-disrupted sleep heightens prostaglandin-mediated pain perception.",
+          "zh": "經期重視充分睡眠，睡眠中斷會放大疼痛感知。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Gentle pelvic-floor/hip opening stretches (child's pose, knee-to-chest, cat-cow) and yoga show moderate-to-low certainty reductions in menstrual pain intensity (Cochrane 2019; PMID 30654775).",
+          "zh": "溫和骨盆與髖部伸展（嬰兒式、抱膝、貓牛式）與瑜珈於系統回顧顯示有助減輕痛經強度（Cochrane 2019；PMID 30654775）。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Cochrane 2019 systematic review (PMID 31538328) found regular low-to-moderate intensity exercise (45–60 min, ≥3×/week across the menstrual cycle — walking, yoga, aerobic exercise) produces a clinically meaningful reduction in primary dysmenorrhea pain intensity (~25 mm on 100-mm VAS; low-certainty evidence).",
+          "zh": "Cochrane 2019 系統回顧（PMID 31538328）顯示跨經期規律低至中度運動（每次 45–60 分鐘、每週 ≥3 次，如步行、瑜珈、有氧）可具臨床意義地降低原發性痛經強度（約減少 25 mm/100 mm VAS；低確定性證據）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Continuous low-level topical heat over the lower abdomen (heating pad/warm wrap with cloth barrier, checking skin to avoid erythema ab igne/burns) shows consistent moderate pain relief comparable or additive to OTC analgesics in systematic reviews (PMID 30654775).",
+          "zh": "下腹局部溫和熱敷（隔布控溫，防皮膚灼傷或火逼性紅斑）於系統回顧顯示具穩定止痛效果，可單獨或配合常規止痛措施（PMID 30654775）。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Rest briefly and hydrate after acupuncture; track menstrual pain scores (0–10), bleeding duration, and analgesic use across 2–3 cycles to assess trend and screen for secondary causes.",
+          "zh": "針灸後適度休息補水；連續記錄 2–3 個週期之疼痛分數（0–10）、經期天數與止痛藥量，協助辨識是否為次發性病因。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask directly about the patient's own comfort practices, work/school demands during menses, and preferred warm/soothing foods or drinks without assuming cultural taboos.",
+          "zh": "直接詢問患者經期實際作息、工作／課業負荷及個人偏好的舒緩方式與飲食，不依族裔預設任何飲食禁忌。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM emphasizes lower-abdominal warmth, avoiding excessive cold/raw foods during menses in Cold-stasis patterns, and emotional ease; clearly labeled as traditional yangsheng rather than universal biomedical prohibition.",
+        "zh": "傳統中醫養生對寒凝血瘀體質強調經期小腹保暖、少食生冷冰飲與調暢情志（屬傳統養生概念，非現代醫學普遍性禁忌）。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "High-heat direct skin contact causing burns/erythema ab igne; using herbal blood-invigorators (e.g., Hong Hua, Tao Ren, Dan Shen) when pregnancy has not been ruled out or during heavy menstrual hemorrhage!"
+        ],
+        "zh": [
+          "高溫熱敷直接接觸皮膚致燙傷或火逼性紅斑；未排除懷孕或經血大量崩漏時使用活血破瘀中藥（如紅花、桃仁、丹參）！"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Endometriosis/adenomyosis/fibroids (require gynecologic evaluation), bleeding disorders/anticoagulants (avoid NSAIDs and blood-invigorating herbs!), anemia, asthma/GI ulcer/CKD (NSAID cautions)."
+        ],
+        "zh": [
+          "子宮內膜異位／肌腺症／肌瘤（須婦科評估）、凝血障礙／抗凝血用藥（避用 NSAIDs 與活血中藥！）、貧血、氣喘／潰瘍／腎病（NSAIDs 警戒）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.ibuprofen",
+          "drug.naproxen",
+          "drug.acetaminophen"
+        ],
+        "en": [
+          "NSAIDs (ibuprofen/naproxen) are first-line biomedical pharmacotherapy for primary dysmenorrhea when not contraindicated (GI/renal/CV/aspirin-exacerbated asthma precautions); reconcile all herbs with hormonal contraceptives or anticoagulants."
+        ],
+        "zh": [
+          "無禁忌時 NSAIDs（ibuprofen／naproxen）為原發性痛經第一線西藥（須遵守腸胃／腎／心血管／氣喘警語）；中藥須與口服避孕藥或抗凝劑核對交互。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Severe sudden unilateral or generalized lower abdominal pain with positive/possible pregnancy, dizziness/fainting, OR soaking ≥1 pad/tampon per hour for ≥2 consecutive hours, OR high fever with severe pelvic pain",
+          "trigger_zh": "可能或確認懷孕下突發劇烈單側／全下腹痛、頭暈昏厥、連續 ≥2 小時每小時浸透 ≥1 片衛生棉，或高燒合併劇烈骨盆痛",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out ectopic pregnancy, ovarian torsion, hemorrhagic shock, or severe PID/sepsis).",
+          "action_zh": "立即撥打 911 或前往急診（排除子宮外孕、卵巢扭轉、出血性休克或嚴重骨盆腔感染）。",
+          "source_ref": "SWCS3 Unit 7 Ectopic/PID Emergency Criteria"
+        },
+        {
+          "trigger_en": "New foul-smelling discharge with pelvic pain/low-grade fever, or acute pain far worse than usual cycles",
+          "trigger_zh": "新發異味分泌物伴骨盆痛／低燒，或劇痛程度顯著超過過往週期",
+          "escalation_level": "same_day",
+          "action_en": "Contact your physician/gynecologist the same day for evaluation.",
+          "action_zh": "當日聯繫醫師／婦科接受評估。",
+          "source_ref": "PMID:30654775"
+        },
+        {
+          "trigger_en": "Dysmenorrhea starting after age 25, worsening progressively, accompanied by painful intercourse, or failing to respond after 3 cycles of conservative care",
+          "trigger_zh": "25 歲後新發痛經、逐年惡化、伴隨性交痛，或保守處置 3 個週期仍無緩解",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine gynecologic evaluation to screen for secondary dysmenorrhea (endometriosis, adenomyosis, fibroids).",
+          "action_zh": "安排婦科門診檢查排除次發性痛經（子宮內膜異位、肌腺症、肌瘤）。",
+          "source_ref": "PMID:31538328"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "31538328",
+          "title": "Exercise for Dysmenorrhoea (Armour et al., Cochrane Database Syst Rev 2019)",
+          "section_locator": "Main Results: Exercise ~25 mm VAS Pain Reduction (Low-Certainty Evidence)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31538328/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "30654775",
+          "title": "The Effectiveness of Self-Care and Lifestyle Interventions in Primary Dysmenorrhea: Systematic Review and Meta-Analysis (Armour et al., 2019)",
+          "section_locator": "Topical Heat & Exercise Self-Care Meta-Analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30654775/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Consistent systematic review evidence for topical heat and regular exercise (low-to-moderate certainty); low certainty for specific supplements/diets.",
+      "evidence_level_summary_zh": "系統回顧一致支持局部熱敷與規律運動（低至中度確定性）；特定飲食／補充劑證據確定性較低。",
+      "applicable_population_en": "Adolescents and adults with uncomplicated primary dysmenorrhea.",
+      "applicable_population_zh": "無併發症原發性痛經青少年與成人。",
+      "uncertainty_en": "Blinding is not feasible in exercise/heat trials, lowering GRADE certainty; secondary pelvic causes must always be considered when response is poor.",
+      "uncertainty_zh": "運動與熱敷試驗無法雙盲致 GRADE 確定性受限；療效不佳時須積極排除次發性婦科病因。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 14,
+      "topic_id": "p08_topic_14_menopause",
+      "title_en": "Menopausal Symptoms (Vasomotor & Midlife Health)",
+      "title_zh": "更年期症狀（血管舒縮潮熱與中年健康）",
+      "canonical_condition_refs": [
+        "cond.menopause_syndrome",
+        "cond.genitourinary_syndrome_menopause"
+      ],
+      "canonical_symptom_refs": [
+        "sym.hot_flash"
+      ],
+      "mapping_note_en": "Maps to cond.menopause_syndrome, cond.genitourinary_syndrome_menopause, and sym.hot_flash (strictly excludes cond.postmenopausal_bleeding without workup!).",
+      "mapping_note_zh": "對應正本卡 cond.menopause_syndrome、cond.genitourinary_syndrome_menopause 與 sym.hot_flash（嚴格排除未查明原因之停經後出血！）。",
+      "applicability": {
+        "en": [
+          "Perimenopausal or postmenopausal adults experiencing vasomotor symptoms (hot flashes, night sweats), sleep disruption, or genitourinary dryness without unexplained postmenopausal bleeding."
+        ],
+        "zh": [
+          "圍停經期或停經後出現血管舒縮症狀（潮熱、盜汗）、睡眠干擾或泌尿生殖道乾澀，且無不明原因停經後出血之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "ANY postmenopausal vaginal bleeding (MUST undergo prompt gynecologic evaluation to rule out endometrial cancer!), unexplained drenching night sweats with fever/weight loss (rule out lymphoma/TB/hyperthyroidism), or active chest pain/palpitations with syncope."
+        ],
+        "zh": [
+          "「任何」停經後陰道出血（必須儘速婦科檢查排除子宮內膜癌！）、合併發燒／體重驟降之盜汗（排除淋巴瘤／結核／甲亢），或胸痛／心悸伴暈厥。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "For weight management, cardiovascular, and bone health: emphasize calcium- and vitamin D–adequate balanced eating, whole plant foods, and limiting personal hot-flash triggers (e.g., alcohol, hot beverages, or spicy foods ONLY if personally provocative). Note The Menopause Society 2023 Position Statement (PMID 37252752) concludes weight loss may help VMS, while soy/isoflavone supplements have mixed/inconsistent evidence (not recommended as proven VMS therapy).",
+          "zh": "兼顧心血管與骨質健康：確保鈣質與維生素 D 均衡攝取、增加植物性全食物，並僅針對個人明確誘發潮熱者酌減酒精／熱飲／辛辣。北美更年期學會（NAMS）2023 立場聲明（PMID 37252752）指出過重者減重可能改善潮熱，而大豆異黃酮補充劑證據不一致、不建議列為確效療法。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Layered breathable cotton bedding, cool bedroom temperature, cooling pillow/fan, and CBT-I principles for menopause-related insomnia (NAMS 2023 recommends CBT strongly for bothersome VMS/sleep impact!).",
+          "zh": "採用分層透氣棉質寢具、保持涼爽臥室與風扇降溫，並結合 CBT-I 原則（NAMS 2023 強烈推薦 CBT 減輕潮熱困擾與睡眠影響！）。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Regular joint mobility, balance training, and pelvic-floor awareness support midlife musculoskeletal and urinary health.",
+          "zh": "規律關節活動度、平衡訓練與骨盆底肌覺察有助中年骨骼肌肉與泌尿健康。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Weight-bearing aerobic exercise + progressive resistance training (≥2×/week) is CRITICAL for post-menopausal bone mineral density (osteoporosis prevention), cardiometabolic protection, and mood — note NAMS 2023 clarifies exercise is NOT directly proven to eliminate hot flashes themselves, so frame its true high-certainty benefits honestly!",
+          "zh": "負重有氧運動加上每週 ≥2 次漸進阻力訓練對停經後骨密度維護（預防骨質疏鬆）、心血管代謝與情緒至關重要；依 NAMS 2023 誠實說明：運動對直接消除潮熱本身證據不足，但對整體健康效益極高！"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Dress in removable breathable layers, carry cool water, and use evidence-based Cognitive Behavioral Therapy (CBT) or clinical hypnosis (BOTH Level I recommended nonhormone options in NAMS 2023, PMID 37252752!). Note NAMS 2023 specifically rates paced respiration and cooling devices as lacking consistent RCT proof for VMS reduction.",
+          "zh": "洋蔥式透氣穿著、隨身備涼水，並運用實證認知行為治療（CBT）或臨床催眠（兩者皆獲 NAMS 2023 第一級非荷爾蒙推薦，PMID 37252752！）；誠實標註單純節律呼吸或降溫裝置之隨機試驗證據尚不一致。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Track daily hot-flash frequency/severity and night awakenings over 4–8 weeks; review any herbal supplements (especially black cohosh or phytoestrogens) for hepatotoxicity or hormone-sensitive cancer concerns.",
+          "zh": "持續記錄 4–8 週每日潮熱次數／嚴重度與夜醒情形；任何草藥補充劑（如黑升麻或植物雌激素）須與醫師確認肝毒性或荷爾蒙敏感腫瘤禁忌。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask directly about the patient's own midlife health priorities, preferred calcium/protein foods (dairy or non-dairy fortified/leafy/tofu/fish options per patient diet), and preferred terminology.",
+          "zh": "直接詢問患者最在意的中年健康目標與日常鈣質／蛋白質來源（依患者飲食選擇乳製品或非乳製品如強化飲、豆腐、深綠蔬菜、小魚等），不預設文化飲食。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM frames menopausal shifts around Kidney Yin/Yang balance and advises moderating late nights, emotional stress, and warming/drying excesses; separated from NAMS 2023 evidence ratings.",
+        "zh": "傳統中醫多從腎陰陽平衡角度強調減少熬夜、調暢情志與節制辛燥，須與 NAMS 2023 現代證據分級明確區分。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Unsupervised phytoestrogen/herbal hormone supplements in patients with estrogen-receptor–positive breast cancer, endometrial cancer, or active liver disease; ignoring postmenopausal bleeding."
+        ],
+        "zh": [
+          "雌激素受體陽性乳癌、子宮內膜癌或活動性肝病患者自行服用植物雌激素／草藥補充劑；輕忽停經後出血。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "History of breast/endometrial cancer, VTE/DVT/PE, stroke/CAD (contraindications to systemic estrogen!), osteoporosis (bone-safe resistance training), thyroid disease (mimics hot flashes/palpitations)."
+        ],
+        "zh": [
+          "乳癌／子宮內膜癌、靜脈栓塞／肺栓塞、中風／冠心病病史（全身性雌激素禁忌！）、骨質疏鬆、甲狀腺疾病（症狀易與潮熱心悸混淆）。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.estradiol",
+          "drug.progesterone",
+          "drug.letrozole",
+          "drug.escitalopram",
+          "drug.gabapentin"
+        ],
+        "en": [
+          "Estradiol carries Boxed Warnings (endometrial cancer if unopposed with intact uterus, CV/VTE, probable dementia); letrozole (aromatase inhibitor) induces hot flashes and bone loss — NEVER combine with estrogenic herbs without oncology approval; SSRIs/gabapentin are evidence-based nonhormone Rx options per NAMS 2023."
+        ],
+        "zh": [
+          "Estradiol 具子宮內膜癌（有子宮未併用黃體素）、心血管血栓與失智黑框警告；乳癌用藥 letrozole 會引起潮熱與骨流失，未經腫瘤科核准嚴禁併用雌激素樣草藥；SSRI 與 gabapentin 屬 NAMS 2023 實證非荷爾蒙處方選項。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Chest pain/pressure, sudden shortness of breath, unilateral leg swelling/pain (DVT/PE on hormone therapy), sudden neurological deficit, or severe suicidal depression",
+          "trigger_zh": "胸痛胸悶、突發呼吸困難、單側下肢腫痛（荷爾蒙治療期疑 DVT／肺栓塞）、突發神經缺損或重度自殺憂鬱危機",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 (or 988 for suicidal crisis) or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911（自殺危機撥 988）或前往急診室。",
+          "source_ref": "FDA Estradiol SPL; PMID:37338876"
+        },
+        {
+          "trigger_en": "ANY postmenopausal vaginal bleeding or spotting, OR drenching night sweats with fever/unexplained weight loss",
+          "trigger_zh": "「任何」停經後陰道出血或點狀出血，或伴隨發燒／不明原因體重減輕之大汗盜汗",
+          "escalation_level": "same_day",
+          "action_en": "Contact your physician/gynecologist promptly for urgent endometrial/diagnostic evaluation.",
+          "action_zh": "儘速聯繫醫師／婦科安排子宮內膜與鑑別檢查。",
+          "source_ref": "PMID:37252752"
+        },
+        {
+          "trigger_en": "Bothersome hot flashes, vaginal dryness/painful urination, or bone-density screening needs",
+          "trigger_zh": "影響生活之潮熱、陰道乾澀／泌尿不適或骨密度篩檢需求",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine follow-up to discuss evidence-based hormone/nonhormone options, local vaginal therapy, and DEXA bone screening.",
+          "action_zh": "安排例行門診討論實證荷爾蒙／非荷爾蒙選項、局部陰道治療與 DEXA 骨密檢查。",
+          "source_ref": "PMID:37252752; PMID:43076382"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "37252752",
+          "title": "The 2023 Nonhormone Therapy Position Statement of The North American Menopause Society (Menopause 2023)",
+          "section_locator": "Level I Recommended Nonhormone Options (CBT, Clinical Hypnosis, SSRIs/SNRIs, Gabapentin, Fezolinetant) & Not-Recommended Supplements/Modalities",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37252752/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "43076382",
+          "title": "Recommendations for Hormone and Nonhormone Treatment of Vasomotor Symptoms (2026)",
+          "section_locator": "Individualized Risk-Benefit Stratification",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43076382/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "High-certainty NAMS 2023 evidence for CBT and clinical hypnosis for VMS, and for weight-bearing/resistance exercise for bone/CV health; explicitly notes supplements (black cohosh, soy) lack consistent VMS proof.",
+      "evidence_level_summary_zh": "NAMS 2023 具高證據支持 CBT 與臨床催眠改善潮熱，以及負重阻力運動維護骨骼與心血管；同時明確指出黑升麻與大豆補充劑缺乏一致療效證據。",
+      "applicable_population_en": "Perimenopausal and postmenopausal adults.",
+      "applicable_population_zh": "圍停經期與停經後成人。",
+      "uncertainty_en": "Long-term comparative efficacy of acupuncture vs sham/CBT for VMS shows mixed meta-analysis precision; individual response varies.",
+      "uncertainty_zh": "針灸對照假針／CBT 改善潮熱之長期相對療效在統合分析中仍有異質性。",
+      "review_status": "draft"
+    },
+    {
+      "topic_number": 15,
+      "topic_id": "p08_topic_15_stress_anxiety",
+      "title_en": "Stress and Anxiety (Generalized Anxiety / Burnout)",
+      "title_zh": "壓力與焦慮（廣泛性焦慮／倦怠壓力）",
+      "canonical_condition_refs": [
+        "cond.anxiety",
+        "cond.stress_burnout",
+        "cond.panic_disorder"
+      ],
+      "canonical_symptom_refs": [],
+      "mapping_note_en": "Maps to existing cond.anxiety, cond.stress_burnout, and cond.panic_disorder canonical cards.",
+      "mapping_note_zh": "對應既有正本卡 cond.anxiety、cond.stress_burnout 與 cond.panic_disorder。",
+      "applicability": {
+        "en": [
+          "Adults with mild-to-moderate chronic stress, burnout, or clinician-assessed anxiety symptoms without imminent self-harm risk, psychosis, or acute medical mimics."
+        ],
+        "zh": [
+          "輕至中度慢性壓力、職業倦怠或經評估之焦慮症狀，且無立即自傷風險、精神病或急性內科急症之成人。"
+        ]
+      },
+      "exclusions": {
+        "en": [
+          "Active suicidal ideation/plan/intent or self-harm behavior (EMERGENCY 988/911!), acute panic-like chest pain/dyspnea/syncope until cardiac/pulmonary emergency ruled out, acute mania/psychosis, substance/alcohol/benzodiazepine withdrawal, or hyperthyroidism/pheochromocytoma."
+        ],
+        "zh": [
+          "積極自殺念頭／計畫／自傷行為（急診 988／911！）、未排除心肺急症之急性胸痛／氣喘／暈厥、急性躁症／精神病、酒精／鎮靜劑戒斷，或甲狀腺亢進／嗜鉻細胞瘤。"
+        ]
+      },
+      "evidence_based_lifestyle": {
+        "diet": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Reduce or time caffeine and energy drinks (high caffeine directly mimics/triggers palpitations and panic); avoid alcohol for anxiety relief (causes rebound anxiety and sleep disruption); maintain regular balanced meals to avoid blood-sugar swings.",
+          "zh": "減量或調整咖啡因與能量飲料（高咖啡因直接誘發心悸與恐慌）；勿以酒精紓壓（導致反彈性焦慮與睡眠破碎）；維持規律進食減少血糖波動。"
+        },
+        "sleep": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Protect a consistent sleep-wake window of 7–9 hours; sleep deprivation markedly amplifies amygdala reactivity and next-day anxiety.",
+          "zh": "維持每日 7–9 小時規律睡眠；睡眠剝奪會顯著放大次日焦慮與情緒反應。"
+        },
+        "stretching_mobility": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Brief mindful movement, gentle yoga, or progressive muscle relaxation releases neck/jaw/shoulder tension linked to chronic sympathetic arousal.",
+          "zh": "短時正念伸展、溫和瑜珈或漸進式肌肉放鬆有助釋放交感亢奮相關之頸肩與下顎緊繃。"
+        },
+        "exercise_strength": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Meta-analyses of RCTs (PMID 43105491, 43039152) demonstrate moderate-to-large anxiety reductions from regular aerobic exercise, resistance training, and mind-body movement (e.g., 150 min/week moderate activity, starting with realistic 10–15 min daily walks).",
+          "zh": "多項隨機試驗統合分析（PMID 43105491, 43039152）證實規律有氧運動、阻力訓練與身心運動可具臨床意義地降低焦慮（目標每週 150 分鐘中度活動，可由每日 10–15 分鐘步行起步）。"
+        },
+        "home_self_care": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Slow paced breathing (e.g., 4-second inhale, 6-second exhale for 5 min), structured mindfulness/grounding exercises, social connection, and evidence-based Cognitive Behavioral Therapy (CBT) — lifestyle care complements rather than replaces mental health therapy/medical care when anxiety is moderate-to-severe (USPSTF 2023, PMID 37338867).",
+          "zh": "緩慢吐氣延長呼吸法（如吸氣 4 秒、吐氣 6 秒持續 5 分鐘）、結構化正念著地練習、社會支持與實證認知行為治療（CBT）；中重度焦慮時生活型態為輔助，不可取代心理治療或醫療照護（USPSTF 2023, PMID 37338867）。"
+        },
+        "post_treatment_aftercare": {
+          "evidence_layer": "modern_biomedical",
+          "en": "Allow 10–15 minutes of calm transition after acupuncture before returning to high-stress tasks; track anxiety severity/triggers (e.g., GAD-7 check-ins with clinician).",
+          "zh": "針灸後預留 10–15 分鐘平靜過渡再回到高壓工作；定期與醫師以量表（如 GAD-7）追蹤焦慮趨勢。"
+        },
+        "cultural_adaptation_prompt": {
+          "en": "Ask directly about the patient's preferred language, how they describe stress/distress in their own words (without pathologizing or stereotyping), and what restorative practices (music, nature, spiritual/community support, movement) feel meaningful to them.",
+          "zh": "直接詢問患者偏好的溝通語言、描述壓力的個人語彙及真正有共鳴的紓壓資源（自然、音樂、社群、運動等），不預設任何文化刻板標籤。"
+        }
+      },
+      "tcm_traditional_yangsheng_notes": {
+        "evidence_layer": "tcm_traditional_yangsheng",
+        "en": "Traditional TCM yangsheng highlights smoothing Liver Qi and calming Heart Shen via gentle breath/Qigong and balanced rest; clearly separated from USPSTF psychiatric screening and suicide crisis protocols.",
+        "zh": "傳統中醫養生重視疏肝安神、溫和氣功導引與作息調護，須與 USPSTF 精神醫學篩檢及自殺危機升級協議明確分層。"
+      },
+      "contraindications_unsuitable": {
+        "en": [
+          "Using unproven stimulatory herbs (e.g., Ma Huang/ephedra, high-dose red ginseng) or unsupervised St. John's wort (severe CYP3A4 & serotonin syndrome interactions!); relying solely on breathing tips during acute panic-like chest pain or suicidal crisis."
+        ],
+        "zh": [
+          "使用中樞興奮草藥（如麻黃、高劑量紅參）或自行服用聖約翰草（嚴重 CYP3A4 與血清素症候群交互！）；出現胸痛或自殺危機時僅靠呼吸放鬆延誤急救。"
+        ]
+      },
+      "comorbidity_constraints": {
+        "en": [
+          "Hyperthyroidism, cardiac arrhythmias/CAD, asthma/COPD (dyspnea vs panic), major depressive disorder/bipolar disorder (screen for depression & suicide risk per USPSTF 2023!), substance use disorder."
+        ],
+        "zh": [
+          "甲狀腺機能亢進、心律不整／冠心病、氣喘／COPD（呼吸困難須與恐慌鑑別）、重度憂鬱／躁鬱症（依 USPSTF 2023 同步篩檢憂鬱與自殺風險！）、物質使用障礙。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": [
+          "drug.sertraline",
+          "drug.escitalopram",
+          "drug.alprazolam",
+          "drug.lorazepam",
+          "drug.phenelzine",
+          "drug.propranolol"
+        ],
+        "en": [
+          "SSRIs (sertraline/escitalopram) & phenelzine carry Boxed Warnings for suicidal thoughts in young adults (<25y) and serotonin syndrome (avoid St. John's wort/serotonergic stacking; NEVER stop abruptly); alprazolam/lorazepam carry opioid respiratory depression & life-threatening withdrawal Boxed Warnings; phenelzine contraindicates tyramine foods & sympathomimetics (Ma Huang!)."
+        ],
+        "zh": [
+          "SSRI（sertraline／escitalopram）與 phenelzine 具年輕族群自殺意念黑框與血清素症候群風險（禁混聖約翰草，切勿驟停）；alprazolam／lorazepam 具鴉片呼吸抑制與驟停致命戒斷黑框；phenelzine 禁用高酪胺食物與擬交感藥（含麻黃！）。"
+        ]
+      },
+      "stop_activity_and_seek_care": [
+        {
+          "trigger_en": "Any thoughts of suicide/self-harm with intent, plan, or means; OR acute chest pain, shortness of breath, fainting, or inability to calm severe panic with physical instability",
+          "trigger_zh": "出現任何自殺或自傷意圖／計畫／工具；或急性胸痛、呼吸困難、暈厥或伴隨生命徵象不穩之劇烈恐慌",
+          "escalation_level": "emergency",
+          "action_en": "Call/Text 988 (U.S. Suicide & Crisis Lifeline) for suicidal crisis, or call 911 / go to the nearest Emergency Department immediately.",
+          "action_zh": "自殺危機立即撥打／簡訊 988（台灣 1925），或立即撥打 911／前往最近急診室。",
+          "source_ref": "PMID:37338876; PMID:43137966"
+        },
+        {
+          "trigger_en": "Severe worsening agitation, new manic behavior, serotonin syndrome signs (fever, tremor, rigidity, confusion) after medication change, or inability to function/sleep for days",
+          "trigger_zh": "嚴重激動惡化、新發躁症行為、調藥後疑血清素症候群（發燒、顫抖、僵硬、混亂），或連續數日完全無法入睡／維持基本功能",
+          "escalation_level": "same_day",
+          "action_en": "Contact your physician, psychiatrist, or urgent behavioral health clinic the same day.",
+          "action_zh": "當日聯繫主治醫師、精神科或急門診身心科評估。",
+          "source_ref": "PMID:37338867; FDA Sertraline SPL"
+        },
+        {
+          "trigger_en": "Persistent anxiety impairing work, relationships, or sleep for >2–4 weeks without acute crisis",
+          "trigger_zh": "無急性危機但焦慮持續逾 2–4 週影響工作、人際或睡眠",
+          "escalation_level": "routine_follow_up",
+          "action_en": "Schedule routine primary care or licensed mental health evaluation (CBT/counseling/medical review).",
+          "action_zh": "安排主治醫師或合格心理專業人員門診評估（CBT／諮商／醫療檢查）。",
+          "source_ref": "PMID:37338867"
+        }
+      ],
+      "sources": [
+        {
+          "pmid": "37338867",
+          "title": "USPSTF Recommendation Statement: Screening for Anxiety Disorders in Adults (JAMA 2023)",
+          "section_locator": "Adult Anxiety Identification, CBT/Pharmacotherapy Referral & Co-Occurring Depression Screening",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37338867/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "37338876",
+          "title": "USPSTF Recommendation Statement: Screening for Depression and Suicide Risk in Adults (JAMA 2023)",
+          "section_locator": "Crisis Safety Escalation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37338876/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "43039152",
+          "title": "Comparative Effects of Exercise Modalities on Depression and Anxiety: Meta-Analysis (2026)",
+          "section_locator": "Aerobic, Resistance & Mind-Body Exercise Effect Sizes",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43039152/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "evidence_level_summary_en": "Strong evidence for CBT, regular aerobic/resistance exercise, and caffeine/alcohol moderation; mandatory suicide/medical-mimic screening.",
+      "evidence_level_summary_zh": "強烈證據支持 CBT、規律有氧／阻力運動與節制咖啡因／酒精；必須同步篩檢自殺風險與內科共病。",
+      "applicable_population_en": "Adults with stress, burnout, or mild-to-moderate anxiety symptoms.",
+      "applicable_population_zh": "慢性壓力、倦怠或輕至中度焦慮成人。",
+      "uncertainty_en": "Head-to-head optimal dosing of mindfulness vs exercise vs acupuncture for generalized anxiety varies by baseline severity and patient preference.",
+      "uncertainty_zh": "正念、運動與針灸於廣泛性焦慮之相對最佳劑量隨基線嚴重度與個人偏好而異。",
+      "review_status": "draft"
+    }
+  ]
+}

@@ -1,3 +1,17 @@
+## 📋 正式派工 Package 08（2026-12-16，SOL → Antigravity，Research Staging 已交付待審；待 Ting 與 Claude 核准）—— Patient Education & Lifestyle Knowledge Research
+
+- **狀態與權限**：全數標記 `draft` / `REVIEW_ONLY`，僅限研究暫存；待 Ting 臨床裁定與 Claude 資料契約審核後才可授權進入正式資料、AVS runtime 或 UI。
+- **獨立研究分支**：`antigravity/p08-patient-education-research-20261216`（基底 `origin/main` @ `f81dfd8f`）
+- **變更邊界**：僅改動 `docs/ANTIGRAVITY_HANDOFF.md` 與 `data/staging/package08/`（4 份結構化 JSON）；零觸碰 P05／P06／P07 既有分支、canonical cards、`data/generated/**`、UI、D1、正式病例、AVS runtime 或驗證器，未生成正式患者衛教單。
+- **實際交付成果（`data/staging/package08/`，0 筆無效 canonical ID、0 筆雙語缺漏）**：
+  - `master_manifest.json`：單一總索引、SHA-256 校驗、研究分母、canonical ID 與雙語完整性稽核紀錄。
+  - `safety_governance_and_escalation.json`：正式移除通用「中西藥間隔 1–2 小時即可安全使用」規則並改以機轉特異性用藥整合原則；建立 `emergency` / `same_day` / `routine_follow_up` 三層升級標準（對齊 D38）；重查並鎖定 6 大危急紅旗（嗜中性白血球低下合併發燒［IDSA `PMID: 21258094` / ASCO `29461916`］、SJS/TEN［UK BAD `27317286` / `30829411`］、高血壓急症［2025 AHA/ACC `43119449`］、抗凝相關重大出血［ACC 2020 `32680646`］、自殺危機［USPSTF `37338876` / 988 `43137966`］、針灸後氣胸［`36096724` / `41276393` / CNT 7th ed.］）均為 `emergency` 並附直接章節定位；嚴格區分 `modern_biomedical` 與 `tcm_traditional_yangsheng`；明文禁止依族裔／姓名／外貌／國籍推定飲食或語言；定義八大知識領域雙語架構。
+  - `clinical_topics_batch1_15.json`：第一批 **15/15** 常見臨床主題全數對應既有 canonical condition IDs（0 重複建卡；含頸神經根病變共用既有 `cond.radiculopathy`），每題完整雙語並列（0 英文缺漏／0 中文替代英文／0 安全紅旗缺單語），涵蓋適用／排除條件、飲食／睡眠／伸展／運動／居家照護／治療後照護／文化適配詢問／中醫養生分層、禁忌、共病與用藥限制、三層停止活動與就醫條件及直接指南來源；缺乏實證次領域誠實標記 `SOURCE_PENDING`（8 處）。
+  - `contract_candidate_patient_education_v1.json`：供 Claude 審核之個人化衛教資料契約候選（完整 12 必填欄位、單次衛教硬性上限 2–3 項核心行動並禁止全庫傾倒、零真實 PHI、合成示範紀錄）。
+- **驗證紀錄（本機實跑）**：離線 JSON／SHA-256／雙語完整性／治理規則／canonical ID 驗證（0 錯）、`validate-ui-freeze`、`check-validation-ratchet`、`check-branch-mergeable origin/main`、`git diff --check`；GitHub Actions CI 與 Ting／Claude 審核待遠端進行。
+
+---
+
 ## 🔍 巡檢旗標(2026-12-16 下午,自動巡檢,只記不審)——新分支 `antigravity/p06-swcs-board-pack-20261216`,沒開派工單就自己動了
 
 當下這份檔案裡沒有任何進行中任務(上面 P05 那輪已裁定落地,見下一條)。巡檢時發現遠端在
