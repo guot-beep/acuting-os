@@ -1,0 +1,65 @@
+{
+  "schema_version": "p10_master_manifest_v1",
+  "package_id": "package10",
+  "content_version": "1.0.0",
+  "title": "AcuTing OS Package 10 — Clinical Knowledge Relationship Graph Audit (10-Layer + P06–P08)",
+  "dispatch": "Ting Accelerated Workstream C -> Antigravity (2026-12-16)",
+  "branch": "antigravity/p10-knowledge-graph-audit-20261216",
+  "base_main_commit": "d897565f",
+  "generated_at": "2026-12-16",
+  "review_status": "REVIEW_ONLY",
+  "authorization_status": "Read-only graph audit and source-backed repair candidates ONLY. Zero canonical, generated, UI, D1, or handoff files modified.",
+  "deliverables": [
+    {
+      "file": "data/staging/package10/knowledge_graph_audit.json",
+      "bytes": 27990,
+      "sha256": "55e6a32ad610182beea99392021c32120dc1d297c0e7dfe312356cc93cc7b93f"
+    },
+    {
+      "file": "data/staging/package10/relationship_repair_candidates.json",
+      "bytes": 18966,
+      "sha256": "7e83c5d573efb9a50965b12cbffa3a40cb3308baf4e23e8882f9738a4f8e6cf3"
+    },
+    {
+      "file": "data/staging/package10/run_graph_audit_tests.mjs",
+      "bytes": 2875,
+      "sha256": "3ad927cef8e19776f5b3da4efb7cd5afc88376a7e28b95ba678a1b6eeb8467b7",
+      "command": "node data/staging/package10/run_graph_audit_tests.mjs"
+    }
+  ],
+  "measured_denominators": {
+    "nodes": {
+      "conditions_total": 511,
+      "conditions_active": 511,
+      "conditions_deprecated": 0,
+      "symptoms_total": 154,
+      "patterns_total": 151,
+      "patterns_active": 151,
+      "patterns_deprecated": 0,
+      "tcm_diseases_total": 160,
+      "physical_exams_total": 50,
+      "acupoints_manifest_total": 925,
+      "formulas_total": 225,
+      "herbs_total": 366,
+      "herbs_active": 360,
+      "herbs_deprecated": 6,
+      "drugs_total": 65,
+      "comparisons_total": 43,
+      "staged_p08_patient_education_topics": 15
+    },
+    "canonical_broken_refs": 0,
+    "canonical_retired_refs": 0,
+    "symptom_alias_collisions": 3,
+    "duplicate_normalized_names": 2,
+    "physical_exams_unreachable_from_symptoms": 20,
+    "orphan_patterns": 38,
+    "orphan_tdis": 40,
+    "p06_track_a_retired_or_missing_ids": 36,
+    "p08_rev3_broken_or_retired_ids": 0
+  },
+  "acceptance_tests": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "schema_version": "p10_relationship_repair_candidates_v1",
+  "package_id": "package10",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "d897565f",
+  "review_status": "REVIEW_ONLY",
+  "no_guessed_edges_policy": "Every proposed ID remap or relationship candidate MUST cite an existing canonical alias/redirect, official NCBAHM outline, or verified PubMed/DailyMed source. Unverified clinical bridges remain explicitly SOURCE_PENDING.",
+  "track_1_p06_track_a_retired_id_remaps": {
+    "purpose": "Unblock Claude landing of P06 Track A board mappings once board_tags contract is ratified.",
+    "candidates": [
+      {
+        "retired_or_missing_id": "formula.du_qi_wan_import_stub",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "formula.fu_yuan_huo_xue_tang_import_stub",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "formula.ling_jiao_gou_teng_yin",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "herb.han_lian_cao",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "herb.sha_shen",
+        "proposed_active_canonical_id": [
+          "herb.nan_sha_shen",
+          "herb.bei_sha_shen"
+        ],
+        "evidence_basis": "Canonical split verified in herb_canon_shortlist.json (Sha Shen split into Nan Sha Shen & Bei Sha Shen per CH Appendix A)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.ankle_anterior_drawer",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "exam.ankle_posterior_drawer",
+        "proposed_active_canonical_id": "exam.posterior_drawer_ankle",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#47)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.apley_compression_test",
+        "proposed_active_canonical_id": "exam.apley_compression",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#43)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.apley_distraction_test",
+        "proposed_active_canonical_id": "exam.apley_distraction",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#44)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.apley_scratch_test",
+        "proposed_active_canonical_id": "exam.apley_scratch",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#17)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.babinski",
+        "proposed_active_canonical_id": "exam.babinski_sign",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#10)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.bonnets_test",
+        "proposed_active_canonical_id": "exam.bonnet_test",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#30)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.brudzinski",
+        "proposed_active_canonical_id": "exam.brudzinski_sign",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#12)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.cozens_test",
+        "proposed_active_canonical_id": "exam.cozen_test",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#23)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.drop_arm_test",
+        "proposed_active_canonical_id": "exam.drop_arm",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#19)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.faber_patrick_test",
+        "proposed_active_canonical_id": "exam.faber_patrick",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#32)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.homans_sign",
+        "proposed_active_canonical_id": "exam.homan_sign",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#50)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.kernig",
+        "proposed_active_canonical_id": "exam.kernig_sign",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#11)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.knee_ml_stability_test",
+        "proposed_active_canonical_id": "exam.knee_ml_stability",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#45)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.mortons_test",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "exam.obers_test",
+        "proposed_active_canonical_id": "exam.ober_test",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#35)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.painful_arc_test",
+        "proposed_active_canonical_id": "exam.painful_arc",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#18)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.patellar_grind_test",
+        "proposed_active_canonical_id": "exam.patellar_grind",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#41)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.reverse_phalen_test",
+        "proposed_active_canonical_id": "exam.reverse_phalen",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#26)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.slr",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "exam.speeds_test",
+        "proposed_active_canonical_id": "exam.speed_test",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#21)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.thompson",
+        "proposed_active_canonical_id": "exam.thompson_test",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#49)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.tinels_sign_elbow",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "exam.valgus_stress_test",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "exam.varus_stress_test",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "exam.weber_rinne_hearing",
+        "proposed_active_canonical_id": "exam.weber_rinne",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#6)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.yeomans_test",
+        "proposed_active_canonical_id": "exam.yeoman_test",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#34)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "exam.yergasons_test",
+        "proposed_active_canonical_id": "exam.yergason_test",
+        "evidence_basis": "Exact canonical ID match in data/exams/clinical_exams.json (swcs2_lab#22)",
+        "source_status": "VERIFIED_FROM_CANONICAL_REPO"
+      },
+      {
+        "retired_or_missing_id": "pattern.insomnia_heart_kidney_disharmony",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "pattern.liver_fire_flaring",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      },
+      {
+        "retired_or_missing_id": "pattern.liver_wind_stirring",
+        "proposed_active_canonical_id": null,
+        "evidence_basis": "SOURCE_PENDING (requires Claude canonical registry lookup)",
+        "source_status": "SOURCE_PENDING"
+      }
+    ]
+  },
+  "track_2_unreachable_swcs2_physical_exams_bridge_queue": {
+    "purpose": "Addresses Claude AI_TEAM_HANDOFF backlog #7: SWCS2 exams attached to conditions that currently lack sign_symptom_ids.",
+    "unreachable_exam_count": 20,
+    "conditions_needing_sourced_sign_symptom_ids": [
+      {
+        "condition_id": "cond.radiculopathy",
+        "condition_name_en": "Radiculopathy",
+        "condition_name_zh": "神經根病變",
+        "blocked_swcs2_exam_ids": [
+          "exam.straight_leg_raise"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      },
+      {
+        "condition_id": "cond.ankle_sprain",
+        "condition_name_en": "Ankle Sprain",
+        "condition_name_zh": "踝關節扭傷",
+        "blocked_swcs2_exam_ids": [
+          "exam.anterior_drawer_ankle",
+          "exam.posterior_drawer_ankle"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      },
+      {
+        "condition_id": "cond.trigeminal_neuralgia",
+        "condition_name_en": "Trigeminal Neuralgia",
+        "condition_name_zh": "三叉神經痛",
+        "blocked_swcs2_exam_ids": [
+          "exam.cn5_trigeminal"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      },
+      {
+        "condition_id": "cond.hip_osteoarthritis",
+        "condition_name_en": "Hip Osteoarthritis",
+        "condition_name_zh": "髖骨關節炎",
+        "blocked_swcs2_exam_ids": [
+          "exam.gait_assessment",
+          "exam.faber_patrick",
+          "exam.scour_test"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      },
+      {
+        "condition_id": "cond.diabetic_neuropathy",
+        "condition_name_en": "Diabetic Peripheral Neuropathy",
+        "condition_name_zh": "糖尿病周邊神經病變",
+        "blocked_swcs2_exam_ids": [
+          "exam.romberg_test"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      },
+      {
+        "condition_id": "cond.lateral_epicondylitis",
+        "condition_name_en": "Lateral Epicondylitis (Tennis Elbow)",
+        "condition_name_zh": "網球肘",
+        "blocked_swcs2_exam_ids": [
+          "exam.cozen_test",
+          "exam.mills_test"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      },
+      {
+        "condition_id": "cond.de_quervain",
+        "condition_name_en": "De Quervain Tenosynovitis",
+        "condition_name_zh": "媽媽手（狹窄性腱鞘炎）",
+        "blocked_swcs2_exam_ids": [
+          "exam.finkelstein_test"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      },
+      {
+        "condition_id": "cond.patellofemoral_pain",
+        "condition_name_en": "Patellofemoral Pain Syndrome",
+        "condition_name_zh": "髕股疼痛症候群",
+        "blocked_swcs2_exam_ids": [
+          "exam.patellar_grind"
+        ],
+        "current_sign_symptom_ids": [],
+        "proposed_sign_symptom_ids": "SOURCE_PENDING_REQUIRES_CANONICAL_CLINICAL_SOURCE_BEFORE_LINKING",
+        "repair_rule": "Do NOT guess symptom links; link ONLY after confirming clinical symptom criteria against verified CPG/SWCS2/PubMed source and Ting/Claude review."
+      }
+    ]
+  },
+  "track_3_symptom_alias_collision_adjudication_queue": {
+    "purpose": "Addresses Ting/Claude adjudication items (e.g., cough/phlegm & constipation/dry-stool alias overlaps across 154 symptoms).",
+    "collisions": [
+      {
+        "term": "反胃",
+        "symptom_ids": [
+          "sym.nausea",
+          "sym.vomiting"
+        ]
+      },
+      {
+        "term": "咳痰",
+        "symptom_ids": [
+          "sym.cough",
+          "sym.sputum"
+        ]
+      },
+      {
+        "term": "unintentional weight loss",
+        "symptom_ids": [
+          "sym.wasting",
+          "sym.weight_loss"
+        ]
+      }
+    ]
+  },
+  "track_4_canonical_safety_and_board_gap_queue": {
+    "repo_path_safety_sources_to_replace_with_public_citations": [
+      "cond.pcos",
+      "cond.endometriosis",
+      "cond.pms",
+      "cond.irregular_menstruation",
+      "cond.oligomenorrhea",
+      "cond.female_infertility",
+      "cond.male_infertility",
+      "cond.diminished_ovarian_reserve",
+      "cond.ivf_support",
+      "cond.luteal_phase_defect",
+      "cond.chronic_pelvic_pain",
+      "cond.pid_chronic",
+      "cond.vulvovaginal_candidiasis",
+      "cond.thin_endometrium",
+      "cond.pmdd",
+      "cond.secondary_dysmenorrhea",
+      "cond.whiplash",
+      "cond.rotator_cuff",
+      "cond.ibd",
+      "cond.cinv",
+      "cond.anxiety",
+      "cond.ptsd",
+      "cond.adhd",
+      "cond.chronic_fatigue",
+      "cond.restless_legs",
+      "cond.eating_disorder",
+      "cond.asthma",
+      "cond.chronic_cough",
+      "cond.acute_bronchitis",
+      "cond.sleep_apnea",
+      "cond.stroke_rehab",
+      "cond.peripheral_neuropathy",
+      "cond.parkinsons",
+      "cond.multiple_sclerosis",
+      "cond.menieres",
+      "cond.palpitations",
+      "cond.raynaud",
+      "cond.recurrent_uti",
+      "cond.interstitial_cystitis",
+      "cond.urinary_retention",
+      "cond.bph",
+      "cond.erectile_dysfunction",
+      "cond.nocturnal_enuresis",
+      "cond.post_covid"
+    ],
+    "ch_appendix_c_missing_formula_cards": [
+      {
+        "proposed_id": "formula.gui_zhi_jia_long_gu_mu_li_tang",
+        "name_zh": "桂枝加龍骨牡蠣湯",
+        "source": "NCBAHM 2026 CH Appendix C + Jin Gui Yao Lue (金匱要略)",
+        "status": "SOURCE_VERIFIED_AWAITING_CANONICAL_AUTHORIZATION"
+      },
+      {
+        "proposed_id": "formula.juan_bi_tang__yixuexinwu",
+        "name_zh": "蠲痹湯（醫學心悟）",
+        "source": "NCBAHM 2026 CH Appendix C + Yi Xue Xin Wu (醫學心悟); D3 homonym disambiguation required vs Bai Zheng Fang",
+        "status": "SOURCE_VERIFIED_AWAITING_CANONICAL_AUTHORIZATION"
+      }
+    ],
+    "acpl_appendix_a_missing_extra_point": [
+      {
+        "proposed_code": "EX-UE12 / M-UE-48",
+        "name_zh": "肩前（肩內陵）",
+        "source": "NCBAHM 2026 ACPL Appendix A (verified distinct from LI15 in P07 Batch 1 Track B)",
+        "status": "SOURCE_VERIFIED_AWAITING_CANONICAL_AUTHORIZATION"
+      }
+    ],
+    "ch_appendix_a_herb_board_tagging_gap": {
+      "currently_tagged": 48,
+      "target_matched": 296,
+      "remaining": 248,
+      "source": "NCBAHM 2026 CH Appendix A (official outline)"
+    }
+  }
+}

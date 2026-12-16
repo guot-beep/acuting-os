@@ -1,0 +1,875 @@
+{
+  "schema_version": "p10_knowledge_graph_audit_v1",
+  "package_id": "package10",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "d897565f",
+  "review_status": "REVIEW_ONLY",
+  "node_denominators": {
+    "conditions_total": 511,
+    "conditions_active": 511,
+    "conditions_deprecated": 0,
+    "symptoms_total": 154,
+    "patterns_total": 151,
+    "patterns_active": 151,
+    "patterns_deprecated": 0,
+    "tcm_diseases_total": 160,
+    "physical_exams_total": 50,
+    "acupoints_manifest_total": 925,
+    "formulas_total": 225,
+    "herbs_total": 366,
+    "herbs_active": 360,
+    "herbs_deprecated": 6,
+    "drugs_total": 65,
+    "comparisons_total": 43,
+    "staged_p08_patient_education_topics": 15
+  },
+  "edge_denominators": {
+    "condition->symptom": 369,
+    "condition->pattern": 1380,
+    "condition->tdis": 540,
+    "tdis->symptom": 7,
+    "tdis->pattern": 609,
+    "exam->condition": 65,
+    "formula_pattern_link->formula": 10,
+    "herb->formula": 1680
+  },
+  "integrity_findings": {
+    "canonical_broken_refs_count": 0,
+    "canonical_retired_refs_count": 0,
+    "canonical_broken_refs": [],
+    "canonical_retired_refs": [],
+    "duplicate_normalized_names_count": 2,
+    "duplicate_normalized_names": [
+      {
+        "kind": "herb",
+        "field": "name_en",
+        "value": "stephania root",
+        "ids": [
+          "herb.fang_ji",
+          "herb.han_fang_ji"
+        ]
+      },
+      {
+        "kind": "formula",
+        "field": "name_en",
+        "value": "rhinoceros horn and rehmannia decoction",
+        "ids": [
+          "formula.xi_jiao_di_huang_tang",
+          "formula.xi_jiao_di_huang_wan"
+        ]
+      }
+    ],
+    "symptom_alias_collisions_count": 3,
+    "symptom_alias_collisions": [
+      {
+        "term": "反胃",
+        "symptom_ids": [
+          "sym.nausea",
+          "sym.vomiting"
+        ]
+      },
+      {
+        "term": "咳痰",
+        "symptom_ids": [
+          "sym.cough",
+          "sym.sputum"
+        ]
+      },
+      {
+        "term": "unintentional weight loss",
+        "symptom_ids": [
+          "sym.wasting",
+          "sym.weight_loss"
+        ]
+      }
+    ]
+  },
+  "reachability_and_orphan_audit": {
+    "conditions_with_sign_symptom_ids": 152,
+    "conditions_without_sign_symptom_ids_count": 359,
+    "symptoms_without_condition_backlinks_count": 66,
+    "symptoms_without_condition_backlinks": [
+      "sym.hiccup",
+      "sym.tenesmus",
+      "sym.breast_tenderness",
+      "sym.limb_heaviness",
+      "sym.spontaneous_sweating",
+      "sym.cold_extremities",
+      "sym.bitter_taste",
+      "sym.dry_mouth",
+      "sym.scanty_urination",
+      "sym.undigested_food_stool",
+      "sym.dream_disturbed_sleep",
+      "sym.sighing",
+      "sym.leg_swelling",
+      "sym.claudication",
+      "sym.poor_memory",
+      "sym.orthopnea",
+      "sym.sallow_complexion",
+      "sym.limb_stiffness",
+      "sym.epigastric_fullness",
+      "sym.hemiplegia",
+      "sym.polyarthralgia",
+      "sym.flaccid_paralysis",
+      "sym.withered_skin",
+      "sym.bradykinesia",
+      "sym.low_mood",
+      "sym.gum_bleeding",
+      "sym.epistaxis",
+      "sym.joint_swelling",
+      "sym.lymphadenopathy",
+      "sym.vaginal_dryness",
+      "sym.hematemesis",
+      "sym.spermatorrhea",
+      "sym.galactorrhea",
+      "sym.bruxism",
+      "sym.morning_stiffness",
+      "sym.lumbar_soreness",
+      "sym.hip_pain",
+      "sym.elbow_pain",
+      "sym.wrist_hand_pain",
+      "sym.ankle_foot_pain",
+      "sym.heel_pain",
+      "sym.upper_back_pain",
+      "sym.radiating_leg_pain",
+      "sym.facial_pain",
+      "sym.toothache",
+      "sym.ear_pain",
+      "sym.mouth_ulcers",
+      "sym.halitosis",
+      "sym.five_palm_heat",
+      "sym.alternating_chills_fever",
+      "sym.aversion_to_wind",
+      "sym.absence_of_sweating",
+      "sym.dark_urine",
+      "sym.erectile_dysfunction",
+      "sym.borborygmus",
+      "sym.dry_hard_stool",
+      "sym.dysphagia",
+      "sym.sputum",
+      "sym.rhinorrhea",
+      "sym.anxiety",
+      "sym.red_eyes",
+      "sym.eye_pain",
+      "sym.excessive_tearing",
+      "sym.hair_loss",
+      "sym.rash",
+      "sym.scanty_menstruation"
+    ],
+    "physical_exams_total": 50,
+    "physical_exams_unreachable_from_symptoms_count": 20,
+    "physical_exams_unreachable_from_symptoms": [
+      {
+        "exam_id": "exam.kernig_sign",
+        "name_en": "Kernig sign",
+        "name_zh": "Kernig 徵",
+        "curriculum_refs": [
+          "swcs2_lab#11"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.brudzinski_sign",
+        "name_en": "Brudzinski sign",
+        "name_zh": "Brudzinski 徵",
+        "curriculum_refs": [
+          "swcs2_lab#12"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.thompson_test",
+        "name_en": "Thompson test (calf squeeze)",
+        "name_zh": "Thompson 試驗(小腿擠壓)",
+        "curriculum_refs": [
+          "swcs2_lab#49"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.anterior_drawer_knee",
+        "name_en": "Anterior drawer test (knee)",
+        "name_zh": "前抽屜試驗(膝)",
+        "curriculum_refs": [
+          "swcs2_lab#39"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.anterior_drawer_ankle",
+        "name_en": "Anterior drawer test (ankle)",
+        "name_zh": "前抽屜試驗(踝)",
+        "curriculum_refs": [
+          "swcs2_lab#46"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.ankle_sprain"
+        ]
+      },
+      {
+        "exam_id": "exam.adson_test",
+        "name_en": "Adson’s Test",
+        "name_zh": "Adson 試驗（斜角肌間隙胸廓出口試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#15"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.wright_test",
+        "name_en": "Wright’s Test (Hyperabduction Test)",
+        "name_zh": "Wright 試驗（過度外展胸廓出口試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#16"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.cozen_test",
+        "name_en": "Cozen’s Test",
+        "name_zh": "Cozen 試驗（網球肘抗阻伸腕試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#23"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.lateral_epicondylitis"
+        ]
+      },
+      {
+        "exam_id": "exam.mills_test",
+        "name_en": "Mill’s Test",
+        "name_zh": "Mill 試驗（網球肘被動伸展試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#24"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.lateral_epicondylitis"
+        ]
+      },
+      {
+        "exam_id": "exam.finkelstein_test",
+        "name_en": "Finkelstein’s Test",
+        "name_zh": "Finkelstein 試驗（媽媽手／第一背側伸肌室試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#27"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.de_quervain"
+        ]
+      },
+      {
+        "exam_id": "exam.faber_patrick",
+        "name_en": "FABER (Patrick’s) Test",
+        "name_zh": "FABER 試驗（Patrick 氏「4」字試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#32"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.hip_osteoarthritis"
+        ]
+      },
+      {
+        "exam_id": "exam.scour_test",
+        "name_en": "Scour Test (Hip Quadrant Test)",
+        "name_zh": "髖關節研磨試驗（Scour 試驗／象限試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#33"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.hip_osteoarthritis"
+        ]
+      },
+      {
+        "exam_id": "exam.ober_test",
+        "name_en": "Ober’s Test",
+        "name_zh": "Ober 試驗（髂脛束／闊筋膜張肌緊繃測試）",
+        "curriculum_refs": [
+          "swcs2_lab#35"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.valgus_stress_knee",
+        "name_en": "Valgus Stress Test (Medial Collateral Ligament)",
+        "name_zh": "膝外翻壓力試驗（內側副韌帶 MCL 試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#37"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.varus_stress_knee",
+        "name_en": "Varus Stress Test (Lateral Collateral Ligament)",
+        "name_zh": "膝內翻壓力試驗（外側副韌帶 LCL 試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#38"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.posterior_drawer_knee",
+        "name_en": "Posterior Drawer Test (PCL)",
+        "name_zh": "膝後抽屜試驗（後十字韌帶 PCL 試驗）",
+        "curriculum_refs": [
+          "swcs2_lab#40"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.patellar_grind",
+        "name_en": "Patellar Grind Test (Clarke’s Sign)",
+        "name_zh": "髕骨研磨試驗（Clarke 徵）",
+        "curriculum_refs": [
+          "swcs2_lab#41"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.patellofemoral_pain"
+        ]
+      },
+      {
+        "exam_id": "exam.knee_ml_stability",
+        "name_en": "Medial and Lateral Stability Tests (General Knee Stability)",
+        "name_zh": "膝關節內外側穩定度綜合檢查",
+        "curriculum_refs": [
+          "swcs2_lab#45"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      },
+      {
+        "exam_id": "exam.posterior_drawer_ankle",
+        "name_en": "Ankle Posterior Drawer Test",
+        "name_zh": "踝關節後抽屜試驗（Ankle Posterior Drawer Test）",
+        "curriculum_refs": [
+          "swcs2_lab#47"
+        ],
+        "linked_conditions_total": 1,
+        "linked_conditions_lacking_sign_symptom_ids": [
+          "cond.ankle_sprain"
+        ]
+      },
+      {
+        "exam_id": "exam.morton_test",
+        "name_en": "Morton’s Test (Metatarsal Squeeze / Mulder’s Maneuver)",
+        "name_zh": "Morton 試驗（前足擠壓試驗／Mulder 彈響測試）",
+        "curriculum_refs": [
+          "swcs2_lab#48"
+        ],
+        "linked_conditions_total": 0,
+        "linked_conditions_lacking_sign_symptom_ids": []
+      }
+    ],
+    "physical_exams_with_zero_condition_links": [
+      "exam.kernig_sign",
+      "exam.brudzinski_sign",
+      "exam.thompson_test",
+      "exam.anterior_drawer_knee",
+      "exam.adson_test",
+      "exam.wright_test",
+      "exam.ober_test",
+      "exam.valgus_stress_knee",
+      "exam.varus_stress_knee",
+      "exam.posterior_drawer_knee",
+      "exam.knee_ml_stability",
+      "exam.morton_test"
+    ],
+    "orphan_patterns_count": 38,
+    "orphan_patterns": [
+      "pattern.qi_lin_excess",
+      "pattern.blood_lin_excess",
+      "pattern.cloudy_lin",
+      "pattern.fatigue_lin",
+      "pattern.lung_kidney_yin_deficiency",
+      "pattern.small_intestine_excess_heat",
+      "pattern.large_intestine_excess_heat",
+      "pattern.gallbladder_qi_deficiency",
+      "pattern.lung_spleen_qi_deficiency",
+      "pattern.heart_lung_qi_deficiency",
+      "pattern.heart_liver_blood_deficiency",
+      "pattern.heart_kidney_yin_deficiency",
+      "pattern.cold_phlegm_obstructing_lung",
+      "pattern.wind_phlegm",
+      "pattern.summerheat_dampness",
+      "pattern.warm_dryness_attacking_lung",
+      "pattern.cool_dryness_attacking_lung",
+      "pattern.mixed_cold_heat",
+      "pattern.exterior_cold_interior_heat",
+      "pattern.true_cold_false_heat",
+      "pattern.tai_yang_wind_strike",
+      "pattern.tai_yang_cold_damage",
+      "pattern.yang_ming_channel_heat",
+      "pattern.yang_ming_fu_organ_excess",
+      "pattern.shao_yang_pattern",
+      "pattern.tai_yin_deficiency_cold",
+      "pattern.jue_yin_mixed_cold_heat",
+      "pattern.tai_yang_water_accumulation",
+      "pattern.ying_stage_heat",
+      "pattern.xue_stage_heat",
+      "pattern.qi_stage_damp_heat",
+      "pattern.heat_entering_pericardium",
+      "pattern.uterus_deficiency_cold",
+      "pattern.dai_mai_dysfunction",
+      "pattern.yin_qiao_mai_imbalance",
+      "pattern.yang_qiao_mai_imbalance",
+      "pattern.yang_wei_mai_disharmony",
+      "pattern.chong_mai_qi_rebellion"
+    ],
+    "orphan_tdis_count": 40,
+    "orphan_tdis_sample_30": [
+      "tdis.e_ni",
+      "tdis.ya_tong",
+      "tdis.xian_bing",
+      "tdis.gu_zhang",
+      "tdis.nue_ji",
+      "tdis.nei_shang_fa_re",
+      "tdis.shang_han",
+      "tdis.shi_wen",
+      "tdis.wen_yi",
+      "tdis.zhong_shu",
+      "tdis.huo_luan",
+      "tdis.jing_jian_qi_chu_xue",
+      "tdis.jing_xing_ru_fang_zhang_tong",
+      "tdis.jing_xing_xie_xie",
+      "tdis.zi_lin",
+      "tdis.chan_hou_fa_re",
+      "tdis.chan_hou_fu_tong",
+      "tdis.chan_hou_shen_tong",
+      "tdis.gan_zheng",
+      "tdis.ji_zhi",
+      "tdis.jing_feng",
+      "tdis.ji_jing_feng",
+      "tdis.man_jing_feng",
+      "tdis.jie_lu",
+      "tdis.e_kou_chuang",
+      "tdis.xiao_er_yan_shi",
+      "tdis.ma_zhen",
+      "tdis.shui_dou",
+      "tdis.zha_sai",
+      "tdis.ju"
+    ],
+    "formulas_without_ingredients_count": 225,
+    "formulas_without_ingredients": [
+      "formula.gui_zhi_tang",
+      "formula.ma_huang_tang",
+      "formula.xiao_qing_long_tang",
+      "formula.jiu_wei_qiang_huo_tang",
+      "formula.yin_qiao_san",
+      "formula.sang_ju_yin",
+      "formula.xiang_su_san",
+      "formula.jing_fang_bai_du_san",
+      "formula.chai_ge_jie_ji_tang",
+      "formula.ge_gen_tang",
+      "formula.sheng_ma_ge_gen_tang",
+      "formula.cang_er_zi_san",
+      "formula.ren_shen_bai_du_san",
+      "formula.jia_jian_wei_rui_tang",
+      "formula.bai_hu_tang",
+      "formula.zhu_ye_shi_gao_tang",
+      "formula.huang_lian_jie_du_tang",
+      "formula.xie_xin_tang",
+      "formula.liang_ge_san",
+      "formula.qing_ying_tang",
+      "formula.xi_jiao_di_huang_tang",
+      "formula.huang_lian_e_jiao_tang",
+      "formula.dao_chi_san",
+      "formula.long_dan_xie_gan_tang",
+      "formula.qing_wei_san",
+      "formula.xie_bai_san",
+      "formula.shao_yao_tang",
+      "formula.bai_tou_weng_tang",
+      "formula.qing_hao_bie_jia_tang",
+      "formula.qing_gu_san",
+      "formula.dang_gui_liu_huang_tang",
+      "formula.liu_yi_san",
+      "formula.wu_wei_xiao_du_yin",
+      "formula.qing_wen_bai_du_yin",
+      "formula.da_cheng_qi_tang",
+      "formula.xiao_cheng_qi_tang",
+      "formula.tiao_wei_cheng_qi_tang",
+      "formula.zeng_ye_cheng_qi_tang",
+      "formula.da_huang_mu_dan_tang",
+      "formula.ma_zi_ren_wan",
+      "formula.run_chang_wan",
+      "formula.ji_chuan_jian",
+      "formula.xiao_chai_hu_tang",
+      "formula.da_chai_hu_tang",
+      "formula.chai_hu_gui_zhi_tang",
+      "formula.xiao_yao_san",
+      "formula.jia_wei_xiao_yao_san",
+      "formula.tong_xie_yao_fang",
+      "formula.ban_xia_xie_xin_tang",
+      "formula.li_zhong_wan",
+      "formula.fu_zi_li_zhong_wan",
+      "formula.xiao_jian_zhong_tang",
+      "formula.huang_qi_jian_zhong_tang",
+      "formula.si_ni_tang",
+      "formula.shen_fu_tang",
+      "formula.wu_zhu_yu_tang",
+      "formula.dang_gui_si_ni_tang",
+      "formula.si_jun_zi_tang",
+      "formula.liu_jun_zi_tang",
+      "formula.xiang_sha_liu_jun_zi_tang",
+      "formula.shen_ling_bai_zhu_san",
+      "formula.bu_zhong_yi_qi_tang",
+      "formula.yu_ping_feng_san",
+      "formula.sheng_mai_san",
+      "formula.ren_shen_yang_rong_tang",
+      "formula.si_wu_tang",
+      "formula.tao_hong_si_wu_tang",
+      "formula.jiao_ai_tang",
+      "formula.dang_gui_bu_xue_tang",
+      "formula.ba_zhen_tang",
+      "formula.shi_quan_da_bu_tang",
+      "formula.taishan_pan_shi_san",
+      "formula.liu_wei_di_huang_wan",
+      "formula.zuo_gui_wan",
+      "formula.zuo_gui_yin",
+      "formula.you_gui_wan",
+      "formula.you_gui_yin",
+      "formula.qi_ju_di_huang_wan",
+      "formula.zhi_bai_di_huang_wan",
+      "formula.shen_qi_wan",
+      "formula.jin_gui_shen_qi_wan",
+      "formula.ji_sheng_shen_qi_wan",
+      "formula.zhi_gan_cao_tang",
+      "formula.yi_guan_jian",
+      "formula.mu_li_san",
+      "formula.zhen_ren_yang_zang_tang",
+      "formula.si_shen_wan",
+      "formula.jin_suo_gu_jing_wan",
+      "formula.sang_piao_xiao_san",
+      "formula.suo_quan_wan",
+      "formula.shou_tai_wan",
+      "formula.suan_zao_ren_tang",
+      "formula.tian_wang_bu_xin_dan",
+      "formula.gan_mai_da_zao_tang",
+      "formula.chai_hu_jia_long_gu_mu_li_tang",
+      "formula.yue_ju_wan",
+      "formula.chai_hu_shu_gan_san",
+      "formula.gua_lou_xie_bai_ban_xia_tang",
+      "formula.ban_xia_hou_po_tang",
+      "formula.su_zi_jiang_qi_tang",
+      "formula.ju_pi_zhu_ru_tang",
+      "formula.xue_fu_zhu_yu_tang",
+      "formula.bu_yang_huan_wu_tang",
+      "formula.sheng_hua_tang",
+      "formula.shi_hui_san",
+      "formula.wen_jing_tang",
+      "formula.gui_zhi_fu_ling_wan",
+      "formula.ge_xia_zhu_yu_tang",
+      "formula.shao_fu_zhu_yu_tang",
+      "formula.shen_tong_zhu_yu_tang",
+      "formula.ping_wei_san",
+      "formula.huo_xiang_zheng_qi_san",
+      "formula.wu_ling_san",
+      "formula.zhu_ling_tang",
+      "formula.san_ren_tang",
+      "formula.er_miao_san",
+      "formula.si_miao_wan",
+      "formula.zhen_wu_tang",
+      "formula.shi_pi_yin",
+      "formula.fang_ji_huang_qi_tang",
+      "formula.yin_chen_hao_tang",
+      "formula.ba_zheng_san",
+      "formula.ling_gui_zhu_gan_tang",
+      "formula.er_chen_tang",
+      "formula.wen_dan_tang",
+      "formula.ban_xia_bai_zhu_tian_ma_tang",
+      "formula.qing_qi_hua_tan_wan",
+      "formula.xiao_xian_xiong_tang",
+      "formula.san_zi_yang_qin_tang",
+      "formula.chuan_xiong_cha_tiao_san",
+      "formula.xiao_feng_san",
+      "formula.tian_ma_gou_teng_yin",
+      "formula.zhen_gan_xi_feng_tang",
+      "formula.xiao_huo_luo_dan",
+      "formula.bao_he_wan",
+      "formula.jian_pi_wan",
+      "formula.sang_xing_tang",
+      "formula.sha_shen_mai_men_dong_tang",
+      "formula.zhi_sou_san",
+      "formula.an_gong_niu_huang_wan",
+      "formula.zi_xue_dan",
+      "formula.zhi_bao_dan",
+      "formula.yang_he_tang",
+      "formula.gui_pi_tang",
+      "formula.bai_du_san",
+      "formula.bai_he_gu_jin_tang",
+      "formula.bei_mu_gua_lou_san",
+      "formula.da_ding_feng_zhu",
+      "formula.ding_chuan_tang",
+      "formula.du_huo_ji_sheng_tang",
+      "formula.gan_lu_xiao_du_dan",
+      "formula.gu_chong_tang",
+      "formula.huai_hua_san",
+      "formula.huang_tu_tang",
+      "formula.lian_po_yin",
+      "formula.ling_jiao_gou_teng_tang",
+      "formula.ma_xing_shi_gan_tang",
+      "formula.mai_men_dong_tang",
+      "formula.pu_ji_xiao_du_yin",
+      "formula.qian_zheng_san",
+      "formula.qing_zao_jiu_fei_tang",
+      "formula.shi_pi_san",
+      "formula.shi_xiao_san",
+      "formula.si_ni_san",
+      "formula.su_he_xiang_wan",
+      "formula.tao_he_cheng_qi_tang",
+      "formula.wan_dai_tang",
+      "formula.wu_mei_wan",
+      "formula.xing_su_san",
+      "formula.xuan_fu_dai_zhe_tang",
+      "formula.yu_nu_jian",
+      "formula.zhi_shi_xie_bai_gui_zhi_tang",
+      "formula.zuo_jin_wan",
+      "formula.bu_fei_tang",
+      "formula.da_bu_yin_wan",
+      "formula.da_jian_zhong_tang",
+      "formula.da_qing_long_tang",
+      "formula.dan_shen_yin",
+      "formula.dang_gui_shao_yao_san",
+      "formula.dang_gui_yin_zi",
+      "formula.ding_zhi_wan",
+      "formula.du_qi_wan",
+      "formula.er_xian_tang",
+      "formula.er_zhi_wan",
+      "formula.fang_feng_tong_sheng_san",
+      "formula.fu_yuan_huo_xue_tang",
+      "formula.ge_gen_huang_qin_huang_lian_tang",
+      "formula.gu_jing_wan",
+      "formula.gui_zhi_shao_yao_zhi_mu_tang",
+      "formula.jin_ling_zi_san",
+      "formula.liang_fu_wan",
+      "formula.ling_jiao_gou_teng_yin",
+      "formula.nuan_gan_jian",
+      "formula.qiang_huo_sheng_shi_tang",
+      "formula.shao_yao_gan_cao_tang",
+      "formula.tian_tai_wu_yao_san",
+      "formula.wu_pi_san",
+      "formula.xi_jiao_di_huang_wan",
+      "formula.xiao_ji_yin_zi",
+      "formula.xie_huang_san",
+      "formula.zeng_ye_tang",
+      "formula.wei_jing_tang",
+      "formula.xian_fang_huo_ming_yin",
+      "formula.si_miao_yong_an_tang",
+      "formula.dang_gui_nian_tong_tang",
+      "formula.san_miao_wan",
+      "formula.shen_su_yin",
+      "formula.zai_zao_san",
+      "formula.cong_chi_tang",
+      "formula.tong_qiao_huo_xue_tang",
+      "formula.jiu_xian_san",
+      "formula.tao_hua_tang",
+      "formula.gua_lou_xie_bai_bai_jiu_tang",
+      "formula.hou_po_wen_zhong_tang",
+      "formula.da_xian_xiong_tang",
+      "formula.da_huang_fu_zi_tang",
+      "formula.wen_pi_tang",
+      "formula.hao_qin_qing_dan_tang",
+      "formula.fu_ling_wan",
+      "formula.zhu_sha_an_shen_wan",
+      "formula.zhen_zhu_mu_wan",
+      "formula.ci_zhu_wan",
+      "formula.du_qi_wan_import_stub",
+      "formula.fu_yuan_huo_xue_tang_import_stub",
+      "formula.gui_lu_er_xian_jiao"
+    ],
+    "herbs_not_in_any_formula_count": 51
+  },
+  "clinical_safety_gaps": {
+    "active_conditions_without_red_flags_count": 17,
+    "symptoms_without_red_flags_or_unreviewed_count": 6,
+    "symptoms_without_red_flags_or_unreviewed": [
+      "sym.bitter_taste",
+      "sym.dream_disturbed_sleep",
+      "sym.sneezing",
+      "sym.facial_redness",
+      "sym.lumbar_soreness",
+      "sym.aversion_to_wind"
+    ],
+    "records_with_repo_path_in_safety_source": [
+      "cond.pcos",
+      "cond.endometriosis",
+      "cond.pms",
+      "cond.irregular_menstruation",
+      "cond.oligomenorrhea",
+      "cond.female_infertility",
+      "cond.male_infertility",
+      "cond.diminished_ovarian_reserve",
+      "cond.ivf_support",
+      "cond.luteal_phase_defect",
+      "cond.chronic_pelvic_pain",
+      "cond.pid_chronic",
+      "cond.vulvovaginal_candidiasis",
+      "cond.thin_endometrium",
+      "cond.pmdd",
+      "cond.secondary_dysmenorrhea",
+      "cond.whiplash",
+      "cond.rotator_cuff",
+      "cond.ibd",
+      "cond.cinv",
+      "cond.anxiety",
+      "cond.ptsd",
+      "cond.adhd",
+      "cond.chronic_fatigue",
+      "cond.restless_legs",
+      "cond.eating_disorder",
+      "cond.asthma",
+      "cond.chronic_cough",
+      "cond.acute_bronchitis",
+      "cond.sleep_apnea",
+      "cond.stroke_rehab",
+      "cond.peripheral_neuropathy",
+      "cond.parkinsons",
+      "cond.multiple_sclerosis",
+      "cond.menieres",
+      "cond.palpitations",
+      "cond.raynaud",
+      "cond.recurrent_uti",
+      "cond.interstitial_cystitis",
+      "cond.urinary_retention",
+      "cond.bph",
+      "cond.erectile_dysfunction",
+      "cond.nocturnal_enuresis",
+      "cond.post_covid"
+    ],
+    "active_herbs_without_safety_cautions_count": 0,
+    "drugs_missing_warnings_and_contraindications_count": 0,
+    "drugs_missing_warnings_and_contraindications": [],
+    "drugs_source_freshness_overdue_baseline": 52
+  },
+  "board_exam_coverage_gaps": {
+    "formulas_on_board_list_aligned_ch_app_c": 179,
+    "formulas_missing_cards_ch_app_c": [
+      "Gui Zhi Jia Long Gu Mu Li Tang (桂枝加龍骨牡蠣湯)",
+      "Juan Bi Tang — Yi Xue Xin Wu (蠲痹湯)"
+    ],
+    "herbs_tagged_board_official": 48,
+    "herbs_target_ch_app_a_matched_on_main": 296,
+    "herbs_untagged_gap": 248,
+    "acpl_app_a_missing_extra_point_card": [
+      "M-UE-48 Jianqian / Jianneiling (肩前／肩內陵)"
+    ],
+    "swcs2_lab_physical_exams_coverage": "50/50",
+    "board_tags_schema_contract_status": "PENDING_CLAUDE_CONTRACT"
+  },
+  "p06_p07_p08_staging_cross_audit": [
+    {
+      "label": "P06 Track A (Board Mapping)",
+      "ref": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_a_curriculum_board_mapping.json",
+      "total_unique_ids": 786,
+      "active_on_main": 750,
+      "deprecated_retired": [
+        "formula.du_qi_wan_import_stub",
+        "formula.fu_yuan_huo_xue_tang_import_stub",
+        "formula.ling_jiao_gou_teng_yin",
+        "herb.han_lian_cao",
+        "herb.sha_shen"
+      ],
+      "missing_on_main": [
+        "exam.ankle_anterior_drawer",
+        "exam.ankle_posterior_drawer",
+        "exam.apley_compression_test",
+        "exam.apley_distraction_test",
+        "exam.apley_scratch_test",
+        "exam.babinski",
+        "exam.bonnets_test",
+        "exam.brudzinski",
+        "exam.cozens_test",
+        "exam.drop_arm_test",
+        "exam.faber_patrick_test",
+        "exam.homans_sign",
+        "exam.kernig",
+        "exam.knee_ml_stability_test",
+        "exam.mortons_test",
+        "exam.obers_test",
+        "exam.painful_arc_test",
+        "exam.patellar_grind_test",
+        "exam.reverse_phalen_test",
+        "exam.slr",
+        "exam.speeds_test",
+        "exam.thompson",
+        "exam.tinels_sign_elbow",
+        "exam.valgus_stress_test",
+        "exam.varus_stress_test",
+        "exam.weber_rinne_hearing",
+        "exam.yeomans_test",
+        "exam.yergasons_test",
+        "pattern.insomnia_heart_kidney_disharmony",
+        "pattern.liver_fire_flaring",
+        "pattern.liver_wind_stirring"
+      ]
+    },
+    {
+      "label": "P07 Batch 1 Track B (NCBAHM Unmatched)",
+      "ref": "origin/antigravity/p07-academic-safety-research-20261216:data/staging/package07/track_b_ncbahm_2026_unmatched_audit.json",
+      "total_unique_ids": 109,
+      "active_on_main": 102,
+      "deprecated_retired": [],
+      "missing_on_main": [
+        "formula.gui_zhi_jia_long_gu_mu_li_tang",
+        "formula.juan_bi_tang",
+        "herb.guan_mu_tong",
+        "herb.guang_fang_ji",
+        "herb.hu_gu",
+        "herb.ma_dou_ling",
+        "herb.xiong_dan"
+      ]
+    },
+    {
+      "label": "P07 Batch 1 Track D (Herbal Safety B1)",
+      "ref": "origin/antigravity/p07-academic-safety-research-20261216:data/staging/package07/track_d_herb_drug_safety_batch1.json",
+      "total_unique_ids": 103,
+      "active_on_main": 103,
+      "deprecated_retired": [],
+      "missing_on_main": []
+    },
+    {
+      "label": "P07 Batch 2 Task 3 (Herbal Safety B2)",
+      "ref": "origin/antigravity/p07-batch2-safety-research-20261216:data/staging/package07_batch2/task3_herbal_safety_batch2.json",
+      "total_unique_ids": 105,
+      "active_on_main": 102,
+      "deprecated_retired": [
+        "formula.bai_du_san"
+      ],
+      "missing_on_main": [
+        "herb.huang_yao_zi",
+        "herb.lei_gong_teng"
+      ]
+    },
+    {
+      "label": "P08 Rev 3 Topics (15 Patient Ed Topics)",
+      "ref": "origin/antigravity/p08-patient-education-research-20261216:data/staging/package08/clinical_topics_batch1_15.json",
+      "total_unique_ids": 70,
+      "active_on_main": 70,
+      "deprecated_retired": [],
+      "missing_on_main": []
+    },
+    {
+      "label": "P08 Rev 3 Governance",
+      "ref": "origin/antigravity/p08-patient-education-research-20261216:data/staging/package08/safety_governance_and_escalation.json",
+      "total_unique_ids": 1,
+      "active_on_main": 1,
+      "deprecated_retired": [],
+      "missing_on_main": []
+    }
+  ]
+}
