@@ -1,3 +1,11 @@
+# 2026-12-16 — Codex · Knowledge V3 試行
+
+- 症狀與辨證鑑別改單卡閱讀、分類與實際關聯導航，可自選兩個證型並排。分支 codex/knowledge-v3，基準 f81dfd8f。
+- 症狀 124 → 124、鑑別 43 → 43，6,145 對直接關係。五種寬度驗收。375 px 頭痛安全區 y 3,241 → 660，鑑別頁寬 535 → 375。
+- validate-symptom-standard「PASS — 0 blocking defects.」與「validate-comparison-standard: PASS」。互動、建置、分類與引用檢查通過。內容檢查沿用基線。
+- 試行使用合成資料。未改 canonical、病例或寫入閘門。仍有 5 個未解析引用及 2 張無直接關係的症狀卡。
+- Claude、SOL 與 Antigravity 交接見 docs/AI_TEAM_HANDOFF.md。擴展前先核對 docs/KNOWLEDGE_V3_PILOT.md。
+
 ## 2026-12-16 — Orchestrator v1:交付驗收工具(Claude)
 
 - **做了什麼**:`scripts/check-delivery-scope.js`(分支前綴 → 憲法 §一 判 HARD/SOFT、刪行/刪檔、同檔碰撞、對 main 衝突、已併入)、`.claude/hooks/readonly-guard.js`、三個唯讀 agent、`acuting-intake` skill、`acuting-dispatch` 指向既有 `skills/`。沒有新佇列檔、沒有改任何資料或畫面。
