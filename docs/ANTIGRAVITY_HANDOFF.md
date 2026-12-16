@@ -23,6 +23,31 @@
 
 ---
 
+## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——新分支 P09/P10/P11,這份檔案沒有登記派工單
+
+遠端在 P08 之後(15:17–15:23 PT)又多推 3 支分支,都是自訂 Package 編號但上面
+「派工索引」表從未登記過:
+
+- `antigravity/p09-global-localization-audit-20261216`(`c84a53c7`)——自稱
+  「global localization integrity inventory, repair blueprint & 8-test acceptance harness」
+- `antigravity/p10-knowledge-graph-audit-20261216`(`a21c04f9`)——自稱
+  「10-layer canonical & P06-P08 knowledge graph audit, source-backed repair queue & 6-test harness」
+- `antigravity/p11-clinic-entry-exam-matrix-20261216`(`8da37837`)——自稱
+  「Clinic Entry Exam 13-domain 3-axis coverage matrix, extra-point crosswalk & 5-test harness」
+
+只做了範圍確認,**沒有逐條驗證內容或來源**:三支都只新增各自
+`data/staging/package09/`、`data/staging/package10/`、`data/staging/package11/` 底下的檔案
+(manifest + 稽核/候選 JSON + 自己的驗收腳本),`git diff --stat` 對 main 比對後確認**沒有
+改到任何 canonical `data/**.json`、沒有改到 `data/generated/**`、沒有動 UI/scripts**,也沒有碰
+`herb_canon_shortlist.json`。三支都還是分支,`git merge-base --is-ancestor <branch> origin/main`
+皆為否,沒有推進或合併到 `origin/main`,不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這是又一次自發開新 Package 編號、沒有先在這張表登記
+就動手的模式(跟 P06、14 支分支那兩次同型);按上次 Ting 的裁定「以後新工作請在這份檔案開派工單
+再開分支」,這三支仍未補登。要不要收進正式流程,等 Ting 裁定。
+
+---
+
 ## ✅ Package 06 派工單(補登)與驗收結果 — 2026-12-16 Claude
 
 **派工單(補登)。** Ting 原話:「Package 06 是我與 SOL 今天早上安排給 Antigravity 的 SWCS 1–3 與
