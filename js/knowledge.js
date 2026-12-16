@@ -3138,55 +3138,109 @@
   const symptomHost = el("symptomRecords");
   if (symptomHost) {
     const symptoms = (K.symptoms && K.symptoms.records) || [];
-    const pickLang = (zh, en) => (contentMode === "english" ? (en || zh) : (zh || en));
+    /* 2026-12-16 修 bug(Ting:「這個沒有中英文」)。資料 122/124 張的定義、病人原話、問診、鑑別、紅旗都有中英兩份,
+       而且逐條長度相同(鑑別連指向的證型 id 都逐條一致)。舊的 pickLang 在預設的雙語模式只印中文、英文模式只印英文 ——
+       英文那份在預設模式從來沒上過畫面;紅旗(122 張都有)更是整段沒有渲染。
+       現在:雙語模式中英並列(kp-zh / kp-en,同方劑卡 detailPairedList 的寫法);英文模式只印英文,沒有英文才退回中文。
+       逐條配對只在兩邊等長時做(鑑別另外要求同一條指向同一組證型);不等長就中英各印一份,不硬配。 */
+    const english = () => isEnglishMode();
+    const has = (v) => typeof v === "string" ? v.trim() !== "" : Array.isArray(v) ? v.length > 0 : !!v;
+    // 一段文字:雙語模式兩行並列;只有一邊就印那一邊(查不到時使用者看到的是單一語言,不是空白)
+    const biText = (zh, en) => {
+      const z = String(zh || "").trim(), e = String(en || "").trim();
+      if (english()) return esc(e || z);
+      if (z && e && z !== e) return `<span class="kp-zh">${esc(z)}</span><span class="kp-en">${esc(e)}</span>`;
+      return esc(z || e);
+    };
+    // 兩份清單:等長(且 same(i) 為真)才逐條配;否則中文一份、英文一份
+    const biRows = (zhRows, enRows, rowHtml, same) => {
+      const z = Array.isArray(zhRows) ? zhRows.filter(Boolean) : [], e = Array.isArray(enRows) ? enRows.filter(Boolean) : [];
+      if (english()) return (e.length ? e : z).map((r) => `<li>${rowHtml(r, null)}</li>`).join("");
+      if (z.length && e.length && z.length === e.length && z.every((r, i) => !same || same(r, e[i]))) {
+        return z.map((r, i) => `<li>${rowHtml(r, e[i])}</li>`).join("");
+      }
+      return [...z.map((r) => `<li>${rowHtml(r, null)}</li>`), ...e.map((r) => `<li class="kp-en">${rowHtml(r, null)}</li>`)].join("");
+    };
+    const count = (zh, en) => Math.max(Array.isArray(zh) ? zh.length : 0, Array.isArray(en) ? en.length : 0);
 
     const inquiryBlock = (s) => {
-      const rows = pickLang(s.inquiry_zh, s.inquiry_en) || [];
-      if (!Array.isArray(rows) || !rows.length) return "";
-      const items = rows.filter((r) => r && (r.dimension || r.why)).map((r) =>
-        `<li><strong>${esc(r.dimension || "")}</strong>${r.why ? ` — ${esc(r.why)}` : ""}</li>`).join("");
-      return items ? `<div class="k-symptom-block"><strong>${esc(modeText(`問診面向（${rows.length}）`, `Inquiry dimensions (${rows.length})`))}</strong><ul>${items}</ul></div>` : "";
+      const n = count(s.inquiry_zh, s.inquiry_en);
+      if (!n) return "";
+      const line = (r) => r && (r.dimension || r.why) ? `<strong>${esc(r.dimension || "")}</strong>${r.why ? ` — ${esc(r.why)}` : ""}` : "";
+      const items = biRows(s.inquiry_zh, s.inquiry_en, (r, en) => en ? `<span class="kp-zh">${line(r)}</span><span class="kp-en">${line(en)}</span>` : line(r));
+      return items ? `<div class="k-symptom-block"><strong>${esc(modeText(`問診面向 Inquiry（${n}）`, `Inquiry dimensions (${n})`))}</strong><ul>${items}</ul></div>` : "";
     };
 
+    // points_to 是 pattern id;能解析出名字就連過去,解析不到就照實說「尚無證型卡」,
+    // 不要默默印 id ——「pattern.liver_yang_rising」對讀的人沒有意義。
+    // entityLabel 是模組層的解析器(conditionPatternLabel 是條件區塊裡的 const,在這裡不在作用域、也還沒初始化)。
+    const patternChips = (ids) => (ids || []).map((pid) => {
+      const label = entityLabel(pid);
+      return label && label !== pid
+        ? `<span class="k-entity-chip">${esc(label)}</span>`
+        : `<span class="k-entity-chip is-unresolved" title="${esc(pid)}">${esc(modeText("尚無證型卡", "no pattern card"))}</span>`;
+    }).join("");
     const diffBlock = (s) => {
-      const rows = pickLang(s.differentiation_zh, s.differentiation_en) || [];
-      if (!Array.isArray(rows) || !rows.length) return "";
-      const items = rows.filter((r) => r && r.variant).map((r) => {
-        // points_to 是 pattern id;能解析出名字就連過去,解析不到就照實說「尚無證型卡」,
-        // 不要默默印 id ——「pattern.liver_yang_rising」對讀的人沒有意義。
-        const links = (r.points_to || []).map((pid) => {
-          // entityLabel 是模組層的解析器。原本想用 conditionPatternLabel,但那個
-          // 是條件區塊裡的 const,在這裡既不在作用域也還沒初始化 —— 會直接丟錯。
-          const label = entityLabel(pid);
-          return label && label !== pid
-            ? `<span class="k-entity-chip">${esc(label)}</span>`
-            : `<span class="k-entity-chip is-unresolved" title="${esc(pid)}">${esc(modeText("尚無證型卡", "no pattern card"))}</span>`;
-        }).join("");
-        return `<li><strong>${esc(r.variant)}</strong> ${links}${r.distinguishing ? `<br><small>${esc(r.distinguishing)}</small>` : ""}</li>`;
-      }).join("");
-      return items ? `<div class="k-symptom-block"><strong>${esc(modeText(`辨證鑑別（${rows.length}）`, `Differentiation (${rows.length})`))}</strong><ul class="k-symptom-diff">${items}</ul></div>` : "";
+      const n = count(s.differentiation_zh, s.differentiation_en);
+      if (!n) return "";
+      const samePatterns = (a, b) => JSON.stringify((a && a.points_to) || []) === JSON.stringify((b && b.points_to) || []);
+      const items = biRows(s.differentiation_zh, s.differentiation_en, (r, en) => {
+        if (!r || !r.variant) return "";
+        const head = en ? `<span class="kp-zh"><strong>${esc(r.variant)}</strong></span><span class="kp-en"><strong>${esc(en.variant || "")}</strong></span>` : `<strong>${esc(r.variant)}</strong>`;
+        const detail = en ? biText(r.distinguishing, en.distinguishing) : esc(r.distinguishing || "");
+        return `${head} ${patternChips(r.points_to)}${r.distinguishing || (en && en.distinguishing) ? `<br><small>${detail}</small>` : ""}`;
+      }, samePatterns);
+      return items ? `<div class="k-symptom-block"><strong>${esc(modeText(`辨證鑑別 Differentiation（${n}）`, `Differentiation (${n})`))}</strong><ul class="k-symptom-diff">${items}</ul></div>` : "";
+    };
+
+    // 安全審查:資料一直有,舊版完全沒印 —— 安全內容不能只活在資料裡。
+    // 模板 §6.6 的兩層:red_flags_zh/en = 本症特有紅旗(118 張);safety_flags = 引用共用安全規則(95 張、24 種)。
+    // 沒有特有紅旗的卡也要說出審查結論:「查過沒有」與「還沒查」在畫面上不能都是一片空白。
+    const FLAG_VOCAB = new Map((((K.safetyFlagVocabulary || {}).flags) || []).map((f) => [f.id, f]));
+    // 詞彙表查不到的 id:使用者看到「未登錄的安全規則」(不印 id;validate-card-text-audience 不准卡上出現記錄 id)
+    const flagChips = (ids) => (ids || []).map((id) => {
+      const f = FLAG_VOCAB.get(id);
+      return f ? `<span class="k-entity-chip">${esc(displayLabel(f.name_zh, f.name_en, ""))}</span>`
+        : `<span class="k-entity-chip is-unresolved">${esc(modeText("未登錄的安全規則", "unregistered safety flag"))}</span>`;
+    }).join("");
+    const SAFETY_NOTE = {
+      no_specific_red_flags_identified: ["查過,沒有本症特有的紅旗", "Reviewed: no red flags specific to this symptom"],
+      shared_flags_linked: ["由下列共用安全規則涵蓋", "Covered by the shared safety flags below"],
+      needs_safety_review: ["安全審查尚未完成 —— 不代表沒有紅旗", "Safety review not done yet — this does not mean there are no red flags"],
+    };
+    const safetyBlock = (s) => {
+      const n = count(s.red_flags_zh, s.red_flags_en);
+      const items = n ? biRows(s.red_flags_zh, s.red_flags_en, (r, en) => en ? biText(r, en) : esc(r)) : "";
+      const note = !n && SAFETY_NOTE[s.safety_review_status] ? `<p>${biText(...SAFETY_NOTE[s.safety_review_status])}</p>` : "";
+      const shared = (s.safety_flags || []).length ? `<p class="k-tags">${esc(modeText("共用安全規則 Shared safety flags:", "Shared safety flags:"))} ${flagChips(s.safety_flags)}</p>` : "";
+      if (!items && !note && !shared) return "";
+      const title = n ? modeText(`紅旗徵象 Red flags（${n}）`, `Red flags (${n})`) : modeText("安全審查 Safety review", "Safety review");
+      return `<div class="k-symptom-block k-symptom-redflags"><strong>${esc(title)}</strong>${items ? `<ul>${items}</ul>` : ""}${note}${shared}</div>`;
     };
 
     const renderSymptoms = (list) => list.map((s) => {
-      const words = usableText(pickLang(s.patient_words_zh, s.patient_words_en));
-      const def = usableText(pickLang(s.definition_zh, s.definition_en));
+      const words = has(s.patient_words_zh) || has(s.patient_words_en) ? biText(usableText(s.patient_words_zh), usableText(s.patient_words_en)) : "";
+      const def = has(s.definition_zh) || has(s.definition_en) ? biText(usableText(s.definition_zh), usableText(s.definition_en)) : "";
+      const aliases = english() ? (s.aliases_en || []) : [...(s.aliases_zh || []), ...(s.aliases_en || [])];
       const metrics = (s.supporting_measurements || []).map((m) => `<span class="k-tag">${esc(entityLabel(m) || m)}</span>`).join("");
       return `<article class="k-card k-symptom-card" data-record-id="${esc(s.id)}">
-        <header><strong>${esc(s.name_zh || "")} <small>${esc(s.name_en || "")}</small></strong></header>
+        <header><strong>${esc(english() ? (s.name_en || s.name_zh || "") : (s.name_zh || ""))} <small>${esc(english() ? "" : (s.name_en || ""))}</small></strong></header>
         <p class="k-meta">${esc(s.id)}${s.primary_mode ? ` · ${esc(s.primary_mode)}` : ""}</p>
-        ${def ? `<p>${esc(def)}</p>` : ""}
-        ${words ? `<p class="k-symptom-words">${esc(modeText("病人這樣講:", "Patients say: "))}${esc(words)}</p>` : ""}
+        ${aliases.length ? `<p class="k-symptom-aliases"><small>${esc(modeText("別名 Also called:", "Also called:"))} ${esc(aliases.join(" · "))}</small></p>` : ""}
+        ${def ? `<p class="k-symptom-def">${def}</p>` : ""}
+        ${words ? `<p class="k-symptom-words">${esc(modeText("病人這樣講 Patients say:", "Patients say: "))}${words}</p>` : ""}
         ${inquiryBlock(s)}
         ${diffBlock(s)}
-        ${metrics ? `<p class="k-tags">${esc(modeText("可追蹤指標:", "Trackable metrics: "))}${metrics}</p>` : ""}
-        ${(s.safety_review_sources || []).length ? `<details class="k-condition-related"><summary>${esc(modeText("安全覆核來源", "Safety review sources"))}</summary><ul>${(s.safety_review_sources || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+        ${safetyBlock(s)}
+        ${metrics ? `<p class="k-tags">${esc(modeText("可追蹤指標 Trackable metrics:", "Trackable metrics: "))}${metrics}</p>` : ""}
+        ${(s.safety_review_sources || []).length ? `<details class="k-condition-related"><summary>${esc(modeText("安全覆核來源 Safety review sources", "Safety review sources"))}</summary><ul>${(s.safety_review_sources || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
       </article>`;
     }).join("");
 
     const updateSymptoms = () => {
       const q = String((el("symptomFilter") || {}).value || "").trim().toLowerCase();
       const hit = !q ? symptoms : symptoms.filter((s) =>
-        JSON.stringify([s.name_zh, s.name_en, s.patient_words_zh, s.patient_words_en, s.id]).toLowerCase().includes(q));
+        JSON.stringify([s.name_zh, s.name_en, s.aliases_zh, s.aliases_en, s.patient_words_zh, s.patient_words_en, s.id]).toLowerCase().includes(q));
       symptomHost.innerHTML = renderSymptoms(hit) || `<p class="k-detail-empty">${esc(modeText("沒有符合的症狀", "No matching symptom"))}</p>`;
       const sum = el("symptomSummary");
       if (sum) sum.textContent = `${hit.length} / ${symptoms.length}`;

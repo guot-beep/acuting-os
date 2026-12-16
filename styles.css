@@ -7208,6 +7208,21 @@ html { scroll-padding-top: 92px; }
 .k-symptom-block ul { margin: 0; padding-left: 1.15rem; line-height: 1.65; }
 .k-symptom-diff > li { margin-bottom: 0.4rem; }
 .k-symptom-diff small { opacity: 0.8; }
+/* 2026-12-16 修 bug:症狀卡改為中英並列(同方劑卡 .k-paired-list 的兩行寫法:中文一行、英文一行較小較淡)。
+   kp-zh / kp-en 原本只在 .k-paired-list 裡有樣式,症狀卡裡會變成黏在一起的行內文字。 */
+.k-symptom-card .kp-zh { display: block; }
+.k-symptom-card .kp-en { display: block; font-size: 0.85em; opacity: 0.72; }
+.k-symptom-card li.kp-en { display: list-item; }
+.k-symptom-def { margin: 0.4rem 0; line-height: 1.6; }
+.k-symptom-aliases { margin: 0.15rem 0 0.35rem; opacity: 0.8; }
+/* 紅旗:資料一直有、舊版沒印。安全色 --warn 只給安全訊息,這裡正是。 */
+.k-symptom-redflags {
+  border-left: 3px solid var(--warn);
+  padding: 0.35rem 0.6rem;
+  background: rgba(179, 65, 43, 0.06);
+  border-radius: 6px;
+}
+.k-symptom-redflags > strong { color: var(--warn); opacity: 1; }
 
 /* 針灸範圍:precautions 先讀、且看得出是警示。can_treat 與 co_management 是
    一般資訊,不搶那個紅。這個順序是刻意的 —— 讀的人要先知道什麼不能碰。 */

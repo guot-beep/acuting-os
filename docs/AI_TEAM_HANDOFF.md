@@ -19,6 +19,15 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-16 Claude:症狀頁中英並列 + 安全審查(修 bug,Ting 指示「這個沒有中英文」)
+
+**給 Codex:這次動了你的畫面檔,請 rebase 時保留。** `js/knowledge.js` 症狀卡區塊(`symptomHost` 那段)與 `styles.css` 的 `.k-symptom-*`。
+- 資料 122/124 張的定義、病人原話、問診、鑑別、紅旗都有中英兩份且逐條等長,舊 `pickLang` 在雙語模式只印中文 → 改成 `kp-zh / kp-en` 兩行並列
+  (同方劑卡 `detailPairedList`);英文模式只印英文。逐條配對只在等長時做,鑑別另要求同一條指向同一組證型。
+- 新增安全審查區塊:本症特有紅旗(118 張)+ 共用安全規則 `safety_flags` 的中英標籤(95 張)+ 沒有特有紅旗時照實寫審查結論
+  (查過沒有 3、共用涵蓋 1、尚未審查 2 —— 後者寫明「不代表沒有紅旗」)。之前這些全部沒上畫面。
+- 別名(`aliases_zh/en`)顯示並進搜尋。樣式歡迎照 Ocean Flow 重做;**判斷(何時配對、審查結論怎麼寫)請不要改**。
+
 ## 2026-12-16 Claude:學習層開放寫入前的準備(保護、值得學、知識缺口、收據)
 
 Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒有寫任何病例、交接格式閘門照舊擋 `learning`**(開閘門要先用一位病人跑往返,
