@@ -1,0 +1,240 @@
+{
+  "schema_version": "p07_batch2_task5_p08_patient_education_proposal_v1",
+  "package_id": "package07_batch2",
+  "task": "Task 5 — Package 08 Pre-Research Proposal: Patient Education & Lifestyle Guidance (Scope & Authoritative Source Registry Only)",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "REVIEW_ONLY",
+  "strict_non_goals_enforced": {
+    "ui_built": false,
+    "formal_patient_education_copy_generated": false,
+    "canonical_cards_created": false,
+    "clinical_avs_templates_modified": false,
+    "authorization_required_before_p08_execution": "Requires explicit Ting + SOL clinical judgment & Claude schema/AVS contract review before authoring patient-facing handouts or UI."
+  },
+  "core_clinical_and_equity_principles": {
+    "anti_stereotyping_rule_zh": "硬性紅線：嚴禁依種族、族裔、姓氏、國籍或外觀直接推定病人之飲食習慣、語言偏好、宗教飲食規範、中醫接受度或治療需求。所有飲食與生活型態建議必須先經「個別化詢問」取得病人自述之日常餐點、烹調環境、食材可近性、經濟預算、過敏／忌口、慢性病醫療限制與個人偏好後，再將實證原則適配至病人自身習慣之食物。",
+    "anti_stereotyping_rule_en": "HARD POLICY: NEVER infer dietary habits, staple foods, cultural practices, language preference, health literacy, or treatment goals from race, ethnicity, surname, or national origin. Every adaptation MUST be driven by direct patient-elicited intake (stated usual meals, household cooking access, allergies/intolerances, religious/ethical rules, food budget/security, medical diet restrictions, and personal preferences).",
+    "medical_scope_and_safety_boundary": "Lifestyle and post-treatment education supports—never replaces—medical diagnosis or emergency care. Condition-specific dietary limits (e.g., CKD potassium/phosphorus/fluid caps, heart failure sodium limits, warfarin vitamin K consistency, diabetes hypoglycemia management, swallowing/dysphagia precautions) take strict precedence over general wellness or traditional food-therapy concepts.",
+    "tcm_vs_biomed_attribution": "Clearly label modern biomedical evidence vs traditional TCM dietary/yangsheng concepts so patients and clinicians never mistake traditional energetic food categories for proven medical therapy."
+  },
+  "proposed_research_domains": [
+    {
+      "domain_id": "p08_d1_diet_nutrition",
+      "title_en": "Diet & Evidence-Based Nutrition Guidance",
+      "title_zh": "飲食與實證營養指導",
+      "research_scope": [
+        "Core balanced eating patterns (DASH, Mediterranean-style, ADA plate/carb balance, fiber/sodium/added-sugar principles) mapped to patient comorbidities.",
+        "Condition-aware clinical guardrails (hypertension sodium, diabetes glycemic balance, GERD triggers, IBS/low-FODMAP referral threshold, CKD electrolyte/protein precautions, warfarin consistent vitamin K intake rather than blanket green-vegetable avoidance).",
+        "Clear separation of biomedical nutrition evidence vs traditional TCM dietary concepts."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "Dietary Guidelines for Americans (USDA / HHS)",
+          "url": "https://www.dietaryguidelines.gov/",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "NHLBI — DASH Eating Plan",
+          "url": "https://www.nhlbi.nih.gov/education/dash-eating-plan",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "American Heart Association — Healthy Eating",
+          "url": "https://www.heart.org/en/healthy-living/healthy-eating",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "American Diabetes Association — Food & Nutrition",
+          "url": "https://diabetes.org/food-nutrition",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "NIDDK — Healthy Eating & Physical Activity for Life",
+          "url": "https://www.niddk.nih.gov/health-information/weight-management/healthy-eating-physical-activity-for-life",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "domain_id": "p08_d2_sleep_hygiene",
+      "title_en": "Sleep Hygiene & Behavioral Sleep Support",
+      "title_zh": "睡眠衛生與行為睡眠支持",
+      "research_scope": [
+        "Regular sleep-wake scheduling, light exposure timing, caffeine/alcohol/nicotine cutoffs, stimulus control, and bedroom environment.",
+        "Clinical red-flag screening boundaries requiring medical evaluation (suspected obstructive sleep apnea [loud snoring, witnessed apneas, severe daytime sleepiness], restless legs/iron deficiency, chronic insomnia needing CBT-I, psychiatric mania/severe depression)."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "CDC — About Sleep & Sleep Hygiene",
+          "url": "https://www.cdc.gov/sleep/about/index.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "domain_id": "p08_d3_stretching_mobility",
+      "title_en": "Stretching, Flexibility & Joint-Safe Mobility",
+      "title_zh": "伸展與關節安全活動度指導",
+      "research_scope": [
+        "Evidence-based stretching principles (pain-free range, breathing, gradual progression, warm-up vs static post-activity stretching).",
+        "Region-specific safety boundaries for common clinic MSK presentations (neck/cervical radiculopathy limits, shoulder impingement/frozen shoulder gentle ROM, low back/sciatica flexion-vs-extension intolerance red flags, hypermobility/post-surgical precautions)."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "ODPHP — Physical Activity Guidelines for Americans (2nd ed.)",
+          "url": "https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "CDC — Physical Activity Basics for Adults",
+          "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "domain_id": "p08_d4_physical_exercise",
+      "title_en": "Physical Exercise, Strength & Balance Programming",
+      "title_zh": "體能運動、肌力與平衡訓練",
+      "research_scope": [
+        "Adult aerobic (150–300 min/week moderate or 75–150 min vigorous) + muscle-strengthening (≥2 days/week) + older-adult multicomponent balance/fall-prevention guidance.",
+        "Graded return-to-activity & pacing for chronic pain/fatigue, cardiovascular/orthopedic pre-exercise clearance red flags (exertional chest pain, syncope, unexplained dyspnea), and pregnancy/postpartum adaptation."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "ODPHP — Physical Activity Guidelines for Americans",
+          "url": "https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "WHO — Physical Activity Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "CDC — Physical Activity Basics for Adults",
+          "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "domain_id": "p08_d5_home_self_care",
+      "title_en": "Home Self-Care & Symptom-Management Boundaries",
+      "title_zh": "居家自我照護與安全邊界",
+      "research_scope": [
+        "Safe thermal therapy (heat vs ice duration, skin barrier protection, absolute contraindications over neuropathic/insensate skin, impaired circulation, open wounds, or acute DVT suspicion).",
+        "Safe self-acupressure/gentle self-massage boundaries (avoid deep pressure over carotid sinus, varicosities, anticoagulated bruising zones, fragile skin, or pregnancy-caution points).",
+        "Pacing, ergonomic workstation habits, hydration, and medication/supplement reconciliation reminders."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "NCCIH — Acupuncture: Effectiveness and Safety",
+          "url": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "FDA — Acetaminophen Information (OTC safe self-care bounds)",
+          "url": "https://www.fda.gov/drugs/information-drug-class/acetaminophen-information",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "domain_id": "p08_d6_post_treatment_aftercare",
+      "title_en": "Post-Treatment Aftercare (Acupuncture, Cupping, Moxa, Gua Sha, Herbs)",
+      "title_zh": "治療後注意事項（針灸、拔罐、艾灸、刮痧、中藥）",
+      "research_scope": [
+        "Post-acupuncture: expected transient soreness/mild fatigue/minor bruising vs abnormal signs (expanding hematoma, spreading redness/warmth/pus, persistent numbness/weakness, chest pain/shortness of breath after thoracic needling).",
+        "Post-cupping & gua sha: expected transient circular/petechial marks (typically 3–10 days), keeping skin clean/protected from sun/abrasion, vs blister/burn/infection red flags.",
+        "Post-moxibustion: burn monitoring (especially in neuropathy/diabetes), smoke-ventilation considerations.",
+        "Herbal therapy aftercare: decoction/granule timing vs Western medications (general 1–2 hour separation + specific DDI/electrolyte/INR/LFT monitoring when indicated), GI tolerance, and exact stop-and-call triggers (rash, jaundice, dark urine, palpitations, unusual bleeding)."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "NCCIH — Acupuncture: Effectiveness and Safety",
+          "url": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "CCAHM Clean Needle Technique Manual (7th ed., 2020 — official NCBAHM bibliography reference)",
+          "note": "Reference standard for post-needling infection, pneumothorax, and moxa burn safety (no copyrighted text reproduced)."
+        }
+      ]
+    },
+    {
+      "domain_id": "p08_d7_red_flags_emergency",
+      "title_en": "Patient-Facing Red Flags & Emergency Escalation Triggers",
+      "title_zh": "病人端紅旗警訊與急診升級指標",
+      "research_scope": [
+        "Explicit 911 / local emergency triggers (never vague \"seek urgent evaluation\"): stroke/FAST sudden facial droop/arm weakness/speech difficulty, acute chest pain/pressure/dyspnea/diaphoresis, post-thoracic-needling pleuritic chest pain or dyspnea (pneumothorax), cauda equina signs (saddle anesthesia, new urinary retention/incontinence, progressive bilateral leg weakness), anaphylaxis/airway swelling, acute vision loss/severe eye pain with halos, severe suicidal crisis (988 in US).",
+        "Same-day urgent medical evaluation triggers: suspected DILI (jaundice, dark urine, RUQ pain), unexplained major bruising/melena/hematuria on anticoagulants, febrile neutropenia/severe skin blistering rash (SJS/TEN), severe hypertension with end-organ symptoms."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "CDC — Stroke Signs and Symptoms",
+          "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "CDC — Heart Attack Symptoms, Risk, and Recovery",
+          "url": "https://www.cdc.gov/heart-disease/about/heart-attack.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "domain_id": "p08_d8_personalized_cultural_dietary_adaptation",
+      "title_en": "Personalized Cultural & Practical Dietary Adaptation (Patient-Elicited, Zero Stereotyping)",
+      "title_zh": "個人化文化與實務飲食適配（病人自述導向、嚴禁族裔刻板推定）",
+      "research_scope": [
+        "Structured patient-elicitation prompts (ask BEFORE advising): typical breakfast/lunch/dinner/snacks, who cooks and available equipment, favorite staple foods, cultural/family/religious foodways (e.g., halal, kosher, vegetarian/vegan, fasting periods), allergies/lactose/celiac, grocery access/budget, shift-work schedule.",
+        "Nutrient-swap translation tables anchored to the patient's OWN stated pantry (e.g., lowering sodium in broths/sauces/condiments or balancing carbohydrate portions across rice/noodles/breads/tortillas/tubers ONLY when the patient reports eating those foods).",
+        "Strict audit gate: reject any draft handout that maps race/ethnicity fields to automatic cuisine assumptions or uses stereotyped cultural labels."
+      ],
+      "vetted_public_sources": [
+        {
+          "title": "Dietary Guidelines for Americans — Cultural & Personal Preferences Framework",
+          "url": "https://www.dietaryguidelines.gov/",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "American Diabetes Association — Food & Nutrition (Culturally Adaptable Plate Method)",
+          "url": "https://diabetes.org/food-nutrition",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "NHLBI — DASH Eating Plan",
+          "url": "https://www.nhlbi.nih.gov/education/dash-eating-plan",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        }
+      ]
+    }
+  ],
+  "proposed_governance_before_p08_launch": [
+    "1. Ting & SOL approve domain scope, medical-advice disclaimer wording, and AVS integration boundaries.",
+    "2. Claude defines staging/runtime data contract (reusing existing AVS safety gates and bilingual parity rules; zero PHI in public templates).",
+    "3. Equity/bias checklist audit verifying zero ethnicity-based dietary/treatment assumptions.",
+    "4. Only after steps 1–3 are approved may Antigravity draft bilingual structured research candidates and Codex implement UI."
+  ]
+}

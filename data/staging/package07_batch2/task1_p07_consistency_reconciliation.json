@@ -1,0 +1,76 @@
+{
+  "schema_version": "p07_batch2_task1_consistency_reconciliation_v1",
+  "package_id": "package07_batch2",
+  "task": "Task 1 — Package 07 Batch 1 Manifest vs Track A Consistency Reconciliation",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "audited_batch1_commit": "54fefd67fbf50ae2fecdcfc49a630d2a5bc8edab",
+  "package06_branch_touched": false,
+  "package07_batch1_branch_touched": false,
+  "review_status": "draft",
+  "discrepancy_root_cause": {
+    "manifest_file": "data/staging/package07/master_manifest.json (at commit 54fefd67)",
+    "manifest_json_path": "$.deliverables[0].coverage_metrics.p06_track_e_revision_candidates_staged",
+    "manifest_reported_value": 0,
+    "handoff_report_claimed_value": 4,
+    "actual_track_a_file": "data/staging/package07/track_a_swcs123_academic_coverage.json (at commit 54fefd67)",
+    "actual_track_a_json_path": "$.p06_track_e_revision_candidates_do_not_modify_p06",
+    "actual_track_a_item_count": 4,
+    "root_cause_zh": "Batch 1 的 manifest 生成腳本錯誤讀取了不存在的鍵名 trackA.p06_track_e_revision_candidates（fallback 為 []，長度 0），但 Track A 實際使用的鍵名為 p06_track_e_revision_candidates_do_not_modify_p06（內含 4 筆完整候選）。屬 manifest 統計鍵名拼寫不一致，Track A 本體 4 筆資料皆存在於 54fefd67。",
+    "root_cause_en": "Manifest generator queried nonexistent key trackA.p06_track_e_revision_candidates (falling back to [], length 0), whereas Track A stores the 4 candidates under $.p06_track_e_revision_candidates_do_not_modify_p06. The 4 candidates exist intact in commit 54fefd67; only the manifest summary count had a key-lookup bug."
+  },
+  "verified_candidates": [
+    {
+      "index": 0,
+      "candidate_id": "p07_rev_swcs3_01_abdominal_exam_lab",
+      "exact_json_path_in_track_a": "$.p06_track_e_revision_candidates_do_not_modify_p06[0]",
+      "source_locators": [
+        "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p6,36",
+        "antigravity/p06-swcs-board-pack-20261216 (d78be22f): data/staging/package06/track_e_swcs1_swcs3_labs.json"
+      ],
+      "discrepancy_summary": "Actual WCS3 Notes PDF includes a formal Abdominal Exam Lab (p.6 & p.36: Inspection -> Auscultation -> Percussion -> Palpation -> Special Tests including Murphy, rebound/McBurney, Rovsing/Psoas/Obturator, shifting dullness, CVA tenderness). P06 Track E only staged SWCS1 15 Lab groups.",
+      "proposed_action": "When D38 exam scope expands beyond SWCS2 50, include SWCS3 Abdominal Exam Lab alongside SWCS1 15 Lab groups (zero change to P06 branch)."
+    },
+    {
+      "index": 1,
+      "candidate_id": "p07_rev_swcs3_02_actual_system_scope",
+      "exact_json_path_in_track_a": "$.p06_track_e_revision_candidates_do_not_modify_p06[1]",
+      "source_locators": [
+        "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p1-36 (7 units)",
+        "antigravity/p06-swcs-board-pack-20261216 (d78be22f): data/staging/package06/track_e_swcs1_swcs3_labs.json"
+      ],
+      "discrepancy_summary": "Actual WCS3 PDF covers 7 exact units: GI, Hepatobiliary/Pancreas, Hematology/CBC/Iron/Myeloma/Leukemia/Lymphoma, Kidneys/Urinalysis, Endocrine (incl. Parathyroid/Pheo/MEN/Pituitary/DI), Male Reproductive/Prostate, and Female Reproductive/Pelvic Floor/Breast. It does NOT cover Mental Health (Depression/Anxiety/Sleep) or Systemic Allergy/Anaphylaxis (provisionally listed in P06 Track E/SWCS3).",
+      "proposed_action": "Replace provisional SWCS3 unit allocation with these verified 7 units + page locators when integrating Track A/E into OS curriculum taxonomy; reclassify Allergy/Dermatology/Respiratory/CV under SWCS1 and Mental Health under standalone BIO Appendix A / Psych domain."
+    },
+    {
+      "index": 2,
+      "candidate_id": "p07_rev_swcs3_03_high_yield_missing_conditions",
+      "exact_json_path_in_track_a": "$.p06_track_e_revision_candidates_do_not_modify_p06[2]",
+      "source_locators": [
+        "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p1-36",
+        "origin/main (f81dfd8f): data/pathology/condition_canon_shortlist.json",
+        "curriculum/board/NCBAHM_BIO_Exam_Content_Outline-w-Bibliography_Jan_2026.md"
+      ],
+      "discrepancy_summary": "Direct crosswalk of WCS3 PDF against main f81dfd8f reveals true missing canonical condition cards tested in BOTH Bastyr SWCS3 and NCBAHM 2026 BIO Appendix A: ectopic pregnancy (emergency!), glomerulonephritis, polycystic kidney disease (PKD), hemochromatosis, multiple myeloma, leukemia, lymphoma, polycythemia vera, thalassemia, Addison disease / adrenal insufficiency, hyper/hypoparathyroidism, pheochromocytoma, pelvic inflammatory disease (PID), testicular cancer, prostate cancer, ovarian cancer, breast cancer, esophageal cancer, colorectal cancer, diverticulitis.",
+      "proposed_action": "Queue highest-safety/Board-aligned missing cards (ectopic pregnancy, Addison disease, PID, diverticulitis, glomerulonephritis, hemochromatosis, BPH/prostate cancer) for future Ting-authorized clinical batches."
+    },
+    {
+      "index": 3,
+      "candidate_id": "p07_rev_swcs3_04_nafld_to_masld_nomenclature",
+      "exact_json_path_in_track_a": "$.p06_track_e_revision_candidates_do_not_modify_p06[3]",
+      "source_locators": [
+        "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p9",
+        "DECISIONS.md (D38 point 8: MASLD/NAFLD nomenclature)"
+      ],
+      "discrepancy_summary": "WCS3 PDF p.9 uses legacy term NAFLD (Nonalcoholic Fatty Liver Disease).",
+      "proposed_action": "Use MASLD (Metabolic dysfunction–associated steatotic liver disease) with NAFLD retained in aliases/name_history per D38 point 8."
+    }
+  ],
+  "recommended_manifest_correction_for_claude": {
+    "target_file": "data/staging/package07/master_manifest.json (if merged alongside Batch 1)",
+    "json_path": "$.deliverables[0].coverage_metrics.p06_track_e_revision_candidates_staged",
+    "old_value": 0,
+    "corrected_value": 4,
+    "add_json_path_reference": "$.p06_track_e_revision_candidates_do_not_modify_p06"
+  }
+}

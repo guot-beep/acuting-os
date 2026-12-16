@@ -1,0 +1,154 @@
+{
+  "schema_version": "p07_batch2_master_manifest_v1",
+  "package_id": "package07_batch2",
+  "title": "AcuTing OS Package 07 Batch 2 — Consistency, Pharm Batch 2 (22/42), Herbal Safety Batch 2 (10 Herbs), Evidence Quality & P08 Proposal",
+  "authorized_by": "Package 07 Batch 2 — Research Dispatch (2026-12-16)",
+  "authored_by": "Antigravity",
+  "branch": "antigravity/p07-batch2-safety-research-20261216",
+  "base_main_commit": "f81dfd8f",
+  "generated_at": "2026-12-16",
+  "review_status": "draft",
+  "boundary_compliance": {
+    "package05_frozen_branches_touched": false,
+    "package06_branch_touched": false,
+    "package07_batch1_branch_touched": false,
+    "canonical_data_modified": false,
+    "generated_data_modified": false,
+    "ui_files_modified": false,
+    "clinical_records_or_d1_touched": false,
+    "validators_or_baselines_modified": false,
+    "source_recheck_queue_entries_removed": 0,
+    "p08_formal_patient_copy_or_ui_created": false
+  },
+  "deliverables": [
+    {
+      "task": "Task 1",
+      "title": "Package 07 Batch 1 Manifest vs Track A Consistency Reconciliation",
+      "file": "data/staging/package07_batch2/task1_p07_consistency_reconciliation.json",
+      "bytes": 6151,
+      "sha256": "87e380c20ea346877584d6e3d55c23695688ba32bcfa66abc462731b8470a59e",
+      "metrics": {
+        "manifest_bug_value": 0,
+        "actual_track_a_key": "$.p06_track_e_revision_candidates_do_not_modify_p06",
+        "verified_candidate_count": 4,
+        "verified_candidate_ids": [
+          "p07_rev_swcs3_01_abdominal_exam_lab",
+          "p07_rev_swcs3_02_actual_system_scope",
+          "p07_rev_swcs3_03_high_yield_missing_conditions",
+          "p07_rev_swcs3_04_nafld_to_masld_nomenclature"
+        ]
+      }
+    },
+    {
+      "task": "Task 2",
+      "title": "Western Pharmacology Safety Recheck Batch 2 (Remaining 22/42 Full SPL XML Audit)",
+      "file": "data/staging/package07_batch2/task2_pharm_safety_recheck_batch2.json",
+      "bytes": 91463,
+      "sha256": "2f650f342cecfe58eaaa1456ef19ebe92c50b0440196eb7a34e739c846484e4e",
+      "metrics": {
+        "batch2_full_xml_audited": "22/22",
+        "cumulative_remaining_42_full_xml_audited": "42/42",
+        "overall_52_queue_full_xml_audited": "52/52",
+        "outcome_breakdown": {
+          "total_batch2_audited": 22,
+          "dual_layer_otc_vs_professional_pharmacology_required": 1,
+          "substantive_safety_update_candidate": 14,
+          "minor_enrichment_and_version_refresh_candidate": 7,
+          "wrong_route_setid_mismatches_in_batch2": 0,
+          "minor_formulation_text_scope_notes": [
+            "drug.clonidine (oral tablet SPL attached; card CI mentions patch components)"
+          ],
+          "drugs_with_explicit_laboratory_assay_interference_flags": [
+            "drug.prazosin",
+            "drug.naproxen",
+            "drug.acetaminophen",
+            "drug.carbidopa_levodopa",
+            "drug.estradiol",
+            "drug.omeprazole",
+            "drug.pantoprazole",
+            "drug.progesterone"
+          ]
+        }
+      }
+    },
+    {
+      "task": "Task 3",
+      "title": "Herbal Safety & Herb–Drug Interaction Research Batch 2 (10 Priority Herbs)",
+      "file": "data/staging/package07_batch2/task3_herbal_safety_batch2.json",
+      "bytes": 65075,
+      "sha256": "32c8aa0aeb7ab9bbcc4b72e4fff12322e1691ac1da4d94ef40d01380233d5208",
+      "metrics": {
+        "herbs_researched": 10,
+        "existing_canonical_herbs": 8,
+        "missing_canonical_herbs_staged_as_safety_refs": [
+          "herb.lei_gong_teng",
+          "herb.huang_yao_zi"
+        ],
+        "existing_canonical_card_defects_discovered": 7,
+        "total_formula_composition_refs": 131,
+        "candidate_interactions_total": 10,
+        "by_evidence_level": {
+          "theoretical_only": 1,
+          "preclinical_animal_or_in_vitro": 5,
+          "human_clinical_trial": 2,
+          "regulatory_label_named": 1,
+          "human_pk_pd_study": 1
+        },
+        "by_interaction_category": {
+          "true_drug_interaction_pd": 7,
+          "theoretical_extrapolation": 2,
+          "true_drug_interaction_pk": 1
+        }
+      }
+    },
+    {
+      "task": "Task 4",
+      "title": "Clinical Safety Evidence Quality & Regulatory Jurisdiction Standard",
+      "file": "data/staging/package07_batch2/task4_evidence_and_jurisdiction_framework.json",
+      "bytes": 10898,
+      "sha256": "e49535a678023abfc6db356280f3c389776c0f34002f88fd858f0d04b14024f6",
+      "metrics": {
+        "interaction_categories_defined": 4,
+        "evidence_tiers_defined": 6,
+        "verified_laboratory_assay_interferences_cataloged": 4,
+        "regulatory_jurisdictions_indexed": 8
+      }
+    },
+    {
+      "task": "Task 5",
+      "title": "Package 08 Pre-Research Proposal: Patient Education & Lifestyle Guidance (REVIEW_ONLY)",
+      "file": "data/staging/package07_batch2/task5_p08_patient_education_proposal.json",
+      "bytes": 14651,
+      "sha256": "5f6fa3d454d3ba04e0846f526759e7b8bb828c56afc40be2bbbbc159f4e4f3ad",
+      "metrics": {
+        "proposed_domains": 8,
+        "vetted_http200_public_sources": 14,
+        "anti_stereotyping_policy_enforced": true,
+        "review_status": "REVIEW_ONLY"
+      }
+    }
+  ],
+  "safety_remediation_priority_ranking": {
+    "P0_critical_clinical_errors_and_wrong_route_sources": [
+      "Batch 1 Track C: drug.mannitol setid points to URETHRAL IRRIGANT -> replace with OSMITROL INJECTION 0d914965-7001-45cb-ba51-d7c5964b05bc.",
+      "Batch 1 Track C: drug.atropine setid points to OPHTHALMIC EYE DROPS -> replace with ATROPINE INJECTION fbfdf718-befe-ad22-e053-6294a90a3715.",
+      "Batch 1 Track D: herb.gan_cao inverted pathophysiology (假性醛固酮減少症 -> 假性醛固酮增多症); herb.dan_shen contradictory BP text; herb.he_shou_wu missing LiverTox DILI warning; herb.chuan_wu & herb.cao_wu empty cautions.",
+      "Batch 2 Task 3: herb.tao_ren empty cautions/contraindications/safety_flags (missing pregnancy CI & amygdalin/cyanide toxicity across 13 formulas); herb.xi_xin missing aristolochic acid & US FDA Import Alert 54-10; herb.chai_hu wrong property (\"溫中祛寒\") & missing Japan PMDA Sho-saiko-to + interferon pneumonitis CI."
+    ],
+    "P1_high_safety_omissions_and_fda_spl_deltas": [
+      "Batch 1 Track C: drug.phenytoin missing oral SPL §4 contraindications (prior acute hepatotoxicity & delavirdine); drug.phenelzine CI broader than severe hepatic impairment; drug.digoxin/lisinopril/losartan/spironolactone/furosemide/hydrochlorothiazide missing core warnings/DDI/pregnancy.",
+      "Batch 2 Task 2: drug.pantoprazole pregnancy animal-harm correction (§8.1) & missing DDI + urine THC false-positive assay interference; drug.acetazolamide/amlodipine/atorvastatin missing warnings + DDI + pregnancy; drug.acetaminophen dual-layer OTC vs professional pharmacology (LiverTox PMID 31643491); drug.carbidopa_levodopa/disulfiram/ethosuximide/naproxen/albuterol/clonidine/propranolol/prazosin missing DDI.",
+      "Batch 2 Task 3: herb.huang_qin missing LiverTox DILI & human PK baicalin-rosuvastatin interaction (PMID 17851565); herb.ban_xia unsafe classical pregnancy quote without modern caveat; stage safety-reference cards for missing high-toxicity herbs herb.lei_gong_teng & herb.huang_yao_zi."
+    ],
+    "P2_standardization_and_metadata_hygiene": [
+      "Migrate 16/42 overdue drugs from legacy FDA Pregnancy Category A/B/C/D/X letters to PLLR narrative (where live SPL supports PLLR; retain honest framing where generic SPL still prints legacy letters).",
+      "Separate laboratory assay interferences from true PK/PD drug interactions across Digoxin, Pantoprazole, Omeprazole, Estradiol, and Progesterone.",
+      "Apply Task 1 manifest fix ($.deliverables[0].coverage_metrics.p06_track_e_revision_candidates_staged: 0 -> 4) when Claude integrates P07 Batch 1."
+    ]
+  },
+  "self_validation": {
+    "broken_canonical_ids": 0,
+    "all_json_valid": true,
+    "verified_on": "2026-12-16"
+  }
+}

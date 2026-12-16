@@ -1,0 +1,1397 @@
+{
+  "schema_version": "p07_batch2_task2_pharm_safety_recheck_v1",
+  "package_id": "package07_batch2",
+  "task": "Task 2 — Western Pharmacology Safety Recheck Batch 2 (Remaining 22/42 Full SPL XML Audit)",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "draft",
+  "canonical_writes_performed": false,
+  "queue_entries_removed": 0,
+  "date_only_refreshes_performed": 0,
+  "cumulative_overdue_queue_accounting": {
+    "source_recheck_queue_total": 52,
+    "p03_p04_anticoag_antiplatelet_audited": 10,
+    "p07_batch1_full_xml_audited": 20,
+    "p07_batch2_full_xml_audited": 22,
+    "total_remaining_42_full_xml_audited": "42/42",
+    "overall_queue_full_xml_audited": "52/52"
+  },
+  "batch2_outcome_breakdown": {
+    "total_batch2_audited": 22,
+    "dual_layer_otc_vs_professional_pharmacology_required": 1,
+    "substantive_safety_update_candidate": 14,
+    "minor_enrichment_and_version_refresh_candidate": 7,
+    "wrong_route_setid_mismatches_in_batch2": 0,
+    "minor_formulation_text_scope_notes": [
+      "drug.clonidine (oral tablet SPL attached; card CI mentions patch components)"
+    ],
+    "drugs_with_explicit_laboratory_assay_interference_flags": [
+      "drug.prazosin",
+      "drug.naproxen",
+      "drug.acetaminophen",
+      "drug.carbidopa_levodopa",
+      "drug.estradiol",
+      "drug.omeprazole",
+      "drug.pantoprazole",
+      "drug.progesterone"
+    ]
+  },
+  "batch2_deep_xml_audit": [
+    {
+      "drug_id": "drug.amlodipine",
+      "name_en": "Amlodipine",
+      "name_zh": "氨氯地平",
+      "setid": "5467eee5-1519-7859-e063-6294a90afed1",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5467eee5-1519-7859-e063-6294a90afed1.xml",
+      "live_spl_version": 1,
+      "live_published_date": "2026-06-18",
+      "live_title": "AMLODIPINE BESYLATE TABLET [UNIT DOSE SOLUTIONS, INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BLISTER PACK"
+      ],
+      "live_active_moieties": [
+        "AMLODIPINE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "現有卡片 warnings_en、drug_interactions_en 與 pregnancy_lactation_en 全為空（null）。依 2026-06-18 v1 SPL 補入 §5.1 嚴重主動脈瓣狹窄低血壓、§5.2 嚴重阻塞性冠心病初期惡化心絞痛/MI、§7.1 CYP3A 抑制劑與 §7.2 simvastatin 每日上限 20 mg、及 §8 PLLR 懷孕／高齡低劑量起始。",
+      "delta_summary_en": "warnings_en, drug_interactions_en, and pregnancy_lactation_en are all NULL on current card. Stage from 2026-06-18 v1 SPL: §5.1 hypotension in severe aortic stenosis, §5.2 worsening angina/MI in severe obstructive CAD, §7.1 CYP3A inhibitors & §7.2 simvastatin max 20 mg/day cap, and §8 PLLR pregnancy/geriatric low starting dose.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Symptomatic hypotension (§5.1): Possible particularly in patients with severe aortic stenosis.",
+          "Increased angina or acute myocardial infarction (§5.2): May develop after starting or increasing dose, particularly in severe obstructive coronary artery disease."
+        ],
+        "warnings_zh": [
+          "症狀性低血壓（§5.1）：嚴重主動脈瓣狹窄患者尤須留意。",
+          "心絞痛惡化或急性心肌梗塞（§5.2）：嚴重阻塞性冠狀動脈疾病患者於起始或加量時可能發生。"
+        ],
+        "drug_interactions_en": [
+          "Simvastatin (§7.2): Do not exceed simvastatin 20 mg daily when co-administered with amlodipine (increased myopathy risk).",
+          "CYP3A4 inhibitors (moderate/strong) (§7.1): Increase amlodipine systemic exposure; monitor for hypotension/edema and consider dose reduction.",
+          "Sildenafil (§7.1): Additive blood pressure lowering; monitor for hypotension.",
+          "Cyclosporine / Tacrolimus: Amlodipine may increase trough levels of tacrolimus/cyclosporine."
+        ],
+        "drug_interactions_zh": [
+          "Simvastatin（§7.2）：與 amlodipine 併用時 simvastatin 每日劑量不得超過 20 mg（降低肌病變風險）。",
+          "中／強效 CYP3A4 抑制劑（§7.1）：升高血中暴露量，須監測低血壓與水腫。",
+          "Sildenafil（§7.1）：加成降壓，留意低血壓。",
+          "Cyclosporine／Tacrolimus：可能升高免疫抑制劑谷濃度，須監測。"
+        ],
+        "pregnancy_lactation_en": "PLLR Pregnancy (§8.1): Limited postmarketing data are insufficient to determine drug-associated risk for major birth defects or miscarriage; untreated hypertension carries maternal/fetal risks. Lactation (§8.2): Present in human milk (median relative infant dose ~4.2%); no adverse effects reported in breastfed infants. Geriatric (§8.5): Start at low end of dosing range (2.5 mg).",
+        "pregnancy_lactation_zh": "懷孕（PLLR §8.1）：既有上市後資料不足以判定明確致畸風險，但母體未控制高血壓具風險。哺乳（§8.2）：少量排入乳汁（相對嬰兒劑量約 4.2%）。高齡（§8.5）：自低劑量（2.5 mg）起始。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.atorvastatin",
+      "name_en": "Atorvastatin",
+      "name_zh": "阿托伐他汀",
+      "setid": "b687ba81-cb24-bbdf-5dd9-ab0e53dd480b",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b687ba81-cb24-bbdf-5dd9-ab0e53dd480b.xml",
+      "live_spl_version": 10,
+      "live_published_date": "2026-03-26",
+      "live_title": "ATORVASTATIN CALCIUM TABLET, FILM COATED [AVPAK]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET, FILM COATED",
+        "BLISTER PACK",
+        "BOX, UNIT-DOSE"
+      ],
+      "live_active_moieties": [
+        "ATORVASTATIN"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "現有卡片 warnings_en、drug_interactions_en 與 pregnancy_lactation_en 全為空（null）。依 2026-03-26 v10 SPL 補入 §5.1 肌病變／橫紋肌溶解、§5.2 免疫介導壞死性肌病（IMNM）、§5.3 肝功能異常、§5.4 HbA1c 與血糖上升、§7 強效 CYP3A4 抑制劑/fibrate/cyclosporine/葡萄柚汁交互作用，以及 §8 PLLR 懷孕（停藥原則）與不建議哺乳。",
+      "delta_summary_en": "warnings_en, drug_interactions_en, and pregnancy_lactation_en are all NULL on current card. Stage from 2026-03-26 v10 SPL: §5.1 myopathy/rhabdomyolysis, §5.2 immune-mediated necrotizing myopathy (IMNM), §5.3 hepatic dysfunction, §5.4 HbA1c/glucose increases, §7 strong CYP3A4 inhibitors/fibrates/niacin/cyclosporine/grapefruit juice, and §8 PLLR pregnancy/lactation/hepatic impairment.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Myopathy and Rhabdomyolysis (§5.1): Risk increases with age ≥65, uncontrolled hypothyroidism, renal impairment, higher doses, and interacting drugs; discontinue if markedly elevated CK or myopathy occurs.",
+          "Immune-Mediated Necrotizing Myopathy (IMNM) (§5.2): Rare autoimmune myopathy with proximal weakness and elevated CK persisting despite statin discontinuation.",
+          "Hepatic Dysfunction (§5.3): Persistent transaminase elevations and rare fatal/non-fatal hepatic failure; check baseline LFTs and when clinically indicated.",
+          "Increases in HbA1c and Fasting Serum Glucose (§5.4)."
+        ],
+        "warnings_zh": [
+          "肌病變與橫紋肌溶解（§5.1）：高齡（≥65 歲）、未控制甲狀腺低下、腎損、高劑量或交互藥物會顯著增加風險；CK 顯著升高或疑肌病變立即停藥。",
+          "免疫介導壞死性肌病變（IMNM）（§5.2）：停藥後仍持續之罕見自體免疫肌病。",
+          "肝功能異常（§5.3）：持續轉氨酶升高及罕見肝衰竭，起始與出現症狀時檢測肝功能。",
+          "HbA1c 與空腹血糖輕度上升（§5.4）。"
+        ],
+        "drug_interactions_en": [
+          "Strong CYP3A4 inhibitors (clarithromycin, itraconazole, HIV/HCV protease inhibitors) & Cyclosporine (§7): Markedly increase atorvastatin exposure and myopathy/rhabdomyolysis risk (avoid or cap dose per SPL table).",
+          "Fibrates (especially gemfibrozil), lipid-modifying niacin, colchicine (§7): Additive myopathy/rhabdomyolysis risk.",
+          "Grapefruit juice (>1.2 liters/day): Increases atorvastatin plasma levels.",
+          "Rifampin / CYP3A4 inducers: Reduce atorvastatin exposure; Digoxin & oral contraceptives: modestly increased levels."
+        ],
+        "drug_interactions_zh": [
+          "強效 CYP3A4 抑制劑（clarithromycin、itraconazole、蛋白酶抑制劑）與 cyclosporine（§7）：大幅升高暴露量與橫紋肌溶解風險（依標籤避用或限劑量）。",
+          "Fibrates（尤以 gemfibrozil）、降脂劑量菸鹼酸、colchicine（§7）：加成肌病變風險。",
+          "大量葡萄柚汁（每日 >1.2 公升）：升高血藥濃度。",
+          "Rifampin 等誘導劑：降低療效；地高辛與口服避孕藥：濃度輕度上升。"
+        ],
+        "pregnancy_lactation_en": "PLLR Pregnancy (§8.1): Discontinue atorvastatin when pregnancy is recognized (most pregnant patients do not need ongoing lipid-lowering therapy; FDA 2021 removed blanket Category X phrasing while maintaining discontinuation guidance for most patients). Lactation (§8.2): Advise not to breastfeed. Hepatic Impairment (§8.6): Markedly elevated plasma concentrations in chronic alcoholic liver disease; contraindicated in acute liver failure or decompensated cirrhosis.",
+        "pregnancy_lactation_zh": "懷孕（PLLR §8.1）：確認懷孕後應停藥（美國 FDA 2021 年移除舊 Category X 絕對字眼但多數孕婦仍應停藥）。哺乳（§8.2）：不建議哺乳。肝功能不全（§8.6）：慢性酒精性肝病血藥濃度劇升；急性肝衰竭或失代償肝硬化禁用。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.clonidine",
+      "name_en": "Clonidine",
+      "name_zh": "可樂定",
+      "setid": "8171776a-dd14-4dcc-8860-3c27d8ea9504",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8171776a-dd14-4dcc-8860-3c27d8ea9504.xml",
+      "live_spl_version": 4,
+      "live_published_date": "2026-08-07",
+      "live_title": "CLONIDINE HYDROCHLORIDE TABLET [MAJOR PHARMACEUTICALS]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BLISTER PACK",
+        "CARTON"
+      ],
+      "live_active_moieties": [
+        "CLONIDINE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "oral_tablet_formulation_note_patch_mentioned_in_card_ci",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "三項修補（2026-08-07 v4 口服錠 SPL）：(1) drug_interactions_en 為空（缺酒精/中樞抑制劑、TCA 抵銷降壓、併用 β 阻斷劑加重停藥反彈性高血壓、併用房室結抑制劑致嚴重心搏過緩需靜注 atropine/節律器）；(2) warnings_en 補充竇房結／房室傳導阻滯嚴重心搏過緩、經皮貼片過敏者改口服之交叉過敏與手術圍期勿擅停；(3) card CI 寫「patch components」須標明本 setid 為口服錠劑型，另移除舊「Category C」字母並保留動物資料敘述。",
+      "delta_summary_en": "Three updates against 2026-08-07 v4 Oral Tablet SPL: (1) drug_interactions_en is NULL (alcohol/CNS depressants, TCAs reducing antihypertensive effect, beta-blockers exacerbating withdrawal rebound HTN, AV-nodal blockers causing severe bradycardia); (2) add Precautions for sinus node/AV block bradycardia, transdermal-to-oral cross-sensitization, and perioperative continuation; (3) note oral tablet scope (card CI mentions patch) and modernize legacy \"Category C\" framing.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Rebound Hypertension on Withdrawal: Never discontinue abruptly; taper over 2–4 days. Concomitant beta-blockers worsen withdrawal rebound HTN (withdraw beta-blocker several days BEFORE tapering clonidine).",
+          "Severe Bradycardia / AV Block: Sympatholytic effect worsens sinus node dysfunction and AV block; postmarketing cases required IV atropine or temporary pacing.",
+          "Cross-Sensitization with Transdermal Clonidine: Patients sensitized to transdermal patch may develop generalized rash, urticaria, or angioedema if switched to oral tablets."
+        ],
+        "warnings_zh": [
+          "停藥反彈性高血壓：切勿驟停，須於 2–4 日漸減；併用 β 阻斷劑者須先停 β 阻斷劑數日後再漸減 clonidine。",
+          "嚴重心搏過緩／房室阻滯：竇房結病變或合併其他傳導抑制劑時曾見須靜注 atropine 或暫時心律調節器之病例。",
+          "與經皮貼片之交叉過敏：曾對貼片接觸致敏者改服口服錠可能引發全身皮疹、蕁麻疹或血管性水腫。"
+        ],
+        "drug_interactions_en": [
+          "Beta-blockers: Exacerbate rebound hypertension during clonidine withdrawal and cause additive bradycardia/AV block.",
+          "Tricyclic antidepressants (TCAs): May blunt the antihypertensive effect of clonidine.",
+          "Alcohol, barbiturates, other CNS depressants: Additive sedation and CNS depression.",
+          "Digoxin, diltiazem, verapamil: Additive sinus bradycardia and AV conduction delay."
+        ],
+        "drug_interactions_zh": [
+          "β 阻斷劑：加重停藥後反彈性高血壓並加成心搏過緩／傳導阻滯。",
+          "三環抗鬱劑（TCAs）：可能減弱 clonidine 降壓效果。",
+          "酒精、巴比妥類及其他中樞抑制劑：加重鎮靜與中樞抑制。",
+          "地高辛、diltiazem、verapamil：加成竇性心搏過緩與房室傳導延遲。"
+        ],
+        "pregnancy_lactation_en": "Older non-PLLR SPL still prints Pregnancy Category C (rabbit studies up to 3× MRDHD showed no teratogenicity; no adequate controlled human studies — use only if clearly needed). Excreted in human milk; use caution in nursing mothers.",
+        "pregnancy_lactation_zh": "本泛型舊式 SPL 仍保留舊 Category C 標示（兔動物試驗達 3 倍最大人劑量未見致畸，缺乏人體對照試驗，僅於明確需要時使用）；可排入乳汁，哺乳期慎用。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.prazosin",
+      "name_en": "Prazosin",
+      "name_zh": "哌唑嗪",
+      "setid": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2f86fc8e-71c1-4749-b67e-86d86cf1d984.xml",
+      "live_spl_version": 8,
+      "live_published_date": "2026-08-07",
+      "live_title": "PRAZOSIN HYDROCHLORIDE CAPSULE [REMEDYREPACK INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "CAPSULE",
+        "POUCH",
+        "BOX",
+        "BLISTER PACK"
+      ],
+      "live_active_moieties": [
+        "PRAZOSIN"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_capsule",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [
+        "VMA / catecholamine false-positive screening note in older alpha-blocker literature (verify per specific SPL lab section before adding; not asserted as SPL-verified here)"
+      ],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "兩項修補（2026-08-07 v8 口服膠囊 SPL）：(1) drug_interactions_en 為空，須補入 PDE-5 抑制劑（sildenafil、tadalafil 等）加成嚴重低血壓、併用 β 阻斷劑（如 propranolol）或 verapamil 增加首劑暈厥與低血壓風險；(2) 移除舊「Category C」簡寫改以完整孕期風險敘述（大鼠 >225× MRHD 胎仔數減少、缺乏人類對照研究），並補強首劑暈厥與陰莖異常勃起（priapism）警語。",
+      "delta_summary_en": "Two updates against 2026-08-07 v8 Oral Capsule SPL: (1) drug_interactions_en is NULL (add PDE-5 inhibitors additive severe hypotension, beta-blockers/verapamil increasing first-dose syncope/hypotension); (2) replace bare legacy \"Category C\" with narrative pregnancy summary (rat decreased litter size at >225× MRHD, no controlled human studies) and note rare priapism.",
+      "bilingual_safety_candidates": {
+        "drug_interactions_en": [
+          "PDE-5 inhibitors (sildenafil, tadalafil, vardenafil): Additive blood-pressure lowering and symptomatic hypotension.",
+          "Beta-blockers (e.g., propranolol), verapamil, and other antihypertensives/diuretics: Increased risk of exaggerated first-dose orthostatic hypotension and syncope."
+        ],
+        "drug_interactions_zh": [
+          "PDE-5 抑制劑（sildenafil、tadalafil 等）：加成降壓並增加症狀性低血壓風險。",
+          "β 阻斷劑、verapamil 及其他降壓藥／利尿劑：增加首劑姿勢性低血壓與暈厥風險。"
+        ],
+        "pregnancy_lactation_en": "Pregnancy (replace bare Category C label): Animal studies in rats at >225× MRHD showed decreased litter size without teratogenic malformations; no adequate controlled human studies — use only if potential benefit justifies fetal risk. Excreted in human milk in small amounts; caution when nursing.",
+        "pregnancy_lactation_zh": "懷孕（取代舊 Category C 簡寫）：大鼠試驗於 >225 倍人劑量見胎仔數減少但無結構畸形，缺乏人體對照研究，權衡利弊使用；少量排入乳汁，哺乳慎用。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.propranolol",
+      "name_en": "Propranolol",
+      "name_zh": "普萘洛爾",
+      "setid": "1cd914b6-b250-4b11-8404-41db3589361e",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1cd914b6-b250-4b11-8404-41db3589361e.xml",
+      "live_spl_version": 9,
+      "live_published_date": "2026-08-07",
+      "live_title": "PROPRANOLOL HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BLISTER PACK",
+        "BOTTLE, PLASTIC"
+      ],
+      "live_active_moieties": [
+        "PROPRANOLOL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet_minor_ci_scope_precision",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "三項修補（2026-08-07 v9 SPL）：(1) drug_interactions_en 完全為空（缺 CYP2D6/1A2/2C19 抑制與誘導劑、非二氫吡啶 CCB/地高辛/clonidine、epinephrine 過敏性休克反常高血壓與療效減弱、warfarin 濃度上升、NSAIDs）；(2) 精準化 contraindications_en（SPL 明文禁忌為 bronchial asthma，COPD 列於 Warnings/Precautions 慎用/避免）；(3) 移除舊「Category C」字母，保留新生兒心搏過緩、低血糖與子宮內生長遲滯警示。",
+      "delta_summary_en": "Three updates against 2026-08-07 v9 SPL: (1) drug_interactions_en is NULL (CYP2D6/1A2/2C19 modulators, CCBs/digoxin/clonidine, epinephrine resistance/unopposed alpha pressor response in anaphylaxis, warfarin increased exposure, NSAIDs); (2) refine CI precision (live SPL contraindicates bronchial asthma; COPD is addressed under Warnings/Precautions); (3) remove legacy \"Category C\" letter while retaining IUGR/neonatal bradycardia/hypoglycemia narrative.",
+      "bilingual_safety_candidates": {
+        "drug_interactions_en": [
+          "CYP2D6, CYP1A2, or CYP2C19 inhibitors/inducers (fluoxetine, paroxetine, fluvoxamine, cimetidine, amiodarone, rifampin, smoking): Significantly alter propranolol levels and toxicity.",
+          "Verapamil, diltiazem, digoxin, clonidine: Additive bradycardia, AV block, hypotension, and exacerbated clonidine-withdrawal rebound HTN.",
+          "Epinephrine: Nonselective beta-blockade may reduce response to epinephrine in anaphylaxis and cause unopposed alpha-mediated hypertensive crisis.",
+          "Warfarin: Propranolol increases warfarin plasma concentrations — monitor INR."
+        ],
+        "drug_interactions_zh": [
+          "CYP2D6／1A2／2C19 抑制劑與誘導劑（fluoxetine、fluvoxamine、amiodarone、cimetidine、rifampin）：顯著改變血藥濃度與毒性。",
+          "Verapamil、diltiazem、地高辛、clonidine：加成心搏過緩、房室阻滯、低血壓及 clonidine 停藥反彈性高血壓。",
+          "腎上腺素（epinephrine）：非選擇性 β 阻斷可能降低過敏性休克急救反應，並誘發 α 受體未拮抗之反常高血壓。",
+          "Warfarin：可升高 warfarin 血藥濃度，須追蹤 INR。"
+        ],
+        "pregnancy_lactation_en": "Pregnancy (remove legacy Category C letter): Crosses placenta; associated with intrauterine growth restriction, neonatal bradycardia, hypotension, and hypoglycemia — monitor neonate closely after delivery. Lactation: Excreted in breast milk in small amounts; monitor breastfed infant for bradycardia/hypoglycemia.",
+        "pregnancy_lactation_zh": "懷孕（移除舊 Category C 字母）：可穿過胎盤，與胎兒宮內生長遲滯、新生兒心搏過緩、低血壓及低血糖相關，產後須密切監測新生兒；少量入乳汁，哺乳須觀察嬰兒。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.escitalopram",
+      "name_en": "Escitalopram",
+      "name_zh": "艾司西酞普蘭",
+      "setid": "2db02476-325f-ee47-a7e5-b5aed56c364c",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2db02476-325f-ee47-a7e5-b5aed56c364c.xml",
+      "live_spl_version": 15,
+      "live_published_date": "2026-07-27",
+      "live_title": "ESCITALOPRAM (ESCITALOPRAM OXALATE) TABLET, FILM COATED [JUBILANT CADISTA PHARMACEUTICALS INC.]",
+      "live_doc_type": "Human Prescription Drug Label",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET, FILM COATED",
+        "BOTTLE"
+      ],
+      "live_active_moieties": [
+        "Escitalopram"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "2026-07-27 v15 SPL 之黑框、禁忌（14 天內 MAOI/linezolid/靜脈亞甲藍、pimozide）、警語、DDI 及 PLLR 懷孕（含產前 1 個月產後出血風險 <2 倍）已高度齊全；僅建議補註 §8.1 懷孕晚期新生兒持續性肺動脈高壓（PPHN）與適應不良症狀，以及 §5 劑量上限（高齡／肝損最大 10 mg/day）與角度閉鎖型青光眼提示。",
+      "delta_summary_en": "2026-07-27 v15 SPL Boxed Warning, CI, warnings, DDI, and PLLR pregnancy (incl. postpartum hemorrhage risk) align closely with card. Minor additions: §8.1 late-pregnancy neonatal PPHN & poor neonatal adaptation syndrome, plus geriatric/hepatic 10 mg/day max dosing note.",
+      "bilingual_safety_candidates": {
+        "pregnancy_lactation_en": "Append to existing PLLR text (§8.1): Late-pregnancy SSRI exposure may increase risk of persistent pulmonary hypertension of the newborn (PPHN) and neonatal poor adaptation (respiratory distress, temperature instability, feeding difficulties, hypotonia, tremor, irritability).",
+        "pregnancy_lactation_zh": "於既有 PLLR 敘述補充（§8.1）：妊娠晚期暴露 SSRI 可能增加新生兒持續性肺動脈高壓（PPHN）及新生兒適應不良症候群（呼吸窘迫、體溫不穩、餵食困難、張力低下、顫抖）風險。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.trazodone",
+      "name_en": "Trazodone",
+      "name_zh": "曲唑酮",
+      "setid": "1f74b23d-f2eb-4c18-a583-d608b7713694",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1f74b23d-f2eb-4c18-a583-d608b7713694.xml",
+      "live_spl_version": 12,
+      "live_published_date": "2026-08-11",
+      "live_title": "TRAZODONE HYDROCHLORIDE TABLET [REMEDYREPACK INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BOTTLE, PLASTIC",
+        "BLISTER PACK"
+      ],
+      "live_active_moieties": [
+        "TRAZODONE"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "2026-08-11 v12 SPL 之黑框、禁忌、警語（血清素症候群、QT 延長、異常勃起）、DDI 與 PLLR 懷孕皆高度吻合；僅建議確認 drug_interactions_en 涵蓋 §7 強效 CYP3A4 抑制劑（減量）／誘導劑（調量）及 digoxin／phenytoin 血藥濃度升高，並補註 §8.1 精神科用藥孕期登錄。",
+      "delta_summary_en": "2026-08-11 v12 SPL Boxed Warning, CI, warnings, DDI, and PLLR pregnancy align closely. Minor additions: confirm §7 CYP3A4 inhibitors/inducers and elevated digoxin/phenytoin serum levels, plus §8.1 National Pregnancy Registry.",
+      "bilingual_safety_candidates": {
+        "drug_interactions_en": [
+          "Confirm inclusion of §7: Strong CYP3A4 inhibitors (consider trazodone dose reduction), CYP3A4 inducers (may need dose increase), and Digoxin/Phenytoin (increased serum concentrations reported)."
+        ],
+        "drug_interactions_zh": [
+          "確認 §7 涵蓋：強效 CYP3A4 抑制劑（考量減量）、CYP3A4 誘導劑（可能須加量）及併用 digoxin／phenytoin 時血藥濃度升高。"
+        ]
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.ethosuximide",
+      "name_en": "Ethosuximide",
+      "name_zh": "乙琥胺",
+      "setid": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/19c924c2-f558-4c78-9277-2d7e0df2f505.xml",
+      "live_spl_version": 17,
+      "live_published_date": "2026-07-27",
+      "live_title": "ETHOSUXIMIDE SOLUTION [MYLAN PHARMACEUTICALS INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "SOLUTION",
+        "BOTTLE, PLASTIC",
+        "CARTON"
+      ],
+      "live_active_moieties": [
+        "ETHOSUXIMIDE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_solution",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "三項修補（2026-07-27 v17 口服液 SPL）：(1) drug_interactions_en 為空（缺升高 phenytoin 濃度、valproate 雙向交互、CYP3A4 誘導／抑制劑影響）；(2) warnings_en 缺系統性紅斑狼瘡（SLE）、SJS/DRESS、肝腎毒性及抗癲癇藥自殺意念警語；(3) pregnancy_lactation_en 殘留舊「Category C」，須改為 NAAED 孕期登錄與致畸風險討論（無單純字母）。",
+      "delta_summary_en": "Three updates against 2026-07-27 v17 Oral Solution SPL: (1) drug_interactions_en is NULL (elevates phenytoin levels, variable interaction with valproic acid, CYP3A4 inducers/inhibitors); (2) warnings_en omits SLE, SJS/DRESS, hepatic/renal dysfunction, and AED suicidal ideation; (3) replace legacy \"Category C\" with NAAED Pregnancy Registry and in utero risk summary.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Blood Dyscrasias: Fatal agranulocytosis, pancytopenia, aplastic anemia reported — periodic CBC and urgent evaluation for fever/sore throat/bruising.",
+          "Systemic Lupus Erythematosus (SLE), SJS/DRESS, hepatic/renal abnormalities, and AED class suicidal behavior/ideation warning."
+        ],
+        "warnings_zh": [
+          "嚴重血液異常（顆粒球缺乏、再生不良性貧血）：定期 CBC；出現發燒、喉痛或瘀青須立即評估。",
+          "系統性紅斑狼瘡（SLE）、SJS／DRESS、肝腎功能異常及抗癲癇藥自殺意念警語。"
+        ],
+        "drug_interactions_en": [
+          "Phenytoin: Ethosuximide may elevate serum phenytoin concentrations — monitor levels.",
+          "Valproic acid: Reported to both increase and decrease ethosuximide levels — monitor concentrations.",
+          "CYP3A4 inducers (carbamazepine, phenytoin, rifampin) / inhibitors (isoniazid): Alter ethosuximide clearance."
+        ],
+        "drug_interactions_zh": [
+          "Phenytoin：ethosuximide 可能升高血清 phenytoin 濃度，須監測。",
+          "Valproic acid：可能升高或降低 ethosuximide 濃度，須追蹤血藥濃度。",
+          "CYP3A4 誘導劑（carbamazepine、rifampin）與抑制劑（isoniazid）：改變血中清除率。"
+        ],
+        "pregnancy_lactation_en": "Pregnancy (remove legacy Category C letter): Associated with increased birth defect risk in antiepileptic monotherapy/polytherapy cohorts; enroll in North American Antiepileptic Drug (NAAED) Pregnancy Registry (1-888-233-2334). Excreted in breast milk; monitor breastfed infant for sedation/poor feeding.",
+        "pregnancy_lactation_zh": "懷孕（移除舊 Category C 字母）：產前暴露抗癲癇藥與先天畸形風險上升相關，建議登錄北美抗癲癇藥孕期登錄系統（NAAED）；可進入乳汁，須觀察嬰兒嗜睡或餵食不良。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.naproxen",
+      "name_en": "Naproxen",
+      "name_zh": "萘普生",
+      "setid": "88a548d1-97c0-46d0-825a-75ef689d6470",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/88a548d1-97c0-46d0-825a-75ef689d6470.xml",
+      "live_spl_version": 19,
+      "live_published_date": "2026-08-11",
+      "live_title": "NAPROXEN TABLET [REMEDYREPACK INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BLISTER PACK",
+        "BOTTLE, PLASTIC"
+      ],
+      "live_active_moieties": [
+        "NAPROXEN"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "lactation",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [
+        "Older naproxen labels also note urinary 5-HIAA and 17-ketogenic steroid assay interference (flag for verification in full Table 1 before adding)"
+      ],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "黑框、禁忌、警語與 PLLR ≥20 週羊水過少／≥30 週動脈導管早閉敘述皆已與 2026-08-11 v19 SPL 吻合；主要缺口為 drug_interactions_en 完全為空（null），須依 §7 Table 1 補入抗凝血劑（warfarin 協同出血）、aspirin、ACEi/ARB/利尿劑、鋰鹽、methotrexate、cyclosporine 及 pemetrexed，並補註 §8.3 可逆性女性不孕與 §8.6 中重度腎功能不全不建議使用。",
+      "delta_summary_en": "Boxed warning, CI, warnings, and PLLR 20w/30w pregnancy risks align with 2026-08-11 v19 SPL. Primary gap: drug_interactions_en is NULL — stage §7 Table 1 (warfarin/anticoagulants/SSRIs bleeding, aspirin, ACEi/ARB/diuretics, lithium, methotrexate, cyclosporine, pemetrexed) + §8.3 reversible female infertility + §8.6 avoid in moderate-to-severe renal impairment.",
+      "bilingual_safety_candidates": {
+        "drug_interactions_en": [
+          "Anticoagulants (warfarin, DOACs), antiplatelets, SSRIs/SNRIs (§7 Table 1): Synergistic serious GI/systemic bleeding risk.",
+          "Low-dose Aspirin: Naproxen may interfere with aspirin antiplatelet activity and increases GI bleeding risk.",
+          "ACE inhibitors, ARBs, beta-blockers, diuretics: Diminished antihypertensive/natriuretic response and increased acute kidney injury risk.",
+          "Lithium, Methotrexate, Cyclosporine, Pemetrexed: Increased systemic toxicity / nephrotoxicity."
+        ],
+        "drug_interactions_zh": [
+          "抗凝血劑（warfarin、DOACs）、抗血小板藥、SSRI／SNRI（§7 Table 1）：協同增加嚴重腸胃道與全身出血。",
+          "低劑量 Aspirin：可能干擾抗血小板效果且顯著提高腸胃出血風險。",
+          "ACEi／ARB／β 阻斷劑／利尿劑：降壓利尿效果減弱並增高急性腎損傷風險。",
+          "鋰鹽、Methotrexate、Cyclosporine、Pemetrexed：增加毒性與腎毒性。"
+        ],
+        "pregnancy_lactation_en": "Append to existing PLLR text: §8.3 Reversible female infertility (consider stopping if difficulty conceiving); §8.6 Renal impairment (naproxen not recommended in moderate-to-severe renal impairment, CrCl <30 mL/min).",
+        "pregnancy_lactation_zh": "補充 §8.3 可逆性女性排卵受阻／不孕；§8.6 中重度腎功能不全（CrCl <30 mL/min）不建議使用。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.acetaminophen",
+      "name_en": "Acetaminophen",
+      "name_zh": "乙醯胺酚(對乙醯胺基酚)",
+      "setid": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/58840cf4-aceb-c7cf-e063-6294a90a5ff4.xml",
+      "live_spl_version": 3,
+      "live_published_date": "2026-08-10",
+      "live_title": "EXTRA STRENGTH ACETAMINOPHEN (ACETAMINOPHEN) TABLET [TIME CAP LABORATORIES, INC.]",
+      "live_doc_type": "HUMAN OTC DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BOTTLE"
+      ],
+      "live_active_moieties": [
+        "ACETAMINOPHEN",
+        "FOOD YELLOW 3 FREE ACID"
+      ],
+      "live_sections_parsed": [
+        "warnings",
+        "otc_do_not_use",
+        "otc_ask_doctor",
+        "otc_stop_use",
+        "otc_pregnancy_breastfeeding",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "otc_drug_facts_label_attached_requires_dual_layer_sourcing",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "dual_layer_otc_vs_professional_pharmacology_required",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [
+        "Continuous glucose monitor (CGM) older sensor electrochemical interference noted in clinical literature (device-dependent, not an OTC label item)"
+      ],
+      "dual_layer_architecture": {
+        "layer_1_otc_drug_facts": {
+          "setid": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "title": "EXTRA STRENGTH ACETAMINOPHEN (ACETAMINOPHEN) TABLET [TIME CAP LABORATORIES, INC.]",
+          "doc_type": "HUMAN OTC DRUG LABEL (oral tablet, 500 mg, v3, 2026-08-10)",
+          "scope": "Consumer OTC self-care limits only: max 4,000 mg/24h, do not combine with any other acetaminophen-containing Rx/OTC product (e.g., opioids/cold medicines), severe liver damage with ≥3 alcoholic drinks/day, allergy alert (rare SJS/TEN/AGEP skin reddening/blisters/rash), ask doctor/pharmacist before use if liver disease or taking warfarin."
+        },
+        "layer_2_professional_pharmacology": {
+          "rx_spl_reference": {
+            "setid": "9a38f63a-8852-6dab-e053-2a95a90a90d6",
+            "title": "OFIRMEV (ACETAMINOPHEN) INJECTION, SOLUTION [HF ACQUISITION CO LLC, DBA HEALTHFIRST]",
+            "spl_version": 2,
+            "published_date": "Feb 24, 2020",
+            "route_caveat": "Parenteral IV Rx formulation (OFIRMEV / Acetaminophen Injection) provides structured FDA §4/§5/§7/§8 professional pharmacology, hepatic failure CI, low-weight <50 kg dosing, and CYP2E1 metabolism — NEVER conflate IV dosing intervals/routes with oral OTC dosing!"
+          },
+          "livertox_reference": {
+            "pmid": "31643491",
+            "title": "LiverTox: Acetaminophen",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31643491/",
+            "accessed": "2026-12-16"
+          },
+          "fda_drug_class_reference": {
+            "url": "https://www.fda.gov/drugs/information-drug-class/acetaminophen-information",
+            "accessed": "2026-12-16"
+          },
+          "professional_pharmacology_points_en": [
+            "Hepatotoxicity mechanism (LiverTox PMID 31643491): Hepatic CYP2E1 forms reactive NAPQI, normally detoxified by glutathione; overdose or glutathione depletion (chronic alcohol, fasting/malnutrition, cirrhosis) causes centrilobular hepatic necrosis. Antidote: N-acetylcysteine (NAC) guided by Rumack-Matthew nomogram.",
+            "High-risk dosing bounds: Standard max 4,000 mg/24h in healthy adults; clinicians routinely restrict to ≤2,000–3,000 mg/24h in chronic alcohol use, chronic liver disease/cirrhosis, malnutrition, or low body weight (<50 kg). Contraindicated in severe hepatic impairment / severe active liver disease (Rx IV label §4).",
+            "Professional DDI (MISSING from current card): Chronic/high-dose acetaminophen (≥2 g/day for several days) potentiates warfarin INR (OTC label also flags warfarin!); CYP2E1 inducers (chronic ethanol, isoniazid, carbamazepine, phenytoin, rifampin) increase NAPQI hepatotoxicity; chronic use may increase lamotrigine clearance."
+          ],
+          "professional_pharmacology_points_zh": [
+            "肝毒性機轉（LiverTox PMID 31643491）：經肝臟 CYP2E1 代謝產生有毒中間物 NAPQI，仰賴穀胱甘肽（glutathione）解毒；過量或穀胱甘肽耗竭（長期飲酒、營養不良、肝硬化）將引發肝小葉中心壞死。解毒劑：N-acetylcysteine（NAC）。",
+            "高風險族群上限：健康成人上限 4,000 mg/24h；長期飲酒、慢性肝病、低體重（<50 kg）或營養不良者臨床常下修至 ≤2,000–3,000 mg/24h；嚴重肝功能不全／活動性重度肝病禁用（Rx 標籤 §4）。",
+            "專業藥物交互作用（原卡 drug_interactions_en 為空）：連續數日高劑量（≥2 g/日）可升高 warfarin INR（OTC 標籤亦點名 warfarin）；CYP2E1 誘導劑（長期飲酒、isoniazid、carbamazepine、phenytoin、rifampin）增加 NAPQI 肝毒風險；併用其他含乙醯胺酚複方（感冒藥、鴉片複方）為意外過量最常見主因。"
+          ]
+        }
+      },
+      "delta_summary_zh": "本卡綁定 OTC Drug Facts 標籤（2026-08-10 v3），且 drug_interactions_en 為空。須比照 Aspirin 原則建立雙層來源：第一層保留 OTC 消費者安全警語（4,000 mg 上限、勿重複用藥、每日 ≥3 杯酒、SJS/TEN 皮疹、warfarin 提醒），第二層掛載專業藥理來源（LiverTox PMID 31643491 + FDA Acetaminophen Information + 單方靜注 Rx 標籤參考，嚴格區分口服與靜注劑型），補齊 CYP2E1/NAPQI/NAC 機轉、低體重／肝病上限與專業 DDI。",
+      "delta_summary_en": "Attached setid is an OTC Drug Facts label (2026-08-10 v3) and drug_interactions_en is NULL. Establish explicit dual-layer sourcing (Layer 1 OTC Drug Facts vs Layer 2 Professional Pharmacology via LiverTox PMID 31643491 + FDA + single-ingredient IV Rx SPL reference with strict route separation) and populate warfarin/CYP2E1-inducer/duplicate-product DDI.",
+      "bilingual_safety_candidates": {
+        "drug_interactions_en": [
+          "Warfarin (OTC label-named + clinical trials): Chronic/high-dose acetaminophen (≥2 g/day for multiple days) can elevate INR and bleeding risk — monitor INR.",
+          "Duplicate acetaminophen-containing Rx/OTC products (combination opioids, cold/flu remedies): Leading cause of unintentional acute liver failure.",
+          "Chronic alcohol use & CYP2E1 inducers (isoniazid, carbamazepine, phenytoin, rifampin): Increased NAPQI formation and hepatotoxicity risk."
+        ],
+        "drug_interactions_zh": [
+          "Warfarin（OTC 標籤點名＋臨床研究）：連續多日較高劑量（≥2 g/日）可升高 INR 與出血風險，須追蹤 INR。",
+          "其他含乙醯胺酚複方（感冒藥、含鴉片複方止痛藥）：意外急性肝衰竭首要原因，嚴禁重複併用。",
+          "長期飲酒與 CYP2E1 誘導劑（isoniazid、carbamazepine、phenytoin、rifampin）：增加有毒代謝物 NAPQI 生成與肝損傷風險。"
+        ]
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.acetazolamide",
+      "name_en": "Acetazolamide",
+      "name_zh": "乙醯唑胺",
+      "setid": "268db224-d5db-457c-86bc-972c9fe07917",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/268db224-d5db-457c-86bc-972c9fe07917.xml",
+      "live_spl_version": 13,
+      "live_published_date": "2026-11-27",
+      "live_title": "ACETAZOLAMIDE TABLET [PD-RX PHARMACEUTICALS, INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BOTTLE, PLASTIC"
+      ],
+      "live_active_moieties": [
+        "ACETAZOLAMIDE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "標籤已於 2026-11-27 更新至 v13（晚於擷取日），且現有卡片 warnings_en、drug_interactions_en 與 pregnancy_lactation_en 全數為空！補入嚴重磺胺反應（SJS/TEN、猛爆性肝壞死、再生不良性貧血／顆粒球缺乏）、肺氣腫／COPD 通氣障礙加重酸中毒、眼科術後脈絡膜滲液／剝離、高劑量水楊酸鹽毒性交互、併用 metformin 增加乳酸中毒、與動物致畸胎（四肢缺損）懷孕敘述。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-11-27 v13) AND warnings_en, drug_interactions_en, pregnancy_lactation_en are all NULL! Stage fatal sulfonamide reactions (SJS/TEN, fulminant hepatic necrosis, blood dyscrasias), COPD/emphysema worsening acidosis, post-op ophthalmic choroidal effusion/detachment, high-dose aspirin toxicity / metformin lactic acidosis / lithium / phenytoin DDI, and teratogenic limb-defect animal pregnancy warning.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Severe sulfonamide reactions (rarely fatal): SJS/TEN, fulminant hepatic necrosis, agranulocytosis, aplastic anemia, anaphylaxis — discontinue at first sign of rash or blood dyscrasia.",
+          "Metabolic acidosis & electrolyte imbalance: Use caution in pulmonary obstruction/emphysema where impaired alveolar ventilation may precipitate severe acidosis.",
+          "Ophthalmic post-operative choroidal effusion/detachment: Discontinue if suspected; crystalluria and nephrolithiasis risk."
+        ],
+        "warnings_zh": [
+          "嚴重磺胺類過敏反應（罕見致死）：SJS／TEN、猛爆性肝壞死、顆粒球缺乏、再生不良性貧血，出現皮疹或血球異常立即停藥。",
+          "代謝性酸中毒與電解質異常：COPD／肺氣腫通氣受限者可能誘發嚴重酸中毒。",
+          "眼科術後脈絡膜滲液／剝離及尿路結石／結晶尿風險。"
+        ],
+        "drug_interactions_en": [
+          "High-dose Aspirin / Salicylates: Severe CNS toxicity, metabolic acidosis, and hyperventilation (avoid high-dose aspirin with acetazolamide).",
+          "Metformin: Carbonic anhydrase inhibition increases risk of metformin-associated lactic acidosis (cross-listed on Metformin Boxed Warning!).",
+          "Phenytoin: Modifies phenytoin metabolism and increases osteomalacia risk; Lithium: increases lithium excretion (reduces efficacy); Quinidine/amphetamines: alkaline urine increases toxicity."
+        ],
+        "drug_interactions_zh": [
+          "高劑量 Aspirin／水楊酸類：嚴重中樞毒性與代謝性酸中毒（避免併用高劑量水楊酸）。",
+          "Metformin：碳酸酐酶抑制劑增加乳酸中毒風險（與 Metformin 黑框警告雙向對應）。",
+          "Phenytoin：影響代謝並增軟骨症風險；鋰鹽：加速排泄降效；鹼化尿液增加 amphetamine／quinidine 毒性。"
+        ],
+        "pregnancy_lactation_en": "Pregnancy: Teratogenic (limb defects) in mice, rats, hamsters, and rabbits; no adequate controlled human studies — use in pregnancy only if potential benefit justifies potential fetal risk. Lactation: Decide whether to discontinue nursing or drug.",
+        "pregnancy_lactation_zh": "懷孕：多種動物試驗見肢體畸形，缺乏人體對照研究，僅於效益大於風險時使用。哺乳：權衡停藥或暫停哺乳。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.albuterol",
+      "name_en": "Albuterol",
+      "name_zh": "沙丁胺醇",
+      "setid": "583c6408-45cc-9121-e063-6294a90afcc4",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/583c6408-45cc-9121-e063-6294a90afcc4.xml",
+      "live_spl_version": 1,
+      "live_published_date": "2026-08-06",
+      "live_title": "ALBUTEROL SULFATE AEROSOL, METERED [NUCARE PHARMACEUTICALS, INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "RESPIRATORY (INHALATION)"
+      ],
+      "live_dosage_forms": [
+        "AEROSOL, METERED",
+        "CANISTER",
+        "CARTON"
+      ],
+      "live_active_moieties": [
+        "ALBUTEROL"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "adverse_reactions",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_inhalation_aerosol_rx",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "drug_interactions_en 為空（null），且 warnings_en 漏掉吸入型 β2 促效劑經典之「細胞內轉移致低血鉀（hypokalemia）」、立即型過敏／血管性水腫及氣喘惡化警示！依 2026-08-06 v1 吸入劑 SPL 補入 β 阻斷劑拮抗、非保鉀利尿劑加重低血鉀、地高辛濃度降低及 MAOI/TCA 心血管交互作用。",
+      "delta_summary_en": "drug_interactions_en is NULL and warnings_en omits hypokalemia (intracellular K+ shift), immediate hypersensitivity, and deteriorating asthma signal from 2026-08-06 v1 Inhalation Aerosol SPL. Stage beta-blocker antagonism, non-K+-sparing diuretic hypokalemia, digoxin reduction, and MAOI/TCA vascular potentiation.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Append to existing warnings: Hypokalemia (intracellular potassium shunting — may trigger cardiovascular arrhythmias, exacerbated by loop/thiazide diuretics), immediate hypersensitivity (urticaria, angioedema, bronchospasm), and deteriorating asthma (increasing rescue SABA use signals destabilized asthma needing anti-inflammatory controller reassessment)."
+        ],
+        "warnings_zh": [
+          "補充警語：低血鉀（細胞內鉀轉移可誘發心律不整，併排鉀利尿劑更顯著）、立即型過敏／血管性水腫，以及救援噴劑用量增加代表氣喘惡化須重新評估控制藥物。"
+        ],
+        "drug_interactions_en": [
+          "Beta-blockers (especially nonselective like propranolol): Antagonize bronchodilation and may trigger severe bronchospasm in asthmatics.",
+          "Non-potassium-sparing diuretics (loop/thiazide): Additive hypokalemia and ECG changes.",
+          "Digoxin: Albuterol may decrease serum digoxin levels by 16–22% — monitor levels.",
+          "MAOIs and TCAs (within 2 weeks): Potentiate vascular/cardiovascular effects of albuterol."
+        ],
+        "drug_interactions_zh": [
+          "β 阻斷劑（尤以非選擇性 propranolol）：拮抗支氣管擴張並可能於氣喘患者誘發嚴重支氣管痙攣。",
+          "排鉀利尿劑（袢利尿劑／噻嗪類）：加成低血鉀與心電圖變化。",
+          "地高辛：可能降低血清地高辛濃度 16–22%，須追蹤濃度。",
+          "MAOI 與 TCA（含停藥 2 週內）：增強對心血管系統之擬交感效應。"
+        ]
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.carbidopa_levodopa",
+      "name_en": "Carbidopa / Levodopa",
+      "name_zh": "卡比多巴 / 左旋多巴",
+      "setid": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4ace5274-b6cf-414c-b9c0-f60e28a9cea5.xml",
+      "live_spl_version": 22,
+      "live_published_date": "2026-10-23",
+      "live_title": "CARBIDOPA AND LEVODOPA TABLET [TEVA PHARMACEUTICALS USA, INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BOTTLE"
+      ],
+      "live_active_moieties": [
+        "CARBIDOPA ANHYDROUS",
+        "LEVODOPA"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "adverse_reactions",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [
+        "Levodopa can cause false-positive urine ketone dipstick / Coombs test / false catecholamine readings (verify in full SPL Laboratory Tests subsection)"
+      ],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "標籤已於 2026-10-23 更新至 v22（晚於擷取日）！三項實質更新：(1) drug_interactions_en 為空（缺降壓藥致姿勢性低血壓、TCA、多巴胺 D2 拮抗劑［抗精神病藥/metoclopramide］抵銷療效、鐵劑螯合降吸收、高蛋白飲食競爭吸收、isoniazid）；(2) warnings_en 補入無預警睡眠發作（falling asleep during ADL）、幻覺／精神病樣行為、衝動控制障礙、驟停類惡性抗精神病藥症候群（NMS-like）及黑色素瘤監測；(3) 移除舊「Category C」字母。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-10-23 v22). Three substantive updates: (1) drug_interactions_en is NULL (antihypertensives orthostatic hypotension, TCAs, D2 antagonists/antipsychotics/metoclopramide antagonizing efficacy, iron salts reducing bioavailability, high-protein diet competing for LNAA transport); (2) add falling asleep during daily activities, hallucinations/psychosis, impulse control disorders, NMS-like withdrawal syndrome, melanoma surveillance; (3) remove legacy \"Category C\" letter.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Falling Asleep During Activities of Daily Living & Somnolence: Sudden sleep onset without warning signs reported; caution driving.",
+          "Hallucinations / Psychotic-Like Behavior & Impulse Control Disorders (pathological gambling, hypersexuality, compulsive spending/eating).",
+          "Hyperpyrexia and Confusion (NMS-like syndrome): Avoid abrupt dose reduction or discontinuation.",
+          "Melanoma Risk: Periodic dermatologic skin examinations recommended in Parkinson disease patients."
+        ],
+        "warnings_zh": [
+          "日常活動中突發睡眠發作與嗜睡：可能無先兆入睡，駕駛與操作機具須高度警戒。",
+          "幻覺／精神病樣行為及衝動控制障礙（病態賭博、強迫消費或飲食等）。",
+          "驟停誘發類惡性抗精神病藥症候群（高熱、僵硬、意識混亂）：切勿突然停藥或大幅減量。",
+          "黑色素瘤風險：巴金森氏症患者建議定期皮膚科檢查。"
+        ],
+        "drug_interactions_en": [
+          "Nonselective MAOIs (e.g., phenelzine): Contraindicated (14-day washout) — severe hypertensive crisis.",
+          "Antihypertensives: Additive symptomatic postural hypotension.",
+          "Dopamine D2 antagonists (phenothiazines, butyrophenones, risperidone, metoclopramide) & isoniazid: Reduce levodopa therapeutic effect.",
+          "Iron salts (ferrous sulfate/gluconate) & high-protein diets: Reduce levodopa absorption/bioavailability (separate iron; consider protein timing)."
+        ],
+        "drug_interactions_zh": [
+          "非選擇性 MAOI（如 phenelzine）：禁用（須間隔 14 天），防嚴重高血壓危象。",
+          "降壓藥：加成姿勢性低血壓。",
+          "多巴胺 D2 拮抗劑（抗精神病藥、metoclopramide）與 isoniazid：減弱左旋多巴療效。",
+          "鐵劑（螯合）與高蛋白飲食（競爭胺基酸轉運）：降低吸收與療效，須錯開服用。"
+        ],
+        "pregnancy_lactation_en": "Pregnancy (remove legacy Category C letter): Animal studies showed visceral/skeletal malformations at high doses; weigh maternal benefit vs fetal risk. Lactation: Levodopa inhibits prolactin secretion and may suppress lactation; use caution.",
+        "pregnancy_lactation_zh": "懷孕（移除舊 Category C 字母）：高劑量動物試驗見畸形，權衡母體控制與胎兒風險。哺乳：抑制泌乳素分泌並可能減少乳汁，哺乳期慎用。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.clomiphene",
+      "name_en": "Clomiphene citrate",
+      "name_zh": "可洛米分(檸檬酸鹽)",
+      "setid": "b56e04f0-490d-4f10-a0ed-31c288f4f4c5",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b56e04f0-490d-4f10-a0ed-31c288f4f4c5.xml",
+      "live_spl_version": 2,
+      "live_published_date": "2026-06-15",
+      "live_title": "CLOMIPHENE CITRATE TABLET [ANI PHARMACEUTICALS, INC.]",
+      "live_doc_type": "Human Prescription Drug Label",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BLISTER PACK",
+        "CARTON"
+      ],
+      "live_active_moieties": [
+        "CLOMIPHENE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "2026-06-15 v2 SPL 之禁忌（懷孕、肝病、不明原因子宮出血、卵巢囊腫）、警語（不可逆視覺症狀立即停藥眼科轉診、OHSS、多胞胎）、DDI（標籤明載未記載藥物交互）與 PLLR 懷孕敘述均與現有卡片一致；僅建議確認警語含長期週期（>6 週期）之卵巢癌風險討論與高三酸甘油酯／胰臟炎注意。",
+      "delta_summary_en": "2026-06-15 v2 SPL CI, warnings (visual symptoms, OHSS, multiple gestation), DDI statement, and PLLR pregnancy align closely with card. Minor verification note: ensure prolonged-use (>6 cycles) ovarian tumor note and hypertriglyceridemia/pancreatitis caution are retained.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Verify retention of prolonged-use (>6 cycles) ovarian cancer risk discussion and rare hypertriglyceridemia/pancreatitis caution per SPL."
+        ],
+        "warnings_zh": [
+          "確認保留長期使用（>6 週期）卵巢腫瘤風險說明及罕見高三酸甘油酯／胰臟炎警語。"
+        ]
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.cyclobenzaprine",
+      "name_en": "Cyclobenzaprine",
+      "name_zh": "環苯扎林",
+      "setid": "b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b09ca979-ab6b-441b-a66f-41ca32eae6cb.xml",
+      "live_spl_version": 14,
+      "live_published_date": "2026-08-11",
+      "live_title": "CYCLOBENZAPRINE HYDROCHLORIDE TABLET, FILM COATED [REMEDYREPACK INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET, FILM COATED",
+        "POUCH",
+        "BOX",
+        "BOTTLE, PLASTIC"
+      ],
+      "live_active_moieties": [
+        "CYCLOBENZAPRINE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "2026-08-11 v14 SPL 之禁忌（14 天內 MAOI、急性心肌梗塞恢復期／心律不整／傳導阻滯／心衰／甲亢）、血清素症候群與三環樣抗膽鹼警語、DDI 及舊式 Category B 敘述（標籤原文仍印 Category B，卡面已如實標記「Older Pregnancy Category B」）均高度吻合；僅建議補註高齡（不建議／Beers Criteria 抗膽鹼跌倒風險）與肝功能不全減量／中重度不建議使用。",
+      "delta_summary_en": "2026-08-11 v14 SPL CI, serotonin syndrome/anticholinergic warnings, DDI, and honestly framed legacy Category B pregnancy text align closely. Minor addition: geriatric caution (increased plasma concentration/fall risk) and moderate-to-severe hepatic impairment avoidance.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Elderly & Hepatic Impairment: Plasma concentrations increase significantly in elderly and hepatic impairment (start 5 mg and titrate slowly in mild hepatic impairment; not recommended in moderate-to-severe hepatic impairment)."
+        ],
+        "warnings_zh": [
+          "高齡與肝功能不全：血藥濃度顯著升高；輕度肝損自 5 mg 起慢調，中重度肝損不建議使用；高齡者抗膽鹼與跌倒風險高。"
+        ]
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.disulfiram",
+      "name_en": "Disulfiram",
+      "name_zh": "雙硫崙",
+      "setid": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d3832a1a-a140-49c1-a7df-134fa81341e3.xml",
+      "live_spl_version": 11,
+      "live_published_date": "2026-06-01",
+      "live_title": "DISULFIRAM TABLET [GOLDEN STATE MEDICAL SUPPLY, INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BOTTLE",
+        "BOTTLE, PLASTIC"
+      ],
+      "live_active_moieties": [
+        "DISULFIRAM"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "三項修補（2026-06-01 v11 SPL）：(1) drug_interactions_en 為空（缺抑制肝代謝導致 phenytoin 顯著中毒、warfarin INR 升高、isoniazid 步態不穩與精神改變、metronidazole 急性精神病、benzodiazepine［diazepam/chlordiazepoxide］清除減慢）；(2) warnings_en 補充橡膠／thiuram 接觸性皮膚炎交叉過敏及基線＋10–14 天追蹤肝功能（LFTs）與長期遲發性致命肝炎警語；(3) 移除舊「Category C」字母改為完整孕期敘述。",
+      "delta_summary_en": "Three updates against 2026-06-01 v11 SPL: (1) drug_interactions_en is NULL (phenytoin toxicity, warfarin potentiation, isoniazid ataxia/mental status changes, metronidazole acute psychosis, impaired benzodiazepine clearance); (2) add rubber/thiuram contact dermatitis cross-sensitivity and baseline + 10–14d LFT monitoring for delayed fatal hepatitis; (3) replace legacy \"Category C\" with narrative pregnancy summary.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Hepatotoxicity Monitoring: Severe/fatal hepatitis may develop even after many months with or without prior liver disease — obtain baseline and 10–14 day follow-up LFTs and instruct immediate reporting of jaundice/dark urine/fatigue.",
+          "Rubber/Thiuram Contact Dermatitis: Evaluate patients with rubber contact dermatitis for thiuram hypersensitivity prior to use."
+        ],
+        "warnings_zh": [
+          "肝毒性監測：無論有無肝病史、服藥數月後仍可能發生致命肝炎，建議基線與第 10–14 天追蹤肝功能並衛教黃疸／茶色尿警訊。",
+          "橡膠／Thiuram 交叉過敏：具橡膠接觸性皮膚炎病史者用藥前須評估過敏風險。"
+        ],
+        "drug_interactions_en": [
+          "Phenytoin: Disulfiram inhibits phenytoin metabolism, risking severe phenytoin intoxication — check baseline & follow-up phenytoin levels.",
+          "Warfarin / Oral Anticoagulants: Prolongs prothrombin time / elevates INR — adjust anticoagulant dose and monitor closely.",
+          "Metronidazole (CONTRAINDICATED): Acute toxic psychosis and confusional states.",
+          "Isoniazid: Unsteady gait and marked behavioral/mental changes; Diazepam/Chlordiazepoxide: decreased clearance."
+        ],
+        "drug_interactions_zh": [
+          "Phenytoin：抑制其代謝致嚴重 phenytoin 中毒，須追蹤血藥濃度。",
+          "Warfarin／口服抗凝血劑：延長凝血時間並升高 INR，須調量監測。",
+          "Metronidazole（禁忌）：可引發急性毒性精神病與意識混亂。",
+          "Isoniazid：步態不穩與精神行為改變；Diazepam 等：清除下降。"
+        ],
+        "pregnancy_lactation_en": "Pregnancy (remove legacy Category C letter): Safe use in pregnancy has not been established; use only when probable benefits outweigh possible fetal risks.",
+        "pregnancy_lactation_zh": "懷孕（移除舊 Category C 字母）：孕期安全性尚未確立，僅於預期效益大於風險時由專科評估使用。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.estradiol",
+      "name_en": "Estradiol (oral micronized)",
+      "name_zh": "雌二醇(口服微粒化)",
+      "setid": "5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b.xml",
+      "live_spl_version": 3,
+      "live_published_date": "2026-07-02",
+      "live_title": "ESTRADIOL TABLET [A-S MEDICATION SOLUTIONS]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BOTTLE"
+      ],
+      "live_active_moieties": [
+        "ESTRADIOL"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings",
+        "precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [
+        "SPL §D Drug/Laboratory Test Interactions: accelerates PT/aPTT & platelet aggregation; elevates TBG (increasing total T4/T3 while free T4 unchanged), CBG (elevated total cortisol), SHBG; impairs glucose tolerance!"
+      ],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "兩項實質強化（2026-07-02 v3 口服錠 SPL）：(1) warnings_en 目前僅一行「See boxed warnings」，缺 VTE/肺栓塞/中風/MI、乳癌、膽囊疾病風險增 2–4 倍、嚴重高三酸甘油酯致胰臟炎、甲狀腺素補充劑量需求增加（TBG 上升）、遺傳性血管性水腫惡化與視網膜血管血栓；(2) 依 Task 4 明確區分 CYP3A4 藥物交互（聖約翰草／carbamazepine／rifampin）與 SPL §D「檢驗干擾（總 T4／皮質醇因結合球蛋白上升而假性偏高，非真正甲狀腺功能亢進）」。註：本舊式泛型 SPL 原文仍印 Category X，卡面如實引用並標記 PLLR 轉換註記。",
+      "delta_summary_en": "Two substantive enhancements against 2026-07-02 v3 Oral Tablet SPL: (1) warnings_en is a 1-line stub — expand with VTE/PE/stroke/MI, breast cancer, 2–4× gallbladder disease risk, severe hypertriglyceridemia/pancreatitis, increased levothyroxine need (elevated TBG), hereditary angioedema exacerbation, retinal vascular thrombosis; (2) per Task 4, clearly separate true CYP3A4 DDI from SPL §D laboratory test interferences (elevated TBG/CBG/SHBG). Note older generic SPL still prints Category X (accurately quoted on card).",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Cardiovascular & Thromboembolic Disorders: Increased risk of DVT, PE, stroke, and MI; discontinue immediately if suspected and hold 4–6 weeks before surgeries with high VTE risk when feasible.",
+          "Malignant Neoplasms (endometrial cancer with unopposed estrogen; breast cancer with E+P) & Gallbladder Disease (2- to 4-fold increased risk).",
+          "Severe Hypertriglyceridemia (rare pancreatitis), Hypothyroidism (elevated TBG may require higher levothyroxine dose), Hereditary Angioedema exacerbation, and Retinal Vascular Thrombosis (discontinue if sudden visual loss/diplopia)."
+        ],
+        "warnings_zh": [
+          "心血管與血栓風險：增加 DVT、肺栓塞、中風與心肌梗塞，疑發生立即停藥；重大高血栓手術前視情況提前停用。",
+          "惡性腫瘤（單獨雌激素致子宮內膜癌；合併黃體素增乳癌風險）與膽囊疾病風險增加 2–4 倍。",
+          "嚴重高三酸甘油酯（誘發胰臟炎）、甲狀腺低下者因 TBG 升高可能須調高甲狀腺素劑量、遺傳性血管性水腫惡化與視網膜血管栓塞。"
+        ],
+        "laboratory_test_interferences_en": "SPL §D Drug/Laboratory Test Interactions (NOT clinical hyperthyroidism): Elevates TBG (raises total T4/T3 while free T4 stays normal), CBG (raises total cortisol), and SHBG; accelerates PT/aPTT and increases clotting factors.",
+        "laboratory_test_interferences_zh": "SPL §D 檢驗干擾（非真正疾病狀態）：升高甲狀腺素結合球蛋白（TBG，使總 T4／T3 偏高但游離 T4 正常）、皮質醇結合球蛋白（CBG）及性荷爾蒙結合球蛋白（SHBG），並縮短凝血時間。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.letrozole",
+      "name_en": "Letrozole",
+      "name_zh": "萊翠唑",
+      "setid": "63e54b62-a30d-4a56-9215-75e7a0b0bf02",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/63e54b62-a30d-4a56-9215-75e7a0b0bf02.xml",
+      "live_spl_version": 13,
+      "live_published_date": "2026-08-19",
+      "live_title": "LETROZOLE TABLET [BRECKENRIDGE PHARMACEUTICAL, INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET",
+        "BOTTLE"
+      ],
+      "live_active_moieties": [
+        "LETROZOLE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "lactation",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "標籤已於 2026-08-19 更新至 v13（晚於擷取日）；逐節比對確認禁忌（懷孕、過敏）、警語（骨密度下降、膽固醇上升、疲倦頭暈、胚胎胎兒毒性）、DDI（tamoxifen 降低暴露 38%）及 PLLR 懷孕均已高度一致，僅建議於 pregnancy_lactation_en 補入 §8.2「治療期間與最後一劑後至少 3 週不建議哺乳」及 §8.3 有效避孕至停藥後至少 3 週。",
+      "delta_summary_en": "Post-retrieval SPL update (2026-08-19 v13). Full XML check confirms CI, warnings, tamoxifen DDI, and PLLR pregnancy match well. Minor addition: §8.2 advise not to breastfeed during therapy and for ≥3 weeks after last dose, and §8.3 effective contraception for ≥3 weeks post-last dose.",
+      "bilingual_safety_candidates": {
+        "pregnancy_lactation_en": "Append §8.2/8.3: Advise not to breastfeed during treatment and for at least 3 weeks after the last dose; females of reproductive potential should use effective contraception during treatment and for at least 3 weeks after the last dose.",
+        "pregnancy_lactation_zh": "補充 §8.2／§8.3：治療期間與最後一劑後至少 3 週內不建議哺乳，且育齡女性須持續採取有效避孕。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.omeprazole",
+      "name_en": "Omeprazole",
+      "name_zh": "奧美拉唑",
+      "setid": "ded0df8b-1813-4595-ac2b-5499704bfd48",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ded0df8b-1813-4595-ac2b-5499704bfd48.xml",
+      "live_spl_version": 12,
+      "live_published_date": "2026-08-07",
+      "live_title": "OMEPRAZOLE CAPSULE, DELAYED RELEASE [REMEDYREPACK INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "CAPSULE, DELAYED RELEASE",
+        "BLISTER PACK",
+        "BOTTLE, PLASTIC"
+      ],
+      "live_active_moieties": [
+        "OMEPRAZOLE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_delayed_release_capsule",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [
+        "SPL §7 Table 4 Diagnostic Interference: elevates serum Chromogranin A (CgA), causing false-positive neuroendocrine tumor workups (stop PPI ≥14 days before CgA testing); also interferes with secretin stimulation test!"
+      ],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "2026-08-07 v12 SPL 之禁忌（rilpivirine、過敏）、全套 PPI 類別警語（胃癌遮蔽、急性間質性腎炎、C. diff、骨折、SCAR、狼瘡、B12/低鎂）、DDI（clopidogrel CYP2C19 避用、methotrexate、聖約翰草）與 PLLR 懷孕均與現有卡片吻合；依 Task 4 補註 §7 Table 4「檢驗干擾：偽陽性血清嗜鉻粒蛋白 A（Chromogranin A，檢測前須停藥 ≥14 天）」。",
+      "delta_summary_en": "2026-08-07 v12 SPL CI, full PPI class warnings, DDI (incl. clopidogrel CYP2C19 avoidance), and PLLR pregnancy align closely. Per Task 4, add §7 Table 4 diagnostic interference: false-positive serum Chromogranin A (hold ≥14 days prior to neuroendocrine tumor testing).",
+      "bilingual_safety_candidates": {
+        "laboratory_test_interferences_en": "SPL §7 Table 4 Diagnostic Interference: Elevates serum Chromogranin A (CgA), causing false-positive neuroendocrine tumor screening (temporarily stop omeprazole ≥14 days before CgA measurement).",
+        "laboratory_test_interferences_zh": "SPL §7 Table 4 檢驗干擾：升高血清 Chromogranin A（CgA），可能導致神經內分泌腫瘤篩檢偽陽性（檢驗前至少停藥 14 天）。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.ondansetron",
+      "name_en": "Ondansetron",
+      "name_zh": "昂丹司瓊",
+      "setid": "2a30d534-4607-4882-865e-56d2364acaad",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2a30d534-4607-4882-865e-56d2364acaad.xml",
+      "live_spl_version": 3,
+      "live_published_date": "2026-08-10",
+      "live_title": "ONDANSETRON HYDROCHLORIDE TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET, FILM COATED",
+        "BOTTLE"
+      ],
+      "live_active_moieties": [
+        "ONDANSETRON"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "minor_enrichment_and_version_refresh_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "2026-08-10 v3 SPL 之禁忌（過敏、apomorphine 嚴重低血壓與意識喪失）、警語（QT 延長／TdP、血清素症候群、遮蔽進行性腸梗阻）、DDI（apomorphine、血清素能藥物、CYP3A4 誘導劑）與 PLLR 懷孕均與現有卡片高度一致；僅建議確認 §5.3 補註「遮蔽進行性腸梗阻與胃擴張」及 §5.4 嚴重肝功能不全每日上限 8 mg。",
+      "delta_summary_en": "2026-08-10 v3 SPL CI, QT/serotonin warnings, DDI, and PLLR pregnancy align closely. Minor verification: confirm masking of progressive ileus/gastric distension (§5.4) and severe hepatic impairment 8 mg/day max dose.",
+      "bilingual_safety_candidates": {
+        "warnings_en": [
+          "Confirm inclusion of masking of progressive ileus/gastric distension after abdominal surgery or chemotherapy-induced N/V, myocardial ischemia reports, and 8 mg/day max dose in severe hepatic impairment (Child-Pugh ≥10)."
+        ],
+        "warnings_zh": [
+          "確認涵蓋：可能遮蔽腹部術後或化療後之進行性腸梗阻／胃擴張、罕見心肌缺血報告，以及重度肝功能不全（Child-Pugh ≥10）每日上限 8 mg。"
+        ]
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.pantoprazole",
+      "name_en": "Pantoprazole",
+      "name_zh": "泮托拉唑",
+      "setid": "76e1839b-7462-4344-b319-001a5f57d67a",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/76e1839b-7462-4344-b319-001a5f57d67a.xml",
+      "live_spl_version": 21,
+      "live_published_date": "2026-07-15",
+      "live_title": "PANTOPRAZOLE SODIUM TABLET, DELAYED RELEASE [REMEDYREPACK INC.]",
+      "live_doc_type": "HUMAN PRESCRIPTION DRUG LABEL",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "TABLET, DELAYED RELEASE",
+        "BLISTER PACK",
+        "BOTTLE, PLASTIC"
+      ],
+      "live_active_moieties": [
+        "PANTOPRAZOLE"
+      ],
+      "live_sections_parsed": [
+        "contraindications",
+        "warnings_and_precautions",
+        "drug_interactions",
+        "adverse_reactions",
+        "use_in_specific_populations",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_delayed_release_tablet",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": false,
+      "laboratory_assay_interference_flags": [
+        "SPL §7 Table 4 Diagnostic Interferences: (1) False-positive urine screening tests for THC (tetrahydrocannabinol) — confirm positive screens by alternate analytical method; (2) False-positive serum Chromogranin A (CgA)!"
+      ],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "兩項實質修正（2026-07-15 v21 SPL）：(1) drug_interactions_en 完全為空（缺 rilpivirine 禁忌、warfarin INR 監測、高劑量 methotrexate 毒性、pH 依賴藥物吸收［鐵劑、ketoconazole、mycophenolate］、以及 Task 4 檢驗干擾：尿液大麻 THC 篩檢偽陽性與 Chromogranin A 偽陽性！）；(2) pregnancy_lactation_en 原卡稱動物試驗無胎兒危害，但現行 SPL §8.1 明確標註「Pregnancy: Based on animal data, may cause fetal harm（大鼠後代骨骼變化）」，須精準校正！",
+      "delta_summary_en": "Two substantive fixes against 2026-07-15 v21 SPL: (1) drug_interactions_en is NULL (add rilpivirine CI, warfarin INR monitoring, high-dose methotrexate toxicity, pH-dependent absorption [iron, ketoconazole, mycophenolate], plus Task 4 lab interferences: FALSE-POSITIVE URINE THC SCREEN & Chromogranin A!); (2) current card claims animal studies showed no fetal harm, whereas live SPL §8.1 explicitly states \"Pregnancy: Based on animal data, may cause fetal harm\" (rat offspring bone changes) — correct wording!",
+      "bilingual_safety_candidates": {
+        "drug_interactions_en": [
+          "Rilpivirine-containing products (CONTRAINDICATED): Reduced rilpivirine absorption and loss of HIV virologic response.",
+          "Warfarin: Increased INR and prothrombin time reported — monitor INR.",
+          "Methotrexate (especially high-dose): May elevate and prolong methotrexate levels/toxicity — consider temporary PPI withdrawal.",
+          "Drugs dependent on gastric pH for absorption (iron salts, ketoconazole, erlotinib, mycophenolate mofetil): Reduced systemic exposure.",
+          "Note: Unlike omeprazole, pantoprazole has minimal CYP2C19 inhibition and does NOT carry the clopidogrel avoidance warning."
+        ],
+        "drug_interactions_zh": [
+          "含 rilpivirine 製劑（禁忌）：降低吸收導致抗病毒治療失敗。",
+          "Warfarin：報告可見 INR 與凝血時間延長，須追蹤 INR。",
+          "高劑量 Methotrexate：可能升高並延長血藥濃度致毒性，必要時暫停 PPI。",
+          "仰賴胃酸吸收之藥物（鐵劑、ketoconazole、erlotinib、mycophenolate）：吸收下降。",
+          "註：相較 omeprazole，pantoprazole 對 CYP2C19 抑制極微，不具 clopidogrel 避用警語。"
+        ],
+        "laboratory_test_interferences_en": "SPL §7 Table 4 Diagnostic Interferences: (1) False-positive urine screening tests for tetrahydrocannabinol (THC) — use confirmatory method; (2) Elevated serum Chromogranin A (CgA) causing false-positive neuroendocrine tumor tests (stop ≥14 days prior).",
+        "laboratory_test_interferences_zh": "SPL §7 Table 4 檢驗干擾：(1) 尿液大麻（THC）初篩偽陽性，須以確認檢驗方法複核；(2) 血清 Chromogranin A（CgA）偽陽性（檢驗前至少停藥 14 天）。",
+        "pregnancy_lactation_en": "CORRECTION against live SPL §8.1: Observational human studies have not shown an association with major malformations; HOWEVER, live SPL §8.1 highlights \"Based on animal data, may cause fetal harm\" (bone changes in rat offspring at ≥1× human dose on BSA basis). Correct current card text that says animal studies showed no evidence of harm.",
+        "pregnancy_lactation_zh": "依現行 SPL §8.1 校正：人類觀察性研究未顯示重大畸形增加，但現行標籤 §8.1 明確警示「基於動物試驗資料（大鼠子代骨骼變化）可能造成胎兒危害」，須修正原卡「動物試驗未見危害」之不精確敘述。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    },
+    {
+      "drug_id": "drug.progesterone",
+      "name_en": "Progesterone (oral micronized)",
+      "name_zh": "黃體素(口服微粒化)",
+      "setid": "f392c6d9-1420-4735-aa01-f434da9b31b3",
+      "dailymed_xml_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f392c6d9-1420-4735-aa01-f434da9b31b3.xml",
+      "live_spl_version": 1,
+      "live_published_date": "2026-08-03",
+      "live_title": "PROGESTERONE CAPSULE [NORTHSTAR RX LLC]",
+      "live_doc_type": "Human Prescription Drug Label",
+      "live_routes": [
+        "ORAL"
+      ],
+      "live_dosage_forms": [
+        "CAPSULE",
+        "BOTTLE"
+      ],
+      "live_active_moieties": [
+        "PROGESTERONE"
+      ],
+      "live_sections_parsed": [
+        "boxed_warning",
+        "contraindications",
+        "warnings",
+        "precautions",
+        "adverse_reactions",
+        "pregnancy",
+        "indications_and_usage",
+        "dosage_and_administration"
+      ],
+      "scope_verdict": "match_oral_rx_capsule_peanut_oil_verified",
+      "audit_depth": "full_spl_xml_section_comparison",
+      "audit_outcome": "substantive_safety_update_candidate",
+      "legacy_pregnancy_letter_on_card": true,
+      "laboratory_assay_interference_flags": [
+        "SPL §C Drug-Laboratory Test Interactions: endocrine/hepatic/coagulation test alterations when combined with estrogens"
+      ],
+      "dual_layer_architecture": null,
+      "delta_summary_zh": "花生油過敏禁忌、黑框（雌激素＋黃體素併用背景）與睡前單次服用警語均與 2026-08-03 v1 SPL 吻合；主要缺口為 drug_interactions_en 為空（補入 CYP3A4 抑制劑［ketoconazole 升高暴露］與誘導劑［聖約翰草／carbamazepine／phenytoin 降低濃度］）及 SPL §C 檢驗干擾標記。註：本舊式泛型 SPL 原文仍印 Category B，卡面如實標示舊制背景。",
+      "delta_summary_en": "Peanut oil allergy CI, E+P Boxed Warning context, and bedtime dosing warning match 2026-08-03 v1 SPL. Primary gaps: drug_interactions_en is NULL (add ketoconazole/CYP3A4 inhibitors raising exposure & CYP3A4 inducers lowering progesterone) plus SPL §C drug-laboratory test interference note.",
+      "bilingual_safety_candidates": {
+        "drug_interactions_en": [
+          "Ketoconazole and strong CYP3A4 inhibitors: Inhibit progesterone metabolism and may increase bioavailability.",
+          "CYP3A4 inducers (St. John's wort, carbamazepine, phenytoin, rifampin): May reduce progesterone plasma concentrations."
+        ],
+        "drug_interactions_zh": [
+          "Ketoconazole 等強效 CYP3A4 抑制劑：抑制黃體素代謝並提高生體可用率。",
+          "CYP3A4 誘導劑（聖約翰草、carbamazepine、phenytoin、rifampin）：可能降低血中濃度。"
+        ],
+        "laboratory_test_interferences_en": "SPL §C Drug-Laboratory Test Interactions: Estrogen-progestin therapy may alter coagulation, thyroid (TBG), and endocrine binding-protein assays.",
+        "laboratory_test_interferences_zh": "SPL §C 檢驗干擾：合併雌激素使用時可能影響凝血因子、甲狀腺結合球蛋白（TBG）等內分泌檢驗判讀。"
+      },
+      "queue_removal_performed": false,
+      "date_only_refresh_performed": false,
+      "accessed_at": "2026-12-16",
+      "review_status": "draft"
+    }
+  ]
+}

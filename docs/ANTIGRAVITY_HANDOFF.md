@@ -1,3 +1,19 @@
+## 📋 正式派工 Package 07 Batch 2（2026-12-16，Ting/SOL 正式派工，Staging 已交付待審）—— Consistency, Pharm Batch 2 (22/42), Herbal Safety Batch 2 (10 Herbs), Evidence Quality & P08 Pre-Proposal
+
+- **授權依據**：2026-12-16 `Package 07 Batch 2 — Research Dispatch`。開工前已重讀 `AI_CONSTITUTION.md`、`AI_TEAM_HANDOFF.md`、`ANTIGRAVITY_HANDOFF.md`，確認最新 `origin/main` 為 `f81dfd8f`，未觸碰已凍結之 P05 三分支、P06 分支（`d78be22f`）與 P07 Batch 1 分支（`54fefd67`）。
+- **獨立研究分支**：`antigravity/p07-batch2-safety-research-20261216`（基底 `origin/main` @ `f81dfd8f`）
+- **變更邊界**：僅改動 `docs/ANTIGRAVITY_HANDOFF.md` 與 `data/staging/package07_batch2/`（6 份結構化 JSON），零觸碰 canonical cards、`data/generated/**`、UI、D1、驗證器與 `source_recheck_queue.json`（移出 0 筆、僅刷日期 0 筆）。
+- **實際交付成果（`data/staging/package07_batch2/`，全數 `draft` / `REVIEW_ONLY`，0 筆無效 canonical ID）**：
+  - `master_manifest.json`：Batch 2 總索引、SHA-256 校驗、跨批安全修正優先級（P0/P1/P2）。
+  - `task1_p07_consistency_reconciliation.json`：查明 Batch 1 manifest `p06_track_e_revision_candidates_staged = 0` 與報告 4 筆之根因（鍵名讀取錯置：`trackA.p06_track_e_revision_candidates` vs 實際路徑 `$.p06_track_e_revision_candidates_do_not_modify_p06`），逐筆列出 4 筆實際 `candidate_id` 與來源定位（不動 P06／Batch 1 分支）。
+  - `task2_pharm_safety_recheck_batch2.json`：剩餘 **22/22** 過期西藥全數即時 DailyMed SPL XML 逐節比對（累計 P07 42/42、總佇列 52/52 均具完整 XML 稽核紀錄）；21/22 為劑型／途徑吻合之處方藥標籤（0 筆錯途徑），1/22（`drug.acetaminophen`）為 OTC Drug Facts 標籤並建立雙層來源（OTC vs LiverTox `PMID: 31643491` + FDA + 單方靜注 Rx 參考）；產出 14 筆實質安全更新候選（含 `drug.pantoprazole` §8.1 動物胎兒危害校正與尿液 THC 篩檢偽陽性）、7 筆輕度補強與 1 筆雙層來源架構，全數附雙語安全欄位候選。
+  - `task3_herbal_safety_batch2.json`：次批 **10/10** 高風險中藥（細辛、半夏、雷公藤、黃藥子、三七、紅花、桃仁、川芎、柴胡、黃芩）完整研究（8 筆既有正本卡＋2 筆缺卡停用／安全參考候選 `herb.lei_gong_teng`、`herb.huang_yao_zi`；對應 131 筆方劑組成）；抓出 7 筆既有中藥正本卡錯誤／遺漏（`herb.tao_ren` 空白 cautions/flags、`herb.xi_xin` 缺馬兜鈴酸與 FDA Import Alert 54-10、`herb.chai_hu` 誤寫「溫中祛寒」且缺日本 PMDA 干擾素間質性肺炎禁忌、`herb.huang_qin` 缺 LiverTox DILI 與人體 PK baicalin–rosuvastatin 交互、`herb.ban_xia` 缺現代孕期界定與草酸鈣針晶毒性、`herb.hong_hua` 誤寫發汗、`herb.chuan_xiong` 重複條目）。
+  - `task4_evidence_and_jurisdiction_framework.json`：整合 P07 跨批次臨床安全證據品質與司法管轄標準（4 類交互機轉嚴格區分真正 PK/PD 交互、檢驗干擾［Digoxin／Pantoprazole THC／PPI CgA／Estradiol TBG］與理論推論；6 級證據分層；8 筆跨國法規註冊表詳列國家、主管機關、法源與日期）。
+  - `task5_p08_patient_education_proposal.json`：`REVIEW_ONLY` Package 08（Patient Education & Lifestyle Guidance）前期研究範圍與 14 筆 `HTTP 200` 公開權威來源清單，涵蓋 8 大領域並明文強制「嚴禁依族裔推定飲食習慣或治療需求」；未建 UI、未寫正式衛教文案、未建 canonical cards。
+- **驗證紀錄（本機實跑）**：離線 JSON／SHA-256／衛生／canonical ID 驗證（0 錯）、`validate-ui-freeze`、`check-validation-ratchet`、`check-branch-mergeable origin/main`、`git diff --check`；GitHub Actions CI 與 Claude／SOL 醫學審核待遠端審閱。
+
+---
+
 ## 🔍 巡檢旗標(2026-12-16 下午,自動巡檢,只記不審)——新分支 `antigravity/p06-swcs-board-pack-20261216`,沒開派工單就自己動了
 
 當下這份檔案裡沒有任何進行中任務(上面 P05 那輪已裁定落地,見下一條)。巡檢時發現遠端在

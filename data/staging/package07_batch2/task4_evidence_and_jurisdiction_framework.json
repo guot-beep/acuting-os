@@ -1,0 +1,180 @@
+{
+  "schema_version": "p07_batch2_task4_evidence_and_jurisdiction_framework_v1",
+  "package_id": "package07_batch2",
+  "task": "Task 4 — Clinical Safety Evidence Quality & Regulatory Jurisdiction Standard (Cross-P07 Synthesis)",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "draft",
+  "interaction_mechanism_taxonomy": {
+    "true_drug_interaction_pk": {
+      "label_zh": "真正藥物動力學交互作用（PK：吸收／分布／CYP 代謝／OATP・P-gp 轉運／腎排除）",
+      "label_en": "True Pharmacokinetic Drug Interaction (absorption, protein binding, CYP450, OATP/P-gp, renal elimination)",
+      "clinical_action": "May require dose adjustment, dosing separation, alternative agent, or therapeutic drug monitoring.",
+      "p07_examples": [
+        "herb.huang_qin (baicalin) -> Rosuvastatin AUC -42% via OATP1B1 (human_pk_pd_study, PMID 17851565)",
+        "herb.ren_shen (Panax quinquefolius) -> Warfarin reduced INR (human_clinical_trial, PMID 15238367; label_named)",
+        "drug.amlodipine -> Simvastatin max 20 mg/day cap (FDA SPL §7.2)",
+        "drug.omeprazole -> Clopidogrel CYP2C19 active metabolite reduction (FDA SPL §7)"
+      ]
+    },
+    "true_drug_interaction_pd": {
+      "label_zh": "真正藥效學／生理介導交互作用（PD：受體協同拮抗、凝血、電解質、免疫／器官疊加毒性）",
+      "label_en": "True Pharmacodynamic / Physiologic Drug Interaction (synergistic toxicity, receptor antagonism, electrolyte-mediated)",
+      "clinical_action": "Evaluate bleeding, arrhythmia, blood pressure, serum potassium, hepatic/pulmonary/marrow red flags.",
+      "p07_examples": [
+        "herb.gan_cao & herb.da_huang (prolonged laxative) -> drug.furosemide / drug.digoxin hypokalemia arrhythmias (FDA Furosemide SPL label_named)",
+        "herb.chai_hu (Xiao Chai Hu Tang) + Interferon -> interstitial pneumonitis (Japan PMDA contraindication, PMID 31644084)",
+        "herb.ma_huang + drug.phenelzine -> sympathomimetic hypertensive crisis (FDA Phenelzine SPL class CI)"
+      ]
+    },
+    "laboratory_assay_interference": {
+      "label_zh": "實驗室檢驗干擾（假陽性／假陰性／結合蛋白偏移 —— 非真正體內藥理毒性！）",
+      "label_en": "Laboratory / Diagnostic Assay Interference (false-positive/negative or binding-protein artifact — NOT direct physiological toxicity!)",
+      "clinical_action": "NEVER misinterpret as true toxicity or disease progression; confirm via alternative assay (e.g., free digoxin, LC-MS/MS, free T4, hold PPI ≥14d before CgA).",
+      "p07_verified_catalog": [
+        {
+          "agents": "herb.ren_shen (Asian Ginseng) & herb.dan_shen (Danshen) & drug.spironolactone -> Serum Digoxin Immunoassay",
+          "source": "FDA Digoxin SPL (dbc0bc24-f250-47e8-8d10-6aef551823d7 §7)",
+          "artifact": "Falsely elevated/altered digoxin readout up to ~0.5 ng/mL; use free digoxin ultrafiltrate assay."
+        },
+        {
+          "agents": "drug.pantoprazole -> Urine THC (Cannabis) Immunoassay Screen",
+          "source": "FDA Pantoprazole SPL (76e1839b-7462-4344-b319-001a5f57d67a §7 Table 4)",
+          "artifact": "False-positive urine THC screening test; confirm with analytical confirmatory method."
+        },
+        {
+          "agents": "drug.omeprazole & drug.pantoprazole -> Serum Chromogranin A (CgA) & Secretin Test",
+          "source": "FDA Omeprazole/Pantoprazole SPL §7 Table 4",
+          "artifact": "False-positive neuroendocrine tumor screening; temporarily stop PPI ≥14 days prior."
+        },
+        {
+          "agents": "drug.estradiol & drug.progesterone -> TBG / CBG / SHBG / PT / aPTT",
+          "source": "FDA Estradiol SPL §D & Progesterone SPL §C",
+          "artifact": "Elevated total T4/T3 and total cortisol due to binding-protein increase (free hormone levels remain normal)."
+        }
+      ]
+    },
+    "theoretical_extrapolation": {
+      "label_zh": "理論推論／僅動物或體外研究（未獲人體臨床證實）",
+      "label_en": "Theoretical Mechanistic Inference / Preclinical Animal or In Vitro Only",
+      "clinical_action": "State uncertainty explicitly; frame as monitoring caution rather than proven human contraindication.",
+      "p07_examples": [
+        "herb.ban_xia + CNS depressants (animal sedative data only)",
+        "herb.chuan_xiong / herb.tao_ren / herb.dang_gui + antiplatelets/DOACs (preclinical antiplatelet pharmacology; human quantitative RCT absent)",
+        "herb.da_huang + oral NTI drug absorption spacing (mechanistic GI transit/tannin binding)"
+      ]
+    }
+  },
+  "evidence_strength_hierarchy": [
+    {
+      "rank": 1,
+      "tier": "regulatory_label_named",
+      "definition_en": "Explicitly named in an authoritative active prescribing label (FDA/DailyMed SPL, Japan PMDA, EMA).",
+      "prohibition": "Must cite exact setid/section or agency document + country/date."
+    },
+    {
+      "rank": 2,
+      "tier": "human_clinical_trial",
+      "definition_en": "Human randomized controlled trial or systematic review/meta-analysis of human clinical trials.",
+      "prohibition": "Distinguish exact species (e.g., Panax quinquefolius vs P. ginseng) and formulation (IV extract vs oral decoction)."
+    },
+    {
+      "rank": 3,
+      "tier": "human_pk_pd_study",
+      "definition_en": "Controlled human pharmacokinetic/pharmacodynamic crossover trial or prospective human clinical cohort.",
+      "prohibition": "Note dose/extract equivalence gap vs routine TCM decoction."
+    },
+    {
+      "rank": 4,
+      "tier": "human_case_report_or_series",
+      "definition_en": "Published human case report(s) or pharmacovigilance spontaneous case series.",
+      "prohibition": "Cannot establish incidence rate or prove universal contraindication alone."
+    },
+    {
+      "rank": 5,
+      "tier": "preclinical_animal_or_in_vitro",
+      "definition_en": "Animal models, cell lines, microsomal CYP/transporter assays only.",
+      "prohibition": "NEVER write as an established human clinical contraindication."
+    },
+    {
+      "rank": 6,
+      "tier": "theoretical_only",
+      "definition_en": "Pharmacological class or mechanistic extrapolation without direct experimental testing of the pair.",
+      "prohibition": "Must be explicitly labeled theoretical/unverified in humans."
+    }
+  ],
+  "regulatory_jurisdiction_registry": [
+    {
+      "substance_group": "Aristolochic Acid Botanicals (Guan Mu Tong, Guang Fang Ji, Ma Dou Ling, Qing Mu Xiang, Asarum / Xi Xin)",
+      "country": "United States",
+      "agency": "U.S. FDA",
+      "rule": "Import Alert 54-10 (DWPE — Detention Without Physical Examination)",
+      "date": "Issued 2000–2001; active as verified 2026-12-16",
+      "scope": "Detains bulk/finished dietary supplements & botanicals containing or suspected of containing aristolochic acid (including Asarum spp.) unless validated LC-MS proves absence.",
+      "source_url": "https://www.accessdata.fda.gov/cms_ia/importalert_141.html"
+    },
+    {
+      "substance_group": "Xi Xin (Asari Radix et Rhizoma)",
+      "country": "China",
+      "agency": "Chinese Pharmacopoeia Commission (ChP)",
+      "rule": "ChP 2005–2020 Monograph (root & rhizome only; AA-I ≤0.001%; 1–3 g)",
+      "date": "2005 restriction; ChP 2020 current",
+      "scope": "Permits cleaned underground root/rhizome only with strict AA-I analytical cap; contrasts with US FDA Import Alert 54-10 family-wide screening.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/38513720/"
+    },
+    {
+      "substance_group": "Ma Huang (Ephedra / Ephedrine Alkaloids)",
+      "country": "United States",
+      "agency": "U.S. FDA",
+      "rule": "21 CFR 119.1 Final Rule Prohibiting Dietary Supplements Containing Ephedrine Alkaloids",
+      "date": "Effective April 12, 2004 (active 2026)",
+      "scope": "Prohibits OTC dietary supplements containing ephedrine alkaloids in US commerce; distinct from traditional licensed practitioner decoction contexts in other jurisdictions, while CV/MAOI clinical risks remain universal.",
+      "source_url": "https://www.nccih.nih.gov/health/ephedra"
+    },
+    {
+      "substance_group": "Xiao Chai Hu Tang / Sho-saiko-to (Chai Hu + Huang Qin Kampo formula)",
+      "country": "Japan",
+      "agency": "MHLW / PMDA",
+      "rule": "Official Kampo Package Insert Contraindication (Interstitial Pneumonitis Safety Alert)",
+      "date": "March 1996 (active 2026)",
+      "scope": "Contraindicated with interferon therapy, liver cirrhosis/liver cancer, or platelets ≤100,000/mm³ in Japan.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/31644084/"
+    },
+    {
+      "substance_group": "Scutellaria baicalensis Concentrated Extract (Flavocoxid / Limbrel)",
+      "country": "United States",
+      "agency": "U.S. FDA",
+      "rule": "FDA Safety Alert & Voluntary Recall Request for Limbrel (acute liver injury & hypersensitivity pneumonitis)",
+      "date": "November 2017",
+      "scope": "Targeted the concentrated flavocoxid medical food product (NOT a blanket ban on traditional Huang Qin decoctions).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/31644066/"
+    },
+    {
+      "substance_group": "Endangered Wildlife Materials (Chuan Shan Jia, Xi Jiao, Hu Gu, Xiong Dan)",
+      "country": "International / United States",
+      "agency": "CITES / U.S. Fish & Wildlife Service (ESA / Lacey Act)",
+      "rule": "CITES Appendix I Commercial Trade Prohibition (Pangolins uplisted CoP17 2016/2017; Tiger/Rhino/Asiatic Black Bear Appendix I)",
+      "date": "Active (verified live 2026-12-16)",
+      "scope": "International commercial trade strictly prohibited globally and illegal in US clinical practice.",
+      "source_url": "https://www.fws.gov/program/cites/cites-appendices"
+    },
+    {
+      "substance_group": "Ying Su Ke (Papaveris Pericarpium / Opium Poppy Capsule)",
+      "country": "United States",
+      "agency": "U.S. DEA",
+      "rule": "Controlled Substances Act Schedule II (21 CFR 1308.12 — opium poppy & poppy straw)",
+      "date": "Active (verified live 2026-12-16)",
+      "scope": "Federal Schedule II controlled substance; illegal for unlicensed/TCM prescribing in the US.",
+      "source_url": "https://www.dea.gov/drug-information/drug-scheduling"
+    },
+    {
+      "substance_group": "Lei Gong Teng (Tripterygium wilfordii)",
+      "country": "United States vs China",
+      "agency": "NIH NCCIH / U.S. FDA vs China NMPA",
+      "rule": "No FDA-approved drug products in US (severe multi-organ/reproductive toxicity warning); prescription-only hospital monitoring in China for Tripterygium glycoside tablets",
+      "date": "Active (verified live 2026-12-16)",
+      "scope": "Unsafe for US outpatient acupuncture/herbal clinic prescribing.",
+      "source_url": "https://www.nccih.nih.gov/health/thunder-god-vine"
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "schema_version": "p07_batch2_task3_herbal_safety_v1",
+  "package_id": "package07_batch2",
+  "task": "Task 3 — Herbal Safety & Herb–Drug Interaction Research Batch 2 (10 Priority Herbs)",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "f81dfd8f",
+  "review_status": "draft",
+  "canonical_writes_performed": false,
+  "existing_canonical_defects_discovered": [
+    {
+      "herb_id": "herb.tao_ren",
+      "severity": "high_clinical_safety_omission",
+      "issue_zh": "現有卡片 cautions 與 contraindications 皆為空白字串且無任何 safety_flags，完全遺漏孕期禁忌、苦杏仁苷（amygdalin）過量氰化物中毒風險及抗凝出血警戒（庫內涉 13 首方劑）。",
+      "issue_en": "cautions and contraindications are empty strings with zero safety_flags — omitting pregnancy contraindication, amygdalin/cyanide overdose toxicity, and bleeding caution despite appearing in 13 repo formulas."
+    },
+    {
+      "herb_id": "herb.xi_xin",
+      "severity": "high_clinical_and_regulatory_omission",
+      "issue_zh": "現有卡片未提及馬兜鈴酸（aristolochic acid）腎毒／致癌風險、美國 FDA Import Alert 54-10（包含 Asarum 屬警訊），亦未區分中國藥典限用根及根莖（AA-I 限量）與地上全草之差異。",
+      "issue_en": "Current card omits aristolochic acid nephrotoxicity/carcinogenicity, US FDA Import Alert 54-10 (covering Asarum species), and the pharmacopeial root/rhizome-only vs aerial-part distinction."
+    },
+    {
+      "herb_id": "herb.chai_hu",
+      "severity": "high_clinical_accuracy_and_safety_error",
+      "issue_zh": "兩大問題：(1) 藥性寫反——稱「脾胃虛寒者忌服：柴胡具有溫中祛寒的作用」（柴胡性微寒，非溫中祛寒！）；(2) 漏寫日本 PMDA 著名之小柴胡湯併用干擾素（interferon）致間質性肺炎禁忌及 LiverTox 肝損傷警示（PMID 31644084）。",
+      "issue_en": "Two defects: (1) incorrect property statement claiming Chai Hu warms the middle and dispels cold (it is bitter/acrid/cool); (2) omits Japan PMDA Sho-saiko-to + interferon interstitial pneumonitis contraindication and LiverTox hepatotoxicity (PMID 31644084)."
+    },
+    {
+      "herb_id": "herb.huang_qin",
+      "severity": "high_clinical_safety_omission",
+      "issue_zh": "遺漏 LiverTox 黃芩／Skullcap 誘發肝損傷（PMID 31644066, 38495279）及已獲人體藥動試驗確認之「黃芩苷（baicalin）降低 rosuvastatin 血中暴露量（OATP1B1 基因型相關，Fan et al. 2008, PMID 17851565）」；且原卡出現「脾肺虛熱者忌之：體質虛寒者不宜」前後矛盾。",
+      "issue_en": "Omits LiverTox Skullcap DILI (PMID 31644066, 38495279) and human PK trial proof that baicalin reduces rosuvastatin exposure (Fan et al. 2008, PMID 17851565); also contains self-contradictory phrasing (虛熱 vs 虛寒)."
+    },
+    {
+      "herb_id": "herb.ban_xia",
+      "severity": "moderate_clinical_safety_risk",
+      "issue_zh": "原卡引用古文「孕婦忌之，用生薑則無害」未加現代安全界定，易誤導懷孕安全認知；亦未說明生品針狀草酸鈣結晶（raphides）與凝集素之喉頭水腫／黏膜毒性及法半夏／薑半夏／清半夏炮製差異。",
+      "issue_en": "Quotes classical claim \"harmless in pregnancy if paired with ginger\" without modern clinical caveat; lacks modern calcium oxalate raphide/lectin mucosal toxicity and Fa/Jiang/Qing Ban Xia processing details."
+    },
+    {
+      "herb_id": "herb.hong_hua",
+      "severity": "moderate_accuracy_error",
+      "issue_zh": "原卡寫「高熱患者忌用：紅花發汗，可能加重高熱」，屬不實描述（紅花為活血通經藥，非發汗解表藥）；且缺抗凝／抗血小板交互分層說明。",
+      "issue_en": "Inaccurately states Hong Hua causes sweating and worsens high fever (it is blood-invigorating, not diaphoretic); lacks evidence-graded bleeding/warfarin interaction note."
+    },
+    {
+      "herb_id": "herb.chuan_xiong",
+      "severity": "low_hygiene_and_omission",
+      "issue_zh": "原卡「上盛下虛者忌服」重複出現兩次，且 cautions 未含現代抗血小板／抗凝警戒與懷孕慎用說明。",
+      "issue_en": "Duplicate bullet in cautions; lacks modern antiplatelet/bleeding and pregnancy caution notes."
+    }
+  ],
+  "herbs": [
+    {
+      "herb_id": "herb.xi_xin",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "細辛",
+      "name_en": "Wild Ginger Root & Rhizome / Asarum (Xi Xin)",
+      "pinyin": "Xi Xin",
+      "pharmaceutical_latin": "Asari Radix et Rhizoma",
+      "botanical_species": "Asarum heterotropoides Fr. Schmidt var. mandshuricum / A. sieboldii Miq. (Aristolochiaceae)",
+      "repo_formula_count": 8,
+      "repo_formula_ids": [
+        "formula.xiao_qing_long_tang",
+        "formula.jiu_wei_qiang_huo_tang",
+        "formula.dang_gui_si_ni_tang",
+        "formula.chuan_xiong_cha_tiao_san",
+        "formula.du_huo_ji_sheng_tang",
+        "formula.wu_mei_wan",
+        "formula.zai_zao_san",
+        "formula.da_huang_fu_zi_tang"
+      ],
+      "toxicity_and_processing_zh": "屬馬兜鈴科（Aristolochiaceae），含微量馬兜鈴酸類似物（特別是地上部／全草含較高馬兜鈴酸 I［AA-I］；地下根及根莖 AA-I 含量極低但仍可檢出微量或類似物，PMID 38513720）及揮發油黃樟素（safrole，肝毒性／致癌疑慮）與甲基丁香酚。炮製與煎煮關鍵：(1) 僅限用去地上部之「根及根莖」（絕不用全草）；(2) 水煎煮（入湯劑久煎）可大幅揮發 safrole 並降低水溶出毒性，散劑／丸劑直服（「細辛不過錢」傳統限 1–3 g）風險顯著高於水煎劑！",
+      "toxicity_and_processing_en": "Member of Aristolochiaceae containing aristolochic acid analogues (concentrated in aerial parts; trace/low levels in cleaned roots/rhizomes, PMID 38513720) plus volatile oil safrole (hepatotoxic/carcinogenic concern) and methyleugenol. Critical safety controls: (1) ONLY underground roots & rhizomes may be used where legally permitted (NEVER aerial parts); (2) decoction markedly reduces volatile safrole compared with raw powder/pills (where traditional strict dosing limits apply).",
+      "contraindications_and_special_populations_zh": "慢性腎臟病（CKD）、上尿路上皮癌病史、懷孕與哺乳期禁用；氣虛多汗、陰虛陽亢頭痛、肝病患者禁用或避免；傳統十八反忌與藜蘆同用。美國執業須先確認產品符合 FDA 無馬兜鈴酸檢驗要求或完全避免使用。",
+      "contraindications_and_special_populations_en": "Avoid/contraindicated in CKD, history of upper-tract urothelial cancer, pregnancy, lactation, hepatic disease, and Yin-deficiency/hyperactive Yang patterns. In US practice, must comply with FDA aristolochic acid zero-tolerance import rules (Import Alert 54-10).",
+      "regulatory_restrictions": [
+        {
+          "country": "United States",
+          "jurisdiction_agency": "U.S. FDA",
+          "rule_or_citation": "FDA Import Alert 54-10 (Detention Without Physical Examination of Bulk/Finished Dietary Supplements Containing Aristolochic Acid — explicitly covers Asarum spp. due to Aristolochiaceae botanical family)",
+          "effective_or_published_date": "Active (originally issued 2000–2001; continuously updated, verified live 2026-12-16)",
+          "scope_and_threshold": "Automatic detention of products containing or suspected of containing aristolochic acid, including Asarum products unless validated LC-MS testing proves absence of aristolochic acid.",
+          "source_url": "https://www.accessdata.fda.gov/cms_ia/importalert_141.html"
+        },
+        {
+          "country": "China",
+          "jurisdiction_agency": "Chinese Pharmacopoeia Commission (ChP)",
+          "rule_or_citation": "Pharmacopoeia of the People's Republic of China (ChP 2005–2020 revisions)",
+          "effective_or_published_date": "2005 root-only restriction; ChP 2020 current",
+          "scope_and_threshold": "Restricts medicinal part strictly to dried root and rhizome (Asari Radix et Rhizoma, excluding aerial parts), enforces strict AA-I upper limit (≤0.001%), and standardizes adult decoction dose to 1–3 g.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/38513720/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.xi_xin.nephrotoxic_drugs",
+          "drug_id": "drug.ibuprofen",
+          "drug_class": "Nephrotoxic Drugs (NSAIDs: drug.ibuprofen, drug.naproxen, drug.celecoxib; aminoglycosides; cisplatin; calcineurin inhibitors)",
+          "interaction_category": "true_drug_interaction_pd",
+          "evidence_level": "theoretical_only",
+          "clinical_relevance": "high_avoid_or_monitor_closely",
+          "effect_zh": "若藥材含有微量馬兜鈴酸類似物或長期高劑量暴露，與 NSAIDs 等腎毒性藥物併用可能加重腎小管間質損傷風險。",
+          "effect_en": "Potential additive tubulointerstitial nephrotoxicity if any aristolochic acid analogues are present alongside NSAIDs or other nephrotoxins.",
+          "uncertainty_zh": "目前缺乏細辛水煎劑與西藥之直接人體隨機交互試驗；風險高度取決於藥材基原、是否混入地上部與實際 AA-I 檢出量（PMID 38513720, 36117998）。",
+          "uncertainty_en": "No direct human RCT DDI trials exist; actual risk depends strongly on botanical authentication, exclusion of aerial parts, and analytical verification of AA-I absence (PMID 38513720, 36117998)."
+        }
+      ],
+      "sources": [
+        {
+          "type": "regulatory",
+          "title": "FDA Import Alert 54-10 (Aristolochic Acid)",
+          "url": "https://www.accessdata.fda.gov/cms_ia/importalert_141.html",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "38513720",
+          "title": "Comprehensive HRMS Screening and Risk Assessments of Aristolochic Acid Analogues in Asari Radix et Rhizoma and Related Commercial Health Products.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38513720/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "36117998",
+          "title": "Asari Radix et Rhizoma consumption lacks relevance for hepatocellular carcinoma in patients: A retrospective cohort study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36117998/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.ban_xia",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "半夏",
+      "name_en": "Pinellia Rhizome (Ban Xia)",
+      "pinyin": "Ban Xia",
+      "pharmaceutical_latin": "Pinelliae Rhizoma Praeparatum",
+      "botanical_species": "Pinellia ternata (Thunb.) Breit. (Araceae)",
+      "repo_formula_count": 29,
+      "repo_formula_ids": [
+        "formula.xiao_qing_long_tang",
+        "formula.zhu_ye_shi_gao_tang",
+        "formula.xiao_chai_hu_tang",
+        "formula.da_chai_hu_tang",
+        "formula.chai_hu_gui_zhi_tang",
+        "formula.ban_xia_xie_xin_tang",
+        "formula.liu_jun_zi_tang",
+        "formula.xiang_sha_liu_jun_zi_tang",
+        "formula.chai_hu_jia_long_gu_mu_li_tang",
+        "formula.gua_lou_xie_bai_ban_xia_tang",
+        "formula.ban_xia_hou_po_tang",
+        "formula.su_zi_jiang_qi_tang",
+        "formula.wen_jing_tang",
+        "formula.huo_xiang_zheng_qi_san",
+        "formula.san_ren_tang",
+        "formula.er_chen_tang",
+        "formula.wen_dan_tang",
+        "formula.ban_xia_bai_zhu_tian_ma_tang",
+        "formula.qing_qi_hua_tan_wan",
+        "formula.xiao_xian_xiong_tang",
+        "formula.bao_he_wan",
+        "formula.ding_chuan_tang",
+        "formula.lian_po_yin",
+        "formula.mai_men_dong_tang",
+        "formula.xing_su_san",
+        "formula.xuan_fu_dai_zhe_tang",
+        "formula.shen_su_yin",
+        "formula.hao_qin_qing_dan_tang",
+        "formula.fu_ling_wan"
+      ],
+      "toxicity_and_processing_zh": "生半夏具強烈黏膜刺激毒，嚴禁直接內服！主毒物質為針狀草酸鈣結晶（calcium oxalate raphides）表面吸附之凝集素蛋白（Pinellia ternata agglutinin/lectin, PMID 38058630, 42498248），誤食生品可致劇烈口腔咽喉灼痛麻木、流涎、喉頭水腫窒息、聲音嘶啞及腸胃出血。炮製（PMID 36087845）為必要解毒程序：清半夏（白礬煮，偏燥濕化痰）、薑半夏（生薑＋白礬煮，偏降逆止嘔）、法半夏（甘草＋石灰液泡製，燥性最緩偏和胃化痰）。",
+      "toxicity_and_processing_en": "Raw Pinellia rhizome is strictly contraindicated for direct internal use! Toxicity stems from needle-shaped calcium oxalate raphides coated with irritant lectin proteins (Pinellia ternata lectin, PMID 38058630, 42498248), causing severe oral/pharyngeal burning, numbness, drooling, laryngeal edema/airway obstruction, and GI mucosal injury. Mandatory processing (pao zhi, PMID 36087845) denatures lectins and disrupts raphides: Qing Ban Xia (alum-processed), Jiang Ban Xia (ginger+alum, antiemetic), Fa Ban Xia (licorice+lime, mildest/most widely used in modern US granules).",
+      "contraindications_and_special_populations_zh": "生半夏禁內服；孕婦慎用或避免（動物試驗見生半夏胚胎毒性，古籍「用生薑則無害」不得作為現代孕期免責依據）；陰虛燥咳、熱痰、出血證忌單用；傳統十八反忌與烏頭類（附子、川烏、草烏）同用。",
+      "contraindications_and_special_populations_en": "Raw Ban Xia contraindicated internally. Use caution/avoid in pregnancy (preclinical embryotoxicity with raw extracts; classical \"safe with ginger\" statements do NOT establish modern clinical pregnancy safety). Avoid in dry Yin-deficient cough or active bleeding; classical 18-incompatibilities caution against combining with Aconitum herbs.",
+      "regulatory_restrictions": [
+        {
+          "country": "China / International Pharmacopoeias",
+          "jurisdiction_agency": "Chinese Pharmacopoeia (ChP 2020) & Taiwan Herbal Pharmacopeia",
+          "rule_or_citation": "Pinelliae Rhizoma processing requirement (Qing / Jiang / Fa Ban Xia monographs)",
+          "effective_or_published_date": "ChP 2020 current",
+          "scope_and_threshold": "Raw Ban Xia restricted primarily to external use or strictly regulated industrial processing; internal clinical prescribing requires processed Pinelliae Rhizoma Praeparatum (3–9 g).",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/36087845/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.ban_xia.cns_depressants",
+          "drug_id": "drug.lorazepam",
+          "drug_class": "CNS Depressants / Sedatives (benzodiazepines, zolpidem, opioids)",
+          "interaction_category": "theoretical_extrapolation",
+          "evidence_level": "preclinical_animal_or_in_vitro",
+          "clinical_relevance": "low_or_uncertain",
+          "effect_zh": "動物研究顯示半夏萃取物具中樞鎮靜與止咳抑吐效應，與中樞神經抑制劑併用具理論性加成嗜睡可能，目前無確立之人體臨床交互案例。",
+          "effect_en": "Animal studies report central sedative activity; theoretical additive drowsiness with CNS depressants, with no established human clinical DDI reports.",
+          "uncertainty_zh": "僅有動物藥理推論，缺乏人體臨床交互證據；臨床主要風險在於生品／炮製不全之局部黏膜與氣道毒性，而非系統性西藥交互。",
+          "uncertainty_en": "Preclinical extrapolation only; primary clinical risk of Ban Xia is raw/under-processed mucosal/airway toxicity rather than systemic drug–drug interaction."
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "38058630",
+          "title": "A review of the research progress on Pinellia ternata (Thunb.) Breit.: Botany, traditional uses, phytochemistry, pharmacology, toxicity and quality control.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38058630/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "36087845",
+          "title": "A review of traditional and current processing methods used to decrease the toxicity of the rhizome of Pinellia ternata in traditional Chinese medicine.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36087845/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42498248",
+          "title": "Pinellia ternata lectin induces mitochondrial damage and inflammation...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42498248/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": null,
+      "proposed_safety_reference_id": "herb.lei_gong_teng",
+      "repo_status": "missing_canonical_card_stage_safety_reference_only",
+      "name_zh": "雷公藤",
+      "name_en": "Thunder God Vine (Lei Gong Teng)",
+      "pinyin": "Lei Gong Teng",
+      "pharmaceutical_latin": "Tripterygii Wilfordii Radix",
+      "botanical_species": "Tripterygium wilfordii Hook. f. (Celastraceae)",
+      "repo_formula_count": 0,
+      "repo_formula_ids": [],
+      "toxicity_and_processing_zh": "極窄治療指數劇毒免疫抑制中藥！主活性兼主毒成分為雷公藤甲素（triptolide）與雷公藤紅素（celastrol），治療量與中毒量極為接近（PMID 43091877, 41244822, NCCIH）。去根皮（根皮毒性最高）與標準化提取（如中國醫院處方藥「雷公藤多苷片」Tripterygium glycosides）雖可減毒，仍頻繁發生多器官嚴重不良反應：骨髓抑制（白血球／血小板減少、再生不良性貧血）、急性肝損傷、急性腎損傷、心臟毒性、嚴重腸胃出血，以及顯著性腺／生殖毒性（女性閉經／卵巢早衰、男性無精症／不孕、致畸胎！）。嚴禁未經專科監測自行煎服或以膳食補充劑使用！",
+      "toxicity_and_processing_en": "EXTREME narrow therapeutic index toxic immunosuppressant herb (triptolide/celastrol; PMID 43091877, 41244822, NCCIH). Root bark is the most lethal part and must be removed; even standardized hospital extracts (Tripterygium glycosides tablets in China) carry high rates of multiorgan toxicity: myelosuppression (leukopenia, thrombocytopenia, aplastic anemia), hepatotoxicity, nephrotoxicity, cardiotoxicity, GI hemorrhage, and pronounced gonadal/reproductive toxicity (amenorrhea, premature ovarian failure, oligospermia/azoospermia, teratogenicity). NEVER for self-treatment or routine US TCM dispensary use!",
+      "contraindications_and_special_populations_zh": "絕對禁忌：懷孕、備孕男女（男性亦須停藥避孕防生殖細胞損傷）、哺乳期、兒童、骨髓抑制／血球低下、肝腎功能不全、嚴重心臟病、活動性消化性潰瘍與嚴重感染。在美國中醫診所不具安全處方條件。",
+      "contraindications_and_special_populations_en": "Absolute contraindications: pregnancy, men or women planning conception, lactation, pediatric patients, cytopenias/bone marrow suppression, hepatic/renal impairment, severe cardiovascular disease, active peptic ulcer, and serious infections. Not safe for routine US acupuncture/herbal clinic prescribing.",
+      "regulatory_restrictions": [
+        {
+          "country": "United States",
+          "jurisdiction_agency": "NIH NCCIH / U.S. FDA",
+          "rule_or_citation": "NCCIH Safety Advisory (Thunder God Vine) — no FDA-approved Tripterygium wilfordii drug products in the United States; serious multi-organ and reproductive toxicity warning",
+          "effective_or_published_date": "Verified live 2026-12-16",
+          "scope_and_threshold": "Not approved by FDA; NCCIH warns root extracts can cause fatal poisoning if improperly prepared and carry high rates of severe adverse events even in standardized preparations.",
+          "source_url": "https://www.nccih.nih.gov/health/thunder-god-vine"
+        },
+        {
+          "country": "China",
+          "jurisdiction_agency": "NMPA (National Medical Products Administration)",
+          "rule_or_citation": "Strict prescription-only hospital monitoring for Tripterygium glycoside preparations (雷公藤多苷片)",
+          "effective_or_published_date": "Current clinical regulatory standard (meta-analyses 2023–2025)",
+          "scope_and_threshold": "Requires baseline & serial CBC, LFTs, renal function, and strict reproductive counseling/contraception.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41244822/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.lei_gong_teng.immunosuppressants_myelosuppressives",
+          "drug_id": "drug.carbamazepine",
+          "drug_class": "Immunosuppressants (methotrexate, cyclophosphamide, tacrolimus, biologics) & Myelosuppressive/Hepatotoxic Drugs (drug.carbamazepine, drug.atorvastatin)",
+          "interaction_category": "true_drug_interaction_pd",
+          "evidence_level": "human_clinical_trial",
+          "clinical_relevance": "high_avoid_or_monitor_closely",
+          "effect_zh": "臨床試驗與統合分析（PMID 41244822, 37608889）顯示雷公藤製劑與免疫抑制劑或具肝／骨髓毒性藥物併用時，骨髓抑制、感染及肝功能異常風險顯著疊加。",
+          "effect_en": "Clinical trials/meta-analyses (PMID 41244822, 37608889) document additive myelosuppression, opportunistic infection risk, and hepatotoxicity when combined with immunosuppressants or hepatotoxic/myelosuppressive drugs.",
+          "uncertainty_zh": "中國臨床研究多針對標準化「雷公藤多苷片」，生藥飲片批次毒性變異更大且安全窗更窄。",
+          "uncertainty_en": "Most human trial data evaluate standardized Tripterygium glycoside tablets; crude herb decoctions have far wider potency variance and higher poisoning risk."
+        }
+      ],
+      "sources": [
+        {
+          "type": "nccih",
+          "title": "Thunder God Vine: Usefulness and Safety | NCCIH",
+          "url": "https://www.nccih.nih.gov/health/thunder-god-vine",
+          "http_status": 200,
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "43091877",
+          "title": "Integrative Review on Tripterygium wilfordii Hook. f.: Chemical Constituents, Pharmacology, Toxicology...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43091877/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "41244822",
+          "title": "Clinical efficacy and safety of tripterygium wilfordii glycosides: meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41244822/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "37608889",
+          "title": "Efficacy and safety of Tripterygium wilfordii multiglucoside: meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37608889/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": null,
+      "proposed_safety_reference_id": "herb.huang_yao_zi",
+      "repo_status": "missing_canonical_card_stage_safety_reference_only",
+      "name_zh": "黃藥子",
+      "name_en": "Air Potato Yam Rhizome (Huang Yao Zi)",
+      "pinyin": "Huang Yao Zi",
+      "pharmaceutical_latin": "Dioscoreae Bulbiferae Rhizoma",
+      "botanical_species": "Dioscorea bulbifera L. (Dioscoreaceae)",
+      "repo_formula_count": 0,
+      "repo_formula_ids": [],
+      "toxicity_and_processing_zh": "明確劑量與療程相關之肝毒性中藥！核心肝毒成分為呋喃二萜類內酯「黃藥子素 B（diosbulbin B）」，經肝臟 CYP3A4／CYP2C19 代謝活化產生親電活性中間物，消耗穀胱甘肽並引發氧化壓力、粒線體損傷與急性／亞急性肝細胞壞死（PMID 42556633, 43011381）。傳統配伍當歸、甘草或炮製可部分緩解，但「不能消除肝毒性」；連續內服逾 2–4 週或高劑量極易誘發黃疸型肝炎與肝衰竭，另可致腎小管損傷及因高碘／抗甲狀腺作用干擾甲狀腺功能。",
+      "toxicity_and_processing_en": "Well-established dose- and duration-dependent hepatotoxic TCM herb! Primary hepatotoxin is the furanoditerpene lactone diosbulbin B, metabolically bioactivated by hepatic CYP3A4/CYP2C19 into reactive electrophilic intermediates causing glutathione depletion, oxidative stress, and hepatocellular necrosis (PMID 42556633, 43011381). Processing/herb-pairing reduces but DOES NOT abolish hepatotoxicity; prolonged use (>2–4 weeks) carries high risk of jaundiced hepatitis/liver failure, plus nephrotoxicity and thyroid disruption.",
+      "contraindications_and_special_populations_zh": "肝病、轉氨酶異常、酗酒、孕婦、哺乳期、兒童及腎功能不全者禁用；合併甲狀腺疾病者須由專科評估；嚴禁長期服用。",
+      "contraindications_and_special_populations_en": "Contraindicated in liver disease, elevated LFTs, heavy alcohol use, pregnancy, lactation, children, and renal impairment; avoid prolonged courses and monitor LFTs if ever used under specialist supervision.",
+      "regulatory_restrictions": [
+        {
+          "country": "China / Taiwan / US Clinical Practice",
+          "jurisdiction_agency": "Chinese Pharmacopoeia (ChP 2020) & Clinical HILI Safety Advisories",
+          "rule_or_citation": "Strict caution/dose limit (typically ≤6–12 g short-term only with hepatotoxicity warnings in modern TCM pharmacopoeias); avoided in US herbal practice due to severe DILI profile.",
+          "effective_or_published_date": "Current (mechanistic updates 2026)",
+          "scope_and_threshold": "Not recommended for chronic thyroid/goiter self-treatment; baseline and frequent LFT monitoring mandatory in jurisdictions where prescribed.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/42556633/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.huang_yao_zi.hepatotoxic_and_cyp2c19_drugs",
+          "drug_id": "drug.acetaminophen",
+          "drug_class": "Hepatotoxic Drugs (high-dose acetaminophen, statins, carbamazepine, methotrexate) & CYP2C19/CYP3A4 Modulators",
+          "interaction_category": "true_drug_interaction_pd",
+          "evidence_level": "preclinical_animal_or_in_vitro",
+          "clinical_relevance": "high_avoid_or_monitor_closely",
+          "effect_zh": "黃藥子具明確人類肝毒潛力且 diosbulbin B 經 CYP2C19／CYP3A4 活化並消耗肝臟穀胱甘肽；與其他肝毒性西藥（過量 acetaminophen、doxorubicin［PMID 43011381］、statins、抗結核藥）併用具嚴重累積肝損傷風險。",
+          "effect_en": "Established hepatotoxin whose active metabolite diosbulbin B depletes hepatic glutathione via CYP2C19/3A4 bioactivation (PMID 42556633, 43011381); avoid combining with hepatotoxic medications.",
+          "uncertainty_zh": "單獨黃藥子肝毒性已獲臨床病例與系統回顧確立，但特定西藥交互機制（CYP2C19、OAT3/P-gp、doxorubicin 協同肝毒）主要來自體外與動物研究（PMID 42556633, 43011381）。",
+          "uncertainty_en": "Intrinsic hepatotoxicity of Huang Yao Zi is clinically established, while specific DDI transporter/enzyme mechanisms (CYP2C19, OAT3/P-gp) derive largely from preclinical models."
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "42556633",
+          "title": "CYP2C19-mediated metabolic activation and OAT3/P-gp-associated transport contribute to Dioscorea bulbifera L.-induced hepatotoxicity.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42556633/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "43011381",
+          "title": "Diosbulbin B aggravates doxorubicin-induced hepatotoxicity...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43011381/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "34307603",
+          "title": "Herb-induced liver injury: Systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34307603/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.san_qi",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "三七",
+      "name_en": "Notoginseng Root / Tienchi Ginseng (San Qi)",
+      "pinyin": "San Qi",
+      "pharmaceutical_latin": "Notoginseng Radix et Rhizoma",
+      "botanical_species": "Panax notoginseng (Burk.) F.H. Chen (Araliaceae)",
+      "repo_formula_count": 0,
+      "repo_formula_ids": [],
+      "toxicity_and_processing_zh": "「生打熟補」炮製與藥理差異：生三七（研粉沖服）含較高三七總皂苷（PNS: ginsenosides Rg1, Rb1, notoginsenoside R1）與田七氨酸（dencichine），雙向調節止血／抗血小板聚集與化瘀消腫；熟三七（蒸製或油炸）皂苷轉化，偏補血養氣、活血抗板力較弱。本品固有毒性低，主要臨床風險來自抗血小板效應與抗凝／抗血小板西藥疊加出血（尤見高劑量或注射用血塞通／三七總皂苷製劑），以及市場偽品「土三七（Gynura japonica / 菊三七，含吡咯里西啶生物鹼 pyrrolizidine alkaloids，會引起致命肝竇阻塞症候群 HSOS！）」誤用！",
+      "toxicity_and_processing_en": "Raw San Qi (powder) retains peak Panax notoginseng saponins (PNS) and dencichine, showing antiplatelet/antithrombotic and hemostatic-regulating actions (PMID 42168950); steamed/cooked Shu San Qi shifts toward blood tonification with weaker antiplatelet activity. Low intrinsic organ toxicity — primary safety hazards are (1) additive bleeding with antithrombotic drugs (especially concentrated PNS extracts) and (2) CRITICAL ADULTERATION HAZARD: confusion with \"Tu San Qi\" (Gynura japonica), which contains hepatotoxic pyrrolizidine alkaloids causing fatal hepatic sinusoidal obstruction syndrome (HSOS)!",
+      "contraindications_and_special_populations_zh": "懷孕忌用（活血動胎風險）；活動性大出血、重度血小板低下及術前 7–14 天建議停用；嚴格查驗基原防偽品「土三七（菊三七）」肝毒。",
+      "contraindications_and_special_populations_en": "Avoid in pregnancy (blood-invigorating), active major hemorrhage, severe thrombocytopenia, and 7–14 days pre-surgery; authenticate botanical identity strictly to exclude pyrrolizidine-alkaloid-bearing Tu San Qi (Gynura japonica).",
+      "regulatory_restrictions": [
+        {
+          "country": "United States / China",
+          "jurisdiction_agency": "Dietary Supplement / ChP 2020 GMP Authentication",
+          "rule_or_citation": "Not prohibited in US; strict botanical authentication critical to prevent Gynura japonica (Tu San Qi) pyrrolizidine alkaloid substitution.",
+          "effective_or_published_date": "Current (2026)",
+          "scope_and_threshold": "Oral adult reference 3–9 g decoction or 1–3 g powdered raw herb; distinguish oral herb from IV Panax notoginseng saponin injections used in Chinese hospitals.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/42395003/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.san_qi.antiplatelets_anticoagulants",
+          "drug_id": "drug.aspirin",
+          "drug_class": "Antiplatelets (drug.aspirin, drug.clopidogrel) & Anticoagulants (drug.warfarin, drug.apixaban, drug.rivaroxaban)",
+          "interaction_category": "true_drug_interaction_pd",
+          "evidence_level": "human_clinical_trial",
+          "clinical_relevance": "moderate_monitor",
+          "effect_zh": "人體試驗與藥理研究（PMID 42395003, 42168950）證實三七總皂苷具抑制血小板活化與聚集作用；與 aspirin、clopidogrel 或抗凝血劑併用時可能增加黏膜／皮下出血風險，須監測瘀青、牙齦／腸胃出血與 INR。",
+          "effect_en": "Human clinical and mechanistic studies (PMID 42395003, 42168950) demonstrate antiplatelet effects of Panax notoginseng saponins; concurrent aspirin, clopidogrel, warfarin, or DOACs may increase bleeding risk — monitor for bruising/bleeding and INR.",
+          "uncertainty_zh": "多數陽性臨床數據來自標準化三七總皂苷製劑（口服膠囊或靜注），傳統小劑量飲片水煎劑之出血增幅尚缺大型隨機對照定量。",
+          "uncertainty_en": "Most clinical trial data evaluate concentrated PNS extracts rather than small-dose aqueous decoctions; bleeding magnitude with standard oral decoctions remains less precisely quantified."
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "42168950",
+          "title": "Panax notoginseng saponins inhibit platelet activation and thrombosis...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42168950/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42395003",
+          "title": "Effect of diabetes on the efficacy and safety of Panax notoginseng saponins...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42395003/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "43138494",
+          "title": "Panax notoginseng and its bioactive components for ischemic stroke...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43138494/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.hong_hua",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "紅花",
+      "name_en": "Safflower Flower (Hong Hua)",
+      "pinyin": "Hong Hua",
+      "pharmaceutical_latin": "Carthami Flos",
+      "botanical_species": "Carthamus tinctorius L. (Asteraceae)",
+      "repo_formula_count": 7,
+      "repo_formula_ids": [
+        "formula.tao_hong_si_wu_tang",
+        "formula.xue_fu_zhu_yu_tang",
+        "formula.bu_yang_huan_wu_tang",
+        "formula.ge_xia_zhu_yu_tang",
+        "formula.shen_tong_zhu_yu_tang",
+        "formula.fu_yuan_huo_xue_tang",
+        "formula.tong_qiao_huo_xue_tang"
+      ],
+      "toxicity_and_processing_zh": "一般煎劑（3–10 g）系統毒性低，主要活性為羥基紅花黃色素 A（hydroxysafflor yellow A, HSYA），具抗血小板聚集、抑制血栓形成及興奮子宮平滑肌作用。小劑量養血和血、大劑量破血通經（過量可致月經過多、消化道出血、子宮收縮流產）。注意區分傳統口服飲片與中國靜脈注射用「紅花黃色素注射液（Safflower Yellow for injection）」——後者交互與過敏風險遠高於口服煎劑。",
+      "toxicity_and_processing_en": "Low systemic organ toxicity at standard decoction doses (3–10 g). Key bioactive hydroxysafflor yellow A (HSYA) exerts antiplatelet, antithrombotic, and uterotonic effects; high doses risk menorrhagia, GI bleeding, or miscarriage. Critically distinguish oral Carthami Flos decoction from IV Safflower Yellow injection (higher anticoagulant potentiation & hypersensitivity risk).",
+      "contraindications_and_special_populations_zh": "孕婦禁用（子宮興奮與流產風險）；月經過多、活動性消化性潰瘍／出血性疾病及圍手術期禁用或停用；菊科植物過敏者慎用。",
+      "contraindications_and_special_populations_en": "Contraindicated in pregnancy (uterotonic/abortifacient risk); avoid in menorrhagia, active bleeding disorders/peptic ulcer, perioperatively, and in Asteraceae allergy.",
+      "regulatory_restrictions": [
+        {
+          "country": "China / United States",
+          "jurisdiction_agency": "Chinese Pharmacopoeia (ChP 2020) / US Dietary Supplement Practice",
+          "rule_or_citation": "ChP 2020 explicitly flags pregnancy contraindication (\"孕婦慎用／忌用\"); US OTC/herbal practice treats as pregnancy-contraindicated blood-invigorator.",
+          "effective_or_published_date": "Current (2026)",
+          "scope_and_threshold": "Oral decoction 3–10 g; avoid equating IV Safflower Yellow clinical studies directly to oral culinary/decoction doses.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/38445636/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.hong_hua.warfarin_lmwh",
+          "drug_id": "drug.warfarin",
+          "drug_class": "Anticoagulants (drug.warfarin, drug.enoxaparin, DOACs) & Antiplatelets",
+          "interaction_category": "true_drug_interaction_pd",
+          "evidence_level": "preclinical_animal_or_in_vitro",
+          "clinical_relevance": "moderate_monitor",
+          "effect_zh": "動物／藥理研究顯示靜注紅花黃色素可增強 warfarin 抗凝效應（PMID 38445636），臨床研究亦評估紅花黃色素併用低分子量肝素（PMID 38687854）；口服紅花煎劑併用抗凝／抗血小板藥應視為中度出血警戒，密切觀察瘀青出血並追蹤 INR。",
+          "effect_en": "Preclinical studies show IV Safflower Yellow enhances warfarin anticoagulation (PMID 38445636) and clinical cohorts examine Safflower Yellow + LMWH (PMID 38687854). With oral Hong Hua decoctions + warfarin/antiplatelets, treat as moderate bleeding caution and monitor INR/bleeding signs.",
+          "uncertainty_zh": "強證據主要見於靜注紅花黃色素製劑與動物模型（PMID 38445636）；一般口服紅花煎劑對人類 INR 之定量影響仍屬有限／不確定，不應誇大為已由大型 RCT 確立之絕對禁忌。",
+          "uncertainty_en": "Strongest quantitative interaction data involve IV Safflower Yellow injection and animal models (PMID 38445636); exact INR impact of standard oral decoctions in humans remains uncertain."
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "38445636",
+          "title": "Safflower yellow for injection enhances anti-coagulation of warfarin...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38445636/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "38687854",
+          "title": "Safflower Yellow Combined with Low Molecular Weight Heparin...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38687854/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "25839871",
+          "title": "The influence of herbal medicine on platelet function and coagulation: a narrative review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25839871/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.tao_ren",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "桃仁",
+      "name_en": "Peach Kernel / Persica Seed (Tao Ren)",
+      "pinyin": "Tao Ren",
+      "pharmaceutical_latin": "Persicae Semen",
+      "botanical_species": "Prunus persica (L.) Batsch / P. davidiana (Carr.) Franch. (Rosaceae)",
+      "repo_formula_count": 13,
+      "repo_formula_ids": [
+        "formula.da_huang_mu_dan_tang",
+        "formula.run_chang_wan",
+        "formula.tao_hong_si_wu_tang",
+        "formula.xue_fu_zhu_yu_tang",
+        "formula.bu_yang_huan_wu_tang",
+        "formula.sheng_hua_tang",
+        "formula.gui_zhi_fu_ling_wan",
+        "formula.ge_xia_zhu_yu_tang",
+        "formula.shen_tong_zhu_yu_tang",
+        "formula.tao_he_cheng_qi_tang",
+        "formula.fu_yuan_huo_xue_tang",
+        "formula.wei_jing_tang",
+        "formula.tong_qiao_huo_xue_tang"
+      ],
+      "toxicity_and_processing_zh": "含生氰糖苷「苦杏仁苷（amygdalin，約 1–3%）」，經種仁內苦杏仁酶（emulsin）或腸道菌群水解後釋放氫氰酸（HCN／cyanide）！生食大量桃仁、未經沸水煎煮或兒童誤食可引發致命性急性氰化物中毒（頭痛、頭暈、呼吸急促轉呼吸抑制、乳酸酸中毒、抽搐、意識喪失、心搏驟停；人體病例報告見 PMID 42657541, 33955827, 28912981）。炮製（燀桃仁去皮、炒桃仁）與充分水煎煮可破壞苦杏仁酶並降低游離 HCN 風險；成人常規煎量 5–10 g 並搗碎入煎，嚴禁生嚼多粒或超量！",
+      "toxicity_and_processing_en": "Contains the cyanogenic glycoside amygdalin (~1–3%), hydrolyzed by seed emulsin or gut β-glucosidases into hydrogen cyanide (HCN)! Eating raw/excess kernels, taking concentrated amygdalin tablets, or accidental pediatric ingestion can cause life-threatening acute cyanide poisoning (lactic acidosis, hypotension, seizures, respiratory arrest — human cases PMID 42657541, 33955827, 28912981). Blanching/peeling (Chan Tao Ren), dry-frying (Chao Tao Ren), and boiling decoction inactivate emulsin and reduce acute cyanide release. Standard adult decoction dose 5–10 g; NEVER chew large quantities raw.",
+      "contraindications_and_special_populations_zh": "孕婦禁用（活血破瘀＋生氰糖苷風險）；兒童極易氰化物中毒（務必遠離生仁）；活動性出血、便溏腹瀉者忌用；術前停用。",
+      "contraindications_and_special_populations_en": "Contraindicated in pregnancy (strong blood-invigorator + cyanogenic glycoside hazard), pediatric ingestion of raw kernels, active bleeding, and loose stools/diarrhea.",
+      "regulatory_restrictions": [
+        {
+          "country": "United States / European Union",
+          "jurisdiction_agency": "U.S. FDA & EFSA (European Food Safety Authority)",
+          "rule_or_citation": "U.S. FDA prohibits unapproved amygdalin/laetrile drug marketing; EFSA acute reference dose (ARfD) for cyanide from cyanogenic glycosides (20 μg/kg bw, 2016/2019).",
+          "effective_or_published_date": "FDA ban ongoing; EFSA 2016/2019 ARfD",
+          "scope_and_threshold": "Applies primarily to raw apricot/peach kernels and amygdalin supplements; properly decocted TCM Tao Ren within 5–10 g carries much lower acute free HCN exposure than raw ingestion.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33955827/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.tao_ren.anticoagulants_antiplatelets",
+          "drug_id": "drug.warfarin",
+          "drug_class": "Anticoagulants (drug.warfarin, DOACs) & Antiplatelets (drug.aspirin, drug.clopidogrel)",
+          "interaction_category": "theoretical_extrapolation",
+          "evidence_level": "preclinical_animal_or_in_vitro",
+          "clinical_relevance": "moderate_monitor",
+          "effect_zh": "活血化瘀藥理與動物／體外抗血小板研究提示併用抗凝或抗血小板藥可能增加出血傾向；屬預防性臨床監測（留意瘀青、鼻衄／牙齦出血與 INR），非已證實人類 RCT 禁忌。",
+          "effect_en": "Preclinical antiplatelet/fibrinolytic pharmacology suggests potential additive bleeding with anticoagulants or antiplatelets; monitor for bruising/bleeding and INR without overstating as proven human RCT contraindication.",
+          "uncertainty_zh": "尚缺桃仁單味與西藥抗凝劑之人體對照交互試驗；而高劑量維生素 C 併用生苦杏仁苷增加體內 HCN 釋放之風險主要見於高劑量 amygdalin 補充劑病例報告。",
+          "uncertainty_en": "No controlled human DDI trials for decocted Tao Ren with warfarin; vitamin C–enhanced cyanide release is reported mainly with high-dose raw amygdalin supplements."
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "33955827",
+          "title": "Life-Threatening Cyanide Intoxication after Ingestion of Amygdalin...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33955827/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "28912981",
+          "title": "Physician Beware: Severe Cyanide Toxicity from Amygdalin Tablets...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28912981/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42657541",
+          "title": "Cyanide toxicity following an amygdalin and coffee cleanse...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42657541/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.chuan_xiong",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "川芎",
+      "name_en": "Sichuan Lovage Rhizome (Chuan Xiong)",
+      "pinyin": "Chuan Xiong",
+      "pharmaceutical_latin": "Chuanxiong Rhizoma",
+      "botanical_species": "Ligusticum chuanxiong Hort. (Apiaceae)",
+      "repo_formula_count": 28,
+      "repo_formula_ids": [
+        "formula.jiu_wei_qiang_huo_tang",
+        "formula.jing_fang_bai_du_san",
+        "formula.ren_shen_bai_du_san",
+        "formula.si_wu_tang",
+        "formula.tao_hong_si_wu_tang",
+        "formula.jiao_ai_tang",
+        "formula.ba_zhen_tang",
+        "formula.shi_quan_da_bu_tang",
+        "formula.taishan_pan_shi_san",
+        "formula.suan_zao_ren_tang",
+        "formula.yue_ju_wan",
+        "formula.chai_hu_shu_gan_san",
+        "formula.xue_fu_zhu_yu_tang",
+        "formula.bu_yang_huan_wu_tang",
+        "formula.sheng_hua_tang",
+        "formula.wen_jing_tang",
+        "formula.ge_xia_zhu_yu_tang",
+        "formula.shao_fu_zhu_yu_tang",
+        "formula.shen_tong_zhu_yu_tang",
+        "formula.chuan_xiong_cha_tiao_san",
+        "formula.bai_du_san",
+        "formula.du_huo_ji_sheng_tang",
+        "formula.dang_gui_shao_yao_san",
+        "formula.dang_gui_yin_zi",
+        "formula.fang_feng_tong_sheng_san",
+        "formula.qiang_huo_sheng_shi_tang",
+        "formula.zai_zao_san",
+        "formula.tong_qiao_huo_xue_tang"
+      ],
+      "toxicity_and_processing_zh": "常規煎量（3–10 g）毒性低，含川芎嗪（tetramethylpyrazine / ligustrazine）、阿魏酸（ferulic acid）與藁本內酯（ligustilide），具血管擴張、抗血小板聚集與抑制血栓活性（PMID 40235541, 42509704）。酒炙川芎增強活血行氣通絡力；過大劑量可致頭暈、反常性劇烈頭痛、噁心或皮疹過敏。須注意「川芎嗪注射液」靜注交互與不良反應不可直接等同於傳統口服煎劑。",
+      "toxicity_and_processing_en": "Low organ toxicity at standard oral doses (3–10 g). Bioactives tetramethylpyrazine (ligustrazine), ferulic acid, and ligustilide exert vasodilatory and antiplatelet actions (PMID 40235541, 42509704). Wine-frying enhances blood-moving activity; excessive doses can provoke dizziness, paradoxical headache, GI upset, or rash. Distinguish oral decoction from IV ligustrazine injections.",
+      "contraindications_and_special_populations_zh": "月經過多、活動性出血疾病忌用；孕婦慎用（僅在辨證必需且專業指導下短期審慎考量，避免單用大劑量活血）；陰虛火旺、肝陽上亢頭暈頭痛者慎用。",
+      "contraindications_and_special_populations_en": "Avoid in menorrhagia and active bleeding; use caution in pregnancy (avoid unmonitored/high-dose blood-invigorating use) and in Yin-deficiency with blazing fire or ascendant Liver Yang.",
+      "regulatory_restrictions": [
+        {
+          "country": "United States / China",
+          "jurisdiction_agency": "Standard Herbal Pharmacopoeia (ChP 2020 / US Practice)",
+          "rule_or_citation": "Not subject to FDA import ban; routine herbal safety screening applies (bleeding, pregnancy).",
+          "effective_or_published_date": "Current (2026)",
+          "scope_and_threshold": "Oral adult reference 3–10 g; distinguish from parenteral ligustrazine drug formulations in China.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/40235541/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.chuan_xiong.antiplatelets_anticoagulants",
+          "drug_id": "drug.clopidogrel",
+          "drug_class": "Antiplatelets (drug.aspirin, drug.clopidogrel) & Anticoagulants (drug.warfarin, DOACs)",
+          "interaction_category": "true_drug_interaction_pd",
+          "evidence_level": "preclinical_animal_or_in_vitro",
+          "clinical_relevance": "moderate_monitor",
+          "effect_zh": "阿魏酸與川芎嗪在體外與動物研究呈顯著抗血小板聚集與抗凝協同活性（PMID 40235541, 42509704）；與抗血小板藥、warfarin 或 DOACs 併用時建議監測出血徵兆與 INR。",
+          "effect_en": "Preclinical/mechanistic antiplatelet activity of ligustrazine and ferulic acid (PMID 40235541, 42509704) warrants clinical monitoring for bruising/bleeding and INR when combined with antiplatelets or anticoagulants.",
+          "uncertainty_zh": "缺乏單味口服川芎煎劑與 warfarin／DOAC 之大型人體隨機交互試驗；實務上作為中度預防性監測而非絕對禁忌。",
+          "uncertainty_en": "No large human RCTs test oral Chuan Xiong decoction directly with warfarin or DOACs; clinical significance at low formula doses remains moderate/uncertain."
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "40235541",
+          "title": "Ligusticum chuanxiong: a chemical, pharmacological and clinical review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40235541/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "42509704",
+          "title": "A Critical Review of Tetramethylpyrazine: Diseases and Derivatives.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42509704/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.chai_hu",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "柴胡",
+      "name_en": "Bupleurum Root (Chai Hu)",
+      "pinyin": "Chai Hu",
+      "pharmaceutical_latin": "Bupleuri Radix",
+      "botanical_species": "Bupleurum chinense DC. / B. scorzonerifolium Willd. (Apiaceae; avoid toxic adulterant B. longiradiatum 大葉柴胡!)",
+      "repo_formula_count": 18,
+      "repo_formula_ids": [
+        "formula.jing_fang_bai_du_san",
+        "formula.chai_ge_jie_ji_tang",
+        "formula.ren_shen_bai_du_san",
+        "formula.long_dan_xie_gan_tang",
+        "formula.xiao_chai_hu_tang",
+        "formula.da_chai_hu_tang",
+        "formula.chai_hu_gui_zhi_tang",
+        "formula.xiao_yao_san",
+        "formula.jia_wei_xiao_yao_san",
+        "formula.bu_zhong_yi_qi_tang",
+        "formula.chai_hu_jia_long_gu_mu_li_tang",
+        "formula.chai_hu_shu_gan_san",
+        "formula.xue_fu_zhu_yu_tang",
+        "formula.bai_du_san",
+        "formula.pu_ji_xiao_du_yin",
+        "formula.si_ni_san",
+        "formula.wan_dai_tang",
+        "formula.fu_yuan_huo_xue_tang"
+      ],
+      "toxicity_and_processing_zh": "微寒、苦辛（修正原卡「溫中祛寒」錯誤！）。生柴胡偏和解退熱升陽；醋柴胡（Cu Chai Hu）緩和升散、專入肝經疏肝止痛；鱉血柴胡清退骨蒸潮熱。兩大現代臨床安全焦點：(1) 罕見但明確記載之人體肝損傷（HILI）與間質性肺炎（interstitial pneumonitis）——尤見含柴胡之小柴胡湯（Sho-saiko-to）與大柴胡湯（NIH LiverTox 專章 PMID 31644084；日本死亡病例報告 PMID 10707545, 9436332）；(2) 嚴禁誤用有毒偽品「大葉柴胡（Bupleurum longiradiatum）」致中樞驚厥中毒。另柴胡皂苷高劑量於動物實驗顯示肝細胞毒性（PMID 40973006）。",
+      "toxicity_and_processing_en": "Bitter, acrid, slightly cold (CORRECT existing card error claiming warming-middle!). Raw Chai Hu harmonizes Shaoyang/raises Yang; vinegar-fried Cu Chai Hu moderates ascending force and targets Liver Qi stagnation. Two established clinical safety issues: (1) rare idiosyncratic hepatotoxicity (HILI) and interstitial pneumonitis documented with Bupleurum-containing formulas (especially Sho-saiko-to / Xiao Chai Hu Tang and Dai-saiko-to; NIH LiverTox PMID 31644084; fatal Japanese case reports PMID 10707545, 9436332); (2) toxic adulteration hazard from Bupleurum longiradiatum (seizures/CNS toxicity).",
+      "contraindications_and_special_populations_zh": "正在接受干擾素（interferon）治療、失代償肝硬化／嚴重肝病、既有間質性肺病者禁用小柴胡湯類複方（日本 PMDA 明確禁忌）；高劑量／長期使用柴胡複方須留意發燒、乾咳、進行性呼吸困難（間質性肺炎紅旗）與黃疸（DILI 紅旗）；肝陽上亢、陰虛火旺及孕期慎用。",
+      "contraindications_and_special_populations_en": "Contraindicated in Japan PMDA labeling for Xiao Chai Hu Tang (Sho-saiko-to) with concurrent interferon therapy, decompensated cirrhosis/severe liver failure, or preexisting interstitial lung disease. Educate patients to report new dry cough/dyspnea/fever (pneumonitis red flag) or jaundice (DILI red flag). Caution in pregnancy and Liver Yang rising.",
+      "regulatory_restrictions": [
+        {
+          "country": "Japan",
+          "jurisdiction_agency": "MHLW / PMDA (Pharmaceuticals and Medical Devices Agency)",
+          "rule_or_citation": "Dear Doctor Safety Alert (March 1996) & Official Kampo Prescribing Contraindication for Sho-saiko-to (TJ-9 / Xiao Chai Hu Tang)",
+          "effective_or_published_date": "1996-03 (remains active in current Japanese Kampo package inserts; documented in NIH LiverTox PMID 31644084)",
+          "scope_and_threshold": "Strictly contraindicates Sho-saiko-to in patients receiving interferon therapy, patients with liver cirrhosis or liver cancer, and patients with platelet counts ≤100,000/mm³ due to fatal interstitial pneumonitis cases.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31644084/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.chai_hu.interferon",
+          "drug_id": null,
+          "drug_class": "Interferon-alpha / Peginterferon (Biologics — not yet a canonical drug.* card in drugs.json)",
+          "interaction_category": "true_drug_interaction_pd",
+          "evidence_level": "regulatory_label_named",
+          "clinical_relevance": "high_avoid_or_monitor_closely",
+          "effect_zh": "日本 MHLW/PMDA 處方禁忌與臨床病例（PMID 31644084, 10707545, 9436332）：含柴胡之小柴胡湯（formula.xiao_chai_hu_tang）併用干擾素顯著增加致命性間質性肺炎風險，兩者不得併用。",
+          "effect_en": "Japan PMDA prescribing contraindication & fatal human case series (PMID 31644084, 10707545, 9436332): Xiao Chai Hu Tang (Sho-saiko-to) combined with interferon markedly increases risk of fatal interstitial pneumonitis — DO NOT co-administer.",
+          "uncertainty_zh": "間質性肺炎與肝損傷病例主要發生於小柴胡湯等複方（含柴胡＋黃芩＋人參＋甘草等）；單歸因於柴胡抑或黃芩／免疫協同仍有學界討論（見 LiverTox PMID 31644084, 31644066）。",
+          "uncertainty_en": "Clinical pneumonitis and HILI reports occur predominantly with multi-herb formulas (Sho-saiko-to containing both Chai Hu and Huang Qin); relative attribution between Bupleurum vs Scutellaria remains actively studied.",
+          "non_canonical_drug_target": "Interferon-alpha / Peginterferon (not yet a canonical drug.* record in data/pharmacology/drugs.json)"
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "31644084",
+          "title": "LiverTox: Sho Saiko To and Dai Saiko To.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31644084/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "10707545",
+          "title": "[An autopsy case of interstitial pneumonia probably induced by Sho-saiko-to].",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10707545/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "9436332",
+          "title": "[Acute interstitial pneumonia due to sho-saiko-to in 7-year-old].",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9436332/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "40973006",
+          "title": "Network toxicology and cell experiments reveal the mechanism of saikosaponin hepatotoxicity...",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40973006/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "herb_id": "herb.huang_qin",
+      "repo_status": "exists_in_herb_canon_shortlist",
+      "name_zh": "黃芩",
+      "name_en": "Baikal Skullcap Root (Huang Qin)",
+      "pinyin": "Huang Qin",
+      "pharmaceutical_latin": "Scutellariae Radix",
+      "botanical_species": "Scutellaria baicalensis Georgi (Lamiaceae; distinguish from American skullcap S. lateriflora & hepatotoxic adulterant germander Teucrium spp.!)",
+      "repo_formula_count": 28,
+      "repo_formula_ids": [
+        "formula.jiu_wei_qiang_huo_tang",
+        "formula.chai_ge_jie_ji_tang",
+        "formula.huang_lian_jie_du_tang",
+        "formula.xie_xin_tang",
+        "formula.liang_ge_san",
+        "formula.huang_lian_e_jiao_tang",
+        "formula.long_dan_xie_gan_tang",
+        "formula.shao_yao_tang",
+        "formula.dang_gui_liu_huang_tang",
+        "formula.qing_wen_bai_du_yin",
+        "formula.xiao_chai_hu_tang",
+        "formula.da_chai_hu_tang",
+        "formula.chai_hu_gui_zhi_tang",
+        "formula.ban_xia_xie_xin_tang",
+        "formula.taishan_pan_shi_san",
+        "formula.chai_hu_jia_long_gu_mu_li_tang",
+        "formula.qing_qi_hua_tan_wan",
+        "formula.tian_ma_gou_teng_yin",
+        "formula.an_gong_niu_huang_wan",
+        "formula.ding_chuan_tang",
+        "formula.gan_lu_xiao_du_dan",
+        "formula.huang_tu_tang",
+        "formula.pu_ji_xiao_du_yin",
+        "formula.fang_feng_tong_sheng_san",
+        "formula.ge_gen_huang_qin_huang_lian_tang",
+        "formula.gu_jing_wan",
+        "formula.dang_gui_nian_tong_tang",
+        "formula.hao_qin_qing_dan_tang"
+      ],
+      "toxicity_and_processing_zh": "苦寒，主含黃芩苷（baicalin）與黃芩素（baicalein）。生黃芩偏清實熱瀉火；酒黃芩（Jiu Huang Qin）引藥上行清肺／上焦熱；黃芩炭（Huang Qin Tan）偏涼血止血；炒黃芩減緩寒性用於清熱安胎。兩大關鍵現代臨床安全證據：(1) **特發性肝損傷（HILI/DILI）**：NIH LiverTox 專章收錄 Skullcap（PMID 31644066；2024 綜述 PMID 38495279），含高劑量 *Scutellaria baicalensis* 濃縮補充劑（如 Flavocoxid / Limbrel）曾發生急性肝細胞型／混合型肝損傷並引發 FDA 召回（註：早期部分歐美病例亦與誤混石蠶屬 germander *Teucrium* 有關，但純黃芩萃取物本身亦具獨立 HILI 證據）；(2) **已獲人體藥動學試驗確認之 OATP1B1 轉運體藥物交互（Fan et al. 2008, PMID 17851565）**：baicalin 降低 rosuvastatin 血藥濃度！",
+      "toxicity_and_processing_en": "Bitter, cold; key flavonoids baicalin & baicalein. Raw clears excess heat; wine-fried targets Upper Jiao/Lung heat; charred stops bleeding; dry-fried softens coldness for Heat-type threatened miscarriage. Two major modern human safety findings: (1) Idiosyncratic HILI/DILI documented in NIH LiverTox (PMID 31644066; 2024 review PMID 38495279) — notably concentrated S. baicalensis extracts (e.g., flavocoxid/Limbrel FDA market withdrawal for acute liver injury & hypersensitivity pneumonitis), distinct from older germander (Teucrium) adulteration cases; (2) Proven human PK interaction: baicalin significantly lowers rosuvastatin AUC via OATP1B1 induction/modulation (Fan et al. 2008, PMID 17851565).",
+      "contraindications_and_special_populations_zh": "既往曾因黃芩／含黃芩製劑出現肝損傷或過敏性肺炎者禁用；活動性肝病患者使用高劑量濃縮萃取物應避免或監測 LFTs；脾胃虛寒泄瀉者忌用；孕期僅於辨證「血熱胎動不安」由專業醫師審慎處方，勿自行服用高劑量黃芩萃取補充劑。",
+      "contraindications_and_special_populations_en": "Contraindicated in prior Scutellaria-associated DILI or hypersensitivity pneumonitis; avoid concentrated extracts in active liver disease; avoid in Spleen/Stomach Cold-Deficiency diarrhea; avoid unsupervised concentrated extracts in pregnancy.",
+      "regulatory_restrictions": [
+        {
+          "country": "United States",
+          "jurisdiction_agency": "U.S. FDA",
+          "rule_or_citation": "FDA Safety Alert & Voluntary Recall Request for Limbrel (flavocoxid — concentrated Scutellaria baicalensis + Acacia catechu medical food) due to acute liver injury and hypersensitivity pneumonitis",
+          "effective_or_published_date": "November 2017 (documented in LiverTox PMID 31644066 & PMID 38495279)",
+          "scope_and_threshold": "Applies specifically to the concentrated flavocoxid product, NOT a ban on traditional TCM Huang Qin decoctions — illustrates dose/formulation-dependent DILI & pneumonitis risk.",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/31644066/"
+        }
+      ],
+      "herb_drug_interactions": [
+        {
+          "proposed_edge_id": "hde.huang_qin.rosuvastatin_statins",
+          "drug_id": "drug.atorvastatin",
+          "drug_class": "Statins / OATP1B1 Substrates (specifically Rosuvastatin [human PK trial]; class monitoring note for drug.atorvastatin)",
+          "interaction_category": "true_drug_interaction_pk",
+          "evidence_level": "human_pk_pd_study",
+          "clinical_relevance": "moderate_monitor",
+          "effect_zh": "人類健康受試者交叉藥動試驗（Fan et al., Clin Pharmacol Ther 2008, PMID 17851565）：口服 baicalin（500 mg TID × 14 天）顯著降低 OATP1B1 野生型受試者 rosuvastatin AUC 約 42%（基因型依賴性）；與 statins 併用可能減弱降脂效果，且兩者皆具罕見肝損傷潛力，宜追蹤血脂與肝功能。",
+          "effect_en": "Human crossover PK study (Fan et al., Clin Pharmacol Ther 2008, PMID 17851565): oral baicalin 500 mg TID × 14 days significantly decreased rosuvastatin AUC by ~42% in OATP1B1*1b/*1b subjects (haplotype-dependent). Monitor lipid efficacy and LFTs when combining concentrated Huang Qin/baicalin with statins.",
+          "uncertainty_zh": "人體 PK 試驗係使用高純度 baicalin 500 mg TID 與 rosuvastatin（庫內目前僅有 drug.atorvastatin，尚未建立 drug.rosuvastatin）；對 atorvastatin 及傳統低劑量水煎劑之降幅程度尚未直接於人體定量。",
+          "uncertainty_en": "Direct human PK trial used purified baicalin 500 mg TID with rosuvastatin (repo currently holds drug.atorvastatin, not drug.rosuvastatin); magnitude with atorvastatin or standard aqueous decoctions is extrapolated."
+        }
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "pmid": "31644066",
+          "title": "LiverTox: Skullcap.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31644066/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "38495279",
+          "title": "Insights into skullcap herb-induced liver injury.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38495279/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "type": "pubmed",
+          "pmid": "17851565",
+          "title": "The effect of herbal medicine baicalin on pharmacokinetics of rosuvastatin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17851565/",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "summary": {
+    "herbs_researched": 10,
+    "existing_canonical_herbs": 8,
+    "missing_canonical_herbs_staged_as_safety_refs": [
+      "herb.lei_gong_teng",
+      "herb.huang_yao_zi"
+    ],
+    "existing_canonical_card_defects_discovered": 7,
+    "total_formula_composition_refs": 131,
+    "candidate_interactions_total": 10,
+    "by_evidence_level": {
+      "theoretical_only": 1,
+      "preclinical_animal_or_in_vitro": 5,
+      "human_clinical_trial": 2,
+      "regulatory_label_named": 1,
+      "human_pk_pd_study": 1
+    },
+    "by_interaction_category": {
+      "true_drug_interaction_pd": 7,
+      "theoretical_extrapolation": 2,
+      "true_drug_interaction_pk": 1
+    }
+  }
+}
