@@ -60,7 +60,8 @@
       pharm:"pharmDrugs", alert:"redFlagRegistry"
     })) register(kind, records(K[key]));
     register("legacy", records(K.conditions));
-    register("point", arr(points).map(p => ({id:"point/"+p.code, name_zh:p.code+" "+p.chinese, name_en:p.code+" "+p.english})));
+    register("legacyDisease", arr(K.conditions?.eastern_diseases));
+    register("point", arr(points).map(p => ({id:"point/"+p.code, name_zh:p.code+" "+(p.chinese||p.nameZh||""), name_en:p.code+" "+(p.english||p.nameEn||"")})));
     register("flag", arr(K.safetyFlagVocabulary.flags).map(f => ({...f, id:"flag/"+f.id})));
     function link(from, id, field) {
       if (!id || from === id) return;
@@ -99,6 +100,17 @@
     return {nodes,edges,gaps};
   }
 
+  // Select only after the hash router and the lazy reader have both mounted.
+  function navigate(kind,id) {
+    const hash="#ws/"+kind;
+    const pick=()=>{
+      if(location.hash===hash)document.getElementById(kind+"Filter")
+        .dispatchEvent(new CustomEvent("knowledge-select",{detail:id}));
+    };
+    if(location.hash===hash) return pick();
+    root.addEventListener("hashchange",pick,{once:true});
+    location.hash=hash;
+  }
   let index;
   function mount({K,kind,host,input,render,esc,english,search}) {
     const model = catalog(K,kind);
@@ -117,6 +129,7 @@
     const labels = {system:["部位與系統","System"],observation:["觀察方式","Observation"],family:["辨證體系","Pattern family"],formula:["方劑分類","Formula class"]};
     const types = {symptom:["症狀","Symptoms"],comparison:["鑑別","Comparisons"],condition:["西醫疾病","Conditions"],tdis:["中醫病名","TCM diseases"],pattern:["證型","Patterns"],exam:["理學檢查","Exams"],point:["穴位","Points"],formula:["方劑","Formulas"],herb:["中藥","Herbs"],pharm:["西藥","Drugs"],alert:["紅旗","Red flags"],flag:["安全規則","Safety flags"]};
     types.legacy=["西醫主題","Clinical topics"];
+    types.legacyDisease=["中醫主題","TCM topics"];
     let saved;
     try { saved=JSON.parse(sessionStorage.getItem(key)); } catch {}
     let selected=saved?.id, group=groups.get(saved?.group), history=[], filter="", choices=[], current;
@@ -138,7 +151,7 @@
     compact.addEventListener("change",()=>{tree.open=!compact.matches;});
     const button=(action,value,label,extra="")=>`<button type="button" data-kv="${action}" value="${esc(value)}" ${extra}>${esc(label)}</button>`;
     const options=(list,id)=>list.map(r=>`<option value="${esc(r.id)}" ${r.id===id?"selected":""}>${esc(name(r))}</option>`).join("");
-    const graphData=()=>index ||= graph(K,root.ACUTING_POINTS_361);
+    const graphData=()=>index ||= graph(K,[...arr(root.ACUTING_POINTS_361),...arr(root.ACUTING_APP_DATA?.extraPoints)]);
     function drawTree(hits,q) {
       const axes=unique([...groups.values()].map(g=>g.axis));
       const list=hits.map(r=>button("choose",r.id,name(r),r.id===selected?'aria-current="true"':"")).join("");
@@ -157,6 +170,16 @@
     function show(id) {
       const q=input.value.trim().toLowerCase();
       const hits=rows.filter(r=>q?words.get(r.id).includes(q):!group||group.ids.has(r.id));
+      if (q) {
+        const exact = r => [r.id,r.name_zh,r.name_en,r.title_zh,r.title_en,...arr(r.aliases_zh),...arr(r.aliases_en)]
+          .some(v=>v?.toLowerCase()===q);
+        const match = hits.find(exact);
+        if(match) {
+          hits.splice(hits.indexOf(match),1);
+          hits.unshift(match);
+          if(!id)id=match.id;
+        }
+      }
       current=hits.find(r=>r.id===(id||selected))||hits[0];
       selected=current?.id;
       drawTree(hits,q);
@@ -200,9 +223,10 @@
           const original=document.createElement("details");
           original.innerHTML=`<summary>${esc(tr("原始對照表","Original comparison"))} · ${current.compares.length}</summary>`;
           table.before(original);
-          original.append(table,card.querySelector(".k-auto-legend"));
           const note=card.querySelector(".k-auto-legend + p");
+          original.append(table,card.querySelector(".k-auto-legend"));
           if(note)original.append(note);
+          box.before(original);
         }else table.after(map);
       }
       save();
@@ -288,7 +312,7 @@
       const list=buckets.get(branch)||[];
       const absent=Object.keys(types).filter(k=>!buckets.has(k) && k!==type);
       const central=type==="flag"||type==="alert" ? esc(name(r)) : openButton(id);
-      const detail=type==="alert"?esc(r.tier||""):type==="symptom"?both(r,"red_flags"):"";
+      const detail=type==="alert"?esc(r.tier||""):type==="symptom" && id!==selected && (arr(r.red_flags_zh).length||arr(r.red_flags_en).length)?both(r,"red_flags"):"";
       page.querySelector(".kv-network").innerHTML=`<div class="kv-root">
         ${history.length>1 ? button("back","",tr("← 上一節點","← Back")):""}
         <strong>${esc(tr(...types[type]))}</strong> ${central}</div>
@@ -304,31 +328,40 @@
       const api=root.ACUTING_KNOWLEDGE_API;
       if(type==="pattern") return api.openPattern(id);
       if(["formula","herb","pharm"].includes(type)) return api.openDetail(type,id);
-      if(type==="legacy" || type==="exam") {
+      if(type==="legacy" || type==="legacyDisease" || type==="exam") {
         const dialog=document.createElement("dialog");
         dialog.className="kv-exam";
         const intro=`<form method="dialog"><button>${esc(tr("返回","Back"))}</button></form>`;
-        dialog.innerHTML=type==="legacy"?intro+`<h2>${esc(name(r))}</h2><div class="kv-alert">${both(r,"red_flags")}</div><p>${esc(arr(r.common_documentation_topics).join(" · "))}</p><small>${esc(r.review_status)}</small>`:intro+`
+        dialog.innerHTML=type!=="exam"?intro+`<h2>${esc(name(r))}</h2>
+          ${type==="legacy"?`<div class="kv-alert">${both(r,"red_flags")}</div>`:esc(r.classical_category)}
+          <p>${esc(arr(r.common_documentation_topics).join(" · "))}</p><small>${esc(r.review_status)} · ${esc(r.id)}</small>`:intro+`
           <h2>${esc(name(r))}</h2>${["cautions","screens_for","procedure","positive_finding","limitations"].map((k,i)=>`<h3>${esc(tr(...[["注意事項","Cautions"],["篩檢目的","Screens for"],["操作","Procedure"],["陽性發現","Positive finding"],["限制","Limitations"]][i]))}</h3><p class="${i?"":"kv-alert"}">${both(r,k)}</p>`).join("")}
           <small>${esc(r.review_status)} · ${esc(arr(r.curriculum_refs).join(" · "))}</small>`;
         if(r.if_positive)dialog.insertAdjacentHTML("beforeend",`<h3>${esc(tr("陽性時","If positive"))}</h3>${both(r.if_positive,"context")}${both(r.if_positive,"text")}`);
+        if(type==="exam" && root.AcuTingExamCheck){
+          const sources=unique([...Object.values(r.field_sources||{}).flatMap(v=>arr(v).map(ref=>ref.source)),
+            r.accuracy?.source,...arr(r.if_positive?.sources)]);
+          const refs=sources.map(key=>root.AcuTingExamCheck.resolveSource(K.clinicalExams,key));
+          const links=refs.map(ref=>/^https:\/\//.test(ref.url)
+            ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)}</a>`
+            : esc(ref.label)).join(" · ");
+          if(links)dialog.insertAdjacentHTML("beforeend",`<p>${links}</p>`);
+        }
         document.body.append(dialog);
         dialog.addEventListener("close",()=>dialog.remove(),{once:true});
         return dialog.showModal();
       }
       if(type===kind) return choose(id);
-      const dx=type==="condition"||type==="tdis";
-      location.hash="ws/"+(dx?"condition":type);
-      requestAnimationFrame(()=>{
-        if(dx) {
+      if(type!=="condition" && type!=="tdis")return navigate(type,id);
+      root.addEventListener("hashchange",()=>{
           const f=document.getElementById("conditionFilter");
           f.value=id;
           document.querySelector('[data-dx-type="'+(type==="condition"?"cond":"tdis")+'"]').click();
           const target=document.querySelector('[data-record-id="'+CSS.escape(id)+'"]');
           target?.closest("details")?.setAttribute("open","");
-          target?.scrollIntoView({block:"start"});
-        }else document.getElementById(type+"Filter").dispatchEvent(new CustomEvent("knowledge-select",{detail:id}));
-      });
+          requestAnimationFrame(()=>target?.scrollIntoView({block:"start"}));
+      },{once:true});
+      location.hash="ws/condition";
     }
     function choose(id){
       if(!rows.some(r=>r.id===id))return;
@@ -367,7 +400,12 @@
         case "branch":filter=v;drawMap();break;
         case "back":history.pop();filter="";drawMap();break;
       }
-      if(["node","back","branch"].includes(b.dataset.kv))page.querySelector(".kv-root").scrollIntoView({block:"nearest"});
+      if(["node","back","branch"].includes(b.dataset.kv)){
+        const center=page.querySelector(".kv-root");
+        center.tabIndex=-1;
+        center.focus({preventScroll:true});
+        center.scrollIntoView({block:"nearest"});
+      }
     });
     host.addEventListener("change",e=>{
       if(e.target.hasAttribute("data-pick"))choose(e.target.value);
@@ -381,5 +419,5 @@
     input.addEventListener("knowledge-select",e=>{input.value="";group=null;choose(e.detail);});
     return ()=>show();
   }
-  root.AcuTingExplorer={mount,catalog,graph};
+  root.AcuTingExplorer={mount,catalog,graph,navigate};
 })(globalThis);

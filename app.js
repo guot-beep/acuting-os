@@ -1649,21 +1649,8 @@ function openSearchTarget(kind, data) {
     goToSection("ws/condition");                            // API 還沒載入時的退路:證型住在病症 workspace
     return;
   }
-  if (kind === "symptom") {
-    // 症狀區有自己的過濾框:帶著名字過去,清單直接收斂到那一筆。
-    goToSection("symptomSection");
-    requestAnimationFrame(() => {
-      const f = document.getElementById("symptomFilter");
-      if (f && data.id) f.dispatchEvent(new CustomEvent("knowledge-select", { detail: data.id }));
-      else if (f) { f.value = data.name || ""; f.dispatchEvent(new Event("input", { bubbles: true })); }
-    });
-    return;
-  }
-  if (kind === "comparison") {
-    // 鑑別卡樣板的 data-record-id 是 e22b7f9c 才補的(RENDER_COST_2026-09-07 §7-1);時序見 goToSectionAndFlashCard
-    goToSection("comparisonSection");
-    requestAnimationFrame(() => document.getElementById("comparisonFilter")
-      ?.dispatchEvent(new CustomEvent("knowledge-select", { detail: data.id })));
+  if (kind === "symptom" || kind === "comparison") {
+    globalThis.AcuTingExplorer.navigate(kind, data.id);
   }
 }
 

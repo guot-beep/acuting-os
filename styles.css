@@ -7384,6 +7384,11 @@ html { scroll-padding-top: 92px; }
 .kv-network { padding: .85rem 0; }
 .kv-root { justify-content: center; padding: .75rem; background: var(--kv-wash); border-radius: .85rem; }
 .kv-root strong { color: var(--kv-ink); }
+.kv-layout :is(.kv-root, .kv-switch, [data-axis] button) { scroll-margin-block: 9rem; }
+.kv-layout .kv-index:not([open]) + .kv-page { max-width: 85ch; }
+.kv-layout .kv-pair { margin-block: .8rem; }
+.kv-layout .kv-page > .k-comparison-card { max-width: 92ch; }
+.kv-layout .kv-index > nav > button[aria-current] { color: var(--kv-ink); background: #d6edee; }
 .kv-branches { justify-content: center; border-top: 1px solid var(--line-strong); padding-top: .7rem; }
 .kv-root::after { content: ""; position: absolute; height: .85rem; width: 2px; background: var(--line-strong); left: 50%; top: 100%; }
 .kv-root { position: relative; margin-bottom: .85rem; }
