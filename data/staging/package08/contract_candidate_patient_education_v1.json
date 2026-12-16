@@ -7,7 +7,7 @@
   "generated_at": "2026-12-16",
   "revised_at": "2026-12-16",
   "revision_note": "SOL Review Contract Hardening (Rev 2): split reusable EducationModule vs visit-specific PatientEducationSelectionRecord; count flattened final atomic core actions (0..3, excluding mandatory safety instructions); allow 0 lifestyle actions under emergency override or fail-closed blocks; added tri-state unknown-data fail-closed rules, claim-level evidence mapping, governance/reviewer/version/review-due metadata, SOURCE_PENDING auto-selection block, mandatory emergency override, independent patient_preferred_language vs app_display_language, reconciled GERD synthetic example EN/ZH parity, and added all 10 synthetic non-PHI acceptance test cases.",
-  "base_main_commit": "f81dfd8f",
+  "base_main_commit": "8b7674f0",
   "review_status": "REVIEW_ONLY",
   "authorization_status": "Proposal for Claude architectural review and Ting clinical sign-off ONLY. No canonical schema, UI, AVS runtime, D1, or real clinical records modified.",
   "hardened_design_constraints": {

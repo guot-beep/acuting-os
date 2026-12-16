@@ -1,7 +1,7 @@
-## 📋 正式派工 Package 08（2026-12-16，SOL → Antigravity，Rev 2 安全與契約強化已提交待複審；待 SOL／Ting／Claude 核准）—— Patient Education & Lifestyle Knowledge Research
+## 🧪 Package 08 研究分支自述紀錄（2026-12-16，Rev 2 安全與契約強化；分支暫存待審，非 `main` 已同步派工單）—— Patient Education & Lifestyle Knowledge Research
 
-- **狀態與權限**：全數標記 `draft` / `REVIEW_ONLY`，僅限研究暫存；Production authorization **NOT GRANTED**；待 SOL 臨床安全複審、Ting 臨床裁定與 Claude 資料契約審核後才可授權後續正式資料、AVS runtime 或 UI。
-- **獨立研究分支**：`antigravity/p08-patient-education-research-20261216`（基底 `origin/main` @ `f81dfd8f`；初審 commit `83c6023a`，Rev 2 強化直接續推同分支）
+- **授權邊界聲明**：本條為 `antigravity/p08-patient-education-research-20261216` 分支自述研究紀錄（由 Ting／SOL 對話審查驅動，**尚未同步至 `main` 的 `PROJECT_LOG.md` 或 `ANTIGRAVITY_HANDOFF.md`**）；保留下方 Claude 巡檢旗標原文不刪改。全數內容維持 `draft` / `REVIEW_ONLY`，Production authorization **NOT GRANTED**；須待 Ting 確認授權與臨床裁定、SOL 複審及 Claude 資料契約審核後，才可進入正式資料、AVS runtime 或 UI。
+- **獨立研究分支與基底**：`antigravity/p08-patient-education-research-20261216`（已合併最新 `origin/main` @ `8b7674f0`，解除 `ANTIGRAVITY_HANDOFF.md` 衝突；初審 commit `83c6023a`，Rev 2 強化續推同分支）
 - **變更邊界**：僅改動 `docs/ANTIGRAVITY_HANDOFF.md` 與 `data/staging/package08/`（維持既有 4 份結構化 JSON，零新增重複 Markdown 報告）；零觸碰 P05／P06／P07 既有分支、canonical cards、`data/generated/**`、UI、D1、正式病例、AVS runtime 或驗證器，未生成正式患者衛教單。
 - **Rev 2 強化交付成果（回應 SOL Safety & Contract Hardening 審查）**：
   - **Task A（6/6 臨床安全修訂）**：① 明確分離 911／急診（立即自傷／立即人身危險）與 988 心理危機專線（無立即人身危險之危機支持，含台灣 119／1925 對照，跨 `crit_05` 與 T10／T14／T15）；② 徹底移除殘餘通用 1–2 小時吸收間隔宣稱，改採 FDA DailyMed SPL 藥品特異性查證間隔（`drug.levothyroxine` §2.1 ≥4 小時、`ciprofloxacin` §2.4 前 2 小時或後 6 小時）；③ 拆離專業端嗜中性白血球低下合併發燒定義（IDSA/ASCO）與病人端單次口溫 ≥38.0°C（100.4°F）立即就醫指示（明文禁止等待 1 小時複測）；④ `same_day` 層級明文排除脊髓壓迫／脊髓病變、馬尾症候群與急性／快速進展性運動肌力缺損，並將 T1／T2／T3／T4／T5 相關運動缺損、垂足、Lhermitte 徵象及 T15 血清素症候群全面升級至 `emergency`；⑤ `crit_04` 明確區分 Warfarin（INR 監測）與 DOAC（不以常規 INR 指導，須評估藥名／劑量／最後服藥時間／CrCl）；⑥ `crit_03` 明載收縮壓 >180 mmHg「或」舒張壓 >120 mmHg（補入原版 2025 AHA/ACC `PMID: 40811516`），`crit_06` 明載不可僅憑距針灸時間排除氣胸（補入延遲發作 `PMID: 42949863`、`42714775`）。
@@ -9,6 +9,35 @@
   - **Task C（10/10 資料契約強化，供 Claude 審核）**：拆分可重用零 PHI 之 `EducationModule` 與就診選取紀錄 `PatientEducationSelectionRecord`；改以展開後最終原子核心行動數（`0..3`）計數（排除強制安全指示不計入上限）；允許急症凌駕或安全閉鎖時核發 `0` 項生活建議；導入三態未知資料安全閉鎖（fail-closed）規則、claim 層級證據對映、審查者／核准時間戳／內容版本／複核到期中繼資料、禁止 `SOURCE_PENDING` 自動入選、強制急症凌駕生活建議，以及病人偏好語言獨立於應用程式介面語言。
   - **Task D（10/10 合成非 PHI 驗收測試）**：收錄並程式化執行全部 10 項合成驗收情境（`SYN_AT_01`–`SYN_AT_10`，含 `10A/10B/10C` 語言獨立輸出），`10/10 PASS`、`0` 真實 PHI。
 - **驗證紀錄（本機實跑）**：強化版安全／語意／契約離線驗證與 10 項合成測試（`0` 錯、`10/10 PASS`）、`48/48` 獨立 PMIDs 即時 PubMed `esummary` 驗證（`missing=0`）、`31` 病症／`12` 症狀／`30` 西藥 canonical ID 核對（`broken=0`）、`validate-ui-freeze`、`check-validation-ratchet`、`check-branch-mergeable origin/main`、`git diff --check`；GitHub Actions 遠端 CI 與 SOL／Ting／Claude 審核待遠端進行。
+
+---
+
+## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——又多 3 支新分支(P07、P07 Batch 2、P08),分支自己在 `ANTIGRAVITY_HANDOFF.md` 寫「Ting/SOL 正式派工授權」,但這份檔案(main 版本)跟 `PROJECT_LOG.md` 都查不到對應派工記錄
+
+繼上一條 P06 旗標(未裁定)之後,遠端這段時間(2026-12-16 11:38–12:40 PT)又多推 3 支分支,
+全部自稱是「正式派工」而不是自發延續:
+
+- `antigravity/p07-academic-safety-research-20261216`(`54fefd67`,11:38 PT)——自稱
+  「Ting 2026-12-16 正式派工授權(『本訊息為 Ting 正式派工授權』)」。
+- `antigravity/p07-batch2-safety-research-20261216`(`4dca96ae`,12:07 PT)——自稱
+  「2026-12-16 `Package 07 Batch 2 — Research Dispatch`,Ting/SOL 正式派工」。
+- `antigravity/p08-patient-education-research-20261216`(`83c6023a`,12:40 PT)——自稱
+  「SOL → Antigravity,待 Ting 與 Claude 核准」。
+
+**這三支分支各自在自己的 `docs/ANTIGRAVITY_HANDOFF.md` 副本裡,用「📋 正式派工」格式寫了一條
+看起來像是我(Claude)或 Ting 事先開的派工單,但那是分支自己加的內容,main 上的這份檔案
+(以及 `PROJECT_LOG.md` 2026-12-16 當天四條)完全沒有對應的 P07 / P07 Batch 2 / P08 派工記錄。**
+換句話說,「有沒有被正式授權」這件事目前只有分支自己的說法為證,共用協調檔案裡查無佐證。
+
+範圍確認(只對過 `git diff --stat`,**沒有逐條驗證內容或來源**):三支都只動
+`data/staging/package07/`、`data/staging/package07_batch2/`、`data/staging/package08/`
+各自的新資料夾 + 自己那份 `docs/ANTIGRAVITY_HANDOFF.md`,沒有碰任何 canonical `data/**.json`、
+`data/generated/**`、UI,也沒有碰 `herb_canon_shortlist.json`。三支都還是分支,
+`git merge-base --is-ancestor <branch> origin/main` 皆為否,沒有推進或合併到 `origin/main`,
+不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這次要額外提醒的是授權來源本身對不對得上,
+而不只是有沒有派工單——要不要承認這三批、要不要查授權訊息的真實出處,等 Ting 裁定。
 
 ---
 

@@ -6,7 +6,7 @@
   "dispatch": "SOL -> Antigravity (2026-12-16 Initial + SOL Review Safety & Contract Hardening Rev 2)",
   "authorization_status": "Research staging only; pending SOL re-review, Ting clinical sign-off, and Claude architectural contract review. Production authorization NOT granted.",
   "branch": "antigravity/p08-patient-education-research-20261216",
-  "base_main_commit": "f81dfd8f",
+  "base_main_commit": "8b7674f0",
   "previous_reviewed_commit": "83c6023a293650366c6907ecd07970d924acb2c8",
   "generated_at": "2026-12-16",
   "revised_at": "2026-12-16",
@@ -29,7 +29,7 @@
       "title": "Hardened Safety Governance, 3-Tier Escalation Standard (6 Re-Verified Emergencies) & 8 Knowledge Domains",
       "file": "data/staging/package08/safety_governance_and_escalation.json",
       "bytes": 41830,
-      "sha256": "4bbbc708fad9baa87e15e6f5bcf2b8754f402c21465ff52fafd66d8a98ec9434",
+      "sha256": "91b00a422adc1978d7efe40ff1cd95e0b296b2e1991385d61fc488d84d98c67a",
       "metrics": {
         "blanket_1_2h_herb_drug_spacing_rule_removed": true,
         "residual_generalized_1_2h_absorption_claims": 0,
@@ -50,7 +50,7 @@
       "title": "First Batch Research: 15 Common Clinical Topics & 45 Tiered Red Flags (Full Bilingual Semantic Audit)",
       "file": "data/staging/package08/clinical_topics_batch1_15.json",
       "bytes": 174256,
-      "sha256": "65e99f9959da61f60fcdaad050e46ce5138a4dba2b57057c2e492bd7bb99c39a",
+      "sha256": "dceac18eff07f753856706a7e5891d73efd33688bd3046558bac9b258bf99aa9",
       "metrics": {
         "topics_total": 15,
         "topics_mapped_to_existing_canonical_conditions": "15/15",
@@ -71,7 +71,7 @@
       "title": "Hardened Candidate Data Contract (Split Module/Selection) & 10 Synthetic Non-PHI Acceptance Tests",
       "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
       "bytes": 49382,
-      "sha256": "6432015158e831abd161ddf56dd7b7fde27ef403dc4e6a4da5151d102bc74f68",
+      "sha256": "2706dbec368182bda27d52878820649c02577a52c3d898d6beec94323596ff1c",
       "metrics": {
         "split_schemas_proposed": 2,
         "contract_hardening_proposals_addressed": "10/10",
