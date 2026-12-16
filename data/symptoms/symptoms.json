@@ -15741,7 +15741,7 @@
         "Cleveland Clinic, \"Bell's Palsy\", https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11",
         "American Stroke Association B.E. F.A.S.T. materials — corroborated via indexed search excerpts of https://www.stroke.org/en/help-and-support/resource-library/be-fast-materials/be-fast-infographic (direct fetch blocked, HTTP 403); not independently confirmed by direct page render",
         "CDC, \"Signs and Symptoms of Stroke\", https://www.cdc.gov/stroke/signs-symptoms/index.html (Signs and symptoms / Emergency help, verified 2026-12-16 — biomedical emergency guidance; does not validate traditional TCM pattern labels)",
-        "Wongwandee M, Hongdusit K, Neurol Int 2025, https://pubmed.ncbi.nlm.nih.gov/39852776/ (abstract and discussion, verified 2026-12-16 — single-center cross-sectional evidence against relying on forehead involvement alone to exclude stroke)"
+        "Wongwandee M, Hongdusit K, Neurol Int. 2025;17(1):12 (doi:10.3390/neurolint17010012), https://pubmed.ncbi.nlm.nih.gov/39852776/ (abstract and discussion, verified 2026-12-16 — single-center cross-sectional evidence against relying on forehead involvement alone to exclude stroke)"
       ],
       "safety_flags": [
         "neurologic_red_flags"
@@ -15769,11 +15769,14 @@
         "American Stroke Association B.E. F.A.S.T. materials — sourced via search index, direct fetch blocked (2026-08-11), needs manual verification",
         "中醫內科學 面癱／中風辨證內容",
         "CDC, Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html; Signs and symptoms / Emergency help, verified 2026-12-16)",
-        "Wongwandee M, Hongdusit K. Neurol Int. 2025;17(1):11 (https://pubmed.ncbi.nlm.nih.gov/39852776/; abstract and discussion, verified 2026-12-16; single-center cross-sectional study, forehead sparing does not reliably exclude stroke)",
+        "Wongwandee M, Hongdusit K. Neurol Int. 2025;17(1):12 (doi:10.3390/neurolint17010012) (https://pubmed.ncbi.nlm.nih.gov/39852776/; abstract and discussion, verified 2026-12-16; single-center cross-sectional study, forehead sparing does not reliably exclude stroke)",
         "AAO-HNS Clinical Practice Guideline: Bell's Palsy Update reference (https://www.entnet.org/resource/cpg-bells-palsy-update/; supplemental follow-up reference, verified 2026-12-16)"
       ],
       "field_sources": {
-        "red_flags_zh/en": "Cleveland Clinic Bell's Palsy (directly fetched) + ASA B.E. F.A.S.T. (search-index sourced only, flagged, 2026-08-11)"
+        "red_flags_zh/en": "Cleveland Clinic Bell's Palsy (directly fetched) + ASA B.E. F.A.S.T. (search-index sourced only, flagged, 2026-08-11)",
+        "definition_zh/en": "CDC Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html; Signs and symptoms / Emergency help, verified 2026-12-16) + Wongwandee M, Hongdusit K. Neurol Int. 2025;17(1):12 (https://pubmed.ncbi.nlm.nih.gov/39852776/; abstract & discussion, single-center cross-sectional evidence against forehead-only stroke exclusion)",
+        "inquiry_zh/en": "inquiry[0] (Location/部位): CDC Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html) + Wongwandee & Hongdusit, Neurol Int. 2025;17(1):12 (https://pubmed.ncbi.nlm.nih.gov/39852776/); inquiry[1..2] retained from existing draft (Cleveland Clinic Bell's Palsy + 中醫內科學)",
+        "differentiation_zh/en": "Biomedical emergency triage guardrails (911 / no stroke exclusion by forehead movement alone): CDC (https://www.cdc.gov/stroke/signs-symptoms/index.html) + Wongwandee & Hongdusit, Neurol Int. 2025;17(1):12 (https://pubmed.ncbi.nlm.nih.gov/39852776/). Traditional TCM pattern directions (pattern.wind_external, pattern.liver_wind): retained from existing 中醫內科學 面癱／中風辨證內容 as traditional learning concepts, not validated by the biomedical sources."
       },
       "source_type": "source_assisted_draft_pending_ting_verification",
       "review_status": "draft",
