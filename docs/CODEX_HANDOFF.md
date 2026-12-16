@@ -1,3 +1,9 @@
+## 2026-12-15 — Pharmacology cards and self-test
+
+```json
+{"branch":"codex/pharm-recall","pr":137,"main_base":"f2324def","workspace":"#ws/pharm","new_draft_ids":["drug.oxycodone","drug.insulin_glargine"],"card_count":61,"in_scope":51,"scope":85,"browser_checks":144,"production_data_writes":0,"claude_handoff":"docs/AI_TEAM_HANDOFF.md","pending_drug_ids":[],"pending_human_review":true}
+```
+
 ## 2026-12-15 — Pharmacology study entry and Claude handoff
 
 ```json

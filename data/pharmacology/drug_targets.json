@@ -402,6 +402,54 @@
         ]
       },
       "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.mu_opioid_receptor",
+      "name_en": "μ-opioid receptor",
+      "name_zh": "μ 鴉片受體",
+      "field_sources": {
+        "location_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "location_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "mechanism_note_en": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ],
+        "mechanism_note_zh": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#MECHANISM_OF_ACTION"
+        ]
+      },
+      "review_status": "draft",
+      "location_en": "Central nervous system",
+      "location_zh": "中樞神經系統",
+      "mechanism_note_en": "Oxycodone preferentially activates μ receptors. Other opioid receptors can also bind it at higher doses.",
+      "mechanism_note_zh": "羥考酮對 μ 受體具相對選擇性，高劑量時也會結合其他鴉片受體。"
+    },
+    {
+      "id": "drugtarget.insulin_receptor",
+      "name_en": "Insulin receptor",
+      "name_zh": "胰島素受體",
+      "field_sources": {
+        "location_en": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION"
+        ],
+        "location_zh": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#MECHANISM_OF_ACTION"
+        ],
+        "mechanism_note_en": [
+          "https://www.ema.europa.eu/en/documents/product-information/lantus-epar-product-information_en.pdf#page=9"
+        ],
+        "mechanism_note_zh": [
+          "https://www.ema.europa.eu/en/documents/product-information/lantus-epar-product-information_en.pdf#page=9"
+        ]
+      },
+      "review_status": "draft",
+      "location_en": "Skeletal muscle, adipose tissue and liver",
+      "location_zh": "骨骼肌、脂肪組織與肝臟",
+      "mechanism_note_en": "Glargine and its metabolites M1 and M2 bind the human insulin receptor with affinity similar to human insulin in vitro.",
+      "mechanism_note_zh": "體外研究顯示，甘精胰島素及其代謝物 M1、M2 對人類胰島素受體的親和力與人類胰島素相近。"
     }
   ]
 }
