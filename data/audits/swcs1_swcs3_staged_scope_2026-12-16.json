@@ -1,0 +1,423 @@
+{
+  "schema_note": "Review-only staging ledger for SOL SWCS 1-3 Knowledge Supply Pack (2026-12-16). Does NOT modify schema, does NOT invent swcs1_lab#N or swcs3_lab#N in clinical_exams.json (strict D38 §10 compliance).",
+  "generated_at": "2026-12-16",
+  "base_main_commit": "6da5c167",
+  "author_agent": "Antigravity",
+  "review_status": "draft_staging_pending_claude_sol_review",
+  "d38_exam_scope_status": {
+    "active_approved_scope": "SWCS2 Lab Official 50 (swcs2_lab#1 through swcs2_lab#50)",
+    "swcs2_official_50_coverage": {
+      "baseline_on_main": "9/50",
+      "built_on_branch": "antigravity/p05-swcs2-exams-50-20261216",
+      "commit_sha": "d5e93161644e70e3654029b3902918e8f301ac40",
+      "current_coverage": "50/50",
+      "remaining": []
+    },
+    "swcs1_and_swcs3_exam_refs": "STAGED_ONLY — not written to data/exams/clinical_exams.json pending explicit D38 scope & curriculum_refs approval by Ting/Claude"
+  },
+  "swcs1_clinical_foundations_staged": {
+    "course_code": "AM5300",
+    "syllabus_status": "source_informed_not_complete_official_syllabus",
+    "total_curriculum_denominator": "UNKNOWN_UNTIL_CONFIRMED",
+    "lab_task_groups_staged_for_d38_review": [
+      {
+        "group": "Vitals",
+        "skills": [
+          "Blood pressure",
+          "Temperature",
+          "Pulse",
+          "Respiration"
+        ],
+        "canonical_links": [
+          "cond.hypertension",
+          "cond.hypotension"
+        ],
+        "safety_caveat": "Single incidental BP reading is not diagnostic; cuff size and positioning required."
+      },
+      {
+        "group": "Head",
+        "skills": [
+          "Hair inspection/palpation",
+          "Scalp/skull inspection/palpation"
+        ],
+        "canonical_links": [
+          "cond.alopecia"
+        ],
+        "safety_caveat": "Distinguish observation from diagnosis; trauma red flags take priority."
+      },
+      {
+        "group": "Eyes 1",
+        "skills": [
+          "Conjunctiva/sclera",
+          "Extraocular movements"
+        ],
+        "canonical_links": [
+          "cond.conjunctivitis",
+          "cond.acute_angle_closure_glaucoma",
+          "cond.retinal_detachment"
+        ],
+        "safety_caveat": "Painful red eye or acute vision loss requires immediate eye/emergency assessment; sudden vision loss is not synonymous with retinal detachment alone."
+      },
+      {
+        "group": "Eyes 2",
+        "skills": [
+          "Corneal light reflection",
+          "Pupil light response",
+          "Eclipse sign"
+        ],
+        "canonical_links": [
+          "cond.acute_angle_closure_glaucoma"
+        ],
+        "safety_caveat": "Eclipse sign is a historical anterior-chamber screening maneuver and does not establish or exclude angle-closure glaucoma."
+      },
+      {
+        "group": "Neck",
+        "skills": [
+          "Thyroid palpation",
+          "Cervical lymph nodes"
+        ],
+        "canonical_links": [
+          "cond.hypothyroidism",
+          "cond.hyperthyroidism"
+        ],
+        "safety_caveat": "Hard, fixed, nontender, or supraclavicular lymphadenopathy warrants urgent medical evaluation."
+      },
+      {
+        "group": "Ears 1",
+        "skills": [
+          "External ear/mastoid palpation",
+          "Canal inspection"
+        ],
+        "canonical_links": [
+          "cond.otitis_media"
+        ],
+        "safety_caveat": "Mastoid tenderness/erythema with fever signals possible mastoiditis."
+      },
+      {
+        "group": "Ears 2",
+        "skills": [
+          "Tympanic membrane",
+          "Gross hearing"
+        ],
+        "canonical_links": [
+          "cond.otitis_media",
+          "cond.hearing_loss"
+        ],
+        "safety_caveat": "Bedside hearing screens cannot replace formal audiometry; sudden SNHL (<72h) is urgent."
+      },
+      {
+        "group": "Nose",
+        "skills": [
+          "Nose/septum inspection",
+          "Sinus palpation"
+        ],
+        "canonical_links": [
+          "cond.allergic_rhinitis",
+          "cond.acute_bacterial_sinusitis"
+        ],
+        "safety_caveat": "Sinus transillumination and palpation have limited diagnostic accuracy."
+      },
+      {
+        "group": "Mouth/throat",
+        "skills": [
+          "Tongue/uvula/palate",
+          "Oropharynx/tonsils"
+        ],
+        "canonical_links": [
+          "cond.acute_pharyngitis",
+          "cond.aphthous_ulcers",
+          "cond.globus_pharyngitis"
+        ],
+        "safety_caveat": "Airway compromise signs take priority over routine exam; visual exam alone cannot confirm Group A Strep without microbiologic testing (S03)."
+      },
+      {
+        "group": "Lungs 1",
+        "skills": [
+          "Breathing/skin/nails observation",
+          "Tactile fremitus"
+        ],
+        "canonical_links": [
+          "cond.asthma",
+          "cond.copd",
+          "cond.pneumonia"
+        ],
+        "safety_caveat": "Symptoms and bedside signs alone do not establish airflow obstruction or distinguish asthma vs COPD (S05/S06)."
+      },
+      {
+        "group": "Lungs 2",
+        "skills": [
+          "Percussion",
+          "Auscultation"
+        ],
+        "canonical_links": [
+          "cond.pneumonia",
+          "cond.asthma",
+          "cond.copd"
+        ],
+        "safety_caveat": "Normal auscultation does not exclude pulmonary embolism or early pneumonia."
+      },
+      {
+        "group": "Cardiovascular 1",
+        "skills": [
+          "Heart auscultation (6 course locations)",
+          "Carotid bruit"
+        ],
+        "canonical_links": [
+          "cond.heart_failure",
+          "cond.palpitations"
+        ],
+        "safety_caveat": "Carotid bruit is neither sensitive nor specific enough to diagnose or exclude significant stenosis."
+      },
+      {
+        "group": "Cardiovascular 2",
+        "skills": [
+          "Abdominal aortic width assessment",
+          "PT/DP pulses"
+        ],
+        "canonical_links": [
+          "cond.peripheral_arterial_disease"
+        ],
+        "safety_caveat": "Abdominal palpation does not exclude AAA; avoid vigorous palpation when AAA is suspected."
+      },
+      {
+        "group": "Cardiovascular 3",
+        "skills": [
+          "Lower extremity pitting edema",
+          "Bilateral calf circumference"
+        ],
+        "canonical_links": [
+          "cond.heart_failure",
+          "cond.chronic_venous_insufficiency",
+          "cond.deep_vein_thrombosis"
+        ],
+        "safety_caveat": "Calf circumference and Homan sign alone cannot diagnose or rule out DVT."
+      },
+      {
+        "group": "Dermatology",
+        "skills": [
+          "Morphological description",
+          "Differential from images"
+        ],
+        "canonical_links": [
+          "cond.eczema",
+          "cond.psoriasis",
+          "cond.urticaria",
+          "cond.cellulitis",
+          "cond.herpes_zoster"
+        ],
+        "safety_caveat": "Suspected SJS/TEN (mucosal involvement, skin sloughing), angioedema/airway edema, or melanoma features require urgent referral."
+      }
+    ]
+  },
+  "swcs2_neuro_msk_crosswalk_status": {
+    "course_code": "AM6301",
+    "official_lab_denominator": 50,
+    "derived_lecture_1_to_8_concepts_denominator": 73,
+    "missing_lectures": [
+      "Lecture 9",
+      "Lecture 10"
+    ],
+    "pr119_untouched_overlap_guard": [
+      "cond.trigger_finger",
+      "cond.patellofemoral_pain",
+      "cond.plantar_fasciitis",
+      "cond.tmd"
+    ],
+    "already_deepened_in_p05_commit_abd28a2b": [
+      "cond.bells_palsy",
+      "cond.de_quervain",
+      "cond.ankle_sprain",
+      "cond.myofascial_pain",
+      "cond.myasthenia_gravis",
+      "cond.guillain_barre_syndrome",
+      "cond.cauda_equina_syndrome",
+      "cond.cervicogenic_headache",
+      "cond.lumbar_disc_herniation"
+    ],
+    "missing_canonical_condition_candidates_pending_scope_approval": [
+      "acute_meningitis (no cond.meningitis record on main 6da5c167)",
+      "morton_neuroma (no cond.morton_neuroma record on main 6da5c167; exam.mortons_test built with empty supports_condition_ids)",
+      "acute_coronary_syndrome (no cond.acute_coronary_syndrome record on main 6da5c167)"
+    ]
+  },
+  "swcs3_provisional_systemic_medicine_staged": {
+    "course_code": "AM6302",
+    "status": "PROVISIONAL_PUBLIC_SOURCE_SUPPLEMENT_ONLY_NOT_OFFICIAL_SYLLABUS",
+    "total_curriculum_denominator": "UNKNOWN_UNTIL_OFFICIAL_SYLLABUS_OBTAINED",
+    "lab_bridge_families_staged_pending_schema_approval": [
+      "CBC",
+      "Iron studies",
+      "BMP/CMP",
+      "Liver",
+      "Renal",
+      "Endocrine",
+      "Inflammatory",
+      "Cardiac/coag",
+      "Reproductive"
+    ],
+    "lab_governance_rules": [
+      "Distinguish reference interval vs diagnostic threshold vs treatment target vs critical value vs referral threshold.",
+      "No invented numeric reference ranges or automatic diagnoses.",
+      "No routine INR monitoring for DOACs (apixaban, rivaroxaban, dabigatran); INR monitoring applies to warfarin.",
+      "No legacy FDA pregnancy letter categories (A/B/C/D/X); use current SPL narrative PLLR labeling (S17)."
+    ]
+  },
+  "swcs1_swcs3_batch1_applied_empty_cards": [
+    "cond.hypothyroidism",
+    "cond.hyperthyroidism",
+    "cond.hypotension",
+    "cond.palpitations",
+    "cond.hearing_loss",
+    "cond.aphthous_ulcers",
+    "cond.globus_pharyngitis",
+    "cond.chronic_diarrhea",
+    "cond.nausea_vomiting",
+    "cond.insulin_resistance"
+  ],
+  "canonical_review_candidates_not_overwritten": [
+    {
+      "id": "cond.hypertension",
+      "field": "western_pathology_en / western_pathology_zh",
+      "current_text_excerpt": "systolic ≥140 mmHg and/or diastolic ≥90 mmHg",
+      "proposed_direction": "Align with AHA/ACC adult classification (Stage 1: SBP 130–139 or DBP 80–89 mmHg; Stage 2: ≥140/90 mmHg; requiring repeated standardized measurements, not a single incidental reading) while clarifying WHO/international threshold context if desired.",
+      "source_key": "S01",
+      "status": "pending_sol_claude_authorization_no_overwrite_performed"
+    },
+    {
+      "ids": [
+        "cond.retinal_detachment",
+        "cond.acute_angle_closure_glaucoma",
+        "cond.pneumonia",
+        "cond.pyelonephritis",
+        "cond.appendicitis",
+        "cond.otitis_media",
+        "cond.acute_bacterial_sinusitis"
+      ],
+      "issue": "Populated western_context/sources exist (NEI, NHLBI, NIDDK, MedlinePlus), but field_sources object is empty ({}) and western_pathology_en is 1 sentence (85–130 chars). Queued for Batch 2 field-level provenance alignment.",
+      "status": "queued_batch_2"
+    }
+  ],
+  "public_source_registry_live_audit_20261216": {
+    "verified_http_200_direct": [
+      {
+        "key": "S04",
+        "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment",
+        "status": 200,
+        "title": "Retinal Detachment | National Eye Institute"
+      },
+      {
+        "key": "S12",
+        "url": "https://www.niddk.nih.gov/health-information/",
+        "status": 200,
+        "title": "Health Information - NIDDK"
+      },
+      {
+        "key": "S13",
+        "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+        "status": 200,
+        "title": "How to Understand Your Lab Results: MedlinePlus Medical Test"
+      },
+      {
+        "key": "S16",
+        "url": "https://www.nhlbi.nih.gov/health/anemia/diagnosis",
+        "status": 200,
+        "title": "Anemia - Diagnosis | NHLBI, NIH"
+      },
+      {
+        "key": "S17",
+        "url": "https://www.fda.gov/drugs/labeling-information-drug-products/questions-and-answers-pregnancy-and-lactation-labeling-rule",
+        "status": 200,
+        "title": "Questions and Answers on the Pregnancy and Lactation Labeling Rule | FDA"
+      },
+      {
+        "key": "BATCH1_NIDDK_HYPO",
+        "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_NIDDK_HYPER",
+        "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hyperthyroidism",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_NHLBI_LOWBP",
+        "url": "https://www.nhlbi.nih.gov/health/low-blood-pressure",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_NHLBI_ARRHYTH",
+        "url": "https://www.nhlbi.nih.gov/health/arrhythmias",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_MPLUS_PALP",
+        "url": "https://medlineplus.gov/ency/article/003081.htm",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_NIDCD_SSHL",
+        "url": "https://www.nidcd.nih.gov/health/sudden-deafness",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_NIDCD_AGE",
+        "url": "https://www.nidcd.nih.gov/health/age-related-hearing-loss",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_MPLUS_CANKER",
+        "url": "https://medlineplus.gov/cankersores.html",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_MPLUS_THROAT",
+        "url": "https://medlineplus.gov/sorethroat.html",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_NIDDK_DIARR",
+        "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/diarrhea/symptoms-causes",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_MPLUS_NV",
+        "url": "https://medlineplus.gov/nauseaandvomiting.html",
+        "status": 200
+      },
+      {
+        "key": "BATCH1_NIDDK_IR",
+        "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+        "status": 200
+      }
+    ],
+    "http_403_waf_in_headless_fetch_requires_browser_or_alt_check": [
+      {
+        "key": "S01",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure-readings",
+        "status": 403
+      },
+      {
+        "key": "S02",
+        "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+        "status": 403,
+        "note": "Previously verified via browser/web search on 2026-12-16; Akamai WAF blocks bare Node HTTPS client."
+      },
+      {
+        "key": "S03",
+        "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+        "status": 403
+      },
+      {
+        "key": "S07",
+        "url": "https://www.cdc.gov/meningococcal/symptoms/index.html",
+        "status": 403
+      }
+    ],
+    "copyright_or_license_restricted_link_only_no_table_copying": [
+      "S05 (GINA 2026)",
+      "S06 (GOLD 2026)",
+      "S14 (ADA 2026 Standards of Care)",
+      "S15 (KDIGO 2024 CKD Guideline)"
+    ]
+  }
+}
