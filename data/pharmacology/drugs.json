@@ -9036,6 +9036,514 @@
           ]
         }
       ]
+    },
+    {
+      "id": "drug.valsartan",
+      "name_en": "Valsartan",
+      "name_zh": "纈沙坦",
+      "drugclass_id": "drugclass.arbs",
+      "drugtarget_id": "drugtarget.at1_receptor",
+      "drugsystem_ids": [
+        "drugsystem.cardiovascular_renal"
+      ],
+      "rxnorm_rxcui": "69749",
+      "verification_status": "machine_metadata_verified",
+      "dailymed_setid": "5ddba454-f3e6-43c2-a7a6-58365d297213",
+      "dailymed_label_title": "DIOVAN (VALSARTAN) TABLET [NOVARTIS PHARMACEUTICALS CORPORATION]",
+      "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5ddba454-f3e6-43c2-a7a6-58365d297213",
+      "dailymed_url_kind": "verified_exact",
+      "board_priority": "high",
+      "review_status": "draft",
+      "authored_by": "SOL",
+      "updated_at": "2026-12-16",
+      "brand_names_en": [
+        "Diovan"
+      ],
+      "mechanism_en": "Selectively antagonizes the angiotensin II AT1 receptor, limiting vasoconstriction and aldosterone release.",
+      "mechanism_zh": "選擇性阻斷血管張力素 II 的 AT1 受體，減少血管收縮與醛固酮釋放。",
+      "indications_en": [
+        "Hypertension",
+        "Reduction of heart failure hospitalization in adults",
+        "Reduction of cardiovascular mortality after MI in clinically stable adults with left ventricular dysfunction or failure"
+      ],
+      "indications_zh": [
+        "高血壓",
+        "降低成人心衰竭住院風險",
+        "降低心肌梗塞後病況穩定且有左心室功能障礙或衰竭成人的心血管死亡風險"
+      ],
+      "contraindications_en": [
+        "Hypersensitivity to ingredients",
+        "Combined use with aliskiren in diabetes"
+      ],
+      "contraindications_zh": [
+        "對成分過敏",
+        "糖尿病患者合用 aliskiren"
+      ],
+      "boxed_warning_en": "Fetal toxicity; pregnancy requires prompt prescriber action to discontinue and arrange alternative care.",
+      "boxed_warning_zh": "胎兒毒性；發現懷孕須立即由處方醫師處理停藥及替代治療。",
+      "warnings_en": [
+        "Hypotension",
+        "Renal dysfunction and elevated potassium in susceptible patients"
+      ],
+      "warnings_zh": [
+        "低血壓",
+        "易感患者可能出現腎功能異常及血鉀升高"
+      ],
+      "adverse_effects_en": [
+        "Dizziness",
+        "Headache",
+        "Fatigue"
+      ],
+      "adverse_effects_zh": [
+        "頭暈",
+        "頭痛",
+        "疲倦"
+      ],
+      "drug_interactions_en": [
+        "Potassium supplements or potassium-sparing drugs: hyperkalemia risk",
+        "NSAIDs: renal risk and reduced blood pressure response",
+        "Lithium: increased toxicity risk",
+        "Dual RAS blockade: hypotension, hyperkalemia and renal injury"
+      ],
+      "drug_interactions_zh": [
+        "鉀補充劑或保鉀藥：高血鉀風險",
+        "NSAIDs：腎損傷風險及降壓效果下降",
+        "鋰鹽：毒性風險增加",
+        "雙重 RAS 阻斷：低血壓、高血鉀及腎損傷"
+      ],
+      "field_sources": {
+        "rxnorm_rxcui": [
+          "https://rxnav.nlm.nih.gov/REST/rxcui/69749/properties.json"
+        ],
+        "mechanism_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#MECHANISM_OF_ACTION"
+        ],
+        "mechanism_zh": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#MECHANISM_OF_ACTION"
+        ],
+        "indications_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#INDICATIONS_AND_USAGE"
+        ],
+        "indications_zh": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#INDICATIONS_AND_USAGE"
+        ],
+        "contraindications_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#CONTRAINDICATIONS"
+        ],
+        "contraindications_zh": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#CONTRAINDICATIONS"
+        ],
+        "boxed_warning_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#BOXED_WARNING"
+        ],
+        "boxed_warning_zh": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#BOXED_WARNING"
+        ],
+        "warnings_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "warnings_zh": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "adverse_effects_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#ADVERSE_REACTIONS"
+        ],
+        "adverse_effects_zh": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#ADVERSE_REACTIONS"
+        ],
+        "drug_interactions_en": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#DRUG_INTERACTIONS"
+        ],
+        "drug_interactions_zh": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#DRUG_INTERACTIONS"
+        ]
+      }
+    },
+    {
+      "id": "drug.simvastatin",
+      "name_en": "Simvastatin",
+      "name_zh": "辛伐他汀",
+      "drugclass_id": "drugclass.statins",
+      "drugtarget_id": "drugtarget.hmg_coa_reductase",
+      "drugsystem_ids": [
+        "drugsystem.cardiovascular_renal"
+      ],
+      "rxnorm_rxcui": "36567",
+      "verification_status": "machine_metadata_verified",
+      "dailymed_setid": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+      "dailymed_label_title": "ZOCOR (SIMVASTATIN) TABLET, FILM COATED [ORGANON LLC]",
+      "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+      "dailymed_url_kind": "verified_exact",
+      "board_priority": "high",
+      "review_status": "draft",
+      "authored_by": "SOL",
+      "updated_at": "2026-12-16",
+      "brand_names_en": [
+        "Zocor"
+      ],
+      "mechanism_en": "A prodrug whose active acid inhibits HMG-CoA reductase, increasing hepatic LDL clearance.",
+      "mechanism_zh": "前驅藥，活性酸型抑制 HMG-CoA 還原酶，增加肝臟清除 LDL。",
+      "indications_en": [
+        "LDL reduction in indicated lipid disorders",
+        "Cardiovascular event risk reduction in eligible high-risk adults",
+        "Selected hypertriglyceridemia and dysbetalipoproteinemia"
+      ],
+      "indications_zh": [
+        "適應症範圍內的血脂異常患者降低 LDL",
+        "符合條件的高風險成人降低心血管事件風險",
+        "特定高三酸甘油酯血症及異常β脂蛋白血症"
+      ],
+      "contraindications_en": [
+        "Strong CYP3A4 inhibitors",
+        "Cyclosporine, danazol or gemfibrozil coadministration",
+        "Acute liver failure or decompensated cirrhosis",
+        "Hypersensitivity"
+      ],
+      "contraindications_zh": [
+        "合用強效 CYP3A4 抑制劑",
+        "合用環孢素、danazol 或吉非貝齊",
+        "急性肝衰竭或失代償性肝硬化",
+        "過敏"
+      ],
+      "warnings_en": [
+        "Myopathy and rhabdomyolysis",
+        "Immune-mediated necrotizing myopathy",
+        "Hepatic injury"
+      ],
+      "warnings_zh": [
+        "肌病及橫紋肌溶解",
+        "免疫介導壞死性肌病",
+        "肝損傷"
+      ],
+      "adverse_effects_en": [
+        "Headache",
+        "Constipation",
+        "Nausea",
+        "Abdominal discomfort",
+        "Upper respiratory infection"
+      ],
+      "adverse_effects_zh": [
+        "頭痛",
+        "便秘",
+        "噁心",
+        "腹部不適",
+        "上呼吸道感染"
+      ],
+      "drug_interactions_en": [
+        "Strong CYP3A4 inhibitors and gemfibrozil increase myotoxicity risk and are contraindicated",
+        "Grapefruit juice can increase exposure and muscle toxicity risk",
+        "Coumarin anticoagulants require INR monitoring during initiation or adjustment"
+      ],
+      "drug_interactions_zh": [
+        "強效 CYP3A4 抑制劑與吉非貝齊增加肌毒性風險，屬禁忌合用",
+        "葡萄柚汁可增加暴露量與肌毒性風險",
+        "開始或調整藥物時，合用香豆素類抗凝血藥需監測 INR"
+      ],
+      "field_sources": {
+        "rxnorm_rxcui": [
+          "https://rxnav.nlm.nih.gov/REST/rxcui/36567/properties.json"
+        ],
+        "mechanism_en": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#MECHANISM_OF_ACTION",
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#PHARMACODYNAMICS"
+        ],
+        "mechanism_zh": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#MECHANISM_OF_ACTION",
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#PHARMACODYNAMICS"
+        ],
+        "indications_en": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#INDICATIONS_AND_USAGE"
+        ],
+        "indications_zh": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#INDICATIONS_AND_USAGE"
+        ],
+        "contraindications_en": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#CONTRAINDICATIONS"
+        ],
+        "contraindications_zh": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#CONTRAINDICATIONS"
+        ],
+        "warnings_en": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "warnings_zh": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "adverse_effects_en": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#ADVERSE_REACTIONS"
+        ],
+        "adverse_effects_zh": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#ADVERSE_REACTIONS"
+        ],
+        "drug_interactions_en": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#DRUG_INTERACTIONS"
+        ],
+        "drug_interactions_zh": [
+          "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9#DRUG_INTERACTIONS"
+        ]
+      }
+    },
+    {
+      "id": "drug.fluoxetine",
+      "name_en": "Fluoxetine",
+      "name_zh": "氟西汀",
+      "drugclass_id": "drugclass.ssris",
+      "drugtarget_id": "drugtarget.serotonin_transporter",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system"
+      ],
+      "rxnorm_rxcui": "4493",
+      "verification_status": "machine_metadata_verified",
+      "dailymed_setid": "c88f33ed-6dfb-4c5e-bc01-d8e36dd97299",
+      "dailymed_label_title": "PROZAC (FLUOXETINE HYDROCHLORIDE) CAPSULE [DISTA PRODUCTS COMPANY]",
+      "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c88f33ed-6dfb-4c5e-bc01-d8e36dd97299",
+      "dailymed_url_kind": "verified_exact",
+      "board_priority": "high",
+      "review_status": "draft",
+      "authored_by": "SOL",
+      "updated_at": "2026-12-16",
+      "brand_names_en": [
+        "Prozac"
+      ],
+      "mechanism_en": "Its therapeutic mechanism is presumed to involve inhibition of neuronal serotonin reuptake in the CNS.",
+      "mechanism_zh": "治療機轉推測與抑制中樞神經元血清素再攝取有關。",
+      "indications_en": [
+        "Major depressive disorder",
+        "Obsessive-compulsive disorder",
+        "Bulimia nervosa",
+        "Panic disorder"
+      ],
+      "indications_zh": [
+        "重鬱症",
+        "強迫症",
+        "神經性暴食症",
+        "恐慌症"
+      ],
+      "contraindications_en": [
+        "Psychiatric MAOIs and specified washout periods; initiation during linezolid or IV methylene blue treatment",
+        "Pimozide or thioridazine; label-specific washout applies"
+      ],
+      "contraindications_zh": [
+        "精神科 MAOI 及仿單規定的洗脫期間；正在使用 linezolid 或靜脈亞甲藍時不得開始本藥",
+        "pimozide 或 thioridazine；依仿單規定洗脫期"
+      ],
+      "boxed_warning_en": "Antidepressants increase suicidal thinking or behavior risk in children, adolescents and young adults; monitor worsening and emerging symptoms.",
+      "boxed_warning_zh": "抗憂鬱藥增加兒童、青少年及年輕成人自殺意念或行為的風險；監測病情惡化及新出現症狀。",
+      "warnings_en": [
+        "Serotonin syndrome",
+        "Mania or hypomania activation",
+        "Bleeding",
+        "Hyponatremia",
+        "QT prolongation"
+      ],
+      "warnings_zh": [
+        "血清素症候群",
+        "誘發躁期或輕躁期",
+        "出血",
+        "低血鈉",
+        "QT 間期延長"
+      ],
+      "adverse_effects_en": [
+        "Nausea",
+        "Insomnia",
+        "Tremor",
+        "Sweating",
+        "Sexual dysfunction"
+      ],
+      "adverse_effects_zh": [
+        "噁心",
+        "失眠",
+        "顫抖",
+        "出汗",
+        "性功能障礙"
+      ],
+      "drug_interactions_en": [
+        "MAOIs: serotonin syndrome risk",
+        "NSAIDs or anticoagulants: increased bleeding risk",
+        "CYP2D6 substrates: altered exposure; tricyclics may require monitoring"
+      ],
+      "drug_interactions_zh": [
+        "MAOI：血清素症候群風險",
+        "NSAIDs 或抗凝血藥：出血風險增加",
+        "CYP2D6 受質：暴露量改變；三環抗憂鬱藥可能需監測"
+      ],
+      "field_sources": {
+        "rxnorm_rxcui": [
+          "https://rxnav.nlm.nih.gov/REST/rxcui/4493/properties.json"
+        ],
+        "mechanism_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#MECHANISM_OF_ACTION"
+        ],
+        "mechanism_zh": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#MECHANISM_OF_ACTION"
+        ],
+        "indications_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#INDICATIONS_AND_USAGE"
+        ],
+        "indications_zh": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#INDICATIONS_AND_USAGE"
+        ],
+        "contraindications_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#CONTRAINDICATIONS"
+        ],
+        "contraindications_zh": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#CONTRAINDICATIONS"
+        ],
+        "boxed_warning_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#BOXED_WARNING"
+        ],
+        "boxed_warning_zh": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#BOXED_WARNING"
+        ],
+        "warnings_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "warnings_zh": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "adverse_effects_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#ADVERSE_REACTIONS"
+        ],
+        "adverse_effects_zh": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#ADVERSE_REACTIONS"
+        ],
+        "drug_interactions_en": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#DRUG_INTERACTIONS",
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "drug_interactions_zh": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#DRUG_INTERACTIONS",
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
+        ]
+      }
+    },
+    {
+      "id": "drug.diclofenac",
+      "name_en": "Diclofenac",
+      "name_zh": "雙氯芬酸",
+      "drugclass_id": "drugclass.nsaids_nonselective",
+      "drugtarget_id": "drugtarget.cox1",
+      "drugsystem_ids": [
+        "drugsystem.musculoskeletal_pain"
+      ],
+      "rxnorm_rxcui": "3355",
+      "verification_status": "machine_metadata_verified",
+      "dailymed_setid": "363764a0-e0a8-3e3f-e063-6294a90ad672",
+      "dailymed_label_title": "DICLOFENAC SODIUM DELAYED RELEASE (DICLOFENAC SODIUM) TABLET, DELAYED RELEASE [CARLSBAD TECHNOLOGY, INC.]",
+      "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=363764a0-e0a8-3e3f-e063-6294a90ad672",
+      "dailymed_url_kind": "verified_exact",
+      "board_priority": "high",
+      "review_status": "draft",
+      "authored_by": "SOL",
+      "updated_at": "2026-12-16",
+      "brand_names_en": [],
+      "mechanism_en": "NSAID that inhibits COX-1 and COX-2 and reduces prostaglandin synthesis.",
+      "mechanism_zh": "非類固醇抗發炎藥，抑制 COX-1 與 COX-2 並減少前列腺素合成。",
+      "indications_en": [
+        "Osteoarthritis symptom relief",
+        "Rheumatoid arthritis symptom relief",
+        "Ankylosing spondylitis symptom relief"
+      ],
+      "indications_zh": [
+        "骨關節炎症狀緩解",
+        "類風濕性關節炎症狀緩解",
+        "僵直性脊椎炎症狀緩解"
+      ],
+      "contraindications_en": [
+        "Hypersensitivity to diclofenac or product ingredients",
+        "Previous asthma or allergic-type reaction after aspirin or other NSAIDs",
+        "CABG surgery setting"
+      ],
+      "contraindications_zh": [
+        "對雙氯芬酸或製劑成分過敏",
+        "曾因阿斯匹靈或其他 NSAIDs 引發氣喘或過敏反應",
+        "冠狀動脈繞道手術情境"
+      ],
+      "boxed_warning_en": "Potentially fatal cardiovascular thrombotic events and gastrointestinal bleeding, ulceration or perforation.",
+      "boxed_warning_zh": "可能致命的心血管血栓事件，以及胃腸道出血、潰瘍或穿孔。",
+      "warnings_en": [
+        "Hepatic injury",
+        "Renal toxicity and hyperkalemia",
+        "Worsening hypertension or fluid retention",
+        "Fetal risk later in pregnancy"
+      ],
+      "warnings_zh": [
+        "肝損傷",
+        "腎毒性及高血鉀",
+        "血壓惡化或體液滯留",
+        "孕期較後階段的胎兒風險"
+      ],
+      "adverse_effects_en": [
+        "Dyspepsia",
+        "Nausea",
+        "Edema",
+        "Dizziness",
+        "Elevated liver enzymes"
+      ],
+      "adverse_effects_zh": [
+        "消化不良",
+        "噁心",
+        "水腫",
+        "頭暈",
+        "肝酵素升高"
+      ],
+      "drug_interactions_en": [
+        "Anticoagulants, antiplatelets, SSRIs and SNRIs increase bleeding concern",
+        "ACE inhibitors or ARBs: renal risk and diminished antihypertensive response"
+      ],
+      "drug_interactions_zh": [
+        "抗凝血藥、抗血小板藥、SSRI 及 SNRI 增加出血疑慮",
+        "ACE 抑制劑或 ARB：腎臟風險及降壓反應下降"
+      ],
+      "field_sources": {
+        "rxnorm_rxcui": [
+          "https://rxnav.nlm.nih.gov/REST/rxcui/3355/properties.json"
+        ],
+        "mechanism_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#CLINICAL_PHARMACOLOGY"
+        ],
+        "mechanism_zh": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#CLINICAL_PHARMACOLOGY"
+        ],
+        "indications_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#INDICATIONS_AND_USAGE"
+        ],
+        "indications_zh": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#INDICATIONS_AND_USAGE"
+        ],
+        "contraindications_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#CONTRAINDICATIONS"
+        ],
+        "contraindications_zh": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#CONTRAINDICATIONS"
+        ],
+        "boxed_warning_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#BOXED_WARNING"
+        ],
+        "boxed_warning_zh": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#BOXED_WARNING"
+        ],
+        "warnings_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
+        ],
+        "warnings_zh": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
+        ],
+        "adverse_effects_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#ADVERSE_REACTIONS"
+        ],
+        "adverse_effects_zh": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#ADVERSE_REACTIONS"
+        ],
+        "drug_interactions_en": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#PRECAUTIONS",
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#DRUG_INTERACTIONS"
+        ],
+        "drug_interactions_zh": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#PRECAUTIONS",
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#DRUG_INTERACTIONS"
+        ]
+      }
     }
   ]
 }
