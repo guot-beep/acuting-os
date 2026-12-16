@@ -1,13 +1,13 @@
 {
-  "schema_version": "p08_master_manifest_v2",
+  "schema_version": "p08_master_manifest_v3",
   "package_id": "package08",
-  "content_version": "1.1.0",
-  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Hardened Staging Pack Rev 2)",
-  "dispatch": "SOL -> Antigravity (2026-12-16 Initial + SOL Review Safety & Contract Hardening Rev 2)",
+  "content_version": "1.2.0",
+  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Rev 3 Hardened Staging Pack)",
+  "dispatch": "Ting Accelerated Workstream + SOL Round 2 Review -> Antigravity (2026-12-16)",
   "authorization_status": "Research staging only; pending SOL re-review, Ting clinical sign-off, and Claude architectural contract review. Production authorization NOT granted.",
   "branch": "antigravity/p08-patient-education-research-20261216",
   "base_main_commit": "8b7674f0",
-  "previous_reviewed_commit": "83c6023a293650366c6907ecd07970d924acb2c8",
+  "previous_reviewed_commit": "b3de508c9a7172937cd6bc44cc1b7bcc51e786cb",
   "generated_at": "2026-12-16",
   "revised_at": "2026-12-16",
   "review_status": "REVIEW_ONLY",
@@ -28,8 +28,8 @@
       "section": "Sections B & C (Task A Hardened)",
       "title": "Hardened Safety Governance, 3-Tier Escalation Standard (6 Re-Verified Emergencies) & 8 Knowledge Domains",
       "file": "data/staging/package08/safety_governance_and_escalation.json",
-      "bytes": 41830,
-      "sha256": "91b00a422adc1978d7efe40ff1cd95e0b296b2e1991385d61fc488d84d98c67a",
+      "bytes": 52842,
+      "sha256": "0a933439046ae8d3cfdeaaebc54c0839270b485c68c57cd720fb44e19e556981",
       "metrics": {
         "blanket_1_2h_herb_drug_spacing_rule_removed": true,
         "residual_generalized_1_2h_absorption_claims": 0,
@@ -42,15 +42,17 @@
         "warfarin_inr_vs_doac_management_separated": true,
         "severe_htn_systolic_or_diastolic_clarified": true,
         "pneumothorax_elapsed_time_exclusion_prohibited": true,
-        "knowledge_domains_defined": 8
+        "knowledge_domains_defined": 8,
+        "high_risk_claims_audited_against_original_evidence": 15,
+        "non_primary_citations_replaced_in_rev3": 3
       }
     },
     {
       "section": "Sections D & F (Tasks A & B Hardened)",
       "title": "First Batch Research: 15 Common Clinical Topics & 45 Tiered Red Flags (Full Bilingual Semantic Audit)",
       "file": "data/staging/package08/clinical_topics_batch1_15.json",
-      "bytes": 174256,
-      "sha256": "dceac18eff07f753856706a7e5891d73efd33688bd3046558bac9b258bf99aa9",
+      "bytes": 174797,
+      "sha256": "8f3c5b7e66c347b48badf48feb6706d51b3ca6ad23906c790cd594230f6461b2",
       "metrics": {
         "topics_total": 15,
         "topics_mapped_to_existing_canonical_conditions": "15/15",
@@ -70,15 +72,24 @@
       "section": "Section E (Tasks C & D Hardened)",
       "title": "Hardened Candidate Data Contract (Split Module/Selection) & 10 Synthetic Non-PHI Acceptance Tests",
       "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
-      "bytes": 49382,
-      "sha256": "2706dbec368182bda27d52878820649c02577a52c3d898d6beec94323596ff1c",
+      "bytes": 60388,
+      "sha256": "0b32cfd7c14fbe1ba2c28a24e123a29f8c713cb319b0332f3f8ec235660022b5",
       "metrics": {
-        "split_schemas_proposed": 2,
-        "contract_hardening_proposals_addressed": "10/10",
+        "split_schemas_proposed": 3,
+        "sol_round2_items_addressed": "8/8",
+        "defined_vs_active_red_flags_separated": true,
+        "patient_vs_clinical_evidence_layer_separated": true,
+        "review_due_at_expiration_gate_enforced": true,
+        "bcp47_extended_locales_reserved": [
+          "ko",
+          "ja",
+          "es"
+        ],
+        "followup_adherence_outcome_adverse_event_schema_added": true,
         "max_final_atomic_core_actions_excluding_safety": 3,
         "min_final_atomic_core_actions_permitted": 0,
-        "synthetic_non_phi_acceptance_tests_total": 10,
-        "synthetic_non_phi_acceptance_tests_passed": "10/10"
+        "synthetic_non_phi_acceptance_tests_total": 14,
+        "synthetic_non_phi_acceptance_tests_passed": "14/14"
       }
     }
   ],
@@ -201,71 +212,10 @@
     "broken_condition_symptom_or_drug_ids": 0
   },
   "task_d_synthetic_acceptance_results": {
-    "total_scenarios": 10,
-    "passed": 10,
-    "failed": 0,
-    "results": [
-      {
-        "test_id": "SYN_AT_01",
-        "title": "Frozen shoulder with diabetes and reduced thermal sensation",
-        "status": "PASS",
-        "detail": "emOverride=false, finalActions=2, blocked=1"
-      },
-      {
-        "test_id": "SYN_AT_02",
-        "title": "Low back pain with new bladder dysfunction",
-        "status": "PASS",
-        "detail": "emOverride=true, finalActions=0, blocked=2"
-      },
-      {
-        "test_id": "SYN_AT_03",
-        "title": "GERD with insulin-treated diabetes",
-        "status": "PASS",
-        "detail": "emOverride=false, finalActions=2, blocked=1"
-      },
-      {
-        "test_id": "SYN_AT_04",
-        "title": "Anticoagulant use with uncontrolled bleeding",
-        "status": "PASS",
-        "detail": "emOverride=true, finalActions=0, blocked=1"
-      },
-      {
-        "test_id": "SYN_AT_05",
-        "title": "Post-acupuncture chest pain and dyspnea (delayed 60 hours post-treatment)",
-        "status": "PASS",
-        "detail": "emOverride=true, finalActions=0, blocked=1"
-      },
-      {
-        "test_id": "SYN_AT_06",
-        "title": "Chemotherapy patient with single oral fever 38.1°C (100.6°F)",
-        "status": "PASS",
-        "detail": "emOverride=true, finalActions=0, blocked=1"
-      },
-      {
-        "test_id": "SYN_AT_07",
-        "title": "Imminent self-harm risk (911 vs 988 separation)",
-        "status": "PASS",
-        "detail": "emOverride=true, finalActions=0, blocked=1"
-      },
-      {
-        "test_id": "SYN_AT_08",
-        "title": "Unknown medication history (fail-closed zero lifestyle actions)",
-        "status": "PASS",
-        "detail": "emOverride=false, finalActions=0, blocked=2"
-      },
-      {
-        "test_id": "SYN_AT_09",
-        "title": "Multiple modules exceeding three atomic actions + SOURCE_PENDING block",
-        "status": "PASS",
-        "detail": "attempted=4 verified atoms (>3 rejected), pendingMods=1 (blocked), trimmed=3 atoms + 2 safety (excluded from cap)"
-      },
-      {
-        "test_id": "SYN_AT_10",
-        "title": "English-only, Traditional Chinese-only, and Bilingual output independent of app display language",
-        "status": "PASS",
-        "detail": "10A_EN=true, 10B_ZH=true, 10C_BI=true"
-      }
-    ]
+    "harness_command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
+    "total_scenarios": 14,
+    "passed": 14,
+    "failed": 0
   },
   "pending_authorizations_and_blockers": [
     "SOL independent clinical safety re-review of Rev 2 corrections (Tasks A–D).",
@@ -273,5 +223,67 @@
     "Claude architectural contract review of hardened v2 EducationModule / PatientEducationSelectionRecord split schema before any canonical/AVS/UI work.",
     "Remote GitHub Actions CI run pending PR creation/update by authorized maintainer (no gh CLI auth in local shell).",
     "8 condition sub-domains honestly retained as SOURCE_PENDING (auto_selectable=false) pending direct RCT/CPG evidence."
-  ]
+  ],
+  "reproducible_test_harness": {
+    "file": "data/staging/package08/run_synthetic_acceptance_tests.mjs",
+    "command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
+    "bytes": 15732,
+    "sha256": "49b81ab6a812ec04a00b3cf9b09eca655190f8a3b71714653837df54b0da15ab"
+  },
+  "rev3_sol_round2_hardening_ledger": {
+    "total_items": 8,
+    "extra_negative_control_added": true,
+    "items": [
+      {
+        "item": 1,
+        "topic": "Separate defined_red_flags (module static definitions) vs active_red_flags (visit patient-present triggers)",
+        "status": "IMPLEMENTED_AND_TESTED",
+        "verified_by": "SYN_AT_01, SYN_AT_02, SYN_AT_12"
+      },
+      {
+        "item": 2,
+        "topic": "Standalone reproducible synthetic acceptance test harness",
+        "status": "IMPLEMENTED_AND_TESTED",
+        "file": "data/staging/package08/run_synthetic_acceptance_tests.mjs"
+      },
+      {
+        "item": 3,
+        "topic": "High-risk claim-to-original-evidence audit beyond PMID existence",
+        "status": "IMPLEMENTED_AND_AUDITED",
+        "verified_claims": 15,
+        "citation_defects_repaired": 5,
+        "note": "Replaced JAMA Patient Pages 37338876/37338867 -> primary USPSTF 37338872/37338866 and AAOS Erratum 42825585 -> primary 35383651; paywalled guidelines honestly flagged."
+      },
+      {
+        "item": 4,
+        "topic": "D4/D7/D39 patient_code regex, private D1 storage isolation & RBAC governance spec",
+        "status": "IMPLEMENTED",
+        "section": "privacy_and_access_governance_spec"
+      },
+      {
+        "item": 5,
+        "topic": "BCP-47 multilingual extensibility contract (ko/ja/es) with fail-closed unreviewed locale gate",
+        "status": "IMPLEMENTED_AND_TESTED",
+        "verified_by": "SYN_AT_13"
+      },
+      {
+        "item": 6,
+        "topic": "Schema 3 PatientEducationFollowUpRecord (adherence, improvement, adverse events, next-visit plan)",
+        "status": "IMPLEMENTED_AND_TESTED",
+        "verified_by": "SYN_AT_14"
+      },
+      {
+        "item": 7,
+        "topic": "review_due_at expiration blocking gate + negative-control test",
+        "status": "IMPLEMENTED_AND_TESTED",
+        "verified_by": "SYN_AT_11"
+      },
+      {
+        "item": 8,
+        "topic": "Separate patient_facing_layer (plain language) from clinical_evidence_layer (clinician refs/claims)",
+        "status": "IMPLEMENTED",
+        "section": "schema_1_reusable_education_module"
+      }
+    ]
+  }
 }

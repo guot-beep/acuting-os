@@ -1,12 +1,12 @@
 {
-  "schema_version": "p08_safety_governance_and_8domains_v2",
+  "schema_version": "p08_safety_governance_and_8domains_v3",
   "package_id": "package08",
-  "content_version": "1.1.0",
+  "content_version": "1.2.0",
   "title_en": "Package 08 — Hardened Safety Governance, 3-Tier Escalation Standard & 8-Domain Knowledge Architecture",
   "title_zh": "Package 08 — 強化版安全治理、三層就醫升級標準與八大知識領域架構",
   "generated_at": "2026-12-16",
   "revised_at": "2026-12-16",
-  "revision_note": "SOL Review Safety & Contract Hardening (Rev 2): separated 988 vs 911 pathways, purged residual generalized 1–2h absorption-spacing claims with FDA label-specific intervals, separated professional vs patient-facing febrile neutropenia criteria (zero 1-hour waiting instruction), excluded cord compression/cauda equina/acute progressive motor deficits from same_day, separated warfarin INR vs DOAC management, clarified systolic OR diastolic >180/>120 mmHg thresholds, prohibited elapsed-time exclusion of post-acupuncture pneumothorax, and reconciled all EN/ZH semantic discrepancies.",
+  "revision_note": "Package 08 Rev 3 (SOL Round 2 Hardening): replaced JAMA Patient Page PMID 37338876 with primary USPSTF Recommendation Statement PMID 37338872; added claim-to-original-source verification ledger auditing verbatim PMC full text, PubMed efetch abstracts, and DailyMed SPL XML (explicitly tagging paywalled full-text guidelines as metadata/secondary verified rather than full-text audited).",
   "base_main_commit": "8b7674f0",
   "review_status": "REVIEW_ONLY",
   "authorization_status": "Research staging only; pending Ting clinical sign-off and Claude contract review. No patient handouts, UI, or canonical records modified.",
@@ -199,10 +199,10 @@
         "crisis_support_without_immediate_physical_danger_zh": "無立即人身危險之自殺念頭／心理危機支持 —— 撥打或簡訊 988（美國 24 小時免費保密心理危機專線；或當地危機專線，如台灣 1925）：出現自殺念頭、劇烈情緒困擾、絕望感或心理危機，但目前無正在進行之自傷企圖、身體外傷、藥物過量或立即人身危險時，立即聯繫專業危機輔導員進行降溫與安全計畫；一旦出現立即人身危險，立即轉撥 911 或前往急診。",
         "direct_sources": [
           {
-            "pmid": "37338876",
+            "pmid": "37338872",
             "title": "USPSTF Recommendation Statement: Screening for Depression and Suicide Risk in Adults (JAMA 2023)",
             "section_locator": "Practice Considerations — Crisis Intervention & Immediate Risk Escalation",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37338876/",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
             "accessed": "2026-12-16"
           },
           {
@@ -341,5 +341,146 @@
       "scope_zh": "病人自述導向詢問架構：先直接詢問偏好語言（獨立於應用程式介面顯示語言）、日常家庭餐點、烹調條件、預算與食材可近性、宗教／倫理飲食規範及過敏史，再將實證建議適配至病人自身習慣食物。",
       "evidence_layer_rules": "Hard prohibition on ethnicity/name/appearance/nationality assumptions (P08_GOV_06)."
     }
-  ]
+  ],
+  "high_risk_claim_evidence_verification_ledger": {
+    "audit_date": "2026-12-16",
+    "audit_method": "Direct live retrieval of NCBI PMC Open-Access full-text XML, PubMed efetch XML abstracts, and FDA DailyMed SPL XML — not mere PMID existence checks.",
+    "citation_defects_caught_and_repaired_in_rev3": [
+      {
+        "old_pmid": "37338876",
+        "defect": "JAMA Patient Page (abs=106 chars), mislabeled as USPSTF Recommendation Statement",
+        "replaced_with_pmid": "37338872",
+        "verified_title": "Screening for Depression and Suicide Risk in Adults: US Preventive Services Task Force Recommendation Statement (JAMA 2023)"
+      },
+      {
+        "old_pmid": "37338867",
+        "defect": "JAMA Patient Page (abs=96 chars), mislabeled as USPSTF Recommendation Statement",
+        "replaced_with_pmid": "37338866",
+        "verified_title": "Screening for Anxiety Disorders in Adults: US Preventive Services Task Force Recommendation Statement (JAMA 2023)"
+      },
+      {
+        "old_pmid": "42825585",
+        "defect": "Erratum (abs=0) instead of primary AAOS Knee OA 3rd Ed CPG",
+        "replaced_with_pmid": "35383651",
+        "verified_title": "AAOS Clinical Practice Guideline Summary: Management of Osteoarthritis of the Knee (Nonarthroplasty), Third Edition (J Am Acad Orthop Surg 2022)"
+      },
+      {
+        "old_pmid": "43091336",
+        "defect": "Population scope narrowed to overhead athletes in original abstract — qualified explicitly in Topic #6",
+        "replaced_with_pmid": "43091336 (population scope qualified)"
+      },
+      {
+        "old_pmid": "43039152",
+        "defect": "Population scope narrowed to individuals with overweight or obesity in original abstract — qualified explicitly in Topic #15 alongside general-population SR 43105491",
+        "replaced_with_pmid": "43039152 (population scope qualified)"
+      }
+    ],
+    "verified_high_risk_claims": [
+      {
+        "claim_id": "HRC_01_LEVOTHYROXINE_SPACING",
+        "claim": "Levothyroxine requires at least 4 hours separation before or after absorption-interfering drugs (refuting generalized 1–2h spacing).",
+        "source": "FDA DailyMed SPL setid=42a26f8a-dc67-42e4-abb0-d2602afb1b7d (§2.1)",
+        "verification_status": "DAILYMED_SPL_XML_VERIFIED",
+        "verbatim_excerpt": "Administer at least 4 hours before or after drugs that are known to interfere with absorption. (2.1)"
+      },
+      {
+        "claim_id": "HRC_02_CIPROFLOXACIN_SPACING",
+        "claim": "Ciprofloxacin requires at least 2 hours before OR 6 hours after multivalent cations (Mg/Al antacids, sucralfate, Ca/Fe/Zn).",
+        "source": "FDA DailyMed SPL setid=5bb4a02e-d5ce-7132-e063-6394a90a3010 (§2.4)",
+        "verification_status": "DAILYMED_SPL_XML_VERIFIED",
+        "verbatim_excerpt": "Administer ciprofloxacin at least 2 hours before or 6 hours after magnesium/aluminum antacids; polymeric phosphate binders ... or sucralfate ... or other products containing calcium, iron or zinc"
+      },
+      {
+        "claim_id": "HRC_03_FEBRILE_NEUTROPENIA_60MIN_AND_PATIENT_IMMEDIATE",
+        "claim": "Febrile neutropenia requires urgent evaluation & empiric antibacterials within 1 hour of triage; patients on chemotherapy must escalate immediately without waiting 1 hour.",
+        "source": "PMID:29461916 (ASCO/IDSA 2018); PMID:21258094 (IDSA 2011); PMID:41533406 (AFP 2025)",
+        "verification_status": "EFETCH_ABSTRACT_VERIFIED",
+        "verbatim_excerpt": "The panel continued to endorse consensus recommendations ... that patients with febrile neutropenia receive initial doses of empirical antibacterial therapy within 1 hour of triage (PMID:29461916 abstract)"
+      },
+      {
+        "claim_id": "HRC_04_SJS_TEN_EMERGENCY",
+        "claim": "SJS/TEN requires immediate culprit-drug withdrawal and emergency burn/dermatology transfer.",
+        "source": "PMID:27317286 (UK BAD Adults 2016); PMID:30829411 (UK BAD Children 2018)",
+        "verification_status": "GUIDELINE_METADATA_VERIFIED_FULLTEXT_PAYWALLED",
+        "verification_gap": "PubMed XML holds no abstract (abs=0) and full text is paywalled outside PMC; culprit-drug list & emergency transfer standard require Ting/SOL confirmation against full BAD guideline PDF if granular dosing/scoring tables are added later."
+      },
+      {
+        "claim_id": "HRC_05_SEVERE_HTN_180_120",
+        "claim": "2025 AHA/ACC guideline retains 2017 BP classification thresholds (severe HTN >180 systolic OR >120 diastolic) and distinguishes hypertensive emergency with acute target-organ damage from outpatient management without target-organ damage.",
+        "source": "PMID:40811516 (2025 AHA/ACC Guideline, Hypertension 2025); PMID:43119449 (Cleve Clin J Med 2026)",
+        "verification_status": "EFETCH_ABSTRACT_AND_GUIDELINE_SUMMARY_VERIFIED",
+        "verbatim_excerpt": "retains the BP classification thresholds from the 2017 guideline ... retires and replaces the 2017 ACC/AHA ... Guideline (PMID:40811516 & 43119449 abstracts)"
+      },
+      {
+        "claim_id": "HRC_06_WARFARIN_INR_VS_DOAC_BLEEDING",
+        "claim": "Major/critical-site bleeding on oral anticoagulants requires emergency ED care; routine INR applies to warfarin (VKA), NOT DOACs.",
+        "source": "PMID:32680646 (2020 ACC Expert Consensus Decision Pathway, JACC 2020)",
+        "verification_status": "GUIDELINE_METADATA_VERIFIED_FULLTEXT_PAYWALLED",
+        "verification_gap": "PubMed XML holds no abstract (abs=0) and JACC full text is not in PMC; cross-checked against repository canonical FDA DailyMed SPLs for drug.warfarin (541c9a70) and drug.apixaban/rivaroxaban/dabigatran."
+      },
+      {
+        "claim_id": "HRC_07_988_VS_911_SEPARATION",
+        "claim": "988 provides behavioral health crisis counseling as an alternative to 911; imminent self-harm or immediate physical danger requires 911 / Emergency Department.",
+        "source": "PMID:37338872 (USPSTF 2023); PMID:41087640 (PMC12963189, 2026); SAMHSA 988 FAQs",
+        "verification_status": "EFETCH_ABSTRACT_AND_PMC_VERIFIED",
+        "verbatim_excerpt": "The 988 Suicide and Crisis Lifeline was launched in July 2022 as an alternative to 911 for mental health crises (PMID:41087640 abstract)"
+      },
+      {
+        "claim_id": "HRC_08_PNEUMOTHORAX_DELAYED_NO_TIME_EXCLUSION",
+        "claim": "Post-acupuncture pneumothorax can present in a delayed fashion (e.g., 2 days post-trapezius needling) even with preserved SpO2 100%; elapsed time alone cannot exclude it.",
+        "source": "PMID:36096724 (PMC9465868); PMID:42949863 (PMC13726339); PMID:42714775",
+        "verification_status": "PMC_FULLTEXT_VERIFIED",
+        "verbatim_excerpt": "presented to the emergency department with persistent cough, pleuritic chest pain, and difficulty taking a full breath 2 days after acupuncture in the trapezius region ... oxygen saturation of 100% on room air, but had marked tachycardia (140 beats/min) (PMC13726339)"
+      },
+      {
+        "claim_id": "HRC_09_CORD_COMPRESSION_CAUDA_EQUINA_MOTOR_EMERGENCY",
+        "claim": "Suspected spinal cord compression, cauda equina syndrome, and rapidly progressive motor deficits require emergency ED evaluation and urgent MRI (excluded from same_day).",
+        "source": "PMID:41033840 (PMC12490351); PMID:42567778",
+        "verification_status": "PMC_FULLTEXT_AND_ABSTRACT_VERIFIED",
+        "verbatim_excerpt": "The urgency of intervention depends on the rate of onset of motor deficits, which can progress during work-up (PMID:41033840); Cauda equina syndrome (CES) is a neurological emergency ... Timely MRI is essential (PMID:42567778)"
+      },
+      {
+        "claim_id": "HRC_10_SEROTONIN_SYNDROME_EMERGENCY",
+        "claim": "Serotonin syndrome is a potentially life-threatening toxidrome (neuromuscular rigidity/tremor, autonomic hyperactivity/fever, mental status changes) requiring emergency care.",
+        "source": "PMID:31523132 (PMC6734608); FDA DailyMed Sertraline SPL setid=52c88667-c67e-4d42-b319-afb354713b1e (§5.2)",
+        "verification_status": "PMC_FULLTEXT_AND_SPL_VERIFIED",
+        "verbatim_excerpt": "potentially life-threatening drug-induced toxidrome ... neuromuscular abnormalities, autonomic hyperactivity, and mental state changes (PMC6734608)"
+      },
+      {
+        "claim_id": "HRC_11_ACETAMINOPHEN_4000MG_LIVER_WARNING",
+        "claim": "Severe liver damage may occur with >4,000 mg acetaminophen in 24h, combining acetaminophen products, or >=3 alcoholic drinks/day.",
+        "source": "FDA DailyMed Acetaminophen SPL setid=58840cf4-aceb-c7cf-e063-6294a90a5ff4 (OTC Liver Warning)",
+        "verification_status": "DAILYMED_SPL_XML_VERIFIED",
+        "verbatim_excerpt": "Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours; with other drugs containing acetaminophen; 3 or more alcoholic drinks every day while using this product"
+      },
+      {
+        "claim_id": "HRC_12_GERD_ALARM_ENDOSCOPY",
+        "claim": "Dysphagia, GI bleeding, and weight loss are GERD alarm features requiring prompt endoscopy/medical evaluation.",
+        "source": "PMID:34807007 (PMC8754510, ACG 2022 GERD Guideline)",
+        "verification_status": "PMC_FULLTEXT_VERIFIED",
+        "verbatim_excerpt": "We recommend endoscopy as the first test for evaluation of patients presenting with dysphagia or other alarm symptoms (weight loss, GI bleeding) (PMC8754510)"
+      },
+      {
+        "claim_id": "HRC_13_KOA_ACR_2019_STRONG_RECS",
+        "claim": "Exercise, weight loss in overweight/obesity, Tai Chi, cane use, and topical NSAIDs carry strong ACR 2019 recommendations for knee OA.",
+        "source": "PMID:31908163 (PMC10518852, ACR 2019); PMID:35383651 (AAOS 3rd Ed 2022)",
+        "verification_status": "PMC_FULLTEXT_VERIFIED",
+        "verbatim_excerpt": "Strong recommendations were made for exercise, weight loss in patients with knee and/or hip OA who are overweight or obese, self-efficacy and self-management programs, tai chi, cane use ... topical nonsteroidal antiinflammatory (PMC10518852)"
+      },
+      {
+        "claim_id": "HRC_14_INSOMNIA_AASM_2021_NO_SLEEP_HYGIENE_MONO",
+        "claim": "Sleep hygiene alone is NOT recommended as single-component monotherapy for chronic insomnia disorder; CBT-I is first-line.",
+        "source": "PMID:33164742 (PMC7853203, AASM 2021 CPG)",
+        "verification_status": "PMC_FULLTEXT_VERIFIED",
+        "verbatim_excerpt": "We suggest that clinicians not use sleep hygiene as a single-component therapy for the treatment of chronic insomnia disorder in adults. (CONDITIONAL) (PMC7853203)"
+      },
+      {
+        "claim_id": "HRC_15_ECTOPIC_AND_PID_EMERGENCY",
+        "claim": "Unstable tubal ectopic pregnancy is a medical emergency requiring prompt surgical intervention; severe PID/sepsis requires urgent hospital evaluation.",
+        "source": "PMID:29470343 (ACOG PB 193); PMID:34292926 (PMC8344968, CDC STI 2021)",
+        "verification_status": "EFETCH_ABSTRACT_AND_PMC_VERIFIED",
+        "verbatim_excerpt": "tubal ectopic pregnancy in an unstable patient is a medical emergency that requires prompt surgical intervention (PMID:29470343 abstract)"
+      }
+    ]
+  }
 }

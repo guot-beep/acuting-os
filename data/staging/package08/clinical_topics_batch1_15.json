@@ -1,5 +1,5 @@
 {
-  "schema_version": "p08_clinical_topics_batch1_15_v2",
+  "schema_version": "p08_clinical_topics_batch1_15_v3",
   "package_id": "package08",
   "title_en": "Package 08 — First Batch Research: 15 Common Clinical Topics (Bilingual Staging Candidates)",
   "title_zh": "Package 08 — 第一批研究：15 個常見臨床主題（中英文研究候選）",
@@ -811,8 +811,8 @@
         },
         "exercise_strength": {
           "evidence_layer": "modern_biomedical",
-          "en": "First-line evidence-based treatment: progressive, load-managed rotator cuff external-rotation and scapular stabilizer strengthening (3–4×/week for ≥8–12 weeks, keeping exercise pain mild ≤3–4/10 and settling within 24h; PMID 43091336, 42260441).",
-          "zh": "第一線實證處置：漸進式負荷管理之肩袖外旋與肩胛穩定肌力訓練（每週 3–4 次持續至少 8–12 週，訓練痛感維持輕微 ≤3–4/10 且 24 小時內消退；PMID 43091336, 42260441）。"
+          "en": "First-line evidence-based treatment: progressive, load-managed rotator cuff external-rotation and scapular stabilizer strengthening (3–4×/week for ≥8–12 weeks, keeping exercise pain mild ≤3–4/10 and settling within 24h; general middle-aged/older adult SR PMID 42260441; overhead-athlete external-rotator capacity data PMID 43091336).",
+          "zh": "第一線實證處置：漸進式負荷管理之肩袖外旋與肩胛穩定肌力訓練（每週 3–4 次持續至少 8–12 週，訓練痛感維持輕微 ≤3–4/10 且 24 小時內消退；中老年肩袖痛系統回顧 PMID 42260441；過頭運動員外旋肌力資料 PMID 43091336）。"
         },
         "home_self_care": {
           "evidence_layer": "modern_biomedical",
@@ -892,7 +892,7 @@
       "sources": [
         {
           "pmid": "43091336",
-          "title": "Shoulder-Focused Exercise for External-Rotator Capacity and Rotator-Cuff Tendinopathy (2026)",
+          "title": "Shoulder-Focused Exercise for External-Rotator Capacity and Rotator-Cuff Strength Balance in Overhead Athletes: A Systematic Review and Meta-Analysis (Med Sci 2026)",
           "section_locator": "Progressive External-Rotator Loading & Symptom-Guided Progression",
           "url": "https://pubmed.ncbi.nlm.nih.gov/43091336/",
           "accessed": "2026-12-16"
@@ -1029,7 +1029,7 @@
           "escalation_level": "same_day",
           "action_en": "Stop weight-bearing exercise and contact your physician the same day.",
           "action_zh": "停止承重運動並於當日聯繫醫師評估。",
-          "source_ref": "PMID:42825585"
+          "source_ref": "PMID:35383651"
         },
         {
           "trigger_en": "Progressive functional decline limiting walking or sleep despite consistent exercise and conservative measures",
@@ -1037,7 +1037,7 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine orthopedic/primary care follow-up to review treatment options.",
           "action_zh": "安排主治／骨科門診追蹤評估後續方案。",
-          "source_ref": "PMID:31908163; PMID:42825585"
+          "source_ref": "PMID:31908163; PMID:35383651"
         }
       ],
       "sources": [
@@ -1049,10 +1049,10 @@
           "accessed": "2026-12-16"
         },
         {
-          "pmid": "42825585",
-          "title": "AAOS Clinical Practice Guideline Summary: Management of Osteoarthritis of the Knee (2026)",
+          "pmid": "35383651",
+          "title": "AAOS Clinical Practice Guideline Summary: Management of Osteoarthritis of the Knee (Nonarthroplasty), Third Edition (Brophy & Fillingham, J Am Acad Orthop Surg 2022 May 1)",
           "section_locator": "Non-Arthroplasty Self-Management, Exercise & Weight Management",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42825585/",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35383651/",
           "accessed": "2026-12-16"
         }
       ],
@@ -1475,7 +1475,7 @@
           "escalation_level": "emergency",
           "action_en": "For imminent self-harm, immediate physical danger, sleep-driving, or acute confusion/hallucinations: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately (stop zolpidem immediately if complex sleep behaviors occur). For suicidal thoughts/crisis support WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 immediately if imminent physical danger develops.",
           "action_zh": "若屬立即自傷、立即人身危險、夢駕或急性意識混亂／幻覺：立即撥打 911（或當地急救電話，如台灣 119）或前往最近急診室（出現複雜睡眠行為須即刻停用 zolpidem）。若屬無立即人身危險之自殺念頭／情緒危機支持：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即人身危險立即轉撥 911。",
-          "source_ref": "PMID:37338876; PMID:41087640; SAMHSA 988 FAQs; FDA Zolpidem SPL"
+          "source_ref": "PMID:37338872; PMID:41087640; SAMHSA 988 FAQs; FDA Zolpidem SPL"
         },
         {
           "trigger_en": "Severe daytime drowsiness causing near-miss driving accidents, or sudden emergence of racing thoughts/decreased need for sleep (suspected mania)",
@@ -2087,7 +2087,7 @@
           "escalation_level": "emergency",
           "action_en": "For chest pain, dyspnea, DVT/PE, neurological deficit, or imminent self-harm/immediate physical danger: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately. For suicidal thoughts/distress WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 if imminent danger develops.",
           "action_zh": "若出現胸痛、呼吸困難、DVT／肺栓塞、神經缺損或立即自傷／立即人身危險：立即撥打 911（或當地急救電話，如台灣 119）或前往急診室。若屬無立即人身危險之自殺念頭／情緒危機：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即危險立即轉撥 911。",
-          "source_ref": "FDA Estradiol SPL; PMID:37338876; PMID:41087640; SAMHSA 988 FAQs"
+          "source_ref": "FDA Estradiol SPL; PMID:37338872; PMID:41087640; SAMHSA 988 FAQs"
         },
         {
           "trigger_en": "ANY postmenopausal vaginal bleeding or spotting, OR drenching night sweats with fever/unexplained weight loss (escalate to emergency if heavy bleeding causes dizziness/instability)",
@@ -2177,13 +2177,13 @@
         },
         "exercise_strength": {
           "evidence_layer": "modern_biomedical",
-          "en": "Meta-analyses of RCTs (PMID 43105491, 43039152) demonstrate moderate-to-large anxiety reductions from regular aerobic exercise, resistance training, and mind-body movement (e.g., 150 min/week moderate activity, starting with realistic 10–15 min daily walks).",
-          "zh": "多項隨機試驗統合分析（PMID 43105491, 43039152）證實規律有氧運動、阻力訓練與身心運動可具臨床意義地降低焦慮（目標每週 150 分鐘中度活動，可由每日 10–15 分鐘步行起步）。"
+          "en": "Meta-analyses of RCTs (general-population anxiety/depression SR PMID 43105491; overweight/obesity subgroup network meta-analysis PMID 43039152) demonstrate moderate-to-large anxiety reductions from regular aerobic exercise, resistance training, and mind-body movement (e.g., 150 min/week moderate activity, starting with realistic 10–15 min daily walks).",
+          "zh": "多項隨機試驗統合分析（一般族群焦慮／憂鬱系統回顧 PMID 43105491；過重／肥胖亞群網狀統合分析 PMID 43039152）證實規律有氧運動、阻力訓練與身心運動可具臨床意義地降低焦慮（目標每週 150 分鐘中度活動，可由每日 10–15 分鐘步行起步）。"
         },
         "home_self_care": {
           "evidence_layer": "modern_biomedical",
-          "en": "Slow paced breathing (e.g., 4-second inhale, 6-second exhale for 5 min), structured mindfulness/grounding exercises, social connection, and evidence-based Cognitive Behavioral Therapy (CBT) — lifestyle care complements rather than replaces mental health therapy/medical care when anxiety is moderate-to-severe (USPSTF 2023, PMID 37338867).",
-          "zh": "緩慢吐氣延長呼吸法（如吸氣 4 秒、吐氣 6 秒持續 5 分鐘）、結構化正念著地練習、社會支持與實證認知行為治療（CBT）；中重度焦慮時生活型態為輔助，不可取代心理治療或醫療照護（USPSTF 2023, PMID 37338867）。"
+          "en": "Slow paced breathing (e.g., 4-second inhale, 6-second exhale for 5 min), structured mindfulness/grounding exercises, social connection, and evidence-based Cognitive Behavioral Therapy (CBT) — lifestyle care complements rather than replaces mental health therapy/medical care when anxiety is moderate-to-severe (USPSTF 2023, PMID 37338866).",
+          "zh": "緩慢吐氣延長呼吸法（如吸氣 4 秒、吐氣 6 秒持續 5 分鐘）、結構化正念著地練習、社會支持與實證認知行為治療（CBT）；中重度焦慮時生活型態為輔助，不可取代心理治療或醫療照護（USPSTF 2023, PMID 37338866）。"
         },
         "post_treatment_aftercare": {
           "evidence_layer": "modern_biomedical",
@@ -2239,7 +2239,7 @@
           "escalation_level": "emergency",
           "action_en": "For imminent self-harm, immediate physical danger, acute cardiopulmonary symptoms, or suspected serotonin syndrome: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately (do not leave an acutely suicidal person alone). For suicidal thoughts or emotional crisis WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 immediately if imminent physical danger develops.",
           "action_zh": "若屬立即自傷、立即人身危險、急性心肺症狀或疑似血清素症候群：立即撥打 911（或當地急救電話，如台灣 119）或前往最近急診室（切勿讓高危機者獨處）。若屬無立即人身危險之自殺念頭或情緒危機：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即人身危險立即轉撥 911。",
-          "source_ref": "PMID:37338876; PMID:41087640; SAMHSA 988 FAQs; PMID:31523132; FDA Sertraline SPL §5.2"
+          "source_ref": "PMID:37338872; PMID:41087640; SAMHSA 988 FAQs; PMID:31523132; FDA Sertraline SPL §5.2"
         },
         {
           "trigger_en": "Severe worsening agitation, new manic behavior WITHOUT imminent physical danger, or prolonged inability to sleep or maintain basic function for days (serotonin syndrome signs or imminent self-harm escalate immediately to emergency)",
@@ -2247,7 +2247,7 @@
           "escalation_level": "same_day",
           "action_en": "Contact your physician, psychiatrist, or urgent behavioral health clinic the same day.",
           "action_zh": "於當日聯繫主治醫師、精神科或急門診身心科評估。",
-          "source_ref": "PMID:37338867"
+          "source_ref": "PMID:37338866"
         },
         {
           "trigger_en": "Persistent anxiety impairing work, relationships, or sleep for >2–4 weeks without acute crisis",
@@ -2255,27 +2255,27 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine primary care or licensed mental health evaluation (CBT/counseling/medical review).",
           "action_zh": "安排主治醫師或合格心理專業人員門診評估（CBT／諮商／醫療檢查）。",
-          "source_ref": "PMID:37338867"
+          "source_ref": "PMID:37338866"
         }
       ],
       "sources": [
         {
-          "pmid": "37338867",
+          "pmid": "37338866",
           "title": "USPSTF Recommendation Statement: Screening for Anxiety Disorders in Adults (JAMA 2023)",
           "section_locator": "Adult Anxiety Identification, CBT/Pharmacotherapy Referral & Co-Occurring Depression Screening",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37338867/",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37338866/",
           "accessed": "2026-12-16"
         },
         {
-          "pmid": "37338876",
+          "pmid": "37338872",
           "title": "USPSTF Recommendation Statement: Screening for Depression and Suicide Risk in Adults (JAMA 2023)",
           "section_locator": "Crisis Safety Escalation",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37338876/",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
           "accessed": "2026-12-16"
         },
         {
           "pmid": "43039152",
-          "title": "Comparative Effects of Exercise Modalities on Depression and Anxiety: Meta-Analysis (2026)",
+          "title": "Comparative effects of exercise modalities on depression and anxiety in individuals with overweight or obesity: A systematic review with pairwise, network, and dose-response meta-analyses (J Affect Disord 2027)",
           "section_locator": "Aerobic, Resistance & Mind-Body Exercise Effect Sizes",
           "url": "https://pubmed.ncbi.nlm.nih.gov/43039152/",
           "accessed": "2026-12-16"
@@ -2304,7 +2304,7 @@
       "review_status": "draft"
     }
   ],
-  "content_version": "1.1.0",
+  "content_version": "1.2.0",
   "revised_at": "2026-12-16",
-  "revision_note": "SOL Review Safety & Bilingual Semantic Hardening (Rev 2): audited all 15 topics (360 EN/ZH field pairs) and all 45 red flags; upgraded myelopathy/cord compression/acute progressive motor deficits/foot drop/serotonin syndrome to emergency; separated 911 vs 988 across psychiatric/sleep/menopause triggers; fixed all same_day dilutions; eliminated elapsed-time pneumothorax exclusion; replaced internal SWCS3 ref with public ACOG/CDC PMIDs; reconciled all EN/ZH semantic discrepancies."
+  "revision_note": "Package 08 Rev 3: replaced JAMA Patient Page PMIDs 37338876/37338867 with primary USPSTF Recommendation Statements 37338872/37338866; replaced AAOS Erratum 42825585 with primary AAOS 3rd Ed CPG 35383651; qualified population scope of PMID 43091336 (overhead athletes) and PMID 43039152 (adults with overweight/obesity); aligned red-flag terminology as defined_red_flags (distinct from visit active_red_flags)."
 }
