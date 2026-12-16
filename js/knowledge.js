@@ -1530,7 +1530,15 @@
             // 刻意為 null」)。印那句話,比印「待補」誠實 —— 待補暗示總有一天會補。
             return usableText(record.target_note_zh) || usableText(record.target_note_en) || "待補";
           })()],
-          ["官方標籤 Label", usableText(record.dailymed_label_title) || usableText(record.medlineplus_title) || "待補"],
+          ["官方標籤 Label", (() => {
+            const title = esc(usableText(record.dailymed_label_title) || usableText(record.medlineplus_title) || "待補");
+            const id = record.dailymed_setid;
+            if (record.dailymed_url_kind !== "verified_exact" || !/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(id)) return title;
+            const url = `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${id}`;
+            return record.dailymed_url === url
+              ? `<a class="pharm-label-link" href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`
+              : title;
+          })(), true],
         ]
       : kind === "formula"
       ? [
@@ -2871,6 +2879,11 @@
       // A gap_note is the honest state of a field nobody could source yet, so
       // it is shown rather than hidden — the card should not read as complete.
       const gap = usableText(d.gap_note_zh);
+      const answer = `
+          <p class="k-meta">${esc(classNameOf(d))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
+          ${target ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(modeText(target.name_zh || target.name_en, target.name_en || target.name_zh))}</p>` : ""}
+          ${usableText(d.mechanism_zh) || usableText(d.mechanism_en) ? `<p class="k-meta">${esc(modeText(d.mechanism_zh || d.mechanism_en, d.mechanism_en || d.mechanism_zh))}</p>` : ""}
+          ${d.mnemonic_en ? `<p class="k-tags"><span class="k-chip k-chip--mnemonic">${esc(d.mnemonic_en)}</span></p>` : ""}`;
       return `
         <article class="k-card k-pharm-card" data-record-id="${esc(d.id)}">
           <header>
@@ -2878,10 +2891,10 @@
             ${statusPill(d.review_status)}
           </header>
           ${d.brand_names_en && d.brand_names_en.length ? `<p class="k-en">${esc(d.brand_names_en.join(" / "))}</p>` : ""}
-          <p class="k-meta">${esc(classNameOf(d))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
-          ${target ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(modeText(target.name_zh || target.name_en, target.name_en || target.name_zh))}</p>` : ""}
-          ${usableText(d.mechanism_zh) || usableText(d.mechanism_en) ? `<p class="k-meta">${esc(modeText(d.mechanism_zh || d.mechanism_en, d.mechanism_en || d.mechanism_zh))}</p>` : ""}
-          ${d.mnemonic_en ? `<p class="k-tags"><span class="k-chip k-chip--mnemonic">${esc(d.mnemonic_en)}</span></p>` : ""}
+          ${el("pharmRecall").checked ? `<details class="pharm-answer">
+            <summary>${esc(modeText("揭示分類與藥理 · Reveal", "Reveal class and pharmacology"))}</summary>
+            ${answer}
+          </details>` : answer}
           ${d.exam_trap_zh || d.exam_trap_en ? `<p class="k-flags">⚠️ ${esc(modeText(d.exam_trap_zh || d.exam_trap_en, d.exam_trap_en || d.exam_trap_zh))}</p>` : ""}
           ${gap ? `<p class="k-meta k-pharm-gap">${esc(gap)}</p>` : ""}
           <p class="k-meta">${esc(modeText("草稿 · 禁忌與交互作用引用官方標籤", "draft · contraindications and interactions cite the official label"))}</p>
@@ -2890,7 +2903,11 @@
     }).join("");
 
     pharmHost.innerHTML = `
-      <div class="k-toolbar k-toolbar--single">
+      <div class="k-toolbar k-toolbar--single pharm-tools">
+        <label class="pharm-recall">
+          <input type="checkbox" id="pharmRecall" aria-controls="pharmGrid" />
+          <span><span class="i18n-zh">遮住答案自測 </span><span class="i18n-en">Self-test</span></span>
+        </label>
         <input type="search" id="pharmFilter" aria-label="${esc(modeText("搜尋西藥 Search drugs", "Search drugs"))}" data-mode-aria-label data-bilingual-aria-label="搜尋西藥 Search drugs" data-english-aria-label="Search drugs" placeholder="${esc(modeText("搜尋藥名、分類、機轉、適應症、記憶法…", "Search drugs, class, mechanism, indications, mnemonics…"))}" class="k-filter" />
       </div>
       <details class="k-category-drawer">
@@ -2925,6 +2942,7 @@
       el("pharmGrid").innerHTML = renderPharm(hit) || '<p class="k-missing">沒有符合的西藥 / No matching drugs.</p>';
     };
     el("pharmFilter").addEventListener("input", updatePharmGrid);
+    el("pharmRecall").addEventListener("change", updatePharmGrid);
     el("pharmCategoryFilter").addEventListener("change", updatePharmGrid);
     buildCategoryChips("pharmCatChips", "pharmCategoryFilter", pharmDrugs, classNameOf, updatePharmGrid);
     pharmHost.addEventListener("click", (event) => {
