@@ -172,13 +172,19 @@
     row.errors.push(...v.errors.map((e) => `learning:${e}`));
     row.warnings.push(...v.warnings.map((w) => `learning:${w}`));
     const summary = { noteId, caseId: ctx.caseId, visitDate: str(ctx.note.visitDate), total: arr(it.learning && it.learning.items).length,
-      add: 0, same: 0, conflicts: [], apply: false };
+      add: 0, same: 0, conflicts: [], gaps: [], apply: false };
     if (opts.learningError) row.errors.push(`learning:${opts.learningError} —— 這次不能寫學習項目(避免蓋掉雲端那份)`);
     else if (!v.errors.length) {
       const m = L.mergeLearning(opts.learningDoc || L.emptyDoc(), noteId, { caseId: ctx.caseId, visitDate: str(ctx.note.visitDate), items: v.items });
       if (m.error) row.errors.push(`learning:${m.error}`);
       summary.add = m.added; summary.same = m.same; summary.conflicts = m.conflicts;
       if (m.conflicts.length) row.warnings.push(`learning:${m.conflicts.length} 項的 id 已經在學習層、內容不同 —— 保留原本那筆,不覆蓋(${m.conflicts.join("、")})`);
+      // §5 refs 只放既有知識卡 id;卡不存在 → 寫入後進知識缺口。只提醒、不擋(缺卡不是交接檔的錯)。
+      // opts.refExists 沒給 = 沒辦法判斷 → 不列(unresolvedRefs 回 []),不會把整包都當缺口。
+      // 只看這次真的新加的項目:重放同一份交接檔是零變化,不能把缺口的「遇到幾次」再灌一次。
+      const added = new Set(arr(m.addedIds));
+      summary.gaps = typeof L.unresolvedRefs === "function" ? L.unresolvedRefs(v.items.filter((x) => added.has(str(x && x.id))), opts.refExists) : [];
+      if (summary.gaps.length) row.warnings.push(`learning:引用的知識卡查不到 ${summary.gaps.join("、")} —— 照樣匯入,寫入後記進知識缺口`);
     }
     row.learning = summary;
   }
@@ -384,7 +390,7 @@
       const m = L.mergeLearning(out, r.learning.noteId, { caseId: r.learning.caseId, visitDate: r.learning.visitDate, items: it.learning.items });
       if (m.error) throw new Error(m.error);
       out = m.doc;
-      results.push({ ref: r.ref, noteId: r.learning.noteId, added: m.added, same: m.same, conflicts: m.conflicts });
+      results.push({ ref: r.ref, noteId: r.learning.noteId, added: m.added, same: m.same, conflicts: m.conflicts, gaps: arr(r.learning.gaps) });
     }
     return { doc: out, results };
   }
@@ -524,8 +530,31 @@
     return { schema: RECEIPT_SCHEMA, importedAt: str(o.importedAt), file, before: count(before), after: count(after), rows };
   }
 
+  /* 收據的學習層那一段(2026-12-16;回 Codex 12/11 問的「學習層寫入筆數與部分失敗」)。
+   * 只有數字、學習項目 id、知識卡 id —— 不帶任何學習內容(收據可以下載,跟病例收據同一個「只含代號」原則)。
+   *   none     這批沒有學習項目
+   *   written  寫進去了:每列加了幾項、已經在的幾項、id 相同但內容不同而保留原本的是哪些、引用了但查不到的知識卡
+   *   failed   病例已寫、學習層沒寫(學習層是整份一次寫,沒有「寫一半」);error = 原因第一行,重新匯入同一份會補上
+   * 附在 importReceipt 的結果上(receipt.learning),不改 RECEIPT_STATUSES —— 那六種描述的是病例列。 */
+  const LEARNING_RECEIPT_STATUSES = ["none", "written", "failed"];
+  function learningReceipt(input) {
+    const o = input || {};
+    const planned = arr(o.plan && o.plan.learningToApply);
+    const empty = (status, error) => ({ status, added: 0, same: 0, conflicts: 0, gaps: [], rows: [], error: error || "" });
+    if (!planned.length) return empty("none");
+    if (o.error) {
+      const out = empty("failed", str(o.error).split("\n")[0]);
+      out.rows = planned.map((r) => ({ ref: str(r.ref), noteId: str(r.learning && r.learning.noteId), status: "failed", added: 0, same: 0, conflicts: [], gaps: [] }));
+      return out;
+    }
+    const rows = arr(o.results).map((x) => ({ ref: str(x.ref), noteId: str(x.noteId), status: "written",
+      added: Number(x.added) || 0, same: Number(x.same) || 0, conflicts: arr(x.conflicts).map(str), gaps: arr(x.gaps).map(str) }));
+    return { status: "written", added: rows.reduce((s, r) => s + r.added, 0), same: rows.reduce((s, r) => s + r.same, 0),
+      conflicts: rows.reduce((s, r) => s + r.conflicts.length, 0), gaps: [...new Set(rows.flatMap((r) => r.gaps))], rows, error: "" };
+  }
+
   const api = { SCHEMA, LABEL_KEYS, LABEL_NAMES, NOTE_KEYS_V1, FORBIDDEN_NOTE_KEYS, parseHandoff, planHandoff, applyHandoff, applyHandoffLearning,
-    RECEIPT_SCHEMA, RECEIPT_STATUSES, importReceipt,
+    RECEIPT_SCHEMA, RECEIPT_STATUSES, importReceipt, LEARNING_RECEIPT_STATUSES, learningReceipt,
     isDisplayCode, isOutreachSerial, normalizeDisplay, noteIdFor, caseIdFor };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingVisitHandoff = api;

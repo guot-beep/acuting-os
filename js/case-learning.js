@@ -19,12 +19,16 @@
   const STORAGE_KEY = "acuting-case-learning-v1";
   const VERSION = 1;
   // §5 section 固定清單
+  // lesson(2026-12-16):End Shift 格式的「這個病人哪裡值得學」。原本沒有專屬 section,匯入時無處可放。
+  //   學什麼 → en / zh;為什麼(病歷裡的哪條線索)→ for[{ en|zh, cite }](必填、要指得回病歷);下次怎麼用 → purpose(一行)。
+  //   全用既有欄位:摘要畫面本來就會印 en/zh、for、purpose,不必等畫面改版才看得到(只缺標題,交 Codex)。
   const SECTIONS = [
     "tcm.disease", "tcm.candidate", "tcm.eight_principles", "tcm.zang_fu", "tcm.channel", "tcm.qi_blood_fluids",
     "tcm.root_branch", "tcm.pathogenesis", "tcm.differential", "tcm.tongue_pulse", "tcm.principle",
     "acu.set", "acu.overall", "acu.safety", "herb.formula", "herb.safety", "bio.differential", "bio.red_flag",
-    "ask.must", "ask.if_time", "ask.preceptor", "teaching", "observation", "verify",
+    "ask.must", "ask.if_time", "ask.preceptor", "teaching", "observation", "verify", "lesson",
   ];
+  const LESSON_SOURCES = ["ai_learning", "student_observation"];
   // §2:recorded 只存在病歷欄位,學習層不收
   const SOURCES = ["ai_learning", "preceptor_teaching", "student_observation", "knowledge_reference", "verification_needed"];
   const SUPPORT = ["supported", "possible", "insufficient"];   // 質性;不准數字信心度
@@ -146,6 +150,10 @@
       });
     }
     if (it.section === "tcm.candidate") arr(it.for).forEach((ev, j) => { if (isObj(ev) && !own(ev, "cite")) e.push(`${at} tcm.candidate 的支持依據 for[${j}] 要有 cite(指回病歷欄位與日期)`); });
+    if (it.section === "lesson") {
+      if (!LESSON_SOURCES.includes(it.source)) e.push(`${at} lesson(值得學)的 source 只能是 ${LESSON_SOURCES.join(" / ")} —— 醫師說的放 teaching`);
+      if (!arr(it.for).some((ev) => isObj(ev) && own(ev, "cite"))) e.push(`${at} lesson(值得學)要在 for 寫出病歷裡的哪條線索,並帶 cite(例 2026-12-03.subjective)`);
+    }
     numericConfidence(it, [`第${Number.isInteger(i) ? i + 1 : "?"}項`], e);
     return e;
   }
@@ -284,7 +292,7 @@
    *  - item id 已在:內容相同 = same;不同 = 保留原本那筆,列進 conflicts。新的 id 接在後面。從不刪除。 */
   function mergeLearning(doc, noteId, bundle) {
     const out = doc ? clone(doc) : emptyDoc();
-    const res = { doc: out, added: 0, same: 0, conflicts: [], error: null };
+    const res = { doc: out, added: 0, addedIds: [], same: 0, conflicts: [], error: null };
     if (!noteId) { res.error = "缺 SOAP id"; res.doc = doc; return res; }
     const prev = own(out.notes, noteId) ? out.notes[noteId] : null;
     if (prev && (prev.caseId !== bundle.caseId || prev.visitDate !== bundle.visitDate)) {
@@ -297,13 +305,28 @@
     const byId = new Map(entry.items.map((it) => [str(it && it.id), it]));
     for (const it of arr(bundle.items)) {
       const have = byId.get(str(it.id));
-      if (!have) { entry.items.push(clone(it)); byId.set(str(it.id), it); res.added++; }
+      if (!have) { entry.items.push(clone(it)); byId.set(str(it.id), it); res.added++; res.addedIds.push(str(it.id)); }
       else if (canon(have) === canon(it)) res.same++;
       else res.conflicts.push(str(it.id));
     }
     if (!prev && res.added) out.notes[noteId] = entry;
     if (!res.added) res.doc = doc ? clone(doc) : out;
     return res;
+  }
+
+  /** §5「refs 只放既有知識卡 id;卡不存在 → 進知識缺口」。回這包項目引用了、但 exists(id) 說查不到的 id(去重、照出現順序)。
+   *  exists 不是函式 = 沒辦法判斷 → 回 [](不猜「都不存在」,那會把整包都記成缺口)。只列,不擋匯入。 */
+  function unresolvedRefs(items, exists) {
+    if (typeof exists !== "function") return [];
+    const out = [];
+    for (const it of arr(items)) {
+      if (!isObj(it)) continue;
+      for (const id of [...arr(it.refs), ...(nonEmpty(it.patternId) ? [it.patternId] : [])]) {
+        const s = str(id).trim();
+        if (s && !out.includes(s) && !exists(s)) out.push(s);
+      }
+    }
+    return out;
   }
 
   // ─── 瀏覽器:跟病例同一個雲端(AcuTingClinicalBackend);沒有雲端服務的本機開法退回 localStorage ──
@@ -330,9 +353,9 @@
   }
 
   const api = {
-    STORAGE_KEY, VERSION, SECTIONS, SOURCES, SUPPORT, REVIEW, ROLES, MODES, ITEM_KEYS, EVIDENCE_KEYS, LEARNING_KEYS,
+    STORAGE_KEY, VERSION, SECTIONS, SOURCES, SUPPORT, REVIEW, ROLES, MODES, ITEM_KEYS, EVIDENCE_KEYS, LEARNING_KEYS, LESSON_SOURCES,
     emptyDoc, parseDoc, serialize, isVisitDate, parseAnchor, canon, itemErrors, locate, forNoteIn, createReader, audit,
-    validateLearning, mergeLearning,
+    validateLearning, mergeLearning, unresolvedRefs,
     // 畫面用的正式唯讀介面:forNote(soapId, cases) → { learning: { caseId, visitDate, items } } | null
     forNote: (soapId, cases) => browser.forNote(soapId, cases),
     status: () => browser.status(),

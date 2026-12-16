@@ -310,6 +310,55 @@ const planOne = (it, cases, opts) => H.planHandoff(cases || CASES, [it], {}, opt
   check("B46 計畫不改病例", JSON.stringify(CASES) === SNAP);
 }
 
+// ── LS. lesson(值得學,2026-12-16):End Shift「這個病人哪裡值得學」的落點 ─────────────
+{
+  const LESSON = { id: "l1", section: "lesson", source: "ai_learning", author: "ChatGPT", en: "Distal points first for desk-work shoulders (fictional)",
+    zh: "伏案肩痛先遠端取穴(虛構)", for: [{ zh: "伏案工作史(虛構)", cite: "case.historyPresent" }], purpose: "下次類似病人先問工作姿勢(虛構)" };
+  check("LS1 合格的值得學:0 錯", L.itemErrors(LESSON, 0).length === 0, L.itemErrors(LESSON, 0));
+  check("LS2 學生觀察也可以是值得學", L.itemErrors({ ...LESSON, source: "student_observation" }, 0).length === 0);
+  check("LS3 沒有 for → 擋(說不出病歷哪條線索就不算)", L.itemErrors({ ...LESSON, for: undefined }, 0).some((e) => /lesson.*線索/.test(e)));
+  check("LS4 for 沒有 cite → 擋", L.itemErrors({ ...LESSON, for: [{ zh: "伏案工作史(虛構)" }] }, 0).some((e) => /lesson.*cite/.test(e)));
+  check("LS5 醫師說的不放值得學(要放 teaching)", L.itemErrors({ ...LESSON, source: "preceptor_teaching", by: "Dr. Fiction", date: "2026-12-08", mode: "quote" }, 0).some((e) => /lesson.*source/.test(e)));
+  check("LS6 值得學也不收數字信心度", L.itemErrors({ ...LESSON, zh: "信心 80% 值得學(虛構)" }, 0).some((e) => /數字信心度/.test(e)));
+  const bad = planOne(itemOf({ learning: { items: [{ ...LESSON, for: [{ zh: "舌苔(虛構)", cite: "2026-12-08.tongueCoating" }] }] } }));
+  check("LS7 匯入:cite 指到沒內容的病歷欄位 → 擋(不編造依據)", hasErr(bad, /cite 2026-12-08\.tongueCoating 指不到/) && !bad.learning.apply, bad.errors);
+  const good = planOne(itemOf({ learning: { items: [LESSON] } }));
+  check("LS8 匯入:合格的值得學可以寫", !good.errors.length && good.learning.add === 1, good.errors);
+  // 畫面:Codex 的摘要畫面要印得出學什麼、為什麼、下次怎麼用(標題等 Codex 補,內容不能因此看不到)
+  const doc = clone(DOC);
+  doc.notes["soap.fx-a1"].items.push({ ...LESSON, for: [{ zh: "伏案工作史(虛構)", cite: "case.historyPresent" }] });
+  const html = B.render(viewOf(CASES, CASE_A, "2026-11-20", false, readerOf(JSON.stringify(doc))), RENDER_OPTS);
+  check("LS9 摘要畫面印出值得學的三段(學什麼 / 病歷線索 / 下次怎麼用)", [LESSON.en, "伏案工作史(虛構)", LESSON.purpose].every((t) => html.includes(t)));
+}
+
+// ── RG. 學習層引用的知識卡查不到 → 匯入後進知識缺口(§5,2026-12-16)──────────
+{
+  const items = [
+    { id: "g1", section: "herb.formula", source: "knowledge_reference", refs: ["formula.fx_missing", "formula.xiao_yao_san"], en: "Two refs (fictional)" },
+    { id: "g2", section: "tcm.candidate", source: "ai_learning", role: "possible_primary", patternId: "pattern.fx_missing", en: "Pattern ref (fictional)",
+      for: [{ en: "x", cite: "2026-11-20.subjective" }] },
+    { id: "g3", section: "herb.formula", source: "knowledge_reference", refs: ["formula.fx_missing"], en: "Same missing ref again (fictional)" },
+  ];
+  const exists = (id) => id === "formula.xiao_yao_san";
+  check("RG1 沒有查詢函式 → 不列(不猜全部不存在)", L.unresolvedRefs(items).length === 0);
+  check("RG2 列出 refs 與 patternId 裡查不到的,去重、照出現順序", JSON.stringify(L.unresolvedRefs(items, exists)) === JSON.stringify(["formula.fx_missing", "pattern.fx_missing"]), L.unresolvedRefs(items, exists));
+  const miss = planOne(itemOf(), CASES, { refExists: (id) => id !== "formula.xiao_yao_san" });
+  check("RG3 匯入:查不到的卡只提醒、不擋,照樣可寫", !miss.errors.length && miss.include && miss.learning.add === 6
+    && miss.warnings.some((w) => /查不到 formula\.xiao_yao_san/.test(w)) && JSON.stringify(miss.learning.gaps) === JSON.stringify(["formula.xiao_yao_san"]), miss);
+  const all = planOne(itemOf(), CASES, { refExists: () => true });
+  check("RG4 卡都在 → 沒有缺口提醒", !all.warnings.some((w) => /查不到/.test(w)) && all.learning.gaps.length === 0);
+  const noFn = planOne(itemOf());
+  check("RG5 沒給查詢函式(舊呼叫端)→ 行為跟以前一樣、gaps 空", !noFn.errors.length && noFn.learning.gaps.length === 0);
+  const plan = H.planHandoff(CASES, [itemOf()], {}, { refExists: (id) => id !== "formula.xiao_yao_san" });
+  const out = H.applyHandoffLearning(null, [itemOf()], plan);
+  check("RG6 寫入結果帶 gaps(app.js 用它記知識缺口)", JSON.stringify(out.results[0].gaps) === JSON.stringify(["formula.xiao_yao_san"]), out.results);
+  const replay = planOne(itemOf(), CASES, { learningDoc: out.doc, refExists: (id) => id !== "formula.xiao_yao_san" });
+  check("RG7 重放同一份:學習層零變化 → 不再列缺口(不灌「遇到幾次」)", replay.learning.add === 0 && replay.learning.same === 6 && replay.learning.gaps.length === 0
+    && !replay.warnings.some((w) => /查不到/.test(w)), replay.learning);
+  const m = L.mergeLearning(null, "soap.y", { caseId: "case.y", visitDate: "2026-12-08", items: [NEW_LEARN[0], NEW_LEARN[1]] });
+  check("RG8 mergeLearning 回報這次新加的 id", JSON.stringify(m.addedIds) === JSON.stringify(["n1", "n2"]), m.addedIds);
+}
+
 // ── C + F. 匯入 → 重匯 → 回讀(記憶體裡的雲端) ─────────────────────────
 function importRound(state, items, choices, opts) {
   const o = opts || {};
@@ -410,6 +459,34 @@ function importRound(state, items, choices, opts) {
   check("G12 備份腳本把學習層一起拉到站外", /"acuting-case-learning-v1"/.test(read("scripts/pull-clinical-from-d1.js")));
   check("G13 雲端鍵不用病例前綴(409 備份不會落在病例的衝突格)", !L.STORAGE_KEY.startsWith("acuting-clinical-"));
   check("G14 學習層沒有引用任何數字信心度欄位名", !/confidence/.test(L.ITEM_KEYS.join()));
+  const prot = (read("src/clinical-handler.mjs").match(/PROTECTED_KEYS = new Set\(\[([\s\S]*?)\]\)/) || [])[1] || "";
+  check("G15 PROTECTED_KEYS 含學習層(必帶 If-Match、不能 DELETE;開放交接檔寫入前就要在)", prot.includes(`"${L.STORAGE_KEY}"`));
+  check("G16 預覽把知識卡查詢交給計畫(refExists: learningRefExists)", /refExists: learningRefExists/.test(fn("handoffPlan")));
+  check("G17 寫進去之後才記缺口,而且記缺口失敗不會把學習層改報成沒寫入", /L\.writeDoc\(out\.doc\);[\s\S]*try \{ for \(const id of new Set\(out\.results\.flatMap\(\(x\) => x\.gaps\)\)\) logKnowledgeGap\("learningRefs", id\); \}\s*\n\s*catch \(gapErr\)/.test(apply));
+  check("G18 知識缺口有「學習層引用的知識卡」這一類", /learningRefs: "學習層引用的知識卡/.test(app));
+  check("G19 契約 §5 的 section 清單含 lesson", /`teaching`、`observation`、`verify`、`lesson`/.test(read("docs/CLINICAL_RECORD_CONTRACT.md")));
+  // G20 行為真值表:把 app.js 的 learningRefExists 抽出來,配假的知識庫跑。
+  // 2026-12-16 真瀏覽器抓到第一版把 cond.* 查在 conditions(那裡只有 western_condition.*),每一張病症卡都會被誤記成缺口 ——
+  // 正則比對的接線檢查看不出「查錯集合」,所以這裡真的執行。
+  const colls = (app.match(/const LEARNING_REF_COLLECTIONS = \{[\s\S]*?\};/) || [""])[0];
+  const fnSrc = (app.match(/function learningRefExists\(id\) \{[\s\S]*?\n\}\n/) || [""])[0];
+  let exists = null;
+  try {
+    const window = { ACUTING_KNOWLEDGE: {
+      conditionCanon: { records: [{ id: "cond.fx_shoulder" }, { id: "cond.fx_old", review_status: "deprecated" }] },
+      conditions: { records: [{ id: "western_condition.fx_pcos" }] }, tdisRegistry: { records: [{ id: "tdis.fx_bi" }] },
+      symptoms: { records: [{ id: "sym.fx_headache" }] }, clinicalExams: { records: [{ id: "exam.fx_rom" }] }, medications: [{ id: "med.fx_clomiphene" }] } };
+    const globalThis = { ACUTING_KNOWLEDGE_API: { hasRecord: (kind, id) => ({ formula: ["formula.fx_a"], herb: ["herb.fx_b"], pattern: ["pattern.fx_c"], pharm: ["drug.fx_d"] }[kind] || []).includes(id) } };
+    const points = [{ code: "LI4" }, { code: "ex.hn3" }];
+    exists = new Function("window", "globalThis", "points", `${colls}\n${fnSrc}\nreturn learningRefExists;`)(window, globalThis, points);
+  } catch (e) { exists = null; }
+  const table = [
+    ["formula.fx_a", true], ["formula.fx_zz", false], ["herb.fx_b", true], ["pattern.fx_c", true], ["drug.fx_d", true], ["drug.fx_zz", false],
+    ["cond.fx_shoulder", true], ["cond.fx_old", false], ["cond.fx_zz", false], ["western_condition.fx_pcos", true], ["tdis.fx_bi", true],
+    ["sym.fx_headache", true], ["sym.pain", false], ["exam.fx_rom", true], ["med.fx_clomiphene", true], ["LI4", true], ["ex.hn3", true], ["ZZ99", false], ["", false],
+  ];
+  const wrong = exists ? table.filter(([id, want]) => exists(id) !== want) : table;
+  check(`G20 learningRefExists 行為真值表 ${table.length} 條(病症卡查 conditionCanon、退役卡算查不到、分類節點不是卡)`, !!exists && wrong.length === 0, wrong);
 }
 
 console.log(`validate-case-learning: ${pass} PASS / ${fail} FAIL`);

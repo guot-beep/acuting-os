@@ -163,6 +163,36 @@ const rr = (ref) => rc.rows.find((x) => x.ref === ref);
   check("R20 重放零變化:after 的病例數與 SOAP 數跟 before 相同", rc2.before.cases === rc2.after.cases && rc2.before.soap === rc2.after.soap, [rc2.before, rc2.after]);
 }
 
+// ── LR. 收據的學習層那一段(2026-12-16;learningReceipt,附在 receipt.learning)────────
+{
+  const LCASE = [{ id: "case.fx-lr", patientCode: "PT-FX9201", displayCode: "ZQL", caseTitle: "SENTINEL fictional LR",
+    soapNotes: [{ id: "soap.fx-lr0", visitDate: "2026-12-01", subjective: "SENTINEL fictional S lr0" }] }];
+  const lItem = (ref, items) => ({ ref, patientCode: "PT-FX9201",
+    note: { visitDate: "2026-12-10", subjective: "SENTINEL fictional S " + ref }, learning: { items } });
+  const ITEMS = [
+    { id: "x1", section: "ask.must", source: "ai_learning", en: "SENTINEL fictional question", zh: "SENTINEL 虛構問題" },
+    { id: "x2", section: "herb.formula", source: "knowledge_reference", refs: ["formula.fx_missing"], en: "SENTINEL fictional ref" },
+  ];
+  const items = [lItem("2026-12-10_FX-LR1", clone(ITEMS))];
+  const plan = H.planHandoff(LCASE, items, {}, { learningDoc: null, learningError: null, refExists: (id) => id !== "formula.fx_missing" });
+  const none = H.learningReceipt({ plan: { learningToApply: [] } });
+  check("LR1 這批沒有學習項目 → status none、全是 0", none.status === "none" && none.added === 0 && none.rows.length === 0 && none.error === "", none);
+  check("LR2 狀態只有三種", JSON.stringify(H.LEARNING_RECEIPT_STATUSES) === JSON.stringify(["none", "written", "failed"]));
+  const applied = H.applyHandoffLearning(null, items, plan);
+  const w = H.learningReceipt({ plan, results: applied.results });
+  check("LR3 寫入:加了 2 項、查不到的知識卡列出", w.status === "written" && w.added === 2 && w.same === 0 && w.conflicts === 0
+    && JSON.stringify(w.gaps) === JSON.stringify(["formula.fx_missing"]) && w.rows.length === 1 && w.rows[0].status === "written", w);
+  check("LR4 收據不帶學習內容(SENTINEL 不出現)", !/SENTINEL/.test(JSON.stringify(w)), w);
+  const twice = H.applyHandoffLearning(applied.doc, items, plan);
+  const w2 = H.learningReceipt({ plan, results: twice.results });
+  check("LR5 重放:加 0、已在 2", w2.status === "written" && w2.added === 0 && w2.same === 2, w2);
+  const f = H.learningReceipt({ plan, error: "雲端拒絕寫入(HTTP 409)\n第二行細節不進收據" });
+  check("LR6 失敗:status failed、每列標 failed、加 0、原因只留第一行", f.status === "failed" && f.added === 0 && f.rows.length === 1
+    && f.rows[0].status === "failed" && f.error === "雲端拒絕寫入(HTTP 409)", f);
+  const frozen = deepFreeze(clone({ plan, results: applied.results }));
+  check("LR7 純函式:輸入凍結也能算,兩次逐字相同", JSON.stringify(H.learningReceipt(frozen)) === JSON.stringify(H.learningReceipt(frozen)));
+}
+
 // ── W. 接線(app.js)──────────────────────────────────────────────────
 {
   const app = read("app.js");
@@ -177,6 +207,9 @@ const rr = (ref) => rc.rows.find((x) => x.ref === ref);
     && (app.match(/(?<!let )handoffReceipt = null/g) || []).length === 1);
   check("W5 applyHandoffCases 存檔失敗會回滾、回 false(收據的前提)", /if \(!persistClinicalCases\(\)\) \{\s*clinicalCases = snapshot;[\s\S]*?return false;/.test(fn("applyHandoffCases")));
   check("W6 validate.yml 跑這支", /node scripts\/validate-import-receipt\.js/.test(read(".github/workflows/validate.yml")));
+  check("W7 學習層寫進去之後才把 written 段落附到收據", /L\.writeDoc\(out\.doc\);[\s\S]*learning: H\.learningReceipt\(\{ plan, results: out\.results \}\)/.test(apply));
+  check("W8 學習層沒寫進去 → 收據標 failed(帶原因)", /catch \(e\) \{[\s\S]*learning: H\.learningReceipt\(\{ plan, error: e\.message \}\)/.test(apply));
+  check("W9 這批沒有學習項目 → 收據也有 learning 段落(none)", /else if \(handoffReceipt\) \{[\s\S]*?learning: H\.learningReceipt\(\{ plan \}\)/.test(apply));
 }
 
 console.log(`validate-import-receipt: ${pass} PASS / ${fail} FAIL`);

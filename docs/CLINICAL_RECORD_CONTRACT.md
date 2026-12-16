@@ -131,9 +131,15 @@ image / descriptive`;對不到卡的項目 `mapped: false` 但**照樣顯示原�
 - `section` 固定清單:`tcm.disease / candidate / eight_principles / zang_fu / channel / qi_blood_fluids /
   root_branch / pathogenesis / differential / tongue_pulse / principle`、`acu.set / overall / safety`、
   `herb.formula / safety`、`bio.differential / red_flag`、`ask.must / if_time / preceptor`、
-  `teaching`、`observation`、`verify`。
+  `teaching`、`observation`、`verify`、`lesson`。
+- `lesson`(2026-12-16 加,End Shift 格式「這個病人哪裡值得學」):學什麼 → `en` / `zh`;為什麼(病歷裡的哪條線索)→
+  `for: [{ en|zh, cite }]`,**至少一條帶 `cite`**(指不回病歷就不算值得學);下次怎麼用 → `purpose`(一行)。
+  `source` 只能是 `ai_learning` 或 `student_observation`(醫師說的放 `teaching`)。全用既有欄位,摘要畫面本來就印得出來。
 - `support` 只用 `supported / possible / insufficient`(質性),**不准用數字信心度**。
 - `refs` 只放既有知識卡 id;卡不存在 → 進知識缺口,不把課本內容複製進來。
+  (2026-12-16 起由匯入自動做:預覽列提醒、照樣匯入;學習層寫進去之後記進知識缺口「學習層引用的知識卡」那一類。
+  `patternId` 同一條規則。依 id 前綴判斷種類:`formula.` `herb.` `pattern.` `drug.` `med.` `cond.`(病症卡在 conditionCanon)
+  `western_condition.` `tdis.` `sym.` `exam.`,其餘當穴位代碼;退役卡算查不到。`sym.pain` 這類症狀分類節點不是卡,也算查不到。)
 - `review`:`unreviewed`(預設) / `reviewed`(Ting 讀過) / `confirmed_by_preceptor`。
   只有醫師在病歷上寫下來,才會變成紀錄層的診斷;`review` 狀態本身**不會**把 AI 內容升格。
 - 病歷被刪或改 id → 學習項目變成「孤兒」,在整理畫面列出,不自動刪。

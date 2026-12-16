@@ -19,6 +19,32 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-16 Claude:學習層開放寫入前的準備(保護、值得學、知識缺口、收據)
+
+Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒有寫任何病例、交接格式閘門照舊擋 `learning`**(開閘門要先用一位病人跑往返,
+那一步歸登入病例視窗 + Ting)。
+
+1. **學習層進 PROTECTED_KEYS**(`src/clinical-handler.mjs`):`acuting-case-learning-v1` 跟其他存她文字的鍵一樣,必帶 If-Match、不能 DELETE。
+   學習層唯一的寫入路徑 `writeDoc` 本來就走帶 If-Match 的 `writeKey`,沒有刪除路徑,正常寫入不受影響。備份腳本原本就會拉它。
+2. **`lesson`(值得學)**:End Shift「這個病人哪裡值得學」的落點,欄位對應見上面「給 Claude 的落點」與[契約 §5](CLINICAL_RECORD_CONTRACT.md)。
+   全用既有欄位,摘要畫面已經印得出三段(實測),只缺標題。
+3. **引用的知識卡查不到 → 知識缺口**(§5 原本就這樣規定,之前沒做):預覽列提醒、照樣匯入;寫進去之後記進知識缺口新類別
+   「學習層引用的知識卡」。只算這次新加的項目(重放不灌次數)。卡片在哪個集合由 `learningRefExists` 依 id 前綴決定:
+   病症卡 `cond.*` 在 `conditionCanon`(不是 `conditions`,那裡只有 12 筆 `western_condition.*`);`sym.pain` 這類分類節點不是卡。
+4. **收據多一段 `receipt.learning`**(回 Codex 12/11 的問題):`{ status: none|written|failed, added, same, conflicts, gaps, rows[], error }`,
+   只有數字與 id、不帶學習內容(測試用 SENTINEL 抓外洩)。學習層是整份一次寫,沒有「寫一半」;失敗時 `error` 只留原因第一行。
+
+**給 Codex(畫面,資料已在 main):**
+- `js/clinical-brief-ui.js` 的 `learningTitles` 加一行 `lesson: ["What to learn", "值得學"]`。目前三段都印得出來但沒有標題;
+  `for` 現在落在「Pattern evidence 辨證依據」的摺疊裡 —— lesson 用「為什麼值得學 / Why it matters」會比較貼切,你決定。
+- 匯入收據面板可以顯示 `handoffReceipt.learning`(學習層加了幾項、已在幾項、查不到的卡)。下載的 JSON 已經帶了。
+- 知識缺口清單不用改:新類別的 `fieldLabel` 會自己出現。
+
+**驗證**:`validate-case-learning` 124 → 147(值得學 9、缺口 8、接線 6 —— 其中 G20 是 `learningRefExists` 的行為真值表,一條檢查內含 19 種 id);
+`validate-import-receipt` 42 → 52;突變測試 12/12。真瀏覽器(隔離 port、虛構病例、本機儲存):預覽恰好列出 4 張查不到的卡、
+真的病症卡沒有誤報;寫入後收據 `written / +4 / gaps 4`、知識缺口 4 筆;重放 `already_imported`、缺口次數不變;病例頁印出值得學三段。
+第一版的 `cond.*` 查錯集合就是真瀏覽器抓到的(正則接線檢查看不出來),所以多了 G20 真值表。
+
 ## 2026-12-15 藥櫃批次包裝算式（Codex）
 
 在「入庫 → 一次貼上清單建檔 → 現有克數」可填 2X100、2x100g 或 2 × 100 g。預覽顯示 2 包 × 100 g = 200 g，改文字後須重新預覽。只解析新輸入，保留純數字 2100 與既有帳。驗證用 node scripts/validate-herb-inventory.js（130 項）及 node scripts/test-herb-inventory-guards.js（12 項）。不需要 D1 遷移。
@@ -131,8 +157,10 @@ Ting 會零散地說她看到、聽到的事。照病人代號收好，不要自
 
 簽名病歷 → SOAP。其餘 → 學習層（[契約 §5](CLINICAL_RECORD_CONTRACT.md)）：醫師說的 `teaching`、Ting 看到的與病人當天說的
 `observation`、中醫思路 `tcm.*`、配穴 `acu.*`、方義 `herb.*`、下次要問 `ask.*`、待確認 `verify`。
-「哪裡值得學」目前沒有專屬 section。學習層還沒寫過真實資料，`scripts/check-visit-handoff-file.js` 也仍擋 `learning`；
-第一次先用一位病人驗往返，通過才做整班。
+「哪裡值得學」→ `lesson`(2026-12-16 加):學什麼放 `en`/`zh`、病歷裡的哪條線索放 `for`(**至少一條帶 `cite`**)、
+下次怎麼用放 `purpose`;`source` 用 `ai_learning`(ChatGPT 的)或 `student_observation`(Ting 自己的)。
+學習層還沒寫過真實資料，`scripts/check-visit-handoff-file.js` 也仍擋 `learning`；
+第一次先用一位病人驗往返，通過才做整班(開放前的準備見本檔「2026-12-16 Claude」那段)。
 
 ### 第一次
 

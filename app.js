@@ -333,6 +333,7 @@ const KNOWLEDGE_GAP_FIELD_LABELS = {
   westernConditions: "西醫病名 Western condition",
   easternDiseases: "中醫病名 Eastern disease",
   tcmPatterns: "證型 TCM pattern",
+  learningRefs: "學習層引用的知識卡 Learning reference",   // D39 §5:refs / patternId 查不到卡 → 匯入後記這裡(2026-12-16)
 };
 
 // Config-integrity self-check (2026-08, docs/OUTCOME_METRICS_SEMANTIC_AUDIT_V2.md
@@ -10174,7 +10175,28 @@ function handoffPlan() {
   const wantsLearning = handoffDoc.items.some((it) => it && it.learning !== undefined);
   const read = wantsLearning && L ? L.readDoc() : { doc: null, error: null };
   return AcuTingVisitHandoff.planHandoff(clinicalCases, handoffDoc.items, handoffChoices,
-    wantsLearning ? { learningDoc: read.doc, learningError: read.error } : {});
+    wantsLearning ? { learningDoc: read.doc, learningError: read.error, refExists: learningRefExists } : {});
+}
+
+// D39 §5:學習層的 refs / patternId 只放既有知識卡 id;查不到 → 匯入後記進知識缺口(2026-12-16)。
+// 依 id 前綴判斷種類。認不得的前綴、或該種類的查詢器還沒載入 → 一律「查不到」:
+// 查不到時使用者看到的是知識缺口清單多一筆(可以自己刪),而不是一張點了沒反應的卡被當成存在。
+function learningRefExists(id) {
+  // 卡片實際放在哪個集合(2026-12-16 真瀏覽器量的):病症卡 cond.* 在 conditionCanon(508),不是 conditions(那裡是 12 筆
+  // western_condition.*);sym.pain 這類是症狀分類樹的節點,不在 symptoms 卡片裡 → 查不到是對的(沒有卡可開)。
+  // 放在函式裡而不是頂層 const:頂層會落在第一次 render() 的 TDZ(validate-boot-order 擋)。
+  const LEARNING_REF_COLLECTIONS = { cond: "conditionCanon", western_condition: "conditions", tdis: "tdisRegistry",
+    sym: "symptoms", exam: "clinicalExams", med: "medications" };
+  const s = String(id || "").trim();
+  const api = globalThis.ACUTING_KNOWLEDGE_API;
+  const has = (kind) => !!(api && typeof api.hasRecord === "function" && api.hasRecord(kind, s));
+  const K = window.ACUTING_KNOWLEDGE || {};
+  const recs = (coll) => { const v = K[coll]; return Array.isArray(v) ? v : ((v && v.records) || []); };
+  const prefix = s.includes(".") ? s.slice(0, s.indexOf(".")) : "";
+  if (prefix === "formula" || prefix === "herb" || prefix === "pattern") return has(prefix);
+  if (prefix === "drug") return has("pharm");
+  if (LEARNING_REF_COLLECTIONS[prefix]) return recs(LEARNING_REF_COLLECTIONS[prefix]).some((r) => r && r.id === s && r.review_status !== "deprecated");
+  return points.some((p) => p && p.code === s);   // 其餘當穴位代碼(LI4、ex.hn3…)
 }
 
 // 每次選擇改變只重畫各列的狀態格與底部按鈕;代號輸入框不重畫(游標不跳)。
@@ -10406,11 +10428,19 @@ function applyHandoffFromPanel() {
       if (read.error) throw new Error(read.error);
       const out = H.applyHandoffLearning(read.doc, handoffDoc.items, plan);
       L.writeDoc(out.doc);
-      learnResult = out.results.map((x) => `${label(x.ref)} → 學習層 +${x.added} 項${x.same ? `(已在 ${x.same})` : ""}${x.conflicts.length ? `(id 相同內容不同 ${x.conflicts.length},保留原本)` : ""}`);
+      learnResult = out.results.map((x) => `${label(x.ref)} → 學習層 +${x.added} 項${x.same ? `(已在 ${x.same})` : ""}${x.conflicts.length ? `(id 相同內容不同 ${x.conflicts.length},保留原本)` : ""}${x.gaps.length ? `(查不到的知識卡 ${x.gaps.length},已記進知識缺口)` : ""}`);
+      // 收據附上學習層那一段(只有數字與 id);寫進去之後才記缺口 —— 學習層沒寫到就不記
+      if (handoffReceipt) handoffReceipt = Object.assign({}, handoffReceipt, { learning: H.learningReceipt({ plan, results: out.results }) });
+      // 記缺口失敗不能把「學習層已寫入」變成「沒寫入」:分開接,照實說沒記上
+      try { for (const id of new Set(out.results.flatMap((x) => x.gaps))) logKnowledgeGap("learningRefs", id); }
+      catch (gapErr) { learnResult.push(`知識缺口沒記上:${gapErr.message}(學習層已寫入,不受影響)`); }
     } catch (e) {
       learnFailed = true;
+      if (handoffReceipt) handoffReceipt = Object.assign({}, handoffReceipt, { learning: H.learningReceipt({ plan, error: e.message }) });
       alert(`${plan.toApply.length ? "病例已寫入;" : ""}學習層沒有寫進去:${e.message}\n\n重新匯入同一份交接檔會補上(同一個 ref 不會重複)。`);
     }
+  } else if (handoffReceipt) {
+    handoffReceipt = Object.assign({}, handoffReceipt, { learning: H.learningReceipt({ plan }) });
   }
   handoffLearningResult = { messages: learnResult, error: learnFailed };
   handoffBackedUp = false;   // 下一批寫入前再備份一次

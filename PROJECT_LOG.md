@@ -1,3 +1,38 @@
+# 2026-12-16 — 學習層開放寫入前的準備:進保護名單、「值得學」落點、引用查不到的卡進知識缺口、收據帶學習層
+
+Ting:「整合所有最新 handoff 看看有甚麼可以做的」→「你做該做的」→「你繼續做你該做的,我請他們忙西藥卡」。
+**MEASURED TREE: claude/learning-prep-2026-12-16(基底 main @ f2324def)**
+
+整合交接的結論:D39 學習層程式早就在 main,但交接格式閘門仍擋 `learning`,學習層 0 筆真實資料 —— 12/14 起 Ting 與 ChatGPT 的
+End Shift 內容沒有地方進 OS。開閘門前缺的四件都是資料層,這一筆補齊;開閘門本身(一位病人往返)歸登入病例視窗 + Ting,沒動。
+
+| 項 | 做法 | before → after |
+|---|---|---|
+| 保護名單 | `src/clinical-handler.mjs` PROTECTED_KEYS 加 `acuting-case-learning-v1`(必帶 If-Match、不能 DELETE)。唯一寫入路徑 `writeDoc` 本來就帶 If-Match,沒有刪除路徑 | PROTECTED_KEYS 9 → 10 個鍵 |
+| 值得學 `lesson` | End Shift「這個病人哪裡值得學」原本沒有 section。學什麼 → en/zh;病歷線索 → `for`(至少一條帶 cite,指不回病歷就擋);下次怎麼用 → `purpose`。全用既有欄位,畫面已印得出三段 | section 24 → 25 |
+| 引用查不到的卡 → 知識缺口 | 契約 §5 本來就規定,之前沒做。預覽提醒、照樣匯入;寫進去之後記進新類別「學習層引用的知識卡」;只算這次新加的項目(重放不灌次數) | 自動記缺口 0 → 有 |
+| 收據 `receipt.learning` | 回 Codex 12/11 的問題:`status none/written/failed`、加幾項、已在幾項、id 衝突、查不到的卡;只有數字與 id | 收據的學習層資訊 0 → 有 |
+
+**驗證**:`validate-case-learning` 124 → 147、`validate-import-receipt` 42 → 52;突變測試 12/12(故意弄壞 12 種,每種都有測試變紅);
+本機 green job 154 步、152 過、0 紅(2 步多行另驗:generated 已提交 PASS);ratchet job 唯一的紅是 Linux 的 sudo apt-get;
+`check-added-patient-codes` 比對 107 份本機匯出,新增內容命中 0。
+真瀏覽器(隔離 port 8697、去掉雲端宣告的暫時測試頁、虛構病例,測完清掉):預覽恰好列出 4 張查不到的卡、真的病症卡不誤報;
+寫入後收據 `written / +4 / 缺口 4`、知識缺口 4 筆、收據不含學習內容;重放 `already_imported`、缺口次數不變;病例頁印出值得學三段。
+
+## 實測抓到並修掉的兩個缺陷(都是這批自己的)
+
+1. **病症卡查錯集合**:第一版把 `cond.*` 查在 `conditions`,那裡只有 12 筆 `western_condition.*`;508 張病症卡在 `conditionCanon`。
+   照第一版,每一張真的病症卡都會被誤記成知識缺口。測試全綠、真瀏覽器才抓到 —— 正則比對的接線檢查看不出「查錯集合」,
+   所以加了 G20:把 app.js 的 `learningRefExists` 抽出來配假知識庫跑 19 種 id。順手補上 `tdis.*`、`exam.*`、`med.*`、`western_condition.*`。
+   (`sym.pain` 被判查不到是對的:它是症狀分類樹的節點,不是卡。)
+2. **重放灌缺口次數**:同一份交接檔重匯,學習層零變化,缺口卻會再記一次。改成只算這次新加的項目。
+
+## 給別人的
+
+- **Codex**:`learningTitles` 加 `lesson`(目前三段印得出來但沒有標題);收據面板可顯示 `handoffReceipt.learning`。細節在 `docs/AI_TEAM_HANDOFF.md`「2026-12-16 Claude」。
+- **登入病例視窗 + Ting**:開閘門前用一位病人跑一次真的往返;通過後同一個 commit 改 `scripts/check-visit-handoff-file.js`(改成驗 learning 形狀)。
+- 沒做:`pathomechanism` 能不能從交接檔帶入(契約擋、匯入標準說可以)—— 等 Ting 選一邊。
+
 # 2026-12-15 — 藥櫃批次包裝算式
 
 - 「現有克數」的 2X100 由誤讀 2,100 g 改為 2 包 × 100 g，共 200 g。純數字 2100 維持原值。
