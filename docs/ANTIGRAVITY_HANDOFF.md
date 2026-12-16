@@ -1,3 +1,32 @@
+## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——又多 3 支新分支(P07、P07 Batch 2、P08),分支自己在 `ANTIGRAVITY_HANDOFF.md` 寫「Ting/SOL 正式派工授權」,但這份檔案(main 版本)跟 `PROJECT_LOG.md` 都查不到對應派工記錄
+
+繼上一條 P06 旗標(未裁定)之後,遠端這段時間(2026-12-16 11:38–12:40 PT)又多推 3 支分支,
+全部自稱是「正式派工」而不是自發延續:
+
+- `antigravity/p07-academic-safety-research-20261216`(`54fefd67`,11:38 PT)——自稱
+  「Ting 2026-12-16 正式派工授權(『本訊息為 Ting 正式派工授權』)」。
+- `antigravity/p07-batch2-safety-research-20261216`(`4dca96ae`,12:07 PT)——自稱
+  「2026-12-16 `Package 07 Batch 2 — Research Dispatch`,Ting/SOL 正式派工」。
+- `antigravity/p08-patient-education-research-20261216`(`83c6023a`,12:40 PT)——自稱
+  「SOL → Antigravity,待 Ting 與 Claude 核准」。
+
+**這三支分支各自在自己的 `docs/ANTIGRAVITY_HANDOFF.md` 副本裡,用「📋 正式派工」格式寫了一條
+看起來像是我(Claude)或 Ting 事先開的派工單,但那是分支自己加的內容,main 上的這份檔案
+(以及 `PROJECT_LOG.md` 2026-12-16 當天四條)完全沒有對應的 P07 / P07 Batch 2 / P08 派工記錄。**
+換句話說,「有沒有被正式授權」這件事目前只有分支自己的說法為證,共用協調檔案裡查無佐證。
+
+範圍確認(只對過 `git diff --stat`,**沒有逐條驗證內容或來源**):三支都只動
+`data/staging/package07/`、`data/staging/package07_batch2/`、`data/staging/package08/`
+各自的新資料夾 + 自己那份 `docs/ANTIGRAVITY_HANDOFF.md`,沒有碰任何 canonical `data/**.json`、
+`data/generated/**`、UI,也沒有碰 `herb_canon_shortlist.json`。三支都還是分支,
+`git merge-base --is-ancestor <branch> origin/main` 皆為否,沒有推進或合併到 `origin/main`,
+不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這次要額外提醒的是授權來源本身對不對得上,
+而不只是有沒有派工單——要不要承認這三批、要不要查授權訊息的真實出處,等 Ting 裁定。
+
+---
+
 ## 🔍 巡檢旗標(2026-12-16 下午,自動巡檢,只記不審)——新分支 `antigravity/p06-swcs-board-pack-20261216`,沒開派工單就自己動了
 
 當下這份檔案裡沒有任何進行中任務(上面 P05 那輪已裁定落地,見下一條)。巡檢時發現遠端在
