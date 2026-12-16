@@ -1,0 +1,1215 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "pharm_p1_deep_safety_diff_2026-12-16",
+  "date": "2026-12-16",
+  "base_sha": "a3827477949beb244b17d37b96998abd826a7f8d",
+  "branch": "antigravity/pharm-p1-recheck-20261216",
+  "policy_enforced": "Field-by-field live SPL XML comparison across boxed_warning, contraindications, warnings, drug_interactions, and monitoring. No blanket date refresh. Queue removal proposed ONLY when all five domains are field-verified with zero blocking gaps.",
+  "canonical_files_mutated": [],
+  "source_recheck_queue_mutated": false,
+  "summary": {
+    "drugs_deep_audited": 10,
+    "candidate_ready_to_clear_queue": 0,
+    "retain_in_queue_pending_backfill_or_scope": 10,
+    "cards_with_empty_warnings_array_despite_live_spl_warnings": 8,
+    "cards_missing_dedicated_monitoring_field": 10
+  },
+  "aspirin_scope_separation": {
+    "rule": "OTC Drug Facts (ac94cce3-9a39-41de-bb8b-10a5e5b8e83b, Hawaii Repack 81 mg delayed-release) MUST remain strictly separated from professional pharmacology sources. Never map OTC 'Ask a doctor' clauses to absolute contraindications.",
+    "otc_source_layer": {
+      "setid": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+      "title": "ASPIRIN 81 MG (ASPIRIN) TABLET, DELAYED RELEASE [HAWAII REPACK, INC.]",
+      "covered_scope": [
+        "OTC Do Not Use (salicylate/NSAID allergy)",
+        "OTC Warnings (Reye's syndrome, stomach bleeding, 3rd-trimester pregnancy)",
+        "OTC adult/child dosing directions"
+      ],
+      "uncovered_professional_scope": [
+        "COX-1/COX-2 irreversible acetylation mechanism",
+        "Professional adverse-effect profile",
+        "Graded drug-drug interactions (anticoagulants, methotrexate, ACEi/ARB, ibuprofen competitive COX-1 antagonism)",
+        "Prescription/cardioprotective clinical monitoring"
+      ]
+    },
+    "separate_professional_source_candidates_checked": {
+      "medlineplus": {
+        "url": "https://medlineplus.gov/druginfo/meds/a682878.html",
+        "http_status": 200,
+        "role": "NIH/NLM MedlinePlus consumer+clinical overview (NOT a substitute for FDA Rx labeling; separate from OTC Drug Facts)"
+      },
+      "dailymed_aspirin_spl_search_sample": [
+        {
+          "setid": "03876c71-60ec-3280-e063-6294a90a62dc",
+          "title": "HEB EFFERVESCENT PAIN RELIEF (ASPIRIN) TABLET, EFFERVESCENT [H. E. BUTT GROCERY COMPANY]",
+          "published_date": "Dec 14, 2026"
+        },
+        {
+          "setid": "075f36e1-110c-e839-e063-6294a90a89d7",
+          "title": "TOPCARE EFFERVESCENT PAIN RELIEF (ASPIRIN) TABLET, EFFERVESCENT [TOPCO ASSOCIATES LLC]",
+          "published_date": "Dec 14, 2026"
+        },
+        {
+          "setid": "079af5d7-1be8-2a93-e063-6294a90a496d",
+          "title": "QUALITY CHOICE EFFERVESCENT PAIN RELIEF (ASPIRIN) TABLET, EFFERVESCENT [CHAIN DRUG MARKETING ASSOCIATION, INC.]",
+          "published_date": "Dec 14, 2026"
+        },
+        {
+          "setid": "08133bf0-3c8f-e4d0-e063-6294a90af79a",
+          "title": "MARKET BASKET EFFERVESCENT PAIN RELIEF (ASPIRIN) TABLET, EFFERVESCENT [DEMOULAS SUPER MARKETS, INC.]",
+          "published_date": "Dec 14, 2026"
+        },
+        {
+          "setid": "08769966-2f6e-4fce-8391-ec1910ab5e7a",
+          "title": "ADULT LOW DOSE ENTERIC COATED ASPIRIN (ASPIRIN) TABLET, DELAYED RELEASE [BI-MART]",
+          "published_date": "Dec 14, 2026"
+        },
+        {
+          "setid": "0a342f72-45fd-3e12-e063-6394a90ae33e",
+          "title": "PUBLIX FAST RELIEF EFFERVESCENT - ORIGINAL FLAVOR (ASPIRIN) TABLET, EFFERVESCENT [PUBLIX SUPER MARKETS INC.]",
+          "published_date": "Dec 14, 2026"
+        }
+      ],
+      "recommendation": "SOL to designate an FDA Rx/professional monograph (e.g., FDA 21 CFR 343 professional labeling for aspirin or an approved Rx aspirin SPL / AHA-ACC antiplatelet guideline) for mechanism/interactions/adverse effects, keeping OTC Drug Facts explicitly tagged as OTC-only."
+    }
+  },
+  "records": [
+    {
+      "drug_id": "drug.warfarin",
+      "name_zh": "華法林",
+      "name_en": "Warfarin",
+      "dailymed_setid": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+      "live_spl_version": 56,
+      "live_published_date_iso": "2026-09-21",
+      "changed_since_2026_08_11": true,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 10,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 19,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 1012,
+          "preview": "WARNING: BLEEDING RISK \n \n \n \n Warfarin sodium  can cause major or fatal bleeding [see \n Warnings and Precautions (5.1) ] . \n \n Perform regular monitoring of INR in all treated patients [see \n Dosage and Administration (2.1) ] . \n \n Drugs, dietary changes, and other factors affect INR levels achieved with warfarin sodium  therapy [see \n Drug Intera"
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 2579,
+          "items_preview": [
+            "Pregnancy",
+            "Hemorrhagic tendencies or blood dyscrasias",
+            "Recent or contemplated surgery of the central nervous system or eye, or traumatic surgery resulting in large open surfaces [see Warnings and Precautions (5.8) ]",
+            "Bleeding tendencies associated with: − Active ulceration or overt bleeding of the gastrointestinal, genitourinary, or respiratory tract − Central nervous system hemorrhage − Cerebral aneurysms, dissecting aorta − Pericar",
+            "Threatened abortion, eclampsia, and preeclampsia",
+            "Unsupervised patients with conditions associated with potential high level of non-compliance",
+            "Spinal puncture and other diagnostic or therapeutic procedures with potential for uncontrollable bleeding",
+            "Hypersensitivity to warfarin or to any other components of this product (e.g., anaphylaxis) [see Adverse Reactions (6) ]"
+          ],
+          "text_preview": "4  CONTRAINDICATIONS \n \n \n Warfarin sodium is contraindicated in:\n \n Pregnancy\n \n Warfarin sodium is contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism [see \n Warnings and Precautions (5.7) \n and \n Use in Specific Populations (8.1 )] . Warfarin sodium can cause fetal harm when administered to a pregnant woman. Wa"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 8090,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Hemorrhage",
+            "5.2 Tissue Necrosis",
+            "5.3 Calciphylaxis",
+            "5.4 Acute Kidney Injury",
+            "5.5 Systemic Atheroemboli and Cholesterol Microemboli",
+            "5.6 Limb Ischemia, Necrosis, and Gangrene in Patients with HIT and HITTS",
+            "5.7 Use in Pregnant Women with Mechanical Heart Valves",
+            "5.8 Other Clinical Settings with Increased Risks",
+            "5.9 Endogenous Factors Affecting INR"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 6674,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 General Information",
+            "7.2 CYP450 Interactions",
+            "7.3 Drugs that Increase Bleeding Risk",
+            "7.4 Antibiotics and Antifungals",
+            "7.5 Botanical (Herbal) Products and Foods"
+          ],
+          "text_preview": "7  DRUG INTERACTIONS \n \n \n \n \n Concomitant use of drugs that increase bleeding risk, antibiotics, antifungals, botanical (herbal) products, and inhibitors and inducers of CYP2C9, 1A2, or 3A4. ( 7 )\n Consult labeling of all concurrently used drugs for complete information about interactions with warfarin sodium or increased risks for bleeding. (7) \n"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "Individualize dosing regimen for each patient, and adjust based on INR response. (2.1,",
+          "Monitoring: Obtain daily INR determinations upon initiation until stable in the therapeutic range. Obtain subsequent INR determinations every 1 to 4 weeks. (2.4)",
+          "2.2 Recommended Target INR Ranges and Durations for Individual Indications",
+          "An INR of greater than 4.0 appears to provide no additional therapeutic benefit in most patients and is associated with a higher risk of bleeding.",
+          "Adjust the warfarin dose to maintain a target INR of 2.5 (INR range, 2.0 to 3.0) for all treatment durations. The duration of treatment is based on the indication as follows:",
+          "In patients with non-valvular AF, anticoagulate with warfarin to target INR of 2.5 (range, 2.0 to 3.0)."
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Major or fatal bleeding + regular INR monitoring",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Pregnancy (except mechanical heart valves at high thromboembolic risk)",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Tissue necrosis / calciphylaxis / acute kidney injury / systemic atheroemboli",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "CYP2C9 / CYP1A2 / CYP3A4 inhibitors & inducers + NSAIDs/antiplatelets + botanicals",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "INR determination daily until stable then every 1-4 weeks",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: Tissue necrosis / calciphylaxis / acute kidney injury / systemic atheroemboli",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.apixaban",
+      "name_zh": "阿哌沙班",
+      "name_en": "Apixaban",
+      "dailymed_setid": "a454cd24-0c6d-46e8-b1e4-197388606175",
+      "live_spl_version": 39,
+      "live_published_date_iso": "2026-12-07",
+      "changed_since_2026_08_11": true,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 2,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 2751,
+          "preview": "WARNING: (A) PREMATURE DISCONTINUATION OF ELIQUIS INCREASES THE RISK OF THROMBOTIC EVENTS\n(B) SPINAL/EPIDURAL HEMATOMA \n \n (A) PREMATURE DISCONTINUATION OF ELIQUIS INCREASES THE RISK OF THROMBOTIC EVENTS \n \n Premature discontinuation of any oral anticoagulant, including ELIQUIS, increases the risk of thrombotic events. If anticoagulation with ELIQU"
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 397,
+          "items_preview": [
+            "• Active pathological bleeding [see Warnings and Precautions (5.2) and Adverse Reactions (6.1) ]",
+            "• Severe hypersensitivity reaction to ELIQUIS (e.g., anaphylactic reactions) [see Adverse Reactions (6.1) ]",
+            "• Active pathological bleeding. (4)",
+            "• Severe hypersensitivity to ELIQUIS. (4)"
+          ],
+          "text_preview": "4 CONTRAINDICATIONS \n \n ELIQUIS is contraindicated in patients with the following conditions:\n \n • Active pathological bleeding [see Warnings and Precautions (5.2) and Adverse Reactions (6.1) ] \n \n • Severe hypersensitivity reaction to ELIQUIS (e.g., anaphylactic reactions) [see Adverse Reactions (6.1) ] \n \n \n \n \n • Active pathological bleeding. (4) \n \n • Severe hypersensitivity to ELIQUIS. (4)"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 5610,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Increased Risk of Thrombotic Events after Premature Discontinuation",
+            "5.2 Bleeding",
+            "Reversal of Anticoagulant Effect",
+            "5.3 Spinal/Epidural Anesthesia or Puncture",
+            "5.4 Patients with Prosthetic Heart Valves",
+            "5.5 Acute PE in Hemodynamically Unstable Patients or Patients who Require Thrombolysis or Pulmonary Embolectomy",
+            "5.6 Increased Risk of Thrombosis in Patients with Triple Positive Antiphospholipid Syndrome"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 3086,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 Combined P-gp and Strong CYP3A4 Inhibitors",
+            "Clarithromycin",
+            "7.2 Combined P-gp and Strong CYP3A4 Inducers",
+            "7.3 Anticoagulants and Antiplatelet Agents"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS \n \n \n \n • Combined P-gp and strong CYP3A4 inhibitors increase blood levels of apixaban. Reduce ELIQUIS dose or avoid coadministration. ( 2.6 , 7.1 , 12.3 )\n \n • Simultaneous use of combined P-gp and strong CYP3A4 inducers reduces blood levels of apixaban: Avoid concomitant use. ( 7.2 , 12.3 )\n \n \n \n \n 7.1 Combined P-gp and Stron"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "o In patients with at least 2 of the following characteristics: age greater than or equal to 80 years, body weight less than or equal to 60 kg, or serum creatinine greater than or equal to 1.5 mg/dL, the recommended dose is 2.5 mg orally twice daily. (2.1)",
+          "• serum creatinine greater than or equal to 1.5 mg/dL",
+          "Switching from warfarin to ELIQUIS: Warfarin should be discontinued and ELIQUIS started when the international normalized ratio (INR) is below 2.0.",
+          "• ELIQUIS can cause serious, potentially fatal, bleeding. Promptly evaluate signs and symptoms of blood loss. ( 5.2 )",
+          "ELIQUIS increases the risk of bleeding and can cause serious, potentially fatal, bleeding [see Dosage and Administration (2.1) and Adverse Reactions (6.1) ] .",
+          "Initiation of ELIQUIS is not recommended as an alternative to unfractionated heparin for the initial treatment of patients with PE who present with hemodynamic instability or who may receive thrombolysis or pulmonary embolectomy."
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Premature discontinuation thrombotic risk + spinal/epidural hematoma",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Active pathological bleeding + severe hypersensitivity",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Prosthetic heart valves / triple-positive APS / reversal agent (andexanet alfa)",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "Combined P-gp and strong CYP3A4 inhibitors & inducers",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "Renal function (CrCl/serum creatinine), age >=80, weight <=60 kg dose reduction",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: Prosthetic heart valves / triple-positive APS / reversal agent (andexanet alfa)",
+        "drug_interactions: Combined P-gp and strong CYP3A4 inhibitors & inducers",
+        "monitoring: Renal function (CrCl/serum creatinine), age >=80, weight <=60 kg dose reduction",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.rivaroxaban",
+      "name_zh": "利伐沙班",
+      "name_en": "Rivaroxaban",
+      "dailymed_setid": "481b7802-5093-43e7-bbd9-1532197eb6e6",
+      "live_spl_version": 2,
+      "live_published_date_iso": "2026-09-07",
+      "changed_since_2026_08_11": true,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 2,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 3094,
+          "preview": "WARNING: (A) PREMATURE DISCONTINUATION OF RIVAROXABAN INCREASES THE RISK OF THROMBOTIC EVENTS, (B) SPINAL/EPIDURAL HEMATOMA\n \n A. Premature discontinuation of rivaroxaban increases the risk of thrombotic events \n \n   \n \n Premature discontinuation of any oral anticoagulant, including rivaroxaban, increases the risk of thrombotic events. If anticoagu"
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 365,
+          "items_preview": [
+            "active pathological bleeding [see Warnings and Precautions ( 5.2 )]",
+            "severe hypersensitivity reaction to rivaroxaban (e.g., anaphylactic reactions) [see Adverse Reactions ( 6.2 )]",
+            "Active pathological bleeding ( 4 )",
+            "Severe hypersensitivity reaction to rivaroxaban ( 4 )"
+          ],
+          "text_preview": "4 CONTRAINDICATIONS\n \n Rivaroxaban is contraindicated in patients with:\n \n active pathological bleeding\n [see Warnings and Precautions (\n 5.2 )]\n \n severe hypersensitivity reaction to rivaroxaban (e.g., anaphylactic reactions)\n [see Adverse Reactions (\n 6.2 )]\n \n \n \n \n \n Active pathological bleeding (\n 4 )\n \n Severe hypersensitivity reaction to rivaroxaban (\n 4 )"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 8034,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Increased Risk of Thrombotic Events after Premature Discontinuation",
+            "5.2 Risk of Bleeding",
+            "5.3 Spinal/Epidural Anesthesia or Puncture",
+            "5.4 Use in Patients with Renal Impairment",
+            "5.5 Use in Patients with Hepatic Impairment",
+            "5.6 Use with P-gp and Strong CYP3A Inhibitors or Inducers",
+            "5.7 Risk of Pregnancy-Related Hemorrhage",
+            "5.8 Patients with Prosthetic Heart Valves",
+            "5.9 Acute PE in Hemodynamically Unstable Patients or Patients Who Require Thrombolysis or Pulmonary Embolectomy",
+            "5.10 Increased Risk of Thrombosis in Patients with Triple Positive Antiphospholipid Syndrome"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 2586,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 General Inhibition and Induction Properties",
+            "7.2 Drugs that Inhibit Cytochrome P450 3A Enzymes and Drug Transport Systems",
+            "7.3 Drugs that Induce Cytochrome P450 3A Enzymes and Drug Transport Systems",
+            "7.4 Anticoagulants and NSAIDs/Aspirin"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS\n \n \n \n Avoid combined P-gp and strong CYP3A inhibitors and inducers (\n 7.2 ,\n 7.3 )\n \n Anticoagulants: Avoid concomitant use (\n 7.4 )\n \n \n \n \n \n 7.1 General Inhibition and Induction Properties\n \n Rivaroxaban is a substrate of CYP3A4/5, CYP2J2, and the P-gp and ATP-binding cassette G2 (ABCG2) transporters, the latter also known a"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "Renal Considerations",
+          "No dose adjustment needed based on CrCl",
+          "Calculate CrCl based on actual weight.",
+          "ivaroxaban  - When switching patients from warfarin to rivaroxaban, discontinue warfarin and start rivaroxaban as soon as the International Normalized Ratio (INR) is below 3.0 in adults patients to avoid periods of inadequate anticoagulation.",
+          "Once rivaroxaban is discontinued, INR testing may be done reliably 24 hours after the last dose.",
+          "If anticoagulation must be discontinued to reduce the risk of bleeding with surgical or other procedures, rivaroxaban should be stopped at least 24 hours before the procedure to reduce the risk of bleeding"
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Premature discontinuation thrombotic risk + spinal/epidural hematoma",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Active pathological bleeding + severe hypersensitivity",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Prosthetic heart valves / triple-positive APS / moderate-severe hepatic (Child-Pugh B/C)",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "Combined P-gp and strong CYP3A4 inhibitors/inducers + anticoagulants/NSAIDs",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "Renal function (CrCl), hepatic impairment, signs of bleeding",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: Prosthetic heart valves / triple-positive APS / moderate-severe hepatic (Child-Pugh B/C)",
+        "drug_interactions: Combined P-gp and strong CYP3A4 inhibitors/inducers + anticoagulants/NSAIDs",
+        "monitoring: Renal function (CrCl), hepatic impairment, signs of bleeding",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.dabigatran",
+      "name_zh": "達比加群",
+      "name_en": "Dabigatran",
+      "dailymed_setid": "3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+      "live_spl_version": 27,
+      "live_published_date_iso": "2026-08-05",
+      "changed_since_2026_08_11": false,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 3,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 3115,
+          "preview": "WARNING: (A) PREMATURE DISCONTINUATION OF DABIGATRAN ETEXILATE CAPSULES INCREASES THE RISK OF THROMBOTIC EVENTS, and (B) SPINAL/EPIDURAL HEMATOMA\n \n (A) PREMATURE DISCONTINUATION OF DABIGATRAN ETEXILATE CAPSULES INCREASES THE RISK OF THROMBOTIC EVENTS Premature discontinuation of any oral anticoagulant, including Dabigatran Etexilate Capsules, incr"
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 662,
+          "items_preview": [],
+          "text_preview": "4 CONTRAINDICATIONS\n \n Dabigatran Etexilate Capsules is contraindicated in patients with: \n • Active pathological bleeding [see Warnings and Precautions ( 5.2 ) and Adverse Reactions ( 6.1 )] \n • History of a serious hypersensitivity reaction to dabigatran, dabigatran etexilate, or to one of the excipients of the product (e.g., anaphylactic reaction or anaphylactic shock) [see Adverse Reactions ( "
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 8351,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Increased Risk of Thrombotic Events after Premature Discontinuation",
+            "5.2 Risk of Bleeding",
+            "5.3 Spinal/Epidural Anesthesia or Puncture",
+            "5.4 Thromboembolic and Bleeding Events in Patients with Prosthetic Heart Valves",
+            "5.5 Effect of P-gp Inducers and Inhibitors on Dabigatran Exposure",
+            "5.6 Increased Risk of Thrombosis in Patients with Triple-Positive Antiphospholipid Syndrome"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 3042,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 Reduction of Risk of Stroke and Systemic Embolism in Non-valvular Atrial Fibrillation in Adult Patients",
+            "7.2 Treatment and Reduction in the Risk of Recurrence of Deep Venous Thrombosis and Pulmonary Embolism in Adult Patients",
+            "7.3 Prophylaxis of Deep Vein Thrombosis and Pulmonary Embolism in Adult Patients Following Hip Replacement Surgery",
+            "7.4 Treatment and Reduction in Risk of Recurrence of VTE in Pediatric Patients"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS\n \n \n \n  P-gp inducers: Avoid coadministration with Dabigatran Etexilate Capsules ( 5.5 ) \n P-gp inhibitors in adult patients with CrCl 30 to 50 mL/min: Reduce dosage or avoid ( 7 ) \n P-gp inhibitors in adult patients with CrCl <30 mL/min: Not recommended ( 7 ) \n \n \n \n \n 7.1 Reduction of Risk of Stroke and Systemic Embolism in No"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "o For patients with CrCl >30 mL/min: 150 mg orally, twice daily ( 2.2 )",
+          "o For patients with CrCl 15 to 30 mL/min: 75 mg orally, twice daily ( 2.2 )",
+          "o For patients with CrCl >30 mL/min: 150 mg orally, twice daily after 5 to 10 days of parenteral anticoagulation ( 2.2 )",
+          "o For patients with CrCl >30 mL/min: 150 mg orally, twice daily after previous treatment ( 2.2 )",
+          "o For patients with CrCl >30 mL/min: 110 mg orally first day, then 220 mg once daily ( 2.2 )",
+          "CrCl 15 to 30 mL/min:"
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Premature discontinuation thrombotic risk + spinal/epidural hematoma",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Active pathological bleeding + mechanical prosthetic heart valve",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Triple-positive APS / bioprosthetic valves / idarucizumab reversal / renal clearance",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "P-gp inducers (rifampin) & P-gp inhibitors in renal impairment (dronedarone, ketoconazole)",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "Renal function (CrCl before initiation & periodically); do not open/chew capsules",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: Triple-positive APS / bioprosthetic valves / idarucizumab reversal / renal clearance",
+        "drug_interactions: P-gp inducers (rifampin) & P-gp inhibitors in renal impairment (dronedarone, ketoconazole)",
+        "monitoring: Renal function (CrCl before initiation & periodically); do not open/chew capsules",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.clopidogrel",
+      "name_zh": "氯吡格雷",
+      "name_en": "Clopidogrel",
+      "dailymed_setid": "c9928956-bb7b-4ec2-bc38-d3c9c4199cae",
+      "live_spl_version": 1,
+      "live_published_date_iso": "2026-07-27",
+      "changed_since_2026_08_11": false,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 2,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 10,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 1371,
+          "preview": "WARNING: DIMINISHED ANTIPLATELET EFFECT IN PATIENTS WITH TWO LOSS-OF-FUNCTION ALLELES OF THE CYP2C19 GENE\n \n The effectiveness of clopidogrel results from its antiplatelet activity, which is dependent on its conversion to an active metabolite by the cytochrome P450 (CYP) system, principally CYP2C19 [ see Warnings and Precautions (5.1), \n Clinical P"
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 546,
+          "items_preview": [
+            "• Active pathological bleeding, such as peptic ulcer or intracranial hemorrhage ( 4.1 )",
+            "• Hypersensitivity to clopidogrel or any component of the product ( 4.2 )"
+          ],
+          "text_preview": "4 CONTRAINDICATIONS\n \n \n \n • Active pathological bleeding, such as peptic ulcer or intracranial hemorrhage ( 4.1 )\n \n • Hypersensitivity to clopidogrel or any component of the product ( 4.2 )\n \n \n \n \n 4.1 Active Bleeding\n \n Clopidogrel is contraindicated in patients with active pathological bleeding such as peptic ulcer or intracranial hemorrhage.\n \n \n \n \n 4.2 Hypersensitivity\n \n Clopidogrel is co"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 3433,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Diminished Antiplatelet Activity in Patients with Impaired CYP2C19 Function",
+            "5.2 General Risk of Bleeding",
+            "5.3 Discontinuation of Clopidogrel",
+            "5.4 Thrombotic Thrombocytopenic Purpura (TTP)",
+            "5.5 Cross-Reactivity among Thienopyridines"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 4384,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 CYP2C19 Inducers",
+            "7.2 CYP2C19 Inhibitors",
+            "7.3 Opioids",
+            "7.4 Nonsteroidal Anti-inflammatory Drugs (NSAIDs)",
+            "7.5 Warfarin (CYP2C9 Substrates)",
+            "7.6 SSRIs and SNRIs",
+            "7.7 Other Antiplatelet Agents",
+            "7.8 Repaglinide (CYP2C8 Substrates)"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS\n \n \n \n • CYP2C19 inducers: Increases levels of clopidogrel active metabolite and increases platelet inhibition. ( 7.1 )\n \n • Opioids: Decreased exposure to clopidogrel. Consider use of parenteral antiplatelet agent. ( 7.3 )\n \n • Nonsteroidal anti-inflammatory drugs (NSAIDs), warfarin, selective serotonin and serotonin norepineph"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "• Bleeding: Clopidogrel increases risk of bleeding. ( 5.2 )",
+          "• Discontinuation: Premature discontinuation increases risk of cardiovascular events. Discontinue 5 days prior to elective surgery that has a major risk of bleeding. ( 5.3 )",
+          "Clopidogrel is a prodrug. Inhibition of platelet aggregation by clopidogrel is achieved through an active metabolite. The metabolism of clopidogrel to its active metabolite can be impaired by genetic variations in CYP2C19 [see Boxed Warning].",
+          "5.2 General Risk of Bleeding",
+          "P2Y12 inhibitors (thienopyridines), including clopidogrel, increase the risk of bleeding.",
+          "Risk factors for bleeding include concomitant use of other drugs that increase the risk of bleeding (e.g., anticoagulants, antiplatelet agents, and chronic use of NSAIDs) [see Drug Interactions ( 7.4 , 7.5 , 7.6 , 7.7 )]."
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Diminished antiplatelet effect in CYP2C19 poor metabolizers",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Active pathological bleeding (peptic ulcer / ICH) + hypersensitivity",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Thrombotic thrombocytopenic purpura (TTP) / premature discontinuation / cross-reactivity",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "Strong/moderate CYP2C19 inhibitors (omeprazole, esomeprazole) + opioids + repaglinide",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "CYP2C19 genotype testing consideration / bleeding signs / surgical hold 5 days",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: Thrombotic thrombocytopenic purpura (TTP) / premature discontinuation / cross-reactivity",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.ticagrelor",
+      "name_zh": "替格瑞洛",
+      "name_en": "Ticagrelor",
+      "dailymed_setid": "557351f1-47b7-216d-e063-6394a90afb51",
+      "live_spl_version": 2,
+      "live_published_date_iso": "2026-09-02",
+      "changed_since_2026_08_11": true,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 3,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 1196,
+          "preview": "WARNING: BLEEDING RISK\n \n • Ticagrelor tablets, like other antiplatelet agents, can cause significant, sometimes fatal bleeding (5.1, 6.1). \n • Do not use ticagrelor tablets in patients with active pathological bleeding or a history of intracranial hemorrhage (4.1, 4.2). \n • Do not start ticagrelor tablets in patients undergoing urgent coronary art"
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 825,
+          "items_preview": [
+            "History of intracranial hemorrhage. (4.1)",
+            "Active pathological bleeding. (4.2)",
+            "Hypersensitivity to ticagrelor or any component of the product. (4.3)"
+          ],
+          "text_preview": "4 CONTRAINDICATIONS\n \n \n \n History of intracranial hemorrhage. (4.1)\n Active pathological bleeding. (4.2)\n Hypersensitivity to ticagrelor or any component of the product. (4.3)\n \n \n \n \n 4.1 History of Intracranial Hemorrhage\n \n Ticagrelor tablet is contraindicated in patients with a history of intracranial hemorrhage (ICH) because of a high risk of recurrent ICH in this population\n [see Clinical S"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 4145,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Risk of Bleeding",
+            "5.2 Discontinuation of Ticagrelor in Patients Treated for Coronary Artery Disease",
+            "5.3 Dyspnea",
+            "5.4 Bradyarrhythmias",
+            "5.5 Severe Hepatic Impairment",
+            "5.6 Central Sleep Apnea",
+            "5.7 Laboratory Test Interferences"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 2221,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 Strong CYP3A Inhibitors",
+            "7.2 Strong CYP3A Inducers",
+            "7.3 Opioids",
+            "7.4 Simvastatin, Lovastatin, Rosuvastatin",
+            "7.5 Digoxin"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS\n \n \n \n Avoid use with strong CYP3A inhibitors or CYP3A inducers. (7.1, 7.2)\n Opioids: Decreased exposure to ticagrelor. Consider use of parenteral anti-platelet agent. (7.3)\n Patients receiving more than 40 mg per day of simvastatin or lovastatin may be at increased risk of statin-related adverse effects. (7.4)\n Rosuvastatin pla"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "However, in patients who have undergone PCI, consider single antiplatelet therapy with ticagrelor tablets based on the evolving risk for thrombotic versus bleeding events. (2.2)",
+          "Do not administer ticagrelor tablet with another oral P2Y12 platelet inhibitor.",
+          "Severe Hepatic Impairment: Likely increase in exposure to ticagrelor. (5.5)",
+          "Laboratory Test Interference: False negative platelet functional test results have been reported for Heparin Induced Thrombocytopenia (HIT). Ticagrelor is not expected to impact PF4 antibody testing for HIT. (5.7)",
+          "5.1 Risk of Bleeding",
+          "Drugs that inhibit platelet function including ticagrelor increase the risk of bleeding"
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Significant/fatal bleeding + aspirin maintenance dose >100 mg/day reduces effectiveness",
+          "covered_in_current_card": false,
+          "present_in_live_spl": false,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "History of intracranial hemorrhage + active pathological bleeding + hypersensitivity",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Dyspnea / bradyarrhythmias / severe hepatic impairment / premature discontinuation",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "Strong CYP3A inhibitors/inducers + simvastatin/lovastatin >40 mg + digoxin + opioids",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "Aspirin co-dose <=100 mg/day, bleeding signs, surgical hold 5 days, digoxin levels",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: Dyspnea / bradyarrhythmias / severe hepatic impairment / premature discontinuation",
+        "drug_interactions: Strong CYP3A inhibitors/inducers + simvastatin/lovastatin >40 mg + digoxin + opioids",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.prasugrel",
+      "name_zh": "普拉格雷",
+      "name_en": "Prasugrel",
+      "dailymed_setid": "f51e64e0-f556-65d0-a876-fb709aaeefea",
+      "live_spl_version": 10,
+      "live_published_date_iso": "2026-11-09",
+      "changed_since_2026_08_11": true,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 3,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 3020,
+          "preview": "WARNING: BLEEDING RISK\n \n \n Prasugrel tablets can cause significant, sometimes fatal, bleeding [see Warnings and Precautions (\n 5.1 ,\n 5.2 ) and Adverse Reactions (\n 6.1 )].\n \n \n Do not use prasugrel tablets in patients with active pathological bleeding or a history of transient ischemic attack or stroke [see Contraindications (\n 4.1 ,\n 4.2 )].\n \n "
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 1754,
+          "items_preview": [
+            "Active pathological bleeding ( 4.1 )",
+            "Prior transient ischemic attack or stroke ( 4.2 )",
+            "Hypersensitivity to prasugrel or any component of the product ( 4.3 )"
+          ],
+          "text_preview": "4 CONTRAINDICATIONS\n \n \n Active pathological bleeding (\n 4.1 )\n \n \n Active pathological bleeding (\n 4.1 )\n \n Prior transient ischemic attack or stroke (\n 4.2 )\n \n Hypersensitivity to prasugrel or any component of the product (\n 4.3 )\n \n \n \n \n \n 4.1 Active Bleeding\n \n Prasugrel tablet is contraindicated in patients with active pathological bleeding such as peptic ulcer or intracranial hemorrhage (I"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 6704,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 General Risk of Bleeding",
+            "5.2 Coronary Artery Bypass Graft Surgery-Related Bleeding",
+            "5.3 Discontinuation of Prasugrel tablets",
+            "5.4 Thrombotic Thrombocytopenic Purpura (TTP)",
+            "5.5 Hypersensitivity Including Angioedema"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 1368,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 Warfarin",
+            "7.2 Nonsteroidal Anti-Inflammatory Drugs",
+            "7.3 Opioids",
+            "7.4 Other Concomitant Medications"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS\n \n \n Opioids: Decreased exposure to prasugrel. Consider use of parenteral anti-platelet agent (\n 7.3 ).\n \n \n \n \n 7.1 Warfarin\n \n Coadministration of prasugrel tablets and warfarin increases the risk of bleeding\n [see Warnings and Precautions (\n 5.1 ) and Clinical Pharmacology (\n 12.3 )].\n \n \n \n \n \n 7.2 Nonsteroidal Anti-Inflamma"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          ". For the small fraction of patients that required urgent CABG after treatment with prasugrel tablets, the risk of significant bleeding was substantial.",
+          "CABG-related bleeding: Risk increases in patients receiving prasugrel tablets who undergo CABG (",
+          "5.1 General Risk of Bleeding",
+          "[see Adverse Reactions (6.1)] . The bleeding risk is highest initially, as shown in Figure 1 (events through 450 days; inset shows events through 7 days).",
+          "Figure 1: Non-CABG-Related TIMI Major or Minor Bleeding Events.",
+          "Suspect bleeding in any patient who is hypotensive and has recently undergone coronary angiography, PCI, CABG, or other surgical procedures even if the patient does not have overt signs of bleeding."
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Significant/fatal bleeding + prior TIA/stroke CI + age >=75 / weight <60 kg / CABG",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Active pathological bleeding + prior history of TIA or stroke + hypersensitivity",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "CABG-related bleeding / premature discontinuation / TTP / hypersensitivity cross-reactivity",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "Warfarin / NSAIDs / opioids (delayed absorption)",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "Body weight (<60 kg consider 5 mg), age >=75, surgical hold >=7 days, bleeding",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: CABG-related bleeding / premature discontinuation / TTP / hypersensitivity cross-reactivity",
+        "drug_interactions: Warfarin / NSAIDs / opioids (delayed absorption)",
+        "monitoring: Body weight (<60 kg consider 5 mg), age >=75, surgical hold >=7 days, bleeding",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.aspirin",
+      "name_zh": "阿斯匹靈",
+      "name_en": "Aspirin",
+      "dailymed_setid": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+      "live_spl_version": 2,
+      "live_published_date_iso": "2026-08-31",
+      "changed_since_2026_08_11": true,
+      "product_scope": "OTC_DRUG_FACTS_81MG_REPACKAGER",
+      "card_field_completeness": {
+        "boxed_warning_en_present": false,
+        "contraindications_en_count": 3,
+        "warnings_en_count": 3,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": false,
+        "adverse_effects_en_present": false
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": false
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "50570-1 (DO_NOT_USE - OTC)",
+          "char_len": 82,
+          "items_preview": [],
+          "text_preview": "Do not use: if you are allergic to aspirin or any other pain reliver/fever reducer"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "34071-1 (WARNINGS - OTC)",
+          "char_len": 334,
+          "subsection_titles": [
+            "Warnings"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": false
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": []
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "otc_do_not_use",
+          "checkpoint": "OTC Drug Facts Do Not Use: allergy to aspirin or other pain reliever/fever reducer",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "otc_warnings",
+          "checkpoint": "OTC Drug Facts Warnings: Reye's syndrome, stomach bleeding warning, pregnancy last 3 months",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "professional_scope_gap",
+          "checkpoint": "Professional pharmacology sections absent from OTC SPL (mechanism, full adverse reactions, graded interactions)",
+          "covered_in_current_card": false,
+          "present_in_live_spl": false,
+          "gap_detected": false
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "Bound SPL is OTC 81 mg Drug Facts only; lacks Rx CLINICAL_PHARMACOLOGY, MECHANISM_OF_ACTION, ADVERSE_REACTIONS, DRUG_INTERACTIONS"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PRODUCT_SCOPE_SPLIT_REQUIRED",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.enoxaparin",
+      "name_zh": "依諾肝素",
+      "name_en": "Enoxaparin",
+      "dailymed_setid": "5e7568a6-cf8a-4de2-86ba-b94c8ab4c806",
+      "live_spl_version": 7,
+      "live_published_date_iso": "2026-05-13",
+      "changed_since_2026_08_11": false,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": true,
+        "contraindications_en_count": 4,
+        "warnings_en_count": 0,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": true,
+          "char_len": 2462,
+          "preview": "WARNING: SPINAL/EPIDURAL HEMATOMAS\n \n Epidural or spinal hematomas may occur in patients who are anticoagulated with low molecular weight heparins (LMWH) or heparinoids and are receiving neuraxial anesthesia or undergoing spinal puncture. These hematomas may result in long-term or permanent paralysis. Consider these risks when scheduling patients f"
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 785,
+          "items_preview": [
+            "• Active major bleeding.",
+            "• History of immune-mediated heparin-induced thrombocytopenia (HIT) within the past 100 days or in the presence of circulating antibodies [see Warnings and Precautions ( 5.4 )] .",
+            "• Known hypersensitivity to enoxaparin sodium ( e.g. , pruritus, urticaria, anaphylactic/anaphylactoid reactions) [see Adverse Reactions ( 6.2 ) ] .",
+            "• Known hypersensitivity to heparin or pork products.",
+            "• Active major bleeding ( 4 )",
+            "• History of heparin-induced thrombocytopenia (HIT) within the past 100 days or in the presence of circulating antibodies ( 4 )",
+            "• Hypersensitivity to enoxaparin sodium ( 4 )",
+            "• Hypersensitivity to heparin or pork products ( 4 )"
+          ],
+          "text_preview": "4 CONTRAINDICATIONS\n \n Enoxaparin sodium injection is contraindicated in patients with:\n \n • Active major bleeding.\n \n • History of immune-mediated heparin-induced thrombocytopenia (HIT) within the past 100 days or in the presence of circulating antibodies [see Warnings and Precautions ( 5.4 )] .\n \n • Known hypersensitivity to enoxaparin sodium ( e.g. , pruritus, urticaria, anaphylactic/anaphylact"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 9108,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Increased Risk of Hemorrhage",
+            "5.2 Increased Risk of Bleeding following Percutaneous Coronary Revascularization Procedures",
+            "5.3 Increased Risk of Bleeding in Patients with Concomitant Medical Conditions",
+            "5.4 Risk of Heparin-Induced Thrombocytopenia with or without Thrombosis",
+            "5.5 Thrombocytopenia",
+            "5.6 Interchangeability with other Heparins",
+            "5.7 Increased Risk of Thrombosis in Pregnant Women with Mechanical Prosthetic Heart Valves"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 675,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS\n \n Whenever possible, agents which may enhance the risk of hemorrhage should be discontinued prior to initiation of enoxaparin sodium injection therapy. These agents include medications such as: anticoagulants, platelet inhibitors including acetylsalicylic acid, salicylates, NSAIDs (including ketorolac tromethamine), dipyridamol"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "Evaluate all patients for a bleeding disorder before starting enoxaparin sodium injection treatment, unless treatment is urgently needed.",
+          "2.3 Dose Reduction for Patients with Severe Renal Impairment",
+          "The recommended prophylaxis and treatment dosage regimens for patients with severe renal impairment (creatinine clearance <30 mL/min) are described in Table 1",
+          "Table 1: Dosage Regimens for Patients with Severe Renal Impairment (creatinine clearance <30 mL/minute)",
+          "Although no dose adjustment is recommended in patients with creatinine clearance 30 to 50 mL/min and creatinine clearance 50 to 80 mL/min, observe these patients frequently for signs and symptoms of bleeding.",
+          "• Alternate injection sites between the left and right anterolateral and left and right posterolateral abdominal wall."
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "Spinal/epidural (neuraxial) hematomas with long-term or permanent paralysis",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Active major bleeding + history of HIT within past 100 days or circulating antibodies + hypersensitivity",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Hemorrhage / HIT / mechanical prosthetic heart valves (esp. pregnant women) / renal impairment / interchangeability",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "Discontinue agents enhancing hemorrhage risk (anticoagulants, antiplatelets, NSAIDs, thrombolytics)",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "CBC/platelets, stool occult blood, CrCl (<30 mL/min dose adjustment), anti-Xa in special populations",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "warnings: Hemorrhage / HIT / mechanical prosthetic heart valves (esp. pregnant women) / renal impairment / interchangeability",
+        "drug_interactions: Discontinue agents enhancing hemorrhage risk (anticoagulants, antiplatelets, NSAIDs, thrombolytics)",
+        "warnings_zh/en array is empty on current card while live SPL has full WARNINGS_AND_PRECAUTIONS (43685-7)",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    },
+    {
+      "drug_id": "drug.heparin",
+      "name_zh": "肝素",
+      "name_en": "Heparin",
+      "dailymed_setid": "9ea0a519-dc7c-42e3-939e-2a7c80eedd25",
+      "live_spl_version": 17,
+      "live_published_date_iso": "2026-07-20",
+      "changed_since_2026_08_11": false,
+      "product_scope": "RX_FULL_PRESCRIBING_INFORMATION",
+      "card_field_completeness": {
+        "boxed_warning_en_present": false,
+        "contraindications_en_count": 4,
+        "warnings_en_count": 2,
+        "drug_interactions_graded_count": 0,
+        "monitoring_field_present": false,
+        "mechanism_en_present": true,
+        "adverse_effects_en_present": true
+      },
+      "live_spl_sections_parsed": {
+        "boxed_warning_loinc_34066_1": {
+          "present": false
+        },
+        "contraindications": {
+          "present": true,
+          "loinc": "34070-3 (CONTRAINDICATIONS)",
+          "char_len": 1262,
+          "items_preview": [
+            "• History of heparin-induced thrombocytopenia and heparin-induced thrombocytopenia and thrombosis [see Warnings and Precautions (5.3) ]",
+            "• Known hypersensitivity to heparin or pork products (e.g., anaphylactoid reactions) [see Adverse Reactions (6.2) ]",
+            "• In whom suitable blood coagulation tests, e.g., the whole blood clotting time, partial thromboplastin time, etc., cannot be performed at appropriate intervals (this contraindication refers to full-dose heparin; there i",
+            "• An uncontrolled active bleeding state [see Warnings and Precautions (5.2) ] , except when this is due to disseminated intravascular coagulation",
+            "• Severe thrombocytopenia ( 4 )",
+            "• Known hypersensitivity to heparin or pork products (e.g., anaphylactoid reactions) ( 4 )",
+            "• When suitable blood coagulation tests, e.g., the whole blood clotting time, partial thromboplastin time, etc., cannot be performed at appropriate intervals ( 4 )",
+            "• An uncontrolled active bleeding state, except when this is due to disseminated intravascular coagulation ( 4 )"
+          ],
+          "text_preview": "4 CONTRAINDICATIONS\n \n The use of Heparin Sodium Injection is contraindicated in patients with the following conditions:\n \n • History of heparin-induced thrombocytopenia and heparin-induced thrombocytopenia and thrombosis [see Warnings and Precautions (5.3) ] \n \n • Known hypersensitivity to heparin or pork products (e.g., anaphylactoid reactions) [see Adverse Reactions (6.2) ] \n \n • In whom suitab"
+        },
+        "warnings": {
+          "present": true,
+          "loinc": "43685-7 (WARNINGS_AND_PRECAUTIONS)",
+          "char_len": 7725,
+          "subsection_titles": [
+            "5 WARNINGS AND PRECAUTIONS",
+            "5.1 Fatal Medication Errors",
+            "5.2 Hemorrhage",
+            "5.3 Heparin-Induced Thrombocytopenia and Heparin-Induced Thrombocytopenia and Thrombosis",
+            "5.4 Risk of Serious Adverse Reactions in Infants Due to Benzyl Alcohol Preservative",
+            "5.5 Thrombocytopenia",
+            "5.6 Coagulation Testing and Monitoring",
+            "5.7 Heparin Resistance",
+            "5.8 Hypersensitivity",
+            "5.9 Hyperkalemia"
+          ]
+        },
+        "drug_interactions_loinc_34073_7": {
+          "present": true,
+          "char_len": 1884,
+          "subsection_titles": [
+            "7 DRUG INTERACTIONS",
+            "7.1 Oral Anticoagulants",
+            "7.2 Platelet Inhibitors",
+            "7.3 Other Interactions"
+          ],
+          "text_preview": "7 DRUG INTERACTIONS\n \n \n Drugs that interfere with platelet aggregation: May induce bleeding. ( 7.2 )\n \n \n \n \n 7.1 Oral Anticoagulants\n \n Heparin sodium may prolong the one-stage prothrombin time. Therefore, when heparin sodium is given with dicumarol or warfarin sodium, a period of at least 5 hours after the last intravenous dose or 24 hours after"
+        },
+        "monitoring_excerpts_from_dosage_and_warnings": [
+          "* Based on 150 lb (68 kg) patient. Adjust dose based on laboratory monitoring.",
+          "2.2 Laboratory Monitoring for Efficacy and Safety",
+          "Periodic platelet counts, and hematocrits are recommended during the entire course of heparin therapy, regardless of the route of administration.",
+          "The dosing recommendations in Table 1 are based on clinical experience. Although dosages must be adjusted for the individual patient according to the results of suitable laboratory tests, the following dosage schedules may be used as guidelines:",
+          "Adjust heparin to maintain aPTT of 60 to 85 seconds, assuming this reflects an anti-Factor Xa level of 0.35 to 0.70",
+          "• HIT and HITT: Monitor for signs and symptoms and discontinue if indicative of HIT and HITT ( 5.3 )"
+        ]
+      },
+      "field_by_field_checkpoints": [
+        {
+          "domain": "boxed_warning",
+          "checkpoint": "No Boxed Warning on bound SPL (fatal medication error warning is in Warnings & Precautions)",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "contraindications",
+          "checkpoint": "Severe thrombocytopenia + uncontrollable active bleeding + inability to monitor coagulation",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "warnings",
+          "checkpoint": "Fatal medication errors / hemorrhage / HIT & HITT / heparin resistance / benzyl alcohol (if preservative)",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        },
+        {
+          "domain": "drug_interactions",
+          "checkpoint": "Oral anticoagulants, platelet inhibitors (NSAIDs/aspirin), nitroglycerin, digitalis/tetracyclines/nicotine",
+          "covered_in_current_card": false,
+          "present_in_live_spl": true,
+          "gap_detected": true
+        },
+        {
+          "domain": "monitoring",
+          "checkpoint": "aPTT (or ACT), platelet counts, hematocrit, occult blood",
+          "covered_in_current_card": true,
+          "present_in_live_spl": true,
+          "gap_detected": false
+        }
+      ],
+      "detected_gaps_blocking_queue_clear": [
+        "boxed_warning: No Boxed Warning on bound SPL (fatal medication error warning is in Warnings & Precautions)",
+        "drug_interactions: Oral anticoagulants, platelet inhibitors (NSAIDs/aspirin), nitroglycerin, digitalis/tetracyclines/nicotine",
+        "Dedicated monitoring_zh/en field not populated (monitoring concepts scattered in boxed_warning/pearls)"
+      ],
+      "source_recheck_queue_recommendation": "RETAIN_IN_QUEUE_PENDING_SAFETY_FIELD_BACKFILL",
+      "canonical_mutated": false
+    }
+  ]
+}
