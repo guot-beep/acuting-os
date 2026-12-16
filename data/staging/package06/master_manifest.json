@@ -4,7 +4,7 @@
   "author_agent": "Antigravity",
   "coordinator": "SOL",
   "integration_owner": "Claude Code",
-  "base_main_commit": "6da5c167",
+  "base_main_commit": "34fbb276",
   "branch": "antigravity/p06-swcs-board-pack-20261216",
   "review_status": "draft_staged_pack_zero_canonical_edits",
   "guardrail_verification": {
@@ -22,7 +22,7 @@
     "track_a_curriculum_board_mapping": {
       "path": "data/staging/package06/track_a_curriculum_board_mapping.json",
       "bytes": 279944,
-      "sha256": "f7c13ea9704736ec2971175aea5d20a4eb6bb091cddfa16b42c625d0632daca9",
+      "sha256": "5b82204c2643f9aaf24c08b3e374c47dcf72550227684aeb3886ca92de3c9886",
       "highlights": {
         "swcs2_exams_mapped_to_bio": 50,
         "western_drugs_mapped_to_bio_acpl": 65,
@@ -50,7 +50,7 @@
     "track_b_swcs13_batch2": {
       "path": "data/staging/package06/track_b_swcs13_batch2_patches.json",
       "bytes": 44515,
-      "sha256": "0805f0994bd66e29d1d3b03d571db8e841a67802993af2efcd1018aca4bada4f",
+      "sha256": "c73b271739911d2d2435fcfa4b150311aad53933ee244dbb08a78bd26761817b",
       "cards_count": 7,
       "card_ids": [
         "cond.retinal_detachment",
@@ -66,7 +66,7 @@
     "track_c_remaining_13_empty_pathology": {
       "path": "data/staging/package06/track_c_remaining_13_empty_pathology_patches.json",
       "bytes": 113125,
-      "sha256": "050df713a3b9a005847f8899fc53a7dc95197fd2c98d6bdf0caf756a26550871",
+      "sha256": "39668e851f618badb1b084d47b737f8f350cef5bdb1860b22b3ee923f1eeb1fb",
       "cards_count": 13,
       "empty_fields_populated_in_dry_run": 132,
       "card_ids": [
@@ -89,7 +89,7 @@
     "track_d_missing_conditions_and_htn": {
       "path": "data/staging/package06/track_d_missing_conditions_and_htn_candidate.json",
       "bytes": 41970,
-      "sha256": "2a22cf6039c7ee0d92ebe77ad0fb750aa508c7cb3e8060df12b08de323fd1558",
+      "sha256": "4ec586f44342495b3e2d9bbbff960a4e0b988ed086a1695fdc7e8f11961b08d9",
       "new_canonical_candidates_count": 3,
       "new_candidate_ids": [
         "cond.meningitis",
@@ -103,7 +103,7 @@
     "track_e_swcs1_lab_and_swcs3_diagnostics": {
       "path": "data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
       "bytes": 87844,
-      "sha256": "af0f74c83d4fe32a1edf069f8532daa927664185a1a5b17247848b794e096cc3",
+      "sha256": "1f2fba3834818347144d9c2656feb819b2ef648210f3361cb233b9bc5596416a",
       "swcs1_lab_skill_groups_count": 15,
       "swcs3_lab_diagnostic_families_count": 9
     }
