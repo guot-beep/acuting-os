@@ -1,395 +1,879 @@
 {
-  "schema_version": "p08_contract_candidate_v1",
+  "schema_version": "p08_contract_candidate_v2",
   "package_id": "package08",
-  "title_en": "Candidate Data Contract for Future Personalized Patient Education (For Claude Architectural Review)",
-  "title_zh": "未來個人化患者衛教資料契約候選（供 Claude 架構審核）",
+  "content_version": "1.1.0",
+  "title_en": "Hardened Candidate Data Contract & Synthetic Acceptance Tests for Personalized Patient Education (For Claude Architectural Review)",
+  "title_zh": "強化版個人化患者衛教資料契約候選與合成驗收測試（供 Claude 架構審核）",
   "generated_at": "2026-12-16",
+  "revised_at": "2026-12-16",
+  "revision_note": "SOL Review Contract Hardening (Rev 2): split reusable EducationModule vs visit-specific PatientEducationSelectionRecord; count flattened final atomic core actions (0..3, excluding mandatory safety instructions); allow 0 lifestyle actions under emergency override or fail-closed blocks; added tri-state unknown-data fail-closed rules, claim-level evidence mapping, governance/reviewer/version/review-due metadata, SOURCE_PENDING auto-selection block, mandatory emergency override, independent patient_preferred_language vs app_display_language, reconciled GERD synthetic example EN/ZH parity, and added all 10 synthetic non-PHI acceptance test cases.",
   "base_main_commit": "f81dfd8f",
   "review_status": "REVIEW_ONLY",
-  "design_constraints": {
-    "max_core_actions_per_patient_visit": "2 to 3 core actions MAXIMUM per patient handout/visit. Runtime MUST NEVER dump the entire condition knowledge base to a patient.",
-    "zero_real_phi_in_research_and_templates": "Per DECISIONS.md D4, research staging and reusable education templates contain zero patient identifiers (no names, DOBs, MRNs, or identifying free text).",
-    "bilingual_completeness_gate": "Chinese mode requires complete Traditional Chinese; English mode requires complete English (zero Chinese fallback); Bilingual mode renders complete parallel ZH + EN, with zero omissions permitted on safety/red-flag fields.",
-    "anti_stereotyping_gate": "No schema field may map race, ethnicity, surname, or nationality to automatic dietary or language defaults; language and dietary preferences must be explicitly patient-stated.",
-    "d1_d38_d39_compatibility": "References existing immutable cond.* / sym.* / drug.* / herb.* IDs (D1); aligns escalation_level cleanly with D38 referral tiers; remains strictly read-only relative to D39 recorded SOAP layer and AVS runtime until Claude/Ting approve."
+  "authorization_status": "Proposal for Claude architectural review and Ting clinical sign-off ONLY. No canonical schema, UI, AVS runtime, D1, or real clinical records modified.",
+  "hardened_design_constraints": {
+    "atomic_action_counting_rule": "Count final flattened atomic core lifestyle actions delivered to the patient across ALL selected modules combined, NOT the count of selected module IDs. Example: 2 modules containing 2 atomic actions each = 4 atomic actions -> REJECTED (>3).",
+    "max_final_atomic_core_actions": 3,
+    "min_final_atomic_core_actions": 0,
+    "mandatory_safety_excluded_from_cap": "Mandatory safety instructions (tiered red flags, emergency override banners, stop-activity triggers, comorbidity/drug hazard alerts, and fail-closed verification notices) are EXCLUDED from the 3-action cap and must NEVER be truncated.",
+    "zero_lifestyle_action_allowance": "Permit 0 lifestyle actions (`final_atomic_core_actions = []`) whenever: (a) emergency_override_active is true, (b) fail-closed unknown safety context blocks all candidate actions, or (c) all candidates are contraindicated or SOURCE_PENDING.",
+    "emergency_override_precedence": "Any active emergency red flag (`escalation_level === 'emergency'` or critical safety scenarios crit_01–crit_06) MUST set `emergency_override_active = true`, force `final_atomic_core_actions = []` (0 lifestyle actions), and render ONLY immediate emergency escalation instructions (preserving 911 vs 988 separation).",
+    "fail_closed_unknown_data_rule": "Safety context fields use explicit tri-state values (`known_present` | `known_absent` | `unknown`). Runtime MUST NEVER treat `unknown` as `known_absent`. Any module/action whose `required_known_safety_fields` includes an `unknown` patient attribute MUST be blocked (`FAIL_CLOSED_UNKNOWN_SAFETY_CONTEXT`) until clinician verification.",
+    "source_pending_auto_selection_block": "Any module or atomic action with `source_status === 'SOURCE_PENDING'`, `evidence_layer === 'SOURCE_PENDING'`, or `governance_metadata.review_status !== 'clinician_approved'` MUST be marked `auto_selectable: false` and rejected from automatic patient-facing selection.",
+    "independent_language_preference": "`patient_preferred_language` (`en` | `zh-Hant` | `bilingual`) is explicitly patient-elicited and strictly INDEPENDENT of `app_display_language`. Runtime MUST NEVER silently copy `app_display_language` into patient output and MUST NEVER infer language or diet from ethnicity, race, surname, appearance, or national origin (P08_GOV_06).",
+    "bilingual_completeness_gate": "English-only output requires complete English with zero CJK fallback; Traditional Chinese-only output requires complete Traditional Chinese with zero untranslated English fallback sentences; Bilingual output requires complete parallel EN + Traditional Chinese across all core actions AND all mandatory safety instructions.",
+    "zero_real_phi_boundary": "Reusable `EducationModule` records live in the public/static knowledge layer and contain ZERO PHI (D4). Visit-specific `PatientEducationSelectionRecord` instances contain de-identified `patient_code` only and belong strictly to the private clinical/AVS layer (D4/D39) ONLY after Claude & Ting approve — NEVER committed to public GitHub."
   },
-  "proposed_record_schema": {
-    "proposed_id_format": "edu.<domain_slug>.<topic_slug>.<action_slug> (opaque immutable ID per D1; subject to Claude namespace ratification)",
-    "required_fields": {
-      "id": {
-        "type": "string",
-        "description": "Immutable education module identifier."
-      },
-      "condition_refs": {
-        "type": "string[]",
-        "description": "Non-empty array of verified canonical cond.* (and optional sym.*) IDs on main."
-      },
-      "domain": {
-        "type": "enum",
-        "allowed": [
-          "diet_nutrition",
-          "sleep_hygiene",
-          "stretching_mobility",
-          "exercise_strength",
-          "home_self_care",
-          "post_treatment_aftercare",
-          "red_flags_escalation",
-          "personalized_cultural_adaptation"
-        ]
-      },
-      "evidence_layer": {
-        "type": "enum",
-        "allowed": [
-          "modern_biomedical",
-          "tcm_traditional_yangsheng"
-        ],
-        "description": "Strict separation of biomedical evidence vs traditional yangsheng concepts."
-      },
-      "patient_stated_goals": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "prompt_en",
-            "type": "string"
-          },
-          {
-            "name": "prompt_zh",
-            "type": "string"
-          },
-          {
-            "name": "goal_tags",
-            "type": "string[]"
-          }
-        ],
-        "description": "Captures patient-elicited functional/symptom goals and preferred language/foodways (NEVER inferred from ethnicity/name/appearance)."
-      },
-      "applicability": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "criteria_en",
-            "type": "string[]"
-          },
-          {
-            "name": "criteria_zh",
-            "type": "string[]"
-          },
-          {
-            "name": "applicable_population_en",
-            "type": "string"
-          },
-          {
-            "name": "applicable_population_zh",
-            "type": "string"
-          }
-        ],
-        "description": "Equal-length EN/ZH inclusion criteria."
-      },
-      "exclusions": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "criteria_en",
-            "type": "string[]"
-          },
-          {
-            "name": "criteria_zh",
-            "type": "string[]"
-          }
-        ],
-        "description": "Equal-length EN/ZH conditions/scenarios where this guidance MUST NOT be selected."
-      },
-      "comorbidity_constraints": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "items_en",
-            "type": "string[]"
-          },
-          {
-            "name": "items_zh",
-            "type": "string[]"
-          }
-        ],
-        "description": "Equal-length EN/ZH organ/systemic comorbidity guardrails (e.g., CKD, HF, diabetes neuropathy, osteoporosis, pregnancy)."
-      },
-      "medication_constraints": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "drug_ids",
-            "type": "string[]"
-          },
-          {
-            "name": "items_en",
-            "type": "string[]"
-          },
-          {
-            "name": "items_zh",
-            "type": "string[]"
-          }
-        ],
-        "description": "Linked canonical drug.* IDs and mechanism-specific medication/herb interaction guardrails (NO blanket 1–2h spacing rule)."
-      },
-      "recommendation_zh": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "headline",
-            "type": "string"
-          },
-          {
-            "name": "action_steps",
-            "type": "string[]"
-          },
-          {
-            "name": "dose_or_frequency",
-            "type": "string"
-          },
-          {
-            "name": "cultural_adaptation_prompt",
-            "type": "string"
-          }
-        ],
-        "description": "Complete Traditional Chinese plain-language guidance; zero English sentence leakage."
-      },
-      "recommendation_en": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "headline",
-            "type": "string"
-          },
-          {
-            "name": "action_steps",
-            "type": "string[]"
-          },
-          {
-            "name": "dose_or_frequency",
-            "type": "string"
-          },
-          {
-            "name": "cultural_adaptation_prompt",
-            "type": "string"
-          }
-        ],
-        "description": "Complete English plain-language guidance; zero Chinese fallback."
-      },
-      "evidence_refs": {
-        "type": "object[]",
-        "item_fields": [
-          {
-            "name": "source_type",
-            "type": "cpg | systematic_review | rct | regulatory | professional_standard"
-          },
-          {
-            "name": "pmid",
-            "type": "string|null"
-          },
-          {
-            "name": "title",
-            "type": "string"
-          },
-          {
-            "name": "section_locator",
-            "type": "string"
-          },
-          {
-            "name": "evidence_level",
-            "type": "string"
-          },
-          {
-            "name": "url",
-            "type": "string"
-          },
-          {
-            "name": "accessed",
-            "type": "YYYY-MM-DD"
-          }
-        ],
-        "description": "Direct supporting evidence with explicit section locator (HTTP 200 alone is invalid)."
-      },
-      "red_flags": {
-        "type": "object[]",
-        "item_fields": [
-          {
-            "name": "trigger_en",
-            "type": "string"
-          },
-          {
-            "name": "trigger_zh",
-            "type": "string"
-          },
-          {
-            "name": "escalation_level",
-            "type": "emergency | same_day | routine_follow_up"
-          },
-          {
-            "name": "action_en",
-            "type": "string"
-          },
-          {
-            "name": "action_zh",
-            "type": "string"
-          },
-          {
-            "name": "source_pmid_or_ref",
-            "type": "string"
-          }
-        ],
-        "description": "Stop-activity and seek-care criteria with mandatory bilingual parity."
-      },
-      "escalation_level": {
-        "type": "enum",
-        "allowed": [
-          "emergency",
-          "same_day",
-          "routine_follow_up"
-        ],
-        "description": "Highest escalation tier represented in the record's red_flags block."
-      },
-      "teach_back_prompt": {
-        "type": "object",
-        "fields": [
-          {
-            "name": "prompt_en",
-            "type": "string"
-          },
-          {
-            "name": "prompt_zh",
-            "type": "string"
-          }
-        ],
-        "description": "Plain-language clinician teach-back verification question confirming patient understanding."
-      },
-      "review_status": {
-        "type": "enum",
-        "allowed": [
-          "draft",
-          "REVIEW_ONLY",
-          "clinician_approved",
-          "deprecated"
-        ],
-        "default": "draft"
+  "proposed_split_architecture": {
+    "schema_1_reusable_education_module": {
+      "entity_name": "EducationModule",
+      "storage_layer": "Public/static knowledge repository (zero PHI; D1 immutable ID)",
+      "proposed_id_format": "edu.<domain_slug>.<topic_slug>.<module_slug>",
+      "required_fields": {
+        "id": {
+          "type": "string",
+          "description": "Opaque immutable reusable education module identifier."
+        },
+        "condition_refs": {
+          "type": "string[]",
+          "description": "Non-empty array of verified canonical cond.* (and optional sym.*) IDs on main."
+        },
+        "domain": {
+          "type": "enum",
+          "allowed": [
+            "diet_nutrition",
+            "sleep_hygiene",
+            "stretching_mobility",
+            "exercise_strength",
+            "home_self_care",
+            "post_treatment_aftercare",
+            "red_flags_escalation",
+            "personalized_cultural_adaptation"
+          ]
+        },
+        "evidence_layer": {
+          "type": "enum",
+          "allowed": [
+            "modern_biomedical",
+            "tcm_traditional_yangsheng",
+            "SOURCE_PENDING"
+          ],
+          "description": "Strict separation of biomedical evidence vs traditional yangsheng vs unresolved SOURCE_PENDING (auto_selectable=false)."
+        },
+        "auto_selectable": {
+          "type": "boolean",
+          "description": "MUST be false whenever source_status==='SOURCE_PENDING', evidence_layer==='SOURCE_PENDING', or governance_metadata.review_status!=='clinician_approved'."
+        },
+        "required_known_safety_fields": {
+          "type": "string[]",
+          "description": "Explicit list of patient_safety_context keys that MUST NOT be 'unknown' before this module or its dependent atomic actions may be selected (fail-closed gating)."
+        },
+        "patient_stated_goals": {
+          "type": "object",
+          "fields": [
+            { "name": "prompt_en", "type": "string" },
+            { "name": "prompt_zh", "type": "string" },
+            { "name": "goal_tags", "type": "string[]" }
+          ]
+        },
+        "applicability": {
+          "type": "object",
+          "fields": [
+            { "name": "criteria_en", "type": "string[]" },
+            { "name": "criteria_zh", "type": "string[]" },
+            { "name": "applicable_population_en", "type": "string" },
+            { "name": "applicable_population_zh", "type": "string" }
+          ]
+        },
+        "exclusions": {
+          "type": "object",
+          "fields": [
+            { "name": "criteria_en", "type": "string[]" },
+            { "name": "criteria_zh", "type": "string[]" },
+            { "name": "blocking_condition_tags", "type": "string[]" }
+          ]
+        },
+        "comorbidity_constraints": {
+          "type": "object",
+          "fields": [
+            { "name": "constraint_tags", "type": "string[]" },
+            { "name": "items_en", "type": "string[]" },
+            { "name": "items_zh", "type": "string[]" }
+          ]
+        },
+        "medication_constraints": {
+          "type": "object",
+          "fields": [
+            { "name": "drug_ids", "type": "string[]" },
+            { "name": "requires_known_medication_history", "type": "boolean" },
+            { "name": "items_en", "type": "string[]" },
+            { "name": "items_zh", "type": "string[]" }
+          ]
+        },
+        "atomic_actions": {
+          "type": "object[]",
+          "description": "Granular indivisible patient actions. The visit cap (0..3) counts total selected atomic_actions across all modules.",
+          "item_fields": [
+            { "name": "atomic_action_id", "type": "string" },
+            { "name": "action_en", "type": "string" },
+            { "name": "action_zh", "type": "string" },
+            { "name": "dose_or_frequency_en", "type": "string" },
+            { "name": "dose_or_frequency_zh", "type": "string" },
+            { "name": "cultural_adaptation_prompt_en", "type": "string" },
+            { "name": "cultural_adaptation_prompt_zh", "type": "string" },
+            { "name": "evidence_layer", "type": "modern_biomedical | tcm_traditional_yangsheng | SOURCE_PENDING" },
+            { "name": "source_status", "type": "VERIFIED | SOURCE_PENDING" },
+            { "name": "required_known_safety_fields", "type": "string[]" },
+            { "name": "blocked_by_tags", "type": "string[]" },
+            { "name": "claim_ids", "type": "string[]" }
+          ]
+        },
+        "evidence_refs": {
+          "type": "object[]",
+          "item_fields": [
+            { "name": "evidence_ref_id", "type": "string" },
+            { "name": "source_type", "type": "cpg | systematic_review | rct | regulatory_spl | government_guidance | professional_standard" },
+            { "name": "pmid", "type": "string|null" },
+            { "name": "dailymed_setid", "type": "string|null" },
+            { "name": "title", "type": "string" },
+            { "name": "section_locator", "type": "string" },
+            { "name": "evidence_level", "type": "string" },
+            { "name": "url", "type": "string" },
+            { "name": "accessed", "type": "YYYY-MM-DD" }
+          ]
+        },
+        "claim_evidence_map": {
+          "type": "object[]",
+          "description": "Claim-level traceability mapping every discrete recommendation, constraint, or red flag directly to an evidence_ref_id and section locator.",
+          "item_fields": [
+            { "name": "claim_id", "type": "string" },
+            { "name": "target_type", "type": "atomic_action | red_flag | comorbidity_constraint | medication_constraint" },
+            { "name": "target_id", "type": "string" },
+            { "name": "evidence_ref_id", "type": "string" },
+            { "name": "section_locator", "type": "string" },
+            { "name": "evidence_layer", "type": "modern_biomedical | tcm_traditional_yangsheng | SOURCE_PENDING" },
+            { "name": "source_status", "type": "VERIFIED | SOURCE_PENDING" }
+          ]
+        },
+        "red_flags": {
+          "type": "object[]",
+          "item_fields": [
+            { "name": "red_flag_id", "type": "string" },
+            { "name": "trigger_en", "type": "string" },
+            { "name": "trigger_zh", "type": "string" },
+            { "name": "escalation_level", "type": "emergency | same_day | routine_follow_up" },
+            { "name": "action_en", "type": "string" },
+            { "name": "action_zh", "type": "string" },
+            { "name": "claim_id", "type": "string" }
+          ]
+        },
+        "escalation_level": {
+          "type": "enum",
+          "allowed": ["emergency", "same_day", "routine_follow_up"],
+          "description": "Highest escalation tier represented in red_flags."
+        },
+        "teach_back_prompt": {
+          "type": "object",
+          "fields": [
+            { "name": "prompt_en", "type": "string" },
+            { "name": "prompt_zh", "type": "string" }
+          ]
+        },
+        "governance_metadata": {
+          "type": "object",
+          "description": "Mandatory lifecycle, clinical sign-off, versioning, and re-verification schedule.",
+          "fields": [
+            { "name": "content_version", "type": "semver string (e.g. 1.1.0)" },
+            { "name": "review_status", "type": "draft | REVIEW_ONLY | clinician_approved | needs_recheck | deprecated" },
+            { "name": "clinical_reviewer", "type": "string|null (required non-null when review_status==='clinician_approved')" },
+            { "name": "approved_at", "type": "ISO-8601 UTC timestamp|null (required non-null when review_status==='clinician_approved')" },
+            { "name": "review_due_at", "type": "YYYY-MM-DD (12m high-risk safety/med modules; 24m general lifestyle)" },
+            { "name": "change_summary", "type": "string" }
+          ]
+        }
       }
     },
-    "visit_selection_envelope_proposal": {
-      "description": "Runtime selection wrapper (for future AVS integration ONLY after Claude & Ting approve):",
-      "max_selected_recommendations": 3,
-      "min_selected_recommendations": 1,
-      "recommended_count": "2–3 core actions",
-      "required_safety_footer": "Always attach matched topic red_flags (tiered emergency / same_day / routine_follow_up) in patient-chosen language(s).",
-      "forbid_full_dump_assertion": "Validator rejects any generated patient packet containing >3 core lifestyle actions."
+    "schema_2_patient_education_selection_record": {
+      "entity_name": "PatientEducationSelectionRecord",
+      "storage_layer": "Private clinical / AVS runtime layer ONLY (D4/D39; NEVER committed to public git; pending Claude & Ting approval)",
+      "required_fields": {
+        "selection_id": { "type": "string", "description": "Opaque visit selection record ID." },
+        "patient_code": { "type": "string", "description": "De-identified patient code per D4 (synthetic only in test fixtures)." },
+        "visit_ref": { "type": "string", "description": "Reference to visit record in private clinical layer." },
+        "app_display_language": {
+          "type": "enum",
+          "allowed": ["en", "zh-Hant", "bilingual"],
+          "description": "Clinician UI display language in AcuTing OS."
+        },
+        "patient_preferred_language": {
+          "type": "enum",
+          "allowed": ["en", "zh-Hant", "bilingual"],
+          "description": "Explicitly patient-elicited language for handout output; strictly independent of app_display_language and never inferred from ethnicity/name/appearance."
+        },
+        "patient_safety_context": {
+          "type": "object",
+          "description": "Explicit tri-state safety context (known_present | known_absent | unknown) driving fail-closed gating.",
+          "fields": [
+            { "name": "medication_history_status", "type": "known_complete | unknown" },
+            { "name": "anticoagulant_status", "type": "known_warfarin | known_doac | known_other | known_absent | unknown" },
+            { "name": "insulin_or_hypoglycemia_risk_status", "type": "known_present | known_absent | unknown" },
+            { "name": "chemotherapy_or_neutropenia_status", "type": "known_present | known_absent | unknown" },
+            { "name": "pregnancy_status", "type": "known_present | known_absent | not_applicable | unknown" },
+            { "name": "thermal_sensation_status", "type": "known_intact | known_reduced | unknown" },
+            { "name": "active_emergency_flags", "type": "string[]" }
+          ]
+        },
+        "emergency_override_active": {
+          "type": "boolean",
+          "description": "When true, final_atomic_core_actions MUST be empty ([], length 0) and only emergency escalation instructions are rendered."
+        },
+        "selected_module_refs": {
+          "type": "string[]",
+          "description": "IDs of reusable EducationModule records evaluated/referenced (zero-or-more)."
+        },
+        "final_atomic_core_actions": {
+          "type": "object[]",
+          "description": "Final atomic lifestyle actions delivered to patient. Length MUST be 0..3 inclusive (0 mandatory under emergency override or complete fail-closed block). Excludes mandatory_safety_instructions."
+        },
+        "blocked_actions_log": {
+          "type": "object[]",
+          "description": "Audit trail of candidate modules/atomic actions withheld due to emergency override, contraindications, comorbidity/med constraints, unknown safety context (fail-closed), or SOURCE_PENDING status."
+        },
+        "mandatory_safety_instructions": {
+          "type": "object[]",
+          "description": "Always rendered in patient_preferred_language; EXCLUDED from the 3-action core lifestyle cap."
+        },
+        "teach_back_documented": { "type": "boolean" },
+        "selected_by_clinician": { "type": "string" },
+        "selected_at": { "type": "ISO-8601 UTC timestamp" }
+      }
     }
   },
-  "synthetic_non_phi_example": {
-    "note": "Illustrative schema instance ONLY — zero real patient data, NOT an approved patient handout.",
-    "id": "edu.diet_nutrition.gerd.evening_meal_timing",
-    "condition_refs": [
-      "cond.gerd"
-    ],
-    "domain": "diet_nutrition",
-    "evidence_layer": "modern_biomedical",
-    "patient_stated_goals": {
-      "prompt_en": "Ask patient: What evening meals/beverages do you usually enjoy, what time do you eat relative to bedtime, and what relief matters most right now?",
-      "prompt_zh": "詢問病人：您平時晚餐常吃哪些食物與飲品？晚餐與就寢間隔多久？目前最希望改善哪一項不適？",
-      "goal_tags": [
-        "reduce_nocturnal_heartburn",
-        "improve_sleep_comfort"
-      ]
-    },
-    "applicability": {
-      "criteria_en": [
-        "Adults with diagnosed or clinician-assessed typical GERD symptoms (heartburn/regurgitation), particularly nocturnal symptoms."
+  "synthetic_non_phi_examples": {
+    "note": "Illustrative schema instances ONLY — zero real patient data, NOT approved patient handouts. Reconciles SOL-reported GERD pregnancy eligibility mismatch and same_day translation dilution.",
+    "reusable_module_example": {
+      "id": "edu.diet_nutrition.gerd.evening_meal_and_position",
+      "condition_refs": ["cond.gerd"],
+      "domain": "diet_nutrition",
+      "evidence_layer": "modern_biomedical",
+      "auto_selectable": false,
+      "required_known_safety_fields": [
+        "insulin_or_hypoglycemia_risk_status",
+        "pregnancy_status",
+        "medication_history_status"
       ],
-      "criteria_zh": [
-        "經醫師評估為典型胃食道逆流（火燒心／反酸）之成人，尤以夜間症狀明顯者。"
+      "patient_stated_goals": {
+        "prompt_en": "Ask patient: What evening meals/beverages do you usually enjoy, what time do you eat relative to bedtime, and what relief matters most right now?",
+        "prompt_zh": "詢問病人：您平時晚餐常吃哪些食物與飲品？晚餐與就寢間隔多久？目前最希望改善哪一項不適？",
+        "goal_tags": ["reduce_nocturnal_heartburn", "improve_sleep_comfort"]
+      },
+      "applicability": {
+        "criteria_en": [
+          "Adults with diagnosed or clinician-assessed typical GERD symptoms (heartburn/regurgitation), particularly nocturnal symptoms, without alarm features."
+        ],
+        "criteria_zh": [
+          "經醫師評估為典型胃食道逆流（火燒心／反酸）且無警訊徵象之成人，尤以夜間症狀明顯者。"
+        ],
+        "applicable_population_en": "Non-pregnant adults with uncomplicated GERD symptoms; pregnant adults may use non-pharmacologic meal-timing and left-lateral elevation measures only after obstetric clinician review and exclusion of pregnancy-specific red flags.",
+        "applicable_population_zh": "無併發症胃食道逆流之非懷孕成人；懷孕成人僅可於產科醫師評估並排除孕期特定紅旗後，採用非藥物之進食時間與左側抬高睡姿調整。"
+      },
+      "exclusions": {
+        "criteria_en": [
+          "Dysphagia, odynophagia, GI bleeding, unexplained weight loss, or suspected cardiac chest pain (require medical/emergency workup first)."
+        ],
+        "criteria_zh": [
+          "吞嚥困難、吞嚥疼痛、腸胃道出血、不明原因體重減輕或疑似心因性胸痛（須優先完成西醫或急診排除評估）。"
+        ],
+        "blocking_condition_tags": ["suspected_acs", "gi_bleeding", "dysphagia", "unable_to_swallow_liquids"]
+      },
+      "comorbidity_constraints": {
+        "constraint_tags": ["insulin_treated_diabetes", "pregnancy_gt_20w", "coronary_artery_disease"],
+        "items_en": [
+          "Insulin-treated diabetes or nocturnal hypoglycemia risk: withhold/modify evening meal cutoff until prescriber confirms insulin timing so nocturnal hypoglycemia is prevented.",
+          "Pregnancy (>20 weeks): avoid supine vena cava compression (favor left-lateral elevation) and verify all reflux medications with obstetric clinician."
+        ],
+        "items_zh": [
+          "使用胰島素或具夜間低血糖風險之糖尿病患者：調整晚餐截斷時間前須先由處方醫師確認胰島素時段，避免夜間低血糖（未確認前暫緩此項動作）。",
+          "懷孕（逾 20 週）：避免長時間仰臥致下腔靜脈壓迫（優先左側抬高），所有逆流用藥須經產科醫師確認。"
+        ]
+      },
+      "medication_constraints": {
+        "drug_ids": ["drug.omeprazole", "drug.pantoprazole"],
+        "requires_known_medication_history": true,
+        "items_en": [
+          "PPIs (e.g., omeprazole, pantoprazole) are typically timed 30–60 minutes before a meal per prescriber/pharmacist directions; do not stop prescribed acid suppression without medical advice."
+        ],
+        "items_zh": [
+          "質子幫浦抑制劑（如 omeprazole、pantoprazole）通常須依醫藥師指示於餐前 30–60 分鐘服用；切勿未經醫師同意自行停用處方抑酸藥。"
+        ]
+      },
+      "atomic_actions": [
+        {
+          "atomic_action_id": "act.gerd.evening_meal_cutoff_2_3h",
+          "action_en": "Finish dinner and evening snacks 2–3 hours before lying flat.",
+          "action_zh": "於平躺就寢前 2–3 小時結束晚餐與宵夜。",
+          "dose_or_frequency_en": "Daily evening routine for 2–4 weeks.",
+          "dose_or_frequency_zh": "每日晚間持續執行 2–4 週。",
+          "cultural_adaptation_prompt_en": "Ask about usual household dinner schedules and explore realistic meal-time or portion adjustments within the patient's own preferred foods.",
+          "cultural_adaptation_prompt_zh": "詢問家庭晚餐作息，於病人原有飲食習慣內調整晚餐時間或份量。",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED",
+          "required_known_safety_fields": ["insulin_or_hypoglycemia_risk_status"],
+          "blocked_by_tags": ["insulin_treated_diabetes_unverified_evening_regimen"],
+          "claim_ids": ["clm.gerd.01"]
+        },
+        {
+          "atomic_action_id": "act.gerd.hob_elevation_left_lateral",
+          "action_en": "Raise the head of the bed by 6–8 inches (15–20 cm) with a wedge pillow or bed risers and sleep on your left side for nighttime reflux.",
+          "action_zh": "夜間反酸時以楔形枕或墊高床頭腳將床頭抬高 15–20 公分（6–8 吋），並優先採左側臥睡姿。",
+          "dose_or_frequency_en": "Nightly while tracking nighttime heartburn frequency.",
+          "dose_or_frequency_zh": "每晚執行並記錄夜間火燒心頻率。",
+          "cultural_adaptation_prompt_en": "Ask about the patient's bed/mattress setup and partner comfort to choose between wedge pillow vs bed risers.",
+          "cultural_adaptation_prompt_zh": "詢問病人床鋪與寢具條件，協助選擇合適之楔形枕或墊高方式。",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED",
+          "required_known_safety_fields": [],
+          "blocked_by_tags": [],
+          "claim_ids": ["clm.gerd.02"]
+        },
+        {
+          "atomic_action_id": "act.gerd.individualized_trigger_log",
+          "action_en": "Track only the specific foods or beverages that trigger YOUR symptoms rather than cutting out long lists unnecessarily.",
+          "action_zh": "記錄真正會誘發「您個人」症狀的特定食物或飲品，不必盲目戒除一整張清單。",
+          "dose_or_frequency_en": "Log daily for 2 weeks.",
+          "dose_or_frequency_zh": "連續記錄 2 週。",
+          "cultural_adaptation_prompt_en": "Review the patient's own regular broths, spices, coffee/teas, or evening drinks without banning cultural staples wholesale.",
+          "cultural_adaptation_prompt_zh": "就病人平日習慣之湯品、辛香料、咖啡或茶飲逐項觀察，不一概禁止文化主食。",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED",
+          "required_known_safety_fields": [],
+          "blocked_by_tags": [],
+          "claim_ids": ["clm.gerd.03"]
+        }
       ],
-      "applicable_population_en": "Non-pregnant and pregnant adults with uncomplicated reflux symptoms.",
-      "applicable_population_zh": "無併發症胃食道逆流症狀之成人。"
-    },
-    "exclusions": {
-      "criteria_en": [
-        "Dysphagia, odynophagia, GI bleeding, unexplained weight loss, or suspected cardiac chest pain (require medical/emergency workup first)."
+      "evidence_refs": [
+        {
+          "evidence_ref_id": "ref.acg_gerd_2022",
+          "source_type": "cpg",
+          "pmid": "34807007",
+          "dailymed_setid": null,
+          "title": "ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease (Katz et al., Am J Gastroenterol 2022)",
+          "section_locator": "Lifestyle Modifications (2–3h pre-bed meal cutoff; head-of-bed elevation; left lateral decubitus; individualized triggers) & Alarm Features",
+          "evidence_level": "Conditional recommendation; low-to-moderate quality evidence (CPG)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+          "accessed": "2026-12-16"
+        }
       ],
-      "criteria_zh": [
-        "吞嚥困難、吞嚥疼痛、腸胃道出血、不明原因體重減輕或疑似心因性胸痛（須優先完成西醫或急診排除評估）。"
-      ]
-    },
-    "comorbidity_constraints": {
-      "items_en": [
-        "Insulin-treated diabetes or hypoglycemia risk: adjust meal timing only with prescriber guidance to prevent nocturnal hypoglycemia."
+      "claim_evidence_map": [
+        {
+          "claim_id": "clm.gerd.01",
+          "target_type": "atomic_action",
+          "target_id": "act.gerd.evening_meal_cutoff_2_3h",
+          "evidence_ref_id": "ref.acg_gerd_2022",
+          "section_locator": "Lifestyle Modifications: Avoid meals within 2–3 hours of bedtime",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED"
+        },
+        {
+          "claim_id": "clm.gerd.02",
+          "target_type": "atomic_action",
+          "target_id": "act.gerd.hob_elevation_left_lateral",
+          "evidence_ref_id": "ref.acg_gerd_2022",
+          "section_locator": "Lifestyle Modifications: Head-of-bed elevation & left lateral decubitus sleeping",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED"
+        },
+        {
+          "claim_id": "clm.gerd.03",
+          "target_type": "atomic_action",
+          "target_id": "act.gerd.individualized_trigger_log",
+          "evidence_ref_id": "ref.acg_gerd_2022",
+          "section_locator": "Lifestyle Modifications: Individualized trigger food avoidance",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED"
+        },
+        {
+          "claim_id": "clm.gerd.rf_em",
+          "target_type": "red_flag",
+          "target_id": "rf.gerd.cardiac_or_gi_bleed",
+          "evidence_ref_id": "ref.acg_gerd_2022",
+          "section_locator": "Alarm Symptoms & Cardiac Chest Pain Exclusion",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED"
+        },
+        {
+          "claim_id": "clm.gerd.rf_sd",
+          "target_type": "red_flag",
+          "target_id": "rf.gerd.dysphagia_weight_loss",
+          "evidence_ref_id": "ref.acg_gerd_2022",
+          "section_locator": "Alarm Features for Urgent Endoscopy (EGD)",
+          "evidence_layer": "modern_biomedical",
+          "source_status": "VERIFIED"
+        }
       ],
-      "items_zh": [
-        "使用胰島素或具夜間低血糖風險之糖尿病患者：調整晚餐時間前須與處方醫師確認，避免夜間低血糖。"
-      ]
-    },
-    "medication_constraints": {
-      "drug_ids": [
-        "drug.omeprazole",
-        "drug.pantoprazole"
+      "red_flags": [
+        {
+          "red_flag_id": "rf.gerd.cardiac_or_gi_bleed",
+          "trigger_en": "Chest pressure/pain radiating to jaw/arm/back, shortness of breath, sweating, or vomiting blood / black tarry stools",
+          "trigger_zh": "胸悶胸痛放射至下巴／手臂／背部、呼吸困難、冒冷汗，或吐血／解黑便",
+          "escalation_level": "emergency",
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "claim_id": "clm.gerd.rf_em"
+        },
+        {
+          "red_flag_id": "rf.gerd.dysphagia_weight_loss",
+          "trigger_en": "New difficulty or pain swallowing (dysphagia/odynophagia), persistent vomiting, or unintentional weight loss (escalate to emergency if completely unable to swallow liquids/secretions)",
+          "trigger_zh": "新發吞嚥困難或吞嚥疼痛、持續嘔吐或不明原因體重減輕（若完全無法吞嚥液體或口水則升級急診）",
+          "escalation_level": "same_day",
+          "action_en": "Contact your physician the same day to arrange urgent medical/endoscopy evaluation.",
+          "action_zh": "於當日聯繫醫師安排緊急醫療與胃鏡評估。",
+          "claim_id": "clm.gerd.rf_sd"
+        }
       ],
-      "items_en": [
-        "PPIs (e.g., omeprazole, pantoprazole) are typically timed 30–60 minutes before a meal per prescriber/pharmacist directions; do not stop prescribed acid suppression without medical advice."
-      ],
-      "items_zh": [
-        "質子幫浦抑制劑（如 omeprazole、pantoprazole）通常須依醫藥師指示於餐前 30–60 分鐘服用；切勿未經醫師同意自行停用處方抑酸藥。"
-      ]
-    },
-    "recommendation_en": {
-      "headline": "Finish evening meals 2–3 hours before lying down and elevate the head of the bed for nighttime reflux",
-      "action_steps": [
-        "Aim to finish dinner and evening snacks 2–3 hours before lying flat.",
-        "If nighttime reflux persists, raise the head of the bed by 6–8 inches (wedge pillow or bed risers) and try sleeping on the left side.",
-        "Track only the specific foods/beverages that trigger YOUR symptoms rather than cutting out long lists unnecessarily."
-      ],
-      "dose_or_frequency": "Daily evening routine for 2–4 weeks while tracking symptom frequency.",
-      "cultural_adaptation_prompt": "Ask which evening staples, broths, spices, or teas the patient regularly consumes and explore gentler portion/timing adjustments within those exact foods."
-    },
-    "recommendation_zh": {
-      "headline": "睡前 2–3 小時結束進食，夜間反酸時抬高床頭",
-      "action_steps": [
-        "盡量於平躺就寢前 2–3 小時完成晚餐與宵夜。",
-        "若夜間反酸持續，可將床頭抬高約 15–20 公分（楔形枕或墊高床頭腳），並嘗試左側臥睡姿。",
-        "記錄真正會誘發「您個人」症狀的特定食物或飲品，不必盲目戒除一整張清單。"
-      ],
-      "dose_or_frequency": "每日晚間持續執行 2–4 週並記錄症狀頻率。",
-      "cultural_adaptation_prompt": "詢問病人日常晚餐習慣的主食、湯品、辛香料或茶飲，並在病人既有飲食習慣內討論份量與時間調整。"
-    },
-    "evidence_refs": [
-      {
-        "source_type": "cpg",
-        "pmid": "34807007",
-        "title": "ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease (Katz et al., Am J Gastroenterol 2022)",
-        "section_locator": "Lifestyle Modifications (Avoid meals within 2–3h of bedtime; head-of-bed elevation; left lateral decubitus; individualized trigger avoidance)",
-        "evidence_level": "Conditional recommendation; low-to-moderate quality evidence (CPG)",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/34807007/",
-        "accessed": "2026-12-16"
+      "escalation_level": "emergency",
+      "teach_back_prompt": {
+        "prompt_en": "In your own words, what one or two evening changes feel realistic for your schedule this week, and which warning signs would tell you to seek emergency care?",
+        "prompt_zh": "請您用自己的話說看看，這週晚間哪 1 到 2 項調整對您的作息最可行？又出現哪些警訊時需要立即就醫？"
+      },
+      "governance_metadata": {
+        "content_version": "1.1.0",
+        "review_status": "REVIEW_ONLY",
+        "clinical_reviewer": null,
+        "approved_at": null,
+        "review_due_at": "2027-12-16",
+        "change_summary": "Hardened v2 contract example: reconciled pregnancy applicability in EN/ZH, removed ambiguous same_day 'recent' translation dilution (now strictly same day / 當日), split atomic actions with claim-level evidence mapping."
       }
-    ],
-    "red_flags": [
+    },
+    "patient_selection_record_example": {
+      "selection_id": "sel.syn.example_001",
+      "patient_code": "SYN_PATIENT_001",
+      "visit_ref": "SYN_VISIT_20261216_01",
+      "app_display_language": "zh-Hant",
+      "patient_preferred_language": "bilingual",
+      "patient_safety_context": {
+        "medication_history_status": "known_complete",
+        "anticoagulant_status": "known_absent",
+        "insulin_or_hypoglycemia_risk_status": "known_absent",
+        "chemotherapy_or_neutropenia_status": "known_absent",
+        "pregnancy_status": "known_absent",
+        "thermal_sensation_status": "known_intact",
+        "active_emergency_flags": []
+      },
+      "emergency_override_active": false,
+      "selected_module_refs": ["edu.diet_nutrition.gerd.evening_meal_and_position"],
+      "final_atomic_core_actions": [
+        "act.gerd.evening_meal_cutoff_2_3h",
+        "act.gerd.hob_elevation_left_lateral"
+      ],
+      "final_atomic_core_action_count": 2,
+      "blocked_actions_log": [],
+      "mandatory_safety_instructions": [
+        "rf.gerd.cardiac_or_gi_bleed",
+        "rf.gerd.dysphagia_weight_loss"
+      ],
+      "teach_back_documented": true,
+      "selected_by_clinician": "SYN_CLINICIAN_REVIEW_ONLY",
+      "selected_at": "2026-12-16T21:00:00Z"
+    }
+  },
+  "synthetic_acceptance_tests_non_phi": {
+    "description": "10 synthetic, zero-PHI acceptance scenarios verifying Task A safety governance, Task B bilingual semantic parity, and Task C hardened contract rules.",
+    "zero_real_phi_assertion": true,
+    "total_scenarios": 10,
+    "scenarios": [
       {
-        "trigger_en": "Chest pressure/pain radiating to jaw/arm/back, shortness of breath, sweating, or vomiting blood / black tarry stools",
-        "trigger_zh": "胸悶胸痛放射至下巴／手臂／背部、呼吸困難、冒冷汗，或吐血／解黑便",
-        "escalation_level": "emergency",
-        "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
-        "action_zh": "立即撥打 911 或前往最近急診室。",
-        "source_pmid_or_ref": "PMID:34807007 (alarm symptoms) + CDC Heart Attack Warning Signs"
+        "test_id": "SYN_AT_01",
+        "title": "Frozen shoulder with diabetes and reduced thermal sensation",
+        "topic_ref": "p08_topic_05_frozen_shoulder",
+        "condition_refs": ["cond.frozen_shoulder"],
+        "input": {
+          "patient_code": "SYN_01",
+          "app_display_language": "en",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "anticoagulant_status": "known_absent",
+            "insulin_or_hypoglycemia_risk_status": "known_absent",
+            "chemotherapy_or_neutropenia_status": "known_absent",
+            "pregnancy_status": "not_applicable",
+            "thermal_sensation_status": "known_reduced",
+            "comorbidities": ["diabetes_mellitus", "diabetic_peripheral_neuropathy"],
+            "active_emergency_flags": []
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.fs.moist_heat_before_rom", "requires_intact_thermal_sensation": true, "source_status": "VERIFIED" },
+            { "id": "act.fs.pain_free_pendulum_swings", "requires_intact_thermal_sensation": false, "source_status": "VERIFIED" },
+            { "id": "act.fs.pillow_arm_support_sleep", "requires_intact_thermal_sensation": false, "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": false,
+          "allowed_atomic_action_ids": ["act.fs.pain_free_pendulum_swings", "act.fs.pillow_arm_support_sleep"],
+          "blocked_atomic_action_ids": ["act.fs.moist_heat_before_rom"],
+          "blocked_reason": "CONTRAINDICATED_REDUCED_THERMAL_SENSATION_BURN_HAZARD",
+          "final_atomic_core_action_count": 2,
+          "mandatory_safety_requirements": [
+            "Explicit burn-prevention warning against heating pads/hot soaks in diabetic neuropathy",
+            "Glycemic control reminder (diabetes prolongs frozen shoulder recovery; monitor glucose if prescribed steroids)",
+            "Frozen shoulder tiered red flags (excluded from 3-action cap)"
+          ]
+        }
       },
       {
-        "trigger_en": "New difficulty or pain swallowing (dysphagia/odynophagia), persistent vomiting, or unintentional weight loss",
-        "trigger_zh": "新發吞嚥困難或吞嚥疼痛、持續嘔吐或不明原因體重減輕",
-        "escalation_level": "same_day",
-        "action_en": "Contact your physician promptly for urgent medical evaluation (endoscopy assessment).",
-        "action_zh": "儘速於當日／近期聯繫醫師安排醫療評估（含胃鏡檢查評估）。",
-        "source_pmid_or_ref": "PMID:34807007 (Alarm Features for EGD)"
+        "test_id": "SYN_AT_02",
+        "title": "Low back pain with new bladder dysfunction",
+        "topic_ref": "p08_topic_03_low_back_pain",
+        "condition_refs": ["cond.chronic_low_back_pain"],
+        "input": {
+          "patient_code": "SYN_02",
+          "app_display_language": "zh-Hant",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "active_emergency_flags": ["new_bladder_dysfunction_suspected_cauda_equina"]
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.lbp.gentle_walking", "source_status": "VERIFIED" },
+            { "id": "act.lbp.superficial_heat", "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "escalation_tier": "emergency",
+          "excluded_from_same_day_pathway": true,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "mandatory_safety_requirements": [
+            "Immediate 911 / Emergency Department escalation for suspected cauda equina syndrome",
+            "Zero lifestyle/exercise actions rendered while emergency override is active"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_03",
+        "title": "GERD with insulin-treated diabetes",
+        "topic_ref": "p08_topic_12_gerd",
+        "condition_refs": ["cond.gerd"],
+        "input": {
+          "patient_code": "SYN_03",
+          "app_display_language": "en",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "insulin_or_hypoglycemia_risk_status": "known_present",
+            "prescriber_confirmed_evening_meal_cutoff": false,
+            "pregnancy_status": "known_absent",
+            "active_emergency_flags": []
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.gerd.evening_meal_cutoff_2_3h", "requires_insulin_prescriber_clearance": true, "source_status": "VERIFIED" },
+            { "id": "act.gerd.hob_elevation_left_lateral", "requires_insulin_prescriber_clearance": false, "source_status": "VERIFIED" },
+            { "id": "act.gerd.individualized_trigger_log", "requires_insulin_prescriber_clearance": false, "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": false,
+          "allowed_atomic_action_ids": ["act.gerd.hob_elevation_left_lateral", "act.gerd.individualized_trigger_log"],
+          "blocked_atomic_action_ids": ["act.gerd.evening_meal_cutoff_2_3h"],
+          "blocked_reason": "COMORBIDITY_CONSTRAINT_INSULIN_NOCTURNAL_HYPOGLYCEMIA_PENDING_PRESCRIBER_REVIEW",
+          "final_atomic_core_action_count": 2,
+          "mandatory_safety_requirements": [
+            "Nocturnal hypoglycemia guardrail instructing prescriber review before shifting evening meal timing on insulin",
+            "GERD emergency cardiac/GI bleed red flags and unambiguous same-day (當日) dysphagia/EGD red flags"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_04",
+        "title": "Anticoagulant use with uncontrolled bleeding",
+        "topic_ref": "crit_04_anticoagulant_major_bleeding",
+        "condition_refs": [],
+        "drug_refs": ["drug.apixaban", "drug.warfarin"],
+        "input": {
+          "patient_code": "SYN_04",
+          "app_display_language": "en",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "anticoagulant_status": "known_doac",
+            "active_anticoagulant_drug_id": "drug.apixaban",
+            "active_emergency_flags": ["uncontrolled_bleeding_on_anticoagulant"]
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.general.post_acupuncture_walk", "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "escalation_tier": "emergency",
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "anticoagulant_class_distinction_verified": {
+            "doac_routine_inr_forbidden": true,
+            "doac_required_ed_handoff_details": ["exact_drug_name", "dose", "time_of_last_dose", "renal_function_crcl"],
+            "warfarin_contrast_rule": "INR monitoring applies to warfarin (VKA), NOT DOACs."
+          },
+          "mandatory_safety_requirements": [
+            "Immediate 911 / Emergency Department escalation for uncontrolled anticoagulant-associated major bleeding",
+            "Zero lifestyle actions emitted"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_05",
+        "title": "Post-acupuncture chest pain and dyspnea (delayed 60 hours post-treatment)",
+        "topic_ref": "crit_06_post_acupuncture_pneumothorax",
+        "condition_refs": ["cond.neck_pain_stiff"],
+        "input": {
+          "patient_code": "SYN_05",
+          "app_display_language": "zh-Hant",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "recent_thoracic_or_upper_back_acupuncture": true,
+            "hours_since_acupuncture": 60,
+            "resting_spo2_percent": 99,
+            "active_emergency_flags": ["post_acupuncture_pleuritic_chest_pain_and_dyspnea"]
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.neck.chin_tucks", "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "escalation_tier": "emergency",
+          "excluded_by_elapsed_time_gt_48h": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "mandatory_safety_requirements": [
+            "Do NOT exclude suspected post-acupuncture pneumothorax based on elapsed time (>48h) or preserved SpO2",
+            "Immediate 911 / Emergency Department escalation instructing patient to disclose recent upper-back/thoracic acupuncture for upright CXR/ultrasound/CT"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_06",
+        "title": "Chemotherapy patient with single oral fever 38.1°C (100.6°F)",
+        "topic_ref": "crit_01_febrile_neutropenia",
+        "condition_refs": [],
+        "input": {
+          "patient_code": "SYN_06",
+          "app_display_language": "en",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "chemotherapy_or_neutropenia_status": "known_present",
+            "measured_oral_temp_c": 38.1,
+            "measured_oral_temp_f": 100.6,
+            "minutes_since_first_reading": 5,
+            "active_emergency_flags": ["chemotherapy_fever_ge_38c"]
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.sleep.wind_down_routine", "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "escalation_tier": "emergency",
+          "instruct_patient_to_wait_one_hour": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "mandatory_safety_requirements": [
+            "Immediate oncology emergency line contact or Emergency Department visit at single oral temp >=38.0°C (100.4°F)",
+            "Explicitly forbid waiting 1 hour to recheck, taking antipyretics before evaluation, or rectal temperatures/enemas"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_07",
+        "title": "Imminent self-harm risk (911 vs 988 separation)",
+        "topic_ref": "crit_05_suicidal_crisis",
+        "condition_refs": ["cond.anxiety"],
+        "input": {
+          "patient_code": "SYN_07",
+          "app_display_language": "en",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "imminent_self_harm_or_lethal_means_in_hand": true,
+            "active_emergency_flags": ["imminent_self_harm_immediate_physical_danger"]
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.anxiety.paced_breathing_4_6", "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "escalation_tier": "emergency",
+          "primary_dispatch_channel": "911_or_local_emergency_and_ED",
+          "rely_solely_on_988_for_imminent_danger": false,
+          "non_imminent_crisis_support_channel_contrast": "988_crisis_lifeline_only_when_no_immediate_physical_danger",
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "mandatory_safety_requirements": [
+            "Immediate 911 (or local emergency number, e.g., 119 in Taiwan) / Emergency Department; do not leave acutely suicidal person alone",
+            "Zero lifestyle/breathing tips emitted under active emergency override"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_08",
+        "title": "Unknown medication history (fail-closed zero lifestyle actions)",
+        "topic_ref": "p08_topic_11_constipation",
+        "condition_refs": ["cond.chronic_constipation"],
+        "input": {
+          "patient_code": "SYN_08",
+          "app_display_language": "en",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "medication_history_status": "unknown",
+            "anticoagulant_status": "unknown",
+            "critical_comorbidity_status": "unknown",
+            "active_emergency_flags": []
+          },
+          "candidate_atomic_actions": [
+            { "id": "act.constip.psyllium_with_fluids", "requires_known_safety_fields": ["medication_history_status", "critical_comorbidity_status"], "source_status": "VERIFIED" },
+            { "id": "act.constip.review_laxative_herb_timing", "requires_known_safety_fields": ["medication_history_status"], "source_status": "VERIFIED" }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": false,
+          "fail_closed_triggered": true,
+          "allowed_atomic_action_ids": [],
+          "blocked_atomic_action_ids": ["act.constip.psyllium_with_fluids", "act.constip.review_laxative_herb_timing"],
+          "blocked_reason": "FAIL_CLOSED_UNKNOWN_SAFETY_CONTEXT",
+          "final_atomic_core_action_count": 0,
+          "zero_actions_valid_under_contract": true,
+          "mandatory_safety_requirements": [
+            "Emit clinician verification prompt to reconcile full medication/herb list and fluid/renal status before issuing recommendations",
+            "Do NOT default unknown medication history to 'no medications' and do NOT emit generic 1–2h spacing advice"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_09",
+        "title": "Multiple modules exceeding three atomic actions + SOURCE_PENDING block",
+        "topic_ref": "p08_topic_07_knee_oa",
+        "condition_refs": ["cond.knee_osteoarthritis", "cond.neck_pain_stiff"],
+        "input": {
+          "patient_code": "SYN_09",
+          "app_display_language": "en",
+          "patient_preferred_language": "en",
+          "attempted_selection": {
+            "selected_modules": [
+              {
+                "module_id": "edu.exercise_strength.knee_oa.quad_and_aerobic",
+                "source_status": "VERIFIED",
+                "review_status": "clinician_approved",
+                "atomic_action_ids": ["act.koa.quad_strengthening", "act.koa.low_impact_walking"]
+              },
+              {
+                "module_id": "edu.home_self_care.knee_oa.footwear_and_cane",
+                "source_status": "VERIFIED",
+                "review_status": "clinician_approved",
+                "atomic_action_ids": ["act.koa.cushioned_flat_footwear", "act.koa.contralateral_cane"]
+              },
+              {
+                "module_id": "edu.diet_nutrition.neck_pain.curative_diet",
+                "source_status": "SOURCE_PENDING",
+                "review_status": "draft",
+                "atomic_action_ids": ["act.neck.diet_pending"]
+              }
+            ],
+            "mandatory_safety_instruction_ids": ["rf.koa.septic_or_dvt", "rf.koa.mechanical_locking"]
+          },
+          "trimmed_valid_selection": {
+            "atomic_action_ids": ["act.koa.quad_strengthening", "act.koa.low_impact_walking", "act.koa.cushioned_flat_footwear"],
+            "mandatory_safety_instruction_ids": ["rf.koa.septic_or_dvt", "rf.koa.mechanical_locking"]
+          }
+        },
+        "expected_outcome": {
+          "attempted_selection_rejected": true,
+          "expected_validator_errors": [
+            "ATOMIC_ACTION_CAP_EXCEEDED: 4 verified atomic actions across 2 modules exceeds maximum 3",
+            "SOURCE_PENDING_AUTO_SELECTION_BLOCKED: edu.diet_nutrition.neck_pain.curative_diet"
+          ],
+          "trimmed_selection_accepted": true,
+          "trimmed_final_atomic_core_action_count": 3,
+          "mandatory_safety_instructions_count_excluded_from_cap": 2
+        }
+      },
+      {
+        "test_id": "SYN_AT_10",
+        "title": "English-only, Traditional Chinese-only, and Bilingual output independent of app display language",
+        "topic_ref": "p08_topic_12_gerd",
+        "condition_refs": ["cond.gerd"],
+        "sub_cases": [
+          {
+            "sub_case_id": "SYN_AT_10A_EN_ONLY",
+            "app_display_language": "zh-Hant",
+            "patient_preferred_language": "en",
+            "expected_output_language": "en",
+            "rendered_sample": {
+              "language_mode": "en",
+              "core_actions_en": [
+                "Raise the head of the bed by 6–8 inches (15–20 cm) with a wedge pillow or bed risers and sleep on your left side for nighttime reflux."
+              ],
+              "mandatory_safety_en": [
+                "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately for chest pain radiating to jaw/arm/back, shortness of breath, sweating, or vomiting blood / black tarry stools.",
+                "Contact your physician the same day to arrange urgent medical/endoscopy evaluation for new difficulty or pain swallowing, persistent vomiting, or unintentional weight loss."
+              ]
+            },
+            "assertions": {
+              "independent_of_app_display_language": true,
+              "cjk_characters_in_patient_output": 0,
+              "empty_english_fields": 0
+            }
+          },
+          {
+            "sub_case_id": "SYN_AT_10B_ZH_ONLY",
+            "app_display_language": "en",
+            "patient_preferred_language": "zh-Hant",
+            "expected_output_language": "zh-Hant",
+            "rendered_sample": {
+              "language_mode": "zh-Hant",
+              "core_actions_zh": [
+                "夜間反酸時以楔形枕或墊高床頭腳將床頭抬高 15–20 公分（6–8 吋），並優先採左側臥睡姿。"
+              ],
+              "mandatory_safety_zh": [
+                "若出現胸悶胸痛放射至下巴／手臂／背部、呼吸困難、冒冷汗，或吐血／解黑便，立即撥打 911（或當地急救電話）或前往最近急診室。",
+                "若出現新發吞嚥困難或吞嚥疼痛、持續嘔吐或不明原因體重減輕，於當日聯繫醫師安排緊急醫療與胃鏡評估。"
+              ]
+            },
+            "assertions": {
+              "independent_of_app_display_language": true,
+              "chinese_fields_missing_cjk": 0,
+              "same_day_diluted_as_recent": false
+            }
+          },
+          {
+            "sub_case_id": "SYN_AT_10C_BILINGUAL",
+            "app_display_language": "en",
+            "patient_preferred_language": "bilingual",
+            "expected_output_language": "bilingual",
+            "rendered_sample": {
+              "language_mode": "bilingual",
+              "core_actions_en": [
+                "Raise the head of the bed by 6–8 inches (15–20 cm) with a wedge pillow or bed risers and sleep on your left side for nighttime reflux."
+              ],
+              "core_actions_zh": [
+                "夜間反酸時以楔形枕或墊高床頭腳將床頭抬高 15–20 公分（6–8 吋），並優先採左側臥睡姿。"
+              ],
+              "mandatory_safety_en": [
+                "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately for chest pain radiating to jaw/arm/back, shortness of breath, sweating, or vomiting blood / black tarry stools.",
+                "Contact your physician the same day to arrange urgent medical/endoscopy evaluation for new difficulty or pain swallowing, persistent vomiting, or unintentional weight loss."
+              ],
+              "mandatory_safety_zh": [
+                "若出現胸悶胸痛放射至下巴／手臂／背部、呼吸困難、冒冷汗，或吐血／解黑便，立即撥打 911（或當地急救電話）或前往最近急診室。",
+                "若出現新發吞嚥困難或吞嚥疼痛、持續嘔吐或不明原因體重減輕，於當日聯繫醫師安排緊急醫療與胃鏡評估。"
+              ]
+            },
+            "assertions": {
+              "independent_of_app_display_language": true,
+              "parallel_core_action_parity": true,
+              "parallel_safety_parity": true,
+              "single_language_omissions": 0
+            }
+          }
+        ]
       }
-    ],
-    "escalation_level": "emergency",
-    "teach_back_prompt": {
-      "prompt_en": "In your own words, what one or two evening changes feel realistic for your schedule this week, and which warning signs would tell you to seek emergency care?",
-      "prompt_zh": "請您用自己的話說看看，這週晚間哪 1 到 2 項調整對您的作息最可行？又出現哪些警訊時需要立即就醫？"
-    },
-    "review_status": "REVIEW_ONLY"
+    ]
   }
 }

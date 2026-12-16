@@ -1,5 +1,5 @@
 {
-  "schema_version": "p08_clinical_topics_batch1_15_v1",
+  "schema_version": "p08_clinical_topics_batch1_15_v2",
   "package_id": "package08",
   "title_en": "Package 08 — First Batch Research: 15 Common Clinical Topics (Bilingual Staging Candidates)",
   "title_zh": "Package 08 — 第一批研究：15 個常見臨床主題（中英文研究候選）",
@@ -14,7 +14,14 @@
     "unique_canonical_symptom_ids_referenced": 12,
     "unique_canonical_drug_ids_referenced": 27,
     "subdomains_explicitly_marked_source_pending": 8,
-    "total_tiered_red_flag_triggers": 45
+    "total_tiered_red_flag_triggers": 45,
+    "bilingual_semantic_audit": {
+      "topics_audited": "15/15",
+      "red_flags_audited": "45/45",
+      "topic_field_pairs_audited": 360,
+      "semantic_defects_corrected_in_topics_file": 34,
+      "unresolved_discrepancies": 0
+    }
   },
   "topics": [
     {
@@ -76,8 +83,8 @@
         },
         "post_treatment_aftercare": {
           "evidence_layer": "modern_biomedical",
-          "en": "Mild transient soreness or small bruising for 24–48h after needling/manual care is common; avoid heavy overhead strain the same day; watch for upper-back/supraclavicular pneumothorax red flags if thoracic/trapezius points were needled.",
-          "zh": "針灸或徒手治療後 24–48 小時輕度痠脹或小瘀青屬常見反應，當日避免重度舉重；若針刺上背或鎖骨上區須留意氣胸紅旗。"
+          "en": "Mild transient soreness or small bruising for 24–48h after needling/manual care is common; avoid heavy overhead lifting or strain the same day; watch for post-acupuncture pneumothorax red flags if upper-back, scapular, trapezius, or supraclavicular points were needled (never exclude pneumothorax based solely on elapsed time since treatment).",
+          "zh": "針灸或徒手治療後 24–48 小時輕度痠脹或小瘀青屬常見反應，當日避免重度舉重或過頭施力；若針刺上背、肩胛、斜方肌或鎖骨上區須留意針灸後氣胸紅旗（絕對不可僅憑經過時間排除氣胸）。"
         },
         "cultural_adaptation_prompt": {
           "en": "Ask directly about the patient's daily work/caregiving postures, sleeping surfaces, preferred movement practices, and preferred language before tailoring home routines.",
@@ -99,10 +106,10 @@
       },
       "comorbidity_constraints": {
         "en": [
-          "Rheumatoid arthritis / Down syndrome (atlantoaxial instability risk — avoid aggressive end-range cervical mobilization), severe osteoporosis, anticoagulant use (bruising precautions)."
+          "Rheumatoid arthritis or Down syndrome (atlantoaxial instability risk — avoid aggressive end-range cervical mobilization), severe osteoporosis, anticoagulant use (monitor bruising/hematoma; warfarin vs DOAC-specific follow-up)."
         ],
         "zh": [
-          "類風濕性關節炎（寰樞椎不穩風險，避免大幅度頸椎活動）、嚴重骨質疏鬆、抗凝血用藥者（留意瘀青血腫）。"
+          "類風濕性關節炎或唐氏症（Down syndrome，具寰樞椎不穩風險，避免大幅度頸椎活動）、嚴重骨質疏鬆、抗凝血用藥者（留意瘀青血腫，並依 warfarin 與 DOAC 分類追蹤）。"
         ]
       },
       "medication_constraints": {
@@ -112,24 +119,24 @@
           "drug.cyclobenzaprine"
         ],
         "en": [
-          "If using OTC NSAIDs (ibuprofen/naproxen), observe GI/renal/CV warnings; cyclobenzaprine carries sedation/fall/anticholinergic risk especially in older adults; reconcile any herbs with prescriber/pharmacist (NO generic 1–2h spacing rule)."
+          "If using OTC NSAIDs (ibuprofen/naproxen), observe GI/renal/CV warnings; cyclobenzaprine carries sedation/fall/anticholinergic risk especially in older adults; reconcile any herbs with prescriber/pharmacist (NO generalized 1–2h spacing rule; product-specific label-verified intervals only)."
         ],
         "zh": [
-          "若使用非處方 NSAIDs（ibuprofen／naproxen）須留意腸胃／腎／心血管警語；cyclobenzaprine 具嗜睡跌倒與抗膽鹼風險；併用中藥須與醫藥師核對機轉（不套用通用 1–2 小時間隔）。"
+          "若使用非處方 NSAIDs（ibuprofen／naproxen）須留意腸胃／腎／心血管警語；cyclobenzaprine 具嗜睡、跌倒與抗膽鹼風險（尤於高齡者）；併用中藥須與醫藥師核對機轉（嚴禁套用通用 1–2 小時間隔規則，僅依個別藥品查證標籤間隔）。"
         ]
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Post-trauma severe neck pain, thunderclap headache, new facial droop/slurred speech/diplopia/vertigo (cervical artery dissection), fever with stiff neck (meningitis), or pleuritic chest pain/shortness of breath after upper-back needling",
-          "trigger_zh": "外傷後劇烈頸痛、雷擊樣頭痛、臉歪／口齒不清／複視／劇烈眩暈（疑頸動脈剝離）、發燒合併頸強直（腦膜炎），或上背針灸後胸痛呼吸困難",
+          "trigger_en": "Post-trauma severe neck pain, thunderclap headache, new facial droop/slurred speech/diplopia/vertigo (suspected cervical artery dissection), fever with stiff neck (meningitis), new or progressive arm/hand weakness, hand clumsiness, gait unsteadiness, or electric shock sensation down the spine when bending the neck (Lhermitte sign — suspected cervical myelopathy/cord compression), OR pleuritic chest/upper-back pain or shortness of breath after upper-back/neck needling (regardless of elapsed time)",
+          "trigger_zh": "外傷後劇烈頸痛、雷擊樣頭痛、臉歪／口齒不清／複視／劇烈眩暈（疑頸動脈剝離）、發燒合併頸強直（腦膜炎）、新發或進行性上肢／手部無力、手部笨拙、步態不穩或低頭沿脊椎放射電擊感（Lhermitte 徵象——疑頸脊髓壓迫／脊髓病變），或上背／頸部針灸後胸背痛或呼吸困難（不論距針灸經過多久）",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
-          "action_zh": "立即撥打 911 或前往最近急診室。",
-          "source_ref": "PMID:28666405; PMID:36096724"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "source_ref": "PMID:28666405; PMID:41033840; PMID:36096724; PMID:42949863"
         },
         {
-          "trigger_en": "New or progressive arm weakness, hand clumsiness, gait unsteadiness, or electric shock sensation down the spine when bending the neck (Lhermitte sign)",
-          "trigger_zh": "新發或惡化之上肢無力、手部不靈活、走路不穩，或低頭時沿脊椎放射電擊感",
+          "trigger_en": "Worsening mechanical neck pain with new stable localized tingling/numbness in the arm WITHOUT any arm/hand motor weakness, hand clumsiness, gait unsteadiness, Lhermitte sign, or myelopathy/vascular/infection red flags (any motor weakness or cord sign escalates immediately to emergency)",
+          "trigger_zh": "惡化之機械性頸痛伴新發穩定局部上肢麻刺感，但「完全無」手臂／手部肌無力、手部笨拙、步態不穩、Lhermitte 徵象或脊髓／血管／感染紅旗（凡見肌力下降或脊髓壓迫徵象一律升級急診）",
           "escalation_level": "same_day",
           "action_en": "Stop neck exercises and contact your physician the same day for neurological evaluation.",
           "action_zh": "停止頸部練習並於當日聯繫醫師接受神經學評估。",
@@ -200,8 +207,8 @@
       "evidence_based_lifestyle": {
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
-          "en": "SOURCE_PENDING: No condition-specific dietary intervention is established in NASS cervical radiculopathy guidelines; maintain adequate protein/nutrition for recovery and manage comorbid diabetes.",
-          "zh": "SOURCE_PENDING（來源待補）：NASS 頸神經根病變指引無特定飲食療法；維持均衡營養並妥善控制糖尿病等共病。"
+          "en": "SOURCE_PENDING: No condition-specific dietary intervention is established in NASS cervical radiculopathy guidelines; maintain adequate protein and balanced nutrition for recovery and manage comorbid diabetes.",
+          "zh": "SOURCE_PENDING（來源待補）：NASS 頸神經根病變指引未確立特定飲食療法；維持足夠蛋白質與均衡營養並妥善控制糖尿病等共病。"
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -220,8 +227,8 @@
         },
         "home_self_care": {
           "evidence_layer": "modern_biomedical",
-          "en": "Temporarily reduce heavy overhead lifting or carrying heavy bags on the affected shoulder; brief soft-collar rest only short-term if prescribed during acute flare (avoid prolonged collar dependence).",
-          "zh": "急性期暫減重物提舉與患側肩背重包；軟式頸圈僅於醫師建議下短期使用，避免長期依賴致肌萎縮。"
+          "en": "Temporarily reduce heavy overhead lifting or carrying heavy bags on the affected shoulder; brief soft-collar rest only short-term if prescribed during acute flare (avoid prolonged collar dependence that can cause neck muscle deconditioning).",
+          "zh": "急性期暫減重物提舉與患側肩背重包；軟式頸圈僅於醫師建議下短期使用，避免長期依賴導致頸部肌力退化。"
         },
         "post_treatment_aftercare": {
           "evidence_layer": "modern_biomedical",
@@ -269,16 +276,16 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Loss of bowel/bladder control, progressive gait instability/balance loss, bilateral hand clumsiness, or severe unremitting pain with fever",
-          "trigger_zh": "大小便失禁或瀦留、進行性步態不穩、雙手精細動作退化，或劇痛伴發燒",
+          "trigger_en": "Loss of bowel/bladder control, progressive gait instability/balance loss, bilateral hand clumsiness, acute or rapidly progressive arm/wrist/grip weakness (dropping objects), rapidly spreading numbness, or severe unremitting pain with fever",
+          "trigger_zh": "大小便失禁或瀦留、進行性步態不穩／平衡喪失、雙手精細動作退化、急性或快速進展之手臂／手腕／握力下降（頻繁掉物）、麻木範圍快速擴大，或劇痛伴發燒",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately (suspected spinal cord compression or epidural infection).",
-          "action_zh": "立即撥打 911 或前往急診（高度懷疑脊髓壓迫或硬膜外感染）。",
-          "source_ref": "PMID:21168100"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (suspected spinal cord compression, acute progressive motor deficit, or epidural infection).",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往急診（高度懷疑脊髓壓迫、急性進展性運動缺損或硬膜外感染）。",
+          "source_ref": "PMID:21168100; PMID:41033840"
         },
         {
-          "trigger_en": "New or worsening arm/wrist/grip weakness (dropping objects) or rapidly spreading numbness",
-          "trigger_zh": "新發或惡化之手臂／手腕／握力下降（頻繁掉物）或麻木範圍快速擴大",
+          "trigger_en": "Worsening dermatomal arm pain or stable localized sensory tingling/numbness WITHOUT motor weakness, grip loss, gait unsteadiness, myelopathy, or systemic fever (acute or progressive motor weakness escalates to emergency)",
+          "trigger_zh": "惡化之沿皮節手臂放射痛或穩定局部麻木刺痛，但「無」肌力下降、握力減弱、步態不穩、脊髓病變或發燒（凡急性或進行性肌無力一律升級急診）",
           "escalation_level": "same_day",
           "action_en": "Stop provocative exercises and contact your physician the same day for neurological/imaging evaluation.",
           "action_zh": "停止誘發動作並於當日聯繫醫師進行神經與影像評估。",
@@ -343,17 +350,17 @@
       },
       "exclusions": {
         "en": [
-          "Cauda equina syndrome (saddle anesthesia, new urinary retention/incontinence, fecal incontinence, progressive bilateral leg weakness), major trauma/suspected fracture, fever/IV drug use/infection, history of cancer with new unexplained back pain, or tearing abdominal/back pain (AAA)."
+          "Cauda equina syndrome (saddle anesthesia, new urinary retention/incontinence, fecal incontinence, progressive bilateral leg weakness), acute/progressive motor deficit (foot drop), major trauma/suspected fracture, fever/IV drug use/suspected spinal infection, history of cancer with new unexplained back pain, or tearing abdominal/back pain (AAA)."
         ],
         "zh": [
-          "馬尾症候群（鞍區麻木、新發尿瀦留或大小便失禁、雙下肢進行性無力）、重大外傷／疑骨折、發燒／感染風險、癌症病史新發背痛或撕裂樣腹背痛（腹主動脈瘤）。"
+          "馬尾症候群（鞍區麻木、新發尿瀦留或大小便失禁、雙下肢進行性無力）、急性／進行性運動缺損（垂足）、重大外傷／疑骨折、發燒／靜脈藥癮／疑脊椎感染、癌症病史新發不明背痛，或撕裂樣腹背痛（腹主動脈瘤）。"
         ]
       },
       "evidence_based_lifestyle": {
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING: ACP 2017 LBP CPG does not establish a specific curative diet for LBP; general healthy weight support and adequate hydration/fiber (to avoid constipation straining) are practical adjuncts.",
-          "zh": "SOURCE_PENDING（來源待補）：ACP 2017 下背痛指引未確立特定療效飲食；維持健康體重與避免便秘用力為合理輔助。"
+          "zh": "SOURCE_PENDING（來源待補）：ACP 2017 下背痛指引未確立特定療效飲食；維持健康體重並攝取足夠水分與膳食纖維（避免便秘用力）為合理輔助。"
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -417,24 +424,24 @@
           "NSAIDs (ibuprofen, naproxen, diclofenac) carry boxed GI/CV and renal risks (avoid in CKD/active ulcer/CABG); cyclobenzaprine causes drowsiness/falls/anticholinergic effects; if prescribed an SNRI (e.g., duloxetine) or opioid, observe suicidality/serotonin/respiratory precautions and never abruptly stop or stack sedatives."
         ],
         "zh": [
-          "NSAIDs（ibuprofen、naproxen、diclofenac）具腸胃／心血管黑框與腎毒風險（腎病／潰瘍／CABG 禁用）；cyclobenzaprine 致嗜睡跌倒與抗膽鹼反應；若醫師處方 SNRI 或鴉片類須守自殺／血清素／呼吸抑制警語且切勿驟停或混用鎮靜劑。"
+          "NSAIDs（ibuprofen、naproxen、diclofenac）具腸胃／心血管黑框與腎毒風險（腎病／活動性潰瘍／CABG 禁用）；cyclobenzaprine 致嗜睡、跌倒與抗膽鹼反應；若醫師處方 SNRI（如 duloxetine）或鴉片類須遵守自殺／血清素／呼吸抑制警語，且切勿驟停或混用鎮靜劑。"
         ]
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Saddle numbness (groin/buttocks), new difficulty urinating or urinary/fecal incontinence, progressive bilateral leg weakness, or sudden tearing abdominal/back pain with lightheadedness",
-          "trigger_zh": "鞍區（會陰／臀部）麻木、新發排尿困難或大小便失禁、雙腿進行性無力，或突發撕裂樣腹背痛伴頭暈",
+          "trigger_en": "Saddle numbness (groin/buttocks), new difficulty urinating or urinary/fecal incontinence, new foot drop or acute/progressive weakness in one or both legs, fever/chills with severe back pain (suspected spinal infection/epidural abscess), or sudden tearing abdominal/back pain with lightheadedness",
+          "trigger_zh": "鞍區（會陰／臀部）麻木、新發排尿困難或大小便失禁、新發垂足或單側／雙側下肢急性／進行性無力、劇烈背痛伴發燒畏寒（疑脊椎感染／硬膜外膿瘍），或突發撕裂樣腹背痛伴頭暈",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately (suspected cauda equina syndrome or aortic emergency).",
-          "action_zh": "立即撥打 911 或前往急診（高度懷疑馬尾症候群或主動脈急症）。",
-          "source_ref": "PMID:28192789"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (suspected cauda equina syndrome, acute progressive motor deficit, spinal infection, or aortic emergency).",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往急診（高度懷疑馬尾症候群、急性進展性運動缺損、脊椎感染或主動脈急症）。",
+          "source_ref": "PMID:28192789; PMID:42567778; PMID:41033840"
         },
         {
-          "trigger_en": "New foot drop / progressive single-leg weakness, fever/chills with back pain, or severe back pain after fall in an older adult/osteoporosis patient",
-          "trigger_zh": "新發垂足或單側下肢進行性無力、背痛伴發燒畏寒，或高齡／骨鬆患者跌倒後劇烈背痛",
+          "trigger_en": "Severe new localized back pain after a minor fall in an older adult or osteoporosis patient WITHOUT neurological deficit or instability, OR worsening localized radicular leg pain WITHOUT motor weakness, foot drop, fever, or cauda equina signs",
+          "trigger_zh": "高齡或骨質疏鬆患者輕微跌倒後新發劇烈局部背痛（無神經缺損或生命徵象不穩），或局部下肢放射痛惡化但「無」肌無力、垂足、發燒或馬尾徵象",
           "escalation_level": "same_day",
-          "action_en": "Stop exercise and contact your physician the same day for urgent evaluation.",
-          "action_zh": "停止運動並於當日聯繫醫師接受緊急門診評估。",
+          "action_en": "Stop exercise and contact your physician the same day for urgent medical/imaging evaluation.",
+          "action_zh": "停止運動並於當日聯繫醫師接受緊急門診與影像評估。",
           "source_ref": "PMID:28192789"
         },
         {
@@ -503,12 +510,12 @@
         "sleep": {
           "evidence_layer": "modern_biomedical",
           "en": "Try side-lying on the unaffected side with a pillow between knees/ankles, or supine with calves elevated on pillows (90/90 rest position) to reduce sciatic tension at night.",
-          "zh": "夜間可嘗試健側側臥並於雙膝與腳踝間夾枕，或仰臥墊高小腿減輕坐骨神經張力。"
+          "zh": "夜間可嘗試健側側臥並於雙膝與腳踝間夾枕，或仰臥墊高小腿（90/90 減壓姿勢）以減輕坐骨神經張力。"
         },
         "stretching_mobility": {
           "evidence_layer": "modern_biomedical",
           "en": "Avoid aggressive straight-leg hamstring stretching during acute irritable flares (stretches an inflamed nerve root!). Use short, gentle position changes and clinician-guided directional mobility only if pain centralizes (BMJ 2019; 2026 exercise framework).",
-          "zh": "急性劇痛期切勿強力直腿拉筋（會過度牽拉發炎神經根！）；改以短時溫和姿勢切換，並在專業指導下進行症狀收斂導向活動（BMJ 2019）。"
+          "zh": "急性劇痛期切勿強力直腿拉筋（會過度牽拉發炎神經根！）；改以短時溫和姿勢切換，並在專業指導下進行症狀收斂導向活動（BMJ 2019；2026 運動復健架構）。"
         },
         "exercise_strength": {
           "evidence_layer": "modern_biomedical",
@@ -545,10 +552,10 @@
       },
       "comorbidity_constraints": {
         "en": [
-          "Diabetes (diabetic amyotrophy/neuropathy differential + thermal burn risk), peripheral arterial disease (vascular claudication mimics neurogenic claudication), pregnancy (avoid supine vena cava compression after 20 weeks)."
+          "Diabetes mellitus (diabetic amyotrophy/peripheral neuropathy differential + thermal burn risk), peripheral arterial disease (vascular claudication mimics neurogenic claudication), pregnancy (avoid supine vena cava compression after 20 weeks)."
         ],
         "zh": [
-          "糖尿病（須鑑別神經病變且防熱敷燙傷）、周邊動脈疾病（須鑑別血管性間歇跛行）、懷孕逾 20 週避免長時間平躺。"
+          "糖尿病（須鑑別糖尿病肌萎縮／周邊神經病變且防熱敷燙傷）、周邊動脈疾病（須鑑別血管性間歇跛行）、懷孕（逾 20 週避免長時間仰臥致下腔靜脈壓迫）。"
         ]
       },
       "medication_constraints": {
@@ -566,16 +573,16 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Saddle numbness (groin/perineum), inability to urinate or new urinary/bowel incontinence, or rapidly progressive weakness in both legs",
-          "trigger_zh": "鞍區（會陰／胯下）麻木、無法排尿或新發大小便失禁、雙下肢快速進行性無力",
+          "trigger_en": "Saddle numbness (groin/perineum), inability to urinate or new urinary/bowel incontinence, new foot drop (toes catching when walking), acute/progressive weakness in one or both legs, or leg buckling/giving way",
+          "trigger_zh": "鞍區（會陰／胯下）麻木、無法排尿或新發大小便失禁、新發垂足（走路腳尖拖地絆倒）、單側或雙側下肢急性／進行性無力，或患肢軟腳無力",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately (cauda equina emergency).",
-          "action_zh": "立即撥打 911 或前往急診（馬尾症候群急症）。",
-          "source_ref": "PMID:31744805"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (suspected cauda equina syndrome or acute progressive motor deficit).",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往急診（高度懷疑馬尾症候群或急性進展性運動缺損）。",
+          "source_ref": "PMID:31744805; PMID:42567778"
         },
         {
-          "trigger_en": "New foot drop (toes catching when walking), leg buckling/giving way, or intolerable escalating pain unresponsive to rest",
-          "trigger_zh": "新發垂足（走路腳尖拖地絆倒）、患肢軟腳無力或休息亦無法緩解之持續劇痛",
+          "trigger_en": "Intolerable escalating unilateral radiating leg pain unresponsive to rest OR stable localized sensory numbness WITHOUT motor weakness, foot drop, leg buckling, or cauda equina signs",
+          "trigger_zh": "休息亦無法緩解之持續劇烈單側放射痛，或穩定局部感覺麻木，但「無」肌無力、垂足、軟腳或馬尾徵象",
           "escalation_level": "same_day",
           "action_en": "Stop exercises and seek same-day physician evaluation.",
           "action_zh": "停止運動並於當日就醫接受神經學評估。",
@@ -666,13 +673,13 @@
         },
         "home_self_care": {
           "evidence_layer": "modern_biomedical",
-          "en": "Brief warm shower or moist heat (10–15 min with barrier) BEFORE gentle mobility exercises may improve tissue comfort if skin sensation is normal (JOSPT 2013); dress the painful arm first to avoid sudden jerky reaches.",
-          "zh": "皮膚感覺正常者可於溫和伸展前先溫熱淋浴或熱敷 10–15 分鐘放鬆組織（JOSPT 2013）；穿衣先穿患側臂避免突發猛扯。"
+          "en": "Brief warm shower or moist heat (10–15 min with cloth barrier) BEFORE gentle mobility exercises may improve tissue comfort ONLY if thermal skin sensation is intact (CONTRAINDICATED in diabetic neuropathy or reduced thermal sensation — burn hazard!) (JOSPT 2013); dress the painful arm first to avoid sudden jerky reaches.",
+          "zh": "僅於皮膚溫度感覺正常者，可於溫和伸展前先溫熱淋浴或隔巾溫敷 10–15 分鐘放鬆組織（糖尿病神經病變或溫度感覺減退者「禁用」熱敷以防燙傷！）（JOSPT 2013）；穿衣先穿患側臂避免突發猛扯。"
         },
         "post_treatment_aftercare": {
           "evidence_layer": "modern_biomedical",
-          "en": "Perform gentle pain-free ROM within 1–2 hours after acupuncture/joint mobilization while tissue feels looser; stop if post-stretch aching lasts >2 hours.",
-          "zh": "針灸或關節鬆動後 1–2 小時內趁組織較鬆時進行溫和無痛活動；若活動後痠痛持續超過 2 小時代表過度刺激，下次須減量。"
+          "en": "Perform gentle pain-free ROM shortly after acupuncture or joint mobilization while tissue feels looser; if post-stretch aching lasts >2 hours, that signals over-irritation — stop and reduce intensity next session.",
+          "zh": "針灸或關節鬆動後趁組織較鬆時進行溫和無痛活動；若活動後痠痛持續超過 2 小時代表過度刺激，請停止並於下次減量。"
         },
         "cultural_adaptation_prompt": {
           "en": "Ask which daily reaching tasks matter most to the patient (dressing, grooming, cooking, reaching high shelves, prayer/spiritual postures) and build stage-safe goals around those exact tasks.",
@@ -686,10 +693,10 @@
       },
       "contraindications_unsuitable": {
         "en": [
-          "\"No pain, no gain\" forceful hanging from a bar or aggressive pulling during high-irritability freezing phase; heat over diabetic neuropathic/insensate skin."
+          "\"No pain, no gain\" forceful hanging from a bar or aggressive pulling during high-irritability freezing phase; superficial heat packs or hot soaks over diabetic neuropathic skin or reduced thermal sensation (burn hazard!)."
         ],
         "zh": [
-          "高激惹發炎期強忍劇痛拉單槓或暴力扯肩；糖尿病神經感覺遲鈍皮膚直接高溫熱敷。"
+          "高激惹發炎期強忍劇痛拉單槓或暴力扯肩；糖尿病神經病變或溫度感覺減退處使用熱敷墊或高溫熱敷（嚴重燙傷風險！）。"
         ]
       },
       "comorbidity_constraints": {
@@ -715,16 +722,16 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Left or bilateral shoulder pain accompanied by chest pressure, shortness of breath, sweating, jaw pain, or nausea; OR red, hot, swollen shoulder with fever",
-          "trigger_zh": "左肩或雙肩痛伴胸悶壓迫、呼吸困難、冒冷汗、下巴痛或噁心；或肩關節紅腫發熱合併發燒",
+          "trigger_en": "Left or bilateral shoulder pain accompanied by chest pressure, shortness of breath, sweating, jaw pain, or nausea; red, hot, swollen shoulder with fever; OR sudden focal arm/hand neurological weakness/numbness (suspected stroke or acute nerve/cord compression)",
+          "trigger_zh": "左肩或雙肩痛伴胸悶壓迫、呼吸困難、冒冷汗、下巴痛或噁心；肩關節紅腫發熱合併發燒；或突發局灶性手臂／手部神經性無力麻木（疑中風或急性神經／脊髓壓迫）",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out acute coronary syndrome or septic arthritis).",
-          "action_zh": "立即撥打 911 或前往急診（排除急性冠心症或化膿性關節炎）。",
-          "source_ref": "CDC Heart Attack Signs; PMID:23636125"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (rule out acute coronary syndrome, septic arthritis, or acute neurological emergency).",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往急診（排除急性冠心症、化膿性關節炎或急性神經急症）。",
+          "source_ref": "CDC Heart Attack Signs; PMID:23636125; PMID:41033840"
         },
         {
-          "trigger_en": "Sudden severe shoulder pain/deformity or inability to lift the arm after a fall, or new arm numbness/weakness",
-          "trigger_zh": "跌倒後突發劇烈肩痛／變形或完全無法抬臂，或新發手臂麻木無力",
+          "trigger_en": "Sudden severe shoulder pain, visible deformity, or inability to lift the arm after a fall (suspected fracture, dislocation, or acute cuff tear) WITHOUT hemodynamic instability or stroke/cord signs; or new stable localized arm tingling without progressive motor weakness",
+          "trigger_zh": "跌倒後突發劇烈肩痛、明顯變形或無法主動抬臂（疑骨折、脫位或急性肩袖斷裂，無生命徵象不穩或中風／脊髓徵象）；或新發穩定局部手臂麻刺感且無進行性肌無力",
           "escalation_level": "same_day",
           "action_en": "Stop shoulder stretches and seek same-day medical/imaging evaluation.",
           "action_zh": "停止伸展並於當日就醫接受影像與骨科評估。",
@@ -799,8 +806,8 @@
         },
         "stretching_mobility": {
           "evidence_layer": "modern_biomedical",
-          "en": "Thoracic extension mobility and gentle posterior shoulder stretch (sleeper/cross-body only within mild stretch, zero pinching at anterior/top shoulder).",
-          "zh": "胸椎伸展活動度訓練與溫和後肩囊伸展（僅輕微拉感，嚴禁引發肩前／肩頂尖銳夾擠痛）。"
+          "en": "Thoracic extension mobility and gentle posterior shoulder stretch (sleeper or cross-body stretch only within mild stretch, zero pinching at anterior/top shoulder).",
+          "zh": "胸椎伸展活動度訓練與溫和後肩囊伸展（側臥內旋伸展 sleeper 或交叉伸展，僅輕微拉感，嚴禁引發肩前／肩頂尖銳夾擠痛）。"
         },
         "exercise_strength": {
           "evidence_layer": "modern_biomedical",
@@ -859,10 +866,10 @@
       "stop_activity_and_seek_care": [
         {
           "trigger_en": "Shoulder pain with chest pressure/tightness, dyspnea, diaphoresis, or jaw/arm radiation; OR hot/red/swollen shoulder with fever",
-          "trigger_zh": "肩痛伴胸悶、呼吸困難、冒冷汗或下巴放射痛；或肩部紅腫熱痛伴發燒",
+          "trigger_zh": "肩痛伴胸悶、呼吸困難、冒冷汗或下巴／手臂放射痛；或肩部紅腫熱痛伴發燒",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
-          "action_zh": "立即撥打 911 或前往急診室。",
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往急診室。",
           "source_ref": "CDC Heart Attack Warning Signs"
         },
         {
@@ -939,7 +946,7 @@
         "diet": {
           "evidence_layer": "modern_biomedical",
           "en": "For patients with overweight or obesity, sustainable modest weight loss (≥5% body weight, dose-response benefit up to ≥10%) is STRONGLY recommended by ACR 2019 & AAOS CPGs to reduce knee joint loading and pain; pair nutrition adjustments with exercise rather than restrictive crash dieting.",
-          "zh": "體重過重或肥胖者，持續適度減重（減少 ≥5% 體重即具實證效益，達 ≥10% 效果更顯著）為 ACR 2019 與 AAOS 指引強烈建議之核心處置，宜結合運動而非極端節食。"
+          "zh": "體重過重或肥胖者，持續適度減重（減少 ≥5% 體重即具實證效益，達 ≥10% 效果更顯著）以減輕膝關節負荷與疼痛，為 ACR 2019 與 AAOS 指引強烈建議之核心處置；宜結合運動而非極端節食。"
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -1001,24 +1008,24 @@
           "drug.acetaminophen"
         ],
         "en": [
-          "ACR 2019 strongly recommends topical NSAIDs (e.g., topical diclofenac) for knee OA before oral NSAIDs (especially in age ≥75 or GI/renal/CV risk); acetaminophen max 4g/day (lower in liver disease/alcohol); note ACR 2019 recommends AGAINST glucosamine and chondroitin for knee OA due to lack of consistent benefit."
+          "ACR 2019 strongly recommends topical NSAIDs (e.g., topical diclofenac) for knee OA before oral NSAIDs (especially in age ≥75 or GI/renal/CV risk); for acetaminophen, never exceed 4,000 mg in 24 hours from ALL acetaminophen-containing products combined (FDA DailyMed OTC Liver Warning — lower limit or avoid in liver disease or ≥3 alcoholic drinks/day); note ACR 2019 recommends AGAINST glucosamine and chondroitin for knee OA due to lack of consistent benefit."
         ],
         "zh": [
-          "ACR 2019 強烈建議膝 OA 優先考慮外用 NSAIDs（如外用 diclofenac，尤其 ≥75 歲或腸胃／腎／心血管高風險者）；乙醯胺酚遵守肝病／飲酒上限；另 ACR 2019 基於缺乏一致療效而不建議膝 OA 常規使用葡萄糖胺與軟骨素。"
+          "ACR 2019 強烈建議膝 OA 優先考慮外用 NSAIDs（如外用 diclofenac，尤其 ≥75 歲或腸胃／腎／心血管高風險者）；使用乙醯胺酚（acetaminophen）時，合併所有含乙醯胺酚藥品 24 小時總量絕不可超過 4,000 mg（依 FDA DailyMed 肝警語，肝病或每日飲酒 ≥3 杯者須降量或避免）；另 ACR 2019 基於缺乏一致療效而不建議膝 OA 常規使用葡萄糖胺與軟骨素。"
         ]
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Hot, red, severely swollen knee with fever/chills and inability to bear weight; OR new unilateral calf swelling, warmth, redness, and pain (plus chest pain/dyspnea)",
-          "trigger_zh": "膝關節發熱發紅劇烈腫脹伴發燒畏寒且無法承重；或單側小腿腫脹發熱發紅疼痛（尤伴胸痛氣喘）",
+          "trigger_en": "Hot, red, severely swollen knee with fever/chills and inability to bear weight; OR new unilateral calf swelling, warmth, redness, and pain (especially with chest pain/shortness of breath)",
+          "trigger_zh": "膝關節發熱發紅劇烈腫脹伴發燒畏寒且無法承重；或新發單側小腿腫脹、發熱、發紅與疼痛（尤其伴隨胸痛或呼吸困難）",
           "escalation_level": "emergency",
-          "action_en": "Go to the nearest Emergency Department immediately (rule out septic arthritis or DVT/PE).",
-          "action_zh": "立即前往急診（排除化膿性關節炎或深層靜脈栓塞／肺栓塞）。",
+          "action_en": "Call 911 (if chest pain/dyspnea or unstable) or go to the nearest Emergency Department immediately (rule out septic arthritis or DVT/PE).",
+          "action_zh": "立即撥打 911（若伴胸痛／呼吸困難或生命徵象不穩）或前往最近急診室（排除化膿性關節炎或深層靜脈栓塞／肺栓塞）。",
           "source_ref": "PMID:31908163"
         },
         {
-          "trigger_en": "Sudden mechanical knee locking (unable to straighten), acute swelling after trauma, or repeated knee buckling causing falls",
-          "trigger_zh": "膝關節突發機械性卡鎖（無法伸直）、外傷後急性腫脹或反覆軟腳跌倒",
+          "trigger_en": "Sudden mechanical knee locking (unable to straighten), acute swelling after trauma, or repeated mechanical knee giving-way causing falls (WITHOUT neurological foot drop, progressive leg weakness, or acute fracture deformity — which escalate to emergency)",
+          "trigger_zh": "膝關節突發機械性卡鎖（無法伸直）、外傷後急性腫脹或反覆機械性膝蓋軟腳跌倒（無神經性垂足、進行性下肢無力或急性骨折變形——若有則升級急診）",
           "escalation_level": "same_day",
           "action_en": "Stop weight-bearing exercise and contact your physician the same day.",
           "action_zh": "停止承重運動並於當日聯繫醫師評估。",
@@ -1129,7 +1136,7 @@
       "tcm_traditional_yangsheng_notes": {
         "evidence_layer": "tcm_traditional_yangsheng",
         "en": "Traditional TCM links recurrent headaches to emotional stress, irregular rest, and wind-cold exposure; separated clearly from biomedical MOH limits and SNOOP10 emergency triage.",
-        "zh": "傳統中醫養生重視情志調暢、作息規律與頭頸避風寒，須與現代藥物過度使用頭痛警界與急症紅旗嚴格分層。"
+        "zh": "傳統中醫養生重視情志調暢、作息規律與頭頸避風寒，須與現代藥物過度使用頭痛警界及 SNOOP10 急症紅旗嚴格分層。"
       },
       "contraindications_unsuitable": {
         "en": [
@@ -1141,10 +1148,10 @@
       },
       "comorbidity_constraints": {
         "en": [
-          "Migraine WITH aura + estrogen-containing contraceptives/HRT (elevated ischemic stroke risk — discuss with prescriber!), uncontrolled hypertension, pregnancy (many migraine preventives & NSAIDs contraindicated/restricted)."
+          "Migraine WITH aura + estrogen-containing contraceptives/HRT (elevated ischemic stroke risk — discuss with prescriber!), uncontrolled hypertension, pregnancy (many migraine preventives & NSAIDs contraindicated or restricted)."
         ],
         "zh": [
-          "預兆型偏頭痛合併含雌激素避孕藥／荷爾蒙（缺血性中風風險升高，須與醫師討論！）、未控制高血壓、懷孕（多數偏頭痛藥物受限）。"
+          "預兆型偏頭痛合併含雌激素避孕藥／荷爾蒙（缺血性中風風險升高，須與醫師討論！）、未控制高血壓、懷孕（多數偏頭痛預防藥物與 NSAIDs 禁用或受限）。"
         ]
       },
       "medication_constraints": {
@@ -1243,7 +1250,7 @@
         "diet": {
           "evidence_layer": "modern_biomedical",
           "en": "During painful flares, choose soft, easy-to-chew foods cut into small bites; temporarily avoid hard/chewy foods (nuts, tough meats, crusty bread, chewy candy, gum) and wide biting into thick sandwiches/whole apples (BMJ 2023 TMD CPG).",
-          "zh": "疼痛發作期選擇軟質易咀嚼食物並切成小塊，暫避堅果、韌肉、口香糖與過度張大口咬硬果或厚三明治（BMJ 2023 TMD 指引）。"
+          "zh": "疼痛發作期選擇軟質易咀嚼食物並切成小塊，暫避堅果、韌肉、硬皮麵包、嚼勁糖果、口香糖，以及過度張大口咬厚三明治或整顆硬果（BMJ 2023 TMD 指引）。"
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -1268,7 +1275,7 @@
         "post_treatment_aftercare": {
           "evidence_layer": "modern_biomedical",
           "en": "Eat soft foods for 24h after jaw/facial acupuncture or manual release; avoid wide yawning (support chin gently when yawning); monitor for minor facial bruising.",
-          "zh": "臉頰或下顎針灸／放鬆後 24 小時改吃軟食，打哈欠時輕托下巴避免過度張大口，並留意輕微臉部瘀青。"
+          "zh": "下顎／臉部針灸或徒手放鬆後 24 小時改吃軟食，打哈欠時輕托下巴避免過度張大口，並留意輕微臉部瘀青。"
         },
         "cultural_adaptation_prompt": {
           "en": "Ask which everyday foods and snacks are part of the patient's household meals and suggest softer preparations of THOSE same preferred foods (e.g., slow-cooked proteins, stewed vegetables, soft grains/soups) during flares.",
@@ -1393,8 +1400,8 @@
       "evidence_based_lifestyle": {
         "diet": {
           "evidence_layer": "modern_biomedical",
-          "en": "Avoid caffeine at least 6–8 hours before bedtime; avoid alcohol as a sleep aid (fragments second-half sleep and worsens snoring/apnea); avoid heavy/spicy late meals within 2–3 hours of bed (AASM 2021; CDC Sleep).",
-          "zh": "睡前至少 6–8 小時避免咖啡因；切勿以酒精助眠（破壞後半夜睡眠並惡化打鼾與呼吸暫停）；睡前 2–3 小時避免油膩大餐（AASM 2021；CDC 睡眠指引）。"
+          "en": "Avoid caffeine at least 6–8 hours before bedtime; avoid alcohol as a sleep aid (fragments second-half sleep and worsens snoring/apnea); avoid heavy or spicy late meals within 2–3 hours of bed (AASM 2021; CDC Sleep).",
+          "zh": "睡前至少 6–8 小時避免咖啡因；切勿以酒精助眠（破壞後半夜睡眠並惡化打鼾與呼吸暫停）；睡前 2–3 小時避免油膩或辛辣大餐（AASM 2021；CDC 睡眠指引）。"
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -1428,8 +1435,8 @@
       },
       "tcm_traditional_yangsheng_notes": {
         "evidence_layer": "tcm_traditional_yangsheng",
-        "en": "Traditional TCM yangsheng suggests warm foot soaking before bed and calming emotional activity at night (Nourishing Heart Shen); separated cleanly from AASM CBT-I clinical therapy.",
-        "zh": "傳統中醫養生常建議睡前溫水泡腳（糖尿病周邊神經病變者嚴防燙傷！）與夜間靜心養神，須與 AASM CBT-I 臨床療法明確分層。"
+        "en": "Traditional TCM yangsheng suggests warm foot soaking before bed (CAUTION: avoid hot water in diabetic peripheral neuropathy or reduced thermal sensation due to burn risk!) and calming emotional activity at night (Nourishing Heart Shen); separated cleanly from AASM CBT-I clinical therapy.",
+        "zh": "傳統中醫養生常建議睡前溫水泡腳（警語：糖尿病周邊神經病變或溫度感覺減退者嚴禁高溫熱水以防燙傷！）與夜間靜心養神，須與 AASM CBT-I 臨床療法明確分層。"
       },
       "contraindications_unsuitable": {
         "en": [
@@ -1455,20 +1462,20 @@
           "drug.trazodone"
         ],
         "en": [
-          "Zolpidem carries FDA Boxed Warning for complex sleep behaviors (sleep-driving/walking — stop immediately if occurs!); benzodiazepines (alprazolam/lorazepam) carry 3 Boxed Warnings (opioid respiratory depression, abuse, life-threatening abrupt withdrawal — NEVER stop abruptly!); review activating medications (steroids, decongestants, stimulants, Ma Huang, late-day diuretics) with prescriber."
+          "Zolpidem carries FDA Boxed Warning for complex sleep behaviors (sleep-driving/walking — stop immediately if occurs!); benzodiazepines (alprazolam/lorazepam) carry 3 Boxed Warnings (opioid respiratory depression, abuse/misuse, life-threatening abrupt withdrawal — NEVER stop abruptly!); review activating medications (steroids, decongestants, stimulants, Ma Huang, late-day diuretics) with prescriber."
         ],
         "zh": [
-          "Zolpidem 具複雜睡眠行為黑框警告（夢遊／夢駕即刻停藥就醫）；苯二氮平類（alprazolam／lorazepam）具鴉片呼吸抑制與驟停致命戒斷黑框，切勿自行驟停！並與醫師檢視干擾睡眠藥物（類固醇、減充血劑、麻黃、晚間利尿劑）。"
+          "Zolpidem 具複雜睡眠行為黑框警告（夢遊／夢駕即刻停藥就醫）；苯二氮平類（alprazolam／lorazepam）具 3 項黑框警告（併用鴉片類呼吸抑制、濫用／誤用風險、驟停致命戒斷——切勿自行驟停！）；並與醫師檢視干擾睡眠藥物（類固醇、減充血劑、中樞興奮劑、麻黃、晚間利尿劑）。"
         ]
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Suicidal thoughts/self-harm intent, episodes of sleep-driving or complex sleep behaviors on sleep medication, or acute severe confusion/hallucinations",
-          "trigger_zh": "出現自殺念頭／自傷意圖、服用安眠藥後出現夢遊／夢駕等複雜睡眠行為，或急性嚴重意識混亂／幻覺",
+          "trigger_en": "Imminent self-harm/active suicide attempt/immediate physical danger, episodes of sleep-driving or complex sleep behaviors on sleep medication, or acute severe confusion/hallucinations (vs suicidal thoughts/distress WITHOUT immediate physical danger)",
+          "trigger_zh": "立即自傷行為／正在進行自殺企圖／立即人身危險、服用安眠藥後出現夢遊／夢駕等複雜睡眠行為，或急性嚴重意識混亂／幻覺（另區分：無立即人身危險之自殺念頭／情緒危機）",
           "escalation_level": "emergency",
-          "action_en": "Call/Text 988 (U.S. Suicide & Crisis Lifeline) or call 911 / go to the nearest Emergency Department immediately.",
-          "action_zh": "立即撥打／簡訊 988（美國危機專線）或撥打 911／前往最近急診室。",
-          "source_ref": "PMID:37338876; FDA Zolpidem SPL"
+          "action_en": "For imminent self-harm, immediate physical danger, sleep-driving, or acute confusion/hallucinations: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately (stop zolpidem immediately if complex sleep behaviors occur). For suicidal thoughts/crisis support WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 immediately if imminent physical danger develops.",
+          "action_zh": "若屬立即自傷、立即人身危險、夢駕或急性意識混亂／幻覺：立即撥打 911（或當地急救電話，如台灣 119）或前往最近急診室（出現複雜睡眠行為須即刻停用 zolpidem）。若屬無立即人身危險之自殺念頭／情緒危機支持：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即人身危險立即轉撥 911。",
+          "source_ref": "PMID:37338876; PMID:41087640; SAMHSA 988 FAQs; FDA Zolpidem SPL"
         },
         {
           "trigger_en": "Severe daytime drowsiness causing near-miss driving accidents, or sudden emergence of racing thoughts/decreased need for sleep (suspected mania)",
@@ -1591,10 +1598,10 @@
       },
       "comorbidity_constraints": {
         "en": [
-          "Heart failure / CKD / cirrhosis (STRICT fluid and potassium/magnesium limits — avoid magnesium oxide laxatives in CKD CrCl <20–30 per AGA/ACG 2023!), hypothyroidism, Parkinson disease, diabetes, pregnancy."
+          "Heart failure / CKD / cirrhosis (STRICT fluid and potassium/magnesium limits — avoid magnesium oxide laxatives in CKD with CrCl <20–30 mL/min per AGA/ACG 2023!), hypothyroidism, Parkinson disease, diabetes, pregnancy."
         ],
         "zh": [
-          "心衰竭／慢性腎病／肝硬化（嚴守限水與鉀／鎂上限——AGA/ACG 2023 警示腎功能不全避免氧化鎂瀉藥！）、甲狀腺低下、巴金森氏症、糖尿病、懷孕。"
+          "心衰竭／慢性腎病／肝硬化（嚴守限水與鉀／鎂上限——AGA/ACG 2023 警示腎功能不全 CrCl <20–30 mL/min 避免氧化鎂瀉藥！）、甲狀腺低下、巴金森氏症、糖尿病、懷孕。"
         ]
       },
       "medication_constraints": {
@@ -1606,10 +1613,10 @@
           "drug.digoxin"
         ],
         "en": [
-          "Review constipating drugs with prescriber (opioids like oxycodone, iron supplements, calcium channel blockers, anticholinergics, ondansetron); prolonged stimulant laxatives (incl. Da Huang/senna) cause hypokalemia potentiating furosemide/digoxin arrhythmias (FDA Furosemide SPL)."
+          "Review constipating drugs with prescriber (opioids such as oxycodone, iron supplements, calcium channel blockers, anticholinergics, ondansetron); prolonged stimulant laxatives (incl. Da Huang/senna) cause hypokalemia potentiating furosemide/digoxin arrhythmias (FDA Furosemide SPL)."
         ],
         "zh": [
-          "與醫師盤點致便秘藥物（鴉片類、鐵劑、CCB、抗膽鹼藥、ondansetron）；長期刺激性瀉藥（含生大黃／番瀉葉）致低血鉀會放大 furosemide 與地高辛心律不整風險（FDA 標籤明確點名）。"
+          "與醫師盤點致便秘藥物（鴉片類如 oxycodone、鐵劑、鈣離子通道阻斷劑、抗膽鹼藥、ondansetron）；長期刺激性瀉藥（含生大黃／番瀉葉）致低血鉀會放大 furosemide 與地高辛心律不整風險（FDA Furosemide 標籤明確點名）。"
         ]
       },
       "stop_activity_and_seek_care": [
@@ -1622,11 +1629,11 @@
           "source_ref": "PMID:37211380"
         },
         {
-          "trigger_en": "New rectal bleeding, unintentional weight loss, or persistent severe constipation in older/medically complex patients",
-          "trigger_zh": "新發少量血便、不明原因體重減輕，或高齡／共病患者持續嚴重便秘",
+          "trigger_en": "New small-volume/non-massive rectal bleeding, unintentional weight loss, or persistent severe constipation in older/medically complex patients (heavy bleeding or melena escalates to emergency)",
+          "trigger_zh": "新發少量非大量血便、不明原因體重減輕，或高齡／共病患者持續嚴重便秘（大量血便或黑便一律升級急診）",
           "escalation_level": "same_day",
-          "action_en": "Contact your physician promptly for urgent evaluation and colorectal screening review.",
-          "action_zh": "儘速聯繫醫師接受評估與大腸檢查確認。",
+          "action_en": "Contact your physician the same day for urgent medical evaluation and colorectal screening review.",
+          "action_zh": "於當日聯繫醫師接受緊急門診評估與大腸檢查確認。",
           "source_ref": "PMID:37211380"
         },
         {
@@ -1700,8 +1707,8 @@
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
-          "en": "For nocturnal reflux, elevate the head of the bed by 6–8 inches (wedge pillow or bed risers — NOT simply stacking extra flat pillows that bend the waist) and sleep on the LEFT lateral side (ACG 2022).",
-          "zh": "夜間逆流者將床頭抬高約 15–20 公分（楔形枕或墊高床腳，勿僅疊平枕折腰），並優先採左側臥睡姿（ACG 2022）。"
+          "en": "For nocturnal reflux, elevate the head of the bed by 6–8 inches (15–20 cm) using a wedge pillow or bed risers (NOT simply stacking extra flat pillows that bend the waist) and sleep on the LEFT lateral side (ACG 2022).",
+          "zh": "夜間逆流者將床頭抬高約 15–20 公分（6–8 吋，以楔形枕或墊高床腳，勿僅疊平枕折腰），並優先採左側臥睡姿（ACG 2022）。"
         },
         "stretching_mobility": {
           "evidence_layer": "modern_biomedical",
@@ -1743,10 +1750,10 @@
       },
       "comorbidity_constraints": {
         "en": [
-          "Coronary artery disease (ALWAYS rule out cardiac chest pain first!), insulin-treated diabetes (adjust evening meal timing safely to avoid nocturnal hypoglycemia), pregnancy (avoid supine vena cava compression; check medication safety)."
+          "Coronary artery disease (ALWAYS rule out cardiac chest pain first!), insulin-treated diabetes (adjust evening meal timing ONLY with prescriber guidance to prevent nocturnal hypoglycemia), pregnancy (avoid supine vena cava compression after 20 weeks; check medication safety with obstetric clinician)."
         ],
         "zh": [
-          "冠狀動脈疾病（胸悶灼痛務必優先排除心因性！）、使用胰島素之糖尿病（調整晚餐時間須防夜間低血糖）、懷孕（用藥須審核）。"
+          "冠狀動脈疾病（胸悶灼痛務必優先排除心因性！）、使用胰島素之糖尿病（調整晚餐時間須先經處方醫師確認以防夜間低血糖）、懷孕（逾 20 週避免仰臥下腔靜脈壓迫，並與產科醫師確認用藥安全）。"
         ]
       },
       "medication_constraints": {
@@ -1758,10 +1765,10 @@
           "drug.aspirin"
         ],
         "en": [
-          "Take prescribed PPIs 30–60 min before a meal for optimal efficacy; avoid NSAIDs/aspirin irritation when possible (review with prescriber); note omeprazole–clopidogrel CYP2C19 interaction and PPI lab interferences (Chromogranin A; pantoprazole urine THC screen)."
+          "Take prescribed PPIs 30–60 min before a meal for optimal efficacy; avoid NSAIDs/aspirin GI irritation when possible (review with prescriber — never stop prescribed cardioprotective aspirin on your own); note omeprazole–clopidogrel CYP2C19 interaction and PPI lab interferences (Chromogranin A; pantoprazole urine THC screen)."
         ],
         "zh": [
-          "處方 PPI 通常於餐前 30–60 分鐘服用效果最佳；盡量避免 NSAIDs 傷胃（與醫師核對）；注意 omeprazole 與 clopidogrel 交互及 PPI 檢驗干擾（CgA；pantoprazole 尿液 THC 偽陽性）。"
+          "處方 PPI 通常於餐前 30–60 分鐘服用效果最佳；盡量避免 NSAIDs／aspirin 傷胃（須與處方醫師核對，切勿自行停用心血管保護用 aspirin）；注意 omeprazole 與 clopidogrel 之 CYP2C19 交互及 PPI 檢驗干擾（CgA；pantoprazole 尿液 THC 偽陽性）。"
         ]
       },
       "stop_activity_and_seek_care": [
@@ -1774,11 +1781,11 @@
           "source_ref": "PMID:34807007; CDC Heart Attack Signs"
         },
         {
-          "trigger_en": "New difficulty swallowing (food sticking), painful swallowing, persistent vomiting, or unintentional weight loss",
-          "trigger_zh": "新發吞嚥困難（食物卡住感）、吞嚥疼痛、持續嘔吐或不明原因體重減輕",
+          "trigger_en": "New difficulty swallowing (food sticking), painful swallowing, persistent vomiting, or unintentional weight loss (escalate to emergency if completely unable to swallow liquids/secretions)",
+          "trigger_zh": "新發吞嚥困難（食物卡住感）、吞嚥疼痛、持續嘔吐或不明原因體重減輕（若完全無法吞嚥液體或口水則升級急診）",
           "escalation_level": "same_day",
-          "action_en": "Contact your physician promptly for urgent GI/endoscopy evaluation.",
-          "action_zh": "儘速聯繫醫師安排腸胃科與胃鏡評估。",
+          "action_en": "Contact your physician the same day to arrange urgent GI/endoscopy evaluation.",
+          "action_zh": "於當日聯繫醫師安排緊急腸胃科與胃鏡評估。",
           "source_ref": "PMID:34807007"
         },
         {
@@ -1799,8 +1806,8 @@
           "accessed": "2026-12-16"
         }
       ],
-      "evidence_level_summary_en": "Strong/conditional ACG 2022 evidence for weight loss, avoiding late meals, head-of-bed elevation, left lateral sleeping, and tobacco cessation; individualized rather than blanket dietary elimination.",
-      "evidence_level_summary_zh": "ACG 2022 明確支持減重、睡前 2–3 小時禁食、抬高床頭、左側臥與戒菸；食物誘因採個人化評估。",
+      "evidence_level_summary_en": "Strong/conditional ACG 2022 evidence for weight loss, avoiding meals within 2–3 hours of bedtime, head-of-bed elevation, left lateral sleeping, and tobacco cessation; individualized rather than blanket dietary elimination.",
+      "evidence_level_summary_zh": "ACG 2022 明確支持減重、睡前 2–3 小時結束進食、抬高床頭、左側臥與戒菸；食物誘因採個人化評估而非一概禁食。",
       "applicable_population_en": "Adults with uncomplicated GERD symptoms.",
       "applicable_population_zh": "無併發症胃食道逆流成人。",
       "uncertainty_en": "Individual food-trigger evidence is largely observational; response to lifestyle measures alone is modest in erosive esophagitis.",
@@ -1834,7 +1841,7 @@
           "Positive or possible pregnancy (ALWAYS rule out ectopic pregnancy in acute severe pelvic pain!), fever/foul vaginal discharge/cervical motion tenderness (PID), sudden severe unilateral pelvic pain (ovarian torsion/ruptured cyst), severe hemorrhage (soaking ≥1 pad/tampon per hour for ≥2 consecutive hours), or progressive worsening dysmenorrhea/dyspareunia suggesting endometriosis/adenomyosis/fibroids."
         ],
         "zh": [
-          "確認或可能懷孕（急性劇烈下腹痛務必排除子宮外孕！）、發燒／異味分泌物（骨盆腔發炎 PID）、突發單側劇痛（卵巢扭轉／囊腫破裂）、大量經血（連續 ≥2 小時每小時浸透 ≥1 片衛生棉）或漸進惡化性交痛疑子宮內膜異位／肌腺症／肌瘤。"
+          "確認或可能懷孕（急性劇烈下腹痛務必排除子宮外孕！）、發燒／異味分泌物／子宮頸舉痛（骨盆腔發炎 PID）、突發單側劇痛（卵巢扭轉／囊腫破裂）、大量經血（連續 ≥2 小時每小時浸透 ≥1 片衛生棉或棉條）或漸進惡化痛經／性交痛疑子宮內膜異位／肌腺症／肌瘤。"
         ]
       },
       "evidence_based_lifestyle": {
@@ -1846,7 +1853,7 @@
         "sleep": {
           "evidence_layer": "modern_biomedical",
           "en": "Prioritize restful sleep during menses; pain-disrupted sleep heightens prostaglandin-mediated pain perception.",
-          "zh": "經期重視充分睡眠，睡眠中斷會放大疼痛感知。"
+          "zh": "經期重視充分睡眠，睡眠中斷會放大前列腺素介導之疼痛感知。"
         },
         "stretching_mobility": {
           "evidence_layer": "modern_biomedical",
@@ -1861,7 +1868,7 @@
         "home_self_care": {
           "evidence_layer": "modern_biomedical",
           "en": "Continuous low-level topical heat over the lower abdomen (heating pad/warm wrap with cloth barrier, checking skin to avoid erythema ab igne/burns) shows consistent moderate pain relief comparable or additive to OTC analgesics in systematic reviews (PMID 30654775).",
-          "zh": "下腹局部溫和熱敷（隔布控溫，防皮膚灼傷或火逼性紅斑）於系統回顧顯示具穩定止痛效果，可單獨或配合常規止痛措施（PMID 30654775）。"
+          "zh": "下腹局部溫和熱敷（隔布控溫，檢查皮膚防燙傷或火逼性紅斑）於系統回顧顯示具穩定中度止痛效果，效果相近或可搭配非處方止痛藥（PMID 30654775）。"
         },
         "post_treatment_aftercare": {
           "evidence_layer": "modern_biomedical",
@@ -1904,17 +1911,17 @@
           "NSAIDs (ibuprofen/naproxen) are first-line biomedical pharmacotherapy for primary dysmenorrhea when not contraindicated (GI/renal/CV/aspirin-exacerbated asthma precautions); reconcile all herbs with hormonal contraceptives or anticoagulants."
         ],
         "zh": [
-          "無禁忌時 NSAIDs（ibuprofen／naproxen）為原發性痛經第一線西藥（須遵守腸胃／腎／心血管／氣喘警語）；中藥須與口服避孕藥或抗凝劑核對交互。"
+          "無禁忌時 NSAIDs（ibuprofen／naproxen）為原發性痛經第一線西藥（須遵守腸胃／腎／心血管／阿斯匹靈誘發型氣喘警語）；中藥須與荷爾蒙避孕藥或抗凝血劑核對交互。"
         ]
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Severe sudden unilateral or generalized lower abdominal pain with positive/possible pregnancy, dizziness/fainting, OR soaking ≥1 pad/tampon per hour for ≥2 consecutive hours, OR high fever with severe pelvic pain",
-          "trigger_zh": "可能或確認懷孕下突發劇烈單側／全下腹痛、頭暈昏厥、連續 ≥2 小時每小時浸透 ≥1 片衛生棉，或高燒合併劇烈骨盆痛",
+          "trigger_en": "Severe sudden unilateral or generalized lower abdominal pain with positive/possible pregnancy, dizziness/fainting, soaking ≥1 pad/tampon per hour for ≥2 consecutive hours, OR high fever with severe pelvic pain",
+          "trigger_zh": "可能或確認懷孕下突發劇烈單側／全下腹痛、頭暈昏厥、連續 ≥2 小時每小時浸透 ≥1 片衛生棉或棉條，或高燒合併劇烈骨盆痛",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out ectopic pregnancy, ovarian torsion, hemorrhagic shock, or severe PID/sepsis).",
-          "action_zh": "立即撥打 911 或前往急診（排除子宮外孕、卵巢扭轉、出血性休克或嚴重骨盆腔感染）。",
-          "source_ref": "SWCS3 Unit 7 Ectopic/PID Emergency Criteria"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (rule out ectopic pregnancy, ovarian torsion, hemorrhagic shock, or severe PID/sepsis).",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往急診（排除子宮外孕、卵巢扭轉、出血性休克或嚴重骨盆腔感染／敗血症）。",
+          "source_ref": "PMID:29470343 (ACOG PB 193); PMID:34292926 (CDC STI 2021 PID)"
         },
         {
           "trigger_en": "New foul-smelling discharge with pelvic pain/low-grade fever, or acute pain far worse than usual cycles",
@@ -1946,6 +1953,20 @@
           "title": "The Effectiveness of Self-Care and Lifestyle Interventions in Primary Dysmenorrhea: Systematic Review and Meta-Analysis (Armour et al., 2019)",
           "section_locator": "Topical Heat & Exercise Self-Care Meta-Analysis",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30654775/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "29470343",
+          "title": "ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy (Obstet Gynecol 2018 Mar)",
+          "section_locator": "Emergency Recognition & Surgical Intervention in Unstable Ectopic Pregnancy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29470343/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "34292926",
+          "title": "Sexually Transmitted Infections Treatment Guidelines, 2021 (Workowski et al., MMWR Recomm Rep 2021 Jul 23)",
+          "section_locator": "Pelvic Inflammatory Disease (PID) Diagnostic Criteria & Hospitalization/Emergency Criteria",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
           "accessed": "2026-12-16"
         }
       ],
@@ -2041,7 +2062,7 @@
           "History of breast/endometrial cancer, VTE/DVT/PE, stroke/CAD (contraindications to systemic estrogen!), osteoporosis (bone-safe resistance training), thyroid disease (mimics hot flashes/palpitations)."
         ],
         "zh": [
-          "乳癌／子宮內膜癌、靜脈栓塞／肺栓塞、中風／冠心病病史（全身性雌激素禁忌！）、骨質疏鬆、甲狀腺疾病（症狀易與潮熱心悸混淆）。"
+          "乳癌／子宮內膜癌、靜脈栓塞／肺栓塞、中風／冠心病病史（全身性雌激素禁忌！）、骨質疏鬆（採護骨安全阻力訓練）、甲狀腺疾病（症狀易與潮熱心悸混淆）。"
         ]
       },
       "medication_constraints": {
@@ -2061,19 +2082,19 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Chest pain/pressure, sudden shortness of breath, unilateral leg swelling/pain (DVT/PE on hormone therapy), sudden neurological deficit, or severe suicidal depression",
-          "trigger_zh": "胸痛胸悶、突發呼吸困難、單側下肢腫痛（荷爾蒙治療期疑 DVT／肺栓塞）、突發神經缺損或重度自殺憂鬱危機",
+          "trigger_en": "Chest pain/pressure, sudden shortness of breath, unilateral leg swelling/pain (DVT/PE on hormone therapy), sudden neurological deficit, or imminent self-harm/immediate physical danger (vs suicidal distress without immediate physical danger)",
+          "trigger_zh": "胸痛胸悶、突發呼吸困難、單側下肢腫痛（荷爾蒙治療期疑 DVT／肺栓塞）、突發神經缺損，或立即自傷／立即人身危險（另區分：無立即人身危險之自殺念頭危機）",
           "escalation_level": "emergency",
-          "action_en": "Call 911 (or 988 for suicidal crisis) or go to the nearest Emergency Department immediately.",
-          "action_zh": "立即撥打 911（自殺危機撥 988）或前往急診室。",
-          "source_ref": "FDA Estradiol SPL; PMID:37338876"
+          "action_en": "For chest pain, dyspnea, DVT/PE, neurological deficit, or imminent self-harm/immediate physical danger: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately. For suicidal thoughts/distress WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 if imminent danger develops.",
+          "action_zh": "若出現胸痛、呼吸困難、DVT／肺栓塞、神經缺損或立即自傷／立即人身危險：立即撥打 911（或當地急救電話，如台灣 119）或前往急診室。若屬無立即人身危險之自殺念頭／情緒危機：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即危險立即轉撥 911。",
+          "source_ref": "FDA Estradiol SPL; PMID:37338876; PMID:41087640; SAMHSA 988 FAQs"
         },
         {
-          "trigger_en": "ANY postmenopausal vaginal bleeding or spotting, OR drenching night sweats with fever/unexplained weight loss",
-          "trigger_zh": "「任何」停經後陰道出血或點狀出血，或伴隨發燒／不明原因體重減輕之大汗盜汗",
+          "trigger_en": "ANY postmenopausal vaginal bleeding or spotting, OR drenching night sweats with fever/unexplained weight loss (escalate to emergency if heavy bleeding causes dizziness/instability)",
+          "trigger_zh": "「任何」停經後陰道出血或點狀出血，或伴隨發燒／不明原因體重減輕之大汗盜汗（若大量出血伴頭暈或生命徵象不穩則升級急診）",
           "escalation_level": "same_day",
-          "action_en": "Contact your physician/gynecologist promptly for urgent endometrial/diagnostic evaluation.",
-          "action_zh": "儘速聯繫醫師／婦科安排子宮內膜與鑑別檢查。",
+          "action_en": "Contact your physician/gynecologist the same day to arrange urgent endometrial/diagnostic evaluation.",
+          "action_zh": "於當日聯繫醫師／婦科安排緊急子宮內膜與鑑別檢查。",
           "source_ref": "PMID:37252752"
         },
         {
@@ -2132,10 +2153,10 @@
       },
       "exclusions": {
         "en": [
-          "Active suicidal ideation/plan/intent or self-harm behavior (EMERGENCY 988/911!), acute panic-like chest pain/dyspnea/syncope until cardiac/pulmonary emergency ruled out, acute mania/psychosis, substance/alcohol/benzodiazepine withdrawal, or hyperthyroidism/pheochromocytoma."
+          "Imminent self-harm/active suicide attempt/immediate physical danger (EMERGENCY 911/ED!) or suicidal distress needing crisis support without immediate physical danger (988), acute panic-like chest pain/dyspnea/syncope until cardiac/pulmonary emergency ruled out, acute mania/psychosis, substance/alcohol/benzodiazepine withdrawal, or hyperthyroidism/pheochromocytoma."
         ],
         "zh": [
-          "積極自殺念頭／計畫／自傷行為（急診 988／911！）、未排除心肺急症之急性胸痛／氣喘／暈厥、急性躁症／精神病、酒精／鎮靜劑戒斷，或甲狀腺亢進／嗜鉻細胞瘤。"
+          "立即自傷行為／正在進行自殺企圖／立即人身危險（急診 911／急診室！）或無立即人身危險之自殺危機支持（988）、未排除心肺急症之急性胸痛／氣喘／暈厥、急性躁症／精神病、物質／酒精／苯二氮平類鎮靜劑戒斷，或甲狀腺亢進／嗜鉻細胞瘤。"
         ]
       },
       "evidence_based_lifestyle": {
@@ -2147,7 +2168,7 @@
         "sleep": {
           "evidence_layer": "modern_biomedical",
           "en": "Protect a consistent sleep-wake window of 7–9 hours; sleep deprivation markedly amplifies amygdala reactivity and next-day anxiety.",
-          "zh": "維持每日 7–9 小時規律睡眠；睡眠剝奪會顯著放大次日焦慮與情緒反應。"
+          "zh": "維持每日 7–9 小時規律睡眠；睡眠剝奪會顯著放大杏仁核反應性與次日焦慮情緒。"
         },
         "stretching_mobility": {
           "evidence_layer": "modern_biomedical",
@@ -2170,8 +2191,8 @@
           "zh": "針灸後預留 10–15 分鐘平靜過渡再回到高壓工作；定期與醫師以量表（如 GAD-7）追蹤焦慮趨勢。"
         },
         "cultural_adaptation_prompt": {
-          "en": "Ask directly about the patient's preferred language, how they describe stress/distress in their own words (without pathologizing or stereotyping), and what restorative practices (music, nature, spiritual/community support, movement) feel meaningful to them.",
-          "zh": "直接詢問患者偏好的溝通語言、描述壓力的個人語彙及真正有共鳴的紓壓資源（自然、音樂、社群、運動等），不預設任何文化刻板標籤。"
+          "en": "Ask directly about the patient's preferred language (independent of app display language), how they describe stress/distress in their own words (without pathologizing or stereotyping), and what restorative practices (music, nature, spiritual/community support, movement) feel meaningful to them.",
+          "zh": "直接詢問患者偏好的溝通語言（獨立於應用程式顯示語言）、描述壓力的個人語彙及真正有共鳴的紓壓資源（音樂、自然、心靈／社群支持、運動等），不預設任何文化刻板標籤。"
         }
       },
       "tcm_traditional_yangsheng_notes": {
@@ -2208,25 +2229,25 @@
           "SSRIs (sertraline/escitalopram) & phenelzine carry Boxed Warnings for suicidal thoughts in young adults (<25y) and serotonin syndrome (avoid St. John's wort/serotonergic stacking; NEVER stop abruptly); alprazolam/lorazepam carry opioid respiratory depression & life-threatening withdrawal Boxed Warnings; phenelzine contraindicates tyramine foods & sympathomimetics (Ma Huang!)."
         ],
         "zh": [
-          "SSRI（sertraline／escitalopram）與 phenelzine 具年輕族群自殺意念黑框與血清素症候群風險（禁混聖約翰草，切勿驟停）；alprazolam／lorazepam 具鴉片呼吸抑制與驟停致命戒斷黑框；phenelzine 禁用高酪胺食物與擬交感藥（含麻黃！）。"
+          "SSRI（sertraline／escitalopram）與 phenelzine 具年輕族群（<25 歲）自殺意念黑框與血清素症候群風險（禁混聖約翰草或疊加血清素藥，切勿驟停）；alprazolam／lorazepam 具併用鴉片類呼吸抑制與驟停致命戒斷黑框；phenelzine 禁用高酪胺食物與擬交感藥（含麻黃！）。"
         ]
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Any thoughts of suicide/self-harm with intent, plan, or means; OR acute chest pain, shortness of breath, fainting, or inability to calm severe panic with physical instability",
-          "trigger_zh": "出現任何自殺或自傷意圖／計畫／工具；或急性胸痛、呼吸困難、暈厥或伴隨生命徵象不穩之劇烈恐慌",
+          "trigger_en": "Imminent self-harm, active suicide attempt, overdose, lethal means in hand, or immediate physical danger; acute chest pain, shortness of breath, fainting, or severe panic with physical instability; OR suspected serotonin syndrome after medication/herb change (fever, muscle rigidity, tremor, agitation/confusion, rapid heart rate) — separately, suicidal thoughts/distress WITHOUT immediate physical danger",
+          "trigger_zh": "立即自傷行為、正在進行自殺企圖、藥物過量、手邊具致死工具或立即人身危險；急性胸痛、呼吸困難、暈厥或伴隨生命徵象不穩之劇烈恐慌；或調整藥物／中藥後疑似血清素症候群（發燒、肌肉僵硬、顫抖、激動／混亂、心跳過速）——另區分無立即人身危險之自殺念頭／情緒危機",
           "escalation_level": "emergency",
-          "action_en": "Call/Text 988 (U.S. Suicide & Crisis Lifeline) for suicidal crisis, or call 911 / go to the nearest Emergency Department immediately.",
-          "action_zh": "自殺危機立即撥打／簡訊 988（台灣 1925），或立即撥打 911／前往最近急診室。",
-          "source_ref": "PMID:37338876; PMID:43137966"
+          "action_en": "For imminent self-harm, immediate physical danger, acute cardiopulmonary symptoms, or suspected serotonin syndrome: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately (do not leave an acutely suicidal person alone). For suicidal thoughts or emotional crisis WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 immediately if imminent physical danger develops.",
+          "action_zh": "若屬立即自傷、立即人身危險、急性心肺症狀或疑似血清素症候群：立即撥打 911（或當地急救電話，如台灣 119）或前往最近急診室（切勿讓高危機者獨處）。若屬無立即人身危險之自殺念頭或情緒危機：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即人身危險立即轉撥 911。",
+          "source_ref": "PMID:37338876; PMID:41087640; SAMHSA 988 FAQs; PMID:31523132; FDA Sertraline SPL §5.2"
         },
         {
-          "trigger_en": "Severe worsening agitation, new manic behavior, serotonin syndrome signs (fever, tremor, rigidity, confusion) after medication change, or inability to function/sleep for days",
-          "trigger_zh": "嚴重激動惡化、新發躁症行為、調藥後疑血清素症候群（發燒、顫抖、僵硬、混亂），或連續數日完全無法入睡／維持基本功能",
+          "trigger_en": "Severe worsening agitation, new manic behavior WITHOUT imminent physical danger, or prolonged inability to sleep or maintain basic function for days (serotonin syndrome signs or imminent self-harm escalate immediately to emergency)",
+          "trigger_zh": "嚴重激動惡化、無立即人身危險之新發躁症行為，或連續數日無法入睡／維持基本功能（若見血清素症候群徵象或立即自傷危險一律升級急診）",
           "escalation_level": "same_day",
           "action_en": "Contact your physician, psychiatrist, or urgent behavioral health clinic the same day.",
-          "action_zh": "當日聯繫主治醫師、精神科或急門診身心科評估。",
-          "source_ref": "PMID:37338867; FDA Sertraline SPL"
+          "action_zh": "於當日聯繫主治醫師、精神科或急門診身心科評估。",
+          "source_ref": "PMID:37338867"
         },
         {
           "trigger_en": "Persistent anxiety impairing work, relationships, or sleep for >2–4 weeks without acute crisis",
@@ -2258,6 +2279,20 @@
           "section_locator": "Aerobic, Resistance & Mind-Body Exercise Effect Sizes",
           "url": "https://pubmed.ncbi.nlm.nih.gov/43039152/",
           "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "41087640",
+          "title": "Understanding Factors Associated with 911 and 988 Use in Mental Health Crises (Community Ment Health J 2026 Apr)",
+          "section_locator": "988 Behavioral Crisis Support vs 911 Immediate Emergency Response",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41087640/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "31523132",
+          "title": "Serotonin Syndrome: Pathophysiology, Clinical Features, Management, and Potential Future Directions (Int J Tryptophan Res 2019)",
+          "section_locator": "Life-Threatening Toxidrome Recognition (Autonomic Hyperactivity, Neuromuscular Rigidity/Tremor, Mental Status Change) & Emergency Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31523132/",
+          "accessed": "2026-12-16"
         }
       ],
       "evidence_level_summary_en": "Strong evidence for CBT, regular aerobic/resistance exercise, and caffeine/alcohol moderation; mandatory suicide/medical-mimic screening.",
@@ -2268,5 +2303,8 @@
       "uncertainty_zh": "正念、運動與針灸於廣泛性焦慮之相對最佳劑量隨基線嚴重度與個人偏好而異。",
       "review_status": "draft"
     }
-  ]
+  ],
+  "content_version": "1.1.0",
+  "revised_at": "2026-12-16",
+  "revision_note": "SOL Review Safety & Bilingual Semantic Hardening (Rev 2): audited all 15 topics (360 EN/ZH field pairs) and all 45 red flags; upgraded myelopathy/cord compression/acute progressive motor deficits/foot drop/serotonin syndrome to emergency; separated 911 vs 988 across psychiatric/sleep/menopause triggers; fixed all same_day dilutions; eliminated elapsed-time pneumothorax exclusion; replaced internal SWCS3 ref with public ACOG/CDC PMIDs; reconciled all EN/ZH semantic discrepancies."
 }

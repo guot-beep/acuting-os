@@ -1,14 +1,14 @@
-## 📋 正式派工 Package 08（2026-12-16，SOL → Antigravity，Research Staging 已交付待審；待 Ting 與 Claude 核准）—— Patient Education & Lifestyle Knowledge Research
+## 📋 正式派工 Package 08（2026-12-16，SOL → Antigravity，Rev 2 安全與契約強化已提交待複審；待 SOL／Ting／Claude 核准）—— Patient Education & Lifestyle Knowledge Research
 
-- **狀態與權限**：全數標記 `draft` / `REVIEW_ONLY`，僅限研究暫存；待 Ting 臨床裁定與 Claude 資料契約審核後才可授權進入正式資料、AVS runtime 或 UI。
-- **獨立研究分支**：`antigravity/p08-patient-education-research-20261216`（基底 `origin/main` @ `f81dfd8f`）
-- **變更邊界**：僅改動 `docs/ANTIGRAVITY_HANDOFF.md` 與 `data/staging/package08/`（4 份結構化 JSON）；零觸碰 P05／P06／P07 既有分支、canonical cards、`data/generated/**`、UI、D1、正式病例、AVS runtime 或驗證器，未生成正式患者衛教單。
-- **實際交付成果（`data/staging/package08/`，0 筆無效 canonical ID、0 筆雙語缺漏）**：
-  - `master_manifest.json`：單一總索引、SHA-256 校驗、研究分母、canonical ID 與雙語完整性稽核紀錄。
-  - `safety_governance_and_escalation.json`：正式移除通用「中西藥間隔 1–2 小時即可安全使用」規則並改以機轉特異性用藥整合原則；建立 `emergency` / `same_day` / `routine_follow_up` 三層升級標準（對齊 D38）；重查並鎖定 6 大危急紅旗（嗜中性白血球低下合併發燒［IDSA `PMID: 21258094` / ASCO `29461916`］、SJS/TEN［UK BAD `27317286` / `30829411`］、高血壓急症［2025 AHA/ACC `43119449`］、抗凝相關重大出血［ACC 2020 `32680646`］、自殺危機［USPSTF `37338876` / 988 `43137966`］、針灸後氣胸［`36096724` / `41276393` / CNT 7th ed.］）均為 `emergency` 並附直接章節定位；嚴格區分 `modern_biomedical` 與 `tcm_traditional_yangsheng`；明文禁止依族裔／姓名／外貌／國籍推定飲食或語言；定義八大知識領域雙語架構。
-  - `clinical_topics_batch1_15.json`：第一批 **15/15** 常見臨床主題全數對應既有 canonical condition IDs（0 重複建卡；含頸神經根病變共用既有 `cond.radiculopathy`），每題完整雙語並列（0 英文缺漏／0 中文替代英文／0 安全紅旗缺單語），涵蓋適用／排除條件、飲食／睡眠／伸展／運動／居家照護／治療後照護／文化適配詢問／中醫養生分層、禁忌、共病與用藥限制、三層停止活動與就醫條件及直接指南來源；缺乏實證次領域誠實標記 `SOURCE_PENDING`（8 處）。
-  - `contract_candidate_patient_education_v1.json`：供 Claude 審核之個人化衛教資料契約候選（完整 12 必填欄位、單次衛教硬性上限 2–3 項核心行動並禁止全庫傾倒、零真實 PHI、合成示範紀錄）。
-- **驗證紀錄（本機實跑）**：離線 JSON／SHA-256／雙語完整性／治理規則／canonical ID 驗證（0 錯）、`validate-ui-freeze`、`check-validation-ratchet`、`check-branch-mergeable origin/main`、`git diff --check`；GitHub Actions CI 與 Ting／Claude 審核待遠端進行。
+- **狀態與權限**：全數標記 `draft` / `REVIEW_ONLY`，僅限研究暫存；Production authorization **NOT GRANTED**；待 SOL 臨床安全複審、Ting 臨床裁定與 Claude 資料契約審核後才可授權後續正式資料、AVS runtime 或 UI。
+- **獨立研究分支**：`antigravity/p08-patient-education-research-20261216`（基底 `origin/main` @ `f81dfd8f`；初審 commit `83c6023a`，Rev 2 強化直接續推同分支）
+- **變更邊界**：僅改動 `docs/ANTIGRAVITY_HANDOFF.md` 與 `data/staging/package08/`（維持既有 4 份結構化 JSON，零新增重複 Markdown 報告）；零觸碰 P05／P06／P07 既有分支、canonical cards、`data/generated/**`、UI、D1、正式病例、AVS runtime 或驗證器，未生成正式患者衛教單。
+- **Rev 2 強化交付成果（回應 SOL Safety & Contract Hardening 審查）**：
+  - **Task A（6/6 臨床安全修訂）**：① 明確分離 911／急診（立即自傷／立即人身危險）與 988 心理危機專線（無立即人身危險之危機支持，含台灣 119／1925 對照，跨 `crit_05` 與 T10／T14／T15）；② 徹底移除殘餘通用 1–2 小時吸收間隔宣稱，改採 FDA DailyMed SPL 藥品特異性查證間隔（`drug.levothyroxine` §2.1 ≥4 小時、`ciprofloxacin` §2.4 前 2 小時或後 6 小時）；③ 拆離專業端嗜中性白血球低下合併發燒定義（IDSA/ASCO）與病人端單次口溫 ≥38.0°C（100.4°F）立即就醫指示（明文禁止等待 1 小時複測）；④ `same_day` 層級明文排除脊髓壓迫／脊髓病變、馬尾症候群與急性／快速進展性運動肌力缺損，並將 T1／T2／T3／T4／T5 相關運動缺損、垂足、Lhermitte 徵象及 T15 血清素症候群全面升級至 `emergency`；⑤ `crit_04` 明確區分 Warfarin（INR 監測）與 DOAC（不以常規 INR 指導，須評估藥名／劑量／最後服藥時間／CrCl）；⑥ `crit_03` 明載收縮壓 >180 mmHg「或」舒張壓 >120 mmHg（補入原版 2025 AHA/ACC `PMID: 40811516`），`crit_06` 明載不可僅憑距針灸時間排除氣胸（補入延遲發作 `PMID: 42949863`、`42714775`）。
+  - **Task B（全量雙語語意稽核）**：全面人工＋程式複核 `15/15` 主題、`45/45` 紅旗、共 `427` 組 EN/ZH 語意欄位對；修正全部 `3` 項 SOL 點名缺陷（GERD 合成範例懷孕資格、`same_day` 稀釋譯文［含 T11／T12／T14］、SJS/TEN 8 種致病藥例對齊）與額外查獲之 `39` 項雙語語意缺漏（共修正 `42` 項，未解差異 `0` 項）；另將 T13 內部課件參照替換為公開 ACOG `PMID: 29470343` 與 CDC STI `34292926`。
+  - **Task C（10/10 資料契約強化，供 Claude 審核）**：拆分可重用零 PHI 之 `EducationModule` 與就診選取紀錄 `PatientEducationSelectionRecord`；改以展開後最終原子核心行動數（`0..3`）計數（排除強制安全指示不計入上限）；允許急症凌駕或安全閉鎖時核發 `0` 項生活建議；導入三態未知資料安全閉鎖（fail-closed）規則、claim 層級證據對映、審查者／核准時間戳／內容版本／複核到期中繼資料、禁止 `SOURCE_PENDING` 自動入選、強制急症凌駕生活建議，以及病人偏好語言獨立於應用程式介面語言。
+  - **Task D（10/10 合成非 PHI 驗收測試）**：收錄並程式化執行全部 10 項合成驗收情境（`SYN_AT_01`–`SYN_AT_10`，含 `10A/10B/10C` 語言獨立輸出），`10/10 PASS`、`0` 真實 PHI。
+- **驗證紀錄（本機實跑）**：強化版安全／語意／契約離線驗證與 10 項合成測試（`0` 錯、`10/10 PASS`）、`48/48` 獨立 PMIDs 即時 PubMed `esummary` 驗證（`missing=0`）、`31` 病症／`12` 症狀／`30` 西藥 canonical ID 核對（`broken=0`）、`validate-ui-freeze`、`check-validation-ratchet`、`check-branch-mergeable origin/main`、`git diff --check`；GitHub Actions 遠端 CI 與 SOL／Ting／Claude 審核待遠端進行。
 
 ---
 
