@@ -1,3 +1,11 @@
+# 2026-12-16 — Conditions 內分泌病因 B46
+
+- 涵蓋六張既有卡，依序為 `cond.thyroid_nodule`、`cond.subclinical_hypothyroidism`、`cond.hyperprolactinemia`、`cond.thyroid_cancer`、`cond.male_hypogonadism`、`cond.prolactinoma`。
+- 六張均補入繁中及英文病因與兩筆來源，補齊 12 個病因欄位。分支的成熟度候選 325→331 張，部分填寫 180→174 張。
+- 卡片來源總筆數 1029→1041，有來源的卡 373→379 張。六張病因資料已重建至 generated bundles。
+- 待 Ting 裁定 `cond.prolactinoma.risk_factors_zh/en`。舊欄位把多巴胺拮抗劑、甲低、慢性腎病列為腫瘤風險，NIDDK 將它們列為泌乳激素升高的其他原因。見 https://www.niddk.nih.gov/health-information/endocrine-diseases/prolactinoma 。
+- 整合時按上述 ID 移植病因與來源至最新 main，並在目標分支重建。此處的 505 張為 Conditions 工作分支的基準。
+
 # 2026-08-27 — Codex Conditions 電解質／酸鹼病因 B45
 
 - **範圍**：精確修改 `cond.hypercalcemia`、`cond.hypocalcemia`、`cond.hyperkalemia`、`cond.hypokalemia`、`cond.metabolic_acidosis`、`cond.hyponatremia`；只補雙語 etiology、record sources 與對應 field provenance，既有安全欄位、acupuncture scope、中醫 relations、方劑與穴位未覆寫。
