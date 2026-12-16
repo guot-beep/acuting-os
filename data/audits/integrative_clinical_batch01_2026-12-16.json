@@ -1,0 +1,1313 @@
+{
+  "batch": "clinical-knowledge-b01-20261216",
+  "dispatch_source": "AcuTing_Integrative_Clinical_Knowledge_Master_Batch01.md (SOL -> Antigravity, 2026-12-16)",
+  "base_sha": "a3827477949beb244b17d37b96998abd826a7f8d",
+  "checked_on": "2026-12-16",
+  "policy": [
+    "Candidate review envelope only — zero canonical data files mutated in this commit.",
+    "Optimize Existing -> Add Missing -> Deep Link. Preserve rich existing content; never overwrite canonical fields without SOL/Ting approval.",
+    "Temporary source keys S01-S14 are expanded into full citations in sources_expanded and record source_refs; never insert S01-S14 shorthand into canonical field_sources.",
+    "Missing local course materials are explicitly tagged source_missing; never guess lecture content from web sources."
+  ],
+  "phase0_curriculum_inventory": {
+    "local_curriculum_root": "curriculum/",
+    "total_local_files": 375,
+    "counts_by_folder": {
+      "board": 9,
+      "conditions_top_level": 50,
+      "conditions_research_pack_v2": 57,
+      "conditions_tcm_patterns": 21,
+      "acupoints": 89,
+      "formulas": 33,
+      "herbs": 73,
+      "pharm_untracked_local": 26,
+      "lifestyle": 3,
+      "theory": 3,
+      "cases": 2,
+      "Plan": 5,
+      "western": 1,
+      "root_meta": 3
+    },
+    "duplicate_file_pairs_detected_by_sha256": [
+      [
+        "curriculum/herbs/Herb Functions.pdf",
+        "curriculum/herbs/herb_functions_chenoweth.pdf"
+      ],
+      [
+        "curriculum/herbs/Materia Medica Abbbreviated.pdf",
+        "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf"
+      ],
+      [
+        "curriculum/herbs/Pinyin & Latin Herb List.xlsx",
+        "curriculum/herbs/pinyin_latin_herb_list.xlsx"
+      ],
+      [
+        "curriculum/Plan/Acuting_OS_Vision_Roadmap_AI_Governance_2026-08-02 (1).md",
+        "curriculum/Plan/Acuting_OS_Vision_Roadmap_AI_Governance_2026-08-02.md"
+      ]
+    ],
+    "batch01_local_course_files_verified": [
+      {
+        "path": "curriculum/conditions/SHOULDER.md",
+        "course": "Bastyr / Dr. Liu / AOM Therapeutics 1",
+        "origin": "SHOULDER.DOC (antiword extract + 2026-09-01 CJK backfill)",
+        "page_numbers_reliable": false
+      },
+      {
+        "path": "curriculum/conditions/NECK.md",
+        "course": "Bastyr / Dr. Liu / AOM Therapeutics 1",
+        "origin": "NECK.DOC (antiword extract + 2026-09-01 CJK backfill)",
+        "page_numbers_reliable": false
+      },
+      {
+        "path": "curriculum/conditions/LBP1.md",
+        "course": "Bastyr / Dr. Liu / AOM Therapeutics 1",
+        "origin": "LBP1.doc (antiword extract)",
+        "page_numbers_reliable": false
+      },
+      {
+        "path": "curriculum/conditions/BELL.md",
+        "course": "Bastyr / Dr. Liu / AOM Therapeutics 1",
+        "origin": "BELL.DOC (antiword extract)",
+        "page_numbers_reliable": false
+      },
+      {
+        "path": "curriculum/board/January 2026 BIO Exam Content Outline with Bibliography-2.md",
+        "course": "NCBAHM 2026 BIO Outline",
+        "origin": "PDF + MD present locally",
+        "page_numbers_reliable": true
+      },
+      {
+        "path": "curriculum/board/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.md",
+        "course": "NCBAHM 2026 ACPL Outline",
+        "origin": "PDF + MD present locally",
+        "page_numbers_reliable": true
+      },
+      {
+        "path": "curriculum/board/NCBAHM_FOM_Exam_Content_Outline-w-Bibliography_Jan_2026.md",
+        "course": "NCBAHM 2026 FOM Outline",
+        "origin": "PDF + MD present locally",
+        "page_numbers_reliable": true
+      },
+      {
+        "path": "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.md",
+        "course": "NCBAHM 2026 CH Outline",
+        "origin": "PDF + MD present locally",
+        "page_numbers_reliable": true
+      }
+    ],
+    "missing_course_materials": [
+      {
+        "course": "SWCS 1 (including SWCS lecture 2.pdf)",
+        "status": "source_missing",
+        "location_note": "curriculum/western/ contains only .gitkeep (0 content files); resides in Ting private Library only"
+      },
+      {
+        "course": "SWCS 2 (including Western Clinical Science 2 Notes.docx.pdf and SWCS2 Lab 50-item full lab handouts)",
+        "status": "source_missing",
+        "location_note": "curriculum/western/ has 0 files; only 9/50 exam.* cards exist in data/exams/clinical_exams.json"
+      },
+      {
+        "course": "SWCS 3",
+        "status": "source_missing",
+        "location_note": "Not present in local curriculum/"
+      },
+      {
+        "course": "Acupuncture Therapeutics full series syllabus and remaining lecture files beyond scattered AOM Therapeutics 1 .md extracts",
+        "status": "source_missing",
+        "location_note": "Only partial DOC-extracted .md files present in curriculum/conditions/"
+      },
+      {
+        "course": "Physical Assessment / clinical exam full protocols",
+        "status": "source_missing",
+        "location_note": "Only single file curriculum/conditions/Charting Normal PE.md present locally"
+      }
+    ]
+  },
+  "sources_expanded": {
+    "S01": {
+      "key": "S01",
+      "citation": "Private course notes: Western Clinical Science 2 Notes.docx.pdf, PDF pp. 14-16, Week 2 Upper Extremity (Ting private library; not in repo)",
+      "source_type": "course_teaching",
+      "access_status": "private_library_only",
+      "checked_on": "2026-12-16"
+    },
+    "S02": {
+      "key": "S02",
+      "citation": "AAOS OrthoInfo — Frozen Shoulder: https://www.orthoinfo.org/bodypart/shoulder/frozen-shoulder/ (existing card also cites https://www.orthoinfo.org/en/diseases--conditions/frozen-shoulder)",
+      "url": "https://www.orthoinfo.org/bodypart/shoulder/frozen-shoulder/",
+      "source_type": "specialty_reference",
+      "checked_on": "2026-12-16"
+    },
+    "S03": {
+      "key": "S03",
+      "citation": "AAOS OrthoInfo — Rotator Cuff Tears: https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-tears/",
+      "url": "https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-tears/",
+      "source_type": "specialty_reference",
+      "checked_on": "2026-12-16"
+    },
+    "S04": {
+      "key": "S04",
+      "citation": "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/SHOULDER.md (Etiology / Differentiation / Treatment; extracted from SHOULDER.DOC, no reliable page numbers)",
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16"
+    },
+    "S05": {
+      "key": "S05",
+      "citation": "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/NECK.md (Manifestations / Treatment; extracted from NECK.DOC, no reliable page numbers)",
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16"
+    },
+    "S06": {
+      "key": "S06",
+      "citation": "AAFP Neck Pain: Initial Evaluation and Management (2020): https://www.aafp.org/afp/2020/0801/p150",
+      "url": "https://www.aafp.org/afp/2020/0801/p150",
+      "source_type": "clinical_review",
+      "checked_on": "2026-12-16"
+    },
+    "S07": {
+      "key": "S07",
+      "citation": "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/LBP1.md (TCM types / Treatment; extracted from LBP1.doc, no reliable page numbers)",
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16"
+    },
+    "S08": {
+      "key": "S08",
+      "citation": "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+      "url": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16"
+    },
+    "S09": {
+      "key": "S09",
+      "citation": "ACP Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain (Qaseem et al., 2017, PMID 28192789, DOI 10.7326/M16-2367): https://pubmed.ncbi.nlm.nih.gov/28192789/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28192789/",
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16"
+    },
+    "S10": {
+      "key": "S10",
+      "citation": "WHO 2023 Chronic Primary LBP Guideline: https://www.who.int/publications/i/item/9789240081789 ; NICE NG127 Suspected neurological conditions: https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16",
+      "url": "https://www.who.int/publications/i/item/9789240081789",
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16"
+    },
+    "S11": {
+      "key": "S11",
+      "citation": "CDC Signs and Symptoms of Stroke: https://www.cdc.gov/stroke/signs-symptoms/index.html",
+      "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+      "source_type": "public_health_authority",
+      "checked_on": "2026-12-16"
+    },
+    "S12": {
+      "key": "S12",
+      "citation": "AAO-HNSF Clinical Practice Guideline: Bell's Palsy (2013 historical fact sheet): https://www.entnet.org/resource/aao-hnsf-clinical-practice-guideline-bells-palsy-press-release-fact-sheet/",
+      "url": "https://www.entnet.org/resource/aao-hnsf-clinical-practice-guideline-bells-palsy-press-release-fact-sheet/",
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16"
+    },
+    "S13": {
+      "key": "S13",
+      "citation": "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/BELL.md (Etiology / Differentiation / Treatment; extracted from BELL.DOC, no reliable page numbers)",
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16"
+    },
+    "S14": {
+      "key": "S14",
+      "citation": "AAO-HNS CPG Bell's Palsy Update research-gaps page (2026-12-14): https://www.entnet.org/resource/cpg-bells-palsy-update/",
+      "url": "https://www.entnet.org/resource/cpg-bells-palsy-update/",
+      "source_type": "clinical_guideline_update_notice",
+      "checked_on": "2026-12-16"
+    }
+  },
+  "summary": {
+    "batch01_specified_ids_total": 23,
+    "batch01_ids_present_in_origin_main": 23,
+    "batch01_ids_missing_in_origin_main": 0,
+    "total_audit_rows": 24,
+    "by_decision": {
+      "ready_for_owner_review": 1,
+      "REVIEW_ONLY": 13,
+      "already_covered": 8,
+      "proposed_upgrade": 1,
+      "blocked": 1
+    }
+  },
+  "records": [
+    {
+      "group": "C01.1",
+      "record_id": "cond.frozen_shoulder",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "add_if_missing",
+      "field_path": "sign_symptom_ids",
+      "before": null,
+      "existing_snapshot": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.jian_ning",
+          "tdis.bi_zheng"
+        ],
+        "related_patterns": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_blood_deficiency",
+          "pattern.blood_stasis",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.kidney_yang_deficiency",
+          "pattern.damp_heat",
+          "pattern.liver_kidney_yin_deficiency",
+          "pattern.wind_damp_exterior"
+        ],
+        "acupoint_protocols_count": 16,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 50,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": [
+        "sym.shoulder_pain"
+      ],
+      "proposed_field_sources_entry": {
+        "field": "sign_symptom_ids",
+        "shape": "string[]",
+        "value": [
+          "AAOS OrthoInfo — Frozen Shoulder: https://www.orthoinfo.org/bodypart/shoulder/frozen-shoulder/",
+          "Private course notes: Western Clinical Science 2 Notes.docx.pdf (Week 2 Upper Extremity, pp. 14-16)"
+        ]
+      },
+      "source_refs": [
+        "Private course notes: Western Clinical Science 2 Notes.docx.pdf, PDF pp. 14-16, Week 2 Upper Extremity (Ting private library; not in repo)",
+        "AAOS OrthoInfo — Frozen Shoulder: https://www.orthoinfo.org/bodypart/shoulder/frozen-shoulder/ (existing card also cites https://www.orthoinfo.org/en/diseases--conditions/frozen-shoulder)"
+      ],
+      "source_type": "course_and_specialty_reference",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "ready_for_owner_review",
+      "candidate_review_notes": {
+        "western_summary_zh": "肩關節主動與被動活動均受限，尤其要評估被動外旋；漸進僵硬支持此方向。",
+        "western_summary_en": "Restriction of both active and passive shoulder motion, particularly assessment of passive external rotation, supports adhesive capsulitis when the history is compatible.",
+        "legacy_debt_note": "Existing card has 16 unassessed CloudTCM acupoint_protocols and 50 pre-ID zh herb_formulas; untouched in A1."
+      },
+      "notes": "A1 lossless gap-fill candidate. Preserve all existing fields; append sign_symptom_ids only after SOL/Ting approval. Not a diagnostic rule."
+    },
+    {
+      "group": "C01.1",
+      "record_id": "sym.shoulder_pain",
+      "target_file": "data/symptoms/symptoms.json",
+      "operation": "review_only",
+      "field_path": "inquiry_zh/en & reverse seen_in_conditions",
+      "before": {
+        "review_status": "draft",
+        "reverse_cond_sign_symptom_ids": [
+          "cond.rotator_cuff",
+          "cond.tension_headache"
+        ],
+        "inquiry_zh_count": 7,
+        "differentiation_points_to": [
+          "pattern.wind_cold_damp_bi",
+          "pattern.blood_stasis",
+          "pattern.qi_blood_deficiency",
+          "pattern.liver_qi_stagnation"
+        ],
+        "red_flags_zh_count": 3,
+        "supporting_measurements": [
+          "metric.pain_score"
+        ]
+      },
+      "proposed_value": {
+        "synthesized_inquiry_additions_zh": "是否外傷、肩痛哪一面、抬手/梳頭/穿衣受限、是否無力或頸臂放射、是否糖尿病或甲狀腺病史。",
+        "synthesized_inquiry_additions_en": "Ask about trauma, pain location, overhead and dressing limitations, weakness or neck-to-arm symptoms, and diabetes or thyroid history.",
+        "reverse_edge_note": "Per D13, do NOT hand-write seen_in_conditions on sym.*; reverse links derive from cond.sign_symptom_ids at render time (currently blocked by P1.3 UI gap)."
+      },
+      "source_refs": [
+        "Private course notes: Western Clinical Science 2 Notes.docx.pdf, PDF pp. 14-16, Week 2 Upper Extremity (Ting private library; not in repo)",
+        "AAOS OrthoInfo — Frozen Shoulder: https://www.orthoinfo.org/bodypart/shoulder/frozen-shoulder/ (existing card also cites https://www.orthoinfo.org/en/diseases--conditions/frozen-shoulder)",
+        "AAOS OrthoInfo — Rotator Cuff Tears: https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-tears/"
+      ],
+      "source_type": "course_and_specialty_reference",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "Currently referenced by cond.rotator_cuff and cond.tension_headache; will also receive cond.frozen_shoulder via reverse join once A1 + P1.3 UI land."
+    },
+    {
+      "group": "C01.1",
+      "record_id": "cond.rotator_cuff",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "already_covered",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": [
+          "sym.shoulder_pain"
+        ],
+        "related_eastern_diseases": [
+          "tdis.jin_shang",
+          "tdis.bi_zheng"
+        ],
+        "related_patterns": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "acupoint_protocols_count": 0,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 3,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "sign_symptom_ids": "already_covered (['sym.shoulder_pain'])",
+        "review_only_western_summary_zh": "外展/抬舉相關疼痛或無力提高肌腱病變/撕裂的可能性；主動動作與被動活動比較可幫助鑑別，但不是單一確診標準。",
+        "review_only_western_summary_en": "Pain or weakness during elevation raises suspicion of cuff pathology; comparing active with passive motion assists differentiation but is not diagnostic alone.",
+        "exam_candidates_pending_swcs2_lab_reconciliation": [
+          "Active/Passive ROM",
+          "Empty/Full Can",
+          "Speed's test"
+        ]
+      },
+      "source_refs": [
+        "Private course notes: Western Clinical Science 2 Notes.docx.pdf, PDF pp. 14-16, Week 2 Upper Extremity (Ting private library; not in repo)",
+        "AAOS OrthoInfo — Rotator Cuff Tears: https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-tears/"
+      ],
+      "source_type": "course_and_specialty_reference",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "sign_symptom_ids already contains sym.shoulder_pain. Note pre-existing data anomaly: acupoint_protocols length is 0 while acupoint_protocol_evidence still carries unassessed F-07 note; herb_formulas holds generic legacy 3-formula list."
+    },
+    {
+      "group": "C01.1",
+      "record_id": "cond.shoulder_labral_tear",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "review_only",
+      "field_path": "sign_symptom_ids & western_context",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.jin_shang"
+        ],
+        "related_patterns": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "acupoint_protocols_count": 0,
+        "acupoint_protocol_status": "absent",
+        "herb_formulas_count": 0,
+        "red_flags_zh_count": 4,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "candidate_sign_symptom_ids": [
+          "sym.shoulder_pain"
+        ],
+        "review_only_note_zh": "課件列為需轉介評估的結構性病變；不要用肩凝症或痺證直接等同，亦不得將五十肩穴組照搬至此卡。",
+        "review_only_note_en": "Course notes identify labral injury as a structural differential warranting referral assessment; do not equate it with a TCM disease or copy frozen-shoulder point sets."
+      },
+      "source_refs": [
+        "Private course notes: Western Clinical Science 2 Notes.docx.pdf, PDF pp. 14-16, Week 2 Upper Extremity (Ting private library; not in repo)"
+      ],
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "sign_symptom_ids is currently absent; held in REVIEW_ONLY awaiting SOL confirmation before adding link."
+    },
+    {
+      "group": "C01.1",
+      "record_id": "tdis.jian_ning",
+      "target_file": "data/pathology/tdis_registry.json",
+      "operation": "review_only",
+      "field_path": "treatment_principle & typical_points",
+      "before": {
+        "review_status": "draft",
+        "related_patterns": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.qi_blood_deficiency"
+        ],
+        "key_manifestation_ids": null,
+        "typical_points": null,
+        "typical_formulas": null
+      },
+      "proposed_value": {
+        "course_framing_zh": "課件以風寒濕、氣血阻滯及失養解釋肩凝相關表現；治法為祛風散寒、行氣活血、舒筋，以手三陽經為主要取穴思路。",
+        "course_framing_en": "Course frames shoulder impediment through external pathogens, obstruction and inadequate nourishment; principle: dispel wind and cold, move qi and blood, relax sinews, emphasizing the three hand yang channels.",
+        "course_teaching_point_examples": [
+          "LI15",
+          "SI9",
+          "TE14",
+          "SI11",
+          "ST38",
+          "UNRESOLVED_EXTRA_POINT:肩內陵"
+        ]
+      },
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/SHOULDER.md (Etiology / Differentiation / Treatment; extracted from SHOULDER.DOC, no reliable page numbers)"
+      ],
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "Teaching examples are NOT validated clinical protocols. Extra point 肩內陵 (Jianneiling/Jianqian) does NOT exist in data/acupoints/extra_points.json (0 hits); blocked until resolved."
+    },
+    {
+      "group": "C01.1",
+      "record_id": "tdis.bi_zheng",
+      "target_file": "data/pathology/tdis_registry.json",
+      "operation": "review_only",
+      "field_path": "cross_reference_context",
+      "before": {
+        "review_status": "draft",
+        "related_patterns": [
+          "pattern.wind_damp_bi",
+          "pattern.wind_cold_damp_bi",
+          "pattern.heat_bi",
+          "pattern.blood_stasis"
+        ],
+        "key_manifestation_ids": null,
+        "typical_points": null,
+        "typical_formulas": null
+      },
+      "proposed_value": null,
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/SHOULDER.md (Etiology / Differentiation / Treatment; extracted from SHOULDER.DOC, no reliable page numbers)"
+      ],
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "Already linked from cond.frozen_shoulder and cond.rotator_cuff as possible_overlap; preserve distinction from structural lesions (labral tear, full-thickness cuff tear)."
+    },
+    {
+      "group": "C01.2",
+      "record_id": "sym.neck_pain",
+      "target_file": "data/symptoms/symptoms.json",
+      "operation": "already_covered",
+      "field_path": "red_flags & reverse_links",
+      "before": {
+        "review_status": "draft",
+        "reverse_cond_sign_symptom_ids": [
+          "cond.neck_pain_stiff",
+          "cond.whiplash",
+          "cond.tension_headache"
+        ],
+        "inquiry_zh_count": 7,
+        "differentiation_points_to": [
+          "pattern.wind_cold_damp_bi",
+          "pattern.qi_blood_deficiency",
+          "pattern.blood_stasis",
+          "pattern.liver_qi_stagnation"
+        ],
+        "red_flags_zh_count": 4,
+        "supporting_measurements": [
+          "metric.pain_score"
+        ]
+      },
+      "proposed_value": null,
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/NECK.md (Manifestations / Treatment; extracted from NECK.DOC, no reliable page numbers)",
+        "AAFP Neck Pain: Initial Evaluation and Management (2020): https://www.aafp.org/afp/2020/0801/p150"
+      ],
+      "source_type": "course_and_clinical_review",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "Already carries 4 red flags covering trauma/fracture, neurologic deficits/gait, meningitis, and arterial dissection; already linked from cond.neck_pain_stiff, cond.whiplash, cond.tension_headache. Needs P1.1/P1.3 UI to display red flags and reverse links."
+    },
+    {
+      "group": "C01.2",
+      "record_id": "cond.neck_pain_stiff",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "already_covered",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": [
+          "sym.neck_pain"
+        ],
+        "related_eastern_diseases": [
+          "tdis.luo_zhen"
+        ],
+        "related_patterns": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "acupoint_protocols_count": 1,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 3,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "sign_symptom_ids": "already_covered (['sym.neck_pain'])",
+        "review_only_summary_zh": "急性單側頸痛及轉頭受限可與落枕課堂描述重疊；上肢放射、感覺改變或肌力下降應另做神經評估；發熱、急劇神經缺損、步態改變或血管性急症線索優先轉介評估。",
+        "review_only_summary_en": "Acute unilateral neck pain with restricted rotation can overlap with luo zhen teaching. Radiating symptoms, sensory change or weakness require neurologic assessment; fever, progressive deficits, gait disturbance or vascular warning signs override routine needling."
+      },
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/NECK.md (Manifestations / Treatment; extracted from NECK.DOC, no reliable page numbers)",
+        "AAFP Neck Pain: Initial Evaluation and Management (2020): https://www.aafp.org/afp/2020/0801/p150"
+      ],
+      "source_type": "course_and_clinical_review",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "sign_symptom_ids already links sym.neck_pain; acupoint_protocols (1) is unassessed legacy import and herb_formulas holds generic legacy 3-formula list."
+    },
+    {
+      "group": "C01.2",
+      "record_id": "cond.cervical_spondylosis",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "review_only",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.bi_zheng",
+          "tdis.xuan_yun"
+        ],
+        "related_patterns": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.liver_yang_rising",
+          "pattern.wind_damp_exterior"
+        ],
+        "acupoint_protocols_count": 35,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 38,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "candidate_sign_symptom_ids": [
+          "sym.neck_pain"
+        ],
+        "qualification_note_zh": "須明確標示「可出現頸痛」，並非所有影像學退化皆有症狀；待 SOL/Claude 核對精確來源後再轉 A2。"
+      },
+      "source_refs": [
+        "AAFP Neck Pain: Initial Evaluation and Management (2020): https://www.aafp.org/afp/2020/0801/p150"
+      ],
+      "source_type": "clinical_review",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "Per dispatch §6 C01.2 A2, kept in REVIEW_ONLY until source wording confirms non-obligatory symptom link. Existing card has 35 unassessed CloudTCM acupoints and 38 pre-ID herb_formulas."
+    },
+    {
+      "group": "C01.2",
+      "record_id": "tdis.luo_zhen",
+      "target_file": "data/pathology/tdis_registry.json",
+      "operation": "review_only",
+      "field_path": "treatment_principle & typical_points",
+      "before": {
+        "review_status": "draft",
+        "related_patterns": [
+          "pattern.wind_cold",
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "key_manifestation_ids": null,
+        "typical_points": null,
+        "typical_formulas": null
+      },
+      "proposed_value": {
+        "course_principle_zh": "散寒祛風、舒筋通絡、行氣活血。",
+        "course_principle_en": "Dispel wind-cold, relax sinews and move qi/blood.",
+        "course_teaching_point_examples": [
+          "GV14",
+          "BL10",
+          "SI3",
+          "GB20",
+          "GB39"
+        ],
+        "safety_guardrail": "Do not treat older course manipulation, needling depth, or fixed treatment-course statements as modern safety guidelines."
+      },
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/NECK.md (Manifestations / Treatment; extracted from NECK.DOC, no reliable page numbers)"
+      ],
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "All 5 named course points resolve in 361.json; held in REVIEW_ONLY."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "sym.low_back_pain",
+      "target_file": "data/symptoms/symptoms.json",
+      "operation": "already_covered",
+      "field_path": "red_flags & reverse_links",
+      "before": {
+        "review_status": "draft",
+        "reverse_cond_sign_symptom_ids": [
+          "cond.chronic_low_back_pain",
+          "cond.acute_lumbar_sprain",
+          "cond.osteoporosis",
+          "cond.nephrolithiasis",
+          "cond.pyelonephritis",
+          "cond.cauda_equina_syndrome"
+        ],
+        "inquiry_zh_count": 7,
+        "differentiation_points_to": [
+          "pattern.kidney_yang_deficiency",
+          "pattern.kidney_yin_deficiency",
+          "pattern.wind_cold_damp_bi",
+          "pattern.blood_stasis"
+        ],
+        "red_flags_zh_count": 5,
+        "supporting_measurements": [
+          "metric.pain_score"
+        ]
+      },
+      "proposed_value": null,
+      "source_refs": [
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+        "ACP Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain (Qaseem et al., 2017, PMID 28192789, DOI 10.7326/M16-2367): https://pubmed.ncbi.nlm.nih.gov/28192789/",
+        "WHO 2023 Chronic Primary LBP Guideline: https://www.who.int/publications/i/item/9789240081789 ; NICE NG127 Suspected neurological conditions: https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16"
+      ],
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "Already carries 5 red flags (including cauda equina, progressive weakness, infection/malignancy, trauma) and is referenced by 6 cond.* cards. Needs P1.1/P1.3 UI."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "cond.chronic_low_back_pain",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "already_covered",
+      "field_path": "sign_symptom_ids & guideline_divergence",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": [
+          "sym.low_back_pain"
+        ],
+        "related_eastern_diseases": [
+          "tdis.yao_tong",
+          "tdis.bi_zheng"
+        ],
+        "related_patterns": [
+          "pattern.kidney_yang_deficiency",
+          "pattern.kidney_yin_deficiency",
+          "pattern.wind_damp_bi",
+          "pattern.blood_stasis"
+        ],
+        "acupoint_protocols_count": 0,
+        "acupoint_protocol_status": "absent",
+        "herb_formulas_count": 3,
+        "red_flags_zh_count": 4,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "sign_symptom_ids": "already_covered (['sym.low_back_pain'])",
+        "guideline_divergence_zh": "指引分歧：ACP 2017 將針灸列為非藥物選項；NICE NG59 不建議用針灸管理下背痛或坐骨神經痛；WHO 2023 僅針對 chronic primary LBP，不能外推至所有神經根病變。",
+        "guideline_divergence_en": "Guidelines diverge: ACP 2017 includes acupuncture as a nonpharmacologic option; NICE NG59 recommends against acupuncture for LBP or sciatica; WHO 2023 applies specifically to chronic primary LBP and cannot be extrapolated to all radiculopathies."
+      },
+      "source_refs": [
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+        "ACP Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain (Qaseem et al., 2017, PMID 28192789, DOI 10.7326/M16-2367): https://pubmed.ncbi.nlm.nih.gov/28192789/",
+        "WHO 2023 Chronic Primary LBP Guideline: https://www.who.int/publications/i/item/9789240081789 ; NICE NG127 Suspected neurological conditions: https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16"
+      ],
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "sign_symptom_ids already links sym.low_back_pain. Guideline divergence note held for SOL/Ting review before any canonical prose edit."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "cond.acute_lumbar_sprain",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "already_covered",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": [
+          "sym.low_back_pain"
+        ],
+        "related_eastern_diseases": [
+          "tdis.yao_tong",
+          "tdis.jin_shang"
+        ],
+        "related_patterns": [
+          "pattern.qi_stagnation_blood_stasis"
+        ],
+        "acupoint_protocols_count": 5,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 3,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": null,
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/LBP1.md (TCM types / Treatment; extracted from LBP1.doc, no reliable page numbers)",
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations"
+      ],
+      "source_type": "course_and_clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "sign_symptom_ids already links sym.low_back_pain; 5 acupoint_protocols remain unassessed legacy import."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "cond.lumbar_disc_herniation",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "review_only",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.yao_tong",
+          "tdis.bi_zheng"
+        ],
+        "related_patterns": [
+          "pattern.blood_stasis",
+          "pattern.wind_damp_bi",
+          "pattern.kidney_yang_deficiency",
+          "pattern.damp_heat_lower_burner",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.kidney_yin_deficiency",
+          "pattern.kidney_qi_deficiency",
+          "pattern.wind_cold",
+          "pattern.wind_damp_exterior",
+          "pattern.spleen_stomach_yang_deficiency",
+          "pattern.water_fluid_retention",
+          "pattern.liver_kidney_yin_deficiency",
+          "pattern.phlegm_stasis_binding"
+        ],
+        "acupoint_protocols_count": 28,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 50,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "candidate_sign_symptom_ids": [
+          "sym.low_back_pain"
+        ],
+        "note": "Pending SOL review of radiating pain / numbness sym.* IDs before committing partial symptom edge."
+      },
+      "source_refs": [
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+        "WHO 2023 Chronic Primary LBP Guideline: https://www.who.int/publications/i/item/9789240081789 ; NICE NG127 Suspected neurological conditions: https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16"
+      ],
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "sign_symptom_ids absent; 28 unassessed acupoints and 50 pre-ID herb_formulas untouched."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "cond.sciatica",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "review_only",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.bi_zheng",
+          "tdis.yao_tong"
+        ],
+        "related_patterns": [
+          "pattern.wind_damp_bi",
+          "pattern.blood_stasis",
+          "pattern.kidney_yang_deficiency",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.blood_deficiency",
+          "pattern.wind_damp_exterior",
+          "pattern.spleen_deficiency_damp_encumbrance"
+        ],
+        "acupoint_protocols_count": 34,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 50,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "note": "Do NOT flatten sciatica to sym.low_back_pain alone; verify radiating leg pain / paresthesia sym.* IDs with SOL first."
+      },
+      "source_refs": [
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+        "WHO 2023 Chronic Primary LBP Guideline: https://www.who.int/publications/i/item/9789240081789 ; NICE NG127 Suspected neurological conditions: https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16"
+      ],
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "sign_symptom_ids absent; 34 unassessed acupoints and 50 pre-ID herb_formulas untouched."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "cond.lumbar_spinal_stenosis",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "review_only",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.yao_tong",
+          "tdis.bi_zheng"
+        ],
+        "related_patterns": [
+          "pattern.kidney_deficiency",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.kidney_yang_deficiency"
+        ],
+        "acupoint_protocols_count": 0,
+        "acupoint_protocol_status": "absent",
+        "herb_formulas_count": 0,
+        "red_flags_zh_count": 4,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "candidate_sign_symptom_ids": [
+          "sym.low_back_pain"
+        ],
+        "note": "Pending SOL review alongside neurogenic claudication / leg symptom IDs."
+      },
+      "source_refs": [
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+        "WHO 2023 Chronic Primary LBP Guideline: https://www.who.int/publications/i/item/9789240081789 ; NICE NG127 Suspected neurological conditions: https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16"
+      ],
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "sign_symptom_ids absent; held in REVIEW_ONLY per dispatch §6 C01.3 A3."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "cond.piriformis_syndrome",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "review_only",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.bi_zheng"
+        ],
+        "related_patterns": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.wind_damp_bi"
+        ],
+        "acupoint_protocols_count": 0,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 3,
+        "red_flags_zh_count": 3,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "note": "Do NOT equate piriformis syndrome with lumbar disc herniation; verify gluteal/radiating symptom IDs with SOL."
+      },
+      "source_refs": [
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations"
+      ],
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "sign_symptom_ids absent; note pre-existing anomaly: acupoint_protocols=0 with unassessed F-07 note."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "tdis.yao_tong",
+      "target_file": "data/pathology/tdis_registry.json",
+      "operation": "review_only",
+      "field_path": "related_patterns & course_teaching_points",
+      "before": {
+        "review_status": "draft",
+        "related_patterns": [
+          "pattern.kidney_yang_deficiency",
+          "pattern.kidney_yin_deficiency",
+          "pattern.blood_stasis",
+          "pattern.damp_heat_lower_burner"
+        ],
+        "key_manifestation_ids": null,
+        "typical_points": null,
+        "typical_formulas": null
+      },
+      "proposed_value": {
+        "course_4_types_review_only": [
+          {
+            "type": "寒濕 / Cold-damp",
+            "candidate_pattern_id": "pattern.wind_cold_damp_bi",
+            "points": [
+              "BL23",
+              "GV3",
+              "BL40",
+              "BL25",
+              "BL26"
+            ]
+          },
+          {
+            "type": "濕熱 / Damp-heat",
+            "candidate_pattern_id": "REQUIRES_RULING (pattern.damp_heat vs existing pattern.damp_heat_lower_burner)",
+            "points": [
+              "BL23",
+              "GV3",
+              "BL40",
+              "LI11",
+              "GV14",
+              "ST40"
+            ]
+          },
+          {
+            "type": "血瘀 / Blood stasis",
+            "candidate_pattern_id": "pattern.blood_stasis",
+            "points": [
+              "BL23",
+              "GV3",
+              "BL40",
+              "SP10",
+              "BL17",
+              "ex.ue7 (腰痛點; alias 腰痛穴 missing)",
+              "Ashi (no canonical ID)"
+            ]
+          },
+          {
+            "type": "腎虛 / Kidney deficiency",
+            "candidate_pattern_id": "REQUIRES_RULING (pattern.kidney_yang_deficiency / pattern.kidney_yin_deficiency kept separate per course)",
+            "points": [
+              "BL23",
+              "GV3",
+              "BL40"
+            ]
+          }
+        ]
+      },
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/LBP1.md (TCM types / Treatment; extracted from LBP1.doc, no reliable page numbers)"
+      ],
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "All listed pattern IDs exist in pattern_registry + pattern_library; broad course buckets (damp-heat, kidney deficiency) are not force-mapped."
+    },
+    {
+      "group": "C01.3",
+      "record_id": "exam.straight_leg_raise",
+      "target_file": "data/exams/clinical_exams.json",
+      "operation": "already_covered",
+      "field_path": "supports_condition_ids & limitations",
+      "before": {
+        "review_status": "draft",
+        "supports_condition_ids": [
+          "cond.lumbar_disc_herniation",
+          "cond.radiculopathy",
+          "cond.sciatica"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#29"
+        ],
+        "if_positive": null
+      },
+      "proposed_value": null,
+      "source_refs": [
+        "NICE NG59 Low back pain and sciatica in over 16s: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+        "WHO 2023 Chronic Primary LBP Guideline: https://www.who.int/publications/i/item/9789240081789 ; NICE NG127 Suspected neurological conditions: https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-adults-aged-over-16"
+      ],
+      "source_type": "clinical_guideline",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "Already maps swcs2_lab#29 to cond.lumbar_disc_herniation, cond.radiculopathy, cond.sciatica with if_positive=null; keep diagnostic limitation intact."
+    },
+    {
+      "group": "C01.4",
+      "record_id": "sym.facial_deviation",
+      "target_file": "data/symptoms/symptoms.json",
+      "operation": "proposed_upgrade",
+      "field_path": "definition_zh/en, inquiry_zh/en[0], differentiation_zh/en[0..1], sources, field_sources",
+      "before": {
+        "definition_zh": "一側面部肌肉無力，導致口角、眼裂不對稱或下垂。西醫鑑別兩大機轉：周邊性（第七對腦神經病變，如貝爾氏麻痺，前額肌肉同側受累）與中樞性（腦血管病變，前額肌肉因雙側皮質支配而不受影響）——前額是否受累是床邊鑑別要點。",
+        "definition_en": "One-sided facial muscle weakness causing asymmetry or drooping of the mouth corner and eye. Biomedicine distinguishes two mechanisms: peripheral (facial/cranial nerve VII lesion, e.g. Bell's palsy — the forehead on the weak side is also affected) versus central (stroke — the forehead is spared due to bilateral cortical innervation). Whether the forehead is affected is the key bedside distinguishing sign.",
+        "inquiry_zh_0": {
+          "dimension": "部位",
+          "why": "前額是否同側受累（皺眉、抬眉是否對稱）是鑑別周邊性（貝爾氏麻痺）與中樞性（中風）的床邊要點"
+        },
+        "inquiry_en_0": {
+          "dimension": "Location",
+          "why": "Whether the forehead on the same side is affected (symmetric brow-raise or not) is the key bedside distinguisher between peripheral (Bell's palsy) and central (stroke) causes"
+        },
+        "differentiation_zh": [
+          {
+            "variant": "口眼喎斜突發，前額受累",
+            "points_to": [
+              "pattern.wind_external"
+            ],
+            "distinguishing": "突然口角歪斜，患側額紋消失、眼裂變大、鼓腮漏氣，多因風邪中絡，即周邊性面癱"
+          },
+          {
+            "variant": "口眼喎斜，兼半身不遂",
+            "points_to": [
+              "pattern.liver_wind"
+            ],
+            "distinguishing": "口眼喎斜伴半身不遂、言語謇澀，患側額紋不消失（前額不受累），多屬中風中經絡"
+          }
+        ],
+        "differentiation_en": [
+          {
+            "variant": "Sudden facial droop with forehead involvement",
+            "points_to": [
+              "pattern.wind_external"
+            ],
+            "distinguishing": "Sudden facial droop with loss of forehead wrinkles on the affected side, widened palpebral fissure, air leaking when puffing the cheeks — typically wind invading the channel, i.e. peripheral facial palsy"
+          },
+          {
+            "variant": "Facial droop with hemiplegia",
+            "points_to": [
+              "pattern.liver_wind"
+            ],
+            "distinguishing": "Facial droop with hemiplegia and slurred speech, forehead wrinkles preserved on the affected side (forehead spared) — typically stroke affecting the channels"
+          }
+        ],
+        "sources": [
+          "Cleveland Clinic, Bell's Palsy (https://my.clevelandclinic.org/health/diseases/5457-bells-palsy, retrieved 2026-08-11)",
+          "American Stroke Association B.E. F.A.S.T. materials — sourced via search index, direct fetch blocked (2026-08-11), needs manual verification",
+          "中醫內科學 面癱／中風辨證內容"
+        ],
+        "field_sources": {
+          "red_flags_zh/en": "Cleveland Clinic Bell's Palsy (directly fetched) + ASA B.E. F.A.S.T. (search-index sourced only, flagged, 2026-08-11)"
+        }
+      },
+      "proposed_value": {
+        "definition_zh": "一側面部肌肉無力，導致口角、眼裂不對稱或下垂。新發顏面無力必須優先緊急評估以排除中風；臨床上雖常評估額部是否同側受累作為周邊性（如貝爾氏麻痺）與中樞性病變之線索，但即使前額受累亦不可單靠額紋安全排除中風（例如腦幹病灶）。",
+        "definition_en": "One-sided facial muscle weakness causing asymmetry or drooping of the mouth corner and eye. New-onset facial weakness requires urgent medical evaluation to exclude stroke; although forehead involvement is commonly examined as a clue between peripheral (e.g., Bell's palsy) and central causes, forehead involvement alone cannot safely exclude stroke.",
+        "inquiry_zh_0": {
+          "dimension": "部位",
+          "why": "記錄額部（抬眉、皺眉）、眼瞼閉合與口角是否同側受累以供轉診與病歷交接，但不可單靠前額受累與否排除中風"
+        },
+        "inquiry_en_0": {
+          "dimension": "Location",
+          "why": "Document whether the forehead (brow-raise), eyelid closure, and mouth corner are affected for clinical handoff, but never rely on forehead involvement alone to exclude stroke"
+        },
+        "differentiation_zh": [
+          {
+            "variant": "口眼喎斜突發，前額受累（須先完成急症排除）",
+            "points_to": [
+              "pattern.wind_external"
+            ],
+            "distinguishing": "突然口角歪斜、患側額紋變淺或眼裂變大、鼓腮漏氣；中醫傳統多見風邪中絡之周邊性面癱表現，但新發者仍須先由醫療評估排除中風與其他病因，不可單憑額部受累排除中風"
+          },
+          {
+            "variant": "口眼喎斜，兼半身不遂或言語／視力／平衡異常（急症轉診）",
+            "points_to": [
+              "pattern.liver_wind"
+            ],
+            "distinguishing": "口眼喎斜合併肢體無力、言語障礙、視力或平衡異常，即使額紋保留或受累皆須立即啟動急救評估中風；中醫傳統歸屬中風中經絡範疇，急性期以標準急救為先"
+          }
+        ],
+        "differentiation_en": [
+          {
+            "variant": "Sudden facial droop with forehead involvement (urgent stroke exclusion still required)",
+            "points_to": [
+              "pattern.wind_external"
+            ],
+            "distinguishing": "Sudden mouth drooping with reduced forehead wrinkles, widened palpebral fissure, or cheek air leak; traditionally framed as external wind invading channels in peripheral palsy, but new-onset weakness still requires urgent medical evaluation and forehead involvement alone cannot safely exclude stroke"
+          },
+          {
+            "variant": "Facial droop with limb weakness, speech, vision, or balance signs (emergency referral)",
+            "points_to": [
+              "pattern.liver_wind"
+            ],
+            "distinguishing": "Facial drooping with hemiplegia, slurred speech, vision change, or balance loss requires immediate emergency stroke evaluation regardless of forehead pattern; acute emergency care takes precedence over TCM differentiation"
+          }
+        ],
+        "add_sources": [
+          "CDC Signs and Symptoms of Stroke (https://www.cdc.gov/stroke/signs-symptoms/index.html, viewed 2026-12-16)",
+          "AAO-HNSF Bell's Palsy 2013 Guideline Fact Sheet (https://www.entnet.org/resource/aao-hnsf-clinical-practice-guideline-bells-palsy-press-release-fact-sheet/, viewed 2026-12-16)"
+        ]
+      },
+      "source_refs": [
+        "CDC Signs and Symptoms of Stroke: https://www.cdc.gov/stroke/signs-symptoms/index.html",
+        "AAO-HNSF Clinical Practice Guideline: Bell's Palsy (2013 historical fact sheet): https://www.entnet.org/resource/aao-hnsf-clinical-practice-guideline-bells-palsy-press-release-fact-sheet/"
+      ],
+      "source_type": "public_health_and_guideline_safety_revision",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "proposed_upgrade",
+      "notes": "Priority 1.2 high-priority clinical safety revision. Resolves contradiction between overly deterministic forehead-sparing wording in definition/inquiry/differentiation and red_flags_zh[0]. Also note existing sources[1] flags ASA B.E. F.A.S.T. as unverified HTTP 403. Awaiting SOL/Ting approval before writing to data/symptoms/symptoms.json."
+    },
+    {
+      "group": "C01.4",
+      "record_id": "cond.bells_palsy",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "already_covered",
+      "field_path": "sign_symptom_ids & guideline_update_notes",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": [
+          "sym.facial_deviation"
+        ],
+        "related_eastern_diseases": [
+          "tdis.mian_tan"
+        ],
+        "related_patterns": [
+          "pattern.wind_cold_invading_collaterals",
+          "pattern.qi_blood_deficiency",
+          "pattern.blood_stasis"
+        ],
+        "acupoint_protocols_count": 6,
+        "acupoint_protocol_status": "unassessed",
+        "herb_formulas_count": 3,
+        "red_flags_zh_count": 5,
+        "red_flags_zh_shape": "object"
+      },
+      "proposed_value": {
+        "sign_symptom_ids": "already_covered (['sym.facial_deviation'])",
+        "review_only_guideline_note_zh": "Bell's palsy 為排除其他病因後之急性周邊顏面神經麻痺；眼閉合不全需眼部保護並及早接受標準醫療評估。AAO-HNS 2013 指引對針灸證據不足無法推薦；2026-12-14 更新頁列為尚需研究議題，未讀完整新版推薦前不宣稱支持或反對。",
+        "review_only_guideline_note_en": "Bell's palsy is an acute peripheral facial palsy diagnosed after excluding alternative causes; impaired eye closure requires eye protection and prompt standard medical care. AAO-HNS 2013 made no recommendation for or against acupuncture due to insufficient evidence; the 2026-12-14 update page lists it as a research gap and no new recommendation should be claimed until full guideline text is verified."
+      },
+      "source_refs": [
+        "AAO-HNSF Clinical Practice Guideline: Bell's Palsy (2013 historical fact sheet): https://www.entnet.org/resource/aao-hnsf-clinical-practice-guideline-bells-palsy-press-release-fact-sheet/",
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/BELL.md (Etiology / Differentiation / Treatment; extracted from BELL.DOC, no reliable page numbers)",
+        "AAO-HNS CPG Bell's Palsy Update research-gaps page (2026-12-14): https://www.entnet.org/resource/cpg-bells-palsy-update/"
+      ],
+      "source_type": "clinical_guideline_and_course",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "already_covered",
+      "notes": "sign_symptom_ids already links sym.facial_deviation; red_flags_zh uses object array shape (5 items); 6 acupoint_protocols remain unassessed legacy import."
+    },
+    {
+      "group": "C01.4",
+      "record_id": "cond.acute_ischemic_stroke",
+      "target_file": "data/pathology/condition_canon_shortlist.json",
+      "operation": "review_only",
+      "field_path": "sign_symptom_ids",
+      "before": {
+        "review_status": "draft",
+        "sign_symptom_ids": null,
+        "related_eastern_diseases": [
+          "tdis.zhong_feng"
+        ],
+        "related_patterns": [
+          "pattern.liver_wind",
+          "pattern.liver_yang_rising",
+          "pattern.phlegm_heat_obstructing_heart_orifices",
+          "pattern.qi_deficiency",
+          "pattern.blood_stasis"
+        ],
+        "acupoint_protocols_count": 0,
+        "acupoint_protocol_status": "absent",
+        "herb_formulas_count": 0,
+        "red_flags_zh_count": 5,
+        "red_flags_zh_shape": "string"
+      },
+      "proposed_value": {
+        "candidate_sign_symptom_ids": [
+          "sym.facial_deviation"
+        ],
+        "qualification_note_zh": "可補入 sym.facial_deviation 作為可能表現之一（非單一診斷條件），待 SOL 核對其他中風核心症狀（失語、偏癱、視力／平衡異常）後一併確認。"
+      },
+      "source_refs": [
+        "CDC Signs and Symptoms of Stroke: https://www.cdc.gov/stroke/signs-symptoms/index.html"
+      ],
+      "source_type": "public_health_authority",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "sign_symptom_ids is currently absent; held in REVIEW_ONLY per dispatch §6 C01.4 A4."
+    },
+    {
+      "group": "C01.4",
+      "record_id": "tdis.mian_tan",
+      "target_file": "data/pathology/tdis_registry.json",
+      "operation": "review_only",
+      "field_path": "treatment_principle & course_teaching_points",
+      "before": {
+        "review_status": "draft",
+        "related_patterns": [
+          "pattern.wind_cold",
+          "pattern.wind_heat",
+          "pattern.qi_blood_deficiency",
+          "pattern.blood_stasis"
+        ],
+        "key_manifestation_ids": null,
+        "typical_points": null,
+        "typical_formulas": null
+      },
+      "proposed_value": {
+        "course_principle_zh": "疏風、通絡（課件分風寒／風熱傳統辨證方向）。",
+        "course_principle_en": "Dispel wind and unblock channels (course frames wind-cold and wind-heat traditional differentiation).",
+        "course_teaching_point_examples": [
+          "TE17",
+          "GB14",
+          "SI18",
+          "ST7",
+          "ST6",
+          "ST4",
+          "LI4"
+        ],
+        "safety_guardrail": "Do not treat older course eye-care, manipulation, or treatment-frequency text as modern clinical guidance."
+      },
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/BELL.md (Etiology / Differentiation / Treatment; extracted from BELL.DOC, no reliable page numbers)"
+      ],
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "REVIEW_ONLY",
+      "notes": "All 7 named course points resolve in 361.json; held in REVIEW_ONLY."
+    },
+    {
+      "group": "C01.1",
+      "record_id": "ex.PROPOSED_jian_nei_ling",
+      "target_file": "data/acupoints/extra_points.json",
+      "operation": "new_id_proposal",
+      "field_path": "id",
+      "before": null,
+      "proposed_value": null,
+      "source_refs": [
+        "Bastyr / Dr. Liu / AOM Therapeutics 1: curriculum/conditions/SHOULDER.md (Etiology / Differentiation / Treatment; extracted from SHOULDER.DOC, no reliable page numbers)"
+      ],
+      "source_type": "course_teaching",
+      "checked_on": "2026-12-16",
+      "review_status": "draft",
+      "decision": "blocked",
+      "notes": "肩內陵 / 肩前 (Jianneiling / Jianqian) referenced in curriculum/conditions/SHOULDER.md has 0 hits in data/acupoints/extra_points.json and 361.json. Blocked until standard WHO/extra-point ID (e.g., EX-UE_?) is verified and approved."
+    }
+  ],
+  "priority1_ui_blockers": [
+    {
+      "id": "P1.1",
+      "issue": "Symptoms Red Flags 未顯示 on origin/main (a3827477)",
+      "status": "ALREADY_IMPLEMENTED_ON_UNMERGED_BRANCH",
+      "existing_branch": "origin/claude/symptom-bilingual-2026-12-16",
+      "existing_commit": "6da5c167d5336722d6809125784a89622217ab72",
+      "files_touched_on_branch": [
+        "js/knowledge.js",
+        "styles.css",
+        "PROJECT_LOG.md",
+        "docs/AI_TEAM_HANDOFF.md"
+      ],
+      "recommendation": "Do NOT re-implement. Have SOL review and Ting approve merging origin/claude/symptom-bilingual-2026-12-16 (6da5c167) into main."
+    },
+    {
+      "id": "P1.2",
+      "issue": "sym.facial_deviation overly deterministic forehead-sparing wording",
+      "status": "CANDIDATE_READY_DATA_ONLY",
+      "target_file": "data/symptoms/symptoms.json",
+      "ui_freeze_impact": false,
+      "recommendation": "See record sym.facial_deviation (decision: proposed_upgrade) above; zero UI changes needed."
+    },
+    {
+      "id": "P1.3",
+      "issue": "Symptom -> Condition -> TDIS -> Pattern path not navigable via clickable chips",
+      "status": "AWAITING_TING_UI_FREEZE_EXCEPTION",
+      "affected_locations": [
+        "js/knowledge.js:3170-3184 (renderSymptoms does not derive/render seen_in_conditions from cond.sign_symptom_ids)",
+        "js/knowledge.js:342-360 (entityChips & symptomChips render static <span> without click navigation)",
+        "js/knowledge.js:3162 (diffBlock pattern chips render static <span>)"
+      ],
+      "reusable_existing_api": "app.js:1567-1613 (canOpenKnowledgeRecord, goToSectionAndFlashCard, openKnowledgeRecord) and js/knowledge.js openBigPatternModal",
+      "recommendation": "Layer on top of 6da5c167 after Ting grants D32 UI freeze exception; zero schema or validator changes."
+    }
+  ]
+}
