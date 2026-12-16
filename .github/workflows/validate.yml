@@ -920,6 +920,9 @@ jobs:
       # 2026-12-16 Package 06 驗收:方劑卡考試橫幅只讀 on_board_list,22 首錯標 ★、10 首漏標。
       - name: formula board banner matches NCBAHM 2026 CH Appendix C (source missing = FAIL, not PASS)
         run: node scripts/validate-formula-board-list.js
+      # D40:考綱標記產生檔要是最新,且方劑/中藥布林旗標不准宣稱超過 board_tags。
+      - name: board_tags.json is fresh and booleans never claim more than the outline (D40)
+        run: node scripts/build-board-tags.js --check
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: found_in_formulas counts stay within bounds
