@@ -1,0 +1,736 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12",
+  "batch": "batch6_taxonomy_prerequisites",
+  "branch": "antigravity/p12-pharmacology-batch6-20261216",
+  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "scope": "Prerequisite drug_systems / drug_targets / drug_classes for P12 Batch 6 (apply BEFORE p12_batch6_27_drugs.patch.json; deduplicate shared taxonomy IDs with P12 Batch 5 during Claude merge).",
+  "items": [
+    {
+      "item_id": "package12.batch6.tax.drugsystem.infectious_disease",
+      "op": "add_record",
+      "record_id": "drugsystem.infectious_disease",
+      "record": {
+        "id": "drugsystem.infectious_disease",
+        "name_en": "Infectious Disease & Antimicrobials",
+        "name_zh": "感染科與抗微生物藥物",
+        "description_en": "Infectious Disease & Antimicrobials pharmacology system category.",
+        "description_zh": "感染科與抗微生物藥物系統分類。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugsystem.hematology_oncology",
+      "op": "add_record",
+      "record_id": "drugsystem.hematology_oncology",
+      "record": {
+        "id": "drugsystem.hematology_oncology",
+        "name_en": "Hematology & Oncology Supportive",
+        "name_zh": "血液與腫瘤支持用藥",
+        "description_en": "Hematology & Oncology Supportive pharmacology system category.",
+        "description_zh": "血液與腫瘤支持用藥系統分類。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.enac_channel",
+      "op": "add_record",
+      "record_id": "drugtarget.enac_channel",
+      "record": {
+        "id": "drugtarget.enac_channel",
+        "name_en": "Collecting Duct Epithelial Sodium Channel (ENaC)",
+        "name_zh": "腎集尿管上皮鈉離子通道（ENaC）",
+        "description_en": "Pharmacologic molecular target: Collecting Duct Epithelial Sodium Channel (ENaC).",
+        "description_zh": "藥理分子靶點：腎集尿管上皮鈉離子通道（ENaC）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.pancreatic_katp_channel",
+      "op": "add_record",
+      "record_id": "drugtarget.pancreatic_katp_channel",
+      "record": {
+        "id": "drugtarget.pancreatic_katp_channel",
+        "name_en": "Pancreatic Beta-Cell ATP-Sensitive Potassium Channel (SUR1/KATP)",
+        "name_zh": "胰臟貝他細胞 ATP 敏感鉀離子通道",
+        "description_en": "Pharmacologic molecular target: Pancreatic Beta-Cell ATP-Sensitive Potassium Channel (SUR1/KATP).",
+        "description_zh": "藥理分子靶點：胰臟貝他細胞 ATP 敏感鉀離子通道。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.osteoclast_fpps",
+      "op": "add_record",
+      "record_id": "drugtarget.osteoclast_fpps",
+      "record": {
+        "id": "drugtarget.osteoclast_fpps",
+        "name_en": "Osteoclast Farnesyl Pyrophosphate Synthase (FPPS)",
+        "name_zh": "蝕骨細胞法尼基焦磷酸合成酶",
+        "description_en": "Pharmacologic molecular target: Osteoclast Farnesyl Pyrophosphate Synthase (FPPS).",
+        "description_zh": "藥理分子靶點：蝕骨細胞法尼基焦磷酸合成酶。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.norepinephrine_transporter",
+      "op": "add_record",
+      "record_id": "drugtarget.norepinephrine_transporter",
+      "record": {
+        "id": "drugtarget.norepinephrine_transporter",
+        "name_en": "Presynaptic Norepinephrine Transporter (NET)",
+        "name_zh": "突觸前正腎上腺素轉運體（NET）",
+        "description_en": "Pharmacologic molecular target: Presynaptic Norepinephrine Transporter (NET).",
+        "description_zh": "藥理分子靶點：突觸前正腎上腺素轉運體（NET）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.dat_net_vmat2",
+      "op": "add_record",
+      "record_id": "drugtarget.dat_net_vmat2",
+      "record": {
+        "id": "drugtarget.dat_net_vmat2",
+        "name_en": "Dopamine/Norepinephrine Transporters & VMAT2",
+        "name_zh": "多巴胺／正腎上腺素轉運體與囊泡單胺轉運體",
+        "description_en": "Pharmacologic molecular target: Dopamine/Norepinephrine Transporters & VMAT2.",
+        "description_zh": "藥理分子靶點：多巴胺／正腎上腺素轉運體與囊泡單胺轉運體。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.serotonin_5ht1b_1d",
+      "op": "add_record",
+      "record_id": "drugtarget.serotonin_5ht1b_1d",
+      "record": {
+        "id": "drugtarget.serotonin_5ht1b_1d",
+        "name_en": "Cranial Vascular & Trigeminal 5-HT1B/1D Receptors",
+        "name_zh": "顱內血管與三叉神經 5-HT1B/1D 受體",
+        "description_en": "Pharmacologic molecular target: Cranial Vascular & Trigeminal 5-HT1B/1D Receptors.",
+        "description_zh": "藥理分子靶點：顱內血管與三叉神經 5-HT1B/1D 受體。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.penicillin_binding_proteins",
+      "op": "add_record",
+      "record_id": "drugtarget.penicillin_binding_proteins",
+      "record": {
+        "id": "drugtarget.penicillin_binding_proteins",
+        "name_en": "Bacterial Penicillin-Binding Proteins (PBPs)",
+        "name_zh": "細菌青黴素結合蛋白（PBPs）",
+        "description_en": "Pharmacologic molecular target: Bacterial Penicillin-Binding Proteins (PBPs).",
+        "description_zh": "藥理分子靶點：細菌青黴素結合蛋白（PBPs）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.bacterial_30s_ribosome",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_30s_ribosome",
+      "record": {
+        "id": "drugtarget.bacterial_30s_ribosome",
+        "name_en": "Bacterial 30S Ribosomal Subunit",
+        "name_zh": "細菌 30S 核糖體次單元",
+        "description_en": "Pharmacologic molecular target: Bacterial 30S Ribosomal Subunit.",
+        "description_zh": "藥理分子靶點：細菌 30S 核糖體次單元。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.bacterial_mura",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_mura",
+      "record": {
+        "id": "drugtarget.bacterial_mura",
+        "name_en": "Bacterial MurA (Enolpyruvyl Transferase)",
+        "name_zh": "細菌細胞壁合成早期酶（MurA）",
+        "description_en": "Pharmacologic molecular target: Bacterial MurA (Enolpyruvyl Transferase).",
+        "description_zh": "藥理分子靶點：細菌細胞壁合成早期酶（MurA）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.viral_dna_polymerase",
+      "op": "add_record",
+      "record_id": "drugtarget.viral_dna_polymerase",
+      "record": {
+        "id": "drugtarget.viral_dna_polymerase",
+        "name_en": "Herpesvirus DNA Polymerase",
+        "name_zh": "皰疹病毒 DNA 聚合酶",
+        "description_en": "Pharmacologic molecular target: Herpesvirus DNA Polymerase.",
+        "description_zh": "藥理分子靶點：皰疹病毒 DNA 聚合酶。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.colonic_osmotic_lumen",
+      "op": "add_record",
+      "record_id": "drugtarget.colonic_osmotic_lumen",
+      "record": {
+        "id": "drugtarget.colonic_osmotic_lumen",
+        "name_en": "Intestinal Luminal Osmotic Water Retention",
+        "name_zh": "腸腔滲透壓保水與軟便作用",
+        "description_en": "Pharmacologic molecular target: Intestinal Luminal Osmotic Water Retention.",
+        "description_zh": "藥理分子靶點：腸腔滲透壓保水與軟便作用。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.enteric_myenteric_plexus",
+      "op": "add_record",
+      "record_id": "drugtarget.enteric_myenteric_plexus",
+      "record": {
+        "id": "drugtarget.enteric_myenteric_plexus",
+        "name_en": "Colonic Myenteric Plexus & Epithelial Secretion",
+        "name_zh": "結腸肌間神經叢與腸黏膜分泌調節",
+        "description_en": "Pharmacologic molecular target: Colonic Myenteric Plexus & Epithelial Secretion.",
+        "description_zh": "藥理分子靶點：結腸肌間神經叢與腸黏膜分泌調節。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.histamine_h1_peripheral",
+      "op": "add_record",
+      "record_id": "drugtarget.histamine_h1_peripheral",
+      "record": {
+        "id": "drugtarget.histamine_h1_peripheral",
+        "name_en": "Peripheral Histamine H1 Receptor",
+        "name_zh": "周邊組織胺第一型（H1）受體",
+        "description_en": "Pharmacologic molecular target: Peripheral Histamine H1 Receptor.",
+        "description_zh": "藥理分子靶點：周邊組織胺第一型（H1）受體。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugtarget.erythropoietin_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.erythropoietin_receptor",
+      "record": {
+        "id": "drugtarget.erythropoietin_receptor",
+        "name_en": "Bone Marrow Erythroid Progenitor EPO Receptor",
+        "name_zh": "骨髓紅血球前驅細胞紅血球生成素受體",
+        "description_en": "Pharmacologic molecular target: Bone Marrow Erythroid Progenitor EPO Receptor.",
+        "description_zh": "藥理分子靶點：骨髓紅血球前驅細胞紅血球生成素受體。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.sulfonylureas",
+      "op": "add_record",
+      "record_id": "drugclass.sulfonylureas",
+      "record": {
+        "id": "drugclass.sulfonylureas",
+        "name_en": "Sulfonylureas",
+        "name_zh": "磺醯脲類降血糖藥",
+        "description_en": "Pharmacologic drug class: Sulfonylureas.",
+        "description_zh": "藥理藥物分類：磺醯脲類降血糖藥。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.intermediate_acting_insulins",
+      "op": "add_record",
+      "record_id": "drugclass.intermediate_acting_insulins",
+      "record": {
+        "id": "drugclass.intermediate_acting_insulins",
+        "name_en": "Intermediate-Acting Insulins (NPH)",
+        "name_zh": "中效型胰島素（NPH）",
+        "description_en": "Pharmacologic drug class: Intermediate-Acting Insulins (NPH).",
+        "description_zh": "藥理藥物分類：中效型胰島素（NPH）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.bisphosphonates",
+      "op": "add_record",
+      "record_id": "drugclass.bisphosphonates",
+      "record": {
+        "id": "drugclass.bisphosphonates",
+        "name_en": "Oral Bisphosphonates",
+        "name_zh": "口服雙磷酸鹽類抗骨鬆藥",
+        "description_en": "Pharmacologic drug class: Oral Bisphosphonates.",
+        "description_zh": "藥理藥物分類：口服雙磷酸鹽類抗骨鬆藥。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.adhd_nonstimulants",
+      "op": "add_record",
+      "record_id": "drugclass.adhd_nonstimulants",
+      "record": {
+        "id": "drugclass.adhd_nonstimulants",
+        "name_en": "Selective Norepinephrine Reuptake Inhibitors (ADHD Non-Stimulants)",
+        "name_zh": "選擇性正腎上腺素再攝取抑制劑（非中樞興奮 ADHD 藥）",
+        "description_en": "Pharmacologic drug class: Selective Norepinephrine Reuptake Inhibitors (ADHD Non-Stimulants).",
+        "description_zh": "藥理藥物分類：選擇性正腎上腺素再攝取抑制劑（非中樞興奮 ADHD 藥）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.cns_stimulants",
+      "op": "add_record",
+      "record_id": "drugclass.cns_stimulants",
+      "record": {
+        "id": "drugclass.cns_stimulants",
+        "name_en": "CNS Stimulants (Amphetamines)",
+        "name_zh": "中樞神經興奮劑（安非他命類）",
+        "description_en": "Pharmacologic drug class: CNS Stimulants (Amphetamines).",
+        "description_zh": "藥理藥物分類：中樞神經興奮劑（安非他命類）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.dopamine_agonists",
+      "op": "add_record",
+      "record_id": "drugclass.dopamine_agonists",
+      "record": {
+        "id": "drugclass.dopamine_agonists",
+        "name_en": "Non-Ergot Dopamine Agonists",
+        "name_zh": "非麥角類多巴胺受體促效劑",
+        "description_en": "Pharmacologic drug class: Non-Ergot Dopamine Agonists.",
+        "description_zh": "藥理藥物分類：非麥角類多巴胺受體促效劑。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.triptans",
+      "op": "add_record",
+      "record_id": "drugclass.triptans",
+      "record": {
+        "id": "drugclass.triptans",
+        "name_en": "Serotonin 5-HT1B/1D Agonists (Triptans)",
+        "name_zh": "曲坦類急性偏頭痛用藥",
+        "description_en": "Pharmacologic drug class: Serotonin 5-HT1B/1D Agonists (Triptans).",
+        "description_zh": "藥理藥物分類：曲坦類急性偏頭痛用藥。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.penicillins",
+      "op": "add_record",
+      "record_id": "drugclass.penicillins",
+      "record": {
+        "id": "drugclass.penicillins",
+        "name_en": "Natural Narrow-Spectrum Penicillins",
+        "name_zh": "窄效天然青黴素類抗生素",
+        "description_en": "Pharmacologic drug class: Natural Narrow-Spectrum Penicillins.",
+        "description_zh": "藥理藥物分類：窄效天然青黴素類抗生素。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.cephalosporins",
+      "op": "add_record",
+      "record_id": "drugclass.cephalosporins",
+      "record": {
+        "id": "drugclass.cephalosporins",
+        "name_en": "Cephalosporins",
+        "name_zh": "頭孢菌素類抗生素",
+        "description_en": "Pharmacologic drug class: Cephalosporins.",
+        "description_zh": "藥理藥物分類：頭孢菌素類抗生素。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.tetracyclines",
+      "op": "add_record",
+      "record_id": "drugclass.tetracyclines",
+      "record": {
+        "id": "drugclass.tetracyclines",
+        "name_en": "Tetracyclines",
+        "name_zh": "四環黴素類抗生素",
+        "description_en": "Pharmacologic drug class: Tetracyclines.",
+        "description_zh": "藥理藥物分類：四環黴素類抗生素。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.phosphonic_acid_antibiotics",
+      "op": "add_record",
+      "record_id": "drugclass.phosphonic_acid_antibiotics",
+      "record": {
+        "id": "drugclass.phosphonic_acid_antibiotics",
+        "name_en": "Phosphonic Acid Urinary Antibiotics",
+        "name_zh": "膦酸類下泌尿道抗生素",
+        "description_en": "Pharmacologic drug class: Phosphonic Acid Urinary Antibiotics.",
+        "description_zh": "藥理藥物分類：膦酸類下泌尿道抗生素。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.nucleoside_antivirals",
+      "op": "add_record",
+      "record_id": "drugclass.nucleoside_antivirals",
+      "record": {
+        "id": "drugclass.nucleoside_antivirals",
+        "name_en": "Nucleoside Analog Antivirals",
+        "name_zh": "核苷類似物抗病毒藥",
+        "description_en": "Pharmacologic drug class: Nucleoside Analog Antivirals.",
+        "description_zh": "藥理藥物分類：核苷類似物抗病毒藥。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.antidiarrheals_opioid",
+      "op": "add_record",
+      "record_id": "drugclass.antidiarrheals_opioid",
+      "record": {
+        "id": "drugclass.antidiarrheals_opioid",
+        "name_en": "Peripherally Acting Opioid Antidiarrheals",
+        "name_zh": "周邊作用鴉片類止瀉藥",
+        "description_en": "Pharmacologic drug class: Peripherally Acting Opioid Antidiarrheals.",
+        "description_zh": "藥理藥物分類：周邊作用鴉片類止瀉藥。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.osmotic_laxatives",
+      "op": "add_record",
+      "record_id": "drugclass.osmotic_laxatives",
+      "record": {
+        "id": "drugclass.osmotic_laxatives",
+        "name_en": "Osmotic Laxatives",
+        "name_zh": "滲透型緩瀉劑",
+        "description_en": "Pharmacologic drug class: Osmotic Laxatives.",
+        "description_zh": "藥理藥物分類：滲透型緩瀉劑。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.stimulant_laxatives",
+      "op": "add_record",
+      "record_id": "drugclass.stimulant_laxatives",
+      "record": {
+        "id": "drugclass.stimulant_laxatives",
+        "name_en": "Stimulant Laxatives",
+        "name_zh": "刺激型瀉劑",
+        "description_en": "Pharmacologic drug class: Stimulant Laxatives.",
+        "description_zh": "藥理藥物分類：刺激型瀉劑。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.second_gen_antihistamines",
+      "op": "add_record",
+      "record_id": "drugclass.second_gen_antihistamines",
+      "record": {
+        "id": "drugclass.second_gen_antihistamines",
+        "name_en": "Second-Generation Non-Sedating Antihistamines",
+        "name_zh": "第二代非嗜睡抗組織胺",
+        "description_en": "Pharmacologic drug class: Second-Generation Non-Sedating Antihistamines.",
+        "description_zh": "藥理藥物分類：第二代非嗜睡抗組織胺。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch6.tax.drugclass.erythropoiesis_stimulating_agents",
+      "op": "add_record",
+      "record_id": "drugclass.erythropoiesis_stimulating_agents",
+      "record": {
+        "id": "drugclass.erythropoiesis_stimulating_agents",
+        "name_en": "Erythropoiesis-Stimulating Agents (ESAs)",
+        "name_zh": "紅血球生成刺激劑（ESAs）",
+        "description_en": "Pharmacologic drug class: Erythropoiesis-Stimulating Agents (ESAs).",
+        "description_zh": "藥理藥物分類：紅血球生成刺激劑（ESAs）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "title": "FDA DailyMed / NIH RxNorm / ATC Pharmacologic Taxonomy Alignment (2026-12-17)",
+          "locator": "https://rxnav.nlm.nih.gov/REST/rxcui",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "verified_at": "2026-12-17"
+        }
+      ]
+    }
+  ]
+}

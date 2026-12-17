@@ -1,0 +1,57 @@
+{
+  "package": "package12_batch6",
+  "title": "P12 Batch 6 — Final 27 SOL-216 US Top-200 Drugs (226 Cumulative Drugs; 216/216 SOL List Covered)",
+  "status": "draft_REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "created_at": "2026-12-17",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "branch": "antigravity/p12-pharmacology-batch6-20261216",
+  "contract": "acuting-knowledge-patch-v1",
+  "apply_order": [
+    "1. data/staging/package12_batch6/p12_batch6_taxonomy_prerequisites.patch.json (deduping shared IDs with B5)",
+    "2. data/staging/package12_batch6/p12_batch6_27_drugs.patch.json"
+  ],
+  "counts": {
+    "batch6_new_drugs": 27,
+    "pure_in_rxcuis": 27,
+    "boxed_warning_drugs": 7,
+    "medlineplus_verified_exact": 27,
+    "prerequisite_taxonomy_items": 33,
+    "projected_cumulative_drugs_after_b6": 226,
+    "remaining_sol_216_after_b6": 0
+  },
+  "drug_ids": [
+    "drug.nebivolol",
+    "drug.indapamide",
+    "drug.triamterene",
+    "drug.glyburide",
+    "drug.insulin_nph",
+    "drug.risedronate",
+    "drug.atomoxetine",
+    "drug.amphetamine",
+    "drug.ropinirole",
+    "drug.rizatriptan",
+    "drug.hydrocodone",
+    "drug.penicillin_v",
+    "drug.cefuroxime",
+    "drug.minocycline",
+    "drug.fosfomycin",
+    "drug.acyclovir",
+    "drug.dicyclomine",
+    "drug.loperamide",
+    "drug.polyethylene_glycol",
+    "drug.lactulose",
+    "drug.senna",
+    "drug.bisacodyl",
+    "drug.loratadine",
+    "drug.fexofenadine",
+    "drug.levonorgestrel",
+    "drug.ethinyl_estradiol",
+    "drug.epoetin_alfa"
+  ],
+  "files": [
+    "data/staging/package12_batch6/p12_batch6_taxonomy_prerequisites.patch.json",
+    "data/staging/package12_batch6/p12_batch6_27_drugs.patch.json",
+    "data/staging/package12_batch6/master_manifest.json"
+  ]
+}
