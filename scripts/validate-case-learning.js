@@ -324,11 +324,14 @@ const planOne = (it, cases, opts) => H.planHandoff(cases || CASES, [it], {}, opt
   check("LS7 匯入:cite 指到沒內容的病歷欄位 → 擋(不編造依據)", hasErr(bad, /cite 2026-12-08\.tongueCoating 指不到/) && !bad.learning.apply, bad.errors);
   const good = planOne(itemOf({ learning: { items: [LESSON] } }));
   check("LS8 匯入:合格的值得學可以寫", !good.errors.length && good.learning.add === 1, good.errors);
-  // 畫面:Codex 的摘要畫面要印得出學什麼、為什麼、下次怎麼用(標題等 Codex 補,內容不能因此看不到)
+  // 摘要保留三段內容、病歷引用與學習來源。
   const doc = clone(DOC);
   doc.notes["soap.fx-a1"].items.push({ ...LESSON, for: [{ zh: "伏案工作史(虛構)", cite: "case.historyPresent" }] });
   const html = B.render(viewOf(CASES, CASE_A, "2026-11-20", false, readerOf(JSON.stringify(doc))), RENDER_OPTS);
   check("LS9 摘要畫面印出值得學的三段(學什麼 / 病歷線索 / 下次怎麼用)", [LESSON.en, "伏案工作史(虛構)", LESSON.purpose].every((t) => html.includes(t)));
+  const lesson = html.match(/<article class="cb-learning-entry">[\s\S]*?<\/article>/g).find(e => e.includes(LESSON.en));
+  check("LS10 值得學三段雙語標題與引用", ["What to learn", "值得學", "Why it matters", "為什麼值得學", "Next time", "下次怎麼用", "case.historyPresent"].every(t => lesson?.includes(t)));
+  check("LS11 學習線索與辨證依據分開", lesson?.includes('data-source="ai_learning"') && !lesson.includes("Pattern evidence") && html.includes("Pattern evidence"));
 }
 
 // ── RG. 學習層引用的知識卡查不到 → 匯入後進知識缺口(§5,2026-12-16)──────────

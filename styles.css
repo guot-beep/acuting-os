@@ -9487,6 +9487,9 @@ details.soap-previous-visit { display: block; }
 .handoff-receipt-head h3 span { display: inline-block; color: var(--muted); font-size: .9rem; font-weight: 500; }
 .handoff-receipt-actions button { min-height: 44px; text-align: start; }
 .handoff-receipt-summary { margin-block: .45rem; }
+.handoff-receipt-summary[role="alert"] { color: var(--warn); font-weight: 650; }
+.handoff-receipt-gaps summary { padding-block: .65rem; cursor: pointer; }
+.handoff-receipt-gaps code { white-space: normal; overflow-wrap: anywhere; }
 .handoff-receipt-rows { list-style: none; padding: 0; margin: .5rem 0 0; }
 .handoff-receipt-row { border-top: 1px solid var(--line); padding-block: .65rem; overflow-wrap: anywhere; }
 .handoff-receipt-row-head { justify-content: space-between; }

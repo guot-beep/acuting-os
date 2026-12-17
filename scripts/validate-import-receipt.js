@@ -198,6 +198,26 @@ const rr = (ref) => rc.rows.find((x) => x.ref === ref);
   const app = read("app.js");
   const fn = (name) => { const i = app.indexOf(`function ${name}(`); return i < 0 ? "" : app.slice(i, app.indexOf("\n}\n", i) + 3); };
   const apply = fn("applyHandoffFromPanel");
+  const ui = {};
+  for (const name of ["escapeHtml", "escapeAttribute", "handoffLearningSummary", "handoffReceiptSummary", "handoffCopySummary", "handoffReceiptHtml"]) {
+    require("node:vm").runInNewContext(fn(name), ui);
+  }
+  const receipt = { rows: [{ ref: "SENTINEL", status: "already_imported" }] };
+  const panel = learning => ui.handoffReceiptHtml({ ...receipt, learning });
+  const copy = learning => ui.handoffCopySummary({ ...receipt, learning });
+  const plan = { learningToApply: [{ref:"SENTINEL"}] };
+  const written = H.learningReceipt({ plan, results: [
+    { added: 2, same: 1, conflicts: ["SENTINEL"], gaps: ["sym.<example>"] },
+    { added: 1, same: 0, gaps: ["sym.<example>"] },
+  ] });
+  const failed = H.learningReceipt({ plan, error: "SENTINEL_ERROR" });
+  check("UI1 舊收據不推算學習狀態", !panel().includes("學習層") && !copy().includes("學習層"));
+  check("UI2 無需寫入", panel(H.learningReceipt({})).includes("本批無需寫入"));
+  check("UI3 統計與保留原內容", ["新增 3 項", "已有 1 項", "衝突 1 項", "保留原內容", "查不到的知識卡 1 張"].every(t => panel(written).includes(t) && copy(written).includes(t)));
+  check("UI4 缺卡 ID 跳脫且不進複製摘要", panel(written).includes("sym.&lt;example&gt;") && !/SENTINEL|example/.test(copy(written)));
+  check("UI5 學習失敗與病例結果分列", panel(failed).includes('role="alert"') && panel(failed).includes("先前已匯入") && copy(failed).includes("重新匯入") && !/SENTINEL/.test(copy(failed)) && !panel(failed).includes("SENTINEL_ERROR"));
+  const replay = H.learningReceipt({ plan, results: [{ added: 0, same: 2 }] });
+  check("UI6 重放保留零新增與已有筆數", panel(replay).includes("新增 0 項 · 已有 2 項") && !panel(replay).includes("查看未找到"));
   check("W1 收據在 applyHandoffCases 成功之後才產生(失敗就 return,沒有收據)",
     /if \(plan\.toApply\.length && !applyHandoffCases\(H, plan\)\) return;\s*\n[^\n]*\n\s*handoffReceipt = H\.importReceipt\(/.test(apply)
       && apply.indexOf("handoffReceipt = H.importReceipt(") > apply.indexOf("applyHandoffCases(H, plan)"), apply.slice(0, 300));

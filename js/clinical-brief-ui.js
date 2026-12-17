@@ -184,15 +184,16 @@
     "acu.set": ["Set rationale", "逐組配穴解析"], "herb.formula": ["Herbal rationale", "方證方義"], "herb.safety": ["Herbal safety review", "方藥安全複習"],
     "bio.differential": ["Biomedical differential", "西醫鑑別"], "bio.red_flag": ["Red flag to verify", "待查證紅旗"],
     "ask.must": ["Priority question", "必問"], "ask.if_time": ["If time allows", "有時間再問"], "ask.preceptor": ["Ask preceptor", "請教督導"],
-    verify: ["Verify source", "核對原文"],
+    verify: ["Verify source", "核對原文"], lesson: ["What to learn", "值得學"],
   };
   function learningEntry(entry, compact = false) {
     const title = learningTitles[entry.section];
+    const lesson = entry.section === "lesson";
     const review = entry.source === "ai_learning" ? reviews[entry.review || "unreviewed"] : null;
     const verified = supports[entry.support];
     const role = roles[entry.role];
     const evidence = [
-      ["for", "Supporting findings", "支持依據"],
+      lesson ? ["for", "Record clues", "病歷線索"] : ["for", "Supporting findings", "支持依據"],
       ["against", "Findings against", "反對依據"],
       ["missing", "Missing information", "缺少資料"],
     ].map(([key, en, zh]) => arr(entry[key]).length
@@ -210,10 +211,11 @@
       ${title && !compact ? `<h5>${label(...title)}${entry.section === "acu.set" && Number.isInteger(entry.setIndex) ? ` · ${esc(entry.setIndex)}` : ""}</h5>` : ""}
       ${role || verified ? `<p class="cb-source">${role ? label(...role) : ""}${role && verified ? " · " : ""}${verified ? label(...verified) : ""}</p>` : ""}
       ${bilingualText(entry)}
-      ${entry.field || entry.purpose ? `<p class="cb-source">${esc(entry.field || entry.purpose)}</p>` : ""}
+      ${entry.field || (!lesson && entry.purpose) ? `<p class="cb-source">${esc(entry.field || entry.purpose)}</p>` : ""}
       ${!teaching && attribution.length ? `<details class="cb-attribution"><summary>${label("Source", "來源")}</summary>${esc(attribution.join(" · "))}</details>` : ""}
       ${entry.patternId || arr(entry.refs).length ? `<p class="cb-source">${label("Knowledge references", "知識卡參照")} · ${esc([entry.patternId, ...arr(entry.refs)].filter(Boolean).join(" · "))}</p>` : ""}
-      ${evidence ? `<details class="cb-full"><summary>${label("Pattern evidence", "辨證依據")}</summary><dl class="cb-evidence">${evidence}</dl></details>` : ""}
+      ${evidence ? `<details class="cb-full"><summary>${lesson ? label("Why it matters", "為什麼值得學") : label("Pattern evidence", "辨證依據")}</summary><dl class="cb-evidence">${evidence}</dl></details>` : ""}
+      ${lesson && has(entry.purpose) ? `<dl>${row("Next time", "下次怎麼用", entry.purpose)}</dl>` : ""}
     </article>`;
   }
 

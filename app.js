@@ -10000,14 +10000,30 @@ async function applyPatientIdMigrationFromPanel() {
 
 // ---- 就診交接匯入 ----
 // 配對/寫入規則在 js/visit-handoff.js(有真值表);這裡只負責預覽畫面與 R9 寫入。
+function handoffLearningSummary(learning) {
+  // Older receipts have no learning section. Never infer a successful write.
+  if (!learning) return "";
+  if (learning.status === "none") return "學習層 · 本批無需寫入";
+  if (learning.status === "failed") return "學習層未寫入。請重新匯入同一份交接檔補寫。";
+  if (learning.status !== "written") return "學習層 · 寫入狀態待確認";
+  const { added, same, conflicts, gaps } = learning;
+  return `學習層 · 新增 ${added} 項 · 已有 ${same} 項 · 衝突 ${conflicts} 項${conflicts ? "（保留原內容）" : ""} · 查不到的知識卡 ${gaps.length} 張`;
+}
+
 function handoffReceiptSummary(receipt) {
   const written = receipt.rows.filter(({ status }) => status === "appended" || status === "new_patient").length;
   const errors = receipt.rows.filter(({ status }) => status === "error").length;
   return `共 ${receipt.rows.length} 筆 · 已寫入 ${written} · 未寫入 ${receipt.rows.length - written - errors} · 錯誤 ${errors}`;
 }
 
+function handoffCopySummary(receipt) {
+  // Only aggregate counts and fixed UI wording. Keep identifiers and error text out.
+  return [`匯入回執 · ${handoffReceiptSummary(receipt)}`, handoffLearningSummary(receipt.learning)].filter(Boolean).join("\n");
+}
+
 function handoffReceiptHtml(receipt) {
   if (!receipt) return "";
+  const learningSummary = handoffLearningSummary(receipt.learning);
   const statusLabels = {
     appended: "已新增就診",
     new_patient: "已建立新病人",
@@ -10041,6 +10057,11 @@ function handoffReceiptHtml(receipt) {
       </div>
     </div>
     <p class="handoff-receipt-summary">最近一批回執 · ${handoffReceiptSummary(receipt)}</p>
+    ${learningSummary ? `<p class="handoff-receipt-summary"${receipt.learning.status === "failed" ? ' role="alert"' : ""}>${escapeHtml(learningSummary)}</p>` : ""}
+    ${receipt.learning?.status === "written" && receipt.learning.gaps.length ? `<details class="handoff-receipt-gaps">
+      <summary>查看未找到的知識卡 ID</summary>
+      <ul>${receipt.learning.gaps.map(id => `<li><code>${escapeHtml(id)}</code></li>`).join("")}</ul>
+    </details>` : ""}
     <p class="handoff-receipt-status" data-ho-receipt-status role="status"></p>
     <ul class="handoff-receipt-rows">${rows}</ul>
   </section>`;
@@ -10084,7 +10105,7 @@ function renderHandoffPanel() {
       <button type="button" class="ghost" data-ho-close>關閉</button>
     </div>
     ${handoffReceiptHtml(receipt)}
-    ${learning?.error ? '<p class="code-mig-status is-error" role="alert">學習層未寫入。可重新匯入同一份交接檔補寫。</p>' : ""}
+    ${learning?.error && receipt?.learning?.status !== "failed" ? '<p class="code-mig-status is-error" role="alert">學習層未寫入。可重新匯入同一份交接檔補寫。</p>' : ""}
     ${learning?.messages.length ? `<div class="code-mig-result"><strong>學習層匯入結果</strong>
       <ul>${learning.messages.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : ""}
     <details class="handoff-rules"><summary>匯入規則 <span lang="en">Import rules</span></summary>
@@ -10135,7 +10156,7 @@ function renderHandoffPanel() {
   });
   panel.querySelector("[data-ho-receipt-copy]")?.addEventListener("click", () => {
     const status = panel.querySelector("[data-ho-receipt-status]");
-    copyTextToClipboard(`匯入回執 · ${handoffReceiptSummary(receipt)}`, (copied) => {
+    copyTextToClipboard(handoffCopySummary(receipt), (copied) => {
       status.textContent = copied ? "已複製去識別摘要。" : "請從提示視窗手動複製摘要。";
     });
   });
