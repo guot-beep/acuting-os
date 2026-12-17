@@ -1,0 +1,482 @@
+{
+  "package": "package12",
+  "batch": "batch1",
+  "purpose": "New L1/L2/L3 pharmacology taxonomy IDs referenced by Batch 1 cards that do not yet exist in canonical data/pharmacology/drug_{systems,targets,classes}.json. Submitted for Claude & Ting review before canonical ingestion.",
+  "status": "REVIEW_ONLY",
+  "counts": {
+    "existing_systems_reused": 6,
+    "new_systems_proposed": 2,
+    "existing_targets_reused": 5,
+    "new_targets_proposed": 19,
+    "existing_classes_reused": 4,
+    "new_classes_proposed": 21
+  },
+  "proposed_drug_systems": [
+    {
+      "id": "drugsystem.infectious_disease",
+      "name_en": "Infectious Disease / Antimicrobials",
+      "name_zh": "感染科與抗微生物藥物",
+      "note_zh": "Package 12 Batch 1 候選新增系統（原 7 個系統不含抗生素／抗感染類別，由 Claude 與 Ting 裁定是否納入 L1）。",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugsystem.oncology_immunology",
+      "name_en": "Oncology, Immunology & Supportive Care",
+      "name_zh": "腫瘤、免疫抑制與支持療法",
+      "note_zh": "Package 12 Batch 1 候選新增系統（涵蓋免疫抑制 DMARDs、荷爾蒙腫瘤治療與 G-CSF 支持藥物，由 Claude 與 Ting 裁定）。",
+      "review_status": "draft"
+    }
+  ],
+  "proposed_drug_targets": [
+    {
+      "id": "drugtarget.cardiac_potassium_channels",
+      "name_en": "Cardiac delayed rectifier K+ channels (IKr)",
+      "name_zh": "心肌延遲整流鉀離子通道（IKr）",
+      "location_en": "Cardiac myocytes",
+      "location_zh": "心肌細胞",
+      "drugsystem_id": "drugsystem.cardiovascular_renal",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.guanylyl_cyclase_no",
+      "name_en": "Soluble guanylyl cyclase (via nitric oxide)",
+      "name_zh": "可溶性鳥苷酸環化酶（經一氧化氮）",
+      "location_en": "Vascular smooth muscle",
+      "location_zh": "血管平滑肌",
+      "drugsystem_id": "drugsystem.cardiovascular_renal",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.vascular_smooth_muscle_arterioles",
+      "name_en": "Arteriolar smooth muscle (direct vasodilation)",
+      "name_zh": "小動脈平滑肌（直接血管擴張）",
+      "location_en": "Peripheral arterioles",
+      "location_zh": "周邊小動脈",
+      "drugsystem_id": "drugsystem.cardiovascular_renal",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.sglt2",
+      "name_en": "Sodium-glucose cotransporter-2 (SGLT2)",
+      "name_zh": "第二型鈉葡萄糖共同轉運體（SGLT2）",
+      "location_en": "Renal proximal convoluted tubule",
+      "location_zh": "腎近曲小管",
+      "drugsystem_id": "drugsystem.endocrine",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.pancreatic_katp_channel",
+      "name_en": "Pancreatic beta-cell ATP-sensitive K+ channel (SUR1/Kir6.2)",
+      "name_zh": "胰臟 β 細胞 ATP 敏感鉀離子通道",
+      "location_en": "Pancreatic islet beta cells",
+      "location_zh": "胰島 β 細胞",
+      "drugsystem_id": "drugsystem.endocrine",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.thyroid_peroxidase",
+      "name_en": "Thyroid peroxidase (TPO)",
+      "name_zh": "甲狀腺過氧化酶（TPO）",
+      "location_en": "Thyroid follicular cells",
+      "location_zh": "甲狀腺濾泡細胞",
+      "drugsystem_id": "drugsystem.endocrine",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.sert_net",
+      "name_en": "Serotonin (SERT) & norepinephrine (NET) transporters",
+      "name_zh": "血清素與正腎上腺素轉運體（SERT／NET）",
+      "location_en": "CNS presynaptic nerve terminals",
+      "location_zh": "中樞神經突觸前末梢",
+      "drugsystem_id": "drugsystem.central_nervous_system",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.dat_net",
+      "name_en": "Dopamine (DAT) & norepinephrine (NET) transporters",
+      "name_zh": "多巴胺與正腎上腺素轉運體（DAT／NET）",
+      "location_en": "CNS presynaptic nerve terminals",
+      "location_zh": "中樞神經突觸前末梢",
+      "drugsystem_id": "drugsystem.central_nervous_system",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.inositol_gsk3b_signaling",
+      "name_en": "Inositol monophosphatase & GSK-3beta intracellular signaling",
+      "name_zh": "肌醇單磷酸酶與 GSK-3β 細胞內訊號路徑",
+      "location_en": "Central nervous system neurons",
+      "location_zh": "中樞神經元",
+      "drugsystem_id": "drugsystem.central_nervous_system",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.sv2a",
+      "name_en": "Synaptic vesicle protein 2A (SV2A)",
+      "name_zh": "突觸小泡蛋白 2A（SV2A）",
+      "location_en": "CNS presynaptic terminals",
+      "location_zh": "中樞突觸前末梢",
+      "drugsystem_id": "drugsystem.central_nervous_system",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.serotonin_1b_1d_receptor",
+      "name_en": "Serotonin 5-HT1B / 5-HT1D receptors",
+      "name_zh": "血清素 5-HT1B／5-HT1D 受體",
+      "location_en": "Cranial blood vessels & trigeminal afferents",
+      "location_zh": "顱內血管與三叉神經傳入末梢",
+      "drugsystem_id": "drugsystem.central_nervous_system",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.mu_opioid_and_sert_net",
+      "name_en": "Mu-opioid receptor & SERT/NET reuptake sites",
+      "name_zh": "Mu 鴉片受體與血清素／正腎上腺素再吸收轉運體",
+      "location_en": "CNS pain modulation pathways",
+      "location_zh": "中樞疼痛調控路徑",
+      "drugsystem_id": "drugsystem.central_nervous_system",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.penicillin_binding_proteins",
+      "name_en": "Bacterial penicillin-binding proteins (PBPs)",
+      "name_zh": "細菌青黴素結合蛋白（PBPs）",
+      "location_en": "Bacterial cell wall",
+      "location_zh": "細菌細胞壁",
+      "drugsystem_id": "drugsystem.infectious_disease",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.bacterial_50s_ribosome",
+      "name_en": "Bacterial 50S ribosomal subunit",
+      "name_zh": "細菌 50S 核醣體次單元",
+      "location_en": "Bacterial cytoplasm",
+      "location_zh": "細菌細胞質",
+      "drugsystem_id": "drugsystem.infectious_disease",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.dna_gyrase_topo_iv",
+      "name_en": "Bacterial DNA gyrase (topoisomerase II) & topoisomerase IV",
+      "name_zh": "細菌 DNA 旋轉酶與拓撲異構酶 IV",
+      "location_en": "Bacterial chromosome",
+      "location_zh": "細菌染色體",
+      "drugsystem_id": "drugsystem.infectious_disease",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.histamine_h2_receptor",
+      "name_en": "Histamine H2 receptor",
+      "name_zh": "組胺 H2 受體",
+      "location_en": "Gastric parietal cells",
+      "location_zh": "胃壁細胞",
+      "drugsystem_id": "drugsystem.gastrointestinal",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.cyslt1_receptor",
+      "name_en": "Cysteinyl leukotriene receptor-1 (CysLT1)",
+      "name_zh": "半胱胺酸白三烯受體 1（CysLT1）",
+      "location_en": "Airway smooth muscle & inflammatory cells",
+      "location_zh": "氣道平滑肌與發炎細胞",
+      "drugsystem_id": "drugsystem.respiratory",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.dhfr",
+      "name_en": "Dihydrofolate reductase (DHFR) & AICAR transformylase",
+      "name_zh": "二氫葉酸還原酶（DHFR）與 AICAR 轉甲醯基酶",
+      "location_en": "Rapidly dividing & immune cells",
+      "location_zh": "快速分裂細胞與免疫細胞",
+      "drugsystem_id": "drugsystem.oncology_immunology",
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.gcsf_receptor",
+      "name_en": "Granulocyte colony-stimulating factor (G-CSF) receptor",
+      "name_zh": "顆粒性白血球群落刺激因子（G-CSF）受體",
+      "location_en": "Bone marrow myeloid progenitor cells",
+      "location_zh": "骨髓骨髓系前驅細胞",
+      "drugsystem_id": "drugsystem.oncology_immunology",
+      "review_status": "draft"
+    }
+  ],
+  "proposed_drug_classes": [
+    {
+      "id": "drugclass.class_iii_antiarrhythmics",
+      "name_en": "Class III antiarrhythmics",
+      "name_zh": "第三類抗心律不整藥",
+      "drugsystem_ids": [
+        "drugsystem.cardiovascular_renal"
+      ],
+      "drugtarget_id": "drugtarget.cardiac_potassium_channels",
+      "representative_drug_ids": [
+        "drug.amiodarone"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.organic_nitrates",
+      "name_en": "Organic nitrates",
+      "name_zh": "有機硝酸鹽類血管擴張劑",
+      "drugsystem_ids": [
+        "drugsystem.cardiovascular_renal"
+      ],
+      "drugtarget_id": "drugtarget.guanylyl_cyclase_no",
+      "representative_drug_ids": [
+        "drug.nitroglycerin"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.direct_arterial_vasodilators",
+      "name_en": "Direct arterial vasodilators",
+      "name_zh": "直接作用小動脈擴張劑",
+      "drugsystem_ids": [
+        "drugsystem.cardiovascular_renal"
+      ],
+      "drugtarget_id": "drugtarget.vascular_smooth_muscle_arterioles",
+      "representative_drug_ids": [
+        "drug.hydralazine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.sglt2_inhibitors",
+      "name_en": "SGLT2 inhibitors",
+      "name_zh": "SGLT2 抑制劑（排糖藥）",
+      "drugsystem_ids": [
+        "drugsystem.endocrine",
+        "drugsystem.cardiovascular_renal"
+      ],
+      "drugtarget_id": "drugtarget.sglt2",
+      "representative_drug_ids": [
+        "drug.empagliflozin"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.sulfonylureas",
+      "name_en": "Sulfonylureas (2nd generation)",
+      "name_zh": "第二代磺醯脲類降血糖藥",
+      "drugsystem_ids": [
+        "drugsystem.endocrine"
+      ],
+      "drugtarget_id": "drugtarget.pancreatic_katp_channel",
+      "representative_drug_ids": [
+        "drug.glipizide"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.rapid_acting_insulins",
+      "name_en": "Rapid-acting insulin analogs",
+      "name_zh": "速效胰島素類似物",
+      "drugsystem_ids": [
+        "drugsystem.endocrine"
+      ],
+      "drugtarget_id": "drugtarget.insulin_receptor",
+      "representative_drug_ids": [
+        "drug.insulin_lispro"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.antithyroid_thioamides",
+      "name_en": "Antithyroid thioamides",
+      "name_zh": "硫醯胺類抗甲狀腺藥",
+      "drugsystem_ids": [
+        "drugsystem.endocrine"
+      ],
+      "drugtarget_id": "drugtarget.thyroid_peroxidase",
+      "representative_drug_ids": [
+        "drug.methimazole"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.snris",
+      "name_en": "Serotonin-norepinephrine reuptake inhibitors (SNRIs)",
+      "name_zh": "血清素正腎上腺素再吸收抑制劑（SNRIs）",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system",
+        "drugsystem.musculoskeletal_pain"
+      ],
+      "drugtarget_id": "drugtarget.sert_net",
+      "representative_drug_ids": [
+        "drug.duloxetine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.ndris",
+      "name_en": "Norepinephrine-dopamine reuptake inhibitors (NDRIs)",
+      "name_zh": "正腎上腺素多巴胺再吸收抑制劑（NDRIs）",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system"
+      ],
+      "drugtarget_id": "drugtarget.dat_net",
+      "representative_drug_ids": [
+        "drug.bupropion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.mood_stabilizers_lithium",
+      "name_en": "Mood stabilizers (lithium salts)",
+      "name_zh": "情緒穩定劑（鋰鹽）",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system"
+      ],
+      "drugtarget_id": "drugtarget.inositol_gsk3b_signaling",
+      "representative_drug_ids": [
+        "drug.lithium"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.sv2a_antiseizure",
+      "name_en": "SV2A-binding antiseizure medications",
+      "name_zh": "SV2A 結合型抗癲癇藥",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system"
+      ],
+      "drugtarget_id": "drugtarget.sv2a",
+      "representative_drug_ids": [
+        "drug.levetiracetam"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.triptans",
+      "name_en": "Triptans (5-HT1B/1D agonists)",
+      "name_zh": "翠普登類（5-HT1B／1D 致效劑）",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system"
+      ],
+      "drugtarget_id": "drugtarget.serotonin_1b_1d_receptor",
+      "representative_drug_ids": [
+        "drug.sumatriptan"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.atypical_opioid_analgesics",
+      "name_en": "Atypical central opioid analgesics",
+      "name_zh": "非典型中樞鴉片類止痛藥",
+      "drugsystem_ids": [
+        "drugsystem.central_nervous_system",
+        "drugsystem.musculoskeletal_pain"
+      ],
+      "drugtarget_id": "drugtarget.mu_opioid_and_sert_net",
+      "representative_drug_ids": [
+        "drug.tramadol"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.aminopenicillins",
+      "name_en": "Aminopenicillins (beta-lactam antibiotics)",
+      "name_zh": "胺基青黴素類抗生素",
+      "drugsystem_ids": [
+        "drugsystem.infectious_disease"
+      ],
+      "drugtarget_id": "drugtarget.penicillin_binding_proteins",
+      "representative_drug_ids": [
+        "drug.amoxicillin"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.macrolides",
+      "name_en": "Macrolide antibiotics",
+      "name_zh": "巨環類抗生素",
+      "drugsystem_ids": [
+        "drugsystem.infectious_disease"
+      ],
+      "drugtarget_id": "drugtarget.bacterial_50s_ribosome",
+      "representative_drug_ids": [
+        "drug.azithromycin"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.fluoroquinolones",
+      "name_en": "Fluoroquinolone antibiotics",
+      "name_zh": "氟喹諾酮類抗生素",
+      "drugsystem_ids": [
+        "drugsystem.infectious_disease"
+      ],
+      "drugtarget_id": "drugtarget.dna_gyrase_topo_iv",
+      "representative_drug_ids": [
+        "drug.ciprofloxacin"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.h2_receptor_antagonists",
+      "name_en": "Histamine H2-receptor antagonists (H2 blockers)",
+      "name_zh": "組胺 H2 受體拮抗劑",
+      "drugsystem_ids": [
+        "drugsystem.gastrointestinal"
+      ],
+      "drugtarget_id": "drugtarget.histamine_h2_receptor",
+      "representative_drug_ids": [
+        "drug.famotidine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.inhaled_corticosteroids",
+      "name_en": "Inhaled corticosteroids (ICS)",
+      "name_zh": "吸入型皮質類固醇（ICS）",
+      "drugsystem_ids": [
+        "drugsystem.respiratory"
+      ],
+      "drugtarget_id": "drugtarget.glucocorticoid_receptor",
+      "representative_drug_ids": [
+        "drug.fluticasone_propionate"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.leukotriene_receptor_antagonists",
+      "name_en": "Leukotriene receptor antagonists (LTRAs)",
+      "name_zh": "白三烯受體拮抗劑（LTRAs）",
+      "drugsystem_ids": [
+        "drugsystem.respiratory"
+      ],
+      "drugtarget_id": "drugtarget.cyslt1_receptor",
+      "representative_drug_ids": [
+        "drug.montelukast"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.folate_antagonist_dmards",
+      "name_en": "Folate antagonist DMARDs / antimetabolites",
+      "name_zh": "葉酸拮抗型疾病修飾抗風濕藥／抗代謝藥",
+      "drugsystem_ids": [
+        "drugsystem.oncology_immunology",
+        "drugsystem.musculoskeletal_pain"
+      ],
+      "drugtarget_id": "drugtarget.dhfr",
+      "representative_drug_ids": [
+        "drug.methotrexate"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.colony_stimulating_factors",
+      "name_en": "Myeloid colony-stimulating factors (G-CSF)",
+      "name_zh": "骨髓顆粒性白血球群落刺激因子（G-CSF）",
+      "drugsystem_ids": [
+        "drugsystem.oncology_immunology"
+      ],
+      "drugtarget_id": "drugtarget.gcsf_receptor",
+      "representative_drug_ids": [
+        "drug.filgrastim"
+      ],
+      "review_status": "draft"
+    }
+  ]
+}

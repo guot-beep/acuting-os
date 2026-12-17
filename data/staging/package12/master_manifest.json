@@ -1,0 +1,226 @@
+{
+  "package": "package12",
+  "batch": "batch1",
+  "title": "Package 12 — Pharmacology Expansion Batch 1 (25 High-Priority Drugs across 15 Classes)",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "verification_status": "machine_metadata_verified",
+  "branch": "antigravity/p12-pharmacology-batch1-20261216",
+  "baseline_main_commit": "b97c4477c166d4677d413a94a1c6eeefa4649a6a",
+  "created_at": "2026-12-16",
+  "denominators": {
+    "canonical_drugs_on_main": 65,
+    "batch1_new_drugs": 25,
+    "projected_total_drugs_after_batch1": 90,
+    "target_program_coverage": 200,
+    "priority_categories_covered_in_batch1": 14,
+    "priority_categories_already_deep_on_main": [
+      "Anticoagulants and antiplatelets (10 canonical drugs on main; secondary agents queued for Batch 2)"
+    ],
+    "duplicates_excluded_vs_main": 0,
+    "rxnorm_in_verified": 25,
+    "dailymed_spl_verified_exact": 25,
+    "medlineplus_verified_exact_http_200": 25,
+    "boxed_warning_drugs_verified": 10,
+    "source_pending_fields": 0,
+    "proposed_new_systems": 2,
+    "proposed_new_targets": 19,
+    "proposed_new_classes": 21
+  },
+  "new_drug_ids": [
+    {
+      "id": "drug.amiodarone",
+      "rxnorm_rxcui": "703",
+      "priority_category": "Cardiovascular medications",
+      "has_boxed_warning": true,
+      "dailymed_setid": "51a88e8e-da02-4b97-9e7e-442fbffd908d"
+    },
+    {
+      "id": "drug.nitroglycerin",
+      "rxnorm_rxcui": "4917",
+      "priority_category": "Cardiovascular medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "e4642ae0-6a42-4a49-b6d9-d292a0294c77"
+    },
+    {
+      "id": "drug.hydralazine",
+      "rxnorm_rxcui": "5470",
+      "priority_category": "Antihypertensives",
+      "has_boxed_warning": false,
+      "dailymed_setid": "2669b843-9337-78bb-e063-6394a90aba19"
+    },
+    {
+      "id": "drug.chlorthalidone",
+      "rxnorm_rxcui": "2409",
+      "priority_category": "Antihypertensives",
+      "has_boxed_warning": false,
+      "dailymed_setid": "648f005f-1eae-4718-bc3a-2587d706fae2"
+    },
+    {
+      "id": "drug.empagliflozin",
+      "rxnorm_rxcui": "1545653",
+      "priority_category": "Diabetes medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "5777b8a8-ada6-4950-8548-43a1de11f075"
+    },
+    {
+      "id": "drug.glipizide",
+      "rxnorm_rxcui": "4821",
+      "priority_category": "Diabetes medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "4995328f-287c-4d4a-9b5f-9d354cc530fb"
+    },
+    {
+      "id": "drug.insulin_lispro",
+      "rxnorm_rxcui": "86009",
+      "priority_category": "Diabetes medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "2be14cbb-197a-4da8-82c8-2443594e7f6f"
+    },
+    {
+      "id": "drug.methimazole",
+      "rxnorm_rxcui": "6835",
+      "priority_category": "Thyroid medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "f69edfa9-0efb-4fe8-aeab-50f7baeebb6a"
+    },
+    {
+      "id": "drug.duloxetine",
+      "rxnorm_rxcui": "72625",
+      "priority_category": "Psychiatric medications",
+      "has_boxed_warning": true,
+      "dailymed_setid": "ac903bda-76af-4aba-9c8a-ebf7066e05ee"
+    },
+    {
+      "id": "drug.bupropion",
+      "rxnorm_rxcui": "42347",
+      "priority_category": "Psychiatric medications",
+      "has_boxed_warning": true,
+      "dailymed_setid": "0abd64f7-5142-48f6-a487-3f5bdc3400de"
+    },
+    {
+      "id": "drug.lithium",
+      "rxnorm_rxcui": "6448",
+      "priority_category": "Psychiatric medications",
+      "has_boxed_warning": true,
+      "dailymed_setid": "266b92c5-867a-d024-e063-6394a90a3875"
+    },
+    {
+      "id": "drug.levetiracetam",
+      "rxnorm_rxcui": "114477",
+      "priority_category": "Neurological medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "2471ee03-d747-4113-86d0-1aa93c8f3eba"
+    },
+    {
+      "id": "drug.sumatriptan",
+      "rxnorm_rxcui": "37418",
+      "priority_category": "Neurological medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "1bf70380-8272-4c0d-8841-d39ef2772351"
+    },
+    {
+      "id": "drug.meloxicam",
+      "rxnorm_rxcui": "41493",
+      "priority_category": "Analgesics and NSAIDs",
+      "has_boxed_warning": true,
+      "dailymed_setid": "26a727d3-677e-356a-e063-6394a90ab03c"
+    },
+    {
+      "id": "drug.tramadol",
+      "rxnorm_rxcui": "10689",
+      "priority_category": "Analgesics and NSAIDs",
+      "has_boxed_warning": true,
+      "dailymed_setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2"
+    },
+    {
+      "id": "drug.dexamethasone",
+      "rxnorm_rxcui": "3264",
+      "priority_category": "Corticosteroids",
+      "has_boxed_warning": false,
+      "dailymed_setid": "2ceb3a01-f5bb-4538-b5c1-cea400901d02"
+    },
+    {
+      "id": "drug.amoxicillin",
+      "rxnorm_rxcui": "723",
+      "priority_category": "Antibiotics",
+      "has_boxed_warning": false,
+      "dailymed_setid": "66404ced-5ef4-4a31-9276-8c6f86add61c"
+    },
+    {
+      "id": "drug.azithromycin",
+      "rxnorm_rxcui": "18631",
+      "priority_category": "Antibiotics",
+      "has_boxed_warning": false,
+      "dailymed_setid": "333ffe63-aaeb-4dff-b595-1c11209189a6"
+    },
+    {
+      "id": "drug.ciprofloxacin",
+      "rxnorm_rxcui": "2551",
+      "priority_category": "Antibiotics",
+      "has_boxed_warning": true,
+      "dailymed_setid": "5bb4a02e-d5ce-7132-e063-6394a90a3010"
+    },
+    {
+      "id": "drug.famotidine",
+      "rxnorm_rxcui": "4278",
+      "priority_category": "Gastrointestinal medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "8b14743e-5910-435f-836e-ac56f55d5cf3"
+    },
+    {
+      "id": "drug.fluticasone_propionate",
+      "rxnorm_rxcui": "41126",
+      "priority_category": "Respiratory medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "531fac72-94c4-44e1-a40e-3719823e670e"
+    },
+    {
+      "id": "drug.montelukast",
+      "rxnorm_rxcui": "88249",
+      "priority_category": "Respiratory medications",
+      "has_boxed_warning": true,
+      "dailymed_setid": "1ee9f233-1406-4c70-a9b0-e7432bff165e"
+    },
+    {
+      "id": "drug.tamoxifen",
+      "rxnorm_rxcui": "10324",
+      "priority_category": "Hormonal medications",
+      "has_boxed_warning": true,
+      "dailymed_setid": "9b8a4211-120f-4981-ad69-928accb97637"
+    },
+    {
+      "id": "drug.methotrexate",
+      "rxnorm_rxcui": "6851",
+      "priority_category": "Immunosuppressants",
+      "has_boxed_warning": true,
+      "dailymed_setid": "6f14ced9-c16b-905a-e053-2a91aa0a031e"
+    },
+    {
+      "id": "drug.filgrastim",
+      "rxnorm_rxcui": "68442",
+      "priority_category": "Oncology supportive medications",
+      "has_boxed_warning": false,
+      "dailymed_setid": "97cc73cc-b5b7-458a-a933-77b00523e193"
+    }
+  ],
+  "files": [
+    "data/staging/package12/pharmacology_expansion_batch1_25.json",
+    "data/staging/package12/new_taxonomy_candidates_for_claude.json",
+    "data/staging/package12/run_p12_batch1_tests.mjs",
+    "data/staging/package12/master_manifest.json"
+  ],
+  "file_sha256": {
+    "pharmacology_expansion_batch1_25.json": "235c9c4519d63dd7b54035baad5db968810f7ed044c5b7376221e580b69aae34",
+    "new_taxonomy_candidates_for_claude.json": "3d6259636ec3bccad9129e316544c524ec83edbad47adf435a7f802ae9c57ce8",
+    "run_p12_batch1_tests.mjs": "88a9eb6bc656c871f0cb179f3c7df7433572b48180f54ca298b478f88e05081b"
+  },
+  "verification_command": "node data/staging/package12/run_p12_batch1_tests.mjs",
+  "claude_integration_notes": [
+    "Review proposed L1/L2/L3 additions in new_taxonomy_candidates_for_claude.json before appending Batch 1 cards to data/pharmacology/drugs.json.",
+    "All 25 RxCUIs are verified base IN (ingredient) concepts with zero overlap against the 65 canonical drugs on main.",
+    "All 25 DailyMed SPLs and 25 MedlinePlus patient drug pages were live-verified on 2026-12-16; all 10 FDA Boxed Warnings match live LOINC 34066-1 sections.",
+    "All records remain review_status=draft and verification_status=machine_metadata_verified pending SOL & Claude clinical sign-off."
+  ]
+}
