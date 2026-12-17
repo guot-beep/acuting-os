@@ -1,8 +1,16 @@
 # AI TEAM HANDOFF — Claude · Codex · SOL 共同工作依據
 
 > **這份是「現況表」,不是歷史紀錄。** 每個 AI 開工前讀、收工時改自己那一段,改完跟著自己的 commit 一起推。
-> 歷史細節在 `PROJECT_LOG.md`(新的在上)。舊的單向交接檔(`AI_WORK_HANDOFF.md` Claude→SOL、`CODEX_HANDOFF.md`、
-> `ANTIGRAVITY_HANDOFF.md`)保留為歷史,不再更新。規則正本仍是 `docs/AI_CONSTITUTION.md` + 各卡片模板;本檔不新增規則。
+> **四份文件各管一件事(2026-12-16 Ting 裁定,正本在憲法 §一):**
+>
+> | 檔案 | 管什麼 |
+> |---|---|
+> | `docs/AI_CONSTITUTION.md` | 規則,最高 |
+> | 本檔 | 團隊現況、跨 AI 交接 |
+> | `docs/ANTIGRAVITY_HANDOFF.md` | Antigravity 的派工單與驗收狀態(最上方有索引表) |
+> | `PROJECT_LOG.md` | 歷史 |
+>
+> 一件任務的完整內容只寫一處,其他地方放一行連結。`AI_WORK_HANDOFF.md`、`CODEX_HANDOFF.md`、`CODEX_TASK_QUEUE.md` 是歷史,不再更新。本檔不新增規則。
 >
 > 建立:2026-12-02(Ting「TEAM UPDATE — Codex Rejoins AcuTing OS」)。**repo 是公開的:本檔不寫病人姓名、代號、主訴或任何可識別資訊。**
 
@@ -18,6 +26,49 @@
 | 線上 | https://acuting-os.guotingru.workers.dev(Cloudflare Workers,推 main 自動部署) | `curl -s <站>/js/cloud-mirror.js \| grep -c makeMirror` |
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
+
+## 2026-12-16 Claude:Orchestrator v1 — 交付驗收改由唯讀子代理做(Ting 核准第 1、2 步)
+
+**給所有 AI**:你推的 `claude/` `codex/` `antigravity/` 分支會被自動列出並檢查範圍。判準就是憲法 §一,沒有新規則:
+- `node scripts/check-delivery-scope.js <你的分支>` 自己先跑一次。**HARD** = 越界或紅線(內容線碰 UI/scripts、Codex 碰 `src/**`/`js/cloud-mirror.js`、
+  PROJECT_LOG 有刪行、`data/**` 整檔刪、curriculum)→ 要 Ting 裁定;**SOFT** = 不是你那條線平常的路徑,在本檔或 ANTIGRAVITY_HANDOFF 寫理由。
+  研究包放 `data/staging/**` 不算越界。合併 commit 的衝突解法帶進的檔也會被標出來(落地會換掉 main 上的版本)。
+- 退回時修正單寫在:Antigravity → `ANTIGRAVITY_HANDOFF.md` 你那個 Package;Codex → 本檔頂端「給 Codex」;SOL → Ting 轉貼。
+- 工具:`.claude/agents/acuting-{github-monitor,quality-auditor,task-manager}.md`(唯讀,守門 `.claude/hooks/readonly-guard.js`)、
+  `.claude/skills/acuting-intake`(撿交付 → 判定 → ≤15 行中英日報)。落地仍要 Ting 說「落地」,排程不自己推 main。
+
+## 2026-12-16 Claude:Package 06 驗收 + 症狀卡 30 張 → 完整內容在 [ANTIGRAVITY_HANDOFF.md 派工索引](ANTIGRAVITY_HANDOFF.md#派工索引)
+
+一行摘要:B/C/D 三軌已落庫(病症 508 → 511);A 軌只取方劑考綱標記修正(22 首錯標 ★、10 首漏標);A/E 其餘留在 staging。
+另外新增症狀卡 30 張(124 → 154)。修了一個 bug:病症卡上 369 個症狀 chip 原本只印英文。
+
+## 給 Codex(12/19 回來):UI/UX 任務與資料契約
+
+**範圍:畫面是你的。資料與判斷規則是 Claude 的。** 下面每一項先列「已有的資料」(可以直接讀),再列「還沒有的」(不要自己補,先回報)。
+Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是修 bug:症狀卡雙語、`ENTITY_NAMES` 優先讀 records。
+
+| # | 任務 | 已有的資料(可直接讀) | 還沒有 / 要先問 |
+|---|---|---|---|
+| 1 | **Knowledge Information Architecture V3** | 入口 `#ws/formula·herb·pharm·symptom·condition·comparison·acu·channels·learn`;各卡渲染都在 `js/knowledge.js`。搜尋已是單一純函式:身分欄先比,內文欄後比 | repo 裡**沒有 IA V3 規格文件**。請先寫一頁提案(入口、層級、各頁回答什麼問題),Ting 確認後再動手 |
+| 2 | **Symptoms 與 Pattern Comparisons 分類樹與關聯視覺化** | `data/config/symptom_taxonomy.json` 13 類,154/154 張症狀卡有 `taxonomy_ids`。鑑別 `differentiation[].points_to` 指向 `pattern.*`(保證解析得到)。病症卡 `sign_symptom_ids` 共 369 條連到 152 張病症卡。`data/knowledge/comparisons.json` 43 張(comparison 11、formula_comparison 32) | 32 張 formula_comparison 依 COMPARISON 模板 §0 是 owner-only 骨架,**格子不能由 AI 填**。關聯圖只畫資料裡有的邊,不要推論 |
+| 3 | **SWCS 1–3、Board Exam 知識標記與學習入口** | 方劑 `on_board_list` 對齊 CH Appendix C 181 方,閘門 `validate-formula-board-list`。理學檢查 50 張(SWCS2 lab)。`data/exams/ncbahm_bio_2026.json`(BIO 考綱權重與 17 類)。P06 Track A sidecar 有 exam/drug/condition/pattern 對 BIO·ACPL·FOM 的節點對照,1719 個 locator 都在考綱正本找得到 | Track A 在分支 `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` 的 `data/staging/package06/`,沒有合進 main(引用了 7 個退役 id)。**渲染端不准讀 staging**。正式欄位要等 Claude 定 `board_tags` 契約(下一階段第 1 項)。中藥考綱標記只有 48/296 味,也排在下一階段 |
+| 4 | **Clinical Learning Layer** | 契約 `docs/CLINICAL_RECORD_CONTRACT.md` §5,模組 `js/case-learning.js`(含 lesson、unresolvedRefs),已進保護名單 | 交接匯入閘門**照舊擋 learning**:要先用一位病人跑完編輯往返才開。AI 推論永遠不進醫師紀錄欄位 |
+| 5 | **病例介面簡化與中英文呈現** | D39 正式 UI `ef2183fd`。病例資料六類來源分開放(契約 §2) | 簡化可以動版面,但**不能合併來源類別**:原始紀錄、AI 分析、督導教學要一眼分得出來 |
+
+**共通的坑(全部踩過):**
+- `A || B`、`LABEL[x] || fieldOf(x)` 這類寫法,查不到時都會靜默印出欄位名或美化過的 slug。新加的 fallback 要在註解寫明「查不到時使用者看到什麼」。
+- 量資料要量 `data/generated/`,不要量 `data/**.json`。
+- 動 `js/**` 的 commit 訊息要寫「修 bug」或「凍結例外(Ting 原話)」。
+
+## 下一階段任務清單(2026-12-16 Claude 排;依「實際學習效益 / 管理成本」排序)
+
+1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 180/181(缺卡 1:蠲痹湯),CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期待做:ACPL Appendix A(副本兩欄抽成一行)、BIO 附錄、Track A domain 對照(先改指 7 個退役 id)。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
+2. **Claude**:中藥考綱標記補齊。Appendix A 有 296 味對得上 repo,但目前只有 48 味標了 `ncbahm_2026_official`。做法沿用方劑那支解析器加閘門。
+3. **Claude**:桂枝加龍骨牡蠣湯 ✅ 已上線(課件 p.4 全欄有來源)。**蠲痹湯待 Ting 裁定**:考綱指《醫學心悟》版(American Dragon 頁有組成、劑量範圍、舌脈、禁忌),但沒有任何來源標君臣佐使,加進去會讓 formula_correctness 棘輪 3→4(no-chief)。課件、CloudTCM、臺灣中藥典教的是另一首同名七味方(《楊氏家藏方》系),不可混用。卡片草稿在 Claude 的 scratchpad `add-two-formulas.js jbt`,核准後一行就能落地。順序提醒:改資料後先跑 `build-board-tags.js` 再跑 `build-data.js`,反了 bundle 會舊。
+4. **Ting 核**:30 張新症狀卡是 draft。需要裁定的有兩件:咳嗽卡的別名「咳痰」要不要移到新的咳痰卡;便秘卡的別名「大便乾結」要不要移到大便乾硬卡。
+5. **Codex(12/19 起)**:上表 1 → 2 → 5;3 等契約定好再做。
+6. **Antigravity**:P07 / P07 Batch 2 / P08 三支分支自稱有授權,main 沒有派工單,等 Ting 確認。確認後由 Claude 在 ANTIGRAVITY_HANDOFF 補登。
+7. **舊帳**:20 張理學檢查從症狀走不到(掛在沒有 `sign_symptom_ids` 的病症上);9 則舊封存理由仍含欄位名;舊卡「膝痛」的安全來源印出 repo 路徑。
 
 ## 2026-12-16 Claude:Package 05 整合(Ting 指示「審核最新三條成果分支 … 合併及部署」)
 
@@ -42,6 +93,13 @@
 - 新增安全審查區塊:本症特有紅旗(118 張)+ 共用安全規則 `safety_flags` 的中英標籤(95 張)+ 沒有特有紅旗時照實寫審查結論
   (查過沒有 3、共用涵蓋 1、尚未審查 2 —— 後者寫明「不代表沒有紅旗」)。之前這些全部沒上畫面。
 - 別名(`aliases_zh/en`)顯示並進搜尋。樣式歡迎照 Ocean Flow 重做;**判斷(何時配對、審查結論怎麼寫)請不要改**。
+
+## 2026-12-16 Claude:研究包整合引擎(knowledge-ingest v1)
+
+研究包進正式庫改走一支引擎 `scripts/knowledge-ingest.js`(契約 [`KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md)),不再一包一支 apply-*.js。
+逐條判定 ready / already_applied / needs_approval / blocked;核准只認 `data/ingest/approvals/`;高風險要 SOL + 臨床安全、加深/修正要 Ting;
+同一包已核准的先上,其他隔離;稽核檔可回滾。審核佇列 `data/ingest/review_queue.json`(P06–P14,11 列)。**這次沒有寫任何 canonical 資料。**
+Antigravity 交件格式見 ANTIGRAVITY_HANDOFF;Codex 之後要做審核佇列畫面時,讀這個 JSON 即可(UI freeze,這次不碰畫面)。
 
 ## 2026-12-16 Claude:學習層開放寫入前的準備(保護、值得學、知識缺口、收據)
 

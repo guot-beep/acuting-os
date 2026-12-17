@@ -298,7 +298,13 @@
   const ENTITY_NAMES = (() => {
     const map = new Map();
     const add = (list) => {
-      const arr = Array.isArray(list) ? list : (list && Object.values(list).find(Array.isArray)) || [];
+      /* 2026-12-16 修 bug:原本取「物件裡第一個陣列」。K.symptoms 的第一個陣列是 policy
+         (7 句政策文字),所以 154 張症狀卡從沒進這張表 —— 病症卡上 369 個症狀 chip
+         全部走下面 entityLabel 的美化 fallback,只印英文 slug(sym.neck_pain →「Neck pain」)。
+         有 records 一律先用 records。 */
+      const arr = Array.isArray(list) ? list
+        : (list && Array.isArray(list.records)) ? list.records
+        : (list && Object.values(list).find(Array.isArray)) || [];
       arr.forEach((r) => { if (r && r.id) map.set(r.id, r); });
     };
     if (K) {
