@@ -72,8 +72,8 @@
       "section": "Section E (Tasks C & D Hardened)",
       "title": "Hardened Candidate Data Contract (Split Module/Selection) & 10 Synthetic Non-PHI Acceptance Tests",
       "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
-      "bytes": 60388,
-      "sha256": "0b32cfd7c14fbe1ba2c28a24e123a29f8c713cb319b0332f3f8ec235660022b5",
+      "bytes": 89836,
+      "sha256": "991418bb695b76e2cb707ab3b1aae96dc65efa9bcce1992360f33cb6a021a4dc",
       "metrics": {
         "split_schemas_proposed": 3,
         "sol_round2_items_addressed": "8/8",
@@ -285,5 +285,14 @@
         "section": "schema_1_reusable_education_module"
       }
     ]
-  }
+  },
+  "revision": "Rev 4 (SOL Independent Review 10-Defect Hardening)",
+  "synced_with_origin_main": "74ac3603",
+  "rev4_updated_at": "2026-12-16",
+  "rev4_synthetic_scenarios": "22/22 (14 preserved Rev 3 + 8 new Rev 4 negative controls)",
+  "unmeasured_items": [
+    "Live UI / AVS runtime rendering (SYN_AT_10 verifies pre-written bilingual fixture schema/hygiene ONLY — live renderer UNMEASURED)",
+    "GitHub Actions remote CI (pending Draft PR)",
+    "Human clinical sign-off by SOL/Ting and Claude schema approval"
+  ]
 }

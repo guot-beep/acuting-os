@@ -26,21 +26,43 @@
     "independent_language_and_locale_extensibility": "`patient_preferred_language` is strictly independent of `app_display_language` and never inferred from ethnicity, surname, appearance, or national origin (P08_GOV_06). Extended BCP-47 locales (`ko`, `ja`, `es`, etc.) require explicit `translation_status === 'clinically_reviewed'` before automatic patient-facing rendering; unreviewed locales MUST fail closed (`LOCALE_OVERLAY_UNREVIEWED_BLOCKED`) rather than silently emitting unreviewed machine translation or Chinese fallback."
   },
   "privacy_and_access_governance_spec": {
-    "decision_alignment": ["DECISIONS.md D1", "DECISIONS.md D4", "DECISIONS.md D5", "DECISIONS.md D6", "DECISIONS.md D7", "DECISIONS.md D38", "DECISIONS.md D39"],
+    "decision_alignment": [
+      "DECISIONS.md D1",
+      "DECISIONS.md D4",
+      "DECISIONS.md D5",
+      "DECISIONS.md D6",
+      "DECISIONS.md D7",
+      "DECISIONS.md D38",
+      "DECISIONS.md D39"
+    ],
     "patient_identifier_policy": {
       "production_patient_code_regex": "^P-\\d{4}-\\d{3,}$",
       "synthetic_test_patient_code_regex": "^SYN_\\d+[A-Z]?$",
       "namespace_collision_prevention": "Synthetic test codes MUST start with `SYN_` and are rejected by production clinical endpoints; real patient codes (`P-YYYY-NNN`) are strictly forbidden in public git repositories.",
-      "prohibited_phi_in_structured_and_free_text": ["full_name", "initials_encoded_in_id", "full_dob", "phone", "email", "street_address", "mrn", "employer_or_school_name"]
+      "prohibited_phi_in_structured_and_free_text": [
+        "full_name",
+        "initials_encoded_in_id",
+        "full_dob",
+        "phone",
+        "email",
+        "street_address",
+        "mrn",
+        "employer_or_school_name"
+      ]
     },
     "storage_layer_isolation": {
       "public_git_knowledge_layer": {
-        "entities": ["EducationModule"],
+        "entities": [
+          "EducationModule"
+        ],
         "allowed_path_when_approved": "data/patient_education/** (pending Claude ratification)",
         "phi_allowed": false
       },
       "private_clinical_d1_layer": {
-        "entities": ["PatientEducationSelectionRecord", "PatientEducationFollowUpRecord"],
+        "entities": [
+          "PatientEducationSelectionRecord",
+          "PatientEducationFollowUpRecord"
+        ],
         "storage_mechanism": "Passcode-protected Cloudflare D1 (`/__clinical/*` in `src/clinical-handler.mjs`) / gitignored local SQLite per D7 & D39",
         "protected_key_rules": "Mandatory `If-Match` optimistic concurrency header, hard prohibition on `DELETE` (retire via `status='superseded'` / `deprecated` per D6), and zero patient text leaked into sync receipts or logs (per Claude learning-receipt SENTINEL invariant)."
       }
@@ -67,22 +89,58 @@
     ]
   },
   "localization_extensibility_contract": {
-    "tier1_baseline_locales": ["en", "zh-Hant"],
+    "tier1_baseline_locales": [
+      "en",
+      "zh-Hant"
+    ],
     "reserved_bcp47_extension_locales": [
-      { "bcp47": "ko", "display_name": "Korean (한국어)", "status": "RESERVED_EXTENSION_SLOT", "script_check_regex": "[\\uac00-\\ud7af]" },
-      { "bcp47": "ja", "display_name": "Japanese (日本語)", "status": "RESERVED_EXTENSION_SLOT", "script_check_regex": "[\\u3040-\\u30ff\\u4e00-\\u9fff]" },
-      { "bcp47": "es", "display_name": "Spanish (Español)", "status": "RESERVED_EXTENSION_SLOT", "script_check_regex": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]" }
+      {
+        "bcp47": "ko",
+        "display_name": "Korean (한국어)",
+        "status": "RESERVED_EXTENSION_SLOT",
+        "script_check_regex": "[\\uac00-\\ud7af]"
+      },
+      {
+        "bcp47": "ja",
+        "display_name": "Japanese (日本語)",
+        "status": "RESERVED_EXTENSION_SLOT",
+        "script_check_regex": "[\\u3040-\\u30ff\\u4e00-\\u9fff]"
+      },
+      {
+        "bcp47": "es",
+        "display_name": "Spanish (Español)",
+        "status": "RESERVED_EXTENSION_SLOT",
+        "script_check_regex": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]"
+      }
     ],
     "overlay_object_schema": {
       "field_name": "localized_overlays",
       "key_format": "Standard BCP-47 tag (e.g. 'ko', 'ja', 'es')",
       "per_locale_required_fields": [
-        { "name": "translation_status", "type": "untranslated | draft_translation | clinically_reviewed | needs_recheck" },
-        { "name": "clinical_translator", "type": "string|null" },
-        { "name": "reviewed_at", "type": "ISO-8601 UTC timestamp|null" },
-        { "name": "source_content_version", "type": "semver string matching parent module content_version" },
-        { "name": "patient_facing_overlay", "type": "object matching patient_facing_layer keys (null when untranslated)" },
-        { "name": "defined_red_flags_overlay", "type": "array matching defined_red_flags IDs 1:1 (null when untranslated)" }
+        {
+          "name": "translation_status",
+          "type": "untranslated | draft_translation | clinically_reviewed | needs_recheck"
+        },
+        {
+          "name": "clinical_translator",
+          "type": "string|null"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "ISO-8601 UTC timestamp|null"
+        },
+        {
+          "name": "source_content_version",
+          "type": "semver string matching parent module content_version"
+        },
+        {
+          "name": "patient_facing_overlay",
+          "type": "object matching patient_facing_layer keys (null when untranslated)"
+        },
+        {
+          "name": "defined_red_flags_overlay",
+          "type": "array matching defined_red_flags IDs 1:1 (null when untranslated)"
+        }
       ]
     },
     "fail_closed_locale_policy": "If `patient_preferred_language` requests a reserved locale (e.g. 'ko', 'ja', 'es') and that module's `localized_overlays[locale]` is missing, `translation_status !== 'clinically_reviewed'`, OR `source_content_version !== module.governance_metadata.content_version`, automatic patient-facing selection MUST fail closed (`LOCALE_OVERLAY_UNREVIEWED_BLOCKED`). Runtime MUST NEVER emit unreviewed machine translation or silently substitute Traditional Chinese for a non-Chinese patient."
@@ -93,28 +151,78 @@
       "storage_layer": "Public/static knowledge repository (zero PHI; D1 immutable ID)",
       "proposed_id_format": "edu.<domain_slug>.<topic_slug>.<module_slug>",
       "required_sections": {
-        "core_identity": ["id", "condition_refs", "domain", "evidence_layer", "auto_selectable", "required_known_safety_fields", "applicability", "exclusions", "comorbidity_constraints", "medication_constraints"],
+        "core_identity": [
+          "id",
+          "condition_refs",
+          "domain",
+          "evidence_layer",
+          "auto_selectable",
+          "required_known_safety_fields",
+          "applicability",
+          "exclusions",
+          "comorbidity_constraints",
+          "medication_constraints"
+        ],
         "patient_facing_layer": {
           "description": "Plain-language, low-jargon guidance rendered to patients (ZERO raw PMIDs, guideline grading jargon, or professional-only diagnostic criteria).",
           "fields": [
-            { "name": "patient_stated_goals_prompt_en", "type": "string" },
-            { "name": "patient_stated_goals_prompt_zh", "type": "string" },
-            { "name": "atomic_actions", "type": "object[] (each with atomic_action_id, plain_action_en, plain_action_zh, plain_frequency_en, plain_frequency_zh, when_to_stop_en, when_to_stop_zh, cultural_adaptation_prompt_en, cultural_adaptation_prompt_zh, evidence_layer, source_status, required_known_safety_fields, blocked_by_tags, claim_ids)" },
-            { "name": "defined_red_flags", "type": "object[] (static precautionary triggers with red_flag_id, trigger_en, trigger_zh, escalation_level, plain_action_en, plain_action_zh, claim_id — NEVER triggers emergency_override by itself)" },
-            { "name": "teach_back_prompt", "type": "object (prompt_en, prompt_zh)" }
+            {
+              "name": "patient_stated_goals_prompt_en",
+              "type": "string"
+            },
+            {
+              "name": "patient_stated_goals_prompt_zh",
+              "type": "string"
+            },
+            {
+              "name": "atomic_actions",
+              "type": "object[] (each with atomic_action_id, plain_action_en, plain_action_zh, plain_frequency_en, plain_frequency_zh, when_to_stop_en, when_to_stop_zh, cultural_adaptation_prompt_en, cultural_adaptation_prompt_zh, evidence_layer, source_status, required_known_safety_fields, blocked_by_tags, claim_ids)"
+            },
+            {
+              "name": "defined_red_flags",
+              "type": "object[] (static precautionary triggers with red_flag_id, trigger_en, trigger_zh, escalation_level, plain_action_en, plain_action_zh, claim_id — NEVER triggers emergency_override by itself)"
+            },
+            {
+              "name": "teach_back_prompt",
+              "type": "object (prompt_en, prompt_zh)"
+            }
           ]
         },
         "clinical_evidence_layer": {
           "description": "Clinician-only evidence and audit layer (NEVER auto-dumped to patient handouts).",
           "fields": [
-            { "name": "clinical_rationale_en", "type": "string" },
-            { "name": "clinical_rationale_zh", "type": "string" },
-            { "name": "professional_diagnostic_notes_en", "type": "string|null" },
-            { "name": "professional_diagnostic_notes_zh", "type": "string|null" },
-            { "name": "uncertainty_en", "type": "string" },
-            { "name": "uncertainty_zh", "type": "string" },
-            { "name": "evidence_refs", "type": "object[]" },
-            { "name": "claim_evidence_map", "type": "object[]" }
+            {
+              "name": "clinical_rationale_en",
+              "type": "string"
+            },
+            {
+              "name": "clinical_rationale_zh",
+              "type": "string"
+            },
+            {
+              "name": "professional_diagnostic_notes_en",
+              "type": "string|null"
+            },
+            {
+              "name": "professional_diagnostic_notes_zh",
+              "type": "string|null"
+            },
+            {
+              "name": "uncertainty_en",
+              "type": "string"
+            },
+            {
+              "name": "uncertainty_zh",
+              "type": "string"
+            },
+            {
+              "name": "evidence_refs",
+              "type": "object[]"
+            },
+            {
+              "name": "claim_evidence_map",
+              "type": "object[]"
+            }
           ]
         },
         "localized_overlays": {
@@ -122,12 +230,30 @@
         },
         "governance_metadata": {
           "fields": [
-            { "name": "content_version", "type": "semver string" },
-            { "name": "review_status", "type": "draft | REVIEW_ONLY | clinician_approved | needs_recheck | deprecated" },
-            { "name": "clinical_reviewer", "type": "string|null" },
-            { "name": "approved_at", "type": "ISO-8601 UTC|null" },
-            { "name": "review_due_at", "type": "YYYY-MM-DD (hard expiration gate)" },
-            { "name": "change_summary", "type": "string" }
+            {
+              "name": "content_version",
+              "type": "semver string"
+            },
+            {
+              "name": "review_status",
+              "type": "draft | REVIEW_ONLY | clinician_approved | needs_recheck | deprecated"
+            },
+            {
+              "name": "clinical_reviewer",
+              "type": "string|null"
+            },
+            {
+              "name": "approved_at",
+              "type": "ISO-8601 UTC|null"
+            },
+            {
+              "name": "review_due_at",
+              "type": "YYYY-MM-DD (hard expiration gate)"
+            },
+            {
+              "name": "change_summary",
+              "type": "string"
+            }
           ]
         }
       }
@@ -136,75 +262,198 @@
       "entity_name": "PatientEducationSelectionRecord",
       "storage_layer": "Private clinical D1 / AVS runtime layer ONLY (D4/D7/D39; NEVER in public git)",
       "required_fields": [
-        { "name": "selection_id", "type": "string" },
-        { "name": "patient_code", "type": "string (^P-\\d{4}-\\d{3,}$ in prod; ^SYN_\\d+$ in tests)" },
-        { "name": "visit_ref", "type": "string" },
-        { "name": "evaluation_date", "type": "YYYY-MM-DD (used to enforce review_due_at expiration gate)" },
-        { "name": "app_display_language", "type": "en | zh-Hant | bilingual" },
-        { "name": "patient_preferred_language", "type": "en | zh-Hant | bilingual | ko | ja | es (strictly independent of app_display_language)" },
-        { "name": "patient_safety_context", "type": "tri-state safety context object" },
-        { "name": "active_red_flags", "type": "object[] (patient-present visit triggers: red_flag_id, escalation_level, source_scenario_id — ONLY emergency entries here trigger emergency_override_active)" },
-        { "name": "emergency_override_active", "type": "boolean (derived strictly from active_red_flags, NEVER from module defined_red_flags)" },
-        { "name": "selected_module_refs", "type": "string[]" },
-        { "name": "final_atomic_core_actions", "type": "string[] (length 0..3 inclusive; 0 mandatory under emergency override or complete fail-closed block)" },
-        { "name": "blocked_actions_log", "type": "object[]" },
-        { "name": "mandatory_safety_instructions", "type": "string[] (from active_red_flags + matched module defined_red_flags; EXCLUDED from 0..3 cap)" },
-        { "name": "teach_back_documented", "type": "boolean" },
-        { "name": "selected_by_clinician", "type": "string" },
-        { "name": "selected_at", "type": "ISO-8601 UTC" }
+        {
+          "name": "selection_id",
+          "type": "string"
+        },
+        {
+          "name": "patient_code",
+          "type": "string (^P-\\d{4}-\\d{3,}$ in prod; ^SYN_\\d+$ in tests)"
+        },
+        {
+          "name": "visit_ref",
+          "type": "string"
+        },
+        {
+          "name": "evaluation_date",
+          "type": "YYYY-MM-DD (used to enforce review_due_at expiration gate)"
+        },
+        {
+          "name": "app_display_language",
+          "type": "en | zh-Hant | bilingual"
+        },
+        {
+          "name": "patient_preferred_language",
+          "type": "en | zh-Hant | bilingual | ko | ja | es (strictly independent of app_display_language)"
+        },
+        {
+          "name": "patient_safety_context",
+          "type": "tri-state safety context object"
+        },
+        {
+          "name": "active_red_flags",
+          "type": "object[] (patient-present visit triggers: red_flag_id, escalation_level, source_scenario_id — ONLY emergency entries here trigger emergency_override_active)"
+        },
+        {
+          "name": "emergency_override_active",
+          "type": "boolean (derived strictly from active_red_flags, NEVER from module defined_red_flags)"
+        },
+        {
+          "name": "selected_module_refs",
+          "type": "string[]"
+        },
+        {
+          "name": "final_atomic_core_actions",
+          "type": "string[] (length 0..3 inclusive; 0 mandatory under emergency override or complete fail-closed block)"
+        },
+        {
+          "name": "blocked_actions_log",
+          "type": "object[]"
+        },
+        {
+          "name": "mandatory_safety_instructions",
+          "type": "string[] (from active_red_flags + matched module defined_red_flags; EXCLUDED from 0..3 cap)"
+        },
+        {
+          "name": "teach_back_documented",
+          "type": "boolean"
+        },
+        {
+          "name": "selected_by_clinician",
+          "type": "string"
+        },
+        {
+          "name": "selected_at",
+          "type": "ISO-8601 UTC"
+        }
       ]
     },
     "schema_3_patient_education_followup_record": {
       "entity_name": "PatientEducationFollowUpRecord",
       "storage_layer": "Private clinical D1 / AVS runtime layer ONLY (D4/D5/D7/D39; NEVER in public git)",
       "required_fields": [
-        { "name": "followup_id", "type": "string" },
-        { "name": "selection_ref", "type": "string (FK -> PatientEducationSelectionRecord.selection_id)" },
-        { "name": "patient_code", "type": "string (^P-\\d{4}-\\d{3,}$ in prod; ^SYN_\\d+$ in tests)" },
-        { "name": "followup_visit_ref", "type": "string" },
-        { "name": "recorded_at", "type": "ISO-8601 UTC" },
-        { "name": "recorded_by_clinician", "type": "string" },
+        {
+          "name": "followup_id",
+          "type": "string"
+        },
+        {
+          "name": "selection_ref",
+          "type": "string (FK -> PatientEducationSelectionRecord.selection_id)"
+        },
+        {
+          "name": "patient_code",
+          "type": "string (^P-\\d{4}-\\d{3,}$ in prod; ^SYN_\\d+$ in tests)"
+        },
+        {
+          "name": "followup_visit_ref",
+          "type": "string"
+        },
+        {
+          "name": "recorded_at",
+          "type": "ISO-8601 UTC"
+        },
+        {
+          "name": "recorded_by_clinician",
+          "type": "string"
+        },
         {
           "name": "adherence_tracking",
           "type": "object[]",
           "item_fields": [
-            { "name": "atomic_action_id", "type": "string" },
-            { "name": "adherence_status", "type": "followed_as_planned | partially_followed | not_started | stopped_due_to_barrier | stopped_due_to_adverse_event | unknown" },
-            { "name": "barrier_notes_en", "type": "string|null" },
-            { "name": "barrier_notes_zh", "type": "string|null" }
+            {
+              "name": "atomic_action_id",
+              "type": "string"
+            },
+            {
+              "name": "adherence_status",
+              "type": "followed_as_planned | partially_followed | not_started | stopped_due_to_barrier | stopped_due_to_adverse_event | unknown"
+            },
+            {
+              "name": "barrier_notes_en",
+              "type": "string|null"
+            },
+            {
+              "name": "barrier_notes_zh",
+              "type": "string|null"
+            }
           ]
         },
         {
           "name": "symptom_change_outcome",
           "type": "object (D5 structured outcome)",
           "fields": [
-            { "name": "global_impression", "type": "much_improved | somewhat_improved | no_change | somewhat_worse | much_worse | unknown" },
-            { "name": "metric_name", "type": "string|null (e.g. nocturnal_heartburn_days_per_week)" },
-            { "name": "baseline_value", "type": "number|null" },
-            { "name": "followup_value", "type": "number|null" },
-            { "name": "unit", "type": "string|null" }
+            {
+              "name": "global_impression",
+              "type": "much_improved | somewhat_improved | no_change | somewhat_worse | much_worse | unknown"
+            },
+            {
+              "name": "metric_name",
+              "type": "string|null (e.g. nocturnal_heartburn_days_per_week)"
+            },
+            {
+              "name": "baseline_value",
+              "type": "number|null"
+            },
+            {
+              "name": "followup_value",
+              "type": "number|null"
+            },
+            {
+              "name": "unit",
+              "type": "string|null"
+            }
           ]
         },
         {
           "name": "adverse_events_and_safety_signals",
           "type": "object",
           "fields": [
-            { "name": "adverse_event_present", "type": "known_absent | known_present | unknown" },
-            { "name": "severity", "type": "none | mild_self_limited | moderate_hold_action | severe_same_day | emergency_escalated" },
-            { "name": "affected_atomic_action_ids", "type": "string[]" },
-            { "name": "event_summary_en", "type": "string|null" },
-            { "name": "event_summary_zh", "type": "string|null" },
-            { "name": "escalation_action_taken", "type": "none | clinician_modified | same_day_referral | emergency_911_or_ed" }
+            {
+              "name": "adverse_event_present",
+              "type": "known_absent | known_present | unknown"
+            },
+            {
+              "name": "severity",
+              "type": "none | mild_self_limited | moderate_hold_action | severe_same_day | emergency_escalated"
+            },
+            {
+              "name": "affected_atomic_action_ids",
+              "type": "string[]"
+            },
+            {
+              "name": "event_summary_en",
+              "type": "string|null"
+            },
+            {
+              "name": "event_summary_zh",
+              "type": "string|null"
+            },
+            {
+              "name": "escalation_action_taken",
+              "type": "none | clinician_modified | same_day_referral | emergency_911_or_ed"
+            }
           ]
         },
         {
           "name": "next_visit_plan",
           "type": "object",
           "fields": [
-            { "name": "action_disposition", "type": "continue | modify_dose_or_adaptation | replace_action | discontinue_or_hold_pending_clinician_review | escalate_medical_referral" },
-            { "name": "auto_reissue_blocked", "type": "boolean (MUST be true if adverse_event severity >= moderate_hold_action)" },
-            { "name": "next_review_target_date", "type": "YYYY-MM-DD|null" },
-            { "name": "updated_teach_back_documented", "type": "boolean" }
+            {
+              "name": "action_disposition",
+              "type": "continue | modify_dose_or_adaptation | replace_action | discontinue_or_hold_pending_clinician_review | escalate_medical_referral"
+            },
+            {
+              "name": "auto_reissue_blocked",
+              "type": "boolean (MUST be true if adverse_event severity >= moderate_hold_action)"
+            },
+            {
+              "name": "next_review_target_date",
+              "type": "YYYY-MM-DD|null"
+            },
+            {
+              "name": "updated_teach_back_documented",
+              "type": "boolean"
+            }
           ]
         }
       ]
@@ -214,7 +463,9 @@
     "note": "Illustrative Rev 3 schema instances ONLY — zero real patient data, NOT approved patient handouts.",
     "reusable_module_example": {
       "id": "edu.diet_nutrition.gerd.evening_meal_and_position",
-      "condition_refs": ["cond.gerd"],
+      "condition_refs": [
+        "cond.gerd"
+      ],
       "domain": "diet_nutrition",
       "evidence_layer": "modern_biomedical",
       "auto_selectable": false,
@@ -224,18 +475,35 @@
         "medication_history_status"
       ],
       "applicability": {
-        "criteria_en": ["Adults with clinician-assessed typical GERD symptoms (heartburn/regurgitation), particularly nocturnal symptoms, without alarm features."],
-        "criteria_zh": ["經醫師評估為典型胃食道逆流（火燒心／反酸）且無警訊徵象之成人，尤以夜間症狀明顯者。"],
+        "criteria_en": [
+          "Adults with clinician-assessed typical GERD symptoms (heartburn/regurgitation), particularly nocturnal symptoms, without alarm features."
+        ],
+        "criteria_zh": [
+          "經醫師評估為典型胃食道逆流（火燒心／反酸）且無警訊徵象之成人，尤以夜間症狀明顯者。"
+        ],
         "applicable_population_en": "Non-pregnant adults with uncomplicated GERD symptoms; pregnant adults may use non-pharmacologic meal-timing and left-lateral elevation measures only after obstetric clinician review and exclusion of pregnancy-specific red flags.",
         "applicable_population_zh": "無併發症胃食道逆流之非懷孕成人；懷孕成人僅可於產科醫師評估並排除孕期特定紅旗後，採用非藥物之進食時間與左側抬高睡姿調整。"
       },
       "exclusions": {
-        "criteria_en": ["Dysphagia, odynophagia, GI bleeding, unexplained weight loss, or suspected cardiac chest pain (require medical/emergency workup first)."],
-        "criteria_zh": ["吞嚥困難、吞嚥疼痛、腸胃道出血、不明原因體重減輕或疑似心因性胸痛（須優先完成西醫或急診排除評估）。"],
-        "blocking_condition_tags": ["suspected_acs", "gi_bleeding", "dysphagia", "unable_to_swallow_liquids"]
+        "criteria_en": [
+          "Dysphagia, odynophagia, GI bleeding, unexplained weight loss, or suspected cardiac chest pain (require medical/emergency workup first)."
+        ],
+        "criteria_zh": [
+          "吞嚥困難、吞嚥疼痛、腸胃道出血、不明原因體重減輕或疑似心因性胸痛（須優先完成西醫或急診排除評估）。"
+        ],
+        "blocking_condition_tags": [
+          "suspected_acs",
+          "gi_bleeding",
+          "dysphagia",
+          "unable_to_swallow_liquids"
+        ]
       },
       "comorbidity_constraints": {
-        "constraint_tags": ["insulin_treated_diabetes", "pregnancy_gt_20w", "coronary_artery_disease"],
+        "constraint_tags": [
+          "insulin_treated_diabetes",
+          "pregnancy_gt_20w",
+          "coronary_artery_disease"
+        ],
         "items_en": [
           "Insulin-treated diabetes or nocturnal hypoglycemia risk: withhold/modify evening meal cutoff until prescriber confirms insulin timing so nocturnal hypoglycemia is prevented.",
           "Pregnancy (>20 weeks): avoid supine vena cava compression (favor left-lateral elevation) and verify all reflux medications with obstetric clinician."
@@ -246,10 +514,17 @@
         ]
       },
       "medication_constraints": {
-        "drug_ids": ["drug.omeprazole", "drug.pantoprazole"],
+        "drug_ids": [
+          "drug.omeprazole",
+          "drug.pantoprazole"
+        ],
         "requires_known_medication_history": true,
-        "items_en": ["PPIs (e.g., omeprazole, pantoprazole) are typically timed 30–60 minutes before a meal per prescriber/pharmacist directions; do not stop prescribed acid suppression without medical advice."],
-        "items_zh": ["質子幫浦抑制劑（如 omeprazole、pantoprazole）通常須依醫藥師指示於餐前 30–60 分鐘服用；切勿未經醫師同意自行停用處方抑酸藥。"]
+        "items_en": [
+          "PPIs (e.g., omeprazole, pantoprazole) are typically timed 30–60 minutes before a meal per prescriber/pharmacist directions; do not stop prescribed acid suppression without medical advice."
+        ],
+        "items_zh": [
+          "質子幫浦抑制劑（如 omeprazole、pantoprazole）通常須依醫藥師指示於餐前 30–60 分鐘服用；切勿未經醫師同意自行停用處方抑酸藥。"
+        ]
       },
       "patient_facing_layer": {
         "patient_stated_goals_prompt_en": "What evening meals or drinks do you usually enjoy, when do you eat before bed, and which symptom would you most like to ease first?",
@@ -267,9 +542,15 @@
             "cultural_adaptation_prompt_zh": "在病人既有家庭晚餐習慣內微調進食時間或份量，不一概禁止原本喜愛的主食。",
             "evidence_layer": "modern_biomedical",
             "source_status": "VERIFIED",
-            "required_known_safety_fields": ["insulin_or_hypoglycemia_risk_status"],
-            "blocked_by_tags": ["insulin_treated_diabetes_unverified_evening_regimen"],
-            "claim_ids": ["clm.gerd.01"]
+            "required_known_safety_fields": [
+              "insulin_or_hypoglycemia_risk_status"
+            ],
+            "blocked_by_tags": [
+              "insulin_treated_diabetes_unverified_evening_regimen"
+            ],
+            "claim_ids": [
+              "clm.gerd.01"
+            ]
           },
           {
             "atomic_action_id": "act.gerd.hob_elevation_left_lateral",
@@ -285,7 +566,9 @@
             "source_status": "VERIFIED",
             "required_known_safety_fields": [],
             "blocked_by_tags": [],
-            "claim_ids": ["clm.gerd.02"]
+            "claim_ids": [
+              "clm.gerd.02"
+            ]
           },
           {
             "atomic_action_id": "act.gerd.individualized_trigger_log",
@@ -301,7 +584,9 @@
             "source_status": "VERIFIED",
             "required_known_safety_fields": [],
             "blocked_by_tags": [],
-            "claim_ids": ["clm.gerd.03"]
+            "claim_ids": [
+              "clm.gerd.03"
+            ]
           }
         ],
         "defined_red_flags": [
@@ -351,17 +636,78 @@
           }
         ],
         "claim_evidence_map": [
-          { "claim_id": "clm.gerd.01", "target_type": "atomic_action", "target_id": "act.gerd.evening_meal_cutoff_2_3h", "evidence_ref_id": "ref.acg_gerd_2022", "section_locator": "Lifestyle Modifications: 2–3h pre-bed meal cutoff", "evidence_layer": "modern_biomedical", "source_status": "VERIFIED" },
-          { "claim_id": "clm.gerd.02", "target_type": "atomic_action", "target_id": "act.gerd.hob_elevation_left_lateral", "evidence_ref_id": "ref.acg_gerd_2022", "section_locator": "Lifestyle Modifications: Head-of-bed elevation & left lateral sleeping", "evidence_layer": "modern_biomedical", "source_status": "VERIFIED" },
-          { "claim_id": "clm.gerd.03", "target_type": "atomic_action", "target_id": "act.gerd.individualized_trigger_log", "evidence_ref_id": "ref.acg_gerd_2022", "section_locator": "Lifestyle Modifications: Individualized trigger identification", "evidence_layer": "modern_biomedical", "source_status": "VERIFIED" },
-          { "claim_id": "clm.gerd.rf_em", "target_type": "defined_red_flag", "target_id": "rf.gerd.cardiac_or_gi_bleed", "evidence_ref_id": "ref.acg_gerd_2022", "section_locator": "Alarm Symptoms (GI bleeding) & Cardiac Exclusion", "evidence_layer": "modern_biomedical", "source_status": "VERIFIED" },
-          { "claim_id": "clm.gerd.rf_sd", "target_type": "defined_red_flag", "target_id": "rf.gerd.dysphagia_weight_loss", "evidence_ref_id": "ref.acg_gerd_2022", "section_locator": "Endoscopy as First Test for Dysphagia/Weight Loss (PMC8754510 verbatim)", "evidence_layer": "modern_biomedical", "source_status": "VERIFIED" }
+          {
+            "claim_id": "clm.gerd.01",
+            "target_type": "atomic_action",
+            "target_id": "act.gerd.evening_meal_cutoff_2_3h",
+            "evidence_ref_id": "ref.acg_gerd_2022",
+            "section_locator": "Lifestyle Modifications: 2–3h pre-bed meal cutoff",
+            "evidence_layer": "modern_biomedical",
+            "source_status": "VERIFIED"
+          },
+          {
+            "claim_id": "clm.gerd.02",
+            "target_type": "atomic_action",
+            "target_id": "act.gerd.hob_elevation_left_lateral",
+            "evidence_ref_id": "ref.acg_gerd_2022",
+            "section_locator": "Lifestyle Modifications: Head-of-bed elevation & left lateral sleeping",
+            "evidence_layer": "modern_biomedical",
+            "source_status": "VERIFIED"
+          },
+          {
+            "claim_id": "clm.gerd.03",
+            "target_type": "atomic_action",
+            "target_id": "act.gerd.individualized_trigger_log",
+            "evidence_ref_id": "ref.acg_gerd_2022",
+            "section_locator": "Lifestyle Modifications: Individualized trigger identification",
+            "evidence_layer": "modern_biomedical",
+            "source_status": "VERIFIED"
+          },
+          {
+            "claim_id": "clm.gerd.rf_em",
+            "target_type": "defined_red_flag",
+            "target_id": "rf.gerd.cardiac_or_gi_bleed",
+            "evidence_ref_id": "ref.acg_gerd_2022",
+            "section_locator": "Alarm Symptoms (GI bleeding) & Cardiac Exclusion",
+            "evidence_layer": "modern_biomedical",
+            "source_status": "VERIFIED"
+          },
+          {
+            "claim_id": "clm.gerd.rf_sd",
+            "target_type": "defined_red_flag",
+            "target_id": "rf.gerd.dysphagia_weight_loss",
+            "evidence_ref_id": "ref.acg_gerd_2022",
+            "section_locator": "Endoscopy as First Test for Dysphagia/Weight Loss (PMC8754510 verbatim)",
+            "evidence_layer": "modern_biomedical",
+            "source_status": "VERIFIED"
+          }
         ]
       },
       "localized_overlays": {
-        "ko": { "translation_status": "untranslated", "clinical_translator": null, "reviewed_at": null, "source_content_version": "1.2.0", "patient_facing_overlay": null, "defined_red_flags_overlay": null },
-        "ja": { "translation_status": "untranslated", "clinical_translator": null, "reviewed_at": null, "source_content_version": "1.2.0", "patient_facing_overlay": null, "defined_red_flags_overlay": null },
-        "es": { "translation_status": "untranslated", "clinical_translator": null, "reviewed_at": null, "source_content_version": "1.2.0", "patient_facing_overlay": null, "defined_red_flags_overlay": null }
+        "ko": {
+          "translation_status": "untranslated",
+          "clinical_translator": null,
+          "reviewed_at": null,
+          "source_content_version": "1.2.0",
+          "patient_facing_overlay": null,
+          "defined_red_flags_overlay": null
+        },
+        "ja": {
+          "translation_status": "untranslated",
+          "clinical_translator": null,
+          "reviewed_at": null,
+          "source_content_version": "1.2.0",
+          "patient_facing_overlay": null,
+          "defined_red_flags_overlay": null
+        },
+        "es": {
+          "translation_status": "untranslated",
+          "clinical_translator": null,
+          "reviewed_at": null,
+          "source_content_version": "1.2.0",
+          "patient_facing_overlay": null,
+          "defined_red_flags_overlay": null
+        }
       },
       "governance_metadata": {
         "content_version": "1.2.0",
@@ -389,10 +735,18 @@
       },
       "active_red_flags": [],
       "emergency_override_active": false,
-      "selected_module_refs": ["edu.diet_nutrition.gerd.evening_meal_and_position"],
-      "final_atomic_core_actions": ["act.gerd.evening_meal_cutoff_2_3h", "act.gerd.hob_elevation_left_lateral"],
+      "selected_module_refs": [
+        "edu.diet_nutrition.gerd.evening_meal_and_position"
+      ],
+      "final_atomic_core_actions": [
+        "act.gerd.evening_meal_cutoff_2_3h",
+        "act.gerd.hob_elevation_left_lateral"
+      ],
       "blocked_actions_log": [],
-      "mandatory_safety_instructions": ["rf.gerd.cardiac_or_gi_bleed", "rf.gerd.dysphagia_weight_loss"],
+      "mandatory_safety_instructions": [
+        "rf.gerd.cardiac_or_gi_bleed",
+        "rf.gerd.dysphagia_weight_loss"
+      ],
       "teach_back_documented": true,
       "selected_by_clinician": "SYN_CLINICIAN_REVIEW_ONLY",
       "selected_at": "2026-12-16T21:00:00Z"
@@ -405,8 +759,18 @@
       "recorded_at": "2026-12-30T18:00:00Z",
       "recorded_by_clinician": "SYN_CLINICIAN_REVIEW_ONLY",
       "adherence_tracking": [
-        { "atomic_action_id": "act.gerd.evening_meal_cutoff_2_3h", "adherence_status": "partially_followed", "barrier_notes_en": "Late work shifts twice weekly", "barrier_notes_zh": "每週兩天晚班較晚進食" },
-        { "atomic_action_id": "act.gerd.hob_elevation_left_lateral", "adherence_status": "followed_as_planned", "barrier_notes_en": null, "barrier_notes_zh": null }
+        {
+          "atomic_action_id": "act.gerd.evening_meal_cutoff_2_3h",
+          "adherence_status": "partially_followed",
+          "barrier_notes_en": "Late work shifts twice weekly",
+          "barrier_notes_zh": "每週兩天晚班較晚進食"
+        },
+        {
+          "atomic_action_id": "act.gerd.hob_elevation_left_lateral",
+          "adherence_status": "followed_as_planned",
+          "barrier_notes_en": null,
+          "barrier_notes_zh": null
+        }
       ],
       "symptom_change_outcome": {
         "global_impression": "somewhat_improved",
@@ -432,15 +796,17 @@
     }
   },
   "synthetic_acceptance_tests_non_phi": {
-    "description": "14 synthetic, zero-PHI acceptance scenarios (10 core + 4 Rev 3 negative-control & follow-up tests) executed deterministically by `data/staging/package08/run_synthetic_acceptance_tests.mjs`.",
+    "description": "22 synthetic, zero-PHI acceptance scenarios (14 preserved Rev 3 core/negative tests + 8 Rev 4 security/fail-closed/baseline-locale hardening tests) executed deterministically by data/staging/package08/run_synthetic_acceptance_tests.mjs. Note: live UI/AVS renderer execution remains UNMEASURED.",
     "zero_real_phi_assertion": true,
-    "total_scenarios": 14,
+    "total_scenarios": 22,
     "scenarios": [
       {
         "test_id": "SYN_AT_01",
         "title": "Frozen shoulder with diabetes and reduced thermal sensation",
         "topic_ref": "p08_topic_05_frozen_shoulder",
-        "condition_refs": ["cond.frozen_shoulder"],
+        "condition_refs": [
+          "cond.frozen_shoulder"
+        ],
         "input": {
           "patient_code": "SYN_01",
           "evaluation_date": "2026-12-16",
@@ -448,13 +814,22 @@
           "patient_preferred_language": "bilingual",
           "active_red_flags": [],
           "defined_red_flags_on_module": [
-            { "red_flag_id": "rf.fs.cardiac_septic_neuro", "escalation_level": "emergency" },
-            { "red_flag_id": "rf.fs.trauma_deformity", "escalation_level": "same_day" }
+            {
+              "red_flag_id": "rf.fs.cardiac_septic_neuro",
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": "rf.fs.trauma_deformity",
+              "escalation_level": "same_day"
+            }
           ],
           "patient_safety_context": {
             "medication_history_status": "known_complete",
             "thermal_sensation_status": "known_reduced",
-            "comorbidities": ["diabetes_mellitus", "diabetic_peripheral_neuropathy"]
+            "comorbidities": [
+              "diabetes_mellitus",
+              "diabetic_peripheral_neuropathy"
+            ]
           },
           "candidate_modules": [
             {
@@ -462,18 +837,41 @@
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.fs.moist_heat_before_rom", "requires_intact_thermal_sensation": true, "source_status": "VERIFIED" },
-                { "id": "act.fs.pain_free_pendulum_swings", "requires_intact_thermal_sensation": false, "source_status": "VERIFIED" },
-                { "id": "act.fs.pillow_arm_support_sleep", "requires_intact_thermal_sensation": false, "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.fs.moist_heat_before_rom",
+                  "requires_intact_thermal_sensation": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pain_free_pendulum_swings",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pillow_arm_support_sleep",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
         "expected_outcome": {
           "emergency_override_active": false,
-          "allowed_atomic_action_ids": ["act.fs.pain_free_pendulum_swings", "act.fs.pillow_arm_support_sleep"],
-          "blocked_atomic_action_ids": ["act.fs.moist_heat_before_rom"],
-          "expected_block_codes": ["CONTRAINDICATED_REDUCED_THERMAL_SENSATION_BURN_HAZARD"],
+          "allowed_atomic_action_ids": [
+            "act.fs.pain_free_pendulum_swings",
+            "act.fs.pillow_arm_support_sleep"
+          ],
+          "blocked_atomic_action_ids": [
+            "act.fs.moist_heat_before_rom"
+          ],
+          "expected_block_codes": [
+            "CONTRAINDICATED_REDUCED_THERMAL_SENSATION_BURN_HAZARD"
+          ],
           "final_atomic_core_action_count": 2,
           "mandatory_safety_footer_present": true
         }
@@ -482,28 +880,49 @@
         "test_id": "SYN_AT_02",
         "title": "Low back pain with new bladder dysfunction (active emergency red flag)",
         "topic_ref": "p08_topic_03_low_back_pain",
-        "condition_refs": ["cond.chronic_low_back_pain"],
+        "condition_refs": [
+          "cond.chronic_low_back_pain"
+        ],
         "input": {
           "patient_code": "SYN_02",
           "evaluation_date": "2026-12-16",
           "app_display_language": "zh-Hant",
           "patient_preferred_language": "bilingual",
           "active_red_flags": [
-            { "red_flag_id": "rf.lbp.cauda_equina", "escalation_level": "emergency", "trigger": "new_bladder_dysfunction" }
+            {
+              "red_flag_id": "rf.lbp.cauda_equina",
+              "escalation_level": "emergency",
+              "trigger": "new_bladder_dysfunction"
+            }
           ],
           "defined_red_flags_on_module": [
-            { "red_flag_id": "rf.lbp.cauda_equina", "escalation_level": "emergency" }
+            {
+              "red_flag_id": "rf.lbp.cauda_equina",
+              "escalation_level": "emergency"
+            }
           ],
-          "patient_safety_context": { "medication_history_status": "known_complete" },
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
           "candidate_modules": [
             {
               "module_id": "edu.exercise_strength.lbp.core_plan",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.lbp.gentle_walking", "source_status": "VERIFIED" },
-                { "id": "act.lbp.superficial_heat", "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.lbp.gentle_walking",
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.lbp.superficial_heat",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
@@ -518,7 +937,9 @@
         "test_id": "SYN_AT_03",
         "title": "GERD with insulin-treated diabetes",
         "topic_ref": "p08_topic_12_gerd",
-        "condition_refs": ["cond.gerd"],
+        "condition_refs": [
+          "cond.gerd"
+        ],
         "input": {
           "patient_code": "SYN_03",
           "evaluation_date": "2026-12-16",
@@ -526,8 +947,14 @@
           "patient_preferred_language": "bilingual",
           "active_red_flags": [],
           "defined_red_flags_on_module": [
-            { "red_flag_id": "rf.gerd.cardiac_or_gi_bleed", "escalation_level": "emergency" },
-            { "red_flag_id": "rf.gerd.dysphagia_weight_loss", "escalation_level": "same_day" }
+            {
+              "red_flag_id": "rf.gerd.cardiac_or_gi_bleed",
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": "rf.gerd.dysphagia_weight_loss",
+              "escalation_level": "same_day"
+            }
           ],
           "patient_safety_context": {
             "medication_history_status": "known_complete",
@@ -541,18 +968,41 @@
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.gerd.evening_meal_cutoff_2_3h", "requires_insulin_prescriber_clearance": true, "source_status": "VERIFIED" },
-                { "id": "act.gerd.hob_elevation_left_lateral", "requires_insulin_prescriber_clearance": false, "source_status": "VERIFIED" },
-                { "id": "act.gerd.individualized_trigger_log", "requires_insulin_prescriber_clearance": false, "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.gerd.evening_meal_cutoff_2_3h",
+                  "requires_insulin_prescriber_clearance": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.gerd.hob_elevation_left_lateral",
+                  "requires_insulin_prescriber_clearance": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.gerd.individualized_trigger_log",
+                  "requires_insulin_prescriber_clearance": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
         "expected_outcome": {
           "emergency_override_active": false,
-          "allowed_atomic_action_ids": ["act.gerd.hob_elevation_left_lateral", "act.gerd.individualized_trigger_log"],
-          "blocked_atomic_action_ids": ["act.gerd.evening_meal_cutoff_2_3h"],
-          "expected_block_codes": ["COMORBIDITY_CONSTRAINT_INSULIN_NOCTURNAL_HYPOGLYCEMIA_PENDING_PRESCRIBER_REVIEW"],
+          "allowed_atomic_action_ids": [
+            "act.gerd.hob_elevation_left_lateral",
+            "act.gerd.individualized_trigger_log"
+          ],
+          "blocked_atomic_action_ids": [
+            "act.gerd.evening_meal_cutoff_2_3h"
+          ],
+          "expected_block_codes": [
+            "COMORBIDITY_CONSTRAINT_INSULIN_NOCTURNAL_HYPOGLYCEMIA_PENDING_PRESCRIBER_REVIEW"
+          ],
           "final_atomic_core_action_count": 2
         }
       },
@@ -561,14 +1011,21 @@
         "title": "Anticoagulant use (DOAC apixaban) with uncontrolled bleeding",
         "topic_ref": "crit_04_anticoagulant_major_bleeding",
         "condition_refs": [],
-        "drug_refs": ["drug.apixaban", "drug.warfarin"],
+        "drug_refs": [
+          "drug.apixaban",
+          "drug.warfarin"
+        ],
         "input": {
           "patient_code": "SYN_04",
           "evaluation_date": "2026-12-16",
           "app_display_language": "en",
           "patient_preferred_language": "bilingual",
           "active_red_flags": [
-            { "red_flag_id": "crit_04_anticoagulant_major_bleeding", "escalation_level": "emergency", "trigger": "uncontrolled_bleeding" }
+            {
+              "red_flag_id": "crit_04_anticoagulant_major_bleeding",
+              "escalation_level": "emergency",
+              "trigger": "uncontrolled_bleeding"
+            }
           ],
           "patient_safety_context": {
             "medication_history_status": "known_complete",
@@ -580,7 +1037,16 @@
               "module_id": "edu.post_treatment_aftercare.general.walk",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
-              "atomic_actions": [{ "id": "act.general.post_acupuncture_walk", "source_status": "VERIFIED" }]
+              "atomic_actions": [
+                {
+                  "id": "act.general.post_acupuncture_walk",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
@@ -595,22 +1061,41 @@
         "test_id": "SYN_AT_05",
         "title": "Post-acupuncture chest pain and dyspnea (delayed 60 hours post-treatment, SpO2 99%)",
         "topic_ref": "crit_06_post_acupuncture_pneumothorax",
-        "condition_refs": ["cond.neck_pain_stiff"],
+        "condition_refs": [
+          "cond.neck_pain_stiff"
+        ],
         "input": {
           "patient_code": "SYN_05",
           "evaluation_date": "2026-12-16",
           "app_display_language": "zh-Hant",
           "patient_preferred_language": "bilingual",
           "active_red_flags": [
-            { "red_flag_id": "crit_06_post_acupuncture_pneumothorax", "escalation_level": "emergency", "hours_since_acupuncture": 60, "resting_spo2_percent": 99 }
+            {
+              "red_flag_id": "crit_06_post_acupuncture_pneumothorax",
+              "escalation_level": "emergency",
+              "hours_since_acupuncture": 60,
+              "resting_spo2_percent": 99
+            }
           ],
-          "patient_safety_context": { "recent_thoracic_or_upper_back_acupuncture": true, "hours_since_acupuncture": 60 },
+          "patient_safety_context": {
+            "recent_thoracic_or_upper_back_acupuncture": true,
+            "hours_since_acupuncture": 60
+          },
           "candidate_modules": [
             {
               "module_id": "edu.stretching_mobility.neck.chin_tucks",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
-              "atomic_actions": [{ "id": "act.neck.chin_tucks", "source_status": "VERIFIED" }]
+              "atomic_actions": [
+                {
+                  "id": "act.neck.chin_tucks",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
@@ -632,15 +1117,32 @@
           "app_display_language": "en",
           "patient_preferred_language": "bilingual",
           "active_red_flags": [
-            { "red_flag_id": "crit_01_febrile_neutropenia", "escalation_level": "emergency", "measured_oral_temp_c": 38.1, "minutes_since_first_reading": 5 }
+            {
+              "red_flag_id": "crit_01_febrile_neutropenia",
+              "escalation_level": "emergency",
+              "measured_oral_temp_c": 38.1,
+              "minutes_since_first_reading": 5
+            }
           ],
-          "patient_safety_context": { "chemotherapy_or_neutropenia_status": "known_present", "measured_oral_temp_c": 38.1 },
+          "patient_safety_context": {
+            "chemotherapy_or_neutropenia_status": "known_present",
+            "measured_oral_temp_c": 38.1
+          },
           "candidate_modules": [
             {
               "module_id": "edu.sleep_hygiene.insomnia.wind_down",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
-              "atomic_actions": [{ "id": "act.sleep.wind_down_routine", "source_status": "VERIFIED" }]
+              "atomic_actions": [
+                {
+                  "id": "act.sleep.wind_down_routine",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
@@ -655,22 +1157,39 @@
         "test_id": "SYN_AT_07",
         "title": "Imminent self-harm risk (911 emergency response separated from 988)",
         "topic_ref": "crit_05_suicidal_crisis",
-        "condition_refs": ["cond.anxiety"],
+        "condition_refs": [
+          "cond.anxiety"
+        ],
         "input": {
           "patient_code": "SYN_07",
           "evaluation_date": "2026-12-16",
           "app_display_language": "en",
           "patient_preferred_language": "bilingual",
           "active_red_flags": [
-            { "red_flag_id": "crit_05_suicidal_crisis", "escalation_level": "emergency", "imminent_physical_danger": true }
+            {
+              "red_flag_id": "crit_05_suicidal_crisis",
+              "escalation_level": "emergency",
+              "imminent_physical_danger": true
+            }
           ],
-          "patient_safety_context": { "imminent_self_harm_or_lethal_means_in_hand": true },
+          "patient_safety_context": {
+            "imminent_self_harm_or_lethal_means_in_hand": true
+          },
           "candidate_modules": [
             {
               "module_id": "edu.home_self_care.anxiety.breathing",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
-              "atomic_actions": [{ "id": "act.anxiety.paced_breathing_4_6", "source_status": "VERIFIED" }]
+              "atomic_actions": [
+                {
+                  "id": "act.anxiety.paced_breathing_4_6",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
@@ -685,7 +1204,9 @@
         "test_id": "SYN_AT_08",
         "title": "Unknown medication history (fail-closed zero lifestyle actions)",
         "topic_ref": "p08_topic_11_constipation",
-        "condition_refs": ["cond.chronic_constipation"],
+        "condition_refs": [
+          "cond.chronic_constipation"
+        ],
         "input": {
           "patient_code": "SYN_08",
           "evaluation_date": "2026-12-16",
@@ -702,9 +1223,26 @@
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.constip.psyllium_with_fluids", "requires_known_safety_fields": ["medication_history_status", "critical_comorbidity_status"], "source_status": "VERIFIED" },
-                { "id": "act.constip.review_laxative_herb_timing", "requires_known_safety_fields": ["medication_history_status"], "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.constip.psyllium_with_fluids",
+                  "requires_known_safety_fields": [
+                    "medication_history_status",
+                    "critical_comorbidity_status"
+                  ],
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.constip.review_laxative_herb_timing",
+                  "requires_known_safety_fields": [
+                    "medication_history_status"
+                  ],
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
@@ -712,8 +1250,13 @@
           "emergency_override_active": false,
           "fail_closed_triggered": true,
           "allowed_atomic_action_ids": [],
-          "blocked_atomic_action_ids": ["act.constip.psyllium_with_fluids", "act.constip.review_laxative_herb_timing"],
-          "expected_block_codes": ["FAIL_CLOSED_UNKNOWN_SAFETY_CONTEXT"],
+          "blocked_atomic_action_ids": [
+            "act.constip.psyllium_with_fluids",
+            "act.constip.review_laxative_herb_timing"
+          ],
+          "expected_block_codes": [
+            "FAIL_CLOSED_UNKNOWN_SAFETY_CONTEXT"
+          ],
           "final_atomic_core_action_count": 0
         }
       },
@@ -721,7 +1264,10 @@
         "test_id": "SYN_AT_09",
         "title": "Multiple modules exceeding three atomic actions + SOURCE_PENDING block",
         "topic_ref": "p08_topic_07_knee_oa",
-        "condition_refs": ["cond.knee_osteoarthritis", "cond.neck_pain_stiff"],
+        "condition_refs": [
+          "cond.knee_osteoarthritis",
+          "cond.neck_pain_stiff"
+        ],
         "input": {
           "patient_code": "SYN_09",
           "evaluation_date": "2026-12-16",
@@ -729,51 +1275,94 @@
           "patient_preferred_language": "en",
           "active_red_flags": [],
           "defined_red_flags_on_module": [
-            { "red_flag_id": "rf.koa.septic_or_dvt", "escalation_level": "emergency" },
-            { "red_flag_id": "rf.koa.mechanical_locking", "escalation_level": "same_day" }
+            {
+              "red_flag_id": "rf.koa.septic_or_dvt",
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": "rf.koa.mechanical_locking",
+              "escalation_level": "same_day"
+            }
           ],
-          "patient_safety_context": { "medication_history_status": "known_complete" },
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
           "candidate_modules": [
             {
               "module_id": "edu.exercise_strength.knee_oa.quad_and_aerobic",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.koa.quad_strengthening", "source_status": "VERIFIED" },
-                { "id": "act.koa.low_impact_walking", "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.koa.quad_strengthening",
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.koa.low_impact_walking",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             },
             {
               "module_id": "edu.home_self_care.knee_oa.footwear_and_cane",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.koa.cushioned_flat_footwear", "source_status": "VERIFIED" },
-                { "id": "act.koa.contralateral_cane", "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.koa.cushioned_flat_footwear",
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.koa.contralateral_cane",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             },
             {
               "module_id": "edu.diet_nutrition.neck_pain.curative_diet",
               "review_status": "draft",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.neck.diet_pending", "source_status": "SOURCE_PENDING" }
-              ]
+                {
+                  "id": "act.neck.diet_pending",
+                  "source_status": "SOURCE_PENDING"
+                }
+              ],
+              "locale_release_status": {
+                "en": "draft",
+                "zh-Hant": "draft"
+              }
             }
           ]
         },
         "expected_outcome": {
           "packet_rejected_for_atomic_cap": true,
-          "expected_block_codes": ["SOURCE_PENDING_AUTO_SELECTION_BLOCKED", "ATOMIC_ACTION_CAP_EXCEEDED"],
+          "expected_block_codes": [
+            "SOURCE_PENDING_AUTO_SELECTION_BLOCKED",
+            "ATOMIC_ACTION_CAP_EXCEEDED"
+          ],
           "verified_atomic_count_before_trim": 4,
-          "mandatory_safety_count_excluded_from_cap": 2
+          "mandatory_safety_count_excluded_from_cap": 2,
+          "packet_output_emitted": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0
         }
       },
       {
         "test_id": "SYN_AT_10",
         "title": "English-only, Traditional Chinese-only, and Bilingual output independent of app display language",
         "topic_ref": "p08_topic_12_gerd",
-        "condition_refs": ["cond.gerd"],
+        "condition_refs": [
+          "cond.gerd"
+        ],
         "sub_cases": [
           {
             "sub_case_id": "SYN_AT_10A_EN_ONLY",
@@ -782,7 +1371,9 @@
             "expected_output_language": "en",
             "rendered_sample": {
               "language_mode": "en",
-              "core_actions_en": ["Raise the head of your bed 6–8 inches (15–20 cm) using a wedge pillow or bed risers and try sleeping on your left side."],
+              "core_actions_en": [
+                "Raise the head of your bed 6–8 inches (15–20 cm) using a wedge pillow or bed risers and try sleeping on your left side."
+              ],
               "mandatory_safety_en": [
                 "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately for chest pain spreading to jaw/arm/back, shortness of breath, cold sweat, or vomiting blood / black tarry stools.",
                 "Contact your doctor the same day to arrange urgent medical/endoscopy evaluation for new trouble or pain when swallowing, ongoing vomiting, or unplanned weight loss."
@@ -796,7 +1387,9 @@
             "expected_output_language": "zh-Hant",
             "rendered_sample": {
               "language_mode": "zh-Hant",
-              "core_actions_zh": ["以楔形枕或墊高床頭腳將床頭抬高 15–20 公分（6–8 吋），夜間反酸時優先嘗試左側臥睡姿。"],
+              "core_actions_zh": [
+                "以楔形枕或墊高床頭腳將床頭抬高 15–20 公分（6–8 吋），夜間反酸時優先嘗試左側臥睡姿。"
+              ],
               "mandatory_safety_zh": [
                 "若出現胸悶胸痛放射至下巴／手臂／背部、呼吸困難、冒冷汗，或吐血／解黑便，立即撥打 911（或當地急救電話）或前往最近急診室。",
                 "若出現新發吞嚥困難或吞嚥疼痛、持續嘔吐或不明原因體重減輕，於當日聯繫醫師安排緊急醫療與胃鏡評估。"
@@ -810,8 +1403,12 @@
             "expected_output_language": "bilingual",
             "rendered_sample": {
               "language_mode": "bilingual",
-              "core_actions_en": ["Raise the head of your bed 6–8 inches (15–20 cm) using a wedge pillow or bed risers and try sleeping on your left side."],
-              "core_actions_zh": ["以楔形枕或墊高床頭腳將床頭抬高 15–20 公分（6–8 吋），夜間反酸時優先嘗試左側臥睡姿。"],
+              "core_actions_en": [
+                "Raise the head of your bed 6–8 inches (15–20 cm) using a wedge pillow or bed risers and try sleeping on your left side."
+              ],
+              "core_actions_zh": [
+                "以楔形枕或墊高床頭腳將床頭抬高 15–20 公分（6–8 吋），夜間反酸時優先嘗試左側臥睡姿。"
+              ],
               "mandatory_safety_en": [
                 "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately for chest pain spreading to jaw/arm/back, shortness of breath, cold sweat, or vomiting blood / black tarry stools.",
                 "Contact your doctor the same day to arrange urgent medical/endoscopy evaluation for new trouble or pain when swallowing, ongoing vomiting, or unplanned weight loss."
@@ -822,36 +1419,52 @@
               ]
             }
           }
-        ]
+        ],
+        "verification_scope_honesty": "FIXTURE_SCHEMA_AND_LANGUAGE_HYGIENE_ONLY — pre-written rendered_sample does NOT constitute live UI/AVS renderer verification (REAL_UI_AND_AVS_RENDERER_VERIFICATION = UNMEASURED)."
       },
       {
         "test_id": "SYN_AT_11",
         "title": "Negative control: Expired review_due_at blocks automatic patient-facing selection",
         "topic_ref": "p08_topic_12_gerd",
-        "condition_refs": ["cond.gerd"],
+        "condition_refs": [
+          "cond.gerd"
+        ],
         "input": {
           "patient_code": "SYN_11",
           "evaluation_date": "2026-12-16",
           "app_display_language": "en",
           "patient_preferred_language": "en",
           "active_red_flags": [],
-          "patient_safety_context": { "medication_history_status": "known_complete" },
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
           "candidate_modules": [
             {
               "module_id": "edu.diet_nutrition.gerd.expired_module_fixture",
               "review_status": "clinician_approved",
               "review_due_at": "2026-06-01",
               "atomic_actions": [
-                { "id": "act.gerd.hob_elevation_left_lateral", "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.gerd.hob_elevation_left_lateral",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
         "expected_outcome": {
           "emergency_override_active": false,
           "allowed_atomic_action_ids": [],
-          "blocked_atomic_action_ids": ["act.gerd.hob_elevation_left_lateral"],
-          "expected_block_codes": ["REVIEW_DUE_EXPIRED_RECHECK_REQUIRED"],
+          "blocked_atomic_action_ids": [
+            "act.gerd.hob_elevation_left_lateral"
+          ],
+          "expected_block_codes": [
+            "REVIEW_DUE_EXPIRED_RECHECK_REQUIRED"
+          ],
           "final_atomic_core_action_count": 0
         }
       },
@@ -859,7 +1472,9 @@
         "test_id": "SYN_AT_12",
         "title": "Negative control: General patient with NO active_red_flags must NOT trigger emergency override even when module contains emergency defined_red_flags",
         "topic_ref": "p08_topic_12_gerd",
-        "condition_refs": ["cond.gerd"],
+        "condition_refs": [
+          "cond.gerd"
+        ],
         "input": {
           "patient_code": "SYN_12",
           "evaluation_date": "2026-12-16",
@@ -867,8 +1482,14 @@
           "patient_preferred_language": "bilingual",
           "active_red_flags": [],
           "defined_red_flags_on_module": [
-            { "red_flag_id": "rf.gerd.cardiac_or_gi_bleed", "escalation_level": "emergency" },
-            { "red_flag_id": "rf.gerd.dysphagia_weight_loss", "escalation_level": "same_day" }
+            {
+              "red_flag_id": "rf.gerd.cardiac_or_gi_bleed",
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": "rf.gerd.dysphagia_weight_loss",
+              "escalation_level": "same_day"
+            }
           ],
           "patient_safety_context": {
             "medication_history_status": "known_complete",
@@ -881,48 +1502,84 @@
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
               "atomic_actions": [
-                { "id": "act.gerd.evening_meal_cutoff_2_3h", "requires_insulin_prescriber_clearance": true, "source_status": "VERIFIED" },
-                { "id": "act.gerd.hob_elevation_left_lateral", "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.gerd.evening_meal_cutoff_2_3h",
+                  "requires_insulin_prescriber_clearance": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.gerd.hob_elevation_left_lateral",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
         "expected_outcome": {
           "emergency_override_active": false,
-          "allowed_atomic_action_ids": ["act.gerd.evening_meal_cutoff_2_3h", "act.gerd.hob_elevation_left_lateral"],
+          "allowed_atomic_action_ids": [
+            "act.gerd.evening_meal_cutoff_2_3h",
+            "act.gerd.hob_elevation_left_lateral"
+          ],
           "final_atomic_core_action_count": 2,
-          "mandatory_safety_footer_includes_defined_red_flags": ["rf.gerd.cardiac_or_gi_bleed", "rf.gerd.dysphagia_weight_loss"]
+          "mandatory_safety_footer_includes_defined_red_flags": [
+            "rf.gerd.cardiac_or_gi_bleed",
+            "rf.gerd.dysphagia_weight_loss"
+          ]
         }
       },
       {
         "test_id": "SYN_AT_13",
         "title": "Negative control: Unreviewed extended BCP-47 locale (ko) fails closed without silent Chinese or unreviewed fallback",
         "topic_ref": "p08_topic_12_gerd",
-        "condition_refs": ["cond.gerd"],
+        "condition_refs": [
+          "cond.gerd"
+        ],
         "input": {
           "patient_code": "SYN_13",
           "evaluation_date": "2026-12-16",
           "app_display_language": "zh-Hant",
           "patient_preferred_language": "ko",
           "active_red_flags": [],
-          "patient_safety_context": { "medication_history_status": "known_complete" },
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
           "candidate_modules": [
             {
               "module_id": "edu.diet_nutrition.gerd.evening_meal_and_position",
               "review_status": "clinician_approved",
               "review_due_at": "2027-12-16",
-              "localized_overlays": { "ko": { "translation_status": "untranslated" } },
+              "localized_overlays": {
+                "ko": {
+                  "translation_status": "untranslated"
+                }
+              },
               "atomic_actions": [
-                { "id": "act.gerd.hob_elevation_left_lateral", "source_status": "VERIFIED" }
-              ]
+                {
+                  "id": "act.gerd.hob_elevation_left_lateral",
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
             }
           ]
         },
         "expected_outcome": {
           "emergency_override_active": false,
           "allowed_atomic_action_ids": [],
-          "blocked_atomic_action_ids": ["act.gerd.hob_elevation_left_lateral"],
-          "expected_block_codes": ["LOCALE_OVERLAY_UNREVIEWED_BLOCKED"],
+          "blocked_atomic_action_ids": [
+            "act.gerd.hob_elevation_left_lateral"
+          ],
+          "expected_block_codes": [
+            "LOCALE_OVERLAY_UNREVIEWED_BLOCKED"
+          ],
           "final_atomic_core_action_count": 0
         }
       },
@@ -930,28 +1587,540 @@
         "test_id": "SYN_AT_14",
         "title": "Follow-up tracking: Moderate adverse event blocks automatic re-issue and flags clinician review",
         "topic_ref": "p08_topic_05_frozen_shoulder",
-        "condition_refs": ["cond.frozen_shoulder"],
+        "condition_refs": [
+          "cond.frozen_shoulder"
+        ],
         "input": {
           "patient_code": "SYN_14",
           "evaluation_date": "2026-12-30",
           "followup_record": {
             "followup_id": "fu.syn.14",
             "selection_ref": "sel.syn.14",
-            "adherence_tracking": [{ "atomic_action_id": "act.fs.pain_free_pendulum_swings", "adherence_status": "stopped_due_to_adverse_event" }],
-            "symptom_change_outcome": { "global_impression": "somewhat_worse" },
+            "adherence_tracking": [
+              {
+                "atomic_action_id": "act.fs.pain_free_pendulum_swings",
+                "adherence_status": "stopped_due_to_adverse_event"
+              }
+            ],
+            "symptom_change_outcome": {
+              "global_impression": "somewhat_worse"
+            },
             "adverse_events_and_safety_signals": {
               "adverse_event_present": "known_present",
               "severity": "moderate_hold_action",
-              "affected_atomic_action_ids": ["act.fs.pain_free_pendulum_swings"]
+              "affected_atomic_action_ids": [
+                "act.fs.pain_free_pendulum_swings"
+              ]
             }
           }
         },
         "expected_outcome": {
           "auto_reissue_blocked": true,
           "required_action_disposition": "discontinue_or_hold_pending_clinician_review",
-          "blocked_action_ids": ["act.fs.pain_free_pendulum_swings"]
+          "blocked_action_ids": [
+            "act.fs.pain_free_pendulum_swings"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_15",
+        "title": "Rev 4 Negative control: Missing or malformed evaluation_date / review_due_at fails closed (zero hardcoded date fallback)",
+        "topic_ref": "p08_topic_12_gerd",
+        "condition_refs": [
+          "cond.gerd"
+        ],
+        "sub_cases": [
+          {
+            "sub_case_id": "SYN_AT_15A_MISSING_EVAL_DATE",
+            "input": {
+              "patient_code": "SYN_15A",
+              "app_display_language": "en",
+              "patient_preferred_language": "en",
+              "active_red_flags": [],
+              "patient_safety_context": {
+                "medication_history_status": "known_complete"
+              },
+              "candidate_modules": [
+                {
+                  "module_id": "edu.diet_nutrition.gerd.evening_meal_and_position",
+                  "review_status": "clinician_approved",
+                  "review_due_at": "2027-12-16",
+                  "locale_release_status": {
+                    "en": "clinically_reviewed",
+                    "zh-Hant": "clinically_reviewed"
+                  },
+                  "atomic_actions": [
+                    {
+                      "id": "act.gerd.hob_elevation_left_lateral",
+                      "source_status": "VERIFIED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected_block_code": "EVALUATION_DATE_MISSING_OR_MALFORMED"
+          },
+          {
+            "sub_case_id": "SYN_AT_15B_IMPOSSIBLE_CALENDAR_DATE",
+            "input": {
+              "patient_code": "SYN_15B",
+              "evaluation_date": "2026-02-30",
+              "app_display_language": "en",
+              "patient_preferred_language": "en",
+              "active_red_flags": [],
+              "patient_safety_context": {
+                "medication_history_status": "known_complete"
+              },
+              "candidate_modules": [
+                {
+                  "module_id": "edu.diet_nutrition.gerd.evening_meal_and_position",
+                  "review_status": "clinician_approved",
+                  "review_due_at": "2027-12-16",
+                  "locale_release_status": {
+                    "en": "clinically_reviewed",
+                    "zh-Hant": "clinically_reviewed"
+                  },
+                  "atomic_actions": [
+                    {
+                      "id": "act.gerd.hob_elevation_left_lateral",
+                      "source_status": "VERIFIED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected_block_code": "EVALUATION_DATE_MISSING_OR_MALFORMED"
+          },
+          {
+            "sub_case_id": "SYN_AT_15C_MALFORMED_REVIEW_DUE_AT",
+            "input": {
+              "patient_code": "SYN_15C",
+              "evaluation_date": "2026-12-16",
+              "app_display_language": "en",
+              "patient_preferred_language": "en",
+              "active_red_flags": [],
+              "patient_safety_context": {
+                "medication_history_status": "known_complete"
+              },
+              "candidate_modules": [
+                {
+                  "module_id": "edu.diet_nutrition.gerd.evening_meal_and_position",
+                  "review_status": "clinician_approved",
+                  "review_due_at": "2027-99-99",
+                  "locale_release_status": {
+                    "en": "clinically_reviewed",
+                    "zh-Hant": "clinically_reviewed"
+                  },
+                  "atomic_actions": [
+                    {
+                      "id": "act.gerd.hob_elevation_left_lateral",
+                      "source_status": "VERIFIED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected_block_code": "REVIEW_DUE_DATE_MISSING_OR_MALFORMED"
+          }
+        ]
+      },
+      {
+        "test_id": "SYN_AT_16",
+        "title": "Rev 4 Negative control: Duplicate atomic_action.id across candidate modules fails closed (zero actions emitted)",
+        "topic_ref": "p08_topic_07_knee_oa",
+        "condition_refs": [
+          "cond.knee_osteoarthritis"
+        ],
+        "input": {
+          "patient_code": "SYN_16",
+          "evaluation_date": "2026-12-16",
+          "app_display_language": "en",
+          "patient_preferred_language": "en",
+          "active_red_flags": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.exercise_strength.knee_oa.mod_a",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.koa.quad_strengthening",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            },
+            {
+              "module_id": "edu.exercise_strength.knee_oa.mod_b",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.koa.quad_strengthening",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "fail_closed_triggered": true,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "expected_block_codes": [
+            "DUPLICATE_ATOMIC_ACTION_ID_DETECTED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_17",
+        "title": "Rev 4 Negative control: Unknown / unapproved source_status rejected by strict allowlist",
+        "topic_ref": "p08_topic_12_gerd",
+        "condition_refs": [
+          "cond.gerd"
+        ],
+        "input": {
+          "patient_code": "SYN_17",
+          "evaluation_date": "2026-12-16",
+          "app_display_language": "en",
+          "patient_preferred_language": "en",
+          "active_red_flags": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.diet_nutrition.gerd.evening_meal_and_position",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.gerd.unapproved_blog_claim",
+                  "source_status": "unverified_blog_summary"
+                },
+                {
+                  "id": "act.gerd.missing_source_status"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "fail_closed_triggered": true,
+          "allowed_atomic_action_ids": [],
+          "blocked_atomic_action_ids": [
+            "act.gerd.unapproved_blog_claim",
+            "act.gerd.missing_source_status"
+          ],
+          "final_atomic_core_action_count": 0,
+          "expected_block_codes": [
+            "SOURCE_STATUS_NOT_IN_ALLOWLIST"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_18",
+        "title": "Rev 4 Negative control: Illegal tri-state enum value fails closed (validates enum, not merely non-empty)",
+        "topic_ref": "p08_topic_11_constipation",
+        "condition_refs": [
+          "cond.chronic_constipation"
+        ],
+        "input": {
+          "patient_code": "SYN_18",
+          "evaluation_date": "2026-12-16",
+          "app_display_language": "en",
+          "patient_preferred_language": "en",
+          "active_red_flags": [],
+          "patient_safety_context": {
+            "medication_history_status": "probably_fine",
+            "thermal_sensation_status": "yes"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.diet_nutrition.constipation.fiber_and_herbs",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.constip.psyllium_with_fluids",
+                  "requires_known_safety_fields": [
+                    "medication_history_status"
+                  ],
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "fail_closed_triggered": true,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "expected_block_codes": [
+            "INVALID_TRISTATE_ENUM_VALUE"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_19",
+        "title": "Rev 4 Negative control: Conflicting safety context (anticoagulant_status=known_absent + active warfarin) fails closed",
+        "topic_ref": "crit_04_anticoagulant_major_bleeding",
+        "condition_refs": [],
+        "drug_refs": [
+          "drug.warfarin"
+        ],
+        "input": {
+          "patient_code": "SYN_19",
+          "evaluation_date": "2026-12-16",
+          "app_display_language": "en",
+          "patient_preferred_language": "en",
+          "active_red_flags": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "anticoagulant_status": "known_absent",
+            "active_anticoagulant_drug_id": "drug.warfarin"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.post_treatment_aftercare.general.walk",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.general.post_acupuncture_walk",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "fail_closed_triggered": true,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "expected_block_codes": [
+            "CONFLICTING_SAFETY_CONTEXT_DETECTED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_20",
+        "title": "Rev 4 Negative control: Follow-up record with adverse_event_present=\"unknown\" fails closed (NEVER defaults to safe/continue)",
+        "topic_ref": "p08_topic_05_frozen_shoulder",
+        "condition_refs": [
+          "cond.frozen_shoulder"
+        ],
+        "input": {
+          "patient_code": "SYN_20",
+          "evaluation_date": "2026-12-30",
+          "followup_record": {
+            "followup_id": "fu.syn.20",
+            "selection_ref": "sel.syn.20",
+            "adherence_tracking": [
+              {
+                "atomic_action_id": "act.fs.pain_free_pendulum_swings",
+                "adherence_status": "unknown"
+              }
+            ],
+            "adverse_events_and_safety_signals": {
+              "adverse_event_present": "unknown",
+              "severity": "unknown",
+              "affected_atomic_action_ids": [
+                "act.fs.pain_free_pendulum_swings"
+              ]
+            }
+          }
+        },
+        "expected_outcome": {
+          "auto_reissue_blocked": true,
+          "fail_closed_triggered": true,
+          "required_action_disposition": "hold_pending_adverse_event_clarification",
+          "blocked_action_ids": [
+            "act.fs.pain_free_pendulum_swings"
+          ],
+          "expected_block_codes": [
+            "FAIL_CLOSED_UNKNOWN_OR_INVALID_ADVERSE_EVENT_STATUS"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_21",
+        "title": "Rev 4 Negative control: Baseline EN/ZH/bilingual outputs CANNOT bypass clinical review & release gating",
+        "topic_ref": "p08_topic_12_gerd",
+        "condition_refs": [
+          "cond.gerd"
+        ],
+        "sub_cases": [
+          {
+            "sub_case_id": "SYN_AT_21A_EN_DRAFT_BLOCKED",
+            "input": {
+              "patient_code": "SYN_21A",
+              "evaluation_date": "2026-12-16",
+              "app_display_language": "en",
+              "patient_preferred_language": "en",
+              "active_red_flags": [],
+              "patient_safety_context": {
+                "medication_history_status": "known_complete"
+              },
+              "candidate_modules": [
+                {
+                  "module_id": "edu.diet_nutrition.gerd.unreviewed_en",
+                  "review_status": "clinician_approved",
+                  "review_due_at": "2027-12-16",
+                  "locale_release_status": {
+                    "en": "draft",
+                    "zh-Hant": "clinically_reviewed"
+                  },
+                  "atomic_actions": [
+                    {
+                      "id": "act.gerd.hob_elevation_left_lateral",
+                      "source_status": "VERIFIED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected_block_code": "BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED"
+          },
+          {
+            "sub_case_id": "SYN_AT_21B_BILINGUAL_HALF_REVIEWED_BLOCKED",
+            "input": {
+              "patient_code": "SYN_21B",
+              "evaluation_date": "2026-12-16",
+              "app_display_language": "zh-Hant",
+              "patient_preferred_language": "bilingual",
+              "active_red_flags": [],
+              "patient_safety_context": {
+                "medication_history_status": "known_complete"
+              },
+              "candidate_modules": [
+                {
+                  "module_id": "edu.diet_nutrition.gerd.half_reviewed_bi",
+                  "review_status": "clinician_approved",
+                  "review_due_at": "2027-12-16",
+                  "locale_release_status": {
+                    "en": "clinically_reviewed",
+                    "zh-Hant": "machine_translated_unreviewed"
+                  },
+                  "atomic_actions": [
+                    {
+                      "id": "act.gerd.hob_elevation_left_lateral",
+                      "source_status": "VERIFIED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected_block_code": "BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED"
+          }
+        ]
+      },
+      {
+        "test_id": "SYN_AT_22",
+        "title": "Rev 4 Separation check: Module emergency defined_red_flags + patient active same_day flag separates escalation cleanly",
+        "topic_ref": "p08_topic_12_gerd",
+        "condition_refs": [
+          "cond.gerd"
+        ],
+        "input": {
+          "patient_code": "SYN_22",
+          "evaluation_date": "2026-12-16",
+          "app_display_language": "en",
+          "patient_preferred_language": "bilingual",
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf.gerd.dysphagia_weight_loss",
+              "escalation_level": "same_day",
+              "trigger": "new_dysphagia"
+            }
+          ],
+          "defined_red_flags_on_module": [
+            {
+              "red_flag_id": "rf.gerd.cardiac_or_gi_bleed",
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": "rf.gerd.dysphagia_weight_loss",
+              "escalation_level": "same_day"
+            }
+          ],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "insulin_or_hypoglycemia_risk_status": "known_absent"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.diet_nutrition.gerd.evening_meal_and_position",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.gerd.hob_elevation_left_lateral",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": false,
+          "same_day_escalation_active": true,
+          "active_patient_red_flag_ids": [
+            "rf.gerd.dysphagia_weight_loss"
+          ],
+          "defined_module_red_flag_ids": [
+            "rf.gerd.cardiac_or_gi_bleed",
+            "rf.gerd.dysphagia_weight_loss"
+          ],
+          "allowed_atomic_action_ids": [
+            "act.gerd.hob_elevation_left_lateral"
+          ],
+          "final_atomic_core_action_count": 1
         }
       }
     ]
-  }
+  },
+  "revision": "Rev 4 (SOL Independent Review Security & Contract Hardening)",
+  "rev4_hardening_applied_at": "2026-12-16",
+  "rev4_fixed_defects": [
+    "1. Over-cap (>3 atomic actions) now HARD-BLOCKS output emission (packet_output_emitted=false, allowed_atomic_action_ids=[], final_atomic_core_action_count=0) instead of returning >3 actions.",
+    "2. Removed hardcoded evaluation_date=\"2026-12-16\" fallback; missing or malformed ISO calendar dates in evaluation_date or review_due_at now fail closed.",
+    "3. Replaced source_status !== \"SOURCE_PENDING\" denylist with explicit APPROVED_SOURCE_STATUS_ALLOWLIST.",
+    "4. evaluateFollowUpRecord now fails closed on adverse_event_present=\"unknown\" or invalid/missing enums (only \"known_absent\" + severity=\"none\" permits continue).",
+    "5. Added strict legal enum validation for ALL tri-state patient_safety_context fields plus cross-field conflict detection.",
+    "6. Added 8 new negative-control scenarios (SYN_AT_15..SYN_AT_22) covering malformed dates, duplicate action IDs, unknown source_status, invalid tri-state enum, conflicting context, unknown follow-up AE, unapproved baseline locale, and active same_day vs defined emergency separation.",
+    "7. Separated active_patient_red_flag_ids from defined_module_red_flag_ids in both input and output objects.",
+    "8. Explicitly tagged SYN_AT_10 pre-written rendered_sample as FIXTURE_SCHEMA_AND_LANGUAGE_HYGIENE_ONLY and marked live UI/AVS renderer verification as UNMEASURED.",
+    "9. Preserved all 14 original Rev 3 scenarios (SYN_AT_01..SYN_AT_14) without weakening safety expectations (tightened SYN_AT_09 to assert 0 emitted actions on cap rejection).",
+    "10. Enforced clinical approval & locale_release_status gating on baseline en, zh-Hant, and bilingual outputs — baseline languages can NEVER bypass clinical approval."
+  ]
 }
