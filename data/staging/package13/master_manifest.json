@@ -1,0 +1,46 @@
+{
+  "package": "package13",
+  "batch": "batch1",
+  "title": "Package 13 — Biomedical Condition Completeness Inventory (511) & Deepening Batch 1 (25 Highest-Priority Cards)",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "verification_status": "machine_metadata_verified",
+  "branch": "antigravity/p13-condition-deepening-batch1-20261216",
+  "baseline_main_commit": "b97c4477c166d4677d413a94a1c6eeefa4649a6a",
+  "created_at": "2026-12-16",
+  "denominators": {
+    "canonical_conditions_scanned": 511,
+    "inventory_priority_tiers": {
+      "P2_ETIOLOGY_OR_GRAPH_ENRICHMENT": 300,
+      "P3_EXTENDED_BIOMED_DEPTH_ONLY": 128,
+      "P1_CORE_CLINICAL_CONTEXT_MISSING": 62,
+      "P0_SAFETY_OR_PATHOLOGY_MISSING": 21
+    },
+    "batch1_conditions_deepened": 25,
+    "canonical_additive_fields_staged": 210,
+    "missing_red_flags_closed": "17/17",
+    "missing_western_pathology_closed": "4/4",
+    "missing_summary_closed": "15/41",
+    "existing_canonical_fields_overwritten": 0,
+    "pubmed_efetch_verified_cards": "25/25",
+    "source_pending_cards": 0
+  },
+  "files": [
+    "data/staging/package13/condition_completeness_inventory_511.json",
+    "data/staging/package13/condition_deepening_batch1_25_patches.json",
+    "data/staging/package13/run_p13_batch1_tests.mjs",
+    "data/staging/package13/master_manifest.json"
+  ],
+  "file_sha256": {
+    "condition_completeness_inventory_511.json": "c455a587736259be3279d638da8c8c5ec891067fbe388b98157b40edad81e439",
+    "condition_deepening_batch1_25_patches.json": "9637209124b113f1159043f24f368ca87eade4889392161246aa74f2d89c47d9",
+    "run_p13_batch1_tests.mjs": "79eaa9b1617e0b9aef5e8343d56df45806bc069a39d52d2f4143ff08f7638a94"
+  },
+  "verification_command": "node data/staging/package13/run_p13_batch1_tests.mjs",
+  "claude_integration_notes": [
+    "canonical_field_patches_additive contains ONLY missing canonical fields (0 existing fields overwritten) and closes all 17 remaining missing red_flags cards + all 4 missing western_pathology cards on main.",
+    "extended_research_enrichment carries 10 bilingual biomedical depth dimensions (diagnostic criteria, DDx, physical exam, labs, imaging, conventional therapy, prognosis, complications, acupuncture evidence, patient education) staged cleanly as schema_extension_candidate for Knowledge Architecture V3.",
+    "All 25 cards cite live NCBI efetch XML-verified adult clinical guidelines/reviews (2026-12-16) and remain review_status=draft pending SOL & Claude clinical review."
+  ]
+}
