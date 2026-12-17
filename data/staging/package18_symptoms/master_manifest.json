@@ -1,0 +1,53 @@
+{
+  "package": "package18_symptoms",
+  "title": "P18 Batch 1 — Symptom Differential Chains (25 High-Yield & Gap Symptoms + 154 Inventory)",
+  "status": "draft_REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "created_at": "2026-12-17",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "branch": "antigravity/p18-symptom-differential-chains-batch1-20261216",
+  "contract": "acuting-knowledge-patch-v1",
+  "counts": {
+    "canonical_symptoms_total": 154,
+    "batch1_symptoms_deepened": 25,
+    "empty_skeletons_populated": "2/2",
+    "zero_red_flag_symptoms_filled": "7/7",
+    "total_patch_items": 151,
+    "fill_items": 38,
+    "deepen_items": 113,
+    "structured_differential_chains": 25
+  },
+  "symptom_ids": [
+    "sym.facial_redness",
+    "sym.lumbar_soreness",
+    "sym.bitter_taste",
+    "sym.dream_disturbed_sleep",
+    "sym.sneezing",
+    "sym.bradykinesia",
+    "sym.aversion_to_wind",
+    "sym.chest_pain",
+    "sym.chest_tightness",
+    "sym.syncope",
+    "sym.dysuria",
+    "sym.urinary_frequency",
+    "sym.nocturia",
+    "sym.scanty_urination",
+    "sym.amenorrhea",
+    "sym.irregular_menses",
+    "sym.night_sweats",
+    "sym.spontaneous_sweating",
+    "sym.excessive_thirst",
+    "sym.dry_mouth",
+    "sym.cold_extremities",
+    "sym.chills",
+    "sym.loose_stool",
+    "sym.globus_sensation",
+    "sym.irritability"
+  ],
+  "files": [
+    "data/staging/package18_symptoms/p18_symptoms_batch1_25.patch.json",
+    "data/staging/package18_symptoms/symptom_differential_chains_batch1_25.json",
+    "data/staging/package18_symptoms/symptom_completeness_inventory_154.json",
+    "data/staging/package18_symptoms/master_manifest.json"
+  ]
+}

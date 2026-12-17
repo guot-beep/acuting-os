@@ -1,0 +1,2325 @@
+{
+  "package": "package18_symptoms",
+  "total_canonical_symptoms": 154,
+  "addressed_in_batch1": 25,
+  "tier_summary": {
+    "P3_DEEPEN_EXAM_WORKUP_CHAIN": 102,
+    "P2_THIN_DIFFERENTIAL_CHAIN": 45,
+    "P1_ZERO_RED_FLAGS": 5,
+    "P0_EMPTY_SKELETON": 2
+  },
+  "remaining_p0_after_batch1": 0,
+  "remaining_p1_zero_rf_after_batch1": 0,
+  "symptoms": [
+    {
+      "id": "sym.headache",
+      "name_en": "Headache",
+      "name_zh": "頭痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 6,
+        "red_flags": 6,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.edema",
+      "name_en": "Edema",
+      "name_zh": "水腫",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 3,
+        "red_flags": 7,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.fever",
+      "name_en": "Fever",
+      "name_zh": "發熱",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 5,
+        "red_flags": 7,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.insomnia",
+      "name_en": "Insomnia",
+      "name_zh": "失眠",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.fatigue",
+      "name_en": "Fatigue",
+      "name_zh": "疲勞",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.low_back_pain",
+      "name_en": "Low back pain",
+      "name_zh": "下背痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 4,
+        "red_flags": 5,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.neck_pain",
+      "name_en": "Neck pain",
+      "name_zh": "頸痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.shoulder_pain",
+      "name_en": "Shoulder pain",
+      "name_zh": "肩痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dizziness",
+      "name_en": "Dizziness",
+      "name_zh": "頭暈",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.vertigo",
+      "name_en": "Vertigo",
+      "name_zh": "眩暈",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.tinnitus",
+      "name_en": "Tinnitus",
+      "name_zh": "耳鳴",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.palpitations",
+      "name_en": "Palpitations",
+      "name_zh": "心悸",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.nausea",
+      "name_en": "Nausea",
+      "name_zh": "噁心",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.abdominal_bloating",
+      "name_en": "Abdominal bloating",
+      "name_zh": "腹脹",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.constipation",
+      "name_en": "Constipation",
+      "name_zh": "便秘",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.diarrhea",
+      "name_en": "Diarrhea",
+      "name_zh": "腹瀉",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 5,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.poor_appetite",
+      "name_en": "Poor appetite",
+      "name_zh": "食慾不振",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.weakness",
+      "name_en": "Weakness",
+      "name_zh": "無力",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.knee_pain",
+      "name_en": "Knee pain",
+      "name_zh": "膝痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.muscle_cramp",
+      "name_en": "Muscle cramp",
+      "name_zh": "肌肉抽筋",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.shortness_of_breath",
+      "name_en": "Shortness of breath",
+      "name_zh": "呼吸急促",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.cough",
+      "name_en": "Cough",
+      "name_zh": "咳嗽",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.abdominal_pain",
+      "name_en": "Abdominal pain",
+      "name_zh": "腹痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.epigastric_pain",
+      "name_en": "Epigastric pain",
+      "name_zh": "胃脘痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.reflux",
+      "name_en": "Reflux symptoms",
+      "name_zh": "胃食道逆流症狀",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.regurgitation",
+      "name_en": "Acid regurgitation",
+      "name_zh": "反酸",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.belching",
+      "name_en": "Belching",
+      "name_zh": "噯氣",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hiccup",
+      "name_en": "Hiccups",
+      "name_zh": "呃逆",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.vomiting",
+      "name_en": "Vomiting",
+      "name_zh": "嘔吐",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.early_satiety",
+      "name_en": "Early satiety",
+      "name_zh": "早飽",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.tenesmus",
+      "name_en": "Tenesmus",
+      "name_zh": "里急後重",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.urinary_urgency",
+      "name_en": "Urinary urgency",
+      "name_zh": "尿急",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.urinary_retention",
+      "name_en": "Urinary retention",
+      "name_zh": "尿瀦留",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hematuria",
+      "name_en": "Hematuria",
+      "name_zh": "血尿",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hot_flash",
+      "name_en": "Hot flash",
+      "name_zh": "潮熱",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dysmenorrhea",
+      "name_en": "Dysmenorrhea",
+      "name_zh": "痛經",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.heavy_menstrual_bleeding",
+      "name_en": "Heavy menstrual bleeding",
+      "name_zh": "月經過多",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.vaginal_discharge",
+      "name_en": "Abnormal vaginal discharge",
+      "name_zh": "帶下異常",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.intermenstrual_bleeding",
+      "name_en": "Intermenstrual bleeding",
+      "name_zh": "經間期出血",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.breast_tenderness",
+      "name_en": "Breast tenderness",
+      "name_zh": "乳房脹痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.nasal_congestion",
+      "name_en": "Nasal congestion",
+      "name_zh": "鼻塞",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.blurred_vision",
+      "name_en": "Blurred vision",
+      "name_zh": "視物模糊",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dry_eyes",
+      "name_en": "Dry eyes",
+      "name_zh": "目乾",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.pruritus",
+      "name_en": "Pruritus",
+      "name_zh": "搔癢",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.spontaneous_bruising",
+      "name_en": "Easy/spontaneous bruising",
+      "name_zh": "易瘀青",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.numbness",
+      "name_en": "Numbness",
+      "name_zh": "麻木",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.tremor",
+      "name_en": "Tremor",
+      "name_zh": "震顫",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.poor_concentration",
+      "name_en": "Poor concentration",
+      "name_zh": "注意力不集中",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.limb_heaviness",
+      "name_en": "Limb heaviness",
+      "name_zh": "肢體沉重",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.spontaneous_sweating",
+      "name_en": "Spontaneous sweating",
+      "name_zh": "自汗",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.night_sweats",
+      "name_en": "Night sweats",
+      "name_zh": "盜汗",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.aversion_to_cold",
+      "name_en": "Cold intolerance",
+      "name_zh": "畏寒",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.chills",
+      "name_en": "Chills",
+      "name_zh": "惡寒",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.heat_intolerance",
+      "name_en": "Heat intolerance",
+      "name_zh": "畏熱",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.cold_extremities",
+      "name_en": "Cold extremities",
+      "name_zh": "四肢冰冷",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.bitter_taste",
+      "name_en": "Bitter taste",
+      "name_zh": "口苦",
+      "priority_tier": "P1_ZERO_RED_FLAGS",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 0,
+        "sources": 3
+      },
+      "safety_review_status": "no_specific_red_flags_identified"
+    },
+    {
+      "id": "sym.dry_mouth",
+      "name_en": "Dry mouth",
+      "name_zh": "口乾",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.excessive_thirst",
+      "name_en": "Excessive thirst",
+      "name_zh": "口渴",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.urinary_frequency",
+      "name_en": "Urinary frequency",
+      "name_zh": "小便頻數",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.nocturia",
+      "name_en": "Nocturia",
+      "name_zh": "夜尿",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dysuria",
+      "name_en": "Dysuria",
+      "name_zh": "尿痛",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.scanty_urination",
+      "name_en": "Low urine output",
+      "name_zh": "小便短少",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.amenorrhea",
+      "name_en": "Amenorrhea",
+      "name_zh": "閉經",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.irregular_menses",
+      "name_en": "Irregular menstrual periods",
+      "name_zh": "月經不調",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.loose_stool",
+      "name_en": "Loose stool",
+      "name_zh": "便溏",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.undigested_food_stool",
+      "name_en": "Undigested food in stool",
+      "name_zh": "完穀不化",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.irritability",
+      "name_en": "Irritability",
+      "name_zh": "易怒",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.restlessness",
+      "name_en": "Restlessness",
+      "name_zh": "煩躁不安",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dream_disturbed_sleep",
+      "name_en": "Dream-disturbed sleep",
+      "name_zh": "多夢",
+      "priority_tier": "P1_ZERO_RED_FLAGS",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 0,
+        "sources": 3
+      },
+      "safety_review_status": "no_specific_red_flags_identified"
+    },
+    {
+      "id": "sym.sighing",
+      "name_en": "Frequent sighing",
+      "name_zh": "善太息",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 2,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.globus_sensation",
+      "name_en": "Globus sensation",
+      "name_zh": "梅核氣",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.chest_tightness",
+      "name_en": "Chest tightness",
+      "name_zh": "胸悶",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.chest_pain",
+      "name_en": "Chest pain",
+      "name_zh": "胸痛",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 5,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.syncope",
+      "name_en": "Syncope",
+      "name_zh": "暈厥",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 5,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hemoptysis",
+      "name_en": "Hemoptysis",
+      "name_zh": "咳血",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 4,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.leg_swelling",
+      "name_en": "Unilateral leg swelling",
+      "name_zh": "單側下肢腫脹",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 5,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.claudication",
+      "name_en": "Intermittent claudication",
+      "name_zh": "間歇性跛行",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hypochondriac_pain",
+      "name_en": "Hypochondriac (rib-side) pain",
+      "name_zh": "脅痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.sore_throat",
+      "name_en": "Sore throat",
+      "name_zh": "咽痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 4,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.throat_itching",
+      "name_en": "Throat itching",
+      "name_zh": "咽癢",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.poor_memory",
+      "name_en": "Poor memory / forgetfulness",
+      "name_zh": "健忘",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 4,
+        "red_flags": 6,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.orthopnea",
+      "name_en": "Orthopnea (unable to lie flat)",
+      "name_zh": "不能平臥",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.sneezing",
+      "name_en": "Sneezing",
+      "name_zh": "噴嚏",
+      "priority_tier": "P1_ZERO_RED_FLAGS",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 0,
+        "sources": 2
+      },
+      "safety_review_status": "no_specific_red_flags_identified"
+    },
+    {
+      "id": "sym.sallow_complexion",
+      "name_en": "Sallow, lusterless complexion",
+      "name_zh": "面色無華",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.slurred_speech",
+      "name_en": "Slurred / impaired speech (dysarthria)",
+      "name_zh": "言語謇澀",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 3,
+        "red_flags": 6,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.wheezing",
+      "name_en": "Audible wheeze / rattling breath sounds",
+      "name_zh": "喉中哮鳴",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.limb_stiffness",
+      "name_en": "Limb/joint stiffness",
+      "name_zh": "肢體僵硬",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 5,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.cold_sweating",
+      "name_en": "Profuse cold sweating",
+      "name_zh": "冷汗淋漓",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 6,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.epigastric_fullness",
+      "name_en": "Epigastric fullness / stuffiness",
+      "name_zh": "痞滿",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 6,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hemiplegia",
+      "name_en": "Hemiplegia (one-sided body weakness)",
+      "name_zh": "半身不遂",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 3,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.facial_deviation",
+      "name_en": "Facial (mouth-eye) deviation / drooping",
+      "name_zh": "口眼喎斜",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 7,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.altered_consciousness",
+      "name_en": "Altered / impaired consciousness",
+      "name_zh": "神志不清",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 3,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.jaundice",
+      "name_en": "Jaundice",
+      "name_zh": "黃疸",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 5,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.bloody_stool",
+      "name_en": "Bloody stool / rectal bleeding",
+      "name_zh": "便血",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 2,
+        "red_flags": 6,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.rectal_prolapse",
+      "name_en": "Anal/rectal prolapse or protruding mass",
+      "name_zh": "肛門腫物脫出",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 2,
+        "red_flags": 5,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.polyarthralgia",
+      "name_en": "Generalized joint pain (polyarthralgia)",
+      "name_zh": "肢體關節疼痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.muscle_atrophy",
+      "name_en": "Muscle atrophy / wasting",
+      "name_zh": "肌肉萎縮",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 2,
+        "red_flags": 4,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.flaccid_paralysis",
+      "name_en": "Loss of voluntary movement (flaccid paralysis)",
+      "name_zh": "不能隨意運動",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 2,
+        "red_flags": 5,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.withered_skin",
+      "name_en": "Withered, dry, lusterless skin",
+      "name_zh": "皮膚枯槁",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 6,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hearing_loss",
+      "name_en": "Hearing loss",
+      "name_zh": "聽力減退",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 2,
+        "red_flags": 6,
+        "sources": 2
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.bradykinesia",
+      "name_en": "Bradykinesia (slowed movement)",
+      "name_zh": "動作遲緩",
+      "priority_tier": "P1_ZERO_RED_FLAGS",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 2,
+        "red_flags": 0,
+        "sources": 2
+      },
+      "safety_review_status": "shared_flags_linked"
+    },
+    {
+      "id": "sym.wasting",
+      "name_en": "Unintentional wasting / emaciation",
+      "name_zh": "形體消瘦",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.low_mood",
+      "name_en": "Low mood",
+      "name_zh": "情緒低落",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 6,
+        "red_flags": 7,
+        "sources": 7
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.gum_bleeding",
+      "name_en": "Gum bleeding",
+      "name_zh": "牙齦出血",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 5,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.epistaxis",
+      "name_en": "Epistaxis (nosebleed)",
+      "name_zh": "鼻衄",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 7,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.joint_swelling",
+      "name_en": "Joint swelling",
+      "name_zh": "關節腫脹",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 5,
+        "red_flags": 6,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.urticaria",
+      "name_en": "Urticaria (hives)",
+      "name_zh": "蕁麻疹",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 6,
+        "red_flags": 5,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.excessive_sweating",
+      "name_en": "Generalized excessive sweating",
+      "name_zh": "多汗",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 7,
+        "sources": 10
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hypersomnia",
+      "name_en": "Hypersomnia (excessive daytime sleepiness)",
+      "name_zh": "嗜睡",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 7,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.weight_loss",
+      "name_en": "Unintentional weight loss",
+      "name_zh": "體重減輕",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 6,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.lymphadenopathy",
+      "name_en": "Lymphadenopathy",
+      "name_zh": "淋巴結腫大",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 6,
+        "red_flags": 7,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.vaginal_dryness",
+      "name_en": "Vaginal dryness",
+      "name_zh": "陰道乾澀",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 6,
+        "sources": 7
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.unsteady_gait",
+      "name_en": "Unsteady gait",
+      "name_zh": "步態不穩",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hematemesis",
+      "name_en": "Hematemesis",
+      "name_zh": "吐血",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 7,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.urinary_incontinence",
+      "name_en": "Urinary incontinence",
+      "name_zh": "尿失禁",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 5,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.enuresis",
+      "name_en": "Enuresis (bedwetting)",
+      "name_zh": "遺尿",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 3,
+        "red_flags": 7,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.spermatorrhea",
+      "name_en": "Spermatorrhea (involuntary emission)",
+      "name_zh": "遺精",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 6,
+        "red_flags": 4,
+        "sources": 8
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.galactorrhea",
+      "name_en": "Galactorrhea (inappropriate milk discharge)",
+      "name_zh": "溢乳",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 5,
+        "red_flags": 6,
+        "sources": 4
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hoarseness",
+      "name_en": "Hoarseness",
+      "name_zh": "聲音嘶啞",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 6,
+        "sources": 3
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.bruxism",
+      "name_en": "Bruxism (teeth grinding)",
+      "name_zh": "磨牙",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 5,
+        "red_flags": 4,
+        "sources": 8
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.morning_stiffness",
+      "name_en": "Morning stiffness",
+      "name_zh": "晨僵",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 5,
+        "red_flags": 5,
+        "sources": 8
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.low_libido",
+      "name_en": "Low libido",
+      "name_zh": "性慾減退",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 6,
+        "red_flags": 4,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.facial_redness",
+      "name_en": "Facial redness",
+      "name_zh": "面赤",
+      "priority_tier": "P0_EMPTY_SKELETON",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": false,
+        "inquiry": 0,
+        "differentiation": 0,
+        "red_flags": 0,
+        "sources": 0
+      },
+      "safety_review_status": "needs_safety_review"
+    },
+    {
+      "id": "sym.lumbar_soreness",
+      "name_en": "Lumbar soreness",
+      "name_zh": "腰痠",
+      "priority_tier": "P0_EMPTY_SKELETON",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": false,
+        "inquiry": 0,
+        "differentiation": 0,
+        "red_flags": 0,
+        "sources": 0
+      },
+      "safety_review_status": "needs_safety_review"
+    },
+    {
+      "id": "sym.hip_pain",
+      "name_en": "Hip pain",
+      "name_zh": "髖痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 6,
+        "sources": 7
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.elbow_pain",
+      "name_en": "Elbow pain",
+      "name_zh": "肘痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.wrist_hand_pain",
+      "name_en": "Wrist and hand pain",
+      "name_zh": "腕手痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 4,
+        "sources": 7
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.ankle_foot_pain",
+      "name_en": "Ankle and foot pain",
+      "name_zh": "踝足痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 8
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.heel_pain",
+      "name_en": "Heel pain",
+      "name_zh": "足跟痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 4,
+        "sources": 9
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.upper_back_pain",
+      "name_en": "Upper back pain",
+      "name_zh": "上背痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 6,
+        "sources": 12
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.radiating_leg_pain",
+      "name_en": "Radiating leg pain (sciatica-type)",
+      "name_zh": "下肢放射痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 7,
+        "differentiation": 4,
+        "red_flags": 5,
+        "sources": 8
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.facial_pain",
+      "name_en": "Facial pain",
+      "name_zh": "面痛",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 0,
+        "red_flags": 4,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.toothache",
+      "name_en": "Toothache",
+      "name_zh": "牙痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 5,
+        "red_flags": 4,
+        "sources": 9
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.ear_pain",
+      "name_en": "Ear pain",
+      "name_zh": "耳痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 8
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.mouth_ulcers",
+      "name_en": "Mouth ulcers",
+      "name_zh": "口瘡",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 10
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.halitosis",
+      "name_en": "Bad breath (halitosis)",
+      "name_zh": "口臭",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 8
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.five_palm_heat",
+      "name_en": "Heat in the palms, soles and chest (five-palm heat)",
+      "name_zh": "五心煩熱",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 6,
+        "red_flags": 2,
+        "sources": 12
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.alternating_chills_fever",
+      "name_en": "Alternating chills and fever",
+      "name_zh": "寒熱往來",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 2,
+        "red_flags": 2,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.aversion_to_wind",
+      "name_en": "Aversion to wind",
+      "name_zh": "惡風",
+      "priority_tier": "P1_ZERO_RED_FLAGS",
+      "addressed_in_p18_batch1": true,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 3,
+        "differentiation": 4,
+        "red_flags": 0,
+        "sources": 10
+      },
+      "safety_review_status": "no_specific_red_flags_identified"
+    },
+    {
+      "id": "sym.absence_of_sweating",
+      "name_en": "Absence of sweating",
+      "name_zh": "無汗",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 2,
+        "sources": 9
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dark_urine",
+      "name_en": "Dark yellow or reddish urine",
+      "name_zh": "小便黃赤",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 6,
+        "red_flags": 4,
+        "sources": 10
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.erectile_dysfunction",
+      "name_en": "Erectile dysfunction",
+      "name_zh": "陽痿",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 8,
+        "red_flags": 3,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.borborygmus",
+      "name_en": "Borborygmus (audible bowel sounds)",
+      "name_zh": "腸鳴",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dry_hard_stool",
+      "name_en": "Dry, hard stools",
+      "name_zh": "大便乾硬",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 6,
+        "red_flags": 2,
+        "sources": 10
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.dysphagia",
+      "name_en": "Difficulty swallowing (dysphagia)",
+      "name_zh": "吞嚥困難",
+      "priority_tier": "P2_THIN_DIFFERENTIAL_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 2,
+        "red_flags": 3,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.sputum",
+      "name_en": "Sputum production",
+      "name_zh": "咳痰",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 6,
+        "red_flags": 4,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.rhinorrhea",
+      "name_en": "Runny nose (rhinorrhea)",
+      "name_zh": "流涕",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 7
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.anxiety",
+      "name_en": "Anxiety",
+      "name_zh": "焦慮",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 5,
+        "red_flags": 2,
+        "sources": 11
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.red_eyes",
+      "name_en": "Red eyes",
+      "name_zh": "目赤",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 5,
+        "red_flags": 4,
+        "sources": 7
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.eye_pain",
+      "name_en": "Eye pain",
+      "name_zh": "目痛",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 6,
+        "differentiation": 4,
+        "red_flags": 4,
+        "sources": 7
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.excessive_tearing",
+      "name_en": "Excessive tearing (watery eyes)",
+      "name_zh": "流淚",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 4,
+        "red_flags": 3,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.hair_loss",
+      "name_en": "Hair loss",
+      "name_zh": "脫髮",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 4,
+        "differentiation": 3,
+        "red_flags": 4,
+        "sources": 6
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.rash",
+      "name_en": "Skin rash",
+      "name_zh": "皮疹",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 5,
+        "red_flags": 4,
+        "sources": 5
+      },
+      "safety_review_status": "specific_red_flags_present"
+    },
+    {
+      "id": "sym.scanty_menstruation",
+      "name_en": "Scanty menstrual flow",
+      "name_zh": "月經量少",
+      "priority_tier": "P3_DEEPEN_EXAM_WORKUP_CHAIN",
+      "addressed_in_p18_batch1": false,
+      "current_counts": {
+        "has_definition": true,
+        "inquiry": 5,
+        "differentiation": 5,
+        "red_flags": 3,
+        "sources": 9
+      },
+      "safety_review_status": "specific_red_flags_present"
+    }
+  ]
+}
