@@ -20,23 +20,14 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { parseAppendix, key, EXPECTED } = require("./lib/ncbahm-ch-appendix-c.js");
+const { parseAppendix, key, EXPECTED, ALIASES: LIB_ALIASES } = require("./lib/ncbahm-ch-appendix-c.js");
 
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "data/exams/board_tags.json");
 const CH_MD = "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.md";
 
-// Outline name → record id(s), where pinyin differs. Every entry gives its reason.
-const ALIASES = {
-  "CH Appendix A": {
-    "Han Lian Cao": { ids: ["herb.mo_han_lian"], basis: "Ecliptae Herba;herb.han_lian_cao 已退役併入墨旱蓮(藥典正名)" },
-    "Huai Niu Xi": { ids: ["herb.niu_xi"], basis: "Achyranthis bidentatae Radix = 牛膝(懷牛膝);考綱另列 Chuan Niu Xi (Cyathulae Radix) = herb.chuan_niu_xi" },
-    "Sha Shen": { ids: ["herb.bei_sha_shen", "herb.nan_sha_shen"], basis: "考綱寫 Glehniae/Adenophorae Radix,同時涵蓋北沙參(Glehniae)與南沙參(Adenophorae);herb.sha_shen 已退役" },
-    "Sha Yuan Ji Li": { ids: ["herb.sha_yuan_zi"], basis: "Astragali complanati Semen = 沙苑子(沙苑蒺藜)" },
-    "Yin Chen": { ids: ["herb.yin_chen_hao"], basis: "Artemisiae scopariae Herba = 茵陳(茵陳蒿)" },
-  },
-  "CH Appendix C": {},
-};
+// Aliases live in the shared lib so the builder, the flag fixer and the validator agree (D40 §3).
+const ALIASES = { "CH Appendix A": LIB_ALIASES.A, "CH Appendix C": LIB_ALIASES.C };
 
 const readRecords = (rel) => {
   const j = JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));

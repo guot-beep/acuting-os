@@ -22,7 +22,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { parseAppendixC, key, OUTLINE_CITE } = require("./lib/ncbahm-ch-appendix-c.js");
+const { parseAppendixC, listedEntryFor, key, OUTLINE_CITE } = require("./lib/ncbahm-ch-appendix-c.js");
 
 const FILE = path.join(__dirname, "..", "data/herbs/formulas.json");
 const APPLY = process.argv.includes("--apply");
@@ -34,14 +34,13 @@ const ON_CLAIM = /^★?\s*NCBAHM 2026 CH(?: 考綱)? Appendix C[^；;。]*[；;�
 
 const listed = parseAppendixC();
 if (listed.length !== 181) { console.error(`Appendix C 解析出 ${listed.length} 方，預期 181，停手`); process.exit(1); }
-const byKey = new Map(listed.map((x) => [key(x.pinyin), x]));
 
 const raw = fs.readFileSync(FILE, "utf8");
 const data = JSON.parse(raw);
 const turnedOn = [], turnedOff = [], textKept = [];
 for (const r of data.records) {
   if (r.review_status === "deprecated") continue;
-  const hit = byKey.get(key(r.pinyin));
+  const hit = listedEntryFor("C", r, listed); // pinyin or a reasoned alias (lib ALIASES)
   if (hit && r.on_board_list !== true) {
     r.on_board_list = true;
     r.board_name_en = hit.name_en;

@@ -52,4 +52,29 @@ function parseAppendix(letter, md = fs.readFileSync(OUTLINE_MD, "utf8")) {
 
 const parseAppendixC = (md) => parseAppendix("C", md);
 
-module.exports = { parseAppendix, parseAppendixC, key, EXPECTED, OUTLINE_CITE, OUTLINE_MD };
+// Outline name → record id(s), where the record's pinyin differs from the outline's.
+// One table for the board_tags builder, the formula flag fixer and the validator (D40 §3).
+// Every entry gives its reason; no fuzzy matching anywhere.
+const ALIASES = {
+  A: {
+    "Han Lian Cao": { ids: ["herb.mo_han_lian"], basis: "Ecliptae Herba;herb.han_lian_cao 已退役併入墨旱蓮(藥典正名)" },
+    "Huai Niu Xi": { ids: ["herb.niu_xi"], basis: "Achyranthis bidentatae Radix = 牛膝(懷牛膝);考綱另列 Chuan Niu Xi (Cyathulae Radix) = herb.chuan_niu_xi" },
+    "Sha Shen": { ids: ["herb.bei_sha_shen", "herb.nan_sha_shen"], basis: "考綱寫 Glehniae/Adenophorae Radix,同時涵蓋北沙參(Glehniae)與南沙參(Adenophorae);herb.sha_shen 已退役" },
+    "Sha Yuan Ji Li": { ids: ["herb.sha_yuan_zi"], basis: "Astragali complanati Semen = 沙苑子(沙苑蒺藜)" },
+    "Yin Chen": { ids: ["herb.yin_chen_hao"], basis: "Artemisiae scopariae Herba = 茵陳(茵陳蒿)" },
+  },
+  C: {
+    "Ling Jiao Gou Teng Yin": { ids: ["formula.ling_jiao_gou_teng_tang"], basis: "羚角鉤藤飲與羚角鉤藤湯同一首方(Ting 2026-12-16 裁定);formula.ling_jiao_gou_teng_yin 已退役" },
+  },
+};
+
+// The outline entry a record is listed under (pinyin match or alias), or null.
+function listedEntryFor(letter, record, entries) {
+  for (const [name, a] of Object.entries(ALIASES[letter] || {})) {
+    if (a.ids.includes(record.id)) return entries.find((e) => e.pinyin === name) || null;
+  }
+  const keys = String(record.pinyin || "").split("/").map(key).filter(Boolean);
+  return entries.find((e) => keys.includes(key(e.pinyin))) || null;
+}
+
+module.exports = { parseAppendix, parseAppendixC, listedEntryFor, ALIASES, key, EXPECTED, OUTLINE_CITE, OUTLINE_MD };
