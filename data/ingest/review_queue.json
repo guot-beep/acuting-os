@@ -41,7 +41,7 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "SOL 第一輪醫學證據驗收中(Ting 2026-12-16:未驗收前不合併)",
-        "藥物安全欄位要轉成 acuting-knowledge-patch-v1 逐欄條目(fill/correct + expect);source recheck queue 不得在套用安全修正前清除或改 retrieved_date"
+        "Track C 已可 lift --from-deltas:70 條逐欄條目(fill 44、correct 26),內容閘門 0 擋下,全部高風險、停在待核准(SOL + 臨床安全;correct 另要 Ting)", "8 個 delta 一次混寫多個欄位或是換 setid(metformin、alprazolam、lorazepam、sertraline、zolpidem、celecoxib、atropine、mannitol),要拆成一欄一條才收", "source recheck queue 不得在套用安全修正前清除或改 retrieved_date"
       ],
       "integration_commits": []
     },

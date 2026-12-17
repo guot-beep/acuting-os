@@ -32,6 +32,8 @@ function fixtureRoot() {
       summary_zh: "手指屈肌腱鞘狹窄造成卡住與疼痛。", summary_en: "Narrowing of the flexor tendon sheath causing catching and pain.", related_patterns: [] },
   ] });
   put("data/pathology/pattern_library.json", { records: [{ id: "pattern.qi_stagnation", name_zh: "氣滯", name_en: "Qi Stagnation", review_status: "draft" }] });
+  put("data/pharmacology/drugs.json", { records: [{ id: "drug.digoxin", name_zh: "毛地黃", name_en: "Digoxin", review_status: "draft",
+    warnings_en: null, warnings_zh: null, drug_interactions_en: ["Amiodarone raises digoxin levels."], drug_interactions_zh: ["胺碘酮會升高毛地黃濃度。"] }] });
   put("data/symptoms/symptoms.json", { records: [{ id: "sym.finger_locking", name_zh: "手指卡住", name_en: "Finger locking", review_status: "draft" }] });
   return root;
 }
@@ -271,6 +273,21 @@ t("lift:additive 舊格式轉成契約格式,未對應正式欄位的區塊不�
   assert.deepStrictEqual(p.items[0].sources[0], { type: "pubmed", id: "39716186", locator: "pubmed:39716186 (BMC 2024)" });
   assert.strictEqual(skipped.length, 1);
   assert.deepStrictEqual(KI.validatePatchShape(p), []);
+});
+
+t("lift field_deltas(P07 型):空欄→fill、有值→correct 帶 main 現值當 expect;全是高風險、等 SOL+臨床安全", () => {
+  const root = fixtureRoot(); const store = new KI.Store(root);
+  const src = { base_commit: "f81dfd8f", batch1_deep_xml_audit: [{ drug_id: "drug.digoxin", setid: "set-1", dailymed_xml_url: "https://dailymed.example/set-1.xml", live_spl_version: 9, live_published_date: "2026-01-01",
+    field_deltas: [
+      { field: "warnings_en / warnings_zh", change_type: "missing_field_fill", old_state: "null", spl_section: "5 WARNINGS", new_candidate_en: ["Heart block risk (§5.2)."], new_candidate_zh: ["可能造成房室傳導阻滯(§5.2)。"] },
+      { field: "drug_interactions_en / drug_interactions_zh", change_type: "substantive_update", old_state: "partial", spl_section: "7 DRUG INTERACTIONS", new_candidate_en: ["Amiodarone raises digoxin levels.", "Verapamil raises digoxin levels."], new_candidate_zh: ["胺碘酮會升高毛地黃濃度。", "維拉帕米會升高毛地黃濃度。"] },
+    ] }] };
+  const { patch: p } = KI.liftDeltas(src, { packageId: "packageT", batch: "b1", store, baseSha: "abc1234" });
+  assert.deepStrictEqual(p.items.map((i) => i.op), ["fill", "fill", "correct", "correct"]);
+  assert.deepStrictEqual(p.items[2].expect, ["Amiodarone raises digoxin levels."]);
+  const res = KI.evaluate(store, p, approvalsFile(root, ARCH));
+  assert.ok(res.results.every((r) => r.risk === "high" && r.status === "needs_approval"));
+  assert.ok(res.results[2].reasons.includes("awaiting_ting") && res.results[2].reasons.includes("awaiting_sol"));
 });
 
 t("審核佇列格式:狀態詞彙、integrated 要有 commit、ready 不能有 blocker", () => {

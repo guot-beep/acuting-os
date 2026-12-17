@@ -15,6 +15,7 @@
  *   rollback <audit> [--dry-run]               照稽核檔逆向還原(現況必須仍等於當初寫入的值)
  *   lift --from-additive <file> --package <id> --batch <b> --out <f>
  *                                             把 P13/P14 這種「additive patch」舊格式轉成契約格式
+ *   lift --from-deltas <file> ...             把 P07 這種「field_deltas」西藥標籤稽核轉成契約格式
  *   queue [--check] [--json]                  研究包審核佇列(data/ingest/review_queue.json)
  *   --root <dir>                              換一個資料根目錄(測試用,預設 repo 根)
  *
@@ -544,6 +545,36 @@ function liftAdditive(src, { packageId, batch, branch, baseSha }) {
     scope: `lifted from additive patch (${(src.patches || []).length} records)`, created_at: new Date().toISOString().slice(0, 10), items }, skipped };
 }
 
+/**
+ * lift --from-deltas:P07 這一型「field_deltas」稽核(西藥標籤逐節比對)→ 契約格式。
+ * 每個 delta 是 { field: "warnings_en / warnings_zh", change_type, old_state, new_candidate_en, new_candidate_zh, spl_section }。
+ * missing_field_fill → fill;其他 → correct,expect 取 lift 當下 main 的現值(寫進 expect_basis,審的人看得到基準)。
+ * 研究包自己的 old_state 是描述文字,不能當 expect。
+ */
+function liftDeltas(src, { packageId, batch, branch, store, baseSha }) {
+  const items = [], skipped = [];
+  const rows = Object.values(src).filter(Array.isArray).flat().filter((x) => x && x.drug_id && Array.isArray(x.field_deltas));
+  for (const row of rows) {
+    for (const d of row.field_deltas) {
+      const names = String(d.field || "").split("/").map((s) => s.trim()).filter(Boolean);
+      const en = names.find((n) => /_en$/.test(n)), zh = names.find((n) => /_zh$/.test(n));
+      if (!en || !zh || d.new_candidate_en === undefined || d.new_candidate_zh === undefined) { skipped.push(`${row.drug_id}.${d.field}`); continue; }
+      const sources = [{ type: "dailymed", id: row.setid, url: row.dailymed_xml_url, locator: `${d.spl_section || ""} (SPL v${row.live_spl_version || "?"}, ${row.live_published_date || "?"})` }];
+      for (const [field, value] of [[en, d.new_candidate_en], [zh, d.new_candidate_zh]]) {
+        const rec = store && store.find("drugs", row.drug_id);
+        const current = rec ? rec[field] : undefined;
+        const op = d.change_type === "missing_field_fill" || isEmpty(current) ? "fill" : "correct";
+        const it = { item_id: `${packageId}.${batch}.${row.drug_id}.${field}`, op, record_id: row.drug_id, field, value, sources,
+          reason: `${d.change_type}: ${d.spl_section || ""}`.trim() };
+        if (op === "correct") { it.expect = current === undefined ? null : current; it.expect_basis = `main${baseSha ? "@" + baseSha : ""} at lift time`; }
+        items.push(it);
+      }
+    }
+  }
+  return { patch: { contract: PATCH_CONTRACT, package_id: packageId, batch, branch: branch || null, base_main_sha: baseSha || src.base_commit || null,
+    scope: `lifted from field_deltas (${rows.length} records)`, created_at: new Date().toISOString().slice(0, 10), items }, skipped };
+}
+
 // ---------------------------------------------------------------------------
 // discover / queue
 function git(args, cwd) { return execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 1 << 28 }).trim(); }
@@ -648,8 +679,11 @@ function main(argv) {
     return res.conflicts.length ? 1 : 0;
   }
   if (cmd === "lift") {
-    const src = JSON.parse(fs.readFileSync(argVal(argv, "--from-additive"), "utf8"));
-    const { patch, skipped } = liftAdditive(src, { packageId: argVal(argv, "--package"), batch: argVal(argv, "--batch"), branch: argVal(argv, "--branch") });
+    const fromDeltas = argVal(argv, "--from-deltas");
+    const src = JSON.parse(fs.readFileSync(fromDeltas || argVal(argv, "--from-additive"), "utf8"));
+    const opts = { packageId: argVal(argv, "--package"), batch: argVal(argv, "--batch"), branch: argVal(argv, "--branch"), store };
+    if (fromDeltas) { try { opts.baseSha = git(["rev-parse", "--short", "HEAD"], root); } catch { /* not a repo */ } }
+    const { patch, skipped } = fromDeltas ? liftDeltas(src, opts) : liftAdditive(src, opts);
     fs.writeFileSync(argVal(argv, "--out"), JSON.stringify(patch, null, 2) + "\n");
     console.log(`轉出 ${patch.items.length} 條;沒有正式欄位、未轉的區塊 ${skipped.length} 個(留 staging)`);
     return 0;
@@ -674,4 +708,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { Store, evaluate, applyPatch, rollback, liftAdditive, checkQueue, validatePatchShape, summarize, PATCH_CONTRACT, APPROVAL_CONTRACT, AUDIT_CONTRACT };
+module.exports = { Store, evaluate, applyPatch, rollback, liftAdditive, liftDeltas,checkQueue, validatePatchShape, summarize, PATCH_CONTRACT, APPROVAL_CONTRACT, AUDIT_CONTRACT };
