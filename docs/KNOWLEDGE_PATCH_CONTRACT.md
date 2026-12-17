@@ -1,0 +1,78 @@
+# 知識批次契約 — `acuting-knowledge-patch-v1`
+
+研究包(Antigravity、SOL)要進正式知識庫，一律交成這個格式。Claude 用同一支引擎
+`scripts/knowledge-ingest.js` 檢查與落庫，**不再為單一研究包寫 importer**。
+憲法與各卡片模板照舊適用；這份只規定「怎麼交」。
+
+## 一、放哪裡
+
+`data/staging/<package_id>/<任意名>.patch.json`，跟 `master_manifest.json` 放同一個資料夾。
+manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自己寫 `run_*_tests.mjs`：
+自我檢查用下面第五節的指令就夠了。
+
+## 二、格式
+
+```json
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package15",
+  "batch": "batch1",
+  "branch": "antigravity/p15-...",
+  "base_main_sha": "<開工時的 origin/main>",
+  "scope": "一句話說這批做什麼",
+  "items": [
+    { "item_id": "package15.batch1.cond.trigger_finger.etiology_en",
+      "op": "fill",
+      "record_id": "cond.trigger_finger",
+      "field": "etiology_en",
+      "value": "Repetitive forceful gripping ...",
+      "sources": [{ "type": "pubmed", "id": "39716186", "locator": "BMC Musculoskelet Disord 2024" }] }
+  ]
+}
+```
+
+- `record_id` 只寫 id，不寫檔名。引擎會依前綴找到集合：`herb.` `formula.` `cond.` `pattern.` `tdis.`
+  `sym.` `drug.` `drugclass.` `exam.` `cmp.` `rf.` `ex.`、穴位代碼。
+- `item_id` 在整包裡不能重複，建議用 `<package>.<batch>.<record>.<field>`。
+- 中英兩個欄位各交一條（`etiology_en` 一條、`etiology_zh` 一條）。只交一邊的會被擋。
+
+## 三、op 種類
+
+| op | 用在 | 規則 |
+|---|---|---|
+| `fill` | 補空欄 | 現況必須是空的；有內容就擋，不會覆寫 |
+| `deepen` | 加深既有欄位 | 新值不能比舊值短，清單不能少掉原有項目；要寫 `reason`；**要 Ting 核准** |
+| `correct` | 修正錯誤 | 一定要帶 `expect`（改的是哪個舊值）和 `reason`；**要 Ting 核准** |
+| `add_record` | 新卡 | 帶整筆 `record`，`review_status` 必須是 `"draft"`，不准有 `_staged_*` 欄位；重名會被擋 |
+| `add_relation` | 加關聯 | `value` 是 id 陣列，只加不刪；指不到或指向退役 id 會被擋 |
+| `source_update` | 補出處 | 例如 `field: "field_sources.etiology_en"`，只加不刪 |
+
+任何 op 都可以帶 `expect`。如果 main 在你開工之後被別人改過，這一條就會被擋成 `conflict`，
+不會蓋掉別人的修改。
+
+## 四、一定會被擋的
+
+- 沒有 `sources`，或來源寫 AI（`antigravity`、`gemini`、`model` 這類）。
+- 安全欄位（劑量、毒性、禁忌、慎用、孕期、交互作用、紅旗、刺深）沒有具名來源。
+  具名來源指 PubMed、DailyMed、藥典、教材頁碼、指引這類查得到的出處。
+- 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
+- 指向退役記錄或退役 id。引擎會附上建議的正名，但不會自動改指。
+- 想改 `id`、`code`、`review_status`。
+- `_zh` 欄位裡出現英文句子，或 `_en` 欄位裡出現中文。
+
+## 五、交件前自己先跑
+
+```bash
+node scripts/knowledge-ingest.js check data/staging/<package>/<name>.patch.json
+```
+
+你這邊看到的都會是 `needs_approval`，這是正常的：核准只能由 Claude 依 Ting 或 SOL 的原話登記。
+要修的是 `blocked`。研究包裡自己寫的「已核准」「production authorized」，引擎一律不採信。
+
+## 六、之後由 Claude 做（給 Antigravity 參考）
+
+1. 核准登記在 `data/ingest/approvals/<package>__<batch>.json`。高風險條目要 SOL 與臨床安全兩個核准，
+   `deepen` / `correct` 要 Ting 核准。
+2. 執行 `apply --approvals ... --build`。只寫 ready 的條目，其他的繼續隔離，不用整包一起過。
+   重跑不會重複寫入。每次寫入會留下 `data/ingest/audit/` 稽核檔，`rollback <稽核檔>` 可以逐條還原。
+3. 每個研究包的狀態記在 `data/ingest/review_queue.json`。

@@ -274,6 +274,11 @@ jobs:
       # 帳本落庫工具:agent 唯讀出帳本、這支逐條驗證後才寫(現況不符就拒絕)
       - name: field ledger apply self-test
         run: node scripts/apply-field-ledger.js --self-test
+      # 研究包進正式庫的唯一入口:合成資料跑新增/補空/重跑/衝突/退役/未核准隔離/回滾
+      - name: knowledge ingest engine (synthetic fixtures)
+        run: node scripts/test-knowledge-ingest.js
+      - name: knowledge review queue shape
+        run: node scripts/knowledge-ingest.js queue --check
 
       - name: CARE draft PHI export boundary (never claims a draft is clean)
         run: node scripts/validate-care-draft-phi.js
@@ -319,6 +324,13 @@ jobs:
       # 這個 checkout,所以放在哪個事件都成立。
       - name: mergeability gate regression suite (incl. shallow-clone case)
         run: node scripts/test-branch-mergeable.js
+
+      # Orchestrator v1(2026-12-16):交付範圍判準與唯讀子代理守門的真值表。
+      # 兩支都是純函式 + stdin 管線,不碰 git 歷史,shallow clone 也成立。
+      - name: delivery scope rules + read-only agent guard
+        run: |
+          node scripts/test-check-delivery-scope.js
+          node scripts/test-readonly-guard.js
 
       # 分支對 main 的可合性。放在這裡是因為它必須在**分支的 push**上跑得到 ——
       # PR 事件在衝突時根本不會發生,那正是需要警報的時刻。
@@ -920,6 +932,9 @@ jobs:
       # 2026-12-16 Package 06 驗收:方劑卡考試橫幅只讀 on_board_list,22 首錯標 ★、10 首漏標。
       - name: formula board banner matches NCBAHM 2026 CH Appendix C (source missing = FAIL, not PASS)
         run: node scripts/validate-formula-board-list.js
+      # D40:考綱標記產生檔要是最新,且方劑/中藥布林旗標不准宣稱超過 board_tags。
+      - name: board_tags.json is fresh and booleans never claim more than the outline (D40)
+        run: node scripts/build-board-tags.js --check
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: found_in_formulas counts stay within bounds

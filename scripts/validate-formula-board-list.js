@@ -15,18 +15,18 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { parseAppendixC, key, OUTLINE_MD } = require("./lib/ncbahm-ch-appendix-c.js");
+const { parseAppendixC, listedEntryFor, OUTLINE_MD } = require("./lib/ncbahm-ch-appendix-c.js");
 
 if (!fs.existsSync(OUTLINE_MD)) { console.log("validate-formula-board-list — FAIL(量不到):考綱正本缺檔"); process.exit(2); }
 const listed = parseAppendixC();
 if (listed.length !== 181) { console.log(`validate-formula-board-list — FAIL(量不到):Appendix C 解析出 ${listed.length} 方,預期 181`); process.exit(2); }
-const onList = new Set(listed.map((x) => key(x.pinyin)));
+// pinyin or a reasoned alias (lib ALIASES, D40 §3)
 const recs = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/herbs/formulas.json"), "utf8")).records
   .filter((r) => r.review_status !== "deprecated");
 
 const missing = [], falseOn = [], falseText = [];
 for (const r of recs) {
-  const listedHere = onList.has(key(r.pinyin));
+  const listedHere = !!listedEntryFor("C", r, listed);
   if (listedHere && r.on_board_list !== true) missing.push(`${r.id} ${r.name_zh}`);
   if (!listedHere && r.on_board_list === true) falseOn.push(`${r.id} ${r.name_zh}`);
   if (!listedHere && /^★?\s*NCBAHM 2026 CH(?: 考綱)? Appendix C (官方|相關)/.test(String(r.exam_importance || ""))) falseText.push(`${r.id} ${r.name_zh}`);

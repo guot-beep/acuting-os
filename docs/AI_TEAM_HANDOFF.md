@@ -27,6 +27,16 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-16 Claude:Orchestrator v1 — 交付驗收改由唯讀子代理做(Ting 核准第 1、2 步)
+
+**給所有 AI**:你推的 `claude/` `codex/` `antigravity/` 分支會被自動列出並檢查範圍。判準就是憲法 §一,沒有新規則:
+- `node scripts/check-delivery-scope.js <你的分支>` 自己先跑一次。**HARD** = 越界或紅線(內容線碰 UI/scripts、Codex 碰 `src/**`/`js/cloud-mirror.js`、
+  PROJECT_LOG 有刪行、`data/**` 整檔刪、curriculum)→ 要 Ting 裁定;**SOFT** = 不是你那條線平常的路徑,在本檔或 ANTIGRAVITY_HANDOFF 寫理由。
+  研究包放 `data/staging/**` 不算越界。合併 commit 的衝突解法帶進的檔也會被標出來(落地會換掉 main 上的版本)。
+- 退回時修正單寫在:Antigravity → `ANTIGRAVITY_HANDOFF.md` 你那個 Package;Codex → 本檔頂端「給 Codex」;SOL → Ting 轉貼。
+- 工具:`.claude/agents/acuting-{github-monitor,quality-auditor,task-manager}.md`(唯讀,守門 `.claude/hooks/readonly-guard.js`)、
+  `.claude/skills/acuting-intake`(撿交付 → 判定 → ≤15 行中英日報)。落地仍要 Ting 說「落地」,排程不自己推 main。
+
 ## 2026-12-16 Claude:Package 06 驗收 + 症狀卡 30 張 → 完整內容在 [ANTIGRAVITY_HANDOFF.md 派工索引](ANTIGRAVITY_HANDOFF.md#派工索引)
 
 一行摘要:B/C/D 三軌已落庫(病症 508 → 511);A 軌只取方劑考綱標記修正(22 首錯標 ★、10 首漏標);A/E 其餘留在 staging。
@@ -52,9 +62,9 @@ Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是�
 
 ## 下一階段任務清單(2026-12-16 Claude 排;依「實際學習效益 / 管理成本」排序)
 
-1. **Claude**:定 `board_tags` 資料契約(SWCS 課程軸 + NCBAHM 考綱軸分開存,沿用 Track A 的兩軸結構),再把 Track A 已驗證的對照落庫。完成後 Codex 才能做考綱入口。
+1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 180/181(缺卡 1:蠲痹湯),CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期待做:ACPL Appendix A(副本兩欄抽成一行)、BIO 附錄、Track A domain 對照(先改指 7 個退役 id)。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
 2. **Claude**:中藥考綱標記補齊。Appendix A 有 296 味對得上 repo,但目前只有 48 味標了 `ncbahm_2026_official`。做法沿用方劑那支解析器加閘門。
-3. **Claude**:補兩張方劑卡:桂枝加龍骨牡蠣湯、蠲痹湯(考綱 Appendix C 有,repo 沒有)。
+3. **Claude**:桂枝加龍骨牡蠣湯 ✅ 已上線(課件 p.4 全欄有來源)。**蠲痹湯待 Ting 裁定**:考綱指《醫學心悟》版(American Dragon 頁有組成、劑量範圍、舌脈、禁忌),但沒有任何來源標君臣佐使,加進去會讓 formula_correctness 棘輪 3→4(no-chief)。課件、CloudTCM、臺灣中藥典教的是另一首同名七味方(《楊氏家藏方》系),不可混用。卡片草稿在 Claude 的 scratchpad `add-two-formulas.js jbt`,核准後一行就能落地。順序提醒:改資料後先跑 `build-board-tags.js` 再跑 `build-data.js`,反了 bundle 會舊。
 4. **Ting 核**:30 張新症狀卡是 draft。需要裁定的有兩件:咳嗽卡的別名「咳痰」要不要移到新的咳痰卡;便秘卡的別名「大便乾結」要不要移到大便乾硬卡。
 5. **Codex(12/19 起)**:上表 1 → 2 → 5;3 等契約定好再做。
 6. **Antigravity**:P07 / P07 Batch 2 / P08 三支分支自稱有授權,main 沒有派工單,等 Ting 確認。確認後由 Claude 在 ANTIGRAVITY_HANDOFF 補登。
@@ -83,6 +93,13 @@ Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是�
 - 新增安全審查區塊:本症特有紅旗(118 張)+ 共用安全規則 `safety_flags` 的中英標籤(95 張)+ 沒有特有紅旗時照實寫審查結論
   (查過沒有 3、共用涵蓋 1、尚未審查 2 —— 後者寫明「不代表沒有紅旗」)。之前這些全部沒上畫面。
 - 別名(`aliases_zh/en`)顯示並進搜尋。樣式歡迎照 Ocean Flow 重做;**判斷(何時配對、審查結論怎麼寫)請不要改**。
+
+## 2026-12-16 Claude:研究包整合引擎(knowledge-ingest v1)
+
+研究包進正式庫改走一支引擎 `scripts/knowledge-ingest.js`(契約 [`KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md)),不再一包一支 apply-*.js。
+逐條判定 ready / already_applied / needs_approval / blocked;核准只認 `data/ingest/approvals/`;高風險要 SOL + 臨床安全、加深/修正要 Ting;
+同一包已核准的先上,其他隔離;稽核檔可回滾。審核佇列 `data/ingest/review_queue.json`(P06–P14,11 列)。**這次沒有寫任何 canonical 資料。**
+Antigravity 交件格式見 ANTIGRAVITY_HANDOFF;Codex 之後要做審核佇列畫面時,讀這個 JSON 即可(UI freeze,這次不碰畫面)。
 
 ## 2026-12-16 Claude:學習層開放寫入前的準備(保護、值得學、知識缺口、收據)
 

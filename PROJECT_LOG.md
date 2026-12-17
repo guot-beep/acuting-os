@@ -1,3 +1,43 @@
+## 2026-12-16 — Orchestrator v1:交付驗收工具(Claude)
+
+- **做了什麼**:`scripts/check-delivery-scope.js`(分支前綴 → 憲法 §一 判 HARD/SOFT、刪行/刪檔、同檔碰撞、對 main 衝突、已併入)、`.claude/hooks/readonly-guard.js`、三個唯讀 agent、`acuting-intake` skill、`acuting-dispatch` 指向既有 `skills/`。沒有新佇列檔、沒有改任何資料或畫面。
+- **數字**:`test-check-delivery-scope` 34/34、`test-readonly-guard` 50/50(含 Git Bash 實際 hook 指令:push exit 2、log exit 0、讀 Downloads exit 2);兩支進 CI green job。
+- **乾跑**(main @ de7dcaa3 時的 21 條未併入分支):HARD 1 條(`antigravity/integrate-p0-p11-pharm65-20261216`:js/knowledge.js、styles.css、2 支 scripts,皆來自合併 commit 的衝突解法)、對 main 衝突 7 條、已併入 1 條。
+- **未解**:agent 檔實際被 Claude Code 載入、hook 在子代理裡觸發,要第一次真跑時由 monitor 的「守門自檢」確認(本機 headless CLI 沒登入,量不到)。雲端已有每小時「Antigravity patrol」(會自己落地)與每天 5:00 晨報,跟本工具重疊,是否改用本工具、停掉自動落地,等 Ting 裁定 —— 所以這次**沒有**新增本機排程。
+- **研究包**:auditor 與 intake 直接用 `scripts/knowledge-ingest.js` check/preview/queue(aeff0b85),package 狀態正本是 `data/ingest/review_queue.json`;守門擋 apply/rollback/lift。
+- **下一步**:Ting 裁定巡檢排程(見「未解」)。
+
+## 2026-12-16 — 研究包整合引擎 knowledge-ingest v1(Claude)
+
+Ting:「Knowledge Infrastructure & Mass Ingestion Program」Priority 0/1 基礎設施。
+
+- **做了什麼**:`scripts/knowledge-ingest.js`(discover / check / preview / apply / rollback / lift / queue)+ 契約 `docs/KNOWLEDGE_PATCH_CONTRACT.md` + 審核佇列 `data/ingest/review_queue.json`(P06–P14 共 11 列)+ 欄位擴充登記 `data/ingest/field_extensions.json`(空)。重用 apply-field-ledger 的路徑解析;退役判定與 validate-retired-id-references 同一規則。
+- **數字**:`node scripts/test-knowledge-ingest.js` 23/23;故意弄壞 12 種 12/12 抓到。真資料乾跑(唯讀,沒寫):P13 lift 326 條 → 待核准 326、擋下 0(高風險 51);P14 lift 679 條 → 待核准 504、擋下 175(7 個證型庫沒用過的欄位)。
+- **canonical 資料 0 筆變動**;沒有碰 UI、病例、D1。CI 加兩步(引擎合成測試、佇列格式)。
+- **未做**:P07 安全修正轉契約條目(等 SOL)、P08/P09/P10/P11 契約審查、P06 A/E、核准檔範本與第一次正式 apply。
+- 研究包交件格式已寫進 ANTIGRAVITY_HANDOFF;AI_TEAM_HANDOFF 一段連結。
+
+## 2026-12-16 — 考綱缺卡:桂枝加龍骨牡蠣湯上線、蠲痹湯待裁(Claude)
+
+Ting:「D40 核准，羚角鉤藤飲跟湯是同一首方」「先補那兩張缺的方劑卡」。
+
+- D40 → ACCEPTED。羚角鉤藤飲 → 湯卡(別名表 `scripts/lib/ncbahm-ch-appendix-c.js` ALIASES,產生器／修正器／驗證器共用);湯卡 `on_board_list` 改 true。
+- **桂枝加龍骨牡蠣湯**新卡:7 味、劑量、君臣佐使、功效、主治取自課件 CHM Formulation 2 p.4;證型取自 AD 181 第 053 條;出處典籍與禁忌沒有來源，留空。桂枝湯 formula_family 併入反向關係。卡片在瀏覽器讀過。
+- CH Appendix C 現在 180/181(`node scripts/build-board-tags.js`)。
+- **蠲痹湯未落地，待 Ting 裁定**:考綱英文名指《醫學心悟》版。組成 11 味、劑量範圍、舌脈、禁忌都有 American Dragon 來源，但沒有君臣，會讓 formula_correctness 棘輪 3→4。課件 p.756、CloudTCM 304、臺灣中藥典第 55 方是另一首同名七味方，不可混用。
+- 踩坑：先跑 build-data 再跑 build-board-tags,bundle 的 boardTags 會是舊的，CI「generated data is committed and current」擋下。
+
+## 2026-12-16 — D40 考綱標記格式第一期(Claude)
+
+Ting:「繼續做考綱標記的欄位格式」。
+
+- **契約**:DECISIONS D40(PROPOSED,結構性部分待 Ting 核准)。考綱軸與課程軸(D38 `curriculum_refs`)分開；考綱軸是產生檔 `data/exams/board_tags.json`,以紀錄 id 為鍵，由 `scripts/build-board-tags.js` 從 `curriculum/board/` 考綱副本產生,CI `--check` 擋過期與手改。
+- **數字**(`node scripts/build-board-tags.js` 可重現):CH Appendix A 304/304(拼音 299 + 別名 5,其中沙參一條對到北/南沙參兩筆)、Appendix C 178/181,共 483 筆紀錄。缺卡 3:桂枝加龍骨牡蠣湯、蠲痺湯、羚角鉤藤飲(庫裡 Yin 卡已退役、Tang 卡在用，是否同方仍待 Ting 裁，所以不寫別名)。
+- **旗標改成衍生值**:方劑 `on_board_list` ⇔ Appendix C;中藥 `ncbahm_2026_official` 只准標在 Appendix A。兩者現況 0 衝突，有負向測試。
+- **解析器**:`parseAppendix("A"|"C")`,排除三行 PDF 頁尾。舊版會讓 7 個方劑英文名黏上版權頁尾;已查 `board_name_en` 0 筆受影響。
+- **未做**:沒有 UI(留給 Codex);ACPL/BIO 附錄;Track A domain 對照。舊旗標待清:方劑 `ncbahm_2026_official` 3、`exam_rating` 3 筆不在考綱,`nccaom_high_yield` 41 筆無來源，且印在列表卡上。
+- P07 / P07 Batch 2 / P08 授權已補登進 ANTIGRAVITY_HANDOFF(`20686c12`)。SOL 第一輪審查中,Claude 不重複審、不合併。
+
 ## 2026-12-16 Claude — Package 06 驗收 + 方劑考綱標記修正 + 症狀卡 30 張 + 文件分工
 
 Ting:「Package 06 … 請補登正式 dispatch,直接審核現有成果」;「統一 AI 協作規範」;「Codex 恢復前的準備」;「繼續做那30張症狀卡」。

@@ -1362,3 +1362,32 @@ Context: Ting 的 `AcuTing_OS_TCM_First_Clinical_Standard_v2.md`(2026-12-09)與�
 6. **舊病例整理**:唯讀盤點 → 欄位層級預覽 → Ting 核准一批 → 交給登入病例視窗寫入(主線不寫病例) → 前後比對。搬欄位先搬再改。
 - **待 Ting 決定**:既有病歷裡的 CPT 與保險資訊刪除或標「行政·非臨床」;學習層內容的產生者(暫照 Standard v2:ChatGPT 產、Claude 驗證)。
 - **Reconsider only if**:學習層需要跨病例查詢(屆時再拆表,不回頭塞進 SOAP);或醫師開始在病歷寫結構化辨證(那就是 recorded,直接進紀錄層)。
+
+## D40 — 考綱標記(board axis)欄位格式:產生檔 `data/exams/board_tags.json`,與課程軸分開 · ACCEPTED(Claude 設計 2026-12-16;Ting 2026-12-16 核准原話:「D40 核准」)
+
+Context: 量到的現況(2026-12-16 main)——同一件事「這筆在不在 NCBAHM 2026 考綱裡」散在 7 種欄位、形狀各異,彼此矛盾:
+方劑 `on_board_list` 178(已由 validate-formula-board-list 對 Appendix C 鎖住)、`ncbahm_2026_official` 57(3 筆不在考綱、124 筆考綱方沒標)、
+`exam_rating` 58(同 3 筆宣稱「官方大綱必考」)、`nccaom_high_yield` 192(41 筆不在考綱、0 筆有來源,卻印在方劑列表卡上);
+中藥 `ncbahm_2026_official` 48/304;穴位、西藥用 `exam_star` / `board_priority`(課件星號,不是考綱)。課程軸則已由 D38 §10 定為
+`curriculum_refs: ["swcs2_lab#N"]`。
+
+1. **兩條軸分開,永不混寫。** 課程軸 = 學校課件(`curriculum_refs`,D38 §10,不變);考綱軸 = NCBAHM 官方考綱。課程節點不是考綱節點,
+   課件星號(`exam_star`、`board_priority`)不得當成考綱宣稱。
+2. **考綱軸存在一個產生檔 `data/exams/board_tags.json`**,以紀錄 id 為鍵:`{ id, tags: [{ exam, node, entry, basis, match, alias_basis? }] }`。
+   由 `scripts/build-board-tags.js` 從 `curriculum/board/*.md` 考綱副本與正典紀錄產生,不手改;CI 跑 `--check`,過期或被手改就紅。
+   不把考綱欄位寫進每張卡(避免第八種形狀,也避免合併時被整檔覆蓋)。
+3. **`basis` 兩種**:`appendix_listed`(考綱的窮舉清單逐條對上,機器可驗)與 `topic_mapped`(domain 節點的主題對照,需人工審,第二期)。
+   `match` 兩種:`pinyin`(拼音或其中一個「/」分隔寫法完全相等)與 `alias`(寫在產生器別名表、每筆附理由)。**不准模糊比對**;
+   一條對到兩筆就停手要求寫成別名;別名指向退役或不存在的 id 就停手。
+4. **對不上的考綱條目列在 `unmatched`**——那是內容缺口(缺卡),不是錯誤。退役重複卡是否等於考綱條目屬於裁定,未裁前不寫別名。
+5. **既有布林旗標是衍生值,不是第二個正本。** `on_board_list === true` ⇔ 方劑在 board_tags 的 CH Appendix C;中藥 `ncbahm_2026_official` 只准標在
+   board_tags 有 CH Appendix A 的紀錄上。`nccaom_high_yield`、`exam_rating` 沒有來源,不得再當考綱宣稱(清理另開批次,先讀渲染端)。
+6. **解析器只有一支**:`scripts/lib/ncbahm-ch-appendix-c.js`(`parseAppendix("A"|"C")`,預期 304 / 181,不符就停手;處理跨行英文名、巢狀括號、三行頁尾)。
+7. **渲染**:畫面只讀 bundle 裡的 `boardTags`(core 分片),不讀 staging;查不到 = 不顯示考綱標記,不准用 `exam_star` 之類頂替。UI 由 Codex 做。
+
+- **第一期已做**:CH Appendix A 304/304、Appendix C 179/181,共 484 筆紀錄;缺卡 2:Gui Zhi Jia Long Gu Mu Li Tang、Juan Bi Tang。
+  Ling Jiao Gou Teng Yin → `formula.ling_jiao_gou_teng_tang`(Ting 2026-12-16 原話:「羚角鉤藤飲跟湯是同一首方」),湯卡 `on_board_list` 隨之改 true。
+  別名表在 `scripts/lib/ncbahm-ch-appendix-c.js` 的 `ALIASES`,產生器、方劑旗標修正器、validate-formula-board-list 共用。
+- **第二期**:ACPL Appendix A(副本 PDF 兩欄抽成同一行,要先重抽或手工列表)、BIO Appendix A/B/C、P06 Track A 的 domain 節點對照(topic_mapped,
+  分支 `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f`,7 個退役 id 先改指向)。
+- **Reconsider only if**:考綱改版(換副本、重跑產生器、`outline_version` 換新);或需要逐卡人工覆寫考綱標記(那時才加一個手寫的覆寫檔,仍不寫進卡片)。

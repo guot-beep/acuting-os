@@ -688,6 +688,17 @@
           ],
           "indication_zh": "發汗太過，漏汗不止、惡風、小便難、四肢微急",
           "source": "curriculum 方剂学汇总 Table 14 (Gui Zhi Tang)"
+        },
+        {
+          "relation": "加",
+          "formula_id": "formula.gui_zhi_jia_long_gu_mu_li_tang",
+          "name_zh": "桂枝加龍骨牡蠣湯",
+          "change": [
+            "+龍骨 9g",
+            "+牡蠣 9g"
+          ],
+          "indication_zh": "陰陽失調、遺精夢交",
+          "source": "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4"
         }
       ],
       "american_dragon_url": "https://americandragon.com/Herb%20Formulas%20copy/GuiZhiTang.html",
@@ -109381,9 +109392,9 @@
       "tags_fetched_at": "2026-07-23T07:43:34.860Z",
       "tags_source_url": "https://cloudtcm.com/formula/575",
       "cloudtcm_url": "https://cloudtcm.com/formula/575",
-      "on_board_list": false,
-      "exam_importance": "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍",
-      "exam_star": 0,
+      "on_board_list": true,
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
       "field_sources": {
         "on_board_list": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
@@ -109434,6 +109445,9 @@
         ],
         "modern_diseases_en": [
           "2026-09-10 逐項譯自本筆 modern_diseases_zh(病名字典 15 項,Claude 譯 + 對抗式覆核);順序與 zh 相同,未新增病名"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
         ]
       },
       "cloudtcm_id": 575,
@@ -109716,7 +109730,8 @@
         "Malignant neoplasm of nasopharynx (nasopharyngeal carcinoma)",
         "Rheumatic heart disease",
         "Mitral stenosis"
-      ]
+      ],
+      "board_name_en": "Antelope Horn and Uncaria Decoction"
     },
     {
       "id": "formula.ma_xing_shi_gan_tang",
@@ -143275,6 +143290,184 @@
         ],
         "modifications_en": [
           "curriculum/formulas/Herbal Formulations Comprehensive.docx.md#p79"
+        ]
+      }
+    },
+    {
+      "id": "formula.gui_zhi_jia_long_gu_mu_li_tang",
+      "name_zh": "桂枝加龍骨牡蠣湯",
+      "name_en": "Cinnamon Twig Decoction plus Dragon Bone and Oyster Shell",
+      "pinyin": "Gui Zhi Jia Long Gu Mu Li Tang",
+      "review_status": "draft",
+      "category": "固澀劑 / Stabilize and Bind",
+      "category_zh": "固澀劑",
+      "category_en": "Stabilize and Bind",
+      "public_safe": false,
+      "on_board_list": true,
+      "board_name_en": "Cinnamon Twig Decoction plus Dragon Bone and Oyster Shell",
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
+      "composition": [
+        {
+          "herb_id": "herb.gui_zhi",
+          "herb_zh": "桂枝",
+          "name_zh": "桂枝",
+          "herb_en": "Cinnamon Twig",
+          "name_en": "Cinnamon Twig",
+          "pinyin": "Gui Zhi",
+          "dose_g": "9g",
+          "role_zh": "君",
+          "role_en": "Chief",
+          "decoction_reference_g": "9g"
+        },
+        {
+          "herb_id": "herb.bai_shao",
+          "herb_zh": "白芍",
+          "name_zh": "白芍",
+          "herb_en": "White Peony Root",
+          "name_en": "White Peony Root",
+          "pinyin": "Bai Shao",
+          "dose_g": "9g",
+          "role_zh": "君",
+          "role_en": "Chief",
+          "decoction_reference_g": "9g"
+        },
+        {
+          "herb_id": "herb.long_gu",
+          "herb_zh": "龍骨",
+          "name_zh": "龍骨",
+          "herb_en": "Dragon Bone",
+          "name_en": "Dragon Bone",
+          "pinyin": "Long Gu",
+          "dose_g": "9g",
+          "role_zh": "臣",
+          "role_en": "Deputy",
+          "preparation_zh": "先煎",
+          "decoction_reference_g": "9g"
+        },
+        {
+          "herb_id": "herb.mu_li",
+          "herb_zh": "牡蠣",
+          "name_zh": "牡蠣",
+          "herb_en": "Oyster Shell",
+          "name_en": "Oyster Shell",
+          "pinyin": "Mu Li",
+          "dose_g": "9g",
+          "role_zh": "臣",
+          "role_en": "Deputy",
+          "preparation_zh": "先煎",
+          "decoction_reference_g": "9g"
+        },
+        {
+          "herb_id": "herb.sheng_jiang",
+          "herb_zh": "生薑",
+          "name_zh": "生薑",
+          "herb_en": "Fresh Ginger Root",
+          "name_en": "Fresh Ginger Root",
+          "pinyin": "Sheng Jiang",
+          "dose_g": "9g",
+          "role_zh": "佐",
+          "role_en": "Assistant",
+          "decoction_reference_g": "9g"
+        },
+        {
+          "herb_id": "herb.da_zao",
+          "herb_zh": "大棗",
+          "name_zh": "大棗",
+          "herb_en": "Jujube",
+          "name_en": "Jujube",
+          "pinyin": "Da Zao",
+          "dose_g": "12 pieces",
+          "role_zh": "佐",
+          "role_en": "Assistant",
+          "decoction_reference_g": "12 pieces"
+        },
+        {
+          "herb_id": "herb.gan_cao",
+          "herb_zh": "甘草",
+          "name_zh": "甘草",
+          "herb_en": "Licorice Root",
+          "name_en": "Licorice Root",
+          "pinyin": "Gan Cao",
+          "dose_g": "6g",
+          "role_zh": "使",
+          "role_en": "Envoy",
+          "decoction_reference_g": "6g"
+        }
+      ],
+      "actions_en": [
+        "Restrains essence",
+        "Suppresses rebellion",
+        "Regulates and harmonizes Yin and Yang",
+        "Tonifies Yin and Yang",
+        "Harmonizes Ying and Wei"
+      ],
+      "actions_zh": [
+        "固精",
+        "降逆",
+        "調和陰陽",
+        "補益陰陽",
+        "調和營衛"
+      ],
+      "pattern_indications_en": [
+        "Lack of Heart-Kidney communication",
+        "Yin and Yang deficiency",
+        "Tai Yang Zhong Feng with Kidney Jing deficiency"
+      ],
+      "pattern_indications_zh": [
+        "心腎不交",
+        "陰陽兩虛",
+        "太陽中風兼腎精不足"
+      ],
+      "clinical_manifestations_en": "Spermatorrhea, or dreaming of sexual intercourse (in women); lower abdominal pain; occasional watery diarrhea; dizziness; insomnia; tight pulse.",
+      "clinical_manifestations_zh": "遺精，或女子夢交；少腹痛；時有水瀉；頭暈；失眠；脈緊。",
+      "derived_from": {
+        "formula_id": "formula.gui_zhi_tang",
+        "name_zh": "桂枝湯",
+        "relation": "加",
+        "change": [
+          "+龍骨 9g",
+          "+牡蠣 9g"
+        ],
+        "indication_zh": "陰陽失調、遺精夢交",
+        "source": "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4（Commentary: modification of Gui Zhi Tang）"
+      },
+      "curation_note": "2026-12-16 補建(NCBAHM 2026 CH Appendix C 有、repo 原本沒有)。組成、劑量、君臣佐使、功效、主治取自課件 CHM Formulation 2 p.4(教材 p.439,固澀類);證型取自 AD 181 考綱方檔第 053 條。課件與 AD 都沒寫出處典籍與禁忌,這兩欄留空不補。甘草課件寫 Gan Cao(非炙),照原文。",
+      "field_sources": {
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "board_name_en": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "category_zh": [
+          "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4（secure essence）"
+        ],
+        "composition": [
+          "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4"
+        ],
+        "actions_en": [
+          "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4",
+          "curriculum/formulas/NCBAHM_2026_AD_181_Formulas_Name_Actions_Syndromes.md#053 Gui Zhi Jia Long Gu Mu Li Tang"
+        ],
+        "actions_zh": [
+          "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4",
+          "curriculum/formulas/NCBAHM_2026_AD_181_Formulas_Name_Actions_Syndromes.md#053 Gui Zhi Jia Long Gu Mu Li Tang"
+        ],
+        "pattern_indications_en": [
+          "curriculum/formulas/NCBAHM_2026_AD_181_Formulas_Name_Actions_Syndromes.md#053 Gui Zhi Jia Long Gu Mu Li Tang"
+        ],
+        "pattern_indications_zh": [
+          "curriculum/formulas/NCBAHM_2026_AD_181_Formulas_Name_Actions_Syndromes.md#053 Gui Zhi Jia Long Gu Mu Li Tang"
+        ],
+        "clinical_manifestations_en": [
+          "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4"
+        ],
+        "clinical_manifestations_zh": [
+          "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4"
         ]
       }
     }
