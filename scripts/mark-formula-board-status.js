@@ -37,19 +37,12 @@ const IMPORTANCE = "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —�
 const OFF_LIST = "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑 —— 臨床與課程用，不在應試範圍";
 
 // ── read Appendix C ─────────────────────────────────────────────────────────
-const md = fs.readFileSync(OUTLINE_MD, "utf8");
-const starts = [...md.matchAll(/Appendix C/g)].map((m) => m.index);
-if (!starts.length) { console.error("找不到 Appendix C —— 考綱檔案結構變了？"); process.exit(1); }
-const tail = md.slice(starts[starts.length - 1]);
-const end = tail.search(/Appendix D/);
-const block = end > -1 ? tail.slice(0, end) : tail;
-
-const listed = [];
-for (const line of block.split("\n")) {
-  const m = /^•\s+([A-Z][A-Za-z' ]+?)\s*\(([^)]+)\)\s*$/.exec(line.trim());
-  if (m) listed.push({ pinyin: m[1].trim(), name_en: m[2].trim() });
-}
-if (listed.length < 100) { console.error(`Appendix C 只解析出 ${listed.length} 方，明顯不對，停手`); process.exit(1); }
+// Shared parser (2026-12-16): the old one-line regex here found 169 of 181 —
+// it dropped wrapped English names and nested parentheses. WARNING: --apply
+// still overwrites exam_importance wholesale; for flag-only corrections use
+// scripts/fix-formula-board-list-2026.js instead.
+const listed = require("./lib/ncbahm-ch-appendix-c.js").parseAppendixC(fs.readFileSync(OUTLINE_MD, "utf8"));
+if (listed.length !== 181) { console.error(`Appendix C 解析出 ${listed.length} 方，預期 181，停手`); process.exit(1); }
 
 const key = (s) => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
 const byKey = new Map(listed.map((x) => [key(x.pinyin), x]));

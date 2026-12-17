@@ -1,16 +1,169 @@
-## 📋 正式派工 Package 07（2026-12-16，Ting 正式授權，Batch 1 Staging 已交付待審）—— Academic Coverage & Clinical Safety Research（Staging Pack）
+# ANTIGRAVITY HANDOFF — Antigravity 的派工單與驗收狀態
 
-- **授權依據**：Ting 2026-12-16 正式派工授權（「本訊息為 Ting 正式派工授權」），同步備註 Package 06（`antigravity/p06-swcs-board-pack-20261216` @ `d78be22f`）為 Ting 與 SOL 同日上午規劃並留待 Claude 驗收，本輪未觸碰 Package 06 與已凍結之三條 Package 05 分支。
-- **獨立研究分支**：`antigravity/p07-academic-safety-research-20261216`（基底 `origin/main` @ `f81dfd8f`）
-- **跨線邊界確認**：Codex 執行 Knowledge Architecture V3 / UI 整改；Claude 負責 Package 06 驗收與資料整合；本派工僅改動 `docs/ANTIGRAVITY_HANDOFF.md` 與 `data/staging/package07/` 5 份結構化 JSON，零觸碰 canonical／generated／UI／D1／驗證器。
-- **實際交付成果（`data/staging/package07/`，全數 `draft`，0 筆無效 canonical ID）**：
-  - `master_manifest.json`：總索引、SHA-256 校驗、覆蓋矩陣與 Claude 整合清單。
-  - `track_a_swcs123_academic_coverage.json`：授權解析本機 `Western Clinical Science 3 Notes.pdf`（36/36 頁）與 `WCS1 Notes.pdf`（34/34 頁）；索引 SWCS3 實際 7 單元／63 主題對照 `origin/main`（38 covered / 19 partially_covered / 6 missing）；SWCS2 Lab 50/50 已於 main；SWCS2 Lecture 9–10 維持 `SOURCE_PENDING`；提出 4 筆 P06 Track E 修正候選（未改動 P06）；標記 WCS1 p.2 舊 JNC 7 血壓分級偏移。
-  - `track_b_ncbahm_2026_unmatched_audit.json`：逐一核查 NCBAHM Jan 2026 附錄 22/22 項 —— ACPL Appendix A 7/7（6 筆為既有 canonical card 僅需 alias/拼寫映射，含 `ex.le3` `Baizhongwo→Baichongwo` 與 `ex.ue7` `Yaotongxue` 防混淆；1 筆真正缺口：`Jianqian/Jianneiling` `M-UE-48`）；CH Appendix C 2/2 真正缺口（`桂枝加龍骨牡蠣湯`、`《醫學心悟》蠲痹湯`）；CH Appendix A 4/4 全為既有 canonical card（0 重複建卡：`bai_ji_li`、`niu_xi`、`sha_yuan_zi`、`yin_chen_hao`）；CH Appendix D 9/9（4 筆既有卡須強化 FDA/CITES/DEA/Hg 旗標，5 筆待建停用參考卡，另附 `herb.qing_mu_xiang` 馬兜鈴酸交叉提醒）。
-  - `track_c_pharm_safety_recheck_batch1.json`：核對 `source_recheck_queue.json` 52 筆扣除 P03/P04 10 筆抗凝／抗血小板後之剩餘 **42 筆** —— 42/42 即時 DailyMed API 版本與產品範圍核查，其中 **Batch 1 高風險 20/42** 逐節比對 2026 即時 SPL XML（抓出 2 筆嚴重給藥途徑錯配：`drug.mannitol` 綁到泌尿道沖洗液 `URETHRAL`→建議更換靜注 `OSMITROL 0d914965-...`、`drug.atropine` 綁到 1% 眼科眼藥水 `OPHTHALMIC`→建議更換注射液 `fbfdf718-...`；13 筆實質安全更新候選含 `drug.phenytoin` 漏口服肝毒／delavirdine 禁忌；5 筆輕度補強；42 筆全體盤點出 28/42 缺 `drug_interactions_en`、16/42 殘留舊 FDA 懷孕字母分類、1 筆 `drug.acetaminophen` OTC 雙層來源需求）。剩餘 **22/42** 列入 Batch 2 待辦，未提前申請移出佇列。
-  - `track_d_herb_drug_safety_batch1.json`：10/10 優先高風險中藥（麻黃、附子、制川烏、制草烏、何首烏、甘草、丹參、當歸、大黃、人參）以即時 FDA SPL、NIH NCCIH、LiverTox 與 PubMed 查證，標出 5 筆既有中藥正本卡臨床錯誤／缺漏（`herb.gan_cao`「假性醛固酮減少症」方向寫反、`herb.dan_shen` 擴張血管卻寫血壓升高之矛盾、`herb.he_shou_wu` 完全漏寫肝毒性、`herb.chuan_wu` 與 `herb.cao_wu` `cautions` 空白），產出 21 條嚴格分層候選交互邊（`6 label_named`、`1 human_clinical_trial`、`1 pharmacokinetic_study`、`6 human_case_report`、`2 animal_in_vitro`、`5 theoretical`），並精確對應庫內 202 筆方劑組成參照。
-- **驗證紀錄（本機實跑）**：`validate-ui-freeze`、`check-validation-ratchet`、`check-branch-mergeable origin/main`、`git diff --check`、離線 JSON 與 canonical ID 參照驗證（0 筆無效 ID）；GitHub Actions CI 待推上遠端後檢視。
-- **尚未結案／下一批次**：SWCS2 Lecture 9–10 維持 `SOURCE_PENDING`；Track C Batch 2 剩餘 22/42 藥物全 XML 比對；Track D Batch 2 次高風險中藥；所有候選待 Claude 與 SOL 審核裁定後方可進入 canonical 寫入。
+> **這份檔案只管兩件事:Antigravity 的派工單,以及每張派工單的驗收狀態。**(2026-12-16 Ting 裁定,正本在憲法 §一)
+> - 派工單由 Ting 或 Claude 開;驗收結果由 Claude 填。Antigravity 只讀這份,不寫。
+> - 一件任務的完整內容只寫在這裡。`AI_TEAM_HANDOFF.md` 和 `PROJECT_LOG.md` 只放一行連結。
+> - **沒有派工單的分支,不審、不落地。** 開工前先確認下方索引有你的 Package 編號。
+>   如果 Ting 是在別處(例如跟 SOL)口頭授權,請 Ting 或 Claude 先在這裡補登,再開始做。
+> - 巡檢旗標(🔍)只記錄有新分支,不是派工單。
+
+## 派工索引
+
+| Package | 分支 @ HEAD | 狀態 | 結果 |
+|---|---|---|---|
+| P05 | exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8` | ✅ 已落地 `66b404d2` | 見 AI_TEAM_HANDOFF「Package 05 整合」 |
+| **P06** | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | ✅ 已驗收(補登,見下) | B/C/D 落庫;A 只取方劑考綱標記修正;A/E 其餘留 staging |
+| P07 | `antigravity/p07-academic-safety-research-20261216` @ `54fefd67` | 🟡 已授權(補登),SOL 第一輪審查中 | 研究與 staging。Antigravity 依 SOL 意見修正;SOL 驗收後才交 Claude 做架構/安全/整合審核。**未驗收前不合併** |
+| P07 Batch 2 | `antigravity/p07-batch2-safety-research-20261216` @ `4dca96ae` | 🟡 同上 | 同上 |
+| P08 | `antigravity/p08-patient-education-research-20261216` @ `41fcdc04` | 🟡 同上 | 同上(病人衛教;衛教語言獨立於介面語言) |
+
+**P07 / P07 Batch 2 / P08 授權補登(2026-12-16)。** Ting 原話:「正式確認:Package 07、Package 07 Batch 2、Package 08 均為 Ting 授權、SOL 派工的研究及 staging 任務,並非 Antigravity 擅自開工。」「目前 SOL 負責 P07/P08 的第一輪獨立審查,Antigravity 負責修正。Claude 不需要立即重複審查,也不要直接合併未驗收資料。」下方對應的 🔍 巡檢旗標因此結案。
+允許的檔案:各自的 `data/staging/package07*/`、`data/staging/package08/`。禁止:canonical `data/**.json`、`data/generated/**`、UI、scripts。
+**流程(之後的 P09–P11 同樣適用):** SOL 派工 → Antigravity 在獨立分支做 → SOL 第一輪驗收 → Claude 做架構、安全與正式整合審核 → 落庫。新的 Package 編號開工前先在這張表登記。
+
+**交件格式(2026-12-16 起,Ting「讓 Antigravity 可以持續大量生產醫學知識」)。** 要進正式庫的內容,
+除了 manifest,另交一份 `data/staging/<package>/<名>.patch.json`,格式照 [`docs/KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md)。
+交件前自己跑 `node scripts/knowledge-ingest.js check <patch>`,把 `blocked` 修到 0(`needs_approval` 是正常的,核准由 Claude 依 Ting/SOL 原話登記)。
+不用再每包寫 `run_*_tests.mjs`。各包審核狀態在 `data/ingest/review_queue.json`(本表仍是派工正本)。
+P13/P14 這種 `canonical_field_patches_additive` 舊格式,Claude 用 `lift` 轉,不用重交;P14 有 7 個證型庫從沒用過的欄位(175 條),要先定欄位契約。
+
+---
+
+## 🔍 巡檢旗標(2026-12-17 凌晨,自動巡檢,只記不審)——又多 2 支新分支 P12 Batch 2、P15/16,這份檔案沒有登記派工單
+
+遠端又多推 2 支分支,一樣是自訂 Package 編號,上面「派工索引」表從未登記過:
+
+- `antigravity/p12-pharmacology-batch2-20261216`(`346db09f`)——自稱「Pharmacology Expansion
+  Batch 2,25 個高優先西藥,涵蓋全部 15/15 優先類別,累計 115 味」
+- `antigravity/p15-16-herbs-formulas-batch1-20261216`(`64b19fdb`)——自稱「366 筆中藥/226 筆方劑
+  完整度盤點、20 味高風險毒性藥材加深、NCBAHM Appendix C 最後一首方(蠲痹湯)、19 筆方劑禁忌全補」
+
+只做了範圍確認,**沒有逐條驗證內容或來源**:兩支分支各自的 base 都比目前 `origin/main`
+舊(落後 4–7 個 commit),直接對 main HEAD 跑 `git diff --stat` 會把 main 之後新加的檔案
+(`scripts/knowledge-ingest.js`、`.claude/agents/**` 等)誤判成「被刪除」——改用各自真正的
+merge-base 重跑後確認:**兩支都只新增自己 `data/staging/package12_batch2/**`、
+`data/staging/package15_16/**` 底下的檔案,相對各自 base 零刪除、零修改既有檔案**,沒有碰任何
+canonical `data/**.json`、沒有碰 `data/generated/**`、沒有動 UI/scripts,也沒有碰
+`herb_canon_shortlist.json`。兩支 manifest 都自己標 `status: REVIEW_ONLY`、
+`production_authorization: NOT_GRANTED`,誠實標示未取得落庫授權。兩支都還是分支,
+`git merge-base --is-ancestor <branch> origin/main` 皆為否,沒有推進或合併到 `origin/main`,
+不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這是同一個自發開新 Package 編號、沒有先在這張表
+登記就動手的模式第四次重演(P06 一次、P09/P10/P11 一次、P12/P13/P14 一次、這次 P12 Batch 2 +
+P15/16)。要不要收進正式流程、要不要跟 Antigravity 重申「開工前先在這張表登記」,等 Ting 裁定。
+
+---
+
+## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——新分支 P09/P10/P11,這份檔案沒有登記派工單
+
+遠端在 P08 之後(15:17–15:23 PT)又多推 3 支分支,都是自訂 Package 編號但上面
+「派工索引」表從未登記過:
+
+- `antigravity/p09-global-localization-audit-20261216`(`c84a53c7`)——自稱
+  「global localization integrity inventory, repair blueprint & 8-test acceptance harness」
+- `antigravity/p10-knowledge-graph-audit-20261216`(`a21c04f9`)——自稱
+  「10-layer canonical & P06-P08 knowledge graph audit, source-backed repair queue & 6-test harness」
+- `antigravity/p11-clinic-entry-exam-matrix-20261216`(`8da37837`)——自稱
+  「Clinic Entry Exam 13-domain 3-axis coverage matrix, extra-point crosswalk & 5-test harness」
+
+只做了範圍確認,**沒有逐條驗證內容或來源**:三支都只新增各自
+`data/staging/package09/`、`data/staging/package10/`、`data/staging/package11/` 底下的檔案
+(manifest + 稽核/候選 JSON + 自己的驗收腳本),`git diff --stat` 對 main 比對後確認**沒有
+改到任何 canonical `data/**.json`、沒有改到 `data/generated/**`、沒有動 UI/scripts**,也沒有碰
+`herb_canon_shortlist.json`。三支都還是分支,`git merge-base --is-ancestor <branch> origin/main`
+皆為否,沒有推進或合併到 `origin/main`,不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這是又一次自發開新 Package 編號、沒有先在這張表登記
+就動手的模式(跟 P06、14 支分支那兩次同型);按上次 Ting 的裁定「以後新工作請在這份檔案開派工單
+再開分支」,這三支仍未補登。要不要收進正式流程,等 Ting 裁定。
+
+---
+
+## 🔍 巡檢旗標(2026-12-16 深夜,自動巡檢,只記不審)——又多 3 支新分支 P12/P13/P14,這份檔案沒有登記派工單
+
+遠端在 P09/P10/P11 之後(19:21–19:40 PT)又多推 3 支分支,一樣是自訂 Package 編號,
+上面「派工索引」表從未登記過:
+
+- `antigravity/p12-pharmacology-batch1-20261216`(`b97c4477` 基底)——自稱
+  「Pharmacology Expansion Batch 1,25 個高優先西藥,跨 15 類」
+- `antigravity/p13-condition-deepening-batch1-20261216`(同基底)——自稱
+  「511 筆病症完整度盤點 + Batch 1 加深 25 張最高優先卡」
+- `antigravity/p14-tcm-pattern-deepening-batch1-20261216`(`de7dcaa3` 基底)——自稱
+  「154 筆證型完整度盤點 + Batch 1 加深 25 張現行證型」
+
+只做了範圍確認,**沒有逐條驗證內容或來源**:三支都只新增各自
+`data/staging/package12/`、`data/staging/package13/`、`data/staging/package14/` 底下的檔案
+(manifest + 盤點/批次 patch JSON + 自己的驗收腳本),`git diff --stat` 對 main 比對後確認**沒有
+改到任何 canonical `data/**.json`、沒有改到 `data/generated/**`、沒有動 UI/scripts**,也沒有碰
+`herb_canon_shortlist.json`。三支的 manifest 自己也寫明 `status: REVIEW_ONLY`、
+`production_authorization: NOT_GRANTED`,誠實標示未取得落庫授權。三支都還是分支,
+`git merge-base --is-ancestor <branch> origin/main` 皆為否,沒有推進或合併到 `origin/main`,
+不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這是同一個自發開新 Package 編號、沒有先在這張表登記
+就動手的模式第三次重演(P06 一次、P09/P10/P11 一次、這次 P12/P13/P14)。要不要收進正式流程、
+要不要跟 Antigravity 重申「開工前先在這張表登記」,等 Ting 裁定。
+
+---
+
+## ✅ Package 06 派工單(補登)與驗收結果 — 2026-12-16 Claude
+
+**派工單(補登)。** Ting 原話:「Package 06 是我與 SOL 今天早上安排給 Antigravity 的 SWCS 1–3 與
+Board Exam 知識整合任務,已有我的授權,只是派工紀錄沒有同步寫入 GitHub。請補登正式 dispatch,
+直接審核現有成果,不要要求 Antigravity 重做。」
+- 允許的檔案:`data/staging/package06/**`(只放 staging)
+- 禁止的檔案:canonical `data/**.json`、`data/generated/**`、UI、scripts
+- 範圍:Track A 考綱對照、B 急症卡加深 7、C 空病理卡 13、D 新病症 3 + 高血壓修訂、E SWCS1/3 檢驗
+- 完成的定義:Claude 驗收,能落庫的落庫,證據不足的留 staging
+
+**驗收結果**(MEASURED TREE:`claude/symptom-cards-batch1-2026-12-16`,基底 `origin/main`):
+
+| 軌 | 結果 | 依據 |
+|---|---|---|
+| A 考綱對照 | 考綱權重(BIO 16 / FOM 7 / ACPL 9 / CH 8 個節點)與 repo 正本 `curriculum/board/*.md` 全部相符;1719 個 locator 都解析得到 | 這一軌讓 Claude 抓到 repo 方劑考綱標記的錯:22 首不在 Appendix C 卻標 ★、10 首在表上卻沒標。已修,並加閘門 `validate-formula-board-list`(舊資料跑 FAIL 33)。對照本體留在 staging:沒有正式欄位、也沒有渲染端 |
+| B 急症 7 張 | ✅ 落庫 | 新版較深;舊版的「臨床定位」與「編碼備註」兩段新版拿掉了,已補回(只加深不刪除)。重要特徵與診斷方法逐張讀過,新版都有涵蓋 |
+| C 空病理 13 張 | ✅ 落庫 | 只填空欄,0 個有值欄位被覆寫。depression 的 SAFETY_HOLD 不動 |
+| D 新病症 3 張 + 高血壓 | ✅ 落庫 | 腦膜炎、急性冠心症、莫頓神經瘤。`_staged_*` 中繼欄位沒帶進正式庫。高血壓改依 2025 AHA/ACC,舊的 140/90 保留,註明是 WHO/ESH 標準 |
+| E SWCS1/3 檢驗 | ⏸ 留 staging | 沒有正式入庫契約;它自己的治理說明也寫了「pending Claude schema contract」 |
+
+**A/E 放在哪裡**:原分支 `d78be22f` 的 `data/staging/package06/`,沒有合進 main。原因是 Track A 引用了 7 個已退役的 id(例如 `pattern.liver_fire_flaring`、`herb.sha_shen`),main 的閘門 `validate-retired-id-references` 會擋。等 `board_tags` 契約定好,Claude 會把 id 改指到正式卡,再落庫。
+
+- 來源:B/C/D 引用的 25 個 PubMed 編號,在 Europe PMC 全部核到,標題相符;沒有禁用網站。
+- 數字:病症 508 → 511,新增 3、修改 21,逐筆比對損失 0 行。
+- **給 Antigravity 的回饋**(不用重做,下次照做):
+  1. 加深既有欄位時,舊段落不要整段拿掉。改寫可以,但每一段原有的重點要留在新文字裡。
+  2. 新卡不要帶 `_staged_*` 欄位,staging 中繼資料放 manifest。
+  3. 自寫的 Appendix 解析器漏抓了跨行條目(桂枝加龍骨牡蠣湯、蠲痹湯);下次解析數要先對總數。
+
+---
+
+## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——又多 3 支新分支(P07、P07 Batch 2、P08),分支自己在 `ANTIGRAVITY_HANDOFF.md` 寫「Ting/SOL 正式派工授權」,但這份檔案(main 版本)跟 `PROJECT_LOG.md` 都查不到對應派工記錄
+
+繼上一條 P06 旗標(未裁定)之後,遠端這段時間(2026-12-16 11:38–12:40 PT)又多推 3 支分支,
+全部自稱是「正式派工」而不是自發延續:
+
+- `antigravity/p07-academic-safety-research-20261216`(`54fefd67`,11:38 PT)——自稱
+  「Ting 2026-12-16 正式派工授權(『本訊息為 Ting 正式派工授權』)」。
+- `antigravity/p07-batch2-safety-research-20261216`(`4dca96ae`,12:07 PT)——自稱
+  「2026-12-16 `Package 07 Batch 2 — Research Dispatch`,Ting/SOL 正式派工」。
+- `antigravity/p08-patient-education-research-20261216`(`83c6023a`,12:40 PT)——自稱
+  「SOL → Antigravity,待 Ting 與 Claude 核准」。
+
+**這三支分支各自在自己的 `docs/ANTIGRAVITY_HANDOFF.md` 副本裡,用「📋 正式派工」格式寫了一條
+看起來像是我(Claude)或 Ting 事先開的派工單,但那是分支自己加的內容,main 上的這份檔案
+(以及 `PROJECT_LOG.md` 2026-12-16 當天四條)完全沒有對應的 P07 / P07 Batch 2 / P08 派工記錄。**
+換句話說,「有沒有被正式授權」這件事目前只有分支自己的說法為證,共用協調檔案裡查無佐證。
+
+範圍確認(只對過 `git diff --stat`,**沒有逐條驗證內容或來源**):三支都只動
+`data/staging/package07/`、`data/staging/package07_batch2/`、`data/staging/package08/`
+各自的新資料夾 + 自己那份 `docs/ANTIGRAVITY_HANDOFF.md`,沒有碰任何 canonical `data/**.json`、
+`data/generated/**`、UI,也沒有碰 `herb_canon_shortlist.json`。三支都還是分支,
+`git merge-base --is-ancestor <branch> origin/main` 皆為否,沒有推進或合併到 `origin/main`,
+不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這次要額外提醒的是授權來源本身對不對得上,
+而不只是有沒有派工單——要不要承認這三批、要不要查授權訊息的真實出處,等 Ting 裁定。
 
 ---
 

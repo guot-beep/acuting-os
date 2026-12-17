@@ -2,7 +2,7 @@
 
 **這一頁是全部的共同規則，派工時整段貼在 prompt 最前面。**
 格式細節只看你那條線的 CARD_TEMPLATE；架構看 `docs/BLUEPRINT.md`；一次性決策看 `DECISIONS.md`。
-**`docs/` 底下其他所有檔案都是歷史紀錄，不是規則。**
+**`docs/` 底下其他所有檔案都是歷史紀錄，不是規則**(兩份交接檔例外,見下表:它們是現況,不是規則)。
 改這一頁 = Claude + Ting。（v2 精簡版 2026-08-06；v1 在 git 歷史）
 
 ## 一、檔案所有權 — 一個檔案，同一時間，一個主人
@@ -15,7 +15,11 @@
 | `data/herbs/**`（含 formulas.json） | 方劑/中藥線 |
 | `data/clinical_cases/**` · `data/generated/**` | Claude（generated 只有 build-data.js 寫） |
 | `curriculum/**` | Ting，AI 只讀 |
-| `PROJECT_LOG.md` | 所有人，**只在最上方新增** |
+| `PROJECT_LOG.md` | 所有人，**只在最上方新增**。歷史:做了什麼、數字、驗證輸出 |
+| `docs/AI_TEAM_HANDOFF.md` | 所有 AI,各改自己那一段。團隊現況與跨 AI 交接 |
+| `docs/ANTIGRAVITY_HANDOFF.md` | 派工單由 Ting/Claude 開,驗收結果由 Claude 填。Antigravity 只讀,不寫 |
+
+**一件任務的完整內容只寫在一處**(Antigravity 派工 → ANTIGRAVITY_HANDOFF;其他 → AI_TEAM_HANDOFF);另外兩處只放一行連結。沒有派工單的分支不審、不落地。
 
 不是你的路徑：可以讀，**一個字都不能寫**。內容任務**永遠**不改 UI、不改 scripts。
 
