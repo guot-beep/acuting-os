@@ -1,0 +1,2401 @@
+{
+  "package": "package17",
+  "batch": "batch1",
+  "title": "High-Risk Anatomical Acupoint Safety & Factual Repair Patches (25 Priority Points)",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "created_at": "2026-12-16",
+  "summary": {
+    "total_high_risk_points_patched": 25,
+    "points_with_empty_danger_on_main_fixed": 21,
+    "critical_severity_points": 20,
+    "high_severity_points": 5,
+    "unsafe_perpendicular_needling_contradictions_flagged": [
+      "GB21",
+      "LU1",
+      "LR14"
+    ],
+    "factual_meridian_errors_flagged": [
+      "GB21 (SI1 mislabeled Heart; LI4 mislabeled Stomach)"
+    ],
+    "unique_verified_pmids_cited": 17
+  },
+  "verified_source_registry": {
+    "WHO_2008": {
+      "id": "who_2008_standard_locations",
+      "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+      "evidence_type": "international_anatomical_standard",
+      "url": "https://iris.who.int/handle/10665/353407",
+      "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+    },
+    "CCAHM_CNT": {
+      "id": "ccahm_cnt_7th_ed",
+      "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+      "evidence_type": "clinical_safety_guideline",
+      "url": "https://www.ccahm.org/",
+      "http_verified_2026_12_16": 200
+    },
+    "NCCIH_ACU": {
+      "id": "nccih_acupuncture_safety",
+      "title": "NCCIH: Acupuncture — Effectiveness and Safety",
+      "evidence_type": "federal_clinical_overview",
+      "url": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety",
+      "http_verified_2026_12_16": 200
+    },
+    "PEUKER_1": {
+      "pmid": "12924840",
+      "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+      "evidence_type": "anatomical_safety_review"
+    },
+    "PEUKER_2": {
+      "pmid": "14620301",
+      "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+      "evidence_type": "anatomical_safety_review"
+    },
+    "PEUKER_3": {
+      "pmid": "14740809",
+      "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
+      "evidence_type": "anatomical_safety_review"
+    },
+    "PEUKER_TRAUMA": {
+      "pmid": "11829156",
+      "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+      "evidence_type": "traumatic_complications_review"
+    },
+    "PEUKER_AFM": {
+      "pmid": "10575398",
+      "citation": "Peuker ET, White A, Ernst E, Pera F, Filler TJ. Traumatic complications of acupuncture. Therapists need to know human anatomy. Arch Fam Med. 1999 Nov-Dec;8(6):553-558.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10575398/",
+      "evidence_type": "traumatic_complications_review"
+    },
+    "HUANG_2024": {
+      "pmid": "39460372",
+      "citation": "Huang CC, et al. Acupuncture: A Review of the Safety and Adverse Events and the Strategy of Potential Risk Prevention. Am J Chin Med. 2024.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/",
+      "evidence_type": "safety_systematic_review"
+    },
+    "DING_PTX": {
+      "pmid": "23317392",
+      "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+      "evidence_type": "pneumothorax_clinical_review"
+    },
+    "THNG_PTX": {
+      "pmid": "36096724",
+      "citation": "Th'ng F, et al. Case series: acupuncture-related pneumothorax. Int J Emerg Med. 2022 Sep 12;15(1):46.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36096724/",
+      "evidence_type": "pneumothorax_case_series"
+    },
+    "KAMEDA_PTX": {
+      "pmid": "42714775",
+      "citation": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
+      "evidence_type": "pneumothorax_case_series_review"
+    },
+    "ULLAH_CARDIAC": {
+      "pmid": "30927540",
+      "citation": "Ullah W, et al. Acupuncture-Related Cardiac Complications: A Systematic Review. J Invasive Cardiol. 2019 Apr;31(4):E69-E72.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/",
+      "evidence_type": "cardiac_safety_systematic_review"
+    },
+    "FOKIN_STERNAL": {
+      "pmid": "10803333",
+      "citation": "Fokin AA. Cleft sternum and sternal foramen. Chest Surg Clin N Am. 2000 May;10(2):261-276.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10803333/",
+      "evidence_type": "anatomical_variant_review"
+    },
+    "DOMENICUCCI_SPINAL": {
+      "pmid": "28377250",
+      "citation": "Domenicucci M, et al. Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review. World Neurosurg. 2017 Jun;102:695.e11-695.e14.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/",
+      "evidence_type": "spinal_injury_case_review"
+    },
+    "LEE_OCULAR": {
+      "pmid": "37068839",
+      "citation": "Lee SM, et al. Severe Adverse Events of Periocular Acupuncture: A Review of Cases. Korean J Ophthalmol. 2023 Jun;37(3):255-265.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/",
+      "evidence_type": "periocular_safety_review"
+    },
+    "ZHANG_OCULAR": {
+      "pmid": "36775695",
+      "citation": "Zhang XH, et al. Perforating ocular injury caused by acupuncture: A case report. Asian J Surg. 2023 Jul.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36775695/",
+      "evidence_type": "periocular_case_report"
+    },
+    "CARR_PREG": {
+      "pmid": "26362792",
+      "citation": "Carr DJ. The safety of obstetric acupuncture: forbidden points revisited. Acupunct Med. 2015 Oct;33(5):413-419.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/",
+      "evidence_type": "obstetric_safety_review"
+    },
+    "PARK_PREG": {
+      "pmid": "24554789",
+      "citation": "Park J, Sohn Y, White AR, Lee H. The safety of acupuncture during pregnancy: a systematic review. Acupunct Med. 2014 Jun;32(3):257-266.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/",
+      "evidence_type": "obstetric_safety_systematic_review"
+    },
+    "CLARKSON_PREG": {
+      "pmid": "25603694",
+      "citation": "Clarkson CE, O'Mahony D, Jones DE. Adverse event reporting in studies of penetrating acupuncture during pregnancy: a systematic review. Acta Obstet Gynecol Scand. 2015 May;94(5):453-464.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25603694/",
+      "evidence_type": "obstetric_safety_systematic_review"
+    }
+  },
+  "records": [
+    {
+      "canonical_id": "GB21",
+      "code": "GB21",
+      "name_zh": "肩井",
+      "name_en": "Shoulder Well",
+      "pinyin": "Jianjing",
+      "channel_en": "Gallbladder",
+      "channel_zh": "膽經",
+      "risk_zone": "thoracic_lung_apex_pleura_and_pregnancy",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the shoulder girdle, in the depression between the anterior border of trapezius and the superior border of the clavicle, midway between GV14 and the acromion.",
+        "location_zh": "肩上，前直乳中，當大椎與肩峰端連線的中點處",
+        "needling": "刺0.3～0.5寸",
+        "acumethod_zh": "刺0.3～0.5寸\n【eLotus/AD 對照】肩頸最高處，直刺 0.5-0.8 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Highest point of shoulder; perpendicular 0.5-0.8 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (pneumothorax risk)."
+        ],
+        "cautions_zh": [
+          "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+          "⚠️ 孕婦嚴禁針刺！",
+          "直刺過深有刺破肺尖致氣胸風險。",
+          "孕婦嚴禁針刺（肩井穴降氣下行，針刺極易激發強烈宮縮致流產或早產）。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite GB21 being the #1 single point implicated in acupuncture-related pneumothorax.",
+        "sources array is EMPTY.",
+        "acumethod_zh contains unsafe conflicting perpendicular depth (\"直刺 0.5-0.8 寸\") over the lung apex.",
+        "combine_points_zh / clinical_pearls contain factual meridian errors (\"少澤穴為手少陰心經井穴\" — SI1 is Small Intestine, NOT Heart; \"合谷穴為足陽明胃經原穴\" — LI4 is Large Intestine, NOT Stomach) AND raw AI boilerplate disclaimer (\"以上僅為一般性分析，不構成醫療建議\").",
+        "evidence / cloudtcm_detail contain unverified 100%/90% cure-rate claims without PMID or citation."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LUNG APEX & PARIETAL PLEURA lie directly inferior to GB21 (only ~1–2 cm beneath skin in thin/emaciated adults and can protrude 2–4 cm above the medial clavicle); GB21 is among the most frequently cited acupoints in iatrogenic pneumothorax cases.",
+          "PREGNANCY CONTRAINDICATION (Traditional TCM / CCAHM CNT / NCBAHM standard): Forbidden during pregnancy outside specialized labor-induction contexts."
+        ],
+        "danger_zh": [
+          "肺尖與壁層胸膜緊鄰穴下（瘦弱者皮下深度可僅約 1–2 公分，且肺尖可高出鎖骨內側緣 2–4 公分）；肩井為臨床最常通報針灸氣胸之高危穴位之一。",
+          "懷孕禁忌（傳統中醫、CCAHM CNT 與 NCBAHM 考綱標準）：除專科催產情境外，孕期禁止針刺。"
+        ],
+        "needling_safety_guidance_en": "DO NOT needle deeply perpendicularly downward toward the lung apex! Safe CNT technique (CCAHM CNT 7th ed. / Peuker): grasp and lift the upper trapezius muscle belly away from the thorax with the non-needling hand and needle obliquely/transversely (anterior-to-posterior or posterior-to-anterior) strictly within the lifted muscle belly; never advance beyond individualized muscle thickness. Remove conflicting \"perpendicular 0.5–0.8 cun\" draft text.",
+        "needling_safety_guidance_zh": "嚴禁向肺尖方向垂直深刺！安全潔針技術（CCAHM CNT 第 7 版／Peuker 解剖安全原則）：以押手捏起上斜方肌肌腹使其脫離胸廓，沿前後向斜刺或橫刺並嚴格限於捏起肌腹內，深度須依個別體型評估，切勿套用「直刺 0.5–0.8 寸」衝突舊文。",
+        "contraindications_en": [
+          "Pregnancy (traditional/CNT contraindication; note modern obstetric reviews Carr 2015 / Park 2014 separate traditional caution from RCT miscarriage rates, yet CNT & board standards strictly maintain pregnancy avoidance).",
+          "Deep perpendicular insertion in all patients, especially thin/tall habitus or COPD/emphysema/bullous lung disease."
+        ],
+        "contraindications_zh": [
+          "懷孕期禁針（傳統與 CNT／國考標準；並區分現代產科系統回顧未見流產率上升之實證層級與現行安全標準）。",
+          "嚴禁對任何體型深部直刺，瘦高體型及 COPD／肺氣腫肺大泡病人風險極高。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Chest pain, sharp pleuritic pain, dyspnea, persistent cough, tachycardia, or unilateral decreased breath sounds during or up to 72+ hours after needling -> SUSPECT PNEUMOTHORAX, DO NOT WAIT, CALL 911 / IMMEDIATE ED CHEST IMAGING.",
+        "adverse_event_red_flags_and_emergency_action_zh": "針刺當下或拔針後數小時至 72 小時以上出現胸痛、吸氣加劇之胸膜痛、呼吸困難、持續乾咳或心搏過速 -> 高度懷疑氣胸，切勿觀望，立即撥打 911 送急診影像評估。",
+        "data_cleanup_actions_en": "Quarantine AI-generated combine_points_zh containing wrong meridian identities (SI1 mislabeled Heart; LI4 mislabeled Stomach) and unverified 100%/90% cure-rate claims into legacy review audit.",
+        "data_cleanup_actions_zh": "隔離含錯誤經絡歸屬（誤稱少澤屬心經、合谷屬胃經）與無來源 100%／90% 治癒率之舊 AI／爬蟲文字。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        },
+        {
+          "pmid": "36096724",
+          "citation": "Th'ng F, et al. Case series: acupuncture-related pneumothorax. Int J Emerg Med. 2022 Sep 12;15(1):46.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36096724/",
+          "evidence_type": "pneumothorax_case_series"
+        },
+        {
+          "pmid": "42714775",
+          "citation": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
+          "evidence_type": "pneumothorax_case_series_review"
+        },
+        {
+          "pmid": "26362792",
+          "citation": "Carr DJ. The safety of obstetric acupuncture: forbidden points revisited. Acupunct Med. 2015 Oct;33(5):413-419.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/",
+          "evidence_type": "obstetric_safety_review"
+        },
+        {
+          "pmid": "24554789",
+          "citation": "Park J, Sohn Y, White AR, Lee H. The safety of acupuncture during pregnancy: a systematic review. Acupunct Med. 2014 Jun;32(3):257-266.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/",
+          "evidence_type": "obstetric_safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "ST12",
+      "code": "ST12",
+      "name_zh": "缺盆",
+      "name_en": "Empty Basin",
+      "pinyin": "Quepen",
+      "channel_en": "Stomach",
+      "channel_zh": "胃經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "In the midpoint of the supraclavicular fossa, about 4 cun lateral to the anterior midline.",
+        "location_zh": "鎖骨上窩中央，距前正中線4寸。當鎖骨中點上方，胸鎖乳突肌鎖骨頭外側凹陷處",
+        "needling": "直刺或斜刺0.3～0.5寸。穴下為肺尖，禁深刺、搗刺。\n\n課件：Perpendicularly 0.3-0.5 inch",
+        "acumethod_zh": "直刺或斜刺0.3～0.5寸。穴下為肺尖，禁深刺、搗刺。\n\n課件：Perpendicularly 0.3-0.5 inch\n【eLotus/AD 對照】鎖骨上窩中點，直刺 0.3-0.5 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Supraclavicular fossa midpoint; perpendicular 0.3-0.5 cun. ⚠️ Deep insertion risks pneumothorax."
+        ],
+        "cautions_zh": [
+          "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）—— 嚴格控制在 0.3–0.5 吋",
+          "避開鎖骨下動脈（課件明列 Avoid Artery）",
+          "⚠️ 嚴禁向內深刺以免刺傷肺尖致氣胸。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite directly overlying the lung apex, subclavian vessels, brachial plexus, and phrenic nerve.",
+        "evidence / cloudtcm_detail contain unverified cure-rate percentage claims without PMID."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LUNG APEX & PLEURA sit immediately beneath the supraclavicular fossa (high pneumothorax risk).",
+          "SUBCLAVIAN ARTERY & VEIN, BRACHIAL PLEXUS TRUNKS, and PHRENIC NERVE traverse the deep supraclavicular fossa (vascular hemorrhage/pseudoaneurysm, nerve injury, hemidiaphragmatic paralysis)."
+        ],
+        "danger_zh": [
+          "鎖骨上窩深部緊鄰肺尖與壁層胸膜（極高氣胸風險）。",
+          "深層有鎖骨下動靜脈、臂神經叢幹及膈神經通過（誤傷可致大出血、假性動脈瘤、神經損傷或膈肌麻痺）。"
+        ],
+        "needling_safety_guidance_en": "Avoid deep perpendicular insertion; many CNT safety guidelines restrict ST12 to superficial oblique insertion or palpation/acupressure/non-insertive techniques, strictly avoiding deep supraclavicular probing and arterial pulsation.",
+        "needling_safety_guidance_zh": "嚴禁深部直刺；多數 CNT 安全規範僅限淺斜刺或改以指壓／非侵入療法，務必避開動脈搏動並嚴防向鎖骨後下方深探。",
+        "contraindications_en": [
+          "Deep perpendicular needling; pregnancy (traditional caution per classical/board texts); anticoagulated patients or emphysema/bullous lung disease (extreme pneumothorax/subclavian hematoma hazard)."
+        ],
+        "contraindications_zh": [
+          "禁止深部直刺；傳統／考綱列為孕期慎用或禁用；抗凝血用藥或肺氣腫／肺大泡病人風險極高。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Immediate or delayed chest pain/dyspnea (pneumothorax), expanding supraclavicular hematoma/bruit (subclavian injury), or sudden electric shock pain/arm weakness (brachial plexus) -> withdraw immediately; 911/ED for respiratory or vascular signs.",
+        "adverse_event_red_flags_and_emergency_action_zh": "針刺當下或延遲出現胸痛／呼吸困難（氣胸）、鎖骨上窩快速膨大血腫（鎖骨下血管傷）或上肢劇烈電擊麻木無力（臂神經叢傷）須立即出針；伴呼吸或血管警訊立即撥打 911。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        },
+        {
+          "pmid": "39460372",
+          "citation": "Huang CC, et al. Acupuncture: A Review of the Safety and Adverse Events and the Strategy of Potential Risk Prevention. Am J Chin Med. 2024.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/",
+          "evidence_type": "safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "LU1",
+      "code": "LU1",
+      "name_zh": "中府",
+      "name_en": "Central Treasury",
+      "pinyin": "Zhongfu",
+      "channel_en": "Lung",
+      "channel_zh": "肺經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the anterior chest wall, in the 1st intercostal space, 6 cun lateral to the anterior midline, 1 cun inferior to LU2.",
+        "location_zh": "在胸前壁之外上部，第一肋間隙外側，距任脈六寸",
+        "needling": "直刺0.3～0.5寸，局部酸脹\n\n向外斜刺0.5-0.8寸，局部酸脹，針感可向前胸及上肢放散。不可向內側深刺，以免傷及肺臟。\n\n《素問·刺禁論》：刺膺中陷中肺，為喘逆仰息。\n\n《針灸大成》：針三分，留五呼，灸五壯。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。",
+        "acumethod_zh": "直刺0.3～0.5寸，局部酸脹\n\n向外斜刺0.5-0.8寸，局部酸脹，針感可向前胸及上肢放散。不可向內側深刺，以免傷及肺臟。\n\n《素問·刺禁論》：刺膺中陷中肺，為喘逆仰息。\n\n《針灸大成》：針三分，留五呼，灸五壯。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。\n【eLotus/AD 對照】第 1 肋間隙乳頭外 2 寸，向外斜刺 0.5-0.8 寸。",
+        "danger": [],
+        "cautions_en": [
+          "1st intercostal space; oblique 0.5-0.8 cun laterally. ⚠️ Deep medial insertion contraindicated (pneumothorax risk)."
+        ],
+        "cautions_zh": [
+          "切勿向內側深刺 —— 氣胸風險（課件明列）",
+          "中府穴下方肌肉偏薄，按壓保健時勿用大力",
+          "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。"
+        ],
+        "contraindications_en": "SAFETY WARNING: Avoid deep perpendicular or internal insertion towards thoracic cavity to prevent pneumothorax.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite directly overlying upper lobe lung/pleura and axillary/subclavian vessels.",
+        "needling text retains conflicting \"直刺 0.3–0.5 寸\" alongside safe lateral-oblique guidance — perpendicular insertion over the 1st intercostal space poses unnecessary pneumothorax hazard."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "UPPER LOBE OF LUNG & PARIETAL PLEURA lie deep in the 1st intercostal space (medial/perpendicular needling -> pneumothorax).",
+          "AXILLARY/SUBCLAVIAN VESSELS and lateral pectoral/brachial plexus branches lie superolaterally in the deltopectoral triangle."
+        ],
+        "danger_zh": [
+          "第一肋間隙深部即為肺上葉與壁層胸膜（直刺或向內側深刺極易引起氣胸）。",
+          "外上方三角胸大肌溝鄰近腋／鎖骨下動靜脈與臂神經叢分支。"
+        ],
+        "needling_safety_guidance_en": "Needle OBLIQUELY LATERALLY (away from the thoracic cavity toward the lateral aspect of the chest/shoulder) along the pectoralis major; NEVER needle perpendicularly or medially toward the lung/rib interspace.",
+        "needling_safety_guidance_zh": "須向外側斜刺（遠離胸腔朝肩外側方向進針於胸大肌層）；嚴禁垂直進針或向胸腔內側深刺。",
+        "contraindications_en": [
+          "Perpendicular or medial deep insertion; heightened caution in cachectic/thin patients, COPD/emphysema, or patients with breast implants/pacemaker generator in the left infraclavicular pocket!"
+        ],
+        "contraindications_zh": [
+          "嚴禁直刺或向內側深刺；極瘦體型、COPD／肺氣腫、乳房植入物，或左鎖骨下裝有心律調節器／去顫器主機者避開局部進針！"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Pleuritic chest pain, dyspnea, cough, or unilateral breath-sound loss (pneumothorax) -> immediate 911/ED.",
+        "adverse_event_red_flags_and_emergency_action_zh": "胸膜痛、呼吸困難、咳嗽或單側呼吸音減弱（氣胸）-> 立即撥打 911 送急診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        },
+        {
+          "pmid": "42714775",
+          "citation": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
+          "evidence_type": "pneumothorax_case_series_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "LU2",
+      "code": "LU2",
+      "name_zh": "雲門",
+      "name_en": "Cloud Gate",
+      "pinyin": "Yunmen",
+      "channel_en": "Lung",
+      "channel_zh": "肺經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the upper lateral chest, in the depression below the acromial end of the clavicle, about 6 cun lateral to the anterior midline.",
+        "location_zh": "在鎖骨外端下方凹陷中，距任脈六寸",
+        "needling": "向外斜刺0.5-0.8寸。不可向內側深刺，以免傷及肺臟。\n\n《針灸大成》：「《素注》針七分,《銅人》針三分,灸五壯」\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。",
+        "acumethod_zh": "向外斜刺0.5-0.8寸。不可向內側深刺，以免傷及肺臟。\n\n《針灸大成》：「《素注》針七分,《銅人》針三分,灸五壯」\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。\n【eLotus/AD 對照】鎖骨下窩外側，向外斜刺 0.5-0.8 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Infraclavicular fossa; oblique 0.5-0.8 cun laterally. ⚠️ Deep medial insertion contraindicated (pneumothorax risk)."
+        ],
+        "cautions_zh": [
+          "切勿向內側深刺 —— 氣胸風險（課件明列）",
+          "《針灸甲乙經》：刺太深，令人逆息，不能食",
+          "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。"
+        ],
+        "contraindications_en": "SAFETY WARNING: Avoid deep perpendicular or internal insertion towards thoracic cavity to prevent pneumothorax.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite overlying lung apex, cephalic vein, and subclavian/axillary neurovascular bundle."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LUNG APEX & PLEURA lie immediately medial/deep to the infraclavicular fossa.",
+          "CEPHALIC VEIN (deltopectoral groove) and deep SUBCLAVIAN/AXILLARY ARTERY & VEIN and brachial plexus cords."
+        ],
+        "danger_zh": [
+          "鎖骨下窩內深部鄰近肺尖與胸膜（直刺或向內深刺可致氣胸）。",
+          "表層三角胸大肌溝內有頭靜脈，深部鄰近鎖骨下／腋動靜脈及臂神經叢束。"
+        ],
+        "needling_safety_guidance_en": "Needle OBLIQUELY LATERALLY away from the thorax; NEVER needle perpendicularly or medially toward the lung apex; verify absence of left infraclavicular pacemaker/port-a-cath before needling.",
+        "needling_safety_guidance_zh": "向外側斜刺遠離胸腔；嚴禁直刺或向內側深刺；左側鎖骨下區域進針前須確認無心律調節器或人工血管（Port-A）置放。",
+        "contraindications_en": [
+          "Perpendicular/medial deep needling; direct needling over implanted pacemaker/ICD/central venous port."
+        ],
+        "contraindications_zh": [
+          "禁直刺或向內深刺；禁直接針刺於心律調節器、去顫器或人工血管正上方。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Chest pain, shortness of breath, dry cough (pneumothorax), or radiating arm paresthesia/expanding infraclavicular hematoma -> stop immediately; 911/ED for cardiopulmonary/vascular signs.",
+        "adverse_event_red_flags_and_emergency_action_zh": "胸痛、呼吸急促、乾咳（氣胸），或上肢放射麻電痛／鎖骨下擴大血腫須立即出針；伴心肺血管警訊立即撥打 911。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "BL11",
+      "code": "BL11",
+      "name_zh": "大杼",
+      "name_en": "Great Shuttle",
+      "pinyin": "Dazhu",
+      "channel_en": "Bladder",
+      "channel_zh": "膀胱經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the back, 1.5 cun lateral to the lower border of the spinous process of T1.",
+        "location_zh": "背部第一胸椎棘突下（陶道）旁開1.5寸處",
+        "needling": "橫刺0.5-0.7寸",
+        "acumethod_zh": "橫刺0.5-0.7寸",
+        "danger": [],
+        "cautions_en": [],
+        "cautions_zh": [
+          "本經位於背部，不可垂直深刺以免傷及內部重要臟器。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite upper thoracic paraspinal location directly overlying lung/pleura (1.5 cun lateral to T1)."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "UPPER LUNG & PARIETAL PLEURA lie directly deep to the 1st thoracic intercostal space (~1.5–2.5 cm from skin in thin adults per Peuker CT studies); spinal canal lies medially."
+        ],
+        "danger_zh": [
+          "第一胸椎旁深層即為肺臟與壁層胸膜（Peuker 電腦斷層研究顯示瘦弱成人皮下至胸膜僅約 1.5–2.5 公分）；內側鄰近椎管。"
+        ],
+        "needling_safety_guidance_en": "Oblique insertion MEDIALLY toward the spine (or transverse/subcutaneous along the paraspinal muscle) staying superficial to the rib/transverse process; NEVER needle perpendicularly or laterally into the intercostal space.",
+        "needling_safety_guidance_zh": "採向脊柱方向淺斜刺或沿豎脊肌橫刺，停留於肋骨／橫突淺層；嚴禁垂直深刺或向外側肋間隙刺入。",
+        "contraindications_en": [
+          "Deep perpendicular or lateral needling; high risk in thin/elderly patients and COPD/emphysema."
+        ],
+        "contraindications_zh": [
+          "嚴禁深部直刺或向外側斜刺；消瘦、高齡及 COPD／肺氣腫病人風險極高。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Pleuritic chest/back pain, dyspnea, cough, or hemodynamic instability during or after session -> immediate 911/ED for suspected pneumothorax.",
+        "adverse_event_red_flags_and_emergency_action_zh": "治療期間或課後出現胸背銳痛、呼吸困難或咳嗽 -> 立即撥打 911 排除氣胸。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        },
+        {
+          "pmid": "42714775",
+          "citation": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
+          "evidence_type": "pneumothorax_case_series_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "BL13",
+      "code": "BL13",
+      "name_zh": "肺俞",
+      "name_en": "Lung Shu",
+      "pinyin": "Feishu",
+      "channel_en": "Bladder",
+      "channel_zh": "膀胱經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the upper back, 1.5 cun lateral to the lower border of the spinous process of the 3rd thoracic vertebra.",
+        "location_zh": "背部第三胸椎棘突下（身柱）旁開1.5寸處",
+        "needling": "斜刺0.5-0.7寸",
+        "acumethod_zh": "斜刺0.5-0.7寸",
+        "danger": [],
+        "cautions_en": [],
+        "cautions_zh": [
+          "肺俞穴為背俞穴，不可深刺，以免傷及肺臟。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite BL13 (Feishu, T3 level) being among the top Back-Shu acupoints implicated in acupuncture-related pneumothorax."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LUNG & PARIETAL PLEURA sit directly anterior to the 3rd intercostal space; Peuker anatomical studies identify thoracic Back-Shu points (BL11–BL19) as prime sites for iatrogenic pneumothorax when needled perpendicularly."
+        ],
+        "danger_zh": [
+          "第三胸椎旁深部緊鄰肺實質與壁層胸膜；Peuker 解剖研究指出胸段背俞穴（BL11–BL19）直刺為醫源性氣胸主要發生區。"
+        ],
+        "needling_safety_guidance_en": "Oblique insertion toward the spine or subcutaneous/transverse insertion strictly within superficial paraspinal muscle; NEVER perpendicular deep insertion; adjust depth downward for thin/emaciated patients.",
+        "needling_safety_guidance_zh": "向脊柱方向斜刺或淺層平刺於豎脊肌內；嚴禁垂直深刺，瘦弱體型須進一步縮減深度。",
+        "contraindications_en": [
+          "Perpendicular deep insertion; extra caution in COPD/bullous emphysema, prior thoracic surgery, or thin habitus."
+        ],
+        "contraindications_zh": [
+          "嚴禁直刺深刺；COPD／肺大泡、曾接受胸腔手術或瘦弱病人高度慎用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Chest pain, shortness of breath, persistent cough, or sudden anxiety/tachycardia (immediately or up to days post-visit) -> 911/ED.",
+        "adverse_event_red_flags_and_emergency_action_zh": "當下或數日內出現胸痛、呼吸急促、乾咳或突發心悸焦躁 -> 立即撥打 911 送急診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        },
+        {
+          "pmid": "36096724",
+          "citation": "Th'ng F, et al. Case series: acupuncture-related pneumothorax. Int J Emerg Med. 2022 Sep 12;15(1):46.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36096724/",
+          "evidence_type": "pneumothorax_case_series"
+        },
+        {
+          "pmid": "42714775",
+          "citation": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
+          "evidence_type": "pneumothorax_case_series_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "BL15",
+      "code": "BL15",
+      "name_zh": "心俞",
+      "name_en": "Heart Shu",
+      "pinyin": "Xinshu",
+      "channel_en": "Bladder",
+      "channel_zh": "膀胱經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the back, 1.5 cun lateral to the lower border of the spinous process of T5.",
+        "location_zh": "心俞穴位於第五胸椎棘突、旁開1.5寸。取穴時一般可以采用正坐或俯臥姿勢。",
+        "needling": "斜刺0.5-0.7寸",
+        "acumethod_zh": "斜刺0.5-0.7寸",
+        "danger": [],
+        "cautions_en": [],
+        "cautions_zh": [
+          "胸痛、心律不整或自傷風險需立即醫療處理",
+          "背部針刺避免深刺。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite overlying lung/pleura and deep posterior mediastinum/heart/aorta at T5."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LUNG & PARIETAL PLEURA directly deep to 5th intercostal space; posterior mediastinal structures (descending thoracic aorta on left, pericardium/heart anteriorly) if deeply penetrated."
+        ],
+        "danger_zh": [
+          "第五胸椎旁深部緊鄰肺臟與胸膜；深層更對應後縱膈結構（左側降主動脈、心包與心臟）。"
+        ],
+        "needling_safety_guidance_en": "Shallow oblique insertion medially toward the spine or transverse subcutaneous insertion; NEVER perpendicular deep needling.",
+        "needling_safety_guidance_zh": "向脊柱內側淺斜刺或沿皮橫刺；嚴禁垂直深刺。",
+        "contraindications_en": [
+          "Deep perpendicular needling; caution in COPD/emphysema, thin body habitus, and thoracic electroacupuncture across the heart."
+        ],
+        "contraindications_zh": [
+          "禁深部直刺；瘦弱、肺氣腫病人慎用，且胸背部嚴禁跨心臟通電針。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Chest/back pleuritic pain, dyspnea, cough, or syncope/hypotension -> immediate 911/ED.",
+        "adverse_event_red_flags_and_emergency_action_zh": "胸背銳痛、呼吸困難、咳嗽或暈厥低血壓 -> 立即撥打 911 送急診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        },
+        {
+          "pmid": "30927540",
+          "citation": "Ullah W, et al. Acupuncture-Related Cardiac Complications: A Systematic Review. J Invasive Cardiol. 2019 Apr;31(4):E69-E72.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/",
+          "evidence_type": "cardiac_safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "BL17",
+      "code": "BL17",
+      "name_zh": "膈俞",
+      "name_en": "Diaphragm Shu",
+      "pinyin": "Geshu",
+      "channel_en": "Bladder",
+      "channel_zh": "膀胱經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the upper back, 1.5 cun lateral to the lower border of the spinous process of the 7th thoracic vertebra.",
+        "location_zh": "背部第七胸椎棘突下（至陽）旁開1.5寸處",
+        "needling": "斜刺0.5-0.7寸",
+        "acumethod_zh": "斜刺0.5-0.7寸",
+        "danger": [],
+        "cautions_en": [],
+        "cautions_zh": [
+          "胸背部深刺風險需由專業人員控制。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite overlying lower lung lobe/pleural cavity at T7 level."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LOWER LOBE OF LUNG & PARIETAL PLEURA directly deep to 7th thoracic intercostal space (pneumothorax risk); intercostal neurovascular bundle runs along inferior rib border."
+        ],
+        "danger_zh": [
+          "第七胸椎旁深部為肺下葉與胸膜腔（氣胸風險），肋骨下緣並有肋間動靜脈與肋間神經走行。"
+        ],
+        "needling_safety_guidance_en": "Shallow oblique insertion toward spine or transverse insertion strictly within erector spinae; NEVER perpendicular deep insertion.",
+        "needling_safety_guidance_zh": "向脊柱方向淺斜刺或沿肌纖維橫刺；嚴禁垂直深刺。",
+        "contraindications_en": [
+          "Deep perpendicular needling; avoid in severe bullous emphysema or extreme cachexia without superficial transverse technique."
+        ],
+        "contraindications_zh": [
+          "嚴禁深部直刺；重度肺大泡或極度消瘦者僅可採極淺平刺或改用遠端配穴。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Pleuritic pain, dyspnea, cough, or delayed chest tightness -> immediate 911/ED to rule out pneumothorax.",
+        "adverse_event_red_flags_and_emergency_action_zh": "胸膜痛、呼吸急促、乾咳或延遲性胸悶 -> 立即撥打 911 排除氣胸。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "BL43",
+      "code": "BL43",
+      "name_zh": "膏肓",
+      "name_en": "Vital Region",
+      "pinyin": "Gaohuang",
+      "channel_en": "Bladder",
+      "channel_zh": "膀胱經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the back, 3 cun lateral to the lower border of the spinous process of T4.",
+        "location_zh": "背部第四胸椎棘突下旁開3寸，內與厥陰俞相平",
+        "needling": "斜刺0.3-0.5寸",
+        "acumethod_zh": "斜刺0.3-0.5寸",
+        "danger": [],
+        "cautions_en": [],
+        "cautions_zh": [
+          "近肺區域需斜刺或淺刺，避免深刺",
+          "嚴重虛弱或不明體重下降需醫療評估。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite being on the outer Bladder line (3 cun lateral to T4) where muscle cover over the ribs/pleura is often thinner than the inner line when the scapula is protracted!"
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LUNG & PARIETAL PLEURA directly beneath the 4th intercostal space (3 cun lateral to T4); when patient hugs chest to protract scapula, soft-tissue thickness over ribs thins markedly -> high pneumothorax hazard!"
+        ],
+        "danger_zh": [
+          "第四胸椎旁開 3 寸深部直對肺臟與胸膜；病人環抱雙肩外展肩胛骨時，肋間軟組織厚度變薄，直刺極易刺穿胸膜致氣胸。"
+        ],
+        "needling_safety_guidance_en": "Shallow oblique insertion medially/inferiorly or transverse subcutaneous insertion; NEVER perpendicular deep insertion into the 4th intercostal space.",
+        "needling_safety_guidance_zh": "淺斜刺或沿皮橫刺；嚴禁垂直深刺入第四肋間隙。",
+        "contraindications_en": [
+          "Deep perpendicular needling; thin/elderly patients and COPD/emphysema."
+        ],
+        "contraindications_zh": [
+          "嚴禁深部直刺；瘦弱高齡與肺氣腫病人風險高。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Sharp chest/scapular pain, dyspnea, cough -> immediate 911/ED.",
+        "adverse_event_red_flags_and_emergency_action_zh": "劇烈胸背痛、呼吸困難或咳嗽 -> 立即撥打 911 送急診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        },
+        {
+          "pmid": "42714775",
+          "citation": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
+          "evidence_type": "pneumothorax_case_series_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "CV17",
+      "code": "CV17",
+      "name_zh": "膻中",
+      "name_en": "Chest Center",
+      "pinyin": "Danzhong",
+      "channel_en": "Conception Vessel",
+      "channel_zh": "任脈",
+      "risk_zone": "sternal_foramen_trachea_mediastinum",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the anterior thoracic region, at the same level as the 4th intercostal space, on the anterior median line.",
+        "location_zh": "前正中線上，平第四肋間隙；或兩乳頭連線與前正中線的交點處",
+        "needling": "橫刺0.3～0.5寸",
+        "acumethod_zh": "橫刺0.3～0.5寸\n【eLotus/AD 對照】兩乳頭連線中點平第 4 肋間隙，向下或向外平刺 0.3-0.5 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Midpoint between nipples; transverse 0.3-0.5 cun."
+        ],
+        "cautions_zh": [
+          "胸痛、呼吸困難、冒冷汗等症狀需立即就醫。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY — critically omits CONGENITAL STERNAL FORAMEN (present in ~4–8% of adults without external palpation clues!), through which perpendicular needling directly punctures the pericardium/right ventricle causing FATAL CARDIAC TAMPONADE!"
+      ],
+      "proposed_patch": {
+        "danger": [
+          "CONGENITAL STERNAL FORAMEN (present in ~4–8% of adults at the 4th–5th intercostal sternal level — NOT reliably detectable by palpation!) provides an unobstructed bony defect directly into the PERICARDIUM & RIGHT VENTRICLE -> FATAL HEMOPERICARDIUM / CARDIAC TAMPONADE if needled perpendicularly (Peuker 2001/2003; Fokin 2000; Ullah 2019)!",
+          "Internal thoracic vessels and pleura lie immediately lateral to the sternum."
+        ],
+        "danger_zh": [
+          "先天性胸骨孔（sternal foramen，約 4–8% 成人於第四至第五肋間胸骨體存在骨性缺損且無法靠觸診可靠排除！）——若於膻中垂直進針，針尖可直穿胸骨孔刺入心包與右心室引發「致命性心包填塞」（Peuker 2001／2003；Fokin 2000；Ullah 2019）！",
+          "胸骨兩側緊鄰內胸動靜脈與胸膜。"
+        ],
+        "needling_safety_guidance_en": "STRICTLY TRANSVERSE (subcutaneous, parallel to the sternal surface, ~15° or flatter) ONLY — NEVER perpendicular insertion at CV17 under any circumstance! Do not apply electroacupuncture across the precordium.",
+        "needling_safety_guidance_zh": "「嚴格僅限沿皮橫刺（平刺平行於胸骨表面）」——任何情況下絕對禁止垂直刺入膻中！並禁止於心前區施加跨心電針。",
+        "contraindications_en": [
+          "Perpendicular needling (ABSOLUTE safety contraindication due to unpredictable sternal foramen -> fatal cardiac tamponade)."
+        ],
+        "contraindications_zh": [
+          "絕對禁止垂直進針（因無法預知之先天胸骨孔存在致命心包填塞風險）。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Sudden severe chest pain, diaphoresis, hypotension, tachycardia, lightheadedness/syncope, or muffled heart sounds/JVD -> SUSPECT CARDIAC TAMPONADE, CALL 911 IMMEDIATELY.",
+        "adverse_event_red_flags_and_emergency_action_zh": "突發劇烈胸痛、冒冷汗、低血壓、心搏過速、暈厥或休克徵象 -> 高度懷疑心包填塞，立即撥打 911 急救。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "10575398",
+          "citation": "Peuker ET, White A, Ernst E, Pera F, Filler TJ. Traumatic complications of acupuncture. Therapists need to know human anatomy. Arch Fam Med. 1999 Nov-Dec;8(6):553-558.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10575398/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "10803333",
+          "citation": "Fokin AA. Cleft sternum and sternal foramen. Chest Surg Clin N Am. 2000 May;10(2):261-276.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10803333/",
+          "evidence_type": "anatomical_variant_review"
+        },
+        {
+          "pmid": "30927540",
+          "citation": "Ullah W, et al. Acupuncture-Related Cardiac Complications: A Systematic Review. J Invasive Cardiol. 2019 Apr;31(4):E69-E72.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/",
+          "evidence_type": "cardiac_safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "CV22",
+      "code": "CV22",
+      "name_zh": "天突",
+      "name_en": "Heavenly Prominence",
+      "pinyin": "Tiantu",
+      "channel_en": "Conception Vessel",
+      "channel_zh": "任脈",
+      "risk_zone": "sternal_foramen_trachea_mediastinum",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "In the anterior neck, at the center of the suprasternal fossa, on the anterior midline.",
+        "location_zh": "胸骨上窩正中",
+        "needling": "先直刺0.2～0.3寸，當針尖超過胸骨柄內緣後，針尖向下，沿胸骨柄後緣，氣管前緣緩慢向下刺入0.5～1寸，局部酸脹，咽喉發緊似有阻塞感，起針後即消失，不留針",
+        "acumethod_zh": "先直刺0.2～0.3寸，當針尖超過胸骨柄內緣後，針尖向下，沿胸骨柄後緣，氣管前緣緩慢向下刺入0.5～1寸，局部酸脹，咽喉發緊似有阻塞感，起針後即消失，不留針\n【eLotus/AD 對照】胸骨上窩，先直刺 0.2 寸，再向下沿胸骨柄後方沿皮刺 0.5-1.0 寸。",
+        "danger": [
+          "Trachea, brachiocephalic vein, and aortic arch lie deep — advanced technique required; beginners should not needle deeply."
+        ],
+        "cautions_en": [
+          "Supraclavicular fossa; insert 0.2 cun perpendicularly then turn downward behind sternum 0.5-1.0 cun. ⚠️ Avoid deep perpendicular insertion."
+        ],
+        "cautions_zh": [
+          "深部為氣管、頭臂靜脈與主動脈弓",
+          "操作須由受訓臨床人員執行。",
+          "⚠️ 嚴禁直刺深刺以免刺傷氣管或主動脈弧。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "Existing danger note present (good!), but lacks bilingual danger_zh, Peuker/CCAHM verified citations, and explicit contraindication of deep posterior/perpendicular insertion into trachea/aortic arch/brachiocephalic vessels."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "TRACHEA lies directly posterior in the suprasternal notch.",
+          "AORTIC ARCH, BRACHIOCEPHALIC TRUNK, LEFT BRACHIOCEPHALIC VEIN, and INFERIOR THYROID VEINS lie immediately deep behind the manubrium -> fatal mediastinal hemorrhage or pneumomediastinum if angled posteriorly or too deeply!",
+          "Apical pleura lies inferolaterally on both sides."
+        ],
+        "danger_zh": [
+          "胸骨上窩正後方緊貼氣管。",
+          "胸骨柄後方深處為主動脈弓、頭臂動脈幹、左頭臂靜脈與甲狀腺下靜脈，向後或過深進針可致致命縱膈大出血或縱膈氣腫！",
+          "兩側外下方鄰近肺尖胸膜。"
+        ],
+        "needling_safety_guidance_en": "ADVANCED TECHNIQUE ONLY: Shallow perpendicular insertion (0.2–0.3 cun) only, OR if trained in classical downward technique, redirect strictly INFERIORLY along the posterior border of the manubrium (NEVER posteriorly toward trachea or laterally toward pleura); gentle/no vigorous manipulation; contraindicated for novices/anticoagulated patients.",
+        "needling_safety_guidance_zh": "高階風險技術：僅限淺直刺（0.2–0.3 寸），若具進階訓練向下沿胸骨柄後緣斜刺亦嚴禁向後（氣管）或向兩側（肺尖）偏斜，禁止大幅提插捻轉；初學者與抗凝用藥病人應避免深刺。",
+        "contraindications_en": [
+          "Posterior/deep perpendicular insertion; anticoagulation/coagulopathy, aortic aneurysm, thyroid goiter/mass, or practitioner lacking advanced CNT training."
+        ],
+        "contraindications_zh": [
+          "嚴禁向後深部直刺；抗凝用藥／凝血異常、主動脈瘤、甲狀腺腫大或未受進階訓練者禁用深刺。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Coughing blood (hemoptysis), stridor/airway obstruction, acute severe substernal chest pain, neck swelling/subcutaneous emphysema, or hypotension -> immediate 911.",
+        "adverse_event_red_flags_and_emergency_action_zh": "咳血、喘鳴／呼吸道阻塞、突發胸骨後劇痛、頸部腫脹皮下氣腫或低血壓 -> 立即撥打 911。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "30927540",
+          "citation": "Ullah W, et al. Acupuncture-Related Cardiac Complications: A Systematic Review. J Invasive Cardiol. 2019 Apr;31(4):E69-E72.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/",
+          "evidence_type": "cardiac_safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "GV15",
+      "code": "GV15",
+      "name_zh": "啞門",
+      "name_en": "Mute Gate",
+      "pinyin": "Yamen",
+      "channel_en": "Governing Vessel",
+      "channel_zh": "督脈",
+      "risk_zone": "cervical_brainstem_carotid_vagus",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "In the posterior neck, 0.5 cun superior to the midpoint of the posterior hairline, in the depression above the spinous process of C2.",
+        "location_zh": "正坐，頭微前傾，後正中線上，入髮際上0.5寸",
+        "needling": "直刺0.5～0.8寸。不可向上斜刺或深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度",
+        "acumethod_zh": "直刺0.5～0.8寸。不可向上斜刺或深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度\n【eLotus/AD 對照】後髮際上 0.5 寸，直刺 0.5-0.8 寸。",
+        "danger": [
+          "Medulla oblongata lies deep — needle slowly toward the mandible, never upward or deep. Potentially fatal if misdirected."
+        ],
+        "cautions_en": [
+          "0.5 cun above posterior hairline; perpendicular 0.5-0.8 cun. ⚠️ Deep upward insertion toward medulla STRICTLY FORBIDDEN."
+        ],
+        "cautions_zh": [
+          "深部為延髓，方向錯誤或過深可致命",
+          "須由受訓臨床人員操作",
+          "傳統禁灸。",
+          "⚠️ 嚴禁向上深刺延髓以免危及生命。",
+          "⚠️ 本穴嚴禁向上深刺（穴位接近延髓，深刺向上易刺傷延髓致呼吸驟停或危及生命）。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "Existing danger note present (good!), but lacks bilingual danger_zh, spinal/subarachnoid verified PubMed citations, and strict non-superior angle/no-manipulation CNT wording."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "MEDULLA OBLONGATA, CERVICAL SPINAL CORD, SUBARACHNOID SPACE (cisterna magna), and VERTEBRAL ARTERY / POSTERIOR INFERIOR CEREBELLAR ARTERY lie directly deep through the atlanto-occipital/atlanto-axial interspace (Peuker 2003; Domenicucci 2017)!",
+          "Superiorly angled or deep insertion can cause FATAL brainstem injury, subarachnoid hemorrhage, or acute spinal epidural hematoma."
+        ],
+        "danger_zh": [
+          "寰枕／寰樞間隙深部直通延髓、高位頸髓、蛛網膜下腔（小腦延髓池）及椎動脈分支（Peuker 2003；Domenicucci 2017）！",
+          "向上斜刺或深刺可造成致命性延髓損傷、蛛網膜下腔出血或急性脊髓硬膜外血腫。"
+        ],
+        "needling_safety_guidance_en": "Patient head slightly flexed and fully supported/immobilized; needle slowly STRICTLY PERPENDICULAR OR SLIGHTLY INFERIORLY toward the jaw/chin (NEVER superiorly toward the foramen magnum/medulla!), staying conservative in depth; NO vigorous lifting/thrusting/twirling; strictly contraindicated in anticoagulated patients or cervical instability (e.g., rheumatoid atlantoaxial subluxation).",
+        "needling_safety_guidance_zh": "病人微低頭並確實固定頭部防晃動；緩慢垂直或微向下朝下頷方向進針（絕對禁止向上朝枕骨大孔／延髓斜刺！），保守掌握深度且嚴禁大幅提插捻轉；抗凝用藥或類風濕頸椎不穩者禁深刺。",
+        "contraindications_en": [
+          "Superiorly directed or deep insertion; anticoagulation/coagulopathy; cervical spine instability (rheumatoid arthritis, Down syndrome, recent trauma); uncontrolled patient movement/tremor."
+        ],
+        "contraindications_zh": [
+          "嚴禁向上斜刺或深刺；抗凝用藥／凝血異常、頸椎不穩（類風濕關節炎、外傷）及無法配合靜止者禁用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Sudden thunderclap headache, electric-shock sensation down spine/limbs (Lhermitte-like), limb weakness/numbness, slurred speech, vertigo, vomiting, or loss of consciousness -> withdraw needle smoothly and CALL 911 IMMEDIATELY.",
+        "adverse_event_red_flags_and_emergency_action_zh": "突發雷擊樣劇烈頭痛、沿脊柱／四肢竄電感、肢體無力麻木、口齒不清、眩暈嘔吐或意識改變 -> 平穩起針並立即撥打 911。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "28377250",
+          "citation": "Domenicucci M, et al. Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review. World Neurosurg. 2017 Jun;102:695.e11-695.e14.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/",
+          "evidence_type": "spinal_injury_case_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "GV16",
+      "code": "GV16",
+      "name_zh": "風府",
+      "name_en": "Wind Mansion",
+      "pinyin": "Fengfu",
+      "channel_en": "Governing Vessel",
+      "channel_zh": "督脈",
+      "risk_zone": "cervical_brainstem_carotid_vagus",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "In the posterior neck, 1 cun superior to the midpoint of the posterior hairline, directly below the external occipital protuberance, in the depression between the trapezius muscles.",
+        "location_zh": "正坐，頭微前傾，後正中線上，入髮際上1寸",
+        "needling": "直刺0.5～0.8寸。不可深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度",
+        "acumethod_zh": "直刺0.5～0.8寸。不可深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度\n【eLotus/AD 對照】枕外粗隆直下凹陷處，直刺 0.5-0.8 寸。",
+        "danger": [
+          "Medulla oblongata lies deep — same precautions as GV15."
+        ],
+        "cautions_en": [
+          "Below occipital protuberance; perpendicular 0.5-0.8 cun. ⚠️ Deep upward insertion toward medulla STRICTLY FORBIDDEN."
+        ],
+        "cautions_zh": [
+          "針尖不可向上過深，以免刺入枕骨大孔，誤傷延髓。",
+          "⚠️ 嚴禁向上深刺延髓。",
+          "⚠️ 本穴嚴禁向上深刺（穴位接近延髓，深刺向上易刺傷延髓致呼吸驟停或危及生命）。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "Existing short danger note lacks bilingual danger_zh, spinal/subarachnoid anatomical detail, and verified PubMed citations."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "MEDULLA OBLONGATA, CEREBELLUM, CISTERNA MAGNA (subarachnoid space), and VERTEBRAL ARTERY directly deep beneath the posterior atlanto-occipital membrane (Peuker 2003).",
+          "Deep or superiorly angled needling risks fatal brainstem trauma, subarachnoid hemorrhage, or spinal epidural hematoma."
+        ],
+        "danger_zh": [
+          "寰枕後膜深部直接對應延髓、小腦、小腦延髓池（蛛網膜下腔）及椎動脈（Peuker 2003）。",
+          "深刺或向上斜刺具致命性腦幹損傷、蛛網膜下腔出血與脊髓硬膜外血腫風險。"
+        ],
+        "needling_safety_guidance_en": "Needle slowly toward the jaw/chin (slightly inferiorly) with head firmly supported; NEVER angle superiorly toward the cranial cavity/foramen magnum; NO vigorous manipulation; avoid in anticoagulation or cervical instability.",
+        "needling_safety_guidance_zh": "固定頭部後緩慢朝下頷方向微向下進針；絕對禁止向上朝顱腔／枕骨大孔斜刺；禁止強刺激手法；抗凝或頸椎不穩者避免深刺。",
+        "contraindications_en": [
+          "Superior/deep needling; anticoagulation/coagulopathy; cervical spine instability."
+        ],
+        "contraindications_zh": [
+          "嚴禁向上或深部進針；抗凝用藥／凝血異常與頸椎不穩者禁用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Thunderclap headache, neck rigidity, electric-shock radiation into trunk/limbs, acute ataxia/dysarthria/diplopia, or altered consciousness -> immediate 911.",
+        "adverse_event_red_flags_and_emergency_action_zh": "雷擊樣劇烈頭痛、頸項僵硬、軀幹四肢電擊感、急性共濟失調／口齒不清／複視或意識改變 -> 立即撥打 911。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "28377250",
+          "citation": "Domenicucci M, et al. Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review. World Neurosurg. 2017 Jun;102:695.e11-695.e14.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/",
+          "evidence_type": "spinal_injury_case_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "GB20",
+      "code": "GB20",
+      "name_zh": "風池",
+      "name_en": "Wind Pool",
+      "pinyin": "Fengchi",
+      "channel_en": "Gallbladder",
+      "channel_zh": "膽經",
+      "risk_zone": "cervical_brainstem_carotid_vagus",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the anterior aspect of the neck, inferior to the occipital bone, in the depression between sternocleidomastoid and trapezius.",
+        "location_zh": "項部枕骨下，斜方肌上部外緣與胸鎖乳突肌上端後緣之間凹陷處",
+        "needling": "向鼻尖方向針0.5～0.8寸",
+        "acumethod_zh": "向鼻尖方向針0.5～0.8寸\n【eLotus/AD 對照】胸鎖乳突肌與斜方肌之間凹陷處，向鼻尖方向斜刺 0.8-1.2 寸。",
+        "danger": [],
+        "cautions_en": [
+          "In depression between SCM & trapezius; oblique 0.8-1.2 cun. ⚠️ Deep upward insertion toward medulla FORBIDDEN."
+        ],
+        "cautions_zh": [
+          "針刺方向與深度需由受訓者操作，避免危險深刺。",
+          "⚠️ 嚴禁向上深刺延髓。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite directly bordering the vertebral artery, suboccipital triangle, and medulla oblongata/spinal cord if angled improperly!",
+        "evidence / cloudtcm_detail contain unverified cure-rate percentage claims without PMID."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "MEDULLA OBLONGATA & CERVICAL SPINAL CORD (via foramen magnum/atlanto-occipital space) if angled superiorly and medially (Peuker 2003)!",
+          "VERTEBRAL ARTERY (3rd segment traversing suboccipital triangle over C1 posterior arch) and greater occipital nerve (deep needle trauma -> vertebral artery dissection/pseudoaneurysm or posterior-circulation stroke)."
+        ],
+        "danger_zh": [
+          "若朝向「內上方」進針可穿透寰枕間隙直傷延髓與高位頸髓（Peuker 2003）！",
+          "深部枕下三角內緊鄰椎動脈第三段（繞行寰椎後弓）與枕大神經，過深或偏斜可致椎動脈剝離／假性動脈瘤或後循環中風。"
+        ],
+        "needling_safety_guidance_en": "Direct needle strictly toward the TIP OF THE NOSE (or slightly inferiorly toward the contralateral eye/cheek) — NEVER angle superiorly or superomedially toward the contralateral ear/foramen magnum! Avoid deep aggressive manipulation, especially in anticoagulated patients or cervical vascular disease.",
+        "needling_safety_guidance_zh": "針尖嚴格朝向「鼻尖」（或水平微向下朝對側眼／面頰方向）——絕對禁止向內上方朝枕骨大孔／對側耳上方向斜刺！抗凝或腦血管病史者避免深刺與強手法。",
+        "contraindications_en": [
+          "Superior/superomedial deep insertion; known vertebral artery dissection/aneurysm or severe anticoagulation without shallow modification."
+        ],
+        "contraindications_zh": [
+          "嚴禁向內上方深刺；已知椎動脈剝離／動脈瘤或高度抗凝狀態者避免深刺。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Acute severe occipital headache, vertigo, diplopia, dysphagia, dysarthria, facial/limb numbness, or syncope -> immediate 911 (vertebral artery/brainstem emergency!).",
+        "adverse_event_red_flags_and_emergency_action_zh": "突發劇烈後枕痛、眩暈、複視、吞嚥困難、口齒不清、顏面或肢體麻木或暈厥 -> 立即撥打 911（椎動脈／腦幹急症！）。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "28377250",
+          "citation": "Domenicucci M, et al. Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review. World Neurosurg. 2017 Jun;102:695.e11-695.e14.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/",
+          "evidence_type": "spinal_injury_case_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "ST9",
+      "code": "ST9",
+      "name_zh": "人迎",
+      "name_en": "Man's Prognosis",
+      "pinyin": "Renying",
+      "channel_en": "Stomach",
+      "channel_zh": "胃經",
+      "risk_zone": "cervical_brainstem_carotid_vagus",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "Level with the laryngeal prominence, anterior to sternocleidomastoid, over the common carotid artery pulse, about 1.5 cun lateral to the midline.",
+        "location_zh": "頸部結喉旁，胸鎖乳突肌前緣，頸總動脈搏動處。當結喉旁1.5寸",
+        "needling": "避開頸總動脈，直刺0.2～0.4寸。不宜灸\n\n課件：Perpendicularly 0.3-0.5 inch",
+        "acumethod_zh": "避開頸總動脈，直刺0.2～0.4寸。不宜灸\n\n課件：Perpendicularly 0.3-0.5 inch\n【eLotus/AD 對照】喉結旁胸鎖乳突肌前緣，直刺 0.3-0.5 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Anterior to SCM at laryngeal prominence; perpendicular 0.3-0.5 cun. ⚠️ Avoid carotid artery."
+        ],
+        "cautions_zh": [
+          "⚠️ 緊鄰頸總動脈，嚴禁深刺與大幅提插（課件明列 Avoid Common Carotid Artery）",
+          "課件建議：需要時改用較安全的 LI18 扶突",
+          "頸動脈竇壓迫可致心率血壓驟降，禁止按壓刺激",
+          "⚠️ 嚴禁深刺刺傷頸總動脈。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite sitting directly over the COMMON CAROTID ARTERY BIFURCATION, CAROTID SINUS BARORECEPTORS, INTERNAL JUGULAR VEIN, and VAGUS NERVE!"
+      ],
+      "proposed_patch": {
+        "danger": [
+          "COMMON CAROTID ARTERY & CAROTID BIFURCATION lie directly at the point (arterial puncture -> expanding cervical hematoma -> FATAL AIRWAY COMPRESSION; atherosclerotic plaque dislodgement -> embolic stroke!).",
+          "CAROTID SINUS BARORECEPTORS (needle/pressure stimulation -> sudden reflex severe bradycardia, hypotension, or asystole!).",
+          "INTERNAL JUGULAR VEIN, VAGUS NERVE (CN X), and superior laryngeal nerve lie immediately deep/adjacent."
+        ],
+        "danger_zh": [
+          "穴下緊貼頸總動脈與頸動脈分叉（誤刺可致頸部快速擴大血腫壓迫氣道窒息，或誘發動脈斑塊脫落致缺血性中風！）。",
+          "鄰近頸動脈竇壓力感受器（刺激可誘發突發嚴重反射性心搏過緩、低血壓甚至心跳暫停！）。",
+          "深側緊鄰內頸靜脈、迷走神經（CN X）與喉上神經。"
+        ],
+        "needling_safety_guidance_en": "PALPATE AND PHYSICALLY DISPLACE THE CAROTID ARTERY LATERALLY with the non-needling finger before shallow perpendicular insertion; NEVER needle into the arterial pulse, NEVER use deep thrusting/twirling, NEVER apply moxibustion (classical/CNT contraindication), and NEVER needle bilaterally simultaneously (bilateral carotid sinus reflex hazard!). Strictly AVOID in anticoagulated patients or known carotid stenosis.",
+        "needling_safety_guidance_zh": "進針前必先觸診頸動脈搏動並以押手輕推血管向外側避開後淺刺；嚴禁刺中動脈、嚴禁提插捻轉、禁止施灸，且「嚴禁雙側同時刺激」（雙側頸動脈竇反射致嚴重心搏過緩／休克風險！）；抗凝用藥或頸動脈狹窄病人禁用。",
+        "contraindications_en": [
+          "Anticoagulation/antiplatelet high bleeding risk, carotid artery stenosis/atherosclerosis/aneurysm, carotid sinus hypersensitivity/bradycardia, bilateral simultaneous needling, and direct moxibustion."
+        ],
+        "contraindications_zh": [
+          "抗凝用藥、頸動脈狹窄／斑塊／動脈瘤、頸動脈竇過度敏感／心搏過緩、雙側同時針刺及艾灸均屬禁忌。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Rapidly expanding neck swelling, hoarseness, stridor/difficulty breathing, sudden severe bradycardia/syncope, or focal stroke signs (facial droop, arm weakness, speech deficit) -> immediate direct compression (gentle, non-occlusive) and CALL 911.",
+        "adverse_event_red_flags_and_emergency_action_zh": "頸部迅速腫脹、聲音沙啞、喘鳴／呼吸困難、突發嚴重心搏過緩／暈厥，或中風徵象（臉歪、手垂、言語不清）-> 立即撥打 911 急救。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "39460372",
+          "citation": "Huang CC, et al. Acupuncture: A Review of the Safety and Adverse Events and the Strategy of Potential Risk Prevention. Am J Chin Med. 2024.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/",
+          "evidence_type": "safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "SI17",
+      "code": "SI17",
+      "name_zh": "天容",
+      "name_en": "Celestial Appearance",
+      "pinyin": "Tian Rong",
+      "channel_en": "Small Intestine",
+      "channel_zh": "小腸經",
+      "risk_zone": "cervical_brainstem_carotid_vagus",
+      "severity": "HIGH",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "Posterior to the angle of the mandible, in the depression on the anterior border of sternocleidomastoid.",
+        "location_zh": "在下頜角的後方，胸鎖乳突肌的前緣凹陷中",
+        "needling": "直刺0.5～0.7寸",
+        "acumethod_zh": "直刺0.5～0.7寸\n【eLotus/AD 對照】下頜角後方胸鎖乳突肌前緣，直刺 0.5-0.8 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Posterior to angle of mandible; perpendicular 0.5-0.8 cun. Avoid carotid vessels."
+        ],
+        "cautions_zh": [
+          "頸動脈附近，避免深刺",
+          "頸部腫塊、吞嚥困難或感染需醫療評估。",
+          "避開頸內動靜脈。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite sitting posterior to mandibular angle directly over the external/internal carotid arteries, internal jugular vein, vagus/glossopharyngeal/hypoglossal nerves, and parotid/facial nerve branches."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "INTERNAL & EXTERNAL CAROTID ARTERIES and INTERNAL JUGULAR VEIN lie directly deep beneath anterior border of SCM.",
+          "CRANIAL NERVES IX, X, XI, XII (glossopharyngeal, vagus, accessory, hypoglossal) and marginal mandibular/cervical branches of CN VII."
+        ],
+        "danger_zh": [
+          "胸鎖乳突肌前緣深部緊鄰頸內／頸外動脈及內頸靜脈。",
+          "深層有第 IX、X、XI、XII 對腦神經（舌咽、迷走、副神經、舌下神經）及顏面神經分支。"
+        ],
+        "needling_safety_guidance_en": "Palpate arterial pulsation carefully and keep needling superficial/conservative avoiding deep posterior-medial probing toward the carotid sheath; apply firm post-withdrawal compression; avoid deep insertion in anticoagulated patients.",
+        "needling_safety_guidance_zh": "仔細避開動脈搏動並維持保守淺刺，嚴禁向後內深部探刺頸動脈鞘；起針後確實按壓止血；抗凝用藥者避免深刺。",
+        "contraindications_en": [
+          "Deep probing toward carotid sheath; severe anticoagulation/coagulopathy or carotid vascular pathology."
+        ],
+        "contraindications_zh": [
+          "禁向頸動脈鞘深探；高度抗凝或頸動脈血管病變者慎／禁用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Expanding neck hematoma, dysphagia/hoarseness/stridor, syncope, or acute cranial-nerve/stroke deficits -> immediate 911.",
+        "adverse_event_red_flags_and_emergency_action_zh": "頸部擴大血腫、吞嚥困難／聲音沙啞／喘鳴、暈厥或急性腦神經／中風症狀 -> 立即撥打 911。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "BL1",
+      "code": "BL1",
+      "name_zh": "睛明",
+      "name_en": "Bright Eyes",
+      "pinyin": "Jingming",
+      "channel_en": "Bladder",
+      "channel_zh": "膀胱經",
+      "risk_zone": "periocular_orbital_globe",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "In the depression slightly superior to the inner canthus of the eye.",
+        "location_zh": "面部，目內眥角稍上方凹陷處，當上瞼部眼眶內側緣與眼球之間空隙部",
+        "needling": "囑患者閉目，醫者左手輕推眼球向外側固定，右手緩慢進針，緊靠眶緣直刺0.5-1寸，不捻轉提插。局部酸脹，針感可擴散至眼球及周圍。出針時注意用棉球按壓針孔片刻，避免造成內出血。禁灸。",
+        "acumethod_zh": "囑患者閉目，醫者左手輕推眼球向外側固定，右手緩慢進針，緊靠眶緣直刺0.5-1寸，不捻轉提插。局部酸脹，針感可擴散至眼球及周圍。出針時注意用棉球按壓針孔片刻，避免造成內出血。禁灸。",
+        "danger": [],
+        "cautions_en": [],
+        "cautions_zh": [
+          "眼周高風險穴，嚴禁自行針刺",
+          "需專業訓練並注意眼球與血管。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite intraorbital location with documented risk of globe perforation, retrobulbar hemorrhage, optic nerve injury, and permanent blindness (Lee SM 2023; Zhang XH 2023)!"
+      ],
+      "proposed_patch": {
+        "danger": [
+          "OCULAR GLOBE, OPTIC NERVE, OPHTHALMIC ARTERY/VEIN, angular vessels, and medial rectus muscle lie immediately within the bony orbit (Lee SM 2023 Korean J Ophthalmol; Zhang XH 2023).",
+          "Retrobulbar hematoma can rapidly compress the optic nerve/central retinal artery -> PERMANENT BLINDNESS (orbital compartment syndrome); direct globe perforation -> retinal detachment / endophthalmitis."
+        ],
+        "danger_zh": [
+          "骨性眼眶內緊貼眼球、視神經、眼動靜脈、內眥血管與內直肌（Lee SM 2023；Zhang XH 2023）。",
+          "球後血腫可迅速壓迫視神經與視網膜中央動脈導致「永久失明」（眼眶腔室症候群）；穿刺眼球可致視網膜剝離或眼內炎。"
+        ],
+        "needling_safety_guidance_en": "SPECIALIST-ONLY ADVANCED POINT: Ask patient to close eyes and keep gaze completely still; gently retract eyeball laterally against bony medial orbital wall, insert slowly with a fine short needle hugging the orbital wall without ANY lifting, thrusting, or twirling; NO electroacupuncture and NO moxibustion; press firmly with sterile dry cotton immediately upon slow withdrawal (1–2 min) to prevent hematoma. ABSOLUTELY AVOID in anticoagulated/antiplatelet patients, glaucoma, high myopia (elongated globe), prior eye surgery, or patients unable to remain motionless!",
+        "needling_safety_guidance_zh": "高度專科進階穴：囑病人閉目靜止不動，輕推眼球向外側固定，貼緊眶內壁骨緣以細針極緩慢進針，「嚴禁提插、捻轉、電針與艾灸」；緩慢起針後以無菌乾棉球持續按壓止血 1–2 分鐘。抗凝／抗血小板用藥、青光眼、高度近視（眼軸拉長）、眼科術後或無法保持靜止者「絕對避免針刺」！",
+        "contraindications_en": [
+          "Anticoagulants/antiplatelets/bleeding disorders, glaucoma, high myopia, ocular/orbital surgery or prostheses, electroacupuncture, moxibustion, needle manipulation, or uncooperative/tremulous patients."
+        ],
+        "contraindications_zh": [
+          "抗凝／抗血小板或凝血障礙、青光眼、高度近視、眼部手術史、電針、艾灸、提插捻轉手法或無法完全靜止者禁用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Severe sudden eye pain, rapidly progressive eyelid/orbital proptosis (bulging eye), blurred/decreased vision, diplopia, or nausea/vomiting -> SUSPECT RETROBULBAR HEMORRHAGE OR GLOBE PERFORATION — CALL 911 / EMERGENCY OPHTHALMOLOGY IMMEDIATELY (time-critical vision emergency!).",
+        "adverse_event_red_flags_and_emergency_action_zh": "突發劇烈眼痛、眼瞼／眼球迅速腫脹突出、視力模糊或喪失、複視或噁心嘔吐 -> 高度懷疑球後出血或眼球穿孔，屬爭分奪秒之眼科急症，立即撥打 911 送急診眼科！",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "37068839",
+          "citation": "Lee SM, et al. Severe Adverse Events of Periocular Acupuncture: A Review of Cases. Korean J Ophthalmol. 2023 Jun;37(3):255-265.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/",
+          "evidence_type": "periocular_safety_review"
+        },
+        {
+          "pmid": "36775695",
+          "citation": "Zhang XH, et al. Perforating ocular injury caused by acupuncture: A case report. Asian J Surg. 2023 Jul.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36775695/",
+          "evidence_type": "periocular_case_report"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "ST1",
+      "code": "ST1",
+      "name_zh": "承泣",
+      "name_en": "Tears Container",
+      "pinyin": "Chengqi",
+      "channel_en": "Stomach",
+      "channel_zh": "胃經",
+      "risk_zone": "periocular_orbital_globe",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "Directly below the pupil, between the eyeball and the infraorbital margin.",
+        "location_zh": "目正視，瞳孔直下，當眶下緣與眼球之間",
+        "needling": "直刺0.3～0.7寸；不宜灸。緩慢進針，不宜提插\n\n課件：Puncture perpendicularly and slowly 0.5-1.0 inch along the infraorbital ridge",
+        "acumethod_zh": "直刺0.3～0.7寸；不宜灸。緩慢進針，不宜提插\n\n課件：Puncture perpendicularly and slowly 0.5-1.0 inch along the infraorbital ridge\n【eLotus/AD 對照】眼球與下眶緣之間，直刺 0.3-0.7 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Between eyeball & infraorbital margin; perpendicular 0.3-0.7 cun. ⚠️ Avoid deep orbital insertion."
+        ],
+        "cautions_zh": [
+          "眼眶內穴位，緩慢進針、不可大幅度提插（課件明列）",
+          "不宜灸（課件明列）",
+          "針後按壓以防眼周瘀血",
+          "⚠️ 嚴禁深刺眼眶以免刺傷眼球或視神經。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite intraorbital position directly inferior to the eyeball with documented globe perforation & retrobulbar hemorrhage cases (Lee SM 2023)."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "OCULAR GLOBE, INFERIOR OBLIQUE & INFERIOR RECTUS MUSCLES, INFRAORBITAL VESSELS/NERVE, and retrobulbar space directly superior/deep within the orbit (Lee SM 2023).",
+          "Risk of retrobulbar hemorrhage (orbital compartment syndrome -> vision loss), globe puncture, and persistent periorbital hematoma."
+        ],
+        "danger_zh": [
+          "眼眶下緣內緊貼眼球、下斜肌／下直肌、眶下動靜脈與神經及球後腔（Lee SM 2023）。",
+          "具球後血腫（眼眶腔室症候群致失明）、眼球穿刺傷及明顯眶周血腫風險。"
+        ],
+        "needling_safety_guidance_en": "SPECIALIST-ONLY ADVANCED POINT: Patient gazes upward (or eyes closed), gently push eyeball slightly upward and slide fine needle slowly along the inferior bony orbital rim — ZERO lifting/thrusting/twirling, NO electroacupuncture, NO moxibustion; press firmly with sterile cotton upon withdrawal; AVOID in anticoagulated/antiplatelet patients, glaucoma, high myopia, or non-specialist hands (prefer safer distal/extra-orbital points).",
+        "needling_safety_guidance_zh": "高度專科進階穴：囑病人向上凝視或閉目，輕推眼球微向上方，貼緊眶下骨緣極緩慢進針，嚴禁提插捻轉、電針與艾灸，起針立即確實按壓止血；抗凝／抗血小板、青光眼、高度近視或未受專科訓練者應避免針刺（優先改取安全遠端或眶外穴）。",
+        "contraindications_en": [
+          "Anticoagulants/antiplatelets, glaucoma, high myopia, electroacupuncture, moxibustion, needle manipulation."
+        ],
+        "contraindications_zh": [
+          "抗凝／抗血小板用藥、青光眼、高度近視、電針、艾灸及任何提插捻轉手法禁用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Acute eye pain, proptosis/rapid orbital swelling, vision loss/blurring, or diplopia -> IMMEDIATE 911 / EMERGENCY OPHTHALMOLOGY.",
+        "adverse_event_red_flags_and_emergency_action_zh": "急性眼痛、眼球突出／眼眶迅速腫脹、視力下降或複視 -> 立即撥打 911 送急診眼科。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "37068839",
+          "citation": "Lee SM, et al. Severe Adverse Events of Periocular Acupuncture: A Review of Cases. Korean J Ophthalmol. 2023 Jun;37(3):255-265.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/",
+          "evidence_type": "periocular_safety_review"
+        },
+        {
+          "pmid": "36775695",
+          "citation": "Zhang XH, et al. Perforating ocular injury caused by acupuncture: A case report. Asian J Surg. 2023 Jul.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36775695/",
+          "evidence_type": "periocular_case_report"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "GB1",
+      "code": "GB1",
+      "name_zh": "瞳子髎",
+      "name_en": "Pupil Crevice",
+      "pinyin": "Tongziliao",
+      "channel_en": "Gallbladder",
+      "channel_zh": "膽經",
+      "risk_zone": "periocular_orbital_globe",
+      "severity": "HIGH",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the face, in the depression 0.5 cun lateral to the outer canthus of the eye.",
+        "location_zh": "目外眥外側0.5寸，眶骨外緣凹陷中",
+        "needling": "橫刺0.3～0.5寸",
+        "acumethod_zh": "橫刺0.3～0.5寸\n【eLotus/AD 對照】目外眶旁，平刺 0.3-0.5 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Lateral eye orbit; subcutaneous 0.3-0.5 cun. ⚠️ Avoid deep orbital insertion."
+        ],
+        "cautions_zh": [
+          "眼周穴位，避免刺入眶內深部。",
+          "⚠️ 嚴禁深刺眼眶以免傷及眼球或視神經。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite sitting 0.5 cun lateral to outer canthus adjacent to the lateral orbital rim, superficial temporal artery branches, and zygomaticofacial vessels.",
+        "evidence / cloudtcm_detail contain unverified cure-rate claims without PMID."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LATERAL ORBITAL CAVITY / GLOBE if misdirected medially into the orbit (always direct LATERALLY/POSTERIORLY away from the eye!).",
+          "Superficial temporal / zygomatico-orbital vessels (periorbital bruising/hematoma risk) and temporal branches of facial nerve (CN VII)."
+        ],
+        "danger_zh": [
+          "若針尖誤向內側刺入眼眶可傷及眼球（必須嚴格向外／向後遠離眼球方向平刺！）。",
+          "皮下有淺顳／顴眶血管（易致明顯眼周瘀青血腫）及顏面神經顳支。"
+        ],
+        "needling_safety_guidance_en": "STRICTLY TRANSVERSE/SUBCUTANEOUS LATERALLY (posteriorly toward the temple, AWAY from the orbital cavity); NEVER angle medially toward the eye; compress gently upon withdrawal.",
+        "needling_safety_guidance_zh": "嚴格向外後方（太陽穴方向、遠離眼眶）沿皮平刺；禁止向內側朝眼球進針；起針後輕壓止血。",
+        "contraindications_en": [
+          "Medially angled or deep perpendicular insertion; caution for bruising in anticoagulated patients."
+        ],
+        "contraindications_zh": [
+          "禁向內側斜刺或深直刺；抗凝用藥病人須留意眶周瘀青。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Sudden eye pain, visual disturbance, or expanding orbital swelling -> immediate urgent ophthalmology/ED referral.",
+        "adverse_event_red_flags_and_emergency_action_zh": "突發眼痛、視力異常或眼眶擴大腫脹 -> 立即眼科急診評估。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "12924840",
+          "citation": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "37068839",
+          "citation": "Lee SM, et al. Severe Adverse Events of Periocular Acupuncture: A Review of Cases. Korean J Ophthalmol. 2023 Jun;37(3):255-265.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/",
+          "evidence_type": "periocular_safety_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "CV12",
+      "code": "CV12",
+      "name_zh": "中脘",
+      "name_en": "Middle Epigastrium",
+      "pinyin": "Zhongwan",
+      "channel_en": "Conception Vessel",
+      "channel_zh": "任脈",
+      "risk_zone": "abdominal_visceral_organs",
+      "severity": "HIGH",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the upper abdomen, 4 cun superior to the centre of the umbilicus, on the anterior median line.",
+        "location_zh": "前正中線上，臍上4寸；或臍與胸劍聯合連線的中點處",
+        "needling": "直刺0.5～1.2寸",
+        "acumethod_zh": "直刺0.5～1.2寸\n【eLotus/AD 對照】臍上 4 寸，直刺 0.8-1.2 寸。",
+        "danger": [],
+        "cautions_en": [
+          "4 cun above navel; perpendicular 0.8-1.2 cun."
+        ],
+        "cautions_zh": [
+          "飽食、妊娠或腹部急症需審慎。",
+          "避開腹壁上動脈。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite midline upper abdominal location overlying the peritoneal cavity, left lobe of liver, stomach, pancreas, and abdominal aorta (especially in thin adults or AAA!)."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "PERITONEAL CAVITY, STOMACH, LEFT LOBE OF LIVER (especially if hepatomegaly), TRANSVERSE COLON, and deep ABDOMINAL AORTA (particularly dangerous in thin/emaciated patients or unrecognized abdominal aortic aneurysm — AAA!).",
+          "Pregnancy (upper abdomen in late pregnancy — avoid deep abdominal needling over gravid uterus)."
+        ],
+        "danger_zh": [
+          "上腹正中深部為腹膜腔、胃、肝左葉（肝腫大者尤近表層）、橫結腸及深層腹主動脈（極瘦體型或未知腹主動脈瘤 AAA 風險極高！）。",
+          "孕中晚期腹部須避免深刺。"
+        ],
+        "needling_safety_guidance_en": "Adapt depth strictly to individual abdominal wall thickness (shallow in thin/elderly patients — NEVER blindly apply 1.2 cun in a slender patient!); palpate for pulsatile abdominal mass (AAA) or hepatomegaly before needling; avoid deep insertion during pregnancy or over full distended stomach/ascites.",
+        "needling_safety_guidance_zh": "深度嚴格依個別腹壁脂肪肌肉厚度調整（消瘦高齡者須淺刺，絕不可一概套用 1.2 寸！）；進針前先觸診排除搏動性腹部腫塊（腹主動脈瘤）與肝腫大；懷孕、腹水或極度飽脹時避免深刺。",
+        "contraindications_en": [
+          "Deep needling in thin patients, pregnancy, abdominal aortic aneurysm (AAA), severe hepatomegaly, ascites, or anticoagulation/coagulopathy."
+        ],
+        "contraindications_zh": [
+          "瘦弱體型深刺、懷孕腹部深刺、腹主動脈瘤、重度肝腫大、腹水或重度抗凝／凝血異常禁用深刺。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Acute severe abdominal pain, guarding/rebound tenderness (peritonitis/visceral perforation), dizziness/hypotension/tachycardia (internal hemorrhage) -> immediate 911/ED.",
+        "adverse_event_red_flags_and_emergency_action_zh": "突發劇烈腹痛、腹肌僵硬反彈痛（腹膜炎／臟器穿孔）或頭暈低血壓心搏過速（內出血）-> 立即撥打 911 送急診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "39460372",
+          "citation": "Huang CC, et al. Acupuncture: A Review of the Safety and Adverse Events and the Strategy of Potential Risk Prevention. Am J Chin Med. 2024.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/",
+          "evidence_type": "safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "LR13",
+      "code": "LR13",
+      "name_zh": "章門",
+      "name_en": "Camphorwood Gate",
+      "pinyin": "Zhangmen",
+      "channel_en": "Liver",
+      "channel_zh": "肝經",
+      "risk_zone": "abdominal_visceral_organs",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the lateral abdomen, below the free end of the 11th rib.",
+        "location_zh": "側腹部第十一肋游離端下方",
+        "needling": "直刺0.5～0.8寸",
+        "acumethod_zh": "直刺0.5～0.8寸\n【eLotus/AD 對照】第 11 肋游離端下緣，直刺 0.8-1.0 寸。",
+        "danger": [
+          "Liver (right) and spleen (left) lie deep to this point — no deep insertion, especially with organomegaly."
+        ],
+        "cautions_en": [
+          "Lower border of 11th rib end; perpendicular 0.8-1.0 cun. ⚠️ Avoid liver/spleen puncture."
+        ],
+        "cautions_zh": [
+          "深部為肝（右）脾（左），肝脾腫大者尤其不可深刺。",
+          "⚠️ 深刺避開肝臟（右）或脾臟（左）。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "Existing short danger note identifies liver/spleen, but lacks bilingual danger_zh, hepatosplenomegaly/anticoagulation contraindications, and verified Peuker/CCAHM citations."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "RIGHT SIDE: LIVER (inferior border); LEFT SIDE: SPLEEN (especially hazardous in splenomegaly from cirrhosis, portal hypertension, infectious mononucleosis, or hematologic disease -> splenic laceration/fatal hemoperitoneum!).",
+          "Inferior pleural reflection / costodiaphragmatic recess superiorly and kidney posteriorly if angled deeply."
+        ],
+        "danger_zh": [
+          "右側緊鄰肝臟下緣；左側緊鄰脾臟（若因肝硬化門脈高壓、傳染性單核球增多症或血液病致脾腫大，深刺可引發脾破裂致命腹腔大出血！）。",
+          "上方鄰近肋膈隱窩胸膜返折，深向後側鄰近腎臟。"
+        ],
+        "needling_safety_guidance_en": "Palpate costal margin for hepatomegaly/splenomegaly BEFORE needling; prefer shallow oblique/transverse insertion along the abdominal wall rather than deep perpendicular insertion, especially on the left side or in thin/anticoagulated patients.",
+        "needling_safety_guidance_zh": "進針前必先觸診肋緣評估有無肝脾腫大；優先採沿腹壁淺斜刺或橫刺，避免深部直刺（尤於左側、瘦弱或抗凝用藥病人）。",
+        "contraindications_en": [
+          "Deep perpendicular needling; hepatomegaly/splenomegaly (e.g., cirrhosis, EBV mononucleosis, leukemia); anticoagulation/thrombocytopenia."
+        ],
+        "contraindications_zh": [
+          "嚴禁深部直刺；肝脾腫大（肝硬化、EBV 單核球增多症、血液病）及抗凝／血小板低下者避免局部深刺。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Acute RUQ/LUQ abdominal pain, left shoulder-tip referred pain (Kehr sign — splenic bleed!), abdominal rigidity, or hypotension/tachycardia -> immediate 911/ED.",
+        "adverse_event_red_flags_and_emergency_action_zh": "突發右上／左上腹劇痛、左肩尖牽涉痛（Kehr 徵象提示脾出血！）、腹肌緊繃或低血壓心搏過速 -> 立即撥打 911 送急診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "LR14",
+      "code": "LR14",
+      "name_zh": "期門",
+      "name_en": "Cycle Gate",
+      "pinyin": "Qimen",
+      "channel_en": "Liver",
+      "channel_zh": "肝經",
+      "risk_zone": "thoracic_lung_apex_pleura_and_viscera",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the anterior thoracic region, in the 6th intercostal space, 4 cun lateral to the anterior median line.",
+        "location_zh": "胸部，乳頭直下，第6肋間隙凹陷處，距前正中線4寸",
+        "needling": "直刺0.3～0.5寸",
+        "acumethod_zh": "直刺0.3～0.5寸\n【eLotus/AD 對照】第 6 肋間隙乳頭直下，斜刺 0.5-0.8 寸。",
+        "danger": [],
+        "cautions_en": [
+          "6th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax/liver risk)."
+        ],
+        "cautions_zh": [
+          "胸脅部避免深刺，胸痛、呼吸困難時應立即就醫。",
+          "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸或傷及肝脾。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite sitting directly in the 6th intercostal space overlying BOTH the pleural cavity/lung base AND the liver (right) / stomach-spleen (left)!",
+        "CRITICAL NEEDLING DEFECT: Canonical needling currently states \"直刺0.3～0.5寸\" (PERPENDICULAR!) in the 6th intercostal space — unsafe! Standard CNT/WHO safety guidance requires OBLIQUE/TRANSVERSE insertion along the intercostal space/rib ONLY!"
+      ],
+      "proposed_patch": {
+        "danger": [
+          "PLEURAL CAVITY & LOWER LUNG MARGIN directly deep in the 6th intercostal space (pneumothorax risk).",
+          "DIAPHRAGM and LIVER (right) / STOMACH & SPLEEN (left) immediately beneath the thoracic wall (visceral puncture/bleeding risk)."
+        ],
+        "danger_zh": [
+          "第六肋間隙深部緊鄰胸膜腔與肺下緣（氣胸風險）。",
+          "胸壁下緊貼橫膈與右側肝臟／左側胃與脾臟（內臟穿刺出血風險）。"
+        ],
+        "needling_safety_guidance_en": "REPLACE UNSAFE PERPENDICULAR DRAFT: Needle STRICTLY OBLIQUELY OR TRANSVERSELY (subcutaneously along the 6th rib/intercostal space) — NEVER perpendicular insertion at LR14!",
+        "needling_safety_guidance_zh": "修正危險直刺舊文：期門「嚴格僅限沿第六肋間隙斜刺或平刺」——絕對禁止垂直進針！",
+        "contraindications_en": [
+          "Perpendicular or deep insertion; hepatomegaly, ascites, COPD/emphysema, or thin habitus without superficial transverse technique."
+        ],
+        "contraindications_zh": [
+          "嚴禁直刺或深刺；肝腫大、腹水、肺氣腫或極瘦體型須格外保守平刺。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Chest/costal pleuritic pain, dyspnea (pneumothorax), or acute RUQ/LUQ pain with hypotension (hepatic/splenic hemorrhage) -> immediate 911/ED.",
+        "adverse_event_red_flags_and_emergency_action_zh": "胸肋銳痛、呼吸困難（氣胸）或右上／左上腹劇痛併低血壓（肝脾出血）-> 立即撥打 911 送急診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "11829156",
+          "citation": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
+          "evidence_type": "traumatic_complications_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "SP21",
+      "code": "SP21",
+      "name_zh": "大包",
+      "name_en": "Great Wrapping",
+      "pinyin": "Dabao",
+      "channel_en": "Spleen",
+      "channel_zh": "脾經",
+      "risk_zone": "thoracic_lung_apex_pleura",
+      "severity": "CRITICAL",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the lateral side of the chest, in the sixth intercostal space, on the midaxillary line.",
+        "location_zh": "側胸部，腋窩頂點（極泉）與第11肋游離端下方（章門）連線的中點",
+        "needling": "沿肋間隙橫刺0.3～0.5寸。不可深刺\n\n課件：Obliquely 0.3-0.5 inch",
+        "acumethod_zh": "沿肋間隙橫刺0.3～0.5寸。不可深刺\n【eLotus/AD 對照】腋中線上第 6 肋間隙，斜刺 0.5-0.8 寸。",
+        "danger": [],
+        "cautions_en": [
+          "6th intercostal space on mid-axillary line; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax risk)."
+        ],
+        "cautions_zh": [
+          "嚴禁深刺，以防刺傷肺臟",
+          "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY despite sitting on the midaxillary line in the 6th/7th intercostal space where chest wall soft tissue is very thin directly over the lung/pleura!"
+      ],
+      "proposed_patch": {
+        "danger": [
+          "LUNG & PARIETAL PLEURA lie directly deep to the 6th/7th intercostal space along the midaxillary line with minimal overlying muscle bulk (thin chest wall -> high pneumothorax hazard!).",
+          "Liver (right) and spleen (left) lie immediately inferiorly beneath the diaphragm."
+        ],
+        "danger_zh": [
+          "腋中線第六／第七肋間隙胸壁軟組織極薄，深部緊貼肺臟與壁層胸膜（直刺極易刺穿致氣胸！）。",
+          "橫膈下方右側鄰近肝臟、左側鄰近脾臟。"
+        ],
+        "needling_safety_guidance_en": "Strictly shallow OBLIQUE or TRANSVERSE insertion along the rib/intercostal space ONLY; NEVER perpendicular deep insertion.",
+        "needling_safety_guidance_zh": "嚴格僅限沿肋骨／肋間隙淺斜刺或平刺；絕對禁止垂直深刺。",
+        "contraindications_en": [
+          "Perpendicular or deep insertion; severe emphysema/COPD or cachexia."
+        ],
+        "contraindications_zh": [
+          "嚴禁直刺或深刺；重度肺氣腫或極度消瘦者慎用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Lateral chest pain, dyspnea, cough -> immediate 911/ED for suspected pneumothorax.",
+        "adverse_event_red_flags_and_emergency_action_zh": "側胸銳痛、呼吸困難或咳嗽 -> 立即撥打 911 排除氣胸。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14620301",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "23317392",
+          "citation": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "evidence_type": "pneumothorax_clinical_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "LI4",
+      "code": "LI4",
+      "name_zh": "合谷",
+      "name_en": "Joining Valley",
+      "pinyin": "Hegu",
+      "channel_en": "Large Intestine",
+      "channel_zh": "大腸經",
+      "risk_zone": "pregnancy_and_neurovascular_extremity",
+      "severity": "HIGH",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the dorsum of the hand, radial to the midpoint of the second metacarpal bone.",
+        "location_zh": "手背第一、二掌骨之間，約當第二掌骨橈側中點處。",
+        "needling": "直刺0.5~1.0寸，局部酸脹，可擴散至肘、肩、面部\n\n深刺2.0~3.0寸，透勞宮或後溪時，出現手掌酸麻並向指端放散。針刺時針尖不宜偏向腕側，以免刺破手背靜脈網和掌深動脈而引起出血。此穴提插幅度不宜過大，以免傷及血管引起血腫\n\n《針灸大成》：針三分, 留六呼, 灸三壯。\n\n課件：直刺 0.5–0.8 吋。⚠️ 孕婦禁針禁灸（課件明列 Moxibustion & Needling Contraindicated in Pregnancy）。",
+        "acumethod_zh": "直刺0.5~1.0寸，局部酸脹，可擴散至肘、肩、面部\n\n深刺2.0~3.0寸，透勞宮或後溪時，出現手掌酸麻並向指端放散。針刺時針尖不宜偏向腕側，以免刺破手背靜脈網和掌深動脈而引起出血。此穴提插幅度不宜過大，以免傷及血管引起血腫\n\n《針灸大成》：針三分, 留六呼, 灸三壯。\n\n課件：直刺 0.5–0.8 吋。⚠️ 孕婦禁針禁灸（課件明列 Moxibustion & Needling Contraindicated in Pregnancy）。\n【eLotus/AD 對照】第 2 掌骨中點橈側，直刺 0.5-1.0 寸。",
+        "danger": [],
+        "cautions_en": [
+          "Midpoint of 2nd metacarpal bone; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+        ],
+        "cautions_zh": [
+          "孕婦禁針禁灸 —— 行氣動血可致滑胎（課件與雲端中醫皆列）",
+          "婦人妊娠可瀉不可補，補即墮胎",
+          "體質較差者不宜給予過強刺激",
+          "⚠️ 孕婦嚴禁針刺（針刺易激發強烈宮縮致流產）。",
+          "孕婦嚴禁針刺（合谷穴為下氣行血重穴，針刺易激發強烈宮縮致流產或早產）。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 0
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY; canonical needling includes deep 2.0–3.0 cun through-needling (\"透勞宮或後溪\") without flagging radial artery deep palmar branch risk in anticoagulated patients.",
+        "Requires explicit two-tier evidence separation for pregnancy contraindication (traditional/CNT/board rule vs Carr 2015 / Park 2014 clinical reviews)."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "PREGNANCY CONTRAINDICATION (Traditional TCM / CCAHM CNT / NCBAHM Exam Standard): Classically classified as a \"forbidden point\" in pregnancy (strongly moves Qi/Blood; reserved only for trained labor induction). Evidence-tier note: modern systematic reviews (Park 2014; Carr 2015; Clarkson 2015) found no statistically elevated miscarriage rate in trials including LI4, YET standard clinical governance, informed consent, and US board/CNT rules STILL prohibit routine LI4 needling in pregnancy.",
+          "RADIAL ARTERY (deep branch diving between 1st and 2nd metacarpals to form deep palmar arch) and superficial radial nerve branches -> deep wrist-angled or 2–3 cun through-needling risks deep palmar hematoma (especially on anticoagulants!)."
+        ],
+        "danger_zh": [
+          "懷孕禁忌（傳統中醫、CCAHM CNT 與 NCBAHM 考綱標準）：傳統列為妊娠禁穴（行氣活血力強，僅專科引產評估使用）。證據分層說明：現代系統回顧（Park 2014；Carr 2015；Clarkson 2015）未顯示試驗中流產率上升，但現行臨床治理、知情同意與美國國考／CNT 規範仍明確要求孕期常規避免針刺合谷。",
+          "橈動脈深支（穿行第一、二掌骨間進入掌深弓）與橈神經淺支：向腕側偏斜或深透 2–3 寸於抗凝用藥病人具掌部深層血腫風險。"
+        ],
+        "needling_safety_guidance_en": "Avoid in pregnancy outside specialist obstetric protocols; direct perpendicular/slightly medial into 1st dorsal interosseous muscle belly avoiding the radial artery pulse near the metacarpal base; avoid aggressive 2–3 cun through-needling in anticoagulated patients.",
+        "needling_safety_guidance_zh": "孕期非專科引產避免針刺；進針於第一背側骨間肌腹，避開第一、二掌骨基底處橈動脈搏動；抗凝用藥者避免 2–3 寸深透手法。",
+        "contraindications_en": [
+          "Pregnancy (traditional/CNT/board standard contraindication outside specialist labor induction); aggressive deep through-needling in anticoagulated/thrombocytopenic patients."
+        ],
+        "contraindications_zh": [
+          "懷孕期（傳統／CNT／國考標準禁忌，專科引產除外）；抗凝或血小板低下者避免深透刺。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Rapidly tense palmar swelling/severe pain/finger paresthesia (deep palmar hematoma) or any obstetric bleeding/contractions in a pregnant patient -> urgent medical/OB evaluation.",
+        "adverse_event_red_flags_and_emergency_action_zh": "手掌迅速張力性腫脹劇痛／指端麻木（掌深層血腫）或孕婦任何陰道出血／規律宮縮 -> 立即醫療／產科急診評估。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14740809",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "26362792",
+          "citation": "Carr DJ. The safety of obstetric acupuncture: forbidden points revisited. Acupunct Med. 2015 Oct;33(5):413-419.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/",
+          "evidence_type": "obstetric_safety_review"
+        },
+        {
+          "pmid": "24554789",
+          "citation": "Park J, Sohn Y, White AR, Lee H. The safety of acupuncture during pregnancy: a systematic review. Acupunct Med. 2014 Jun;32(3):257-266.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/",
+          "evidence_type": "obstetric_safety_systematic_review"
+        },
+        {
+          "pmid": "25603694",
+          "citation": "Clarkson CE, O'Mahony D, Jones DE. Adverse event reporting in studies of penetrating acupuncture during pregnancy: a systematic review. Acta Obstet Gynecol Scand. 2015 May;94(5):453-464.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25603694/",
+          "evidence_type": "obstetric_safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    },
+    {
+      "canonical_id": "SP6",
+      "code": "SP6",
+      "name_zh": "三陰交",
+      "name_en": "Three Yin Intersection",
+      "pinyin": "Sanyinjiao",
+      "channel_en": "Spleen",
+      "channel_zh": "脾經",
+      "risk_zone": "pregnancy_and_neurovascular_extremity",
+      "severity": "HIGH",
+      "review_status": "draft",
+      "staging_policy": "REVIEW_ONLY_HIGH_RISK_ANATOMY_PATCH_PENDING_CLAUDE_AND_TING_APPROVAL",
+      "canonical_current_value": {
+        "location_en": "On the medial aspect of the leg, 3 cun superior to the prominence of the medial malleolus, posterior to the medial border of the tibia.",
+        "location_zh": "小腿內側，足內踝尖上3寸，脛骨內側緣後方凹陷處",
+        "needling": "直刺0.5～1.5寸。孕婦慎用\n\n課件：Perpendicular 0.5-1.0 inch",
+        "acumethod_zh": "直刺0.5～1.5寸。孕婦慎用\n【eLotus/AD 對照】內踝尖上 3 寸脛骨內側緣後方，直刺 0.8-1.0 寸。",
+        "danger": [],
+        "cautions_en": [
+          "3 cun above medial malleolus; perpendicular 0.8-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+        ],
+        "cautions_zh": [
+          "孕婦禁針或灸",
+          "⚠️ 孕婦嚴禁針刺（針刺易激發宮縮致流產）。",
+          "孕婦嚴禁針刺（三陰交穴通交足三陰，針刺極易激發強烈宮縮致流產或早產）。"
+        ],
+        "contraindications_en": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+        "sources_count": 2
+      },
+      "canonical_defects_found": [
+        "danger array is EMPTY; omits posterior tibial neurovascular bundle / great saphenous vein risk on deep posterior-medial insertion and lacks two-tier pregnancy evidence distinction."
+      ],
+      "proposed_patch": {
+        "danger": [
+          "PREGNANCY CONTRAINDICATION (Traditional TCM / CCAHM CNT / NCBAHM Exam Standard): Classically classified as a \"forbidden point\" in pregnancy (three-yin crossing; reserved for specialist labor induction). Evidence-tier note: Park 2014 & Carr 2015 systematic reviews did not show elevated miscarriage rates in controlled trials, YET CNT/board clinical standards strictly maintain avoidance during routine pregnancy care.",
+          "GREAT SAPHENOUS VEIN (superficial, varicosities/bleeding risk) and deep POSTERIOR TIBIAL ARTERY & TIBIAL NERVE posterior to the medial tibial border."
+        ],
+        "danger_zh": [
+          "懷孕禁忌（傳統中醫、CCAHM CNT 與 NCBAHM 考綱標準）：傳統列為妊娠禁穴（三陰交會，僅限專科引產考量）。證據分層說明：Park 2014 與 Carr 2015 系統回顧未見對照試驗流產率升高，惟現行 CNT 與國考安全標準仍嚴格規範孕期常規避免針刺。",
+          "表層大隱靜脈（靜脈曲張易出血瘀青）及深層脛骨後緣後方之脛後動靜脈與脛神經。"
+        ],
+        "needling_safety_guidance_en": "Avoid during routine pregnancy care; palpate and avoid visible saphenous varicosities; insert just posterior to the medial border of the tibia without deep aggressive posterior probing into the posterior tibial neurovascular bundle; caution in lower-extremity DVT, severe peripheral arterial disease (PAD), or lymphedema.",
+        "needling_safety_guidance_zh": "孕期常規避免針刺；避開明顯大隱靜脈曲張；沿脛骨內側後緣平穩進針，避免向深後方強刺脛後神經血管束；下肢深層靜脈栓塞（DVT）、重度周邊動脈阻塞或淋巴水腫部位避開局部針刺。",
+        "contraindications_en": [
+          "Pregnancy (traditional/CNT/board standard contraindication outside specialist labor induction); direct needling over varicose veins, acute DVT limb, diabetic ulceration, or severe PAD/infection."
+        ],
+        "contraindications_zh": [
+          "懷孕期（傳統／CNT／國考標準禁忌）；靜脈曲張局部、急性 DVT 患肢、糖尿病足潰瘍或重度缺血／感染區禁用。"
+        ],
+        "adverse_event_red_flags_and_emergency_action_en": "Unilateral calf swelling/warmth/erythema (rule out DVT — never needle or massage!), radiating electric shock into sole of foot (tibial nerve -> withdraw immediately), or obstetric warning signs in pregnancy.",
+        "adverse_event_red_flags_and_emergency_action_zh": "單側小腿腫熱紅痛（排除 DVT——嚴禁針刺或推拿！）、足底電擊放射痛（觸及脛神經須立即退針）或孕期產科警訊須立即轉診。",
+        "needling_depth_fabrication_guard": "No unverified numeric depths invented; clinical depth MUST be individualized to patient habitus per CCAHM CNT 7th ed. and Peuker anatomical CT ranges."
+      },
+      "evidence_sources": [
+        {
+          "id": "who_2008_standard_locations",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)",
+          "evidence_type": "international_anatomical_standard",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "note": "Standardized anatomical point location reference (no single universal safe needle depth replaces individual habitus assessment)."
+        },
+        {
+          "id": "ccahm_cnt_7th_ed",
+          "title": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition",
+          "evidence_type": "clinical_safety_guideline",
+          "url": "https://www.ccahm.org/",
+          "http_verified_2026_12_16": 200
+        },
+        {
+          "pmid": "14740809",
+          "citation": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
+          "evidence_type": "anatomical_safety_review"
+        },
+        {
+          "pmid": "26362792",
+          "citation": "Carr DJ. The safety of obstetric acupuncture: forbidden points revisited. Acupunct Med. 2015 Oct;33(5):413-419.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/",
+          "evidence_type": "obstetric_safety_review"
+        },
+        {
+          "pmid": "24554789",
+          "citation": "Park J, Sohn Y, White AR, Lee H. The safety of acupuncture during pregnancy: a systematic review. Acupunct Med. 2014 Jun;32(3):257-266.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/",
+          "evidence_type": "obstetric_safety_systematic_review"
+        },
+        {
+          "pmid": "25603694",
+          "citation": "Clarkson CE, O'Mahony D, Jones DE. Adverse event reporting in studies of penetrating acupuncture during pregnancy: a systematic review. Acta Obstet Gynecol Scand. 2015 May;94(5):453-464.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25603694/",
+          "evidence_type": "obstetric_safety_systematic_review"
+        }
+      ],
+      "verified_on": "2026-12-16"
+    }
+  ]
+}

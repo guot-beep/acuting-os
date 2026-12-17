@@ -1,0 +1,35 @@
+{
+  "package": "package17",
+  "batch": "batch1",
+  "branch": "antigravity/p17-acupoints-high-risk-batch1-20261216",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "production_authorization": "NOT_GRANTED",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "created_at": "2026-12-16",
+  "summary": {
+    "standard_acupoints_audited": 361,
+    "extra_points_audited": 72,
+    "high_risk_anatomical_points_patched": 25,
+    "empty_danger_points_in_batch1_fixed": 21,
+    "unique_live_verified_pmids": 17,
+    "canonical_empty_danger_total_361": 333,
+    "canonical_empty_sources_total_361": 40
+  },
+  "deliverable_files": [
+    {
+      "path": "data/staging/package17/acupoint_completeness_and_p11_gap_inventory.json",
+      "bytes": 8703,
+      "sha256": "cf5dd25439a7b9c0db4fa960e384a0f783884cb1150df63097a0c56523b77488"
+    },
+    {
+      "path": "data/staging/package17/high_risk_anatomical_acupoints_batch1_25.json",
+      "bytes": 158513,
+      "sha256": "ed2a0ae44e02aee20a917962bcbb3a1e6814d30d0678c3f5eceaae665a48012e"
+    },
+    {
+      "path": "data/staging/package17/run_p17_batch1_tests.mjs",
+      "bytes": 4036,
+      "sha256": "13e2b2df61b6a3cabda58eb9f1841126280969cc3003f947de3b2035fbf3cf0d"
+    }
+  ]
+}
