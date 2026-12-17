@@ -1,0 +1,42 @@
+{
+  "package": "package12",
+  "batch": "batch3",
+  "branch": "antigravity/p12-pharmacology-batch3-20261216",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "production_authorization": "NOT_GRANTED",
+  "baseline_main_commit": "74ac3603e2ed864bb0f9c8bf20534397bea24726",
+  "created_at": "2026-12-16",
+  "summary": {
+    "batch3_new_drugs": 28,
+    "boxed_warning_drugs_in_batch3": 13,
+    "plr_format_spls": 20,
+    "medlineplus_verified_exact": 28,
+    "sol_216_covered_cumulative_with_b3": 133,
+    "sol_216_remaining_for_batch4_plus": 83,
+    "projected_cumulative_total_drugs": 143,
+    "proposed_net_new_drug_classes": 22,
+    "proposed_net_new_drug_targets": 16
+  },
+  "deliverable_files": [
+    {
+      "path": "data/staging/package12_batch3/pharmacology_expansion_batch3_28.json",
+      "bytes": 571970,
+      "sha256": "d9d5a75ff1c1f21e77144485ead481d28c55071b7833f5ba2a630be5f01b9e0c"
+    },
+    {
+      "path": "data/staging/package12_batch3/sol_216_pharmacology_dedup_ledger.json",
+      "bytes": 28077,
+      "sha256": "0ad300ed8863750014bbc1f21bfc16b2b0c1546389e619740fec57070d523bab"
+    },
+    {
+      "path": "data/staging/package12_batch3/new_taxonomy_candidates_batch3.json",
+      "bytes": 9619,
+      "sha256": "f90d5ee28c5f26378805cc24a3707659826e7d02c30374f1e6f905a01f778b4b"
+    },
+    {
+      "path": "data/staging/package12_batch3/run_p12_batch3_tests.mjs",
+      "bytes": 5296,
+      "sha256": "3b46d5d0292966cf78758a47119c13dba8126f1a7a30d3674523875c54f18fc2"
+    }
+  ]
+}

@@ -1,0 +1,1178 @@
+{
+  "package": "package12",
+  "batch": "batch3",
+  "purpose": "Complete deduplication ledger reconciling SOL_KNOWLEDGE_RESEARCH_PACK_v1 (01_PHARMACOLOGY_EXPANSION.md, 216 candidates) against origin/main (65), P12 Batch 1 (25), P12 Batch 2 (25), and P12 Batch 3 (28).",
+  "baseline_main_commit": "74ac3603e2ed864bb0f9c8bf20534397bea24726",
+  "created_at": "2026-12-16",
+  "counts": {
+    "sol_216_total": 216,
+    "already_on_main_within_sol_216": 58,
+    "staged_in_batch1_within_sol_216": 25,
+    "staged_in_batch2_within_sol_216": 22,
+    "staged_in_batch3_within_sol_216": 28,
+    "remaining_truly_missing_from_sol_216": 83,
+    "extra_on_main_outside_sol_216": 7,
+    "extra_in_batch2_outside_sol_216": 3,
+    "projected_cumulative_total_drugs": 143
+  },
+  "on_main_within_sol_216": [
+    {
+      "name": "lisinopril",
+      "cat": "Cardiovascular",
+      "id": "drug.lisinopril"
+    },
+    {
+      "name": "losartan",
+      "cat": "Cardiovascular",
+      "id": "drug.losartan"
+    },
+    {
+      "name": "valsartan",
+      "cat": "Cardiovascular",
+      "id": "drug.valsartan"
+    },
+    {
+      "name": "amlodipine",
+      "cat": "Cardiovascular",
+      "id": "drug.amlodipine"
+    },
+    {
+      "name": "diltiazem",
+      "cat": "Cardiovascular",
+      "id": "drug.diltiazem"
+    },
+    {
+      "name": "metoprolol",
+      "cat": "Cardiovascular",
+      "id": "drug.metoprolol"
+    },
+    {
+      "name": "atenolol",
+      "cat": "Cardiovascular",
+      "id": "drug.atenolol"
+    },
+    {
+      "name": "carvedilol",
+      "cat": "Cardiovascular",
+      "id": "drug.carvedilol"
+    },
+    {
+      "name": "propranolol",
+      "cat": "Cardiovascular",
+      "id": "drug.propranolol"
+    },
+    {
+      "name": "hydrochlorothiazide",
+      "cat": "Cardiovascular",
+      "id": "drug.hydrochlorothiazide"
+    },
+    {
+      "name": "furosemide",
+      "cat": "Cardiovascular",
+      "id": "drug.furosemide"
+    },
+    {
+      "name": "spironolactone",
+      "cat": "Cardiovascular",
+      "id": "drug.spironolactone"
+    },
+    {
+      "name": "clonidine",
+      "cat": "Cardiovascular",
+      "id": "drug.clonidine"
+    },
+    {
+      "name": "prazosin",
+      "cat": "Cardiovascular",
+      "id": "drug.prazosin"
+    },
+    {
+      "name": "digoxin",
+      "cat": "Cardiovascular",
+      "id": "drug.digoxin"
+    },
+    {
+      "name": "atorvastatin",
+      "cat": "Cardiovascular",
+      "id": "drug.atorvastatin"
+    },
+    {
+      "name": "rosuvastatin",
+      "cat": "Cardiovascular",
+      "id": "drug.rosuvastatin"
+    },
+    {
+      "name": "simvastatin",
+      "cat": "Cardiovascular",
+      "id": "drug.simvastatin"
+    },
+    {
+      "name": "aspirin",
+      "cat": "Antithrombotic",
+      "id": "drug.aspirin"
+    },
+    {
+      "name": "clopidogrel",
+      "cat": "Antithrombotic",
+      "id": "drug.clopidogrel"
+    },
+    {
+      "name": "ticagrelor",
+      "cat": "Antithrombotic",
+      "id": "drug.ticagrelor"
+    },
+    {
+      "name": "prasugrel",
+      "cat": "Antithrombotic",
+      "id": "drug.prasugrel"
+    },
+    {
+      "name": "warfarin",
+      "cat": "Antithrombotic",
+      "id": "drug.warfarin"
+    },
+    {
+      "name": "apixaban",
+      "cat": "Antithrombotic",
+      "id": "drug.apixaban"
+    },
+    {
+      "name": "rivaroxaban",
+      "cat": "Antithrombotic",
+      "id": "drug.rivaroxaban"
+    },
+    {
+      "name": "dabigatran",
+      "cat": "Antithrombotic",
+      "id": "drug.dabigatran"
+    },
+    {
+      "name": "heparin",
+      "cat": "Antithrombotic",
+      "id": "drug.heparin"
+    },
+    {
+      "name": "enoxaparin",
+      "cat": "Antithrombotic",
+      "id": "drug.enoxaparin"
+    },
+    {
+      "name": "metformin",
+      "cat": "Endocrine",
+      "id": "drug.metformin"
+    },
+    {
+      "name": "semaglutide",
+      "cat": "Endocrine",
+      "id": "drug.semaglutide"
+    },
+    {
+      "name": "insulin glargine",
+      "cat": "Endocrine",
+      "id": "drug.insulin_glargine"
+    },
+    {
+      "name": "levothyroxine",
+      "cat": "Endocrine",
+      "id": "drug.levothyroxine"
+    },
+    {
+      "name": "sertraline",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.sertraline"
+    },
+    {
+      "name": "fluoxetine",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.fluoxetine"
+    },
+    {
+      "name": "escitalopram",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.escitalopram"
+    },
+    {
+      "name": "trazodone",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.trazodone"
+    },
+    {
+      "name": "alprazolam",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.alprazolam"
+    },
+    {
+      "name": "lorazepam",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.lorazepam"
+    },
+    {
+      "name": "zolpidem",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.zolpidem"
+    },
+    {
+      "name": "carbamazepine",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.carbamazepine"
+    },
+    {
+      "name": "phenytoin",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.phenytoin"
+    },
+    {
+      "name": "gabapentin",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.gabapentin"
+    },
+    {
+      "name": "carbidopa/levodopa",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.carbidopa_levodopa"
+    },
+    {
+      "name": "acetaminophen",
+      "cat": "Pain and inflammation",
+      "id": "drug.acetaminophen"
+    },
+    {
+      "name": "ibuprofen",
+      "cat": "Pain and inflammation",
+      "id": "drug.ibuprofen"
+    },
+    {
+      "name": "naproxen",
+      "cat": "Pain and inflammation",
+      "id": "drug.naproxen"
+    },
+    {
+      "name": "diclofenac",
+      "cat": "Pain and inflammation",
+      "id": "drug.diclofenac"
+    },
+    {
+      "name": "celecoxib",
+      "cat": "Pain and inflammation",
+      "id": "drug.celecoxib"
+    },
+    {
+      "name": "oxycodone",
+      "cat": "Pain and inflammation",
+      "id": "drug.oxycodone"
+    },
+    {
+      "name": "cyclobenzaprine",
+      "cat": "Pain and inflammation",
+      "id": "drug.cyclobenzaprine"
+    },
+    {
+      "name": "prednisone",
+      "cat": "Pain and inflammation",
+      "id": "drug.prednisone"
+    },
+    {
+      "name": "omeprazole",
+      "cat": "GI and respiratory",
+      "id": "drug.omeprazole"
+    },
+    {
+      "name": "pantoprazole",
+      "cat": "GI and respiratory",
+      "id": "drug.pantoprazole"
+    },
+    {
+      "name": "ondansetron",
+      "cat": "GI and respiratory",
+      "id": "drug.ondansetron"
+    },
+    {
+      "name": "albuterol",
+      "cat": "GI and respiratory",
+      "id": "drug.albuterol"
+    },
+    {
+      "name": "estradiol",
+      "cat": "Hormonal and specialty",
+      "id": "drug.estradiol"
+    },
+    {
+      "name": "progesterone",
+      "cat": "Hormonal and specialty",
+      "id": "drug.progesterone"
+    },
+    {
+      "name": "letrozole",
+      "cat": "Hormonal and specialty",
+      "id": "drug.letrozole"
+    }
+  ],
+  "staged_in_batch1": [
+    {
+      "name": "chlorthalidone",
+      "cat": "Cardiovascular",
+      "id": "drug.chlorthalidone"
+    },
+    {
+      "name": "hydralazine",
+      "cat": "Cardiovascular",
+      "id": "drug.hydralazine"
+    },
+    {
+      "name": "nitroglycerin",
+      "cat": "Cardiovascular",
+      "id": "drug.nitroglycerin"
+    },
+    {
+      "name": "amiodarone",
+      "cat": "Cardiovascular",
+      "id": "drug.amiodarone"
+    },
+    {
+      "name": "glipizide",
+      "cat": "Endocrine",
+      "id": "drug.glipizide"
+    },
+    {
+      "name": "empagliflozin",
+      "cat": "Endocrine",
+      "id": "drug.empagliflozin"
+    },
+    {
+      "name": "insulin lispro",
+      "cat": "Endocrine",
+      "id": "drug.insulin_lispro"
+    },
+    {
+      "name": "methimazole",
+      "cat": "Endocrine",
+      "id": "drug.methimazole"
+    },
+    {
+      "name": "duloxetine",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.duloxetine"
+    },
+    {
+      "name": "bupropion",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.bupropion"
+    },
+    {
+      "name": "lithium",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.lithium"
+    },
+    {
+      "name": "levetiracetam",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.levetiracetam"
+    },
+    {
+      "name": "sumatriptan",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.sumatriptan"
+    },
+    {
+      "name": "meloxicam",
+      "cat": "Pain and inflammation",
+      "id": "drug.meloxicam"
+    },
+    {
+      "name": "tramadol",
+      "cat": "Pain and inflammation",
+      "id": "drug.tramadol"
+    },
+    {
+      "name": "dexamethasone",
+      "cat": "Pain and inflammation",
+      "id": "drug.dexamethasone"
+    },
+    {
+      "name": "amoxicillin",
+      "cat": "Infectious disease",
+      "id": "drug.amoxicillin"
+    },
+    {
+      "name": "azithromycin",
+      "cat": "Infectious disease",
+      "id": "drug.azithromycin"
+    },
+    {
+      "name": "ciprofloxacin",
+      "cat": "Infectious disease",
+      "id": "drug.ciprofloxacin"
+    },
+    {
+      "name": "famotidine",
+      "cat": "GI and respiratory",
+      "id": "drug.famotidine"
+    },
+    {
+      "name": "fluticasone",
+      "cat": "GI and respiratory",
+      "id": "drug.fluticasone_propionate"
+    },
+    {
+      "name": "montelukast",
+      "cat": "GI and respiratory",
+      "id": "drug.montelukast"
+    },
+    {
+      "name": "tamoxifen",
+      "cat": "Hormonal and specialty",
+      "id": "drug.tamoxifen"
+    },
+    {
+      "name": "methotrexate",
+      "cat": "Hormonal and specialty",
+      "id": "drug.methotrexate"
+    },
+    {
+      "name": "filgrastim",
+      "cat": "Hormonal and specialty",
+      "id": "drug.filgrastim"
+    }
+  ],
+  "staged_in_batch2": [
+    {
+      "name": "nifedipine",
+      "cat": "Cardiovascular",
+      "id": "drug.nifedipine"
+    },
+    {
+      "name": "verapamil",
+      "cat": "Cardiovascular",
+      "id": "drug.verapamil"
+    },
+    {
+      "name": "isosorbide mononitrate",
+      "cat": "Cardiovascular",
+      "id": "drug.isosorbide_mononitrate"
+    },
+    {
+      "name": "ezetimibe",
+      "cat": "Cardiovascular",
+      "id": "drug.ezetimibe"
+    },
+    {
+      "name": "edoxaban",
+      "cat": "Antithrombotic",
+      "id": "drug.edoxaban"
+    },
+    {
+      "name": "pioglitazone",
+      "cat": "Endocrine",
+      "id": "drug.pioglitazone"
+    },
+    {
+      "name": "sitagliptin",
+      "cat": "Endocrine",
+      "id": "drug.sitagliptin"
+    },
+    {
+      "name": "propylthiouracil",
+      "cat": "Endocrine",
+      "id": "drug.propylthiouracil"
+    },
+    {
+      "name": "venlafaxine",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.venlafaxine"
+    },
+    {
+      "name": "topiramate",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.topiramate"
+    },
+    {
+      "name": "pregabalin",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.pregabalin"
+    },
+    {
+      "name": "quetiapine",
+      "cat": "Psychiatry and neurology",
+      "id": "drug.quetiapine"
+    },
+    {
+      "name": "morphine",
+      "cat": "Pain and inflammation",
+      "id": "drug.morphine"
+    },
+    {
+      "name": "methylprednisolone",
+      "cat": "Pain and inflammation",
+      "id": "drug.methylprednisolone"
+    },
+    {
+      "name": "allopurinol",
+      "cat": "Pain and inflammation",
+      "id": "drug.allopurinol"
+    },
+    {
+      "name": "doxycycline",
+      "cat": "Infectious disease",
+      "id": "drug.doxycycline"
+    },
+    {
+      "name": "metronidazole",
+      "cat": "Infectious disease",
+      "id": "drug.metronidazole"
+    },
+    {
+      "name": "metoclopramide",
+      "cat": "GI and respiratory",
+      "id": "drug.metoclopramide"
+    },
+    {
+      "name": "tiotropium",
+      "cat": "GI and respiratory",
+      "id": "drug.tiotropium"
+    },
+    {
+      "name": "finasteride",
+      "cat": "Hormonal and specialty",
+      "id": "drug.finasteride"
+    },
+    {
+      "name": "azathioprine",
+      "cat": "Hormonal and specialty",
+      "id": "drug.azathioprine"
+    },
+    {
+      "name": "adalimumab",
+      "cat": "Hormonal and specialty",
+      "id": "drug.adalimumab"
+    }
+  ],
+  "staged_in_batch3": [
+    {
+      "id": "drug.sacubitril_valsartan",
+      "name_en": "Sacubitril / Valsartan",
+      "name_zh": "沙庫巴曲／纈沙坦",
+      "rxnorm_rxcui": "1656339",
+      "dailymed_setid": "000dc81d-ab91-450c-8eae-8eb74e72296f"
+    },
+    {
+      "id": "drug.sotalol",
+      "name_en": "Sotalol",
+      "name_zh": "索他洛爾",
+      "rxnorm_rxcui": "9947",
+      "dailymed_setid": "4f5902e1-9f9f-4c6b-817d-2efbb5e28061"
+    },
+    {
+      "id": "drug.flecainide",
+      "name_en": "Flecainide",
+      "name_zh": "氟卡尼",
+      "rxnorm_rxcui": "4441",
+      "dailymed_setid": "ee9595d5-08a1-4529-9215-ddc3c7f929c4"
+    },
+    {
+      "id": "drug.labetalol",
+      "name_en": "Labetalol",
+      "name_zh": "拉貝洛爾",
+      "rxnorm_rxcui": "6185",
+      "dailymed_setid": "266dd638-6669-dfaa-e063-6294a90a4c96"
+    },
+    {
+      "id": "drug.eplerenone",
+      "name_en": "Eplerenone",
+      "name_zh": "依普利酮",
+      "rxnorm_rxcui": "298869",
+      "dailymed_setid": "3a3047f2-0155-4a07-955f-839a312cf879"
+    },
+    {
+      "id": "drug.fenofibrate",
+      "name_en": "Fenofibrate",
+      "name_zh": "非諾貝特",
+      "rxnorm_rxcui": "8703",
+      "dailymed_setid": "26b91118-5251-8fc5-e063-6394a90a99bd"
+    },
+    {
+      "id": "drug.tirzepatide",
+      "name_en": "Tirzepatide",
+      "name_zh": "替爾泊肽",
+      "rxnorm_rxcui": "2601723",
+      "dailymed_setid": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
+    },
+    {
+      "id": "drug.dapagliflozin",
+      "name_en": "Dapagliflozin",
+      "name_zh": "達格列淨",
+      "rxnorm_rxcui": "1488564",
+      "dailymed_setid": "72ad22ae-efe6-4cd6-a302-98aaee423d69"
+    },
+    {
+      "id": "drug.alendronate",
+      "name_en": "Alendronate",
+      "name_zh": "阿侖膦酸鈉",
+      "rxnorm_rxcui": "46041",
+      "dailymed_setid": "69f9c6f8-a8df-4ddf-8fb1-2768eb099ada"
+    },
+    {
+      "id": "drug.denosumab",
+      "name_en": "Denosumab",
+      "name_zh": "地舒單抗",
+      "rxnorm_rxcui": "993449",
+      "dailymed_setid": "49e5afe9-a0c7-40c4-af9f-f287a80c5c88"
+    },
+    {
+      "id": "drug.insulin_aspart",
+      "name_en": "Insulin Aspart",
+      "name_zh": "門冬胰島素",
+      "rxnorm_rxcui": "51428",
+      "dailymed_setid": "13891e5a-e57a-46e8-911c-2f680352b52b"
+    },
+    {
+      "id": "drug.lamotrigine",
+      "name_en": "Lamotrigine",
+      "name_zh": "拉莫三嗪",
+      "rxnorm_rxcui": "28439",
+      "dailymed_setid": "a9a4309e-fe43-4a26-a30f-c6577d650336"
+    },
+    {
+      "id": "drug.valproate",
+      "name_en": "Valproate / Divalproex Sodium",
+      "name_zh": "丙戊酸／雙丙戊酸鈉",
+      "rxnorm_rxcui": "40254",
+      "dailymed_setid": "266be813-deab-fbee-e063-6394a90a15bd"
+    },
+    {
+      "id": "drug.clonazepam",
+      "name_en": "Clonazepam",
+      "name_zh": "氯硝西泮",
+      "rxnorm_rxcui": "2598",
+      "dailymed_setid": "b1582eb7-af35-45d5-a52e-0e380d08527d"
+    },
+    {
+      "id": "drug.haloperidol",
+      "name_en": "Haloperidol",
+      "name_zh": "氟哌啶醇",
+      "rxnorm_rxcui": "5093",
+      "dailymed_setid": "26a590a4-bcbb-a9cd-e063-6394a90a2aac"
+    },
+    {
+      "id": "drug.methylphenidate",
+      "name_en": "Methylphenidate",
+      "name_zh": "哌甲酯",
+      "rxnorm_rxcui": "6901",
+      "dailymed_setid": "e45c75dc-d381-475b-b649-a871c8a36e60"
+    },
+    {
+      "id": "drug.donepezil",
+      "name_en": "Donepezil",
+      "name_zh": "多奈哌齊",
+      "rxnorm_rxcui": "135447",
+      "dailymed_setid": "27be405c-83bf-5ccf-e063-6394a90adc4a"
+    },
+    {
+      "id": "drug.colchicine",
+      "name_en": "Colchicine",
+      "name_zh": "秋水仙素",
+      "rxnorm_rxcui": "2683",
+      "dailymed_setid": "16d8e0f4-567d-4de1-ac25-6e2527f1d58e"
+    },
+    {
+      "id": "drug.ketorolac",
+      "name_en": "Ketorolac",
+      "name_zh": "酮咯酸",
+      "rxnorm_rxcui": "35827",
+      "dailymed_setid": "eda4b884-527c-42d3-971b-4d1678e5adbf"
+    },
+    {
+      "id": "drug.buprenorphine",
+      "name_en": "Buprenorphine",
+      "name_zh": "丁丙諾啡",
+      "rxnorm_rxcui": "1819",
+      "dailymed_setid": "bc2b7a3d-72cf-497c-95b0-ba2b71f63c64"
+    },
+    {
+      "id": "drug.naloxone",
+      "name_en": "Naloxone",
+      "name_zh": "納洛酮",
+      "rxnorm_rxcui": "7242",
+      "dailymed_setid": "ebf0f833-c1c0-487c-8f29-01fa8c61b6cb"
+    },
+    {
+      "id": "drug.amoxicillin_clavulanate",
+      "name_en": "Amoxicillin / Clavulanate",
+      "name_zh": "阿莫西林／克拉維酸鉀",
+      "rxnorm_rxcui": "19711",
+      "dailymed_setid": "c8030539-314f-437d-abe7-415d6e58add7"
+    },
+    {
+      "id": "drug.trimethoprim_sulfamethoxazole",
+      "name_en": "Trimethoprim / Sulfamethoxazole (TMP-SMX)",
+      "name_zh": "甲氧苄啶／磺胺甲噁唑（複方新諾明）",
+      "rxnorm_rxcui": "10831",
+      "dailymed_setid": "266e9076-7235-f8d6-e063-6394a90a4a7f"
+    },
+    {
+      "id": "drug.fluconazole",
+      "name_en": "Fluconazole",
+      "name_zh": "氟康唑",
+      "rxnorm_rxcui": "4450",
+      "dailymed_setid": "126406ae-1fdc-df20-e063-6294a90a2718"
+    },
+    {
+      "id": "drug.sucralfate",
+      "name_en": "Sucralfate",
+      "name_zh": "硫糖鋁",
+      "rxnorm_rxcui": "10156",
+      "dailymed_setid": "5c745485-35ed-4213-87f0-bf98e62b37cd"
+    },
+    {
+      "id": "drug.diphenhydramine",
+      "name_en": "Diphenhydramine",
+      "name_zh": "苯海拉明",
+      "rxnorm_rxcui": "3498",
+      "dailymed_setid": "af972e71-62ab-40c6-925a-cbcb4d6720a4"
+    },
+    {
+      "id": "drug.tacrolimus",
+      "name_en": "Tacrolimus",
+      "name_zh": "他克莫司",
+      "rxnorm_rxcui": "42316",
+      "dailymed_setid": "7f667de1-9dfa-4bd6-8ba0-15ee2d78873b"
+    },
+    {
+      "id": "drug.mycophenolate",
+      "name_en": "Mycophenolate Mofetil",
+      "name_zh": "黴酚酸酯",
+      "rxnorm_rxcui": "68149",
+      "dailymed_setid": "37241e87-4af4-4dc3-a1aa-ea6f20d8dc40"
+    }
+  ],
+  "remaining_for_batch4_plus": [
+    {
+      "name": "enalapril",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.enalapril"
+    },
+    {
+      "name": "ramipril",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.ramipril"
+    },
+    {
+      "name": "candesartan",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.candesartan"
+    },
+    {
+      "name": "irbesartan",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.irbesartan"
+    },
+    {
+      "name": "olmesartan",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.olmesartan"
+    },
+    {
+      "name": "telmisartan",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.telmisartan"
+    },
+    {
+      "name": "bisoprolol",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.bisoprolol"
+    },
+    {
+      "name": "nebivolol",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.nebivolol"
+    },
+    {
+      "name": "indapamide",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.indapamide"
+    },
+    {
+      "name": "torsemide",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.torsemide"
+    },
+    {
+      "name": "bumetanide",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.bumetanide"
+    },
+    {
+      "name": "triamterene",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.triamterene"
+    },
+    {
+      "name": "amiloride",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.amiloride"
+    },
+    {
+      "name": "doxazosin",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.doxazosin"
+    },
+    {
+      "name": "pravastatin",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.pravastatin"
+    },
+    {
+      "name": "evolocumab",
+      "cat": "Cardiovascular",
+      "proposed_id": "drug.evolocumab"
+    },
+    {
+      "name": "glyburide",
+      "cat": "Endocrine",
+      "proposed_id": "drug.glyburide"
+    },
+    {
+      "name": "glimepiride",
+      "cat": "Endocrine",
+      "proposed_id": "drug.glimepiride"
+    },
+    {
+      "name": "linagliptin",
+      "cat": "Endocrine",
+      "proposed_id": "drug.linagliptin"
+    },
+    {
+      "name": "canagliflozin",
+      "cat": "Endocrine",
+      "proposed_id": "drug.canagliflozin"
+    },
+    {
+      "name": "liraglutide",
+      "cat": "Endocrine",
+      "proposed_id": "drug.liraglutide"
+    },
+    {
+      "name": "dulaglutide",
+      "cat": "Endocrine",
+      "proposed_id": "drug.dulaglutide"
+    },
+    {
+      "name": "insulin NPH",
+      "cat": "Endocrine",
+      "proposed_id": "drug.insulin_nph"
+    },
+    {
+      "name": "liothyronine",
+      "cat": "Endocrine",
+      "proposed_id": "drug.liothyronine"
+    },
+    {
+      "name": "risedronate",
+      "cat": "Endocrine",
+      "proposed_id": "drug.risedronate"
+    },
+    {
+      "name": "citalopram",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.citalopram"
+    },
+    {
+      "name": "paroxetine",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.paroxetine"
+    },
+    {
+      "name": "mirtazapine",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.mirtazapine"
+    },
+    {
+      "name": "buspirone",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.buspirone"
+    },
+    {
+      "name": "diazepam",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.diazepam"
+    },
+    {
+      "name": "oxcarbazepine",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.oxcarbazepine"
+    },
+    {
+      "name": "risperidone",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.risperidone"
+    },
+    {
+      "name": "olanzapine",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.olanzapine"
+    },
+    {
+      "name": "aripiprazole",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.aripiprazole"
+    },
+    {
+      "name": "atomoxetine",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.atomoxetine"
+    },
+    {
+      "name": "amphetamine",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.amphetamine"
+    },
+    {
+      "name": "pramipexole",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.pramipexole"
+    },
+    {
+      "name": "ropinirole",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.ropinirole"
+    },
+    {
+      "name": "memantine",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.memantine"
+    },
+    {
+      "name": "rizatriptan",
+      "cat": "Psychiatry and neurology",
+      "proposed_id": "drug.rizatriptan"
+    },
+    {
+      "name": "indomethacin",
+      "cat": "Pain and inflammation",
+      "proposed_id": "drug.indomethacin"
+    },
+    {
+      "name": "hydrocodone",
+      "cat": "Pain and inflammation",
+      "proposed_id": "drug.hydrocodone"
+    },
+    {
+      "name": "baclofen",
+      "cat": "Pain and inflammation",
+      "proposed_id": "drug.baclofen"
+    },
+    {
+      "name": "tizanidine",
+      "cat": "Pain and inflammation",
+      "proposed_id": "drug.tizanidine"
+    },
+    {
+      "name": "febuxostat",
+      "cat": "Pain and inflammation",
+      "proposed_id": "drug.febuxostat"
+    },
+    {
+      "name": "penicillin V",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.penicillin_v"
+    },
+    {
+      "name": "cephalexin",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.cephalexin"
+    },
+    {
+      "name": "cefuroxime",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.cefuroxime"
+    },
+    {
+      "name": "ceftriaxone",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.ceftriaxone"
+    },
+    {
+      "name": "clarithromycin",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.clarithromycin"
+    },
+    {
+      "name": "minocycline",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.minocycline"
+    },
+    {
+      "name": "levofloxacin",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.levofloxacin"
+    },
+    {
+      "name": "nitrofurantoin",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.nitrofurantoin"
+    },
+    {
+      "name": "fosfomycin",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.fosfomycin"
+    },
+    {
+      "name": "clindamycin",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.clindamycin"
+    },
+    {
+      "name": "terbinafine",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.terbinafine"
+    },
+    {
+      "name": "acyclovir",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.acyclovir"
+    },
+    {
+      "name": "valacyclovir",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.valacyclovir"
+    },
+    {
+      "name": "oseltamivir",
+      "cat": "Infectious disease",
+      "proposed_id": "drug.oseltamivir"
+    },
+    {
+      "name": "esomeprazole",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.esomeprazole"
+    },
+    {
+      "name": "dicyclomine",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.dicyclomine"
+    },
+    {
+      "name": "loperamide",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.loperamide"
+    },
+    {
+      "name": "polyethylene glycol",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.polyethylene_glycol"
+    },
+    {
+      "name": "lactulose",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.lactulose"
+    },
+    {
+      "name": "senna",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.senna"
+    },
+    {
+      "name": "bisacodyl",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.bisacodyl"
+    },
+    {
+      "name": "levalbuterol",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.levalbuterol"
+    },
+    {
+      "name": "ipratropium",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.ipratropium"
+    },
+    {
+      "name": "budesonide",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.budesonide"
+    },
+    {
+      "name": "cetirizine",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.cetirizine"
+    },
+    {
+      "name": "loratadine",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.loratadine"
+    },
+    {
+      "name": "fexofenadine",
+      "cat": "GI and respiratory",
+      "proposed_id": "drug.fexofenadine"
+    },
+    {
+      "name": "medroxyprogesterone",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.medroxyprogesterone"
+    },
+    {
+      "name": "levonorgestrel",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.levonorgestrel"
+    },
+    {
+      "name": "ethinyl estradiol",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.ethinyl_estradiol"
+    },
+    {
+      "name": "anastrozole",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.anastrozole"
+    },
+    {
+      "name": "tamsulosin",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.tamsulosin"
+    },
+    {
+      "name": "sildenafil",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.sildenafil"
+    },
+    {
+      "name": "tadalafil",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.tadalafil"
+    },
+    {
+      "name": "hydroxychloroquine",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.hydroxychloroquine"
+    },
+    {
+      "name": "sulfasalazine",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.sulfasalazine"
+    },
+    {
+      "name": "etanercept",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.etanercept"
+    },
+    {
+      "name": "epoetin alfa",
+      "cat": "Hormonal and specialty",
+      "proposed_id": "drug.epoetin_alfa"
+    }
+  ],
+  "extra_on_main_outside_sol_216": [
+    "drug.acetazolamide",
+    "drug.mannitol",
+    "drug.atropine",
+    "drug.disulfiram",
+    "drug.ethosuximide",
+    "drug.phenelzine",
+    "drug.clomiphene"
+  ],
+  "extra_in_batch2_outside_sol_216": [
+    "drug.cilostazol",
+    "drug.amitriptyline",
+    "drug.aprepitant"
+  ]
+}

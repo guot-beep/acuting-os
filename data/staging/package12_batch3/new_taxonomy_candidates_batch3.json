@@ -1,0 +1,320 @@
+{
+  "package": "package12",
+  "batch": "batch3",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "purpose": "Net-new drugclass and drugtarget taxonomy proposals required by Batch 3 beyond canonical main + Batch 1 + Batch 2 proposals (all system IDs already exist in canonical or B1/B2).",
+  "counts": {
+    "proposed_new_drug_systems": 0,
+    "proposed_new_drug_classes": 22,
+    "proposed_new_drug_targets": 16
+  },
+  "proposed_drug_systems": [],
+  "proposed_drug_classes": [
+    {
+      "id": "drugclass.arni",
+      "name_en": "Angiotensin Receptor-Neprilysin Inhibitors (ARNIs)",
+      "name_zh": "血管收縮素受體－腦啡肽酶抑制劑（ARNI）",
+      "used_by_batch3_drugs": [
+        "drug.sacubitril_valsartan"
+      ]
+    },
+    {
+      "id": "drugclass.class_ic_antiarrhythmics",
+      "name_en": "Class IC Antiarrhythmics",
+      "name_zh": "IC 類抗心律不整藥",
+      "used_by_batch3_drugs": [
+        "drug.flecainide"
+      ]
+    },
+    {
+      "id": "drugclass.alpha_beta_blockers",
+      "name_en": "Combined Alpha- and Beta-Adrenergic Blockers",
+      "name_zh": "甲乙型複合腎上腺素受體阻斷劑",
+      "used_by_batch3_drugs": [
+        "drug.labetalol"
+      ]
+    },
+    {
+      "id": "drugclass.fibrates",
+      "name_en": "Fibric Acid Derivatives (Fibrates)",
+      "name_zh": "貝特類降脂藥",
+      "used_by_batch3_drugs": [
+        "drug.fenofibrate"
+      ]
+    },
+    {
+      "id": "drugclass.gip_glp1_dual_agonists",
+      "name_en": "Dual GIP/GLP-1 Receptor Agonists",
+      "name_zh": "雙重 GIP／GLP-1 受體致效劑",
+      "used_by_batch3_drugs": [
+        "drug.tirzepatide"
+      ]
+    },
+    {
+      "id": "drugclass.bisphosphonates",
+      "name_en": "Bisphosphonates",
+      "name_zh": "雙磷酸鹽類",
+      "used_by_batch3_drugs": [
+        "drug.alendronate"
+      ]
+    },
+    {
+      "id": "drugclass.rankl_inhibitors",
+      "name_en": "RANKL Inhibitor Monoclonal Antibodies",
+      "name_zh": "RANKL 抑制單株抗體",
+      "used_by_batch3_drugs": [
+        "drug.denosumab"
+      ]
+    },
+    {
+      "id": "drugclass.triazine_antiseizure",
+      "name_en": "Phenyltriazine Antiseizure / Mood Stabilizers",
+      "name_zh": "苯三嗪類抗癲癇／情緒穩定劑",
+      "used_by_batch3_drugs": [
+        "drug.lamotrigine"
+      ]
+    },
+    {
+      "id": "drugclass.valproate_antiseizure",
+      "name_en": "Valproate Antiseizure / Mood Stabilizers",
+      "name_zh": "丙戊酸類抗癲癇／情緒穩定劑",
+      "used_by_batch3_drugs": [
+        "drug.valproate"
+      ]
+    },
+    {
+      "id": "drugclass.first_gen_antipsychotics",
+      "name_en": "First-Generation (Typical) Antipsychotics",
+      "name_zh": "第一代（典型）抗精神病藥",
+      "used_by_batch3_drugs": [
+        "drug.haloperidol"
+      ]
+    },
+    {
+      "id": "drugclass.cns_stimulants",
+      "name_en": "CNS Stimulants (ADHD)",
+      "name_zh": "中樞神經興奮劑（ADHD）",
+      "used_by_batch3_drugs": [
+        "drug.methylphenidate"
+      ]
+    },
+    {
+      "id": "drugclass.acetylcholinesterase_inhibitors",
+      "name_en": "Acetylcholinesterase Inhibitors (Dementia)",
+      "name_zh": "乙醯膽鹼酯酶抑制劑（失智症）",
+      "used_by_batch3_drugs": [
+        "drug.donepezil"
+      ]
+    },
+    {
+      "id": "drugclass.antigout_microtubule_inhibitors",
+      "name_en": "Anti-Gout Microtubule Inhibitors",
+      "name_zh": "抗痛風微管抑制劑",
+      "used_by_batch3_drugs": [
+        "drug.colchicine"
+      ]
+    },
+    {
+      "id": "drugclass.partial_opioid_agonists",
+      "name_en": "Partial Opioid Receptor Agonists",
+      "name_zh": "部分鴉片受體致效劑",
+      "used_by_batch3_drugs": [
+        "drug.buprenorphine"
+      ]
+    },
+    {
+      "id": "drugclass.opioid_antagonists",
+      "name_en": "Opioid Receptor Antagonists",
+      "name_zh": "鴉片受體拮抗劑",
+      "used_by_batch3_drugs": [
+        "drug.naloxone"
+      ]
+    },
+    {
+      "id": "drugclass.beta_lactam_inhibitor_combos",
+      "name_en": "Beta-Lactam / Beta-Lactamase Inhibitor Combinations",
+      "name_zh": "乙內醯胺／乙內醯胺酶抑制劑複方",
+      "used_by_batch3_drugs": [
+        "drug.amoxicillin_clavulanate"
+      ]
+    },
+    {
+      "id": "drugclass.sulfonamide_folate_antagonists",
+      "name_en": "Sulfonamide / Folate Antagonist Combinations",
+      "name_zh": "磺胺／葉酸拮抗劑複方抗生素",
+      "used_by_batch3_drugs": [
+        "drug.trimethoprim_sulfamethoxazole"
+      ]
+    },
+    {
+      "id": "drugclass.triazole_antifungals",
+      "name_en": "Triazole Antifungals",
+      "name_zh": "三唑類抗黴菌藥",
+      "used_by_batch3_drugs": [
+        "drug.fluconazole"
+      ]
+    },
+    {
+      "id": "drugclass.mucosal_protectants",
+      "name_en": "Gastrointestinal Mucosal Protectants",
+      "name_zh": "胃腸黏膜保護劑",
+      "used_by_batch3_drugs": [
+        "drug.sucralfate"
+      ]
+    },
+    {
+      "id": "drugclass.first_gen_antihistamines",
+      "name_en": "First-Generation H1 Antihistamines",
+      "name_zh": "第一代 H1 抗組織胺",
+      "used_by_batch3_drugs": [
+        "drug.diphenhydramine"
+      ]
+    },
+    {
+      "id": "drugclass.calcineurin_inhibitors",
+      "name_en": "Calcineurin Inhibitor Immunosuppressants",
+      "name_zh": "鈣調神經磷酸酶抑制免疫抑制劑",
+      "used_by_batch3_drugs": [
+        "drug.tacrolimus"
+      ]
+    },
+    {
+      "id": "drugclass.impdh_antimetabolites",
+      "name_en": "IMPDH Antimetabolite Immunosuppressants",
+      "name_zh": "IMPDH 抗代謝免疫抑制劑",
+      "used_by_batch3_drugs": [
+        "drug.mycophenolate"
+      ]
+    }
+  ],
+  "proposed_drug_targets": [
+    {
+      "id": "drugtarget.neprilysin_at1",
+      "name_en": "Neprilysin (NEP) and AT1 Receptor",
+      "name_zh": "腦啡肽酶與 AT1 受體",
+      "used_by_batch3_drugs": [
+        "drug.sacubitril_valsartan"
+      ]
+    },
+    {
+      "id": "drugtarget.alpha1_beta_adrenergic",
+      "name_en": "Alpha-1 and Beta-1/Beta-2 Adrenergic Receptors",
+      "name_zh": "甲型-1 與乙型-1/2 腎上腺素受體",
+      "used_by_batch3_drugs": [
+        "drug.labetalol"
+      ]
+    },
+    {
+      "id": "drugtarget.ppar_alpha",
+      "name_en": "PPAR-alpha Nuclear Receptor",
+      "name_zh": "PPAR-alpha 核受體",
+      "used_by_batch3_drugs": [
+        "drug.fenofibrate"
+      ]
+    },
+    {
+      "id": "drugtarget.gip_glp1_receptors",
+      "name_en": "GIP and GLP-1 Receptors",
+      "name_zh": "GIP 與 GLP-1 受體",
+      "used_by_batch3_drugs": [
+        "drug.tirzepatide"
+      ]
+    },
+    {
+      "id": "drugtarget.osteoclast_fpp_synthase",
+      "name_en": "Osteoclast Farnesyl Pyrophosphate (FPP) Synthase",
+      "name_zh": "破骨細胞法尼基焦磷酸合成酶",
+      "used_by_batch3_drugs": [
+        "drug.alendronate"
+      ]
+    },
+    {
+      "id": "drugtarget.rankl",
+      "name_en": "RANK Ligand (RANKL)",
+      "name_zh": "RANK 配體（RANKL）",
+      "used_by_batch3_drugs": [
+        "drug.denosumab"
+      ]
+    },
+    {
+      "id": "drugtarget.multi_gaba_na_ca_valproate",
+      "name_en": "GABA Transaminase, Voltage-Gated Na+, and T-Type Ca2+ Channels",
+      "name_zh": "GABA 轉胺酶、電壓門控鈉通道與 T 型鈣通道",
+      "used_by_batch3_drugs": [
+        "drug.valproate"
+      ]
+    },
+    {
+      "id": "drugtarget.acetylcholinesterase",
+      "name_en": "Central Acetylcholinesterase (AChE)",
+      "name_zh": "中樞乙醯膽鹼酯酶",
+      "used_by_batch3_drugs": [
+        "drug.donepezil"
+      ]
+    },
+    {
+      "id": "drugtarget.beta_tubulin_microtubules",
+      "name_en": "Beta-Tubulin / Microtubules",
+      "name_zh": "微管蛋白／微管聚合",
+      "used_by_batch3_drugs": [
+        "drug.colchicine"
+      ]
+    },
+    {
+      "id": "drugtarget.penicillin_binding_proteins_beta_lactamase",
+      "name_en": "Penicillin-Binding Proteins (PBPs) and Beta-Lactamases",
+      "name_zh": "青黴素結合蛋白與乙內醯胺酶",
+      "used_by_batch3_drugs": [
+        "drug.amoxicillin_clavulanate"
+      ]
+    },
+    {
+      "id": "drugtarget.bacterial_folate_synthesis",
+      "name_en": "Bacterial DHPS and DHFR (Folate Pathway)",
+      "name_zh": "細菌二氫葉酸合成酶與還原酶",
+      "used_by_batch3_drugs": [
+        "drug.trimethoprim_sulfamethoxazole"
+      ]
+    },
+    {
+      "id": "drugtarget.fungal_cyp51_ergosterol",
+      "name_en": "Fungal CYP51 (14-alpha-Demethylase)",
+      "name_zh": "黴菌 CYP51（麥角固醇合成酶）",
+      "used_by_batch3_drugs": [
+        "drug.fluconazole"
+      ]
+    },
+    {
+      "id": "drugtarget.gastric_mucosal_barrier",
+      "name_en": "Ulcer Crater Mucosal Protein Barrier",
+      "name_zh": "潰瘍基底黏膜保護屏障",
+      "used_by_batch3_drugs": [
+        "drug.sucralfate"
+      ]
+    },
+    {
+      "id": "drugtarget.histamine_h1_muscarinic",
+      "name_en": "Histamine H1 and Muscarinic Acetylcholine Receptors",
+      "name_zh": "組織胺 H1 與毒蕈鹼受體",
+      "used_by_batch3_drugs": [
+        "drug.diphenhydramine"
+      ]
+    },
+    {
+      "id": "drugtarget.calcineurin_fkbp12",
+      "name_en": "Calcineurin via FKBP-12 Complex",
+      "name_zh": "FKBP-12 複合體與鈣調神經磷酸酶",
+      "used_by_batch3_drugs": [
+        "drug.tacrolimus"
+      ]
+    },
+    {
+      "id": "drugtarget.impdh",
+      "name_en": "Inosine Monophosphate Dehydrogenase (IMPDH)",
+      "name_zh": "次黃嘌呤單核苷酸去氫酶（IMPDH）",
+      "used_by_batch3_drugs": [
+        "drug.mycophenolate"
+      ]
+    }
+  ]
+}
