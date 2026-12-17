@@ -1,0 +1,343 @@
+{
+  "package": "package15_16",
+  "artifact": "herbs_formulas_completeness_inventory",
+  "status": "REVIEW_ONLY",
+  "baseline_main_commit": "326456b38a593a3ceca55a4af8c09ddf2254e1ff",
+  "created_at": "2026-12-16",
+  "denominators": {
+    "canonical_herbs_scanned": 366,
+    "canonical_formulas_scanned": 226,
+    "ncbahm_ch_appendix_c_on_main": "180/181 (per Claude commits 6c66a2b5 & 326456b3)",
+    "ncbahm_ch_appendix_c_remaining_1": [
+      "蠲痺湯 (pending Ting ruling on Yixue Xinwu vs Bai Yi Xuan Fang variant)"
+    ],
+    "formulas_missing_contraindications_on_main": 19,
+    "herbs_missing_dosage_on_main": 72,
+    "herbs_missing_safety_flags_on_main": 61
+  },
+  "herb_field_coverage_366": {
+    "name_zh": {
+      "filled": 366,
+      "missing": 0
+    },
+    "name_en": {
+      "filled": 366,
+      "missing": 0
+    },
+    "pinyin": {
+      "filled": 366,
+      "missing": 0
+    },
+    "category": {
+      "filled": 366,
+      "missing": 0
+    },
+    "properties_taste_temp": {
+      "filled": 292,
+      "missing": 74
+    },
+    "channels_zh": {
+      "filled": 357,
+      "missing": 9
+    },
+    "channels_en": {
+      "filled": 351,
+      "missing": 15
+    },
+    "dosage": {
+      "filled": 294,
+      "missing": 72
+    },
+    "dosage_normalized": {
+      "filled": 291,
+      "missing": 75
+    },
+    "part_used_en": {
+      "filled": 340,
+      "missing": 26
+    },
+    "functions_zh": {
+      "filled": 366,
+      "missing": 0
+    },
+    "actions_en": {
+      "filled": 366,
+      "missing": 0
+    },
+    "indications_zh": {
+      "filled": 361,
+      "missing": 5
+    },
+    "indications_en": {
+      "filled": 356,
+      "missing": 10
+    },
+    "contraindications_zh": {
+      "filled": 366,
+      "missing": 0
+    },
+    "contraindications_en": {
+      "filled": 360,
+      "missing": 6
+    },
+    "cautions_zh": {
+      "filled": 362,
+      "missing": 4
+    },
+    "cautions_en": {
+      "filled": 362,
+      "missing": 4
+    },
+    "safety_flags": {
+      "filled": 305,
+      "missing": 61
+    },
+    "safety_source_url": {
+      "filled": 352,
+      "missing": 14
+    },
+    "modern_functions_zh": {
+      "filled": 344,
+      "missing": 22
+    },
+    "modern_functions_en": {
+      "filled": 344,
+      "missing": 22
+    },
+    "clinical_use_note": {
+      "filled": 312,
+      "missing": 54
+    },
+    "related_formulas": {
+      "filled": 315,
+      "missing": 51
+    },
+    "field_sources": {
+      "filled": 366,
+      "missing": 0
+    }
+  },
+  "formula_field_coverage_225": {
+    "name_zh": {
+      "filled": 226,
+      "missing": 0
+    },
+    "name_en": {
+      "filled": 226,
+      "missing": 0
+    },
+    "pinyin": {
+      "filled": 226,
+      "missing": 0
+    },
+    "category": {
+      "filled": 216,
+      "missing": 10
+    },
+    "source_classic": {
+      "filled": 219,
+      "missing": 7
+    },
+    "composition": {
+      "filled": 224,
+      "missing": 2
+    },
+    "actions_zh": {
+      "filled": 224,
+      "missing": 2
+    },
+    "actions_en": {
+      "filled": 224,
+      "missing": 2
+    },
+    "pattern_indications_zh": {
+      "filled": 225,
+      "missing": 1
+    },
+    "pattern_indications_en": {
+      "filled": 225,
+      "missing": 1
+    },
+    "symptoms_zh": {
+      "filled": 203,
+      "missing": 23
+    },
+    "symptoms_en": {
+      "filled": 200,
+      "missing": 26
+    },
+    "tongue_zh": {
+      "filled": 205,
+      "missing": 21
+    },
+    "tongue_en": {
+      "filled": 207,
+      "missing": 19
+    },
+    "pulse_zh": {
+      "filled": 209,
+      "missing": 17
+    },
+    "pulse_en": {
+      "filled": 205,
+      "missing": 21
+    },
+    "contraindications_zh": {
+      "filled": 207,
+      "missing": 19
+    },
+    "contraindications_en": {
+      "filled": 207,
+      "missing": 19
+    },
+    "formula_song_zh": {
+      "filled": 201,
+      "missing": 25
+    },
+    "modern_research_zh": {
+      "filled": 200,
+      "missing": 26
+    },
+    "modern_research_en": {
+      "filled": 200,
+      "missing": 26
+    },
+    "on_board_list": {
+      "filled": 224,
+      "missing": 2
+    },
+    "field_sources": {
+      "filled": 226,
+      "missing": 0
+    }
+  },
+  "formulas_missing_contraindications_ids": [
+    {
+      "id": "formula.qing_gu_san",
+      "name_zh": "清骨散",
+      "name_en": "Cool Bones Powder"
+    },
+    {
+      "id": "formula.run_chang_wan",
+      "name_zh": "潤腸丸",
+      "name_en": "Moisten the Intestines Pill"
+    },
+    {
+      "id": "formula.liu_jun_zi_tang",
+      "name_zh": "六君子湯",
+      "name_en": "Six Gentlemen Decoction"
+    },
+    {
+      "id": "formula.taishan_pan_shi_san",
+      "name_zh": "泰山磐石散",
+      "name_en": "Mount Tai Bedrock Powder"
+    },
+    {
+      "id": "formula.zuo_gui_yin",
+      "name_zh": "左歸飲",
+      "name_en": "Left-Restoring Drink"
+    },
+    {
+      "id": "formula.ji_sheng_shen_qi_wan",
+      "name_zh": "濟生腎氣丸",
+      "name_en": "Ji Sheng Shen Qi Wan"
+    },
+    {
+      "id": "formula.suo_quan_wan",
+      "name_zh": "縮泉丸",
+      "name_en": "Shut the Sluice Pill"
+    },
+    {
+      "id": "formula.shou_tai_wan",
+      "name_zh": "壽胎丸",
+      "name_en": "Fetus-Longevity Pill"
+    },
+    {
+      "id": "formula.suan_zao_ren_tang",
+      "name_zh": "酸棗仁湯",
+      "name_en": "Sour Jujube Decoction"
+    },
+    {
+      "id": "formula.er_miao_san",
+      "name_zh": "二妙散",
+      "name_en": "Two Miracle Powder"
+    },
+    {
+      "id": "formula.si_miao_wan",
+      "name_zh": "四妙丸",
+      "name_en": "Four Marvel Pill"
+    },
+    {
+      "id": "formula.bu_fei_tang",
+      "name_zh": "补肺汤",
+      "name_en": "Tonify the Lungs Decoction"
+    },
+    {
+      "id": "formula.dang_gui_shao_yao_san",
+      "name_zh": "當歸芍藥散",
+      "name_en": "Tangkuei and Peony Powder"
+    },
+    {
+      "id": "formula.ding_zhi_wan",
+      "name_zh": "定志丸",
+      "name_en": "Settle the Emotions Pill"
+    },
+    {
+      "id": "formula.gui_zhi_shao_yao_zhi_mu_tang",
+      "name_zh": "桂枝芍藥知母湯",
+      "name_en": "Cinnamon Twig, Peony, and Anemarrhena Decoction"
+    },
+    {
+      "id": "formula.shao_yao_gan_cao_tang",
+      "name_zh": "芍藥甘草湯",
+      "name_en": "Peony and Licorice Decoction"
+    },
+    {
+      "id": "formula.wu_pi_san",
+      "name_zh": "五皮散",
+      "name_en": "Five-Peel Powder"
+    },
+    {
+      "id": "formula.gui_lu_er_xian_jiao",
+      "name_zh": "龜鹿二仙膠",
+      "name_en": "Tortoise Shell and Deer Antler Syrup"
+    },
+    {
+      "id": "formula.gui_zhi_jia_long_gu_mu_li_tang",
+      "name_zh": "桂枝加龍骨牡蠣湯",
+      "name_en": "Cinnamon Twig Decoction plus Dragon Bone and Oyster Shell"
+    }
+  ],
+  "herbs_missing_contraindications_en_ids": [
+    {
+      "id": "herb.su_zi",
+      "name_zh": "蘇子",
+      "name_en": "Perilla Seed"
+    },
+    {
+      "id": "herb.fu_xiao_mai",
+      "name_zh": "浮小麥",
+      "name_en": "Floating Wheat"
+    },
+    {
+      "id": "herb.han_lian_cao",
+      "name_zh": "旱蓮草",
+      "name_en": "Eclipta"
+    },
+    {
+      "id": "herb.wu_zei_gu",
+      "name_zh": "烏賊骨",
+      "name_en": "Cuttlebone"
+    },
+    {
+      "id": "herb.sha_shen",
+      "name_zh": "沙參",
+      "name_en": "Glehniae / Adenophorae Radix"
+    },
+    {
+      "id": "herb.qian_cao_gen",
+      "name_zh": "茜草根",
+      "name_en": "Rubiae Radix et Rhizoma"
+    }
+  ]
+}

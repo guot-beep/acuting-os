@@ -1,0 +1,677 @@
+{
+  "package": "package16",
+  "batch": "batch1",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "baseline_main_commit": "326456b38a593a3ceca55a4af8c09ddf2254e1ff",
+  "created_at": "2026-12-16",
+  "summary": {
+    "new_ncbahm_appendix_c_formulas_staged": 1,
+    "projected_appendix_c_coverage": "181/181 (from 180/181 on main commit 326456b3; Gui Zhi Jia Long Gu Mu Li Tang already landed by Claude in 6c66a2b5 — moved its contraindications to additive patch)",
+    "missing_contraindication_formulas_patched": 19,
+    "existing_canonical_fields_overwritten": 0
+  },
+  "new_appendix_c_formula_candidates": [
+    {
+      "id": "formula.juan_bi_tang",
+      "name_zh": "蠲痺湯",
+      "name_en": "Juan Bi Tang",
+      "board_name_en": "Remove Painful Obstruction Decoction",
+      "pinyin": "Juan Bi Tang",
+      "category": "dispel_wind_damp",
+      "category_zh": "祛濕劑（祛風勝濕／益氣和營通痹）",
+      "category_en": "Formulas that Dispel Wind-Dampness / Unblock Painful Obstruction",
+      "on_board_list": true,
+      "exam_star": 1,
+      "board_outline_ref": "NCBAHM 2026 CH Appendix C — sole remaining missing formula (180/181 -> 181/181 after Claude landed Gui Zhi Jia Long Gu Mu Li Tang in 6c66a2b5); Ting ruling pending on Yixue Xinwu vs Bai Yi Xuan Fang classical variant",
+      "source_classic": "《醫學心悟》(Yixue Xinwu — Cheng Guopeng, Qing Dynasty; classical note: distinguish from Song Dynasty《百一選方／濟生方》黃耆防風薑黃版本之蠲痺湯)",
+      "formula_song_zh": "蠲痺羌獨桂秦艽，當歸川芎海風藤；桑枝乳香木香草，祛風除濕通絡靈。",
+      "actions_zh": "祛風除濕，散寒止痛，養血活血，通絡止痹。",
+      "actions_en": "Dispels Wind and Dampness, scatters Cold, alleviates painful obstruction (Bi), nourishes and invigorates Blood, and unblocks the collaterals.",
+      "pattern_indications_zh": [
+        "風寒濕痹證（肩背項頸及全身肢體關節痠痛重著、屈伸不利、遇寒濕陰雨加重、手足麻木）"
+      ],
+      "pattern_indications_en": [
+        "Wind-Cold-Damp Bi syndrome (painful, heavy, aching joints of shoulders, neck, back, and extremities with restricted mobility and numbness, worse in cold/damp weather)"
+      ],
+      "tongue_zh": "舌淡紅或淡胖、苔白或白膩",
+      "tongue_en": "Pale or pale-red tongue with white or white greasy coating",
+      "pulse_zh": "脈沉緊、弦緩或濡緩",
+      "pulse_en": "Deep-tight, wiry-moderate, or soggy-moderate pulse",
+      "symptoms_zh": [
+        "頸項肩背及四肢關節疼痛重著",
+        "遇風寒陰雨加重、得溫稍舒",
+        "關節僵硬屈伸不利",
+        "肢體麻木或痠脹無力"
+      ],
+      "symptoms_en": [
+        "Aching, heavy pain in neck, shoulders, back, and limb joints",
+        "Worse in wind, cold, or damp weather; eased by warmth",
+        "Joint stiffness and restricted range of motion",
+        "Limb numbness or dull fatigue"
+      ],
+      "composition": [
+        {
+          "herb_id": "herb.qiang_huo",
+          "herb_zh": "羌活",
+          "herb_en": "Notopterygium Root",
+          "pinyin": "Qiang Huo",
+          "dose_g": "6–9g",
+          "role_zh": "君",
+          "actions_zh": "散寒祛風除濕，專善上肢肩背太陽經痹痛。",
+          "actions_en": "Dispels Wind-Cold-Dampness, targeting upper body, neck, shoulders, and upper back."
+        },
+        {
+          "herb_id": "herb.du_huo",
+          "herb_zh": "獨活",
+          "herb_en": "Pubescent Angelica Root",
+          "pinyin": "Du Huo",
+          "dose_g": "6–9g",
+          "role_zh": "君",
+          "actions_zh": "祛風勝濕散寒，專善下肢腰膝少陰經痹痛；配羌活通達上下。",
+          "actions_en": "Dispels Wind-Cold-Dampness in lower body/back/knees; pairs with Qiang Huo for full-body Bi."
+        },
+        {
+          "herb_id": "herb.gui_zhi",
+          "herb_zh": "桂枝",
+          "herb_en": "Cinnamon Twig",
+          "pinyin": "Gui Zhi",
+          "dose_g": "6–9g",
+          "role_zh": "臣",
+          "actions_zh": "溫經散寒、通達四肢血脈。",
+          "actions_en": "Warms channels and unblocks circulation to the extremities."
+        },
+        {
+          "herb_id": "herb.qin_jiao",
+          "herb_zh": "秦艽",
+          "herb_en": "Gentiana Macrophylla Root",
+          "pinyin": "Qin Jiao",
+          "dose_g": "6–9g",
+          "role_zh": "臣",
+          "actions_zh": "祛風濕、舒筋絡、清退伏熱防諸溫藥化燥。",
+          "actions_en": "Dispels Wind-Damp, relaxes sinews, and prevents drying/heating from warm herbs."
+        },
+        {
+          "herb_id": "herb.dang_gui",
+          "herb_zh": "當歸",
+          "herb_en": "Chinese Angelica Root",
+          "pinyin": "Dang Gui",
+          "dose_g": "9g",
+          "role_zh": "佐",
+          "actions_zh": "養血活血，體現「治風先治血，血行風自滅」。",
+          "actions_en": "Nourishes and invigorates Blood (\"treat Blood to extinguish Wind\")."
+        },
+        {
+          "herb_id": "herb.chuan_xiong",
+          "herb_zh": "川芎",
+          "herb_en": "Szechuan Lovage Rhizome",
+          "pinyin": "Chuan Xiong",
+          "dose_g": "6g",
+          "role_zh": "佐",
+          "actions_zh": "活血行氣、祛風止痛。",
+          "actions_en": "Invigorates Blood, moves Qi, and dispels Wind pain."
+        },
+        {
+          "herb_id": "herb.hai_feng_teng",
+          "herb_zh": "海風藤",
+          "herb_en": "Kadsura Pepper Stem",
+          "pinyin": "Hai Feng Teng",
+          "dose_g": "9–12g",
+          "role_zh": "佐",
+          "actions_zh": "祛風濕、通經絡、止痹痛。",
+          "actions_en": "Dispels Wind-Dampness and unblocks channel collaterals."
+        },
+        {
+          "herb_id": "herb.sang_zhi",
+          "herb_zh": "桑枝",
+          "herb_en": "Mulberry Twig",
+          "pinyin": "Sang Zhi",
+          "dose_g": "9–15g",
+          "role_zh": "佐",
+          "actions_zh": "祛風通絡、利關節，尤善上肢肩臂痹痛。",
+          "actions_en": "Unblocks collaterals and benefits joints, especially upper limbs and shoulders."
+        },
+        {
+          "herb_id": "herb.ru_xiang",
+          "herb_zh": "乳香",
+          "herb_en": "Frankincense (Processed)",
+          "pinyin": "Ru Xiang",
+          "dose_g": "3–6g",
+          "role_zh": "佐",
+          "actions_zh": "活血行氣、伸筋止痛（須醋炙去油減胃刺激）。",
+          "actions_en": "Invigorates Blood and relieves pain (use vinegar-processed to minimize gastric upset)."
+        },
+        {
+          "herb_id": "herb.mu_xiang",
+          "herb_zh": "木香",
+          "herb_en": "Aucklandia / Costus Root",
+          "pinyin": "Mu Xiang",
+          "dose_g": "3–6g",
+          "role_zh": "佐",
+          "actions_zh": "行氣調中、助血行且護胃。",
+          "actions_en": "Moves Qi to move Blood and protects Stomach."
+        },
+        {
+          "herb_id": "herb.zhi_gan_cao",
+          "herb_zh": "炙甘草",
+          "herb_en": "Honey-Fried Licorice Root",
+          "pinyin": "Zhi Gan Cao",
+          "dose_g": "3–6g",
+          "role_zh": "使",
+          "actions_zh": "益氣和中、緩急調和諸藥。",
+          "actions_en": "Harmonizes the formula and protects Middle Qi."
+        }
+      ],
+      "modifications_zh": [
+        "寒重加炮附子／細辛（嚴守毒理與法規）；濕重加防己（限 AA-free 漢防己）／薏苡仁；風重加防風；偏上肢者可參考《百一選方》薑黃黃耆版蠲痺湯。"
+      ],
+      "modifications_en": [
+        "Note classical exam distinction: Yixue Xinwu Juan Bi Tang (this 11-herb version, standard in Bensky/NCBAHM) treats generalized Wind-Cold-Damp Bi; Song-era Bai Yi Xuan Fang Juan Bi Tang (with Huang Qi, Jiang Huang, Fang Feng) specifically emphasizes Qi-deficiency upper-limb/shoulder Bi."
+      ],
+      "contraindications_zh": [
+        "風濕熱痹（關節紅腫灼熱、發燒、口渴、舌紅苔黃）及陰虛內熱禁用！",
+        "含當歸、川芎、乳香、桂枝——孕婦禁用！併服抗凝血藥（warfarin、DOACs）或抗血小板藥者須嚴密警戒出血／INR 交互作用！",
+        "胃潰瘍或重度胃炎者慎用乳香（易致胃部刺激噁心）；急性單關節紅熱腫痛伴發燒須立即急診排除化膿性關節炎！"
+      ],
+      "contraindications_en": [
+        "CONTRAINDICATED in Heat Bi (red, hot, acutely swollen joints, fever, yellow coat) and Yin-deficiency internal heat!",
+        "CONTRAINDICATED in PREGNANCY (contains Dang Gui, Chuan Xiong, Ru Xiang, Gui Zhi — blood-invigorating/warming); exercise high caution with anticoagulants (warfarin/DOACs) and antiplatelets due to bleeding/INR interaction risks!",
+        "Ru Xiang can cause gastric irritation/nausea in peptic ulcer disease; NEVER delay emergency evaluation for acute septic arthritis or early DMARD care for rheumatoid arthritis!"
+      ],
+      "modern_research_zh": "臨床常用於肩周炎（五十肩）、退化性關節炎、慢性頸肩腰腿痛及緩解期類風濕性關節炎之辨證輔助；但缺乏大型高品質多中心西式雙盲試驗，絕不可取代類風濕性關節炎之早期 DMARDs 或急性化膿性關節炎抗生素處置。",
+      "modern_research_en": "Used clinically as an adjunct for frozen shoulder, osteoarthritis, and chronic Wind-Cold-Damp musculoskeletal pain; limited rigorous Western RCT evidence — NEVER substitute for early DMARD therapy in rheumatoid arthritis or emergency care for septic arthritis.",
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "field_sources": {
+        "source_classic": [
+          "Yixue Xinwu (Cheng Guopeng); Bensky Chinese Herbal Medicine: Formulas & Strategies (distinguished from Bai Yi Xuan Fang version)"
+        ],
+        "on_board_list": [
+          "NCBAHM 2026 CH Appendix C (reconciled vs Claude commit de7dcaa3 missing-2 list -> closes Appendix C to 181/181)"
+        ],
+        "contraindications_en": [
+          "Bensky Formulas & Strategies; Package 07 Herb-Drug Safety ledger (Dang Gui/Chuan Xiong anticoagulant caution)"
+        ]
+      }
+    }
+  ],
+  "missing_contraindications_additive_patches": [
+    {
+      "formula_id": "formula.gui_zhi_jia_long_gu_mu_li_tang",
+      "name_zh": "桂枝加龍骨牡蠣湯",
+      "name_en": "Cinnamon Twig Decoction plus Dragon Bone and Oyster Shell",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "濕熱下注所致遺精帶下、實熱亢盛（高熱、口苦、舌紅苔黃膩、脈洪數）禁用。",
+          "龍骨、牡蠣富含鈣質，須與氟喹諾酮（ciprofloxacin）、四環黴素（doxycycline）及甲狀腺素（levothyroxine）嚴格遵守 FDA 螯合間隔（詳見 Package 12 藥卡）！",
+          "甘草於嚴重高血壓、低血鉀、心衰或併服 digoxin 者須注意劑量。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in Lower-Jiao Damp-Heat emissions/leukorrhea or excess Heat patterns (high fever, bitter taste, red tongue with greasy yellow coat).",
+          "CRITICAL CHELATION SPACING: Long Gu and Mu Li are calcium-rich — strictly separate from ciprofloxacin (≥2h before or ≥6h after), doxycycline (≥2–3h), and levothyroxine (≥4h) to prevent treatment failure!",
+          "Monitor Gan Cao load in uncontrolled hypertension, hypokalemia, CHF, or concurrent digoxin."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.qing_gu_san",
+      "name_zh": "清骨散",
+      "name_en": "Cool Bones Powder",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "脾胃虛寒、大便溏薄及外感實熱證（非陰虛骨蒸潮熱者）忌用（方含銀柴胡、胡黃連、知母、青蒿等苦寒清虛熱藥，易傷脾陽）。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in Spleen-Stomach cold deficiency with loose stools or acute exterior excess heat (bitter-cold Yin-clearing herbs injure Spleen Yang)."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.run_chang_wan",
+      "name_zh": "潤腸丸",
+      "name_en": "Moisten the Intestines Pill",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "孕婦禁用（含桃仁、當歸活血破瘀及大黃通下）！",
+          "嚴禁於疑似機械性腸阻塞、急腹症或急性發炎性腸病出血期使用；併用抗凝血／抗血小板藥須防桃仁、當歸疊加出血，長期大黃須防低血鉀。"
+        ],
+        "contraindications_en": [
+          "CONTRAINDICATED in PREGNANCY (contains Tao Ren, Dang Gui, and Da Huang)!",
+          "Contraindicated in suspected bowel obstruction, acute surgical abdomen, or active GI bleeding; monitor bleeding risk with anticoagulants/antiplatelets and hypokalemia with prolonged Da Huang."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.liu_jun_zi_tang",
+      "name_zh": "六君子湯",
+      "name_en": "Six Gentlemen Decoction",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "陰虛燥咳、實熱內盛（口渴便秘舌紅苔黃乾）及外感表證初期忌純用（補氣健脾溫燥之品恐助熱戀邪）。",
+          "併服高血壓藥、利尿劑或 digoxin 者留意甘草劑量與低血鉀風險。"
+        ],
+        "contraindications_en": [
+          "Avoid in Yin deficiency with dry cough, excess internal Heat, or acute exterior febrile illness (tonifying/drying herbs may trap pathogens or injure Yin).",
+          "Monitor Gan Cao dose in severe hypertension, hypokalemia, or concurrent digoxin."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.taishan_pan_shi_san",
+      "name_zh": "泰山磐石散",
+      "name_en": "Mount Tai Bedrock Powder",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "孕期實熱胎動不安、陰虛內熱或外感發熱者忌用（本方溫補氣血，專治氣血虛弱胎動不安）。",
+          "任何孕期陰道出血合併劇烈單側下腹痛、肩尖痛或頭暈暈厥——立即急診排除子宮外孕或胎盤早剝，絕不可僅以安胎中藥拖延！"
+        ],
+        "contraindications_en": [
+          "Avoid in pregnancy threatened miscarriage driven by excess Heat, Yin deficiency, or acute febrile infection (formula is warming Qi-Blood tonifying).",
+          "EMERGENCY RED FLAG: Vaginal bleeding in pregnancy with severe unilateral pelvic pain, shoulder-tip pain, or dizziness requires IMMEDIATE 911/ED evaluation (rule out ectopic pregnancy or placental abruption!)."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.zuo_gui_yin",
+      "name_zh": "左歸飲",
+      "name_en": "Left-Restoring Drink",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "脾虛濕盛、痰濁內蘊、腹脹便溏或外感表證未解者忌用（純甘滋膩補陰，易礙脾運並戀邪）。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in Spleen deficiency with Damp-Phlegm accumulation, bloating/loose stools, or unresolved acute exterior infections (rich cloying Yin tonics impede digestion and trap pathogens)."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.ji_sheng_shen_qi_wan",
+      "name_zh": "濟生腎氣丸",
+      "name_en": "Ji Sheng Shen Qi Wan",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "高風險毒性警告：本方含「炮附子」（烏頭鹼心臟／神經劇毒，須嚴格炮製並先煎久煎，陰虛火旺、實熱水腫與孕婦絕對禁用！）及牛膝（活血下行，孕婦禁用）。",
+          "重度心衰竭端坐呼吸、急性腎損傷或高血鉀症（CKD）不可未經專科評估即大量飲用湯劑或自行停用西醫利尿劑！"
+        ],
+        "contraindications_en": [
+          "HIGH-RISK TOXICITY ALERT: Contains processed Fu Zi (aconitine cardiotoxicity/neurotoxicity — requires strict paozhi & prolonged decoction; CONTRAINDICATED in Yin-deficiency heat, excess heat edema, and PREGNANCY!) plus Niu Xi (pregnancy CI!).",
+          "NEVER substitute for emergency/specialist care in acute decompensated CHF (orthopnea) or advanced CKD with hyperkalemia!"
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.suo_quan_wan",
+      "name_zh": "縮泉丸",
+      "name_en": "Shut the Sluice Pill",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "下焦濕熱淋證（尿頻尿急伴尿痛灼熱、發燒、血尿——疑似急性泌尿道感染／腎盂腎炎！）絕對禁用本方溫補收澀，應即刻西醫尿檢與抗生素治療！",
+          "陰虛內熱遺尿亦忌用。"
+        ],
+        "contraindications_en": [
+          "CONTRAINDICATED in Lower-Jiao Damp-Heat Lin syndrome (dysuria, burning, hematuria, fever — rule out acute UTI/pyelonephritis needing prompt biomedical antibiotics!).",
+          "Also contraindicated in enuresis or urinary frequency caused by Yin-deficiency internal heat."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.shou_tai_wan",
+      "name_zh": "壽胎丸",
+      "name_en": "Fetus-Longevity Pill",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "實熱、濕熱或血瘀所致胎漏胎動不安忌單用本方補腎安胎；孕期任何劇烈腹痛、大量陰道出血或休克徵兆必須優先產科急診評估（排除子宮外孕或流產併發症）。"
+        ],
+        "contraindications_en": [
+          "Not indicated for threatened miscarriage from excess Heat, Damp-Heat, or Blood Stasis; acute severe abdominal pain, heavy bleeding, or dizziness in pregnancy ALWAYS mandates immediate OB/ED evaluation."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.suan_zao_ren_tang",
+      "name_zh": "酸棗仁湯",
+      "name_en": "Sour Jujube Decoction",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "實火亢盛（心肝實火、痰火擾心）失眠及脾虛滑泄者忌單用（酸棗仁甘酸斂補、知母偏涼滑腸）；併服鎮靜安眠西藥（苯二氮平類、zolpidem）須防疊加日間嗜睡跌倒風險。"
+        ],
+        "contraindications_en": [
+          "Avoid as monotherapy in excess Heart/Liver/Phlegm-Fire insomnia or Spleen-deficiency chronic diarrhea; monitor additive drowsiness/fall risk if combined with prescription sedatives/hypnotics."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.er_miao_san",
+      "name_zh": "二妙散",
+      "name_en": "Two Miracle Powder",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "寒濕痹痛（關節冷痛遇寒加重、無紅熱）、陰虛津虧及脾胃虛寒便溏者忌用（黃柏大苦大寒、蒼朮燥濕傷陰）；孕婦慎用。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in Cold-Damp Bi (cold aching joints without heat), Yin/fluid deficiency, and Spleen-Stomach cold diarrhea (Huang Bai is intensely bitter-cold; Cang Zhu dries Yin); use caution in pregnancy."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.si_miao_wan",
+      "name_zh": "四妙丸",
+      "name_en": "Four Marvel Pill",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "孕婦禁用（含牛膝活血引血下行及薏苡仁傳統孕期慎用）；寒濕痹痛、陰虛無濕熱及脾胃虛寒者忌用；急性單關節紅腫劇痛併發燒須優先排除化膿性關節炎！"
+        ],
+        "contraindications_en": [
+          "CONTRAINDICATED in PREGNANCY (contains Niu Xi downward-moving blood-invigorator and Yi Yi Ren); avoid in Cold-Damp Bi or Yin deficiency without Damp-Heat; ALWAYS rule out septic arthritis in acute hot swollen monoarticular joint + fever!"
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.bu_fei_tang",
+      "name_zh": "补肺汤",
+      "name_en": "Tonify the Lungs Decoction",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "外感急性咳嗽（風寒／風熱表證未解）及痰熱壅肺實證禁用（含五味子收斂與黃耆人參補氣，易致閉門留寇！）；未查明之逾 8 週慢性咳嗽或咳血必先做胸部 X 光與西醫檢查。"
+        ],
+        "contraindications_en": [
+          "CONTRAINDICATED in acute exterior cough (Wind-Cold/Wind-Heat) or excess Phlegm-Heat in the Lung (astringent Wu Wei Zi and tonics trap pathogens!); uninvestigated >8-week cough or hemoptysis requires chest X-ray first."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.dang_gui_shao_yao_san",
+      "name_zh": "當歸芍藥散",
+      "name_en": "Tangkuei and Peony Powder",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "實熱證或陰虛內熱無濕者忌用；含當歸、川芎具活血作用，併服抗凝血藥（warfarin、DOACs）或抗血小板藥者須警戒出血／INR 交互；孕期使用須由具備產科整合訓練之專業人員嚴密評估。"
+        ],
+        "contraindications_en": [
+          "Avoid in excess Heat or Yin deficiency without Dampness; contains Dang Gui and Chuan Xiong — monitor bleeding/INR closely with anticoagulants or antiplatelets; use in pregnancy only under qualified prenatal oversight."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.ding_zhi_wan",
+      "name_zh": "定志丸",
+      "name_en": "Settle the Emotions Pill",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "實火痰熱擾心（面紅口苦苔黃膩）及外感熱病神昏禁用；若傳統配方或市售成藥加配「硃砂」外衣（含汞劇毒）絕對禁用，必須核驗無硃砂／重金屬合格品！"
+        ],
+        "contraindications_en": [
+          "Contraindicated in excess Fire or Phlegm-Heat harassing Heart; STRICTLY VERIFY CINNABAR-FREE (mercury-free!) preparation if purchasing manufactured pills, as legacy variations coated pills with toxic Zhu Sha!"
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.gui_zhi_shao_yao_zhi_mu_tang",
+      "name_zh": "桂枝芍藥知母湯",
+      "name_en": "Cinnamon Twig, Peony, and Anemarrhena Decoction",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "雙重高風險藥材警示：本方含「麻黃」（心律不整、未控高血壓、冠心病、甲亢、MAOI 禁用，且受美國 FDA 麻黃生物鹼法規管制！）與「炮附子」（烏頭鹼劇毒，須嚴格炮製久煎，孕婦與陰虛純熱痹禁用！）。",
+          "急性紅腫發燒關節須先排除化膿性關節炎；類風濕性關節炎不可因服用本方而延誤早期 DMARDs 防關節變形！"
+        ],
+        "contraindications_en": [
+          "DUAL HIGH-RISK HERB ALERT: Contains MA HUANG / Ephedra (contraindicated in hypertension, arrhythmia, CAD, hyperthyroidism, MAOIs; US FDA ephedrine alkaloid regulatory restriction!) AND processed FU ZI / aconite (aconitine cardiotoxicity — strict paozhi/prolonged decoction required; CONTRAINDICATED in pregnancy and pure Heat Bi!).",
+          "Rule out septic arthritis in hot febrile joints and never delay early DMARDs in rheumatoid arthritis."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.shao_yao_gan_cao_tang",
+      "name_zh": "芍藥甘草湯",
+      "name_en": "Peony and Licorice Decoction",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "甘草安全紅線：本方重用「炙甘草」，長期或大劑量具「假性醛固酮增多症」風險（高血壓惡化、水腫、低血鉀——併服利尿劑、digoxin、皮質類固醇或延長 QT 藥物具嚴重心律不整危險！）。",
+          "實熱腹痛或急性急腹症（闌尾炎、腸阻塞）不可單用緩急止痛延誤外科急診！"
+        ],
+        "contraindications_en": [
+          "HIGH-DOSE LICORICE (GAN CAO) SAFETY ALERT: Substantial Zhi Gan Cao content carries risk of pseudoaldosteronism (hypertension, edema, HYPOKALEMIA — hazardous with digoxin, loop/thiazide diuretics, corticosteroids, and QT-prolonging drugs!).",
+          "Never use for uninvestigated acute severe abdominal pain (rule out surgical abdomen first!)."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.wu_pi_san",
+      "name_zh": "五皮散",
+      "name_en": "Five-Peel Powder",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "陰虛津虧無水濕者忌用（滲濕利水更傷陰津）；孕期慎用（利水行氣）；重度水腫伴喘促端坐呼吸或腎功能急劇惡化須優先西醫心腎檢查（BNP、eGFR、電解質）。"
+        ],
+        "contraindications_en": [
+          "Avoid in Yin/fluid deficiency without Dampness; use caution in pregnancy; severe pitting edema with dyspnea/orthopnea or declining renal function requires prompt biomedical cardiorenal evaluation (BNP, eGFR, electrolytes)."
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "formula_id": "formula.gui_lu_er_xian_jiao",
+      "name_zh": "龜鹿二仙膠",
+      "name_en": "Tortoise Shell and Deer Antler Syrup",
+      "patch_mode": "additive_non_destructive_only",
+      "existing_canonical_fields_overwritten": 0,
+      "canonical_field_patches_additive": {
+        "contraindications_zh": [
+          "脾胃虛寒濕滯、納呆便溏、痰濕重及外感發熱實證禁用（純厚血肉有情膠類極度滋膩，易礙脾生濕戀邪）。",
+          "法規與倫理提醒：龜甲與鹿角原料受野生動物保護與 CITES 法規嚴格規範，必須確認合法合規來源（禁用瀕危受保護龜種！）或選用合規植物性替代方案。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in Spleen-Stomach cold deficiency, loose stools, heavy Damp-Phlegm, or acute exterior febrile illness (very rich gelatinous tonics impede digestion and trap pathogens).",
+          "REGULATORY / CITES NOTE: Turtle shell (Gui Jia) sourcing is strictly governed by CITES and wildlife protection laws — strictly verify legal non-endangered certification or use compliant plant-based alternatives!"
+        ]
+      },
+      "field_sources_additive": {
+        "contraindications_en": [
+          "Bensky Chinese Herbal Medicine: Formulas & Strategies; regulatory & toxicology cross-check (P07/P12/P15)"
+        ]
+      },
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 16 Batch 1)",
+      "updated_at": "2026-12-16"
+    }
+  ]
+}

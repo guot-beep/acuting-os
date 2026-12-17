@@ -1,0 +1,38 @@
+{
+  "package": "package15_16",
+  "batch": "batch1",
+  "title": "Package 15/16 — Herbs (366) & Formulas (226) Inventory, 20 High-Risk Toxic Herbs Batch 1, 1 Remaining NCBAHM Appendix C Formula (Juan Bi Tang), & ALL 19 Missing Formula Contraindications",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "verification_status": "machine_metadata_verified",
+  "branch": "antigravity/p15-16-herbs-formulas-batch1-20261216",
+  "baseline_main_commit": "326456b38a593a3ceca55a4af8c09ddf2254e1ff",
+  "created_at": "2026-12-16",
+  "denominators": {
+    "canonical_herbs_scanned": 366,
+    "canonical_formulas_scanned": 226,
+    "package15_high_risk_herbs_deepened": 20,
+    "package15_overlap_with_p07_20_herbs": 0,
+    "package15_pubmed_efetch_verified": "20/20",
+    "package16_new_ncbahm_appendix_c_formulas": 1,
+    "package16_projected_appendix_c_coverage": "181/181",
+    "package16_missing_formula_contraindications_closed": "19/19",
+    "existing_canonical_fields_overwritten": 0,
+    "source_pending_items": 0
+  },
+  "files": [
+    "data/staging/package15_16/herbs_formulas_completeness_inventory.json",
+    "data/staging/package15_16/package15_high_risk_herbs_batch1_20.json",
+    "data/staging/package15_16/package16_formulas_appendix_c_and_safety_batch1.json",
+    "data/staging/package15_16/run_p15_16_tests.mjs",
+    "data/staging/package15_16/master_manifest.json"
+  ],
+  "file_sha256": {
+    "herbs_formulas_completeness_inventory.json": "e9028734ad6d50e0dbfb896164958e15e913c0fa60067de253fc6640497cfe23",
+    "package15_high_risk_herbs_batch1_20.json": "dd488f85a43a501dc549c5dc64dac154e5ebd27b9ce5cc5aad99ab553a32927e",
+    "package16_formulas_appendix_c_and_safety_batch1.json": "6ada840e8fa356ee1fde8a00711536cbfb4c2a6a3bcbfc398ab6566bf76e2737",
+    "run_p15_16_tests.mjs": "4c0a52dfde93a1594ca9bb4f04aacd3e54aa98923c3d61c3d3f1240efac9f007"
+  },
+  "verification_command": "node data/staging/package15_16/run_p15_16_tests.mjs"
+}

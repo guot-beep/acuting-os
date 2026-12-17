@@ -1,0 +1,1165 @@
+{
+  "package": "package15",
+  "batch": "batch1",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "baseline_main_commit": "326456b38a593a3ceca55a4af8c09ddf2254e1ff",
+  "created_at": "2026-12-16",
+  "p07_excluded_20_herbs_checked": [
+    "herb.ma_huang",
+    "herb.fu_zi",
+    "herb.chuan_wu",
+    "herb.cao_wu",
+    "herb.he_shou_wu",
+    "herb.gan_cao",
+    "herb.dan_shen",
+    "herb.dang_gui",
+    "herb.da_huang",
+    "herb.ren_shen",
+    "herb.xi_xin",
+    "herb.ban_xia",
+    "herb.lei_gong_teng",
+    "herb.huang_yao_zi",
+    "herb.san_qi",
+    "herb.hong_hua",
+    "herb.tao_ren",
+    "herb.chuan_xiong",
+    "herb.chai_hu",
+    "herb.huang_qin"
+  ],
+  "high_risk_herbs_deepened": 20,
+  "records": [
+    {
+      "herb_id": "herb.cang_er_zi",
+      "name_zh": "蒼耳子",
+      "name_en": "Cocklebur fruit",
+      "pinyin": "Cang Er Zi",
+      "existing_dosage_on_main": "{\"一般建議\":\"3-10克\",\"特殊說明\":\"必須炒製後使用，以降低毒性；入湯劑不宜久煎；外用適量，不可內服過量\"}",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.cang_er_zi_san"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Xanthium sibiricum Patr. ex Widd. (Asteraceae) — ripe fruit with involucre (burr)",
+        "botanical_origin_zh": "菊科植物蒼耳（Xanthium sibiricum）之乾燥成熟帶總苞果實",
+        "paozhi_and_toxicity_en": "Contains toxic diterpenoid glycosides (carboxyatractyloside & atractyloside, concentrated in the spines and seed coat) that inhibit mitochondrial ADP/ATP translocase -> severe hepatotoxicity, nephrotoxicity, and acute hypoglycemia/encephalopathy. Dry-frying (Chao Cang Er Zi) until spines scorch and rubbing off spines reduces toxin load substantially, though dose limits (3–9 g) and short courses remain essential.",
+        "paozhi_and_toxicity_zh": "含劇毒二萜苷（羧基蒼朮苷／蒼朮苷，集中於刺與種皮），抑制粒線體 ADP／ATP 轉運酶，可致重度肝毒性、急性腎損傷及低血糖腦病變。炒至黃褐色並碾去硬刺（炒蒼耳子）可顯著降毒，但仍須嚴守 3–9 g 劑量與短療程。",
+        "pregnancy_lactation_safety_en": "CONTRAINDICATED in pregnancy and lactation due to hepatotoxic/nephrotoxic/teratogenic carboxyatractyloside risk.",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期禁用（羧基蒼朮苷具肝腎毒性與胎兒風險）。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in pre-existing liver or kidney disease; avoid prolonged high-dose therapy; monitor LFTs/creatinine if used clinically.",
+        "hepatic_renal_considerations_zh": "既患肝病或腎病者禁用；嚴禁長期大劑量使用。",
+        "herb_drug_interactions_en": "Additive hepatotoxicity with hepatotoxic drugs (acetaminophen overdose, methotrexate, isoniazid, amiodarone, statins — mechanistic/clinical caution); additive hypoglycemia risk with insulin/sulfonylureas (carboxyatractyloside blocks oxidative phosphorylation -> severe hypoglycemia in overdose!).",
+        "herb_drug_interactions_zh": "與肝毒性西藥（methotrexate、isoniazid、amiodarone、高量 acetaminophen）具疊加肝損風險；過量阻斷粒線體能量代謝可致重度低血糖，併胰島素或磺醯脲類須高度警戒。",
+        "evidence_strength_and_limits_en": "Human poisoning case reports + established biochemical/animal toxicology (carboxyatractyloside mitochondrial mechanism); clinical anti-rhinitis efficacy evidence in humans remains limited vs intranasal corticosteroids.",
+        "evidence_strength_and_limits_zh": "人體中毒病例與明確生化／動物毒理機轉（粒線體毒理確證）；對鼻炎之人體臨床療效實證仍弱於鼻噴類固醇。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "9651051",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9651051/",
+          "title": "Biochemistry and toxicology of the diterpenoid glycoside atractyloside.",
+          "journal": "Food Chem Toxicol",
+          "year": "1998",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "29271143",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29271143/",
+          "title": "[Comprehensive evaluation and risk control measures of Xanthii Fructus].",
+          "journal": "Zhongguo Zhong Yao Za Zhi",
+          "year": "2017",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.chuan_lian_zi",
+      "name_zh": "川楝子",
+      "name_en": "Toosendan Fruit",
+      "pinyin": "Chuan Lian Zi",
+      "existing_dosage_on_main": "{\"一般建議\":\"3-10克\",\"特殊說明\":\"有小毒，不宜過量久服；炒用可緩和藥性，減少毒性\"}",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review",
+        "liver_disease_review",
+        "dose_preparation_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.yi_guan_jian",
+        "formula.zhen_gan_xi_feng_tang",
+        "formula.jin_ling_zi_san",
+        "formula.tian_tai_wu_yao_san"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Melia toosendan Sieb. et Zucc. (Meliaceae) — ripe fruit",
+        "botanical_origin_zh": "楝科植物川楝（Melia toosendan）之乾燥成熟果實",
+        "paozhi_and_toxicity_en": "Contains triterpenoid TOOSENDANIN — causes dose-dependent hepatotoxicity (cholestatic/hepatocellular injury), gastrointestinal irritation, and presynaptic neuromuscular junction blockade (ptosis/respiratory weakness in severe poisoning). Stir-frying with wine/salt or bran reduces raw harshness; strict adult dose 4.5–9 g, avoid continuous long-term use.",
+        "paozhi_and_toxicity_zh": "含三萜類成分「川楝素（toosendanin）」，具劑量相關性肝毒性與突觸前神經肌肉阻斷毒性（重度中毒致眼瞼下垂、呼吸無力）。炒製或酒炙可緩和峻性，須嚴控劑量 4.5–9 g 並忌久服。",
+        "pregnancy_lactation_safety_en": "CONTRAINDICATED in pregnancy and lactation (hepatotoxic & neuromuscular toxin).",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期禁用（具肝毒性與神經肌肉毒性）。",
+        "hepatic_renal_considerations_en": "AVOID in active liver disease, elevated baseline LFTs, or myasthenia gravis; monitor LFTs if repeated courses used.",
+        "hepatic_renal_considerations_zh": "活動性肝病、肝指數異常及重症肌無力患者禁用。",
+        "herb_drug_interactions_en": "Additive hepatotoxicity with hepatotoxic drugs (methotrexate, azathioprine, acetaminophen, PTU — mechanistic/case-level hazard); theoretical potentiation of neuromuscular blockers / worsening of myasthenia gravis.",
+        "herb_drug_interactions_zh": "與肝毒性西藥具疊加肝損風險；理論上可能加重神經肌肉阻斷劑作用或惡化重症肌無力。",
+        "evidence_strength_and_limits_en": "Human hepatotoxicity/poisoning reports + extensive animal/in vitro toxicology of toosendanin; do NOT extrapolate in vitro antitumor claims to human cancer therapy.",
+        "evidence_strength_and_limits_zh": "具人體肝損／中毒病例與大量川楝素動物／體外毒理研究；體外抗腫瘤實驗不可外推至人體抗癌療效。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "34454086",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34454086/",
+          "title": "Toosendanin triggered hepatotoxicity in zebrafish via inflammation, autophagy, and apoptosis pathways.",
+          "journal": "Comp Biochem Physiol C Toxicol Pharmacol",
+          "year": "2021",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "38460807",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38460807/",
+          "title": "Toosendanin induces hepatotoxicity by restraining autophagy and lysosomal function through inhibiting STAT3/CTSC axis.",
+          "journal": "Toxicol Lett",
+          "year": "2024",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.bu_gu_zhi",
+      "name_zh": "補骨脂",
+      "name_en": "Psoralea Fruit",
+      "pinyin": "Bu Gu Zhi",
+      "existing_dosage_on_main": "{\r\n  \"一般建議\": \"6-10克\",\r\n  \"食療用量範圍\": \"6-12克\",\r\n  \"特殊說明\": \"外用適量，可製成酊劑或油膏用於白癜風；內服不宜過量，陰虛火旺者忌用\"\r\n}",
+      "existing_safety_flags_on_main": [
+        "liver_disease_review",
+        "pregnancy_review",
+        "heat_sign_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.si_shen_wan"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Cullen corylifolium (L.) Medik. [syn. Psoralea corylifolia L.] (Fabaceae) — ripe seed/fruit",
+        "botanical_origin_zh": "豆科植物補骨脂（Cullen corylifolium / Psoralea corylifolia）之乾燥成熟果實",
+        "paozhi_and_toxicity_en": "Contains psoralen, isopsoralen (furanocoumarins — strong PHOTOTOXICITY!), bavachin, and bakuchiol — WELL-DOCUMENTED HUMAN IDIOSYNCRATIC & DOSE-RELATED HEPATOTOXICITY (acute cholestatic/hepatocellular liver injury, including acute liver failure cases!). Salt-frying (Yan Bu Gu Zhi) is traditional for Kidney targeting but does NOT eliminate hepatotoxic/phototoxic compounds.",
+        "paozhi_and_toxicity_zh": "含補骨脂素／異補骨脂素（呋喃香豆素——強光毒性！）與補骨脂酚等，已有大量「人體藥物性肝損傷（DILI）與急性肝衰竭」通報！鹽炙為傳統炮製但「不能」消除肝毒與光毒成分。",
+        "pregnancy_lactation_safety_en": "AVOID in pregnancy and lactation (hepatotoxicity, furanocoumarin phototoxicity/mutagenicity signals, and estrogenic/phytoestrogenic activity).",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期忌用（具肝毒性、光毒及類雌激素活性）。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in chronic liver disease or unexplained LFT elevation; stop immediately for jaundice, dark urine, fatigue, or RUQ pain.",
+        "hepatic_renal_considerations_zh": "慢性肝病或肝功能異常者禁用；見黃疸、茶色尿或右上腹痛立即停藥驗肝功能。",
+        "herb_drug_interactions_en": "Additive phototoxicity with photosensitizing drugs (amiodarone, doxycycline, ciprofloxacin, hydrochlorothiazide, methotrexate); additive hepatotoxicity with hepatotoxic drugs (statins, methotrexate, acetaminophen, PTU); preclinical estrogenic signals warrant caution in ER-positive breast cancer/tamoxifen.",
+        "herb_drug_interactions_zh": "與光敏西藥（amiodarone、doxycycline、ciprofloxacin、HCTZ）疊加嚴重光毒曬傷；與肝毒性藥疊加肝損；具類雌激素實驗訊號，雌激素受體陽性乳癌／服 tamoxifen 者慎用。",
+        "evidence_strength_and_limits_en": "Strong human pharmacovigilance/case-series evidence of DILI (China NMPA / LiverTox / PubMed); animal osteoprotective studies are NOT proof of human fracture prevention vs bisphosphonates.",
+        "evidence_strength_and_limits_zh": "具明確人體藥物警戒與肝損病例證據；動物抗骨鬆研究不可等同人體預防骨折療效。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "41187649",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41187649/",
+          "title": "PPAR&#x3b1; activation attenuates neobavaisoflavone-induced hepatotoxicity by modulating metabolic disorder and oxidative stress.",
+          "journal": "Phytomedicine",
+          "year": "2025",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "31758650",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31758650/",
+          "title": "Clinicopathological features of Bu Gu Zhi-induced liver injury, a long-term follow-up cohort study.",
+          "journal": "Liver Int",
+          "year": "2020",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.wu_zhu_yu",
+      "name_zh": "吳茱萸",
+      "name_en": "Evodia Fruit",
+      "pinyin": "Wu Zhu Yu",
+      "existing_dosage_on_main": "{\"一般建議\":\"1-3克\",\"特殊說明\":\"入湯劑常規煎煮即可；陰虛火旺者忌用\"}",
+      "existing_safety_flags_on_main": [
+        "pregnancy_review",
+        "toxicity_review",
+        "dose_preparation_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.wu_zhu_yu_tang",
+        "formula.si_shen_wan",
+        "formula.wen_jing_tang",
+        "formula.zuo_jin_wan"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Tetradium ruticarpum (A.Juss.) T.G.Hartley [syn. Evodia rutaecarpa] (Rutaceae) — nearly ripe fruit",
+        "botanical_origin_zh": "芸香科植物吳茱萸（Tetradium ruticarpum）之乾燥近成熟果實",
+        "paozhi_and_toxicity_en": "Contains evodiamine, rutaecarpine, and volatile oils — toxic in high/prolonged doses causing hepatotoxicity, GI irritation, CNS excitation/visual disturbances. Traditional processing with licorice decoction (Zhi Wu Zhu Yu) moderates acridity; strictly observe low clinical dose (1.5–4.5 g).",
+        "paozhi_and_toxicity_zh": "含吳茱萸鹼、吳茱萸次鹼與揮發油，大劑量或久服可致肝毒性、腸胃刺激與中樞視覺異常。甘草湯製吳茱萸可緩和辛烈，臨床須嚴守小劑量（1.5–4.5 g）。",
+        "pregnancy_lactation_safety_en": "AVOID in pregnancy (hot acrid nature, uterine-stimulant preclinical signals, and hepatotoxicity caution).",
+        "pregnancy_lactation_safety_zh": "孕期忌用（大熱辛烈、具動物子宮刺激訊號與肝毒風險）。",
+        "hepatic_renal_considerations_en": "Avoid in pre-existing liver impairment or Yin-deficiency internal heat; monitor LFTs if chronic use.",
+        "hepatic_renal_considerations_zh": "肝功能不全或陰虛有熱者忌用。",
+        "herb_drug_interactions_en": "Rutaecarpine induces CYP1A2 and modulates CYP3A4 in preclinical models (theoretical lowered levels of theophylline, caffeine, clozapine, warfarin — human PK confirmation limited); additive hepatotoxicity caution.",
+        "herb_drug_interactions_zh": "吳茱萸次鹼於實驗模型具誘導 CYP1A2 與調控 CYP3A4 作用（理論影響 theophylline、clozapine、warfarin 濃度——人體藥動學尚待確認）。",
+        "evidence_strength_and_limits_en": "Preclinical/animal hepatotoxicity and CYP modulation studies + human safety monographs; experimental evodiamine antitumor findings are purely preclinical.",
+        "evidence_strength_and_limits_zh": "動物／細胞肝毒與 CYP 研究及傳統安全規範；抗腫瘤研究屬純臨床前實驗，不可外推人體。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "40865345",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40865345/",
+          "title": "Co-administration of berberine and evodiamine: Mitigating evodiamine-induced hepatotoxicity and potentiating colitis treatment.",
+          "journal": "Phytomedicine",
+          "year": "2025",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "30472402",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30472402/",
+          "title": "Genus Tetradium L.: A comprehensive review on traditional uses, phytochemistry, and pharmacological activities.",
+          "journal": "J Ethnopharmacol",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.tian_nan_xing",
+      "name_zh": "天南星",
+      "name_en": "Jack-in-the-Pulpit Root",
+      "pinyin": "Tian Nan Xing",
+      "existing_dosage_on_main": "{\"一般建議\":\"3-9克\",\"特殊說明\":\"內服需炮製（制天南星）；孕婦禁用；生品外用\"}",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review",
+        "dose_preparation_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.qing_qi_hua_tan_wan",
+        "formula.xiao_huo_luo_dan"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Arisaema erubescens (Wall.) Schott / A. heterophyllum / A. amurense (Araceae) — dried tuber",
+        "botanical_origin_zh": "天南星科植物天南星（Arisaema erubescens 等）之乾燥塊莖",
+        "paozhi_and_toxicity_en": "RAW TUBER IS SEVERELY TOXIC (calcium oxalate needle raphides + toxic lectins/saponins -> intense oral/pharyngeal burning, tongue swelling, airway edema, aphonia, and CNS neurotoxicity!). Internal use STRICTLY requires processed Zhi Nan Xing (ginger/alum-processed) or Dan Nan Xing (ox-bile fermented), thorough decoction, and small doses (3–9 g processed).",
+        "paozhi_and_toxicity_zh": "「生品劇毒」（含草酸鈣針晶與毒性凝集素，誤服致口腔咽喉劇痛水腫、失聲甚至窒息與神經毒性！）。內服「必須」使用炮製「製南星」或「膽南星」並久煎（3–9 g），生品限外用且防皮膚灼傷。",
+        "pregnancy_lactation_safety_en": "ABSOLUTELY CONTRAINDICATED in pregnancy (teratogenic/abortifacient toxicity signals and harsh drying nature).",
+        "pregnancy_lactation_safety_zh": "孕婦絕對禁用（具生殖毒性與峻烈燥散性）。",
+        "hepatic_renal_considerations_en": "Avoid raw form completely; use processed form cautiously in hepatic/renal impairment and Yin-deficiency dryness.",
+        "hepatic_renal_considerations_zh": "嚴禁生用；肝腎不全及陰虛燥痰者慎用／忌用。",
+        "herb_drug_interactions_en": "Theoretical additive CNS sedation with opioids/benzodiazepines/barbiturates; verify processed identity (never raw!).",
+        "herb_drug_interactions_zh": "理論上與中樞鎮靜西藥具加乘嗜睡風險；處方核對必為炮製品。",
+        "evidence_strength_and_limits_en": "Human raw-Arisaema poisoning reports + established mucosal/raphide toxicology; modern anti-seizure human RCT evidence is lacking vs standard antiepileptic drugs.",
+        "evidence_strength_and_limits_zh": "具人體生品中毒病例與明確針晶毒理；現代抗癲癇療效不可取代標準西醫抗癲癇藥。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "31160845",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31160845/",
+          "title": "Poisoning due to Arisaema triphyllum Ingestion.",
+          "journal": "Indian J Crit Care Med",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "25690982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25690982/",
+          "title": "The alum-processing mechanism attenuating toxicity of Araceae Pinellia ternata and Pinellia pedatisecta.",
+          "journal": "Arch Pharm Res",
+          "year": "2015",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.xing_ren",
+      "name_zh": "杏仁",
+      "name_en": "Apricot Kernel",
+      "pinyin": "Xing Ren",
+      "existing_dosage_on_main": "{\"一般建議\":\"\\n\\n內服：煎湯，3-10g；或入丸、散。外用：搗敷。\\n\\n\",\"特殊說明\":\"\"}",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.ma_huang_tang",
+        "formula.sang_ju_yin",
+        "formula.jing_fang_bai_du_san",
+        "formula.ma_zi_ren_wan",
+        "formula.san_ren_tang",
+        "formula.qing_qi_hua_tan_wan",
+        "formula.sang_xing_tang",
+        "formula.ding_chuan_tang",
+        "formula.ma_xing_shi_gan_tang",
+        "formula.qing_zao_jiu_fei_tang",
+        "formula.xing_su_san",
+        "formula.da_qing_long_tang"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Prunus armeniaca L. (Rosaceae) — dried ripe bitter apricot seed (Ku Xing Ren)",
+        "botanical_origin_zh": "薔薇科植物山杏／杏（Prunus armeniaca）之乾燥成熟苦種子（苦杏仁）",
+        "paozhi_and_toxicity_en": "Contains cyanogenic glycoside AMYGDALIN (2–4%), hydrolyzed by beta-glucosidase (emulsin) to HYDROGEN CYANIDE (HCN -> cytochrome c oxidase inhibition -> lactic acidosis, seizures, coma, fatal cardiac/respiratory arrest!). Boiling/blanching (Chan Xing Ren) inactivates plant emulsin, though gut flora can STILL release cyanide in overdose! Strictly limit adult decoction dose (3–9 g), NEVER consume raw/crushed kernels, and NEVER give large doses to infants/children!",
+        "paozhi_and_toxicity_zh": "含氰苷「苦杏仁苷（amygdalin）」，經酵素與腸道菌分解產生「劇毒氫氰酸（HCN）」，阻斷細胞色素氧化酶致乳酸性酸中毒、抽搐、昏迷與致命呼吸循環衰竭！燀製煮沸可破壞植物酶，但過量仍可經腸菌釋毒！成人嚴守 3–9 g 煎服，嚴禁生食，嬰幼兒極易致死中毒！",
+        "pregnancy_lactation_safety_en": "Use with strict caution/avoid high doses in pregnancy and avoid in infants/young children (cyanide toxicity hazard!).",
+        "pregnancy_lactation_safety_zh": "孕期慎用且禁大劑量，嬰幼兒極高致死風險應避免使用。",
+        "hepatic_renal_considerations_en": "Do NOT use raw or concentrated \"amygdalin / laetrile / vitamin B17\" cancer supplements (FDA-banned, no clinical anticancer benefit, documented fatal cyanide poisonings!).",
+        "hepatic_renal_considerations_zh": "嚴禁服用未核准「苦杏仁苷／維生素 B17」抗癌偏方（FDA 禁令，無抗癌實證且多起致命氰化物中毒！）。",
+        "herb_drug_interactions_en": "High-dose vitamin C may accelerate in vivo cyanide release from amygdalin (human toxicity case reports!); avoid additive sedative/respiratory depressants in toxic doses.",
+        "herb_drug_interactions_zh": "高劑量維生素 C 病例報告顯示可能加速苦杏仁苷體內釋放氰化物增劇毒性！",
+        "evidence_strength_and_limits_en": "Definitive human cyanide poisoning cases & Cochrane systematic review confirming amygdalin/laetrile has ZERO proven anticancer benefit with severe toxicity risk.",
+        "evidence_strength_and_limits_zh": "具確鑿人體氰化物中毒案例，且 Cochrane 系統綜述確認苦杏仁苷對癌症零臨床效益並具嚴重中毒風險。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "31610669",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31610669/",
+          "title": "Can Amygdalin Provide any Benefit in Integrative Anticancer Treatment?",
+          "journal": "Klin Onkol",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "29486614",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29486614/",
+          "title": "Molecular mechanism of amygdalin action in vitro: review of the latest research.",
+          "journal": "Immunopharmacol Immunotoxicol",
+          "year": "2018",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.bai_guo",
+      "name_zh": "白果",
+      "name_en": "Ginkgo Nut",
+      "pinyin": "Bai Guo",
+      "existing_dosage_on_main": {
+        "standard": "6–10g（課件）/ 3–10g（AD）",
+        "granules": "依產品標示；白果有小毒，不得用顆粒換算自行加量。",
+        "notes": "課件列 6–10g；AD 列 3–10g、tincture 2–4ml。生用較有毒，課件註未炮製者一般不用。"
+      },
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "exterior_pathogen_review",
+        "excess_pattern_contraindication",
+        "pregnancy_review",
+        "legacy_alias_record_exists"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.ding_chuan_tang",
+        "formula.jiu_xian_san"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Ginkgo biloba L. (Ginkgoaceae) — dried ripe SEED (distinct from standardized leaf extract EGb 761!)",
+        "botanical_origin_zh": "銀杏科植物銀杏（Ginkgo biloba）之乾燥成熟「種子」（與標準化銀杏葉萃取物 EGb 761 截然不同！）",
+        "paozhi_and_toxicity_en": "Contains 4'-O-METHYLPYRIDOXINE (MPN, ginkgotoxin — vitamin B6 antagonist impairing GABA synthesis!) -> acute TONIC-CLONIC SEIZURES, vomiting, and death when eaten raw or in excess (ESPECIALLY IN CHILDREN — even 7–15 seeds can cause status epilepticus in young children!). Must remove shell/embryo core, cook thoroughly, strictly limit adult dose (4.5–9 g), and avoid in young children!",
+        "paozhi_and_toxicity_zh": "含「銀杏毒素（4'-O-methylpyridoxine，維生素 B6 拮抗劑，抑制 GABA 合成）」——生食或過量誘發急性強直陣攣「癲癇抽搐」、嘔吐甚或致死（兒童極度易感，僅 7–15 顆即曾致癲癇重積！）。必去殼去芯熟用並嚴守成人 4.5–9 g，幼兒禁用！",
+        "pregnancy_lactation_safety_en": "Avoid raw or high-dose seeds in pregnancy/lactation; keep completely away from infants and toddlers.",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期忌生食或過量，嚴禁嬰幼兒食用。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in patients with epilepsy / low seizure threshold (ginkgotoxin directly antagonizes pyridoxal-5'-phosphate / GABA!).",
+        "hepatic_renal_considerations_zh": "癲癇或低癲癇閾值患者禁用（直接拮抗維生素 B6 與 GABA！）。",
+        "herb_drug_interactions_en": "Antagonizes antiseizure medications (levetiracetam, phenytoin, valproate, carbamazepine — lowers seizure threshold via B6 antagonism!); avoid combining with drugs lowering seizure threshold (bupropion, tramadol, isoniazid — isoniazid ALSO depletes B6!). Note: antiplatelet ginkgolides are mainly in LEAF extract, not seed.",
+        "herb_drug_interactions_zh": "拮抗抗癲癇藥效（降低癲癇閾值）；忌併 bupropion、tramadol 與同耗 B6 之 isoniazid！（註：銀杏毒素中毒解毒劑為靜脈維生素 B6）。",
+        "evidence_strength_and_limits_en": "Well-documented human pediatric and adult poisoning series (Japan/China/Korea emergency literature) with confirmed biochemical mechanism (vitamin B6 / pyridoxine rescue).",
+        "evidence_strength_and_limits_zh": "具大量東亞急診人體中毒系列報告與確證生化機轉（急診以維生素 B6 解毒）。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "33530619",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33530619/",
+          "title": "4'-O-methylpyridoxine: Preparation from Ginkgo biloba Seeds and Cytotoxicity in GES-1 Cells.",
+          "journal": "Toxins (Basel)",
+          "year": "2021",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "32869870",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32869870/",
+          "title": "Efficient removal of ginkgotoxin from Ginkgo biloba seed powder by combining endogenous enzymatic hydrolysis with resin adsorption.",
+          "journal": "J Sci Food Agric",
+          "year": "2021",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.wu_gong",
+      "name_zh": "蜈蚣",
+      "name_en": "Centipede",
+      "pinyin": "Wu Gong",
+      "existing_dosage_on_main": {
+        "standard_daily_g": "課件 1–3g 煎服；AD decoction 1–4g。",
+        "powder": "課件/AD powder 0.6–1g；AD 尾部 0.6–1g；tincture 0.5–1ml。",
+        "source_note_zh": "主顯示採課件 1–3g；AD 較寬 1–4g 作來源差異。"
+      },
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_caution",
+        "liver_function_risk",
+        "dose_preparation_review",
+        "pediatric_review",
+        "skin_irritation_review"
+      ],
+      "affected_canonical_formula_ids": [],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Scolopendra subspinipes mutilans L. Koch (Scolopendridae) — dried whole centipede",
+        "botanical_origin_zh": "蜈蚣科動物少棘巨蜈蚣（Scolopendra subspinipes mutilans）之乾燥體",
+        "paozhi_and_toxicity_en": "Toxic animal medicinal containing venom-like hemolytic proteins, histamine-like amines, and neurotoxic peptides -> overdose or sensitivity causes hemolysis, acute kidney injury/hemoglobinuria, hepatotoxicity, GI bleeding, and severe anaphylaxis. Remove head/legs/tail traditionally, roast lightly, strictly observe small dose (1–3 g decoction; 0.6–1 g powder).",
+        "paozhi_and_toxicity_zh": "有毒動物藥，含溶血性蛋白、類組織胺物質與神經毒肽；過量或敏感者可致溶血、急性腎損傷、肝損、消化道出血與嚴重過敏休克。傳統去頭足微炙，嚴守極小劑量（煎服 1–3 g、研末 0.6–1 g）。",
+        "pregnancy_lactation_safety_en": "ABSOLUTELY CONTRAINDICATED in pregnancy and lactation (abortifacient, hemolytic, and toxic).",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期絕對禁用（毒性、溶血與流產風險）。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in renal disease, hepatic impairment, bleeding disorders, or severe arthropod/venom allergies.",
+        "hepatic_renal_considerations_zh": "腎病、肝病、出血傾向及重度節肢動物過敏者禁用。",
+        "herb_drug_interactions_en": "Additive bleeding/hemolysis caution with anticoagulants (warfarin, DOACs) and antiplatelets; additive nephrotoxicity with NSAIDs/aminoglycosides (case/mechanistic caution).",
+        "herb_drug_interactions_zh": "併用抗凝／抗血小板藥具出血風險；併用腎毒性西藥增急性腎損風險。",
+        "evidence_strength_and_limits_en": "Human poisoning/AKI/anaphylaxis case reports + pharmacopoeial toxicity classification; human RCT data for stroke/epilepsy are insufficient to replace standard neurology care.",
+        "evidence_strength_and_limits_zh": "具人體中毒／急性腎損／過敏病例與藥典有毒分級；不可取代神經科標準中風／癲癇治療。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "28411932",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28411932/",
+          "title": "Arthropod Envenomation in North America.",
+          "journal": "Emerg Med Clin North Am",
+          "year": "2017",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "34795699",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34795699/",
+          "title": "Anti-inflammatory activities of arthropod peptides: a systematic review.",
+          "journal": "J Venom Anim Toxins Incl Trop Dis",
+          "year": "2021",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.quan_xie",
+      "name_zh": "全蠍",
+      "name_en": "Scorpion",
+      "pinyin": "Quan Xie",
+      "existing_dosage_on_main": "{\"一般建議\":\"內服煎湯，常用劑量為3-6克。研末吞服，每次0.6-1克。\",\"特殊說明\":\"用量過大可能導致中毒，具體用量應根據個人病情、體質及醫生處方嚴格執行。\"}",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review",
+        "not_for_self_treatment",
+        "urgent_red_flag_review",
+        "dose_preparation_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.qian_zheng_san"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Buthus martensii Karsch [Mesobuthus martensii] (Buthidae) — dried whole scorpion",
+        "botanical_origin_zh": "鉗蠍科動物東亞鉗蠍（Buthus martensii）之乾燥體",
+        "paozhi_and_toxicity_en": "Toxic animal medicinal containing scorpion neurotoxic peptides (BmK Na+/K+ channel modulators) -> overdose causes dizziness, numbness, arrhythmias, dyspnea, hepatorenal stress, and allergic reactions. Note high salt content in salt-processed preparations (hypertension/CHF/CKD caution!). Strict dose 3–6 g decoction (0.6–1 g powder).",
+        "paozhi_and_toxicity_zh": "有毒動物藥，含蠍毒神經肽（作用於鈉鉀離子通道），過量致頭暈麻木、心律不整、呼吸抑制與過敏。另須留意鹽製全蠍高鈉負荷（高血壓／心衰／腎病慎用！），嚴守劑量（煎 3–6 g、研末 0.6–1 g）。",
+        "pregnancy_lactation_safety_en": "CONTRAINDICATED in pregnancy and lactation.",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期禁用。",
+        "hepatic_renal_considerations_en": "Avoid in uncontrolled hypertension/heart failure (salt load if salted), renal/hepatic impairment, and severe venom/shellfish/arthropod allergy.",
+        "hepatic_renal_considerations_zh": "高血壓心衰（鹽製品高鈉）、肝腎不全及嚴重過敏者慎用或禁用。",
+        "herb_drug_interactions_en": "Theoretical CNS/cardiac channel interactions with antiarrhythmics or antiepileptics (preclinical peptide data — human PK limited); never substitute for antiseizure therapy.",
+        "herb_drug_interactions_zh": "理論上蠍毒離子通道肽具神經與心臟交互顧慮，絕不可取代處方抗癲癇藥。",
+        "evidence_strength_and_limits_en": "Pharmacopoeial toxic herb monograph + extensive preclinical peptide pharmacology (channel modulation in vitro/animals does NOT equal proven clinical antiepileptic efficacy in humans).",
+        "evidence_strength_and_limits_zh": "藥典有毒分級與大量體外／動物離子通道研究（不可將臨床前結果等同人體抗癲癇療效）。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "28986244",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28986244/",
+          "title": "Expression of recombinant &#x3b1;-toxin BmKM9 from scorpion Buthus martensii Karsch and its functional characterization on sodium channels.",
+          "journal": "Peptides",
+          "year": "2018",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "39453213",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39453213/",
+          "title": "Optimizing Scorpion Toxin Processing through Artificial Intelligence.",
+          "journal": "Toxins (Basel)",
+          "year": "2024",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.shan_dou_gen",
+      "name_zh": "山豆根",
+      "name_en": "Sophorae Tonkinensis Radix et Rhizoma",
+      "pinyin": "Shan Dou Gen",
+      "existing_dosage_on_main": null,
+      "existing_safety_flags_on_main": [],
+      "affected_canonical_formula_ids": [],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Sophora tonkinensis Gagnep. (Fabaceae) — dried root and rhizome (distinct from Bei Dou Gen Menispermum dauricum!)",
+        "botanical_origin_zh": "豆科植物越南槐（Sophora tonkinensis）之乾燥根及根莖（嚴格區別於防己科北豆根！）",
+        "paozhi_and_toxicity_en": "NARROW THERAPEUTIC INDEX TOXIC HERB containing quinolizidine alkaloids (matrine, oxymatrine, cytisine) -> doses >9–10 g frequently cause severe acute poisoning (nausea/vomiting, vertigo, ataxia, tremor, respiratory depression, hepatotoxicity, and cardiac arrhythmia!). Strict adult max 3–6 g short-term only.",
+        "paozhi_and_toxicity_zh": "治療窗極窄之有毒藥材，含苦參鹼、氧化苦參鹼與金雀花鹼等生物鹼——劑量逾 9–10 g 極易引發急性中毒（劇烈吐瀉、眩暈、步態不穩、抽搐、呼吸抑制、肝損與心律不整！）。嚴限短期 3–6 g。",
+        "pregnancy_lactation_safety_en": "CONTRAINDICATED in pregnancy and lactation (neurotoxic/teratogenic alkaloid hazard).",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期禁用（生物鹼神經與生殖毒性）。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in liver disease, cardiac arrhythmia, and Spleen-Stomach cold deficiency.",
+        "hepatic_renal_considerations_zh": "肝病、心律不整及脾胃虛寒者禁用。",
+        "herb_drug_interactions_en": "Additive CNS/respiratory depression with opioids/sedatives; additive hepatotoxicity; avoid confusion with Bei Dou Gen (different plant/alkaloid profile!).",
+        "herb_drug_interactions_zh": "與中樞抑制藥疊加呼吸抑制風險；嚴禁與北豆根混用或超量代用。",
+        "evidence_strength_and_limits_en": "Numerous human acute poisoning case series in Chinese pharmacovigilance literature + animal neurotoxicity/hepatotoxicity confirmation.",
+        "evidence_strength_and_limits_zh": "具大量人體急性中毒病例報告與動物神經／肝毒確認。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "30906440",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30906440/",
+          "title": "Oxymatrine and its metabolite matrine contribute to the hepatotoxicity induced by radix Sophorae tonkinensis in mice.",
+          "journal": "Exp Ther Med",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "32717422",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32717422/",
+          "title": "Matrine induces toxicity in mouse liver cells through an ROS-dependent mechanism.",
+          "journal": "Res Vet Sci",
+          "year": "2020",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.ba_dou",
+      "name_zh": "巴豆",
+      "name_en": "Croton Seed",
+      "pinyin": "Ba Dou",
+      "existing_dosage_on_main": {
+        "standard_daily_g": "巴豆霜入丸散 0.1–0.3g；不可入湯煎（Chenoweth/CloudTCM/AD）",
+        "topical_g": "外用適量；AD 表列 topical 3–9g",
+        "maximum_duration_note_zh": "課件明列限 1–2 劑；非連續常服藥。",
+        "source_note_zh": "CloudTCM 記生巴豆 0.5–1g 可致死；本卡主顯示僅限炮製巴豆霜入丸散小劑量。AD 另列去油品特殊重複給藥資料，保留為來源差異，不作一般建議。"
+      },
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_caution",
+        "lactation_review",
+        "dose_preparation_review",
+        "medication_review",
+        "skin_irritation_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.tian_tai_wu_yao_san"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Croton tiglium L. (Euphorbiaceae) — dried ripe seed (processed defatted Ba Dou Shuang ONLY!)",
+        "botanical_origin_zh": "大戟科植物巴豆（Croton tiglium）之乾燥成熟果實（內服僅限去油製「巴豆霜」！）",
+        "paozhi_and_toxicity_en": "EXTREMELY TOXIC (NCBAHM Appendix D toxic/restricted list!): raw croton oil contains phorbol esters (12-O-tetradecanoylphorbol-13-acetate / TPA — potent tumor promoter and severe vesicant!) + toxic toxalbumin crotin -> severe hemorrhagic gastroenteritis, dehydration shock, hemolysis, acute kidney failure, and death (as little as 0.5–1 mL oil or a few raw seeds can be fatal!). Traditional defatting (Ba Dou Shuang, 0.1–0.3 g in pills ONLY — NEVER decocted, NEVER with hot drinks, NEVER with Qian Niu Zi [Shi Jiu Wei]!). Rarely justified in modern outpatient Western clinic practice.",
+        "paozhi_and_toxicity_zh": "極毒藥材（NCBAHM 附錄 D 管制／有毒清單！）：含巴豆油佛波酯（強促癌物與發泡劇毒！）及巴豆毒蛋白，誤服致出血性胃腸炎、休克、溶血、急性腎衰致死！傳統去油製「巴豆霜」僅極微量入丸散（0.1–0.3 g），嚴禁入湯煎煮、忌熱湯熱粥、十九畏牽牛子；現代門診幾乎無安全使用正當性。",
+        "pregnancy_lactation_safety_en": "ABSOLUTELY CONTRAINDICATED in pregnancy, lactation, children, elderly, and debilitated patients.",
+        "pregnancy_lactation_safety_zh": "孕婦、哺乳期、兒童、高齡與體虛者絕對禁用。",
+        "hepatic_renal_considerations_en": "ABSOLUTELY CONTRAINDICATED in GI ulcer/IBD/bowel obstruction, CKD, heart disease, or electrolyte instability.",
+        "hepatic_renal_considerations_zh": "腸胃潰瘍／IBD／腸阻塞、腎病、心臟病與電解質不穩者絕對禁用。",
+        "herb_drug_interactions_en": "Severe electrolyte/hypokalemia shock hazard with digoxin, diuretics, antiarrhythmics, and corticosteroids; blocks absorption of all oral drugs; classical Shi Jiu Wei incompatibility with Qian Niu Zi.",
+        "herb_drug_interactions_zh": "峻瀉致電解質驟失與 digoxin／利尿劑／抗心律不整藥具致命交互；十九畏牽牛子。",
+        "evidence_strength_and_limits_en": "Established human lethal toxicology + well-characterized phorbol-ester carcinogenic/vesicant biochemistry; unsafe for routine modern clinical prescribing.",
+        "evidence_strength_and_limits_zh": "確鑿人體致命毒理與佛波酯促癌發泡機轉，現代門診不宜常規處方。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "28374632",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28374632/",
+          "title": "Phorbol ester-type diterpenoids from the twigs and leaves of Croton tiglium.",
+          "journal": "J Asian Nat Prod Res",
+          "year": "2017",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "25819096",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25819096/",
+          "title": "Five new phorbol esters with cytotoxic and selective anti-inflammatory activities from Croton tiglium.",
+          "journal": "Bioorg Med Chem Lett",
+          "year": "2015",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.gan_sui",
+      "name_zh": "甘遂",
+      "name_en": "Kansui Root",
+      "pinyin": "Gan Sui",
+      "existing_dosage_on_main": "{\"一般建議\":\"0.5-1.5克\",\"特殊說明\":\"必須醋制後使用；入丸散劑，不入湯劑；孕婦禁用；體虛者禁用\"}",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review",
+        "not_for_self_treatment",
+        "dehydration_electrolyte_review",
+        "dose_preparation_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.da_xian_xiong_tang"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Euphorbia kansui T.N.Liou ex S.B.Ho (Euphorbiaceae) — dried root tuber",
+        "botanical_origin_zh": "大戟科植物甘遂（Euphorbia kansui）之乾燥塊根",
+        "paozhi_and_toxicity_en": "HIGHLY TOXIC harsh cathartic containing diterpenoid ingenol/jatrophane esters -> severe violent watery diarrhea, abdominal colic, dehydration, electrolyte collapse, and hepatorenal toxicity. Vinegar-frying (Cu Gan Sui) reduces mucosal toxicity; active resin is poorly water-soluble so traditionally given ONLY in tiny pill/powder doses (0.5–1.5 g). CLASSICAL EIGHTEEN INCOMPATIBILITIES (Shi Ba Fan) WITH GAN CAO (licorice — preclinical/experimental studies show Gan Cao co-administration increases solubilization and cardiac/hepatic/renal toxicity!).",
+        "paozhi_and_toxicity_zh": "劇毒峻下逐水藥，含大戟二萜酯，致劇烈水瀉、脫水休克與肝腎毒性。醋炙（醋甘遂）降毒，有效成分難溶於水故傳統僅入丸散（0.5–1.5 g）。十八反「反甘草」（實驗研究顯示併用甘草會促進毒性成分溶出並加重心肝腎毒！）。",
+        "pregnancy_lactation_safety_en": "ABSOLUTELY CONTRAINDICATED in pregnancy, lactation, and debilitated patients.",
+        "pregnancy_lactation_safety_zh": "孕婦、哺乳期與體虛者絕對禁用。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in CKD, CHF/decompensated ascites without hospital monitoring, GI ulcer/obstruction, and electrolyte disorders.",
+        "hepatic_renal_considerations_zh": "腎病、心衰腹水（須西醫住院利尿監測）、腸胃潰瘍與電解質異常者禁用。",
+        "herb_drug_interactions_en": "Classical Shi Ba Fan incompatibility with Gan Cao (licorice); severe hypokalemia/dehydration risk with loop/thiazide diuretics, digoxin, lithium (precipitates lithium toxicity!), and QT-prolonging drugs.",
+        "herb_drug_interactions_zh": "十八反甘草；併用利尿劑、digoxin、鋰鹽（脫水誘發急性鋰中毒！）與延長 QT 藥具極高危風險。",
+        "evidence_strength_and_limits_en": "Human toxicity reports + experimental Shi Ba Fan Gan Sui–Gan Cao toxicology; modern severe edema/ascites requires biomedical diuretic and electrolyte management.",
+        "evidence_strength_and_limits_zh": "具人體毒理與十八反實驗毒理支持；現代重度水腫腹水必由西醫規範利尿與電解質監控。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "31132752",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31132752/",
+          "title": "Hepatotoxicity evaluation of Euphorbia kansui on zebrafish larvae in vivo.",
+          "journal": "Phytomedicine",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "27080940",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27080940/",
+          "title": "The Chemical and Biological Properties of Euphorbia kansui.",
+          "journal": "Am J Chin Med",
+          "year": "2016",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.zhu_sha",
+      "name_zh": "硃砂",
+      "name_en": "Cinnabar",
+      "pinyin": "zhu sha",
+      "existing_dosage_on_main": "內服 0.1–0.5g，只入丸散，不入湯劑。",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review",
+        "not_for_self_treatment",
+        "dose_preparation_review",
+        "heavy_metal_quality_review",
+        "medication_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.an_gong_niu_huang_wan",
+        "formula.zi_xue_dan",
+        "formula.su_he_xiang_wan",
+        "formula.zhu_sha_an_shen_wan",
+        "formula.ci_zhu_wan"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Cinnabaris — natural mineral MERCURIC SULFIDE (HgS)",
+        "botanical_origin_zh": "硫化物類礦物辰砂族辰砂（主含硫化汞 HgS）",
+        "paozhi_and_toxicity_en": "HEAVY METAL MERCURY HAZARD (NCBAHM Appendix D & US FDA restricted/prohibited in dietary supplements!): Although crystalline HgS has lower GI absorption than methylmercury, chronic/excess use or trace soluble mercury salts cause cumulative NEPHROTOXICITY (proximal tubular injury), NEUROTOXICITY (tremor, erethism, ataxia, cognitive decline), and hepatotoxicity. NEVER HEAT OR DECOCT (>300°C releases lethal elemental mercury vapor!). Even traditional water-levigation (Shui Fei) does NOT make mercury safe for modern US outpatient practice -> AVOID / substitute non-toxic Shen-calming herbs!",
+        "paozhi_and_toxicity_zh": "重金屬「汞」劇毒礦物（NCBAHM 附錄 D 與美國 FDA 嚴格禁止／限制！）：長期或過量使用致累積性腎小管損傷、神經毒性（顫抖、共濟失調、認知退化）與肝損。「嚴禁火煅與入湯煎煮」（高溫釋出劇毒汞蒸氣！）。即使水飛仍具重金屬蓄積風險，現代臨床應全面停用並以安全安神藥材替代！",
+        "pregnancy_lactation_safety_en": "ABSOLUTELY CONTRAINDICATED in pregnancy, lactation, infants, and children (mercury crosses placenta and breast milk -> irreversible fetal neurodevelopmental damage!).",
+        "pregnancy_lactation_safety_zh": "孕婦、哺乳期與兒童絕對禁用（汞穿透胎盤與乳汁致胎兒不可逆神經發育損傷！）。",
+        "hepatic_renal_considerations_en": "ABSOLUTELY CONTRAINDICATED in renal or hepatic impairment; check patent pills (e.g., Zhu Sha An Shen Wan, Tian Wang Bu Xin Dan, An Gong Niu Huang Wan) to verify strict mercury-free manufacturing!",
+        "hepatic_renal_considerations_zh": "肝腎疾病絕對禁用；選購成藥（硃砂安神丸、天王補心丹等）務必核驗「不含硃砂／重金屬合格檢驗」！",
+        "herb_drug_interactions_en": "NEVER combine with bromide/iodide-containing drugs (forms highly soluble, intensely toxic mercuric bromide/iodide -> severe hemorrhagic colitis & acute renal failure!); additive nephrotoxicity with NSAIDs/aminoglycosides/lithium.",
+        "herb_drug_interactions_zh": "嚴禁與含溴化物／碘化物西藥併用（於腸道生成極易吸收之劇毒溴化汞／碘化汞致血性結腸炎與急性腎衰竭！）。",
+        "evidence_strength_and_limits_en": "Conclusive human heavy-metal mercury toxicology and international regulatory bans (US FDA, EU, UK MHRA, Canada Health); zero justification for clinical use when safe alternatives exist.",
+        "evidence_strength_and_limits_zh": "具確鑿人體重金屬汞毒理與美、歐、英、加等國嚴格法規禁令，現代臨床無使用理由。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "31431119",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31431119/",
+          "title": "New insights and rethinking of cinnabar for chemical and its pharmacological dynamics.",
+          "journal": "Bioengineered",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "28864167",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28864167/",
+          "title": "A review of cinnabar (HgS) and/or realgar (As4S4)-containing traditional medicines.",
+          "journal": "J Ethnopharmacol",
+          "year": "2018",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.xiong_huang",
+      "name_zh": "雄黃",
+      "name_en": "Realgar",
+      "pinyin": "xiong huang",
+      "existing_dosage_on_main": "內服 0.05–0.1g，入丸散用；外用適量。",
+      "existing_safety_flags_on_main": [
+        "toxicity_review",
+        "pregnancy_review",
+        "not_for_self_treatment",
+        "dose_preparation_review",
+        "heavy_metal_quality_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.an_gong_niu_huang_wan",
+        "formula.zhi_bao_dan"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Realgar — natural mineral ARSENIC DISULFIDE (As2S2 / As4S4)",
+        "botanical_origin_zh": "硫化物類礦物雄黃族雄黃（主含二硫化二砷 As2S2）",
+        "paozhi_and_toxicity_en": "HEAVY METAL ARSENIC HAZARD & HUMAN CARCINOGEN (NCBAHM Appendix D & US FDA prohibited in supplements!): Contains inorganic arsenic -> chronic skin hyperkeratosis/cancer, lung/bladder cancer, peripheral neuropathy, pancytopenia, QT prolongation/torsades de pointes, and hepatorenal failure. NEVER HEAT OR FIRE-PROCESS (oxidizes immediately into LETHAL ARSENIC TRIOXIDE As2O3 — Pi Shuang!). Strictly AVOID in modern outpatient TCM practice!",
+        "paozhi_and_toxicity_zh": "重金屬「砷」劇毒與一級人類致癌物（NCBAHM 附錄 D 與美國 FDA 禁用！）：可致皮膚／肺／膀胱癌、周邊神經病變、全血球低下、QT 延長心律不整與肝腎衰竭。「絕對嚴禁火煅加熱」（遇熱立即氧化為致命劇毒砒霜 As2O3！）。現代門診嚴格禁用！",
+        "pregnancy_lactation_safety_en": "ABSOLUTELY CONTRAINDICATED in pregnancy, lactation, and children (teratogenic, carcinogenic, neurotoxic).",
+        "pregnancy_lactation_safety_zh": "孕婦、哺乳期與兒童絕對禁用（致畸、致癌、神經劇毒）。",
+        "hepatic_renal_considerations_en": "ABSOLUTELY CONTRAINDICATED in liver/kidney disease, cardiac QT prolongation, and bone marrow suppression.",
+        "hepatic_renal_considerations_zh": "肝腎病、QT 延長與骨髓抑制者絕對禁用。",
+        "herb_drug_interactions_en": "Additive fatal QTc prolongation / torsades de pointes with amiodarone, sotalol, fluoroquinolones, macrolides, antipsychotics; avoid ALL arsenic-containing patent medicines (e.g., legacy Niu Huang Jie Du Pian formulations — verify arsenic-free!).",
+        "herb_drug_interactions_zh": "與延長 QT 西藥疊加致命尖端扭轉室速；購買牛黃解毒片等成藥必核驗「不含雄黃／無機砷」！",
+        "evidence_strength_and_limits_en": "Conclusive IARC Group 1 human carcinogen (inorganic arsenic) and FDA/international regulatory prohibitions; hospital-grade arsenic trioxide for APL leukemia is a strictly regulated oncology IV drug, NOT outpatient realgar.",
+        "evidence_strength_and_limits_zh": "IARC 一級人類致癌物與國際法規禁令（醫院靜脈三氧化二砷用於 APL 白血病屬嚴管腫瘤西藥，與門診雄黃截然不同）。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "35803278",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35803278/",
+          "title": "Realgar-induced nephrotoxicity via ferroptosis in mice.",
+          "journal": "J Appl Toxicol",
+          "year": "2022",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "31182691",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31182691/",
+          "title": "Reno-Protective Effect of Realgar Nanoparticles on Lupus Nephritis of MRL/Lpr Mice through STAT1.",
+          "journal": "Iran J Immunol",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.mu_tong",
+      "name_zh": "木通",
+      "name_en": "Akebia Caulis / Akebia Stem",
+      "pinyin": "Mu Tong",
+      "existing_dosage_on_main": "{\"一般建議\":\"3-6克\",\"特殊說明\":\"孕婦禁用；腎功能不全者禁用；不宜過量久服\"}",
+      "existing_safety_flags_on_main": [
+        "pregnancy_review",
+        "kidney_disease_review",
+        "toxicity_review",
+        "dose_preparation_review",
+        "species_confusion_aristolochic"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.dao_chi_san",
+        "formula.long_dan_xie_gan_tang",
+        "formula.dang_gui_si_ni_tang",
+        "formula.ba_zheng_san",
+        "formula.xiao_feng_san",
+        "formula.gan_lu_xiao_du_dan",
+        "formula.xiao_ji_yin_zi"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "SAFE SPECIES ONLY: Akebia quinata / A. trifoliata (Mu Tong) or Clematis armandii (Chuan Mu Tong) — NEVER Aristolochia manshuriensis (Guan Mu Tong)!",
+        "botanical_origin_zh": "限用安全基原：木通科白木通／三葉木通或毛茛科川木通——「絕對禁止」馬兜鈴科關木通（Aristolochia manshuriensis）！",
+        "paozhi_and_toxicity_en": "CRITICAL SPECIES-SUBSTITUTION HAZARD (NCBAHM Appendix D!): Historical substitution with Aristolochia manshuriensis (Guan Mu Tong) exposed patients to ARISTOLOCHIC ACID (AA) -> IRREVERSIBLE PROGRESSIVE ARISTOLOCHIC ACID NEPHROPATHY (interstitial fibrosis -> ESRD/dialysis) AND UPPER-TRACT UROTHELIAL CARCINOMA (IARC Group 1 carcinogen!). US FDA Import Alert bans ALL aristolochic-acid-containing herbs. Always verify authentic AA-free Akebia/Clematis COA testing (especially in Long Dan Xie Gan Tang & Dao Chi San!).",
+        "paozhi_and_toxicity_zh": "重大基原混偽危機（NCBAHM 附錄 D！）：歷史上誤用馬兜鈴科「關木通」含劇毒「馬兜鈴酸（AA）」，導致不可逆馬兜鈴酸腎病變（進展至洗腎）與上泌尿道上皮癌（IARC 一級致癌物！）。美國 FDA 全面禁止任何含馬兜鈴酸藥材；處方龍膽瀉肝湯、導赤散等必核驗第三方無馬兜鈴酸檢驗報告！",
+        "pregnancy_lactation_safety_en": "Use Akebia/Clematis cautiously in pregnancy (traditionally avoided/restricted due to downward-draining action); Aristolochia species ABSOLUTELY BANNED for all populations.",
+        "pregnancy_lactation_safety_zh": "即使正品木通孕期亦忌／慎用；馬兜鈴科關木通對所有族群永久絕對禁用。",
+        "hepatic_renal_considerations_en": "Strictly verify AA-free certificate in ALL patients and avoid high-dose Clematis/Akebia in advanced CKD (eGFR <30).",
+        "hepatic_renal_considerations_zh": "任何病人皆須確認無馬兜鈴酸基原；重度慢性腎病者亦應避免。",
+        "herb_drug_interactions_en": "Additive diuretic/electrolyte shifts with loop/thiazide diuretics; any aristolochic acid adulteration causes catastrophic nephrotoxicity compounded by NSAIDs/ACEi/ARBs.",
+        "herb_drug_interactions_zh": "併用利尿劑留意電解質；若誤含馬兜鈴酸併用 NSAIDs 致災難性腎損傷。",
+        "evidence_strength_and_limits_en": "Definitive global human epidemiology & molecular DNA-adduct proof of aristolochic acid nephropathy/carcinogenesis (FDA, WHO/IARC, Chinese Pharmacopoeia 2005+ removal of Guan Mu Tong).",
+        "evidence_strength_and_limits_zh": "確鑿全球人體流行病學與 DNA 加合物致癌證據（FDA、WHO／IARC 與 2005 年起中國藥典全面剔除關木通）。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "27604375",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27604375/",
+          "title": "Epidemiology, diagnosis, preoperative evaluation and prognostic assessment of upper-tract urothelial carcinoma (UTUC).",
+          "journal": "World J Urol",
+          "year": "2017",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "27538407",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27538407/",
+          "title": "Balkan endemic nephropathy: an update on its aetiology.",
+          "journal": "Arch Toxicol",
+          "year": "2016",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.fang_ji",
+      "name_zh": "防己",
+      "name_en": "Stephania Root",
+      "pinyin": "Fang Ji",
+      "existing_dosage_on_main": "{\"一般建議\":\"煎湯內服，每日6～10克。\",\"特殊說明\":\"不宜大劑量或長期服用，腎功能不全者禁用。\"}",
+      "existing_safety_flags_on_main": [
+        "kidney_disease_review",
+        "pregnancy_review",
+        "species_confusion_review",
+        "aristolochic_acid_risk_pending_ting_review"
+      ],
+      "affected_canonical_formula_ids": [],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "SAFE SPECIES ONLY: Stephania tetrandra S.Moore (Han Fang Ji / Fen Fang Ji) — NEVER Aristolochia fangchi (Guang Fang Ji)!",
+        "botanical_origin_zh": "限用安全基原：防己科粉防己／漢防己（Stephania tetrandra）——「絕對禁止」馬兜鈴科廣防己（Aristolochia fangchi）！",
+        "paozhi_and_toxicity_en": "CRITICAL SPECIES-SUBSTITUTION HAZARD (NCBAHM Appendix D!): The famous 1990s Belgian slimming-clinic tragedy (hundreds of women developed end-stage renal failure and urothelial cancer!) resulted from misidentifying Aristolochia fangchi (Guang Fang Ji, rich in aristolochic acid!) as Stephania tetrandra (Han Fang Ji). Authentic Stephania tetrandra contains tetrandrine (calcium-channel-blocking alkaloid -> monitor BP/heart rate and rare liver injury in high doses) and MUST be verified aristolochic-acid-free by laboratory COA!",
+        "paozhi_and_toxicity_zh": "經典國際毒理史警訊（NCBAHM 附錄 D！）：1990 年代比利時減肥診所數百人洗腎與泌尿道癌事件，正因將含馬兜鈴酸之馬兜鈴科「廣防己」誤充防己科「漢防己」！正品漢防己含粉防己鹼（具鈣通道阻斷降壓作用，高量留意肝損），使用前必須確認實驗室無馬兜鈴酸檢驗！",
+        "pregnancy_lactation_safety_en": "Avoid in pregnancy/lactation; Guang Fang Ji (Aristolochia fangchi) is PERMANENTLY BANNED worldwide.",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期忌用；馬兜鈴科廣防己全球永久禁用。",
+        "hepatic_renal_considerations_en": "Verify AA-free Stephania tetrandra identity before EVERY prescription; monitor LFTs and BP in chronic use; avoid in hypotension or advanced CKD.",
+        "hepatic_renal_considerations_zh": "每次處方必確認防己科正品且無馬兜鈴酸；低血壓與重度腎病忌用。",
+        "herb_drug_interactions_en": "Tetrandrine exhibits calcium-channel-blocking and P-gp-inhibiting properties in preclinical studies (theoretical additive hypotension/bradycardia with verapamil, diltiazem, amlodipine, beta-blockers, and altered P-gp drug levels).",
+        "herb_drug_interactions_zh": "粉防己鹼具鈣通道阻斷與 P-gp 抑制臨床前訊號（理論上併用降壓藥／鈣通道阻斷劑增低血壓與心搏過緩風險）。",
+        "evidence_strength_and_limits_en": "Landmark human nephrotoxicology (Belgian Aristolochia fangchi cohort, NEJM 2000) + US FDA / IARC bans on Guang Fang Ji; tetrandrine PK interactions remain largely preclinical.",
+        "evidence_strength_and_limits_zh": "里程碑級人體腎毒研究（NEJM 比利時廣防己世代）與 FDA／IARC 禁令；粉防己鹼交互作用多屬臨床前。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "23597204",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23597204/",
+          "title": "Mechanisms of herb-induced nephrotoxicity.",
+          "journal": "Curr Med Chem",
+          "year": "2013",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "30548302",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30548302/",
+          "title": "Recognition of the toxicity of aristolochic acid.",
+          "journal": "J Clin Pharm Ther",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.huang_lian",
+      "name_zh": "黃連",
+      "name_en": "Coptis Rhizome",
+      "pinyin": "Huang Lian",
+      "existing_dosage_on_main": "{\r\n  \"一般建議\": \"2-5克\",\r\n  \"食療用量範圍\": \"1-3克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；研末沖服用量減半；脾胃虛寒者忌用\"\r\n}",
+      "existing_safety_flags_on_main": [
+        "pregnancy_review",
+        "digestive_tolerance_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.huang_lian_jie_du_tang",
+        "formula.xie_xin_tang",
+        "formula.qing_ying_tang",
+        "formula.huang_lian_e_jiao_tang",
+        "formula.qing_wei_san",
+        "formula.shao_yao_tang",
+        "formula.bai_tou_weng_tang",
+        "formula.dang_gui_liu_huang_tang",
+        "formula.qing_wen_bai_du_yin",
+        "formula.ban_xia_xie_xin_tang",
+        "formula.xiao_xian_xiong_tang",
+        "formula.jian_pi_wan",
+        "formula.an_gong_niu_huang_wan",
+        "formula.lian_po_yin",
+        "formula.pu_ji_xiao_du_yin",
+        "formula.wu_mei_wan",
+        "formula.zuo_jin_wan",
+        "formula.ge_gen_huang_qin_huang_lian_tang",
+        "formula.zhu_sha_an_shen_wan"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Coptis chinensis Franch. / C. deltoidea / C. teeta (Ranunculaceae) — dried rhizome",
+        "botanical_origin_zh": "毛茛科植物黃連（Coptis chinensis 等）之乾燥根莖",
+        "paozhi_and_toxicity_en": "Rich in isoquinoline alkaloid BERBERINE (~5–8%): generally well tolerated in healthy non-pregnant adults at standard doses (2–5 g), BUT carries 3 major clinical safety guardrails: (1) DISPLACES BILIRUBIN FROM ALBUMIN -> KERNICTERUS (fatal brain damage in newborns!) -> CONTRAINDICATED in pregnancy, breastfeeding, and neonates/infants; (2) triggers acute HEMOLYTIC ANEMIA in G6PD DEFICIENCY (banned in Singapore/strictly warned in Hong Kong for G6PD!); (3) strong bitter-cold GI upset/constipation/abdominal pain in Spleen-Stomach cold.",
+        "paozhi_and_toxicity_zh": "富含小檗鹼（berberine，約 5–8%），具三大核心安全紅線：(1) 置換血中白蛋白結合之膽紅素誘發新生兒「核黃疸」腦損傷——孕婦、哺乳期及新生兒／嬰兒絕對禁用！；(2) 於「蠶豆症（G6PD 缺乏症）」誘發急性溶血性貧血（新加坡／香港明確警示！）——G6PD 缺乏者禁用！；(3) 大苦大寒傷胃。",
+        "pregnancy_lactation_safety_en": "ABSOLUTELY CONTRAINDICATED in pregnancy (uterine stimulation + fetal bilirubin displacement), lactation (transfers to milk -> neonatal kernicterus!), and neonates/infants!",
+        "pregnancy_lactation_safety_zh": "孕婦、哺乳期及嬰幼兒絕對禁用（誘發子宮收縮與新生兒核黃疸腦損傷！）。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in G6PD deficiency and neonatal jaundice; use cautiously in severe hepatic impairment.",
+        "hepatic_renal_considerations_zh": "G6PD 缺乏症（蠶豆症）絕對禁用；重度肝不全慎用。",
+        "herb_drug_interactions_en": "PROVEN HUMAN CLINICAL CYP & P-gp INTERACTIONS (human PK RCTs!): Berberine inhibits CYP2D6, CYP2C9, CYP3A4, and P-gp -> markedly elevates CYCLOSPORINE & TACROLIMUS (documented human transplant toxicity!), metformin/sulfonylureas/insulin (additive hypoglycemia!), losartan/warfarin/statins/macrolides (monitor levels & QTc!).",
+        "herb_drug_interactions_zh": "具「人體臨床藥動學試驗」證實之交互作用：小檗鹼抑制 CYP2D6、CYP2C9、CYP3A4 與 P-gp——顯著升高「cyclosporine 與 tacrolimus」（人體移植毒性證實！）；併用降血糖藥／胰島素增低血糖風險；影響 warfarin／史達汀／抗心律不整藥代謝！",
+        "evidence_strength_and_limits_en": "Human clinical PK trials confirming CYP2D6/2C9/3A4 and cyclosporine/tacrolimus interactions + human G6PD/neonatal kernicterus safety advisories; modest human RCT data for glycemic/lipid adjunct (does NOT replace guideline diabetes/statin therapy).",
+        "evidence_strength_and_limits_zh": "具人體臨床藥動學 RCT 確證 CYP 與移植免疫藥交互及 G6PD／新生兒安全禁令；降糖降脂屬輔助研究，不可取代標準醫療。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "30637820",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30637820/",
+          "title": "Berberine and barberry (Berberis vulgaris): A clinical review.",
+          "journal": "Phytother Res",
+          "year": "2019",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "39068762",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39068762/",
+          "title": "Berberine alleviates ulcerative colitis by inhibiting inflammation through targeting IRGM1.",
+          "journal": "Phytomedicine",
+          "year": "2024",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.yin_yang_huo",
+      "name_zh": "淫羊藿",
+      "name_en": "Epimedium",
+      "pinyin": "Yin Yang Huo",
+      "existing_dosage_on_main": "{\r\n  \"一般建議\": \"3-9克\",\r\n  \"食療用量範圍\": \"6-12克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；陰虛火旺者忌用\"\r\n}",
+      "existing_safety_flags_on_main": [
+        "hypertension_review",
+        "pregnancy_review",
+        "heat_sign_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.er_xian_tang"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Epimedium brevicornu Maxim. / E. sagittatum / E. pubescens / E. koreanum (Berberidaceae) — dried leaf",
+        "botanical_origin_zh": "小檗科植物淫羊藿（Epimedium brevicornu 等）之乾燥葉",
+        "paozhi_and_toxicity_en": "Contains prenylated flavonol glycosides (icariin, epimedin A/B/C). Generally moderate safety in short courses (6–9 g), BUT human pharmacovigilance (China NMPA / LiverTox) has documented RARE IDIOSYNCRATIC HEPATOTOXICITY (especially in combination bone-tonic patents like Zhuang Gu Guan Jie Wan / Xian Ling Gu Bao containing Epimedium + Psoralea!). Sheep-fat frying (Zhi Yin Yang Huo) is traditional for Kidney-Yang targeting.",
+        "paozhi_and_toxicity_zh": "含淫羊藿苷等黃酮苷；短期常規劑量（6–9 g）耐受尚可，但中國藥監局與 LiverTox 均曾通報含淫羊藿複方（尤併補骨脂之壯骨／仙靈骨葆等）引發罕見特異質藥物性肝損傷（DILI）！",
+        "pregnancy_lactation_safety_en": "AVOID in pregnancy and lactation (phytoestrogenic/hormonal activity and lack of human fetal safety data).",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期忌用（具植物雌激素活性且缺胎兒安全資料）。",
+        "hepatic_renal_considerations_en": "Avoid in active liver disease, unexplained LFT elevation, or Yin-deficiency fire flaring; monitor LFTs during multi-week therapy.",
+        "hepatic_renal_considerations_zh": "活動性肝病、肝指數異常及陰虛火旺者忌用；多週使用應監測肝功能。",
+        "herb_drug_interactions_en": "Preclinical weak PDE-5 inhibition & vasodilatory signals -> exercise caution with ORGANIC NITRATES (nitroglycerin, isosorbide — theoretical hypotension!) and antihypertensives; preclinical estrogenic activity -> caution in ER-positive breast/endometrial cancer or tamoxifen/aromatase inhibitors; monitor LFTs if combined with hepatotoxic meds.",
+        "herb_drug_interactions_zh": "臨床前具弱 PDE-5 抑制與血管擴張訊號——併用硝酸鹽（硝化甘油／單硝酸異山梨酯）與降壓藥宜謹慎；具植物雌激素訊號，荷爾蒙受體陽性乳癌／服 tamoxifen 或芳香環酶抑制劑者慎用。",
+        "evidence_strength_and_limits_en": "Human DILI pharmacovigilance cases (often multi-herb bone formulations); PDE-5, osteogenic, and estrogenic signals are primarily in vitro/animal — do NOT present as proven human ED or osteoporosis cures.",
+        "evidence_strength_and_limits_zh": "具人體肝損警戒病例；PDE-5 與抗骨鬆研究多屬體外／動物實驗，不可宣稱為實證人體壯陽或骨鬆治癒療法。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "32547402",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32547402/",
+          "title": "Screening for Susceptibility-Related Factors and Biomarkers of Xianling Gubao Capsule-Induced Liver Injury.",
+          "journal": "Front Pharmacol",
+          "year": "2020",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "38706827",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38706827/",
+          "title": "Herb induced liver injury by Xianling Gubao Tablets: A case assessed for causality using updated RUCAM and integrated evidence chain.",
+          "journal": "Chin Herb Med",
+          "year": "2024",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.ai_ye",
+      "name_zh": "艾葉",
+      "name_en": "Mugwort Leaf",
+      "pinyin": "Ai Ye",
+      "existing_dosage_on_main": "{\r\n  \"一般建議\": \"3-9克\",\r\n  \"食療用量範圍\": \"6-12克（內服煎湯）\",\r\n  \"特殊說明\": \"外用適量，可增至30-50克煎水熏洗；入湯劑不宜久煎，以保留揮發油\"\r\n}",
+      "existing_safety_flags_on_main": [
+        "pregnancy_review",
+        "bleeding_review",
+        "active_bleeding_medical_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.jiao_ai_tang"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Artemisia argyi H.Lév. & Vaniot (Asteraceae) — dried leaf",
+        "botanical_origin_zh": "菊科植物艾（Artemisia argyi）之乾燥葉",
+        "paozhi_and_toxicity_en": "Standard moxibustion (external burning) vs internal decoction carry DIFFERENT risk profiles: internal essential oil contains THUJONE (GABA-A receptor antagonist -> CNS neurotoxicity/seizures and hepatotoxicity in high internal/essential-oil doses!). Traditional aged moxa wool & stir-charred Ai Ye Tan (3–9 g decoction) reduce volatile oil harshness; NEVER ingest undiluted mugwort essential oil! External moxa: strictly enforce burn prevention (especially diabetic neuropathy/PAD!) and indoor smoke ventilation (asthma/COPD!).",
+        "paozhi_and_toxicity_zh": "「外用艾灸」與「內服煎劑」風險截然不同：揮發油含「側柏酮（thujone，GABA-A 拮抗劑）」，高劑量內服或誤服艾草精油可致癲癇抽搐與肝毒性！內服宜用陳艾／艾葉炭且嚴控 3–9 g，嚴禁內服純精油！外用艾灸必嚴防燙傷（糖尿病神經病變／PAD 禁用！）並留意診間煙霧排氣（氣喘／COPD 誘發風險！）。",
+        "pregnancy_lactation_safety_en": "Use internal Ai Ye ONLY under strict classical indication and low dose (traditional warming-menses hemostatic, YET high-dose thujone is neurotoxic/uterotonic -> avoid essential oils and high internal doses in pregnancy/lactation!).",
+        "pregnancy_lactation_safety_zh": "孕期與哺乳期嚴禁高劑量內服或艾草精油（側柏酮具神經與子宮刺激風險）。",
+        "hepatic_renal_considerations_en": "Avoid high-dose internal use in epilepsy/seizure disorders (thujone lowers seizure threshold!), liver disease, or Yin-deficiency Blood-Heat bleeding.",
+        "hepatic_renal_considerations_zh": "癲癇患者、肝病及陰虛血熱出血者禁用高量內服。",
+        "herb_drug_interactions_en": "Thujone theoretically antagonizes anticonvulsants (GABA-A antagonism) in high internal doses; Asteraceae allergy cross-reactivity (ragweed/chrysanthemum); moxa smoke can trigger acute bronchospasm in asthma/COPD patients on inhalers.",
+        "herb_drug_interactions_zh": "高劑量內服理論拮抗抗癲癇藥；菊科過敏者留意交叉反應；艾灸煙霧可誘發氣喘／COPD 急性支氣管痙攣！",
+        "evidence_strength_and_limits_en": "Established thujone neurotoxicology (EMA/EFSA safety thresholds) + clinical moxibustion burn/smoke safety literature.",
+        "evidence_strength_and_limits_zh": "具明確 EMA／EFSA 側柏酮神經毒理限值及臨床艾灸燙傷與煙霧安全文獻。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "20727933",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20727933/",
+          "title": "Risk assessment of thujone in foods and medicines containing sage and wormwood--evidence for a need of regulatory changes?",
+          "journal": "Regul Toxicol Pharmacol",
+          "year": "2010",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "herb_id": "herb.mang_xiao",
+      "name_zh": "芒硝",
+      "name_en": "Mirabilite",
+      "pinyin": "Mang Xiao",
+      "existing_dosage_on_main": "{\r\n  \"一般建議\": \"6-12克\",\r\n  \"食療用量範圍\": \"3-9克\",\r\n  \"特殊說明\": \"不入湯劑，以溫水溶化後服用；孕婦禁用；脾胃虛寒者忌用\"\r\n}",
+      "existing_safety_flags_on_main": [
+        "pregnancy_review",
+        "kidney_disease_review",
+        "gi_red_flags",
+        "dehydration_electrolyte_review"
+      ],
+      "affected_canonical_formula_ids": [
+        "formula.liang_ge_san",
+        "formula.da_cheng_qi_tang",
+        "formula.tiao_wei_cheng_qi_tang",
+        "formula.zeng_ye_cheng_qi_tang",
+        "formula.da_huang_mu_dan_tang",
+        "formula.zi_xue_dan",
+        "formula.tao_he_cheng_qi_tang",
+        "formula.fang_feng_tong_sheng_san",
+        "formula.da_xian_xiong_tang",
+        "formula.fu_ling_wan"
+      ],
+      "deepening_enrichment": {
+        "schema_extension_candidate": true,
+        "non_destructive_policy": "Does NOT overwrite existing canonical herb_canon_shortlist.json fields; stages structured bilingual toxicology, paozhi, pregnancy/lactation, hepatic/renal, herb-drug interaction, and preclinical-vs-human evidence separation for Claude & SOL review.",
+        "botanical_origin_en": "Natrium Sulfuricum (Mirabilite) — refined hydrous SODIUM SULFATE (Na2SO4·10H2O)",
+        "botanical_origin_zh": "硫酸鹽類礦物芒硝經加工精製結晶（主含含水硫酸鈉 Na2SO4·10H2O）",
+        "paozhi_and_toxicity_en": "Saline osmotic purgative: dissolves in strained hot decoction (Chong Fu — do NOT boil with herbs; 6–12 g). Causes vigorous osmotic diarrhea -> risk of DEHYDRATION, HYPERNATREMIA, HYPOMAGNESEMIA/HYPOKALEMIA, and acute fluid overload/sodium load in heart failure, hypertension, or CKD! Classical Nineteen Counteractions (Shi Jiu Wei) with San Leng (Sparganium).",
+        "paozhi_and_toxicity_zh": "鹽類滲透性峻瀉礦物（沖服不入煎，6–12 g），引起劇烈滲透性腹瀉——具脫水、高血鈉、低血鉀與體液負荷風險（心衰、高血壓、腎病者尤危！）。十九畏三稜。",
+        "pregnancy_lactation_safety_en": "CONTRAINDICATED in pregnancy (strong downward-draining osmotic purge risking uterine stimulation/dehydration) and breastfeeding (dehydration/electrolyte shifts).",
+        "pregnancy_lactation_safety_zh": "孕婦與哺乳期禁用（峻下通便與脫水電解質風險）。",
+        "hepatic_renal_considerations_en": "CONTRAINDICATED in bowel obstruction, acute surgical abdomen, CHF/edema/hypertension (high sodium load!), and moderate-to-severe CKD (impaired sodium/sulfate excretion!).",
+        "hepatic_renal_considerations_zh": "腸阻塞、急腹症、心衰竭／高血壓水腫（高鈉負荷！）及中重度慢性腎病禁用。",
+        "herb_drug_interactions_en": "Severe electrolyte/dehydration interactions with digoxin (hypokalemia toxicity!), lithium (dehydration -> acute lithium toxicity!), diuretics, antihypertensives (high Na+ antagonizes BP control), and rapid GI transit reduces absorption of oral drugs; Shi Jiu Wei with San Leng.",
+        "herb_drug_interactions_zh": "與 digoxin（低血鉀中毒！）、鋰鹽（脫水誘發鋰中毒！）、利尿劑及降壓藥（高鈉拮抗降壓）具重大交互；十九畏三稜。",
+        "evidence_strength_and_limits_en": "Well-established clinical pharmacology of oral sodium sulfate osmotic laxatives (FDA-approved bowel prep ingredient with clear renal/CHF/electrolyte contraindications).",
+        "evidence_strength_and_limits_zh": "硫酸鈉口服滲透性瀉劑具明確現代臨床藥理與 FDA 清腸劑心腎電解質禁忌證據。"
+      },
+      "verified_pubmed_sources": [
+        {
+          "pmid": "34258447",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34258447/",
+          "title": "Tolerance and safety evaluation of sodium sulfate: A subchronic study in laying hens.",
+          "journal": "Anim Nutr",
+          "year": "2021",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        },
+        {
+          "pmid": "34259063",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34259063/",
+          "title": "Final Amended Safety Assessment of Sodium Sulfate as Used in Cosmetics.",
+          "journal": "Int J Toxicol",
+          "year": "2021",
+          "verified_via": "NCBI E-utilities efetch XML (2026-12-16)"
+        }
+      ],
+      "review_status": "draft",
+      "verification_status": "machine_metadata_verified",
+      "authored_by": "Antigravity (Package 15 Batch 1)",
+      "updated_at": "2026-12-16"
+    }
+  ]
+}
