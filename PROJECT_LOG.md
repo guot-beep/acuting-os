@@ -1,3 +1,13 @@
+## 2026-12-16 — 考綱缺卡:桂枝加龍骨牡蠣湯上線、蠲痹湯待裁(Claude)
+
+Ting:「D40 核准，羚角鉤藤飲跟湯是同一首方」「先補那兩張缺的方劑卡」。
+
+- D40 → ACCEPTED。羚角鉤藤飲 → 湯卡(別名表 `scripts/lib/ncbahm-ch-appendix-c.js` ALIASES,產生器／修正器／驗證器共用);湯卡 `on_board_list` 改 true。
+- **桂枝加龍骨牡蠣湯**新卡:7 味、劑量、君臣佐使、功效、主治取自課件 CHM Formulation 2 p.4;證型取自 AD 181 第 053 條;出處典籍與禁忌沒有來源，留空。桂枝湯 formula_family 併入反向關係。卡片在瀏覽器讀過。
+- CH Appendix C 現在 180/181(`node scripts/build-board-tags.js`)。
+- **蠲痹湯未落地，待 Ting 裁定**:考綱英文名指《醫學心悟》版。組成 11 味、劑量範圍、舌脈、禁忌都有 American Dragon 來源，但沒有君臣，會讓 formula_correctness 棘輪 3→4。課件 p.756、CloudTCM 304、臺灣中藥典第 55 方是另一首同名七味方，不可混用。
+- 踩坑：先跑 build-data 再跑 build-board-tags,bundle 的 boardTags 會是舊的，CI「generated data is committed and current」擋下。
+
 ## 2026-12-16 — D40 考綱標記格式第一期(Claude)
 
 Ting:「繼續做考綱標記的欄位格式」。
