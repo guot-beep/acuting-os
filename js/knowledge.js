@@ -2959,6 +2959,19 @@
   }
 
   // ---- Comparisons ---------------------------------------------------------
+  // Keep the source cards and safety text accessible if the optional explorer
+  // script was blocked or a cached page only loaded knowledge.js.
+  function mountReader(options, rows) {
+    if (globalThis.AcuTingExplorer) return globalThis.AcuTingExplorer.mount(options);
+    const { input, host, search, render } = options;
+    const refresh = () => {
+      const q = String(input.value || "").trim().toLowerCase();
+      const hits = q ? rows.filter(r => search(r).toLowerCase().includes(q)) : rows;
+      host.innerHTML = render(hits) || '<p class="k-missing">查無資料 / No matches</p>';
+    };
+    input.addEventListener("input", refresh);
+    return refresh;
+  }
   const comparisonHost = el("comparisonRecords");
   if (comparisonHost) {
     const comparisons = (K.comparisons && K.comparisons.records) || [];
@@ -3077,7 +3090,7 @@
             <strong>${esc(record.title_zh || record.id)} <small>${esc(record.title_en || "")}</small></strong>
             ${statusPill(record.review_status || record.status)}
           </header>
-          <p class="k-meta">${esc(record.id)} · ${esc(record.authored_by || "owner")} · contrast table skeleton</p>
+          <small class="kv-caption">${esc(record.id)} · ${esc(record.authored_by || "owner")}</small>
           <div class="k-comparison-meta-row">
             ${sourceLabel ? `<span class="k-link-chip">source: ${esc(sourceLabel)}</span>` : ""}
             <span class="k-fill-chip">${stats.filled}/${stats.total} cells filled</span>
@@ -3115,32 +3128,19 @@
       <input type="search" id="comparisonFilter" placeholder="${esc(modeText("搜尋鑑別表、證型、比較軸… Search comparison, pattern, axis", "Search comparisons, patterns, axes..."))}" class="k-filter" />
       <div class="k-grid k-grid-wide" id="comparisonGrid"></div>`;   /* 內容由 renderWhenWorkspaceOpens 補,見檔頭 */
 
-    /* 原本是匿名 input 監聽器;取名字才能讓第一次渲染重用同一段邏輯,
-       不必把整段條件複製一份(複製 = 兩份會分岔)。查無記錄時的字從
-       「No comparison records yet.」變成下面的「No matching comparison records.」——
-       目前 43 筆,只有整層清空才會看到,記在 audit 的 §10(審查後修正)。 */
+    let comparisonReader;
     const updateComparisonGrid = () => {
-      const q = String((el("comparisonFilter") || {}).value || "").trim().toLowerCase();
-      const hit = comparisons.filter((record) => {
-        const text = [
-          record.id,
-          record.title_zh,
-          record.title_en,
-          record.authored_by,
-          record.status,
-          record.review_status,
-          record.source_condition_id,
-          conditionLabel(record.source_condition_id),
-          ...(record.compares || []),
-          ...(record.compares || []).map(patternLabel),
-          ...(record.dimensions || [])
-        ].join(" ").toLowerCase();
-        return !q || text.includes(q);
-      });
-      el("comparisonGrid").innerHTML = renderComparisons(hit) || '<p class="k-missing">No matching comparison records.</p>';
+      comparisonReader ||= mountReader({
+        K, kind: "comparison", host: el("comparisonGrid"), input: el("comparisonFilter"),
+        render: renderComparisons, esc, english: isEnglishMode,
+        search: r => [r.id, r.title_zh, r.title_en, r.authored_by, r.status, r.review_status,
+          r.source_condition_id, conditionLabel(r.source_condition_id), ...(r.compares || []),
+          ...(r.compares || []).map(patternLabel), ...(r.dimensions || []), JSON.stringify(r.cells)].join(" ")
+      }, comparisons);
+      comparisonReader();
     };
-    el("comparisonFilter").addEventListener("input", updateComparisonGrid);
-    renderWhenWorkspaceOpens("comparison", updateComparisonGrid);
+    const refreshComparisons = renderWhenWorkspaceOpens("comparison", updateComparisonGrid);
+    document.addEventListener("acuting:content-mode", refreshComparisons);
   }
 
   // ---- Conditions ----------------------------------------------------------
@@ -3201,7 +3201,9 @@
     const patternChips = (ids) => (ids || []).map((pid) => {
       const label = entityLabel(pid);
       return label && label !== pid
-        ? `<span class="k-entity-chip">${esc(label)}</span>`
+        ? (globalThis.ACUTING_KNOWLEDGE_API?.hasRecord?.("pattern", pid)
+          ? `<button type="button" data-kv="open" value="${esc(pid)}">${esc(label)}</button>`
+          : `<span class="k-entity-chip">${esc(label)}</span>`)
         : `<span class="k-entity-chip is-unresolved" title="${esc(pid)}">${esc(modeText("尚無證型卡", "no pattern card"))}</span>`;
     }).join("");
     const diffBlock = (s) => {
@@ -3249,28 +3251,29 @@
       const metrics = (s.supporting_measurements || []).map((m) => `<span class="k-tag">${esc(entityLabel(m) || m)}</span>`).join("");
       return `<article class="k-card k-symptom-card" data-record-id="${esc(s.id)}">
         <header><strong>${esc(english() ? (s.name_en || s.name_zh || "") : (s.name_zh || ""))} <small>${esc(english() ? "" : (s.name_en || ""))}</small></strong></header>
-        <p class="k-meta">${esc(s.id)}${s.primary_mode ? ` · ${esc(s.primary_mode)}` : ""}</p>
-        ${aliases.length ? `<p class="k-symptom-aliases"><small>${esc(modeText("別名 Also called:", "Also called:"))} ${esc(aliases.join(" · "))}</small></p>` : ""}
         ${def ? `<p class="k-symptom-def">${def}</p>` : ""}
-        ${words ? `<p class="k-symptom-words">${esc(modeText("病人這樣講 Patients say:", "Patients say: "))}${words}</p>` : ""}
-        ${inquiryBlock(s)}
-        ${diffBlock(s)}
         ${safetyBlock(s)}
+        ${words ? `<p class="k-symptom-words">${esc(modeText("病人這樣講 Patients say:", "Patients say: "))}${words}</p>` : ""}
+        ${aliases.length ? `<p class="k-symptom-aliases"><small>${esc(modeText("別名 Also called:", "Also called:"))} ${esc(aliases.join(" · "))}</small></p>` : ""}
+        ${count(s.inquiry_zh,s.inquiry_en) ? `<details><summary>${esc(modeText("問診 · Inquiry", "Inquiry"))}</summary>${inquiryBlock(s)}</details>` : ""}
+        ${count(s.differentiation_zh,s.differentiation_en) ? `<details><summary>${esc(modeText("辨證鑑別 · Differentiation", "Differentiation"))}</summary>${diffBlock(s)}</details>` : ""}
+        <small class="kv-caption">${esc(s.id)}${s.primary_mode ? ` · ${esc(s.primary_mode)}` : ""}</small>
         ${metrics ? `<p class="k-tags">${esc(modeText("可追蹤指標 Trackable metrics:", "Trackable metrics: "))}${metrics}</p>` : ""}
         ${(s.safety_review_sources || []).length ? `<details class="k-condition-related"><summary>${esc(modeText("安全覆核來源 Safety review sources", "Safety review sources"))}</summary><ul>${(s.safety_review_sources || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
       </article>`;
     }).join("");
 
+    let symptomReader;
     const updateSymptoms = () => {
-      const q = String((el("symptomFilter") || {}).value || "").trim().toLowerCase();
-      const hit = !q ? symptoms : symptoms.filter((s) =>
-        JSON.stringify([s.name_zh, s.name_en, s.aliases_zh, s.aliases_en, s.patient_words_zh, s.patient_words_en, s.id]).toLowerCase().includes(q));
-      symptomHost.innerHTML = renderSymptoms(hit) || `<p class="k-detail-empty">${esc(modeText("沒有符合的症狀", "No matching symptom"))}</p>`;
-      const sum = el("symptomSummary");
-      if (sum) sum.textContent = `${hit.length} / ${symptoms.length}`;
+      symptomReader ||= mountReader({
+        K, kind: "symptom", host: symptomHost, input: el("symptomFilter"),
+        render: renderSymptoms, esc, english: isEnglishMode,
+        search: s => JSON.stringify([s.name_zh, s.name_en, s.aliases_zh, s.aliases_en, s.pinyin,
+          s.patient_words_zh, s.patient_words_en, s.id, s.definition_zh, s.definition_en])
+      }, symptoms);
+      symptomReader();
     };
-    const rerenderSymptoms = renderWhenWorkspaceOpens("symptom", updateSymptoms);   /* 124 張,見檔頭 */
-    if (el("symptomFilter")) el("symptomFilter").addEventListener("input", updateSymptoms);
+    const rerenderSymptoms = renderWhenWorkspaceOpens("symptom", updateSymptoms);
     document.addEventListener("acuting:content-mode", rerenderSymptoms);   // 畫過才隨語言重畫
   }
 
