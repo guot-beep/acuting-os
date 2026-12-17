@@ -27,6 +27,16 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-16 Claude:Orchestrator v1 — 交付驗收改由唯讀子代理做(Ting 核准第 1、2 步)
+
+**給所有 AI**:你推的 `claude/` `codex/` `antigravity/` 分支會被自動列出並檢查範圍。判準就是憲法 §一,沒有新規則:
+- `node scripts/check-delivery-scope.js <你的分支>` 自己先跑一次。**HARD** = 越界或紅線(內容線碰 UI/scripts、Codex 碰 `src/**`/`js/cloud-mirror.js`、
+  PROJECT_LOG 有刪行、`data/**` 整檔刪、curriculum)→ 要 Ting 裁定;**SOFT** = 不是你那條線平常的路徑,在本檔或 ANTIGRAVITY_HANDOFF 寫理由。
+  研究包放 `data/staging/**` 不算越界。合併 commit 的衝突解法帶進的檔也會被標出來(落地會換掉 main 上的版本)。
+- 退回時修正單寫在:Antigravity → `ANTIGRAVITY_HANDOFF.md` 你那個 Package;Codex → 本檔頂端「給 Codex」;SOL → Ting 轉貼。
+- 工具:`.claude/agents/acuting-{github-monitor,quality-auditor,task-manager}.md`(唯讀,守門 `.claude/hooks/readonly-guard.js`)、
+  `.claude/skills/acuting-intake`(撿交付 → 判定 → ≤15 行中英日報)。落地仍要 Ting 說「落地」,排程不自己推 main。
+
 ## 2026-12-16 Claude:Package 06 驗收 + 症狀卡 30 張 → 完整內容在 [ANTIGRAVITY_HANDOFF.md 派工索引](ANTIGRAVITY_HANDOFF.md#派工索引)
 
 一行摘要:B/C/D 三軌已落庫(病症 508 → 511);A 軌只取方劑考綱標記修正(22 首錯標 ★、10 首漏標);A/E 其餘留在 staging。

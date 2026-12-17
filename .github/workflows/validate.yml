@@ -325,6 +325,13 @@ jobs:
       - name: mergeability gate regression suite (incl. shallow-clone case)
         run: node scripts/test-branch-mergeable.js
 
+      # Orchestrator v1(2026-12-16):交付範圍判準與唯讀子代理守門的真值表。
+      # 兩支都是純函式 + stdin 管線,不碰 git 歷史,shallow clone 也成立。
+      - name: delivery scope rules + read-only agent guard
+        run: |
+          node scripts/test-check-delivery-scope.js
+          node scripts/test-readonly-guard.js
+
       # 分支對 main 的可合性。放在這裡是因為它必須在**分支的 push**上跑得到 ——
       # PR 事件在衝突時根本不會發生,那正是需要警報的時刻。
       # checkout 仍然是預設的 fetch-depth=1:歷史不夠時由腳本自己 unshallow

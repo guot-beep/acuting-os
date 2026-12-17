@@ -1,3 +1,11 @@
+## 2026-12-16 — Orchestrator v1:交付驗收工具(Claude)
+
+- **做了什麼**:`scripts/check-delivery-scope.js`(分支前綴 → 憲法 §一 判 HARD/SOFT、刪行/刪檔、同檔碰撞、對 main 衝突、已併入)、`.claude/hooks/readonly-guard.js`、三個唯讀 agent、`acuting-intake` skill、`acuting-dispatch` 指向既有 `skills/`。沒有新佇列檔、沒有改任何資料或畫面。
+- **數字**:`test-check-delivery-scope` 34/34、`test-readonly-guard` 45/45(含 Git Bash 實際 hook 指令:push exit 2、log exit 0、讀 Downloads exit 2);兩支進 CI green job。
+- **乾跑**(main @ de7dcaa3 時的 21 條未併入分支):HARD 1 條(`antigravity/integrate-p0-p11-pharm65-20261216`:js/knowledge.js、styles.css、2 支 scripts,皆來自合併 commit 的衝突解法)、對 main 衝突 7 條、已併入 1 條。
+- **未解**:agent 檔實際被 Claude Code 載入、hook 在子代理裡觸發,要第一次真跑時由 monitor 的「守門自檢」確認(本機 headless CLI 沒登入,量不到)。雲端已有每小時「Antigravity patrol」(會自己落地)與每天 5:00 晨報,跟本工具重疊,是否改用本工具、停掉自動落地,等 Ting 裁定 —— 所以這次**沒有**新增本機排程。
+- **下一步**:Ting 裁定巡檢排程;Knowledge Ingestion 線產出 package 驗證工具後,auditor 改呼叫它。
+
 ## 2026-12-16 — 研究包整合引擎 knowledge-ingest v1(Claude)
 
 Ting:「Knowledge Infrastructure & Mass Ingestion Program」Priority 0/1 基礎設施。
