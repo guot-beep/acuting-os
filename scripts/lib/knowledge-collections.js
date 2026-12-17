@@ -1,0 +1,68 @@
+"use strict";
+/**
+ * knowledge-collections.js — 知識批次整合(knowledge-ingest.js)用的集合登記表。
+ *
+ * 一個 id 屬於哪個檔、記錄放在哪個陣列,只在這裡寫一次。研究包不寫檔名,只寫 id;
+ * 引擎依 id 前綴找集合(跟 app.js learningRefExists 同一個想法)。
+ * 同一前綴出現在兩個檔(pattern.* 在 pattern_library 與 pattern_registry)時,
+ * 預設落在 primary 那個;要寫另一個,item 要明寫 collection。
+ *
+ * 新領域(理學檢查、影像、衛教…)沒有正式檔之前**不登記**:引擎會擋下
+ * 「collection 不存在」,而不是替它開一個新檔。開新檔是架構決定(Claude + Ting)。
+ */
+
+const COLLECTIONS = {
+  herbs:            { file: "data/herbs/herb_canon_shortlist.json",         key: "records", prefixes: ["herb."] },
+  formulas:         { file: "data/herbs/formulas.json",                     key: "records", prefixes: ["formula."] },
+  conditions:       { file: "data/pathology/condition_canon_shortlist.json", key: "records", prefixes: ["cond."] },
+  western_conditions:{ file: "data/pathology/conditions.json",              key: "records", prefixes: ["western_condition."] },
+  patterns:         { file: "data/pathology/pattern_library.json",          key: "records", prefixes: ["pattern."], primary: true },
+  pattern_registry: { file: "data/pathology/pattern_registry.json",         key: "records", prefixes: ["pattern."] },
+  tcm_diseases:     { file: "data/pathology/tdis_registry.json",            key: "records", prefixes: ["tdis."] },
+  red_flags:        { file: "data/pathology/red_flag_registry.json",        key: "records", prefixes: ["rf."] },
+  symptoms:         { file: "data/symptoms/symptoms.json",                  key: "records", prefixes: ["sym."] },
+  drugs:            { file: "data/pharmacology/drugs.json",                 key: "records", prefixes: ["drug."] },
+  drug_classes:     { file: "data/pharmacology/drug_classes.json",          key: "records", prefixes: ["drugclass."] },
+  drug_targets:     { file: "data/pharmacology/drug_targets.json",          key: "records", prefixes: ["drugtarget."] },
+  drug_systems:     { file: "data/pharmacology/drug_systems.json",          key: "records", prefixes: ["drugsystem."] },
+  medications:      { file: "data/medications/western_medications.json",    key: "records", prefixes: ["med."] },
+  exams:            { file: "data/exams/clinical_exams.json",               key: "records", prefixes: ["exam."] },
+  comparisons:      { file: "data/knowledge/comparisons.json",              key: "records", prefixes: ["cmp."] },
+  extra_points:     { file: "data/acupoints/extra_points.json",             key: null,      prefixes: ["ex."] },
+  acupoints:        { file: "data/acupoints/361.json",                      key: null,      pattern: /^(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|SJ|GB|LR|LV|GV|DU|CV|REN)\d+$/ },
+};
+
+/**
+ * 臨床安全欄位:命中 = 高風險,要 SOL 與臨床安全兩個核准才能落庫。
+ * 寧可多抓:誤判成高風險的代價是多等一個核准,漏抓的代價是未審的劑量上線。
+ */
+const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning|black_?box|boxed|pregnan|lactat|breastfeed|interaction|hdi|red_?flag|depth|needling|overdose|adverse|side_?effect|max_|safety|incompatib|forbidden|禁|毒)/i;
+
+/** 這些集合整筆都視為安全層(每一欄都高風險)。 */
+const SAFETY_COLLECTIONS = new Set(["red_flags"]);
+
+/** 安全欄位的來源必須是具名、可查的類型(憲法紅線 4)。 */
+const NAMED_SOURCE_TYPES = new Set([
+  "pubmed", "pmc", "doi", "dailymed", "fda_label", "spl", "rxnorm", "guideline",
+  "pharmacopoeia", "textbook", "classical_text", "curriculum", "board_outline", "who", "ncbi_bookshelf", "url",
+]);
+/** 這些永遠不算來源(AI 自己的話)。 */
+const FORBIDDEN_SOURCE_TYPES = new Set(["ai", "model", "llm", "chatgpt", "gemini", "claude", "antigravity", "self", "inferred"]);
+
+function collectionForId(id) {
+  if (typeof id !== "string") return null;
+  for (const [name, c] of Object.entries(COLLECTIONS)) {
+    if (c.pattern && c.pattern.test(id)) return name;
+  }
+  const hits = Object.entries(COLLECTIONS).filter(([, c]) => (c.prefixes || []).some((p) => id.startsWith(p)));
+  if (!hits.length) return null;
+  const primary = hits.find(([, c]) => c.primary);
+  return (primary || hits[0])[0];
+}
+
+/** 看起來像 canonical id 的字串(用來檢查關聯值是否指得到)。 */
+function looksLikeId(s) {
+  return typeof s === "string" && !/\s/.test(s) && collectionForId(s) !== null && s.length < 120;
+}
+
+module.exports = { COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

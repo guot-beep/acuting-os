@@ -1,0 +1,9 @@
+{
+  "contract": "acuting-knowledge-field-extensions-v1",
+  "policy": [
+    "研究包要寫進某集合從沒用過的欄位,先登記在這裡(架構決定:Claude + Ting),knowledge-ingest.js 才收。",
+    "每一筆寫明 field、為什麼需要、哪個畫面會印(沒有渲染端的欄位寫進去也沒人看得到)、登記日期與核准原話。",
+    "安全類欄位的形狀照 data/config/field_shape_convention.json(一律陣列、_en 長度 = _zh)。"
+  ],
+  "collections": {}
+}

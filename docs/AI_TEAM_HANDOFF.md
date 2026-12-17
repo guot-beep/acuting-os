@@ -84,6 +84,13 @@ Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是�
   (查過沒有 3、共用涵蓋 1、尚未審查 2 —— 後者寫明「不代表沒有紅旗」)。之前這些全部沒上畫面。
 - 別名(`aliases_zh/en`)顯示並進搜尋。樣式歡迎照 Ocean Flow 重做;**判斷(何時配對、審查結論怎麼寫)請不要改**。
 
+## 2026-12-16 Claude:研究包整合引擎(knowledge-ingest v1)
+
+研究包進正式庫改走一支引擎 `scripts/knowledge-ingest.js`(契約 [`KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md)),不再一包一支 apply-*.js。
+逐條判定 ready / already_applied / needs_approval / blocked;核准只認 `data/ingest/approvals/`;高風險要 SOL + 臨床安全、加深/修正要 Ting;
+同一包已核准的先上,其他隔離;稽核檔可回滾。審核佇列 `data/ingest/review_queue.json`(P06–P14,11 列)。**這次沒有寫任何 canonical 資料。**
+Antigravity 交件格式見 ANTIGRAVITY_HANDOFF;Codex 之後要做審核佇列畫面時,讀這個 JSON 即可(UI freeze,這次不碰畫面)。
+
 ## 2026-12-16 Claude:學習層開放寫入前的準備(保護、值得學、知識缺口、收據)
 
 Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒有寫任何病例、交接格式閘門照舊擋 `learning`**(開閘門要先用一位病人跑往返,

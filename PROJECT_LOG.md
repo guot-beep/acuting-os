@@ -1,3 +1,13 @@
+## 2026-12-16 — 研究包整合引擎 knowledge-ingest v1(Claude)
+
+Ting:「Knowledge Infrastructure & Mass Ingestion Program」Priority 0/1 基礎設施。
+
+- **做了什麼**:`scripts/knowledge-ingest.js`(discover / check / preview / apply / rollback / lift / queue)+ 契約 `docs/KNOWLEDGE_PATCH_CONTRACT.md` + 審核佇列 `data/ingest/review_queue.json`(P06–P14 共 11 列)+ 欄位擴充登記 `data/ingest/field_extensions.json`(空)。重用 apply-field-ledger 的路徑解析;退役判定與 validate-retired-id-references 同一規則。
+- **數字**:`node scripts/test-knowledge-ingest.js` 23/23;故意弄壞 12 種 12/12 抓到。真資料乾跑(唯讀,沒寫):P13 lift 326 條 → 待核准 326、擋下 0(高風險 51);P14 lift 679 條 → 待核准 504、擋下 175(7 個證型庫沒用過的欄位)。
+- **canonical 資料 0 筆變動**;沒有碰 UI、病例、D1。CI 加兩步(引擎合成測試、佇列格式)。
+- **未做**:P07 安全修正轉契約條目(等 SOL)、P08/P09/P10/P11 契約審查、P06 A/E、核准檔範本與第一次正式 apply。
+- 研究包交件格式已寫進 ANTIGRAVITY_HANDOFF;AI_TEAM_HANDOFF 一段連結。
+
 ## 2026-12-16 — 考綱缺卡:桂枝加龍骨牡蠣湯上線、蠲痹湯待裁(Claude)
 
 Ting:「D40 核准，羚角鉤藤飲跟湯是同一首方」「先補那兩張缺的方劑卡」。

@@ -1,0 +1,209 @@
+{
+  "contract": "acuting-knowledge-review-queue-v1",
+  "policy": [
+    "一個研究包一列;package_id = data/staging/ 底下的資料夾名。派工單本身仍在 docs/ANTIGRAVITY_HANDOFF.md,這裡只記審核狀態。",
+    "狀態詞彙:pending / in_review / approved / partial / rejected / not_applicable。integration_readiness:not_ready / partial / ready / integrated / on_hold。",
+    "schema 或驗證器 PASS 不等於臨床內容已核准:sol_review 與 clinical_safety 只依 SOL / Ting 原話改,研究包自己的宣稱不算。",
+    "逐條核准寫在 data/ingest/approvals/<package>__<batch>.json,落庫只走 node scripts/knowledge-ingest.js apply。",
+    "branch / head_sha / base_main_sha 由 node scripts/knowledge-ingest.js discover 對照;其他欄位由 Claude 依審核結果更新。"
+  ],
+  "updated_at": "2026-12-16",
+  "packages": [
+    {
+      "package_id": "package06",
+      "branch": "antigravity/p06-swcs-board-pack-20261216",
+      "head_sha": "d78be22f",
+      "base_main_sha": "34fbb276",
+      "scope": "SWCS 1–3 與 Board Exam:A 考綱對照、B 急症卡加深 7、C 空病理卡 13、D 新病症 3 + 高血壓修訂、E SWCS1/3 檢驗",
+      "record_count": "B 7 + C 13 + D 4 已落庫;A、E 留 staging",
+      "source_verification": "partial",
+      "sol_review": "not_applicable",
+      "clinical_safety": "partial",
+      "architecture_review": "partial",
+      "integration_readiness": "partial",
+      "blockers": [
+        "Track A 考綱對照:D40 board_tags 第一期已上(CH Appendix A/C),Track A 的 domain 對照列在 D40「未做」;且 Track A 引用 7 個已退役 id(例 pattern.liver_fire_flaring、herb.sha_shen),validate-retired-id-references 會擋",
+        "Track E SWCS1/3 檢驗:data/exams 沒有檢驗項目的正式入庫契約"
+      ],
+      "integration_commits": ["db86829c"]
+    },
+    {
+      "package_id": "package07",
+      "branch": "antigravity/p07-academic-safety-research-20261216",
+      "head_sha": "54fefd67",
+      "base_main_sha": "f81dfd8f",
+      "scope": "SWCS 1–3 學術覆蓋、NCBAHM 未對應稽核、西藥安全複查 batch1(42 種逾期中 20 種全 XML)、中藥-西藥安全 batch1",
+      "record_count": "西藥 42 種(20 種逐節稽核)",
+      "source_verification": "in_review",
+      "sol_review": "in_review",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "SOL 第一輪醫學證據驗收中(Ting 2026-12-16:未驗收前不合併)",
+        "藥物安全欄位要轉成 acuting-knowledge-patch-v1 逐欄條目(fill/correct + expect);source recheck queue 不得在套用安全修正前清除或改 retrieved_date"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package07_batch2",
+      "branch": "antigravity/p07-batch2-safety-research-20261216",
+      "head_sha": "4dca96ae",
+      "base_main_sha": "f81dfd8f",
+      "scope": "P07 一致性對帳、西藥安全複查 batch2、中藥安全 batch2、證據與管轄框架、P08 衛教提案",
+      "record_count": "見 manifest(task2 西藥 22 種)",
+      "source_verification": "in_review",
+      "sol_review": "in_review",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "SOL 第一輪醫學證據驗收中",
+        "同 package07:安全修正先轉契約格式,source recheck queue 不得提前清除"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package08",
+      "branch": "antigravity/p08-patient-education-research-20261216",
+      "head_sha": "41fcdc04",
+      "base_main_sha": "d897565f",
+      "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級",
+      "record_count": "15 主題",
+      "source_verification": "in_review",
+      "sol_review": "in_review",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "Rev 4 安全整改與 SOL 驗收完成前,不開放正式病人衛教自動選取",
+        "三個資料契約尚待 Claude 架構審查;衛教語言獨立於介面語言",
+        "patient_education 沒有正式集合,引擎會擋 unknown_collection(先定契約)"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package09",
+      "branch": "antigravity/p09-global-localization-audit-20261216",
+      "head_sha": "c84a53c7",
+      "base_main_sha": "d897565f",
+      "scope": "全站語言資料盤點與修復候選",
+      "record_count": "見 manifest",
+      "source_verification": "not_applicable",
+      "sol_review": "pending",
+      "clinical_safety": "not_applicable",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "語言資料契約與共用 localization 架構待 Claude 審查;大量 UI 修改交 Codex(UI freeze)"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package10",
+      "branch": "antigravity/p10-knowledge-graph-audit-20261216",
+      "head_sha": "a21c04f9",
+      "base_main_sha": "d897565f",
+      "scope": "知識圖譜稽核:關聯類型、canonical mapping、反向索引、可達性、修復候選",
+      "record_count": "見 manifest",
+      "source_verification": "not_applicable",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "關聯類型要對照 data/config/relation_registry.json(29 條邊)審查;安全關聯規則要臨床安全核准"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package11",
+      "branch": "antigravity/p11-clinic-entry-exam-matrix-20261216",
+      "head_sha": "8da37837",
+      "base_main_sha": "d897565f",
+      "scope": "Clinic Entry Exam 13 領域覆蓋矩陣、特定穴分類、CNT 安全、課程與國考來源標記",
+      "record_count": "見 manifest",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "CEE 資料契約待審:Bastyr 課程與 NCBAHM 國考要獨立來源標記,不能混成一個 board 標記"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package12",
+      "branch": "antigravity/p12-pharmacology-batch1-20261216",
+      "head_sha": "6a1adefe",
+      "base_main_sha": "b97c4477",
+      "scope": "西藥擴充 batch1:25 種 + 新分類候選",
+      "record_count": "25",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "派工索引沒有登記(巡檢旗標 8ad04a7a),等 Ting 裁定是否收進正式流程",
+        "新卡要轉成 add_record 條目;安全欄位全部是高風險,要 SOL + 臨床安全核准"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package12_batch2",
+      "branch": "antigravity/p12-pharmacology-batch2-20261216",
+      "head_sha": "346db09f",
+      "base_main_sha": "de7dcaa3",
+      "scope": "西藥擴充 batch2:25 種(累計 115)+ 新分類候選",
+      "record_count": "25",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "同 package12:派工索引沒有登記"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package13",
+      "branch": "antigravity/p13-condition-deepening-batch1-20261216",
+      "head_sha": "78c94ad9",
+      "base_main_sha": "b97c4477",
+      "scope": "511 筆病症完整度盤點 + batch1 加深 25 張",
+      "record_count": "25 張 / 契約條目 326(lift 乾跑)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "in_review",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "派工索引沒有登記(巡檢旗標 8ad04a7a)",
+        "乾跑:326 條內容閘門全過、0 條覆寫既有內容;其中 51 條紅旗類是高風險,要 SOL + 臨床安全核准;extended_research_enrichment 25 區塊沒有正式欄位,留 staging"
+      ],
+      "integration_commits": []
+    },
+    {
+      "package_id": "package14",
+      "branch": "antigravity/p14-tcm-pattern-deepening-batch1-20261216",
+      "head_sha": "c52795b4",
+      "base_main_sha": "de7dcaa3",
+      "scope": "154 筆證型完整度盤點 + batch1 加深 25 張",
+      "record_count": "25 張 / 契約條目 679(lift 乾跑)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "in_review",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "派工索引沒有登記(巡檢旗標 8ad04a7a)",
+        "乾跑:175 條寫進證型庫從沒用過的 7 個欄位(root_or_branch、contraindications_*、cautions_*、mistreatment_consequence_*),要先進 data/ingest/field_extensions.json 並確認畫面會印",
+        "其餘 504 條待核准,其中 50 條禁忌/慎用是高風險"
+      ],
+      "integration_commits": []
+    }
+  ]
+}

@@ -21,6 +21,12 @@
 允許的檔案:各自的 `data/staging/package07*/`、`data/staging/package08/`。禁止:canonical `data/**.json`、`data/generated/**`、UI、scripts。
 **流程(之後的 P09–P11 同樣適用):** SOL 派工 → Antigravity 在獨立分支做 → SOL 第一輪驗收 → Claude 做架構、安全與正式整合審核 → 落庫。新的 Package 編號開工前先在這張表登記。
 
+**交件格式(2026-12-16 起,Ting「讓 Antigravity 可以持續大量生產醫學知識」)。** 要進正式庫的內容,
+除了 manifest,另交一份 `data/staging/<package>/<名>.patch.json`,格式照 [`docs/KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md)。
+交件前自己跑 `node scripts/knowledge-ingest.js check <patch>`,把 `blocked` 修到 0(`needs_approval` 是正常的,核准由 Claude 依 Ting/SOL 原話登記)。
+不用再每包寫 `run_*_tests.mjs`。各包審核狀態在 `data/ingest/review_queue.json`(本表仍是派工正本)。
+P13/P14 這種 `canonical_field_patches_additive` 舊格式,Claude 用 `lift` 轉,不用重交;P14 有 7 個證型庫從沒用過的欄位(175 條),要先定欄位契約。
+
 ---
 
 ## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——新分支 P09/P10/P11,這份檔案沒有登記派工單
