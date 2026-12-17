@@ -1,0 +1,945 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12",
+  "batch": "batch5_taxonomy_prerequisites",
+  "branch": "antigravity/p12-pharmacology-batch5-20261216",
+  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "scope": "Prerequisite drug_systems, drug_targets, and drug_classes required before applying p12_batch5_28_drugs.patch.json (note: overlaps cleanly with earlier B1/B2 proposals via idempotent add_record)",
+  "items": [
+    {
+      "item_id": "package12.batch5.tax.drugtarget.dopamine_d2_5ht2a",
+      "op": "add_record",
+      "record_id": "drugtarget.dopamine_d2_5ht2a",
+      "record": {
+        "id": "drugtarget.dopamine_d2_5ht2a",
+        "name_en": "Dopamine D2 and Serotonin 5-HT2A Receptors",
+        "name_zh": "多巴胺 D2 與血清素 5-HT2A 受體",
+        "location_en": "Mesolimbic and nigrostriatal CNS synapses",
+        "location_zh": "中腦邊緣與黑質紋狀體突觸",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.atypical_antipsychotics",
+      "op": "add_record",
+      "record_id": "drugclass.atypical_antipsychotics",
+      "record": {
+        "id": "drugclass.atypical_antipsychotics",
+        "name_en": "Second-Generation (Atypical) Antipsychotics",
+        "name_zh": "第二代（非典型）抗精神病藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.alpha2_5ht2_5ht3_h1",
+      "op": "add_record",
+      "record_id": "drugtarget.alpha2_5ht2_5ht3_h1",
+      "record": {
+        "id": "drugtarget.alpha2_5ht2_5ht3_h1",
+        "name_en": "Presynaptic Alpha-2, 5-HT2/5-HT3, and H1 Receptors",
+        "name_zh": "突觸前甲型-2、5-HT2／5-HT3 與 H1 受體",
+        "location_en": "Central noradrenergic and serotonergic neurons",
+        "location_zh": "中樞正腎上腺素與血清素神經元",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.alpha2_antagonist_antidepressants",
+      "op": "add_record",
+      "record_id": "drugclass.alpha2_antagonist_antidepressants",
+      "record": {
+        "id": "drugclass.alpha2_antagonist_antidepressants",
+        "name_en": "Alpha-2 Antagonist Atypical Antidepressants",
+        "name_zh": "甲型-2 拮抗非典型抗憂鬱藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.serotonin_1a_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.serotonin_1a_receptor",
+      "record": {
+        "id": "drugtarget.serotonin_1a_receptor",
+        "name_en": "Serotonin 5-HT1A Receptor",
+        "name_zh": "血清素 5-HT1A 受體",
+        "location_en": "CNS raphe nuclei and limbic circuits",
+        "location_zh": "中樞縫核與邊緣系統",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.azapirone_anxiolytics",
+      "op": "add_record",
+      "record_id": "drugclass.azapirone_anxiolytics",
+      "record": {
+        "id": "drugclass.azapirone_anxiolytics",
+        "name_en": "Azapirone Non-Benzodiazepine Anxiolytics",
+        "name_zh": "氮雜螺環酮非苯二氮平抗焦慮藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.dopamine_agonists",
+      "op": "add_record",
+      "record_id": "drugclass.dopamine_agonists",
+      "record": {
+        "id": "drugclass.dopamine_agonists",
+        "name_en": "Non-Ergot Dopamine Agonists",
+        "name_zh": "非麥角類多巴胺致效劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.nmda_glutamate_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.nmda_glutamate_receptor",
+      "record": {
+        "id": "drugtarget.nmda_glutamate_receptor",
+        "name_en": "NMDA Glutamate Receptor Channel",
+        "name_zh": "NMDA 麩胺酸受體通道",
+        "location_en": "Cortical and hippocampal CNS synapses",
+        "location_zh": "大腦皮質與海馬迴突觸",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.nmda_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.nmda_antagonists",
+      "record": {
+        "id": "drugclass.nmda_antagonists",
+        "name_en": "NMDA Receptor Antagonists (Dementia)",
+        "name_zh": "NMDA 受體拮抗劑（失智症）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugsystem.infectious_disease",
+      "op": "add_record",
+      "record_id": "drugsystem.infectious_disease",
+      "record": {
+        "id": "drugsystem.infectious_disease",
+        "name_en": "Infectious Disease and Antimicrobials",
+        "name_zh": "感染科與抗微生物用藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.penicillin_binding_proteins",
+      "op": "add_record",
+      "record_id": "drugtarget.penicillin_binding_proteins",
+      "record": {
+        "id": "drugtarget.penicillin_binding_proteins",
+        "name_en": "Bacterial Penicillin-Binding Proteins (PBPs)",
+        "name_zh": "細菌青黴素結合蛋白（PBPs）",
+        "location_en": "Bacterial cell-wall peptidoglycan layer",
+        "location_zh": "細菌細胞壁肽聚醣層",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.cephalosporins",
+      "op": "add_record",
+      "record_id": "drugclass.cephalosporins",
+      "record": {
+        "id": "drugclass.cephalosporins",
+        "name_en": "Cephalosporin Antibiotics",
+        "name_zh": "頭孢菌素類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.bacterial_50s_ribosome",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_50s_ribosome",
+      "record": {
+        "id": "drugtarget.bacterial_50s_ribosome",
+        "name_en": "Bacterial 50S Ribosomal Subunit",
+        "name_zh": "細菌 50S 核糖體次單元",
+        "location_en": "Bacterial cytoplasm",
+        "location_zh": "細菌細胞質核糖體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.macrolides",
+      "op": "add_record",
+      "record_id": "drugclass.macrolides",
+      "record": {
+        "id": "drugclass.macrolides",
+        "name_en": "Macrolide Antibiotics",
+        "name_zh": "巨環類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.dna_gyrase_topo_iv",
+      "op": "add_record",
+      "record_id": "drugtarget.dna_gyrase_topo_iv",
+      "record": {
+        "id": "drugtarget.dna_gyrase_topo_iv",
+        "name_en": "Bacterial DNA Gyrase and Topoisomerase IV",
+        "name_zh": "細菌 DNA 旋轉酶與拓撲異構酶 IV",
+        "location_en": "Bacterial chromosome replication complex",
+        "location_zh": "細菌染色體複製複合體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.fluoroquinolones",
+      "op": "add_record",
+      "record_id": "drugclass.fluoroquinolones",
+      "record": {
+        "id": "drugclass.fluoroquinolones",
+        "name_en": "Fluoroquinolone Antibiotics",
+        "name_zh": "氟喹諾酮類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.bacterial_ribosomal_dna_damage",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_ribosomal_dna_damage",
+      "record": {
+        "id": "drugtarget.bacterial_ribosomal_dna_damage",
+        "name_en": "Bacterial Flavoprotein-Activated Reactive Intermediates",
+        "name_zh": "細菌黃素蛋白活化產物（DNA 與核糖體損傷）",
+        "location_en": "Lower urinary tract bacteria",
+        "location_zh": "下泌尿道細菌內",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.nitrofuran_urinary_antibiotics",
+      "op": "add_record",
+      "record_id": "drugclass.nitrofuran_urinary_antibiotics",
+      "record": {
+        "id": "drugclass.nitrofuran_urinary_antibiotics",
+        "name_en": "Urinary Nitrofuran Antibiotics",
+        "name_zh": "泌尿道硝基呋喃抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.lincosamides",
+      "op": "add_record",
+      "record_id": "drugclass.lincosamides",
+      "record": {
+        "id": "drugclass.lincosamides",
+        "name_en": "Lincosamide Antibiotics",
+        "name_zh": "林可醯胺類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.viral_dna_polymerase",
+      "op": "add_record",
+      "record_id": "drugtarget.viral_dna_polymerase",
+      "record": {
+        "id": "drugtarget.viral_dna_polymerase",
+        "name_en": "Herpesvirus DNA Polymerase",
+        "name_zh": "皰疹病毒 DNA 聚合酶",
+        "location_en": "Herpesvirus-infected host cells",
+        "location_zh": "受皰疹病毒感染之宿主細胞",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.nucleoside_antivirals",
+      "op": "add_record",
+      "record_id": "drugclass.nucleoside_antivirals",
+      "record": {
+        "id": "drugclass.nucleoside_antivirals",
+        "name_en": "Anti-Herpesvirus Nucleoside Analogs",
+        "name_zh": "抗皰疹病毒核苷類似物",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.influenza_neuraminidase",
+      "op": "add_record",
+      "record_id": "drugtarget.influenza_neuraminidase",
+      "record": {
+        "id": "drugtarget.influenza_neuraminidase",
+        "name_en": "Influenza A/B Neuraminidase",
+        "name_zh": "流感病毒神經胺酸酶",
+        "location_en": "Respiratory epithelial infected cell surface",
+        "location_zh": "受感染呼吸道上皮細胞表面",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.neuraminidase_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.neuraminidase_inhibitors",
+      "record": {
+        "id": "drugclass.neuraminidase_inhibitors",
+        "name_en": "Influenza Neuraminidase Inhibitors",
+        "name_zh": "流感神經胺酸酶抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.fungal_squalene_epoxidase",
+      "op": "add_record",
+      "record_id": "drugtarget.fungal_squalene_epoxidase",
+      "record": {
+        "id": "drugtarget.fungal_squalene_epoxidase",
+        "name_en": "Fungal Squalene Epoxidase",
+        "name_zh": "黴菌角鯊烯環氧酶",
+        "location_en": "Fungal cell membrane ergosterol pathway",
+        "location_zh": "黴菌細胞膜麥角固醇合成路徑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.allylamine_antifungals",
+      "op": "add_record",
+      "record_id": "drugclass.allylamine_antifungals",
+      "record": {
+        "id": "drugclass.allylamine_antifungals",
+        "name_en": "Allylamine Antifungals",
+        "name_zh": "丙烯胺類抗黴菌藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugsystem.oncology_immunology",
+      "op": "add_record",
+      "record_id": "drugsystem.oncology_immunology",
+      "record": {
+        "id": "drugsystem.oncology_immunology",
+        "name_en": "Oncology and Immunology",
+        "name_zh": "腫瘤與免疫調節用藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.lysosomal_tlr_signaling",
+      "op": "add_record",
+      "record_id": "drugtarget.lysosomal_tlr_signaling",
+      "record": {
+        "id": "drugtarget.lysosomal_tlr_signaling",
+        "name_en": "Endosomal/Lysosomal pH and TLR7/9 Signaling",
+        "name_zh": "溶酶體 pH 值與 TLR7／9 訊號路徑",
+        "location_en": "Antigen-presenting immune cells",
+        "location_zh": "免疫抗原呈現細胞溶酶體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.antimalarial_dmards",
+      "op": "add_record",
+      "record_id": "drugclass.antimalarial_dmards",
+      "record": {
+        "id": "drugclass.antimalarial_dmards",
+        "name_en": "4-Aminoquinoline Immunomodulatory DMARDs",
+        "name_zh": "四胺基喹啉免疫調節抗風濕藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.nfkb_prostaglandin_folate",
+      "op": "add_record",
+      "record_id": "drugtarget.nfkb_prostaglandin_folate",
+      "record": {
+        "id": "drugtarget.nfkb_prostaglandin_folate",
+        "name_en": "Colonic 5-ASA Anti-Inflammatory and Synovial Immune Pathways",
+        "name_zh": "結腸局部抗發炎與滑膜免疫調節路徑",
+        "location_en": "Colonic mucosa and synovial tissue",
+        "location_zh": "結腸黏膜與關節滑膜",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.aminosalicylate_dmards",
+      "op": "add_record",
+      "record_id": "drugclass.aminosalicylate_dmards",
+      "record": {
+        "id": "drugclass.aminosalicylate_dmards",
+        "name_en": "Aminosalicylate Anti-Inflammatory DMARDs",
+        "name_zh": "胺基水楊酸抗發炎抗風濕藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.tnf_alpha",
+      "op": "add_record",
+      "record_id": "drugtarget.tnf_alpha",
+      "record": {
+        "id": "drugtarget.tnf_alpha",
+        "name_en": "Tumor Necrosis Factor Alpha (TNF-alpha)",
+        "name_zh": "腫瘤壞死因子 alpha（TNF-alpha）",
+        "location_en": "Circulating and synovial proinflammatory cytokines",
+        "location_zh": "血中與發炎關節組織",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.tnf_alpha_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.tnf_alpha_inhibitors",
+      "record": {
+        "id": "drugclass.tnf_alpha_inhibitors",
+        "name_en": "TNF-Alpha Inhibitor Biologics",
+        "name_zh": "腫瘤壞死因子抑制生物製劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.pde5",
+      "op": "add_record",
+      "record_id": "drugtarget.pde5",
+      "record": {
+        "id": "drugtarget.pde5",
+        "name_en": "Phosphodiesterase Type 5 (PDE5)",
+        "name_zh": "第五型磷酸二酯酶（PDE5）",
+        "location_en": "Corpus cavernosum, prostate, and pulmonary arterial smooth muscle",
+        "location_zh": "陰莖海綿體、攝護腺與肺動脈平滑肌",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.pde5_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.pde5_inhibitors",
+      "record": {
+        "id": "drugclass.pde5_inhibitors",
+        "name_en": "Phosphodiesterase-5 (PDE5) Inhibitors",
+        "name_zh": "第五型磷酸二酯酶抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.xanthine_oxidase",
+      "op": "add_record",
+      "record_id": "drugtarget.xanthine_oxidase",
+      "record": {
+        "id": "drugtarget.xanthine_oxidase",
+        "name_en": "Xanthine Oxidase",
+        "name_zh": "黃嘌呤氧化酶",
+        "location_en": "Hepatic purine catabolism pathway",
+        "location_zh": "肝臟嘌呤代謝路徑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.xanthine_oxidase_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.xanthine_oxidase_inhibitors",
+      "record": {
+        "id": "drugclass.xanthine_oxidase_inhibitors",
+        "name_en": "Xanthine Oxidase Inhibitors",
+        "name_zh": "黃嘌呤氧化酶抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.pcsk9",
+      "op": "add_record",
+      "record_id": "drugtarget.pcsk9",
+      "record": {
+        "id": "drugtarget.pcsk9",
+        "name_en": "Proprotein Convertase Subtilisin/Kexin Type 9 (PCSK9)",
+        "name_zh": "前蛋白轉化酶枯草溶菌素 9（PCSK9）",
+        "location_en": "Plasma / hepatic LDL receptor clearance",
+        "location_zh": "血漿與肝細胞 LDL 受體回收路徑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.pcsk9_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.pcsk9_inhibitors",
+      "record": {
+        "id": "drugclass.pcsk9_inhibitors",
+        "name_en": "PCSK9 Inhibitor Monoclonal Antibodies",
+        "name_zh": "PCSK9 抑制單株抗體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.sglt2",
+      "op": "add_record",
+      "record_id": "drugtarget.sglt2",
+      "record": {
+        "id": "drugtarget.sglt2",
+        "name_en": "Sodium-Glucose Cotransporter 2 (SGLT2)",
+        "name_zh": "第二型鈉－葡萄糖協同轉運蛋白（SGLT2）",
+        "location_en": "Proximal renal tubule",
+        "location_zh": "近端腎小管",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.sglt2_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.sglt2_inhibitors",
+      "record": {
+        "id": "drugclass.sglt2_inhibitors",
+        "name_en": "SGLT2 Inhibitors",
+        "name_zh": "SGLT2 抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.dpp4",
+      "op": "add_record",
+      "record_id": "drugtarget.dpp4",
+      "record": {
+        "id": "drugtarget.dpp4",
+        "name_en": "Dipeptidyl Peptidase-4 (DPP-4)",
+        "name_zh": "二肽基肽酶-4（DPP-4）",
+        "location_en": "Vascular endothelium and circulating plasma",
+        "location_zh": "血管內皮與循環血漿",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.dpp4_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.dpp4_inhibitors",
+      "record": {
+        "id": "drugclass.dpp4_inhibitors",
+        "name_en": "DPP-4 Inhibitors",
+        "name_zh": "DPP-4 抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.pancreatic_katp_channel",
+      "op": "add_record",
+      "record_id": "drugtarget.pancreatic_katp_channel",
+      "record": {
+        "id": "drugtarget.pancreatic_katp_channel",
+        "name_en": "Pancreatic Beta-Cell KATP Channel (SUR1)",
+        "name_zh": "胰臟貝他細胞 ATP 敏感鉀通道（SUR1）",
+        "location_en": "Pancreatic islet beta cells",
+        "location_zh": "胰島貝他細胞膜",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.sulfonylureas",
+      "op": "add_record",
+      "record_id": "drugclass.sulfonylureas",
+      "record": {
+        "id": "drugclass.sulfonylureas",
+        "name_en": "Sulfonylurea Insulin Secretagogues",
+        "name_zh": "磺醯脲類降糖藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugtarget.histamine_h1_peripheral",
+      "op": "add_record",
+      "record_id": "drugtarget.histamine_h1_peripheral",
+      "record": {
+        "id": "drugtarget.histamine_h1_peripheral",
+        "name_en": "Peripheral Histamine H1 Receptor",
+        "name_zh": "周邊組織胺 H1 受體",
+        "location_en": "Peripheral vascular endothelium, airway, and skin",
+        "location_zh": "周邊血管內皮、氣道與皮膚",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.second_gen_antihistamines",
+      "op": "add_record",
+      "record_id": "drugclass.second_gen_antihistamines",
+      "record": {
+        "id": "drugclass.second_gen_antihistamines",
+        "name_en": "Second-Generation H1 Antihistamines",
+        "name_zh": "第二代 H1 抗組織胺",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.batch5.tax.drugclass.inhaled_corticosteroids",
+      "op": "add_record",
+      "record_id": "drugclass.inhaled_corticosteroids",
+      "record": {
+        "id": "drugclass.inhaled_corticosteroids",
+        "name_en": "Inhaled Corticosteroids (ICS)",
+        "name_zh": "吸入型類固醇（ICS）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "FDA-DailyMed-RxNorm",
+          "locator": "FDA DailyMed / NLM RxNorm Pharmacology Classification (2026-12-17)",
+          "url": "https://dailymed.nlm.nih.gov/"
+        }
+      ]
+    }
+  ]
+}

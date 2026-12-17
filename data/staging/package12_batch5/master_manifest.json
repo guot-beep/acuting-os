@@ -1,0 +1,32 @@
+{
+  "package": "package12",
+  "batch": "batch5",
+  "contract": "acuting-knowledge-patch-v1",
+  "branch": "antigravity/p12-pharmacology-batch5-20261216",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "production_authorization": "NOT_GRANTED",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "created_at": "2026-12-17",
+  "apply_order_note": "Apply p12_batch5_taxonomy_prerequisites.patch.json FIRST (0 blocked against current main); then p12_batch5_28_drugs.patch.json resolves all taxonomy IDs cleanly.",
+  "summary": {
+    "batch5_new_drugs": 28,
+    "pure_in_rxcuis": 28,
+    "boxed_warning_drugs": 8,
+    "medlineplus_verified_exact": 28,
+    "prerequisite_taxonomy_items": 47,
+    "projected_cumulative_drugs_after_b5": 199,
+    "remaining_sol_216_after_b5": 27
+  },
+  "deliverable_files": [
+    {
+      "path": "data/staging/package12_batch5/p12_batch5_taxonomy_prerequisites.patch.json",
+      "bytes": 32783,
+      "sha256": "884ab32b71cf845ed82b4e86e41021868152a99ba09f9455ea217ce5df960a3f"
+    },
+    {
+      "path": "data/staging/package12_batch5/p12_batch5_28_drugs.patch.json",
+      "bytes": 276132,
+      "sha256": "48dc2e68838a8aba02fa0aebe4c2f3686648d1f16d654197ec59c71fc321e5ae"
+    }
+  ]
+}
