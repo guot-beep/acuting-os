@@ -1,0 +1,663 @@
+{
+  "package": "package18_19",
+  "module": "physical_examination_expansion_beyond_swcs2_50",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "created_at": "2026-12-16",
+  "swcs2_50_reconciliation": {
+    "canonical_exams_already_on_main": 50,
+    "swcs2_lab_coverage_on_main": "50/50",
+    "duplicate_with_existing_50": 0,
+    "new_non_swcs2_exams_staged": 15
+  },
+  "d38_safety_policy": [
+    "Single positive physical examination maneuver NEVER confirms a diagnosis; _zh fields strictly avoid diagnostic verbs (\"確診\", \"診斷為\").",
+    "Diagnostic accuracy values always state their source study population and highlight low-sensitivity rule-out limits and operator-training constraints (e.g., HINTS-Plus)."
+  ],
+  "records": [
+    {
+      "id": "exam.murphy_sign",
+      "exam_type": "abdominal_palpation",
+      "region": "Abdomen (RUQ)",
+      "name_en": "Murphy's Sign",
+      "name_zh": "莫菲氏徵象（Murphy 徵象）",
+      "aliases": [
+        "Inspiratory arrest sign"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Right upper quadrant (RUQ) abdominal pain, postprandial biliary pain, nausea/vomiting, or fever suggesting acute gallbladder inflammation.",
+      "indications_zh": "右上腹痛、餐後膽絞痛、噁心嘔吐或發燒等疑似急性膽囊發炎情境。",
+      "supports_condition_ids": [
+        "cond.acute_cholecystitis",
+        "cond.gallstone_disease"
+      ],
+      "procedure_en": "With the patient supine, place fingers gently beneath the right costal margin at the midclavicular line (gallbladder fossa) and ask the patient to take a deep breath in so the descending diaphragm brings the gallbladder against the examining hand; compare with the left upper quadrant.",
+      "procedure_zh": "病人仰臥，檢查者將手指輕放於右側鎖骨中線肋緣下方（膽囊區），請病人深吸氣使橫膈下降帶動膽囊觸及手指，並與左上腹比較。",
+      "positive_finding_en": "Sudden involuntary cessation of inspiration (inspiratory arrest) due to sharp RUQ pain as the inflamed gallbladder contacts the examiner's fingers.",
+      "positive_finding_zh": "深吸氣時因發炎膽囊觸碰手指引發右上腹銳痛，導致吸氣突然不自主中斷（吸氣中止反應）。",
+      "limitations_en": "Positive result raises likelihood of acute cholecystitis but CANNOT confirm it alone; sensitivity drops markedly in older adults (> 65 yr), diabetic neuropathy, or gangrenous/perforated cholecystitis — a negative Murphy sign NEVER rules out acute cholecystitis (Trowbridge 2003 JAMA, PMID 12503981)!",
+      "limitations_zh": "陽性可提高急性膽囊炎可能性但無法單獨確立，且於高齡、糖尿病神經病變或壞疽穿孔性膽囊炎敏感度顯著下降——陰性絕不可排除急性膽囊炎（Trowbridge 2003，PMID 12503981）。",
+      "cautions_en": "Avoid forceful deep poking if diffuse guarding/peritonitis is present.",
+      "cautions_zh": "若已有瀰漫性腹肌僵硬或腹膜炎徵象，避免用力深壓。",
+      "accuracy": {
+        "sensitivity": "0.65 (95% CI 0.58–0.71)",
+        "specificity": "0.87 (95% CI 0.85–0.89)",
+        "lr_positive": "2.8 (95% CI 0.8–8.6)",
+        "lr_negative": "0.5 (95% CI 0.2–1.0)",
+        "study_population": "Adults presenting with acute abdominal/RUQ pain evaluated for acute cholecystitis (JAMA Rational Clinical Examination meta-analysis, Trowbridge 2003, PMID 12503981)"
+      },
+      "if_positive_referral_guidance_en": "Refer promptly for urgent medical/ED evaluation (RUQ ultrasound & labs); IMMEDIATE ED if accompanied by fever, jaundice, hypotension, or altered mental status (ascending cholangitis/sepsis).",
+      "if_positive_referral_guidance_zh": "陽性伴持續右上腹痛應儘速轉診醫療／急診評估（右上腹超音波與抽血）；若併發燒、黃疸、低血壓或意識改變立即急診（排除急性膽管炎／敗血症）。",
+      "sources": [
+        {
+          "pmid": "12503981",
+          "citation": "Trowbridge RL, Rutkowski NK, Shojania KG. Does this patient have acute cholecystitis? JAMA. 2003 Jan 1;289(1):80-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12503981/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.mcburney_rebound",
+      "exam_type": "abdominal_palpation",
+      "region": "Abdomen (RLQ)",
+      "name_en": "McBurney's Point Tenderness & Rebound / Guarding Assessment",
+      "name_zh": "麥氏點壓痛與反彈痛／腹肌防衛評估",
+      "aliases": [
+        "RLQ tenderness",
+        "Blumberg sign",
+        "Peritoneal signs"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Acute right lower quadrant (RLQ) or periumbilical-migrating abdominal pain, anorexia, nausea, or fever.",
+      "indications_zh": "急性右下腹痛、由臍周轉移至右下腹疼痛、厭食噁心或發燒。",
+      "supports_condition_ids": [
+        "cond.appendicitis"
+      ],
+      "procedure_en": "Locate McBurney's point one-third of the distance from the right anterior superior iliac spine (ASIS) to the umbilicus. Begin gentle palpation AWAY from the painful quadrant first, finish gently at the RLQ; assess for involuntary abdominal wall rigidity/guarding, cough tenderness, or gentle percussion tenderness (often preferred over painful forceful rebound release).",
+      "procedure_zh": "麥氏點位於右側髂前上棘（ASIS）至肚臍連線之外 1/3 處。先從非疼痛腹區輕柔觸診起，最後輕壓右下腹評估局部壓痛、不自主腹肌僵硬（防衛）、咳嗽震痛或輕叩痛（優於劇痛性用力反彈測試）。",
+      "positive_finding_en": "Focal maximal RLQ tenderness at McBurney's point, involuntary muscular rigidity/guarding, or sharp pain provoked by gentle percussion/cough/release (suggesting localized parietal peritoneal irritation).",
+      "positive_finding_zh": "麥氏點明顯局部壓痛、不自主腹肌僵硬防衛，或輕叩／咳嗽／放手時引發腹膜刺激銳痛。",
+      "limitations_en": "Retrocecal appendix or pregnancy (displaced appendix!) may produce atypical flank/RUQ pain with minimal anterior McBurney tenderness; RLQ tenderness also occurs in ovarian torsion, ectopic pregnancy, IBD, diverticulitis, and nephrolithiasis — NEVER rely on a single sign (Wagner 1996 JAMA, PMID 8918857).",
+      "limitations_zh": "盲腸後位闌尾或懷孕（子宮推擠移位）可致非典型側腰或右上腹痛；右下腹痛亦可見於子宮外孕、卵巢扭轉、腎結石與發炎性腸病，絕不可單憑一項徵象下結論（Wagner 1996，PMID 8918857）。",
+      "cautions_en": "Avoid repeated aggressive rebound maneuvers once peritoneal irritation is evident; ALWAYS consider ectopic pregnancy in reproductive-age females with lower abdominal pain.",
+      "cautions_zh": "一旦發現腹膜刺激徵象即應停止反覆重壓；育齡女性下腹痛務必警覺並排除子宮外孕！",
+      "accuracy": {
+        "sensitivity": "RLQ pain ~0.81; Rigidity ~0.27 (highly variable)",
+        "specificity": "Rigidity ~0.83–0.90; RLQ pain ~0.53",
+        "lr_positive": "Rigidity ~3.8; Migration of pain ~3.2",
+        "lr_negative": "RLQ pain absence ~0.2–0.3",
+        "study_population": "Adults presenting with acute abdominal pain evaluated for appendicitis (JAMA Rational Clinical Examination review, Wagner 1996, PMID 8918857)"
+      },
+      "if_positive_referral_guidance_en": "IMMEDIATE ED referral for acute surgical/imaging evaluation; withhold oral food/drink and DO NOT needle over acute surgical abdomen.",
+      "if_positive_referral_guidance_zh": "高度懷疑急性闌尾炎或腹膜炎須立即轉送急診外科與影像評估，暫停進食飲水並禁止局部針刺。",
+      "sources": [
+        {
+          "pmid": "8918857",
+          "citation": "Wagner JM, McKinney WP, Carpenter JL. Does this patient have appendicitis? JAMA. 1996 Nov 20;276(19):1589-1594.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8918857/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.rovsing_sign",
+      "exam_type": "abdominal_palpation",
+      "region": "Abdomen (RLQ/LLQ)",
+      "name_en": "Rovsing's Sign",
+      "name_zh": "羅夫辛徵象（Rovsing 徵象）",
+      "aliases": [
+        "Indirect RLQ tenderness"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Adjunctive bedside screen for localized right lower quadrant peritoneal irritation in suspected acute appendicitis.",
+      "indications_zh": "疑似急性闌尾炎時作為右下腹腹膜刺激之輔助床邊檢查。",
+      "supports_condition_ids": [
+        "cond.appendicitis"
+      ],
+      "procedure_en": "With patient supine, apply slow, steady, gentle deep pressure in the LEFT lower quadrant (LLQ) and ask where pain is felt.",
+      "procedure_zh": "病人仰臥，檢查者於「左下腹」緩慢穩定施加輕柔深壓，詢問病人疼痛出現的位置。",
+      "positive_finding_en": "Pain referred to or felt specifically in the RIGHT lower quadrant (RLQ) during LLQ palpation.",
+      "positive_finding_zh": "按壓左下腹時，在「右下腹」誘發明顯疼痛。",
+      "limitations_en": "Relatively specific when present, but LOW sensitivity — absence NEVER excludes appendicitis (Wagner 1996, PMID 8918857).",
+      "limitations_zh": "出現時具一定特異度，但敏感度低——陰性絕不能排除闌尾炎（Wagner 1996，PMID 8918857）。",
+      "cautions_en": "Avoid aggressive palpation in diffuse peritonitis or known abdominal aortic aneurysm.",
+      "cautions_zh": "瀰漫性腹膜炎或已知腹主動脈瘤者避免深壓。",
+      "accuracy": {
+        "sensitivity": "~0.22–0.68 (low to moderate across cohorts)",
+        "specificity": "~0.58–0.96",
+        "lr_positive": "Reported ~2.3–3.5 in pooled series",
+        "lr_negative": "~0.7–0.8 (poor rule-out)",
+        "study_population": "Suspected acute appendicitis cohorts reviewed in Wagner 1996 JAMA (PMID 8918857)"
+      },
+      "if_positive_referral_guidance_en": "Immediate ED referral alongside full acute abdominal evaluation.",
+      "if_positive_referral_guidance_zh": "陽性伴急性腹痛須立即轉急診評估。",
+      "sources": [
+        {
+          "pmid": "8918857",
+          "citation": "Wagner JM, McKinney WP, Carpenter JL. Does this patient have appendicitis? JAMA. 1996 Nov 20;276(19):1589-1594.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8918857/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.psoas_sign",
+      "exam_type": "abdominal_provocation",
+      "region": "Abdomen / Retroperitoneum",
+      "name_en": "Psoas Sign (Iliopsoas Test)",
+      "name_zh": "腰大肌徵象（Psoas 徵象）",
+      "aliases": [
+        "Cope psoas test"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Suspected retrocecal appendicitis, psoas abscess, or retroperitoneal irritation presenting with RLQ/flank/hip-flexor pain.",
+      "indications_zh": "疑似盲腸後位闌尾炎、腰大肌膿瘍或後腹腔刺激伴右下腹／側腰／屈髖痛。",
+      "supports_condition_ids": [
+        "cond.appendicitis"
+      ],
+      "procedure_en": "Either ask supine patient to flex the right hip against gentle downward resistance on the thigh, OR place patient in left lateral decubitus and passively extend the right hip posteriorly.",
+      "procedure_zh": "病人仰臥抵抗檢查者輕壓大腿做右髖屈曲，或側臥於左側由檢查者被動向後伸展右髖。",
+      "positive_finding_en": "Reproducible right lower quadrant / deep pelvic pain provoked by psoas stretch or contraction.",
+      "positive_finding_zh": "拉伸或收縮右側腰大肌時誘發右下腹或深部骨盆疼痛。",
+      "limitations_en": "High specificity when positive (~0.85+) but VERY LOW sensitivity (~0.16) — negative test NEVER rules out appendicitis; can also be positive in psoas abscess, hip pathology, or iliopsoas strain (Wagner 1996, PMID 8918857).",
+      "limitations_zh": "陽性具較高特異度但敏感度極低，陰性絕不可排除闌尾炎；亦可見於腰大肌膿瘍或髂腰肌／髖關節病變（Wagner 1996，PMID 8918857）。",
+      "cautions_en": "Differentiate from primary hip osteoarthritis or lumbar radiculopathy; avoid forceful hip extension in acute hip trauma/arthroplasty.",
+      "cautions_zh": "須與原發髖關節病變或腰神經根壓迫鑑別；急性髖部外傷或關節置換者避免強行後伸。",
+      "accuracy": {
+        "sensitivity": "~0.16",
+        "specificity": "~0.95",
+        "lr_positive": "2.38 (95% CI 1.21–4.67)",
+        "lr_negative": "0.90 (poor rule-out)",
+        "study_population": "Acute appendicitis evaluation cohorts (Wagner 1996 JAMA, PMID 8918857)"
+      },
+      "if_positive_referral_guidance_en": "Urgent/ED evaluation when paired with acute RLQ pain, fever, or GI symptoms (rule out retrocecal appendicitis or psoas abscess).",
+      "if_positive_referral_guidance_zh": "若併急性右下腹痛、發燒或腸胃症狀須立即轉急診排除盲腸後位闌尾炎或腰大肌膿瘍。",
+      "sources": [
+        {
+          "pmid": "8918857",
+          "citation": "Wagner JM, McKinney WP, Carpenter JL. Does this patient have appendicitis? JAMA. 1996 Nov 20;276(19):1589-1594.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8918857/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.obturator_sign",
+      "exam_type": "abdominal_provocation",
+      "region": "Abdomen / Pelvis",
+      "name_en": "Obturator Sign",
+      "name_zh": "閉孔內肌徵象（Obturator 徵象）",
+      "aliases": [
+        "Cope obturator test"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Lower abdominal/pelvic pain when evaluating for pelvic-positioned appendicitis or deep pelvic inflammatory/abscess irritation.",
+      "indications_zh": "下腹或骨盆疼痛時輔助評估骨盆位闌尾炎或深部骨盆發炎刺激。",
+      "supports_condition_ids": [
+        "cond.appendicitis",
+        "cond.chronic_pelvic_pain"
+      ],
+      "procedure_en": "With patient supine, flex the right hip and knee to 90 degrees and gently internally rotate the hip (stretching the obturator internus muscle).",
+      "procedure_zh": "病人仰臥，將右髖與右膝屈曲 90 度後輕柔內旋髖關節以拉伸閉孔內肌。",
+      "positive_finding_en": "Reproducible hypogastric / right lower quadrant pelvic pain during passive internal rotation.",
+      "positive_finding_zh": "被動內旋右髖時誘發下腹恥骨上或右下腹骨盆深層疼痛。",
+      "limitations_en": "Very low sensitivity — negative test NEVER rules out appendicitis; primary hip joint osteoarthritis/FAI causes groin pain during internal rotation and must be distinguished (Wagner 1996, PMID 8918857).",
+      "limitations_zh": "敏感度極低，陰性絕不可排除闌尾炎；且須與髖關節退化或股骨髖臼撞擊所致鼠蹊痛區分（Wagner 1996，PMID 8918857）。",
+      "cautions_en": "Avoid forced internal rotation in hip arthroplasty (dislocation precaution) or acute hip fracture.",
+      "cautions_zh": "髖關節置換術後（防脫臼）或疑似髖部骨折者避免內旋動作。",
+      "accuracy": {
+        "sensitivity": "Low (~0.08 in pooled series)",
+        "specificity": "High (~0.94)",
+        "lr_positive": "Modest/variable",
+        "lr_negative": "~0.98 (cannot rule out)",
+        "study_population": "Suspected acute appendicitis cohorts (Wagner 1996 JAMA, PMID 8918857)"
+      },
+      "if_positive_referral_guidance_en": "Immediate ED referral if accompanied by acute pelvic/RLQ pain, fever, or peritoneal signs.",
+      "if_positive_referral_guidance_zh": "若合併急性下腹／右下腹痛、發燒或腹膜刺激徵象須立即轉急診。",
+      "sources": [
+        {
+          "pmid": "8918857",
+          "citation": "Wagner JM, McKinney WP, Carpenter JL. Does this patient have appendicitis? JAMA. 1996 Nov 20;276(19):1589-1594.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8918857/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.cva_tenderness",
+      "exam_type": "renal_percussion",
+      "region": "Flank / Back (T12–L2)",
+      "name_en": "Costovertebral Angle (CVA) Tenderness (Murphy Kidney Punch)",
+      "name_zh": "肋脊角叩痛（CVA 叩痛）",
+      "aliases": [
+        "Flank percussion tenderness",
+        "Lloyd sign"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Back/flank pain, fever, chills, dysuria, or hematuria — critical screen in acupuncture clinic to differentiate renal infection/stone from mechanical low back pain!",
+      "indications_zh": "腰背或側腰痛、發燒畏寒、排尿灼痛或血尿——為針灸門診區分腎臟感染／結石與一般機械性腰痛之核心篩查！",
+      "supports_condition_ids": [
+        "cond.pyelonephritis",
+        "cond.recurrent_uti"
+      ],
+      "procedure_en": "With patient seated, place the flat palm of one hand over the costovertebral angle (junction of 12th rib and vertebral column) and gently strike the back of your own hand with the ulnar aspect of your opposite fist; compare right and left sides.",
+      "procedure_zh": "病人坐姿，檢查者一手掌平貼於第十二肋與脊柱交界之肋脊角，另一手握拳尺側輕叩自己手背，比較左右兩側反應。",
+      "positive_finding_en": "Deep, dull, sharp, or sickening visceral flank pain elicited on gentle percussion (distinct from superficial paraspinal muscle soreness).",
+      "positive_finding_zh": "輕叩即誘發深部劇烈內臟型側腰鈍痛或銳痛（不同於表層豎脊肌痠痛）。",
+      "limitations_en": "Nonspecific — can also be positive in nephrolithiasis, retrocecal appendicitis, lower rib fracture, or herpes zoster before rash; absence does not exclude pyelonephritis in elderly/immunocompromised/diabetic patients.",
+      "limitations_zh": "非特異性，亦可見於腎結石、盲腸後位闌尾炎、下肋骨折或帶狀疱疹出疹前；高齡、糖尿病或免疫抑制病人即使陰性仍不能排除腎盂腎炎。",
+      "cautions_en": "Strike GENTLY (never hard blows — risk of renal trauma in polycystic kidney disease or anticoagulation!).",
+      "cautions_zh": "務必輕柔叩擊（嚴禁重擊，多囊腎或抗凝用藥者防腎臟挫傷）。",
+      "accuracy": {
+        "sensitivity": null,
+        "specificity": null,
+        "study_population": "Clinical bedside screen widely endorsed across IDSA/primary care urinary tract guidelines; standalone pooled LR not uniformly quantified — always pair with urinalysis/vitals."
+      },
+      "if_positive_referral_guidance_en": "Same-day urgent medical evaluation (urinalysis/culture/antibiotics) when paired with fever or urinary symptoms; IMMEDIATE ED if high fever, rigors, vomiting/inability to keep fluids down, pregnancy, or hypotension (urosepsis!).",
+      "if_positive_referral_guidance_zh": "陽性伴發燒或排尿症狀須當日緊急就醫（驗尿培養與抗生素治療）；若高燒寒顫、劇烈嘔吐無法飲水、懷孕或低血壓立即急診（防尿路敗血症！）。",
+      "sources": [
+        {
+          "title": "MedlinePlus Urinalysis & Kidney Infection Reference",
+          "url": "https://medlineplus.gov/urinalysis.html"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.shifting_dullness",
+      "exam_type": "abdominal_percussion",
+      "region": "Abdomen",
+      "name_en": "Shifting Dullness (Ascites Percussion Screen)",
+      "name_zh": "移動性濁音（腹水叩診篩查）",
+      "aliases": [
+        "Flank dullness test for ascites"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Progressive abdominal distension, ankle edema, jaundice, or chronic liver/heart/malignancy history.",
+      "indications_zh": "進行性腹脹、下肢水腫、黃疸或慢性肝病／心衰／腫瘤病史。",
+      "supports_condition_ids": [
+        "cond.cirrhosis",
+        "cond.heart_failure"
+      ],
+      "procedure_en": "With patient supine, percuss radially outward from the umbilicus (tympanic air-filled bowel) toward the flanks until dullness is heard and mark the border. Roll patient onto one side for 30–60 seconds so free fluid shifts by gravity, then re-percuss the same marked line.",
+      "procedure_zh": "病人仰臥，由肚臍（腸氣鼓音區）向外放射狀叩診至兩側腹出現濁音並標記交界；請病人側臥 30–60 秒待游離液體因重力移位後，於原標記線重新叩診。",
+      "positive_finding_en": "The previously dull upper flank becomes tympanic while the dependent flank dullness shifts medially toward the umbilicus.",
+      "positive_finding_zh": "側臥後上方原本濁音區轉為鼓音，濁音界向下方低垂側移動。",
+      "limitations_en": "Typically requires >= 500–1,500 mL of free peritoneal fluid to detect clinically; abdominal ultrasound is far more sensitive for small ascites and required before paracentesis (Wilson 2022 Med Clin North Am, PMID 35491064).",
+      "limitations_zh": "臨床叩診一般需至少 500–1,500 mL 腹水方易檢出；少量腹水須仰賴腹部超音波確認（Wilson 2022，PMID 35491064）。",
+      "cautions_en": "DO NOT perform deep abdominal acupuncture in patients with suspected ascites (peritoneal puncture -> spontaneous bacterial peritonitis / persistent fluid leak!).",
+      "cautions_zh": "疑似腹水病人「嚴禁深部腹部針刺」（刺破腹膜具自發性細菌性腹膜炎與腹水滲漏風險！）。",
+      "accuracy": {
+        "sensitivity": "~0.60–0.83 (higher with larger fluid volumes)",
+        "specificity": "~0.56–0.72",
+        "study_population": "Adults with suspected cirrhosis/ascites compared against abdominal ultrasound reference (Wilson 2022, PMID 35491064)"
+      },
+      "if_positive_referral_guidance_en": "Prompt medical evaluation (abdominal ultrasound + hepatic/cardiac/renal workup); IMMEDIATE ED if new fever, abdominal tenderness, or confusion (spontaneous bacterial peritonitis / hepatic encephalopathy!).",
+      "if_positive_referral_guidance_zh": "新發腹水須儘速醫療評估（腹部超音波與肝心腎檢驗）；若伴發燒、腹壓痛或意識混亂立即急診（排除自發性細菌性腹膜炎或肝性腦病變！）。",
+      "sources": [
+        {
+          "pmid": "35491064",
+          "citation": "Wilson R, Williams DM. Cirrhosis. Med Clin North Am. 2022 May;106(3):437-446.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35491064/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.hints_plus",
+      "exam_type": "neurologic_vestibular",
+      "region": "Head / Vestibulo-Ocular",
+      "name_en": "HINTS / HINTS-Plus Exam (Trained Examiner Only — Acute Vestibular Syndrome)",
+      "name_zh": "HINTS／HINTS-Plus 急性前庭神經學檢查（限受訓專科使用）",
+      "aliases": [
+        "Head Impulse, Nystagmus, Test of Skew (+ Finger-Rub Hearing)"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "STRICT ELIGIBILITY ONLY: Patients with ACUTE VESTIBULAR SYNDROME (AVS) — continuous, persistent vertigo, nausea/vomiting, gait instability, and spontaneous nystagmus lasting hours to days (NOT intermittent positional vertigo like BPPV, where HINTS is INVALID!).",
+      "indications_zh": "嚴格限定適用條件：僅適用於「急性持續性前庭症候群」（連續不斷眩暈、噁心嘔吐、步態不穩且具自發眼震者）——陣發性姿勢性眩暈（如 BPPV）不適用且無效！",
+      "supports_condition_ids": [
+        "cond.acute_ischemic_stroke",
+        "cond.dizziness_vertigo"
+      ],
+      "procedure_en": "Three oculomotor steps (+ unilateral hearing screen): (1) Head Impulse Test (rapid small-amplitude horizontal head thrust watching for corrective catch-up saccade); (2) Nystagmus gaze test (check if nystagmus reverses direction on left vs right gaze or is vertical/torsional); (3) Alternate cover Test of Skew (vertical ocular misalignment); (+ new unilateral hearing loss = HINTS-Plus).",
+      "procedure_zh": "三步驟眼球運動評估（加單側聽力篩查）：（1）甩頭試驗（觀察有無矯正性追趕掃視）；（2）凝視眼震（是否隨左右看改變方向或呈垂直眼震）；（3）交替遮眼垂直斜偏試驗；（＋新發單側聽力喪失為 HINTS-Plus）。",
+      "positive_finding_en": "INFARCT / CENTRAL DANGEROUS PATTERN (ANY ONE suggests possible posterior-circulation stroke!): Normal (negative) Head Impulse test in AVS, Direction-changing or vertical Nystagmus, Vertical Skew deviation, OR new unilateral hearing loss (AICA stroke).",
+      "positive_finding_zh": "中樞危險警訊（任一項即高度警惕後循環中風！）：持續眩暈卻呈「正常甩頭反應」、方向改變或垂直眼震、交替遮眼出現垂直偏斜，或合併新發單側聽力下降。",
+      "limitations_en": "CRITICAL OPERATOR LIMITATION: While neuro-otology specialists achieved > 96% sensitivity in Kattah 2009 (Stroke, PMID 19762709), a 2020 systematic review (Ohle 2020 Acad Emerg Med, PMID 32167642) demonstrated markedly LOWER accuracy when performed by non-subspecialty clinicians without dedicated training! Acupuncturists MUST NEVER use a benign-appearing HINTS exam to rule out posterior-circulation stroke in acute continuous vertigo — ALWAYS refer acute continuous vertigo + vascular risk factors/ataxia/neurologic deficits to ED!",
+      "limitations_zh": "關鍵操作者限制：雖神經耳科專家於 Kattah 2009（PMID 19762709）具極高敏感度，但 Ohle 2020 系統回顧（PMID 32167642）證實未受專門訓練之非次專科醫師準確度顯著下降！針灸師絕不可憑自覺良性之 HINTS 結果排除急性持續眩暈之中風風險，遇急性持續眩暈或步態不穩／血管風險因子須立即轉送急診！",
+      "cautions_en": "CONTRAINDICATED to perform rapid head-impulse thrusts in suspected cervical spine instability, severe neck pain/trauma, or suspected vertebral artery dissection!",
+      "cautions_zh": "疑似頸椎不穩、劇烈頸痛外傷或疑似椎動脈剝離者「嚴禁施行快速甩頭試驗」！",
+      "accuracy": {
+        "sensitivity": "0.96–1.00 (neuro-otology subspecialists, Kattah 2009) vs 0.83 (95% CI 0.63–0.94, emergency clinicians in Ohle 2020)",
+        "specificity": "0.96 (subspecialists) vs 0.44 (emergency clinicians, Ohle 2020)",
+        "study_population": "Acute vestibular syndrome patients with >= 1 stroke risk factor (Kattah 2009 Stroke PMID 19762709; Ohle 2020 Acad Emerg Med PMID 32167642)"
+      },
+      "if_positive_referral_guidance_en": "IMMEDIATE 911 / STROKE-CENTER EMERGENCY REFERRAL for any central HINTS sign, inability to walk unassisted, acute severe headache/neck pain, diplopia, dysarthria, dysphagia, facial/limb numbness, or ANY unexplained acute continuous vertigo!",
+      "if_positive_referral_guidance_zh": "任何中樞危險徵象、無法獨立行走、急性劇烈頭頸痛、複視／口齒不清／吞嚥困難／肢體麻木，或任何未明原因急性持續性眩暈 -> 立即撥打 911 送中風急救中心！",
+      "sources": [
+        {
+          "pmid": "19762709",
+          "citation": "Kattah JC, Talkad AV, Wang DZ, Hsieh YH, Newman-Toker DE. HINTS to diagnose stroke in the acute vestibular syndrome. Stroke. 2009 Nov;40(11):3504-3510.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19762709/"
+        },
+        {
+          "pmid": "32167642",
+          "citation": "Ohle R, et al. Can Emergency Physicians Accurately Rule Out a Central Cause of Vertigo Using the HINTS Examination? A Systematic Review and Meta-analysis. Acad Emerg Med. 2020 Sep;27(9):887-896.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32167642/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.dix_hallpike",
+      "exam_type": "neurologic_vestibular",
+      "region": "Head / Vestibular",
+      "name_en": "Dix-Hallpike Maneuver",
+      "name_zh": "狄克斯－霍爾派克誘發試驗（Dix-Hallpike）",
+      "aliases": [
+        "Nylen-Barany maneuver"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Brief (< 1 minute) recurrent episodes of spinning vertigo triggered specifically by rolling over in bed, lying down, or looking upward (suspected posterior-canal BPPV — AAO-HNS 2017 CPG, PMID 28248609).",
+      "indications_zh": "翻身、躺下或仰頭誘發之短暫（<1 分鐘）反覆天旋地轉感（疑似後半規管耳石症 BPPV——AAO-HNS 2017 指引，PMID 28248609）。",
+      "supports_condition_ids": [
+        "cond.bppv",
+        "cond.dizziness_vertigo"
+      ],
+      "procedure_en": "Seat patient lengthwise on exam table, turn head 45 degrees toward the tested ear, then smoothly guide patient supine with the head extended ~20 degrees below horizontal while supporting the neck and observing eyes open for 30–60 seconds; return slowly upright and test opposite side.",
+      "procedure_zh": "病人長坐於診療床，頭轉向受測耳 45 度，檢查者穩托頸部平穩引導病人仰躺使頭微後仰低於水平約 20 度，睜眼觀察眼球 30–60 秒；緩慢扶起後再測對側。",
+      "positive_finding_en": "Brief latency (typically 2–10 s), crescendo-decrescendo upbeat-torsional (geotropic) nystagmus accompanied by subjective spinning vertigo lasting < 60 seconds and fatiguing on repetition (supports posterior-canal BPPV).",
+      "positive_finding_zh": "經短暫潛伏期（約 2–10 秒）後出現向上併向地旋轉型眼震伴主觀天旋地轉，持續通常 < 60 秒且重複測試具疲乏現象（支持後半規管 BPPV）。",
+      "limitations_en": "Tests ONLY posterior semicircular canal (negative test does not rule out horizontal-canal BPPV — requires supine roll test — or non-BPPV vestibular/central disorders). Pure downbeat, immediate non-fatiguing, or direction-changing nystagmus WITHOUT vertigo raises suspicion for CENTRAL pathology -> urgent neurology/ED referral!",
+      "limitations_zh": "僅篩查後半規管（陰性不能排除水平半規管耳石症或其他中樞／周邊眩暈）。若出現無潛伏期、純向下垂直眼震或不衰減眼震須高度警惕中樞神經病變並立即轉診！",
+      "cautions_en": "CONTRAINDICATED or modify with extreme caution in cervical spine stenosis/instability, severe kyphoscoliosis, rheumatoid arthritis, carotid/vertebral artery disease, recent spinal surgery, or uncontrolled severe nausea/vomiting (Bhattacharyya 2017, PMID 28248609).",
+      "cautions_zh": "嚴重頸椎狹窄或不穩、類風濕頸椎病、頸／椎動脈血管病變、近期脊椎手術或重度駝背者禁用或須專科調整操作（PMID 28248609）。",
+      "accuracy": {
+        "sensitivity": "~0.79 (95% CI 0.65–0.94 across diagnostic evaluations)",
+        "specificity": "~0.75 (variable; gold-standard clinical reference in AAO-HNS CPG when paired with classic history)",
+        "study_population": "Adults with episodic positional vertigo evaluated for posterior-canal BPPV (AAO-HNS 2017 CPG, Bhattacharyya 2017, PMID 28248609)"
+      },
+      "if_positive_referral_guidance_en": "Classic posterior-canal BPPV -> refer to vestibular PT / ENT / trained clinician for Epley canalith repositioning; IMMEDIATE ED if central/atypical nystagmus or any focal neurologic/stroke signs.",
+      "if_positive_referral_guidance_zh": "典型後半規管表現轉診前庭物理治療或耳鼻喉科評估耳石復位；若出現非典型中樞眼震或任何局灶神經缺損立即轉急診。",
+      "sources": [
+        {
+          "pmid": "28248609",
+          "citation": "Bhattacharyya N, et al. Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update). Otolaryngol Head Neck Surg. 2017 Mar;156(3_suppl):S1-S47.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28248609/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.lachman_test",
+      "exam_type": "orthopedic_knee",
+      "region": "Knee",
+      "name_en": "Lachman Test (ACL Integrity)",
+      "name_zh": "拉克曼測試（Lachman 膝前十字韌帶測試）",
+      "aliases": [
+        "Modified anterior drawer at 20–30 degrees"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Acute or chronic knee pivoting/non-contact twisting injury (\"pop\" sensation, rapid hemarthrosis, giving-way instability) — more sensitive than SWCS2 Anterior Drawer (#39) especially in acute swollen knees!",
+      "indications_zh": "急性或慢性膝關節扭轉傷（聽見斷裂聲、迅速關節血腫、不穩軟腳）——敏感度顯著優於 SWCS2 第 39 項前抽屜測試，尤於急性腫脹膝！",
+      "supports_condition_ids": [
+        "cond.knee_osteoarthritis"
+      ],
+      "procedure_en": "With patient supine and knee flexed 20–30 degrees, firmly stabilize the distal femur with one hand while the other hand grasps the proximal tibia and applies a brisk anterior translational force; always compare translation amplitude and endpoint firmness with the uninjured contralateral knee.",
+      "procedure_zh": "病人仰臥、膝屈曲 20–30 度，檢查者一手穩固固定股骨遠端，另一手握住脛骨近端迅速向前牽拉，並與健側膝比較前移幅度與終點硬度。",
+      "positive_finding_en": "Increased anterior tibial translation compared with the uninjured side AND a \"soft\" or absent firm endpoint.",
+      "positive_finding_zh": "相較健側脛骨前移明顯增加，且缺乏堅實明確之終點感（呈現軟性終點）。",
+      "limitations_en": "PCL tear can cause posterior tibial sag creating a false-positive impression of anterior translation (always check tibial step-off first!); large thigh girth or severe hamstring guarding can reduce sensitivity; definitive tear grading requires MRI (Benjaminse 2006 JOSPT, PMID 16715828).",
+      "limitations_zh": "後十字韌帶斷裂致脛骨後墜可能造成假陽性前移錯覺（必先檢視脛骨階梯凹陷！）；大腿過粗或膕繩肌保護性痙攣會降低敏感度，完整評估仍須 MRI（Benjaminse 2006，PMID 16715828）。",
+      "cautions_en": "Avoid forceful translation in suspected acute knee fracture, acute dislocation (vascular emergency — check pedal pulses!), or severe hemarthrosis.",
+      "cautions_zh": "疑似急性膝部骨折、關節脫臼（須優先檢查足背動脈排除血管急症！）時避免用力牽拉。",
+      "accuracy": {
+        "sensitivity": "0.85 (95% CI 0.83–0.87)",
+        "specificity": "0.94 (95% CI 0.92–0.95)",
+        "study_population": "28 diagnostic studies of acute and chronic suspected ACL ruptures vs arthroscopy/MRI reference (Benjaminse 2006 JOSPT meta-analysis, PMID 16715828)"
+      },
+      "if_positive_referral_guidance_en": "Refer to orthopedics / sports medicine for knee MRI and stability management; IMMEDIATE ED if locked knee, suspected multiligamentous dislocation, or diminished pedal pulse/numbness.",
+      "if_positive_referral_guidance_zh": "轉診骨科／運動醫學評估膝部 MRI 與穩定治療；若膝關節卡鎖、疑似多韌帶脫臼或足背脈搏減弱／足麻立即急診。",
+      "sources": [
+        {
+          "pmid": "16715828",
+          "citation": "Benjaminse A, Gokeler A, van der Schans CP. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther. 2006 May;36(5):267-288.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16715828/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.hawkins_kennedy",
+      "exam_type": "orthopedic_shoulder",
+      "region": "Shoulder",
+      "name_en": "Hawkins-Kennedy Impingement Test",
+      "name_zh": "霍金斯－甘迺迪肩峰下撞擊測試（Hawkins-Kennedy）",
+      "aliases": [
+        "Hawkins impingement sign"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Anterolateral shoulder pain with overhead reaching or sleeping on the affected side (subacromial pain / rotator cuff tendinopathy screening).",
+      "indications_zh": "舉手過肩或側睡壓迫引發之前外側肩痛（篩查肩峰下夾擠與旋轉肌袖肌腱病變）。",
+      "supports_condition_ids": [
+        "cond.subacromial_impingement",
+        "cond.rotator_cuff"
+      ],
+      "procedure_en": "With patient seated, passively forward-flex the shoulder to 90 degrees and flex the elbow to 90 degrees, then gently passively internally rotate the shoulder (bringing greater tuberosity beneath coracoacromial arch).",
+      "procedure_zh": "病人坐姿，檢查者被動將肩關節前屈 90 度、肘屈 90 度，再輕柔被動內旋肩關節使肱骨大結節靠近喙肩弓。",
+      "positive_finding_en": "Reproduction of patient's familiar anterolateral subacromial shoulder pain.",
+      "positive_finding_zh": "誘發病人熟悉之肩前外側肩峰下疼痛。",
+      "limitations_en": "Moderate sensitivity (~0.80) but LOW specificity (~0.56) — positive in many painful shoulder conditions (frozen shoulder, AC joint OA, labral tears, biceps tendinopathy). Should NEVER be interpreted alone; combine in cluster with Painful Arc (#18) and Infraspinatus strength testing (Hegedus 2012 BJSM, PMID 22773322).",
+      "limitations_zh": "具中等敏感度但特異度偏低，在五十肩、肩鎖關節炎或盂唇撕裂亦常陽性；絕不可單獨判讀，應與疼痛弧及肌力測試組成檢查群組（Hegedus 2012，PMID 22773322）。",
+      "cautions_en": "Stop gently at pain onset; avoid forced internal rotation in acute anterior/posterior shoulder instability or acute fracture.",
+      "cautions_zh": "出現疼痛即停止；急性肩關節不穩或疑似骨折者避免強行內旋。",
+      "accuracy": {
+        "sensitivity": "0.80 (95% CI 0.72–0.86)",
+        "specificity": "0.56 (95% CI 0.45–0.67)",
+        "study_population": "Adults with shoulder pain evaluated for subacromial impingement syndrome (Hegedus 2012 BJSM meta-analysis, PMID 22773322)"
+      },
+      "if_positive_referral_guidance_en": "Routine orthopedic/PT correlation if persistent weakness or conservative care fails; urgent referral if acute traumatic loss of active elevation or systemic red flags.",
+      "if_positive_referral_guidance_zh": "若持續無力或保守治療無效常規轉診骨科／物理治療；若急性外傷無法上舉或伴全身紅旗儘速就醫。",
+      "sources": [
+        {
+          "pmid": "22773322",
+          "citation": "Hegedus EJ, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis. Br J Sports Med. 2012 Nov;46(14):964-978.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22773322/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.neer_test",
+      "exam_type": "orthopedic_shoulder",
+      "region": "Shoulder",
+      "name_en": "Neer Impingement Sign",
+      "name_zh": "尼爾肩峰下撞擊測試（Neer 測試）",
+      "aliases": [
+        "Neer test"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Overhead anterolateral shoulder pain screened alongside Hawkins-Kennedy and Painful Arc.",
+      "indications_zh": "過肩動作引發之肩前外側痛，常與 Hawkins-Kennedy 及疼痛弧併用篩查。",
+      "supports_condition_ids": [
+        "cond.subacromial_impingement",
+        "cond.rotator_cuff"
+      ],
+      "procedure_en": "Stabilize the scapula posteriorly with one hand while passively forward-elevating the fully internally rotated (thumb down) arm in the scapular plane.",
+      "procedure_zh": "檢查者一手固定肩胛骨，另一手將完全內旋（拇指朝下）之上肢沿肩胛骨平面被動上舉至終點。",
+      "positive_finding_en": "Reproduction of anterolateral shoulder pain near end-range passive elevation.",
+      "positive_finding_zh": "被動上舉近終點時誘發肩前外側疼痛。",
+      "limitations_en": "Low specificity (~0.60) and modest sensitivity (~0.72) — cannot differentiate subacromial impingement from frozen shoulder, AC joint pathology, or labral tears in isolation (Hegedus 2012 BJSM, PMID 22773322).",
+      "limitations_zh": "特異度偏低且無法單獨區分肩峰下夾擠、五十肩、肩鎖關節炎或盂唇撕裂（Hegedus 2012，PMID 22773322）。",
+      "cautions_en": "Avoid forced end-range elevation in adhesive capsulitis (frozen shoulder) or acute trauma.",
+      "cautions_zh": "五十肩沾黏期或急性外傷者避免硬推上舉。",
+      "accuracy": {
+        "sensitivity": "0.72 (95% CI 0.60–0.81)",
+        "specificity": "0.60 (95% CI 0.52–0.68)",
+        "study_population": "Adults with shoulder pain evaluated for subacromial impingement (Hegedus 2012 BJSM meta-analysis, PMID 22773322)"
+      },
+      "if_positive_referral_guidance_en": "Correlate with full shoulder exam cluster; refer for imaging/orthopedic review if progressive weakness, night pain red flags, or failure of conservative rehab.",
+      "if_positive_referral_guidance_zh": "搭配完整肩部測試群組判讀；若進行性無力、夜間紅旗痛或復健無效則常規轉診。",
+      "sources": [
+        {
+          "pmid": "22773322",
+          "citation": "Hegedus EJ, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis. Br J Sports Med. 2012 Nov;46(14):964-978.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22773322/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.empty_can_jobe",
+      "exam_type": "orthopedic_shoulder",
+      "region": "Shoulder",
+      "name_en": "Empty Can (Jobe) Test (Supraspinatus)",
+      "name_zh": "空罐測試（Jobe 棘上肌測試）",
+      "aliases": [
+        "Supraspinatus test",
+        "Full Can test variant"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Lateral shoulder pain or abduction weakness evaluating supraspinatus tendinopathy or tear.",
+      "indications_zh": "肩外側痛或外展無力，評估棘上肌肌腱病變或撕裂。",
+      "supports_condition_ids": [
+        "cond.rotator_cuff",
+        "cond.subacromial_impingement"
+      ],
+      "procedure_en": "Position arms at 90 degrees elevation in the scapular plane (~30 degrees anterior to coronal plane) with full internal rotation (thumbs pointing downward, \"emptying a can\"); apply gentle downward resistance at the wrists and compare strength and pain bilaterally (Full Can thumbs-up variant reduces subacromial pain inhibition!).",
+      "procedure_zh": "雙臂於肩胛平面（冠狀面前移約 30 度）上舉 90 度、完全內旋使拇指朝下（如倒空罐頭），檢查者於腕部施以輕柔向下阻力比較雙側肌力與疼痛（拇指朝上滿罐變式可減少夾擠疼痛抑制）。",
+      "positive_finding_en": "True motor weakness (more specific for supraspinatus tear!) or reproduction of focal lateral shoulder pain (less specific — reflects tendinopathy/impingement).",
+      "positive_finding_zh": "出現真實肌力減弱（對棘上肌撕裂具較高特異度）或誘發肩外側局部疼痛（特異度較低，常見於肌腱病變／夾擠）。",
+      "limitations_en": "Pain alone has poor specificity; pain-inhibited giving way can mimic true tear weakness; isolated test does not replace ultrasound/MRI when surgery is contemplated (Hegedus 2012 BJSM, PMID 22773322).",
+      "limitations_zh": "單純誘痛特異度不佳，且疼痛抑制易誤判為肌腱斷裂無力；若評估手術仍須超音波或 MRI（Hegedus 2012，PMID 22773322）。",
+      "cautions_en": "Apply gradual resistance and compare with contralateral side; avoid heavy downward loading in acute post-trauma severe pain.",
+      "cautions_zh": "漸進施力並比對健側；急性嚴重外傷痛期避免重壓。",
+      "accuracy": {
+        "sensitivity": "~0.74 (weakness) / ~0.69 (pain)",
+        "specificity": "~0.70 (weakness) / ~0.62 (pain)",
+        "study_population": "Adults with shoulder pain evaluated for full-thickness supraspinatus/rotator cuff tears (Hegedus 2012 BJSM meta-analysis, PMID 22773322)"
+      },
+      "if_positive_referral_guidance_en": "Prompt orthopedic/imaging referral for acute traumatic weakness in an active adult; routine evaluation for chronic weakness unresponsive to rehab.",
+      "if_positive_referral_guidance_zh": "急性外傷後明顯無力儘速轉診骨科與影像；慢性無力經復健未改善則常規轉診。",
+      "sources": [
+        {
+          "pmid": "22773322",
+          "citation": "Hegedus EJ, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis. Br J Sports Med. 2012 Nov;46(14):964-978.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22773322/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.phalen_test",
+      "exam_type": "neurologic_peripheral",
+      "region": "Wrist & Hand",
+      "name_en": "Phalen's Test (Wrist Flexion Maneuver)",
+      "name_zh": "法倫氏測試（Phalen 屈腕試驗）",
+      "aliases": [
+        "Wrist flexion test (distinct from SWCS2 #26 Reverse Phalen)"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Nocturnal numbness, tingling, or burning in the thumb, index, middle, and radial half of ring finger (median nerve distribution — complements SWCS2 #26 Reverse Phalen).",
+      "indications_zh": "大拇指、食指、中指及無名指橈側半之夜間麻木針刺或灼痛（正中神經分布——補足 SWCS2 第 26 項反向 Phalen）。",
+      "supports_condition_ids": [
+        "cond.carpal_tunnel"
+      ],
+      "procedure_en": "Ask patient to hold both wrists in complete unforced palmar flexion by gently pressing the dorsal surfaces of both hands together with elbows elevated for up to 60 seconds.",
+      "procedure_zh": "請病人雙手手背輕貼、手肘抬平，使雙腕維持完全但不勉強之掌屈姿勢最多 60 秒。",
+      "positive_finding_en": "Reproduction of numbness, tingling, or paresthesia specifically within the MEDIAN nerve palmar distribution (digits 1–3 and radial half of digit 4) within 60 seconds.",
+      "positive_finding_zh": "60 秒內於正中神經掌側分布區（第 1–3 指及第 4 指橈側半）誘發麻木或針刺異常感。",
+      "limitations_en": "Moderate diagnostic accuracy only (Dabbagh 2023 Phys Ther meta-analysis, PMID 37366626) — wrist pain WITHOUT median paresthesia is NOT positive; always distinguish from C6/C7 cervical radiculopathy or polyneuropathy, and check for thenar atrophy/thumb abduction weakness!",
+      "limitations_zh": "診斷效度屬中等（Dabbagh 2023 統合分析，PMID 37366626）；僅手腕疼痛而無正中神經麻刺非陽性；須與 C6／C7 頸神經根病變鑑別並檢查魚際肌萎縮！",
+      "cautions_en": "Stop once paresthesia occurs; limited in severe wrist arthritis preventing full flexion.",
+      "cautions_zh": "誘發麻木即可停止；重度腕關節炎無法掌屈者測試受限。",
+      "accuracy": {
+        "sensitivity": "0.57 (95% CI 0.44–0.68)",
+        "specificity": "0.67 (95% CI 0.52–0.79)",
+        "study_population": "Adults with suspected carpal tunnel syndrome compared to electrodiagnostic reference (Dabbagh 2023 Phys Ther meta-analysis, PMID 37366626)"
+      },
+      "if_positive_referral_guidance_en": "Refer promptly for electrodiagnostic (NCS/EMG) & hand specialist evaluation if constant sensory loss or THENAR MUSCLE ATROPHY/weakness is present (prevents permanent motor loss).",
+      "if_positive_referral_guidance_zh": "若已出現持續感覺喪失或「魚際肌萎縮／拇指對掌無力」，須儘速轉診神經傳導檢查與手外科評估以免永久神經損傷。",
+      "sources": [
+        {
+          "pmid": "37366626",
+          "citation": "Dabbagh A, MacDermid JC, Yong J, Packham TL, Macedo LG, Ghodrati M. Diagnostic Test Accuracy of Provocative Maneuvers for the Diagnosis of Carpal Tunnel Syndrome: A Systematic Review and Meta-Analysis. Phys Ther. 2023 Jun 5;103(6):pzad029.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37366626/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "exam.abi_pedal_pulses",
+      "exam_type": "vascular_extremity",
+      "region": "Lower Extremity / Vascular",
+      "name_en": "Ankle-Brachial Index (ABI) & Pedal Pulse Assessment",
+      "name_zh": "踝臂血壓指數（ABI）與足部動脈脈搏檢查",
+      "aliases": [
+        "Dorsalis pedis / posterior tibial pulse & handheld Doppler ABI"
+      ],
+      "curriculum_refs": [
+        "p18_19_expansion_beyond_swcs2_50"
+      ],
+      "indications_en": "Exertional calf/thigh cramping relieved by rest (intermittent claudication), non-healing foot wounds, rest foot pain, cold/pale feet, or cardiovascular/diabetes/smoking risk factors (2024 ACC/AHA PAD Guideline, PMID 38743805).",
+      "indications_zh": "運動性小腿抽痛休息緩解（間歇性跛行）、足部久不癒合傷口、靜息足痛、足部冰冷蒼白，或具糖尿病／吸菸／心血管風險因子（2024 ACC／AHA PAD 指引，PMID 38743805）。",
+      "supports_condition_ids": [
+        "cond.peripheral_arterial_disease"
+      ],
+      "procedure_en": "Palpate dorsalis pedis and posterior tibial pulses bilaterally (note absence of DP alone can be a normal anatomic variant in ~5–10%!). For formal resting ABI (patient supine 5–10 min): measure systolic BP with handheld Doppler in BOTH brachial arteries and BOTH dorsalis pedis and posterior tibial arteries; divide higher ankle pressure of each leg by higher of the two brachial pressures.",
+      "procedure_zh": "雙側觸診足背動脈與脛後動脈脈搏（單獨足背動脈缺如約 5–10% 可為正常變異）。標準靜息 ABI（仰臥休息 5–10 分鐘）：以手提都卜勒測雙上臂與雙足背／脛後收縮壓，取單側較高踝壓除以較高上臂壓。",
+      "positive_finding_en": "Per 2024 ACC/AHA PAD Guideline (PMID 38743805): Resting ABI <= 0.90 indicates abnormal reduced arterial perfusion (supports PAD); 0.91–0.99 borderline; 1.00–1.40 normal; > 1.40 NONCOMPRESSIBLE calcified arteries (common in diabetes & CKD -> REQUIRES Toe-Brachial Index [TBI], do NOT interpret > 1.40 as normal!).",
+      "positive_finding_zh": "依 2024 ACC／AHA 指引（PMID 38743805）：靜息 ABI <= 0.90 異常（支持周邊動脈疾病）、0.91–0.99 臨界、1.00–1.40 正常、> 1.40 代表動脈鈣化不可壓縮（常見於糖尿病與洗腎病人——絕不可誤判為正常，必須改測趾臂指數 TBI！）。",
+      "limitations_en": "Medial arterial calcification (diabetes, advanced CKD, elderly) causes falsely elevated/normal ABI (> 1.40 or pseudo-normal 1.0–1.3) -> obtain TBI! Palpation alone misses mild-moderate PAD; ABI does not localize anatomic stenosis level.",
+      "limitations_zh": "糖尿病與慢性腎病之動脈中層鈣化可造成 ABI 假性偏高（>1.40）或假正常，須加測 TBI；單靠徒手摸脈容易漏診輕中度 PAD。",
+      "cautions_en": "DO NOT place pneumatic BP cuff over recent bypass graft, open ulcer, acute DVT, or dialysis AV fistula! In acupuncture clinic: AVOID distal lower-extremity needling, heat lamps, or moxibustion on ischemic feet/toes (high risk of non-healing thermal burn/gangrene!).",
+      "cautions_zh": "嚴禁於血管繞道移植物、開放潰瘍、急性 DVT 或洗腎瘻管處綁壓脈帶！針灸門診對重度缺血下肢足部嚴禁艾灸、紅外線烘烤或遠端創傷性針刺（極易釀不癒合燙傷壞疽！）。",
+      "accuracy": {
+        "sensitivity": "~0.61–0.73 (resting ABI <= 0.90 overall; lower in calcified diabetic vessels)",
+        "specificity": "~0.83–0.96",
+        "study_population": "Adults with suspected lower-extremity PAD vs duplex ultrasound/angiography reference (2024 ACC/AHA PAD Guideline, Gornik 2024, PMID 38743805)"
+      },
+      "if_positive_referral_guidance_en": "ABI <= 0.90 or > 1.40 -> vascular/primary care evaluation (TBI, guideline medical therapy, supervised exercise). IMMEDIATE 911/ED VASCULAR EMERGENCY for acute limb ischemia (\"6 Ps\": sudden severe pain, pallor, pulselessness, paresthesia, paralysis, poikilothermia) or infected ischemic foot ulcer/gangrene!",
+      "if_positive_referral_guidance_zh": "ABI <= 0.90 或 > 1.40 轉診血管專科／內科評估；若出現急性肢體缺血（突發劇痛、蒼白、無脈搏、麻木、無力、冰冷）或感染性缺血足潰瘍壞疽 -> 立即撥打 911 送急診血管外科！",
+      "sources": [
+        {
+          "pmid": "38743805",
+          "citation": "Gornik HL, et al. 2024 ACC/AHA Guideline for the Management of Lower Extremity Peripheral Artery Disease. Circulation. 2024 Jun 11;149(24):e1313-e1410.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38743805/"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ]
+}

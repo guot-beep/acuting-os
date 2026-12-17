@@ -1,0 +1,270 @@
+{
+  "package": "package18_19",
+  "module": "medical_imaging_modalities_and_report_terms",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "created_at": "2026-12-16",
+  "core_clinical_rule_en": "IMAGING FINDINGS DO NOT EQUAL STANDALONE DIAGNOSES: Structural abnormalities on MRI/X-ray (e.g., disc bulges, degeneration, meniscal/rotator cuff changes) are highly prevalent in ASYMPTOMATIC pain-free adults (Brinjikji 2015, PMID 25430861). Always correlate imaging with patient history and physical exam!",
+  "core_clinical_rule_zh": "影像發現絕不等於單獨臨床結論：無痛健康成人之核磁共振或 X 光即普遍可見椎間盤膨出、退化或肌腱變化（Brinjikji 2015，PMID 25430861），任何報告術語皆須與病史及理學檢查相互對照！",
+  "modalities": [
+    {
+      "id": "img.xray",
+      "name_en": "X-Ray (Plain Radiography)",
+      "name_zh": "X 光（一般放射線攝影）",
+      "ionizing_radiation": true,
+      "strengths_en": "Fast, widely available first-line modality for osseous alignment, acute cortical fractures, joint-space narrowing/osteophytes (osteoarthritis), chest pneumothorax/pneumonia/cardiomegaly, and bowel obstruction/free air.",
+      "strengths_zh": "快速普及，為評估骨骼排列、急性皮質骨折、關節間隙狹窄／骨刺（退化性關節炎）、胸部氣胸／肺炎／心臟擴大及腸阻塞／游離氣體之一線工具。",
+      "blind_spots_and_limits_en": "Poor soft-tissue contrast (cannot directly visualize intervertebral discs, spinal cord/nerve roots, menisci, labrum, or rotator cuff tears); early stress fractures and occult scaphoid/hip fractures frequently appear normal on initial X-ray!",
+      "blind_spots_and_limits_zh": "軟組織對比差（無法直接顯示椎間盤、脊髓神經根、半月板、關節唇或旋轉肌袖撕裂）；早期疲勞性骨折、舟狀骨或隱匿性髖部骨折初期 X 光常呈陰性！",
+      "safety_considerations_en": "Low-dose ionizing radiation (minimize unnecessary exposure, especially in pregnancy/pediatrics — shield/defer unless clinically indicated per ACR Appropriateness Criteria).",
+      "safety_considerations_zh": "屬低劑量游離輻射（孕婦與兒童遵循合理低劑量原則，僅於臨床必要時依 ACR 適宜性準則安排）。",
+      "sources": [
+        {
+          "title": "RadiologyInfo Bone X-Ray (ACR/RSNA)",
+          "url": "https://www.radiologyinfo.org/en/info/bonerad"
+        },
+        {
+          "title": "ACR Portal",
+          "url": "https://www.acr.org/"
+        }
+      ]
+    },
+    {
+      "id": "img.mri",
+      "name_en": "Magnetic Resonance Imaging (MRI)",
+      "name_zh": "核磁共振造影（MRI）",
+      "ionizing_radiation": false,
+      "strengths_en": "Superior soft-tissue contrast without ionizing radiation: gold-standard modality for brain/acute ischemic stroke (DWI), spinal cord/cauda equina/nerve roots/discs, ligaments/menisci/rotator cuff/tendons, bone marrow edema (occult/stress fracture), and pelvic/soft-tissue masses.",
+      "strengths_zh": "無游離輻射且軟組織解析度極佳：為腦部／急性缺血中風（DWI）、脊髓／馬尾／神經根／椎間盤、韌帶半月板肌腱、骨髓水腫（隱匿／應力骨折）與軟組織病變之首選影像。",
+      "blind_spots_and_limits_en": "Slower, costlier, prone to motion artifact and claustrophobia; HIGH RATE OF INCIDENTAL ASYMPTOMATIC FINDINGS (disc bulges/degeneration — Brinjikji 2015) that can trigger unnecessary fear or overtreatment if miscommunicated! Poorer cortical bone/acute subarachnoid hemorrhage speed vs CT.",
+      "blind_spots_and_limits_zh": "檢查耗時且易受移動偽影與幽閉恐懼影響；無症狀退化性「偶發發現」比例極高（Brinjikji 2015），若未適當衛教易引發過度恐慌與過度治療；評估急性腦出血與細微骨皮質速度不及 CT。",
+      "safety_considerations_en": "STRONG MAGNETIC FIELD: Screen strictly for ferromagnetic implants, older non-MRI-conditional pacemakers/ICDs, cochlear implants, aneurysm clips, metallic orbital foreign bodies, and retained acupuncture/gold-thread fragments! Gadolinium contrast carries rare risk of nephrogenic systemic fibrosis (NSF) with Group I agents in severe CKD (Group II macrocyclic agents have exceedingly low risk per ACR Manual on Contrast Media).",
+      "safety_considerations_zh": "強磁場安全：檢查前必嚴篩鐵磁性植入物、非相容心律調節器／去顫器、人工耳蝸、動脈瘤夾、眼內金屬異物及體內殘留埋線／金絲！含釓顯影劑於重度腎衰須依 ACR 顯影劑手冊評估（第一類試劑具腎因性全身纖維化風險，現代第二類大環類風險極低）。",
+      "sources": [
+        {
+          "title": "RadiologyInfo Spine MRI",
+          "url": "https://www.radiologyinfo.org/en/info/spinemr"
+        },
+        {
+          "title": "RadiologyInfo Body MRI",
+          "url": "https://www.radiologyinfo.org/en/info/bodymr"
+        },
+        {
+          "pmid": "25430861",
+          "citation": "Brinjikji W, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. AJNR Am J Neuroradiol. 2015 Apr;36(4):811-816.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25430861/"
+        }
+      ]
+    },
+    {
+      "id": "img.ct",
+      "name_en": "Computed Tomography (CT)",
+      "name_zh": "電腦斷層掃描（CT）",
+      "ionizing_radiation": true,
+      "strengths_en": "Ultra-fast cross-sectional imaging ideal for emergencies: acute intracranial hemorrhage/head trauma, CT pulmonary angiography (PE), aortic dissection, acute abdomen (appendicitis, diverticulitis, renal stones, bowel perforation), complex comminuted fractures, and chest/lung parenchyma.",
+      "strengths_zh": "超快速橫斷面掃描，為急症首選：急性顱內出血／頭部外傷、肺動脈血管攝影（肺栓塞）、主動脈剝離、急性腹痛（闌尾炎、憩室炎、腎結石、腸穿孔）、複雜粉碎骨折與肺實質病變。",
+      "blind_spots_and_limits_en": "Substantially higher ionizing radiation dose than plain X-ray; lower soft-tissue contrast than MRI for early ischemic stroke, spinal cord, ligaments, and rotator cuff.",
+      "blind_spots_and_limits_zh": "游離輻射劑量顯著高於一般 X 光；對早期缺血中風、脊髓、韌帶與肌腱之軟組織解析不及 MRI。",
+      "safety_considerations_en": "Ionizing radiation (use judiciously in children/pregnancy); iodinated IV contrast risks allergic-like reactions and post-contrast AKI in advanced CKD (eGFR < 30 mL/min/1.73m2 — follow ACR contrast screening and metformin temporary hold rules per eGFR!).",
+      "safety_considerations_zh": "具游離輻射（兒童與孕婦審慎權衡）；含碘靜脈顯影劑具類過敏反應風險，於晚期腎病（eGFR < 30）須依 ACR 規範評估顯影劑腎損傷與暫停 metformin 規定。",
+      "sources": [
+        {
+          "title": "RadiologyInfo Body CT",
+          "url": "https://www.radiologyinfo.org/en/info/bodyct"
+        },
+        {
+          "title": "ACR Portal",
+          "url": "https://www.acr.org/"
+        }
+      ]
+    },
+    {
+      "id": "img.ultrasound",
+      "name_en": "Diagnostic Ultrasound (Sonography & Doppler)",
+      "name_zh": "診斷性超音波（含都卜勒血流）",
+      "ionizing_radiation": false,
+      "strengths_en": "Zero ionizing radiation, real-time dynamic bedside imaging: first-line for gallbladder/cholecystitis, hydronephrosis, pelvic/obstetric imaging, DVT compression venous Doppler, carotid/arterial Doppler, thyroid nodules, soft-tissue/joint effusion, superficial tendons (rotator cuff/Achilles), and AAA screening.",
+      "strengths_zh": "零游離輻射且可即時動態檢查：為膽囊結石／膽囊炎、腎水腫、婦產科、下肢 DVT 壓迫靜脈都卜勒、頸動脈／周邊動脈血流、甲狀腺結節、關節積液、表淺肌腱與腹主動脈瘤篩檢一線首選。",
+      "blind_spots_and_limits_en": "Operator-dependent; sound waves are blocked by bone cortex and bowel gas (limited for deep intra-articular structures, spine, lung parenchyma behind aerated lung, or high-BMI deep abdominal structures).",
+      "blind_spots_and_limits_zh": "高度仰賴操作者經驗；超音波無法穿透骨皮質與腸氣，對深層關節內部、脊髓、充氣肺實質與高 BMI 深部腹腔臟器穿透力受限。",
+      "safety_considerations_en": "Very high safety profile (no radiation or nephrotoxic contrast); safe throughout pregnancy.",
+      "safety_considerations_zh": "安全性極高（無輻射、無腎毒性顯影劑），孕期可安全使用。",
+      "sources": [
+        {
+          "title": "RadiologyInfo General Ultrasound",
+          "url": "https://www.radiologyinfo.org/en/info/genus"
+        }
+      ]
+    }
+  ],
+  "report_terminology": [
+    {
+      "id": "imgterm.disc_bulge_vs_herniation",
+      "term_en": "Disc Bulge vs. Disc Herniation (Protrusion / Extrusion / Sequestration)",
+      "term_zh": "椎間盤膨出（Bulge）與椎間盤突出（Herniation：突出／脫出／游離）之區分",
+      "definition_en": "Per NASS/ASSR/ASNR Lumbar Disc Nomenclature v2.0 (Fardon 2014, PMID 24768732): a DISC BULGE is generalized (> 25% of circumference) extension of disc tissue beyond vertebral apophyses (often normal age-related change; NOT technically a herniation!). A DISC HERNIATION is localized (< 25% circumference) displacement — subdivided into PROTRUSION (base wider than dome), EXTRUSION (dome wider than neck/base), and SEQUESTRATION (free detached fragment).",
+      "definition_zh": "依北美脊椎學會 2.0 命名共識（Fardon 2014，PMID 24768732）：「膨出（Bulge）」為廣範圍（>25% 圓周）均勻外凸，屬常見年齡退化變化而非嚴格意義之突出；「突出（Herniation）」則為局部（<25% 圓周）移位，細分為膨突（Protrusion，基底較寬）、脫出（Extrusion，頸部窄於突端）與游離碎片（Sequestration）。",
+      "clinical_correlation_and_pitfall_en": "Brinjikji 2015 (PMID 25430861) showed asymptomatic disc bulges in 30% of healthy 20-year-olds and 84% of 80-year-olds, and asymptomatic disc protrusions in 29% of 20-year-olds! An MRI report of \"disc bulge\" NEVER proves the pain source unless matched to dermatomal radiculopathy/myotomal weakness; conversely, central massive extrusion + saddle anesthesia/bladder retention = CAUDA EQUINA EMERGENCY (911)!",
+      "clinical_correlation_and_pitfall_zh": "Brinjikji 2015（PMID 25430861）顯示無痛健康 20 歲成人即有 30% 見椎間盤膨出、80 歲高達 84%！單憑報告寫「disc bulge」絕不可斷定即為疼痛元凶，必須對照神經根皮節／肌節表現；反之若伴馬鞍麻木或尿滯留則屬馬尾症候群急症（立即 911）！",
+      "related_condition_ids": [
+        "cond.lumbar_disc_herniation",
+        "cond.lumbar_spinal_stenosis"
+      ],
+      "sources": [
+        {
+          "pmid": "24768732",
+          "citation": "Fardon DF, et al. Lumbar disc nomenclature: version 2.0 (NASS/ASSR/ASNR). Spine J. 2014 Nov 1;14(11):2525-2545.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24768732/"
+        },
+        {
+          "pmid": "25430861",
+          "citation": "Brinjikji W, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. AJNR Am J Neuroradiol. 2015 Apr;36(4):811-816.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25430861/"
+        }
+      ]
+    },
+    {
+      "id": "imgterm.spinal_stenosis",
+      "term_en": "Central Canal vs. Lateral Recess vs. Neural Foraminal Stenosis",
+      "term_zh": "中央椎管狹窄、側隱窩狹窄與神經孔狹窄",
+      "definition_en": "Anatomic narrowing of the central spinal canal (compressing the spinal cord in cervical/thoracic spine or cauda equina in lumbar spine), lateral recess, or intervertebral neural foramen (compressing exiting nerve root), graded mild/moderate/severe on MRI/CT.",
+      "definition_zh": "中央椎管（頸胸段壓迫脊髓、腰段壓迫馬尾）、側隱窩或椎間神經孔（壓迫出孔神經根）之解剖空間狹窄，報告常分輕、中、重度。",
+      "clinical_correlation_and_pitfall_en": "Radiographic stenosis correlates imperfectly with symptoms — clinical lumbar stenosis classically produces neurogenic claudication (leg pain/heaviness worse standing/walking downhill, relieved by sitting/leaning forward on a shopping cart). CERVICAL central stenosis with cord signal change (myelomalacia) + gait ataxia, hand clumsiness, hyperreflexia, or Babinski sign = CERVICAL MYELOPATHY (urgent neurosurgical/orthopedic spine referral — avoid forceful cervical manipulation!).",
+      "clinical_correlation_and_pitfall_zh": "影像狹窄程度與症狀不完全平行：臨床腰椎狹窄典型為神經性間歇跛行（久站行走加重、坐下或前傾推購物車緩解）。頸椎中央狹窄若見脊髓訊號異常並伴步態不穩、手部精細動作笨拙或反射亢進（頸脊髓病變）須儘速轉診神經／骨科脊椎專科，嚴禁強力頸椎整脊！",
+      "related_condition_ids": [
+        "cond.lumbar_spinal_stenosis",
+        "cond.lumbar_disc_herniation"
+      ],
+      "sources": [
+        "https://www.radiologyinfo.org/en/info/spinemr",
+        {
+          "pmid": "25430861",
+          "citation": "Brinjikji W, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. AJNR Am J Neuroradiol. 2015 Apr;36(4):811-816.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25430861/"
+        }
+      ]
+    },
+    {
+      "id": "imgterm.tendon_tear",
+      "term_en": "Tendinosis vs. Partial-Thickness vs. Full-Thickness Tendon Tear",
+      "term_zh": "肌腱退化病變（Tendinosis）與部分／全層肌腱撕裂",
+      "definition_en": "Tendinosis/tendinopathy denotes collagen disorganization/thickening without discrete gap; partial-thickness tear involves part of tendon depth (articular, bursal, or intrasubstance); full-thickness tear extends completely through tendon thickness (with or without retraction and fatty muscle atrophy on MRI/ultrasound).",
+      "definition_zh": "肌腱病變（tendinosis）指膠原退化增厚而無明確斷口；部分厚度撕裂僅累及部分深度（關節面、滑囊面或肌腱內）；全層撕裂貫穿整個厚度（並須看是否合併肌腱回縮與肌肉脂肪萎縮）。",
+      "clinical_correlation_and_pitfall_en": "Asymptomatic rotator cuff tears increase dramatically after age 60 — many partial and chronic degenerative tears respond well to structured physical therapy/rehab. Conversely, ACUTE TRAUMATIC full-thickness tear (e.g., Achilles rupture with positive Thompson test, or acute traumatic rotator cuff drop-arm weakness in an active adult) warrants prompt orthopedic evaluation.",
+      "clinical_correlation_and_pitfall_zh": "60 歲以上無症狀旋轉肌袖撕裂比例隨年齡攀升，多數退化性部分撕裂對復健運動反應良好；但「急性外傷性全層斷裂」（如阿基里斯腱斷裂或急性外傷手臂無法舉起）須儘速轉診骨科評估。",
+      "related_condition_ids": [
+        "cond.rotator_cuff",
+        "cond.subacromial_impingement"
+      ],
+      "sources": [
+        {
+          "title": "RadiologyInfo Body MRI",
+          "url": "https://www.radiologyinfo.org/en/info/bodymr"
+        },
+        {
+          "title": "RadiologyInfo Ultrasound",
+          "url": "https://www.radiologyinfo.org/en/info/genus"
+        }
+      ]
+    },
+    {
+      "id": "imgterm.fracture",
+      "term_en": "Fracture Terminology (Acute Displaced, Non-Displaced, Stress, Compression, Pathologic)",
+      "term_zh": "骨折報告術語（移位／無移位、疲勞性、壓迫性、病理性骨折）",
+      "definition_en": "Describes disruption of cortical/trabecular bone continuity: alignment (displaced/angulated/comminuted), articular involvement (intra-articular), mechanism (acute traumatic vs repetitive-load stress fracture vs osteoporotic vertebral compression vs pathologic fracture through underlying tumor/lesion).",
+      "definition_zh": "描述骨皮質或骨小樑連續性中斷：涵蓋對位狀態（移位、成角、粉碎）、是否累及關節面，以及機轉類型（外傷性、反覆負荷疲勞性骨折、骨鬆脊椎壓迫性骨折或腫瘤所致病理性骨折）。",
+      "clinical_correlation_and_pitfall_en": "Initial X-ray often misses early stress fractures (e.g., femoral neck, tibia, metatarsal) and occult hip/scaphoid fractures -> persistent focal bony tenderness or inability to bear weight despite \"negative X-ray\" requires MRI or repeat imaging! Any suspected unstable spinal fracture, open fracture, or neurovascular compromise is an immediate ED emergency.",
+      "clinical_correlation_and_pitfall_zh": "初期 X 光常漏診早期疲勞性骨折（股骨頸、脛骨、蹠骨）與隱匿髖部／舟狀骨骨折——若「X 光陰性」但持續局部骨壓痛或無法負重，須進一步安排 MRI 或複查！疑似不穩定脊椎骨折、開放性骨折或合併神經血管缺損須立即急診。",
+      "related_condition_ids": [
+        "cond.stress_fracture",
+        "cond.osteoporosis"
+      ],
+      "sources": [
+        {
+          "title": "RadiologyInfo Bone X-Ray",
+          "url": "https://www.radiologyinfo.org/en/info/bonerad"
+        }
+      ]
+    },
+    {
+      "id": "imgterm.effusion",
+      "term_en": "Effusion (Joint, Pleural, Pericardial)",
+      "term_zh": "積液（關節積液、肋膜積液、心包積液）",
+      "definition_en": "Abnormal fluid accumulation within an anatomic potential space: joint effusion (synovial fluid, blood/hemarthrosis, or pus/septic arthritis), pleural effusion (transudative e.g. heart failure/cirrhosis vs exudative e.g. pneumonia/malignancy/PE), or pericardial effusion.",
+      "definition_zh": "體腔或關節腔內異常液體蓄積：關節積液（滑液、血腫或化膿性關節炎）、肋膜積液（漏出液如心衰／肝硬化，或滲出液如肺炎／腫瘤／肺栓塞）或心包積液。",
+      "clinical_correlation_and_pitfall_en": "Imaging detects fluid volume, NOT fluid etiology! An acutely hot, swollen, painful monoarticular joint effusion with fever requires urgent arthrocentesis (joint aspiration) to rule out SEPTIC ARTHRITIS (do NOT needle into a suspected septic joint!). Rapidly accumulating pericardial effusion causes cardiac tamponade (911 emergency).",
+      "clinical_correlation_and_pitfall_zh": "影像僅呈現液體量，無法單獨判定液體性質！急性單關節紅腫劇痛併發燒須緊急關節抽液排除「化膿性關節炎」（嚴禁局部針刺！）；快速增加之心包積液可致心包填塞（立即 911）。",
+      "related_condition_ids": [
+        "cond.knee_osteoarthritis",
+        "cond.gout",
+        "cond.heart_failure",
+        "cond.pericarditis"
+      ],
+      "sources": [
+        {
+          "title": "RadiologyInfo Ultrasound",
+          "url": "https://www.radiologyinfo.org/en/info/genus"
+        },
+        {
+          "title": "RadiologyInfo Body CT",
+          "url": "https://www.radiologyinfo.org/en/info/bodyct"
+        }
+      ]
+    },
+    {
+      "id": "imgterm.birads",
+      "term_en": "ACR BI-RADS Categories (0 through 6)",
+      "term_zh": "美國放射學會乳房影像分級（ACR BI-RADS 0–6 級）",
+      "definition_en": "Standardized breast imaging reporting scale (ACR BI-RADS 5th ed., Spak 2017, PMID 28131457): 0 = Incomplete (needs additional imaging/prior comparison); 1 = Negative (routine screening); 2 = Benign (0% malignancy); 3 = Probably Benign (< 2% risk -> short-interval 6-month follow-up); 4 = Suspicious (4A >2–10%, 4B >10–50%, 4C >50–<95% -> biopsy recommended); 5 = Highly Suggestive of Malignancy (>= 95% -> biopsy); 6 = Known Biopsy-Proven Malignancy.",
+      "definition_zh": "美國放射學會（ACR）標準乳房影像報告系統（第 5 版，PMID 28131457）：0 級＝評估未完需加做影像或比對舊片；1 級＝陰性正常；2 級＝良性發現；3 級＝可能良性（惡性風險 <2%，建議 6 個月短期追蹤）；4 級＝疑似異常（4A／4B／4C，建議組織切片）；5 級＝高度懷疑惡性（>=95%，須切片）；6 級＝已切片確認惡性。",
+      "clinical_correlation_and_pitfall_en": "BI-RADS 0 is NOT cancer — it simply means additional diagnostic views/ultrasound are needed; conversely, a NEGATIVE mammogram (BI-RADS 1/2) NEVER overrides a clinically suspicious palpable breast lump, skin dimpling, or bloody nipple discharge (still requires diagnostic breast evaluation!).",
+      "clinical_correlation_and_pitfall_zh": "BI-RADS 0 級不代表癌症，僅指須加照或超音波釐清；反之即使乳房攝影呈 1／2 級陰性，若臨床觸及可疑硬塊、皮膚凹陷或血性乳頭分泌物仍必須接受進一步乳房專科診斷評估！",
+      "related_condition_ids": [
+        "cond.breast_cancer"
+      ],
+      "sources": [
+        {
+          "pmid": "28131457",
+          "citation": "Spak DA, et al. BI-RADS fifth edition: A summary of changes. Diagn Interv Imaging. 2017 Mar;98(3):179-190.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28131457/"
+        },
+        {
+          "title": "ACR BI-RADS Official Portal",
+          "url": "https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Bi-Rads"
+        },
+        {
+          "title": "RadiologyInfo Mammography",
+          "url": "https://www.radiologyinfo.org/en/info/mammo"
+        }
+      ]
+    },
+    {
+      "id": "imgterm.incidental_asymptomatic_degeneration",
+      "term_en": "Asymptomatic Degenerative Changes & Incidentalomas",
+      "term_zh": "無症狀退化性變化與影像偶發結節（Incidentalomas）",
+      "definition_en": "Imaging abnormalities discovered unrelated to the clinical indication (e.g., age-expected spine disc degeneration, facet arthropathy, small benign hepatic/renal cysts, adrenal/thyroid/pulmonary incidental nodules).",
+      "definition_zh": "與本次就診主訴無關之影像發現（如年齡常見脊椎退化、小關節骨刺、單純肝腎囊腫，或腎上腺／甲狀腺／肺部偶發結節）。",
+      "clinical_correlation_and_pitfall_en": "Avoid catastrophizing degenerative spine jargon (\"degenerative disc disease\", \"bulge\", \"spondylosis\") — frame as normal age-related changes (\"wrinkles on the inside\") supported by Brinjikji 2015 while ensuring non-MSK incidentalomas (e.g., solitary pulmonary nodule, complex renal/adrenal/thyroid lesion) receive appropriate ACR/Fleischner follow-up by primary care/specialists.",
+      "clinical_correlation_and_pitfall_zh": "切勿將脊椎退化術語（「椎間盤退化」、「膨出」、「骨刺」）災難化解讀，應依 Brinjikji 2015 實證說明多屬常見老化現象；同時對肺部孤立結節、甲狀腺或腎上腺等非筋骨偶發病變，須提醒病人依專科指引追蹤。",
+      "related_condition_ids": [
+        "cond.solitary_pulmonary_nodule",
+        "cond.thyroid_nodule",
+        "cond.renal_cyst",
+        "cond.lumbar_disc_herniation"
+      ],
+      "sources": [
+        {
+          "pmid": "25430861",
+          "citation": "Brinjikji W, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. AJNR Am J Neuroradiol. 2015 Apr;36(4):811-816.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25430861/"
+        },
+        {
+          "title": "ACR Portal",
+          "url": "https://www.acr.org/"
+        }
+      ]
+    }
+  ]
+}

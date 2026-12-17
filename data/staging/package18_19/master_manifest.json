@@ -1,0 +1,44 @@
+{
+  "package": "package18_19",
+  "modules_covered": [
+    "P18/P30 Laboratory Medicine (24)",
+    "P31 Medical Imaging Modalities (4) & Report Terms (7)",
+    "P19 Physical Exam Expansion Beyond SWCS2 50 (15)"
+  ],
+  "branch": "antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216",
+  "status": "REVIEW_ONLY_STAGING_DRAFT",
+  "production_authorization": "NOT_GRANTED",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "created_at": "2026-12-16",
+  "summary": {
+    "lab_tests_staged": 24,
+    "medlineplus_lab_urls_live_verified": 24,
+    "imaging_modalities_staged": 4,
+    "imaging_report_terms_staged": 7,
+    "swcs2_canonical_exams_reconciled": 50,
+    "new_non_swcs2_exams_staged": 15,
+    "unique_live_verified_pmids": 16
+  },
+  "deliverable_files": [
+    {
+      "path": "data/staging/package18_19/lab_medicine_panel_24_bilingual.json",
+      "bytes": 85325,
+      "sha256": "c24507a41e2f65ca2bf54b0d9df3b049fd5e5fbe968848dc650e63e48ce4bcde"
+    },
+    {
+      "path": "data/staging/package18_19/imaging_modalities_and_report_terms_bilingual.json",
+      "bytes": 23974,
+      "sha256": "b3e2c364dbc6e8201c0d83fa4f8b5b03ddc01d9e0948422dab63312a2c90e189"
+    },
+    {
+      "path": "data/staging/package18_19/physical_exam_expansion_beyond_swcs2_50.json",
+      "bytes": 54448,
+      "sha256": "01675010af171bbd1d890679b7085fb055997df8b52e8e6a14ff14638355f6b2"
+    },
+    {
+      "path": "data/staging/package18_19/run_p18_19_tests.mjs",
+      "bytes": 5144,
+      "sha256": "578853831ecd0fad3adf52f106c68090515faf7b4a4e7005a4202b82050f28c3"
+    }
+  ]
+}
