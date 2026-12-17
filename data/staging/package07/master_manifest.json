@@ -37,8 +37,10 @@
         },
         "swcs2_lab50_live_on_main": "50/50",
         "swcs2_lecture_9_10_status": "SOURCE_PENDING (zero fabrication)",
-        "p06_track_e_revision_candidates_staged": 0,
-        "wcs1_safety_drift_flagged": "WCS1_Notes.pdf#p2 legacy JNC 7 BP thresholds flagged vs 2025 AHA/ACC"
+        "p06_track_e_revision_candidates_staged": 4,
+        "wcs1_safety_drift_flagged": "WCS1_Notes.pdf#p2 legacy JNC 7 BP thresholds flagged vs 2025 AHA/ACC",
+        "p06_track_e_revision_candidates_json_path": "$.p06_track_e_revision_candidates_do_not_modify_p06",
+        "p06_track_e_verified_file_path": "data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json"
       }
     },
     {
@@ -52,7 +54,8 @@
         "acpl_appendix_a_extra_points": "7/7 (6 existing canonical alias/mapping fixes incl. ex.le3 Baizhongwo->Baichongwo & ex.ue7 Yaotongxue disambiguation; 1 true canonical gap: Jianqian/Jianneiling M-UE-48)",
         "ch_appendix_c_formulas": "2/2 true canonical gaps (Gui Zhi Jia Long Gu Mu Li Tang; Juan Bi Tang pinned strictly to Yi Xue Xin Wu per CH#p20)",
         "ch_appendix_a_herbs": "4/4 existing canonical cards (0 duplicates needed: bai_ji_li, niu_xi, sha_yuan_zi, yin_chen_hao)",
-        "ch_appendix_d_obsolete_substances": "9/9 audited (4 existing cards needing hardened FDA/CITES/DEA/Hg flags; 5 missing obsolete-reference-only cards; bonus cross-audit note on herb.qing_mu_xiang)"
+        "ch_appendix_d_obsolete_substances": "9/9 audited (4 existing cards needing hardened FDA/CITES/DEA/Hg flags; 5 missing obsolete-reference-only cards; bonus cross-audit note on herb.qing_mu_xiang)",
+        "ch_appendix_c_reconciled_vs_main_74ac3603": "1/2 remaining missing: formula.gui_zhi_jia_long_gu_mu_li_tang ALREADY LANDED by Claude in 6c66a2b5 (180/181); ONLY formula.juan_bi_tang remains pending Ting ruling"
       }
     },
     {
@@ -98,7 +101,8 @@
           "animal_in_vitro": 2,
           "human_clinical_trial": 1
         },
-        "exact_repo_formula_composition_refs": 202
+        "exact_repo_formula_composition_refs": 202,
+        "reconciled_safety_patches_see_batch2": "See data/staging/package07_batch2/p07_priority0_corrections_and_8_safety_patches.json on antigravity/p07-batch2-safety-research-20261216 for canonical-current-value vs proposed-value safety patches across all 8 SOL priority herbs/formulas vs origin/main 74ac3603."
       }
     }
   ],
@@ -118,5 +122,7 @@
     "2. Review Track C critical route/product setid replacements (drug.mannitol -> 0d914965-7001-45cb-ba51-d7c5964b05bc; drug.atropine -> fbfdf718-befe-ad22-e053-6294a90a3715) and Batch 1 field-level safety patches (incl. drug.phenytoin oral CI hepatotoxicity/delavirdine & PLLR migration) before updating manifest/queue.",
     "3. Review Track D 5 high-severity canonical herb card fixes (especially herb.gan_cao inverted 假性醛固酮減少症->增多症, herb.dan_shen contradictory BP text, herb.he_shou_wu missing DILI warning, herb.chuan_wu & herb.cao_wu empty cautions) and 21 evidence-graded herb-drug edges.",
     "4. Review Track A SWCS3 syllabus alignment & 4 P06 Track E revision candidates when integrating Package 06."
-  ]
+  ],
+  "synced_with_origin_main": "74ac3603",
+  "priority0_correction_applied_at": "2026-12-16"
 }
