@@ -1,6 +1,6 @@
 # Knowledge Architecture V3｜症狀與比較試行
 
-2026-12-16 · `codex/knowledge-v3` · 基準 `f81dfd8f` · 介面 `4095843a`、`afc31106`
+2026-12-16 · `codex/knowledge-v3` · 基準 `74ac3603` · 介面 `8506d53a`、`c52c6b39`
 
 ## 從哪裡開始
 
@@ -25,10 +25,10 @@
 
 ## 重現與界線
 
-- 執行 `node scripts/validate-knowledge-explorer.js` 檢查 124/124 症狀、43/43 鑑別（11 證型、32 方劑）及 6,145 對直接關係。分類與卡片分離，同一卡片可跨類，不複製 canonical 記錄。只存分頁內的選卡 ID、展開維度、組別及比較選擇。搜尋詞不寫入儲存。
+- 執行 `node scripts/validate-knowledge-explorer.js` 檢查 154/154 症狀、43/43 鑑別（11 證型、32 方劑）及 6,367 對直接關係。分類與卡片分離，同一卡片可跨類，不複製 canonical 記錄。只存分頁內的選卡 ID、展開維度、組別及比較選擇。搜尋詞不寫入儲存。
 - `node scripts/build-data.js` 之後 `git diff origin/main -- data` 無差異。另跑 build-site、validate-symptom-standard、validate-comparison-standard、validate-lazy-grid-wiring、validate-interactions、validate-content-junk。內容檢查有主線原有提醒。
-- Chromium 以合成資料隔離所有臨床請求。逐卡檢查 124 張安全區、雙語紅旗及 43 張原表格數。30 項主流程、5 項首頁和返回、12 項檢查卡與缺口檢查通過。1440、1280、768、390、375 px 兩頁均無文件橫向溢出，原始寬表仍可在表內水平捲動。
-- 1440 px 症狀頁 DOM 11,955 → 469，鑑別頁 3,025 → 640。375 px 鑑別頁寬 535 → 375。1440 px 從已載入首頁換頁至首卡可見，症狀約 2,145 → 563 ms，鑑別約 794 → 443 ms。為隔離環境單次樣本，扣除測試固定等待時間，包含自動化成本，不能等同線上載入速度。
-- 另以瀏覽器抽查 Conditions、Pharmacology、Learning、PreShift、Cases、Patients 的入口。Conditions 仍有約 35,860 個元素，應獨立處理。Board App 既有入口留用，尚未進行跨應用進度整合。Package 06 待 Claude 審核，未標作正式考綱。
-- 兩張卡未有可用直接關聯，分別是 `sym.facial_redness` 與 `sym.lumbar_soreness`。未解析引用為 `formula.shi_wei_san`、`formula.chen_xiang_san`、`formula.bi_xie_fen_qing_yin`、`formula.wu_bi_shan_yao_wan`、`herb.qing_mu_xiang`。保留缺口，勿改成近似名稱。
+- Chromium 以合成資料隔離所有臨床請求。逐卡檢查 154 張安全區、雙語紅旗及 43 張原表格數。30 項主流程、5 項首頁和返回、12 項檢查卡與缺口檢查通過。1440、1280、768、390、375 px 兩頁均無文件橫向溢出，原始寬表仍可在表內水平捲動。
+- 1440 px 症狀頁 DOM 15,249 → 530，鑑別頁 3,025 → 640。375 px 鑑別頁寬 535 → 375。1440 px 從已載入首頁換頁至首卡可見，症狀約 2,086 → 596 ms，鑑別約 745 → 469 ms。為隔離環境單次樣本，扣除測試固定等待時間，包含自動化成本，不能等同線上載入速度。
+- 另以瀏覽器抽查 Conditions、Pharmacology、Learning、PreShift、Cases、Patients 的入口。Conditions 仍有約 35,860 個元素，應獨立處理。Board App 既有入口留用，尚未進行跨應用進度整合。Package 06 已有部分資料由 Claude 核准，試行未讀取 staging 或加上考綱標籤。
+- 一張卡未有可用直接關聯，即 `sym.lumbar_soreness`。未解析引用為 `formula.shi_wei_san`、`formula.chen_xiang_san`、`formula.bi_xie_fen_qing_yin`、`formula.wu_bi_shan_yao_wan`、`herb.qing_mu_xiang`。保留缺口，勿改成近似名稱。
 - 氣血津液依既有辨證體系與病機閱讀。共同症狀只列同字主症，另列兩個證型同時出現的症狀鑑別。沒有獨立的矛盾與逐項氣血津液標記，保留原表和來源，不自動下結論。外部資料審核與臨床判斷仍由原負責人處理。

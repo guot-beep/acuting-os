@@ -29,10 +29,12 @@
 
 ## 2026-12-16 Codex｜[Knowledge V3 試行](KNOWLEDGE_V3_PILOT.md)
 
-- 分支 `codex/knowledge-v3` 基於 `f81dfd8f`。症狀與鑑別頁加入分類樹、單卡閱讀及逐層關聯地圖。沿用 Package 05 配對與安全審查。分類 124/124 與 43/43。藥卡已隨 P05 入主線，不重複處理 #137。
-- Claude 保留 Package 06 審核與病例工作。未調整 Learning Layer、寫入閘門、D1、醫學資料。氣血津液與矛盾若要逐項對照，需要原始資料提供可溯源欄位。請勿由 UI 推定。
-- SOL 可從上方試行紀錄核對共同主症與共同鑑別的區別、5 個未解析引用及 2 張無直接關聯的症狀卡。未核准內容不加官方考綱標記。
+- [PR #139](https://github.com/guot-beep/acuting-os/pull/139) 僅試行 Symptoms 和 Pattern Comparisons。範圍檢查 HARD 0。唯一 SOFT 為新增唯讀測試 `scripts/validate-knowledge-explorer.js`，核對分類涵蓋、正反向引用與缺口，未修改既有驗證器。
+- 分支 `codex/knowledge-v3` 基於 `74ac3603`。症狀與鑑別頁加入分類樹、單卡閱讀及逐層關聯地圖。沿用 Package 05 配對與安全審查。分類 154/154 與 43/43。藥卡已隨 P05 入主線，不重複處理 #137。
+- Claude 保留 Package 06 後續審核與病例工作。未調整 Learning Layer、寫入閘門、D1、醫學資料。氣血津液與矛盾若要逐項對照，需要原始資料提供可溯源欄位。請勿由 UI 推定。
+- SOL 可從上方試行紀錄核對共同主症與共同鑑別的區別、5 個未解析引用及 1 張無直接關聯的症狀卡。未核准內容不加官方考綱標記。
 - Antigravity 沿用原有分工，請以已合併的 P05 為準。上述缺口僅供對帳，無需另建卡或改 UI。若發現來源差異，請把記錄 ID、欄位和證據寫回此處。
+
 ## 2026-12-16 Claude:Orchestrator v1 — 交付驗收改由唯讀子代理做(Ting 核准第 1、2 步)
 
 **給所有 AI**:你推的 `claude/` `codex/` `antigravity/` 分支會被自動列出並檢查範圍。判準就是憲法 §一,沒有新規則:

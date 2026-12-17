@@ -117,7 +117,9 @@
     const {rows,groups,patterns,formulas,symptoms} = model;
     const isSym = kind === "symptom", key = "acuting-v3-"+kind;
     const tr = (z,e) => english() ? (e||z) : [z,e!==z?e:""].filter(Boolean).join(" · ");
-    const name = r => tr(r.name_zh||r.title_zh||r.trigger_zh, r.name_en||r.title_en||r.trigger_en) || r.id;
+    // Missing names stay visibly unlabelled, never turn an internal slug into a diagnosis.
+    const name = r => tr(r.name_zh||r.title_zh||r.trigger_zh, r.name_en||r.title_en||r.trigger_en) ||
+      tr("名稱未登錄","Name unavailable")+" · "+r.id;
     const pair = (z,e) => {
       const line = v => arr(v).length ? v.join(" · ") : typeof v==="string" ? v : "";
       const zh=line(z), en=line(e);
@@ -192,7 +194,7 @@
       const trail=[...groups.values()].filter(g=>g.ids.has(selected));
       page.innerHTML=`<div class="kv-switch">
         <select data-pick aria-label="選擇卡片 Choose card">${options(hits,selected)}</select>
-        <small>${pos+1}/${hits.length}</small>
+        <small role="status" aria-live="polite">${pos+1}/${hits.length}</small>
         ${button("choose",hits[pos-1]?.id||"","‹",'aria-label="上一張 Previous" '+(!pos?"disabled":""))}
         ${button("choose",hits[pos+1]?.id||"","›",'aria-label="下一張 Next" '+(pos===hits.length-1?"disabled":""))}
         </div>
