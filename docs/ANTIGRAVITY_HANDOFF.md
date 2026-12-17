@@ -29,6 +29,32 @@ P13/P14 這種 `canonical_field_patches_additive` 舊格式,Claude 用 `lift` �
 
 ---
 
+## 🔍 巡檢旗標(2026-12-17 凌晨,自動巡檢,只記不審)——又多 2 支新分支 P12 Batch 2、P15/16,這份檔案沒有登記派工單
+
+遠端又多推 2 支分支,一樣是自訂 Package 編號,上面「派工索引」表從未登記過:
+
+- `antigravity/p12-pharmacology-batch2-20261216`(`346db09f`)——自稱「Pharmacology Expansion
+  Batch 2,25 個高優先西藥,涵蓋全部 15/15 優先類別,累計 115 味」
+- `antigravity/p15-16-herbs-formulas-batch1-20261216`(`64b19fdb`)——自稱「366 筆中藥/226 筆方劑
+  完整度盤點、20 味高風險毒性藥材加深、NCBAHM Appendix C 最後一首方(蠲痹湯)、19 筆方劑禁忌全補」
+
+只做了範圍確認,**沒有逐條驗證內容或來源**:兩支分支各自的 base 都比目前 `origin/main`
+舊(落後 4–7 個 commit),直接對 main HEAD 跑 `git diff --stat` 會把 main 之後新加的檔案
+(`scripts/knowledge-ingest.js`、`.claude/agents/**` 等)誤判成「被刪除」——改用各自真正的
+merge-base 重跑後確認:**兩支都只新增自己 `data/staging/package12_batch2/**`、
+`data/staging/package15_16/**` 底下的檔案,相對各自 base 零刪除、零修改既有檔案**,沒有碰任何
+canonical `data/**.json`、沒有碰 `data/generated/**`、沒有動 UI/scripts,也沒有碰
+`herb_canon_shortlist.json`。兩支 manifest 都自己標 `status: REVIEW_ONLY`、
+`production_authorization: NOT_GRANTED`,誠實標示未取得落庫授權。兩支都還是分支,
+`git merge-base --is-ancestor <branch> origin/main` 皆為否,沒有推進或合併到 `origin/main`,
+不是繞過審查直接上 main。
+
+依既有規矩:**不落地、不駁回,只記一筆**。這是同一個自發開新 Package 編號、沒有先在這張表
+登記就動手的模式第四次重演(P06 一次、P09/P10/P11 一次、P12/P13/P14 一次、這次 P12 Batch 2 +
+P15/16)。要不要收進正式流程、要不要跟 Antigravity 重申「開工前先在這張表登記」,等 Ting 裁定。
+
+---
+
 ## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——新分支 P09/P10/P11,這份檔案沒有登記派工單
 
 遠端在 P08 之後(15:17–15:23 PT)又多推 3 支分支,都是自訂 Package 編號但上面
