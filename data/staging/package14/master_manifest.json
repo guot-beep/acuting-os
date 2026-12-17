@@ -1,0 +1,42 @@
+{
+  "package": "package14",
+  "batch": "batch1",
+  "title": "Package 14 — TCM Pattern Completeness Inventory (154) & Deepening Batch 1 (25 Active Canonical Patterns)",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "verification_status": "machine_metadata_verified",
+  "branch": "antigravity/p14-tcm-pattern-deepening-batch1-20261216",
+  "baseline_main_commit": "de7dcaa300d930656d89325c5f8f6aa812381177",
+  "created_at": "2026-12-16",
+  "denominators": {
+    "total_pattern_library_records": 154,
+    "active_canonical_patterns_inventoried": 151,
+    "deprecated_records_excluded": 3,
+    "batch1_active_patterns_deepened": 25,
+    "canonical_additive_fields_staged": 429,
+    "safety_triplets_staged": "25/25",
+    "root_or_branch_staged": "25/25",
+    "tongue_or_pulse_gaps_closed": 14,
+    "verified_formula_and_point_links_added": 29,
+    "existing_canonical_fields_overwritten": 0,
+    "source_pending_patterns": 0
+  },
+  "files": [
+    "data/staging/package14/pattern_completeness_inventory_154.json",
+    "data/staging/package14/pattern_deepening_batch1_25_patches.json",
+    "data/staging/package14/run_p14_batch1_tests.mjs",
+    "data/staging/package14/master_manifest.json"
+  ],
+  "file_sha256": {
+    "pattern_completeness_inventory_154.json": "2103fb4e7a5cdb1d63fc84bd8522ba0042f58c98e75df29b0011c21da0ccd7c1",
+    "pattern_deepening_batch1_25_patches.json": "42d1f43aa2388e59f6a6c14fb73b8e4e7d5ee33e7e67b99206c31b3a6d6fcf6d",
+    "run_p14_batch1_tests.mjs": "b9ec4bd8930b8035b0c8f04ad83788c9693e0b54d1ed50e6901ee3759c46d4b0"
+  },
+  "verification_command": "node data/staging/package14/run_p14_batch1_tests.mjs",
+  "claude_integration_notes": [
+    "Cleanly excludes 3 deprecated legacy records in pattern_library.json (liver_fire_flaring, liver_wind_stirring, insomnia_heart_kidney_disharmony) and deepens their canonical active replacements instead.",
+    "All 25 Batch 1 patterns receive complete bilingual safety triplets (contraindications, cautions, mistreatment_consequence) and root_or_branch (currently 0/154 across main) plus 3-layer evidence separation (Classical Theory vs Modern Textbook vs Biomedical Evidence & Emergency Safety).",
+    "Zero existing canonical fields overwritten; zero unapproved P8 keys; all typical_formulas and typical_points verified against canonical registries."
+  ]
+}
