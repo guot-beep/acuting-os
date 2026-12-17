@@ -1,0 +1,268 @@
+{
+  "package": "package12",
+  "batch": "batch2",
+  "status": "REVIEW_ONLY",
+  "purpose": "Non-canonical L1/L2/L3 pharmacology taxonomy IDs referenced by Batch 2 (including those shared with Batch 1 so Batch 2 is self-contained for Claude review).",
+  "proposed_drug_systems": [
+    {
+      "id": "drugsystem.infectious_disease",
+      "shared_with_batch1": true,
+      "review_status": "draft"
+    },
+    {
+      "id": "drugsystem.oncology_immunology",
+      "shared_with_batch1": true,
+      "review_status": "draft"
+    }
+  ],
+  "proposed_drug_targets": [
+    {
+      "id": "drugtarget.npc1l1",
+      "referenced_by": [
+        "drug.ezetimibe"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.guanylyl_cyclase_no",
+      "referenced_by": [
+        "drug.isosorbide_mononitrate"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.pde3",
+      "referenced_by": [
+        "drug.cilostazol"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.dpp4",
+      "referenced_by": [
+        "drug.sitagliptin"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.ppar_gamma",
+      "referenced_by": [
+        "drug.pioglitazone"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.thyroid_peroxidase",
+      "referenced_by": [
+        "drug.propylthiouracil"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.sert_net",
+      "referenced_by": [
+        "drug.venlafaxine",
+        "drug.amitriptyline"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.dopamine_d2_5ht2a",
+      "referenced_by": [
+        "drug.quetiapine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.multi_na_gaba_ca_anhydrase",
+      "referenced_by": [
+        "drug.topiramate"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.xanthine_oxidase",
+      "referenced_by": [
+        "drug.allopurinol"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.bacterial_30s_ribosome",
+      "referenced_by": [
+        "drug.doxycycline"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.bacterial_dna_nitro_reduction",
+      "referenced_by": [
+        "drug.metronidazole"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.dopamine_d2_receptor",
+      "referenced_by": [
+        "drug.metoclopramide"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.five_alpha_reductase",
+      "referenced_by": [
+        "drug.finasteride"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.purine_synthesis_dna",
+      "referenced_by": [
+        "drug.azathioprine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.tnf_alpha",
+      "referenced_by": [
+        "drug.adalimumab"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugtarget.nk1_receptor",
+      "referenced_by": [
+        "drug.aprepitant"
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "proposed_drug_classes": [
+    {
+      "id": "drugclass.cholesterol_absorption_inhibitors",
+      "referenced_by": [
+        "drug.ezetimibe"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.organic_nitrates",
+      "referenced_by": [
+        "drug.isosorbide_mononitrate"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.pde3_inhibitors",
+      "referenced_by": [
+        "drug.cilostazol"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.dpp4_inhibitors",
+      "referenced_by": [
+        "drug.sitagliptin"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.thiazolidinediones",
+      "referenced_by": [
+        "drug.pioglitazone"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.antithyroid_thioamides",
+      "referenced_by": [
+        "drug.propylthiouracil"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.snris",
+      "referenced_by": [
+        "drug.venlafaxine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.atypical_antipsychotics",
+      "referenced_by": [
+        "drug.quetiapine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.sulfamate_antiseizure",
+      "referenced_by": [
+        "drug.topiramate"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.tricyclic_antidepressants",
+      "referenced_by": [
+        "drug.amitriptyline"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.xanthine_oxidase_inhibitors",
+      "referenced_by": [
+        "drug.allopurinol"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.tetracyclines",
+      "referenced_by": [
+        "drug.doxycycline"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.nitroimidazoles",
+      "referenced_by": [
+        "drug.metronidazole"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.dopamine_antagonist_prokinetics",
+      "referenced_by": [
+        "drug.metoclopramide"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.five_alpha_reductase_inhibitors",
+      "referenced_by": [
+        "drug.finasteride"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.purine_antimetabolite_immunosuppressants",
+      "referenced_by": [
+        "drug.azathioprine"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.tnf_alpha_inhibitors",
+      "referenced_by": [
+        "drug.adalimumab"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "drugclass.nk1_receptor_antagonists",
+      "referenced_by": [
+        "drug.aprepitant"
+      ],
+      "review_status": "draft"
+    }
+  ]
+}

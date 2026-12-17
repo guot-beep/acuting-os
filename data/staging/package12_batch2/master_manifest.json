@@ -1,0 +1,38 @@
+{
+  "package": "package12",
+  "batch": "batch2",
+  "title": "Package 12 — Pharmacology Expansion Batch 2 (25 High-Priority Drugs across All 15/15 Classes)",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "verification_status": "machine_metadata_verified",
+  "branch": "antigravity/p12-pharmacology-batch2-20261216",
+  "baseline_main_commit": "de7dcaa300d930656d89325c5f8f6aa812381177",
+  "created_at": "2026-12-16",
+  "denominators": {
+    "canonical_drugs_on_main": 65,
+    "batch1_staged_drugs": 25,
+    "batch2_new_drugs": 25,
+    "projected_cumulative_drugs_after_b1_b2": 115,
+    "target_program_coverage": 200,
+    "priority_categories_covered_in_batch2": 15,
+    "duplicates_vs_main_and_batch1": 0,
+    "rxnorm_in_verified": 25,
+    "dailymed_spl_verified_exact": 25,
+    "medlineplus_verified_exact_http_200": 25,
+    "boxed_warning_drugs_verified": 12,
+    "source_pending_fields": 0
+  },
+  "files": [
+    "data/staging/package12_batch2/pharmacology_expansion_batch2_25.json",
+    "data/staging/package12_batch2/new_taxonomy_candidates_batch2.json",
+    "data/staging/package12_batch2/run_p12_batch2_tests.mjs",
+    "data/staging/package12_batch2/master_manifest.json"
+  ],
+  "file_sha256": {
+    "pharmacology_expansion_batch2_25.json": "61b2a576fa4c9df95d472e07ffc7a631baf3b2aae20120488e622c82a147fcb0",
+    "new_taxonomy_candidates_batch2.json": "dcc6dbe93b2be1b8becc408fb069999a679eec50002c359b0547bf428a7d8cab",
+    "run_p12_batch2_tests.mjs": "800b49c5f462e3ffa7e350d213db4c179abf830d7ffe7e9fe3cfb52eafcd543a"
+  },
+  "verification_command": "node data/staging/package12_batch2/run_p12_batch2_tests.mjs"
+}
