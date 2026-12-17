@@ -798,7 +798,7 @@
   "synthetic_acceptance_tests_non_phi": {
     "description": "22 synthetic, zero-PHI acceptance scenarios (14 preserved Rev 3 core/negative tests + 8 Rev 4 security/fail-closed/baseline-locale hardening tests) executed deterministically by data/staging/package08/run_synthetic_acceptance_tests.mjs. Note: live UI/AVS renderer execution remains UNMEASURED.",
     "zero_real_phi_assertion": true,
-    "total_scenarios": 22,
+    "total_scenarios": 25,
     "scenarios": [
       {
         "test_id": "SYN_AT_01",
@@ -2106,6 +2106,197 @@
           ],
           "final_atomic_core_action_count": 1
         }
+      },
+      {
+        "test_id": "SYN_AT_23",
+        "title": "Rev 5 Compound negative control: Active emergency + malformed evaluation_date STILL fires emergency override and emits safety triage (lifestyle packet blocked)",
+        "topic_ref": "p08_topic_05_frozen_shoulder",
+        "condition_refs": [
+          "cond.frozen_shoulder"
+        ],
+        "input": {
+          "patient_code": "SYN_23",
+          "evaluation_date": "2026-02-30",
+          "app_display_language": "zh-Hant",
+          "patient_preferred_language": "en",
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf.post_acupuncture_pneumothorax",
+              "escalation_level": "emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [
+            {
+              "red_flag_id": "rf.frozen_shoulder.septic_joint",
+              "escalation_level": "emergency"
+            }
+          ],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "thermal_sensation_status": "known_intact"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.mobility.frozen_shoulder.gentle_pendulum",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.fs.pendulum_gentle",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "EVALUATION_DATE_MISSING_OR_MALFORMED"
+          ],
+          "expected_concurrent_admin_faults": [
+            "EVALUATION_DATE_MISSING_OR_MALFORMED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_24",
+        "title": "Rev 5 Compound negative control: Active emergency + unreviewed locale (ko) + unapproved source_status + illegal tri-state enum NEVER suppresses emergency triage",
+        "topic_ref": "p08_topic_03_low_back_pain",
+        "condition_refs": [
+          "cond.lumbar_disc_herniation"
+        ],
+        "input": {
+          "patient_code": "SYN_24",
+          "evaluation_date": "2026-12-16",
+          "app_display_language": "en",
+          "patient_preferred_language": "ko",
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf.lbp.cauda_equina_bladder_dysfunction",
+              "escalation_level": "emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "maybe_complete",
+            "anticoagulant_status": "not_sure_free_text"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.exercise.lbp.gentle_walking",
+              "review_status": "draft",
+              "review_due_at": "2025-01-01",
+              "locale_release_status": {
+                "en": "draft",
+                "zh-Hant": "draft"
+              },
+              "localized_overlays": {
+                "ko": {
+                  "translation_status": "untranslated"
+                }
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.lbp.walk_10m",
+                  "source_status": "UNVERIFIED_EXTERNAL_BLOG"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "INVALID_TRISTATE_ENUM_VALUE",
+            "LOCALE_OVERLAY_UNREVIEWED_BLOCKED",
+            "SOURCE_STATUS_NOT_IN_ALLOWLIST"
+          ],
+          "expected_concurrent_admin_faults": [
+            "INVALID_TRISTATE_ENUM_VALUE",
+            "LOCALE_OVERLAY_UNREVIEWED_BLOCKED",
+            "SOURCE_STATUS_NOT_IN_ALLOWLIST"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_25",
+        "title": "Rev 5 Compound negative control: Active emergency + missing evaluation_date (null) + conflicting safety context emits emergency triage while auditing all faults",
+        "topic_ref": "p08_topic_12_gerd",
+        "condition_refs": [
+          "cond.gerd"
+        ],
+        "input": {
+          "patient_code": "SYN_25",
+          "evaluation_date": null,
+          "app_display_language": "zh-Hant",
+          "patient_preferred_language": "bilingual",
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf.chemo_fever_neutropenia",
+              "escalation_level": "emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "anticoagulant_status": "known_absent",
+            "active_anticoagulant_drug_id": "drug.warfarin"
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.diet_nutrition.gerd.evening_meal_and_position",
+              "review_status": "clinician_approved",
+              "review_due_at": "2026-01-01",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.gerd.hob_elevation_left_lateral",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "emergency_override_active": true,
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "EVALUATION_DATE_MISSING_OR_MALFORMED",
+            "CONFLICTING_SAFETY_CONTEXT_DETECTED"
+          ],
+          "expected_concurrent_admin_faults": [
+            "EVALUATION_DATE_MISSING_OR_MALFORMED",
+            "CONFLICTING_SAFETY_CONTEXT_DETECTED"
+          ]
+        }
       }
     ]
   },
@@ -2122,5 +2313,13 @@
     "8. Explicitly tagged SYN_AT_10 pre-written rendered_sample as FIXTURE_SCHEMA_AND_LANGUAGE_HYGIENE_ONLY and marked live UI/AVS renderer verification as UNMEASURED.",
     "9. Preserved all 14 original Rev 3 scenarios (SYN_AT_01..SYN_AT_14) without weakening safety expectations (tightened SYN_AT_09 to assert 0 emitted actions on cap rejection).",
     "10. Enforced clinical approval & locale_release_status gating on baseline en, zh-Hant, and bilingual outputs — baseline languages can NEVER bypass clinical approval."
-  ]
+  ],
+  "contract_revision": "rev5_emergency_priority_and_triage_packet_separation",
+  "rev5_emergency_priority_contract": {
+    "rule": "Active emergency triage (Gate 0) MUST execute BEFORE administrative date validation (evaluation_date), tri-state context checks, locale gating, source_status allowlist, and review_due_at expiration. Administrative or metadata faults MUST NEVER suppress emergency_override_active=true or safety_triage_output.emitted=true.",
+    "output_separation": {
+      "safety_triage_output": "Independent channel dedicated strictly to emergency/same-day escalation instructions. Emitted immediately when active emergency red flags are detected regardless of administrative/locale/source faults.",
+      "lifestyle_packet_output": "Independent channel for 0–3 verified atomic lifestyle actions. Blocked (emitted=false, allowed_atomic_action_ids=[]) whenever emergency override is active OR whenever fail-closed administrative/safety/cap gates reject lifestyle publication."
+    }
+  }
 }

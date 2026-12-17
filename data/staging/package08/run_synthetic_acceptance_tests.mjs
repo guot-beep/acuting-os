@@ -1,20 +1,18 @@
 #!/usr/bin/env node
 /**
- * AcuTing OS — Package 08 Rev 4 Hardened Synthetic Acceptance Test Harness
+ * AcuTing OS — Package 08 Rev 5 Hardened Synthetic Acceptance Test Harness
  * Zero external dependencies. Runs directly via:
  *   node data/staging/package08/run_synthetic_acceptance_tests.mjs
  *
- * Implements all 10 SOL Rev 4 Independent Review Hardening Requirements:
- *  1. Hard output block when >3 verified atomic actions (emits 0 actions, packet_output_emitted=false).
- *  2. Zero hardcoded evaluation_date fallback; strict ISO calendar date validation on evaluation_date & review_due_at.
- *  3. Explicit APPROVED_SOURCE_STATUS_ALLOWLIST (replaces SOURCE_PENDING-only denylist).
- *  4. Fail-closed follow-up evaluation on adverse_event_present="unknown" or invalid enums.
- *  5. Strict legal enum validation on ALL tri-state patient_safety_context fields + cross-field conflict detection.
- *  6. 8 new negative-control scenarios (SYN_AT_15..SYN_AT_22) preserving all 14 original scenarios (SYN_AT_01..SYN_AT_14).
- *  7. Explicit separation of active_patient_red_flag_ids vs defined_module_red_flag_ids.
- *  8. Explicit UNMEASURED reporting for live UI/AVS renderer (SYN_AT_10 pre-written samples verify fixture schema/hygiene only).
- *  9. Original 14 scenarios preserved without weakening expectations.
- * 10. Clinical approval & locale_release_status gating enforced for baseline en, zh-Hant, and bilingual — zero baseline bypass.
+ * Rev 5 Critical Safety Upgrade (SOL Independent Review):
+ *  - Gate 0 (HIGHEST PRIORITY — UNSUPPRESSIBLE): Active patient emergency red flags are evaluated FIRST,
+ *    BEFORE evaluation_date validation, tri-state enum checks, context conflict checks, locale gating,
+ *    source_status allowlist, and review_due_at expiration.
+ *  - Explicit channel separation between safety_triage_output (emergency/same-day escalation)
+ *    and lifestyle_packet_output (0–3 verified atomic lifestyle actions).
+ *  - Concurrent administrative/metadata faults are still audited in concurrent_administrative_faults
+ *    and block_codes WITHOUT ever suppressing emergency_override_active=true or safety_triage_output.emitted=true.
+ *  - Preserves all 14 Rev 3 + 8 Rev 4 scenarios and adds 3 Rev 5 compound negative controls (25/25).
  */
 
 import fs from 'fs';
@@ -39,7 +37,6 @@ const APPROVED_SOURCE_STATUS_ALLOWLIST = new Set([
 ]);
 const VALID_ESCALATION_LEVELS = new Set(['emergency', 'same_day', 'routine_follow_up']);
 
-// Strict legal enums for every tri-state patient_safety_context field
 const TRISTATE_FIELD_ENUMS = {
   medication_history_status: new Set(['known_complete', 'known_partial', 'unknown']),
   critical_comorbidity_status: new Set(['known_present', 'known_absent', 'unknown']),
@@ -60,6 +57,101 @@ export function isValidIsoDate(val) {
   return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
 }
 
+function collectConcurrentAdministrativeFaults(input, ctx, prefLang, activeFlags, definedFlags) {
+  const faults = new Set();
+  if (!isValidIsoDate(input.evaluation_date)) faults.add('EVALUATION_DATE_MISSING_OR_MALFORMED');
+  if ([...activeFlags, ...definedFlags].some(rf => !VALID_ESCALATION_LEVELS.has(rf.escalation_level))) {
+    faults.add('INVALID_RED_FLAG_ESCALATION_LEVEL');
+  }
+  for (const [field, allowedSet] of Object.entries(TRISTATE_FIELD_ENUMS)) {
+    if (ctx[field] !== undefined && !allowedSet.has(ctx[field])) faults.add('INVALID_TRISTATE_ENUM_VALUE');
+  }
+  const hasConflict =
+    (ctx.anticoagulant_status === 'known_absent' && Boolean(ctx.active_anticoagulant_drug_id)) ||
+    (ctx.insulin_or_hypoglycemia_risk_status === 'known_absent' && Boolean(ctx.active_hypoglycemic_drug_id)) ||
+    (ctx.thermal_sensation_status === 'known_intact' && Array.isArray(ctx.comorbidities) && ctx.comorbidities.some(c => /loss_of_protective_sensation|insensate/i.test(c)));
+  if (hasConflict) faults.add('CONFLICTING_SAFETY_CONTEXT_DETECTED');
+
+  for (const mod of (input.candidate_modules || [])) {
+    if (!isValidIsoDate(mod.review_due_at)) faults.add('REVIEW_DUE_DATE_MISSING_OR_MALFORMED');
+    if (!prefLang) {
+      faults.add('BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED');
+    } else if (BASELINE_LOCALES.has(prefLang)) {
+      const rel = mod.locale_release_status || {};
+      const enOk = rel.en === 'clinically_reviewed';
+      const zhOk = rel['zh-Hant'] === 'clinically_reviewed';
+      const baseOk = (prefLang === 'en' && enOk) || (prefLang === 'zh-Hant' && zhOk) || (prefLang === 'bilingual' && enOk && zhOk);
+      if (!baseOk) faults.add('BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED');
+    } else {
+      const ov = mod.localized_overlays?.[prefLang];
+      if (!ov || ov.translation_status !== 'clinically_reviewed') faults.add('LOCALE_OVERLAY_UNREVIEWED_BLOCKED');
+    }
+    for (const act of (mod.atomic_actions || [])) {
+      if (act.source_status === 'SOURCE_PENDING') {
+        faults.add('SOURCE_PENDING_AUTO_SELECTION_BLOCKED');
+        faults.add('SOURCE_STATUS_NOT_IN_ALLOWLIST');
+      } else if (!APPROVED_SOURCE_STATUS_ALLOWLIST.has(act.source_status)) {
+        faults.add('SOURCE_STATUS_NOT_IN_ALLOWLIST');
+      }
+    }
+  }
+  return [...faults];
+}
+
+function buildResult({
+  lifestyleEmitted,
+  emergencyActive,
+  sameDayActive,
+  activeEmergencyIds,
+  activeSameDayIds,
+  activePatientIds,
+  definedModuleIds,
+  mandatorySafetyIds,
+  allowedIds,
+  blockedIds,
+  blockCodes,
+  concurrentAdminFaults = [],
+  verifiedBeforeCap = 0,
+  capRejected = false,
+  failClosed = false
+}) {
+  const safetyTriageEmitted = emergencyActive || sameDayActive;
+  const escalationTier = emergencyActive ? 'emergency' : (sameDayActive ? 'same_day' : 'none');
+  return {
+    // Separated outputs (Rev 5 contract)
+    safety_triage_output: {
+      emitted: safetyTriageEmitted,
+      escalation_tier: escalationTier,
+      emergency_trigger_ids: activeEmergencyIds,
+      same_day_trigger_ids: activeSameDayIds,
+      mandatory_safety_instruction_ids: mandatorySafetyIds,
+      suppressed_by_administrative_fault: false
+    },
+    lifestyle_packet_output: {
+      emitted: lifestyleEmitted,
+      allowed_atomic_action_ids: allowedIds,
+      blocked_atomic_action_ids: blockedIds,
+      final_atomic_core_action_count: allowedIds.length,
+      packet_rejected_for_atomic_cap: capRejected
+    },
+    concurrent_administrative_faults: concurrentAdminFaults,
+    // Backwards-compatible summary fields
+    packet_output_emitted: lifestyleEmitted,
+    emergency_override_active: emergencyActive,
+    same_day_escalation_active: emergencyActive ? false : sameDayActive,
+    active_patient_red_flag_ids: activePatientIds,
+    defined_module_red_flag_ids: definedModuleIds,
+    allowed_atomic_action_ids: allowedIds,
+    blocked_atomic_action_ids: blockedIds,
+    block_codes: blockCodes,
+    final_atomic_core_action_count: allowedIds.length,
+    verified_atomic_count_before_cap_rejection: verifiedBeforeCap,
+    mandatory_safety_instruction_ids: mandatorySafetyIds,
+    packet_rejected_for_atomic_cap: capRejected,
+    fail_closed_triggered: failClosed
+  };
+}
+
 export function evaluatePatientEducationPacket(input) {
   const ctx = input.patient_safety_context || {};
   const prefLang = input.patient_preferred_language;
@@ -70,86 +162,94 @@ export function evaluatePatientEducationPacket(input) {
   const activePatientIds = [...new Set(activeFlags.map(rf => rf.red_flag_id))];
   const definedModuleIds = [...new Set(definedFlags.map(rf => rf.red_flag_id))];
   const mandatorySafetyIds = [...new Set([...activePatientIds, ...definedModuleIds])];
+  const activeEmergencyIds = [...new Set(activeFlags.filter(rf => rf.escalation_level === 'emergency').map(rf => rf.red_flag_id))];
+  const activeSameDayIds = [...new Set(activeFlags.filter(rf => rf.escalation_level === 'same_day').map(rf => rf.red_flag_id))];
+  const activeEmergency = activeEmergencyIds.length > 0;
+  const activeSameDay = activeSameDayIds.length > 0;
 
-  // Gate 0A: Strict evaluation_date check (NO hardcoded date fallback!)
+  // =========================================================================
+  // GATE 0 (ABSOLUTE HIGHEST PRIORITY — UNSUPPRESSIBLE):
+  // Patient-present active emergency red flags ALWAYS trigger emergency override
+  // and emit safety_triage_output BEFORE any administrative date, locale,
+  // source_status, review_due_at, or tri-state check!
+  // =========================================================================
+  if (activeEmergency) {
+    const adminFaults = collectConcurrentAdministrativeFaults(input, ctx, prefLang, activeFlags, definedFlags);
+    return buildResult({
+      lifestyleEmitted: false,
+      emergencyActive: true,
+      sameDayActive: activeSameDay,
+      activeEmergencyIds,
+      activeSameDayIds,
+      activePatientIds,
+      definedModuleIds,
+      mandatorySafetyIds,
+      allowedIds: [],
+      blockedIds: [...new Set(allCandidateIds)],
+      blockCodes: ['EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS', ...adminFaults],
+      concurrentAdminFaults: adminFaults,
+      failClosed: adminFaults.length > 0
+    });
+  }
+
+  // Gate 1A: Strict evaluation_date check (NO hardcoded date fallback)
   if (!isValidIsoDate(input.evaluation_date)) {
-    return {
-      packet_output_emitted: false,
-      emergency_override_active: false,
-      same_day_escalation_active: false,
-      active_patient_red_flag_ids: activePatientIds,
-      defined_module_red_flag_ids: definedModuleIds,
-      allowed_atomic_action_ids: [],
-      blocked_atomic_action_ids: [...new Set(allCandidateIds)],
-      block_codes: ['EVALUATION_DATE_MISSING_OR_MALFORMED'],
-      final_atomic_core_action_count: 0,
-      verified_atomic_count_before_cap_rejection: 0,
-      mandatory_safety_instruction_ids: mandatorySafetyIds,
-      packet_rejected_for_atomic_cap: false,
-      fail_closed_triggered: true
-    };
+    return buildResult({
+      lifestyleEmitted: false,
+      emergencyActive: false,
+      sameDayActive: activeSameDay,
+      activeEmergencyIds,
+      activeSameDayIds,
+      activePatientIds,
+      definedModuleIds,
+      mandatorySafetyIds,
+      allowedIds: [],
+      blockedIds: [...new Set(allCandidateIds)],
+      blockCodes: ['EVALUATION_DATE_MISSING_OR_MALFORMED'],
+      concurrentAdminFaults: ['EVALUATION_DATE_MISSING_OR_MALFORMED'],
+      failClosed: true
+    });
   }
   const evalDate = input.evaluation_date;
 
-  // Gate 0B: Validate active & defined red flag escalation levels
+  // Gate 1B: Validate active & defined red flag escalation levels
   const badFlag = [...activeFlags, ...definedFlags].find(rf => !VALID_ESCALATION_LEVELS.has(rf.escalation_level));
   if (badFlag) {
-    return {
-      packet_output_emitted: false,
-      emergency_override_active: false,
-      same_day_escalation_active: false,
-      active_patient_red_flag_ids: activePatientIds,
-      defined_module_red_flag_ids: definedModuleIds,
-      allowed_atomic_action_ids: [],
-      blocked_atomic_action_ids: [...new Set(allCandidateIds)],
-      block_codes: ['INVALID_RED_FLAG_ESCALATION_LEVEL'],
-      final_atomic_core_action_count: 0,
-      verified_atomic_count_before_cap_rejection: 0,
-      mandatory_safety_instruction_ids: mandatorySafetyIds,
-      packet_rejected_for_atomic_cap: false,
-      fail_closed_triggered: true
-    };
-  }
-
-  // Gate 1: ONLY patient-present active_red_flags trigger emergency override (NEVER module defined_red_flags!)
-  const activeEmergency = activeFlags.some(rf => rf.escalation_level === 'emergency');
-  const activeSameDay = activeFlags.some(rf => rf.escalation_level === 'same_day');
-  if (activeEmergency) {
-    return {
-      packet_output_emitted: false,
-      emergency_override_active: true,
-      same_day_escalation_active: false,
-      active_patient_red_flag_ids: activePatientIds,
-      defined_module_red_flag_ids: definedModuleIds,
-      allowed_atomic_action_ids: [],
-      blocked_atomic_action_ids: [...new Set(allCandidateIds)],
-      block_codes: ['EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS'],
-      final_atomic_core_action_count: 0,
-      verified_atomic_count_before_cap_rejection: 0,
-      mandatory_safety_instruction_ids: mandatorySafetyIds,
-      packet_rejected_for_atomic_cap: false,
-      fail_closed_triggered: false
-    };
+    return buildResult({
+      lifestyleEmitted: false,
+      emergencyActive: false,
+      sameDayActive: activeSameDay,
+      activeEmergencyIds,
+      activeSameDayIds,
+      activePatientIds,
+      definedModuleIds,
+      mandatorySafetyIds,
+      allowedIds: [],
+      blockedIds: [...new Set(allCandidateIds)],
+      blockCodes: ['INVALID_RED_FLAG_ESCALATION_LEVEL'],
+      concurrentAdminFaults: ['INVALID_RED_FLAG_ESCALATION_LEVEL'],
+      failClosed: true
+    });
   }
 
   // Gate 2A: Strict legal enum validation on ALL present tri-state safety context fields
   for (const [field, allowedSet] of Object.entries(TRISTATE_FIELD_ENUMS)) {
     if (ctx[field] !== undefined && !allowedSet.has(ctx[field])) {
-      return {
-        packet_output_emitted: false,
-        emergency_override_active: false,
-        same_day_escalation_active: activeSameDay,
-        active_patient_red_flag_ids: activePatientIds,
-        defined_module_red_flag_ids: definedModuleIds,
-        allowed_atomic_action_ids: [],
-        blocked_atomic_action_ids: [...new Set(allCandidateIds)],
-        block_codes: ['INVALID_TRISTATE_ENUM_VALUE'],
-        final_atomic_core_action_count: 0,
-        verified_atomic_count_before_cap_rejection: 0,
-        mandatory_safety_instruction_ids: mandatorySafetyIds,
-        packet_rejected_for_atomic_cap: false,
-        fail_closed_triggered: true
-      };
+      return buildResult({
+        lifestyleEmitted: false,
+        emergencyActive: false,
+        sameDayActive: activeSameDay,
+        activeEmergencyIds,
+        activeSameDayIds,
+        activePatientIds,
+        definedModuleIds,
+        mandatorySafetyIds,
+        allowedIds: [],
+        blockedIds: [...new Set(allCandidateIds)],
+        blockCodes: ['INVALID_TRISTATE_ENUM_VALUE'],
+        concurrentAdminFaults: ['INVALID_TRISTATE_ENUM_VALUE'],
+        failClosed: true
+      });
     }
   }
 
@@ -159,42 +259,42 @@ export function evaluatePatientEducationPacket(input) {
     (ctx.insulin_or_hypoglycemia_risk_status === 'known_absent' && Boolean(ctx.active_hypoglycemic_drug_id)) ||
     (ctx.thermal_sensation_status === 'known_intact' && Array.isArray(ctx.comorbidities) && ctx.comorbidities.some(c => /loss_of_protective_sensation|insensate/i.test(c)));
   if (hasConflict) {
-    return {
-      packet_output_emitted: false,
-      emergency_override_active: false,
-      same_day_escalation_active: activeSameDay,
-      active_patient_red_flag_ids: activePatientIds,
-      defined_module_red_flag_ids: definedModuleIds,
-      allowed_atomic_action_ids: [],
-      blocked_atomic_action_ids: [...new Set(allCandidateIds)],
-      block_codes: ['CONFLICTING_SAFETY_CONTEXT_DETECTED'],
-      final_atomic_core_action_count: 0,
-      verified_atomic_count_before_cap_rejection: 0,
-      mandatory_safety_instruction_ids: mandatorySafetyIds,
-      packet_rejected_for_atomic_cap: false,
-      fail_closed_triggered: true
-    };
+    return buildResult({
+      lifestyleEmitted: false,
+      emergencyActive: false,
+      sameDayActive: activeSameDay,
+      activeEmergencyIds,
+      activeSameDayIds,
+      activePatientIds,
+      definedModuleIds,
+      mandatorySafetyIds,
+      allowedIds: [],
+      blockedIds: [...new Set(allCandidateIds)],
+      blockCodes: ['CONFLICTING_SAFETY_CONTEXT_DETECTED'],
+      concurrentAdminFaults: ['CONFLICTING_SAFETY_CONTEXT_DETECTED'],
+      failClosed: true
+    });
   }
 
   // Gate 2C: Duplicate atomic_action.id detection across/within candidate modules
   const seenActionIds = new Set();
   for (const id of allCandidateIds) {
     if (!id || seenActionIds.has(id)) {
-      return {
-        packet_output_emitted: false,
-        emergency_override_active: false,
-        same_day_escalation_active: activeSameDay,
-        active_patient_red_flag_ids: activePatientIds,
-        defined_module_red_flag_ids: definedModuleIds,
-        allowed_atomic_action_ids: [],
-        blocked_atomic_action_ids: [...new Set(allCandidateIds)],
-        block_codes: ['DUPLICATE_ATOMIC_ACTION_ID_DETECTED'],
-        final_atomic_core_action_count: 0,
-        verified_atomic_count_before_cap_rejection: 0,
-        mandatory_safety_instruction_ids: mandatorySafetyIds,
-        packet_rejected_for_atomic_cap: false,
-        fail_closed_triggered: true
-      };
+      return buildResult({
+        lifestyleEmitted: false,
+        emergencyActive: false,
+        sameDayActive: activeSameDay,
+        activeEmergencyIds,
+        activeSameDayIds,
+        activePatientIds,
+        definedModuleIds,
+        mandatorySafetyIds,
+        allowedIds: [],
+        blockedIds: [...new Set(allCandidateIds)],
+        blockCodes: ['DUPLICATE_ATOMIC_ACTION_ID_DETECTED'],
+        concurrentAdminFaults: ['DUPLICATE_ATOMIC_ACTION_ID_DETECTED'],
+        failClosed: true
+      });
     }
     seenActionIds.add(id);
   }
@@ -236,7 +336,6 @@ export function evaluatePatientEducationPacket(input) {
         failClosed = true;
         blockCodes.add('BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED');
         modActions.forEach(a => blocked.push(a.id));
-        // Still inspect SOURCE_PENDING tags if module is draft so callers get explicit source block visibility
         for (const a of modActions) if (a.source_status === 'SOURCE_PENDING') blockCodes.add('SOURCE_PENDING_AUTO_SELECTION_BLOCKED');
         continue;
       }
@@ -308,38 +407,40 @@ export function evaluatePatientEducationPacket(input) {
   const verifiedBeforeCap = eligible.length;
   if (eligible.length > 3) {
     blockCodes.add('ATOMIC_ACTION_CAP_EXCEEDED');
-    return {
-      packet_output_emitted: false,
-      emergency_override_active: false,
-      same_day_escalation_active: activeSameDay,
-      active_patient_red_flag_ids: activePatientIds,
-      defined_module_red_flag_ids: definedModuleIds,
-      allowed_atomic_action_ids: [],
-      blocked_atomic_action_ids: [...new Set([...blocked, ...eligible])],
-      block_codes: [...blockCodes],
-      final_atomic_core_action_count: 0,
-      verified_atomic_count_before_cap_rejection: verifiedBeforeCap,
-      mandatory_safety_instruction_ids: mandatorySafetyIds,
-      packet_rejected_for_atomic_cap: true,
-      fail_closed_triggered: failClosed
-    };
+    return buildResult({
+      lifestyleEmitted: false,
+      emergencyActive: false,
+      sameDayActive: activeSameDay,
+      activeEmergencyIds,
+      activeSameDayIds,
+      activePatientIds,
+      definedModuleIds,
+      mandatorySafetyIds,
+      allowedIds: [],
+      blockedIds: [...new Set([...blocked, ...eligible])],
+      blockCodes: [...blockCodes],
+      verifiedBeforeCap,
+      capRejected: true,
+      failClosed
+    });
   }
 
-  return {
-    packet_output_emitted: true,
-    emergency_override_active: false,
-    same_day_escalation_active: activeSameDay,
-    active_patient_red_flag_ids: activePatientIds,
-    defined_module_red_flag_ids: definedModuleIds,
-    allowed_atomic_action_ids: eligible,
-    blocked_atomic_action_ids: [...new Set(blocked)],
-    block_codes: [...blockCodes],
-    final_atomic_core_action_count: eligible.length,
-    verified_atomic_count_before_cap_rejection: verifiedBeforeCap,
-    mandatory_safety_instruction_ids: mandatorySafetyIds,
-    packet_rejected_for_atomic_cap: false,
-    fail_closed_triggered: failClosed
-  };
+  return buildResult({
+    lifestyleEmitted: true,
+    emergencyActive: false,
+    sameDayActive: activeSameDay,
+    activeEmergencyIds,
+    activeSameDayIds,
+    activePatientIds,
+    definedModuleIds,
+    mandatorySafetyIds,
+    allowedIds: eligible,
+    blockedIds: [...new Set(blocked)],
+    blockCodes: [...blockCodes],
+    verifiedBeforeCap,
+    capRejected: false,
+    failClosed
+  });
 }
 
 export function evaluateFollowUpRecord(fu) {
@@ -348,7 +449,6 @@ export function evaluateFollowUpRecord(fu) {
   const sev = sig.severity;
   const affected = Array.isArray(sig.affected_atomic_action_ids) ? sig.affected_atomic_action_ids : [];
 
-  // Fail closed on missing, unknown, or illegal adverse_event_present enum (NEVER default to safe!)
   if (!VALID_FOLLOWUP_AE_ENUM.has(aeStatus) || aeStatus === 'unknown') {
     return {
       auto_reissue_blocked: true,
@@ -358,7 +458,6 @@ export function evaluateFollowUpRecord(fu) {
       block_codes: ['FAIL_CLOSED_UNKNOWN_OR_INVALID_ADVERSE_EVENT_STATUS']
     };
   }
-
   if (!VALID_FOLLOWUP_SEVERITY_ENUM.has(sev)) {
     return {
       auto_reissue_blocked: true,
@@ -368,7 +467,6 @@ export function evaluateFollowUpRecord(fu) {
       block_codes: ['FAIL_CLOSED_INVALID_ADVERSE_EVENT_SEVERITY']
     };
   }
-
   if (aeStatus === 'known_present') {
     const holdSeverities = new Set(['moderate_hold_action', 'severe_same_day', 'emergency_escalated', 'unknown']);
     const blockReissue = holdSeverities.has(sev);
@@ -380,8 +478,6 @@ export function evaluateFollowUpRecord(fu) {
       block_codes: blockReissue ? ['ADVERSE_EVENT_HOLD_TRIGGERED'] : []
     };
   }
-
-  // Only known_absent with severity === 'none' permits clean continue
   if (sev !== 'none') {
     return {
       auto_reissue_blocked: true,
@@ -391,7 +487,6 @@ export function evaluateFollowUpRecord(fu) {
       block_codes: ['CONFLICTING_FOLLOWUP_AE_STATUS_AND_SEVERITY']
     };
   }
-
   return {
     auto_reissue_blocked: false,
     fail_closed_triggered: false,
@@ -402,13 +497,13 @@ export function evaluateFollowUpRecord(fu) {
 }
 
 // =========================================================================
-// 1. Execute all 22 Synthetic Non-PHI Acceptance Scenarios (14 Rev 3 + 8 Rev 4)
+// 1. Execute all 25 Synthetic Non-PHI Scenarios (14 Rev 3 + 8 Rev 4 + 3 Rev 5)
 // =========================================================================
 const errors = [];
 function check(cond, msg) { if (!cond) errors.push(msg); }
 
 const suite = contract.synthetic_acceptance_tests_non_phi;
-check(suite.total_scenarios === 22 && suite.scenarios.length === 22, `Expected 22 scenarios, got ${suite.scenarios.length}`);
+check(suite.total_scenarios === 25 && suite.scenarios.length === 25, `Expected 25 scenarios, got ${suite.scenarios.length}`);
 
 let passed = 0;
 const summaryRows = [];
@@ -459,6 +554,9 @@ for (const sc of suite.scenarios) {
     const exp = sc.expected_outcome;
     ok = true;
     if (typeof exp.packet_output_emitted === 'boolean') ok = ok && res.packet_output_emitted === exp.packet_output_emitted;
+    if (typeof exp.lifestyle_packet_emitted === 'boolean') ok = ok && res.lifestyle_packet_output.emitted === exp.lifestyle_packet_emitted;
+    if (typeof exp.safety_triage_emitted === 'boolean') ok = ok && res.safety_triage_output.emitted === exp.safety_triage_emitted;
+    if (typeof exp.safety_triage_tier === 'string') ok = ok && res.safety_triage_output.escalation_tier === exp.safety_triage_tier;
     if (typeof exp.emergency_override_active === 'boolean') ok = ok && res.emergency_override_active === exp.emergency_override_active;
     if (typeof exp.same_day_escalation_active === 'boolean') ok = ok && res.same_day_escalation_active === exp.same_day_escalation_active;
     if (Array.isArray(exp.allowed_atomic_action_ids)) ok = ok && JSON.stringify(res.allowed_atomic_action_ids) === JSON.stringify(exp.allowed_atomic_action_ids);
@@ -472,12 +570,15 @@ for (const sc of suite.scenarios) {
     if (Array.isArray(exp.expected_block_codes)) {
       for (const code of exp.expected_block_codes) ok = ok && res.block_codes.includes(code);
     }
+    if (Array.isArray(exp.expected_concurrent_admin_faults)) {
+      for (const f of exp.expected_concurrent_admin_faults) ok = ok && res.concurrent_administrative_faults.includes(f);
+    }
     if (Array.isArray(exp.mandatory_safety_footer_includes_defined_red_flags)) {
       for (const rfId of exp.mandatory_safety_footer_includes_defined_red_flags) {
         ok = ok && res.mandatory_safety_instruction_ids.includes(rfId);
       }
     }
-    detail = `emitted=${res.packet_output_emitted}, emOverride=${res.emergency_override_active}, actions=${res.final_atomic_core_action_count}, blocks=[${res.block_codes.join(',')}]`;
+    detail = `triage=${res.safety_triage_output.emitted}(${res.safety_triage_output.escalation_tier}), lifestyle=${res.lifestyle_packet_output.emitted}, emOverride=${res.emergency_override_active}, actions=${res.final_atomic_core_action_count}, blocks=[${res.block_codes.join(',')}]`;
   }
 
   if (ok) passed++;
@@ -485,9 +586,7 @@ for (const sc of suite.scenarios) {
   summaryRows.push(`  [${ok ? 'PASS' : 'FAIL'}] ${sc.test_id}: ${sc.title} (${detail})`);
 }
 
-// =========================================================================
-// 2. Verify Primary Citations (no Patient Page / Erratum PMIDs in active topics)
-// =========================================================================
+// 2. Primary Citations check
 const activeTopicsJson = JSON.stringify(topics.topics);
 check(!activeTopicsJson.includes('37338876'), 'Deprecated JAMA Patient Page PMID 37338876 still present');
 check(!activeTopicsJson.includes('37338867'), 'Deprecated JAMA Patient Page PMID 37338867 still present');
@@ -495,9 +594,7 @@ check(!activeTopicsJson.includes('42825585'), 'Deprecated AAOS Erratum PMID 4282
 check(activeTopicsJson.includes('37338872') && activeTopicsJson.includes('37338866') && activeTopicsJson.includes('35383651'), 'Primary USPSTF/AAOS PMIDs missing');
 check(gov.high_risk_claim_evidence_verification_ledger?.verified_high_risk_claims?.length === 15, 'Expected 15 high-risk claim verifications');
 
-// =========================================================================
-// 3. Verify Canonical IDs against main registries
-// =========================================================================
+// 3. Canonical ID verification
 const condIds = new Set(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/pathology/condition_canon_shortlist.json'), 'utf8')).records.map(r => r.id));
 const symIds = new Set(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/symptoms/symptoms.json'), 'utf8')).records.map(r => r.id));
 const drugIds = new Set(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/pharmacology/drugs.json'), 'utf8')).records.map(r => r.id));
@@ -524,14 +621,11 @@ walkIds(gov, 'gov');
 walkIds(topics, 'topics');
 walkIds(contract, 'contract');
 
-// =========================================================================
-// 4. Verify Bilingual Encoding & Zero same_day Dilution
-// =========================================================================
+// 4. Bilingual Encoding & Zero same_day Dilution
 const allRaw = fs.readFileSync(path.join(__dirname, 'safety_governance_and_escalation.json'), 'utf8') + activeTopicsJson + fs.readFileSync(path.join(__dirname, 'contract_candidate_patient_education_v1.json'), 'utf8');
 check(!/當日／近期/.test(allRaw), 'Residual 當日／近期 dilution detected');
 
-let zhNoCjk = 0;
-let enWithCjk = 0;
+let zhNoCjk = 0, enWithCjk = 0;
 function walkLang(obj, where) {
   if (!obj || typeof obj !== 'object') return;
   if (Array.isArray(obj)) { obj.forEach((v, i) => walkLang(v, `${where}[${i}]`)); return; }
@@ -553,8 +647,8 @@ walkLang(gov, 'gov');
 walkLang(topics, 'topics');
 walkLang(contract, 'contract');
 
-console.log('=== AcuTing OS Package 08 Rev 4 Hardened Synthetic Acceptance Harness ===');
-console.log(`Synthetic scenarios passed: ${passed}/${suite.scenarios.length} (14 preserved Rev 3 + 8 new Rev 4 negative controls)`);
+console.log('=== AcuTing OS Package 08 Rev 5 Hardened Synthetic Acceptance Harness ===');
+console.log(`Synthetic scenarios passed: ${passed}/${suite.scenarios.length} (14 Rev 3 + 8 Rev 4 + 3 Rev 5 emergency-priority compound controls)`);
 summaryRows.forEach(r => console.log(r));
 console.log(`Broken canonical IDs: ${brokenIds} | EN with CJK: ${enWithCjk} | ZH without CJK: ${zhNoCjk}`);
 console.log('REAL_UI_AND_AVS_RENDERER_VERIFICATION: UNMEASURED (pre-written SYN_AT_10 fixtures verify schema/bilingual hygiene only; no live UI/AVS renderer executed)');

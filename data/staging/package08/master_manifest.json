@@ -72,8 +72,8 @@
       "section": "Section E (Tasks C & D Hardened)",
       "title": "Hardened Candidate Data Contract (Split Module/Selection) & 10 Synthetic Non-PHI Acceptance Tests",
       "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
-      "bytes": 89836,
-      "sha256": "991418bb695b76e2cb707ab3b1aae96dc65efa9bcce1992360f33cb6a021a4dc",
+      "bytes": 97884,
+      "sha256": "d7ba45438983e8333e50e0dbb4505df9da96a8d422459bc81b8a8fe4fb439e66",
       "metrics": {
         "split_schemas_proposed": 3,
         "sol_round2_items_addressed": "8/8",
@@ -286,7 +286,7 @@
       }
     ]
   },
-  "revision": "Rev 4 (SOL Independent Review 10-Defect Hardening)",
+  "revision": "rev5_emergency_priority_hardened",
   "synced_with_origin_main": "74ac3603",
   "rev4_updated_at": "2026-12-16",
   "rev4_synthetic_scenarios": "22/22 (14 preserved Rev 3 + 8 new Rev 4 negative controls)",
@@ -294,5 +294,7 @@
     "Live UI / AVS runtime rendering (SYN_AT_10 verifies pre-written bilingual fixture schema/hygiene ONLY — live renderer UNMEASURED)",
     "GitHub Actions remote CI (pending Draft PR)",
     "Human clinical sign-off by SOL/Ting and Claude schema approval"
-  ]
+  ],
+  "updated_at": "2026-12-17",
+  "rev5_note": "Moved Gate 0 active emergency override strictly ahead of evaluation_date, tri-state enum, locale, source_status, and review_due_at gates; separated safety_triage_output from lifestyle_packet_output; added SYN_AT_23..SYN_AT_25 compound negative tests (25/25 PASS)."
 }
