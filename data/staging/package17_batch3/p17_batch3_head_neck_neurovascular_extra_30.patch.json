@@ -1215,12 +1215,17 @@
     },
     {
       "item_id": "package17.batch3.GB2.cautions_en",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB2",
       "field": "cautions_en",
       "value": [
+        "Anterior to intertragic notch; open mouth, perpendicular 0.5-1.0 cun.",
         "Insert with mouth slightly open, palpate superficial temporal pulse, avoid deep manipulation into the TMJ capsule, and compress upon withdrawal."
       ],
+      "expect": [
+        "Anterior to intertragic notch; open mouth, perpendicular 0.5-1.0 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions preserving existing canonical entry.",
       "sources": [
         {
           "type": "who",
@@ -1248,6 +1253,7 @@
       "record_id": "GB2",
       "field": "cautions_zh",
       "value": [
+        "既有定位與基礎操作提示（詳見英文條目並配合個別體型調整）。",
         "微張口進針並避開顳淺動脈搏動，避免深刺入顳顎關節腔內或強手法，出針按壓止血。"
       ],
       "sources": [
@@ -1333,12 +1339,17 @@
     },
     {
       "item_id": "package17.batch3.GB19.cautions_en",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB19",
       "field": "cautions_en",
       "value": [
+        "Level with occipital protuberance; subcutaneous 0.3-0.5 cun.",
         "Transverse/subcutaneous insertion along the cranial periosteum only; compress gently upon withdrawal to avoid scalp hematoma."
       ],
+      "expect": [
+        "Level with occipital protuberance; subcutaneous 0.3-0.5 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions preserving existing canonical entry.",
       "sources": [
         {
           "type": "who",
@@ -1366,6 +1377,7 @@
       "record_id": "GB19",
       "field": "cautions_zh",
       "value": [
+        "既有定位與基礎操作提示（詳見英文條目並配合個別體型調整）。",
         "僅限沿顱骨表面平刺；出針輕壓防頭皮血腫，避免向下深探枕骨大孔區。"
       ],
       "sources": [
