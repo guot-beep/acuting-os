@@ -1,3 +1,11 @@
+## 2026-12-16 — Codex 修正 D39 學習層顯示
+
+- [團隊交接與 IA V3 提案](docs/AI_TEAM_HANDOFF.md#2026-12-16-codexd39-學習摘要與匯入回執) · 介面與測試 `173faca7`。
+- 學習層測試 147 → 149，回執 52 → 58。正式病例寫入 0。
+- `validate-case-learning: 149 PASS / 0 FAIL`、`validate-import-receipt: 58 PASS / 0 FAIL`、`validate-preshift: 222 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`Interaction audit passed.`。build-data 無資料差異，content-junk 既有警告後 PASS。
+- 合成畫面 390 / 1280 px。靜態預覽沒有 D1，唯讀保護生效，未驗證正式寫入。
+- 分支待驗收，IA V3 導覽分組待 Ting 確認。
+
 ## 2026-12-16 — Orchestrator v1:交付驗收工具(Claude)
 
 - **做了什麼**:`scripts/check-delivery-scope.js`(分支前綴 → 憲法 §一 判 HARD/SOFT、刪行/刪檔、同檔碰撞、對 main 衝突、已併入)、`.claude/hooks/readonly-guard.js`、三個唯讀 agent、`acuting-intake` skill、`acuting-dispatch` 指向既有 `skills/`。沒有新佇列檔、沒有改任何資料或畫面。
