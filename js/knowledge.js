@@ -602,6 +602,34 @@
   const formulaById = new Map(formulas.map((record) => [record.id, record]));
   const herbById = new Map(herbs.map((record) => [record.id, record]));
 
+  // D40: only an explicit CH appendix match can mark a card. Without the
+  // bundle or a match, keep the normal list and omit the exam label.
+  const boardNodes = { herb: "CH Appendix A", formula: "CH Appendix C" };
+  const boardLists = { herb: new Map(), formula: new Map() };
+  const boardRecords = K.boardTags?.records;
+  for (const record of Array.isArray(boardRecords) ? boardRecords : []) {
+    if (!Array.isArray(record?.tags)) continue;
+    const kind = herbById.has(record.id) ? "herb" : formulaById.has(record.id) ? "formula" : null;
+    if (!kind) continue;
+    const listed = record.tags.find(t => t?.exam === "CH" && t.basis === "appendix_listed"
+      && t.node === boardNodes[kind] && typeof t.entry === "string" && t.entry.trim());
+    if (listed) boardLists[kind].set(record.id, listed);
+  }
+  function boardFilter(kind) {
+    const list = boardLists[kind];
+    if (!list.size) return "";
+    // Count cards, not outline entries. North and South Sha Shen share one entry.
+    return `<label class="k-board-filter">
+      <input type="checkbox" id="${kind}BoardFilter" aria-controls="${kind}Grid">
+      <span><span class="i18n-zh">只看考綱</span><span class="i18n-en">NCBAHM ${esc(boardNodes[kind])}</span></span>
+      <small>${list.size} <span class="i18n-zh">張卡</span><span class="k-board-unit" lang="en">cards</span></small>
+    </label>`;
+  }
+  function boardMark(kind, id) {
+    const tag = boardLists[kind]?.get(id);
+    return tag ? `<span class="k-board-mark">NCBAHM ${esc(tag.node)}</span>` : "";
+  }
+
   function normalizeKey(value) {
     return String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
   }
@@ -1013,7 +1041,7 @@
     "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑",
   ];
   function formulaExamBanner(record) {
-    const onBoard = record.on_board_list;
+    const onBoard = boardLists.formula.has(record.id);
     const pearl = usableText(record.exam_pearl);
     const scope = usableText(record.exam_importance);
     const scopeIsShared = scope && SHARED_EXAM_SCOPE.some((s) => scope.startsWith(s));
@@ -1488,6 +1516,7 @@
   }
 
   function detailShell(record, kind, panels) {
+    const boardEntry = boardLists[kind]?.get(record.id)?.entry;
     /* Once detailSection() drops placeholder-only sections, a tab can end up
        with nothing in it — 藥對 on a formula with no recorded pairs. An empty
        tab is worse than a 待補 line, because it reads as a loading bug. The
@@ -1598,7 +1627,8 @@
           <div class="k-detail-watermark" aria-hidden="true">${esc((record.name_zh || record.pinyin || "?").slice(0, 1))}</div>
           <div class="k-detail-hero-top">
             <div>
-              <div class="k-detail-badges"><span>${esc(record.category || record.category_en || kind)}</span></div>
+              <div class="k-detail-badges"><span>${esc(record.category || record.category_en || kind)}</span>${boardMark(kind, record.id)}</div>
+              ${boardEntry ? `<p class="k-detail-eyebrow">${esc(boardEntry)}</p>` : ""}
               ${kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(record.name_en)}</p>` : `
               <h2>${esc(record.name_zh || record.name_en)} <small>${esc(record.pinyin || record.pinyin_toned || "")} · ${esc(record.name_en || "")}</small></h2>
               ${(record.pharmaceutical_latin || record.latin_name) ? `<p class="k-detail-en k-detail-latin">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}
@@ -2623,8 +2653,7 @@
           f.tier ? `tier: ${f.tier}` : "",
           /* raw snake_case 不上畫面(§LABEL RESOLVERS):列表卡也要走 resolver,
              detail 頁本來就解析,漏的是這裡。 */
-          f.comparison_group ? `group: ${comparisonGroupLabel(f.comparison_group)}` : "",
-          f.nccaom_high_yield ? "NCCAOM high-yield" : ""
+          f.comparison_group ? `group: ${comparisonGroupLabel(f.comparison_group)}` : ""
         ].filter(Boolean).join(" · ");
         const searchTags = (f.modern_clinical_use_tags || []).slice(0, 5);
         const exteriorChips = exteriorContextChips(f);
@@ -2634,7 +2663,7 @@
               <div>
                 <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
                 <p class="k-en">${esc(f.name_en)}</p>
-                <p class="k-meta">${esc(meta)} · draft content pending</p>
+                <p class="k-meta">${boardMark("formula", f.id)}${esc(meta)} · draft content pending</p>
               </div>
               <div class="k-row-side">
                 ${statusPill(f.review_status)}
@@ -2650,7 +2679,7 @@
               ${statusPill(f.review_status)}
             </header>
             <p class="k-en">${esc(f.name_en)}</p>
-            <p class="k-meta">${esc(meta)}</p>
+            <p class="k-meta">${boardMark("formula", f.id)}${esc(meta)}</p>
             <p class="k-tags">${cleanList(f.pattern_focus_en).slice(0, 3).map(tag).join("")}${modernInlineChips(searchTags, 5)}${exteriorChips}</p>
             ${cleanList(f.safety_flags).length ? `<p class="k-flags">! ${cleanList(f.safety_flags).map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}
             <button type="button" class="k-open-detail" data-detail-kind="formula" data-detail-id="${esc(f.id)}">${esc(modeText("查看方劑卡", "Open formula card"))}</button>
@@ -2662,6 +2691,7 @@
         <div class="k-toolbar k-toolbar--single">
           <input type="search" id="formulaFilter" placeholder="${esc(modeText("搜尋方劑、拼音、分類、證型、現代標籤… Search formula, pinyin, category, pattern...", "Search formulas, pinyin, category, patterns, modern tags..."))}" class="k-filter" />
         </div>
+        ${boardFilter("formula")}
         <details class="k-category-drawer">
           <summary>
             <span><span class="i18n-zh">分類篩選 </span><span class="i18n-en">Category filters</span></span>
@@ -2679,9 +2709,11 @@
       const updateFormulaGrid = () => {
         const q = el("formulaFilter").value.trim().toLowerCase();
         const category = el("formulaCategoryFilter").value;
+        const boardOnly = el("formulaBoardFilter")?.checked;
         // 修 bug(D32 凍結例外,同 09-05 中藥 functions_zh 那條):索引了 category 與 category_en 卻漏 category_zh,
         // 使用者打「解表劑」只搜得到 category 剛好是中文的卡。搜尋結果變多,畫面不變。
         const hit = records.filter((f) => {
+          if (boardOnly && !boardLists.formula.has(f.id)) return false;
           if (!recordHasConcept(f.modern_clinical_use_tags, activeConcept)) return false;
           const categoryHit = !category || category.split("||").includes(categoryLabel(f));
           const text = [
@@ -2704,6 +2736,7 @@
         el("formulaGrid").innerHTML = bar + (renderEnhanced(hit) || '<p class="k-missing">沒有符合的方劑 / No matching formulas.</p>');
       };
       el("formulaFilter").addEventListener("input", updateFormulaGrid);
+      el("formulaBoardFilter")?.addEventListener("change", updateFormulaGrid);
       el("formulaCategoryFilter").addEventListener("change", updateFormulaGrid);
       buildCategoryChips("formulaCatChips", "formulaCategoryFilter", records, categoryLabel, updateFormulaGrid, FORMULA_CATEGORY_DESC);
 
@@ -2752,7 +2785,7 @@
           ${statusPill(f.review_status)}
         </header>
         <p class="k-en">${esc(f.name_en)}</p>
-        <p class="k-meta">${esc(f.category_en)}${f.nccaom_high_yield ? " · NCCAOM high-yield" : ""}</p>
+        <p class="k-meta">${boardMark("formula", f.id)}${esc(f.category_en)}</p>
         <p class="k-tags">${cleanList(f.pattern_focus_en).map(tag).join("")}</p>
         ${cleanList(f.safety_flags).length ? `<p class="k-flags">⚠ ${cleanList(f.safety_flags).map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}
       </article>`).join("");
@@ -2797,7 +2830,7 @@
             ${statusPill(h.review_status)}
           </header>
           <p class="k-en">${esc(h.name_en)}</p>
-          <p class="k-meta">${esc(herbCategory(h))}</p>
+          <p class="k-meta">${boardMark("herb", h.id)}${esc(herbCategory(h))}</p>
           <p class="k-meta">${esc(herbChannelsZh(h).join(" / "))}</p>
           <p class="k-tags">${modernInlineChips(modernTags, 5)}${exteriorChips}</p>
           ${formulaLinks.length ? `<p class="k-meta">${esc(modeText("相關方劑：", "Related formulas:"))} ${formulaChips(formulaLinks)}</p>` : ""}
@@ -2811,6 +2844,7 @@
       <div class="k-toolbar k-toolbar--single">
         <input type="search" id="herbFilter" placeholder="${esc(modeText("搜尋中藥、拼音、功效、主治、方劑… Search herb, pinyin, action, indication...", "Search herbs, pinyin, actions, indications, formulas..."))}" class="k-filter" />
       </div>
+      ${boardFilter("herb")}
       <details class="k-category-drawer">
         <summary>
           <span><span class="i18n-zh">分類篩選 </span><span class="i18n-en">Category filters</span></span>
@@ -2827,7 +2861,9 @@
     const updateHerbGrid = () => {
       const q = el("herbFilter").value.trim().toLowerCase();
       const category = el("herbCategoryFilter").value;
+      const boardOnly = el("herbBoardFilter")?.checked;
       const hit = herbs.filter((h) => {
+        if (boardOnly && !boardLists.herb.has(h.id)) return false;
         if (!recordHasConcept(h.modern_use_tags, activeConcept)) return false;
         const categoryHit = !category || category.split("||").includes(herbCategory(h));
         const text = [
@@ -2857,6 +2893,7 @@
     };
     conceptListeners.add(updateHerbGrid);
     el("herbFilter").addEventListener("input", updateHerbGrid);
+    el("herbBoardFilter")?.addEventListener("change", updateHerbGrid);
     el("herbCategoryFilter").addEventListener("change", updateHerbGrid);
     buildCategoryChips("herbCatChips", "herbCategoryFilter", herbs, herbCategory, updateHerbGrid);
     herbHost.addEventListener("click", (event) => {
