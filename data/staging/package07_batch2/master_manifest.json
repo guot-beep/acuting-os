@@ -25,8 +25,8 @@
       "task": "Task 1",
       "title": "Package 07 Batch 1 Manifest vs Track A Consistency Reconciliation",
       "file": "data/staging/package07_batch2/task1_p07_consistency_reconciliation.json",
-      "bytes": 6151,
-      "sha256": "87e380c20ea346877584d6e3d55c23695688ba32bcfa66abc462731b8470a59e",
+      "bytes": 6906,
+      "sha256": "f9ef7938fc1f0b80aedcc2e51d381a425103bbd6d04eefec706c89204dae2296",
       "metrics": {
         "manifest_bug_value": 0,
         "actual_track_a_key": "$.p06_track_e_revision_candidates_do_not_modify_p06",
@@ -126,6 +126,13 @@
         "anti_stereotyping_policy_enforced": true,
         "review_status": "REVIEW_ONLY"
       }
+    },
+    {
+      "task": "Priority 0 SOL Correction Sheet",
+      "title": "P07 Priority 0 Corrections: P06 Track E Path Fix, Main 74ac3603 Re-Dedup, and 8 Verbatim Canonical Herb/Formula Safety Patches",
+      "file": "data/staging/package07_batch2/p07_priority0_corrections_and_8_safety_patches.json",
+      "bytes": 50866,
+      "sha256": "1c021802006a0c53a3ac3970bdc8119d0bb43fb0dc2a0d66b192b48b13c47e05"
     }
   ],
   "safety_remediation_priority_ranking": {
@@ -150,5 +157,8 @@
     "broken_canonical_ids": 0,
     "all_json_valid": true,
     "verified_on": "2026-12-16"
-  }
+  },
+  "synced_with_origin_main": "74ac3603",
+  "priority0_correction_applied_at": "2026-12-16",
+  "verification_command": "node data/staging/package07_batch2/run_p07_priority0_tests.mjs"
 }

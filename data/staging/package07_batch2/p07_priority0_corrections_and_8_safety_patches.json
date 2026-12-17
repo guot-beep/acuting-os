@@ -1,0 +1,578 @@
+{
+  "package": "package07_batch2",
+  "artifact": "p07_priority0_corrections_and_8_safety_patches",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "review_status": "draft",
+  "baseline_main_commit": "74ac3603",
+  "created_at": "2026-12-16",
+  "sol_correction_sheet_checklist": {
+    "item1_manifest_0_to_4": "FIXED in P07 Batch 1 (antigravity/p07-academic-safety-research-20261216 @ 7b840d69) and recorded in task1_p07_consistency_reconciliation.json",
+    "item2_p06_track_e_exact_path": "FIXED: replaced erroneous P06 Track E filename locator with verified git path data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+    "item3_rededup_vs_main_74ac3603": "COMPLETED below (includes P05, P06, D40, Gui Zhi Jia Long Gu Mu Li Tang landed in 6c66a2b5, and Gan Cao/Dan Shen already-fixed typos)",
+    "item4_8_priority_safety_audits": "COMPLETED: 8 patch objects covering all 9 canonical entities (gan_cao, dan_shen, he_shou_wu, chuan_wu+cao_wu, tao_ren, xi_xin, chai_hu, formula.xiao_chai_hu_tang)",
+    "item5_required_patch_fields": "EVERY patch includes verbatim canonical_current_value from main 74ac3603, proposed_value, exact_source_locators, applicable_herb_or_product, and evidence_limitations",
+    "item6_evidence_tier_separation": "EVERY patch separates single_herb_human_evidence, compound_formula_human_evidence, animal_or_in_vitro_only_do_not_extrapolate, and evidence_limitations"
+  },
+  "main_74ac3603_re_deduplication": {
+    "baseline_main_commit": "74ac3603",
+    "reconciled_on": "2026-12-16",
+    "canonical_counts_on_main": {
+      "conditions": 511,
+      "herbs": 366,
+      "formulas": 226,
+      "board_tags_total": 485
+    },
+    "p05_p06_d40_landed_items_no_longer_missing": [
+      {
+        "item": "SWCS2 Lab 50/50 physical exams",
+        "landed_in": "P05 (66b404d2)",
+        "status": "LANDED_ON_MAIN"
+      },
+      {
+        "item": "P06 Track B/C/D conditions (incl. meningitis, acute_coronary_syndrome, morton_neuroma)",
+        "landed_in": "P06 (d897565f)",
+        "status": "LANDED_ON_MAIN (511 conditions total)"
+      },
+      {
+        "item": "D40 NCBAHM CH Appendix A 304/304 & C 178->179->180/181",
+        "landed_in": "38a61ea0 / de7dcaa3 / 6c66a2b5",
+        "status": "LANDED_ON_MAIN"
+      },
+      {
+        "item": "formula.ling_jiao_gou_teng_tang == 羚角鉤藤飲 alias ruling",
+        "landed_in": "de7dcaa3 (Ting ruling)",
+        "status": "LANDED_ON_MAIN"
+      },
+      {
+        "item": "formula.gui_zhi_jia_long_gu_mu_li_tang (桂枝加龍骨牡蠣湯)",
+        "landed_in": "6c66a2b5 (Claude)",
+        "status": "LANDED_ON_MAIN — DO NOT CREATE DUPLICATE FORMULA CARD; only contraindications remain empty (patched in P16)"
+      },
+      {
+        "item": "herb.gan_cao typo (\"假性醛固酮減少症\" -> \"增多症\")",
+        "landed_in": "main prior to 74ac3603",
+        "status": "TYPO_FIXED_ON_MAIN — 500mg threshold defect still OPEN (patched above)"
+      },
+      {
+        "item": "herb.dan_shen BP contradiction (\"血壓過高者忌用\" -> \"低血壓患者慎用\")",
+        "landed_in": "main prior to 74ac3603",
+        "status": "BP_CONTRADICTION_FIXED_ON_MAIN — \"止血\" contradiction & warfarin/digoxin interaction still OPEN (patched above)"
+      }
+    ],
+    "still_missing_on_main_74ac3603": [
+      {
+        "item": "formula.juan_bi_tang (蠲痺湯 — sole remaining CH Appendix C formula 180/181 -> 181/181)",
+        "status": "PENDING_TING_RULING (Yixue Xinwu vs Bai Yi Xuan Fang; staged in P16)"
+      },
+      {
+        "item": "ACPL Appendix A M-UE-48 Jianqian / Jianneiling",
+        "status": "STILL_MISSING_ON_MAIN (staged in P07 Track B & P11)"
+      },
+      {
+        "item": "SWCS2 Lecture 9–10 source PDFs",
+        "status": "SOURCE_PENDING"
+      }
+    ]
+  },
+  "priority_8_safety_patches": [
+    {
+      "patch_id": "p07_p0_01_gan_cao_pseudoaldosteronism",
+      "canonical_id": "herb.gan_cao",
+      "entity_type": "herb",
+      "applicable_herb_or_product": "Single herb Glycyrrhiza uralensis / G. glabra / G. inflata (raw Sheng Gan Cao, honey-fried Zhi Gan Cao, licorice fluid extract, and glycyrrhizin-containing formulas/foods — NOTE: deglycyrrhizinated licorice [DGL] has glycyrrhizin removed and does NOT share the same mineralocorticoid profile)",
+      "already_fixed_on_main_since_p07_b1": "Pathophysiology direction typo (\"假性醛固酮減少症\") WAS ALREADY FIXED on origin/main 74ac3603 to \"假性醛固酮增多症\" (cautions_zh[2]).",
+      "remaining_open_defects_on_main_74ac3603": [
+        "cautions_zh[2] / cautions_en[2] sets a dangerously lenient threshold (\">500 mg/day glycyrrhizin for 1 month\"), whereas EU SCF (2003), EFSA, WHO, and human clinical trials document hypertension and hypokalemia at >=100 mg/day glycyrrhizic acid in sensitive, elderly, hypertensive, or diuretic-treated patients.",
+        "modern_functions_zh/en lists \"抗心律失常\" (\"Antiarrhythmic\") without warning that glycyrrhizin-induced hypokalemia causes QT prolongation and potentially fatal torsades de pointes."
+      ],
+      "canonical_current_value": {
+        "cautions_zh_index_2": "長期高劑量服用甘草甜素（每日超過 500mg，連續 1 個月）可能產生假性醛固酮增多症。",
+        "cautions_en_index_2": "Prolonged high-dose glycyrrhizin (>500 mg/day for a month) may cause pseudoaldosteronism.",
+        "modern_functions_zh_index_6": "抗心律失常",
+        "modern_functions_en_index_6": "Antiarrhythmic"
+      },
+      "proposed_value": {
+        "cautions_zh_replacement_index_2": "長期或過量攝取甘草甜素（glycyrrhizin）可經代謝物甘草次酸抑制腎臟 11β-HSD2，引發假性醛固酮增多症（高血壓、低血鉀、水腫、代謝性鹼中毒，甚或低血鉀誘發 QT 延長／尖端扭轉型心律不整）；歐盟 SCF／WHO 與人體研究顯示敏感、高齡、高血壓或併服利尿劑族群每日攝取 ≥100 mg 甘草甜素即可能誘發，並非僅於 >500 mg／日連續 1 個月才發生。",
+        "cautions_en_replacement_index_2": "Repeated or excessive glycyrrhizin intake inhibits renal 11-beta-HSD2 via glycyrrhetinic acid, causing pseudohyperaldosteronism (hypertension, hypokalemia, edema, metabolic alkalosis, and hypokalemia-triggered QTc prolongation / torsades de pointes). EU SCF/WHO and human clinical data show susceptible, elderly, hypertensive, or diuretic-treated individuals may react at >=100 mg/day glycyrrhizic acid — NOT only above 500 mg/day for 1 month.",
+        "modern_functions_qualification_zh": "「抗心律失常」主要源自含炙甘草複方（如炙甘草湯）或臨床前研究；單味甘草過量致低血鉀反而具「致心律不整（尖端扭轉室速）」風險，併服 digoxin、排鉀利尿劑、皮質類固醇或延長 QT 西藥須嚴格監測血鉀。",
+        "modern_functions_qualification_en": "\"Antiarrhythmic\" claims derive primarily from compound formulas (e.g., Zhi Gan Cao Tang) or preclinical models; excessive single-herb licorice conversely causes proarrhythmic hypokalemia (torsades de pointes) and potentiates digoxin toxicity."
+      },
+      "exact_source_locators": [
+        {
+          "type": "human_pharmacovigilance_and_review",
+          "pmid": "33481180",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33481180/",
+          "citation": "J Nat Med (2021): Exploration for the real causative agents of licorice-induced pseudoaldosteronism."
+        },
+        {
+          "type": "regulatory_safety_limit",
+          "url": "https://www.fda.gov/consumers/consumer-updates/black-licorice-trick-or-treat",
+          "locator": "US FDA Consumer Update on black licorice glycyrrhizin hypokalemia/arrhythmia (adults >=40y) & EU Scientific Committee on Food (SCF 2003) 100 mg/day upper intake threshold"
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "Extensive human clinical trials, case series, and regulatory warnings confirm dose-dependent 11-beta-HSD2 inhibition -> hypertension, hypokalemia, rhabdomyolysis, and torsades de pointes.",
+        "compound_formula_human_evidence": "Japanese Kampo pharmacovigilance confirms high-dose licorice-containing formulas (e.g., Shakuyakukanzoto / Shao Yao Gan Cao Tang, Yokukansan) are a leading cause of clinical drug-induced pseudoaldosteronism.",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Antitumor/cancer-preventive and broad antiviral claims in canonical modern_functions are preclinical only.",
+        "evidence_limitations": "Glycyrrhizin concentration varies substantially across raw vs honey-fried Gan Cao, botanical species, and aqueous extraction ratios; DGL products differ substantially."
+      },
+      "review_status": "draft"
+    },
+    {
+      "patch_id": "p07_p0_02_dan_shen_bp_and_hemostasis_contradictions",
+      "canonical_id": "herb.dan_shen",
+      "entity_type": "herb",
+      "applicable_herb_or_product": "Single herb Salvia miltiorrhiza Bunge dried root/rhizome (aqueous oral decoction vs ethanol concentrated extract vs IV Danshen injection — injection carries distinct hypotension/anaphylaxis risk not equivalent to oral decoction)",
+      "already_fixed_on_main_since_p07_b1": "Self-contradictory blood pressure sentence (\"血壓過高者忌用：丹參擴張血管，血壓過高者使用恐導致血壓進一步升高\") WAS ALREADY FIXED on origin/main 74ac3603 in cautions_zh[4] / cautions_en[4] to accurately state vasodilation may lower BP (use cautiously in hypotension; monitor BP closely with injectable preparations).",
+      "remaining_open_defects_on_main_74ac3603": [
+        "functions_zh[1] / actions_en[1] lists \"止血\" (\"Stop Bleeding\") right next to \"活血化瘀\" and modern_functions \"抗凝血\" (\"Anticoagulant activity\") — clinically contradictory without qualification; Danshen is a Blood-invigorator that increases bleeding risk with warfarin!",
+        "cautions_zh / cautions_en completely omit the TWO highest-priority human clinical interactions: (1) human case reports & PK/PD warfarin INR elevation/bleeding, and (2) FDA Digoxin SPL named serum digoxin immunoassay interference (false digoxin lab reading!)."
+      ],
+      "canonical_current_value": {
+        "cautions_zh_index_4": "丹參可能擴張血管並降低血壓,低血壓患者慎用;使用丹參注射製劑時尤應監測血壓。",
+        "cautions_en_index_4": "Dan Shen may dilate blood vessels and lower blood pressure; use cautiously in hypotension. Blood pressure should be monitored especially closely when using Dan Shen injectable preparations.",
+        "functions_zh": [
+          "調經",
+          "止血",
+          "活血化瘀",
+          "補氣",
+          "通經絡",
+          "安神",
+          "活絡止痛",
+          "涼血消癰",
+          "排膿生肌",
+          "養心安神",
+          "保肝"
+        ],
+        "actions_en": [
+          "Regulate Menses",
+          "Stop Bleeding",
+          "Invigorate Blood & Eliminate Blood Stasis",
+          "Tonify Qi",
+          "Unblock Meridians & Collaterals",
+          "Calm Shen",
+          "Unblock Collaterals & Relieve Pain",
+          "Cool Blood & Reduce Sores/Abscesses",
+          "Expel Pus & Generate Muscle",
+          "Nourish Heart & Calm Shen",
+          "Hepatoprotective Activity"
+        ]
+      },
+      "proposed_value": {
+        "functions_zh_correction": "自 functions_zh 移除無出處且與活血抗凝矛盾之「止血」（並審核「補氣」）；保留正統功效「活血化瘀、通經止痛、清心除煩、涼血消癰」。",
+        "functions_en_correction": "Remove unsourced contradictory \"Stop Bleeding\" (and review \"Tonify Qi\") from actions_en; retain canonical TCM actions: invigorate Blood & dispel stasis, unblock menses & relieve pain, clear Heart fire & calm Shen, cool Blood & reduce abscesses.",
+        "cautions_zh_additive": [
+          "高優先藥物交互（人體病例與藥動／藥效研究）：併服 warfarin 可顯著升高 INR 與增加嚴重出血風險，原則上避免併用；併服抗血小板藥（aspirin、clopidogrel）或 DOACs 須警戒出血（臨床前／理論風險分層）。",
+          "檢驗干擾（FDA Digoxin 仿單具名警告）：丹參成分與血清地高辛（digoxin）免疫分析試劑具交叉反應，可能導致偽高或偽低之血中 digoxin 檢驗值（非真實藥理濃度變化，須告知臨床醫師並選用無干擾檢驗法）。"
+        ],
+        "cautions_en_additive": [
+          "HIGH-PRIORITY HUMAN DRUG INTERACTION: Co-administration with warfarin has documented human case reports and PK/PD evidence of marked INR elevation and bleeding — avoid combination; exercise precautionary bleeding vigilance with antiplatelets/DOACs (preclinical/theoretical tier).",
+          "LABORATORY ASSAY INTERFERENCE (FDA Digoxin SPL named): Danshen constituents cross-react with certain serum digoxin immunoassays, causing falsely elevated or reduced measured digoxin levels without necessarily changing free drug concentration."
+        ]
+      },
+      "exact_source_locators": [
+        {
+          "type": "human_interaction_review",
+          "pmid": "11302416",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11302416/",
+          "citation": "Ann Pharmacother (2001): Interaction between warfarin and danshen (Salvia miltiorrhiza)."
+        },
+        {
+          "type": "regulatory_label",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ba277b9-65c2-4361-b8da-eb91068d3076",
+          "locator": "FDA Digoxin DailyMed SPL §7 Drug Interactions / Laboratory Test Interactions (names Danshen)"
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "Human case reports & clinical PK studies support warfarin INR elevation/bleeding and digoxin immunoassay interference; oral single-herb Danshen BP lowering in humans is mild/inconsistent vs acute IV Danshen injection hypotension/anaphylaxis reports.",
+        "compound_formula_human_evidence": "Compound Danshen Dripping Pills (Fufang Danshen Diwan) and Danshen injections have distinct pharmacokinetics and adverse-event profiles (including anaphylaxis for IV) — NEVER extrapolate IV injection effects to oral decoction.",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Antitumor, anti-hepatic-fibrosis, and strong direct anticoagulation claims in canonical modern_functions are predominantly preclinical/animal.",
+        "evidence_limitations": "Lipophilic tanshinones (CYP modulation) vs hydrophilic salvianolic acids (antiplatelet) extract differently in water decoction vs ethanol extracts."
+      },
+      "review_status": "draft"
+    },
+    {
+      "patch_id": "p07_p0_03_he_shou_wu_dili",
+      "canonical_id": "herb.he_shou_wu",
+      "entity_type": "herb",
+      "applicable_herb_or_product": "Single herb Reynoutria multiflora (Thunb.) Moldenke [syn. Polygonum multiflorum] — BOTH raw Sheng He Shou Wu AND steam-processed Zhi He Shou Wu (processing lowers anthraquinones/toxicity somewhat but DOES NOT eliminate human idiosyncratic DILI!)",
+      "already_fixed_on_main_since_p07_b1": "NONE — canonical defect remains FULLY OPEN on origin/main 74ac3603.",
+      "remaining_open_defects_on_main_74ac3603": [
+        "functions_zh[9] (\"保肝\") and modern_functions_zh[3] (\"保肝利膽\") prominently claim liver protection while contraindications_zh ONLY mildly states \"肝功能不全者慎用\" (\"use with caution in impaired liver function\") — severely understating well-documented fatal human hepatotoxicity (DILI)!",
+        "Zero mention of idiosyncratic immune-mediated DILI linked to HLA-B*35:01 in human studies, zero warning that BOTH raw AND processed Zhi He Shou Wu have caused clinical liver injury, and zero stop-and-check-LFTs patient warning."
+      ],
+      "canonical_current_value": {
+        "functions_zh_index_9": "保肝",
+        "modern_functions_zh_index_3": "保肝利膽",
+        "contraindications_zh": [
+          "大便溏瀉及濕痰較重者忌服；肝功能不全者慎用。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in loose stools with heavy Phlegm-Dampness; use with caution in impaired liver function."
+        ]
+      },
+      "proposed_value": {
+        "contraindications_zh_proposed": [
+          "重大肝毒性警示（人體實證與監管警訊）：生何首烏與製何首烏均已有明確人體藥物性肝損傷（DILI）與急性肝衰竭病例報告（含與 HLA-B*35:01 基因高度相關之免疫特異質肝損）；活動性肝病、不明原因肝指數（ALT／AST／膽紅素）升高及曾因何首烏發生肝損者絕對禁用！",
+          "大便溏瀉及濕痰較重者忌服；孕婦及哺乳期避免使用。"
+        ],
+        "contraindications_en_proposed": [
+          "CRITICAL HEPATOTOXICITY WARNING (Human DILI & Regulatory Advisories): BOTH raw (Sheng) and processed (Zhi) He Shou Wu have well-documented human Drug-Induced Liver Injury (DILI) and acute liver failure cases (including HLA-B*35:01 immune-mediated idiosyncratic susceptibility). CONTRAINDICATED in active liver disease, unexplained elevated LFTs, or prior He Shou Wu hepatotoxicity!",
+          "Contraindicated in loose stools/diarrhea with heavy Phlegm-Dampness; avoid in pregnancy and lactation."
+        ],
+        "modern_functions_qualification_zh": "移除或加註警告於「保肝／保肝利膽」：保肝訊號僅屬動物／細胞模型，不可掩蓋確鑿之人體臨床肝毒性（服藥期間若出現黃疸、深茶色尿、疲倦噁心或右上腹痛須立即停藥並驗肝功能）。",
+        "modern_functions_qualification_en": "Remove or heavily qualify \"Protects the liver / Hepatoprotective\": hepatoprotective claims are strictly preclinical/animal and MUST NOT obscure confirmed human DILI risk (stop immediately and check LFTs for jaundice, dark urine, fatigue, nausea, or RUQ pain)."
+      },
+      "exact_source_locators": [
+        {
+          "type": "human_dili_review",
+          "pmid": "31920657",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31920657/",
+          "citation": "Front Pharmacol (2019): Polygonum multiflorum-Induced Liver Injury: Clinical Characteristics, Risk Factors, Material Basis, Action Mechanism and Current Challenges."
+        },
+        {
+          "type": "regulatory_and_livertox",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK548795/",
+          "locator": "NIH NIDDK LiverTox Monograph: Fo-Ti (Polygonum multiflorum) — Likelihood score A (well-known cause of clinically apparent liver injury); China NMPA / UK MHRA hepatotoxicity advisories"
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "LiverTox Likelihood Score A: extensive human DILI cohorts, rechallenge-confirmed cases, acute liver failure/transplants, and human GWAS confirming HLA-B*35:01 genetic susceptibility.",
+        "compound_formula_human_evidence": "Both single-herb preparations (e.g., hair/longevity supplements) AND multi-herb formulas (e.g., Qi Bao Mei Ran Dan, Shou Wu Wan) have caused human DILI.",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Canonical \"hepatoprotective\", \"anti-aging\", and \"hypoglycemic\" claims derive primarily from rodent/cell studies and MUST NEVER be presented as human clinical protection.",
+        "evidence_limitations": "Traditional nine-steam/nine-sun processing reduces free anthraquinones and trans-TSG, lowering dose-dependent toxicity in animals, but human idiosyncratic DILI STILL occurs with processed Zhi He Shou Wu."
+      },
+      "review_status": "draft"
+    },
+    {
+      "patch_id": "p07_p0_04_chuan_wu_and_cao_wu_toxicity",
+      "canonical_id": "herb.chuan_wu + herb.cao_wu",
+      "entity_type": "herb_pair",
+      "applicable_herb_or_product": "Processed Aconitum carmichaelii mother root (Zhi Chuan Wu) and Aconitum kusnezoffii root (Zhi Cao Wu) — raw/unprocessed tubers are LETHAL internally; topical plasters/liniments carry systemic transdermal/accidental ingestion toxicity too!",
+      "already_fixed_on_main_since_p07_b1": "Both canonical cards on origin/main 74ac3603 ALREADY carry detailed processing, pregnancy/Yin-deficiency CI, 30–60 min pre-decoction, antiarrhythmic cautions, and 18 Incompatibilities.",
+      "remaining_open_defects_on_main_74ac3603": [
+        "herb.chuan_wu modern_functions_zh[2] (\"抗腫瘤/抑制胃癌等細胞生長訊號\") presents preclinical cancer cell signals in the clinical card without explicit non-human disclaimer.",
+        "herb.chuan_wu & herb.cao_wu dosage objects retain wide American Dragon upper ranges (1.5–9 g / 1.5–8 g) without explicitly citing Chinese Pharmacopoeia 2020 statutory cap (1.5–3 g processed ONLY, pre-decoct 30–60 min) and US FDA/international regulatory restrictions on aconite alkaloids.",
+        "herb.cao_wu cautions_zh[1] cites AD \"與甘草或生薑配伍以降低毒性\" without warning that herbal pairing DOES NOT eliminate lethal ventricular arrhythmia risk if under-boiled or overdosed."
+      ],
+      "canonical_current_value": {
+        "chuan_wu_modern_functions_zh_index_2": "抗腫瘤/抑制胃癌等細胞生長訊號",
+        "chuan_wu_dosage": {
+          "standard_daily_g": "課件 1.5–3g；AD 1.5–9g 並需先煎 30–60 分鐘；CloudTCM 烏頭合頁強調川烏須久煮後使用。",
+          "tincture": "0.5–2 ml（American Dragon）",
+          "source_note_zh": "因高毒性，本卡主記課件低範圍 1.5–3g；AD 較寬 1.5–9g 作來源差異，不作自動上限建議。"
+        },
+        "cao_wu_cautions_zh_index_1": "AD 建議與甘草或生薑等配伍以降低毒性；CloudTCM 炮製亦用甘草、黑豆共煮。",
+        "cao_wu_dosage": {
+          "standard_daily_g": "課件 1.5–3g；AD 1.5–8g；必須炮製後使用。",
+          "tincture": "0.5–2 ml（American Dragon）",
+          "source_note_zh": "因制草烏較川烏更強、更毒，本卡主記課件低範圍 1.5–3g；AD 較寬 1.5–8g 作來源差異。"
+        }
+      },
+      "proposed_value": {
+        "chuan_wu_modern_functions_qualification_zh": "抗腫瘤僅為體外細胞實驗訊號，嚴禁外推至人體癌症治療。",
+        "chuan_wu_modern_functions_qualification_en": "Antitumor/gastric-cancer inhibition is strictly an in vitro cell-line signal — NEVER extrapolate to human oncology treatment.",
+        "shared_dosage_and_regulatory_patch_zh": "《中國藥典》2020 版法定劑量為製川烏／製草烏各 1.5–3 g（必須先煎 30–60 分鐘至口嘗無麻舌感；AD 所載 8–9 g 上限具極高致死風險，不作臨床劑量推薦）。與甘草／生薑配伍可部分減毒但絕無法消除烏頭鹼致死性雙向室速風險；歐美多數司法管轄區對烏頭鹼內服具嚴格管制，草烏毒性尤劇於川烏。",
+        "shared_dosage_and_regulatory_patch_en": "Chinese Pharmacopoeia (2020) statutory cap for Zhi Chuan Wu / Zhi Cao Wu is strictly 1.5–3 g (pre-decocted 30–60+ min until zero tongue numbness; wider 8–9 g reference figures carry lethal overdose hazard and are NOT safe clinical targets). Co-decocting with Gan Cao/Sheng Jiang modulates but NEVER eliminates fatal ventricular arrhythmia risk; observe strict local/US regulatory restrictions on aconite alkaloids."
+      },
+      "exact_source_locators": [
+        {
+          "type": "human_poisoning_review",
+          "pmid": "26481590",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26481590/",
+          "citation": "Phytother Res (2016): Aconitum Alkaloid Poisoning Because of Contamination of Herbs by Aconite Roots."
+        },
+        {
+          "type": "pharmacopoeia_standard",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19514874/",
+          "locator": "Chan TYK (2009) Clin Toxicol 47(4):279-285 (Aconite poisoning human clinical review) & Chinese Pharmacopoeia 2020 (Zhi Chuan Wu / Zhi Cao Wu 1.5–3 g cap)"
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "Conclusive human fatal poisoning case series (ventricular tachycardia/fibrillation, bidirectional VT, refractory shock, respiratory arrest) from under-boiled decoctions, herbal wines (Yao Jiu — ethanol extracts diester alkaloids WITHOUT hydrolyzing them!!), and accidental raw ingestion.",
+        "compound_formula_human_evidence": "Traditional compound formulas (e.g., Xiao Huo Luo Dan, Wu Tou Tang) and topical liniments have caused severe human aconite toxicity when misdosed, ingested orally, or absorbed through broken skin.",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Local anesthetic, gastric-cancer cell inhibition, and anti-inflammatory mechanisms are predominantly preclinical/animal.",
+        "evidence_limitations": "Alkaloid hydrolysis depends heavily on boiling duration, water volume, and batch alkaloid content; ethanol tinctures/medicinal wines DO NOT hydrolyze diester aconitine and pose extreme lethality."
+      },
+      "review_status": "draft"
+    },
+    {
+      "patch_id": "p07_p0_05_tao_ren_pregnancy_and_cyanogenic_risk",
+      "canonical_id": "herb.tao_ren",
+      "entity_type": "herb",
+      "applicable_herb_or_product": "Single herb Prunus persica (L.) Batsch / P. davidiana dried ripe seed (Tao Ren; standard decoction 5–10 g crushed/boiled; raw unheated kernels carry much higher cyanide-release risk)",
+      "already_fixed_on_main_since_p07_b1": "NONE — cautions_zh, cautions_en, safety_flags, clinical_use_note, and dosage are ALL completely missing (undefined) on origin/main 74ac3603!",
+      "remaining_open_defects_on_main_74ac3603": [
+        "cautions_zh, cautions_en, safety_flags, and dosage are completely empty (undefined) on origin/main 74ac3603.",
+        "No mention of cyanogenic glycoside AMYGDALIN (~1–3.6% in peach kernels) -> enzymatic hydrolysis to hydrogen cyanide (HCN) in raw ingestion, overdose, or children.",
+        "No mention of anticoagulant/antiplatelet bleeding precautions (warfarin, DOACs, aspirin, clopidogrel) or diarrhea contraindication (moistening laxative oil)."
+      ],
+      "canonical_current_value": {
+        "contraindications_zh": [
+          "孕婦禁用。"
+        ],
+        "contraindications_en": [
+          "Contraindicated during pregnancy."
+        ],
+        "cautions_zh": null,
+        "cautions_en": null,
+        "safety_flags": null,
+        "dosage": null
+      },
+      "proposed_value": {
+        "contraindications_zh_proposed": [
+          "孕婦絕對禁用（強效活血破瘀且含氰苷）。",
+          "活動性出血、出血性疾病及大便溏瀉無瘀滯者禁用。"
+        ],
+        "contraindications_en_proposed": [
+          "CONTRAINDICATED in pregnancy (potent blood-invigorating action plus cyanogenic glycoside content).",
+          "Contraindicated in active bleeding, bleeding disorders, or loose stools/diarrhea without Blood stasis."
+        ],
+        "cautions_zh_proposed": [
+          "氰苷毒性警示：桃仁含苦杏仁苷（amygdalin，約 1–3.6%），水解產生劇毒氫氰酸（HCN）。須嚴守常規煎煮劑量（5–10 g 搗碎入湯煎煮以破壞植物酵素），嚴禁生食、超量或給嬰幼兒服用；中毒表現為頭暈、噁心嘔吐、呼吸困難、發紺、抽搐與乳酸性酸中毒。",
+          "出血與藥物交互慎用：具抗血小板／活血作用，併服 warfarin、DOACs（apixaban／rivaroxaban／dabigatran／edoxaban）、aspirin、clopidogrel 或圍手術期須高度警戒出血（屬藥效學／理論風險，須與處方醫師確認）。"
+        ],
+        "cautions_en_proposed": [
+          "CYANOGENIC GLYCOSIDE TOXICITY: Tao Ren contains amygdalin (~1–3.6%), which hydrolyzes to toxic hydrogen cyanide (HCN). Strictly observe cooked decoction dosing (5–10 g crushed and boiled to inactivate plant emulsin); NEVER consume raw, exceed doses, or give to infants/children (poisoning causes dizziness, vomiting, dyspnea, lactic acidosis, seizures).",
+          "BLEEDING / DRUG INTERACTION CAUTION: Blood-invigorating/antiplatelet properties warrant precautionary bleeding monitoring with warfarin, DOACs, aspirin, clopidogrel, and perioperatively (mechanistic/preclinical tier — not proven absolute human CI, but requires clinical caution)."
+        ],
+        "safety_flags_proposed": [
+          "pregnancy_review",
+          "toxicity_review",
+          "bleeding_review",
+          "anticoagulant_review",
+          "dose_preparation_review"
+        ],
+        "dosage_proposed": {
+          "standard_daily_g": "5–10 g（《中國藥典》2020 版：搗碎入煎；忌生食過量）"
+        }
+      },
+      "exact_source_locators": [
+        {
+          "type": "toxicology_evidence",
+          "pmid": "7222669",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7222669/",
+          "citation": "West J Med (1981): Amygdalin toxicity studies in rats predict chronic cyanide poisoning in humans."
+        },
+        {
+          "type": "pharmacopoeia_and_efsa",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31610669/",
+          "locator": "Chinese Pharmacopoeia 2020 (Persicae Semen 5–10 g) & EFSA/clinical amygdalin cyanide toxicity reviews (PMID 31610669)"
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "Confirmed human cyanide poisoning from amygdalin-containing Prunus kernels (raw/overdose/pediatric); traditional uterine/pregnancy contraindication standard across all pharmacopoeias.",
+        "compound_formula_human_evidence": "Commonly combined in Tao Hong Si Wu Tang, Xue Fu Zhu Yu Tang, Gui Zhi Fu Ling Wan — compound decoction boiling reduces plant beta-glucosidase activity, though gut microflora can still cleave amygdalin in excess.",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Canonical modern_functions \"antitumor\" and \"hepatoprotective\" are strictly preclinical/in vitro — Cochrane reviews confirm zero human anticancer benefit for amygdalin.",
+        "evidence_limitations": "Human clinical RCT PK data specifically quantifying Tao Ren + DOAC/warfarin bleeding risk are sparse; bleeding caution is mechanistic/pharmacodynamic."
+      },
+      "review_status": "draft"
+    },
+    {
+      "patch_id": "p07_p0_06_xi_xin_aristolochic_acid_and_part_restriction",
+      "canonical_id": "herb.xi_xin",
+      "entity_type": "herb",
+      "applicable_herb_or_product": "Asarum heterotropoides var. mandshuricum / A. sieboldii (Aristolochiaceae) — STRICTLY ROOT AND RHIZOME ONLY (Asari Radix et Rhizoma; aerial leaf/stem BANNED due to far higher aristolochic acid content!)",
+      "already_fixed_on_main_since_p07_b1": "NONE — canonical card on origin/main 74ac3603 completely omits aristolochic acid nephropathy/carcinogenicity, plant-part restriction, and FDA Import Alert 54-10!",
+      "remaining_open_defects_on_main_74ac3603": [
+        "contraindications_zh/en and cautions_zh/en have ZERO mention of ARISTOLOCHIC ACID (AA) nephrotoxicity and IARC Group 1 urothelial carcinogenicity (despite safety_flags having kidney_disease_review!).",
+        "Zero mention of plant-part restriction: Chinese Pharmacopoeia (2005+) strictly restricts Xi Xin to ROOT & RHIZOME ONLY (banning aerial leaf/stem where AA-I concentrates) and mandates AA-I <=0.001% limit; US FDA Import Alert 54-10 detains Asarum species unless verified AA-free!",
+        "clinical_use_note states \"牙痛可含嚼是它獨有的用法\" (chewing raw Xi Xin for toothache) — hazardous because raw non-decocted chewing exposes oral mucosa directly to volatile safrole/methyleugenol (hepatocarcinogenic/neurotoxic) and trace AA!"
+      ],
+      "canonical_current_value": {
+        "contraindications_zh": [
+          "熱病（發熱性疾病）禁用",
+          "陰虛（伴咳嗽或喘）禁用",
+          "陽亢者禁用",
+          "血虛或風熱所致頭痛禁用",
+          "氣虛自汗者禁用",
+          "忌與藜蘆同用（十八反）"
+        ],
+        "cautions_zh": [
+          "氣虛、多汗、血虛、頭痛、陰虛、咳嗽等症狀者忌服。",
+          "風熱陰虛者禁用。",
+          "用量不宜過大，過量可能中毒。",
+          "忌與藜蘆同用。",
+          "孕婦和哺乳期婦女應避免使用。",
+          "體質虛弱、氣虛血虛、陽虛體質者應慎用。",
+          "高血壓、心臟病、腎臟病、癲癇等慢性疾病患者應在醫師指導下使用。",
+          "長期或大量使用可能中毒，中毒症狀包括噁心、嘔吐、心悸、頭痛、嗜睡、口渴、口乾等。",
+          "中毒嚴重時可能導致意識模糊、抽搐、心跳過緩等危險情況。",
+          "中毒後應立即停止使用細辛，並儘快送往醫院治療。"
+        ],
+        "clinical_use_note": "本批唯一有毒且有明確劑量上限的藥，所有記憶點都繞著安全走：1–3g、上限 5g、粉劑更危險、反藜蘆。功效上是「表裡雙解」型——外散風寒止痛，內溫肺化飲，所以小青龍湯用它配麻黃、乾薑、五味子。牙痛可含嚼是它獨有的用法。"
+      },
+      "proposed_value": {
+        "contraindications_zh_additive": [
+          "馬兜鈴酸（Aristolochic Acid）腎毒與致癌重大警訊：細辛屬馬兜鈴科植物，地上全草（葉／莖）含顯著馬兜鈴酸 I（IARC 一級人類致癌物，致不可逆馬兜鈴酸腎病變與上泌尿道上皮癌！）。自 2005 年起《中國藥典》嚴格限用「根及根莖」入藥（嚴禁地上部！）且限量 AA-I ≤0.001%；慢性腎臟病（CKD）患者、孕婦與兒童禁用！"
+        ],
+        "contraindications_en_additive": [
+          "CRITICAL ARISTOLOCHIC ACID (AA) NEPHROTOXICITY & CARCINOGENICITY ALERT: Xi Xin belongs to family Aristolochiaceae; aerial leaves/stems contain significant aristolochic acid I (IARC Group 1 human carcinogen causing irreversible nephropathy and upper-tract urothelial carcinoma!). Chinese Pharmacopoeia (2005+) restricts medicinal use STRICTLY to root & rhizome (AA-I <=0.001%, aerial parts banned). CONTRAINDICATED in CKD, pregnancy, and children!"
+        ],
+        "cautions_zh_additive": [
+          "司法管轄法規（美國）：美國 FDA Import Alert 54-10 對馬兜鈴科 Asarum 屬藥材實施進口攔截管制，於美國執業必須核驗第三方實驗室無馬兜鈴酸（AA-free）檢驗報告或遵守當地法規使用替代品。",
+          "劑型與炮製差異：揮發油含黃樟醚（safrole，具肝致癌與神經毒性）與甲基丁香酚，久煎（≥30 分鐘）可顯著揮發減毒；嚴禁生品直接散劑高量吞服或含嚼（「牙痛含嚼生細辛」為高風險舊法，現代臨床不建議！）。"
+        ],
+        "cautions_en_additive": [
+          "US REGULATORY STATUS: US FDA Import Alert 54-10 restricts import/use of Aristolochiaceae including Asarum species without verified aristolochic-acid-free certification — confirm legal compliance and COA testing before any US clinical use.",
+          "PREPARATION DIFFERENCE: Volatile oil contains safrole (neurotoxic/hepatocarcinogenic) and methyleugenol; prolonged decoction (>=30 min) markedly reduces volatile toxins, whereas raw powders (\"不過錢\") or chewing raw root for toothache carry high mucosal/systemic toxicity and are NOT recommended in modern practice."
+        ]
+      },
+      "exact_source_locators": [
+        {
+          "type": "analytical_toxicology",
+          "pmid": "20640524",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20640524/",
+          "citation": "J Nat Med (2010): Studies on morphology and aristolochic acid analogue constituents of Asarum campaniflorum and a comparison with two official species of Asari radix et rhizoma."
+        },
+        {
+          "type": "regulatory_alert",
+          "url": "https://www.accessdata.fda.gov/cms_ia/importalert_141.html",
+          "locator": "US FDA Import Alert 54-10 (Detention Without Physical Examination of Products Containing Aristolochic Acid — lists Asarum spp.) & Chinese Pharmacopoeia 2020 (Asari Radix et Rhizoma root/rhizome-only & AA-I <=0.001%)"
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "Conclusive human epidemiology for Aristolochia/aristolochic acid nephropathy and urothelial carcinoma (IARC Group 1); documented human acute poisoning from raw/powdered Xi Xin overdose (respiratory paralysis, bradycardia, seizures).",
+        "compound_formula_human_evidence": "Present in Xiao Qing Long Tang, Du Huo Ji Sheng Tang, Ma Huang Fu Zi Xi Xin Tang, Dang Gui Si Ni Tang — requires verified AA-free root/rhizome sourcing and strict decoction.",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Canonical modern_functions \"reverses morphine-induced respiratory depression\" and \"local anaesthetic comparable to 1% novocaine\" are animal/preclinical observations — NEVER use Xi Xin as an opioid antidote (use FDA-approved naloxone!) or raw topical anesthetic.",
+        "evidence_limitations": "Aqueous decoction of properly identified root/rhizome yields markedly lower AA-I and safrole than whole-herb/aerial-part extracts or raw powders, yet trace AA exposure remains a regulatory zero-tolerance concern in the US/EU."
+      },
+      "review_status": "draft"
+    },
+    {
+      "patch_id": "p07_p0_07_chai_hu_action_error_and_dili_tiering",
+      "canonical_id": "herb.chai_hu",
+      "entity_type": "herb",
+      "applicable_herb_or_product": "Single herb Bupleurum chinense DC. / B. scorzonerifolium Willd. dried root (oral decoction 3–10 g — strictly distinguished from Chai Hu parenteral injection [anaphylaxis risk] AND from multi-herb compound formula Xiao Chai Hu Tang!)",
+      "already_fixed_on_main_since_p07_b1": "cautions_zh/en ALREADY separates Chai Hu injection anaphylaxis from oral decoction and notes CloudTCM vs AD source differences on pregnancy.",
+      "remaining_open_defects_on_main_74ac3603": [
+        "functions_zh[3] (\"疏散風熱化痰\") & actions_en[3] (\"Disperse Wind-Heat and Resolve Phlegm\") are FACTUALLY INCORRECT: Chai Hu does NOT resolve Phlegm (化痰) and is a Shaoyang exterior-harmonizing/Liver-coursing/Yang-raising herb, NOT a Wind-Heat phlegm-resolving herb!",
+        "clinical_use_note contains raw corrupted CloudTCM scrape string (\"散風熱\\n止咳化痰,降血糖,鎮靜,抗菌,補陽...\") falsely claiming Chai Hu tonifies Yang (\"補陽\") and stops cough/resolves phlegm (\"止咳化痰\")!",
+        "cautions_zh/en mentions \"Chenoweth lists an interferon interaction\" without clarifying that the classic regulatory interstitial pneumonia contraindication applies primarily to compound formula Xiao Chai Hu Tang (Sho-saiko-to) + interferon, while single-herb high-dose Bupleurum/saikosaponins also carry rare human DILI reports (LiverTox)."
+      ],
+      "canonical_current_value": {
+        "functions_zh": [
+          "和解少陽退熱",
+          "疏肝解鬱",
+          "升舉陽氣",
+          "疏散風熱化痰"
+        ],
+        "actions_en": [
+          "Harmonize Shaoyang and Reduce Fever",
+          "Course Liver Qi and Relieve Constraint",
+          "Raise Clear Yang Qi",
+          "Disperse Wind-Heat and Resolve Phlegm"
+        ],
+        "clinical_use_note": "柴胡是中藥，別名:茹草,茈胡,山菜,柴草,地熏, 功效:透表泄熱，退熱作用強，善於疏散少陽半表半裡之邪，為少陽證之要藥；疏解肝鬱，為疏理肝氣的主藥，又可升陽舉陷。用於寒熱往來，感冒發熱。散風熱\n止咳化痰,降血糖,鎮靜,抗菌,補陽,抗輻射,解表,平肝息風,抗發炎,止痛,保肝利膽,提升免疫力...等等。",
+        "cautions_zh_index_2": "課件列 Interferon interaction；American Dragon 本頁 herb-drug interaction 區未列其他藥物交互作用。"
+      },
+      "proposed_value": {
+        "functions_zh_proposed": [
+          "和解少陽、疏散退熱",
+          "疏肝解鬱",
+          "升舉陽氣"
+        ],
+        "actions_en_proposed": [
+          "Harmonizes the Shaoyang and reduces alternating chills and fever",
+          "Courses Liver Qi and relieves constraint",
+          "Raises Clear Yang Qi (treats organ prolapse / sinking Qi)"
+        ],
+        "clinical_use_note_proposed": "柴胡三大核心功效為「和解表裡退熱、疏肝解鬱、升舉陽氣」（不含「化痰」亦非「補陽」藥）。生柴胡偏退熱解表、醋柴胡偏疏肝止痛、酒／升麻配伍偏升舉清陽。高劑量或長期使用含柴胡複方須留意罕見藥物性肝損傷（LiverTox），且須區分單味柴胡煎劑、柴胡注射液（過敏休克風險）與複方小柴胡湯（併用干擾素之日本 PMDA 間質性肺炎禁忌）。",
+        "cautions_zh_additive": [
+          "單味 vs 複方證據分層：單味柴胡（高劑量／長期使用或含皂苷萃取）於 LiverTox 有罕見人體藥物性肝損傷通報；干擾素併發致命間質性肺炎之日本 PMDA 正式禁忌主要針對複方「小柴胡湯（Sho-saiko-to）」，惟服用干擾素患者使用含柴胡單複方皆應避免。"
+        ],
+        "cautions_en_additive": [
+          "SINGLE-HERB VS FORMULA TIERING: Rare human hepatotoxicity (DILI) has been reported with high-dose/prolonged Bupleurum preparations (LiverTox); the formal Japan PMDA regulatory contraindication for fatal interstitial pneumonia with interferon specifically cites compound formula Xiao Chai Hu Tang (Sho-saiko-to), though interferon-treated patients should avoid Bupleurum preparations broadly."
+        ]
+      },
+      "exact_source_locators": [
+        {
+          "type": "textbook_and_pharmacopoeia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK548723/",
+          "locator": "NIH NIDDK LiverTox Monograph: Bupleurum (Likelihood score B — likely rare cause of clinically apparent liver injury, often in compound formulas); Bensky Materia Medica & Chinese Pharmacopoeia 2020 (3 canonical actions: 和解表裡、疏肝解鬱、升舉陽氣 — NO 化痰/補陽!)"
+        },
+        {
+          "type": "peer_reviewed_review",
+          "pmid": "30971921",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30971921/",
+          "citation": "Front Pharmacol (2019): The Medicinal Plant Pair Bupleurum chinense-Scutellaria baicalensis - Metabolomics and Metallomics Analysis in a Model for Alcoholic Liver Injury."
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "LiverTox score B for Bupleurum-containing products (rare acute hepatocellular injury resolving on withdrawal); parenteral Chai Hu injection has documented Chinese pharmacovigilance anaphylaxis reports (NOT equivalent to oral decoction).",
+        "compound_formula_human_evidence": "Most human DILI and interstitial pneumonia reports involve multi-herb Kampo/TCM formulas (especially Xiao Chai Hu Tang / Sho-saiko-to, Kamishoyosan / Jia Wei Xiao Yao San), making single-herb attribution probabilistic rather than exclusive.",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Saikosaponin hepatoprotective, antiviral, immunomodulatory, and glucose-lowering claims in canonical modern_functions are predominantly animal/in vitro.",
+        "evidence_limitations": "Species adulteration (Bupleurum longiradiatum — toxic!) must be excluded; dosage and cumulative duration strongly influence hepatotoxicity risk."
+      },
+      "review_status": "draft"
+    },
+    {
+      "patch_id": "p07_p0_08_xiao_chai_hu_tang_interferon_interstitial_pneumonia",
+      "canonical_id": "formula.xiao_chai_hu_tang",
+      "entity_type": "formula",
+      "applicable_herb_or_product": "Compound formula Xiao Chai Hu Tang / Japanese Kampo Sho-saiko-to (TJ-9; 7 herbs: Chai Hu, Huang Qin, Ban Xia, Ren Shen, Gan Cao, Sheng Jiang, Da Zao) — regulatory warnings apply specifically to this compound formula (distinct from single-herb Chai Hu alone!)",
+      "already_fixed_on_main_since_p07_b1": "NONE — Japan PMDA interferon/cirrhosis/liver-cancer interstitial pneumonia contraindication is STILL buried as a vague 1-line note in modern_research_zh[4] (\"可能與急性肺炎有關\") and NOT elevated to contraindications_zh/en on origin/main 74ac3603!",
+      "remaining_open_defects_on_main_74ac3603": [
+        "contraindications_zh[4] only vaguely writes \"長期服用可能引起頭痛、頭暈，牙齦出血、肺炎\" (\"pneumonia\"), failing to state Japan PMDA/MHLW formal regulatory CONTRAINDICATION: CONTRAINDICATED with INTERFERON therapy, LIVER CIRRHOSIS, or LIVER CANCER due to potentially FATAL INTERSTITIAL PNEUMONIA (間質性肺炎)!",
+        "modern_research_zh[5..8] mixes murine renal cell carcinoma / in vitro AZT/5-FU/CCl4 animal studies alongside human safety warnings without separating preclinical vs human clinical tiers!",
+        "contraindications omits pseudoaldosteronism/hypokalemia monitoring from Gan Cao (especially in liver cirrhosis/diuretic patients) and drug-induced hepatitis risk."
+      ],
+      "canonical_current_value": {
+        "contraindications_zh": [
+          "上實下虛者禁用",
+          "肝火者禁用",
+          "牙齦出血者禁用",
+          "柴胡升散，芩、夏性燥，故對陰虛血少者禁用。",
+          "長期服用可能引起頭痛、頭暈，牙齦出血、肺炎"
+        ],
+        "contraindications_en": [
+          "Contraindicated for those with Excess above and deficiency below.",
+          "Contraindicated for those with Liver Fire.",
+          "Contraindicated for those with bleeding gums.",
+          "Chai Hu ascends and disperses while Huang Qin and Ban Xia are drying in nature, so this formula is contraindicated for those with Yin deficiency and scanty Blood.",
+          "Long-term use may cause headache, dizziness, bleeding gums, and pneumonia."
+        ],
+        "modern_research_zh_index_4": "本方與干擾素併用可能與急性肺炎有關。",
+        "modern_research_en_index_4": "Acute pneumonitis may be associated with interferon in combination with this formula."
+      },
+      "proposed_value": {
+        "contraindications_zh_additive": [
+          "重大監管禁忌（日本 PMDA／厚生勞動省 1994 & 1996 緊急安全警訊）：嚴禁與「干擾素（interferon）」製劑併用，且禁用於「肝硬化」或「肝癌」患者（尤其血小板 ≤100,000/mm3 者）——日本臨床警戒累計通報數十例以上「間質性肺炎（interstitial pneumonia）」併多例死亡！服藥期間若出現發燒、乾咳、呼吸困難或肺部異常陰影，必須立即停藥並急診評估。",
+          "肝毒性與低血鉀警示：日本 Kampo 警戒亦列「藥物性肝損傷／黃疸」與「假性醛固酮增多症（含甘草致低血鉀／高血壓／肌病）」為重大不良反應；出現黃疸、茶色尿或肌無力立即停藥就醫。"
+        ],
+        "contraindications_en_additive": [
+          "CRITICAL REGULATORY CONTRAINDICATION (Japan PMDA / MHLW 1994 & 1996 Dear Healthcare Professional Safety Alerts for Sho-saiko-to / TJ-9): CONTRAINDICATED in patients receiving INTERFERON therapy AND in patients with LIVER CIRRHOSIS or LIVER CANCER (especially platelets <=100,000/mm3) due to potentially FATAL INTERSTITIAL PNEUMONIA! Discontinue immediately and evaluate urgently for fever, dry cough, dyspnea, or pulmonary infiltrates.",
+          "HEPATOTOXICITY & PSEUDOALDOSTERONISM: Japan PMDA Kampo prescribing information additionally warns of idiosyncratic drug-induced liver injury/jaundice and licorice-related pseudoaldosteronism (hypokalemia, hypertension, myopathy)."
+        ],
+        "modern_research_tiering_note_zh": "證據分層修正：modern_research 中關於「IL-2 小鼠腎癌、5-FU 抗癌、AZT／3TC 抗病毒、halothane／CCl4 護肝」均為「動物或體外臨床前實驗」，絕不可直接外推為人體抗癌或抗愛滋臨床療效！",
+        "modern_research_tiering_note_en": "EVIDENCE TIERING CORRECTION: Claims in modern_research regarding IL-2 murine renal carcinoma, 5-FU cancer synergy, AZT/3TC antiviral synergy, and CCl4/halothane protection are strictly ANIMAL/IN VITRO PRECLINICAL findings and MUST NOT be extrapolated to human oncology or HIV therapy."
+      },
+      "exact_source_locators": [
+        {
+          "type": "human_clinical_case_and_mechanism",
+          "pmid": "7540698",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7540698/",
+          "citation": "Nihon Kyobu Shikkan Gakkai Zasshi (1995): [A possible mechanism of interstitial pneumonia during interferon therapy with sho-saiko-to]."
+        },
+        {
+          "type": "regulatory_prescribing_information",
+          "url": "https://www.pmda.go.jp/english/",
+          "locator": "Japan PMDA / MHLW Emergency Safety Information (1996, Sho-saiko-to / Tsumura TJ-9 Package Insert §2 Contraindications: Interferon co-administration, liver cirrhosis, liver cancer; §11.1 Clinically Significant Adverse Reactions: Interstitial pneumonia, pseudoaldosteronism, hepatic dysfunction/jaundice)"
+        },
+        {
+          "type": "livertox_monograph",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK548723/",
+          "locator": "NIH NIDDK LiverTox: Sho-saiko-to / Bupleurum clinical hepatotoxicity and pneumonitis summary"
+        }
+      ],
+      "evidence_separation_matrix": {
+        "single_herb_human_evidence": "Single-herb Huang Qin (Scutellaria baicalensis — baicalin/wogonin) and Chai Hu have both been implicated in immune-mediated hypersensitivity pneumonitis/DILI case reports, but the regulatory ban specifically governs the 7-herb compound Sho-saiko-to.",
+        "compound_formula_human_evidence": "Definitive Japanese national pharmacovigilance & regulatory data (MHLW 1996 Dear Doctor letter: 88 interstitial pneumonia cases including 10 deaths in chronic hepatitis patients, markedly heightened with interferon co-administration and cirrhosis).",
+        "animal_or_in_vitro_only_do_not_extrapolate": "Murine IL-2 renal cell carcinoma, 5-FU synergy, AZT/3TC antiviral synergy, and chemical-hepatotoxin animal protection MUST remain strictly labeled preclinical.",
+        "evidence_limitations": "Most fatal interstitial pneumonia reports occurred in chronic hepatitis C/cirrhosis patients in Japan taking standardized Kampo extract granules (TJ-9) long-term; short-term use in healthy acute-febrile Shaoyang patients has far lower observed incidence, yet interferon/cirrhosis contraindications remain strict."
+      },
+      "review_status": "draft"
+    }
+  ]
+}

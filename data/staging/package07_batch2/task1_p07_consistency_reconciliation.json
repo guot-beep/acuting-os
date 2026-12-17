@@ -26,7 +26,7 @@
       "exact_json_path_in_track_a": "$.p06_track_e_revision_candidates_do_not_modify_p06[0]",
       "source_locators": [
         "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p6,36",
-        "antigravity/p06-swcs-board-pack-20261216 (d78be22f): data/staging/package06/track_e_swcs1_swcs3_labs.json"
+        "antigravity/p06-swcs-board-pack-20261216 (d78be22f): data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json"
       ],
       "discrepancy_summary": "Actual WCS3 Notes PDF includes a formal Abdominal Exam Lab (p.6 & p.36: Inspection -> Auscultation -> Percussion -> Palpation -> Special Tests including Murphy, rebound/McBurney, Rovsing/Psoas/Obturator, shifting dullness, CVA tenderness). P06 Track E only staged SWCS1 15 Lab groups.",
       "proposed_action": "When D38 exam scope expands beyond SWCS2 50, include SWCS3 Abdominal Exam Lab alongside SWCS1 15 Lab groups (zero change to P06 branch)."
@@ -37,7 +37,7 @@
       "exact_json_path_in_track_a": "$.p06_track_e_revision_candidates_do_not_modify_p06[1]",
       "source_locators": [
         "Kimberly_WesternClinicalScience/WCS3/Western Clinical Science 3 Notes.pdf#p1-36 (7 units)",
-        "antigravity/p06-swcs-board-pack-20261216 (d78be22f): data/staging/package06/track_e_swcs1_swcs3_labs.json"
+        "antigravity/p06-swcs-board-pack-20261216 (d78be22f): data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json"
       ],
       "discrepancy_summary": "Actual WCS3 PDF covers 7 exact units: GI, Hepatobiliary/Pancreas, Hematology/CBC/Iron/Myeloma/Leukemia/Lymphoma, Kidneys/Urinalysis, Endocrine (incl. Parathyroid/Pheo/MEN/Pituitary/DI), Male Reproductive/Prostate, and Female Reproductive/Pelvic Floor/Breast. It does NOT cover Mental Health (Depression/Anxiety/Sleep) or Systemic Allergy/Anaphylaxis (provisionally listed in P06 Track E/SWCS3).",
       "proposed_action": "Replace provisional SWCS3 unit allocation with these verified 7 units + page locators when integrating Track A/E into OS curriculum taxonomy; reclassify Allergy/Dermatology/Respiratory/CV under SWCS1 and Mental Health under standalone BIO Appendix A / Psych domain."
@@ -72,5 +72,19 @@
     "old_value": 0,
     "corrected_value": 4,
     "add_json_path_reference": "$.p06_track_e_revision_candidates_do_not_modify_p06"
+  },
+  "p06_track_e_actual_file_verified": {
+    "verified_on": "2026-12-16",
+    "verified_via": "git ls-tree -r --name-only origin/antigravity/p06-swcs-board-pack-20261216 data/staging",
+    "previous_wrong_locator": "data/staging/package06/track_e_swcs1_swcs3_labs.json",
+    "corrected_exact_path": "data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+    "occurrences_fixed_in_this_file": 1
+  },
+  "p07_batch1_manifest_correction_status": {
+    "fixed_in_branch": "antigravity/p07-academic-safety-research-20261216",
+    "fixed_commit_sha": "7b840d69e58c0d745a3c0010ffe340111a64565c",
+    "old_value": 0,
+    "new_value": 4,
+    "exact_json_path": "$.p06_track_e_revision_candidates_do_not_modify_p06"
   }
 }
