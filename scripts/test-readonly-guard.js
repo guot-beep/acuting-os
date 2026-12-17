@@ -28,6 +28,9 @@ allow("git config --get", bash("git config --get remote.origin.url"));
 allow("node 驗證器", bash('export PATH="/c/Program Files/nodejs:$PATH" && node scripts/build-data.js && node scripts/check-validation-ratchet.js'));
 allow("diff-clinical-exports self-test(CI 步驟)", bash("node scripts/diff-clinical-exports.js --self-test"));
 allow("curl GET Actions API", bash('curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=abc"'));
+allow("knowledge-ingest check", bash("node scripts/knowledge-ingest.js check data/staging/package13/b1.patch.json"));
+allow("knowledge-ingest preview", bash("node scripts/knowledge-ingest.js preview data/staging/package13/b1.patch.json"));
+allow("knowledge-ingest queue", bash("node scripts/knowledge-ingest.js queue --check"));
 allow("scope 檢查", bash("node scripts/check-delivery-scope.js --json codex/x"));
 allow("Read 一般檔", { tool_name: "Read", tool_input: { file_path: "C:/x/wt/docs/AI_CONSTITUTION.md" } });
 allow("Grep data/", { tool_name: "Grep", tool_input: { pattern: "herb\\.", path: "data/herbs" } });
@@ -53,6 +56,8 @@ block("curl POST", bash('curl -s -X POST https://api.github.com/repos/x/issues -
 block("curl -d", bash("curl https://x.test --data hello"));
 block("Invoke-WebRequest POST", { tool_name: "PowerShell", tool_input: { command: "Invoke-WebRequest -Uri https://x -Method Post" } });
 block("gh pr merge", bash("gh pr merge 12"));
+block("knowledge-ingest apply", bash("node scripts/knowledge-ingest.js apply data/staging/p/x.patch.json --approvals data/ingest/approvals/x.json --build"));
+block("knowledge-ingest rollback", bash("node scripts/knowledge-ingest.js rollback data/ingest/audit/x.json"));
 block("rm -rf", bash("rm -rf data"));
 block("check-added-patient-codes", bash("node scripts/check-added-patient-codes.js"));
 block("cat Downloads", bash("cat ~/Downloads/acuting-clinical-cases-2026-12-16.json"));

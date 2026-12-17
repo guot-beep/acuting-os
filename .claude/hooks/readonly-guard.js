@@ -40,6 +40,7 @@ const BASH_RULES = [
   { re: /\bcurl\b[^|;&]*\s(-d|--data|--data-\w+|-F|--form)\b/i, why: "對外送資料" },
   { re: /Invoke-(WebRequest|RestMethod)[^|;]*-Method\s+(Post|Put|Patch|Delete)/i, why: "對外寫入請求" },
   { re: /\bgh\s+(pr\s+(merge|create|close|edit|comment|review)|issue\s+(create|close|edit|comment)|api\s+[^|;&]*(-X|--method)\s*(POST|PUT|PATCH|DELETE)|release|repo\s+(delete|edit))/i, why: "GitHub 寫入" },
+  { re: /knowledge-ingest(\.js)?\s+(apply|rollback|lift)\b/i, why: "knowledge-ingest 寫入類指令(只准 check / preview / discover / queue)" },
   { re: /\b(rm|del|rmdir|Remove-Item)\b\s+[^|;&]*-(r|rf|fr|Recurse)\b/i, why: "遞迴刪除" },
 ];
 

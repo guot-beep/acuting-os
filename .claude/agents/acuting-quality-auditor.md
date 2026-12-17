@@ -36,8 +36,18 @@ node scripts/validate-content-junk.js
 git diff --check $(git merge-base origin/main HEAD) HEAD
 ```
 
-`data/staging/**` 的研究包:如果 origin/main 上已有 ingestion / package 驗證工具(看 `scripts/` 裡
-ingest / staging / package 開頭的),**用它,不要自己發明判準**;沒有就只報範圍與 manifest 自述的狀態。
+`data/staging/**` 的研究包:**用既有引擎,不要自己發明判準**(契約 `docs/KNOWLEDGE_PATCH_CONTRACT.md`):
+
+```bash
+node scripts/knowledge-ingest.js discover                       # 這條分支帶了哪些 patch
+node scripts/knowledge-ingest.js check   data/staging/<pkg>/<name>.patch.json
+node scripts/knowledge-ingest.js preview data/staging/<pkg>/<name>.patch.json
+node scripts/knowledge-ingest.js queue --check                  # data/ingest/review_queue.json 狀態
+```
+
+逐條狀態照引擎輸出抄(ready / already_applied / needs_approval / blocked)。`needs_approval` 是正常的,
+**不是退回理由**;退回只針對 `blocked`,修正單逐條寫引擎給的原因。還不是 patch 格式的舊包,只報範圍與 manifest 自述,
+建議主 session 用 `lift` 轉換。`apply` / `rollback` / `lift` 會寫檔,守門會擋,那是主 session 在 Ting 核准後的事。
 
 ## 必看(驗證器 PASS ≠ 沒有損失)
 

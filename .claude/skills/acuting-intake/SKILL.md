@@ -21,7 +21,8 @@ description: 撿 AcuTing OS 的新交付並驗收:列出還沒併進 main 的 cl
    `C:/Projects/acuting-orch-state/last-audit.json`(`{ "<branch>": "<sha>" }`);讀不到就全部當新的。
    主 session 在第 5 步之後更新它(這是唯一會寫的檔,而且不在 repo 裡)。
 3. **驗收**:每條要審的分支叫一次 `acuting-quality-auditor`(一次一條;HARD > 0 的先審,因為那是要 Ting 決定的)。
-   `data/staging/**` 研究包:origin/main 上若已有 ingestion / package 工具,auditor 會用它;本 skill 不另建 package 佇列。
+   `data/staging/**` 研究包:auditor 用 `scripts/knowledge-ingest.js`(check / preview);package 狀態的正本是
+   `data/ingest/review_queue.json`,本 skill **不另建 package 佇列**,日報直接引用它的 blockers 與核准狀態。
 4. **判定規則**:
    - HARD > 0 → **需 Ting 裁定**(列出哪個檔、為什麼)
    - CI 紅,或 CI 0 個 run 且與 main 衝突 → **退回**:修正單寫「rebase 到 origin/main <sha>,解這幾個檔」
