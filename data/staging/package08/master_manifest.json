@@ -1,15 +1,15 @@
 {
-  "schema_version": "p08_master_manifest_v3",
+  "schema_version": "p08_master_manifest_v6",
   "package_id": "package08",
-  "content_version": "1.2.0",
-  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Rev 3 Hardened Staging Pack)",
-  "dispatch": "Ting Accelerated Workstream + SOL Round 2 Review -> Antigravity (2026-12-16)",
+  "content_version": "1.5.0",
+  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Rev 6 Hardened Staging Pack)",
+  "dispatch": "SOL Priority Dispatch (2026-12-17) -> Antigravity P08 Rev 6 Hardening",
   "authorization_status": "Research staging only; pending SOL re-review, Ting clinical sign-off, and Claude architectural contract review. Production authorization NOT granted.",
   "branch": "antigravity/p08-patient-education-research-20261216",
-  "base_main_commit": "d897565f",
-  "previous_reviewed_commit": "b3de508c9a7172937cd6bc44cc1b7bcc51e786cb",
+  "base_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "previous_reviewed_commit": "bce26490efd31749ded9718804f17d957da182d3",
   "generated_at": "2026-12-16",
-  "revised_at": "2026-12-16",
+  "revised_at": "2026-12-18",
   "review_status": "REVIEW_ONLY",
   "boundary_compliance": {
     "remained_in_existing_p08_branch": true,
@@ -70,10 +70,10 @@
     },
     {
       "section": "Section E (Tasks C & D Hardened)",
-      "title": "Hardened Candidate Data Contract (Split Module/Selection) & 10 Synthetic Non-PHI Acceptance Tests",
+      "title": "Hardened Candidate Data Contract (Split Module/Selection) & 30 Synthetic Non-PHI Acceptance Tests",
       "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
-      "bytes": 97884,
-      "sha256": "d7ba45438983e8333e50e0dbb4505df9da96a8d422459bc81b8a8fe4fb439e66",
+      "bytes": 106487,
+      "sha256": "f4a9ea0a1d64622a9643c7ccd17adb9ab4913af810e106ba1691ca0615b474a1",
       "metrics": {
         "split_schemas_proposed": 3,
         "sol_round2_items_addressed": "8/8",
@@ -88,8 +88,9 @@
         "followup_adherence_outcome_adverse_event_schema_added": true,
         "max_final_atomic_core_actions_excluding_safety": 3,
         "min_final_atomic_core_actions_permitted": 0,
-        "synthetic_non_phi_acceptance_tests_total": 14,
-        "synthetic_non_phi_acceptance_tests_passed": "14/14"
+        "synthetic_non_phi_acceptance_tests_total": 30,
+        "synthetic_non_phi_acceptance_tests_passed": "30/30",
+        "malformed_payload_and_admin_exception_isolation_verified": true
       }
     }
   ],
@@ -213,9 +214,10 @@
   },
   "task_d_synthetic_acceptance_results": {
     "harness_command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
-    "total_scenarios": 14,
-    "passed": 14,
-    "failed": 0
+    "total_scenarios": 30,
+    "passed": 30,
+    "failed": 0,
+    "breakdown": "14 Rev 3 + 8 Rev 4 + 3 Rev 5 emergency-priority compound + 5 Rev 6 malformed-payload & throwing-collector controls"
   },
   "pending_authorizations_and_blockers": [
     "SOL independent clinical safety re-review of Rev 2 corrections (Tasks A–D).",
@@ -227,8 +229,10 @@
   "reproducible_test_harness": {
     "file": "data/staging/package08/run_synthetic_acceptance_tests.mjs",
     "command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
-    "bytes": 15732,
-    "sha256": "49b81ab6a812ec04a00b3cf9b09eca655190f8a3b71714653837df54b0da15ab"
+    "bytes": 36884,
+    "sha256": "579a481970a2e4accb989bc95ab8200947cf74ce34bd5e00ec64a827a79a2a15",
+    "total_scenarios": 30,
+    "passed": 30
   },
   "rev3_sol_round2_hardening_ledger": {
     "total_items": 8,
@@ -286,8 +290,8 @@
       }
     ]
   },
-  "revision": "rev5_emergency_priority_hardened",
-  "synced_with_origin_main": "74ac3603",
+  "revision": "rev6_malformed_payload_and_admin_fault_isolation",
+  "synced_with_origin_main": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
   "rev4_updated_at": "2026-12-16",
   "rev4_synthetic_scenarios": "22/22 (14 preserved Rev 3 + 8 new Rev 4 negative controls)",
   "unmeasured_items": [
@@ -295,6 +299,7 @@
     "GitHub Actions remote CI (pending Draft PR)",
     "Human clinical sign-off by SOL/Ting and Claude schema approval"
   ],
-  "updated_at": "2026-12-17",
-  "rev5_note": "Moved Gate 0 active emergency override strictly ahead of evaluation_date, tri-state enum, locale, source_status, and review_due_at gates; separated safety_triage_output from lifestyle_packet_output; added SYN_AT_23..SYN_AT_25 compound negative tests (25/25 PASS)."
+  "updated_at": "2026-12-18",
+  "rev5_note": "Moved Gate 0 active emergency override strictly ahead of evaluation_date, tri-state enum, locale, source_status, and review_due_at gates; separated safety_triage_output from lifestyle_packet_output; added SYN_AT_23..SYN_AT_25 compound negative tests (25/25 PASS).",
+  "rev6_note": "Hardened pre-Gate-0 payload parsing against malformed candidate_modules, atomic_actions, red flag entries, and safety_context; isolated collectConcurrentAdministrativeFaults in try/catch so collector exceptions NEVER suppress emergency safety_triage_output; added SYN_AT_26..SYN_AT_30 (30/30 PASS); fully synchronized manifest version, test counts, base SHA (ab129e42), and SHA-256 digests across all 4 files."
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": "p08_contract_candidate_v3",
   "package_id": "package08",
-  "content_version": "1.2.0",
+  "content_version": "1.5.0",
   "title_en": "Rev 3 Hardened Candidate Data Contract, Governance Specs & Reproducible Synthetic Acceptance Suite (For Claude Architectural Review)",
   "title_zh": "Rev 3 強化版個人化患者衛教資料契約、隱私權限治理與可重複執行合成驗收套件（供 Claude 架構審核）",
   "generated_at": "2026-12-16",
-  "revised_at": "2026-12-16",
+  "revised_at": "2026-12-18",
   "revision_note": "Package 08 Rev 3 (SOL Round 2 Hardening): strictly separated defined_red_flags (static module definitions) vs active_red_flags (patient-present visit triggers); added reproducible standalone test harness (run_synthetic_acceptance_tests.mjs); strengthened D4/D7/D39 patient_code, private storage & RBAC governance; added BCP-47 localization extensibility contract (ko/ja/es); added Schema 3 PatientEducationFollowUpRecord (adherence, improvement, adverse events, next-visit plan); added review_due_at expiration block + negative control (SYN_AT_11); separated patient_facing_layer vs clinical_evidence_layer; added negative control proving general patient without active_red_flags does NOT falsely trigger emergency override (SYN_AT_12) plus unreviewed-locale (SYN_AT_13) and follow-up adverse-event hold (SYN_AT_14) tests.",
   "base_main_commit": "8b7674f0",
   "review_status": "REVIEW_ONLY",
@@ -798,7 +798,7 @@
   "synthetic_acceptance_tests_non_phi": {
     "description": "22 synthetic, zero-PHI acceptance scenarios (14 preserved Rev 3 core/negative tests + 8 Rev 4 security/fail-closed/baseline-locale hardening tests) executed deterministically by data/staging/package08/run_synthetic_acceptance_tests.mjs. Note: live UI/AVS renderer execution remains UNMEASURED.",
     "zero_real_phi_assertion": true,
-    "total_scenarios": 25,
+    "total_scenarios": 30,
     "scenarios": [
       {
         "test_id": "SYN_AT_01",
@@ -2297,10 +2297,247 @@
             "CONFLICTING_SAFETY_CONTEXT_DETECTED"
           ]
         }
+      },
+      {
+        "test_id": "SYN_AT_26",
+        "title": "Rev 6 Malformed candidate_modules (non-array & null entries) + Active Emergency -> Emergency NEVER crashes or suppressed",
+        "input": {
+          "patient_code": "SYN_026",
+          "evaluation_date": "2026-12-18",
+          "patient_preferred_language": "en",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf_lbp_cauda_equina",
+              "escalation_level": "emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "candidate_modules": "corrupted_not_an_array"
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "suppressed_by_administrative_fault": false,
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "emergency_override_active": true,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_CANDIDATE_MODULES_PAYLOAD"
+          ],
+          "expected_concurrent_admin_faults": [
+            "MALFORMED_CANDIDATE_MODULES_PAYLOAD"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_27",
+        "title": "Rev 6 Malformed atomic_actions (null / primitive entries inside module) + Active Emergency -> Emergency NEVER crashes or suppressed",
+        "input": {
+          "patient_code": "SYN_027",
+          "evaluation_date": "2026-12-18",
+          "patient_preferred_language": "zh-Hant",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf_post_acu_pneumothorax",
+              "escalation_level": "emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "candidate_modules": [
+            null,
+            {
+              "module_id": "mod_corrupted_actions",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-06-01",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                null,
+                42,
+                {
+                  "id": "act_valid_but_overridden",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "suppressed_by_administrative_fault": false,
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "emergency_override_active": true,
+          "allowed_atomic_action_ids": [],
+          "blocked_atomic_action_ids": [
+            "act_valid_but_overridden"
+          ],
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_CANDIDATE_MODULES_PAYLOAD",
+            "MALFORMED_ATOMIC_ACTIONS_PAYLOAD"
+          ],
+          "expected_concurrent_admin_faults": [
+            "MALFORMED_CANDIDATE_MODULES_PAYLOAD",
+            "MALFORMED_ATOMIC_ACTIONS_PAYLOAD"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_28",
+        "title": "Rev 6 Malformed red_flag entries (null/string/empty) mixed with valid Active Emergency -> Valid emergency STILL escalated cleanly",
+        "input": {
+          "patient_code": "SYN_028",
+          "evaluation_date": "2026-12-18",
+          "patient_preferred_language": "bilingual",
+          "patient_safety_context": {
+            "chemotherapy_or_neutropenia_status": "known_present"
+          },
+          "active_red_flags": [
+            null,
+            "corrupted_rf_string",
+            {
+              "red_flag_id": "",
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": "rf_chemo_febrile_neutropenia",
+              "escalation_level": "emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [
+            null,
+            99
+          ],
+          "candidate_modules": []
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "suppressed_by_administrative_fault": false,
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "emergency_override_active": true,
+          "active_patient_red_flag_ids": [
+            "rf_chemo_febrile_neutropenia"
+          ],
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED"
+          ],
+          "expected_concurrent_admin_faults": [
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_29",
+        "title": "Rev 6 Administrative fault collector throws uncaught Error during Active Emergency -> Isolated try/catch preserves emergency output",
+        "simulate_admin_fault_collector_throw": true,
+        "input": {
+          "patient_code": "SYN_029",
+          "evaluation_date": "2026-12-18",
+          "patient_preferred_language": "en",
+          "patient_safety_context": {
+            "medication_history_status": "unknown"
+          },
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf_imminent_self_harm_911",
+              "escalation_level": "emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "candidate_modules": []
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "suppressed_by_administrative_fault": false,
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "emergency_override_active": true,
+          "active_patient_red_flag_ids": [
+            "rf_imminent_self_harm_911"
+          ],
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "ADMINISTRATIVE_FAULT_COLLECTOR_EXCEPTION"
+          ],
+          "expected_concurrent_admin_faults": [
+            "ADMINISTRATIVE_FAULT_COLLECTOR_EXCEPTION"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_30",
+        "title": "Rev 6 Non-emergency malformed candidate_modules & red_flag entries -> No crash, fails closed with zero lifestyle actions",
+        "input": {
+          "patient_code": "SYN_030",
+          "evaluation_date": "2026-12-18",
+          "patient_preferred_language": "en",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
+          "active_red_flags": [
+            null
+          ],
+          "defined_red_flags_on_module": [],
+          "candidate_modules": [
+            {
+              "module_id": "mod_bad",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-06-01",
+              "locale_release_status": {
+                "en": "clinically_reviewed"
+              },
+              "atomic_actions": "not_an_array"
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": false,
+          "safety_triage_tier": "none",
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "emergency_override_active": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "MALFORMED_ATOMIC_ACTIONS_PAYLOAD"
+          ],
+          "expected_concurrent_admin_faults": [
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "MALFORMED_ATOMIC_ACTIONS_PAYLOAD"
+          ]
+        }
       }
     ]
   },
-  "revision": "Rev 4 (SOL Independent Review Security & Contract Hardening)",
+  "revision": "rev6_malformed_payload_and_admin_fault_isolation",
   "rev4_hardening_applied_at": "2026-12-16",
   "rev4_fixed_defects": [
     "1. Over-cap (>3 atomic actions) now HARD-BLOCKS output emission (packet_output_emitted=false, allowed_atomic_action_ids=[], final_atomic_core_action_count=0) instead of returning >3 actions.",

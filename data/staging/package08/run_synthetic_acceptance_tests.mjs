@@ -1,22 +1,25 @@
 #!/usr/bin/env node
 /**
- * AcuTing OS — Package 08 Rev 5 Hardened Synthetic Acceptance Test Harness
+ * AcuTing OS — Package 08 Rev 6 Hardened Synthetic Acceptance Test Harness
  * Zero external dependencies. Runs directly via:
  *   node data/staging/package08/run_synthetic_acceptance_tests.mjs
  *
- * Rev 5 Critical Safety Upgrade (SOL Independent Review):
- *  - Gate 0 (HIGHEST PRIORITY — UNSUPPRESSIBLE): Active patient emergency red flags are evaluated FIRST,
- *    BEFORE evaluation_date validation, tri-state enum checks, context conflict checks, locale gating,
- *    source_status allowlist, and review_due_at expiration.
- *  - Explicit channel separation between safety_triage_output (emergency/same-day escalation)
- *    and lifestyle_packet_output (0–3 verified atomic lifestyle actions).
- *  - Concurrent administrative/metadata faults are still audited in concurrent_administrative_faults
- *    and block_codes WITHOUT ever suppressing emergency_override_active=true or safety_triage_output.emitted=true.
- *  - Preserves all 14 Rev 3 + 8 Rev 4 scenarios and adds 3 Rev 5 compound negative controls (25/25).
+ * Rev 6 Critical Safety Upgrade (SOL Independent Review):
+ *  - Pre-Gate-0 defensive structural normalization: malformed input, patient_safety_context,
+ *    candidate_modules, atomic_actions, active_red_flags, and defined_red_flags_on_module
+ *    entries (null, undefined, primitives, non-arrays) NEVER throw exceptions before Gate 0.
+ *  - Gate 0 active emergency override isolates administrative fault collection inside
+ *    try/catch so even an unexpected runtime exception inside collectConcurrentAdministrativeFaults
+ *    NEVER suppresses emergency_override_active=true or safety_triage_output.emitted=true.
+ *  - Non-emergency malformed structural payloads fail closed (lifestyle_packet_output.emitted=false).
+ *  - Preserves all 14 Rev 3 + 8 Rev 4 + 3 Rev 5 scenarios and adds 5 Rev 6 malformed-payload
+ *    and throwing-collector negative controls (30/30).
+ *  - Verifies master_manifest.json synchronization (version, test count, base SHA, file SHA-256).
  */
 
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -26,6 +29,7 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 const gov = JSON.parse(fs.readFileSync(path.join(__dirname, 'safety_governance_and_escalation.json'), 'utf8'));
 const topics = JSON.parse(fs.readFileSync(path.join(__dirname, 'clinical_topics_batch1_15.json'), 'utf8'));
 const contract = JSON.parse(fs.readFileSync(path.join(__dirname, 'contract_candidate_patient_education_v1.json'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'master_manifest.json'), 'utf8'));
 
 const CJK_RE = /[\u4e00-\u9fff]/;
 const BASELINE_LOCALES = new Set(['en', 'zh-Hant', 'bilingual']);
@@ -50,6 +54,10 @@ const TRISTATE_FIELD_ENUMS = {
 const VALID_FOLLOWUP_AE_ENUM = new Set(['known_present', 'known_absent', 'unknown']);
 const VALID_FOLLOWUP_SEVERITY_ENUM = new Set(['none', 'mild_monitor', 'moderate_hold_action', 'severe_same_day', 'emergency_escalated', 'unknown']);
 
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+}
+
 export function isValidIsoDate(val) {
   if (typeof val !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
   const [y, m, d] = val.split('-').map(Number);
@@ -57,9 +65,65 @@ export function isValidIsoDate(val) {
   return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
 }
 
-function collectConcurrentAdministrativeFaults(input, ctx, prefLang, activeFlags, definedFlags) {
-  const faults = new Set();
-  if (!isValidIsoDate(input.evaluation_date)) faults.add('EVALUATION_DATE_MISSING_OR_MALFORMED');
+function normalizeRedFlagList(rawList, structuralFaults) {
+  const valid = [];
+  if (rawList === undefined) return valid;
+  if (!Array.isArray(rawList)) {
+    structuralFaults.add('MALFORMED_RED_FLAG_ENTRY_DETECTED');
+    return valid;
+  }
+  for (const entry of rawList) {
+    if (!isPlainObject(entry) || typeof entry.red_flag_id !== 'string' || !entry.red_flag_id.trim()) {
+      structuralFaults.add('MALFORMED_RED_FLAG_ENTRY_DETECTED');
+      continue;
+    }
+    valid.push(entry);
+  }
+  return valid;
+}
+
+function normalizeCandidateModules(rawModules, structuralFaults) {
+  const validModules = [];
+  const allActionIds = [];
+  if (rawModules === undefined) return { validModules, allActionIds };
+  if (!Array.isArray(rawModules)) {
+    structuralFaults.add('MALFORMED_CANDIDATE_MODULES_PAYLOAD');
+    return { validModules, allActionIds };
+  }
+  for (const mod of rawModules) {
+    if (!isPlainObject(mod)) {
+      structuralFaults.add('MALFORMED_CANDIDATE_MODULES_PAYLOAD');
+      continue;
+    }
+    const rawActions = mod.atomic_actions;
+    const safeActions = [];
+    if (rawActions === undefined) {
+      // Allow empty/omitted actions array when module carries only metadata/red flags
+    } else if (!Array.isArray(rawActions)) {
+      structuralFaults.add('MALFORMED_ATOMIC_ACTIONS_PAYLOAD');
+    } else {
+      for (const act of rawActions) {
+        if (!isPlainObject(act)) {
+          structuralFaults.add('MALFORMED_ATOMIC_ACTIONS_PAYLOAD');
+          continue;
+        }
+        safeActions.push(act);
+        if (typeof act.id === 'string' && act.id.trim()) {
+          allActionIds.push(act.id);
+        } else {
+          structuralFaults.add('MALFORMED_ATOMIC_ACTIONS_PAYLOAD');
+          allActionIds.push(act.id);
+        }
+      }
+    }
+    validModules.push({ ...mod, _safe_atomic_actions: safeActions });
+  }
+  return { validModules, allActionIds };
+}
+
+function collectConcurrentAdministrativeFaults(safeInput, ctx, prefLang, activeFlags, definedFlags, validModules, structuralFaults) {
+  const faults = new Set(structuralFaults);
+  if (!isValidIsoDate(safeInput.evaluation_date)) faults.add('EVALUATION_DATE_MISSING_OR_MALFORMED');
   if ([...activeFlags, ...definedFlags].some(rf => !VALID_ESCALATION_LEVELS.has(rf.escalation_level))) {
     faults.add('INVALID_RED_FLAG_ESCALATION_LEVEL');
   }
@@ -69,24 +133,24 @@ function collectConcurrentAdministrativeFaults(input, ctx, prefLang, activeFlags
   const hasConflict =
     (ctx.anticoagulant_status === 'known_absent' && Boolean(ctx.active_anticoagulant_drug_id)) ||
     (ctx.insulin_or_hypoglycemia_risk_status === 'known_absent' && Boolean(ctx.active_hypoglycemic_drug_id)) ||
-    (ctx.thermal_sensation_status === 'known_intact' && Array.isArray(ctx.comorbidities) && ctx.comorbidities.some(c => /loss_of_protective_sensation|insensate/i.test(c)));
+    (ctx.thermal_sensation_status === 'known_intact' && Array.isArray(ctx.comorbidities) && ctx.comorbidities.some(c => typeof c === 'string' && /loss_of_protective_sensation|insensate/i.test(c)));
   if (hasConflict) faults.add('CONFLICTING_SAFETY_CONTEXT_DETECTED');
 
-  for (const mod of (input.candidate_modules || [])) {
+  for (const mod of validModules) {
     if (!isValidIsoDate(mod.review_due_at)) faults.add('REVIEW_DUE_DATE_MISSING_OR_MALFORMED');
-    if (!prefLang) {
+    if (!prefLang || typeof prefLang !== 'string') {
       faults.add('BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED');
     } else if (BASELINE_LOCALES.has(prefLang)) {
-      const rel = mod.locale_release_status || {};
+      const rel = isPlainObject(mod.locale_release_status) ? mod.locale_release_status : {};
       const enOk = rel.en === 'clinically_reviewed';
       const zhOk = rel['zh-Hant'] === 'clinically_reviewed';
       const baseOk = (prefLang === 'en' && enOk) || (prefLang === 'zh-Hant' && zhOk) || (prefLang === 'bilingual' && enOk && zhOk);
       if (!baseOk) faults.add('BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED');
     } else {
-      const ov = mod.localized_overlays?.[prefLang];
-      if (!ov || ov.translation_status !== 'clinically_reviewed') faults.add('LOCALE_OVERLAY_UNREVIEWED_BLOCKED');
+      const ov = isPlainObject(mod.localized_overlays) ? mod.localized_overlays[prefLang] : null;
+      if (!isPlainObject(ov) || ov.translation_status !== 'clinically_reviewed') faults.add('LOCALE_OVERLAY_UNREVIEWED_BLOCKED');
     }
-    for (const act of (mod.atomic_actions || [])) {
+    for (const act of mod._safe_atomic_actions) {
       if (act.source_status === 'SOURCE_PENDING') {
         faults.add('SOURCE_PENDING_AUTO_SELECTION_BLOCKED');
         faults.add('SOURCE_STATUS_NOT_IN_ALLOWLIST');
@@ -118,7 +182,6 @@ function buildResult({
   const safetyTriageEmitted = emergencyActive || sameDayActive;
   const escalationTier = emergencyActive ? 'emergency' : (sameDayActive ? 'same_day' : 'none');
   return {
-    // Separated outputs (Rev 5 contract)
     safety_triage_output: {
       emitted: safetyTriageEmitted,
       escalation_tier: escalationTier,
@@ -135,7 +198,6 @@ function buildResult({
       packet_rejected_for_atomic_cap: capRejected
     },
     concurrent_administrative_faults: concurrentAdminFaults,
-    // Backwards-compatible summary fields
     packet_output_emitted: lifestyleEmitted,
     emergency_override_active: emergencyActive,
     same_day_escalation_active: emergencyActive ? false : sameDayActive,
@@ -152,13 +214,21 @@ function buildResult({
   };
 }
 
-export function evaluatePatientEducationPacket(input) {
-  const ctx = input.patient_safety_context || {};
-  const prefLang = input.patient_preferred_language;
-  const allCandidateIds = (input.candidate_modules || []).flatMap(m => (m.atomic_actions || []).map(a => a.id));
+export function evaluatePatientEducationPacket(input, options = {}) {
+  const structuralFaults = new Set();
+  const safeInput = isPlainObject(input) ? input : (structuralFaults.add('MALFORMED_INPUT_PAYLOAD'), {});
+  const ctx = safeInput.patient_safety_context === undefined
+    ? {}
+    : (isPlainObject(safeInput.patient_safety_context)
+      ? safeInput.patient_safety_context
+      : (structuralFaults.add('MALFORMED_SAFETY_CONTEXT_PAYLOAD'), {}));
+  const prefLang = safeInput.patient_preferred_language;
 
-  const activeFlags = Array.isArray(input.active_red_flags) ? input.active_red_flags : [];
-  const definedFlags = Array.isArray(input.defined_red_flags_on_module) ? input.defined_red_flags_on_module : [];
+  const { validModules, allActionIds } = normalizeCandidateModules(safeInput.candidate_modules, structuralFaults);
+  const safeBlockedActionIds = [...new Set(allActionIds.filter(id => typeof id === 'string' && id.trim()))];
+
+  const activeFlags = normalizeRedFlagList(safeInput.active_red_flags, structuralFaults);
+  const definedFlags = normalizeRedFlagList(safeInput.defined_red_flags_on_module, structuralFaults);
   const activePatientIds = [...new Set(activeFlags.map(rf => rf.red_flag_id))];
   const definedModuleIds = [...new Set(definedFlags.map(rf => rf.red_flag_id))];
   const mandatorySafetyIds = [...new Set([...activePatientIds, ...definedModuleIds])];
@@ -168,13 +238,25 @@ export function evaluatePatientEducationPacket(input) {
   const activeSameDay = activeSameDayIds.length > 0;
 
   // =========================================================================
-  // GATE 0 (ABSOLUTE HIGHEST PRIORITY — UNSUPPRESSIBLE):
+  // GATE 0 (ABSOLUTE HIGHEST PRIORITY — UNSUPPRESSIBLE & EXCEPTION-ISOLATED):
   // Patient-present active emergency red flags ALWAYS trigger emergency override
-  // and emit safety_triage_output BEFORE any administrative date, locale,
-  // source_status, review_due_at, or tri-state check!
+  // and emit safety_triage_output BEFORE any administrative checks. Even if the
+  // administrative fault collector throws an unexpected exception, Gate 0 still
+  // emits emergency triage intact and records ADMINISTRATIVE_FAULT_COLLECTOR_EXCEPTION.
   // =========================================================================
   if (activeEmergency) {
-    const adminFaults = collectConcurrentAdministrativeFaults(input, ctx, prefLang, activeFlags, definedFlags);
+    let adminFaults = [...structuralFaults];
+    const collector = typeof options.adminFaultCollector === 'function'
+      ? options.adminFaultCollector
+      : collectConcurrentAdministrativeFaults;
+    try {
+      adminFaults = collector(safeInput, ctx, prefLang, activeFlags, definedFlags, validModules, structuralFaults);
+      if (!Array.isArray(adminFaults)) {
+        adminFaults = [...structuralFaults, 'ADMINISTRATIVE_FAULT_COLLECTOR_EXCEPTION'];
+      }
+    } catch {
+      adminFaults = [...new Set([...structuralFaults, 'ADMINISTRATIVE_FAULT_COLLECTOR_EXCEPTION'])];
+    }
     return buildResult({
       lifestyleEmitted: false,
       emergencyActive: true,
@@ -185,15 +267,16 @@ export function evaluatePatientEducationPacket(input) {
       definedModuleIds,
       mandatorySafetyIds,
       allowedIds: [],
-      blockedIds: [...new Set(allCandidateIds)],
+      blockedIds: safeBlockedActionIds,
       blockCodes: ['EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS', ...adminFaults],
       concurrentAdminFaults: adminFaults,
       failClosed: adminFaults.length > 0
     });
   }
 
-  // Gate 1A: Strict evaluation_date check (NO hardcoded date fallback)
-  if (!isValidIsoDate(input.evaluation_date)) {
+  // Gate 0B: Fail-closed on structural payload corruption when no active emergency exists
+  if (structuralFaults.size > 0) {
+    const sf = [...structuralFaults];
     return buildResult({
       lifestyleEmitted: false,
       emergencyActive: false,
@@ -204,13 +287,32 @@ export function evaluatePatientEducationPacket(input) {
       definedModuleIds,
       mandatorySafetyIds,
       allowedIds: [],
-      blockedIds: [...new Set(allCandidateIds)],
+      blockedIds: safeBlockedActionIds,
+      blockCodes: sf,
+      concurrentAdminFaults: sf,
+      failClosed: true
+    });
+  }
+
+  // Gate 1A: Strict evaluation_date check (NO hardcoded date fallback)
+  if (!isValidIsoDate(safeInput.evaluation_date)) {
+    return buildResult({
+      lifestyleEmitted: false,
+      emergencyActive: false,
+      sameDayActive: activeSameDay,
+      activeEmergencyIds,
+      activeSameDayIds,
+      activePatientIds,
+      definedModuleIds,
+      mandatorySafetyIds,
+      allowedIds: [],
+      blockedIds: safeBlockedActionIds,
       blockCodes: ['EVALUATION_DATE_MISSING_OR_MALFORMED'],
       concurrentAdminFaults: ['EVALUATION_DATE_MISSING_OR_MALFORMED'],
       failClosed: true
     });
   }
-  const evalDate = input.evaluation_date;
+  const evalDate = safeInput.evaluation_date;
 
   // Gate 1B: Validate active & defined red flag escalation levels
   const badFlag = [...activeFlags, ...definedFlags].find(rf => !VALID_ESCALATION_LEVELS.has(rf.escalation_level));
@@ -225,7 +327,7 @@ export function evaluatePatientEducationPacket(input) {
       definedModuleIds,
       mandatorySafetyIds,
       allowedIds: [],
-      blockedIds: [...new Set(allCandidateIds)],
+      blockedIds: safeBlockedActionIds,
       blockCodes: ['INVALID_RED_FLAG_ESCALATION_LEVEL'],
       concurrentAdminFaults: ['INVALID_RED_FLAG_ESCALATION_LEVEL'],
       failClosed: true
@@ -245,7 +347,7 @@ export function evaluatePatientEducationPacket(input) {
         definedModuleIds,
         mandatorySafetyIds,
         allowedIds: [],
-        blockedIds: [...new Set(allCandidateIds)],
+        blockedIds: safeBlockedActionIds,
         blockCodes: ['INVALID_TRISTATE_ENUM_VALUE'],
         concurrentAdminFaults: ['INVALID_TRISTATE_ENUM_VALUE'],
         failClosed: true
@@ -257,7 +359,7 @@ export function evaluatePatientEducationPacket(input) {
   const hasConflict =
     (ctx.anticoagulant_status === 'known_absent' && Boolean(ctx.active_anticoagulant_drug_id)) ||
     (ctx.insulin_or_hypoglycemia_risk_status === 'known_absent' && Boolean(ctx.active_hypoglycemic_drug_id)) ||
-    (ctx.thermal_sensation_status === 'known_intact' && Array.isArray(ctx.comorbidities) && ctx.comorbidities.some(c => /loss_of_protective_sensation|insensate/i.test(c)));
+    (ctx.thermal_sensation_status === 'known_intact' && Array.isArray(ctx.comorbidities) && ctx.comorbidities.some(c => typeof c === 'string' && /loss_of_protective_sensation|insensate/i.test(c)));
   if (hasConflict) {
     return buildResult({
       lifestyleEmitted: false,
@@ -269,7 +371,7 @@ export function evaluatePatientEducationPacket(input) {
       definedModuleIds,
       mandatorySafetyIds,
       allowedIds: [],
-      blockedIds: [...new Set(allCandidateIds)],
+      blockedIds: safeBlockedActionIds,
       blockCodes: ['CONFLICTING_SAFETY_CONTEXT_DETECTED'],
       concurrentAdminFaults: ['CONFLICTING_SAFETY_CONTEXT_DETECTED'],
       failClosed: true
@@ -278,7 +380,7 @@ export function evaluatePatientEducationPacket(input) {
 
   // Gate 2C: Duplicate atomic_action.id detection across/within candidate modules
   const seenActionIds = new Set();
-  for (const id of allCandidateIds) {
+  for (const id of allActionIds) {
     if (!id || seenActionIds.has(id)) {
       return buildResult({
         lifestyleEmitted: false,
@@ -290,7 +392,7 @@ export function evaluatePatientEducationPacket(input) {
         definedModuleIds,
         mandatorySafetyIds,
         allowedIds: [],
-        blockedIds: [...new Set(allCandidateIds)],
+        blockedIds: safeBlockedActionIds,
         blockCodes: ['DUPLICATE_ATOMIC_ACTION_ID_DETECTED'],
         concurrentAdminFaults: ['DUPLICATE_ATOMIC_ACTION_ID_DETECTED'],
         failClosed: true
@@ -304,8 +406,8 @@ export function evaluatePatientEducationPacket(input) {
   const blockCodes = new Set();
   let failClosed = false;
 
-  for (const mod of (input.candidate_modules || [])) {
-    const modActions = mod.atomic_actions || [];
+  for (const mod of validModules) {
+    const modActions = mod._safe_atomic_actions;
 
     // Gate A: Strict review_due_at ISO date validation & expiration gate
     if (!isValidIsoDate(mod.review_due_at)) {
@@ -320,15 +422,15 @@ export function evaluatePatientEducationPacket(input) {
       continue;
     }
 
-    // Gate B: Clinical approval & locale release gating for ALL languages (baseline EN/ZH/bilingual CANNOT bypass!)
-    if (!prefLang) {
+    // Gate B: Clinical approval & locale release gating for ALL languages
+    if (!prefLang || typeof prefLang !== 'string') {
       failClosed = true;
       blockCodes.add('BASELINE_LOCALE_CLINICAL_APPROVAL_REQUIRED');
       modActions.forEach(a => blocked.push(a.id));
       continue;
     }
     if (BASELINE_LOCALES.has(prefLang)) {
-      const rel = mod.locale_release_status || {};
+      const rel = isPlainObject(mod.locale_release_status) ? mod.locale_release_status : {};
       const enOk = rel.en === 'clinically_reviewed';
       const zhOk = rel['zh-Hant'] === 'clinically_reviewed';
       const baseOk = (prefLang === 'en' && enOk) || (prefLang === 'zh-Hant' && zhOk) || (prefLang === 'bilingual' && enOk && zhOk);
@@ -340,8 +442,8 @@ export function evaluatePatientEducationPacket(input) {
         continue;
       }
     } else {
-      const ov = mod.localized_overlays?.[prefLang];
-      if (!ov || ov.translation_status !== 'clinically_reviewed') {
+      const ov = isPlainObject(mod.localized_overlays) ? mod.localized_overlays[prefLang] : null;
+      if (!isPlainObject(ov) || ov.translation_status !== 'clinically_reviewed') {
         failClosed = true;
         blockCodes.add('LOCALE_OVERLAY_UNREVIEWED_BLOCKED');
         modActions.forEach(a => blocked.push(a.id));
@@ -350,7 +452,6 @@ export function evaluatePatientEducationPacket(input) {
     }
 
     for (const act of modActions) {
-      // Gate C: Explicit APPROVED_SOURCE_STATUS_ALLOWLIST + clinician_approved module gate
       if (act.source_status === 'SOURCE_PENDING') {
         blockCodes.add('SOURCE_PENDING_AUTO_SELECTION_BLOCKED');
         blockCodes.add('SOURCE_STATUS_NOT_IN_ALLOWLIST');
@@ -369,23 +470,17 @@ export function evaluatePatientEducationPacket(input) {
         blocked.push(act.id);
         continue;
       }
-
-      // Gate D: Thermal sensation contraindication
       if (act.requires_intact_thermal_sensation && ctx.thermal_sensation_status !== 'known_intact') {
         blockCodes.add('CONTRAINDICATED_REDUCED_THERMAL_SENSATION_BURN_HAZARD');
         blocked.push(act.id);
         continue;
       }
-
-      // Gate E: Insulin nocturnal hypoglycemia constraint
       if (act.requires_insulin_prescriber_clearance && ctx.insulin_or_hypoglycemia_risk_status === 'known_present' && !ctx.prescriber_confirmed_evening_meal_cutoff) {
         blockCodes.add('COMORBIDITY_CONSTRAINT_INSULIN_NOCTURNAL_HYPOGLYCEMIA_PENDING_PRESCRIBER_REVIEW');
         blocked.push(act.id);
         continue;
       }
-
-      // Gate F: Tri-state required known-safety fields fail-closed rule
-      const reqFields = act.requires_known_safety_fields || [];
+      const reqFields = Array.isArray(act.requires_known_safety_fields) ? act.requires_known_safety_fields : [];
       const unknownOrIncomplete = reqFields.some(f => {
         const v = ctx[f];
         if (!v || v === 'unknown') return true;
@@ -403,7 +498,7 @@ export function evaluatePatientEducationPacket(input) {
     }
   }
 
-  // Gate G: HARD OUTPUT BLOCK when >3 atomic lifestyle actions (NEVER emit >3 actions!)
+  // Gate G: HARD OUTPUT BLOCK when >3 atomic lifestyle actions
   const verifiedBeforeCap = eligible.length;
   if (eligible.length > 3) {
     blockCodes.add('ATOMIC_ACTION_CAP_EXCEEDED');
@@ -444,7 +539,7 @@ export function evaluatePatientEducationPacket(input) {
 }
 
 export function evaluateFollowUpRecord(fu) {
-  const sig = fu?.adverse_events_and_safety_signals || {};
+  const sig = isPlainObject(fu?.adverse_events_and_safety_signals) ? fu.adverse_events_and_safety_signals : {};
   const aeStatus = sig.adverse_event_present;
   const sev = sig.severity;
   const affected = Array.isArray(sig.affected_atomic_action_ids) ? sig.affected_atomic_action_ids : [];
@@ -497,13 +592,14 @@ export function evaluateFollowUpRecord(fu) {
 }
 
 // =========================================================================
-// 1. Execute all 25 Synthetic Non-PHI Scenarios (14 Rev 3 + 8 Rev 4 + 3 Rev 5)
+// 1. Execute all 30 Synthetic Non-PHI Scenarios
+//    (14 Rev 3 + 8 Rev 4 + 3 Rev 5 + 5 Rev 6 malformed/exception controls)
 // =========================================================================
 const errors = [];
 function check(cond, msg) { if (!cond) errors.push(msg); }
 
 const suite = contract.synthetic_acceptance_tests_non_phi;
-check(suite.total_scenarios === 25 && suite.scenarios.length === 25, `Expected 25 scenarios, got ${suite.scenarios.length}`);
+check(suite.total_scenarios === 30 && suite.scenarios.length === 30, `Expected 30 scenarios, got ${suite.scenarios.length}`);
 
 let passed = 0;
 const summaryRows = [];
@@ -513,7 +609,7 @@ for (const sc of suite.scenarios) {
   let detail = '';
 
   if (sc.input?.patient_code) {
-    check(/^SYN_\d+[A-Z]?$/.test(sc.input.patient_code), `${sc.test_id}: synthetic patient_code must match ^SYN_\d+[A-Z]?$`);
+    check(/^SYN_\d+[A-Z]?$/.test(sc.input.patient_code), `${sc.test_id}: synthetic patient_code must match ^SYN_\\d+[A-Z]?$`);
   }
 
   if (sc.test_id === 'SYN_AT_10') {
@@ -550,13 +646,17 @@ for (const sc of suite.scenarios) {
     }
     detail = `autoReissueBlocked=${res.auto_reissue_blocked}, failClosed=${res.fail_closed_triggered}, disp=${res.required_action_disposition}`;
   } else {
-    const res = evaluatePatientEducationPacket(sc.input);
+    const evalOpts = sc.simulate_admin_fault_collector_throw
+      ? { adminFaultCollector: () => { throw new Error('Simulated administrative fault collector runtime crash'); } }
+      : {};
+    const res = evaluatePatientEducationPacket(sc.input, evalOpts);
     const exp = sc.expected_outcome;
     ok = true;
     if (typeof exp.packet_output_emitted === 'boolean') ok = ok && res.packet_output_emitted === exp.packet_output_emitted;
     if (typeof exp.lifestyle_packet_emitted === 'boolean') ok = ok && res.lifestyle_packet_output.emitted === exp.lifestyle_packet_emitted;
     if (typeof exp.safety_triage_emitted === 'boolean') ok = ok && res.safety_triage_output.emitted === exp.safety_triage_emitted;
     if (typeof exp.safety_triage_tier === 'string') ok = ok && res.safety_triage_output.escalation_tier === exp.safety_triage_tier;
+    if (typeof exp.suppressed_by_administrative_fault === 'boolean') ok = ok && res.safety_triage_output.suppressed_by_administrative_fault === exp.suppressed_by_administrative_fault;
     if (typeof exp.emergency_override_active === 'boolean') ok = ok && res.emergency_override_active === exp.emergency_override_active;
     if (typeof exp.same_day_escalation_active === 'boolean') ok = ok && res.same_day_escalation_active === exp.same_day_escalation_active;
     if (Array.isArray(exp.allowed_atomic_action_ids)) ok = ok && JSON.stringify(res.allowed_atomic_action_ids) === JSON.stringify(exp.allowed_atomic_action_ids);
@@ -647,10 +747,29 @@ walkLang(gov, 'gov');
 walkLang(topics, 'topics');
 walkLang(contract, 'contract');
 
-console.log('=== AcuTing OS Package 08 Rev 5 Hardened Synthetic Acceptance Harness ===');
-console.log(`Synthetic scenarios passed: ${passed}/${suite.scenarios.length} (14 Rev 3 + 8 Rev 4 + 3 Rev 5 emergency-priority compound controls)`);
+// 5. Manifest Synchronization Audit (version, counts, bytes, SHA-256)
+function fileDigest(relPath) {
+  const buf = fs.readFileSync(path.join(REPO_ROOT, relPath));
+  return { bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex') };
+}
+check(manifest.schema_version === 'p08_master_manifest_v6', `Manifest schema_version mismatch: ${manifest.schema_version}`);
+check(manifest.revision === 'rev6_malformed_payload_and_admin_fault_isolation', `Manifest revision mismatch: ${manifest.revision}`);
+check(manifest.task_d_synthetic_acceptance_results?.total_scenarios === suite.scenarios.length, `Manifest test count mismatch: ${manifest.task_d_synthetic_acceptance_results?.total_scenarios} vs ${suite.scenarios.length}`);
+check(manifest.deliverables?.[2]?.metrics?.synthetic_non_phi_acceptance_tests_total === suite.scenarios.length, 'Manifest deliverable[2] test count mismatch');
+for (const d of (manifest.deliverables || [])) {
+  const actual = fileDigest(d.file);
+  check(d.bytes === actual.bytes && d.sha256 === actual.sha256, `Manifest hash/bytes drift for ${d.file}`);
+}
+if (manifest.reproducible_test_harness?.file) {
+  const actualH = fileDigest(manifest.reproducible_test_harness.file);
+  check(manifest.reproducible_test_harness.bytes === actualH.bytes && manifest.reproducible_test_harness.sha256 === actualH.sha256, 'Manifest harness hash/bytes drift');
+}
+
+console.log('=== AcuTing OS Package 08 Rev 6 Hardened Synthetic Acceptance Harness ===');
+console.log(`Synthetic scenarios passed: ${passed}/${suite.scenarios.length} (14 Rev 3 + 8 Rev 4 + 3 Rev 5 + 5 Rev 6 malformed/exception controls)`);
 summaryRows.forEach(r => console.log(r));
 console.log(`Broken canonical IDs: ${brokenIds} | EN with CJK: ${enWithCjk} | ZH without CJK: ${zhNoCjk}`);
+console.log('Manifest hash/version/count sync check: EXECUTED');
 console.log('REAL_UI_AND_AVS_RENDERER_VERIFICATION: UNMEASURED (pre-written SYN_AT_10 fixtures verify schema/bilingual hygiene only; no live UI/AVS renderer executed)');
 console.log(`Total assertion errors: ${errors.length}`);
 if (errors.length) {
