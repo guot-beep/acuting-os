@@ -1,0 +1,54 @@
+{
+  "package": "package12_taxonomy_reconciliation",
+  "title": "P12 Batch 5/6 Prerequisite Taxonomy Reconciliation & Sandboxed Integration Simulation",
+  "status": "draft_REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "created_at": "2026-12-18",
+  "baseline_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "branch": "antigravity/p12-taxonomy-reconciliation-20261217",
+  "contract": "acuting-knowledge-patch-v1",
+  "reconciliation_counts": {
+    "batch5_raw_taxonomy_items": 47,
+    "batch6_raw_taxonomy_items": 33,
+    "overlapping_ids_with_field_differences": 10,
+    "reconciled_unique_taxonomy_items": 70,
+    "by_collection": {
+      "drug_systems": 3,
+      "drug_targets": 31,
+      "drug_classes": 36
+    }
+  },
+  "corrected_prior_round_delivery_statistics": {
+    "note": "Corrected per SOL independent verification (2026-12-17): explicitly separates the 1,275 items without B5/B6 drug taxonomy prerequisite dependency from the 55 B5/B6 drug items with prerequisite dependency.",
+    "total_patch_files_prior_round": 12,
+    "total_raw_patch_items_prior_round": 1330,
+    "items_without_b5_b6_drug_prerequisite_dependency": 1275,
+    "items_with_b5_b6_drug_prerequisite_dependency": 55,
+    "per_patch_breakdown": {
+      "package17/batch2_main": 120,
+      "package17/batch2_urgent_safety": 13,
+      "package17/batch3": 110,
+      "package12/batch4_drugs": 28,
+      "package12/batch5_taxonomy_raw": 47,
+      "package12/batch6_taxonomy_raw": 33,
+      "package13/batch2": 232,
+      "package13/batch3": 226,
+      "package14/batch2": 315,
+      "package18/batch1": 151,
+      "package12/batch5_drugs_prereq_dep": 28,
+      "package12/batch6_drugs_prereq_dep": 27
+    }
+  },
+  "apply_sequence_replacing_separate_b5_b6_tax_patches": [
+    "1. data/staging/package12_taxonomy_reconciliation/p12_b5_b6_taxonomy_reconciled.patch.json (70 unique reconciled items, 0 blocked)",
+    "2. data/staging/package12_batch5/p12_batch5_28_drugs.patch.json (28 drugs, 0 blocked post-step-1)",
+    "3. data/staging/package12_batch6/p12_batch6_27_drugs.patch.json (27 drugs, 0 blocked post-step-1)"
+  ],
+  "sandbox_simulation_command": "node data/staging/package12_taxonomy_reconciliation/run_sandbox_integration_simulation.mjs",
+  "files": [
+    "data/staging/package12_taxonomy_reconciliation/p12_b5_b6_taxonomy_reconciled.patch.json",
+    "data/staging/package12_taxonomy_reconciliation/taxonomy_conflict_resolution_ledger_10.json",
+    "data/staging/package12_taxonomy_reconciliation/run_sandbox_integration_simulation.mjs",
+    "data/staging/package12_taxonomy_reconciliation/master_manifest.json"
+  ]
+}

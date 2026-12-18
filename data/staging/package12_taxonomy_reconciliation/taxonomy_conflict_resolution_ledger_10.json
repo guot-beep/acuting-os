@@ -1,0 +1,368 @@
+{
+  "package": "package12_taxonomy_reconciliation",
+  "status": "draft_REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "created_at": "2026-12-18",
+  "b5_prerequisite_items": 47,
+  "b6_prerequisite_items": 33,
+  "overlapping_ids_audited": 10,
+  "reconciled_unique_taxonomy_items": 70,
+  "policy": "ZERO blind existing-ID skip; every overlapping ID reconciled field-by-field against canonical drug_systems/drug_targets/drug_classes schemas and clinical semantics.",
+  "conflicts": [
+    {
+      "id": "drugsystem.infectious_disease",
+      "collection": "drug_systems",
+      "batch5_record": {
+        "id": "drugsystem.infectious_disease",
+        "name_en": "Infectious Disease and Antimicrobials",
+        "name_zh": "感染科與抗微生物用藥",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugsystem.infectious_disease",
+        "name_en": "Infectious Disease & Antimicrobials",
+        "name_zh": "感染科與抗微生物藥物",
+        "description_en": "Infectious Disease & Antimicrobials pharmacology system category.",
+        "description_zh": "感染科與抗微生物藥物系統分類。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "name_en",
+        "name_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugsystem.infectious_disease",
+        "name_en": "Infectious Disease and Antimicrobials",
+        "name_zh": "感染科與抗微生物用藥",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "Canonical drug_systems.json uses \"and\" (e.g., \"Cardiovascular and Renal\") and omits description_en/zh. Unified name_en to \"Infectious Disease and Antimicrobials\" and name_zh to \"感染科與抗微生物用藥\" matching canonical drug_systems.json schema.",
+      "resolution_rationale_zh": "比對 canonical drug_systems.json 格式採用 \"and\" 連接（如 Cardiovascular and Renal）且不含 description_en/zh；統一中英文名稱並對齊正典欄位。"
+    },
+    {
+      "id": "drugtarget.histamine_h1_peripheral",
+      "collection": "drug_targets",
+      "batch5_record": {
+        "id": "drugtarget.histamine_h1_peripheral",
+        "name_en": "Peripheral Histamine H1 Receptor",
+        "name_zh": "周邊組織胺 H1 受體",
+        "location_en": "Peripheral vascular endothelium, airway, and skin",
+        "location_zh": "周邊血管內皮、氣道與皮膚",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugtarget.histamine_h1_peripheral",
+        "name_en": "Peripheral Histamine H1 Receptor",
+        "name_zh": "周邊組織胺第一型（H1）受體",
+        "description_en": "Pharmacologic molecular target: Peripheral Histamine H1 Receptor.",
+        "description_zh": "藥理分子靶點：周邊組織胺第一型（H1）受體。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "location_en",
+        "location_zh",
+        "name_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugtarget.histamine_h1_peripheral",
+        "name_en": "Peripheral Histamine H1 Receptor",
+        "name_zh": "周邊組織胺第一型（H1）受體",
+        "location_en": "Peripheral vascular endothelium, airway smooth muscle, sensory nerves, and skin",
+        "location_zh": "周邊血管內皮、氣道平滑肌、感覺神經與皮膚",
+        "description_en": "G-protein-coupled peripheral histamine H1 receptor mediating allergic vasodilation, pruritus, sneezing, and urticaria.",
+        "description_zh": "G 蛋白偶聯周邊組織胺 H1 受體，介導過敏性血管擴張、搔癢、噴嚏與蕁麻疹反應。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "Both share identical name_en. B5 had concise \"周邊組織胺 H1 受體\" + tissue location_en/location_zh; B6 had \"周邊組織胺第一型（H1）受體\" + generic description. Reconciled to explicit \"周邊組織胺第一型（H1）受體\", preserved B5 tissue location, and added clinical H1 receptor description.",
+      "resolution_rationale_zh": "英文名一致；中文採明確「周邊組織胺第一型（H1）受體」，保留 B5 組織定位（周邊血管內皮、氣道與皮膚）並補齊藥理說明。"
+    },
+    {
+      "id": "drugtarget.pancreatic_katp_channel",
+      "collection": "drug_targets",
+      "batch5_record": {
+        "id": "drugtarget.pancreatic_katp_channel",
+        "name_en": "Pancreatic Beta-Cell KATP Channel (SUR1)",
+        "name_zh": "胰臟貝他細胞 ATP 敏感鉀通道（SUR1）",
+        "location_en": "Pancreatic islet beta cells",
+        "location_zh": "胰島貝他細胞膜",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugtarget.pancreatic_katp_channel",
+        "name_en": "Pancreatic Beta-Cell ATP-Sensitive Potassium Channel (SUR1/KATP)",
+        "name_zh": "胰臟貝他細胞 ATP 敏感鉀離子通道",
+        "description_en": "Pharmacologic molecular target: Pancreatic Beta-Cell ATP-Sensitive Potassium Channel (SUR1/KATP).",
+        "description_zh": "藥理分子靶點：胰臟貝他細胞 ATP 敏感鉀離子通道。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "location_en",
+        "location_zh",
+        "name_en",
+        "name_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugtarget.pancreatic_katp_channel",
+        "name_en": "Pancreatic Beta-Cell ATP-Sensitive Potassium Channel (SUR1/KATP)",
+        "name_zh": "胰臟貝他細胞 ATP 敏感鉀離子通道（SUR1/KATP）",
+        "location_en": "Pancreatic islet beta-cell plasma membrane",
+        "location_zh": "胰島貝他細胞膜",
+        "description_en": "Sulfonylurea receptor 1 (SUR1)-coupled KATP channel regulating beta-cell depolarization and glucose-independent insulin exocytosis.",
+        "description_zh": "與磺醯脲受體 SUR1 偶聯之 ATP 敏感鉀離子通道，調控貝他細胞去極化與胰島素釋放。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "B6 provided the full spelled-out biochemical name (\"ATP-Sensitive Potassium Channel (SUR1/KATP)\"), while B5 provided the SUR1 abbreviation in ZH plus anatomic location_en/location_zh. Merged full bilingual name (keeping SUR1/KATP in both EN and ZH), preserved location_en/location_zh, and added clinical mechanism description.",
+      "resolution_rationale_zh": "B6 英文全稱較完整（ATP-Sensitive Potassium Channel），B5 保留中文 SUR1 標示與解剖位置 location_en/zh；整併完整雙語名稱並保留細胞膜位置與機轉說明。"
+    },
+    {
+      "id": "drugtarget.penicillin_binding_proteins",
+      "collection": "drug_targets",
+      "batch5_record": {
+        "id": "drugtarget.penicillin_binding_proteins",
+        "name_en": "Bacterial Penicillin-Binding Proteins (PBPs)",
+        "name_zh": "細菌青黴素結合蛋白（PBPs）",
+        "location_en": "Bacterial cell-wall peptidoglycan layer",
+        "location_zh": "細菌細胞壁肽聚醣層",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugtarget.penicillin_binding_proteins",
+        "name_en": "Bacterial Penicillin-Binding Proteins (PBPs)",
+        "name_zh": "細菌青黴素結合蛋白（PBPs）",
+        "description_en": "Pharmacologic molecular target: Bacterial Penicillin-Binding Proteins (PBPs).",
+        "description_zh": "藥理分子靶點：細菌青黴素結合蛋白（PBPs）。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "location_en",
+        "location_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugtarget.penicillin_binding_proteins",
+        "name_en": "Bacterial Penicillin-Binding Proteins (PBPs)",
+        "name_zh": "細菌青黴素結合蛋白（PBPs）",
+        "location_en": "Bacterial cell-wall peptidoglycan layer",
+        "location_zh": "細菌細胞壁肽聚醣層",
+        "description_en": "Transpeptidase enzymes catalyzing peptidoglycan cross-linking in bacterial cell walls; inhibited by beta-lactam antibiotics.",
+        "description_zh": "催化細菌細胞壁肽聚醣交聯之轉肽酶，為乙內醯胺類抗生素之殺菌作用靶點。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "Both B5 and B6 share identical name_en/name_zh. B5 provided canonical anatomic location_en/location_zh (\"Bacterial cell-wall peptidoglycan layer\"), whereas B6 provided description_en/description_zh. Canonical drug_targets.json supports both field pairs; merged both without losing anatomic location.",
+      "resolution_rationale_zh": "B5 與 B6 中英文名稱一致；B5 提供 canonical 解剖位置欄位 location_en/zh，B6 提供 description_en/zh；canonical drug_targets.json 同時支援兩組欄位，完整合併保留。"
+    },
+    {
+      "id": "drugtarget.viral_dna_polymerase",
+      "collection": "drug_targets",
+      "batch5_record": {
+        "id": "drugtarget.viral_dna_polymerase",
+        "name_en": "Herpesvirus DNA Polymerase",
+        "name_zh": "皰疹病毒 DNA 聚合酶",
+        "location_en": "Herpesvirus-infected host cells",
+        "location_zh": "受皰疹病毒感染之宿主細胞",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugtarget.viral_dna_polymerase",
+        "name_en": "Herpesvirus DNA Polymerase",
+        "name_zh": "皰疹病毒 DNA 聚合酶",
+        "description_en": "Pharmacologic molecular target: Herpesvirus DNA Polymerase.",
+        "description_zh": "藥理分子靶點：皰疹病毒 DNA 聚合酶。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "location_en",
+        "location_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugtarget.viral_dna_polymerase",
+        "name_en": "Herpesvirus DNA Polymerase",
+        "name_zh": "皰疹病毒 DNA 聚合酶",
+        "location_en": "Herpesvirus-infected host cells",
+        "location_zh": "受皰疹病毒感染之宿主細胞",
+        "description_en": "Herpesvirus-encoded DNA polymerase competitively inhibited by phosphorylated nucleoside analogs (acyclovir/valacyclovir), causing viral DNA chain termination.",
+        "description_zh": "皰疹病毒編碼之 DNA 聚合酶，受磷酸化核苷類似物（阿昔洛韋／伐昔洛韋）競爭性抑制並終止病毒 DNA 鏈延伸。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "Both B5 and B6 share identical name_en/name_zh. Preserved B5 cellular location_en/location_zh (\"Herpesvirus-infected host cells\") and merged precise clinical description_en/description_zh.",
+      "resolution_rationale_zh": "B5 與 B6 名稱一致；保留 B5 細胞位置 location_en/zh 並整併具藥理機轉意義之 description_en/zh。"
+    },
+    {
+      "id": "drugclass.cephalosporins",
+      "collection": "drug_classes",
+      "batch5_record": {
+        "id": "drugclass.cephalosporins",
+        "name_en": "Cephalosporin Antibiotics",
+        "name_zh": "頭孢菌素類抗生素",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugclass.cephalosporins",
+        "name_en": "Cephalosporins",
+        "name_zh": "頭孢菌素類抗生素",
+        "description_en": "Pharmacologic drug class: Cephalosporins.",
+        "description_zh": "藥理藥物分類：頭孢菌素類抗生素。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "name_en"
+      ],
+      "reconciled_record": {
+        "id": "drugclass.cephalosporins",
+        "name_en": "Cephalosporins",
+        "name_zh": "頭孢菌素類抗生素",
+        "mechanism_overview_en": "Beta-lactam bactericidal antibiotics inhibiting bacterial cell-wall PBP cross-linking with generation-dependent Gram-positive and Gram-negative spectrum.",
+        "mechanism_overview_zh": "乙內醯胺類殺菌抗生素，抑制細菌細胞壁青黴素結合蛋白交聯，抗菌譜隨世代演進擴展。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "B5 used \"Cephalosporin Antibiotics\" vs B6 concise \"Cephalosporins\" (matching canonical class naming like \"Statins\", \"Biguanides\"); both shared identical name_zh \"頭孢菌素類抗生素\". Adopted concise canonical name_en + canonical mechanism_overview_en/zh.",
+      "resolution_rationale_zh": "中文名一致；英文採對齊 canonical 慣例之精簡名稱 Cephalosporins，並改用正典 mechanism_overview_en/zh。"
+    },
+    {
+      "id": "drugclass.dopamine_agonists",
+      "collection": "drug_classes",
+      "batch5_record": {
+        "id": "drugclass.dopamine_agonists",
+        "name_en": "Non-Ergot Dopamine Agonists",
+        "name_zh": "非麥角類多巴胺致效劑",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugclass.dopamine_agonists",
+        "name_en": "Non-Ergot Dopamine Agonists",
+        "name_zh": "非麥角類多巴胺受體促效劑",
+        "description_en": "Pharmacologic drug class: Non-Ergot Dopamine Agonists.",
+        "description_zh": "藥理藥物分類：非麥角類多巴胺受體促效劑。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "name_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugclass.dopamine_agonists",
+        "name_en": "Non-Ergot Dopamine Agonists",
+        "name_zh": "非麥角類多巴胺受體促效劑",
+        "mechanism_overview_en": "Directly stimulate postsynaptic striatal dopamine D2/D3 receptors without ergot-associated cardiac valve fibrosis; carry impulse-control, sudden sleep attack, and RLS augmentation risks.",
+        "mechanism_overview_zh": "直接活化紋狀體突觸後多巴胺 D2／D3 受體（無麥角類心臟瓣膜纖維化風險），惟具衝動控制障礙、突發嗜睡與不寧腿反跳惡化風險。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "B5 used Taiwan-style \"致效劑\" vs B6 \"受體促效劑\" + non-canonical description_en/zh on drug_classes.json. Reconciled name_zh to \"非麥角類多巴胺受體促效劑\" (consistent with project-wide 促效劑 terminology) and aligned fields to canonical drug_classes.json (mechanism_overview_en/zh).",
+      "resolution_rationale_zh": "統一「致效劑／受體促效劑」譯名為全庫一致之「非麥角類多巴胺受體促效劑」，並移除 drug_classes.json 非正典之 description 欄位，改用正典 mechanism_overview_en/zh。"
+    },
+    {
+      "id": "drugclass.nucleoside_antivirals",
+      "collection": "drug_classes",
+      "batch5_record": {
+        "id": "drugclass.nucleoside_antivirals",
+        "name_en": "Anti-Herpesvirus Nucleoside Analogs",
+        "name_zh": "抗皰疹病毒核苷類似物",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugclass.nucleoside_antivirals",
+        "name_en": "Nucleoside Analog Antivirals",
+        "name_zh": "核苷類似物抗病毒藥",
+        "description_en": "Pharmacologic drug class: Nucleoside Analog Antivirals.",
+        "description_zh": "藥理藥物分類：核苷類似物抗病毒藥。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "name_en",
+        "name_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugclass.nucleoside_antivirals",
+        "name_en": "Anti-Herpesvirus Nucleoside Analogs",
+        "name_zh": "抗皰疹病毒核苷類似物",
+        "mechanism_overview_en": "Selectively phosphorylated by herpesvirus thymidine kinase to inhibit viral DNA polymerase and terminate HSV/VZV DNA chain elongation; require hydration and renal dose adjustment.",
+        "mechanism_overview_zh": "經皰疹病毒胸苷激酶選擇性磷酸化並抑制病毒 DNA 聚合酶終止鏈延伸，使用須充足飲水並依腎功能減量。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "SEMANTIC PRECISION: B5 used \"Anti-Herpesvirus Nucleoside Analogs\" (specifically distinguishing acyclovir/valacyclovir from antiretroviral HIV NRTIs), whereas B6 used overly broad \"Nucleoside Analog Antivirals\". Selected B5 clinically precise naming + canonical mechanism_overview_en/zh.",
+      "resolution_rationale_zh": "語意精確度裁定：阿昔洛韋與伐昔洛韋專屬於抗皰疹病毒核苷類似物（不同於抗愛滋反轉錄病毒 NRTIs），故採 B5 更精確之臨床分類名稱並對齊 canonical 欄位。"
+    },
+    {
+      "id": "drugclass.second_gen_antihistamines",
+      "collection": "drug_classes",
+      "batch5_record": {
+        "id": "drugclass.second_gen_antihistamines",
+        "name_en": "Second-Generation H1 Antihistamines",
+        "name_zh": "第二代 H1 抗組織胺",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugclass.second_gen_antihistamines",
+        "name_en": "Second-Generation Non-Sedating Antihistamines",
+        "name_zh": "第二代非嗜睡抗組織胺",
+        "description_en": "Pharmacologic drug class: Second-Generation Non-Sedating Antihistamines.",
+        "description_zh": "藥理藥物分類：第二代非嗜睡抗組織胺。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "name_en",
+        "name_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugclass.second_gen_antihistamines",
+        "name_en": "Second-Generation H1 Antihistamines",
+        "name_zh": "第二代 H1 抗組織胺",
+        "mechanism_overview_en": "Selective peripheral H1-receptor inverse agonists with markedly lower CNS penetration and anticholinergic burden than first-generation agents (fexofenadine/loratadine minimally sedating; cetirizine may cause mild drowsiness).",
+        "mechanism_overview_zh": "選擇性周邊 H1 受體反促效劑，中樞嗜睡與抗膽鹼負荷顯著低於第一代（非索非那定／氯雷他定幾乎不嗜睡；西替利嗪偶有輕度嗜睡）。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "CRITICAL CLINICAL SEMANTIC CORRECTION: B6 labeled the class \"Second-Generation Non-Sedating Antihistamines\", which overstates cetirizine (in P12 Batch 5, causes mild drowsiness in ~10-14% of patients). Adopted B5 clinically accurate name \"Second-Generation H1 Antihistamines\" / \"第二代 H1 抗組織胺\" and explicitly distinguished minimal-sedation (loratadine/fexofenadine) vs mild-sedation (cetirizine) in mechanism_overview.",
+      "resolution_rationale_zh": "關鍵臨床語意修正：B6 標示「非嗜睡」對 B5 內之西替利嗪（cetirizine，約 10–14% 具輕度嗜睡）過度斷言；採 B5 準確名稱「第二代 H1 抗組織胺」，並於機轉說明區分幾乎不嗜睡（fexofenadine／loratadine）與輕度嗜睡（cetirizine）。"
+    },
+    {
+      "id": "drugclass.sulfonylureas",
+      "collection": "drug_classes",
+      "batch5_record": {
+        "id": "drugclass.sulfonylureas",
+        "name_en": "Sulfonylurea Insulin Secretagogues",
+        "name_zh": "磺醯脲類降糖藥",
+        "review_status": "draft"
+      },
+      "batch6_record": {
+        "id": "drugclass.sulfonylureas",
+        "name_en": "Sulfonylureas",
+        "name_zh": "磺醯脲類降血糖藥",
+        "description_en": "Pharmacologic drug class: Sulfonylureas.",
+        "description_zh": "藥理藥物分類：磺醯脲類降血糖藥。",
+        "review_status": "draft"
+      },
+      "differing_fields": [
+        "description_en",
+        "description_zh",
+        "name_en",
+        "name_zh"
+      ],
+      "reconciled_record": {
+        "id": "drugclass.sulfonylureas",
+        "name_en": "Sulfonylureas",
+        "name_zh": "磺醯脲類降血糖藥",
+        "mechanism_overview_en": "Close pancreatic beta-cell SUR1/KATP channels to stimulate glucose-independent insulin release; carry significant hypoglycemia and weight-gain risk (especially glyburide in older adults).",
+        "mechanism_overview_zh": "關閉胰臟貝他細胞 SUR1／KATP 通道促進非血糖依賴型胰島素分泌，具顯著低血糖與體重上升風險（高齡避免格列本脲）。",
+        "review_status": "draft"
+      },
+      "resolution_rationale_en": "B5 used \"Sulfonylurea Insulin Secretagogues\" / \"磺醯脲類降糖藥\" vs B6 \"Sulfonylureas\" / \"磺醯脲類降血糖藥\". Adopted canonical concise EN \"Sulfonylureas\" + explicit ZH \"磺醯脲類降血糖藥\" with insulin-secretagogue mechanism in mechanism_overview_en/zh.",
+      "resolution_rationale_zh": "英文採精簡正典分類名 Sulfonylureas，中文採完整「磺醯脲類降血糖藥」，並將胰島素促泌機轉與嚴重低血糖警訊納入正典 mechanism_overview_en/zh。"
+    }
+  ]
+}
