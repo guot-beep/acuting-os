@@ -1,0 +1,4440 @@
+{
+  "package": "package18_batch2",
+  "batch": "batch2",
+  "status": "draft_REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "association_is_not_diagnosis_policy": "STRICT_ENFORCED",
+  "total_chains": 27,
+  "chains": [
+    {
+      "symptom_id": "sym.tenesmus",
+      "name_en": "Tenesmus",
+      "name_zh": "里急後重",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "Bloody/mucoid stool, fever, abdominal pain, dehydration — most red flags hang off this question"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Contaminated food, travel history, antibiotic use, history of inflammatory bowel disease"
+        },
+        {
+          "dimension": "Relief",
+          "why": "Whether the dragging sensation fully resolves after defecation or persists"
+        },
+        {
+          "dimension": "Course",
+          "why": "Acute (usually infectious dysentery) versus chronic recurrent (needs IBD or malignancy worked up) point toward different management"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Check vital signs and abdominal tenderness/guarding; refer for medical digital rectal exam (mass, focal tenderness, blood) and perianal inspection (fistula, abscess, hemorrhoids)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Acute febrile/bloody tenesmus requires stool bacterial culture, O&P, and C. difficile toxin if recent antibiotics; persistent tenesmus (>2 wks), weight loss, anemia, or age >=45 mandates colonoscopy to rule out rectal neoplasm or ulcerative proctitis!"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "膿血便、發熱、腹痛、脫水——紅旗都掛在這一問"
+        },
+        {
+          "dimension": "誘因",
+          "why": "飲食不潔、旅遊史、抗生素使用史、發炎性腸道疾病病史"
+        },
+        {
+          "dimension": "緩解",
+          "why": "排便後墜脹感是否完全緩解或持續存在"
+        },
+        {
+          "dimension": "病程",
+          "why": "急性（多屬感染性痢疾）與慢性反覆（需查發炎性腸道疾病或腫瘤）處置方向不同"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "檢查生命徵象、腹部壓痛／反彈痛，並轉介西醫評估直腸指診（腫塊、壓痛、直腸血便）與肛周檢視（瘻管、膿瘍、痔瘡）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "急性伴發燒血便須檢驗糞便細菌培養、寄生蟲及近期抗生素史之 C. diff 毒素；持續裏急後重逾 2 週或伴體重減輕、貧血、50 歲以上者必須安排大腸鏡排除直腸腫瘤或潰瘍性直腸炎！"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.ulcerative_colitis",
+        "cond.crohn_disease",
+        "cond.hemorrhoids",
+        "cond.ibs"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Stool culture / O&P / C. difficile toxin if acute or post-antibiotic",
+        "CBC, CRP, fecal calprotectin",
+        "Colonoscopy / flexible sigmoidoscopy for persistent tenesmus, rectal bleeding, weight loss, or age >=45"
+      ],
+      "red_flags_en": [
+        "Tenesmus with bloody stool and fever → medical evaluation to rule out infectious dysentery or inflammatory bowel disease",
+        "Tenesmus with severe abdominal pain or signs of dehydration → urgent treatment needed",
+        "Tenesmus persisting more than a few weeks → further workup to rule out malignancy"
+      ],
+      "red_flags_zh": [
+        "里急後重合併血便、發熱 → 需醫療評估排除感染性痢疾或發炎性腸道疾病",
+        "里急後重合併嚴重腹痛或脫水徵象 → 需緊急處置",
+        "持續數週以上的里急後重 → 需進一步檢查排除腫瘤"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Marked tenesmus, mucoid/bloody stool, burning at the anus",
+          "points_to": [
+            "pattern.large_intestine_damp_heat"
+          ],
+          "distinguishing": "Pronounced tenesmus, mucus and blood in the stool, burning sensation at the anus, with fever and thirst"
+        },
+        {
+          "variant": "Recurring tenesmus, fatigue, dragging sensation",
+          "points_to": [
+            "pattern.spleen_qi_sinking"
+          ],
+          "distinguishing": "Persistent recurring tenesmus, frequent small-volume stools, with fatigue and a pronounced dragging sensation at the anus — chronic illness depleting the righteous Qi"
+        },
+        {
+          "variant": "Rectal urgency with incomplete evacuation, bloating, flatulence worse under stress",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "Liver Qi stagnation affecting bowel motility without purulent bloody stools"
+        },
+        {
+          "variant": "Chronic tenesmus with pale mucoid stools, cold abdominal pain eased by warmth",
+          "points_to": [
+            "pattern.cold_damp_encumbering_spleen"
+          ],
+          "distinguishing": "Cold-Damp pattern with pale mucus and white greasy tongue coating"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "里急後重，便下粘凍膿血，肛門灼熱",
+          "points_to": [
+            "pattern.large_intestine_damp_heat"
+          ],
+          "distinguishing": "里急後重明顯，大便粘凍夾膿血，肛門灼熱，兼發熱口渴"
+        },
+        {
+          "variant": "里急後重反覆，倦怠氣墜",
+          "points_to": [
+            "pattern.spleen_qi_sinking"
+          ],
+          "distinguishing": "里急後重反覆纏綿，便次頻但每次量少，兼倦怠乏力、肛門墜脹感明顯，久病傷正"
+        },
+        {
+          "variant": "裏急後重伴排便困難、腹脹矢氣多、情緒壓力加重",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "肝氣乘脾腸道氣滯不暢，大便未必膿血臭穢"
+        },
+        {
+          "variant": "裏急後重日久伴白凍黏液、腹部冷痛、畏寒肢冷",
+          "points_to": [
+            "pattern.cold_damp_encumbering_spleen"
+          ],
+          "distinguishing": "寒濕痢或虛寒下痢見白多赤少、喜溫喜按、苔白膩"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.urinary_urgency",
+      "name_en": "Urinary urgency",
+      "name_zh": "尿急",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "Burning pain on urination, fever, flank pain, hematuria — red flags and infection point mostly hang off this question"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Prominent nocturia versus mostly daytime urgency implicate different mechanisms"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Caffeine, fluid intake, pregnancy, menopause, habit of holding urine"
+        },
+        {
+          "dimension": "Relief",
+          "why": "Whether it fully resolves after voiding, whether bladder training or shorter holding intervals help"
+        },
+        {
+          "dimension": "Course",
+          "why": "New acute onset (usually needs infection ruled out) versus chronic recurrence (usually functional) point toward different management"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Assess suprapubic tenderness/distension, CVA percussion, pelvic floor tone/prolapse/atrophy in women, prostate/PVR in men, plus a 3-day bladder diary"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Urinalysis & urine culture (rule out UTI and hematuria!), HbA1c, and post-void residual (PVR); gross hematuria, smoking history, or refractory urgency requires urology cystoscopy"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "尿痛灼熱、發熱、腰痛、血尿——紅旗與感染指向都掛在這一問"
+        },
+        {
+          "dimension": "時間",
+          "why": "夜尿頻多與白天為主的發作型態指向不同機轉"
+        },
+        {
+          "dimension": "誘因",
+          "why": "咖啡因、飲水量、懷孕、停經、憋尿習慣"
+        },
+        {
+          "dimension": "緩解",
+          "why": "如廁後是否完全緩解、行為訓練或縮短憋尿時間是否有幫助"
+        },
+        {
+          "dimension": "病程",
+          "why": "急性新發（多需排除感染）與慢性反覆（多屬功能性）處置方向不同"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "檢查恥骨上膀胱壓痛與膨隆、肋脊角叩痛、女性骨盆器官脫垂／萎縮評估及男性攝護腺／餘尿評估，並搭配 3 日排尿日記"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "優先尿液常規與培養（排除泌尿道感染與血尿！）、血糖／HbA1c 及膀胱超音波餘尿量（PVR）；伴肉眼血尿、吸菸史或 50 歲以上新發尿急須轉診泌尿科排除膀胱癌或結石"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.recurrent_uti",
+        "cond.interstitial_cystitis",
+        "cond.bph"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Urinalysis & urine culture",
+        "Post-void residual (PVR) bladder scan & 3-day voiding diary",
+        "Urology referral / cystoscopy if hematuria, smoking history, or refractory symptoms"
+      ],
+      "red_flags_en": [
+        "Urgency with fever and flank pain → rule out pyelonephritis, medical evaluation needed",
+        "Urgency with visible hematuria → further workup",
+        "New urgency with fever during pregnancy → prompt evaluation needed"
+      ],
+      "red_flags_zh": [
+        "尿急合併發熱、腰側疼痛 → 排除腎盂腎炎，需醫療評估",
+        "尿急合併明顯血尿 → 需進一步檢查",
+        "懷孕期間新發尿急合併發熱 → 需儘速評估"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Urgency with burning pain, dark yellow urine",
+          "points_to": [
+            "pattern.bladder_damp_heat"
+          ],
+          "distinguishing": "Urgency and frequency with burning, stabbing pain on urination, dark yellow urine, and lower abdominal distension"
+        },
+        {
+          "variant": "Frequent urgency, prominent nocturia, weak aching low back and knees",
+          "points_to": [
+            "pattern.kidney_qi_not_firm"
+          ],
+          "distinguishing": "Frequent urgency, especially at night, with weak aching low back and knees, cold aversion, and in severe cases incontinence"
+        },
+        {
+          "variant": "Sudden urgency with clear urine, leakage, lower-abdominal coldness, nocturia",
+          "points_to": [
+            "pattern.bladder_deficiency_cold"
+          ],
+          "distinguishing": "Bladder Deficiency-Cold lacks dysuria or dark turbid urine"
+        },
+        {
+          "variant": "Urgency fluctuating markedly with stress and lower-abdominal fullness",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "Qi-stagnation bladder irritability (only after urinalysis excludes UTI/IC)"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "尿急尿痛，尿黃赤灼熱",
+          "points_to": [
+            "pattern.bladder_damp_heat"
+          ],
+          "distinguishing": "尿急尿頻，排尿灼熱刺痛，尿色黃赤，兼小腹脹痛"
+        },
+        {
+          "variant": "尿急頻多，夜尿明顯，腰膝痠軟",
+          "points_to": [
+            "pattern.kidney_qi_not_firm"
+          ],
+          "distinguishing": "尿急頻數，夜尿尤多，兼腰膝痠軟、畏寒，甚則小便失禁"
+        },
+        {
+          "variant": "尿急伴小腹冷墜、小便清長或急迫漏尿、畏寒夜尿",
+          "points_to": [
+            "pattern.bladder_deficiency_cold"
+          ],
+          "distinguishing": "膀胱虛寒失約，尿色清白無灼痛感"
+        },
+        {
+          "variant": "尿急伴情緒緊張加重、脅肋脹滿、小腹脹滯",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "情志氣鬱致下焦氣化失調，須先以尿檢排除感染與間質性膀胱炎"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.aversion_to_cold",
+      "name_en": "Cold intolerance",
+      "name_zh": "畏寒",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Course",
+          "why": "Constitutional longstanding cold intolerance versus acute chills accompanying an infection point to entirely different management"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Fatigue, weight gain, constipation, dry skin, slow heart rate — the hypothyroidism combination; pallor and dizziness — anemia"
+        },
+        {
+          "dimension": "Location",
+          "why": "Whole-body versus cold limited to the extremities — the latter warrants attention to peripheral vascular disease"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Measure core temperature and BP/HR (febrile chill vs chronic afebrile cold intolerance), inspect thyroid, dry skin/myxedema, conjunctival pallor, and delayed relaxation phase of ankle DTRs (hypothyroidism)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Chronic afebrile cold intolerance: TSH/free T4, CBC with ferritin and vitamin B12, and nutritional/weight assessment; acute febrile chills shift immediately to infection/sepsis workup"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "病程",
+          "why": "體質性長期怕冷（畏寒）或急性外感伴隨怕冷（惡寒）——兩者處置方向完全不同"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "疲勞、體重增加、便秘、皮膚乾燥、心跳變慢——甲狀腺功能低下的組合；面色蒼白、頭暈——貧血"
+        },
+        {
+          "dimension": "部位",
+          "why": "全身性或僅四肢末端怕冷——後者需留意周邊血管疾病"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "量測核心體溫與血壓脈搏（區分發熱初期惡寒 vs 慢性無熱畏寒）、檢查甲狀腺、皮膚乾燥浮腫、結膜甲床蒼白（貧血）與深腱反射延遲放鬆（Woltman sign 提示甲狀腺低下）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "慢性無發熱畏寒首選檢驗 TSH／游離 T4（甲狀腺低下）、CBC／鐵蛋白／維生素 B12（貧血）與 BMI／營養評估；伴發熱寒戰則轉向感染敗血症檢驗"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.hypothyroidism",
+        "cond.poor_circulation",
+        "cond.chronic_fatigue"
+      ],
+      "physical_exam_ids": [
+        "exam.deep_tendon_reflexes"
+      ],
+      "diagnostic_testing_workup": [
+        "TSH & free T4",
+        "CBC with iron studies / ferritin & vitamin B12",
+        "Core temperature & infection screen if acute onset"
+      ],
+      "red_flags_en": [
+        "Cold intolerance with fatigue, weight gain, constipation, slow heart rate, dry skin → medical evaluation to rule out hypothyroidism",
+        "Cold intolerance with pallor, dizziness, palpitations → evaluate for anemia",
+        "Cold intolerance limited to one cold, bluish, painful limb → evaluate for peripheral vascular disease"
+      ],
+      "red_flags_zh": [
+        "畏寒合併疲勞、體重增加、便秘、心跳變慢、皮膚乾燥 → 需醫療評估排除甲狀腺功能低下",
+        "畏寒合併面色蒼白、頭暈、心悸 → 需評估貧血",
+        "畏寒合併單側肢體冰冷發紺、疼痛 → 需評估周邊血管疾病"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Cold intolerance with cold limbs, preference for warmth and pressure, fatigue",
+          "points_to": [
+            "pattern.yang_deficiency"
+          ],
+          "distinguishing": "Cold intolerance without prominent low back/knee symptoms — generalized Yang Qi insufficiency"
+        },
+        {
+          "variant": "Cold intolerance with cold, aching low back and knees, frequent nocturia, reduced libido",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "Cold intolerance with pronounced low back/knee coldness and nocturia — Kidney Yang (Mingmen fire) decline"
+        },
+        {
+          "variant": "Cold intolerance with cold epigastric/abdominal pain, poor appetite, undigested loose stools",
+          "points_to": [
+            "pattern.spleen_yang_deficiency"
+          ],
+          "distinguishing": "Spleen Yang Deficiency centers on middle-burner digestive cold signs"
+        },
+        {
+          "variant": "Chilliness with pale face/nails, dizziness, palpitations, scanty periods",
+          "points_to": [
+            "pattern.blood_deficiency"
+          ],
+          "distinguishing": "Blood Deficiency (check CBC/ferritin) without severe lumbar cold collapse"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "畏寒肢冷，喜溫喜按，神疲乏力",
+          "points_to": [
+            "pattern.yang_deficiency"
+          ],
+          "distinguishing": "畏寒但無明顯腰膝症狀，全身陽氣不足"
+        },
+        {
+          "variant": "畏寒腰膝冷痛，夜尿頻多，性欲減退",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "畏寒兼明顯腰膝冷痛、夜尿，命門火衰"
+        },
+        {
+          "variant": "畏寒伴脘腹冷痛、納呆便溏、完穀不化",
+          "points_to": [
+            "pattern.spleen_yang_deficiency"
+          ],
+          "distinguishing": "脾陽虛以中焦消化虛寒為主，腰膝痠冷較輕"
+        },
+        {
+          "variant": "畏寒怕冷、面色蒼白無華、頭暈心悸、月經量少",
+          "points_to": [
+            "pattern.blood_deficiency"
+          ],
+          "distinguishing": "血虛失於溫煦（臨床常見缺鐵性貧血），舌淡脈細"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.heat_intolerance",
+      "name_en": "Heat intolerance",
+      "name_zh": "畏熱",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "Palpitations, hand tremor, weight loss, irritability — the hyperthyroidism combination; hot flashes, night sweats, menstrual irregularity — menopause"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Episodic hot flashes (menopause) versus persistent heat intolerance (hyperthyroidism) — timing pattern is an important differentiator"
+        },
+        {
+          "dimension": "Course",
+          "why": "Recent new onset versus longstanding constitutional pattern — determines whether endocrine disease should be prioritized"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Check resting HR/rhythm (sinus tachycardia / atrial fibrillation!), BP, temperature; examine thyroid for goiter/bruit, lid lag/exophthalmos, and fine outstretched hand tremor"
+        },
+        {
+          "dimension": "Workup & medication review",
+          "why": "Check TSH, free T4, free T3 (rule out hyperthyroidism!), HbA1c, and audit levothyroxine over-replacement, anticholinergics (anhidrosis), SSRIs, and perimenopause"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "心悸、手抖、體重下降、易怒——甲狀腺機能亢進的組合；潮熱、盜汗、月經紊亂——更年期"
+        },
+        {
+          "dimension": "時間",
+          "why": "陣發性潮熱（更年期熱潮紅）或持續性怕熱（甲亢）——時間型態是重要鑑別點"
+        },
+        {
+          "dimension": "病程",
+          "why": "近期新發或多年體質性——決定是否優先排除內分泌疾病"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "量測心率（靜息心搏過速／心房顫動！）、血壓與體溫，觸診甲狀腺腫大或雜音，檢查眼瞼遲落／突眼與雙手伸直細震顫（甲亢核心體徵）"
+        },
+        {
+          "dimension": "檢驗與用藥核對",
+          "why": "慢性怕熱多汗消瘦首選檢驗 TSH／游離 T4／游離 T3（排除甲狀腺亢進）及 HbA1c；並核對左旋甲狀腺素過量、抗膽鹼藥（抑汗怕熱）、SSRI 與更年期狀態（FSH／E2 依年齡評估）"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.hyperthyroidism",
+        "cond.menopause_syndrome",
+        "cond.anxiety"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "TSH, free T4, free T3 (first-line for chronic heat intolerance)",
+        "ECG if tachycardia or palpitations (atrial fibrillation screen)",
+        "Medication audit (levothyroxine dose, stimulants, anticholinergics)"
+      ],
+      "red_flags_en": [
+        "Heat intolerance with palpitations, hand tremor, weight loss, irritability, increased bowel frequency → medical evaluation to rule out hyperthyroidism",
+        "Acute heat intolerance with confusion, very high body temperature, absent sweating → emergency care to rule out heat stroke",
+        "Heat intolerance with excessive sweating and persistent tachycardia → evaluate for other endocrine or cardiovascular causes"
+      ],
+      "red_flags_zh": [
+        "畏熱合併心悸、手抖、體重下降、易怒、大便次數增加 → 需醫療評估排除甲狀腺機能亢進",
+        "急性畏熱合併意識混亂、極高體溫、無汗 → 需緊急處置排除中暑/熱傷害",
+        "畏熱合併異常多汗、心跳過快持續不緩解 → 需評估其他內分泌或心血管病因"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Heat intolerance with preference for cool, five-center heat, night sweats, dry mouth",
+          "points_to": [
+            "pattern.yin_deficiency"
+          ],
+          "distinguishing": "Heat intolerance with afternoon tidal heat, flushed cheekbones, red tongue with scant coating — internal Yin-deficiency heat"
+        },
+        {
+          "variant": "Heat intolerance with facial flushing, thirst for cold drinks, constipation, dark urine",
+          "points_to": [
+            "pattern.heat"
+          ],
+          "distinguishing": "Heat intolerance with pronounced thirst for cold drinks and constipation — excess internal heat"
+        },
+        {
+          "variant": "Heat intolerance with red eyes, bitter taste, irritability, distending temporal headache",
+          "points_to": [
+            "pattern.liver_fire"
+          ],
+          "distinguishing": "Liver Fire adds ocular redness and emotional volatility"
+        },
+        {
+          "variant": "Heat intolerance with profuse sweating, intense thirst for ice water, rapid hunger, surging pulse",
+          "points_to": [
+            "pattern.stomach_heat"
+          ],
+          "distinguishing": "Excess Yangming Stomach Heat"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "畏熱喜涼，五心煩熱，盜汗，口乾",
+          "points_to": [
+            "pattern.yin_deficiency"
+          ],
+          "distinguishing": "畏熱兼午後潮熱、顴紅、舌紅少苔，陰虛內熱"
+        },
+        {
+          "variant": "畏熱面赤，口渴喜冷飲，便秘尿黃",
+          "points_to": [
+            "pattern.heat"
+          ],
+          "distinguishing": "畏熱兼明顯口渴喜冷飲、便秘，屬實熱內盛"
+        },
+        {
+          "variant": "怕熱煩躁、面紅目赤、口苦頭脹痛、急躁易怒",
+          "points_to": [
+            "pattern.liver_fire"
+          ],
+          "distinguishing": "肝火熾盛伴明顯情志亢奮與目赤脅痛，脈弦數"
+        },
+        {
+          "variant": "怕熱大汗、大渴喜冷飲、消穀善饑、脈洪大",
+          "points_to": [
+            "pattern.stomach_heat"
+          ],
+          "distinguishing": "陽明胃熱實火，伴口臭牙齦腫痛或胃中嘈雜"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.undigested_food_stool",
+      "name_en": "Undigested food in stool",
+      "name_zh": "完穀不化",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Course",
+          "why": "Occasional (often from inadequate chewing or high-fiber food) versus persistent recurrence — the latter warrants evaluation of absorptive function"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Weight loss, greasy foul-smelling stool, bloating — clues toward pancreatic exocrine insufficiency or malabsorption"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Occurring before dawn — the characteristic timing of Spleen-Kidney Yang deficiency 'fifth-watch diarrhea'"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Track weight/BMI trend, inspect for micronutrient deficiency signs (angular cheilitis, pallor, muscle wasting, edema), and palpate abdomen"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Separate benign insoluble plant fiber (corn/leafy skins) from true malabsorption (greasy floating steatorrhea, weight loss!): test celiac serology (tTG-IgA), fecal elastase-1 (pancreatic insufficiency), CBC/ferritin/B12/vitamin D, and TSH"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "病程",
+          "why": "偶發（多屬進食未充分咀嚼或高纖食物）或持續反覆——後者需評估吸收功能"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "體重下降、油膩惡臭大便、腹脹——胰臟外分泌功能不足或吸收不良線索"
+        },
+        {
+          "dimension": "時間",
+          "why": "是否在黎明前（五更）發作——脾腎陽虛五更瀉的特徵時間"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "量測體重變化與 BMI、評估營養缺乏體徵（口角炎、匙狀甲、肌肉消瘦、下肢水腫）及腹部觸診壓痛或腹脹"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "區分單純高纖植物外殼（玉米皮、菜葉屬正常現象）與真正消化吸收不良（浮油惡臭脂肪便、體重減輕！）：檢驗乳糜瀉血清（tTG-IgA）、糞便彈性蛋白酶-1（胰臟外分泌功能不全）、糞便脂肪、CBC／鐵蛋白／B12／維生素 D 與甲狀腺 TSH"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.chronic_diarrhea",
+        "cond.crohn_disease",
+        "cond.sibo",
+        "cond.ibs"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Celiac panel (tTG-IgA + total IgA)",
+        "Fecal elastase-1 (pancreatic exocrine insufficiency) & stool fat/calprotectin",
+        "CBC, iron/ferritin, vitamin B12, vitamin D, albumin, TSH"
+      ],
+      "red_flags_en": [
+        "Persistent recurrent undigested food in stool with significant weight loss and greasy foul-smelling stool → medical evaluation to rule out malabsorption or pancreatic exocrine insufficiency",
+        "Undigested food in stool with blood, black stool, or severe abdominal pain → medical evaluation needed",
+        "Undigested food in stool with fever or signs of dehydration → medical evaluation needed"
+      ],
+      "red_flags_zh": [
+        "完穀不化持續反覆合併明顯體重下降、油膩惡臭大便 → 需醫療評估排除吸收不良或胰臟外分泌功能不足",
+        "完穀不化合併血便、黑便或嚴重腹痛 → 需醫療評估",
+        "完穀不化合併發燒、脫水徵象 → 需醫療評估"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Undigested food in stool with diarrhea soon after eating, fatigue, cold limbs",
+          "points_to": [
+            "pattern.spleen_yang_deficiency"
+          ],
+          "distinguishing": "Undigested food with post-meal diarrhea and cold limbs — Spleen Yang deficiency unable to transform food"
+        },
+        {
+          "variant": "Pre-dawn diarrhea with undigested food, cold aching low back and knees, cold aversion",
+          "points_to": [
+            "pattern.spleen_kidney_yang_deficiency"
+          ],
+          "distinguishing": "Fifth-watch diarrhea with undigested food and cold low back — combined Spleen-Kidney Yang deficiency"
+        },
+        {
+          "variant": "Undigested stool with fatigue, bloating, poor appetite, sallow face without overt cold limbs",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "Pure Spleen Qi Deficiency lacking pronounced Yang-cold signs"
+        },
+        {
+          "variant": "Undigested foul sour stools after overeating with sour belching, bloating worse with pressure",
+          "points_to": [
+            "pattern.food_stagnation"
+          ],
+          "distinguishing": "Excess Food Stagnation shows foul odor and thick greasy tongue coating"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "完穀不化，食後即瀉，倦怠肢冷",
+          "points_to": [
+            "pattern.spleen_yang_deficiency"
+          ],
+          "distinguishing": "完穀不化兼食後即瀉、肢冷，脾陽虛運化無權"
+        },
+        {
+          "variant": "黎明前腹瀉完穀不化，腰膝冷痛，形寒肢冷",
+          "points_to": [
+            "pattern.spleen_kidney_yang_deficiency"
+          ],
+          "distinguishing": "五更瀉伴完穀不化，兼腰膝冷痛，脾腎陽虛"
+        },
+        {
+          "variant": "完穀不化伴食少倦怠、腹脹便溏、面色萎黃、無明顯畏寒",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "單純脾氣虛運化無力，尚未現顯著四肢冰冷與陽虛寒象"
+        },
+        {
+          "variant": "大便夾不消化食物伴腐臭酸餿、噯氣腹脹拒按（暴飲暴食後）",
+          "points_to": [
+            "pattern.food_stagnation"
+          ],
+          "distinguishing": "食滯胃腸屬實證消化不良，大便酸臭且苔厚膩，與虛寒清稀無臭不同！"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.restlessness",
+      "name_en": "Restlessness",
+      "name_zh": "煩躁不安",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Triggers",
+          "why": "Recent medication use/discontinuation history (especially psychiatric medications, stimulants), alcohol or caffeine intake, withdrawal period"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Palpitations, hand tremor, heat intolerance — hyperthyroidism clues; recurring worry, physical anxiety symptoms (racing heart, sweating) — anxiety disorder clues"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Worse at night with five-center heat — Yin-deficiency internal heat direction"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Distinguish emotional anxiety, medication-induced AKATHISIA (compelling inner motor urge to pace!), and acute DELIRIUM/hypoxia; check vitals, pulse oximetry, and ankle clonus/hyperreflexia (serotonin syndrome!)"
+        },
+        {
+          "dimension": "Workup & medication review",
+          "why": "Audit antipsychotics, metoclopramide, SSRIs, steroids, stimulants, and alcohol/benzo withdrawal; acute onset requires pulse oximetry, glucose, BMP, TSH, and infection/tox screen"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "誘因",
+          "why": "近期藥物使用/停用史（尤其精神科藥物、興奮劑）、酒精或咖啡因攝取、戒斷期"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "心悸、手抖、怕熱——甲狀腺機能亢進線索；反覆擔憂、身體症狀（心跳快、出汗）——焦慮症線索"
+        },
+        {
+          "dimension": "時間",
+          "why": "夜間加重、合併五心煩熱——陰虛內熱方向"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "區分精神焦慮煩躁、靜坐不能（akathisia — 抗精神病藥／止吐藥／SSRI 常見可逆副作用！）與急性意識波動譫妄（delirium），並量測生命徵象、血氧（低血氧早發徵象常為煩躁！）與神經肌張力／反射（血清素症候群肌陣攣！）"
+        },
+        {
+          "dimension": "檢驗與用藥核對",
+          "why": "重點審查抗精神病藥、metoclopramide、SSRI、類固醇、興奮劑、酒精／苯二氮平戒斷；急性煩躁意識變異立即測血氧、指尖血糖、電解質、TSH 及毒物／感染篩檢"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.panic_disorder",
+        "cond.insomnia",
+        "cond.hyperthyroidism",
+        "cond.alcohol_use"
+      ],
+      "physical_exam_ids": [
+        "exam.deep_tendon_reflexes"
+      ],
+      "diagnostic_testing_workup": [
+        "Pulse oximetry & fingerstick glucose if acute agitation",
+        "Medication audit for akathisia (antipsychotics/metoclopramide) or withdrawal",
+        "TSH, BMP, and psychiatric/suicide safety screening (988/911)"
+      ],
+      "red_flags_en": [
+        "New severe agitation with altered mental status, fever, suspected intoxication or withdrawal → urgent medical evaluation",
+        "Restlessness with palpitations, hand tremor, heat intolerance, weight loss → medical evaluation to rule out hyperthyroidism",
+        "Restlessness with thoughts of harming self or others → urgent psychiatric evaluation"
+      ],
+      "red_flags_zh": [
+        "新發嚴重躁動合併意識改變、發燒、疑似藥物中毒或戒斷 → 需緊急醫療評估",
+        "煩躁不安合併心悸、手抖、怕熱、體重下降 → 需醫療評估排除甲狀腺機能亢進",
+        "煩躁不安合併傷害自己或他人的意念 → 需精神科緊急評估"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Restlessness with mouth/tongue ulcers, insomnia, dark-yellow urine",
+          "points_to": [
+            "pattern.heart_fire"
+          ],
+          "distinguishing": "Restlessness with mouth ulcers and dark urine — Heart Fire flaring upward"
+        },
+        {
+          "variant": "Deficiency-type restlessness with five-center heat, worse at night, palpitations and forgetfulness",
+          "points_to": [
+            "pattern.heart_kidney_yin_deficiency"
+          ],
+          "distinguishing": "Restlessness with tidal heat and palpitations worse at night — Heart-Kidney Yin deficiency with deficiency heat disturbing the spirit"
+        },
+        {
+          "variant": "Tossing-and-turning vague chest restlessness and insomnia after febrile illness",
+          "points_to": [
+            "pattern.heat_disturbing_chest_diaphragm"
+          ],
+          "distinguishing": "Shang Han Lun residual shapeless chest-diaphragm heat"
+        },
+        {
+          "variant": "Intense agitated restlessness with bitter mouth, copious phlegm, greasy yellow coating",
+          "points_to": [
+            "pattern.phlegm_fire_disturbing_heart"
+          ],
+          "distinguishing": "Phlegm-Fire — screen for acute mania, akathisia, or thyrotoxicosis"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "心煩不安，口舌生瘡，失眠，小便黃赤",
+          "points_to": [
+            "pattern.heart_fire"
+          ],
+          "distinguishing": "煩躁不安兼口舌生瘡、小便黃赤，心火上炎"
+        },
+        {
+          "variant": "虛煩不安，五心煩熱，夜間加重，心悸健忘",
+          "points_to": [
+            "pattern.heart_kidney_yin_deficiency"
+          ],
+          "distinguishing": "煩躁不安兼午後夜間潮熱、心悸，心腎陰虛虛熱內擾"
+        },
+        {
+          "variant": "心煩懊憹、反覆顛倒不得眠、胸膈微窒（熱病後餘熱）",
+          "points_to": [
+            "pattern.heat_disturbing_chest_diaphragm"
+          ],
+          "distinguishing": "《傷寒論》無形餘熱擾胸膈，按之胸腹柔軟無實塊"
+        },
+        {
+          "variant": "煩躁狂動、痰多口苦、失眠多夢、苔黃膩脈滑數",
+          "points_to": [
+            "pattern.phlegm_fire_disturbing_heart"
+          ],
+          "distinguishing": "痰火擾心躁動劇烈，須排查躁症發作、甲亢或藥物中毒"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.sighing",
+      "name_en": "Frequent sighing",
+      "name_zh": "善太息",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Triggers",
+          "why": "Whether it clearly increases with low mood or stress — a key clue toward Liver Qi constraint"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Chest pain, breathlessness, cold sweating, syncope — must rule out cardiopulmonary emergencies; sighing itself should not be confused with these danger signs"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Low mood, loss of interest — attention to depressive tendency"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Distinguish benign sighing dyspnea (deep satisfying breaths at rest with normal exercise tolerance) from true exertional cardiopulmonary dyspnea! Check SpO2, RR, and heart/lung auscultation"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Normal SpO2 and intact exercise tolerance favor stress/anxiety (GAD-7/PHQ-9) or GERD; any exertional limitation, chest pain, or hypoxia mandates ECG, CXR, CBC, and spirometry"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "誘因",
+          "why": "情緒抑鬱、壓力事件時是否明顯增加——肝鬱方向的關鍵線索"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "胸痛、氣促、冒冷汗、暈厥——需排除心肺急症，善太息本身不應與這些危險徵象混淆"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "情緒低落、興趣減退——需留意憂鬱傾向"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "區分情緒性嘆氣（善太息）與真正的「空氣飢餓／勞力性呼吸困難（dyspnea）」！量測血氧飽和度、呼吸速率，聽診雙肺呼吸音與心音，評估有無焦慮過度換氣徵象"
+        },
+        {
+          "dimension": "檢驗與評估方向",
+          "why": "若僅靜止嘆氣且運動耐受正常、血氧正常，常指向壓力、焦慮憂鬱（GAD-7／PHQ-9）或胃食道逆流；若伴活動氣喘、胸痛或低血氧，立即轉向心肺檢查（ECG、胸部 X 光、肺功能、CBC 貧血檢查）"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.stress_burnout",
+        "cond.panic_disorder",
+        "cond.asthma",
+        "cond.cad"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Pulse oximetry & exertional tolerance assessment",
+        "GAD-7 / PHQ-9 screening",
+        "ECG, CXR, CBC, spirometry if exertional dyspnea or cardiac/pulmonary risk"
+      ],
+      "red_flags_en": [
+        "Frequent sighing with chest pain, cold sweating, nausea, or syncope → urgent evaluation for cardiopulmonary emergency; must not be dismissed as purely emotional sighing",
+        "Frequent sighing with marked dyspnea or signs of hypoxia → medical evaluation needed"
+      ],
+      "red_flags_zh": [
+        "善太息合併胸痛、冒冷汗、噁心、暈厥 → 需緊急評估心肺急症，不可歸為單純情緒性嘆氣",
+        "善太息合併明顯呼吸困難或缺氧徵象 → 需醫療評估"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Frequent sighing with chest/rib-side fullness, worse with emotional fluctuation, some relief after sighing",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "Frequent sighing with chest fullness — Liver Qi constraint, sighing partially vents the stagnation"
+        },
+        {
+          "variant": "Frequent sighing with shortness of breath and fatigue, breathless on exertion, weak voice",
+          "points_to": [
+            "pattern.heart_lung_qi_deficiency"
+          ],
+          "distinguishing": "Sighing with pronounced shortness of breath and exertional dyspnea — Heart-Lung Qi deficiency"
+        },
+        {
+          "variant": "Frequent sighing with fatigue, poor appetite, loose stools, excessive worry",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "Spleen Qi Deficiency with mental exhaustion"
+        },
+        {
+          "variant": "Sighing with throat globus, chest oppression, greasy tongue coating",
+          "points_to": [
+            "pattern.phlegm_damp"
+          ],
+          "distinguishing": "Phlegm-Damp compounding chest constraint"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "善太息，胸脅脹悶，隨情緒波動加重，嘆氣後稍舒",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "太息頻繁兼胸脅脹悶，肝氣鬱結，太息可疏泄鬱氣"
+        },
+        {
+          "variant": "善太息兼氣短乏力，動則氣促，語聲低微",
+          "points_to": [
+            "pattern.heart_lung_qi_deficiency"
+          ],
+          "distinguishing": "太息兼明顯氣短乏力、動則氣促，心肺氣虛"
+        },
+        {
+          "variant": "善太息伴情緒低落、倦怠乏力、食少便溏、思慮過度",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "脾氣虛伴情志疲憊，嘆氣以舒中氣不足"
+        },
+        {
+          "variant": "嘆氣伴咽喉哽阻感、胸悶痰多、苔白膩",
+          "points_to": [
+            "pattern.phlegm_damp"
+          ],
+          "distinguishing": "氣滯挾痰濕阻胸，常伴梅核氣與胸脘痞悶"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.hemoptysis",
+      "name_en": "Hemoptysis",
+      "name_zh": "咳血",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "Fever, night sweats, weight loss, chronic cough — tuberculosis clues; chest pain, acute dyspnea, unilateral leg swelling — pulmonary embolism clues"
+        },
+        {
+          "dimension": "Quality",
+          "why": "Bright red frothy blood (usually pulmonary) versus dark blood mixed with food particles (differentiate from vomited blood); volume — blood-streaked sputum versus massive hemoptysis"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Recent thoracic surgery/trauma, anticoagulant use, chronic lung disease history (bronchiectasis, lung cancer)"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "First distinguish true HEMOPTYSIS (coughed bright-red frothy sputum) from hematemesis (vomited dark/coffee-ground) or epistaxis! Check SpO2, RR, BP/HR, lung auscultation, unilateral leg swelling (PE), and digital clubbing"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "ALL new hemoptysis requires medical evaluation: chest X-ray, CBC, PT/INR/aPTT, CMP & urinalysis (pulmonary-renal vasculitis!), sputum AFB/TB if risk, and chest CT +/- bronchoscopy for smokers >=40 or persistent/large-volume bleeding (even if CXR is normal!)"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "發熱、夜間盜汗、體重下降、慢性咳嗽——結核病線索；胸痛、急性呼吸困難、單側下肢腫脹——肺栓塞線索"
+        },
+        {
+          "dimension": "性質",
+          "why": "血色鮮紅泡沫狀（多來自肺）或暗紅混雜食物殘渣（需鑑別是否為嘔血）；出血量——痰中帶血絲或大量咳血"
+        },
+        {
+          "dimension": "誘因",
+          "why": "近期胸腔手術/創傷、抗凝血劑使用史、慢性肺病（支氣管擴張、肺癌）病史"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "首要區分「真咳血（氣道咳出鮮紅帶泡沫）」vs「吐血（消化道嘔出暗紅咖啡渣）」vs「鼻咽口腔出血」！立即量測血氧、呼吸速率、血壓心率，聽診雙肺囉音／哮鳴，檢查單側腿腫（肺栓塞）與杵狀指（肺癌／支氣管擴張）"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "所有新發咳血均須西醫檢查！安排胸部 X 光（40 歲以上吸菸者或反覆咳血即使 X 光正常仍須做胸部顯影電腦斷層 CT 及支氣管鏡排除肺癌！）、CBC、凝血 PT/INR／aPTT、腎功能與尿液常規（排除肺腎血管炎！）及結核痰液檢查"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.pneumonia",
+        "cond.copd",
+        "cond.vasculitis_unspecified"
+      ],
+      "physical_exam_ids": [
+        "exam.homan_sign"
+      ],
+      "diagnostic_testing_workup": [
+        "Immediate SpO2 & airway/hemodynamic triage (massive hemoptysis -> 911!)",
+        "Chest X-ray, CBC, PT/INR/aPTT, CMP, urinalysis (exclude ANCA/Goodpasture)",
+        "Contrast chest CT & bronchoscopy for age >=40 smokers or recurrent/unexplained hemoptysis; sputum AFB for TB"
+      ],
+      "red_flags_en": [
+        "Any coughing up of blood or blood-tinged material → MedlinePlus explicitly lists this as a symptom requiring immediate emergency department or emergency call evaluation",
+        "Hemoptysis with a large, uncontrolled volume of blood → a respiratory emergency requiring immediate care",
+        "Hemoptysis with fever, night sweats, weight loss, chronic cough → medical evaluation to rule out active tuberculosis",
+        "Hemoptysis with chest pain, acute dyspnea, tachycardia, unilateral leg swelling → urgent evaluation for pulmonary embolism"
+      ],
+      "red_flags_zh": [
+        "任何咳血或咳出帶血物質 → MedlinePlus 明確列為需立即至急診或撥打緊急電話評估的症狀",
+        "咳血合併大量出血（無法計量、持續不止） → 為呼吸道急症，需立即就醫",
+        "咳血合併發熱、夜間盜汗、體重下降、慢性咳嗽 → 需醫療評估排除肺結核",
+        "咳血合併胸痛、急性呼吸困難、心跳過快、單側下肢腫脹 → 需緊急評估肺栓塞"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Bright red hemoptysis, small volume, with dry cough and scant sputum, tidal heat and night sweats",
+          "points_to": [
+            "pattern.lung_yin_deficiency"
+          ],
+          "distinguishing": "Hemoptysis with Yin-deficiency signs — deficiency fire scorching the Lung vessels"
+        },
+        {
+          "variant": "Bright red hemoptysis with paroxysmal coughing, rib-side pain, irritability",
+          "points_to": [
+            "pattern.liver_fire_scorching_lung"
+          ],
+          "distinguishing": "Hemoptysis with emotional triggers and rib-side pain — Liver Fire invading and scorching the Lung"
+        },
+        {
+          "variant": "Blood-streaked thick yellow sputum with fever, forceful cough, chest discomfort",
+          "points_to": [
+            "pattern.phlegm_heat_in_lung"
+          ],
+          "distinguishing": "Excess Phlegm-Heat scorching Lung collaterals (e.g., acute infection/bronchiectasis)"
+        },
+        {
+          "variant": "Brisk bright-red hemoptysis with intense heat signs and crimson tongue",
+          "points_to": [
+            "pattern.blood_heat"
+          ],
+          "distinguishing": "Blood Heat — massive hemoptysis is an airway-asphyxiation 911 emergency!"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "咳血鮮紅，量少，兼乾咳少痰、潮熱盜汗",
+          "points_to": [
+            "pattern.lung_yin_deficiency"
+          ],
+          "distinguishing": "咳血兼陰虛徵象，虛火灼傷肺絡"
+        },
+        {
+          "variant": "咳血鮮紅，兼咳嗽陣作、胸脅疼痛、急躁易怒",
+          "points_to": [
+            "pattern.liver_fire_scorching_lung"
+          ],
+          "distinguishing": "咳血兼情緒誘發、脅痛，肝火犯肺，灼傷肺絡"
+        },
+        {
+          "variant": "咳血鮮紅或痰中帶血、高熱咳嗽、黃膿痰、胸痛脈滑數",
+          "points_to": [
+            "pattern.phlegm_heat_in_lung"
+          ],
+          "distinguishing": "痰熱壅肺實熱灼絡（常見於急性支氣管炎、肺炎或支氣管擴張感染）"
+        },
+        {
+          "variant": "咳血量多色鮮紅、高熱煩躁、舌深紅絳",
+          "points_to": [
+            "pattern.blood_heat"
+          ],
+          "distinguishing": "血熱妄行——大口咳血（24 小時 >100–200 mL 或任何呼吸窘迫）屬致命窒息急症立即撥打 911！"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.leg_swelling",
+      "name_en": "Unilateral leg swelling",
+      "name_zh": "單側下肢腫脹",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Triggers",
+          "why": "Recent long-haul travel/prolonged sitting or standing, recent surgery, trauma, cancer history, oral contraceptives or hormone therapy, family history of blood clots — DVT risk factors"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Redness, warmth, swelling, pain (the local cardinal signs) — core clues for DVT or cellulitis; fever — infection direction"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Chest pain, acute dyspnea, tachycardia → raise concern that a clot has embolized to the lungs (pulmonary embolism)"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Measure bilateral calf circumference 10 cm below tibial tuberosity (>=3 cm asymmetry increases DVT probability!), assess warmth/erythema/pitting, compute Wells DVT score, and check pedal pulses; Homan sign (exam.homan_sign) is UNRELIABLE and NEVER rules out DVT!"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Acute unilateral leg swelling requires prompt Wells-guided D-dimer and/or lower-extremity venous compression duplex ultrasound to exclude DVT! NEVER massage, cup, or deep-needle an uninvestigated swollen calf!"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "誘因",
+          "why": "近期長途飛行/久坐久站、近期手術、外傷、癌症病史、口服避孕藥或荷爾蒙治療、家族血栓病史——DVT 危險因子"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "紅、腫、熱、痛（局部四大特徵）——DVT 或蜂窩性組織炎的核心線索；發熱——感染方向"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "胸痛、急性呼吸困難、心跳加速 → 需警覺栓子已脫落至肺（肺栓塞）"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "量測雙側小腿圍（脛骨粗隆下 10 cm 差距 >=3 cm 具高度 DVT 意義！）、觸診皮溫紅腫、評估 Wells DVT 評分、確認足背／脛後動脈脈搏與凹陷壓痕；注意「霍曼氏徵象（exam.homan_sign）靈敏度與特異度極低，絕不可用來排除或判定 DVT！」"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "急性單側下肢腫脹首選依 Wells 評分安排「下肢靜脈壓迫都卜勒超音波（Venous Duplex US）」及／或高敏感 D-dimer 排除深層靜脈血栓（DVT）！切勿對未排除血栓之腫脹小腿進行按摩、拔罐或局部深刺！"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.varicose_veins",
+        "cond.edema_fluid",
+        "cond.poor_circulation"
+      ],
+      "physical_exam_ids": [
+        "exam.homan_sign"
+      ],
+      "diagnostic_testing_workup": [
+        "Wells DVT clinical probability score",
+        "Lower-extremity venous duplex ultrasound (+/- high-sensitivity D-dimer)",
+        "BMP, LFT/albumin, UA, BNP if bilateral/systemic; urgent ED if dyspnea/chest pain (PE!)"
+      ],
+      "red_flags_en": [
+        "New or worsening unilateral leg swelling with redness, warmth, tenderness → seek care immediately to rule out deep vein thrombosis (DVT)",
+        "Unilateral leg swelling with chest pain or shortness of breath → call emergency services, possible pulmonary embolism",
+        "Unilateral leg swelling with fever → medical evaluation to rule out cellulitis or another infection",
+        "Sudden worsening of unilateral leg swelling during pregnancy → medical evaluation needed",
+        "Worsening unilateral leg swelling in someone with known heart, kidney, or liver disease → medical evaluation needed"
+      ],
+      "red_flags_zh": [
+        "單側下肢新發或加劇腫脹，合併紅、熱、壓痛 → 需立即就醫排除深層靜脈栓塞（DVT）",
+        "單側下肢腫脹合併胸痛或呼吸困難 → 需撥打緊急電話，可能為肺栓塞",
+        "單側下肢腫脹合併發燒 → 需醫療評估排除蜂窩性組織炎等感染",
+        "妊娠期間單側下肢突然腫脹加劇 → 需醫療評估",
+        "已知心、腎、肝病史者出現單側下肢腫脹加劇 → 需醫療評估"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Unilateral leg swelling with heaviness and aching, worse after prolonged standing/sitting, eased by elevation",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "Swelling with heaviness and fatigue, worse with standing — Spleen deficiency with Damp pouring downward (DVT must be excluded before attributing to this pattern)"
+        },
+        {
+          "variant": "Unilateral leg swelling with stabbing pain, dusky-purple or reddish skin, resists pressure",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Swelling with stabbing pain and discoloration — Blood stasis obstructing the channels (DVT must be excluded before attributing to this pattern)"
+        },
+        {
+          "variant": "Hot red tender unilateral leg swelling with fever and greasy yellow coating",
+          "points_to": [
+            "pattern.heat_bi"
+          ],
+          "distinguishing": "Heat/Damp-Heat presentation — urgently exclude cellulitis, DVT, or acute septic/crystal arthritis!"
+        },
+        {
+          "variant": "Cold pitting leg edema with lumbar coldness and nocturia",
+          "points_to": [
+            "pattern.kidney_yang_deficiency_water_flooding"
+          ],
+          "distinguishing": "Yang-deficiency fluid overflow (typically bilateral; screen heart/kidney/liver)"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "單側下肢腫脹沉重，痠痛，久站久坐後加重，得抬高緩解",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "腫脹兼沉重乏力，久站加重，脾虛水濕下注（需先排除 DVT 才考慮此證）"
+        },
+        {
+          "variant": "單側下肢腫脹刺痛，皮色暗紅或紫暗，拒按",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "腫脹兼刺痛拒按、皮色紫暗，血瘀阻滯脈絡（需先排除 DVT 才考慮此證）"
+        },
+        {
+          "variant": "下肢腫脹伴灼熱發紅壓痛、發熱口渴、苔黃膩",
+          "points_to": [
+            "pattern.heat_bi"
+          ],
+          "distinguishing": "濕熱下注絡脈（西醫高度警覺蜂窩性組織炎、血栓性靜脈炎或急性痛風，須先醫療評估！）"
+        },
+        {
+          "variant": "下肢腫脹畏寒、腰膝痠冷、按之凹陷難復",
+          "points_to": [
+            "pattern.kidney_yang_deficiency_water_flooding"
+          ],
+          "distinguishing": "陽虛水泛多見雙側對稱性水腫，須同步查心腎肝功能"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.claudication",
+      "name_en": "Intermittent claudication",
+      "name_zh": "間歇性跛行",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Triggers",
+          "why": "Provoked after a consistent walking distance, relieved by rest — the classic PAD pattern; diabetes, smoking, hypertension history — PAD risk factors"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Poorly healing foot/leg wounds, skin color change, hair loss — signs of chronic ischemia; pain persisting at rest — disease progression"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Whether onset was sudden and severe with a cold, pale limb — must be strictly distinguished from chronic intermittent claudication, as the former is a vascular emergency"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Crucial distinction: VASCULAR claudication eases within 2-5 min of simply standing still, whereas lumbar spinal stenosis NEUROGENIC pseudoclaudication worsens standing upright and eases with lumbar flexion (\"shopping-cart sign\")! Compare bilateral pedal pulses, foot color/temp/ulcers, and lower-limb neuro exam"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Resting Ankle-Brachial Index (ABI <=0.90 confirms PAD; >1.40 calcified vessels -> Toe-Brachial Index TBI <=0.70), lipid panel, HbA1c, renal panel; lumbar MRI if neurogenic stenosis suspected"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "誘因",
+          "why": "行走固定距離後誘發、休息緩解——PAD 典型型態；是否有糖尿病、吸煙、高血壓病史——PAD 危險因子"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "足部/小腿傷口癒合不良、皮膚顏色改變、毛髮脫落——慢性缺血徵象；靜息時仍痛——病情已進展"
+        },
+        {
+          "dimension": "誘因",
+          "why": "是否為突發劇痛合併肢體冰冷蒼白——需與慢性間歇性跛行嚴格區分，前者為血管急症"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "關鍵鑑別「血管性跛行（走固定距離小腿痠痛、站立休息 2–5 分鐘即緩解）」vs「腰椎管狹窄神經性假性跛行（站立伸腰加重、坐下或推購物車前彎緩解）」！雙側對比觸診股／膕／足背／脛後動脈脈搏、足部皮溫蒼白潮紅與潰瘍，並執行下肢神經學檢查"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "懷疑周邊動脈疾病（PAD）首選標準檢查為「踝肱指數（ABI <=0.90 確認缺血；>1.40 血管鈣化改測趾肱指數 TBI <=0.70）」，並評估心血管全面風險（血脂、HbA1c、腎功能、戒菸）；懷疑椎管狹窄則評估腰椎 MRI"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.poor_circulation",
+        "cond.lumbar_disc_herniation",
+        "cond.varicose_veins"
+      ],
+      "physical_exam_ids": [
+        "exam.gait_assessment",
+        "exam.straight_leg_raise",
+        "exam.deep_tendon_reflexes"
+      ],
+      "diagnostic_testing_workup": [
+        "Resting Ankle-Brachial Index (ABI; TBI if >1.40)",
+        "Cardiovascular risk labs (lipids, HbA1c, BMP)",
+        "Lumbar MRI if posture-dependent neurogenic pseudoclaudication"
+      ],
+      "red_flags_en": [
+        "Sudden severe limb pain with a cold, pale limb, absent pulse, or numbness/weakness → seek care immediately to rule out acute limb ischemia, a vascular surgical emergency",
+        "Claudication progressing to pain persisting at rest, or poorly healing/blackened wounds on the foot or toes → medical evaluation needed, possible progression to severe peripheral arterial disease",
+        "Claudication in someone with known diabetes, smoking history, or a history of heart disease/stroke → medical evaluation of overall cardiovascular risk"
+      ],
+      "red_flags_zh": [
+        "突發劇烈肢體疼痛合併肢體冰冷、蒼白、脈搏消失或麻木無力 → 需緊急就醫排除急性肢體缺血，屬血管外科急症",
+        "跛行進展為靜息時仍持續疼痛，或足部/腳趾出現癒合不良的傷口、發黑 → 需醫療評估，可能已進展至嚴重周邊動脈疾病",
+        "跛行合併已知糖尿病、吸煙史，或合併心臟病/腦中風病史 → 需醫療評估整體心血管風險"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Calf aching and weakness after walking, relieved by rest, with fatigue and shortness of breath",
+          "points_to": [
+            "pattern.qi_deficiency"
+          ],
+          "distinguishing": "Claudication with generalized Qi-deficiency signs — Qi insufficient to nourish the channels"
+        },
+        {
+          "variant": "Cold calf pain after walking, worse with cold, pale or dusky-purple skin",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Claudication with cold pain and discoloration — Cold congealing the Blood, obstructing the channels"
+        },
+        {
+          "variant": "Exertional calf cramping with cold feet, cold lumbar/knees",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "Yang-deficiency cold congealing vessels — NEVER apply direct heat/moxa to ischemic PAD feet!"
+        },
+        {
+          "variant": "Heavy aching tired legs on walking with numbness and greasy coating",
+          "points_to": [
+            "pattern.phlegm_damp"
+          ],
+          "distinguishing": "Phlegm-Damp obstructing lower-limb channels"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "步行後小腿痠痛乏力，休息緩解，兼神疲氣短",
+          "points_to": [
+            "pattern.qi_deficiency"
+          ],
+          "distinguishing": "跛行兼全身氣虛徵象，氣虛不能榮養脈絡"
+        },
+        {
+          "variant": "步行後小腿冷痛，遇寒加重，膚色蒼白或紫暗",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "跛行兼冷痛、膚色紫暗，寒凝血瘀，脈絡阻滯"
+        },
+        {
+          "variant": "行走小腿痠痛抽緊、雙足冰冷畏寒、腰膝痠冷、得溫稍減",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "陽虛寒凝血脈（PAD 缺血肢體嚴禁局部直接艾灸防燙傷壞疽！）"
+        },
+        {
+          "variant": "下肢沉重痠脹、行走無力、麻木腫脹、苔白膩",
+          "points_to": [
+            "pattern.phlegm_damp"
+          ],
+          "distinguishing": "痰濕阻絡兼氣血運行不暢，常見於代謝症候群或靜脈不全"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.sallow_complexion",
+      "name_en": "Sallow, lusterless complexion",
+      "name_zh": "面色無華",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "With fatigue, palpitations and dizziness suggests blood deficiency/anaemia; with scleral yellowing and dark urine suggests hepatobiliary disease; with cold intolerance and weight gain suggests hypothyroidism"
+        },
+        {
+          "dimension": "Course",
+          "why": "Gradual onset versus a marked recent change point in different directions — the latter warrants prompt evaluation for organic disease"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "A history of postpartum blood loss, heavy menstrual bleeding, or long-standing poor diet suggests a blood-deficiency mechanism"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Inspect palpebral conjunctiva and nailbeds for pallor, check sclera to distinguish true jaundice from sallow pallor or benign carotenemia (yellow palms, white sclera!), check koilonychia/cheilitis and hepatosplenomegaly"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "CBC with MCV & reticulocyte count, ferritin/iron/TIBC, vitamin B12, folate, CMP (bilirubin/creatinine), TSH; iron-deficiency anemia in men or postmenopausal women mandates GI endoscopic evaluation!"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "兼乏力、心悸、頭暈提示血虛／貧血；兼鞏膜黃染、尿色深提示肝膽病變；兼怕冷、體重增加提示甲狀腺功能低下"
+        },
+        {
+          "dimension": "病程",
+          "why": "逐漸出現與短期內明顯變化，鑑別方向不同——後者更需優先排查器質性病變"
+        },
+        {
+          "dimension": "誘因",
+          "why": "產後、經量過多、長期飲食失調等病史提示血虛病機"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "檢查下眼瞼結膜與甲床蒼白（貧血線索）、鞏膜是否發黃（區分黃疸 vs 萎黃 vs 胡蘿蔔素血症手掌黃而鞏膜不黃！）、匙狀甲、口角炎與淋巴結／肝脾觸診"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "首選全血球計數（CBC 含 MCV 與網狀紅血球）、血清鐵蛋白／鐵／TIBC、維生素 B12 與葉酸、肝腎功能（排除慢性腎病或膽紅素升高）及 TSH；缺鐵性貧血於男性與停經後女性必須排查消化道潛血／內視鏡！"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.chronic_fatigue",
+        "cond.hypothyroidism",
+        "cond.crohn_disease",
+        "cond.multiple_myeloma"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "CBC with MCV, RDW, reticulocytes",
+        "Ferritin, serum iron, TIBC, vitamin B12, folate",
+        "CMP (bilirubin/LFTs/Cr) & TSH; GI endoscopy for unexplained iron deficiency"
+      ],
+      "red_flags_en": [
+        "Sallow complexion together with true jaundice (yellowing of sclera/skin), dark urine, or pale stools → suggests liver disease, evaluate promptly",
+        "Together with marked fatigue, shortness of breath, palpitations → suggests anaemia, warrants testing",
+        "Together with unexplained weight loss, abdominal swelling, or confusion",
+        "Together with cold intolerance, weight gain, dry skin → suggests hypothyroidism"
+      ],
+      "red_flags_zh": [
+        "面色無華合併真性黃疸（鞏膜／皮膚黃染）、深色尿液或淺色糞便 → 提示肝膽病變，需儘速評估",
+        "合併明顯疲倦、呼吸急促、心悸 → 提示貧血，需檢查",
+        "合併不明原因體重減輕、腹部腫脹或意識混亂",
+        "合併怕冷、體重增加、皮膚乾燥 → 提示甲狀腺功能低下"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Sallow complexion with fatigue and palpitations",
+          "points_to": [
+            "pattern.blood_deficiency"
+          ],
+          "distinguishing": "Sallow lusterless complexion with dizziness, palpitations, pale nail beds, scanty pale menstruation"
+        },
+        {
+          "variant": "Sallow complexion with poor appetite and loose stool",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "Sallow complexion with poor appetite, abdominal distension, loose stool, fatigue"
+        },
+        {
+          "variant": "Dusky dull complexion with cold intolerance",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "Dusky lusterless complexion with cold intolerance and cold limbs, weak aching low back and knees, frequent night urination"
+        },
+        {
+          "variant": "Sallow slightly puffy complexion with heavy limbs, poor appetite, greasy white tongue coating",
+          "points_to": [
+            "pattern.cold_damp_encumbering_spleen"
+          ],
+          "distinguishing": "Cold-Damp encumbering Spleen shows puffiness and greasy coating vs thin pale Blood Deficiency"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "面色萎黃兼乏力心悸",
+          "points_to": [
+            "pattern.blood_deficiency"
+          ],
+          "distinguishing": "面色萎黃無華，兼頭暈眼花、心悸、爪甲色淡、月經量少色淡"
+        },
+        {
+          "variant": "面色無華兼食少便溏",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "面色萎黃，兼食少納呆、腹脹便溏、倦怠乏力"
+        },
+        {
+          "variant": "面色晦暗兼畏寒肢冷",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "面色晦暗無華，兼畏寒肢冷、腰膝痠軟、夜尿頻多"
+        },
+        {
+          "variant": "面色萎黃微浮腫、肢體困重、納呆腹脹、苔白膩",
+          "points_to": [
+            "pattern.cold_damp_encumbering_spleen"
+          ],
+          "distinguishing": "濕困脾土見萎黃兼浮胖膩苔，與單純血虛消瘦不同"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.slurred_speech",
+      "name_en": "Slurred / impaired speech (dysarthria)",
+      "name_zh": "言語謇澀",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Course",
+          "why": "Sudden onset must be treated as stroke and enter the red-flag pathway immediately; slow progressive onset suggests a neurodegenerative process"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "One-sided facial droop, one-sided limb weakness, or altered consciousness → seek care immediately; accompanying swallowing difficulty raises aspiration risk"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "A history of stroke, diabetes, or hypertension flags vascular risk"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "IMMEDIATE BE-FAST stroke screen & document exact Last Known Well time! Assess cranial nerves (exam.cn7_facial, palate, tongue), speech articulation vs language comprehension (dysarthria vs aphasia), ptosis/diplopia (myasthenia gravis), and focal limb weakness/ataxia"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Sudden dysarthria = 911 STROKE EMERGENCY! Immediate fingerstick glucose (hypoglycemia stroke mimic!), stat non-contrast head CT + CTA for thrombolysis/thrombectomy; subacute progression warrants brain MRI, myasthenia antibodies, and drug toxicity check (lithium/phenytoin/sedatives)"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "病程",
+          "why": "突發者需視為中風，立即啟動紅旗流程；緩慢進行性者需考慮神經退化性疾病"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併一側面部下垂、單側肢體無力、意識改變 → 立即就醫；合併吞嚥困難需評估誤吸風險"
+        },
+        {
+          "dimension": "誘因",
+          "why": "中風病史、糖尿病、高血壓等血管危險因子提示相關風險"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "立即執行中風 BE-FAST 篩檢並記錄精確「最後正常時間」！檢查腦神經（exam.cn7_facial 顏面、軟顎上提、伸舌偏向）、言語流暢度與理解力（區分構音障礙 dysarthria vs 失語症 aphasia）、眼瞼下垂／複視（重症肌無力！）及四肢肌力協調"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "突發口齒不清為最高級 911 中風急症！急診立即測指尖血糖（排除低血糖偽中風！）、無顯影劑腦部電腦斷層（排除腦出血）與血管攝影以爭取溶栓／取栓黃金窗；亞急性漸進者評估腦部 MRI、乙醯膽鹼受體抗體（重症肌無力）及用藥中毒（鋰鹽、苯妥英、鎮靜藥）"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.acute_ischemic_stroke",
+        "cond.stroke_rehab"
+      ],
+      "physical_exam_ids": [
+        "exam.cn7_facial",
+        "exam.cn3_oculomotor",
+        "exam.gait_assessment",
+        "exam.babinski_sign"
+      ],
+      "diagnostic_testing_workup": [
+        "CALL 911 IMMEDIATELY if acute onset — document Last Known Well time",
+        "Stat fingerstick glucose, non-contrast head CT, CTA/MRI stroke protocol",
+        "Medication toxicity review (sedatives, phenytoin, lithium) & myasthenia/ALS workup if progressive"
+      ],
+      "red_flags_en": [
+        "Sudden onset of slurred speech → treat as possible stroke, seek care immediately",
+        "Accompanying one-sided facial drooping",
+        "Accompanying one-sided arm/limb weakness, or one arm drifting down when both are raised",
+        "Accompanying sudden confusion, vision changes, or severe headache",
+        "Accompanying sudden loss of coordination or unsteady gait",
+        "Accompanying swallowing difficulty or repeated coughing, raising aspiration pneumonia risk"
+      ],
+      "red_flags_zh": [
+        "突發言語含糊 → 視為中風可能，立即就醫",
+        "合併一側臉部下垂",
+        "合併一側手臂或肢體無力，或雙臂上舉時單側下垂",
+        "合併突發意識混亂、視力改變或劇烈頭痛",
+        "合併肢體協調喪失或步態不穩",
+        "合併吞嚥困難、反覆嗆咳，有吸入性肺炎風險"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Sudden slurred speech with hemiplegia",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "Sudden slurred or absent speech with hemiplegia and facial deviation, typical of stroke"
+        },
+        {
+          "variant": "Gradually worsening slurred speech with tremor",
+          "points_to": [
+            "pattern.liver_kidney_yin_deficiency"
+          ],
+          "distinguishing": "Gradually worsening slurred speech, slowed movement, limb tremor, unsteady gait, slowly progressive"
+        },
+        {
+          "variant": "Slurred speech with copious phlegm and dullness",
+          "points_to": [
+            "pattern.wind_phlegm"
+          ],
+          "distinguishing": "Slurred speech, rattling phlegm sounds in the throat, dull mental affect, limb numbness"
+        },
+        {
+          "variant": "Impaired speech with fever, flushed face, rattling phlegm, clouded consciousness",
+          "points_to": [
+            "pattern.phlegm_heat_obstructing_heart_orifices"
+          ],
+          "distinguishing": "Acute critical emergency pattern — immediate 911 EMS, never outpatient acupuncture!"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "言語謇澀突發，兼半身不遂",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "言語謇澀或不語，突然發作，兼半身不遂、口眼喎斜，多見於中風"
+        },
+        {
+          "variant": "言語謇澀漸進，兼肢體震顫",
+          "points_to": [
+            "pattern.liver_kidney_yin_deficiency"
+          ],
+          "distinguishing": "言語漸漸含糊，動作遲緩，兼肢體震顫、行走不穩，緩慢進行"
+        },
+        {
+          "variant": "言語謇澀兼痰多神呆",
+          "points_to": [
+            "pattern.wind_phlegm"
+          ],
+          "distinguishing": "言語不清，喉間痰鳴，神情呆滯，肢體麻木"
+        },
+        {
+          "variant": "言語不清伴痰熱神昏、高熱面赤、喉中痰鳴",
+          "points_to": [
+            "pattern.phlegm_heat_obstructing_heart_orifices"
+          ],
+          "distinguishing": "急性閉證中風／腦病表現，絕對須先 911 急救，不屬門診針灸範疇！"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.wheezing",
+      "name_en": "Audible wheeze / rattling breath sounds",
+      "name_zh": "喉中哮鳴",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Triggers",
+          "why": "A first-ever or unexplained episode needs prompt evaluation; onset after an insect sting or medication suggests possible anaphylaxis"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Significant breathlessness, blue lips/skin, confusion, or inability to speak or drink normally → seek emergency care; stridor at rest with drooling and rapid worsening suggests an emergency"
+        },
+        {
+          "dimension": "Course",
+          "why": "Recurrent episodes without a clear trigger warrant further workup"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Immediately check SpO2, RR, accessory muscle use, and ability to speak full sentences; auscultate to distinguish diffuse expiratory wheeze (asthma/COPD/CHF) vs inspiratory STRIDOR (upper airway obstruction/anaphylaxis -> 911!) vs focal monophonic wheeze (foreign body/endobronchial lesion!)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Acute severe wheezing requires emergency O2/bronchodilators/steroids, CXR, and BNP (exclude cardiac asthma!); stable outpatient wheezing warrants spirometry with bronchodilator response and peak expiratory flow tracking"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "誘因",
+          "why": "首次發作、無法解釋的喘鳴需儘速評估；接觸過敏原或蟲咬後發作提示過敏反應"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "明顯呼吸困難、嘴唇發紺、意識改變、無法言語或飲水 → 立即就醫；靜息時喘鳴、合併流口水、快速惡化提示急症"
+        },
+        {
+          "dimension": "病程",
+          "why": "反覆發作而無明確誘因，需要進一步檢查"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "立即量測血氧飽和度、呼吸速率與輔助呼吸肌使用／能否說完整句子，聽診區分「呼氣期瀰漫哮鳴音（氣喘／COPD／心衰心源性氣喘）」vs「吸氣期高調喘鳴 stridor（上呼吸道阻塞／過敏性喉水腫——立即 911！）」及單側局限哮鳴（異物或腫瘤阻塞！）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "急性重度喘鳴急診處理氧氣、支氣管擴張劑與類固醇並查胸部 X 光／血氣／BNP（排除心衰竭肺水腫）；穩定門診喘鳴首選「肺功能檢查含支氣管擴張劑前後反應（Spirometry）」、尖峰呼氣流速（PEF）及必要過敏原評估"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.asthma",
+        "cond.copd",
+        "cond.pneumonia"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Pulse oximetry & acute respiratory distress triage (silent chest / cyanosis / stridor -> 911!)",
+        "Spirometry with bronchodilator reversibility (outpatient asthma vs COPD)",
+        "Chest X-ray & BNP if new-onset wheeze in older adult (\"cardiac asthma\")"
+      ],
+      "red_flags_en": [
+        "First-ever episode or unexplained wheeze/stridor (especially in a child) needs prompt evaluation",
+        "Accompanying significant breathlessness, blue lips/skin, or confusion",
+        "Stridor at rest, rapidly worsening, or with drooling and inability to speak/drink normally → treat as an emergency",
+        "Use of chest/neck accessory muscles to breathe (retractions)",
+        "Wheeze triggered by an insect sting or medication → rule out anaphylaxis",
+        "Recurrent wheeze without a clear explanation"
+      ],
+      "red_flags_zh": [
+        "首次發作或無法解釋的喘鳴／哮鳴（尤其兒童）需儘速評估",
+        "合併明顯呼吸困難、嘴唇或皮膚發紺、意識混亂",
+        "靜息時仍有喘鳴、迅速惡化，或合併流口水、無法正常言語進食 → 視為急症",
+        "使用胸／頸部輔助肌呼吸（凹陷）",
+        "因蟲咬或藥物誘發的喘鳴 → 需排除過敏性休克",
+        "反覆發作而無明確誘因"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Wheeze with thin white phlegm",
+          "points_to": [
+            "pattern.cold_phlegm_obstructing_lung"
+          ],
+          "distinguishing": "Wheeze like a frog's croak, copious thin white phlegm, aversion to cold with cold limbs, worse with cold exposure"
+        },
+        {
+          "variant": "Wheeze with thick yellow phlegm",
+          "points_to": [
+            "pattern.phlegm_heat_in_lung"
+          ],
+          "distinguishing": "High-pitched wheeze, thick sticky yellow phlegm difficult to expectorate, fever and thirst, flushed face"
+        },
+        {
+          "variant": "Mild wheeze/shortness of breath worse on exertion with weak voice and daytime sweating",
+          "points_to": [
+            "pattern.lung_qi_deficiency"
+          ],
+          "distinguishing": "Inter-episode Lung Qi Deficiency without acute loud phlegm wheezing"
+        },
+        {
+          "variant": "Chronic severe dyspnea with difficulty inhaling deeply, cold knees, edema",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "Kidney Failing to Grasp Qi (advanced COPD/CHF — strict cardiopulmonary co-management)"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "喉中哮鳴，痰白清稀",
+          "points_to": [
+            "pattern.cold_phlegm_obstructing_lung"
+          ],
+          "distinguishing": "喉中哮鳴如水雞聲，痰白清稀量多，畏寒肢冷，遇冷加重"
+        },
+        {
+          "variant": "喉中哮鳴，痰黃黏稠",
+          "points_to": [
+            "pattern.phlegm_heat_in_lung"
+          ],
+          "distinguishing": "喉中哮鳴聲高，痰黃黏稠難咯，發熱口渴，面赤"
+        },
+        {
+          "variant": "喘鳴氣短、動則加劇、自汗語低、久咳無力",
+          "points_to": [
+            "pattern.lung_qi_deficiency"
+          ],
+          "distinguishing": "肺氣虛緩解期見氣短神疲，無急性大量痰鳴實象"
+        },
+        {
+          "variant": "久喘呼多吸少、動則喘甚、腰膝痠冷、下肢水腫",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "腎不納氣（常見於重度 COPD 或慢性心肺衰竭，須嚴密西醫心肺監護）"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.cold_sweating",
+      "name_en": "Profuse cold sweating",
+      "name_zh": "冷汗淋漓",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; with difficulty breathing → seek care immediately"
+        },
+        {
+          "dimension": "Course",
+          "why": "Sudden onset with other acute warning signs must be treated as an emergency, not observed and waited out"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Onset with severe pain, extreme fear, hypoglycemia, or blood loss each points to a different mechanism"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "IMMEDIATELY measure BP, HR, RR, SpO2, mental status, and skin perfusion (rule out shock, acute MI, hypoglycemia, or internal hemorrhage!), and ask about chest/abdominal pain and insulin/sulfonylurea timing"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Immediate point-of-care FINGERSTICK GLUCOSE (treat hypoglycemia immediately!) and 12-LEAD ECG (acute MI!); ED adds serial troponin, CBC, lactate, and pregnancy test if ectopic hemorrhage possible"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；合併呼吸困難需立即就醫"
+        },
+        {
+          "dimension": "病程",
+          "why": "突然發作且伴隨其他急症徵象，須視為危急狀況立即處理，不可拖延觀察"
+        },
+        {
+          "dimension": "誘因",
+          "why": "劇痛、極度恐懼、低血糖、失血後發作，各指向不同機轉"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "立即量測血壓、脈搏、呼吸速率、血氧與膚溫濕冷度（排查休克、心肌梗塞、低血糖或內出血！），觀察意識是否清醒、皮膚是否蒼白發紺，並詢問胸痛、腹痛或降血糖藥／胰島素使用時間"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "不明原因突發冷汗淋漓第一步立刻測「指尖血糖（低血糖可於數分鐘內致命但補糖即救命！）」與「12 導程心電圖（心肌梗塞無痛或典型冷汗！）」；急診依表現補測高敏感心肌旋轉蛋白、CBC、乳酸、驗孕（子宮外孕內出血！）"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.cad",
+        "cond.acute_ischemic_stroke",
+        "cond.panic_disorder"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Immediate fingerstick glucose & vital signs (BP, HR, SpO2)",
+        "Stat 12-lead ECG & troponin for suspected ACS",
+        "CBC, lactate, pregnancy test if shock or internal bleeding suspected"
+      ],
+      "red_flags_en": [
+        "Cold sweat with chest pain/pressure or palpitations → treat as possible heart attack, call emergency services",
+        "Cold sweat with dizziness or loss of consciousness (fainting)",
+        "Cold sweat with nausea/vomiting plus cold, clammy, or pale skin",
+        "Cold sweat with difficulty breathing",
+        "Cold sweat with seizures",
+        "Cold sweat with pale/blotchy cold limbs, rapid breathing, chills, or confusion → rule out sepsis"
+      ],
+      "red_flags_zh": [
+        "冷汗合併胸痛或胸悶、心悸 → 視為可能心肌梗塞，立即就醫",
+        "冷汗合併頭暈或意識喪失（暈厥）",
+        "冷汗合併噁心嘔吐，且皮膚濕冷蒼白",
+        "冷汗合併呼吸困難",
+        "冷汗合併癲癇發作",
+        "冷汗合併四肢冰冷斑駁、呼吸急促、寒顫或意識混亂 → 需排除敗血症"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Profuse cold sweat with cold limbs and faint pulse",
+          "points_to": [
+            "pattern.heart_yang_deficiency"
+          ],
+          "distinguishing": "Unrelenting cold sweat, cold extremities, pale complexion, faint thready pulse verging on imperceptible — a sign of sudden Yang qi collapse"
+        },
+        {
+          "variant": "Cold sweat with chest pain and tightness",
+          "points_to": [
+            "pattern.heart_blood_stasis"
+          ],
+          "distinguishing": "Sudden cold sweat with chest pain radiating to the back, oppressive chest tightness, cyanotic lips and nails"
+        },
+        {
+          "variant": "Profuse cold clammy sweat with icy limbs, obtundation, faint fading pulse",
+          "points_to": [
+            "pattern.yang_deficiency"
+          ],
+          "distinguishing": "Classical Yang Collapse corresponds to acute shock/cardiac arrest -> CALL 911 IMMEDIATELY!"
+        },
+        {
+          "variant": "Acute pale face, dizziness, nausea, cold sweat during acupuncture (needle fainting / vasovagal)",
+          "points_to": [
+            "pattern.qi_deficiency"
+          ],
+          "distinguishing": "Vasovagal needle fainting: IMMEDIATELY remove all needles, lay flat with legs elevated, check vitals/glucose; call 911 if chest pain or no rapid recovery!"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "冷汗淋漓，肢冷脈微",
+          "points_to": [
+            "pattern.heart_yang_deficiency"
+          ],
+          "distinguishing": "冷汗淋漓不止，四肢厥冷，面色蒼白，脈微欲絕，屬陽氣暴脫危候"
+        },
+        {
+          "variant": "冷汗淋漓，兼胸痛胸悶",
+          "points_to": [
+            "pattern.heart_blood_stasis"
+          ],
+          "distinguishing": "冷汗突然出現，兼胸痛徹背、胸悶如窒，唇甲青紫"
+        },
+        {
+          "variant": "冷汗伴嚴重低血壓休克、四肢厥冷、神志恍惚、脈微欲絕",
+          "points_to": [
+            "pattern.yang_deficiency"
+          ],
+          "distinguishing": "中醫「亡陽脫證」對應現代醫學休克／急重症，立即撥打 911 急救，絕非門診處理！"
+        },
+        {
+          "variant": "針刺過程中突發頭暈噁心、面色蒼白、冷汗淋漓（暈針）",
+          "points_to": [
+            "pattern.qi_deficiency"
+          ],
+          "distinguishing": "門診暈針（血管迷走神經反射）：立即起針、平臥抬高下肢、鬆衣通風、清醒者予溫糖水並量血壓脈搏；若未迅速恢復或胸痛立即撥 911！"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.hemiplegia",
+      "name_en": "Hemiplegia (one-sided body weakness)",
+      "name_zh": "半身不遂",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Course",
+          "why": "Sudden onset is almost always an emergency requiring the stroke pathway; gradual onset suggests a different neurological process"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Slurred speech, facial deviation, altered consciousness, vision change, or loss of balance → seek care immediately"
+        },
+        {
+          "dimension": "Location",
+          "why": "The extent of face/arm/leg involvement helps localise the lesion"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "FIRST separate ACUTE NEW hemiplegia (CALL 911 IMMEDIATELY; log Last Known Well!) from chronic stabilized post-stroke hemiparesis; neurological exam covers 0-5 motor strength, spasticity tone, hyperreflexia, Babinski sign (exam.babinski_sign), sensation, visual fields, and swallow safety"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Acute onset -> stat fingerstick glucose, non-contrast head CT, CTA/MRI stroke protocol; chronic rehab phase -> secondary stroke prevention labs (lipids, HbA1c, BP, AFib ECG) and multidisciplinary PT/OT/SLP"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "病程",
+          "why": "突然發作幾乎都是急症，須立即啟動中風流程；緩慢漸進者需考慮其他神經系統病變"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併言語謇澀、口眼喎斜、意識改變、視力改變、平衡失調 → 立即就醫"
+        },
+        {
+          "dimension": "部位",
+          "why": "面、臂、腿受累程度與範圍協助定位病灶"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "區分「急性新發偏癱（立即 911 中風急救，記錄最後正常時間！）」vs「陳舊穩定中風後遺症」；標準神經檢查含上下肢肌力分級（0–5）、肌張力痙攣、深腱反射亢進與巴賓斯基徵象（exam.babinski_sign）、感覺缺損、視野與吞嚥安全"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "急性新發偏癱：立即指尖血糖、無顯影劑腦部電腦斷層（排除出血）、CTA／腦部 MRI 與中風中心溶栓／取栓評估；慢性復健期追蹤血壓、血脂、HbA1c、心房顫動心電圖與復健功能量表"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.acute_ischemic_stroke",
+        "cond.stroke_rehab"
+      ],
+      "physical_exam_ids": [
+        "exam.babinski_sign",
+        "exam.deep_tendon_reflexes",
+        "exam.gait_assessment",
+        "exam.cn7_facial"
+      ],
+      "diagnostic_testing_workup": [
+        "Acute onset -> CALL 911 IMMEDIATELY (stat glucose, head CT, CTA/MRI)",
+        "Subacute/chronic -> secondary prevention (BP, LDL, HbA1c, ECG/Holter, carotid duplex)",
+        "Swallow evaluation (SLP) if any coughing/choking"
+      ],
+      "red_flags_en": [
+        "Sudden onset of one-sided face/arm/leg weakness → treat as stroke, call emergency services immediately",
+        "Face drooping on one side, or an uneven smile",
+        "One arm drifting downward when both are raised",
+        "Accompanying slurred or difficult speech",
+        "Sudden loss of balance/coordination, or sudden vision changes",
+        "Hemiplegia is almost always a reason to seek care as soon as possible"
+      ],
+      "red_flags_zh": [
+        "突然發生一側臉部、手臂或腿部無力 → 視為中風，立即撥打急救電話",
+        "一側臉部下垂，或笑起來不對稱",
+        "雙臂上舉時一側手臂下垂",
+        "合併言語含糊或說話困難",
+        "突然失去平衡或協調能力，或突然視力改變",
+        "半身不遂幾乎都是需要儘速就醫評估的徵象"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Sudden hemiplegia with impaired consciousness",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "Sudden-onset hemiplegia with clouded consciousness, facial deviation and slurred speech, typical of stroke affecting the organs"
+        },
+        {
+          "variant": "Hemiplegia with limb numbness",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Hemiplegia with numbness, dusky or ecchymotic tongue, longer disease course"
+        },
+        {
+          "variant": "Hemiplegia with shortness of breath and fatigue",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "Hemiplegia persisting without recovery, with shortness of breath, fatigue, spontaneous sweating, sallow complexion — typical of post-stroke qi deficiency with blood stasis"
+        },
+        {
+          "variant": "Post-stroke hemiparesis with heavy numb limbs, dizziness, greasy tongue coating",
+          "points_to": [
+            "pattern.wind_phlegm"
+          ],
+          "distinguishing": "Wind-Phlegm obstructing channels (post-acute rehabilitation phase ONLY alongside secondary stroke prevention!)"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "半身不遂突發，兼神昏",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "半身不遂突然發作，兼神志昏蒙、口眼喎斜、言語謇澀，多見於中風中臟腑"
+        },
+        {
+          "variant": "半身不遂，兼肢體麻木",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "半身不遂，肢體麻木不仁，舌質紫暗或有瘀斑，病程較久"
+        },
+        {
+          "variant": "半身不遂，兼氣短乏力",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "半身不遂日久不復，兼氣短乏力、自汗、面色萎黃，屬中風後氣虛血瘀"
+        },
+        {
+          "variant": "半身不遂伴患側麻木沉重、頭暈痰多、苔白膩脈弦滑",
+          "points_to": [
+            "pattern.wind_phlegm"
+          ],
+          "distinguishing": "風痰阻絡型中風恢復期，針灸復健僅限急性期完全穩定後配合標準神經復健與防再發藥物"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.facial_deviation",
+      "name_en": "Facial (mouth-eye) deviation / drooping",
+      "name_zh": "口眼喎斜",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Location",
+          "why": "Without delaying emergency care, document forehead movement, eyelid closure and mouth movement. Forehead involvement is a localization clue, not a stroke exclusion rule."
+        },
+        {
+          "dimension": "Course",
+          "why": "Sudden onset must be treated as possible stroke immediately; guidance explicitly advises against self-distinguishing Bell's palsy from stroke — seek care right away regardless"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Loss of speech, one-sided limb weakness, loss of balance, vision changes, severe headache, neck stiffness, seizures, sudden memory loss or personality change → call emergency services immediately"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Sudden facial droop ALWAYS prioritizes immediate 911 stroke triage (check arm weakness, speech, vision, balance — forehead wrinkling NEVER delays 911 because pontine stroke can involve the forehead too!); once stroke is excluded, assess exam.cn7_facial, eye-closure corneal protection, ear canal vesicles (Ramsay Hunt), and parotid gland"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Acute/atypical onset -> immediate ED neuroimaging; idiopathic Bell palsy requires medical oral corticosteroids within 72 hours + ocular lubrication/taping; Lyme serology in endemic regions; contrast MRI if progressive >3 weeks or non-recovering"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "部位",
+          "why": "在不延誤急救的前提下，記錄額部、眼瞼閉合與口角活動。前額是否受累僅為神經定位線索，不是排除中風的依據。"
+        },
+        {
+          "dimension": "病程",
+          "why": "突然發生須立即視為可能中風；醫療指引明確指出不應自行判斷是貝爾氏麻痺還是中風，一律儘速就醫"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併言語喪失、單側肢體無力、失去平衡、視力改變、劇烈頭痛、頸部僵硬、抽搐、突發記憶喪失或人格改變 → 立即撥打急救電話"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "突發顏面歪斜第一步永遠優先排除急性腦中風（立即檢查肢體無力、言語不清、視力／平衡異常；額部皺眉測試「絕不可延誤 911 急救」，因腦幹橋腦中風亦會累及前額！）；穩定周邊面癱檢查 exam.cn7_facial、閉眼不全角膜暴露保護，以及外耳道水泡（Ramsay Hunt 帶狀皰疹）與腮腺觸診"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "任何急性突發或合併其他神經異常者立即急診腦部影像；特發性貝爾氏麻痺由醫師於 72 小時內啟動口服類固醇（重度加抗病毒藥）與眼部人工淚液／夜間護眼；若具蜱蟲流行區史查萊姆病血清，若 >3 週持續進展或無恢復須腦部顯影 MRI 排除腫瘤"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.acute_ischemic_stroke",
+        "cond.stroke_rehab"
+      ],
+      "physical_exam_ids": [
+        "exam.cn7_facial",
+        "exam.cn8_vestibulocochlear",
+        "exam.cn5_trigeminal"
+      ],
+      "diagnostic_testing_workup": [
+        "Sudden facial droop -> CALL 911 IMMEDIATELY (do NOT delay for forehead check!)",
+        "Medical oral steroid window <=72h for Bell palsy + corneal eye protection",
+        "Lyme serology if endemic exposure; contrast brain/IAC MRI if progressive or non-recovering >3 weeks"
+      ],
+      "red_flags_en": [
+        "Facial drooping appearing suddenly → treat as possible stroke, seek care immediately (guidance explicitly advises against trying to self-distinguish Bell's palsy from stroke)",
+        "Accompanying loss of speech (aphasia)",
+        "Accompanying sudden vision loss or double vision",
+        "Accompanying sudden loss of balance/coordination",
+        "Accompanying sudden severe headache, neck stiffness, nausea/vomiting",
+        "Accompanying seizures, sudden memory loss, or personality/emotional change",
+        "Sudden loss of any sense (vision, hearing, smell, taste, touch) alongside the facial asymmetry"
+      ],
+      "red_flags_zh": [
+        "突然出現面部下垂 → 視為中風可能，立即就醫（醫療指引明確不建議自行分辨是貝爾氏麻痺或中風）",
+        "合併言語喪失（失語）",
+        "合併突發視力喪失或複視",
+        "合併突發平衡或協調喪失",
+        "合併劇烈頭痛、頸部僵硬、噁心嘔吐",
+        "合併抽搐、突發記憶喪失或人格／情緒改變",
+        "合併視覺、聽覺、嗅覺、味覺或觸覺任何一種突然喪失"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Facial droop with forehead involvement (differentiate after emergency evaluation)",
+          "points_to": [
+            "pattern.wind_external"
+          ],
+          "distinguishing": "External wind obstructing the channels is a traditional TCM consideration, but this appearance may also occur in stroke. Sudden symptoms require emergency response; TCM differentiation follows medical evaluation."
+        },
+        {
+          "variant": "Facial droop with limb weakness or speech, vision or balance changes",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "Sudden accompanying neurologic symptoms require an immediate call to 911 or the local emergency number, regardless of forehead movement. TCM wind-pattern reasoning is for learning after emergency care, not a diagnosis of stroke."
+        },
+        {
+          "variant": "Facial droop with severe otalgia, ear-canal/auricle vesicles, vertigo or hearing loss",
+          "points_to": [
+            "pattern.liver_gallbladder_damp_heat"
+          ],
+          "distinguishing": "Strongly suggests Ramsay Hunt syndrome (herpes zoster oticus) -> urgent antiviral + steroid therapy!"
+        },
+        {
+          "variant": "Protracted non-recovering facial weakness with stiffness, fatigue, pale complexion",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "Chronic deficiency/stasis phase — ensure MRI ruled out mass and avoid excessive electro-stimulation promoting synkinesis"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "口眼喎斜，前額受累（急症評估後辨證）",
+          "points_to": [
+            "pattern.wind_external"
+          ],
+          "distinguishing": "傳統中醫可考慮風邪中絡，但此類表現亦可出現在中風。突發症狀立即啟動急救，病因釐清後才進行中醫辨證。"
+        },
+        {
+          "variant": "口眼喎斜，兼肢體無力或言語、視力、平衡異常",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "突發合併神經症狀應立即撥打911或當地急救電話，不論額紋是否保留。中醫風證僅為急症處置後的學習辨證方向，不可據此確診中風。"
+        },
+        {
+          "variant": "口眼喎斜伴耳後劇痛、外耳道或耳廓水泡、聽力眩暈",
+          "points_to": [
+            "pattern.liver_gallbladder_damp_heat"
+          ],
+          "distinguishing": "高度提示帶狀皰疹膝狀神經節感染（Ramsay Hunt 症候群），須立即西醫抗病毒＋類固醇治療！"
+        },
+        {
+          "variant": "面癱久治不癒、面部肌肉僵緊痙攣或萎縮、面色無華",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "正虛絡瘀恢復後期，須先確認已完成影像排除結構壓迫並防聯帶運動（synkinesis）"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.altered_consciousness",
+      "name_en": "Altered / impaired consciousness",
+      "name_zh": "神志不清",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Course",
+          "why": "Sudden onset should prompt ruling out stroke, metabolic disturbance, or poisoning first; gradual onset suggests a neurodegenerative process"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "One-sided weakness, speech difficulty, severe headache suggest stroke; high fever with neck stiffness suggests meningitis; seizures, chest pain, or breathing difficulty require immediate management"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Head trauma, drug/toxin exposure, a history of diabetes (hypoglycemia), or signs of infection provide etiological clues"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "ABSOLUTE 911 EMERGENCY! Immediately evaluate ABCs, GCS, SpO2, BP/HR/temp, bilateral pupils (pinpoint -> opioid overdose/naloxone!; asymmetric -> herniation!), meningismus, and trauma signs"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Immediate fingerstick glucose & naloxone check; ED runs AEIOU-TIPS workup (BMP/electrolytes, ABG/VBG, ammonia, CBC, lactate, blood cultures, tox screen, ECG, stat head CT)"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "病程",
+          "why": "突發者需優先排除中風、代謝異常、中毒等急症；緩慢進行者需考慮神經退化性疾病"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併一側肢體無力、言語障礙、劇烈頭痛提示中風；合併高熱、頸部僵硬提示腦膜炎；合併抽搐、胸痛、呼吸困難需立即處理"
+        },
+        {
+          "dimension": "誘因",
+          "why": "頭部外傷、藥物或毒物接觸史、糖尿病病史（低血糖）、感染徵象等提供病因線索"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "絕對最高級 911 醫療急症！立即評估 ABC 氣道呼吸循環、格拉斯哥昏迷指數（GCS）、血氧、血壓體溫、雙側瞳孔大小對光反應（針尖瞳孔提示鴉片過量→納洛酮！瞳孔不等大提示腦疝！）、頸僵與外傷痕跡"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "現場首要立即「指尖血糖」（AEIOU-TIPS 系統排查：酒精、腦病／肝腎、胰島素低血糖、鴉片過量、尿毒、外傷、感染敗血症、精神、中風／癲癇），急診即刻執行血氣、電解質、血氨、毒物篩檢、ECG 與頭部電腦斷層"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.acute_ischemic_stroke",
+        "cond.acute_kidney_injury",
+        "cond.alcohol_use"
+      ],
+      "physical_exam_ids": [
+        "exam.cn3_oculomotor",
+        "exam.kernig_sign",
+        "exam.brudzinski_sign",
+        "exam.babinski_sign"
+      ],
+      "diagnostic_testing_workup": [
+        "CALL 911 IMMEDIATELY — ABCs, fingerstick glucose, pulse oximetry, naloxone if opioid suspected",
+        "ED AEIOU-TIPS labs (BMP, LFTs/ammonia, CBC, lactate, tox screen, blood cultures)",
+        "Stat non-contrast head CT & ECG"
+      ],
+      "red_flags_en": [
+        "Sudden confusion plus one-sided weakness, slurred speech, or severe headache → seek care immediately (rule out stroke)",
+        "Altered mental status with high fever and stiff neck (rule out meningitis)",
+        "Altered mental status with seizures, chest pain, or trouble breathing",
+        "Cannot be roused, or cannot protect the airway (e.g. absent gag reflex) → emergency airway management needed",
+        "A unilateral dilated, non-reactive pupil, or rising blood pressure with falling heart rate (Cushing reflex) → suggests impending brain herniation",
+        "Sudden disorientation, distractibility, or unusual behaviour (delirium) is itself considered a medical emergency"
+      ],
+      "red_flags_zh": [
+        "突然意識混亂合併一側肢體無力、言語含糊或劇烈頭痛 → 立即就醫（排除中風）",
+        "意識改變合併高燒與頸部僵硬（排除腦膜炎）",
+        "意識改變合併抽搐、胸痛或呼吸困難",
+        "無法喚醒、不能保護呼吸道（如喪失嘔吐反射）→ 需緊急呼吸道處置",
+        "出現單側瞳孔放大且對光無反應，或血壓上升合併心跳變慢（庫欣氏反應）→ 提示腦疝迫近",
+        "突然定向力喪失、注意力渙散、行為異常（譫妄）本身即為醫療急症"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Clouded consciousness with hemiplegia and facial deviation",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "Sudden clouded/impaired consciousness with hemiplegia, facial deviation and slurred speech, typical of stroke affecting the organs"
+        },
+        {
+          "variant": "Clouded consciousness with phlegm-blocked breathing",
+          "points_to": [
+            "pattern.phlegm_misting_heart"
+          ],
+          "distinguishing": "Clouded consciousness with rattling phlegm sounds in the throat, coarse breathing, cold limbs"
+        },
+        {
+          "variant": "Clouded consciousness with high fever and agitation",
+          "points_to": [
+            "pattern.phlegm_fire_disturbing_heart"
+          ],
+          "distinguishing": "Clouded consciousness with delirious speech, high fever and agitation, sometimes convulsions, deep red tongue"
+        },
+        {
+          "variant": "Impaired consciousness with icy limbs, profuse cold sweat, faint breathing and pulse",
+          "points_to": [
+            "pattern.yang_deficiency"
+          ],
+          "distinguishing": "Classical Collapse pattern -> CALL 911 / EMS resuscitation immediately!"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "神志昏蒙，兼半身不遂、口眼喎斜",
+          "points_to": [
+            "pattern.liver_wind"
+          ],
+          "distinguishing": "突然神志昏蒙不清，兼半身不遂、口眼喎斜、言語謇澀，多見於中風中臟腑"
+        },
+        {
+          "variant": "神志昏蒙，兼痰壅氣粗",
+          "points_to": [
+            "pattern.phlegm_misting_heart"
+          ],
+          "distinguishing": "神志昏蒙，喉間痰聲漉漉，呼吸氣粗，肢體不溫"
+        },
+        {
+          "variant": "神志昏蒙，高熱煩躁",
+          "points_to": [
+            "pattern.phlegm_fire_disturbing_heart"
+          ],
+          "distinguishing": "神志昏蒙譫語，高熱煩躁，甚則抽搐，舌紅絳"
+        },
+        {
+          "variant": "神志昏蒙伴四肢厥冷、大汗淋漓、呼吸微弱、脈微欲絕",
+          "points_to": [
+            "pattern.yang_deficiency"
+          ],
+          "distinguishing": "中醫危重脫證對應休克／心跳呼吸停止前期，立即撥打 911 並視需要啟動急救復甦！"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.jaundice",
+      "name_en": "Jaundice",
+      "name_zh": "黃疸",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "Confusion or disorientation suggests hepatic encephalopathy; fever with right-upper-quadrant pain (Charcot's triad) suggests acute cholangitis; itching, dark urine and pale stools suggest biliary obstruction"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Recent medication use, alcohol history, viral hepatitis exposure, or a history of gallstones provides etiological clues"
+        },
+        {
+          "dimension": "Course",
+          "why": "Rapid worsening (especially with fever and abdominal pain) must be treated as an emergency; gradual chronic onset still needs full evaluation"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Inspect sclera and sublingual frenulum in natural light (bilirubin >2.5-3 mg/dL), RUQ Murphy sign, painless palpable gallbladder (Courvoisier sign -> malignancy!), hepatosplenomegaly, ascites, spider angiomata, and asterixis (encephalopathy!)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "ALL new jaundice requires prompt medical workup: total & direct bilirubin, AST/ALT/ALP/GGT, albumin, PT/INR, CBC/hemolysis labs, viral hepatitis panel, and RUQ ultrasound (biliary obstruction); IMMEDIATELY halt all non-essential herbs/supplements (rule out DILI/HILI!)"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "合併意識混亂、定向力障礙提示肝性腦病；合併發熱、右上腹痛（夏科氏三聯徵）提示急性膽管炎；合併皮膚搔癢、深色尿、淺色糞便提示膽道阻塞"
+        },
+        {
+          "dimension": "誘因",
+          "why": "近期用藥史、飲酒史、病毒性肝炎接觸史、膽結石病史提供病因線索"
+        },
+        {
+          "dimension": "病程",
+          "why": "急性快速加重（尤其合併發熱腹痛）須視為急症；慢性緩慢出現者仍需完整評估"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "自然光下檢查鞏膜與舌下黏膜發黃（血清膽紅素通常 >2.5–3 mg/dL 顯現）、右上腹墨菲氏徵象（膽囊炎）、無痛腫大膽囊（Courvoisier 徵象警示胰頭／膽管腫瘤！）、肝脾腫大、腹水、蜘蛛痣與撲翼樣震顫（肝性腦病變！）"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "所有新發黃疸均須立即西醫檢驗！查總／直接（結合型）膽紅素、AST/ALT/ALP/GGT、白蛋白、PT/INR、CBC／網狀紅血球／LDH／haptoglobin（排除溶血！）、病毒性肝炎血清（A/B/C）及「右上腹超音波」排除膽道阻塞；立即停用所有非必要草藥與保健品（排查藥物／草藥性肝損傷 DILI/HILI！）"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.primary_biliary_cholangitis",
+        "cond.nafld",
+        "cond.alcohol_use"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Total & direct bilirubin, AST, ALT, ALP, GGT, albumin, PT/INR",
+        "CBC, reticulocytes, LDH, haptoglobin (if unconjugated/hemolysis), viral hepatitis A/B/C",
+        "RUQ abdominal ultrasound immediately; audit ALL drugs & herbal supplements (HILI/DILI!)"
+      ],
+      "red_flags_en": [
+        "Jaundice with confusion or disorientation → suggests hepatic encephalopathy, a medical emergency",
+        "Fever with right-upper-quadrant abdominal pain and jaundice (Charcot's triad) → suggests acute cholangitis, needs urgent antibiotics and biliary drainage",
+        "Any yellowing of skin or eyes warrants prompt medical evaluation",
+        "Accompanying itchy skin, dark urine, and pale/clay-coloured stools → suggests biliary obstruction",
+        "In someone with known liver disease, worsening jaundice, increasing abdominal swelling (ascites), or new fever → seek care immediately"
+      ],
+      "red_flags_zh": [
+        "黃疸合併意識混亂、定向力障礙 → 提示肝性腦病，屬醫療急症",
+        "黃疸合併發熱與右上腹痛（夏科氏三聯徵）→ 提示急性膽管炎，須緊急抗生素與膽道引流",
+        "任何皮膚或眼白發黃都應儘速就醫評估",
+        "合併皮膚搔癢、深色尿液、淺色（陶土狀）糞便 → 提示膽道阻塞",
+        "既有肝病病史者，黃疸加重、腹部腫脹（腹水）或新發發熱 → 須立即就醫"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Bright orange-yellow jaundice with fever and hypochondriac pain",
+          "points_to": [
+            "pattern.liver_gallbladder_damp_heat"
+          ],
+          "distinguishing": "Bright, orange-peel-like jaundice of skin and eyes with fever, hypochondriac pain, bitter taste, dark urine, yellow greasy tongue coating"
+        },
+        {
+          "variant": "Dull, smoky jaundice with cold intolerance",
+          "points_to": [
+            "pattern.spleen_yang_deficiency"
+          ],
+          "distinguishing": "Dull, smoky-yellow discoloration of skin and eyes with epigastric fullness, cold intolerance and cold limbs, loose stool — a \"yin jaundice\" pattern"
+        },
+        {
+          "variant": "Jaundice with intense pruritus, pale clay-colored stools, dark tea urine",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Cholestatic/obstructive pattern (choledocholithiasis, PBC, pancreaticobiliary mass -> urgent imaging!)"
+        },
+        {
+          "variant": "Rapidly deepening bright-gold jaundice with high fever, confusion, bleeding",
+          "points_to": [
+            "pattern.blood_heat"
+          ],
+          "distinguishing": "Acute Fulminant Jaundice (acute liver failure / ascending cholangitis) -> IMMEDIATE ED!"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "黃疸鮮明如橘，兼發熱脅痛",
+          "points_to": [
+            "pattern.liver_gallbladder_damp_heat"
+          ],
+          "distinguishing": "身目俱黃，色鮮明如橘皮，兼發熱、脅痛、口苦、小便黃赤，舌苔黃膩"
+        },
+        {
+          "variant": "黃疸晦暗如煙燻，兼畏寒",
+          "points_to": [
+            "pattern.spleen_yang_deficiency"
+          ],
+          "distinguishing": "身目俱黃，色晦暗如煙燻，兼脘腹脹悶、畏寒肢冷、大便溏薄，屬陰黃"
+        },
+        {
+          "variant": "身目黃染伴皮膚劇烈搔癢、灰白陶土色大便、茶色尿",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "膽汁鬱積或阻塞性黃疸（高度警覺總膽管結石、PBC 或胰膽腫瘤，須立即超音波／MRCP／ERCP！）"
+        },
+        {
+          "variant": "黃疸迅速加深如金、高熱神昏譫語、齒鼻出血（急黃）",
+          "points_to": [
+            "pattern.blood_heat"
+          ],
+          "distinguishing": "「急黃」對應急性肝衰竭／急性化膿性膽管炎（Charcot 三聯徵／Reynolds 五聯徵），立即急診！"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.bloody_stool",
+      "name_en": "Bloody stool / rectal bleeding",
+      "name_zh": "便血",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Quality",
+          "why": "Bright red blood usually comes from the anorectum; darker red suggests a more proximal colonic source; black tarry stool (melena) suggests an upper GI source"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Abdominal pain, unintentional weight loss, or a change in bowel habit → raises concern for colorectal malignancy or inflammatory bowel disease; dizziness, palpitations, cold sweating → suggests significant blood loss, evaluate immediately"
+        },
+        {
+          "dimension": "Course",
+          "why": "Continued bleeding despite a known history of treated hemorrhoids should still prompt colonoscopy rather than being attributed to hemorrhoids by default"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "A history of pelvic radiation or pelvic surgery warrants particular attention to a new bleeding episode"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Check orthostatic vitals (hemodynamic instability!), abdominal tenderness, conjunctival pallor, and medical anorectal/DRE exam distinguishing bright-red hematochezia from tarry black melena (upper GI bleed!)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Audit NSAIDs, aspirin, anticoagulants! Check CBC, coagulation panel, ferritin; unexplained/recurrent rectal bleeding, melena, anemia, weight loss, or age >=45 mandates colonoscopy (or EGD for melena) — NEVER assume hemorrhoids without medical confirmation!"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "性質",
+          "why": "鮮紅色多來自肛門直腸；暗紅色需考慮較高位結腸；黑便（柏油便）提示上消化道出血"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併腹痛、不明原因體重減輕、排便習慣改變 → 需排除大腸直腸腫瘤或發炎性腸道疾病；合併頭暈、心悸、冒冷汗 → 提示失血量大，需立即評估"
+        },
+        {
+          "dimension": "病程",
+          "why": "已知痔瘡病史但便血持續未緩解，仍應安排大腸鏡檢查，不可逕自歸因於痔瘡"
+        },
+        {
+          "dimension": "誘因",
+          "why": "曾接受骨盆腔放射治療或手術史，本次便血需特別留意"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "優先評估生命徵象與臥立姿勢性血壓心率（排查失血性休克！）、腹部壓痛反彈痛、結膜蒼白，並由西醫執行肛門檢查與直腸指診確認色澤（鮮紅滴血 vs 暗紅混便 vs 柏油黑便 melena 提示上消化道出血！）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "核對 NSAIDs、阿斯匹靈與抗凝血藥（華法林／DOACs）！檢驗 CBC（血紅素／MCV）、凝血功能與鐵蛋白；45 歲以上或任何不明原因／反覆／混便暗紅血便、體重減輕或貧血者「必須安排大腸鏡（黑便則先胃鏡）」排除惡性腫瘤與潰瘍，絕不可直接假設只是痔瘡！"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.ulcerative_colitis",
+        "cond.crohn_disease",
+        "cond.hemorrhoids",
+        "cond.duodenitis"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Orthostatic vitals & immediate ED if brisk bleeding, melena, syncope, or anticoagulated",
+        "CBC, PT/INR, CMP, ferritin",
+        "Colonoscopy (or EGD if melena) to exclude colorectal malignancy, IBD, or ulcer"
+      ],
+      "red_flags_en": [
+        "Bleeding with abdominal pain, unintentional weight loss, or a change in bowel habit → raises concern for colorectal malignancy or inflammatory bowel disease",
+        "Accompanying tenesmus, spurious/overflow diarrhea, or painful defecation",
+        "History of pelvic radiation or pelvic surgery with new bleeding",
+        "Chronic bleeding causing significant anemia",
+        "Hemodynamic instability (e.g. tachycardia, hypotension) with rectal bleeding requires immediate resuscitation, not routine referral",
+        "Continued bleeding despite treated/resolved hemorrhoids should prompt colonoscopy rather than default attribution to hemorrhoids"
+      ],
+      "red_flags_zh": [
+        "便血合併腹痛、不明原因體重減輕或排便習慣改變 → 需排除大腸直腸惡性腫瘤或發炎性腸道疾病",
+        "合併裡急後重、假性腹瀉或排便時疼痛",
+        "曾接受骨盆腔放射治療或手術史，本次便血",
+        "慢性出血已導致明顯貧血",
+        "合併心跳過快、血壓過低等血流動力學不穩定徵象 → 需立即輸液復甦，不可僅作常規轉診",
+        "痔瘡病史已治療但便血持續 → 應安排大腸鏡而非逕自歸因痔瘡"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Bright red blood with anal burning",
+          "points_to": [
+            "pattern.large_intestine_damp_heat"
+          ],
+          "distinguishing": "Bright red blood in greater amount, burning anal pain, sticky stool, yellow greasy tongue coating"
+        },
+        {
+          "variant": "Dark blood, blood before stool",
+          "points_to": [
+            "pattern.spleen_not_governing_blood"
+          ],
+          "distinguishing": "Dull dark blood, blood appearing before the stool or mixed in, with fatigue, sallow complexion, poor appetite, loose stool"
+        },
+        {
+          "variant": "Dark purplish clotted bloody stools with fixed lower-abdominal stabbing pain",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Intestinal Blood Stasis — mandatory colonoscopy to rule out neoplasm or ischemic colitis"
+        },
+        {
+          "variant": "Bright-red streaks on dry hard stools with straining and dry tongue",
+          "points_to": [
+            "pattern.large_intestine_fluid_deficiency"
+          ],
+          "distinguishing": "Intestinal fluid dryness with straining (fissure/hemorrhoids, still requires medical verification)"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "便血鮮紅，肛門灼熱",
+          "points_to": [
+            "pattern.large_intestine_damp_heat"
+          ],
+          "distinguishing": "便血鮮紅，量較多，肛門灼熱疼痛，大便黏滯不爽，舌苔黃膩"
+        },
+        {
+          "variant": "便血暗紅，先血後便",
+          "points_to": [
+            "pattern.spleen_not_governing_blood"
+          ],
+          "distinguishing": "便血色暗淡，先血後便或血便混雜，兼神疲乏力、面色萎黃、食少便溏"
+        },
+        {
+          "variant": "便血色紫暗或有瘀塊、小腹固定刺痛、舌質紫暗",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "腸絡瘀阻，必須先由大腸鏡排除息肉、腫瘤或缺血性腸炎"
+        },
+        {
+          "variant": "便血鮮紅伴口乾咽燥、大便乾結難解、舌紅少苔",
+          "points_to": [
+            "pattern.large_intestine_fluid_deficiency"
+          ],
+          "distinguishing": "腸燥津虧排便努責傷絡（常見肛裂／內痔，仍須西醫評估排除器質病變）"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.rectal_prolapse",
+      "name_en": "Anal/rectal prolapse or protruding mass",
+      "name_zh": "肛門腫物脫出",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Severity",
+          "why": "Whether the mass reduces spontaneously, needs manual reduction, or cannot be reduced at all is the key severity question"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Tissue that stays protruded and cannot be reduced → risk of incarceration/strangulation, a surgical emergency; accompanying mucus, stool, or blood leakage"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Prolonged squatting/sitting, chronic constipation with straining, postpartum status, or chronic cough increase intra-abdominal pressure"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "New or ongoing hematochezia, a change in bowel habit, or abdominal pain warrants colonoscopy to exclude a more proximal lesion"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Medical/colorectal inspection differentiates full-thickness rectal prolapse (concentric mucosal rings) from prolapsed internal hemorrhoids (radial grooves) or prolapsing polyp/mass, and checks urgently for incarceration/ischemia/necrosis!"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Adult new rectal prolapse requires colorectal surgery evaluation and colonoscopy (exclude lead-point neoplasm); pediatric prolapse warrants chronic constipation workup and cystic fibrosis screening"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "程度",
+          "why": "能否自行回納、需用手推回、或完全無法回納，是嚴重度分級的關鍵問題"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "脫出組織持續在外且無法推回 → 有嵌頓、缺血壞死風險，屬外科急症；合併黏液、糞便或血液滲漏"
+        },
+        {
+          "dimension": "誘因",
+          "why": "久蹲久坐、慢性便秘用力、產後、長期咳嗽等增加腹壓的因素"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併新發或持續便血、排便習慣改變、腹痛，需安排大腸鏡排除更近端病灶"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "由外科／大腸直腸專科視診區分「全層直腸脫垂（同心環狀黏膜皺褶）」vs「脫出內痔（放射狀分葉）」vs「直腸息肉／腫瘤脫出」，並緊急評估有無嵌頓水腫發紫壞死（急診外科！）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "成人新發直腸脫垂須由大腸直腸外科評估並安排大腸鏡（排除引導性腫瘤病灶）及骨盆底機能評估；兒童脫垂則需篩查囊性纖維化（汗氯測試）與慢性便秘／寄生蟲"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.hemorrhoids",
+        "cond.chronic_constipation"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "Immediate ED surgery if irreducible, dark/dusky, intensely painful (incarcerated/strangulated!)",
+        "Colorectal surgery evaluation & colonoscopy to rule out lead-point neoplasm",
+        "Pelvic floor assessment & stool-softening regimen"
+      ],
+      "red_flags_en": [
+        "A red, fleshy mass that stays protruded and does not reduce → suggests true rectal prolapse rather than simple hemorrhoids",
+        "Incarceration — prolapsed tissue stuck outside the anus that cannot be manually reduced → risk of strangulation and tissue necrosis, a surgical emergency",
+        "Accompanying leakage of mucus, stool, or blood from the anus",
+        "Accompanying persistent sensation of incomplete evacuation, or anal pain/itching",
+        "New or continued hematochezia, change in bowel habit, or abdominal pain → should prompt colonoscopy to exclude a more proximal lesion, not just local anorectal treatment"
+      ],
+      "red_flags_zh": [
+        "脫出的紅色肉狀組織持續在外、無法推回 → 提示真正的直腸脫出而非單純痔瘡",
+        "脫出組織嵌頓（卡在肛門外無法手動回納）→ 有缺血壞死風險，屬外科急症",
+        "合併黏液、糞便或血液由肛門滲漏",
+        "合併持續排便不盡感或肛門疼痛、搔癢",
+        "合併新發或持續便血、排便習慣改變、腹痛 → 應安排大腸鏡排除更近端病灶，而非僅局部處置"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Protruding mass requiring manual reduction",
+          "points_to": [
+            "pattern.spleen_qi_sinking"
+          ],
+          "distinguishing": "Recurrent protruding anal mass, worse with exertion or prolonged standing/squatting, requires manual reduction, with shortness of breath and low energy"
+        },
+        {
+          "variant": "Protruding mass with burning swelling",
+          "points_to": [
+            "pattern.large_intestine_damp_heat"
+          ],
+          "distinguishing": "Protruding anal mass with burning, swelling pain, sticky stool, a heavy dragging sensation in the anus"
+        },
+        {
+          "variant": "Prolapse precipitated by chronic straining with dry hard stools",
+          "points_to": [
+            "pattern.large_intestine_fluid_deficiency"
+          ],
+          "distinguishing": "Straining-driven prolapse requiring stool softening alongside surgical evaluation"
+        },
+        {
+          "variant": "Recurrent prolapse in frail older adult with cold knees and nocturia",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "Lower-burner Kidney Yang/Qi laxity with pelvic floor weakness"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "肛門腫物脫出，需手推回納",
+          "points_to": [
+            "pattern.spleen_qi_sinking"
+          ],
+          "distinguishing": "肛門腫物反覆脫出，勞累或久站久蹲後加重，需用手推回，兼氣短乏力、少氣懶言"
+        },
+        {
+          "variant": "肛門腫物脫出，灼熱腫痛",
+          "points_to": [
+            "pattern.large_intestine_damp_heat"
+          ],
+          "distinguishing": "肛門腫物脫出，兼灼熱腫痛、大便黏滯不爽、肛門墜脹"
+        },
+        {
+          "variant": "脫肛伴大便乾結努責、口乾消瘦、久秘傷津",
+          "points_to": [
+            "pattern.large_intestine_fluid_deficiency"
+          ],
+          "distinguishing": "長期便秘過度用力誘發脫出，高纖軟便減少努責為關鍵基礎"
+        },
+        {
+          "variant": "脫肛日久難納、腰膝痠冷、畏寒夜尿（高齡腎虛）",
+          "points_to": [
+            "pattern.kidney_yang_deficiency"
+          ],
+          "distinguishing": "高齡下焦腎氣陽虛失固，伴明顯骨盆底肌鬆弛"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.muscle_atrophy",
+      "name_en": "Muscle atrophy / wasting",
+      "name_zh": "肌肉萎縮",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Location",
+          "why": "One limb visibly smaller than the other suggests neurogenic atrophy and warrants localising the lesion"
+        },
+        {
+          "dimension": "Course",
+          "why": "Neurogenic atrophy tends to progress faster than disuse atrophy, and is often accompanied by numbness, tingling or weakness"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Gait/balance problems, speech or swallowing difficulty, facial weakness, or progressive cognitive decline → suggest a systemic neurodegenerative cause, warrants prompt evaluation; a short history of painful weakness suggests inflammatory myositis"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "A history of prolonged bed rest or immobilisation (e.g. cast) provides an etiological clue for disuse"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Measure symmetric limb circumferences; distinguish focal (thenar atrophy -> severe CTS; first dorsal interosseous -> ulnar/nTOS!) vs generalized wasting; check fasciculations, motor strength, DTRs (exam.deep_tendon_reflexes), and Babinski sign (exam.babinski_sign — mixed UMN+LMN suggests ALS!)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Neurology referral for EMG/NCS, serum CK, TSH, vitamin B12, HbA1c, and targeted spine/plexus MRI to distinguish disuse, radiculopathy, entrapment neuropathy, inflammatory myopathy, or motor neuron disease"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "部位",
+          "why": "單側明顯較對側細小提示神經性萎縮，需定位病灶"
+        },
+        {
+          "dimension": "病程",
+          "why": "神經性萎縮發展速度通常較廢用性快，且常合併麻木、刺痛或無力"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併步態或平衡問題、言語或吞嚥困難、面部無力、認知功能漸退 → 提示系統性神經退化性疾病，需儘速評估；短期內出現的疼痛性無力提示發炎性肌炎"
+        },
+        {
+          "dimension": "誘因",
+          "why": "長期臥床、石膏固定等廢用病史提供病因線索"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "對稱量測肢體周徑、檢查局部（神經根／周邊神經壓迫，如大魚際萎縮提示重度腕隧道正中神經損傷、骨間肌萎縮提示尺神經／胸廓出口！）vs 廣泛對稱萎縮，並評估「肌束顫動（fasciculations）」、肌力、深腱反射（exam.deep_tendon_reflexes）與巴賓斯基徵象（exam.babinski_sign，上下運動神經元並存警示 ALS！）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "肌萎縮須轉診神經內科安排肌電圖與神經傳導檢查（EMG/NCS）、血清肌酸激酶（CK）、TSH、維生素 B12、HbA1c 及對應脊椎／神經叢 MRI，以釐清廢用性、神經根壓迫、周邊神經病變、肌炎或運動神經元疾病"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.polymyositis",
+        "cond.thoracic_outlet_syndrome",
+        "cond.carpal_tunnel",
+        "cond.lumbar_disc_herniation"
+      ],
+      "physical_exam_ids": [
+        "exam.deep_tendon_reflexes",
+        "exam.babinski_sign",
+        "exam.gait_assessment"
+      ],
+      "diagnostic_testing_workup": [
+        "EMG / nerve conduction studies (NCS)",
+        "Serum CK, TSH, vitamin B12, HbA1c, ESR/CRP",
+        "Targeted spine/brain MRI & neurology specialist evaluation"
+      ],
+      "red_flags_en": [
+        "Rapid-onset atrophy with numbness, tingling, or weakness in the affected limb → suggests a neurogenic cause, warrants prompt evaluation",
+        "One limb visibly smaller than the other (asymmetric wasting)",
+        "Concurrent gait/balance problems, speech or swallowing difficulty, facial weakness, or progressive cognitive decline → suggests a systemic neurodegenerative cause",
+        "A short history (weeks to months) of painful weakness developing in adulthood → suggests inflammatory myositis rather than simple disuse atrophy"
+      ],
+      "red_flags_zh": [
+        "萎縮發展速度較快，合併患側肢體麻木、刺痛或無力 → 提示神經性病因，需儘速評估",
+        "一側肢體明顯較對側細小（不對稱萎縮）",
+        "合併步態或平衡問題、言語或吞嚥困難、臉部無力，或漸進性認知功能減退 → 提示系統性神經退化性疾病",
+        "短期內（數週至數月）出現的疼痛性無力，成年後新發 → 提示發炎性肌炎，而非單純廢用性萎縮"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Muscle atrophy with limb numbness and weakness",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "Progressive muscle atrophy with limb weakness, numbness, sallow complexion, fatigue"
+        },
+        {
+          "variant": "Muscle atrophy with weak low back and knees",
+          "points_to": [
+            "pattern.kidney_essence_deficiency"
+          ],
+          "distinguishing": "Long-standing muscle atrophy with weak aching low back and knees, unsteady gait, low spirits, mainly in chronic illness or older patients"
+        },
+        {
+          "variant": "Progressive limb muscle thinning and weakness with poor appetite and loose stools",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "Spleen governs muscles — check nutrition, sarcopenia, malabsorption"
+        },
+        {
+          "variant": "Wasting with sinew stiffness/cramping, dry eyes, lumbar weakness, dry red tongue",
+          "points_to": [
+            "pattern.liver_kidney_yin_deficiency"
+          ],
+          "distinguishing": "Chronic Liver-Kidney Yin depletion in progressive Wei syndrome"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "肌肉萎縮，兼肢體麻木無力",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "肌肉漸進萎縮，肢體軟弱無力，兼麻木、面色萎黃、神疲乏力"
+        },
+        {
+          "variant": "肌肉萎縮，兼腰膝痠軟",
+          "points_to": [
+            "pattern.kidney_essence_deficiency"
+          ],
+          "distinguishing": "肌肉萎縮日久，兼腰膝痠軟、步履不穩、精神委靡，多見於久病或年長者"
+        },
+        {
+          "variant": "肌肉漸瘦無力、肢體困重麻木、納呆便溏、苔膩",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "「脾主肌肉」脾虛運化不足致四肢肌肉失養（對應營養不良／肌少症／慢性腸病）"
+        },
+        {
+          "variant": "筋脈拘急萎弱、兩目乾澀、腰膝痠軟、舌紅少苔",
+          "points_to": [
+            "pattern.liver_kidney_yin_deficiency"
+          ],
+          "distinguishing": "肝腎陰虧筋骨失濡，多見慢性進行性退化萎證"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.flaccid_paralysis",
+      "name_en": "Loss of voluntary movement (flaccid paralysis)",
+      "name_zh": "不能隨意運動",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Course",
+          "why": "Weakness progressing rapidly over hours to days, especially in a child, must be treated as a reportable emergency"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Respiratory muscle weakness (rapid, laboured breathing) → may need intubation, the most urgent red flag; cranial nerve involvement (swallowing, speech, eye movement) signals airway risk"
+        },
+        {
+          "dimension": "Location",
+          "why": "The extent of involvement (single limb, bilateral, ascending) helps localise the lesion and gauge urgency"
+        },
+        {
+          "dimension": "Quality",
+          "why": "If increased tone or hyperreflexia is also present, reconsider whether this is actually a spastic rather than flaccid process"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "ACUTE FLACCID PARALYSIS IS A 911 EMERGENCY! Immediately check respiratory effort/bulbar speech-swallow (Guillain-Barre ascending paralysis -> respiratory arrest!), 0-5 strength, absent DTRs (LMN/GBS), sensory level (acute cord compression/transverse myelitis!), and bladder control"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Immediate ED serum POTASSIUM (reversible hypo/hyperkalemic paralysis!), electrolytes, urgent spine MRI (exclude cord compression/epidural abscess!), lumbar puncture (GBS albuminocytologic dissociation), and serial FVC/NIF respiratory monitoring!"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "病程",
+          "why": "數小時至數日內快速進展的無力，尤其兒童，須視為需通報的緊急狀況"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併呼吸肌無力（呼吸急促、費力）→ 可能需插管，屬最緊急的紅旗；合併顱神經受累（吞嚥、言語、眼球運動障礙）提示氣道風險"
+        },
+        {
+          "dimension": "部位",
+          "why": "受累範圍（單肢、雙側、上升性）協助定位病灶與判斷急迫性"
+        },
+        {
+          "dimension": "性質",
+          "why": "若同時出現肌張力增高、反射亢進，需重新考慮是否為痙攣性而非鬆弛性病變"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "急性弛緩性癱瘓屬絕對 911 神經急症！立即評估呼吸肌力／發聲吞嚥（格林巴利症候群 GBS 上行麻痺可迅速致呼吸衰竭！）、上下肢 0–5 肌力、深腱反射消失（下運動神經元／GBS）、感覺平面（急性脊髓壓迫／橫斷性脊髓炎！）及膀胱括約肌控制"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "立即急診檢驗「血清鉀（排除致命低血鉀／高血鉀週期性癱瘓！）」、血鈣鎂磷、緊急全脊椎 MRI（排除脊髓硬膜外壓迫／膿瘍／血腫）、腰椎穿刺（GBS 蛋白細胞分離）及負吸氣力（NIF）／肺活量（FVC）呼吸監護！"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.acute_ischemic_stroke",
+        "cond.polymyositis",
+        "cond.lumbar_disc_herniation"
+      ],
+      "physical_exam_ids": [
+        "exam.deep_tendon_reflexes",
+        "exam.babinski_sign",
+        "exam.gait_assessment"
+      ],
+      "diagnostic_testing_workup": [
+        "CALL 911 IMMEDIATELY — airway/FVC respiratory monitoring",
+        "Stat serum potassium & electrolytes, CK",
+        "Emergency spine/brain MRI & neurology/neurosurgery evaluation (GBS, cord compression, botulism)"
+      ],
+      "red_flags_en": [
+        "Respiratory muscle weakness causing respiratory insufficiency → may require intubation and ventilatory support, the most urgent red flag",
+        "Weakness progressing rapidly over hours to days",
+        "Sudden-onset limb weakness or paralysis, especially in a child → treat as acute flaccid myelitis, early recognition and reporting are critical",
+        "Cranial nerve involvement — eye movement abnormality, facial palsy, or bulbar (swallowing/speech) muscle weakness → signals airway risk",
+        "Presence of increased tone or hyperreflexia → should prompt reconsidering the lesion localisation rather than assuming a pure flaccid process"
+      ],
+      "red_flags_zh": [
+        "呼吸肌無力導致呼吸功能不足 → 可能需插管與呼吸器支持，是最緊急的紅旗",
+        "數小時至數日內快速進展的無力",
+        "突發性肢體無力或癱瘓，尤其兒童 → 需視為需早期辨識與通報的急性鬆弛性脊髓炎",
+        "合併顱神經受累——眼球運動障礙、面部麻痺或延髓（吞嚥／言語）肌肉無力 → 提示氣道風險",
+        "合併肌張力增高、反射亢進 → 應重新考慮病灶定位，而非單純鬆弛性病變"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Flaccid limb weakness with withered skin",
+          "points_to": [
+            "pattern.lung_spleen_qi_deficiency"
+          ],
+          "distinguishing": "Flaccid limb weakness, loss of voluntary movement, dry withered skin, shortness of breath, poor appetite, loose stool"
+        },
+        {
+          "variant": "Sudden lower-limb weakness with weak low back and knees",
+          "points_to": [
+            "pattern.kidney_essence_deficiency"
+          ],
+          "distinguishing": "Flaccid weakness of the lower limbs, unable to stand or walk, with weak aching low back and knees, dizziness and tinnitus"
+        },
+        {
+          "variant": "Rapid lower-limb flaccid weakness with chest fullness, dark urine, greasy yellow coating",
+          "points_to": [
+            "pattern.damp_heat_spleen_stomach"
+          ],
+          "distinguishing": "Damp-Heat Wei pattern (historically overlaps post-infectious neuropathy/myelitis — 911 emergency first!)"
+        },
+        {
+          "variant": "Post-traumatic flaccid paralysis with dusky tongue",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Traumatic stasis — strict neurosurgical stabilization before any rehabilitation adjunct"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "肢體軟弱不能隨意運動，兼皮膚枯槁",
+          "points_to": [
+            "pattern.lung_spleen_qi_deficiency"
+          ],
+          "distinguishing": "肢體軟弱，不能隨意運動，皮膚枯槁不澤，氣短懶言，食少便溏"
+        },
+        {
+          "variant": "下肢軟弱突發，兼腰膝痠軟",
+          "points_to": [
+            "pattern.kidney_essence_deficiency"
+          ],
+          "distinguishing": "下肢痿軟無力，不能站立行走，兼腰膝痠軟、頭暈耳鳴"
+        },
+        {
+          "variant": "雙下肢突發痿軟無力、胸脘痞悶、小便赤澀、苔黃膩（急性期）",
+          "points_to": [
+            "pattern.damp_heat_spleen_stomach"
+          ],
+          "distinguishing": "濕熱浸淫痿證（古代描述常對應急性感染後神經炎／脊髓炎，現代必先 911 急救與免疫／減壓治療！）"
+        },
+        {
+          "variant": "外傷後截癱或局部弛緩無力、痛處固定、舌質紫暗",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "外傷血瘀阻絡，急性期絕對由神經外科穩定減壓後始討論復健輔助"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.withered_skin",
+      "name_en": "Withered, dry, lusterless skin",
+      "name_zh": "皮膚枯槁",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "Dry mucous membranes suggest moderate-to-severe dehydration; falling blood pressure with rising heart rate (orthostatic hypotension) suggests significant volume depletion; altered consciousness or seizures suggest a dangerous electrolyte disturbance"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "A history of diarrhea, vomiting, heavy sweating, or poor oral intake provides an etiological clue for dehydration; chronic severe illness with wasting suggests malnutrition"
+        },
+        {
+          "dimension": "Course",
+          "why": "Rapid deterioration (e.g. with oliguria or altered consciousness) needs immediate management, not just advice to rehydrate and observe"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Inspect distribution (lower-leg craquele xerosis vs taut sclerodactyly vs hyperkeratosis), skin turgor, hair/nail brittleness, secondary excoriations/bullae, and mucosal dryness (Sjögren)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Check TSH (hypothyroidism), HbA1c, BMP (CKD xerosis), LFTs, ferritin/nutritional panel, and review retinoids, diuretics, statins, or oncology EGFR inhibitors"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "伴隨症",
+          "why": "合併口乾黏膜乾燥提示中重度脫水；合併血壓下降、心跳加快（姿勢性低血壓）提示血容量不足；合併意識改變、癲癇提示嚴重電解質失衡"
+        },
+        {
+          "dimension": "誘因",
+          "why": "腹瀉、嘔吐、大量出汗、進食進水不足等病史提供脫水病因線索；長期病重、消瘦提示營養不良"
+        },
+        {
+          "dimension": "病程",
+          "why": "急性快速惡化（如伴隨少尿、意識改變）需立即處理，不可僅囑咐補水觀察"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "檢查全身乾燥脫屑分佈（小腿前側魚鱗狀裂紋 vs 掌蹠角化 vs 指端硬皮緊繃）、皮膚彈性與毛髮指甲脆裂（甲狀腺低下／缺鐵）、抓痕與紅斑水皰（類天皰瘡／濕疹）及黏膜乾燥（乾燥症候群）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "廣泛嚴重乾燥枯槁皮膚評估 TSH（甲狀腺低下）、空腹血糖／HbA1c、腎功能（尿毒乾皮症）、肝膽功能、鐵蛋白與脂溶性維生素（A/E/必需脂肪酸缺乏），並核對史他汀、利尿劑、A 酸與化療標靶藥（EGFR 抑制劑）"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.pruritus",
+        "cond.hypothyroidism",
+        "cond.sjogren_syndrome",
+        "cond.systemic_sclerosis"
+      ],
+      "physical_exam_ids": [],
+      "diagnostic_testing_workup": [
+        "TSH, HbA1c, BMP (renal), LFTs, CBC/ferritin",
+        "Medication review (retinoids, diuretics, chemotherapy/EGFR inhibitors)",
+        "Dermatology evaluation if rapid acquired ichthyosis (paraneoplastic screen) or blistering"
+      ],
+      "red_flags_en": [
+        "Decreased skin turgor with dry mucous membranes → suggests moderate-to-severe dehydration",
+        "Profound hypotension with cool, moist, poorly perfused skin → suggests hypovolemic shock, an emergency",
+        "Tachycardia with orthostatic hypotension, indicating significant volume depletion",
+        "Confusion, lethargy, or coma — especially with hypernatremia → represents a dangerous electrolyte disturbance",
+        "Seizures in the setting of dehydration signal a critical sodium/electrolyte imbalance",
+        "Oliguria/anuria or signs of acute kidney injury"
+      ],
+      "red_flags_zh": [
+        "皮膚張力降低合併黏膜乾燥 → 提示中重度脫水",
+        "極度低血壓合併皮膚濕冷、灌流不良 → 提示低血容性休克，屬急症",
+        "合併心跳過快與姿勢性低血壓，提示明顯血容量不足",
+        "合併意識混亂、嗜睡或昏迷，尤其合併高血鈉 → 提示危險的電解質失衡",
+        "脫水情境下出現癲癇發作 → 提示嚴重鈉／電解質失衡",
+        "合併少尿／無尿或急性腎損傷徵象"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Withered skin with wasting",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "Withered, lusterless skin with wasting, sallow complexion, fatigue — typically chronic qi-and-blood deficiency"
+        },
+        {
+          "variant": "Withered skin with dry mouth and throat",
+          "points_to": [
+            "pattern.yin_deficiency"
+          ],
+          "distinguishing": "Withered dry skin with dry mouth and throat, five-center heat, wasting, red tongue with scant fluid"
+        },
+        {
+          "variant": "Scaly rough dry skin (\"squamous dry skin\") with dusky lips and fixed chronic pain",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Classical Jin Gui Yao Lue sign of long-standing internal Blood Stasis"
+        },
+        {
+          "variant": "Dry itchy flaking skin worse in autumn with dry throat and dry cough",
+          "points_to": [
+            "pattern.warm_dryness_attacking_lung"
+          ],
+          "distinguishing": "Lung governs skin — autumn dryness depleting surface fluids"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "皮膚枯槁，兼形體消瘦",
+          "points_to": [
+            "pattern.qi_blood_deficiency"
+          ],
+          "distinguishing": "皮膚枯槁失潤，兼形體消瘦、面色萎黃、神疲乏力，多屬久病氣血兩虛"
+        },
+        {
+          "variant": "皮膚枯槁，兼口燥咽乾",
+          "points_to": [
+            "pattern.yin_deficiency"
+          ],
+          "distinguishing": "皮膚乾枯，兼口燥咽乾、五心煩熱、形體消瘦，舌紅少津"
+        },
+        {
+          "variant": "皮膚乾燥甲錯（肌膚甲錯如魚鱗）、口唇紫暗、痛處固定",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "《金匱要略》「肌膚甲錯」為久瘀內停、新血不榮皮膚之經典體徵"
+        },
+        {
+          "variant": "皮膚乾癢脫屑、秋季加劇、咽乾乾咳",
+          "points_to": [
+            "pattern.warm_dryness_attacking_lung"
+          ],
+          "distinguishing": "「肺合皮毛」秋燥傷肺津，見皮乾伴鼻咽乾燥乾咳"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.hearing_loss",
+      "name_en": "Hearing loss",
+      "name_zh": "聽力減退",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Course",
+          "why": "Sudden or rapidly progressive hearing loss is the single most urgent red flag — otolaryngology evaluation within 72 hours is needed to preserve the chance of recovery"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Ear pain, discharge or bleeding; unilateral or pulsatile tinnitus (raising concern for a vascular lesion); recurrent or chronic dizziness/balance problems → warrant referral"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "A history of ear infection, noise exposure, family history of hearing loss, ototoxic medication use, or head trauma provides etiological clues"
+        },
+        {
+          "dimension": "Location",
+          "why": "Marked asymmetry between ears (>15 dB difference) or poor speech discrimination warrants further audiological testing"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Perform otoscopy (rule out cerumen impaction, perforation, effusion) and Weber/Rinne tuning-fork exam (exam.weber_rinne + exam.cn8_vestibulocochlear) to separate conductive vs sensorineural loss! Sudden unilateral SNHL (<=72h) is an ENT urgency (early corticosteroid salvage window!)"
+        },
+        {
+          "dimension": "Workup & medication review",
+          "why": "Formal audiometry; asymmetric unilateral SNHL mandates contrast IAC MRI (rule out vestibular schwannoma!); audit ototoxic medications (aminoglycosides, cisplatin, high-dose loop diuretics, high-dose salicylates/NSAIDs)"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "病程",
+          "why": "突發性或快速進行的聽力減退是最緊急的紅旗，需在 72 小時內轉診耳鼻喉科以爭取恢復機會"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "合併耳痛、分泌物或出血、單側或搏動性耳鳴（提示血管性病灶）、反覆或慢性頭暈平衡問題 → 需轉診評估"
+        },
+        {
+          "dimension": "誘因",
+          "why": "中耳炎病史、噪音暴露史、家族聽力損失史、耳毒性藥物使用史、頭部外傷史等提供病因線索"
+        },
+        {
+          "dimension": "部位",
+          "why": "雙耳不對稱程度大（>15 分貝差）或言語辨識能力差，需要進一步聽力學檢查"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "優先以耳鏡排除耳垢栓塞、鼓膜穿孔或中耳積液，並執行音叉檢查 exam.weber_rinne 與 exam.cn8_vestibulocochlear 初步區分「傳導性」vs「感音神經性」聽力損失！突發單側感音神經性耳聾（<=72 小時）為耳鼻喉急症（黃金類固醇搶救窗！）"
+        },
+        {
+          "dimension": "檢驗與用藥核對",
+          "why": "首要安排正式純音聽力檢查（Audiogram）；不對稱單側感音聽損或合併耳鳴眩暈必須安排內耳道顯影 MRI（排除聽神經瘤／前庭神經鞘瘤！）；核對耳毒性藥物（胺基糖苷類、順鉑、高劑量袢利尿劑 furosemide、高劑量阿斯匹靈／NSAIDs）"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.dizziness_vertigo",
+        "cond.chronic_sinusitis"
+      ],
+      "physical_exam_ids": [
+        "exam.weber_rinne",
+        "exam.cn8_vestibulocochlear",
+        "exam.cn7_facial"
+      ],
+      "diagnostic_testing_workup": [
+        "Otoscopy + formal audiogram (URGENT ENT <=72h for sudden unilateral SNHL!)",
+        "Contrast brain/IAC MRI for asymmetric SNHL or comorbid focal neuro signs",
+        "Ototoxic medication audit (loop diuretics, aminoglycosides, cisplatin, high-dose NSAIDs)"
+      ],
+      "red_flags_en": [
+        "Sudden or rapidly progressive hearing loss → sudden sensorineural hearing loss needs otolaryngology evaluation within 72 hours of onset to preserve the chance of recovery",
+        "Accompanying ear pain, discharge, or bleeding, or visible blood/pus/foreign body in the canal",
+        "Unilateral or pulsatile tinnitus (pulsatile in particular raises concern for a vascular lesion)",
+        "Accompanying acute, chronic, or recurrent dizziness/balance problems",
+        "History of ear infection, significant noise exposure, family history of hearing loss, TB, syphilis, HIV, Ménière's disease, autoimmune disease, ototoxic medication use, otosclerosis, neurofibromatosis, Paget's disease of bone, or head/ear trauma",
+        "Significant asymmetry between ears (>15 dB pure-tone average difference) or poor speech discrimination"
+      ],
+      "red_flags_zh": [
+        "突發或快速進行的聽力減退 → 感音神經性聽力損失需在症狀出現 72 小時內轉診耳鼻喉科評估，以爭取恢復機會",
+        "合併耳痛、分泌物或出血，或耳道內可見異物／血液／膿",
+        "單側或搏動性耳鳴（搏動性尤其需留意血管性病灶）",
+        "合併急性、慢性或反覆性頭暈／平衡問題",
+        "有中耳炎、噪音暴露、家族聽力損失史、結核、梅毒、HIV、梅尼爾氏病、自體免疫病、耳毒性藥物使用、耳硬化症、神經纖維瘤病、柏哲德氏病或頭部外傷史",
+        "雙耳聽力差異明顯（純音平均 >15 分貝）或言語辨識能力差"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Sudden hearing loss with tinnitus and dizziness",
+          "points_to": [
+            "pattern.liver_fire"
+          ],
+          "distinguishing": "Sudden-onset hearing loss with tide-like tinnitus, dizziness, flushed face and red eyes, irritability"
+        },
+        {
+          "variant": "Gradual hearing loss with weak low back and knees",
+          "points_to": [
+            "pattern.kidney_essence_deficiency"
+          ],
+          "distinguishing": "Gradually progressive hearing loss with tinnitus, weak aching low back and knees, dizziness and forgetfulness, mainly in older patients or chronic illness"
+        },
+        {
+          "variant": "Acute muffled hearing with cold, sore throat, ear fullness or pain",
+          "points_to": [
+            "pattern.wind_heat_invading_lung"
+          ],
+          "distinguishing": "Exterior Wind-Heat congesting ear orifice (e.g., acute otitis media / Eustachian dysfunction)"
+        },
+        {
+          "variant": "Diminished hearing with ear fullness, heavy head, nausea, greasy tongue coating",
+          "points_to": [
+            "pattern.phlegm_damp"
+          ],
+          "distinguishing": "Phlegm-Damp clouding clear orifices (exclude Meniere disease or serous otitis)"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "耳聾突發，兼耳鳴眩暈",
+          "points_to": [
+            "pattern.liver_fire"
+          ],
+          "distinguishing": "耳聾突然發生，兼耳鳴如潮、眩暈、面紅目赤、急躁易怒"
+        },
+        {
+          "variant": "聽力漸減，兼腰膝痠軟",
+          "points_to": [
+            "pattern.kidney_essence_deficiency"
+          ],
+          "distinguishing": "聽力漸進減退，兼耳鳴、腰膝痠軟、頭暈健忘，多見於年長者或久病"
+        },
+        {
+          "variant": "聽力突然下降伴感冒發熱、耳悶脹痛、鼻塞咽痛",
+          "points_to": [
+            "pattern.wind_heat_invading_lung"
+          ],
+          "distinguishing": "風熱上壅耳竅（常對應急性中耳炎或耳咽管阻塞，須耳鏡與必要抗生素評估）"
+        },
+        {
+          "variant": "聽力漸減伴頭重胸悶、耳鳴如蟬或悶堵、噁心痰多、苔白膩",
+          "points_to": [
+            "pattern.phlegm_damp"
+          ],
+          "distinguishing": "痰濕蒙蔽清竅（須先排除梅尼爾氏症或分泌性中耳炎）"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.facial_pain",
+      "name_en": "Facial pain",
+      "name_zh": "面痛",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Location",
+          "why": "Around the eye, cheek and lower jaw correspond to the three trigeminal branches; tenderness over the cheekbones and under the eyes suggests sinuses; in front of the ear at the jaw joint suggests TMJ; fixed one-sided lower-face pain suggests a tooth first"
+        },
+        {
+          "dimension": "Quality",
+          "why": "Electric jabs lasting seconds to a couple of minutes suggest trigeminal neuralgia; dull pressure suggests sinuses; constant throbbing worse with chewing suggests a dental source"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Paroxysmal recurring attacks versus continuous pain point to different causes"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Chewing, brushing teeth, talking, smiling, touching the face, wind and hot or cold stimuli trigger trigeminal neuralgia; bending forward worsens sinus pain; grinding or clenching suggests TMJ"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Nasal congestion with purulent discharge and fever suggest sinus infection; limited mouth opening and jaw clicking suggest TMJ; loss of facial sensation, facial weakness, a blistering rash, or a red eye with reduced vision warrant referral"
+        },
+        {
+          "dimension": "Course",
+          "why": "New-onset differs from long-standing recurrent pain; trigeminal-type pain under age 40 needs multiple sclerosis or a tumour ruled out"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Perform trigeminal sensory/motor exam (exam.cn5_trigeminal), TMJ palpation/tracking, sinus percussion, dental inspection, temporal artery tenderness & visual check if age >50 (Giant Cell Arteritis!), and forehead/nasal-tip skin check (herpes zoster!)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Age >50 new temporal/jaw claudication pain -> STAT ESR/CRP (rule out GCA to prevent blindness!); trigeminal neuralgia (especially <40 yrs, bilateral, or with sensory loss!) requires contrast brain MRI (rule out MS/tumor/vascular loop); dental/ENT referral for odontogenic/sinus causes"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "部位",
+          "why": "眼周、臉頰、下頷分屬三叉神經三支；顴骨與眼下壓痛提示鼻竇；耳前、下頷關節處提示顳顎關節；單側下臉固定痛先想到牙齒"
+        },
+        {
+          "dimension": "性質",
+          "why": "數秒到一兩分鐘的電擊樣陣痛提示三叉神經痛；悶脹壓迫感提示鼻竇；持續搏動且咀嚼加重提示牙源"
+        },
+        {
+          "dimension": "時間",
+          "why": "一陣一陣反覆發作或持續不斷，指向不同病因"
+        },
+        {
+          "dimension": "誘因",
+          "why": "咀嚼、刷牙、說話、微笑、碰臉、吹風、冷熱刺激會誘發三叉神經痛；低頭彎腰加重提示鼻竇；磨牙、咬緊牙關提示顳顎關節"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "鼻塞膿涕、發燒提示鼻竇感染；張口受限、關節喀喀聲提示顳顎關節；面部感覺喪失、面肌無力、疱疹、眼紅視力下降需轉診評估"
+        },
+        {
+          "dimension": "病程",
+          "why": "新發與長年反覆不同；40 歲以下出現三叉神經痛樣疼痛需排除多發性硬化或腫瘤"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "執行三叉神經感覺與咬肌檢查（exam.cn5_trigeminal）、顳顎關節觸診與張口軌跡、鼻竇壓痛叩診、口腔牙齒評估，以及「50 歲以上太陽穴動脈壓痛／視力篩檢（排除巨細胞動脈炎 GCA！）」與額眼周／鼻尖皮疹（帶狀皰疹！）"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "50 歲以上新發單側顳側／咀嚼痛立即檢驗 ESR 與 CRP 排除巨細胞動脈炎（防失明急症！）；典型電擊樣三叉神經痛（尤其 <40 歲、雙側或合併感覺缺損！）必須做腦部顯影 MRI（排除多發性硬化症、血管壓迫或顱底腫瘤）；疑急性鼻竇炎或牙源性膿瘍轉牙科／耳鼻喉科"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.tmd",
+        "cond.cluster_headache",
+        "cond.chronic_sinusitis",
+        "cond.vasculitis_unspecified"
+      ],
+      "physical_exam_ids": [
+        "exam.cn5_trigeminal",
+        "exam.cn7_facial"
+      ],
+      "diagnostic_testing_workup": [
+        "STAT ESR/CRP if age >50 with temporal tenderness or jaw claudication (GCA blindness emergency!)",
+        "Contrast brain MRI for trigeminal neuralgia (exclude MS, cerebellopontine tumor, vascular compression)",
+        "Dental & sinus evaluation for odontogenic abscess or acute sinusitis"
+      ],
+      "red_flags_en": [
+        "Facial pain together with chest, shoulder, neck or arm pain → possible heart attack, call emergency services immediately",
+        "Severe pain around the eye or forehead with a red eye, reduced vision, nausea or vomiting → suspect acute angle-closure glaucoma, refer to emergency eye care immediately",
+        "One-sided facial pain followed by a band of blisters, especially near the eye → suspect shingles involving the eye, seek emergency care to prevent vision loss",
+        "Electric-shock facial pain starting before age 40, or facial pain with loss of facial sensation or facial weakness → refer for neurological evaluation (rule out multiple sclerosis or tumour)"
+      ],
+      "red_flags_zh": [
+        "面痛合併胸口、肩膀、頸部或手臂疼痛 → 可能是心肌梗塞，立即撥打急救電話",
+        "眼周或額部劇痛合併眼紅、視力下降、噁心嘔吐 → 疑急性隅角閉鎖性青光眼，立即轉眼科急診",
+        "單側面部疼痛後出現帶狀水疱，尤其靠近眼睛 → 疑帶狀疱疹侵犯眼部，需緊急就醫以免失明",
+        "40 歲以下出現電擊樣面痛，或面痛合併面部感覺喪失、面肌無力 → 需轉診做神經學檢查（排除多發性硬化、腫瘤）"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Paroxysmal electric-shock facial pain triggered by cold wind or light touch",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "Wind-Cold invading facial channels (classic trigeminal-type trigger sensitivity)"
+        },
+        {
+          "variant": "Burning throbbing facial pain with swollen gums, halitosis, thirst, yellow coating",
+          "points_to": [
+            "pattern.stomach_heat"
+          ],
+          "distinguishing": "Yangming Stomach Fire ascending to face (rule out dental abscess or bacterial sinusitis!)"
+        },
+        {
+          "variant": "Fixed chronic stabbing facial pain worse at night with dusky purple tongue",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "Chronic stasis in facial collaterals — confirm MRI has ruled out mass/MS"
+        },
+        {
+          "variant": "Aching preauricular/jaw facial pain worse with jaw clenching and emotional stress",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "Liver Qi stagnation tightening sinews (commonly parallels TMD/bruxism)"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "面部陣發電擊樣劇痛、遇冷風或觸碰扳機點驟發、苔薄白脈緊",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "風寒襲絡致三叉神經樣掣痛，遇寒加重、得溫稍減"
+        },
+        {
+          "variant": "面部灼熱脹痛、伴牙齦腫痛、口臭口渴、苔黃脈數",
+          "points_to": [
+            "pattern.stomach_heat"
+          ],
+          "distinguishing": "陽明胃火上攻顏面齒齦（須排除急性牙髓／牙周膿瘍或細菌性鼻竇炎）"
+        },
+        {
+          "variant": "面部固定刺痛或抽痛日久不癒、夜間加重、舌質紫暗",
+          "points_to": [
+            "pattern.blood_stasis"
+          ],
+          "distinguishing": "久痛入絡瘀血阻滯，頑固不癒必先腦部 MRI 排除結構病變"
+        },
+        {
+          "variant": "面頰耳前痠脹痛、伴咬牙緊繃、情緒壓力加重、脈弦",
+          "points_to": [
+            "pattern.liver_qi_stagnation"
+          ],
+          "distinguishing": "肝鬱氣滯筋脈拘急（常見於顳顎關節障礙 TMD 與夜間磨牙）"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.alternating_chills_fever",
+      "name_en": "Alternating chills and fever",
+      "name_zh": "寒熱往來",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Timing",
+          "why": "Whether the alternation keeps a fixed interval: regular attacks suggest malaria, irregular ones usually Shaoyang"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Bitter taste, dry throat, dizziness, fullness in the chest and ribs, poor appetite and vomiting belong to Shaoyang; yellow sclera or skin, right upper abdominal pain, dark urine and pale stools point to the bile ducts"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Recent travel to tropical or subtropical regions, mosquito bites, history of gallstones"
+        },
+        {
+          "dimension": "Course",
+          "why": "Recent onset usually means Taiyang or Yangming disease passing into Shaoyang; malaria symptoms can begin weeks or even longer after returning from travel"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Measure vitals (temp, BP, HR, RR, SpO2); check RUQ Murphy sign & sclera (ascending cholangitis Charcot triad!), bilateral CVA tenderness (pyelonephritis!), lungs, lymph nodes, and ask strictly about tropical travel (malaria!)"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "Periodic rigors/fevers demand prompt medical evaluation: blood cultures, CBC w/ diff, LFTs/bilirubin, urinalysis/culture, CXR, and STAT thick/thin blood smears + rapid malaria antigen if any endemic travel!"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "時間",
+          "why": "冷熱交替有沒有固定間隔：定時發作提示瘧疾，無定時多屬少陽"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "口苦咽乾、目眩、胸脅苦滿、不欲飲食、嘔吐屬少陽；鞏膜或皮膚發黃、右上腹痛、尿色深、大便色淺要想到膽道"
+        },
+        {
+          "dimension": "誘因",
+          "why": "近期是否去過熱帶或亞熱帶地區、有無蚊蟲叮咬、有無膽結石病史"
+        },
+        {
+          "dimension": "病程",
+          "why": "新起者多由太陽病或陽明病傳入少陽；症狀可在旅行返回數週後甚至更久才出現"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "量測核心體溫、血壓、心跳、呼吸與血氧，檢查右上腹墨菲氏徵象與黃疸（急性膽管炎 Charcot 三聯徵！）、雙側肋脊角叩痛（腎盂腎炎！）、咽喉肺部與全身皮疹／淋巴結，並詳詢近期熱帶旅遊史（瘧疾！）"
+        },
+        {
+          "dimension": "檢驗與急診檢查方向",
+          "why": "間歇性寒戰高熱強烈警覺菌血症、膽道／泌尿道感染、心內膜炎或瘧疾！高熱寒戰須立即醫療檢驗血培養、CBC 含分類、肝膽功能（AST/ALT/ALP/膽紅素）、尿液培養、胸部 X 光，有流行區旅遊史立即查「厚薄血塗片／瘧疾快速抗原」！"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.pneumonia",
+        "cond.pyelonephritis",
+        "cond.lymphadenopathy"
+      ],
+      "physical_exam_ids": [
+        "exam.kernig_sign",
+        "exam.brudzinski_sign"
+      ],
+      "diagnostic_testing_workup": [
+        "Blood cultures, CBC w/ diff, CMP/LFTs/bilirubin, urinalysis/culture",
+        "STAT malaria thick/thin smears & RDT if any travel to endemic regions",
+        "CXR / RUQ ultrasound / endocarditis or lymphoma workup per clinical clues"
+      ],
+      "red_flags_en": [
+        "Alternating chills and fever, or shaking chills with high fever, after travel to tropical or subtropical regions (onset can be weeks or longer after return) → suspect malaria; malaria, especially falciparum, is a medical emergency — seek care immediately",
+        "Alternating chills and fever with right upper abdominal pain, yellow skin or eyes, dark urine or pale stools → suspect bile duct infection (cholangitis), which can progress to sepsis — seek care promptly"
+      ],
+      "red_flags_zh": [
+        "寒熱往來或寒戰高熱，發生在熱帶或亞熱帶旅行之後（返回數週甚至更久都可能） → 疑瘧疾，瘧疾（尤其惡性瘧）屬急症，需立即就醫",
+        "寒熱往來伴右上腹痛、皮膚或眼白發黃、尿色深或大便色淺 → 疑膽管感染（膽管炎），可併發敗血症，需儘速就醫"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Alternating chills and fever at irregular times, with bitter taste, dry throat, dizziness, fullness in the chest and ribs, poor appetite and vomiting",
+          "points_to": [
+            "pattern.shao_yang_pattern"
+          ],
+          "distinguishing": "The pathogen sits half-exterior, half-interior; the alternation has no fixed timing, and chest-rib fullness with bitter taste are the deciding signs, with a wiry pulse"
+        },
+        {
+          "variant": "Alternating chills and fever with yellow sclera, right upper abdominal pain, bitter taste and nausea",
+          "points_to": [
+            "pattern.liver_gallbladder_damp_heat"
+          ],
+          "distinguishing": "Damp-Heat in the Gallbladder: the alternation comes with yellowing of the sclera and mucous membranes, pain that may refer to the right shoulder, and irregular bowels"
+        },
+        {
+          "variant": "Periodic shaking rigors followed by high fever and drenching sweats (especially post-travel)",
+          "points_to": [
+            "pattern.damp_heat_spleen_stomach"
+          ],
+          "distinguishing": "Classical Malaria pattern — IMMEDIATE emergency blood smear & antimalarial therapy!"
+        },
+        {
+          "variant": "Subacute afternoon low fevers/chilliness with night sweats, weight loss, fatigue",
+          "points_to": [
+            "pattern.kidney_yin_deficiency"
+          ],
+          "distinguishing": "Internal deficiency fever — exclude TB, lymphoma (Pel-Ebstein fever), and autoimmune disease first"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "寒熱往來、發無定時，兼口苦咽乾、目眩、胸脅苦滿、不欲飲食、嘔吐",
+          "points_to": [
+            "pattern.shao_yang_pattern"
+          ],
+          "distinguishing": "邪在半表半裡，冷熱交替無固定時間，以胸脅苦滿與口苦為辨證關鍵，脈弦"
+        },
+        {
+          "variant": "寒熱往來兼鞏膜發黃、右上腹痛、口苦噁心",
+          "points_to": [
+            "pattern.liver_gallbladder_damp_heat"
+          ],
+          "distinguishing": "濕熱蘊結膽腑：寒熱往來伴鞏膜與黏膜發黃，腹痛可牽引右肩，大便不調"
+        },
+        {
+          "variant": "寒戰高熱定時發作、大汗後熱退、伴劇烈頭痛肌痛（旅遊史）",
+          "points_to": [
+            "pattern.damp_heat_spleen_stomach"
+          ],
+          "distinguishing": "傳統「瘧疾」表現對應現代原蟲瘧疾感染，須立即急診血塗片與抗瘧藥物，延誤可致命！"
+        },
+        {
+          "variant": "午後微熱與畏寒交替、伴盜汗消瘦、疲倦淋巴結腫大",
+          "points_to": [
+            "pattern.kidney_yin_deficiency"
+          ],
+          "distinguishing": "內傷發熱須先西醫排除肺結核、淋巴瘤（Pel-Ebstein 熱）與自體免疫血管炎"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "symptom_id": "sym.dysphagia",
+      "name_en": "Difficulty swallowing (dysphagia)",
+      "name_zh": "吞嚥困難",
+      "association_is_not_diagnosis": true,
+      "safety_disclaimer_en": "This differential chain links a presenting symptom to candidate history questions, physical exams, workup options, red flags, and patterns. Associations are NOT diagnoses.",
+      "safety_disclaimer_zh": "本鑑別鏈僅整理主訴對應之問診方向、理學檢查、檢驗線索、紅旗與中醫辨證關聯；關聯不等於醫學診斷。",
+      "history_inquiry_en": [
+        {
+          "dimension": "Location",
+          "why": "Sticking in the throat versus behind the breastbone points to oropharyngeal versus esophageal causes"
+        },
+        {
+          "dimension": "Quality",
+          "why": "Trouble with solids only suggests a structural blockage (stricture or tumor); liquids harder than solids suggests nerve damage or esophageal spasm; pain on swallowing needs separate assessment"
+        },
+        {
+          "dimension": "Course",
+          "why": "Progressive worsening (solids first, then liquids) is the key referral clue; sudden onset calls for asking about stroke signs or a stuck object"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Weight loss, coughing or choking or repeated pneumonia, vomiting blood, hoarseness, heartburn, chest pain; in TCM also chest and diaphragm fullness, emotional constraint and belching"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Emotional stress, very hot or cold food, dry food; long-standing reflux, smoking and alcohol, prior radiation"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Critical split: OROPHARYNGEAL dysphagia (coughing/choking/nasal regurgitation on swallow initiation -> stroke, Parkinson, myasthenia!) vs ESOPHAGEAL dysphagia (substernal sticking: progressive solid->liquid = ESOPHAGEAL CANCER red flag!; solids+liquids from onset = achalasia/scleroderma dysmotility!). Check supraclavicular Virchow node, thyroid, and cranial nerves"
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "ALL true progressive dysphagia is a malignancy/aspiration red flag! Esophageal dysphagia -> prompt upper endoscopy (EGD) with biopsy (+/- esophageal manometry); oropharyngeal dysphagia -> modified barium swallow (VFSS/MBSS) with SLP!"
+        }
+      ],
+      "history_inquiry_zh": [
+        {
+          "dimension": "部位",
+          "why": "覺得卡在咽喉或胸骨後，分別指向口咽與食道兩類原因"
+        },
+        {
+          "dimension": "性質",
+          "why": "只有固體困難提示結構性阻塞（狹窄或腫瘤）；液體比固體更難提示神經或食道痙攣問題；吞嚥時疼痛另需評估"
+        },
+        {
+          "dimension": "病程",
+          "why": "逐漸加重（先固體後液體）是轉診的關鍵線索；突然發生要問有無中風徵象或異物"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "體重下降、嗆咳或反覆肺炎、吐血、聲音沙啞、胃灼熱、胸痛；中醫另看胸膈痞滿、情志不舒與噯氣"
+        },
+        {
+          "dimension": "誘因",
+          "why": "情緒壓力、過冷過熱食物、乾硬食物；長期胃食道逆流、抽菸飲酒、放射治療史"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "核心區分「口咽型吞嚥困難（啟動吞嚥即嗆咳鼻逆流——中風、帕金森、重症肌無力！）」vs「食道型吞嚥困難（胸骨後卡住：固體漸進惡化至流質高度警示食道癌！固液同卡提示弛緩不能或硬皮症蠕動障礙！）」，並檢查頸部／左鎖骨上淋巴結（Virchow 結節！）、甲狀腺與腦神經"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "所有真性進行性吞嚥困難均為「癌症與吸入性肺炎紅旗」！食道型吞嚥困難首選「上消化道內視鏡（EGD）含切片」排除食道癌、狹窄與嗜酸性球食道炎（EoE），必要時加食道壓力測定；口咽型安排語言治療師電視螢光吞嚥檢查（VFSS／MBSS）防吸入性肺炎！"
+        }
+      ],
+      "biomedical_differential_condition_ids": [
+        "cond.hiatal_hernia",
+        "cond.gerd",
+        "cond.systemic_sclerosis",
+        "cond.polymyositis"
+      ],
+      "physical_exam_ids": [
+        "exam.cn7_facial",
+        "exam.cn5_trigeminal"
+      ],
+      "diagnostic_testing_workup": [
+        "Esophageal dysphagia -> prompt upper endoscopy (EGD) with biopsy (rule out cancer/stricture/EoE)",
+        "Oropharyngeal dysphagia -> modified barium swallow (VFSS) / SLP aspiration assessment",
+        "Esophageal manometry if EGD normal; neurology workup if bulbar signs"
+      ],
+      "red_flags_en": [
+        "Dysphagia with weight loss, or dysphagia that keeps getting worse (solids first, later liquids too) → refer for endoscopy to rule out stricture or tumor",
+        "Coughing or a choking feeling during or after eating or drinking, or repeated pneumonia → aspiration risk; prompt assessment of swallowing",
+        "Dysphagia with fever, difficulty breathing, drooling because saliva cannot be swallowed, a muffled voice or trouble opening the mouth → possible upper-airway obstruction from peritonsillar abscess or epiglottitis; go to the emergency department immediately"
+      ],
+      "red_flags_zh": [
+        "吞嚥困難合併體重下降，或吞嚥困難逐漸加重（先是固體、後來連液體也難）→ 需轉診內視鏡評估，排除食道狹窄或腫瘤",
+        "進食或喝水時、之後出現嗆咳或窒息感，或因此反覆肺炎 → 有吸入風險，需盡快就醫評估吞嚥功能",
+        "吞嚥困難合併發燒、呼吸困難、無法吞下口水而流涎、說話含糊或張口困難 → 可能是扁桃腺周圍膿瘍或會厭炎造成的上呼吸道阻塞，立即送急診"
+      ],
+      "tcm_pattern_differentials_en": [
+        {
+          "variant": "Sense of obstruction on swallowing with chest and diaphragm fullness, fluctuating with mood",
+          "points_to": [
+            "pattern.phlegm_qi_binding"
+          ],
+          "distinguishing": "With low mood, frequent sighing, belching and sticky white phlegm, greasy coating and a wiry slippery pulse — Phlegm and Qi binding; an earlier stage, often out of proportion to how much food actually sticks"
+        },
+        {
+          "variant": "Steadily worsening dysphagia with fixed pain behind the breastbone",
+          "points_to": [
+            "pattern.qi_stagnation_blood_stasis"
+          ],
+          "distinguishing": "Fixed pain, progressive weight loss, dusky purple tongue — Qi stagnation with Blood stasis; the course notes correlate this pattern with late-stage esophageal cancer, so referral to rule out a tumor comes first"
+        },
+        {
+          "variant": "Severe dysphagia with extreme dry throat, constipation, emaciation, cracked dry red tongue",
+          "points_to": [
+            "pattern.stomach_yin_deficiency"
+          ],
+          "distinguishing": "Advanced Ye Ge fluid depletion — immediate GI/oncology EGD & nutrition/airway support!"
+        },
+        {
+          "variant": "Weak swallow with choking, soft voice, generalized weakness",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "Neuromuscular-type weakness — rule out myasthenia gravis, polymyositis, ALS, or brainstem stroke first!"
+        }
+      ],
+      "tcm_pattern_differentials_zh": [
+        {
+          "variant": "吞嚥梗阻感，胸膈痞滿，隨情緒波動加減",
+          "points_to": [
+            "pattern.phlegm_qi_binding"
+          ],
+          "distinguishing": "兼情志抑鬱、善太息、噯氣、痰多黏白，苔膩脈弦滑，屬痰氣交阻；病程較早，與食物實際卡住的程度常不一致"
+        },
+        {
+          "variant": "吞嚥困難日漸加重，胸骨後固定疼痛",
+          "points_to": [
+            "pattern.qi_stagnation_blood_stasis"
+          ],
+          "distinguishing": "痛處固定、形體日漸消瘦，舌紫暗，屬氣滯血瘀；課件將此型與晚期食道癌對照，必須先轉診排除腫瘤"
+        },
+        {
+          "variant": "吞嚥艱難伴口咽極度乾燥、大便乾結、形體消瘦、舌紅裂紋少苔",
+          "points_to": [
+            "pattern.stomach_yin_deficiency"
+          ],
+          "distinguishing": "津虧熱結噎膈後期，必須優先由胃腸科／腫瘤科完成 EGD 內視鏡與營養氣道保護！"
+        },
+        {
+          "variant": "吞嚥無力嗆咳、伴氣短聲低、四肢乏力（神經肌肉或肌炎相關）",
+          "points_to": [
+            "pattern.spleen_qi_deficiency"
+          ],
+          "distinguishing": "氣虛無力推動吞嚥，須先神經科排除重症肌無力、ALS、多發性肌炎或腦幹中風！"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ]
+}
