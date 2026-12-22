@@ -476,15 +476,36 @@
       "reason": "卡片機轉列出 5-HT1A 部分致效"
     }
   },
-  "field_renames": {
-    "class_id": "drugclass_id",
-    "system_ids": "drugsystem_ids",
-    "target_id": "drugtarget_id",
-    "rxcui": "rxnorm_rxcui",
-    "boxed_warnings_en": "boxed_warning_en",
-    "boxed_warnings_zh": "boxed_warning_zh",
-    "safety_flags": "integrative_clinical_flags"
-  },
+  "field_renames": [
+    {
+      "from": "class_id",
+      "to": "drugclass_id"
+    },
+    {
+      "from": "system_ids",
+      "to": "drugsystem_ids"
+    },
+    {
+      "from": "target_id",
+      "to": "drugtarget_id"
+    },
+    {
+      "from": "rxcui",
+      "to": "rxnorm_rxcui"
+    },
+    {
+      "from": "boxed_warnings_en",
+      "to": "boxed_warning_en"
+    },
+    {
+      "from": "boxed_warnings_zh",
+      "to": "boxed_warning_zh"
+    },
+    {
+      "from": "safety_flags",
+      "to": "integrative_clinical_flags"
+    }
+  ],
   "not_split_flagged": [
     {
       "id": "drugtarget.dopamine_receptors",

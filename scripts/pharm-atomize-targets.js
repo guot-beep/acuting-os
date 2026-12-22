@@ -73,7 +73,8 @@ function fixAnchors(r, ev, report) {
 function normalizeDrug(rec, map, log) {
   const out = {};
   const renamed = [];
-  const target = (k) => map.field_renames[k] || NOTE_FROM_LIST[k] || k;
+  const renames = new Map(map.field_renames.map((r) => [r.from, r.to]));
+  const target = (k) => renames.get(k) || NOTE_FROM_LIST[k] || k;
   for (const [k, v] of Object.entries(rec)) {
     const nk = target(k);
     if (nk !== k) {
