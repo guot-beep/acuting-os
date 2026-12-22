@@ -1,0 +1,35 @@
+{
+  "schema_version": "p18_symptom_batch_manifest_v1",
+  "package_id": "package18_batch3",
+  "batch": "batch3_neuro_msk_25",
+  "branch": "antigravity/p18-symptom-differential-chains-batch3-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mutex_verified_against": [
+    "package18_symptoms (B1: 25)",
+    "package18_batch2 (B2: 27)"
+  ],
+  "counts": {
+    "target_symptoms": 25,
+    "total_patch_items": 89,
+    "by_op": {
+      "deepen": 64,
+      "source_update": 25
+    },
+    "differentiation_deepened": 7,
+    "differentiation_no_change_already_sufficient": 18
+  },
+  "red_flag_audit_notes": [
+    "All 25/25 B3 symptoms retain balanced EN/ZH red_flags arrays on origin/main (3–6 items each).",
+    "Minor ZH typo noted for future editorial cleanup on sym.shoulder_pain.red_flags_zh[1]: \"肩痛伴大重大外傷\" (extra character \"大\")."
+  ],
+  "deliverables": [
+    {
+      "file": "data/staging/package18_batch3/p18_symptoms_batch3_25.patch.json",
+      "bytes": 310248,
+      "sha256": "defe6715cf1fc7f603be47c63873838c92c477d50695c1a0deaf496bf967cff7"
+    }
+  ]
+}
