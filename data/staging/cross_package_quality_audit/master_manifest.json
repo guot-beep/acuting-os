@@ -1,9 +1,9 @@
 {
-  "schema_version": "a4_cross_package_manifest_v1",
+  "schema_version": "a4_cross_package_manifest_v2",
   "package_id": "cross_package_quality_audit",
   "dispatch_date": "2026-12-21",
   "branch": "antigravity/a4-cross-package-quality-audit-20261221",
-  "base_main_sha": "7bbb3d737d0fb11f9db6203c8c08492641302bc9",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
   "review_status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "summary_counts": {
@@ -20,13 +20,36 @@
     "p11_acpl_appendix_a_true_live_match": "27/28 (Luozhen matched to ex.ue8; only M-UE-48 Jianqian missing)",
     "p13_p14_p15_16_p18_19_branches_scope_pass": "7/7 (HARD 0 / SOFT 0)",
     "p14_b1_unapproved_fields_blocked_on_lift": "7 fields / 175 items",
-    "p18_b1_to_b6_global_mutex": "154/154 unique symptoms, 0 overlaps, 660 items"
+    "p18_b1_to_b6_global_mutex": "154/154 unique symptoms, 0 overlaps, 660 items",
+    "p17_b1_to_b6_global_mutex": "175/175 unique acupoints, 0 overlaps, 675 batch items (+28 urgent/sibling items = 703 total)",
+    "p12_main65_safety_zh_immediate_0_blocked": 7,
+    "p12_main65_safety_zh_extension_candidates": 88,
+    "master_review_matrix_lines_covered": [
+      "P07",
+      "P08",
+      "P12",
+      "P17",
+      "P18"
+    ],
+    "open_decisions_tracked": 6,
+    "unregistered_work_registration_requests": 5
   },
   "deliverables": [
     {
       "file": "data/staging/cross_package_quality_audit/a4_cross_package_quality_audit.json",
       "bytes": 30669,
       "sha256": "b593edc855696c008f4d376c392836027f8ff87959447cf02c4a04d9744fc5a7"
+    },
+    {
+      "file": "data/staging/cross_package_quality_audit/master_review_matrix_p07_p08_p12_p17_p18.json",
+      "bytes": 15442,
+      "sha256": "cabdc3afe2127eff00560210e3c40cc2101da9e8f66235054c7f11f43f7493f5"
+    },
+    {
+      "file": "data/staging/cross_package_quality_audit/lin_syndrome_4_formulas_and_gaps_dossier.json",
+      "bytes": 14646,
+      "sha256": "6bb4f89dad04420d3233d7cada8a41a1c88245b2243d977545718b0204e4a226"
     }
-  ]
+  ],
+  "updated_at": "2026-12-21"
 }

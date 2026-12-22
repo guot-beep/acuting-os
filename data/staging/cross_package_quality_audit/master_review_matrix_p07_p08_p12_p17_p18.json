@@ -1,0 +1,318 @@
+{
+  "schema_version": "master_review_matrix_p07_p08_p12_p17_p18_v1",
+  "package_id": "cross_package_quality_audit",
+  "generated_at": "2026-12-21",
+  "latest_origin_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "claude_recent_review_refs": [
+    "cc2bedf0",
+    "f975ea6a",
+    "docs/audits/P12_TAXONOMY_ARCHITECTURE_REVIEW_2026-12-21.md"
+  ],
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "purpose": "Single-glance Claude/SOL/Ting integration matrix across P07, P08, P12, P17, and P18 to minimize Claude credit burn, clarify exact supersedes/depends_on edges, and surface every open architecture or clinical-safety decision.",
+  "open_decisions_blocking_integration": [
+    {
+      "decision_id": "DEC_01_P12_COMPOSITE_TARGETS",
+      "owner": "Ting + Claude",
+      "scope": "P12 taxonomy (cc2bedf0)",
+      "summary": "22/70 drugtarget IDs in package12_taxonomy_reconciliation are composite (joining >=2 targets with and/&), vs 1/40 on main. Option A (Claude recommended): keep atomic targets and split 22 IDs + update references in 161 drugs; Option B: allow composite targets and document query caveat."
+    },
+    {
+      "decision_id": "DEC_02_P12_FPPS_DEDUP",
+      "owner": "Ting + Claude",
+      "scope": "P12 recon70 vs delta84 (cc2bedf0)",
+      "summary": "Select single canonical ID between drugtarget.osteoclast_fpps (recon) and drugtarget.osteoclast_fpp_synthase (delta3) before applying both."
+    },
+    {
+      "decision_id": "DEC_03_P12_MAIN65_SAFETY_ZH_EXTENSIONS",
+      "owner": "Claude + Codex",
+      "scope": "data/pharmacology/drugs.json (88 safety _zh candidates)",
+      "summary": "Register 4 missing _zh keys in data/ingest/field_extensions.json and wire UI rendering: overdose_zh (10), monitoring_requirements_zh (35), renal_considerations_zh (22), hepatic_considerations_zh (21). Immediate 7 existing-schema items (warfarin/lisinopril/metoprolol/losartan) already pass 0 blocked."
+    },
+    {
+      "decision_id": "DEC_04_P17_361_CONTRAINDICATIONS_ZH",
+      "owner": "Claude",
+      "scope": "data/acupoints/361.json (357/361 generic boilerplate)",
+      "summary": "Decide whether to register contraindications_zh on 361.json so diluted generic boilerplate contraindications_en (\"Standard hygienic practice...\") on 7/8 urgent high-risk points and 350+ other points can be replaced cleanly without bilingual_pair_missing."
+    },
+    {
+      "decision_id": "DEC_05_P08_REV7_MALFORMED_RF_CONTRACT",
+      "owner": "Claude + SOL",
+      "scope": "package08 (5da806c7)",
+      "summary": "Approve malformed_red_flag_conservative_handling_candidate_spec (preserve unidentified active emergency without fabricating IDs, block lifestyle packet, require manual confirmation)."
+    },
+    {
+      "decision_id": "DEC_06_P14_B1_SEVEN_NEW_FIELDS",
+      "owner": "Claude",
+      "scope": "package14 (c52795b4)",
+      "summary": "Decide whether to register 7 pattern fields (root_or_branch, contraindications_zh/en, cautions_zh/en, mistreatment_consequence_zh/en — 175 items blocked on lift) in data/ingest/field_extensions.json."
+    }
+  ],
+  "recommended_claude_integration_waves": [
+    "Wave 1 (Fastest Highest-Safety Wins, 0 Schema Changes): P08 Rev 7 (safety harness spec review) -> P07 Native Safety 9 records (43 items, 0 blocked) -> P12 Main-65 Safety ZH Immediate (7 items, 0 blocked) -> P17 Urgent-13 + Urgent-Siblings-15 (28 items, 0 blocked).",
+    "Wave 2 (Acupoint High-Risk & Corruption Cleanup, 0 Schema Changes): P17 B1 (100) -> B2 (120) -> B3 (110) -> B4 (130) -> B5 (94, fixes GV6/7/8/SI15 contradictions) -> B6 (121, purges 27 corrupted GB cautions + ex.le3/ex.le8/ex.le10) — 175 unique acupoints, 0 overlaps, 0 blocked.",
+    "Wave 3 (P12 Pharmacology Expansion, AFTER DEC_01 & DEC_02): recon70 (70) + delta84 (84, excluding superseded B5/B6 prereq 47/33) -> B1(25) + B2(25) + B3(28) + B4(28) + B5(28) + B6(27) = 161/161 drugs, 0 blocked after prerequisites.",
+    "Wave 4 (Symptom Full Coverage, 0 Schema Changes): P18 B1(25/151) + B2(27/135) + B3(25/89) + B4(25/93) + B5(26/94) + B6(26/98, incl. sym.anxiety 911/988 & serotonin syndrome) = 154/154 symptoms, 660 items, 0 overlaps, 0 blocked.",
+    "Wave 5 (Post-Schema-Extension & Registration): P12 Main-65 88 _zh candidates (after DEC_03), 4 Lin Syndrome formula cards + zi_xue_dan ZH note + M-UE-48 Jianqian card (after Ting/Claude registration)."
+  ],
+  "packages": [
+    {
+      "line": "P08",
+      "package_id": "package08",
+      "branch": "antigravity/p08-patient-education-research-20261216",
+      "head_sha": "5da806c72653bb4d7bdefcb3bc13d7bd278dea9a",
+      "format": "staging_research_and_harness (non-patch)",
+      "scope_summary": "Rev 7 malformed active-emergency fix (39/39 synthetic PASS, 4/4 SOL repro PASS) + 15 topics / 45 red flags audit (15 repairs, 8/8 SOURCE_PENDING auto_selectable=false)",
+      "supersedes": [
+        "a73bb05cb2 (Rev 6)"
+      ],
+      "depends_on": [],
+      "ingest_check": "N/A (research + test harness; contract candidate awaiting DEC_05)",
+      "delivery_scope_strict": "PASS (5 files, HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P07",
+      "package_id": "package07",
+      "branch": "antigravity/p07-herbal-safety-native-patch-20261221",
+      "head_sha": "373a32d4cc7e3705e6a6e3d1a3b4495e5b5b94e2",
+      "format": "acuting-knowledge-patch-v1",
+      "patch_files": [
+        "data/staging/package07/p07_herbal_safety_9_records.patch.json"
+      ],
+      "scope_summary": "8 herbs (chuan_wu & cao_wu separated) + 1 formula; fixes gan_cao/dan_shen legacy opposite-meaning cautions & NBK548723->NBK548777 + PMID:21264326",
+      "supersedes": [
+        "7b840d69 (P07 B1 herbal subset)",
+        "e6625c90 (P07 B2 herbal subset)"
+      ],
+      "depends_on": [],
+      "ingest_check": {
+        "total": 43,
+        "ready": 0,
+        "needs_approval": 43,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 43,
+          "ting": 40,
+          "sol": 25,
+          "clinical_safety": 25
+        }
+      },
+      "delivery_scope_strict": "PASS (3 files, HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P12",
+      "package_id": "package12_main_safety_zh",
+      "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
+      "head_sha": "821fe259992399974382e8eb68459ccbe08dbb19",
+      "format": "acuting-knowledge-patch-v1 + schema_extension_candidate",
+      "patch_files": [
+        "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json"
+      ],
+      "companion_candidate_files": [
+        "data/staging/package12_main_safety_zh/p12_main65_safety_zh_field_extension_candidates_88.json"
+      ],
+      "scope_summary": "7 immediate 0-blocked high-risk ZH safety fills (warfarin/lisinopril/metoprolol/losartan) + 88 ready-to-promote ZH translations across 43 main drugs awaiting DEC_03",
+      "supersedes": [],
+      "depends_on": [],
+      "ingest_check": {
+        "total": 7,
+        "ready": 0,
+        "needs_approval": 7,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 7,
+          "ting": 0,
+          "sol": 7,
+          "clinical_safety": 7
+        }
+      },
+      "delivery_scope_strict": "PASS (3 files, HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P12",
+      "package_id": "package12_taxonomy_reconciliation",
+      "branch": "antigravity/p12-taxonomy-reconciliation-20261217",
+      "head_sha": "e19b7a43d54010f8313d19b720d1427e14be36fd",
+      "format": "acuting-knowledge-patch-v1",
+      "patch_files": [
+        "data/staging/package12_taxonomy_reconciliation/p12_b5_b6_taxonomy_reconciled.patch.json"
+      ],
+      "scope_summary": "70 unique taxonomy IDs unlocking B4/B5/B6; Claude cc2bedf0 mechanical PASS 70/70, on_hold pending DEC_01 & DEC_02",
+      "supersedes": [
+        "p12_batch5_taxonomy_prerequisites (47)",
+        "p12_batch6_taxonomy_prerequisites (33)"
+      ],
+      "depends_on": [],
+      "ingest_check": {
+        "total": 70,
+        "ready": 0,
+        "needs_approval": 70,
+        "blocked": 0
+      },
+      "delivery_scope_strict": "PASS (HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P12",
+      "package_id": "package12 (B1-B3 native + delta84)",
+      "branch": "antigravity/p12-b123-native-and-taxonomy-delta-20261221",
+      "head_sha": "65956856ee4b8410c5c1943f4aeab70ab3c0bb3d",
+      "format": "acuting-knowledge-patch-v1",
+      "patch_files": [
+        "data/staging/package12/p12_b123_taxonomy_delta_part1.patch.json (30)",
+        "data/staging/package12/p12_b123_taxonomy_delta_part2.patch.json (30)",
+        "data/staging/package12/p12_b123_taxonomy_delta_part3.patch.json (24)",
+        "data/staging/package12/p12_batch1_25_drugs.patch.json (25)",
+        "data/staging/package12/p12_batch2_25_drugs.patch.json (25)",
+        "data/staging/package12/p12_batch3_28_drugs.patch.json (28)"
+      ],
+      "scope_summary": "84 complementary taxonomy delta (0 overlap with recon70; verified by Claude cc2bedf0) + 78 native B1-B3 drugs; sandbox 161/161 0 blocked after recon70+delta84",
+      "supersedes": [
+        "6a1adefe (P12 B1 legacy)",
+        "346db09f (P12 B2 legacy)",
+        "64645459 (P12 B3 legacy)"
+      ],
+      "depends_on": [
+        "package12_taxonomy_reconciliation (DEC_01 & DEC_02)"
+      ],
+      "ingest_check": {
+        "taxonomy_delta_standalone": "84 needs_approval, 0 blocked",
+        "drugs_b1_b3_after_prereqs": "78 needs_approval, 0 blocked"
+      },
+      "delivery_scope_strict": "PASS (7 files, HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P12",
+      "package_id": "package12_batch4 / batch5 / batch6",
+      "branch": "p12-pharmacology-batch4 @ f37061d4 | batch5 @ def127bb | batch6 @ 6790070f",
+      "head_sha": "f37061d4f5 / def127bbdb / 6790070f49",
+      "format": "acuting-knowledge-patch-v1",
+      "scope_summary": "83 new drugs (28+28+27); DO NOT apply B5/B6 legacy prereq patches (superseded by recon70); sandbox 83/83 0 blocked after recon70",
+      "depends_on": [
+        "package12_taxonomy_reconciliation"
+      ],
+      "ingest_check": {
+        "standalone_b4": "28 needs_approval, 0 blocked",
+        "standalone_b5_b6": "49 blocked (unknown_id_reference)",
+        "after_recon70_sandbox": "83/83 needs_approval, 0 blocked"
+      },
+      "delivery_scope_strict": "PASS (HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P17",
+      "package_id": "package17 (B1 native + urgent_siblings_15)",
+      "branch": "antigravity/p17-b1-native-and-urgent-siblings-20261221",
+      "head_sha": "f95fe8b9157ce8163bc235db39cda53fb8574c56",
+      "format": "acuting-knowledge-patch-v1",
+      "patch_files": [
+        "data/staging/package17/p17_batch1_high_risk_25.patch.json (100)",
+        "data/staging/package17/p17_urgent_sibling_safety_corrections.patch.json (15)"
+      ],
+      "scope_summary": "B1 25 high-risk acupoints native conversion (100 items) + 15 sibling safety contradictions on 7/8 urgent points (incl. LU1 opposite-direction fix), 0 overlap with urgent_13 or B2",
+      "supersedes": [
+        "edb2af06 (P17 B1 legacy)"
+      ],
+      "depends_on": [],
+      "ingest_check": {
+        "b1": "100 needs_approval, 0 blocked",
+        "urgent_siblings": "15 needs_approval, 0 blocked"
+      },
+      "delivery_scope_strict": "PASS (3 files, HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P17",
+      "package_id": "package17_batch2 / batch3 / batch4",
+      "branch": "p17-batch2 @ f2d0e5a4 | batch3 @ 5ecfaa3d | batch4 @ 40554dfe",
+      "head_sha": "f2d0e5a484 / 5ecfaa3dce / 40554dfeda",
+      "format": "acuting-knowledge-patch-v1",
+      "scope_summary": "90 acupoints (30+30+30) + urgent_safety_corrections (13 items in B2); 373 total items, 0 blocked",
+      "depends_on": [],
+      "ingest_check": {
+        "b2_plus_urgent13": "133 needs_approval, 0 blocked",
+        "b3": "110 needs_approval, 0 blocked",
+        "b4": "130 needs_approval, 0 blocked"
+      },
+      "delivery_scope_strict": "PASS (HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P17",
+      "package_id": "package17_batch5",
+      "branch": "antigravity/p17-acupoints-batch5-20261221",
+      "head_sha": "e83fee89bd7153be48f422cee321e8d292673370",
+      "format": "acuting-knowledge-patch-v1",
+      "patch_files": [
+        "data/staging/package17_batch5/p17_batch5_30_torso_spine_vascular.patch.json"
+      ],
+      "scope_summary": "30 high-risk thoracic spine, lung-apex, sternal-foramen, abdominal-organ, forbidden-landmark & neurovascular points; fixes 4 direct needling contradictions (GV6/7/8/SI15) & restores 12 EN caution pairs",
+      "depends_on": [],
+      "ingest_check": {
+        "total": 94,
+        "ready": 0,
+        "needs_approval": 94,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 94,
+          "ting": 65,
+          "sol": 64,
+          "clinical_safety": 64
+        }
+      },
+      "delivery_scope_strict": "PASS (2 files, HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P17",
+      "package_id": "package17_batch6",
+      "branch": "antigravity/p17-acupoints-batch6-20261221",
+      "head_sha": "0835c30bb5a0d05ed999c1fa123eba8705fb9f90",
+      "format": "acuting-knowledge-patch-v1",
+      "patch_files": [
+        "data/staging/package17_batch6/p17_batch6_30_gb_repairs_and_extra.patch.json"
+      ],
+      "scope_summary": "30 points: purges ALL 27 remaining non-thoracic GB points corrupted with chest/back viscera boilerplate + repairs ex.le3 (pinyin Baichongwo + anatomy), ex.le8 (fixes wrong common-peroneal-nerve error + anatomy), ex.le10 (anatomy + diabetic foot safety). P17 B1-B6 total = 175 unique acupoints, 0 overlaps!",
+      "depends_on": [],
+      "ingest_check": {
+        "total": 121,
+        "ready": 0,
+        "needs_approval": 121,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 121,
+          "ting": 61,
+          "sol": 87,
+          "clinical_safety": 87
+        }
+      },
+      "delivery_scope_strict": "PASS (2 files, HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P18",
+      "package_id": "package18_symptoms (B1) / package18_batch2 (B2)",
+      "branch": "p18-batch1 @ 91dd0d69 | p18-batch2 @ ad107002",
+      "head_sha": "91dd0d69e4 / ad107002ed",
+      "format": "acuting-knowledge-patch-v1",
+      "scope_summary": "52 symptoms (25+27, incl. sym.lumbar_soreness 14 fill items in B1), 286 items, 0 blocked",
+      "depends_on": [],
+      "ingest_check": {
+        "b1": "151 needs_approval, 0 blocked",
+        "b2": "135 needs_approval, 0 blocked"
+      },
+      "delivery_scope_strict": "PASS (HARD 0 / SOFT 0)"
+    },
+    {
+      "line": "P18",
+      "package_id": "package18_batch3 / batch4 / batch5 / batch6",
+      "branch": "p18-b3 @ 41a64615 | b4 @ d63d1b6d | b5 @ e4372533 | b6 @ f4df9b44",
+      "head_sha": "41a6461573 / d63d1b6d04 / e4372533c3 / f4df9b442e",
+      "format": "acuting-knowledge-patch-v1",
+      "scope_summary": "102 symptoms (25+25+26+26), 374 items (89+93+94+98), incl. sym.anxiety red_flags 2->5 (911/988, serotonin syndrome, withdrawal). Global P18 B1-B6 mutex = 154/154 canonical symptoms, 660 items, 0 overlaps, 0 blocked!",
+      "depends_on": [],
+      "ingest_check": {
+        "b3": "89 needs_approval, 0 blocked",
+        "b4": "93 needs_approval, 0 blocked",
+        "b5": "94 needs_approval, 0 blocked",
+        "b6": "98 needs_approval, 0 blocked (awaiting_sol 2, awaiting_clinical_safety 2)"
+      },
+      "delivery_scope_strict": "PASS (4/4 branches, 2 files each, HARD 0 / SOFT 0)"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": "lin_syndrome_4_formulas_and_gaps_dossier_v1",
+  "package_id": "cross_package_quality_audit",
+  "generated_at": "2026-12-21",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "review_status": "READ_ONLY_CANDIDATE_DOSSIER_AWAITING_REGISTRATION",
+  "production_authorization": "NOT_GRANTED",
+  "governance_note": "Strictly obeys SOL Continuation Order #6: unregistered new formula cards, extra-point cards, and P08 Batch 2 content are presented ONLY as read-only sourced dossiers pending formal registration by Claude/Ting in docs/ANTIGRAVITY_HANDOFF.md.",
+  "section_1_lin_syndrome_4_broken_formulas_and_zi_xue_dan": {
+    "policy": "NEVER approximate-substitute existing formulas. Each broken link in pattern_library.json & tcm_pattern_lin_syndrome.json has a distinct classical formula.",
+    "broken_formula_dossiers": [
+      {
+        "target_id": "formula.shi_wei_san",
+        "name_zh": "石韋散",
+        "name_en": "Pyrrosia Powder",
+        "pinyin": "Shi Wei San",
+        "broken_refs_on_main": [
+          "pattern.stone_lin.typical_formulas (pattern_library.json & tcm_pattern_lin_syndrome.json)"
+        ],
+        "classical_source": "《證治彙補》／《備急千金要方》（中醫內科學・石淋代表方）",
+        "classical_composition_5_herbs": [
+          {
+            "herb_zh": "石韋",
+            "pinyin": "Shi Wei",
+            "canonical_id": "herb.shi_wei",
+            "role": "清熱利濕通淋排石"
+          },
+          {
+            "herb_zh": "冬葵子",
+            "pinyin": "Dong Kui Zi",
+            "canonical_id": "CHECK_CANONICAL_ID_BEFORE_INGEST",
+            "role": "利水滑竅通淋"
+          },
+          {
+            "herb_zh": "瞿麥",
+            "pinyin": "Qu Mai",
+            "canonical_id": "herb.qu_mai",
+            "role": "清熱利尿通淋破血"
+          },
+          {
+            "herb_zh": "滑石",
+            "pinyin": "Hua Shi",
+            "canonical_id": "herb.hua_shi",
+            "role": "利尿通淋清熱"
+          },
+          {
+            "herb_zh": "車前子",
+            "pinyin": "Che Qian Zi",
+            "canonical_id": "herb.che_qian_zi",
+            "role": "滲濕利尿通淋"
+          }
+        ],
+        "clinical_safety_notes_for_future_card": [
+          "Pregnancy contraindication: Qu Mai (瞿麥), Dong Kui Zi (冬葵子), and Hua Shi (滑石) carry traditional pregnancy cautions/contraindications (oxytocic/slippery-draining class).",
+          "Biomedical emergency red flag: Obstructing ureteral stone with fever/chills (obstructive pyelonephritis/urosepsis), solitary kidney, acute kidney injury, or intractable vomiting mandates IMMEDIATE ED referral — never treat solely with diuretic herbs."
+        ],
+        "registration_needed": "Register formula-gap batch in ANTIGRAVITY_HANDOFF.md before emitting add_record patch."
+      },
+      {
+        "target_id": "formula.chen_xiang_san",
+        "name_zh": "沉香散",
+        "name_en": "Aquilaria Powder",
+        "pinyin": "Chen Xiang San",
+        "broken_refs_on_main": [
+          "pattern.qi_lin_excess.typical_formulas (pattern_library.json & tcm_pattern_lin_syndrome.json)"
+        ],
+        "classical_source": "《金匱翼》（中醫內科學・氣淋實證代表方）",
+        "classical_composition_9_herbs": [
+          {
+            "herb_zh": "沉香",
+            "pinyin": "Chen Xiang",
+            "canonical_id": "herb.chen_xiang",
+            "note": "CITES Appendix II regulated botanical — verify legal cultivated sourcing"
+          },
+          {
+            "herb_zh": "石韋",
+            "pinyin": "Shi Wei",
+            "canonical_id": "herb.shi_wei"
+          },
+          {
+            "herb_zh": "滑石",
+            "pinyin": "Hua Shi",
+            "canonical_id": "herb.hua_shi"
+          },
+          {
+            "herb_zh": "當歸",
+            "pinyin": "Dang Gui",
+            "canonical_id": "herb.dang_gui"
+          },
+          {
+            "herb_zh": "橘皮（陳皮）",
+            "pinyin": "Chen Pi",
+            "canonical_id": "herb.chen_pi"
+          },
+          {
+            "herb_zh": "白芍",
+            "pinyin": "Bai Shao",
+            "canonical_id": "herb.bai_shao"
+          },
+          {
+            "herb_zh": "冬葵子",
+            "pinyin": "Dong Kui Zi",
+            "canonical_id": "CHECK_CANONICAL_ID_BEFORE_INGEST"
+          },
+          {
+            "herb_zh": "甘草",
+            "pinyin": "Gan Cao",
+            "canonical_id": "herb.gan_cao"
+          },
+          {
+            "herb_zh": "王不留行",
+            "pinyin": "Wang Bu Liu Xing",
+            "canonical_id": "herb.wang_bu_liu_xing"
+          }
+        ],
+        "clinical_safety_notes_for_future_card": [
+          "Pregnancy contraindication: Wang Bu Liu Xing (王不留行), Dang Gui (當歸), Dong Kui Zi, and Hua Shi are contraindicated/avoided in pregnancy.",
+          "Acute urinary retention with severe suprapubic pain or saddle anesthesia/leg weakness (cauda equina) requires immediate ED catheterization/MRI.",
+          "CITES sustainability/legal note for Aquilaria sinensis (沉香)."
+        ],
+        "registration_needed": "Register formula-gap batch in ANTIGRAVITY_HANDOFF.md before emitting add_record patch."
+      },
+      {
+        "target_id": "formula.bi_xie_fen_qing_yin",
+        "name_zh": "萆薢分清飲",
+        "name_en": "Dioscorea Hypoglauca Decoction to Separate the Clear",
+        "pinyin": "Bi Xie Fen Qing Yin",
+        "broken_refs_on_main": [
+          "pattern.cloudy_lin.typical_formulas (pattern_library.json & tcm_pattern_lin_syndrome.json)"
+        ],
+        "CRITICAL_DISAMBIGUATION_REQUIRED": "Two distinct classical formulas share the exact name 萆薢分清飲! Ting/SOL must choose whether canonical card models Cheng's 《醫學心悟》 damp-heat version (standard TCM Internal Medicine textbook for excess Cloudy Lin 膏淋實證), Yang's 《丹溪心法》 warm-transforming version (for cold-turbidity 白濁／虛寒膏淋), or documents primary + classical variant explicitly.",
+        "variant_A_cheng_yixue_xinwu": {
+          "source": "程國彭《醫學心悟》(1732) — TCM Internal Medicine textbook standard for Damp-Heat Cloudy Lin",
+          "composition": [
+            "川萆薢",
+            "黃柏",
+            "石菖蒲",
+            "茯苓",
+            "白朮",
+            "蓮子心",
+            "丹參",
+            "車前子"
+          ]
+        },
+        "variant_B_yang_danxi_xinfa": {
+          "source": "楊倓《楊氏家藏方》／朱丹溪《丹溪心法》 — Warm-Kidney cold-turbidity version (also taught in Bensky Formulas & Strategies)",
+          "composition": [
+            "益智仁",
+            "川萆薢",
+            "石菖蒲",
+            "烏藥",
+            "（原方加鹽少許；部分版本含甘草梢）"
+          ]
+        },
+        "clinical_safety_notes_for_future_card": [
+          "Biomedical rule-out: Turbid/milky urine (chyluria, pyuria, severe proteinuria/nephrotic syndrome, UTI) requires urinalysis, urine culture, and urine protein/creatinine workup."
+        ],
+        "registration_needed": "Requires Ting/SOL disambiguation (Cheng vs Yang) + formal registration before card creation."
+      },
+      {
+        "target_id": "formula.wu_bi_shan_yao_wan",
+        "name_zh": "無比山藥丸",
+        "name_en": "Incomparable Dioscorea Pill",
+        "pinyin": "Wu Bi Shan Yao Wan",
+        "broken_refs_on_main": [
+          "pattern.fatigue_lin.typical_formulas (co-listed with formula.bu_zhong_yi_qi_tang)"
+        ],
+        "classical_source": "孫思邈《備急千金要方》／《太平惠民和劑局方》（中醫內科學・勞淋脾腎兩虛代表方）",
+        "classical_composition_12_herbs": [
+          "山藥",
+          "肉蓯蓉 (CITES regulated)",
+          "熟地黃",
+          "山茱萸",
+          "茯神",
+          "菟絲子",
+          "五味子",
+          "赤石脂",
+          "巴戟天",
+          "澤瀉",
+          "杜仲",
+          "牛膝"
+        ],
+        "clinical_safety_notes_for_future_card": [
+          "Do NOT collapse into formula.bu_zhong_yi_qi_tang (distinct Kidney-Spleen tonic astringent target vs Qi-sinking lift).",
+          "Pregnancy caution: Niu Xi (牛膝) is blood-invigorating/downward-directing; Chi Shi Zhi (赤石脂) mineral astringent caution in active acute UTI/damp-heat excess.",
+          "Biomedical rule-out: Recurrent chronic UTIs/dysuria require structural urologic, PVR, diabetes, and CKD evaluation."
+        ],
+        "registration_needed": "Register formula-gap batch in ANTIGRAVITY_HANDOFF.md before emitting add_record patch."
+      }
+    ],
+    "zi_xue_dan_qing_mu_xiang_zh_safety_repair_candidate": {
+      "record_id": "formula.zi_xue_dan",
+      "field": "composition[herb_id=herb.qing_mu_xiang].in_formula_zh",
+      "current_main_en": "AD lists historically and calls it generally the incorrect herb; **Aristolochia is unsafe/obsolete.**",
+      "current_main_zh": "",
+      "proposed_zh_when_registered": "【歷史異品／禁用警示】文獻僅作歷史誤載紀錄；青木香屬馬兜鈴科含馬兜鈴酸（具腎毒性與致癌性，已禁用／淘汰），臨床正品應為本方另列之木香（herb.mu_xiang，Aucklandia Root）。",
+      "policy_note": "Preserve is_alternate: true historical traceability; never delete or silently overwrite herb.qing_mu_xiang."
+    }
+  },
+  "section_2_cee_swcs_board_and_patient_education_gap_inventory": {
+    "cee_acupuncture_gaps": {
+      "official_bastyr_cee_blueprint_status": "SOURCE_PENDING (still absent from curriculum/ and data/bastyr/)",
+      "acpl_appendix_a_live_match": "27/28 (Luozhen verified = ex.ue8; ex.le3 pinyin typo Baizhongwo->Baichongwo staged in P17 B6)",
+      "sole_missing_extra_point_card": "M-UE-48 Jianqian / Jianneiling (肩前／肩內陵) — do NOT conflate with LI15; awaiting registration to add card",
+      "missing_point_category_members_keys": [
+        "four_command (四總穴)",
+        "crossing_points (交會穴 structured map)",
+        "four_seas (四海)",
+        "window_to_sky (天窗穴)",
+        "tonification_sedation (母子補瀉穴)"
+      ],
+      "dedicated_cnt_emergency_module": "NOT_YET_IN_CANONICAL_SCHEMA (pneumothorax, needle shock, stuck/broken needle, organ puncture, bloodborne pathogen protocol)"
+    },
+    "swcs_1_to_3_gaps": {
+      "swcs2_lab_50": "50/50 on main; 20/50 currently unreachable from Symptom->Condition navigation because linked conditions lack sign_symptom_ids (P10 Track 2 bridge queue)",
+      "swcs2_lectures_9_10": "SOURCE_PENDING (original Bastyr lecture PDFs unavailable; do not infer)",
+      "swcs1_lab_15_and_swcs3_lab_9_families": "Staged in P06 Track E (d78be22f) + 4 source-verified SWCS3 syllabus revision candidates in P07 Track A (7b840d69) awaiting canonical schema decision"
+    },
+    "ncbahm_2026_board_gaps": {
+      "acpl_appendix_a": "27/28 matched; only Jianqian/Jianneiling missing",
+      "ch_appendix_a": "4 unmatched herbs audited in P07 Track B awaiting registration",
+      "ch_appendix_c": "2 unmatched formulas audited in P07 Track B (1 staged in P15/16)",
+      "ch_appendix_d": "9 discontinued/toxic/endangered items audited in P07 Track B (including Aristolochia & CITES classification)"
+    },
+    "patient_education_p08_next_phase_proposal": {
+      "current_verified_baseline": "P08 Rev 7 (5da806c7): 15 topics, 45 tiered red flags, 39/39 synthetic PASS, 8/8 SOURCE_PENDING blocked from auto-selection.",
+      "proposed_batch2_topics_16_to_30_READ_ONLY": [
+        "Type 2 diabetes lifestyle & diabetic-foot sensory/burn precautions",
+        "Hypertension (DASH, validated home BP technique, >=180/120 emergency split)",
+        "Allergic rhinitis & asthma trigger/action-plan safety",
+        "Plantar fasciitis",
+        "Lateral & medial epicondylalgia (tennis/golfer elbow)",
+        "Carpal tunnel syndrome",
+        "Peripheral neuropathy (fall & thermal burn prevention)",
+        "Post-stroke rehabilitation & red-flag recurrence awareness",
+        "Irritable bowel syndrome (IBS, Rome IV + alarm symptoms)",
+        "Chronic rhinosinusitis",
+        "Atopic dermatitis / eczema barrier care",
+        "Osteoporosis & fall prevention",
+        "Postpartum recovery & warning signs (hemorrhage, preeclampsia, VTE, depression)",
+        "Benign prostatic hyperplasia (BPH) & acute urinary retention red flags",
+        "Persistent fatigue / post-viral energy pacing"
+      ],
+      "blocker": "Held in read-only proposal until P08 Rev 7 (DEC_05) is reviewed and Batch 2 is formally registered."
+    },
+    "residual_micro_defects_logged_no_unregistered_edits": [
+      "GB2 & GB19 legacy cautions string (\"胸背部穴位斜刺...\") — excluded from P17 B6 to avoid overlapping P17 B3; fix in follow-up once B3 lands.",
+      "data/acupoints/361.json 357/361 generic boilerplate contraindications_en — awaits DEC_04 (contraindications_zh schema key).",
+      "data/pharmacology/drugs.json 159 remaining non-safety _zh fields (brand_names_zh 59, suffix_zh 23, mnemonic_zh 19, board_high_yield_zh 15, classic_association_zh 14, subclass_zh 14, pharmacodynamics_summary_zh 13, exam_trap_zh 2).",
+      "sym.shoulder_pain.red_flags_zh[1] minor typo \"伴大重大外傷\".",
+      "formula.xiao_chai_hu_tang.herb_drug_interaction_sources contains unverified PMID 7575138 alongside verified PMID 8980988 & LiverTox NBK548777."
+    ]
+  },
+  "section_3_unregistered_work_registration_requests_for_claude": [
+    {
+      "proposed_id": "REG_REQ_01",
+      "scope": "4 Lin Syndrome missing formula cards (shi_wei_san, chen_xiang_san, bi_xie_fen_qing_yin [after Yang/Cheng choice], wu_bi_shan_yao_wan) + formula.zi_xue_dan qing_mu_xiang in_formula_zh safety warning"
+    },
+    {
+      "proposed_id": "REG_REQ_02",
+      "scope": "M-UE-48 Jianqian / Jianneiling extra-point card + 5 missing point_category_members.json keys (four_command, crossing_points, four_seas, window_to_sky, tonification_sedation)"
+    },
+    {
+      "proposed_id": "REG_REQ_03",
+      "scope": "Promote P12 Main-65 88 safety _zh candidates to native .patch.json (after DEC_03 field_extensions.json registration)"
+    },
+    {
+      "proposed_id": "REG_REQ_04",
+      "scope": "P10 Track 2 bridge patch linking 20 unreachable SWCS2 physical exams via verified condition sign_symptom_ids"
+    },
+    {
+      "proposed_id": "REG_REQ_05",
+      "scope": "P08 Patient Education Batch 2 (Topics 16-30) after P08 Rev 7 (DEC_05) approval"
+    }
+  ]
+}
