@@ -2576,6 +2576,7 @@
     };
     render();
     document.addEventListener("acuting:content-mode", render);
+    select.addEventListener("change", render);
     container.addEventListener("click", (event) => {
       const b = event.target.closest(".cat-chip");
       if (!b) return;
@@ -4390,6 +4391,27 @@ ${treatmentBlock(c)}
   {
     const API = (globalThis.ACUTING_KNOWLEDGE_API = globalThis.ACUTING_KNOWLEDGE_API || {});
     API.openDetail = openKnowledgeDetail;
+    // Study hub shares the card filter's exact D40 matches, not a second index.
+    API.studyCount = kind => boardLists[kind]?.size;
+    API.openStudyList = kind => {
+      const recall = kind === "pharm";
+      if (!recall && !boardLists[kind]?.size) return;
+      const toggle = el(recall ? "pharmRecall" : kind + "BoardFilter");
+      if (!toggle) return;
+      el(kind + "Filter").value = "";
+      el(kind + "CategoryFilter").value = "";
+      toggle.checked = true;
+      if (!recall && activeConcept) setActiveConcept(activeConcept);
+      // On first visit the hash router renders the grid with these filters.
+      if (el(kind + "Grid").childElementCount || el(kind + "Grid").textContent.trim()) {
+        el(kind + "CategoryFilter").dispatchEvent(new Event("change"));
+      }
+      location.hash = "#ws/" + kind;
+    };
+    API.openExam = id => {
+      const r = K.clinicalExams?.records?.find(row => row.id === id);
+      if (r) globalThis.AcuTingExplorer?.referenceDialog("exam", r, K, esc, isEnglishMode);
+    };
     // 登記這三種的「查得到嗎」。openDetail 對查不到的 id 是靜靜 return,
     // 呼叫端沒有這個就無法在畫按鈕之前先知道按了會不會有反應。
     API._resolvers = API._resolvers || {};

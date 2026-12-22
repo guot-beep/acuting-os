@@ -111,11 +111,7 @@
     root.addEventListener("hashchange",pick,{once:true});
     location.hash=hash;
   }
-  let index;
-  function mount({K,kind,host,input,render,esc,english,search}) {
-    const model = catalog(K,kind);
-    const {rows,groups,patterns,formulas,symptoms} = model;
-    const isSym = kind === "symptom", key = "acuting-v3-"+kind;
+  function readerText(esc,english) {
     const tr = (z,e) => english() ? (e||z) : [z,e!==z?e:""].filter(Boolean).join(" · ");
     // Missing names stay visibly unlabelled, never turn an internal slug into a diagnosis.
     const name = r => tr(r.name_zh||r.title_zh||r.trigger_zh, r.name_en||r.title_en||r.trigger_en) ||
@@ -128,6 +124,38 @@
         (en && (english() || zh!==en) ? `<span lang="en">${esc(en)}</span>` : "");
     };
     const both = (r,k) => pair(r[k+"_zh"],r[k+"_en"]);
+    return {tr,name,pair,both};
+  }
+  function referenceDialog(type,r,K,esc,english) {
+    const {tr,name,both}=readerText(esc,english);
+    const dialog=document.createElement("dialog");
+    dialog.className="kv-exam";
+    const intro=`<form method="dialog"><button>${esc(tr("返回","Back"))}</button></form>`;
+    dialog.innerHTML=type!=="exam"?intro+`<h2>${esc(name(r))}</h2>
+      ${type==="legacy"?`<div class="kv-alert">${both(r,"red_flags")}</div>`:esc(r.classical_category)}
+      <p>${esc(arr(r.common_documentation_topics).join(" · "))}</p><small>${esc(r.review_status)} · ${esc(r.id)}</small>`:intro+`
+      <h2>${esc(name(r))}</h2>${["cautions","screens_for","procedure","positive_finding","limitations"].map((k,i)=>`<h3>${esc(tr(...[["注意事項","Cautions"],["篩檢目的","Screens for"],["操作","Procedure"],["陽性發現","Positive finding"],["限制","Limitations"]][i]))}</h3><p class="${i?"":"kv-alert"}">${both(r,k)}</p>`).join("")}
+      <small>${esc(r.review_status)} · ${esc(arr(r.curriculum_refs).join(" · "))}</small>`;
+    if(r.if_positive)dialog.insertAdjacentHTML("beforeend",`<h3>${esc(tr("陽性時","If positive"))}</h3>${both(r.if_positive,"context")}${both(r.if_positive,"text")}`);
+    if(type==="exam" && root.AcuTingExamCheck){
+      const sources=unique([...Object.values(r.field_sources||{}).flatMap(v=>arr(v).map(ref=>ref.source)),
+        r.accuracy?.source,...arr(r.if_positive?.sources)]);
+      const refs=sources.map(key=>root.AcuTingExamCheck.resolveSource(K.clinicalExams,key));
+      const links=refs.map(ref=>/^https:\/\//.test(ref.url)
+        ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)}</a>`
+        : esc(ref.label)).join(" · ");
+      if(links)dialog.insertAdjacentHTML("beforeend",`<p>${links}</p>`);
+    }
+    document.body.append(dialog);
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+    return dialog.showModal();
+  }
+  let index;
+  function mount({K,kind,host,input,render,esc,english,search}) {
+    const model = catalog(K,kind);
+    const {rows,groups,patterns,formulas,symptoms} = model;
+    const isSym = kind === "symptom", key = "acuting-v3-"+kind;
+    const {tr,name,pair,both}=readerText(esc,english);
     const labels = {system:["部位與系統","System"],observation:["觀察方式","Observation"],family:["辨證體系","Pattern family"],formula:["方劑分類","Formula class"]};
     const types = {symptom:["症狀","Symptoms"],comparison:["鑑別","Comparisons"],condition:["西醫疾病","Conditions"],tdis:["中醫病名","TCM diseases"],pattern:["證型","Patterns"],exam:["理學檢查","Exams"],point:["穴位","Points"],formula:["方劑","Formulas"],herb:["中藥","Herbs"],pharm:["西藥","Drugs"],alert:["紅旗","Red flags"],flag:["安全規則","Safety flags"]};
     types.legacy=["西醫主題","Clinical topics"];
@@ -331,27 +359,7 @@
       if(type==="pattern") return api.openPattern(id);
       if(["formula","herb","pharm"].includes(type)) return api.openDetail(type,id);
       if(type==="legacy" || type==="legacyDisease" || type==="exam") {
-        const dialog=document.createElement("dialog");
-        dialog.className="kv-exam";
-        const intro=`<form method="dialog"><button>${esc(tr("返回","Back"))}</button></form>`;
-        dialog.innerHTML=type!=="exam"?intro+`<h2>${esc(name(r))}</h2>
-          ${type==="legacy"?`<div class="kv-alert">${both(r,"red_flags")}</div>`:esc(r.classical_category)}
-          <p>${esc(arr(r.common_documentation_topics).join(" · "))}</p><small>${esc(r.review_status)} · ${esc(r.id)}</small>`:intro+`
-          <h2>${esc(name(r))}</h2>${["cautions","screens_for","procedure","positive_finding","limitations"].map((k,i)=>`<h3>${esc(tr(...[["注意事項","Cautions"],["篩檢目的","Screens for"],["操作","Procedure"],["陽性發現","Positive finding"],["限制","Limitations"]][i]))}</h3><p class="${i?"":"kv-alert"}">${both(r,k)}</p>`).join("")}
-          <small>${esc(r.review_status)} · ${esc(arr(r.curriculum_refs).join(" · "))}</small>`;
-        if(r.if_positive)dialog.insertAdjacentHTML("beforeend",`<h3>${esc(tr("陽性時","If positive"))}</h3>${both(r.if_positive,"context")}${both(r.if_positive,"text")}`);
-        if(type==="exam" && root.AcuTingExamCheck){
-          const sources=unique([...Object.values(r.field_sources||{}).flatMap(v=>arr(v).map(ref=>ref.source)),
-            r.accuracy?.source,...arr(r.if_positive?.sources)]);
-          const refs=sources.map(key=>root.AcuTingExamCheck.resolveSource(K.clinicalExams,key));
-          const links=refs.map(ref=>/^https:\/\//.test(ref.url)
-            ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)}</a>`
-            : esc(ref.label)).join(" · ");
-          if(links)dialog.insertAdjacentHTML("beforeend",`<p>${links}</p>`);
-        }
-        document.body.append(dialog);
-        dialog.addEventListener("close",()=>dialog.remove(),{once:true});
-        return dialog.showModal();
+        return referenceDialog(type,r,K,esc,english);
       }
       if(type===kind) return choose(id);
       if(type!=="condition" && type!=="tdis")return navigate(type,id);
@@ -421,5 +429,5 @@
     input.addEventListener("knowledge-select",e=>{input.value="";group=null;choose(e.detail);});
     return ()=>show();
   }
-  root.AcuTingExplorer={mount,catalog,graph,navigate};
+  root.AcuTingExplorer={mount,catalog,graph,navigate,referenceDialog};
 })(globalThis);

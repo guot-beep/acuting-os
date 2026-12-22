@@ -28,7 +28,7 @@
         <a href="#ws/cases" data-mode-text data-bilingual="臨床" data-english="Clinical">臨床</a>
         <a href="#ws/acu" data-mode-text data-bilingual="知識" data-english="Knowledge">知識</a>
         <a href="#ws/outreach" data-mode-text data-bilingual="義診" data-english="Outreach">義診</a>
-        <a href="#ws/learn" data-mode-text data-bilingual="學習" data-english="Learning">學習</a>
+        <a href="#ws/study" data-mode-text data-bilingual="學習" data-english="Learning">學習</a>
       </nav>
     </header>
 
@@ -49,6 +49,7 @@
           <a href="#ws/patients" data-ws="patients" class="nav-sub" data-mode-text data-bilingual="病人 Patients" data-english="Patients">病人 Patients</a>
           <a href="#ws/outreach" data-ws="outreach" class="nav-sub" data-mode-text data-bilingual="活動義診 Outreach" data-english="Outreach events">活動義診 Outreach</a>
           <a href="#ws/journal" data-ws="journal" class="nav-sub" data-mode-text data-bilingual="臨床月誌 Journal" data-english="Clinical journal">臨床月誌 Journal</a>
+          <a href="#ws/study" data-ws="study" class="nav-sub" data-mode-text data-bilingual="學習中心 Study hub" data-english="Study hub">學習中心 Study hub</a>
           <a href="#ws/learn" data-ws="learn" class="nav-sub" data-mode-text data-bilingual="學習佇列 Learning" data-english="Learning queue">學習佇列 Learning</a>
           <a href="#ws/herbinv" data-ws="herbinv" class="nav-sub" data-mode-text data-bilingual="藥櫃 Inventory" data-english="Herb inventory">藥櫃 Inventory</a>
           <a href="#billingSection" class="nav-sub" data-mode-text data-bilingual="保險 Billing" data-english="Billing">保險 Billing</a>
@@ -727,13 +728,21 @@
       <!-- 學習佇列(Phase B1,2026-12-02 Ting「核准 Phase B」):問 preceptor / 判定無變化或加重的就診 / 知識庫找不到的詞,
            每一題寫答案、連到卡片、一鍵狀態。畫面 js/learning-queue-ui.js,計算 js/learning-queue.js(真值表 scripts/validate-learning-queue.js)。
            題目從病例現算(病例只讀);狀態與答案跟病例同一個雲端、同一個通行碼。 -->
+      <section id="studyHub" data-workspace="study" aria-label="學習中心 Study hub">
+        <header class="study-head">
+          <h2 data-mode-text data-bilingual="學習中心" data-english="Study hub">學習中心</h2>
+          <a href="#ws/learn" data-mode-text data-bilingual="臨床學習佇列　→" data-english="Clinical queue →">臨床學習佇列　→</a>
+        </header>
+        <div id="studyBody"><a href="#ws/symptom">症狀 Symptoms</a> · <a href="#ws/comparison">鑑別 Comparisons</a></div>
+      </section>
+
       <section class="learn-section" data-workspace="learn" id="learnWorkspace" aria-label="學習佇列 Learning queue">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Learning queue</p>
             <h2 data-mode-text data-bilingual="學習佇列 / Learning queue" data-english="Learning queue">學習佇列 / Learning queue</h2>
           </div>
-          <span class="data-pill">問 preceptor · 回頭看的就診 · 知識缺口</span>
+          <a href="#ws/study" data-mode-text data-bilingual="學習中心 Study hub →" data-english="Study hub →">學習中心 Study hub →</a>
         </div>
         <div id="learnApp" class="learn-app"><p class="note">載入中…</p></div>
       </section>
@@ -1430,6 +1439,7 @@
     <script defer src="js/knowledge-explorer.js"></script>
     <script defer src="js/drug-target-query.js"></script>
     <script defer src="js/knowledge.js"></script>
+    <script defer src="js/study-hub.js"></script>
     <script defer src="js/herb-inventory-ui.js"></script>
     <script defer src="js/outreach.js"></script>
     <script defer src="js/outreach-ui.js"></script>
