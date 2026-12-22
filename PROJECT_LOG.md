@@ -1,3 +1,11 @@
+## 2026-12-21 — C3 診前閱讀回程
+
+- [C3 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc3-診前閱讀) · `1dfce36e`。
+- 新診 HPI 進速查，查穴返回原連結偏移 0 px（390/1280 px）。合成新診及複診各一。
+- `validate-case-learning: 149 PASS / 0 FAIL`、`validate-preshift: 222 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`。
+- 查藥往返與完整語言矩陣待查。
+- 交驗收後續 C4。
+
 ## 2026-12-21 — C2 病症單卡預覽
 
 - [效能與預覽交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc2-病症單卡預覽) · `65c28e81`，接 C1。

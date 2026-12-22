@@ -50,6 +50,12 @@
 一行摘要:B/C/D 三軌已落庫(病症 508 → 511);A 軌只取方劑考綱標記修正(22 首錯標 ★、10 首漏標);A/E 其餘留在 staging。
 另外新增症狀卡 30 張(124 → 154)。修了一個 bug:病症卡上 369 個症狀 chip 原本只印英文。
 
+## 2026-12-21 Codex｜C3 診前閱讀
+
+分支 `codex/c3-clinical-reading-preview` 接 C2 `13905d41`，介面 `1dfce36e`。共用病例畫面只修顯示，依 D39 使用同一份既有資料。新診可在速查見 HPI；查穴、返回時保留同一日期、病例、就診的閱讀層級及摺疊，連結偏移 390/1280 px 都是 0 px。
+
+新增 `scripts/validate-preshift-return-ui.js` 為隔離 Chromium 測試，合成新診及複診各一，臨床 API 封鎖、虛構 backend 僅讀。已有左右、分組、原文及追問規則維持。兩種尺寸查穴與返回各一個操作。尚未量測全部查藥、完整病史及未登入覆蓋。
+
 ## 2026-12-21 Codex｜C2 病症單卡預覽
 
 分支 `codex/c2-condition-preview` 接 C1 `f4bd676e`，介面 `65c28e81`。本機預覽 `http://127.0.0.1:18441/?preview=condition#ws/condition`，正常入口仍原樣。只使用正式分片，重用 condition/tdis/pattern 原卡渲染器，按類型及分類建立清單、全文索引一次、選中才渲染全文。保留紅旗、來源及封存說明。
