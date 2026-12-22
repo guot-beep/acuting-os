@@ -96,6 +96,9 @@
     if (comparisonFilter) comparisonFilter.placeholder = modeText("搜尋鑑別表、證型、比較軸… Search comparison, pattern, axis", "Search comparisons, patterns, axes...");
     const conditionFilter = el("conditionFilter");
     if (conditionFilter) conditionFilter.placeholder = modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD...");
+    for (const [kind, zh, en] of [["formula","方劑分類篩選","Formula categories"],["herb","中藥分類篩選","Herb categories"],["pharm","西藥分類篩選","Drug categories"]]) {
+      el(kind+"CatChips")?.setAttribute("aria-label",modeText(zh,en));
+    }
   }
   document.addEventListener("acuting:content-mode", applyKnowledgeModeText);
   function esc(v) {
@@ -2514,9 +2517,9 @@
 
     const chipHtml = (value, zh, en, n, active) => {
       const main = isEnglishMode() ? (en || zh) : zh;
-      const sub = isEnglishMode() ? (zh && en ? zh : "") : en;
+      const sub = isEnglishMode() ? "" : en;
       return `<button type="button" class="cat-chip${active ? " active" : ""}" data-cat="${esc(value)}">
-        <span class="cat-chip__ico" aria-hidden="true">${esc(zh.charAt(0))}</span>
+        <span class="cat-chip__ico" aria-hidden="true">${esc(main.charAt(0))}</span>
         <span class="cat-chip__t">${esc(main)}${sub ? `<small>${esc(sub)}</small>` : ""}</span>
         <span class="cat-chip__n">${n}</span>
       </button>`;
@@ -3172,14 +3175,18 @@
     // 一段文字:雙語模式兩行並列;只有一邊就印那一邊(查不到時使用者看到的是單一語言,不是空白)
     const biText = (zh, en) => {
       const z = String(zh || "").trim(), e = String(en || "").trim();
-      if (english()) return esc(e || z);
+      if (english()) return e ? esc(e) : z ? `<strong lang="en">English translation unavailable.</strong> <span lang="zh-Hant">${esc(z)}</span>` : "";
       if (z && e && z !== e) return `<span class="kp-zh">${esc(z)}</span><span class="kp-en">${esc(e)}</span>`;
       return esc(z || e);
     };
     // 兩份清單:等長(且 same(i) 為真)才逐條配;否則中文一份、英文一份
     const biRows = (zhRows, enRows, rowHtml, same) => {
       const z = Array.isArray(zhRows) ? zhRows.filter(Boolean) : [], e = Array.isArray(enRows) ? enRows.filter(Boolean) : [];
-      if (english()) return (e.length ? e : z).map((r) => `<li>${rowHtml(r, null)}</li>`).join("");
+      if (english()) {
+        if (e.length === z.length && e.length) return e.map(r => `<li>${rowHtml(r, null)}</li>`).join("");
+        const translated = e.map(r => `<li>${rowHtml(r, null)}</li>`).join("");
+        return translated + (z.length ? `<li><details open><summary>English translation incomplete. Review original entries.</summary><ul lang="zh-Hant">${z.map(r=>`<li>${rowHtml(r,null)}</li>`).join("")}</ul></details></li>` : "");
+      }
       if (z.length && e.length && z.length === e.length && z.every((r, i) => !same || same(r, e[i]))) {
         return z.map((r, i) => `<li>${rowHtml(r, e[i])}</li>`).join("");
       }
@@ -3303,7 +3310,7 @@
     };
 
     const cloudCounts = (K.cloudtcmRefMap && K.cloudtcmRefMap.counts) || {};
-    const cloudNote = modeText(
+    const cloudNote = () => modeText(
       `雲端中醫 ${cloudCounts.source_entries || 0} 筆已融入：${cloudCounts.matched_to_canonical || 0} 筆的來源頁掛在上方對應的卡片上；${cloudCounts.symptom_seed_for_sym || 0} 筆其實是症狀，成為 sym.* 症狀軸的種子；${cloudCounts.disease_gap_for_cond || 0} 筆是尚未建卡的西醫病名。它不再有自己的分類。`,
       `CloudTCM's ${cloudCounts.source_entries || 0} entries are dissolved: ${cloudCounts.matched_to_canonical || 0} source pages now sit on the matching cards above; ${cloudCounts.symptom_seed_for_sym || 0} were symptoms and seeded the sym.* axis; ${cloudCounts.disease_gap_for_cond || 0} are biomedical conditions not yet carded. It no longer has a classification of its own.`
     );
@@ -3415,7 +3422,7 @@
     // honest; hiding it makes the gap itself invisible. Unflagged records sort
     // last inside their group and carry a warning badge.
     const hasRedFlags = (r) => asList(r.red_flags_zh).length > 0 || asList(r.red_flags_en).length > 0;
-    const noFlagBadge = `<span class="k-pill k-pill-warn" title="尚未填入安全警訊">⚠ 無安全警訊</span>`;
+    const noFlagBadge = () => `<span class="k-pill k-pill-warn" title="${esc(modeText("尚未填入安全警訊","Red flags have not been entered"))}">⚠ ${esc(modeText("尚無安全警訊資料","Red flags not entered"))}</span>`;
 
     /* A+ Clinical Safety View (2026-08-09). Structured red-flag rows joined
        from the bundled registry at render time (D13). Membership and ORDER
@@ -3458,7 +3465,7 @@
       return [v.finding, v.recommended_action].filter(Boolean).join(" → ");
     };
     const rfTitle = (v) => (isRfObject(v)
-      ? [v.rationale, v.source ? `來源:${v.source}` : ""].filter(Boolean).join(" · ") : "");
+      ? [v.rationale, v.source ? `${modeText("來源","Source")}: ${v.source}` : ""].filter(Boolean).join(" · ") : "");
 
     const redFlagRows = (c) => {
       const zh = asList(c.red_flags_zh), en = asList(c.red_flags_en), ids = asList(c.red_flag_record_ids);
@@ -3480,8 +3487,11 @@
           : (u && RF_URGENCY_LABEL[u]
             ? `<span class="k-red-flag-tier ${RF_URGENCY_CLASS[u] || ""}">${esc(modeText(RF_URGENCY_LABEL[u].zh, RF_URGENCY_LABEL[u].en))}</span>`
             : "");
-        const why = rfTitle(zh[i]) || rfTitle(en[i]);
-        rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${esc(text)}</span></li>`);
+        const why = isEnglishMode() ? rfTitle(en[i]) || rfTitle(zh[i]) : rfTitle(zh[i]) || rfTitle(en[i]);
+        const missing = isEnglishMode() && !enText && zhText;
+        const warningText = missing ? `<strong lang="en">English safety translation unavailable. Review the original.</strong> <span lang="zh-Hant">${esc(zhText)}</span>`
+          : esc(text) + (!isEnglishMode() && zhText && enText && zhText !== enText ? `<span class="kp-en" lang="en">${esc(enText)}</span>` : "");
+        rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${warningText}</span></li>`);
       }
       return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary><ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
     };
@@ -3508,7 +3518,7 @@
       return `<div class="k-source-links k-condition-source-links">${rendered}</div>`;
     };
 
-    let patternLangMode = "zh";
+    let patternLangMode = isEnglishMode() ? "en" : "zh";
 
     function openPatternBigCardModal(p, langMode = patternLangMode) {
       let modal = document.getElementById("patternDetailModalOverlay");
@@ -4035,7 +4045,7 @@
 
     const renderConditions = (list) => list.map((c) => {
       const relatedSymptoms = asList(c.related_tcm_symptoms).map((item) =>
-        tag(`${item.name_zh || ""}${item.name_en ? ` · ${item.name_en}` : ""}`)
+        tag(displayLabel(item.name_zh,item.name_en))
       ).join("");
       const symptomIds = asList(c.sign_symptom_ids);
       /* aliases_en 在 bundle 裡併進了 name_history 的名字(build-data.js,為了搜尋)。那些名字由下面的
@@ -4045,7 +4055,7 @@
       const flags = asList(c.red_flags_zh);
       return `
         <article class="k-card k-condition-card" data-record-id="${esc(c.id)}">
-          <header><strong>${esc(c.name_zh)} <small>${esc(c.name_en)}</small></strong>${statusPill(c.review_status)}${hasRedFlags(c) ? "" : noFlagBadge}</header>
+          <header><strong>${esc(displayLabel(c.name_zh,c.name_en))}</strong>${statusPill(c.review_status)}${hasRedFlags(c) ? "" : noFlagBadge()}</header>
           ${contentQualityBanner(c.id)}
           ${redFlagRows(c)}
           ${scopeBlock(c)}
@@ -4060,8 +4070,8 @@
               : (c.summary_zh || c.summary_en));
             return s ? `<p>${esc(s)}</p>` : "";
           })()}
-          ${symptomIds.length ? `<div class="k-condition-related"><strong>症狀 <small>Symptoms</small></strong><p class="k-tags">${symptomChips(symptomIds)}</p></div>` : ""}
-          ${relatedSymptoms ? `<div class="k-condition-related"><strong>相關中醫症狀 <small>Related TCM symptom</small></strong><p class="k-tags">${relatedSymptoms}</p><small>相關概念，不代表一對一診斷對照。</small></div>` : ""}
+          ${symptomIds.length ? `<div class="k-condition-related"><strong>${modeText("症狀 Symptoms","Symptoms")}</strong><p class="k-tags">${symptomChips(symptomIds)}</p></div>` : ""}
+          ${relatedSymptoms ? `<div class="k-condition-related"><strong>${modeText("相關中醫症狀 Related TCM symptoms","Related TCM symptoms")}</strong><p class="k-tags">${relatedSymptoms}</p><small>${modeText("相關概念，不代表一對一診斷對照。","Related concepts, without one-to-one diagnostic equivalence.")}</small></div>` : ""}
           ${asList(c.related_eastern_diseases).length ? `<p class="k-tags">${entityChips(c.related_eastern_diseases)}</p>` : ""}
 ${treatmentBlock(c)}
           ${riskBlock(c)}
@@ -4081,9 +4091,9 @@ ${treatmentBlock(c)}
 
     const renderTdis = (list) => list.map((t) => `
       <article class="k-card k-condition-card" data-record-id="${esc(t.id)}">
-        <header><strong>${esc(t.name_zh)} <small>${esc(t.name_en || "")}</small></strong>${statusPill(t.review_status)}${hasRedFlags(t) ? "" : noFlagBadge}</header>
+        <header><strong>${esc(displayLabel(t.name_zh,t.name_en))}</strong>${statusPill(t.review_status)}${hasRedFlags(t) ? "" : noFlagBadge()}</header>
         <p class="k-meta">${esc(t.id)}${t.pinyin ? ` · ${esc(t.pinyin)}` : ""}${t.classical_source ? ` · ${esc(t.classical_source)}` : ""}</p>
-        ${t.definition_zh ? `<p>${esc(t.definition_zh)}</p>` : ""}
+        ${t.definition_zh || t.definition_en ? `<p>${esc(modeText(t.definition_zh || t.definition_en,t.definition_en || t.definition_zh))}</p>` : ""}
         ${asList(t.key_manifestation_ids).length ? `<p class="k-tags">${symptomChips(asList(t.key_manifestation_ids))}</p>` : ""}
         ${asList(t.related_patterns).length ? `<p class="k-tags">${entityChips(t.related_patterns)}</p>` : ""}${cloudRefBlock(t.id)}
       </article>`).join("");
@@ -4096,7 +4106,7 @@ ${treatmentBlock(c)}
       .filter((b) => b.items.length)
       .map((b) => `
         <details class="k-dx-group" open>
-          <summary>${esc(b.label_zh)} <small>${esc(b.label_en || "")}</small> <b>${b.items.length}</b>${b.gap ? ` <span class="k-dx-gap">⚠ ${b.gap}</span>` : ""}</summary>
+          <summary>${esc(displayLabel(b.label_zh,b.label_en))} <b>${b.items.length}</b>${b.gap ? ` <span class="k-dx-gap">⚠ ${b.gap}</span>` : ""}</summary>
           <div class="k-grid k-grid-wide">${renderer(b.items)}</div>
         </details>`).join("");
 
@@ -4109,12 +4119,12 @@ ${treatmentBlock(c)}
         const items = conds.filter((c) => c.category === cat.id).sort(bySafetyThenName);
         items.forEach((c) => seen.add(c.id));
         const missing = items.filter((c) => !hasRedFlags(c)).length;
-        return { label_zh: cat.name_zh || cat.id, label_en: cat.name_en || "", items, gap: missing ? `${missing} 缺安全警訊` : "" };
+        return { label_zh: cat.name_zh || cat.id, label_en: cat.name_en || "", items, gap: missing ? modeText(`${missing} 缺安全警訊`,`${missing} missing red flags`) : "" };
       });
       const rest = conds.filter((c) => !seen.has(c.id)).sort(bySafetyThenName);
       // 未分類桶的缺數跟其他桶同一把尺——寫死 "" 的話,無警訊卡恰好全落
       // 這桶時(2026-08-27 三張 D23 骨架卡就是),桶標題會漏報缺口。
-      if (rest.length) buckets.push({ label_zh: "未分類", label_en: "Uncategorised", items: rest, gap: (n => n ? `${n} 缺安全警訊` : "")(rest.filter((c) => !hasRedFlags(c)).length) });
+      if (rest.length) buckets.push({ label_zh: "未分類", label_en: "Uncategorised", items: rest, gap: (n => n ? modeText(`${n} 缺安全警訊`,`${n} missing red flags`) : "")(rest.filter((c) => !hasRedFlags(c)).length) });
       return buckets;
     };
 
@@ -4127,14 +4137,14 @@ ${treatmentBlock(c)}
         const missing = items.filter((t) => !hasRedFlags(t)).length;
         buckets.push({
           label_zh: `${cat.name_zh}·${leaf.name_zh}`, label_en: leaf.name_en || "",
-          items, gap: missing ? `${missing} 缺安全警訊` : "",
+          items, gap: missing ? modeText(`${missing} 缺安全警訊`,`${missing} missing red flags`) : "",
         });
       }));
       const rest = tdisRecords.filter((t) => !seen.has(t.id)).sort(bySafetyThenName);
       if (rest.length) {
         buckets.push({
           label_zh: "待分類", label_en: "Awaiting classification",
-          items: rest, gap: `${rest.length} 筆仍用舊的 classical_source_hint`,
+          items: rest, gap: modeText(`${rest.length} 筆仍用舊的 classical_source_hint`,`${rest.length} use legacy classification`),
         });
       }
       return buckets;
@@ -4151,7 +4161,7 @@ ${treatmentBlock(c)}
       if (rest.length) {
         buckets.push({
           label_zh: "待分類", label_en: "Awaiting classification",
-          items: rest, gap: `${rest.length} 筆尚未指定辨證體系`,
+          items: rest, gap: modeText(`${rest.length} 筆尚未指定辨證體系`,`${rest.length} have no pattern family`),
         });
       }
       return buckets;
@@ -4200,10 +4210,10 @@ ${treatmentBlock(c)}
       }
       const body = sections.filter((s) => s.n).map((s) => `
         <section class="k-dx-section">
-          <div class="mini-heading"><strong>${esc(s.zh)} <small>${esc(s.en)}</small> <b>${s.n}</b></strong></div>
+          <div class="mini-heading"><strong>${esc(modeText(s.zh,s.en))} ${isEnglishMode() ? "" : `<small>${esc(s.en)}</small>`} <b>${s.n}</b></strong></div>
           ${s.html}
         </section>`).join("");
-      el("conditionGrid").innerHTML = body || '<p class="k-missing">找不到相符診斷 / No matching diagnosis.</p>';
+      el("conditionGrid").innerHTML = body || `<p class="k-missing">${esc(modeText("找不到相符診斷 / No matching diagnosis.","No matching diagnosis."))}</p>`;
       el("dxTypeBar")?.querySelectorAll("[data-dx-type]").forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.dxType === activeDxType);
       });
@@ -4223,7 +4233,7 @@ ${treatmentBlock(c)}
       </div>
       <input type="search" id="conditionFilter" placeholder="${esc(modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD..."))}" class="k-filter" />
       <div id="conditionGrid"></div>
-      <p class="k-meta">${esc(cloudNote)}</p>`;
+        <p class="k-meta" data-dx-cloud-note>${esc(cloudNote())}</p>`;
 
     el("conditionFilter").addEventListener("input", renderDx);
     el("dxTypeBar").addEventListener("click", (event) => {
@@ -4274,7 +4284,21 @@ ${treatmentBlock(c)}
     // 第一次,之後停留在分頁內的filter/type切換仍走原本的renderDx,不受影響。
     // 2026-09-07 包 C:改走檔頭的 renderWhenWorkspaceOpens —— 同一個機制以前有兩套,這套沒有
     // fail-open(router.js 沒載到時 condition 整層無聲留白),現在只剩一份實作(審查 M2)。
-    renderWhenWorkspaceOpens("condition", renderDx);
+    const refreshDx = renderWhenWorkspaceOpens("condition", renderDx);
+    const updateDxLanguage = () => {
+      const heading = condHost.querySelector(":scope > .mini-heading");
+      heading.querySelector("strong").textContent = modeText(`診斷 / Diagnosis（西醫病名 ${conds.length} · 中醫病名 ${tdisRecords.length} · 證型 ${patternRecords.length}）`, `Diagnosis (${conds.length} biomedical · ${tdisRecords.length} TCM diseases · ${patternRecords.length} patterns)`);
+      heading.querySelector("span").textContent = modeText(`三種是不同的實體，不是同義詞：一病多證、同證異病。中西醫名稱是相關映射，不是一對一翻譯。目前 ${condMissingFlags} 筆西醫病名尚無安全警訊，已標示但未隱藏。`, `Three distinct entity types. Biomedical and TCM names have many-to-many mappings. ${condMissingFlags} biomedical conditions lack red flags and carry a warning.`);
+      const bar = el("dxTypeBar");
+      bar.setAttribute("aria-label", modeText("診斷類型","Diagnosis type"));
+      for (const [key, zh, en, n] of [["all","全部 · All","All",null],["cond","西醫病名","Biomedical",conds.length],["tdis","中醫病名","TCM disease",tdisRecords.length],["pattern","證型","Pattern",patternRecords.length]]) {
+        bar.querySelector(`[data-dx-type="${key}"]`).textContent = modeText(zh,en) + (n == null ? "" : ` ${n}`);
+      }
+      patternLangMode = isEnglishMode() ? "en" : "zh";
+      condHost.querySelector("[data-dx-cloud-note]").textContent = cloudNote();
+      refreshDx();
+    };
+    document.addEventListener("acuting:content-mode", updateDxLanguage);
   }
 
   // ---- Source registry -------------------------------------------------------

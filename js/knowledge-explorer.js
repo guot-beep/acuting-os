@@ -145,7 +145,6 @@
     heading.append(isSym ? input.closest(".k-toolbar") : input);
     if(isSym) document.getElementById("symptomSummary").hidden=true;
     host.classList.add("kv-layout");
-    input.setAttribute("aria-label",isSym?"搜尋症狀 Search symptoms":"搜尋鑑別表 Search comparisons");
     host.innerHTML=`<details class="kv-index"><summary></summary><nav></nav></details><div class="kv-page"></div>`;
     const tree=host.querySelector(".kv-index"), page=host.querySelector(".kv-page");
     const compact=matchMedia("(max-width: 850px)");
@@ -170,6 +169,7 @@
       nav.scrollTop=top;
     }
     function show(id) {
+      input.setAttribute("aria-label",isSym?tr("搜尋症狀","Search symptoms"):tr("搜尋鑑別表","Search comparisons"));
       const q=input.value.trim().toLowerCase();
       const hits=rows.filter(r=>q?words.get(r.id).includes(q):!group||group.ids.has(r.id));
       if (q) {
@@ -193,10 +193,10 @@
       const pos=hits.indexOf(current);
       const trail=[...groups.values()].filter(g=>g.ids.has(selected));
       page.innerHTML=`<div class="kv-switch">
-        <select data-pick aria-label="選擇卡片 Choose card">${options(hits,selected)}</select>
+        <select data-pick aria-label="${esc(tr("選擇卡片","Choose card"))}">${options(hits,selected)}</select>
         <small role="status" aria-live="polite">${pos+1}/${hits.length}</small>
-        ${button("choose",hits[pos-1]?.id||"","‹",'aria-label="上一張 Previous" '+(!pos?"disabled":""))}
-        ${button("choose",hits[pos+1]?.id||"","›",'aria-label="下一張 Next" '+(pos===hits.length-1?"disabled":""))}
+        ${button("choose",hits[pos-1]?.id||"","‹",`aria-label="${esc(tr("上一張","Previous card"))}" `+(!pos?"disabled":""))}
+        ${button("choose",hits[pos+1]?.id||"","›",`aria-label="${esc(tr("下一張","Next card"))}" `+(pos===hits.length-1?"disabled":""))}
         </div>
         ${render([current])}`;
       history=[];filter="";
@@ -288,7 +288,7 @@
         <div class="kv-shared"><strong>${esc(tr("共同症狀","Shared signs"))}</strong>
         ${common.some(a=>a.length)?pair(...common):esc(tr("主症無同字記載","No exact key-sign match"))}
         <p>${esc(tr("同時列入鑑別的症狀","Both listed in differential"))} · ${sharedLinks||esc(missing)}</p></div>
-        <div class="kv-matrix" role="table" aria-label="辨證比較 Pattern comparison">
+        <div class="kv-matrix" role="table" aria-label="${esc(tr("辨證比較","Pattern comparison"))}">
         <div role="row" class="kv-head">${pairRows.map(p=>`<div role="columnheader">${openButton(p.id)}</div>`).join("")}</div>
         ${fields.map(([zh,en,read])=>`<div role="row"><strong role="rowheader">${esc(tr(zh,en))}</strong>${pairRows.map(p=>`<div role="cell">${read(p)}</div>`).join("")}</div>`).join("")}
         </div>

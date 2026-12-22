@@ -74,7 +74,7 @@
       <div class="nav-panel__tools">
         <p class="nav-group__title" data-mode-text data-bilingual="工具 Tools" data-english="Tools">工具 Tools</p>
         <div class="nav-tools-row">
-          <button id="modeBilingualBtn" class="ghost active" type="button">中英版</button>
+          <button id="modeBilingualBtn" class="ghost active" type="button" data-mode-text data-bilingual="中英版" data-english="Bilingual">中英版</button>
           <button id="modeEnglishBtn" class="ghost" type="button">Public EN</button>
         </div>
         <div class="nav-tools-row">
@@ -112,7 +112,7 @@
             <button id="homeSearchBtn" type="button" data-mode-text data-bilingual="搜尋" data-english="Search">搜尋</button>
           </div>
           <div id="globalResults" class="global-results" role="listbox" aria-label="搜尋結果" data-mode-aria-label data-bilingual-aria-label="搜尋結果" data-english-aria-label="Search results" hidden></div>
-          <nav id="homeQuickGrid" class="home-quick-grid" aria-label="快速入口"></nav>
+          <nav id="homeQuickGrid" class="home-quick-grid" aria-label="快速入口" data-mode-aria-label data-bilingual-aria-label="快速入口" data-english-aria-label="Quick access"></nav>
         </div>
       </section>
 
@@ -559,11 +559,11 @@
         <div class="case-grid">
           <aside class="case-list-panel" id="caseListPanel">
             <div class="case-toolbar" id="caseToolbar">
-              <input id="caseSearch" type="search" autocomplete="off" aria-label="搜尋病例 Search cases" placeholder="搜尋代號、病名、穴位、方藥…" />
+              <input id="caseSearch" type="search" autocomplete="off" aria-label="搜尋病例 Search cases" data-mode-aria-label data-bilingual-aria-label="搜尋病例 Search cases" data-english-aria-label="Search cases" placeholder="搜尋代號、病名、穴位、方藥…" data-mode-placeholder data-bilingual-placeholder="搜尋代號、病名、穴位、方藥…" data-english-placeholder="Search code, diagnosis, points or herbs…" />
               <button id="newCaseBtn" type="button" data-mode-text data-bilingual="+ 新增病例" data-english="+ New case">+ 新增病例</button>
-              <button id="caseFiltersToggle" class="ghost case-filters-toggle" type="button" aria-expanded="false" aria-controls="caseFilters">篩選</button>
+              <button id="caseFiltersToggle" class="ghost case-filters-toggle" type="button" aria-expanded="false" aria-controls="caseFilters" data-mode-text data-bilingual="篩選" data-english="Filters">篩選</button>
               <details class="case-more-menu" id="caseMoreMenu">
-                <summary aria-label="更多病例功能">⋯ 更多</summary>
+                <summary aria-label="更多病例功能" data-mode-aria-label data-bilingual-aria-label="更多病例功能" data-english-aria-label="More case actions" data-mode-text data-bilingual="⋯ 更多" data-english="⋯ More">⋯ 更多</summary>
                 <div class="case-more-items">
                   <button id="caseOpenCompare" class="ghost" type="button" aria-controls="caseComparePanel" data-mode-text data-bilingual="比較就診 · Compare visits" data-english="Compare visits">比較就診 · Compare visits</button>
                   <button id="newSoapBtn" class="ghost" type="button" data-mode-text data-bilingual="新增 SOAP(目前選取的病例)" data-english="New SOAP (selected case)">新增 SOAP(目前選取的病例)</button>

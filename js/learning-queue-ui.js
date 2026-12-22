@@ -15,6 +15,7 @@
   const root = () => document.getElementById("learnApp");
   const esc = (v) => (typeof escapeHtml === "function" ? escapeHtml(v) : String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])));
   const attr = (v) => (typeof escapeAttribute === "function" ? escapeAttribute(v) : esc(v));
+  const tr = (zh,en) => document.body.dataset.contentMode === "english" ? en : zh;
   const cases = () => (typeof clinicalCases !== "undefined" && Array.isArray(clinicalCases) ? clinicalCases : []);
   const gaps = () => { try { return typeof readKnowledgeGaps === "function" ? readKnowledgeGaps() : []; } catch (_) { return []; } };
 
@@ -58,9 +59,9 @@
     lastLoad = { mode: r.mode, error: r.error, locked: r.cloudUnreadable ? r.error : null };
     return r;
   }
-  const whereText = () => lastLoad.mode === "cloud" ? "存在雲端(跟病例同一本)"
-    : lastLoad.mode === "cloud-down" ? `雲端沒接上(${lastLoad.error || "?"}),先存在這台裝置,接上後自動補上去`
-      : "存在這個瀏覽器";
+  const whereText = () => lastLoad.mode === "cloud" ? tr("存在雲端(跟病例同一本)","Stored in the cloud with clinical records")
+    : lastLoad.mode === "cloud-down" ? tr(`雲端沒接上(${lastLoad.error || "?"}),先存在這台裝置,接上後自動補上去`,`Cloud unavailable (${lastLoad.error || "?"}). Stored on this device pending sync.`)
+      : tr("存在這個瀏覽器","Stored in this browser");
 
   function groups() { return L.view(L.collect({ cases: cases(), gaps: gaps() }), loadState()); }
 
@@ -83,10 +84,10 @@
   // ── 畫面狀態 ──
   let tab = "open", kindFilter = "", msg = { text: "", ok: true };
   const TABS = [
-    { key: "open", zh: "待處理", test: (g) => g.status === "noted" },
-    { key: "answered", zh: "已解答", test: (g) => g.status === "answered" },
-    { key: "done", zh: "結案 / 不用處理", test: (g) => g.status === "closed" || g.status === "skip" },
-    { key: "all", zh: "全部", test: () => true },
+    { key: "open", zh: "待處理", en:"Open", test: (g) => g.status === "noted" },
+    { key: "answered", zh: "已解答", en:"Answered", test: (g) => g.status === "answered" },
+    { key: "done", zh: "結案 / 不用處理", en:"Closed / skipped", test: (g) => g.status === "closed" || g.status === "skip" },
+    { key: "all", zh: "全部", en:"All", test: () => true },
   ];
 
   function sourceHtml(s) {
@@ -122,13 +123,13 @@
     const countOf = (t) => all.filter(t.test).filter((g) => !kindFilter || g.kind === kindFilter).length;
     el.innerHTML = `
       <div class="lq-bar">
-        <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(t.zh)} <b>${countOf(t)}</b></button>`).join("")}</div>
-        <div class="lq-kinds">${[["", "全部來源"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh])].map(([k, zh]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(zh)}${k ? ` <small>${s.byKind[k] || 0} 待處理</small>` : ""}</button>`).join("")}</div>
+        <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(tr(t.zh,t.en))} <b>${countOf(t)}</b></button>`).join("")}</div>
+        <div class="lq-kinds">${[["", "全部來源","All sources"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh,v.en])].map(([k, zh,en]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(tr(zh,en))}${k ? ` <small>${s.byKind[k] || 0} ${tr("待處理","open")}</small>` : ""}</button>`).join("")}</div>
       </div>
-      <p class="lq-where">${esc(whereText())} · 題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。</p>
+      <p class="lq-where">${esc(whereText())} · ${tr("題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。","Questions are derived from cases. This queue stores the status, answer and linked cards.")}</p>
       ${lastLoad.locked ? `<p class="lq-msg is-error">${esc(lastLoad.locked)}</p>` : ""}
       ${msg.text ? `<p class="lq-msg${msg.ok ? "" : " is-error"}" role="status">${esc(msg.text)}</p>` : ""}
-      ${shown.length ? shown.map(groupHtml).join("") : `<p class="lq-empty">${tab === "open" ? "沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。" : "這一頁目前是空的。"}</p>`}`;
+      ${shown.length ? shown.map(groupHtml).join("") : `<p class="lq-empty">${tab === "open" ? tr("沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。","No open questions. Preceptor questions, visits marked unchanged or worsened, and unresolved knowledge references appear here.") : tr("這一頁目前是空的。","This list is empty.")}</p>`}`;
     wire(el, all);
     typing.after(el, keyOf);
   }
@@ -211,6 +212,7 @@
 
   const onRoute = () => { if (window.location.hash === "#ws/learn") { msg = { text: "", ok: true }; render(); } };
   window.addEventListener("hashchange", onRoute);
+  document.addEventListener("acuting:content-mode",()=>{if(window.location.hash==="#ws/learn") render();});
   if (document.readyState === "complete") onRoute(); else document.addEventListener("DOMContentLoaded", onRoute);
 
   window.AcuTingLearningQueueUI = { render, cardQaHtml, summary };

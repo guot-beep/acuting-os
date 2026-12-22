@@ -2028,6 +2028,9 @@ function updateContentModeUI() {
   document.querySelectorAll("[data-mode-aria-label]").forEach((el) => {
     el.setAttribute("aria-label", modeText(el.dataset.bilingualAriaLabel || "", el.dataset.englishAriaLabel || ""));
   });
+  document.querySelectorAll("[data-mode-placeholder]").forEach((el) => {
+    el.placeholder = modeText(el.dataset.bilingualPlaceholder || "", el.dataset.englishPlaceholder || "");
+  });
   if (homeSearch) {
     homeSearch.placeholder = modeText(
       "搜尋穴位、方劑、中藥、病症、病例… 例：SP6、四物、當歸、血虛",
@@ -2291,14 +2294,19 @@ let clinicalStoreIntegrityError = (typeof window !== "undefined" && window.__acu
 // Dry Clinic #7:localhost 與 127.0.0.1 是不同 origin = 兩個互不相通的
 // 病人資料庫(2026-08-11 演練實測)。同機別名陷阱只有這一組;真機部署的
 // canonical 網域寫在 docs/DEPLOY_CLOUDFLARE.md SOP,不在此硬編碼。
-(function warnOriginAlias() {
+function warnOriginAlias() {
   if (location.hostname !== "127.0.0.1") return;
-  const el = document.createElement("div");
+  const existing = document.getElementById("originAliasWarning");
+  const el = existing || document.createElement("div");
+  el.id = "originAliasWarning";
   el.setAttribute("role", "alert");
   el.style.cssText = "position:sticky;top:0;z-index:9999;background:#8a1f1f;color:#fff;padding:8px 14px;font-size:.9em;text-align:center";
-  el.textContent = "⚠️ 你正以 127.0.0.1 開啟本系統 — 這裡的病人資料庫與 localhost 的互不相通。臨床紀錄請一律使用同一個網址(建議 localhost),否則資料會分裂在兩邊。";
-  document.body.prepend(el);
-})();
+  el.textContent = modeText("⚠️ 你正以 127.0.0.1 開啟本系統 — 這裡的病人資料庫與 localhost 的互不相通。臨床紀錄請一律使用同一個網址(建議 localhost),否則資料會分裂在兩邊。",
+    "⚠️ You are using 127.0.0.1. Its clinical storage is separate from localhost. Always use the same address (preferably localhost) to keep clinical records together.");
+  if (!existing) document.body.prepend(el);
+}
+warnOriginAlias();
+document.addEventListener("acuting:content-mode", warnOriginAlias);
 
 /* Dry Clinic #7 續:三個入口 = 三個互不相通的病歷庫(file:// / localhost /
  * 部署網址)。localStorage 綁 origin,所以 app 在結構上**看不到**另一個入口
@@ -2501,9 +2509,9 @@ function clinicalStorageIsCloud() {
   } catch (_) { return false; }
 }
 function clinicalStorageWhere() {
-  if (clinicalStorageIsCloud()) return "正本在雲端 D1";
-  if (window.AcuTingClinicalBackend) return "正本在本機病例服務";
-  return "只存在本機瀏覽器";
+  if (clinicalStorageIsCloud()) return modeText("正本在雲端 D1", "Primary records in cloud D1");
+  if (window.AcuTingClinicalBackend) return modeText("正本在本機病例服務", "Primary records in local clinical service");
+  return modeText("只存在本機瀏覽器", "Stored only in this browser");
 }
 
 function backupAgeDays(meta) {
@@ -2519,15 +2527,18 @@ function renderBackupBanner() {
   if (!stale) { if (existing) existing.remove(); return; }
   const days = meta.lastBackupAt ? Math.floor(backupAgeDays(meta)) : null;
   const label = days === null
-    ? "病歷尚未匯出過備份"
-    : `病歷已 ${days} 天未匯出備份`;
+    ? modeText("病歷尚未匯出過備份", "Clinical records have never been exported")
+    : modeText(`病歷已 ${days} 天未匯出備份`, `Clinical backup is ${days} days old`);
   // 9/06 起正式站的病例在雲端 D1:那裡講「只存在本機瀏覽器」是假話(2026-10-29 Ting 看到)。
   // 備份仍然值得做(雲端也可能被誤刪),所以橫幅留著,只把存放位置講對。橫幅在開機時
   // 就畫,那時雲端後端可能還沒接上 —— 所以已存在時也要重寫文字,不能 early return。
-  const text = `⚠ ${label}（${clinicalCases.length} 筆病例，${clinicalStorageWhere()}）— `;
+  const text = modeText(`⚠ ${label}（${clinicalCases.length} 筆病例，${clinicalStorageWhere()}）— `,
+    `⚠ ${label} (${clinicalCases.length} records, ${clinicalStorageWhere()}) — `);
   if (existing) {
     const span = existing.querySelector(".backup-reminder-text");
     if (span) span.textContent = text;
+    const button = existing.querySelector("button");
+    if (button) button.textContent = modeText("立即匯出", "Export now");
     return;
   }
   const banner = document.createElement("div");
@@ -2535,7 +2546,7 @@ function renderBackupBanner() {
   banner.innerHTML = `<span class="backup-reminder-text">${escapeHtml(text)}</span>`;
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.textContent = "立即匯出";
+  btn.textContent = modeText("立即匯出", "Export now");
   btn.addEventListener("click", exportClinicalCases);
   banner.appendChild(btn);
   document.body.prepend(banner);
