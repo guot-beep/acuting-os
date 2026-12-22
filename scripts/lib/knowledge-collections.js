@@ -36,7 +36,7 @@ const COLLECTIONS = {
  * 臨床安全欄位:命中 = 高風險,要 SOL 與臨床安全兩個核准才能落庫。
  * 寧可多抓:誤判成高風險的代價是多等一個核准,漏抓的代價是未審的劑量上線。
  */
-const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning|black_?box|boxed|pregnan|lactat|breastfeed|interaction|hdi|red_?flag|depth|needling|overdose|adverse|side_?effect|max_|safety|incompatib|forbidden|禁|毒)/i;
+const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning|black_?box|boxed|pregnan|lactat|breastfeed|interaction|hdi|red_?flag|depth|needling|danger|acumethod|monitoring|renal_|hepatic_|mistreat|overdose|adverse|side_?effect|max_|safety|incompatib|forbidden|禁|毒)/i;
 
 /** 這些集合整筆都視為安全層(每一欄都高風險)。 */
 const SAFETY_COLLECTIONS = new Set(["red_flags"]);

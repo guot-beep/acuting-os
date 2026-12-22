@@ -1,3 +1,15 @@
+# 2026-12-21 — P12 標的原子化、考綱標記第二期、學習層編輯往返、審核佇列重建(Claude)
+
+Ting 工作單「大型整合續工」;P12 甲方案由她核准(架構核准不等於醫學內容核准)。正式庫醫學內容 0 筆變動。現況與接手看 `docs/AI_TEAM_HANDOFF.md`。
+
+- **標的原子化**:22 條複合標的拆開,osteoclast FPPS 兩筆合一,舊 id 對照留在 `data/ingest/drugtarget_atomization.json`。161 張藥卡重整:153 張可審、8 張退件。驗證器從此擋複合標的。
+- **考綱標記**:485 → 655 筆。ACPL Appendix A 27/28、BIO Appendix A 條目 55/118 + 舉例 72/110、BIO Appendix C 舉例 18/35。Track A 300 列改存草稿,3 個退役證型 id、28 個過期 exam id 已改。
+- **審核閘門漏洞**:穴位 `danger`/`acumethod`、西藥監測與腎肝考量、證型誤治原本只要架構核准就能入庫,現在都要 SOL + 臨床安全。
+- **審核佇列**:27 → 36 包,擋下 49 → 0,可審 3,586 條。
+- **半年回顧拼音**:簡稱(Mai Dong、Sheng Di)與炮製字(Fa Ban Xia、Chao Bai Zhu)對得到正名。Juan Bi Tang 仍對不到,因為沒有卡。
+- **學習層**:用虛構病例加「編輯再存」往返測試 11 項。寫入閘門沒動。發現改就診日期後學習項目會無聲消失,交 Codex 做整理畫面。
+- **測試**:test-drug-target-query 14、test-knowledge-ingest 28、test-rx-profile 101、validate-case-learning 158,皆 0 失敗。
+
 # 2026-12-21 — 修 bug:半年開藥回顧第二輪(每天總量、假方、假藥味)(Claude)
 
 Ting:「修好半年回顧的計算錯誤」。疊在 75e4f893(跨行漏算)之上,修同一支解析器剩下的四個錯。

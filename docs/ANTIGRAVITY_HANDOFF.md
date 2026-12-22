@@ -9,44 +9,66 @@
 
 ## 派工索引
 
-> **2026-12-21 全表重建。** 分支、HEAD、base、閘門數字由 `node scripts/knowledge-ingest.js discover` 與 `check` 實測寫入,
-> 對照 `origin/main` = `ab129e42`,每次重跑可重現。上一版表只有 5 列,而遠端有 27 個研究包;P07/P07 B2/P08 的 HEAD 也已過期
-> (表上 `54fefd67`/`4dca96ae`/`41fcdc04`,實際 `7b840d69`/`e6625c90`/`a73bb05c`)。詳細審核狀態在 `data/ingest/review_queue.json`,本表仍是派工正本。
-> 「狀態」欄只記**授權與格式**,不代表醫學內容已核准 —— 核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-21 晚,對照 main `f975ea6a`,36 包,**擋下 0**)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
-| Package | package_id | 分支 @ HEAD | 交件格式 | 閘門(check 實測) | integration_readiness |
-|---|---|---|---|---|---|
-| P05 | — | exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8` | — | ✅ 已落地 `66b404d2` | integrated |
-| P06 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 舊格式 | — | partial |
-| P07 | `package07` | `antigravity/p07-academic-safety-research-20261216` @ `7b840d69` | 舊格式 | — | not_ready |
-| P07 B2 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 舊格式 | — | not_ready |
-| P08 | `package08` | `antigravity/p08-patient-education-research-20261216` @ `a73bb05c` | 舊格式 | — | on_hold |
-| P09 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 舊格式 | — | not_ready |
-| P10 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 舊格式 | — | not_ready |
-| P11 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 舊格式 | — | not_ready |
-| P12 B1 | `package12` | `antigravity/p12-pharmacology-batch1-20261216` @ `6a1adefe` | 舊格式 | — | on_hold |
-| P12 B2 | `package12_batch2` | `antigravity/p12-pharmacology-batch2-20261216` @ `346db09f` | 舊格式 | — | on_hold |
-| P12 B3 | `package12_batch3` | `antigravity/p12-pharmacology-batch3-20261216` @ `64645459` | 舊格式 | — | not_ready |
-| P12 B4 | `package12_batch4` | `antigravity/p12-pharmacology-batch4-20261216` @ `f37061d4` | 契約 1 份 | 待核准 28 | not_ready |
-| P12 B5 | `package12_batch5` | `antigravity/p12-pharmacology-batch5-20261216` @ `def127bb` | 契約 2 份 | ⛔ blocked 28 ⚠ 需先落 `package12_taxonomy_reconciliation` | not_ready |
-| P12 B6 | `package12_batch6` | `antigravity/p12-pharmacology-batch6-20261216` @ `6790070f` | 契約 2 份 | ⛔ blocked 21 ⚠ 需先落 `package12_taxonomy_reconciliation` | not_ready |
-| **P12 分類法** | `package12_taxonomy_reconciliation` | `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | 契約 1 份 | 待核准 70 · **B5/B6 的單一前置** | not_ready |
-| P13 B1 | `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `78c94ad9` | 舊格式 | — | on_hold |
-| P13 B2 | `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 契約 1 份 | 待核准 232 | not_ready |
-| P13 B3 | `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 契約 1 份 | 待核准 226 | not_ready |
-| P14 B1 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `c52795b4` | 舊格式 | — | on_hold |
-| P14 B2 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `97df52b7` | 契約 1 份 | 待核准 315 | not_ready |
-| P15/16 B1 | `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 舊格式 | — | not_ready |
-| P17 B1 | `package17` | `antigravity/p17-acupoints-high-risk-batch1-20261216` @ `edb2af06` | 舊格式 | — | not_ready |
-| P17 B2 | `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 契約 2 份 | 待核准 133 | not_ready |
-| P17 B3 | `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 契約 1 份 | 待核准 110 | not_ready |
-| P17 B4 | `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 契約 1 份 | 待核准 130 | not_ready |
-| P18/19 B1 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 舊格式 | — | not_ready |
-| P18 症狀 B1 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 契約 1 份 | 待核准 151 | not_ready |
-| P18 症狀 B2 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 契約 1 份 | 待核准 135 | not_ready |
+| package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
+|---|---|---|---|
+| `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
+| `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `373a32d4` | 待核准 43(Ting 40 · SOL/安全 25) | not_ready |
+| `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | on_hold |
+| `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
+| `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
+| `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
+| `package12` | `antigravity/p12-b123-native-and-taxonomy-delta-20261221` @ `65956856` | 併入 `package12_atomic` | on_hold |
+| `package12_batch2` | `antigravity/p12-pharmacology-batch2-20261216` @ `346db09f` | 併入 `package12_atomic` | on_hold |
+| `package12_batch3` | `antigravity/p12-pharmacology-batch3-20261216` @ `64645459` | 併入 `package12_atomic` | on_hold |
+| `package12_batch4` | `antigravity/p12-pharmacology-batch4-20261216` @ `f37061d4` | 併入 `package12_atomic` | on_hold |
+| `package12_batch5` | `antigravity/p12-pharmacology-batch5-20261216` @ `def127bb` | 併入 `package12_atomic` | on_hold |
+| `package12_batch6` | `antigravity/p12-pharmacology-batch6-20261216` @ `6790070f` | 併入 `package12_atomic` | on_hold |
+| `package12_taxonomy_reconciliation` | `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | 併入 `package12_atomic` | on_hold |
+| `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `78c94ad9` | 待核准 326(Ting 0 · SOL/安全 51) | not_ready |
+| `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 待核准 232(Ting 27 · SOL/安全 0) | not_ready |
+| `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 待核准 226(Ting 11 · SOL/安全 0) | not_ready |
+| `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `c52795b4` | 待核准 679(Ting 0 · SOL/安全 225) | not_ready |
+| `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `97df52b7` | 待核准 315(Ting 40 · SOL/安全 0) | not_ready |
+| `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 研究文件 | not_ready |
+| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | 待核准 115(Ting 63 · SOL/安全 90) | not_ready |
+| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 待核准 133(Ting 63 · SOL/安全 101) | not_ready |
+| `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 待核准 110(Ting 57 · SOL/安全 80) | not_ready |
+| `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 待核准 130(Ting 96 · SOL/安全 80) | not_ready |
+| `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
+| `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 待核准 135(Ting 133 · SOL/安全 0) | not_ready |
+| `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 待核准 151(Ting 113 · SOL/安全 16) | not_ready |
+| `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `4c02c204` | 待核准 307(Ting 0 · SOL/安全 161) | not_ready |
+| `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | 待核准 95(Ting 0 · SOL/安全 95) | not_ready |
+| `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) | not_ready |
+| `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `32ca58e5` | 待核准 121(Ting 61 · SOL/安全 114) | not_ready |
+| `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `41a64615` | 待核准 89(Ting 64 · SOL/安全 0) | not_ready |
+| `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `d63d1b6d` | 待核准 93(Ting 68 · SOL/安全 0) | not_ready |
+| `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 0) | not_ready |
+| `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 2) | not_ready |
+| `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
 
-**已派工、尚未開工(12/21 新派工,遠端還沒有分支)**:P17 Batch 5–6、P18 Batch 3–6、跨包品質研究任務。
-這三項**只有授權、沒有可驗證的交付物**,所以沒有 HEAD、沒有閘門數字。開工後推分支,再回來補本表那一列。
+### 開工授權(2026-12-21,登記到這裡就可以動工,不用再等)
+
+| 批次 | 狀態 | 範圍 |
+|---|---|---|
+| **SOL B0–B5(最新一輪)** | ✅ 已登記,可開工 | Ting 2026-12-21 原話:「補登 SOL 最新 B0–B5 研究派工，避免 Antigravity 因登記問題停止工作」。逐項內容以 SOL 給你的派工單為準(原文不在 repo);只准研究與 `data/staging/` |
+| A0–A4 | ✅ 九條分支已收,驗過範圍與閘門 | 見上表 12/21 日期的分支 |
+| P17 Batch 7–9(90 穴) | ✅ 已登記(A4 DEC_08) | 研究與 staging;順手修 SI19「l～1.5寸」(字母 l 應為數字)、TE6 `&hellip;` |
+| 淋證 4 方(石韋散、沉香散、萆薢分清飲、無比山藥丸)、肩前穴 M-UE-48 | ✅ 已登記(A4 提出) | 交 `add_record` patch;四首方是主線引用了卻沒有的卡。蠲痹湯**不在內**,等 Ting 裁定版本 |
+
+**交件時回填:** 分支、HEAD、`check` 的三個數字。不要自己改這份檔案,巡檢會收。
+
+### 退回 Antigravity 修的(P12,完整名單在 `claude/p12-atomic-staging-20261221` 的 `package12_atomic/master_manifest.json`)
+
+1. **複方標籤 5 張**:indapamide、triamterene、hydrocodone、senna、ethinyl estradiol 引用的是複方產品標籤,要換成單一成分(沒有單方就寫明,不要硬掛)。
+2. **標籤裡找不到的說法 4 條**:loperamide、triamterene 的黑框警告;loratadine、fexofenadine 的禁忌。查到出處或刪掉。
+3. **引用錯節 9 處**:famotidine 5、levetiracetam、filgrastim、evolocumab(交互作用節)、methylprednisolone(機轉節)。
+4. **樣板英文 112 條 / 56 張**:已從 patch 抽掉,中文留在 manifest,請照該藥標籤重寫。
+5. **safety flag 325 個 / 111 張**不在 16 字詞彙表:不要自創詞,寫進 `warnings` 就好。
 
 **P07 / P07 Batch 2 / P08 授權補登(2026-12-16)。** Ting 原話:「正式確認:Package 07、Package 07 Batch 2、Package 08 均為 Ting 授權、SOL 派工的研究及 staging 任務,並非 Antigravity 擅自開工。」「目前 SOL 負責 P07/P08 的第一輪獨立審查,Antigravity 負責修正。Claude 不需要立即重複審查,也不要直接合併未驗收資料。」下方對應的 🔍 巡檢旗標因此結案。
 允許的檔案:各自的 `data/staging/package07*/`、`data/staging/package08/`。禁止:canonical `data/**.json`、`data/generated/**`、UI、scripts。
@@ -56,7 +78,7 @@
 除了 manifest,另交一份 `data/staging/<package>/<名>.patch.json`,格式照 [`docs/KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md)。
 交件前自己跑 `node scripts/knowledge-ingest.js check <patch>`,把 `blocked` 修到 0(`needs_approval` 是正常的,核准由 Claude 依 Ting/SOL 原話登記)。
 不用再每包寫 `run_*_tests.mjs`。各包審核狀態在 `data/ingest/review_queue.json`(本表仍是派工正本)。
-P13/P14 這種 `canonical_field_patches_additive` 舊格式,Claude 用 `lift` 轉,不用重交;P14 有 7 個證型庫從沒用過的欄位(175 條),要先定欄位契約。
+P13/P14 這種 `canonical_field_patches_additive` 舊格式,Claude 用 `lift` 轉,不用重交;P14 的 7 個新欄位已登記(2026-12-21),P13/P14 B1 都已轉好。
 
 ---
 
@@ -76,7 +98,7 @@ SOL 的 12/21 派工單本身不在 repo(搜不到 12/21 或 Batch 3–6 的派�
 **授權範圍的界線(逐字照 Ting):** 研究、staging、審核準備。**不含**醫學內容核准,**不含**正式入庫。
 因此本次沒有寫任何 `data/ingest/approvals/`、沒有跑 `knowledge-ingest apply`、沒有動 canonical 資料。
 
-### 盤點結果(實測,`origin/main` = `ab129e42`)
+### 盤點結果(當日稍早的快照,已被最上方索引表取代;`origin/main` = `ab129e42`)
 
 | 量 | 數 |
 |---|---|

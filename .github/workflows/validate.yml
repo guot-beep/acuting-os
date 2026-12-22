@@ -277,6 +277,9 @@ jobs:
       # 研究包進正式庫的唯一入口:合成資料跑新增/補空/重跑/衝突/退役/未核准隔離/回滾
       - name: knowledge ingest engine (synthetic fixtures)
         run: node scripts/test-knowledge-ingest.js
+      # 標的原子化(Ting 2026-12-21 甲方案):單標的搜尋、反向引用、多標的查詢、舊 id 對照、重複概念。
+      - name: drug target query (atomic targets, reverse refs, multi-target, legacy ids, duplicates)
+        run: node scripts/test-drug-target-query.js
       - name: knowledge review queue shape
         run: node scripts/knowledge-ingest.js queue --check
 

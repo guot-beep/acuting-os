@@ -315,6 +315,12 @@ t("lift:安全欄位的字串包成單元素陣列,逐字不動;其他欄位不�
   assert.deepStrictEqual(p.items.map((i) => i.value), [["忌滋膩；忌峻補。"], "誤補則滯。"]);
 });
 
+t("安全欄判定:危險、刺法、監測、腎肝考量、誤治都要 SOL 與臨床安全", () => {
+  const { SAFETY_FIELD_RE } = require("./lib/knowledge-collections.js");
+  for (const f of ["danger", "needling", "acumethodZh", "monitoring_requirements_zh", "renal_considerations_zh", "hepatic_considerations_en", "mistreatment_consequence_zh", "overdose_zh"]) assert.ok(SAFETY_FIELD_RE.test(f), f);
+  for (const f of ["etiology_zh", "pinyin", "sources", "risk_factors_en"]) assert.ok(!SAFETY_FIELD_RE.test(f), f);
+});
+
 t("審核佇列格式:狀態詞彙、integrated 要有 commit、ready 不能有 blocker", () => {
   const ok = { contract: "acuting-knowledge-review-queue-v1", packages: [{ package_id: "P1", source_verification: "approved", sol_review: "approved", clinical_safety: "not_applicable", architecture_review: "approved", integration_readiness: "integrated", blockers: [], integration_commits: ["abc"] }] };
   assert.deepStrictEqual(KI.checkQueue(ok), []);
