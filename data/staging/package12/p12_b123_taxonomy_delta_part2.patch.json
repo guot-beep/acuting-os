@@ -1,0 +1,830 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12",
+  "batch": "b123_taxonomy_delta_part2",
+  "branch": "antigravity/p12-b123-native-and-taxonomy-delta-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "scope": "P12 B1–B3 deduplicated taxonomy prerequisite delta part 2 (30 unique records; strictly excludes all origin/main IDs and all 70 IDs in package12_taxonomy_reconciliation e19b7a43).",
+  "items": [
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.organic_nitrates",
+      "op": "add_record",
+      "record_id": "drugclass.organic_nitrates",
+      "record": {
+        "id": "drugclass.organic_nitrates",
+        "name_en": "Organic nitrates",
+        "name_zh": "有機硝酸鹽類血管擴張劑",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Organic nitrates) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（有機硝酸鹽類血管擴張劑），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.partial_opioid_agonists",
+      "op": "add_record",
+      "record_id": "drugclass.partial_opioid_agonists",
+      "record": {
+        "id": "drugclass.partial_opioid_agonists",
+        "name_en": "Partial Opioid Receptor Agonists",
+        "name_zh": "部分鴉片受體致效劑",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Partial Opioid Receptor Agonists) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（部分鴉片受體致效劑），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.pde3_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.pde3_inhibitors",
+      "record": {
+        "id": "drugclass.pde3_inhibitors",
+        "name_en": "Phosphodiesterase-3 (PDE3) Inhibitors",
+        "name_zh": "磷酸二酯酶-3（PDE3）抑制劑",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Phosphodiesterase-3 (PDE3) Inhibitors) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（磷酸二酯酶-3（PDE3）抑制劑），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.purine_antimetabolite_immunosuppressants",
+      "op": "add_record",
+      "record_id": "drugclass.purine_antimetabolite_immunosuppressants",
+      "record": {
+        "id": "drugclass.purine_antimetabolite_immunosuppressants",
+        "name_en": "Purine Antimetabolite Immunosuppressants",
+        "name_zh": "嘌呤抗代謝型免疫抑制劑",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Purine Antimetabolite Immunosuppressants) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（嘌呤抗代謝型免疫抑制劑），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.rankl_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.rankl_inhibitors",
+      "record": {
+        "id": "drugclass.rankl_inhibitors",
+        "name_en": "RANKL Inhibitor Monoclonal Antibodies",
+        "name_zh": "RANKL 抑制單株抗體",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (RANKL Inhibitor Monoclonal Antibodies) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（RANKL 抑制單株抗體），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.rapid_acting_insulins",
+      "op": "add_record",
+      "record_id": "drugclass.rapid_acting_insulins",
+      "record": {
+        "id": "drugclass.rapid_acting_insulins",
+        "name_en": "Rapid-acting insulin analogs",
+        "name_zh": "速效胰島素類似物",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Rapid-acting insulin analogs) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（速效胰島素類似物），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.snris",
+      "op": "add_record",
+      "record_id": "drugclass.snris",
+      "record": {
+        "id": "drugclass.snris",
+        "name_en": "Serotonin-norepinephrine reuptake inhibitors (SNRIs)",
+        "name_zh": "血清素正腎上腺素再吸收抑制劑（SNRIs）",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Serotonin-norepinephrine reuptake inhibitors (SNRIs)) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（血清素正腎上腺素再吸收抑制劑（SNRIs），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.sulfamate_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.sulfamate_antiseizure",
+      "record": {
+        "id": "drugclass.sulfamate_antiseizure",
+        "name_en": "Sulfamate-Substituted Antiseizure Medications",
+        "name_zh": "磺胺酸酯類抗癲癇藥",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Sulfamate-Substituted Antiseizure Medications) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（磺胺酸酯類抗癲癇藥），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.sulfonamide_folate_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.sulfonamide_folate_antagonists",
+      "record": {
+        "id": "drugclass.sulfonamide_folate_antagonists",
+        "name_en": "Sulfonamide / Folate Antagonist Combinations",
+        "name_zh": "磺胺／葉酸拮抗劑複方抗生素",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Sulfonamide / Folate Antagonist Combinations) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（磺胺／葉酸拮抗劑複方抗生素），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.sv2a_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.sv2a_antiseizure",
+      "record": {
+        "id": "drugclass.sv2a_antiseizure",
+        "name_en": "SV2A-binding antiseizure medications",
+        "name_zh": "SV2A 結合型抗癲癇藥",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (SV2A-binding antiseizure medications) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（SV2A 結合型抗癲癇藥），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.thiazolidinediones",
+      "op": "add_record",
+      "record_id": "drugclass.thiazolidinediones",
+      "record": {
+        "id": "drugclass.thiazolidinediones",
+        "name_en": "Thiazolidinediones (TZDs)",
+        "name_zh": "噻唑烷二酮類（TZDs）降血糖藥",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Thiazolidinediones (TZDs)) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（噻唑烷二酮類（TZDs）降血糖藥），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.triazine_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.triazine_antiseizure",
+      "record": {
+        "id": "drugclass.triazine_antiseizure",
+        "name_en": "Phenyltriazine Antiseizure / Mood Stabilizers",
+        "name_zh": "苯三嗪類抗癲癇／情緒穩定劑",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Phenyltriazine Antiseizure / Mood Stabilizers) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（苯三嗪類抗癲癇／情緒穩定劑），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.triazole_antifungals",
+      "op": "add_record",
+      "record_id": "drugclass.triazole_antifungals",
+      "record": {
+        "id": "drugclass.triazole_antifungals",
+        "name_en": "Triazole Antifungals",
+        "name_zh": "三唑類抗黴菌藥",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Triazole Antifungals) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（三唑類抗黴菌藥），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.tricyclic_antidepressants",
+      "op": "add_record",
+      "record_id": "drugclass.tricyclic_antidepressants",
+      "record": {
+        "id": "drugclass.tricyclic_antidepressants",
+        "name_en": "Tricyclic Antidepressants (TCAs)",
+        "name_zh": "三環抗憂鬱藥（TCAs）",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Tricyclic Antidepressants (TCAs)) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（三環抗憂鬱藥（TCAs），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugclass.valproate_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.valproate_antiseizure",
+      "record": {
+        "id": "drugclass.valproate_antiseizure",
+        "name_en": "Valproate Antiseizure / Mood Stabilizers",
+        "name_zh": "丙戊酸類抗癲癇／情緒穩定劑",
+        "review_status": "draft",
+        "mechanism_overview_en": "Pharmacologic drug class (Valproate Antiseizure / Mood Stabilizers) referenced by P12 B1–B3 verified FDA SPL drugs.",
+        "mechanism_overview_zh": "西藥藥理分類（丙戊酸類抗癲癇／情緒穩定劑），對應 P12 B1–B3 已查證 FDA 仿單藥物。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.acetylcholinesterase",
+      "op": "add_record",
+      "record_id": "drugtarget.acetylcholinesterase",
+      "record": {
+        "id": "drugtarget.acetylcholinesterase",
+        "name_en": "Central Acetylcholinesterase (AChE)",
+        "name_zh": "中樞乙醯膽鹼酯酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Central Acetylcholinesterase (AChE)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（中樞乙醯膽鹼酯酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.alpha1_beta_adrenergic",
+      "op": "add_record",
+      "record_id": "drugtarget.alpha1_beta_adrenergic",
+      "record": {
+        "id": "drugtarget.alpha1_beta_adrenergic",
+        "name_en": "Alpha-1 and Beta-1/Beta-2 Adrenergic Receptors",
+        "name_zh": "甲型-1 與乙型-1/2 腎上腺素受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Alpha-1 and Beta-1/Beta-2 Adrenergic Receptors) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（甲型-1 與乙型-1/2 腎上腺素受體），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.bacterial_dna_nitro_reduction",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_dna_nitro_reduction",
+      "record": {
+        "id": "drugtarget.bacterial_dna_nitro_reduction",
+        "name_en": "Anaerobic Bacterial / Protozoal DNA (Nitro-Radical Reduction)",
+        "name_zh": "厭氧菌與原蟲 DNA（硝基自由基還原破壞）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Anaerobic Bacterial / Protozoal DNA (Nitro-Radical Reduction)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（厭氧菌與原蟲 DNA（硝基自由基還原破壞），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.bacterial_folate_synthesis",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_folate_synthesis",
+      "record": {
+        "id": "drugtarget.bacterial_folate_synthesis",
+        "name_en": "Bacterial DHPS and DHFR (Folate Pathway)",
+        "name_zh": "細菌二氫葉酸合成酶與還原酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Bacterial DHPS and DHFR (Folate Pathway)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（細菌二氫葉酸合成酶與還原酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.beta_tubulin_microtubules",
+      "op": "add_record",
+      "record_id": "drugtarget.beta_tubulin_microtubules",
+      "record": {
+        "id": "drugtarget.beta_tubulin_microtubules",
+        "name_en": "Beta-Tubulin / Microtubules",
+        "name_zh": "微管蛋白／微管聚合",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Beta-Tubulin / Microtubules) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（微管蛋白／微管聚合），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.calcineurin_fkbp12",
+      "op": "add_record",
+      "record_id": "drugtarget.calcineurin_fkbp12",
+      "record": {
+        "id": "drugtarget.calcineurin_fkbp12",
+        "name_en": "Calcineurin via FKBP-12 Complex",
+        "name_zh": "FKBP-12 複合體與鈣調神經磷酸酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Calcineurin via FKBP-12 Complex) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（FKBP-12 複合體與鈣調神經磷酸酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.cardiac_potassium_channels",
+      "op": "add_record",
+      "record_id": "drugtarget.cardiac_potassium_channels",
+      "record": {
+        "id": "drugtarget.cardiac_potassium_channels",
+        "name_en": "Cardiac delayed rectifier K+ channels (IKr)",
+        "name_zh": "心肌延遲整流鉀離子通道（IKr）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Cardiac delayed rectifier K+ channels (IKr)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（心肌延遲整流鉀離子通道（IKr），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Cardiac myocytes",
+        "location_zh": "心肌細胞"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.cyslt1_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.cyslt1_receptor",
+      "record": {
+        "id": "drugtarget.cyslt1_receptor",
+        "name_en": "Cysteinyl leukotriene receptor-1 (CysLT1)",
+        "name_zh": "半胱胺酸白三烯受體 1（CysLT1）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Cysteinyl leukotriene receptor-1 (CysLT1)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（半胱胺酸白三烯受體 1（CysLT1），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Airway smooth muscle & inflammatory cells",
+        "location_zh": "氣道平滑肌與發炎細胞"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.dat_net",
+      "op": "add_record",
+      "record_id": "drugtarget.dat_net",
+      "record": {
+        "id": "drugtarget.dat_net",
+        "name_en": "Dopamine (DAT) & norepinephrine (NET) transporters",
+        "name_zh": "多巴胺與正腎上腺素轉運體（DAT／NET）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Dopamine (DAT) & norepinephrine (NET) transporters) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（多巴胺與正腎上腺素轉運體（DAT／NET），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "CNS presynaptic nerve terminals",
+        "location_zh": "中樞神經突觸前末梢"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.dhfr",
+      "op": "add_record",
+      "record_id": "drugtarget.dhfr",
+      "record": {
+        "id": "drugtarget.dhfr",
+        "name_en": "Dihydrofolate reductase (DHFR) & AICAR transformylase",
+        "name_zh": "二氫葉酸還原酶（DHFR）與 AICAR 轉甲醯基酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Dihydrofolate reductase (DHFR) & AICAR transformylase) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（二氫葉酸還原酶（DHFR）與 AICAR 轉甲醯基酶），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Rapidly dividing & immune cells",
+        "location_zh": "快速分裂細胞與免疫細胞"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.dopamine_d2_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.dopamine_d2_receptor",
+      "record": {
+        "id": "drugtarget.dopamine_d2_receptor",
+        "name_en": "Dopamine D2 Receptor (GI & CTZ)",
+        "name_zh": "多巴胺 D2 受體（腸胃道與化學感受器觸發區）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Dopamine D2 Receptor (GI & CTZ)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（多巴胺 D2 受體（腸胃道與化學感受器觸發區），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.five_alpha_reductase",
+      "op": "add_record",
+      "record_id": "drugtarget.five_alpha_reductase",
+      "record": {
+        "id": "drugtarget.five_alpha_reductase",
+        "name_en": "Type II 5-Alpha-Reductase Enzyme",
+        "name_zh": "第二型 5α-還原酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Type II 5-Alpha-Reductase Enzyme) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（第二型 5α-還原酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.fungal_cyp51_ergosterol",
+      "op": "add_record",
+      "record_id": "drugtarget.fungal_cyp51_ergosterol",
+      "record": {
+        "id": "drugtarget.fungal_cyp51_ergosterol",
+        "name_en": "Fungal CYP51 (14-alpha-Demethylase)",
+        "name_zh": "黴菌 CYP51（麥角固醇合成酶）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Fungal CYP51 (14-alpha-Demethylase)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（黴菌 CYP51（麥角固醇合成酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.gastric_mucosal_barrier",
+      "op": "add_record",
+      "record_id": "drugtarget.gastric_mucosal_barrier",
+      "record": {
+        "id": "drugtarget.gastric_mucosal_barrier",
+        "name_en": "Ulcer Crater Mucosal Protein Barrier",
+        "name_zh": "潰瘍基底黏膜保護屏障",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Ulcer Crater Mucosal Protein Barrier) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（潰瘍基底黏膜保護屏障），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.gcsf_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.gcsf_receptor",
+      "record": {
+        "id": "drugtarget.gcsf_receptor",
+        "name_en": "Granulocyte colony-stimulating factor (G-CSF) receptor",
+        "name_zh": "顆粒性白血球群落刺激因子（G-CSF）受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Granulocyte colony-stimulating factor (G-CSF) receptor) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（顆粒性白血球群落刺激因子（G-CSF）受體），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Bone marrow myeloid progenitor cells",
+        "location_zh": "骨髓骨髓系前驅細胞"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    }
+  ]
+}

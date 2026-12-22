@@ -1,0 +1,676 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12",
+  "batch": "b123_taxonomy_delta_part3",
+  "branch": "antigravity/p12-b123-native-and-taxonomy-delta-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "scope": "P12 B1–B3 deduplicated taxonomy prerequisite delta part 3 (24 unique records; strictly excludes all origin/main IDs and all 70 IDs in package12_taxonomy_reconciliation e19b7a43).",
+  "items": [
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.gip_glp1_receptors",
+      "op": "add_record",
+      "record_id": "drugtarget.gip_glp1_receptors",
+      "record": {
+        "id": "drugtarget.gip_glp1_receptors",
+        "name_en": "GIP and GLP-1 Receptors",
+        "name_zh": "GIP 與 GLP-1 受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (GIP and GLP-1 Receptors) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（GIP 與 GLP-1 受體），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.guanylyl_cyclase_no",
+      "op": "add_record",
+      "record_id": "drugtarget.guanylyl_cyclase_no",
+      "record": {
+        "id": "drugtarget.guanylyl_cyclase_no",
+        "name_en": "Soluble guanylyl cyclase (via nitric oxide)",
+        "name_zh": "可溶性鳥苷酸環化酶（經一氧化氮）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Soluble guanylyl cyclase (via nitric oxide)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（可溶性鳥苷酸環化酶（經一氧化氮），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Vascular smooth muscle",
+        "location_zh": "血管平滑肌"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.histamine_h1_muscarinic",
+      "op": "add_record",
+      "record_id": "drugtarget.histamine_h1_muscarinic",
+      "record": {
+        "id": "drugtarget.histamine_h1_muscarinic",
+        "name_en": "Histamine H1 and Muscarinic Acetylcholine Receptors",
+        "name_zh": "組織胺 H1 與毒蕈鹼受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Histamine H1 and Muscarinic Acetylcholine Receptors) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（組織胺 H1 與毒蕈鹼受體），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.histamine_h2_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.histamine_h2_receptor",
+      "record": {
+        "id": "drugtarget.histamine_h2_receptor",
+        "name_en": "Histamine H2 receptor",
+        "name_zh": "組胺 H2 受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Histamine H2 receptor) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（組胺 H2 受體），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Gastric parietal cells",
+        "location_zh": "胃壁細胞"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.impdh",
+      "op": "add_record",
+      "record_id": "drugtarget.impdh",
+      "record": {
+        "id": "drugtarget.impdh",
+        "name_en": "Inosine Monophosphate Dehydrogenase (IMPDH)",
+        "name_zh": "次黃嘌呤單核苷酸去氫酶（IMPDH）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Inosine Monophosphate Dehydrogenase (IMPDH)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（次黃嘌呤單核苷酸去氫酶（IMPDH），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.inositol_gsk3b_signaling",
+      "op": "add_record",
+      "record_id": "drugtarget.inositol_gsk3b_signaling",
+      "record": {
+        "id": "drugtarget.inositol_gsk3b_signaling",
+        "name_en": "Inositol monophosphatase & GSK-3beta intracellular signaling",
+        "name_zh": "肌醇單磷酸酶與 GSK-3β 細胞內訊號路徑",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Inositol monophosphatase & GSK-3beta intracellular signaling) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（肌醇單磷酸酶與 GSK-3β 細胞內訊號路徑），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Central nervous system neurons",
+        "location_zh": "中樞神經元"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.mu_opioid_and_sert_net",
+      "op": "add_record",
+      "record_id": "drugtarget.mu_opioid_and_sert_net",
+      "record": {
+        "id": "drugtarget.mu_opioid_and_sert_net",
+        "name_en": "Mu-opioid receptor & SERT/NET reuptake sites",
+        "name_zh": "Mu 鴉片受體與血清素／正腎上腺素再吸收轉運體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Mu-opioid receptor & SERT/NET reuptake sites) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（Mu 鴉片受體與血清素／正腎上腺素再吸收轉運體），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "CNS pain modulation pathways",
+        "location_zh": "中樞疼痛調控路徑"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.multi_gaba_na_ca_valproate",
+      "op": "add_record",
+      "record_id": "drugtarget.multi_gaba_na_ca_valproate",
+      "record": {
+        "id": "drugtarget.multi_gaba_na_ca_valproate",
+        "name_en": "GABA Transaminase, Voltage-Gated Na+, and T-Type Ca2+ Channels",
+        "name_zh": "GABA 轉胺酶、電壓門控鈉通道與 T 型鈣通道",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (GABA Transaminase, Voltage-Gated Na+, and T-Type Ca2+ Channels) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（GABA 轉胺酶、電壓門控鈉通道與 T 型鈣通道），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.multi_na_gaba_ca_anhydrase",
+      "op": "add_record",
+      "record_id": "drugtarget.multi_na_gaba_ca_anhydrase",
+      "record": {
+        "id": "drugtarget.multi_na_gaba_ca_anhydrase",
+        "name_en": "Voltage-Gated Na+ Channels, GABA-A, AMPA/Kainate & Carbonic Anhydrase",
+        "name_zh": "電壓門控鈉通道、GABA-A、AMPA／紅藻胺酸受體與碳酸酐酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Voltage-Gated Na+ Channels, GABA-A, AMPA/Kainate & Carbonic Anhydrase) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（電壓門控鈉通道、GABA-A、AMPA／紅藻胺酸受體與碳酸酐酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.neprilysin_at1",
+      "op": "add_record",
+      "record_id": "drugtarget.neprilysin_at1",
+      "record": {
+        "id": "drugtarget.neprilysin_at1",
+        "name_en": "Neprilysin (NEP) and AT1 Receptor",
+        "name_zh": "腦啡肽酶與 AT1 受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Neprilysin (NEP) and AT1 Receptor) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（腦啡肽酶與 AT1 受體），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.nk1_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.nk1_receptor",
+      "record": {
+        "id": "drugtarget.nk1_receptor",
+        "name_en": "Substance P / Neurokinin-1 (NK1) Receptor",
+        "name_zh": "P 物質／神經激肽-1（NK1）受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Substance P / Neurokinin-1 (NK1) Receptor) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（P 物質／神經激肽-1（NK1）受體），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.npc1l1",
+      "op": "add_record",
+      "record_id": "drugtarget.npc1l1",
+      "record": {
+        "id": "drugtarget.npc1l1",
+        "name_en": "Niemann-Pick C1-Like 1 (NPC1L1) Cholesterol Transporter",
+        "name_zh": "NPC1L1 小腸膽固醇轉運蛋白",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Niemann-Pick C1-Like 1 (NPC1L1) Cholesterol Transporter) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（NPC1L1 小腸膽固醇轉運蛋白），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.osteoclast_fpp_synthase",
+      "op": "add_record",
+      "record_id": "drugtarget.osteoclast_fpp_synthase",
+      "record": {
+        "id": "drugtarget.osteoclast_fpp_synthase",
+        "name_en": "Osteoclast Farnesyl Pyrophosphate (FPP) Synthase",
+        "name_zh": "破骨細胞法尼基焦磷酸合成酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Osteoclast Farnesyl Pyrophosphate (FPP) Synthase) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（破骨細胞法尼基焦磷酸合成酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.pde3",
+      "op": "add_record",
+      "record_id": "drugtarget.pde3",
+      "record": {
+        "id": "drugtarget.pde3",
+        "name_en": "Phosphodiesterase Type 3 (PDE3)",
+        "name_zh": "第三型磷酸二酯酶（PDE3）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Phosphodiesterase Type 3 (PDE3)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（第三型磷酸二酯酶（PDE3），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.penicillin_binding_proteins_beta_lactamase",
+      "op": "add_record",
+      "record_id": "drugtarget.penicillin_binding_proteins_beta_lactamase",
+      "record": {
+        "id": "drugtarget.penicillin_binding_proteins_beta_lactamase",
+        "name_en": "Penicillin-Binding Proteins (PBPs) and Beta-Lactamases",
+        "name_zh": "青黴素結合蛋白與乙內醯胺酶",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Penicillin-Binding Proteins (PBPs) and Beta-Lactamases) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（青黴素結合蛋白與乙內醯胺酶），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.ppar_alpha",
+      "op": "add_record",
+      "record_id": "drugtarget.ppar_alpha",
+      "record": {
+        "id": "drugtarget.ppar_alpha",
+        "name_en": "PPAR-alpha Nuclear Receptor",
+        "name_zh": "PPAR-alpha 核受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (PPAR-alpha Nuclear Receptor) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（PPAR-alpha 核受體），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.ppar_gamma",
+      "op": "add_record",
+      "record_id": "drugtarget.ppar_gamma",
+      "record": {
+        "id": "drugtarget.ppar_gamma",
+        "name_en": "Peroxisome Proliferator-Activated Receptor Gamma (PPAR-gamma)",
+        "name_zh": "過氧化物酶體增殖物活化受體 γ（PPAR-γ）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Peroxisome Proliferator-Activated Receptor Gamma (PPAR-gamma)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（過氧化物酶體增殖物活化受體 γ（PPAR-γ），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.purine_synthesis_dna",
+      "op": "add_record",
+      "record_id": "drugtarget.purine_synthesis_dna",
+      "record": {
+        "id": "drugtarget.purine_synthesis_dna",
+        "name_en": "De Novo Purine Synthesis & DNA/RNA Replication",
+        "name_zh": "嘌呤從頭合成與 DNA／RNA 複製途徑",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (De Novo Purine Synthesis & DNA/RNA Replication) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（嘌呤從頭合成與 DNA／RNA 複製途徑），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.rankl",
+      "op": "add_record",
+      "record_id": "drugtarget.rankl",
+      "record": {
+        "id": "drugtarget.rankl",
+        "name_en": "RANK Ligand (RANKL)",
+        "name_zh": "RANK 配體（RANKL）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (RANK Ligand (RANKL)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（RANK 配體（RANKL），對應 P12 B1–B3 FDA 仿單機轉。"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.serotonin_1b_1d_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.serotonin_1b_1d_receptor",
+      "record": {
+        "id": "drugtarget.serotonin_1b_1d_receptor",
+        "name_en": "Serotonin 5-HT1B / 5-HT1D receptors",
+        "name_zh": "血清素 5-HT1B／5-HT1D 受體",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Serotonin 5-HT1B / 5-HT1D receptors) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（血清素 5-HT1B／5-HT1D 受體），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Cranial blood vessels & trigeminal afferents",
+        "location_zh": "顱內血管與三叉神經傳入末梢"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.sert_net",
+      "op": "add_record",
+      "record_id": "drugtarget.sert_net",
+      "record": {
+        "id": "drugtarget.sert_net",
+        "name_en": "Serotonin (SERT) & norepinephrine (NET) transporters",
+        "name_zh": "血清素與正腎上腺素轉運體（SERT／NET）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Serotonin (SERT) & norepinephrine (NET) transporters) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（血清素與正腎上腺素轉運體（SERT／NET），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "CNS presynaptic nerve terminals",
+        "location_zh": "中樞神經突觸前末梢"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.sv2a",
+      "op": "add_record",
+      "record_id": "drugtarget.sv2a",
+      "record": {
+        "id": "drugtarget.sv2a",
+        "name_en": "Synaptic vesicle protein 2A (SV2A)",
+        "name_zh": "突觸小泡蛋白 2A（SV2A）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Synaptic vesicle protein 2A (SV2A)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（突觸小泡蛋白 2A（SV2A），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "CNS presynaptic terminals",
+        "location_zh": "中樞突觸前末梢"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.thyroid_peroxidase",
+      "op": "add_record",
+      "record_id": "drugtarget.thyroid_peroxidase",
+      "record": {
+        "id": "drugtarget.thyroid_peroxidase",
+        "name_en": "Thyroid peroxidase (TPO)",
+        "name_zh": "甲狀腺過氧化酶（TPO）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Thyroid peroxidase (TPO)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（甲狀腺過氧化酶（TPO），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Thyroid follicular cells",
+        "location_zh": "甲狀腺濾泡細胞"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.b123_tax_delta.drugtarget.vascular_smooth_muscle_arterioles",
+      "op": "add_record",
+      "record_id": "drugtarget.vascular_smooth_muscle_arterioles",
+      "record": {
+        "id": "drugtarget.vascular_smooth_muscle_arterioles",
+        "name_en": "Arteriolar smooth muscle (direct vasodilation)",
+        "name_zh": "小動脈平滑肌（直接血管擴張）",
+        "review_status": "draft",
+        "description_en": "Molecular pharmacologic target (Arteriolar smooth muscle (direct vasodilation)) referenced by P12 B1–B3 FDA SPL drug mechanisms.",
+        "description_zh": "分子藥理作用靶點（小動脈平滑肌（直接血管擴張），對應 P12 B1–B3 FDA 仿單機轉。",
+        "location_en": "Peripheral arterioles",
+        "location_zh": "周邊小動脈"
+      },
+      "sources": [
+        {
+          "type": "rxnorm",
+          "id": "NLM-RxNorm-2026",
+          "url": "https://rxnav.nlm.nih.gov/",
+          "locator": "NLM RxNorm / MED-RT pharmacological classification"
+        },
+        {
+          "type": "dailymed",
+          "id": "FDA-DailyMed-SPL-2026",
+          "url": "https://dailymed.nlm.nih.gov/",
+          "locator": "FDA DailyMed Structured Product Labeling Mechanism of Action & Pharmacologic Class"
+        }
+      ]
+    }
+  ]
+}

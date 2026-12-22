@@ -1,0 +1,141 @@
+{
+  "schema_version": "p12_a2_native_b123_and_audit_manifest_v1",
+  "package_id": "package12",
+  "branch": "antigravity/p12-b123-native-and-taxonomy-delta-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "supersedes_legacy_format_of": [
+    "antigravity/p12-pharmacology-batch1-20261216@6a1adefec7",
+    "antigravity/p12-pharmacology-batch2-20261216@346db09f89",
+    "antigravity/p12-pharmacology-batch3-20261216@64645459c5"
+  ],
+  "depends_on_prerequisite": [
+    "antigravity/p12-taxonomy-reconciliation-20261217@e19b7a43d5 (70 unique B5/B6 taxonomy records — applied FIRST; do NOT apply legacy 47/33 files)",
+    "p12_b123_taxonomy_delta_part1..N.patch.json (deduplicated B1–B3-only taxonomy records, zero overlap with origin/main or e19b7a43)"
+  ],
+  "audit_denominators": {
+    "main_drugs": 65,
+    "staged_drugs_total_b1_to_b6": 161,
+    "combined_unique_drugs": 226,
+    "sol_216_list_covered": "216/216 (58 main + 158 staged)",
+    "outside_sol_216_list": "10 (7 main + 3 in B2)",
+    "drug_id_duplicates": 0,
+    "recon70_b5_b6_conflicts_audited_all_keys": 10,
+    "recon70_vs_b123_same_id_overlaps_eliminated": 25,
+    "b1_vs_b2_internal_taxonomy_overlaps_eliminated": 8,
+    "b123_taxonomy_delta_unique_records": 84,
+    "name_synonym_collisions_across_all_taxonomy": 0
+  },
+  "evidence_backed_taxonomy_narrowing_notes_for_claude": [
+    "In package12_taxonomy_reconciliation (e19b7a43): drugclass.cns_stimulants was named \"CNS Stimulants (Amphetamines)\" / \"中樞神經興奮劑（安非他命類）\", which is overly narrow because P12 B3 drug.methylphenidate also references drugclass.cns_stimulants (methylphenidate is a piperidine stimulant, not an amphetamine). Recommend broadening to \"CNS Stimulants (ADHD / Narcolepsy)\" during Claude reconciliation review.",
+    "In package12_taxonomy_reconciliation (e19b7a43): drugclass.bisphosphonates was named \"Oral Bisphosphonates\" / \"口服雙磷酸鹽類抗骨鬆藥\", narrower than the general class ID drugclass.bisphosphonates (which encompasses IV zoledronic acid/ibandronate as well as oral alendronate/risedronate). Recommend \"Bisphosphonates\" / \"雙磷酸鹽類\".",
+    "In P12 B4 & B5 drug cards: rxnorm_tty was omitted from the canonical drug record (matching origin/main drugs.json which has 0/65 rxnorm_tty keys), while B1/B2/B3/B6 include rxnorm_tty (IN/MIN). Documented for schema uniformity; not blocking ingestion."
+  ],
+  "standalone_taxonomy_delta_checks": {
+    "p12_b123_taxonomy_delta_part1.patch.json": {
+      "total": 30,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 30,
+      "blocked": 0
+    },
+    "p12_b123_taxonomy_delta_part2.patch.json": {
+      "total": 30,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 30,
+      "blocked": 0
+    },
+    "p12_b123_taxonomy_delta_part3.patch.json": {
+      "total": 24,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 24,
+      "blocked": 0
+    }
+  },
+  "isolated_sandbox_all_161_drugs_checks": {
+    "B1_25": {
+      "total": 25,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 25,
+      "blocked": 0
+    },
+    "B2_25": {
+      "total": 25,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 25,
+      "blocked": 0
+    },
+    "B3_28": {
+      "total": 28,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 28,
+      "blocked": 0
+    },
+    "B4_28": {
+      "total": 28,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 28,
+      "blocked": 0
+    },
+    "B5_28": {
+      "total": 28,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 28,
+      "blocked": 0
+    },
+    "B6_27": {
+      "total": 27,
+      "ready": 0,
+      "already_applied": 0,
+      "needs_approval": 27,
+      "blocked": 0
+    }
+  },
+  "deliverables": [
+    {
+      "file": "data/staging/package12/p12_b123_taxonomy_delta_part1.patch.json",
+      "count": 30,
+      "bytes": 35690,
+      "sha256": "0328fdce35a6b1bdb3842a6832a2b151e53e00bc5c8d06aedabfa0154c4698a3"
+    },
+    {
+      "file": "data/staging/package12/p12_b123_taxonomy_delta_part2.patch.json",
+      "count": 30,
+      "bytes": 36188,
+      "sha256": "136719663716535ade814b3abaebde2604b42a9d1a4a8ec9b3f352533a9a9d9f"
+    },
+    {
+      "file": "data/staging/package12/p12_b123_taxonomy_delta_part3.patch.json",
+      "count": 24,
+      "bytes": 29552,
+      "sha256": "c3b1a3d199db3ed8a0c8a31fd8eae1eaa705b0d6a39a4f73fe966bcfceb3f562"
+    },
+    {
+      "file": "data/staging/package12/p12_batch1_25_drugs.patch.json",
+      "count": 25,
+      "bytes": 360213,
+      "sha256": "806afa0313ece7c241530f4a1006e4231ee000ca7dc6904f443d893c61bcfb70"
+    },
+    {
+      "file": "data/staging/package12/p12_batch2_25_drugs.patch.json",
+      "count": 25,
+      "bytes": 379511,
+      "sha256": "8ba5f7e0783ef2d2c82176701fdcf43994b739abe7279bde79ba7d6c1a12657b"
+    },
+    {
+      "file": "data/staging/package12/p12_batch3_28_drugs.patch.json",
+      "count": 28,
+      "bytes": 615737,
+      "sha256": "869d9c8402fc99f1962e94380306a81ec2be34341d3a5f2125c77f4993563811"
+    }
+  ]
+}
