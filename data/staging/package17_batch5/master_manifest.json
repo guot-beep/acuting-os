@@ -1,0 +1,41 @@
+{
+  "schema_version": "p17_acupoint_batch_manifest_v1",
+  "package_id": "package17_batch5",
+  "batch": "batch5_torso_spine_abdomen_neck_vasc_30",
+  "branch": "antigravity/p17-acupoints-batch5-20261221",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mutex_verified_against": [
+    "B1 (25)",
+    "B2 (30)",
+    "B3 (30)",
+    "B4 (30) — 115 points excluded, 0 overlaps"
+  ],
+  "counts": {
+    "target_acupoints": 30,
+    "total_patch_items": 94,
+    "by_op": {
+      "correct": 4,
+      "fill": 29,
+      "deepen": 61
+    },
+    "direct_needling_contradictions_corrected": 4,
+    "missing_cautions_en_filled": 2
+  },
+  "safety_highlights": [
+    "GV6, GV7, GV8: resolved direct perpendicular-vs-spinal-canal contradiction (changed to oblique upward 0.5-1.0 cun).",
+    "SI15: resolved direct perpendicular 0.3-0.7 cun vs lung-apex oblique caution contradiction.",
+    "CV16, CV18, CV19, CV20, CV21: added congenital sternal foramen / cardiac tamponade / superior mediastinum transverse-only rules (Peuker 2001 PMID:11829156).",
+    "ST17 (absolute no needle/no moxa), CV8 (absolute no needle), CV2 & CV5 (pregnancy forbidden + mandatory voiding before CV2).",
+    "BL25 & BL39: closed missing cautions_en bilingual safety gaps."
+  ],
+  "deliverables": [
+    {
+      "file": "data/staging/package17_batch5/p17_batch5_30_torso_spine_vascular.patch.json",
+      "bytes": 181822,
+      "sha256": "44ab7e49713abab04fc50a34888ed6f8011fb3c1c5b052cabfff606270f450ae"
+    }
+  ]
+}
