@@ -1,0 +1,230 @@
+{
+  "schema_version": "p07_native_safety_evidence_matrix_v1",
+  "package_id": "package07",
+  "branch": "antigravity/p07-herbal-safety-native-patch-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "supersedes_safety_section_of": [
+    "antigravity/p07-academic-safety-research-20261216@7b840d69e58c0d745a3c0010ffe340111a64565c",
+    "antigravity/p07-batch2-safety-research-20261216@e6625c90413e87e1ebc1039a89655a14449c4ac1"
+  ],
+  "citation_defect_repaired_vs_e6625c90": "Replaced mis-cited NIH LiverTox NBK548723 (actually Endothelin Receptor Antagonists!) with live-verified NBK548777 (Sho Saiko To & Dai Saiko To) and Taiwanese 639,779-patient HBV cohort PMID:21264326 (Lee CH et al., PLoS One 2011). Also excluded unverified PMID 7575138 from new patch citations.",
+  "records_audited_total": 9,
+  "records": [
+    {
+      "record_id": "herb.gan_cao",
+      "already_fixed_on_main_skipped": [
+        "cautions_zh[2] typo \"假性醛固酮減少症\" -> \"假性醛固酮增多症\""
+      ],
+      "open_defects_patched": [
+        "legacy cautions string still had \"減少症\" typo + >500 mg threshold",
+        "cautions_zh[2]/cautions_en[2] overly lenient >500 mg/day for 1 month threshold -> >=100 mg/day susceptible EU SCF/WHO/FDA limit + hypokalemia QT/digoxin/diuretic warning",
+        "modern_functions_zh/en[6] unqualified Antiarrhythmic"
+      ],
+      "applicable_preparations": "Raw Sheng Gan Cao, honey-fried Zhi Gan Cao, licorice fluid extract, glycyrrhizin-containing formulas (DGL differs)",
+      "evidence_tier": "Human clinical trials, pharmacovigilance & regulatory limits (EU SCF 2003, US FDA, PMID:33481180); compound Kampo pharmacovigilance; preclinical antitumor",
+      "jurisdiction": "US FDA Consumer Update; EU SCF 2003 (100 mg/day glycyrrhizic acid); WHO; Japan PMDA Kampo alerts",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "herb.dan_shen",
+      "already_fixed_on_main_skipped": [
+        "cautions_zh[4] & cautions_en[4] BP contradiction already fixed to hypotension caution"
+      ],
+      "open_defects_patched": [
+        "legacy cautions string STILL had \"血壓過高者忌用...恐導致血壓進一步升高\"",
+        "cautions_zh/en deepened with human warfarin INR/bleeding (PMID:11302416) + FDA Digoxin SPL lab assay interference (setid 4ba277b9)",
+        "functions_zh[1]/actions_en[1] contradictory \"止血\"/\"Stop Bleeding\" corrected to ChP 2020 清心除煩"
+      ],
+      "applicable_preparations": "Oral dried root/rhizome decoction vs concentrated ethanol extract vs IV Danshen injection (distinct hypotension/anaphylaxis risk)",
+      "evidence_tier": "Human case reports & PK/PD for warfarin + FDA SPL named digoxin immunoassay interference; preclinical/PD tier for antiplatelets/DOACs",
+      "jurisdiction": "US FDA DailyMed Digoxin SPL §7; Chinese Pharmacopoeia 2020",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "herb.he_shou_wu",
+      "already_fixed_on_main_skipped": [],
+      "open_defects_patched": [
+        "contraindications_zh/en deepened with LiverTox Likelihood A human DILI / acute liver failure / HLA-B*35:01 warning covering BOTH raw Sheng and processed Zhi He Shou Wu",
+        "modern_functions_zh/en[3] unqualified hepatoprotective qualified as preclinical-only"
+      ],
+      "applicable_preparations": "BOTH raw Sheng He Shou Wu and steam-processed Zhi He Shou Wu (processing lowers anthraquinones but does NOT eliminate idiosyncratic human DILI)",
+      "evidence_tier": "Confirmed human DILI cohorts, GWAS HLA-B*35:01, acute liver failure/transplants (LiverTox NBK548795; PMID:31920657); preclinical-only hepatoprotective/anti-aging",
+      "jurisdiction": "NIH LiverTox (US); China NMPA & UK MHRA hepatotoxicity advisories",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "herb.chuan_wu",
+      "verified_separately_from": "herb.cao_wu",
+      "already_fixed_on_main_skipped": [
+        "processing requirement, pregnancy/Yin-deficiency/Heat CI, 30–60 min pre-decoction, antiarrhythmic cautions, 18 Incompatibilities"
+      ],
+      "open_defects_patched": [
+        "modern_functions_zh/en[2] antitumor qualified strictly in vitro",
+        "cautions_zh/en deepened with ChP 2020 1.5–3 g statutory cap (flagging AD 9 g lethal hazard), ethanol tincture/wine non-hydrolysis hazard, broken-skin absorption, and US/international regulatory restrictions"
+      ],
+      "applicable_preparations": "Processed Aconitum carmichaelii mother root (Zhi Chuan Wu) aqueous decoction ONLY; raw tuber & ethanol wines/tinctures lethal",
+      "evidence_tier": "Conclusive human fatal poisoning case series (Chan 2009 PMID:19514874; PMID:26481590); ChP 2020 statutory cap; preclinical-only antitumor",
+      "jurisdiction": "Chinese Pharmacopoeia 2020 (1.5–3 g cap); US/EU strict regulatory restrictions on internal aconite alkaloids",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "herb.cao_wu",
+      "verified_separately_from": "herb.chuan_wu",
+      "already_fixed_on_main_skipped": [
+        "processing requirement, pregnancy/Yin-deficiency/Heat CI, antiarrhythmic cautions, 18 Incompatibilities, greater toxicity than Chuan Wu note"
+      ],
+      "open_defects_patched": [
+        "cautions_zh/en[1] qualified that Gan Cao/Sheng Jiang pairing NEVER eliminates fatal arrhythmia risk",
+        "cautions_zh/en appended ChP 2020 1.5–3 g cap (flagging AD 1.5–8 g lethal hazard), ethanol tincture/wine non-hydrolysis hazard, broken-skin topical toxicity, and US/international regulations"
+      ],
+      "applicable_preparations": "Processed Aconitum kusnezoffii root (Zhi Cao Wu — more toxic than Chuan Wu); raw/fresh tubers & ethanol wines lethal; topical plasters/liniments carry transdermal hazard on broken skin",
+      "evidence_tier": "Conclusive human fatal poisoning case series (PMID:19514874; PMID:26481590); ChP 2020 statutory cap",
+      "jurisdiction": "Chinese Pharmacopoeia 2020 (1.5–3 g cap); US/EU strict regulatory restrictions on internal aconite alkaloids",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "herb.tao_ren",
+      "already_fixed_on_main_skipped": [
+        "contraindications_zh/en pregnancy CI",
+        "dosage_g 6–10 g crushed note",
+        "safety_info.toxicity_zh brief amygdalin mention"
+      ],
+      "open_defects_patched": [
+        "cautions_zh/en filled (were completely undefined) with amygdalin/HCN toxicity (ChP 2020 5–10 g cooked) + pharmacodynamic anticoagulant/antiplatelet bleeding vigilance",
+        "contraindications_zh/en deepened with active bleeding, diarrhea without stasis, raw/pediatric prohibition",
+        "safety_flags filled",
+        "modern_functions_zh/en[3,4] preclinical hepatoprotective & zero human anticancer efficacy for amygdalin (PMID:31610669)"
+      ],
+      "applicable_preparations": "Prunus persica / P. davidiana dried ripe seed crushed and boiled (5–10 g); raw/unheated kernels carry elevated cyanide release risk",
+      "evidence_tier": "Confirmed human/toxicological cyanide poisoning from raw/overdose amygdalin kernels (PMID:7222669; PMID:31610669); pharmacodynamic/preclinical tier for anticoagulant/DOAC bleeding",
+      "jurisdiction": "Chinese Pharmacopoeia 2020 (5–10 g); US/EU regulatory zero-anticancer-claim enforcement for amygdalin/laetrile",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "herb.xi_xin",
+      "already_fixed_on_main_skipped": [
+        "traditional CIs, 18 Incompatibilities (Li Lu), 1–3 g / max 5 g dosage, acute overdose symptoms"
+      ],
+      "open_defects_patched": [
+        "contraindications_zh/en deepened with aristolochic acid nephropathy/IARC Group 1 carcinogenicity, ChP 2005+/2020 root/rhizome-only plant-part restriction (AA-I <=0.001%, aerial parts banned), CKD/pregnancy/pediatric CI",
+        "cautions_zh/en deepened with US FDA Import Alert 54-10 detention & safrole/decoction vs raw chewing hazard",
+        "clinical_use_note corrected to remove unsafe \"牙痛可含嚼\" endorsement",
+        "modern_functions_zh/en[0,3] qualified animal-only (never replace naloxone or clinical local anesthetics)"
+      ],
+      "applicable_preparations": "Asarum heterotropoides / A. sieboldii STRICTLY root & rhizome ONLY, aqueous decoction >=30 min (aerial leaf/stem banned; raw powders/chewing high-risk)",
+      "evidence_tier": "Conclusive human epidemiology for aristolochic acid nephropathy & urothelial cancer (IARC Group 1; PMID:20640524); regulatory detention (FDA Import Alert 54-10); animal-only opioid/anesthetic signals",
+      "jurisdiction": "US FDA Import Alert 54-10 (Asarum spp. detention without AA-free verification); Chinese Pharmacopoeia 2020 (root/rhizome only, AA-I <=0.001%)",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "herb.chai_hu",
+      "already_fixed_on_main_skipped": [
+        "cautions_zh/en already separates parenteral Chai Hu injection anaphylaxis from oral decoction and preserves CloudTCM vs AD pregnancy discrepancy"
+      ],
+      "open_defects_patched": [
+        "functions_zh[3]/actions_en[3] factually erroneous \"疏散風熱化痰\"/\"Resolve Phlegm\" corrected per ChP 2020",
+        "clinical_use_note corrupted CloudTCM scrape falsely listing \"止咳化痰\"/\"補陽\" cleaned",
+        "cautions_zh/en deepened with Taiwanese 639,779 HBV cohort DILI risk (PMID:21264326), LiverTox NBK548777 (fixing prior NBK548723 error), single-herb vs Xiao Chai Hu Tang interferon tiering, and toxic adulterant B. longiradiatum"
+      ],
+      "applicable_preparations": "Bupleurum chinense / B. scorzonerifolium dried root oral decoction (distinct from Chai Hu injection & compound Xiao Chai Hu Tang; exclude toxic adulterant B. longiradiatum)",
+      "evidence_tier": "Human population cohort DILI risk for Bupleurum CHPs (PMID:21264326) & LiverTox NBK548777; Japan PMDA interferon alert specifically governs compound Sho-saiko-to",
+      "jurisdiction": "Chinese Pharmacopoeia 2020; Taiwan NHI pharmacovigilance cohort; Japan PMDA (compound Sho-saiko-to)",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    },
+    {
+      "record_id": "formula.xiao_chai_hu_tang",
+      "already_fixed_on_main_skipped": [
+        "herb_drug_interactions_en, herb_drug_interactions_zh, and herb_drug_interaction_sources ALREADY landed on origin/main for interferon interstitial pneumonitis contraindication (NOT re-proposed)"
+      ],
+      "open_defects_patched": [
+        "contraindications_zh/en deepened with Japan PMDA/MHLW 1994/1996 regulatory contraindications for liver cirrhosis, liver cancer, platelets <=100,000/mm3 (interstitial pneumonia) plus LiverTox DILI/jaundice and licorice pseudoaldosteronism alerts",
+        "modern_research_zh/en[5..8] qualified strictly preclinical/animal/in vitro (murine IL-2, AZT/3TC, 5-FU, halothane/CCl4)"
+      ],
+      "applicable_preparations": "7-herb compound formula Xiao Chai Hu Tang / Japanese Kampo Sho-saiko-to (TJ-9) — distinct from single-herb Chai Hu alone",
+      "evidence_tier": "Definitive Japan PMDA/MHLW national pharmacovigilance & package insert contraindications, PMID:8980988, PMID:7540698, LiverTox NBK548777; preclinical-only oncology/antiviral/hepatotoxin-model claims",
+      "jurisdiction": "Japan PMDA / MHLW Emergency Safety Information (1994, 1996) & TJ-9 Package Insert §2/§11.1; NIH LiverTox (US)",
+      "pending_approval_roles": [
+        "architecture",
+        "ting",
+        "sol",
+        "clinical_safety"
+      ]
+    }
+  ],
+  "schema_extension_and_contract_gaps": [
+    {
+      "gap_id": "P07_GAP_01_EVIDENCE_SEPARATION_FIELDS",
+      "target_collections": [
+        "herbs",
+        "formulas"
+      ],
+      "proposed_new_fields_not_in_patch": [
+        "evidence_separation_matrix",
+        "regulatory_jurisdiction_notes",
+        "applicable_preparation_scope"
+      ],
+      "reason": "Not yet registered in data/ingest/field_extensions.json; omitted from p07_herbal_safety_9_records.patch.json to avoid new_field blocks and preserved in this companion evidence matrix for Claude architectural decision.",
+      "pending_approval_roles": [
+        "architecture (Claude)"
+      ]
+    },
+    {
+      "gap_id": "P07_GAP_02_HERB_FUNCTIONS_ZH_VS_ACTIONS_EN_PAIRING",
+      "target_collections": [
+        "herbs"
+      ],
+      "affected_records": [
+        "herb.dan_shen",
+        "herb.chai_hu"
+      ],
+      "reason": "Existing herb cards pair functions_zh with actions_en (not functions_en), causing top-level functions_zh edits to trigger bilingual_pair_missing in knowledge-ingest.js. Current patch uses exact indexed subpaths (functions_zh[1]/actions_en[1] and functions_zh[3]/actions_en[3]) to preserve 1:1 length cleanly; if Claude prefers array element deletion instead of in-place correction, handle during ingestion review.",
+      "pending_approval_roles": [
+        "architecture (Claude)",
+        "ting"
+      ]
+    }
+  ]
+}

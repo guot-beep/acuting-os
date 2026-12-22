@@ -1,0 +1,43 @@
+{
+  "schema_version": "p07_native_safety_manifest_v1",
+  "package_id": "package07",
+  "batch": "native_safety_9_records",
+  "branch": "antigravity/p07-herbal-safety-native-patch-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "supersedes_safety_patches_from": [
+    "antigravity/p07-academic-safety-research-20261216@7b840d69e58c0d745a3c0010ffe340111a64565c",
+    "antigravity/p07-batch2-safety-research-20261216@e6625c90413e87e1ebc1039a89655a14449c4ac1"
+  ],
+  "supersedes_artifact": "data/staging/package07_batch2/p07_priority0_corrections_and_8_safety_patches.json",
+  "dependencies": [
+    "origin/main@92f699b875f059c455adc8d73ac87e87d2e5f5d7"
+  ],
+  "counts": {
+    "unique_records_audited": 9,
+    "unique_records_patched": 9,
+    "chuan_wu_and_cao_wu_verified_separately": true,
+    "total_patch_items": 43,
+    "by_op": {
+      "correct": 24,
+      "deepen": 16,
+      "fill": 3
+    },
+    "already_fixed_on_main_skipped": 3,
+    "schema_extension_gaps_documented": 2
+  },
+  "deliverables": [
+    {
+      "file": "data/staging/package07/p07_herbal_safety_9_records.patch.json",
+      "bytes": 101668,
+      "sha256": "b6bbcadfb2fd69f2f7360e2d4bfb73272db7bccc958490aad565c8c2abebe78c"
+    },
+    {
+      "file": "data/staging/package07/p07_herbal_safety_evidence_matrix.json",
+      "bytes": 13782,
+      "sha256": "000bc742f01a544c3e7fa7b14b4f1644edb7dc24c9afd01f8cc977e83b569e7d"
+    }
+  ]
+}
