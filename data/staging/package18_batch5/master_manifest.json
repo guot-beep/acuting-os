@@ -1,0 +1,36 @@
+{
+  "schema_version": "p18_symptom_batch_manifest_v1",
+  "package_id": "package18_batch5",
+  "batch": "batch5_gi_oral_cognitive_26",
+  "branch": "antigravity/p18-symptom-differential-chains-batch5-20261221",
+  "base_main_sha": "75e4f89370298b1c5aba5f9d78177e5c662931d1",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mutex_verified_against": [
+    "B1 (25)",
+    "B2 (27)",
+    "B3 (25)",
+    "B4 (25)"
+  ],
+  "counts": {
+    "target_symptoms": 26,
+    "total_patch_items": 94,
+    "by_op": {
+      "deepen": 68,
+      "source_update": 26
+    },
+    "differentiation_deepened": 8,
+    "differentiation_no_change_already_sufficient": 18
+  },
+  "red_flag_audit_notes": [
+    "All 26/26 B5 symptoms retain balanced EN/ZH red_flags arrays on origin/main (2–7 items each)."
+  ],
+  "deliverables": [
+    {
+      "file": "data/staging/package18_batch5/p18_symptoms_batch5_26.patch.json",
+      "bytes": 307755,
+      "sha256": "8e281e412b9d93dcaad7bd72b6ae134a613fcf2bb2dd56fe7145e84e90230fa9"
+    }
+  ]
+}
