@@ -1606,6 +1606,7 @@ function openKnowledgeRecord(kind, id) {
     return api.openPattern(id);
   }
   if (kind === "condition") {
+    if (api?.openConditionPreview?.(id)) return true;
     goToSectionAndFlashCard("conditionGraph", id);   // 病症 grid 是 lazy 的;時序與查不到時的行為見 goToSectionAndFlashCard
     return true;
   }

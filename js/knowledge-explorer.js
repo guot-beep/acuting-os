@@ -355,6 +355,7 @@
       }
       if(type===kind) return choose(id);
       if(type!=="condition" && type!=="tdis")return navigate(type,id);
+      if(globalThis.ACUTING_KNOWLEDGE_API?.openConditionPreview?.(id))return;
       root.addEventListener("hashchange",()=>{
           const f=document.getElementById("conditionFilter");
           f.value=id;

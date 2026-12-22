@@ -4172,7 +4172,12 @@ ${treatmentBlock(c)}
     // 西醫病名, a 中醫病名 or a 證型 to find it. (Two search boxes and two
     // category bars on one page is what made this tab confusing.)
     let activeDxType = "all";
-    const dxMatches = (record, q) => !q || [
+    // C2 preview is opt-in through the local preview URL. Normal routes keep
+    // the current renderer until the proposed navigation has been accepted.
+    const dxPreview = new URLSearchParams(location.search).get("preview") === "condition";
+    let selectedDxId = "";
+    const dxRenderers = {cond: renderConditions, tdis: renderTdis, pattern: renderPatterns};
+    const dxSearchText = record => [
       record.id, record.name_zh, record.name_en, record.pinyin, record.icd_hint,
       ...asList(record.aliases_zh), ...asList(record.aliases_en),
       ...asList(record.key_signs_zh), ...asList(record.key_signs_en), ...asList(record.key_manifestations_zh),
@@ -4187,7 +4192,26 @@ ${treatmentBlock(c)}
         item && item.distinguishing_en
       ]),
       ...asList(record.related_tcm_symptoms).flatMap((i) => [i.name_zh, i.name_en]),
-    ].filter(Boolean).join(" ").toLowerCase().includes(q);
+    ].filter(Boolean).join(" ").toLowerCase();
+    const dxWords = dxPreview ? new Map([...conds,...tdisRecords,...patternRecords].map(r=>[r.id,dxSearchText(r)])) : null;
+    const dxMatches = (record,q) => !q || (dxWords?.get(record.id) ?? dxSearchText(record)).includes(q);
+
+    function previewDx(sections, q) {
+      const grid = el("conditionGrid");
+      const hits = sections.flatMap(s=>s.hits.map(r=>({r,key:s.key})));
+      const selected = hits.find(h=>h.r.id===selectedDxId) || hits[0];
+      selectedDxId = selected?.r.id || "";
+      const name = r => displayLabel(r.name_zh,r.name_en,r.pinyin || modeText("名稱待補","Name unavailable"));
+      const leaf = (r) => `<button type="button" data-dx-pick="${esc(r.id)}"${r.id===selectedDxId?' aria-current="true"':""}>${esc(name(r))}${hasRedFlags(r)?"":'<span aria-label="'+esc(modeText("安全警訊未登錄","Red flags not entered"))+'"> ⚠</span>'}</button>`;
+      const branches = sections.filter(s=>s.hits.length).map(s=>`<details ${s.hits.some(r=>r.id===selectedDxId)||q?"open":""}><summary>${esc(modeText(s.zh,s.en))} · ${s.hits.length}</summary>
+        ${s.buckets.filter(b=>b.items.length).map(b=>`<details ${b.items.some(r=>r.id===selectedDxId)||q?"open":""}><summary>${esc(displayLabel(b.label_zh,b.label_en))} · ${b.items.length}</summary>${b.items.map(leaf).join("")}</details>`).join("")}</details>`).join("");
+      grid.innerHTML = `<div class="dx-reader kv-layout">
+        <details class="kv-index" ${matchMedia("(min-width:851px)").matches?"open":""}>
+          <summary>${esc(modeText("分類與搜尋結果","Browse results"))} · ${hits.length}</summary><nav>${branches}</nav>
+        </details><div class="kv-page">${selected ? `<div class="dx-reader-picker"><label>${esc(modeText("選擇診斷","Choose diagnosis"))}<select data-dx-select>${hits.map(({r})=>`<option value="${esc(r.id)}" ${r.id===selectedDxId?"selected":""}>${esc(name(r))}</option>`).join("")}</select></label></div>${dxRenderers[selected.key]([selected.r])}`: `<p class="k-missing">${esc(modeText("找不到相符診斷","No matching diagnosis."))}</p>`}</div></div>`;
+      const card = grid.querySelector(".kv-page article");
+      card?.querySelector(".k-condition-flags")?.setAttribute("open","");
+    }
 
     const renderDx = () => {
       const q = String(el("conditionFilter")?.value || "").trim().toLowerCase();
@@ -4195,25 +4219,29 @@ ${treatmentBlock(c)}
       const sections = [];
       if (activeDxType === "all" || activeDxType === "cond") {
         const hits = pick(conds);
-        sections.push({ key: "cond", zh: "西醫病名", en: "Biomedical conditions", n: hits.length,
-          html: renderGroups(condBuckets().map((b) => ({ ...b, items: b.items.filter((r) => dxMatches(r, q)) })), renderConditions) });
+        const buckets = condBuckets().map(b=>({...b,items:b.items.filter(r=>dxMatches(r,q))}));
+        sections.push({ key: "cond", zh: "西醫病名", en: "Biomedical conditions", n: hits.length, hits,buckets,
+          html: dxPreview ? "" : renderGroups(buckets, renderConditions) });
       }
       if (activeDxType === "all" || activeDxType === "tdis") {
         const hits = pick(tdisRecords);
-        sections.push({ key: "tdis", zh: "中醫病名", en: "TCM diseases", n: hits.length,
-          html: renderGroups(tdisBuckets().map((b) => ({ ...b, items: b.items.filter((r) => dxMatches(r, q)) })), renderTdis) });
+        const buckets = tdisBuckets().map(b=>({...b,items:b.items.filter(r=>dxMatches(r,q))}));
+        sections.push({ key: "tdis", zh: "中醫病名", en: "TCM diseases", n: hits.length,hits,buckets,
+          html: dxPreview ? "" : renderGroups(buckets, renderTdis) });
       }
       if (activeDxType === "all" || activeDxType === "pattern") {
         const hits = pick(patternRecords);
-        sections.push({ key: "pattern", zh: "證型", en: "TCM patterns", n: hits.length,
-          html: renderGroups(patternBuckets().map((b) => ({ ...b, items: b.items.filter((r) => dxMatches(r, q)) })), renderPatterns) });
+        const buckets = patternBuckets().map(b=>({...b,items:b.items.filter(r=>dxMatches(r,q))}));
+        sections.push({ key: "pattern", zh: "證型", en: "TCM patterns", n: hits.length,hits,buckets,
+          html: dxPreview ? "" : renderGroups(buckets, renderPatterns) });
       }
       const body = sections.filter((s) => s.n).map((s) => `
         <section class="k-dx-section">
           <div class="mini-heading"><strong>${esc(modeText(s.zh,s.en))} ${isEnglishMode() ? "" : `<small>${esc(s.en)}</small>`} <b>${s.n}</b></strong></div>
           ${s.html}
         </section>`).join("");
-      el("conditionGrid").innerHTML = body || `<p class="k-missing">${esc(modeText("找不到相符診斷 / No matching diagnosis.","No matching diagnosis."))}</p>`;
+      if(dxPreview) previewDx(sections,q);
+      else el("conditionGrid").innerHTML = body || `<p class="k-missing">${esc(modeText("找不到相符診斷 / No matching diagnosis.","No matching diagnosis."))}</p>`;
       el("dxTypeBar")?.querySelectorAll("[data-dx-type]").forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.dxType === activeDxType);
       });
@@ -4236,6 +4264,17 @@ ${treatmentBlock(c)}
         <p class="k-meta" data-dx-cloud-note>${esc(cloudNote())}</p>`;
 
     el("conditionFilter").addEventListener("input", renderDx);
+    if (dxPreview) {
+      condHost.closest("section[data-workspace]").classList.add("dx-preview-section","kv-section");
+      const select = id => {selectedDxId=id;renderDx();el("conditionGrid").querySelector("[data-dx-select]")?.focus({preventScroll:true});};
+      el("conditionGrid").addEventListener("click",e=>{
+        const pick=e.target.closest("[data-dx-pick]");
+        if(pick)select(pick.dataset.dxPick);
+      });
+      el("conditionGrid").addEventListener("change",e=>{if(e.target.matches("[data-dx-select]")) select(e.target.value);});
+      window.addEventListener("beforeprint",()=>{el("conditionGrid").querySelectorAll(".kv-page details").forEach(d=>{d.dataset.dxWasOpen=String(d.open);d.open=true;});});
+      window.addEventListener("afterprint",()=>{el("conditionGrid").querySelectorAll("[data-dx-was-open]").forEach(d=>{d.open=d.dataset.dxWasOpen==="true";delete d.dataset.dxWasOpen;});});
+    }
     el("dxTypeBar").addEventListener("click", (event) => {
       const button = event.target.closest("[data-dx-type]");
       if (!button) return;
@@ -4264,6 +4303,13 @@ ${treatmentBlock(c)}
       // Object.assign 都放 hasRecord 的話,後載入的會把前一個整個蓋掉。
       API._resolvers = API._resolvers || {};
       API._resolvers.pattern = (id) => patternRecordById.has(id);
+      if(dxPreview) API.openConditionPreview = id => {
+        if(!conds.some(r=>r.id===id) && !tdisRecords.some(r=>r.id===id)) return false;
+        const activate = () => {activeDxType="all";el("conditionFilter").value=id;selectedDxId=id;renderDx();};
+        if(location.hash==="#ws/condition") activate();
+        else {window.addEventListener("hashchange",activate,{once:true});location.hash="ws/condition";}
+        return true;
+      };
       API.hasRecord = API.hasRecord || ((kind, id) => {
         const fn = API._resolvers[kind];
         return typeof fn === "function" ? !!fn(String(id || "")) : false;
