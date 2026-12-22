@@ -65,8 +65,9 @@
   // ── 自由文字開方解析 ──
   const CJK = "\\u3400-\\u9fff";
   const UNIT_AFTER = "(?:g|G|克|公克|mg|ml|mL|毫升|次|天|日|包|錢|兩|%|週|周|月|年|歲|點|時|分|\\/|x|×|\\d)";
-  const ITEM_CJK = new RegExp(`([${CJK}]{2,14})\\s*(\\d+(?:\\.\\d+)?)(?!\\s*${UNIT_AFTER})`, "g");
-  const ITEM_LATIN = /([A-Z][a-z]+(?:[ -][A-Z]?[a-z]+){1,4})\s+(\d+(?:\.\d+)?)(?!\s*(?:g|G|mg|ml|mL|%|x|×|times|days?|d\b|\/|\d))/g;
+  // 份數後面的單位只看同一行([^\S\n]):原本用 \s 會跨行,下一行「5g, tid」開頭時最後一味整個不見(2026-12-21 修 bug)
+  const ITEM_CJK = new RegExp(`([${CJK}]{2,14})\\s*(\\d+(?:\\.\\d+)?)(?![^\\S\\n]*${UNIT_AFTER})`, "g");
+  const ITEM_LATIN = /([A-Z][a-z]+(?:[ -][A-Z]?[a-z]+){1,4})\s+(\d+(?:\.\d+)?)(?![^\S\n]*(?:g|G|mg|ml|mL|%|x|×|times|days?|d\b|\/|\d))/g;
   const ZH_NUM = { 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
   const ABBR = { QD: 1, BID: 2, TID: 3, QID: 4 };
   const PREFIXES = /^(製|炙|炒|生|酒|醋|鹽|蜜|焦)/;

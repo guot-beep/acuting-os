@@ -78,6 +78,19 @@ const resolve = (name) => { const h = KB[name] || KB[String(name).toLowerCase()]
   ok(p.days === null, "P7 「3 天後回診」不准當成開 3 天(負控)", p.days);
 }
 {
+  // 2026-12-21 修 bug:份數後面換行、下一行數字開頭(「5g, tid」)→ 那一行最後一味整個不見,比例跟著錯
+  const p = (R.parseRxText("桂枝湯 40、止嗽散 20、白芍 40\n5g, tid, dissolve in hot water\n每次 5g,每日三次", resolve).prescriptions[0]) || { items: [] };
+  ok(p.items.map((i) => i.name).join() === "桂枝湯,止嗽散,白芍", "P11 下一行數字開頭 → 最後一味不准漏", p.items.map((i) => i.name));
+  ok(near(p.items[0] && p.items[0].share, 0.4), "P11 份數 40/20/40 → 第一味 .4(漏了會變 .67)", p.items.map((i) => i.share));
+  ok(near(p.gpd, 15), "P11 下一行的服法照樣讀到 15 g/天", p.gpd);
+  const e = (R.parseRxText("Gui Zhi Tang 40, Ban Xia 20, Huang Qin 40\r\n5 g TID", resolve).prescriptions[0]) || { items: [] };
+  ok(e.items.length === 3, "P12 全英文、Windows 換行 → 三味", e.items.map((i) => i.name));
+  const u = R.parseRxText("桂枝湯 40、白芍 9 g\n5g, tid", resolve).prescriptions[0] || { items: [] };
+  ok(u.items.map((i) => i.name + i.parts).join() === "桂枝湯40", "P13 負控:同一行寫了單位(9 g)的不是份數,照舊不算", u.items.map((i) => i.name + i.parts));
+  const w = R.parseRxText("桂枝湯 100\n20 minutes rest", resolve).prescriptions[0] || { items: [] };
+  ok(w.items.length === 1 && w.items[0].parts === 100, "P14 負控:100 不准被切成 10 或 1", w.items);
+}
+{
   ok(R.parseRxText("", resolve).prescriptions.length === 0, "P8 空字串 → 0 張");
   ok(R.parseRxText("每次 5 g,一天三次", resolve).prescriptions.length === 0, "P9 只有服法沒有藥 → 0 張(「每次」不是藥名)");
   ok(R.parseRxText("建議回家多休息", resolve).prescriptions.length === 0, "P10 沒有數字的文字 → 0 張");
