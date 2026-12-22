@@ -1,3 +1,11 @@
+## 2026-12-21 — C4 學習入口與考綱篩選
+
+- [C4 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc4-學習入口與考綱篩選) · `d9f2277c` / `2ccf8428`。
+- 304/304 附錄 A 對 305 卡、180/181 附錄 C 對 180 卡；50 張理學檢查（肩部 6），6367 關係不變。
+- Chromium 兩尺寸與兩條直接圖譜路徑驗證。學習測試因主線新增 149 → 160，`validate-case-learning: 160 PASS / 0 FAIL`，`validate-exam-standard: PASS`。
+- 608 條語言候選交內容線，待核。C4 預覽等待 Ting 選擇，正式入口未開。
+- 下一步整體 C5 CI 與裝置回歸。
+
 ## 2026-12-21 — C3 診前閱讀回程
 
 - [C3 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc3-診前閱讀) · `1dfce36e`。

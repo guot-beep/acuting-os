@@ -71,6 +71,15 @@
 一行摘要:B/C/D 三軌已落庫(病症 508 → 511);A 軌只取方劑考綱標記修正(22 首錯標 ★、10 首漏標);A/E 其餘留在 staging。
 另外新增症狀卡 30 張(124 → 154)。修了一個 bug:病症卡上 369 個症狀 chip 原本只印英文。
 
+## 2026-12-21 Codex｜C4 學習入口與考綱篩選
+
+分支 `codex/c4-study-preview`，整合基準 `e0379699`，先前 C0–C3 依序承接（C2 Node 預覽判斷修正 `f094defd`），D40 方藥入口 `2ccf8428`、預覽 `d9f2277c`。原主線 D40 第二期、藥理 target 查詢及病例學習層測試均保留。
+
+- C4 只選正式版 CH Appendix A 304/304（305 張卡）與 C 180/181（180 張卡），缺條目原樣列出。正式方劑清單取消舊 high-yield 旗標。第二期其他附錄與 topic map 尚未接 UI。
+- `?preview=study#ws/learn` 四組導航 + 考綱清單 + 50 張理學檢查複習，肩部 6 張，先讀安全再展開操作。既有 Board App 入口留用。Clinic Entry Exam 僅作既有課程練習，正式考試映射待審。
+- `scripts/validate-study-preview.js` 390/1280 px 實測，讀原方劑卡、篩選部位、選卡、語言切換、兩條關聯路徑：sym.headache → pattern.liver_yang_rising → formula.tian_ma_gou_teng_yin → herb.tian_ma；sym.weakness → cond.lumbar_disc_herniation → exam.straight_leg_raise。保留 6367 對關係、5 未解析引用及 1 無直接連結。
+- `scripts/report-render-translation-gaps.js` 只讀正式分片，輸出 608 筆去重候選 `record_id/field/locale`（缺一語言或陣列長度不一致），供內容線定位。尚需人工確認原文、專名、指標及例外。兩支瀏覽器測試/清單腳本均無私人資料；SOFT 源於顯示模組與新增測試。C2/C3 舊 SHA CI 紅燈分別為 Node 相容及 main 前進，整合候選重新驗證。
+
 ## 2026-12-21 Codex｜C3 診前閱讀
 
 分支 `codex/c3-clinical-reading-preview` 接 C2 `13905d41`，介面 `1dfce36e`。共用病例畫面只修顯示，依 D39 使用同一份既有資料。新診可在速查見 HPI；查穴、返回時保留同一日期、病例、就診的閱讀層級及摺疊，連結偏移 390/1280 px 都是 0 px。
