@@ -1,0 +1,559 @@
+{
+  "schema_version": "a4_cross_package_quality_audit_v1",
+  "package_id": "cross_package_quality_audit",
+  "dispatch_date": "2026-12-21",
+  "branch": "antigravity/a4-cross-package-quality-audit-20261221",
+  "base_main_sha": "7bbb3d737d0fb11f9db6203c8c08492641302bc9",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "a4_1_p09_scoped_localization_audit": {
+    "reference_branch": "origin/antigravity/p09-global-localization-audit-20261216",
+    "reference_sha": "c84a53c790",
+    "scope_strictly_limited_to_dispatch_ids": {
+      "symptoms_main": 154,
+      "drugs_main": 65,
+      "drugs_staged_p12_b1_b6": 161,
+      "acupoints_p17_b1_b4": 115,
+      "herbs_p07_scoped": 8,
+      "formulas_p07_scoped": 1
+    },
+    "staged_p12_161_drugs_bilingual_parity": {
+      "total_checked": 161,
+      "missing_zh": 0,
+      "missing_en": 0,
+      "array_length_mismatches": 0,
+      "en_with_cjk": 0,
+      "zh_without_cjk": 0
+    },
+    "categories_ranked_by_clinical_risk": {
+      "opposite_meaning_CRITICAL": [
+        {
+          "rank": 1,
+          "severity": "CRITICAL",
+          "entity_type": "acupoint",
+          "record_id": "LU1",
+          "file": "data/acupoints/361.json",
+          "field": "cautions",
+          "live_main_defect": "Legacy ZH cautions reads \"嚴禁向外側或深刺，宜向外斜刺\" — internally self-contradictory and reverses safe lateral-oblique needling direction (risking pneumothorax if misread).",
+          "remediation_status": "STAGED_IN_A2_P17_URGENT_SIBLINGS",
+          "staging_ref": "origin/antigravity/p17-b1-native-and-urgent-siblings-20261221 @ f95fe8b9"
+        },
+        {
+          "rank": 2,
+          "severity": "CRITICAL",
+          "entity_type": "herb",
+          "record_id": "herb.gan_cao",
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "field": "cautions",
+          "live_main_defect": "Legacy ZH string cautions still writes \"假性醛固酮減少症\" (pseudohypoaldosteronism) — exact clinical opposite of EN \"pseudohyperaldosteronism\" and cautions_zh[2] (\"假性醛固酮增多症\").",
+          "remediation_status": "STAGED_IN_A1_P07_NATIVE_PATCH",
+          "staging_ref": "origin/antigravity/p07-herbal-safety-native-patch-20261221 @ 373a32d4"
+        },
+        {
+          "rank": 3,
+          "severity": "CRITICAL",
+          "entity_type": "herb",
+          "record_id": "herb.dan_shen",
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "field": "cautions",
+          "live_main_defect": "Legacy ZH string cautions still writes \"血壓過高者忌用\" (contraindicated in hypertension) — opposite of cautions_zh[4] and EN pharmacologic note describing vasodilatory BP lowering / additive hypotension risk.",
+          "remediation_status": "STAGED_IN_A1_P07_NATIVE_PATCH",
+          "staging_ref": "origin/antigravity/p07-herbal-safety-native-patch-20261221 @ 373a32d4"
+        }
+      ],
+      "translation_strength_shift_CRITICAL_HIGH": [
+        {
+          "rank": 4,
+          "severity": "CRITICAL",
+          "entity_type": "acupoint",
+          "record_ids_affected_in_scope": "91/95 standard acupoints in P17 scope (357/361 across full 361.json), including 7/8 urgent high-risk points: GB21, ST12, LR14, CV14, LR13, GB25, BL23",
+          "file": "data/acupoints/361.json",
+          "field": "contraindications_en",
+          "live_main_defect": "Generic boilerplate string (\"Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.\") severely dilutes life-threatening pneumothorax, subclavian artery, liver, spleen, heart, and kidney puncture warnings when viewed in English mode.",
+          "blocker_note": "Cannot be patched directly via knowledge-ingest.js until schema adds paired contraindications_zh on 361.json (currently 95/95 scoped standard points lack contraindications_zh -> bilingual_pair_missing). Flagged for Claude architecture decision."
+        },
+        {
+          "rank": 5,
+          "severity": "HIGH",
+          "entity_type": "acupoint",
+          "record_ids_affected_in_scope": [
+            "GB21",
+            "ST12",
+            "LR13",
+            "GB25"
+          ],
+          "file": "data/acupoints/361.json",
+          "field": "cautions_en[0]",
+          "live_main_defect": "GB21/ST12/LR13 cautions_en[0] retain unsafe depth/direction wording or weaker safety framing compared to urgent_safety_corrections; GB25 cautions_en[0] retained legacy wording under B2 deepen.",
+          "remediation_status": "STAGED_IN_A2_P17_B1_AND_SIBLINGS",
+          "staging_ref": "origin/antigravity/p17-b1-native-and-urgent-siblings-20261221 @ f95fe8b9"
+        },
+        {
+          "rank": 6,
+          "severity": "HIGH",
+          "entity_type": "symptom",
+          "record_id": "sym.anxiety",
+          "file": "data/symptoms/symptoms.json",
+          "field": "red_flags_zh / red_flags_en",
+          "live_main_defect": "Only 2 red flags on main (cardiac mimic + thyroid/arrhythmia); lacked explicit 911 (imminent self-harm) vs 988 (crisis support) separation, serotonin syndrome, and severe alcohol/benzodiazepine withdrawal.",
+          "remediation_status": "STAGED_IN_A3_P18_BATCH6",
+          "staging_ref": "origin/antigravity/p18-symptom-differential-chains-batch6-20261221 @ f4df9b44"
+        }
+      ],
+      "missing_translation_HIGH_MED": [
+        {
+          "rank": 7,
+          "severity": "HIGH",
+          "entity_type": "drug",
+          "file": "data/pharmacology/drugs.json",
+          "scope": "65 canonical drugs on origin/main (254 missing _zh cells total; 0 missing _en)",
+          "safety_critical_breakdown": {
+            "warnings_zh_missing": {
+              "count": 1,
+              "ids": [
+                "drug.losartan"
+              ]
+            },
+            "serious_adverse_effects_zh_missing": {
+              "count": 3,
+              "ids": [
+                "drug.warfarin",
+                "drug.lisinopril",
+                "drug.metoprolol"
+              ]
+            },
+            "pregnancy_lactation_zh_missing": {
+              "count": 3,
+              "ids": [
+                "drug.warfarin",
+                "drug.lisinopril",
+                "drug.metoprolol"
+              ]
+            },
+            "overdose_zh_missing": {
+              "count": 10,
+              "ids": [
+                "drug.metformin",
+                "drug.progesterone",
+                "drug.estradiol",
+                "drug.zolpidem",
+                "drug.lorazepam",
+                "drug.alprazolam",
+                "drug.sertraline",
+                "drug.trazodone",
+                "drug.acetaminophen",
+                "drug.cyclobenzaprine"
+              ]
+            },
+            "monitoring_requirements_zh_missing": {
+              "count": 35,
+              "note": "Includes all 10 anticoagulants/antiplatelets, phenytoin, carbamazepine, oxycodone, NSAIDs, acetaminophen."
+            },
+            "renal_considerations_zh_missing": {
+              "count": 22
+            },
+            "hepatic_considerations_zh_missing": {
+              "count": 21
+            }
+          },
+          "non_safety_breakdown": {
+            "brand_names_zh_missing": 59,
+            "suffix_zh_missing": 23,
+            "mnemonic_zh_missing": 19,
+            "board_high_yield_zh_missing": 15,
+            "classic_association_zh_missing": 14,
+            "subclass_zh_missing": 14,
+            "pharmacodynamics_summary_zh_missing": 13,
+            "exam_trap_zh_missing": 2
+          },
+          "disposition": "High-priority follow-up translation patch candidate for safety fields on main 65 drugs (starting with warfarin/lisinopril pregnancy & serious AE, losartan warnings, acetaminophen/opioid/sedative overdose, and 35 monitoring fields)."
+        },
+        {
+          "rank": 8,
+          "severity": "HIGH",
+          "entity_type": "formula",
+          "record_id": "formula.zi_xue_dan",
+          "file": "data/herbs/formulas.json",
+          "field": "composition[herb.qing_mu_xiang].in_formula_zh",
+          "live_main_defect": "English in_formula_en explicitly warns \"Aristolochia is unsafe/obsolete\", while paired in_formula_zh / actions_zh / role_reason_zh are empty strings \"\".",
+          "disposition": "Flagged in A4.2 for bilingual safety parity patch on formula.zi_xue_dan."
+        },
+        {
+          "rank": 9,
+          "severity": "HIGH",
+          "entity_type": "acupoint",
+          "file": "data/acupoints/361.json",
+          "scope": "Scoped 115 acupoints (95 standard + 20 extra)",
+          "missing_field_counts": {
+            "contraindications_zh_missing_on_standard": 95,
+            "needling_en_missing_uses_legacy_key_or_unsplit": 115,
+            "cautions_en_missing": 45,
+            "location_en_missing_on_extra_uses_camelCase_locationEn": 20
+          },
+          "disposition": "Standard 361.json uses snake_case vs extra_points.json camelCase (locationEn/needlingEn); P17 B1-B4 native patches stage needling/safety bilingual deepening for all 115 points."
+        },
+        {
+          "rank": 10,
+          "severity": "MED",
+          "entity_type": "herb",
+          "record_ids": [
+            "herb.gan_cao",
+            "herb.dan_shen",
+            "herb.he_shou_wu",
+            "herb.chuan_wu",
+            "herb.cao_wu",
+            "herb.tao_ren",
+            "herb.xi_xin",
+            "herb.chai_hu"
+          ],
+          "file": "data/herbs/herb_canon_shortlist.json",
+          "live_main_defect": "Schema key asymmetry on all 8/8 herbs (functions_zh paired with actions_en rather than functions_en); herb.tao_ren has empty cautions_zh and cautions_en on main (staged in A1 P07 native patch).",
+          "remediation_status": "herb.tao_ren fill STAGED in 373a32d4; schema key asymmetry logged for Claude."
+        }
+      ],
+      "mismatched_content_and_minor_defects_MED_LOW": [
+        {
+          "rank": 11,
+          "severity": "MED",
+          "entity_type": "formula",
+          "record_id": "formula.xiao_chai_hu_tang",
+          "file": "data/herbs/formulas.json",
+          "field": "herb_drug_interaction_sources",
+          "live_main_defect": "Main already carries bilingual interferon-interstitial-pneumonitis contraindication, but herb_drug_interaction_sources still cites unverified PMID 7575138 alongside verified PMID 8980988 and LiverTox NBK548777.",
+          "disposition": "Retain verified PMID 8980988 + NBK548777; human verification required before keeping 7575138."
+        },
+        {
+          "rank": 12,
+          "severity": "LOW",
+          "entity_type": "symptom",
+          "record_id": "sym.shoulder_pain",
+          "file": "data/symptoms/symptoms.json",
+          "field": "red_flags_zh[1]",
+          "live_main_defect": "Minor ZH typo \"伴大重大外傷\" (duplicate character).",
+          "disposition": "Logged for next minor copy-edit cycle (not a blocker)."
+        },
+        {
+          "rank": 13,
+          "severity": "INFO_FALSE_POSITIVE_CLEARED",
+          "entity_type": "symptom",
+          "record_ids": [
+            "sym.low_mood",
+            "sym.urticaria",
+            "sym.lymphadenopathy",
+            "sym.hematemesis",
+            "sym.urinary_incontinence",
+            "sym.enuresis",
+            "sym.spermatorrhea",
+            "sym.hoarseness",
+            "sym.bruxism"
+          ],
+          "file": "data/symptoms/symptoms.json",
+          "field": "definition_en",
+          "live_main_defect": "P09 automated scan flagged 9 symptoms as en_has_cjk. Manual audit confirmed all 9 are intentional bilingual classical TCM etymology glosses (e.g., 鬱證, 癮疹, 血證, 齘齒) inside fluent English prose — NOT broken untranslated Chinese.",
+          "disposition": "NO_CHANGE required."
+        }
+      ]
+    },
+    "ui_defects_handoff_for_codex_zero_code_edits": {
+      "source_branch": "origin/antigravity/p09-global-localization-audit-20261216 @ c84a53c790",
+      "ui_files_scanned": 43,
+      "ui_files_without_lang_switch": 38,
+      "ui_zh_only_line_hits": 2399,
+      "ui_en_only_control_line_hits": 215,
+      "ui_fallback_operator_traps": 111,
+      "p0_codex_architecture_item": "Decouple AVS / patient-facing handout language (patient_preferred_language) from clinician app_display_language in js/avs.js, js/care-draft.js, js/preshift-ui.js (requires UI freeze exception or Codex IA V3).",
+      "antigravity_action": "ZERO UI or JS files modified."
+    }
+  },
+  "a4_2_p10_exact_six_id_forensic_audit": {
+    "reference_branch": "origin/antigravity/p10-knowledge-graph-audit-20261216",
+    "reference_sha": "a21c04f9c9",
+    "critical_p10_audit_blindspot_exposed": "P10 knowledge_graph_audit.json erroneously reported canonical_broken_refs_count=0 and canonical_retired_refs_count=0 because it did not validate pattern_library.json / tcm_pattern_lin_syndrome.json typical_formulas against formulas.json nor formulas.json composition[].herb_id against deprecated herbs in herb_canon_shortlist.json.",
+    "no_approximate_substitution_policy": "STRICTLY ENFORCED: none of the 6 IDs may be replaced with approximate formula/herb/symptom names.",
+    "records": [
+      {
+        "id": "formula.shi_wei_san",
+        "name_zh": "石韋散",
+        "classification": "MISSING_CANONICAL_CARD_WITH_ACTIVE_BROKEN_REFS",
+        "exists_in_canonical_registry": false,
+        "retired_or_alias_match": null,
+        "referenced_by_on_main": [
+          "data/pathology/pattern_library.json -> pattern.stone_lin.typical_formulas",
+          "data/pathology/tcm_pattern_lin_syndrome.json"
+        ],
+        "ncbahm_appendix_c_listed": false,
+        "existing_sources": "Classical Lin Syndrome Stone Lin (石淋) formula cited in TCM Internal Medicine / 《證治彙補》; herb.shi_wei exists separately as a single herb (do NOT conflate).",
+        "disposition": "Do NOT substitute Ba Zheng San or other formulas. Authorize creation of a sourced canonical card for formula.shi_wei_san OR explicitly tag pattern.stone_lin link as external_formula_pending_card pending Claude/Ting decision."
+      },
+      {
+        "id": "formula.chen_xiang_san",
+        "name_zh": "沉香散",
+        "classification": "MISSING_CANONICAL_CARD_WITH_ACTIVE_BROKEN_REFS",
+        "exists_in_canonical_registry": false,
+        "retired_or_alias_match": null,
+        "referenced_by_on_main": [
+          "data/pathology/pattern_library.json -> pattern.qi_lin_excess.typical_formulas",
+          "data/pathology/tcm_pattern_lin_syndrome.json"
+        ],
+        "ncbahm_appendix_c_listed": false,
+        "existing_sources": "Classical Lin Syndrome Qi Lin Excess (氣淋實證) formula cited in 《金匱翼》 / TCM Internal Medicine; herb.chen_xiang exists separately as a single herb (do NOT conflate).",
+        "disposition": "Do NOT substitute. Authorize sourced canonical card creation for formula.chen_xiang_san OR tag as external_formula_pending_card."
+      },
+      {
+        "id": "formula.bi_xie_fen_qing_yin",
+        "name_zh": "萆薢分清飲",
+        "classification": "MISSING_CANONICAL_CARD_WITH_ACTIVE_BROKEN_REFS",
+        "exists_in_canonical_registry": false,
+        "retired_or_alias_match": null,
+        "referenced_by_on_main": [
+          "data/pathology/pattern_library.json -> pattern.cloudy_lin.typical_formulas",
+          "data/pathology/tcm_pattern_lin_syndrome.json"
+        ],
+        "ncbahm_appendix_c_listed": false,
+        "existing_sources": "Classical Lin Syndrome Cloudy Lin (膏淋) formula; CAUTION: two distinct classical compositions share this name (楊氏萆薢分清飲《丹溪心法》for cold-turbidity vs 程氏萆薢分清飲《醫學心悟》for damp-heat turbidity) — source disambiguation required before card creation.",
+        "disposition": "Do NOT substitute. Authorize sourced card creation with explicit Yang vs Cheng formula disambiguation OR tag as external_formula_pending_card."
+      },
+      {
+        "id": "formula.wu_bi_shan_yao_wan",
+        "name_zh": "無比山藥丸",
+        "classification": "MISSING_CANONICAL_CARD_WITH_ACTIVE_BROKEN_REFS",
+        "exists_in_canonical_registry": false,
+        "retired_or_alias_match": null,
+        "referenced_by_on_main": [
+          "data/pathology/pattern_library.json -> pattern.fatigue_lin.typical_formulas (co-listed alongside existing formula.bu_zhong_yi_qi_tang)",
+          "data/pathology/tcm_pattern_lin_syndrome.json"
+        ],
+        "ncbahm_appendix_c_listed": false,
+        "existing_sources": "Classical Lin Syndrome Fatigue Lin (勞淋) Spleen-Kidney tonic formula from 《備急千金要方》.",
+        "disposition": "Do NOT collapse into formula.bu_zhong_yi_qi_tang (distinct therapeutic target). Authorize sourced canonical card creation for formula.wu_bi_shan_yao_wan OR tag as external_formula_pending_card."
+      },
+      {
+        "id": "herb.qing_mu_xiang",
+        "name_zh": "青木香",
+        "name_en": "Aristolochia Root (obsolete)",
+        "classification": "DEPRECATED_TOXIC_HERB_REFERENCED_BY_ACTIVE_FORMULA_WITH_ZH_SAFETY_OMISSION",
+        "exists_in_canonical_registry": true,
+        "canonical_status": "review_status: \"deprecated\" in data/herbs/herb_canon_shortlist.json; safety_flags: [\"aristolochic_acid_risk\", \"kidney_disease_review\"]",
+        "referenced_by_on_main": [
+          "data/herbs/formulas.json -> formula.zi_xue_dan.composition (is_alternate: true, alongside primary proper herb herb.mu_xiang is_alternate: false)"
+        ],
+        "existing_sources": [
+          "https://www.americandragon.com/Individualherbsupdate/QingMuXiang.html",
+          "Pharmacopoeia of the People's Republic of China (2005 ed., removed due to aristolochic acid nephrotoxicity & carcinogenicity)"
+        ],
+        "defects_found": [
+          "P10 missed this deprecated-herb reference (reported canonical_retired_refs_count: 0).",
+          "In formula.zi_xue_dan.composition, herb.qing_mu_xiang warns \"Aristolochia is unsafe/obsolete\" in in_formula_en, but in_formula_zh / actions_zh / role_reason_zh are empty \"\"."
+        ],
+        "disposition": "PRESERVE as deprecated historical alternate (is_alternate: true) — NEVER silently delete or merge into herb.mu_xiang (already present as primary is_alternate: false). Add paired Traditional Chinese Aristolochic-Acid-banned safety note in formula.zi_xue_dan.composition and ensure UI renders explicit deprecated/banned badge."
+      },
+      {
+        "id": "sym.lumbar_soreness",
+        "name_zh": "腰痠",
+        "name_en": "Lumbar soreness",
+        "classification": "ACTIVE_EMPTY_SKELETON_CARD_ALREADY_STAGED_FOR_FILL_IN_P18_BATCH1",
+        "exists_in_canonical_registry": true,
+        "canonical_status": "review_status: \"draft\", authored_by: \"claude_d23_skeleton\", safety_review_status: \"needs_safety_review\"; definition_zh/en=\"\", aliases_zh/en=[] (1 of only 2 empty skeleton symptoms on main alongside sym.facial_redness).",
+        "referenced_by_on_main": [
+          "data/pathology/pattern_library.json -> pattern.liver_yang_rising",
+          "data/pathology/tcm_pattern_prototypes.json"
+        ],
+        "distinct_from": "sym.low_back_pain (下背痛, aliases_zh: [\"腰痛\",\"腰酸背痛\",\"下腰痛\"]) — TCM clinically distinguishes Kidney-deficiency dull soreness (腰痠) from broader lumbar pain (下背痛/腰痛).",
+        "existing_staged_remediation": "P18 Batch 1 (origin/antigravity/p18-symptom-differential-chains-batch1-20261216 @ 91dd0d69) already stages 14 native fill items populating definition, aliases, patient_words, inquiry, differentiation, red_flags, and sources for sym.lumbar_soreness.",
+        "disposition": "Do NOT merge into or substitute sym.low_back_pain. Prioritize review & approval of P18 Batch 1 fill items for sym.lumbar_soreness and add explicit cross-reference disambiguation with sym.low_back_pain."
+      }
+    ]
+  },
+  "a4_3_p11_cee_and_p13_p14_p15_16_p18_19_scope_ledger": {
+    "p11_clinic_entry_exam_audit": {
+      "reference_branch": "origin/antigravity/p11-clinic-entry-exam-matrix-20261216",
+      "reference_sha": "8da37837f4",
+      "delivery_scope_check": "PASS (4 files, HARD 0 / SOFT 0, merges clean)",
+      "official_bastyr_acupuncture_cee_blueprint_status": "SOURCE_PENDING",
+      "explicit_missing_source_statement": "No official Bastyr Acupuncture Clinic Entry Exam Blueprint or exam-weighting sheet exists in curriculum/ or data/bastyr/ (only Bastyr Acupuncture Competency Checklist and Herbal CEE Study Guide exist). Official school exam domain weights and pass cutoffs remain strictly SOURCE_PENDING.",
+      "four_layer_provenance_separation": {
+        "layer_1_official_school_blueprint": "SOURCE_PENDING across all 13 domains (zero fabricated school weights).",
+        "layer_2_verified_coursework_and_checklist": "Bastyr Acupuncture Competency Checklist (27 extra points + point categories), 14 channel PDFs, 5E/5 Shu/Yuan-Luo/Xi-Cleft/8 Confluent/Techniques notes, SWCS 1-3 (SWCS2 Lab 50/50 on main; SWCS2 Lecture 9-10 SOURCE_PENDING).",
+        "layer_3_national_board_outline": "Official NCBAHM 2026 ACPL (Domain I 15%, Domain II 15%, Domain III 40%, Domain IV 30%, Appendix A 28 Extra Points), FOM, and BIO outlines.",
+        "layer_4_supplementary_os_and_inferred_practice": "Canonical OS registries (361 standard points, 72 extra points, 20 channels, 50 SWCS2 exams, 511 conditions, 154 symptoms, 151 patterns) — explicitly separated from official exam blueprints; no fabricated practice-item weights."
+      },
+      "domains_13_summary": {
+        "total_domains": 13,
+        "canonical_points_complete_registry_present": 7,
+        "partial_missing_point_category_keys_or_structured_maps": 4,
+        "partial_missing_dedicated_cnt_emergency_module": 1,
+        "substantial_canonical_foundation_blueprint_pending": 1,
+        "missing_point_category_keys_in_pcm": [
+          "four_command (四總穴)",
+          "crossing_points (交會穴 structured map)",
+          "four_seas (四海)",
+          "window_to_sky (天窗穴)",
+          "tonification_sedation (母子補瀉穴)"
+        ]
+      },
+      "extra_point_crosswalk_live_correction": {
+        "defect_caught_in_p11_8da37837": "P11 reported Luozhen as unmatched (ACPL 26/28, Bastyr 25/27) because its automated matcher checked pinyin (\"Wailaogong\") only and missed nameZh (\"外勞宮（落枕穴）\"), nameEn (\"Outer Laogong (Luozhen)\"), and pointIdentityZh on ex.ue8.",
+        "verified_live_counts_on_main": {
+          "acpl_2026_appendix_a_28": "27/28 matched",
+          "bastyr_competency_checklist_27": "26/27 matched",
+          "luozhen_verified_canonical_id": "ex.ue8 (EX-UE8 Wailaogong / Luozhen)",
+          "only_confirmed_missing_extra_point_card": "M-UE-48 Jianqian / Jianneiling (肩前／肩內陵) — do NOT conflate with LI15!",
+          "pinyin_correction_candidate": "ex.le3 (百蟲窩) currently spells pinyin \"Baizhongwo\" instead of standard \"Baichongwo\".",
+          "yaotongxue_verified_canonical_id": "ex.ue7 (EX-UE7 Yaotongxue / 腰痛點) — matched; retains distinct eLotus midpoint vs American Dragon Yaotong 1/3 variant notes without conflation."
+        }
+      }
+    },
+    "other_staging_branches_scope_and_dependency_ledger": {
+      "authoring_policy": "READ-ONLY scope, overlap, and dependency check only; zero new content authored for P13, P14, P15/16, P18/19; P32+ held pending future Ting/Claude authorization.",
+      "branches": [
+        {
+          "package_id": "package13",
+          "branch": "origin/antigravity/p13-condition-deepening-batch1-20261216",
+          "head_sha": "78c94ad901",
+          "format": "LEGACY_JSON (requires lift to acuting-knowledge-patch-v1)",
+          "scope_check_strict": "PASS (4 files, HARD 0 / SOFT 0)",
+          "unique_records": 25,
+          "overlaps_with_sibling_batches": 0,
+          "ingest_and_dependency_notes": "Lift dry-run on review_queue: 326 items (51 red-flag items require SOL + clinical_safety); 25 extended_research_enrichment blocks lack canonical fields and stay staged."
+        },
+        {
+          "package_id": "package13_batch2",
+          "branch": "origin/antigravity/p13-condition-deepening-batch2-20261216",
+          "head_sha": "3791f5346f",
+          "format": "NATIVE (acuting-knowledge-patch-v1)",
+          "scope_check_strict": "PASS (2 files, HARD 0 / SOFT 0)",
+          "unique_records": 29,
+          "overlaps_with_sibling_batches": 0,
+          "knowledge_ingest_check": "232 items — ready 0, needs_approval 232, blocked 0 (awaiting_architecture 232, awaiting_ting 27)."
+        },
+        {
+          "package_id": "package13_batch3",
+          "branch": "origin/antigravity/p13-condition-deepening-batch3-20261216",
+          "head_sha": "65b3181dfc",
+          "format": "NATIVE (acuting-knowledge-patch-v1)",
+          "scope_check_strict": "PASS (2 files, HARD 0 / SOFT 0)",
+          "unique_records": 29,
+          "overlaps_with_sibling_batches": 0,
+          "knowledge_ingest_check": "226 items — ready 0, needs_approval 226, blocked 0 (awaiting_architecture 226, awaiting_ting 11). Total P13 B1-B3 = 83 unique conditions, 0 overlaps."
+        },
+        {
+          "package_id": "package14",
+          "branch": "origin/antigravity/p14-tcm-pattern-deepening-batch1-20261216",
+          "head_sha": "c52795b43d",
+          "format": "LEGACY_JSON (requires lift + schema field extension decision)",
+          "scope_check_strict": "PASS (4 files, HARD 0 / SOFT 0)",
+          "unique_records": 25,
+          "overlaps_with_sibling_batches": 0,
+          "p14_b1_unapproved_field_limitations": {
+            "blocked_items_on_lift": 175,
+            "unapproved_fields_not_in_pattern_library": [
+              "root_or_branch (25)",
+              "contraindications_zh (25)",
+              "contraindications_en (25)",
+              "cautions_zh (25)",
+              "cautions_en (25)",
+              "mistreatment_consequence_zh (25)",
+              "mistreatment_consequence_en (25)"
+            ],
+            "additional_non_canonical_block": "evidence_layer_separation (25 blocks — schema_extension_candidate)",
+            "blocker": "Claude must decide whether to register these 7 fields in data/ingest/field_extensions.json and verify UI rendering before lifting; remaining 504 items map to existing canonical fields."
+          }
+        },
+        {
+          "package_id": "package14_batch2",
+          "branch": "origin/antigravity/p14-tcm-pattern-deepening-batch2-20261216",
+          "head_sha": "97df52b7bc",
+          "format": "NATIVE (acuting-knowledge-patch-v1)",
+          "scope_check_strict": "PASS (2 files, HARD 0 / SOFT 0)",
+          "unique_records": 31,
+          "overlaps_with_sibling_batches": 0,
+          "knowledge_ingest_check": "315 items — ready 0, needs_approval 315, blocked 0 (awaiting_architecture 315, awaiting_ting 40); 25 non-blocking UI-visibility warnings (\"欄位在畫面程式碼裡找不到\"). Note: pre-12/21 batch contains 31 patterns (>30 cap introduced 12/21). Total P14 B1-B2 = 56 unique patterns, 0 overlaps."
+        },
+        {
+          "package_id": "package15_16",
+          "branch": "origin/antigravity/p15-16-herbs-formulas-batch1-20261216",
+          "head_sha": "64b19fdbad",
+          "format": "LEGACY_JSON (requires lift to acuting-knowledge-patch-v1)",
+          "scope_check_strict": "PASS (5 files, HARD 0 / SOFT 0)",
+          "unique_records": "20 high-risk herbs + 1 Appendix C formula candidate + 19 missing formula contraindications",
+          "overlaps_with_p07_scoped_herbs": 0,
+          "ingest_and_dependency_notes": "0 overlaps with P07 20 herbs / A1 8 scoped herbs; awaits lift & source/safety approval."
+        },
+        {
+          "package_id": "package18_19",
+          "branch": "origin/antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216",
+          "head_sha": "09949847ab",
+          "format": "LEGACY_JSON (lab & imaging registries not yet in canonical schema)",
+          "scope_check_strict": "PASS (5 files, HARD 0 / SOFT 0)",
+          "unique_records": "24 lab tests + 4 imaging modalities + 7 imaging report terms + 15 non-SWCS2 physical exams",
+          "separation_verified": "Strictly disjoint from P18 Symptom Differential Chains (B1-B6). Lab/imaging require new canonical schema decision from Claude; 15 non-SWCS2 exams can target data/exams/clinical_exams.json after lift."
+        }
+      ],
+      "p32_and_future_specialties": "HELD — P32 (Tung), P33 (Microsystems), P34 (Point Combinations), P36 (Nutrition), P37 (Rehab), P38 (Patient Education) explicitly deferred pending Ting/Claude authorization."
+    }
+  },
+  "p18_b1_to_b6_global_mutex_verification": {
+    "main_canonical_symptoms": 154,
+    "covered_unique_symptoms": 154,
+    "overlaps": 0,
+    "missing": 0,
+    "extra_unknown_ids": 0,
+    "total_patch_items_b1_to_b6": 660,
+    "batches": [
+      {
+        "batch": "B1",
+        "dir": "data/staging/package18_symptoms",
+        "branch": "antigravity/p18-symptom-differential-chains-batch1-20261216",
+        "sha": "91dd0d69e4",
+        "unique_ids": 25,
+        "items": 151,
+        "blocked": 0
+      },
+      {
+        "batch": "B2",
+        "dir": "data/staging/package18_batch2",
+        "branch": "antigravity/p18-symptom-differential-chains-batch2-20261217",
+        "sha": "ad107002ed",
+        "unique_ids": 27,
+        "items": 135,
+        "blocked": 0
+      },
+      {
+        "batch": "B3",
+        "dir": "data/staging/package18_batch3",
+        "branch": "antigravity/p18-symptom-differential-chains-batch3-20261221",
+        "sha": "41a6461573",
+        "unique_ids": 25,
+        "items": 89,
+        "blocked": 0
+      },
+      {
+        "batch": "B4",
+        "dir": "data/staging/package18_batch4",
+        "branch": "antigravity/p18-symptom-differential-chains-batch4-20261221",
+        "sha": "d63d1b6d04",
+        "unique_ids": 25,
+        "items": 93,
+        "blocked": 0
+      },
+      {
+        "batch": "B5",
+        "dir": "data/staging/package18_batch5",
+        "branch": "antigravity/p18-symptom-differential-chains-batch5-20261221",
+        "sha": "e4372533c3",
+        "unique_ids": 26,
+        "items": 94,
+        "blocked": 0
+      },
+      {
+        "batch": "B6",
+        "dir": "data/staging/package18_batch6",
+        "branch": "antigravity/p18-symptom-differential-chains-batch6-20261221",
+        "sha": "f4df9b442e",
+        "unique_ids": 26,
+        "items": 98,
+        "blocked": 0
+      }
+    ]
+  }
+}

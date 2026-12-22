@@ -1,0 +1,32 @@
+{
+  "schema_version": "a4_cross_package_manifest_v1",
+  "package_id": "cross_package_quality_audit",
+  "dispatch_date": "2026-12-21",
+  "branch": "antigravity/a4-cross-package-quality-audit-20261221",
+  "base_main_sha": "7bbb3d737d0fb11f9db6203c8c08492641302bc9",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "summary_counts": {
+    "p09_opposite_meaning_critical": 3,
+    "p09_translation_strength_shift_critical_high": 3,
+    "p09_main_drugs_missing_zh_cells": 254,
+    "p09_staged_161_drugs_missing_cells": 0,
+    "p10_exact_ids_verified": 6,
+    "p10_broken_lin_formula_refs_exposed": 4,
+    "p10_deprecated_herb_ref_exposed": 1,
+    "p10_empty_skeleton_symptom_verified": 1,
+    "p11_cee_domains_verified": 13,
+    "p11_official_bastyr_blueprint_status": "SOURCE_PENDING",
+    "p11_acpl_appendix_a_true_live_match": "27/28 (Luozhen matched to ex.ue8; only M-UE-48 Jianqian missing)",
+    "p13_p14_p15_16_p18_19_branches_scope_pass": "7/7 (HARD 0 / SOFT 0)",
+    "p14_b1_unapproved_fields_blocked_on_lift": "7 fields / 175 items",
+    "p18_b1_to_b6_global_mutex": "154/154 unique symptoms, 0 overlaps, 660 items"
+  },
+  "deliverables": [
+    {
+      "file": "data/staging/cross_package_quality_audit/a4_cross_package_quality_audit.json",
+      "bytes": 30669,
+      "sha256": "b593edc855696c008f4d376c392836027f8ff87959447cf02c4a04d9744fc5a7"
+    }
+  ]
+}
