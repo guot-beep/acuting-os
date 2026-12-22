@@ -1,0 +1,1443 @@
+{
+  "schema_version": "p12_main65_safety_zh_field_extension_candidates_v1",
+  "package_id": "package12_main_safety_zh",
+  "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "review_status": "REVIEW_ONLY_AWAITING_SCHEMA_EXTENSION",
+  "production_authorization": "NOT_GRANTED",
+  "why_not_patch_json_yet": "knowledge-ingest.js blocks these 88 items with new_field because 0/65 records in data/pharmacology/drugs.json currently define overdose_zh, monitoring_requirements_zh, renal_considerations_zh, or hepatic_considerations_zh. Kept as ready-to-promote candidate JSON so Claude can register the 4 keys in data/ingest/field_extensions.json and Codex can wire UI rendering without generating blocked queue noise.",
+  "required_field_extensions": [
+    {
+      "field": "overdose_zh",
+      "en_counterpart_present_on_main": 10,
+      "zh_present_on_main": 0
+    },
+    {
+      "field": "monitoring_requirements_zh",
+      "en_counterpart_present_on_main": 35,
+      "zh_present_on_main": 0
+    },
+    {
+      "field": "renal_considerations_zh",
+      "en_counterpart_present_on_main": 22,
+      "zh_present_on_main": 0
+    },
+    {
+      "field": "hepatic_considerations_zh",
+      "en_counterpart_present_on_main": 21,
+      "zh_present_on_main": 0
+    }
+  ],
+  "candidate_count": 88,
+  "unique_drugs_count": 43,
+  "candidates": [
+    {
+      "item_id": "package12.main65_safety_zh.warfarin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.warfarin",
+      "field": "monitoring_requirements_zh",
+      "value": "必須常規監測國際標準化比值（INR）；一般治療目標區間為 2.0–3.0（機械人工心瓣膜通常為 2.5–3.5）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "locator": "FDA DailyMed SPL (Warfarin, setid 541c9a70-adaf-4ef3-94ba-ad4e70dfa057) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.lisinopril.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.lisinopril",
+      "field": "monitoring_requirements_zh",
+      "value": "用藥前與治療期間須定期監測腎功能（尿素氮 BUN／血清肌酐）及血清鉀濃度。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "FDA DailyMed SPL (Lisinopril, setid ab561d21-7466-4d8b-8d06-291c1d4d82ff) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.lisinopril.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.lisinopril",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全（eGFR < 30 mL/min）須調降劑量；持續監測血清肌酐與血鉀。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "FDA DailyMed SPL (Lisinopril, setid ab561d21-7466-4d8b-8d06-291c1d4d82ff) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.metoprolol.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "monitoring_requirements_zh",
+      "value": "劑量調整期間應監測血壓、心率及心電圖（ECG）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "FDA DailyMed SPL (Metoprolol, setid 151079c5-6360-45ed-8118-885543d6a4ad) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.metoprolol.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全一般無須大幅調整劑量。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "FDA DailyMed SPL (Metoprolol, setid 151079c5-6360-45ed-8118-885543d6a4ad) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.metoprolol.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "hepatic_considerations_zh",
+      "value": "嚴重肝功能不全因 CYP2D6 清除率下降，應考慮以較低起始劑量開始。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "FDA DailyMed SPL (Metoprolol, setid 151079c5-6360-45ed-8118-885543d6a4ad) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.apixaban.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.apixaban",
+      "field": "monitoring_requirements_zh",
+      "value": "不需常規凝血功能監測（與華法林不同，INR 無法反映阿哌沙班之抗凝強度）。非瓣膜性心房顫動須評估腎功能（血清肌酐／肌酐清除率）、年齡（>=80 歲）及體重（<=60 kg）以判定是否減量（符合三項中至少兩項改為 2.5 mg 每日兩次），並定期追蹤血紅素／血比容與臨床出血徵象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "a454cd24-0c6d-46e8-b1e4-197388606175",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175",
+          "locator": "FDA DailyMed SPL (Apixaban, setid a454cd24-0c6d-46e8-b1e4-197388606175) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.apixaban.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.apixaban",
+      "field": "renal_considerations_zh",
+      "value": "非瓣膜性心房顫動若符合「血清肌酐 >=1.5 mg/dL、年齡 >=80 歲、體重 <=60 kg」其中至少兩項，應減量為 2.5 mg 每日兩次；血液透析末期腎病之臨床療效與安全性資料有限，須嚴密監測出血。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "a454cd24-0c6d-46e8-b1e4-197388606175",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175",
+          "locator": "FDA DailyMed SPL (Apixaban, setid a454cd24-0c6d-46e8-b1e4-197388606175) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.apixaban.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.apixaban",
+      "field": "hepatic_considerations_zh",
+      "value": "輕度肝功能不全（Child-Pugh A）無須調量；中度（Child-Pugh B）資料有限；嚴重肝功能不全（Child-Pugh C）不建議使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "a454cd24-0c6d-46e8-b1e4-197388606175",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175",
+          "locator": "FDA DailyMed SPL (Apixaban, setid a454cd24-0c6d-46e8-b1e4-197388606175) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.rivaroxaban.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.rivaroxaban",
+      "field": "monitoring_requirements_zh",
+      "value": "不需常規凝血功能監測（與華法林不同，INR 不可用於衡量利伐沙班抗凝效果）。給藥前與治療期間須定期評估腎功能（CrCl）、篩檢肝功能（避開 Child-Pugh B／C 級）、確認 15 mg 與 20 mg 劑量皆隨餐服用，並追蹤血紅素與出血徵象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "481b7802-5093-43e7-bbd9-1532197eb6e6",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=481b7802-5093-43e7-bbd9-1532197eb6e6",
+          "locator": "FDA DailyMed SPL (Rivaroxaban, setid 481b7802-5093-43e7-bbd9-1532197eb6e6) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.rivaroxaban.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.rivaroxaban",
+      "field": "renal_considerations_zh",
+      "value": "約 36% 以原形經腎臟清除。非瓣膜性心房顫動若 CrCl <=50 mL/min 應減為每日一次 15 mg 隨晚餐服用；靜脈血栓栓塞（VTE）治療與預防若 CrCl <30 mL/min 應依仿單適應症閾值避免使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "481b7802-5093-43e7-bbd9-1532197eb6e6",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=481b7802-5093-43e7-bbd9-1532197eb6e6",
+          "locator": "FDA DailyMed SPL (Rivaroxaban, setid 481b7802-5093-43e7-bbd9-1532197eb6e6) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.rivaroxaban.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.rivaroxaban",
+      "field": "hepatic_considerations_zh",
+      "value": "中度（Child-Pugh B）及重度（Child-Pugh C）肝功能不全，或任何合併凝血病變之肝病患者均應避免使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "481b7802-5093-43e7-bbd9-1532197eb6e6",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=481b7802-5093-43e7-bbd9-1532197eb6e6",
+          "locator": "FDA DailyMed SPL (Rivaroxaban, setid 481b7802-5093-43e7-bbd9-1532197eb6e6) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.dabigatran.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.dabigatran",
+      "field": "monitoring_requirements_zh",
+      "value": "不需常規凝血功能監測（與華法林不同，INR 不敏感且不可用來調整劑量；aPTT／ECT／dTT 僅供定性或特殊情境參考）。起始前及懷疑腎功能變化時須評估 CrCl，確認膠囊整粒吞服（不可打開）並監測出血。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+          "locator": "FDA DailyMed SPL (Dabigatran, setid 3a8ec82a-c367-40dc-9302-e1896fcb05ea) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.dabigatran.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.dabigatran",
+      "field": "renal_considerations_zh",
+      "value": "主要經腎臟排泄（約 80%）。非瓣膜性心房顫動：CrCl >30 mL/min 用 150 mg 每日兩次；CrCl 15–30 mL/min 減為 75 mg 每日兩次；CrCl <15 mL/min 或透析無法提供建議劑量。VTE 適應症若 CrCl <=30 mL/min 應避免使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+          "locator": "FDA DailyMed SPL (Dabigatran, setid 3a8ec82a-c367-40dc-9302-e1896fcb05ea) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.enoxaparin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.enoxaparin",
+      "field": "monitoring_requirements_zh",
+      "value": "不常規監測 aPTT 或 INR。須定期追蹤全血球計數（CBC 含血小板以偵測肝素誘發血小板低下症 HIT）、糞便潛血及基線與定期腎功能（CrCl <30 mL/min 須減量）。僅於特殊族群（嚴重腎不全、懷孕、極端體重）考慮監測抗 Xa 因子峰值濃度。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5e7568a6-cf8a-4de2-86ba-b94c8ab4c806",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5e7568a6-cf8a-4de2-86ba-b94c8ab4c806",
+          "locator": "FDA DailyMed SPL (Enoxaparin, setid 5e7568a6-cf8a-4de2-86ba-b94c8ab4c806) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.enoxaparin.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.enoxaparin",
+      "field": "renal_considerations_zh",
+      "value": "CrCl <30 mL/min 必須調降劑量（例如依仿單預防改為每日一次皮下 30 mg；深靜脈血栓／肺栓塞／急性冠心症治療改為每日一次皮下 1 mg/kg），並嚴密觀察出血。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5e7568a6-cf8a-4de2-86ba-b94c8ab4c806",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5e7568a6-cf8a-4de2-86ba-b94c8ab4c806",
+          "locator": "FDA DailyMed SPL (Enoxaparin, setid 5e7568a6-cf8a-4de2-86ba-b94c8ab4c806) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.heparin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.heparin",
+      "field": "monitoring_requirements_zh",
+      "value": "靜脈治療劑量須監測活化部分凝血活酶時間（aPTT，目標通常為對照值 1.5–2.0 倍；高劑量處置監測 ACT）、定期血小板計數（若 <100,000/mm3 或下降 >=50% 須評估 HIT／HITT）、血比容與糞便潛血；每次給藥前務必雙重核對藥瓶濃度與總劑量。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "9ea0a519-dc7c-42e3-939e-2a7c80eedd25",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9ea0a519-dc7c-42e3-939e-2a7c80eedd25",
+          "locator": "FDA DailyMed SPL (Heparin, setid 9ea0a519-dc7c-42e3-939e-2a7c80eedd25) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.clopidogrel.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.clopidogrel",
+      "field": "monitoring_requirements_zh",
+      "value": "不需常規凝血或血小板功能檢查（非監測 INR）。懷疑 CYP2C19 弱代謝體質時可考慮基因檢測；監測出血與血栓性血小板減少性紫癜（TTP：瘀青、瘀點、發燒、神經學改變），選擇性手術前適當時規劃停藥 5 天。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "c9928956-bb7b-4ec2-bc38-d3c9c4199cae",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9928956-bb7b-4ec2-bc38-d3c9c4199cae",
+          "locator": "FDA DailyMed SPL (Clopidogrel, setid c9928956-bb7b-4ec2-bc38-d3c9c4199cae) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.ticagrelor.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.ticagrelor",
+      "field": "monitoring_requirements_zh",
+      "value": "不需常規凝血功能監測（非 INR）。須確認併用阿斯匹靈維持劑量不超過每日 75–100 mg，監測出血、呼吸困難與心搏過緩心律不整，併用毛地黃（digoxin）時追蹤血中濃度，選擇性手術前盡可能提前停藥 5 天。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "557351f1-47b7-216d-e063-6394a90afb51",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=557351f1-47b7-216d-e063-6394a90afb51",
+          "locator": "FDA DailyMed SPL (Ticagrelor, setid 557351f1-47b7-216d-e063-6394a90afb51) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.ticagrelor.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.ticagrelor",
+      "field": "hepatic_considerations_zh",
+      "value": "嚴重肝功能不全（Child-Pugh C）應避免使用；輕度肝損無須調整劑量。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "557351f1-47b7-216d-e063-6394a90afb51",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=557351f1-47b7-216d-e063-6394a90afb51",
+          "locator": "FDA DailyMed SPL (Ticagrelor, setid 557351f1-47b7-216d-e063-6394a90afb51) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.prasugrel.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.prasugrel",
+      "field": "monitoring_requirements_zh",
+      "value": "不需常規凝血功能監測（非 INR）。用藥前必篩檢既往短暫性腦缺血／中風史（屬禁忌）、年齡 >=75 歲與體重 <60 kg（考慮 5 mg 維持劑量）；監測出血與 TTP 徵象，選擇性手術前盡可能提前停藥至少 7 天。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "f51e64e0-f556-65d0-a876-fb709aaeefea",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f51e64e0-f556-65d0-a876-fb709aaeefea",
+          "locator": "FDA DailyMed SPL (Prasugrel, setid f51e64e0-f556-65d0-a876-fb709aaeefea) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.aspirin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.aspirin",
+      "field": "monitoring_requirements_zh",
+      "value": "僅限非處方（OTC）81 mg 藥品標示範圍（無須常規 INR／aPTT 監測）：注意胃出血警訊（頭暈欲厥、血便或黑便、吐血、持續胃痛）、嚴重過敏反應（蕁麻疹、臉部腫脹、休克、氣喘喘鳴）或耳鳴／聽力下降，出現時應立即停藥就醫。專業抗血小板處方監測與分級交互作用仍待指定專業處方專論。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+          "locator": "FDA DailyMed SPL (Aspirin, setid ac94cce3-9a39-41de-bb8b-10a5e5b8e83b) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.oxycodone.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.oxycodone",
+      "field": "monitoring_requirements_zh",
+      "value": "嚴密監測呼吸抑制與過度鎮靜（特別是開始用藥或調高劑量後前 24–72 小時，屬黑框警語）、腸道排便（預防鴉片類便秘之常規排便處置）、誤用或鴉片類使用障礙徵象及姿態性低血壓，高風險族群應確認備妥納洛酮（naloxone）急救藥。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "locator": "FDA DailyMed SPL (Oxycodone, setid 5a8157d3-ba20-4abf-b0d4-6ad141b31d63) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.oxycodone.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.oxycodone",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全時羥考酮與代謝物易蓄積；應自較低劑量起始並緩慢調整，同時嚴密監測鎮靜與呼吸狀態。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "locator": "FDA DailyMed SPL (Oxycodone, setid 5a8157d3-ba20-4abf-b0d4-6ad141b31d63) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.oxycodone.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.oxycodone",
+      "field": "hepatic_considerations_zh",
+      "value": "肝功能不全時應自常規起始劑量之 1/3 至 1/2 開始並謹慎調量，嚴密監測呼吸抑制。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "locator": "FDA DailyMed SPL (Oxycodone, setid 5a8157d3-ba20-4abf-b0d4-6ad141b31d63) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.acetaminophen.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.acetaminophen",
+      "field": "overdose_zh",
+      "value": "過量警語：一旦懷疑服藥過量，應立即就醫或聯繫毒物管制中心（美國 1-800-222-1222）。即使尚未出現任何明顯不適症狀，成人與兒童均須立刻取得緊急醫療處置。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "locator": "FDA DailyMed SPL (Acetaminophen, setid 58840cf4-aceb-c7cf-e063-6294a90a5ff4) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.acetaminophen.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.acetaminophen",
+      "field": "monitoring_requirements_zh",
+      "value": "核對過去 24 小時內所有單方與複方非處方／處方藥品之總乙醯胺酚攝取量（切勿超過標示成人每日上限——常見為 3,000–4,000 mg／日，肝功能受損或長期飲酒者上限更低）；肝病或疑似過量時監測 AST／ALT 與膽紅素。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "locator": "FDA DailyMed SPL (Acetaminophen, setid 58840cf4-aceb-c7cf-e063-6294a90a5ff4) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.acetaminophen.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.acetaminophen",
+      "field": "hepatic_considerations_zh",
+      "value": "重度肝功能不全或活動性嚴重肝病具較高肝毒性風險；應降低每日最高劑量或先與處方醫師確認。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "locator": "FDA DailyMed SPL (Acetaminophen, setid 58840cf4-aceb-c7cf-e063-6294a90a5ff4) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.phenytoin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.phenytoin",
+      "field": "monitoring_requirements_zh",
+      "value": "監測血清總苯妥英濃度（10–20 mcg/mL）與游離濃度（1–2 mcg/mL）、肝功能（LFTs）、全血球計數（CBC）、靜脈給藥期間心電圖，以及口腔與牙齦增生狀況。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "locator": "FDA DailyMed SPL (Phenytoin, setid ef4e97a7-cd18-47a9-a016-2eca5481a87e) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.phenytoin.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.phenytoin",
+      "field": "renal_considerations_zh",
+      "value": "尿毒症患者未結合游離態苯妥英比例升高；須改以游離苯妥英血中濃度監測。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "locator": "FDA DailyMed SPL (Phenytoin, setid ef4e97a7-cd18-47a9-a016-2eca5481a87e) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.phenytoin.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.phenytoin",
+      "field": "hepatic_considerations_zh",
+      "value": "肝病患者飽和型肝臟清除率下降；須監測游離治療血中濃度。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "locator": "FDA DailyMed SPL (Phenytoin, setid ef4e97a7-cd18-47a9-a016-2eca5481a87e) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbamazepine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.carbamazepine",
+      "field": "monitoring_requirements_zh",
+      "value": "監測基線與定期全血球計數（CBC 含血小板）、肝功能（LFTs）、血鈉、亞裔高風險族群 HLA-B*1502 基因篩檢，以及治療血中濃度（4–12 mcg/mL）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "locator": "FDA DailyMed SPL (Carbamazepine, setid 52cf3ba9-0a7c-4809-830e-af93d1532726) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbamazepine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.carbamazepine",
+      "field": "renal_considerations_zh",
+      "value": "監測腎功能與血清鈉濃度（抗利尿激素不適當分泌風險）；清除率可能改變。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "locator": "FDA DailyMed SPL (Carbamazepine, setid 52cf3ba9-0a7c-4809-830e-af93d1532726) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbamazepine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.carbamazepine",
+      "field": "hepatic_considerations_zh",
+      "value": "活動性嚴重肝病禁忌使用；須做基線與定期肝功能檢查。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "locator": "FDA DailyMed SPL (Carbamazepine, setid 52cf3ba9-0a7c-4809-830e-af93d1532726) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.ethosuximide.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.ethosuximide",
+      "field": "monitoring_requirements_zh",
+      "value": "監測治療血漿濃度（40–100 mcg/mL）、全血球計數（CBC）及肝腎功能。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19c924c2-f558-4c78-9277-2d7e0df2f505",
+          "locator": "FDA DailyMed SPL (Ethosuximide, setid 19c924c2-f558-4c78-9277-2d7e0df2f505) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.ethosuximide.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.ethosuximide",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全須謹慎使用並監測治療血中濃度。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19c924c2-f558-4c78-9277-2d7e0df2f505",
+          "locator": "FDA DailyMed SPL (Ethosuximide, setid 19c924c2-f558-4c78-9277-2d7e0df2f505) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.ethosuximide.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.ethosuximide",
+      "field": "hepatic_considerations_zh",
+      "value": "肝功能不全須謹慎使用，建議進行基線與定期肝功能監測。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "19c924c2-f558-4c78-9277-2d7e0df2f505",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19c924c2-f558-4c78-9277-2d7e0df2f505",
+          "locator": "FDA DailyMed SPL (Ethosuximide, setid 19c924c2-f558-4c78-9277-2d7e0df2f505) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.phenelzine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.phenelzine",
+      "field": "monitoring_requirements_zh",
+      "value": "頻繁監測血壓（防範姿態性低血壓或高血壓危象）、自殺意念、肝功能（LFTs）及嚴格遵循低酪胺飲食之配合度。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "fa041652-fdde-4794-a8d2-279dd309e075",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "FDA DailyMed SPL (Phenelzine, setid fa041652-fdde-4794-a8d2-279dd309e075) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.phenelzine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.phenelzine",
+      "field": "renal_considerations_zh",
+      "value": "嚴重腎臟疾病或腎衰竭禁忌使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "fa041652-fdde-4794-a8d2-279dd309e075",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "FDA DailyMed SPL (Phenelzine, setid fa041652-fdde-4794-a8d2-279dd309e075) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.phenelzine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.phenelzine",
+      "field": "hepatic_considerations_zh",
+      "value": "嚴重肝臟疾病或肝功能異常禁忌使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "fa041652-fdde-4794-a8d2-279dd309e075",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "FDA DailyMed SPL (Phenelzine, setid fa041652-fdde-4794-a8d2-279dd309e075) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.disulfiram.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.disulfiram",
+      "field": "monitoring_requirements_zh",
+      "value": "監測基線肝功能（LFTs）、全血球計數（CBC）、血清生化檢查，以及雙硫崙—酒精反應徵象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "locator": "FDA DailyMed SPL (Disulfiram, setid d3832a1a-a140-49c1-a7df-134fa81341e3) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.disulfiram.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.disulfiram",
+      "field": "renal_considerations_zh",
+      "value": "腎衰竭患者須謹慎使用；仿單無特定調量標準。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "locator": "FDA DailyMed SPL (Disulfiram, setid d3832a1a-a140-49c1-a7df-134fa81341e3) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.disulfiram.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.disulfiram",
+      "field": "hepatic_considerations_zh",
+      "value": "重度肝功能不全或基線活動性肝炎禁忌使用；須定期監測肝功能。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "locator": "FDA DailyMed SPL (Disulfiram, setid d3832a1a-a140-49c1-a7df-134fa81341e3) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.valsartan.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.valsartan",
+      "field": "monitoring_requirements_zh",
+      "value": "起始與調量後監測血壓、腎功能（血清肌酐／eGFR）及血清鉀；具懷孕可能者須確認懷孕狀態（胎兒毒性黑框警語——發現懷孕立即停藥）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5ddba454-f3e6-43c2-a7a6-58365d297213",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5ddba454-f3e6-43c2-a7a6-58365d297213",
+          "locator": "FDA DailyMed SPL (Valsartan, setid 5ddba454-f3e6-43c2-a7a6-58365d297213) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.prednisone.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.prednisone",
+      "field": "monitoring_requirements_zh",
+      "value": "監測血壓、血糖、血清電解質（血鉀）、體重／水腫、情緒精神變化及感染徵象（類固醇會遮蔽發燒與發炎表現）；長期治療另須監測骨密度（骨質疏鬆風險）及眼壓／白內障，停藥須漸進減量以防下視丘—腦垂體—腎上腺軸危象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d6df3295-3118-49af-be05-b1fab0d4adaa",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6df3295-3118-49af-be05-b1fab0d4adaa",
+          "locator": "FDA DailyMed SPL (Prednisone, setid d6df3295-3118-49af-be05-b1fab0d4adaa) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.albuterol.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.albuterol",
+      "field": "monitoring_requirements_zh",
+      "value": "監測肺功能（FEV1／尖峰呼氣流速）、心率、血壓、血清鉀濃度及急救吸入劑使用頻率。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "583c6408-45cc-9121-e063-6294a90afcc4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=583c6408-45cc-9121-e063-6294a90afcc4",
+          "locator": "FDA DailyMed SPL (Albuterol, setid 583c6408-45cc-9121-e063-6294a90afcc4) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.albuterol.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.albuterol",
+      "field": "renal_considerations_zh",
+      "value": "一般無須調量；嚴重腎功能不全時注意臨床監測。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "583c6408-45cc-9121-e063-6294a90afcc4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=583c6408-45cc-9121-e063-6294a90afcc4",
+          "locator": "FDA DailyMed SPL (Albuterol, setid 583c6408-45cc-9121-e063-6294a90afcc4) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.albuterol.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.albuterol",
+      "field": "hepatic_considerations_zh",
+      "value": "仿單無特定肝功能調量建議。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "583c6408-45cc-9121-e063-6294a90afcc4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=583c6408-45cc-9121-e063-6294a90afcc4",
+          "locator": "FDA DailyMed SPL (Albuterol, setid 583c6408-45cc-9121-e063-6294a90afcc4) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.atropine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "monitoring_requirements_zh",
+      "value": "監測心率、血壓、瞳孔大小、體溫、尿量及腸鳴音。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+          "locator": "FDA DailyMed SPL (Atropine, setid a116af5c-ba4c-408c-9a02-4bc33772aa8d) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.atropine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全因清除率下降須謹慎使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+          "locator": "FDA DailyMed SPL (Atropine, setid a116af5c-ba4c-408c-9a02-4bc33772aa8d) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.atropine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "hepatic_considerations_zh",
+      "value": "仿單無特定肝功能調量指引。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+          "locator": "FDA DailyMed SPL (Atropine, setid a116af5c-ba4c-408c-9a02-4bc33772aa8d) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.prazosin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.prazosin",
+      "field": "monitoring_requirements_zh",
+      "value": "監測坐姿與站姿血壓，尤其於首次服藥及調升劑量後防範首劑暈厥與姿態性低血壓。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "locator": "FDA DailyMed SPL (Prazosin, setid 2f86fc8e-71c1-4749-b67e-86d86cf1d984) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.prazosin.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.prazosin",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全對藥物敏感度提高，應自最低劑量起始。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "locator": "FDA DailyMed SPL (Prazosin, setid 2f86fc8e-71c1-4749-b67e-86d86cf1d984) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.prazosin.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.prazosin",
+      "field": "hepatic_considerations_zh",
+      "value": "肝功能不全因藥物清除率下降應調降劑量。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "locator": "FDA DailyMed SPL (Prazosin, setid 2f86fc8e-71c1-4749-b67e-86d86cf1d984) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.propranolol.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.propranolol",
+      "field": "monitoring_requirements_zh",
+      "value": "監測心率、血壓、心電圖、糖尿病患者血糖（注意低血糖警訊被遮蔽）及呼吸狀態。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1cd914b6-b250-4b11-8404-41db3589361e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cd914b6-b250-4b11-8404-41db3589361e",
+          "locator": "FDA DailyMed SPL (Propranolol, setid 1cd914b6-b250-4b11-8404-41db3589361e) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.propranolol.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.propranolol",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全須謹慎使用，藥物清除率可能降低。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1cd914b6-b250-4b11-8404-41db3589361e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cd914b6-b250-4b11-8404-41db3589361e",
+          "locator": "FDA DailyMed SPL (Propranolol, setid 1cd914b6-b250-4b11-8404-41db3589361e) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.propranolol.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.propranolol",
+      "field": "hepatic_considerations_zh",
+      "value": "肝功能不全因首渡代謝下降致生體可用率上升，應調降劑量。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1cd914b6-b250-4b11-8404-41db3589361e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cd914b6-b250-4b11-8404-41db3589361e",
+          "locator": "FDA DailyMed SPL (Propranolol, setid 1cd914b6-b250-4b11-8404-41db3589361e) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.clonidine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.clonidine",
+      "field": "monitoring_requirements_zh",
+      "value": "監測血壓、心率、鎮靜程度及突然停藥後之反彈性高血壓徵象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "locator": "FDA DailyMed SPL (Clonidine, setid 8171776a-dd14-4dcc-8860-3c27d8ea9504) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.clonidine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.clonidine",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全須調降劑量並調整給藥頻次。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "locator": "FDA DailyMed SPL (Clonidine, setid 8171776a-dd14-4dcc-8860-3c27d8ea9504) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.clonidine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.clonidine",
+      "field": "hepatic_considerations_zh",
+      "value": "仿單無特定肝功能調量建議；依臨床反應監測。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "locator": "FDA DailyMed SPL (Clonidine, setid 8171776a-dd14-4dcc-8860-3c27d8ea9504) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.gabapentin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.gabapentin",
+      "field": "monitoring_requirements_zh",
+      "value": "監測腎功能（CrCl）、鎮靜、頭暈、周邊水腫，以及併用鴉片類或中樞抑制劑時之呼吸狀態。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "locator": "FDA DailyMed SPL (Gabapentin, setid 507bf6d0-e7a2-413d-9848-cd2445a1411d) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.gabapentin.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.gabapentin",
+      "field": "renal_considerations_zh",
+      "value": "幾乎完全以原形經腎臟排泄：CrCl <60 mL/min 必須依腎功能調降劑量，末期腎病血液透析後須給予補充劑量。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "locator": "FDA DailyMed SPL (Gabapentin, setid 507bf6d0-e7a2-413d-9848-cd2445a1411d) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.gabapentin.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.gabapentin",
+      "field": "hepatic_considerations_zh",
+      "value": "無須調整劑量（本藥不經肝臟代謝）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "locator": "FDA DailyMed SPL (Gabapentin, setid 507bf6d0-e7a2-413d-9848-cd2445a1411d) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbidopa_levodopa.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.carbidopa_levodopa",
+      "field": "monitoring_requirements_zh",
+      "value": "監測運動功能、異動症、血壓、精神意識狀態／妄想幻覺，以及定期皮膚檢查篩檢黑色素瘤。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+          "locator": "FDA DailyMed SPL (Carbidopa / Levodopa, setid 4ace5274-b6cf-414c-b9c0-f60e28a9cea5) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbidopa_levodopa.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.carbidopa_levodopa",
+      "field": "renal_considerations_zh",
+      "value": "無特定調量建議；須監測不良反應是否增強。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+          "locator": "FDA DailyMed SPL (Carbidopa / Levodopa, setid 4ace5274-b6cf-414c-b9c0-f60e28a9cea5) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbidopa_levodopa.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.carbidopa_levodopa",
+      "field": "hepatic_considerations_zh",
+      "value": "嚴重肝功能不全患者須謹慎使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ace5274-b6cf-414c-b9c0-f60e28a9cea5",
+          "locator": "FDA DailyMed SPL (Carbidopa / Levodopa, setid 4ace5274-b6cf-414c-b9c0-f60e28a9cea5) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.metformin.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.metformin",
+      "field": "overdose_zh",
+      "value": "曾有服藥過量案例（含超過 50 g）：約 10% 出現低血糖（因果關係未確定），約 32% 發生乳酸中毒。二甲雙胍可經透析清除（清除率最高達 170 mL/min），嚴重過量時血液透析有助於移除藥物。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+          "locator": "FDA DailyMed SPL (Metformin, setid 1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.progesterone.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.progesterone",
+      "field": "overdose_zh",
+      "value": "目前尚未於人體進行過量研究；如發生過量應停藥並給予症狀支持治療。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "f392c6d9-1420-4735-aa01-f434da9b31b3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f392c6d9-1420-4735-aa01-f434da9b31b3",
+          "locator": "FDA DailyMed SPL (Progesterone (oral micronized), setid f392c6d9-1420-4735-aa01-f434da9b31b3) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.estradiol.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.estradiol",
+      "field": "overdose_zh",
+      "value": "幼童急性誤服大劑量含雌激素口服避孕藥尚未見嚴重不良後果報告；過量可能引起噁心嘔吐及女性撤退性陰道出血。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b",
+          "locator": "FDA DailyMed SPL (Estradiol (oral micronized), setid 5c9a2e0f-704b-4d16-8ea3-d94f7f36ce6b) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.zolpidem.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.zolpidem",
+      "field": "overdose_zh",
+      "value": "上市後經驗顯示，單獨使用唑吡坦或併用中樞神經抑制劑過量，曾導致嗜睡至昏迷不等之意識障礙、心血管及／或呼吸抑制，甚至致死結局。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "413b6f65-101e-e2cf-0802-711d080b851b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=413b6f65-101e-e2cf-0802-711d080b851b",
+          "locator": "FDA DailyMed SPL (Zolpidem, setid 413b6f65-101e-e2cf-0802-711d080b851b) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.lorazepam.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.lorazepam",
+      "field": "overdose_zh",
+      "value": "表現為嗜睡至昏迷不等之中樞神經抑制，嚴重者可出現呼吸抑制與昏迷；併用酒精或鴉片類等其他中樞抑制劑可能致命。氟馬西尼（flumazenil）雖可逆轉鎮靜，但可能誘發戒斷反應與癲癇，長期依賴者風險尤高。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "6c5356b1-c199-49ad-bb00-fd67c6691f74",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c5356b1-c199-49ad-bb00-fd67c6691f74",
+          "locator": "FDA DailyMed SPL (Lorazepam, setid 6c5356b1-c199-49ad-bb00-fd67c6691f74) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.alprazolam.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.alprazolam",
+      "field": "overdose_zh",
+      "value": "表現為嗜睡至昏迷不等之中樞神經抑制，嚴重者可發生呼吸抑制與昏迷；併用酒精或鴉片類等其他中樞抑制劑可能致命。氟馬西尼（flumazenil）可逆轉鎮靜但有誘發戒斷性癲癇風險，長期依賴者尤須警戒。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "0cf8b567-201b-44fa-8fd3-c74023aff44f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cf8b567-201b-44fa-8fd3-c74023aff44f",
+          "locator": "FDA DailyMed SPL (Alprazolam, setid 0cf8b567-201b-44fa-8fd3-c74023aff44f) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.sertraline.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.sertraline",
+      "field": "overdose_zh",
+      "value": "曾報告癲癇發作（可能延遲出現）、意識改變／昏迷、心血管毒性（QRS／QTc 延長，高血壓較低血壓常見）及血清素症候群（併用多種促血清素藥物過量時風險更高）。早期可考慮活性碳並聯繫毒物管制中心。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52c88667-c67e-4d42-b319-afb354713b1e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52c88667-c67e-4d42-b319-afb354713b1e",
+          "locator": "FDA DailyMed SPL (Sertraline, setid 52c88667-c67e-4d42-b319-afb354713b1e) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.trazodone.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.trazodone",
+      "field": "overdose_zh",
+      "value": "曾有過量致死案例，常見於併用其他中樞神經抑制劑（如酒精、水合氯醛、苯二氮平類、巴比妥類）。單獨過量最嚴重報告包括陰莖異常勃起、呼吸停止、癲癇、心電圖變化（QT 延長）及 SIADH；無專一解毒劑，應考量多重用藥。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1f74b23d-f2eb-4c18-a583-d608b7713694",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1f74b23d-f2eb-4c18-a583-d608b7713694",
+          "locator": "FDA DailyMed SPL (Trazodone, setid 1f74b23d-f2eb-4c18-a583-d608b7713694) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.ibuprofen.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.ibuprofen",
+      "field": "monitoring_requirements_zh",
+      "value": "以最低有效劑量及最短療程使用；長期用藥時監測血壓、腎功能（血清肌酐／eGFR）、血紅素／血比容，以及消化道潰瘍出血或液體滯留徵象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "3a38add6-a114-4e18-836c-3bfc727db231",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a38add6-a114-4e18-836c-3bfc727db231",
+          "locator": "FDA DailyMed SPL (Ibuprofen, setid 3a38add6-a114-4e18-836c-3bfc727db231) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.ibuprofen.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.ibuprofen",
+      "field": "renal_considerations_zh",
+      "value": "晚期腎病應避免使用；慢性腎病、高齡、心臟衰竭或併用 RAS 阻斷劑／利尿劑患者須嚴密監測腎功能。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "3a38add6-a114-4e18-836c-3bfc727db231",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a38add6-a114-4e18-836c-3bfc727db231",
+          "locator": "FDA DailyMed SPL (Ibuprofen, setid 3a38add6-a114-4e18-836c-3bfc727db231) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.naproxen.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.naproxen",
+      "field": "monitoring_requirements_zh",
+      "value": "以最低有效劑量及最短療程使用；長期用藥時監測血壓、腎功能（CrCl／血清肌酐）、全血球計數／血紅素、肝臟酵素，以及消化道出血或水腫／心衰惡化徵象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "88a548d1-97c0-46d0-825a-75ef689d6470",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88a548d1-97c0-46d0-825a-75ef689d6470",
+          "locator": "FDA DailyMed SPL (Naproxen, setid 88a548d1-97c0-46d0-825a-75ef689d6470) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.naproxen.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.naproxen",
+      "field": "renal_considerations_zh",
+      "value": "中重度腎功能不全（CrCl <30 mL/min）不建議使用；慢性腎病或脫水患者須嚴密監測腎功能。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "88a548d1-97c0-46d0-825a-75ef689d6470",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88a548d1-97c0-46d0-825a-75ef689d6470",
+          "locator": "FDA DailyMed SPL (Naproxen, setid 88a548d1-97c0-46d0-825a-75ef689d6470) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.cyclobenzaprine.overdose_zh",
+      "op": "fill",
+      "record_id": "drug.cyclobenzaprine",
+      "field": "overdose_zh",
+      "value": "最常見為嗜睡與心搏過速；次常見震顫、激動、昏迷、共濟失調、高血壓、構音不清、意識混亂、頭暈、噁心嘔吐與幻覺；罕見但危急包括心跳驟停、胸痛、心律不整、嚴重低血壓、癲癇及抗精神病藥惡性症候群。心電圖 QRS 變寬為重要毒性指標，應聯繫毒物管制中心處置。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "locator": "FDA DailyMed SPL (Cyclobenzaprine, setid b09ca979-ab6b-441b-a66f-41ca32eae6cb) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: overdose_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.cyclobenzaprine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.cyclobenzaprine",
+      "field": "monitoring_requirements_zh",
+      "value": "僅限短期使用（通常 2–3 週）。監測過度鎮靜、抗膽鹼副作用（尿瀦留、視力模糊、口乾、意識混亂——依 Beers 準則高齡應避免）、併用促血清素藥物之血清素症候群，以及心律不整與傳導異常。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "locator": "FDA DailyMed SPL (Cyclobenzaprine, setid b09ca979-ab6b-441b-a66f-41ca32eae6cb) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.cyclobenzaprine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.cyclobenzaprine",
+      "field": "hepatic_considerations_zh",
+      "value": "輕度肝功能不全應自 5 mg 起始並緩慢調量；中重度肝功能不全不建議使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "locator": "FDA DailyMed SPL (Cyclobenzaprine, setid b09ca979-ab6b-441b-a66f-41ca32eae6cb) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.celecoxib.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.celecoxib",
+      "field": "monitoring_requirements_zh",
+      "value": "監測血壓、心血管症狀（心血管血栓風險黑框警語——冠狀動脈繞道手術圍術期疼痛禁忌使用）、腎功能、全血球計數及消化道出血徵象；用藥前篩檢磺胺類過敏史與 CYP2C9 弱代謝體質。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "locator": "FDA DailyMed SPL (Celecoxib, setid d799328f-9ea0-4b64-9667-8feaa97f150c) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.celecoxib.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.celecoxib",
+      "field": "hepatic_considerations_zh",
+      "value": "中度肝功能不全（Child-Pugh B）每日劑量應減半；重度肝功能不全（Child-Pugh C）不建議使用。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "locator": "FDA DailyMed SPL (Celecoxib, setid d799328f-9ea0-4b64-9667-8feaa97f150c) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.simvastatin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.simvastatin",
+      "field": "monitoring_requirements_zh",
+      "value": "基線及起始／調量後 4–12 週檢測空腹血脂，檢測基線肝臟酵素（並依臨床肝毒性徵象追蹤），且衛教病人若出現不明原因肌肉疼痛、壓痛或無力須立即回報（疑肌病變時檢測肌酸激酶 CK）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+          "locator": "FDA DailyMed SPL (Simvastatin, setid 8f55d5de-5a4f-4a39-8c84-c53976dd6af9) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.fluoxetine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.fluoxetine",
+      "field": "monitoring_requirements_zh",
+      "value": "嚴密監測臨床惡化、自殺傾向或異常行為改變（特別是青少年與年輕成人起始數週及調量期，屬黑框警語）；監測血清素症候群、出血徵象、高齡者低血鈉／SIADH 及 QT 延長危險因子。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "c88f33ed-6dfb-4c5e-bc01-d8e36dd97299",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c88f33ed-6dfb-4c5e-bc01-d8e36dd97299",
+          "locator": "FDA DailyMed SPL (Fluoxetine, setid c88f33ed-6dfb-4c5e-bc01-d8e36dd97299) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.diclofenac.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.diclofenac",
+      "field": "monitoring_requirements_zh",
+      "value": "以最低有效劑量及最短療程使用。監測血壓、腎功能（血清肌酐／eGFR）、肝臟轉胺酶（雙氯芬酸於 NSAIDs 中肝毒性訊號較高，長期治療應定期檢驗 AST／ALT）、全血球計數及消化道出血或心血管事件徵象。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "363764a0-e0a8-3e3f-e063-6294a90ad672",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=363764a0-e0a8-3e3f-e063-6294a90ad672",
+          "locator": "FDA DailyMed SPL (Diclofenac, setid 363764a0-e0a8-3e3f-e063-6294a90ad672) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: monitoring_requirements_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.diclofenac.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.diclofenac",
+      "field": "renal_considerations_zh",
+      "value": "除非益處大於風險否則晚期腎病避免使用；慢性腎病、心臟衰竭或併用 RAS 阻斷劑／利尿劑須嚴密監測腎功能。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "363764a0-e0a8-3e3f-e063-6294a90ad672",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=363764a0-e0a8-3e3f-e063-6294a90ad672",
+          "locator": "FDA DailyMed SPL (Diclofenac, setid 363764a0-e0a8-3e3f-e063-6294a90ad672) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: renal_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    },
+    {
+      "item_id": "package12.main65_safety_zh.diclofenac.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.diclofenac",
+      "field": "hepatic_considerations_zh",
+      "value": "長期雙氯芬酸治療起始後 4–8 週內應監測 AST／ALT，若出現肝損症狀或轉胺酶持續升高須立即停藥。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "363764a0-e0a8-3e3f-e063-6294a90ad672",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=363764a0-e0a8-3e3f-e063-6294a90ad672",
+          "locator": "FDA DailyMed SPL (Diclofenac, setid 363764a0-e0a8-3e3f-e063-6294a90ad672) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ],
+      "schema_blocker": "new_field: hepatic_considerations_zh is not yet present on any record in data/pharmacology/drugs.json (0/65) — requires registration in data/ingest/field_extensions.json and UI rendering support."
+    }
+  ]
+}

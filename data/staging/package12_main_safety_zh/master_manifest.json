@@ -1,0 +1,44 @@
+{
+  "schema_version": "p12_main65_safety_zh_manifest_v1",
+  "package_id": "package12_main_safety_zh",
+  "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "overlap_with_p12_161_new_drugs": 0,
+  "counts": {
+    "total_canonical_drugs_audited": 65,
+    "drugs_with_missing_safety_zh": 44,
+    "total_missing_safety_zh_fields_translated": 95,
+    "immediate_native_patch_drugs": 4,
+    "immediate_native_patch_items": 7,
+    "schema_extension_candidate_drugs": 43,
+    "schema_extension_candidate_items": 88
+  },
+  "field_breakdown": {
+    "immediate_native_patch_0_blocked": {
+      "warnings_zh": 1,
+      "serious_adverse_effects_zh": 3,
+      "pregnancy_lactation_zh": 3
+    },
+    "awaiting_field_extensions_json_4_keys": {
+      "overdose_zh": 10,
+      "monitoring_requirements_zh": 35,
+      "renal_considerations_zh": 22,
+      "hepatic_considerations_zh": 21
+    }
+  },
+  "deliverables": [
+    {
+      "file": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json",
+      "bytes": 6155,
+      "sha256": "057d2b590d0833d9354949a0ecd349420f3f90a352762b4374feb28a67b6e4f1"
+    },
+    {
+      "file": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_field_extension_candidates_88.json",
+      "bytes": 92268,
+      "sha256": "2b446f458f42a2689355b8342dc0b42b26847a6047ad65fe28b0ffe92f4f6fff"
+    }
+  ]
+}

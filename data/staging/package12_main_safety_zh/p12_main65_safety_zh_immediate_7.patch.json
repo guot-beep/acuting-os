@@ -1,0 +1,135 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12_main_safety_zh",
+  "batch": "immediate_schema_safety_zh_4_drugs_7_items",
+  "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "scope": "Fill all 7 missing Traditional Chinese clinical safety fields that already exist in data/pharmacology/drugs.json schema (warfarin, lisinopril, metoprolol serious_adverse_effects_zh & pregnancy_lactation_zh; losartan warnings_zh), faithfully mirroring canonical DailyMed *_en text.",
+  "items": [
+    {
+      "item_id": "package12.main65_safety_zh.warfarin.serious_adverse_effects_zh",
+      "op": "fill",
+      "record_id": "drug.warfarin",
+      "field": "serious_adverse_effects_zh",
+      "value": [
+        "致命性出血",
+        "華法林誘發性皮膚壞死",
+        "紫趾症候群（膽固醇微栓塞）",
+        "重大顱內出血或消化道出血"
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "locator": "FDA DailyMed SPL (Warfarin, setid 541c9a70-adaf-4ef3-94ba-ad4e70dfa057) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_safety_zh.warfarin.pregnancy_lactation_zh",
+      "op": "fill",
+      "record_id": "drug.warfarin",
+      "field": "pregnancy_lactation_zh",
+      "value": "懷孕期間禁忌使用（具致畸胎性，可導致胎兒華法林症候群、鼻骨發育不全及中樞神經系統異常）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "locator": "FDA DailyMed SPL (Warfarin, setid 541c9a70-adaf-4ef3-94ba-ad4e70dfa057) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_safety_zh.lisinopril.serious_adverse_effects_zh",
+      "op": "fill",
+      "record_id": "drug.lisinopril",
+      "field": "serious_adverse_effects_zh",
+      "value": [
+        "血管性水腫（頭頸部腫脹，可能危及氣道暢通）",
+        "雙側腎動脈狹窄患者發生急性腎衰竭",
+        "嚴重高血鉀症",
+        "胎兒損傷或死亡"
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "FDA DailyMed SPL (Lisinopril, setid ab561d21-7466-4d8b-8d06-291c1d4d82ff) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_safety_zh.lisinopril.pregnancy_lactation_zh",
+      "op": "fill",
+      "record_id": "drug.lisinopril",
+      "field": "pregnancy_lactation_zh",
+      "value": "具有胎兒毒性黑框警語（懷孕第二、三孕期舊分級為 D 級）；一旦發現懷孕應立即停藥。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "FDA DailyMed SPL (Lisinopril, setid ab561d21-7466-4d8b-8d06-291c1d4d82ff) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_safety_zh.metoprolol.serious_adverse_effects_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "serious_adverse_effects_zh",
+      "value": [
+        "嚴重心搏過緩",
+        "房室傳導阻滯",
+        "失代償性心臟衰竭惡化",
+        "易感族群發生支氣管痙攣"
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "FDA DailyMed SPL (Metoprolol, setid 151079c5-6360-45ed-8118-885543d6a4ad) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_safety_zh.metoprolol.pregnancy_lactation_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "pregnancy_lactation_zh",
+      "value": "舊懷孕分級為 C 級；接近足月使用可能引起胎兒心搏過緩與低血糖。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "FDA DailyMed SPL (Metoprolol, setid 151079c5-6360-45ed-8118-885543d6a4ad) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_safety_zh.losartan.warnings_zh",
+      "op": "fill",
+      "record_id": "drug.losartan",
+      "field": "warnings_zh",
+      "value": [
+        "胎兒毒性（懷孕期間須停用）",
+        "血容積或鈉鹽耗竭患者易發生低血壓",
+        "腎功能受損惡化風險",
+        "高血鉀症"
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "9501dfaa-c8cf-46d6-8bec-936c4fd8fe03",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9501dfaa-c8cf-46d6-8bec-936c4fd8fe03",
+          "locator": "FDA DailyMed SPL (Losartan, setid 9501dfaa-c8cf-46d6-8bec-936c4fd8fe03) — faithful Traditional Chinese translation of canonical *_en safety field on origin/main"
+        }
+      ]
+    }
+  ]
+}
