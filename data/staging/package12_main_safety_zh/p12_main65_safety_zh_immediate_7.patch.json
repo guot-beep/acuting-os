@@ -14,7 +14,7 @@
       "value": [
         "致命性出血",
         "華法林誘發性皮膚壞死",
-        "紫趾症候群（膽固醇微栓塞）",
+        "紫趾症候群",
         "重大顱內出血或消化道出血"
       ],
       "sources": [
@@ -47,7 +47,7 @@
       "record_id": "drug.lisinopril",
       "field": "serious_adverse_effects_zh",
       "value": [
-        "血管性水腫（頭頸部腫脹，可能危及氣道暢通）",
+        "血管性水腫（頭頸部／危及氣道暢通）",
         "雙側腎動脈狹窄患者發生急性腎衰竭",
         "嚴重高血鉀症",
         "胎兒損傷或死亡"
@@ -66,7 +66,7 @@
       "op": "fill",
       "record_id": "drug.lisinopril",
       "field": "pregnancy_lactation_zh",
-      "value": "具有胎兒毒性黑框警語（懷孕第二、三孕期舊分級為 D 級）；一旦發現懷孕應立即停藥。",
+      "value": "胎兒毒性黑框警語（第二、三孕期為 D 級）。一旦發現懷孕應立即停藥。",
       "sources": [
         {
           "type": "dailymed",
@@ -83,9 +83,9 @@
       "field": "serious_adverse_effects_zh",
       "value": [
         "嚴重心搏過緩",
-        "房室傳導阻滯",
-        "失代償性心臟衰竭惡化",
-        "易感族群發生支氣管痙攣"
+        "心臟傳導阻滯",
+        "失代償性心臟衰竭",
+        "易感患者發生支氣管痙攣"
       ],
       "sources": [
         {
@@ -101,7 +101,7 @@
       "op": "fill",
       "record_id": "drug.metoprolol",
       "field": "pregnancy_lactation_zh",
-      "value": "舊懷孕分級為 C 級；接近足月使用可能引起胎兒心搏過緩與低血糖。",
+      "value": "懷孕分級 C 級；接近足月使用可能引起胎兒心搏過緩與低血糖。",
       "sources": [
         {
           "type": "dailymed",
@@ -117,9 +117,9 @@
       "record_id": "drug.losartan",
       "field": "warnings_zh",
       "value": [
-        "胎兒毒性（懷孕期間須停用）",
-        "血容積或鈉鹽耗竭患者易發生低血壓",
-        "腎功能受損惡化風險",
+        "胎兒毒性",
+        "血容積或鈉鹽耗竭患者發生低血壓",
+        "腎功能受損",
         "高血鉀症"
       ],
       "sources": [

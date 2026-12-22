@@ -52,7 +52,7 @@
       "op": "fill",
       "record_id": "drug.lisinopril",
       "field": "monitoring_requirements_zh",
-      "value": "用藥前與治療期間須定期監測腎功能（尿素氮 BUN／血清肌酐）及血清鉀濃度。",
+      "value": "基線與定期監測腎功能（尿素氮 BUN／肌酐）及血清鉀濃度。",
       "sources": [
         {
           "type": "dailymed",
@@ -68,7 +68,7 @@
       "op": "fill",
       "record_id": "drug.lisinopril",
       "field": "renal_considerations_zh",
-      "value": "腎功能不全（eGFR < 30 mL/min）須調降劑量；持續監測血清肌酐與血鉀。",
+      "value": "腎功能不全（eGFR < 30 mL/min）須調降劑量；監測血清肌酐與血鉀。",
       "sources": [
         {
           "type": "dailymed",
@@ -84,7 +84,7 @@
       "op": "fill",
       "record_id": "drug.metoprolol",
       "field": "monitoring_requirements_zh",
-      "value": "劑量調整期間應監測血壓、心率及心電圖（ECG）。",
+      "value": "劑量調整期間監測血壓、心率及心電圖（ECG）。",
       "sources": [
         {
           "type": "dailymed",
@@ -100,7 +100,7 @@
       "op": "fill",
       "record_id": "drug.metoprolol",
       "field": "renal_considerations_zh",
-      "value": "腎功能不全一般無須大幅調整劑量。",
+      "value": "腎功能不全無須大幅調整劑量。",
       "sources": [
         {
           "type": "dailymed",
@@ -116,7 +116,7 @@
       "op": "fill",
       "record_id": "drug.metoprolol",
       "field": "hepatic_considerations_zh",
-      "value": "嚴重肝功能不全因 CYP2D6 清除率下降，應考慮以較低起始劑量開始。",
+      "value": "嚴重肝功能不全因 CYP2D6 清除率下降，考慮以較低起始劑量開始。",
       "sources": [
         {
           "type": "dailymed",
@@ -228,7 +228,7 @@
       "op": "fill",
       "record_id": "drug.dabigatran",
       "field": "monitoring_requirements_zh",
-      "value": "不需常規凝血功能監測（與華法林不同，INR 不敏感且不可用來調整劑量；aPTT／ECT／dTT 僅供定性或特殊情境參考）。起始前及懷疑腎功能變化時須評估 CrCl，確認膠囊整粒吞服（不可打開）並監測出血。",
+      "value": "不需常規凝血功能監測（與華法林不同，INR 不敏感且不可用來引導給藥；aPTT／ECT／dTT 僅供定性或專門檢測使用）。起始前及懷疑臨床腎功能下降時定期評估 CrCl；確認膠囊整粒吞服並監測出血。",
       "sources": [
         {
           "type": "dailymed",
@@ -324,7 +324,7 @@
       "op": "fill",
       "record_id": "drug.ticagrelor",
       "field": "monitoring_requirements_zh",
-      "value": "不需常規凝血功能監測（非 INR）。須確認併用阿斯匹靈維持劑量不超過每日 75–100 mg，監測出血、呼吸困難與心搏過緩心律不整，併用毛地黃（digoxin）時追蹤血中濃度，選擇性手術前盡可能提前停藥 5 天。",
+      "value": "不需常規凝血功能監測（非 INR）。確認併用阿斯匹靈維持劑量維持於每日 75–100 mg，監測出血、呼吸困難與心搏過緩心律不整，併用毛地黃（digoxin）時監測血中濃度，選擇性手術前盡可能提前停藥 5 天。",
       "sources": [
         {
           "type": "dailymed",
@@ -436,7 +436,7 @@
       "op": "fill",
       "record_id": "drug.acetaminophen",
       "field": "overdose_zh",
-      "value": "過量警語：一旦懷疑服藥過量，應立即就醫或聯繫毒物管制中心（美國 1-800-222-1222）。即使尚未出現任何明顯不適症狀，成人與兒童均須立刻取得緊急醫療處置。",
+      "value": "過量警語：一旦發生過量，應立即尋求醫療協助或聯繫毒物管制中心（1-800-222-1222）。即使未見明顯徵象或症狀，成人與兒童均須迅速接受醫療處置。",
       "sources": [
         {
           "type": "dailymed",
@@ -452,7 +452,7 @@
       "op": "fill",
       "record_id": "drug.acetaminophen",
       "field": "monitoring_requirements_zh",
-      "value": "核對過去 24 小時內所有單方與複方非處方／處方藥品之總乙醯胺酚攝取量（切勿超過標示成人每日上限——常見為 3,000–4,000 mg／日，肝功能受損或長期飲酒者上限更低）；肝病或疑似過量時監測 AST／ALT 與膽紅素。",
+      "value": "核對過去 24 小時內所有單方與複方非處方／處方藥品之總乙醯胺酚攝取量（切勿超過標示成人每日上限——常見為 3,000–4,000 mg／日，肝功能受損或長期飲酒者上限更低）；肝病或疑似過量患者監測 AST／ALT 與膽紅素。",
       "sources": [
         {
           "type": "dailymed",
@@ -468,7 +468,7 @@
       "op": "fill",
       "record_id": "drug.acetaminophen",
       "field": "hepatic_considerations_zh",
-      "value": "重度肝功能不全或活動性嚴重肝病具較高肝毒性風險；應降低每日最高劑量或先與處方醫師確認。",
+      "value": "重度肝功能不全或活動性嚴重肝病具較高肝毒性風險；應降低每日最高劑量或諮詢處方醫師。",
       "sources": [
         {
           "type": "dailymed",
@@ -484,7 +484,7 @@
       "op": "fill",
       "record_id": "drug.phenytoin",
       "field": "monitoring_requirements_zh",
-      "value": "監測血清總苯妥英濃度（10–20 mcg/mL）與游離濃度（1–2 mcg/mL）、肝功能（LFTs）、全血球計數（CBC）、靜脈給藥期間心電圖，以及口腔與牙齦增生狀況。",
+      "value": "監測血清總苯妥英濃度（10–20 mcg/mL）與游離濃度（1–2 mcg/mL）、肝功能（LFTs）、全血球計數（CBC）、靜脈給藥期間心電圖，以及口腔衛生與牙齦狀況。",
       "sources": [
         {
           "type": "dailymed",
@@ -500,7 +500,7 @@
       "op": "fill",
       "record_id": "drug.phenytoin",
       "field": "renal_considerations_zh",
-      "value": "尿毒症患者未結合游離態苯妥英比例升高；須改以游離苯妥英血中濃度監測。",
+      "value": "尿毒症患者未結合游離態苯妥英比例升高；監測游離苯妥英血中濃度。",
       "sources": [
         {
           "type": "dailymed",
@@ -516,7 +516,7 @@
       "op": "fill",
       "record_id": "drug.phenytoin",
       "field": "hepatic_considerations_zh",
-      "value": "肝病患者飽和型肝臟清除率下降；須監測游離治療血中濃度。",
+      "value": "肝病患者飽和型肝臟清除率下降；監測游離治療血中濃度。",
       "sources": [
         {
           "type": "dailymed",
@@ -532,7 +532,7 @@
       "op": "fill",
       "record_id": "drug.carbamazepine",
       "field": "monitoring_requirements_zh",
-      "value": "監測基線與定期全血球計數（CBC 含血小板）、肝功能（LFTs）、血鈉、亞裔高風險族群 HLA-B*1502 基因篩檢，以及治療血中濃度（4–12 mcg/mL）。",
+      "value": "監測基線全血球計數（CBC）與血小板計數、肝功能（LFTs）、血鈉、HLA-B*1502 狀態，以及治療血中濃度（4–12 mcg/mL）。",
       "sources": [
         {
           "type": "dailymed",
@@ -548,7 +548,7 @@
       "op": "fill",
       "record_id": "drug.carbamazepine",
       "field": "renal_considerations_zh",
-      "value": "監測腎功能與血清鈉濃度（抗利尿激素不適當分泌風險）；清除率可能改變。",
+      "value": "監測腎功能與血鈉；清除率可能改變。",
       "sources": [
         {
           "type": "dailymed",
@@ -692,7 +692,7 @@
       "op": "fill",
       "record_id": "drug.disulfiram",
       "field": "renal_considerations_zh",
-      "value": "腎衰竭患者須謹慎使用；仿單無特定調量標準。",
+      "value": "腎衰竭患者須謹慎使用；未提供特定劑量調整標準。",
       "sources": [
         {
           "type": "dailymed",
@@ -708,7 +708,7 @@
       "op": "fill",
       "record_id": "drug.disulfiram",
       "field": "hepatic_considerations_zh",
-      "value": "重度肝功能不全或基線活動性肝炎禁忌使用；須定期監測肝功能。",
+      "value": "重度肝功能不全或基線活動性肝炎禁忌使用；監測肝功能。",
       "sources": [
         {
           "type": "dailymed",
@@ -772,7 +772,7 @@
       "op": "fill",
       "record_id": "drug.albuterol",
       "field": "renal_considerations_zh",
-      "value": "一般無須調量；嚴重腎功能不全時注意臨床監測。",
+      "value": "無須調整劑量；嚴重腎功能不全時注意監測。",
       "sources": [
         {
           "type": "dailymed",
@@ -788,7 +788,7 @@
       "op": "fill",
       "record_id": "drug.albuterol",
       "field": "hepatic_considerations_zh",
-      "value": "仿單無特定肝功能調量建議。",
+      "value": "未報告特定劑量調整建議。",
       "sources": [
         {
           "type": "dailymed",
@@ -836,7 +836,7 @@
       "op": "fill",
       "record_id": "drug.atropine",
       "field": "hepatic_considerations_zh",
-      "value": "仿單無特定肝功能調量指引。",
+      "value": "未報告特定劑量調整指引。",
       "sources": [
         {
           "type": "dailymed",
@@ -852,7 +852,7 @@
       "op": "fill",
       "record_id": "drug.prazosin",
       "field": "monitoring_requirements_zh",
-      "value": "監測坐姿與站姿血壓，尤其於首次服藥及調升劑量後防範首劑暈厥與姿態性低血壓。",
+      "value": "監測坐姿與站姿血壓，尤其於首次給藥及調升劑量後。",
       "sources": [
         {
           "type": "dailymed",
@@ -868,7 +868,7 @@
       "op": "fill",
       "record_id": "drug.prazosin",
       "field": "renal_considerations_zh",
-      "value": "腎功能不全對藥物敏感度提高，應自最低劑量起始。",
+      "value": "腎功能不全因敏感度提高，應自最低劑量起始。",
       "sources": [
         {
           "type": "dailymed",
@@ -900,7 +900,7 @@
       "op": "fill",
       "record_id": "drug.propranolol",
       "field": "monitoring_requirements_zh",
-      "value": "監測心率、血壓、心電圖、糖尿病患者血糖（注意低血糖警訊被遮蔽）及呼吸狀態。",
+      "value": "監測心率、血壓、心電圖、糖尿病患者之血糖及呼吸狀態。",
       "sources": [
         {
           "type": "dailymed",
@@ -948,7 +948,7 @@
       "op": "fill",
       "record_id": "drug.clonidine",
       "field": "monitoring_requirements_zh",
-      "value": "監測血壓、心率、鎮靜程度及突然停藥後之反彈性高血壓徵象。",
+      "value": "監測血壓、心率、鎮靜程度及反彈性高血壓徵象。",
       "sources": [
         {
           "type": "dailymed",
@@ -980,7 +980,7 @@
       "op": "fill",
       "record_id": "drug.clonidine",
       "field": "hepatic_considerations_zh",
-      "value": "仿單無特定肝功能調量建議；依臨床反應監測。",
+      "value": "未提供特定劑量調整建議；監測臨床反應。",
       "sources": [
         {
           "type": "dailymed",
@@ -996,7 +996,7 @@
       "op": "fill",
       "record_id": "drug.gabapentin",
       "field": "monitoring_requirements_zh",
-      "value": "監測腎功能（CrCl）、鎮靜、頭暈、周邊水腫，以及併用鴉片類或中樞抑制劑時之呼吸狀態。",
+      "value": "監測腎功能（CrCl）、鎮靜、頭暈、周邊水腫，以及併用鴉片類藥物時之呼吸狀態。",
       "sources": [
         {
           "type": "dailymed",
@@ -1044,7 +1044,7 @@
       "op": "fill",
       "record_id": "drug.carbidopa_levodopa",
       "field": "monitoring_requirements_zh",
-      "value": "監測運動功能、異動症、血壓、精神意識狀態／妄想幻覺，以及定期皮膚檢查篩檢黑色素瘤。",
+      "value": "監測運動功能、異動症、血壓、精神狀態／精神病症狀，以及針對黑色素瘤之皮膚檢查。",
       "sources": [
         {
           "type": "dailymed",
@@ -1060,7 +1060,7 @@
       "op": "fill",
       "record_id": "drug.carbidopa_levodopa",
       "field": "renal_considerations_zh",
-      "value": "無特定調量建議；須監測不良反應是否增強。",
+      "value": "未提供特定劑量調整建議；監測不良反應是否增強。",
       "sources": [
         {
           "type": "dailymed",
@@ -1092,7 +1092,7 @@
       "op": "fill",
       "record_id": "drug.metformin",
       "field": "overdose_zh",
-      "value": "曾有服藥過量案例（含超過 50 g）：約 10% 出現低血糖（因果關係未確定），約 32% 發生乳酸中毒。二甲雙胍可經透析清除（清除率最高達 170 mL/min），嚴重過量時血液透析有助於移除藥物。",
+      "value": "曾有服藥過量案例（含超過 50 g）；約 10% 案例出現低血糖（因果關係未確定）；約 32% 過量案例報告乳酸中毒。二甲雙胍可經透析清除（清除率最高達 170 mL/min）；血液透析可能有助於移除藥物。",
       "sources": [
         {
           "type": "dailymed",
@@ -1204,7 +1204,7 @@
       "op": "fill",
       "record_id": "drug.trazodone",
       "field": "overdose_zh",
-      "value": "曾有過量致死案例，常見於併用其他中樞神經抑制劑（如酒精、水合氯醛、苯二氮平類、巴比妥類）。單獨過量最嚴重報告包括陰莖異常勃起、呼吸停止、癲癇、心電圖變化（QT 延長）及 SIADH；無專一解毒劑，應考量多重用藥。",
+      "value": "曾有過量致死案例，常見於併用其他中樞神經抑制劑（酒精、水合氯醛、地西泮 diazepam、阿莫巴比妥 amobarbital、氯氮卓 chlordiazepoxide、甲丙氨酯 meprobamate）。單獨過量最嚴重報告反應包括陰莖異常勃起、呼吸停止、癲癇、心電圖變化（QT 延長）及 SIADH；無專一解毒劑，應考量多重用藥。",
       "sources": [
         {
           "type": "dailymed",

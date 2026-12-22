@@ -1,5 +1,5 @@
 {
-  "schema_version": "p12_main65_safety_zh_manifest_v1",
+  "schema_version": "p12_main65_safety_zh_manifest_v2",
   "package_id": "package12_main_safety_zh",
   "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
   "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
@@ -7,6 +7,29 @@
   "review_status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "overlap_with_p12_161_new_drugs": 0,
+  "en_zh_verbatim_fidelity_audit": {
+    "audited_pairs": 95,
+    "added_claims_or_glosses_purged_in_r3": 21,
+    "policy": "Strict verbatim fidelity to canonical *_en strings on origin/main; zero added clinical claims, mechanism glosses, or unstated bounds."
+  },
+  "reconciliation_254_vs_95_missing_zh_cells_on_main_65_drugs": {
+    "total_missing_zh_cells_on_main_65": 254,
+    "safety_fields_translated_here": 95,
+    "safety_immediate_existing_schema_0_blocked": 7,
+    "safety_awaiting_field_extensions_json_4_keys": 88,
+    "non_safety_fields_intentionally_excluded_from_safety_patch": 159,
+    "non_safety_breakdown": {
+      "brand_names_zh": 59,
+      "suffix_zh": 23,
+      "mnemonic_zh": 19,
+      "board_high_yield_zh": 15,
+      "classic_association_zh": 14,
+      "subclass_zh": 14,
+      "pharmacodynamics_summary_zh": 13,
+      "exam_trap_zh": 2
+    },
+    "arithmetic_check": "7 + 88 = 95 safety; 95 + 159 = 254 total missing _zh cells on origin/main (exact reconciliation)."
+  },
   "counts": {
     "total_canonical_drugs_audited": 65,
     "drugs_with_missing_safety_zh": 44,
@@ -32,13 +55,13 @@
   "deliverables": [
     {
       "file": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json",
-      "bytes": 6155,
-      "sha256": "057d2b590d0833d9354949a0ecd349420f3f90a352762b4374feb28a67b6e4f1"
+      "bytes": 6044,
+      "sha256": "47ea73079e7b57d53137feba4ae5722b671fbb88c89f58aaead417f241205763"
     },
     {
       "file": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_field_extension_candidates_88.json",
-      "bytes": 92268,
-      "sha256": "2b446f458f42a2689355b8342dc0b42b26847a6047ad65fe28b0ffe92f4f6fff"
+      "bytes": 92060,
+      "sha256": "1a1c47a4d7870a115d027963297fdc186b3992c555edcaf9abb4a94c9ae8b92b"
     }
   ]
 }
