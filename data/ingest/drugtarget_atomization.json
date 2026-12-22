@@ -1,0 +1,511 @@
+{
+  "contract": "acuting-drugtarget-atomization-v1",
+  "decision": "Ting 2026-12-21 核准甲方案:drugtarget 原子化(一個 id 一個分子標的,一味藥引用多個)。這是架構核准,不是醫學內容核准;拆出來的記錄與 161 張新藥卡一律維持 draft,仍要 SOL 與臨床安全。",
+  "rules": [
+    "drugtarget = 藥物直接結合或抑制的分子(受體、酵素、通道、轉運體、配體)。解剖位置不算不同標的(周邊 H1 與中樞 H1 是同一個受體)。",
+    "作用機轉寫在 mechanism_en/zh;藥物分類寫在 drugclass_id;生理系統寫在 drugsystem_ids。這三種都不准當成 drugtarget。",
+    "藥物卡:drugtarget_ids = 全部原子標的;drugtarget_id = 主要標的(舊欄位,向後相容),一定要在 drugtarget_ids 裡。",
+    "沒有單一分子標的的藥:drugtarget_id = null、drugtarget_ids = [],原因寫 target_note_en/zh(沿用 drug.mannitol 的做法)。",
+    "舊 id 不刪掉對照:寫在 legacy_ids(標的記錄)與本檔 legacy_map;用舊 id 查詢會解析成對應的原子標的。"
+  ],
+  "sources": [
+    {
+      "ref": "65956856",
+      "branch": "antigravity/p12-b123-native-and-taxonomy-delta-20261221",
+      "files": [
+        "package12/p12_b123_taxonomy_delta_part1.patch.json",
+        "package12/p12_b123_taxonomy_delta_part2.patch.json",
+        "package12/p12_b123_taxonomy_delta_part3.patch.json",
+        "package12/p12_batch1_25_drugs.patch.json",
+        "package12/p12_batch2_25_drugs.patch.json",
+        "package12/p12_batch3_28_drugs.patch.json"
+      ]
+    },
+    {
+      "ref": "e19b7a43",
+      "branch": "antigravity/p12-taxonomy-reconciliation-20261217",
+      "files": [
+        "package12_taxonomy_reconciliation/p12_b5_b6_taxonomy_reconciled.patch.json"
+      ]
+    },
+    {
+      "ref": "f37061d4",
+      "branch": "antigravity/p12-pharmacology-batch4-20261216",
+      "files": [
+        "package12_batch4/p12_batch4_28_drugs.patch.json"
+      ]
+    },
+    {
+      "ref": "def127bb",
+      "branch": "antigravity/p12-pharmacology-batch5-20261216",
+      "files": [
+        "package12_batch5/p12_batch5_28_drugs.patch.json"
+      ]
+    },
+    {
+      "ref": "6790070f",
+      "branch": "antigravity/p12-pharmacology-batch6-20261216",
+      "files": [
+        "package12_batch6/p12_batch6_27_drugs.patch.json"
+      ]
+    }
+  ],
+  "new_targets": {
+    "drugtarget.serotonin_1b_receptor": {
+      "name_en": "Serotonin 5-HT1B receptor",
+      "name_zh": "血清素 5-HT1B 受體"
+    },
+    "drugtarget.serotonin_1d_receptor": {
+      "name_en": "Serotonin 5-HT1D receptor",
+      "name_zh": "血清素 5-HT1D 受體"
+    },
+    "drugtarget.histamine_h1_receptor": {
+      "name_en": "Histamine H1 receptor",
+      "name_zh": "組織胺 H1 受體"
+    },
+    "drugtarget.dopamine_transporter": {
+      "name_en": "Dopamine transporter (DAT)",
+      "name_zh": "多巴胺轉運體（DAT）"
+    },
+    "drugtarget.vmat2": {
+      "name_en": "Vesicular monoamine transporter 2 (VMAT2)",
+      "name_zh": "囊泡單胺轉運體 2（VMAT2）"
+    },
+    "drugtarget.gip_receptor": {
+      "name_en": "Glucose-dependent insulinotropic polypeptide (GIP) receptor",
+      "name_zh": "葡萄糖依賴性促胰島素多肽（GIP）受體"
+    },
+    "drugtarget.neprilysin": {
+      "name_en": "Neprilysin (NEP)",
+      "name_zh": "腦啡肽酶（NEP）"
+    },
+    "drugtarget.beta_lactamase": {
+      "name_en": "Bacterial beta-lactamase",
+      "name_zh": "細菌乙內醯胺酶"
+    },
+    "drugtarget.bacterial_dhps": {
+      "name_en": "Bacterial dihydropteroate synthase (DHPS)",
+      "name_zh": "細菌二氫蝶酸合成酶（DHPS）"
+    },
+    "drugtarget.bacterial_dhfr": {
+      "name_en": "Bacterial dihydrofolate reductase",
+      "name_zh": "細菌二氫葉酸還原酶"
+    },
+    "drugtarget.aicar_transformylase": {
+      "name_en": "AICAR transformylase",
+      "name_zh": "AICAR 轉甲醯基酶"
+    },
+    "drugtarget.bacterial_dna_gyrase": {
+      "name_en": "Bacterial DNA gyrase (topoisomerase II)",
+      "name_zh": "細菌 DNA 旋轉酶（第二型拓撲異構酶）"
+    },
+    "drugtarget.bacterial_topoisomerase_iv": {
+      "name_en": "Bacterial topoisomerase IV",
+      "name_zh": "細菌拓撲異構酶 IV"
+    },
+    "drugtarget.calcineurin": {
+      "name_en": "Calcineurin",
+      "name_zh": "鈣調神經磷酸酶"
+    },
+    "drugtarget.fkbp12": {
+      "name_en": "FK506-binding protein 12 (FKBP-12)",
+      "name_zh": "FK506 結合蛋白 12（FKBP-12）"
+    },
+    "drugtarget.gaba_transaminase": {
+      "name_en": "GABA transaminase (GABA-T)",
+      "name_zh": "GABA 轉胺酶（GABA-T）"
+    },
+    "drugtarget.gaba_a_receptor": {
+      "name_en": "GABA-A receptor (non-benzodiazepine site)",
+      "name_zh": "GABA-A 受體（非苯二氮平位點）"
+    },
+    "drugtarget.ampa_receptor": {
+      "name_en": "AMPA glutamate receptor",
+      "name_zh": "AMPA 麩胺酸受體"
+    },
+    "drugtarget.kainate_receptor": {
+      "name_en": "Kainate glutamate receptor",
+      "name_zh": "紅藻胺酸麩胺酸受體"
+    },
+    "drugtarget.inositol_monophosphatase": {
+      "name_en": "Inositol monophosphatase (IMPase)",
+      "name_zh": "肌醇單磷酸酶（IMPase）"
+    },
+    "drugtarget.gsk3_beta": {
+      "name_en": "Glycogen synthase kinase-3 beta (GSK-3β)",
+      "name_zh": "肝醣合成酶激酶-3β（GSK-3β）"
+    },
+    "drugtarget.gaba_b_receptor": {
+      "name_en": "GABA-B receptor",
+      "name_zh": "GABA-B 受體"
+    }
+  },
+  "renamed_in_place": {
+    "drugtarget.dhfr": {
+      "name_en": "Dihydrofolate reductase (DHFR), human",
+      "name_zh": "二氫葉酸還原酶（DHFR），人體",
+      "reason": "原名同時寫了 DHFR 與 AICAR 轉甲醯基酶;拆出後這個 id 只指 DHFR"
+    },
+    "drugtarget.dopamine_d2_receptor": {
+      "name_en": "Dopamine D2 receptor",
+      "name_zh": "多巴胺 D2 受體",
+      "reason": "拿掉部位括號(GI & CTZ):haloperidol 與非典型抗精神病藥也用這個 id"
+    },
+    "drugtarget.osteoclast_fpps": {
+      "name_en": "Farnesyl pyrophosphate synthase (FPPS), osteoclast",
+      "name_zh": "法尼基焦磷酸合成酶（FPPS），破骨細胞",
+      "reason": "兩份分類法各給一個 id,留這個;另一個成為別名"
+    },
+    "drugclass.cns_stimulants": {
+      "name_en": "CNS Stimulants (ADHD / Narcolepsy)",
+      "name_zh": "中樞神經興奮劑（ADHD／猝睡症）",
+      "reason": "交件 A2 manifest 建議:原名只寫安非他命類,但 methylphenidate 也引用它"
+    },
+    "drugclass.bisphosphonates": {
+      "name_en": "Bisphosphonates",
+      "name_zh": "雙磷酸鹽類",
+      "reason": "交件 A2 manifest 建議:原名限口服,窄於 id"
+    }
+  },
+  "legacy_map": {
+    "drugtarget.alpha1_beta_adrenergic": {
+      "kind": "split",
+      "primary": "drugtarget.beta1_adrenergic",
+      "targets": [
+        "drugtarget.beta1_adrenergic",
+        "drugtarget.beta2_adrenergic",
+        "drugtarget.alpha1_adrenergic"
+      ]
+    },
+    "drugtarget.alpha2_5ht2_5ht3_h1": {
+      "kind": "split",
+      "primary": "drugtarget.alpha2_adrenergic",
+      "targets": [
+        "drugtarget.alpha2_adrenergic",
+        "drugtarget.serotonin_2a_receptor",
+        "drugtarget.serotonin_3_receptor",
+        "drugtarget.histamine_h1_receptor"
+      ]
+    },
+    "drugtarget.bacterial_folate_synthesis": {
+      "kind": "split",
+      "primary": "drugtarget.bacterial_dhps",
+      "targets": [
+        "drugtarget.bacterial_dhps",
+        "drugtarget.bacterial_dhfr"
+      ]
+    },
+    "drugtarget.calcineurin_fkbp12": {
+      "kind": "split",
+      "primary": "drugtarget.calcineurin",
+      "targets": [
+        "drugtarget.calcineurin",
+        "drugtarget.fkbp12"
+      ]
+    },
+    "drugtarget.dat_net": {
+      "kind": "split",
+      "primary": "drugtarget.dopamine_transporter",
+      "targets": [
+        "drugtarget.dopamine_transporter",
+        "drugtarget.norepinephrine_transporter"
+      ]
+    },
+    "drugtarget.dat_net_vmat2": {
+      "kind": "split",
+      "primary": "drugtarget.dopamine_transporter",
+      "targets": [
+        "drugtarget.dopamine_transporter",
+        "drugtarget.norepinephrine_transporter",
+        "drugtarget.vmat2"
+      ]
+    },
+    "drugtarget.dhfr": {
+      "kind": "split",
+      "primary": "drugtarget.dhfr",
+      "targets": [
+        "drugtarget.dhfr",
+        "drugtarget.aicar_transformylase"
+      ]
+    },
+    "drugtarget.dna_gyrase_topo_iv": {
+      "kind": "split",
+      "primary": "drugtarget.bacterial_dna_gyrase",
+      "targets": [
+        "drugtarget.bacterial_dna_gyrase",
+        "drugtarget.bacterial_topoisomerase_iv"
+      ]
+    },
+    "drugtarget.dopamine_d2_5ht2a": {
+      "kind": "split",
+      "primary": "drugtarget.dopamine_d2_receptor",
+      "targets": [
+        "drugtarget.dopamine_d2_receptor",
+        "drugtarget.serotonin_2a_receptor"
+      ]
+    },
+    "drugtarget.gip_glp1_receptors": {
+      "kind": "split",
+      "primary": "drugtarget.gip_receptor",
+      "targets": [
+        "drugtarget.gip_receptor",
+        "drugtarget.glp1_receptor"
+      ]
+    },
+    "drugtarget.histamine_h1_muscarinic": {
+      "kind": "split",
+      "primary": "drugtarget.histamine_h1_receptor",
+      "targets": [
+        "drugtarget.histamine_h1_receptor",
+        "drugtarget.muscarinic_receptors"
+      ]
+    },
+    "drugtarget.inositol_gsk3b_signaling": {
+      "kind": "split",
+      "primary": "drugtarget.inositol_monophosphatase",
+      "targets": [
+        "drugtarget.inositol_monophosphatase",
+        "drugtarget.gsk3_beta"
+      ]
+    },
+    "drugtarget.mu_opioid_and_sert_net": {
+      "kind": "split",
+      "primary": "drugtarget.mu_opioid_receptor",
+      "targets": [
+        "drugtarget.mu_opioid_receptor",
+        "drugtarget.serotonin_transporter",
+        "drugtarget.norepinephrine_transporter"
+      ]
+    },
+    "drugtarget.multi_gaba_na_ca_valproate": {
+      "kind": "split",
+      "primary": "drugtarget.gaba_transaminase",
+      "targets": [
+        "drugtarget.gaba_transaminase",
+        "drugtarget.voltage_gated_sodium_channels",
+        "drugtarget.t_type_calcium_channels"
+      ]
+    },
+    "drugtarget.multi_na_gaba_ca_anhydrase": {
+      "kind": "split",
+      "primary": "drugtarget.voltage_gated_sodium_channels",
+      "targets": [
+        "drugtarget.voltage_gated_sodium_channels",
+        "drugtarget.gaba_a_receptor",
+        "drugtarget.ampa_receptor",
+        "drugtarget.kainate_receptor",
+        "drugtarget.carbonic_anhydrase"
+      ]
+    },
+    "drugtarget.neprilysin_at1": {
+      "kind": "split",
+      "primary": "drugtarget.neprilysin",
+      "targets": [
+        "drugtarget.neprilysin",
+        "drugtarget.at1_receptor"
+      ]
+    },
+    "drugtarget.penicillin_binding_proteins_beta_lactamase": {
+      "kind": "split",
+      "primary": "drugtarget.penicillin_binding_proteins",
+      "targets": [
+        "drugtarget.penicillin_binding_proteins",
+        "drugtarget.beta_lactamase"
+      ]
+    },
+    "drugtarget.sert_net": {
+      "kind": "split",
+      "primary": "drugtarget.serotonin_transporter",
+      "targets": [
+        "drugtarget.serotonin_transporter",
+        "drugtarget.norepinephrine_transporter"
+      ]
+    },
+    "drugtarget.serotonin_1b_1d_receptor": {
+      "kind": "split",
+      "primary": "drugtarget.serotonin_1b_receptor",
+      "targets": [
+        "drugtarget.serotonin_1b_receptor",
+        "drugtarget.serotonin_1d_receptor"
+      ]
+    },
+    "drugtarget.serotonin_5ht1b_1d": {
+      "kind": "split",
+      "primary": "drugtarget.serotonin_1b_receptor",
+      "targets": [
+        "drugtarget.serotonin_1b_receptor",
+        "drugtarget.serotonin_1d_receptor"
+      ]
+    },
+    "drugtarget.osteoclast_fpp_synthase": {
+      "kind": "alias",
+      "primary": "drugtarget.osteoclast_fpps",
+      "targets": [
+        "drugtarget.osteoclast_fpps"
+      ],
+      "reason": "同一個酵素,兩份分類法各給一個 id"
+    },
+    "drugtarget.histamine_h1_peripheral": {
+      "kind": "alias",
+      "primary": "drugtarget.histamine_h1_receptor",
+      "targets": [
+        "drugtarget.histamine_h1_receptor"
+      ],
+      "reason": "周邊/中樞是藥物分布差異,不是不同受體"
+    },
+    "drugtarget.colonic_osmotic_lumen": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "滲透作用,沒有受體"
+    },
+    "drugtarget.enteric_myenteric_plexus": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "作用部位(神經叢)"
+    },
+    "drugtarget.gastric_mucosal_barrier": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "局部屏障作用"
+    },
+    "drugtarget.vascular_smooth_muscle_arterioles": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "作用部位(小動脈平滑肌)"
+    },
+    "drugtarget.lysosomal_tlr_signaling": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "作用機轉(溶酶體 pH/TLR 訊號)"
+    },
+    "drugtarget.bacterial_ribosomal_dna_damage": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "作用機轉(活性中間產物造成多處損傷)"
+    },
+    "drugtarget.bacterial_dna_nitro_reduction": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "作用機轉(硝基還原)"
+    },
+    "drugtarget.nfkb_prostaglandin_folate": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "作用機轉(多條路徑)"
+    },
+    "drugtarget.purine_synthesis_dna": {
+      "kind": "not_a_target",
+      "primary": null,
+      "targets": [],
+      "reason": "作用機轉(嘌呤合成途徑)"
+    }
+  },
+  "drug_overrides": {
+    "drug.amiloride": {
+      "set": [
+        "drugtarget.enac_channel"
+      ],
+      "evidence": "ENaC",
+      "reason": "原指 aldosterone_receptor,但卡片機轉寫「ENaC blocker, aldosterone-independent」"
+    },
+    "drug.baclofen": {
+      "set": [
+        "drugtarget.gaba_b_receptor"
+      ],
+      "evidence": "GABA-B receptor agonist",
+      "reason": "原指 gaba_a_benzodiazepine_site,但卡片機轉寫 GABA-B agonist"
+    },
+    "drug.ketorolac": {
+      "add": [
+        "drugtarget.cox2"
+      ],
+      "evidence": "COX-1 and COX-2",
+      "reason": "卡片寫非選擇性 COX-1/COX-2"
+    },
+    "drug.indomethacin": {
+      "add": [
+        "drugtarget.cox2"
+      ],
+      "evidence": "COX-1/COX-2",
+      "reason": "卡片寫非選擇性 COX-1/COX-2"
+    },
+    "drug.meloxicam": {
+      "add": [
+        "drugtarget.cox1"
+      ],
+      "evidence": "COX-2 over COX-1",
+      "reason": "卡片寫 COX-2 偏好性,非絕對選擇"
+    },
+    "drug.quetiapine": {
+      "add": [
+        "drugtarget.histamine_h1_receptor",
+        "drugtarget.alpha1_adrenergic"
+      ],
+      "evidence": "histamine H1",
+      "reason": "卡片機轉列出 H1 與 alpha-1 拮抗"
+    },
+    "drug.risperidone": {
+      "add": [
+        "drugtarget.alpha1_adrenergic",
+        "drugtarget.histamine_h1_receptor"
+      ],
+      "evidence": "alpha-1/H1",
+      "reason": "卡片機轉列出 alpha-1/H1 阻斷"
+    },
+    "drug.olanzapine": {
+      "add": [
+        "drugtarget.histamine_h1_receptor",
+        "drugtarget.muscarinic_receptors"
+      ],
+      "evidence": "H1 and M1",
+      "reason": "卡片機轉列出 H1 與 M1 阻斷"
+    },
+    "drug.aripiprazole": {
+      "add": [
+        "drugtarget.serotonin_1a_receptor"
+      ],
+      "evidence": "5-HT1A partial agonist",
+      "reason": "卡片機轉列出 5-HT1A 部分致效"
+    }
+  },
+  "field_renames": {
+    "class_id": "drugclass_id",
+    "system_ids": "drugsystem_ids",
+    "target_id": "drugtarget_id",
+    "rxcui": "rxnorm_rxcui",
+    "boxed_warnings_en": "boxed_warning_en",
+    "boxed_warnings_zh": "boxed_warning_zh",
+    "safety_flags": "integrative_clinical_flags"
+  },
+  "not_split_flagged": [
+    {
+      "id": "drugtarget.dopamine_receptors",
+      "note": "正式庫既有 id,名稱「Dopamine Receptors & Precursors」把受體與前驅物混在一起;main 的 carbidopa_levodopa 與分類 dopamine_precursors 都引用它,改名屬正式資料修正,待 Ting/SOL"
+    },
+    {
+      "id": "drugtarget.serotonin_2a_receptor",
+      "note": "正式庫既有 id,id 寫 2A、名稱寫「5-HT2 receptor」;拆分後的 mirtazapine(5-HT2)與抗精神病藥(5-HT2A)都落在這裡"
+    },
+    {
+      "id": "drugtarget.beta1_adrenergic",
+      "note": "正式庫 propranolol、carvedilol 只有單一標的 beta-1;套用後可補 drugtarget_ids,屬正式資料加深,待 SOL"
+    }
+  ],
+  "sol_questions": [
+    "buprenorphine 的 kappa 受體",
+    "bupropion 的菸鹼型乙醯膽鹼受體",
+    "metoclopramide 的 5-HT4 / 5-HT3",
+    "propylthiouracil 的 5'-去碘酶",
+    "sotalol 的 beta 阻斷",
+    "amitriptyline 的 H1/alpha-1/毒蕈鹼阻斷是否列為標的(或只算不良反應來源)",
+    "metronidazole、nitrofurantoin 的 DNA 是否要列為分子標的"
+  ]
+}

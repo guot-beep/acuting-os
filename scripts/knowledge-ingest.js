@@ -11,6 +11,8 @@
  *   discover [--json]                         列出遠端 antigravity/* 分支與本機 data/staging/ 的研究包
  *   check   <patch> [--approvals <f>] [--json]   逐條判定(不寫檔)
  *   preview <patch> [--approvals <f>]          check + 逐條前後對照(dry-run diff)
+ *     check / preview 可加 --assume <前置 patch>(可重複):當作前置包的新記錄已經在庫裡來判,
+ *     只在記憶體裡,不寫檔;用來驗有 depends_on 的研究包。apply 不收這個旗標。
  *   apply   <patch> --approvals <f> [--build]  只寫「ready」的條目;寫稽核檔與回滾帳
  *   rollback <audit> [--dry-run]               照稽核檔逆向還原(現況必須仍等於當初寫入的值)
  *   lift --from-additive <file> --package <id> --batch <b> --out <f>
@@ -257,8 +259,8 @@ function bilingualProblems(field, value, siblingValue) {
   if (/_zh$/.test(field) && strings(value).some((s) => EN_SENTENCE_RE.test(s.replace(/\([^)]*\)|（[^）]*）/g, "")))) {
     out.push(`zh_has_english_sentence: ${field}`);
   }
-  if (/_en$/.test(field) && strings(value).some((s) => CJK_RE.test(s))) out.push(`en_has_cjk: ${field}`);
-  if (/_(en|zh)$/.test(field)) {
+  if ((/_en$/.test(field) || BARE_ZH_SIDE[field]) && strings(value).some((s) => CJK_RE.test(s))) out.push(`en_has_cjk: ${field}`);
+  if (/_(en|zh)$/.test(field) || BARE_ZH_SIDE[field]) {
     if (!isEmpty(value) && isEmpty(siblingValue)) out.push(`bilingual_pair_missing: ${field} 有值,對側沒有`);
     if (Array.isArray(value) && Array.isArray(siblingValue) && value.length !== siblingValue.length) {
       out.push(`bilingual_length_mismatch: ${field} ${value.length} vs ${siblingValue.length}`);
@@ -266,6 +268,16 @@ function bilingualProblems(field, value, siblingValue) {
   }
   return out;
 }
+/* 穴位檔的中文側沒有 _zh 後綴(361.json:contraindications ↔ contraindications_en;經外奇穴:cautions ↔ cautionsEn)。
+ * 2026-12-21 契約:不另開 contraindications_zh(同一個欄位長兩種形狀),改由這張表認得既有的配對。 */
+const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "cautions", needlingEn: "needling", locationEn: "location" };
+/** 英文欄的中文側:先看 _zh;記錄沒有 _zh 而有不帶後綴的中文欄時,用那一欄。 */
+const siblingKey = (field, rec, pend = {}) => {
+  const normal = siblingOf(field), bare = BARE_ZH_SIDE[field];
+  if (!bare) return normal;
+  const has = (k) => k && (pend[k] !== undefined || (rec && rec[k] !== undefined));
+  return !has(normal) && has(bare) ? bare : normal;
+};
 const siblingOf = (field) => (/_en$/.test(field) ? field.replace(/_en$/, "_zh") : /_zh$/.test(field) ? field.replace(/_zh$/, "_en") : null);
 
 function checkRefs(store, value, reasons, selfId) {
@@ -321,7 +333,10 @@ function judge(store, patch, item, approvals, pendingByRecord) {
       }
       const refsOnly = { ...rec };
       delete refsOnly.id;
+      delete refsOnly.legacy_ids; // 舊 id 對照:本來就不該是現行記錄
       checkRefs(store, refsOnly, reasons, rec.id);
+      const fresh = Object.keys(rec).filter((k) => !store.knownField(collection, k));
+      if (fresh.length) r.warnings = [`new_field: ${fresh.join(", ")} 在 ${collection} 沒人用過也沒登記,畫面不會印`];
       before = null; after = rec;
     }
   } else {
@@ -372,7 +387,7 @@ function judge(store, patch, item, approvals, pendingByRecord) {
         }
         checkRefs(store, item.value, reasons, item.record_id);
       }
-      const sib = siblingOf(steps[0].key);
+      const sib = siblingKey(steps[0].key, existing, pend);
       if (steps.length === 1 && sib) {
         const sibVal = pend[sib] !== undefined ? pend[sib] : existing[sib];
         for (const p of bilingualProblems(steps[0].key, after, sibVal)) reasons.push(p);
@@ -442,6 +457,21 @@ function evaluate(store, patch, approvals) {
     });
   }
   return { fatal: [], results, pending };
+}
+
+/** 把前置研究包的 add_record 放進記憶體(不標 dirty,write() 不會寫出去)。 */
+function assumePatch(store, patch) {
+  let n = 0;
+  for (const it of patch.items || []) {
+    if (it.op !== "add_record" || !it.record) continue;
+    const name = K.collectionForId(it.record_id);
+    const recs = name && store.records(name);
+    if (!recs || store.find(name, it.record_id)) continue;
+    recs.push(JSON.parse(JSON.stringify(it.record)));
+    n++;
+  }
+  store.invalidate();
+  return n;
 }
 
 function summarize(results) {
@@ -529,7 +559,9 @@ function liftAdditive(src, { packageId, batch, branch, baseSha }) {
     const rid = p.condition_id || p.pattern_id || p.drug_id || p.herb_id || p.formula_id || p.symptom_id || p.id;
     const fields = p.canonical_field_patches_additive || {};
     const fsrc = p.field_sources_additive || {};
-    for (const [field, value] of Object.entries(fields)) {
+    for (const [field, raw] of Object.entries(fields)) {
+      // 安全欄位一律陣列(data/config/field_shape_convention.json):只包形狀,不切語意
+      const value = typeof raw === "string" && /^(contraindications|cautions|warnings|red_flags)_(zh|en)$/.test(field) ? [raw] : raw;
       const own = fsrc[field] || fsrc[siblingOf(field) || ""] || [];
       items.push({ item_id: `${packageId}.${batch}.${rid}.${field}`, op: "fill", record_id: rid, field, value, sources: own.map(parseSourceString) });
     }
@@ -648,6 +680,9 @@ function main(argv) {
     if (!pf) { console.error("usage: knowledge-ingest.js " + cmd + " <patch.json> [--approvals <f>]"); return 2; }
     const patch = JSON.parse(fs.readFileSync(pf, "utf8"));
     const approvals = loadApprovals(argVal(argv, "--approvals"), patch);
+    const assumed = argv.flatMap((a, i) => (a === "--assume" ? [argv[i + 1]] : []));
+    if (assumed.length && cmd === "apply") { console.error("apply 不收 --assume:前置包要先真的落庫"); return 2; }
+    for (const f of assumed) { const n = assumePatch(store, JSON.parse(fs.readFileSync(f, "utf8"))); if (!asJson) console.log(`假設前置已落庫:${path.basename(f)} 新記錄 ${n} 筆(只在記憶體)`); }
     if (cmd === "apply" && !argVal(argv, "--approvals")) { console.error("apply 一定要 --approvals(明確核准才寫)"); return 2; }
     const res = cmd === "apply" ? applyPatch(store, patch, approvals, { dryRun: argv.includes("--dry-run") }) : evaluate(store, patch, approvals);
     if (res.fatal.length) { console.error("FAIL 契約格式:\n  " + res.fatal.join("\n  ")); return 1; }
@@ -657,7 +692,11 @@ function main(argv) {
     const reasonCount = {};
     for (const r of res.results) for (const x of r.reasons) { const k = x.split(":")[0]; reasonCount[k] = (reasonCount[k] || 0) + 1; }
     const warned = res.results.filter((r) => (r.warnings || []).length).length;
-    if (warned) console.log(`  警告:${warned} 條的欄位在畫面程式碼裡找不到(不擋,但寫進去可能看不到)`);
+    if (warned) {
+      const fields = {};
+      for (const r of res.results) for (const w of r.warnings || []) for (const k of w.match(/[a-z_0-9]+(?=[,」 ])/g) || []) if (/_/.test(k) && !/^(not_referenced|new_field)/.test(k) && !K.COLLECTIONS[k]) fields[k] = (fields[k] || 0) + 1;
+      console.log(`  警告:${warned} 條的欄位在畫面程式碼裡找不到或沒登記(不擋,但寫進去可能看不到):${Object.entries(fields).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("、")}`);
+    }
     if (Object.keys(reasonCount).length) console.log("  原因統計: " + Object.entries(reasonCount).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("、"));
     for (const r of res.results) {
       if (cmd === "check" && r.status === "ready") continue;
@@ -708,4 +747,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { Store, evaluate, applyPatch, rollback, liftAdditive, liftDeltas,checkQueue, validatePatchShape, summarize, PATCH_CONTRACT, APPROVAL_CONTRACT, AUDIT_CONTRACT };
+module.exports = { Store, evaluate, assumePatch, applyPatch, rollback, liftAdditive, liftDeltas,checkQueue, validatePatchShape, summarize, PATCH_CONTRACT, APPROVAL_CONTRACT, AUDIT_CONTRACT };
