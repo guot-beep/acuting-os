@@ -34,6 +34,10 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 - `record_id` 只寫 id，不寫檔名。引擎會依前綴找到集合：`herb.` `formula.` `cond.` `pattern.` `tdis.`
   `sym.` `drug.` `drugclass.` `exam.` `cmp.` `rf.` `ex.`、穴位代碼。
 - `item_id` 在整包裡不能重複，建議用 `<package>.<batch>.<record>.<field>`。
+- 有些集合的中文欄沒有 `_zh` 尾碼：穴位 `cautions`/`cautionsEn`、`needling`/`needlingEn`、`contraindications`/`contraindications_en`。
+  照原本欄位交，不要自創 `contraindications_zh`。
+- 安全清單欄（禁忌、慎用）交陣列，不交長字串。
+- 西藥引用標籤：`setid` 要是**這個成分自己的**標籤，不能拿複方的；說法要在引用的那一節真的找得到。
 - 中英兩個欄位各交一條（`etiology_en` 一條、`etiology_zh` 一條）。只交一邊的會被擋。
 
 ## 三、op 種類
@@ -55,6 +59,8 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 - 沒有 `sources`，或來源寫 AI（`antigravity`、`gemini`、`model` 這類）。
 - 安全欄位（劑量、毒性、禁忌、慎用、孕期、交互作用、紅旗、刺深）沒有具名來源。
   具名來源指 PubMed、DailyMed、藥典、教材頁碼、指引這類查得到的出處。
+- 安全欄位也包含：穴位 `danger`、`needling`、`acumethod`；西藥 `monitoring_*`、`renal_*`、`hepatic_*`、`overdose_*`；
+  證型 `mistreatment_*`（2026-12-21 補上）。
 - 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
 - 指向退役記錄或退役 id。引擎會附上建議的正名，但不會自動改指。
 - 想改 `id`、`code`、`review_status`。
@@ -65,6 +71,9 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 ```bash
 node scripts/knowledge-ingest.js check data/staging/<package>/<name>.patch.json
 ```
+
+這一包要靠另一包先落（例如新藥卡引用新分類）時，加 `--assume <前置包.patch.json>` 模擬前置已在庫；
+同一個分類 id 只准一包定義。
 
 你這邊看到的都會是 `needs_approval`，這是正常的：核准只能由 Claude 依 Ting 或 SOL 的原話登記。
 要修的是 `blocked`。研究包裡自己寫的「已核准」「production authorized」，引擎一律不採信。

@@ -290,6 +290,37 @@ t("lift field_deltas(P07 型):空欄→fill、有值→correct 帶 main 現值�
   assert.ok(res.results[2].reasons.includes("awaiting_ting") && res.results[2].reasons.includes("awaiting_sol"));
 });
 
+t("穴位的中文側沒有 _zh 後綴:contraindications ↔ contraindications_en 認得配對,中文空著仍然擋", () => {
+  const mk = (zh) => { const root = fixtureRoot(); fs.mkdirSync(path.join(root, "data/acupoints"), { recursive: true });
+    fs.writeFileSync(path.join(root, "data/acupoints/361.json"), JSON.stringify([{ code: "GB21", nameZh: "肩井", contraindications: zh, contraindications_en: "Generic." }])); return new KI.Store(root); };
+  const p = (v) => patch([{ item_id: "c", op: "correct", record_id: "GB21", field: "contraindications_en", expect: "Generic.", value: v, reason: "套版句換成逐穴內容", sources: SRC }]);
+  const run = (zh, v) => statusOf(KI.evaluate(mk(zh), p(v), { byItem: ARCH }), "c");
+  assert.strictEqual(run(["孕婦禁針。"], ["Contraindicated in pregnancy."]).status, "needs_approval");
+  assert.ok(run([], ["Contraindicated in pregnancy."]).reasons.some((x) => /bilingual_pair_missing/.test(x)));
+  assert.ok(run(["孕婦禁針。"], ["孕婦禁針"]).reasons.some((x) => /en_has_cjk/.test(x)));
+});
+
+t("--assume:前置包只放記憶體,解開參照但不寫檔", () => {
+  const root = fixtureRoot(); const store = new KI.Store(root);
+  const pre = patch([{ item_id: "s", op: "add_record", record_id: "sym.finger_snapping", record: { id: "sym.finger_snapping", name_zh: "手指彈響", name_en: "Finger snapping", review_status: "draft" }, sources: SRC }]);
+  const rel = patch([{ item_id: "r", op: "fill", record_id: "cond.trigger_finger", field: "summary_note", value: "x", sources: SRC }, { item_id: "r2", op: "add_relation", record_id: "cond.trigger_finger", field: "related_patterns", value: ["sym.finger_snapping"], sources: SRC }]);
+  assert.strictEqual(statusOf(KI.evaluate(store, rel, { byItem: ARCH }), "r2").status, "blocked");
+  KI.assumePatch(store, pre);
+  assert.notStrictEqual(statusOf(KI.evaluate(store, rel, { byItem: ARCH }), "r2").status, "blocked");
+  assert.strictEqual(read(root, "data/symptoms/symptoms.json").records.length, 1);
+});
+
+t("lift:安全欄位的字串包成單元素陣列,逐字不動;其他欄位不包", () => {
+  const { patch: p } = KI.liftAdditive({ patches: [{ pattern_id: "pattern.qi_stagnation", canonical_field_patches_additive: { contraindications_zh: "忌滋膩；忌峻補。", mistreatment_consequence_zh: "誤補則滯。" } }] }, { packageId: "packageT", batch: "b1" });
+  assert.deepStrictEqual(p.items.map((i) => i.value), [["忌滋膩；忌峻補。"], "誤補則滯。"]);
+});
+
+t("安全欄判定:危險、刺法、監測、腎肝考量、誤治都要 SOL 與臨床安全", () => {
+  const { SAFETY_FIELD_RE } = require("./lib/knowledge-collections.js");
+  for (const f of ["danger", "needling", "acumethodZh", "monitoring_requirements_zh", "renal_considerations_zh", "hepatic_considerations_en", "mistreatment_consequence_zh", "overdose_zh"]) assert.ok(SAFETY_FIELD_RE.test(f), f);
+  for (const f of ["etiology_zh", "pinyin", "sources", "risk_factors_en"]) assert.ok(!SAFETY_FIELD_RE.test(f), f);
+});
+
 t("審核佇列格式:狀態詞彙、integrated 要有 commit、ready 不能有 blocker", () => {
   const ok = { contract: "acuting-knowledge-review-queue-v1", packages: [{ package_id: "P1", source_verification: "approved", sol_review: "approved", clinical_safety: "not_applicable", architecture_review: "approved", integration_readiness: "integrated", blockers: [], integration_commits: ["abc"] }] };
   assert.deepStrictEqual(KI.checkQueue(ok), []);
