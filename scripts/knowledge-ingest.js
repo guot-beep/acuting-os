@@ -79,7 +79,8 @@ function strings(v, out = []) {
   return out;
 }
 function detectIndent(raw) {
-  const m = raw.match(/\n([ \t]+)"/);
+  // 取第一個有縮排的行,不限定 " 開頭:361.json 最外層是陣列,第一個 " 已在第二層,會誤判成兩倍縮排、整檔重排
+  const m = raw.match(/\n([ \t]+)\S/);
   return m ? m[1] : 2;
 }
 function getAt(obj, steps) {
