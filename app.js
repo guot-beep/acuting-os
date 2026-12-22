@@ -1951,16 +1951,26 @@ document.querySelector("#practiceAuditBtn")?.addEventListener("click", (e) => {
   renderPracticeAuditPanel();
 });
 let caseKnowledgeVisit = null;
-caseDetail.addEventListener("click", (event) => {
+document.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest("a.note-term-link");
+  const shiftCard = link?.closest("#preshiftApp [data-ps-entry]");
+  if (!link || (!caseDetail.contains(link) && !shiftCard)) return;
   const destination = link?.getAttribute("href") || "";
   if (!destination.startsWith("#point/") && destination !== "#ws/formula") return;
+  const brief = shiftCard?.querySelector(".clinical-brief");
   caseKnowledgeVisit = {
     link,
     source: window.location.hash,
     destination,
-    top: link.getBoundingClientRect().top
+    top: link.getBoundingClientRect().top,
+    shift: shiftCard && brief ? {
+      entry:shiftCard.dataset.psEntry, date:document.getElementById("psDate")?.value,
+      visit:shiftCard.dataset.psPreviousVisit, caseId:shiftCard.dataset.psReadingCase,
+      depth:brief.dataset.cbDepth,
+      details:[...brief.querySelectorAll("details")].map(d=>d.open),
+      index:[...shiftCard.querySelectorAll("a.note-term-link")].indexOf(link)
+    } : null
   };
 });
 window.addEventListener("hashchange", handlePointHashChange);
@@ -2256,14 +2266,26 @@ function handlePointHashChange(event) {
   if (isSyncingPointHash) return;
   const hash = window.location.hash || "";
   const previousHash = event.oldURL ? new URL(event.oldURL).hash : "";
-  const referenceVisit = caseKnowledgeVisit?.link.isConnected ? caseKnowledgeVisit : null;
+  const referenceVisit = caseKnowledgeVisit && (caseKnowledgeVisit.link.isConnected || caseKnowledgeVisit.shift) ? caseKnowledgeVisit : null;
   const openingReference = referenceVisit && previousHash === referenceVisit.source && hash === referenceVisit.destination;
   const returningToCase = referenceVisit && previousHash === referenceVisit.destination && hash === referenceVisit.source;
   if (!openingReference) caseKnowledgeVisit = null;
   if (returningToCase) {
     // Wait for the router's workspace activation and queued anchor scroll.
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const { link, top } = referenceVisit;
+      const { shift, top } = referenceVisit;
+      let link = referenceVisit.link;
+      if (shift) {
+        if(document.getElementById("psDate")?.value!==shift.date)return;
+        const card = [...document.querySelectorAll("#preshiftApp [data-ps-entry]")].find(el=>el.dataset.psEntry===shift.entry && el.dataset.psPreviousVisit===shift.visit && el.dataset.psReadingCase===shift.caseId);
+        const brief=card?.querySelector(".clinical-brief");
+        if(!brief)return;
+        link=card.querySelectorAll("a.note-term-link")[shift.index];
+        if(!link || link.getAttribute("href")!==referenceVisit.destination)return;
+        brief.dataset.cbDepth=shift.depth;
+        brief.querySelectorAll("[data-cb-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cbSet===shift.depth)));
+        brief.querySelectorAll("details").forEach((d,i)=>{if(i<shift.details.length)d.open=shift.details[i];});
+      }
       if (window.location.hash !== hash || !link.offsetParent) return;
       link.focus({ preventScroll: true });
       window.scrollBy({ top: link.getBoundingClientRect().top - top, behavior: "instant" });

@@ -392,6 +392,8 @@
       (otherAsks.length ? `<h5>${label("Ask at visit", "問診核對")}</h5>${list(otherAsks)}` : "") +
       (optionalQuestions.length ? `<details class="cb-full"><summary>${label("Additional questions", "其他問診與督導問題")}</summary>${optionalQuestions.map((e) => learningEntry(e)).join("")}</details>` : "");
     const learning = o.includeLearning === false ? "" : deeperLearning(v);
+    const firstVisit = o.safetyFirst && !v.last;
+    const intake = firstVisit ? section("Intake", "新診資料", background ? `<dl data-source="recorded">${background}</dl>` : `<p class="cb-empty">${label("Intake not recorded","尚無初診資料")}</p>`) : "";
     const chief = sameText(c.chiefComplaint, c.caseTitle) ? "" : row("Chief complaint", "主訴", c.chiefComplaint);
     const symptoms = sameText(n.subjective, c.chiefComplaint) ? "" : symptomRow(n.subjective);
     const progress = row("Outcome", "療效", n.outcomes) + metricRows;
@@ -417,12 +419,12 @@
         <div class="cb-case-findings"><div class="cb-case-diagnoses">${tcm}${western}</div>${reasoning}</div>
         ${acupuncture}
       </div>${o.sectionNavigation || ""}${readingModes}${highlights}`
-        : `${highlights}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
+        : `${highlights}${intake}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
       ${section("Herbs", "方藥", herbalRecord(v.rx) + herbalRecord(v.unverifiedRx,true))}
       ${section("Treatment response", "治療反應", (progress ? `<dl>${progress}</dl>` : "") + (o.prepostView && v.last ? o.prepostView(v.last) : ""))}
       ${section("Follow-up", "下次追蹤", followup)}
       <div data-cb-extra>
-        ${section("History & examination","病史與檢查",(background || objective ? `<dl>${background}${objective}</dl>` : "") + (o.examView && v.last ? o.examView(v.last) : ""))}
+        ${section("History & examination","病史與檢查",((!firstVisit && background) || objective ? `<dl>${firstVisit ? "" : background}${objective}</dl>` : "") + (o.examView && v.last ? o.examView(v.last) : ""))}
       </div>
       <div data-cb-record>
         ${o.includeHistory !== false ? section("Visit records","就診原文",originalVisits.map((visit)=>`<div class="cb-record-visit"><h5>${esc(source(visit,P) || "Undated · 未填日期")}</h5>${fullSource(visit)}</div>`).join("")) : ""}

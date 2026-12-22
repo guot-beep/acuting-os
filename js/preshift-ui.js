@@ -103,7 +103,7 @@
     const flags = s.attention.filter((a) => a.level === "flag").length;
     const dayVisits = view.dayVisits;
     const st = statusLabel(e);
-    return `<article class="ps-card${activeByDate[date] === e.id ? " is-active" : ""}${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}${isNext ? " is-next" : ""}${st ? " is-cancelled" : ""}" data-ps-entry="${attr(e.id)}">
+    return `<article class="ps-card${activeByDate[date] === e.id ? " is-active" : ""}${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}${isNext ? " is-next" : ""}${st ? " is-cancelled" : ""}" data-ps-entry="${attr(e.id)}" data-ps-previous-visit="${attr(view.last?.id || "")}" data-ps-reading-case="${attr(c.id)}">
       ${st ? `<p class="ps-status-tag" role="status">${esc(st)}${e.statusAt ? ` · ${esc(fmtStamp(e.statusAt).slice(11))}` : ""} <button type="button" class="ghost ps-noprint" data-ps-status="${attr(e.id)}" data-ps-status-to="">恢復 Restore</button></p>` : ""}
       ${isNext ? `<span class="ps-next-badge">下一位</span>` : ""}
       <div class="ps-row1">
