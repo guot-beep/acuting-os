@@ -1,3 +1,11 @@
+## 2026-12-21 — C2 病症單卡預覽
+
+- [效能與預覽交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc2-病症單卡預覽) · `65c28e81`，接 C1。
+- 5 次測量 DOM 35,498 → 2,015，首進中位 1179.8 → 235.1 ms，再進 595.1 → 116.5 ms，搜尋 28 → 28。
+- Chromium 五尺寸×兩語言均無文件溢出，精確選卡、返回與正常入口隔離通過；`Interaction audit passed.`、`validate-comparison-standard: PASS`。
+- 選卡/返回五次計時、列印及 C1 全站語言缺口待測。
+- 提供獨立預覽，正式入口待 Ting 裁定。
+
 ## 2026-12-21 — C1 語言回歸第一批
 
 - [C1 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc1-語言修正第一批) · `56ab7f60`。

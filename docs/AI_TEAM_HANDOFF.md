@@ -50,6 +50,21 @@
 一行摘要:B/C/D 三軌已落庫(病症 508 → 511);A 軌只取方劑考綱標記修正(22 首錯標 ★、10 首漏標);A/E 其餘留在 staging。
 另外新增症狀卡 30 張(124 → 154)。修了一個 bug:病症卡上 369 個症狀 chip 原本只印英文。
 
+## 2026-12-21 Codex｜C2 病症單卡預覽
+
+分支 `codex/c2-condition-preview` 接 C1 `f4bd676e`，介面 `65c28e81`。本機預覽 `http://127.0.0.1:18441/?preview=condition#ws/condition`，正常入口仍原樣。只使用正式分片，重用 condition/tdis/pattern 原卡渲染器，按類型及分類建立清單、全文索引一次、選中才渲染全文。保留紅旗、來源及封存說明。
+
+1280×900 Chromium，五次獨立頁、hashchange 後兩個 animation frames；C1 原版 / C2 首輪：
+
+| 指標 | 中位 before → after | 最慢 before → after |
+|---|---:|---:|
+| 首次病症進入 ms | 1179.8 → 235.1 | 1248.1 → 267.9 |
+| 再次進入 ms | 595.1 → 116.5 | 621.7 → 121.2 |
+| headache 搜尋 ms | 76.7 → 28.2 | 84.2 → 33.3 |
+| 病症容器 DOM | 35498 → 2015 | 35498 → 2015 |
+
+搜尋 28 張維持一致。追加手機間距後，`scripts/validate-condition-preview.js` 實測五尺寸×兩語言、精確選卡、返回、搜尋數、選單與原入口隔離。正常內容量 511/160/151。尚未量測選卡/返回耗時各五次，以及實際列印、完整缺翻譯清單。預覽截圖在本機 `tmp/output/playwright/c2-*.png`，僅合成/公開知識。待 Ting 選擇是否啟用。
+
 ## 2026-12-21 Codex｜C1 語言修正第一批
 
 分支 `codex/c1-language-regression`，基底 C0 `0985fe3e`，介面提交 `56ab7f60`。新增 `scripts/validate-language-render.js` 為唯讀 Playwright 顯示測試。
