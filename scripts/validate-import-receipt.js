@@ -218,6 +218,12 @@ const rr = (ref) => rc.rows.find((x) => x.ref === ref);
   check("UI5 學習失敗與病例結果分列", panel(failed).includes('role="alert"') && panel(failed).includes("先前已匯入") && copy(failed).includes("重新匯入") && !/SENTINEL/.test(copy(failed)) && !panel(failed).includes("SENTINEL_ERROR"));
   const replay = H.learningReceipt({ plan, results: [{ added: 0, same: 2 }] });
   check("UI6 重放保留零新增與已有筆數", panel(replay).includes("新增 0 項 · 已有 2 項") && !panel(replay).includes("查看未找到"));
+  check("UI7 初次載入或未登入沒有回執", ui.handoffReceiptHtml(null) === "" && ui.handoffReceiptHtml(undefined) === "");
+  check("UI8 空批次", ui.handoffCopySummary({rows: []}) === "匯入回執 · 共 0 筆 · 已寫入 0 · 未寫入 0 · 錯誤 0");
+  const partial = {rows: [{status: "appended", ref: "PRIVATE_REF", noteId:"PRIVATE_NOTE"}], learning: failed};
+  check("UI9 病例成功而學習失敗，摘要不帶識別或失敗原文", ui.handoffReceiptHtml(partial).includes("已新增就診") &&
+    ui.handoffCopySummary(partial) === "匯入回執 · 共 1 筆 · 已寫入 1 · 未寫入 0 · 錯誤 0\n學習層未寫入。請重新匯入同一份交接檔補寫。");
+  check("UI10 首次只有新增", copy(H.learningReceipt({plan,results:[{added:1}]})).endsWith("新增 1 項 · 已有 0 項 · 衝突 0 項 · 查不到的知識卡 0 張"));
   check("W1 收據在 applyHandoffCases 成功之後才產生(失敗就 return,沒有收據)",
     /if \(plan\.toApply\.length && !applyHandoffCases\(H, plan\)\) return;\s*\n[^\n]*\n\s*handoffReceipt = H\.importReceipt\(/.test(apply)
       && apply.indexOf("handoffReceipt = H.importReceipt(") > apply.indexOf("applyHandoffCases(H, plan)"), apply.slice(0, 300));
