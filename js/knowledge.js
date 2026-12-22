@@ -4174,7 +4174,7 @@ ${treatmentBlock(c)}
     let activeDxType = "all";
     // C2 preview is opt-in through the local preview URL. Normal routes keep
     // the current renderer until the proposed navigation has been accepted.
-    const dxPreview = new URLSearchParams(location.search).get("preview") === "condition";
+    const dxPreview = typeof location !== "undefined" && new URLSearchParams(location.search).get("preview") === "condition";
     let selectedDxId = "";
     const dxRenderers = {cond: renderConditions, tdis: renderTdis, pattern: renderPatterns};
     const dxSearchText = record => [
