@@ -1,0 +1,39 @@
+{
+  "schema_version": "p18_symptom_batch_manifest_v1",
+  "package_id": "package18_batch6",
+  "batch": "batch6_gyn_gu_sleep_mood_derm_26",
+  "branch": "antigravity/p18-symptom-differential-chains-batch6-20261221",
+  "base_main_sha": "7bbb3d737d0fb11f9db6203c8c08492641302bc9",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mutex_verified_against": [
+    "B1 (25)",
+    "B2 (27)",
+    "B3 (25)",
+    "B4 (25)",
+    "B5 (26)"
+  ],
+  "counts": {
+    "target_symptoms": 26,
+    "total_patch_items": 98,
+    "by_op": {
+      "deepen": 72,
+      "source_update": 26
+    },
+    "differentiation_deepened": 9,
+    "differentiation_no_change_already_sufficient": 17,
+    "red_flags_deepened": 1
+  },
+  "red_flag_audit_notes": [
+    "sym.anxiety red_flags_zh/en deepened from 2 -> 5 items: added explicit 911 vs 988 crisis separation (PMID:37338872), serotonin syndrome (PMID:31523132), and severe alcohol/benzodiazepine withdrawal emergency escalation.",
+    "All other 25/26 B6 symptoms retain balanced EN/ZH red_flags arrays on origin/main (2-7 items each)."
+  ],
+  "deliverables": [
+    {
+      "file": "data/staging/package18_batch6/p18_symptoms_batch6_26.patch.json",
+      "bytes": 354919,
+      "sha256": "dadbe51a53c1bcd9034b79439fd759e6fce61caadaf19a1b6717a6866da872c2"
+    }
+  ]
+}
