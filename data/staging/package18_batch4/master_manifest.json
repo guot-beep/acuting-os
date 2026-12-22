@@ -1,0 +1,35 @@
+{
+  "schema_version": "p18_symptom_batch_manifest_v1",
+  "package_id": "package18_batch4",
+  "batch": "batch4_cardiopulm_heent_systemic_25",
+  "branch": "antigravity/p18-symptom-differential-chains-batch4-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mutex_verified_against": [
+    "B1 (25)",
+    "B2 (27)",
+    "B3 (25)"
+  ],
+  "counts": {
+    "target_symptoms": 25,
+    "total_patch_items": 93,
+    "by_op": {
+      "deepen": 68,
+      "source_update": 25
+    },
+    "differentiation_deepened": 9,
+    "differentiation_no_change_already_sufficient": 16
+  },
+  "red_flag_audit_notes": [
+    "All 25/25 B4 symptoms retain balanced EN/ZH red_flags arrays on origin/main (2–7 items each); sym.absence_of_sweating already carries explicit heat stroke emergency calling 911 & cooling."
+  ],
+  "deliverables": [
+    {
+      "file": "data/staging/package18_batch4/p18_symptoms_batch4_25.patch.json",
+      "bytes": 312450,
+      "sha256": "a8e6b3c5eeb643636c67dbdea27526a16f9c503ff75d36ecf13ab31c5de68c0a"
+    }
+  ]
+}
