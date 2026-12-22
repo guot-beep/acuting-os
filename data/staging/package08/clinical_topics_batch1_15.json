@@ -59,7 +59,8 @@
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING: No specific curative diet is established by JOSPT 2017 or 2025 nonspecific neck pain CPGs; support general balanced anti-inflammatory nutrition aligned to patient comorbidities.",
-          "zh": "SOURCE_PENDING（來源待補）：JOSPT 2017 與 2025 非特異性頸痛指引未確立特定療效飲食；建議依共病維持均衡營養。"
+          "zh": "SOURCE_PENDING（來源待補）：JOSPT 2017 與 2025 非特異性頸痛指引未確立特定療效飲食；建議依共病維持均衡營養。",
+          "auto_selectable": false
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -127,12 +128,16 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Post-trauma severe neck pain, thunderclap headache, new facial droop/slurred speech/diplopia/vertigo (suspected cervical artery dissection), fever with stiff neck (meningitis), new or progressive arm/hand weakness, hand clumsiness, gait unsteadiness, or electric shock sensation down the spine when bending the neck (Lhermitte sign — suspected cervical myelopathy/cord compression), OR pleuritic chest/upper-back pain or shortness of breath after upper-back/neck needling (regardless of elapsed time)",
-          "trigger_zh": "外傷後劇烈頸痛、雷擊樣頭痛、臉歪／口齒不清／複視／劇烈眩暈（疑頸動脈剝離）、發燒合併頸強直（腦膜炎）、新發或進行性上肢／手部無力、手部笨拙、步態不穩或低頭沿脊椎放射電擊感（Lhermitte 徵象——疑頸脊髓壓迫／脊髓病變），或上背／頸部針灸後胸背痛或呼吸困難（不論距針灸經過多久）",
+          "trigger_en": "Post-trauma severe neck pain, sudden explosive headache, new facial droop/slurred speech/double vision/severe vertigo, fever with stiff neck, new or worsening arm/hand weakness, hand clumsiness, unsteady walking, electric-shock feeling down the spine when bending the neck, OR chest/upper-back pain (especially worse with breathing or coughing) or shortness of breath after upper-back/neck acupuncture (regardless of how much time has passed)",
+          "trigger_zh": "外傷後劇烈頸痛、突發雷擊樣頭痛、新發臉歪／口齒不清／複視／劇烈眩暈、發燒合併頸部僵硬、新發或惡化之手臂／手部無力、手部笨拙、步態不穩、低頭沿脊椎放射電擊感，或上背／頸部針灸後胸痛或上背痛（尤以深呼吸或咳嗽時加劇）或呼吸困難（不論距針灸經過多久）",
           "escalation_level": "emergency",
           "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately.",
           "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室。",
-          "source_ref": "PMID:28666405; PMID:41033840; PMID:36096724; PMID:42949863"
+          "source_ref": "PMID:28666405; PMID:41033840; PMID:36096724; PMID:42949863",
+          "patient_facing_en": "Stop activity and call 911 (or your local emergency number) or go to the nearest Emergency Department right away if you have severe neck pain after an injury, a sudden explosive headache, face drooping, trouble speaking, double vision, severe spinning dizziness, fever with a stiff neck, new or worsening arm or hand weakness, clumsy hands, trouble walking steadily, an electric-shock feeling down your spine when nodding forward, or any chest/upper-back pain (especially when breathing in) or trouble breathing after neck/upper-back acupuncture—no matter how many hours or days have passed.",
+          "patient_facing_zh": "若發生外傷後劇烈頸痛、突發劇烈頭痛、臉部歪斜、口齒不清、複視、劇烈天旋地轉、發燒伴頸部僵硬、手臂或手部新發或惡化無力、手部變笨拙、走路不穩、低頭時沿脊椎有電擊感，或頸背針灸後出現胸痛／上背痛（尤其深呼吸時加重）或呼吸困難——不論距離針灸過了多久，請立即停止活動並撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Rules out cervical fracture/instability, cervical artery dissection, meningitis, cervical myelopathy/cord compression (Lhermitte sign, hand clumsiness, gait ataxia, progressive motor deficit), and delayed post-acupuncture pneumothorax (pleuritic chest/upper-back pain or dyspnea cannot be excluded by elapsed time or normal SpO2).",
+          "clinician_rationale_zh": "排除頸椎骨折或不穩、頸動脈剝離、腦膜炎、頸椎脊髓病變／脊髓壓迫（Lhermitte 徵象、手部精細動作退化、步態共濟失調、進行性運動缺損）及延遲性針灸後氣胸（肋膜炎性胸背痛或呼吸困難不得以經過時間或血氧正常排除）。"
         },
         {
           "trigger_en": "Worsening mechanical neck pain with new stable localized tingling/numbness in the arm WITHOUT any arm/hand motor weakness, hand clumsiness, gait unsteadiness, Lhermitte sign, or myelopathy/vascular/infection red flags (any motor weakness or cord sign escalates immediately to emergency)",
@@ -140,7 +145,11 @@
           "escalation_level": "same_day",
           "action_en": "Stop neck exercises and contact your physician the same day for neurological evaluation.",
           "action_zh": "停止頸部練習並於當日聯繫醫師接受神經學評估。",
-          "source_ref": "PMID:28666405"
+          "source_ref": "PMID:28666405",
+          "patient_facing_en": "Stop neck stretches and call your doctor the same day if neck pain worsens with new, stable tingling or numbness in your arm—ONLY if you have NO arm/hand weakness, clumsiness, trouble walking, electric-shock feeling down your spine, or fever. If any weakness or walking trouble appears, go to the Emergency Department right away.",
+          "patient_facing_zh": "若頸痛加重並伴隨手臂新發但穩定的局部麻刺感，且「完全沒有」手部無力、笨拙、步態不穩、低頭電擊感或發燒，請停止伸展並於當日聯繫醫師評估；若出現任何無力或走路不穩，須立即前往急診。",
+          "clinician_rationale_en": "Stable localized sensory symptoms without motor deficit or myelopathy warrant same-day physician neurological assessment; any acute/progressive motor deficit or cord sign is strictly excluded from same_day and escalates to emergency (P08_GOV_02).",
+          "clinician_rationale_zh": "穩定局部感覺異常但無運動缺損或脊髓壓迫者屬當日神經學評估範疇；凡出現急性／進行性肌無力或脊髓徵象一律自 same_day 排除並升級急診（P08_GOV_02）。"
         },
         {
           "trigger_en": "Mechanical neck pain failing to improve after 2–4 weeks of conservative self-care without red flags",
@@ -148,7 +157,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine follow-up with primary care or physical therapy for reassessment.",
           "action_zh": "安排門診或物理治療例行追蹤重新評估。",
-          "source_ref": "PMID:40665902"
+          "source_ref": "PMID:40665902",
+          "patient_facing_en": "Schedule a routine visit with your primary care clinician or physical therapist if mechanical neck pain without warning signs does not improve after 2–4 weeks of gentle self-care.",
+          "patient_facing_zh": "若無警訊之機械性頸痛經 2–4 週溫和居家照護仍未改善，請預約主治醫師或物理治療師門診重新評估。",
+          "clinician_rationale_en": "Uncomplicated nonspecific neck pain failing to improve over 2–4 weeks warrants structured reassessment and active rehabilitation adjustment per JOSPT / 2025 CPG.",
+          "clinician_rationale_zh": "依 JOSPT 與 2025 非特異性頸痛指引，無紅旗頸痛 2–4 週未改善時應安排系統性復健評估與計畫調整。"
         }
       ],
       "sources": [
@@ -208,7 +221,8 @@
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING: No condition-specific dietary intervention is established in NASS cervical radiculopathy guidelines; maintain adequate protein and balanced nutrition for recovery and manage comorbid diabetes.",
-          "zh": "SOURCE_PENDING（來源待補）：NASS 頸神經根病變指引未確立特定飲食療法；維持足夠蛋白質與均衡營養並妥善控制糖尿病等共病。"
+          "zh": "SOURCE_PENDING（來源待補）：NASS 頸神經根病變指引未確立特定飲食療法；維持足夠蛋白質與均衡營養並妥善控制糖尿病等共病。",
+          "auto_selectable": false
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -281,7 +295,11 @@
           "escalation_level": "emergency",
           "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (suspected spinal cord compression, acute progressive motor deficit, or epidural infection).",
           "action_zh": "立即撥打 911（或當地急救電話）或前往急診（高度懷疑脊髓壓迫、急性進展性運動缺損或硬膜外感染）。",
-          "source_ref": "PMID:21168100; PMID:41033840"
+          "source_ref": "PMID:21168100; PMID:41033840",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if you lose bowel or bladder control, have worsening trouble walking or keeping your balance, clumsy hands on both sides, sudden or worsening arm/wrist/grip weakness (such as dropping objects), rapidly spreading numbness, or severe unremitting pain with fever.",
+          "patient_facing_zh": "若出現大小便失禁或無法排尿、走路不穩或平衡惡化、雙手精細動作變笨拙、手臂／手腕／握力突然或快速變弱（如頻繁掉物）、麻木範圍快速擴大，或劇痛伴發燒，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Suspected cervical spinal cord compression/myelopathy, acute or rapidly progressive radicular motor deficit, or spinal epidural infection requires urgent ED evaluation and MRI.",
+          "clinician_rationale_zh": "高度懷疑頸脊髓壓迫／脊髓病變、急性或快速進展之神經根運動缺損或硬膜外感染，須立即急診與緊急 MRI 評估。"
         },
         {
           "trigger_en": "Worsening dermatomal arm pain or stable localized sensory tingling/numbness WITHOUT motor weakness, grip loss, gait unsteadiness, myelopathy, or systemic fever (acute or progressive motor weakness escalates to emergency)",
@@ -289,7 +307,11 @@
           "escalation_level": "same_day",
           "action_en": "Stop provocative exercises and contact your physician the same day for neurological/imaging evaluation.",
           "action_zh": "停止誘發動作並於當日聯繫醫師進行神經與影像評估。",
-          "source_ref": "PMID:21168100"
+          "source_ref": "PMID:21168100",
+          "patient_facing_en": "Stop arm or neck exercises that worsen symptoms and call your doctor the same day if shooting arm pain gets worse or you develop stable localized tingling/numbness WITHOUT any arm/grip weakness, clumsiness, walking trouble, or fever. Any sudden or worsening weakness requires the Emergency Department right away.",
+          "patient_facing_zh": "若沿手臂放射痛惡化或出現穩定局部麻木刺痛，且「完全沒有」肌力下降、握力變差、走路不穩或發燒，請停止誘發動作並於當日聯繫醫師評估；若出現突然或漸進性無力，請立即前往急診。",
+          "clinician_rationale_en": "Escalating dermatomal radicular pain or stable sensory paresthesia without motor loss or myelopathy requires same-day physician/imaging evaluation; progressive motor weakness is excluded from same_day.",
+          "clinician_rationale_zh": "惡化之皮節放射痛或穩定感覺異常且無運動缺損／脊髓徵象者須當日門診與影像評估；進行性肌無力一律排除於 same_day 之外。"
         },
         {
           "trigger_en": "Stable mild radicular pain not improving over 4–6 weeks of conservative care",
@@ -297,7 +319,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule follow-up with physician or spine specialist to review imaging/rehab plan.",
           "action_zh": "安排主治醫師或脊椎專科門診檢討復健與影像計畫。",
-          "source_ref": "PMID:21168100; PMID:43073357"
+          "source_ref": "PMID:21168100; PMID:43073357",
+          "patient_facing_en": "Book a follow-up visit with your doctor or spine specialist if mild, stable arm-radiating nerve pain does not improve after 4–6 weeks of conservative care.",
+          "patient_facing_zh": "若穩定輕度手臂神經放射痛經 4–6 週保守照護仍無改善，請預約醫師或脊椎專科門診檢討復健與影像計畫。",
+          "clinician_rationale_en": "Most degenerative cervical radiculopathy improves conservatively; persistent functional limitation at 4–6 weeks guides structured PT, imaging correlation, or specialist review (NASS 2011; 2026 prognostic models).",
+          "clinician_rationale_zh": "多數退化性頸椎神經根病變經保守處置可改善；4–6 週無改善者依 NASS 指引與預後模型檢討復健、影像與專科轉診。"
         }
       ],
       "sources": [
@@ -360,7 +386,8 @@
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING: ACP 2017 LBP CPG does not establish a specific curative diet for LBP; general healthy weight support and adequate hydration/fiber (to avoid constipation straining) are practical adjuncts.",
-          "zh": "SOURCE_PENDING（來源待補）：ACP 2017 下背痛指引未確立特定療效飲食；維持健康體重並攝取足夠水分與膳食纖維（避免便秘用力）為合理輔助。"
+          "zh": "SOURCE_PENDING（來源待補）：ACP 2017 下背痛指引未確立特定療效飲食；維持健康體重並攝取足夠水分與膳食纖維（避免便秘用力）為合理輔助。",
+          "auto_selectable": false
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -434,7 +461,11 @@
           "escalation_level": "emergency",
           "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (suspected cauda equina syndrome, acute progressive motor deficit, spinal infection, or aortic emergency).",
           "action_zh": "立即撥打 911（或當地急救電話）或前往急診（高度懷疑馬尾症候群、急性進展性運動缺損、脊椎感染或主動脈急症）。",
-          "source_ref": "PMID:28192789; PMID:42567778; PMID:41033840"
+          "source_ref": "PMID:28192789; PMID:42567778; PMID:41033840",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if you have numbness in your groin or buttocks (saddle area), new trouble urinating or leaking urine/stool, a new foot drop (toes dragging), sudden or worsening weakness in one or both legs, fever/chills with severe back pain, or sudden tearing belly/back pain with dizziness.",
+          "patient_facing_zh": "若出現胯下／臀部鞍區麻木、新發排尿困難或大小便失禁、新發垂足（走路腳尖拖地）、單腳或雙腳突然或漸進無力、劇烈背痛伴發燒畏寒，或突發撕裂般腹背劇痛伴頭暈，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Rules out cauda equina syndrome, acute/progressive lumbar motor deficit, spinal epidural abscess/osteomyelitis, and ruptured abdominal aortic aneurysm.",
+          "clinician_rationale_zh": "排除馬尾症候群、急性／進行性腰椎運動缺損、脊椎硬膜外膿瘍／骨髓炎及腹主動脈瘤破裂急症。"
         },
         {
           "trigger_en": "Severe new localized back pain after a minor fall in an older adult or osteoporosis patient WITHOUT neurological deficit or instability, OR worsening localized radicular leg pain WITHOUT motor weakness, foot drop, fever, or cauda equina signs",
@@ -442,7 +473,11 @@
           "escalation_level": "same_day",
           "action_en": "Stop exercise and contact your physician the same day for urgent medical/imaging evaluation.",
           "action_zh": "停止運動並於當日聯繫醫師接受緊急門診與影像評估。",
-          "source_ref": "PMID:28192789"
+          "source_ref": "PMID:28192789",
+          "patient_facing_en": "Stop exercise and call your doctor the same day for severe new back pain after a minor fall (especially in older adults or people with osteoporosis) when you have NO leg weakness, groin numbness, bladder trouble, or dizziness—or if leg pain worsens without weakness, foot drop, fever, or bowel/bladder changes.",
+          "patient_facing_zh": "高齡或骨質疏鬆者在輕微跌倒後出現劇烈新發背痛（且無下肢無力、鞍區麻木、排尿異常或頭暈），或下肢放射痛加重但「完全沒有」無力、垂足、發燒或大小便變化時，請停止運動並於當日聯繫醫師評估。",
+          "clinician_rationale_en": "Evaluates suspected vertebral compression fracture without instability/neurologic deficit or worsening uncomplicated radicular pain; any cauda equina sign, motor deficit, fever, or hemodynamic instability escalates immediately to emergency.",
+          "clinician_rationale_zh": "評估無神經缺損與生命徵象不穩之疑似壓迫性骨折，或單純放射痛惡化；凡合併馬尾徵象、肌無力、發燒或生命徵象不穩即升級急診。"
         },
         {
           "trigger_en": "Uncomplicated low back pain persisting >4–6 weeks without red flags",
@@ -450,7 +485,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine follow-up for structured rehabilitation review.",
           "action_zh": "安排例行門診追蹤與復健計畫調整。",
-          "source_ref": "PMID:28192789"
+          "source_ref": "PMID:28192789",
+          "patient_facing_en": "Schedule a routine visit if uncomplicated low back pain without warning signs still persists after 4–6 weeks.",
+          "patient_facing_zh": "若無警訊之單純下背痛持續超過 4–6 週未緩解，請預約門診調整復健與照護計畫。",
+          "clinician_rationale_en": "Per ACP 2017 LBP CPG, persistent subacute/chronic nonspecific LBP beyond 4–6 weeks guides structured exercise, mind-body modalities, or multidisciplinary rehab.",
+          "clinician_rationale_zh": "依 ACP 2017 下背痛指引，逾 4–6 週之亞急性／慢性非特異性下背痛宜銜接結構化運動、身心療法或多專科復健。"
         }
       ],
       "sources": [
@@ -505,7 +544,8 @@
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING: No specific diet cures sciatica (BMJ 2019); adequate fiber/hydration helps avoid constipation straining that acutely spikes intradiscal/radicular pain.",
-          "zh": "SOURCE_PENDING（來源待補）：BMJ 2019 指引無特定療效飲食；補充足夠纖維與水分避免排便過度用力誘發神經根劇痛。"
+          "zh": "SOURCE_PENDING（來源待補）：BMJ 2019 指引無特定療效飲食；補充足夠纖維與水分避免排便過度用力誘發神經根劇痛。",
+          "auto_selectable": false
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -578,7 +618,11 @@
           "escalation_level": "emergency",
           "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (suspected cauda equina syndrome or acute progressive motor deficit).",
           "action_zh": "立即撥打 911（或當地急救電話）或前往急診（高度懷疑馬尾症候群或急性進展性運動缺損）。",
-          "source_ref": "PMID:31744805; PMID:42567778"
+          "source_ref": "PMID:31744805; PMID:42567778",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if you develop groin/buttock numbness, cannot urinate or have new bladder/bowel leakage, develop a foot drop (toes catching when walking), sudden or worsening weakness in one or both legs, or your leg gives way under you.",
+          "patient_facing_zh": "若出現胯下／臀部麻木、無法排尿或新發大小便失禁、新發垂足（走路腳尖絆倒）、單腳或雙腳突然或漸進無力，或患肢軟腳撐不住，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Suspected cauda equina syndrome or acute/rapidly progressive lumbar radicular motor deficit requires emergency ED neurosurgical assessment and urgent MRI.",
+          "clinician_rationale_zh": "高度懷疑馬尾症候群或急性／快速進展之腰椎神經根運動缺損，須立即急診與緊急 MRI 評估。"
         },
         {
           "trigger_en": "Intolerable escalating unilateral radiating leg pain unresponsive to rest OR stable localized sensory numbness WITHOUT motor weakness, foot drop, leg buckling, or cauda equina signs",
@@ -586,7 +630,11 @@
           "escalation_level": "same_day",
           "action_en": "Stop exercises and seek same-day physician evaluation.",
           "action_zh": "停止運動並於當日就醫接受神經學評估。",
-          "source_ref": "PMID:31744805"
+          "source_ref": "PMID:31744805",
+          "patient_facing_en": "Stop exercises and contact your doctor the same day if severe one-sided leg pain keeps escalating despite rest, or if localized numbness appears WITHOUT any leg weakness, foot drop, leg buckling, or bowel/bladder symptoms.",
+          "patient_facing_zh": "若單側下肢劇烈放射痛即使休息仍持續加劇，或出現局部感覺麻木但「完全沒有」肌無力、垂足、軟腳或大小便異常，請停止運動並於當日就醫評估。",
+          "clinician_rationale_en": "Intolerable radicular pain or stable sensory radiculopathy without motor deficit or cauda equina features warrants same-day medical/neurological evaluation (BMJ 2019).",
+          "clinician_rationale_zh": "依 BMJ 2019 指引，無運動缺損與馬尾徵象之劇烈放射痛或穩定感覺異常須當日門診神經評估。"
         },
         {
           "trigger_en": "Persistent radiating leg pain interfering with function beyond 6–8 weeks without red flags",
@@ -594,7 +642,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine follow-up with physician to discuss imaging, physical therapy, or specialist options.",
           "action_zh": "安排例行門診與醫師討論影像、物理治療或專科選項。",
-          "source_ref": "PMID:31744805; PMID:38832179"
+          "source_ref": "PMID:31744805; PMID:38832179",
+          "patient_facing_en": "Schedule a routine doctor visit if radiating leg pain without warning signs still limits your daily activities after 6–8 weeks.",
+          "patient_facing_zh": "若無警訊但坐骨神經放射痛持續超過 6–8 週仍影響日常生活，請預約門診討論復健、影像或專科選項。",
+          "clinician_rationale_en": "Persistent disabling sciatica beyond 6–8 weeks without red flags warrants discussion of MRI correlation, targeted rehabilitation, or specialist options (BMJ 2019; PMID:38832179).",
+          "clinician_rationale_zh": "無紅旗之坐骨神經痛逾 6–8 週仍顯著失能者，建議檢討影像、物理治療與專科轉介選項。"
         }
       ],
       "sources": [
@@ -654,7 +706,8 @@
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING for curative diet; however, optimal glycemic control in patients with diabetes mellitus is clinically relevant because diabetes increases frozen shoulder incidence and prolongs stiffness (JOSPT 2013).",
-          "zh": "SOURCE_PENDING（無特定療效飲食試驗）；但糖尿病為五十肩重要危險因子並延緩復原，維持穩定血糖控制具明確臨床意義（JOSPT 2013）。"
+          "zh": "SOURCE_PENDING（無特定療效飲食試驗）；但糖尿病為五十肩重要危險因子並延緩復原，維持穩定血糖控制具明確臨床意義（JOSPT 2013）。",
+          "auto_selectable": false
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -727,7 +780,11 @@
           "escalation_level": "emergency",
           "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (rule out acute coronary syndrome, septic arthritis, or acute neurological emergency).",
           "action_zh": "立即撥打 911（或當地急救電話）或前往急診（排除急性冠心症、化膿性關節炎或急性神經急症）。",
-          "source_ref": "CDC Heart Attack Signs; PMID:23636125; PMID:41033840"
+          "source_ref": "CDC Heart Attack Signs; PMID:23636125; PMID:41033840",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if left or both-sided shoulder pain occurs with chest pressure, shortness of breath, sweating, jaw pain, or nausea; if the shoulder becomes red, hot, and swollen with fever; or if you have sudden arm/hand weakness or numbness.",
+          "patient_facing_zh": "若左肩或雙肩痛伴胸悶壓迫、呼吸困難、冒冷汗、下巴痛或噁心；肩部紅腫發熱合併發燒；或手臂／手部突發無力麻木，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Excludes acute coronary syndrome (referred shoulder pain), acute septic arthritis of the glenohumeral joint, stroke, and acute cervical cord/nerve root compression.",
+          "clinician_rationale_zh": "排除急性冠心症（牽涉性肩痛）、盂肱關節化膿性關節炎、腦中風及急性頸脊髓／神經根壓迫。"
         },
         {
           "trigger_en": "Sudden severe shoulder pain, visible deformity, or inability to lift the arm after a fall (suspected fracture, dislocation, or acute cuff tear) WITHOUT hemodynamic instability or stroke/cord signs; or new stable localized arm tingling without progressive motor weakness",
@@ -735,7 +792,11 @@
           "escalation_level": "same_day",
           "action_en": "Stop shoulder stretches and seek same-day medical/imaging evaluation.",
           "action_zh": "停止伸展並於當日就醫接受影像與骨科評估。",
-          "source_ref": "PMID:23636125"
+          "source_ref": "PMID:23636125",
+          "patient_facing_en": "Stop shoulder stretches and seek same-day medical care if a fall causes sudden severe shoulder pain, visible joint deformity, or inability to lift your arm (with normal breathing and no stroke signs), or if new stable tingling appears in your arm without weakness.",
+          "patient_facing_zh": "若跌倒後突發劇烈肩痛、關節變形或無法抬臂（呼吸正常且無中風徵象），或手臂出現新發穩定麻刺感且無肌無力，請停止伸展並於當日就醫檢查。",
+          "clinician_rationale_en": "Evaluates acute fracture, glenohumeral dislocation, or traumatic full-thickness rotator cuff tear without hemodynamic instability or stroke/cord signs; progressive motor loss escalates to emergency.",
+          "clinician_rationale_zh": "排除無生命徵象不穩與中風／脊髓徵象之急性骨折、脫位或外傷性肩袖斷裂；進行性肌無力一律升級急診。"
         },
         {
           "trigger_en": "Unremitting severe night pain or plateaued ROM despite 6–12 weeks of stage-appropriate therapy",
@@ -743,7 +804,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Follow up with physician/orthopedics to reassess diagnosis and discuss adjunctive options (e.g., PT, corticosteroid injection).",
           "action_zh": "回診主治／骨科重新確認診斷並討論物理治療或注射等輔助選項。",
-          "source_ref": "PMID:23636125"
+          "source_ref": "PMID:23636125",
+          "patient_facing_en": "Schedule a follow-up with your doctor or orthopedist if severe night pain continues or shoulder movement stays stuck after 6–12 weeks of gentle stage-matched care.",
+          "patient_facing_zh": "若經 6–12 週分期溫和復健仍持續嚴重夜痛或關節活動度停滯，請回診醫師或骨科重新確認診斷並討論後續選項。",
+          "clinician_rationale_en": "Per JOSPT 2013 Adhesive Capsulitis CPG, plateaued ROM or refractory night pain at 6–12 weeks prompts diagnostic reassessment (rule out OA/cuff tear/malignancy) and discussion of PT or intra-articular corticosteroid injection.",
+          "clinician_rationale_zh": "依 JOSPT 2013 五十肩指引，6–12 週仍嚴重夜痛或角度停滯時應複查診斷並討論物理治療或關節內注射等選項。"
         }
       ],
       "sources": [
@@ -797,7 +862,8 @@
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING: No specific dietary regimen is established for rotator cuff tendinopathy; general smoking cessation and metabolic health support tendon healing.",
-          "zh": "SOURCE_PENDING（來源待補）：肩袖肌腱病變無特定飲食處方；戒菸與良好代謝控制有助肌腱修復。"
+          "zh": "SOURCE_PENDING（來源待補）：肩袖肌腱病變無特定飲食處方；戒菸與良好代謝控制有助肌腱修復。",
+          "auto_selectable": false
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -865,12 +931,16 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Shoulder pain with chest pressure/tightness, dyspnea, diaphoresis, or jaw/arm radiation; OR hot/red/swollen shoulder with fever",
-          "trigger_zh": "肩痛伴胸悶、呼吸困難、冒冷汗或下巴／手臂放射痛；或肩部紅腫熱痛伴發燒",
+          "trigger_en": "Shoulder pain with chest pressure/tightness, shortness of breath, cold sweat, or jaw/arm radiation; OR hot, red, swollen shoulder with fever",
+          "trigger_zh": "肩痛伴胸悶壓迫、呼吸困難、冒冷汗或下巴／手臂放射痛；或肩部紅腫熱痛伴發燒",
           "escalation_level": "emergency",
           "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately.",
           "action_zh": "立即撥打 911（或當地急救電話）或前往急診室。",
-          "source_ref": "CDC Heart Attack Warning Signs"
+          "source_ref": "CDC Heart Attack Warning Signs; PMID:30881554",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if shoulder pain comes with chest pressure, shortness of breath, cold sweat, or jaw/arm pain, OR if your shoulder is hot, red, swollen, and you have a fever.",
+          "patient_facing_zh": "若肩痛伴隨胸悶壓迫、呼吸困難、冒冷汗或下巴／手臂放射痛，或肩部紅腫發熱且合併發燒，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Excludes acute coronary syndrome presenting as referred shoulder pain (dyspnea/diaphoresis) and acute glenohumeral septic arthritis requiring urgent ED arthrocentesis and IV antibiotics (PMID:30881554).",
+          "clinician_rationale_zh": "排除以牽涉性肩痛表現之急性冠心症（呼吸困難／冒冷汗），以及須緊急急診關節液穿刺與靜脈抗生素治療之急性化膿性關節炎（PMID:30881554）。"
         },
         {
           "trigger_en": "Sudden \"pop\" and abrupt loss of ability to raise the arm after a fall or heavy lift",
@@ -878,7 +948,11 @@
           "escalation_level": "same_day",
           "action_en": "Stop shoulder loading and obtain same-day orthopedic/medical evaluation for acute full-thickness cuff tear.",
           "action_zh": "停止負重並於當日就醫評估急性肩袖全層斷裂。",
-          "source_ref": "PMID:43091336"
+          "source_ref": "PMID:31599763",
+          "patient_facing_en": "Stop lifting or shoulder exercises and get same-day medical care if you felt a sudden \"pop\" and immediately cannot lift your arm after a fall or heavy lift.",
+          "patient_facing_zh": "若跌倒或提重物時突感「啪」聲並立即無法主動抬臂，請停止負重與運動並於當日就醫檢查。",
+          "clinician_rationale_en": "Sudden trauma with loss of active elevation suggests acute traumatic full-thickness rotator cuff tear or fracture/dislocation requiring prompt orthopedic/imaging assessment per AAOS CPG (PMID:31599763).",
+          "clinician_rationale_zh": "依 AAOS 肩袖傷害指引（PMID:31599763），外傷後突發主動抬臂喪失應當日安排骨科與影像評估急性全層撕裂或骨折脫位。"
         },
         {
           "trigger_en": "No functional improvement after 8–12 weeks of consistent progressive exercise therapy",
@@ -886,7 +960,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Follow up with physician/orthopedics to evaluate imaging or further management.",
           "action_zh": "回診主治／骨科評估影像檢查與後續處置。",
-          "source_ref": "PMID:42260441"
+          "source_ref": "PMID:42260441",
+          "patient_facing_en": "Schedule a visit with your doctor or orthopedist if shoulder function does not improve after 8–12 weeks of consistent progressive exercise.",
+          "patient_facing_zh": "若規律漸進肌力訓練 8–12 週仍無功能改善，請預約主治醫師或骨科門診評估影像與後續方案。",
+          "clinician_rationale_en": "Refractory rotator cuff-related shoulder pain after 8–12 weeks of structured progressive resistance exercise warrants diagnostic imaging review and specialist discussion (PMID:31599763; PMID:42260441).",
+          "clinician_rationale_zh": "經 8–12 週結構化漸進阻力訓練仍未改善之肩袖相關肩痛，宜檢討影像與專科介入選項。"
         }
       ],
       "sources": [
@@ -903,6 +981,20 @@
           "section_locator": "Resistance Exercise Efficacy vs Passive Care",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42260441/",
           "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "31599763",
+          "title": "Management of Rotator Cuff Injuries — AAOS Clinical Practice Guideline Summary (Weber & Chahal, J Am Acad Orthop Surg 2020 Mar 1;28(5):e193-e201)",
+          "section_locator": "Acute Traumatic Tear Evaluation, Physical Therapy & Red-Flag Triage",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31599763/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "pmid": "30881554",
+          "title": "Evaluation and Management of Septic Arthritis and its Mimics in the Emergency Department (Long et al., Am J Emerg Med / PMC6404712, 2019)",
+          "section_locator": "Acute Hot/Swollen Joint with Fever Emergency Recognition & Arthrocentesis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30881554/",
+          "accessed": "2026-12-21"
         }
       ],
       "evidence_level_summary_en": "Strong consistent evidence for progressive resistance exercise as first-line care for atraumatic rotator cuff–related pain.",
@@ -1019,9 +1111,13 @@
           "trigger_en": "Hot, red, severely swollen knee with fever/chills and inability to bear weight; OR new unilateral calf swelling, warmth, redness, and pain (especially with chest pain/shortness of breath)",
           "trigger_zh": "膝關節發熱發紅劇烈腫脹伴發燒畏寒且無法承重；或新發單側小腿腫脹、發熱、發紅與疼痛（尤其伴隨胸痛或呼吸困難）",
           "escalation_level": "emergency",
-          "action_en": "Call 911 (if chest pain/dyspnea or unstable) or go to the nearest Emergency Department immediately (rule out septic arthritis or DVT/PE).",
-          "action_zh": "立即撥打 911（若伴胸痛／呼吸困難或生命徵象不穩）或前往最近急診室（排除化膿性關節炎或深層靜脈栓塞／肺栓塞）。",
-          "source_ref": "PMID:31908163"
+          "action_en": "Call 911 (or local emergency number, especially if chest pain/shortness of breath or feeling faint) or go to the nearest Emergency Department immediately (rule out septic arthritis or blood clot DVT/PE).",
+          "action_zh": "立即撥打 911（或當地急救電話，若伴胸痛／呼吸困難或頭暈不穩尤須叫救護車）或前往最近急診室（排除化膿性關節炎或深層靜脈栓塞／肺栓塞）。",
+          "source_ref": "PMID:30881554; PMID:31908163",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if your knee is hot, red, and severely swollen with fever/chills and you cannot put weight on it, OR if one calf suddenly swells, feels warm/red/painful—especially with chest pain or shortness of breath.",
+          "patient_facing_zh": "若膝關節紅腫發熱劇痛伴發燒畏寒且無法承重，或單側小腿突發腫脹、發熱、發紅與疼痛（特別是合併胸痛或呼吸困難時），請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Acute monoarticular hot swollen knee with fever/inability to bear weight is an orthopedic emergency (septic arthritis, PMID:30881554); unilateral calf swelling/erythema +/- cardiopulmonary symptoms requires immediate ED evaluation for DVT/PE.",
+          "clinician_rationale_zh": "急性單關節紅腫熱痛伴發燒且無法承重屬骨科急症（化膿性關節炎，PMID:30881554）；單側小腿腫痛伴或不伴心肺症狀須立即急診排除 DVT／肺栓塞。"
         },
         {
           "trigger_en": "Sudden mechanical knee locking (unable to straighten), acute swelling after trauma, or repeated mechanical knee giving-way causing falls (WITHOUT neurological foot drop, progressive leg weakness, or acute fracture deformity — which escalate to emergency)",
@@ -1029,7 +1125,11 @@
           "escalation_level": "same_day",
           "action_en": "Stop weight-bearing exercise and contact your physician the same day.",
           "action_zh": "停止承重運動並於當日聯繫醫師評估。",
-          "source_ref": "PMID:35383651"
+          "source_ref": "PMID:35383651",
+          "patient_facing_en": "Stop weight-bearing exercise and call your doctor the same day if your knee suddenly locks and will not straighten, swells right after an injury, or keeps buckling causing falls (if you notice foot drop, progressive leg weakness, or obvious bone deformity, go to the Emergency Department right away).",
+          "patient_facing_zh": "若膝蓋突發卡鎖無法伸直、外傷後急性腫脹或反覆軟腳跌倒，請停止承重運動並於當日聯繫醫師評估（若出現垂足、進行性下肢無力或明顯骨折變形，請立即前往急診）。",
+          "clinician_rationale_en": "Mechanical locking or acute post-traumatic effusion warrants same-day orthopedic/imaging assessment (AAOS 2022 PMID:35383651); neurological foot drop, progressive motor deficit, or fracture deformity escalates to emergency.",
+          "clinician_rationale_zh": "機械性關節卡鎖或外傷後急性積液須當日骨科與影像評估；神經性垂足、進行性肌無力或骨折變形一律升級急診。"
         },
         {
           "trigger_en": "Progressive functional decline limiting walking or sleep despite consistent exercise and conservative measures",
@@ -1037,7 +1137,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine orthopedic/primary care follow-up to review treatment options.",
           "action_zh": "安排主治／骨科門診追蹤評估後續方案。",
-          "source_ref": "PMID:31908163; PMID:35383651"
+          "source_ref": "PMID:31908163; PMID:35383651",
+          "patient_facing_en": "Schedule a routine visit with your primary care doctor or orthopedist if walking or sleep keeps getting worse despite steady exercise and home care.",
+          "patient_facing_zh": "若規律運動與居家照護下步行或睡眠品質仍持續退步，請預約主治醫師或骨科門診討論後續治療選項。",
+          "clinician_rationale_en": "Progressive functional decline despite first-line ACR 2019 / AAOS 2022 nonarthroplasty measures guides multimodal reassessment or surgical consultation.",
+          "clinician_rationale_zh": "依 ACR 2019 與 AAOS 2022 指引，一線非手術照護無效且功能惡化者應安排多模式治療或骨科評估。"
         }
       ],
       "sources": [
@@ -1054,6 +1158,13 @@
           "section_locator": "Non-Arthroplasty Self-Management, Exercise & Weight Management",
           "url": "https://pubmed.ncbi.nlm.nih.gov/35383651/",
           "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "30881554",
+          "title": "Evaluation and Management of Septic Arthritis and its Mimics in the Emergency Department (Long et al., PMC6404712, 2019)",
+          "section_locator": "Acute Septic Knee Joint Recognition & Emergency Drainage",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30881554/",
+          "accessed": "2026-12-21"
         }
       ],
       "evidence_level_summary_en": "High-certainty strong guideline evidence for exercise, weight loss (when overweight/obese), Tai Chi, self-efficacy education, and topical NSAIDs.",
@@ -1171,20 +1282,28 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Sudden explosive \"worst headache of your life\" (thunderclap), headache with fever/stiff neck/rash, facial droop/slurred speech/arm weakness/confusion/seizure, sudden vision loss, OR new severe headache during pregnancy/postpartum",
-          "trigger_zh": "突發雷擊樣「一生最劇烈頭痛」、合併發燒／頸僵／皮疹、臉歪／口齒不清／單側無力／意識混亂／抽搐、突發視力喪失，或孕期／產後新發劇烈頭痛",
+          "trigger_en": "Sudden explosive \"worst headache of your life\" (thunderclap), headache with fever/stiff neck/rash, facial droop/slurred speech/weakness on one side (arm or leg)/confusion/seizure, sudden vision loss or visual changes with new headache over age 50 (suspected giant cell arteritis with visual threat), OR new severe headache during pregnancy/postpartum",
+          "trigger_zh": "突發雷擊樣「一生最劇烈頭痛」、合併發燒／頸部僵硬／皮疹、臉歪／口齒不清／單側手臂或下肢無力／意識混亂／抽搐、突發視力喪失或 50 歲以上新發頭痛伴隨任何視力改變（疑巨細胞動脈炎威脅視力），或孕期／產後新發劇烈頭痛",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
-          "action_zh": "立即撥打 911 或前往急診室。",
-          "source_ref": "CDC Stroke Signs; PMID:43158636"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "source_ref": "CDC Stroke Signs; PMID:34235884; PMID:43158636",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away for a sudden explosive \"worst headache of your life,\" headache with fever/stiff neck/rash, face drooping, trouble speaking, weakness in one arm or leg, confusion, seizure, sudden vision loss, any new vision changes with a new headache after age 50, or a new severe headache during pregnancy or after childbirth.",
+          "patient_facing_zh": "若出現突發如雷擊般「一生最劇烈頭痛」、頭痛伴發燒／頸僵／皮疹、臉部歪斜、口齒不清、單側手腳無力、意識混亂或抽搐、突發視力喪失、50 歲以上新發頭痛合併任何視力改變，或懷孕／產後新發劇烈頭痛，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Rules out subarachnoid hemorrhage, meningitis, acute stroke, eclampsia/preeclampsia, and giant cell arteritis with visual threat (ACR/VF 2021 PMID:34235884 mandates immediate emergency glucocorticoid/ophthalmic evaluation when visual symptoms are present).",
+          "clinician_rationale_zh": "排除蜘蛛膜下腔出血、腦膜炎、急性中風、子癇／子癇前症及威脅視力之巨細胞動脈炎（依 2021 ACR/VF 指引 PMID:34235884，疑似 GCA 合併任何視覺症狀須立即急診與類固醇評估以防永久失明）。"
         },
         {
-          "trigger_en": "New headache onset after age 50 (especially with temple tenderness, jaw pain while chewing, or visual blurring — giant cell arteritis), or rapidly worsening headache over days",
-          "trigger_zh": "50 歲以上新發頭痛（尤伴太陽穴壓痛、咀嚼下顎痠痛或視力模糊，須排除巨細胞動脈炎）或數日內快速惡化之頭痛",
+          "trigger_en": "New headache onset after age 50 (especially with temple tenderness or jaw pain while chewing) WITHOUT any vision changes, OR rapidly worsening headache over days (if any visual blurring, double vision, or vision loss occurs, escalate immediately to emergency)",
+          "trigger_zh": "50 歲以上新發頭痛（尤伴太陽穴壓痛或咀嚼下顎痠痛）但「無」任何視力改變，或數日內快速惡化之頭痛（若合併任何視力模糊、複視或視力喪失，立即升級急診）",
           "escalation_level": "same_day",
-          "action_en": "Contact your physician the same day for urgent evaluation (ESR/CRP/neurological assessment).",
-          "action_zh": "當日聯繫醫師接受緊急評估（含發炎指標與神經學檢查）。",
-          "source_ref": "PMID:43158636"
+          "action_en": "Contact your physician the same day for urgent medical and neurological evaluation.",
+          "action_zh": "當日聯繫醫師接受緊急內科與神經學評估。",
+          "source_ref": "PMID:34235884; PMID:43158636",
+          "patient_facing_en": "Call your doctor the same day if you develop a new headache after age 50 (especially with tender temples or jaw pain when chewing) and your vision is completely normal, or if headaches worsen rapidly over several days. If you notice any blurred vision, double vision, or vision loss, go to the Emergency Department right away.",
+          "patient_facing_zh": "若 50 歲以上新發頭痛（尤伴太陽穴壓痛或咀嚼下顎痠痛）且視力完全正常，或頭痛在數日內快速惡化，請於當日聯繫醫師檢查；一旦出現任何視力模糊、複視或視力喪失，請立即前往急診室。",
+          "clinician_rationale_en": "New-onset headache >50 years with temporal tenderness or jaw claudication without visual symptoms requires same-day inflammatory markers (ESR/CRP) and GCA diagnostic workup (PMID:34235884); ANY visual disturbance elevates immediately to emergency.",
+          "clinician_rationale_zh": "50 歲以上新發頭痛伴太陽穴壓痛或咀嚼跛行且無視覺症狀者，須當日抽檢 ESR／CRP 並啟動 GCA 評估（PMID:34235884）；凡合併視覺異常一律升級急診。"
         },
         {
           "trigger_en": "Increasing headache days (≥4–8 days/month) or relying on acute pain medicines >2 days/week",
@@ -1192,7 +1311,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine follow-up with primary care or neurology to discuss preventive treatment.",
           "action_zh": "安排主治或神經科門診評估預防性治療方案。",
-          "source_ref": "PMID:41721442"
+          "source_ref": "PMID:41721442",
+          "patient_facing_en": "Schedule a routine visit with your primary care clinician or neurologist if headaches happen 4–8 or more days a month or you need acute pain medicines more than 2 days a week.",
+          "patient_facing_zh": "若每月頭痛達 4–8 天以上，或每週需要服用急性止痛藥超過 2 天，請預約主治醫師或神經科門診討論預防性治療。",
+          "clinician_rationale_en": "High migraine frequency or frequent acute analgesic use (>=2–3 days/week) raises risk of medication-overuse headache and indicates need for preventive therapy review (OVERCOME US study PMID:41721442).",
+          "clinician_rationale_zh": "高頻發作或頻繁使用急性止痛藥增加藥物過度使用頭痛風險，應依 OVERCOME 研究（PMID:41721442）評估預防用藥。"
         }
       ],
       "sources": [
@@ -1209,6 +1332,13 @@
           "section_locator": "Preventive Care Escalation & Acute Medication Overuse Prevention",
           "url": "https://pubmed.ncbi.nlm.nih.gov/41721442/",
           "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "34235884",
+          "title": "2021 American College of Rheumatology/Vasculitis Foundation Guideline for the Management of Giant Cell Arteritis and Takayasu Arteritis (Maz et al., Arthritis Rheumatol 2021;73(8):1349-1365)",
+          "section_locator": "Giant Cell Arteritis Visual Threat Emergency Escalation & Immediate Glucocorticoid Evaluation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34235884/",
+          "accessed": "2026-12-21"
         }
       ],
       "evidence_level_summary_en": "Moderate-to-high evidence for regular sleep/meals, aerobic exercise, behavioral relaxation, and MOH prevention; low certainty for universal food-elimination diets.",
@@ -1319,28 +1449,40 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Exertional jaw pain with chest tightness/shortness of breath/sweating; OR fever with facial swelling, difficulty swallowing, or inability to open mouth",
-          "trigger_zh": "活動誘發下顎痛伴胸悶／氣喘／冒冷汗；或發燒合併臉部腫脹、吞嚥困難或牙關緊閉",
+          "trigger_en": "Jaw pain brought on by exertion with chest tightness/shortness of breath/sweating; fever with facial swelling, trouble swallowing, or inability to open your mouth; OR jaw chewing pain/headache after age 50 accompanied by any visual changes or vision loss (suspected giant cell arteritis)",
+          "trigger_zh": "活動誘發下顎痛伴胸悶／呼吸困難／冒冷汗；發燒合併臉部腫脹、吞嚥困難或牙關緊閉；或 50 歲以上咀嚼下顎痛／頭痛合併任何視力改變或視力喪失（疑巨細胞動脈炎）",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out cardiac ischemia or deep-space dental infection).",
-          "action_zh": "立即撥打 911 或前往急診（排除心肌缺血或深層顏面感染）。",
-          "source_ref": "CDC Heart Attack Signs; PMID:38101929"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (rule out cardiac ischemia, deep-space dental infection, or vision-threatening giant cell arteritis).",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室（排除心肌缺血、深層顏面感染或威脅視力之巨細胞動脈炎）。",
+          "source_ref": "CDC Heart Attack Signs; PMID:38101929; PMID:34235884",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if jaw pain happens with activity plus chest tightness, shortness of breath, or sweating; if you have fever with facial swelling, trouble swallowing, or cannot open your mouth; or if you are over 50 with jaw chewing pain and any blurred vision, double vision, or vision loss.",
+          "patient_facing_zh": "若活動時出現下顎痛伴胸悶、呼吸困難或冒冷汗；發燒合併臉腫、吞嚥困難或張不開嘴；或 50 歲以上咀嚼下顎痛伴隨任何視力模糊、複視或視力喪失，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Excludes exertional cardiac ischemia presenting as jaw angina, deep-space odontogenic infection/airway threat (trismus/dysphagia), and giant cell arteritis with visual threat (PMID:34235884).",
+          "clinician_rationale_zh": "排除以運動誘發下顎痛表現之心絞痛／心肌缺血、深頸部齒源性感染氣道風險，及合併視覺症狀之巨細胞動脈炎（PMID:34235884）。"
         },
         {
-          "trigger_en": "Acute jaw locking (stuck open or stuck closed), trauma, OR new jaw chewing fatigue/pain in age >50 with headache or visual changes (giant cell arteritis)",
-          "trigger_zh": "急性下顎卡住（張開合不上或閉合打不開）、外傷，或 50 歲以上新發咀嚼無力痠痛伴頭痛／視力改變（疑巨細胞動脈炎）",
+          "trigger_en": "Sudden jaw locking (stuck open or stuck closed), facial trauma, OR new jaw chewing fatigue/pain after age 50 with headache WITHOUT visual changes (any visual change escalates immediately to emergency)",
+          "trigger_zh": "急性下顎卡住（張開合不上或閉合打不開）、顏面外傷，或 50 歲以上新發咀嚼無力痠痛伴頭痛且「無」視力改變（凡伴視力改變立即升級急診）",
           "escalation_level": "same_day",
           "action_en": "Seek same-day dental/medical evaluation.",
           "action_zh": "當日接受牙科或內科緊急評估。",
-          "source_ref": "PMID:38101929"
+          "source_ref": "PMID:38101929; PMID:34235884",
+          "patient_facing_en": "Get same-day dental or medical care if your jaw suddenly locks open or closed, after a jaw injury, or if you are over 50 with new jaw tiring/pain when chewing and normal vision (if any vision changes occur, go to the Emergency Department right away).",
+          "patient_facing_zh": "若下顎突然卡住合不上或打不開、顏面受傷，或 50 歲以上新發咀嚼痠痛無力且視力正常，請當日接受牙科或內科檢查（若合併任何視力改變，請立即前往急診室）。",
+          "clinician_rationale_en": "Evaluates acute TMJ dislocation/disc displacement, mandibular fracture, or non-visual jaw claudication of giant cell arteritis (ESR/CRP workup per PMID:34235884).",
+          "clinician_rationale_zh": "評估急性顳顎關節脫位／關節盤移位、下顎骨折，或無視覺症狀之 GCA 咀嚼跛行（當日抽驗 ESR／CRP，PMID:34235884）。"
         },
         {
           "trigger_en": "Persistent jaw pain lasting >4–6 weeks despite self-care",
           "trigger_zh": "居家照護逾 4–6 週仍持續下顎疼痛",
           "escalation_level": "routine_follow_up",
           "action_en": "Follow up with dentist/orofacial pain specialist or physical therapist for conservative multimodal care (CBT, PT, splint evaluation).",
-          "action_zh": "安排牙科／口腔顏面疼痛專科或物理治療門診評估保守整合方案。",
-          "source_ref": "PMID:38101929"
+          "action_zh": "安排牙科／口腔顏面疼痛專科或物理治療門診，評估保守整合方案（如認知行為治療 CBT、物理治療或咬合板評估）。",
+          "source_ref": "PMID:38101929",
+          "patient_facing_en": "Schedule a routine visit with a dentist, facial pain specialist, or physical therapist if jaw pain lasts more than 4–6 weeks despite home self-care.",
+          "patient_facing_zh": "若居家照護超過 4–6 週仍持續下顎疼痛，請預約牙科、口腔顏面疼痛專科或物理治療門診，討論 CBT、物理治療或咬合板等保守方案。",
+          "clinician_rationale_en": "Per BMJ 2023 TMD CPG (PMID:38101929), persistent chronic TMD >4–6 weeks prioritizes strong conservative multimodal options (CBT, therapist-assisted jaw mobilization/exercise) over irreversible occlusal/surgical procedures.",
+          "clinician_rationale_zh": "依 BMJ 2023 TMD 指引（PMID:38101929），持續逾 4–6 週之慢性疼痛優先採保守多模式介入（CBT、治療師輔助下顎活動與運動），避免不可逆處置。"
         }
       ],
       "sources": [
@@ -1357,6 +1499,13 @@
           "section_locator": "Conservative First-Line Pathways",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42930579/",
           "accessed": "2026-12-16"
+        },
+        {
+          "pmid": "34235884",
+          "title": "2021 American College of Rheumatology/Vasculitis Foundation Guideline for the Management of Giant Cell Arteritis and Takayasu Arteritis (Maz et al., Arthritis Rheumatol 2021;73(8):1349-1365)",
+          "section_locator": "Jaw Claudication & Visual Symptoms in Suspected Giant Cell Arteritis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34235884/",
+          "accessed": "2026-12-21"
         }
       ],
       "evidence_level_summary_en": "Strong BMJ 2023 CPG evidence for conservative multimodal self-care, jaw exercises, and CBT; strong recommendation against irreversible occlusal interventions.",
@@ -1470,12 +1619,16 @@
       },
       "stop_activity_and_seek_care": [
         {
-          "trigger_en": "Imminent self-harm/active suicide attempt/immediate physical danger, episodes of sleep-driving or complex sleep behaviors on sleep medication, or acute severe confusion/hallucinations (vs suicidal thoughts/distress WITHOUT immediate physical danger)",
-          "trigger_zh": "立即自傷行為／正在進行自殺企圖／立即人身危險、服用安眠藥後出現夢遊／夢駕等複雜睡眠行為，或急性嚴重意識混亂／幻覺（另區分：無立即人身危險之自殺念頭／情緒危機）",
+          "trigger_en": "Imminent self-harm/active suicide attempt/immediate physical danger, episodes of sleepwalking, sleep-driving, or other complex sleep behaviors on prescription sleep medication, or acute severe confusion/hallucinations (separately: suicidal thoughts/distress WITHOUT immediate physical danger)",
+          "trigger_zh": "立即自傷行為／正在進行自殺企圖／立即人身危險、服用處方安眠藥後出現夢遊、夢駕等複雜睡眠行為，或急性嚴重意識混亂／幻覺（另區分：無立即人身危險之自殺念頭／情緒危機）",
           "escalation_level": "emergency",
-          "action_en": "For imminent self-harm, immediate physical danger, sleep-driving, or acute confusion/hallucinations: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately (stop zolpidem immediately if complex sleep behaviors occur). For suicidal thoughts/crisis support WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 immediately if imminent physical danger develops.",
-          "action_zh": "若屬立即自傷、立即人身危險、夢駕或急性意識混亂／幻覺：立即撥打 911（或當地急救電話，如台灣 119）或前往最近急診室（出現複雜睡眠行為須即刻停用 zolpidem）。若屬無立即人身危險之自殺念頭／情緒危機支持：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即人身危險立即轉撥 911。",
-          "source_ref": "PMID:37338872; PMID:41087640; SAMHSA 988 FAQs; FDA Zolpidem SPL"
+          "action_en": "For imminent self-harm, immediate physical danger, sleep-driving/complex sleep behaviors causing danger, or acute confusion/hallucinations: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately (stop the prescription sleep medicine—e.g., zolpidem, eszopiclone, or zaleplon—immediately if complex sleep behaviors occur and contact your prescriber). For suicidal thoughts/crisis support WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 immediately if imminent physical danger develops.",
+          "action_zh": "若屬立即自傷、立即人身危險、夢駕等高危複雜睡眠行為或急性意識混亂／幻覺：立即撥打 911（或當地急救電話，如台灣 119）或前往最近急診室（凡出現夢遊／夢駕等複雜睡眠行為，須即刻停用 zolpidem、eszopiclone 或 zaleplon 等處方安眠藥並聯繫開藥醫師）。若屬無立即人身危險之自殺念頭／情緒危機支持：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即人身危險立即轉撥 911。",
+          "source_ref": "PMID:37338872; PMID:41087640; SAMHSA 988 FAQs; FDA Drug Safety Communication 2019-04-30 (Z-drug Boxed Warning)",
+          "patient_facing_en": "If there is any immediate danger of self-harm, active suicide attempt, sleep-driving, or sudden severe confusion/hallucinations, call 911 (or your local emergency number) or go to the nearest Emergency Department right away. If you ever sleepwalk, sleep-drive, or do things while not fully awake on a prescription sleep pill (such as zolpidem, eszopiclone, or zaleplon), stop taking it immediately and call your doctor. For suicidal thoughts or emotional crisis WITHOUT immediate physical danger, call or text 988 (24/7; or your local crisis line), and call 911 right away if immediate danger develops.",
+          "patient_facing_zh": "若有任何立即自傷危險、正在自殺企圖、夢駕或突發嚴重意識混亂／幻覺，請立即撥打 911（或當地急救電話，如台灣 119）或前往急診室。若服用處方安眠藥（如 zolpidem、eszopiclone、zaleplon）後發生夢遊、夢駕或半睡狀態活動，請即刻停藥並聯繫醫師。若屬無立即人身危險的自殺念頭或情緒危機，請撥打或簡訊 988（台灣 1925），若出現立即危險則立刻撥打 911。",
+          "clinician_rationale_en": "Separates 911 emergency response for imminent physical danger from 988 behavioral crisis counseling (PMID:41087640); enforces FDA 2019 Boxed Warning and strict contraindication against continuing/re-prescribing eszopiclone, zaleplon, or zolpidem after any complex sleep behavior episode.",
+          "clinician_rationale_zh": "嚴格區分立即人身危險（911）與無立即危險之危機諮商（988，PMID:41087640）；並依 FDA 2019 黑框警語規定，曾發生複雜睡眠行為者須即刻停用並終生禁忌再使用 Z-drugs（zolpidem／eszopiclone／zaleplon）。"
         },
         {
           "trigger_en": "Severe daytime drowsiness causing near-miss driving accidents, or sudden emergence of racing thoughts/decreased need for sleep (suspected mania)",
@@ -1483,7 +1636,11 @@
           "escalation_level": "same_day",
           "action_en": "Do not drive; contact your physician/psychiatrist the same day.",
           "action_zh": "立即停止駕車並於當日聯繫主治或精神科醫師。",
-          "source_ref": "PMID:33164742"
+          "source_ref": "PMID:33164742",
+          "patient_facing_en": "Do not drive and call your doctor or psychiatrist the same day if severe daytime sleepiness nearly causes a crash, or if you suddenly have racing thoughts and feel wired with very little need for sleep.",
+          "patient_facing_zh": "若嚴重白天嗜睡已危及駕車安全，或突然出現思緒奔馳、幾乎不睡卻極度亢奮，請立即停止駕車並於當日聯繫主治或精神科醫師。",
+          "clinician_rationale_en": "Screens for medication-induced next-day driving impairment and emergent manic/hypomanic switch triggered by sleep deprivation or sleep-restriction therapy (AASM 2021 PMID:33164742).",
+          "clinician_rationale_zh": "篩檢藥物導致之次日駕車風險，及睡眠剝奪或睡眠限制療法誘發之躁期轉換（AASM 2021 PMID:33164742）。"
         },
         {
           "trigger_en": "Loud snoring/gasping (possible OSA) or insomnia persisting >3 months despite behavioral changes",
@@ -1491,7 +1648,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine medical visit for sleep study screening or formal CBT-I referral.",
           "action_zh": "安排例行門診評估睡眠呼吸檢查或正式 CBT-I 轉介。",
-          "source_ref": "PMID:33164742; PMID:41975142"
+          "source_ref": "PMID:33164742; PMID:41975142",
+          "patient_facing_en": "Schedule a routine doctor visit if you snore loudly or gasp for air at night, or if insomnia lasts longer than 3 months despite habit changes.",
+          "patient_facing_zh": "若夜間大聲打鼾或憋氣喘息，或調整作息後失眠仍超過 3 個月，請預約門診評估睡眠檢查或正式認知行為失眠治療（CBT-I）。",
+          "clinician_rationale_en": "Prompts obstructive sleep apnea screening (polysomnography/HSAT) and referral to multi-component CBT-I (first-line strong recommendation per AASM 2021 PMID:33164742; combination guidance PMID:41975142).",
+          "clinician_rationale_zh": "提示評估阻塞性睡眠呼吸中止症，並轉介一線多組成 CBT-I（AASM 2021 強推薦 PMID:33164742；合併治療指引 PMID:41975142）。"
         }
       ],
       "sources": [
@@ -1508,6 +1669,12 @@
           "section_locator": "Behavioral + Pharmacologic Safety Coordination",
           "url": "https://pubmed.ncbi.nlm.nih.gov/41975142/",
           "accessed": "2026-12-16"
+        },
+        {
+          "title": "FDA Drug Safety Communication: FDA adds Boxed Warning for risk of serious injuries caused by sleepwalking with certain prescription insomnia medicines (eszopiclone, zaleplon, zolpidem) (2019-04-30)",
+          "section_locator": "Boxed Warning & Contraindication: Complex Sleep Behaviors (Sleepwalking, Sleep-Driving) — Discontinue Immediately",
+          "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-adds-boxed-warning-risk-serious-injuries-caused-sleepwalking-certain-prescription-insomnia",
+          "accessed": "2026-12-21"
         }
       ],
       "evidence_level_summary_en": "High-certainty strong guideline evidence for multi-component CBT-I; low certainty for standalone sleep hygiene tips without behavioral therapy.",
@@ -1556,7 +1723,8 @@
         "sleep": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING: Direct trials linking isolated sleep hygiene to chronic constipation resolution are limited; consistent morning wake/breakfast routines harness the gastrocolic reflex.",
-          "zh": "SOURCE_PENDING（來源待補）：單獨睡眠干預治療便秘之直接試驗有限；固定晨起與早餐時間有助啟動胃結腸反射。"
+          "zh": "SOURCE_PENDING（來源待補）：單獨睡眠干預治療便秘之直接試驗有限；固定晨起與早餐時間有助啟動胃結腸反射。",
+          "auto_selectable": false
         },
         "stretching_mobility": {
           "evidence_layer": "modern_biomedical",
@@ -1624,17 +1792,25 @@
           "trigger_en": "Severe escalating abdominal pain/distension, persistent vomiting, inability to pass gas or stool, fever, OR heavy rectal bleeding/black tarry stools",
           "trigger_zh": "劇烈惡化腹痛腹脹、持續嘔吐、完全無法排氣排便、發燒，或大量血便／解黑便",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately (rule out bowel obstruction, perforation, or GI hemorrhage).",
-          "action_zh": "立即撥打 911 或前往急診（排除腸梗阻、腸穿孔或腸胃道出血）。",
-          "source_ref": "PMID:37211380"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (rule out bowel obstruction, perforation, or GI hemorrhage).",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室（排除腸梗阻、腸穿孔或腸胃道出血）。",
+          "source_ref": "PMID:37211380",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if you have severe worsening belly pain or swelling, ongoing vomiting, cannot pass gas or stool at all, have a fever, or pass heavy blood or black tar-like stools.",
+          "patient_facing_zh": "若出現劇烈惡化腹痛腹脹、持續嘔吐、完全無法排氣或排便、發燒，或大量血便／解出黑柏油狀糞便，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Evaluates acute bowel obstruction, visceral perforation, ischemic colitis, or major gastrointestinal hemorrhage.",
+          "clinician_rationale_zh": "排除急性腸阻塞、臟器穿孔、缺血性結腸炎或大量消化道出血。"
         },
         {
           "trigger_en": "New small-volume/non-massive rectal bleeding, unintentional weight loss, or persistent severe constipation in older/medically complex patients (heavy bleeding or melena escalates to emergency)",
           "trigger_zh": "新發少量非大量血便、不明原因體重減輕，或高齡／共病患者持續嚴重便秘（大量血便或黑便一律升級急診）",
           "escalation_level": "same_day",
-          "action_en": "Contact your physician the same day for urgent medical evaluation and colorectal screening review.",
-          "action_zh": "於當日聯繫醫師接受緊急門診評估與大腸檢查確認。",
-          "source_ref": "PMID:37211380"
+          "action_en": "Contact your physician the same day for urgent medical and diagnostic colorectal evaluation.",
+          "action_zh": "於當日聯繫醫師接受緊急門診與大腸鑑別診斷評估。",
+          "source_ref": "PMID:37211380",
+          "patient_facing_en": "Call your doctor the same day if you notice new small amounts of blood in your stool, unexplained weight loss, or persistent severe constipation when you are older or have other major medical conditions. (Heavy bleeding or black tar-like stools require the Emergency Department right away.)",
+          "patient_facing_zh": "若新發現少量血便、不明原因體重減輕，或高齡／共病者持續嚴重便秘，請於當日聯繫醫師安排大腸檢查與評估（若是大量血便或黑便，請立即前往急診室）。",
+          "clinician_rationale_en": "Alarm features in constipation (hematochezia, unintended weight loss, new severe onset in older/medically complex patients) require prompt diagnostic colorectal evaluation rather than routine asymptomatic screening (AGA-ACG 2023 PMID:37211380; PMID:39886333).",
+          "clinician_rationale_zh": "依 AGA-ACG 2023 指引，便秘伴隨警訊症狀（血便、體重減輕、高齡新發嚴重便秘）須安排診斷性大腸鏡與鑑別評估，而非一般無症狀篩檢。"
         },
         {
           "trigger_en": "Uncomplicated constipation failing to improve after 2–4 weeks of fiber/hydration/lifestyle adjustment",
@@ -1642,7 +1818,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Follow up with primary care/gastroenterology to discuss OTC osmotic options (e.g., PEG) or pelvic floor evaluation.",
           "action_zh": "安排主治／腸胃科門診討論滲透性瀉藥（如 PEG）或骨盆底功能評估。",
-          "source_ref": "PMID:37211380; PMID:39886333"
+          "source_ref": "PMID:37211380; PMID:39886333",
+          "patient_facing_en": "Schedule a routine visit with your doctor if simple constipation without warning signs does not improve after 2–4 weeks of gradual fiber, fluids, and routine changes.",
+          "patient_facing_zh": "若無警訊之單純便秘經 2–4 週纖維、水分與生活調整仍未改善，請預約門診討論滲透性瀉藥（如 PEG）或骨盆底功能評估。",
+          "clinician_rationale_en": "Guides evidence-based escalation to PEG osmotic laxatives (strong AGA-ACG 2023 recommendation) or anorectal physiology/pelvic floor dyssynergia evaluation (PMID:37211380; PMID:39886333).",
+          "clinician_rationale_zh": "依 AGA-ACG 2023 指引階梯評估滲透性瀉藥（PEG 強推薦）或骨盆底協同失調檢查。"
         }
       ],
       "sources": [
@@ -1776,9 +1956,13 @@
           "trigger_en": "Chest pressure/pain radiating to jaw/neck/arm/back, shortness of breath, sweating, or vomiting blood / black tarry stools",
           "trigger_zh": "胸悶胸痛放射至下巴／頸／臂／背、呼吸困難、冒冷汗，或吐血／解黑便",
           "escalation_level": "emergency",
-          "action_en": "Call 911 or go to the nearest Emergency Department immediately.",
-          "action_zh": "立即撥打 911 或前往急診室。",
-          "source_ref": "PMID:34807007; CDC Heart Attack Signs"
+          "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately.",
+          "action_zh": "立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "source_ref": "PMID:34807007; CDC Heart Attack Signs",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away if you have chest pressure or pain spreading to your jaw, neck, arm, or back, shortness of breath, cold sweat, or if you vomit blood or pass black tar-like stools.",
+          "patient_facing_zh": "若出現胸悶或胸痛放射至下巴、頸部、手臂或背部、呼吸困難、冒冷汗，或吐血／解出黑柏油狀糞便，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Excludes acute coronary syndrome mimicking reflux chest discomfort and acute upper gastrointestinal hemorrhage (ACG 2022 PMID:34807007; CDC Heart Attack Signs).",
+          "clinician_rationale_zh": "排除偽裝為胃酸逆流胸悶之急性冠心症，以及急性上消化道出血（ACG 2022 PMID:34807007）。"
         },
         {
           "trigger_en": "New difficulty swallowing (food sticking), painful swallowing, persistent vomiting, or unintentional weight loss (escalate to emergency if completely unable to swallow liquids/secretions)",
@@ -1786,7 +1970,11 @@
           "escalation_level": "same_day",
           "action_en": "Contact your physician the same day to arrange urgent GI/endoscopy evaluation.",
           "action_zh": "於當日聯繫醫師安排緊急腸胃科與胃鏡評估。",
-          "source_ref": "PMID:34807007"
+          "source_ref": "PMID:34807007",
+          "patient_facing_en": "Call your doctor the same day if you develop new trouble swallowing (food feeling stuck), pain when swallowing, ongoing vomiting, or unplanned weight loss. If you cannot swallow liquids or your own saliva at all, go to the Emergency Department right away.",
+          "patient_facing_zh": "若新出現吞嚥困難（感覺食物卡住）、吞嚥疼痛、持續嘔吐或不明原因體重減輕，請於當日聯繫醫師安排檢查；若完全無法吞嚥液體或口水，請立即前往急診室。",
+          "clinician_rationale_en": "ACG 2022 GERD guideline (PMID:34807007) recommends prompt upper endoscopy for dysphagia, odynophagia, persistent vomiting, or unintentional weight loss; complete esophageal food impaction/inability to handle secretions escalates to emergency.",
+          "clinician_rationale_zh": "依 ACG 2022 指引（PMID:34807007），吞嚥困難、吞嚥痛、持續嘔吐或體重減輕為胃鏡檢查警訊；若完全無法吞嚥液體或唾液（疑似完全食道嵌塞）即升級急診。"
         },
         {
           "trigger_en": "Typical heartburn persisting >4–8 weeks despite lifestyle changes or OTC therapy",
@@ -1794,7 +1982,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine primary care/GI follow-up to confirm diagnosis and long-term plan.",
           "action_zh": "安排主治／腸胃科門診確認診斷與長期處置。",
-          "source_ref": "PMID:34807007"
+          "source_ref": "PMID:34807007",
+          "patient_facing_en": "Schedule a routine doctor visit if typical heartburn without warning signs continues past 4–8 weeks despite lifestyle changes or short-term OTC medicine.",
+          "patient_facing_zh": "若無警訊之典型火燒心經 4–8 週生活調整或短期成藥仍持續，請預約門診確認診斷與長期照護方案。",
+          "clinician_rationale_en": "Persistent typical reflux symptoms >4–8 weeks warrant confirmation of GERD diagnosis, PPI optimization/deprescribing review, and evaluation for non-erosive reflux or alternative causes (PMID:34807007).",
+          "clinician_rationale_zh": "持續逾 4–8 週之典型逆流症狀須回診確認診斷、檢視制酸劑長期安全性或評估其他病因。"
         }
       ],
       "sources": [
@@ -1848,7 +2040,8 @@
         "diet": {
           "evidence_layer": "SOURCE_PENDING",
           "en": "SOURCE_PENDING (low-certainty dietary evidence): Small trials explore omega-3 fatty acids, ginger, and anti-inflammatory eating patterns, but Cochrane/systematic reviews rate dietary evidence low certainty; focus on steady hydration and iron-rich foods if menstrual flow is moderate-to-heavy.",
-          "zh": "SOURCE_PENDING（飲食實證確定性較低）：小型試驗探討 Omega-3、生薑與抗發炎飲食，但系統回顧評為低確定性證據；經量偏多者宜確保水分與富含鐵質之均衡飲食。"
+          "zh": "SOURCE_PENDING（飲食實證確定性較低）：小型試驗探討 Omega-3、生薑與抗發炎飲食，但系統回顧評為低確定性證據；經量偏多者宜確保水分與富含鐵質之均衡飲食。",
+          "auto_selectable": false
         },
         "sleep": {
           "evidence_layer": "modern_biomedical",
@@ -1921,15 +2114,23 @@
           "escalation_level": "emergency",
           "action_en": "Call 911 (or local emergency number) or go to the nearest Emergency Department immediately (rule out ectopic pregnancy, ovarian torsion, hemorrhagic shock, or severe PID/sepsis).",
           "action_zh": "立即撥打 911（或當地急救電話）或前往急診（排除子宮外孕、卵巢扭轉、出血性休克或嚴重骨盆腔感染／敗血症）。",
-          "source_ref": "PMID:29470343 (ACOG PB 193); PMID:34292926 (CDC STI 2021 PID)"
+          "source_ref": "PMID:29470343 (ACOG PB 193); PMID:34292926 (CDC STI 2021 PID)",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away for sudden severe one-sided or lower belly pain when you could be pregnant, feeling dizzy or fainting, soaking through 1 or more pads/tampons every hour for 2 hours in a row, or a high fever with severe pelvic pain.",
+          "patient_facing_zh": "若可能或確認懷孕下突發劇烈單側或全下腹痛、頭暈昏厥、連續 2 小時以上每小時浸透 1 片以上衛生棉或棉條，或高燒合併劇烈骨盆痛，請立即撥打 911（或當地急救電話）或前往最近急診室。",
+          "clinician_rationale_en": "Rules out ruptured ectopic pregnancy (ACOG PB 193 PMID:29470343), ovarian torsion, hemorrhagic hypovolemia, and severe PID/tubo-ovarian abscess/sepsis (CDC STI 2021 PMID:34292926).",
+          "clinician_rationale_zh": "排除子宮外孕破裂（ACOG PB 193 PMID:29470343）、卵巢扭轉、出血性休克及重度骨盆腔發炎／敗血症（CDC STI 2021 PMID:34292926）。"
         },
         {
-          "trigger_en": "New foul-smelling discharge with pelvic pain/low-grade fever, or acute pain far worse than usual cycles",
-          "trigger_zh": "新發異味分泌物伴骨盆痛／低燒，或劇痛程度顯著超過過往週期",
+          "trigger_en": "New foul-smelling vaginal discharge with pelvic pain or low-grade fever, OR acute pelvic pain far worse than usual cycles WITHOUT high fever, fainting, heavy hemorrhage, or possible pregnancy (escalate immediately to emergency if high fever, fainting, heavy bleeding, or possible pregnancy is present)",
+          "trigger_zh": "新發異味陰道分泌物伴骨盆痛或低燒，或劇痛顯著超過過往週期且「無」高燒、昏厥、大出血或懷孕可能（若見高燒、昏厥、大出血或可能懷孕一律升級急診）",
           "escalation_level": "same_day",
           "action_en": "Contact your physician/gynecologist the same day for evaluation.",
           "action_zh": "當日聯繫醫師／婦科接受評估。",
-          "source_ref": "PMID:30654775"
+          "source_ref": "PMID:34292926 (CDC STI 2021 PID); PMID:30654775",
+          "patient_facing_en": "Call your doctor or gynecologist the same day for new foul-smelling discharge with pelvic pain or mild fever, or menstrual pain far worse than your usual pattern. If you develop a high fever, feel faint, bleed heavily, or might be pregnant, go to the Emergency Department right away.",
+          "patient_facing_zh": "若出現新發異味分泌物伴骨盆痛或低燒，或經痛遠較平時劇烈，請於當日聯繫醫師／婦科評估；若出現高燒、頭暈昏厥、大出血或可能懷孕，請立即前往急診室。",
+          "clinician_rationale_en": "Prompt outpatient PID evaluation and empiric antimicrobial therapy prevent tubal scarring per CDC 2021 STI guidelines (PMID:34292926); pregnancy test mandatory before attributing acute severe pelvic pain to primary dysmenorrhea.",
+          "clinician_rationale_zh": "依 CDC 2021 指南（PMID:34292926），疑似輕中度 PID 須當日評估與啟動治療；急性異常劇痛必須先驗孕排除妊娠急症。"
         },
         {
           "trigger_en": "Dysmenorrhea starting after age 25, worsening progressively, accompanied by painful intercourse, or failing to respond after 3 cycles of conservative care",
@@ -1937,7 +2138,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine gynecologic evaluation to screen for secondary dysmenorrhea (endometriosis, adenomyosis, fibroids).",
           "action_zh": "安排婦科門診檢查排除次發性痛經（子宮內膜異位、肌腺症、肌瘤）。",
-          "source_ref": "PMID:31538328"
+          "source_ref": "PMID:31538328",
+          "patient_facing_en": "Schedule a routine gynecology visit if painful periods start after age 25, keep getting worse, come with pain during sex, or do not improve after 3 cycles of self-care.",
+          "patient_facing_zh": "若 25 歲後才開始痛經、痛感逐年加重、伴隨性交痛，或居家照護 3 個週期仍未緩解，請預約婦科門診排除次發性痛經。",
+          "clinician_rationale_en": "Screens for secondary dysmenorrhea etiologies (endometriosis, adenomyosis, uterine fibroids) when presentation deviates from typical adolescent primary dysmenorrhea (PMID:31538328).",
+          "clinician_rationale_zh": "偏離典型原發性痛經病程者須由婦科篩檢子宮內膜異位、肌腺症或子宮肌瘤等次發性病因。"
         }
       ],
       "sources": [
@@ -2087,7 +2292,11 @@
           "escalation_level": "emergency",
           "action_en": "For chest pain, dyspnea, DVT/PE, neurological deficit, or imminent self-harm/immediate physical danger: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately. For suicidal thoughts/distress WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 if imminent danger develops.",
           "action_zh": "若出現胸痛、呼吸困難、DVT／肺栓塞、神經缺損或立即自傷／立即人身危險：立即撥打 911（或當地急救電話，如台灣 119）或前往急診室。若屬無立即人身危險之自殺念頭／情緒危機：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即危險立即轉撥 911。",
-          "source_ref": "FDA Estradiol SPL; PMID:37338872; PMID:41087640; SAMHSA 988 FAQs"
+          "source_ref": "FDA Estradiol SPL; PMID:37338872; PMID:41087640; SAMHSA 988 FAQs",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away for chest pain/pressure, sudden trouble breathing, one-sided leg swelling/pain (especially while using hormone therapy), sudden face/arm/speech changes, or any immediate danger of self-harm. For suicidal thoughts or emotional distress WITHOUT immediate physical danger, call or text 988 (24/7; or your local crisis line), calling 911 right away if immediate danger develops.",
+          "patient_facing_zh": "若出現胸痛胸悶、突發呼吸困難、單側小腿腫痛（尤其使用荷爾蒙治療期間）、突發臉歪／單側無力／說話異常，或有任何立即自傷／人身危險，請立即撥打 911（或當地急救電話，如台灣 119）或前往急診室。若屬無立即人身危險的自殺念頭或情緒困擾，請撥打或簡訊 988（台灣 1925），若出現立即危險則立刻撥打 911。",
+          "clinician_rationale_en": "Rules out venous thromboembolism/PE, acute myocardial infarction, and stroke (FDA Estradiol SPL Boxed Warning/Warnings), while preserving strict 911 vs 988 crisis separation (PMID:37338872; PMID:41087640).",
+          "clinician_rationale_zh": "排除雌激素相關靜脈血栓／肺栓塞、心肌梗塞與腦中風（FDA Estradiol 仿單警語），並維持 911 與 988 危機分流（PMID:37338872；PMID:41087640）。"
         },
         {
           "trigger_en": "ANY postmenopausal vaginal bleeding or spotting, OR drenching night sweats with fever/unexplained weight loss (escalate to emergency if heavy bleeding causes dizziness/instability)",
@@ -2095,15 +2304,23 @@
           "escalation_level": "same_day",
           "action_en": "Contact your physician/gynecologist the same day to arrange urgent endometrial/diagnostic evaluation.",
           "action_zh": "於當日聯繫醫師／婦科安排緊急子宮內膜與鑑別檢查。",
-          "source_ref": "PMID:37252752"
+          "source_ref": "PMID:37252752",
+          "patient_facing_en": "Call your doctor or gynecologist the same day for ANY vaginal bleeding or spotting after menopause, or drenching night sweats with fever or unexplained weight loss. If heavy bleeding causes dizziness or weakness, go to the Emergency Department right away.",
+          "patient_facing_zh": "停經後出現「任何」陰道出血或點狀出血，或伴隨發燒／不明原因體重減輕之大汗盜汗，請於當日聯繫醫師／婦科安排檢查（若大量出血伴頭暈或虛弱不穩，請立即前往急診室）。",
+          "clinician_rationale_en": "Postmenopausal bleeding mandates prompt endometrial evaluation to exclude endometrial hyperplasia/carcinoma; B-symptoms (fever, drenching night sweats, weight loss) prompt hematologic/infectious workup (NAMS 2023 PMID:37252752).",
+          "clinician_rationale_zh": "停經後出血須盡速安排子宮內膜檢查排除內膜病變／癌變；伴發燒與體重減輕之盜汗須排除感染或血液腫瘤。"
         },
         {
-          "trigger_en": "Bothersome hot flashes, vaginal dryness/painful urination, or bone-density screening needs",
-          "trigger_zh": "影響生活之潮熱、陰道乾澀／泌尿不適或骨密度篩檢需求",
+          "trigger_en": "Bothersome hot flashes, vaginal dryness or painful urination/urinary discomfort, or bone-density screening needs",
+          "trigger_zh": "影響生活之潮熱、陰道乾澀／排尿疼痛或不適，或骨密度篩檢需求",
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine follow-up to discuss evidence-based hormone/nonhormone options, local vaginal therapy, and DEXA bone screening.",
           "action_zh": "安排例行門診討論實證荷爾蒙／非荷爾蒙選項、局部陰道治療與 DEXA 骨密檢查。",
-          "source_ref": "PMID:37252752; PMID:43076382"
+          "source_ref": "PMID:37252752; PMID:43076382",
+          "patient_facing_en": "Schedule a routine doctor visit if hot flashes disrupt daily life, if you have vaginal dryness or urinary discomfort/pain, or to check whether you are due for a bone-density scan.",
+          "patient_facing_zh": "若潮熱影響生活、有陰道乾澀或排尿疼痛不適，或想確認骨密度篩檢時程，請預約門診討論實證治療與篩檢方案。",
+          "clinician_rationale_en": "Discusses NAMS 2023 Level I nonhormone options (CBT, clinical hypnosis, SSRIs/SNRIs, gabapentin, fezolinetant), hormone therapy eligibility, genitourinary syndrome of menopause local therapy, and DEXA screening (PMID:37252752; PMID:43076382).",
+          "clinician_rationale_zh": "依 NAMS 2023 立場聲明（PMID:37252752）與 2026 治療建議討論實證荷爾蒙／非荷爾蒙方案、局部陰道治療與 DEXA 篩檢。"
         }
       ],
       "sources": [
@@ -2239,7 +2456,11 @@
           "escalation_level": "emergency",
           "action_en": "For imminent self-harm, immediate physical danger, acute cardiopulmonary symptoms, or suspected serotonin syndrome: call 911 (or local emergency number, e.g., 119 in Taiwan) / go to the nearest Emergency Department immediately (do not leave an acutely suicidal person alone). For suicidal thoughts or emotional crisis WITHOUT immediate physical danger: call/text 988 (U.S. Suicide & Crisis Lifeline, 24/7; or local crisis line such as Taiwan 1925), escalating to 911 immediately if imminent physical danger develops.",
           "action_zh": "若屬立即自傷、立即人身危險、急性心肺症狀或疑似血清素症候群：立即撥打 911（或當地急救電話，如台灣 119）或前往最近急診室（切勿讓高危機者獨處）。若屬無立即人身危險之自殺念頭或情緒危機：撥打或簡訊 988（美國 24 小時危機專線；或當地危機專線如台灣 1925），一旦出現立即人身危險立即轉撥 911。",
-          "source_ref": "PMID:37338872; PMID:41087640; SAMHSA 988 FAQs; PMID:31523132; FDA Sertraline SPL §5.2"
+          "source_ref": "PMID:37338872; PMID:41087640; SAMHSA 988 FAQs; PMID:31523132; FDA Sertraline SPL §5.2",
+          "patient_facing_en": "Call 911 (or your local emergency number) or go to the nearest Emergency Department right away—and do not leave an acutely suicidal person alone—if there is immediate danger of self-harm, active suicide attempt, overdose, lethal means in hand, chest pain/shortness of breath/fainting, OR sudden fever, stiff muscles, shaking, severe restlessness/confusion, and racing heart after a medication or herb change. For suicidal thoughts or emotional crisis WITHOUT immediate physical danger, call or text 988 (24/7; or your local crisis line), calling 911 right away if immediate danger develops.",
+          "patient_facing_zh": "若出現立即自傷危險、正在自殺企圖、藥物過量、手邊有致死工具、胸痛／呼吸困難／昏厥，或調整藥物／中藥後出現發燒、肌肉僵硬、顫抖、劇烈煩躁混亂與心跳過速，請立即撥打 911（或當地急救電話，如台灣 119）或前往急診室，且切勿讓高危機者獨處。若屬無立即人身危險的自殺念頭或情緒危機，請撥打或簡訊 988（台灣 1925），若出現立即危險則立刻撥打 911。",
+          "clinician_rationale_en": "Enforces 911 vs 988 crisis distinction (PMID:37338872; PMID:41087640; SAMHSA 988), excludes acute cardiopulmonary emergencies mimicking panic, and flags life-threatening serotonin syndrome (autonomic hyperactivity, neuromuscular rigidity/clonus, mental status change; PMID:31523132; FDA Sertraline SPL §5.2).",
+          "clinician_rationale_zh": "嚴格分流 911 急救與 988 危機諮商（PMID:37338872；PMID:41087640），排除偽裝為恐慌之急性心肺急症，並識別致死性血清素症候群（PMID:31523132；FDA Sertraline 仿單 §5.2）。"
         },
         {
           "trigger_en": "Severe worsening agitation, new manic behavior WITHOUT imminent physical danger, or prolonged inability to sleep or maintain basic function for days (serotonin syndrome signs or imminent self-harm escalate immediately to emergency)",
@@ -2247,7 +2468,11 @@
           "escalation_level": "same_day",
           "action_en": "Contact your physician, psychiatrist, or urgent behavioral health clinic the same day.",
           "action_zh": "於當日聯繫主治醫師、精神科或急門診身心科評估。",
-          "source_ref": "PMID:37338866"
+          "source_ref": "PMID:37338866",
+          "patient_facing_en": "Call your doctor, psychiatrist, or urgent behavioral health clinic the same day for severe worsening agitation, new manic behavior without immediate physical danger, or being unable to sleep or manage basic daily care for days. If signs of serotonin syndrome or immediate self-harm danger appear, call 911 right away.",
+          "patient_facing_zh": "若出現嚴重激動惡化、無立即人身危險的新發躁症行為，或連續數日完全無法入睡與維持基本生活功能，請於當日聯繫醫師、精神科或急門診身心科；若出現血清素症候群徵象或立即自傷危險，請立即撥打 911。",
+          "clinician_rationale_en": "Urgent same-day psychiatric evaluation for acute functional decompensation or non-imminent manic shift; strictly excludes serotonin syndrome and imminent self-harm from same_day (USPSTF 2023 PMID:37338866; P08_GOV_02).",
+          "clinician_rationale_zh": "針對無立即人身危險之急性功能失代償或躁症評估當日精神科介入；血清素症候群與立即自傷嚴格自 same_day 排除。"
         },
         {
           "trigger_en": "Persistent anxiety impairing work, relationships, or sleep for >2–4 weeks without acute crisis",
@@ -2255,7 +2480,11 @@
           "escalation_level": "routine_follow_up",
           "action_en": "Schedule routine primary care or licensed mental health evaluation (CBT/counseling/medical review).",
           "action_zh": "安排主治醫師或合格心理專業人員門診評估（CBT／諮商／醫療檢查）。",
-          "source_ref": "PMID:37338866"
+          "source_ref": "PMID:37338866",
+          "patient_facing_en": "Schedule a routine visit with your primary care doctor or a licensed mental health professional if anxiety keeps affecting your work, relationships, or sleep for more than 2–4 weeks without an acute crisis.",
+          "patient_facing_zh": "若無急性危機但焦慮持續超過 2–4 週並影響工作、人際或睡眠，請預約主治醫師或合格心理專業人員門診討論 CBT、諮商或醫療評估。",
+          "clinician_rationale_en": "USPSTF 2023 Anxiety Screening recommendation (PMID:37338866) supports structured diagnostic evaluation, co-occurring depression screening, and evidence-based CBT or pharmacotherapy.",
+          "clinician_rationale_zh": "依 USPSTF 2023 焦慮篩檢建議（PMID:37338866），持續焦慮失能者應進行診斷評估、共病憂鬱篩檢及實證 CBT／藥物治療討論。"
         }
       ],
       "sources": [
@@ -2304,7 +2533,26 @@
       "review_status": "draft"
     }
   ],
-  "content_version": "1.2.0",
-  "revised_at": "2026-12-16",
-  "revision_note": "Package 08 Rev 3: replaced JAMA Patient Page PMIDs 37338876/37338867 with primary USPSTF Recommendation Statements 37338872/37338866; replaced AAOS Erratum 42825585 with primary AAOS 3rd Ed CPG 35383651; qualified population scope of PMID 43091336 (overhead athletes) and PMID 43039152 (adults with overweight/obesity); aligned red-flag terminology as defined_red_flags (distinct from visit active_red_flags)."
+  "content_version": "1.6.0",
+  "revised_at": "2026-12-21",
+  "revision_note": "Package 08 Rev 3: replaced JAMA Patient Page PMIDs 37338876/37338867 with primary USPSTF Recommendation Statements 37338872/37338866; replaced AAOS Erratum 42825585 with primary AAOS 3rd Ed CPG 35383651; qualified population scope of PMID 43091336 (overhead athletes) and PMID 43039152 (adults with overweight/obesity); aligned red-flag terminology as defined_red_flags (distinct from visit active_red_flags).",
+  "rev7_45rf_audit_summary": {
+    "audited_at": "2026-12-21",
+    "topics_audited": "15/15",
+    "tiered_red_flags_audited": "45/45",
+    "patient_vs_clinician_wording_separated_on_all_45": true,
+    "substantive_trigger_action_or_source_repairs": 15,
+    "source_pending_subdomains_explicitly_marked_auto_selectable_false": "8/8",
+    "key_repairs": [
+      "T01 emergency: aligned pleuritic chest/upper-back pain wording in ZH and separated Lhermitte/myelopathy jargon into clinician_rationale.",
+      "T06 emergency & same_day: replaced patient-facing dyspnea/diaphoresis jargon, added PMID:30881554 for acute septic shoulder arthritis, replaced overhead-athlete meta-analysis with AAOS Rotator Cuff CPG PMID:31599763.",
+      "T07 emergency: added PMID:30881554 for acute septic knee arthritis and standardized local emergency number wording.",
+      "T08 emergency & same_day + T09 emergency & same_day: aligned unilateral arm/leg weakness EN/ZH, added ACR/VF 2021 GCA guideline PMID:34235884, elevated GCA with ANY visual change/blurring/vision loss to immediate emergency (strictly excluded from same_day), and aligned T09 routine CBT/PT/splint modalities in ZH.",
+      "T10 emergency: aligned sleepwalking + sleep-driving EN/ZH and expanded Z-drug Boxed Warning coverage to zolpidem, eszopiclone, and zaleplon per FDA 2019-04-30 Drug Safety Communication.",
+      "T11 same_day: clarified diagnostic colorectal evaluation (not routine asymptomatic screening) and standardized local emergency number.",
+      "T13 same_day: added CDC STI 2021 PID PMID:34292926 and explicit escalation caveat for high fever/fainting/hemorrhage/pregnancy.",
+      "T14 routine_follow_up: aligned painful urination / urinary discomfort in EN & ZH.",
+      "All 8 SOURCE_PENDING subdomains explicitly stamped auto_selectable=false; all 45 red flags now separate plain-language patient_facing_en/zh from professional clinician_rationale_en/zh."
+    ]
+  }
 }

@@ -1,13 +1,13 @@
 {
   "schema_version": "p08_contract_candidate_v3",
   "package_id": "package08",
-  "content_version": "1.5.0",
+  "content_version": "1.6.0",
   "title_en": "Rev 3 Hardened Candidate Data Contract, Governance Specs & Reproducible Synthetic Acceptance Suite (For Claude Architectural Review)",
   "title_zh": "Rev 3 強化版個人化患者衛教資料契約、隱私權限治理與可重複執行合成驗收套件（供 Claude 架構審核）",
   "generated_at": "2026-12-16",
-  "revised_at": "2026-12-18",
+  "revised_at": "2026-12-21",
   "revision_note": "Package 08 Rev 3 (SOL Round 2 Hardening): strictly separated defined_red_flags (static module definitions) vs active_red_flags (patient-present visit triggers); added reproducible standalone test harness (run_synthetic_acceptance_tests.mjs); strengthened D4/D7/D39 patient_code, private storage & RBAC governance; added BCP-47 localization extensibility contract (ko/ja/es); added Schema 3 PatientEducationFollowUpRecord (adherence, improvement, adverse events, next-visit plan); added review_due_at expiration block + negative control (SYN_AT_11); separated patient_facing_layer vs clinical_evidence_layer; added negative control proving general patient without active_red_flags does NOT falsely trigger emergency override (SYN_AT_12) plus unreviewed-locale (SYN_AT_13) and follow-up adverse-event hold (SYN_AT_14) tests.",
-  "base_main_commit": "8b7674f0",
+  "base_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
   "review_status": "REVIEW_ONLY",
   "authorization_status": "Research staging, independent prototype contract, and executable synthetic test suite ONLY. Production authorization NOT GRANTED; pending SOL re-review, Ting clinical sign-off, and Claude architectural contract ratification.",
   "reproducible_test_harness": "data/staging/package08/run_synthetic_acceptance_tests.mjs",
@@ -798,7 +798,7 @@
   "synthetic_acceptance_tests_non_phi": {
     "description": "22 synthetic, zero-PHI acceptance scenarios (14 preserved Rev 3 core/negative tests + 8 Rev 4 security/fail-closed/baseline-locale hardening tests) executed deterministically by data/staging/package08/run_synthetic_acceptance_tests.mjs. Note: live UI/AVS renderer execution remains UNMEASURED.",
     "zero_real_phi_assertion": true,
-    "total_scenarios": 30,
+    "total_scenarios": 39,
     "scenarios": [
       {
         "test_id": "SYN_AT_01",
@@ -2534,10 +2534,425 @@
             "MALFORMED_ATOMIC_ACTIONS_PAYLOAD"
           ]
         }
+      },
+      {
+        "test_id": "SYN_AT_31",
+        "title": "Rev 7 Regression: Active emergency with missing red_flag_id preserves emergency triage, halts lifestyle, requires manual confirmation, fabricates ZERO IDs",
+        "input": {
+          "patient_code": "SYN_031",
+          "evaluation_date": "2026-12-21",
+          "candidate_modules": [],
+          "active_red_flags": [
+            {
+              "escalation_level": "emergency"
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "suppressed_by_administrative_fault": false,
+          "manual_clinical_confirmation_required": true,
+          "unidentified_active_emergency_count": 1,
+          "emergency_trigger_ids": [],
+          "active_patient_red_flag_ids": [],
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "emergency_override_active": true,
+          "same_day_escalation_active": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED"
+          ],
+          "expected_concurrent_admin_faults": [
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_32",
+        "title": "Rev 7 Regression: Active emergency with empty-string red_flag_id (\"\") preserves emergency triage with ZERO fabricated IDs",
+        "input": {
+          "patient_code": "SYN_032",
+          "evaluation_date": "2026-12-21",
+          "candidate_modules": [],
+          "active_red_flags": [
+            {
+              "red_flag_id": "",
+              "escalation_level": "emergency"
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "manual_clinical_confirmation_required": true,
+          "unidentified_active_emergency_count": 1,
+          "emergency_trigger_ids": [],
+          "active_patient_red_flag_ids": [],
+          "lifestyle_packet_emitted": false,
+          "emergency_override_active": true,
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_33",
+        "title": "Rev 7 Regression: Active emergency with whitespace-only red_flag_id (\"   \") preserves emergency triage (SOL observation #2)",
+        "input": {
+          "patient_code": "SYN_033",
+          "evaluation_date": "2026-12-21",
+          "candidate_modules": [],
+          "active_red_flags": [
+            {
+              "escalation_level": "emergency",
+              "red_flag_id": "   "
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "manual_clinical_confirmation_required": true,
+          "unidentified_active_emergency_count": 1,
+          "emergency_trigger_ids": [],
+          "active_patient_red_flag_ids": [],
+          "lifestyle_packet_emitted": false,
+          "emergency_override_active": true,
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_34",
+        "title": "Rev 7 Regression: Active emergency with non-string red_flag_id (number & object) preserves emergency triage with ZERO fabricated IDs",
+        "input": {
+          "patient_code": "SYN_034",
+          "evaluation_date": "2026-12-21",
+          "candidate_modules": [],
+          "active_red_flags": [
+            {
+              "red_flag_id": 12345,
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": {
+                "nested": "bad"
+              },
+              "escalation_level": "emergency"
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "manual_clinical_confirmation_required": true,
+          "unidentified_active_emergency_count": 2,
+          "emergency_trigger_ids": [],
+          "active_patient_red_flag_ids": [],
+          "lifestyle_packet_emitted": false,
+          "emergency_override_active": true,
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_35",
+        "title": "Rev 7 Regression: Unidentified active emergency mixed with valid same_day MUST stay tier=emergency (NEVER downgraded to same_day; SOL observation #3)",
+        "input": {
+          "patient_code": "SYN_035",
+          "evaluation_date": "2026-12-21",
+          "candidate_modules": [],
+          "active_red_flags": [
+            {
+              "escalation_level": "emergency"
+            },
+            {
+              "red_flag_id": "demo2",
+              "escalation_level": "same_day"
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "manual_clinical_confirmation_required": true,
+          "unidentified_active_emergency_count": 1,
+          "emergency_trigger_ids": [],
+          "same_day_trigger_ids": [
+            "demo2"
+          ],
+          "active_patient_red_flag_ids": [
+            "demo2"
+          ],
+          "lifestyle_packet_emitted": false,
+          "emergency_override_active": true,
+          "same_day_escalation_active": false,
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_36",
+        "title": "Rev 7 Regression: Same red_flag_id appearing twice with conflicting escalation levels (same_day vs emergency) -> emergency wins + conflict fault audited",
+        "input": {
+          "patient_code": "SYN_036",
+          "evaluation_date": "2026-12-21",
+          "candidate_modules": [],
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf.conflict.demo",
+              "escalation_level": "same_day"
+            },
+            {
+              "red_flag_id": "rf.conflict.demo",
+              "escalation_level": "emergency"
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "manual_clinical_confirmation_required": true,
+          "unidentified_active_emergency_count": 0,
+          "emergency_trigger_ids": [
+            "rf.conflict.demo"
+          ],
+          "active_patient_red_flag_ids": [
+            "rf.conflict.demo"
+          ],
+          "lifestyle_packet_emitted": false,
+          "emergency_override_active": true,
+          "same_day_escalation_active": false,
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "CONFLICTING_RED_FLAG_ESCALATION_LEVEL_DETECTED"
+          ],
+          "expected_concurrent_admin_faults": [
+            "CONFLICTING_RED_FLAG_ESCALATION_LEVEL_DETECTED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_37",
+        "title": "Rev 7 Compound Negative Control: Missing-ID active emergency + invalid calendar evaluation_date (\"2026-02-30\") STILL emits emergency triage and audits all faults",
+        "input": {
+          "patient_code": "SYN_037",
+          "evaluation_date": "2026-02-30",
+          "candidate_modules": [],
+          "active_red_flags": [
+            {
+              "escalation_level": "emergency"
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "suppressed_by_administrative_fault": false,
+          "manual_clinical_confirmation_required": true,
+          "unidentified_active_emergency_count": 1,
+          "emergency_trigger_ids": [],
+          "active_patient_red_flag_ids": [],
+          "lifestyle_packet_emitted": false,
+          "emergency_override_active": true,
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED",
+            "EVALUATION_DATE_MISSING_OR_MALFORMED"
+          ],
+          "expected_concurrent_admin_faults": [
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED",
+            "EVALUATION_DATE_MISSING_OR_MALFORMED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_38",
+        "title": "Rev 7 Negative Control: No valid red flags at all (corrupted non-emergency entries) -> NO emergency false alarm, fails closed with 0 actions and ZERO fabricated IDs",
+        "input": {
+          "patient_code": "SYN_038",
+          "evaluation_date": "2026-12-21",
+          "patient_preferred_language": "en",
+          "patient_safety_context": {
+            "medication_history_status": "known_complete"
+          },
+          "active_red_flags": [
+            null,
+            "bad_rf",
+            {},
+            {
+              "red_flag_id": "   ",
+              "escalation_level": "unknown_tier"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "candidate_modules": [
+            {
+              "module_id": "edu.gerd.clean_fixture",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-21",
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              },
+              "atomic_actions": [
+                {
+                  "id": "act.gerd.hob_elevation_left_lateral",
+                  "source_status": "VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "safety_triage_emitted": false,
+          "safety_triage_tier": "none",
+          "emergency_override_active": false,
+          "same_day_escalation_active": false,
+          "emergency_trigger_ids": [],
+          "active_patient_red_flag_ids": [],
+          "lifestyle_packet_emitted": false,
+          "packet_output_emitted": false,
+          "allowed_atomic_action_ids": [],
+          "final_atomic_core_action_count": 0,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED",
+            "INVALID_RED_FLAG_ESCALATION_LEVEL"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_39",
+        "title": "Rev 7 Negative Control: Only module defined_red_flags_on_module emergency (both valid ID and missing ID) NEVER triggers active patient emergency alarm",
+        "sub_cases": [
+          {
+            "sub_case_id": "SYN_AT_39A_VALID_DEFINED_EMERGENCY_ONLY",
+            "input": {
+              "patient_code": "SYN_039A",
+              "evaluation_date": "2026-12-21",
+              "patient_preferred_language": "en",
+              "patient_safety_context": {
+                "medication_history_status": "known_complete"
+              },
+              "active_red_flags": [],
+              "defined_red_flags_on_module": [
+                {
+                  "red_flag_id": "rf.module.static_emergency",
+                  "escalation_level": "emergency"
+                }
+              ],
+              "candidate_modules": [
+                {
+                  "module_id": "edu.gerd.clean_fixture",
+                  "review_status": "clinician_approved",
+                  "review_due_at": "2027-12-21",
+                  "locale_release_status": {
+                    "en": "clinically_reviewed",
+                    "zh-Hant": "clinically_reviewed"
+                  },
+                  "atomic_actions": [
+                    {
+                      "id": "act.gerd.hob_elevation_left_lateral",
+                      "source_status": "VERIFIED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected_outcome": {
+              "safety_triage_emitted": false,
+              "safety_triage_tier": "none",
+              "emergency_override_active": false,
+              "lifestyle_packet_emitted": true,
+              "final_atomic_core_action_count": 1,
+              "active_patient_red_flag_ids": [],
+              "emergency_trigger_ids": []
+            }
+          },
+          {
+            "sub_case_id": "SYN_AT_39B_MISSING_ID_DEFINED_EMERGENCY_ONLY",
+            "input": {
+              "patient_code": "SYN_039B",
+              "evaluation_date": "2026-12-21",
+              "patient_preferred_language": "en",
+              "patient_safety_context": {
+                "medication_history_status": "known_complete"
+              },
+              "active_red_flags": [],
+              "defined_red_flags_on_module": [
+                {
+                  "escalation_level": "emergency"
+                }
+              ],
+              "candidate_modules": [
+                {
+                  "module_id": "edu.gerd.clean_fixture",
+                  "review_status": "clinician_approved",
+                  "review_due_at": "2027-12-21",
+                  "locale_release_status": {
+                    "en": "clinically_reviewed",
+                    "zh-Hant": "clinically_reviewed"
+                  },
+                  "atomic_actions": [
+                    {
+                      "id": "act.gerd.hob_elevation_left_lateral",
+                      "source_status": "VERIFIED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expected_outcome": {
+              "safety_triage_emitted": false,
+              "safety_triage_tier": "none",
+              "emergency_override_active": false,
+              "lifestyle_packet_emitted": false,
+              "final_atomic_core_action_count": 0,
+              "active_patient_red_flag_ids": [],
+              "emergency_trigger_ids": [],
+              "expected_block_codes": [
+                "MALFORMED_RED_FLAG_ENTRY_DETECTED"
+              ]
+            }
+          }
+        ]
       }
     ]
   },
-  "revision": "rev6_malformed_payload_and_admin_fault_isolation",
+  "revision": "rev7_unidentified_emergency_preservation_and_45rf_audit",
   "rev4_hardening_applied_at": "2026-12-16",
   "rev4_fixed_defects": [
     "1. Over-cap (>3 atomic actions) now HARD-BLOCKS output emission (packet_output_emitted=false, allowed_atomic_action_ids=[], final_atomic_core_action_count=0) instead of returning >3 actions.",
@@ -2551,12 +2966,28 @@
     "9. Preserved all 14 original Rev 3 scenarios (SYN_AT_01..SYN_AT_14) without weakening safety expectations (tightened SYN_AT_09 to assert 0 emitted actions on cap rejection).",
     "10. Enforced clinical approval & locale_release_status gating on baseline en, zh-Hant, and bilingual outputs — baseline languages can NEVER bypass clinical approval."
   ],
-  "contract_revision": "rev5_emergency_priority_and_triage_packet_separation",
+  "contract_revision": "rev7_unidentified_emergency_preservation_and_45rf_audit",
   "rev5_emergency_priority_contract": {
     "rule": "Active emergency triage (Gate 0) MUST execute BEFORE administrative date validation (evaluation_date), tri-state context checks, locale gating, source_status allowlist, and review_due_at expiration. Administrative or metadata faults MUST NEVER suppress emergency_override_active=true or safety_triage_output.emitted=true.",
     "output_separation": {
       "safety_triage_output": "Independent channel dedicated strictly to emergency/same-day escalation instructions. Emitted immediately when active emergency red flags are detected regardless of administrative/locale/source faults.",
       "lifestyle_packet_output": "Independent channel for 0–3 verified atomic lifestyle actions. Blocked (emitted=false, allowed_atomic_action_ids=[]) whenever emergency override is active OR whenever fail-closed administrative/safety/cap gates reject lifestyle publication."
     }
+  },
+  "malformed_red_flag_conservative_handling_candidate_spec": {
+    "status": "CANDIDATE_SPEC_PENDING_CLAUDE_AND_SOL_RATIFICATION",
+    "proposed_in": "Package 08 Rev 7 (2026-12-21)",
+    "problem_statement": "Rev 6 dropped any active_red_flags entry whose red_flag_id was missing, empty, whitespace, or non-string BEFORE inspecting escalation_level, causing an explicit active emergency payload without an ID to degrade to tier=none or tier=same_day.",
+    "proposed_normative_rules": [
+      "Rule 1 (Severity Preservation Over ID Validity): For active_red_flags entries, a plain object declaring escalation_level === \"emergency\" MUST trigger Gate 0 emergency_override_active=true, safety_triage_output.emitted=true, safety_triage_output.escalation_tier=\"emergency\", and lifestyle_packet_output.emitted=false (0 atomic actions) EVEN IF red_flag_id is missing, empty, whitespace-only, or non-string.",
+      "Rule 2 (Zero Fabricated IDs & No Invented Disease): Runtime MUST NEVER synthesize a placeholder red_flag_id or infer a specific clinical condition for an unidentified active emergency. active_patient_red_flag_ids and emergency_trigger_ids MUST contain strictly genuine trimmed non-empty string IDs from the input ([] when none are valid).",
+      "Rule 3 (Mandatory Manual Clinical Confirmation & Explicit Fault Audit): Unidentified active emergency entries MUST set safety_triage_output.manual_clinical_confirmation_required=true, increment unidentified_active_emergency_count, and emit both MALFORMED_RED_FLAG_ENTRY_DETECTED and ACTIVE_EMERGENCY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED in block_codes and concurrent_administrative_faults.",
+      "Rule 4 (Highest-Severity Precedence on Mixed or Conflicting Entries): A valid same_day entry MUST NEVER downgrade a concurrent unidentified emergency from tier=\"emergency\" to tier=\"same_day\". If the same red_flag_id appears multiple times with conflicting escalation_level values (e.g., same_day and emergency), highest severity (emergency) MUST win, manual_clinical_confirmation_required=true, and CONFLICTING_RED_FLAG_ESCALATION_LEVEL_DETECTED MUST be emitted.",
+      "Rule 5 (Strict Separation of Module Defined Flags): Module defined_red_flags_on_module entries—whether valid or missing red_flag_id—MUST NEVER trigger an active patient emergency alarm (emergency_override_active=false, safety_triage_output.emitted=false). Malformed defined entries fail closed on lifestyle publication (MALFORMED_RED_FLAG_ENTRY_DETECTED) with 0 actions and 0 fabricated IDs."
+    ],
+    "pending_approval_roles": [
+      "architecture (Claude)",
+      "clinical_safety (SOL / Ting)"
+    ]
   }
 }

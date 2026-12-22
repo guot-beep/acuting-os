@@ -1,15 +1,15 @@
 {
-  "schema_version": "p08_master_manifest_v6",
+  "schema_version": "p08_master_manifest_v7",
   "package_id": "package08",
-  "content_version": "1.5.0",
-  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Rev 6 Hardened Staging Pack)",
-  "dispatch": "SOL Priority Dispatch (2026-12-17) -> Antigravity P08 Rev 6 Hardening",
+  "content_version": "1.6.0",
+  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Rev 7 Hardened Staging Pack)",
+  "dispatch": "AcuTing OS Antigravity Dispatch A0 (2026-12-21) -> P08 Rev 7 Unidentified Emergency Preservation & 45-RF Audit",
   "authorization_status": "Research staging only; pending SOL re-review, Ting clinical sign-off, and Claude architectural contract review. Production authorization NOT granted.",
   "branch": "antigravity/p08-patient-education-research-20261216",
   "base_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
-  "previous_reviewed_commit": "bce26490efd31749ded9718804f17d957da182d3",
+  "previous_reviewed_commit": "a73bb05cb221ae39f2f55c70a87513c8da0dfc2e",
   "generated_at": "2026-12-16",
-  "revised_at": "2026-12-18",
+  "revised_at": "2026-12-21",
   "review_status": "REVIEW_ONLY",
   "boundary_compliance": {
     "remained_in_existing_p08_branch": true,
@@ -51,8 +51,8 @@
       "section": "Sections D & F (Tasks A & B Hardened)",
       "title": "First Batch Research: 15 Common Clinical Topics & 45 Tiered Red Flags (Full Bilingual Semantic Audit)",
       "file": "data/staging/package08/clinical_topics_batch1_15.json",
-      "bytes": 174797,
-      "sha256": "8f3c5b7e66c347b48badf48feb6706d51b3ca6ad23906c790cd594230f6461b2",
+      "bytes": 227221,
+      "sha256": "cb1e6f5ae88a1ab56bd149de2356c37d4bb9157833ca0024ccd8d8f2ed94c184",
       "metrics": {
         "topics_total": 15,
         "topics_mapped_to_existing_canonical_conditions": "15/15",
@@ -65,15 +65,18 @@
           "emergency": 15,
           "same_day": 15,
           "routine_follow_up": 15
-        }
+        },
+        "source_pending_explicitly_auto_selectable_false": "8/8",
+        "red_flags_patient_vs_clinician_separated": "45/45",
+        "rev7_substantive_rf_repairs": 15
       }
     },
     {
       "section": "Section E (Tasks C & D Hardened)",
-      "title": "Hardened Candidate Data Contract (Split Module/Selection) & 30 Synthetic Non-PHI Acceptance Tests",
+      "title": "Hardened Candidate Data Contract (Split Module/Selection + Malformed Red-Flag Candidate Spec) & 39 Synthetic Non-PHI Acceptance Tests",
       "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
-      "bytes": 106487,
-      "sha256": "f4a9ea0a1d64622a9643c7ccd17adb9ab4913af810e106ba1691ca0615b474a1",
+      "bytes": 124906,
+      "sha256": "f814d04316f5c36e852ec4f9c2a8c8a2936772202da35b7ade658976bf0ab2df",
       "metrics": {
         "split_schemas_proposed": 3,
         "sol_round2_items_addressed": "8/8",
@@ -88,9 +91,10 @@
         "followup_adherence_outcome_adverse_event_schema_added": true,
         "max_final_atomic_core_actions_excluding_safety": 3,
         "min_final_atomic_core_actions_permitted": 0,
-        "synthetic_non_phi_acceptance_tests_total": 30,
-        "synthetic_non_phi_acceptance_tests_passed": "30/30",
-        "malformed_payload_and_admin_exception_isolation_verified": true
+        "synthetic_non_phi_acceptance_tests_total": 39,
+        "synthetic_non_phi_acceptance_tests_passed": "39/39",
+        "malformed_payload_and_admin_exception_isolation_verified": true,
+        "unidentified_active_emergency_preservation_verified": true
       }
     }
   ],
@@ -108,7 +112,7 @@
           "contract_candidate_patient_education_v1.json (SYN_AT_07)"
         ],
         "sources": [
-          "PMID:37338876",
+          "PMID:37338872",
           "PMID:41087640",
           "SAMHSA 988 FAQs"
         ]
@@ -214,10 +218,10 @@
   },
   "task_d_synthetic_acceptance_results": {
     "harness_command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
-    "total_scenarios": 30,
-    "passed": 30,
+    "total_scenarios": 39,
+    "passed": 39,
     "failed": 0,
-    "breakdown": "14 Rev 3 + 8 Rev 4 + 3 Rev 5 emergency-priority compound + 5 Rev 6 malformed-payload & throwing-collector controls"
+    "breakdown": "14 Rev 3 + 8 Rev 4 + 3 Rev 5 emergency-priority + 5 Rev 6 malformed/exception + 9 Rev 7 missing-ID/conflict/defined-only controls"
   },
   "pending_authorizations_and_blockers": [
     "SOL independent clinical safety re-review of Rev 2 corrections (Tasks A–D).",
@@ -229,10 +233,10 @@
   "reproducible_test_harness": {
     "file": "data/staging/package08/run_synthetic_acceptance_tests.mjs",
     "command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
-    "bytes": 36884,
-    "sha256": "579a481970a2e4accb989bc95ab8200947cf74ce34bd5e00ec64a827a79a2a15",
-    "total_scenarios": 30,
-    "passed": 30
+    "bytes": 47131,
+    "sha256": "102def1fc4bdcacc051b694119a187826cc712333440b85570d984d2630bdd1c",
+    "total_scenarios": 39,
+    "passed": 39
   },
   "rev3_sol_round2_hardening_ledger": {
     "total_items": 8,
@@ -290,7 +294,7 @@
       }
     ]
   },
-  "revision": "rev6_malformed_payload_and_admin_fault_isolation",
+  "revision": "rev7_unidentified_emergency_preservation_and_45rf_audit",
   "synced_with_origin_main": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
   "rev4_updated_at": "2026-12-16",
   "rev4_synthetic_scenarios": "22/22 (14 preserved Rev 3 + 8 new Rev 4 negative controls)",
@@ -299,7 +303,8 @@
     "GitHub Actions remote CI (pending Draft PR)",
     "Human clinical sign-off by SOL/Ting and Claude schema approval"
   ],
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-21",
   "rev5_note": "Moved Gate 0 active emergency override strictly ahead of evaluation_date, tri-state enum, locale, source_status, and review_due_at gates; separated safety_triage_output from lifestyle_packet_output; added SYN_AT_23..SYN_AT_25 compound negative tests (25/25 PASS).",
-  "rev6_note": "Hardened pre-Gate-0 payload parsing against malformed candidate_modules, atomic_actions, red flag entries, and safety_context; isolated collectConcurrentAdministrativeFaults in try/catch so collector exceptions NEVER suppress emergency safety_triage_output; added SYN_AT_26..SYN_AT_30 (30/30 PASS); fully synchronized manifest version, test counts, base SHA (ab129e42), and SHA-256 digests across all 4 files."
+  "rev6_note": "Hardened pre-Gate-0 payload parsing against malformed candidate_modules, atomic_actions, red flag entries, and safety_context; isolated collectConcurrentAdministrativeFaults in try/catch so collector exceptions NEVER suppress emergency safety_triage_output; added SYN_AT_26..SYN_AT_30 (30/30 PASS); fully synchronized manifest version, test counts, base SHA (ab129e42), and SHA-256 digests across all 4 files.",
+  "rev7_note": "Fixed normalizeRedFlagList ID-vs-severity order bug: active_red_flags emergency entries missing or having empty/whitespace/non-string red_flag_id now preserve tier=emergency, halt lifestyle publication (0 actions), set manual_clinical_confirmation_required=true, emit zero fabricated IDs, and cannot be downgraded by concurrent same_day entries. Added conflicting same-ID tier precedence (emergency wins) and candidate contract spec malformed_red_flag_conservative_handling_candidate_spec for Claude/SOL review. Added 9 Rev 7 negative controls (39/39 PASS). Completed full 15-topic / 45-red-flag bilingual & patient-vs-clinician audit (15 substantive wording/escalation/source repairs; 45/45 separated patient_facing vs clinician_rationale; 8/8 SOURCE_PENDING subdomains explicitly set auto_selectable=false; deprecated PMID 37338876 purged from Task A ledger)."
 }
