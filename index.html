@@ -735,6 +735,7 @@
           </div>
           <span class="data-pill">問 preceptor · 回頭看的就診 · 知識缺口</span>
         </div>
+        <div id="studyPreview" hidden></div>
         <div id="learnApp" class="learn-app"><p class="note">載入中…</p></div>
       </section>
 
@@ -1437,7 +1438,8 @@
     <script defer src="js/monthly-journal-ui.js"></script>
     <script defer src="js/preshift-ui.js"></script>
     <script defer src="js/case-compare-ui.js"></script>
-    <script defer src="js/learning-queue-ui.js"></script>    <script type="module">
+    <script defer src="js/learning-queue-ui.js"></script>
+    <script defer src="js/study-preview.js"></script>    <script type="module">
       /* module scripts 排在所有 defer script 之後執行——執行到這裡代表所有
          defer 都「被嘗試過」，不保證都成功（失敗的 defer 不會擋住後面的
          script）。是否真的載到由 app.js 的 dataLoadGuard 判定並以紅 banner

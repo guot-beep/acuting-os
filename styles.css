@@ -7385,6 +7385,14 @@ html { scroll-padding-top: 92px; }
   .dx-preview-section .dx-reader-picker select { min-height:44px; }
 }
 @media print { .dx-reader .kv-index, .dx-reader-picker { display: none !important; } .dx-reader { display:block !important; } }
+.study-preview-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.8rem; margin:1rem 0; }
+.study-preview-nav section,.study-preview-panel { border:1px solid var(--line); border-radius:.75rem; padding:.85rem; min-width:0; }
+.study-preview-nav a { display:flex; min-height:44px; align-items:center; padding:.45rem; border-bottom:1px solid var(--line); }
+.study-preview-panel { margin-bottom:1rem; overflow-wrap:anywhere; }
+.study-preview-panel :is(select,input) { display:block; max-width:100%; width:100%; min-height:44px; margin:.5rem 0; }
+.study-preview-panel [data-study-board] ul { max-height:18rem; overflow:auto; padding:0; list-style:none; }
+.study-preview-panel [data-study-board] button { width:100%; text-align:start; min-height:44px; margin:.15rem 0; }
+.study-preview-panel summary { cursor:pointer; padding:.5rem 0; }
 .kv-layout details { margin: 0; border: 0; background: none; padding: 0; }
 .kv-layout summary { border-top: 1px solid var(--line); }
 .kv-layout details[open] > summary { color: var(--accent-dark); }
