@@ -1,0 +1,44 @@
+{
+  "schema_version": "p17_acupoint_batch_manifest_v1",
+  "package_id": "package17_batch6",
+  "batch": "batch6_gb27_corrupted_cautions_and_extra3_30",
+  "branch": "antigravity/p17-acupoints-batch6-20261221",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "generated_at": "2026-12-21",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mutex_verified_against": [
+    "B1 (25)",
+    "B2 (30)",
+    "B3 (30)",
+    "B4 (30)",
+    "B5 (30) — 145 points excluded, 0 overlaps"
+  ],
+  "counts": {
+    "target_acupoints": 30,
+    "gb_corrupted_chest_back_cautions_fixed": 27,
+    "extra_points_repaired_and_deepened": 3,
+    "total_patch_items": 121,
+    "by_op": {
+      "correct": 30,
+      "fill": 60,
+      "deepen": 31
+    }
+  },
+  "safety_highlights": [
+    "ALL 27 remaining non-thoracic GB points (GB4-18 cranial/orbital/mastoid, GB29/31-33/35-38/40-43 hip/thigh/knee/leg/ankle/foot) purged of erroneous \"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\" boilerplate and paired with accurate bilingual region-specific neurovascular/joint/diabetic-foot cautions.",
+    "ex.le8 (內踝尖): replaced anatomically wrong \"common peroneal nerve\" caution with medial malleolar periosteum, great saphenous vein/nerve, posterior tibial neurovascular, and diabetic-foot moxa burn warnings.",
+    "ex.le3 (百蟲窩): fixed NCBAHM Appendix A / Bastyr CEE pinyin typo \"Baizhongwo\" -> \"Baichongwo\", filled missing anatomyZh/anatomyEn, and added adductor canal / DVT cautions.",
+    "ex.le10 (八風): filled missing anatomyZh/anatomyEn and added CNT interdigital asepsis + diabetic neuropathy/PAD bloodletting contraindications."
+  ],
+  "residual_note_outside_b6": [
+    "GB2 and GB19 (already targeted in P17 B3) also retain the same legacy \"胸背部穴位斜刺\" string on main cautions; logged in A4 cross-package audit for follow-up without overlapping B3."
+  ],
+  "deliverables": [
+    {
+      "file": "data/staging/package17_batch6/p17_batch6_30_gb_repairs_and_extra.patch.json",
+      "bytes": 180358,
+      "sha256": "edb99e8b45499d7ebf630d8ad0d5616c428172567db04c5a493589cbd43490e1"
+    }
+  ]
+}
