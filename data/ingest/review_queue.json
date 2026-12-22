@@ -8,7 +8,8 @@
     "branch / head_sha / base_main_sha 由 node scripts/knowledge-ingest.js discover 對照;其他欄位由 Claude 依審核結果更新。",
     "2026-12-21 補登:branch / head_sha / base_main_sha / gate / merges_clean_with_main 由 knowledge-ingest discover + check 實測寫入,每次重跑可重現;scope、sol_review、clinical_safety、architecture_review 是人審結果,機器不覆蓋。",
     "gate.ready/needs_approval/blocked 是 check 輸出的逐條統計(數行首標記,不是解析數字 —— 用正則抓數字會抓到 package 編號)。blocked 不修掉不能收;needs_approval 要對應 data/ingest/approvals/ 的逐條核准。",
-    "depends_on 表示要先套別包才解得開;superseded_patches 是被別包取代、不該再套的 patch(兩份都套會撞重複定義)。"
+    "depends_on 表示要先套別包才解得開;superseded_patches 是被別包取代、不該再套的 patch(兩份都套會撞重複定義)。",
+    "2026-12-21 架構審查:architecture_review 的值 reviewed_conditional = 機械層通過、但有未裁定的契約問題,裁定前不得 apply。審查結論寫在 architecture_review_doc 指到的檔案,findings 只摘要。架構審查通過不等於醫學內容核准。"
   ],
   "updated_at": "2026-12-21",
   "main_sha": "ab129e42",
@@ -229,7 +230,11 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "depends_on": [
+        "package12_b123_taxonomy_delta"
+      ],
+      "note_2026_12_21": "12/21 新分支 antigravity/p12-b123-native-and-taxonomy-delta-20261221 帶來本包的原生格式 patch 與 84 條分類法前置;本包原本是舊格式(patch 0)。該分支尚未登記為獨立 package,見 ANTIGRAVITY_HANDOFF 12/21 補登。"
     },
     {
       "package_id": "package12_batch2",
@@ -254,7 +259,11 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "depends_on": [
+        "package12_b123_taxonomy_delta"
+      ],
+      "note_2026_12_21": "12/21 新分支 antigravity/p12-b123-native-and-taxonomy-delta-20261221 帶來本包的原生格式 patch 與 84 條分類法前置;本包原本是舊格式(patch 0)。該分支尚未登記為獨立 package,見 ANTIGRAVITY_HANDOFF 12/21 補登。"
     },
     {
       "package_id": "package12_batch3",
@@ -277,7 +286,11 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "depends_on": [
+        "package12_b123_taxonomy_delta"
+      ],
+      "note_2026_12_21": "12/21 新分支 antigravity/p12-b123-native-and-taxonomy-delta-20261221 帶來本包的原生格式 patch 與 84 條分類法前置;本包原本是舊格式(patch 0)。該分支尚未登記為獨立 package,見 ANTIGRAVITY_HANDOFF 12/21 補登。"
     },
     {
       "package_id": "package12_batch4",
@@ -406,9 +419,13 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
-      "integration_readiness": "not_ready",
-      "blockers": [],
+      "architecture_review": "reviewed_conditional",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "架構:複合 drugtarget 的語意契約未裁定(22 條,影響 161 味藥的引用方式)",
+        "架構:與 delta3 的 osteoclast FPPS 真重複未裁定(1 條)",
+        "醫學內容未核准 —— 本次只做架構審查,SOL 與臨床安全未動"
+      ],
       "integration_commits": [],
       "branch": "antigravity/p12-taxonomy-reconciliation-20261217",
       "head_sha": "e19b7a43",
@@ -431,6 +448,13 @@
           "clinical_safety": 0
         },
         "blocked_reasons": {}
+      },
+      "architecture_review_doc": "docs/audits/P12_TAXONOMY_ARCHITECTURE_REVIEW_2026-12-21.md",
+      "architecture_findings": {
+        "mechanical": "pass — 命名 70/70 合規、與 2563 個既有 id 零碰撞、記錄形狀 0 問題、review_status 全 draft、合併乾淨、零越界",
+        "overlap_with_delta": "recon 70 與 p12-b123 delta 84 的 id 重疊 0,互補不重複;既有 64 + recon 70 + delta 84 = 218 = 161 味藥引用的相異 taxonomy id,零缺口",
+        "open_ruling_1_composite_drugtarget": "新進 drugtarget 22/70 是複合(去括號後仍以 and/& 串多個標的),既有僅 1/40。34 個標的縮寫因此散落多個 id,逐標的查詢會漏(例:照 muscarinic 查不到 drugtarget.histamine_h1_muscarinic 底下的藥)。要 Ting 裁:(甲)drugtarget 維持原子、拆 22 條並改 161 味藥引用;(乙)允許複合但契約寫明不保證逐標的可查。架構建議(甲)。",
+        "open_ruling_2_true_duplicate": "drugtarget.osteoclast_fpps(recon)與 drugtarget.osteoclast_fpp_synthase(delta3)同指一個酵素,兩份都套會有兩筆重複記錄,套用前要選一個。"
       }
     },
     {
