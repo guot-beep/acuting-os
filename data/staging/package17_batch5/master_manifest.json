@@ -1,5 +1,5 @@
 {
-  "schema_version": "p17_acupoint_batch_manifest_v1",
+  "schema_version": "p17_acupoint_batch_manifest_v2",
   "package_id": "package17_batch5",
   "batch": "batch5_torso_spine_abdomen_neck_vasc_30",
   "branch": "antigravity/p17-acupoints-batch5-20261221",
@@ -7,6 +7,51 @@
   "generated_at": "2026-12-21",
   "review_status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
+  "r3_p0_hardening_applied": {
+    "wrong_pmid_purged": "Replaced erroneous PMID 14620300 (rat DHEA study) with live-verified PMID 12924840 (Peuker & Cummings Part 1: Head & Neck, Acupunct Med 2003;21(1-2):2-8) and PMID 14740809 (Peuker & Cummings Part 3: Extremities, Acupunct Med 2003;21(4):122-132). Added PMID 28377250 (spinal epidural hematoma), PMID 10803333 (sternal foramen), and PMID 30927540 (cardiac complications).",
+    "all_pmids_live_verified_via_ncbi_esummary": [
+      "14620301",
+      "11829156",
+      "28377250",
+      "23317392",
+      "10803333",
+      "30927540",
+      "24554789",
+      "12924840",
+      "14740809"
+    ],
+    "who_2008_scope_policy": "WHO WPRO 2008 explicitly restricted to surface anatomical localization ONLY; all depth/contraindication claims trace to Deadman 2nd ed., CCAHM CNT 7th ed., and verified PubMed clinical safety literature.",
+    "four_tier_safety_taxonomy": {
+      "absolute_contraindications": [
+        "ST17 (no needling/moxibustion; landmark only)",
+        "CV8 (no needling)",
+        "CV2 & CV5 (pregnancy contraindication)",
+        "CV16/CV18/CV19/CV20/CV21 (perpendicular needling prohibited due to sternal foramen/mediastinal risk)"
+      ],
+      "relative_contraindications": [
+        "Anticoagulation/bleeding disorders (GV6-13 epidural hematoma, CV23 airway hematoma, TE16/ST42/BL39 hematoma)",
+        "Organomegaly/postprandial fullness/ascites (ST19-21)",
+        "Diabetic neuropathy/PAD (CV8 moxa burns, ST42 arterial risk)",
+        "Pediatric/slender shallow anatomy (GV6-13, SI15/TE15/LI16/SP19/SP20)"
+      ],
+      "technical_limits": [
+        "GV6-13 oblique upward 0.5-1.0 cun only",
+        "SI15/TE15/LI16 shallow oblique away from lung apex",
+        "SP19/SP20 transverse/subcutaneous 0.3-0.5 cun along ICS",
+        "CV16-21 transverse subcutaneous 0.3-0.5 cun only",
+        "CV2 mandatory bladder voiding prior to needling",
+        "CV23 no prolonged needle retention",
+        "ST42 palpate and avoid dorsalis pedis pulse"
+      ],
+      "clinical_referral_red_flags": [
+        "Post-needling chest pain/dyspnea/dry cough -> 911 pneumothorax (SI15, TE15, LI16, SP19, SP20)",
+        "Post-needling electric paresthesia/new leg weakness/cauda equina -> ED (GV6-13, BL25)",
+        "Stridor/expanding neck hematoma -> ED (CV23, TE16)",
+        "Acute RUQ pain + fever/jaundice or bloody nipple discharge -> urgent medical referral (ST17, ST21)",
+        "Unilateral swollen/red/warm calf -> rule out DVT (BL39)"
+      ]
+    }
+  },
   "mutex_verified_against": [
     "B1 (25)",
     "B2 (30)",
@@ -34,8 +79,8 @@
   "deliverables": [
     {
       "file": "data/staging/package17_batch5/p17_batch5_30_torso_spine_vascular.patch.json",
-      "bytes": 181822,
-      "sha256": "44ab7e49713abab04fc50a34888ed6f8011fb3c1c5b052cabfff606270f450ae"
+      "bytes": 212148,
+      "sha256": "f2307f9704dd68216cae29fe0ddb4b52893de52d11596b733d9145bc3c331767"
     }
   ]
 }
