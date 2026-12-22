@@ -1,5 +1,5 @@
 {
-  "schema_version": "p17_acupoint_batch_manifest_v1",
+  "schema_version": "p17_acupoint_batch_manifest_v2",
   "package_id": "package17_batch6",
   "batch": "batch6_gb27_corrupted_cautions_and_extra3_30",
   "branch": "antigravity/p17-acupoints-batch6-20261221",
@@ -7,6 +7,40 @@
   "generated_at": "2026-12-21",
   "review_status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
+  "r3_p0_hardening_applied": {
+    "wrong_pmid_purged": "Replaced erroneous PMID 14620300 (rat DHEA study) with live-verified PMID 12924840 (Peuker & Cummings Part 1: Head & Neck, Acupunct Med 2003;21(1-2):2-8) for GB4-GB18 and live-verified PMID 14740809 (Peuker & Cummings Part 3: Extremities, Acupunct Med 2003;21(4):122-132) for GB29-GB43 and ex.le3/ex.le8/ex.le10.",
+    "all_pmids_live_verified_via_ncbi_esummary": [
+      "12924840",
+      "14740809"
+    ],
+    "who_2008_scope_policy": "WHO WPRO 2008 explicitly restricted to surface anatomical localization and nomenclature ONLY; all needling depth/contraindication rules trace to Deadman 2nd ed., CCAHM CNT 7th ed., and verified PubMed safety papers.",
+    "four_tier_safety_taxonomy": {
+      "absolute_contraindications": [
+        "Open infant fontanelles or craniotomy skull defects (GB8-GB18)",
+        "Active acute mastoiditis / infected skin / cracked tinea fissures (GB10, GB43, ex.le10)",
+        "Deep intra-articular needling into prosthetic hip/knee (THA/TKA) or acute hot septic effusion (GB29, GB33, GB40)",
+        "Interdigital bloodletting or deep needling in diabetic neuropathy/severe PAD/foot ulcers (GB43, ex.le10)",
+        "Deep perpendicular needling into medial malleolar bone/periosteum (ex.le8)"
+      ],
+      "relative_contraindications": [
+        "Anticoagulants/antiplatelets (scalp/temporal/thigh hematoma risk across GB4-18, GB31-32, ex.le3)",
+        "Diabetic neuropathy/PAD thermal burn and infection precautions (GB41-43, ex.le8, ex.le10)"
+      ],
+      "technical_limits": [
+        "GB4-11, GB13-18 subcutaneous transverse insertion 0.3-0.8 cun only avoiding superficial temporal/occipital/supraorbital vessels",
+        "GB12 oblique downward/medial 0.5-0.8 cun only (never superior-medial toward skull base)",
+        "GB36-38 gentle advance avoiding superficial fibular nerve trunk/fascial exit",
+        "ex.le3 perpendicular 0.5-1.0 cun within vastus medialis avoiding adductor canal"
+      ],
+      "clinical_referral_red_flags": [
+        "Temporal pain + jaw claudication/visual changes >=50y -> GCA emergency (GB4)",
+        "Thunderclap headache/focal neuro signs -> ED (GB8, GB12)",
+        "Postauricular erythema/swelling/fever/protruding ear -> acute mastoiditis ED (GB10-11)",
+        "Unilateral swollen/red/warm calf/thigh -> rule out DVT (GB35, GB38, ex.le3)",
+        "Acute ankle trauma inability to bear weight/bone tenderness -> Ottawa Ankle Rules fracture referral (GB40)"
+      ]
+    }
+  },
   "mutex_verified_against": [
     "B1 (25)",
     "B2 (30)",
@@ -37,8 +71,8 @@
   "deliverables": [
     {
       "file": "data/staging/package17_batch6/p17_batch6_30_gb_repairs_and_extra.patch.json",
-      "bytes": 180358,
-      "sha256": "edb99e8b45499d7ebf630d8ad0d5616c428172567db04c5a493589cbd43490e1"
+      "bytes": 211799,
+      "sha256": "7ffe959b232e4a2ee317486b70bb67841c4a1783a1dddc995e2efa767429e6da"
     }
   ]
 }
