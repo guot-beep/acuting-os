@@ -1,7 +1,7 @@
 {
-  "schema_version": "master_review_matrix_p07_p08_p12_p17_p18_v1",
+  "schema_version": "master_review_matrix_p07_p08_p12_p17_p18_v2",
   "package_id": "cross_package_quality_audit",
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-22",
   "latest_origin_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
   "claude_recent_review_refs": [
     "cc2bedf0",
@@ -47,6 +47,18 @@
       "owner": "Claude",
       "scope": "package14 (c52795b4)",
       "summary": "Decide whether to register 7 pattern fields (root_or_branch, contraindications_zh/en, cautions_zh/en, mistreatment_consequence_zh/en — 175 items blocked on lift) in data/ingest/field_extensions.json."
+    },
+    {
+      "decision_id": "DEC_07_P17_GB2_GB19_LEGACY_CAUTIONS_AND_DANGER_BILINGUAL",
+      "owner": "Claude + Codex",
+      "scope": "data/acupoints/361.json + app.js (L474-480, L6154-6170)",
+      "summary": "Two display-precedence bugs proven in R3: (1) app.js:474-479 concatenates contraindications + cautions_zh + cautions + danger in ZH mode, so GB2/GB19 legacy cautions (\"胸背部穴位斜刺...\") STILL render even after P17 B3 lands (B3 did not touch legacy cautions — 0 field overlap for a 2-item follow-up). (2) app.js:478 appends record.danger onto ZH 【安全提醒】, causing English danger arrays from main (CV2/8/14/15/22, GV1/15/16) and P17 B1-B6 to appear inside Chinese cards unless bilingual danger_zh/danger_en split or adapter filtering is decided."
+    },
+    {
+      "decision_id": "DEC_08_P17_B7_B9_AND_EXTRA_POINT_WHO_TAXONOMY",
+      "owner": "Claude + Ting",
+      "scope": "P17 Batch 7-9 (90-pt read-only blueprint) + data/acupoints/extra_points.json (24 non-WHO EX-* codes)",
+      "summary": "Register P17 B7-B9 (currently unregistered in ANTIGRAVITY_HANDOFF.md) covering remaining thoracic/abdominal/spinal/head high-risk pts, SI19 OCR typo (\"直刺 l～1.5寸\" + depth mismatch), TE6 \"&hellip;\" leak, BL missing cautions_en, 27 generic-boilerplate pts, and 13 untouched extra pts missing anatomy. Also decide whether 24 non-WHO extra points currently assigned EX-* codes in extra_points.json should carry a standard_source badge (WHO-1991-48 vs CAM/regional extra)."
     }
   ],
   "recommended_claude_integration_waves": [
@@ -104,7 +116,7 @@
       "line": "P12",
       "package_id": "package12_main_safety_zh",
       "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
-      "head_sha": "821fe259992399974382e8eb68459ccbe08dbb19",
+      "head_sha": "c5619caecf5ccb83870dd1a0deeada956a2225a7",
       "format": "acuting-knowledge-patch-v1 + schema_extension_candidate",
       "patch_files": [
         "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json"
@@ -112,7 +124,7 @@
       "companion_candidate_files": [
         "data/staging/package12_main_safety_zh/p12_main65_safety_zh_field_extension_candidates_88.json"
       ],
-      "scope_summary": "7 immediate 0-blocked high-risk ZH safety fills (warfarin/lisinopril/metoprolol/losartan) + 88 ready-to-promote ZH translations across 43 main drugs awaiting DEC_03",
+      "scope_summary": "Rev 2 (SOL-ANTI-20261221-R3): 95/95 EN-vs-ZH verbatim fidelity audit (21/95 clinical glosses/generalizations purged; zero added claims) + exact 254 = 95 (7 immediate + 88 extension) + 159 non-safety reconciliation. 7 immediate 0-blocked + 88 awaiting DEC_03.",
       "supersedes": [],
       "depends_on": [],
       "ingest_check": {
@@ -238,12 +250,12 @@
       "line": "P17",
       "package_id": "package17_batch5",
       "branch": "antigravity/p17-acupoints-batch5-20261221",
-      "head_sha": "e83fee89bd7153be48f422cee321e8d292673370",
+      "head_sha": "9d59e9e0471e9f5c83ee7209e749cb3b7435c42b",
       "format": "acuting-knowledge-patch-v1",
       "patch_files": [
         "data/staging/package17_batch5/p17_batch5_30_torso_spine_vascular.patch.json"
       ],
-      "scope_summary": "30 high-risk thoracic spine, lung-apex, sternal-foramen, abdominal-organ, forbidden-landmark & neurovascular points; fixes 4 direct needling contradictions (GV6/7/8/SI15) & restores 12 EN caution pairs",
+      "scope_summary": "Rev 2 (SOL-ANTI-20261221-R3): 30 high-risk spine/lung-apex/sternal-foramen/abdomen/neck/vascular pts (94 items, 0 blocked). Replaced erroneous PMID 14620300 -> live-verified 12924840/14740809, restricted WHO 2008 to localization-only, added explicit 4-tier safety taxonomy.",
       "depends_on": [],
       "ingest_check": {
         "total": 94,
@@ -263,12 +275,12 @@
       "line": "P17",
       "package_id": "package17_batch6",
       "branch": "antigravity/p17-acupoints-batch6-20261221",
-      "head_sha": "0835c30bb5a0d05ed999c1fa123eba8705fb9f90",
+      "head_sha": "32ca58e5b282caa39d28a2dfac40f966fab0e812",
       "format": "acuting-knowledge-patch-v1",
       "patch_files": [
         "data/staging/package17_batch6/p17_batch6_30_gb_repairs_and_extra.patch.json"
       ],
-      "scope_summary": "30 points: purges ALL 27 remaining non-thoracic GB points corrupted with chest/back viscera boilerplate + repairs ex.le3 (pinyin Baichongwo + anatomy), ex.le8 (fixes wrong common-peroneal-nerve error + anatomy), ex.le10 (anatomy + diabetic foot safety). P17 B1-B6 total = 175 unique acupoints, 0 overlaps!",
+      "scope_summary": "Rev 2 (SOL-ANTI-20261221-R3): 30 pts (27 GB corrupted-caution fixes + ex.le3/ex.le8/ex.le10, 121 items, 0 blocked). Replaced erroneous PMID 14620300 -> live-verified 12924840/14740809, restricted WHO 2008 to localization-only, added explicit 4-tier safety taxonomy. Global P17 B1-B6 = 175 unique pts, 17/17 live-verified PMIDs, 0 overlaps.",
       "depends_on": [],
       "ingest_check": {
         "total": 121,
@@ -314,5 +326,6 @@
       },
       "delivery_scope_strict": "PASS (4/4 branches, 2 files each, HARD 0 / SOFT 0)"
     }
-  ]
+  ],
+  "task_id": "SOL-ANTI-20261221-R3"
 }

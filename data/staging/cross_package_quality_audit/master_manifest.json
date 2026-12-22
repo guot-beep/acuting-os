@@ -1,5 +1,5 @@
 {
-  "schema_version": "a4_cross_package_manifest_v2",
+  "schema_version": "a4_cross_package_manifest_v3",
   "package_id": "cross_package_quality_audit",
   "dispatch_date": "2026-12-21",
   "branch": "antigravity/a4-cross-package-quality-audit-20261221",
@@ -21,7 +21,7 @@
     "p13_p14_p15_16_p18_19_branches_scope_pass": "7/7 (HARD 0 / SOFT 0)",
     "p14_b1_unapproved_fields_blocked_on_lift": "7 fields / 175 items",
     "p18_b1_to_b6_global_mutex": "154/154 unique symptoms, 0 overlaps, 660 items",
-    "p17_b1_to_b6_global_mutex": "175/175 unique acupoints, 0 overlaps, 675 batch items (+28 urgent/sibling items = 703 total)",
+    "p17_b1_to_b6_global_mutex": "175/175 unique acupoints, 0 overlaps, 675 batch items (+28 urgent/sibling = 703 total), 17/17 unique PMIDs live-verified on NCBI (0 erroneous PMID 14620300)",
     "p12_main65_safety_zh_immediate_0_blocked": 7,
     "p12_main65_safety_zh_extension_candidates": 88,
     "master_review_matrix_lines_covered": [
@@ -31,8 +31,12 @@
       "P17",
       "P18"
     ],
-    "open_decisions_tracked": 6,
-    "unregistered_work_registration_requests": 5
+    "open_decisions_tracked": 8,
+    "unregistered_work_registration_requests": 6,
+    "p12_main65_safety_zh_rev2": "95/95 EN-vs-ZH pairs audited (21/95 glosses purged, 0 added claims); 254 = 7 immediate (0 blocked) + 88 extension + 159 non-safety",
+    "p17_b7_to_b9_readonly_blueprint_pts": "90 (30+30+30, 0 overlap with B1-B6; awaiting registration)",
+    "lin_syndrome_4_formulas_herbs_verified_on_main": "32/32 (0 unverified placeholders)",
+    "p08_batch2_topics_mapped_to_canonical_conditions": "15/15 (0 new disease cards needed)"
   },
   "deliverables": [
     {
@@ -42,14 +46,20 @@
     },
     {
       "file": "data/staging/cross_package_quality_audit/master_review_matrix_p07_p08_p12_p17_p18.json",
-      "bytes": 15442,
-      "sha256": "cabdc3afe2127eff00560210e3c40cc2101da9e8f66235054c7f11f43f7493f5"
+      "bytes": 17198,
+      "sha256": "cafa0ac8322763df9639a59ebca7d9c203aad82c4b94c1f19eeb4b75e5aff4a2"
     },
     {
       "file": "data/staging/cross_package_quality_audit/lin_syndrome_4_formulas_and_gaps_dossier.json",
-      "bytes": 14646,
-      "sha256": "6bb4f89dad04420d3233d7cada8a41a1c88245b2243d977545718b0204e4a226"
+      "bytes": 31351,
+      "sha256": "b192b99c40972d992c9772d9743b6d61ceb9bcf4ca8634f13a2e514984714873"
+    },
+    {
+      "file": "data/staging/cross_package_quality_audit/r3_p0_safety_audit_and_readonly_blueprints.json",
+      "bytes": 17546,
+      "sha256": "37a386c63b5dd2e827f04d23e096bd78cb4579075b60206a1c719e120d099505"
     }
   ],
-  "updated_at": "2026-12-21"
+  "updated_at": "2026-12-22",
+  "task_id": "SOL-ANTI-20261221-R3"
 }

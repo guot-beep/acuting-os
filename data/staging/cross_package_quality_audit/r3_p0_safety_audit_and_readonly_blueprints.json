@@ -1,0 +1,438 @@
+{
+  "schema_version": "r3_p0_safety_audit_and_readonly_blueprints_v1",
+  "package_id": "cross_package_quality_audit",
+  "task_id": "SOL-ANTI-20261221-R3",
+  "generated_at": "2026-12-22",
+  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "review_status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "priority_0_safety_quality_audit": {
+    "p0_1_p17_b1_to_b6_live_ncbi_pmid_audit": {
+      "verified_at": "2026-12-22",
+      "method": "Live NCBI E-utilities esummary.fcgi against ALL remote P17 B1, Urgent-Siblings, B2, Urgent-13, B3, B4, B5 (9d59e9e0), and B6 (32ca58e5) patch files.",
+      "critical_defect_caught_and_fixed": {
+        "erroneous_pmid_in_b5_v1_and_b6_v1": "PMID 14620300 (actual PubMed record: Gobbi D 2003, rat DHEA spermatogenesis — NOT Peuker & Cummings Part 1)",
+        "fixed_in_branches": {
+          "p17_batch5_rev2": {
+            "branch": "antigravity/p17-acupoints-batch5-20261221",
+            "sha": "9d59e9e0471e9f5c83ee7209e749cb3b7435c42b",
+            "items": 94,
+            "blocked": 0,
+            "remaining_14620300_in_patch": 0
+          },
+          "p17_batch6_rev2": {
+            "branch": "antigravity/p17-acupoints-batch6-20261221",
+            "sha": "32ca58e5b282caa39d28a2dfac40f966fab0e812",
+            "items": 121,
+            "blocked": 0,
+            "remaining_14620300_in_patch": 0
+          }
+        },
+        "replacement_live_verified_pmids": [
+          "PMID 12924840: Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8.",
+          "PMID 14740809: Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-32."
+        ]
+      },
+      "minor_citation_locator_note_logged": {
+        "location": "P17 B1 (f95fe8b9): PMID 36096724 (Th'ng F et al., Int J Emerg Med 2022)",
+        "finding": "B1 locator wrote page :46; live NCBI esummary returns 2022 Sep 12;15(1):48. Logged for Claude/follow-up without touching unrelated B1 branch."
+      },
+      "who_2008_evidence_boundary_policy": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) is restricted STRICTLY to surface anatomical localization; NEVER used as sole evidence for needling depth, angle, or contraindications. B5 SI15.needling WHO source removed and replaced with Deadman 2nd ed. + Peuker PMID 14620301 + Ding PMID 23317392.",
+      "four_tier_safety_taxonomy_enforced": [
+        "Tier 1: Absolute Contraindication (絕對禁忌)",
+        "Tier 2: Relative Contraindication (相對禁忌)",
+        "Tier 3: Technical Limit (技術限制 — depth/angle/direction)",
+        "Tier 4: Clinical Referral Red Flag (臨床轉診紅旗)"
+      ],
+      "all_17_unique_p17_pmids_live_verified_pass": [
+        {
+          "pmid": "10575398",
+          "first_author": "Peuker ET",
+          "citation": "Arch Fam Med 1999 Nov-Dec;8(6):553-8",
+          "title": "Traumatic complications of acupuncture. Therapists need to know human anatomy.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "10803333",
+          "first_author": "Fokin AA",
+          "citation": "Chest Surg Clin N Am 2000 May;10(2):261-76",
+          "title": "Cleft sternum and sternal foramen.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "11829156",
+          "first_author": "Peuker E",
+          "citation": "Acupunct Med 2001 Dec;19(2):103-8",
+          "title": "Rare but serious complications of acupuncture: traumatic lesions.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "12924840",
+          "first_author": "Peuker E",
+          "citation": "Acupunct Med 2003 Jun;21(1-2):2-8",
+          "title": "Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "14620301",
+          "first_author": "Peuker E",
+          "citation": "Acupunct Med 2003 Sep;21(3):72-9",
+          "title": "Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "14740809",
+          "first_author": "Peuker E",
+          "citation": "Acupunct Med 2003 Dec;21(4):122-32",
+          "title": "Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "23317392",
+          "first_author": "Ding M",
+          "citation": "J Altern Complement Med 2013 Jun;19(6):564-8",
+          "title": "Acupuncture-associated pneumothorax.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "24554789",
+          "first_author": "Park J",
+          "citation": "Acupunct Med 2014 Jun;32(3):257-66",
+          "title": "The safety of acupuncture during pregnancy: a systematic review.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "25603694",
+          "first_author": "Clarkson CE",
+          "citation": "Acta Obstet Gynecol Scand 2015 May;94(5):453-64",
+          "title": "Adverse event reporting in studies of penetrating acupuncture during pregnancy: a systematic review.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "26362792",
+          "first_author": "Carr DJ",
+          "citation": "Acupunct Med 2015 Oct;33(5):413-9",
+          "title": "The safety of obstetric acupuncture: forbidden points revisited.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "28377250",
+          "first_author": "Domenicucci M",
+          "citation": "World Neurosurg 2017 Jun;102:695.e11-695.e14",
+          "title": "Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "30927540",
+          "first_author": "Ullah W",
+          "citation": "J Invasive Cardiol 2019 Apr;31(4):E69-E72",
+          "title": "Acupuncture-Related Cardiac Complications: A Systematic Review.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "36096724",
+          "first_author": "Th'ng F",
+          "citation": "Int J Emerg Med 2022 Sep 12;15(1):48",
+          "title": "Case series: acupuncture-related pneumothorax.",
+          "status": "VERIFIED_LIVE (note: B1 cited :46, actual :48)"
+        },
+        {
+          "pmid": "36775695",
+          "first_author": "Zhang XH",
+          "citation": "Asian J Surg 2023 Jul;46(7):2886-2887",
+          "title": "Perforating ocular injury caused by acupuncture: A case report.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "37068839",
+          "first_author": "Lee SM",
+          "citation": "Korean J Ophthalmol 2023 Jun;37(3):255-265",
+          "title": "Severe Adverse Events of Periocular Acupuncture: A Review of Cases.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "39460372",
+          "first_author": "Huang CC",
+          "citation": "Am J Chin Med 2024;52(6):1555-1587",
+          "title": "Acupuncture: A Review of the Safety and Adverse Events and the Strategy of Potential Risk Prevention.",
+          "status": "VERIFIED_LIVE"
+        },
+        {
+          "pmid": "42714775",
+          "first_author": "Kameda Y",
+          "citation": "Gen Thorac Cardiovasc Surg 2026 Sep 9",
+          "title": "Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature.",
+          "status": "VERIFIED_LIVE"
+        }
+      ]
+    },
+    "p0_2_cautions_field_contract_and_read_precedence": {
+      "verified_on_origin_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+      "files_inspected": [
+        "app.js (L474-480, L513-514, L619, L858, L878, L6150-6170)",
+        "data/config/field_shape_convention.json",
+        "data/acupoints/361.json",
+        "data/acupoints/extra_points.json"
+      ],
+      "standard_361_zh_mode_precedence": "app.js:474-480 concatenates & deduplicates in exact order: [1] contraindications -> [2] cautions_zh -> [3] cautions -> [4] danger, joined by \"\\n\" into point.cautions and rendered under 【安全提醒】 (app.js:6169).",
+      "standard_361_en_mode_precedence": "app.js:513-514, 6154-6160 renders pointCautionsEn (record.cautions_en) FIRST, then appends cautionsEn (record.contraindications_en, generic boilerplate on 357/361 points) SECOND if distinct; falls back to point.cautions only if both EN fields are empty.",
+      "extra_points_72_precedence": "app.js:858, 878 loads extraPoints directly without 361 adapter: ZH mode reads point.cautions (string); EN mode reads point.cautionsEn (array normalized in R3 per field_shape_convention.json), falling back to point.cautions if empty. Extra points do NOT read cautions_zh or cautions_en.",
+      "proven_bugs_requiring_claude_codex_action": [
+        {
+          "id": "BUG_GB2_GB19_LEGACY_CAUTIONS_LEAK",
+          "proof": "On origin/main, GB2.cautions and GB19.cautions both hold corrupted text \"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\". P17 B3 (5ecfaa3d) patched ONLY [danger, cautions_en, cautions_zh, sources] on GB2 and GB19, leaving legacy cautions untouched. Because app.js:477 concatenates cautions after cautions_zh, the corrupted chest/back string WILL STILL RENDER on ZH cards even after B3 lands.",
+          "overlap_with_b3": "ZERO field overlap (legacy cautions field only). Ready for a 2-item follow-up patch once registered."
+        },
+        {
+          "id": "BUG_DANGER_EN_LEAK_INTO_ZH_CARD",
+          "proof": "app.js:478 appends record.danger into Chinese point.cautions. On main, 28/361 points have danger — mixed between ZH (BL61-67) and EN (CV2/3/8/14/15/22, GV1/15/16, etc.). P17 B1-B6 write EN danger strings matching main CV/GV convention; app.js will display those EN danger bullets at the bottom of Chinese 【安全提醒】 unless danger is language-split or filtered by language mode."
+        }
+      ]
+    },
+    "p0_3_p12_main65_en_vs_zh_fidelity_and_254_vs_95_reconciliation": {
+      "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
+      "rev2_sha": "c5619caecf5ccb83870dd1a0deeada956a2225a7",
+      "en_vs_zh_pairs_audited": "95/95",
+      "glossed_or_drifted_items_purged": 21,
+      "added_clinical_claims_remaining": 0,
+      "reconciliation_254_vs_95": {
+        "total_missing_zh_cells_across_main_65_drugs": 254,
+        "safety_zh_translated_total": 95,
+        "safety_zh_breakdown": {
+          "immediate_existing_schema_0_blocked": 7,
+          "field_extension_candidates_awaiting_dec_03": 88,
+          "field_extension_by_key": {
+            "overdose_zh": 10,
+            "monitoring_requirements_zh": 35,
+            "renal_considerations_zh": 22,
+            "hepatic_considerations_zh": 21
+          }
+        },
+        "non_safety_zh_remaining_excluded_from_safety_patch": 159,
+        "non_safety_zh_by_key": {
+          "brand_names_zh": 59,
+          "suffix_zh": 23,
+          "mnemonic_zh": 19,
+          "board_high_yield_zh": 15,
+          "classic_association_zh": 14,
+          "subclass_zh": 14,
+          "pharmacodynamics_summary_zh": 13,
+          "exam_trap_zh": 2
+        },
+        "arithmetic_check": "7 + 88 + 159 = 254 (EXACT MATCH)"
+      }
+    }
+  },
+  "priority_1_p17_b7_to_b9_readonly_blueprint": {
+    "registration_status": "UNREGISTERED_IN_ANTIGRAVITY_HANDOFF_MD — READ-ONLY BLUEPRINT ONLY (NO PATCH BRANCH CREATED)",
+    "population_accounting": {
+      "total_canonical_points_on_main": 433,
+      "standard_361": 361,
+      "extra_72": 72,
+      "covered_by_p17_b1_to_b6": 175,
+      "remaining_untouched_total": 258,
+      "remaining_standard": 209,
+      "remaining_extra": 49,
+      "b7_b8_b9_planned_total": 90,
+      "overlap_with_b1_to_b6": 0,
+      "internal_duplicates": 0
+    },
+    "notable_defects_confirmed_on_main_for_b7_b9": {
+      "si19_ocr_typo_and_depth_mismatch": "SI19.needling = \"張口，直刺 l～1.5寸\" (lowercase letter l instead of 1) while SI19.cautions_en says \"perpendicular 0.5-1.0 cun\"",
+      "te6_html_entity_leak": "TE6.needling contains raw HTML entity \"&hellip;&hellip;\"",
+      "remaining_generic_boilerplate_standard_points": 27,
+      "untouched_extra_points_missing_anatomy_zh_en": 22,
+      "untouched_extra_points_missing_anatomy_ids": [
+        "ex.ue12",
+        "ex.ue13",
+        "ex.ue14",
+        "ex.ue15",
+        "ex.ue16",
+        "ex.ue17",
+        "ex.le1",
+        "ex.le2",
+        "ex.le3",
+        "ex.le4",
+        "ex.le5",
+        "ex.le6",
+        "ex.le7",
+        "ex.le8",
+        "ex.le9",
+        "ex.le10",
+        "ex.le11",
+        "ex.le12",
+        "ex.le13",
+        "ex.le14",
+        "ex.le15",
+        "ex.le16"
+      ],
+      "extra_points_copy_pasted_boilerplate_cautions": {
+        "count": 10,
+        "cautions": "嚴格無菌操作，避免深刺傷及血管或神經。孕婦慎用。",
+        "ids": [
+          "ex.ue12",
+          "ex.ue13",
+          "ex.ue14",
+          "ex.ue15",
+          "ex.ue16",
+          "ex.ue17",
+          "ex.le13",
+          "ex.le14",
+          "ex.le15",
+          "ex.le16"
+        ]
+      },
+      "non_who_extra_points_using_ex_codes": {
+        "who_1991_standard_count": 48,
+        "extra_points_json_total": 72,
+        "non_who_count": 24,
+        "breakdown": {
+          "EX-HN16..22 (7)": [
+            "EX-HN16 Anmian",
+            "EX-HN17 Shangming",
+            "EX-HN18 Qianzheng",
+            "EX-HN19 Jiachengjiang",
+            "EX-HN20 Xinshe",
+            "EX-HN21 Sanxiao",
+            "EX-HN22 Biantaoti"
+          ],
+          "EX-CA2..5 (4)": [
+            "EX-CA2 Tituo",
+            "EX-CA3 Sanjiaojiu",
+            "EX-CA4 Weishang",
+            "EX-CA5 Liniao"
+          ],
+          "EX-B10..12 (3)": [
+            "EX-B10 Juqueshu",
+            "EX-B11 Jieji",
+            "EX-B12 Zuogu"
+          ],
+          "EX-UE12..17 (6)": [
+            "EX-UE12 Bizhong",
+            "EX-UE13 Zeqian",
+            "EX-UE14 Zhijian",
+            "EX-UE15 Raogu",
+            "EX-UE16 Titou",
+            "EX-UE17 Quanjian"
+          ],
+          "EX-LE13..16 (4)": [
+            "EX-LE13 Linghou",
+            "EX-LE14 Yinbaoxia",
+            "EX-LE15 Zuxin",
+            "EX-LE16 Maibu"
+          ]
+        }
+      }
+    },
+    "candidate_batches_max_30_each": {
+      "batch7_30_thoracic_abdominal_spinal_head_high_risk": {
+        "count": 30,
+        "focus": "Remaining anterior/lateral thoracic pneumothorax & cardiac-zone points (KI22/23/25/26, PC1, ST13-16, GB22), abdominal/pelvic/pregnancy points (SP15/16, KI12/13, ST27/28), lumbar spinal canal points (GV3/4/5), fontanelle/scalp/TMJ/facial-neurovascular points (GV17-19, GV22-24, ST7, SI18, SI19 [OCR typo + depth mismatch], TE22/23).",
+        "point_ids": [
+          "KI22",
+          "KI23",
+          "KI25",
+          "KI26",
+          "PC1",
+          "ST13",
+          "ST14",
+          "ST15",
+          "ST16",
+          "GB22",
+          "SP15",
+          "SP16",
+          "KI12",
+          "KI13",
+          "ST27",
+          "ST28",
+          "GV3",
+          "GV4",
+          "GV5",
+          "GV22",
+          "GV23",
+          "GV24",
+          "GV17",
+          "GV18",
+          "GV19",
+          "ST7",
+          "SI18",
+          "SI19",
+          "TE22",
+          "TE23"
+        ]
+      },
+      "batch8_30_arm_knee_neurovascular_and_bl_missing_en": {
+        "count": 30,
+        "focus": "Brachial/ulnar/radial/popliteal neurovascular points with asymmetric cautions (HT2/4/5/6, LI13, LI5, PC8, SI11/13, KI10, LR2/7/8, TE3) + 16 BL points completely missing cautions_en (BL2, BL9, BL24, BL26-35, BL45, BL48, BL51).",
+        "point_ids": [
+          "HT2",
+          "HT4",
+          "HT5",
+          "HT6",
+          "LI13",
+          "LI5",
+          "PC8",
+          "SI11",
+          "SI13",
+          "KI10",
+          "LR2",
+          "LR7",
+          "LR8",
+          "TE3",
+          "BL2",
+          "BL9",
+          "BL24",
+          "BL26",
+          "BL27",
+          "BL28",
+          "BL29",
+          "BL30",
+          "BL31",
+          "BL32",
+          "BL33",
+          "BL34",
+          "BL35",
+          "BL45",
+          "BL48",
+          "BL51"
+        ]
+      },
+      "batch9_30_boilerplate_standard_and_high_risk_thin_extra": {
+        "count": 30,
+        "focus": "15 remaining generic-boilerplate standard points (CV24, LR9, TE2/4/6[&hellip;]/7-13/19-21) + 15 high-risk/thin extra points (EX-HN17 orbital, EX-HN22 carotid/neck, EX-B10/B11 thoracic/lumbar spine, ex.ue12-17 & ex.le1/9/13-15 missing anatomy & copy-pasted boilerplate cautions). Note: ex.le11/12/16 + remaining BL/standard points deferred to future B10+ after registration.",
+        "point_ids": [
+          "CV24",
+          "LR9",
+          "TE2",
+          "TE4",
+          "TE6",
+          "TE7",
+          "TE8",
+          "TE9",
+          "TE10",
+          "TE11",
+          "TE12",
+          "TE13",
+          "TE19",
+          "TE20",
+          "TE21",
+          "ex.hn17",
+          "ex.hn22",
+          "ex.b10",
+          "ex.b11",
+          "ex.ue12",
+          "ex.ue13",
+          "ex.ue14",
+          "ex.ue15",
+          "ex.ue16",
+          "ex.ue17",
+          "ex.le1",
+          "ex.le9",
+          "ex.le13",
+          "ex.le14",
+          "ex.le15"
+        ]
+      }
+    }
+  }
+}
