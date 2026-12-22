@@ -96,6 +96,35 @@ const resolve = (name) => { const h = KB[name] || KB[String(name).toLowerCase()]
   ok(R.parseRxText("建議回家多休息", resolve).prescriptions.length === 0, "P10 沒有數字的文字 → 0 張");
 }
 
+// 2026-12-21 第二輪:同一行接服法、標點隔開的 TID、日期年份、拼音炮製字
+{
+  const p = R.parseRxText("麻黃湯 40、止嗽散 20、甘草 40 5g tid", resolve).prescriptions[0] || { items: [] };
+  ok(p.items.length === 3 && near(p.items[0].share, 0.4) && near(p.gpd, 15), "P15 服法接在同一行 → 最後一味不准漏", p);
+}
+{
+  const names = (t) => ((R.parseRxText(t, resolve).prescriptions[0] || {}).items || []).map((i) => i.name + i.parts);
+  ok(names("桂枝湯 40、甘草 6 g").join() === "桂枝湯40", "P16 同一行的「6 g」還是單位,不是份數(負控)", names("桂枝湯 40、甘草 6 g"));
+  ok(names("桂枝湯 40、甘草 2.5 g").join() === "桂枝湯40", "P16「2.5 g」不准讀成份數 2(負控)", names("桂枝湯 40、甘草 2.5 g"));
+  ok(names("桂枝湯 40、甘草 12g").join() === "桂枝湯40", "P16「12g」不准讀成份數 1(負控)", names("桂枝湯 40、甘草 12g"));
+  ok(names("Prescription dated 2026-11-04. Gui Zhi Tang 50; Ban Xia 20").join() === "Gui Zhi Tang50,Ban Xia20", "P17 日期的年份不准當一味藥(英文)", names("Prescription dated 2026-11-04. Gui Zhi Tang 50; Ban Xia 20"));
+  ok(names("處方日期2026-11-04 桂枝湯 50").join() === "桂枝湯50", "P17 日期的年份不准當一味藥(中文)", names("處方日期2026-11-04 桂枝湯 50"));
+}
+for (const t of ["Gui Zhi Tang 30, Ban Xia 40. 5g. Tid. Dissolve", "桂枝湯 40;5g, tid", "桂枝湯 40\n5g TID"]) {
+  const p = R.parseRxText(t, resolve).prescriptions[0] || {};
+  ok(near(p.gpd, 15), "P18 克數與 TID 之間有標點也讀得到每天總量", { t, gpd: p.gpd });
+}
+{
+  // 藥卡拼音寫成「Zhi Chuan Wu / Chuan Wu」→ 兩個寫法都要認得;走真正的 buildResolver
+  const K = { formulas: { records: [{ id: "formula.gui_zhi_tang", name_zh: "桂枝湯", pinyin: "Gui Zhi Tang" }] }, herbs: { records: [
+    { id: "herb.chuan_wu", name_zh: "制川烏", pinyin: "Zhi Chuan Wu / Chuan Wu" }, { id: "herb.fake_a", name_zh: "甲藥", pinyin: "Jia Yao / Yi Yao" }, { id: "herb.fake_b", name_zh: "乙藥", pinyin: "Yi Yao" }] } };
+  const real = R.buildResolver(K);
+  ok((real("Zhi Chuan Wu") || {}).id === "herb.chuan_wu" && (real("Chuan Wu") || {}).id === "herb.chuan_wu", "P19 斜線兩邊的拼音都對得到同一張卡", real("Zhi Chuan Wu"));
+  ok((real("Yi Yao") || {}).id === "herb.fake_b", "P19 斜線後的別名不准搶走別張卡的正名(負控)", real("Yi Yao"));
+  const C = [{ id: "z1", patientCode: "PT-ZZZZZZ", clinicSite: "external", soapNotes: [{ id: "z-n1", visitDate: "2026-10-03", formulaHerbs: "Gui Zhi Tang 30, Zhi Chuan Wu 40; 5 g TID", formulaLinks: [], herbLinks: ["herb.chuan_wu"] }] }];
+  const v = R.collectVisits(C, { from: "2026-05-16", to: "2026-11-14", today: "2026-11-14", resolve: real }).visits[0];
+  ok(v.prescriptions.length === 1, "P19 同一味的結構化連結不准再多算一張方", v.prescriptions.length);
+}
+
 // ── 2. 病歷 → 期間內的就診 ──
 const note = (id, visitDate, formulaHerbs, extra) => Object.assign({ id, visitDate, formulaHerbs, formulaLinks: [], herbLinks: [] }, extra || {});
 const CASES = [
