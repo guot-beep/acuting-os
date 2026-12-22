@@ -1,0 +1,3359 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12_atomic",
+  "branch": "claude/p12-atomic-20261221",
+  "batch": "taxonomy",
+  "scope": "P12 分類法(原子標的):系統 3、分類 81、標的 62",
+  "items": [
+    {
+      "item_id": "package12.atomic.drugsystem.hematology_oncology",
+      "op": "add_record",
+      "record_id": "drugsystem.hematology_oncology",
+      "record": {
+        "id": "drugsystem.hematology_oncology",
+        "name_en": "Hematology and Oncology Supportive",
+        "name_zh": "血液與腫瘤支持用藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1f2d0b28-9cc5-4523-80b8-637fdaf3f7a5",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1f2d0b28-9cc5-4523-80b8-637fdaf3f7a5",
+          "locator": "Epoetin Alfa label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugsystem.infectious_disease",
+      "op": "add_record",
+      "record_id": "drugsystem.infectious_disease",
+      "record": {
+        "id": "drugsystem.infectious_disease",
+        "name_en": "Infectious Disease and Antimicrobials",
+        "name_zh": "感染科與抗微生物用藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266bb8b5-f762-e84d-e063-6394a90ae1b9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266bb8b5-f762-e84d-e063-6394a90ae1b9",
+          "locator": "Acyclovir label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "66404ced-5ef4-4a31-9276-8c6f86add61c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66404ced-5ef4-4a31-9276-8c6f86add61c",
+          "locator": "Amoxicillin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "c8030539-314f-437d-abe7-415d6e58add7",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8030539-314f-437d-abe7-415d6e58add7",
+          "locator": "Amoxicillin / Clavulanate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugsystem.oncology_immunology",
+      "op": "add_record",
+      "record_id": "drugsystem.oncology_immunology",
+      "record": {
+        "id": "drugsystem.oncology_immunology",
+        "name_en": "Oncology and Immunology",
+        "name_zh": "腫瘤與免疫調節用藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4977567e-3525-44ac-9ff5-f1e74b053950",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4977567e-3525-44ac-9ff5-f1e74b053950",
+          "locator": "Adalimumab label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "696f9e80-9cae-403b-de9e-078343ce4713",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=696f9e80-9cae-403b-de9e-078343ce4713",
+          "locator": "Aprepitant label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "ceab8e8b-d022-4d0c-a552-cc5782446248",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ceab8e8b-d022-4d0c-a552-cc5782446248",
+          "locator": "Azathioprine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.acetylcholinesterase_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.acetylcholinesterase_inhibitors",
+      "record": {
+        "id": "drugclass.acetylcholinesterase_inhibitors",
+        "name_en": "Acetylcholinesterase Inhibitors (Dementia)",
+        "name_zh": "乙醯膽鹼酯酶抑制劑（失智症）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "27be405c-83bf-5ccf-e063-6394a90adc4a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27be405c-83bf-5ccf-e063-6394a90adc4a",
+          "locator": "Donepezil label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.alpha_beta_blockers",
+      "op": "add_record",
+      "record_id": "drugclass.alpha_beta_blockers",
+      "record": {
+        "id": "drugclass.alpha_beta_blockers",
+        "name_en": "Combined Alpha- and Beta-Adrenergic Blockers",
+        "name_zh": "甲乙型複合腎上腺素受體阻斷劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266dd638-6669-dfaa-e063-6294a90a4c96",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266dd638-6669-dfaa-e063-6294a90a4c96",
+          "locator": "Labetalol label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.aminopenicillins",
+      "op": "add_record",
+      "record_id": "drugclass.aminopenicillins",
+      "record": {
+        "id": "drugclass.aminopenicillins",
+        "name_en": "Aminopenicillins (beta-lactam antibiotics)",
+        "name_zh": "胺基青黴素類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "66404ced-5ef4-4a31-9276-8c6f86add61c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66404ced-5ef4-4a31-9276-8c6f86add61c",
+          "locator": "Amoxicillin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.antigout_microtubule_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.antigout_microtubule_inhibitors",
+      "record": {
+        "id": "drugclass.antigout_microtubule_inhibitors",
+        "name_en": "Anti-Gout Microtubule Inhibitors",
+        "name_zh": "抗痛風微管抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "16d8e0f4-567d-4de1-ac25-6e2527f1d58e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16d8e0f4-567d-4de1-ac25-6e2527f1d58e",
+          "locator": "Colchicine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.antithyroid_thioamides",
+      "op": "add_record",
+      "record_id": "drugclass.antithyroid_thioamides",
+      "record": {
+        "id": "drugclass.antithyroid_thioamides",
+        "name_en": "Antithyroid thioamides",
+        "name_zh": "硫醯胺類抗甲狀腺藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "f69edfa9-0efb-4fe8-aeab-50f7baeebb6a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f69edfa9-0efb-4fe8-aeab-50f7baeebb6a",
+          "locator": "Methimazole label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0",
+          "locator": "Propylthiouracil (PTU) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.arni",
+      "op": "add_record",
+      "record_id": "drugclass.arni",
+      "record": {
+        "id": "drugclass.arni",
+        "name_en": "Angiotensin Receptor-Neprilysin Inhibitors (ARNIs)",
+        "name_zh": "血管收縮素受體－腦啡肽酶抑制劑（ARNI）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "000dc81d-ab91-450c-8eae-8eb74e72296f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f",
+          "locator": "Sacubitril / Valsartan label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.atypical_opioid_analgesics",
+      "op": "add_record",
+      "record_id": "drugclass.atypical_opioid_analgesics",
+      "record": {
+        "id": "drugclass.atypical_opioid_analgesics",
+        "name_en": "Atypical central opioid analgesics",
+        "name_zh": "非典型中樞鴉片類止痛藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+          "locator": "Tramadol label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.beta_lactam_inhibitor_combos",
+      "op": "add_record",
+      "record_id": "drugclass.beta_lactam_inhibitor_combos",
+      "record": {
+        "id": "drugclass.beta_lactam_inhibitor_combos",
+        "name_en": "Beta-Lactam / Beta-Lactamase Inhibitor Combinations",
+        "name_zh": "乙內醯胺／乙內醯胺酶抑制劑複方",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "c8030539-314f-437d-abe7-415d6e58add7",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8030539-314f-437d-abe7-415d6e58add7",
+          "locator": "Amoxicillin / Clavulanate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.calcineurin_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.calcineurin_inhibitors",
+      "record": {
+        "id": "drugclass.calcineurin_inhibitors",
+        "name_en": "Calcineurin Inhibitor Immunosuppressants",
+        "name_zh": "鈣調神經磷酸酶抑制免疫抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+          "locator": "Tacrolimus label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.cholesterol_absorption_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.cholesterol_absorption_inhibitors",
+      "record": {
+        "id": "drugclass.cholesterol_absorption_inhibitors",
+        "name_en": "Cholesterol Absorption Inhibitors",
+        "name_zh": "膽固醇吸收抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "b6e77d9b-a553-63e0-e053-2a95a90a18fe",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b6e77d9b-a553-63e0-e053-2a95a90a18fe",
+          "locator": "Ezetimibe label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.class_ic_antiarrhythmics",
+      "op": "add_record",
+      "record_id": "drugclass.class_ic_antiarrhythmics",
+      "record": {
+        "id": "drugclass.class_ic_antiarrhythmics",
+        "name_en": "Class IC Antiarrhythmics",
+        "name_zh": "IC 類抗心律不整藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee9595d5-08a1-4529-9215-ddc3c7f929c4",
+          "locator": "Flecainide label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.class_iii_antiarrhythmics",
+      "op": "add_record",
+      "record_id": "drugclass.class_iii_antiarrhythmics",
+      "record": {
+        "id": "drugclass.class_iii_antiarrhythmics",
+        "name_en": "Class III antiarrhythmics",
+        "name_zh": "第三類抗心律不整藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "51a88e8e-da02-4b97-9e7e-442fbffd908d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51a88e8e-da02-4b97-9e7e-442fbffd908d",
+          "locator": "Amiodarone label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "4f5902e1-9f9f-4c6b-817d-2efbb5e28061",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f5902e1-9f9f-4c6b-817d-2efbb5e28061",
+          "locator": "Sotalol label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.colony_stimulating_factors",
+      "op": "add_record",
+      "record_id": "drugclass.colony_stimulating_factors",
+      "record": {
+        "id": "drugclass.colony_stimulating_factors",
+        "name_en": "Myeloid colony-stimulating factors (G-CSF)",
+        "name_zh": "骨髓顆粒性白血球群落刺激因子（G-CSF）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "97cc73cc-b5b7-458a-a933-77b00523e193",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97cc73cc-b5b7-458a-a933-77b00523e193",
+          "locator": "Filgrastim label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.direct_arterial_vasodilators",
+      "op": "add_record",
+      "record_id": "drugclass.direct_arterial_vasodilators",
+      "record": {
+        "id": "drugclass.direct_arterial_vasodilators",
+        "name_en": "Direct arterial vasodilators",
+        "name_zh": "直接作用小動脈擴張劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2669b843-9337-78bb-e063-6394a90aba19",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2669b843-9337-78bb-e063-6394a90aba19",
+          "locator": "Hydralazine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.dopamine_antagonist_prokinetics",
+      "op": "add_record",
+      "record_id": "drugclass.dopamine_antagonist_prokinetics",
+      "record": {
+        "id": "drugclass.dopamine_antagonist_prokinetics",
+        "name_en": "Dopamine D2-Antagonist Prokinetics",
+        "name_zh": "多巴胺 D2 拮抗型促腸胃蠕動劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "998f1782-bbfa-469b-9fe1-c612e8588f70",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=998f1782-bbfa-469b-9fe1-c612e8588f70",
+          "locator": "Metoclopramide label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.fibrates",
+      "op": "add_record",
+      "record_id": "drugclass.fibrates",
+      "record": {
+        "id": "drugclass.fibrates",
+        "name_en": "Fibric Acid Derivatives (Fibrates)",
+        "name_zh": "貝特類降脂藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26b91118-5251-8fc5-e063-6394a90a99bd",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26b91118-5251-8fc5-e063-6394a90a99bd",
+          "locator": "Fenofibrate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.first_gen_antihistamines",
+      "op": "add_record",
+      "record_id": "drugclass.first_gen_antihistamines",
+      "record": {
+        "id": "drugclass.first_gen_antihistamines",
+        "name_en": "First-Generation H1 Antihistamines",
+        "name_zh": "第一代 H1 抗組織胺",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "af972e71-62ab-40c6-925a-cbcb4d6720a4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af972e71-62ab-40c6-925a-cbcb4d6720a4",
+          "locator": "Diphenhydramine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.first_gen_antipsychotics",
+      "op": "add_record",
+      "record_id": "drugclass.first_gen_antipsychotics",
+      "record": {
+        "id": "drugclass.first_gen_antipsychotics",
+        "name_en": "First-Generation (Typical) Antipsychotics",
+        "name_zh": "第一代（典型）抗精神病藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26a590a4-bcbb-a9cd-e063-6394a90a2aac",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a590a4-bcbb-a9cd-e063-6394a90a2aac",
+          "locator": "Haloperidol label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.five_alpha_reductase_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.five_alpha_reductase_inhibitors",
+      "record": {
+        "id": "drugclass.five_alpha_reductase_inhibitors",
+        "name_en": "5-Alpha-Reductase Inhibitors",
+        "name_zh": "5α-還原酶抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "bafe8674-b7ee-47b2-94c1-842164ca6fa1",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bafe8674-b7ee-47b2-94c1-842164ca6fa1",
+          "locator": "Finasteride label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.folate_antagonist_dmards",
+      "op": "add_record",
+      "record_id": "drugclass.folate_antagonist_dmards",
+      "record": {
+        "id": "drugclass.folate_antagonist_dmards",
+        "name_en": "Folate antagonist DMARDs / antimetabolites",
+        "name_zh": "葉酸拮抗型疾病修飾抗風濕藥／抗代謝藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "6f14ced9-c16b-905a-e053-2a91aa0a031e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e",
+          "locator": "Methotrexate (Oral Low-Dose / Antineoplastic) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.gip_glp1_dual_agonists",
+      "op": "add_record",
+      "record_id": "drugclass.gip_glp1_dual_agonists",
+      "record": {
+        "id": "drugclass.gip_glp1_dual_agonists",
+        "name_en": "Dual GIP/GLP-1 Receptor Agonists",
+        "name_zh": "雙重 GIP／GLP-1 受體致效劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "locator": "Tirzepatide label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.h2_receptor_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.h2_receptor_antagonists",
+      "record": {
+        "id": "drugclass.h2_receptor_antagonists",
+        "name_en": "Histamine H2-receptor antagonists (H2 blockers)",
+        "name_zh": "組胺 H2 受體拮抗劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8b14743e-5910-435f-836e-ac56f55d5cf3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8b14743e-5910-435f-836e-ac56f55d5cf3",
+          "locator": "Famotidine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.impdh_antimetabolites",
+      "op": "add_record",
+      "record_id": "drugclass.impdh_antimetabolites",
+      "record": {
+        "id": "drugclass.impdh_antimetabolites",
+        "name_en": "IMPDH Antimetabolite Immunosuppressants",
+        "name_zh": "IMPDH 抗代謝免疫抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "37241e87-4af4-4dc3-a1aa-ea6f20d8dc40",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=37241e87-4af4-4dc3-a1aa-ea6f20d8dc40",
+          "locator": "Mycophenolate Mofetil label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.leukotriene_receptor_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.leukotriene_receptor_antagonists",
+      "record": {
+        "id": "drugclass.leukotriene_receptor_antagonists",
+        "name_en": "Leukotriene receptor antagonists (LTRAs)",
+        "name_zh": "白三烯受體拮抗劑（LTRAs）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1ee9f233-1406-4c70-a9b0-e7432bff165e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ee9f233-1406-4c70-a9b0-e7432bff165e",
+          "locator": "Montelukast label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.mood_stabilizers_lithium",
+      "op": "add_record",
+      "record_id": "drugclass.mood_stabilizers_lithium",
+      "record": {
+        "id": "drugclass.mood_stabilizers_lithium",
+        "name_en": "Mood stabilizers (lithium salts)",
+        "name_zh": "情緒穩定劑（鋰鹽）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266b92c5-867a-d024-e063-6394a90a3875",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+          "locator": "Lithium label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.mucosal_protectants",
+      "op": "add_record",
+      "record_id": "drugclass.mucosal_protectants",
+      "record": {
+        "id": "drugclass.mucosal_protectants",
+        "name_en": "Gastrointestinal Mucosal Protectants",
+        "name_zh": "胃腸黏膜保護劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5c745485-35ed-4213-87f0-bf98e62b37cd",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5c745485-35ed-4213-87f0-bf98e62b37cd",
+          "locator": "Sucralfate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.ndris",
+      "op": "add_record",
+      "record_id": "drugclass.ndris",
+      "record": {
+        "id": "drugclass.ndris",
+        "name_en": "Norepinephrine-dopamine reuptake inhibitors (NDRIs)",
+        "name_zh": "正腎上腺素多巴胺再吸收抑制劑（NDRIs）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "0abd64f7-5142-48f6-a487-3f5bdc3400de",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0abd64f7-5142-48f6-a487-3f5bdc3400de",
+          "locator": "Bupropion label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.nitroimidazoles",
+      "op": "add_record",
+      "record_id": "drugclass.nitroimidazoles",
+      "record": {
+        "id": "drugclass.nitroimidazoles",
+        "name_en": "Nitroimidazole Antimicrobials",
+        "name_zh": "硝基咪唑類抗微生物藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26aaf15d-33b6-5aa1-e063-6394a90aab58",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26aaf15d-33b6-5aa1-e063-6394a90aab58",
+          "locator": "Metronidazole (Oral) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.nk1_receptor_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.nk1_receptor_antagonists",
+      "record": {
+        "id": "drugclass.nk1_receptor_antagonists",
+        "name_en": "Neurokinin-1 (NK1) Receptor Antagonists",
+        "name_zh": "神經激肽-1（NK1）受體拮抗劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "696f9e80-9cae-403b-de9e-078343ce4713",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=696f9e80-9cae-403b-de9e-078343ce4713",
+          "locator": "Aprepitant label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.opioid_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.opioid_antagonists",
+      "record": {
+        "id": "drugclass.opioid_antagonists",
+        "name_en": "Opioid Receptor Antagonists",
+        "name_zh": "鴉片受體拮抗劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ebf0f833-c1c0-487c-8f29-01fa8c61b6cb",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ebf0f833-c1c0-487c-8f29-01fa8c61b6cb",
+          "locator": "Naloxone label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.organic_nitrates",
+      "op": "add_record",
+      "record_id": "drugclass.organic_nitrates",
+      "record": {
+        "id": "drugclass.organic_nitrates",
+        "name_en": "Organic nitrates",
+        "name_zh": "有機硝酸鹽類血管擴張劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "c950760f-0e32-483f-96f2-eecaf057c0ec",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c950760f-0e32-483f-96f2-eecaf057c0ec",
+          "locator": "Isosorbide mononitrate label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "e4642ae0-6a42-4a49-b6d9-d292a0294c77",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4642ae0-6a42-4a49-b6d9-d292a0294c77",
+          "locator": "Nitroglycerin (Sublingual) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.partial_opioid_agonists",
+      "op": "add_record",
+      "record_id": "drugclass.partial_opioid_agonists",
+      "record": {
+        "id": "drugclass.partial_opioid_agonists",
+        "name_en": "Partial Opioid Receptor Agonists",
+        "name_zh": "部分鴉片受體致效劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "bc2b7a3d-72cf-497c-95b0-ba2b71f63c64",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc2b7a3d-72cf-497c-95b0-ba2b71f63c64",
+          "locator": "Buprenorphine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.pde3_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.pde3_inhibitors",
+      "record": {
+        "id": "drugclass.pde3_inhibitors",
+        "name_en": "Phosphodiesterase-3 (PDE3) Inhibitors",
+        "name_zh": "磷酸二酯酶-3（PDE3）抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "7c841eed-a98f-43c3-baaf-bf5502207a69",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7c841eed-a98f-43c3-baaf-bf5502207a69",
+          "locator": "Cilostazol label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.purine_antimetabolite_immunosuppressants",
+      "op": "add_record",
+      "record_id": "drugclass.purine_antimetabolite_immunosuppressants",
+      "record": {
+        "id": "drugclass.purine_antimetabolite_immunosuppressants",
+        "name_en": "Purine Antimetabolite Immunosuppressants",
+        "name_zh": "嘌呤抗代謝型免疫抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ceab8e8b-d022-4d0c-a552-cc5782446248",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ceab8e8b-d022-4d0c-a552-cc5782446248",
+          "locator": "Azathioprine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.rankl_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.rankl_inhibitors",
+      "record": {
+        "id": "drugclass.rankl_inhibitors",
+        "name_en": "RANKL Inhibitor Monoclonal Antibodies",
+        "name_zh": "RANKL 抑制單株抗體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "49e5afe9-a0c7-40c4-af9f-f287a80c5c88",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88",
+          "locator": "Denosumab label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.rapid_acting_insulins",
+      "op": "add_record",
+      "record_id": "drugclass.rapid_acting_insulins",
+      "record": {
+        "id": "drugclass.rapid_acting_insulins",
+        "name_en": "Rapid-acting insulin analogs",
+        "name_zh": "速效胰島素類似物",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "13891e5a-e57a-46e8-911c-2f680352b52b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13891e5a-e57a-46e8-911c-2f680352b52b",
+          "locator": "Insulin Aspart label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "2be14cbb-197a-4da8-82c8-2443594e7f6f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2be14cbb-197a-4da8-82c8-2443594e7f6f",
+          "locator": "Insulin lispro label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.snris",
+      "op": "add_record",
+      "record_id": "drugclass.snris",
+      "record": {
+        "id": "drugclass.snris",
+        "name_en": "Serotonin-norepinephrine reuptake inhibitors (SNRIs)",
+        "name_zh": "血清素正腎上腺素再吸收抑制劑（SNRIs）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ac903bda-76af-4aba-9c8a-ebf7066e05ee",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac903bda-76af-4aba-9c8a-ebf7066e05ee",
+          "locator": "Duloxetine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "3c2e188f-76aa-a022-e063-6294a90abfc9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3c2e188f-76aa-a022-e063-6294a90abfc9",
+          "locator": "Venlafaxine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.sulfamate_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.sulfamate_antiseizure",
+      "record": {
+        "id": "drugclass.sulfamate_antiseizure",
+        "name_en": "Sulfamate-Substituted Antiseizure Medications",
+        "name_zh": "磺胺酸酯類抗癲癇藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "locator": "Topiramate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.sulfonamide_folate_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.sulfonamide_folate_antagonists",
+      "record": {
+        "id": "drugclass.sulfonamide_folate_antagonists",
+        "name_en": "Sulfonamide / Folate Antagonist Combinations",
+        "name_zh": "磺胺／葉酸拮抗劑複方抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266e9076-7235-f8d6-e063-6394a90a4a7f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266e9076-7235-f8d6-e063-6394a90a4a7f",
+          "locator": "Trimethoprim / Sulfamethoxazole (TMP-SMX) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.sv2a_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.sv2a_antiseizure",
+      "record": {
+        "id": "drugclass.sv2a_antiseizure",
+        "name_en": "SV2A-binding antiseizure medications",
+        "name_zh": "SV2A 結合型抗癲癇藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2471ee03-d747-4113-86d0-1aa93c8f3eba",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2471ee03-d747-4113-86d0-1aa93c8f3eba",
+          "locator": "Levetiracetam label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.thiazolidinediones",
+      "op": "add_record",
+      "record_id": "drugclass.thiazolidinediones",
+      "record": {
+        "id": "drugclass.thiazolidinediones",
+        "name_en": "Thiazolidinediones (TZDs)",
+        "name_zh": "噻唑烷二酮類（TZDs）降血糖藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266c81ff-e877-6b00-e063-6394a90a50ac",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266c81ff-e877-6b00-e063-6394a90a50ac",
+          "locator": "Pioglitazone label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.triazine_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.triazine_antiseizure",
+      "record": {
+        "id": "drugclass.triazine_antiseizure",
+        "name_en": "Phenyltriazine Antiseizure / Mood Stabilizers",
+        "name_zh": "苯三嗪類抗癲癇／情緒穩定劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "a9a4309e-fe43-4a26-a30f-c6577d650336",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a9a4309e-fe43-4a26-a30f-c6577d650336",
+          "locator": "Lamotrigine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.triazole_antifungals",
+      "op": "add_record",
+      "record_id": "drugclass.triazole_antifungals",
+      "record": {
+        "id": "drugclass.triazole_antifungals",
+        "name_en": "Triazole Antifungals",
+        "name_zh": "三唑類抗黴菌藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "126406ae-1fdc-df20-e063-6294a90a2718",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=126406ae-1fdc-df20-e063-6294a90a2718",
+          "locator": "Fluconazole label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.tricyclic_antidepressants",
+      "op": "add_record",
+      "record_id": "drugclass.tricyclic_antidepressants",
+      "record": {
+        "id": "drugclass.tricyclic_antidepressants",
+        "name_en": "Tricyclic Antidepressants (TCAs)",
+        "name_zh": "三環抗憂鬱藥（TCAs）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "623b7c69-e8b3-974c-e063-6394a90adb86",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=623b7c69-e8b3-974c-e063-6394a90adb86",
+          "locator": "Amitriptyline label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.valproate_antiseizure",
+      "op": "add_record",
+      "record_id": "drugclass.valproate_antiseizure",
+      "record": {
+        "id": "drugclass.valproate_antiseizure",
+        "name_en": "Valproate Antiseizure / Mood Stabilizers",
+        "name_zh": "丙戊酸類抗癲癇／情緒穩定劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266be813-deab-fbee-e063-6394a90a15bd",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266be813-deab-fbee-e063-6394a90a15bd",
+          "locator": "Valproate / Divalproex Sodium label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.adhd_nonstimulants",
+      "op": "add_record",
+      "record_id": "drugclass.adhd_nonstimulants",
+      "record": {
+        "id": "drugclass.adhd_nonstimulants",
+        "name_en": "Selective Norepinephrine Reuptake Inhibitors (ADHD Non-Stimulants)",
+        "name_zh": "選擇性正腎上腺素再攝取抑制劑（非中樞興奮 ADHD 藥）",
+        "mechanism_overview_en": "Selective presynaptic norepinephrine reuptake inhibitors for ADHD without controlled-stimulant abuse liability.",
+        "mechanism_overview_zh": "非中樞興奮、非管制型選擇性正腎上腺素再攝取抑制劑，用於治療 ADHD。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d7002d75-edad-4141-91bf-7eebf50ad1aa",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7002d75-edad-4141-91bf-7eebf50ad1aa",
+          "locator": "Atomoxetine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.allylamine_antifungals",
+      "op": "add_record",
+      "record_id": "drugclass.allylamine_antifungals",
+      "record": {
+        "id": "drugclass.allylamine_antifungals",
+        "name_en": "Allylamine Antifungals",
+        "name_zh": "丙烯胺類抗黴菌藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "584d1fae-0120-49a0-e063-6394a90a36fc",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=584d1fae-0120-49a0-e063-6394a90a36fc",
+          "locator": "Terbinafine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.alpha2_antagonist_antidepressants",
+      "op": "add_record",
+      "record_id": "drugclass.alpha2_antagonist_antidepressants",
+      "record": {
+        "id": "drugclass.alpha2_antagonist_antidepressants",
+        "name_en": "Alpha-2 Antagonist Atypical Antidepressants",
+        "name_zh": "甲型-2 拮抗非典型抗憂鬱藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d1b59d87-8442-4c15-8bb9-e39b198d8677",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b59d87-8442-4c15-8bb9-e39b198d8677",
+          "locator": "Mirtazapine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.aminosalicylate_dmards",
+      "op": "add_record",
+      "record_id": "drugclass.aminosalicylate_dmards",
+      "record": {
+        "id": "drugclass.aminosalicylate_dmards",
+        "name_en": "Aminosalicylate Anti-Inflammatory DMARDs",
+        "name_zh": "胺基水楊酸抗發炎抗風濕藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "3254432e-87a4-4af0-afd1-d9e6f1b0efd4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3254432e-87a4-4af0-afd1-d9e6f1b0efd4",
+          "locator": "Sulfasalazine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.antidiarrheals_opioid",
+      "op": "add_record",
+      "record_id": "drugclass.antidiarrheals_opioid",
+      "record": {
+        "id": "drugclass.antidiarrheals_opioid",
+        "name_en": "Peripherally Acting Opioid Antidiarrheals",
+        "name_zh": "周邊作用鴉片類止瀉藥",
+        "mechanism_overview_en": "Peripherally restricted mu-opioid agonists slowing gut peristalsis (fatal QT/Torsades risk on overdose!).",
+        "mechanism_overview_zh": "周邊作用 mu-鴉片促效止瀉藥（超劑量濫用具致命 QT 延長心律不整風險）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5a728c6d-26ec-3316-e063-6394a90ade08",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a728c6d-26ec-3316-e063-6394a90ade08",
+          "locator": "Loperamide label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.antimalarial_dmards",
+      "op": "add_record",
+      "record_id": "drugclass.antimalarial_dmards",
+      "record": {
+        "id": "drugclass.antimalarial_dmards",
+        "name_en": "4-Aminoquinoline Immunomodulatory DMARDs",
+        "name_zh": "四胺基喹啉免疫調節抗風濕藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "96f613f3-bc73-45e9-8327-cabb54a40c0f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f613f3-bc73-45e9-8327-cabb54a40c0f",
+          "locator": "Hydroxychloroquine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.atypical_antipsychotics",
+      "op": "add_record",
+      "record_id": "drugclass.atypical_antipsychotics",
+      "record": {
+        "id": "drugclass.atypical_antipsychotics",
+        "name_en": "Second-Generation (Atypical) Antipsychotics",
+        "name_zh": "第二代（非典型）抗精神病藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "80e079f0-faf5-4c0c-b1a8-9bc3cc2cde00",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80e079f0-faf5-4c0c-b1a8-9bc3cc2cde00",
+          "locator": "Aripiprazole label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "75616c31-8fed-4014-a9f2-4a028eccd586",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75616c31-8fed-4014-a9f2-4a028eccd586",
+          "locator": "Olanzapine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "26ce27e6-34a8-70d2-e063-6394a90a7c96",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26ce27e6-34a8-70d2-e063-6394a90a7c96",
+          "locator": "Quetiapine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.azapirone_anxiolytics",
+      "op": "add_record",
+      "record_id": "drugclass.azapirone_anxiolytics",
+      "record": {
+        "id": "drugclass.azapirone_anxiolytics",
+        "name_en": "Azapirone Non-Benzodiazepine Anxiolytics",
+        "name_zh": "氮雜螺環酮非苯二氮平抗焦慮藥",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ebe806a9-f775-4684-bbed-2d7cdacad068",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ebe806a9-f775-4684-bbed-2d7cdacad068",
+          "locator": "Buspirone label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.bisphosphonates",
+      "op": "add_record",
+      "record_id": "drugclass.bisphosphonates",
+      "record": {
+        "id": "drugclass.bisphosphonates",
+        "name_en": "Bisphosphonates",
+        "name_zh": "雙磷酸鹽類",
+        "mechanism_overview_en": "Bind bone hydroxyapatite and inhibit osteoclast FPPS to suppress bone resorption and cut osteoporotic fractures.",
+        "mechanism_overview_zh": "結合骨質羥磷灰石並抑制蝕骨細胞酵素，減少骨流失並降低骨鬆骨折風險。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "69f9c6f8-a8df-4ddf-8fb1-2768eb099ada",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69f9c6f8-a8df-4ddf-8fb1-2768eb099ada",
+          "locator": "Alendronate label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "f715718a-407d-4e2a-9834-74a8f1361d03",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03",
+          "locator": "Risedronate label, mechanism of action"
+        }
+      ],
+      "reason": "交件 A2 manifest 建議:原名限口服,窄於 id"
+    },
+    {
+      "item_id": "package12.atomic.drugclass.cephalosporins",
+      "op": "add_record",
+      "record_id": "drugclass.cephalosporins",
+      "record": {
+        "id": "drugclass.cephalosporins",
+        "name_en": "Cephalosporins",
+        "name_zh": "頭孢菌素類抗生素",
+        "mechanism_overview_en": "Beta-lactam bactericidal antibiotics inhibiting bacterial cell-wall PBP cross-linking with generation-dependent Gram-positive and Gram-negative spectrum.",
+        "mechanism_overview_zh": "乙內醯胺類殺菌抗生素，抑制細菌細胞壁青黴素結合蛋白交聯，抗菌譜隨世代演進擴展。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+          "locator": "Ceftriaxone label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "4d06a816-4e82-4327-950d-82ba83015227",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d06a816-4e82-4327-950d-82ba83015227",
+          "locator": "Cefuroxime label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "266cf6e2-eb23-026f-e063-6294a90afb5f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266cf6e2-eb23-026f-e063-6294a90afb5f",
+          "locator": "Cephalexin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.cns_stimulants",
+      "op": "add_record",
+      "record_id": "drugclass.cns_stimulants",
+      "record": {
+        "id": "drugclass.cns_stimulants",
+        "name_en": "CNS Stimulants (ADHD / Narcolepsy)",
+        "name_zh": "中樞神經興奮劑（ADHD／猝睡症）",
+        "mechanism_overview_en": "Schedule II sympathomimetic stimulants increasing synaptic dopamine and norepinephrine for ADHD and narcolepsy.",
+        "mechanism_overview_zh": "第二級管制交感擬似中樞興奮劑，提升突觸多巴胺與正腎上腺素治療 ADHD 與猝睡症。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8468623b-9584-43ef-ac16-fc15b060624c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8468623b-9584-43ef-ac16-fc15b060624c",
+          "locator": "Amphetamine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "e45c75dc-d381-475b-b649-a871c8a36e60",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e45c75dc-d381-475b-b649-a871c8a36e60",
+          "locator": "Methylphenidate label, mechanism of action"
+        }
+      ],
+      "reason": "交件 A2 manifest 建議:原名只寫安非他命類,但 methylphenidate 也引用它"
+    },
+    {
+      "item_id": "package12.atomic.drugclass.dopamine_agonists",
+      "op": "add_record",
+      "record_id": "drugclass.dopamine_agonists",
+      "record": {
+        "id": "drugclass.dopamine_agonists",
+        "name_en": "Non-Ergot Dopamine Agonists",
+        "name_zh": "非麥角類多巴胺受體促效劑",
+        "mechanism_overview_en": "Directly stimulate postsynaptic striatal dopamine D2/D3 receptors without ergot-associated cardiac valve fibrosis; carry impulse-control, sudden sleep attack, and RLS augmentation risks.",
+        "mechanism_overview_zh": "直接活化紋狀體突觸後多巴胺 D2／D3 受體（無麥角類心臟瓣膜纖維化風險），惟具衝動控制障礙、突發嗜睡與不寧腿反跳惡化風險。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "29b639e3-25a5-4c2f-b4ea-a119db79fe0c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29b639e3-25a5-4c2f-b4ea-a119db79fe0c",
+          "locator": "Pramipexole label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "35d90f6f-3116-4afa-be2d-b65c160e8ab3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35d90f6f-3116-4afa-be2d-b65c160e8ab3",
+          "locator": "Ropinirole label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.dpp4_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.dpp4_inhibitors",
+      "record": {
+        "id": "drugclass.dpp4_inhibitors",
+        "name_en": "DPP-4 Inhibitors",
+        "name_zh": "DPP-4 抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "dfe327e8-f6ab-41e5-bdef-d520118cd83a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfe327e8-f6ab-41e5-bdef-d520118cd83a",
+          "locator": "Linagliptin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f85a48d0-0407-4c50-b0fa-7673a160bf01",
+          "locator": "Sitagliptin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.erythropoiesis_stimulating_agents",
+      "op": "add_record",
+      "record_id": "drugclass.erythropoiesis_stimulating_agents",
+      "record": {
+        "id": "drugclass.erythropoiesis_stimulating_agents",
+        "name_en": "Erythropoiesis-Stimulating Agents (ESAs)",
+        "name_zh": "紅血球生成刺激劑（ESAs）",
+        "mechanism_overview_en": "Recombinant glycoproteins stimulating bone-marrow erythropoiesis in CKD and non-curative chemotherapy anemia (boxed CV/tumor risks).",
+        "mechanism_overview_zh": "重組紅血球生成素刺激劑，用於慢性腎病與非治癒性化療貧血（具黑框血栓與腫瘤進展風險）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1f2d0b28-9cc5-4523-80b8-637fdaf3f7a5",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1f2d0b28-9cc5-4523-80b8-637fdaf3f7a5",
+          "locator": "Epoetin Alfa label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.fluoroquinolones",
+      "op": "add_record",
+      "record_id": "drugclass.fluoroquinolones",
+      "record": {
+        "id": "drugclass.fluoroquinolones",
+        "name_en": "Fluoroquinolone Antibiotics",
+        "name_zh": "氟喹諾酮類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5bb4a02e-d5ce-7132-e063-6394a90a3010",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bb4a02e-d5ce-7132-e063-6394a90a3010",
+          "locator": "Ciprofloxacin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+          "locator": "Levofloxacin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.inhaled_corticosteroids",
+      "op": "add_record",
+      "record_id": "drugclass.inhaled_corticosteroids",
+      "record": {
+        "id": "drugclass.inhaled_corticosteroids",
+        "name_en": "Inhaled Corticosteroids (ICS)",
+        "name_zh": "吸入型類固醇（ICS）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ae1105cd-69fc-4c15-937f-c535304341c2",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ae1105cd-69fc-4c15-937f-c535304341c2",
+          "locator": "Budesonide label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "531fac72-94c4-44e1-a40e-3719823e670e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=531fac72-94c4-44e1-a40e-3719823e670e",
+          "locator": "Fluticasone propionate (Oral Inhalation) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.intermediate_acting_insulins",
+      "op": "add_record",
+      "record_id": "drugclass.intermediate_acting_insulins",
+      "record": {
+        "id": "drugclass.intermediate_acting_insulins",
+        "name_en": "Intermediate-Acting Insulins (NPH)",
+        "name_zh": "中效型胰島素（NPH）",
+        "mechanism_overview_en": "Protamine-zinc human insulin suspension with intermediate 12-18h duration and pronounced 4-10h peak.",
+        "mechanism_overview_zh": "魚精蛋白中效人類胰島素懸浮液，持續 12–18 小時並於 4–10 小時具藥效高峰。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "f6edd793-440b-40c2-96b5-c16133b7a921",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921",
+          "locator": "Insulin NPH (Isophane) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.lincosamides",
+      "op": "add_record",
+      "record_id": "drugclass.lincosamides",
+      "record": {
+        "id": "drugclass.lincosamides",
+        "name_en": "Lincosamide Antibiotics",
+        "name_zh": "林可醯胺類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "9fe44bdd-eb59-4b55-e053-2995a90a3183",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9fe44bdd-eb59-4b55-e053-2995a90a3183",
+          "locator": "Clindamycin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.macrolides",
+      "op": "add_record",
+      "record_id": "drugclass.macrolides",
+      "record": {
+        "id": "drugclass.macrolides",
+        "name_en": "Macrolide Antibiotics",
+        "name_zh": "巨環類抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "333ffe63-aaeb-4dff-b595-1c11209189a6",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
+          "locator": "Azithromycin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "dea5bd78-7f93-4bc4-a2e4-1b021f5fe098",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dea5bd78-7f93-4bc4-a2e4-1b021f5fe098",
+          "locator": "Clarithromycin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.neuraminidase_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.neuraminidase_inhibitors",
+      "record": {
+        "id": "drugclass.neuraminidase_inhibitors",
+        "name_en": "Influenza Neuraminidase Inhibitors",
+        "name_zh": "流感神經胺酸酶抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "339778ee-0b6f-6d81-e063-6394a90a2d32",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=339778ee-0b6f-6d81-e063-6394a90a2d32",
+          "locator": "Oseltamivir label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.nitrofuran_urinary_antibiotics",
+      "op": "add_record",
+      "record_id": "drugclass.nitrofuran_urinary_antibiotics",
+      "record": {
+        "id": "drugclass.nitrofuran_urinary_antibiotics",
+        "name_en": "Urinary Nitrofuran Antibiotics",
+        "name_zh": "泌尿道硝基呋喃抗生素",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "249123fe-4100-4d2e-b75c-c0e2819c7b5d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=249123fe-4100-4d2e-b75c-c0e2819c7b5d",
+          "locator": "Nitrofurantoin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.nmda_antagonists",
+      "op": "add_record",
+      "record_id": "drugclass.nmda_antagonists",
+      "record": {
+        "id": "drugclass.nmda_antagonists",
+        "name_en": "NMDA Receptor Antagonists (Dementia)",
+        "name_zh": "NMDA 受體拮抗劑（失智症）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26571cc5-79b9-7703-e063-6394a90a0b7e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26571cc5-79b9-7703-e063-6394a90a0b7e",
+          "locator": "Memantine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.nucleoside_antivirals",
+      "op": "add_record",
+      "record_id": "drugclass.nucleoside_antivirals",
+      "record": {
+        "id": "drugclass.nucleoside_antivirals",
+        "name_en": "Anti-Herpesvirus Nucleoside Analogs",
+        "name_zh": "抗皰疹病毒核苷類似物",
+        "mechanism_overview_en": "Selectively phosphorylated by herpesvirus thymidine kinase to inhibit viral DNA polymerase and terminate HSV/VZV DNA chain elongation; require hydration and renal dose adjustment.",
+        "mechanism_overview_zh": "經皰疹病毒胸苷激酶選擇性磷酸化並抑制病毒 DNA 聚合酶終止鏈延伸，使用須充足飲水並依腎功能減量。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266bb8b5-f762-e84d-e063-6394a90ae1b9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266bb8b5-f762-e84d-e063-6394a90ae1b9",
+          "locator": "Acyclovir label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "495f22cc-18d4-4264-9313-7ab20e7b5bc9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=495f22cc-18d4-4264-9313-7ab20e7b5bc9",
+          "locator": "Valacyclovir label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.osmotic_laxatives",
+      "op": "add_record",
+      "record_id": "drugclass.osmotic_laxatives",
+      "record": {
+        "id": "drugclass.osmotic_laxatives",
+        "name_en": "Osmotic Laxatives",
+        "name_zh": "滲透型緩瀉劑",
+        "mechanism_overview_en": "Non-absorbable luminal osmotic agents hydrating and softening stool (lactulose also traps colonic ammonia in hepatic encephalopathy).",
+        "mechanism_overview_zh": "不可吸收腸腔滲透型緩瀉劑（乳果糖另具酸化腸腔除氨治肝性腦病變功能）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "3fb6e908-893c-5a57-e063-6294a90a1bfc",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3fb6e908-893c-5a57-e063-6294a90a1bfc",
+          "locator": "Lactulose label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "48488531-5d04-4af6-e063-6294a90afe4b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48488531-5d04-4af6-e063-6294a90afe4b",
+          "locator": "Polyethylene Glycol 3350 label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.pcsk9_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.pcsk9_inhibitors",
+      "record": {
+        "id": "drugclass.pcsk9_inhibitors",
+        "name_en": "PCSK9 Inhibitor Monoclonal Antibodies",
+        "name_zh": "PCSK9 抑制單株抗體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "cd61e902-166d-4aa6-9f3c-a18c1008d07e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd61e902-166d-4aa6-9f3c-a18c1008d07e",
+          "locator": "Evolocumab label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.pde5_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.pde5_inhibitors",
+      "record": {
+        "id": "drugclass.pde5_inhibitors",
+        "name_en": "Phosphodiesterase-5 (PDE5) Inhibitors",
+        "name_zh": "第五型磷酸二酯酶抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "0b0be196-0c62-461c-94f4-9a35339b4501",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b0be196-0c62-461c-94f4-9a35339b4501",
+          "locator": "Sildenafil label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "bcd8f8ab-81a2-4891-83db-24a0b0e25895",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895",
+          "locator": "Tadalafil label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.penicillins",
+      "op": "add_record",
+      "record_id": "drugclass.penicillins",
+      "record": {
+        "id": "drugclass.penicillins",
+        "name_en": "Natural Narrow-Spectrum Penicillins",
+        "name_zh": "窄效天然青黴素類抗生素",
+        "mechanism_overview_en": "Natural narrow-spectrum beta-lactam bactericidal antibiotics targeting streptococcal and susceptible Gram-positive cell walls.",
+        "mechanism_overview_zh": "窄效天然青黴素類殺菌抗生素，為 A 群鏈球菌咽炎金標準一線治療。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "e73087af-d485-42e2-8821-51d906e3eeaf",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e73087af-d485-42e2-8821-51d906e3eeaf",
+          "locator": "Penicillin V Potassium label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.phosphonic_acid_antibiotics",
+      "op": "add_record",
+      "record_id": "drugclass.phosphonic_acid_antibiotics",
+      "record": {
+        "id": "drugclass.phosphonic_acid_antibiotics",
+        "name_en": "Phosphonic Acid Urinary Antibiotics",
+        "name_zh": "膦酸類下泌尿道抗生素",
+        "mechanism_overview_en": "Unique MurA cell-wall synthesis inhibitors achieving prolonged high urinary concentrations after a single oral dose.",
+        "mechanism_overview_zh": "獨特 MurA 抑制機轉抗生素，單劑口服即可於下泌尿道維持長效高濃度殺菌。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "36bca22f-49ea-42ce-926b-035c42eb6038",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36bca22f-49ea-42ce-926b-035c42eb6038",
+          "locator": "Fosfomycin Tromethamine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.second_gen_antihistamines",
+      "op": "add_record",
+      "record_id": "drugclass.second_gen_antihistamines",
+      "record": {
+        "id": "drugclass.second_gen_antihistamines",
+        "name_en": "Second-Generation H1 Antihistamines",
+        "name_zh": "第二代 H1 抗組織胺",
+        "mechanism_overview_en": "Selective peripheral H1-receptor inverse agonists with markedly lower CNS penetration and anticholinergic burden than first-generation agents (fexofenadine/loratadine minimally sedating; cetirizine may cause mild drowsiness).",
+        "mechanism_overview_zh": "選擇性周邊 H1 受體反促效劑，中樞嗜睡與抗膽鹼負荷顯著低於第一代（非索非那定／氯雷他定幾乎不嗜睡；西替利嗪偶有輕度嗜睡）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "573770f6-b76e-f6ba-e063-6294a90aa54d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=573770f6-b76e-f6ba-e063-6294a90aa54d",
+          "locator": "Cetirizine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "013ef192-5184-b720-e063-6394a90a98c4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013ef192-5184-b720-e063-6394a90a98c4",
+          "locator": "Fexofenadine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "5a71de5c-a844-9dd4-e063-6294a90af015",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a71de5c-a844-9dd4-e063-6294a90af015",
+          "locator": "Loratadine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.sglt2_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.sglt2_inhibitors",
+      "record": {
+        "id": "drugclass.sglt2_inhibitors",
+        "name_en": "SGLT2 Inhibitors",
+        "name_zh": "SGLT2 抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5f76e16f-0c24-454a-81af-4080b312c940",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f76e16f-0c24-454a-81af-4080b312c940",
+          "locator": "Canagliflozin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72ad22ae-efe6-4cd6-a302-98aaee423d69",
+          "locator": "Dapagliflozin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "5777b8a8-ada6-4950-8548-43a1de11f075",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5777b8a8-ada6-4950-8548-43a1de11f075",
+          "locator": "Empagliflozin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.stimulant_laxatives",
+      "op": "add_record",
+      "record_id": "drugclass.stimulant_laxatives",
+      "record": {
+        "id": "drugclass.stimulant_laxatives",
+        "name_en": "Stimulant Laxatives",
+        "name_zh": "刺激型瀉劑",
+        "mechanism_overview_en": "Directly stimulate colonic myenteric peristalsis and fluid secretion for short-term or opioid-induced constipation.",
+        "mechanism_overview_zh": "直接刺激結腸肌間神經叢蠕動與分泌，用於短期緩解或鴉片誘發便秘。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "edc31d33-0b6e-458c-9d69-859bbb58b0df",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=edc31d33-0b6e-458c-9d69-859bbb58b0df",
+          "locator": "Bisacodyl label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "68bf0d90-db4b-48f0-bce1-80127922bc82",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68bf0d90-db4b-48f0-bce1-80127922bc82",
+          "locator": "Senna (Sennosides) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.sulfonylureas",
+      "op": "add_record",
+      "record_id": "drugclass.sulfonylureas",
+      "record": {
+        "id": "drugclass.sulfonylureas",
+        "name_en": "Sulfonylureas",
+        "name_zh": "磺醯脲類降血糖藥",
+        "mechanism_overview_en": "Close pancreatic beta-cell SUR1/KATP channels to stimulate glucose-independent insulin release; carry significant hypoglycemia and weight-gain risk (especially glyburide in older adults).",
+        "mechanism_overview_zh": "關閉胰臟貝他細胞 SUR1／KATP 通道促進非血糖依賴型胰島素分泌，具顯著低血糖與體重上升風險（高齡避免格列本脲）。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26cd0240-245f-554a-e063-6394a90a6919",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26cd0240-245f-554a-e063-6394a90a6919",
+          "locator": "Glimepiride label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "4995328f-287c-4d4a-9b5f-9d354cc530fb",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4995328f-287c-4d4a-9b5f-9d354cc530fb",
+          "locator": "Glipizide label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "7e661288-2d24-4403-86a1-754afa1d04ff",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e661288-2d24-4403-86a1-754afa1d04ff",
+          "locator": "Glyburide label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.tetracyclines",
+      "op": "add_record",
+      "record_id": "drugclass.tetracyclines",
+      "record": {
+        "id": "drugclass.tetracyclines",
+        "name_en": "Tetracyclines",
+        "name_zh": "四環黴素類抗生素",
+        "mechanism_overview_en": "Broad-spectrum bacteriostatic 30S ribosomal inhibitors active against atypical pathogens, MRSA, and inflammatory acne.",
+        "mechanism_overview_zh": "廣效抑菌型 30S 核糖體抑制劑，涵蓋非典型病原、社區 MRSA 與發炎性痤瘡。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "003dd45b-1e86-4261-8bf8-f572414b59a6",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6",
+          "locator": "Doxycycline label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "e1771cc1-a91a-436c-801a-1c915ca25c6a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e1771cc1-a91a-436c-801a-1c915ca25c6a",
+          "locator": "Minocycline label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.tnf_alpha_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.tnf_alpha_inhibitors",
+      "record": {
+        "id": "drugclass.tnf_alpha_inhibitors",
+        "name_en": "TNF-Alpha Inhibitor Biologics",
+        "name_zh": "腫瘤壞死因子抑制生物製劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4977567e-3525-44ac-9ff5-f1e74b053950",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4977567e-3525-44ac-9ff5-f1e74b053950",
+          "locator": "Adalimumab label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "a002b40c-097d-47a5-957f-7a7b1807af7f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a002b40c-097d-47a5-957f-7a7b1807af7f",
+          "locator": "Etanercept label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.triptans",
+      "op": "add_record",
+      "record_id": "drugclass.triptans",
+      "record": {
+        "id": "drugclass.triptans",
+        "name_en": "Serotonin 5-HT1B/1D Agonists (Triptans)",
+        "name_zh": "曲坦類急性偏頭痛用藥",
+        "mechanism_overview_en": "Selective 5-HT1B/1D agonists aborting acute migraine via cranial vasoconstriction and trigeminal CGRP suppression.",
+        "mechanism_overview_zh": "選擇性 5-HT1B／1D 促效劑，經顱內血管收縮與抑制三叉神經 CGRP 中止急性偏頭痛。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "07e66554-bc85-4853-9f40-1249617630a9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07e66554-bc85-4853-9f40-1249617630a9",
+          "locator": "Rizatriptan label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "1bf70380-8272-4c0d-8841-d39ef2772351",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bf70380-8272-4c0d-8841-d39ef2772351",
+          "locator": "Sumatriptan label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugclass.xanthine_oxidase_inhibitors",
+      "op": "add_record",
+      "record_id": "drugclass.xanthine_oxidase_inhibitors",
+      "record": {
+        "id": "drugclass.xanthine_oxidase_inhibitors",
+        "name_en": "Xanthine Oxidase Inhibitors",
+        "name_zh": "黃嘌呤氧化酶抑制劑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266dbae7-ea4b-7348-e063-6394a90af9ea",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266dbae7-ea4b-7348-e063-6394a90af9ea",
+          "locator": "Allopurinol label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "154ad94e-b775-4a10-ab0f-2874a0782db9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=154ad94e-b775-4a10-ab0f-2874a0782db9",
+          "locator": "Febuxostat label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.acetylcholinesterase",
+      "op": "add_record",
+      "record_id": "drugtarget.acetylcholinesterase",
+      "record": {
+        "id": "drugtarget.acetylcholinesterase",
+        "name_en": "Central Acetylcholinesterase (AChE)",
+        "name_zh": "中樞乙醯膽鹼酯酶",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "27be405c-83bf-5ccf-e063-6394a90adc4a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27be405c-83bf-5ccf-e063-6394a90adc4a",
+          "locator": "Donepezil label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.beta_tubulin_microtubules",
+      "op": "add_record",
+      "record_id": "drugtarget.beta_tubulin_microtubules",
+      "record": {
+        "id": "drugtarget.beta_tubulin_microtubules",
+        "name_en": "Beta-Tubulin / Microtubules",
+        "name_zh": "微管蛋白／微管聚合",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "16d8e0f4-567d-4de1-ac25-6e2527f1d58e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16d8e0f4-567d-4de1-ac25-6e2527f1d58e",
+          "locator": "Colchicine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.cardiac_potassium_channels",
+      "op": "add_record",
+      "record_id": "drugtarget.cardiac_potassium_channels",
+      "record": {
+        "id": "drugtarget.cardiac_potassium_channels",
+        "name_en": "Cardiac delayed rectifier K+ channels (IKr)",
+        "name_zh": "心肌延遲整流鉀離子通道（IKr）",
+        "review_status": "draft",
+        "location_en": "Cardiac myocytes",
+        "location_zh": "心肌細胞"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "51a88e8e-da02-4b97-9e7e-442fbffd908d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51a88e8e-da02-4b97-9e7e-442fbffd908d",
+          "locator": "Amiodarone label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "4f5902e1-9f9f-4c6b-817d-2efbb5e28061",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f5902e1-9f9f-4c6b-817d-2efbb5e28061",
+          "locator": "Sotalol label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.cyslt1_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.cyslt1_receptor",
+      "record": {
+        "id": "drugtarget.cyslt1_receptor",
+        "name_en": "Cysteinyl leukotriene receptor-1 (CysLT1)",
+        "name_zh": "半胱胺酸白三烯受體 1（CysLT1）",
+        "review_status": "draft",
+        "location_en": "Airway smooth muscle & inflammatory cells",
+        "location_zh": "氣道平滑肌與發炎細胞"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1ee9f233-1406-4c70-a9b0-e7432bff165e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ee9f233-1406-4c70-a9b0-e7432bff165e",
+          "locator": "Montelukast label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.dhfr",
+      "op": "add_record",
+      "record_id": "drugtarget.dhfr",
+      "record": {
+        "id": "drugtarget.dhfr",
+        "name_en": "Dihydrofolate reductase (DHFR), human",
+        "name_zh": "二氫葉酸還原酶（DHFR），人體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "6f14ced9-c16b-905a-e053-2a91aa0a031e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e",
+          "locator": "Methotrexate (Oral Low-Dose / Antineoplastic) label, mechanism of action"
+        }
+      ],
+      "reason": "原名同時寫了 DHFR 與 AICAR 轉甲醯基酶;拆出後這個 id 只指 DHFR"
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.dopamine_d2_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.dopamine_d2_receptor",
+      "record": {
+        "id": "drugtarget.dopamine_d2_receptor",
+        "name_en": "Dopamine D2 receptor",
+        "name_zh": "多巴胺 D2 受體",
+        "review_status": "draft",
+        "legacy_ids": [
+          "drugtarget.dopamine_d2_5ht2a"
+        ]
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "80e079f0-faf5-4c0c-b1a8-9bc3cc2cde00",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80e079f0-faf5-4c0c-b1a8-9bc3cc2cde00",
+          "locator": "Aripiprazole label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "26a590a4-bcbb-a9cd-e063-6394a90a2aac",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a590a4-bcbb-a9cd-e063-6394a90a2aac",
+          "locator": "Haloperidol label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "998f1782-bbfa-469b-9fe1-c612e8588f70",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=998f1782-bbfa-469b-9fe1-c612e8588f70",
+          "locator": "Metoclopramide label, mechanism of action"
+        }
+      ],
+      "reason": "拿掉部位括號(GI & CTZ):haloperidol 與非典型抗精神病藥也用這個 id"
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.five_alpha_reductase",
+      "op": "add_record",
+      "record_id": "drugtarget.five_alpha_reductase",
+      "record": {
+        "id": "drugtarget.five_alpha_reductase",
+        "name_en": "Type II 5-Alpha-Reductase Enzyme",
+        "name_zh": "第二型 5α-還原酶",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "bafe8674-b7ee-47b2-94c1-842164ca6fa1",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bafe8674-b7ee-47b2-94c1-842164ca6fa1",
+          "locator": "Finasteride label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.fungal_cyp51_ergosterol",
+      "op": "add_record",
+      "record_id": "drugtarget.fungal_cyp51_ergosterol",
+      "record": {
+        "id": "drugtarget.fungal_cyp51_ergosterol",
+        "name_en": "Fungal CYP51 (14-alpha-Demethylase)",
+        "name_zh": "黴菌 CYP51（麥角固醇合成酶）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "126406ae-1fdc-df20-e063-6294a90a2718",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=126406ae-1fdc-df20-e063-6294a90a2718",
+          "locator": "Fluconazole label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.gcsf_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.gcsf_receptor",
+      "record": {
+        "id": "drugtarget.gcsf_receptor",
+        "name_en": "Granulocyte colony-stimulating factor (G-CSF) receptor",
+        "name_zh": "顆粒性白血球群落刺激因子（G-CSF）受體",
+        "review_status": "draft",
+        "location_en": "Bone marrow myeloid progenitor cells",
+        "location_zh": "骨髓骨髓系前驅細胞"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "97cc73cc-b5b7-458a-a933-77b00523e193",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97cc73cc-b5b7-458a-a933-77b00523e193",
+          "locator": "Filgrastim label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.guanylyl_cyclase_no",
+      "op": "add_record",
+      "record_id": "drugtarget.guanylyl_cyclase_no",
+      "record": {
+        "id": "drugtarget.guanylyl_cyclase_no",
+        "name_en": "Soluble guanylyl cyclase (via nitric oxide)",
+        "name_zh": "可溶性鳥苷酸環化酶（經一氧化氮）",
+        "review_status": "draft",
+        "location_en": "Vascular smooth muscle",
+        "location_zh": "血管平滑肌"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "c950760f-0e32-483f-96f2-eecaf057c0ec",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c950760f-0e32-483f-96f2-eecaf057c0ec",
+          "locator": "Isosorbide mononitrate label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "e4642ae0-6a42-4a49-b6d9-d292a0294c77",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4642ae0-6a42-4a49-b6d9-d292a0294c77",
+          "locator": "Nitroglycerin (Sublingual) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.histamine_h2_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.histamine_h2_receptor",
+      "record": {
+        "id": "drugtarget.histamine_h2_receptor",
+        "name_en": "Histamine H2 receptor",
+        "name_zh": "組胺 H2 受體",
+        "review_status": "draft",
+        "location_en": "Gastric parietal cells",
+        "location_zh": "胃壁細胞"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8b14743e-5910-435f-836e-ac56f55d5cf3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8b14743e-5910-435f-836e-ac56f55d5cf3",
+          "locator": "Famotidine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.impdh",
+      "op": "add_record",
+      "record_id": "drugtarget.impdh",
+      "record": {
+        "id": "drugtarget.impdh",
+        "name_en": "Inosine Monophosphate Dehydrogenase (IMPDH)",
+        "name_zh": "次黃嘌呤單核苷酸去氫酶（IMPDH）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "37241e87-4af4-4dc3-a1aa-ea6f20d8dc40",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=37241e87-4af4-4dc3-a1aa-ea6f20d8dc40",
+          "locator": "Mycophenolate Mofetil label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.nk1_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.nk1_receptor",
+      "record": {
+        "id": "drugtarget.nk1_receptor",
+        "name_en": "Substance P / Neurokinin-1 (NK1) Receptor",
+        "name_zh": "P 物質／神經激肽-1（NK1）受體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "696f9e80-9cae-403b-de9e-078343ce4713",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=696f9e80-9cae-403b-de9e-078343ce4713",
+          "locator": "Aprepitant label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.npc1l1",
+      "op": "add_record",
+      "record_id": "drugtarget.npc1l1",
+      "record": {
+        "id": "drugtarget.npc1l1",
+        "name_en": "Niemann-Pick C1-Like 1 (NPC1L1) Cholesterol Transporter",
+        "name_zh": "NPC1L1 小腸膽固醇轉運蛋白",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "b6e77d9b-a553-63e0-e053-2a95a90a18fe",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b6e77d9b-a553-63e0-e053-2a95a90a18fe",
+          "locator": "Ezetimibe label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.pde3",
+      "op": "add_record",
+      "record_id": "drugtarget.pde3",
+      "record": {
+        "id": "drugtarget.pde3",
+        "name_en": "Phosphodiesterase Type 3 (PDE3)",
+        "name_zh": "第三型磷酸二酯酶（PDE3）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "7c841eed-a98f-43c3-baaf-bf5502207a69",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7c841eed-a98f-43c3-baaf-bf5502207a69",
+          "locator": "Cilostazol label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.ppar_alpha",
+      "op": "add_record",
+      "record_id": "drugtarget.ppar_alpha",
+      "record": {
+        "id": "drugtarget.ppar_alpha",
+        "name_en": "PPAR-alpha Nuclear Receptor",
+        "name_zh": "PPAR-alpha 核受體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26b91118-5251-8fc5-e063-6394a90a99bd",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26b91118-5251-8fc5-e063-6394a90a99bd",
+          "locator": "Fenofibrate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.ppar_gamma",
+      "op": "add_record",
+      "record_id": "drugtarget.ppar_gamma",
+      "record": {
+        "id": "drugtarget.ppar_gamma",
+        "name_en": "Peroxisome Proliferator-Activated Receptor Gamma (PPAR-gamma)",
+        "name_zh": "過氧化物酶體增殖物活化受體 γ（PPAR-γ）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266c81ff-e877-6b00-e063-6394a90a50ac",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266c81ff-e877-6b00-e063-6394a90a50ac",
+          "locator": "Pioglitazone label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.rankl",
+      "op": "add_record",
+      "record_id": "drugtarget.rankl",
+      "record": {
+        "id": "drugtarget.rankl",
+        "name_en": "RANK Ligand (RANKL)",
+        "name_zh": "RANK 配體（RANKL）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "49e5afe9-a0c7-40c4-af9f-f287a80c5c88",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88",
+          "locator": "Denosumab label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.sv2a",
+      "op": "add_record",
+      "record_id": "drugtarget.sv2a",
+      "record": {
+        "id": "drugtarget.sv2a",
+        "name_en": "Synaptic vesicle protein 2A (SV2A)",
+        "name_zh": "突觸小泡蛋白 2A（SV2A）",
+        "review_status": "draft",
+        "location_en": "CNS presynaptic terminals",
+        "location_zh": "中樞突觸前末梢"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2471ee03-d747-4113-86d0-1aa93c8f3eba",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2471ee03-d747-4113-86d0-1aa93c8f3eba",
+          "locator": "Levetiracetam label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.thyroid_peroxidase",
+      "op": "add_record",
+      "record_id": "drugtarget.thyroid_peroxidase",
+      "record": {
+        "id": "drugtarget.thyroid_peroxidase",
+        "name_en": "Thyroid peroxidase (TPO)",
+        "name_zh": "甲狀腺過氧化酶（TPO）",
+        "review_status": "draft",
+        "location_en": "Thyroid follicular cells",
+        "location_zh": "甲狀腺濾泡細胞"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "f69edfa9-0efb-4fe8-aeab-50f7baeebb6a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f69edfa9-0efb-4fe8-aeab-50f7baeebb6a",
+          "locator": "Methimazole label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0",
+          "locator": "Propylthiouracil (PTU) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.bacterial_30s_ribosome",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_30s_ribosome",
+      "record": {
+        "id": "drugtarget.bacterial_30s_ribosome",
+        "name_en": "Bacterial 30S Ribosomal Subunit",
+        "name_zh": "細菌 30S 核糖體次單元",
+        "location_en": "Bacterial cytoplasmic 30S ribosomal subunit",
+        "location_zh": "細菌胞質 30S 核糖體次單元",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "003dd45b-1e86-4261-8bf8-f572414b59a6",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6",
+          "locator": "Doxycycline label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "e1771cc1-a91a-436c-801a-1c915ca25c6a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e1771cc1-a91a-436c-801a-1c915ca25c6a",
+          "locator": "Minocycline label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.bacterial_50s_ribosome",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_50s_ribosome",
+      "record": {
+        "id": "drugtarget.bacterial_50s_ribosome",
+        "name_en": "Bacterial 50S Ribosomal Subunit",
+        "name_zh": "細菌 50S 核糖體次單元",
+        "location_en": "Bacterial cytoplasm",
+        "location_zh": "細菌細胞質核糖體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "333ffe63-aaeb-4dff-b595-1c11209189a6",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
+          "locator": "Azithromycin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "dea5bd78-7f93-4bc4-a2e4-1b021f5fe098",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dea5bd78-7f93-4bc4-a2e4-1b021f5fe098",
+          "locator": "Clarithromycin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "9fe44bdd-eb59-4b55-e053-2995a90a3183",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9fe44bdd-eb59-4b55-e053-2995a90a3183",
+          "locator": "Clindamycin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.bacterial_mura",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_mura",
+      "record": {
+        "id": "drugtarget.bacterial_mura",
+        "name_en": "Bacterial MurA (Enolpyruvyl Transferase)",
+        "name_zh": "細菌細胞壁合成早期酶（MurA）",
+        "location_en": "Bacterial cytoplasm (early peptidoglycan precursor synthesis)",
+        "location_zh": "細菌胞質（細胞壁前驅物合成早期酵素）",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "36bca22f-49ea-42ce-926b-035c42eb6038",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36bca22f-49ea-42ce-926b-035c42eb6038",
+          "locator": "Fosfomycin Tromethamine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.dpp4",
+      "op": "add_record",
+      "record_id": "drugtarget.dpp4",
+      "record": {
+        "id": "drugtarget.dpp4",
+        "name_en": "Dipeptidyl Peptidase-4 (DPP-4)",
+        "name_zh": "二肽基肽酶-4（DPP-4）",
+        "location_en": "Vascular endothelium and circulating plasma",
+        "location_zh": "血管內皮與循環血漿",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "dfe327e8-f6ab-41e5-bdef-d520118cd83a",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfe327e8-f6ab-41e5-bdef-d520118cd83a",
+          "locator": "Linagliptin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "f85a48d0-0407-4c50-b0fa-7673a160bf01",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f85a48d0-0407-4c50-b0fa-7673a160bf01",
+          "locator": "Sitagliptin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.enac_channel",
+      "op": "add_record",
+      "record_id": "drugtarget.enac_channel",
+      "record": {
+        "id": "drugtarget.enac_channel",
+        "name_en": "Collecting Duct Epithelial Sodium Channel (ENaC)",
+        "name_zh": "腎集尿管上皮鈉離子通道（ENaC）",
+        "location_en": "Renal cortical collecting duct principal cell apical membrane",
+        "location_zh": "腎臟皮質集尿管主細胞頂膜",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5eedadbd-9be9-b920-e063-6394a90afa68",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5eedadbd-9be9-b920-e063-6394a90afa68",
+          "locator": "Amiloride label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "261dd83f-8048-488f-8b71-c4abd9692720",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=261dd83f-8048-488f-8b71-c4abd9692720",
+          "locator": "Triamterene label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.erythropoietin_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.erythropoietin_receptor",
+      "record": {
+        "id": "drugtarget.erythropoietin_receptor",
+        "name_en": "Bone Marrow Erythroid Progenitor EPO Receptor",
+        "name_zh": "骨髓紅血球前驅細胞紅血球生成素受體",
+        "location_en": "Bone marrow erythroid progenitor cell membrane",
+        "location_zh": "骨髓紅血球前驅細胞膜",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1f2d0b28-9cc5-4523-80b8-637fdaf3f7a5",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1f2d0b28-9cc5-4523-80b8-637fdaf3f7a5",
+          "locator": "Epoetin Alfa label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.fungal_squalene_epoxidase",
+      "op": "add_record",
+      "record_id": "drugtarget.fungal_squalene_epoxidase",
+      "record": {
+        "id": "drugtarget.fungal_squalene_epoxidase",
+        "name_en": "Fungal Squalene Epoxidase",
+        "name_zh": "黴菌角鯊烯環氧酶",
+        "location_en": "Fungal cell membrane ergosterol pathway",
+        "location_zh": "黴菌細胞膜麥角固醇合成路徑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "584d1fae-0120-49a0-e063-6394a90a36fc",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=584d1fae-0120-49a0-e063-6394a90a36fc",
+          "locator": "Terbinafine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.influenza_neuraminidase",
+      "op": "add_record",
+      "record_id": "drugtarget.influenza_neuraminidase",
+      "record": {
+        "id": "drugtarget.influenza_neuraminidase",
+        "name_en": "Influenza A/B Neuraminidase",
+        "name_zh": "流感病毒神經胺酸酶",
+        "location_en": "Respiratory epithelial infected cell surface",
+        "location_zh": "受感染呼吸道上皮細胞表面",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "339778ee-0b6f-6d81-e063-6394a90a2d32",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=339778ee-0b6f-6d81-e063-6394a90a2d32",
+          "locator": "Oseltamivir label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.nmda_glutamate_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.nmda_glutamate_receptor",
+      "record": {
+        "id": "drugtarget.nmda_glutamate_receptor",
+        "name_en": "NMDA Glutamate Receptor Channel",
+        "name_zh": "NMDA 麩胺酸受體通道",
+        "location_en": "Cortical and hippocampal CNS synapses",
+        "location_zh": "大腦皮質與海馬迴突觸",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26571cc5-79b9-7703-e063-6394a90a0b7e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26571cc5-79b9-7703-e063-6394a90a0b7e",
+          "locator": "Memantine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.norepinephrine_transporter",
+      "op": "add_record",
+      "record_id": "drugtarget.norepinephrine_transporter",
+      "record": {
+        "id": "drugtarget.norepinephrine_transporter",
+        "name_en": "Presynaptic Norepinephrine Transporter (NET)",
+        "name_zh": "突觸前正腎上腺素轉運體（NET）",
+        "location_en": "Prefrontal cortex presynaptic noradrenergic nerve terminals",
+        "location_zh": "前額葉皮質突觸前正腎上腺素神經末梢",
+        "review_status": "draft",
+        "legacy_ids": [
+          "drugtarget.dat_net",
+          "drugtarget.dat_net_vmat2",
+          "drugtarget.mu_opioid_and_sert_net",
+          "drugtarget.sert_net"
+        ]
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "623b7c69-e8b3-974c-e063-6394a90adb86",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=623b7c69-e8b3-974c-e063-6394a90adb86",
+          "locator": "Amitriptyline label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "8468623b-9584-43ef-ac16-fc15b060624c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8468623b-9584-43ef-ac16-fc15b060624c",
+          "locator": "Amphetamine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "d7002d75-edad-4141-91bf-7eebf50ad1aa",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7002d75-edad-4141-91bf-7eebf50ad1aa",
+          "locator": "Atomoxetine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.osteoclast_fpps",
+      "op": "add_record",
+      "record_id": "drugtarget.osteoclast_fpps",
+      "record": {
+        "id": "drugtarget.osteoclast_fpps",
+        "name_en": "Farnesyl pyrophosphate synthase (FPPS), osteoclast",
+        "name_zh": "法尼基焦磷酸合成酶（FPPS），破骨細胞",
+        "review_status": "draft",
+        "legacy_ids": [
+          "drugtarget.osteoclast_fpp_synthase"
+        ]
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "69f9c6f8-a8df-4ddf-8fb1-2768eb099ada",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69f9c6f8-a8df-4ddf-8fb1-2768eb099ada",
+          "locator": "Alendronate label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "f715718a-407d-4e2a-9834-74a8f1361d03",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f715718a-407d-4e2a-9834-74a8f1361d03",
+          "locator": "Risedronate label, mechanism of action"
+        }
+      ],
+      "reason": "兩份分類法各給一個 id,留這個;另一個成為別名"
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.pancreatic_katp_channel",
+      "op": "add_record",
+      "record_id": "drugtarget.pancreatic_katp_channel",
+      "record": {
+        "id": "drugtarget.pancreatic_katp_channel",
+        "name_en": "Pancreatic Beta-Cell ATP-Sensitive Potassium Channel (SUR1/KATP)",
+        "name_zh": "胰臟貝他細胞 ATP 敏感鉀離子通道（SUR1/KATP）",
+        "location_en": "Pancreatic islet beta-cell plasma membrane",
+        "location_zh": "胰島貝他細胞膜",
+        "description_en": "Sulfonylurea receptor 1 (SUR1)-coupled KATP channel regulating beta-cell depolarization and glucose-independent insulin exocytosis.",
+        "description_zh": "與磺醯脲受體 SUR1 偶聯之 ATP 敏感鉀離子通道，調控貝他細胞去極化與胰島素釋放。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "26cd0240-245f-554a-e063-6394a90a6919",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26cd0240-245f-554a-e063-6394a90a6919",
+          "locator": "Glimepiride label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "4995328f-287c-4d4a-9b5f-9d354cc530fb",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4995328f-287c-4d4a-9b5f-9d354cc530fb",
+          "locator": "Glipizide label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "7e661288-2d24-4403-86a1-754afa1d04ff",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e661288-2d24-4403-86a1-754afa1d04ff",
+          "locator": "Glyburide label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.pcsk9",
+      "op": "add_record",
+      "record_id": "drugtarget.pcsk9",
+      "record": {
+        "id": "drugtarget.pcsk9",
+        "name_en": "Proprotein Convertase Subtilisin/Kexin Type 9 (PCSK9)",
+        "name_zh": "前蛋白轉化酶枯草溶菌素 9（PCSK9）",
+        "location_en": "Plasma / hepatic LDL receptor clearance",
+        "location_zh": "血漿與肝細胞 LDL 受體回收路徑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "cd61e902-166d-4aa6-9f3c-a18c1008d07e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd61e902-166d-4aa6-9f3c-a18c1008d07e",
+          "locator": "Evolocumab label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.pde5",
+      "op": "add_record",
+      "record_id": "drugtarget.pde5",
+      "record": {
+        "id": "drugtarget.pde5",
+        "name_en": "Phosphodiesterase Type 5 (PDE5)",
+        "name_zh": "第五型磷酸二酯酶（PDE5）",
+        "location_en": "Corpus cavernosum, prostate, and pulmonary arterial smooth muscle",
+        "location_zh": "陰莖海綿體、攝護腺與肺動脈平滑肌",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "0b0be196-0c62-461c-94f4-9a35339b4501",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b0be196-0c62-461c-94f4-9a35339b4501",
+          "locator": "Sildenafil label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "bcd8f8ab-81a2-4891-83db-24a0b0e25895",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895",
+          "locator": "Tadalafil label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.penicillin_binding_proteins",
+      "op": "add_record",
+      "record_id": "drugtarget.penicillin_binding_proteins",
+      "record": {
+        "id": "drugtarget.penicillin_binding_proteins",
+        "name_en": "Bacterial Penicillin-Binding Proteins (PBPs)",
+        "name_zh": "細菌青黴素結合蛋白（PBPs）",
+        "location_en": "Bacterial cell-wall peptidoglycan layer",
+        "location_zh": "細菌細胞壁肽聚醣層",
+        "description_en": "Transpeptidase enzymes catalyzing peptidoglycan cross-linking in bacterial cell walls; inhibited by beta-lactam antibiotics.",
+        "description_zh": "催化細菌細胞壁肽聚醣交聯之轉肽酶，為乙內醯胺類抗生素之殺菌作用靶點。",
+        "review_status": "draft",
+        "legacy_ids": [
+          "drugtarget.penicillin_binding_proteins_beta_lactamase"
+        ]
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "66404ced-5ef4-4a31-9276-8c6f86add61c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66404ced-5ef4-4a31-9276-8c6f86add61c",
+          "locator": "Amoxicillin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "c8030539-314f-437d-abe7-415d6e58add7",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8030539-314f-437d-abe7-415d6e58add7",
+          "locator": "Amoxicillin / Clavulanate label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+          "locator": "Ceftriaxone label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.serotonin_1a_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.serotonin_1a_receptor",
+      "record": {
+        "id": "drugtarget.serotonin_1a_receptor",
+        "name_en": "Serotonin 5-HT1A Receptor",
+        "name_zh": "血清素 5-HT1A 受體",
+        "location_en": "CNS raphe nuclei and limbic circuits",
+        "location_zh": "中樞縫核與邊緣系統",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "80e079f0-faf5-4c0c-b1a8-9bc3cc2cde00",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80e079f0-faf5-4c0c-b1a8-9bc3cc2cde00",
+          "locator": "Aripiprazole label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "ebe806a9-f775-4684-bbed-2d7cdacad068",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ebe806a9-f775-4684-bbed-2d7cdacad068",
+          "locator": "Buspirone label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.sglt2",
+      "op": "add_record",
+      "record_id": "drugtarget.sglt2",
+      "record": {
+        "id": "drugtarget.sglt2",
+        "name_en": "Sodium-Glucose Cotransporter 2 (SGLT2)",
+        "name_zh": "第二型鈉－葡萄糖協同轉運蛋白（SGLT2）",
+        "location_en": "Proximal renal tubule",
+        "location_zh": "近端腎小管",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5f76e16f-0c24-454a-81af-4080b312c940",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f76e16f-0c24-454a-81af-4080b312c940",
+          "locator": "Canagliflozin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72ad22ae-efe6-4cd6-a302-98aaee423d69",
+          "locator": "Dapagliflozin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "5777b8a8-ada6-4950-8548-43a1de11f075",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5777b8a8-ada6-4950-8548-43a1de11f075",
+          "locator": "Empagliflozin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.tnf_alpha",
+      "op": "add_record",
+      "record_id": "drugtarget.tnf_alpha",
+      "record": {
+        "id": "drugtarget.tnf_alpha",
+        "name_en": "Tumor Necrosis Factor Alpha (TNF-alpha)",
+        "name_zh": "腫瘤壞死因子 alpha（TNF-alpha）",
+        "location_en": "Circulating and synovial proinflammatory cytokines",
+        "location_zh": "血中與發炎關節組織",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4977567e-3525-44ac-9ff5-f1e74b053950",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4977567e-3525-44ac-9ff5-f1e74b053950",
+          "locator": "Adalimumab label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "a002b40c-097d-47a5-957f-7a7b1807af7f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a002b40c-097d-47a5-957f-7a7b1807af7f",
+          "locator": "Etanercept label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.viral_dna_polymerase",
+      "op": "add_record",
+      "record_id": "drugtarget.viral_dna_polymerase",
+      "record": {
+        "id": "drugtarget.viral_dna_polymerase",
+        "name_en": "Herpesvirus DNA Polymerase",
+        "name_zh": "皰疹病毒 DNA 聚合酶",
+        "location_en": "Herpesvirus-infected host cells",
+        "location_zh": "受皰疹病毒感染之宿主細胞",
+        "description_en": "Herpesvirus-encoded DNA polymerase competitively inhibited by phosphorylated nucleoside analogs (acyclovir/valacyclovir), causing viral DNA chain termination.",
+        "description_zh": "皰疹病毒編碼之 DNA 聚合酶，受磷酸化核苷類似物（阿昔洛韋／伐昔洛韋）競爭性抑制並終止病毒 DNA 鏈延伸。",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266bb8b5-f762-e84d-e063-6394a90ae1b9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266bb8b5-f762-e84d-e063-6394a90ae1b9",
+          "locator": "Acyclovir label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "495f22cc-18d4-4264-9313-7ab20e7b5bc9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=495f22cc-18d4-4264-9313-7ab20e7b5bc9",
+          "locator": "Valacyclovir label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.xanthine_oxidase",
+      "op": "add_record",
+      "record_id": "drugtarget.xanthine_oxidase",
+      "record": {
+        "id": "drugtarget.xanthine_oxidase",
+        "name_en": "Xanthine Oxidase",
+        "name_zh": "黃嘌呤氧化酶",
+        "location_en": "Hepatic purine catabolism pathway",
+        "location_zh": "肝臟嘌呤代謝路徑",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266dbae7-ea4b-7348-e063-6394a90af9ea",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266dbae7-ea4b-7348-e063-6394a90af9ea",
+          "locator": "Allopurinol label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "154ad94e-b775-4a10-ab0f-2874a0782db9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=154ad94e-b775-4a10-ab0f-2874a0782db9",
+          "locator": "Febuxostat label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.serotonin_1b_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.serotonin_1b_receptor",
+      "record": {
+        "id": "drugtarget.serotonin_1b_receptor",
+        "name_en": "Serotonin 5-HT1B receptor",
+        "name_zh": "血清素 5-HT1B 受體",
+        "legacy_ids": [
+          "drugtarget.serotonin_1b_1d_receptor",
+          "drugtarget.serotonin_5ht1b_1d"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "07e66554-bc85-4853-9f40-1249617630a9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07e66554-bc85-4853-9f40-1249617630a9",
+          "locator": "Rizatriptan label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "1bf70380-8272-4c0d-8841-d39ef2772351",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bf70380-8272-4c0d-8841-d39ef2772351",
+          "locator": "Sumatriptan label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.serotonin_1d_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.serotonin_1d_receptor",
+      "record": {
+        "id": "drugtarget.serotonin_1d_receptor",
+        "name_en": "Serotonin 5-HT1D receptor",
+        "name_zh": "血清素 5-HT1D 受體",
+        "legacy_ids": [
+          "drugtarget.serotonin_1b_1d_receptor",
+          "drugtarget.serotonin_5ht1b_1d"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "07e66554-bc85-4853-9f40-1249617630a9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07e66554-bc85-4853-9f40-1249617630a9",
+          "locator": "Rizatriptan label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "1bf70380-8272-4c0d-8841-d39ef2772351",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bf70380-8272-4c0d-8841-d39ef2772351",
+          "locator": "Sumatriptan label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.histamine_h1_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.histamine_h1_receptor",
+      "record": {
+        "id": "drugtarget.histamine_h1_receptor",
+        "name_en": "Histamine H1 receptor",
+        "name_zh": "組織胺 H1 受體",
+        "legacy_ids": [
+          "drugtarget.alpha2_5ht2_5ht3_h1",
+          "drugtarget.histamine_h1_muscarinic",
+          "drugtarget.histamine_h1_peripheral"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "573770f6-b76e-f6ba-e063-6294a90aa54d",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=573770f6-b76e-f6ba-e063-6294a90aa54d",
+          "locator": "Cetirizine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "af972e71-62ab-40c6-925a-cbcb4d6720a4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af972e71-62ab-40c6-925a-cbcb4d6720a4",
+          "locator": "Diphenhydramine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "013ef192-5184-b720-e063-6394a90a98c4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013ef192-5184-b720-e063-6394a90a98c4",
+          "locator": "Fexofenadine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.dopamine_transporter",
+      "op": "add_record",
+      "record_id": "drugtarget.dopamine_transporter",
+      "record": {
+        "id": "drugtarget.dopamine_transporter",
+        "name_en": "Dopamine transporter (DAT)",
+        "name_zh": "多巴胺轉運體（DAT）",
+        "legacy_ids": [
+          "drugtarget.dat_net",
+          "drugtarget.dat_net_vmat2"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8468623b-9584-43ef-ac16-fc15b060624c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8468623b-9584-43ef-ac16-fc15b060624c",
+          "locator": "Amphetamine label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "0abd64f7-5142-48f6-a487-3f5bdc3400de",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0abd64f7-5142-48f6-a487-3f5bdc3400de",
+          "locator": "Bupropion label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "e45c75dc-d381-475b-b649-a871c8a36e60",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e45c75dc-d381-475b-b649-a871c8a36e60",
+          "locator": "Methylphenidate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.vmat2",
+      "op": "add_record",
+      "record_id": "drugtarget.vmat2",
+      "record": {
+        "id": "drugtarget.vmat2",
+        "name_en": "Vesicular monoamine transporter 2 (VMAT2)",
+        "name_zh": "囊泡單胺轉運體 2（VMAT2）",
+        "legacy_ids": [
+          "drugtarget.dat_net_vmat2"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "8468623b-9584-43ef-ac16-fc15b060624c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8468623b-9584-43ef-ac16-fc15b060624c",
+          "locator": "Amphetamine label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.gip_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.gip_receptor",
+      "record": {
+        "id": "drugtarget.gip_receptor",
+        "name_en": "Glucose-dependent insulinotropic polypeptide (GIP) receptor",
+        "name_zh": "葡萄糖依賴性促胰島素多肽（GIP）受體",
+        "legacy_ids": [
+          "drugtarget.gip_glp1_receptors"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "locator": "Tirzepatide label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.neprilysin",
+      "op": "add_record",
+      "record_id": "drugtarget.neprilysin",
+      "record": {
+        "id": "drugtarget.neprilysin",
+        "name_en": "Neprilysin (NEP)",
+        "name_zh": "腦啡肽酶（NEP）",
+        "legacy_ids": [
+          "drugtarget.neprilysin_at1"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "000dc81d-ab91-450c-8eae-8eb74e72296f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f",
+          "locator": "Sacubitril / Valsartan label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.beta_lactamase",
+      "op": "add_record",
+      "record_id": "drugtarget.beta_lactamase",
+      "record": {
+        "id": "drugtarget.beta_lactamase",
+        "name_en": "Bacterial beta-lactamase",
+        "name_zh": "細菌乙內醯胺酶",
+        "legacy_ids": [
+          "drugtarget.penicillin_binding_proteins_beta_lactamase"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "c8030539-314f-437d-abe7-415d6e58add7",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8030539-314f-437d-abe7-415d6e58add7",
+          "locator": "Amoxicillin / Clavulanate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.bacterial_dhps",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_dhps",
+      "record": {
+        "id": "drugtarget.bacterial_dhps",
+        "name_en": "Bacterial dihydropteroate synthase (DHPS)",
+        "name_zh": "細菌二氫蝶酸合成酶（DHPS）",
+        "legacy_ids": [
+          "drugtarget.bacterial_folate_synthesis"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266e9076-7235-f8d6-e063-6394a90a4a7f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266e9076-7235-f8d6-e063-6394a90a4a7f",
+          "locator": "Trimethoprim / Sulfamethoxazole (TMP-SMX) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.bacterial_dhfr",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_dhfr",
+      "record": {
+        "id": "drugtarget.bacterial_dhfr",
+        "name_en": "Bacterial dihydrofolate reductase",
+        "name_zh": "細菌二氫葉酸還原酶",
+        "legacy_ids": [
+          "drugtarget.bacterial_folate_synthesis"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266e9076-7235-f8d6-e063-6394a90a4a7f",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266e9076-7235-f8d6-e063-6394a90a4a7f",
+          "locator": "Trimethoprim / Sulfamethoxazole (TMP-SMX) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.aicar_transformylase",
+      "op": "add_record",
+      "record_id": "drugtarget.aicar_transformylase",
+      "record": {
+        "id": "drugtarget.aicar_transformylase",
+        "name_en": "AICAR transformylase",
+        "name_zh": "AICAR 轉甲醯基酶",
+        "legacy_ids": [
+          "drugtarget.dhfr"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "6f14ced9-c16b-905a-e053-2a91aa0a031e",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e",
+          "locator": "Methotrexate (Oral Low-Dose / Antineoplastic) label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.bacterial_dna_gyrase",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_dna_gyrase",
+      "record": {
+        "id": "drugtarget.bacterial_dna_gyrase",
+        "name_en": "Bacterial DNA gyrase (topoisomerase II)",
+        "name_zh": "細菌 DNA 旋轉酶（第二型拓撲異構酶）",
+        "legacy_ids": [
+          "drugtarget.dna_gyrase_topo_iv"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5bb4a02e-d5ce-7132-e063-6394a90a3010",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bb4a02e-d5ce-7132-e063-6394a90a3010",
+          "locator": "Ciprofloxacin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+          "locator": "Levofloxacin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.bacterial_topoisomerase_iv",
+      "op": "add_record",
+      "record_id": "drugtarget.bacterial_topoisomerase_iv",
+      "record": {
+        "id": "drugtarget.bacterial_topoisomerase_iv",
+        "name_en": "Bacterial topoisomerase IV",
+        "name_zh": "細菌拓撲異構酶 IV",
+        "legacy_ids": [
+          "drugtarget.dna_gyrase_topo_iv"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5bb4a02e-d5ce-7132-e063-6394a90a3010",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bb4a02e-d5ce-7132-e063-6394a90a3010",
+          "locator": "Ciprofloxacin label, mechanism of action"
+        },
+        {
+          "type": "dailymed",
+          "id": "794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+          "locator": "Levofloxacin label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.calcineurin",
+      "op": "add_record",
+      "record_id": "drugtarget.calcineurin",
+      "record": {
+        "id": "drugtarget.calcineurin",
+        "name_en": "Calcineurin",
+        "name_zh": "鈣調神經磷酸酶",
+        "legacy_ids": [
+          "drugtarget.calcineurin_fkbp12"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+          "locator": "Tacrolimus label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.fkbp12",
+      "op": "add_record",
+      "record_id": "drugtarget.fkbp12",
+      "record": {
+        "id": "drugtarget.fkbp12",
+        "name_en": "FK506-binding protein 12 (FKBP-12)",
+        "name_zh": "FK506 結合蛋白 12（FKBP-12）",
+        "legacy_ids": [
+          "drugtarget.calcineurin_fkbp12"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+          "locator": "Tacrolimus label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.gaba_transaminase",
+      "op": "add_record",
+      "record_id": "drugtarget.gaba_transaminase",
+      "record": {
+        "id": "drugtarget.gaba_transaminase",
+        "name_en": "GABA transaminase (GABA-T)",
+        "name_zh": "GABA 轉胺酶（GABA-T）",
+        "legacy_ids": [
+          "drugtarget.multi_gaba_na_ca_valproate"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266be813-deab-fbee-e063-6394a90a15bd",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266be813-deab-fbee-e063-6394a90a15bd",
+          "locator": "Valproate / Divalproex Sodium label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.gaba_a_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.gaba_a_receptor",
+      "record": {
+        "id": "drugtarget.gaba_a_receptor",
+        "name_en": "GABA-A receptor (non-benzodiazepine site)",
+        "name_zh": "GABA-A 受體（非苯二氮平位點）",
+        "legacy_ids": [
+          "drugtarget.multi_na_gaba_ca_anhydrase"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "locator": "Topiramate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.ampa_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.ampa_receptor",
+      "record": {
+        "id": "drugtarget.ampa_receptor",
+        "name_en": "AMPA glutamate receptor",
+        "name_zh": "AMPA 麩胺酸受體",
+        "legacy_ids": [
+          "drugtarget.multi_na_gaba_ca_anhydrase"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "locator": "Topiramate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.kainate_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.kainate_receptor",
+      "record": {
+        "id": "drugtarget.kainate_receptor",
+        "name_en": "Kainate glutamate receptor",
+        "name_zh": "紅藻胺酸麩胺酸受體",
+        "legacy_ids": [
+          "drugtarget.multi_na_gaba_ca_anhydrase"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+          "locator": "Topiramate label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.inositol_monophosphatase",
+      "op": "add_record",
+      "record_id": "drugtarget.inositol_monophosphatase",
+      "record": {
+        "id": "drugtarget.inositol_monophosphatase",
+        "name_en": "Inositol monophosphatase (IMPase)",
+        "name_zh": "肌醇單磷酸酶（IMPase）",
+        "legacy_ids": [
+          "drugtarget.inositol_gsk3b_signaling"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266b92c5-867a-d024-e063-6394a90a3875",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+          "locator": "Lithium label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.gsk3_beta",
+      "op": "add_record",
+      "record_id": "drugtarget.gsk3_beta",
+      "record": {
+        "id": "drugtarget.gsk3_beta",
+        "name_en": "Glycogen synthase kinase-3 beta (GSK-3β)",
+        "name_zh": "肝醣合成酶激酶-3β（GSK-3β）",
+        "legacy_ids": [
+          "drugtarget.inositol_gsk3b_signaling"
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "266b92c5-867a-d024-e063-6394a90a3875",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+          "locator": "Lithium label, mechanism of action"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.atomic.drugtarget.gaba_b_receptor",
+      "op": "add_record",
+      "record_id": "drugtarget.gaba_b_receptor",
+      "record": {
+        "id": "drugtarget.gaba_b_receptor",
+        "name_en": "GABA-B receptor",
+        "name_zh": "GABA-B 受體",
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2517f71f-f452-1f56-e063-6394a90a6ef1",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2517f71f-f452-1f56-e063-6394a90a6ef1",
+          "locator": "Baclofen label, mechanism of action"
+        }
+      ]
+    }
+  ]
+}

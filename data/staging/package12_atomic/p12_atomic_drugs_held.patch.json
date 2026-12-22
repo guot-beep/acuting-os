@@ -1,0 +1,1461 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12_atomic",
+  "branch": "claude/p12-atomic-20261221",
+  "batch": "drugs_held",
+  "scope": "退回 Antigravity 修正的 8 張(原因見 master_manifest.return_to_antigravity),不要落庫",
+  "items": [
+    {
+      "item_id": "package12.batch6.drug.indapamide.add_record",
+      "op": "add_record",
+      "record_id": "drug.indapamide",
+      "record": {
+        "id": "drug.indapamide",
+        "name_en": "Indapamide",
+        "name_zh": "吲達帕胺",
+        "brand_names_en": [
+          "Lozol (disc. brand, generic active)"
+        ],
+        "brand_names_zh": [
+          "吲達帕胺（Lozol (disc. brand, generic active)）"
+        ],
+        "drugclass_id": "drugclass.thiazide_diuretics",
+        "drugsystem_ids": [
+          "drugsystem.cardiovascular_renal"
+        ],
+        "drugtarget_id": "drugtarget.ncc",
+        "rxnorm_rxcui": "5764",
+        "site_of_action_en": "Distal convoluted tubule Na+/Cl- cotransporter (NCC) and vascular smooth muscle",
+        "site_of_action_zh": "腎臟遠曲小管鈉氯共同轉運體（NCC）與周邊血管平滑肌",
+        "mechanism_en": "Long-acting thiazide-like sulfonamide diuretic inhibiting distal tubular Na+/Cl- reabsorption with direct mild arterial vasodilation — evidence-backed for hypertension and stroke reduction (PROGRESS/HYVET trials).",
+        "mechanism_zh": "長效類噻嗪磺胺類利尿劑，抑制遠曲小管鈉氯再吸收並具輕度直接動脈舒張效應（大型實證支持高齡降壓與腦中風預防）。",
+        "indications_en": [
+          "Hypertension and salt/fluid retention associated with congestive heart failure (oral tablets)."
+        ],
+        "indications_zh": [
+          "高血壓及鬱血性心衰竭相關水鈉滯留水腫（口服錠劑）。"
+        ],
+        "boxed_warning_en": [],
+        "boxed_warning_zh": [],
+        "contraindications_en": [
+          "Anuria; known hypersensitivity to indapamide or other sulfonamide-derived drugs."
+        ],
+        "contraindications_zh": [
+          "無尿症及對吲達帕胺或其他磺胺衍生物過敏者禁用。"
+        ],
+        "warnings_en": [
+          "ELECTROLYTE DEPLETION: Hypokalemia (QT prolongation/arrhythmia!), hyponatremia (elderly confusion/falls!), hypomagnesemia, and hypercalcemia.",
+          "Hyperuricemia / acute gout flares, mild hyperglycemia/dyslipidemia, orthostatic hypotension, photosensitivity, acute angle-closure glaucoma / myopia (idiosyncratic sulfonamide reaction!)."
+        ],
+        "warnings_zh": [
+          "電解質失衡：低血鉀（誘發 QT 延長心律不整！）、低血鈉（高齡意識混亂與跌倒！）、低血鎂及高血鈣。",
+          "高尿酸誘發急性痛風發作、輕度血糖血脂上升、姿勢性低血壓、光敏感，及罕見磺胺特異性急性隅角閉鎖青光眼。"
+        ],
+        "adverse_effects_en": [
+          "Dizziness, headache, fatigue, muscle cramps, mild polyuria, mild nausea."
+        ],
+        "adverse_effects_zh": [
+          "頭暈、頭痛、疲倦、肌肉抽筋、頻尿、輕微噁心。"
+        ],
+        "serious_adverse_effects_en": [
+          "Severe hypokalemia/hyponatremia, Torsades de Pointes, acute gout attack, severe dehydration/AKI, acute angle-closure glaucoma."
+        ],
+        "serious_adverse_effects_zh": [
+          "重度低血鉀／低血鈉、尖端扭轉型心室頻脈、急性痛風發作、急性腎前性腎損、急性隅角閉鎖青光眼。"
+        ],
+        "drug_interactions_en": [
+          "LITHIUM (markedly reduces renal lithium clearance -> SEVERE LITHIUM TOXICITY!); digoxin (hypokalemia precipitates fatal digitalis arrhythmia!); NSAIDs (blunt diuretic/BP effect + AKI!); QT-prolonging drugs (additive Torsades risk when K+ low)."
+        ],
+        "drug_interactions_zh": [
+          "併用鋰鹽顯著減少排泄導致重度鋰中毒！併用毛地黃（digoxin）若低血鉀極易誘發致命心律不整！併用 NSAIDs 減弱降壓且增急性腎損風險！"
+        ],
+        "pregnancy_lactation_en": "FDA SPL §8.1: Diuretics do not prevent gestational hypertension/preeclampsia and may impair placental perfusion; avoid routine use in pregnancy. Lactation (§8.2): Thiazide-like diuretics may suppress milk production.",
+        "pregnancy_lactation_zh": "懷孕期（§8.1）不建議常規用於妊娠高血壓以免降低胎盤灌流。哺乳期（§8.2）可能抑制乳汁分泌。",
+        "monitoring_requirements_en": [
+          "Serum potassium, sodium, magnesium, calcium, creatinine/eGFR, uric acid, fasting glucose, and orthostatic BP."
+        ],
+        "monitoring_requirements_zh": [
+          "追蹤血鉀、血鈉、血鎂、血鈣、腎功能、尿酸、血糖及血壓。"
+        ],
+        "herb_drug_interaction_note_en": "CRITICAL: Licorice root (Gan Cao / glycyrrhizin) causes additive SEVERE HYPOKALEMIA (pseudoaldosteronism) and opposes antihypertensive efficacy -> avoid high-dose/chronic licorice!",
+        "herb_drug_interaction_note_zh": "關鍵交互：大劑量或長期服用甘草（甘草酸偽醛固酮效應）會與利尿劑疊加「重度低血鉀」並拮抗降壓，應嚴格避免！",
+        "acupuncture_note_en": "If patient develops sudden muscle cramps/weakness, palpitations, confusion, or sudden painful blurred vision, refer urgently for electrolyte/ophthalmologic check; slow rise from table.",
+        "acupuncture_note_zh": "若病人新發抽筋無力、心悸、神智模糊（低鉀／低鈉）或突發眼痛視力模糊（青光眼），立即轉診；療後緩慢起身防頭暈。",
+        "dailymed_setid": "a30ff81d-420b-40ea-83d8-670260a93fff",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a30ff81d-420b-40ea-83d8-670260a93fff",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a684062.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.ncc"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "mechanism_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "indications_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "indications_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "contraindications_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "contraindications_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "warnings_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "warnings_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "adverse_effects_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "drug_interactions_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:a30ff81d-420b-40ea-83d8-670260a93fff"
+          ]
+        },
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Indapamide",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "WIDAPLIK (TELMISARTAN, AMLODIPINE AND INDAPAMIDE) TABLET [AZURITY PHARMACEUTICALS, INC.] (Published Jul 13, 2026)",
+          "locator": "setid:a30ff81d-420b-40ea-83d8-670260a93fff",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a30ff81d-420b-40ea-83d8-670260a93fff",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 5764 (indapamide)",
+          "locator": "RxCUI:5764 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/5764/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Indapamide",
+          "locator": "https://medlineplus.gov/druginfo/meds/a684062.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a684062.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "indapamide",
+        "sources": [
+          "FDA DailyMed SPL (Jul 13, 2026, setid a30ff81d-420b-40ea-83d8-670260a93fff): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a30ff81d-420b-40ea-83d8-670260a93fff",
+          "NIH RxNorm IN 5764 (indapamide): https://rxnav.nlm.nih.gov/REST/rxcui/5764/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a684062.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.triamterene.add_record",
+      "op": "add_record",
+      "record_id": "drug.triamterene",
+      "record": {
+        "id": "drug.triamterene",
+        "name_en": "Triamterene",
+        "name_zh": "胺苯蝶啶",
+        "brand_names_en": [
+          "Dyrenium",
+          "Maxzide / Dyazide (with HCTZ)"
+        ],
+        "brand_names_zh": [
+          "胺苯蝶啶（Dyrenium）",
+          "胺苯蝶啶（Maxzide / Dyazide (with HCTZ)）"
+        ],
+        "drugclass_id": "drugclass.potassium_sparing_diuretics",
+        "drugsystem_ids": [
+          "drugsystem.cardiovascular_renal"
+        ],
+        "drugtarget_id": "drugtarget.enac_channel",
+        "rxnorm_rxcui": "10763",
+        "site_of_action_en": "Renal cortical collecting duct epithelial sodium channels (ENaC)",
+        "site_of_action_zh": "腎臟皮質集尿管上皮鈉離子通道（ENaC）",
+        "mechanism_en": "Direct potassium-sparing diuretic that blocks luminal ENaC sodium reabsorption in the distal nephron/collecting duct independent of aldosterone, reducing potassium and hydrogen excretion (most commonly paired with HCTZ).",
+        "mechanism_zh": "不依賴醛固酮之直接保鉀利尿劑，阻斷腎集尿管上皮鈉通道（ENaC）以抑制鈉回收並減少鉀離子排泄（臨床最常與 HCTZ 複方使用）。",
+        "indications_en": [
+          "Edema (cirrhosis, nephrotic syndrome, CHF) and hypertension/potassium conservation when combined with kaliuretic diuretics (oral capsules)."
+        ],
+        "indications_zh": [
+          "水腫（肝硬化、腎病症候群、心衰）及併用排鉀利尿劑時之保鉀降壓（口服膠囊）。"
+        ],
+        "boxed_warning_en": [
+          "FDA BOXED WARNING (HYPERKALEMIA): Triamterene can cause severe, potentially FATAL hyperkalemia (>=5.5 mEq/L), especially in patients with renal impairment, diabetes, elderly, or concomitant ACEi/ARB/potassium supplements; periodic serum potassium and ECG monitoring are required!"
+        ],
+        "boxed_warning_zh": [
+          "FDA 黑框警告（致命高血鉀）：胺苯蝶啶可引發重度甚至致命高血鉀（>=5.5 mEq/L），尤於腎功能不全、糖尿病、高齡或併用 ACEI／ARB／補鉀劑者風險極高，須定期監測血鉀與心電圖！"
+        ],
+        "contraindications_en": [
+          "Hyperkalemia (>5.5 mEq/L), anuria, severe/progressive renal dysfunction or severe hepatic disease, concomitant other potassium-sparing diuretics (spironolactone/amiloride) or routine potassium supplements."
+        ],
+        "contraindications_zh": [
+          "高血鉀、無尿、重度或進行性腎肝衰竭，及併用其他保鉀利尿劑（螺內酯／阿米洛利）或常規補鉀劑禁用。"
+        ],
+        "warnings_en": [
+          "FATAL HYPERKALEMIA (boxed!), TRIAMTERENE KIDNEY STONES (crystalluria/nephrolithiasis — caution in stone formers!), folate-antagonist megaloblastic anemia (weak DHFR inhibitor in cirrhotic/folate-deficient patients!), AKI especially with NSAIDs (notably indomethacin!)."
+        ],
+        "warnings_zh": [
+          "致命高血鉀（黑框！）、藥物結晶致腎結石風險（結石史慎用！）、微弱葉酸拮抗作用（肝硬化或葉酸缺乏者恐致巨幼紅血球貧血），以及併用 NSAIDs（尤其 indomethacin）引發急性腎損傷！"
+        ],
+        "adverse_effects_en": [
+          "Nausea, dizziness, leg cramps, mild fatigue, bluish fluorescence of urine (harmless)."
+        ],
+        "adverse_effects_zh": [
+          "噁心、頭暈、腿部抽筋、疲倦、無害之尿液淡藍螢光。"
+        ],
+        "serious_adverse_effects_en": [
+          "Fatal hyperkalemic cardiac arrest (boxed), acute renal failure (especially with indomethacin/NSAIDs), triamterene nephrolithiasis, megaloblastic anemia."
+        ],
+        "serious_adverse_effects_zh": [
+          "致命高血鉀心跳停止（黑框）、急性腎衰竭、藥物性腎結石、巨幼紅血球貧血。"
+        ],
+        "drug_interactions_en": [
+          "ACE inhibitors, ARBs, spironolactone, trimethoprim/TMP-SMX, potassium supplements, salt substitutes (KCl) -> LIFE-THREATENING HYPERKALEMIA!; indomethacin/NSAIDs -> acute reversible renal failure!; lithium (reduces clearance)."
+        ],
+        "drug_interactions_zh": [
+          "併用 ACEI、ARB、螺內酯、TMP-SMX 抗生素、補鉀劑或「低鈉高鉀鹽」可致致命高血鉀！併用 indomethacin 等 NSAIDs 易引發急性腎衰竭！併用鋰鹽增鋰中毒風險。"
+        ],
+        "pregnancy_lactation_en": "FDA SPL §8.1: Crosses placenta; weak folate antagonism — avoid routine use in pregnancy unless strictly necessary. Lactation (§8.2): Excreted in animal milk; avoid or switch to safer alternatives.",
+        "pregnancy_lactation_zh": "懷孕期（§8.1）穿透胎盤且具微弱葉酸拮抗，孕期非必要應避免。哺乳期（§8.2）建議改用更安全替代藥物。",
+        "monitoring_requirements_en": [
+          "Frequent serum potassium, serum creatinine/eGFR, BUN, CBC/folate in chronic liver disease, and blood pressure."
+        ],
+        "monitoring_requirements_zh": [
+          "密切追蹤血鉀、血肌酸酐／腎絲球過濾率、血球（肝病者防葉酸缺乏貧血）及血壓。"
+        ],
+        "herb_drug_interaction_note_en": "CRITICAL: Concentrated herbal decoctions/teas contain substantial dietary potassium -> caution in CKD + triamterene (hyperkalemia risk); avoid noni juice and potassium-chloride salt substitutes.",
+        "herb_drug_interaction_note_zh": "關鍵提醒：濃縮中藥湯劑含鉀量偏高，慢性腎病併用胺苯蝶啶須嚴防高血鉀；提醒避用含氯化鉀低鈉鹽與諾麗果汁。",
+        "acupuncture_note_en": "Urgently refer to ED if patient reports acute generalized muscle weakness, palpitations, paresthesias, or syncope (hyperkalemia ECG emergency!) or acute flank colic (triamterene stone!).",
+        "acupuncture_note_zh": "若病人出現突發全身肌無力、心悸、肢端麻木或暈厥（高血鉀心律不整急症！）或劇烈側腰絞痛（腎結石），立即轉急診！",
+        "dailymed_setid": "261dd83f-8048-488f-8b71-c4abd9692720",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=261dd83f-8048-488f-8b71-c4abd9692720",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682337.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.enac_channel"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "mechanism_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "indications_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "indications_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "boxed_warning_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "boxed_warning_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "contraindications_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "contraindications_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "warnings_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "warnings_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "adverse_effects_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "drug_interactions_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:261dd83f-8048-488f-8b71-c4abd9692720"
+          ]
+        },
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Triamterene",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "TRIAMTERENE AND HYDROCHLOROTHIAZIDE CAPSULE [CHARTWELL RX, LLC] (Published Dec 07, 2026)",
+          "locator": "setid:261dd83f-8048-488f-8b71-c4abd9692720",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=261dd83f-8048-488f-8b71-c4abd9692720",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 10763 (triamterene)",
+          "locator": "RxCUI:10763 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/10763/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Triamterene",
+          "locator": "https://medlineplus.gov/druginfo/meds/a682337.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a682337.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "triamterene",
+        "sources": [
+          "FDA DailyMed SPL (Dec 07, 2026, setid 261dd83f-8048-488f-8b71-c4abd9692720): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=261dd83f-8048-488f-8b71-c4abd9692720",
+          "NIH RxNorm IN 10763 (triamterene): https://rxnav.nlm.nih.gov/REST/rxcui/10763/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a682337.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.hydrocodone.add_record",
+      "op": "add_record",
+      "record_id": "drug.hydrocodone",
+      "record": {
+        "id": "drug.hydrocodone",
+        "name_en": "Hydrocodone",
+        "name_zh": "氫可酮",
+        "brand_names_en": [
+          "Hysingla ER",
+          "Norco / Vicodin (with acetaminophen)"
+        ],
+        "brand_names_zh": [
+          "氫可酮（Hysingla ER）",
+          "氫可酮（Norco / Vicodin (with acetaminophen)）"
+        ],
+        "drugclass_id": "drugclass.full_opioid_agonists",
+        "drugsystem_ids": [
+          "drugsystem.musculoskeletal_pain",
+          "drugsystem.central_nervous_system"
+        ],
+        "drugtarget_id": "drugtarget.mu_opioid_receptor",
+        "rxnorm_rxcui": "5489",
+        "site_of_action_en": "Central spinal dorsal horn, brainstem, and limbic mu-opioid receptors",
+        "site_of_action_zh": "中樞脊髓背角、腦幹與邊緣系統 mu-鴉片受體",
+        "mechanism_en": "Schedule II full mu-opioid receptor agonist (partially O-demethylated by CYP2D6 to more potent hydromorphone and N-demethylated by CYP3A4) suppressing ascending pain signaling and medullary respiratory drive.",
+        "mechanism_zh": "第二級管制全效 mu-鴉片受體促效劑（部分經 CYP2D6 轉化為更強效氫嗎啡酮、並經 CYP3A4 代謝），強力抑制中樞痛覺傳導與延腦呼吸驅動。",
+        "indications_en": [
+          "Severe acute or chronic pain requiring opioid therapy where alternative non-opioid treatments are inadequate (oral ER single-entity tablets or IR combination products with acetaminophen/ibuprofen — WATCH HIDDEN ACETAMINOPHEN TOTAL DOSE <=3–4 g/day!)."
+        ],
+        "indications_zh": [
+          "非鴉片療法不足以控制之重度急慢性疼痛（單方緩釋錠或含乙醯胺酚／布洛芬複方錠——務必加總隱藏乙醯胺酚每日總量勿逾 3–4 克！）。"
+        ],
+        "boxed_warning_en": [
+          "FDA BOXED WARNINGS (OPIOID REMS): (1) Addiction, abuse, and misuse; (2) Life-threatening RESPIRATORY DEPRESSION (discuss/co-prescribe NALOXONE!); (3) Accidental pediatric ingestion (fatal single dose!); (4) NEONATAL OPIOID WITHDRAWAL SYNDROME (NOWS) with prolonged pregnancy use; (5) CYP3A4 inhibitor interaction (fatal overdose!); (6) CONCOMITANT BENZODIAZEPINES OR OTHER CNS DEPRESSANTS (profound sedation, respiratory depression, coma, DEATH!)."
+        ],
+        "boxed_warning_zh": [
+          "FDA 黑框警告（鴉片 REMS）：（1）成癮濫用誤用；（2）致命呼吸抑制（衛教並配發納洛酮解毒噴劑！）；（3）兒童誤食單劑即可致命；（4）孕期長期使用致新生兒鴉片戒斷症候群；（5）CYP3A4 抑制劑致致命過量；（6）嚴禁併用苯二氮平類、酒精或其他中樞抑制劑（昏迷呼吸停止死亡！）。"
+        ],
+        "contraindications_en": [
+          "Significant respiratory depression, acute or severe bronchial asthma in unmonitored setting, known or suspected GI obstruction / paralytic ileus, hypersensitivity."
+        ],
+        "contraindications_zh": [
+          "顯著呼吸抑制、未監護急性重度氣喘、腸阻塞／麻痺性腸梗阻及過敏者禁用。"
+        ],
+        "warnings_en": [
+          "Fatal respiratory depression, CNS depressant co-use (benzodiazepines/gabapentinoids/alcohol), CYP3A4 inhibitors (clarithromycin/ketoconazole/grapefruit -> overdose!) & inducers (withdrawal!), adrenal insufficiency / androgen deficiency on chronic therapy, severe opioid-induced constipation, serotonin syndrome, HIDDEN ACETAMINOPHEN LIVER FAILURE in Norco/Vicodin combinations!"
+        ],
+        "warnings_zh": [
+          "致命呼吸抑制、併苯二氮平／加巴噴丁類／酒精昏迷、CYP3A4 交互致過量或戒斷、長期致腎上腺／性荷爾蒙低下、頑固鴉片性便秘，及 Norco 等複方疊加非處方感冒止痛藥致「乙醯胺酚急性肝衰竭」！"
+        ],
+        "adverse_effects_en": [
+          "Constipation (does NOT develop tolerance — needs prophylactic bowel regimen!), drowsiness/sedation, nausea/vomiting, dizziness, pruritus, urinary retention, miosis."
+        ],
+        "adverse_effects_zh": [
+          "頑固便秘（不會產生耐受性，須常規預防排便！）、嗜睡鎮靜、噁心嘔吐、頭暈、搔癢、尿滯留、瞳孔縮小。"
+        ],
+        "serious_adverse_effects_en": [
+          "Fatal respiratory arrest/overdose (boxed), coma with benzodiazepines/alcohol (boxed), neonatal opioid withdrawal (boxed), paralytic ileus, acute liver failure (if combined with excess acetaminophen)."
+        ],
+        "serious_adverse_effects_zh": [
+          "致命呼吸停止過量（黑框）、併鎮靜劑昏迷（黑框）、新生兒戒斷（黑框）、麻痺性腸梗阻、複方過量乙醯胺酚肝衰竭。"
+        ],
+        "drug_interactions_en": [
+          "Benzodiazepines, Z-drugs, gabapentin/pregabalin, muscle relaxants, alcohol -> BOXED FATAL RESPIRATORY DEPRESSION!; strong CYP3A4 inhibitors (clarithromycin, azoles, ritonavir, grapefruit -> FATAL OVERDOSE!); serotonergic drugs (serotonin syndrome); mixed agonist-antagonists (buprenorphine/pentazocine -> precipitated withdrawal)."
+        ],
+        "drug_interactions_zh": [
+          "併用苯二氮平類、安眠藥、gabapentin／pregabalin、肌鬆劑或酒精具黑框致命呼吸抑制！強效 CYP3A4 抑制劑（克拉黴素、葡萄柚汁）可致致命過量！併血清素藥增血清素症候群。"
+        ],
+        "pregnancy_lactation_en": "FDA SPL §8.1 (BOXED): Prolonged opioid use during pregnancy causes life-threatening Neonatal Opioid Withdrawal Syndrome (NOWS); avoid unnecessary exposure and coordinate specialist care. Lactation (§8.2): Excreted in milk; monitor infant closely for excess sedation, respiratory depression, or limpness.",
+        "pregnancy_lactation_zh": "懷孕期（§8.1 黑框）：長期使用致致命新生兒鴉片戒斷症候群。哺乳期（§8.2）分泌入乳汁，須嚴密監護嬰兒過度嗜睡或呼吸抑制。",
+        "monitoring_requirements_en": [
+          "Respiratory rate & sedation level, PDMP check, pain/function goals, bowel regimen (stimulant + osmotic laxative), naloxone rescue access, and total daily acetaminophen audit if combo product."
+        ],
+        "monitoring_requirements_zh": [
+          "監測呼吸速率與意識清醒度、追蹤疼痛功能與排便預防、確認備有納洛酮解毒劑，並盤點複方乙醯胺酚每日總劑量。"
+        ],
+        "herb_drug_interaction_note_en": "CRITICAL: Avoid grapefruit juice (CYP3A4 inhibition -> overdose!), St. John's wort (CYP3A4 induction -> acute withdrawal!), sedating herbs (kava, valerian, magnolia bark -> additive respiratory depression!), and hepatotoxic herbs if using hydrocodone/acetaminophen!",
+        "herb_drug_interaction_note_zh": "關鍵禁忌：禁葡萄柚汁（抑制 CYP3A4 致過量）、禁貫葉連翹（誘導代謝致急性戒斷）、避用強鎮靜草藥（疊加呼吸抑制），服含乙醯胺酚複方者亦避用肝毒性草藥！",
+        "acupuncture_note_en": "ACUPUNCTURE CAN BE A VALUABLE NON-OPIOID PAIN ADJUNCT — however: (1) NEVER needle a heavily sedated/somnolent patient; if pinpoint pupils + slow breathing (<10/min) + unresponsiveness -> CALL 911 & ADMINISTER NALOXONE IMMEDIATELY! (2) NEVER advise abrupt opioid cessation (severe withdrawal).",
+        "acupuncture_note_zh": "針灸可作為多模式非鴉片減痛輔助，惟須嚴守：（1）嚴禁為高度嗜睡神智不清者施針；若見針尖瞳孔、呼吸緩慢與叫不醒立即撥 911 並給予納洛酮！（2）絕不可指示驟然停用長期鴉片藥。",
+        "dailymed_setid": "2c7e8b94-746e-4880-93cb-bd886048c1b5",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c7e8b94-746e-4880-93cb-bd886048c1b5",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a614045.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.mu_opioid_receptor"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "mechanism_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "indications_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "indications_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "boxed_warning_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "boxed_warning_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "contraindications_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "contraindications_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "warnings_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "warnings_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "adverse_effects_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "drug_interactions_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:2c7e8b94-746e-4880-93cb-bd886048c1b5"
+          ]
+        },
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Hydrocodone",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "HYDROCODONE BITARTRATE AND ACETAMINOPHEN SOLUTION [MAJOR PHARMACEUTICALS] (Published Dec 14, 2026)",
+          "locator": "setid:2c7e8b94-746e-4880-93cb-bd886048c1b5",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c7e8b94-746e-4880-93cb-bd886048c1b5",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 5489 (hydrocodone)",
+          "locator": "RxCUI:5489 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/5489/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Hydrocodone",
+          "locator": "https://medlineplus.gov/druginfo/meds/a614045.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a614045.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "hydrocodone",
+        "sources": [
+          "FDA DailyMed SPL (Dec 14, 2026, setid 2c7e8b94-746e-4880-93cb-bd886048c1b5): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c7e8b94-746e-4880-93cb-bd886048c1b5",
+          "NIH RxNorm IN 5489 (hydrocodone): https://rxnav.nlm.nih.gov/REST/rxcui/5489/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a614045.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.loperamide.add_record",
+      "op": "add_record",
+      "record_id": "drug.loperamide",
+      "record": {
+        "id": "drug.loperamide",
+        "name_en": "Loperamide",
+        "name_zh": "洛哌丁胺",
+        "brand_names_en": [
+          "Imodium A-D"
+        ],
+        "brand_names_zh": [
+          "洛哌丁胺（Imodium A-D）"
+        ],
+        "drugclass_id": "drugclass.antidiarrheals_opioid",
+        "drugsystem_ids": [
+          "drugsystem.gastrointestinal"
+        ],
+        "drugtarget_id": "drugtarget.mu_opioid_receptor",
+        "rxnorm_rxcui": "6468",
+        "site_of_action_en": "Enteric myenteric-plexus peripheral mu-opioid receptors (pumped out of CNS by P-gp at normal doses)",
+        "site_of_action_zh": "腸道肌間神經叢周邊 mu-鴉片受體（正常劑量下由血腦屏障 P-gp 排出中樞）",
+        "mechanism_en": "Peripherally acting synthetic mu-opioid agonist slowing intestinal peristalsis and fluid secretion without CNS euphoria at OTC/Rx doses <=16 mg/day — HOWEVER, supratherapeutic abuse doses overwhelm P-gp and block cardiac hERG K+ / Na+ channels causing FATAL TORSADES DE POINTES!",
+        "mechanism_zh": "周邊作用合成 mu-鴉片促效劑，減緩腸蠕動與分泌（常規劑量由血腦屏障 P-gp 阻擋而無中樞成癮）；惟超量濫用會阻斷心臟鉀／鈉通道誘發致命「尖端扭轉型心室頻脈與猝死」！",
+        "indications_en": [
+          "Control and symptomatic relief of acute nonspecific diarrhea and chronic diarrhea associated with inflammatory bowel disease (in remission/mild) or traveler diarrhea (OTC max 8 mg/day; Rx max 16 mg/day; oral capsules/tablets/liquid)."
+        ],
+        "indications_zh": [
+          "急性非特異性腹瀉、旅遊者腹瀉及穩定慢性腹瀉之對症止瀉（非處方上限每日 8 mg、處方上限 16 mg；口服錠／膠囊／液劑）。"
+        ],
+        "boxed_warning_en": [
+          "FDA BOXED WARNING (TORSADES DE POINTES AND SUDDEN DEATH): Cases of QT/QRS prolongation, Torsades de Pointes, Brugada-like ECG changes, syncope, cardiac arrest, and DEATH reported with higher-than-recommended loperamide doses (misuse/abuse for euphoria or opioid self-withdrawal) or with CYP3A4/CYP2C8/P-gp inhibitors! NEVER exceed recommended doses!"
+        ],
+        "boxed_warning_zh": [
+          "FDA 黑框警告（尖端扭轉型心室頻脈與猝死）：超劑量使用洛哌丁胺（誤用／濫用）或併用 CYP3A4／CYP2C8／P-gp 抑制劑曾通報嚴重 QT／QRS 延長、尖端扭轉型心室頻脈、心跳停止與猝死！嚴禁超過建議上限！"
+        ],
+        "contraindications_en": [
+          "Pediatric patients <2 years of age (respiratory depression & serious cardiac adverse reactions!); abdominal pain WITHOUT diarrhea; ACUTE DYSENTERY (high fever + bloody/mucoid stools!), acute ulcerative colitis flare, or bacterial enterocolitis / Clostridioides difficile pseudomembranous colitis (risk of TOXIC MEGACOLON!)."
+        ],
+        "contraindications_zh": [
+          "2 歲以下幼兒禁用（呼吸抑制與心臟毒性！）；無腹瀉之腹痛禁用；急性痢疾（高燒合併血便黏液便！）、潰瘍性結腸炎急性發作及困難梭狀芽孢桿菌／侵襲性細菌腸炎絕對禁用（毒性巨結腸穿孔風險！）。"
+        ],
+        "warnings_en": [
+          "FATAL CARDIAC ARRHYTHMIAS / TORSADES AT HIGH DOSES OR WITH INHIBITORS (boxed!), TOXIC MEGACOLON / ILEUS in invasive colitis or C. difficile (STOP immediately if fever, bloody stools, or abdominal distension develop!), dehydration/electrolyte replacement MUST accompany antidiarrheal use, CNS depression in hepatic impairment."
+        ],
+        "warnings_zh": [
+          "超量或交互致致命心律不整（黑框！）、侵襲性感染／C. diff 誤服致毒性巨結腸與腸梗阻（出現發燒、血便或腹脹立即停藥就醫！），止瀉絕不可取代口服補液與電解質！"
+        ],
+        "adverse_effects_en": [
+          "Constipation, mild abdominal cramping, dizziness, drowsiness, dry mouth, nausea."
+        ],
+        "adverse_effects_zh": [
+          "便秘、輕度腹絞痛、頭暈、嗜睡、口乾、噁心。"
+        ],
+        "serious_adverse_effects_en": [
+          "Torsades de Pointes / cardiac arrest / sudden death (boxed), toxic megacolon / paralytic ileus, severe allergic reaction, pediatric respiratory depression."
+        ],
+        "serious_adverse_effects_zh": [
+          "尖端扭轉型心室頻脈／心跳停止（黑框）、毒性巨結腸／麻痺性腸梗阻、幼兒呼吸抑制。"
+        ],
+        "drug_interactions_en": [
+          "CYP3A4 inhibitors (itraconazole, clarithromycin, ritonavir), CYP2C8 inhibitors (gemfibrozil!), and P-gp inhibitors (quinidine, ritonavir, amiodarone, verapamil -> DRAMATICALLY raise plasma & CNS/cardiac loperamide levels -> QT prolongation/Torsades!); QT-prolonging drugs (amiodarone, sotalol, haloperidol, fluoroquinolones)."
+        ],
+        "drug_interactions_zh": [
+          "CYP3A4 抑制劑（itraconazole、clarithromycin）、CYP2C8 抑制劑（gemfibrozil）與 P-gp 抑制劑（quinidine、ritonavir、verapamil）會大幅推升洛哌丁胺血中與中樞心臟濃度致致命心律不整！避免併用其他延長 QT 藥物。"
+        ],
+        "pregnancy_lactation_en": "FDA SPL §8.1: Limited human data without clear teratogenicity; hydration/electrolytes are first-line in pregnancy. Lactation (§8.2): Minimal transfer into breast milk; generally compatible at standard short-term OTC doses.",
+        "pregnancy_lactation_zh": "懷孕期（§8.1）以補液電解質為先，非必要避免。哺乳期（§8.2）常規短程劑量乳汁含量極微，一般相容。",
+        "monitoring_requirements_en": [
+          "Hydration status, stool frequency/blood/fever (stop & seek medical care if no improvement in 48h or bloody/febrile!), total daily dose adherence (<=8 mg OTC / <=16 mg Rx), and ECG if syncope or suspected overuse."
+        ],
+        "monitoring_requirements_zh": [
+          "監測水分電解質、大便有無帶血或發燒（48 小時未緩解或高燒血便立即停藥就醫！）、嚴守劑量上限，若暈厥立即心電圖。"
+        ],
+        "herb_drug_interaction_note_en": "Avoid grapefruit juice and high-dose berberine/P-gp-modulating extracts with heavy loperamide use; NEVER use loperamide to mask infectious dysentery or post-antibiotic C. difficile!",
+        "herb_drug_interaction_note_zh": "避免大量葡萄柚汁或強抑制 P-gp／CYP3A4 萃取物併高量洛哌丁胺；切勿以洛哌丁胺壓制近期抗生素後腹瀉（恐致 C. diff 毒性巨結腸！）。",
+        "acupuncture_note_en": "CRITICAL TRIAGE: If a patient with diarrhea took recent antibiotics (clindamycin, amoxicillin, fluoroquinolones) or has fever >38.5 C / bloody stools -> ADVISE AGAINST LOPERAMIDE and refer promptly for stool C. difficile / enteric culture!",
+        "acupuncture_note_zh": "關鍵分流：若病人腹瀉伴高燒、血便或近 2 個月曾用抗生素，提醒切勿自行服用洛哌丁胺止瀉以免誘發毒性巨結腸，須立即就醫檢驗困難梭狀芽孢桿菌與糞便病原！",
+        "dailymed_setid": "5a728c6d-26ec-3316-e063-6394a90ade08",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a728c6d-26ec-3316-e063-6394a90ade08",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682280.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.mu_opioid_receptor"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "mechanism_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "indications_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "indications_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "boxed_warning_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "boxed_warning_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "contraindications_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "contraindications_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "warnings_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "warnings_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "adverse_effects_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "drug_interactions_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:5a728c6d-26ec-3316-e063-6394a90ade08"
+          ]
+        },
+        "dailymed_url_kind": "verified_exact",
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Loperamide",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "LOPERAMIDE HYDROCHLORIDE CAPSULE, LIQUID FILLED [YYBA CORP] (Published Dec 16, 2026)",
+          "locator": "setid:5a728c6d-26ec-3316-e063-6394a90ade08",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a728c6d-26ec-3316-e063-6394a90ade08",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 6468 (loperamide)",
+          "locator": "RxCUI:6468 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6468/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Loperamide",
+          "locator": "https://medlineplus.gov/druginfo/meds/a682280.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a682280.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "loperamide",
+        "sources": [
+          "FDA DailyMed SPL (Dec 16, 2026, setid 5a728c6d-26ec-3316-e063-6394a90ade08): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a728c6d-26ec-3316-e063-6394a90ade08",
+          "NIH RxNorm IN 6468 (loperamide): https://rxnav.nlm.nih.gov/REST/rxcui/6468/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a682280.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.senna.add_record",
+      "op": "add_record",
+      "record_id": "drug.senna",
+      "record": {
+        "id": "drug.senna",
+        "name_en": "Senna (Sennosides)",
+        "name_zh": "番瀉苷（番瀉葉）",
+        "brand_names_en": [
+          "Senokot",
+          "Ex-Lax"
+        ],
+        "brand_names_zh": [
+          "番瀉苷（番瀉葉）（Senokot）",
+          "番瀉苷（番瀉葉）（Ex-Lax）"
+        ],
+        "drugclass_id": "drugclass.stimulant_laxatives",
+        "drugsystem_ids": [
+          "drugsystem.gastrointestinal"
+        ],
+        "drugtarget_id": null,
+        "rxnorm_rxcui": "36387",
+        "site_of_action_en": "Colonic enteric myenteric plexus and mucosal chloride/water secretion",
+        "site_of_action_zh": "結腸腸道肌間神經叢與腸黏膜水分分泌",
+        "mechanism_en": "Botanical anthraquinone glycoside prodrug (derived from Senna alexandrina — same botanical family as TCM Fan Xie Ye!) hydrolyzed by colonic bacteria into active rhein-anthrone, which stimulates colonic propulsive peristalsis and fluid secretion (onset 6–12 hours, typically taken at bedtime!).",
+        "mechanism_zh": "源自番瀉葉（Senna alexandrina，與中藥番瀉葉同源！）之蒽醌類前驅藥，經結腸細菌水解為活性蒽酮刺激結腸蠕動與分泌（通常睡前服，6–12 小時晨起排便）。",
+        "indications_en": [
+          "Occasional constipation, OPIOID-INDUCED CONSTIPATION prophylaxis (first-line stimulant alongside osmotic laxative — note docusate alone is ineffective!), and short-term bowel evacuation (OTC oral tablets/syrup/tea)."
+        ],
+        "indications_zh": [
+          "偶發性便秘及鴉片類止痛藥誘發便秘之預防與治療（一線刺激型瀉藥，常配滲透型瀉藥；口服錠／糖漿／茶劑）。"
+        ],
+        "boxed_warning_en": [],
+        "boxed_warning_zh": [],
+        "contraindications_en": [
+          "Bowel obstruction, acute surgical abdomen / appendicitis, severe dehydration, or undiagnosed acute abdominal pain with nausea/vomiting/rectal bleeding."
+        ],
+        "contraindications_zh": [
+          "腸阻塞、急腹症／疑似闌尾炎、重度脫水及未查明原因之急性腹痛噁心嘔吐或血便禁用。"
+        ],
+        "warnings_en": [
+          "CHRONIC OVERUSE / LAXATIVE ABUSE -> ELECTROLYTE DEPLETION (HYPOKALEMIA -> arrhythmias, muscle weakness, digoxin toxicity!), dehydration, and benign reversible brown-black colonic mucosal pigmentation (\"MELANOSIS COLI\" seen on colonoscopy).",
+          "Avoid prolonged unmonitored daily OTC use >1 week without medical evaluation (except supervised opioid-induced constipation regimens); harmless reddish-brown/yellow-brown urine discoloration!"
+        ],
+        "warnings_zh": [
+          "長期濫用或過量可致嚴重脫水與「低血鉀」（誘發心律不整、肌無力與毛地黃中毒！）及良性可逆之結腸黏膜棕黑著色（結腸黑變病 melanosis coli）。",
+          "除醫師指導鴉片便秘預防外，不建議自行連續服用逾 1 週；服藥後尿液呈無害黃褐或淡紅褐色須事先衛教。"
+        ],
+        "adverse_effects_en": [
+          "Abdominal cramping/griping, diarrhea, nausea, harmless yellow-brown/reddish urine discoloration, melanosis coli with prolonged use."
+        ],
+        "adverse_effects_zh": [
+          "腹絞痛、腹瀉、噁心、無害之尿液黃紅褐色變色、長期使用致結腸黑變病。"
+        ],
+        "serious_adverse_effects_en": [
+          "Severe hypokalemia & cardiac arrhythmia (with chronic abuse/overdose), dehydration/AKI, rare idiosyncratic hepatotoxicity with massive herbal-tea overuse."
+        ],
+        "serious_adverse_effects_zh": [
+          "濫用致重度低血鉀心律不整、脫水急性腎損、罕見極大劑量番瀉茶相關肝傷。"
+        ],
+        "drug_interactions_en": [
+          "DIGOXIN (senna-induced hypokalemia markedly increases fatal digitalis arrhythmia risk!); diuretics / corticosteroids / licorice (additive severe hypokalemia!); warfarin (acute diarrhea/malabsorption may shift INR)."
+        ],
+        "drug_interactions_zh": [
+          "併用毛地黃（digoxin）若致低血鉀極易引發致命心律不整！併用排鉀利尿劑、類固醇或甘草疊加低血鉀！急性腹瀉可能干擾華法林 INR。"
+        ],
+        "pregnancy_lactation_en": "FDA OTC / AGA: Short-term use generally low systemic absorption, though PEG 3350/fiber are preferred first-line in pregnancy (avoid high-dose stimulant cramping near term!). Lactation: Active metabolites minimally excreted; compatible at standard short-term doses.",
+        "pregnancy_lactation_zh": "懷孕期優先選擇纖維與聚乙二醇 3350，避免高劑量刺激腹絞痛誘發子宮不適。哺乳期常規短程劑量一般相容。",
+        "monitoring_requirements_en": [
+          "Bowel frequency/cramping, hydration, serum potassium if chronic daily use (especially with digoxin/diuretics), and colorectal cancer alarm signs."
+        ],
+        "monitoring_requirements_zh": [
+          "追蹤排便與腹絞痛、水分補充、長期使用或併利尿劑／毛地黃者追蹤血鉀，及排便紅旗警訊。"
+        ],
+        "herb_drug_interaction_note_en": "CRITICAL DUPLICATION ALERT: TCM herbs Fan Xie Ye (Senna leaf), Da Huang (Rhubarb), Lu Hui (Aloe), and Jue Ming Zi (Cassia seed) ALL contain anthraquinone glycosides -> NEVER stack OTC Senokot/Ex-Lax with anthraquinone herbal formulas or \"slimming/detox teas\" (severe cramping, hypokalemia, melanosis coli!!).",
+        "herb_drug_interaction_note_zh": "關鍵重複用藥紅旗：中藥「番瀉葉、大黃、蘆薈、決明子」皆含同類蒽醌瀉下成分——嚴禁與西藥 Senokot／Ex-Lax 或「減肥排毒茶」重複疊加，防重度腹絞痛、低血鉀與結腸黑變病！",
+        "acupuncture_note_en": "Always ask patients taking OTC \"detox/slimming teas\" or Senokot about duplicate TCM rhubarb/senna herbs; reassure patients that brown-red urine discoloration is benign (unlike hematuria — verify if painful/clots!).",
+        "acupuncture_note_zh": "務必詢問病人是否同時飲用含番瀉葉之排毒茶或服 Senokot 以防中藥大黃／番瀉葉重複過量；衛教尿色偏棕紅屬藥物代謝現象（若伴血塊尿痛仍須驗尿排除血尿）。",
+        "dailymed_setid": "68bf0d90-db4b-48f0-bce1-80127922bc82",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68bf0d90-db4b-48f0-bce1-80127922bc82",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a601112.html",
+        "review_status": "draft",
+        "drugtarget_ids": [],
+        "target_note_en": "No single molecular target; acts by: Colonic Myenteric Plexus & Epithelial Secretion.",
+        "target_note_zh": "沒有單一分子標的；作用方式：結腸肌間神經叢與腸黏膜分泌調節。",
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "mechanism_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "indications_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "indications_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "contraindications_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "contraindications_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "warnings_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "warnings_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "adverse_effects_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "drug_interactions_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:68bf0d90-db4b-48f0-bce1-80127922bc82"
+          ]
+        },
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Senna",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "SENNA PLUS (DOCUSATE SODIUM, SENNOSIDES) TABLET [AMERISOURCEBERGEN (GOOD NEIGHBOR PHARMACY) 46122] (Published Dec 14, 2026)",
+          "locator": "setid:68bf0d90-db4b-48f0-bce1-80127922bc82",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68bf0d90-db4b-48f0-bce1-80127922bc82",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 36387 (sennosides, USP)",
+          "locator": "RxCUI:36387 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/36387/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Senna (Sennosides)",
+          "locator": "https://medlineplus.gov/druginfo/meds/a601112.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a601112.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "sennosides, USP",
+        "sources": [
+          "FDA DailyMed SPL (Dec 14, 2026, setid 68bf0d90-db4b-48f0-bce1-80127922bc82): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68bf0d90-db4b-48f0-bce1-80127922bc82",
+          "NIH RxNorm IN 36387 (sennosides, USP): https://rxnav.nlm.nih.gov/REST/rxcui/36387/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a601112.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.loratadine.add_record",
+      "op": "add_record",
+      "record_id": "drug.loratadine",
+      "record": {
+        "id": "drug.loratadine",
+        "name_en": "Loratadine",
+        "name_zh": "氯雷他定",
+        "brand_names_en": [
+          "Claritin",
+          "Alavert"
+        ],
+        "brand_names_zh": [
+          "氯雷他定（Claritin）",
+          "氯雷他定（Alavert）"
+        ],
+        "drugclass_id": "drugclass.second_gen_antihistamines",
+        "drugsystem_ids": [
+          "drugsystem.respiratory"
+        ],
+        "drugtarget_id": "drugtarget.histamine_h1_receptor",
+        "rxnorm_rxcui": "28889",
+        "site_of_action_en": "Peripheral histamine H1 receptors (minimal CNS penetration)",
+        "site_of_action_zh": "周邊組織胺第一型（H1）受體（極少穿透血腦屏障）",
+        "mechanism_en": "Long-acting once-daily second-generation selective peripheral H1-receptor inverse agonist (metabolized via CYP3A4/CYP2D6 to active desloratadine) relieving histamine-mediated sneezing, rhinorrhea, and hives WITHOUT first-gen anticholinergic delirium (preferred over diphenhydramine in older adults!).",
+        "mechanism_zh": "長效每日一次第二代選擇性周邊 H1 抗組織胺（經 CYP3A4／2D6 轉化為活性 desloratadine），緩解過敏性鼻炎與蕁麻疹且幾乎無中樞嗜睡與抗膽鹼譫妄（高齡顯著優於一代 diphenhydramine！）。",
+        "indications_en": [
+          "Seasonal and perennial allergic rhinitis and chronic idiopathic urticaria (OTC oral tablets/ODT/syrup; note Claritin-D contains PSEUDOEPHEDRINE decongestant — check BP/cardiac risk!)."
+        ],
+        "indications_zh": [
+          "季節性／常年性過敏性鼻炎與慢性自發性蕁麻疹（非處方口服錠／口溶錠／糖漿；注意 Claritin-D 複方含偽麻黃鹼充血劑，高血壓心臟病須慎辨！）。"
+        ],
+        "boxed_warning_en": [],
+        "boxed_warning_zh": [],
+        "contraindications_en": [
+          "Known hypersensitivity to loratadine or desloratadine."
+        ],
+        "contraindications_zh": [
+          "對氯雷他定或地氯雷他定過敏者禁用。"
+        ],
+        "warnings_en": [
+          "NOT FOR ACUTE ANAPHYLAXIS (epinephrine IM is the ONLY life-saving first-line treatment for anaphylaxis — antihistamines NEVER reverse airway swelling or hypotension!).",
+          "Adjust interval to 10 mg every OTHER day in hepatic impairment or renal impairment (CrCl <30 mL/min); distinguish plain Claritin from Claritin-D (pseudoephedrine raises BP, HR, insomnia, urinary retention!); stop >=3–7 days prior to allergy skin-prick testing (suppresses wheal-and-flare response!)."
+        ],
+        "warnings_zh": [
+          "絕不可用於急性過敏性休克急救（肌肉注射腎上腺素才是唯一救命一線藥！）。",
+          "肝功能不全或腎功能不全（CrCl <30）須改為隔日服用；務必區分純 Claritin 與含偽麻黃鹼之 Claritin-D（恐升血壓心悸與尿滯留！）；過敏皮膚點刺試驗前須停藥 3–7 天免偽陰性！"
+        ],
+        "adverse_effects_en": [
+          "Generally very well tolerated; mild headache, mild dry mouth, fatigue/drowsiness (rare at 10 mg — higher at supratherapeutic doses)."
+        ],
+        "adverse_effects_zh": [
+          "耐受度極佳；偶見輕微頭痛、口乾、極少數輕度疲倦（超劑量方顯嗜睡）。"
+        ],
+        "serious_adverse_effects_en": [
+          "Rare severe hypersensitivity/anaphylaxis, rare hepatic enzyme elevation/cholestasis, rare supraventricular tachyarrhythmia on massive overdose."
+        ],
+        "serious_adverse_effects_zh": [
+          "罕見過敏反應、罕見肝指數上升或過量心律不整。"
+        ],
+        "drug_interactions_en": [
+          "CYP3A4 / CYP2D6 inhibitors (ketoconazole, erythromycin, cimetidine) increase plasma concentrations without clinically significant QTc prolongation at standard doses; avoid alcohol/CNS depressants if sensitive."
+        ],
+        "drug_interactions_zh": [
+          "CYP3A4／2D6 抑制劑（如 ketoconazole、erythromycin、cimetidine）會略升血中濃度，常規劑量下未見顯著心電圖 QT 延長。"
+        ],
+        "pregnancy_lactation_en": "FDA OTC / ACOG: Large human cohort data show NO increased congenital malformations -> one of the PREFERRED first-line safe oral antihistamines in pregnancy! Lactation: Very low transfer into human milk -> preferred compatible antihistamine.",
+        "pregnancy_lactation_zh": "懷孕期（ACOG）大量人體實證未見致畸，為孕期首選安全口服抗組織胺之一！哺乳期（極低入乳量）亦為首選安全相容藥物。",
+        "monitoring_requirements_en": [
+          "Allergic symptom control, label verification (plain loratadine vs \"-D\" pseudoephedrine combo!), and hepatic/renal dosing interval check."
+        ],
+        "monitoring_requirements_zh": [
+          "追蹤過敏鼻炎／蕁麻疹緩解、核對藥盒是否含「-D」偽麻黃鹼，及肝腎不全隔日給藥。"
+        ],
+        "herb_drug_interaction_note_en": "No major adverse herb-drug interactions with plain loratadine; if patient is taking Claritin-D (pseudoephedrine), strictly avoid ephedra/Ma Huang and high-caffeine herbs (additive hypertension/palpitations!).",
+        "herb_drug_interaction_note_zh": "單方氯雷他定無重大草藥交互；惟若病人誤服含偽麻黃鹼之 Claritin-D，須嚴禁併用麻黃或高咖啡因草藥（疊加高血壓與心悸！）。",
+        "acupuncture_note_en": "High-yield clinical check: Always ask \"is it plain Claritin or Claritin-D?\" when an allergic patient presents with new elevated BP, palpitations, or insomnia! Also remind patients that antihistamines do NOT treat anaphylaxis (wheezing/throat swelling -> 911 + epinephrine!).",
+        "acupuncture_note_zh": "門診實用核對：遇服過敏藥者新發高血壓、心悸或失眠，必問是否誤買含偽麻黃鹼之「Claritin-D」！並衛教喉腫喘鳴屬過敏性休克須立即撥 911 與打腎上腺素，不可只吞抗組織胺！",
+        "dailymed_setid": "5a71de5c-a844-9dd4-e063-6294a90af015",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a71de5c-a844-9dd4-e063-6294a90af015",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a697038.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.histamine_h1_receptor"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "mechanism_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "indications_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "indications_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "contraindications_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "contraindications_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "warnings_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "warnings_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "adverse_effects_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "drug_interactions_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:5a71de5c-a844-9dd4-e063-6294a90af015"
+          ]
+        },
+        "dailymed_url_kind": "verified_exact",
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Loratadine",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "LORATADINE TABLET [YYBA CORP] (Published Dec 16, 2026)",
+          "locator": "setid:5a71de5c-a844-9dd4-e063-6294a90af015",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a71de5c-a844-9dd4-e063-6294a90af015",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 28889 (loratadine)",
+          "locator": "RxCUI:28889 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/28889/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Loratadine",
+          "locator": "https://medlineplus.gov/druginfo/meds/a697038.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a697038.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "loratadine",
+        "sources": [
+          "FDA DailyMed SPL (Dec 16, 2026, setid 5a71de5c-a844-9dd4-e063-6294a90af015): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a71de5c-a844-9dd4-e063-6294a90af015",
+          "NIH RxNorm IN 28889 (loratadine): https://rxnav.nlm.nih.gov/REST/rxcui/28889/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a697038.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.fexofenadine.add_record",
+      "op": "add_record",
+      "record_id": "drug.fexofenadine",
+      "record": {
+        "id": "drug.fexofenadine",
+        "name_en": "Fexofenadine",
+        "name_zh": "非索非那定",
+        "brand_names_en": [
+          "Allegra"
+        ],
+        "brand_names_zh": [
+          "非索非那定（Allegra）"
+        ],
+        "drugclass_id": "drugclass.second_gen_antihistamines",
+        "drugsystem_ids": [
+          "drugsystem.respiratory"
+        ],
+        "drugtarget_id": "drugtarget.histamine_h1_receptor",
+        "rxnorm_rxcui": "87636",
+        "site_of_action_en": "Peripheral histamine H1 receptors (P-gp substrate — least sedating of all oral antihistamines!)",
+        "site_of_action_zh": "周邊組織胺第一型（H1）受體（P-gp 外排受質——所有口服抗組織胺中嗜睡率最低！）",
+        "mechanism_en": "Active carboxylic-acid metabolite of terfenadine that selectively blocks peripheral H1 receptors WITHOUT cardiac hERG/QT toxicity and with virtually ZERO blood-brain barrier penetration (FAA-approved for airline pilots!) — uniquely depends on intestinal OATP1A2 uptake (BLOCKED BY FRUIT JUICES!).",
+        "mechanism_zh": "特非那定之無心臟 QT 毒性活性代謝物，具高度周邊 H1 選擇性且幾乎零穿透血腦屏障（最不嗜睡！），唯一獨特藥動特徵為高度依賴腸道 OATP1A2 吸收轉運——「果汁會大幅阻斷吸收使藥效失效」！",
+        "indications_en": [
+          "Seasonal allergic rhinitis and chronic idiopathic urticaria (OTC oral tablets/ODT/suspension; take with PLAIN WATER ONLY — never fruit juice!; watch Allegra-D pseudoephedrine combo!)."
+        ],
+        "indications_zh": [
+          "季節性過敏性鼻炎與慢性自發性蕁麻疹（非處方口服錠／口溶錠／懸浮液；必須配「白開水」吞服，絕不可配果汁！並留意 Allegra-D 含偽麻黃鹼）。"
+        ],
+        "boxed_warning_en": [],
+        "boxed_warning_zh": [],
+        "contraindications_en": [
+          "Known hypersensitivity to fexofenadine."
+        ],
+        "contraindications_zh": [
+          "對非索非那定過敏者禁用。"
+        ],
+        "warnings_en": [
+          "FRUIT JUICE BIOAVAILABILITY LOSS (grapefruit, orange, and apple juices inhibit intestinal OATP1A2 uptake transporters -> slash fexofenadine blood levels by 30–70% -> ALWAYS swallow with plain water and separate fruit juices by >=4 hours!!).",
+          "ALUMINUM/MAGNESIUM ANTACIDS reduce absorption by ~40% (separate >=2 hours!); reduce starting frequency to 60 mg once daily in severe renal impairment; NOT for acute anaphylaxis; stop 3–7 days before allergy skin testing; distinguish plain Allegra from Allegra-D!"
+        ],
+        "warnings_zh": [
+          "獨特果汁交互失效：葡萄柚汁、柳橙汁與蘋果汁抑制腸道 OATP1A2 吸收轉運體，會使非索非那定血中濃度暴跌 30–70%——必須配白開水服用並與果汁間隔至少 4 小時！！",
+          "含鋁／鎂制酸劑降低吸收約 40%（須間隔至少 2 小時）；重度腎損須減頻次；絕不可取代腎上腺素急救過敏休克；區分單方 Allegra 與 Allegra-D！"
+        ],
+        "adverse_effects_en": [
+          "Lowest sedation profile in class (~placebo!); occasional mild headache, mild nausea, or viral URI-like fatigue."
+        ],
+        "adverse_effects_zh": [
+          "同類中嗜睡率最低（近似安慰劑！）；偶見輕微頭痛或噁心。"
+        ],
+        "serious_adverse_effects_en": [
+          "Rare severe hypersensitivity / angioedema / anaphylaxis."
+        ],
+        "serious_adverse_effects_zh": [
+          "極罕見過敏反應或血管性水腫。"
+        ],
+        "drug_interactions_en": [
+          "GRAPEFRUIT, ORANGE, AND APPLE JUICE (OATP1A2 inhibition -> major efficacy loss!); aluminum/magnesium antacids (cut AUC ~41% -> separate >=2h!); ketoconazole/erythromycin (P-gp inhibition increases fexofenadine levels ~2–3x without QT prolongation, unlike old terfenadine)."
+        ],
+        "drug_interactions_zh": [
+          "葡萄柚汁、柳橙汁、蘋果汁大幅阻斷吸收失效！含鋁鎂胃藥降低吸收約 41%（間隔 >=2 小時）；P-gp 抑制劑（ketoconazole／erythromycin）使濃度升高 2–3 倍但無心臟 QT 延長風險。"
+        ],
+        "pregnancy_lactation_en": "FDA OTC / ACOG: Observational data show no clear increase in major birth defects (loratadine/cetirizine have slightly larger human cohorts). Lactation: Minimal milk transfer; compatible.",
+        "pregnancy_lactation_zh": "懷孕期觀察資料未見顯著致畸（孕期實證樣本以 loratadine／cetirizine 較多）；哺乳期安全相容。",
+        "monitoring_requirements_en": [
+          "Allergy symptom relief (verify patient takes with plain water, NOT juice or antacids!), check plain vs Allegra-D pseudoephedrine combo, and renal frequency adjustment."
+        ],
+        "monitoring_requirements_zh": [
+          "追蹤過敏控制（若病人抱怨無效，先問是否配柳橙汁／蘋果汁或胃藥服用！），核對是否含 -D 偽麻黃鹼及腎功能。"
+        ],
+        "herb_drug_interaction_note_en": "Separate alkaline mineral TCM herbs (aluminum/magnesium/calcium antacid-like herbs: Hai Piao Xiao, Duan Mu Li, Hua Shi) by >=2 hours and avoid taking with citrus-peel/fruit juice decoctions (Chen Pi / Zhi Ke citrus flavanones inhibit OATP1A2!).",
+        "herb_drug_interaction_note_zh": "關鍵間隔：含鎂／鈣制酸礦物中藥（滑石、海螵蛸、煅牡蠣）與柑橘類草藥煎汁（陳皮、枳殼等柑橘黃酮抑制 OATP1A2）建議與非索非那定間隔至少 2–4 小時，並配白開水服西藥！",
+        "acupuncture_note_en": "Classic patient-education pearl: If a patient says \"Allegra doesn't work for my hay fever,\" ask whether they swallow it with morning orange/apple/grapefruit juice or antacids — switching to plain water restores full efficacy!",
+        "acupuncture_note_zh": "經典衛教亮點：若過敏病人抱怨 Allegra 吃了沒效，必問是否配早餐柳橙汁／蘋果汁或胃藥吞服——改配白開水即可恢復完整療效！",
+        "dailymed_setid": "013ef192-5184-b720-e063-6394a90a98c4",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013ef192-5184-b720-e063-6394a90a98c4",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a697035.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.histamine_h1_receptor"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "mechanism_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "indications_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "indications_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "contraindications_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "contraindications_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "warnings_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "warnings_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "adverse_effects_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "drug_interactions_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:013ef192-5184-b720-e063-6394a90a98c4"
+          ]
+        },
+        "dailymed_url_kind": "verified_exact",
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Fexofenadine",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "FEXOFENADINE HCL TABLET [CVS] (Published Dec 16, 2026)",
+          "locator": "setid:013ef192-5184-b720-e063-6394a90a98c4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013ef192-5184-b720-e063-6394a90a98c4",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 87636 (fexofenadine)",
+          "locator": "RxCUI:87636 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/87636/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Fexofenadine",
+          "locator": "https://medlineplus.gov/druginfo/meds/a697035.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a697035.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "fexofenadine",
+        "sources": [
+          "FDA DailyMed SPL (Dec 16, 2026, setid 013ef192-5184-b720-e063-6394a90a98c4): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013ef192-5184-b720-e063-6394a90a98c4",
+          "NIH RxNorm IN 87636 (fexofenadine): https://rxnav.nlm.nih.gov/REST/rxcui/87636/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a697035.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.ethinyl_estradiol.add_record",
+      "op": "add_record",
+      "record_id": "drug.ethinyl_estradiol",
+      "record": {
+        "id": "drug.ethinyl_estradiol",
+        "name_en": "Ethinyl Estradiol",
+        "name_zh": "炔雌醇",
+        "brand_names_en": [
+          "Combined OCPs / Patch / Vaginal Ring (with progestin)"
+        ],
+        "brand_names_zh": [
+          "炔雌醇（Combined OCPs / Patch / Vaginal Ring (with progestin)）"
+        ],
+        "drugclass_id": "drugclass.estrogens",
+        "drugsystem_ids": [
+          "drugsystem.endocrine"
+        ],
+        "drugtarget_id": "drugtarget.estrogen_receptor",
+        "rxnorm_rxcui": "4124",
+        "site_of_action_en": "Hypothalamic-pituitary estrogen receptors, hepatic coagulation/SHBG synthesis, and reproductive tissues",
+        "site_of_action_zh": "下視丘—腦下垂體雌激素受體、肝臟凝血與 SHBG 合成及生殖組織",
+        "mechanism_en": "Potent synthetic oral estrogen (co-formulated with a progestin in combined hormonal contraceptives) suppressing FSH/follicular maturation and stabilizing endometrium — stimulates hepatic synthesis of clotting factors and angiotensinogen (driving VTE, stroke, and BP risk!).",
+        "mechanism_zh": "強效合成口服雌激素（與黃體素複方製成合併荷爾蒙避孕藥／貼片／陰道環），抑制濾泡成熟並穩定內膜——同時刺激肝臟合成凝血因子與血管張力素原（帶來血栓、中風與血壓上升風險！）。",
+        "indications_en": [
+          "Prevention of pregnancy (combined oral contraceptives, transdermal patch, vaginal ring), acne vulgaris, PMDD, and abnormal uterine bleeding/endometriosis symptom control (always co-formulated with a progestin in patients with an intact uterus!)."
+        ],
+        "indications_zh": [
+          "合併荷爾蒙避孕（口服錠／貼片／陰道環）、尋常痤瘡、經前不悅症（PMDD）及異常子宮出血／內膜異位症狀控制（具子宮者必與黃體素複方使用）。"
+        ],
+        "boxed_warning_en": [
+          "FDA BOXED WARNING (CIGARETTE SMOKING AND SERIOUS CARDIOVASCULAR EVENTS): Cigarette smoking markedly increases the risk of serious/fatal cardiovascular events (MI, stroke, VTE) from combined hormonal contraceptive use; risk increases with age (>35 years) and heavy smoking (>=15 cigarettes/day) -> CONTRAINDICATED in women >35 years old who smoke!!"
+        ],
+        "boxed_warning_zh": [
+          "FDA 黑框警告（吸菸與致命心血管血栓事件）：吸菸顯著增加合併荷爾蒙避孕藥致心肌梗塞、腦中風與靜脈血栓之致命風險，且隨年齡（>35 歲）與菸量（>=15 支／日）劇增——35 歲以上吸菸女性絕對禁用！！"
+        ],
+        "contraindications_en": [
+          "AGE >35 YEARS WHO SMOKE (boxed!!), MIGRAINE WITH AURA (ANY AGE — elevated ischemic stroke risk per CDC US MEC Category 4!!), history or high risk of DVT/PE/thrombophilia, coronary/cerebrovascular disease, uncontrolled hypertension (>=160/100), breast cancer or estrogen-sensitive malignancy, active liver disease/tumors, <21 days postpartum (or <42 days with VTE risk factors)."
+        ],
+        "contraindications_zh": [
+          "35 歲以上吸菸女性（黑框禁用！！）、任何年齡「有預兆偏頭痛」（CDC US MEC 第 4 類絕對禁忌——腦中風風險飆升！！）、靜脈血栓／肺栓塞或遺傳易栓症史、冠心病／腦中風史、未控制重度高血壓、乳癌、活動性肝病及產後 21 天內禁用。"
+        ],
+        "warnings_en": [
+          "VENOUS THROMBOEMBOLISM (DVT/PE — watch ACHES warning signs: Abdominal pain, Chest pain/dyspnea, Severe Headache, Eye/vision change, Severe leg Swelling!), arterial MI/stroke (migraine with aura!), hypertension, gallbladder disease, hepatic adenomas, hypertriglyceridemia/pancreatitis, chloasma/melasma."
+        ],
+        "warnings_zh": [
+          "深層靜脈血栓與肺栓塞（牢記 ACHES 警訊：劇烈腹痛、胸痛氣喘、劇烈頭痛、視力模糊、單側小腿腫痛！）、腦中風／心肌梗塞、血壓上升、膽結石、肝腺瘤及三酸甘油酯過高。"
+        ],
+        "adverse_effects_en": [
+          "Nausea, breast tenderness, breakthrough spotting (early cycles), headache, mild fluid retention/BP rise, melasma."
+        ],
+        "adverse_effects_zh": [
+          "噁心、乳房脹痛、初期點狀出血、頭痛、輕微血壓上升、黃褐斑。"
+        ],
+        "serious_adverse_effects_en": [
+          "Fatal DVT/pulmonary embolism (boxed), ischemic stroke / myocardial infarction (boxed), hepatic adenoma rupture, severe hypertension, gallbladder disease."
+        ],
+        "serious_adverse_effects_zh": [
+          "致命深層靜脈血栓／肺栓塞（黑框）、缺血性腦中風／心肌梗塞（黑框）、肝腺瘤破裂、重度高血壓。"
+        ],
+        "drug_interactions_en": [
+          "Strong CYP3A4 inducers (rifampin, carbamazepine, phenytoin, topiramate, St. John's wort -> CONTRACEPTIVE FAILURE!); LAMOTRIGINE (CRITICAL: ethinyl estradiol induces UGT1A4 and slashes lamotrigine levels by ~50% -> BREAKTHROUGH SEIZURES during active pills & TOXICITY during placebo week!!); hepatitis C ombitasvir/paritaprevir/ritonavir (CONTRAINDICATED — severe ALT spikes!); thyroid hormone (raises TBG -> may need higher levothyroxine dose)."
+        ],
+        "drug_interactions_zh": [
+          "強效 CYP3A4 誘導劑（利福平、卡馬西平、貫葉連翹）致避孕失敗！關鍵癲癇交互：炔雌醇誘導 UGT1A4 使拉莫三嗪（lamotrigine）濃度驟降約 50%，服藥週易癲癇發作、停藥安慰劑週則中毒！亦會提高甲狀腺素結合球蛋白致需調升左旋甲狀腺素劑量。"
+        ],
+        "pregnancy_lactation_en": "FDA SPL §8.1: Discontinue if pregnancy occurs (no clear teratogenicity from inadvertent early use, though no benefit). Lactation (§8.2): Estrogen suppresses milk supply and elevates postpartum VTE -> avoid combined estrogen contraceptives in first 21–42 days postpartum and prefer progestin-only methods during breastfeeding.",
+        "pregnancy_lactation_zh": "懷孕期（§8.1）確認懷孕即停用。哺乳期（§8.2）雌激素抑制乳汁分泌且增產後血栓風險，產後初期與哺乳期優先選純黃體素避孕。",
+        "monitoring_requirements_en": [
+          "Mandatory BP check before initiation and annually, smoking status & age, migraine-with-aura screening, VTE personal/family history, and ACHES warning education."
+        ],
+        "monitoring_requirements_zh": [
+          "起始前與每年必測血壓、核對年齡與吸菸史、篩查偏頭痛有無視覺／感覺預兆，並衛教 ACHES 血栓中風急診警訊。"
+        ],
+        "herb_drug_interaction_note_en": "CRITICAL: STRICTLY AVOID St. John's wort (Guan Ye Lian Qiao -> CYP3A4 induction causes unintended pregnancy & breakthrough bleeding!); avoid smoking/nicotine; review phytoestrogenic herbs carefully in hormone-sensitive conditions.",
+        "herb_drug_interaction_note_zh": "關鍵禁忌：嚴禁併用貫葉連翹（誘導 CYP3A4 導致避孕失敗與不規則出血！）；務必協助戒菸。",
+        "acupuncture_note_en": "LIFE-SAVING CLINICAL CATCHES: (1) Any woman on combined estrogen pills who develops visual zig-zags/flashing lights before headache (new migraine with aura!) -> refer OB/GYN promptly to switch off estrogen (stroke prevention!). (2) Unilateral swollen painful calf, sudden chest pain/dyspnea, or sudden neurologic deficit -> IMMEDIATE 911/ED for DVT/PE/stroke!",
+        "acupuncture_note_zh": "救命門診警覺：（1）服含雌激素避孕藥女性若出現頭痛前視覺閃光鋸齒預兆（有預兆偏頭痛！），須立即轉回婦產科改換無雌激素方法防中風！（2）單側小腿腫痛、突發胸痛氣喘或單側無力口齒不清立即撥打 911 排除血栓／肺栓塞／中風！",
+        "dailymed_setid": "cfa297a6-1cc7-4751-b8ea-0e57965f1ca9",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfa297a6-1cc7-4751-b8ea-0e57965f1ca9",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a625049.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.estrogen_receptor"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "mechanism_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "indications_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "indications_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "boxed_warning_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "boxed_warning_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "contraindications_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "contraindications_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "warnings_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "warnings_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "adverse_effects_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "drug_interactions_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9"
+          ]
+        },
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Ethinyl Estradiol and Levonorgestrel (Oral Contraceptives)",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "KELNOR 1/35 (ETHYNODIOL DIACETATE AND ETHINYL ESTRADIOL) KIT [A-S MEDICATION SOLUTIONS] (Published Dec 16, 2026)",
+          "locator": "setid:cfa297a6-1cc7-4751-b8ea-0e57965f1ca9",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfa297a6-1cc7-4751-b8ea-0e57965f1ca9",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 4124 (ethinyl estradiol)",
+          "locator": "RxCUI:4124 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/4124/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Ethinyl Estradiol",
+          "locator": "https://medlineplus.gov/druginfo/meds/a625049.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a625049.html",
+          "verified_at": "2026-12-17"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "ethinyl estradiol",
+        "sources": [
+          "FDA DailyMed SPL (Dec 16, 2026, setid cfa297a6-1cc7-4751-b8ea-0e57965f1ca9): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfa297a6-1cc7-4751-b8ea-0e57965f1ca9",
+          "NIH RxNorm IN 4124 (ethinyl estradiol): https://rxnav.nlm.nih.gov/REST/rxcui/4124/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a625049.html"
+        ]
+      }
+    }
+  ]
+}
