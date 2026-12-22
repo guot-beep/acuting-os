@@ -137,6 +137,7 @@ Antigravity 交件格式見 ANTIGRAVITY_HANDOFF;Codex 之後要做審核佇列�
 
 - `js/clinical-brief-ui.js` 只改共用畫面。lesson 顯示「值得學」「為什麼值得學」「下次怎麼用」，保留引用與來源，證型仍用「辨證依據」。
 - `scripts/validate-case-learning.js` 和 `scripts/validate-import-receipt.js` 只加測試及更新註解。新增 2 + 6 項，涵蓋來源標示、舊收據、無需寫入、重放、衝突、缺卡跳脫、失敗與摘要隱私。
+- 12/21 C0 追加四項合成測試，收據 58 → 62。先同步主線 `f975ea6a` 保留半年回顧修正與 V3 歷史，獨立送審。
 - 回執分列病例、學習層結果。缺卡 ID 可展開，複製摘要只帶計數與固定狀態文字。儲存、匯入閘門、下載格式均未改。僅用合成資料測畫面，正式開放 learning 前的往返仍待 Ting 與登入病例視窗處理。
 
 ## 2026-12-16 Claude:學習層開放寫入前的準備(保護、值得學、知識缺口、收據)

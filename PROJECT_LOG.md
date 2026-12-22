@@ -1,3 +1,11 @@
+## 2026-12-21 — Codex C0 回執追加驗收
+
+- 基準 `f975ea6a`，D39 既有分支追加測試 `cf83b840`。保留主線半年回顧與 V3 交接。
+- `validate-import-receipt: 62 PASS / 0 FAIL`（58 → 62），新增空回執、初次寫入、病例成功但學習失敗及摘要隱私檢查。
+- `validate-case-learning: 149 PASS / 0 FAIL`、`validate-preshift: 222 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`。
+- 使用合成資料，正式病歷 0 寫入。
+- 送獨立 Draft PR，後續 C1 另起分支。
+
 ## 2026-12-16 — Codex 修正 D39 學習層顯示
 
 - [團隊交接與 IA V3 提案](docs/AI_TEAM_HANDOFF.md#2026-12-16-codexd39-學習摘要與匯入回執) · 介面與測試 `173faca7`。
@@ -5,6 +13,28 @@
 - `validate-case-learning: 149 PASS / 0 FAIL`、`validate-import-receipt: 58 PASS / 0 FAIL`、`validate-preshift: 222 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`Interaction audit passed.`。build-data 無資料差異，content-junk 既有警告後 PASS。
 - 合成畫面 390 / 1280 px。靜態預覽沒有 D1，唯讀保護生效，未驗證正式寫入。
 - 分支待驗收，IA V3 導覽分組待 Ting 確認。
+
+# 2026-12-21 — 修 bug:半年開藥回顧第二輪(每天總量、假方、假藥味)(Claude)
+
+Ting:「修好半年回顧的計算錯誤」。疊在 75e4f893(跨行漏算)之上,修同一支解析器剩下的四個錯。
+
+- **每天總量讀不到**:「5g. Tid」「5g, tid」中間有標點就沒讀到,那張方不進克數與罐數。
+- **日期當藥味**:「Prescription dated 2026-11-04」被讀成一味 2026 份的藥,其他味的比例幾乎歸零。中文「處方日期2026-…」同。
+- **多算一張方**:藥卡拼音寫「Zhi Chuan Wu / Chuan Wu」,建表沒拆斜線 → 認不出來,結構化連結又補成另一張方。
+- **小數被切開**:「甘草 2.5 g」被讀成份數 2;同一行接服法(「甘草 40 5g tid」)會漏最後一味。
+- **數字**(12/18 私人備份,只在本機跑):確認有開的處方 27 → 24 張(少的 3 張都是假方),有每天總量 17 → 21 張,藥味 108 → 104(少 1 個假藥味、3 個重複連結)。
+- **測試**:`node scripts/test-rx-profile.js` 84 passed / 0 failed(原 72;新測試在前一版上失敗 8 條)。
+- 病例、儲存層、canonical 資料都沒動。「Mai Dong」「Juan Bi Tang」等拼音仍對不到藥卡,只影響分類歸併,不影響份數比例。
+
+# 2026-12-21 — 修 bug:半年開藥回顧漏算每行最後一味藥(Claude)
+
+Ting:「修，直接上線」。
+
+- **問題**:`js/rx-profile.js` 判斷「份數後面是不是單位」時用 `\s`,會跨到下一行。處方下一行是數字開頭(「5g, tid」)時,上一行最後一味整個不見,份數比例與推算的科中罐數跟著錯。
+- **修法**:中文、英文兩條規則都只看同一行(`[^\S\n]`)。同一行寫了單位的照舊不算。
+- **數字**:線上 32 次有開藥(沒標「未確認」)的就診,11 次受影響,每次少一味。用 12/18 備份比對修改前後:59 段處方文字多讀到 25 味、少掉 0 味、處方張數不變。
+- **測試**:`node scripts/test-rx-profile.js` 72 passed / 0 failed(原 66;新測試在舊程式上失敗 4 條)。
+- 病例、儲存層、canonical 資料都沒動。
 
 # 2026-12-16 — Codex · Knowledge V3 試行
 

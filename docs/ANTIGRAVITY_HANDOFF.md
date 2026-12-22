@@ -9,13 +9,44 @@
 
 ## 派工索引
 
-| Package | 分支 @ HEAD | 狀態 | 結果 |
-|---|---|---|---|
-| P05 | exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8` | ✅ 已落地 `66b404d2` | 見 AI_TEAM_HANDOFF「Package 05 整合」 |
-| **P06** | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | ✅ 已驗收(補登,見下) | B/C/D 落庫;A 只取方劑考綱標記修正;A/E 其餘留 staging |
-| P07 | `antigravity/p07-academic-safety-research-20261216` @ `54fefd67` | 🟡 已授權(補登),SOL 第一輪審查中 | 研究與 staging。Antigravity 依 SOL 意見修正;SOL 驗收後才交 Claude 做架構/安全/整合審核。**未驗收前不合併** |
-| P07 Batch 2 | `antigravity/p07-batch2-safety-research-20261216` @ `4dca96ae` | 🟡 同上 | 同上 |
-| P08 | `antigravity/p08-patient-education-research-20261216` @ `41fcdc04` | 🟡 同上 | 同上(病人衛教;衛教語言獨立於介面語言) |
+> **2026-12-21 全表重建。** 分支、HEAD、base、閘門數字由 `node scripts/knowledge-ingest.js discover` 與 `check` 實測寫入,
+> 對照 `origin/main` = `ab129e42`,每次重跑可重現。上一版表只有 5 列,而遠端有 27 個研究包;P07/P07 B2/P08 的 HEAD 也已過期
+> (表上 `54fefd67`/`4dca96ae`/`41fcdc04`,實際 `7b840d69`/`e6625c90`/`a73bb05c`)。詳細審核狀態在 `data/ingest/review_queue.json`,本表仍是派工正本。
+> 「狀態」欄只記**授權與格式**,不代表醫學內容已核准 —— 核准一律逐條寫在 `data/ingest/approvals/`。
+
+| Package | package_id | 分支 @ HEAD | 交件格式 | 閘門(check 實測) | integration_readiness |
+|---|---|---|---|---|---|
+| P05 | — | exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8` | — | ✅ 已落地 `66b404d2` | integrated |
+| P06 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 舊格式 | — | partial |
+| P07 | `package07` | `antigravity/p07-academic-safety-research-20261216` @ `7b840d69` | 舊格式 | — | not_ready |
+| P07 B2 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 舊格式 | — | not_ready |
+| P08 | `package08` | `antigravity/p08-patient-education-research-20261216` @ `a73bb05c` | 舊格式 | — | on_hold |
+| P09 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 舊格式 | — | not_ready |
+| P10 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 舊格式 | — | not_ready |
+| P11 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 舊格式 | — | not_ready |
+| P12 B1 | `package12` | `antigravity/p12-pharmacology-batch1-20261216` @ `6a1adefe` | 舊格式 | — | on_hold |
+| P12 B2 | `package12_batch2` | `antigravity/p12-pharmacology-batch2-20261216` @ `346db09f` | 舊格式 | — | on_hold |
+| P12 B3 | `package12_batch3` | `antigravity/p12-pharmacology-batch3-20261216` @ `64645459` | 舊格式 | — | not_ready |
+| P12 B4 | `package12_batch4` | `antigravity/p12-pharmacology-batch4-20261216` @ `f37061d4` | 契約 1 份 | 待核准 28 | not_ready |
+| P12 B5 | `package12_batch5` | `antigravity/p12-pharmacology-batch5-20261216` @ `def127bb` | 契約 2 份 | ⛔ blocked 28 ⚠ 需先落 `package12_taxonomy_reconciliation` | not_ready |
+| P12 B6 | `package12_batch6` | `antigravity/p12-pharmacology-batch6-20261216` @ `6790070f` | 契約 2 份 | ⛔ blocked 21 ⚠ 需先落 `package12_taxonomy_reconciliation` | not_ready |
+| **P12 分類法** | `package12_taxonomy_reconciliation` | `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | 契約 1 份 | 待核准 70 · **B5/B6 的單一前置** | not_ready |
+| P13 B1 | `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `78c94ad9` | 舊格式 | — | on_hold |
+| P13 B2 | `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 契約 1 份 | 待核准 232 | not_ready |
+| P13 B3 | `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 契約 1 份 | 待核准 226 | not_ready |
+| P14 B1 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `c52795b4` | 舊格式 | — | on_hold |
+| P14 B2 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `97df52b7` | 契約 1 份 | 待核准 315 | not_ready |
+| P15/16 B1 | `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 舊格式 | — | not_ready |
+| P17 B1 | `package17` | `antigravity/p17-acupoints-high-risk-batch1-20261216` @ `edb2af06` | 舊格式 | — | not_ready |
+| P17 B2 | `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 契約 2 份 | 待核准 133 | not_ready |
+| P17 B3 | `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 契約 1 份 | 待核准 110 | not_ready |
+| P17 B4 | `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 契約 1 份 | 待核准 130 | not_ready |
+| P18/19 B1 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 舊格式 | — | not_ready |
+| P18 症狀 B1 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 契約 1 份 | 待核准 151 | not_ready |
+| P18 症狀 B2 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 契約 1 份 | 待核准 135 | not_ready |
+
+**已派工、尚未開工(12/21 新派工,遠端還沒有分支)**:P17 Batch 5–6、P18 Batch 3–6、跨包品質研究任務。
+這三項**只有授權、沒有可驗證的交付物**,所以沒有 HEAD、沒有閘門數字。開工後推分支,再回來補本表那一列。
 
 **P07 / P07 Batch 2 / P08 授權補登(2026-12-16)。** Ting 原話:「正式確認:Package 07、Package 07 Batch 2、Package 08 均為 Ting 授權、SOL 派工的研究及 staging 任務,並非 Antigravity 擅自開工。」「目前 SOL 負責 P07/P08 的第一輪獨立審查,Antigravity 負責修正。Claude 不需要立即重複審查,也不要直接合併未驗收資料。」下方對應的 🔍 巡檢旗標因此結案。
 允許的檔案:各自的 `data/staging/package07*/`、`data/staging/package08/`。禁止:canonical `data/**.json`、`data/generated/**`、UI、scripts。
@@ -29,7 +60,90 @@ P13/P14 這種 `canonical_field_patches_additive` 舊格式,Claude 用 `lift` �
 
 ---
 
-## 🔍 巡檢旗標(2026-12-17 凌晨,自動巡檢,只記不審)——又多 2 支新分支 P12 Batch 2、P15/16,這份檔案沒有登記派工單
+## ✅ P09–P19 授權補登 + 12/21 新派工登記(2026-12-21 Claude)
+
+**Ting 原話(本次授權的正本):**
+
+> 「Ting 授權補登既有 P09–P19 研究分支,以及 SOL 12/21 新派工所列的 P12、P17、P18 Batch 3–6 和跨包品質研究任務。
+> 請更新 ANTIGRAVITY_HANDOFF.md 派工索引,同步 review_queue.json 與最新遠端 HEAD,整理待審、相依衝突及可整合項目。
+> 優先解除研究工作登記阻礙。**本次授權限研究、staging 與審核準備,不代表核准醫學內容或正式入庫。**」
+
+**這次解除的阻礙是什麼。** 這份檔案的政策寫著「沒有派工單的分支,不審、不落地」,而遠端有 27 個研究包、索引表只登記 5 個。
+`data/ingest/review_queue.json` 停在 12/16、只追 11 包。所以 16 個包卡在**登記**這一關,不是卡在內容。本次把登記補齊。
+SOL 的 12/21 派工單本身不在 repo(搜不到 12/21 或 Batch 3–6 的派工文件,最新分支停在 12/18),依政策「Ting 在別處口頭授權請先在這裡補登」,
+以上 Ting 原話即為該授權的書面紀錄。
+
+**授權範圍的界線(逐字照 Ting):** 研究、staging、審核準備。**不含**醫學內容核准,**不含**正式入庫。
+因此本次沒有寫任何 `data/ingest/approvals/`、沒有跑 `knowledge-ingest apply`、沒有動 canonical 資料。
+
+### 盤點結果(實測,`origin/main` = `ab129e42`)
+
+| 量 | 數 |
+|---|---|
+| 遠端研究包 | 27 |
+| 本次新登記 | 16(既有 11 包的人審欄位原樣保留,只更新機器量得到的欄位) |
+| 契約格式(可走 `knowledge-ingest apply`) | 12 包 / 15 份 patch |
+| 舊格式(要先 `lift`,或本來就只是研究文件) | 15 包 |
+| 與 `main` 合併衝突 | **0** |
+| 越界(動到 `data/staging/`、`docs/`、`data/ingest/` 以外) | **0** |
+| 跨包改到同一個非 staging 檔 | **0** |
+| 閘門逐條統計 | ready **0** · needs_approval **1,616** · blocked **49** |
+
+### 待審:卡在誰身上
+
+一條可以同時卡多人,所以下列數字會重疊。
+
+| 待誰 | 條目 | 意義 |
+|---|---:|---|
+| 架構(Claude) | 1,616 | **全部**都要架構核准。這是唯一「只缺我」的一關,也是最該先清的 |
+| Ting | 540 | 多半是來源(`sources`)與高風險欄位 |
+| SOL | 235 | 醫學證據第一輪 |
+| 臨床安全 | 235 | 與 SOL 幾乎同一批(P12 藥物、P17 穴位警告) |
+
+`ready` 是 0 —— 沒有任何一條可以不經核准直接落庫。這是對的:所有內容都要人點頭。
+
+### 相依衝突:P12 B5 / B6 卡在分類法,而分類法有三份互相取代
+
+49 個 blocked 全部出自兩份 patch,原因全是 `unknown_id_reference`:
+
+- `package12_batch5 / p12_batch5_28_drugs` — blocked 28
+- `package12_batch6 / p12_batch6_27_drugs` — blocked 21
+
+缺的是 **70 個相異 id**(`drugclass` 36、`drugtarget` 31、`drugsystem` 3)。三份分類法 patch 的覆蓋率實測:
+
+| 分類法 patch | 補到 |
+|---|---|
+| `p12_batch5_taxonomy_prerequisites` | 47 / 70 |
+| `p12_batch6_taxonomy_prerequisites` | 33 / 70 |
+| **`p12_b5_b6_taxonomy_reconciled`**(`package12_taxonomy_reconciliation`) | **70 / 70** |
+
+所以順序是確定的:**先落 `package12_taxonomy_reconciliation`,B5 與 B6 的 49 個 blocked 同時解開。**
+B5/B6 各自帶的 `taxonomy_prerequisites` 被 reconciled 那份取代,**不要再套**(47+33 與 70 有重疊,兩份都套會撞重複定義)。
+這層相依已寫進 `review_queue.json` 的 `depends_on` 與 `superseded_patches`。
+
+### 可整合順位(依「解開多少條」排,全部仍待核准)
+
+1. `package12_taxonomy_reconciliation` — 70 條待架構核准,**解開下游 49 個 blocked**。只卡我,先清這個。
+2. `package12_batch4`(28)、`package12_batch5`(28,前置落地後)、`package12_batch6`(21,同)。
+3. `package13_batch2`(232)、`package13_batch3`(226)、`package14_batch2`(315)—— 量大但只卡架構 + 少量 Ting(27/11/40)。
+4. `package17_batch2/3/4`(133/110/130)、`package18_symptoms`(151)、`package18_batch2`(135)—— 這幾包同時卡 Ting、SOL、臨床安全,**不是我一個人推得動的**。
+5. 15 個舊格式包要先 `lift` 成契約格式才進得了這條管線。
+
+### 新派工但還沒有分支
+
+P17 Batch 5–6、P18 Batch 3–6、跨包品質研究任務:只有授權、沒有交付物,所以索引表只記授權、不給 HEAD 與閘門數字。
+推分支之後回來補那一列。
+
+### 本次沒做、也不該由這次做的事
+
+- 沒有核准任何一條醫學內容(Ting 原話明文排除)。
+- 沒有把 15 個舊格式包 `lift` 成契約格式 —— 那會改變交付物,超出「登記」範圍。
+- 沒有替任何包填 `scope` / `record_count`:新登記的 16 包那兩欄寫「待 Claude 讀 manifest 後填」,**不代填**。
+- 下方 2026-12-16 至 12-17 的 🔍 巡檢旗標,講的就是這 16 個包沒有派工單。本節補登後那些旗標結案,保留原文不刪。
+
+---
+
+## 🔍 巡檢旗標(2026-12-17 凌晨,自動巡檢,只記不審)——又多 2 支新分支 P12 Batch 2、P15/16,這份檔案沒有登記派工單 (✅ 2026-12-21 補登結案,見上方「P09–P19 授權補登」)
 
 遠端又多推 2 支分支,一樣是自訂 Package 編號,上面「派工索引」表從未登記過:
 
@@ -55,7 +169,7 @@ P15/16)。要不要收進正式流程、要不要跟 Antigravity 重申「開工
 
 ---
 
-## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——新分支 P09/P10/P11,這份檔案沒有登記派工單
+## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——新分支 P09/P10/P11,這份檔案沒有登記派工單 (✅ 2026-12-21 補登結案,見上方「P09–P19 授權補登」)
 
 遠端在 P08 之後(15:17–15:23 PT)又多推 3 支分支,都是自訂 Package 編號但上面
 「派工索引」表從未登記過:
@@ -80,7 +194,7 @@ P15/16)。要不要收進正式流程、要不要跟 Antigravity 重申「開工
 
 ---
 
-## 🔍 巡檢旗標(2026-12-16 深夜,自動巡檢,只記不審)——又多 3 支新分支 P12/P13/P14,這份檔案沒有登記派工單
+## 🔍 巡檢旗標(2026-12-16 深夜,自動巡檢,只記不審)——又多 3 支新分支 P12/P13/P14,這份檔案沒有登記派工單 (✅ 2026-12-21 補登結案,見上方「P09–P19 授權補登」)
 
 遠端在 P09/P10/P11 之後(19:21–19:40 PT)又多推 3 支分支,一樣是自訂 Package 編號,
 上面「派工索引」表從未登記過:
@@ -138,7 +252,7 @@ Board Exam 知識整合任務,已有我的授權,只是派工紀錄沒有同步�
 
 ---
 
-## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——又多 3 支新分支(P07、P07 Batch 2、P08),分支自己在 `ANTIGRAVITY_HANDOFF.md` 寫「Ting/SOL 正式派工授權」,但這份檔案(main 版本)跟 `PROJECT_LOG.md` 都查不到對應派工記錄
+## 🔍 巡檢旗標(2026-12-16 晚間,自動巡檢,只記不審)——又多 3 支新分支(P07、P07 Batch 2、P08),分支自己在 `ANTIGRAVITY_HANDOFF.md` 寫「Ting/SOL 正式派工授權」,但這份檔案(main 版本)跟 `PROJECT_LOG.md` 都查不到對應派工記錄 (✅ 2026-12-21 補登結案,見上方「P09–P19 授權補登」)
 
 繼上一條 P06 旗標(未裁定)之後,遠端這段時間(2026-12-16 11:38–12:40 PT)又多推 3 支分支,
 全部自稱是「正式派工」而不是自發延續:
@@ -167,7 +281,7 @@ Board Exam 知識整合任務,已有我的授權,只是派工紀錄沒有同步�
 
 ---
 
-## 🔍 巡檢旗標(2026-12-16 下午,自動巡檢,只記不審)——新分支 `antigravity/p06-swcs-board-pack-20261216`,沒開派工單就自己動了
+## 🔍 巡檢旗標(2026-12-16 下午,自動巡檢,只記不審)——新分支 `antigravity/p06-swcs-board-pack-20261216`,沒開派工單就自己動了 (✅ 2026-12-21 補登結案,見上方「P09–P19 授權補登」)
 
 當下這份檔案裡沒有任何進行中任務(上面 P05 那輪已裁定落地,見下一條)。巡檢時發現遠端在
 P05 落地**之後**又多推了一支新分支 `antigravity/p06-swcs-board-pack-20261216`(10:02–10:03
@@ -187,7 +301,7 @@ track_a~e 五個 JSON),`git diff --stat` 對 main 比對後確認 **沒有改到
 
 ---
 
-## 🔍 巡檢旗標(2026-12-16,自動巡檢,只記不審)——14 支分支今天推上來,這份檔案沒有對應派工單
+## 🔍 巡檢旗標(2026-12-16,自動巡檢,只記不審)——14 支分支今天推上來,這份檔案沒有對應派工單 (✅ 2026-12-21 補登結案,見上方「P09–P19 授權補登」)
 
 這份檔案裡上一條在案的進行中任務是 2026-09 的 11I(已結案),之後沒有新派工記錄。但今天
 (2026-12-16,00:53–09:42 各時段)遠端多了 14 支 `antigravity/*` 分支,沒有一支在這份檔案

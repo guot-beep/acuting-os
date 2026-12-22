@@ -5,15 +5,28 @@
     "狀態詞彙:pending / in_review / approved / partial / rejected / not_applicable。integration_readiness:not_ready / partial / ready / integrated / on_hold。",
     "schema 或驗證器 PASS 不等於臨床內容已核准:sol_review 與 clinical_safety 只依 SOL / Ting 原話改,研究包自己的宣稱不算。",
     "逐條核准寫在 data/ingest/approvals/<package>__<batch>.json,落庫只走 node scripts/knowledge-ingest.js apply。",
-    "branch / head_sha / base_main_sha 由 node scripts/knowledge-ingest.js discover 對照;其他欄位由 Claude 依審核結果更新。"
+    "branch / head_sha / base_main_sha 由 node scripts/knowledge-ingest.js discover 對照;其他欄位由 Claude 依審核結果更新。",
+    "2026-12-21 補登:branch / head_sha / base_main_sha / gate / merges_clean_with_main 由 knowledge-ingest discover + check 實測寫入,每次重跑可重現;scope、sol_review、clinical_safety、architecture_review 是人審結果,機器不覆蓋。",
+    "gate.ready/needs_approval/blocked 是 check 輸出的逐條統計(數行首標記,不是解析數字 —— 用正則抓數字會抓到 package 編號)。blocked 不修掉不能收;needs_approval 要對應 data/ingest/approvals/ 的逐條核准。",
+    "depends_on 表示要先套別包才解得開;superseded_patches 是被別包取代、不該再套的 patch(兩份都套會撞重複定義)。",
+    "2026-12-21 架構審查:狀態值只能用 policy 第 2 條那六個詞 —— 本次一度自創 reviewed_conditional,被 CI 的 `knowledge-ingest.js queue --check` 擋下。「機械層過、契約層未決」一律記 partial,細節寫 architecture_review_note 與 architecture_review_doc。"
   ],
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-21",
+  "main_sha": "ab129e42",
+  "totals": {
+    "packages": 27,
+    "with_contract_patch": 12,
+    "legacy_format": 15,
+    "ready": 0,
+    "needs_approval": 1616,
+    "blocked": 49
+  },
   "packages": [
     {
       "package_id": "package06",
       "branch": "antigravity/p06-swcs-board-pack-20261216",
       "head_sha": "d78be22f",
-      "base_main_sha": "34fbb276",
+      "base_main_sha": "ab129e42",
       "scope": "SWCS 1–3 與 Board Exam:A 考綱對照、B 急症卡加深 7、C 空病理卡 13、D 新病症 3 + 高血壓修訂、E SWCS1/3 檢驗",
       "record_count": "B 7 + C 13 + D 4 已落庫;A、E 留 staging",
       "source_verification": "partial",
@@ -25,13 +38,23 @@
         "Track A 考綱對照:D40 board_tags 第一期已上(CH Appendix A/C),Track A 的 domain 對照列在 D40「未做」;且 Track A 引用 7 個已退役 id(例 pattern.liver_fire_flaring、herb.sha_shen),validate-retired-id-references 會擋",
         "Track E SWCS1/3 檢驗:data/exams 沒有檢驗項目的正式入庫契約"
       ],
-      "integration_commits": ["db86829c"]
+      "integration_commits": [
+        "db86829c"
+      ],
+      "staging_dir": "data/staging/package06",
+      "declared_status": "draft_staged_pack_zero_canonical_edits",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
     },
     {
       "package_id": "package07",
       "branch": "antigravity/p07-academic-safety-research-20261216",
-      "head_sha": "54fefd67",
-      "base_main_sha": "f81dfd8f",
+      "head_sha": "7b840d69",
+      "base_main_sha": "ab129e42",
       "scope": "SWCS 1–3 學術覆蓋、NCBAHM 未對應稽核、西藥安全複查 batch1(42 種逾期中 20 種全 XML)、中藥-西藥安全 batch1",
       "record_count": "西藥 42 種(20 種逐節稽核)",
       "source_verification": "in_review",
@@ -41,15 +64,25 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "SOL 第一輪醫學證據驗收中(Ting 2026-12-16:未驗收前不合併)",
-        "Track C 已可 lift --from-deltas:70 條逐欄條目(fill 44、correct 26),內容閘門 0 擋下,全部高風險、停在待核准(SOL + 臨床安全;correct 另要 Ting)", "8 個 delta 一次混寫多個欄位或是換 setid(metformin、alprazolam、lorazepam、sertraline、zolpidem、celecoxib、atropine、mannitol),要拆成一欄一條才收", "source recheck queue 不得在套用安全修正前清除或改 retrieved_date"
+        "Track C 已可 lift --from-deltas:70 條逐欄條目(fill 44、correct 26),內容閘門 0 擋下,全部高風險、停在待核准(SOL + 臨床安全;correct 另要 Ting)",
+        "8 個 delta 一次混寫多個欄位或是換 setid(metformin、alprazolam、lorazepam、sertraline、zolpidem、celecoxib、atropine、mannitol),要拆成一欄一條才收",
+        "source recheck queue 不得在套用安全修正前清除或改 retrieved_date"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package07",
+      "declared_status": "draft",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
     },
     {
       "package_id": "package07_batch2",
       "branch": "antigravity/p07-batch2-safety-research-20261216",
-      "head_sha": "4dca96ae",
-      "base_main_sha": "f81dfd8f",
+      "head_sha": "e6625c90",
+      "base_main_sha": "ab129e42",
       "scope": "P07 一致性對帳、西藥安全複查 batch2、中藥安全 batch2、證據與管轄框架、P08 衛教提案",
       "record_count": "見 manifest(task2 西藥 22 種)",
       "source_verification": "in_review",
@@ -61,13 +94,21 @@
         "SOL 第一輪醫學證據驗收中",
         "同 package07:安全修正先轉契約格式,source recheck queue 不得提前清除"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package07_batch2",
+      "declared_status": "draft",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
     },
     {
       "package_id": "package08",
       "branch": "antigravity/p08-patient-education-research-20261216",
-      "head_sha": "41fcdc04",
-      "base_main_sha": "d897565f",
+      "head_sha": "a73bb05c",
+      "base_main_sha": "ab129e42",
       "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級",
       "record_count": "15 主題",
       "source_verification": "in_review",
@@ -80,13 +121,21 @@
         "三個資料契約尚待 Claude 架構審查;衛教語言獨立於介面語言",
         "patient_education 沒有正式集合,引擎會擋 unknown_collection(先定契約)"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package08",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
     },
     {
       "package_id": "package09",
       "branch": "antigravity/p09-global-localization-audit-20261216",
       "head_sha": "c84a53c7",
-      "base_main_sha": "d897565f",
+      "base_main_sha": "ab129e42",
       "scope": "全站語言資料盤點與修復候選",
       "record_count": "見 manifest",
       "source_verification": "not_applicable",
@@ -97,13 +146,21 @@
       "blockers": [
         "語言資料契約與共用 localization 架構待 Claude 審查;大量 UI 修改交 Codex(UI freeze)"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package09",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
     },
     {
       "package_id": "package10",
       "branch": "antigravity/p10-knowledge-graph-audit-20261216",
       "head_sha": "a21c04f9",
-      "base_main_sha": "d897565f",
+      "base_main_sha": "ab129e42",
       "scope": "知識圖譜稽核:關聯類型、canonical mapping、反向索引、可達性、修復候選",
       "record_count": "見 manifest",
       "source_verification": "not_applicable",
@@ -114,13 +171,21 @@
       "blockers": [
         "關聯類型要對照 data/config/relation_registry.json(29 條邊)審查;安全關聯規則要臨床安全核准"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package10",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
     },
     {
       "package_id": "package11",
       "branch": "antigravity/p11-clinic-entry-exam-matrix-20261216",
       "head_sha": "8da37837",
-      "base_main_sha": "d897565f",
+      "base_main_sha": "ab129e42",
       "scope": "Clinic Entry Exam 13 領域覆蓋矩陣、特定穴分類、CNT 安全、課程與國考來源標記",
       "record_count": "見 manifest",
       "source_verification": "pending",
@@ -131,13 +196,21 @@
       "blockers": [
         "CEE 資料契約待審:Bastyr 課程與 NCBAHM 國考要獨立來源標記,不能混成一個 board 標記"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package11",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
     },
     {
       "package_id": "package12",
       "branch": "antigravity/p12-pharmacology-batch1-20261216",
       "head_sha": "6a1adefe",
-      "base_main_sha": "b97c4477",
+      "base_main_sha": "ab129e42",
       "scope": "西藥擴充 batch1:25 種 + 新分類候選",
       "record_count": "25",
       "source_verification": "pending",
@@ -149,13 +222,25 @@
         "派工索引沒有登記(巡檢旗標 8ad04a7a),等 Ting 裁定是否收進正式流程",
         "新卡要轉成 add_record 條目;安全欄位全部是高風險,要 SOL + 臨床安全核准"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package12",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      },
+      "depends_on": [
+        "package12_b123_taxonomy_delta"
+      ],
+      "note_2026_12_21": "12/21 新分支 antigravity/p12-b123-native-and-taxonomy-delta-20261221 帶來本包的原生格式 patch 與 84 條分類法前置;本包原本是舊格式(patch 0)。該分支尚未登記為獨立 package,見 ANTIGRAVITY_HANDOFF 12/21 補登。"
     },
     {
       "package_id": "package12_batch2",
       "branch": "antigravity/p12-pharmacology-batch2-20261216",
       "head_sha": "346db09f",
-      "base_main_sha": "de7dcaa3",
+      "base_main_sha": "ab129e42",
       "scope": "西藥擴充 batch2:25 種(累計 115)+ 新分類候選",
       "record_count": "25",
       "source_verification": "pending",
@@ -166,13 +251,218 @@
       "blockers": [
         "同 package12:派工索引沒有登記"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package12_batch2",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      },
+      "depends_on": [
+        "package12_b123_taxonomy_delta"
+      ],
+      "note_2026_12_21": "12/21 新分支 antigravity/p12-b123-native-and-taxonomy-delta-20261221 帶來本包的原生格式 patch 與 84 條分類法前置;本包原本是舊格式(patch 0)。該分支尚未登記為獨立 package,見 ANTIGRAVITY_HANDOFF 12/21 補登。"
+    },
+    {
+      "package_id": "package12_batch3",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p12-pharmacology-batch3-20261216",
+      "head_sha": "64645459",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package12_batch3",
+      "declared_status": "REVIEW_ONLY_STAGING_DRAFT",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      },
+      "depends_on": [
+        "package12_b123_taxonomy_delta"
+      ],
+      "note_2026_12_21": "12/21 新分支 antigravity/p12-b123-native-and-taxonomy-delta-20261221 帶來本包的原生格式 patch 與 84 條分類法前置;本包原本是舊格式(patch 0)。該分支尚未登記為獨立 package,見 ANTIGRAVITY_HANDOFF 12/21 補登。"
+    },
+    {
+      "package_id": "package12_batch4",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p12-pharmacology-batch4-20261216",
+      "head_sha": "f37061d4",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package12_batch4",
+      "declared_status": "REVIEW_ONLY_STAGING_DRAFT",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p12_batch4_28_drugs.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 28,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 28,
+          "ting": 0,
+          "sol": 28,
+          "clinical_safety": 28
+        },
+        "blocked_reasons": {}
+      }
+    },
+    {
+      "package_id": "package12_batch5",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p12-pharmacology-batch5-20261216",
+      "head_sha": "def127bb",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package12_batch5",
+      "declared_status": "REVIEW_ONLY_STAGING_DRAFT",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p12_batch5_28_drugs.patch.json",
+          "p12_batch5_taxonomy_prerequisites.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 47,
+        "blocked": 28,
+        "awaiting": {
+          "architecture": 47,
+          "ting": 0,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "blocked_reasons": {
+          "unknown_id_reference": 66
+        }
+      },
+      "depends_on": [
+        "package12_taxonomy_reconciliation"
+      ],
+      "superseded_patches": [
+        "p12_batch5_taxonomy_prerequisites.patch.json"
+      ]
+    },
+    {
+      "package_id": "package12_batch6",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p12-pharmacology-batch6-20261216",
+      "head_sha": "6790070f",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package12_batch6",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p12_batch6_27_drugs.patch.json",
+          "p12_batch6_taxonomy_prerequisites.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 39,
+        "blocked": 21,
+        "awaiting": {
+          "architecture": 39,
+          "ting": 0,
+          "sol": 6,
+          "clinical_safety": 6
+        },
+        "blocked_reasons": {
+          "unknown_id_reference": 44
+        }
+      },
+      "depends_on": [
+        "package12_taxonomy_reconciliation"
+      ],
+      "superseded_patches": [
+        "p12_batch6_taxonomy_prerequisites.patch.json"
+      ]
+    },
+    {
+      "package_id": "package12_taxonomy_reconciliation",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "partial",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "架構:複合 drugtarget 的語意契約未裁定(22 條,影響 161 味藥的引用方式)",
+        "架構:與 delta3 的 osteoclast FPPS 真重複未裁定(1 條)",
+        "醫學內容未核准 —— 本次只做架構審查,SOL 與臨床安全未動"
+      ],
+      "integration_commits": [],
+      "branch": "antigravity/p12-taxonomy-reconciliation-20261217",
+      "head_sha": "e19b7a43",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package12_taxonomy_reconciliation",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p12_b5_b6_taxonomy_reconciled.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 70,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 70,
+          "ting": 0,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "blocked_reasons": {}
+      },
+      "architecture_review_doc": "docs/audits/P12_TAXONOMY_ARCHITECTURE_REVIEW_2026-12-21.md",
+      "architecture_findings": {
+        "mechanical": "pass — 命名 70/70 合規、與 2563 個既有 id 零碰撞、記錄形狀 0 問題、review_status 全 draft、合併乾淨、零越界",
+        "overlap_with_delta": "recon 70 與 p12-b123 delta 84 的 id 重疊 0,互補不重複;既有 64 + recon 70 + delta 84 = 218 = 161 味藥引用的相異 taxonomy id,零缺口",
+        "open_ruling_1_composite_drugtarget": "新進 drugtarget 22/70 是複合(去括號後仍以 and/& 串多個標的),既有僅 1/40。34 個標的縮寫因此散落多個 id,逐標的查詢會漏(例:照 muscarinic 查不到 drugtarget.histamine_h1_muscarinic 底下的藥)。要 Ting 裁:(甲)drugtarget 維持原子、拆 22 條並改 161 味藥引用;(乙)允許複合但契約寫明不保證逐標的可查。架構建議(甲)。",
+        "open_ruling_2_true_duplicate": "drugtarget.osteoclast_fpps(recon)與 drugtarget.osteoclast_fpp_synthase(delta3)同指一個酵素,兩份都套會有兩筆重複記錄,套用前要選一個。"
+      },
+      "architecture_review_note": "partial = 機械與結構層通過(命名 70/70、零碰撞、形狀 0 問題),契約層兩條未裁定(複合 drugtarget 22 條、osteoclast FPPS 真重複 1 條)。裁定前不得 apply。詳見 architecture_review_doc。"
     },
     {
       "package_id": "package13",
       "branch": "antigravity/p13-condition-deepening-batch1-20261216",
       "head_sha": "78c94ad9",
-      "base_main_sha": "b97c4477",
+      "base_main_sha": "ab129e42",
       "scope": "511 筆病症完整度盤點 + batch1 加深 25 張",
       "record_count": "25 張 / 契約條目 326(lift 乾跑)",
       "source_verification": "pending",
@@ -184,13 +474,89 @@
         "派工索引沒有登記(巡檢旗標 8ad04a7a)",
         "乾跑:326 條內容閘門全過、0 條覆寫既有內容;其中 51 條紅旗類是高風險,要 SOL + 臨床安全核准;extended_research_enrichment 25 區塊沒有正式欄位,留 staging"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package13",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
+    },
+    {
+      "package_id": "package13_batch2",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p13-condition-deepening-batch2-20261216",
+      "head_sha": "3791f534",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package13_batch2",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p13_batch2_29_conditions.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 232,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 232,
+          "ting": 27,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "blocked_reasons": {}
+      }
+    },
+    {
+      "package_id": "package13_batch3",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p13-condition-deepening-batch3-20261216",
+      "head_sha": "65b3181d",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package13_batch3",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p13_batch3_29_final_p1_conditions.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 226,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 226,
+          "ting": 11,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "blocked_reasons": {}
+      }
     },
     {
       "package_id": "package14",
       "branch": "antigravity/p14-tcm-pattern-deepening-batch1-20261216",
       "head_sha": "c52795b4",
-      "base_main_sha": "de7dcaa3",
+      "base_main_sha": "ab129e42",
       "scope": "154 筆證型完整度盤點 + batch1 加深 25 張",
       "record_count": "25 張 / 契約條目 679(lift 乾跑)",
       "source_verification": "pending",
@@ -203,7 +569,289 @@
         "乾跑:175 條寫進證型庫從沒用過的 7 個欄位(root_or_branch、contraindications_*、cautions_*、mistreatment_consequence_*),要先進 data/ingest/field_extensions.json 並確認畫面會印",
         "其餘 504 條待核准,其中 50 條禁忌/慎用是高風險"
       ],
-      "integration_commits": []
+      "integration_commits": [],
+      "staging_dir": "data/staging/package14",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
+    },
+    {
+      "package_id": "package14_batch2",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p14-tcm-pattern-deepening-batch2-20261216",
+      "head_sha": "97df52b7",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package14_batch2",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p14_batch2_31_p1_patterns.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 315,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 315,
+          "ting": 40,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "blocked_reasons": {}
+      }
+    },
+    {
+      "package_id": "package15_16",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p15-16-herbs-formulas-batch1-20261216",
+      "head_sha": "64b19fdb",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package15_16",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
+    },
+    {
+      "package_id": "package17",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p17-acupoints-high-risk-batch1-20261216",
+      "head_sha": "edb2af06",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package17",
+      "declared_status": "REVIEW_ONLY_STAGING_DRAFT",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
+    },
+    {
+      "package_id": "package17_batch2",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p17-acupoints-high-risk-batch2-20261216",
+      "head_sha": "f2d0e5a4",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package17_batch2",
+      "declared_status": "REVIEW_ONLY_STAGING_DRAFT",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p17_batch2_thoracic_abdom_30.patch.json",
+          "urgent_safety_corrections.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 133,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 133,
+          "ting": 63,
+          "sol": 65,
+          "clinical_safety": 65
+        },
+        "blocked_reasons": {}
+      }
+    },
+    {
+      "package_id": "package17_batch3",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p17-acupoints-head-neck-extra-batch3-20261216",
+      "head_sha": "5ecfaa3d",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package17_batch3",
+      "declared_status": "REVIEW_ONLY_STAGING_DRAFT",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p17_batch3_head_neck_neurovascular_extra_30.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 110,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 110,
+          "ting": 57,
+          "sol": 60,
+          "clinical_safety": 60
+        },
+        "blocked_reasons": {}
+      }
+    },
+    {
+      "package_id": "package17_batch4",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p17-acupoints-extremities-extra-batch4-20261217",
+      "head_sha": "40554dfe",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package17_batch4",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p17_batch4_extremities_joints_extra_30.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 130,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 130,
+          "ting": 96,
+          "sol": 60,
+          "clinical_safety": 60
+        },
+        "blocked_reasons": {}
+      }
+    },
+    {
+      "package_id": "package18_19",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216",
+      "head_sha": "09949847",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package18_19",
+      "declared_status": "REVIEW_ONLY_STAGING_DRAFT",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [],
+        "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
+      }
+    },
+    {
+      "package_id": "package18_batch2",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p18-symptom-differential-chains-batch2-20261217",
+      "head_sha": "ad107002",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package18_batch2",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p18_symptoms_batch2_27.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 135,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 135,
+          "ting": 133,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "blocked_reasons": {}
+      }
+    },
+    {
+      "package_id": "package18_symptoms",
+      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
+      "record_count": "(同上)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [],
+      "integration_commits": [],
+      "branch": "antigravity/p18-symptom-differential-chains-batch1-20261216",
+      "head_sha": "91dd0d69",
+      "base_main_sha": "ab129e42",
+      "staging_dir": "data/staging/package18_symptoms",
+      "declared_status": "draft_REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": false,
+      "gate": {
+        "patch_files": [
+          "p18_symptoms_batch1_25.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 151,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 151,
+          "ting": 113,
+          "sol": 16,
+          "clinical_safety": 16
+        },
+        "blocked_reasons": {}
+      }
     }
   ]
 }
