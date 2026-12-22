@@ -1,3 +1,11 @@
+## 2026-12-21 — C1 語言回歸第一批
+
+- [C1 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc1-語言修正第一批) · `56ab7f60`。
+- 9 項 Chromium 檢查通過，診斷、症狀搜尋與病例搜尋標籤修正。
+- `validate-learning-queue: 62 PASS / 0 FAIL`、`Interaction audit passed.`、`validate-comparison-standard: PASS`。
+- 其他工作區仍有語言欄位缺口，合成臨床登入及完整矩陣待測。
+- C2 同尺寸基準五次，病症首進中位 1179.8 ms、慢值 1248.1 ms，重進 595.1 / 621.7 ms、DOM 35,498；獨立預覽接續。
+
 ## 2026-12-21 — Codex C0 回執追加驗收
 
 - 基準 `f975ea6a`，D39 既有分支追加測試 `cf83b840`。保留主線半年回顧與 V3 交接。
