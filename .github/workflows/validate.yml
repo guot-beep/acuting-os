@@ -943,6 +943,8 @@ jobs:
       # D40:考綱標記產生檔要是最新,且方劑/中藥布林旗標不准宣稱超過 board_tags。
       - name: board_tags.json is fresh and booleans never claim more than the outline (D40)
         run: node scripts/build-board-tags.js --check
+      - name: school exam scope selectors resolve and never pose as an official blueprint
+        run: node scripts/validate-school-exam-scope.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: found_in_formulas counts stay within bounds

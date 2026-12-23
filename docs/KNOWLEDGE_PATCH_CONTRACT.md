@@ -69,6 +69,19 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
   例：風險因子要 `factor`、`direction`、`modifiable`、`source`；問診面向要 `dimension`、`why`。一段文字換成一串文字可以。
 - 固定詞彙的欄位自創值（`value_not_in_vocabulary`）：針灸範圍的 `evidence` 只收五種，見 `scripts/lib/knowledge-collections.js`。
 
+### 檢驗與檢查(package06 Track E、package18_19;2026-12-22 定)
+
+分兩種,不混在一起:
+
+- **檢查技能**(SWCS1 的 15 組:生命徵象、頭頸、眼、耳、鼻、口咽、肺、心、皮膚)= 人做的檢查 → `exams` 集合,`op: add_record`,id `exam.*`,
+  欄位照現有 50 張;`curriculum_refs: ["swcs1_lab#N"]`。已有同一項檢查的卡就用 `deepen`,不建第二張。
+- **檢驗**(SWCS3 的 9 類 + package18_19 的 24 項)= 送驗的項目 → 新集合 `data/exams/lab_tests.json`,id `lab.*`。一項檢驗一張,
+  「CBC」這種組合用 `panel_member_ids` 指到各項。兩包重複的項目只交一張。
+  欄位:`name_en/zh`、`abbreviations[]`、`specimen`、`unit`、`purpose_en/zh`、`high_causes_en/zh[]`、`low_causes_en/zh[]`、`confounders_en/zh[]`、
+  `range_caveat_en/zh`、`urgent_referral_en/zh[]`、`related_condition_ids[]`、`curriculum_refs[]`、`field_sources`。
+- **數字**(參考值、危急值)沒有逐條出處就不寫;一律註明以該實驗室的報告區間為準。
+- `lab.*` 整個集合列為安全層:SOL 與臨床安全都要核准。集合在第一批核准時才登記,現在先交 staging。影像 11 項另案,先不轉。
+
 ## 五、交件前自己先跑
 
 ```bash
