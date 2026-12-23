@@ -1,0 +1,90 @@
+{
+ "version": "c8-rev2-2026-12-23",
+ "ruling": "SOL DECISION — C8 Clinical Safety Rev 2(審的是 3ef84809);APPROVED FOR STAGING REVISION ONLY;Production Authorization = NOT_GRANTED",
+ "rule": "原測試檔一字不改。rev2 沒過的舊案例必須剛好是下面這幾條;多一條是回歸,少一條是這份契約過期。",
+ "superseded": [
+  {
+   "suite": "test-c8-clinical-safety.js",
+   "id": "過去與已結束/chemotherapy completed 2018",
+   "was": "normalizeSafetyFlags 要含 active_chemotherapy",
+   "now": "L2、階段 post_treatment;不含 active_chemotherapy,改在醫師端提示",
+   "sol_clause": "Q2｜化療及放療已結束",
+   "reason_zh": "治療已完成,不能標成「治療中」",
+   "replaced_by": [
+    "腫瘤治療階段/chemotherapy completed 2018 → L2 post_treatment(active_chemotherapy)"
+   ]
+  },
+  {
+   "suite": "test-c8-clinical-safety.js",
+   "id": "過去與已結束/化療已結束",
+   "was": "normalizeSafetyFlags 要含 active_chemotherapy",
+   "now": "L2、階段 post_treatment;不含 active_chemotherapy,改在醫師端提示",
+   "sol_clause": "Q2｜化療及放療已結束",
+   "reason_zh": "同上,中文寫法",
+   "replaced_by": [
+    "腫瘤治療階段/化療已結束 → L2 post_treatment(active_chemotherapy)"
+   ]
+  },
+  {
+   "suite": "test-c8-clinical-safety.js",
+   "id": "看起來像沒有、其實不是/尚未化療",
+   "was": "normalizeSafetyFlags 要含 active_chemotherapy",
+   "now": "L2、階段 not_started;不含 active_chemotherapy,改在醫師端提示",
+   "sol_clause": "Q2｜化療及放療已結束",
+   "reason_zh": "「尚未化療」不得判定為正在化療;「尚未」表示可能即將開始,所以保留醫師確認",
+   "replaced_by": [
+    "SOL 必要案例/尚未化療 → L2 not_started(active_chemotherapy)"
+   ]
+  },
+  {
+   "suite": "test-c8-clinical-safety.js",
+   "id": "保留句/patient has not started chemo",
+   "was": "normalizeSafetyFlags 要含 active_chemotherapy",
+   "now": "L2、階段 not_started;不含 active_chemotherapy,改在醫師端提示",
+   "sol_clause": "Q2｜化療及放療已結束",
+   "reason_zh": "同上,英文寫法",
+   "replaced_by": [
+    "腫瘤治療階段/patient has not started chemo → L2 not_started(active_chemotherapy)"
+   ]
+  },
+  {
+   "suite": "test-c8-clinical-safety.js",
+   "id": "保留句/pain radiates to arm; hx radiation therapy",
+   "was": "normalizeSafetyFlags 要含 active_radiation",
+   "now": "L2、階段 post_treatment;不含 active_radiation,改在醫師端提示",
+   "sol_clause": "Q2｜化療及放療已結束",
+   "reason_zh": "「hx radiation therapy」是治療史,不是治療中",
+   "replaced_by": [
+    "腫瘤治療階段/hx radiation therapy → L2 post_treatment(active_radiation)"
+   ]
+  },
+  {
+   "suite": "test-c8-clinical-safety.js",
+   "id": "別人的、同字不同義/電療",
+   "was": "normalizeSafetyFlags 要含 active_radiation",
+   "now": "L2、階段 uncertain;不含 active_radiation。衛教那段仍列出(未勾),標「待確認」",
+   "sol_clause": "Q2｜化療及放療已結束",
+   "reason_zh": "「電療」可能是復健電刺激,也可能是放療;屬於第 3 種「狀態不明,需要確認」",
+   "replaced_by": [
+    "腫瘤治療階段/電療 → L2 uncertain(active_radiation)",
+    "紙本/化療狀態不明 → 列出未勾/不印"
+   ]
+  },
+  {
+   "suite": "test-avs-checkout.js",
+   "id": "「no longer on chemo」仍要提醒 active_chemotherapy",
+   "was": "normalizeSafetyFlags 要含 active_chemotherapy",
+   "now": "L2、階段 post_treatment;不含 active_chemotherapy,改在醫師端提示",
+   "sol_clause": "Q2｜化療及放療已結束",
+   "reason_zh": "SOL 點名這一句:應觸發治療後狀態或醫師確認,而不是標示正在化療",
+   "replaced_by": [
+    "SOL 必要案例/no longer on chemo → L2 post_treatment(active_chemotherapy)",
+    "紙本/no longer on chemo → 沒列/不印"
+   ]
+  }
+ ],
+ "c7_suite_files": [
+  "scripts/lib/load-knowledge.js",
+  "data/config/clinic_profile.json"
+ ]
+}

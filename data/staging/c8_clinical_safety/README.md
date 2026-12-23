@@ -21,7 +21,90 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 
 這支測試**沒有接進 CI**:接了 main 會立刻變紅。修正落地的同一個 commit 再接。
 
-## Before / After
+## Rev 2(SOL 2026-12-23 裁定後)
+
+SOL 審的是 `3ef84809`,裁定 APPROVED FOR STAGING REVISION ONLY。Rev 2 取代 `avs_c8_on_c7.patch`(留著供比對,原 181 條與 baseline 一字未改)。
+
+| 檔案 | 內容 |
+|---|---|
+| `avs_c8_rev2.patch` | `js/avs.js`:L1/L2/L0 狀態層、共用藥名對照 `AcuTingDrugAlias`、用藥帳連動、腫瘤治療階段、Q5 提示。套在 main 上 |
+| `checkout_c8_rev2_ui.patch` | `app.js`:結帳畫面的「安全確認(僅醫師端)」區、定稿前提示。**兩份要一起落地**,只套引擎的話醫師看不到要確認的項目 |
+| `scripts/test-c8-rev2-safety.js` | Rev 2 測試 213 條,並重跑原 181 條與 C7 的 169 條 |
+| `rev2_contract.json` | 版本化契約:SOL Q2 改變了哪 7 條舊測試的預期,逐條寫原因與取代它的新測試 |
+| `rev2_expected.json`、`rev2_heldout.json` | 結果紀錄;引擎定稿後才寫的 141 句 |
+
+```
+node scripts/test-c8-rev2-safety.js        # 213/213,且結果跟紀錄一致 → PASS
+node scripts/test-c8-clinical-safety.js --matrix   # 原 181 條的三個版本沒變 → PASS
+```
+
+### 四項統計(同一套 147 條虛構案例)
+
+| | C7 落地前 | 現在的 main | Rev 1 | Rev 2 |
+|---|---|---|---|---|
+| false negative(該提醒卻安靜) | 40 | 51 | 42 | 0 |
+| false positive(不該提醒卻提醒) | 19 | 9 | 6 | 0 |
+| incorrect active(錯標成使用中) | 84 | 63 | 30 | 0 |
+| review required(要醫師確認) | 0 | 0 | 39 | 81 |
+
+案例與引擎是同一個人寫的,0 會偏樂觀。引擎定稿後才寫、先標答案再量的句子:
+
+| Rev 2 | 句數 | 漏報 | 誤報 | 錯標成使用中 | 給得太低(L1 只給 L2) |
+|---|---|---|---|---|---|
+| round1 第一次量 | 77 | 0 | 5 | 5 | 2 |
+| round2(round1 修完後寫,沒再為它調) | 64 | 0 | 0 | 3 | 0 |
+
+round2 的 3 句:「father and patient both on warfarin」「下個月要開始吃抗凝血藥」、用藥帳名稱寫「warfarin (stopped?)」但狀態選使用中。三句都是多提醒,沒有少提醒。
+
+### 5 → 38 重算
+
+落地前漏 5 條;C7 修好 4 條、留下 1 條(`safety.no_anticoagulant`)、新增 37 條,共 38 條。Rev 2:38 條裡 37 條恢復提醒;
+「尚未化療」依 SOL Q2 不再算治療中,改成醫師端確認。原 181 條現在是 175 條通過,差的 6 條全部在契約裡;C7 的 169 條差 1 條(「no longer on chemo」),也在契約裡。
+
+### 醫師端 vs 病人紙本(節錄,全表由測試印出)
+
+| 病歷寫法 | 醫師端 | main 紙本 | Rev 2 紙本 |
+|---|---|---|---|
+| 用藥帳 warfarin 使用中、aspirin 需要時用 | 使用中 | 不印 | 抗凝血段預設勾選 |
+| 用藥帳 warfarin 已停或狀態不明 | 要確認 | 不印 | 列出、不勾 |
+| 旗標寫沒有、用藥帳使用中 | 資料矛盾 | 不印 | 預設勾選 |
+| not taking warfarin as prescribed | 要確認 | 不印 | 預設勾選 |
+| 只有 aspirin 過敏 | 過敏(獨立一行) | 不印 | 不印 |
+| 病人的媽媽吃 warfarin | 不提醒 | **會印** | 不印 |
+| no longer on chemo | 要確認(已結束) | 列出、不勾 | 不列 |
+
+醫師端文字只在畫面上現算,不存進草稿、定稿或病人文件。沒有停藥、改藥、調劑量或禁止治療的字句。沒有新增病人衛教文字。
+
+### 藥名來源
+
+`LIBRARY_DRUGS` 是 `data/pharmacology/drugs.json` 的鏡像,有測試比對,藥物庫改了而這裡沒改就會紅。藥物庫這 10 筆仍是 `review_status: draft`。
+英文通用名與 9 個商品名用 NLM RxNorm(07-Dec-2026 版)核對。**沒有新增藥物卡**。
+
+| 候選詞 | 對到 | 地區 | 來源 | 查證 |
+|---|---|---|---|---|
+| edoxaban | 抗凝血(庫裡沒有這張卡) | US/TW | RxNorm、ATC B01AF | 有 |
+| 可邁丁 | warfarin | TW | [衛福部](https://www.mohw.gov.tw/cp-16-25438-1.html)(舊新聞稿,許可證現況未查) | 有 |
+| 華法林 | warfarin | HK/CN | [香港醫院管理局](https://www.ha.org.hk/hadf/Content/uploads/docs/eGOLcFArB5505364.pdf) | 有 |
+| 保栓通 | clopidogrel | TW | [臺北市立聯合醫院](https://www-ws.gov.taipei/001/Upload/446/relfile/22055/9101903/73e8ea80-d83d-47cd-9936-6f46b07a0886.pdf) | 有 |
+| 可保栓通(SOL 沒列) | clopidogrel + aspirin 複方 | TW | [臺北市立聯合醫院](https://www-ws.gov.taipei/001/Upload/446/relfile/40522/7414976/f27225aa-530c-485f-b93c-c2c56befc4cd.pdf) | 有;不加會被讀成保栓通而漏掉 aspirin |
+| blood thinner(s) | 兩類都可能,不指定藥物 | US | [MedlinePlus](https://medlineplus.gov/bloodthinners.html) | 有 |
+| 阿司匹林 | aspirin | CN | 只有 Wikidata 標籤 | **沒有官方來源** |
+| 薄血藥 | 兩類都可能,不指定藥物 | HK | 口語 | **沒有官方來源** |
+
+還不認得:ASA、LMWH、DOAC、NOAC、阿士匹靈(香港寫法)。
+
+### Q5 診斷(只提示,沒有改列印)
+
+草稿有勾「中藥注意事項」、但沒有任何用藥列時,紙本不會印那幾句。Rev 2 在畫面上列出是哪幾句,定稿前再問一次。舊定稿的內容與重印結果逐字不變,有測試。
+
+### 順帶量到、這次沒動
+
+- **命令列產生器** `scripts/generate-avs.js` 不理會「預設不勾」:虛構的「化療中」病例跑一次,main 與 Rev 2 都會直接印出腫瘤治療段。
+- **診前單** `js/preshift.js` 另有一份抗凝血字典:英文名 7/10、中文名 0/10、商品名 5/9,候選詞 5/12。用藥帳裡選了藥物卡的,診前單另外靠卡片的 `bleeding_risk` 判斷(讀程式碼得知,沒有實測)。
+- 病人只有西藥、沒有中藥時,「請依本次提供的方式使用中藥或營養品」仍會預設勾選並印出:引擎把任何使用中的藥都算成「有中藥」。
+- 病例的「目前用藥」自由文字欄引擎沒有讀。
+
+## Rev 1 紀錄:Before / After
 
 | | C7 落地前的 main `cc267d8e` | C7 兩條都套上 | C7 + C8 提案 |
 |---|---|---|---|
@@ -79,12 +162,14 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 | 誰 | 問題 | 現況 |
 |---|---|---|
 | Ting | C7 的 `c7-avs-safety` 要不要等 C8 patch 一起落地 | **已裁定:C7 先單獨落地**(2026-12-23) |
-| Ting | 短代號改成「獨立成詞才擋」、顯示代號列入禁印 | 提案已含 |
-| SOL Q1 | 哪些狀態可以不提醒(提案:只有 absent / allergy / unrelated;historical、resolved、other_person 等照樣提醒) | 提案已含 |
-| SOL Q2 | 化療、放療已結束,還要不要列出「腫瘤治療中」(預設不勾)。`js/avs.js` 檔頭 §6.2 寫只有進行中才算,C7 測試要求「no longer on chemo」仍要列 | 提案照 C7,仍列出 |
-| SOL Q3 | 藥名詞彙。`data/pharmacology/drugs.json` 有 10 種抗凝血/抗血小板藥,引擎認得英文名 8/10(缺 enoxaparin、prasugrel)、**中文名 0/10**、商品名 4/9(缺 Jantoven、Lovenox、Pradaxa、Effient、Brilinta)。庫裡沒有、也不認得的:edoxaban、可邁丁、保栓通、blood thinner、薄血藥 | 沒加,要核准詞彙 |
-| SOL Q4 | 用藥帳有 warfarin(current/prn),抗凝血提醒不會出現;引擎只讀安全旗標欄。要接的話可用藥物庫的 `drugclass_id` 判斷 | 沒改,屬新規則 |
-| Ting | 沒有用藥列時,勾選的「中藥注意事項」不會印給病人,也沒有警告 | 沒改:會動到舊定稿的重印內容 |
+| Ting | 短代號改成「獨立成詞才擋」、顯示代號列入禁印 | **待裁**;提案與 Rev 2 已含 |
+| SOL Q1 | 哪些狀態可以不提醒(提案:只有 absent / allergy / unrelated;historical、resolved、other_person 等照樣提醒) | **已裁**:三層 L1/L2/L0,見 Rev 2 |
+| SOL Q2 | 化療、放療已結束,還要不要列出「腫瘤治療中」(預設不勾)。`js/avs.js` 檔頭 §6.2 寫只有進行中才算,C7 測試要求「no longer on chemo」仍要列 | **已裁**:分成治療中、已結束、狀態不明,見 Rev 2 |
+| SOL Q3 | 藥名詞彙。`data/pharmacology/drugs.json` 有 10 種抗凝血/抗血小板藥,引擎認得英文名 8/10(缺 enoxaparin、prasugrel)、**中文名 0/10**、商品名 4/9(缺 Jantoven、Lovenox、Pradaxa、Effient、Brilinta)。庫裡沒有、也不認得的:edoxaban、可邁丁、保栓通、blood thinner、薄血藥 | **已裁**:准擴充,見 Rev 2 |
+| SOL Q4 | 用藥帳有 warfarin(current/prn),抗凝血提醒不會出現;引擎只讀安全旗標欄。要接的話可用藥物庫的 `drugclass_id` 判斷 | **已裁**:P0,見 Rev 2 |
+| Ting | 沒有用藥列時,勾選的「中藥注意事項」不會印給病人 | **待裁**;Rev 2 只加提示,沒改列印 |
+| Ting | 「要確認」的抗凝血寫法(例如 not taking warfarin as prescribed),病人紙本那段要不要預設勾選 | **待裁**;Rev 2 維持勾選,醫師可取消 |
+| Ting | 診前單要不要改用同一份藥名對照;命令列產生器要不要照「預設不勾」 | **待裁**;沒改 |
 
 ## 剩餘風險
 
