@@ -8,15 +8,14 @@
  *   F1 張數、紅旗句數大於 0(抓到 0 = 測試失明,算失敗)   F2 每一條紅旗的完整句子都在畫面上
  *   F3 沒有 [object Object] / undefined                    F4 有急迫等級的都印得出標籤,不是裸 enum
  *   F5 沒有紅旗的卡才掛標記,有紅旗的不掛                  F6 正文與滑過去的提示都沒有檔案路徑、記錄 id
- *   F7 寫「119」的卡只准變少(使用者在美國;2026-12-23 有 15 張等 Ting 核准改字)
- * 負控在最後:拿掉渲染、弄壞物件形狀、拿掉標籤查表、拿掉來源改寫,每一種都要被抓到。
+ *   F7 沒有一條寫「119」(使用者在美國,要打 911;原有 15 張,Ting 2026-12-23 核准改字)
+ * 負控在最後:拿掉渲染、弄壞物件形狀、拿掉標籤查表、拿掉來源改寫、把 911 換回 119,每一種都要被抓到。
  *
  * 用法:node scripts/test-tdis-red-flag-render.js */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const MODES = ["bilingual", "english"];
-const PENDING_119 = 15;   // 核准改字並套用之後改成 0
 
 const K = require("./lib/load-knowledge.js").loadKnowledge();
 if (!K) { console.error("FAIL 知識分片載入失敗 —— 先跑 node scripts/build-data.js"); process.exit(1); }
@@ -117,8 +116,9 @@ ok(!bad.F3.length, `F3 沒有 [object Object] / undefined,出現 ${bad.F3.length
 ok(seen.tiers > 0 && !bad.F4.length, `F4 有急迫等級的 ${seen.tiers / 2} 條都印得出標籤,漏 ${bad.F4.length}${few(bad.F4)}`);
 ok(none.length > 0 && !bad.F5.length, `F5 沒有紅旗的 ${none.length} 張(${none.map((r) => r.id).join(" ")})掛「無安全警訊」標記,其他卡不掛,不符 ${bad.F5.length}${few(bad.F5)}`);
 ok(seen.reworded > 0 && !bad.F6.length, `F6 卡上(含提示)沒有檔案路徑與記錄 id;來源是內部紀錄的 ${seen.reworded / 2} 條改印那張卡的病名,漏 ${bad.F6.length}${few(bad.F6)}`);
-const n119 = records.filter((r) => MODES.some((m) => flagsOf(r, m).some((v) => sentences(v).some((s) => /(?<!\d)119(?!\d)/.test(s))))).map((r) => r.id);
-ok(n119.length <= PENDING_119, `F7 紅旗寫「119」的 ${n119.length} 張,上限 ${PENDING_119}(美國要打 911;等 Ting 核准改字,歸零才能上線)`);
+const telling = (list, n) => list.filter((r) => MODES.some((m) => flagsOf(r, m).some((v) => sentences(v).some((s) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(s))))).map((r) => r.id);
+const n119 = telling(records, 119), n911 = telling(records, 911);
+ok(n911.length > 0 && !n119.length, `F7 紅旗寫「911」的 ${n911.length} 張,寫「119」的 ${n119.length} 張(美國要打 911,一張都不准有)${few(n119)}`);
 
 // ---- 負控:每一種都要真的改到程式,而且數字要對得上 ----
 const broken = (from, to) => { const out = SRC.replace(from, to); if (out === SRC) throw new Error(`負控沒有改到程式,測試無效:${from}`); return audit(out).bad; };
@@ -131,5 +131,7 @@ const N3 = broken("const tier = aligned && f.tier ? f.tier : u;", "const tier = 
 ok(registryStyle > 0 && N3.F4.length === registryStyle * 2, `負控:不認 *_referral 這套詞彙,${registryStyle} 條 × 2 少掉標籤(抓到 ${N3.F4.length})`);
 const N4 = broken("if (!/\\bdata\\/[a-z_]+\\//.test(s)) return v;", "return v;");
 ok(N4.F6.length === seen.reworded, `負控:不改寫來源,${seen.reworded / 2} 條 × 2 的提示漏出路徑與 id(抓到 ${N4.F6.length})`);
+const N5 = telling(JSON.parse(JSON.stringify(records).replace(/(?<!\d)911(?!\d)/g, "119")), 119);
+ok(N5.length === n911.length, `負控:把 911 換回 119,${n911.length} 張全部抓到(抓到 ${N5.length})`);
 
 console.log(fail ? `FAIL test-tdis-red-flag-render: ${fail}` : "PASS test-tdis-red-flag-render"); process.exit(fail ? 1 : 0);
