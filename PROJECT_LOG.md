@@ -1,3 +1,9 @@
+# 2026-12-23 — C10 學習中心入口(Claude;Ting「改指學習中心」)
+
+- 分支 claude/study-hub-entry-20261223(`82cb3d09`):C5 + main `db27c59a` + `index.html` 一個連結。沒有併 main、沒有部署。
+- 重現:`node scripts/uat-release-readiness.js <工作樹>`「PASS 44 · FAIL 0 · INFO 3」。取代下一筆的 36/1/3。
+- 下一步:Codex 照 [交付清單](docs/RELEASE_READINESS_C10_2026-12-23.md) 併進 PR #140。
+
 # 2026-12-23 — C10 上線準備:PR #140 唯讀驗收(Claude)
 
 - 分支 claude/c10-release-readiness-20261223。新增 2 支驗收腳本與一頁交付清單;正式資料、畫面、病例 0 筆變動,沒有併 main。

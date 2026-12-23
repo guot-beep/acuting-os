@@ -1,6 +1,7 @@
 // 學習中心與診前閱讀的十項上線驗收(C10,2026-12-23)。只用虛構資料、只連自己開的本機站,不碰 D1。
 // 期望值從正本 JSON 算,不拿畫面自己的數字當答案。沒接進 CI:repo 沒有 playwright 依賴。
 // 用法:PLAYWRIGHT_DIR=... node scripts/uat-release-readiness.js <要驗的工作樹> [截圖資料夾]
+// 只跑幾項:UAT_ONLY=1,8。一次只跑一份:兩份同時跑會吃光 16 GB 記憶體(12/23 發生過)。
 "use strict";
 const fs = require("fs"), path = require("path"), http = require("http");
 let pw;
@@ -30,9 +31,16 @@ const rd=f=>JSON.parse(fs.readFileSync(path.join(root,f),"utf8"));
   const han=/[\u3400-\u9fff]/;
   const T={
   async t1(){const p=await open("#ws/home");const n=await p.locator('a[href="#ws/study"]').count();
-    const learn=await p.locator('.workspace-shortcuts a',{hasText:/^學習$/}).getAttribute("href");
-    rec(1,n>=1,`連到 #ws/study 的連結 ${n} 個;頂部「學習」指向 ${learn}`);
-    await p.evaluate(()=>location.hash="ws/study");await ws(p,"study");rec(1,await p.locator("#studyBody .study-lab").isVisible(),"直接輸入 #ws/study 可開學習中心");
+    const top=p.locator(".workspace-shortcuts a",{hasText:/^學習$/}),side=p.locator('.workspace-nav a[data-ws="learn"]');
+    rec(1,n===1,`連到 #ws/study 的連結 ${n} 個(唯一入口);頂部「學習」指向 ${await top.getAttribute("href")},側選單「學習佇列」指向 ${await side.getAttribute("href")}`);
+    const lit=q=>p.evaluate(q=>{const g=e=>getComputedStyle(e).backgroundColor,e=document.querySelector(q);return e?g(e)!==g(document.querySelector('.workspace-shortcuts a[href="#ws/acu"]')):null;},q);
+    for(const [w,h] of [[1280,900],[375,812]])for(const m of ["bilingual","english"]){const t=await open("#ws/home",{width:w,height:h});await mode(t,m);const l=t.locator(".workspace-shortcuts a",{hasText:m==="english"?/^Learning$/:/^學習$/});
+      let ok=await l.isVisible();if(ok){await l.click();ok=await ws(t,"study").then(()=>t.locator("#studyBody .study-lab").isVisible(),()=>false);}
+      rec(1,ok&&!t.errs.length,`${w}px ${m}:點頂部「${m==="english"?"Learning":"學習"}」到學習中心,頁面錯誤 ${t.errs.length}`);}
+    await p.evaluate(()=>location.hash="ws/study");await ws(p,"study");await p.mouse.move(640,600);rec(1,await p.locator("#studyBody .study-lab").isVisible()&&await lit('.workspace-shortcuts a[href="#ws/study"]')===true,"在學習中心時頂部「學習」有標示目前位置");
+    await p.goBack();await ws(p,"home");rec(1,await lit('.workspace-shortcuts a[href="#ws/study"]')===false,"返回今日後標示消失");
+    await p.evaluate(()=>location.hash="ws/study");await ws(p,"study");const q=p.locator('section[data-workspace="study"] a[href="#ws/learn"]').first();await q.click();rec(1,await ws(p,"learn").then(()=>p.locator("#learnApp").isVisible(),()=>false),"從學習中心可到學習佇列");
+    await p.evaluate(()=>location.hash="ws/home");await ws(p,"home");await p.locator("#fabMenu").click();await side.click({timeout:5000});rec(1,await ws(p,"learn").then(()=>p.locator("#learnApp").isVisible(),()=>false),"按 ☰ 打開側選單、點「學習佇列」仍到學習佇列");
     const p2=await open("#ws/learn",undefined,"?preview=study");rec(1,await p2.locator("#learnApp").isVisible()&&!await p2.locator("#studyBody").isVisible(),"舊的 ?preview=study 不再開第二個學習入口");},
   async t2(){const p=await open("#ws/study");await ws(p,"study");const tx=await p.locator("#studyBody").innerText();const links=await p.locator('#studyBody a[href^="https://boardprep"]').evaluateAll(a=>a.map(x=>x.innerText.replace(/\s+/g," ").trim()+" => "+x.getAttribute("href")));
     rec(2,/CH Appendix A/.test(tx)&&/校內課程與考試/.test(tx),"國考附錄與校內課程分成兩區");rec(2,null,"外連 "+links.join(" ; "));
@@ -64,14 +72,14 @@ const rd=f=>JSON.parse(fs.readFileSync(path.join(root,f),"utf8"));
       await p.locator('#studyBody [data-go="browse"]').first().click();const t2=(await p.locator("#studyBody").innerText()).split("\n").filter(x=>han.test(x));rec(7,!t2.length,`Public EN 檢查清單含中文的行 ${t2.length}`);
       await p.reload();rec(7,(await p.evaluate(()=>document.body.dataset.contentMode))==="english","重新整理後保留英文模式");await mode(p,"bilingual");rec(7,han.test(await p.locator("#studyBody").innerText()),"切回中英模式有中文");},
   async t8(){for(const [w,h] of [[375,812],[768,1024],[1280,900]]){const p=await open("#ws/study",{width:w,height:h});await ws(p,"study");const o=await p.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,small:[...document.querySelectorAll("#studyBody button,#studyBody a")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().height<40).length}));rec(8,o.x<=1,`${w}px 學習中心橫向溢出 ${Math.max(0,o.x)}px;高度不到 40px 的按鈕 ${o.small} 個`);if(shots)await p.screenshot({path:path.join(shots,`study-${w}.png`)});}},
-  async t9(){const p=await open("#ws/acu");for(const m of ["bilingual","english"]){await mode(p,m);const r=await p.evaluate(()=>{const o={};for(const c of ["SI14","GB22","GB23","CV16","BL10","GV1"]){const x=points.find(q=>q.code===c);renderDetail(x);const t=detailCard.textContent;o[c]={conflict:needlingDepthConflict(x)||"",perp:(t.match(/直刺\s*\d[^。;]{0,12}|perpendicular[^.;]{0,30}/gi)||[]).slice(0,2)};}
+  async t9(){const p=await open("#ws/acu");for(const m of ["bilingual","english"]){await mode(p,m);const r=await p.evaluate(()=>{const o={};for(const c of ["SI14","GB22","GB23","CV16","BL10","GV1","CV14"]){const x=points.find(q=>q.code===c);renderDetail(x);const t=detailCard.textContent;o[c]={conflict:needlingDepthConflict(x)||"",perp:(t.match(/直刺\s*\d[^。;]{0,12}|perpendicular[^.;]{0,30}/gi)||[]).slice(0,2)};}
         const d=points.filter(q=>[].concat(q.dangerLines||[]).length);let shown=0;for(const x of d){renderDetail(x);const t=detailCard.textContent.replace(/\s+/g," ");if([].concat(x.dangerLines).every(l=>t.includes(String(l).replace(/\s+/g," ").trim().slice(0,30))))shown++;}return {o,d:d.length,shown};});
-        rec(9,r.d>0&&r.shown===r.d,`${m}:逐穴危險句 ${r.shown}/${r.d} 穴印出`);rec(9,Object.values(r.o).every(v=>v.conflict),`${m}:6 穴針法矛盾守門 `+Object.entries(r.o).map(([c,v])=>c+"="+(v.conflict||"未攔")).join(" "));}
+        rec(9,r.d>0&&r.shown===r.d,`${m}:逐穴危險句 ${r.shown}/${r.d} 穴印出`);rec(9,Object.values(r.o).every(v=>v.conflict),`${m}:7 穴針法矛盾守門 `+Object.entries(r.o).map(([c,v])=>c+"="+(v.conflict||"未攔")).join(" "));}
       const p2=await open("#ws/condition");await p2.waitForFunction(()=>document.querySelectorAll("#conditionGrid article").length>100,null,{timeout:60000});const f=await p2.evaluate(()=>{const K=ACUTING_KNOWLEDGE.conditionCanon.records.filter(r=>(r.red_flags_zh||[]).length||(r.red_flag_record_ids||[]).length);const has=K.filter(r=>/red flag|紅旗/i.test(document.querySelector(`#conditionGrid [data-record-id="${r.id}"]`)?.textContent||""));return [has.length,K.length,document.getElementById("conditionGrid").textContent.includes("[object Object]")];});rec(9,f[0]===f[1]&&!f[2],`病症卡紅旗區 ${f[0]}/${f[1]} 張印出,[object Object] ${f[2]?"有":"無"}`);},
   async t10(){const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");const p=await open("#ws/cases",undefined,"?preview=education");const g=await p.evaluate(()=>Object.keys(window).filter(k=>/education/i.test(k)));const t=await p.evaluate(()=>document.body.textContent);
       rec(10,!/patient-education/.test(idx)&&!g.length&&!/Mode B|衛教選擇/.test(t),`R4 腳本未載入、全域物件 ${g.length}、?preview=education 無效果`);
       rec(10,/^## D41 .*PROPOSED/m.test(fs.readFileSync(path.join(root,"DECISIONS.md"),"utf8")),"DECISIONS D41 仍為 PROPOSED");}
   };
-  const q=Object.entries(T);
+  const only=(process.env.UAT_ONLY||"").split(",").filter(Boolean),q=Object.entries(T).filter(([n])=>!only.length||only.includes(n.slice(1)));
   await Promise.all([0,1,2,3].map(async()=>{while(q.length){const [n,f]=q.shift();try{await Promise.race([f(),new Promise((_,no)=>setTimeout(()=>no(Error("90s limit")),90000).unref())]);}catch(e){rec(+n.replace(/\D/g,""),false,"腳本中斷:"+String(e.message).split("\n")[0].slice(0,240));}}}));
   out.sort((a,b)=>a[0]-b[0]);for(const r of out)console.log(r.join("\t"));const bad=out.filter(r=>r[1]==="FAIL").length;console.log(`PASS ${out.filter(r=>r[1]==="PASS").length} · FAIL ${bad} · INFO ${out.filter(r=>r[1]==="INFO").length}`);await b.close();s.close();process.exit(bad?1:0);})();
