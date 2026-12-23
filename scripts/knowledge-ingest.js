@@ -38,10 +38,13 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { parsePath } = require("./apply-field-ledger.js");
 const K = require("./lib/knowledge-collections.js");
+const crypto = require("crypto");
+const { normalizeText, pairSignals } = require("./lib/bilingual-safety-lint.js");
 
 const REPO = path.resolve(__dirname, "..");
 const PATCH_CONTRACT = "acuting-knowledge-patch-v1";
-const APPROVAL_CONTRACT = "acuting-knowledge-approvals-v1";
+const APPROVAL_CONTRACT = "acuting-knowledge-approvals-v2";
+const APPROVAL_CONTRACT_V1 = "acuting-knowledge-approvals-v1"; // 舊檔沒有綁內容版本:讀得到,但不再授權新寫入
 const AUDIT_CONTRACT = "acuting-knowledge-ingest-audit-v1";
 const OPS = new Set(["fill", "deepen", "correct", "add_record", "add_relation", "source_update"]);
 const GATES = ["architecture", "ting", "sol", "clinical_safety"];
@@ -211,6 +214,22 @@ class Store {
     }
     return this._shapes.get(key);
   }
+  /** patch 基準版當時的值;讀不到(不是 repo、sha 不在)回 known:false,不猜。 */
+  baseValue(collection, id, steps, sha) {
+    const c = K.COLLECTIONS[collection];
+    if (!/^[0-9a-f]{7,40}$/.test(String(sha || ""))) return { known: false };
+    const key = `${sha}:${c.file}`;
+    if (!this._base) this._base = new Map();
+    if (!this._base.has(key)) {
+      let json = null;
+      try { json = JSON.parse(execFileSync("git", ["show", key], { cwd: this.root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] })); } catch { /* 讀不到 */ }
+      this._base.set(key, json);
+    }
+    const j = this._base.get(key);
+    if (!j) return { known: false };
+    const rec = (c.key ? j[c.key] : j).find((r) => r && (r.id === id || (r.id === undefined && r.code === id)));
+    return { known: true, value: rec ? getAt(rec, steps) : undefined };
+  }
   invalidate() { this._index = null; this._fields = null; this._shapes = null; }
   write() {
     const written = [];
@@ -230,21 +249,41 @@ class Store {
 
 // ---------------------------------------------------------------------------
 // 核准
+/** 一條 item 的內容版本:會影響「寫進去什麼」的欄位全算進去。patch 改一個字,舊核准就失效。 */
+function contentSha(item) {
+  const { op, record_id, collection, field, value, record, expect, reason, sources } = item;
+  return crypto.createHash("sha256").update(canon({ op, record_id, collection, field, value, record, expect, reason, sources })).digest("hex").slice(0, 16);
+}
+const HUMAN_GATES = ["ting", "sol", "clinical_safety"];
+/** 每個人審的閘門都要寫明誰、哪天、原話;沒寫就不算核准。 */
+function signoffProblems(a) {
+  const used = new Set(Object.values(a.approvals || {}).flatMap((x) => HUMAN_GATES.filter((g) => x && x[g] === "approved")));
+  return [...used].filter((g) => { const s = (a.signoffs || {})[g]; return !s || !s.by || !/^\d{4}-\d{2}-\d{2}$/.test(s.date || "") || !s.quote; });
+}
 function loadApprovals(file, patch) {
-  if (!file) return { byItem: {}, any: {} };
+  if (!file) return { byItem: {} };
   const a = JSON.parse(fs.readFileSync(file, "utf8"));
-  if (a.contract !== APPROVAL_CONTRACT) throw new Error(`approvals file must declare contract "${APPROVAL_CONTRACT}"`);
+  const v1 = a.contract === APPROVAL_CONTRACT_V1;
+  if (!v1 && a.contract !== APPROVAL_CONTRACT) throw new Error(`approvals file must declare contract "${APPROVAL_CONTRACT}"`);
   if (a.package_id !== patch.package_id || String(a.batch) !== String(patch.batch)) {
     throw new Error(`approvals are for ${a.package_id}/${a.batch}, patch is ${patch.package_id}/${patch.batch}`);
   }
+  const bad = v1 ? [] : signoffProblems(a);
+  if (bad.length) throw new Error(`signoffs 缺 ${bad.join(", ")}:每個人審的閘門都要寫 by / date / quote(原話)`);
   return { byItem: a.approvals || {} };
 }
-function gateState(approvals, itemId, gate) {
-  const own = (approvals.byItem[itemId] || {})[gate];
-  const all = (approvals.byItem["*"] || {})[gate];
-  if (own === "rejected" || all === "rejected") return "rejected";
-  if (own) return own;
-  return all || "pending";
+/**
+ * 核准綁在內容版本上:approvals[item_id].content_sha 要等於現在這條的 contentSha。
+ * "*" 只准用在架構閘門(以及退件);醫學與安全核准一定要逐條,不收整包萬用。
+ */
+function gateState(approvals, item, gate) {
+  const own = approvals.byItem[item.item_id] || {};
+  const all = approvals.byItem["*"] || {};
+  if (own[gate] === "rejected" || all[gate] === "rejected") return "rejected";
+  if (own[gate] === "approved") return !own.content_sha && gate === "architecture" ? "approved" : own.content_sha === contentSha(item) ? "approved" : own.content_sha ? "stale" : "unbound";
+  if (own[gate]) return own[gate];
+  if (all[gate] === "approved") return gate === "architecture" ? "approved" : "unbound";
+  return all[gate] || "pending";
 }
 
 // ---------------------------------------------------------------------------
@@ -263,16 +302,34 @@ function proseOf(item) {
   return item.op === "source_update" || NOT_PROSE_RE.test(item.field || "") ? [] : strings(item.value);
 }
 
-function riskOf(item, collection) {
-  if (K.SAFETY_COLLECTIONS.has(collection)) return "high";
-  if (proseOf(item).some((s) => K.SAFETY_TEXT_RE.test(s))) return "high";
-  if (item.op === "add_record") {
-    return Object.keys(item.record || {}).some((k) => K.SAFETY_FIELD_RE.test(k) && !isEmpty(item.record[k])) ? "high" : "low";
-  }
-  if (K.SAFETY_FIELD_RE.test(item.field || "")) return "high";
-  // 欄位名普通、裡面卻有安全鍵(acupuncture_scope.precautions)也算
-  const entries = (Array.isArray(item.value) ? item.value : [item.value]).filter((v) => v && typeof v === "object");
-  return entries.some((v) => Object.keys(v).some((k) => K.SAFETY_FIELD_RE.test(k) || K.SAFETY_SUBKEY_RE.test(k))) ? "high" : "low";
+const hasSafetyText = (v) => strings(v).some((s) => K.SAFETY_TEXT_RE.test(normalizeText(s)));
+/** 任何深度的安全鍵都算:{detail:{max_dose_mg:400}} 是數字、不是字串,正文比對看不到它。 */
+function hasSafetyKey(v) {
+  if (Array.isArray(v)) return v.some(hasSafetyKey);
+  if (!v || typeof v !== "object") return false;
+  return Object.entries(v).some(([k, x]) => !isEmpty(x) && !NOT_PROSE_RE.test(k) && (K.SAFETY_FIELD_RE.test(k) || K.SAFETY_SUBKEY_RE.test(k) || hasSafetyKey(x)));
+}
+/** 高風險的理由(空陣列 = 低風險)。before = 正式庫現值:刪掉安全句跟寫進安全句一樣要審。 */
+function riskReasons(item, collection, before) {
+  const out = [];
+  if (K.SAFETY_COLLECTIONS.has(collection)) out.push("safety_collection");
+  if (hasSafetyText(proseOf(item))) out.push("safety_text");
+  if (item.op === "add_record") { if (hasSafetyKey(item.record)) out.push("safety_key"); return out; }
+  if (K.SAFETY_FIELD_RE.test(item.field || "")) out.push("safety_field");
+  if (hasSafetyKey(item.value)) out.push("safety_key");
+  if (!NOT_PROSE_RE.test(item.field || "") && (item.op === "correct" || item.op === "deepen") && !isEmpty(before) && (hasSafetyText(before) || hasSafetyKey(before))) out.push("replaces_safety_text");
+  return out;
+}
+
+/** 只驗得出「這不可能是一個真的編號」;編號真的存在、內容真的支持,仍要人查。 */
+function sourceIdProblem(type, s) {
+  const id = String(s.id || "").trim();
+  if (!id) return null;
+  if (type === "pubmed" && !/^(?:PMID:?\s*)?\d{1,8}$/i.test(id)) return id;
+  if (type === "pmc" && !/^PMC\d+$/i.test(id)) return id;
+  if (type === "dailymed" && !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) return id;
+  if (type === "doi" && !/^(?:https?:\/\/doi\.org\/)?10\.\d{4,9}\/\S+$/i.test(id)) return id;
+  return null;
 }
 
 function checkSources(item, risk, reasons) {
@@ -282,6 +339,8 @@ function checkSources(item, risk, reasons) {
     const type = String((s && s.type) || "").toLowerCase();
     if (!type || (!s.id && !s.url && !s.locator)) { reasons.push("source_incomplete: 來源要有 type 與 id/url/locator"); return; }
     if (K.FORBIDDEN_SOURCE_TYPES.has(type)) { reasons.push(`source_is_ai: "${type}" 不是來源`); return; }
+    const badId = sourceIdProblem(type, s);
+    if (badId) { reasons.push(`source_id_malformed: ${type} "${badId}"`); return; }
   }
   if (risk === "high" && !srcs.some((s) => K.NAMED_SOURCE_TYPES.has(String(s.type).toLowerCase()))) {
     reasons.push("safety_needs_named_source: 安全欄位要 PubMed/DailyMed/藥典/教材頁碼這類具名來源");
@@ -314,6 +373,13 @@ const siblingKey = (field, rec, pend = {}) => {
   if (field === "actions_en" && !has(normal) && has("functions_zh")) return "functions_zh";
   if (!bare) return normal;
   return !has(normal) && has(bare) ? bare : normal;
+};
+/** 配對欄(含沒有 _zh 尾碼的穴位欄、functions_zh ↔ actions_en),在同一包裡找對側用。 */
+const matesOf = (field) => {
+  const f = field || "", out = [siblingOf(f), BARE_ZH_SIDE[f], ...Object.keys(BARE_ZH_SIDE).filter((k) => BARE_ZH_SIDE[k] === f)];
+  if (f === "functions_zh") out.push("actions_en");
+  if (f === "actions_en") out.push("functions_zh");
+  return [...new Set(out.filter(Boolean))];
 };
 const siblingOf = (field) => (/_en$/.test(field) ? field.replace(/_en$/, "_zh") : /_zh$/.test(field) ? field.replace(/_zh$/, "_en") : null);
 
@@ -378,12 +444,27 @@ function judge(store, patch, item, approvals, pendingByRecord) {
   r.collection = collection;
   if (!collection || !K.COLLECTIONS[collection]) { reasons.push(`unknown_collection: ${item.record_id} 對不到任何正式集合(新領域要先定契約)`); return { ...r, status: "blocked", reasons }; }
   if (!store.records(collection)) { reasons.push(`collection_file_missing: ${K.COLLECTIONS[collection].file}`); return { ...r, status: "blocked", reasons }; }
-  let risk = riskOf(item, collection);
-  // 雙語一對一起審:中文寫「急診」、英文寫 "ER",不能只有一側送 SOL
-  const mate = siblingOf(item.field || "") || Object.keys(BARE_ZH_SIDE).find((k) => BARE_ZH_SIDE[k] === item.field) || BARE_ZH_SIDE[item.field];
-  const mateVal = mate && (pendingByRecord.get(item.record_id) || {})[mate];
-  if (risk === "low" && mateVal && riskOf({ op: item.op, field: mate, value: mateVal }, collection) === "high") risk = "high";
-  r.risk = risk;
+  const onFile = item.op === "add_record" ? null : store.find(collection, item.record_id);
+  const at = (f) => { try { return onFile ? getAt(onFile, parsePath(f)) : undefined; } catch { return undefined; } };
+  const why = riskReasons(item, collection, at(item.field));
+  // 雙語一對一起審:中文寫「急診」、英文寫 "ER",不能只有一側送 SOL。對側不在這一包就看正式庫現值。
+  for (const mate of item.op === "source_update" ? [] : matesOf(item.field)) {
+    const inPatch = (pendingByRecord.get(item.record_id) || {})[mate];
+    const mateVal = inPatch !== undefined ? inPatch : at(mate);
+    if (isEmpty(mateVal)) continue;
+    if (!why.length && riskReasons({ op: item.op, field: mate, value: mateVal }, collection, at(mate)).length) why.push("mate_is_safety");
+    if (!Array.isArray(item.value) || item.op !== "add_relation") {
+      const isEn = /_en$/.test(item.field) || !!BARE_ZH_SIDE[item.field];
+      const sig = isEn ? pairSignals(mateVal, item.value) : pairSignals(item.value, mateVal);
+      if (sig.length) { r.review_signals = sig; why.push("bilingual_signal"); }
+    }
+  }
+  if (item.op === "add_record") for (const k of Object.keys(item.record || {})) if (/_zh$/.test(k)) {
+    const sig = pairSignals(item.record[k], item.record[siblingOf(k)]);
+    if (sig.length) { (r.review_signals = r.review_signals || []).push(...sig.map((x) => ({ field: k, ...x }))); if (!why.includes("bilingual_signal")) why.push("bilingual_signal"); }
+  }
+  const risk = why.length ? "high" : "low";
+  r.risk = risk; r.risk_reasons = why; r.content_sha = contentSha(item);
   const note = proseOf(item).map((s) => (s.match(K.INTERNAL_NOTE_RE) || [])[0]).find(Boolean);
   if (note) reasons.push(`internal_note_in_content: 「${note}」是開發註記,寫進 manifest,不印到卡片上`);
   const existing = store.find(collection, item.record_id);
@@ -446,6 +527,8 @@ function judge(store, patch, item, approvals, pendingByRecord) {
       }
       if (item.op === "add_relation" || item.op === "source_update") {
         const add = Array.isArray(item.value) ? item.value : [item.value];
+        if (item.op === "source_update" && !K.SOURCE_FIELD_RE.test(steps[0].key)) reasons.push(`op_field_mismatch: source_update 只能寫來源欄,不能寫 ${steps[0].key}(正文用 fill / deepen)`);
+        if (item.op === "add_relation" && !add.every((v) => K.looksLikeId(v))) reasons.push(`op_field_mismatch: add_relation 的值要全是 id;正文用 fill / deepen`);
         if (current !== undefined && current !== null && !Array.isArray(current)) reasons.push(`not_an_array: ${item.field} 現況不是陣列,不能用 ${item.op}`);
         else {
           const cur = current || [];
@@ -465,6 +548,11 @@ function judge(store, patch, item, approvals, pendingByRecord) {
             reasons.push("drops_items: deepen 後原有清單項目不見了(先搬再改)");
           }
           if (!item.reason) reasons.push("schema: deepen 要寫 reason");
+          if (item.expect === undefined) {
+            const b = store.baseValue(collection, item.record_id, steps, patch.base_main_sha);
+            if (!b.known) reasons.push("expect_missing: deepen 沒帶 expect,基準版也讀不到,無法證明不會蓋掉較新的內容");
+            else if (!same(b.value, current)) reasons.push(`conflict: ${item.field} 在基準 ${String(patch.base_main_sha).slice(0, 8)} 之後被改過,重新對帳`);
+          }
         }
         if (item.op === "correct") {
           if (item.expect === undefined) reasons.push("schema: correct 一定要帶 expect(寫明改的是哪個舊值)");
@@ -472,11 +560,23 @@ function judge(store, patch, item, approvals, pendingByRecord) {
         }
         checkRefs(store, item.value, reasons, item.record_id);
       }
-      if (steps.length === 1 && !isEmpty(after)) checkShape(store, collection, steps[0].key, after, reasons);
-      const sib = siblingKey(steps[0].key, existing, pend);
-      if (steps.length === 1 && sib) {
+      // 巢狀路徑(risk_factors_zh[2].factor)也要看「寫完之後整個欄位」合不合,不能因為路徑深就跳過
+      const topKey = steps[0].key;
+      let topAfter = after;
+      if (steps.length > 1) {
+        const box = { [topKey]: existing[topKey] === undefined ? undefined : JSON.parse(JSON.stringify(existing[topKey])) };
+        try {
+          const parent = getAt(box, steps.slice(0, -1)), last = steps[steps.length - 1];
+          if (last.index !== undefined && last.index > (Array.isArray(parent) ? parent.length : 0)) reasons.push(`path_gap: ${item.field} 跳過中間的位置,會留下空洞`);
+          else if (steps.slice(0, -1).some((s, i) => s.index !== undefined && getAt(box, steps.slice(0, i + 1)) === undefined)) reasons.push(`path_gap: ${item.field} 的上一層不存在`);
+          else { setAt(box, steps, after); topAfter = box[topKey]; }
+        } catch (e) { reasons.push(`schema: ${item.field} 寫不進去(${e.message})`); }
+      }
+      if (!isEmpty(topAfter) && !K.SOURCE_FIELD_RE.test(topKey)) checkShape(store, collection, topKey, topAfter, reasons);
+      const sib = siblingKey(topKey, existing, pend);
+      if (sib) {
         const sibVal = pend[sib] !== undefined ? pend[sib] : existing[sib];
-        for (const p of bilingualProblems(steps[0].key, after, sibVal)) reasons.push(p);
+        for (const p of bilingualProblems(topKey, topAfter, sibVal)) reasons.push(p);
       }
     }
   }
@@ -490,11 +590,11 @@ function judge(store, patch, item, approvals, pendingByRecord) {
   }
   if (reasons.length) return { ...r, status: "blocked", reasons };
   const need = requiredGates(item, risk);
-  const states = Object.fromEntries(need.map((g) => [g, gateState(approvals, item.item_id, g)]));
+  const states = Object.fromEntries(need.map((g) => [g, gateState(approvals, item, g)]));
   r.approvals = states;
   if (Object.values(states).includes("rejected")) return { ...r, status: "blocked", reasons: ["rejected_by_reviewer"] };
   const missing = need.filter((g) => states[g] !== "approved");
-  if (missing.length) return { ...r, status: "needs_approval", reasons: missing.map((g) => `awaiting_${g}`) };
+  if (missing.length) return { ...r, status: "needs_approval", reasons: missing.map((g) => (states[g] === "stale" || states[g] === "unbound" ? `approval_${states[g]}_${g}` : `awaiting_${g}`)) };
   return { ...r, status: "ready", reasons: [] };
 }
 
@@ -532,9 +632,8 @@ function evaluate(store, patch, approvals) {
   while (changed) {
     changed = false;
     patch.items.forEach((it, i) => {
-      const sib = it.field && siblingOf(it.field);
-      if (!sib || results[i].status !== "ready") return;
-      const j = byKey.get(`${it.record_id}::${sib}`);
+      if (!it.field || results[i].status !== "ready") return;
+      const j = matesOf(it.field).map((s) => byKey.get(`${it.record_id}::${s}`)).find((x) => x !== undefined);
       if (j === undefined) return;
       const st = results[j].status;
       if (st === "ready" || st === "already_applied") return;
@@ -584,11 +683,11 @@ function applyPatch(store, patch, approvals, opts = {}) {
     const f = store.load(c.file);
     if (it.op === "add_record") {
       (c.key ? f.json[c.key] : f.json).push(JSON.parse(JSON.stringify(it.record)));
-      entries.push({ item_id: it.item_id, op: it.op, file: c.file, record_id: it.record_id, path: null, before: null, after: it.record });
+      entries.push({ item_id: it.item_id, op: it.op, file: c.file, record_id: it.record_id, content_sha: contentSha(it), path: null, before: null, after: it.record });
     } else {
       const rec = store.find(again.collection, it.record_id);
       setAt(rec, parsePath(it.field), JSON.parse(JSON.stringify(again.after)));
-      entries.push({ item_id: it.item_id, op: it.op, file: c.file, record_id: it.record_id, path: it.field, before: again.before === undefined ? null : again.before, before_absent: again.before === undefined, after: again.after });
+      entries.push({ item_id: it.item_id, op: it.op, file: c.file, record_id: it.record_id, content_sha: contentSha(it), path: it.field, before: again.before === undefined ? null : again.before, before_absent: again.before === undefined, after: again.after });
     }
     f.dirty = true;
   }
@@ -833,4 +932,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { Store, evaluate, assumePatch, applyPatch, rollback, liftAdditive, liftDeltas,checkQueue, validatePatchShape, summarize, PATCH_CONTRACT, APPROVAL_CONTRACT, AUDIT_CONTRACT };
+module.exports = { contentSha, loadApprovals, Store, evaluate, assumePatch, applyPatch, rollback, liftAdditive, liftDeltas,checkQueue, validatePatchShape, summarize, PATCH_CONTRACT, APPROVAL_CONTRACT, AUDIT_CONTRACT };

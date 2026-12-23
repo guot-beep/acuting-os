@@ -84,8 +84,15 @@ const ENTRY_ENUMS = {
 };
 
 /** 欄位名普通、內文卻在下急症/禁忌/停藥指示:照安全層審,不能只等架構核准(P14 配穴理由寫「嚴禁局部進針」、P18 問診寫「撥打 911」)。 */
-const SAFETY_TEXT_RE = /\b(?:911|988)\b|急診|急症|急救|嚴禁|禁用|禁針|禁忌|忌用|停藥|黑框|防氣胸|立即(?:就醫|送醫|轉診|醫療|起針|導尿)|\b(?:emergenc(?:y|ies)|contraindicat\w*|boxed|black[- ]box|do not needle|never needle|stop taking|pneumothorax)\b/i;
+const SAFETY_TEXT_RE = new RegExp([
+  "\\b(?:911|988)\\b", "急診|急诊|急症|急救|救護車|救护车|嚴禁|严禁|禁用|禁針|禁针|禁忌|忌用|慎用|停藥|停药|停用|減藥|减药|黑框|氣胸|气胸|送醫|送医|休克|自殺|自杀|自傷|致命|危及生命",
+  "(?:立即|立刻|盡速|尽速|盡快|儘速|儘快)(?:就醫|就医|送|轉診|转诊|醫療|医疗|起針|導尿)", "抗凝|(?:不可|切勿|勿|避免|不宜)[^,,。;;]{0,6}(?:針|针|直刺|深刺|刺入)",
+  "\\b(?:emergenc(?:y|ies)|ambulance|contraindicat\\w*|boxed|black[- ]box|do not needle|never needle|avoid needling|stop taking|discontinu\\w*|withhold|pneumothorax|anticoagula\\w*|suicid\\w*|self-harm|anaphyla\\w*|life-threatening|fatal)\\b",
+  "\\bthe ER\\b", "\\bseek (?:immediate|urgent)", "\\d\\s*(?:mg|mcg|[µμ]g|毫克|微克)(?![a-z])", "\\d\\s*(?:cun\\b|寸)",
+].join("|"), "i");
+/** 只有這些欄位能用 source_update;別的欄位用它等於繞過 Ting 與安全核准把正文加進去。 */
+const SOURCE_FIELD_RE = /^(?:sources|field_sources|safety_review_sources|classical_refs|curriculum_refs)$/;
 /** 給開發者看的註記,不能印到卡片上。 */
-const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical/i;
+const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|\baligned to [a-z_]+(?:\[\d+\])?|clinical safety alignment \(\d+\)|listed on the canonical|verified consistent with|正典(?:英文|中文)卡片|\b[a-z]+_(?:zh|en)\[\d+\]/i;
 
-module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+module.exports = { SOURCE_FIELD_RE, ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
