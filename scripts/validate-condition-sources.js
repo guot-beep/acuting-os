@@ -158,6 +158,8 @@ global.window = {
   location: { hash: "" },
   localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} }
 };
+// index.html 在 knowledge.js 之前載入這支(標的查詢,2026-12-21);這裡也照樣先載。
+global.window.AcuTingDrugTargets = require("../js/drug-target-query.js");
 new Function("document", fs.readFileSync(path.join(ROOT, "js/knowledge.js"), "utf8"))(documentStub);
 
 // RETIRED (architecture call, not a fix-it-later skip): this block used to

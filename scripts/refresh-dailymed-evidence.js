@@ -10,6 +10,11 @@
  * 舊 entry 並列入 stderr 警告——絕不無資料就改寫證據。
  *
  * 用法:node scripts/refresh-dailymed-evidence.js [--dry-run]
+ *
+ *   node scripts/refresh-dailymed-evidence.js --package <drugs.patch.json> --out <dir>
+ *     還沒落庫的研究包:對每張新藥卡實抓 SPL 與 MedlinePlus 頁,產生候選證據檔
+ *     (dailymed_evidence.json / medlineplus_evidence.json)與 label_crosscheck.json。
+ *     **不寫正式證據檔**;落庫時才併進去。抓不到的列進 failed,不補假的。
  */
 "use strict";
 const fs = require("fs");
@@ -84,7 +89,83 @@ const today = (() => {
   return process.env.EVIDENCE_DATE || new Date().toISOString().slice(0, 10);
 })();
 
+/** SPL XML → 看得到的節 / 成分 / 版本。與下方正式更新用同一套節碼。 */
+function readSpl(xml) {
+  const found = new Set();
+  for (const tag of xml.matchAll(/<code\s+([^>]*)\/?>/g)) {
+    if (!/codeSystem="2\.16\.840\.1\.113883\.6\.1"/.test(tag[1])) continue;
+    const cm = tag[1].match(/\bcode="([\d-]+)"/);
+    if (cm && LOINC_TO_NAME[cm[1]]) found.add(LOINC_TO_NAME[cm[1]]);
+  }
+  if (detectUncodedBoxedWarning(xml)) found.add("BOXED_WARNING_UNCODED");
+  const ingredients = new Set();
+  for (const m of xml.matchAll(/<ingredient\s+classCode="ACTI[BMR]"[^>]*>([\s\S]*?)<\/ingredient>/g)) {
+    const n = m[1].match(/<ingredientSubstance>[\s\S]*?<name>\s*([^<]+?)\s*<\/name>/);
+    if (n) ingredients.add(n[1]);
+  }
+  const plain = (x) => (x || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const labeler = (xml.match(/<representedOrganization>[\s\S]*?<name>\s*([^<]+?)\s*<\/name>/) || [])[1] || null;
+  const eff = (xml.match(/<effectiveTime value="(\d{8})"/) || [])[1];
+  const ver = (xml.match(/<versionNumber value="(\d+)"/) || [])[1];
+  const mech = xml.match(/<code[^>]*code="43679-0"[^>]*\/?>[\s\S]{0,200}?<text>([\s\S]*?)<\/text>/);
+  return { sections: [...found].sort(), ingredients: [...ingredients], labeler, version: ver ? Number(ver) : null,
+    effective: eff ? `${eff.slice(0, 4)}-${eff.slice(4, 6)}-${eff.slice(6)}` : null, mechanism: mech ? plain(mech[1]).slice(0, 600) : null };
+}
+
+async function packageEvidence(patchFile, outDir) {
+  const recs = JSON.parse(fs.readFileSync(patchFile, "utf8")).items.map((i) => i.record).filter((r) => r && /^drug\./.test(r.id));
+  if (!recs.length) throw new Error("patch 裡沒有新藥卡");
+  const daily = [], medline = [], cross = [], failed = [];
+  const get = async (url) => {
+    for (let k = 0; ; k++) {
+      try { const r = await fetch(url, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.text(); }
+      catch (e) { if (k >= 2) throw e; await new Promise((ok) => setTimeout(ok, 1000 * (k + 1))); }
+    }
+  };
+  async function one(r) {
+    const base = `https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/${r.dailymed_setid}`;
+    try {
+      const s = readSpl(await get(base + ".xml"));
+      if (!s.sections.length || !s.ingredients.length) throw new Error("抽到 0 個節或 0 個成分");
+      daily.push({ drug_id: r.id, setid: r.dailymed_setid, title: r.dailymed_label_title || null, active_ingredient: s.ingredients.join("; "), labeler: s.labeler,
+        verified_sections: s.sections, source_endpoint: base + ".json", retrieved_date: today, metadata_endpoint: base + ".json", spl_xml_endpoint: base + ".xml", label_published_date: s.effective });
+      const labelBoxed = s.sections.some((x) => /^BOXED_WARNING/.test(x)), cardBoxed = !!(r.boxed_warning_en && r.boxed_warning_en.length);
+      cross.push({ drug_id: r.id, label_boxed_warning: labelBoxed, card_boxed_warning: cardBoxed, label_mechanism_excerpt: s.mechanism, label_version: s.version });
+    } catch (e) { failed.push({ drug_id: r.id, source: "dailymed", error: e.message }); }
+    if (r.medlineplus_url) {
+      try {
+        const html = await get(r.medlineplus_url);
+        const title = (html.match(/<title>\s*([^<]+?)\s*(?::\s*MedlinePlus[^<]*)?<\/title>/i) || [])[1] || "";
+        if (!title) throw new Error("沒有標題");
+        medline.push({ drug_id: r.id, name_en: r.name_en, medlineplus_url: r.medlineplus_url, live_title: title, mentions_drug: html.toLowerCase().includes(r.name_en.toLowerCase().split(/[\s/(-]/)[0]), checked_on: today });
+      } catch (e) { failed.push({ drug_id: r.id, source: "medlineplus", error: e.message }); }
+    }
+  }
+  // MedlinePlus 字母索引頁:正式閘門要求「這個網址是在索引頁上查到的」,不是猜出來的。
+  const indexPages = new Map();
+  const letters = [...new Set(recs.map((r) => r.name_en[0].toUpperCase()))];
+  await Promise.all(letters.map(async (c) => { const u = `https://medlineplus.gov/druginfo/drug_${c}a.html`; try { indexPages.set(u, await get(u)); } catch (e) { failed.push({ drug_id: "(index)", source: u, error: e.message }); } }));
+  const q = recs.slice();
+  await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) await one(q.shift()); }));
+  for (const m of medline) {
+    const leaf = m.medlineplus_url.split("/").pop();
+    const own = `https://medlineplus.gov/druginfo/drug_${m.name_en[0].toUpperCase()}a.html`;
+    m.source_index_page = [own, ...indexPages.keys()].find((u) => (indexPages.get(u) || "").includes(leaf)) || null;
+  }
+  const by = (a, b) => (a.drug_id < b.drug_id ? -1 : 1);
+  [daily, medline, cross, failed].forEach((x) => x.sort(by));
+  fs.mkdirSync(outDir, { recursive: true });
+  const put = (n, v) => fs.writeFileSync(require("path").join(outDir, n), JSON.stringify(v, null, 1) + "\n");
+  put("dailymed_evidence.json", daily); put("medlineplus_evidence.json", medline); put("label_crosscheck.json", { rows: cross, failed });
+  console.log(`新藥卡 ${recs.length} · 標籤抓到 ${daily.length} · MedlinePlus 抓到 ${medline.length} · 失敗 ${failed.length}`);
+  return failed.length ? 1 : 0;
+}
+
 (async () => {
+  if (process.argv.includes("--package")) {
+    const v = (f) => process.argv[process.argv.indexOf(f) + 1];
+    process.exit(await packageEvidence(v("--package"), v("--out")));
+  }
   const drugs = JSON.parse(fs.readFileSync(DRUGS, "utf8"));
   const recs = drugs.records || drugs;
   const evid = JSON.parse(fs.readFileSync(EVID, "utf8"));
