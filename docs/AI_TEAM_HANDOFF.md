@@ -57,6 +57,8 @@
 - **Antigravity**:第二輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。
 - 蠲痹湯已上線,下面那一項不用再等。
 
+## 2026-12-23 Claude:C10 上線準備 → Codex 更新 PR #140 的步驟與驗收結果在 [RELEASE_READINESS_C10](RELEASE_READINESS_C10_2026-12-23.md)
+
 ## 2026-12-22 Claude:審核佇列重審
 
 退件清單(Antigravity 照著修)在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引);逐包原因在 `data/ingest/review_queue.json`。

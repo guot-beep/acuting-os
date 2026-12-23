@@ -1,3 +1,10 @@
+# 2026-12-23 — C10 上線準備:PR #140 唯讀驗收(Claude)
+
+- 分支 claude/c10-release-readiness-20261223。新增 2 支驗收腳本與一頁交付清單;正式資料、畫面、病例 0 筆變動,沒有併 main。
+- 結論:PR #140 現 HEAD NO-GO;C5 `ca5e18fc` + main `44c442cf` CONDITIONAL GO。衝突只有日誌。
+- 重現:`node scripts/uat-release-readiness.js <工作樹>`「PASS 36 · FAIL 1 · INFO 3」;`compare-card-text.js` 雙語模式不見 0。
+- 全文:[RELEASE_READINESS_C10_2026-12-23](docs/RELEASE_READINESS_C10_2026-12-23.md)。
+
 # 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
 
 - 併入 `claude/c7-avs-safety-20261223`(`f1284d9c`,2 個 commit),只動 `js/avs.js`、`scripts/test-avs-checkout.js`。**沒有**併 `c7-r4-integrity`(契約/帳本),也沒有併 C8 的兩份 patch。醫學資料、病例 0 筆變動。
