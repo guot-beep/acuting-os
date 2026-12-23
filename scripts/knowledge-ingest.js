@@ -256,8 +256,16 @@ function requiredGates(item, risk) {
   return g;
 }
 
+const NOT_PROSE_RE = /^(sources|field_sources|legacy_ids)\b/;
+/** 會印到卡片上的文字;來源、出處、舊 id 不算。 */
+function proseOf(item) {
+  if (item.op === "add_record") return Object.entries(item.record || {}).filter(([k]) => !NOT_PROSE_RE.test(k)).flatMap(([, v]) => strings(v));
+  return item.op === "source_update" || NOT_PROSE_RE.test(item.field || "") ? [] : strings(item.value);
+}
+
 function riskOf(item, collection) {
   if (K.SAFETY_COLLECTIONS.has(collection)) return "high";
+  if (proseOf(item).some((s) => K.SAFETY_TEXT_RE.test(s))) return "high";
   if (item.op === "add_record") {
     return Object.keys(item.record || {}).some((k) => K.SAFETY_FIELD_RE.test(k) && !isEmpty(item.record[k])) ? "high" : "low";
   }
@@ -330,6 +338,9 @@ function checkShape(store, collection, field, value, reasons) {
     if (hits.length) bad.push(`${hits[0]}${hits.length > 1 ? `;另有 ${hits.length - 1} 條同樣問題` : ""}`);
   }
   for (const b of bad) reasons.push(`shape_mismatch: ${b}`);
+  const words = K.ENTRY_ENUMS[`${collection}.${field}`];
+  const odd = words && Array.isArray(value) ? value.filter((v) => !words.has(v)) : [];
+  if (odd.length) reasons.push(`value_not_in_vocabulary: ${field} "${odd.join(", ")}" 不在 ${[...words].join(" | ")}`);
   const enums = K.SUBFIELD_ENUMS[`${collection}.${field}`];
   if (enums && kind(value) === "object") for (const [k, ok] of Object.entries(enums)) {
     if (value[k] !== undefined && !ok.has(value[k])) reasons.push(`value_not_in_vocabulary: ${field}.${k} "${value[k]}" 不在 ${[...ok].join(" | ")}`);
@@ -367,8 +378,14 @@ function judge(store, patch, item, approvals, pendingByRecord) {
   r.collection = collection;
   if (!collection || !K.COLLECTIONS[collection]) { reasons.push(`unknown_collection: ${item.record_id} 對不到任何正式集合(新領域要先定契約)`); return { ...r, status: "blocked", reasons }; }
   if (!store.records(collection)) { reasons.push(`collection_file_missing: ${K.COLLECTIONS[collection].file}`); return { ...r, status: "blocked", reasons }; }
-  const risk = riskOf(item, collection);
+  let risk = riskOf(item, collection);
+  // 雙語一對一起審:中文寫「急診」、英文寫 "ER",不能只有一側送 SOL
+  const mate = siblingOf(item.field || "") || Object.keys(BARE_ZH_SIDE).find((k) => BARE_ZH_SIDE[k] === item.field) || BARE_ZH_SIDE[item.field];
+  const mateVal = mate && (pendingByRecord.get(item.record_id) || {})[mate];
+  if (risk === "low" && mateVal && riskOf({ op: item.op, field: mate, value: mateVal }, collection) === "high") risk = "high";
   r.risk = risk;
+  const note = proseOf(item).map((s) => (s.match(K.INTERNAL_NOTE_RE) || [])[0]).find(Boolean);
+  if (note) reasons.push(`internal_note_in_content: 「${note}」是開發註記,寫進 manifest,不印到卡片上`);
   const existing = store.find(collection, item.record_id);
   const pend = pendingByRecord.get(item.record_id) || {};
 

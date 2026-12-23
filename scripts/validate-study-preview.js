@@ -12,7 +12,7 @@ async page=>{
       for(const language of ["bilingual","english"]){
         await p.evaluate(lang=>document.getElementById(lang==="english"?"modeEnglishBtn":"modeBilingualBtn").click(),language);
         if(await host.locator(".study-preview-nav section").count()!==4)throw Error("Study groups");
-        for(const [kind,ratio,count] of [["herb","304/304",305],["formula","180/181",180]]){
+        for(const [kind,ratio,count] of [["herb","304/304",305],["formula","181/181",181]]){
           const button=host.locator('[data-go="'+kind+'"]');
           const label=await button.innerText();
           if(!label.includes(ratio)||!label.includes(String(count)))throw Error("CH entries "+label);
@@ -36,11 +36,12 @@ async page=>{
         counts.push({width,language,shoulder:n,exams:50});
       }
     }
-    for(const [kind,n] of [["herb",305],["formula",180]]){
+    for(const [kind,n] of [["herb",305],["formula",181]]){
       await host.locator('[data-go="'+kind+'"]').click();
       await p.waitForFunction(k=>document.body.dataset.activeWs===k,kind);
       const cards=p.locator("#"+kind+"Grid article");
       if(await cards.count()!==n)throw Error("CH filter "+kind+" "+await cards.count());
+      if(kind==="formula" && await cards.locator('xpath=self::*[@data-record-id="formula.juan_bi_tang"]').count()!==1)throw Error("Juan Bi Tang mapping");
       await cards.first().locator(".k-open-detail").click();
       if(!await p.locator("#knowledgeDetailContent .k-board-mark").isVisible())throw Error("Original "+kind+" card");
       await p.keyboard.press("Escape");
