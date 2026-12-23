@@ -20,7 +20,7 @@ const { collectionForId, looksLikeId } = L.REGISTRY;
 const TWIN_FIELDS = { acupoints: [["chinese", "name_zh"], ["english", "name_en"]], };
 const toCamel = (s) => s.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 /** 不是醫學內容、或本來就該逐卡相同的欄位,不查樣板。 */
-const TEMPLATE_SKIP = /(source|url|status|_by$|_at$|note|hint|grade|^category|channel|^meridian|region|policy|artifact|visual|diagram|evidence$|correction|tier|taxonomy|vocab|normalization|provenance|basis|citations|links$|name|^type$|specific|clinical_attributes|label|dosage|safety_review|tags|population|action_tier|^origin$|migrated|entity_type|exam_rating|clinical_frequency|image_url|composition|^modern_functions|^modern_pharm|^actions|^functions|^treats|^modern_disease|^modern_app|^indications|^patterns|^condition_|ba_fa|course_level|_flags$|related_|_ids$|^pattern_|cloudtcm_detail|study_|herb_formulas)/i;
+const TEMPLATE_SKIP = /(source|url|status|_by$|_at$|note|hint|grade|^category|^channels|^channel_(?:zh|en)$|^meridian|region|policy|artifact|visual|diagram|evidence$|correction|tier|taxonomy|vocab|normalization|provenance|basis|citations|links$|name|^type$|specific|clinical_attributes|label|dosage|safety_review|tags|population|action_tier|^origin$|migrated|entity_type|exam_rating|clinical_frequency|image_url|composition|^modern_functions|^modern_pharm|^actions|^functions|^treats|^modern_disease|^modern_app|^indications|^patterns|^condition_|ba_fa|course_level|_flags$|related_|_ids$|^pattern_|cloudtcm_detail|study_|herb_formulas)/i;
 
 function auditDuplicates(cols) {
   const out = [];
@@ -116,6 +116,11 @@ function auditOrphans(cols, inDeg, outDeg) {
 }
 
 const normSentence = (s) => s.replace(/[\s「」『』"'()()【】*★⚠️\-–—、,,.:;;:]/g, "").toLowerCase();
+/** 把記錄自己的名字與代碼換成 ◯:「Course of ◯ in classic verse.」換了名字也還是同一句樣板。 */
+function maskNames(r) {
+  const names = [r.name_zh, r.name_en, r.nameZh, r.nameEn, r.pinyin, r.code, r.chinese, r.english].filter((x) => typeof x === "string" && x.length > 1).sort((a, b) => b.length - a.length);
+  return (s) => names.reduce((t, n) => (/^[A-Za-z0-9 ]+$/.test(n) ? t.replace(new RegExp(`\\b${n.replace(/ /g, "\\s?")}\\b`, "gi"), "◯") : t.split(n).join("◯")), s);
+}
 /** 跨卡樣板句:同一句(正規化後中文 ≥ 14、英文 ≥ 40 字元;短的是標籤詞彙,本來就會重複)出現在同集合同欄位 ≥ min 張卡。 */
 function auditTemplates(cols, min = 10) {
   const out = []; const clusters = [];
@@ -123,13 +128,13 @@ function auditTemplates(cols, min = 10) {
     if (coll === "pattern_registry") continue;
     const map = new Map();
     for (const r of records) {
-      if (L.isDeprecated(r)) continue; const id = L.idOf(r);
-      for (const [p, s] of L.strings(r)) {
-        const root = p.split(/[.[]/)[0];
+      if (L.isDeprecated(r)) continue; const id = L.idOf(r); const mask = maskNames(r);
+      for (const [p, s0] of L.strings(r)) {
+        const s = s0; const root = p.split(/[.[]/)[0];
         if (TEMPLATE_SKIP.test(root) || /source|url|evidence|direction/i.test(p.split(".").pop())) continue;
         if (toCamel(root) === root && /[A-Z]/.test(root) && coll === "acupoints") continue; // camelCase 副本不重複計
         for (const sent of s.split(/[。\n;;]|\.\s/)) {
-          const n = normSentence(sent); if (n.length < (L.CJK.test(n) ? 14 : 40) || L.isHollowEnglish(sent)) continue;
+          const n = normSentence(sent.length < 400 ? mask(sent) : sent); if (n.length < (L.CJK.test(n) ? 14 : 40) || L.isHollowEnglish(sent)) continue;
           const key = `${root}\u0001${n}`;
           if (!map.has(key)) map.set(key, { field: root, sample: sent.trim(), ids: new Set() });
           map.get(key).ids.add(id);
@@ -146,6 +151,16 @@ function auditTemplates(cols, min = 10) {
   return out;
 }
 
+/** 登記表沒有、但打包檔裡有中英內容的集合(經絡、耳穴、頭皮針…)。小集合用比例判樣板:≥3 筆且 ≥25%。 */
+function auditUnregistered(bundle, list) {
+  const out = [];
+  for (const { bundle_key: k } of list) {
+    if (/ocabulary|^cloudtcm|^boardTags|^tcmPatternCanon|^outcomeMetrics/.test(k)) continue;
+    const v = bundle[k]; const records = (Array.isArray(v) ? v : v.records).map((r) => ({ ...r }));
+    out.push(...auditTemplates({ [`bundle:${k}`]: { records } }, Math.max(3, Math.ceil(records.length * 0.25))).map((i) => ({ ...i, severity: /_en$|En$/.test(i.field) && i.extra.affected_count >= records.length * 0.5 ? "medium" : "low", message_zh: `${i.message_zh}(共 ${records.length} 筆)` })));
+  }
+  return out;
+}
 function pairOf(k, r) {
   if (/_zh$/.test(k)) return k.replace(/_zh$/, "_en");
   if (/Zh$/.test(k)) return k.replace(/Zh$/, "En");
@@ -264,8 +279,8 @@ function fieldMatrix(cols) {
 function run({ collections, bundle, templateMin } = {}) {
   const cols = collections || L.loadCollections();
   const refs = auditReferences(cols); const fm = fieldMatrix(cols);
-  const gen = bundle === null ? { issues: [], mapping: {}, unregistered: [] } : auditGenerated(cols, bundle || loadBundle());
-  const raw = [...auditDuplicates(cols), ...refs.issues, ...auditReferenceTypes(cols, refs.index), ...auditOrphans(cols, refs.inDeg, refs.outDeg), ...auditTemplates(cols, templateMin), ...auditBilingual(cols), ...auditTwins(cols), ...gen.issues, ...fm.issues];
+  const gen = bundle === null ? { issues: [], mapping: {}, unregistered: [] } : auditGenerated(cols, (bundle = bundle || loadBundle()));
+  const raw = [...auditDuplicates(cols), ...refs.issues, ...auditReferenceTypes(cols, refs.index), ...auditOrphans(cols, refs.inDeg, refs.outDeg), ...auditTemplates(cols, templateMin), ...auditBilingual(cols), ...auditTwins(cols), ...(bundle ? auditUnregistered(bundle, gen.unregistered) : []), ...gen.issues, ...fm.issues];
   const issues = L.sortIssues(raw.map(L.makeIssue));
   return {
     tool: "audit-c6-integrity", contract: "c6-audit-v1", input_fingerprint: L.fingerprint(cols),

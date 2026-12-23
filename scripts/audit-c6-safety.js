@@ -26,7 +26,16 @@ const CONCEPTS = [
   { id: "cord_brainstem", zh: /延髓|脊髓/, en: /medulla|spinal cord|brain\s?stem/i, reviewer: "SOL(針刺安全)" },
   { id: "bladder", zh: /排空膀胱|膀胱充盈/, en: /(?:empty|full|urinary) (?:the )?bladder|bladder (?:puncture|prior|before|is full)/i, reviewer: "SOL(針刺安全)" },
 ];
-function auditPointSafety(points) {
+/** 直接跑 app.js 的真函式(同 test-withheld-depth 的作法),不另寫一份判斷。抽不到就丟錯。 */
+function loadDepthGuard() {
+  const src = require("fs").readFileSync(require("path").join(L.ROOT, "app.js"), "utf8").replace(/\r\n/g, "\n");
+  const m = src.match(/\nfunction needlingDepthConflict\([^)]*\) \{[\s\S]*?\n\}\n/);
+  if (!m) throw new Error("app.js 找不到 needlingDepthConflict");
+  const fn = new Function(`${m[0]}; return needlingDepthConflict;`)();
+  const list = (v) => (Array.isArray(v) ? v : typeof v === "string" ? v.split("\n") : []);
+  return (r) => fn({ acumethodZh: r.acumethod_zh || "", acumethodEn: r.acumethod_en || "", techniqueNotes: typeof r.needling === "string" ? r.needling : L.textOf(r.needling), cautions: [...list(r.contraindications), ...list(r.cautions_zh), ...list(r.cautions), ...list(r.danger)].join("\n") });
+}
+function auditPointSafety(points, guard = loadDepthGuard()) {
   const out = [];
   for (const r of points) {
     if (L.isDeprecated(r)) continue; const id = L.idOf(r);
@@ -50,7 +59,8 @@ function auditPointSafety(points) {
       const zMax = Math.max(...zr.map((x) => x[1])), zMinMax = Math.min(...zr.map((x) => x[1])), eMax = Math.max(...er.map((x) => x[1]));
       const context = [L.textOf(r.location_zh), L.textOf(r.location_en), zhAll, enAll].join("\n");
       const chest = /肋間隙|intercostal|氣胸|pneumothorax|肺尖|鎖骨|clavicle/i.test(context);
-      if (eMax - zMinMax >= 0.25 && eMax <= zMax + 0.05 && HAZARD.test(context))
+      const g = guard(r); const withheld = g && !g.endsWith("-soft"); // 已經被守門藏起來的不算
+      if (!withheld && eMax - zMinMax >= 0.25 && eMax <= zMax + 0.05 && HAZARD.test(context))
         out.push({ rule: "DEPTH_GUARD_BYPASS", severity: chest ? "high" : "medium", collection: "acupoints", record_id: id, field: "acumethod_zh", message_zh: `中文欄並列兩種深度上限(${zMinMax} 與 ${zMax} 寸),英文只寫較深的 ${eMax};現行守門取中文最大值,所以不會攔`, extra: { region_class: chest ? "chest_or_lung_apex" : "vessel_or_organ", ...detail(r, "acumethod_zh", L.clip(L.textOf(r.acumethod_zh), 220), "acumethod_en", L.clip(L.textOf(r.acumethod_en), 160), "是:中文頂端格印較淺、內文兩個都印;英文只印較深", "SOL(針刺安全)") } });
     }
   }
