@@ -414,6 +414,11 @@ t("內文夾帶開發註記(檔名、待建錄)→ 擋;來源欄不受影響", (
   const run = (zh, en) => statusOf(KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("etiology", zh, en)), { byItem: ARCH }), "zh");
   assert.ok(run("代表方待建錄於 formulas.json。", "Pending canonical formula entry in formulas.json.").reasons.some((x) => /^internal_note_in_content/.test(x)));
   assert.ok(!run("反覆用力抓握。", "Repetitive gripping.").reasons.some((x) => /^internal_note/.test(x)));
+  // 理學檢查 id 與課號是內部代碼,夾在句子裡就會印到卡片上;單獨一個 id(連結欄)不算
+  assert.ok(run("檢查霍曼氏徵象（exam.homan_sign）。", "Check Homan sign.").reasons.some((x) => /^internal_note_in_content/.test(x)));
+  assert.ok(run("依 SWCS2 檢查主動活動度。", "Assess active ROM.").reasons.some((x) => /^internal_note_in_content/.test(x)));
+  const { INTERNAL_NOTE_RE } = require("./lib/knowledge-collections");
+  for (const ok of ["exam.homan_sign", "swcs2_lab#12", "Physical exam. Check the pulse."]) assert.ok(!INTERNAL_NOTE_RE.test(ok), ok);
 });
 
 t("qi_blood_fluid 只收氣血津液精陰陽,病邪(heat/damp/cold)不算", () => {

@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-22 第二輪,對照 main `0cd2cb32`,39 包,**退件 150 條**(Claude 轉好 164 條、14 條已被取代))。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-23 第四輪,對照 main `8396f9d1`,39 包,**退件 172 條**(Claude 轉好 164 條、14 條已被取代))。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -39,14 +39,14 @@
 | `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 待核准 110(Ting 57 · SOL/安全 80) | not_ready |
 | `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 待核准 130(Ting 96 · SOL/安全 81) | not_ready |
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
-| `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 待核准 135(Ting 133 · SOL/安全 50) | not_ready |
-| `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
+| `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 退件 14 · 待核准 121(Ting 119 · SOL/安全 38) | not_ready |
+| `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 退件 5 · 待核准 146(Ting 108 · SOL/安全 32) | not_ready |
 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `4c02c204` | 待核准 307(Ting 0 · SOL/安全 162) | not_ready |
 | `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | 待核准 95(Ting 0 · SOL/安全 95) | not_ready |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) | not_ready |
 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `32ca58e5` | 待核准 121(Ting 61 · SOL/安全 114) | not_ready |
-| `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `41a64615` | 待核准 89(Ting 64 · SOL/安全 28) | not_ready |
-| `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `d63d1b6d` | 待核准 93(Ting 68 · SOL/安全 30) | not_ready |
+| `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `41a64615` | 退件 1 · 待核准 88(Ting 63 · SOL/安全 28) | not_ready |
+| `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `d63d1b6d` | 退件 2 · 待核准 91(Ting 66 · SOL/安全 29) | not_ready |
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 28) | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 28) | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
@@ -91,6 +91,22 @@ Ting 原話:「授權並併進 main」。她回答的問題是:解除 P08「研�
 
 **現有草稿要改的**(用本機 Rev2 產生檔實測,0/15 符合):禁忌 28/28 條只有英文;就醫條件 15/15 個模組只有英文;
 action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷和穴位按壓寫在一起;8 個指引來源只有自訂代號,要換成可查的 PMID、DOI 或網址。
+
+### 🔁 退件第四輪(2026-12-23,Claude 讀過 P18 第 1–5 批的加深正文)
+
+引擎新增一條:句子裡夾了理學檢查 id(`exam.xxx`)或課號(`SWCS2`)→ 擋(`internal_note_in_content`)。連結請放連結欄,正文只寫名稱。
+
+| 包 | 退件 | 要改什麼 |
+|---|---|---|
+| `package18_symptoms` | 5 | 動作遲緩、惡風、閉經拿掉 `exam.xxx`。**四肢冰冷第 4 條**寫的是真熱假寒,卻連到 `pattern.true_cold_false_heat`(治法相反):拿掉連結,英文補「不可溫補」。小便短少:熱傷津液不要連腎陰虛;排尿阻塞沒有濕熱證據,不要連膀胱濕熱。閉經「視視野」多一字 |
+| `package18_batch2` | 14 | 單側下肢腫脹、言語謇澀、半身不遂、口眼喎斜、肌肉萎縮、聽力減退、面痛拿掉 `exam.xxx`。里急後重大腸鏡年齡中文 50、英文 45,統一並附出處。尿急英文補「50 歲以上」;咳血英文補「24 小時 >100–200 mL」。拿掉沒有中醫依據的連結:瘧疾→脾胃濕熱、阻塞性黃疸→血瘀。冷汗淋漓、神志不清的亡陽脫證不要連一般「陽虛」 |
+| `package18_batch3` | 1 | 肩痛拿掉「SWCS2」 |
+| `package18_batch4` | 2 | 耳鳴、視物模糊拿掉「SWCS2」。不能平臥:中文「鈣離子阻斷劑」要寫明「非二氫吡啶類」,與英文一致 |
+| `package18_batch5` | 0 | 形體消瘦:拿掉「補脾氣虛與陰虛之間之氣血並損層」這句編輯說明 |
+
+**英文補舌脈**(中文有、英文沒有,12 張):多夢、噴嚏、動作遲緩、胸痛、尿痛、畏寒、畏熱、咳血、便血、肌肉萎縮、面痛、視物模糊。
+
+**請 SOL 看**:惡寒用 qSOFA 當敗血症篩檢(現行敗血症指引不建議單獨使用);夜尿「夜間尿量 >33%」是高齡者的切點,年輕成人較低,要不要註明年齡。
 
 ### 🔁 退件第二輪(2026-12-22,Claude 逐張讀過 P13、P14 正文)
 

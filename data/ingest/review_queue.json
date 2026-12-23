@@ -12,29 +12,29 @@
     "2026-12-21 架構審查:狀態值只能用 policy 第 2 條那六個詞 —— 本次一度自創 reviewed_conditional,被 CI 的 `knowledge-ingest.js queue --check` 擋下。「機械層過、契約層未決」一律記 partial,細節寫 architecture_review_note 與 architecture_review_doc。",
     "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。"
   ],
-  "updated_at": "2026-12-22",
-  "main_sha": "506f49dc",
+  "updated_at": "2026-12-23",
+  "main_sha": "8396f9d1",
   "totals": {
     "packages": 39,
     "with_contract_patch": 21,
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3422,
-    "blocked": 150,
+    "needs_approval": 3400,
+    "blocked": 172,
     "awaiting": {
-      "ting": 1030,
-      "sol": 1490,
-      "clinical_safety": 1490
+      "ting": 1008,
+      "sol": 1475,
+      "clinical_safety": 1475
     },
     "no_sol_or_ting_gate": 1476,
     "superseded_items": 14,
     "returned_by_review": 5,
     "by_class": {
       "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 150,
-      "C_clinical_safety": 1490,
-      "D_ting": 1932,
+      "B_shape_or_evidence_returned": 172,
+      "C_clinical_safety": 1475,
+      "D_ting": 1925,
       "E_superseded": 14
     }
   },
@@ -933,10 +933,13 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "SOL + 臨床安全 50 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔",
+        "退 14 條:問診寫進內部代碼(exam.xxx),單側下肢腫脹、言語謇澀、半身不遂、口眼喎斜、肌肉萎縮、聽力減退、面痛 7 張",
+        "里急後重的大腸鏡年齡中文 50、英文 45,要統一並附出處;尿急英文漏「50 歲以上」;咳血英文漏 24 小時 100–200 mL",
+        "證型連結沒有中醫依據:瘧疾連到脾胃濕熱、阻塞性黃疸連到血瘀;亡陽脫證連到一般「陽虛」(冷汗淋漓、神志不清)",
+        "SOL + 臨床安全 38 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔",
         "Ting 未核准 deepen"
       ],
       "integration_commits": [],
@@ -952,17 +955,17 @@
           "p18_symptoms_batch2_27.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 135,
-        "blocked": 0,
+        "needs_approval": 121,
+        "blocked": 14,
         "awaiting": {
-          "architecture": 135,
-          "ting": 133,
-          "sol": 50,
-          "clinical_safety": 50
+          "architecture": 121,
+          "ting": 119,
+          "sol": 38,
+          "clinical_safety": 38
         },
         "no_sol_or_ting_gate": 2
       },
-      "architecture_review_note": "2026-12-22 第三輪:面痛鑑別中英 2 條讀過,沒有退件,等 Ting 點頭。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。27 張都附同一組教科書,沒有頁碼。"
+      "architecture_review_note": "2026-12-23 第四輪:加深正文讀過。 2026-12-22 第三輪:面痛鑑別中英 2 條讀過,沒有退件,等 Ting 點頭。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。27 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_symptoms",
@@ -971,11 +974,14 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
+        "退 5 條:問診寫進內部代碼(exam.xxx),動作遲緩、惡風、閉經 3 張",
+        "四肢冰冷:內文是真熱假寒,卻連到「真寒假熱」,治法相反;庫裡沒有真熱假寒卡,這條先拿掉連結。英文也漏了「切勿溫補」",
+        "小便短少:熱傷津液連到腎陰虛、排尿阻塞連到膀胱濕熱,內文都沒有對應的證據",
         "腰痠的鑑別連到 pattern.wind_damp_bi,等風寒濕痺兩張同名卡裁定後再交",
-        "SOL + 臨床安全 34 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔;含紅旗條目",
+        "SOL + 臨床安全 32 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔;含紅旗條目",
         "Ting 未核准 deepen"
       ],
       "integration_commits": [],
@@ -991,17 +997,17 @@
           "p18_symptoms_batch1_25.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 151,
-        "blocked": 0,
+        "needs_approval": 146,
+        "blocked": 5,
         "awaiting": {
-          "architecture": 151,
-          "ting": 113,
-          "sol": 34,
-          "clinical_safety": 34
+          "architecture": 146,
+          "ting": 108,
+          "sol": 32,
+          "clinical_safety": 32
         },
         "no_sol_or_ting_gate": 22
       },
-      "architecture_review_note": "2026-12-22 第三輪:只差架構核准的 22 條讀過(面紅、腰痠兩張),其餘 20 條等 Ting 點頭。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
+      "architecture_review_note": "2026-12-23 第四輪:加深正文讀過。 2026-12-22 第三輪:只差架構核准的 22 條讀過(面紅、腰痠兩張),其餘 20 條等 Ting 點頭。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package12_atomic",
@@ -1164,9 +1170,10 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
+        "退 1 條:肩痛問診寫進課號 SWCS2",
         "18 張共用同一串來源,看不出哪一句出自哪一篇:沾黏性肩囊炎、頸痛、下背痛指引掛在每一張肌骨症狀卡。要一張卡只列它真的用到的出處",
         "SOL + 臨床安全 28 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔",
         "Ting 未核准 deepen"
@@ -1185,28 +1192,30 @@
           "p18_symptoms_batch3_25.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 89,
-        "blocked": 0,
+        "needs_approval": 88,
+        "blocked": 1,
         "awaiting": {
-          "architecture": 89,
-          "ting": 64,
+          "architecture": 88,
+          "ting": 63,
           "sol": 28,
           "clinical_safety": 28
         },
         "no_sol_or_ting_gate": 25
       },
-      "architecture_review_note": "2026-12-22 第三輪:來源欄 3 個 PMID 都存在、篇名對得上。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
+      "architecture_review_note": "2026-12-23 第四輪:加深正文讀過,沒有發現醫學錯誤。 2026-12-22 第三輪:來源欄 3 個 PMID 都存在、篇名對得上。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_batch4",
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
+        "退 2 條:耳鳴、視物模糊問診寫進課號 SWCS2",
+        "不能平臥:中文寫「鈣離子阻斷劑」,英文只限非二氫吡啶類,中文要補上",
         "來源欄只寫 MedlinePlus 症狀首頁,不是具體頁面,查不到對應的句子",
-        "SOL + 臨床安全 30 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔",
+        "SOL + 臨床安全 29 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔",
         "Ting 未核准 deepen"
       ],
       "integration_commits": [],
@@ -1223,17 +1232,17 @@
           "p18_symptoms_batch4_25.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 93,
-        "blocked": 0,
+        "needs_approval": 91,
+        "blocked": 2,
         "awaiting": {
-          "architecture": 93,
-          "ting": 68,
-          "sol": 30,
-          "clinical_safety": 30
+          "architecture": 91,
+          "ting": 66,
+          "sol": 29,
+          "clinical_safety": 29
         },
         "no_sol_or_ting_gate": 25
       },
-      "architecture_review_note": "2026-12-22 第三輪:來源欄讀過。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
+      "architecture_review_note": "2026-12-23 第四輪:加深正文讀過。 2026-12-22 第三輪:來源欄讀過。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_batch5",
@@ -1243,6 +1252,7 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
+        "形體消瘦:鑑別末尾「補脾氣虛與陰虛之間之氣血並損層」是編輯說明,不該印在卡上",
         "18 張共用同一串來源,看不出哪一句出自哪一篇:胃食道逆流與慢性便秘指引掛在每一張腸胃症狀卡。要一張卡只列它真的用到的出處",
         "SOL + 臨床安全 28 條:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審),引擎現在會自動攔",
         "Ting 未核准 deepen"
@@ -1271,7 +1281,7 @@
         },
         "no_sol_or_ting_gate": 26
       },
-      "architecture_review_note": "2026-12-22 第三輪:來源欄 2 個 PMID 都存在、篇名對得上。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。26 張都附同一組教科書,沒有頁碼。"
+      "architecture_review_note": "2026-12-23 第四輪:加深正文讀過。 2026-12-22 第三輪:來源欄 2 個 PMID 都存在、篇名對得上。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。26 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_batch6",
