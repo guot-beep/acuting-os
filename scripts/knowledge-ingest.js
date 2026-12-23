@@ -189,7 +189,29 @@ class Store {
     const base = field.replace(/_(zh|en)$/, "");
     return this._renderText.includes(field) || this._renderText.includes(base);
   }
-  invalidate() { this._index = null; this._fields = null; }
+  /**
+   * 這個欄位在正式庫裡「長什麼樣」:從現有全部記錄導出,不另外手寫規格。
+   * 少於 20 個樣本就不下結論(回 null)。必要鍵 = 現有每一條都有的鍵。
+   */
+  shapeOf(collection, field) {
+    if (!this._shapes) this._shapes = new Map();
+    const key = `${collection}.${field}`;
+    if (!this._shapes.has(key)) {
+      const kind = (v) => (Array.isArray(v) ? "array" : v === null ? "null" : typeof v);
+      const measure = (vals) => {
+        if (vals.length < 20) return null;
+        const kinds = new Set(vals.map(kind));
+        if (kinds.size !== 1) return null; // 庫裡本來就混著兩種形狀:不拿它當尺
+        const k = [...kinds][0], cnt = {};
+        if (k === "object") for (const v of vals) for (const q of Object.keys(v)) cnt[q] = (cnt[q] || 0) + 1;
+        return { kind: k, required: Object.keys(cnt).filter((q) => cnt[q] === vals.length), samples: vals.length };
+      };
+      const vals = (this.records(collection) || []).map((r) => r && r[field]).filter((v) => !isEmpty(v));
+      this._shapes.set(key, { value: measure(vals), entry: measure(vals.filter(Array.isArray).flat()) });
+    }
+    return this._shapes.get(key);
+  }
+  invalidate() { this._index = null; this._fields = null; this._shapes = null; }
   write() {
     const written = [];
     for (const [rel, f] of this.files) {
@@ -239,7 +261,10 @@ function riskOf(item, collection) {
   if (item.op === "add_record") {
     return Object.keys(item.record || {}).some((k) => K.SAFETY_FIELD_RE.test(k) && !isEmpty(item.record[k])) ? "high" : "low";
   }
-  return K.SAFETY_FIELD_RE.test(item.field || "") ? "high" : "low";
+  if (K.SAFETY_FIELD_RE.test(item.field || "")) return "high";
+  // 欄位名普通、裡面卻有安全鍵(acupuncture_scope.precautions)也算
+  const entries = (Array.isArray(item.value) ? item.value : [item.value]).filter((v) => v && typeof v === "object");
+  return entries.some((v) => Object.keys(v).some((k) => K.SAFETY_FIELD_RE.test(k) || K.SAFETY_SUBKEY_RE.test(k))) ? "high" : "low";
 }
 
 function checkSources(item, risk, reasons) {
@@ -283,6 +308,33 @@ const siblingKey = (field, rec, pend = {}) => {
   return !has(normal) && has(bare) ? bare : normal;
 };
 const siblingOf = (field) => (/_en$/.test(field) ? field.replace(/_en$/, "_zh") : /_zh$/.test(field) ? field.replace(/_zh$/, "_en") : null);
+
+/**
+ * 形狀不合 = 寫得進去、畫面讀不到。2026-12-22:P13 的風險因子交成純字串(畫面只讀 .factor)、
+ * P18 第 6 批的問診面向用 angle/question(畫面只讀 .dimension/.why),引擎都回報 0 擋下。
+ */
+function checkShape(store, collection, field, value, reasons) {
+  const kind = (v) => (Array.isArray(v) ? "array" : v === null ? "null" : typeof v);
+  const { value: vs, entry: es } = store.shapeOf(collection, field);
+  const one = (v, s, where) => {
+    if (kind(v) !== s.kind) return `${where} 是 ${kind(v)},正式庫 ${s.samples} 筆都是 ${s.kind}`;
+    const miss = s.kind === "object" ? s.required.filter((k) => v[k] === undefined) : [];
+    return miss.length ? `${where} 缺 ${miss.join("/")}(正式庫 ${s.samples} 筆都有)` : null;
+  };
+  const bad = [];
+  // 一段文字 ↔ 一串文字:畫面(detailPairedList)兩種都印,契約也要求安全清單交陣列,不算形狀不合
+  const textList = Array.isArray(value) && value.every((v) => typeof v === "string");
+  if (vs && !(vs.kind === "string" && textList)) { const b = one(value, vs, field); if (b) bad.push(b); }
+  if (es && Array.isArray(value)) {
+    const hits = value.map((v, i) => one(v, es, `${field}[${i}]`)).filter(Boolean);
+    if (hits.length) bad.push(`${hits[0]}${hits.length > 1 ? `;另有 ${hits.length - 1} 條同樣問題` : ""}`);
+  }
+  for (const b of bad) reasons.push(`shape_mismatch: ${b}`);
+  const enums = K.SUBFIELD_ENUMS[`${collection}.${field}`];
+  if (enums && kind(value) === "object") for (const [k, ok] of Object.entries(enums)) {
+    if (value[k] !== undefined && !ok.has(value[k])) reasons.push(`value_not_in_vocabulary: ${field}.${k} "${value[k]}" 不在 ${[...ok].join(" | ")}`);
+  }
+}
 
 /** 症狀卡的 taxonomy_ids 指向分類詞彙表(sym.pain…),跟症狀卡同前綴、不同層(SYMPTOM_CARD_TEMPLATE §3),不能拿去找症狀卡。 */
 function checkTaxonomyIds(store, value, reasons) {
@@ -342,6 +394,7 @@ function judge(store, patch, item, approvals, pendingByRecord) {
       for (const k of Object.keys(rec)) {
         for (const p of bilingualProblems(k, rec[k], rec[siblingOf(k)])) reasons.push(p);
       }
+      for (const k of Object.keys(rec)) if (!isEmpty(rec[k])) checkShape(store, collection, k, rec[k], reasons);
       const refsOnly = { ...rec };
       delete refsOnly.id;
       delete refsOnly.legacy_ids; // 舊 id 對照:本來就不該是現行記錄
@@ -402,6 +455,7 @@ function judge(store, patch, item, approvals, pendingByRecord) {
         }
         checkRefs(store, item.value, reasons, item.record_id);
       }
+      if (steps.length === 1 && !isEmpty(after)) checkShape(store, collection, steps[0].key, after, reasons);
       const sib = siblingKey(steps[0].key, existing, pend);
       if (steps.length === 1 && sib) {
         const sibVal = pend[sib] !== undefined ? pend[sib] : existing[sib];

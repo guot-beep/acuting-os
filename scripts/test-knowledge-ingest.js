@@ -367,5 +367,46 @@ t("中藥功效的英文側是 actions_en:兩條一起改可過,只改一邊而�
   assert.ok(statusOf(KI.evaluate(new KI.Store(root), patch([zh]), { byItem: ARCH }), "z").reasons.some((x) => /bilingual_length_mismatch/.test(x)));
 });
 
+function shapeRoot() {
+  const root = fixtureRoot(); const f = path.join(root, "data/pathology/condition_canon_shortlist.json");
+  const mk = (i) => ({ id: "cond.s" + i, name_zh: "病" + i, name_en: "S" + i, review_status: "draft",
+    risk_factors_zh: [{ factor: "吸菸", direction: "increases", modifiable: true, source: "x" }],
+    risk_factors_en: [{ factor: "Smoking", direction: "increases", modifiable: true, source: "x" }],
+    acupuncture_scope_zh: { can_treat: "輔助止痛", precautions: "先排除急症", evidence: "unknown" },
+    acupuncture_scope_en: { can_treat: "Adjunct pain relief", precautions: "Exclude emergencies", evidence: "unknown" } });
+  const j = JSON.parse(fs.readFileSync(f, "utf8")); for (let i = 0; i < 25; i++) j.records.push(mk(i));
+  fs.writeFileSync(f, JSON.stringify(j, null, 2) + "\n"); return root;
+}
+const pairItems = (field, zh, en) => [["zh", zh], ["en", en]].map(([l, value]) => ({ item_id: l, op: "fill", record_id: "cond.trigger_finger", field: field + "_" + l, value, sources: SRC }));
+
+t("形狀不合(純字串、缺鍵)擋下;形狀對的放行", () => {
+  const run = (zh, en) => KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("risk_factors", zh, en)), { byItem: ARCH });
+  assert.ok(statusOf(run(["吸菸"], ["Smoking"]), "zh").reasons.some((x) => /^shape_mismatch/.test(x)));
+  assert.ok(statusOf(run([{ angle: "吸菸" }], [{ angle: "Smoking" }]), "en").reasons.some((x) => /^shape_mismatch.*factor/.test(x)));
+  const full = (factor) => [{ factor, direction: "increases", modifiable: true, source: "x" }];
+  assert.strictEqual(statusOf(run(full("久握"), full("Prolonged grip")), "zh").status, "ready");
+});
+
+t("正式庫是一段文字、研究包交一串文字 → 不擋(畫面兩種都印)", () => {
+  const root = shapeRoot(); const f = path.join(root, "data/pathology/condition_canon_shortlist.json");
+  const j = JSON.parse(fs.readFileSync(f, "utf8")); j.records.forEach((r, i) => { if (i) { r.etiology_zh = "反覆用力。"; r.etiology_en = "Repetitive force."; } });
+  fs.writeFileSync(f, JSON.stringify(j, null, 2) + "\n");
+  const go = (zh, en) => statusOf(KI.evaluate(new KI.Store(root), patch(pairItems("etiology", zh, en)), { byItem: ARCH }), "zh");
+  assert.strictEqual(go(["反覆用力抓握。"], ["Repetitive gripping."]).status, "ready");
+  assert.ok(go([{ a: "抓握" }], [{ a: "Grip" }]).reasons.some((x) => /^shape_mismatch/.test(x)));
+});
+
+t("樣本不到 20 筆或庫裡本來就混兩種形狀 → 不拿來當尺", () => {
+  const res = KI.evaluate(new KI.Store(fixtureRoot()), patch(pairItems("etiology", "反覆用力抓握。", "Repetitive gripping.")), { byItem: ARCH });
+  assert.strictEqual(statusOf(res, "zh").status, "ready");
+});
+
+t("acupuncture_scope:裡面有 precautions → 要 SOL 與臨床安全;證據等級不在詞彙表 → 擋", () => {
+  const run = (evidence) => KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("acupuncture_scope",
+    { can_treat: "輔助止痛", precautions: "先排除骨折", evidence, source: "x" }, { can_treat: "Adjunct", precautions: "Exclude fracture", evidence, source: "x" })), { byItem: ARCH });
+  assert.deepStrictEqual(statusOf(run("guideline"), "zh").reasons, ["awaiting_sol", "awaiting_clinical_safety"]);
+  assert.ok(statusOf(run("limited_adjunctive_evidence"), "zh").reasons.some((x) => /^value_not_in_vocabulary/.test(x)));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

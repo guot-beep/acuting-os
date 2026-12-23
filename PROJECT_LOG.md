@@ -1,3 +1,13 @@
+# 2026-12-22 — 審核佇列重審:模擬入庫、退件 312 條、引擎補兩種擋法(Claude)
+
+- 分支 claude/review-queue-20261222,基準 c9d4166d。正式醫學資料、畫面、病例 0 筆變動。
+- 把 P13、P14、P17、P18 的 patch 在拋棄式工作目錄模擬入庫再跑正式驗證器:P13 三批會新增 515 個擋路缺陷(C11 362、C12 153),引擎原本回報擋下 0。
+- 引擎新增 shape_mismatch(跟正式庫形狀不同,從現有記錄導出)與 value_not_in_vocabulary。原本標「架構通過」的 package13 三批、package18_batch6 改回部分通過。
+- 閘門漏洞:acupuncture_scope 裡有「注意事項」,以前只要架構核准;現在要 SOL + 臨床安全。
+- 230 個 PMID 全部存在;3 個張冠李戴(32698780 乳癌篩檢、37252751 氟斑牙、15238367 西洋參掛人參)。
+- 5 個胸背穴位(SI14、SP21、GB22、GB23、CV16)線上英文卡寫可直刺,中文與課件都不是:更正稿 REVIEW_ONLY,待核准 5、擋下 0。
+- 首次審 package07_batch2、package15_16、package18_19:皆部分通過。test-knowledge-ingest 35 passed;queue --check PASS 39 包。
+
 # 2026-12-22 — R4 病人衛教治理裁決(Claude)
 
 - 分支 claude/r4-patient-education-governance-20261222。新增 docs/PATIENT_EDUCATION_CONTRACT.md、scripts/patient-education-contract.js 與測試;D41 PROPOSED。

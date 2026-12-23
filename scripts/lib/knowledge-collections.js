@@ -65,4 +65,17 @@ function looksLikeId(s) {
   return typeof s === "string" && !/\s/.test(s) && collectionForId(s) !== null && s.length < 120;
 }
 
-module.exports = { COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+/**
+ * 欄位名看不出來、但裡面裝著安全內容的鍵。acupuncture_scope.precautions 是「什麼情況不能碰」,
+ * 欄位名卻不含安全字眼;2026-12-22 之前 P13 的 142 條因此只等架構核准就能上線。
+ */
+const SAFETY_SUBKEY_RE = /precaution/i;
+
+/** 物件欄位裡只准填固定詞彙的鍵。validate-condition-standard.js C12 用同一份,不各寫一次。 */
+const SCOPE_EVIDENCE = new Set(["guideline", "label_derived", "course", "clinical_judgment", "unknown"]);
+const SUBFIELD_ENUMS = {
+  "conditions.acupuncture_scope_zh": { evidence: SCOPE_EVIDENCE },
+  "conditions.acupuncture_scope_en": { evidence: SCOPE_EVIDENCE },
+};
+
+module.exports = { SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

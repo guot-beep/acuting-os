@@ -194,6 +194,7 @@ for (const [code, [max, angle]] of Object.entries(DEPTH)) {
     if (!String(r.acumethod_zh).split("\n")[0].includes(angle)) bad.push(`acumethod_zh: 第一行角度要是${angle}`);
     if (!EN_ANGLE[angle].test(r.acumethod_en || "")) bad.push("acumethod_en: 角度與中文不同");
     if (/^(SP21|PC3)$/.test(code)) for (const k of ["exam_pearl", "exam_pearl_en"]) if (firstMax(r[k]) !== max) bad.push(`${k}: 考點深度與課件不同`);
+    if (code === "BL45") for (const k of ["combine_points_zh", "clinical_pearls"]) if (/向椎體方向斜刺/.test(JSON.stringify(r[k] || ""))) bad.push(`${k}: 還有「向椎體斜刺 0.5～0.8」的副本`);
     return bad;
   };
   SABOTAGE[code] = [
