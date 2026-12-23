@@ -4,7 +4,7 @@ diff --git a/app.js b/app.js
 @@ -13399,6 +13399,34 @@ function renderAvsMedExclusions(kase) {
    return `<div class="avs-co-warn avs-co-med-exclusions">${blocks.join("")}</div>`;
  }
- 
+
 +/* 安全確認(C8 Rev 2):只給醫師看。跟 renderAvsMedExclusions 一樣從 live 病例現算,不寫進 snapshot。
 + * 內容是「病歷寫了什麼、要確認什麼」,不是停藥、改藥或能不能治療的建議。 */
 +const avsDrugRecords = () => globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
@@ -61,9 +61,9 @@ diff --git a/app.js b/app.js
        <section class="avs-co-section">
          <h3>5 · 回診 Follow-up</h3>
 @@ -13703,6 +13734,11 @@ function wireAvsCheckoutEvents() {
- 
+
    if (!avsWorkingDraft) return;   // 以下皆 draft 編輯模式
- 
+
 +  const warnBox = body.querySelector("#avsDraftWarnings");
 +  body.querySelectorAll("[data-avs-sel],[data-avs-text],[data-avs-custom-cat],[data-avs-custom-text]").forEach((el) => el.addEventListener("change", () => {
 +    if (warnBox) warnBox.innerHTML = avsDraftWarningsHtml(avsDraftFromScreen(body));

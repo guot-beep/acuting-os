@@ -2,9 +2,9 @@ diff --git a/js/avs.js b/js/avs.js
 --- a/js/avs.js
 +++ b/js/avs.js
 @@ -37,58 +37,366 @@
- 
+
    const AVS_CATEGORIES = ["aftercare", "lifestyle", "diet", "exercise", "special", "herb_caution"];
- 
+
 -  /* ---- 安全旗標正規化(§2.6)-------------------------------------------
 -   * case.safetyFlags 是自由字串(歷史資料含中英混寫)。這裡把別名正規化成
 -   * canonical safety.* token,規則評估一律 token 精確比對 —— 取代 v2 的
@@ -138,7 +138,7 @@ diff --git a/js/avs.js b/js/avs.js
 +    for (const a of SAFETY_ALIASES) for (const re of a.res) for (const m of clause.matchAll(new RegExp(re.source, "gi"))) out.push({ token: a.token, index: m.index, word: m[0] });
 +    return out;
 +  }
- 
+
 -  /* 否定句(2026-12-23):只有「否定詞緊貼在用語前面」才算沒有 —— 「無糖尿病」「not pregnant」「denies warfarin use」。
 -   * 其他一律當作有:不確定(「無法排除懷孕」「not pregnant?」)、沒做檢查(「no pregnancy test」)、
 -   * 只是今天沒吃(「no aspirin today」)、停藥(「warfarin stopped 2024」,停多久才算沒有是臨床判斷)。
@@ -401,7 +401,7 @@ diff --git a/js/avs.js b/js/avs.js
 +    const d = draft || {}, texts = [...(d.renderedAdvice || []).filter((a) => a.selected !== false), ...(d.clinicianAddedAdvice || [])].filter((a) => a.category === "herb_caution" && String(a.text_zh || "").trim()).map((a) => String(a.text_zh).trim());
 +    return texts.length && !(d.medicationInstructionsSnapshot || []).length ? [{ code: "herb_caution_without_medication_rows", message_zh: `有 ${texts.length} 句「中藥注意事項」不會印給病人:這份摘要沒有任何中藥或營養品列。請先補用藥,或把這幾句改放到別的類別。`, texts }] : [];
    }
- 
+
    /* ---- 療法來源解析(§7)------------------------------------------------
 @@ -128,7 +436,7 @@
     * 「為什麼建議?」展開,絕不進入病人輸出(render 端結構上拿不到它)。
@@ -436,7 +436,7 @@ diff --git a/js/avs.js b/js/avs.js
      }
      return out;
    }
- 
+
    /* 從 Visit + Case 結構化資料收集媒合上下文。絕不解析 SOAP 自由文字來
     * 「發明」診斷 —— 只讀已結構化的欄位(§2.5)。 */
 -  function buildMatchContext(kase, note) {
@@ -458,7 +458,7 @@ diff --git a/js/avs.js b/js/avs.js
      };
 @@ -194,10 +507,10 @@
    }
- 
+
    /* ---- Draft 生成(§4 Step 3-4)----------------------------------------- */
 -  function buildDraftSnapshot({ kase, note, library, clinic, modalityVocabulary, outcomeMetricDefs, nameOfAgent, now, version }) {
 -    const ctx = buildMatchContext(kase, note);
@@ -487,7 +487,7 @@ diff --git a/js/avs.js b/js/avs.js
 +  const BANNED_WORD_PREFIXES = ["herb", "formula", "pair", "point", "note", "case", "soap", "drug", "drugclass", "sym", "exam", "rf", "med", "handoff", "edu",
 +    "ear", "tung", "drugtarget", "supp", "functional", "exposure", "expevt", "adverse_event", "western_condition", "eastern_disease"];
    const WORD_ID = new RegExp(`(?:^|[^a-z0-9_])(${BANNED_WORD_PREFIXES.join("|")})\\.([a-z0-9][a-z0-9_]*)`, "g");
- 
+
    function canonicalizeForScan(text) {
 @@ -525,7 +839,22 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
          .replace(/&amp;/gi, "&");
@@ -511,7 +511,7 @@ diff --git a/js/avs.js b/js/avs.js
 +    const squash = (s) => s.replace(/[\s_-]+/g, "");
 +    return /\d/.test(code) && squash(code).length >= 5 && squash(variant).includes(squash(code));
    }
- 
+
    function findBannedTokens(text, patientCode) {
 @@ -535,16 +864,18 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
      for (const variant of [canon, visible]) {
@@ -527,13 +527,13 @@ diff --git a/js/avs.js b/js/avs.js
      }
      return [...hits];
    }
- 
+
    function checkPatientOutputSafety(html, kase) {
 -    return findBannedTokens(html, kase && kase.patientCode);
 +    // 顯示代號(displayCode)是族群字母+姓名縮寫,跟 patientCode 一樣不能印給病人
 +    return [...new Set([kase && kase.patientCode, kase && kase.displayCode].flatMap((code) => findBannedTokens(html, code)))];
    }
- 
+
    /* ---- 歷史 append-only 比對器(Codex NO-GO HIGH-1 修復)------------------
 @@ -649,6 +980,9 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
      SAFETY_CANONICAL_TOKENS: SAFETY_ALIASES.map((a) => a.token),
