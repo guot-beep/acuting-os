@@ -13,7 +13,7 @@ const load = (mutate = (s) => s) => {
   const out = mutate(code); if (mutate.length && mutate.name === "broken" && out === code) throw new Error("負控沒有改到程式,測試無效");
   const ctx = vm.createContext({ contentMode: "bilingual", channelPrefixMeta: {}, channelCodeFromPointCode: (c) => String(c).replace(/\d+$/, "") });
   vm.runInContext(out, ctx);
-  return (record, mode) => { ctx.contentMode = mode; const p = ctx.adapt361Record(record); return { text: ctx.needlingArticle(p), conflict: ctx.needlingDepthConflict(p) }; };
+  return (record, mode) => { ctx.contentMode = mode; const p = ctx.adapt361Record(record); return { point: p, text: ctx.needlingArticle(p), conflict: ctx.needlingDepthConflict(p) }; };
 };
 const g = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/generated/points_361.js"), "utf8"), Object.assign(g, { globalThis: g, window: g }));
 const pts = g.ACUTING_POINTS_361 || [];
@@ -34,6 +34,29 @@ ok(show({ ...X, danger: "第一句。\n第二句。" }, "english").text.split("(
 ok(/3 cun lateral/.test(show({ ...pts.find((p) => p.code === "SI14") }, "english").text), "定位數字(3 cun lateral)不受影響");
 ok(missing(load(function broken(s) { return s.replace(/for \(const line of point\.dangerLines[^\n]*/, ""); })).length >= withDanger.length, "負控:拿掉英文那一行,每一穴都抓得到");
 ok(leaks(load(function broken(s) { return s.replace("withholdDepth(point, asText(point.pointCautionsEn))", "asText(point.pointCautionsEn)"); })).length > 0, "負控:拿掉守門,深度就從禁忌行漏出來");
+// ---- 中文模式的【安全提醒】走同一道守門(ST12、SP21、CV22):上面剛說「不顯示數字」,下面不准照印同一個深度 ----
+const DEPTH_ZH = /(?:刺|進針|控制在?)[^。；;\n]*?\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋)/;
+const held = (r) => !!r.conflict && !r.conflict.endsWith("-soft"), heldPts = pts.filter((p) => held(show(p, "bilingual")));
+const zhLeaks = (view) => heldPts.filter((p) => DEPTH_ZH.test(view(p, "bilingual").text)).map((p) => p.code);
+ok(heldPts.length > 0 && zhLeaks(show).length === 0, `針法被攔的 ${heldPts.length} 穴,中文整段漏出深度 ${zhLeaks(show).length} ${zhLeaks(show).join(" ")}`);
+const touched = pts.filter((p) => { const r = show(p, "bilingual"); return !held(r) && r.point.cautions && !r.text.includes(r.point.cautions); }).map((p) => p.code);
+ok(touched.length === 0, `沒被攔的 ${pts.length - heldPts.length} 穴,安全提醒一字不動;被改到 ${touched.length} ${touched.slice(0, 5).join(" ")}`);
+const W = { code: "X4", needling: "直刺0.3～0.5寸", acumethod_zh: "直刺0.3～0.5寸", acumethod_en: "Perpendicular insertion 0.3–0.5 cun", contraindications: ["⚠️ 深刺可能刺穿肺 —— 嚴格控制在 0.3–0.5 吋", "動脈在旁開 4 寸處"], cautions: "嚴禁直刺過深，宜直刺 0.3-0.5 寸，深刺易傷及肺尖引起氣胸。" };
+const kept = show(W, "bilingual").text;
+ok(!/0\.[35]/.test(kept) && ["深刺可能刺穿肺", "嚴格控制在", "旁開 4 寸處", "嚴禁直刺過深", "深刺易傷及肺尖引起氣胸"].every((x) => kept.includes(x)), "只換掉深度:警告的其他字與定位數字都留著");
+ok(/0\.3/.test(load(function broken(s) { return s.replace("【安全提醒】\\n${withholdDepth(point, point.cautions)}", "【安全提醒】\\n${point.cautions}"); })(W, "bilingual").text), "負控:中文安全提醒不過守門就漏");
+// 診前單「可能遇到的問題」引用同一張卡的注意事項:卡片不顯示的深度,那裡也不准引。跑真的 clinicalBriefView 接線 + js/preshift.js
+const lookup = (mutate = (s) => s) => {
+  const body = extractFunctions(src, ["needling361Text", "adapt361Record", "needlingDepthConflict", "withholdDepth", "clinicalLearningForNote", "clinicalBriefView"]), out = mutate(body);
+  if (mutate.name === "broken" && out === body) throw new Error("負控沒有改到程式,測試無效");
+  const c = vm.createContext({ contentMode: "bilingual", channelPrefixMeta: {}, channelCodeFromPointCode: (x) => String(x).replace(/\d+$/, ""), localDateISO: () => "2026-01-09", window: { AcuTingClinicalBriefUI: { build: (item, o) => o } } });
+  vm.runInContext(out, c); c.points = pts.map((r) => c.adapt361Record(r));
+  return c.clinicalBriefView({}).summaryOptions.pointCautions;
+};
+const w = {}; vm.runInContext(fs.readFileSync(path.join(ROOT, "js/preshift.js"), "utf8"), vm.createContext(Object.assign(w, { window: w, globalThis: w })));
+const quoted = (pointCautions) => heldPts.filter((p) => [[], ["氣胸史(虛構)", "懷孕 12 週(虛構)"]].some((safetyFlags) => w.AcuTingPreshift.summarizeCase({ id: "c.x", safetyFlags, soapNotes: [{ visitDate: "2026-01-02", pointsUsed: p.code }] }, { today: "2026-01-09", pointCautions }).drafts.problems.some((x) => DEPTH_ZH.test(x.text)))).map((p) => p.code);
+ok(quoted(lookup()).length === 0, `診前單引出被攔的深度 ${quoted(lookup()).length} ${quoted(lookup()).join(" ")}`);
+ok(quoted(lookup(function broken(s) { return s.replace('return withholdDepth(p, [p.cautions, en].filter(Boolean).join("\\n"));', 'return [p.cautions, en].filter(Boolean).join("\\n");'); })).length > 0, "負控:診前單不過守門就引得出來");
 // ---- 危險句明寫禁直刺、針法卻寫直刺(GV1):兩種模式都不准再印針法 ----
 const P = (danger, zh, en) => show({ code: "X2", danger, needling: zh, acumethod_zh: zh, acumethod_en: en }, "english").conflict;
 const NEVER = "Rectum lies anterior — needle parallel to the sacrum, never perpendicular.";

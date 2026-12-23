@@ -3467,8 +3467,20 @@
     const rfTitle = (v) => (isRfObject(v)
       ? [v.rationale, v.source ? `來源:${v.source}` : ""].filter(Boolean).join(" · ") : "");
 
+    /* 病名卡有 113 條紅旗的 source 寫的是內部出處(「reused from data/pathology/… entity cond.x (rf.x.y)」)。
+     * 檔案路徑與記錄 id 不是給讀卡的人看的:換成那張卡的病名,後面另寫的外部出處(NIDDK、MedlinePlus)照留。
+     * 有路徑卻抓不到卡片 id:提示裡不印來源,紅旗文字照印。抓到 id 卻查不到病名:entityLabel 會美化 id ——
+     * 今天引用到的 48 張卡都查得到,由 scripts/test-tdis-red-flag-render.js 守。 */
+    const rfForReader = (v) => {
+      const s = isRfObject(v) ? String(v.source || "") : "";
+      if (!/\bdata\/[a-z_]+\//.test(s)) return v;
+      const cards = [...new Set(s.match(/\b(?:cond|tdis)\.[a-z0-9_]+/g) || [])].map((id) => entityLabel(id)).join(modeText("、", ", "));
+      const original = (s.match(/(?:original evidence |\/ (?=MedlinePlus))(.+)$/) || [])[1];
+      return { ...v, source: [cards && modeText(`沿用卡片「${cards}」的紅旗`, `carried over from the card: ${cards}`), original].filter(Boolean).join(" · ") };
+    };
+
     const redFlagRows = (c) => {
-      const zh = asList(c.red_flags_zh), en = asList(c.red_flags_en), ids = asList(c.red_flag_record_ids);
+      const zh = asList(c.red_flags_zh).map(rfForReader), en = asList(c.red_flags_en).map(rfForReader), ids = asList(c.red_flag_record_ids);
       const n = Math.max(zh.length, en.length);
       if (!n) return "";
       const rows = [];
@@ -3479,11 +3491,14 @@
         // 物件永遠不會等於 registry 的 trigger 字串,所以 aligned 自然為 false ——
         // 那是對的:沒有對齊就不該掛 registry 的分級。
         const aligned = f && (f.trigger_zh === zh[i] || (en[i] && f.trigger_en === en[i]));
-        const v = aligned && f.tier ? RF_TIER_VOCAB[f.tier] : null;
-        // registry 沒對上時,用紅旗自己帶的 urgency_level(物件形狀才有)
+        // registry 沒對上時,用紅旗自己帶的 urgency_level(物件形狀才有)。這一欄有兩套詞彙(待裁 C4):
+        // 病症卡寫 urgent,病名卡有 10 條寫 registry 的 urgent_referral / routine_referral —— 兩套都認,
+        // 不然分級標籤會靜靜消失。兩套都查不到:不印標籤,紅旗文字照印。
         const u = isRfObject(zh[i]) ? zh[i].urgency_level : (isRfObject(en[i]) ? en[i].urgency_level : null);
+        const tier = aligned && f.tier ? f.tier : u;
+        const v = RF_TIER_VOCAB[tier] || null;
         const badge = v
-          ? `<span class="k-red-flag-tier ${RF_TIER_CLASS[f.tier] || ""}">${esc(modeText(v.zh, String(v.en || "").split(/[—(]/)[0].trim()))}</span>`
+          ? `<span class="k-red-flag-tier ${RF_TIER_CLASS[tier] || ""}">${esc(modeText(v.zh, String(v.en || "").split(/[—(]/)[0].trim()))}</span>`
           : (u && RF_URGENCY_LABEL[u]
             ? `<span class="k-red-flag-tier ${RF_URGENCY_CLASS[u] || ""}">${esc(modeText(RF_URGENCY_LABEL[u].zh, RF_URGENCY_LABEL[u].en))}</span>`
             : "");
@@ -4104,6 +4119,7 @@ ${treatmentBlock(c)}
     const renderTdis = (list) => list.map((t) => `
       <article class="k-card k-condition-card" data-record-id="${esc(t.id)}">
         <header><strong>${esc(t.name_zh)} <small>${esc(t.name_en || "")}</small></strong>${statusPill(t.review_status)}${hasRedFlags(t) ? "" : noFlagBadge}</header>
+        ${redFlagRows(t)}
         <p class="k-meta">${esc(t.id)}${t.pinyin ? ` · ${esc(t.pinyin)}` : ""}${t.classical_source ? ` · ${esc(t.classical_source)}` : ""}</p>
         ${t.definition_zh ? `<p>${esc(t.definition_zh)}</p>` : ""}
         ${asList(t.key_manifestation_ids).length ? `<p class="k-tags">${symptomChips(asList(t.key_manifestation_ids))}</p>` : ""}
