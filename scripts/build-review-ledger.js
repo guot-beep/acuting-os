@@ -58,6 +58,9 @@ function safetySentences(v) {
     .map((x) => ({ part: i, text: x, kinds: KINDS.filter(([, re]) => re.test(L.normalizeText(x))).map(([k]) => k) })));
 }
 
+/** 訊號攤成一行字:「unit_number 中 0.3 cun ↔ 英 0.8 cun」。 */
+const signalRows = (l) => l.map((s) => [s.field, s.kind, s.index === null || s.index === undefined ? "" : `#${s.index}`, s.side || `${(s.zh || []).join("/")} ↔ ${(s.en || []).join("/")}`].filter(Boolean).join(" "));
+
 function resolvePatch(p, file) {
   const tracked = git(["ls-files", "data/staging"]).split("\n").find((x) => x.includes("queue_lift") && x.endsWith("/" + file));
   if (tracked) return { ref: "this_branch", path: tracked, text: fs.readFileSync(path.join(ROOT, tracked), "utf8") };
@@ -104,7 +107,7 @@ function build() {
         if (row.awaiting.includes("sol")) {
           const tier = solTier(it, r), k = it.record_id, g = sol.get(k) || { record_id: k, tier: 9, phase: phaseOf(k), packages: [], items: [] };
           row.sol_tier = tier; g.tier = Math.min(g.tier, tier); if (!g.packages.includes(x.p.package_id)) g.packages.push(x.p.package_id);
-          g.items.push({ item_id: it.item_id, field: it.field || "(整張新卡)", op: it.op, tier, content_sha: row.content_sha, ...(r.review_signals ? { signals: r.review_signals } : {}) }); sol.set(k, g);
+          g.items.push({ item_id: it.item_id, field: it.field || "(整張新卡)", op: it.op, tier, content_sha: row.content_sha, ...(r.review_signals ? { signals: signalRows(r.review_signals) } : {}) }); sol.set(k, g);
         }
       }
       items.push(row);
@@ -112,7 +115,7 @@ function build() {
         const mate = /_zh$/.test(it.field || "") ? byKey.get(`${it.record_id}::${it.field.replace(/_zh$/, "_en")}`) : null;
         const zh = safetySentences(it.op === "add_record" ? it.record : it.value), en = mate ? safetySentences(mate.value) : [];
         p18.push({ package_id: x.p.package_id, record_id: it.record_id, field: it.field || null, item_ids: [it.item_id, mate && mate.item_id].filter(Boolean), content_sha: [row.content_sha, mate && KI.contentSha(mate)].filter(Boolean), state: row.state,
-          kinds: [...new Set([...zh, ...en].flatMap((s) => s.kinds))], zh, en, one_sided: Boolean(mate) && (zh.length === 0) !== (en.length === 0), signals: r.review_signals || [], sources: (it.sources || []).map((s) => [s.type, s.id || s.locator || s.url].filter(Boolean).join(":").slice(0, 120)), sol_ruling: null });
+          kinds: [...new Set([...zh, ...en].flatMap((s) => s.kinds))], sentences_zh: zh.map((s) => s.text), sentences_en: en.map((s) => s.text), one_sided: Boolean(mate) && (zh.length === 0) !== (en.length === 0), signals: signalRows(r.review_signals || []), sources: (it.sources || []).map((s) => [s.type, s.id || s.locator || s.url].filter(Boolean).join(":").slice(0, 120)), sol_ruling: null });
       }
     });
   }
