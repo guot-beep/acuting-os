@@ -85,4 +85,7 @@ ok(steps.length > 0 && steps.every((p) => strong(show(p, "bilingual").moxa) === 
 ok(/孕婦/.test(pts.find((p) => p.code === "ST26").moxa_zh) && steps.some((p) => p.code === "ST26"), "孕婦禁灸不等於禁灸穴:ST26 不算在內");
 ok(saysYes(load(function broken(s) { return s.replace('if (moxaProhibited(point)) return "不宜灸";', ""); })).length >= noMoxa.length, "負控:拿掉頂端的禁灸判斷,每一穴都抓得到");
 ok(saysYes(load(function broken(s) { return s.replace("不建議|不宜|禁", "不建議|禁"); })).length === noMoxa.length, "負控:英文對照漏掉「不宜」,就會翻成 As indicated");
+const tileLeaks = (view) => heldPts.filter((p) => ["bilingual", "english"].some((m) => DEPTH_ZH.test(view(p, m).moxa) || DEPTH.test(view(p, m).moxa))).map((p) => p.code);
+ok(tileLeaks(show).length === 0, `針法被攔的 ${heldPts.length} 穴,頂端艾灸格的小字漏出深度 ${tileLeaks(show).length} ${tileLeaks(show).join(" ")}`);
+ok(tileLeaks(load(function broken(s) { return s.replace("(withholdDepth(point, point.cautions) || (prohibited", "(point.cautions || (prohibited"); })).length > 0, "負控:頂端格的小字不過守門就漏");
 console.log(fail ? `FAIL test-point-danger-render: ${fail}` : "PASS test-point-danger-render"); process.exit(fail ? 1 : 0);

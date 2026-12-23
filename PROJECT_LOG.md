@@ -5,7 +5,7 @@
 - **沒處理,要裁(1)**:15 個奇穴頂端也印「可施灸」,內文卻寫來源沒說或禁灸:EX-HN4 EX-HN5 EX-HN7 EX-HN9(eLotus 明列禁灸) EX-HN11 EX-HN12 EX-HN13 EX-HN17 EX-HN18 EX-HN19 EX-HN21 EX-HN22 EX-CA2 EX-UE7 EX-UE10。
 - **沒處理,要裁(2)**:課件 AP Point Book 有 43 穴寫 classically/traditionally not recommended to moxa(ST1、ST17 寫禁)。12 穴卡片已寫不宜;4 穴有註記但頂端仍印可施灸(LI1 LU3 LU11 SI18);27 穴的警告與標籤都沒提:LU8 LU10 ST7 ST32 SP1 SP7 SP9 SP16 SP20 SI9 BL11 BL30 BL36 BL37 BL40 BL43 BL62 TE16 TE18 GB15 GB22 GB29 GB33 GB42 CV15 GV6 GV7(BL36、BL37、BL43 課件另註 CAM text says OK)。
 - **沒處理,要裁(3)**:SP11、SP12、ST12 的標籤仍寫「可灸」,跟自己的艾灸欄相反;課件這三穴沒有寫灸法。
-- 測試:`node scripts/test-point-danger-render.js`(+6 條,含 2 條負控)。
+- 測試:`node scripts/test-point-danger-render.js`(+8 條,含 3 條負控;頂端格小字的深度守門改成實際渲染來查)。`test-withheld-depth.js` 的接線字串跟著程式搬動更新。
 
 # 2026-12-23 — ST12、SP21、CV22 中文警告裡被攔的深度不再印出(Claude;Ting「做最好的決定」)
 
