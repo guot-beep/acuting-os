@@ -51,6 +51,9 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 | `add_relation` | 加關聯 | `value` 是 id 陣列，只加不刪；指不到或指向退役 id 會被擋 |
 | `source_update` | 補出處 | 例如 `field: "field_sources.etiology_en"`，只加不刪 |
 
+`deepen` 也要帶 `expect`；沒帶時引擎拿 `base_main_sha` 當時的值比，兩者都沒有就擋（2026-12-23）。
+`source_update` 只能寫來源欄，`add_relation` 只收 id；正文一律用 `fill` / `deepen`。
+
 任何 op 都可以帶 `expect`。如果 main 在你開工之後被別人改過，這一條就會被擋成 `conflict`，
 不會蓋掉別人的修改。
 
@@ -64,6 +67,10 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
   任何欄位的正文出現急症、禁忌、停藥這類指示，中英成對一起算（2026-12-22 補上，詞表 `SAFETY_TEXT_RE`）。
 - 正文夾帶開發註記（`internal_note_in_content`，2026-12-22 補上）：檔名、「待建錄」寫在 manifest，不寫進會印到卡片的欄位。
 - 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
+- 英文欄寫佔位句而不是內容（2026-12-23）：「aligned to cautions_zh[2]」「listed on the canonical Chinese card」。中文寫禁深刺，英文就要寫出禁深刺。
+- 新藥卡寫了 `dailymed_setid` 或 `medlineplus_url_kind: verified_*`，卻沒有附查證帳：`{ "ledger": "<正式帳檔>", "rows": [...] }`，用 `--evidence` 帶入（2026-12-23）。
+- 針灸範圍的 `co_management` 寫到停藥，沒寫由開藥醫師決定（2026-12-23）。
+- 來源編號不可能是真的：PMID 不是數字、SetID 不是完整的 36 碼（2026-12-23）。
 - 指向退役記錄或退役 id。引擎會附上建議的正名，但不會自動改指。
 - 想改 `id`、`code`、`review_status`。
 - `_zh` 欄位裡出現英文句子，或 `_en` 欄位裡出現中文。
@@ -84,6 +91,11 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 - **數字**(參考值、危急值)沒有逐條出處就不寫;一律註明以該實驗室的報告區間為準。
 - `lab.*` 整個集合列為安全層:SOL 與臨床安全都要核准。集合在第一批核准時才登記,現在先交 staging。影像 11 項另案,先不轉。
 
+### 中英訊號（2026-12-23）
+
+引擎會比對每一對中英：帶單位的數字不同、只有一側寫禁止、只有一側寫急症。有訊號**不會擋**，但會送 SOL。
+這是機械比對，會誤報，也會漏；沒有訊號不代表內容正確。規則在 `scripts/lib/bilingual-safety-lint.js`。
+
 ## 五、交件前自己先跑
 
 ```bash
@@ -98,8 +110,10 @@ node scripts/knowledge-ingest.js check data/staging/<package>/<name>.patch.json
 
 ## 六、之後由 Claude 做（給 Antigravity 參考）
 
-1. 核准登記在 `data/ingest/approvals/<package>__<batch>.json`。高風險條目要 SOL 與臨床安全兩個核准，
+0. 入庫前先模擬：`node scripts/simulate-ingest.js <patch>... --evidence <帳>`，在拋棄式樹真的寫入並跑正式驗證器，變糟 0 才往下走。
+1. 核准登記在 `data/ingest/approvals/<package>__<batch>.json`（契約 `acuting-knowledge-approvals-v2`，2026-12-23）：每條附 `content_sha`，
+   內容改一個字舊核准就失效；Ting、SOL、臨床安全各要 `signoffs.<gate> = { by, date, quote }`；`"*"` 只能用在架構核准。高風險條目要 SOL 與臨床安全兩個核准，
    `deepen` / `correct` 要 Ting 核准。
 2. 執行 `apply --approvals ... --build`。只寫 ready 的條目，其他的繼續隔離，不用整包一起過。
    重跑不會重複寫入。每次寫入會留下 `data/ingest/audit/` 稽核檔，`rollback <稽核檔>` 可以逐條還原。
-3. 每個研究包的狀態記在 `data/ingest/review_queue.json`。
+3. 逐條狀態、退件原因、負責人、SOL 先後順序由 `node scripts/build-review-ledger.js` 算出，不手填。每個研究包的狀態記在 `data/ingest/review_queue.json`。

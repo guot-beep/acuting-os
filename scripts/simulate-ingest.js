@@ -19,7 +19,7 @@ const git = (a, cwd = REPO) => execFileSync("git", a, { cwd, encoding: "utf8", m
 /** 只跑唯讀驗證器:test-*-negative 會改寫資料檔,兩棵樹各自獨立仍不需要。 */
 function validatorsFrom(yml) {
   const cmds = [...yml.matchAll(/^\s*(?:- )?run:\s*(node scripts\/(?:validate-|check-validation-ratchet|test-safety-direction|test-withheld-depth|check-canon-no-loss)[^\n]*)$/gm)].map((m) => m[1].trim());
-  const out = [...new Set(cmds)].filter((c) => !/ui-freeze|[|&><$]/.test(c));
+  const out = [...new Set(cmds)].filter((c) => !/ui-freeze|--self-test|[|&><$]/.test(c)); // --self-test 不讀資料,前後一定一樣
   if (!out.length) throw new Error("從 validate.yml 抽到 0 支驗證器 —— 解析壞了,不能當成全過");
   return out;
 }
@@ -72,7 +72,7 @@ async function main(argv) {
       });
       const res = KI.applyPatch(store, patch, { byItem });
       const reasons = {}; for (const r of res.results) if (r.status !== "ready") for (const x of r.reasons) { const k = x.split(":")[0]; reasons[k] = (reasons[k] || 0) + 1; }
-      summary.patches.push({ file: path.basename(f), items: patch.items.length, written: res.entries.length, not_written: reasons });
+      summary.patches.push({ file: path.basename(f), items: patch.items.length, written: res.entries.filter((e) => e.op !== "evidence_row").length, not_written: reasons });
     }
     for (const t of trees) execFileSync(process.execPath, ["scripts/build-data.js"], { cwd: t, stdio: "ignore" });
     const cmds = validatorsFrom(fs.readFileSync(path.join(REPO, ".github/workflows/validate.yml"), "utf8"));

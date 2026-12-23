@@ -583,5 +583,20 @@ t("對側是一段文字時,本側交一段文字不算形狀不合(不受其他
   assert.ok(!go("drug.digoxin").some((x) => /^shape_mismatch/.test(x))); assert.ok(go("drug.g").some((x) => /^shape_mismatch/.test(x)));
 });
 
+t("帳本:一條退件只有一個主因與負責人;安全句逐句抽出、中英都抽得到;SOL 排序先看線上要改的", () => {
+  const B = require("./build-review-ledger.js");
+  assert.deepStrictEqual(B.primaryReason(["pair_held: x", "shape_mismatch: y", "conflict: z"]), { code: "conflict", owner: "antigravity" });
+  assert.strictEqual(B.primaryReason(["new_field: a"]).owner, "claude");
+  assert.strictEqual(B.primaryReason(["something_new: a"]).code, "something_new", "沒登記的原因不能被吞掉");
+  const all = [...fs.readFileSync(path.join(__dirname, "knowledge-ingest.js"), "utf8").matchAll(/reasons\.push\([`"]([a-z_]+)[:`"]/g)].map((x) => x[1]).filter((x) => x !== "schema");
+  assert.ok(all.length > 20); const known = new Set(B.REASONS.map(([k]) => k)); assert.deepStrictEqual([...new Set(all)].filter((x) => !known.has(x)), [], "引擎的每個退件原因都要有負責人");
+  const s = B.safetySentences(["平常多喝水。胸痛立即撥打 911!休息即可。", { a: "Stop taking it. Rest." }]);
+  assert.deepStrictEqual(s.map((x) => x.text), ["胸痛立即撥打 911!", "Stop taking it."]); assert.deepStrictEqual(s[1].kinds, ["stop_medication"]);
+  const tier = (it, r = {}) => B.solTier(it, r);
+  assert.strictEqual(tier({ op: "correct", field: "summary_en", record_id: "x" }), 1);
+  assert.strictEqual(tier({ op: "fill", field: "inquiry_zh", record_id: "x" }, { review_signals: [{ kind: "unit_number" }] }), 2);
+  assert.strictEqual(tier({ op: "fill", field: "cautionsEn", record_id: "ST36" }), 3); assert.strictEqual(tier({ op: "fill", field: "inquiry_zh", record_id: "x" }), 4);
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

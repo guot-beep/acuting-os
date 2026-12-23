@@ -19,24 +19,36 @@
     "with_contract_patch": 21,
     "superseded": 7,
     "legacy_or_research": 11,
+    "items": 3586,
     "ready": 0,
-    "needs_approval": 3422,
-    "blocked": 150,
+    "needs_approval": 3346,
+    "blocked": 228,
+    "superseded_items": 12,
+    "already_applied": 0,
     "awaiting": {
-      "ting": 1030,
-      "sol": 1490,
-      "clinical_safety": 1490
+      "ting": 973,
+      "sol": 1481,
+      "clinical_safety": 1481
     },
-    "no_sol_or_ting_gate": 1476,
-    "superseded_items": 14,
-    "returned_by_review": 5,
-    "by_class": {
-      "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 150,
-      "C_clinical_safety": 1490,
-      "D_ting": 1932,
-      "E_superseded": 14
-    }
+    "no_sol_or_ting_gate": 1439,
+    "returned_by_reason": {
+      "shape_mismatch": 134,
+      "scope_of_practice": 2,
+      "value_not_in_vocabulary": 10,
+      "internal_note_in_content": 74,
+      "held_by_package": 8
+    },
+    "returned_by_owner": {
+      "antigravity": 228
+    },
+    "sol_by_tier": {
+      "1": 70,
+      "2": 245,
+      "3": 635,
+      "4": 531
+    },
+    "cross_package_collisions": 0,
+    "returned_by_review": 5
   },
   "packages": [
     {
@@ -93,6 +105,14 @@
         "patch_files": [
           "p07_herbal_safety_9_records.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p07_herbal_safety_9_records.patch.json",
+            "ref": "antigravity/p07-herbal-safety-native-patch-20261221@373a32d4",
+            "path": "data/staging/package07/p07_herbal_safety_9_records.patch.json",
+            "sha256": "b6bbcadfb2fd69f2"
+          }
+        ],
         "ready": 0,
         "needs_approval": 35,
         "blocked": 0,
@@ -103,7 +123,8 @@
           "clinical_safety": 26
         },
         "no_sol_or_ting_gate": 0,
-        "superseded": 8
+        "superseded": 8,
+        "returned_reasons": {}
       },
       "research_branch": "antigravity/p07-academic-safety-research-20261216"
     },
@@ -527,16 +548,28 @@
         "patch_files": [
           "p13_batch1_lifted.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p13_batch1_lifted.patch.json",
+            "ref": "claude/p12-atomic-staging-20261221@4c02c204",
+            "path": "data/staging/package13/p13_batch1_lifted.patch.json",
+            "sha256": "93f91e1c0dcc3d1d"
+          }
+        ],
         "ready": 0,
         "needs_approval": 250,
         "blocked": 76,
         "awaiting": {
           "architecture": 250,
           "ting": 0,
-          "sol": 57,
-          "clinical_safety": 57
+          "sol": 61,
+          "clinical_safety": 61
         },
-        "no_sol_or_ting_gate": 193
+        "no_sol_or_ting_gate": 189,
+        "superseded": 0,
+        "returned_reasons": {
+          "shape_mismatch": 76
+        }
       },
       "companion_branch": "claude/p12-atomic-staging-20261221",
       "architecture_review_note": "2026-12-22 第二輪:正文讀過,250 條待核准裡 152 條可進第一批。 2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。"
@@ -569,18 +602,30 @@
         "patch_files": [
           "p13_batch2_29_conditions.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p13_batch2_29_conditions.patch.json",
+            "ref": "this_branch",
+            "path": "data/staging/queue_lift_20261222/p13_batch2_29_conditions.patch.json",
+            "sha256": "da962b84a6beecfa"
+          }
+        ],
         "ready": 0,
-        "needs_approval": 197,
-        "blocked": 32,
+        "needs_approval": 195,
+        "blocked": 34,
         "awaiting": {
-          "architecture": 197,
+          "architecture": 195,
           "ting": 25,
-          "sol": 58,
-          "clinical_safety": 58
+          "sol": 70,
+          "clinical_safety": 70
         },
-        "no_sol_or_ting_gate": 114,
-        "note": "數字以 claude_lift 那份為準",
-        "returned_by_review": 3
+        "no_sol_or_ting_gate": 100,
+        "superseded": 0,
+        "returned_reasons": {
+          "shape_mismatch": 32,
+          "scope_of_practice": 2
+        },
+        "note": "數字以 claude_lift 那份為準"
       },
       "architecture_review_note": "2026-12-22 第二輪:正文讀過,114 條可進第一批。 2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。",
       "claude_lift": "data/staging/queue_lift_20261222/p13_batch2_29_conditions.patch.json"
@@ -613,18 +658,29 @@
         "patch_files": [
           "p13_batch3_29_final_p1_conditions.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p13_batch3_29_final_p1_conditions.patch.json",
+            "ref": "this_branch",
+            "path": "data/staging/queue_lift_20261222/p13_batch3_29_final_p1_conditions.patch.json",
+            "sha256": "166849ef84781043"
+          }
+        ],
         "ready": 0,
         "needs_approval": 198,
         "blocked": 26,
         "awaiting": {
           "architecture": 198,
           "ting": 11,
-          "sol": 68,
-          "clinical_safety": 68
+          "sol": 76,
+          "clinical_safety": 76
         },
-        "no_sol_or_ting_gate": 119,
-        "note": "數字以 claude_lift 那份為準",
-        "returned_by_review": 2
+        "no_sol_or_ting_gate": 111,
+        "superseded": 0,
+        "returned_reasons": {
+          "shape_mismatch": 26
+        },
+        "note": "數字以 claude_lift 那份為準"
       },
       "architecture_review_note": "2026-12-22 第二輪:正文讀過,117 條可進第一批。 2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。",
       "claude_lift": "data/staging/queue_lift_20261222/p13_batch3_29_final_p1_conditions.patch.json"
@@ -656,16 +712,26 @@
         "patch_files": [
           "p14_batch1_lifted.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p14_batch1_lifted.patch.json",
+            "ref": "claude/p12-atomic-staging-20261221@4c02c204",
+            "path": "data/staging/package14/p14_batch1_lifted.patch.json",
+            "sha256": "695400a8dddb2693"
+          }
+        ],
         "ready": 0,
         "needs_approval": 679,
         "blocked": 0,
         "awaiting": {
           "architecture": 679,
           "ting": 0,
-          "sol": 231,
-          "clinical_safety": 231
+          "sol": 233,
+          "clinical_safety": 233
         },
-        "no_sol_or_ting_gate": 448
+        "no_sol_or_ting_gate": 446,
+        "superseded": 0,
+        "returned_reasons": {}
       },
       "companion_branch": "claude/p12-atomic-staging-20261221",
       "architecture_review_note": "2026-12-22 第二輪:25 張正文讀過,改回部分通過。 7 個新欄位已登記且畫面會印;真瀏覽器中英文各看過一張。"
@@ -698,6 +764,14 @@
         "patch_files": [
           "p14_batch2_31_p1_patterns.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p14_batch2_31_p1_patterns.patch.json",
+            "ref": "antigravity/p14-tcm-pattern-deepening-batch2-20261216@97df52b7",
+            "path": "data/staging/package14_batch2/p14_batch2_31_p1_patterns.patch.json",
+            "sha256": "06bd15bc24b0aecb"
+          }
+        ],
         "ready": 0,
         "needs_approval": 299,
         "blocked": 16,
@@ -707,7 +781,12 @@
           "sol": 34,
           "clinical_safety": 34
         },
-        "no_sol_or_ting_gate": 225
+        "no_sol_or_ting_gate": 225,
+        "superseded": 0,
+        "returned_reasons": {
+          "value_not_in_vocabulary": 10,
+          "internal_note_in_content": 6
+        }
       },
       "architecture_review_note": "2026-12-22 第二輪:31 張正文讀過。 related_tcm_disease_ids 目前沒有畫面會印,先補渲染端(Codex)再收那幾條;其餘通過。"
     },
@@ -767,17 +846,34 @@
           "p17_batch1_high_risk_25.patch.json",
           "p17_urgent_sibling_safety_corrections.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p17_batch1_high_risk_25.patch.json",
+            "ref": "antigravity/p17-b1-native-and-urgent-siblings-20261221@f95fe8b9",
+            "path": "data/staging/package17/p17_batch1_high_risk_25.patch.json",
+            "sha256": "1fb46a457a4883c3"
+          },
+          {
+            "file": "p17_urgent_sibling_safety_corrections.patch.json",
+            "ref": "antigravity/p17-b1-native-and-urgent-siblings-20261221@f95fe8b9",
+            "path": "data/staging/package17/p17_urgent_sibling_safety_corrections.patch.json",
+            "sha256": "64a1352cb2d3f929"
+          }
+        ],
         "ready": 0,
-        "needs_approval": 110,
-        "blocked": 0,
+        "needs_approval": 86,
+        "blocked": 26,
         "awaiting": {
-          "architecture": 110,
-          "ting": 58,
-          "sol": 85,
-          "clinical_safety": 85
+          "architecture": 86,
+          "ting": 40,
+          "sol": 61,
+          "clinical_safety": 61
         },
         "no_sol_or_ting_gate": 25,
-        "superseded": 5
+        "superseded": 3,
+        "returned_reasons": {
+          "internal_note_in_content": 26
+        }
       },
       "research_branch": "antigravity/p17-acupoints-high-risk-batch1-20261216",
       "architecture_review_note": "2026-12-22 第三輪:來源欄 25 穴的 PMID 都存在、篇名對得上。 "
@@ -808,17 +904,34 @@
           "p17_batch2_thoracic_abdom_30.patch.json",
           "urgent_safety_corrections.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p17_batch2_thoracic_abdom_30.patch.json",
+            "ref": "antigravity/p17-acupoints-high-risk-batch2-20261216@f2d0e5a4",
+            "path": "data/staging/package17_batch2/p17_batch2_thoracic_abdom_30.patch.json",
+            "sha256": "a5322a0d9a6baad6"
+          },
+          {
+            "file": "urgent_safety_corrections.patch.json",
+            "ref": "antigravity/p17-acupoints-high-risk-batch2-20261216@f2d0e5a4",
+            "path": "data/staging/package17_batch2/urgent_safety_corrections.patch.json",
+            "sha256": "332b8264dd14944f"
+          }
+        ],
         "ready": 0,
-        "needs_approval": 132,
-        "blocked": 0,
+        "needs_approval": 117,
+        "blocked": 15,
         "awaiting": {
-          "architecture": 132,
-          "ting": 62,
-          "sol": 102,
-          "clinical_safety": 102
+          "architecture": 117,
+          "ting": 47,
+          "sol": 87,
+          "clinical_safety": 87
         },
         "no_sol_or_ting_gate": 30,
-        "superseded": 1
+        "superseded": 1,
+        "returned_reasons": {
+          "internal_note_in_content": 15
+        }
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄 30 穴的 PMID 都存在、篇名與作者對得上。 "
     },
@@ -848,16 +961,28 @@
         "patch_files": [
           "p17_batch3_head_neck_neurovascular_extra_30.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p17_batch3_head_neck_neurovascular_extra_30.patch.json",
+            "ref": "antigravity/p17-acupoints-head-neck-extra-batch3-20261216@5ecfaa3d",
+            "path": "data/staging/package17_batch3/p17_batch3_head_neck_neurovascular_extra_30.patch.json",
+            "sha256": "2a117cc5d3ae99aa"
+          }
+        ],
         "ready": 0,
-        "needs_approval": 110,
-        "blocked": 0,
+        "needs_approval": 99,
+        "blocked": 11,
         "awaiting": {
-          "architecture": 110,
-          "ting": 57,
-          "sol": 80,
-          "clinical_safety": 80
+          "architecture": 99,
+          "ting": 46,
+          "sol": 69,
+          "clinical_safety": 69
         },
-        "no_sol_or_ting_gate": 30
+        "no_sol_or_ting_gate": 30,
+        "superseded": 0,
+        "returned_reasons": {
+          "internal_note_in_content": 11
+        }
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄 30 穴的 PMID 都存在、篇名對得上。 "
     },
@@ -885,16 +1010,28 @@
         "patch_files": [
           "p17_batch4_extremities_joints_extra_30.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p17_batch4_extremities_joints_extra_30.patch.json",
+            "ref": "antigravity/p17-acupoints-extremities-extra-batch4-20261217@40554dfe",
+            "path": "data/staging/package17_batch4/p17_batch4_extremities_joints_extra_30.patch.json",
+            "sha256": "af9040d2ca053537"
+          }
+        ],
         "ready": 0,
-        "needs_approval": 130,
-        "blocked": 0,
+        "needs_approval": 114,
+        "blocked": 16,
         "awaiting": {
-          "architecture": 130,
-          "ting": 96,
-          "sol": 81,
-          "clinical_safety": 81
+          "architecture": 114,
+          "ting": 83,
+          "sol": 73,
+          "clinical_safety": 73
         },
-        "no_sol_or_ting_gate": 15
+        "no_sol_or_ting_gate": 11,
+        "superseded": 0,
+        "returned_reasons": {
+          "internal_note_in_content": 16
+        }
       },
       "architecture_review_note": "2026-12-22 第三輪:只差架構核准的 15 條讀過(5 穴來源、5 個經外奇穴解剖中英),沒有退件,等 Ting 點頭。 "
     },
@@ -951,16 +1088,26 @@
         "patch_files": [
           "p18_symptoms_batch2_27.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p18_symptoms_batch2_27.patch.json",
+            "ref": "antigravity/p18-symptom-differential-chains-batch2-20261217@ad107002",
+            "path": "data/staging/package18_batch2/p18_symptoms_batch2_27.patch.json",
+            "sha256": "95f241dd1e450c06"
+          }
+        ],
         "ready": 0,
         "needs_approval": 135,
         "blocked": 0,
         "awaiting": {
           "architecture": 135,
           "ting": 133,
-          "sol": 50,
-          "clinical_safety": 50
+          "sol": 54,
+          "clinical_safety": 54
         },
-        "no_sol_or_ting_gate": 2
+        "no_sol_or_ting_gate": 2,
+        "superseded": 0,
+        "returned_reasons": {}
       },
       "architecture_review_note": "2026-12-22 第三輪:面痛鑑別中英 2 條讀過,沒有退件,等 Ting 點頭。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。27 張都附同一組教科書,沒有頁碼。"
     },
@@ -990,16 +1137,26 @@
         "patch_files": [
           "p18_symptoms_batch1_25.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p18_symptoms_batch1_25.patch.json",
+            "ref": "antigravity/p18-symptom-differential-chains-batch1-20261216@91dd0d69",
+            "path": "data/staging/package18_symptoms/p18_symptoms_batch1_25.patch.json",
+            "sha256": "978f55c8cbcbdee3"
+          }
+        ],
         "ready": 0,
         "needs_approval": 151,
         "blocked": 0,
         "awaiting": {
           "architecture": 151,
           "ting": 113,
-          "sol": 34,
-          "clinical_safety": 34
+          "sol": 42,
+          "clinical_safety": 42
         },
-        "no_sol_or_ting_gate": 22
+        "no_sol_or_ting_gate": 20,
+        "superseded": 0,
+        "returned_reasons": {}
       },
       "architecture_review_note": "2026-12-22 第三輪:只差架構核准的 22 條讀過(面紅、腰痠兩張),其餘 20 條等 Ting 點頭。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
@@ -1037,16 +1194,40 @@
           "p12_atomic_drugs.patch.json",
           "p12_atomic_drugs_held.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p12_atomic_taxonomy.patch.json",
+            "ref": "claude/p12-atomic-staging-20261221@4c02c204",
+            "path": "data/staging/package12_atomic/p12_atomic_taxonomy.patch.json",
+            "sha256": "1c999fbc64f2fb36"
+          },
+          {
+            "file": "p12_atomic_drugs.patch.json",
+            "ref": "claude/p12-atomic-staging-20261221@4c02c204",
+            "path": "data/staging/package12_atomic/p12_atomic_drugs.patch.json",
+            "sha256": "73c6aed9d33d9f45"
+          },
+          {
+            "file": "p12_atomic_drugs_held.patch.json",
+            "ref": "claude/p12-atomic-staging-20261221@4c02c204",
+            "path": "data/staging/package12_atomic/p12_atomic_drugs_held.patch.json",
+            "sha256": "dd4a3e4c3ffcfe69"
+          }
+        ],
         "ready": 0,
-        "needs_approval": 307,
-        "blocked": 0,
+        "needs_approval": 299,
+        "blocked": 8,
         "awaiting": {
-          "architecture": 307,
+          "architecture": 299,
           "ting": 0,
-          "sol": 162,
-          "clinical_safety": 162
+          "sol": 155,
+          "clinical_safety": 155
         },
-        "no_sol_or_ting_gate": 145
+        "no_sol_or_ting_gate": 144,
+        "superseded": 0,
+        "returned_reasons": {
+          "held_by_package": 8
+        }
       }
     },
     {
@@ -1074,6 +1255,20 @@
           "p12_main65_safety_zh_immediate_7.patch.json",
           "p12_main65_field_extension_88.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p12_main65_safety_zh_immediate_7.patch.json",
+            "ref": "antigravity/p12-main65-safety-zh-translation-20261221@c5619cae",
+            "path": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json",
+            "sha256": "47ea73079e7b57d5"
+          },
+          {
+            "file": "p12_main65_field_extension_88.patch.json",
+            "ref": "claude/p12-atomic-staging-20261221@4c02c204",
+            "path": "data/staging/package12_main_safety_zh/p12_main65_field_extension_88.patch.json",
+            "sha256": "6088e9aa3de49223"
+          }
+        ],
         "ready": 0,
         "needs_approval": 95,
         "blocked": 0,
@@ -1083,7 +1278,9 @@
           "sol": 95,
           "clinical_safety": 95
         },
-        "no_sol_or_ting_gate": 0
+        "no_sol_or_ting_gate": 0,
+        "superseded": 0,
+        "returned_reasons": {}
       }
     },
     {
@@ -1110,6 +1307,14 @@
         "patch_files": [
           "p17_batch5_30_torso_spine_vascular.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p17_batch5_30_torso_spine_vascular.patch.json",
+            "ref": "antigravity/p17-acupoints-batch5-20261221@9d59e9e0",
+            "path": "data/staging/package17_batch5/p17_batch5_30_torso_spine_vascular.patch.json",
+            "sha256": "f2307f9704dd6821"
+          }
+        ],
         "ready": 0,
         "needs_approval": 94,
         "blocked": 0,
@@ -1119,7 +1324,9 @@
           "sol": 94,
           "clinical_safety": 94
         },
-        "no_sol_or_ting_gate": 0
+        "no_sol_or_ting_gate": 0,
+        "superseded": 0,
+        "returned_reasons": {}
       }
     },
     {
@@ -1146,16 +1353,26 @@
         "patch_files": [
           "p17_batch6_30_gb_repairs_and_extra.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p17_batch6_30_gb_repairs_and_extra.patch.json",
+            "ref": "antigravity/p17-acupoints-batch6-20261221@32ca58e5",
+            "path": "data/staging/package17_batch6/p17_batch6_30_gb_repairs_and_extra.patch.json",
+            "sha256": "7ffe959b232e4a2e"
+          }
+        ],
         "ready": 0,
         "needs_approval": 121,
         "blocked": 0,
         "awaiting": {
           "architecture": 121,
           "ting": 61,
-          "sol": 114,
-          "clinical_safety": 114
+          "sol": 116,
+          "clinical_safety": 116
         },
-        "no_sol_or_ting_gate": 6
+        "no_sol_or_ting_gate": 4,
+        "superseded": 0,
+        "returned_reasons": {}
       },
       "architecture_review_note": "2026-12-22 第三輪:只差架構核准的 6 條讀過,另 4 條等 Ting 點頭。 "
     },
@@ -1184,16 +1401,26 @@
         "patch_files": [
           "p18_symptoms_batch3_25.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p18_symptoms_batch3_25.patch.json",
+            "ref": "antigravity/p18-symptom-differential-chains-batch3-20261221@41a64615",
+            "path": "data/staging/package18_batch3/p18_symptoms_batch3_25.patch.json",
+            "sha256": "defe6715cf1fc7f6"
+          }
+        ],
         "ready": 0,
         "needs_approval": 89,
         "blocked": 0,
         "awaiting": {
           "architecture": 89,
           "ting": 64,
-          "sol": 28,
-          "clinical_safety": 28
+          "sol": 30,
+          "clinical_safety": 30
         },
-        "no_sol_or_ting_gate": 25
+        "no_sol_or_ting_gate": 25,
+        "superseded": 0,
+        "returned_reasons": {}
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄 3 個 PMID 都存在、篇名對得上。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
@@ -1222,16 +1449,26 @@
         "patch_files": [
           "p18_symptoms_batch4_25.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p18_symptoms_batch4_25.patch.json",
+            "ref": "antigravity/p18-symptom-differential-chains-batch4-20261221@d63d1b6d",
+            "path": "data/staging/package18_batch4/p18_symptoms_batch4_25.patch.json",
+            "sha256": "a8e6b3c5eeb64363"
+          }
+        ],
         "ready": 0,
         "needs_approval": 93,
         "blocked": 0,
         "awaiting": {
           "architecture": 93,
           "ting": 68,
-          "sol": 30,
-          "clinical_safety": 30
+          "sol": 34,
+          "clinical_safety": 34
         },
-        "no_sol_or_ting_gate": 25
+        "no_sol_or_ting_gate": 25,
+        "superseded": 0,
+        "returned_reasons": {}
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄讀過。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
@@ -1260,16 +1497,26 @@
         "patch_files": [
           "p18_symptoms_batch5_26.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p18_symptoms_batch5_26.patch.json",
+            "ref": "antigravity/p18-symptom-differential-chains-batch5-20261221@e4372533",
+            "path": "data/staging/package18_batch5/p18_symptoms_batch5_26.patch.json",
+            "sha256": "8e281e412b9d93dc"
+          }
+        ],
         "ready": 0,
         "needs_approval": 94,
         "blocked": 0,
         "awaiting": {
           "architecture": 94,
           "ting": 68,
-          "sol": 28,
-          "clinical_safety": 28
+          "sol": 32,
+          "clinical_safety": 32
         },
-        "no_sol_or_ting_gate": 26
+        "no_sol_or_ting_gate": 26,
+        "superseded": 0,
+        "returned_reasons": {}
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄 2 個 PMID 都存在、篇名對得上。 2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。26 張都附同一組教科書,沒有頁碼。"
     },
@@ -1299,16 +1546,26 @@
         "patch_files": [
           "p18_symptoms_batch6_26.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "p18_symptoms_batch6_26.patch.json",
+            "ref": "this_branch",
+            "path": "data/staging/queue_lift_20261222/p18_symptoms_batch6_26.patch.json",
+            "sha256": "d2b9371d3929fcb3"
+          }
+        ],
         "ready": 0,
         "needs_approval": 98,
         "blocked": 0,
         "awaiting": {
           "architecture": 98,
           "ting": 72,
-          "sol": 28,
-          "clinical_safety": 28
+          "sol": 34,
+          "clinical_safety": 34
         },
         "no_sol_or_ting_gate": 26,
+        "superseded": 0,
+        "returned_reasons": {},
         "note": "數字以 claude_lift 那份為準"
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄重查。 2026-12-22:原本標通過,改回部分通過。血尿指引的正確 PMID 由 Antigravity 查證後交,不猜。",
@@ -1383,6 +1640,14 @@
         "patch_files": [
           "en_direction_5.patch.json"
         ],
+        "patch_refs": [
+          {
+            "file": "en_direction_5.patch.json",
+            "ref": "claude/review-queue-20261222@4f87487f",
+            "path": "data/staging/needling_direction_20261222/en_direction_5.patch.json",
+            "sha256": "5493f4cfe080153a"
+          }
+        ],
         "ready": 0,
         "needs_approval": 5,
         "blocked": 0,
@@ -1392,7 +1657,9 @@
           "sol": 5,
           "clinical_safety": 5
         },
-        "no_sol_or_ting_gate": 0
+        "no_sol_or_ting_gate": 0,
+        "superseded": 0,
+        "returned_reasons": {}
       }
     }
   ]
