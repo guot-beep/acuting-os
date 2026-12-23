@@ -285,6 +285,8 @@ jobs:
         run: node scripts/test-safety-direction-regressions.js
       - name: knowledge review queue shape
         run: node scripts/knowledge-ingest.js queue --check
+      - name: patient education contract (red flags, clinical states, D39 triggers, external image allowlist)
+        run: node scripts/test-patient-education-contract.js
 
       - name: CARE draft PHI export boundary (never claims a draft is clean)
         run: node scripts/validate-care-draft-phi.js

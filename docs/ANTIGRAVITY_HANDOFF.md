@@ -17,7 +17,7 @@
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `373a32d4` | 待核准 43(Ting 40 · SOL/安全 25) | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | on_hold |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | not_ready(正式上線暫停) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -50,6 +50,67 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 0) | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 2) | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
+
+### ✅ R4 個人化衛教(`SOL-ANTI-20261221-R4`)— Ting 2026-12-22 授權,**研究與 staging 可開工**
+
+R4 是 `package08` 的子包,不開新包。**Production Authorization = NOT_GRANTED**。
+Ting 原話:「授權並併進 main」。她回答的問題是:解除 P08「研究與 staging」的暫停(正式上線繼續暫停),並把這條 R4 分支併進 main。
+**只解除研究與 staging;P08 的正式上線繼續暫停。** 這句不是醫學核准,也不是 D41 核准。
+
+**P08 為什麼暫停(2026-12-22 核對)**
+
+| 原因 | 現況 |
+|---|---|
+| 沒有正式集合與畫面、三個資料契約沒定 | 契約已定(下方規格),集合位置預留;畫面未做 |
+| DEC_05 紅旗格式不完整怎麼處理 | 架構已裁,四個洞要 Rev 8 補;臨床內容待 SOL |
+| SOL 未驗收 Rev 7 | **仍未結** |
+
+前兩項不再擋研究與 staging;第三項只擋正式上線。
+規格正本:[`docs/PATIENT_EDUCATION_CONTRACT.md`](PATIENT_EDUCATION_CONTRACT.md)。blueprint 本機有兩版,GAP 編號不同;下表用內容對。
+
+| 裁決 | 對應(舊版 / Rev2) | 結果 |
+|---|---|---|
+| DEC_05 | — | **有條件通過**:四個洞要補(契約 §3),SOL 仍須確認臨床內容 |
+| DOMS、橫紋肌溶解、肌痛的 id | GAP_01 / GAP_01 | 查過 511 筆病症、154 筆症狀,三者都沒有同義卡。`cond.rhabdomyolysis`、`sym.myalgia` 的新卡提案已由 Claude 寫好(`data/staging/package08/r4_cards/`),待審;**不建 `cond.doms`**(不是疾病)。纖維肌痛症、風濕性多肌痛症、`sym.muscle_cramp` 都不是同義 |
+| `edu.*` 集合 | — / GAP_02 | 位置預留,第一批內容核准時才登記;先用契約自檢 |
+| 派工登記 | — / GAP_03 | 本節即登記,2026-12-22 生效 |
+| 功能、語言、飲食欄位 | GAP_02 / GAP_04 | 最小格式已定(契約 §4),資料層還沒做 |
+| 8 個 safety token | GAP_03 / GAP_05 | 收 4(其中 1 個改名)、退 4(契約 §4) |
+| 病人輸出 / 外部 prompt 過濾 | GAP_04 / GAP_06 | 改用允許清單;Mode A 無字插圖為預設,Mode B 受控、預設關(契約 §6) |
+| 併入 P08 或另開包 | — / GAP_08 | **併入 P08**,放 `data/staging/package08/r4/`;P08 的 4 個額外主題保留 |
+
+**派工單**
+- **允許的檔案**:`data/staging/package08/**`,在原分支 `antigravity/p08-patient-education-research-20261216`(先併入最新 main)。`r4_cards/` 除外。
+- **禁止**:其他一切,包括 `data/**` 正式檔、`js/**`、`scripts/**`、`docs/**`、病例。
+- **範圍(1)P08 Rev 8**:補契約 §3 四個洞,各加測試。
+- **範圍(2)R4 模組 15 個**:`edu.` + `neck_shoulder_pain` `frozen_shoulder` `rotator_cuff` `low_back_pain` `sciatica` `headache_migraine` `insomnia` `stress_anxiety` `dyspepsia` `constipation` `dysmenorrhea` `heavy_menstrual_bleeding` `menopause` `fatigue` `post_exercise_soreness`。
+- **範圍(3)語言**:6 個延伸語言照契約 §2 的 `translations` 交,只能是 AI 草稿。
+- 第 15 題 `trigger_refs` 用 `sym.myalgia`。新卡落庫前會被擋,這是預期的。
+- **驗證**:`node scripts/patient-education-contract.js check <檔>`。
+- **交件標準**:14/15 PASS(第 15 題只剩查無 id),來源逐條可開。
+
+**現有草稿要改的**(用本機 Rev2 產生檔實測,0/15 符合):禁忌 28/28 條只有英文;就醫條件 15/15 個模組只有英文;
+action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷和穴位按壓寫在一起;8 個指引來源只有自訂代號,要換成可查的 PMID、DOI 或網址。
+
+### P09 / P10 / P11 架構審查(2026-12-22)
+
+三包都是 partial,原因與下一步在 `data/ingest/review_queue.json`。P10 留空的 13 個退役或寫錯的 id,正確對照如下(都是現行卡):
+
+| P06 / P10 用的 id | 改用 |
+|---|---|
+| `formula.du_qi_wan_import_stub` | `formula.du_qi_wan` |
+| `formula.fu_yuan_huo_xue_tang_import_stub` | `formula.fu_yuan_huo_xue_tang` |
+| `formula.ling_jiao_gou_teng_yin` | `formula.ling_jiao_gou_teng_tang` |
+| `herb.han_lian_cao` | `herb.mo_han_lian` |
+| `exam.ankle_anterior_drawer` | `exam.anterior_drawer_ankle` |
+| `exam.mortons_test` | `exam.morton_test` |
+| `exam.slr` | `exam.straight_leg_raise` |
+| `exam.tinels_sign_elbow` | `exam.tinel_elbow` |
+| `exam.valgus_stress_test` | `exam.valgus_stress_knee`(P06 原文標 MCL) |
+| `exam.varus_stress_test` | `exam.varus_stress_knee`(P06 原文標 LCL) |
+| `pattern.insomnia_heart_kidney_disharmony` | `pattern.heart_kidney_not_communicating` |
+| `pattern.liver_fire_flaring` | `pattern.liver_fire` |
+| `pattern.liver_wind_stirring` | `pattern.liver_wind` |
 
 ### 開工授權(2026-12-21,登記到這裡就可以動工,不用再等)
 

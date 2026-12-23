@@ -1,3 +1,14 @@
+# 2026-12-22 — R4 病人衛教治理裁決(Claude)
+
+- 分支 claude/r4-patient-education-governance-20261222。新增 docs/PATIENT_EDUCATION_CONTRACT.md、scripts/patient-education-contract.js 與測試;D41 PROPOSED。
+- 正式資料、js、病例 0 筆變動。Production Authorization = NOT_GRANTED。
+- Rev 2 派工(C-R4-01~05):R4 併回 package08;Ting「授權並併進 main」:研究與 staging 解除暫停,正式上線繼續暫停。補 8 語言、Mode B、集合登記條件、Codex 交接。
+- 新卡提案 2 張(cond.rhabdomyolysis、sym.myalgia)在 data/staging/package08/r4_cards/,待核准 2、擋下 0。
+- 修 bug:knowledge-ingest 把症狀卡的 taxonomy_ids 當成症狀卡 id 查,任何新症狀卡都會被誤擋。
+- test-patient-education-contract「PASS — 86 條」;test-knowledge-ingest 30 passed。P08 Rev 7 自帶測試重跑「Total assertion errors: 0」;另外餵 10 種壞輸入,四類沒處理好,寫進 Rev 8 退件。
+- 逐項裁決在 docs/ANTIGRAVITY_HANDOFF.md 的 R4 節。
+- P09/P10/P11 架構審查:三包皆 partial;P10 留空的 13 個 id 對照補齊(13/13 指到現行卡)。
+
 # 2026-12-22 — Codex · 藥櫃搜尋與補登用量
 
 - 分支 codex/inventory-usage-release，基準 e0379699。只改藥櫃 UI 與交接。
