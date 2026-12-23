@@ -4236,8 +4236,9 @@ ${treatmentBlock(c)}
     let activeDxType = "all";
     // C2 preview is opt-in through the local preview URL. Normal routes keep
     // the current renderer until the proposed navigation has been accepted.
-    const dxPreview = typeof location !== "undefined" && ["condition","study"].includes(new URLSearchParams(location.search).get("preview"));
+    const dxPreview = typeof location !== "undefined" && new URLSearchParams(location.search).get("preview")==="condition";
     let selectedDxId = "";
+    let dxResults = new Map();
     const dxRenderers = {cond: renderConditions, tdis: renderTdis, pattern: renderPatterns};
     const dxSearchText = record => [
       record.id, record.name_zh, record.name_en, record.pinyin, record.icd_hint,
@@ -4265,6 +4266,7 @@ ${treatmentBlock(c)}
     function previewDx(sections, q) {
       const grid = el("conditionGrid");
       const hits = sections.flatMap(s=>s.hits.map(r=>({r,key:s.key})));
+      dxResults = new Map(hits.map(h=>[h.r.id,h]));
       const selected = hits.find(h=>h.r.id===selectedDxId) || hits[0];
       selectedDxId = selected?.r.id || "";
       const name = r => displayLabel(r.name_zh,r.name_en,r.pinyin || modeText("名稱待補","Name unavailable"));
@@ -4306,7 +4308,13 @@ ${treatmentBlock(c)}
           <div class="mini-heading"><strong>${esc(modeText(s.zh,s.en))} ${isEnglishMode() ? "" : `<small>${esc(s.en)}</small>`} <b>${s.n}</b></strong></div>
           ${s.html}
         </section>`).join("");
-      if(dxPreview) previewDx(sections,q);
+      if(dxPreview) {
+        try { previewDx(sections,q); }
+        catch (error) {
+          console.warn("Diagnosis reader unavailable. Restoring original cards.",error);
+          el("conditionGrid").innerHTML=sections.map(s=>renderGroups(s.buckets,dxRenderers[s.key])).join("");
+        }
+      }
       else el("conditionGrid").innerHTML = body || `<p class="k-missing">${esc(modeText("找不到相符診斷 / No matching diagnosis.","No matching diagnosis."))}</p>`;
       el("dxTypeBar")?.querySelectorAll("[data-dx-type]").forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.dxType === activeDxType);
@@ -4332,7 +4340,45 @@ ${treatmentBlock(c)}
     el("conditionFilter").addEventListener("input", renderDx);
     if (dxPreview) {
       condHost.closest("section[data-workspace]").classList.add("dx-preview-section","kv-section");
-      const select = id => {selectedDxId=id;renderDx();el("conditionGrid").querySelector("[data-dx-select]")?.focus({preventScroll:true});};
+      const desktop=window.matchMedia?.("(min-width:851px)");
+      desktop?.addEventListener?.("change",event=>{
+        const index=el("conditionGrid").querySelector(".kv-index");
+        if(index) index.open=event.matches;
+      });
+      // Prepare the search index only after the reader opens, outside its first paint.
+      const warmIndex=()=>{
+        if(!el("conditionGrid").querySelector(".dx-reader"))return;
+        for(const r of [...conds,...tdisRecords,...patternRecords])if(!dxWords.has(r))dxWords.set(r,dxSearchText(r));
+      };
+      el("conditionFilter").addEventListener("focus",warmIndex,{once:true});
+      if(window.requestIdleCallback){
+        const queue=()=>{if(location.hash==="#ws/condition")window.requestIdleCallback(warmIndex);};
+        window.addEventListener("hashchange",queue);
+        queue();
+      }
+      const select = id => {
+        const grid=el("conditionGrid"), result=dxResults.get(id);
+        const picker=grid.querySelector("[data-dx-select]"), card=grid.querySelector(".kv-page article");
+        if(!result || !picker || !card)return;
+        selectedDxId=id;
+        // Keep the index, open categories, selection control and its keyboard focus.
+        // Use the full renderer whenever the current card is not a single article.
+        const template=document.createElement("template");
+        template.innerHTML=dxRenderers[result.key]([result.r]);
+        if(template.content.childElementCount===1 && template.content.firstElementChild.matches("article")){
+          card.replaceWith(template.content);
+          grid.querySelector(".kv-page .k-condition-flags")?.setAttribute("open","");
+          picker.value=id;
+          grid.querySelector("[data-dx-pick][aria-current]")?.removeAttribute("aria-current");
+          const pick=grid.querySelector('[data-dx-pick="'+CSS.escape(id)+'"]');
+          pick?.setAttribute("aria-current","true");
+          for(let parent=pick?.closest("details");parent && !parent.matches(".kv-index");parent=parent.parentElement.closest("details"))parent.open=true;
+          if(!desktop?.matches)grid.querySelector(".kv-index").open=false;
+        }else renderDx();
+        const target=grid.querySelector("[data-dx-select]");
+        target?.focus({preventScroll:true});
+        if(target && (target.getBoundingClientRect().top<100||target.getBoundingClientRect().bottom>innerHeight))target.scrollIntoView({block:"center"});
+      };
       el("conditionGrid").addEventListener("click",e=>{
         const pick=e.target.closest("[data-dx-pick]");
         if(pick)select(pick.dataset.dxPick);

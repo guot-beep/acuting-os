@@ -120,9 +120,10 @@
         referenceCard: (kind,id) => {
           if (!window.ACUTING_KNOWLEDGE_API?.hasRecord?.(kind,id)) return null;
           return window.ACUTING_KNOWLEDGE?.[kind==="formula"?"formulas":"herbs"]?.records?.find(r=>r.id===id);
-        }, patientActions: `
+        }, patientActions: hasFollowUp => `
       <div class="ps-actions ps-primary-action">
         <button type="button" class="ghost" data-ps-acupuncture>最近用穴 · Points</button>
+        ${hasFollowUp ? `<button type="button" class="ghost" data-ps-followup>${document.body.dataset.contentMode==="english"?"Follow-up":"追問 · Follow-up"}</button>` : ""}
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例 · Case</button>
       </div>`})}
       ${dayVisits.length ? `<h4 class="ps-current-visit">Selected-day visits · ${esc(date)} 當日紀錄</h4>` : ""}
@@ -581,10 +582,10 @@
       if (run((d) => P.addNote(d, { caseId: "", date, text: dn ? dn.value : "" }, nowStamp(), newId), "當天心得已存")) delete drafts["day:" + date];
       render();
     });
-    el.querySelectorAll("[data-ps-acupuncture]").forEach((b) => b.addEventListener("click", () => {
-      const acupuncture = b.closest(".ps-card")?.querySelector(".cb-acupuncture");
-      acupuncture?.focus({ preventScroll: true });
-      acupuncture?.scrollIntoView({ block: "start" });
+    el.querySelectorAll("[data-ps-acupuncture], [data-ps-followup]").forEach((b) => b.addEventListener("click", () => {
+      const target = b.closest(".ps-card")?.querySelector(b.hasAttribute("data-ps-followup")?".cb-followup":".cb-acupuncture");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start" });
     }));
     el.querySelectorAll("[data-ps-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.psOpen)));
     el.querySelectorAll("[data-ps-edit-visit]").forEach((b) => b.addEventListener("click", () => {

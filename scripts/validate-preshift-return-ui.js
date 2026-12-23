@@ -37,6 +37,10 @@ async page => {
       });
       if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error("Overflow "+width);
       if(await cb.locator("[data-cb-reference]").count()!==2)throw Error("Exact links only");
+      await cb.locator("[data-ps-followup]").click();
+      if(!await cb.locator(".cb-followup").evaluate(n=>n===document.activeElement))throw Error("Follow-up jump");
+      await cb.locator("[data-ps-acupuncture]").click();
+      if(!await cb.locator(".cb-acupuncture").evaluate(n=>n===document.activeElement))throw Error("Acupuncture jump");
       for(const kind of ["formula","herb"]){
         const btn=cb.locator('[data-cb-reference="'+kind+'"]');
         await btn.click();
@@ -51,9 +55,12 @@ async page => {
       await p.screenshot({path:"output/playwright/c3-"+width+".png"});
       await link.click();
       await p.waitForURL("**/#point/LI4");
+      await p.waitForFunction(()=>document.body.dataset.activeWs==="acu" && document.body.classList.contains("point-detail-mode"));
       await p.goBack();
       await p.waitForURL("**/#ws/preshift");
-      await p.waitForFunction(()=>document.querySelector('[data-ps-entry="fixture-a"] .clinical-brief')?.dataset.cbDepth==="clinical",null,{timeout:5000});
+      await p.waitForFunction(()=>document.body.dataset.activeWs==="preshift" && document.querySelector('[data-ps-entry="fixture-a"] .clinical-brief')?.dataset.cbDepth==="clinical",null,{timeout:10000}).catch(async()=>{
+        throw Error("Reading state lost at "+width+" "+await p.evaluate(()=>[document.body.dataset.activeWs,!!caseKnowledgeVisit,document.querySelector(".ps-card.is-active")?.dataset.psEntry]));
+      });
       await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
       if(await cb.getAttribute("data-cb-depth")!=="clinical" || !await cb.locator(".cb-acupuncture details").first().evaluate(d=>d.open))throw Error("Reading state lost");
       const final=await link.evaluate(n=>n.getBoundingClientRect().top);

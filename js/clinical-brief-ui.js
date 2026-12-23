@@ -337,7 +337,7 @@
       return dateMark(visit);
     };
     const treatmentStamp = (visit) => {
-      if (visit === v.last && !o.caseOverview) return `<span class="cb-date">${label("Same visit", "同次就診")}</span>`;
+      if (visit === v.last && !o.caseOverview && !o.safetyFirst) return `<span class="cb-date">${label("Same visit", "同次就診")}</span>`;
       datedVisits.add(visit);
       return dateMark(visit);
     };
@@ -421,7 +421,7 @@
     return `<div class="clinical-brief${o.caseOverview ? " cb-case-overview" : ""}" data-cb-mode="${esc(o.mode || labelMode())}" data-cb-depth="quick">
       ${o.caseOverview || o.safetyFirst ? "" : readingModes}
       ${safety}
-      ${o.safetyFirst ? (o.patientActions || "") + readingModes : ""}
+      ${o.safetyFirst ? (typeof o.patientActions==="function" ? o.patientActions(!!followup) : o.patientActions || "") + readingModes : ""}
       ${o.caseOverview ? `<div class="cb-case-core">
         <div class="cb-case-findings"><div class="cb-case-diagnoses">${tcm}${western}</div>${reasoning}</div>
         ${acupuncture}
@@ -429,7 +429,7 @@
         : `${highlights}${intake}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
       ${section("Herbs", "方藥", herbalRecord(v.rx) + herbalRecord(v.unverifiedRx,true))}
       ${section("Treatment response", "治療反應", (progress ? `<dl>${progress}</dl>` : "") + (o.prepostView && v.last ? o.prepostView(v.last) : ""))}
-      ${section("Follow-up", "下次追蹤", followup)}
+      ${o.safetyFirst && followup ? `<section class="cb-section cb-followup" tabindex="-1"><h4>${label("Follow-up","下次追蹤")}</h4>${followup}</section>` : section("Follow-up", "下次追蹤", followup)}
       <div data-cb-extra>
         ${section("History & examination","病史與檢查",((!firstVisit && background) || objective ? `<dl>${firstVisit ? "" : background}${objective}</dl>` : "") + (o.examView && v.last ? o.examView(v.last) : ""))}
       </div>
