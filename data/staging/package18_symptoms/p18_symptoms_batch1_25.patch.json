@@ -3,7 +3,7 @@
   "package_id": "package18",
   "batch": "batch1",
   "branch": "antigravity/p18-symptom-differential-chains-batch1-20261216",
-  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "base_main_sha": "cc267d8e",
   "scope": "P18 Symptom Differential Chains Batch 1: Populate all 2/2 empty symptom skeletons (sym.facial_redness, sym.lumbar_soreness), fill all 7/7 zero-red-flag symptoms, and deepen 25 high-yield clinical symptoms with Physical Exam Focus, Diagnostic Workup/Medication Review inquiry dimensions, and expanded verified TCM pattern differentials (draft / REVIEW_ONLY; association != diagnosis; Production Authorization = NOT_GRANTED).",
   "items": [
     {
@@ -827,9 +827,7 @@
         },
         {
           "variant": "腰部重著痠痛、陰雨受涼加重、肢體沉重",
-          "points_to": [
-            "pattern.wind_damp_bi"
-          ],
+          "points_to": [],
           "distinguishing": "寒濕痺阻腰府見重墜發緊、轉側不利、苔白膩脈濡緩"
         }
       ],
@@ -884,9 +882,7 @@
         },
         {
           "variant": "Heavy stiff lumbar ache worse in cold damp weather with limb heaviness",
-          "points_to": [
-            "pattern.wind_damp_bi"
-          ],
+          "points_to": [],
           "distinguishing": "Cold-Damp Bi emphasizes heavy stiffness and greasy white tongue coating"
         }
       ],
@@ -1542,7 +1538,7 @@
           "points_to": [
             "pattern.heart_gallbladder_qi_deficiency"
           ],
-          "distinguishing": "Heart-Gallbladder Qi Deficiency emphasizes startle response and timidity without excess fire"
+          "distinguishing": "Heart-Gallbladder Qi Deficiency emphasizes startle response and timidity without excess fire; wiry, thin, weak pulse"
         }
       ],
       "sources": [
@@ -1849,7 +1845,7 @@
           "points_to": [
             "pattern.kidney_yang_deficiency"
           ],
-          "distinguishing": "Underlying Kidney Yang insufficiency with chronic perennial allergic pattern"
+          "distinguishing": "Underlying Kidney Yang insufficiency with chronic perennial allergic pattern; pale, swollen tongue"
         },
         {
           "variant": "Sneezing with sore throat, fever, thick yellow nasal discharge, thirst",
@@ -1999,7 +1995,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "執行指尖快速拍擊（finger tapping）、手掌開合與足尖點地觀察「幅度與速度遞減（decrement）」，評估靜止性震顫、齒輪樣肌強直、面具臉、步態碎步前傾（exam.gait_assessment）、姿勢反射及眼動（垂直凝視麻痺提示進行性核上麻痺 PSP）"
+          "why": "執行指尖快速拍擊（finger tapping）、手掌開合與足尖點地觀察「幅度與速度遞減（decrement）」，評估靜止性震顫、齒輪樣肌強直、面具臉、步態碎步前傾、姿勢反射及眼動（垂直凝視麻痺提示進行性核上麻痺 PSP）"
         },
         {
           "dimension": "檢驗與用藥核對",
@@ -2049,7 +2045,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Perform finger-tapping, hand opening/closing, and heel-tapping for progressive amplitude/speed decrement; evaluate resting pill-rolling tremor, cogwheel rigidity, hypomimia, shuffling gait (exam.gait_assessment), pull test, and vertical gaze (PSP)"
+          "why": "Perform finger-tapping, hand opening/closing, and heel-tapping for progressive amplitude/speed decrement; evaluate resting pill-rolling tremor, cogwheel rigidity, hypomimia, shuffling gait, pull test, and vertical gaze (PSP)"
         },
         {
           "dimension": "Workup & medication review",
@@ -2162,7 +2158,7 @@
           "points_to": [
             "pattern.liver_kidney_yin_deficiency"
           ],
-          "distinguishing": "Chronic Liver-Kidney Yin depletion failing to nourish sinews"
+          "distinguishing": "Chronic Liver-Kidney Yin depletion failing to nourish sinews; red tongue with scanty coating, thin wiry pulse"
         },
         {
           "variant": "Sluggish heavy movement with head heaviness, chest oppression, greasy tongue coating",
@@ -2312,7 +2308,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "量測體溫、心跳、血壓、呼吸速率與血氧，檢查扁桃體咽喉、頸部淋巴結、雙肺呼吸音，若有頭痛發燒須檢查頸部僵硬徵象（exam.kernig_sign / exam.brudzinski_sign）"
+          "why": "量測體溫、心跳、血壓、呼吸速率與血氧，檢查扁桃體咽喉、頸部淋巴結、雙肺呼吸音，若有頭痛發燒須檢查頸部僵硬徵象（Kernig 徵象 / Brudzinski 徵象）"
         },
         {
           "dimension": "檢驗與鑑別方向",
@@ -2362,7 +2358,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Measure temperature, HR, BP, RR, SpO2; examine pharynx, cervical nodes, lung auscultation; if fever + headache present, assess meningeal irritation (exam.kernig_sign / exam.brudzinski_sign)"
+          "why": "Measure temperature, HR, BP, RR, SpO2; examine pharynx, cervical nodes, lung auscultation; if fever + headache present, assess meningeal irritation (Kernig sign / Brudzinski sign)"
         },
         {
           "dimension": "Diagnostic workup",
@@ -2687,7 +2683,7 @@
           "points_to": [
             "pattern.liver_qi_stagnation"
           ],
-          "distinguishing": "Qi Stagnation fluctuates with emotion and lacks fixed stabbing pain (ONLY after cardiac/pulmonary causes are ruled out!)"
+          "distinguishing": "Qi Stagnation fluctuates with emotion and lacks fixed stabbing pain (ONLY after cardiac/pulmonary causes are ruled out!); wiry pulse"
         }
       ],
       "sources": [
@@ -3433,7 +3429,7 @@
           "points_to": [
             "pattern.blood_lin_excess"
           ],
-          "distinguishing": "Excess Blood Lin requires mandatory urinalysis/culture and hematuria workup"
+          "distinguishing": "Excess Blood Lin requires mandatory urinalysis/culture and hematuria workup; red tongue"
         },
         {
           "variant": "Painful urination with sudden stream interruption, gritty sediment, or severe flank-to-groin colic",
@@ -4122,16 +4118,12 @@
         },
         {
           "variant": "小便短少不利、口渴身熱、咽乾尿赤（熱病或大汗腹瀉後）",
-          "points_to": [
-            "pattern.kidney_yin_deficiency"
-          ],
+          "points_to": [],
           "distinguishing": "熱傷津液或脫水化源不足，須優先補液並驗腎功能電解質"
         },
         {
           "variant": "小便短少點滴不暢、小腹脹急、伴排尿困難（老年前列腺或結石阻塞）",
-          "points_to": [
-            "pattern.bladder_damp_heat"
-          ],
+          "points_to": [],
           "distinguishing": "實證癃閉須立即以膀胱掃描排除急性尿滯留並導尿減壓，切勿盲目利水！"
         }
       ],
@@ -4180,16 +4172,12 @@
         },
         {
           "variant": "Scanty dark urine with marked thirst and dry tongue after fever, sweating, or diarrhea",
-          "points_to": [
-            "pattern.kidney_yin_deficiency"
-          ],
+          "points_to": [],
           "distinguishing": "Fluid depletion/prerenal dehydration — rehydrate and verify renal panel"
         },
         {
           "variant": "Scanty dribbling urination with painful suprapubic distension (obstructive retention)",
-          "points_to": [
-            "pattern.bladder_damp_heat"
-          ],
+          "points_to": [],
           "distinguishing": "Excess obstructive retention requires immediate bladder scan/decompression, NOT diuretics!"
         }
       ],
@@ -4270,7 +4258,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "量測 BMI 與體重變化、檢查高雄性素體徵（多毛、嚴重痤瘡）、甲狀腺觸診、乳房溢乳檢查，及視視野缺損（雙顳側偏盲提示腦下垂體泌乳激素瘤）"
+          "why": "量測 BMI 與體重變化、檢查高雄性素體徵（多毛、嚴重痤瘡）、甲狀腺觸診、乳房溢乳檢查，及視野缺損（雙顳側偏盲提示腦下垂體泌乳激素瘤）"
         },
         {
           "dimension": "檢驗與檢查方向",
@@ -4320,7 +4308,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Measure BMI/weight trend, assess hyperandrogenism signs (hirsutism, acne), palpate thyroid, check for galactorrhea, and perform confrontational visual fields (exam.cn2_optic — bitemporal hemianopsia in pituitary adenoma)"
+          "why": "Measure BMI/weight trend, assess hyperandrogenism signs (hirsutism, acne), palpate thyroid, check for galactorrhea, and perform confrontational visual fields (CN II (optic nerve) exam — bitemporal hemianopsia in pituitary adenoma)"
         },
         {
           "dimension": "Diagnostic workup",
@@ -5880,9 +5868,7 @@
         },
         {
           "variant": "手足厥冷而胸腹灼熱、口渴煩躁、便結尿赤、脈沉滑有力",
-          "points_to": [
-            "pattern.true_cold_false_heat"
-          ],
+          "points_to": [],
           "distinguishing": "須嚴辨「真熱假寒（熱厥）」與「真寒假熱」——真熱假寒胸腹大熱、脈滑數有力，切勿誤作陽虛溫補！"
         }
       ],
@@ -5938,10 +5924,8 @@
         },
         {
           "variant": "Icy hands/feet contrasted with scorching chest/abdomen, intense thirst, forceful deep pulse",
-          "points_to": [
-            "pattern.true_cold_false_heat"
-          ],
-          "distinguishing": "Classic Yin-Yang inversion check: distinguish True Heat False Cold (Heat Jue) from true Yang collapse!"
+          "points_to": [],
+          "distinguishing": "Classic Yin-Yang inversion check: distinguish True Heat False Cold (Heat Jue) from true Yang collapse!; do not warm-tonify (opposite treatment to True Cold False Heat)."
         }
       ],
       "sources": [
