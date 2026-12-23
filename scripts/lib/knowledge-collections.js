@@ -117,6 +117,6 @@ const EVIDENCE_LEDGERS = {
 /** 只有這些欄位能用 source_update;別的欄位用它等於繞過 Ting 與安全核准把正文加進去。 */
 const SOURCE_FIELD_RE = /^(?:sources|field_sources|safety_review_sources|classical_refs|curriculum_refs)$/;
 /** 給開發者看的註記,不能印到卡片上。 */
-const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|\baligned to [a-z_]+(?:\[\d+\])?|clinical safety alignment \(\d+\)|listed on the canonical|verified consistent with|正典(?:英文|中文)卡片|\b[a-z]+_(?:zh|en)\[\d+\]/i;
+const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|\baligned to [a-z_]+(?:\[\d+\])?|clinical safety alignment \(\d+\)|listed on the canonical|verified consistent with|正典(?:英文|中文)卡片|\b[a-z]+_(?:zh|en)\[\d+\]|(?<=[\s\S])\bexam\.\w+\b|\bexam\.\w+\b(?=[\s\S])|\bSWCS\d\b/i;
 
 module.exports = { stopsDrugWithoutPrescriber, EVIDENCE_LEDGERS, SOURCE_FIELD_RE, ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

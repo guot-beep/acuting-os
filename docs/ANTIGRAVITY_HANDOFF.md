@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `node scripts/build-review-ledger.js` 算出(2026-12-23,對照 main `8396f9d1`,40 包,**退件 228 條**、已取代 18 條)。逐條原因與負責人在 `data/ingest/review_ledger.json`。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`,並綁內容版本。
+> 由 `node scripts/build-review-ledger.js` 算出(2026-12-23,對照 main `8396f9d1`,40 包,**退件 250 條**、已取代 18 條)。逐條原因與負責人在 `data/ingest/review_ledger.json`。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`,並綁內容版本。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -39,23 +39,39 @@
 | `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 待核准 99 · **退件 11**(Ting 69 · SOL/安全 69) | not_ready |
 | `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 待核准 114 · **退件 16**(Ting 114 · SOL/安全 73) | not_ready |
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
-| `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 待核准 135(Ting 135 · SOL/安全 56) | not_ready |
-| `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 待核准 151(Ting 151 · SOL/安全 46) | not_ready |
+| `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 待核准 121 · **退件 14**(Ting 121 · SOL/安全 44) | not_ready |
+| `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 待核准 146 · **退件 5**(Ting 146 · SOL/安全 44) | not_ready |
 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `4c02c204` | 待核准 299 · **退件 8**(Ting 299 · SOL/安全 156) | not_ready |
 | `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | 待核准 95(Ting 95 · SOL/安全 95) | not_ready |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 94 · SOL/安全 94) | not_ready |
 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `32ca58e5` | 待核准 121(Ting 121 · SOL/安全 116) | not_ready |
-| `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `41a64615` | 待核准 89(Ting 64 · SOL/安全 34) | not_ready |
-| `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `d63d1b6d` | 待核准 93(Ting 68 · SOL/安全 34) | not_ready |
+| `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `41a64615` | 待核准 88 · **退件 1**(Ting 63 · SOL/安全 34) | not_ready |
+| `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `d63d1b6d` | 待核准 91 · **退件 2**(Ting 66 · SOL/安全 33) | not_ready |
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 36) | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 36) | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
+
+### 🔁 退件第四輪(2026-12-23,Claude 讀過 P18 第 1–5 批的加深正文)
+
+引擎新增一條:句子裡夾了理學檢查 id(`exam.xxx`)或課號(`SWCS2`)→ 擋(`internal_note_in_content`)。連結請放連結欄,正文只寫名稱。
+
+| 包 | 退件 | 要改什麼 |
+|---|---|---|
+| `package18_symptoms` | 5 | 動作遲緩、惡風、閉經拿掉 `exam.xxx`。**四肢冰冷第 4 條**寫的是真熱假寒,卻連到 `pattern.true_cold_false_heat`(治法相反):拿掉連結,英文補「不可溫補」。小便短少:熱傷津液不要連腎陰虛;排尿阻塞沒有濕熱證據,不要連膀胱濕熱。閉經「視視野」多一字 |
+| `package18_batch2` | 14 | 單側下肢腫脹、言語謇澀、半身不遂、口眼喎斜、肌肉萎縮、聽力減退、面痛拿掉 `exam.xxx`。里急後重大腸鏡年齡中文 50、英文 45,統一並附出處。尿急英文補「50 歲以上」;咳血英文補「24 小時 >100–200 mL」。拿掉沒有中醫依據的連結:瘧疾→脾胃濕熱、阻塞性黃疸→血瘀。冷汗淋漓、神志不清的亡陽脫證不要連一般「陽虛」 |
+| `package18_batch3` | 1 | 肩痛拿掉「SWCS2」 |
+| `package18_batch4` | 2 | 耳鳴、視物模糊拿掉「SWCS2」。不能平臥:中文「鈣離子阻斷劑」要寫明「非二氫吡啶類」,與英文一致 |
+| `package18_batch5` | 0 | 形體消瘦:拿掉「補脾氣虛與陰虛之間之氣血並損層」這句編輯說明 |
+
+**英文補舌脈**(中文有、英文沒有,12 張):多夢、噴嚏、動作遲緩、胸痛、尿痛、畏寒、畏熱、咳血、便血、肌肉萎縮、面痛、視物模糊。
+
+**請 SOL 看**:惡寒用 qSOFA 當敗血症篩檢(現行敗血症指引不建議單獨使用);夜尿「夜間尿量 >33%」是高齡者的切點,年輕成人較低,要不要註明年齡。
 
 ### 2026-12-23 新增的退件(引擎補規則後抓到,請照這裡修)
 
 | 原因 | 條數 | 怎麼修 |
 |---|---|---|
-| 英文慎用欄是佔位句 | 74(69 張卡) | P17 各批的「aligned to cautions_zh[2]」「listed on the canonical Chinese card」「Clinical safety alignment (3)」等。中文寫禁深刺、孕婦禁針,英文就要逐句寫出來。P14 第 2 批的「待建錄」註記也在內 |
+| 正文夾帶佔位句或內部代碼 | 96(82 張卡) | P17 各批的「aligned to cautions_zh[2]」「listed on the canonical Chinese card」「Clinical safety alignment (3)」等。中文寫禁深刺、孕婦禁針,英文就要逐句寫出來。P14 第 2 批的「待建錄」註記也在內 |
 | 形狀不合 | 134 | P13:風險因子、針灸範圍要交物件(同前次) |
 | 停藥沒寫由開藥醫師決定 | 2 | `cond.h_pylori_infection`、`cond.acute_kidney_injury`(中英各一條算一對) |
 | 固定詞彙 | 10 | P14 第 2 批:熱、濕、寒是病邪,移到 `pathogenic_factor_ids` |

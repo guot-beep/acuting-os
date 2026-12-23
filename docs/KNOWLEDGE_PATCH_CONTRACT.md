@@ -65,7 +65,7 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 - 安全欄位也包含：穴位 `danger`、`needling`、`acumethod`；西藥 `monitoring_*`、`renal_*`、`hepatic_*`、`overdose_*`；
   證型 `mistreatment_*`（2026-12-21 補上）；裡面含「注意事項」的物件欄位，例如 `acupuncture_scope`（2026-12-22 補上）；
   任何欄位的正文出現急症、禁忌、停藥這類指示，中英成對一起算（2026-12-22 補上，詞表 `SAFETY_TEXT_RE`）。
-- 正文夾帶開發註記（`internal_note_in_content`，2026-12-22 補上）：檔名、「待建錄」寫在 manifest，不寫進會印到卡片的欄位。
+- 正文夾帶開發註記（`internal_note_in_content`，2026-12-22 補上）：檔名、「待建錄」、理學檢查 id（`exam.xxx`）、課號（`SWCS2`）寫在 manifest 或連結欄，不寫進會印到卡片的欄位。
 - 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
 - 英文欄寫佔位句而不是內容（2026-12-23）：「aligned to cautions_zh[2]」「listed on the canonical Chinese card」。中文寫禁深刺，英文就要寫出禁深刺。
 - 新藥卡寫了 `dailymed_setid` 或 `medlineplus_url_kind: verified_*`，卻沒有附查證帳：`{ "ledger": "<正式帳檔>", "rows": [...] }`，用 `--evidence` 帶入（2026-12-23）。

@@ -21,9 +21,9 @@
 | S1 | 期門、缺盆的刺法與深度 | 23 條 | `claude/lr14-st12-safety-review-20261222` |
 | S2 | 15 穴中英深度不一致(BL12、16、41–51、SP21、PC3) | 39 條 | 同上 |
 | S3 | SI14、SP21、GB22、GB23、CV16 的刺向與深度 | 13 條 | `needling_direction_20261222` 兩份,**要跟 S2 的 SP21 一起裁**:只核准英文 5 條,守門會放行,4 穴同時印兩個深度 |
-| S4 | 症狀卡夾帶急診或停藥指示 | 242 條 | 逐句中英並列:`data/ingest/p18_safety_queue.json` |
+| S4 | 症狀卡夾帶急診或停藥指示 | 227 條 | 逐句中英並列:`data/ingest/p18_safety_queue.json` |
 | S5 | 藥物標的分類的 7 題 | 7 題 | `claude/p12-atomic-staging-20261221` 的 `drugtarget_atomization.json` |
-| S6 | 所有待 SOL 的安全條目 | 1569 條 | 依風險排好:`data/ingest/sol_review_order.json`(先看第 1 級 137 條:線上現在的句子要改) |
+| S6 | 所有待 SOL 的安全條目 | 1554 條 | 依風險排好:`data/ingest/sol_review_order.json`(先看第 1 級 137 條:線上現在的句子要改) |
 | S7 | 胸背穴卡片深度比課件深、畫面照常顯示 | 26 穴 | `data/audits/point_depth_dossier.json`(分支 `claude/c7-point-safety-20261223`):SP17–20、KI22–27、GB21、GB24、ST18 等 |
 
 以下是 8 月的舊清單,還沒逐條重核。
