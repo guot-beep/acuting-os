@@ -7,6 +7,16 @@
 - 沒處理:361 穴的英文欄有「中文字被拿掉剩標點」的殘骸(ST12 考試重點印成「。 ST12 ST18 「」， 0.3–0.5 。」),另案。
 - 測試:`node scripts/test-point-danger-render.js`(+6 條)、`node scripts/test-withheld-depth.js`(+2 條),都含負控。
 
+# 2026-12-23 — 中醫病名卡印出急症紅旗,119 改成 911(Claude;Ting「核准」)
+
+- 分支 claude/mystifying-lehmann-4269c9,基準 4f5e2678,已併入 main 3fc2a76a。醫學資料只換 18 句裡的電話號碼,其餘只改顯示。待裁清單 C3 的方案 (a)。
+- **病名卡紅旗上畫面 0 → 159/160 張**(461 條,中英兩種模式);沒有紅旗的 tdis.yue_jing_bu_tiao 照舊掛標記。沿用病症卡的 redFlagRows。
+- 接線時補兩個缺口:10 條的急迫等級寫 *_referral,原本查不到就不印標籤;113 條的來源寫內部檔案路徑與記錄 id,提示改印那張卡的病名。
+- **119 → 911**:15 張、18 句(19 處)中文紅旗,只換數字,Ting 核准。英文版本來就沒有 119。測試改成一條都不准有。
+- **未處理**:字串形狀的 84 張(都標「骨架卡」)有 80 張來源欄註明未經課件或白名單查證,另 3 張部分內容待查;4 條等級標「儘速/緊急」而動作寫「立即就醫」(痞滿、吞酸、痔瘡、梅核氣),要 SOL 核對。
+- 停在診斷頁直接切語言,卡片不會重畫;提示文字在英文模式仍是中文。兩項都是既有行為,codex/learning-hub 已修、未併。
+- 量測:`node scripts/test-tdis-red-flag-render.js`(新,進 CI,含 5 條負控)→「PASS test-tdis-red-flag-render」。
+
 # 2026-12-22 — Codex · 藥櫃六項防錯
 
 - Ting 核准六項。分支 codex/inventory-six-guards，基準 0cd2cb32。範圍及驗收見 [團隊交接](docs/AI_TEAM_HANDOFF.md#藥櫃六項防錯codex)。
