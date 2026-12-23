@@ -4,34 +4,53 @@ async page=>{
   try{
     p.on("dialog",d=>d.dismiss());
     await p.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:18441/")&&!r.request().url().includes("/__clinical/")?r.continue():r.abort());
-    await p.goto("http://127.0.0.1:18441/?preview=study#ws/learn",{waitUntil:"domcontentloaded"});
-    const host=p.locator("#studyPreview");
-    const counts=[];
-    for(const width of [390,1280]){
+    const base="http://127.0.0.1:18441/";
+    await p.goto(base+"#ws/study",{waitUntil:"domcontentloaded"});
+    const host=p.locator("#studyBody"),counts=[];
+    for(const width of [390,1280,375,768,1440]){
       await p.setViewportSize({width,height:900});
-      await p.locator("[data-study-node]").selectOption("CH Appendix A");
-      if(await host.locator("[data-study-open]").count()!==305)throw Error("CH A cards");
-      if(!(await host.locator("[data-study-board]").innerText()).includes("304/304"))throw Error("CH A entries");
-      await p.locator("[data-study-node]").selectOption("CH Appendix C");
-      if(await host.locator("[data-study-open]").count()!==180)throw Error("CH C cards");
-      if(!(await host.locator("[data-study-board]").innerText()).includes("180/181"))throw Error("CH C entries");
-      await host.locator("[data-study-open]").first().click();
-      if(!await p.locator("#knowledgeDetailContent .k-board-mark").isVisible())throw Error("Original formula card");
+      for(const language of ["bilingual","english"]){
+        await p.evaluate(lang=>document.getElementById(lang==="english"?"modeEnglishBtn":"modeBilingualBtn").click(),language);
+        if(await host.locator(".study-preview-nav section").count()!==4)throw Error("Study groups");
+        for(const [kind,ratio,count] of [["herb","304/304",305],["formula","180/181",180]]){
+          const button=host.locator('[data-go="'+kind+'"]');
+          const label=await button.innerText();
+          if(!label.includes(ratio)||!label.includes(String(count)))throw Error("CH entries "+label);
+        }
+        if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error("Overview overflow "+width);
+        if(language==="english" && [390,1280].includes(width)){
+          await host.evaluate(h=>h.scrollIntoView({block:"start"}));
+          await p.screenshot({path:"output/playwright/c4-study-"+width+".png"});
+        }
+        await host.locator('[data-go="browse"]').first().click();
+        await host.locator("#studyRegion").selectOption("shoulder");
+        const n=await host.locator("[data-exam]").count();
+        if(n!==6)throw Error("Region filter "+n);
+        await host.locator("#studyRegion").selectOption("");
+        if(await host.locator("[data-exam]").count()!==50)throw Error("50 exams");
+        if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error("Directory overflow");
+        await host.locator("[data-exam]").first().click();
+        if(!await p.locator(".kv-exam [data-exam-guidance]").isVisible())throw Error("Missing referral context");
+        await p.keyboard.press("Escape");
+        await host.locator('[data-go="overview"]').click();
+        counts.push({width,language,shoulder:n,exams:50});
+      }
+    }
+    for(const [kind,n] of [["herb",305],["formula",180]]){
+      await host.locator('[data-go="'+kind+'"]').click();
+      await p.waitForFunction(k=>document.body.dataset.activeWs===k,kind);
+      const cards=p.locator("#"+kind+"Grid article");
+      if(await cards.count()!==n)throw Error("CH filter "+kind+" "+await cards.count());
+      await cards.first().locator(".k-open-detail").click();
+      if(!await p.locator("#knowledgeDetailContent .k-board-mark").isVisible())throw Error("Original "+kind+" card");
       await p.keyboard.press("Escape");
-      await host.locator("[data-study-region]").selectOption("shoulder");
-      const n=await host.locator("[data-study-pick] option").count();
-      if(!n||n>=50)throw Error("Region filter");
-      await host.locator("[data-study-region]").selectOption("");
-      if(await host.locator("[data-study-pick] option").count()!==50)throw Error("50 exams");
-      await host.locator("[data-study-pick]").selectOption({index:1});
-      const expected=await host.locator("[data-study-pick]").inputValue();
-      if(await host.locator("[data-study-exam]").getAttribute("data-study-exam")!==expected)throw Error("Exam selection");
-      await p.evaluate(()=>document.getElementById("modeEnglishBtn").click());
-      if(await host.locator("[data-study-pick]").inputValue()!==expected)throw Error("Language lost exam");
-      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error("Overflow "+width);
-      await host.locator(".study-preview-nav").scrollIntoViewIfNeeded();
-      await p.screenshot({path:"output/playwright/c4-study-"+width+".png"});
-      counts.push({width,shoulder:n,exams:50,boardA:305,boardC:180});
+      await p.goBack();
+      await p.waitForFunction(()=>document.body.dataset.activeWs==="study");
+    }
+    await host.locator('[data-go="start"]').click();
+    for(let i=0;i<5;i++){
+      await host.locator("[data-answer]").first().click();
+      await host.locator('[data-go="next"]').click();
     }
     const paths=await p.evaluate(()=>{
       const K=ACUTING_KNOWLEDGE,G=AcuTingExplorer.graph(K,[...ACUTING_POINTS_361,...ACUTING_APP_DATA.extraPoints]);
@@ -53,10 +72,11 @@ async page=>{
         await p.locator(`#symptomRecords .kv-network [data-kv="branch"][value="${kind}"]`).click();
         await p.locator(`#symptomRecords .kv-network [data-kv="node"][value="${id}"]`).click();
       }
-      await p.locator("#symptomRecords .kv-network [data-kv=back]").click();
+      await p.locator("#symptomRecords .kv-network [data-kv=back]").focus();
+      await p.keyboard.press("Enter");
     }
     await p.goto("http://127.0.0.1:18441/#ws/learn",{waitUntil:"domcontentloaded"});
-    if(await host.isVisible())throw Error("Preview leaked");
+    if(await host.isVisible()||!await p.locator("#learnApp").isVisible())throw Error("Queue isolation");
     return {counts,paths};
   }finally{await p.close();}
 }

@@ -46,6 +46,15 @@
 - 合成畫面 390 / 1280 px。靜態預覽沒有 D1，唯讀保護生效，未驗證正式寫入。
 - 分支待驗收，IA V3 導覽分組待 Ting 確認。
 
+# 2026-12-22 — Codex · Learning Hub
+
+- `codex/learning-hub`，基準 `37e0cfcd`。入口、分工與待辦見 [團隊交接](docs/AI_TEAM_HANDOFF.md)。無 canonical、臨床契約或資料異動。
+- 學習入口從佇列擴至總覽與 SWCS 2 原卡 50 張。D40 篩選中藥 366 → 305、方劑 226 → 180，關閉篩選恢復全表。
+- `node scripts/build-board-tags.js --check` 回報「build-board-tags --check — PASS」。`validate-learning-queue: 62 PASS / 0 FAIL`、`validate-case-learning: 158 PASS / 0 FAIL`、`Interaction audit passed.`。
+- 合成 Chromium 在 375、390、768、1280、1440 px 共 228 項檢查通過，攔截寫入 0。學習 → 自測，五題後重練錯題。正式 Board Prep 登入後行為未驗證。
+- 未配對條目保留。建置沿用 boardTags 自動歸入 core 的既有警告。下一批檢查病例學習層顯示與來源分離。
+
+
 # 2026-12-22 — 審核佇列重審:模擬入庫、退件 312 條、引擎補兩種擋法(Claude)
 
 - 分支 claude/review-queue-20261222,基準 c9d4166d。正式醫學資料、畫面、病例 0 筆變動。
