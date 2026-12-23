@@ -88,6 +88,8 @@ const SAFETY_TEXT_RE = new RegExp([
   "\\b(?:911|988)\\b", "急診|急诊|急症|急救|救護車|救护车|嚴禁|严禁|禁用|禁針|禁针|禁忌|忌用|慎用|停藥|停药|停用|減藥|减药|黑框|氣胸|气胸|送醫|送医|休克|自殺|自杀|自傷|致命|危及生命",
   "(?:立即|立刻|盡速|尽速|盡快|儘速|儘快)(?:就醫|就医|送|轉診|转诊|醫療|医疗|起針|導尿)", "抗凝|(?:不可|切勿|勿|避免|不宜)[^,,。;;]{0,6}(?:針|针|直刺|深刺|刺入)",
   "\\b(?:emergenc(?:y|ies)|ambulance|contraindicat\\w*|boxed|black[- ]box|do not needle|never needle|avoid needling|stop taking|discontinu\\w*|withhold|pneumothorax|anticoagula\\w*|suicid\\w*|self-harm|anaphyla\\w*|life-threatening|fatal)\\b",
+  "不可(?:使用|服用|用)|不宜(?:使用|服用)|(?:孕婦|孕妇|孕期|懷孕|妊娠)[^,,。;;]{0,6}(?:不|禁|忌|慎|避)|減量|减量|停止(?:服用|用藥)|交互作用|肝毒|腎毒|肾毒|中毒|致死|\\b119\\b",
+  "not for use in|(?:avoid|not)[^.;]{0,20}pregnan|reduce the dose|dose reduction|stop (?:your|the|all) (?:medic|drug)|(?:hepato|nephro|cardio|neuro)tox|interacts? with|drug interaction|do not use|poisoning|\\d\\s*(?:g|克)(?![a-z/])",
   "\\bthe ER\\b", "\\bseek (?:immediate|urgent)", "\\d\\s*(?:mg|mcg|[µμ]g|毫克|微克)(?![a-z])", "\\d\\s*(?:cun\\b|寸)",
 ].join("|"), "i");
 /**

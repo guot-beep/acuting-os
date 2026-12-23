@@ -29,7 +29,7 @@ function fixtureRoot() {
   ] });
   put("data/pathology/condition_canon_shortlist.json", { dataset: "x", records: [
     { id: "cond.trigger_finger", name_zh: "扳機指", name_en: "Trigger Finger", review_status: "draft", etiology_zh: "", etiology_en: "",
-      summary_zh: "手指屈肌腱鞘狹窄造成卡住與疼痛。", summary_en: "Narrowing of the flexor tendon sheath causing catching and pain.", related_patterns: [] },
+      summary_zh: "手指屈肌腱鞘狹窄造成卡住與疼痛。", summary_en: "Narrowing of the flexor tendon sheath causing catching and pain.", related_patterns: [], field_sources: {} },
   ] });
   put("data/pathology/pattern_library.json", { records: [{ id: "pattern.qi_stagnation", name_zh: "氣滯", name_en: "Qi Stagnation", review_status: "draft" }] });
   put("data/pharmacology/drugs.json", { records: [{ id: "drug.digoxin", name_zh: "毛地黃", name_en: "Digoxin", review_status: "draft",
@@ -53,7 +53,12 @@ const fillPair = [
   { item_id: "f-en", op: "fill", record_id: "cond.trigger_finger", field: "etiology_en", value: "Repetitive forceful gripping; associated with diabetes mellitus.", sources: SRC },
   { item_id: "f-zh", op: "fill", record_id: "cond.trigger_finger", field: "etiology_zh", value: "反覆用力抓握;與糖尿病相關。", sources: SRC },
 ];
+const ARCH_ONLY = { "*": { architecture: "approved" } };
+/* ARCH = 架構核准 + Ting 對每一條都核准(逐條綁內容版本)。測的是其他閘門時用這個;要測「只有架構不夠」用 ARCH_ONLY。 */
 const ARCH = { "*": { architecture: "approved" } };
+for (const name of ["evaluate", "applyPatch"]) { const real = KI[name]; KI[name] = (store, p, a, ...rest) => {
+  if (!a || !Object.is(a.byItem, ARCH)) return real(store, p, a, ...rest);
+  return real(store, p, { byItem: { ...ARCH_ONLY, ...Object.fromEntries((p.items || []).map((it) => [it.item_id, { ting: "approved", content_sha: KI.contentSha(it) }])) } }, ...rest); }; }
 
 console.log("knowledge-ingest synthetic tests");
 
@@ -100,12 +105,12 @@ t("fill 不能覆寫已有內容", () => {
 
 t("deepen 變短擋下;不短且有 reason 但缺 Ting 核准 → needs_approval", () => {
   const root = fixtureRoot(); const store = new KI.Store(root);
-  const shorter = KI.evaluate(store, patch([{ item_id: "d", op: "deepen", record_id: "cond.trigger_finger", field: "summary_en", value: "Short.", reason: "x", sources: SRC }]), approvalsFile(root, ARCH));
+  const shorter = KI.evaluate(store, patch([{ item_id: "d", op: "deepen", record_id: "cond.trigger_finger", field: "summary_en", value: "Short.", reason: "x", sources: SRC }]), approvalsFile(root, ARCH_ONLY));
   assert.ok(statusOf(shorter, "d").reasons.some((r) => r.startsWith("shrinks")));
   const longer = KI.evaluate(store, patch([
     { item_id: "d-en", op: "deepen", record_id: "cond.trigger_finger", field: "summary_en", value: "Narrowing of the flexor tendon sheath at the A1 pulley causing catching, locking and pain.", reason: "add pulley", expect: "Narrowing of the flexor tendon sheath causing catching and pain.", sources: SRC },
     { item_id: "d-zh", op: "deepen", record_id: "cond.trigger_finger", field: "summary_zh", value: "手指屈肌腱鞘在 A1 滑車處狹窄,造成卡住、鎖住與疼痛。", reason: "補滑車", expect: "手指屈肌腱鞘狹窄造成卡住與疼痛。", sources: SRC },
-  ]), approvalsFile(root, ARCH));
+  ]), approvalsFile(root, ARCH_ONLY));
   assert.strictEqual(statusOf(longer, "d-en").status, "needs_approval");
   assert.ok(statusOf(longer, "d-en").reasons.includes("awaiting_ting"));
 });
@@ -174,7 +179,7 @@ t("高風險三個核准齊 → 寫入", () => {
     { item_id: "s-en", op: "fill", record_id: "herb.zi_su_zi", field: "cautions_en", value: ["Use with caution in loose stools."], sources: SRC },
     { item_id: "s-zh", op: "fill", record_id: "herb.zi_su_zi", field: "cautions_zh", value: ["脾虛便溏者慎用。"], sources: SRC },
   ]);
-  const res = KI.applyPatch(new KI.Store(root), p, approvalsFile(root, approveAll(p.items, "sol", "clinical_safety")), { now: "2026-12-16T00:00:00Z" });
+  const res = KI.applyPatch(new KI.Store(root), p, approvalsFile(root, approveAll(p.items, "ting", "sol", "clinical_safety")), { now: "2026-12-16T00:00:00Z" });
   assert.strictEqual(KI.summarize(res.results).ready, 2);
 });
 
@@ -251,7 +256,7 @@ t("包內同一欄位出現兩次 → 整包格式錯誤", () => {
 
 t("rejected 一票就擋", () => {
   const root = fixtureRoot();
-  const res = KI.evaluate(new KI.Store(root), patch(fillPair), approvalsFile(root, { "*": { architecture: "approved" }, "f-zh": { architecture: "rejected" } }));
+  const res = KI.evaluate(new KI.Store(root), patch(fillPair), approvalsFile(root, { ...approveAll(fillPair, "ting"), "f-zh": { architecture: "rejected" } }));
   assert.strictEqual(statusOf(res, "f-zh").status, "blocked");
   assert.ok(statusOf(res, "f-en").reasons.some((r) => r.startsWith("pair_held")));
 });
@@ -299,7 +304,7 @@ t("lift field_deltas(P07 型):空欄→fill、有值→correct 帶 main 現值�
   const { patch: p } = KI.liftDeltas(src, { packageId: "packageT", batch: "b1", store, baseSha: "abc1234" });
   assert.deepStrictEqual(p.items.map((i) => i.op), ["fill", "fill", "correct", "correct"]);
   assert.deepStrictEqual(p.items[2].expect, ["Amiodarone raises digoxin levels."]);
-  const res = KI.evaluate(store, p, approvalsFile(root, ARCH));
+  const res = KI.evaluate(store, p, approvalsFile(root, ARCH_ONLY));
   assert.ok(res.results.every((r) => r.risk === "high" && r.status === "needs_approval"));
   assert.ok(res.results[2].reasons.includes("awaiting_ting") && res.results[2].reasons.includes("awaiting_sol"));
 });
@@ -356,7 +361,7 @@ t("最外層是陣列的檔(361.json)寫回時不整檔重排", () => {
 
 t("穴位考點的中文側是不帶後綴的 exam_pearl:只改英文不該被當成沒有中文對側", () => {
   const root = fixtureRoot(); const f = path.join(root, "data/acupoints/361.json"); fs.mkdirSync(path.dirname(f), { recursive: true });
-  const run = (rec) => { fs.writeFileSync(f, JSON.stringify([rec])); return statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "p", op: "correct", record_id: "LR14", field: "exam_pearl_en", expect: "Perpendicular.", value: "Oblique.", reason: "x", sources: SRC }]), { byItem: ARCH }), "p"); };
+  const run = (rec) => { fs.writeFileSync(f, JSON.stringify([rec])); return statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "p", op: "correct", record_id: "LR14", field: "exam_pearl_en", expect: "Perpendicular.", value: "Oblique.", reason: "x", sources: SRC }]), { byItem: ARCH_ONLY }), "p"); };
   assert.strictEqual(run({ code: "LR14", exam_pearl: "斜刺。", exam_pearl_en: "Perpendicular." }).status, "needs_approval");
   assert.ok(run({ code: "LR14", exam_pearl_en: "Perpendicular." }).reasons.some((x) => /bilingual_pair_missing/.test(x)));
 });
@@ -365,9 +370,9 @@ t("中藥功效的英文側是 actions_en:兩條一起改可過,只改一邊而�
   fs.writeFileSync(f, JSON.stringify({ records: [{ id: "herb.t", functions_zh: ["止血", "活血"], actions_en: ["Stop Bleeding", "Invigorate Blood"] }] }));
   const zh = { item_id: "z", op: "correct", record_id: "herb.t", field: "functions_zh", expect: ["止血", "活血"], value: ["活血"], reason: "x", sources: SRC };
   const en = { item_id: "e", op: "correct", record_id: "herb.t", field: "actions_en", expect: ["Stop Bleeding", "Invigorate Blood"], value: ["Invigorate Blood"], reason: "x", sources: SRC };
-  const both = KI.evaluate(new KI.Store(root), patch([zh, en]), { byItem: ARCH });
+  const both = KI.evaluate(new KI.Store(root), patch([zh, en]), { byItem: ARCH_ONLY });
   assert.ok(["z", "e"].every((i) => statusOf(both, i).status === "needs_approval"), JSON.stringify(both.results));
-  assert.ok(statusOf(KI.evaluate(new KI.Store(root), patch([zh]), { byItem: ARCH }), "z").reasons.some((x) => /bilingual_length_mismatch/.test(x)));
+  assert.ok(statusOf(KI.evaluate(new KI.Store(root), patch([zh]), { byItem: ARCH_ONLY }), "z").reasons.some((x) => /bilingual_length_mismatch/.test(x)));
 });
 
 function shapeRoot() {
@@ -462,7 +467,7 @@ t("修正時刪掉急症字句 = 高風險;舊文沒有安全句的修正只等 
   const go = (old) => {
     const root = fixtureRoot(), rel = "data/pathology/condition_canon_shortlist.json", j = read(root, rel);
     j.records[0].summary_en = old; j.records[0].summary_zh = "手指卡住。"; fs.writeFileSync(path.join(root, rel), JSON.stringify(j, null, 2));
-    return KI.evaluate(new KI.Store(root), patch([{ item_id: "c", op: "correct", record_id: COND, field: "summary_en", expect: old, value: "A benign tendon problem.", reason: "x", sources: SRC }]), { byItem: ARCH }).results[0];
+    return KI.evaluate(new KI.Store(root), patch([{ item_id: "c", op: "correct", record_id: COND, field: "summary_en", expect: old, value: "A benign tendon problem.", reason: "x", sources: SRC }]), { byItem: ARCH_ONLY }).results[0];
   };
   assert.deepStrictEqual(go("Fever with a red finger is an emergency.").reasons, ["awaiting_ting", "awaiting_sol", "awaiting_clinical_safety"]);
   assert.deepStrictEqual(go("A common tendon problem.").reasons, ["awaiting_ting"]);
@@ -483,16 +488,16 @@ t("source_update 只能寫來源欄;add_relation 只收 id(不能拿來加正文
   assert.ok(statusOf(r, "a1").reasons.some((x) => /^op_field_mismatch/.test(x)));
 });
 t("巢狀路徑也查雙語與空洞:中文欄塞英文句、跳號索引都擋", () => {
-  const go = (field, value) => ev([{ item_id: "n", op: "correct", record_id: "herb.zi_su_zi", field, expect: undefined, value, reason: "x", sources: SRC }]).results[0].reasons;
+  const go = (field, value) => ev([{ item_id: "n", op: "correct", record_id: "herb.zi_su_zi", field, expect: undefined, value, reason: "x", sources: SRC }], ARCH_ONLY).results[0].reasons;
   assert.ok(go("actions_zh[0]", "Descends qi and transforms phlegm for cough").some((x) => /^zh_has_english_sentence/.test(x)));
   assert.ok(go("actions_zh[9]", "止咳").some((x) => /^path_gap/.test(x)));
-  const ok = ev([{ item_id: "n", op: "correct", record_id: "herb.zi_su_zi", field: "actions_zh[0]", expect: "降氣化痰", value: "降氣消痰", reason: "x", sources: SRC }]).results[0];
+  const ok = ev([{ item_id: "n", op: "correct", record_id: "herb.zi_su_zi", field: "actions_zh[0]", expect: "降氣化痰", value: "降氣消痰", reason: "x", sources: SRC }], ARCH_ONLY).results[0];
   assert.deepStrictEqual(ok.reasons, ["awaiting_ting"]);
 });
 t("核准綁內容版本:patch 改一個字舊核准就失效;醫學與安全閘門不收 \"*\"", () => {
   const items = [{ item_id: "s-en", op: "fill", record_id: "herb.zi_su_zi", field: "cautions_en", value: ["Use with caution in loose stools."], sources: SRC },
     { item_id: "s-zh", op: "fill", record_id: "herb.zi_su_zi", field: "cautions_zh", value: ["脾虛便溏者慎用。"], sources: SRC }];
-  const ok = approveAll(items, "sol", "clinical_safety");
+  const ok = approveAll(items, "ting", "sol", "clinical_safety");
   assert.ok(ev(items, ok).results.every((r) => r.status === "ready"));
   const edited = [items[0], { ...items[1], value: ["脾虛便溏者可用。"] }];
   assert.ok(statusOf(ev(edited, ok), "s-zh").reasons.includes("approval_stale_sol"));
@@ -513,7 +518,7 @@ t("核准檔:人審閘門缺 by/date/quote 就拒收;v1 舊檔讀得到但不再
   assert.ok(statusOf(KI.evaluate(new KI.Store(root), patch(it), KI.loadApprovals(f, p)), "s-en").reasons.includes("approval_unbound_sol"));
 });
 t("deepen 沒帶 expect 又查不到基準 → 擋;帶了且相符 → 只等 Ting", () => {
-  const d = (x) => ev([{ item_id: "d", op: "deepen", record_id: COND, field: "summary_en", value: "Narrowing of the flexor tendon sheath at the A1 pulley causing catching, locking and pain.", reason: "x", sources: SRC, ...x }]).results[0].reasons;
+  const d = (x) => ev([{ item_id: "d", op: "deepen", record_id: COND, field: "summary_en", value: "Narrowing of the flexor tendon sheath at the A1 pulley causing catching, locking and pain.", reason: "x", sources: SRC, ...x }], ARCH_ONLY).results[0].reasons;
   assert.ok(d({}).some((x) => /^expect_missing/.test(x)));
   assert.deepStrictEqual(d({ expect: "Narrowing of the flexor tendon sheath causing catching and pain." }), ["awaiting_ting"]);
   assert.ok(d({ expect: "Some older sentence." }).some((x) => /^conflict/.test(x)));
@@ -524,7 +529,7 @@ t("deepen 沒帶 expect:用基準版比,正式庫在那之後改過 → conflict
   const g = (...a) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", ...a], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   g("init", "-q"); g("add", "-A"); g("commit", "-qm", "base"); const base = g("rev-parse", "HEAD");
   const it = [{ item_id: "d", op: "deepen", record_id: COND, field: "summary_en", value: "Narrowing of the flexor tendon sheath at the A1 pulley causing catching, locking and pain in the finger every morning.", reason: "x", sources: SRC }];
-  const run = () => KI.evaluate(new KI.Store(root), patch(it, { base_main_sha: base }), { byItem: ARCH }).results[0].reasons;
+  const run = () => KI.evaluate(new KI.Store(root), patch(it, { base_main_sha: base }), { byItem: ARCH_ONLY }).results[0].reasons;
   assert.deepStrictEqual(run(), ["awaiting_ting"]);
   const j = read(root, rel); j.records[0].summary_en = "Newer canonical sentence."; fs.writeFileSync(path.join(root, rel), JSON.stringify(j, null, 2));
   assert.ok(run().some((x) => /^conflict/.test(x)));
@@ -533,7 +538,7 @@ t("穴位的配對欄(cautions ↔ cautionsEn、contraindications ↔ _en)一側
   const root = fixtureRoot(); fs.mkdirSync(path.join(root, "data/acupoints"), { recursive: true });
   fs.writeFileSync(path.join(root, "data/acupoints/361.json"), JSON.stringify([{ code: "ST36", name_zh: "足三里", contraindications: [], contraindications_en: [] }]));
   const items = [{ item_id: "z", op: "fill", record_id: "ST36", field: "contraindications", value: ["局部感染處不針。"], sources: SRC }, { item_id: "e", op: "fill", record_id: "ST36", field: "contraindications_en", value: ["Do not needle through infected skin."], sources: SRC }];
-  const ap = approveAll(items, "sol", "clinical_safety"); ap.z.sol = "rejected";
+  const ap = approveAll(items, "ting", "sol", "clinical_safety"); ap.z.sol = "rejected";
   const r = KI.evaluate(new KI.Store(root), patch(items), { byItem: ap });
   assert.strictEqual(statusOf(r, "z").status, "blocked");
   assert.ok(statusOf(r, "e").reasons.some((x) => /^pair_held/.test(x)), JSON.stringify(statusOf(r, "e").reasons));
@@ -566,7 +571,7 @@ t("新藥卡的查證帳:沒附就擋、附了但編號不同也擋、齊了才�
   const mk = () => { const root = fixtureRoot(); for (const f of [DM, ML]) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), "[]\n"); } return root; };
   const items = [{ item_id: "d", op: "add_record", record_id: id, record: { id, name_zh: "測試藥", name_en: "Testamol", review_status: "draft", dailymed_setid: sid, medlineplus_url: url, medlineplus_url_kind: "verified_exact" }, sources: SRC }];
   const dm = { drug_id: id, setid: sid, active_ingredient: "TESTAMOL", verified_sections: ["WARNINGS"], source_endpoint: "x", retrieved_date: "2026-12-22" }, ml = { drug_id: id, medlineplus_url: url, medlineplus_url_kind: "verified_exact", medlineplus_verified_on: "2026-12-22", source_index_page: "x" };
-  const ap = { byItem: approveAll(items, "sol", "clinical_safety") };
+  const ap = { byItem: approveAll(items, "ting", "sol", "clinical_safety") };
   assert.strictEqual(KI.evaluate(new KI.Store(mk()), patch(items), ap).results[0].reasons.filter((x) => /^evidence_ledger_missing/.test(x)).length, 2);
   const wrong = new KI.Store(mk()); wrong.addEvidence(DM, [{ ...dm, setid: "0" + sid.slice(1) }]); wrong.addEvidence(ML, [ml]);
   assert.ok(KI.evaluate(wrong, patch(items), ap).results[0].reasons.some((x) => /^evidence_ledger_mismatch/.test(x)));
@@ -602,6 +607,19 @@ t("帳本:一條退件只有一個主因與負責人;安全句逐句抽出、中
   assert.strictEqual(tier({ op: "correct", field: "summary_en", record_id: "x" }), 1);
   assert.strictEqual(tier({ op: "fill", field: "inquiry_zh", record_id: "x" }, { review_signals: [{ kind: "unit_number" }] }), 2);
   assert.strictEqual(tier({ op: "fill", field: "cautionsEn", record_id: "ST36" }), 3); assert.strictEqual(tier({ op: "fill", field: "inquiry_zh", record_id: "x" }), 4);
+});
+
+t("架構核准單獨不能讓醫學內容入庫:換句話說躲過關鍵字也一樣;補出處例外", () => {
+  for (const [z, e] of [["孕婦不可使用。", "Not for use in pregnancy."], ["深度一寸。", "Depth of one cun."], ["可替代降壓藥。", "Can replace antihypertensive medication."], ["反覆用力抓握。", "Repetitive gripping."]])
+    for (const r of ev(pairOf(z, e), ARCH_ONLY).results) assert.ok(r.status === "needs_approval" && r.reasons.includes("awaiting_ting"), z);
+  assert.deepStrictEqual(ev([{ item_id: "r", op: "add_relation", record_id: COND, field: "related_patterns", value: ["pattern.qi_stagnation"], sources: SRC }], ARCH_ONLY).results[0].reasons, ["awaiting_ting"]);
+  assert.deepStrictEqual(ev([{ item_id: "n", op: "add_record", record_id: "cond.new_x", record: { id: "cond.new_x", name_zh: "新病", name_en: "New X", review_status: "draft" }, sources: SRC }], ARCH_ONLY).results[0].reasons, ["awaiting_ting"]);
+  assert.strictEqual(ev([{ item_id: "s", op: "source_update", record_id: COND, field: "field_sources.etiology_en", value: ["pubmed:12345678"], sources: SRC }], ARCH_ONLY).results[0].status, "ready");
+});
+t("第二批安全用語:孕期不宜、減量、交互作用、肝毒、中毒、停止服用、公克數 → 送 SOL", () => {
+  for (const [z, e] of [["孕婦不宜。", "Gentle care."], ["腎功能不全者減量。", "x"], ["會與華法林產生交互作用。", "x"], ["有肝毒性。", "x"], ["每日 9 克。", "x"], ["留意。", "Interacts with warfarin."], ["留意。", "Stop your medication."], ["留意。", "Avoid in pregnancy."]])
+    assert.ok(ev(pairOf(z, e)).results.every((r) => r.reasons.includes("awaiting_sol")), z + e);
+  assert.ok(ev(pairOf("懷孕、糖尿病是常見因素。", "Pregnancy and diabetes are common factors.")).results.every((r) => r.status === "ready"), "只是提到懷孕不算");
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

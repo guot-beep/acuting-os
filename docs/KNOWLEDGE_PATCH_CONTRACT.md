@@ -44,7 +44,7 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 
 | op | 用在 | 規則 |
 |---|---|---|
-| `fill` | 補空欄 | 現況必須是空的；有內容就擋，不會覆寫 |
+| `fill` | 補空欄 | 現況必須是空的；有內容就擋，不會覆寫；**要 Ting 核准** |
 | `deepen` | 加深既有欄位 | 新值不能比舊值短，清單不能少掉原有項目；要寫 `reason`；**要 Ting 核准** |
 | `correct` | 修正錯誤 | 一定要帶 `expect`（改的是哪個舊值）和 `reason`；**要 Ting 核准** |
 | `add_record` | 新卡 | 帶整筆 `record`，`review_status` 必須是 `"draft"`，不准有 `_staged_*` 欄位；重名會被擋 |
@@ -112,8 +112,8 @@ node scripts/knowledge-ingest.js check data/staging/<package>/<name>.patch.json
 
 0. 入庫前先模擬：`node scripts/simulate-ingest.js <patch>... --evidence <帳>`，在拋棄式樹真的寫入並跑正式驗證器，變糟 0 才往下走。
 1. 核准登記在 `data/ingest/approvals/<package>__<batch>.json`（契約 `acuting-knowledge-approvals-v2`，2026-12-23）：每條附 `content_sha`，
-   內容改一個字舊核准就失效；Ting、SOL、臨床安全各要 `signoffs.<gate> = { by, date, quote }`；`"*"` 只能用在架構核准。高風險條目要 SOL 與臨床安全兩個核准，
-   `deepen` / `correct` 要 Ting 核准。
+   內容改一個字舊核准就失效；Ting、SOL、臨床安全各要 `signoffs.<gate> = { by, date, quote }`；`"*"` 只能用在架構核准。會印到卡片上的內容（新增、補欄、加深、修正、關聯）**一律要 Ting 逐條核准**，高風險再加 SOL 與臨床安全。
+   架構核准單獨只能放行補出處（`source_update`）。安全詞表只決定要不要多找 SOL，不代表沒命中的就安全。
 2. 執行 `apply --approvals ... --build`。只寫 ready 的條目，其他的繼續隔離，不用整包一起過。
    重跑不會重複寫入。每次寫入會留下 `data/ingest/audit/` 稽核檔，`rollback <稽核檔>` 可以逐條還原。
 3. 逐條狀態、退件原因、負責人、SOL 先後順序由 `node scripts/build-review-ledger.js` 算出，不手填。每個研究包的狀態記在 `data/ingest/review_queue.json`。

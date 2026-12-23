@@ -302,9 +302,14 @@ function gateState(approvals, item, gate) {
 
 // ---------------------------------------------------------------------------
 // 判定
+/**
+ * 架構核准只管格式與欄位。會印到卡片上的內容(新增、補欄、加深、修正、關聯)一律要 Ting 逐條核准,高風險再加 SOL 與臨床安全;
+ * 只有補出處(source_update)單獨靠架構核准。2026-12-23 對抗測試:14 句危險句換個說法就躲過關鍵字,關鍵字只能決定「要不要多找 SOL」,
+ * 不能決定「要不要有人看」。
+ */
 function requiredGates(item, risk) {
   const g = ["architecture"];
-  if (item.op === "deepen" || item.op === "correct") g.push("ting");
+  if (item.op !== "source_update") g.push("ting");
   if (risk === "high") g.push("sol", "clinical_safety");
   return g;
 }
