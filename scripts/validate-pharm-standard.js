@@ -186,10 +186,25 @@ function verifyStrictIngredientMatch(expectedDrugId, activeIngredientText) {
     'drug.digoxin': ['digoxin'],
   };
 
-  const expectedTokens = expectedMap[expectedDrugId] || [expectedDrugId.replace('drug.', '')];
+  // 2026-12-21:id 用底線連字(insulin_lispro)時逐字都要在標籤成分裡;標籤用別名的列在這張表。
+  const LABEL_NAMES = {
+    'drug.valproate': ['valpro'],                    // 標籤寫 DIVALPROEX SODIUM
+    'drug.insulin_nph': ['insulin human'],           // 標籤寫 Insulin human(NPH 是劑型)
+    'drug.epoetin_alfa': ['epoetin'],                // 標籤寫 EPOETIN
+    'drug.senna': ['sennosides'],
+    'drug.penicillin_v': ['penicillin v'],
+    'drug.polyethylene_glycol': ['polyethylene glycol'],
+  };
+  const expectedTokens = expectedMap[expectedDrugId] || LABEL_NAMES[expectedDrugId] || expectedDrugId.replace('drug.', '').split('_');
+
+  // 複方仿單不能當單方藥卡的來源:黑框、禁忌、不良反應都可能是另一個成分的。
+  // 證據檔以 "; " 分隔 SPL 的有效成分;每一個都要屬於這張卡(消毒棉片的異丙醇除外)。
+  const labelIngredients = activeIngredientText.toLowerCase().split(/;\s*/).filter((x) => x && x !== 'isopropyl alcohol');
+  if (labelIngredients.length > 1 && !labelIngredients.every((x) => expectedTokens.some((tok) => x.includes(tok)))) return false;
 
   // Require ALL expected ingredients to be present in active ingredient
-  const allPresent = expectedTokens.every(tok => normActive.includes(tok));
+  const plainActive = activeIngredientText.toLowerCase();
+  const allPresent = expectedTokens.every(tok => normActive.includes(tok) || plainActive.includes(tok));
   if (!allPresent) return false;
 
   // Strict check: active ingredient must not contain unrelated extra active moieties (e.g. Metformin
@@ -372,6 +387,16 @@ function main() {
     ['class_warnings_en', 'class_warnings_zh', 'shared_adverse_effects_en', 'shared_adverse_effects_zh'].forEach((f) => checkClassSafety(f, ANY_SOURCE, '具名來源'));
   });
 
+  // 2b. 標的必須是原子的(一個 id 一個分子)。括號內是全名/縮寫,不算。
+  // dopamine_receptors 是核准前就在庫的例外,改名待裁(drugtarget_atomization.json not_split_flagged)。
+  const COMPOUND_GRANDFATHERED = new Set(['drugtarget.dopamine_receptors']);
+  data.targets.forEach((t) => {
+    if (COMPOUND_GRANDFATHERED.has(t.id) || t.review_status === 'deprecated') return;
+    if (/\s(?:and|&)\s|,\s/.test(String(t.name_en || '').replace(/\([^)]*\)/g, '').replace(/,\s*(?:human|osteoclast|benzodiazepine binding site)\s*$/, ''))) {
+      defects.push(`P2 ${FILES.targets} · ${t.id}: 名稱串了多個標的「${t.name_en}」—— 一個 id 只能一個分子標的`);
+    }
+  });
+
   // 3. Validate drugs
   data.drugs.forEach((r) => {
     const where = `${FILES.drugs} · ${r.id || '(無 id)'}`;
@@ -401,6 +426,22 @@ function main() {
       defects.push(`P6 ${where}.drugtarget_id: 引用不存在的 target id 「${r.drugtarget_id}」`);
       metrics.unresolvedDrugTarget++;
     }
+
+    // 原子標的契約(2026-12-21 甲方案):複數欄位要全部指得到,主要標的要在裡面。
+    if (r.drugtarget_ids !== undefined) {
+      if (!Array.isArray(r.drugtarget_ids)) defects.push(`P3 ${where}: drugtarget_ids 必須是陣列`);
+      else {
+        r.drugtarget_ids.forEach((v) => {
+          if (!ownIds.targets.has(v)) { defects.push(`P6 ${where}.drugtarget_ids: 引用不存在的 target id 「${v}」`); metrics.unresolvedDrugTarget++; }
+        });
+        if (new Set(r.drugtarget_ids).size !== r.drugtarget_ids.length) defects.push(`P1 ${where}.drugtarget_ids: 有重複`);
+        if ((r.drugtarget_id || null) !== (r.drugtarget_ids.length ? r.drugtarget_id : null) || (r.drugtarget_ids.length && !r.drugtarget_ids.includes(r.drugtarget_id))) {
+          defects.push(`P6 ${where}: drugtarget_id(主要標的)必須在 drugtarget_ids 裡;沒有標的時兩者都要空`);
+        }
+        if (!r.drugtarget_ids.length && !(len(r.target_note_zh) && len(r.target_note_en))) defects.push(`P2 ${where}: 沒有分子標的時要寫 target_note_en / target_note_zh 說明原因`);
+      }
+    }
+    if ('target_id' in r || 'class_id' in r || 'system_ids' in r) defects.push(`P2 ${where}: 用了非正式欄名(target_id / class_id / system_ids),畫面讀不到`);
 
     (Array.isArray(r.drugsystem_ids) ? r.drugsystem_ids : []).forEach((v) => {
       if (!ownIds.systems.has(v)) {
@@ -543,7 +584,8 @@ function main() {
           // Verify Title Ingredient Alignment
           const normTitle = (r.medlineplus_title || '').toLowerCase();
           const normName = (r.name_en || '').toLowerCase();
-          const nameTokens = normName.split(/[\s\/]+/);
+          const TITLE_ALIAS = { 'drug.valproate': 'valproic acid', 'drug.trimethoprim_sulfamethoxazole': 'co-trimoxazole' }; // MedlinePlus 用的正式頁名
+          const nameTokens = normName.split(/[\s\/]+/).concat(TITLE_ALIAS[r.id] || []);
           const hasNameMatch = nameTokens.some(tok => tok.length > 3 && normTitle.includes(tok));
           if (!hasNameMatch) {
             defects.push(`P0 ${where}.medlineplus_title: 頁面標題 「${r.medlineplus_title}」與藥物學名 「${r.name_en}」身分不吻合！`);
