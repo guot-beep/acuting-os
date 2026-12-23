@@ -27,6 +27,14 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-22 Claude:審核佇列重審
+
+退件清單(Antigravity 照著修)在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引);逐包原因在 `data/ingest/review_queue.json`。
+
+- **SOL 先審**:`needling_direction_20261222`(5 個胸背穴位,線上英文寫可直刺)。其次是 P18 第 1–5 批裡夾帶急診或停藥指示的 65 條。
+- **Ting 要裁**:蠲痹湯用哪個版本;P18 第 1–5 批的加深內容(SOL 看完之後)。
+- **以後新包**:`check` 退件數是 0 才審內容。
+
 ## 2026-12-22 Claude:R4 病人衛教治理裁決(REVIEW_ONLY)
 
 規格 [PATIENT_EDUCATION_CONTRACT.md](PATIENT_EDUCATION_CONTRACT.md);逐項裁決與 Antigravity 派工 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。正式資料、畫面、病例 0 筆變動。

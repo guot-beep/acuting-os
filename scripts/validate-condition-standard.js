@@ -211,9 +211,7 @@ const BILINGUAL_PAIRS = [
  * measure while looking complete. */
 const RISK_DIRECTIONS = new Set(["increases", "decreases"]);
 const SCOPE_KEYS = new Set(["can_treat", "precautions", "co_management"]);
-const SCOPE_EVIDENCE = new Set([
-  "guideline", "label_derived", "course", "clinical_judgment", "unknown",
-]);
+const { SCOPE_EVIDENCE } = require("./lib/knowledge-collections.js");
 
 // --- helpers ----------------------------------------------------------------
 function readJson(rel) {
