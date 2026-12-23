@@ -6185,12 +6185,12 @@ function needlingArticle(point) {
   if (depthConflict) {
     parts.push(contentMode === "english"
       ? {
-          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own safety warning rules it out. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
+          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own safety warning forbids or restricts it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion or gives only oblique/transverse, while the English one prescribes perpendicular. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           depth: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion depth (the English figure is deeper). Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
         }[depthConflict]
       : {
-          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的安全警告不准直刺。在來源覆核完成前不顯示數字。請查證教材。",
+          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的安全警告禁止或限制直刺。在來源覆核完成前不顯示數字。請查證教材。",
           angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺或只給斜刺、橫刺,英文卻指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
           depth: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針深度的敘述不一致(英文側較深),在來源覆核完成前不顯示數字。請查證教材。",
         }[depthConflict]);
