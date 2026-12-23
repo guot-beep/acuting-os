@@ -6103,15 +6103,19 @@ function needlingDepthConflict(point) {
   // 對整串做 /perpendicular/ 會把警告讀成許可,在兩邊其實一致的穴上誤報衝突。
   const enInstruction = enText.split(/CAUTION|⚠|Contraindicat/i)[0];
   if (zhForbidsPerp && /perpendicular/i.test(enInstruction)) return mark("angle");
-  // 修 bug(2026-12-23,安全):逐穴危險句(danger)明寫禁直刺,針法卻寫直刺(GV1「never perpendicular」對「直刺0.5～1寸」)。
-  // 只認「整個方向被禁」;「no perpendicular deep insertion」「no deep perpendicular」只禁深刺,不算。危險句本身就是危險區的證據,不降級成 -soft。
-  const dangerText = [].concat(point.dangerLines || []).join("\n");
-  const dangerForbidsPerp = /\b(?:never|not|no|avoid)\s+(?:needle\s+|insert\s+)?perpendicular(?:ly)?\b(?!\s+deep)/i.test(dangerText) || /(?:嚴禁|不可|不宜|禁止?)直刺(?!過?深)/.test(dangerText);
-  if (dangerForbidsPerp && (/直刺\s*\d/.test(zhOwn) || /perpendicular/i.test(enInstruction))) return "self";
   // 修 bug(2026-12-23,SOL C7-2):中文沒寫「嚴禁」兩個字,但針法只給斜刺/橫刺,英文卻指示直刺 —— 同一種矛盾。
   // SI14、GB22、GB23、CV16(胸壁、胸骨、肺尖)原本因此照印「Perpendicular … 0.5–0.8 cun」。只在危險區攔,四肢穴不動。
   const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
   if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhOwn) && !/直刺/.test(zhOwn)) return "angle";
+  // 修 bug(2026-12-23,安全):逐穴危險句(danger)明寫禁直刺,針法卻寫直刺(GV1「never perpendicular」對「直刺0.5～1寸」)。
+  // 只認「整個方向被禁」;「no perpendicular deep insertion」「no deep perpendicular」只禁深刺,不算。危險句本身就是危險區的證據,不降級成 -soft。
+  const dangerText = [].concat(point.dangerLines || []).join("\n");
+  const dangerForbidsPerp = /\b(?:never|not|no|avoid)\s+(?:needle\s+|insert\s+)?perpendicular(?:ly)?\b(?!\s+deep)/i.test(dangerText) || /(?:嚴禁|不可|不宜|禁止?)直刺(?!過?深)/.test(dangerText);
+  // CV14(Ting 2026-12-23 核准):危險句不寫「禁直刺」,而是「shallow oblique insertion … only」。只准斜刺/橫刺,就是不准直刺。
+  // 同一句自己提到直刺的不算(那是在講直刺的條件);「shallow insertion only」只限深淺,不限方向,也不算。
+  const dangerObliqueOnly = dangerText.split(/[;。；\n]|\.(?=\s|$)/).some((t) => !/perpendicular|直刺/i.test(t)
+    && (/\b(?:oblique|transverse|subcutaneous)(?:ly)?\b.*\bonly\b|\bonly\s+(?:\w+\s+){0,2}(?:oblique|transverse|subcutaneous)/i.test(t) || /[只僅](?:能|可|准|宜|限)?.{0,6}(?:斜|平|橫|沿皮)刺/.test(t)));
+  if ((dangerForbidsPerp || dangerObliqueOnly) && (/直刺(?:或[^。；，,\d]{0,8})?\s*\d/.test(zhOwn) || /perpendicular/i.test(enInstruction))) return "self";
   if (Number.isFinite(zhMax) && Number.isFinite(enMax) && enMax > zhMax + 0.05) return mark("depth");
   return null;
 }
@@ -6129,9 +6133,17 @@ function withholdDepth(point, text) {
     const at = part.search(/刺|進針|insert|needl|perpendicular|oblique|transverse/i);
     if (at < 0) return part;
     const held = part.slice(0, at) + part.slice(at).replace(depth, mark);
-    // 修 bug(2026-12-23,安全):方向本身有衝突(self / angle)時,只換數字會留下「perpendicular [depth withheld]」,
-    // 跟同一張卡的「never perpendicular」並排(GV1)。指示性的直刺連同數字一起拿掉;「嚴禁直刺 …」是警告,留著。
-    return conflict === "depth" ? held : held.replace(/(?<!禁|不可|不宜|不得|避免|never |avoid |not |no |deep )(?:perpendicular(?:ly)?(?: insertion)?|直刺)\s*(?=\[depth withheld|［深度來源衝突)/gi, "");
+    if (conflict === "depth") return held;
+    // 修 bug(2026-12-23,安全):方向本身有衝突(self / angle)時,只換數字會留下「perpendicular [depth withheld]」(GV1)
+    // 或「直刺或向下斜刺［…］」(CV14、BL10),跟同一張卡的警告並排。指示性的直刺一起拿掉,另一個方向留著。
+    // 不動的:同一小句裡先說了禁止的(「嚴禁直刺 …」是警告);中間夾了別的字的(研究描述「先直刺或斜剌缺盆」,不改寫別人的研究)。
+    const end = "\\s*(?=\\[depth withheld|［深度來源衝突)", perp = "(?:perpendicular(?:ly)?(?: insertion)?|直刺)", or = "\\s*(?:\\bor\\b|或|、|/)\\s*";
+    const other = "(?=(?:[向上下內外前後微稍斜平橫沿皮刺\\s]|slightly|oblique(?:ly)?|transverse(?:ly)?|upward|downward|inferiorly|superiorly|insertion)+(?:\\[depth withheld|［深度來源衝突))";
+    const drop = (text, re) => text.replace(new RegExp(re, "gi"), (m, ...a) => {
+      const before = text.slice(0, a.find((x) => typeof x === "number")).split(/[,，]/).pop();
+      return /禁|不可|不宜|不得|避免|忌|勿|\b(?:never|avoid|not?|deep)\b/i.test(before) ? m : (/^\s/.test(m) ? " " : "");
+    });
+    return drop(drop(held, perp + or + other), "(?:" + or + ")?" + perp + end);
   }).join("");
 }
 
@@ -6173,12 +6185,12 @@ function needlingArticle(point) {
   if (depthConflict) {
     parts.push(contentMode === "english"
       ? {
-          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own contraindication field forbids it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
+          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own safety warning forbids or restricts it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion or gives only oblique/transverse, while the English one prescribes perpendicular. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           depth: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion depth (the English figure is deeper). Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
         }[depthConflict]
       : {
-          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的禁忌欄寫嚴禁直刺。在來源覆核完成前不顯示數字。請查證教材。",
+          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的安全警告禁止或限制直刺。在來源覆核完成前不顯示數字。請查證教材。",
           angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺或只給斜刺、橫刺,英文卻指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
           depth: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針深度的敘述不一致(英文側較深),在來源覆核完成前不顯示數字。請查證教材。",
         }[depthConflict]);
