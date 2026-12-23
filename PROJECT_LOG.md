@@ -1,3 +1,10 @@
+# 2026-12-23 — D40 第二期:BIO 附錄別名補對(Claude)
+
+- 分支 claude/d40-phase2。只改 `scripts/lib/ncbahm-outline-lists.js` 別名表(+23 條，每條附理由)與產生檔;卡片資料 0 筆變動。
+- BIO Appendix A 標題 55 → 68/118、例子 72 → 83/110;考綱標記 656 → 698 條，舊標記 0 條遺失。量測:`node scripts/build-board-tags.js`。
+- 範圍不確定的不對(tachycardia、strep、Foodborne illness、STI);沒標記 ≠ 不考。
+- 剩下的是缺卡:BIO A 約 7 個標題 + 10 餘個例子、BIO C 17 種補充品、ACPL 肩前。
+
 # 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
 
 - 併入 `claude/c7-avs-safety-20261223`(`f1284d9c`,2 個 commit),只動 `js/avs.js`、`scripts/test-avs-checkout.js`。**沒有**併 `c7-r4-integrity`(契約/帳本),也沒有併 C8 的兩份 patch。醫學資料、病例 0 筆變動。
