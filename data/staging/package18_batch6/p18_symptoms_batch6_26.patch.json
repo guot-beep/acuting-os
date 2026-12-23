@@ -3,7 +3,7 @@
   "package_id": "package18_batch6",
   "batch": "batch6_gyn_gu_sleep_mood_derm_26",
   "branch": "antigravity/p18-symptom-differential-chains-batch6-20261221",
-  "base_main_sha": "7bbb3d737d0fb11f9db6203c8c08492641302bc9",
+  "base_main_sha": "cc267d8e",
   "scope": "Deepen P18 Batch 6 (26 GYN, GU, Sleep, Mood & Derm symptoms, strictly disjoint from B1-B5) with bespoke supporting/opposing clues, physical exam maneuvers & limits, workup/medication audit, targeted TCM pattern additions, and sym.anxiety clinical safety red_flags deepening (911 vs 988, serotonin syndrome, severe withdrawal).",
   "items": [
     {
@@ -55,16 +55,16 @@
           "why": "急性失眠(<1個月，常有明確誘因)與慢性失眠(≥3個月，每週≥3晚)處置方向不同"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "入睡困難支持焦慮、晝夜節律延遲或不安腿症候群（傍晚下肢不適活動暫緩）；反覆夜醒／早醒支持抑鬱、阻塞性睡眠呼吸中止（打鼾／口乾／晨起頭痛）、夜尿或疼痛／潮熱；慢性失眠首選失眠認知行為治療（CBT-I，PMID:33164741），須同時區分睡眠機會不足。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "入睡困難支持焦慮、晝夜節律延遲或不安腿症候群（傍晚下肢不適活動暫緩）；反覆夜醒／早醒支持抑鬱、阻塞性睡眠呼吸中止（打鼾／口乾／晨起頭痛）、夜尿或疼痛／潮熱；慢性失眠首選失眠認知行為治療（CBT-I，PMID:33164741），須同時區分睡眠機會不足。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "評估頸圍、口咽解剖（Mallampati 分級，篩查睡眠呼吸中止）、甲狀腺觸診、心肺聽診及簡易情緒／焦慮篩檢；限制：多數原發性失眠理學檢查正常，無法取代睡眠日誌或疑似呼吸中止時的多導睡眠圖（PSG）。"
+          "dimension": "理學檢查方向與限制",
+          "why": "評估頸圍、口咽解剖（Mallampati 分級，篩查睡眠呼吸中止）、甲狀腺觸診、心肺聽診及簡易情緒／焦慮篩檢；限制：多數原發性失眠理學檢查正常，無法取代睡眠日誌或疑似呼吸中止時的多導睡眠圖（PSG）。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "建議先做 2 週睡眠日誌與 ISI／STOP-BANG 量表；依症狀篩查 TSH、鐵蛋白（不安腿 <50–75 ng/mL）、空腹血糖與心理評估；用藥史必核對咖啡因、酒精（後半夜反彈性覺醒）、尼古丁、類固醇、SSRI、中樞興奮劑、減充血劑、支氣管擴張劑及 Z-drug（zolpidem／eszopiclone／zaleplon 具 FDA 複雜睡眠行為黑框警語）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "建議先做 2 週睡眠日誌與 ISI／STOP-BANG 量表；依症狀篩查 TSH、鐵蛋白（不安腿 <50–75 ng/mL）、空腹血糖與心理評估；用藥史必核對咖啡因、酒精（後半夜反彈性覺醒）、尼古丁、類固醇、SSRI、中樞興奮劑、減充血劑、支氣管擴張劑及 Z-drug（zolpidem／eszopiclone／zaleplon 具 FDA 複雜睡眠行為黑框警語）。"
         }
       ],
       "reason": "Deepen sym.insomnia clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -83,7 +83,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -136,16 +136,16 @@
           "why": "Acute insomnia (under 1 month, usually with a clear trigger) and chronic insomnia (3+ months, 3+ nights/week) are managed differently"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Sleep-onset difficulty favors anxiety, delayed circadian phase, or restless legs (evening leg urge eased by movement); maintenance/early awakening favors depression, OSA (snoring/dry mouth/morning headache), nocturia, pain, or hot flashes; CBT-I is first-line per AASM (PMID:33164741)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Sleep-onset difficulty favors anxiety, delayed circadian phase, or restless legs (evening leg urge eased by movement); maintenance/early awakening favors depression, OSA (snoring/dry mouth/morning headache), nocturia, pain, or hot flashes; CBT-I is first-line per AASM (PMID:33164741)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Assess neck circumference, oropharynx/Mallampati (OSA screen), thyroid exam, cardiopulmonary status, and mood/anxiety screen; limitation: exam is typically normal in chronic insomnia and cannot replace a 2-week sleep diary or polysomnography when OSA is suspected."
+          "dimension": "Physical Exam & Limits",
+          "why": "Assess neck circumference, oropharynx/Mallampati (OSA screen), thyroid exam, cardiopulmonary status, and mood/anxiety screen; limitation: exam is typically normal in chronic insomnia and cannot replace a 2-week sleep diary or polysomnography when OSA is suspected."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Start with a 2-week sleep diary and ISI/STOP-BANG; test TSH or ferritin (RLS <50-75 ng/mL) when indicated; audit caffeine, alcohol (rebound awakening), nicotine, steroids, SSRIs, stimulants, decongestants, beta-agonists, and Z-drugs (FDA Boxed Warning for complex sleep behaviors)."
+          "dimension": "Workup & Medication Audit",
+          "why": "Start with a 2-week sleep diary and ISI/STOP-BANG; test TSH or ferritin (RLS <50-75 ng/mL) when indicated; audit caffeine, alcohol (rebound awakening), nicotine, steroids, SSRIs, stimulants, decongestants, beta-agonists, and Z-drugs (FDA Boxed Warning for complex sleep behaviors)."
         }
       ],
       "reason": "Bilingual English pair deepening sym.insomnia clinical reasoning chain.",
@@ -164,7 +164,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -176,7 +176,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 9: Mental Status & Behavior",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
+        "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
       ],
       "sources": [
         {
@@ -193,7 +193,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -238,16 +238,16 @@
           "why": "突發完全無法解尿是急症；慢性漸進的排尿困難需評估攝護腺或神經病因"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "突發無法解尿伴下腹恥骨上劇痛屬急性尿瀦留急症（需立即導尿減壓）；漸進性尿流變細、滴瀝與殘尿感支持良性攝護腺肥大（BPH）、尿道狹窄或糖尿病神經性膀胱；伴下背痛、鞍區麻木或雙下肢無力高度警示馬尾症候群（急診 MRI！）；高齡須排除糞便嵌塞。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "突發無法解尿伴下腹恥骨上劇痛屬急性尿瀦留急症（需立即導尿減壓）；漸進性尿流變細、滴瀝與殘尿感支持良性攝護腺肥大（BPH）、尿道狹窄或糖尿病神經性膀胱；伴下背痛、鞍區麻木或雙下肢無力高度警示馬尾症候群（急診 MRI！）；高齡須排除糞便嵌塞。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "觸診與叩診恥骨上膀胱充盈濁音，必要時由合資格醫師做直腸指診（攝護腺、肛門括約肌張力、糞便嵌塞）與會陰／下肢神經檢查；限制：肥胖患者恥骨上觸診不敏感，床邊膀胱超音波（PVR）才是客觀量測殘尿的標準。"
+          "dimension": "理學檢查方向與限制",
+          "why": "觸診與叩診恥骨上膀胱充盈濁音，必要時由合資格醫師做直腸指診（攝護腺、肛門括約肌張力、糞便嵌塞）與會陰／下肢神經檢查；限制：肥胖患者恥骨上觸診不敏感，床邊膀胱超音波（PVR）才是客觀量測殘尿的標準。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "急性尿瀦留立即轉急診導尿並監測腎功能／電解質（防梗阻後利尿與急性腎損傷）及尿液分析；用藥史為最常見可逆誘因：抗膽鹼藥（第一代抗組織胺、三環抗抑鬱劑、膀胱過動藥）、鴉片類、偽麻黃鹼（感冒鼻塞藥！）、SSRI、抗精神病藥及鈣阻斷劑。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "急性尿瀦留立即轉急診導尿並監測腎功能／電解質（防梗阻後利尿與急性腎損傷）及尿液分析；用藥史為最常見可逆誘因：抗膽鹼藥（第一代抗組織胺、三環抗抑鬱劑、膀胱過動藥）、鴉片類、偽麻黃鹼（感冒鼻塞藥！）、SSRI、抗精神病藥及鈣阻斷劑。"
         }
       ],
       "reason": "Deepen sym.urinary_retention clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -265,8 +265,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -311,16 +311,16 @@
           "why": "Sudden complete inability to void is an emergency; slow progressive voiding difficulty needs prostate or neurologic causes worked up"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Sudden inability to void with suprapubic pain is an acute retention emergency (urgent catheterization); gradual weak stream/dribbling favors BPH, stricture, or diabetic neurogenic bladder; low back pain + saddle anesthesia/leg weakness = cauda equina emergency; check fecal impaction in older adults."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Sudden inability to void with suprapubic pain is an acute retention emergency (urgent catheterization); gradual weak stream/dribbling favors BPH, stricture, or diabetic neurogenic bladder; low back pain + saddle anesthesia/leg weakness = cauda equina emergency; check fecal impaction in older adults."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Palpate/percuss suprapubic bladder dullness; licensed clinician performs neuro/saddle exam and rectal/pelvic exam when indicated (prostate, sphincter tone, fecal impaction); limitation: suprapubic palpation misses retention in obesity — bedside bladder scan (PVR) is required."
+          "dimension": "Physical Exam & Limits",
+          "why": "Palpate/percuss suprapubic bladder dullness; licensed clinician performs neuro/saddle exam and rectal/pelvic exam when indicated (prostate, sphincter tone, fecal impaction); limitation: suprapubic palpation misses retention in obesity — bedside bladder scan (PVR) is required."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Acute retention requires immediate ED catheterization, BMP/creatinine (post-obstructive AKI/diuresis), and urinalysis; medication review is critical: anticholinergics (first-gen antihistamines, TCAs, OAB drugs), opioids, pseudoephedrine/decongestants, SSRIs, antipsychotics, and CCBs."
+          "dimension": "Workup & Medication Audit",
+          "why": "Acute retention requires immediate ED catheterization, BMP/creatinine (post-obstructive AKI/diuresis), and urinalysis; medication review is critical: anticholinergics (first-gen antihistamines, TCAs, OAB drugs), opioids, pseudoephedrine/decongestants, SSRIs, antipsychotics, and CCBs."
         }
       ],
       "reason": "Bilingual English pair deepening sym.urinary_retention clinical reasoning chain.",
@@ -338,8 +338,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -416,8 +416,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -494,8 +494,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -507,7 +507,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -523,8 +523,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -569,16 +569,16 @@
           "why": "單次偶發與反覆出現的評估積極程度不同，尤其無痛性血尿需優先排除腫瘤"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "「無痛性肉眼血尿」在中老年或吸菸者首要排除泌尿上皮癌（膀胱／腎盂癌，AUA/SUFU PMID:32698780）；伴劇烈單側腰側絞痛放射鼠蹊支持尿路結石；伴發燒寒顫頻尿灼痛支持感染／腎盂腎炎；茶色／可樂色伴水腫高血壓支持腎絲球腎炎；重要原則：「正在服用抗凝藥絕不可作為略過血尿腫瘤檢查的理由！」"
+          "dimension": "支持與反對鑑別線索",
+          "why": "「無痛性肉眼血尿」在中老年或吸菸者首要排除泌尿上皮癌（膀胱／腎盂癌，AUA/SUFU PMID:32698717）；伴劇烈單側腰側絞痛放射鼠蹊支持尿路結石；伴發燒寒顫頻尿灼痛支持感染／腎盂腎炎；茶色／可樂色伴水腫高血壓支持腎絲球腎炎；重要原則：「正在服用抗凝藥絕不可作為略過血尿腫瘤檢查的理由！」"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "測血壓（腎絲球腎炎常伴高血壓）、雙側肋脊角叩痛（CVA 壓痛）、恥骨上壓痛、下肢／眼瞼水腫與皮膚紫癜；限制：理學檢查完全正常絕不可排除泌尿道惡性腫瘤，亦須用尿沉渣鏡檢排除偽血尿（甜菜、rifampin、phenazopyridine、橫紋肌溶解肌紅蛋白尿）。"
+          "dimension": "理學檢查方向與限制",
+          "why": "測血壓（腎絲球腎炎常伴高血壓）、雙側肋脊角叩痛（CVA 壓痛）、恥骨上壓痛、下肢／眼瞼水腫與皮膚紫癜；限制：理學檢查完全正常絕不可排除泌尿道惡性腫瘤，亦須用尿沉渣鏡檢排除偽血尿（甜菜、rifampin、phenazopyridine、橫紋肌溶解肌紅蛋白尿）。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "真性血尿（鏡檢 >=3 RBC/HPF）需依 AUA 風險分層由泌尿科／家醫評估尿液培養、腎功能、尿蛋白／肌酐比、CT 尿路攝影／腎臟超音波及膀胱鏡；用藥史必核對抗凝藥（warfarin／DOACs）、抗血小板藥、NSAIDs（乳頭壞死）、cyclophosphamide（出血性膀胱炎）與含馬兜鈴酸禁用中藥（細辛地上部／關木通／廣防己）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "真性血尿（鏡檢 >=3 RBC/HPF）需依 AUA 風險分層由泌尿科／家醫評估尿液培養、腎功能、尿蛋白／肌酐比、CT 尿路攝影／腎臟超音波及膀胱鏡；用藥史必核對抗凝藥（warfarin／DOACs）、抗血小板藥、NSAIDs（乳頭壞死）、cyclophosphamide（出血性膀胱炎）與含馬兜鈴酸禁用中藥（細辛地上部／關木通／廣防己）。"
         }
       ],
       "reason": "Deepen sym.hematuria clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -596,8 +596,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -642,16 +642,16 @@
           "why": "A single episode versus recurrent hematuria differ in how aggressively they are worked up — painless hematuria in particular needs malignancy ruled out first"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Painless gross hematuria in older adults or smokers mandates urologic malignancy exclusion (AUA/SUFU PMID:32698780); severe unilateral flank-to-groin colic favors urolithiasis; fever/dysuria favors UTI/pyelonephritis; tea/cola urine + edema/HTN favors glomerulonephritis; anticoagulant use NEVER excuses skipping malignancy workup!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Painless gross hematuria in older adults or smokers mandates urologic malignancy exclusion (AUA/SUFU PMID:32698717); severe unilateral flank-to-groin colic favors urolithiasis; fever/dysuria favors UTI/pyelonephritis; tea/cola urine + edema/HTN favors glomerulonephritis; anticoagulant use NEVER excuses skipping malignancy workup!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check BP (glomerulonephritis), CVA tenderness, suprapubic tenderness, edema, and petechiae; limitation: normal exam never excludes urothelial cancer, and microscopy is required to exclude dipstick mimics (beets, rifampin, phenazopyridine, myoglobinuria/hemoglobinuria)."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check BP (glomerulonephritis), CVA tenderness, suprapubic tenderness, edema, and petechiae; limitation: normal exam never excludes urothelial cancer, and microscopy is required to exclude dipstick mimics (beets, rifampin, phenazopyridine, myoglobinuria/hemoglobinuria)."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "True hematuria (>=3 RBC/HPF) requires risk-stratified UA/culture, creatinine, urine protein, renal/CT urography, and cystoscopy per AUA; audit anticoagulants, antiplatelets, NSAIDs, cyclophosphamide (hemorrhagic cystitis), and aristolochic-acid nephrotoxins."
+          "dimension": "Workup & Medication Audit",
+          "why": "True hematuria (>=3 RBC/HPF) requires risk-stratified UA/culture, creatinine, urine protein, renal/CT urography, and cystoscopy per AUA; audit anticoagulants, antiplatelets, NSAIDs, cyclophosphamide (hemorrhagic cystitis), and aristolochic-acid nephrotoxins."
         }
       ],
       "reason": "Bilingual English pair deepening sym.hematuria clinical reasoning chain.",
@@ -669,8 +669,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -747,8 +747,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -825,8 +825,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -838,7 +838,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -854,8 +854,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -908,16 +908,16 @@
           "why": "更年期過渡期的自然病程與突發或異常嚴重的病程需分開評估"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "圍停經期突發胸頸顏面驟熱潮紅伴大汗持續 1–5 分鐘支持更年期血管舒縮症狀（TMS 2023 PMID:37252751）；重要非更年期模仿者：持續怕熱心悸體重減輕（甲狀腺亢進）、潮紅伴腹瀉喘鳴（類癌瘤）、陣發高血壓頭痛大汗（嗜鉻細胞瘤）、夜間浸透盜汗伴發燒體重減輕（淋巴瘤／結核）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "圍停經期突發胸頸顏面驟熱潮紅伴大汗持續 1–5 分鐘支持更年期血管舒縮症狀（TMS 2023 PMID:37252752）；重要非更年期模仿者：持續怕熱心悸體重減輕（甲狀腺亢進）、潮紅伴腹瀉喘鳴（類癌瘤）、陣發高血壓頭痛大汗（嗜鉻細胞瘤）、夜間浸透盜汗伴發燒體重減輕（淋巴瘤／結核）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "量測血壓、心率與體溫，觸診甲狀腺與頸部／腋下／鎖骨上淋巴結，觀察皮膚潮紅分布與震顫；限制：典型更年期潮熱於發作間期理學檢查完全正常，臨床診斷於 >=45 歲月經不規則女性不需例行驗 FSH。"
+          "dimension": "理學檢查方向與限制",
+          "why": "量測血壓、心率與體溫，觸診甲狀腺與頸部／腋下／鎖骨上淋巴結，觀察皮膚潮紅分布與震顫；限制：典型更年期潮熱於發作間期理學檢查完全正常，臨床診斷於 >=45 歲月經不規則女性不需例行驗 FSH。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "<40 歲出現潮熱閉經須轉介查早發性卵巢功能不全（FSH／E2／驗孕）；非典型或伴全身警訊查 TSH、CBC、血糖與必要時 5-HIAA／游離變腎上腺素；用藥史必核對 tamoxifen、芳香酶抑制劑（anastrozole／letrozole）、GnRH 促效劑、SSRI、niacin、鈣阻斷劑、酒精與辛辣熱飲誘發。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "<40 歲出現潮熱閉經須轉介查早發性卵巢功能不全（FSH／E2／驗孕）；非典型或伴全身警訊查 TSH、CBC、血糖與必要時 5-HIAA／游離變腎上腺素；用藥史必核對 tamoxifen、芳香酶抑制劑（anastrozole／letrozole）、GnRH 促效劑、SSRI、niacin、鈣阻斷劑、酒精與辛辣熱飲誘發。"
         }
       ],
       "reason": "Deepen sym.hot_flash clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -936,7 +936,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -989,16 +989,16 @@
           "why": "The natural course of the menopause transition needs to be distinguished from a sudden or unusually severe course"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Sudden 1-5 min upper-chest/facial heat surge with sweating in perimenopause favors vasomotor symptoms (TMS 2023 PMID:37252751); key non-menopausal mimics: sustained heat intolerance/weight loss (hyperthyroidism), flushing + diarrhea/wheezing (carcinoid), paroxysmal HTN/headache (pheochromocytoma), drenching night sweats + weight loss (lymphoma/TB)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Sudden 1-5 min upper-chest/facial heat surge with sweating in perimenopause favors vasomotor symptoms (TMS 2023 PMID:37252752); key non-menopausal mimics: sustained heat intolerance/weight loss (hyperthyroidism), flushing + diarrhea/wheezing (carcinoid), paroxysmal HTN/headache (pheochromocytoma), drenching night sweats + weight loss (lymphoma/TB)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Measure BP, HR, and temperature; examine thyroid and cervical/axillary/supraclavicular lymph nodes and tremor; limitation: exam is normal between menopausal flashes, and routine FSH is unnecessary in women >=45y with typical menstrual changes."
+          "dimension": "Physical Exam & Limits",
+          "why": "Measure BP, HR, and temperature; examine thyroid and cervical/axillary/supraclavicular lymph nodes and tremor; limitation: exam is normal between menopausal flashes, and routine FSH is unnecessary in women >=45y with typical menstrual changes."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Age <40y with flashes/amenorrhea requires POI workup (pregnancy test, FSH, estradiol); atypical/systemic features warrant TSH, CBC, and endocrine screen; audit tamoxifen, aromatase inhibitors, GnRH agonists, SSRIs, niacin, CCBs, alcohol, and spicy triggers."
+          "dimension": "Workup & Medication Audit",
+          "why": "Age <40y with flashes/amenorrhea requires POI workup (pregnancy test, FSH, estradiol); atypical/systemic features warrant TSH, CBC, and endocrine screen; audit tamoxifen, aromatase inhibitors, GnRH agonists, SSRIs, niacin, CCBs, alcohol, and spicy triggers."
         }
       ],
       "reason": "Bilingual English pair deepening sym.hot_flash clinical reasoning chain.",
@@ -1017,7 +1017,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1095,7 +1095,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1173,7 +1173,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1185,7 +1185,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -1202,7 +1202,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1263,16 +1263,16 @@
           "why": "初經後即有（多屬原發性）與近年新發或漸進加重（需排除續發性病因）處置方向不同"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "原發性痛經多於初經後 1–2 年開始、經期第 1–3 天下腹痙攣痛且無器質病變；續發性痛經常見於 >25 歲新發、進行性加重、伴深部性交痛、排便痛、非經期盆腔痛或不孕（高度指向子宮內膜異位症、子宮肌腺症、子宮肌瘤或骨盆腔發炎 PID）；育齡女性突發單側劇痛首須排除子宮外孕或卵巢扭轉！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "原發性痛經多於初經後 1–2 年開始、經期第 1–3 天下腹痙攣痛且無器質病變；續發性痛經常見於 >25 歲新發、進行性加重、伴深部性交痛、排便痛、非經期盆腔痛或不孕（高度指向子宮內膜異位症、子宮肌腺症、子宮肌瘤或骨盆腔發炎 PID）；育齡女性突發單側劇痛首須排除子宮外孕或卵巢扭轉！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "測生命徵象並檢查腹部壓痛、反彈痛與肌衛（排除急腹症）；需要骨盆腔內診（子宮大小壓痛、子宮頸舉痛、附件腫塊）時轉介婦產科；限制：早期子宮內膜異位症在一般理學檢查與標準超音波上均可呈陰性，不可據此否定病人疼痛！"
+          "dimension": "理學檢查方向與限制",
+          "why": "測生命徵象並檢查腹部壓痛、反彈痛與肌衛（排除急腹症）；需要骨盆腔內診（子宮大小壓痛、子宮頸舉痛、附件腫塊）時轉介婦產科；限制：早期子宮內膜異位症在一般理學檢查與標準超音波上均可呈陰性，不可據此否定病人疼痛！"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "急性劇痛或月經延遲必先驗孕；續發性特徵或對 NSAIDs／荷爾蒙治療無效者轉介婦產科安排經陰道骨盆超音波及 STI 篩檢（披衣菌／淋病）；用藥史核對含銅子宮內避孕器（常加重經痛與經量）、NSAIDs 使用時機與腸胃／腎臟禁忌及荷爾蒙避孕藥。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "急性劇痛或月經延遲必先驗孕；續發性特徵或對 NSAIDs／荷爾蒙治療無效者轉介婦產科安排經陰道骨盆超音波及 STI 篩檢（披衣菌／淋病）；用藥史核對含銅子宮內避孕器（常加重經痛與經量）、NSAIDs 使用時機與腸胃／腎臟禁忌及荷爾蒙避孕藥。"
         }
       ],
       "reason": "Deepen sym.dysmenorrhea clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -1291,7 +1291,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1352,16 +1352,16 @@
           "why": "Present since menarche (usually primary) versus recent new onset or progressive worsening (needs secondary causes ruled out) point toward different management"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Primary dysmenorrhea begins near menarche with cyclic day 1-3 cramping; secondary dysmenorrhea presents >25y, progressively worsens, or adds deep dyspareunia, dyschezia, acyclic pain, or infertility (endometriosis, adenomyosis, fibroids, PID); sudden unilateral pain MUST exclude ectopic pregnancy or ovarian torsion!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Primary dysmenorrhea begins near menarche with cyclic day 1-3 cramping; secondary dysmenorrhea presents >25y, progressively worsens, or adds deep dyspareunia, dyschezia, acyclic pain, or infertility (endometriosis, adenomyosis, fibroids, PID); sudden unilateral pain MUST exclude ectopic pregnancy or ovarian torsion!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check vitals and abdominal guarding/rebound (acute abdomen); refer for pelvic exam (uterine enlargement, cervical motion tenderness, adnexal mass) when secondary causes suspected; limitation: early endometriosis frequently has normal exam and ultrasound — never dismiss pain."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check vitals and abdominal guarding/rebound (acute abdomen); refer for pelvic exam (uterine enlargement, cervical motion tenderness, adnexal mass) when secondary causes suspected; limitation: early endometriosis frequently has normal exam and ultrasound — never dismiss pain."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Urine pregnancy test first for acute or atypical pain; secondary features or failed NSAID/hormonal therapy warrant pelvic ultrasound and STI testing; audit copper IUD (worsens cramping/flow), NSAID timing/GI-renal safety, and hormonal therapies."
+          "dimension": "Workup & Medication Audit",
+          "why": "Urine pregnancy test first for acute or atypical pain; secondary features or failed NSAID/hormonal therapy warrant pelvic ultrasound and STI testing; audit copper IUD (worsens cramping/flow), NSAID timing/GI-renal safety, and hormonal therapies."
         }
       ],
       "reason": "Bilingual English pair deepening sym.dysmenorrhea clinical reasoning chain.",
@@ -1380,7 +1380,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1392,7 +1392,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -1409,7 +1409,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1462,16 +1462,16 @@
           "why": "近期新發與長年如此的評估積極程度不同，近期新發需優先排除結構性病因"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "依 FIGO PALM-COEIN 架構區分結構性（息肉、肌腺症、肌瘤、子宮內膜增生／癌）與非結構性（凝血異常、排卵障礙／PCOS、醫源性）；初經即嚴重出血伴易瘀青鼻血須高度篩查類血友病（von Willebrand disease）；每小時浸透 >=1 片衛生棉持續 2 小時或頭暈昏厥屬急診警訊；任何出血先排除懷孕！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "依 FIGO PALM-COEIN 架構區分結構性（息肉、肌腺症、肌瘤、子宮內膜增生／癌）與非結構性（凝血異常、排卵障礙／PCOS、醫源性）；初經即嚴重出血伴易瘀青鼻血須高度篩查類血友病（von Willebrand disease）；每小時浸透 >=1 片衛生棉持續 2 小時或頭暈昏厥屬急診警訊；任何出血先排除懷孕！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "評估臥立位血壓心率（低血容積）、結膜與甲床蒼白（缺鐵性貧血）、甲狀腺、皮膚瘀斑／紫癜（凝血病變）及腹部有無骨盆腫塊；限制：一般檢查無法辨別子宮內膜息肉、黏膜下肌瘤或內膜癌前病變，需婦科超音波與必要時內膜切片。"
+          "dimension": "理學檢查方向與限制",
+          "why": "評估臥立位血壓心率（低血容積）、結膜與甲床蒼白（缺鐵性貧血）、甲狀腺、皮膚瘀斑／紫癜（凝血病變）及腹部有無骨盆腫塊；限制：一般檢查無法辨別子宮內膜息肉、黏膜下肌瘤或內膜癌前病變，需婦科超音波與必要時內膜切片。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "必做尿液驗孕、CBC 與血清鐵蛋白（缺鐵早於血紅素下降）、TSH，並依年齡／凝血史查 PT／aPTT／vWF 與經陰道超音波；>=45 歲或具肥胖／PCOS／未拮抗雌激素風險者須依 ACOG 行子宮內膜切片；用藥史必核對抗凝藥、aspirin、NSAIDs、tamoxifen、含銅 IUD 及活血破血中藥（針藥均須避開過猛破血！）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "必做尿液驗孕、CBC 與血清鐵蛋白（缺鐵早於血紅素下降）、TSH，並依年齡／凝血史查 PT／aPTT／vWF 與經陰道超音波；>=45 歲或具肥胖／PCOS／未拮抗雌激素風險者須依 ACOG 行子宮內膜切片；用藥史必核對抗凝藥、aspirin、NSAIDs、tamoxifen、含銅 IUD 及活血破血中藥（針藥均須避開過猛破血！）。"
         }
       ],
       "reason": "Deepen sym.heavy_menstrual_bleeding clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -1490,7 +1490,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1543,16 +1543,16 @@
           "why": "Recent new onset versus a longstanding pattern differ in urgency — new onset needs structural causes ruled out first"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Apply FIGO PALM-COEIN (Polyp, Adenomyosis, Leiomyoma, Malignancy vs Coagulopathy, Ovulatory, Endometrial, Iatrogenic); heavy flow since menarche with bruising/epistaxis screens for von Willebrand disease; soaking >=1 pad/hr for >=2 hrs or syncope is an emergency; always rule out pregnancy first!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Apply FIGO PALM-COEIN (Polyp, Adenomyosis, Leiomyoma, Malignancy vs Coagulopathy, Ovulatory, Endometrial, Iatrogenic); heavy flow since menarche with bruising/epistaxis screens for von Willebrand disease; soaking >=1 pad/hr for >=2 hrs or syncope is an emergency; always rule out pregnancy first!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Assess orthostatic BP/HR, conjunctival/nailbed pallor, thyroid, ecchymoses/petechiae (coagulopathy), and abdominal/pelvic mass; limitation: exam cannot exclude submucosal fibroids, polyps, or endometrial neoplasia — gynecologic ultrasound/biopsy is needed."
+          "dimension": "Physical Exam & Limits",
+          "why": "Assess orthostatic BP/HR, conjunctival/nailbed pallor, thyroid, ecchymoses/petechiae (coagulopathy), and abdominal/pelvic mass; limitation: exam cannot exclude submucosal fibroids, polyps, or endometrial neoplasia — gynecologic ultrasound/biopsy is needed."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Order pregnancy test, CBC, ferritin, TSH, coagulation/vWF panel if indicated, and pelvic US; endometrial biopsy per ACOG for age >=45y or unopposed-estrogen risk; audit anticoagulants, aspirin, tamoxifen, copper IUD, and strong blood-breaking herbs."
+          "dimension": "Workup & Medication Audit",
+          "why": "Order pregnancy test, CBC, ferritin, TSH, coagulation/vWF panel if indicated, and pelvic US; endometrial biopsy per ACOG for age >=45y or unopposed-estrogen risk; audit anticoagulants, aspirin, tamoxifen, copper IUD, and strong blood-breaking herbs."
         }
       ],
       "reason": "Bilingual English pair deepening sym.heavy_menstrual_bleeding clinical reasoning chain.",
@@ -1571,7 +1571,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1649,7 +1649,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1727,7 +1727,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1739,7 +1739,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -1756,7 +1756,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1809,16 +1809,16 @@
           "why": "急性新發（多屬感染性）與慢性反覆（多屬脾腎功能失調）處置方向不同"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "區分生理性排卵期透明拉絲黏液與病理性帶下：灰白稀薄魚腥味（細菌性陰道炎 BV，pH >4.5）、白色乳酪塊狀劇癢（念珠菌陰道炎，pH 4.0–4.5）、黃綠泡沫惡臭伴外陰灼痛（滴蟲感染，pH >4.5）、膿性帶下伴下腹痛發燒性交痛（披衣菌／淋病子宮頸炎或骨盆腔發炎 PID，CDC 2021 PMID:34292926）；停經後血性帶下須排除婦科惡性腫瘤。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "區分生理性排卵期透明拉絲黏液與病理性帶下：灰白稀薄魚腥味（細菌性陰道炎 BV，pH >4.5）、白色乳酪塊狀劇癢（念珠菌陰道炎，pH 4.0–4.5）、黃綠泡沫惡臭伴外陰灼痛（滴蟲感染，pH >4.5）、膿性帶下伴下腹痛發燒性交痛（披衣菌／淋病子宮頸炎或骨盆腔發炎 PID，CDC 2021 PMID:34292926）；停經後血性帶下須排除婦科惡性腫瘤。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "篩查發燒、下腹壓痛反彈痛（排除骨盆腔發炎 PID 急症），並轉介合資格醫療人員行陰道 pH、顯微鏡濕片／KOH 檢查及雙合診（評估子宮頸舉痛）；限制：僅憑主訴外觀判斷念珠菌或 BV 誤診率極高，未檢驗即反覆自行購買抗黴菌藥常延誤 STI 或萎縮性陰道炎診治。"
+          "dimension": "理學檢查方向與限制",
+          "why": "篩查發燒、下腹壓痛反彈痛（排除骨盆腔發炎 PID 急症），並轉介合資格醫療人員行陰道 pH、顯微鏡濕片／KOH 檢查及雙合診（評估子宮頸舉痛）；限制：僅憑主訴外觀判斷念珠菌或 BV 誤診率極高，未檢驗即反覆自行購買抗黴菌藥常延誤 STI 或萎縮性陰道炎診治。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "依 CDC 2021 指引轉介做陰道分泌物 NAAT（披衣菌／淋病／滴蟲）與顯微鏡檢，反覆念珠菌者加查血糖／HbA1c；用藥史必核對近期抗生素、系統性類固醇、SGLT2 抑制劑（empagliflozin／dapagliflozin 明顯增加生殖器黴菌感染！）、雌激素及陰道灌洗產品。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "依 CDC 2021 指引轉介做陰道分泌物 NAAT（披衣菌／淋病／滴蟲）與顯微鏡檢，反覆念珠菌者加查血糖／HbA1c；用藥史必核對近期抗生素、系統性類固醇、SGLT2 抑制劑（empagliflozin／dapagliflozin 明顯增加生殖器黴菌感染！）、雌激素及陰道灌洗產品。"
         }
       ],
       "reason": "Deepen sym.vaginal_discharge clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -1837,7 +1837,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1890,16 +1890,16 @@
           "why": "Acute new onset (usually infectious) versus chronic recurrence (usually Spleen-Kidney dysfunction) point toward different management"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Distinguish physiologic clear mucus from BV (thin gray-white fishy odor, pH >4.5), candidiasis (thick white curdy pruritic, pH 4.0-4.5), trichomoniasis (frothy yellow-green, pH >4.5), and mucopurulent cervicitis/PID (abdominal pain/fever/dyspareunia, CDC 2021 PMID:34292926); bloody postmenopausal discharge requires malignancy rule-out."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Distinguish physiologic clear mucus from BV (thin gray-white fishy odor, pH >4.5), candidiasis (thick white curdy pruritic, pH 4.0-4.5), trichomoniasis (frothy yellow-green, pH >4.5), and mucopurulent cervicitis/PID (abdominal pain/fever/dyspareunia, CDC 2021 PMID:34292926); bloody postmenopausal discharge requires malignancy rule-out."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Screen for fever and lower abdominal guarding/rebound (PID); refer for speculum exam, vaginal pH, wet mount/KOH, and bimanual exam (cervical motion tenderness); limitation: visual/symptom self-diagnosis is inaccurate and empirical OTC antifungals frequently miss BV, trichomoniasis, or STIs."
+          "dimension": "Physical Exam & Limits",
+          "why": "Screen for fever and lower abdominal guarding/rebound (PID); refer for speculum exam, vaginal pH, wet mount/KOH, and bimanual exam (cervical motion tenderness); limitation: visual/symptom self-diagnosis is inaccurate and empirical OTC antifungals frequently miss BV, trichomoniasis, or STIs."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Refer for NAAT (chlamydia/gonorrhea/trichomonas) and microscopy per CDC 2021; check HbA1c for recurrent candidiasis; audit recent antibiotics, corticosteroids, SGLT2 inhibitors (high mycotic infection risk!), estrogen, and douching products."
+          "dimension": "Workup & Medication Audit",
+          "why": "Refer for NAAT (chlamydia/gonorrhea/trichomonas) and microscopy per CDC 2021; check HbA1c for recurrent candidiasis; audit recent antibiotics, corticosteroids, SGLT2 inhibitors (high mycotic infection risk!), estrogen, and douching products."
         }
       ],
       "reason": "Bilingual English pair deepening sym.vaginal_discharge clinical reasoning chain.",
@@ -1918,7 +1918,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -1996,7 +1996,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2074,7 +2074,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2086,7 +2086,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -2103,7 +2103,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2156,16 +2156,16 @@
           "why": "偶發一次與每個週期反覆出現的評估積極程度不同"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "任何育齡女性非經期出血「第一步必先驗孕」（排除子宮外孕或先兆流產）；性交後點狀出血高度提示子宮頸息肉、披衣菌子宮頸炎或子宮頸癌；停經後哪怕只有一滴出血皆必須婦產科評估排除子宮內膜癌！排卵期短暫 1–2 天微量點滴出血須排除器質病因後才可歸類良性。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "任何育齡女性非經期出血「第一步必先驗孕」（排除子宮外孕或先兆流產）；性交後點狀出血高度提示子宮頸息肉、披衣菌子宮頸炎或子宮頸癌；停經後哪怕只有一滴出血皆必須婦產科評估排除子宮內膜癌！排卵期短暫 1–2 天微量點滴出血須排除器質病因後才可歸類良性。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "確認生命徵象及下腹壓痛反彈痛，轉介婦產科做子宮頸視診、子宮頸抹片／HPV 及雙合診；限制：肉眼未見異常出血量不代表無內膜或子宮頸病變，無法由中醫問診單獨排除腫瘤。"
+          "dimension": "理學檢查方向與限制",
+          "why": "確認生命徵象及下腹壓痛反彈痛，轉介婦產科做子宮頸視診、子宮頸抹片／HPV 及雙合診；限制：肉眼未見異常出血量不代表無內膜或子宮頸病變，無法由中醫問診單獨排除腫瘤。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "驗孕、STI 篩檢（披衣菌／淋病）、子宮頸篩檢、CBC／TSH 及經陰道超音波，停經後或 >=45 歲併危險因子行子宮內膜切片；用藥史必查荷爾蒙避孕藥漏服／初期突破出血、抗凝藥、tamoxifen，以及聖約翰草（St. John's wort 強效誘導 CYP3A4，導致口服避孕藥血中濃度下降並引發突破出血與避孕失敗！）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "驗孕、STI 篩檢（披衣菌／淋病）、子宮頸篩檢、CBC／TSH 及經陰道超音波，停經後或 >=45 歲併危險因子行子宮內膜切片；用藥史必查荷爾蒙避孕藥漏服／初期突破出血、抗凝藥、tamoxifen，以及聖約翰草（St. John's wort 強效誘導 CYP3A4，導致口服避孕藥血中濃度下降並引發突破出血與避孕失敗！）。"
         }
       ],
       "reason": "Deepen sym.intermenstrual_bleeding clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -2184,7 +2184,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2237,16 +2237,16 @@
           "why": "A single occurrence versus recurrence every cycle differ in how aggressively they are worked up"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Rule out pregnancy FIRST in any reproductive-age patient (ectopic/threatened miscarriage); postcoital bleeding flags cervicitis (chlamydia), cervical polyp, or cervical cancer; ANY postmenopausal bleeding mandates endometrial cancer evaluation! Mid-cycle ovulatory spotting is a diagnosis of exclusion."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Rule out pregnancy FIRST in any reproductive-age patient (ectopic/threatened miscarriage); postcoital bleeding flags cervicitis (chlamydia), cervical polyp, or cervical cancer; ANY postmenopausal bleeding mandates endometrial cancer evaluation! Mid-cycle ovulatory spotting is a diagnosis of exclusion."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check vitals and lower abdominal tenderness; refer to gynecology for speculum visualization, Pap/HPV, and bimanual exam; limitation: minimal spotting does NOT imply benign etiology and malignancy cannot be excluded by history alone."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check vitals and lower abdominal tenderness; refer to gynecology for speculum visualization, Pap/HPV, and bimanual exam; limitation: minimal spotting does NOT imply benign etiology and malignancy cannot be excluded by history alone."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Order pregnancy test, STI screening, Pap/HPV, CBC/TSH, pelvic US, and endometrial biopsy when age/risk indicated; audit hormonal contraception adherence, anticoagulants, tamoxifen, and St. John's wort (strong CYP3A4 inducer causing breakthrough bleeding and contraceptive failure!)."
+          "dimension": "Workup & Medication Audit",
+          "why": "Order pregnancy test, STI screening, Pap/HPV, CBC/TSH, pelvic US, and endometrial biopsy when age/risk indicated; audit hormonal contraception adherence, anticoagulants, tamoxifen, and St. John's wort (strong CYP3A4 inducer causing breakthrough bleeding and contraceptive failure!)."
         }
       ],
       "reason": "Bilingual English pair deepening sym.intermenstrual_bleeding clinical reasoning chain.",
@@ -2265,7 +2265,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2343,7 +2343,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2421,7 +2421,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2433,7 +2433,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -2450,7 +2450,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2511,16 +2511,16 @@
           "why": "多年規律週期性與近期新發持續性的評估方向不同"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "週期性雙側瀰漫外上象限脹痛（月經前加重、行經後緩解）多屬良性荷爾蒙敏感；非週期性單側局限痛須鑑別乳腺囊腫、纖維腺瘤、乳腺炎／膿瘍（紅腫熱痛伴發燒）、胸壁肋軟骨炎及罕見發炎性乳癌（橘皮樣皮膚紅腫無明顯硬塊！）；伴無月經／噁心先驗孕！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "週期性雙側瀰漫外上象限脹痛（月經前加重、行經後緩解）多屬良性荷爾蒙敏感；非週期性單側局限痛須鑑別乳腺囊腫、纖維腺瘤、乳腺炎／膿瘍（紅腫熱痛伴發燒）、胸壁肋軟骨炎及罕見發炎性乳癌（橘皮樣皮膚紅腫無明顯硬塊！）；伴無月經／噁心先驗孕！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "若出現單側固定硬塊、皮膚凹陷或橘皮樣變、乳頭內陷或自發性單孔血性溢液、腋下淋巴結腫大，立即轉介乳房專科做臨床乳房檢查與胸壁肋軟骨按壓鑑別；限制：觸診無明顯硬塊不能排除原位癌或發炎性乳癌。"
+          "dimension": "理學檢查方向與限制",
+          "why": "若出現單側固定硬塊、皮膚凹陷或橘皮樣變、乳頭內陷或自發性單孔血性溢液、腋下淋巴結腫大，立即轉介乳房專科做臨床乳房檢查與胸壁肋軟骨按壓鑑別；限制：觸診無明顯硬塊不能排除原位癌或發炎性乳癌。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "育齡期先驗孕；局部非週期性痛、腫塊、紅腫或 >=30 歲新發異常依 ACR 指引轉介診斷性乳房超音波／乳房攝影；用藥史必核對雌激素／黃體素（HRT／避孕藥）、spironolactone（男性女乳與乳房壓痛）、digoxin、SSRI、methyldopa、cimetidine、finasteride 及大量咖啡因。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "育齡期先驗孕；局部非週期性痛、腫塊、紅腫或 >=30 歲新發異常依 ACR 指引轉介診斷性乳房超音波／乳房攝影；用藥史必核對雌激素／黃體素（HRT／避孕藥）、spironolactone（男性女乳與乳房壓痛）、digoxin、SSRI、methyldopa、cimetidine、finasteride 及大量咖啡因。"
         }
       ],
       "reason": "Deepen sym.breast_tenderness clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -2539,7 +2539,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2600,16 +2600,16 @@
           "why": "Years of regular cyclical pattern versus recent new persistent onset point toward different management"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Cyclic bilateral upper-outer tenderness easing with menses favors benign hormonal mastalgia; noncyclic focal unilateral pain differentiates cyst, fibroadenoma, mastitis/abscess (erythema/fever), costochondritis, or rarely inflammatory breast cancer (peau d'orange/erythema without discrete mass!); rule out pregnancy!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Cyclic bilateral upper-outer tenderness easing with menses favors benign hormonal mastalgia; noncyclic focal unilateral pain differentiates cyst, fibroadenoma, mastitis/abscess (erythema/fever), costochondritis, or rarely inflammatory breast cancer (peau d'orange/erythema without discrete mass!); rule out pregnancy!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Immediate breast-clinic referral for fixed mass, skin dimpling/peau d'orange, nipple retraction, spontaneous unilateral bloody discharge, or axillary adenopathy; chest-wall palpation separates costochondritis; limitation: absence of palpable lump never excludes DCIS or inflammatory cancer."
+          "dimension": "Physical Exam & Limits",
+          "why": "Immediate breast-clinic referral for fixed mass, skin dimpling/peau d'orange, nipple retraction, spontaneous unilateral bloody discharge, or axillary adenopathy; chest-wall palpation separates costochondritis; limitation: absence of palpable lump never excludes DCIS or inflammatory cancer."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Pregnancy test if reproductive-age; focal noncyclic pain, mass, erythema, or abnormal findings warrant targeted diagnostic ultrasound/mammography per ACR; audit estrogen/progestin, spironolactone, digoxin, SSRIs, methyldopa, cimetidine, and finasteride."
+          "dimension": "Workup & Medication Audit",
+          "why": "Pregnancy test if reproductive-age; focal noncyclic pain, mass, erythema, or abnormal findings warrant targeted diagnostic ultrasound/mammography per ACR; audit estrogen/progestin, spironolactone, digoxin, SSRIs, methyldopa, cimetidine, and finasteride."
         }
       ],
       "reason": "Bilingual English pair deepening sym.breast_tenderness clinical reasoning chain.",
@@ -2628,7 +2628,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2706,7 +2706,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2784,7 +2784,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2796,7 +2796,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -2813,7 +2813,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -2874,16 +2874,16 @@
           "why": "急性新發與慢性反覆超過六週（需查系統性病因）處置方向不同"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "首分「伴原發皮疹」（乾性濕疹、異位性／接觸性皮膚炎、疥瘡——指縫夜間劇癢且同住者發癢！、乾癬、蕁麻疹）與「無原發皮疹的全身搔癢」（膽汁淤積／妊娠期肝內膽汁淤積 ICP 胎兒風險！、慢性腎病尿毒症、缺鐵、真性紅血球增多症——洗熱水澡後水源性搔癢！、甲狀腺疾病、霍奇金淋巴瘤）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "首分「伴原發皮疹」（乾性濕疹、異位性／接觸性皮膚炎、疥瘡——指縫夜間劇癢且同住者發癢！、乾癬、蕁麻疹）與「無原發皮疹的全身搔癢」（膽汁淤積／妊娠期肝內膽汁淤積 ICP 胎兒風險！、慢性腎病尿毒症、缺鐵、真性紅血球增多症——洗熱水澡後水源性搔癢！、甲狀腺疾病、霍奇金淋巴瘤）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "全身皮膚檢視區分原發病灶與繼發抓痕／苔蘚化，重點查指縫腕部疥瘡隧道、鞏膜黃疸、蜘蛛痣、甲狀腺與全身淋巴結／肝脾腫大；限制：系統性搔癢早期僅見抓痕，絕不可因「只看到抓破皮」便忽略肝腎血液或妊娠膽汁淤積檢查。"
+          "dimension": "理學檢查方向與限制",
+          "why": "全身皮膚檢視區分原發病灶與繼發抓痕／苔蘚化，重點查指縫腕部疥瘡隧道、鞏膜黃疸、蜘蛛痣、甲狀腺與全身淋巴結／肝脾腫大；限制：系統性搔癢早期僅見抓痕，絕不可因「只看到抓破皮」便忽略肝腎血液或妊娠膽汁淤積檢查。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "無原發皮疹之慢性全身搔癢（>6 週）應驗 CBC／鐵蛋白、CMP（膽紅素／ALP／ALT／肌酐）、TSH，孕婦手掌腳底無疹劇癢立即驗「空腹總膽汁酸與肝功能」（排除 ICP！）；用藥史必核對鴉片類（μ 受體搔癢）、vancomycin、statins、ACE 抑制劑、氯奎寧及藥物性膽汁淤積（amoxicillin-clavulanate／巨環類）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "無原發皮疹之慢性全身搔癢（>6 週）應驗 CBC／鐵蛋白、CMP（膽紅素／ALP／ALT／肌酐）、TSH，孕婦手掌腳底無疹劇癢立即驗「空腹總膽汁酸與肝功能」（排除 ICP！）；用藥史必核對鴉片類（μ 受體搔癢）、vancomycin、statins、ACE 抑制劑、氯奎寧及藥物性膽汁淤積（amoxicillin-clavulanate／巨環類）。"
         }
       ],
       "reason": "Deepen sym.pruritus clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -2963,16 +2963,16 @@
           "why": "Acute new onset versus chronic recurrence beyond six weeks (needs systemic causes worked up) point toward different management"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "First split primary rash (xerosis, eczema, contact dermatitis, scabies — nocturnal web-space itching + household contacts!, psoriasis, urticaria) from generalized pruritus WITHOUT primary rash (cholestasis/intrahepatic cholestasis of pregnancy!, CKD uremia, iron deficiency, polycythemia vera — aquagenic itch!, thyroid disease, Hodgkin lymphoma)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "First split primary rash (xerosis, eczema, contact dermatitis, scabies — nocturnal web-space itching + household contacts!, psoriasis, urticaria) from generalized pruritus WITHOUT primary rash (cholestasis/intrahepatic cholestasis of pregnancy!, CKD uremia, iron deficiency, polycythemia vera — aquagenic itch!, thyroid disease, Hodgkin lymphoma)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Inspect whole skin separating primary lesions from excoriations/lichenification; check web spaces for scabies burrows, scleral icterus, thyroid, lymphadenopathy, and hepatosplenomegaly; limitation: systemic pruritus shows only excoriations — never skip systemic workup."
+          "dimension": "Physical Exam & Limits",
+          "why": "Inspect whole skin separating primary lesions from excoriations/lichenification; check web spaces for scabies burrows, scleral icterus, thyroid, lymphadenopathy, and hepatosplenomegaly; limitation: systemic pruritus shows only excoriations — never skip systemic workup."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Generalized pruritus without primary rash (>6 wks) warrants CBC/ferritin, CMP (bilirubin/ALP/ALT/creatinine), and TSH; pregnant patients with palmar/plantar itch need URGENT serum bile acids + LFTs (ICP!); audit opioids, vancomycin, statins, ACEi, chloroquine, and cholestatic drugs."
+          "dimension": "Workup & Medication Audit",
+          "why": "Generalized pruritus without primary rash (>6 wks) warrants CBC/ferritin, CMP (bilirubin/ALP/ALT/creatinine), and TSH; pregnant patients with palmar/plantar itch need URGENT serum bile acids + LFTs (ICP!); audit opioids, vancomycin, statins, ACEi, chloroquine, and cholestatic drugs."
         }
       ],
       "reason": "Bilingual English pair deepening sym.pruritus clinical reasoning chain.",
@@ -3089,16 +3089,16 @@
           "why": "首次發作或反覆發作、有無躁狂／輕躁狂發作史、有無甲狀腺或其他慢性病史，決定治療方向並排除雙相情感障礙或器質性病因"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "區分重度憂鬱症（>=2 週持續低落或失樂伴睡眠／食慾／專注／無望感）、雙相情感障礙憂鬱期（「開立抗抑鬱劑前必問既往躁狂／輕躁狂發作，以免誘發轉躁！」）、悲傷適應反應、經前不悅症（PMDD）、產後憂鬱及器質模仿者（甲狀腺低下、貧血／B12 缺乏、睡眠呼吸中止、帕金森氏症、早期失智）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "區分重度憂鬱症（>=2 週持續低落或失樂伴睡眠／食慾／專注／無望感）、雙相情感障礙憂鬱期（「開立抗抑鬱劑前必問既往躁狂／輕躁狂發作，以免誘發轉躁！」）、悲傷適應反應、經前不悅症（PMDD）、產後憂鬱及器質模仿者（甲狀腺低下、貧血／B12 缺乏、睡眠呼吸中止、帕金森氏症、早期失智）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "評估外表、精神運動遲緩／激越、言語、情感反應、思維連貫性及最重要之「自殺意念／計畫／工具／意圖」直接詢問（直接詢問安全且不增加自殺風險）；限制：高功能抑鬱者外觀可正常，須配合驗證量表 PHQ-9（USPSTF 2023 PMID:37338872）。"
+          "dimension": "理學檢查方向與限制",
+          "why": "評估外表、精神運動遲緩／激越、言語、情感反應、思維連貫性及最重要之「自殺意念／計畫／工具／意圖」直接詢問（直接詢問安全且不增加自殺風險）；限制：高功能抑鬱者外觀可正常，須配合驗證量表 PHQ-9（USPSTF 2023 PMID:37338872）。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "若有立即自傷／傷人危險或具體行動計畫立即撥打 911 或送急診；非立即身體危機之情緒困擾或自殺念頭提供 988 生命線並加速醫療轉介；醫療評估常規驗 TSH、CBC、維生素 B12、空腹血糖及必要時睡眠評估；用藥史必查類固醇、干擾素、isotretinoin、部分降壓藥、GnRH 促效劑、酒精與鎮靜劑。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "若有立即自傷／傷人危險或具體行動計畫立即撥打 911 或送急診；非立即身體危機之情緒困擾或自殺念頭提供 988 生命線並加速醫療轉介；醫療評估常規驗 TSH、CBC、維生素 B12、空腹血糖及必要時睡眠評估；用藥史必查類固醇、干擾素、isotretinoin、部分降壓藥、GnRH 促效劑、酒精與鎮靜劑。"
         }
       ],
       "reason": "Deepen sym.low_mood clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -3117,7 +3117,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -3186,16 +3186,16 @@
           "why": "A first versus recurrent episode, any history of mania or hypomania, and any thyroid or other chronic illness history determine the treatment direction and rule out bipolar disorder or an organic cause"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Distinguish MDD (>=2 wks low mood/anhedonia), bipolar depression (ALWAYS screen prior mania/hypomania before antidepressants!), bereavement/adjustment, PMDD, postpartum depression, and organic mimics (hypothyroidism, anemia/B12 deficiency, OSA, Parkinson, dementia)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Distinguish MDD (>=2 wks low mood/anhedonia), bipolar depression (ALWAYS screen prior mania/hypomania before antidepressants!), bereavement/adjustment, PMDD, postpartum depression, and organic mimics (hypothyroidism, anemia/B12 deficiency, OSA, Parkinson, dementia)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Assess appearance, psychomotor slowing/agitation, speech, affect, cognition, and direct suicide risk inquiry (ideation, plan, means, intent — asking directly does NOT increase risk); limitation: high-functioning patients appear composed — use validated PHQ-9 (USPSTF 2023 PMID:37338872)."
+          "dimension": "Physical Exam & Limits",
+          "why": "Assess appearance, psychomotor slowing/agitation, speech, affect, cognition, and direct suicide risk inquiry (ideation, plan, means, intent — asking directly does NOT increase risk); limitation: high-functioning patients appear composed — use validated PHQ-9 (USPSTF 2023 PMID:37338872)."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Imminent self-harm/violence risk mandates 911/ED; non-imminent suicidal distress connects to 988 Suicide & Crisis Lifeline plus urgent clinical care; medical workup includes TSH, CBC, B12, and glucose; audit corticosteroids, interferon, isotretinoin, GnRH agonists, alcohol, and sedatives."
+          "dimension": "Workup & Medication Audit",
+          "why": "Imminent self-harm/violence risk mandates 911/ED; non-imminent suicidal distress connects to 988 Suicide & Crisis Lifeline plus urgent clinical care; medical workup includes TSH, CBC, B12, and glucose; audit corticosteroids, interferon, isotretinoin, GnRH agonists, alcohol, and sedatives."
         }
       ],
       "reason": "Bilingual English pair deepening sym.low_mood clinical reasoning chain.",
@@ -3214,7 +3214,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -3226,7 +3226,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 9: Mental Status & Behavior",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
+        "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
       ],
       "sources": [
         {
@@ -3243,7 +3243,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -3304,16 +3304,16 @@
           "why": "遇熱遇冷加重或緩解、抓搔後範圍擴大、洗熱水澡或運動後發作(提示膽鹼性蕁麻疹),皆有助辨別誘發機轉與證型"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "急性（<6 週：病毒感染最常見，次為食物、NSAIDs、β-內醯胺抗生素、蜂螫）vs 慢性自發／誘發型（>=6 週，多為自體免疫或物理性誘因，EAACI PMID:34536239）；單一風團必於 24 小時內消退且不留瘀青色沉——若單一風團持續 >24 小時、伴疼痛灼燒、紫癜或發燒關節痛，高度警示「蕁麻疹性血管炎」！伴嘴唇舌腫、喘鳴、聲音嘶啞、頭暈或嘔吐腹痛即為「過敏性休克（anaphylaxis）」急症！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "急性（<6 週：病毒感染最常見，次為食物、NSAIDs、β-內醯胺抗生素、蜂螫）vs 慢性自發／誘發型（>=6 週，多為自體免疫或物理性誘因，EAACI PMID:34536239）；單一風團必於 24 小時內消退且不留瘀青色沉——若單一風團持續 >24 小時、伴疼痛灼燒、紫癜或發燒關節痛，高度警示「蕁麻疹性血管炎」！伴嘴唇舌腫、喘鳴、聲音嘶啞、頭暈或嘔吐腹痛即為「過敏性休克（anaphylaxis）」急症！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "第一優先確認 ABC 氣道呼吸循環（有無舌咽血管性水腫、吸氣哮鳴、喘鳴、血壓下降），檢視風團是否壓之褪色並標記單顆邊界追蹤是否 <24 小時消退；限制：單純皮膚風團可能在就診當下已暫退，亦可能於 30 分鐘內急速進展為氣道阻塞。"
+          "dimension": "理學檢查方向與限制",
+          "why": "第一優先確認 ABC 氣道呼吸循環（有無舌咽血管性水腫、吸氣哮鳴、喘鳴、血壓下降），檢視風團是否壓之褪色並標記單顆邊界追蹤是否 <24 小時消退；限制：單純皮膚風團可能在就診當下已暫退，亦可能於 30 分鐘內急速進展為氣道阻塞。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "疑似過敏性休克立即肌注腎上腺素（epinephrine）並撥打 911（抗組織胺不可替代腎上腺素！）；無警訊急性蕁麻疹通常不需廣泛過敏原檢測；慢性自發型依 EAACI 指引驗 CBC、CRP／ESR（視需要查 TSH／anti-TPO）；用藥史必核對 NSAIDs／aspirin、β-內醯胺、鴉片類、顯影劑及 ACE 抑制劑（可致無風團之緩激肽型血管性水腫，抗組織胺無效！）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "疑似過敏性休克立即肌注腎上腺素（epinephrine）並撥打 911（抗組織胺不可替代腎上腺素！）；無警訊急性蕁麻疹通常不需廣泛過敏原檢測；慢性自發型依 EAACI 指引驗 CBC、CRP／ESR（視需要查 TSH／anti-TPO）；用藥史必核對 NSAIDs／aspirin、β-內醯胺、鴉片類、顯影劑及 ACE 抑制劑（可致無風團之緩激肽型血管性水腫，抗組織胺無效！）。"
         }
       ],
       "reason": "Deepen sym.urticaria clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -3393,16 +3393,16 @@
           "why": "Worse or better with heat/cold, spreading after scratching, or onset after a hot shower or exercise (suggesting cholinergic urticaria) — all help identify the trigger mechanism and pattern"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Acute (<6 wks: viral URI most common, foods, NSAIDs, beta-lactams, stings) vs chronic (>=6 wks, EAACI PMID:34536239); true wheals blanch and resolve within 24h WITHOUT bruising — lesions lasting >24h with pain/purpura/fever flag urticarial vasculitis! Lip/tongue swelling, stridor, wheezing, hypotension, or GI collapse = ANAPHYLAXIS emergency!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Acute (<6 wks: viral URI most common, foods, NSAIDs, beta-lactams, stings) vs chronic (>=6 wks, EAACI PMID:34536239); true wheals blanch and resolve within 24h WITHOUT bruising — lesions lasting >24h with pain/purpura/fever flag urticarial vasculitis! Lip/tongue swelling, stridor, wheezing, hypotension, or GI collapse = ANAPHYLAXIS emergency!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Prioritize ABCs (tongue/uvular angioedema, stridor, wheezing, hypotension); verify blanching and circle a lesion to confirm <24h resolution; limitation: transient wheals may be absent during clinic visit yet acute allergic reactions can rapidly progress to airway compromise."
+          "dimension": "Physical Exam & Limits",
+          "why": "Prioritize ABCs (tongue/uvular angioedema, stridor, wheezing, hypotension); verify blanching and circle a lesion to confirm <24h resolution; limitation: transient wheals may be absent during clinic visit yet acute allergic reactions can rapidly progress to airway compromise."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Suspected anaphylaxis requires IMMEDIATE IM epinephrine + 911 (antihistamines NEVER replace epinephrine!); acute uncomplicated urticaria needs no broad labs; chronic spontaneous checks CBC and CRP/ESR per EAACI; audit NSAIDs/aspirin, beta-lactams, opioids, contrast, and ACEi (bradykinin angioedema without wheals!)."
+          "dimension": "Workup & Medication Audit",
+          "why": "Suspected anaphylaxis requires IMMEDIATE IM epinephrine + 911 (antihistamines NEVER replace epinephrine!); acute uncomplicated urticaria needs no broad labs; chronic spontaneous checks CBC and CRP/ESR per EAACI; audit NSAIDs/aspirin, beta-lactams, opioids, contrast, and ACEi (bradykinin angioedema without wheals!)."
         }
       ],
       "reason": "Bilingual English pair deepening sym.urticaria clinical reasoning chain.",
@@ -3511,16 +3511,16 @@
           "why": "新發驟起與長期反覆處置方向完全不同——新發合併意識或神經症狀改變需優先排除急症；長期反覆則進入睡眠疾病或證型辨證流程"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "首須區分「嗜睡（極易非自願入睡）」與「疲勞乏力（累但睡不著）」；最常見原因為慢性睡眠不足，次為阻塞性睡眠呼吸中止（打鼾、目擊呼吸暫停、高血壓、BMI 升高）、猝睡症（猝倒——大笑情緒觸發肌張力驟失！、睡眠癱瘓、入睡前幻覺）、抑鬱症、甲狀腺低下、肝性腦病或中樞藥物鎮靜；務必主動詢問「駕車打瞌睡風險」！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "首須區分「嗜睡（極易非自願入睡）」與「疲勞乏力（累但睡不著）」；最常見原因為慢性睡眠不足，次為阻塞性睡眠呼吸中止（打鼾、目擊呼吸暫停、高血壓、BMI 升高）、猝睡症（猝倒——大笑情緒觸發肌張力驟失！、睡眠癱瘓、入睡前幻覺）、抑鬱症、甲狀腺低下、肝性腦病或中樞藥物鎮靜；務必主動詢問「駕車打瞌睡風險」！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "量測血壓、BMI、頸圍與口咽狹窄（Mallampati／扁桃腺肥大）、甲狀腺觸診、心肺聽診及神經意識狀態（含撲翼樣震顫排除肝性腦病）；限制：理學檢查正常不能排除猝睡症或中重度睡眠呼吸中止，需 Epworth 嗜睡量表（ESS）與睡眠檢查。"
+          "dimension": "理學檢查方向與限制",
+          "why": "量測血壓、BMI、頸圍與口咽狹窄（Mallampati／扁桃腺肥大）、甲狀腺觸診、心肺聽診及神經意識狀態（含撲翼樣震顫排除肝性腦病）；限制：理學檢查正常不能排除猝睡症或中重度睡眠呼吸中止，需 Epworth 嗜睡量表（ESS）與睡眠檢查。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "使用 ESS 與 STOP-BANG 量表分流，疑似 OSA 或猝睡症轉介睡眠醫學做多導睡眠圖（PSG）及多次入睡潛伏期測試（MSLT）；基本檢驗查 TSH、CBC、CMP、空腹血糖／HbA1c；用藥史必核對鎮靜抗組織胺、苯二氮平、Z-drugs、鴉片類、gabapentin／pregabalin、抗精神病藥、mirtazapine、trazodone、β-阻斷劑及多巴胺促效劑（pramipexole／ropinirole 可致無預警突然入睡！）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "使用 ESS 與 STOP-BANG 量表分流，疑似 OSA 或猝睡症轉介睡眠醫學做多導睡眠圖（PSG）及多次入睡潛伏期測試（MSLT）；基本檢驗查 TSH、CBC、CMP、空腹血糖／HbA1c；用藥史必核對鎮靜抗組織胺、苯二氮平、Z-drugs、鴉片類、gabapentin／pregabalin、抗精神病藥、mirtazapine、trazodone、β-阻斷劑及多巴胺促效劑（pramipexole／ropinirole 可致無預警突然入睡！）。"
         }
       ],
       "reason": "Deepen sym.hypersomnia clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -3539,7 +3539,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -3600,16 +3600,16 @@
           "why": "A new abrupt onset and a long-standing recurrent pattern are managed completely differently — new-onset sleepiness with altered consciousness or a neurologic change must first rule out an emergency, while a long-standing recurrent pattern moves into the sleep-disorder or pattern-differentiation workup"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Distinguish true somnolence (unintended dozing) from fatigue; leading causes are chronic sleep insufficiency, OSA (snoring, witnessed apneas, HTN), narcolepsy (cataplexy triggered by laughter/emotion, sleep paralysis, hypnagogic hallucinations), depression, hypothyroidism, and sedation; ALWAYS screen drowsy-driving risk!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Distinguish true somnolence (unintended dozing) from fatigue; leading causes are chronic sleep insufficiency, OSA (snoring, witnessed apneas, HTN), narcolepsy (cataplexy triggered by laughter/emotion, sleep paralysis, hypnagogic hallucinations), depression, hypothyroidism, and sedation; ALWAYS screen drowsy-driving risk!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Measure BP, BMI, neck circumference, Mallampati/tonsils, thyroid, cardiopulmonary exam, and mental status/asterixis (hepatic encephalopathy); limitation: normal exam cannot rule out OSA or narcolepsy — ESS and sleep study are required."
+          "dimension": "Physical Exam & Limits",
+          "why": "Measure BP, BMI, neck circumference, Mallampati/tonsils, thyroid, cardiopulmonary exam, and mental status/asterixis (hepatic encephalopathy); limitation: normal exam cannot rule out OSA or narcolepsy — ESS and sleep study are required."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Screen with ESS and STOP-BANG; refer suspected OSA/narcolepsy for PSG +/- MSLT; check TSH, CBC, CMP, and HbA1c; audit sedating antihistamines, benzodiazepines, Z-drugs, opioids, gabapentinoids, antipsychotics, mirtazapine, trazodone, beta-blockers, and dopamine agonists (sudden sleep attacks!)."
+          "dimension": "Workup & Medication Audit",
+          "why": "Screen with ESS and STOP-BANG; refer suspected OSA/narcolepsy for PSG +/- MSLT; check TSH, CBC, CMP, and HbA1c; audit sedating antihistamines, benzodiazepines, Z-drugs, opioids, gabapentinoids, antipsychotics, mirtazapine, trazodone, beta-blockers, and dopamine agonists (sudden sleep attacks!)."
         }
       ],
       "reason": "Bilingual English pair deepening sym.hypersomnia clinical reasoning chain.",
@@ -3628,7 +3628,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -3640,7 +3640,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 9: Mental Status & Behavior",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
+        "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
       ],
       "sources": [
         {
@@ -3657,7 +3657,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -3718,16 +3718,16 @@
           "why": "停經前年輕患者新發且持續的乾澀,需考慮卵巢功能早衰,不可逕自歸因於老化"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "圍停經期／停經後乾澀、性交痛與反覆尿道感染高度支持更年期生殖泌尿症候群（GSM，低雌激素所致，常為進行性且不會隨時間自行改善）；非更年期須考慮產後哺乳期、修格蘭氏症候群（同時乾眼、口乾、關節痛）、硬化性苔蘚（外陰瓷白色斑塊、嚴重搔癢、結構萎縮沾黏，具鱗狀細胞癌風險！）及接觸性皮膚炎。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "圍停經期／停經後乾澀、性交痛與反覆尿道感染高度支持更年期生殖泌尿症候群（GSM，低雌激素所致，常為進行性且不會隨時間自行改善）；非更年期須考慮產後哺乳期、修格蘭氏症候群（同時乾眼、口乾、關節痛）、硬化性苔蘚（外陰瓷白色斑塊、嚴重搔癢、結構萎縮沾黏，具鱗狀細胞癌風險！）及接觸性皮膚炎。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "若伴外陰白斑、裂口、結構變形、潰瘍、出血或反覆感染，立即轉介婦產科／皮膚科做外陰陰道檢查（必要時切片排除硬化性苔蘚或外陰上皮內瘤變）；限制：非婦科視診無法區分單純萎縮與硬化性苔蘚或外陰癌前病變。"
+          "dimension": "理學檢查方向與限制",
+          "why": "若伴外陰白斑、裂口、結構變形、潰瘍、出血或反覆感染，立即轉介婦產科／皮膚科做外陰陰道檢查（必要時切片排除硬化性苔蘚或外陰上皮內瘤變）；限制：非婦科視診無法區分單純萎縮與硬化性苔蘚或外陰癌前病變。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "排除外陰皮膚病變、STI／陰道炎與糖尿病；疑修格蘭氏症候群查 anti-SSA/SSB；用藥史必核對芳香酶抑制劑（anastrozole／letrozole）、tamoxifen、GnRH 促效劑、超低劑量口服避孕藥、抗組織胺、抗膽鹼藥、SSRI 及含香精外陰洗劑；乳癌病史者使用局部陰道雌激素前須由腫瘤科共同決策。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "排除外陰皮膚病變、STI／陰道炎與糖尿病；疑修格蘭氏症候群查 anti-SSA/SSB；用藥史必核對芳香酶抑制劑（anastrozole／letrozole）、tamoxifen、GnRH 促效劑、超低劑量口服避孕藥、抗組織胺、抗膽鹼藥、SSRI 及含香精外陰洗劑；乳癌病史者使用局部陰道雌激素前須由腫瘤科共同決策。"
         }
       ],
       "reason": "Deepen sym.vaginal_dryness clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -3746,7 +3746,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -3807,16 +3807,16 @@
           "why": "New, persistent dryness in a young premenopausal patient warrants evaluation for premature ovarian insufficiency, not an assumption of normal aging"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Perimenopausal/postmenopausal dryness, dyspareunia, and recurrent UTIs favor genitourinary syndrome of menopause (GSM — progressive without treatment); non-menopausal causes include lactation, Sjögren syndrome (dry eyes + dry mouth), lichen sclerosus (porcelain-white plaques, architectural fusion, SCC risk!), and contact dermatitis."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Perimenopausal/postmenopausal dryness, dyspareunia, and recurrent UTIs favor genitourinary syndrome of menopause (GSM — progressive without treatment); non-menopausal causes include lactation, Sjögren syndrome (dry eyes + dry mouth), lichen sclerosus (porcelain-white plaques, architectural fusion, SCC risk!), and contact dermatitis."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Refer to gynecology/dermatology for white plaques, fissures, architectural distortion, ulcers, bleeding, or recurrent infections (biopsy rules out lichen sclerosus or VIN); limitation: history alone cannot distinguish simple atrophy from lichen sclerosus."
+          "dimension": "Physical Exam & Limits",
+          "why": "Refer to gynecology/dermatology for white plaques, fissures, architectural distortion, ulcers, bleeding, or recurrent infections (biopsy rules out lichen sclerosus or VIN); limitation: history alone cannot distinguish simple atrophy from lichen sclerosus."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Exclude vulvar dermatoses, vaginitis/STIs, and diabetes; check anti-SSA/SSB if Sjögren suspected; audit aromatase inhibitors, tamoxifen, GnRH agonists, low-dose OCPs, antihistamines, anticholinergics, SSRIs, and perfumed soaps; breast-cancer survivors require oncology input before local vaginal estrogen."
+          "dimension": "Workup & Medication Audit",
+          "why": "Exclude vulvar dermatoses, vaginitis/STIs, and diabetes; check anti-SSA/SSB if Sjögren suspected; audit aromatase inhibitors, tamoxifen, GnRH agonists, low-dose OCPs, antihistamines, anticholinergics, SSRIs, and perfumed soaps; breast-cancer survivors require oncology input before local vaginal estrogen."
         }
       ],
       "reason": "Bilingual English pair deepening sym.vaginal_dryness clinical reasoning chain.",
@@ -3835,7 +3835,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -3847,7 +3847,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -3864,7 +3864,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -3925,16 +3925,16 @@
           "why": "新發突然、產後持續未恢復、或隨年齡漸進加重——處置方向不同；新發合併下肢無力或鞍區麻木需優先排除神經病灶"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "依失禁類型精準分流：咳嗽打噴嚏大笑漏尿（應力性尿失禁）、突發難忍尿意來不及到廁所（急迫性尿失禁／膀胱過動）、兩者兼具（混合型）、持續少量滴漏伴排空不全（溢流性尿失禁——須排查 BPH、糖尿病神經性膀胱或馬尾症候群！）；高齡新發失禁務必先查可逆八因（DIAPPERS：譫妄、感染 UTI、萎縮陰道炎、藥物、心理、多尿／糖尿病、行動受限、糞便嵌塞）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "依失禁類型精準分流：咳嗽打噴嚏大笑漏尿（應力性尿失禁）、突發難忍尿意來不及到廁所（急迫性尿失禁／膀胱過動）、兩者兼具（混合型）、持續少量滴漏伴排空不全（溢流性尿失禁——須排查 BPH、糖尿病神經性膀胱或馬尾症候群！）；高齡新發失禁務必先查可逆八因（DIAPPERS：譫妄、感染 UTI、萎縮陰道炎、藥物、心理、多尿／糖尿病、行動受限、糞便嵌塞）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "檢查腹部／恥骨上膀胱膨隆、下肢水腫（夜間平臥回流致夜尿）、步態行動力，疑神經病因查下肢肌力反射與鞍區感覺；由醫師行咳嗽壓力測試、骨盆底肌評估與膀胱殘尿（PVR）；限制：未測 PVR 前切勿對溢流性尿失禁誤開抗膽鹼藥（會引發急性尿瀦留！）。"
+          "dimension": "理學檢查方向與限制",
+          "why": "檢查腹部／恥骨上膀胱膨隆、下肢水腫（夜間平臥回流致夜尿）、步態行動力，疑神經病因查下肢肌力反射與鞍區感覺；由醫師行咳嗽壓力測試、骨盆底肌評估與膀胱殘尿（PVR）；限制：未測 PVR 前切勿對溢流性尿失禁誤開抗膽鹼藥（會引發急性尿瀦留！）。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "所有新發尿失禁皆須先驗尿液分析／培養（排除 UTI 與血尿）及 3 天排尿日誌，溢流型加測 PVR 與腎功能；用藥史必核對利尿劑（furosemide／HCTZ）、α-阻斷劑（prazosin／doxazosin 降尿道張力致應力失禁！）、抗膽鹼藥（致瀦留溢流）、鎮靜劑、SGLT2 抑制劑、ACE 抑制劑（慢性咳嗽誘發應力漏尿）與咖啡因／酒精。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "所有新發尿失禁皆須先驗尿液分析／培養（排除 UTI 與血尿）及 3 天排尿日誌，溢流型加測 PVR 與腎功能；用藥史必核對利尿劑（furosemide／HCTZ）、α-阻斷劑（prazosin／doxazosin 降尿道張力致應力失禁！）、抗膽鹼藥（致瀦留溢流）、鎮靜劑、SGLT2 抑制劑、ACE 抑制劑（慢性咳嗽誘發應力漏尿）與咖啡因／酒精。"
         }
       ],
       "reason": "Deepen sym.urinary_incontinence clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -3952,8 +3952,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4014,16 +4014,16 @@
           "why": "Sudden new onset, unresolved since childbirth, or gradual worsening with age call for different management; new onset with leg weakness or saddle numbness needs a neurologic cause ruled out first"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Classify subtype: cough/sneeze/laugh leak (stress), sudden compelling urge leak (urge/OAB), both (mixed), continuous dribbling with incomplete emptying (overflow — BPH, diabetic neurogenic bladder, or cauda equina!); in older adults always screen reversible DIAPPERS (delirium, infection, atrophic vaginitis, pharmaceuticals, psychological, excess urine, restricted mobility, stool impaction)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Classify subtype: cough/sneeze/laugh leak (stress), sudden compelling urge leak (urge/OAB), both (mixed), continuous dribbling with incomplete emptying (overflow — BPH, diabetic neurogenic bladder, or cauda equina!); in older adults always screen reversible DIAPPERS (delirium, infection, atrophic vaginitis, pharmaceuticals, psychological, excess urine, restricted mobility, stool impaction)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check suprapubic distension, leg edema (nocturnal fluid shift), mobility, and neuro/saddle exam if indicated; clinician assesses cough stress test, pelvic floor, and PVR; limitation: NEVER start anticholinergics before excluding elevated PVR (precipitates acute retention!)."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check suprapubic distension, leg edema (nocturnal fluid shift), mobility, and neuro/saddle exam if indicated; clinician assesses cough stress test, pelvic floor, and PVR; limitation: NEVER start anticholinergics before excluding elevated PVR (precipitates acute retention!)."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Obtain urinalysis/culture (rule out UTI/hematuria) and 3-day bladder diary; overflow requires PVR and creatinine; audit diuretics, alpha-blockers (prazosin/doxazosin worsen stress UI!), anticholinergics (overflow), sedatives, SGLT2i, ACEi-induced cough, caffeine, and alcohol."
+          "dimension": "Workup & Medication Audit",
+          "why": "Obtain urinalysis/culture (rule out UTI/hematuria) and 3-day bladder diary; overflow requires PVR and creatinine; audit diuretics, alpha-blockers (prazosin/doxazosin worsen stress UI!), anticholinergics (overflow), sedatives, SGLT2i, ACEi-induced cough, caffeine, and alcohol."
         }
       ],
       "reason": "Bilingual English pair deepening sym.urinary_incontinence clinical reasoning chain.",
@@ -4041,8 +4041,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4054,7 +4054,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -4070,8 +4070,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4124,16 +4124,16 @@
           "why": "原發性（自出生以來從未有連續 6 個月以上的乾爽期）或續發性（已穩定乾爽 ≥6 個月後又復發）——續發性需優先排查器質性或心理社會病因；起病年齡與是否已滿 5 歲也影響是否需要介入"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "兒童區分「原發性單純夜間遺尿」（從未連續乾燥 >=6 個月、多為發育成熟與家族史）與「繼發性遺尿」（曾乾燥 >=6 個月後再發——必須排查 UTI、新發第一型糖尿病／多飲多尿、便秘糞便壓迫膀胱、腺樣體阻塞性睡眠呼吸中止及心理壓力／受虐！）；「成人新發夜間遺尿永遠屬病理性」，須急排溢流性尿瀦留、神經性膀胱、睡眠呼吸中止、夜間癲癇或馬尾症候群！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "兒童區分「原發性單純夜間遺尿」（從未連續乾燥 >=6 個月、多為發育成熟與家族史）與「繼發性遺尿」（曾乾燥 >=6 個月後再發——必須排查 UTI、新發第一型糖尿病／多飲多尿、便秘糞便壓迫膀胱、腺樣體阻塞性睡眠呼吸中止及心理壓力／受虐！）；「成人新發夜間遺尿永遠屬病理性」，須急排溢流性尿瀦留、神經性膀胱、睡眠呼吸中止、夜間癲癇或馬尾症候群！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "檢查腹部有無糞便塊或膀胱脹滿、腰薦部中線皮膚有無毛髮叢／凹陷／脂肪瘤（隱性脊柱裂線索！）、扁桃腺大小（兒童 OSA）及下肢神經反射步態；限制：無脊椎皮膚異常不能完全排除神經性膀胱，成人新發一律需專科檢驗影像。"
+          "dimension": "理學檢查方向與限制",
+          "why": "檢查腹部有無糞便塊或膀胱脹滿、腰薦部中線皮膚有無毛髮叢／凹陷／脂肪瘤（隱性脊柱裂線索！）、扁桃腺大小（兒童 OSA）及下肢神經反射步態；限制：無脊椎皮膚異常不能完全排除神經性膀胱，成人新發一律需專科檢驗影像。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "第一步必做尿液分析（比重、尿糖、酮體、白血球／亞硝酸鹽，快速排除糖尿病與 UTI）並記錄排尿與排便日誌；成人加做膀胱殘尿（PVR）、腎功能與血糖；用藥史必核對抗精神病藥（特別是 clozapine／risperidone）、鋰鹽（腎源性尿崩症）、強效鎮靜安眠藥（Z-drugs／苯二氮平）、利尿劑與茶鹼／咖啡因。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "第一步必做尿液分析（比重、尿糖、酮體、白血球／亞硝酸鹽，快速排除糖尿病與 UTI）並記錄排尿與排便日誌；成人加做膀胱殘尿（PVR）、腎功能與血糖；用藥史必核對抗精神病藥（特別是 clozapine／risperidone）、鋰鹽（腎源性尿崩症）、強效鎮靜安眠藥（Z-drugs／苯二氮平）、利尿劑與茶鹼／咖啡因。"
         }
       ],
       "reason": "Deepen sym.enuresis clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -4151,8 +4151,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4205,16 +4205,16 @@
           "why": "Primary (never achieved a sustained dry period of 6 months or more) versus secondary (relapse after being reliably dry for ≥6 months) — secondary enuresis needs organic or psychosocial causes ruled out first; age of onset and whether the child has passed age 5 also affect whether intervention is warranted"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "In children, split primary monosymptomatic enuresis (never dry >=6 mos) from secondary enuresis (relapse after >=6 mos dry — MUST rule out UTI, new Type 1 diabetes/polyuria, constipation, OSA, and stress/abuse!); adult-onset nocturnal enuresis is ALWAYS pathologic until proven otherwise (overflow retention, neurogenic bladder, OSA, nocturnal seizures, cauda equina!)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "In children, split primary monosymptomatic enuresis (never dry >=6 mos) from secondary enuresis (relapse after >=6 mos dry — MUST rule out UTI, new Type 1 diabetes/polyuria, constipation, OSA, and stress/abuse!); adult-onset nocturnal enuresis is ALWAYS pathologic until proven otherwise (overflow retention, neurogenic bladder, OSA, nocturnal seizures, cauda equina!)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Examine abdomen for fecal masses or distended bladder, lumbosacral midline for hair tuft/dimple/lipoma (occult spinal dysraphism!), tonsils (pediatric OSA), and lower-limb neuro/gait; limitation: normal back exam does not exclude neurogenic bladder, and adult-onset always needs urologic/neuro workup."
+          "dimension": "Physical Exam & Limits",
+          "why": "Examine abdomen for fecal masses or distended bladder, lumbosacral midline for hair tuft/dimple/lipoma (occult spinal dysraphism!), tonsils (pediatric OSA), and lower-limb neuro/gait; limitation: normal back exam does not exclude neurogenic bladder, and adult-onset always needs urologic/neuro workup."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "First-line urinalysis (specific gravity, glucose, ketones, leukocytes/nitrite to screen DM/UTI) plus voiding/bowel diary; adults need PVR, creatinine, and glucose; audit antipsychotics (especially clozapine/risperidone), lithium (nephrogenic DI), heavy sedatives, diuretics, and caffeine."
+          "dimension": "Workup & Medication Audit",
+          "why": "First-line urinalysis (specific gravity, glucose, ketones, leukocytes/nitrite to screen DM/UTI) plus voiding/bowel diary; adults need PVR, creatinine, and glucose; audit antipsychotics (especially clozapine/risperidone), lithium (nephrogenic DI), heavy sedatives, diuretics, and caffeine."
         }
       ],
       "reason": "Bilingual English pair deepening sym.enuresis clinical reasoning chain.",
@@ -4232,8 +4232,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4310,8 +4310,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4388,8 +4388,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4401,7 +4401,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -4417,8 +4417,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4479,16 +4479,16 @@
           "why": "新發且短暫多與情緒或作息急性變化有關；長期反覆（數月以上）則多屬臟腑虛損，處置與預後截然不同，也決定要不要先排除血精、糖尿病等器質性因素"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "首須明確區分「生理性偶發夢遺」（青壯年未婚或久未性生活屬正常生理現象，過度焦慮才是主要困擾，衛教安撫至關重要！）與病理表現：尿道口膿性／黏液分泌物伴排尿灼痛屬於「性傳染性尿道炎（淋病／披衣菌）」而非遺精；排便後滴白多為前列腺液溢流（慢性前列腺炎）；亦須區分早洩與逆行射精。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "首須明確區分「生理性偶發夢遺」（青壯年未婚或久未性生活屬正常生理現象，過度焦慮才是主要困擾，衛教安撫至關重要！）與病理表現：尿道口膿性／黏液分泌物伴排尿灼痛屬於「性傳染性尿道炎（淋病／披衣菌）」而非遺精；排便後滴白多為前列腺液溢流（慢性前列腺炎）；亦須區分早洩與逆行射精。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "詢問頻率、是否伴排尿痛／會陰墜脹／陰囊痛／下背或下肢神經症狀；若有尿道分泌物、發燒、陰囊紅腫熱痛或神經缺損，轉介泌尿科做生殖泌尿與神經檢查；限制：絕不可將淋病或披衣菌尿道炎誤當「腎虛滑精」而延誤抗生素治療！"
+          "dimension": "理學檢查方向與限制",
+          "why": "詢問頻率、是否伴排尿痛／會陰墜脹／陰囊痛／下背或下肢神經症狀；若有尿道分泌物、發燒、陰囊紅腫熱痛或神經缺損，轉介泌尿科做生殖泌尿與神經檢查；限制：絕不可將淋病或披衣菌尿道炎誤當「腎虛滑精」而延誤抗生素治療！"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "若伴尿道分泌物或排尿痛，依 CDC 指引做尿液 NAAT（披衣菌／淋病／黴漿菌）與尿液分析；若伴性功能障礙或內分泌異常評估晨間睪固酮／催乳素；用藥史必核對 SSRI／SNRI（可致異常射精或無高潮）、抗精神病藥、α-阻斷劑（tamsulosin 致逆行射精）與中樞興奮劑。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "若伴尿道分泌物或排尿痛，依 CDC 指引做尿液 NAAT（披衣菌／淋病／黴漿菌）與尿液分析；若伴性功能障礙或內分泌異常評估晨間睪固酮／催乳素；用藥史必核對 SSRI／SNRI（可致異常射精或無高潮）、抗精神病藥、α-阻斷劑（tamsulosin 致逆行射精）與中樞興奮劑。"
         }
       ],
       "reason": "Deepen sym.spermatorrhea clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -4506,8 +4506,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4568,16 +4568,16 @@
           "why": "A new, brief episode tied to an acute change in mood or routine differs sharply in management and prognosis from a pattern recurring for months, which usually reflects deeper organ deficiency — and also decides whether to rule out hematospermia, diabetes or other organic causes first"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "First separate normal physiologic nocturnal emissions (common and benign in healthy young/abstinent men — reassurance is critical!) from pathology: purulent/mucoid urethral discharge with dysuria is STI urethritis (NOT spermatorrhea!), post-defecation white fluid is prostatorrhea; also distinguish premature or retrograde ejaculation."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "First separate normal physiologic nocturnal emissions (common and benign in healthy young/abstinent men — reassurance is critical!) from pathology: purulent/mucoid urethral discharge with dysuria is STI urethritis (NOT spermatorrhea!), post-defecation white fluid is prostatorrhea; also distinguish premature or retrograde ejaculation."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Clarify frequency, dysuria, perineal ache, scrotal pain, or neuro deficits; refer to urology for urethral discharge, fever, scrotal swelling/pain, or neurologic deficits; limitation: NEVER mislabel STI urethritis as TCM Kidney-deficiency spermatorrhea and delay antibiotics!"
+          "dimension": "Physical Exam & Limits",
+          "why": "Clarify frequency, dysuria, perineal ache, scrotal pain, or neuro deficits; refer to urology for urethral discharge, fever, scrotal swelling/pain, or neurologic deficits; limitation: NEVER mislabel STI urethritis as TCM Kidney-deficiency spermatorrhea and delay antibiotics!"
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Any urethral discharge or dysuria mandates urine NAAT (chlamydia/gonorrhea) and UA per CDC; evaluate morning testosterone/prolactin if endocrine signs present; audit SSRIs/SNRIs, antipsychotics, alpha-blockers (tamsulosin causes retrograde ejaculation), and stimulants."
+          "dimension": "Workup & Medication Audit",
+          "why": "Any urethral discharge or dysuria mandates urine NAAT (chlamydia/gonorrhea) and UA per CDC; evaluate morning testosterone/prolactin if endocrine signs present; audit SSRIs/SNRIs, antipsychotics, alpha-blockers (tamsulosin causes retrograde ejaculation), and stimulants."
         }
       ],
       "reason": "Bilingual English pair deepening sym.spermatorrhea clinical reasoning chain.",
@@ -4595,8 +4595,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4608,7 +4608,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -4624,8 +4624,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4694,16 +4694,16 @@
           "why": "新發合併其他垂體壓迫症狀者需儘速轉診;長期穩定反覆者可先從藥物審視、甲狀腺功能與證型調理著手"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "真性溢乳為雙側多孔乳白色分泌物（非哺乳期或斷奶 >6–12 個月後持續）；最重要鑑別：「單側單孔血性、漿液血性或清澈自發溢液」高度警示乳管內乳頭狀瘤或乳癌，絕非良性溢乳！雙側乳白色溢乳伴閉經、頭痛或視野缺損（雙顳側偏盲）高度指向腦下垂體催乳素瘤；任何育齡女性第一步必先驗孕！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "真性溢乳為雙側多孔乳白色分泌物（非哺乳期或斷奶 >6–12 個月後持續）；最重要鑑別：「單側單孔血性、漿液血性或清澈自發溢液」高度警示乳管內乳頭狀瘤或乳癌，絕非良性溢乳！雙側乳白色溢乳伴閉經、頭痛或視野缺損（雙顳側偏盲）高度指向腦下垂體催乳素瘤；任何育齡女性第一步必先驗孕！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "檢查雙側對稱視視野（對照法篩查雙顳側偏盲！）、甲狀腺觸診、皮膚多毛／痤瘡，並由醫療人員確認溢液性質（雙側多孔乳白 vs 單側單孔血性）及乳房有無腫塊；限制：對照視野檢查僅能抓出較大垂體巨腺瘤，陰性不可排除微腺瘤。"
+          "dimension": "理學檢查方向與限制",
+          "why": "檢查雙側對稱視視野（對照法篩查雙顳側偏盲！）、甲狀腺觸診、皮膚多毛／痤瘡，並由醫療人員確認溢液性質（雙側多孔乳白 vs 單側單孔血性）及乳房有無腫塊；限制：對照視野檢查僅能抓出較大垂體巨腺瘤，陰性不可排除微腺瘤。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "核心四項檢驗：尿液驗孕、空腹晨間血清催乳素（prolactin，靜息抽血避免壓力或乳頭刺激假性升高）、TSH（原發性甲狀腺低下升高 TRH 進而促催乳素升高！）與腎功能（肌酐）；催乳素明顯升高或伴神經視覺警訊行腦下垂體 MRI；用藥史為最常見病因：抗精神病藥（特別是 risperidone／haloperidol／paliperidone！）、metoclopramide、SSRI、verapamil、methyldopa、鴉片類、雌激素及甘草／胡蘆巴補充品。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "核心四項檢驗：尿液驗孕、空腹晨間血清催乳素（prolactin，靜息抽血避免壓力或乳頭刺激假性升高）、TSH（原發性甲狀腺低下升高 TRH 進而促催乳素升高！）與腎功能（肌酐）；催乳素明顯升高或伴神經視覺警訊行腦下垂體 MRI；用藥史為最常見病因：抗精神病藥（特別是 risperidone／haloperidol／paliperidone！）、metoclopramide、SSRI、verapamil、methyldopa、鴉片類、雌激素及甘草／胡蘆巴補充品。"
         }
       ],
       "reason": "Deepen sym.galactorrhea clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -4722,7 +4722,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -4791,16 +4791,16 @@
           "why": "New onset with other signs of pituitary compression needs prompt referral; a long-standing, stable, recurring course can start with medication review, thyroid testing and pattern-based treatment"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "True galactorrhea is bilateral multi-duct milky discharge outside pregnancy/lactation; CRITICAL rule-out: unilateral single-duct bloody, serosanguinous, or clear spontaneous discharge flags intraductal papilloma or breast cancer (NOT benign galactorrhea!); bilateral milky flow + amenorrhea/headache/bitemporal hemianopsia flags prolactinoma; ALWAYS pregnancy test first!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "True galactorrhea is bilateral multi-duct milky discharge outside pregnancy/lactation; CRITICAL rule-out: unilateral single-duct bloody, serosanguinous, or clear spontaneous discharge flags intraductal papilloma or breast cancer (NOT benign galactorrhea!); bilateral milky flow + amenorrhea/headache/bitemporal hemianopsia flags prolactinoma; ALWAYS pregnancy test first!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Screen visual fields by confrontation (bitemporal hemianopsia!), palpate thyroid, and have a clinician confirm discharge character (bilateral milky vs unilateral bloody) and breast exam; limitation: confrontation visual fields miss small microadenomas."
+          "dimension": "Physical Exam & Limits",
+          "why": "Screen visual fields by confrontation (bitemporal hemianopsia!), palpate thyroid, and have a clinician confirm discharge character (bilateral milky vs unilateral bloody) and breast exam; limitation: confrontation visual fields miss small microadenomas."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Core 4 labs: pregnancy test, fasting morning prolactin, TSH (primary hypothyroidism raises TRH -> hyperprolactinemia!), and creatinine; marked hyperprolactinemia or neuro-visual flags require pituitary MRI; audit dopamine antagonists (risperidone/haloperidol, metoclopramide), SSRIs, verapamil, methyldopa, opioids, estrogen, and fenugreek."
+          "dimension": "Workup & Medication Audit",
+          "why": "Core 4 labs: pregnancy test, fasting morning prolactin, TSH (primary hypothyroidism raises TRH -> hyperprolactinemia!), and creatinine; marked hyperprolactinemia or neuro-visual flags require pituitary MRI; audit dopamine antagonists (risperidone/haloperidol, metoclopramide), SSRIs, verapamil, methyldopa, opioids, estrogen, and fenugreek."
         }
       ],
       "reason": "Bilingual English pair deepening sym.galactorrhea clinical reasoning chain.",
@@ -4819,7 +4819,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -4831,7 +4831,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -4848,7 +4848,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -4909,16 +4909,16 @@
           "why": "從年輕時即持續偏低（原發性）與曾經正常、後天新發（續發性）處置方向不同；所有情境下皆低（全面性）與僅特定伴侶／情境下低（情境性）提示心理關係因素而非生理病因"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "性慾減退高度多因性：心理社會因素（慢性壓力、伴侶關係、倦怠、抑鬱、焦慮、性交痛／GSM）常與內分泌器質因素（男性低睪固酮症、高催乳素血症、甲狀腺異常、更年期）並存；須同時區分「性慾低落」與「性慾正常但勃起／潤滑／高潮障礙」；突發伴頭痛視野缺損提示垂體病變。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "性慾減退高度多因性：心理社會因素（慢性壓力、伴侶關係、倦怠、抑鬱、焦慮、性交痛／GSM）常與內分泌器質因素（男性低睪固酮症、高催乳素血症、甲狀腺異常、更年期）並存；須同時區分「性慾低落」與「性慾正常但勃起／潤滑／高潮障礙」；突發伴頭痛視野缺損提示垂體病變。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "評估一般營養、第二性徵、甲狀腺、視野（若疑垂體病變）、心血管風險指標及情緒篩檢（PHQ-9／GAD-7）；限制：理學檢查常無特異表現，男性低睪固酮症須靠「兩次不同日清晨空腹總睪固酮」確認（AUA 指引）。"
+          "dimension": "理學檢查方向與限制",
+          "why": "評估一般營養、第二性徵、甲狀腺、視野（若疑垂體病變）、心血管風險指標及情緒篩檢（PHQ-9／GAD-7）；限制：理學檢查常無特異表現，男性低睪固酮症須靠「兩次不同日清晨空腹總睪固酮」確認（AUA 指引）。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "依性別與線索評估 TSH、CBC、HbA1c、血脂、催乳素，男性加驗兩次清晨總睪固酮（必要時 LH／FSH）；用藥史為極常見可逆因素：SSRI／SNRI（極常見性慾與高潮抑制！）、finasteride、spironolactone、抗精神病藥（升催乳素）、鴉片類（抑制下視丘性腺軸！）、β-阻斷劑、GnRH 促效劑、部分避孕藥及長期飲酒。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "依性別與線索評估 TSH、CBC、HbA1c、血脂、催乳素，男性加驗兩次清晨總睪固酮（必要時 LH／FSH）；用藥史為極常見可逆因素：SSRI／SNRI（極常見性慾與高潮抑制！）、finasteride、spironolactone、抗精神病藥（升催乳素）、鴉片類（抑制下視丘性腺軸！）、β-阻斷劑、GnRH 促效劑、部分避孕藥及長期飲酒。"
         }
       ],
       "reason": "Deepen sym.low_libido clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -4936,8 +4936,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -4998,16 +4998,16 @@
           "why": "Low desire present since young adulthood (primary/lifelong) versus previously normal desire that declined later (secondary/acquired) is managed differently; low across every context (generalized) versus low only with a particular partner or setting (situational) points toward psychological or relational rather than organic causes"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Multifactorial: psychosocial drivers (stress, relationship conflict, burnout, depression, anxiety, dyspareunia/GSM) often coexist with endocrine causes (male hypogonadism, hyperprolactinemia, thyroid dysfunction, menopause); separate desire loss from intact desire with ED/arousal/pain; sudden onset + headache/visual loss flags pituitary disease."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Multifactorial: psychosocial drivers (stress, relationship conflict, burnout, depression, anxiety, dyspareunia/GSM) often coexist with endocrine causes (male hypogonadism, hyperprolactinemia, thyroid dysfunction, menopause); separate desire loss from intact desire with ED/arousal/pain; sudden onset + headache/visual loss flags pituitary disease."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Assess general survey, secondary sex characteristics, thyroid, visual fields if pituitary suspected, CV risk, and PHQ-9/GAD-7; limitation: physical exam is often nonspecific, and male hypogonadism requires two separate early-morning total testosterone measurements per AUA."
+          "dimension": "Physical Exam & Limits",
+          "why": "Assess general survey, secondary sex characteristics, thyroid, visual fields if pituitary suspected, CV risk, and PHQ-9/GAD-7; limitation: physical exam is often nonspecific, and male hypogonadism requires two separate early-morning total testosterone measurements per AUA."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Evaluate TSH, CBC, HbA1c, lipids, and prolactin as indicated, plus two morning total testosterone levels (+/- LH/FSH) in men; audit major medication culprits: SSRIs/SNRIs, finasteride, spironolactone, antipsychotics, chronic opioids (HPG axis suppression!), beta-blockers, GnRH agonists, and alcohol."
+          "dimension": "Workup & Medication Audit",
+          "why": "Evaluate TSH, CBC, HbA1c, lipids, and prolactin as indicated, plus two morning total testosterone levels (+/- LH/FSH) in men; audit major medication culprits: SSRIs/SNRIs, finasteride, spironolactone, antipsychotics, chronic opioids (HPG axis suppression!), beta-blockers, GnRH agonists, and alcohol."
         }
       ],
       "reason": "Bilingual English pair deepening sym.low_libido clinical reasoning chain.",
@@ -5025,8 +5025,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5038,7 +5038,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -5054,8 +5054,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5108,16 +5108,16 @@
           "why": "久病、熱病後期或長期消耗後出現，更支持陰液耗傷"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "中醫「五心煩熱」為經典陰虛表現，但現代臨床必先鑑別具體器質病因：雙足／雙掌對稱灼熱麻木夜間加劇（糖尿病或 B12 缺乏小纖維周邊神經病變！）、間歇陣發潮熱（更年期血管舒縮）、持續怕熱心悸體重減輕（甲狀腺亢進）、雙足掌發紅灼熱冷敷緩解（紅斑性肢痛症 erythromelalgia——須查骨髓增生性疾病！）、伴久咳盜汗體重減輕（肺結核或淋巴瘤 B 症狀）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "中醫「五心煩熱」為經典陰虛表現，但現代臨床必先鑑別具體器質病因：雙足／雙掌對稱灼熱麻木夜間加劇（糖尿病或 B12 缺乏小纖維周邊神經病變！）、間歇陣發潮熱（更年期血管舒縮）、持續怕熱心悸體重減輕（甲狀腺亢進）、雙足掌發紅灼熱冷敷緩解（紅斑性肢痛症 erythromelalgia——須查骨髓增生性疾病！）、伴久咳盜汗體重減輕（肺結核或淋巴瘤 B 症狀）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "量測體溫、血壓、心率，檢查雙足手掌皮膚溫度／紅斑、10g 單絲觸覺／針刺溫覺／音叉震動覺（周邊神經病變篩檢）、甲狀腺與頸腋淋巴結；限制：小纖維神經病變患者大纖維震動覺與肌腱反射初期均可正常，正常神經檢查不可排除早期糖尿病神經痛。"
+          "dimension": "理學檢查方向與限制",
+          "why": "量測體溫、血壓、心率，檢查雙足手掌皮膚溫度／紅斑、10g 單絲觸覺／針刺溫覺／音叉震動覺（周邊神經病變篩檢）、甲狀腺與頸腋淋巴結；限制：小纖維神經病變患者大纖維震動覺與肌腱反射初期均可正常，正常神經檢查不可排除早期糖尿病神經痛。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "依線索檢驗空腹血糖／HbA1c、維生素 B12、TSH、CBC（排除血小板增多／真性紅血球增多症或惡性血液病）與 CMP（肝硬化掌紅斑），有結核／腫瘤警訊安排胸部 X 光與專科評估；用藥史核對化療神經毒藥（paclitaxel／oxaliplatin／vincristine）、isoniazid、metronidazole、長用高劑量維生素 B6（反致神經病變！）、niacin 及血管擴張劑。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "依線索檢驗空腹血糖／HbA1c、維生素 B12、TSH、CBC（排除血小板增多／真性紅血球增多症或惡性血液病）與 CMP（肝硬化掌紅斑），有結核／腫瘤警訊安排胸部 X 光與專科評估；用藥史核對化療神經毒藥（paclitaxel／oxaliplatin／vincristine）、isoniazid、metronidazole、長用高劑量維生素 B6（反致神經病變！）、niacin 及血管擴張劑。"
         }
       ],
       "reason": "Deepen sym.five_palm_heat clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -5189,16 +5189,16 @@
           "why": "Onset after long illness, the late stage of a febrile disease or prolonged depletion supports injury to Yin fluids"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Classic TCM Yin-deficiency presentation that requires biomedical rule-out: symmetric nocturnal burning/numbness in feet/palms (diabetic or B12 small-fiber peripheral neuropathy!), intermittent flashes (menopause), sustained heat intolerance/weight loss (hyperthyroidism), red hot extremities eased by cooling (erythromelalgia — check myeloproliferative disorder!), or cough/weight loss/night sweats (TB or lymphoma B-symptoms)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Classic TCM Yin-deficiency presentation that requires biomedical rule-out: symmetric nocturnal burning/numbness in feet/palms (diabetic or B12 small-fiber peripheral neuropathy!), intermittent flashes (menopause), sustained heat intolerance/weight loss (hyperthyroidism), red hot extremities eased by cooling (erythromelalgia — check myeloproliferative disorder!), or cough/weight loss/night sweats (TB or lymphoma B-symptoms)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check temperature, BP, HR, palmar/plantar erythema, 10g monofilament/pinprick/vibration (neuropathy screen), thyroid, and lymph nodes; limitation: small-fiber neuropathy frequently has normal vibration and DTRs early on."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check temperature, BP, HR, palmar/plantar erythema, 10g monofilament/pinprick/vibration (neuropathy screen), thyroid, and lymph nodes; limitation: small-fiber neuropathy frequently has normal vibration and DTRs early on."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Test fasting glucose/HbA1c, B12, TSH, CBC (myeloproliferative/hematologic disease), and CMP; order CXR if TB/B-symptoms present; audit neurotoxic chemotherapy, isoniazid, metronidazole, excess vitamin B6 (neuropathy!), niacin, and vasodilators."
+          "dimension": "Workup & Medication Audit",
+          "why": "Test fasting glucose/HbA1c, B12, TSH, CBC (myeloproliferative/hematologic disease), and CMP; order CXR if TB/B-symptoms present; audit neurotoxic chemotherapy, isoniazid, metronidazole, excess vitamin B6 (neuropathy!), niacin, and vasodilators."
         }
       ],
       "reason": "Bilingual English pair deepening sym.five_palm_heat clinical reasoning chain.",
@@ -5291,16 +5291,16 @@
           "why": "口渴喜冷飲、面赤便秘屬實熱；尿頻急灼痛屬膀胱濕熱；身目發黃、大便色淺要先查肝膽；心煩口舌生瘡屬心火；腰痠盜汗、五心煩熱屬腎陰虛；腹瀉臭穢、肛門灼熱屬大腸濕熱"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "尿色分流最直接：深琥珀濃縮尿（脫水，補水即淡）；茶色／可樂色伴鞏膜黃疸、灰白陶土便與搔癢（結合型膽紅素尿——肝炎、膽道阻塞或胰頭腫瘤！）；粉紅／鮮紅伴血塊或排尿痛（真性血尿——結石、感染、泌尿道腫瘤或腎絲球腎炎）；深棕可樂色伴劇烈肌肉痠痛無力（橫紋肌溶解肌紅蛋白尿——高血鉀與急性腎衰竭急症！）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "尿色分流最直接：深琥珀濃縮尿（脫水，補水即淡）；茶色／可樂色伴鞏膜黃疸、灰白陶土便與搔癢（結合型膽紅素尿——肝炎、膽道阻塞或胰頭腫瘤！）；粉紅／鮮紅伴血塊或排尿痛（真性血尿——結石、感染、泌尿道腫瘤或腎絲球腎炎）；深棕可樂色伴劇烈肌肉痠痛無力（橫紋肌溶解肌紅蛋白尿——高血鉀與急性腎衰竭急症！）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "檢視鞏膜與舌下黃疸、黏膜脫水、右上腹壓痛／肝脾腫大、雙側肋脊角叩痛、肌肉壓痛腫脹（橫紋肌溶解）及生命徵象；限制：肉眼尿色無法區分血尿、肌紅蛋白尿與藥物染色，必須透過尿液試紙加「顯微鏡尿沉渣」辨別（試紙潛血陽性但鏡檢無紅血球 = 肌紅蛋白尿或血紅蛋白尿！）。"
+          "dimension": "理學檢查方向與限制",
+          "why": "檢視鞏膜與舌下黃疸、黏膜脫水、右上腹壓痛／肝脾腫大、雙側肋脊角叩痛、肌肉壓痛腫脹（橫紋肌溶解）及生命徵象；限制：肉眼尿色無法區分血尿、肌紅蛋白尿與藥物染色，必須透過尿液試紙加「顯微鏡尿沉渣」辨別（試紙潛血陽性但鏡檢無紅血球 = 肌紅蛋白尿或血紅蛋白尿！）。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "優先做尿液分析含沉渣鏡檢，依結果追加 CMP（AST／ALT／ALP／總與直接膽紅素／肌酐／鉀）、CK（肌酸激酶，疑橫紋肌溶解急驗！）、CBC／LDH／結合珠蛋白（疑溶血）；用藥史與食物必先排除良性染色：phenazopyridine（亮橘）、rifampin（橘紅）、維生素 B 群（螢光黃）、nitrofurantoin、metronidazole、番瀉葉、甜菜；並核對肝毒性藥與 statins（橫紋肌溶解風險）！"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "優先做尿液分析含沉渣鏡檢，依結果追加 CMP（AST／ALT／ALP／總與直接膽紅素／肌酐／鉀）、CK（肌酸激酶，疑橫紋肌溶解急驗！）、CBC／LDH／結合珠蛋白（疑溶血）；用藥史與食物必先排除良性染色：phenazopyridine（亮橘）、rifampin（橘紅）、維生素 B 群（螢光黃）、nitrofurantoin、metronidazole、番瀉葉、甜菜；並核對肝毒性藥與 statins（橫紋肌溶解風險）！"
         }
       ],
       "reason": "Deepen sym.dark_urine clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -5318,8 +5318,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5364,16 +5364,16 @@
           "why": "Thirst for cold drinks, red face and constipation suggest excess heat; frequent urgent burning urination bladder damp-heat; yellow skin and eyes or pale stools call for a liver/biliary check first; restlessness with mouth and tongue ulcers Heart fire; sore low back, night sweats and five-palm heat Kidney Yin deficiency; foul diarrhoea with anal burning Large Intestine damp-heat"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Color guides differential: dark amber (dehydration, clears with fluids); tea/cola urine + scleral icterus + pale clay stools + itch (conjugated bilirubinuria — hepatitis, biliary obstruction, pancreatic mass!); pink/red (true hematuria — stone, UTI, malignancy, GN); dark brown + severe myalgia/weakness (rhabdomyolysis/myoglobinuria — hyperkalemia & AKI emergency!)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Color guides differential: dark amber (dehydration, clears with fluids); tea/cola urine + scleral icterus + pale clay stools + itch (conjugated bilirubinuria — hepatitis, biliary obstruction, pancreatic mass!); pink/red (true hematuria — stone, UTI, malignancy, GN); dark brown + severe myalgia/weakness (rhabdomyolysis/myoglobinuria — hyperkalemia & AKI emergency!)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Inspect sclera/sublingual icterus, hydration, RUQ tenderness/hepatosplenomegaly, CVA tenderness, muscle tenderness/swelling (rhabdomyolysis), and vitals; limitation: visual color cannot separate hematuria, myoglobinuria, and drug dye — dipstick + microscopy is essential (heme+ with 0 RBCs = myoglobinuria/hemoglobinuria!)."
+          "dimension": "Physical Exam & Limits",
+          "why": "Inspect sclera/sublingual icterus, hydration, RUQ tenderness/hepatosplenomegaly, CVA tenderness, muscle tenderness/swelling (rhabdomyolysis), and vitals; limitation: visual color cannot separate hematuria, myoglobinuria, and drug dye — dipstick + microscopy is essential (heme+ with 0 RBCs = myoglobinuria/hemoglobinuria!)."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Start with UA + microscopy; add CMP (LFTs/bilirubin/creatinine/K+), urgent CK (if myalgia/rhabdo suspected), or hemolysis labs as indicated; screen benign pigment drugs/foods (phenazopyridine, rifampin, riboflavin, nitrofurantoin, metronidazole, senna, beets) AND hepatotoxins/statins (rhabdomyolysis!)."
+          "dimension": "Workup & Medication Audit",
+          "why": "Start with UA + microscopy; add CMP (LFTs/bilirubin/creatinine/K+), urgent CK (if myalgia/rhabdo suspected), or hemolysis labs as indicated; screen benign pigment drugs/foods (phenazopyridine, rifampin, riboflavin, nitrofurantoin, metronidazole, senna, beets) AND hepatotoxins/statins (rhabdomyolysis!)."
         }
       ],
       "reason": "Bilingual English pair deepening sym.dark_urine clinical reasoning chain.",
@@ -5391,8 +5391,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5404,7 +5404,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -5420,8 +5420,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5474,16 +5474,16 @@
           "why": "發生多久、是突然出現還是逐漸加重、是否只在特定情境出現"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "漸進性發作、晨間／夜間自發勃起消失、合併糖尿病／高血壓／高血脂／吸菸高度指向血管性器質病因——依 AUA 2018 指引（PMID:29746858），「勃起功能障礙是全身動脈硬化與無症狀冠心病的早期哨兵警訊」！突發性、情境相關且保留正常晨勃支持心因性；骨盆外傷／攝護腺術後／下背痛鞍區麻木支持神經性；服藥後勃起持續 >4 小時為「陰莖異常勃起（priapism）」泌尿科急症！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "漸進性發作、晨間／夜間自發勃起消失、合併糖尿病／高血壓／高血脂／吸菸高度指向血管性器質病因——依 AUA 2018 指引（PMID:29746858），「勃起功能障礙是全身動脈硬化與無症狀冠心病的早期哨兵警訊」！突發性、情境相關且保留正常晨勃支持心因性；骨盆外傷／攝護腺術後／下背痛鞍區麻木支持神經性；服藥後勃起持續 >4 小時為「陰莖異常勃起（priapism）」泌尿科急症！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "量測血壓、腰圍／BMI、下肢周邊脈搏（血管病變線索）、甲狀腺與第二性徵，有骨盆／脊椎線索則檢下肢神經與會陰感覺；限制：陰莖外觀正常不能排除嚴重血管內皮功能障礙或隱匿性冠狀動脈疾病。"
+          "dimension": "理學檢查方向與限制",
+          "why": "量測血壓、腰圍／BMI、下肢周邊脈搏（血管病變線索）、甲狀腺與第二性徵，有骨盆／脊椎線索則檢下肢神經與會陰感覺；限制：陰莖外觀正常不能排除嚴重血管內皮功能障礙或隱匿性冠狀動脈疾病。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "依 AUA 2018 常規篩查空腹血糖／HbA1c、血脂、腎功能與兩次清晨總睪固酮，並做心血管風險分層；用藥史必核對 thiazide 利尿劑、非選擇性 β-阻斷劑、SSRI／SNRI、finasteride、spironolactone、鴉片類、抗精神病藥與菸酒；致命藥物安全提醒：「PDE5 抑制劑（sildenafil／tadalafil）絕對禁止與硝酸鹽（nitroglycerin／isosorbide）併用（致死性低血壓）！」"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "依 AUA 2018 常規篩查空腹血糖／HbA1c、血脂、腎功能與兩次清晨總睪固酮，並做心血管風險分層；用藥史必核對 thiazide 利尿劑、非選擇性 β-阻斷劑、SSRI／SNRI、finasteride、spironolactone、鴉片類、抗精神病藥與菸酒；致命藥物安全提醒：「PDE5 抑制劑（sildenafil／tadalafil）絕對禁止與硝酸鹽（nitroglycerin／isosorbide）併用（致死性低血壓）！」"
         }
       ],
       "reason": "Deepen sym.erectile_dysfunction clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -5501,8 +5501,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5555,16 +5555,16 @@
           "why": "How long it has lasted, sudden or gradual onset, and whether it happens only in certain situations"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Gradual onset, loss of morning/nocturnal erections, and diabetes/HTN/dyslipidemia/smoking favor organic vasculogenic ED — per AUA 2018 (PMID:29746858), ED is an early sentinel marker of systemic atherosclerosis and silent CAD! Sudden situational onset with intact morning erections favors psychogenic; trauma/pelvic surgery/saddle numbness favors neurogenic; erection >4 hrs = PRIAPISM emergency!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Gradual onset, loss of morning/nocturnal erections, and diabetes/HTN/dyslipidemia/smoking favor organic vasculogenic ED — per AUA 2018 (PMID:29746858), ED is an early sentinel marker of systemic atherosclerosis and silent CAD! Sudden situational onset with intact morning erections favors psychogenic; trauma/pelvic surgery/saddle numbness favors neurogenic; erection >4 hrs = PRIAPISM emergency!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check BP, waist circumference/BMI, peripheral pulses (vascular disease), thyroid, and secondary sex traits, plus lower-limb neuro exam if spinal clues exist; limitation: normal genital exam never excludes endothelial dysfunction or occult coronary artery disease."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check BP, waist circumference/BMI, peripheral pulses (vascular disease), thyroid, and secondary sex traits, plus lower-limb neuro exam if spinal clues exist; limitation: normal genital exam never excludes endothelial dysfunction or occult coronary artery disease."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Per AUA 2018, screen fasting glucose/HbA1c, lipid panel, creatinine, two morning total testosterone levels, and CV risk; audit thiazides, beta-blockers, SSRIs/SNRIs, finasteride, spironolactone, opioids, antipsychotics, and tobacco/alcohol; CRITICAL safety rule: PDE5 inhibitors (sildenafil/tadalafil) are STRICTLY CONTRAINDICATED with nitrates (lethal hypotension!)."
+          "dimension": "Workup & Medication Audit",
+          "why": "Per AUA 2018, screen fasting glucose/HbA1c, lipid panel, creatinine, two morning total testosterone levels, and CV risk; audit thiazides, beta-blockers, SSRIs/SNRIs, finasteride, spironolactone, opioids, antipsychotics, and tobacco/alcohol; CRITICAL safety rule: PDE5 inhibitors (sildenafil/tadalafil) are STRICTLY CONTRAINDICATED with nitrates (lethal hypotension!)."
         }
       ],
       "reason": "Bilingual English pair deepening sym.erectile_dysfunction clinical reasoning chain.",
@@ -5582,8 +5582,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5595,7 +5595,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 20-21: Genitourinary & Renal Assessment",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698780/)"
+        "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858) (https://pubmed.ncbi.nlm.nih.gov/32698717/)"
       ],
       "sources": [
         {
@@ -5611,8 +5611,8 @@
         {
           "type": "guideline",
           "id": "AUA-SUFU-GU",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32698780/",
-          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698780) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32698717/",
+          "locator": "AUA/SUFU Microhematuria Guideline (PMID:32698717) & AUA Erectile Dysfunction Guideline (PMID:29746858)"
         }
       ]
     },
@@ -5657,16 +5657,16 @@
           "why": "首次發作要先排除身體疾病；長期反覆者評估對工作、人際與睡眠的影響"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "區分原發焦慮障礙（廣泛性焦慮 GAD、恐慌症、社交焦慮、PTSD）與必須優先排除的致命內科模仿者：急性冠心症、肺栓塞、陣發心律不整（SVT／心房顫動）、甲狀腺風暴／亢進、低血糖、嗜鉻細胞瘤、氣喘低氧，以及「酒精／苯二氮平急性戒斷（可致命癲癇譫妄）」與「血清素症候群（激動、肌陣攣、發燒、大汗，PMID:31523132）」！"
+          "dimension": "支持與反對鑑別線索",
+          "why": "區分原發焦慮障礙（廣泛性焦慮 GAD、恐慌症、社交焦慮、PTSD）與必須優先排除的致命內科模仿者：急性冠心症、肺栓塞、陣發心律不整（SVT／心房顫動）、甲狀腺風暴／亢進、低血糖、嗜鉻細胞瘤、氣喘低氧，以及「酒精／苯二氮平急性戒斷（可致命癲癇譫妄）」與「血清素症候群（激動、肌陣攣、發燒、大汗，PMID:31523132）」！"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "優先量測生命徵象（血壓、心率、呼吸速率、血氧、體溫——排除低氧、心搏過速心律不整與發燒），檢視震顫、肌陣攣／腱反射亢進（血清素症候群線索！）、甲狀腺與心肺聽診，並直接評估自傷或危機安全；限制：恐慌發作與心肺急症臨床表現高度重疊，首次發作絕不可僅靠外觀判定為純焦慮。"
+          "dimension": "理學檢查方向與限制",
+          "why": "優先量測生命徵象（血壓、心率、呼吸速率、血氧、體溫——排除低氧、心搏過速心律不整與發燒），檢視震顫、肌陣攣／腱反射亢進（血清素症候群線索！）、甲狀腺與心肺聽診，並直接評估自傷或危機安全；限制：恐慌發作與心肺急症臨床表現高度重疊，首次發作絕不可僅靠外觀判定為純焦慮。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "使用驗證量表 GAD-7（USPSTF 2023 PMID:37338872）並依生理警訊檢驗 ECG、TSH、CBC、空腹血糖、電解質及必要時心肌酵素／D-dimer；明確危機分流：「立即自傷／傷人危險、胸痛呼吸困難、血清素症候群或嚴重戒斷立即撥打 911 送急診；非立即身體危機的情緒焦慮危機提供 988 生命線」；用藥史必核對咖啡因、能量飲料、類固醇、甲狀腺素過量、支氣管擴張劑、減充血劑、中樞興奮劑、停藥戒斷及血清素能藥物／聖約翰草併用。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "使用驗證量表 GAD-7（USPSTF 2023 焦慮篩檢指引 PMID:37338866）並依生理警訊檢驗 ECG、TSH、CBC、空腹血糖、電解質及必要時心肌酵素／D-dimer；明確危機分流：「立即自傷／傷人危險、胸痛呼吸困難、血清素症候群或嚴重戒斷立即撥打 911 送急診；非立即身體危機的情緒焦慮危機提供 988 生命線」；用藥史必核對咖啡因、能量飲料、類固醇、甲狀腺素過量、支氣管擴張劑、減充血劑、中樞興奮劑、停藥戒斷及血清素能藥物／聖約翰草併用。"
         }
       ],
       "reason": "Deepen sym.anxiety clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -5685,7 +5685,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -5730,16 +5730,16 @@
           "why": "A first episode calls for ruling out a physical illness first; for long-standing anxiety, assess the impact on work, relationships and sleep"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Differentiate primary anxiety disorders (GAD, panic, social, PTSD) from lethal organic mimics: ACS, pulmonary embolism, arrhythmias (SVT/AFib), hyperthyroidism, hypoglycemia, pheochromocytoma, hypoxia, alcohol/benzodiazepine withdrawal (seizures/delirium tremens), and serotonin syndrome (agitation, clonus, fever, diaphoresis; PMID:31523132)!"
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Differentiate primary anxiety disorders (GAD, panic, social, PTSD) from lethal organic mimics: ACS, pulmonary embolism, arrhythmias (SVT/AFib), hyperthyroidism, hypoglycemia, pheochromocytoma, hypoxia, alcohol/benzodiazepine withdrawal (seizures/delirium tremens), and serotonin syndrome (agitation, clonus, fever, diaphoresis; PMID:31523132)!"
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check full vitals first (BP, HR, RR, SpO2, temp — rule out hypoxia, arrhythmia, fever), examine tremor, clonus/hyperreflexia (serotonin syndrome!), thyroid, cardiopulmonary exam, and suicide/crisis safety; limitation: panic attacks mimic cardiopulmonary emergencies — never assume pure anxiety on first acute presentation."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check full vitals first (BP, HR, RR, SpO2, temp — rule out hypoxia, arrhythmia, fever), examine tremor, clonus/hyperreflexia (serotonin syndrome!), thyroid, cardiopulmonary exam, and suicide/crisis safety; limitation: panic attacks mimic cardiopulmonary emergencies — never assume pure anxiety on first acute presentation."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Use validated GAD-7 (USPSTF 2023 PMID:37338872); order ECG, TSH, CBC, glucose, BMP (+/- troponin/D-dimer) when physiologic flags exist; explicit crisis split: imminent self-harm, chest pain/dyspnea, serotonin syndrome, or severe withdrawal -> 911/ED; non-imminent emotional crisis -> 988 Lifeline; audit caffeine, steroids, excess levothyroxine, beta-agonists, decongestants, stimulants, withdrawal, and serotonergic drugs/St. John's wort."
+          "dimension": "Workup & Medication Audit",
+          "why": "Use validated GAD-7 (USPSTF 2023 Anxiety Screening PMID:37338866); order ECG, TSH, CBC, glucose, BMP (+/- troponin/D-dimer) when physiologic flags exist; explicit crisis split: imminent self-harm, chest pain/dyspnea, serotonin syndrome, or severe withdrawal -> 911/ED; non-imminent emotional crisis -> 988 Lifeline; audit caffeine, steroids, excess levothyroxine, beta-agonists, decongestants, stimulants, withdrawal, and serotonergic drugs/St. John's wort."
         }
       ],
       "reason": "Bilingual English pair deepening sym.anxiety clinical reasoning chain.",
@@ -5758,7 +5758,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -5794,7 +5794,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -5830,7 +5830,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -5842,7 +5842,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 9: Mental Status & Behavior",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
+        "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage (https://pubmed.ncbi.nlm.nih.gov/37338872/)"
       ],
       "sources": [
         {
@@ -5859,7 +5859,7 @@
           "type": "guideline",
           "id": "USPSTF-AASM-SAMHSA",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37338872/",
-          "locator": "USPSTF Anxiety & Depression Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
+          "locator": "USPSTF Depression & Suicide Risk Screening 2023 (PMID:37338872), AASM CBT-I Guideline (PMID:33164741), Serotonin Syndrome Review (PMID:31523132) & 988 Lifeline/911 Crisis Triage"
         }
       ]
     },
@@ -5904,16 +5904,16 @@
           "why": "頭皮紅癢脫屑或疼痛、痤瘡多毛與月經異常、怕冷疲倦體重增加、面色萎黃頭暈、腰膝痠軟耳鳴"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "首分「非疤痕性脫髮」（雄性禿典型前額／頭頂變薄；休止期脫髮——重大疾病、手術、產後、極端減重或高壓後 2–4 個月瀰漫掉髮；圓禿——光滑圓形脫髮斑見驚嘆號髮；頭癬——鱗屑斷髮伴頸部淋巴結腫大，兒童常見！）與「疤痕性脫髮」（毛囊開口消失、頭皮紅斑膿皰灼痛——如扁平毛囊苔蘚、盤狀紅斑狼瘡，須儘速皮膚科切片治療防永久禿髮！）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "首分「非疤痕性脫髮」（雄性禿典型前額／頭頂變薄；休止期脫髮——重大疾病、手術、產後、極端減重或高壓後 2–4 個月瀰漫掉髮；圓禿——光滑圓形脫髮斑見驚嘆號髮；頭癬——鱗屑斷髮伴頸部淋巴結腫大，兒童常見！）與「疤痕性脫髮」（毛囊開口消失、頭皮紅斑膿皰灼痛——如扁平毛囊苔蘚、盤狀紅斑狼瘡，須儘速皮膚科切片治療防永久禿髮！）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "檢查頭皮有無紅斑、鱗屑、膿皰、毛囊開口消失（疤痕性警訊！）、脫髮分布圖形、眉毛外側稀疏（甲狀腺低下線索）與指甲點狀凹陷（圓禿），並做輕拉髮測試（hair pull test）；限制：肉眼不易確認早期疤痕性脫髮或深層黴菌，皮膚鏡（trichoscopy）與必要時切片為確診工具。"
+          "dimension": "理學檢查方向與限制",
+          "why": "檢查頭皮有無紅斑、鱗屑、膿皰、毛囊開口消失（疤痕性警訊！）、脫髮分布圖形、眉毛外側稀疏（甲狀腺低下線索）與指甲點狀凹陷（圓禿），並做輕拉髮測試（hair pull test）；限制：肉眼不易確認早期疤痕性脫髮或深層黴菌，皮膚鏡（trichoscopy）與必要時切片為確診工具。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "瀰漫性脫髮基礎檢驗：CBC／鐵蛋白、TSH，女性伴月經不調／多毛／痤瘡加驗游離睪固酮與 DHEA-S，蟲蝕狀脫髮加驗梅毒 RPR（二期梅毒經典表現！），疑頭癬做 KOH／真菌培養；用藥史必核對化療藥、warfarin／heparin、retinoids、valproate、鋰鹽、β-阻斷劑、雄激素補充與 GLP-1 藥物快速減重所致休止期脫髮。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "瀰漫性脫髮基礎檢驗：CBC／鐵蛋白、TSH，女性伴月經不調／多毛／痤瘡加驗游離睪固酮與 DHEA-S，蟲蝕狀脫髮加驗梅毒 RPR（二期梅毒經典表現！），疑頭癬做 KOH／真菌培養；用藥史必核對化療藥、warfarin／heparin、retinoids、valproate、鋰鹽、β-阻斷劑、雄激素補充與 GLP-1 藥物快速減重所致休止期脫髮。"
         }
       ],
       "reason": "Deepen sym.hair_loss clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -5977,16 +5977,16 @@
           "why": "Red, itchy, scaly or painful scalp; acne, excess facial hair and abnormal periods; cold intolerance, fatigue and weight gain; sallow complexion and dizziness; weak low back and knees with tinnitus"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Split non-scarring alopecia (androgenetic patterned thinning; telogen effluvium 2-4 mos after illness/delivery/stress/rapid weight loss; alopecia areata smooth circular patches; tinea capitis scale/broken hairs/adenopathy) from scarring/cicatricial alopecia (loss of follicular ostia, erythema, pustules, scalp pain — lichen planopilaris, discoid lupus -> URGENT dermatology referral to prevent permanent hair loss!)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Split non-scarring alopecia (androgenetic patterned thinning; telogen effluvium 2-4 mos after illness/delivery/stress/rapid weight loss; alopecia areata smooth circular patches; tinea capitis scale/broken hairs/adenopathy) from scarring/cicatricial alopecia (loss of follicular ostia, erythema, pustules, scalp pain — lichen planopilaris, discoid lupus -> URGENT dermatology referral to prevent permanent hair loss!)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Inspect scalp for erythema, scale, pustules, absent follicular ostia (scarring flag!), pattern distribution, lateral eyebrow loss (hypothyroidism), nail pitting (alopecia areata), and gentle hair-pull test; limitation: early scarring alopecia requires dermatology trichoscopy or biopsy."
+          "dimension": "Physical Exam & Limits",
+          "why": "Inspect scalp for erythema, scale, pustules, absent follicular ostia (scarring flag!), pattern distribution, lateral eyebrow loss (hypothyroidism), nail pitting (alopecia areata), and gentle hair-pull test; limitation: early scarring alopecia requires dermatology trichoscopy or biopsy."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Diffuse shedding labs: CBC/ferritin, TSH; add free testosterone/DHEA-S if hyperandrogenism, RPR for moth-eaten pattern (secondary syphilis!), KOH/fungal culture for scaly patches; audit chemotherapy, warfarin/heparin, retinoids, valproate, lithium, beta-blockers, and rapid weight loss on GLP-1 agonists."
+          "dimension": "Workup & Medication Audit",
+          "why": "Diffuse shedding labs: CBC/ferritin, TSH; add free testosterone/DHEA-S if hyperandrogenism, RPR for moth-eaten pattern (secondary syphilis!), KOH/fungal culture for scaly patches; audit chemotherapy, warfarin/heparin, retinoids, valproate, lithium, beta-blockers, and rapid weight loss on GLP-1 agonists."
         }
       ],
       "reason": "Bilingual English pair deepening sym.hair_loss clinical reasoning chain.",
@@ -6247,16 +6247,16 @@
           "why": "突然出現並迅速擴散與慢性反覆的處置不同；自行照護無效或惡化要就醫"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "優先排除四大致命皮疹急症：①「史蒂芬強生症候群／毒性表皮壞死溶解症（SJS/TEN）」——用藥數天至數週出現口腔／眼／生殖器黏膜潰爛、皮膚劇痛、暗紅靶狀斑或輕推起泡脫皮（Nikolsky 徵象）；②「DRESS 藥物疹」——發燒、臉部水腫、淋巴結腫與肝腎損傷（停藥後仍可進展！）；③「腦膜炎雙球菌血症／敗血症」——發燒伴壓之不褪色瘀點紫癜；④「壞死性筋膜炎」——劇痛遠超皮膚表徵！另手掌腳底皮疹須查二期梅毒、洛磯山斑點熱與腸病毒。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "優先排除四大致命皮疹急症：①「史蒂芬強生症候群／毒性表皮壞死溶解症（SJS/TEN）」——用藥數天至數週出現口腔／眼／生殖器黏膜潰爛、皮膚劇痛、暗紅靶狀斑或輕推起泡脫皮（Nikolsky 徵象）；②「DRESS 藥物疹」——發燒、臉部水腫、淋巴結腫與肝腎損傷（停藥後仍可進展！）；③「腦膜炎雙球菌血症／敗血症」——發燒伴壓之不褪色瘀點紫癜；④「壞死性筋膜炎」——劇痛遠超皮膚表徵！另手掌腳底皮疹須查二期梅毒、洛磯山斑點熱與腸病毒。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "測完整生命徵象（發燒、低血壓、心搏過速），必檢口腔／眼結膜／外生殖器黏膜（SJS/TEN 關鍵！）、玻片按壓測試是否褪色（區分紅斑與紫癜／瘀點）、分布是否呈單側皮節（帶狀皰疹——鼻尖水泡 Hutchinson 徵象高度警示眼部受累急診！）；限制：早期 SJS/TEN 或壞死性筋膜炎外觀可極似普通紅斑，皮膚劇痛或黏膜異常即應立刻急診。"
+          "dimension": "理學檢查方向與限制",
+          "why": "測完整生命徵象（發燒、低血壓、心搏過速），必檢口腔／眼結膜／外生殖器黏膜（SJS/TEN 關鍵！）、玻片按壓測試是否褪色（區分紅斑與紫癜／瘀點）、分布是否呈單側皮節（帶狀皰疹——鼻尖水泡 Hutchinson 徵象高度警示眼部受累急診！）；限制：早期 SJS/TEN 或壞死性筋膜炎外觀可極似普通紅斑，皮膚劇痛或黏膜異常即應立刻急診。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "紅旗皮疹立即急診（血培養、CBC 含嗜酸性球、CMP 肝腎功能、凝血與皮膚科會診）；非急症視型態由醫師評估 KOH 真菌鏡檢、皮膚切片、梅毒血清或自體免疫檢驗；用藥史務必精確回溯「過去 8 週內所有新藥、OTC 與草藥」——SJS/TEN 與 DRESS 經典高危藥物包括 lamotrigine、carbamazepine、phenytoin、allopurinol、磺胺類（TMP-SMX）、NSAIDs 與 β-內醯胺抗生素！"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "紅旗皮疹立即急診（血培養、CBC 含嗜酸性球、CMP 肝腎功能、凝血與皮膚科會診）；非急症視型態由醫師評估 KOH 真菌鏡檢、皮膚切片、梅毒血清或自體免疫檢驗；用藥史務必精確回溯「過去 8 週內所有新藥、OTC 與草藥」——SJS/TEN 與 DRESS 經典高危藥物包括 lamotrigine、carbamazepine、phenytoin、allopurinol、磺胺類（TMP-SMX）、NSAIDs 與 β-內醯胺抗生素！"
         }
       ],
       "reason": "Deepen sym.rash clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -6328,16 +6328,16 @@
           "why": "Sudden onset with rapid spread is handled differently from chronic recurrence; a rash that does not respond to home care or worsens needs a visit"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Rule out 4 lethal dermatologic emergencies FIRST: (1) SJS/TEN (mucosal erosions, severe skin pain, dusky targetoid lesions, blistering/Nikolsky sign after drugs), (2) DRESS (fever, facial edema, lymphadenopathy, visceral injury 2-6 wks post-drug), (3) meningococcemia/sepsis (fever + non-blanching petechiae/purpura), (4) necrotizing fasciitis (pain out of proportion)! Palms/soles rash screens secondary syphilis, RMSF, and coxsackie."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Rule out 4 lethal dermatologic emergencies FIRST: (1) SJS/TEN (mucosal erosions, severe skin pain, dusky targetoid lesions, blistering/Nikolsky sign after drugs), (2) DRESS (fever, facial edema, lymphadenopathy, visceral injury 2-6 wks post-drug), (3) meningococcemia/sepsis (fever + non-blanching petechiae/purpura), (4) necrotizing fasciitis (pain out of proportion)! Palms/soles rash screens secondary syphilis, RMSF, and coxsackie."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Check vitals; ALWAYS inspect oral/ocular/genital mucosa (SJS/TEN!), test blanching on diascopy (erythema vs non-blanching petechiae/purpura), and check dermatomal distribution (Hutchinson sign on nasal tip = ophthalmic zoster emergency!); limitation: early SJS/TEN and necrotizing fasciitis can look deceptively mild — severe skin pain or mucosal involvement mandates immediate ED."
+          "dimension": "Physical Exam & Limits",
+          "why": "Check vitals; ALWAYS inspect oral/ocular/genital mucosa (SJS/TEN!), test blanching on diascopy (erythema vs non-blanching petechiae/purpura), and check dermatomal distribution (Hutchinson sign on nasal tip = ophthalmic zoster emergency!); limitation: early SJS/TEN and necrotizing fasciitis can look deceptively mild — severe skin pain or mucosal involvement mandates immediate ED."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Red-flag rashes require immediate ED (blood cultures, CBC with eosinophils, CMP, coags, dermatology consult); map EVERY drug, OTC, and herb started within the prior 8 weeks — classic SJS/TEN & DRESS culprits include lamotrigine, carbamazepine, phenytoin, allopurinol, TMP-SMX, NSAIDs, and beta-lactams!"
+          "dimension": "Workup & Medication Audit",
+          "why": "Red-flag rashes require immediate ED (blood cultures, CBC with eosinophils, CMP, coags, dermatology consult); map EVERY drug, OTC, and herb started within the prior 8 weeks — classic SJS/TEN & DRESS culprits include lamotrigine, carbamazepine, phenytoin, allopurinol, TMP-SMX, NSAIDs, and beta-lactams!"
         }
       ],
       "reason": "Bilingual English pair deepening sym.rash clinical reasoning chain.",
@@ -6438,16 +6438,16 @@
           "why": "一兩次偶發與逐月遞減不同；逐月減少可能走向閉經，需要追蹤"
         },
         {
-          "angle": "支持與反對鑑別線索",
-          "question": "「任何育齡女性經量突減或僅微量點滴，第一件事必先驗孕」（排除著床出血或子宮外孕！）；若發生於子宮刮除術（D&C）、流產手術、剖腹產或嚴重子宮內膜炎後，高度指向子宮腔沾黏（Asherman 症候群）；伴月經稀發、痤瘡、多毛或體重增加支持多囊性卵巢症候群（PCOS）；伴低體重、過度運動或極度壓力支持下視丘性功能抑制（RED-S）；<40 歲併潮熱盜汗須查早發性卵巢功能不全（POI）。"
+          "dimension": "支持與反對鑑別線索",
+          "why": "「任何育齡女性經量突減或僅微量點滴，第一件事必先驗孕」（排除著床出血或子宮外孕！）；若發生於子宮刮除術（D&C）、流產手術、剖腹產或嚴重子宮內膜炎後，高度指向子宮腔沾黏（Asherman 症候群）；伴月經稀發、痤瘡、多毛或體重增加支持多囊性卵巢症候群（PCOS）；伴低體重、過度運動或極度壓力支持下視丘性功能抑制（RED-S）；<40 歲併潮熱盜汗須查早發性卵巢功能不全（POI）。"
         },
         {
-          "angle": "理學檢查方向與限制",
-          "question": "評估 BMI、體脂與營養狀況、甲狀腺觸診、皮膚痤瘡／男性型多毛／黑棘皮症（胰島素阻抗與 PCOS 線索）及有無泌乳（高催乳素血症）；限制：子宮腔沾黏或子宮頸狹窄無法由外部檢查發現，需婦科超音波／子宮腔鏡確認。"
+          "dimension": "理學檢查方向與限制",
+          "why": "評估 BMI、體脂與營養狀況、甲狀腺觸診、皮膚痤瘡／男性型多毛／黑棘皮症（胰島素阻抗與 PCOS 線索）及有無泌乳（高催乳素血症）；限制：子宮腔沾黏或子宮頸狹窄無法由外部檢查發現，需婦科超音波／子宮腔鏡確認。"
         },
         {
-          "angle": "檢驗與用藥史核對方向",
-          "question": "核心檢驗：尿液驗孕、TSH、催乳素（prolactin）、FSH／LH／雌二醇（評估 POI 或下視丘抑制），有高雄激素特徵加驗總與游離睪固酮、DHEA-S 與 17-OHP，疑 Asherman 轉介婦產科做鹽水灌注超音波或子宮腔鏡；用藥史必核對「荷爾蒙避孕法」（含黃體素 IUD 如 Mirena、植入劑、口服避孕藥常預期性使內膜變薄經量減少或無月經）、GnRH 促效劑、化療與抗精神病藥（升催乳素）。"
+          "dimension": "檢驗與用藥史核對方向",
+          "why": "核心檢驗：尿液驗孕、TSH、催乳素（prolactin）、FSH／LH／雌二醇（評估 POI 或下視丘抑制），有高雄激素特徵加驗總與游離睪固酮、DHEA-S 與 17-OHP，疑 Asherman 轉介婦產科做鹽水灌注超音波或子宮腔鏡；用藥史必核對「荷爾蒙避孕法」（含黃體素 IUD 如 Mirena、植入劑、口服避孕藥常預期性使內膜變薄經量減少或無月經）、GnRH 促效劑、化療與抗精神病藥（升催乳素）。"
         }
       ],
       "reason": "Deepen sym.scanty_menstruation clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -6466,7 +6466,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -6519,16 +6519,16 @@
           "why": "One or two light periods differ from a month-by-month decline; a steady decline may lead to amenorrhea and should be followed"
         },
         {
-          "angle": "Supporting & Opposing Clues",
-          "question": "Rule out pregnancy FIRST in any reproductive-age patient with suddenly lighter bleeding (implantation or ectopic!); markedly lighter menses after D&C, cesarean, or endometritis flags Asherman intrauterine adhesions; oligomenorrhea + acne/hirsutism favors PCOS; low BMI/overexercise/stress favors hypothalamic suppression (RED-S); age <40y + hot flashes screens premature ovarian insufficiency (POI)."
+          "dimension": "Supporting & Opposing Clues",
+          "why": "Rule out pregnancy FIRST in any reproductive-age patient with suddenly lighter bleeding (implantation or ectopic!); markedly lighter menses after D&C, cesarean, or endometritis flags Asherman intrauterine adhesions; oligomenorrhea + acne/hirsutism favors PCOS; low BMI/overexercise/stress favors hypothalamic suppression (RED-S); age <40y + hot flashes screens premature ovarian insufficiency (POI)."
         },
         {
-          "angle": "Physical Exam & Limits",
-          "question": "Assess BMI/nutritional status, thyroid, acne/hirsutism/acanthosis nigricans (PCOS/insulin resistance), and galactorrhea; limitation: Asherman adhesions and cervical stenosis cannot be detected externally and require pelvic ultrasound/hysteroscopy."
+          "dimension": "Physical Exam & Limits",
+          "why": "Assess BMI/nutritional status, thyroid, acne/hirsutism/acanthosis nigricans (PCOS/insulin resistance), and galactorrhea; limitation: Asherman adhesions and cervical stenosis cannot be detected externally and require pelvic ultrasound/hysteroscopy."
         },
         {
-          "angle": "Workup & Medication Audit",
-          "question": "Core labs: urine pregnancy test, TSH, prolactin, FSH/LH/estradiol (+/- total/free testosterone, DHEA-S if hyperandrogenism), and hysteroscopy/SIS if Asherman suspected; audit hormonal contraception (progestin IUD/implant/OCPs commonly cause expected light or absent menses), GnRH agonists, chemotherapy, and prolactin-raising antipsychotics."
+          "dimension": "Workup & Medication Audit",
+          "why": "Core labs: urine pregnancy test, TSH, prolactin, FSH/LH/estradiol (+/- total/free testosterone, DHEA-S if hyperandrogenism), and hysteroscopy/SIS if Asherman suspected; audit hormonal contraception (progestin IUD/implant/OCPs commonly cause expected light or absent menses), GnRH agonists, chemotherapy, and prolactin-raising antipsychotics."
         }
       ],
       "reason": "Bilingual English pair deepening sym.scanty_menstruation clinical reasoning chain.",
@@ -6547,7 +6547,7 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     },
@@ -6559,7 +6559,7 @@
       "value": [
         "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.), Ch. 21-22: Breast, Axillae & Female Genitalia",
         "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
+        "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752) (https://pubmed.ncbi.nlm.nih.gov/34292926/)"
       ],
       "sources": [
         {
@@ -6576,9 +6576,21 @@
           "type": "guideline",
           "id": "ACOG-CDC-TMS-GYN",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34292926/",
-          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252751)"
+          "locator": "CDC STI Treatment Guidelines 2021 (PMID:34292926), ACOG PALM-COEIN / Dysmenorrhea Guidance & TMS 2023 Menopause Statement (PMID:37252752)"
         }
       ]
     }
-  ]
+  ],
+  "lifted_from": {
+    "branch": "antigravity/p18-symptom-differential-chains-batch6-20261221",
+    "head_sha": "f4df9b44",
+    "by": "claude",
+    "date": "2026-12-22",
+    "changes": {
+      "inquiry_keys": 156,
+      "evidence_to_unknown": 0,
+      "pmid_fixed_items": 67
+    },
+    "note": "只轉形狀與已核對的 PMID;醫學內容一字未改,未核准。"
+  }
 }
