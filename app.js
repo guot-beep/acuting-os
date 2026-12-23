@@ -5817,27 +5817,39 @@ function moxaProhibited(point) {
   return /^(不宜運用灸法|禁灸|不可灸|不宜灸)/.test(String(point.moxaZh || "").trim());
 }
 
-/* 頂端的「艾灸」格。禁灸穴的小字不可以寫「依體質與病勢判斷」—— 那會把不宜說成看情況。 */
+/* 頂端的「艾灸」格。不宜灸、來源沒說的穴,小字不可以寫「依體質與病勢判斷」—— 那會把它們說成看情況就能灸。 */
 function moxaHeroFact(point) {
   const english = contentMode === "english";
-  const prohibited = moxaProhibited(point);
   const text = point.moxibustion || inferMoxaText(point);
-  const detail = english
-    ? (prohibited ? "See the moxibustion section below" : "Based on presentation and contraindications")
-    : (withholdDepth(point, point.cautions) || (prohibited ? "見下方艾灸說明" : "依體質與病勢判斷"));
-  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, detail);
+  const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
+    : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
+    : ["依體質與病勢判斷", "Based on presentation and contraindications"];
+  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? en : withholdDepth(point, point.cautions) || zh);
 }
 
+/* 頂端格只准照這張卡自己的文字寫。
+ * 修 bug(2026-12-23,安全,Ting 核准):最後一行原本是「依證溫灸或溫針」/「As indicated / Warm moxibustion」,
+ * 一句灸法都沒寫的卡(董氏穴、頭皮針為主)全都印成可灸 —— 那是程式的預設值,沒有來源。
+ * 董氏穴的來源檔有 moxa_zh,但 277 張只有 10 句、按部位整批套(背部穴也寫「手掌微血管豐富」),不是逐穴來源,不可拿來填這一格。 */
 function inferMoxaText(point) {
-  if (moxaProhibited(point)) return "不宜灸";
-  if (point.moxaZh && point.moxaZh.length > 5) return "可施灸 (詳見內文步驟)";
+  const moxa = String(point.moxaZh || "").trim();
+  if (moxaProhibited(point) || /明列禁灸/.test(moxa)) return "不宜灸";
+  // 奇穴的艾灸欄是查證紀錄,不是步驟:「來源均未說明艾灸」不能因為字數夠長就算可灸。有任何一個來源明寫可灸的照舊。
+  const silent = /未說明(?:艾灸|灸法)|未提供[^。；，]*灸法/.test(moxa)
+    && !/(?:[：:記載寫列稱明]『?(?:可灸|艾灸|灸\s*\d))|可配合艾灸/.test(moxa.replace(/未說明(?:艾灸|灸法)/g, ""));
+  if (silent) return "來源未載明";
+  if (moxa.length > 5) return "可施灸 (詳見內文步驟)";
   const caution = `${point.cautions || ""} ${point.techniqueNotes || ""}`;
   if (/禁灸|不宜灸|moxa contraindicated/i.test(caution)) return "不建議";
   if (/艾灸|moxa/i.test(caution)) return "依證適用";
-  return contentMode === "english" ? "As indicated / Warm moxibustion" : "依證溫灸或溫針";
+  // 只認說「這一穴」的句型;灸別的穴(「並艾灸後背心肺區」)不算。
+  const own = `${caution} ${point.needling || ""} ${point.explanationZh || ""}`;
+  if (/可灸|灸\s*\d|灸療[一二三四五六七八九十]|針上灸/.test(own)) return contentMode === "english" ? "As indicated / Warm moxibustion" : "依證溫灸或溫針";
+  return "來源未載明";
 }
 
 function moxaTextEn(text) {
+  if (/來源未載明/.test(text)) return "Not stated in source";
   if (/不建議|不宜|禁|contra/i.test(text)) return "Not recommended";
   if (/適用|moxa|施灸|依證/i.test(text)) return "As indicated";
   return "As indicated / Warm moxibustion";
