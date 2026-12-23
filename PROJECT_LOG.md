@@ -1,3 +1,11 @@
+# 2026-12-22 — Codex · 藥櫃搜尋與補登用量
+
+- 分支 codex/inventory-usage-release，基準 e0379699。只改藥櫃 UI 與交接。
+- 虛構品項篩掉後舊操作 1 → 0。補登 12/11 改用途後仍為 12/11，乙方 200 → 195 g，甲方 180 → 180 g。
+- validate-herb-inventory 130 PASS，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
+- build-data、build-site 與 validate-content-junk exit 0。既有方劑參考量提醒保留。正式庫存寫入 0。
+- 發布後用虛構帳本回讀，操作與驗證見 [團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-22-藥櫃搜尋與補登用量codex)。
+
 # 2026-12-21 — P12 標的原子化、考綱標記第二期、學習層編輯往返、審核佇列重建(Claude)
 
 Ting 工作單「大型整合續工」;P12 甲方案由她核准(架構核准不等於醫學內容核准)。正式庫醫學內容 0 筆變動。現況與接手看 `docs/AI_TEAM_HANDOFF.md`。

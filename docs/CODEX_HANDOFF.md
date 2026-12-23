@@ -1,3 +1,9 @@
+## 2026-12-22 — Inventory usage
+
+```json
+{"branch":"codex/inventory-usage-release","main_base":"e0379699","handoff":"docs/AI_TEAM_HANDOFF.md#2026-12-22-藥櫃搜尋與補登用量codex","production_data_writes":0}
+```
+
 ## 2026-12-15 — Pharmacology cards and self-test
 
 ```json
