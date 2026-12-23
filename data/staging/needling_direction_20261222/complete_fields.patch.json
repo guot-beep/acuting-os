@@ -1,0 +1,176 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "needling_direction_20261222",
+  "batch": "complete_fields",
+  "branch": "claude/c7-ingest-safety-20261223",
+  "base_main_sha": "8396f9d1",
+  "status": "REVIEW_ONLY",
+  "scope": "en_direction_5 只改英文刺法,同一張卡其他欄位還寫舊深度。這份補齊 SI14、GB22、GB23 的其餘欄位;SP21 只補中文對照行,其餘欄位在 point_safety_20261222/depth15。幾份要一起核准、一起入庫。CV16 只有英文刺法要改。SOL 尚未裁決。",
+  "items": [
+    {
+      "item_id": "needling_direction_20261222.complete_fields.SI14.needling",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "needling",
+      "expect": "斜刺0.5-0.8寸",
+      "value": "斜刺0.3-0.7寸",
+      "reason": "同一張卡的這一欄仍寫 0.5-0.8,課件是 0.3-0.7",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.139 S.I. 14: \"Obliquely 0.3 - 0.7 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.complete_fields.SI14.acumethod_zh",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "acumethod_zh",
+      "expect": "斜刺0.5-0.8寸\n【eLotus/AD 對照】第 1 胸椎棘突下旁開 3 寸，斜刺 0.5-0.8 寸。",
+      "value": "斜刺0.3-0.7寸",
+      "reason": "中文欄同時寫課件的 0.3-0.7 與另一來源的 0.5-0.8;只改英文會讓守門放行、兩個深度一起印。拿掉與課件不合的對照行(原文留在 expect 與稽核檔)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.139 S.I. 14: \"Obliquely 0.3 - 0.7 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.complete_fields.SI14.cautions_en",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun lateral to T1 spinous process; oblique 0.5-0.8 cun."
+      ],
+      "value": [
+        "3 cun lateral to T1 spinous process; oblique 0.3-0.7 cun."
+      ],
+      "reason": "同一張卡的這一欄仍寫 0.5-0.8,課件是 0.3-0.7",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.139 S.I. 14: \"Obliquely 0.3 - 0.7 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.complete_fields.GB22.acumethod_zh",
+      "op": "correct",
+      "record_id": "GB22",
+      "field": "acumethod_zh",
+      "expect": "斜刺0.3～0.5寸\n【eLotus/AD 對照】第 4 肋間隙腋中線上，斜刺或平刺 0.5-0.8 寸。",
+      "value": "斜刺0.3～0.5寸",
+      "reason": "中文欄同時寫課件的 0.3-0.5 與另一來源的 0.5-0.8;只改英文會讓守門放行、兩個深度一起印。拿掉與課件不合的對照行(原文留在 expect 與稽核檔)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/11 GALLBLADDER CHANNEL OF FOOT SHAO YANG.md",
+          "locator": "mid-axillary line, 4th intercostal space: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.281 GB 22: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.complete_fields.GB22.cautions_en",
+      "op": "correct",
+      "record_id": "GB22",
+      "field": "cautions_en",
+      "expect": [
+        "4th intercostal space on mid-axillary line; oblique/transverse 0.5-0.8 cun."
+      ],
+      "value": [
+        "4th intercostal space on mid-axillary line; oblique/transverse 0.3-0.5 cun."
+      ],
+      "reason": "同一張卡的這一欄仍寫 0.5-0.8,課件是 0.3-0.5",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/11 GALLBLADDER CHANNEL OF FOOT SHAO YANG.md",
+          "locator": "mid-axillary line, 4th intercostal space: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.281 GB 22: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.complete_fields.GB23.acumethod_zh",
+      "op": "correct",
+      "record_id": "GB23",
+      "field": "acumethod_zh",
+      "expect": "斜刺0.3～0.5寸\n【eLotus/AD 對照】GB22 前 1 寸，斜刺或平刺 0.5-0.8 寸。",
+      "value": "斜刺0.3～0.5寸",
+      "reason": "中文欄同時寫課件的 0.3-0.5 與另一來源的 0.5-0.8;只改英文會讓守門放行、兩個深度一起印。拿掉與課件不合的對照行(原文留在 expect 與稽核檔)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/11 GALLBLADDER CHANNEL OF FOOT SHAO YANG.md",
+          "locator": "1 cun anterior to GB 22: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.281 GB 23: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.complete_fields.GB23.cautions_en",
+      "op": "correct",
+      "record_id": "GB23",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun anterior to GB22; oblique/transverse 0.5-0.8 cun."
+      ],
+      "value": [
+        "1 cun anterior to GB22; oblique/transverse 0.3-0.5 cun."
+      ],
+      "reason": "同一張卡的這一欄仍寫 0.5-0.8,課件是 0.3-0.5",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/11 GALLBLADDER CHANNEL OF FOOT SHAO YANG.md",
+          "locator": "1 cun anterior to GB 22: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.281 GB 23: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.complete_fields.SP21.acumethod_zh",
+      "op": "correct",
+      "record_id": "SP21",
+      "field": "acumethod_zh",
+      "expect": "沿肋間隙橫刺0.3～0.5寸。不可深刺\n【eLotus/AD 對照】腋中線上第 6 肋間隙，斜刺 0.5-0.8 寸。",
+      "value": "沿肋間隙橫刺0.3～0.5寸。不可深刺",
+      "reason": "中文欄同時寫課件的 0.3-0.5 與另一來源的 0.5-0.8;拿掉與課件不合的對照行(原文留在 expect 與稽核檔)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/4 SPLEEN CHANNEL OF FOOT TAI YIN.md",
+          "locator": "middle axillary line, 6th intercostal space: \"Obliquely 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "Sp 21 Dabao: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    }
+  ]
+}

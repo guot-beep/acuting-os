@@ -10,25 +10,26 @@
     "gate.ready/needs_approval/blocked 是 check 輸出的逐條統計(數行首標記,不是解析數字 —— 用正則抓數字會抓到 package 編號)。blocked 不修掉不能收;needs_approval 要對應 data/ingest/approvals/ 的逐條核准。",
     "depends_on 表示要先套別包才解得開;superseded_patches 是被別包取代、不該再套的 patch(兩份都套會撞重複定義)。",
     "2026-12-21 架構審查:狀態值只能用 policy 第 2 條那六個詞 —— 本次一度自創 reviewed_conditional,被 CI 的 `knowledge-ingest.js queue --check` 擋下。「機械層過、契約層未決」一律記 partial,細節寫 architecture_review_note 與 architecture_review_doc。",
-    "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。"
+    "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。",
+    "2026-12-23:gate、totals 由 build-review-ledger.js 算,不手填。supersedes_fields = 這一包取代其他包同名欄位(record::field),舊條目自動標已取代;兩包搶同一欄又沒寫誰取代誰,會列在 review_ledger.json 的 collisions。"
   ],
   "updated_at": "2026-12-22",
   "main_sha": "506f49dc",
   "totals": {
-    "packages": 39,
-    "with_contract_patch": 21,
+    "packages": 40,
+    "with_contract_patch": 22,
     "superseded": 7,
     "legacy_or_research": 11,
-    "items": 3586,
+    "items": 3656,
     "ready": 0,
-    "needs_approval": 3346,
+    "needs_approval": 3410,
     "blocked": 228,
-    "superseded_items": 12,
+    "superseded_items": 18,
     "already_applied": 0,
     "awaiting": {
-      "ting": 973,
-      "sol": 1481,
-      "clinical_safety": 1481
+      "ting": 1037,
+      "sol": 1543,
+      "clinical_safety": 1543
     },
     "no_sol_or_ting_gate": 1439,
     "returned_by_reason": {
@@ -42,7 +43,7 @@
       "antigravity": 228
     },
     "sol_by_tier": {
-      "1": 70,
+      "1": 132,
       "2": 245,
       "3": 635,
       "4": 531
@@ -861,16 +862,16 @@
           }
         ],
         "ready": 0,
-        "needs_approval": 86,
+        "needs_approval": 82,
         "blocked": 26,
         "awaiting": {
-          "architecture": 86,
-          "ting": 40,
-          "sol": 61,
-          "clinical_safety": 61
+          "architecture": 82,
+          "ting": 36,
+          "sol": 57,
+          "clinical_safety": 57
         },
         "no_sol_or_ting_gate": 25,
-        "superseded": 3,
+        "superseded": 7,
         "returned_reasons": {
           "internal_note_in_content": 26
         }
@@ -919,16 +920,16 @@
           }
         ],
         "ready": 0,
-        "needs_approval": 117,
+        "needs_approval": 115,
         "blocked": 15,
         "awaiting": {
-          "architecture": 117,
-          "ting": 47,
-          "sol": 87,
-          "clinical_safety": 87
+          "architecture": 115,
+          "ting": 45,
+          "sol": 85,
+          "clinical_safety": 85
         },
         "no_sol_or_ting_gate": 30,
-        "superseded": 1,
+        "superseded": 3,
         "returned_reasons": {
           "internal_note_in_content": 15
         }
@@ -1627,6 +1628,8 @@
       "architecture_review_note": "2026-12-22:線上英文卡寫可直刺,中文卡與課件都不是。5 條都附課件原文位置。",
       "integration_readiness": "not_ready",
       "blockers": [
+        "要跟 complete_fields、point_safety_20261222/depth15(SP21)一起核准、一起入庫:只套 en_direction_5,守門會放行,SP21、GB22、GB23 會同時印出兩個深度",
+        "SI14 中文 needling 也寫 0.5–0.8,課件 0.3–0.7,要 SOL 選哪個來源",
         "SOL 裁決與 Ting 核准"
       ],
       "integration_commits": [],
@@ -1638,24 +1641,31 @@
       "touches_outside_staging": true,
       "gate": {
         "patch_files": [
-          "en_direction_5.patch.json"
+          "en_direction_5.patch.json",
+          "complete_fields.patch.json"
         ],
         "patch_refs": [
           {
             "file": "en_direction_5.patch.json",
-            "ref": "claude/review-queue-20261222@4f87487f",
+            "ref": "this_branch",
             "path": "data/staging/needling_direction_20261222/en_direction_5.patch.json",
             "sha256": "5493f4cfe080153a"
+          },
+          {
+            "file": "complete_fields.patch.json",
+            "ref": "this_branch",
+            "path": "data/staging/needling_direction_20261222/complete_fields.patch.json",
+            "sha256": "58c5e4a9caf0f293"
           }
         ],
         "ready": 0,
-        "needs_approval": 5,
+        "needs_approval": 13,
         "blocked": 0,
         "awaiting": {
-          "architecture": 5,
-          "ting": 5,
-          "sol": 5,
-          "clinical_safety": 5
+          "architecture": 13,
+          "ting": 13,
+          "sol": 13,
+          "clinical_safety": 13
         },
         "no_sol_or_ting_gate": 0,
         "superseded": 0,
@@ -1680,7 +1690,47 @@
       "base_main_sha": "fa9e4970",
       "staging_dir": "data/staging/point_safety_20261222",
       "declared_status": "REVIEW_ONLY",
-      "note": "取代 package17 裡 LR14、ST12 的 needling/acumethod/cautions 同名條目;那幾條的 ST12「斜刺 0.2～0.3 寸或改指壓」以 CNT 手冊為據但未核到原頁,留給 SOL 決定。"
+      "note": "取代 package17 裡 LR14、ST12 的 needling/acumethod/cautions 同名條目;那幾條的 ST12「斜刺 0.2～0.3 寸或改指壓」以 CNT 手冊為據但未核到原頁,留給 SOL 決定。",
+      "gate": {
+        "patch_files": [
+          "lr14_st12.patch.json",
+          "depth15.patch.json"
+        ],
+        "patch_refs": [
+          {
+            "file": "lr14_st12.patch.json",
+            "ref": "this_branch",
+            "path": "data/staging/point_safety_20261222/lr14_st12.patch.json",
+            "sha256": "fa2ff96e4c2153ff"
+          },
+          {
+            "file": "depth15.patch.json",
+            "ref": "this_branch",
+            "path": "data/staging/point_safety_20261222/depth15.patch.json",
+            "sha256": "43a3aa024ba7a231"
+          }
+        ],
+        "ready": 0,
+        "needs_approval": 62,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 62,
+          "ting": 62,
+          "sol": 60,
+          "clinical_safety": 60
+        },
+        "no_sol_or_ting_gate": 0,
+        "superseded": 0,
+        "returned_reasons": {}
+      },
+      "supersedes_fields": [
+        "LR14::needling",
+        "LR14::acumethod_zh",
+        "ST12::needling",
+        "ST12::acumethod_zh",
+        "ST12::acumethod_en",
+        "ST12::cautions"
+      ]
     }
   ]
 }

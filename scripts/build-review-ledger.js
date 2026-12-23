@@ -62,7 +62,7 @@ function safetySentences(v) {
 const signalRows = (l) => l.map((s) => [s.field, s.kind, s.index === null || s.index === undefined ? "" : `#${s.index}`, s.side || `${(s.zh || []).join("/")} ↔ ${(s.en || []).join("/")}`].filter(Boolean).join(" "));
 
 function resolvePatch(p, file) {
-  const tracked = git(["ls-files", "data/staging"]).split("\n").find((x) => x.includes("queue_lift") && x.endsWith("/" + file));
+  const tracked = git(["ls-files", "data/staging"]).split("\n").find((x) => x.endsWith("/" + file) && (x.includes("queue_lift") || (p.staging_dir && x.startsWith(p.staging_dir + "/"))));
   if (tracked) return { ref: "this_branch", path: tracked, text: fs.readFileSync(path.join(ROOT, tracked), "utf8") };
   for (const ref of [`origin/${p.branch}`, "origin/claude/p12-atomic-staging-20261221"]) {
     let hit; try { hit = git(["ls-tree", "-r", "--name-only", ref, "--", "data/staging"]).split("\n").filter((x) => x.endsWith("/" + file)); } catch { continue; }
@@ -83,6 +83,7 @@ function build() {
     const r = resolvePatch(p, file);
     patches.push({ p, file, ...r, patch: JSON.parse(r.text), sha256: crypto.createHash("sha256").update(r.text).digest("hex").slice(0, 16) });
   }
+  const replacedBy = new Map(q.packages.flatMap((p) => (p.supersedes_fields || []).map((k) => [k, p.package_id])));
   const adds = patches.filter((x) => x.patch.items.some((i) => i.op === "add_record"));
   const items = [], sol = new Map(), p18 = [];
   for (const x of patches) {
@@ -96,7 +97,9 @@ function build() {
       const r = ev.results[i], key = `${it.record_id}::${String(it.field).split(/[.[]/)[0]}`;
       if (/_held\.patch\.json$/.test(x.file)) { r.status = "blocked"; r.reasons = ["held_by_package: 研究包列為不可收(標籤成分對不上),要換標籤重交"]; }
       const row = { package_id: x.p.package_id, item_id: it.item_id, record_id: it.record_id, field: it.field || null, op: it.op, content_sha: r.content_sha || KI.contentSha(it), state: r.status };
-      if (r.status === "blocked") {
+      const newer = it.op !== "source_update" && replacedBy.get(`${it.record_id}::${it.field}`);
+      if (newer && newer !== x.p.package_id) { row.state = "superseded"; row.reason = "replaced_by:" + newer; row.owner = "none"; }
+      else if (r.status === "blocked") {
         const why = primaryReason(r.reasons);
         // 同一欄已經由較新的核准包寫進庫:舊 patch 作廢,不是退件
         if (applied.has(key) && /^(conflict|not_empty|shrinks|drops_items|expect_missing)$/.test(why.code)) { row.state = "superseded"; row.reason = "newer_approved_value_on_main"; row.owner = "none"; }
@@ -149,6 +152,7 @@ const oneLine = (o, key) => { const { [key]: rows, ...head } = o; return JSON.st
 function check() {
   const errs = [], J = (f) => JSON.parse(fs.readFileSync(F(f), "utf8")), q = J("review_queue.json"), led = J("review_ledger.json"), ord = J("sol_review_order.json"), p18 = J("p18_safety_queue.json");
   if (!led.items.length) errs.push("帳本 0 筆");
+  for (const c of led.collisions) errs.push(`兩包搶同一欄,沒寫誰取代誰: ${c.field} ← ${c.packages.join("、")}`);
   const ids = new Set(), live = new Map(), n = (f) => led.items.filter(f).length;
   for (const r of led.items) {
     if (ids.has(r.item_id)) errs.push(`item_id 重複: ${r.item_id}`); ids.add(r.item_id); live.set(r.item_id, r);
