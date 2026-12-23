@@ -6046,7 +6046,11 @@ function combinePointsSection(point) {
 function classicalRefsSection(point) {
   if (!point.classicalRefs || !point.classicalRefs.length) return "";
   const title = contentMode === "english" ? "Classical Literature References" : "📜 古籍經典引用";
-  const text = point.classicalRefs.map(r => `《${r.source_zh}》：${r.excerpt_zh}`).join("\n\n");
+  // 有些引文寫的是古代刺法(LU1「針三分」):引文照錄,但要當場標明不是操作指引(SOL 2026-12-21)。
+  const text = point.classicalRefs.map(r => {
+    const note = contentMode === "english" ? (r.note_en || r.note_zh) : r.note_zh;
+    return `《${r.source_zh}》：${r.excerpt_zh}${note ? `\n⚠️ ${note}` : ""}`;
+  }).join("\n\n");
   return studySection(title, text, "book");
 }
 

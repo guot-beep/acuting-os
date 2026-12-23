@@ -329,5 +329,16 @@ t("審核佇列格式:狀態詞彙、integrated 要有 commit、ready 不能有 
   assert.strictEqual(KI.checkQueue(bad).length, 2);
 });
 
+t("最外層是陣列的檔(361.json)寫回時不整檔重排", () => {
+  const root = fixtureRoot(); fs.mkdirSync(path.join(root, "data/acupoints"), { recursive: true });
+  const f = path.join(root, "data/acupoints/361.json");
+  const recs = [{ code: "GB21", nameZh: "肩井", cautions: "舊" }, { code: "LU1", nameZh: "中府" }];
+  fs.writeFileSync(f, JSON.stringify(recs, null, 2) + "\n");
+  const store = new KI.Store(root); const file = store.load("data/acupoints/361.json");
+  file.json[0].cautions = "新"; file.dirty = true; store.write();
+  recs[0].cautions = "新";
+  assert.strictEqual(fs.readFileSync(f, "utf8"), JSON.stringify(recs, null, 2) + "\n");
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
