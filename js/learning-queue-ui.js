@@ -113,6 +113,32 @@
     </article>`;
   }
 
+  // Private queue only. Never display learning text against an uncertain case.
+  function learningAudit() {
+    const api = window.AcuTingCaseLearning;
+    const unavailable = `<p class="lq-msg is-error" role="status">${tr("暫時無法核對學習項目。","Learning review unavailable.")}</p>`;
+    if (!api?.readDoc || !api.audit || typeof clinicalCases === "undefined" || !Array.isArray(clinicalCases)) return unavailable;
+    try {
+      const {doc, error} = api.readDoc();
+      if (!doc || error) return unavailable;
+      const {orphans, mismatched, invalidItems} = api.audit(doc, cases());
+      if (!orphans.length && !mismatched.length && !invalidItems.length) return "";
+      const group = (title, items, describe) => items.length ? `<h4>${title} · ${items.length}</h4>
+        <ul>${items.map(item => `<li><code>${esc(item.soapId)}</code> · ${esc(describe(item))}</li>`).join("")}</ul>` : "";
+      const mismatch = r => [
+        r.stored.caseId !== r.actual.caseId && tr("病例不符","Case mismatch"),
+        r.stored.visitDate !== r.actual.visitDate && tr("學習層 ","Learning ") + r.stored.visitDate + " / SOAP " + r.actual.visitDate
+      ].filter(Boolean).join(" · ");
+      return `<details class="lq-audit"><summary>${tr("學習項目需核對 · Review learning links","Review learning links")}</summary>
+        <p>${tr("原項目仍保留。請在原交接檔核對就診識別碼和日期。此處僅列出差異，不會重新配對或刪除。",
+          "Check visit IDs and dates in the original handoff. No items have been reassigned or deleted.")}</p>
+        ${group(tr("找不到唯一就診 · Missing or duplicate visit","Missing or duplicate visit"), orphans, r => r.visitDate + " · " + r.items + tr(" 項"," item(s)"))}
+        ${group(tr("病例或日期不符 · Case or date mismatch","Case or date mismatch"), mismatched, mismatch)}
+        ${group(tr("項目格式需核對 · Invalid item","Invalid item"), invalidItems, r => r.id || tr("缺少項目編號","Missing item ID"))}
+      </details>`;
+    } catch (_) { return unavailable; }
+  }
+
   function render() {
     const el = root();
     if (!el) return;
@@ -123,6 +149,7 @@
     const countOf = (t) => all.filter(t.test).filter((g) => !kindFilter || g.kind === kindFilter).length;
     el.innerHTML = `
       <p class="data-pill">${tr("問 preceptor · 回頭看的就診 · 知識缺口","Preceptor questions · Visits to review · Knowledge gaps")}</p>
+      ${learningAudit()}
       <div class="lq-bar">
         <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(tr(t.zh,t.en))} <b>${countOf(t)}</b></button>`).join("")}</div>
         <div class="lq-kinds">${[["", "全部來源","All sources"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh,v.en])].map(([k, zh,en]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(tr(zh,en))}${k ? ` <small>${s.byKind[k] || 0} ${tr("待處理","open")}</small>` : ""}</button>`).join("")}</div>
