@@ -42,6 +42,29 @@ async page => {
     await routeTo("cases");
     const caseLabel = await p.locator("#caseSearch").getAttribute("aria-label");
     if (caseLabel !== "Search cases") throw Error("Case search label");
-    return {checks:9,selected:before};
+    const state=await p.evaluate(()=>{
+      // Exercise the same display with an unavailable store, a loaded empty list and a synthetic case.
+      const snapshot=()=>{
+        renderClinicalCases();
+        renderHomeQuickGrid();
+        return [caseResultCount.innerText,caseList.innerText,document.querySelector('.home-library-link[href="#ws/cases"] span')?.firstChild.textContent.trim()];
+      };
+      const blocked=snapshot();
+      if(!window.__acutingBootIntegrityError) throw Error("Expected blocked static backend");
+      window.__acutingBootIntegrityError=null;
+      const empty=snapshot();
+      clinicalCases=[normalizeClinicalCase({id:"synthetic-case",patientCode:"FX-TEST-01",caseTitle:"Synthetic case",soapNotes:[]})];
+      const loaded=snapshot();
+      return {blocked:blocked[0],empty:empty[0],loaded:loaded[0],tiles:[blocked[2],empty[2],loaded[2]]};
+    });
+    if(!state.blocked.includes("unavailable") || !state.empty.includes("0 cases") || !state.loaded.includes("1 case") || state.tiles.join(",")!=="—,0,1")throw Error(JSON.stringify(state));
+    for (const [route,selector] of [["acu","#cards h3"],["channels","#channelsQuickLauncher"],["quality","#knowledgeLineMatrix"],["pharm","#pharmFilter"],["patients","#patientSearch"],["cases","#patientSystem"],["sources","#sourceRegistry .mini-heading"]]) {
+      await routeTo(route);
+      await mode("bilingual");
+      await mode("english");
+      const labels=await p.locator(selector).evaluateAll(list=>list.map(n=>[n.innerText,n.placeholder,n.getAttribute("aria-label")].join(" ")));
+      if(!labels.length||han.test(labels.join(""))) throw Error("Untranslated "+selector+" "+labels.filter(s=>han.test(s)).length);
+    }
+    return {checks:17,selected:before,state};
   } finally { await p.close(); }
 }

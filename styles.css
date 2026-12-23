@@ -1419,8 +1419,17 @@ footer {
 
 .directory-main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   min-width: 0;
+}
+
+@media (max-width: 600px) {
+  #acupointDirectory :is(.acupoint-browser, .cards, .card) {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  #acupointDirectory .card-head > div { min-width: 0; }
 }
 
 .map-panel,

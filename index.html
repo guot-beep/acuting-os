@@ -148,26 +148,26 @@
         <div id="auditFileStrip" class="k-records"></div>
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Build Progress · 數據報告</p>
-            <h2>製作進度與品質報告 / Build Progress Report</h2>
-            <p>本頁所有數字<strong>由目前載入的知識庫即時計算</strong>——不是手寫宣稱。「有卡」不等於「有內容」,「有內容」不等於「已驗證」;下表誠實區分三者。</p>
+            <p class="eyebrow" data-mode-text data-bilingual="Build Progress · 數據報告" data-english="Build Progress">Build Progress · 數據報告</p>
+            <h2 data-mode-text data-bilingual="製作進度與品質報告 / Build Progress Report" data-english="Build Progress Report">製作進度與品質報告 / Build Progress Report</h2>
+            <p data-mode-text data-bilingual="本頁所有數字由目前載入的知識庫即時計算。分別列出卡片數、內容覆蓋與驗證狀態。" data-english="Counts reflect the loaded knowledge base. Card count, content coverage and verification are measured separately.">本頁所有數字<strong>由目前載入的知識庫即時計算</strong>——不是手寫宣稱。「有卡」不等於「有內容」,「有內容」不等於「已驗證」;下表誠實區分三者。</p>
           </div>
           <span class="data-pill" id="auditGeneratedOn">audit</span>
         </div>
         <div class="mini-heading">
-          <strong>全知識線覆蓋 / Knowledge lines(即時計算)</strong>
-          <span>記錄數 = 現在 bundle 裡真的有;有內容 = 關鍵欄位非空;狀態欄寫的是誠實現況。</span>
+          <strong data-mode-text data-bilingual="全知識線覆蓋 / Knowledge lines(即時計算)" data-english="Knowledge coverage · Live counts">全知識線覆蓋 / Knowledge lines(即時計算)</strong>
+          <span data-mode-text data-bilingual="記錄數 = 現在 bundle 裡真的有;有內容 = 關鍵欄位非空;狀態欄寫的是誠實現況。" data-english="Records count loaded cards. Coverage counts cards with the key field filled in.">記錄數 = 現在 bundle 裡真的有;有內容 = 關鍵欄位非空;狀態欄寫的是誠實現況。</span>
         </div>
         <div id="knowledgeLineMatrix" class="kline-matrix" aria-label="Knowledge line coverage"></div>
         <div class="mini-heading">
-          <strong>穴位線細項 / Acupoint line detail</strong>
-          <span>以下為穴位線(361 標準 + 董氏 + 耳穴)的細部品質檢核。</span>
+          <strong data-mode-text data-bilingual="穴位線細項 / Acupoint line detail" data-english="Acupoint details">穴位線細項 / Acupoint line detail</strong>
+          <span data-mode-text data-bilingual="以下為穴位線(361 標準 + 董氏 + 耳穴)的細部品質檢核。" data-english="Quality checks for the 361 standard points, Master Tung points and auricular points.">以下為穴位線(361 標準 + 董氏 + 耳穴)的細部品質檢核。</span>
         </div>
         <div class="mini-heading">
-          <strong>各層進度總表 / Framework · Made · Grade · Verified</strong>
-          <span>框架 = 有卡片；製作 = 有內容；Grade = 達到目前模板品質；驗證 = 已源審核或你在 App 內確認後套用。</span>
+          <strong data-mode-text data-bilingual="各層進度總表 / Framework · Made · Grade · Verified" data-english="Framework · Made · Grade · Verified">各層進度總表 / Framework · Made · Grade · Verified</strong>
+          <span data-mode-text data-bilingual="框架 = 有卡片；製作 = 有內容；Grade = 達到目前模板品質；驗證 = 已源審核或你在 App 內確認後套用。" data-english="Framework counts cards. Made counts populated cards. Grade measures template quality. Verified counts source checks or reviews applied in the app.">框架 = 有卡片；製作 = 有內容；Grade = 達到目前模板品質；驗證 = 已源審核或你在 App 內確認後套用。</span>
         </div>
-        <div id="progressMatrix" class="progress-matrix-wrap" aria-label="製作與驗證進度"></div>
+        <div id="progressMatrix" class="progress-matrix-wrap" aria-label="製作與驗證進度" data-mode-aria-label data-bilingual-aria-label="製作與驗證進度" data-english-aria-label="Content and verification progress"></div>
         <div class="health-quality-grid" aria-label="Data quality status">
           <article>
             <span id="healthReviewedStandard">--</span>
@@ -222,16 +222,16 @@
         </div>
         <div class="health-action-grid">
           <div>
-            <strong>開發紀錄 History</strong>
-            <span>完整逐日進度、決策與每批變更(Antigravity / Claude / Codex)記錄在 <code>PROJECT_LOG.md</code> 與 <code>DECISIONS.md</code>。</span>
+            <strong data-mode-text data-bilingual="開發紀錄 History" data-english="History">開發紀錄 History</strong>
+            <span data-mode-text data-bilingual="每日進度、決策與各批變更見 PROJECT_LOG.md 和 DECISIONS.md。" data-english="See PROJECT_LOG.md and DECISIONS.md for daily progress, changes and decisions.">完整逐日進度、決策與每批變更(Antigravity / Claude / Codex)記錄在 <code>PROJECT_LOG.md</code> 與 <code>DECISIONS.md</code>。</span>
           </div>
           <div>
-            <strong>下一步 Next content task</strong>
+            <strong data-mode-text data-bilingual="下一步 Next content task" data-english="Next content task">下一步 Next content task</strong>
             <span id="healthNextTask">依缺口表建立下一批穴位草稿。</span>
           </div>
           <div>
             <strong>Public-ready rule</strong>
-            <span>新增內容先標 draft，定位、英文、安全與來源交叉確認後才標 source_checked / public_ready。</span>
+            <span data-mode-text data-bilingual="新增內容先標 draft，定位、英文、安全與來源交叉確認後才標 source_checked / public_ready。" data-english="New content starts as a draft. Location, English, safety and sources are checked before it is marked source_checked or public_ready.">新增內容先標 draft，定位、英文、安全與來源交叉確認後才標 source_checked / public_ready。</span>
           </div>
           <div>
             <strong>GB93 verification queue</strong>
@@ -284,7 +284,7 @@
           <section class="search-panel" id="acupunctureWorkspace" aria-label="搜尋與篩選" data-mode-aria-label data-bilingual-aria-label="搜尋與篩選" data-english-aria-label="Search and filters">
             <div class="section-heading">
               <div>
-                <p class="eyebrow">Acupuncture Layer · 針灸大體系</p>
+                <p class="eyebrow" data-mode-text data-bilingual="Acupuncture Layer · 針灸大體系" data-english="Acupuncture Layer">Acupuncture Layer · 針灸大體系</p>
                 <h2 data-mode-text data-bilingual="穴位資料庫" data-english="Acupoint Directory">穴位資料庫</h2>
               </div>
               <span class="data-pill"><strong id="directoryTotal">--</strong> <span data-mode-text data-bilingual="個穴道" data-english="points">個穴道</span></span>
@@ -297,7 +297,7 @@
 
             <!-- System Tabs Bar & Sub-Filters Toolbar (Clean System Selector Layout) -->
             <div class="system-toolbar">
-              <div class="system-tabs-bar" id="systemTabsBar" aria-label="針灸體系分類">
+              <div class="system-tabs-bar" id="systemTabsBar" aria-label="針灸體系分類" data-mode-aria-label data-bilingual-aria-label="針灸體系分類" data-english-aria-label="Acupuncture systems">
                 <!-- 全庫體系 removed: no system selected already means the whole
                      library, and clicking an active tab clears it. The button
                      only ever restated the default state. -->
@@ -370,7 +370,7 @@
       <section class="channels-workspace" data-workspace="channels" id="channelsWorkspace" aria-label="經脈總覽與特定穴對照圖表" data-mode-aria-label data-bilingual-aria-label="經脈總覽與特定穴對照圖表" data-english-aria-label="Channel and Point Charts Workspace">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Meridian Pathways & Master Point Matrices · 經脈與特定穴</p>
+            <p class="eyebrow" data-mode-text data-bilingual="Meridian Pathways & Master Point Matrices · 經脈與特定穴" data-english="Meridian Pathways & Master Point Matrices">Meridian Pathways & Master Point Matrices · 經脈與特定穴</p>
             <h2 data-mode-text data-bilingual="經脈總覽與特定穴對照總表 / Channel & Point Charts" data-english="Channel & Point Master Charts">經脈總覽與特定穴對照總表 / Channel & Point Charts</h2>
             <p data-mode-text data-bilingual="十四正經、奇經八脈循行總覽與五輸穴、原絡郄俞募、八脈交會穴三大中英對照經典總表。" data-english="Master overview for 14 Channels, 8 Extraordinary Vessels, and bilingual Master Point Matrices (Five Shu, Yuan-Luo-Xi-Mu-Shu, and 8 Confluent Points).">十四正經、奇經八脈循行總覽與五輸穴、原絡郄俞募、八脈交會穴三大中英對照經典總表。</p>
           </div>
@@ -522,10 +522,10 @@
         <div id="sourceRegistry" class="k-records" aria-label="Source registry"></div>
       </section>
 
-      <section class="case-workspace" data-workspace="cases" id="caseWorkspace" aria-label="Clinical Cases 病例紀錄">
+      <section class="case-workspace" data-workspace="cases" id="caseWorkspace" aria-label="Clinical Cases 病例紀錄" data-mode-aria-label data-bilingual-aria-label="Clinical Cases 病例紀錄" data-english-aria-label="Clinical cases">
         <div class="section-heading case-workspace-heading">
           <h2 data-mode-text data-bilingual="病例 / Cases" data-english="Cases">病例 / Cases</h2>
-          <a class="case-billing-link" href="#billingSection">計費 <span lang="en">Billing</span></a>
+          <a class="case-billing-link" href="#billingSection" data-mode-text data-bilingual="計費 Billing" data-english="Billing">計費 Billing</a>
         </div>
         <!-- Dry Clinic #7 續：病歷綁定開啟網址，file:// / localhost / 部署網址是三個
              互不相通的資料庫。永遠顯示「我現在在哪一個」，讓開錯書籤在存進第一筆
@@ -568,14 +568,14 @@
                   <button id="caseOpenCompare" class="ghost" type="button" aria-controls="caseComparePanel" data-mode-text data-bilingual="比較就診 · Compare visits" data-english="Compare visits">比較就診 · Compare visits</button>
                   <button id="newSoapBtn" class="ghost" type="button" data-mode-text data-bilingual="新增 SOAP(目前選取的病例)" data-english="New SOAP (selected case)">新增 SOAP(目前選取的病例)</button>
                   <button id="exportCasesBtn" class="ghost" type="button" data-mode-text data-bilingual="匯出病例" data-english="Export cases">匯出病例</button>
-                  <label class="ghost file-label" title="每週交接檔:替既有病人加一次就診、或建立新病人;先預覽再寫入">
-                    <span>匯入就診交接(只加新 SOAP)</span>
+                  <label class="ghost file-label" data-mode-title data-english-title="Preview the weekly handoff before adding a visit or creating a patient." data-bilingual-title="每週交接檔:替既有病人加一次就診、或建立新病人;先預覽再寫入" title="每週交接檔:替既有病人加一次就診、或建立新病人;先預覽再寫入">
+                    <span data-mode-text data-bilingual="匯入就診交接(只加新 SOAP)" data-english="Import visits (append new SOAP notes only)">匯入就診交接(只加新 SOAP)</span>
                     <input id="importHandoffFile" type="file" accept="application/json" />
                   </label>
-                  <button id="codeMigrationBtn" class="ghost" type="button" aria-controls="codeMigrationPanel">批次設定顯示代號(AQZ)</button>
-                  <button id="missingDateBtn" class="ghost" type="button" aria-controls="missingDatePanel">補就診日期</button>
-                  <button id="autoLinkBtn" class="ghost" type="button" aria-controls="autoLinkPanel">自動連結穴位 / 中藥(回補)</button>
-                  <button id="patientIdMigBtn" class="ghost" type="button" aria-controls="patientIdMigPanel">轉換病人編號 → PTM- / PTB-</button>
+                  <button id="codeMigrationBtn" class="ghost" type="button" aria-controls="codeMigrationPanel" data-mode-text data-bilingual="批次設定顯示代號(AQZ)" data-english="Batch set display codes (AQZ)">批次設定顯示代號(AQZ)</button>
+                  <button id="missingDateBtn" class="ghost" type="button" aria-controls="missingDatePanel" data-mode-text data-bilingual="補就診日期" data-english="Add missing visit dates">補就診日期</button>
+                  <button id="autoLinkBtn" class="ghost" type="button" aria-controls="autoLinkPanel" data-mode-text data-bilingual="自動連結穴位 / 中藥(回補)" data-english="Link points and herbs in past notes">自動連結穴位 / 中藥(回補)</button>
+                  <button id="patientIdMigBtn" class="ghost" type="button" aria-controls="patientIdMigPanel" data-mode-text data-bilingual="轉換病人編號 → PTM- / PTB-" data-english="Convert patient IDs to PTM- / PTB-">轉換病人編號 → PTM- / PTB-</button>
                   <button id="practiceAuditBtn" class="ghost" type="button" aria-pressed="false" aria-controls="practiceAuditPanel" data-mode-text data-bilingual="診務回顧 Practice Audit" data-english="Practice Audit">診務回顧 Practice Audit</button>
                   <label class="ghost file-label">
                     <span data-mode-text data-bilingual="匯入病例" data-english="Import cases">匯入病例</span>
@@ -584,7 +584,7 @@
                 </div>
               </details>
             </div>
-            <div class="case-filters" id="caseFilters" role="group" aria-label="病人篩選">
+            <div class="case-filters" id="caseFilters" role="group" aria-label="病人篩選" data-mode-aria-label data-bilingual-aria-label="病人篩選" data-english-aria-label="Patient filters">
               <div class="case-seg" role="group" aria-label="★ 病例價值">
                 <button type="button" data-case-highlight-filter="all" aria-pressed="true">全部</button>
                 <button type="button" data-case-highlight-filter="important" aria-pressed="false" title="重要教學">★</button>
@@ -615,41 +615,41 @@
 
       <!-- 病例頁改版(2026-10-31):這兩段介紹原本排在病例工作區前面,一進病例頁要捲過兩個畫面
            才看得到病人列表。內容原封不動,只搬到工作區後面。 -->
-      <section class="patient-system" data-workspace="cases" id="patientSystem" aria-label="我的病歷系統">
+      <section class="patient-system" data-workspace="cases" id="patientSystem" aria-label="我的病歷系統" data-mode-aria-label data-bilingual-aria-label="我的病歷系統" data-english-aria-label="Clinical charting">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Patient Record System</p>
-            <h2>我的病歷系統 / Clinical Charting</h2>
-            <p>這一區是你未來臨床每天會用的入口：先用去識別化 patient code 建病例，再用 SOAP note 追蹤每次治療、用針、方藥、頻率、變化與保險文件需要的紀錄。</p>
+            <h2 data-mode-text data-bilingual="我的病歷系統 / Clinical Charting" data-english="Clinical Charting">我的病歷系統 / Clinical Charting</h2>
+            <p data-mode-text data-bilingual="這一區是你未來臨床每天會用的入口：先用去識別化 patient code 建病例，再用 SOAP note 追蹤每次治療、用針、方藥、頻率、變化與保險文件需要的紀錄。" data-english="Create a case with a de-identified patient code. Track visits, points, formulas, frequency, outcomes and insurance documentation in SOAP notes.">這一區是你未來臨床每天會用的入口：先用去識別化 patient code 建病例，再用 SOAP note 追蹤每次治療、用針、方藥、頻率、變化與保險文件需要的紀錄。</p>
           </div>
-          <span class="data-pill">私用病例資料</span>
+          <span class="data-pill" data-mode-text data-bilingual="私用病例資料" data-english="Private clinical records">私用病例資料</span>
         </div>
         <div class="patient-action-grid">
           <a class="patient-action-card" href="#caseWorkspace" id="patientNewCaseLink">
             <span class="card-icon">CH</span>
-            <strong>新增病例</strong>
-            <small>建立 patient code、主訴、西醫診斷、中醫病名、辨證與治療目標。</small>
+            <strong data-mode-text data-bilingual="新增病例" data-english="New case">新增病例</strong>
+            <small data-mode-text data-bilingual="建立 patient code、主訴、西醫診斷、中醫病名、辨證與治療目標。" data-english="Record the patient code, chief complaint, diagnoses, pattern and goals.">建立 patient code、主訴、西醫診斷、中醫病名、辨證與治療目標。</small>
           </a>
           <a class="patient-action-card" href="#caseWorkspace" id="patientSoapLink">
             <span class="card-icon">SO</span>
-            <strong>新增 SOAP</strong>
-            <small>每次看診記錄 S/O/A/P、用穴、手法、方藥、西藥、療效與下次計畫。</small>
+            <strong data-mode-text data-bilingual="新增 SOAP" data-english="New SOAP note">新增 SOAP</strong>
+            <small data-mode-text data-bilingual="每次看診記錄 S/O/A/P、用穴、手法、方藥、西藥、療效與下次計畫。" data-english="Record SOAP, points, techniques, herbs, medications, outcomes and follow-up.">每次看診記錄 S/O/A/P、用穴、手法、方藥、西藥、療效與下次計畫。</small>
           </a>
           <a class="patient-action-card" href="#caseWorkspace" id="patientTrackLink">
             <span class="card-icon">TR</span>
-            <strong>療程追蹤</strong>
-            <small>追蹤疼痛量表、週期、睡眠、情緒、消化、不孕療程節點與客觀變化。</small>
+            <strong data-mode-text data-bilingual="療程追蹤" data-english="Track progress">療程追蹤</strong>
+            <small data-mode-text data-bilingual="追蹤疼痛量表、週期、睡眠、情緒、消化、不孕療程節點與客觀變化。" data-english="Track pain, cycles, sleep, mood, digestion, fertility milestones and objective changes.">追蹤疼痛量表、週期、睡眠、情緒、消化、不孕療程節點與客觀變化。</small>
           </a>
           <span id="billingAnchor" class="anchor-target" aria-hidden="true"></span>
           <a class="patient-action-card" href="#billingSection">
             <span class="card-icon">BI</span>
-            <strong>保險紀錄準備</strong>
-            <small>保留 coding-ready documentation 概念：診斷、醫療必要性、治療內容與反應。</small>
+            <strong data-mode-text data-bilingual="保險紀錄準備" data-english="Insurance documentation">保險紀錄準備</strong>
+            <small data-mode-text data-bilingual="保留 coding-ready documentation 概念：診斷、醫療必要性、治療內容與反應。" data-english="Prepare diagnoses, medical necessity, treatments and response for coding.">保留 coding-ready documentation 概念：診斷、醫療必要性、治療內容與反應。</small>
           </a>
         </div>
         <div class="patient-note">
-          <strong>病歷安全原則</strong>
-          <span>目前請只輸入去識別化資料：patient code，不放完整姓名、完整生日、電話、地址、保險號碼或任何可直接辨識身分的資訊。</span>
+          <strong data-mode-text data-bilingual="病歷安全原則" data-english="Privacy">病歷安全原則</strong>
+          <span data-mode-text data-bilingual="目前請只輸入去識別化資料：patient code，不放完整姓名、完整生日、電話、地址、保險號碼或任何可直接辨識身分的資訊。" data-english="Use only a de-identified patient code. Omit full names, full birth dates, phone numbers, addresses, insurance numbers and other direct identifiers.">目前請只輸入去識別化資料：patient code，不放完整姓名、完整生日、電話、地址、保險號碼或任何可直接辨識身分的資訊。</span>
         </div>
       </section>
 
@@ -717,11 +717,11 @@
            計算在 js/herb-inventory.js(真值表 scripts/validate-herb-inventory.js)。資料跟病例同一個雲端、同一個通行碼。 -->
       <!-- 今日診前單 Pre-shift(2026-11-20):選哪天、幾點、看哪幾個病例,勾完成、寫心得。畫面 js/preshift-ui.js,
            計算 js/preshift.js(真值表 scripts/validate-preshift.js)。病例只讀;排程與心得跟病例同一個雲端、同一個通行碼。 -->
-      <section class="preshift-section" data-workspace="preshift" id="preshift" aria-label="今日診前單 Pre-shift">
+      <section class="preshift-section" data-workspace="preshift" id="preshift" aria-label="今日診前單 Pre-shift" data-mode-aria-label data-bilingual-aria-label="今日診前單 Pre-shift" data-english-aria-label="Pre-shift">
         <div class="section-heading ps-noprint">
           <h2 data-mode-text data-bilingual="跟診準備 / Pre-shift" data-english="Pre-shift">跟診準備 / Pre-shift</h2>
         </div>
-        <div id="preshiftApp" class="preshift-app"><p class="note">載入中…</p></div>
+        <div id="preshiftApp" class="preshift-app"><p class="note" data-mode-text data-bilingual="載入中… / Loading…" data-english="Loading…">載入中… / Loading…</p></div>
       </section>
 
       <!-- 學習佇列(Phase B1,2026-12-02 Ting「核准 Phase B」):問 preceptor / 判定無變化或加重的就診 / 知識庫找不到的詞,
@@ -737,42 +737,42 @@
 
       <!-- 活動義診系列(2026-11-30):單次、快速、量大的義診。畫面 js/outreach-ui.js,計算 js/outreach.js(真值表 scripts/validate-outreach.js)。
            病人是一般病例(case.outreachEventId);活動記錄(心得、下次計畫)跟病例同一個雲端、同一個通行碼。 -->
-      <section class="herbinv-section" data-workspace="outreach" id="outreachWorkspace" aria-label="活動義診 Outreach events">
+      <section class="herbinv-section" data-workspace="outreach" id="outreachWorkspace" aria-label="活動義診 Outreach events" data-mode-aria-label data-bilingual-aria-label="活動義診 Outreach events" data-english-aria-label="Outreach events">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Outreach Events</p>
             <h2 data-mode-text data-bilingual="活動義診 / Outreach Events" data-english="Outreach Events">活動義診 / Outreach Events</h2>
           </div>
-          <span class="data-pill">單次 · 快速 · 量大 · 事後反省</span>
+          <span class="data-pill" data-mode-text data-bilingual="單次 · 快速 · 量大 · 事後反省" data-english="Single events · Rapid intake · Retrospective notes">單次 · 快速 · 量大 · 事後反省</span>
         </div>
-        <div id="outreachApp" class="outreach-app"><p class="note">載入中…</p></div>
+        <div id="outreachApp" class="outreach-app"><p class="note" data-mode-text data-bilingual="載入中… / Loading…" data-english="Loading…">載入中… / Loading…</p></div>
       </section>
 
       <!-- 臨床月誌(2026-12-01):一個月一頁。畫面 js/monthly-journal-ui.js,計算 js/monthly-journal.js(真值表 scripts/validate-monthly-journal.js)。
            數字由病例現算(只計數、不判斷療效);心得、自我評估、提醒是她寫的,存在跟病例同一個雲端、同一個通行碼。 -->
-      <section class="herbinv-section" data-workspace="journal" id="journalWorkspace" aria-label="臨床月誌 Clinical journal">
+      <section class="herbinv-section" data-workspace="journal" id="journalWorkspace" aria-label="臨床月誌 Clinical journal" data-mode-aria-label data-bilingual-aria-label="臨床月誌 Clinical journal" data-english-aria-label="Clinical journal">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Clinical Journal</p>
             <h2 data-mode-text data-bilingual="臨床月誌 / Clinical Journal" data-english="Clinical Journal">臨床月誌 / Clinical Journal</h2>
           </div>
-          <span class="data-pill">每月數字 · 心得 · 自我評估 · 下個月提醒</span>
+          <span class="data-pill" data-mode-text data-bilingual="每月數字 · 心得 · 自我評估 · 下個月提醒" data-english="Monthly totals · Notes · Self-assessment · Reminders">每月數字 · 心得 · 自我評估 · 下個月提醒</span>
         </div>
-        <div id="journalApp" class="journal-app"><p class="note">載入中…</p></div>
+        <div id="journalApp" class="journal-app"><p class="note" data-mode-text data-bilingual="載入中… / Loading…" data-english="Loading…">載入中… / Loading…</p></div>
       </section>
 
-      <section class="herbinv-section" data-workspace="herbinv" id="herbInventory" aria-label="藥櫃 Herb inventory">
+      <section class="herbinv-section" data-workspace="herbinv" id="herbInventory" aria-label="藥櫃 Herb inventory" data-mode-aria-label data-bilingual-aria-label="藥櫃 Herb inventory" data-english-aria-label="Herb inventory">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Herb Inventory</p>
             <h2 data-mode-text data-bilingual="藥櫃 / Herb Inventory" data-english="Herb Inventory">藥櫃 / Herb Inventory</h2>
           </div>
-          <span class="data-pill">科中 · 水藥 · 開藥紀錄</span>
+          <span class="data-pill" data-mode-text data-bilingual="科中 · 水藥 · 開藥紀錄" data-english="Granules · Decoctions · Prescriptions">科中 · 水藥 · 開藥紀錄</span>
         </div>
-        <div id="herbInvApp" class="herbinv-app"><p class="note">載入中…</p></div>
+        <div id="herbInvApp" class="herbinv-app"><p class="note" data-mode-text data-bilingual="載入中… / Loading…" data-english="Loading…">載入中… / Loading…</p></div>
       </section>
 
-      <section class="case-workspace" data-workspace="patients" id="patientsWorkspace" aria-label="病人縱貫工作區 Patient Longitudinal Workspace">
+      <section class="case-workspace" data-workspace="patients" id="patientsWorkspace" aria-label="病人縱貫工作區 Patient Longitudinal Workspace" data-mode-aria-label data-bilingual-aria-label="病人縱貫工作區 Patient Longitudinal Workspace" data-english-aria-label="Patient longitudinal workspace">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Patient Longitudinal Workspace</p>
@@ -785,7 +785,7 @@
           <a href="#patientDetail">Selected Patient</a>
         </nav>
         <div class="case-toolbar" id="patientToolbar">
-          <input id="patientSearch" type="search" placeholder="搜尋 patient code..." />
+          <input id="patientSearch" type="search" data-mode-placeholder data-bilingual-placeholder="搜尋 patient code..." data-english-placeholder="Search patient code…" data-mode-aria-label data-bilingual-aria-label="搜尋病人代碼" data-english-aria-label="Search patient code" placeholder="搜尋 patient code..." />
         </div>
         <!-- M3：病人 id 鑄造是 async，失敗過去只進 console。這條橫幅讓「病例存好了
              但病人列表少人」講得出原因，而不是跟「還沒建過病人」長成同一個樣子。 -->

@@ -95,6 +95,8 @@
     const comparisonFilter = el("comparisonFilter");
     if (comparisonFilter) comparisonFilter.placeholder = modeText("搜尋鑑別表、證型、比較軸… Search comparison, pattern, axis", "Search comparisons, patterns, axes...");
     const conditionFilter = el("conditionFilter");
+    const pharmFilter = el("pharmFilter");
+    if (pharmFilter) pharmFilter.placeholder = modeText("搜尋藥名、分類、機轉、適應症、記憶法…", "Search drugs, class, mechanism, indications, mnemonics…");
     if (conditionFilter) conditionFilter.placeholder = modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD...");
     for (const [kind, zh, en] of [["formula","方劑分類篩選","Formula categories"],["herb","中藥分類篩選","Herb categories"],["pharm","西藥分類篩選","Drug categories"]]) {
       el(kind+"CatChips")?.setAttribute("aria-label",modeText(zh,en));
@@ -579,7 +581,8 @@
   };
   function statusPill(status) {
     const key = String(status || "draft");
-    return `<span class="k-status k-status-${esc(key)}">${esc(STATUS_LABEL[key] || key)}</span>`;
+    const label = STATUS_LABEL[key];
+    return `<span class="k-status k-status-${esc(key)}">${esc(label ? modeText(label,label.slice(label.indexOf(" ")+1)) : key)}</span>`;
   }
 
   if (!K) {
@@ -940,7 +943,6 @@
     dialog = document.createElement("dialog");
     dialog.id = "knowledgeDetailDialog";
     dialog.className = "k-detail-dialog";
-    dialog.setAttribute("aria-label", "方藥學習卡詳情");
     dialog.innerHTML = '<div id="knowledgeDetailContent"></div>';
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
@@ -2478,6 +2480,7 @@
       return;
     }
     const dialog = ensureDetailDialog();
+    dialog.setAttribute("aria-label", modeText("知識卡詳情","Knowledge card details"));
     const panels = kind === "formula" ? formulaPanels(record)
       : kind === "pharm" ? pharmPanels(record)
       : herbPanels(record);
@@ -2512,8 +2515,10 @@
     const select = el(selectId);
     if (!container || !select) return;
 
-    const zhOf = (raw) => String(raw).split("/")[0].trim();
-    const enOf = (raw) => String(raw).split("/").slice(1).join("/").trim();
+    // Pharmacology labels can contain slashes within either language (e.g. COX-1/COX-2).
+    const splitLabel = raw => String(raw).split(containerId === "pharmCatChips" ? " / " : "/");
+    const zhOf = (raw) => splitLabel(raw)[0].trim();
+    const enOf = (raw) => splitLabel(raw).slice(1).join("/").trim();
 
     const counts = new Map();
     records.forEach((r) => { const c = categoryFn(r); if (c) counts.set(c, (counts.get(c) || 0) + 1); });
@@ -2928,16 +2933,16 @@
       const targets = pharmTargetsOf(d);
       // A gap_note is the honest state of a field nobody could source yet, so
       // it is shown rather than hidden — the card should not read as complete.
-      const gap = usableText(d.gap_note_zh);
+      const gap = modeText(usableText(d.gap_note_zh) || usableText(d.gap_note_en), usableText(d.gap_note_en) || usableText(d.gap_note_zh));
       const answer = `
-          <p class="k-meta">${esc(classNameOf(d))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
+          <p class="k-meta">${esc(modeText(classNameOf(d),pharmClassById.get(d.drugclass_id)?.name_en || classNameOf(d)))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
           ${targets.length ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(targets.map((t) => modeText(t.name_zh || t.name_en, t.name_en || t.name_zh)).join(contentMode === "english" ? "; " : "；"))}</p>` : ""}
           ${usableText(d.mechanism_zh) || usableText(d.mechanism_en) ? `<p class="k-meta">${esc(modeText(d.mechanism_zh || d.mechanism_en, d.mechanism_en || d.mechanism_zh))}</p>` : ""}
           ${d.mnemonic_en ? `<p class="k-tags"><span class="k-chip k-chip--mnemonic">${esc(d.mnemonic_en)}</span></p>` : ""}`;
       return `
         <article class="k-card k-pharm-card" data-record-id="${esc(d.id)}">
           <header>
-            <strong>${esc(d.name_zh || d.name_en)} <small>${esc(d.name_en || "")}</small></strong>
+            <strong>${esc(displayLabel(d.name_zh,d.name_en,d.id))}</strong>
             ${statusPill(d.review_status)}
           </header>
           ${d.brand_names_en && d.brand_names_en.length ? `<p class="k-en">${esc(d.brand_names_en.join(" / "))}</p>` : ""}
@@ -2946,7 +2951,7 @@
             ${answer}
           </details>` : answer}
           ${d.exam_trap_zh || d.exam_trap_en ? `<p class="k-flags">⚠️ ${esc(modeText(d.exam_trap_zh || d.exam_trap_en, d.exam_trap_en || d.exam_trap_zh))}</p>` : ""}
-          ${gap ? `<p class="k-meta k-pharm-gap">${esc(gap)}</p>` : ""}
+          ${gap ? `<p class="k-meta k-pharm-gap">${isEnglishMode() && !usableText(d.gap_note_en) ? '<strong>⚠ English gap note unavailable. Review the original before relying on this card.</strong> ' : ""}${esc(gap)}</p>` : ""}
           <p class="k-meta">${esc(modeText("草稿 · 禁忌與交互作用引用官方標籤", "draft · contraindications and interactions cite the official label"))}</p>
           <button type="button" class="k-open-detail" data-detail-kind="pharm" data-detail-id="${esc(d.id)}">${esc(modeText("查看西藥卡", "Open drug card"))}</button>
         </article>`;
@@ -2989,7 +2994,7 @@
       });
       const summary = el("pharmCategorySummary");
       if (summary) summary.textContent = `${categorySummaryLabel(category)} · ${hit.length}`;
-      el("pharmGrid").innerHTML = renderPharm(hit) || '<p class="k-missing">沒有符合的西藥 / No matching drugs.</p>';
+      el("pharmGrid").innerHTML = renderPharm(hit) || `<p class="k-missing">${modeText("沒有符合的西藥 / No matching drugs.","No matching drugs.")}</p>`;
     };
     el("pharmFilter").addEventListener("input", updatePharmGrid);
     el("pharmRecall").addEventListener("change", updatePharmGrid);
@@ -4405,7 +4410,8 @@ ${treatmentBlock(c)}
 
   // ---- Source registry -------------------------------------------------------
   const srcHost = el("sourceRegistry");
-  if (srcHost) {
+  function renderSourceRegistry() {
+    if (!srcHost) return;
     const sources = (K.sources && K.sources.sources) || [];
     srcHost.innerHTML = `
       <div class="mini-heading">
@@ -4427,7 +4433,7 @@ ${treatmentBlock(c)}
           <article class="k-card${url ? " has-link" : ""}">
             <header>${title}<span class="k-status">${"★".repeat(s.authority || 0)}</span></header>
             <p class="k-meta">${esc(s.source_group || "")} · ${esc(s.layer || "")} · ${esc(s.access_type || "")}</p>
-            ${host ? `<p class="k-src-host">${esc(host)}</p>` : `<p class="k-src-host is-none">無線上連結（紙本／付費資料庫）</p>`}
+            ${host ? `<p class="k-src-host">${esc(host)}</p>` : `<p class="k-src-host is-none">${modeText("無線上連結（紙本／付費資料庫）","No online link (print or subscription source)")}</p>`}
             <p class="k-tags">${(s.primary_use || []).slice(0, 5).map(tag).join("")}</p>
           </article>`;
         }).join("")}
@@ -4436,7 +4442,8 @@ ${treatmentBlock(c)}
 
   // ---- Quality: audit file summary -------------------------------------------
   const auditHost = el("auditFileStrip");
-  if (auditHost) {
+  function renderAuditSummary() {
+    if (!auditHost) return;
     // 分片後單鍵缺席不准把整個 IIFE 炸掉（openDetail 註冊在檔尾，這裡 throw
     // 會讓全站搜尋開卡靜默失效）——與其他 K.* 讀取同款防衛。
     const a = K.audit || {};
@@ -4444,16 +4451,20 @@ ${treatmentBlock(c)}
       .filter(([, v]) => v.missing_count > 0)
       .sort((x, y) => y[1].missing_count - x[1].missing_count)
       .slice(0, 6)
-      .map(([ch, v]) => `${ch} 缺 ${v.missing_count}`)
+      .map(([ch, v]) => `${ch} ${modeText("缺","missing")} ${v.missing_count}`)
       .join(" · ");
     auditHost.innerHTML = `
       <div class="mini-heading">
-        <strong>Audit File / 缺漏稽核（${esc(a.generated_on || "")}）</strong>
-        <span>來源：data/audits/missing_report.json</span>
+        <strong>${modeText("Audit File / 缺漏稽核","Audit file")} (${esc(a.generated_on || "")})</strong>
+        <span>${modeText("來源","Source")} · data/audits/missing_report.json</span>
       </div>
-      <p class="k-meta">標準經穴 ${a.total_present}/${a.total_expected}，缺 ${a.total_missing}。${esc(worst)}</p>
-      <p class="k-meta">建議下一批：${esc(a.next_recommended_batch || "—")}</p>`;
+      <p class="k-meta">${modeText("標準經穴","Standard points")} ${a.total_present}/${a.total_expected} · ${modeText("缺","Missing")} ${a.total_missing}. ${esc(worst)}</p>
+      <p class="k-meta">${modeText("建議下一批","Next batch")} · ${esc(a.next_recommended_batch || "—")}</p>`;
   }
+  renderSourceRegistry();
+  renderAuditSummary();
+  document.addEventListener("acuting:content-mode", renderSourceRegistry);
+  document.addEventListener("acuting:content-mode", renderAuditSummary);
 
   // Expose the formula/herb study-card opener so unified search (app.js) can
   // open the exact card the user clicked, rather than dumping them in a section.
