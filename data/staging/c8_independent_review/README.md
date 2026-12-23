@@ -39,7 +39,7 @@ node scripts/test-c8-clinical-safety.js --matrix       # C8 自己的 181 條,�
 ## 要 SOL 裁
 
 **Q5(接在 C8 的 Q1–Q4 之後)**:表單用分號切成一筆一筆。「not pregnant, hCG positive」(逗號)會提醒,「not pregnant; hCG positive」(分號)不會,因為每一筆各自判讀。
-- A. 同一欄有任何一筆看不懂的文字,「沒有」就不算數。漏報 6 → 0,但「not pregnant; needle phobia」也會多提醒。
+- A. 同一欄有任何一筆看不懂的文字,「沒有」就不算數。照規則推算漏報 6 → 0(還沒實作、沒量過),但「not pregnant; needle phobia」也會多提醒。
 - B. 維持各筆獨立,接受這 6 種寫法會安靜。
 - C. 在畫面上把兩筆並排給醫師看,由醫師決定(要 Codex 做)。
 
