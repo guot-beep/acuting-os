@@ -10,8 +10,8 @@
  *           modality./metric./avs.)、icd/cpt、patientCode。解碼到定點 + 剝 tag
  *           雙變體掃描,拆字與多層 HTML 實體都繞不過去。
  *   擋不住:**中文診斷詞本身**。實測「本次辨證為肝鬱氣滯、脾陽虛」與
- *           「西醫診斷:胃食道逆流」都回傳 [] 直接放行;herb./formula./pair./
- *           point./note./case. 這些不在名單上的 id 前綴同樣放行。
+ *           「西醫診斷:胃食道逆流」都回傳 [] 直接放行。
+ *           (herb./formula./point./note./case. 等 id 2026-12-23 起也擋得住。)
  * 也就是說:它是「零診斷 **id** 洩漏」的閘門,不是「零診斷 **資訊**」的閘門。
  * 醫師在 checkout 自訂欄(app.js 的 data-avs-custom-text,placeholder 寫著
  * 「病人語言,不放診斷詞與內部代碼」)手打中文證型名,只靠醫師自律,沒有機器把關。
@@ -55,17 +55,40 @@
     { token: "safety.diabetes", res: [/diabet/i, /糖尿病/] }
   ];
 
-  function normalizeSafetyFlags(rawFlags) {
-    const tokens = new Set();
+  /* 否定句(2026-12-23):只有「否定詞緊貼在用語前面」才算沒有 —— 「無糖尿病」「not pregnant」「denies warfarin use」。
+   * 其他一律當作有:不確定(「無法排除懷孕」「not pregnant?」)、沒做檢查(「no pregnancy test」)、
+   * 只是今天沒吃(「no aspirin today」)、停藥(「warfarin stopped 2024」,停多久才算沒有是臨床判斷)。
+   * 多給一條提醒醫師可以勾掉;少給一條沒有人會發現。 */
+  const NEG_BEFORE = /(?:^|[^a-z])(?:no|not|non|denies|denied|without|never)[\s-]+(?:(?:any|a|an|known|current|currently|history|of|on|taking|using|use|been|had|have|the)[\s-]+)*$|(?:無|无|沒有|没有|否認|否认|並無|并无|未服用|未使用|未)(?:任何|目前|已知|使用|服用|接受|有|正在|過|过|病史|史)*$/i;
+  const NEG_UNDONE = /[?？]|不確定|不确定|待確認|待确认|today|yesterday|since|until|last\s|recent|yet|今天|今日|昨|上週|上周|最近|暫時|暂时|^\s*(?:test|screen|lab|check)|^[^,，。]{0,4}(?:檢查|检查|檢驗|检验|測試|测试|驗孕)|\b(?:but|except|unless)\b|但|除/i;
+  const ALLERGY = /(?:aller\w*|過敏|过敏)/i;
+  function matchState(clause, m) {
+    const before = clause.slice(0, m.index), after = clause.slice(m.index + m[0].length).replace(/^[a-z]+/i, "");
+    if (NEG_BEFORE.test(before) && !NEG_UNDONE.test(after)) return "absent";
+    // 對某個藥過敏 = 不會在吃它;同一句裡還有「正在吃」就不算
+    if (/^\s*(?:aller|過敏|过敏)/i.test(after) || /(?:allergic to|allergy to|對|对)\s*$/i.test(before) && ALLERGY.test(clause)) return "allergy";
+    return "present";
+  }
+  /** 每一條自由文字怎麼判的;給醫師端與測試看,判定本身在 normalizeSafetyFlags。 */
+  function explainSafetyFlags(rawFlags) {
+    const rows = [];
     for (const raw of rawFlags || []) {
       const s = String(raw || "").trim();
       if (!s) continue;
-      if (/^safety\./.test(s)) { tokens.add(s.toLowerCase()); continue; }
-      for (const alias of SAFETY_ALIASES) {
-        if (alias.res.some((re) => re.test(s))) tokens.add(alias.token);
+      const isToken = /^safety\./i.test(s);
+      if (isToken) rows.push({ raw: s, token: s.toLowerCase(), state: "present" });
+      // safety.anticoagulant_use(表單提示字教人填的寫法)也要對得上 safety.anticoagulant
+      const text = isToken ? s.slice(7).replace(/_/g, " ") : s;
+      for (const clause of text.split(/[,，;；。、\n]|\band\b/i)) {
+        for (const alias of SAFETY_ALIASES) for (const re of alias.res) {
+          for (const m of clause.matchAll(new RegExp(re.source, "gi"))) rows.push({ raw: s, token: alias.token, state: matchState(clause, m) });
+        }
       }
     }
-    return tokens;
+    return rows;
+  }
+  function normalizeSafetyFlags(rawFlags) {
+    return new Set(explainSafetyFlags(rawFlags).filter((r) => r.state === "present").map((r) => r.token));
   }
 
   /* ---- 療法來源解析(§7)------------------------------------------------
@@ -276,7 +299,7 @@
       throw new Error("finalizeSnapshot: refusing to finalize an empty AVS (no instructions, no care record)");
     }
     const finalized = {
-      ...draft,
+      ...JSON.parse(JSON.stringify(draft)),   // 深拷貝:定稿後再改草稿物件(education、用藥表),不能連帶改到歷史
       status: "finalized",
       finalizedAt: now || new Date().toISOString(),
       selectedAdviceRuleIds: kept.map((a) => a.ruleId).filter(Boolean),
@@ -479,6 +502,10 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
    *   3. icd/cpt 帶邊界比對(icd-10、ICD10 都中,不誤傷一般詞)。
    * 引擎與 validate-avs-library.js 共用同一把尺(findBannedTokens)。 */
   const BANNED_ID_PREFIXES = ["pattern.", "cond.", "tdis.", "safety.", "modality.", "metric.", "avs."];
+  /* 2026-12-23:這些前綴是普通英文字,不能只比「herb.」(「press the point.」會誤擋)。
+   * 要後面緊接著 id 才算;剝掉 tag 之後兩句會黏在一起(「point.</p><p>Then」),那個變體再要求長得像 id。 */
+  const BANNED_WORD_PREFIXES = ["herb", "formula", "pair", "point", "note", "case", "soap", "drug", "drugclass", "sym", "exam", "rf", "med", "handoff", "edu"];
+  const WORD_ID = new RegExp(`(?:^|[^a-z0-9_])(${BANNED_WORD_PREFIXES.join("|")})\\.([a-z0-9][a-z0-9_]*)`, "g");
 
   function canonicalizeForScan(text) {
     let t = String(text || "");
@@ -507,6 +534,7 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
     const hits = new Set();
     for (const variant of [canon, visible]) {
       for (const p of BANNED_ID_PREFIXES) if (variant.includes(p)) hits.add(p);
+      for (const m of variant.matchAll(WORD_ID)) if (variant === canon || /_|^[a-z]{1,3}\d/.test(m[2])) hits.add(m[1] + ".");
       if (/(^|[^a-z])icd[^a-z0-9]?\d*/.test(variant)) hits.add("icd");
       if (/(^|[^a-z])cpt([^a-z0-9]|$)/.test(variant)) hits.add("cpt");
       const code = canonicalizeForScan(patientCode || "").trim();
@@ -620,6 +648,7 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
     AVS_CATEGORIES,
     SAFETY_CANONICAL_TOKENS: SAFETY_ALIASES.map((a) => a.token),
     normalizeSafetyFlags,
+    explainSafetyFlags,
     inferModalitiesFromText,
     resolveModalities,
     matchAdvice,
