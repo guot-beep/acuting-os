@@ -512,6 +512,9 @@ function adapt361Record(record) {
     // 361 條逐穴警告存在資料裡,從來沒有一條到過畫面。逐穴的放前面。
     pointCautionsEn: record.cautions_en || [],
     cautionsEn: record.contraindications_en || [],
+    // 修 bug(2026-12-23,安全):danger 原本只併進上面的中文 cautions,28 穴的逐穴危險句(GB22 氣胸、CV2/CV3 孕期)
+    // 在英文模式一條都沒印。單獨留一份給 needlingArticle 的英文分支。
+    dangerLines: (Array.isArray(record.danger) ? record.danger : String(record.danger || "").split("\n")).map((s) => String(s).trim()).filter(Boolean),
     techniqueNotes: needling361Text(record.needling),
     nccaomHighYield: record.nccaom_high_yield || [],
     // Board emphasis, read off the curriculum's own asterisks (2 = **, 1 = *).
@@ -6204,9 +6207,12 @@ function needlingArticle(point) {
     // 逐穴警告優先,通用句在後。兩者都印,因為 cautions_en 常同時帶進針方式,
     // 而 contraindications_en 偶爾(4/361)確實帶了逐穴內容 —— 丟掉哪一邊都會漏。
     // 逐穴那條放前面:讀的人先看到「這一穴會出什麼事」,而不是先看到衛生守則。
-    const perPointEn = asText(point.pointCautionsEn);
+    // 針法被攔時,這一欄常寫著同一個被攔的深度(GB22「oblique/transverse 0.5-0.8 cun」),要走同一道守門。
+    const perPointEn = withholdDepth(point, asText(point.pointCautionsEn));
     const genericEn = asText(point.cautionsEn);
     const enParts = [];
+    // 危險句排最前面。資料是中文的(BL61–BL67)照原文印並標明,不翻譯。
+    for (const line of point.dangerLines || []) enParts.push(/[\u4e00-\u9fff]/.test(line) ? `(source text, Chinese) ${line}` : `⚠️ ${line}`);
     if (perPointEn) enParts.push(perPointEn);
     if (genericEn && genericEn !== perPointEn) enParts.push(genericEn);
     if (enParts.length) parts.push(`CONTRAINDICATIONS:\n${enParts.join("\n")}`);

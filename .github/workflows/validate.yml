@@ -285,6 +285,8 @@ jobs:
         run: node scripts/test-safety-direction-regressions.js
       - name: withheld needling depth never leaks to other sections
         run: node scripts/test-withheld-depth.js
+      - name: per-point danger lines print in both languages (negative controls included)
+        run: node scripts/test-point-danger-render.js
       - name: point depth dossier (every depth claim beside the course line; warnings are not instructions)
         run: node scripts/test-point-depth-dossier.js
       - name: point depth dossier is current
