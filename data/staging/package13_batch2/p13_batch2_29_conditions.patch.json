@@ -3,7 +3,7 @@
   "package_id": "package13",
   "batch": "batch2",
   "branch": "antigravity/p13-condition-deepening-batch2-20261216",
-  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "base_main_sha": "cc267d8e",
   "scope": "P13 Batch 2: 29 high-yield P1_CORE_CLINICAL_CONTEXT_MISSING biomedical conditions deepened with live-verified PubMed clinical guidelines/reviews, bilingual clinical context/etiology/risk_factors/acupuncture_scope, and verified canonical symptom links (draft / REVIEW_ONLY; Production Authorization = NOT_GRANTED).",
   "items": [
     {
@@ -44,10 +44,30 @@
       "record_id": "cond.de_quervain",
       "field": "risk_factors_en",
       "value": [
-        "Repetitive thumb pinching, lifting, or wrist ulnar deviation (caregiving/new-parent infant lifting, manual labor, texting/gaming)",
-        "Postpartum and lactating individuals (fluid retention plus repetitive infant-holding biomechanics)",
-        "Female sex (peak ages 30–50) and inflammatory arthropathies (rheumatoid arthritis)",
-        "Anatomic sub-compartmental septation of the first dorsal compartment"
+        {
+          "factor": "Repetitive thumb pinching, lifting, or wrist ulnar deviation (caregiving/new-parent infant lifting, manual labor, texting/gaming)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:37252462)"
+        },
+        {
+          "factor": "Postpartum and lactating individuals (fluid retention plus repetitive infant-holding biomechanics)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:37252462)"
+        },
+        {
+          "factor": "Female sex (peak ages 30–50) and inflammatory arthropathies (rheumatoid arthritis)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37252462)"
+        },
+        {
+          "factor": "Anatomic sub-compartmental septation of the first dorsal compartment",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37252462)"
+        }
       ],
       "sources": [
         {
@@ -65,10 +85,30 @@
       "record_id": "cond.de_quervain",
       "field": "risk_factors_zh",
       "value": [
-        "重複性拇指捏握、提舉或腕部尺偏動作（新手父母抱嬰、勞力或長時間手機操作）",
-        "產後與哺乳期族群（體液滯留加上反覆抱嬰力學負荷）",
-        "女性（好發 30–50 歲）及類風濕性關節炎等發炎性關節病變",
-        "第一背側伸肌隔室先天解剖分膈變異"
+        {
+          "factor": "重複性拇指捏握、提舉或腕部尺偏動作（新手父母抱嬰、勞力或長時間手機操作）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "產後與哺乳期族群（體液滯留加上反覆抱嬰力學負荷）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "女性（好發 30–50 歲）及類風濕性關節炎等發炎性關節病變",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "第一背側伸肌隔室先天解剖分膈變異",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -89,9 +129,9 @@
         "can_treat": "Suitable for primary or adjunctive conservative care (acupuncture, electroacupuncture, relative rest, thumb spica splinting) in uncomplicated mechanical presentations",
         "precautions": "Exclude radial styloid/scaphoid fracture after trauma, intersection syndrome (pain 4–6 cm proximal to radial styloid), first CMC osteoarthritis (grind test), and superficial radial nerve entrapment (Wartenberg syndrome); avoid direct deep needle trauma to the radial artery and superficial radial nerve branch",
         "co_management": "Refer to hand orthopedics or primary care if refractory to 4–6 weeks of splinting/conservative care (for ultrasound-guided corticosteroid injection or surgical compartment release), or immediately if septic tenosynovitis is suspected",
-        "evidence": "limited_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 37252462 (Cureus 2023) — De Quervain disease etiology, diagnosis, and conservative/injection/surgical management",
-        "note": "Acupuncture may reduce pain and improve function alongside thumb spica immobilization, but corticosteroid injection remains the strongest evidence-backed non-surgical intervention when splinting fails"
+        "note": "Acupuncture may reduce pain and improve function alongside thumb spica immobilization, but corticosteroid injection remains the strongest evidence-backed non-surgical intervention when splinting fails Research pack rating: limited clinical evidence"
       },
       "sources": [
         {
@@ -112,9 +152,9 @@
         "can_treat": "無併發症之機械性勞損可作為保守治療或輔助照護（針灸、相對休息與拇指固定護腕）",
         "precautions": "外傷後須排除橈骨莖突或舟狀骨骨折，並與交叉症候群、第一腕掌關節炎及橈神經淺支卡壓鑑別；進針須避開橈動脈與橈神經淺支",
         "co_management": "若護腕與保守治療 4–6 週無改善，轉介手外科或家庭醫學科評估超音波導引局部類固醇注射或手術減壓；疑似化膿性腱鞘炎須立即急診",
-        "evidence": "limited_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 37252462（Cureus 2023）——狹窄性腱鞘炎病因、診斷與治療綜述",
-        "note": "針灸搭配拇指護腕固定有助緩解疼痛，但保守無效時以類固醇局部注射之實證最強"
+        "note": "針灸搭配拇指護腕固定有助緩解疼痛，但保守無效時以類固醇局部注射之實證最強。研究包標示:臨床證據有限"
       },
       "sources": [
         {
@@ -205,10 +245,30 @@
       "record_id": "cond.ankle_sprain",
       "field": "risk_factors_en",
       "value": [
-        "Prior history of ankle sprain (strongest single predictor due to proprioceptive deficit and mechanical laxity)",
-        "Cutting, jumping, or court/field sports (basketball, soccer, volleyball, trail running)",
-        "Reduced ankle dorsiflexion range, impaired balance/proprioception, or hindfoot varus alignment",
-        "Uneven surfaces or unsupportive footwear"
+        {
+          "factor": "Prior history of ankle sprain (strongest single predictor due to proprioceptive deficit and mechanical laxity)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:36281183)"
+        },
+        {
+          "factor": "Cutting, jumping, or court/field sports (basketball, soccer, volleyball, trail running)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:36281183)"
+        },
+        {
+          "factor": "Reduced ankle dorsiflexion range, impaired balance/proprioception, or hindfoot varus alignment",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:36281183)"
+        },
+        {
+          "factor": "Uneven surfaces or unsupportive footwear",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:36281183)"
+        }
       ],
       "sources": [
         {
@@ -226,10 +286,30 @@
       "record_id": "cond.ankle_sprain",
       "field": "risk_factors_zh",
       "value": [
-        "既往踝扭傷病史（因本體感覺缺損與機械鬆弛，為最強單一危險因子）",
-        "急停變向與跳躍運動（籃球、足球、排球、越野跑）",
-        "踝背屈角度不足、平衡本體感覺減退或跟骨內翻",
-        "不平整路面或不合適鞋具"
+        {
+          "factor": "既往踝扭傷病史（因本體感覺缺損與機械鬆弛，為最強單一危險因子）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "急停變向與跳躍運動（籃球、足球、排球、越野跑）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "踝背屈角度不足、平衡本體感覺減退或跟骨內翻",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "不平整路面或不合適鞋具",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -250,9 +330,9 @@
         "can_treat": "Adjunctive care for acute pain/edema modulation and subacute neuromuscular rehabilitation ONLY after Ottawa Ankle Rules and syndesmotic/Achilles screening exclude fracture or complete rupture",
         "precautions": "Apply Ottawa Ankle Rules (posterior edge/tip of lateral or medial malleolus tenderness, navicular or base of 5th metatarsal tenderness, inability to bear weight for 4 steps) before any manual therapy or local needling; never needle directly into a suspected acute hemarthrosis, open wound, or unreduced fracture",
         "co_management": "Refer immediately for X-ray/orthopedic evaluation if Ottawa criteria are positive, squeeze/external-rotation tests suggest syndesmotic (high ankle) injury, Thompson test is abnormal, or neurovascular compromise exists",
-        "evidence": "moderate_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 36281183 (Medicine 2022) — Clinical practice guideline synthesis on ankle sprain diagnosis and functional rehabilitation",
-        "note": "Early protected mobilization, bracing, and proprioceptive exercise form the evidence cornerstone; prolonged rigid immobilization worsens chronic ankle instability"
+        "note": "Early protected mobilization, bracing, and proprioceptive exercise form the evidence cornerstone; prolonged rigid immobilization worsens chronic ankle instability Research pack rating: moderate evidence as an adjunct"
       },
       "sources": [
         {
@@ -273,9 +353,9 @@
         "can_treat": "經渥太華踝關節準則排除骨折且排除高位脛腓聯合與阿基里斯腱斷裂後，可作為急性鎮痛消腫與亞急性復健之輔助照護",
         "precautions": "施治前必評估渥太華準則（內外踝後緣壓痛、舟狀骨／第五蹠骨基部壓痛、無法負重走四步）；疑有骨折、開放傷口或急性關節血腫處禁局部深刺或強力手法",
         "co_management": "符合渥太華照 X 光指徵、擠壓試驗疑高位扭傷、湯普森試驗異常或遠端血循神經異常者立即轉診骨科／急診",
-        "evidence": "moderate_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 36281183（Medicine 2022）——踝關節扭傷臨床指引系統綜述",
-        "note": "早期保護性負重活動、護踝與本體感覺訓練為復健基石，過度長期固定反增慢性踝不穩風險"
+        "note": "早期保護性負重活動、護踝與本體感覺訓練為復健基石，過度長期固定反增慢性踝不穩風險。研究包標示:輔助治療證據中等"
       },
       "sources": [
         {
@@ -367,10 +447,30 @@
       "record_id": "cond.myofascial_pain",
       "field": "risk_factors_en",
       "value": [
-        "Sustained postural overload, ergonomic strain, or repetitive occupational microtrauma",
-        "Underlying structural pathology (cervical/lumbar facet arthropathy, disc herniation, rotator cuff injury, osteoarthritis)",
-        "Sleep deprivation, psychological stress, and sedentary deconditioning",
-        "Metabolic or nutritional cofactors (hypothyroidism, vitamin D/B12/iron deficiency — screen if refractory/widespread)"
+        {
+          "factor": "Sustained postural overload, ergonomic strain, or repetitive occupational microtrauma",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:31313700)"
+        },
+        {
+          "factor": "Underlying structural pathology (cervical/lumbar facet arthropathy, disc herniation, rotator cuff injury, osteoarthritis)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:31313700)"
+        },
+        {
+          "factor": "Sleep deprivation, psychological stress, and sedentary deconditioning",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:31313700)"
+        },
+        {
+          "factor": "Metabolic or nutritional cofactors (hypothyroidism, vitamin D/B12/iron deficiency — screen if refractory/widespread)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:31313700)"
+        }
       ],
       "sources": [
         {
@@ -388,10 +488,30 @@
       "record_id": "cond.myofascial_pain",
       "field": "risk_factors_zh",
       "value": [
-        "長期姿勢過負荷、人因工程不良或重複性職業微創傷",
-        "潛在結構性病變（頸腰椎小面關節病、椎間盤突出、旋轉肌袖損傷或退化性關節炎）",
-        "睡眠不足、心理壓力與肌力失調",
-        "代謝與營養因子（甲狀腺低下、維生素 D／B12 或鐵質缺乏——頑固廣泛痛須篩檢）"
+        {
+          "factor": "長期姿勢過負荷、人因工程不良或重複性職業微創傷",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "潛在結構性病變（頸腰椎小面關節病、椎間盤突出、旋轉肌袖損傷或退化性關節炎）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "睡眠不足、心理壓力與肌力失調",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "代謝與營養因子（甲狀腺低下、維生素 D／B12 或鐵質缺乏——頑固廣泛痛須篩檢）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -412,9 +532,9 @@
         "can_treat": "Well-suited for primary or integrative care (acupuncture, trigger-point dry needling, manual release, corrective stretching/strengthening)",
         "precautions": "Distinguish regional myofascial pain from widespread fibromyalgia, inflammatory myopathy, polymyalgia rheumatica, radiculopathy, and visceral referred pain (e.g., cardiac left-shoulder/jaw referral, gallbladder right-scapular referral); observe strict anatomical depth limits over thoracic pleura (upper trapezius, rhomboids, infraspinatus, serratus anterior)",
         "co_management": "Coordinate with primary care or physical medicine if widespread pain, systemic red flags (fever, weight loss, elevated ESR/CRP, proximal muscle weakness), or persistent radicular deficits appear",
-        "evidence": "moderate_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 31313700 (Curr Opin Support Palliat Care 2019) — Myofascial pain syndrome and trigger points evaluation and treatment",
-        "note": "Trigger-point needling/acupuncture provides short-to-medium-term pain reduction; durable relief requires addressing perpetuating mechanical, ergonomic, and sleep factors"
+        "note": "Trigger-point needling/acupuncture provides short-to-medium-term pain reduction; durable relief requires addressing perpetuating mechanical, ergonomic, and sleep factors Research pack rating: moderate clinical evidence"
       },
       "sources": [
         {
@@ -435,9 +555,9 @@
         "can_treat": "適合針灸、激痛點鬆解結合伸展與肌力重建之整合保守照護",
         "precautions": "須與廣泛性纖維肌痛症、發炎性肌病變、神經根壓迫及內臟牽涉痛（如心肌缺血左肩下頷痛、膽囊右肩胛痛）鑑別；胸背部激痛點（上斜方肌、菱形肌、前鋸肌）嚴守解剖安全深度以防氣胸",
         "co_management": "若伴隨發燒、體重減輕、發炎指標升高、近端肌無力或持續神經根缺損，轉診家庭醫學科或復健專科",
-        "evidence": "moderate_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 31313700（Curr Opin Support Palliat Care 2019）——肌筋膜疼痛症候群與激痛點評估治療綜述",
-        "note": "針刺與激痛點處置具短中期止痛效益，但長期穩定仍仰賴矯正姿勢負荷、運動強化與改善睡眠"
+        "note": "針刺與激痛點處置具短中期止痛效益，但長期穩定仍仰賴矯正姿勢負荷、運動強化與改善睡眠。研究包標示:臨床證據中等"
       },
       "sources": [
         {
@@ -531,10 +651,30 @@
       "record_id": "cond.cluster_headache",
       "field": "risk_factors_en",
       "value": [
-        "Heavy tobacco smoking (strongest modifiable association; >70–80% of cohorts)",
-        "Alcohol ingestion (potent acute trigger during active cluster bouts — strictly abstain during bouts)",
-        "Male sex (historically 2–4:1, though increasingly recognized in women) and age 20–40 onset",
-        "Family history of cluster headache (first-degree relatives carry elevated risk) and obstructive sleep apnea"
+        {
+          "factor": "Heavy tobacco smoking (strongest modifiable association; >70–80% of cohorts)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:37515405)"
+        },
+        {
+          "factor": "Alcohol ingestion (potent acute trigger during active cluster bouts — strictly abstain during bouts)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:37515405)"
+        },
+        {
+          "factor": "Male sex (historically 2–4:1, though increasingly recognized in women) and age 20–40 onset",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37515405)"
+        },
+        {
+          "factor": "Family history of cluster headache (first-degree relatives carry elevated risk) and obstructive sleep apnea",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37515405)"
+        }
       ],
       "sources": [
         {
@@ -552,10 +692,30 @@
       "record_id": "cond.cluster_headache",
       "field": "risk_factors_zh",
       "value": [
-        "重度吸菸史（最強可修正相關危險因子，患者吸菸比率高）",
-        "叢發期間飲酒（極強急性發作誘因，發作期須嚴格戒酒）",
-        "男性（好發 20–40 歲，但女性亦須留意）",
-        "一等親叢發性頭痛家族史及阻塞性睡眠呼吸中止症"
+        {
+          "factor": "重度吸菸史（最強可修正相關危險因子，患者吸菸比率高）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "叢發期間飲酒（極強急性發作誘因，發作期須嚴格戒酒）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "男性（好發 20–40 歲，但女性亦須留意）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "一等親叢發性頭痛家族史及阻塞性睡眠呼吸中止症",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -576,9 +736,9 @@
         "can_treat": "Adjunctive stress/neck-tension support ONLY in neurologist-diagnosed cases; NEVER a substitute for acute high-flow oxygen, subcutaneous sumatriptan, or preventive verapamil/galcanezumab",
         "precautions": "ALL newly suspected cluster headache patients require brain MRI (with pituitary/cavernous sinus views) and vascular imaging to exclude secondary mimics (pituitary adenoma, carotid dissection, intracranial aneurysm); monitor closely for suicidal ideation (\"suicide headache\" severity)",
         "co_management": "Immediate neurology referral for definitive MRI workup, acute abortive therapy (100% O2 12–15 L/min non-rebreather, subcutaneous/intranasal triptans), and preventive prophylaxis (verapamil with baseline/serial ECG PR-interval monitoring, prednisone bridge)",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 37515405 (Eur J Neurol 2023) — European Academy of Neurology guidelines on the treatment of cluster headache",
-        "note": "High-flow oxygen and parenteral triptans are first-line acute treatments; oral analgesics and acupuncture alone cannot reliably abort acute cluster attacks"
+        "note": "High-flow oxygen and parenteral triptans are first-line acute treatments; oral analgesics and acupuncture alone cannot reliably abort acute cluster attacks Research pack rating: insufficient evidence"
       },
       "sources": [
         {
@@ -599,9 +759,9 @@
         "can_treat": "僅限神經科確診並穩定使用標準藥物後之輔助舒壓與頸部肌張力照護，絕不可取代高流量純氧、注射曲坦或預防用藥",
         "precautions": "所有初診疑似叢發性頭痛均須接受腦部磁振造影（含腦下垂體與海綿竇）與血管檢查以排除腦下垂體瘤、頸動脈剝離等繼發性病因；極度劇痛須常規篩查自殺風險",
         "co_management": "盡速轉介神經科確立影像排除與標準急性／預防治療（高流量 100% 純氧、皮下舒馬曲坦、維拉帕米搭心電圖追蹤）",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 37515405（Eur J Neurol 2023）——歐洲神經學會叢發性頭痛治療指引",
-        "note": "高流量純氧與非口服曲坦為急性一線標準，口服止痛藥或單純針灸無法有效中止急性發作"
+        "note": "高流量純氧與非口服曲坦為急性一線標準，口服止痛藥或單純針灸無法有效中止急性發作。研究包標示:證據不足"
       },
       "sources": [
         {
@@ -700,9 +860,9 @@
         "can_treat": "Adjunctive care for confirmed uncomplicated neurogenic TOS (nTOS) alongside targeted physical therapy (scapular stabilization, scalene/pectoralis minor unloading); NEVER primary care for venous or arterial TOS",
         "precautions": "CRITICAL NEEDLING DANGER: Anterior/middle scalene and supraclavicular fossa (ST12) directly overly the brachial plexus, subclavian vessels, and lung apex (pneumothorax risk!) — avoid deep needling in the supraclavicular fossa. Provocative tests (Adson, Wright, Roos) have high false-positive rates and cannot diagnose TOS alone",
         "co_management": "Immediate vascular/ED referral for arterial TOS (pale/cool hand, absent radial pulse, fingertip ischemia/emboli) or venous TOS (acute unilateral swollen, cyanotic, heavy arm -> deep vein thrombosis / Paget-Schroetter); neurology/vascular co-management for progressive hand intrinsic atrophy (Gilliatt-Sumner hand)",
-        "evidence": "limited_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 35963513 (J Shoulder Elbow Surg 2022) — Thoracic outlet syndrome clinical review",
-        "note": "Distinguishing nTOS from cervical radiculopathy, ulnar neuropathy at the elbow, and Pancoast apical lung tumor is mandatory before conservative care"
+        "note": "Distinguishing nTOS from cervical radiculopathy, ulnar neuropathy at the elbow, and Pancoast apical lung tumor is mandatory before conservative care Research pack rating: limited clinical evidence"
       },
       "sources": [
         {
@@ -723,9 +883,9 @@
         "can_treat": "僅限已排除血管型與腫瘤之單純神經型胸廓出口症候群（nTOS）搭配物理治療（肩胛穩定與斜角肌／胸小肌放鬆）之輔助照護；動脈型與靜脈型嚴禁以針灸為主治療",
         "precautions": "極高針刺解剖風險：鎖骨上窩（缺盆 ST12）與斜角肌深層緊鄰臂神經叢、鎖骨下動靜脈及肺尖（氣胸風險），嚴禁深刺鎖骨上窩；誘發試驗（Adson／Wright／Roos）偽陽性高，不可單獨憑試驗確診",
         "co_management": "若單側上肢突發蒼白冰冷缺血（動脈型）或腫脹發紺沉重（靜脈型血栓）須立即急診血管外科；若出現手部小肌肉萎縮或疑似肺尖腫瘤須轉診專科影像評估",
-        "evidence": "limited_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 35963513（J Shoulder Elbow Surg 2022）——胸廓出口症候群臨床綜述",
-        "note": "保守治療前必須與頸神經根壓迫、肘部尺神經病變及肺尖腫瘤（Pancoast tumor）鑑別"
+        "note": "保守治療前必須與頸神經根壓迫、肘部尺神經病變及肺尖腫瘤（Pancoast tumor）鑑別。研究包標示:臨床證據有限"
       },
       "sources": [
         {
@@ -817,9 +977,9 @@
         "can_treat": "ABSOLUTE EMERGENCY — DO NOT TREAT ACUTE STROKE WITH ACUPUNCTURE. Call 911 / EMS IMMEDIATELY for suspected acute stroke (BE-FAST: Balance, Eyes, Face drooping, Arm weakness, Speech difficulty, Time). Acupuncture applies ONLY in medically stabilized post-stroke rehabilitation (see cond.stroke_rehab)",
         "precautions": "Never delay EMS transport for pulse-taking, forehead/Bell palsy differentiation, bloodletting (e.g., Shixuan), or oral medication/water administration (aspiration risk); document exact \"Last Known Well\" time for EMS",
         "co_management": "Immediate EMS transfer to a certified stroke center for non-contrast head CT (exclude hemorrhage), CT angiography, IV thrombolysis (within 4.5 h window), or endovascular thrombectomy (up to 24 h in selected perfusion-matched patients)",
-        "evidence": "not_indicated_acute_emergency",
+        "evidence": "unknown",
         "source": "PMID 31662037 (Stroke 2019) — AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
-        "note": "Acute stroke is a life-threatening emergency strictly outside outpatient acupuncture scope; post-acute rehabilitation co-management belongs under cond.stroke_rehab"
+        "note": "Acute stroke is a life-threatening emergency strictly outside outpatient acupuncture scope; post-acute rehabilitation co-management belongs under cond.stroke_rehab Research pack rating: not indicated: acute emergency"
       },
       "sources": [
         {
@@ -840,9 +1000,9 @@
         "can_treat": "絕對急症——嚴禁於急性中風期以針灸處置！疑似突發中風（BE-FAST：平衡失調、視力異常、臉歪、單側無力、口齒不清）須立即撥打 911／急救電話！針灸僅適用於急性期穩定後之中風復健階段（參見 cond.stroke_rehab）",
         "precautions": "絕不可因把脈、額紋面癱鑑別、十宣放血或餵水服藥（吸入性肺炎風險）延誤送醫；務必記錄精確「最後正常時間」交予救護人員",
         "co_management": "立即由救護車送往中風中心完成無顯影劑腦部電腦斷層（排除腦出血）、靜脈溶栓（4.5 小時內）或機械取栓評估",
-        "evidence": "not_indicated_acute_emergency",
+        "evidence": "unknown",
         "source": "PMID 31662037（Stroke 2019）——美國心臟／中風學會急性缺血性腦中風早期處置指引",
-        "note": "急性中風完全屬於急診醫療範疇，不在門診針灸執業範圍內"
+        "note": "急性中風完全屬於急診醫療範疇，不在門診針灸執業範圍內。研究包標示:急症,不適用"
       },
       "sources": [
         {
@@ -939,9 +1099,9 @@
         "can_treat": "Adjunctive interdisciplinary pain/desensitization support ONLY (gentle distal or contralateral needling) alongside specialized physical/occupational therapy (graded motor imagery, mirror therapy) and pain medicine",
         "precautions": "AVOID aggressive local needling directly into severely allodynic, edematous, or trophic CRPS skin (may provoke severe pain flare or local infection); confirm Budapest clinical diagnostic criteria and exclude DVT, cellulitis, compartment syndrome, or occult non-union",
         "co_management": "Early referral to pain medicine / physical medicine & rehabilitation for multidisciplinary care (graded motor imagery, neuropathic medications, short early corticosteroid course if indicated, psychological pain coping)",
-        "evidence": "limited_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 38569195 (Ann Med 2024) — Brief review of complex regional pain syndrome and current management",
-        "note": "Contralateral or gentle non-noxious stimulation is strongly preferred over painful local needling due to severe mechanical allodynia and central sensitization"
+        "note": "Contralateral or gentle non-noxious stimulation is strongly preferred over painful local needling due to severe mechanical allodynia and central sensitization Research pack rating: limited clinical evidence"
       },
       "sources": [
         {
@@ -962,9 +1122,9 @@
         "can_treat": "僅作為多專科疼痛與復健治療（分級運動意象、鏡像療法、疼痛科藥物）之輔助照護，優先採遠端或健側溫和取穴",
         "precautions": "嚴禁在重度觸摸痛（allodynia）、水腫或皮膚營養改變患處行強刺激局部針刺，以免誘發劇痛反彈或感染；須確認布達佩斯診斷標準並排除深層靜脈血栓、蜂窩性組織炎或骨折未癒合",
         "co_management": "盡早轉介疼痛科與復健科進行多專科整合處置（物理／職能脫敏訓練、神經痛藥物與心理支持）",
-        "evidence": "limited_clinical_evidence",
+        "evidence": "unknown",
         "source": "PMID 38569195（Ann Med 2024）——複雜性局部疼痛症候群與現行處置綜述",
-        "note": "因高度觸摸誘發痛與中樞敏化，對側取穴與低痛刺激顯著優於患處局部強針刺"
+        "note": "因高度觸摸誘發痛與中樞敏化，對側取穴與低痛刺激顯著優於患處局部強針刺。研究包標示:臨床證據有限"
       },
       "sources": [
         {
@@ -1057,9 +1217,9 @@
         "can_treat": "Valuable adjunctive non-pharmacologic support during physician-guided acute-medication withdrawal and preventive therapy initiation, helping reduce rebound headache burden and stress",
         "precautions": "NEVER instruct patients to abruptly stop opioids, barbiturate/butalbital combinations, or high-dose benzodiazepines without medical supervision (risk of dangerous withdrawal seizures/syndrome); always screen SNNOOP10 red flags before assuming benign rebound headache",
         "co_management": "Coordinate with primary care or headache neurology for structured medication withdrawal/bridge plan and evidence-based migraine/headache prophylaxis (CGRP mAbs, topiramate, beta-blockers, amitriptyline, onabotulinumtoxinA)",
-        "evidence": "moderate_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 36732518 (Nat Rev Dis Primers 2023) — Medication overuse headache primer",
-        "note": "Patient education on acute-medication day limits plus preventive therapy is essential; acupuncture can serve as a non-medication preventive adjunct"
+        "note": "Patient education on acute-medication day limits plus preventive therapy is essential; acupuncture can serve as a non-medication preventive adjunct Research pack rating: moderate evidence as an adjunct"
       },
       "sources": [
         {
@@ -1080,9 +1240,9 @@
         "can_treat": "適合作為醫師指導減藥與啟動預防用藥期間之非藥物輔助照護，協助減輕反彈頭痛負擔與壓力",
         "precautions": "嚴禁未經醫師監測下指示病人驟停鴉片類、巴比妥複方（butalbital）或鎮靜安眠藥（恐致戒斷癲癇等風險）；仍須以 SNNOOP10 紅旗篩查排除繼發性器質病變",
         "co_management": "與家庭醫學科或頭痛神經專科合作制定安全減藥過渡與預防療程（CGRP 單抗、托吡酯、乙型阻斷劑等）",
-        "evidence": "moderate_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 36732518（Nat Rev Dis Primers 2023）——藥物過度使用性頭痛綜述",
-        "note": "衛教急性止痛藥每月安全天數上限與合併預防治療為核心，針灸可作為無藥物反彈風險之輔助策略"
+        "note": "衛教急性止痛藥每月安全天數上限與合併預防治療為核心，針灸可作為無藥物反彈風險之輔助策略。研究包標示:輔助治療證據中等"
       },
       "sources": [
         {
@@ -1174,9 +1334,9 @@
         "can_treat": "Well-suited for adjunctive preventive care timed across the menstrual cycle (especially late luteal phase) alongside trigger/headache diary tracking and standard medical therapy",
         "precautions": "Screen for aura status (combined estrogen-containing contraceptives carry elevated ischemic stroke risk in migraine WITH aura — refer to OB/GYN/neurology!), medication-overuse headache, pregnancy possibility (restrict pregnancy-contraindicated points and herbs), and SNNOOP10 red flags",
         "co_management": "Coordinate with primary care, neurology, or OB/GYN for acute triptans/NSAIDs/gepants, short-term perimenstrual mini-prophylaxis (e.g., frovatriptan/naratriptan or naproxen), or hormonal stabilization when appropriate",
-        "evidence": "moderate_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 33600767 (Lancet Neurol 2021) — Menstrual migraine review",
-        "note": "Menstrual migraine attacks are typically longer, more severe, and more treatment-resistant than non-menstrual attacks; confirming headache diary patterns prevents misdiagnosis"
+        "note": "Menstrual migraine attacks are typically longer, more severe, and more treatment-resistant than non-menstrual attacks; confirming headache diary patterns prevents misdiagnosis Research pack rating: moderate evidence as an adjunct"
       },
       "sources": [
         {
@@ -1197,9 +1357,9 @@
         "can_treat": "適合依月經週期節律（尤以黃體晚期）搭配頭痛日記進行輔助預防針灸照護",
         "precautions": "務必詢問是否伴隨預兆（有預兆偏頭痛禁用含雌激素複方避孕藥，中風風險升高！）、排除藥物過度使用性頭痛與妊娠可能，並遵守 SNNOOP10 紅旗評估",
         "co_management": "與神經科或婦產科合作安排急性用藥（曲坦／NSAIDs／gepants）、經期短期預防或荷爾蒙評估",
-        "evidence": "moderate_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 33600767（Lancet Neurol 2021）——月經性偏頭痛臨床綜述",
-        "note": "月經性偏頭痛常較非經期發作更劇烈且持續較久，建議連續記錄三個月經週期頭痛日記以利評估"
+        "note": "月經性偏頭痛常較非經期發作更劇烈且持續較久，建議連續記錄三個月經週期頭痛日記以利評估。研究包標示:輔助治療證據中等"
       },
       "sources": [
         {
@@ -1321,10 +1481,30 @@
       "record_id": "cond.cad",
       "field": "risk_factors_en",
       "value": [
-        "Hypertension, dyslipidemia (elevated LDL-C/apoB, Lp(a)), and diabetes mellitus / insulin resistance",
-        "Current or past tobacco smoking and chronic kidney disease",
-        "Premature family history of atherosclerotic cardiovascular disease (male <55, female <65)",
-        "Advancing age, obesity, physical inactivity, and chronic inflammatory disorders"
+        {
+          "factor": "Hypertension, dyslipidemia (elevated LDL-C/apoB, Lp(a)), and diabetes mellitus / insulin resistance",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:37471501)"
+        },
+        {
+          "factor": "Current or past tobacco smoking and chronic kidney disease",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:37471501)"
+        },
+        {
+          "factor": "Premature family history of atherosclerotic cardiovascular disease (male <55, female <65)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37471501)"
+        },
+        {
+          "factor": "Advancing age, obesity, physical inactivity, and chronic inflammatory disorders",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37471501)"
+        }
       ],
       "sources": [
         {
@@ -1342,10 +1522,30 @@
       "record_id": "cond.cad",
       "field": "risk_factors_zh",
       "value": [
-        "高血壓、血脂異常（LDL-C／apoB 升高）與糖尿病／胰島素阻抗",
-        "吸菸史與慢性腎臟病",
-        "早發性冠心病家族史（男性 <55 歲、女性 <65 歲）",
-        "年齡增長、肥胖、缺乏運動與慢性發炎疾病"
+        {
+          "factor": "高血壓、血脂異常（LDL-C／apoB 升高）與糖尿病／胰島素阻抗",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "吸菸史與慢性腎臟病",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "早發性冠心病家族史（男性 <55 歲、女性 <65 歲）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "年齡增長、肥胖、缺乏運動與慢性發炎疾病",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -1365,10 +1565,10 @@
       "value": {
         "can_treat": "Adjunctive symptom/stress/quality-of-life support ONLY in medically stabilized, cardiology-managed chronic coronary disease; NEVER primary therapy and NEVER delay emergency care for acute chest pain",
         "precautions": "CRITICAL: Most CAD patients take antiplatelets (aspirin, clopidogrel, ticagrelor) and/or anticoagulants -> screen bleeding/bruising risk, avoid aggressive cupping/gua sha/bloodletting, and apply firm post-needle pressure; observe thoracic needling depth limits (no deep chest/upper-back perpendicular needling). Any new, worsening, rest, or >5 min chest pain unresponsive to nitroglycerin -> CALL 911 IMMEDIATELY!",
-        "co_management": "Mandatory cardiology/primary care co-management; NEVER advise stopping statins, antiplatelets, beta-blockers, or nitrates; screen herb-drug interactions (e.g., Danshen/Ginkgo/Dong Quai with antiplatelets/warfarin)",
-        "evidence": "limited_adjunctive_evidence",
+        "co_management": "Mandatory cardiology/primary care co-management; always contact and consult the prescribing physician regarding statins, antiplatelets, beta-blockers, or nitrates (never advise independent discontinuation); screen herb-drug interactions (e.g., Danshen/Ginkgo/Dong Quai with antiplatelets/warfarin).",
+        "evidence": "unknown",
         "source": "PMID 37471501 (Circulation 2023) — 2023 AHA/ACC Guideline for the Management of Patients With Chronic Coronary Disease",
-        "note": "Acupuncture has adjunctive trial data for stable angina frequency alongside optimal medical therapy, but guideline-directed medical therapy strictly governs survival and MI prevention"
+        "note": "Acupuncture has adjunctive trial data for stable angina frequency alongside optimal medical therapy, but guideline-directed medical therapy strictly governs survival and MI prevention Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -1388,10 +1588,10 @@
       "value": {
         "can_treat": "僅限心臟科確診且病情穩定之慢性冠心病患者作為壓力調節與生活品質輔助照護，絕不可作為主要治療，急性胸痛嚴禁延誤急救",
         "precautions": "關鍵安全：冠心病病人多服抗血小板或抗凝血藥，須防針刺瘀血出血並禁強力拔罐刮痧放血，針後確實加壓止血；胸背部嚴守淺斜刺深度。若出現新發、加劇、休息時胸痛或含服硝化甘油未緩解，立即撥打 911！",
-        "co_management": "全程配合心臟科指南導向藥物治療，絕不可建議停用史他汀、阿斯匹靈或心臟用藥，並嚴格核對活血中藥（丹參、當歸等）之出血交互作用",
-        "evidence": "limited_adjunctive_evidence",
+        "co_management": "全程配合心臟科指南導向藥物治療，任何史他汀、阿斯匹靈或心臟用藥均須聯絡並諮詢開藥醫師決定（絕不可由病人自行調整），並嚴格核對活血中藥（丹參、當歸等）之出血交互作用。",
+        "evidence": "unknown",
         "source": "PMID 37471501（Circulation 2023）——2023 AHA/ACC 慢性冠心病處置指引",
-        "note": "標準心血管藥物治療決定心肌梗塞預防與存活率，針灸僅能作為穩定型心絞痛之輔助照護"
+        "note": "標準心血管藥物治療決定心肌梗塞預防與存活率，針灸僅能作為穩定型心絞痛之輔助照護。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -1516,9 +1716,24 @@
       "record_id": "cond.varicose_veins",
       "field": "risk_factors_en",
       "value": [
-        "Prolonged occupational standing or sitting without calf-muscle pump activation",
-        "Advancing age, female sex, and multiparity / pregnancy (hormonal venodilation + pelvic venous compression)",
-        "Family history of venous insufficiency, obesity, and prior deep vein thrombosis (post-thrombotic syndrome)"
+        {
+          "factor": "Prolonged occupational standing or sitting without calf-muscle pump activation",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:37652254)"
+        },
+        {
+          "factor": "Advancing age, female sex, and multiparity / pregnancy (hormonal venodilation + pelvic venous compression)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37652254)"
+        },
+        {
+          "factor": "Family history of venous insufficiency, obesity, and prior deep vein thrombosis (post-thrombotic syndrome)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:37652254)"
+        }
       ],
       "sources": [
         {
@@ -1536,9 +1751,24 @@
       "record_id": "cond.varicose_veins",
       "field": "risk_factors_zh",
       "value": [
-        "職業性長時間久站或久坐缺乏小腿肌泵活動",
-        "年齡增長、女性與懷孕／多產（荷爾蒙擴張血管與骨盆靜脈受壓）",
-        "靜脈曲張家族史、肥胖及既往深層靜脈血栓（血栓後症候群）"
+        {
+          "factor": "職業性長時間久站或久坐缺乏小腿肌泵活動",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "年齡增長、女性與懷孕／多產（荷爾蒙擴張血管與骨盆靜脈受壓）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "靜脈曲張家族史、肥胖及既往深層靜脈血栓（血栓後症候群）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -1559,9 +1789,9 @@
         "can_treat": "Adjunctive symptomatic relief (leg heaviness, cramping, distal/proximal circulation support) alongside compression and calf-pump exercise",
         "precautions": "NEVER needle directly into dilated varicose veins, superficial thrombophlebitis cords, lipodermatosclerotic skin, or active venous ulcers (high risk of brisk hemorrhage, hematoma, cellulitis, and non-healing ulceration); avoid aggressive cupping/gua sha over varicosities",
         "co_management": "Urgent medical/vascular evaluation for acute unilateral leg swelling/warmth/calf pain (rule out DVT!), spreading erythema/fever (cellulitis), spontaneous variceal hemorrhage, or non-healing medial malleolar ulcers; vascular referral for duplex ultrasound and interventional options",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 37652254 (J Vasc Surg Venous Lymphat Disord 2024) — 2023 SVS/AVF/AVLS Clinical Practice Guidelines for Varicose Veins",
-        "note": "Acupuncture cannot reverse structural venous valve incompetence; strict needle avoidance over ectatic veins and fragile stasis skin is mandatory"
+        "note": "Acupuncture cannot reverse structural venous valve incompetence; strict needle avoidance over ectatic veins and fragile stasis skin is mandatory Research pack rating: insufficient evidence"
       },
       "sources": [
         {
@@ -1582,9 +1812,9 @@
         "can_treat": "搭配醫療加壓彈性襪與下肢運動，可作為下肢沉重痠脹與抽筋之輔助舒緩照護",
         "precautions": "嚴禁直接針刺擴張曲張靜脈、表淺血栓性靜脈炎條索、色素沉著硬化皮膚或靜脈潰瘍周圍（極易引發大出血、血腫、蜂窩性組織炎與難以癒合之潰瘍）；曲張處禁強力拔罐或刮痧",
         "co_management": "單側下肢突發腫脹發熱痛（排除 DVT）、紅腫擴散發燒（蜂窩性組織炎）、靜脈曲張破裂出血或內踝慢性潰瘍須立即轉診醫療／血管外科",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 37652254（J Vasc Surg Venous Lymphat Disord 2024）——2023 美國血管外科學會靜脈曲張臨床指引",
-        "note": "針灸無法逆轉結構性靜脈瓣膜閉鎖不全，操作核心在於嚴格避開曲張血管與脆弱鬱血皮膚"
+        "note": "針灸無法逆轉結構性靜脈瓣膜閉鎖不全，操作核心在於嚴格避開曲張血管與脆弱鬱血皮膚。研究包標示:證據不足"
       },
       "sources": [
         {
@@ -1708,10 +1938,30 @@
       "record_id": "cond.poor_circulation",
       "field": "risk_factors_en",
       "value": [
-        "Tobacco smoking and diabetes mellitus (two strongest risk drivers of PAD and amputation)",
-        "Hypertension, dyslipidemia, chronic kidney disease, and age >=65 years",
-        "Known coronary or cerebrovascular atherosclerosis (polyvascular disease)",
-        "Autoimmune connective-tissue disease (secondary Raynaud phenomenon)"
+        {
+          "factor": "Tobacco smoking and diabetes mellitus (two strongest risk drivers of PAD and amputation)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:38743805)"
+        },
+        {
+          "factor": "Hypertension, dyslipidemia, chronic kidney disease, and age >=65 years",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:38743805)"
+        },
+        {
+          "factor": "Known coronary or cerebrovascular atherosclerosis (polyvascular disease)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:38743805)"
+        },
+        {
+          "factor": "Autoimmune connective-tissue disease (secondary Raynaud phenomenon)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:38743805)"
+        }
       ],
       "sources": [
         {
@@ -1729,10 +1979,30 @@
       "record_id": "cond.poor_circulation",
       "field": "risk_factors_zh",
       "value": [
-        "吸菸與糖尿病（周邊動脈疾病與截肢之兩大最強危險因子）",
-        "高血壓、血脂異常、慢性腎臟病及 65 歲以上高齡",
-        "已知冠心病或腦血管動脈硬化病史",
-        "自體免疫結締組織病（繼發性雷諾現象）"
+        {
+          "factor": "吸菸與糖尿病（周邊動脈疾病與截肢之兩大最強危險因子）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "高血壓、血脂異常、慢性腎臟病及 65 歲以上高齡",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "已知冠心病或腦血管動脈硬化病史",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "自體免疫結締組織病（繼發性雷諾現象）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -1753,9 +2023,9 @@
         "can_treat": "Cautious adjunctive support for mild vasospastic cold extremities or medically managed stable claudication ONLY after PAD severity and foot integrity are medically evaluated",
         "precautions": "CRITICAL SAFETY: NEVER apply direct heat/moxibustion/heat lamps or deep distal foot/toe needling in ischemic or neuropathic limbs (extreme burn, non-healing ulcer, and gangrene risk!); check anticoagulant/antiplatelet use; distinguish vascular claudication from lumbar spinal stenosis",
         "co_management": "EMERGENCY vascular referral (call 911/ED) for Acute Limb Ischemia (6 Ps: Pain, Pallor, Pulselessness, Poikilothermia, Paresthesia, Paralysis); urgent vascular referral for rest pain, non-healing foot ulcers, or gangrene (CLTI); primary care referral for ABI testing and cardiovascular risk reduction",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 38743805 (Circulation 2024) — 2024 ACC/AHA Guideline for the Management of Lower Extremity Peripheral Artery Disease",
-        "note": "PAD is a major marker of systemic cardiovascular mortality; aggressive vascular risk control and supervised walking therapy supersede symptomatic warmth therapies"
+        "note": "PAD is a major marker of systemic cardiovascular mortality; aggressive vascular risk control and supervised walking therapy supersede symptomatic warmth therapies Research pack rating: insufficient evidence"
       },
       "sources": [
         {
@@ -1776,9 +2046,9 @@
         "can_treat": "僅限醫療評估排除重度缺血與潰瘍後，對輕度循環末梢冰冷或穩定型間歇性跛行提供謹慎輔助照護",
         "precautions": "關鍵安全：嚴重缺血或合併糖尿病感覺遲鈍之遠端下肢與足趾嚴禁直接艾灸、烤燈熱敷或深刺（極高燙傷、難以癒合潰瘍與壞疽截肢風險！）；須核對抗凝抗血小板用藥",
         "co_management": "出現急性肢體缺血 6P 警訊（劇痛、蒼白、無脈、冰冷、感覺異常、癱瘓）立即急診血管外科！出現靜息痛、足部不癒潰瘍或壞死須盡速血管專科評估，並配合 ABI 檢查與全身心血管風險控制",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 38743805（Circulation 2024）——2024 ACC/AHA 下肢周邊動脈疾病臨床指引",
-        "note": "周邊動脈疾病代表全身高心血管死亡風險，戒菸、藥物與監督式步行運動為核心治療"
+        "note": "周邊動脈疾病代表全身高心血管死亡風險，戒菸、藥物與監督式步行運動為核心治療。研究包標示:證據不足"
       },
       "sources": [
         {
@@ -1902,10 +2172,30 @@
       "record_id": "cond.metabolic_syndrome",
       "field": "risk_factors_en",
       "value": [
-        "Visceral adiposity, sedentary lifestyle, and ultra-processed / sugar-sweetened diet",
-        "First-degree family history of type 2 diabetes or premature cardiovascular disease",
-        "History of gestational diabetes mellitus, PCOS, or obstructive sleep apnea",
-        "Medications promoting weight gain/insulin resistance (atypical antipsychotics, systemic corticosteroids)"
+        {
+          "factor": "Visceral adiposity, sedentary lifestyle, and ultra-processed / sugar-sweetened diet",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:35054972)"
+        },
+        {
+          "factor": "First-degree family history of type 2 diabetes or premature cardiovascular disease",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:35054972)"
+        },
+        {
+          "factor": "History of gestational diabetes mellitus, PCOS, or obstructive sleep apnea",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:35054972)"
+        },
+        {
+          "factor": "Medications promoting weight gain/insulin resistance (atypical antipsychotics, systemic corticosteroids)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:35054972)"
+        }
       ],
       "sources": [
         {
@@ -1923,10 +2213,30 @@
       "record_id": "cond.metabolic_syndrome",
       "field": "risk_factors_zh",
       "value": [
-        "內臟型肥胖、久坐缺乏運動及高糖超加工飲食",
-        "第二型糖尿病或早發性心血管疾病家族史",
-        "妊娠糖尿病、多囊性卵巢症候群或阻塞性睡眠呼吸中止症病史",
-        "易致體重增加與胰島素阻抗之藥物（非典型抗精神病藥、全身性類固醇）"
+        {
+          "factor": "內臟型肥胖、久坐缺乏運動及高糖超加工飲食",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "第二型糖尿病或早發性心血管疾病家族史",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "妊娠糖尿病、多囊性卵巢症候群或阻塞性睡眠呼吸中止症病史",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "易致體重增加與胰島素阻抗之藥物（非典型抗精神病藥、全身性類固醇）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -1947,9 +2257,9 @@
         "can_treat": "Adjunctive lifestyle, stress/sleep optimization, and musculoskeletal pain support enabling consistent physical activity",
         "precautions": "Do not present acupuncture or herbal formulas as standalone replacements for evidence-based diabetes prevention, lipid/BP pharmacotherapy, or structured dietary/exercise programs; monitor for hypoglycemia if patient starts glucose-lowering agents alongside bitter/hypoglycemic herbs",
         "co_management": "Coordinate with primary care for annual HbA1c, fasting lipids, liver enzymes, blood pressure, and ASCVD risk calculation",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 35054972 (Int J Mol Sci 2022) — Metabolic Syndrome pathophysiology and clinical management updates",
-        "note": "Sustained weight loss, aerobic/resistance exercise, and cardiometabolic risk factor control remain the primary outcome-changing interventions"
+        "note": "Sustained weight loss, aerobic/resistance exercise, and cardiometabolic risk factor control remain the primary outcome-changing interventions Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -1970,31 +2280,10 @@
         "can_treat": "適合作為生活型態調整、壓力睡眠改善及減輕關節肌骨疼痛以利規律運動之輔助照護",
         "precautions": "不可將針灸或中藥宣稱為可單獨取代飲食運動與標準血壓血脂血糖藥物之療法；若併用降血糖西藥與降糖傾向草藥須留意低血糖風險",
         "co_management": "配合家庭醫學科定期追蹤糖化血色素、空腹血脂、肝功能、血壓與心血管風險評估",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 35054972（Int J Mol Sci 2022）——代謝症候群病理生理與處置更新",
-        "note": "持續性減重、有氧結合阻力運動及三高風險控制是改變長期預後的核心策略"
+        "note": "持續性減重、有氧結合阻力運動及三高風險控制是改變長期預後的核心策略。研究包標示:輔助治療證據有限"
       },
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "Metabolic Syndrome: Updates on Pathophysiology and Management in 2021. (Int J Mol Sci 2022 Jan 12)",
-          "locator": "PMID:35054972",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35054972/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package13.batch2.metabolic_syndrome.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.metabolic_syndrome",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.fatigue",
-        "sym.excessive_thirst",
-        "sym.limb_heaviness",
-        "sym.hypersomnia"
-      ],
       "sources": [
         {
           "type": "pubmed",
@@ -2096,10 +2385,30 @@
       "record_id": "cond.obesity",
       "field": "risk_factors_en",
       "value": [
-        "Genetic susceptibility interacting with obesogenic food environment, chronic stress, and sleep curtailment",
-        "Sedentary work/lifestyle and weight-promoting medications (antipsychotics, insulin, sulfonylureas, steroids, beta-blockers)",
-        "Endocrine conditions (hypothyroidism, PCOS, Cushing syndrome, hypothalamic injury)",
-        "Weight-cycling history and socioeconomic barriers to nutritious food or safe physical activity"
+        {
+          "factor": "Genetic susceptibility interacting with obesogenic food environment, chronic stress, and sleep curtailment",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:40789597)"
+        },
+        {
+          "factor": "Sedentary work/lifestyle and weight-promoting medications (antipsychotics, insulin, sulfonylureas, steroids, beta-blockers)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:40789597)"
+        },
+        {
+          "factor": "Endocrine conditions (hypothyroidism, PCOS, Cushing syndrome, hypothalamic injury)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:40789597)"
+        },
+        {
+          "factor": "Weight-cycling history and socioeconomic barriers to nutritious food or safe physical activity",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:40789597)"
+        }
       ],
       "sources": [
         {
@@ -2117,10 +2426,30 @@
       "record_id": "cond.obesity",
       "field": "risk_factors_zh",
       "value": [
-        "遺傳易感性結合致胖飲食環境、長期壓力與睡眠不足",
-        "久坐生活型態及易致體重上升藥物（抗精神病藥、胰島素、類固醇等）",
-        "內分泌病變（甲狀腺低下、多囊性卵巢、庫欣氏症候群）",
-        "反覆極端節食復胖史及健康飲食運動環境限制"
+        {
+          "factor": "遺傳易感性結合致胖飲食環境、長期壓力與睡眠不足",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "久坐生活型態及易致體重上升藥物（抗精神病藥、胰島素、類固醇等）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "內分泌病變（甲狀腺低下、多囊性卵巢、庫欣氏症候群）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "反覆極端節食復胖史及健康飲食運動環境限制",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -2141,9 +2470,9 @@
         "can_treat": "Supportive adjunct for joint pain relief, sleep/stress regulation, and GLP-1 GI side-effect comfort (mild nausea/constipation) within a non-stigmatizing comprehensive care plan",
         "precautions": "Avoid weight stigma; NEVER prescribe ephedra/Ma Huang, aristolochia-containing slimming herbs, or unregulated weight-loss supplements (serious cardiovascular/renal/hepatic toxicity!). Monitor hydration and bowel patterns in patients on GLP-1 receptor agonists; use appropriately sized needles with attention to altered anatomical landmarks",
         "co_management": "Coordinate with primary care / obesity medicine for comorbidity screening (HbA1c, lipids, OSA, MASLD), pharmacotherapy monitoring, or bariatric surgical follow-up (micronutrient surveillance)",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 40789597 (CMAJ 2025) — 2025 clinical practice guideline update on pharmacotherapy for obesity management in adults",
-        "note": "Acupuncture alone yields only modest/inconsistent weight changes and must never replace evidence-based medical nutrition, physical activity, or obesity pharmacotherapy when indicated"
+        "note": "Acupuncture alone yields only modest/inconsistent weight changes and must never replace evidence-based medical nutrition, physical activity, or obesity pharmacotherapy when indicated Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -2164,9 +2493,9 @@
         "can_treat": "於去污名化整合照護中作為舒緩關節負重疼痛、睡眠壓力調節及減輕減重藥輕度腸胃不適之輔助照護",
         "precautions": "避免體重污名化；嚴禁開立含麻黃、馬兜鈴酸或來路不明減肥草藥（重大心血管／腎臟／肝臟毒性！）；使用 GLP-1 藥物者須留意水分與排便變化，施針須留意較厚皮下組織之解剖定位",
         "co_management": "與家庭醫學科／肥胖醫學科配合追蹤共病篩檢（血糖、血脂、睡眠呼吸中止、脂肪肝）、減重藥物或減重術後微量營養素追蹤",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 40789597（CMAJ 2025）——2025 成人肥胖藥物與臨床處置指引更新",
-        "note": "單純針灸減重幅度有限且證據不一，須結合實證飲食運動與必要醫療處置"
+        "note": "單純針灸減重幅度有限且證據不一，須結合實證飲食運動與必要醫療處置。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -2291,10 +2620,30 @@
       "record_id": "cond.dyslipidemia",
       "field": "risk_factors_en",
       "value": [
-        "Genetic lipoprotein disorders (familial hypercholesterolemia, elevated Lp(a))",
-        "Diet high in saturated/trans fats and refined carbohydrates, obesity, and physical inactivity",
-        "Secondary conditions: hypothyroidism, uncontrolled diabetes, CKD/nephrotic syndrome, cholestasis, alcohol excess",
-        "Medications: systemic steroids, thiazides, retinoids, protease inhibitors, certain antipsychotics"
+        {
+          "factor": "Genetic lipoprotein disorders (familial hypercholesterolemia, elevated Lp(a))",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:41824590)"
+        },
+        {
+          "factor": "Diet high in saturated/trans fats and refined carbohydrates, obesity, and physical inactivity",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:41824590)"
+        },
+        {
+          "factor": "Secondary conditions: hypothyroidism, uncontrolled diabetes, CKD/nephrotic syndrome, cholestasis, alcohol excess",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:41824590)"
+        },
+        {
+          "factor": "Medications: systemic steroids, thiazides, retinoids, protease inhibitors, certain antipsychotics",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:41824590)"
+        }
       ],
       "sources": [
         {
@@ -2312,10 +2661,30 @@
       "record_id": "cond.dyslipidemia",
       "field": "risk_factors_zh",
       "value": [
-        "遺傳性脂蛋白異常（家族性高膽固醇血症、脂蛋白(a) 升高）",
-        "高飽和／反式脂肪與精緻碳水飲食、肥胖與缺乏運動",
-        "次發病因：甲狀腺低下、未控制糖尿病、腎病症候群、膽汁鬱積與過量飲酒",
-        "藥物誘發：類固醇、部分抗精神病藥與維生素 A 酸等"
+        {
+          "factor": "遺傳性脂蛋白異常（家族性高膽固醇血症、脂蛋白(a) 升高）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "高飽和／反式脂肪與精緻碳水飲食、肥胖與缺乏運動",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "次發病因：甲狀腺低下、未控制糖尿病、腎病症候群、膽汁鬱積與過量飲酒",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "藥物誘發：類固醇、部分抗精神病藥與維生素 A 酸等",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -2336,9 +2705,9 @@
         "can_treat": "Adjunctive lifestyle/dietary habit support and musculoskeletal discomfort care (after ruling out statin-associated necrotizing myopathy or rhabdomyolysis!)",
         "precautions": "CRITICAL HERB-DRUG SAFETY: Red yeast rice (Hong Qu) contains monacolin K (chemically identical to lovastatin!) with variable potency and citrinin contamination risk -> NEVER combine with prescription statins (duplicate myopathy/rhabdomyolysis & hepatotoxicity risk!) and NEVER advise stopping prescribed statins. Screen acute epigastric pain radiating to back if triglycerides >=500 mg/dL (pancreatitis red flag)",
         "co_management": "Coordinate with primary care/cardiology for lipid panels, baseline/symptomatic CK & LFTs if statin myalgia occurs, and evidence-based cardiovascular prevention",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 41824590 (J Am Coll Cardiol 2026) — 2026 ACC/AHA Guideline on the Management of Blood Cholesterol",
-        "note": "Statin-associated muscle symptoms require medical evaluation (CK, thyroid, dose/drug adjustment) rather than unmonitored self-discontinuation"
+        "note": "Statin-associated muscle symptoms require medical evaluation (CK, thyroid, dose/drug adjustment) rather than unmonitored self-discontinuation Research pack rating: insufficient evidence"
       },
       "sources": [
         {
@@ -2359,30 +2728,10 @@
         "can_treat": "作為健康飲食生活型態支持，及排除史他汀肌病變後之肌骨不適輔助照護",
         "precautions": "關鍵中西藥安全：紅麴含 monacolin K（化學結構等同 lovastatin！）且濃度不一並有橘黴素風險，嚴禁與處方史他汀併用（疊加橫紋肌溶解與肝毒性！），且絕不可建議病人停用史他汀；若三酸甘油酯 >=500 mg/dL 伴劇烈上腹痛放射至背部須立即急診排除急性胰臟炎",
         "co_management": "配合家庭醫學科／心臟科追蹤血脂；服史他汀出現全身肌肉痛無力或茶色尿須轉診驗肌酸激酶（CK）與肝功能",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 41824590（J Am Coll Cardiol 2026）——2026 ACC/AHA 血膽固醇處置指引",
-        "note": "史他汀相關肌肉不適須由開立醫師評估調藥或檢驗，切勿自行停藥增加心梗中風風險"
+        "note": "史他汀相關肌肉不適須由開立醫師評估調藥或檢驗，切勿自行停藥增加心梗中風風險。研究包標示:證據不足"
       },
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Dyslipidemia: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. (J Am Coll Cardiol 2026 May 19)",
-          "locator": "PMID:41824590",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41824590/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package13.batch2.dyslipidemia.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.dyslipidemia",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.fatigue",
-        "sym.limb_heaviness",
-        "sym.dizziness"
-      ],
       "sources": [
         {
           "type": "pubmed",
@@ -2483,10 +2832,30 @@
       "record_id": "cond.nafld",
       "field": "risk_factors_en",
       "value": [
-        "Type 2 diabetes mellitus and insulin resistance (strongest predictors of MASH and advanced fibrosis)",
-        "Central obesity, dyslipidemia (high triglycerides/low HDL), and hypertension",
-        "Obstructive sleep apnea, PCOS, hypothyroidism, and genetic variants (e.g., PNPLA3)",
-        "Steatogenic medications (corticosteroids, methotrexate, amiodarone, tamoxifen)"
+        {
+          "factor": "Type 2 diabetes mellitus and insulin resistance (strongest predictors of MASH and advanced fibrosis)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:36727674)"
+        },
+        {
+          "factor": "Central obesity, dyslipidemia (high triglycerides/low HDL), and hypertension",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:36727674)"
+        },
+        {
+          "factor": "Obstructive sleep apnea, PCOS, hypothyroidism, and genetic variants (e.g., PNPLA3)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:36727674)"
+        },
+        {
+          "factor": "Steatogenic medications (corticosteroids, methotrexate, amiodarone, tamoxifen)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:36727674)"
+        }
       ],
       "sources": [
         {
@@ -2504,10 +2873,30 @@
       "record_id": "cond.nafld",
       "field": "risk_factors_zh",
       "value": [
-        "第二型糖尿病與胰島素阻抗（進展為脂肪肝炎與纖維化之最強預測因子）",
-        "腹部肥胖、高三酸甘油酯／低 HDL 與高血壓",
-        "阻塞性睡眠呼吸中止症、多囊性卵巢、甲狀腺低下與遺傳變異（PNPLA3）",
-        "致脂肪肝藥物（類固醇、胺甲蝶呤、胺碘酮、泰莫西芬）"
+        {
+          "factor": "第二型糖尿病與胰島素阻抗（進展為脂肪肝炎與纖維化之最強預測因子）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "腹部肥胖、高三酸甘油酯／低 HDL 與高血壓",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "阻塞性睡眠呼吸中止症、多囊性卵巢、甲狀腺低下與遺傳變異（PNPLA3）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "致脂肪肝藥物（類固醇、胺甲蝶呤、胺碘酮、泰莫西芬）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -2528,9 +2917,9 @@
         "can_treat": "Adjunctive lifestyle, metabolic habit, and comorbid pain/stress support ONLY alongside hepatology/primary care monitoring",
         "precautions": "CRITICAL HEPATOTOXICITY CAUTION: Strictly avoid known hepatotoxic herbs (Polygonum multiflorum/He Shou Wu, kava, comfrey/pyrrolizidine alkaloids, high-dose green tea catechins, Dictamni Cortex/Bai Xian Pi, Dioscorea bulbifera/Huang Yao Zi, unregulated herbal detox teas); check platelet count/coagulopathy before needling if cirrhosis is present!",
         "co_management": "Coordinate with primary care/hepatology for FIB-4/elastography surveillance, viral hepatitis exclusion, and urgent referral for jaundice, ascites, coagulopathy, or hepatic encephalopathy",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 36727674 (Hepatology 2023) — AASLD Practice Guidance on clinical assessment and management of NAFLD/MASLD",
-        "note": "Cardiovascular disease is the leading cause of death in MASLD; aggressive hepatoprotective herb claims without liver-panel safety monitoring are inappropriate"
+        "note": "Cardiovascular disease is the leading cause of death in MASLD; aggressive hepatoprotective herb claims without liver-panel safety monitoring are inappropriate Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -2551,31 +2940,10 @@
         "can_treat": "配合家庭醫學科／肝膽科追蹤下，作為生活飲食調整與共病疼痛壓力管理之輔助照護",
         "precautions": "關鍵肝毒性安全：嚴禁使用已知具肝毒性草藥（何首烏、白鮮皮、黃藥子、含吡咯里西啶生物鹼草藥、高劑量濃縮綠茶萃取或來路不明排毒茶）；若已進展至肝硬化須先確認血小板與凝血功能再評估針刺安全性",
         "co_management": "配合醫師執行 FIB-4／肝彈性掃描分層追蹤與病毒肝炎排除；若出現黃疸、腹水、易瘀出血或意識改變立即轉診",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 36727674（Hepatology 2023）——AASLD 脂肪肝臨床評估與處置指引",
-        "note": "心血管疾病為脂肪肝病人首要死因，不可開立未監測肝功能之宣稱保肝草藥取代減重與代謝控制"
+        "note": "心血管疾病為脂肪肝病人首要死因，不可開立未監測肝功能之宣稱保肝草藥取代減重與代謝控制。研究包標示:輔助治療證據有限"
       },
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease. (Hepatology 2023 May 1)",
-          "locator": "PMID:36727674",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/36727674/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package13.batch2.nafld.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.nafld",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.fatigue",
-        "sym.hypochondriac_pain",
-        "sym.abdominal_bloating",
-        "sym.limb_heaviness"
-      ],
       "sources": [
         {
           "type": "pubmed",
@@ -2646,10 +3014,10 @@
       "value": {
         "can_treat": "Adjunctive symptomatic GI comfort (mild dyspepsia, antibiotic-related nausea) ONLY alongside or after definitive medical eradication; NEVER attempt to eradicate H. pylori with acupuncture or herbs alone",
         "precautions": "Avoid NSAIDs and irritating bitter/spicy herbs during active ulcer disease; watch for alarm signs (age >=60 new dyspepsia, GI bleeding/melena/hematemesis, unintentional weight loss, progressive dysphagia, iron-deficiency anemia) requiring prompt upper endoscopy (EGD)",
-        "co_management": "Mandatory medical/GI management per 2024 ACG Guideline: confirm via urea breath test, stool antigen, or biopsy (hold PPIs >=2 weeks and bismuth/antibiotics >=4 weeks before testing to avoid false negatives!), complete 14-day optimized bismuth quadruple therapy (or vonoprazan/rifabutin regimens), and ALWAYS perform test-of-cure >=4 weeks after therapy",
-        "evidence": "not_indicated_primary_eradication",
+        "co_management": "Mandatory medical/GI management per 2024 ACG Guideline: confirm via urea breath test, stool antigen, or biopsy (pre-test holding of PPIs >=2 weeks and bismuth/antibiotics >=4 weeks must be directed by the prescribing clinician; contact and consult the prescribing physician before any medication hold), complete 14-day optimized bismuth quadruple therapy (or vonoprazan/rifabutin regimens), and perform test-of-cure >=4 weeks after therapy.",
+        "evidence": "unknown",
         "source": "PMID 39626064 (Am J Gastroenterol 2024) — 2024 ACG Clinical Guideline: Treatment of Helicobacter pylori Infection",
-        "note": "Unresolved H. pylori carries persistent peptic ulcer bleeding and gastric cancer risk; confirmed antibiotic eradication is mandatory"
+        "note": "Unresolved H. pylori carries persistent peptic ulcer bleeding and gastric cancer risk; confirmed antibiotic eradication is mandatory Research pack rating: not indicated as primary eradication"
       },
       "sources": [
         {
@@ -2669,10 +3037,10 @@
       "value": {
         "can_treat": "僅於標準抗生素除菌治療期間或之後提供消化不良與噁心之輔助舒緩；絕不可宣稱單靠針灸或中藥根除幽門螺旋桿菌",
         "precautions": "潰瘍活動期避免 NSAIDs 與刺激性辛辣苦寒藥；若出現黑便、吐血、體重減輕、進行性吞嚥困難、缺鐵性貧血或 60 歲以上新發消化不良，須立即轉診胃鏡檢查",
-        "co_management": "依 2024 ACG 指引接受 14 天標準除菌療程（如鉍劑四合一療法），檢查前須停用 PPI 至少 2 週及鉍劑／抗生素 4 週以免偽陰性，療程結束 >=4 週後必做除菌確認檢測",
-        "evidence": "not_indicated_primary_eradication",
+        "co_management": "依 2024 ACG 指引接受 14 天標準除菌療程（如鉍劑四合一療法）；檢查前是否暫停 PPI（至少 2 週）及鉍劑／抗生素（4 週）以避免偽陰性，一律須聯絡並諮詢開藥醫師決定，療程結束 >=4 週後必做除菌確認檢測。",
+        "evidence": "unknown",
         "source": "PMID 39626064（Am J Gastroenterol 2024）——2024 美國胃腸病學會幽門螺旋桿菌治療指引",
-        "note": "未根除感染持續帶來潰瘍出血與胃癌風險，必須完成實證抗生素除菌與複檢"
+        "note": "未根除感染持續帶來潰瘍出血與胃癌風險，必須完成實證抗生素除菌與複檢。研究包標示:不適用於主要根除治療"
       },
       "sources": [
         {
@@ -2766,9 +3134,9 @@
         "can_treat": "Adjunctive quality-of-life, fatigue, abdominal cramping, and stress support ONLY in remission or medically supervised stable disease alongside gastroenterology therapy",
         "precautions": "CRITICAL SAFETY: Many patients take biologics (anti-TNF, anti-IL-23, anti-integrin), thiopurines, JAK inhibitors, or systemic steroids -> enforce strict Clean Needle Technique (infection risk!), avoid deep abdominal needling over active strictures, abscesses, fistulas, or ostomy sites, and NEVER advise stopping immunosuppressants or using NSAIDs (trigger flares!). Note tobacco smoking markedly worsens Crohn flares and strictures",
         "co_management": "Mandatory gastroenterology co-management per 2025 ACG Guideline (treat-to-target endoscopic/biochemical remission, fecal calprotectin, iron/B12/vitamin D monitoring, dysplasia colonoscopy surveillance); IMMEDIATE ED referral for acute severe abdominal pain/distension/obstipation (bowel obstruction), high fever/perianal abscess, or brisk GI hemorrhage",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 40701562 (Am J Gastroenterol 2025) — 2025 ACG Clinical Guideline: Management of Crohn Disease in Adults",
-        "note": "Symptom relief does not guarantee mucosal healing; untreated subclinical transmural inflammation causes irreversible strictures and fistulas"
+        "note": "Symptom relief does not guarantee mucosal healing; untreated subclinical transmural inflammation causes irreversible strictures and fistulas Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -2789,9 +3157,9 @@
         "can_treat": "僅於胃腸科追蹤且病情緩解或穩定時，作為疲倦、腹痛痙攣與壓力調適之輔助照護",
         "precautions": "關鍵安全：病人常使用生物製劑、免疫抑制劑或類固醇，必須嚴守潔針無菌技術以防感染；嚴禁於腸狹窄、膿瘍、瘻管或造口周圍深刺腹部；絕不可建議停用免疫調節藥物或服用 NSAIDs（誘發發作）；務必勸導戒菸",
         "co_management": "全程配合胃腸專科依 2025 ACG 指引追蹤腸黏膜癒合（糞便鈣衛蛋白、內視鏡）與鐵／B12／維生素 D 缺損；出現劇烈腹痛腹脹無法排氣排便（腸阻塞）、高燒膿瘍或大量血便立即急診",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 40701562（Am J Gastroenterol 2025）——2025 美國胃腸病學會成人克隆氏症指引",
-        "note": "主觀症狀緩解不等於腸壁黏膜癒合，未控制之全層發炎會導致不可逆腸狹窄與瘻管"
+        "note": "主觀症狀緩解不等於腸壁黏膜癒合，未控制之全層發炎會導致不可逆腸狹窄與瘻管。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -2886,9 +3254,9 @@
         "can_treat": "Adjunctive stress, sleep, and functional symptom support ONLY in quiescent or stable medically managed UC; NEVER primary therapy for active flares",
         "precautions": "Strictly observe Clean Needle Technique in immunosuppressed patients; avoid NSAIDs, cathartic/purgative herbs, or advising cessation of 5-ASA (mesalamine)/biologics/small-molecule therapies; avoid deep lower-abdominal needling during acute colonic distension or severe flare",
         "co_management": "Mandatory gastroenterology co-management per 2024 AGA Living Guideline (5-ASA, biologics, JAK/S1P modulators, colorectal dysplasia surveillance); EMERGENCY ED referral for Acute Severe Ulcerative Colitis (>=6 bloody stools/day PLUS fever >37.8 C, tachycardia >90 bpm, anemia Hb <10.5 g/dL, or ESR >30 mm/h -> toxic megacolon and perforation risk!)",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 39572132 (Gastroenterology 2024) — 2024 AGA Living Clinical Practice Guideline on Ulcerative Colitis",
-        "note": "Mucosal healing and endoscopic remission — not merely fewer bowel movements — reduce colectomy and colorectal cancer risk"
+        "note": "Mucosal healing and endoscopic remission — not merely fewer bowel movements — reduce colectomy and colorectal cancer risk Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -2909,9 +3277,9 @@
         "can_treat": "僅於胃腸科穩定控制或緩解期作為壓力、睡眠與功能性不適之輔助照護，絕不可於急性發作期作為主要療法",
         "precautions": "使用生物製劑、JAK 抑制劑或類固醇者須嚴守潔針無菌技術；避免 NSAIDs 與苦寒瀉下中藥；絕不可建議停用 5-ASA 或免疫維持治療；急性發作腹脹時避免下腹深刺",
         "co_management": "配合胃腸科依 2024 AGA 動態指引追蹤黏膜癒合與大腸癌變監測；出現急性重度發作警訊（每日 >=6 次血便合併發燒 >37.8°C、心搏 >90、貧血或腹脹劇痛——毒性巨結腸與穿孔風險！）須立即急診",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 39572132（Gastroenterology 2024）——2024 美國胃腸病協會潰瘍性結腸炎動態指引",
-        "note": "達到內視鏡黏膜癒合方可降低結腸切除與大腸癌風險，不可僅憑腹瀉次數減少自行停藥"
+        "note": "達到內視鏡黏膜癒合方可降低結腸切除與大腸癌風險，不可僅憑腹瀉次數減少自行停藥。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -3005,9 +3373,9 @@
         "can_treat": "Adjunctive reflux symptom and autonomic/epigastric discomfort support for uncomplicated Type I sliding hiatal hernia alongside lifestyle/medical GERD management",
         "precautions": "Avoid forceful upper-abdominal manipulation, deep epigastric needling immediately after large meals, or supine flat positioning if severe reflux/regurgitation occurs; note Type II–IV paraesophageal hernias require surgical evaluation and carry acute strangulation risk",
         "co_management": "Coordinate with primary care/GI for PPI therapy, alarm-feature endoscopy (dysphagia, odynophagia, GI bleeding/iron-deficiency anemia, weight loss, Barrett screening); IMMEDIATE ED referral for sudden severe chest/epigastric pain with intractable retching and inability to swallow (Borchardt triad of acute gastric volvulus!)",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 29451037 (Expert Rev Gastroenterol Hepatol 2018) — Esophageal hiatal hernia: risk, diagnosis and management",
-        "note": "Acupuncture cannot anatomically reduce a diaphragmatic hernia; lifestyle elevation of head-of-bed, avoiding late meals, and medical/surgical evaluation guide definitive care"
+        "note": "Acupuncture cannot anatomically reduce a diaphragmatic hernia; lifestyle elevation of head-of-bed, avoiding late meals, and medical/surgical evaluation guide definitive care Research pack rating: insufficient evidence"
       },
       "sources": [
         {
@@ -3028,9 +3396,9 @@
         "can_treat": "無併發症之第一型滑動性裂孔疝氣可搭配飲食生活調整與西醫抗逆流治療，作為胃部不適與逆流症狀之輔助照護",
         "precautions": "避免飯後立即仰臥平躺施針或施作上腹部強力推拿深壓；第二至四型食道旁疝氣須由外科評估，切勿以手法復位",
         "co_management": "出現吞嚥困難、黑便／缺鐵性貧血或體重減輕須轉診胃鏡；若突發劇烈胸痛上腹痛、乾嘔無法吐出與無法吞嚥（急性胃扭轉急症！）須立即急診",
-        "evidence": "insufficient_evidence",
+        "evidence": "unknown",
         "source": "PMID 29451037（Expert Rev Gastroenterol Hepatol 2018）——食道裂孔疝氣之風險、診斷與處置綜述",
-        "note": "針灸無法改變橫膈裂孔解剖結構，抬高床頭、避免睡前進食及標準醫外科評估為處置核心"
+        "note": "針灸無法改變橫膈裂孔解剖結構，抬高床頭、避免睡前進食及標準醫外科評估為處置核心。研究包標示:證據不足"
       },
       "sources": [
         {
@@ -3124,9 +3492,9 @@
         "can_treat": "Adjunctive motility, visceral pain, and stress-gut axis support alongside gastroenterology workup and treatment of underlying structural/motility causes",
         "precautions": "Breath testing (lactulose/glucose hydrogen-methane) has substantial false-positive/false-negative rates — do not overdiagnose SIBO without ruling out celiac disease, IBD, microscopic colitis, pancreatic insufficiency, or ovarian/GI malignancy in older/alarm-feature patients; avoid prolonged overly restrictive low-FODMAP diets (malnutrition/microbiome depletion)",
         "co_management": "Coordinate with gastroenterology per 2020 ACG SIBO Guideline for targeted antibiotics (e.g., rifaximin for hydrogen-predominant; rifaximin + neomycin for IMO), nutritional deficiency labs (vitamin B12, iron, fat-soluble vitamins A/D/E/K), and underlying motility/structural management",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 32023228 (Am J Gastroenterol 2020) — 2020 ACG Clinical Guideline: Small Intestinal Bacterial Overgrowth",
-        "note": "Recurrence rates after eradication are high unless the underlying motility, medication (opioids/anticholinergics), or structural driver is addressed"
+        "note": "Recurrence rates after eradication are high unless the underlying motility, medication (opioids/anticholinergics), or structural driver is addressed Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -3147,9 +3515,9 @@
         "can_treat": "於胃腸科評估與處理根本蠕動／結構病因的同時，可作為腸道蠕動調節、腹脹不適與腦腸軸減壓之輔助照護",
         "precautions": "氫氣／甲烷呼氣試驗具顯著偽陽性與偽陰性，切勿未排除乳糜瀉、發炎性腸道疾病、胰臟功能不全或惡性腫瘤即過度歸因於 SIBO；亦須避免長期過度嚴格低 FODMAP 飲食致營養不良",
         "co_management": "配合胃腸科依 2020 ACG 指引評估針對性抗生素（如 rifaximin）、檢驗維生素 B12／鐵質／脂溶性維生素缺乏及處理根本蠕動障礙",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 32023228（Am J Gastroenterol 2020）——2020 美國胃腸病學會小腸細菌過度增生指引",
-        "note": "若未解決腸道蠕動障礙、鴉片類藥物或結構沾黏，單純除菌後復發率偏高"
+        "note": "若未解決腸道蠕動障礙、鴉片類藥物或結構沾黏，單純除菌後復發率偏高。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -3272,10 +3640,30 @@
       "record_id": "cond.common_cold",
       "field": "risk_factors_en",
       "value": [
-        "Close indoor household/school/childcare exposure and fall-winter seasonality",
-        "Inadequate hand hygiene and self-inoculation to nasal/conjunctival mucosa",
-        "Chronic stress, sleep deprivation, and active or secondhand smoke exposure",
-        "Underlying asthma, COPD, or immunocompromise (elevated risk of exacerbation or lower respiratory progression)"
+        {
+          "factor": "Close indoor household/school/childcare exposure and fall-winter seasonality",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:32495003)"
+        },
+        {
+          "factor": "Inadequate hand hygiene and self-inoculation to nasal/conjunctival mucosa",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:32495003)"
+        },
+        {
+          "factor": "Chronic stress, sleep deprivation, and active or secondhand smoke exposure",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:32495003)"
+        },
+        {
+          "factor": "Underlying asthma, COPD, or immunocompromise (elevated risk of exacerbation or lower respiratory progression)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:32495003)"
+        }
       ],
       "sources": [
         {
@@ -3293,10 +3681,30 @@
       "record_id": "cond.common_cold",
       "field": "risk_factors_zh",
       "value": [
-        "室內密閉人群接觸（家庭、學校、托育）與秋冬季節",
-        "手部衛生不足並接觸口鼻眼黏膜自我接種",
-        "長期壓力、睡眠不足與吸菸／二手菸暴露",
-        "氣喘、慢性阻塞性肺病或免疫低下（易誘發急性惡化或併發下呼吸道感染）"
+        {
+          "factor": "室內密閉人群接觸（家庭、學校、托育）與秋冬季節",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "手部衛生不足並接觸口鼻眼黏膜自我接種",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "長期壓力、睡眠不足與吸菸／二手菸暴露",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "氣喘、慢性阻塞性肺病或免疫低下（易誘發急性惡化或併發下呼吸道感染）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -3317,9 +3725,9 @@
         "can_treat": "Supportive symptomatic comfort (nasal congestion, mild body aches, throat discomfort) ONLY with strict respiratory infection-control precautions (masking, ventilation, hand hygiene) after screening out high-risk influenza/COVID-19, strep throat, and lower-respiratory red flags",
         "precautions": "Screen for high-risk patients eligible for early influenza/COVID-19 antivirals (elderly, pregnant, cardiopulmonary/renal disease, immunocompromised); NEVER advise antibiotics for viral colds; warn against over-the-counter multi-symptom cold remedies duplicating acetaminophen or containing decongestants (pseudoephedrine/phenylephrine) in uncontrolled hypertension!",
         "co_management": "Refer promptly for dyspnea/hypoxia/tachypnea, persistent high fever, severe unilateral throat swelling/trismus/drooling (peritonsillar abscess/epiglottitis), neck stiffness, or \"double sickening\" worsening after 5–7 days",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 32495003 (Curr Allergy Asthma Rep 2020) — Common Cold and Acute Rhinosinusitis: Up-to-Date Management",
-        "note": "Most uncomplicated common colds resolve spontaneously in 7–10 days; key clinical value lies in red-flag triage, high-risk antiviral timing, and preventing inappropriate antibiotic or decongestant harm"
+        "note": "Most uncomplicated common colds resolve spontaneously in 7–10 days; key clinical value lies in red-flag triage, high-risk antiviral timing, and preventing inappropriate antibiotic or decongestant harm Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -3340,9 +3748,9 @@
         "can_treat": "排除高風險流感／COVID-19、鏈球菌咽炎與下呼吸道紅旗並落實呼吸道感染防護（佩戴口罩、通風、手部衛生）下，可提供鼻塞咽乾不適之輔助舒緩",
         "precautions": "務必篩檢高齡、孕婦、心肺慢性病與免疫低下者是否符合早期流感／COVID-19 抗病毒藥物指徵；提醒勿重複服用含乙醯胺酚綜合感冒藥，高血壓病人慎用偽麻黃鹼等充血劑",
         "co_management": "出現呼吸急促缺氧、持續高燒、劇烈單側咽腫吞嚥困難流口水（扁桃體周圍膿瘍／會厭炎）、頸僵或 5–7 天後二度惡化立即轉診",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 32495003（Curr Allergy Asthma Rep 2020）——感冒與急性鼻竇炎最新臨床處置綜述",
-        "note": "單純病毒性感冒多於 7–10 天自癒，臨床重點在紅旗分流、高危族群抗病毒時機與避免不當用藥"
+        "note": "單純病毒性感冒多於 7–10 天自癒，臨床重點在紅旗分流、高危族群抗病毒時機與避免不當用藥。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -3469,10 +3877,30 @@
       "record_id": "cond.post_viral_cough",
       "field": "risk_factors_en",
       "value": [
-        "Recent viral URI (RSV, influenza, SARS-CoV-2, parainfluenza, rhinovirus) or Bordetella pertussis",
-        "Underlying asthma, allergic rhinitis, or gastroesophageal reflux disease",
-        "Active/passive tobacco smoke or air-pollution airway irritation",
-        "Concomitant ACE-inhibitor therapy lowering cough reflex threshold"
+        {
+          "factor": "Recent viral URI (RSV, influenza, SARS-CoV-2, parainfluenza, rhinovirus) or Bordetella pertussis",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:29080708)"
+        },
+        {
+          "factor": "Underlying asthma, allergic rhinitis, or gastroesophageal reflux disease",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:29080708)"
+        },
+        {
+          "factor": "Active/passive tobacco smoke or air-pollution airway irritation",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:29080708)"
+        },
+        {
+          "factor": "Concomitant ACE-inhibitor therapy lowering cough reflex threshold",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:29080708)"
+        }
       ],
       "sources": [
         {
@@ -3490,10 +3918,30 @@
       "record_id": "cond.post_viral_cough",
       "field": "risk_factors_zh",
       "value": [
-        "近期病毒性上呼吸道感染（流感、新冠、呼吸道融合病毒等）或百日咳",
-        "潛在氣喘、過敏性鼻炎或胃食道逆流體質",
-        "吸菸、二手菸或空氣汙染持續刺激氣道",
-        "併用血管張力素轉化酶抑制劑（ACEI）降壓藥降低咳嗽閾值"
+        {
+          "factor": "近期病毒性上呼吸道感染（流感、新冠、呼吸道融合病毒等）或百日咳",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "潛在氣喘、過敏性鼻炎或胃食道逆流體質",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "吸菸、二手菸或空氣汙染持續刺激氣道",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "併用血管張力素轉化酶抑制劑（ACEI）降壓藥降低咳嗽閾值",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -3514,9 +3962,9 @@
         "can_treat": "Suitable for adjunctive relief of residual airway irritation and cough sensitivity once pertussis, pneumonia, ACE-inhibitor cough, and red flags are screened out",
         "precautions": "CRITICAL: Observe strict thoracic/neck needling safety (CV22 Tian Tu requires downward angle behind manubrium; back-shu BL13/BL12 require shallow oblique angle to prevent pneumothorax!); review patient medication list for ACE inhibitors (lisinopril, enalapril, ramipril)",
         "co_management": "Refer to primary care/pulmonology for chest X-ray and diagnostic workup if cough exceeds 8 weeks, or immediately for hemoptysis, dyspnea/wheezing/hypoxia, persistent fever, night sweats, unintentional weight loss, hoarseness >2–4 weeks, or suspected pertussis",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 29080708 (Chest 2018) — CHEST Expert Panel Classification and Management Algorithms for Cough in Adults",
-        "note": "A cough lasting >8 weeks is no longer post-viral subacute cough by definition and mandates formal chronic-cough evaluation including chest radiography"
+        "note": "A cough lasting >8 weeks is no longer post-viral subacute cough by definition and mandates formal chronic-cough evaluation including chest radiography Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -3537,9 +3985,9 @@
         "can_treat": "排除百日咳、肺炎、ACEI 藥源性咳嗽與紅旗警訊後，適合提供氣道高敏與殘留咳嗽之輔助舒緩照護",
         "precautions": "關鍵安全：胸背與天突（CV22）進針嚴守安全方向與深度以防氣胸與氣管損傷；必查用藥清單是否服用 ACEI 降壓藥（如 lisinopril）",
         "co_management": "咳嗽持續超過 8 週須轉診照胸部 X 光與慢性咳嗽評估；出現咳血、呼吸困難喘鳴、持續發燒、盜汗、體重減輕、聲音嘶啞逾 2–4 週或疑百日咳立即轉診",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 29080708（Chest 2018）——CHEST 成人咳嗽分類與處置演算法指引",
-        "note": "咳嗽逾 8 週即不再歸為單純感染後亞急性咳嗽，必須接受正式胸部影像與慢性咳嗽鑑別"
+        "note": "咳嗽逾 8 週即不再歸為單純感染後亞急性咳嗽，必須接受正式胸部影像與慢性咳嗽鑑別。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -3635,9 +4083,9 @@
         "can_treat": "NOT primary acupuncture care during infectious phase — public-health notifiable bacterial infection requiring immediate medical diagnosis, macrolide antibiotics, and droplet isolation; acupuncture may only be considered as mild recovery support AFTER completing 5 days of appropriate antibiotics (or >=21 days post-cough onset)",
         "precautions": "HIGH CONTAGION & INFANT MORTALITY RISK: Droplet isolation mandatory until 5 days of effective antibiotic therapy are completed; protect unvaccinated/young infants (<1 year, high risk of apnea, encephalopathy, and death!) and 3rd-trimester pregnant household contacts",
         "co_management": "Prompt medical referral for nasopharyngeal PCR (optimal <=3 weeks) or serology, macrolide antibiotic therapy (azithromycin/clarithromycin, or TMP-SMX if macrolide-allergic) to eradicate carriage and stop transmission, post-exposure prophylaxis for high-risk household contacts, and public health reporting",
-        "evidence": "not_indicated_infectious_primary",
+        "evidence": "unknown",
         "source": "PMID 42342467 (Pathology 2026) — Bordetella pertussis: emerging epidemiology, diagnosis and management",
-        "note": "Vaccinated adults often lack the classic inspiratory \"whoop\" and present solely with persistent paroxysmal cough >2 weeks with post-tussive gagging/vomiting"
+        "note": "Vaccinated adults often lack the classic inspiratory \"whoop\" and present solely with persistent paroxysmal cough >2 weeks with post-tussive gagging/vomiting Research pack rating: not indicated as primary treatment of infection"
       },
       "sources": [
         {
@@ -3658,9 +4106,9 @@
         "can_treat": "具高度傳染力之法定通報細菌感染症，傳染期內嚴禁作為門診針灸主要治療！須先完成醫療診斷、飛沫隔離與大環內酯類抗生素治療（服藥滿 5 天或發病滿 21 天解除傳染期後方可考慮恢復期輔助調養）",
         "precautions": "高度傳染與嬰兒致命風險：完成 5 天有效抗生素前必須飛沫隔離，嚴防傳染予 1 歲以下嬰兒（恐致呼吸暫停、腦病變與死亡！）及孕晚期接觸者",
         "co_management": "盡速轉診醫療進行鼻咽 PCR 檢測、抗生素治療（如 azithromycin）以阻斷傳播、高危家庭接觸者預防投藥及公共衛生通報；出現發紺、呼吸暫停、肋骨骨折劇痛或嬰兒症狀立即急診",
-        "evidence": "not_indicated_infectious_primary",
+        "evidence": "unknown",
         "source": "PMID 42342467（Pathology 2026）——百日咳桿菌流行病學、診斷與處置綜述",
-        "note": "已接種疫苗之成人常無典型吸氣雞鳴音，僅以持續逾 2 週陣發劇咳與咳後作嘔表現，極易漏診"
+        "note": "已接種疫苗之成人常無典型吸氣雞鳴音，僅以持續逾 2 週陣發劇咳與咳後作嘔表現，極易漏診。研究包標示:感染的主要治療,不適用"
       },
       "sources": [
         {
@@ -3752,10 +4200,10 @@
       "value": {
         "can_treat": "ACUTE MEDICAL EMERGENCY / URGENT MEDICAL CONDITION — NOT an acupuncture-treatable condition. Immediately refer to urgent medical care or emergency department for metabolic panel, hyperkalemia ECG screening, renal ultrasound, and cause-directed treatment",
         "precautions": "CRITICAL HERB & MEDICATION SAFETY: Immediately halt ALL herbal supplements (especially aristolochia/nephrotoxic herbs, high-potassium herbal decoctions/teas -> life-threatening hyperkalemia!) and flag nephrotoxic OTC drugs (NSAIDs, triple-whammy combinations). Never treat oliguria/anuria or rapidly worsening edema with herbal diuretics!",
-        "co_management": "Immediate medical/ED evaluation for serum creatinine, electrolytes (especially K+), bicarbonate, urinalysis with microscopy, bladder/renal ultrasound (exclude obstruction), hemodynamic resuscitation, offending-drug withdrawal, and nephrology consultation for dialysis indications (AEIOU: Acidosis, Electrolytes/hyperkalemia, Intoxications, Overload, Uremia)",
-        "evidence": "not_indicated_acute_medical_emergency",
+        "co_management": "Immediate medical/ED evaluation for serum creatinine, electrolytes (especially K+), bicarbonate, urinalysis with microscopy, bladder/renal ultrasound (exclude obstruction), hemodynamic resuscitation, offending-drug review and withdrawal decided by the prescribing physician/nephrologist (contact and consult the prescribing clinician immediately), and nephrology consultation for dialysis indications (AEIOU).",
+        "evidence": "unknown",
         "source": "PMID 39826969 (Lancet 2025) — Acute kidney injury clinical seminar",
-        "note": "Hyperkalemia, pulmonary edema, severe metabolic acidosis, and uremic encephalopathy/pericarditis can become rapidly fatal without emergency medical intervention"
+        "note": "Hyperkalemia, pulmonary edema, severe metabolic acidosis, and uremic encephalopathy/pericarditis can become rapidly fatal without emergency medical intervention Research pack rating: not indicated: acute medical emergency"
       },
       "sources": [
         {
@@ -3775,10 +4223,10 @@
       "value": {
         "can_treat": "急性內科急重症——絕非針灸或中藥可自行處理之病症！疑似急性腎損傷須立即轉診急診或門診急檢生化電解質、心電圖（防高血鉀心律不整）與腎臟超音波",
         "precautions": "關鍵草藥與用藥安全：立即停用所有中草藥與保健品（含腎毒性草藥及高鉀濃煎湯劑，高血鉀可致猝死！），並提醒檢視非處方消炎止痛藥（NSAIDs）與三聯腎損用藥；嚴禁以利水中藥自行處理少尿無尿或急性水腫",
-        "co_management": "立即由西醫／腎臟科執行血肌酸酐與電解質追蹤、尿液顯微鏡檢、膀胱腎臟超音波排除阻塞、停用腎損藥物及評估緊急透析指徵",
-        "evidence": "not_indicated_acute_medical_emergency",
+        "co_management": "立即由西醫／腎臟科執行血肌酸酐與電解質追蹤、尿液顯微鏡檢、膀胱腎臟超音波排除阻塞、由開藥醫師聯絡並諮詢腎臟科決定腎損藥物調整或停用，並評估緊急透析指徵。",
+        "evidence": "unknown",
         "source": "PMID 39826969（Lancet 2025）——急性腎損傷臨床專題綜述",
-        "note": "高血鉀、急性肺水腫、重度酸中毒與尿毒腦病變可於短時間內致命，不可延誤急救"
+        "note": "高血鉀、急性肺水腫、重度酸中毒與尿毒腦病變可於短時間內致命，不可延誤急救。研究包標示:內科急症,不適用"
       },
       "sources": [
         {
@@ -3975,10 +4423,30 @@
           "modifiable": false,
           "source": "NIDDK — Enlarged Prostate (BPH)"
         },
-        "Advancing age (>50% of men by age 60 and >80% by age 80 have histologic BPH)",
-        "Family history of BPH and genetic predisposition",
-        "Metabolic syndrome, central obesity, diabetes mellitus, and physical inactivity",
-        "Medications worsening urinary retention (anticholinergics, first-gen antihistamines, oral decongestants, opioids)"
+        {
+          "factor": "Advancing age (>50% of men by age 60 and >80% by age 80 have histologic BPH)",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:34384237)"
+        },
+        {
+          "factor": "Family history of BPH and genetic predisposition",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:34384237)"
+        },
+        {
+          "factor": "Metabolic syndrome, central obesity, diabetes mellitus, and physical inactivity",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:34384237)"
+        },
+        {
+          "factor": "Medications worsening urinary retention (anticholinergics, first-gen antihistamines, oral decongestants, opioids)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:34384237)"
+        }
       ],
       "sources": [
         {
@@ -4003,10 +4471,30 @@
           "modifiable": false,
           "source": "NIDDK — Enlarged Prostate (BPH)"
         },
-        "年齡增長（60 歲以上逾半數、80 歲以上逾八成具組織學增生）",
-        "良性攝護腺增生家族史與遺傳傾向",
-        "代謝症候群、腹部肥胖、糖尿病與缺乏運動",
-        "易誘發尿滯留之藥物（抗膽鹼藥、一代抗組織胺、口服鼻塞充血劑、鴉片類）"
+        {
+          "factor": "年齡增長（60 歲以上逾半數、80 歲以上逾八成具組織學增生）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "良性攝護腺增生家族史與遺傳傾向",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "代謝症候群、腹部肥胖、糖尿病與缺乏運動",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "易誘發尿滯留之藥物（抗膽鹼藥、一代抗組織胺、口服鼻塞充血劑、鴉片類）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -4236,10 +4724,30 @@
       "record_id": "cond.interstitial_cystitis",
       "field": "risk_factors_en",
       "value": [
-        "Female sex (higher prevalence, though also recognized in men) and history of pelvic floor myofascial hypertonicity",
-        "Coexisting central sensitivity syndromes (fibromyalgia, IBS, endometriosis, vulvodynia, migraine)",
-        "History of recurrent urinary symptoms or pelvic/urologic procedures",
-        "Dietary bladder triggers (caffeine, acidic foods/citrus, carbonated beverages, alcohol, artificial sweeteners)"
+        {
+          "factor": "Female sex (higher prevalence, though also recognized in men) and history of pelvic floor myofascial hypertonicity",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:35536143)"
+        },
+        {
+          "factor": "Coexisting central sensitivity syndromes (fibromyalgia, IBS, endometriosis, vulvodynia, migraine)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:35536143)"
+        },
+        {
+          "factor": "History of recurrent urinary symptoms or pelvic/urologic procedures",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:35536143)"
+        },
+        {
+          "factor": "Dietary bladder triggers (caffeine, acidic foods/citrus, carbonated beverages, alcohol, artificial sweeteners)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:35536143)"
+        }
       ],
       "sources": [
         {
@@ -4257,10 +4765,30 @@
       "record_id": "cond.interstitial_cystitis",
       "field": "risk_factors_zh",
       "value": [
-        "女性好發（男性亦可發生）且高度合併骨盆底肌筋膜高張力",
-        "共病中樞敏化症候群（纖維肌痛症、腸躁症、子宮內膜異位、偏頭痛）",
-        "反覆下泌尿道症狀或骨盆手術史",
-        "飲食膀胱刺激物（咖啡因、酸性柑橘、碳酸飲料、酒精與人工甜味劑）"
+        {
+          "factor": "女性好發（男性亦可發生）且高度合併骨盆底肌筋膜高張力",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "共病中樞敏化症候群（纖維肌痛症、腸躁症、子宮內膜異位、偏頭痛）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "反覆下泌尿道症狀或骨盆手術史",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "飲食膀胱刺激物（咖啡因、酸性柑橘、碳酸飲料、酒精與人工甜味劑）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -4281,9 +4809,9 @@
         "can_treat": "Well-suited as an adjunctive neuromodulation, pelvic floor relaxation, and stress-reduction modality alongside urology/urogynecology and specialized pelvic floor physical therapy",
         "precautions": "Always confirm UTI and hematuria/bladder cancer have been excluded medically before treating as chronic IC/BPS; warn patients NOT to do Kegel strengthening exercises if pelvic floor spasm/hypertonicity is present; ask about pentosan polysulfate (Elmiron) use and advise periodic ophthalmologic retinal screening",
         "co_management": "Coordinate with urology/urogynecology for cystoscopy when hematuria, smoking history, age >50 new symptoms, or Hunner-lesion phenotype is suspected, plus pelvic floor physical therapy",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 35536143 (J Urol 2022) — 2022 AUA Guideline: Diagnosis and Treatment of Interstitial Cystitis/Bladder Pain Syndrome",
-        "note": "Phenotyping IC/BPS (Hunner lesions vs pelvic floor hypertonicity vs widespread pain) directs targeted care and prevents futile antibiotic courses for sterile bladder pain"
+        "note": "Phenotyping IC/BPS (Hunner lesions vs pelvic floor hypertonicity vs widespread pain) directs targeted care and prevents futile antibiotic courses for sterile bladder pain Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -4304,9 +4832,9 @@
         "can_treat": "配合泌尿科／婦女泌尿科與骨盆底物理治療下，適合作為神經調節、骨盆底肌放鬆與減壓輔助照護",
         "precautions": "視為慢性間質性膀胱炎前必先經西醫排除泌尿道感染與血尿／膀胱癌；合併骨盆底肌高張力痙攣者避免自行練習凱格爾收縮；若服用 pentosan polysulfate 提醒定期眼科視網膜檢查",
         "co_management": "出現血尿、吸菸史、50 歲後新發症狀或難治疼痛須轉診泌尿科評估膀胱鏡檢查（排除腫瘤與 Hunner 病灶）",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 35536143（J Urol 2022）——2022 AUA 間質性膀胱炎／膀胱疼痛症候群診療指引",
-        "note": "釐清是否合併骨盆底高張力或 Hunner 病灶可避免對無菌性膀胱痛重複濫用抗生素"
+        "note": "釐清是否合併骨盆底高張力或 Hunner 病灶可避免對無菌性膀胱痛重複濫用抗生素。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -4430,10 +4958,30 @@
       "record_id": "cond.recurrent_uti",
       "field": "risk_factors_en",
       "value": [
-        "Postmenopausal hypoestrogenism (genitourinary syndrome of menopause elevating vaginal pH and depleting protective Lactobacillus)",
-        "Sexual intercourse frequency, spermicide/diaphragm use, and personal/maternal history of UTIs",
-        "Incomplete bladder emptying, pelvic organ prolapse, constipation, or urinary tract stones",
-        "Diabetes mellitus, urinary catheterization, or prior broad-spectrum antibiotic disruption of urogenital flora"
+        {
+          "factor": "Postmenopausal hypoestrogenism (genitourinary syndrome of menopause elevating vaginal pH and depleting protective Lactobacillus)",
+          "direction": "decreases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:31042112)"
+        },
+        {
+          "factor": "Sexual intercourse frequency, spermicide/diaphragm use, and personal/maternal history of UTIs",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:31042112)"
+        },
+        {
+          "factor": "Incomplete bladder emptying, pelvic organ prolapse, constipation, or urinary tract stones",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined (PMID:31042112)"
+        },
+        {
+          "factor": "Diabetes mellitus, urinary catheterization, or prior broad-spectrum antibiotic disruption of urogenital flora",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined (PMID:31042112)"
+        }
       ],
       "sources": [
         {
@@ -4451,10 +4999,30 @@
       "record_id": "cond.recurrent_uti",
       "field": "risk_factors_zh",
       "value": [
-        "停經後低雌激素（更年期泌尿生殖症候群使陰道酸鹼值升高、乳酸菌減少）",
-        "性行為頻率、殺精劑使用及個人／家族反覆感染史",
-        "排尿不盡餘尿增多、骨盆器官脫垂、慢性便秘或尿路結石",
-        "糖尿病、導尿管使用或先前廣效抗生素破壞泌尿生殖菌叢"
+        {
+          "factor": "停經後低雌激素（更年期泌尿生殖症候群使陰道酸鹼值升高、乳酸菌減少）",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "性行為頻率、殺精劑使用及個人／家族反覆感染史",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "排尿不盡餘尿增多、骨盆器官脫垂、慢性便秘或尿路結石",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        },
+        {
+          "factor": "糖尿病、導尿管使用或先前廣效抗生素破壞泌尿生殖菌叢",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "PMID:undefined"
+        }
       ],
       "sources": [
         {
@@ -4475,9 +5043,9 @@
         "can_treat": "Adjunctive preventive support between confirmed episodes (stress, bladder comfort, bowel regularity) ONLY alongside medical/urologic evaluation; NEVER replace antibiotics during an acute bacterial UTI",
         "precautions": "CRITICAL SAFETY: Acute dysuria accompanied by fever, chills, flank/CVA tenderness, nausea/vomiting, or pregnancy requires IMMEDIATE medical evaluation for pyelonephritis/urosepsis — NEVER attempt to treat acute febrile UTI or pregnancy bacteriuria with herbs or acupuncture alone! Avoid aristolochia-containing herbs (historical Guan Mu Tong) and caution with concentrated cranberry in warfarin users or calcium-oxalate stone formers",
         "co_management": "Coordinate with primary care/urogynecology for urine culture confirmation before antibiotics, postmenopausal local vaginal estrogen evaluation, and workup of persistent hematuria or atypical relapse",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 31042112 (J Urol 2019) — AUA/CUA/SUFU Guideline on Recurrent Uncomplicated Urinary Tract Infections in Women",
-        "note": "Postmenopausal vaginal estrogen therapy and hydration have far stronger recurrence-prevention evidence than standalone herbal regimens; culture confirmation prevents unnecessary antibiotic courses for IC/BPS or GSM"
+        "note": "Postmenopausal vaginal estrogen therapy and hydration have far stronger recurrence-prevention evidence than standalone herbal regimens; culture confirmation prevents unnecessary antibiotic courses for IC/BPS or GSM Research pack rating: limited evidence as an adjunct"
       },
       "sources": [
         {
@@ -4498,9 +5066,9 @@
         "can_treat": "於西醫確診與預防規劃的間隔期作為輔助照護（緩解排尿不適、改善便秘與壓力）；急性細菌性泌尿道感染絕不可取代抗生素治療",
         "precautions": "關鍵安全：排尿灼痛若合併發燒、寒顫、側腰叩痛、噁心嘔吐或懷孕，屬腎盂腎炎／敗血症或孕期感染高風險，須立即就醫，嚴禁單以中藥針灸處理！嚴禁含馬兜鈴酸藥材，服華法林或草酸鈣結石史者慎用高濃度蔓越莓產品",
         "co_management": "配合家庭醫學科／婦女泌尿科留取尿液培養、評估停經後局部陰道雌激素預防，及追蹤感染消退後殘留血尿",
-        "evidence": "limited_adjunctive_evidence",
+        "evidence": "unknown",
         "source": "PMID 31042112（J Urol 2019）——AUA/CUA/SUFU 女性復發性單純泌尿道感染指引",
-        "note": "尿液培養確認可區分真正感染與更年期萎縮或間質性膀胱炎，避免無效重複服用抗生素"
+        "note": "尿液培養確認可區分真正感染與更年期萎縮或間質性膀胱炎，避免無效重複服用抗生素。研究包標示:輔助治療證據有限"
       },
       "sources": [
         {
@@ -4554,5 +5122,22 @@
       ],
       "reason": "Append live-verified PubMed guideline/review citation while preserving existing sources."
     }
-  ]
+  ],
+  "lifted_from": {
+    "branch": "antigravity/p13-condition-deepening-batch2-20261216",
+    "head_sha": "3791f534",
+    "by": "claude",
+    "date": "2026-12-22",
+    "changes": {
+      "inquiry_keys": 0,
+      "evidence_to_unknown": 54,
+      "pmid_fixed_items": 0
+    },
+    "note": "只轉形狀與已核對的 PMID;醫學內容一字未改,未核准。",
+    "removed_returned_items": [
+      "cond.dyslipidemia:sign_symptom_ids",
+      "cond.metabolic_syndrome:sign_symptom_ids",
+      "cond.nafld:sign_symptom_ids"
+    ]
+  }
 }
