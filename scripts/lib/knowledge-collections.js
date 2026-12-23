@@ -78,4 +78,14 @@ const SUBFIELD_ENUMS = {
   "conditions.acupuncture_scope_en": { evidence: SCOPE_EVIDENCE },
 };
 
-module.exports = { SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+/** 陣列欄位每一格只准填這些詞(PATTERN_CARD_TEMPLATE:氣/血/津液/精的病變;熱、濕、寒是病邪,屬 pathogenic_factor_ids)。 */
+const ENTRY_ENUMS = {
+  "patterns.qi_blood_fluid": new Set(["qi", "blood", "fluid", "essence", "phlegm", "yin", "yang"]),
+};
+
+/** 欄位名普通、內文卻在下急症/禁忌/停藥指示:照安全層審,不能只等架構核准(P14 配穴理由寫「嚴禁局部進針」、P18 問診寫「撥打 911」)。 */
+const SAFETY_TEXT_RE = /\b(?:911|988)\b|急診|急症|急救|嚴禁|禁用|禁針|禁忌|忌用|停藥|黑框|防氣胸|立即(?:就醫|送醫|轉診|醫療|起針|導尿)|\b(?:emergenc(?:y|ies)|contraindicat\w*|boxed|black[- ]box|do not needle|never needle|stop taking|pneumothorax)\b/i;
+/** 給開發者看的註記,不能印到卡片上。 */
+const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical/i;
+
+module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
