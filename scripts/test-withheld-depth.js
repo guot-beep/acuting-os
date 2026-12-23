@@ -14,7 +14,7 @@ const load = (mutate = (s) => s) => {
 const g = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/generated/points_361.js"), "utf8"), Object.assign(g, { globalThis: g, window: g }));
 const pts = g.ACUTING_POINTS_361 || [];
 const view = (p) => ({ code: p.code, acumethodZh: p.acumethod_zh || "", acumethodEn: p.acumethod_en || "", cautions: Array.isArray(p.cautions) ? p.cautions.join("\n") : p.cautions || "",
-  techniqueNotes: typeof p.needling === "string" ? p.needling : "", examPearl: p.exam_pearl, examPearlEn: p.exam_pearl_en });
+  techniqueNotes: typeof p.needling === "string" ? p.needling : "", examPearl: p.exam_pearl, examPearlEn: p.exam_pearl_en, dangerLines: [].concat(p.danger || []) });
 const DEPTH_AFTER = /(刺|insert|needl|perpendicular|oblique|transverse)[^。；;\n.]*?\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch)/i;
 const leaks = (ctx) => { let hard = 0; const bad = [];
   for (const p of pts) { const v = view(p), c = ctx.needlingDepthConflict(v); if (!c || c.endsWith("-soft")) continue; hard++;
@@ -35,6 +35,14 @@ for (const mode of ["bilingual", "english"]) { ctx.contentMode = mode; ok(!/\d/.
 const broken = load((s) => s.replace('if (!raw || !conflict || conflict.endsWith("-soft")) return raw;', "return raw;"));
 ok(/0\.5-0\.8/.test(broken.withholdDepth(X, "斜刺0.5-0.8寸")), "負控:拿掉守門就會漏");
 ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(point, point.combinePointsEn)", "withholdDepth(point, rawText)", "withholdDepth(point, evidenceTextRaw(point))"].every((x) => src.includes(x)), "四個出口都接上守門");
+// 方向有衝突時,指示性的「直刺 / perpendicular」不准留在標記前面;警告句裡的要留
+{ const S = { acumethodZh: "直刺0.5～1寸", acumethodEn: "Perpendicular insertion 0.5–1.0 cun", cautions: "", dangerLines: ["Rectum anterior — never perpendicular."] };
+  const left = (c) => { c.contentMode = "english"; return [c.withholdDepth(S, "Between coccyx and anus; perpendicular 0.5-1.0 cun."), c.withholdDepth(S, "直刺0.5～1寸")]; };
+  ok(left(ctx).every((t) => /withheld/.test(t) && !/perpendicular|直刺/i.test(t)), "方向衝突:直刺連同數字一起拿掉");
+  ok(/嚴禁直刺/.test(ctx.withholdDepth(S, "嚴禁直刺0.5寸以上")) && /avoid perpendicular/.test(ctx.withholdDepth(S, "avoid perpendicular 0.5 cun")), "警告句的「嚴禁直刺」留著");
+  ok(left(load((s) => s.replace('conflict === "depth" ? held', "true ? held"))).some((t) => /perpendicular|直刺/i.test(t)), "負控:拿掉這條就留下方向");
+  const res = pts.flatMap((p) => { const v = view(p), c = ctx.needlingDepthConflict(v); if (c !== "self" && c !== "angle") return []; return ["english", "bilingual"].flatMap((m) => { ctx.contentMode = m; return ["cautions_en", "cautions_zh", "exam_pearl", "exam_pearl_en", "combine_points_zh", "combine_points_en"].filter((k) => /(?<!禁|不可|不宜|不得|避免|never |avoid |not |no |deep )(?:perpendicular(?:ly)?(?: insertion)?|直刺)\s*(?:\[depth|［深度)/i.test(ctx.withholdDepth(v, [].concat(p[k] || []).join("\n")))).map((k) => p.code + "/" + k); }); });
+  ok(res.length === 0, `正式資料方向衝突的穴,殘留方向 ${res.length} ${res.slice(0, 5).join(" ")}`); }
 // ---- C7-2:中文只給斜/橫刺、英文指示直刺;以及共用出口 AcuTingPointSafety ----
 {
   const psSrc = src.match(/\nfunction pointSafetyApi\(\) \{[\s\S]*?\n\}\nglobalThis\.AcuTingPointSafety = pointSafetyApi\(\);\n/); if (!psSrc) throw new Error("app.js 找不到 pointSafetyApi");

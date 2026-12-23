@@ -6145,6 +6145,11 @@ function needlingDepthConflict(point) {
   // 對整串做 /perpendicular/ 會把警告讀成許可,在兩邊其實一致的穴上誤報衝突。
   const enInstruction = enText.split(/CAUTION|⚠|Contraindicat/i)[0];
   if (zhForbidsPerp && /perpendicular/i.test(enInstruction)) return mark("angle");
+  // 修 bug(2026-12-23,安全):逐穴危險句(danger)明寫禁直刺,針法卻寫直刺(GV1「never perpendicular」對「直刺0.5～1寸」)。
+  // 只認「整個方向被禁」;「no perpendicular deep insertion」「no deep perpendicular」只禁深刺,不算。危險句本身就是危險區的證據,不降級成 -soft。
+  const dangerText = [].concat(point.dangerLines || []).join("\n");
+  const dangerForbidsPerp = /\b(?:never|not|no|avoid)\s+(?:needle\s+|insert\s+)?perpendicular(?:ly)?\b(?!\s+deep)/i.test(dangerText) || /(?:嚴禁|不可|不宜|禁止?)直刺(?!過?深)/.test(dangerText);
+  if (dangerForbidsPerp && (/直刺\s*\d/.test(zhOwn) || /perpendicular/i.test(enInstruction))) return "self";
   // 修 bug(2026-12-23,SOL C7-2):中文沒寫「嚴禁」兩個字,但針法只給斜刺/橫刺,英文卻指示直刺 —— 同一種矛盾。
   // SI14、GB22、GB23、CV16(胸壁、胸骨、肺尖)原本因此照印「Perpendicular … 0.5–0.8 cun」。只在危險區攔,四肢穴不動。
   const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
@@ -6164,7 +6169,11 @@ function withholdDepth(point, text) {
   const depth = /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/gi;
   return raw.split(/([。；;\n]|\.(?=\s|$))/).map((part) => {
     const at = part.search(/刺|進針|insert|needl|perpendicular|oblique|transverse/i);
-    return at < 0 ? part : part.slice(0, at) + part.slice(at).replace(depth, mark);
+    if (at < 0) return part;
+    const held = part.slice(0, at) + part.slice(at).replace(depth, mark);
+    // 修 bug(2026-12-23,安全):方向本身有衝突(self / angle)時,只換數字會留下「perpendicular [depth withheld]」,
+    // 跟同一張卡的「never perpendicular」並排(GV1)。指示性的直刺連同數字一起拿掉;「嚴禁直刺 …」是警告,留著。
+    return conflict === "depth" ? held : held.replace(/(?<!禁|不可|不宜|不得|避免|never |avoid |not |no |deep )(?:perpendicular(?:ly)?(?: insertion)?|直刺)\s*(?=\[depth withheld|［深度來源衝突)/gi, "");
   }).join("");
 }
 
@@ -6176,7 +6185,7 @@ function pointSafetyApi() {
     view(p) {
       const s = (v) => (Array.isArray(v) ? v.filter(Boolean).join("\n") : String(v || ""));
       return { code: p.code, techniqueNotes: s(p.techniqueNotes || p.needling), acumethodZh: s(p.acumethodZh || p.acumethod_zh), acumethodEn: s(p.acumethodEn || p.acumethod_en),
-        cautions: [s(p.cautions), s(p.cautions_zh), s(p.contraindications)].filter(Boolean).join("\n") };
+        cautions: [s(p.cautions), s(p.cautions_zh), s(p.contraindications)].filter(Boolean).join("\n"), dangerLines: s(p.dangerLines || p.danger).split("\n").filter(Boolean) };
     },
     conflict(p) { const c = p ? needlingDepthConflict(this.view(p)) : null; return c && !c.endsWith("-soft") ? c : null; },
     safeField(p, field) {

@@ -62,6 +62,34 @@
 - 合成 Chromium 在 375、390、768、1280、1440 px 共 228 項檢查通過，攔截寫入 0。學習 → 自測，五題後重練錯題。正式 Board Prep 登入後行為未驗證。
 - 未配對條目保留。建置沿用 boardTags 自動歸入 core 的既有警告。下一批檢查病例學習層顯示與來源分離。
 
+# 2026-12-23 — 更正:C7 診後摘要落地後的通過數是 77,不是 78(Claude)
+
+- 今天「診後摘要安全旗標與病人輸出閘門:C7 單獨落地」那筆寫「整體通過 73 → 78」。78 是連同沒有落地的契約分支 `c7-r4-integrity` 一起量的;只算已落地的 main `44c442cf`,實測 **77/181**。「該提醒卻安靜」5 → 38 不變。
+- 重現:在分支 `claude/c8-clinical-safety-engine-20261223` 跑 `node scripts/test-c8-clinical-safety.js`(不帶參數)。只改本檔。
+
+# 2026-12-23 — D40 第二期:BIO 附錄別名補對(Claude)
+
+- 分支 claude/d40-phase2。只改 `scripts/lib/ncbahm-outline-lists.js` 別名表(+23 條，每條附理由)與產生檔;卡片資料 0 筆變動。
+- BIO Appendix A 標題 55 → 68/118、例子 72 → 83/110;考綱標記 656 → 698 條，舊標記 0 條遺失。量測:`node scripts/build-board-tags.js`。
+- 範圍不確定的不對(tachycardia、strep、Foodborne illness、STI);沒標記 ≠ 不考。
+- 剩下的是缺卡:BIO A 約 7 個標題 + 10 餘個例子、BIO C 17 種補充品、ACPL 肩前。
+
+# 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
+
+- 併入 `claude/c7-avs-safety-20261223`(`f1284d9c`,2 個 commit),只動 `js/avs.js`、`scripts/test-avs-checkout.js`。**沒有**併 `c7-r4-integrity`(契約/帳本),也沒有併 C8 的兩份 patch。醫學資料、病例 0 筆變動。
+- **改善**:表單提示字 `safety.anticoagulant_use`、`safety.possible_pregnancy` 對得上規則了;「無糖尿病」「not pregnant」這類明確否定不再跳提醒;病人文件擋下 `herb.`/`formula.`/`note.`/`case.` 等內部 id;定稿後再改草稿不會改到定稿。
+- **已知代價(落地前已告知 Ting)**:C8 的 181 條虛構案例,「該提醒卻安靜」5 → 38(修好 4、留下 1、新增 37);整體通過 73 → 78。會變安靜的寫法例如「沒有否認懷孕」「not taking warfarin as prescribed」「aspirin allergy but takes it daily」「無懷孕評估」。
+- 修正稿 `data/staging/c8_clinical_safety/avs_c8_on_c7.patch` 在分支 `claude/c8-clinical-safety-engine-20261223`,等 SOL 審。數字重現:在該分支跑 `node scripts/test-c8-clinical-safety.js --matrix`。
+- 驗證器原文:`test-avs-checkout` 169 passed, 0 failed;`validate-avs-library` PASS — 0 failures, 0 warning(s);`check-validation-ratchet` PASS — no regressions.
+
+# 2026-12-23 — 安全顯示第二批:GV1 針法矛盾、12 種藥的交互作用後果(Claude;Ting 核准「修好並上線」)
+
+- 分支 claude/safety-display-fix-20261223,疊在 `cc267d8e` 上。只改顯示,穴位與藥物資料 0 筆變動。
+- **GV1**:危險句寫 never perpendicular,針法寫直刺 0.5–1.0,改印「來源衝突」。不顯示針法的穴 22 → 23。課件 AP Point Book p.343 也寫直刺,所以是危險句對不上課件,**哪邊對要 SOL 裁**。
+- 規則只認整個方向被禁;「no perpendicular deep insertion」只禁深刺,不算。**CV14** 的危險句是「shallow oblique … only」,這條規則不攔,仍待 SOL。
+- **12 種藥**:後果寫在 `interaction_en`,藥卡只讀 `effect_*`,原本只印藥名(phenelzine 的血清素症候群)。現在 135 列都印得出後果;這 12 列沒有中文,中文模式照印英文原文。
+- 測試:`node scripts/test-drug-interaction-render.js`(新,進 CI)、`node scripts/test-point-danger-render.js`(加 5 條)。
+
 # 2026-12-23 — 穴位安全顯示:英文危險警告、5 穴針法矛盾(Claude;Ting 核准「修好並上線」)
 
 - 分支 claude/point-danger-en-20261223,併入 claude/c7-point-safety-20261223(`45c69677`,決定清單 T6 小修)。只改顯示,穴位資料 0 筆變動。
