@@ -1,7 +1,7 @@
 diff --git a/app.js b/app.js
 --- a/app.js
 +++ b/app.js
-@@ -13399,6 +13399,34 @@ function renderAvsMedExclusions(kase) {
+@@ -13419,6 +13419,34 @@ function renderAvsMedExclusions(kase) {
    return `<div class="avs-co-warn avs-co-med-exclusions">${blocks.join("")}</div>`;
  }
 
@@ -36,7 +36,7 @@ diff --git a/app.js b/app.js
  function avsAgentNameOf(agentId) {
    if (!agentId) return null;
    const k = globalThis.ACUTING_KNOWLEDGE || {};
-@@ -13420,6 +13448,7 @@ function buildAvsDraftFor(kase, note, version) {
+@@ -13440,6 +13468,7 @@ function buildAvsDraftFor(kase, note, version) {
      modalityVocabulary: globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [],
      outcomeMetricDefs: globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [],
      nameOfAgent: avsAgentNameOf,
@@ -44,7 +44,7 @@ diff --git a/app.js b/app.js
      version
    });
  }
-@@ -13618,6 +13647,7 @@ function renderAvsCheckout() {
+@@ -13638,6 +13667,7 @@ function renderAvsCheckout() {
          ${d.todayCare.length ? `<p>${d.todayCare.map(escapeHtml).join("、")}</p>` : `<p class="avs-co-empty">無療法記錄</p>`}
          ${sourceNote}
        </section>
@@ -52,7 +52,7 @@ diff --git a/app.js b/app.js
        <section class="avs-co-section">
          <h3>2 · 建議指示 Suggested instructions</h3>
          ${adviceRows || `<p class="avs-co-empty">沒有符合的建議(可加自訂指示)。</p>`}
-@@ -13631,6 +13661,7 @@ function renderAvsCheckout() {
+@@ -13651,6 +13681,7 @@ function renderAvsCheckout() {
          <h3>4 · 中藥/營養品 Medicines & herbs</h3>
          ${d.medicationInstructionsSnapshot.length ? `<table class="avs-co-med-table"><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${d.medicationInstructionsSnapshot.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dose) || "—"}</td><td>${escapeHtml(r.freq) || "—"}</td></tr>`).join("")}</table><p class="avs-co-note">來源:病例用藥帳(active);要調整請回 Meds & Supplements ledger 再重新產生。</p>` : `<p class="avs-co-empty">目前沒有 active 的中藥/營養品。</p>`}
          ${renderAvsMedExclusions(kase)}
@@ -60,7 +60,7 @@ diff --git a/app.js b/app.js
        </section>
        <section class="avs-co-section">
          <h3>5 · 回診 Follow-up</h3>
-@@ -13703,6 +13734,11 @@ function wireAvsCheckoutEvents() {
+@@ -13723,6 +13754,11 @@ function wireAvsCheckoutEvents() {
 
    if (!avsWorkingDraft) return;   // 以下皆 draft 編輯模式
 

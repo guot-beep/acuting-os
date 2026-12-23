@@ -1,11 +1,11 @@
 {
  "shas": {
   "before": "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7",
-  "main": "db27c59aa66a2a4d4039fb10326d66f610cdd6fc",
+  "main": "58bb4eb13c3171f736f81b4ea4f6c0d7ac27f470",
   "contract": "e44ba1cbeef43ed63b6829f3b2d7d8080bc45e04"
  },
  "checks": {
-  "total": 219,
+  "total": 233,
   "fail": []
  },
  "corpus": {
@@ -146,6 +146,20 @@
    "english_names": "10/10",
    "chinese_names": "10/10",
    "brand_names": "9/9"
+  }
+ },
+ "preshift": {
+  "main": {
+   "current_meds_text": "12/29",
+   "ledger_typed_name": "0/29",
+   "other_terms_text": "3/8",
+   "ledger_with_card": "10/10"
+  },
+  "rev2": {
+   "current_meds_text": "29/29",
+   "ledger_typed_name": "29/29",
+   "other_terms_text": "8/8",
+   "ledger_with_card": "10/10"
   }
  },
  "paper": [

@@ -18,7 +18,7 @@ const die = (msg) => { console.error("UNMEASURED — " + msg); process.exit(2); 
 const args = process.argv.slice(2), verbose = args.includes("-v");
 
 // ---- 版本來源(釘死 commit)
-const SHA = { before: "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7", main: "db27c59aa66a2a4d4039fb10326d66f610cdd6fc", contract: "e44ba1cbeef43ed63b6829f3b2d7d8080bc45e04" };
+const SHA = { before: "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7", main: "58bb4eb13c3171f736f81b4ea4f6c0d7ac27f470", contract: "e44ba1cbeef43ed63b6829f3b2d7d8080bc45e04" };
 const show = (sha, f) => { try { return execFileSync("git", ["show", `${sha}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] }); } catch { return die(`拿不到 ${sha.slice(0, 8)}:${f}(先 git fetch)`); } };
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "c8r2-"));
 process.on("exit", () => fs.rmSync(TMP, { recursive: true, force: true }));
@@ -159,7 +159,34 @@ check("畫面 patch", "過得了開機順序檢查 validate-boot-order(常數不
 check("畫面 patch", "語法正確,安全確認在「建議指示」之前,寫明不印給病人", () => { new vm.Script(app); const i = app.indexOf("${renderAvsSafetyReview(kase, note)}"); return i > 0 && i < app.indexOf("2 · 建議指示 Suggested instructions") && app.includes("安全確認 Safety check(僅醫師端,不印給病人)"); });
 check("畫面 patch", "病人文件的兩個產生函式沒有用到安全確認", () => ["function avsRenderChecked", "function avsRenderTextChecked"].every((f) => { const s = app.slice(app.indexOf(f), app.indexOf("\n}\n", app.indexOf(f))); return s.length > 100 && !/assessSafety|describeSafety|SafetyReview/.test(s); }));
 
-// ---- 8. 原 181 條與 C7 自己的測試,一字不改,對 rev2 重跑
+// ---- 8. 診前單 patch(Ting 2026-12-23 准):改用同一份藥名對照,只加不減
+const PS = "js/preshift.js", psDir = path.join(TMP, "ps"); put(psDir, PS, show(SHA.main, PS)); const psMain = fs.readFileSync(path.join(psDir, PS), "utf8"); patch(psDir, "preshift_c8_rev2.patch"); const psNew = fs.readFileSync(path.join(psDir, PS), "utf8");
+const sheet = (src, withEngine) => { const box = vm.createContext({ console }); if (withEngine) vm.runInContext(fs.readFileSync(path.join(dirs.rev2, AVS), "utf8"), box); vm.runInContext(src, box); return box.AcuTingPreshift || die("preshift 沒有匯出"); };
+const PM0 = sheet(psMain, false), PM2 = sheet(psNew, true), PMx = sheet(psNew, false);
+const BASE = { id: "case.fake", patientCode: "FAKE-0001", caseTitle: "虛構", soapNotes: [] }, cards = (item) => ({ drugs: (item.agentExposures || []).filter((e) => /^drug\./.test(e.agentId) && ["current", "prn"].includes(e.status)).map((e) => ({ exposureId: e.id, agentId: e.agentId, name: e.agentId, flags: inScope.some((d) => d.id === e.agentId) ? [{ id: "bleeding_risk" }] : [] })) });
+const att = (P, x) => { const item = { ...BASE, ...x }; return JSON.parse(JSON.stringify(P.attentionItems(item, P.lastNoteOf(item), cards(item)))); };
+const RANK = { maybe: 1, mention: 2, flag: 3 }, bleed = (l) => l.filter((a) => a.code === "anticoagulant"), top = (l) => Math.max(0, ...bleed(l).map((a) => RANK[a.level])), rest = (l) => JSON.stringify(l.filter((a) => a.code !== "anticoagulant").map(({ allergy, ...a }) => a));
+const TEXTS = [...new Set([...Object.values(CORPUS).flat().map((c) => c[0]), ...HELD.flatMap((h) => h.cases.map((c) => c[0]))].filter((t) => typeof t === "string"))];
+const SHAPES = [(t) => ({ currentMeds: t }), (t) => ({ pastHistory: t, currentMeds: "warfarin 5 mg daily" }), (t) => ({ safetyFlags: [t] }), (t) => ({ safetyFlags: [t], currentMeds: "每天服用 Eliquis" }), (t) => ({ allergies: t, currentMeds: "Plavix 75 mg" }), (t) => ({ soapNotes: [{ id: "n1", visitDate: "2026-12-01", subjective: t }, { id: "n2", visitDate: "2026-12-10", plan: "warfarin" }] })];
+const pairs = SHAPES.flatMap((f, i) => TEXTS.map((t) => [i + ":" + t, f(t)])), before = pairs.map(([, x]) => att(PM0, x)), after = pairs.map(([, x]) => att(PM2, x));
+check("診前單", "只加不減:" + "每一種寫法 × 6 種欄位組合,抗凝血提醒的等級都沒有變低", () => { const bad = pairs.filter((p, i) => top(after[i]) < top(before[i])).map((p) => p[0]); return pairs.length > 1000 && before.filter((l) => top(l)).length > 300 && !bad.length || `${pairs.length} 組,變低 ${bad.length}:${bad.slice(0, 3).join(" / ")}`; });
+check("診前單", "懷孕、癌症、節律器等其他提醒逐字不變", () => { const bad = pairs.filter((p, i) => rest(after[i]) !== rest(before[i])).map((p) => p[0]); return !bad.length || bad.slice(0, 3).join(" / "); });
+check("診前單", "引擎沒載入時,跟原本逐字相同(除了過敏與沒有的旗標不再蓋掉用藥)", () => TEXTS.every((t) => JSON.stringify(att(PMx, { currentMeds: t }).map(({ allergy, ...a }) => a)) === JSON.stringify(att(PM0, { currentMeds: t }))));
+const allNames = inScope.flatMap((d) => [d.name_en, d.name_zh, ...(d.brand_names_en || [])]), more = ["edoxaban", "可邁丁", "保栓通", "阿司匹林", "薄血藥", "blood thinner", "抗凝血劑", "抗血小板藥"];
+const psCount = (P, list, f) => list.filter((n) => top(att(P, f(n))) >= 2).length + "/" + list.length, medText = (n) => ({ currentMeds: "每天服用 " + n }), typed = (n) => ledger(named(n, "current"));
+const preshift = Object.fromEntries([["main", PM0], ["rev2", PM2]].map(([n, P]) => [n, { current_meds_text: psCount(P, allNames, medText), ledger_typed_name: psCount(P, allNames, typed), other_terms_text: psCount(P, more, medText), ledger_with_card: psCount(P, inScope.map((d) => d.id), (id) => ledger(led(id, "current"))) }]));
+check("診前單", "藥名:用藥欄、用藥帳打字、其他寫法、選藥卡全部認得", () => Object.values(preshift.rev2).every((v) => { const [a, b] = v.split("/"); return a === b && +b > 0; }) || JSON.stringify(preshift.rev2));
+check("診前單", "重現:main 的用藥帳只打藥名,一個都不警示", () => preshift.main.ledger_typed_name === "0/" + allNames.length || preshift.main.ledger_typed_name);
+for (const [n, x] of [["過敏欄 warfarin、正在吃 Eliquis", { allergies: "warfarin", currentMeds: "每天服用 Eliquis" }], ["旗標 no anticoagulants、正在吃 warfarin", { safetyFlags: ["no anticoagulants"], currentMeds: "warfarin 5 mg daily" }], ["旗標 not on warfarin、正在吃 Eliquis", { safetyFlags: ["not on warfarin"], currentMeds: "Eliquis" }]]) check("診前單", n + " → main 沒提醒,rev2 有", () => top(att(PM0, x)) === 0 && top(att(PM2, x)) === 2);
+check("診前單", "選了藥卡又打了藥名 → 只警示一次", () => bleed(att(PM2, ledger(led("drug.warfarin", "current", { nameText: "可邁丁" })))).length === 1);
+check("診前單", "旗標已寫在用 warfarin、用藥欄也寫 warfarin → 不重複問", () => bleed(att(PM2, { safetyFlags: ["on warfarin"], currentMeds: "warfarin" })).length === 0);
+check("診前單", "aspirin 過敏只標「?」並寫明可能是過敏;過敏欄本來就會單獨列", () => { const a = bleed(att(PM2, { pastHistory: "aspirin allergy (hives)" })), z = bleed(att(PM2, { pastHistory: "對阿斯匹靈過敏" })), f = att(PM2, { allergies: "aspirin" }); return [a, z].every((l) => l.length === 1 && l[0].level === "maybe" && /可能是過敏/.test(l[0].label)) && !bleed(f).length && f.some((x) => x.source === "過敏"); });
+check("診前單", "寫明否認 → 只標「?」;維他命、已停的用藥帳 → 不警示", () => top(att(PM2, { currentMeds: "否認阿斯匹靈" })) === 1 && !top(att(PM2, typed("vitamin C"))) && !top(att(PM2, ledger(named("可邁丁", "stopped")))));
+const drafts = (P, x) => P.summarizeCase({ ...BASE, soapNotes: [{ id: "n", visitDate: "2026-12-10", pointsUsed: "LI4" }], ...x }, { today: "2026-12-23", pointCautions: () => "容易出血,針後按壓。" }).drafts.problems.filter((p) => /抗凝血/.test(p.text)).length;
+check("診前單", "穴位注意事項也跟著認:阿斯匹靈跟 warfarin 一樣會提,過敏或否認不會", () => drafts(PM0, { currentMeds: "warfarin" }) > 0 && drafts(PM2, { currentMeds: "每天吃阿斯匹靈" }) > 0 && drafts(PM2, typed("可邁丁")) > 0 && drafts(PM2, { safetyFlags: ["每天吃阿斯匹靈"] }) > 0 && !drafts(PM2, { allergies: "阿斯匹靈" }) && !drafts(PM2, { safetyFlags: ["沒有服用阿斯匹靈"] }) || JSON.stringify([{ currentMeds: "warfarin" }, { currentMeds: "每天吃阿斯匹靈" }, typed("可邁丁"), { safetyFlags: ["每天吃阿斯匹靈"] }, { allergies: "阿斯匹靈" }, { safetyFlags: ["沒有服用阿斯匹靈"] }].map((x) => drafts(PM2, x))));
+check("診前單", "只讀病例,不改", () => { const x = { ...BASE, ...typed("可邁丁"), safetyFlags: ["on aspirin"] }, was = JSON.stringify(x); PM2.summarizeCase(x, { today: "2026-12-23" }); return JSON.stringify(x) === was; });
+
+// ---- 9. 原 181 條與 C7 自己的測試,一字不改,對 rev2 重跑
 const CONTRACT = JSON.parse(fs.readFileSync(path.join(STAGE, "rev2_contract.json"), "utf8"));
 const run = path.join(TMP, "run");
 for (const f of ["scripts/patient-education-contract.js", "scripts/lib/knowledge-collections.js", "scripts/test-patient-education-contract.js"]) put(run, f, show(SHA.contract, f));
@@ -191,11 +218,12 @@ for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"
 const row = (t) => Object.entries(t).map(([n, s]) => `  ${n.padEnd(7)} 漏報 ${s.false_negative} · 誤報 ${s.false_positive} · 錯標成使用中 ${s.incorrect_active} · 該是 L1 只給 L2 ${s.graded_too_low} · 要醫師確認 ${s.review_required}(共 ${s.cases})`).join("\n");
 console.log(`\n判讀語料\n${row(stats)}`);
 for (const h of held) console.log(`\n保留句 ${h.round}(不計分)\n${row(h.stats)}\n  rev2 判得不一樣的:\n    ${h.different.join("\n    ") || "無"}`);
+console.log(`\n診前單會警示(用藥欄/用藥帳打字/其他寫法/選藥卡)\n${Object.entries(preshift).map(([n, p]) => `  ${n.padEnd(7)} ${Object.values(p).join(" · ")}`).join("\n")}`);
 console.log(`\n藥名覆蓋(英/中/商品名)\n${Object.entries(coverage).map(([n, c]) => `  ${n.padEnd(7)} ${c.english_names} · ${c.chinese_names} · ${c.brand_names}`).join("\n")}`);
 console.log(`\n醫師端 vs 病人紙本\n${paperTable.map((r) => `  ${r.case}:醫師端 ${r.doctor};main ${r.main} → rev2 ${r.rev2}`).join("\n")}`);
 console.log(`\n原 181 條:before ${S181.before.pass} · c7(含契約分支)${S181.c7.pass} · rev1 ${S181.rev1.pass} · rev2 ${S181.rev2.pass};C7 測試 ${c7m[0]}`);
 console.log(`漏報重算:${recount.before} → ${recount.c7}(修好 ${recount.c7_fixed.length}、仍在 ${recount.c7_kept.length}、新增 ${recount.c7_added.length})→ rev2 契約外 ${recount.rev2_outside_contract};新增的 ${recount.c7_added.length} 條裡 rev2 恢復提醒 ${recount.rev2_fixes_of_added}、改成醫師端確認 ${recount.rev2_moved_to_doctor_prompt.length}`);
-const text = JSON.stringify({ shas: SHA, checks: { total: out.length, fail: bad.map((b) => b.id) }, corpus: stats, heldout: held, coverage, paper: paperTable, original_181: Object.fromEntries(Object.entries(S181).map(([k, s]) => [k, { pass: s.pass, fail: s.fails.length }])), c7_suite: c7m[0], recount }, null, 1) + "\n";
+const text = JSON.stringify({ shas: SHA, checks: { total: out.length, fail: bad.map((b) => b.id) }, corpus: stats, heldout: held, coverage, preshift, paper: paperTable, original_181: Object.fromEntries(Object.entries(S181).map(([k, s]) => [k, { pass: s.pass, fail: s.fails.length }])), c7_suite: c7m[0], recount }, null, 1) + "\n";
 const file = path.join(STAGE, "rev2_expected.json");
 if (args.includes("--write")) { fs.writeFileSync(file, text); console.log("\n已寫入 rev2_expected.json"); }
 const same = fs.existsSync(file) && fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") === text;
