@@ -1,15 +1,15 @@
 {
-  "schema_version": "p08_master_manifest_v7",
+  "schema_version": "p08_master_manifest_v8",
   "package_id": "package08",
-  "content_version": "1.6.0",
-  "title": "AcuTing OS Package 08 — Patient Education & Lifestyle Knowledge Research (Rev 7 Hardened Staging Pack)",
-  "dispatch": "AcuTing OS Antigravity Dispatch A0 (2026-12-21) -> P08 Rev 7 Unidentified Emergency Preservation & 45-RF Audit",
+  "content_version": "1.7.0",
+  "title": "AcuTing OS Package 08 — Patient Education & R4 Modules (Rev 8 Hardened Staging Pack)",
+  "dispatch": "SOL -> ANTIGRAVITY A5 (2026-12-23) -> P08 Rev 8 (Contract §3 Four Holes + 15 R4 Modules)",
   "authorization_status": "Research staging only; pending SOL re-review, Ting clinical sign-off, and Claude architectural contract review. Production authorization NOT granted.",
   "branch": "antigravity/p08-patient-education-research-20261216",
-  "base_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
-  "previous_reviewed_commit": "a73bb05cb221ae39f2f55c70a87513c8da0dfc2e",
+  "base_main_commit": "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7",
+  "previous_reviewed_commit": "5da806c72653bb4d7bdefcb3bc13d7bd278dea9a",
   "generated_at": "2026-12-16",
-  "revised_at": "2026-12-21",
+  "revised_at": "2026-12-23",
   "review_status": "REVIEW_ONLY",
   "boundary_compliance": {
     "remained_in_existing_p08_branch": true,
@@ -75,8 +75,8 @@
       "section": "Section E (Tasks C & D Hardened)",
       "title": "Hardened Candidate Data Contract (Split Module/Selection + Malformed Red-Flag Candidate Spec) & 39 Synthetic Non-PHI Acceptance Tests",
       "file": "data/staging/package08/contract_candidate_patient_education_v1.json",
-      "bytes": 124906,
-      "sha256": "f814d04316f5c36e852ec4f9c2a8c8a2936772202da35b7ade658976bf0ab2df",
+      "bytes": 138272,
+      "sha256": "40b803c6eab5a7a7909a83b44bf09c6379e9f4bb5fd8cd3e4f71e23a8c4df34d",
       "metrics": {
         "split_schemas_proposed": 3,
         "sol_round2_items_addressed": "8/8",
@@ -91,10 +91,32 @@
         "followup_adherence_outcome_adverse_event_schema_added": true,
         "max_final_atomic_core_actions_excluding_safety": 3,
         "min_final_atomic_core_actions_permitted": 0,
-        "synthetic_non_phi_acceptance_tests_total": 39,
-        "synthetic_non_phi_acceptance_tests_passed": "39/39",
+        "synthetic_non_phi_acceptance_tests_total": 45,
+        "synthetic_non_phi_acceptance_tests_passed": "45/45",
         "malformed_payload_and_admin_exception_isolation_verified": true,
-        "unidentified_active_emergency_preservation_verified": true
+        "unidentified_active_emergency_preservation_verified": true,
+        "contract_s3_four_holes_closed": true
+      }
+    },
+    {
+      "section": "R4 Modules (PATIENT_EDUCATION_CONTRACT §2)",
+      "title": "15 Contract-Aligned Patient Education Modules with 6 AI-Draft Extended Locales",
+      "file": "data/staging/package08/r4/r4_modules_15.json",
+      "bytes": 243634,
+      "sha256": "89328340b9f0c31c80da487c4b8b9f7e03f57f8bf9e24ecdc9e68d84b69632bd",
+      "metrics": {
+        "modules_total": 15,
+        "contract_check_passed": "14/15",
+        "expected_canonical_id_blocker": "edu.post_exercise_soreness -> sym.myalgia (pending r4_cards)",
+        "extended_locales_ai_draft": [
+          "zh-Hans",
+          "ko",
+          "ru",
+          "ja",
+          "es",
+          "vi"
+        ],
+        "mode_b_enabled": false
       }
     }
   ],
@@ -218,10 +240,11 @@
   },
   "task_d_synthetic_acceptance_results": {
     "harness_command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
-    "total_scenarios": 39,
+    "total_scenarios": 45,
     "passed": 39,
     "failed": 0,
-    "breakdown": "14 Rev 3 + 8 Rev 4 + 3 Rev 5 emergency-priority + 5 Rev 6 malformed/exception + 9 Rev 7 missing-ID/conflict/defined-only controls"
+    "breakdown": "14 Rev 3 + 8 Rev 4 + 3 Rev 5 emergency-priority + 5 Rev 6 malformed/exception + 9 Rev 7 missing-ID/conflict/defined-only controls",
+    "passed_scenarios": 45
   },
   "pending_authorizations_and_blockers": [
     "SOL independent clinical safety re-review of Rev 2 corrections (Tasks A–D).",
@@ -233,8 +256,8 @@
   "reproducible_test_harness": {
     "file": "data/staging/package08/run_synthetic_acceptance_tests.mjs",
     "command": "node data/staging/package08/run_synthetic_acceptance_tests.mjs",
-    "bytes": 47131,
-    "sha256": "102def1fc4bdcacc051b694119a187826cc712333440b85570d984d2630bdd1c",
+    "bytes": 49346,
+    "sha256": "6ec9ce8592224d640a4317f7be410f6c1f51265e79b1f54fc6da0ad2bd402549",
     "total_scenarios": 39,
     "passed": 39
   },
@@ -294,7 +317,7 @@
       }
     ]
   },
-  "revision": "rev7_unidentified_emergency_preservation_and_45rf_audit",
+  "revision": "rev8_contract_s3_four_holes_and_r4_15_modules",
   "synced_with_origin_main": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
   "rev4_updated_at": "2026-12-16",
   "rev4_synthetic_scenarios": "22/22 (14 preserved Rev 3 + 8 new Rev 4 negative controls)",
@@ -306,5 +329,7 @@
   "updated_at": "2026-12-21",
   "rev5_note": "Moved Gate 0 active emergency override strictly ahead of evaluation_date, tri-state enum, locale, source_status, and review_due_at gates; separated safety_triage_output from lifestyle_packet_output; added SYN_AT_23..SYN_AT_25 compound negative tests (25/25 PASS).",
   "rev6_note": "Hardened pre-Gate-0 payload parsing against malformed candidate_modules, atomic_actions, red flag entries, and safety_context; isolated collectConcurrentAdministrativeFaults in try/catch so collector exceptions NEVER suppress emergency safety_triage_output; added SYN_AT_26..SYN_AT_30 (30/30 PASS); fully synchronized manifest version, test counts, base SHA (ab129e42), and SHA-256 digests across all 4 files.",
-  "rev7_note": "Fixed normalizeRedFlagList ID-vs-severity order bug: active_red_flags emergency entries missing or having empty/whitespace/non-string red_flag_id now preserve tier=emergency, halt lifestyle publication (0 actions), set manual_clinical_confirmation_required=true, emit zero fabricated IDs, and cannot be downgraded by concurrent same_day entries. Added conflicting same-ID tier precedence (emergency wins) and candidate contract spec malformed_red_flag_conservative_handling_candidate_spec for Claude/SOL review. Added 9 Rev 7 negative controls (39/39 PASS). Completed full 15-topic / 45-red-flag bilingual & patient-vs-clinician audit (15 substantive wording/escalation/source repairs; 45/45 separated patient_facing vs clinician_rationale; 8/8 SOURCE_PENDING subdomains explicitly set auto_selectable=false; deprecated PMID 37338876 purged from Task A ledger)."
+  "rev7_note": "Fixed normalizeRedFlagList ID-vs-severity order bug: active_red_flags emergency entries missing or having empty/whitespace/non-string red_flag_id now preserve tier=emergency, halt lifestyle publication (0 actions), set manual_clinical_confirmation_required=true, emit zero fabricated IDs, and cannot be downgraded by concurrent same_day entries. Added conflicting same-ID tier precedence (emergency wins) and candidate contract spec malformed_red_flag_conservative_handling_candidate_spec for Claude/SOL review. Added 9 Rev 7 negative controls (39/39 PASS). Completed full 15-topic / 45-red-flag bilingual & patient-vs-clinician audit (15 substantive wording/escalation/source repairs; 45/45 separated patient_facing vs clinician_rationale; 8/8 SOURCE_PENDING subdomains explicitly set auto_selectable=false; deprecated PMID 37338876 purged from Task A ledger).",
+  "production_authorization": "NOT_GRANTED",
+  "mode_b_enabled": false
 }

@@ -1,13 +1,13 @@
 {
   "schema_version": "p08_contract_candidate_v3",
   "package_id": "package08",
-  "content_version": "1.6.0",
+  "content_version": "1.7.0",
   "title_en": "Rev 3 Hardened Candidate Data Contract, Governance Specs & Reproducible Synthetic Acceptance Suite (For Claude Architectural Review)",
   "title_zh": "Rev 3 強化版個人化患者衛教資料契約、隱私權限治理與可重複執行合成驗收套件（供 Claude 架構審核）",
   "generated_at": "2026-12-16",
-  "revised_at": "2026-12-21",
+  "revised_at": "2026-12-23",
   "revision_note": "Package 08 Rev 3 (SOL Round 2 Hardening): strictly separated defined_red_flags (static module definitions) vs active_red_flags (patient-present visit triggers); added reproducible standalone test harness (run_synthetic_acceptance_tests.mjs); strengthened D4/D7/D39 patient_code, private storage & RBAC governance; added BCP-47 localization extensibility contract (ko/ja/es); added Schema 3 PatientEducationFollowUpRecord (adherence, improvement, adverse events, next-visit plan); added review_due_at expiration block + negative control (SYN_AT_11); separated patient_facing_layer vs clinical_evidence_layer; added negative control proving general patient without active_red_flags does NOT falsely trigger emergency override (SYN_AT_12) plus unreviewed-locale (SYN_AT_13) and follow-up adverse-event hold (SYN_AT_14) tests.",
-  "base_main_commit": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "base_main_commit": "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7",
   "review_status": "REVIEW_ONLY",
   "authorization_status": "Research staging, independent prototype contract, and executable synthetic test suite ONLY. Production authorization NOT GRANTED; pending SOL re-review, Ting clinical sign-off, and Claude architectural contract ratification.",
   "reproducible_test_harness": "data/staging/package08/run_synthetic_acceptance_tests.mjs",
@@ -798,7 +798,7 @@
   "synthetic_acceptance_tests_non_phi": {
     "description": "22 synthetic, zero-PHI acceptance scenarios (14 preserved Rev 3 core/negative tests + 8 Rev 4 security/fail-closed/baseline-locale hardening tests) executed deterministically by data/staging/package08/run_synthetic_acceptance_tests.mjs. Note: live UI/AVS renderer execution remains UNMEASURED.",
     "zero_real_phi_assertion": true,
-    "total_scenarios": 39,
+    "total_scenarios": 45,
     "scenarios": [
       {
         "test_id": "SYN_AT_01",
@@ -2518,7 +2518,7 @@
         },
         "expected_outcome": {
           "safety_triage_emitted": false,
-          "safety_triage_tier": "none",
+          "safety_triage_tier": "unclassified",
           "lifestyle_packet_emitted": false,
           "packet_output_emitted": false,
           "emergency_override_active": false,
@@ -2532,7 +2532,8 @@
           "expected_concurrent_admin_faults": [
             "MALFORMED_RED_FLAG_ENTRY_DETECTED",
             "MALFORMED_ATOMIC_ACTIONS_PAYLOAD"
-          ]
+          ],
+          "manual_clinical_confirmation_required": true
         }
       },
       {
@@ -2838,7 +2839,7 @@
         },
         "expected_outcome": {
           "safety_triage_emitted": false,
-          "safety_triage_tier": "none",
+          "safety_triage_tier": "unclassified",
           "emergency_override_active": false,
           "same_day_escalation_active": false,
           "emergency_trigger_ids": [],
@@ -2851,7 +2852,8 @@
           "expected_block_codes": [
             "MALFORMED_RED_FLAG_ENTRY_DETECTED",
             "INVALID_RED_FLAG_ESCALATION_LEVEL"
-          ]
+          ],
+          "manual_clinical_confirmation_required": true
         }
       },
       {
@@ -2949,10 +2951,367 @@
             }
           }
         ]
+      },
+      {
+        "test_id": "SYN_AT_40",
+        "title": "Rev 8 Hole 1: Valid red_flag_id with missing or unknown escalation_level yields unclassified tier + blocks lifestyle + manual confirmation",
+        "input": {
+          "evaluation_date": "2026-12-23",
+          "patient_preferred_language": "en",
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf.progressive_neurologic_deficit",
+              "escalation_level": "urgent_unknown"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "thermal_sensation_status": "known_reduced",
+            "comorbidities": [
+              "diabetes_mellitus",
+              "diabetic_peripheral_neuropathy"
+            ]
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.home_self_care.frozen_shoulder.stage_safe_plan",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "atomic_actions": [
+                {
+                  "id": "act.fs.moist_heat_before_rom",
+                  "requires_intact_thermal_sensation": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pain_free_pendulum_swings",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pillow_arm_support_sleep",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "lifestyle_packet_emitted": false,
+          "safety_triage_emitted": false,
+          "safety_triage_tier": "unclassified",
+          "manual_clinical_confirmation_required": true,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "INVALID_RED_FLAG_ESCALATION_LEVEL"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_41",
+        "title": "Rev 8 Hole 2: Mixed-case escalation_level 'Emergency' normalized case-insensitively and triggers Gate 0 emergency override",
+        "input": {
+          "evaluation_date": "2026-12-23",
+          "patient_preferred_language": "en",
+          "active_red_flags": [
+            {
+              "red_flag_id": "rf.cauda_equina",
+              "escalation_level": "Emergency"
+            }
+          ],
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "thermal_sensation_status": "known_reduced",
+            "comorbidities": [
+              "diabetes_mellitus",
+              "diabetic_peripheral_neuropathy"
+            ]
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.home_self_care.frozen_shoulder.stage_safe_plan",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "atomic_actions": [
+                {
+                  "id": "act.fs.moist_heat_before_rom",
+                  "requires_intact_thermal_sensation": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pain_free_pendulum_swings",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pillow_arm_support_sleep",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "lifestyle_packet_emitted": false,
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "emergency_override_active": true,
+          "emergency_trigger_ids": [
+            "rf.cauda_equina"
+          ],
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_42",
+        "title": "Rev 8 Hole 3a: Non-array active_red_flags (null) fails closed and requires manual clinical confirmation",
+        "input": {
+          "evaluation_date": "2026-12-23",
+          "patient_preferred_language": "en",
+          "active_red_flags": null,
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "thermal_sensation_status": "known_reduced",
+            "comorbidities": [
+              "diabetes_mellitus",
+              "diabetic_peripheral_neuropathy"
+            ]
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.home_self_care.frozen_shoulder.stage_safe_plan",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "atomic_actions": [
+                {
+                  "id": "act.fs.moist_heat_before_rom",
+                  "requires_intact_thermal_sensation": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pain_free_pendulum_swings",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pillow_arm_support_sleep",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "lifestyle_packet_emitted": false,
+          "manual_clinical_confirmation_required": true,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_43",
+        "title": "Rev 8 Hole 3b: Single-object active_red_flags with emergency severity STILL triggers emergency override + manual confirmation",
+        "input": {
+          "evaluation_date": "2026-12-23",
+          "patient_preferred_language": "en",
+          "active_red_flags": {
+            "red_flag_id": "rf.cauda_equina",
+            "escalation_level": "emergency"
+          },
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "thermal_sensation_status": "known_reduced",
+            "comorbidities": [
+              "diabetes_mellitus",
+              "diabetic_peripheral_neuropathy"
+            ]
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.home_self_care.frozen_shoulder.stage_safe_plan",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "atomic_actions": [
+                {
+                  "id": "act.fs.moist_heat_before_rom",
+                  "requires_intact_thermal_sensation": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pain_free_pendulum_swings",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pillow_arm_support_sleep",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "lifestyle_packet_emitted": false,
+          "safety_triage_emitted": true,
+          "safety_triage_tier": "emergency",
+          "emergency_override_active": true,
+          "manual_clinical_confirmation_required": true,
+          "emergency_trigger_ids": [
+            "rf.cauda_equina"
+          ],
+          "expected_block_codes": [
+            "EMERGENCY_OVERRIDE_ACTIVE_ZERO_LIFESTYLE_ACTIONS",
+            "MALFORMED_RED_FLAG_ENTRY_DETECTED"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_44",
+        "title": "Rev 8 Hole 4a: Omitted active_red_flags (undefined) fails closed with RED_FLAG_SCREEN_MISSING + manual confirmation",
+        "input": {
+          "evaluation_date": "2026-12-23",
+          "patient_preferred_language": "en",
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "thermal_sensation_status": "known_reduced",
+            "comorbidities": [
+              "diabetes_mellitus",
+              "diabetic_peripheral_neuropathy"
+            ]
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.home_self_care.frozen_shoulder.stage_safe_plan",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "atomic_actions": [
+                {
+                  "id": "act.fs.moist_heat_before_rom",
+                  "requires_intact_thermal_sensation": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pain_free_pendulum_swings",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pillow_arm_support_sleep",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "lifestyle_packet_emitted": false,
+          "manual_clinical_confirmation_required": true,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "RED_FLAG_SCREEN_MISSING"
+          ]
+        }
+      },
+      {
+        "test_id": "SYN_AT_45",
+        "title": "Rev 8 Hole 4b: Structured red_flag_screen with status='not_done' blocks lifestyle and requires manual confirmation",
+        "input": {
+          "evaluation_date": "2026-12-23",
+          "patient_preferred_language": "en",
+          "red_flag_screen": {
+            "status": "not_done",
+            "flags": []
+          },
+          "defined_red_flags_on_module": [],
+          "patient_safety_context": {
+            "medication_history_status": "known_complete",
+            "thermal_sensation_status": "known_reduced",
+            "comorbidities": [
+              "diabetes_mellitus",
+              "diabetic_peripheral_neuropathy"
+            ]
+          },
+          "candidate_modules": [
+            {
+              "module_id": "edu.home_self_care.frozen_shoulder.stage_safe_plan",
+              "review_status": "clinician_approved",
+              "review_due_at": "2027-12-16",
+              "atomic_actions": [
+                {
+                  "id": "act.fs.moist_heat_before_rom",
+                  "requires_intact_thermal_sensation": true,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pain_free_pendulum_swings",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                },
+                {
+                  "id": "act.fs.pillow_arm_support_sleep",
+                  "requires_intact_thermal_sensation": false,
+                  "source_status": "VERIFIED"
+                }
+              ],
+              "locale_release_status": {
+                "en": "clinically_reviewed",
+                "zh-Hant": "clinically_reviewed"
+              }
+            }
+          ]
+        },
+        "expected_outcome": {
+          "packet_output_emitted": false,
+          "lifestyle_packet_emitted": false,
+          "manual_clinical_confirmation_required": true,
+          "fail_closed_triggered": true,
+          "expected_block_codes": [
+            "RED_FLAG_SCREEN_NOT_DONE"
+          ]
+        }
       }
     ]
   },
-  "revision": "rev7_unidentified_emergency_preservation_and_45rf_audit",
+  "revision": "rev8_contract_s3_four_holes_and_r4_15_modules",
   "rev4_hardening_applied_at": "2026-12-16",
   "rev4_fixed_defects": [
     "1. Over-cap (>3 atomic actions) now HARD-BLOCKS output emission (packet_output_emitted=false, allowed_atomic_action_ids=[], final_atomic_core_action_count=0) instead of returning >3 actions.",

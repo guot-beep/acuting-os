@@ -86,26 +86,39 @@ function normalizeRedFlagList(rawList, structuralFaults, role) {
   const seenLevelById = new Map();
   let unidentifiedEmergencies = 0;
   let unidentifiedSameDays = 0;
+  let unclassifiedActiveCount = 0;
   let invalidEscalationLevelDetected = false;
+  let malformedListDetected = false;
 
   if (rawList === undefined) {
-    return { valid, unidentifiedEmergencies, unidentifiedSameDays, conflictingIds: [], invalidEscalationLevelDetected };
+    return { valid, unidentifiedEmergencies, unidentifiedSameDays, unclassifiedActiveCount, conflictingIds: [], invalidEscalationLevelDetected, malformedListDetected };
   }
+  let iterable = rawList;
   if (!Array.isArray(rawList)) {
     structuralFaults.add('MALFORMED_RED_FLAG_ENTRY_DETECTED');
-    return { valid, unidentifiedEmergencies, unidentifiedSameDays, conflictingIds: [], invalidEscalationLevelDetected };
+    malformedListDetected = true;
+    // Rev 8 Hole 3: if a single plain object is passed instead of an array, still inspect it for emergency/same_day severity
+    if (isPlainObject(rawList)) {
+      iterable = [rawList];
+    } else {
+      return { valid, unidentifiedEmergencies, unidentifiedSameDays, unclassifiedActiveCount, conflictingIds: [], invalidEscalationLevelDetected, malformedListDetected };
+    }
   }
 
-  for (const entry of rawList) {
+  for (const entry of iterable) {
     if (!isPlainObject(entry)) {
       structuralFaults.add('MALFORMED_RED_FLAG_ENTRY_DETECTED');
+      if (role === 'active') unclassifiedActiveCount++;
       continue;
     }
 
-    const level = entry.escalation_level;
+    // Rev 8 Hole 2: normalize escalation_level case-insensitively before matching
+    const level = typeof entry.escalation_level === 'string' ? entry.escalation_level.trim().toLowerCase() : '';
     const hasValidLevel = VALID_ESCALATION_LEVELS.has(level);
     if (!hasValidLevel) {
       invalidEscalationLevelDetected = true;
+      structuralFaults.add('INVALID_RED_FLAG_ESCALATION_LEVEL');
+      if (role === 'active') unclassifiedActiveCount++;
     }
 
     const hasValidId = typeof entry.red_flag_id === 'string' && entry.red_flag_id.trim().length > 0;
@@ -120,9 +133,6 @@ function normalizeRedFlagList(rawList, structuralFaults, role) {
           structuralFaults.add('ACTIVE_SAME_DAY_MISSING_RED_FLAG_ID_MANUAL_CONFIRMATION_REQUIRED');
         }
       }
-      if (!hasValidLevel) {
-        structuralFaults.add('INVALID_RED_FLAG_ESCALATION_LEVEL');
-      }
       continue;
     }
 
@@ -134,15 +144,17 @@ function normalizeRedFlagList(rawList, structuralFaults, role) {
       seenLevelById.set(trimmedId, level);
     }
 
-    valid.push({ ...entry, red_flag_id: trimmedId });
+    valid.push({ ...entry, red_flag_id: trimmedId, escalation_level: level });
   }
 
   return {
     valid,
     unidentifiedEmergencies,
     unidentifiedSameDays,
+    unclassifiedActiveCount,
     conflictingIds: [...conflictingIds],
-    invalidEscalationLevelDetected
+    invalidEscalationLevelDetected,
+    malformedListDetected
   };
 }
 
@@ -244,10 +256,11 @@ function buildResult({
   failClosed = false,
   unidentifiedActiveEmergencyCount = 0,
   unidentifiedActiveSameDayCount = 0,
+  unclassifiedActive = false,
   manualClinicalConfirmationRequired = false
 }) {
   const safetyTriageEmitted = emergencyActive || sameDayActive;
-  const escalationTier = emergencyActive ? 'emergency' : (sameDayActive ? 'same_day' : 'none');
+  const escalationTier = emergencyActive ? 'emergency' : (sameDayActive ? 'same_day' : (unclassifiedActive ? 'unclassified' : 'none'));
   return {
     safety_triage_output: {
       emitted: safetyTriageEmitted,
@@ -297,7 +310,32 @@ export function evaluatePatientEducationPacket(input, options = {}) {
   const { validModules, allActionIds } = normalizeCandidateModules(safeInput.candidate_modules, structuralFaults);
   const safeBlockedActionIds = [...new Set(allActionIds.filter(id => typeof id === 'string' && id.trim()))];
 
-  const activeNorm = normalizeRedFlagList(safeInput.active_red_flags, structuralFaults, 'active');
+  // Rev 8 Hole 4: missing active_red_flags / red_flag_screen or status !== 'done' must fail closed + require manual confirmation
+  let rawActiveFlags = safeInput.active_red_flags;
+  let screenMissingOrNotDone = false;
+  if (safeInput.red_flag_screen !== undefined) {
+    if (!isPlainObject(safeInput.red_flag_screen)) {
+      structuralFaults.add('RED_FLAG_SCREEN_NOT_DONE');
+      structuralFaults.add('MALFORMED_RED_FLAG_ENTRY_DETECTED');
+      screenMissingOrNotDone = true;
+      rawActiveFlags = undefined;
+    } else {
+      if (safeInput.red_flag_screen.status !== 'done') {
+        structuralFaults.add('RED_FLAG_SCREEN_NOT_DONE');
+        screenMissingOrNotDone = true;
+      }
+      rawActiveFlags = safeInput.red_flag_screen.flags;
+      if (rawActiveFlags === undefined) {
+        structuralFaults.add('MALFORMED_RED_FLAG_ENTRY_DETECTED');
+        screenMissingOrNotDone = true;
+      }
+    }
+  } else if (safeInput.active_red_flags === undefined) {
+    structuralFaults.add('RED_FLAG_SCREEN_MISSING');
+    screenMissingOrNotDone = true;
+  }
+
+  const activeNorm = normalizeRedFlagList(rawActiveFlags, structuralFaults, 'active');
   const definedNorm = normalizeRedFlagList(safeInput.defined_red_flags_on_module, structuralFaults, 'defined');
   const activeFlags = activeNorm.valid;
   const definedFlags = definedNorm.valid;
@@ -310,9 +348,13 @@ export function evaluatePatientEducationPacket(input, options = {}) {
 
   const activeEmergency = activeEmergencyIds.length > 0 || activeNorm.unidentifiedEmergencies > 0;
   const activeSameDay = activeSameDayIds.length > 0 || activeNorm.unidentifiedSameDays > 0;
+  const unclassifiedActive = activeNorm.unclassifiedActiveCount > 0;
   const manualClinicalConfirmationRequired =
     activeNorm.unidentifiedEmergencies > 0 ||
     activeNorm.unidentifiedSameDays > 0 ||
+    activeNorm.unclassifiedActiveCount > 0 ||
+    activeNorm.malformedListDetected ||
+    screenMissingOrNotDone ||
     activeNorm.conflictingIds.length > 0;
 
   // =========================================================================
@@ -373,6 +415,7 @@ export function evaluatePatientEducationPacket(input, options = {}) {
       failClosed: true,
       unidentifiedActiveEmergencyCount: 0,
       unidentifiedActiveSameDayCount: activeNorm.unidentifiedSameDays,
+      unclassifiedActive,
       manualClinicalConfirmationRequired
     });
   }
@@ -675,12 +718,12 @@ export function evaluateFollowUpRecord(fu) {
 }
 
 function assertNoFabricatedIds(input, res) {
+  const rawActive = input?.red_flag_screen !== undefined ? input?.red_flag_screen?.flags : input?.active_red_flags;
+  const activeArr = Array.isArray(rawActive) ? rawActive : (isPlainObject(rawActive) ? [rawActive] : []);
   const inputActiveIds = new Set(
-    Array.isArray(input?.active_red_flags)
-      ? input.active_red_flags
-          .filter(x => isPlainObject(x) && typeof x.red_flag_id === 'string' && x.red_flag_id.trim())
-          .map(x => x.red_flag_id.trim())
-      : []
+    activeArr
+      .filter(x => isPlainObject(x) && typeof x.red_flag_id === 'string' && x.red_flag_id.trim())
+      .map(x => x.red_flag_id.trim())
   );
   const inputDefinedIds = new Set(
     Array.isArray(input?.defined_red_flags_on_module)
@@ -714,7 +757,7 @@ function runSuite() {
   function check(cond, msg) { if (!cond) errors.push(msg); }
 
   const suite = contract.synthetic_acceptance_tests_non_phi;
-  check(suite.total_scenarios === 39 && suite.scenarios.length === 39, `Expected 39 scenarios, got ${suite.scenarios.length}`);
+  check(suite.total_scenarios === 45 && suite.scenarios.length === 45, `Expected 45 scenarios, got ${suite.scenarios.length}`);
 
   let passed = 0;
   const summaryRows = [];
@@ -914,9 +957,9 @@ function runSuite() {
     const buf = fs.readFileSync(path.join(REPO_ROOT, relPath));
     return { bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex') };
   }
-  check(manifest.schema_version === 'p08_master_manifest_v7', `Manifest schema_version mismatch: ${manifest.schema_version}`);
-  check(manifest.content_version === '1.6.0', `Manifest content_version mismatch: ${manifest.content_version}`);
-  check(manifest.revision === 'rev7_unidentified_emergency_preservation_and_45rf_audit', `Manifest revision mismatch: ${manifest.revision}`);
+  check(manifest.schema_version === 'p08_master_manifest_v8', `Manifest schema_version mismatch: ${manifest.schema_version}`);
+  check(manifest.content_version === '1.7.0', `Manifest content_version mismatch: ${manifest.content_version}`);
+  check(manifest.revision === 'rev8_contract_s3_four_holes_and_r4_15_modules', `Manifest revision mismatch: ${manifest.revision}`);
   check(manifest.task_d_synthetic_acceptance_results?.total_scenarios === suite.scenarios.length, `Manifest test count mismatch: ${manifest.task_d_synthetic_acceptance_results?.total_scenarios} vs ${suite.scenarios.length}`);
   check(manifest.deliverables?.[2]?.metrics?.synthetic_non_phi_acceptance_tests_total === suite.scenarios.length, 'Manifest deliverable[2] test count mismatch');
   for (const d of (manifest.deliverables || [])) {
@@ -928,8 +971,8 @@ function runSuite() {
     check(manifest.reproducible_test_harness.bytes === actualH.bytes && manifest.reproducible_test_harness.sha256 === actualH.sha256, 'Manifest harness hash/bytes drift');
   }
 
-  console.log('=== AcuTing OS Package 08 Rev 7 Hardened Synthetic Acceptance Harness ===');
-  console.log(`Synthetic scenarios passed: ${passed}/${suite.scenarios.length} (14 Rev 3 + 8 Rev 4 + 3 Rev 5 + 5 Rev 6 + 9 Rev 7 controls)`);
+  console.log('=== AcuTing OS Package 08 Rev 8 Hardened Synthetic Acceptance Harness ===');
+  console.log(`Synthetic scenarios passed: ${passed}/${suite.scenarios.length} (14 Rev 3 + 8 Rev 4 + 3 Rev 5 + 5 Rev 6 + 9 Rev 7 + 6 Rev 8 controls)`);
   summaryRows.forEach(r => console.log(r));
   console.log(`45-RF patient/clinician separation checked: ${rfChecked}/45 | SOURCE_PENDING auto_selectable=false checked: ${pendingChecked}/8`);
   console.log(`Broken canonical IDs: ${brokenIds} | EN with CJK: ${enWithCjk} | ZH without CJK: ${zhNoCjk}`);
