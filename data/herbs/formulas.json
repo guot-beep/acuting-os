@@ -114364,7 +114364,7 @@
           "role_zh": "佐"
         },
         {
-          "herb_id": "herb.jiu",
+          "herb_id": "herb.huang_jiu",
           "herb_zh": "黃酒（或醋）",
           "name_zh": "黃酒（或醋）",
           "herb_en": "Wine or vinegar",
@@ -114818,7 +114818,7 @@
       "american_dragon_url": "https://www.americandragon.com/Herb%20Formulas%20copy/ShiXiaoSan.html",
       "administration_en": "Wine or vinegar — AD uses as a vehicle to enhance Blood-moving/pain-relieving effect.",
       "administration_zh": "以酒或醋為藥引送服。（原資料把「Wine or vinegar」列為組成第 3 味、herb_zh 寫成「—」、role_zh「佐」、劑量「Not specified」、原文註「和中健脾，調和諸藥。」；藥引屬服法不屬方中藥味，2026-08-11 搬移歸位，組成 3 味 → 2 味。）",
-      "correction_note": "【2026-08-12 樣板句清除 — 錯置的甘草功效】以下 1 味藥的所列欄位原值逐字同為「健脾和中，調和諸藥。」（原文保存於此）：蒲黃（in_formula_zh、actions_zh、role_reason_zh）。該句描述的是甘草在方中的本方功效，匯入樣板誤蓋到非甘草藥味上（紅線 6 樣板句），與各味自身功效不符，屬錯層內容，故清空；卡片回退顯示各味既有的英文 in_formula_en。未在無具名來源下新增逐味中文功效——留空比樣板句誠實。\n\n【2026-08-23 組成還原】pattern-v2 併回（Phase B）時本方組成被截短（3→2 味），由 2cb06a0b 逐位元組還原完整組成。check-formula-no-loss 抓到的退步。",
+      "correction_note": "【2026-08-12 樣板句清除 — 錯置的甘草功效】以下 1 味藥的所列欄位原值逐字同為「健脾和中，調和諸藥。」（原文保存於此）：蒲黃（in_formula_zh、actions_zh、role_reason_zh）。該句描述的是甘草在方中的本方功效，匯入樣板誤蓋到非甘草藥味上（紅線 6 樣板句），與各味自身功效不符，屬錯層內容，故清空；卡片回退顯示各味既有的英文 in_formula_en。未在無具名來源下新增逐味中文功效——留空比樣板句誠實。\n\n【2026-08-23 組成還原】pattern-v2 併回（Phase B）時本方組成被截短（3→2 味），由 2cb06a0b 逐位元組還原完整組成。check-formula-no-loss 抓到的退步。\n【2026-12-22 Ting 裁定】第3味「黃酒（或醋）」herb_id：herb.jiu（酒）→ herb.huang_jiu（黃酒）。僅改連結，劑量、角色與文字不變。",
       "formula_song_zh": "失笑靈脂蒲黃同，等量為散釅醋沖，\n瘀滯心腹時作痛，祛瘀止痛有奇功。",
       "exam_pearl": "【考綱重點】瘀血心腹劇痛（「微笑散」）專方。蒲黃（活血止血）配五靈脂（活血止痛）。用醋煎可增強止痛效果。NCBAHM 2026 CH Outline p.21。",
       "modern_research_zh": [
