@@ -34,7 +34,7 @@ ok(ctx.withholdDepth({ ...X, acumethodEn: "Oblique insertion 0.3–0.5 cun" }, "
 for (const mode of ["bilingual", "english"]) { ctx.contentMode = mode; ok(!/\d/.test(ctx.shortTechnique({})), `${mode}:沒有資料時頂端不准出現數字`); }
 const broken = load((s) => s.replace('if (!raw || !conflict || conflict.endsWith("-soft")) return raw;', "return raw;"));
 ok(/0\.5-0\.8/.test(broken.withholdDepth(X, "斜刺0.5-0.8寸")), "負控:拿掉守門就會漏");
-ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(point, point.combinePointsEn)", "withholdDepth(point, rawText)", "withholdDepth(point, evidenceTextRaw(point))", "withholdDepth(point, point.cautions) || \"依體質與病勢判斷\""].every((x) => src.includes(x)), "五個出口都接上守門(最後一個是頂端艾灸格的小字)");
+ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(point, point.combinePointsEn)", "withholdDepth(point, rawText)", "withholdDepth(point, evidenceTextRaw(point))", "withholdDepth(point, point.cautions) || (prohibited ? "].every((x) => src.includes(x)), "五個出口都接上守門(最後一個是頂端艾灸格的小字;實際渲染在 test-point-danger-render)");
 // 方向有衝突時,指示性的「直刺 / perpendicular」不准留在標記前面;警告句裡的要留
 { const S = { acumethodZh: "直刺0.5～1寸", acumethodEn: "Perpendicular insertion 0.5–1.0 cun", cautions: "", dangerLines: ["Rectum anterior — never perpendicular."] };
   const left = (c) => { c.contentMode = "english"; return [c.withholdDepth(S, "Between coccyx and anus; perpendicular 0.5-1.0 cun."), c.withholdDepth(S, "直刺0.5～1寸")]; };

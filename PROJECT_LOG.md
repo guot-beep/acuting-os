@@ -7,6 +7,15 @@
 - 4 條等級標籤比動作文字輕的(痞滿、吞酸、痔瘡、梅核氣)等 SOL,沒動。
 - 測試:`node scripts/test-tdis-red-flag-render.js`(+F8、+3 條負控)。
 
+# 2026-12-23 — 22 個禁灸穴的頂端不再寫「可施灸」(Claude;Ting「好」)
+
+- 只改顯示,穴位資料 0 筆變動。頂端「艾灸」格原本只看艾灸欄有沒有超過 5 個字,有就印「可施灸 (詳見內文步驟)」/「As indicated」;22 穴的艾灸欄寫的正是「不宜運用灸法」,頂端因此跟內文相反:BL1 BL2 BL6 GB1 GV15 GV16 GV25 GV26 GV27 GV28 HT7 LI19 LI20 SP11 SP12 ST1 ST2 ST8 ST9 ST12 ST17 TE23。
+- 改印「不宜灸」/「Not recommended」,跟內文共用同一個判斷 `moxaProhibited`;英文小字改成請看下方艾灸段。真畫面掃 947 筆 × 兩種語言:22 穴全對,其他穴一格都沒變。
+- **沒處理,要裁(1)**:15 個奇穴頂端也印「可施灸」,內文卻寫來源沒說或禁灸:EX-HN4 EX-HN5 EX-HN7 EX-HN9(eLotus 明列禁灸) EX-HN11 EX-HN12 EX-HN13 EX-HN17 EX-HN18 EX-HN19 EX-HN21 EX-HN22 EX-CA2 EX-UE7 EX-UE10。
+- **沒處理,要裁(2)**:課件 AP Point Book 有 43 穴寫 classically/traditionally not recommended to moxa(ST1、ST17 寫禁)。12 穴卡片已寫不宜;4 穴有註記但頂端仍印可施灸(LI1 LU3 LU11 SI18);27 穴的警告與標籤都沒提:LU8 LU10 ST7 ST32 SP1 SP7 SP9 SP16 SP20 SI9 BL11 BL30 BL36 BL37 BL40 BL43 BL62 TE16 TE18 GB15 GB22 GB29 GB33 GB42 CV15 GV6 GV7(BL36、BL37、BL43 課件另註 CAM text says OK)。
+- **沒處理,要裁(3)**:SP11、SP12、ST12 的標籤仍寫「可灸」,跟自己的艾灸欄相反;課件這三穴沒有寫灸法。
+- 測試:`node scripts/test-point-danger-render.js`(+8 條,含 3 條負控;頂端格小字的深度守門改成實際渲染來查)。`test-withheld-depth.js` 的接線字串跟著程式搬動更新。
+
 # 2026-12-23 — ST12、SP21、CV22 中文警告裡被攔的深度不再印出(Claude;Ting「做最好的決定」)
 
 - 只改顯示,穴位資料 0 筆變動。針法欄已改印「不顯示數字」,中文模式的【安全提醒】與頂端艾灸格卻照印同一個深度(ST12「宜直刺 0.3-0.5 寸」、SP21「僅可斜刺 0.3–0.5 吋」、CV22「先直刺 0.2 寸…」)。三處改走同一道守門;警告的其他字、定位數字都留。
