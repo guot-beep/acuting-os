@@ -3,7 +3,7 @@
   "package_id": "package14",
   "batch": "batch2",
   "branch": "antigravity/p14-tcm-pattern-deepening-batch2-20261216",
-  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "base_main_sha": "cc267d8e",
   "scope": "P14 Batch 2: Complete remaining 31/31 P1_THERAPEUTIC_OR_ETIOLOGY_MISSING active TCM patterns in native acuting-knowledge-patch-v1 (missing typical_formulas, typical_points, common_causes, progression, supporting_signs, point_rationale, differential_patterns >=2, canonical condition/tdis linkages; ZERO owner-only comparison fields modified; draft / REVIEW_ONLY; Production Authorization = NOT_GRANTED).",
   "items": [
     {
@@ -40,8 +40,7 @@
       "record_id": "pattern.phlegm_heat_in_lung",
       "field": "qi_blood_fluid",
       "value": [
-        "phlegm",
-        "heat"
+        "phlegm"
       ],
       "sources": [
         {
@@ -489,7 +488,7 @@
       "op": "fill",
       "record_id": "pattern.phlegm_misting_heart",
       "field": "point_rationale_en",
-      "value": "GV26 and GV20 awaken the Shen and open sensory orifices; PC5 (Jianshi, classic phlegm-heart point) and ST40 (Luo-Connecting) sweep phlegm obstructing the Heart portals; HT7 and BL15 calm and stabilize Heart Shen. Clinical safety: acute confusion, coma, or focal neurologic signs require immediate 911/ED stroke or metabolic evaluation (traditional pattern ≠ emergency management). Note: classical textbook formula Di Tan Tang is not yet canonical in formulas.json.",
+      "value": "GV26 and GV20 awaken the Shen and open sensory orifices; PC5 (Jianshi, classic phlegm-heart point) and ST40 (Luo-Connecting) sweep phlegm obstructing the Heart portals; HT7 and BL15 calm and stabilize Heart Shen. Clinical safety: acute confusion, coma, or focal neurologic signs require immediate 911/ED stroke or metabolic evaluation (traditional pattern ≠ emergency management).",
       "sources": [
         {
           "type": "textbook",
@@ -517,39 +516,7 @@
       "op": "fill",
       "record_id": "pattern.phlegm_misting_heart",
       "field": "point_rationale_zh",
-      "value": "水溝（GV26）配百會（GV20）醒神開竅；間使（PC5）合豐隆（ST40）豁痰開竅；神門（HT7）與心俞（BL15）寧心安神。臨床安全：突發意識障礙、昏迷或局灶神經缺損屬急診紅旗，須立即送醫排除中風／癲癇／代謝腦病（經典代表方滌痰湯尚待建錄）。",
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.phlegm_misting_heart.typical_formulas",
-      "op": "fill",
-      "record_id": "pattern.phlegm_misting_heart",
-      "field": "typical_formulas",
-      "value": [
-        "formula.su_he_xiang_wan",
-        "formula.er_chen_tang",
-        "formula.wen_dan_tang"
-      ],
+      "value": "水溝（GV26）配百會（GV20）醒神開竅；間使（PC5）合豐隆（ST40）豁痰開竅；神門（HT7）與心俞（BL15）寧心安神。臨床安全：突發意識障礙、昏迷或局灶神經缺損屬急診紅旗，須立即送醫排除中風／癲癇／代謝腦病。",
       "sources": [
         {
           "type": "textbook",
@@ -1502,8 +1469,7 @@
       "record_id": "pattern.blood_heat",
       "field": "qi_blood_fluid",
       "value": [
-        "blood",
-        "heat"
+        "blood"
       ],
       "sources": [
         {
@@ -1754,321 +1720,6 @@
       "reason": "Append standard textbook & WHO 2022 terminology sources while preserving all existing sources."
     },
     {
-      "item_id": "package14.batch2.wind_damp_bi.pinyin",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "pinyin",
-      "value": "feng han shi bi",
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.zang_fu",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "zang_fu",
-      "value": [
-        "spleen",
-        "kidney"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.qi_blood_fluid",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "qi_blood_fluid",
-      "value": [
-        "qi",
-        "damp",
-        "cold"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.point_rationale_en",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "point_rationale_en",
-      "value": "LI4 and LI11 expel exterior Wind and unblock upper-limb channels; GB34 (Hui-Meeting of Sinews) relaxes tendons and alleviates joint obstruction; SP9 and SP6 resolve obstructing Dampness and fortify Spleen transformation; combine with local Ashi points. Clinical safety: screen for acute monoarticular hot swollen joint (septic arthritis/gout emergency!) or systemic inflammatory arthritis.",
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.point_rationale_zh",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "point_rationale_zh",
-      "value": "合谷（LI4）配曲池（LI11）祛風通絡；陽陵泉（GB34，筋會）舒筋利節；陰陵泉（SP9）與三陰交（SP6）健脾化濕通痺，配合局部阿是穴。安全提醒：單關節突發紅腫熱痛伴發燒須立即排除化膿性關節炎或急性痛風。",
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.typical_formulas",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "typical_formulas",
-      "value": [
-        "formula.qiang_huo_sheng_shi_tang",
-        "formula.du_huo_ji_sheng_tang"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.related_biomedical_condition_ids",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "related_biomedical_condition_ids",
-      "value": [
-        "cond.knee_osteoarthritis",
-        "cond.myofascial_pain"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.related_tcm_disease_ids",
-      "op": "fill",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "related_tcm_disease_ids",
-      "value": [
-        "tdis.bi_zheng",
-        "tdis.yao_tong"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.differential_patterns",
-      "op": "deepen",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "differential_patterns",
-      "value": [
-        {
-          "pattern_id": "pattern.heat_bi",
-          "distinguishing_zh": "風寒濕痺關節不紅不熱、遇寒加重、苔白膩,屬寒濕;熱痺關節紅腫熱痛、得涼則舒、苔黃,屬熱。",
-          "distinguishing_en": "Wind-Cold-Damp Bi shows joints that are neither red nor hot, worse with cold, with a white greasy coating; Heat Bi shows red, swollen, hot joints relieved by cold, with a yellow coating.",
-          "source": "TCM textbook standard (Maciocia, Foundations of Chinese Medicine; 中醫診斷學 藏象辨證通說)"
-        },
-        {
-          "pattern_id": "pattern.wind_cold_damp_bi",
-          "distinguishing_zh": "風寒濕痺可再細分行痺（風勝遊走痛）、痛痺（寒勝劇痛得溫減）與著痺（濕勝重著固定麻木）；本條與 pattern.wind_cold_damp_bi 屬同源相近命名，臨床須明辨風、寒、濕偏勝以決定散風、溫陽或利濕比重。",
-          "distinguishing_en": "Wind-Cold-Damp Bi subdivides clinically into Wandering Bi (Wind-predominant), Painful Bi (Cold-predominant, relieved by warmth), and Fixed/Heavy Bi (Damp-predominant); clarify the predominant pathogen to tailor warming vs damp-draining methods.",
-          "source": "Su Wen Ch. 43 (Bi Lun); CAM 4th ed. Bi Syndrome"
-        }
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ],
-      "reason": "Expand single-neighbor differential_patterns to >=2 canonical neighbors per PATTERN_CARD_TEMPLATE.md §4.5 without touching owner-only comparison fields."
-    },
-    {
-      "item_id": "package14.batch2.wind_damp_bi.sources",
-      "op": "deepen",
-      "record_id": "pattern.wind_damp_bi",
-      "field": "sources",
-      "value": [
-        "American Dragon (curriculum/conditions/TCM patterns/ad_batches/06_AD_PATTERN_QI_BLOOD_PHLEGM_DAMP.md)",
-        "TCM textbook standard (Maciocia, Foundations of Chinese Medicine; 中醫診斷學 藏象辨證通說)",
-        "WHO International Standard Terminologies on Traditional Chinese Medicine (2022); Maciocia G., Foundations of Chinese Medicine (3rd ed.); Cheng Xinnong, Chinese Acupuncture and Moxibustion (4th ed.)"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ],
-      "reason": "Append standard textbook & WHO 2022 terminology sources while preserving all existing sources."
-    },
-    {
       "item_id": "package14.batch2.heat_bi.pinyin",
       "op": "fill",
       "record_id": "pattern.heat_bi",
@@ -2104,37 +1755,6 @@
       "value": [
         "liver",
         "spleen"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.heat_bi.qi_blood_fluid",
-      "op": "fill",
-      "record_id": "pattern.heat_bi",
-      "field": "qi_blood_fluid",
-      "value": [
-        "heat",
-        "damp"
       ],
       "sources": [
         {
@@ -2702,37 +2322,6 @@
       "reason": "Append standard textbook & WHO 2022 terminology sources while preserving all existing sources."
     },
     {
-      "item_id": "package14.batch2.stone_lin.qi_blood_fluid",
-      "op": "fill",
-      "record_id": "pattern.stone_lin",
-      "field": "qi_blood_fluid",
-      "value": [
-        "damp",
-        "heat"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
       "item_id": "package14.batch2.stone_lin.common_causes_en",
       "op": "fill",
       "record_id": "pattern.stone_lin",
@@ -2940,9 +2529,7 @@
       "record_id": "pattern.blood_lin_excess",
       "field": "qi_blood_fluid",
       "value": [
-        "blood",
-        "heat",
-        "damp"
+        "blood"
       ],
       "sources": [
         {
@@ -3216,7 +2803,6 @@
       "record_id": "pattern.cloudy_lin",
       "field": "qi_blood_fluid",
       "value": [
-        "damp",
         "fluid"
       ],
       "sources": [
@@ -4103,36 +3689,6 @@
       "reason": "Append standard textbook & WHO 2022 terminology sources while preserving all existing sources."
     },
     {
-      "item_id": "package14.batch2.small_intestine_excess_heat.qi_blood_fluid",
-      "op": "fill",
-      "record_id": "pattern.small_intestine_excess_heat",
-      "field": "qi_blood_fluid",
-      "value": [
-        "heat"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
       "item_id": "package14.batch2.small_intestine_excess_heat.common_causes_en",
       "op": "fill",
       "record_id": "pattern.small_intestine_excess_heat",
@@ -4465,7 +4021,6 @@
       "record_id": "pattern.large_intestine_excess_heat",
       "field": "qi_blood_fluid",
       "value": [
-        "heat",
         "fluid"
       ],
       "sources": [
@@ -9014,7 +8569,7 @@
       "op": "fill",
       "record_id": "pattern.qi_constipation",
       "field": "progression_en",
-      "value": "Prolonged Liver-Intestinal Qi stagnation may transform into Heat (drying stool into Heat Constipation) or weaken Spleen Qi. Biomedical note: new-onset constipation >50 yrs, rectal bleeding, weight loss, or iron-deficiency anemia mandates colonoscopy screening. Classical formula note: Liu Mo Tang (Six-Milled-Herb Decoction) is the standard textbook formula (pending canonical formula entry in formulas.json).",
+      "value": "Prolonged Liver-Intestinal Qi stagnation may transform into Heat (drying stool into Heat Constipation) or weaken Spleen Qi. Biomedical note: new-onset constipation >50 yrs, rectal bleeding, weight loss, or iron-deficiency anemia mandates colonoscopy screening. Classical formula note: Liu Mo Tang (Six-Milled-Herb Decoction) is the standard textbook formula .",
       "sources": [
         {
           "type": "textbook",
@@ -9042,7 +8597,7 @@
       "op": "fill",
       "record_id": "pattern.qi_constipation",
       "field": "progression_zh",
-      "value": "氣滯秘結日久易鬱而化熱轉為熱秘，或久鬱克脾兼脾氣虛。現代醫學安全：50 歲以上新發便秘、血便、體重減輕或貧血須做大腸鏡篩檢。（經典代表方「六磨湯」待建錄於 formulas.json）。",
+      "value": "氣滯秘結日久易鬱而化熱轉為熱秘，或久鬱克脾兼脾氣虛。現代醫學安全：50 歲以上新發便秘、血便、體重減輕或貧血須做大腸鏡篩檢。。",
       "sources": [
         {
           "type": "textbook",
@@ -9106,37 +8661,6 @@
         "頻頻噯氣、善太息、胸脅痞滿",
         "欲便不得出或排便不爽（大便未必極度燥硬）",
         "腹脹隨情緒壓力或久坐加重"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.qi_constipation.typical_formulas",
-      "op": "fill",
-      "record_id": "pattern.qi_constipation",
-      "field": "typical_formulas",
-      "value": [
-        "formula.chai_hu_shu_gan_san",
-        "formula.xiao_cheng_qi_tang"
       ],
       "sources": [
         {
@@ -9321,7 +8845,6 @@
       "record_id": "pattern.heat_disturbing_chest_diaphragm",
       "field": "qi_blood_fluid",
       "value": [
-        "heat",
         "qi"
       ],
       "sources": [
@@ -9351,7 +8874,7 @@
       "op": "fill",
       "record_id": "pattern.heat_disturbing_chest_diaphragm",
       "field": "progression_en",
-      "value": "Classical Shang Han Lun (§76) pattern of residual shapeless Heat trapped in the chest-diaphragm after febrile illness or purgation; if unvented it may injure Yin fluids or sink into Yangming Fu. Classical formula note: Zhi Zi Chi Tang (Gardenia & Fermented Soybean Decoction) is the primary Shang Han Lun formula (pending canonical formula entry in formulas.json).",
+      "value": "Classical Shang Han Lun (§76) pattern of residual shapeless Heat trapped in the chest-diaphragm after febrile illness or purgation; if unvented it may injure Yin fluids or sink into Yangming Fu. Classical formula note: Zhi Zi Chi Tang (Gardenia & Fermented Soybean Decoction) is the primary Shang Han Lun formula .",
       "sources": [
         {
           "type": "textbook",
@@ -9379,7 +8902,7 @@
       "op": "fill",
       "record_id": "pattern.heat_disturbing_chest_diaphragm",
       "field": "progression_zh",
-      "value": "出自《傷寒論》第 76 條之「虛煩不得眠」，屬熱病汗吐下後無形餘熱鬱留胸膈；不解則耗陰或轉結實熱。經典主方為「梔子豉湯」（尚待建錄於 formulas.json）。",
+      "value": "出自《傷寒論》第 76 條之「虛煩不得眠」，屬熱病汗吐下後無形餘熱鬱留胸膈；不解則耗陰或轉結實熱。經典主方為「梔子豉湯」。",
       "sources": [
         {
           "type": "textbook",
@@ -9443,37 +8966,6 @@
         "心中懊憹、反覆顛倒虛煩不得眠",
         "胸膈窒悶微脹、按之柔軟無硬塊",
         "舌尖紅苔微黃、脈微數"
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Maciocia G. The Foundations of Chinese Medicine (3rd ed.) — Identification of Patterns According to Internal Organs & Pathogenic Factors",
-          "locator": "Zang-Fu & Pathogenic Factor Pattern Differentiation",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "textbook",
-          "title": "Cheng Xinnong (ed.). Chinese Acupuncture and Moxibustion (CAM, 4th ed.) — Pattern Differentiation and Point Selection",
-          "locator": "CAM 4th ed. Clinical Differentiation & Point Combination",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "who",
-          "title": "WHO International Standard Terminologies on Traditional Chinese Medicine (2022)",
-          "locator": "Section 2.2 Pattern Identification",
-          "url": "https://www.who.int/publications/i/item/9789240042322",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package14.batch2.heat_disturbing_chest_diaphragm.typical_formulas",
-      "op": "fill",
-      "record_id": "pattern.heat_disturbing_chest_diaphragm",
-      "field": "typical_formulas",
-      "value": [
-        "formula.liang_ge_san",
-        "formula.zhu_ye_shi_gao_tang"
       ],
       "sources": [
         {
