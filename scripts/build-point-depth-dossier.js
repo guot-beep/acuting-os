@@ -48,14 +48,15 @@ const SOL_REQUESTED = ["SI14", "SP21", "GB22", "GB23", "CV16"];
 
 function build() {
   const g = {}; vm.runInNewContext(read("data/generated/points_361.js"), Object.assign(g, { globalThis: g, window: g })); const pts = g.ACUTING_POINTS_361 || []; if (pts.length !== 361) throw new Error("讀到 " + pts.length + " 穴");
-  const src = read("app.js"), m = src.match(/\nfunction needlingDepthConflict\([^)]*\) \{[\s\S]*?\n\}\n/); if (!m) throw new Error("app.js 找不到 needlingDepthConflict"); const guard = new Function(m[0] + "return needlingDepthConflict;")();
+  // 判定跑 app.js 的真函式,輸入也用正式轉換器:自己拼的那份少併兩個警告欄,CV22、SP12 畫面上不顯示、這裡卻寫成照印
+  const { extractFunction, pointAdapter } = require("./lib/extract-app-functions.js"), src = read("app.js"), adapt = pointAdapter(src), guard = new Function(extractFunction(src, "needlingDepthConflict") + "\nreturn needlingDepthConflict;")();
   const course = book(); if (course.size < 300) throw new Error(`課件只抽到 ${course.size} 穴的 NEEDLING 行,抽取壞了`);
   const s = (v) => (Array.isArray(v) ? v.filter(Boolean).join("\n") : String(v || ""));
   const rows = [];
   for (const p of pts) {
     const claimsOf = []; for (const f of FIELDS) for (const c of claims(s(p[f]))) claimsOf.push({ field: f, ...c });
     const say = claimsOf.filter((c) => !c.warning), k = course.get(p.code), cc = k ? claims(k.text).filter((c) => !c.warning) : [];
-    const flag = guard({ code: p.code, techniqueNotes: s(p.needling), acumethodZh: s(p.acumethod_zh), acumethodEn: s(p.acumethod_en), cautions: s(p.cautions), dangerLines: s(p.danger).split("\n").filter(Boolean) });
+    const flag = guard(adapt(p));
     const cardMax = Math.max(-1, ...say.map((c) => c.max || -1)), courseMax = Math.max(-1, ...cc.map((c) => c.max || -1)), maxes = [...new Set(say.map((c) => c.max).filter((x) => x))];
     const cardPerp = say.some((c) => c.says.includes("perpendicular")), coursePerp = cc.some((c) => c.says.includes("perpendicular"));
     const issues = [];

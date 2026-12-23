@@ -322,7 +322,31 @@
     for (const [k, words] of Object.entries(table)) if (words.some((w) => t.includes(w.toLowerCase()))) return k;
     return fallback;
   }
-  function parseBulk(text, existing) {
+  // Keep the same matching rules for the preview, rows within this paste, and the final ledger.
+  const fieldKey = v => str(v).trim().normalize("NFKC").toUpperCase();
+  function bulkTarget(products, row) {
+    const p = row.product;
+    const named = products.filter(x => fieldKey(x.nameZh) === fieldKey(p.nameZh) && fieldKey(x.brand) === fieldKey(p.brand));
+    if (!named.length) return {};
+    if (!row.formGiven && named.some(x => x.form !== p.form)) return { error: "同名品項有不同劑型，請填劑型" };
+    const forms = named.filter(x => x.form === p.form && (!row.kindGiven || x.kind === p.kind));
+    const matches = forms.filter(x => fieldKey(x.code) === fieldKey(p.code));
+    if (matches.length > 1 || (!matches.length && forms.some(x => !fieldKey(x.code) || !fieldKey(p.code))) || (!fieldKey(p.code) && forms.length > 1)) {
+      return { error: "無法唯一配對，請核對種類、劑型及品牌編號" };
+    }
+    if (!matches.length) return { warning: "規格不同，另建品項" };
+    if (matches[0].archived) return { error: "相符品項已封存，請先核對" };
+    return { product: matches[0] };
+  }
+  function duplicateLot(lots, lot) {
+    const no = fieldKey(lot.lotNo);
+    return lots.some(x => x.productId === lot.productId && (no
+      ? fieldKey(x.lotNo) === no
+      : !fieldKey(x.lotNo) && x.expiry === lot.expiry && x.gramsInit === lot.gramsInit && x.price === lot.price));
+  }
+  const bulkLot = (lot, productId, today) => ({ productId, gramsInit: lot.boughtG, price: lot.price,
+    expiry: lot.expiry, purchaseDate: lot.purchaseDate || today, place: lot.place, lotNo: lot.lotNo });
+  function parseBulk(text, existing, existingLots = []) {
     const lines = str(text).split(/\r?\n/).filter((l) => l.trim() && !l.trimStart().startsWith("#"));
     if (!lines.length) return { rows: [], usedHeader: false };
     const split = (l) => (l.includes("\t") ? l.split("\t") : l.split(/\s*[,，]\s*/)).map((c) => c.trim());
@@ -332,15 +356,17 @@
     const usedHeader = "nameZh" in colOf;
     const order = usedHeader ? colOf : Object.fromEntries(BULK_DEFAULT_ORDER.map((k, i) => [k, i]));
     const body = usedHeader ? lines.slice(1) : lines;
-    const products = arr(existing);
+    const products = arr(existing).slice(), lots = arr(existingLots).slice();
     const rows = body.map((line, n) => {
       const c = split(line);
       const get = (k) => (k in order ? str(c[order[k]]).trim() : "");
       const errors = [], warnings = [];
       const nameZh = get("nameZh");
       if (!nameZh) errors.push("沒有品名");
-      const form = wordMatch(FORM_WORDS, get("form"), "granule");
+      const form = wordMatch(FORM_WORDS, get("form"), get("form") ? "" : "granule");
+      if (!form) errors.push("無法辨識劑型，請核對");
       const kindRaw = get("kind");
+      if (kindRaw && !/方劑|formula|單味|single/i.test(kindRaw)) errors.push("無法辨識種類，請核對");
       // 沒寫種類:名字結尾是 湯/散/丸/飲/丹/膏/方 → 方劑,否則單味藥(預覽會顯示,可回頭在試算表改)
       const kind = /方劑|formula/i.test(kindRaw) ? "formula" : /單味|single/i.test(kindRaw) ? "single" : (/[湯散丸飲丹膏方]$/.test(nameZh) ? "formula" : "single");
       // 現有克數允許「包數 × 每包克數」。不把運算符、負號或未知單位直接刪掉。
@@ -379,25 +405,47 @@
       const purchaseRaw = get("purchaseDate");
       if (purchaseRaw && !bulkDate(purchaseRaw)) errors.push(`看不懂購買日「${purchaseRaw}」`);
       const brand = get("brand");
-      const dup = products.find((p) => p.nameZh === nameZh && str(p.brand) === brand);
-      if (dup) warnings.push("藥櫃已有同名同品牌 —— 會入到那個品項,不另建");
       const sourceText = get("source");
-      return { line: n + 1 + (usedHeader ? 1 : 0), errors, warnings, existingProductId: dup ? dup.id : "",
+      const row = { line: n + 1 + (usedHeader ? 1 : 0), errors, warnings, existingProductId: "",
+        kindGiven: !!kindRaw, formGiven: !!get("form"), duplicate: false,
         product: { nameZh, nameEn: get("nameEn"), kind, form, brand, code: get("code"), ratio: form === "raw" || form === "honeypill" ? "" : "5:1", packageG,
           source: wordMatch(SOURCE_WORDS, sourceText, sourceText ? "other" : "other"), madeIn: get("madeIn"), origin: get("origin"),
           organic: truthy(get("organic")), frequent: truthy(get("frequent")), reorderG: "", openedShelfMonths: "", knowledgeId: "", archived: false },
         lot: stockG > 0 ? { boughtG: packs > 0 ? Math.max(totalG, stockG) : stockG, stockG, price, expiry, purchaseDate: bulkDate(purchaseRaw),
           place: get("place") || (wordMatch(SOURCE_WORDS, sourceText, "") ? "" : sourceText), lotNo: get("lotNo") } : null };
+      if (errors.length) return row;
+      const target = bulkTarget(products, row);
+      if (target.error) { errors.push(target.error); return row; }
+      if (target.warning) warnings.push(target.warning);
+      let match = target.product;
+      if (match) {
+        row.product.kind = match.kind;
+        row.existingProductId = match.previewLine ? "" : match.id;
+        warnings.push(match.previewLine ? "同第 " + match.previewLine + " 列品項" : "加入既有品項");
+      } else {
+        match = { ...row.product, id: Symbol(), previewLine: row.line };
+        products.push(match);
+      }
+      if (row.lot) {
+        const lot = bulkLot(row.lot, match.id, "");
+        row.duplicate = duplicateLot(lots, lot);
+        if (!row.duplicate) lots.push(lot);
+      }
+      return row;
     });
     return { rows, usedHeader };
   }
   // 只套用沒有錯誤的列;買的量 > 現有量時,先入「買的量」再記一筆「建檔時已用掉」,每克成本才對。
-  function applyBulk(data, rows, newId, today, knowledgeIdOf) {
+  function applyBulk(data, rows, newId, today, knowledgeIdOf, confirmed = new Set()) {
     let d = clone(data);
-    let products = 0, lots = 0;
+    let products = 0, lots = 0, skipped = 0;
     for (const r of rows) {
       if (r.errors.length) continue;
-      let pid = r.existingProductId || (d.products.find((p) => p.nameZh === r.product.nameZh && str(p.brand) === r.product.brand) || {}).id;
+      const target = bulkTarget(d.products, r);
+      if (target.error || (r.existingProductId && r.existingProductId !== target.product?.id)) {
+        throw new Error(target.error || "品項已變更，請重新預覽");
+      }
+      let pid = target.product?.id;
       if (!pid) {
         pid = newId("prod");
         const p = Object.assign({ id: pid }, r.product);
@@ -406,8 +454,12 @@
         products++;
       }
       if (r.lot) {
-        const res = receiveLot(d, { productId: pid, gramsInit: r.lot.boughtG, price: r.lot.price, expiry: r.lot.expiry,
-          purchaseDate: r.lot.purchaseDate || today, place: r.lot.place, lotNo: r.lot.lotNo }, newId);
+        const lot = bulkLot(r.lot, pid, today);
+        if (duplicateLot(d.lots, lot) && !(r.duplicate && confirmed.has(r.line))) {
+          skipped++;
+          continue;
+        }
+        const res = receiveLot(d, lot, newId);
         d = res.data;
         if (r.lot.boughtG > r.lot.stockG) {
           d.txns.push({ id: newId("txn"), date: today, type: "adjust", productId: pid, lotId: res.lot.id, grams: -round2(r.lot.boughtG - r.lot.stockG), purpose: "", note: "建檔時已用掉", rxId: "" });
@@ -416,7 +468,7 @@
         lots++;
       }
     }
-    return { data: d, products, lots };
+    return { data: d, products, lots, skipped };
   }
 
   // ── 報表 ──
@@ -526,7 +578,7 @@
     emptyData, normalize, isoOf, addDays, addMonths, daysBetween,
     lotRemaining, costPerGram, lotsOf, fefo, isExpired, usableG, isISODate, shelfMonths, usageTxns, usageG, stats,
     receiveLot, use, adjust, prescribe, rxTotal, rxCost, groupRx, conditionSummary, shoppingList, frequentLowEmail,
-    editProduct, editLot, voidRx, parseBulk, applyBulk, bulkDate, matchKnowledgeId,
+    editProduct, editLot, voidRx, duplicateLot, parseBulk, applyBulk, bulkDate, matchKnowledgeId,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingHerbInventory = api;

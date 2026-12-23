@@ -68,6 +68,57 @@
 - `node scripts/build-board-tags.js --check` 回報「build-board-tags --check — PASS」。`validate-learning-queue: 62 PASS / 0 FAIL`、`validate-case-learning: 158 PASS / 0 FAIL`、`Interaction audit passed.`。
 - 合成 Chromium 在 375、390、768、1280、1440 px 共 228 項檢查通過，攔截寫入 0。學習 → 自測，五題後重練錯題。正式 Board Prep 登入後行為未驗證。
 - 未配對條目保留。建置沿用 boardTags 自動歸入 core 的既有警告。下一批檢查病例學習層顯示與來源分離。
+# 2026-12-23 — 中醫病名卡:來源沒查證的紅旗,清單開頭標出來(Claude;主線依 Ting「做最好的決定」判斷)
+
+- 只改顯示,醫學資料 0 筆變動。紅旗上線之後,來源欄自己寫著沒查證的,跟查證過的看起來一樣。
+- **83 張有標**:80 張整份沒查證,印「紅旗來源尚未查證」;3 張(精癃、耳眩暈、綠風內障)只有補寫的部分待查,印「部分紅旗來源尚未查證」。其餘 76 張不標,含引課件的噎膈。
+- 只看記錄自己的 `field_sources`,不列名單;來源補成正式出處,標示就自己消失。沿用病症卡紅旗的 34 張也核過:被沿用的 50 張沒有一張自稱沒查證。
+- **待裁**:病症卡 511 張裡有 111 張的紅旗來源也寫著「flag for Ting to source-check」(62 張只寫一般醫學知識,49 張另引了出處、只有部分待查),畫面沒標。只標病名卡,這 111 張會更像查過的。
+- 4 條等級標籤比動作文字輕的(痞滿、吞酸、痔瘡、梅核氣)等 SOL,沒動。
+- 測試:`node scripts/test-tdis-red-flag-render.js`(+F8、+3 條負控)。
+
+# 2026-12-23 — 派工 Package 20:考綱缺卡 35 張給 Antigravity(Claude;Ting「好」「你掌控介面,然後直接派發給 Antigravity」)
+
+- 派工單在 [ANTIGRAVITY_HANDOFF](docs/ANTIGRAVITY_HANDOFF.md#派工索引):17 張病症(BIO Appendix A)、17 張補充劑(BIO Appendix C)、1 個經外奇穴肩前(ACPL Appendix A)。
+- 架構:`knowledge-collections.js` 登記 `supplements`(`supp.*`,整個集合算安全層);`field_extensions.json` 登記補充劑 3 個 `_zh` 對側欄;`test-knowledge-ingest.js` 39/39(新增 1 條)。
+- 派工前用真資料試過一張補充劑樣本卡:引擎回「待核准」、擋下 0。35 個新 id 都沒被佔用。
+
+# 2026-12-23 — 22 個禁灸穴的頂端不再寫「可施灸」(Claude;Ting「好」)
+
+- 只改顯示,穴位資料 0 筆變動。頂端「艾灸」格原本只看艾灸欄有沒有超過 5 個字,有就印「可施灸 (詳見內文步驟)」/「As indicated」;22 穴的艾灸欄寫的正是「不宜運用灸法」,頂端因此跟內文相反:BL1 BL2 BL6 GB1 GV15 GV16 GV25 GV26 GV27 GV28 HT7 LI19 LI20 SP11 SP12 ST1 ST2 ST8 ST9 ST12 ST17 TE23。
+- 改印「不宜灸」/「Not recommended」,跟內文共用同一個判斷 `moxaProhibited`;英文小字改成請看下方艾灸段。真畫面掃 947 筆 × 兩種語言:22 穴全對,其他穴一格都沒變。
+- **沒處理,要裁(1)**:15 個奇穴頂端也印「可施灸」,內文卻寫來源沒說或禁灸:EX-HN4 EX-HN5 EX-HN7 EX-HN9(eLotus 明列禁灸) EX-HN11 EX-HN12 EX-HN13 EX-HN17 EX-HN18 EX-HN19 EX-HN21 EX-HN22 EX-CA2 EX-UE7 EX-UE10。
+- **沒處理,要裁(2)**:課件 AP Point Book 有 43 穴寫 classically/traditionally not recommended to moxa(ST1、ST17 寫禁)。12 穴卡片已寫不宜;4 穴有註記但頂端仍印可施灸(LI1 LU3 LU11 SI18);27 穴的警告與標籤都沒提:LU8 LU10 ST7 ST32 SP1 SP7 SP9 SP16 SP20 SI9 BL11 BL30 BL36 BL37 BL40 BL43 BL62 TE16 TE18 GB15 GB22 GB29 GB33 GB42 CV15 GV6 GV7(BL36、BL37、BL43 課件另註 CAM text says OK)。
+- **沒處理,要裁(3)**:SP11、SP12、ST12 的標籤仍寫「可灸」,跟自己的艾灸欄相反;課件這三穴沒有寫灸法。
+- 測試:`node scripts/test-point-danger-render.js`(+8 條,含 3 條負控;頂端格小字的深度守門改成實際渲染來查)。`test-withheld-depth.js` 的接線字串跟著程式搬動更新。
+
+# 2026-12-23 — ST12、SP21、CV22 中文警告裡被攔的深度不再印出(Claude;Ting「做最好的決定」)
+
+- 只改顯示,穴位資料 0 筆變動。針法欄已改印「不顯示數字」,中文模式的【安全提醒】與頂端艾灸格卻照印同一個深度(ST12「宜直刺 0.3-0.5 寸」、SP21「僅可斜刺 0.3–0.5 吋」、CV22「先直刺 0.2 寸…」)。三處改走同一道守門;警告的其他字、定位數字都留。
+- 診前單「可能遇到的問題」引用同一張卡的注意事項,ST12、SP21 也會帶出深度,一併改走守門。
+- **更正**:上一筆寫「被擋的穴 24」「英文模式 0 穴」,兩個都少算。對照檔與兩支測試自己拼輸入,少併 `contraindications`、`cautions_zh`;361 穴實際被擋 **26**(多 SP12、CV22)。CV22 的英文還留著「insert […] perpendicularly」,這次一起拿掉。三支腳本改用 app.js 的正式轉換器,`data/audits/point_depth_dossier.json` 已重產(withheld_on_screen 24 → 26)。
+- 沒被攔的 335 穴,安全提醒一字不動(測試逐穴比對)。真畫面掃全部 947 穴裡被擋的 27 張 × 兩種語言:剩 1 張,EX-UE11 十宣的考試重點仍印淺刺 0.1～0.2 寸。那是兩份來源一致的值;它被攔是因為卡上提到已排除的舊值 0.5～1.0 寸。沒動。
+- 沒處理:361 穴的英文欄有「中文字被拿掉剩標點」的殘骸(ST12 考試重點印成「。 ST12 ST18 「」， 0.3–0.5 。」),另案。
+- 測試:`node scripts/test-point-danger-render.js`(+6 條)、`node scripts/test-withheld-depth.js`(+2 條),都含負控。
+
+# 2026-12-23 — 中醫病名卡印出急症紅旗,119 改成 911(Claude;Ting「核准」)
+
+- 分支 claude/mystifying-lehmann-4269c9,基準 4f5e2678,已併入 main 3fc2a76a。醫學資料只換 18 句裡的電話號碼,其餘只改顯示。待裁清單 C3 的方案 (a)。
+- **病名卡紅旗上畫面 0 → 159/160 張**(461 條,中英兩種模式);沒有紅旗的 tdis.yue_jing_bu_tiao 照舊掛標記。沿用病症卡的 redFlagRows。
+- 接線時補兩個缺口:10 條的急迫等級寫 *_referral,原本查不到就不印標籤;113 條的來源寫內部檔案路徑與記錄 id,提示改印那張卡的病名。
+- **119 → 911**:15 張、18 句(19 處)中文紅旗,只換數字,Ting 核准。英文版本來就沒有 119。測試改成一條都不准有。
+- **未處理**:字串形狀的 84 張(都標「骨架卡」)有 80 張來源欄註明未經課件或白名單查證,另 3 張部分內容待查;4 條等級標「儘速/緊急」而動作寫「立即就醫」(痞滿、吞酸、痔瘡、梅核氣),要 SOL 核對。
+- 停在診斷頁直接切語言,卡片不會重畫;提示文字在英文模式仍是中文。兩項都是既有行為,codex/learning-hub 已修、未併。
+- 量測:`node scripts/test-tdis-red-flag-render.js`(新,進 CI,含 5 條負控)→「PASS test-tdis-red-flag-render」。
+
+# 2026-12-22 — Codex · 藥櫃六項防錯
+
+- Ting 核准六項。分支 codex/inventory-six-guards，基準 0cd2cb32。範圍及驗收見 [團隊交接](docs/AI_TEAM_HANDOFF.md#藥櫃六項防錯codex)。
+- 虛構病例切換後殘留 1 → 0 味。空白盤點造成的誤扣 200 → 0 g。入庫預填效期 1 → 0。
+- 同名異劑型 1 → 2 個品項。相同兩列預設入庫 400 → 200 g。既有庫存、病例寫入 0 筆。
+- validate-herb-inventory 130 → 151 項，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
+- build-data、build-site、validate-content-junk exit 0。保留既有參考量提醒。發布後比對靜態資產與虛構帳本，不回填歷史資料。
+- 12/23 Claude 接手落地:Codex 用量用完、停在等 CI。那次 CI 紅在「分支要能併進 main」(run 51267271370;只有本檔衝突)。併入 main `db27c59a` 重跑,另刪 `FORM_WORDS` 重複的 `other` 鍵。
 
 # 2026-12-23 — CV14 針法矛盾也改為不顯示(Claude;Ting「CV14 也改，直接上線」)
 
