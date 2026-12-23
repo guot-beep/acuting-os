@@ -53,7 +53,7 @@
 - **等 Ting 核准**:P13 第一批 383 條、80 張病症卡,名單在 `data/staging/p13_first_batch_20261222/approval_request.json`;模擬入庫後病症驗證器 0 缺陷、棘輪沒有退步。
 - **SOL**:引擎現在會抓正文裡的急症、禁忌、停藥指示,多出 225 條要 SOL 與臨床安全(總數 1,352)。
 - **Antigravity**:第二輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。
-- 蠲痹湯已由 Ting 裁定,下面那一項不用再等。
+- 蠲痹湯已上線,下面那一項不用再等。
 
 ## 2026-12-22 Claude:審核佇列重審
 
@@ -139,9 +139,9 @@ Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是�
 
 ## 下一階段任務清單(2026-12-16 Claude 排;依「實際學習效益 / 管理成本」排序)
 
-1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(12/21 第二期:加 ACPL 27/28、BIO)(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 180/181(缺卡 1:蠲痹湯),CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期待做:ACPL Appendix A(副本兩欄抽成一行)、BIO 附錄、Track A domain 對照(先改指 7 個退役 id)。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
+1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(12/21 第二期:加 ACPL 27/28、BIO)(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 181/181,CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期待做:ACPL Appendix A(副本兩欄抽成一行)、BIO 附錄、Track A domain 對照(先改指 7 個退役 id)。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
 2. **Claude**:中藥考綱標記補齊。Appendix A 有 296 味對得上 repo,但目前只有 48 味標了 `ncbahm_2026_official`。做法沿用方劑那支解析器加閘門。
-3. **Claude**:桂枝加龍骨牡蠣湯 ✅ 已上線(課件 p.4 全欄有來源)。**蠲痹湯待 Ting 裁定**:考綱指《醫學心悟》版(American Dragon 頁有組成、劑量範圍、舌脈、禁忌),但沒有任何來源標君臣佐使,加進去會讓 formula_correctness 棘輪 3→4(no-chief)。課件、CloudTCM、臺灣中藥典教的是另一首同名七味方(《楊氏家藏方》系),不可混用。卡片草稿在 Claude 的 scratchpad `add-two-formulas.js jbt`,核准後一行就能落地。順序提醒:改資料後先跑 `build-board-tags.js` 再跑 `build-data.js`,反了 bundle 會舊。
+3. **Claude**:考綱缺卡兩張都已上線。桂枝加龍骨牡蠣湯(課件 p.4 全欄有來源);蠲痹湯(《醫學心悟》版,Ting 12/22「先上」),組成/劑量範圍/舌脈/禁忌來自 American Dragon,**缺君臣佐使**(棘輪 no-chief 2,找到來源就補 role 並把 `field_sources.actions_zh` 加回)。課件、CloudTCM、臺灣中藥典教的是另一首同名七味方，不可混用。順序提醒:改資料後先跑 `build-board-tags.js` 再跑 `build-data.js`。
 4. **Ting 核**:30 張新症狀卡是 draft。需要裁定的有兩件:咳嗽卡的別名「咳痰」要不要移到新的咳痰卡;便秘卡的別名「大便乾結」要不要移到大便乾硬卡。
 5. **Codex(12/19 起)**:上表 1 → 2 → 5;3 等契約定好再做。
 6. **Antigravity**:P07 / P07 Batch 2 / P08 三支分支自稱有授權,main 沒有派工單,等 Ting 確認。確認後由 Claude 在 ANTIGRAVITY_HANDOFF 補登。

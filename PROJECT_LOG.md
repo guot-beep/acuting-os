@@ -7,6 +7,17 @@
 - P13 第一批 383 條、80 張卡備妥等 Ting 核准;拋棄式工作目錄模擬入庫,病症驗證器 0 缺陷、棘輪沒有退步。
 - test-knowledge-ingest 38 passed;queue --check PASS 39 包。
 
+## 2026-12-22 — 蠲痹湯上線,考綱 Appendix C 181/181(Claude)
+
+Ting:「先上」(對「蠲痹湯缺君臣，要不要帶缺口上線」)。
+
+- 新卡 `formula.juan_bi_tang`(《醫學心悟》版):組成 11 味(另加肉桂為替代)、劑量範圍、舌脈、禁忌取自 American Dragon Juan Bi Tang 頁;功效、證型和 AD 181 第 069 條一致。卡片在瀏覽器讀過。
+- 同名異方：課件 p.756、CloudTCM 304、臺灣中藥典第 55 方是另一首七味方，備註寫明不可混用。
+- formula_correctness 天花板 3→4(no-chief 2),baseline history 附 Ting 原話。來源補齊即歸零。
+- 不掛 `field_sources.actions_zh`:formula-standard 把它當「已照模板整理完」的標記並要求君臣。本卡還不夠格，所以不掛;驗證器沒有改。
+- `node scripts/build-board-tags.js`:CH Appendix A 304/304、C 181/181。
+- 卡上看到三個舊有顯示問題(不是這次造成的，沒修):組成摘要把替代藥算進味數(顯示 12 味、實為 11);來源區只列課件、不列網站來源;羌活＋獨活藥對英文有破字。
+
 # 2026-12-22 — 審核佇列重審:模擬入庫、退件 312 條、引擎補兩種擋法(Claude)
 
 - 分支 claude/review-queue-20261222,基準 c9d4166d。正式醫學資料、畫面、病例 0 筆變動。
