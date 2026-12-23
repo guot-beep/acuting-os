@@ -104,6 +104,11 @@ action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷
 | `package13_batch2` | 血脂異常的症狀連結整組拿掉;代謝症候群、脂肪肝拿掉「肢體沉重」 |
 | `package13_batch3` | 思覺失調症拿掉 `sym.altered_consciousness`;斑禿拿掉疲倦、失眠 |
 | `package12_atomic` | G-CSF 受體位置「骨髓骨髓系」改「骨髓的骨髓系」 |
+| `package17` / `package17_batch3` | PMID 12924840 的作者改成 Peuker E, Cummings M(9 穴 / 19 穴) |
+| `package17_batch6` | EX-LE8 解剖拿掉「非外側腓總神經」這句改稿說明 |
+| `package18_batch3` / `batch4` / `batch5` | 一張卡只列真的用到的出處,不要整批套同一串;MedlinePlus 要給具體頁面 |
+| `package18_batch6` | 來源欄也有那 2 個錯的 PMID(17 張);37338872 只談憂鬱與自殺風險 |
+| `package18_symptoms` | 腰痠先拿掉 `pattern.wind_damp_bi` |
 
 ### 🔁 退件(2026-12-22 晚,Claude 重審)— 照這張修,修完交同一個分支
 
