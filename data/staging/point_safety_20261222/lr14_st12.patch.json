@@ -1,0 +1,572 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "point_safety_20261222",
+  "batch": "lr14_st12",
+  "branch": "claude/lr14-st12-safety-review-20261222",
+  "base_main_sha": "fa9e4970",
+  "status": "REVIEW_ONLY",
+  "scope": "LR14 期門、ST12 缺盆針刺安全修正。SOL 尚未裁決。",
+  "source_pending": [
+    "WHO 2008 穴位標準原頁",
+    "CCAHM CNT 手冊第 7 版原頁(Antigravity 稿的 ST12「斜刺 0.2～0.3 寸或改指壓」以它為據,未核到,故未採用)"
+  ],
+  "items": [
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.needling",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "needling",
+      "value": "斜刺 0.3～0.5 寸。避免垂直及深刺，以降低氣胸及傷及肝脾的風險。\n\n課件：Oblique 0.3-0.5 inch（第 6 肋間隙）",
+      "expect": "直刺0.3～0.5寸",
+      "reason": "原「直刺0.3～0.5寸」與本卡「嚴禁直刺深刺」相反;兩份課件都寫斜刺 0.3–0.5。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.acumethod_zh",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "acumethod_zh",
+      "value": "斜刺 0.3～0.5 寸。避免垂直及深刺，以降低氣胸及傷及肝脾的風險。\n\n課件：Oblique 0.3-0.5 inch（第 6 肋間隙）\n【eLotus/AD 對照】第 6 肋間隙乳頭直下，斜刺 0.5-0.8 寸。",
+      "expect": "直刺0.3～0.5寸\n【eLotus/AD 對照】第 6 肋間隙乳頭直下，斜刺 0.5-0.8 寸。",
+      "reason": "同上;卡片頂端「針刺」格只印本欄第一行,目前印出的就是直刺。eLotus 對照行保留。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.acumethod_en",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun in the 6th intercostal space on the mammillary line (course handout; eLotus lists oblique or subcutaneous 0.5–0.8 cun). Front-Mu of Liver. Primary point for hypochondriac pain, Liver Qi stagnation & breast distension (Qimen). CAUTION: Avoid perpendicular and deep insertion — risk of pneumothorax or liver/spleen injury.",
+      "expect": "Oblique or subcutaneous insertion 0.5–0.8 cun in 6th intercostal space on mammillary line. Front-Mu of Liver. Primary point for hypochondriac pain, Liver Qi stagnation & breast distension (Qimen). CAUTION: Deep perpendicular insertion risks pneumothorax or liver/spleen injury.",
+      "reason": "中英深度一致;原英文 0.5–0.8 保留並註明出處。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.cautions_en",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep needling over the chest and hypochondrium; seek medical care immediately for chest pain or difficulty breathing.",
+        "⚠️ Deep perpendicular insertion is strictly contraindicated: it may injure the lung and cause pneumothorax, or injure the liver or spleen."
+      ],
+      "expect": [
+        "6th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax/liver risk)."
+      ],
+      "reason": "原 1 句對 2 句中文,對不齊;補成逐句對應。原句的定位與深度保留在 acumethod_en。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.contraindications_en",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "contraindications_en",
+      "value": "SAFETY WARNING: Avoid perpendicular and deep insertion — risk of pneumothorax or liver/spleen injury.",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "原句是通用衛生句,沒有提到本穴風險。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.exam_pearl",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "exam_pearl",
+      "value": "★ 期門為肝之募穴。疏肝理氣、脅肋痛與乳房脹痛第一要穴。斜刺 0.3-0.5 寸（課件），⚠️ 嚴禁直刺深刺，以免造成氣胸或傷及肝脾。",
+      "expect": "★ 期門為肝之募穴。疏肝理氣、脅肋痛與乳房脹痛第一要穴。斜刺0.5-0.8寸，⚠️ 嚴禁直刺深刺以免刺傷氣胸或肝脾。",
+      "reason": "深度與課件一致;原中文「刺傷氣胸」不成句。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.exam_pearl_en",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "exam_pearl_en",
+      "value": "★ Qimen is the Front-Mu point of Liver. Primary point for soothing Liver Qi, hypochondriac pain, and acute mastitis. Oblique 0.3-0.5 inch (course handout); ⚠️ deep perpendicular insertion contraindicated — risk of pneumothorax or liver/spleen injury.",
+      "expect": "★ Qimen is the Front-Mu point of Liver. Primary point for soothing Liver Qi, hypochondriac pain, and acute mastitis. Oblique 0.5-0.8 inch; ⚠️ deep perpendicular insertion contraindicated.",
+      "reason": "深度與課件一致;原中文「刺傷氣胸」不成句。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.examPearl",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "examPearl",
+      "value": "★ 期門為肝之募穴。疏肝理氣、脅肋痛與乳房脹痛第一要穴。斜刺 0.3-0.5 寸（課件），⚠️ 嚴禁直刺深刺，以免造成氣胸或傷及肝脾。",
+      "expect": "★ 期門為肝之募穴。疏肝理氣、脅肋痛與乳房脹痛第一要穴。斜刺0.5-0.8寸，⚠️ 嚴禁直刺深刺以免刺傷氣胸或肝脾。",
+      "reason": "深度與課件一致;原中文「刺傷氣胸」不成句。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.examPearlEn",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "examPearlEn",
+      "value": "★ Qimen is the Front-Mu point of Liver. Primary point for soothing Liver Qi, hypochondriac pain, and acute mastitis. Oblique 0.3-0.5 inch (course handout); ⚠️ deep perpendicular insertion contraindicated — risk of pneumothorax or liver/spleen injury.",
+      "expect": "★ Qimen is the Front-Mu point of Liver. Primary point for soothing Liver Qi, hypochondriac pain, and acute mastitis. Oblique 0.5-0.8 inch; ⚠️ deep perpendicular insertion contraindicated.",
+      "reason": "深度與課件一致;原中文「刺傷氣胸」不成句。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.LR14.clinical_pearls[1]",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "clinical_pearls[1]",
+      "value": "期門穴，位於胸部，第6肋間隙，前正中線旁開4寸，屬肝經穴位，具有疏肝理氣、調和肝膽的重要作用。其配穴多樣，針對不同病症，展現不同的療效，其原理主要基於經絡循行及臟腑之間的相互影響。",
+      "expect": "期門穴，位於胸部，第8肋間隙，前正中線旁開4寸，屬肝經穴位，具有疏肝理氣、調和肝膽的重要作用。其配穴多樣，針對不同病症，展現不同的療效，其原理主要基於經絡循行及臟腑之間的相互影響。",
+      "reason": "定位錯誤:同卡 location_zh、location_en 與兩份課件都是第 6 肋間隙。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/12 LIVER CHANNEL OF FOOT JUE YIN.md",
+          "locator": "LV-14*: \"6th intercostal space\"; \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.314 Liv 14: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/160",
+          "locator": "期門頁轉錄教材:《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。同頁「針刺方法」格寫直刺0.3～0.5寸,與所引教材不一致"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.needling",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "needling",
+      "value": "淺刺，最深 0.3～0.5 寸。穴下為肺尖，禁深刺、搗刺；避開鎖骨下動脈。\n\n課件：Perpendicularly 0.3-0.5 inch",
+      "expect": "直刺或斜刺0.3～0.5寸。穴下為肺尖，禁深刺、搗刺。\n\n課件：Perpendicularly 0.3-0.5 inch",
+      "reason": "把深度上限與警告放第一行;直刺的教材寫法保留在課件行。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.acumethod_zh",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "acumethod_zh",
+      "value": "淺刺，最深 0.3～0.5 寸。穴下為肺尖，禁深刺、搗刺；避開鎖骨下動脈。\n\n課件：Perpendicularly 0.3-0.5 inch\n【eLotus/AD 對照】鎖骨上窩中點，直刺 0.3-0.5 寸。",
+      "expect": "直刺或斜刺0.3～0.5寸。穴下為肺尖，禁深刺、搗刺。\n\n課件：Perpendicularly 0.3-0.5 inch\n【eLotus/AD 對照】鎖骨上窩中點，直刺 0.3-0.5 寸。",
+      "reason": "同上;卡片頂端只印第一行。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.acumethod_en",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "acumethod_en",
+      "value": "Shallow insertion only, maximum 0.3–0.5 cun, in the midpoint of the supraclavicular fossa (course handout: perpendicular 0.3–0.5 inch). CAUTION: No deep needling and no vigorous lifting-thrusting — the lung apex lies beneath (pneumothorax risk). Avoid the subclavian artery.",
+      "expect": "Perpendicular insertion 0.3–0.5 cun in midpoint of supraclavicular fossa. CAUTION: STRICTLY AVOID DEEP PERPENDICULAR INSERTION TO PREVENT PNEUMOTHORAX.",
+      "reason": "與中文同義;補上避開動脈。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.cautions",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "cautions",
+      "value": "不可深刺或搗刺，深度不超過 0.3-0.5 寸；深刺易傷及鎖骨下動靜脈及肺尖引起氣胸。",
+      "expect": "嚴禁直刺過深，宜直刺 0.3-0.5 寸，深刺易傷及鎖骨下動靜脈及肺尖引起氣胸。",
+      "reason": "原句「嚴禁直刺過深，宜直刺」一句兩讀;深度與風險不變。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.cautions_en",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "cautions_en",
+      "value": [
+        "⚠️ Deep needling can puncture the lung and cause pneumothorax (course handout: \"Could puncture lung\") — keep strictly within 0.3–0.5 inch.",
+        "Avoid the subclavian artery (course handout: \"Avoid Artery\").",
+        "⚠️ Never needle deeply inward: it may injure the lung apex and cause pneumothorax."
+      ],
+      "expect": [
+        "Supraclavicular fossa midpoint; perpendicular 0.3-0.5 cun. ⚠️ Deep insertion risks pneumothorax."
+      ],
+      "reason": "原 1 句對 3 句中文;補成逐句對應。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.contraindications_en",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "contraindications_en",
+      "value": "SAFETY WARNING: No deep needling — risk of pneumothorax and subclavian vessel injury.",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "原句是通用衛生句,沒有提到本穴風險。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.exam_pearl",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "exam_pearl",
+      "value": "缺盆穴下為肺尖，課件標「No deep needling，could puncture lung」並要避開動脈。針法：ST12 課件寫直刺 0.3–0.5 吋、不可深刺；ST13–ST16、ST18 斜刺 0.3–0.5 吋；ST17 乳中禁針禁灸。",
+      "expect": "缺盆是胃經氣胸風險的起點。從 ST12 到 ST18 全段課件都標「深刺可能刺穿肺」，這一段的針法一律 0.3–0.5 吋斜刺。",
+      "reason": "原文說 ST12–ST18「一律斜刺」:與課件不符,而且把禁針的 ST17 也包進去;原英文只剩標點與數字。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.exam_pearl_en",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "exam_pearl_en",
+      "value": "The lung apex lies beneath ST12; the course handout says \"No deep needling, could puncture lung\" and to avoid the artery. Needling: ST12 perpendicular 0.3–0.5 inch, never deep; ST13–ST16 and ST18 oblique 0.3–0.5 inch; ST17 is never needled or treated with moxa.",
+      "expect": "。 ST12  ST18 「」， 0.3–0.5 。",
+      "reason": "原文說 ST12–ST18「一律斜刺」:與課件不符,而且把禁針的 ST17 也包進去;原英文只剩標點與數字。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.examPearl",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "examPearl",
+      "value": "缺盆穴下為肺尖，課件標「No deep needling，could puncture lung」並要避開動脈。針法：ST12 課件寫直刺 0.3–0.5 吋、不可深刺；ST13–ST16、ST18 斜刺 0.3–0.5 吋；ST17 乳中禁針禁灸。",
+      "expect": "缺盆是胃經氣胸風險的起點。從 ST12 到 ST18 全段課件都標「深刺可能刺穿肺」，這一段的針法一律 0.3–0.5 吋斜刺。",
+      "reason": "原文說 ST12–ST18「一律斜刺」:與課件不符,而且把禁針的 ST17 也包進去;原英文只剩標點與數字。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.examPearlEn",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "examPearlEn",
+      "value": "The lung apex lies beneath ST12; the course handout says \"No deep needling, could puncture lung\" and to avoid the artery. Needling: ST12 perpendicular 0.3–0.5 inch, never deep; ST13–ST16 and ST18 oblique 0.3–0.5 inch; ST17 is never needled or treated with moxa.",
+      "expect": "。 ST12  ST18 「」， 0.3–0.5 。",
+      "reason": "原文說 ST12–ST18「一律斜刺」:與課件不符,而且把禁針的 ST17 也包進去;原英文只剩標點與數字。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.lr14_st12.ST12.evidence",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "evidence",
+      "value": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。\n\n現代研究發現，針刺治療面神經麻痹，主穴取患側缺盆，配以賂風、頰車、地倉、下關、四白等，先直刺或斜剌缺盆0.3~0.5寸，後刺配穴，得氣後施以平補平瀉手法，留針15分鐘，總有效率97.5%。\n\n⚠️ 以下為研究報告的操作，深度超過本卡上限，且朝肺尖方向，非操作指引：針刺治療頑固性呃逆，取缺盆穴，毫針沿鎖骨後緣向下斜刺0.5~0.8寸，治療68例，在1~5次內均痊癒。",
+      "expect": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。\n\n現代研究發現，針刺治療面神經麻痹，主穴取患側缺盆，配以賂風、頰車、地倉、下關、四白等，先直刺或斜剌缺盆0.3~0.5寸，後刺配穴，得氣後施以平補平瀉手法，留針15分鐘，總有效率97.5%。\n\n針刺治療頑固性呃逆，取缺盆穴，毫針沿鎖骨後緣向下斜刺0.5~0.8寸，治療68例，在1~5次內均痊癒。",
+      "reason": "原文「向下斜刺0.5~0.8寸」超過本卡 0.3–0.5 寸上限,卻印在【學習提醒】;原文保留,前面加標示。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+          "locator": "ST-12*: \"No deep needling → Could puncture lung\"; \"Avoid Artery\"; \"Perpendicularly 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 St 12: \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/275",
+          "locator": "缺盆頁轉錄教材:直刺0.2～0.4寸(《腧穴學》)、直刺0.3～0.5寸(《針灸學》《中國針灸學》:避開血管、不可深刺)"
+        }
+      ]
+    }
+  ]
+}

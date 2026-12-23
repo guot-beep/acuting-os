@@ -340,6 +340,12 @@ t("最外層是陣列的檔(361.json)寫回時不整檔重排", () => {
   assert.strictEqual(fs.readFileSync(f, "utf8"), JSON.stringify(recs, null, 2) + "\n");
 });
 
+t("穴位考點的中文側是不帶後綴的 exam_pearl:只改英文不該被當成沒有中文對側", () => {
+  const root = fixtureRoot(); const f = path.join(root, "data/acupoints/361.json"); fs.mkdirSync(path.dirname(f), { recursive: true });
+  const run = (rec) => { fs.writeFileSync(f, JSON.stringify([rec])); return statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "p", op: "correct", record_id: "LR14", field: "exam_pearl_en", expect: "Perpendicular.", value: "Oblique.", reason: "x", sources: SRC }]), { byItem: ARCH }), "p"); };
+  assert.strictEqual(run({ code: "LR14", exam_pearl: "斜刺。", exam_pearl_en: "Perpendicular." }).status, "needs_approval");
+  assert.ok(run({ code: "LR14", exam_pearl_en: "Perpendicular." }).reasons.some((x) => /bilingual_pair_missing/.test(x)));
+});
 t("中藥功效的英文側是 actions_en:兩條一起改可過,只改一邊而條數不同會擋", () => {
   const root = fixtureRoot(); const f = path.join(root, "data/herbs/herb_canon_shortlist.json"); fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, JSON.stringify({ records: [{ id: "herb.t", functions_zh: ["止血", "活血"], actions_en: ["Stop Bleeding", "Invigorate Blood"] }] }));
