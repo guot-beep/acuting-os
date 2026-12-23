@@ -50,6 +50,112 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 28) | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 28) | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
+| `package20_board_gap_cards` | `antigravity/p20-board-gap-cards-20261223`(尚未建立) | 尚未交件 | **已派工 2026-12-23**(見下方 Package 20) |
+
+### 📋 Package 20 考綱缺卡(`package20_board_gap_cards`)— Ting 2026-12-23 授權,**研究與 staging 可開工**
+
+**授權。** Claude 問:「要不要把上面這份缺卡清單整理成一包派給 Antigravity?」Ting 原話:「好」「你掌控見面,然後直接派發給anyigravity」(隨後更正:「介面」)。派工內容由 Claude 定案。**Production Authorization = NOT_GRANTED**:每一筆仍照引擎逐條核准才落庫。
+
+**為什麼有這包。** D40 考綱對照(`data/exams/board_tags.json`)做到最後,剩下的空位是「庫裡沒有這張卡」。名單取自 `node scripts/build-board-tags.js` 的「沒有對應」與 `unmatched`,扣掉類別名與範圍拿不準的(見最下方「不要做」)。
+
+**開工(逐字照打)**
+```bash
+git fetch origin
+git checkout -b antigravity/p20-board-gap-cards-20261223 origin/main
+node -e "console.log(require('./scripts/lib/knowledge-collections.js').collectionForId('supp.x'))"
+# 要印出 supplements;印出 null 就是 main 太舊,補充劑卡會全部被擋
+```
+
+- **允許的檔案**:`data/staging/package20/**`(三個 patch 檔 + `master_manifest.json`)。
+- **禁止**:其他一切 —— `data/**` 正式檔、`data/generated/**`、`js/**`、`app.js`、`scripts/**`、`docs/**`、病例。
+- **格式**:[`KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md),`op: add_record`,`review_status: "draft"`,一張卡一個 item,`item_id` = `package20.<batch>.<record_id>`。
+- **內容**照各自模板:病症 [`CONDITION_CARD_TEMPLATE.md`](CONDITION_CARD_TEMPLATE.md)、補充劑 [`SUPP_CARD_TEMPLATE.md`](SUPP_CARD_TEMPLATE.md)、穴位 [`ACUPOINT_CARD_TEMPLATE.md`](ACUPOINT_CARD_TEMPLATE.md)。
+
+| 批次 | 檔案 | 集合 | 張數 |
+|---|---|---|---|
+| batch1 | `data/staging/package20/batch1_conditions.patch.json` | 病症 `cond.*` | 17 |
+| batch2 | `data/staging/package20/batch2_supplements.patch.json` | 補充劑 `supp.*` | 17 |
+| batch3 | `data/staging/package20/batch3_extra_point.patch.json` | 經外奇穴 `ex.*` | 1 |
+
+**batch1 病症卡 17 張**(id 照表,不要改名)
+
+| id | 考綱條目(BIO Appendix A) | 一定要寫到的 |
+|---|---|---|
+| `cond.burns` | Burns | 深度分級、九分法估面積、轉燒燙傷中心的條件;燒傷與植皮處不針不灸;艾灸燙傷是執業風險 |
+| `cond.post_bariatric_surgery` | Gastric bypass | 繞道與袖狀術式;B12、鐵、鈣與維生素 D、硫胺缺乏;傾食症候群;口服藥與藥材吸收改變;術後避免 NSAIDs;滲漏、內疝、出血是急症 |
+| `cond.peritonitis` | Peritonitis | 板狀腹、反彈痛;肝硬化自發性腹膜炎、腹膜透析腹膜炎;一律急診 |
+| `cond.foodborne_illness` | Foodborne illness | 常見病原(諾羅、沙門氏、空腸彎曲桿菌、產志賀毒素大腸桿菌、李斯特菌與孕婦);血便、高燒、脫水、溶血性尿毒症候群要轉診 |
+| `cond.giardiasis` | Parasitic infections | 美國最常見腸道寄生蟲;飲水來源;藥由醫師開;之後可能乳糖不耐 |
+| `cond.enterobiasis` | Parasitic infections | 蟯蟲;夜間肛門癢;膠帶檢查;同住者一起治療 |
+| `cond.chlamydia` | Sexually transmitted infections | 常無症狀;骨盆腔發炎與不孕;法定通報;性伴侶治療;篩檢建議 |
+| `cond.gonorrhea` | Sexually transmitted infections | 抗藥性;播散性淋病;法定通報;性伴侶治療 |
+| `cond.suicidal_ideation` | Suicidal ideation | 直接詢問不會增加風險;立即危險打 911、美國危機專線 988;針灸師的角色是辨識與轉介,不自行處理;紀錄方式。**不寫任何方法細節** |
+| `cond.opioid_use_disorder` | Substance use disorder(opioids) | 過量三徵與 naloxone;藥物治療(buprenorphine、methadone、naltrexone)與鎮靜類藥材的疊加;NADA 耳針只當輔助,證據寫實 |
+| `cond.pediculosis` | Contagious skin conditions(lice) | 頭蝨、體蝨、陰蝨;體蝨傳斑疹傷寒;陰蝨要篩其他性病 |
+| `cond.melanocytic_nevus` | Noncontagious skin conditions(moles) | ABCDE 警訊;會變的痣轉皮膚科;不在痣或可疑病灶上下針 |
+| `cond.measles` | Viral infections(measles) | 空氣傳染、法定通報、MMR;肺炎、腦炎、SSPE;診所暴露怎麼處理;關聯中醫病名卡 `tdis.ma_zhen` |
+| `cond.mrsa_infection` | Bacterial infections(MRSA) | 社區型與醫療照護型;膿瘍;診所感染控制(潔針技術);擴散性蜂窩性組織炎、發燒、敗血症要轉診 |
+| `cond.breast_lump` | Breast conditions(lumps) | 纖維腺瘤、囊腫、纖維囊腫變化 vs 惡性;三合一評估;硬、固定、皮膚凹陷、乳頭內縮、血性分泌、腋下淋巴結要轉診;關聯 `cond.breast_cancer`、`cond.mastitis` |
+| `cond.labor_preparation` | Perinatal support(labor preparation) | 產前針灸的週數與證據(寫實,不誇大);孕期禁針或慎用穴(LI4、SP6、BL60、BL67、GB21、下腹與腰骶)要有課件頁碼或教科書出處;出血、破水、胎動減少、子癇前症徵兆要轉診;關聯 `cond.preterm_labor`、`cond.breech_presentation` |
+| `cond.implanted_devices` | Implants(pacemakers、breasts、enhancements、Botox) | 心律調節器與 ICD 跟電針;乳房植入物與胸壁進針;填充物與埋線;肉毒桿菌注射後的肌肉;人工關節。每一條都要具名出處(例如 CCAOM《Clean Needle Technique Manual》、FDA 器材標示、PubMed 病例報告),查不到就留空寫進 manifest |
+
+**batch2 補充劑卡 17 張**(BIO Appendix C 的例子;`supp.*` 12/23 才登記進引擎,整張卡都算安全層,要 SOL 與臨床安全兩個核准)
+
+| id | 考綱例子 | 一定要寫到的 |
+|---|---|---|
+| `supp.vitamin_c` | Vitamins(C) | 建議量與上限;高劑量腹瀉、腎結石 |
+| `supp.potassium` | Minerals(potassium) | 美國成藥單劑 99 mg 上限的原因;腎病、ACEI、ARB、保鉀利尿劑的高血鉀 |
+| `supp.l_glutamine` | Amino acids(L-glutamine) | 證據寫實 |
+| `supp.l_lysine` | Amino acids(L-lysine) | 單純皰疹的證據寫實 |
+| `supp.choline` | Amino acids(choline) | 足夠攝取量與上限;魚腥體味、低血壓 |
+| `supp.collagen` | Bone/Joint health(collagen) | 證據寫實;不是完整蛋白質 |
+| `supp.digestive_enzymes` | Digestive support(enzymes) | 處方胰酶與市售酵素分開寫 |
+| `supp.guarana` | Energy support(guarana) | 含咖啡因;跟其他咖啡因、興奮劑疊加;心律不整、孕期 |
+| `supp.saw_palmetto` | Herbal supplements(saw palmetto) | 跟 finasteride 等 5α-還原酶抑制劑作用重疊;抗凝血慎用 |
+| `supp.valerian` | Herbal supplements(valerian) | 跟鎮靜安眠藥、酒精疊加;LiverTox 的肝損傷紀錄 |
+| `supp.arnica_homeopathic` | Homeopathic remedies(arnica) | 順勢稀釋品 vs 未稀釋外用製劑;未稀釋口服有毒 |
+| `supp.nux_vomica_homeopathic` | Homeopathic remedies(nux vomica) | 原植物 = 馬錢子(含士的寧,劇毒),順勢稀釋品要跟原植物分開寫清楚;庫裡沒有馬錢子卡,`related_herb_id` 留 null |
+| `supp.wild_yam` | Hormonal support(wild yam) | 人體不會把它轉成黃體素;**不要**把 `related_herb_id` 連到山藥(不同物種) |
+| `supp.dhea` | Hormonal support(DHEA) | 荷爾蒙敏感腫瘤、跟性荷爾蒙藥物;運動禁藥 |
+| `supp.same` | Mood support(SAMe) | 跟 SSRI 等血清素藥物;雙極性(誘發躁期) |
+| `supp.five_htp` | Mood support(5-HTP) | 跟 SSRI、MAOI、triptan 的血清素症候群;嗜酸性白血球增多-肌痛症候群的歷史 |
+| `supp.yohimbine` | Sexual function support(yohimbine) | 高血壓、焦慮、心律不整;MAOI;產品標示不實 |
+
+補充劑卡的形狀(Claude 12/23 用真資料試過,引擎收得下):
+- 跟正式庫 36 張同一組鍵。`interaction_focus` 一定要有 `staging_ref`,寫 `"package20_board_gap_cards/batch2"`(不寫檔名,引擎會當開發註記擋下)。
+- 中英成對:有 `common_forms_en`、`typical_dose_range_en`、`evidence_snapshot_en` 就要有對應的 `_zh`(這三個 `_zh` 欄 12/23 已登記);`key_safety_notes` 每一條 `note_en`、`note_zh` 都要有(病例用藥的安全提醒會印 `note_zh`)。
+- `category` 只用現有 8 種:vitamins、minerals、amino_acids_performance、antioxidants_coenzymes、botanical_extracts、fatty_acids、probiotics、multi_ingredient。歸不進去的(兩項順勢療法、DHEA)先空著並在 manifest 說明,詞彙由 Claude 決定。
+- `interaction_flags` 是審閱旗標,不是斷言(`supplements.json` 的 policy)。
+- 來源依 `SUPP_CARD_TEMPLATE.md` §2;安全欄位(劑量、交互作用、安全提醒)必須是具名來源:NIH ODS、NCCIH、MedlinePlus、LiverTox(NCBI Bookshelf)、DailyMed、PubMed。
+
+**batch3 經外奇穴 1 張**:`ex.ue18` 肩前(肩內陵),ACPL Appendix A「Jianqian/Jianneiling」。
+- 形狀照 `data/acupoints/extra_points.json` 現有記錄(例如 `ex.ue8`)。`code`、`display_code` 沿用庫內流水號 `EX-UE18`(不是 WHO 標準碼);常見的 M-UE-48 寫進 `pointIdentityZh`、`pointIdentityEn` 並附出處。
+- `pinyin` 寫 `Jianqian`(考綱比對靠這個);`nameZh` 寫「肩前（肩內陵）」。
+- 定位、刺法、深度、`cautions` 是安全欄位:課件頁碼(錨點一律 `#pN`)或教科書頁碼。
+
+**每一張都要守的**
+1. 每一句主張都有出處;安全欄位(劑量、禁忌、交互作用、紅旗、刺深、孕期)要具名來源。禁用 WebMD、Healthline、Mayo、UpToDate、Wikipedia、商業網站。
+2. 查不到就留空,寫進 manifest 的 `gaps`。不准用樣板句補滿。
+3. 中英逐條對齊(`_en` 長度 = `_zh`);`_zh` 不能有英文句子,`_en` 不能有中文。
+4. 會印到卡片的欄位不寫檔名、記錄 id、課號、「待建錄」這類開發註記。
+5. 關聯只指向現有且未退役的 id;要替舊卡加反向關聯,用 `add_relation`。
+6. 已經有卡的不要重建(引擎會當重名擋下):`cond.substance_use_disorder`、`cond.alcohol_use`、`cond.smoking_cessation`、`cond.h_pylori_infection`、`cond.syphilis`、`cond.hiv_infection`、`cond.herpes_simplex`、`cond.scabies`、`cond.tinea_*`、`cond.impetigo`、`cond.cellulitis`、`cond.acute_pharyngitis`、`cond.post_covid`、`sym.dysuria`、`tdis.ma_zhen`,以及現有 36 張 `supp.*`。
+
+**不要做(不是缺卡)**
+- 考綱的類別名(Thyroid disorders、Headaches、Sleep disorders 這類):底下的例子已對到卡,不建「類別卡」。
+- Campylobacter(列在 Peptic ulcer 下,推測是 H. pylori 的舊名 Campylobacter pylori,H. pylori 卡已涵蓋)、tachycardia、strep、E. coli、painful urination(`sym.dysuria` 已有,接線由 Claude 做)、trauma、degenerative disorders、「normal and with complications」。
+- BIO Appendix B(藥物類別):等 P12 分類落庫。
+
+**交件前自己跑**
+```bash
+node scripts/knowledge-ingest.js check data/staging/package20/batch1_conditions.patch.json
+node scripts/knowledge-ingest.js check data/staging/package20/batch2_supplements.patch.json
+node scripts/knowledge-ingest.js check data/staging/package20/batch3_extra_point.patch.json
+```
+- 擋下(blocked)要是 0;待核准(needs_approval)是正常的。
+- 回報逐欄位列數字(例如「`red_flags_en` 17/17、`typical_dose_range_zh` 15/17」),不寫「完成」「100%」;附三次 `check` 的輸出原文與分支 HEAD。
+
+**之後的流程**:SOL 做第一輪獨立審查(內容與安全),Antigravity 照審查意見修。Claude 依 Ting 或 SOL 的原話逐條登記核准,模擬入庫跑正式驗證器沒有退步才落庫,再重跑 `build-board-tags.js` 把考綱標記接上。沒有核准的不落庫。
 
 ### ✅ R4 個人化衛教(`SOL-ANTI-20261221-R4`)— Ting 2026-12-22 授權,**研究與 staging 可開工**
 

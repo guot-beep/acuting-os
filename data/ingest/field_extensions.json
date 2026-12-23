@@ -123,6 +123,29 @@
         "registered": "2026-12-21",
         "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
       }
+    ],
+    "supplements": [
+      {
+        "field": "common_forms_zh",
+        "why": "common_forms_en 的中文對側(引擎要求新卡中英成對)",
+        "printed_by": "目前沒有畫面印(_en 也沒有);補充劑還沒有知識卡畫面,介面由 Claude 接",
+        "registered": "2026-12-23",
+        "approval": "Ting 2026-12-23「好」(把 BIO 附錄缺卡整包派給 Antigravity)、「你掌控介面,然後直接派發給 Antigravity」;既有 _en 欄位的中文對側"
+      },
+      {
+        "field": "typical_dose_range_zh",
+        "why": "typical_dose_range_en 的中文對側(劑量欄,安全層)",
+        "printed_by": "目前沒有畫面印(_en 也沒有);補充劑還沒有知識卡畫面,介面由 Claude 接",
+        "registered": "2026-12-23",
+        "approval": "Ting 2026-12-23「好」(把 BIO 附錄缺卡整包派給 Antigravity)、「你掌控介面,然後直接派發給 Antigravity」;既有 _en 欄位的中文對側"
+      },
+      {
+        "field": "evidence_snapshot_zh",
+        "why": "evidence_snapshot_en 的中文對側",
+        "printed_by": "目前沒有畫面印;app.js 資料健康表只用 _en 算填寫率",
+        "registered": "2026-12-23",
+        "approval": "Ting 2026-12-23「好」(把 BIO 附錄缺卡整包派給 Antigravity)、「你掌控介面,然後直接派發給 Antigravity」;既有 _en 欄位的中文對側"
+      }
     ]
   }
 }

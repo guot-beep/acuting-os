@@ -7,6 +7,12 @@
 - 4 條等級標籤比動作文字輕的(痞滿、吞酸、痔瘡、梅核氣)等 SOL,沒動。
 - 測試:`node scripts/test-tdis-red-flag-render.js`(+F8、+3 條負控)。
 
+# 2026-12-23 — 派工 Package 20:考綱缺卡 35 張給 Antigravity(Claude;Ting「好」「你掌控介面,然後直接派發給 Antigravity」)
+
+- 派工單在 [ANTIGRAVITY_HANDOFF](docs/ANTIGRAVITY_HANDOFF.md#派工索引):17 張病症(BIO Appendix A)、17 張補充劑(BIO Appendix C)、1 個經外奇穴肩前(ACPL Appendix A)。
+- 架構:`knowledge-collections.js` 登記 `supplements`(`supp.*`,整個集合算安全層);`field_extensions.json` 登記補充劑 3 個 `_zh` 對側欄;`test-knowledge-ingest.js` 39/39(新增 1 條)。
+- 派工前用真資料試過一張補充劑樣本卡:引擎回「待核准」、擋下 0。35 個新 id 都沒被佔用。
+
 # 2026-12-23 — 22 個禁灸穴的頂端不再寫「可施灸」(Claude;Ting「好」)
 
 - 只改顯示,穴位資料 0 筆變動。頂端「艾灸」格原本只看艾灸欄有沒有超過 5 個字,有就印「可施灸 (詳見內文步驟)」/「As indicated」;22 穴的艾灸欄寫的正是「不宜運用灸法」,頂端因此跟內文相反:BL1 BL2 BL6 GB1 GV15 GV16 GV25 GV26 GV27 GV28 HT7 LI19 LI20 SP11 SP12 ST1 ST2 ST8 ST9 ST12 ST17 TE23。

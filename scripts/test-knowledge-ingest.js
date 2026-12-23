@@ -431,5 +431,23 @@ t("qi_blood_fluid 只收氣血津液精陰陽,病邪(heat/damp/cold)不算", () 
   assert.deepStrictEqual(used.filter((v) => !ok.has(v)), []);
 });
 
+t("補充劑集合(2026-12-23 登記):supp.* 找得到集合,整張卡都算高風險,新卡要中英成對", () => {
+  const K = require("./lib/knowledge-collections.js");
+  assert.strictEqual(K.collectionForId("supp.vitamin_c"), "supplements");
+  const root = fixtureRoot();
+  fs.mkdirSync(path.join(root, "data/supplements"), { recursive: true });
+  fs.writeFileSync(path.join(root, "data/supplements/supplements.json"), JSON.stringify({ records: [
+    { id: "supp.melatonin", name_zh: "褪黑激素", name_en: "Melatonin", category: "antioxidants_coenzymes", review_status: "skeleton_unreviewed" }] }));
+  const rec = { id: "supp.vitamin_c", name_zh: "維生素 C", name_en: "Vitamin C", category: "vitamins", review_status: "draft",
+    evidence_snapshot_en: "Prevents and treats scurvy.", evidence_snapshot_zh: "可預防與治療壞血病。" };
+  const ok = statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "s1", op: "add_record", record_id: rec.id, record: rec, sources: SRC }]), { byItem: ARCH }), "s1");
+  assert.strictEqual(ok.risk, "high");
+  assert.strictEqual(ok.status, "needs_approval", JSON.stringify(ok.reasons));
+  const oneSided = { ...rec };
+  delete oneSided.evidence_snapshot_zh;
+  const bad = statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "s2", op: "add_record", record_id: rec.id, record: oneSided, sources: SRC }]), { byItem: ARCH }), "s2");
+  assert.ok(bad.reasons.some((x) => /^bilingual_pair_missing/.test(x)), JSON.stringify(bad.reasons));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
