@@ -3,7 +3,7 @@
   "package_id": "package18_batch4",
   "batch": "batch4_cardiopulm_heent_systemic_25",
   "branch": "antigravity/p18-symptom-differential-chains-batch4-20261221",
-  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "base_main_sha": "cc267d8e",
   "scope": "Deepen P18 Batch 4 (25 Cardiopulmonary, HEENT & Systemic symptoms, strictly disjoint from B1–B3) with bespoke supporting/opposing clues, physical exam maneuvers & limits, workup/medication review, and targeted TCM pattern additions.",
   "items": [
     {
@@ -247,7 +247,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "新發或惡化端坐呼吸須當日或急診評估 BNP／NT-proBNP、胸部 X 光、12 導程心電圖與心臟超音波；用藥史必核對近期停用或漏服利尿劑、NSAIDs（水鈉瀦留誘發心衰惡化）、TZDs（pioglitazone）、類固醇與鈣離子阻斷劑。"
+          "why": "新發或惡化端坐呼吸須當日或急診評估 BNP／NT-proBNP、胸部 X 光、12 導程心電圖與心臟超音波；用藥史必核對近期停用或漏服利尿劑、NSAIDs（水鈉瀦留誘發心衰惡化）、TZDs（pioglitazone）、類固醇與非二氫吡啶類鈣離子阻斷劑。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.orthopnea while preserving all existing inquiry entries.",
@@ -2988,7 +2988,7 @@
         },
         {
           "dimension": "理學檢查方向與限制",
-          "why": "檢查外耳道（排除耳垢栓塞）與鼓膜、腦神經 V／VII／VIII、SWCS2 Weber 與 Rinne 音叉試驗，搏動性耳鳴須聽診耳周／頸動脈雜音並測血壓；限制：Weber／Rinne 為床邊篩檢，敏感度不足以取代正式純音聽力檢查（audiometry）。"
+          "why": "檢查外耳道（排除耳垢栓塞）與鼓膜、腦神經 V／VII／VIII、Weber 與 Rinne 音叉試驗，搏動性耳鳴須聽診耳周／頸動脈雜音並測血壓；限制：Weber／Rinne 為床邊篩檢，敏感度不足以取代正式純音聽力檢查（audiometry）。"
         },
         {
           "dimension": "檢驗與用藥史核對方向",
@@ -3550,7 +3550,7 @@
         },
         {
           "dimension": "理學檢查方向與限制",
-          "why": "逐眼測視力與針孔矯正視力（針孔改善支持屈光不正）、瞳孔對光反應與相對性傳入瞳孔缺損（RAPD）、SWCS2 視野對比與眼球運動（CN II/III/IV/VI）；限制：門診無裂隙燈與眼壓計絕不可排除青光眼、葡萄膜炎或視網膜剝離。"
+          "why": "逐眼測視力與針孔矯正視力（針孔改善支持屈光不正）、瞳孔對光反應與相對性傳入瞳孔缺損（RAPD）、視野對比與眼球運動（CN II/III/IV/VI）；限制：門診無裂隙燈與眼壓計絕不可排除青光眼、葡萄膜炎或視網膜剝離。"
         },
         {
           "dimension": "檢驗與用藥史核對方向",
@@ -3791,7 +3791,7 @@
           "points_to": [
             "pattern.qi_blood_deficiency"
           ],
-          "distinguishing": "Qi and Blood deficiency failing to nourish eyes, worse after exertion (contrasts with flushed Liver Yang Rising)"
+          "distinguishing": "Qi and Blood deficiency failing to nourish eyes, worse after exertion (contrasts with flushed Liver Yang Rising); pale tongue, thin weak pulse"
         }
       ],
       "reason": "Bilingual English pair deepening differentiation_en for sym.blurred_vision.",
