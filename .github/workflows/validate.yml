@@ -799,6 +799,8 @@ jobs:
       # 寫到 os.tmpdir(),不碰 repo,也不需要真實臨床資料。
       - name: patient education data layer (unknown never becomes absent, append-only, immutable snapshot, round trip)
         run: node scripts/test-education-data-layer.js
+      - name: clinical state integrity (known risk survives silence, bad rows, other cases, old exports)
+        run: node scripts/test-clinical-state-integrity.js
       - name: SQLite shadow export runs (mapping rules actually execute)
         run: node scripts/export-clinical-to-sqlite.js --self-test
 

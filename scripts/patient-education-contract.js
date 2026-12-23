@@ -37,6 +37,9 @@ const FUNCTIONAL_KEYS = ["functional.mobilitySupport", "functional.visionFormat"
 const PER_VISIT_KEYS = new Set(["safety.pregnancy", "safety.active_heavy_bleeding"]);
 const STATES = ["known_present", "known_absent", "history", "not_applicable", "unknown"];
 
+/** 會擋住建議的已知風險。 */
+const RISK = new Set(["known_present", "history"]);
+const RELEASED = (e) => Boolean(text(e.confirmedBy) && text(e.reason));
 const isObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 function isDate(v) {
@@ -54,24 +57,32 @@ function isDate(v) {
 function resolveClinicalState(entries, key, { visitId, evaluationDate } = {}) {
   const out = (state, reason) => ({ key, state, blocks: state === "known_present" || state === "history" || state === "unknown", reason });
   if (!isDate(evaluationDate)) return out("unknown", "evaluation_date_invalid");
-  const mine = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && e.key === key && e.source === "recorded");
-  if (!mine.length) return out("unknown", "never_recorded");
-  const bad = mine.some((e) => !isDate(e.asOf) || !STATES.includes(e.state));
+  const norm = (v) => text(v).toLowerCase();
+  const rows = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && norm(e.key) === norm(key));
+  const mine = rows.filter((e) => e.source === "recorded");
+  // 來源明寫學習層或 AI 的不算臨床事實;**沒寫來源**的是寫壞的臨床紀錄,忽略它會讓舊的「沒有」蓋過新的「有」
+  const noSource = rows.some((e) => !text(e.source));
+  if (!mine.length) return out("unknown", noSource ? "malformed_entry" : "never_recorded");
+  const bad = noSource || mine.some((e) => !isDate(e.asOf) || !STATES.includes(e.state));
   const dated = mine.filter((e) => isDate(e.asOf) && STATES.includes(e.state) && e.asOf <= evaluationDate)
     .sort((a, b) => (a.asOf < b.asOf ? -1 : a.asOf > b.asOf ? 1 : 0));
+  if (noSource && rows.some((e) => !text(e.source) && RISK.has(e.state))) return out("known_present", "malformed_entry");
   if (bad || !dated.length) return out(dated.some((e) => e.state === "known_present") ? "known_present" : "unknown", "malformed_entry");
 
   // 依日期重放。解除「有」一定要有確認人與理由,否則「有」繼續有效。
+  // 「病史」同樣要確認才能改成沒有:它跟「有」一樣會擋,一筆沒署名的「沒有」不能把它洗掉。
   let current = null;
   for (const asOf of [...new Set(dated.map((e) => e.asOf))]) {
     const day = dated.filter((e) => e.asOf === asOf);
     if (new Set(day.map((e) => e.state)).size > 1) {
-      current = { state: day.some((e) => e.state === "known_present") ? "known_present" : "unknown", why: "same_day_conflict" };
+      const present = day.some((e) => e.state === "known_present") || (current && current.state === "known_present" && !day.some((e) => RELEASED(e)));
+      const past = day.some((e) => e.state === "history") || (current && current.pastRisk);
+      current = { state: present ? "known_present" : "unknown", why: "same_day_conflict", pastRisk: past };
       continue;
     }
     const e = day[day.length - 1];
-    const releasing = current && current.state === "known_present" && e.state !== "known_present";
-    if (releasing && !(text(e.confirmedBy) && text(e.reason))) { current = { ...current, why: "release_without_confirmation" }; continue; }
+    const releasing = current && (current.state === "known_present" ? e.state !== "known_present" : (current.state === "history" || current.pastRisk) && !RISK.has(e.state));
+    if (releasing && !RELEASED(e)) { current = { ...current, why: "release_without_confirmation" }; continue; }
     current = { state: e.state, visitId: e.visitId, why: releasing ? "released" : "latest_recorded" };
   }
   if (current.state === "known_absent" && PER_VISIT_KEYS.has(key) && (!visitId || current.visitId !== visitId)) {
@@ -80,10 +91,27 @@ function resolveClinicalState(entries, key, { visitId, evaluationDate } = {}) {
   return out(current.state, current.why);
 }
 
-/** 溫覺看「要敷的那個部位」;沒問過那個部位就是 unknown。 */
+/**
+ * 同一位病人的多個病例合成一本帳:甲病例記了抗凝血劑,在乙病例開衛教時一樣要看得到。
+ * 只合併、不改寫;patientCode 空白的病例不猜是誰的(只回自己那一本)。
+ */
+function patientClinicalStates(cases, caseId) {
+  const all = (Array.isArray(cases) ? cases : []).filter(isObj);
+  const me = all.find((c) => c.id === caseId);
+  if (!me) return [];
+  const code = text(me.patientCode).toLowerCase();
+  const mine = code ? all.filter((c) => text(c.patientCode).toLowerCase() === code) : [me];
+  return mine.flatMap((c) => (Array.isArray(c.clinicalStates) ? c.clinicalStates : []));
+}
+
+const WHOLE_BODY = new Set(["all", "whole_body", "generalized", "general"]);
+/** 溫覺看「要敷的那個部位」;沒問過那個部位就是 unknown。上下層要互通:記「foot 受損」,foot_left 也不能敷。 */
 function resolveThermalSensation(profile, site) {
-  const rows = isObj(profile) && Array.isArray(profile.thermalSensation) ? profile.thermalSensation.filter((r) => isObj(r) && r.site === site) : [];
-  if (rows.some((r) => r.state === "impaired")) return "impaired";
+  const norm = (v) => text(v).toLowerCase();
+  const all = isObj(profile) && Array.isArray(profile.thermalSensation) ? profile.thermalSensation.filter(isObj) : [];
+  const want = norm(site), rows = all.filter((r) => norm(r.site) === want);
+  const near = (s) => s === want || WHOLE_BODY.has(s) || s.startsWith(want + "_") || want.startsWith(s + "_");
+  if (all.some((r) => r.state === "impaired" && (!norm(r.site) || near(norm(r.site))))) return "impaired";
   return rows.length && rows.every((r) => r.state === "intact") ? "intact" : "unknown";
 }
 
@@ -317,7 +345,7 @@ function buildPosterDraftPrompt(input) {
 }
 
 module.exports = { CONTRACT, DOMAINS, EVIDENCE_LAYERS, TIERS, REGISTRY_TIER, NEW_SAFETY_KEYS, EXISTING_SAFETY_KEYS, REJECTED_SAFETY_KEYS,
-  FUNCTIONAL_KEYS, PER_VISIT_KEYS, STATES, TRIGGER_FIELDS, resolveClinicalState, resolveThermalSensation, collectTriggers, assessRedFlags,
+  FUNCTIONAL_KEYS, PER_VISIT_KEYS, STATES, TRIGGER_FIELDS, resolveClinicalState, patientClinicalStates, resolveThermalSensation, collectTriggers, assessRedFlags,
   BASE_LOCALES, EXTRA_LOCALES, sourceHash, localeDeliverable, checkModule, buildIllustrationPrompt, buildPosterDraftPrompt };
 
 // ---------------------------------------------------------------------------

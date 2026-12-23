@@ -276,7 +276,7 @@
       throw new Error("finalizeSnapshot: refusing to finalize an empty AVS (no instructions, no care record)");
     }
     const finalized = {
-      ...draft,
+      ...JSON.parse(JSON.stringify(draft)),   // 深拷貝:定稿後再改草稿物件(education、用藥表),不能連帶改到歷史
       status: "finalized",
       finalizedAt: now || new Date().toISOString(),
       selectedAdviceRuleIds: kept.map((a) => a.ruleId).filter(Boolean),

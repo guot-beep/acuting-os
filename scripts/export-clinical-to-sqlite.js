@@ -409,9 +409,9 @@ for (const c of cases) {
   explodeCase("case_icpc_chapters", c.icpcChapters, "icpc_chapter");
   explodeCase("case_care_contexts", c.careContexts, "care_context");
   explodeCase("case_category_secondary", c.categorySecondary, "category");
-  (c.clinicalStates || []).forEach((e, i) => put("case_clinical_states", { case_id: S(c.id), seq: i, state_key: S(e.key), state: S(e.state),
+  (c.clinicalStates || []).forEach((e, i) => put("case_clinical_states", { case_id: S(c.id), seq: i, state_key: S(e.key) || "(missing key)", state: S(e.state),
     as_of: S(e.asOf), visit_id: S(e.visitId), source: S(e.source), confirmed_by: S(e.confirmedBy), reason: S(e.reason) }));
-  (fs4.thermalSensation || []).forEach((r, i) => put("case_thermal_sensation", { case_id: S(c.id), seq: i, site: S(r.site), state: S(r.state), as_of: S(r.asOf) }));
+  (fs4.thermalSensation || []).forEach((r, i) => put("case_thermal_sensation", { case_id: S(c.id), seq: i, site: S(r.site) || "(missing site)", state: S(r.state), as_of: S(r.asOf) }));
   for (const [kind, list] of [["rule", (c.foodPreference || {}).rules], ["cuisine", (c.foodPreference || {}).cuisines]])
     for (const v of (list || [])) if (S(v)) put("case_food_preferences", { case_id: S(c.id), kind, value: S(v) });
   explodeObjects("case_agent_exposures", c.agentExposures, "case_id", S(c.id), "agentexp");

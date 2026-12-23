@@ -6400,8 +6400,8 @@ function formatStandardMeta(point) {
 // 病人衛教需要的臨床事實(docs/PATIENT_EDUCATION_CONTRACT.md §4)。規則只有一條:讀到什麼就留什麼。
 // 不認得的狀態、缺日期、缺來源都原樣保留,由 resolveClinicalState() 判成「不知道」—— 這裡不修正、不補值、不刪列。
 function normalizeClinicalStates(list) {
-  return (Array.isArray(list) ? list : []).filter((e) => e && typeof e === "object" && !Array.isArray(e) && e.key).map((e) => ({
-    key: String(e.key), state: String(e.state || ""), asOf: String(e.asOf || ""), visitId: String(e.visitId || ""),
+  return (Array.isArray(list) ? list : list && typeof list === "object" ? [list] : []).filter((e) => e && typeof e === "object" && !Array.isArray(e) && Object.keys(e).length).map((e) => ({
+    key: String(e.key || ""), state: String(e.state || ""), asOf: String(e.asOf || ""), visitId: String(e.visitId || ""),
     source: String(e.source || ""), confirmedBy: String(e.confirmedBy || ""), reason: String(e.reason || "")
   }));
 }
@@ -6411,8 +6411,8 @@ function normalizeFunctionalStatus(value) {
   return {
     mobilitySupport: String(v.mobilitySupport || ""), visionFormat: String(v.visionFormat || ""),
     handDexterity: String(v.handDexterity || ""), fallRisk: String(v.fallRisk || ""),
-    thermalSensation: (Array.isArray(v.thermalSensation) ? v.thermalSensation : []).filter((r) => r && typeof r === "object" && r.site)
-      .map((r) => ({ site: String(r.site), state: String(r.state || ""), asOf: String(r.asOf || "") }))
+    thermalSensation: (Array.isArray(v.thermalSensation) ? v.thermalSensation : []).filter((r) => r && typeof r === "object" && (r.site || r.state))
+      .map((r) => ({ site: String(r.site || ""), state: String(r.state || ""), asOf: String(r.asOf || "") }))
   };
 }
 function normalizeHandoutPreference(value) {
