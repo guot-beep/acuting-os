@@ -134,9 +134,9 @@
       "sol_review": "in_review",
       "clinical_safety": "pending",
       "architecture_review": "partial",
-      "integration_readiness": "on_hold",
+      "integration_readiness": "not_ready",
       "blockers": [
-        "R4 研究與 staging 要 Ting 授權解除暫停(登記規格已備妥);正式上線繼續暫停",
+        "正式上線繼續暫停(Production Authorization = NOT_GRANTED);Ting 2026-12-22 只解除研究與 staging",
         "DEC_05 架構有條件通過:Rev 8 要補四個洞,見 docs/PATIENT_EDUCATION_CONTRACT.md §3",
         "SOL 未驗收;驗收前不開放選取",
         "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層"

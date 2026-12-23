@@ -17,7 +17,7 @@
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `373a32d4` | 待核准 43(Ting 40 · SOL/安全 25) | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | on_hold |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | not_ready(正式上線暫停) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -51,10 +51,11 @@
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 2) | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
 
-### ⏸ R4 個人化衛教(`SOL-ANTI-20261221-R4`)— 登記規格已備妥,**等 Ting 授權,還不能動工**
+### ✅ R4 個人化衛教(`SOL-ANTI-20261221-R4`)— Ting 2026-12-22 授權,**研究與 staging 可開工**
 
 R4 是 `package08` 的子包,不開新包。**Production Authorization = NOT_GRANTED**。
-Ting 授權後生效的只有「研究與 staging」;P08 的正式上線繼續暫停。
+Ting 原話:「授權並併進 main」。她回答的問題是:解除 P08「研究與 staging」的暫停(正式上線繼續暫停),並把這條 R4 分支併進 main。
+**只解除研究與 staging;P08 的正式上線繼續暫停。** 這句不是醫學核准,也不是 D41 核准。
 
 **P08 為什麼暫停(2026-12-22 核對)**
 
@@ -72,13 +73,13 @@ Ting 授權後生效的只有「研究與 staging」;P08 的正式上線繼續�
 | DEC_05 | — | **有條件通過**:四個洞要補(契約 §3),SOL 仍須確認臨床內容 |
 | DOMS、橫紋肌溶解、肌痛的 id | GAP_01 / GAP_01 | 查過 511 筆病症、154 筆症狀,三者都沒有同義卡。`cond.rhabdomyolysis`、`sym.myalgia` 的新卡提案已由 Claude 寫好(`data/staging/package08/r4_cards/`),待審;**不建 `cond.doms`**(不是疾病)。纖維肌痛症、風濕性多肌痛症、`sym.muscle_cramp` 都不是同義 |
 | `edu.*` 集合 | — / GAP_02 | 位置預留,第一批內容核准時才登記;先用契約自檢 |
-| 派工登記 | — / GAP_03 | 本節是登記規格,Ting 授權後生效 |
+| 派工登記 | — / GAP_03 | 本節即登記,2026-12-22 生效 |
 | 功能、語言、飲食欄位 | GAP_02 / GAP_04 | 最小格式已定(契約 §4),資料層還沒做 |
 | 8 個 safety token | GAP_03 / GAP_05 | 收 4(其中 1 個改名)、退 4(契約 §4) |
 | 病人輸出 / 外部 prompt 過濾 | GAP_04 / GAP_06 | 改用允許清單;Mode A 無字插圖為預設,Mode B 受控、預設關(契約 §6) |
 | 併入 P08 或另開包 | — / GAP_08 | **併入 P08**,放 `data/staging/package08/r4/`;P08 的 4 個額外主題保留 |
 
-**派工單(授權後生效)**
+**派工單**
 - **允許的檔案**:`data/staging/package08/**`,在原分支 `antigravity/p08-patient-education-research-20261216`(先併入最新 main)。`r4_cards/` 除外。
 - **禁止**:其他一切,包括 `data/**` 正式檔、`js/**`、`scripts/**`、`docs/**`、病例。
 - **範圍(1)P08 Rev 8**:補契約 §3 四個洞,各加測試。

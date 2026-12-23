@@ -2,7 +2,7 @@
 
 - 分支 claude/r4-patient-education-governance-20261222。新增 docs/PATIENT_EDUCATION_CONTRACT.md、scripts/patient-education-contract.js 與測試;D41 PROPOSED。
 - 正式資料、js、病例 0 筆變動。Production Authorization = NOT_GRANTED。
-- Rev 2 派工(C-R4-01~05):R4 併回 package08;登記規格備妥,等 Ting 授權。補 8 語言、Mode B、集合登記條件、Codex 交接。
+- Rev 2 派工(C-R4-01~05):R4 併回 package08;Ting「授權並併進 main」:研究與 staging 解除暫停,正式上線繼續暫停。補 8 語言、Mode B、集合登記條件、Codex 交接。
 - 新卡提案 2 張(cond.rhabdomyolysis、sym.myalgia)在 data/staging/package08/r4_cards/,待核准 2、擋下 0。
 - 修 bug:knowledge-ingest 把症狀卡的 taxonomy_ids 當成症狀卡 id 查,任何新症狀卡都會被誤擋。
 - test-patient-education-contract「PASS — 86 條」;test-knowledge-ingest 30 passed。P08 Rev 7 自帶測試重跑「Total assertion errors: 0」;另外餵 10 種壞輸入,四類沒處理好,寫進 Rev 8 退件。
