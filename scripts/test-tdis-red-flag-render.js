@@ -9,7 +9,9 @@
  *   F3 沒有 [object Object] / undefined                    F4 有急迫等級的都印得出標籤,不是裸 enum
  *   F5 沒有紅旗的卡才掛標記,有紅旗的不掛                  F6 正文與滑過去的提示都沒有檔案路徑、記錄 id
  *   F7 沒有一條寫「119」(使用者在美國,要打 911;原有 15 張,Ting 2026-12-23 核准改字)
- * 負控在最後:拿掉渲染、弄壞物件形狀、拿掉標籤查表、拿掉來源改寫、把 911 換回 119,每一種都要被抓到。
+ *   F8 來源欄自稱沒查證的卡,清單開頭要寫「紅旗來源尚未查證」(只有補寫部分待查的寫「部分」);其他卡不准有
+ * 負控在最後:拿掉渲染、弄壞物件形狀、拿掉標籤查表、拿掉來源改寫、把 911 換回 119、拿掉來源標示、
+ * 拿掉標示的判斷、把「部分」當整份,每一種都要被抓到。
  *
  * 用法:node scripts/test-tdis-red-flag-render.js */
 "use strict";
@@ -63,9 +65,18 @@ const sentences = (v) => (isObj(v) ? [v.finding, v.recommended_action] : [v]).ma
 const nameOf = new Map([...K.conditionCanon.records, ...records].map((r) => [r.id, r]));
 const INTERNAL = /\bdata\/[a-z_]+\/|\.json\b|\b(?:rf|cond|tdis|sym|pattern)\.[a-z0-9_]+/;
 
+/* F8 的期望值用自己的規則讀來源欄,不抄渲染端那一條 —— 兩邊對不上就會紅。
+ * 只要寫了 not … verified / unverified / source-check / 未查證 就算沒查證;寫明 not curriculum or whitelist-verified 才是整份。 */
+const noteOf = (r) => Object.entries(r.field_sources || {}).filter(([k]) => /red_flag/.test(k)).flatMap(([, v]) => v).join("\n");
+const openKind = (r) => (!/\bnot\b[^.;]{0,40}\bverified\b|unverified|source-check\b|未查證|待查/i.test(noteOf(r)) ? "none" : /not curriculum or whitelist-verified/i.test(noteOf(r)) ? "all" : "part");
+const LABEL = {
+  bilingual: { all: "紅旗來源尚未查證", part: "部分紅旗來源尚未查證", none: "" },
+  english: { all: "Red flag source not yet verified", part: "Some red flag sources not yet verified", none: "" },
+};
+
 /** 一次把兩種模式的缺陷列出來;每一條都帶「哪張卡/哪個模式/第幾條」。 */
 function audit(source) {
-  const bad = { F1: [], F2: [], F3: [], F4: [], F5: [], F6: [] }, seen = { cards: 0, flagged: 0, rows: 0, tiers: 0, reworded: 0 };
+  const bad = { F1: [], F2: [], F3: [], F4: [], F5: [], F6: [], F8: [] }, seen = { cards: 0, flagged: 0, rows: 0, tiers: 0, reworded: 0 };
   for (const mode of MODES) {
     const cards = render(source, mode);
     if (cards.size !== records.length) bad.F1.push(`${mode}: 畫面 ${cards.size} 張,資料 ${records.length} 張`);
@@ -77,6 +88,9 @@ function audit(source) {
       const rows = [...html.matchAll(/<li class="k-red-flag-item">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
       if (/\[object Object\]|\bundefined\b/.test(html)) bad.F3.push(at);
       if (/k-pill-warn/.test(header) !== (want.length === 0)) bad.F5.push(at);
+      const lead = plain((html.match(/<details class="k-condition-flags"><summary>[\s\S]*?<\/summary>([\s\S]*?)<ul class="k-red-flag-list">/) || ["", ""])[1]);
+      const label = LABEL[mode][openKind(r)], stray = !label && [LABEL[mode].all, LABEL[mode].part].some((s) => plain(html).includes(s));
+      if (lead !== label || stray) bad.F8.push(`${at} 印「${lead}」應為「${label}」`);
       if (want.length && !/<details class="k-condition-flags">/.test(html)) { bad.F2.push(`${at} 整塊紅旗沒有印(${want.length} 條)`); continue; }
       if (rows.length !== want.length) { bad.F2.push(`${at} 印 ${rows.length} 條,資料 ${want.length} 條`); continue; }
       if (want.length) seen.flagged++;
@@ -120,9 +134,14 @@ const telling = (list, n) => list.filter((r) => MODES.some((m) => flagsOf(r, m).
 const n119 = telling(records, 119), n911 = telling(records, 911);
 ok(n911.length > 0 && !n119.length, `F7 紅旗寫「911」的 ${n911.length} 張,寫「119」的 ${n119.length} 張(美國要打 911,一張都不准有)${few(n119)}`);
 
+const kind = { all: [], part: [], none: [] }; for (const r of flagged) kind[openKind(r)].push(r);
+const medline = kind.none.filter((r) => flagsOf(r, "bilingual").some(isObj) && /MedlinePlus/.test(noteOf(r)));
+ok(kind.all.length > 0 && kind.part.length > 0 && medline.length > 0 && kind.none.some((r) => r.id === "tdis.ye_ge") && !bad.F8.length,
+  `F8 來源欄自稱沒查證的 ${kind.all.length + kind.part.length} 張(整份 ${kind.all.length}、部分 ${kind.part.length})清單開頭都有標;其餘 ${kind.none.length} 張不標(含噎膈、${medline.length} 張 MedlinePlus 來源的物件卡),不符 ${bad.F8.length}${few(bad.F8)}`);
+
 // ---- 負控:每一種都要真的改到程式,而且數字要對得上 ----
 const broken = (from, to) => { const out = SRC.replace(from, to); if (out === SRC) throw new Error(`負控沒有改到程式,測試無效:${from}`); return audit(out).bad; };
-const N1 = broken(/(const renderTdis = [\s\S]*?)\n\s*\$\{redFlagRows\(t\)\}/, "$1");
+const N1 = broken(/(const renderTdis = [\s\S]*?)\n\s*\$\{redFlagRows\(t, rfSourceNote\(t\)\)\}/, "$1");
 ok(N1.F2.length === flagged.length * 2, `負控:拿掉病名卡的紅旗渲染,${flagged.length} 張 × 2 全部抓到(抓到 ${N1.F2.length})`);
 const N2 = broken("if (!isRfObject(v)) return String(v || \"\");", "return String(v || \"\");");
 ok(N2.F3.length === objCards.length * 2, `負控:不認物件形狀,${objCards.length} 張 × 2 抓到 [object Object](抓到 ${N2.F3.length})`);
@@ -133,5 +152,11 @@ const N4 = broken("if (!/\\bdata\\/[a-z_]+\\//.test(s)) return v;", "return v;")
 ok(N4.F6.length === seen.reworded, `負控:不改寫來源,${seen.reworded / 2} 條 × 2 的提示漏出路徑與 id(抓到 ${N4.F6.length})`);
 const N5 = telling(JSON.parse(JSON.stringify(records).replace(/(?<!\d)911(?!\d)/g, "119")), 119);
 ok(N5.length === n911.length, `負控:把 911 換回 119,${n911.length} 張全部抓到(抓到 ${N5.length})`);
+const N6 = broken("redFlagRows(t, rfSourceNote(t))", "redFlagRows(t)"), nOpen = kind.all.length + kind.part.length;
+ok(N6.F8.length === nOpen * 2, `負控:拿掉來源標示,${nOpen} 張 × 2 全部抓到(抓到 ${N6.F8.length})`);
+const N7 = broken('if (!/source-check\\b/i.test(note)) return "";', "");
+ok(N7.F8.length === kind.none.length * 2, `負控:拿掉判斷、每張都標,不該標的 ${kind.none.length} 張 × 2 抓到(抓到 ${N7.F8.length})`);
+const N8 = broken("/^curriculum\\/\\S/.test(note)", "false");
+ok(N8.F8.length === kind.part.length * 2, `負控:把「部分」當整份,${kind.part.length} 張 × 2 抓到(抓到 ${N8.F8.length})`);
 
 console.log(fail ? `FAIL test-tdis-red-flag-render: ${fail}` : "PASS test-tdis-red-flag-render"); process.exit(fail ? 1 : 0);
