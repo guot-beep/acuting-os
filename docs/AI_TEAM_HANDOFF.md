@@ -50,12 +50,13 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
-## 2026-12-23 Claude:SOL C7(五條分支,都沒併 main)
+## 2026-12-23 Claude:SOL C7(五條分支加一條選項,都沒併 main)
 
 | 分支 | 內容 | 給誰 |
 |---|---|---|
 | `claude/c7-ingest-safety-20261223` | 入庫引擎補繞道、核准綁版本、`simulate-ingest`、逐條帳本、SOL 排序、P18 安全句 | SOL、Antigravity |
 | `claude/c7-point-safety-20261223` | 中英針法矛盾的守門、`AcuTingPointSafety.safeField(point, field)`、深度對照檔 | SOL、Codex |
+| `claude/c7-point-safety-wide-20261223` | 上一條的加寬選項(22 → 63 穴不顯示深度),二選一 | Ting、SOL |
 | `claude/c7-learning-contract-20261223` | `js/study-scope-query.js`、`study_point_sets.json`、檢驗影像轉換稿、圖譜閘門 | Codex |
 | `claude/c7-r4-integrity-20261223` | R4 臨床狀態漏洞修正與 14 組測試(接 `c1-r4`,**D41 前不併**) | Codex(原型從這條開) |
 | `claude/c7-avs-safety-20261223` | 診後單安全旗標認否定句、擋內部編號、定稿不可變 | Ting |
