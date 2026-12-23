@@ -209,6 +209,17 @@ t("新增卡片:要 draft、不准 _staged、重名擋下;合格的寫入", () =
   assert.ok(read(root, "data/pathology/condition_canon_shortlist.json").records.some((r) => r.id === "cond.de_quervain"));
 });
 
+t("新症狀卡:taxonomy_ids 對分類詞彙表,不對症狀卡;其他欄位的壞 id 照擋", () => {
+  const root = fixtureRoot();
+  fs.mkdirSync(path.join(root, "data/config"), { recursive: true });
+  fs.writeFileSync(path.join(root, "data/config/symptom_taxonomy.json"), JSON.stringify({ categories: [{ id: "sym.pain" }] }));
+  const card = (id, x) => ({ item_id: id, op: "add_record", record_id: `sym.${id}`, record: { id: `sym.${id}`, name_zh: `測試${id}`, name_en: `Test ${id}`, review_status: "draft", ...x }, sources: SRC });
+  const res = KI.evaluate(new KI.Store(root), patch([card("ok", { taxonomy_ids: ["sym.pain"] }), card("bad", { taxonomy_ids: ["sym.nope"] }), card("ref", { taxonomy_ids: ["sym.pain"], differentiation_zh: [{ points_to: ["pattern.nope"] }], differentiation_en: [{ points_to: ["pattern.nope"] }] })]), approvalsFile(root, ARCH));
+  assert.ok(!statusOf(res, "ok").reasons.some((r) => /unknown_/.test(r)));
+  assert.ok(statusOf(res, "bad").reasons.includes("unknown_taxonomy_id: sym.nope"));
+  assert.ok(statusOf(res, "ref").reasons.some((r) => r.startsWith("unknown_id_reference: pattern.nope")));
+});
+
 t("新欄位(集合裡沒人用過)擋下;登記進 field_extensions 後才收", () => {
   const root = fixtureRoot();
   const items = [
@@ -327,6 +338,68 @@ t("審核佇列格式:狀態詞彙、integrated 要有 commit、ready 不能有 
   const bad = JSON.parse(JSON.stringify(ok));
   bad.packages[0].integration_commits = []; bad.packages[0].sol_review = "maybe";
   assert.strictEqual(KI.checkQueue(bad).length, 2);
+});
+
+t("最外層是陣列的檔(361.json)寫回時不整檔重排", () => {
+  const root = fixtureRoot(); fs.mkdirSync(path.join(root, "data/acupoints"), { recursive: true });
+  const f = path.join(root, "data/acupoints/361.json");
+  const recs = [{ code: "GB21", nameZh: "肩井", cautions: "舊" }, { code: "LU1", nameZh: "中府" }];
+  fs.writeFileSync(f, JSON.stringify(recs, null, 2) + "\n");
+  const store = new KI.Store(root); const file = store.load("data/acupoints/361.json");
+  file.json[0].cautions = "新"; file.dirty = true; store.write();
+  recs[0].cautions = "新";
+  assert.strictEqual(fs.readFileSync(f, "utf8"), JSON.stringify(recs, null, 2) + "\n");
+});
+
+t("中藥功效的英文側是 actions_en:兩條一起改可過,只改一邊而條數不同會擋", () => {
+  const root = fixtureRoot(); const f = path.join(root, "data/herbs/herb_canon_shortlist.json"); fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, JSON.stringify({ records: [{ id: "herb.t", functions_zh: ["止血", "活血"], actions_en: ["Stop Bleeding", "Invigorate Blood"] }] }));
+  const zh = { item_id: "z", op: "correct", record_id: "herb.t", field: "functions_zh", expect: ["止血", "活血"], value: ["活血"], reason: "x", sources: SRC };
+  const en = { item_id: "e", op: "correct", record_id: "herb.t", field: "actions_en", expect: ["Stop Bleeding", "Invigorate Blood"], value: ["Invigorate Blood"], reason: "x", sources: SRC };
+  const both = KI.evaluate(new KI.Store(root), patch([zh, en]), { byItem: ARCH });
+  assert.ok(["z", "e"].every((i) => statusOf(both, i).status === "needs_approval"), JSON.stringify(both.results));
+  assert.ok(statusOf(KI.evaluate(new KI.Store(root), patch([zh]), { byItem: ARCH }), "z").reasons.some((x) => /bilingual_length_mismatch/.test(x)));
+});
+
+function shapeRoot() {
+  const root = fixtureRoot(); const f = path.join(root, "data/pathology/condition_canon_shortlist.json");
+  const mk = (i) => ({ id: "cond.s" + i, name_zh: "病" + i, name_en: "S" + i, review_status: "draft",
+    risk_factors_zh: [{ factor: "吸菸", direction: "increases", modifiable: true, source: "x" }],
+    risk_factors_en: [{ factor: "Smoking", direction: "increases", modifiable: true, source: "x" }],
+    acupuncture_scope_zh: { can_treat: "輔助止痛", precautions: "先排除急症", evidence: "unknown" },
+    acupuncture_scope_en: { can_treat: "Adjunct pain relief", precautions: "Exclude emergencies", evidence: "unknown" } });
+  const j = JSON.parse(fs.readFileSync(f, "utf8")); for (let i = 0; i < 25; i++) j.records.push(mk(i));
+  fs.writeFileSync(f, JSON.stringify(j, null, 2) + "\n"); return root;
+}
+const pairItems = (field, zh, en) => [["zh", zh], ["en", en]].map(([l, value]) => ({ item_id: l, op: "fill", record_id: "cond.trigger_finger", field: field + "_" + l, value, sources: SRC }));
+
+t("形狀不合(純字串、缺鍵)擋下;形狀對的放行", () => {
+  const run = (zh, en) => KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("risk_factors", zh, en)), { byItem: ARCH });
+  assert.ok(statusOf(run(["吸菸"], ["Smoking"]), "zh").reasons.some((x) => /^shape_mismatch/.test(x)));
+  assert.ok(statusOf(run([{ angle: "吸菸" }], [{ angle: "Smoking" }]), "en").reasons.some((x) => /^shape_mismatch.*factor/.test(x)));
+  const full = (factor) => [{ factor, direction: "increases", modifiable: true, source: "x" }];
+  assert.strictEqual(statusOf(run(full("久握"), full("Prolonged grip")), "zh").status, "ready");
+});
+
+t("正式庫是一段文字、研究包交一串文字 → 不擋(畫面兩種都印)", () => {
+  const root = shapeRoot(); const f = path.join(root, "data/pathology/condition_canon_shortlist.json");
+  const j = JSON.parse(fs.readFileSync(f, "utf8")); j.records.forEach((r, i) => { if (i) { r.etiology_zh = "反覆用力。"; r.etiology_en = "Repetitive force."; } });
+  fs.writeFileSync(f, JSON.stringify(j, null, 2) + "\n");
+  const go = (zh, en) => statusOf(KI.evaluate(new KI.Store(root), patch(pairItems("etiology", zh, en)), { byItem: ARCH }), "zh");
+  assert.strictEqual(go(["反覆用力抓握。"], ["Repetitive gripping."]).status, "ready");
+  assert.ok(go([{ a: "抓握" }], [{ a: "Grip" }]).reasons.some((x) => /^shape_mismatch/.test(x)));
+});
+
+t("樣本不到 20 筆或庫裡本來就混兩種形狀 → 不拿來當尺", () => {
+  const res = KI.evaluate(new KI.Store(fixtureRoot()), patch(pairItems("etiology", "反覆用力抓握。", "Repetitive gripping.")), { byItem: ARCH });
+  assert.strictEqual(statusOf(res, "zh").status, "ready");
+});
+
+t("acupuncture_scope:裡面有 precautions → 要 SOL 與臨床安全;證據等級不在詞彙表 → 擋", () => {
+  const run = (evidence) => KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("acupuncture_scope",
+    { can_treat: "輔助止痛", precautions: "先排除骨折", evidence, source: "x" }, { can_treat: "Adjunct", precautions: "Exclude fracture", evidence, source: "x" })), { byItem: ARCH });
+  assert.deepStrictEqual(statusOf(run("guideline"), "zh").reasons, ["awaiting_sol", "awaiting_clinical_safety"]);
+  assert.ok(statusOf(run("limited_adjunctive_evidence"), "zh").reasons.some((x) => /^value_not_in_vocabulary/.test(x)));
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

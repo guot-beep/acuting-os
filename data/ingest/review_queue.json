@@ -12,22 +12,22 @@
     "2026-12-21 架構審查:狀態值只能用 policy 第 2 條那六個詞 —— 本次一度自創 reviewed_conditional,被 CI 的 `knowledge-ingest.js queue --check` 擋下。「機械層過、契約層未決」一律記 partial,細節寫 architecture_review_note 與 architecture_review_doc。",
     "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。"
   ],
-  "updated_at": "2026-12-21",
-  "main_sha": "f975ea6a",
+  "updated_at": "2026-12-22",
+  "main_sha": "c9d4166d",
   "totals": {
-    "packages": 36,
-    "with_contract_patch": 20,
+    "packages": 39,
+    "with_contract_patch": 21,
     "superseded": 7,
-    "legacy_or_research": 9,
+    "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3586,
-    "blocked": 0,
+    "needs_approval": 3279,
+    "blocked": 312,
     "awaiting": {
-      "ting": 1041,
-      "sol": 1134,
-      "clinical_safety": 1134
+      "ting": 978,
+      "sol": 1127,
+      "clinical_safety": 1127
     },
-    "no_sol_or_ting_gate": 1802
+    "no_sol_or_ting_gate": 1558
   },
   "packages": [
     {
@@ -71,9 +71,9 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "中藥 43 條:Ting 40、SOL + 臨床安全 25",
         "西藥 8 個 delta 混寫多欄或換 setid(metformin、alprazolam、lorazepam、sertraline、zolpidem、celecoxib、atropine、mannitol),要拆成一欄一條",
-        "source recheck queue 不得在套用安全修正前清除或改 retrieved_date"
+        "source recheck queue 不得在套用安全修正前清除或改 retrieved_date",
+        "甘草 3 條、丹參 5 條已被 sol_safety_20261221 取代(main 1efdf9a7),請從 patch 拿掉;其餘 35 條待核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package07",
@@ -85,13 +85,13 @@
           "p07_herbal_safety_9_records.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 43,
-        "blocked": 0,
+        "needs_approval": 35,
+        "blocked": 8,
         "awaiting": {
-          "architecture": 43,
-          "ting": 40,
-          "sol": 25,
-          "clinical_safety": 25
+          "architecture": 35,
+          "ting": 32,
+          "sol": 19,
+          "clinical_safety": 19
         },
         "no_sol_or_ting_gate": 0
       },
@@ -107,11 +107,13 @@
       "source_verification": "in_review",
       "sol_review": "in_review",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "SOL 第一輪醫學證據驗收中",
-        "同 package07:安全修正先轉契約格式,source recheck queue 不得提前清除"
+        "先轉契約格式;甘草、丹參兩份已上線,拿掉",
+        "PMID 15238367 研究的是西洋參,卻掛在人參(herb.ren_shen)底下,要改到 herb.xi_yang_shen",
+        "雷公藤、黃藥子沒有卡,要先交 add_record 並由 SOL 審",
+        "source recheck queue 不得在套用安全修正前清除"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package07_batch2",
@@ -121,24 +123,26 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:自帶測試 5/6:甘草、丹參的舊值已被 main 改過。西藥 22 個標籤稽核與證據分級可留作研究。"
     },
     {
       "package_id": "package08",
       "branch": "antigravity/p08-patient-education-research-20261216",
       "head_sha": "5da806c7",
       "base_main_sha": "ab129e42",
-      "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev7)",
+      "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev7);R4 子包:個人化衛教 15 模組、8 語言、插圖規格(SOL-ANTI-20261221-R4)",
       "record_count": "15 主題",
       "source_verification": "in_review",
       "sol_review": "in_review",
       "clinical_safety": "pending",
       "architecture_review": "partial",
-      "integration_readiness": "on_hold",
+      "integration_readiness": "not_ready",
       "blockers": [
-        "patient_education 沒有正式集合與畫面,三個資料契約要先定",
-        "紅旗規格格式不完整時的處理(A4 DEC_05)要 SOL + Claude",
-        "SOL 未驗收 Rev7;驗收前不開放自動選取"
+        "正式上線繼續暫停(Production Authorization = NOT_GRANTED);Ting 2026-12-22 只解除研究與 staging",
+        "DEC_05 架構有條件通過:Rev 8 要補四個洞,見 docs/PATIENT_EDUCATION_CONTRACT.md §3",
+        "SOL 未驗收;驗收前不開放選取",
+        "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08",
@@ -149,7 +153,24 @@
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
       },
-      "architecture_review_note": "39 個合成情境重跑 0 個斷言錯誤;畫面端未測(沒有畫面)。"
+      "architecture_review_note": "Rev 7:39 個合成情境 0 個斷言錯誤;另餵 10 種壞輸入,四類沒處理好。R4 本機 Rev 2 草稿用契約檢查 0/15 符合。畫面端未測(沒有畫面)。"
+    },
+    {
+      "package_id": "package08_r4_cards",
+      "branch": "claude/r4-patient-education-governance-20261222",
+      "scope": "R4 需要的兩張新卡提案:cond.rhabdomyolysis、sym.myalgia(不建 cond.doms)",
+      "record_count": "2 新卡",
+      "source_verification": "in_review",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "approved",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "SOL 與臨床安全審核"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/package08/r4_cards",
+      "architecture_review_note": "check:待核准 2、擋下 0。中醫鑑別欄刻意留空,要有教材頁碼才寫。"
     },
     {
       "package_id": "package09",
@@ -161,10 +182,12 @@
       "source_verification": "not_applicable",
       "sol_review": "pending",
       "clinical_safety": "not_applicable",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "語言資料契約與共用 localization 架構待 Claude 審查;大量 UI 修改交 Codex(UI freeze)"
+        "畫面語言修改交 Codex(UI freeze)",
+        "43 條編碼修復是改內容,要逐條交 correct 並由 Ting 核准",
+        "「Inflammatory bowel syndrome」不可譯成「發炎性腸病／腸躁症」:那是兩種病,要先查原方出處"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package09",
@@ -174,7 +197,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:語言規格通過(英文、繁中、雙語三種模式,不默默換語言)。病人衛教語言跟 R4 用同一個欄位 handoutPreference.language。自帶測試重跑 8/8。"
     },
     {
       "package_id": "package10",
@@ -186,10 +210,13 @@
       "source_verification": "not_applicable",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "關聯類型要對照 data/config/relation_registry.json(29 條邊)審查;安全關聯規則要臨床安全核准"
+        "退役 id 對照要照 ANTIGRAVITY_HANDOFF 的 13 條補齊",
+        "理學檢查與症狀的連結仍缺來源,不准猜",
+        "3 組症狀別名重疊(反胃、咳痰、非刻意體重減輕)待 SOL",
+        "2 張缺方、1 個缺穴待來源與核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package10",
@@ -199,7 +226,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:36 條退役 id 對照,原有 23 條全部指得到現行卡;留空的 13 條已由 Claude 對出。沙參一拆二那條要看原文決定南或北。關聯一律只存一側。自帶測試重跑 6/6。"
     },
     {
       "package_id": "package11",
@@ -211,10 +239,12 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "CEE 資料契約待審:Bastyr 課程與 NCBAHM 國考要獨立來源標記,不能混成一個 board 標記"
+        "Bastyr 針灸 CEE 官方範圍檔不在 curriculum/,要 Ting 提供",
+        "穴位分類新增鍵要連同讀取端一起改,由 Claude 做",
+        "肩前穴缺卡待來源與核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package11",
@@ -224,7 +254,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:學校、國考、補充三軸分開標記,通過。四海穴逐穴對過 Ting 的課件(Wk 8 entry exit 4 seas.pdf#p7-p8),一致。百蟲窩拼音 Baizhongwo → Baichongwo,課程清單與 ACPL 附錄 A 都支持,請交 correct。自帶測試重跑 5/5。"
     },
     {
       "package_id": "package12",
@@ -469,10 +500,11 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "SOL + 臨床安全 51 條(紅旗與劑量類);其餘醫學內容仍要 Ting 點頭"
+        "退件 76 條:風險因子要交物件(factor / direction / modifiable / source),純字串畫面讀不到(38 條);針灸範圍要交物件(can_treat / precautions / co_management / evidence / source),現在是一整段字(38 條)",
+        "其餘 250 條待核准,紅旗與劑量類要 SOL + 臨床安全"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package13",
@@ -484,17 +516,18 @@
           "p13_batch1_lifted.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 326,
-        "blocked": 0,
+        "needs_approval": 250,
+        "blocked": 76,
         "awaiting": {
-          "architecture": 326,
+          "architecture": 250,
           "ting": 0,
           "sol": 51,
           "clinical_safety": 51
         },
-        "no_sol_or_ting_gate": 275
+        "no_sol_or_ting_gate": 199
       },
-      "companion_branch": "claude/p12-atomic-staging-20261221"
+      "companion_branch": "claude/p12-atomic-staging-20261221",
+      "architecture_review_note": "2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。"
     },
     {
       "package_id": "package13_batch2",
@@ -503,10 +536,11 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "醫學內容未核准(逐條名單由 check 印出)"
+        "退件 86 條:風險因子要交物件(factor / direction / modifiable / source),純字串畫面讀不到(32 條);針灸範圍的 evidence 自創等級(54 條),只能用 guideline / label_derived / course / clinical_judgment / unknown",
+        "其餘待核准;針灸範圍含「注意事項」,補核准時要 SOL + 臨床安全"
       ],
       "integration_commits": [],
       "branch": "antigravity/p13-condition-deepening-batch2-20261216",
@@ -521,16 +555,17 @@
           "p13_batch2_29_conditions.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 232,
-        "blocked": 0,
+        "needs_approval": 146,
+        "blocked": 86,
         "awaiting": {
-          "architecture": 232,
-          "ting": 27,
+          "architecture": 146,
+          "ting": 25,
           "sol": 0,
           "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 205
-      }
+        "no_sol_or_ting_gate": 121
+      },
+      "architecture_review_note": "2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。"
     },
     {
       "package_id": "package13_batch3",
@@ -539,10 +574,11 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "醫學內容未核准(逐條名單由 check 印出)"
+        "退件 84 條:風險因子要交物件(factor / direction / modifiable / source),純字串畫面讀不到(26 條);針灸範圍的 evidence 自創等級(58 條),同 batch2",
+        "其餘待核准;針灸範圍含「注意事項」,補核准時要 SOL + 臨床安全"
       ],
       "integration_commits": [],
       "branch": "antigravity/p13-condition-deepening-batch3-20261216",
@@ -557,16 +593,17 @@
           "p13_batch3_29_final_p1_conditions.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 226,
-        "blocked": 0,
+        "needs_approval": 142,
+        "blocked": 84,
         "awaiting": {
-          "architecture": 226,
+          "architecture": 142,
           "ting": 11,
           "sol": 0,
           "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 215
-      }
+        "no_sol_or_ting_gate": 131
+      },
+      "architecture_review_note": "2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。"
     },
     {
       "package_id": "package14",
@@ -645,14 +682,19 @@
     },
     {
       "package_id": "package15_16",
-      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
-      "record_count": "(同上)",
+      "scope": "高風險中藥 20 味毒理與孕哺安全;蠲痹湯新卡;19 首方劑禁忌",
+      "record_count": "中藥 20、方劑 20",
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
-      "blockers": [],
+      "blockers": [
+        "先轉契約格式(現在沒有 patch)",
+        "7 味藥內文寫的劑量跟現行卡不同,其中吳茱萸較高(1.5–4.5 g,現行 1–3 g):劑量要單獨交、附出處,不准夾在毒理段落",
+        "19 首禁忌的來源只寫「Bensky + 自家研究包交叉比對」,沒有頁碼;其中 11 首現行卡已有慎用,不是「缺」",
+        "蠲痹湯版本待 Ting 裁定;全部是安全內容,要 SOL + 臨床安全"
+      ],
       "integration_commits": [],
       "branch": "antigravity/p15-16-herbs-formulas-batch1-20261216",
       "head_sha": "64b19fdb",
@@ -664,7 +706,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:自帶測試 6/6;39 篇 PMID 都存在,標題對得上。不開新欄位:孕哺、肝腎、炮製毒性、交互作用併入現有 cautions / contraindications,植物來源併入 pharmaceutical_latin。"
     },
     {
       "package_id": "package17",
@@ -676,6 +719,7 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
+        "LU1 的 5 條已被 sol_safety_20261221 取代,請從 patch 拿掉",
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting"
       ],
       "integration_commits": [],
@@ -692,13 +736,13 @@
           "p17_urgent_sibling_safety_corrections.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 115,
-        "blocked": 0,
+        "needs_approval": 110,
+        "blocked": 5,
         "awaiting": {
-          "architecture": 115,
-          "ting": 63,
-          "sol": 90,
-          "clinical_safety": 90
+          "architecture": 110,
+          "ting": 58,
+          "sol": 85,
+          "clinical_safety": 85
         },
         "no_sol_or_ting_gate": 25
       },
@@ -714,6 +758,7 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
+        "LU1 的 1 條已被 sol_safety_20261221 取代,請從 patch 拿掉",
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting"
       ],
       "integration_commits": [],
@@ -730,13 +775,13 @@
           "urgent_safety_corrections.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 133,
-        "blocked": 0,
+        "needs_approval": 132,
+        "blocked": 1,
         "awaiting": {
-          "architecture": 133,
-          "ting": 63,
-          "sol": 101,
-          "clinical_safety": 101
+          "architecture": 132,
+          "ting": 62,
+          "sol": 100,
+          "clinical_safety": 100
         },
         "no_sol_or_ting_gate": 30
       }
@@ -751,6 +796,7 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
+        "BL40 中英刺深不一致(中文直刺 0.5–1 寸、英文 1.0–1.5 寸),加上血管警告後會被來源衝突檢查擋下:要一起交刺深更正",
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting"
       ],
       "integration_commits": [],
@@ -815,14 +861,18 @@
     },
     {
       "package_id": "package18_19",
-      "scope": "(待 Claude 讀 manifest 後填;本次補登只確立授權與分支對應,不代填內容)",
-      "record_count": "(同上)",
+      "scope": "檢驗 24 項、影像 4 種與報告用語 7 個、理學檢查 15 項",
+      "record_count": "50",
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
-      "blockers": [],
+      "blockers": [
+        "理學檢查 15 項轉 add_record,欄位照現有 50 張:indications_* → screens_for_*,if_positive_referral_guidance_* → if_positive,sources → field_sources",
+        "檢驗 24 項與影像 11 項:先留 staging,跟 package06 Track E 一起等檢驗集合契約",
+        "轉診與紅旗要 SOL + 臨床安全"
+      ],
       "integration_commits": [],
       "branch": "antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216",
       "head_sha": "09949847",
@@ -834,7 +884,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:自帶測試 8/8;16 篇 PMID 都存在。理學檢查可進現有 clinical_exams.json;檢驗與影像沒有正式集合。"
     },
     {
       "package_id": "package18_batch2",
@@ -846,7 +897,8 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "Ting 未核准 deepen / correct"
+        "SOL:問診與鑑別裡有 21 條夾帶急診、停藥或黑框指示,欄位名看不出來,閘門不會自動攔",
+        "Ting 未核准 deepen"
       ],
       "integration_commits": [],
       "branch": "antigravity/p18-symptom-differential-chains-batch2-20261217",
@@ -870,7 +922,8 @@
           "clinical_safety": 0
         },
         "no_sol_or_ting_gate": 2
-      }
+      },
+      "architecture_review_note": "2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。27 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_symptoms",
@@ -882,7 +935,8 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "Ting 未核准 deepen / correct;紅旗條目另要 SOL + 臨床安全"
+        "SOL:問診與鑑別裡有 5 條夾帶急診、停藥或黑框指示,欄位名看不出來,閘門不會自動攔;紅旗條目另要 SOL + 臨床安全",
+        "Ting 未核准 deepen"
       ],
       "integration_commits": [],
       "branch": "antigravity/p18-symptom-differential-chains-batch1-20261216",
@@ -906,7 +960,8 @@
           "clinical_safety": 16
         },
         "no_sol_or_ting_gate": 22
-      }
+      },
+      "architecture_review_note": "2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package12_atomic",
@@ -998,6 +1053,7 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
+        "CV16 現行英文卡寫直刺 0.3–0.5 寸,中文是橫刺;這包新增「絕對嚴禁直刺」,只加警告會跟英文刺法打架:英文刺法更正已由 Claude 提在 needling_direction_20261222,那包先上這包才能上",
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting"
       ],
       "integration_commits": [],
@@ -1068,7 +1124,8 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "Ting 未核准 deepen / correct"
+        "SOL:問診與鑑別裡有 13 條夾帶急診、停藥或黑框指示,欄位名看不出來,閘門不會自動攔",
+        "Ting 未核准 deepen"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch3",
@@ -1093,7 +1150,8 @@
           "clinical_safety": 0
         },
         "no_sol_or_ting_gate": 25
-      }
+      },
+      "architecture_review_note": "2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_batch4",
@@ -1103,7 +1161,8 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "Ting 未核准 deepen / correct"
+        "SOL:問診與鑑別裡有 14 條夾帶急診、停藥或黑框指示,欄位名看不出來,閘門不會自動攔",
+        "Ting 未核准 deepen"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch4",
@@ -1128,7 +1187,8 @@
           "clinical_safety": 0
         },
         "no_sol_or_ting_gate": 25
-      }
+      },
+      "architecture_review_note": "2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。25 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_batch5",
@@ -1138,7 +1198,8 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "Ting 未核准 deepen / correct"
+        "SOL:問診與鑑別裡有 12 條夾帶急診、停藥或黑框指示,欄位名看不出來,閘門不會自動攔",
+        "Ting 未核准 deepen"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch5",
@@ -1163,17 +1224,20 @@
           "clinical_safety": 0
         },
         "no_sol_or_ting_gate": 26
-      }
+      },
+      "architecture_review_note": "2026-12-22:模擬入庫通過(症狀驗證器 0 缺陷)。26 張都附同一組教科書,沒有頁碼。"
     },
     {
       "package_id": "package18_batch6",
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "approved",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "Ting 未核准 deepen / correct;紅旗條目另要 SOL + 臨床安全"
+        "退件 52 條(26 張的 inquiry 中英):新增的 156 個問診面向用 angle / question,正式欄位是 dimension / why,寫進去畫面是空的",
+        "2 個 PMID 指到不相干的論文:32698780 是乳癌篩檢(要的是 AUA/SUFU 血尿指引),37252751 是氟斑牙(要的是 2023 更年期非荷爾蒙治療聲明,應為 37252752)",
+        "10 條夾帶急診或停藥指示,要 SOL 看過;Ting 未核准 deepen"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch6",
@@ -1189,16 +1253,17 @@
           "p18_symptoms_batch6_26.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 98,
-        "blocked": 0,
+        "needs_approval": 46,
+        "blocked": 52,
         "awaiting": {
-          "architecture": 98,
-          "ting": 72,
+          "architecture": 46,
+          "ting": 20,
           "sol": 2,
           "clinical_safety": 2
         },
         "no_sol_or_ting_gate": 26
-      }
+      },
+      "architecture_review_note": "2026-12-22:原本標通過,改回部分通過。血尿指引的正確 PMID 由 Antigravity 查證後交,不猜。"
     },
     {
       "package_id": "cross_package_quality_audit",
@@ -1208,7 +1273,7 @@
       "architecture_review": "partial",
       "integration_readiness": "on_hold",
       "blockers": [
-        "DEC_05(P08 紅旗規格)要 SOL",
+        "DEC_05 架構有條件通過(2026-12-22),SOL 待確認臨床內容",
         "DEC_07(穴位慎用中英混排)是畫面問題 → Codex",
         "DEC_08 派工已登記;SI19、TE6 錯字等下一批一起修"
       ],
@@ -1222,6 +1287,64 @@
       "base_main_sha": "7bbb3d73",
       "merges_clean_with_main": true,
       "touches_outside_staging": false
+    },
+    {
+      "package_id": "sol_safety_20261221",
+      "scope": "寫反的安全句修正(SOL 2026-12-21 裁決):LU1 批次 lu1;甘草、丹參批次 herbs",
+      "record_count": "3",
+      "source_verification": "partial",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
+      "architecture_review": "approved",
+      "integration_readiness": "integrated",
+      "blockers": [
+        "SOURCE_PENDING(不擋入庫,尚未核原頁):WHO 穴位標準、CNT 手冊、《中國藥典》、三軍總醫院 C0084、古籍原版本"
+      ],
+      "integration_commits": [
+        "4201fd12",
+        "39448bdb"
+      ],
+      "branch": "claude/lu1-safety-review-20261221",
+      "base_main_sha": "e0379699",
+      "staging_dir": "data/staging/sol_safety_20261221",
+      "declared_status": "INTEGRATED",
+      "note": "取代 package07(甘草、丹參)與 package17(LU1 needling/acumethod/cautions)裡的同名條目;那幾條不要再落。"
+    },
+    {
+      "package_id": "needling_direction_20261222",
+      "scope": "SI14、SP21、GB22、GB23、CV16 英文刺法改成斜刺或皮下刺",
+      "record_count": "5",
+      "source_verification": "approved",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "approved",
+      "architecture_review_note": "2026-12-22:線上英文卡寫可直刺,中文卡與課件都不是。5 條都附課件原文位置。",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "SOL 裁決與 Ting 核准"
+      ],
+      "integration_commits": [],
+      "branch": "claude/review-queue-20261222",
+      "base_main_sha": "c9d4166d",
+      "staging_dir": "data/staging/needling_direction_20261222",
+      "declared_status": "REVIEW_ONLY",
+      "merges_clean_with_main": true,
+      "touches_outside_staging": true,
+      "gate": {
+        "patch_files": [
+          "en_direction_5.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 5,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 5,
+          "ting": 5,
+          "sol": 5,
+          "clinical_safety": 5
+        },
+        "no_sol_or_ting_gate": 0
+      }
     }
   ]
 }

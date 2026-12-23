@@ -27,6 +27,47 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## ▶ 給 Codex:12/22 22:45 起的工程優先序(唯一清單,做完一條再開下一條)
+
+**先整線,再加功能。** 實測(2026-12-22,main `37e0cfcd`):`c1`→`c5` 是一條疊起來的線,`codex/c5-ui-verification` @ `287144a6` 已包含 `learning-receipt-ui`、`c1`–`c4`。`codex/learning-hub` @ `81f01a30` 是另一條。
+
+| 步驟 0:整線 | 內容 |
+|---|---|
+| 併法 | 以 `c5` 併最新 main(只有 `PROJECT_LOG.md` 衝突,兩邊都留),再併 `learning-hub`(衝突:`index.html`、`js/knowledge-explorer.js`) |
+| 重複 | 兩條都做了學習入口。**留 `js/study-hub.js`(`#ws/study`)**;`js/study-preview.js` 的關聯路徑與部位篩選搬進去後,拿掉 `?preview=study` |
+| 舊分支 | `c1`–`c4`、`learning-receipt-ui` 之後不再各自更新 |
+| 不要動 | `app.js` 的 `needlingDepthConflict`、`withholdDepth`、`shortTechnique`(安全守門,CI 有測試) |
+
+| 順序 | Track | 現有檔案 | 相依 | 可改 | 禁止 | 驗收 | 要 Ting? |
+|---|---|---|---|---|---|---|---|
+| 1 | **P09 語言** | `scripts/validate-language-render.js`、`scripts/report-render-translation-gaps.js`(c5,608 筆候選);P09 盤點 `data/staging/package09/`(只當線索) | 步驟 0 | `js/**` 顯示層、`styles.css`、上述兩支 | 不補譯文、不改 `data/**`;原文缺英譯要標「原文中文」,不准默默印中文 | 18 個工作區英文模式:介面文字中文 0;資料缺譯全列進清單(id、欄位、語言);中文模式仍中英並列 | 否。Public EN 是否顯示病例數字要問 |
+| 2 | **P11 入診考** | `js/study-hub.js`、`ACUTING_KNOWLEDGE.boardTags`、理學檢查 50 張、穴位 `point_identity_*`、P11 矩陣 13 領域(分支 `8da37837`) | 步驟 0;官方範圍檔缺 | `js/study-hub.js`、樣式、測試 | 不建新知識卡;不讀 staging;不把校內範圍寫成國考範圍 | 樹狀:十二正經/奇經八脈/特定穴/CNT/理學檢查/SWCS 1–3;每題能回原卡;標明「依課件整理,非學校官方範圍」 | **要**:學校 CEE 範圍檔 |
+| 3 | **P08/R4 衛教原型** | `docs/PATIENT_EDUCATION_CONTRACT.md` §7、`scripts/patient-education-contract.js`、`js/avs.js` | 契約已定;`education` 存檔層在 `claude/c1-r4-data-layer-20261222`(未併) | 新檔 `js/patient-education-ui.js`,自己的分支 | 不併 main、不接真實病例、不改 `js/avs.js`、不另寫判定;Mode B 不出現 | 8 語言選單(未審語言顯示原因)、單語/雙語、手機/A4/大字;急症時整塊不出現;「不知道」顯示「還沒問」 | 併 main 前要 D41 |
+| 4 | **P10 圖譜** | `js/knowledge-explorer.js`(6,367 對關係) | 步驟 0;13 個 id 對照在 `docs/ANTIGRAVITY_HANDOFF.md`「P09 / P10 / P11 架構審查」 | 顯示層 | 不手填反向關聯;沒來源的邊不畫;退役 id 不顯示 | 症狀/疾病/證型/穴位/方劑/理學檢查六類可逐層展開;一次只開一層;未解析引用維持 5 以下 | 否 |
+| 5 | **臨床流程** | `js/preshift-ui.js`、`js/clinical-brief-ui.js`、`js/prepost-ui.js`、AVS checkout、`AcuTingCaseLearning.audit()` | Track 3 的衛教步驟 | 顯示與版面 | 不加新表單欄位;不合併 D39 的六類來源;不動寫入閘門 | 用虛構病例走完 診前→上次治療→診斷→SOAP→結帳→追蹤,**點擊數比現在少**,前後都要量 | 改流程順序前先給她看 |
+
+共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
+
+## 2026-12-22 Claude:審核佇列重審
+
+退件清單(Antigravity 照著修)在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引);逐包原因在 `data/ingest/review_queue.json`。
+
+- **SOL 先審**:`needling_direction_20261222`(5 個胸背穴位,線上英文寫可直刺)。其次是 P18 第 1–5 批裡夾帶急診或停藥指示的 65 條。
+- **Ting 要裁**:蠲痹湯用哪個版本;P18 第 1–5 批的加深內容(SOL 看完之後)。
+- **以後新包**:`check` 退件數是 0 才審內容。
+
+## 2026-12-22 Claude:R4 病人衛教治理裁決(REVIEW_ONLY)
+
+規格 [PATIENT_EDUCATION_CONTRACT.md](PATIENT_EDUCATION_CONTRACT.md);逐項裁決與 Antigravity 派工 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。正式資料、畫面、病例 0 筆變動。
+
+- **Codex**:照契約 §7 用虛構資料做畫面原型,留在自己的分支。不併 main、不接真實病例;Mode B 預設不出現。
+- **SOL 要審**:DEC_05 補洞後的 Rev 8、P0 七條安全內容、4 個收下的 safety token 各自擋什麼、兩張新卡(`data/staging/package08/r4_cards/`)。
+- **Ting 已授權**(2026-12-22):P08 研究與 staging 解除暫停,R4 可動工;正式上線繼續暫停。
+- **Ting 要裁**:D41。
+- **引擎修正**:`knowledge-ingest` 新增症狀卡時,`taxonomy_ids` 改對分類詞彙表。以前任何新症狀卡都會被誤擋。
+- **已知問題(現行 `js/avs.js`,這次沒動)**:`normalizeSafetyFlags` 不認否定句與過去式。「not pregnant」「無糖尿病」「warfarin stopped 2024」「aspirin allergy」都會被當成「有」;
+  反過來,SOAP 表單提示文字教人填的 `safety.anticoagulant_use` 對不上任何建議規則,抗凝血提醒不會出現。`findBannedTokens` 也不擋 `herb.`、`formula.`、`note.`、`case.` 代碼。
+
 ## 2026-12-21 Claude:P12 標的原子化、考綱標記第二期、學習層編輯往返 → Codex 接手
 
 研究包現況與退件看 [ANTIGRAVITY_HANDOFF 派工索引](ANTIGRAVITY_HANDOFF.md#派工索引);逐包閘門數字在 `data/ingest/review_queue.json`。
@@ -223,6 +264,11 @@ Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒�
 `validate-import-receipt` 42 → 52;突變測試 12/12。真瀏覽器(隔離 port、虛構病例、本機儲存):預覽恰好列出 4 張查不到的卡、
 真的病症卡沒有誤報;寫入後收據 `written / +4 / gaps 4`、知識缺口 4 筆;重放 `already_imported`、缺口次數不變;病例頁印出值得學三段。
 第一版的 `cond.*` 查錯集合就是真瀏覽器抓到的(正則接線檢查看不出來),所以多了 G20 真值表。
+
+## 2026-12-22 藥櫃搜尋與補登用量（Codex）
+
+Ting 核准試用版。操作變更限於 `js/herb-inventory-ui.js`。搜尋或篩選後，若原品項不在清單內，收起明細與操作。切換用途保留日期、克數和備註。批次提示依補登日期更新，空日期不能扣庫存。另選品項會清空前一品項的日期、克數及備註。儲存格式、既有帳、計算層和同步流程不變。
+用虛構甲方 180 g 和乙方 200 g 複驗。選甲方後搜尋乙方，應收起甲方操作。選乙方，填 12/11、5 g、測試，再改為家人。清空日期送出應拒絕，補回日期後只扣乙方 5 g。回讀甲方 180 g、乙方 195 g，日期 12/11。請勿拿正式帳測試。
 
 ## 2026-12-15 藥櫃批次包裝算式（Codex）
 

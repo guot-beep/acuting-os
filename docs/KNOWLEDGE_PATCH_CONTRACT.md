@@ -60,11 +60,14 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 - 安全欄位（劑量、毒性、禁忌、慎用、孕期、交互作用、紅旗、刺深）沒有具名來源。
   具名來源指 PubMed、DailyMed、藥典、教材頁碼、指引這類查得到的出處。
 - 安全欄位也包含：穴位 `danger`、`needling`、`acumethod`；西藥 `monitoring_*`、`renal_*`、`hepatic_*`、`overdose_*`；
-  證型 `mistreatment_*`（2026-12-21 補上）。
+  證型 `mistreatment_*`（2026-12-21 補上）；裡面含「注意事項」的物件欄位，例如 `acupuncture_scope`（2026-12-22 補上）。
 - 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
 - 指向退役記錄或退役 id。引擎會附上建議的正名，但不會自動改指。
 - 想改 `id`、`code`、`review_status`。
 - `_zh` 欄位裡出現英文句子，或 `_en` 欄位裡出現中文。
+- 形狀跟正式庫不同（`shape_mismatch`，2026-12-22 補上）：正式庫每一條都有的鍵，新條目也要有；正式庫是物件，就不能交字串。
+  例：風險因子要 `factor`、`direction`、`modifiable`、`source`；問診面向要 `dimension`、`why`。一段文字換成一串文字可以。
+- 固定詞彙的欄位自創值（`value_not_in_vocabulary`）：針灸範圍的 `evidence` 只收五種，見 `scripts/lib/knowledge-collections.js`。
 
 ## 五、交件前自己先跑
 

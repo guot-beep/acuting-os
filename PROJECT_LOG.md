@@ -46,6 +46,35 @@
 - 合成畫面 390 / 1280 px。靜態預覽沒有 D1，唯讀保護生效，未驗證正式寫入。
 - 分支待驗收，IA V3 導覽分組待 Ting 確認。
 
+# 2026-12-22 — 審核佇列重審:模擬入庫、退件 312 條、引擎補兩種擋法(Claude)
+
+- 分支 claude/review-queue-20261222,基準 c9d4166d。正式醫學資料、畫面、病例 0 筆變動。
+- 把 P13、P14、P17、P18 的 patch 在拋棄式工作目錄模擬入庫再跑正式驗證器:P13 三批會新增 515 個擋路缺陷(C11 362、C12 153),引擎原本回報擋下 0。
+- 引擎新增 shape_mismatch(跟正式庫形狀不同,從現有記錄導出)與 value_not_in_vocabulary。原本標「架構通過」的 package13 三批、package18_batch6 改回部分通過。
+- 閘門漏洞:acupuncture_scope 裡有「注意事項」,以前只要架構核准;現在要 SOL + 臨床安全。
+- 230 個 PMID 全部存在;3 個張冠李戴(32698780 乳癌篩檢、37252751 氟斑牙、15238367 西洋參掛人參)。
+- 5 個胸背穴位(SI14、SP21、GB22、GB23、CV16)線上英文卡寫可直刺,中文與課件都不是:更正稿 REVIEW_ONLY,待核准 5、擋下 0。
+- 首次審 package07_batch2、package15_16、package18_19:皆部分通過。test-knowledge-ingest 35 passed;queue --check PASS 39 包。
+
+# 2026-12-22 — R4 病人衛教治理裁決(Claude)
+
+- 分支 claude/r4-patient-education-governance-20261222。新增 docs/PATIENT_EDUCATION_CONTRACT.md、scripts/patient-education-contract.js 與測試;D41 PROPOSED。
+- 正式資料、js、病例 0 筆變動。Production Authorization = NOT_GRANTED。
+- Rev 2 派工(C-R4-01~05):R4 併回 package08;Ting「授權並併進 main」:研究與 staging 解除暫停,正式上線繼續暫停。補 8 語言、Mode B、集合登記條件、Codex 交接。
+- 新卡提案 2 張(cond.rhabdomyolysis、sym.myalgia)在 data/staging/package08/r4_cards/,待核准 2、擋下 0。
+- 修 bug:knowledge-ingest 把症狀卡的 taxonomy_ids 當成症狀卡 id 查,任何新症狀卡都會被誤擋。
+- test-patient-education-contract「PASS — 86 條」;test-knowledge-ingest 30 passed。P08 Rev 7 自帶測試重跑「Total assertion errors: 0」;另外餵 10 種壞輸入,四類沒處理好,寫進 Rev 8 退件。
+- 逐項裁決在 docs/ANTIGRAVITY_HANDOFF.md 的 R4 節。
+- P09/P10/P11 架構審查:三包皆 partial;P10 留空的 13 個 id 對照補齊(13/13 指到現行卡)。
+
+# 2026-12-22 — Codex · 藥櫃搜尋與補登用量
+
+- 分支 codex/inventory-usage-release，基準 e0379699。只改藥櫃 UI 與交接。
+- 虛構品項篩掉後舊操作 1 → 0。補登 12/11 改用途後仍為 12/11，乙方 200 → 195 g，甲方 180 → 180 g。
+- validate-herb-inventory 130 PASS，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
+- build-data、build-site 與 validate-content-junk exit 0。既有方劑參考量提醒保留。正式庫存寫入 0。
+- 發布後用虛構帳本回讀，操作與驗證見 [團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-22-藥櫃搜尋與補登用量codex)。
+
 # 2026-12-21 — P12 標的原子化、考綱標記第二期、學習層編輯往返、審核佇列重建(Claude)
 
 Ting 工作單「大型整合續工」;P12 甲方案由她核准(架構核准不等於醫學內容核准)。正式庫醫學內容 0 筆變動。現況與接手看 `docs/AI_TEAM_HANDOFF.md`。

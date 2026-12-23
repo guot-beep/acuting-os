@@ -9,15 +9,15 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-21 晚,對照 main `f975ea6a`,36 包,**擋下 0**)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-22 晚,對照 main `c9d4166d`,39 包,**退件 312 條**)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
 |---|---|---|---|
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
-| `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `373a32d4` | 待核准 43(Ting 40 · SOL/安全 25) | not_ready |
+| `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `373a32d4` | 待核准 35 · **退件 8**(Ting 32 · SOL/安全 19) | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | on_hold |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | not_ready(正式上線暫停) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -28,14 +28,14 @@
 | `package12_batch5` | `antigravity/p12-pharmacology-batch5-20261216` @ `def127bb` | 併入 `package12_atomic` | on_hold |
 | `package12_batch6` | `antigravity/p12-pharmacology-batch6-20261216` @ `6790070f` | 併入 `package12_atomic` | on_hold |
 | `package12_taxonomy_reconciliation` | `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | 併入 `package12_atomic` | on_hold |
-| `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `78c94ad9` | 待核准 326(Ting 0 · SOL/安全 51) | not_ready |
-| `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 待核准 232(Ting 27 · SOL/安全 0) | not_ready |
-| `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 待核准 226(Ting 11 · SOL/安全 0) | not_ready |
+| `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `78c94ad9` | 待核准 250 · **退件 76**(Ting 0 · SOL/安全 51) | not_ready |
+| `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 待核准 146 · **退件 86**(Ting 25 · SOL/安全 0) | not_ready |
+| `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 待核准 142 · **退件 84**(Ting 11 · SOL/安全 0) | not_ready |
 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `c52795b4` | 待核准 679(Ting 0 · SOL/安全 225) | not_ready |
 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `97df52b7` | 待核准 315(Ting 40 · SOL/安全 0) | not_ready |
 | `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 研究文件 | not_ready |
-| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | 待核准 115(Ting 63 · SOL/安全 90) | not_ready |
-| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 待核准 133(Ting 63 · SOL/安全 101) | not_ready |
+| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | 待核准 110 · **退件 5**(Ting 58 · SOL/安全 85) | not_ready |
+| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 待核准 132 · **退件 1**(Ting 62 · SOL/安全 100) | not_ready |
 | `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 待核准 110(Ting 57 · SOL/安全 80) | not_ready |
 | `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 待核准 130(Ting 96 · SOL/安全 80) | not_ready |
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
@@ -48,8 +48,85 @@
 | `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `41a64615` | 待核准 89(Ting 64 · SOL/安全 0) | not_ready |
 | `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `d63d1b6d` | 待核准 93(Ting 68 · SOL/安全 0) | not_ready |
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 0) | not_ready |
-| `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 2) | not_ready |
+| `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 46 · **退件 52**(Ting 20 · SOL/安全 2) | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
+
+### ✅ R4 個人化衛教(`SOL-ANTI-20261221-R4`)— Ting 2026-12-22 授權,**研究與 staging 可開工**
+
+R4 是 `package08` 的子包,不開新包。**Production Authorization = NOT_GRANTED**。
+Ting 原話:「授權並併進 main」。她回答的問題是:解除 P08「研究與 staging」的暫停(正式上線繼續暫停),並把這條 R4 分支併進 main。
+**只解除研究與 staging;P08 的正式上線繼續暫停。** 這句不是醫學核准,也不是 D41 核准。
+
+**P08 為什麼暫停(2026-12-22 核對)**
+
+| 原因 | 現況 |
+|---|---|
+| 沒有正式集合與畫面、三個資料契約沒定 | 契約已定(下方規格),集合位置預留;畫面未做 |
+| DEC_05 紅旗格式不完整怎麼處理 | 架構已裁,四個洞要 Rev 8 補;臨床內容待 SOL |
+| SOL 未驗收 Rev 7 | **仍未結** |
+
+前兩項不再擋研究與 staging;第三項只擋正式上線。
+規格正本:[`docs/PATIENT_EDUCATION_CONTRACT.md`](PATIENT_EDUCATION_CONTRACT.md)。blueprint 本機有兩版,GAP 編號不同;下表用內容對。
+
+| 裁決 | 對應(舊版 / Rev2) | 結果 |
+|---|---|---|
+| DEC_05 | — | **有條件通過**:四個洞要補(契約 §3),SOL 仍須確認臨床內容 |
+| DOMS、橫紋肌溶解、肌痛的 id | GAP_01 / GAP_01 | 查過 511 筆病症、154 筆症狀,三者都沒有同義卡。`cond.rhabdomyolysis`、`sym.myalgia` 的新卡提案已由 Claude 寫好(`data/staging/package08/r4_cards/`),待審;**不建 `cond.doms`**(不是疾病)。纖維肌痛症、風濕性多肌痛症、`sym.muscle_cramp` 都不是同義 |
+| `edu.*` 集合 | — / GAP_02 | 位置預留,第一批內容核准時才登記;先用契約自檢 |
+| 派工登記 | — / GAP_03 | 本節即登記,2026-12-22 生效 |
+| 功能、語言、飲食欄位 | GAP_02 / GAP_04 | 最小格式已定(契約 §4),資料層還沒做 |
+| 8 個 safety token | GAP_03 / GAP_05 | 收 4(其中 1 個改名)、退 4(契約 §4) |
+| 病人輸出 / 外部 prompt 過濾 | GAP_04 / GAP_06 | 改用允許清單;Mode A 無字插圖為預設,Mode B 受控、預設關(契約 §6) |
+| 併入 P08 或另開包 | — / GAP_08 | **併入 P08**,放 `data/staging/package08/r4/`;P08 的 4 個額外主題保留 |
+
+**派工單**
+- **允許的檔案**:`data/staging/package08/**`,在原分支 `antigravity/p08-patient-education-research-20261216`(先併入最新 main)。`r4_cards/` 除外。
+- **禁止**:其他一切,包括 `data/**` 正式檔、`js/**`、`scripts/**`、`docs/**`、病例。
+- **範圍(1)P08 Rev 8**:補契約 §3 四個洞,各加測試。
+- **範圍(2)R4 模組 15 個**:`edu.` + `neck_shoulder_pain` `frozen_shoulder` `rotator_cuff` `low_back_pain` `sciatica` `headache_migraine` `insomnia` `stress_anxiety` `dyspepsia` `constipation` `dysmenorrhea` `heavy_menstrual_bleeding` `menopause` `fatigue` `post_exercise_soreness`。
+- **範圍(3)語言**:6 個延伸語言照契約 §2 的 `translations` 交,只能是 AI 草稿。
+- 第 15 題 `trigger_refs` 用 `sym.myalgia`。新卡落庫前會被擋,這是預期的。
+- **驗證**:`node scripts/patient-education-contract.js check <檔>`。
+- **交件標準**:14/15 PASS(第 15 題只剩查無 id),來源逐條可開。
+
+**現有草稿要改的**(用本機 Rev2 產生檔實測,0/15 符合):禁忌 28/28 條只有英文;就醫條件 15/15 個模組只有英文;
+action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷和穴位按壓寫在一起;8 個指引來源只有自訂代號,要換成可查的 PMID、DOI 或網址。
+
+### 🔁 退件(2026-12-22 晚,Claude 重審)— 照這張修,修完交同一個分支
+
+每包的完整原因在 `data/ingest/review_queue.json` 的 `blockers`。引擎新增兩種擋法:`shape_mismatch`(形狀跟正式庫不同,畫面讀不到)、
+`value_not_in_vocabulary`(自創等級)。**交件前先併最新 main 再跑 `check`,退件數要是 0。**
+
+| 包 | 退件 | 要改什麼 |
+|---|---|---|
+| `package13` | 76 | 風險因子改成物件 `{factor, direction, modifiable, source}`;`direction` 只能是 `increases` / `decreases`,`modifiable` 是 true / false。針灸範圍改成物件 `{can_treat, precautions, co_management, evidence, source}` |
+| `package13_batch2` / `batch3` | 86 / 84 | 風險因子同上;`evidence` 只能用 `guideline` `label_derived` `course` `clinical_judgment` `unknown`,原本的「證據有限」「不適用」寫進 `note` |
+| `package18_batch6` | 52 | 問診面向的 `angle` → `dimension`、`question` → `why`。PMID 37252751 → 37252752;32698780 是乳癌篩檢,換成 AUA/SUFU 血尿指引的正確 PMID(自己查證) |
+| `package07` / `package17` / `package17_batch2` | 8 / 5 / 1 | 甘草、丹參、LU1 已由 SOL 安全更正上線,從 patch 拿掉 |
+| `package17_batch3` | — | BL40 英文刺深(1.0–1.5 寸,中文 0.5–1 寸)跟新增的警告打架,要用 `correct` 一起交。CV16 由 Claude 另案處理 |
+| `package07_batch2` | — | 轉契約格式;PMID 15238367 是西洋參,不能掛人參 |
+| `package15_16` | — | 轉契約格式,不開新欄位:併入現有 `cautions` / `contraindications` / `pharmaceutical_latin`;劑量單獨交並附出處;方劑禁忌要教材頁碼。蠲痹湯先不交,等 Ting 裁定版本 |
+| `package18_19` | — | 只轉理學檢查 15 項(`add_record`):`indications_*` → `screens_for_*`、`if_positive_referral_guidance_*` → `if_positive`、`sources` → `field_sources`;檢驗與影像先留著 |
+
+### P09 / P10 / P11 架構審查(2026-12-22)
+
+三包都是 partial,原因與下一步在 `data/ingest/review_queue.json`。P10 留空的 13 個退役或寫錯的 id,正確對照如下(都是現行卡):
+
+| P06 / P10 用的 id | 改用 |
+|---|---|
+| `formula.du_qi_wan_import_stub` | `formula.du_qi_wan` |
+| `formula.fu_yuan_huo_xue_tang_import_stub` | `formula.fu_yuan_huo_xue_tang` |
+| `formula.ling_jiao_gou_teng_yin` | `formula.ling_jiao_gou_teng_tang` |
+| `herb.han_lian_cao` | `herb.mo_han_lian` |
+| `exam.ankle_anterior_drawer` | `exam.anterior_drawer_ankle` |
+| `exam.mortons_test` | `exam.morton_test` |
+| `exam.slr` | `exam.straight_leg_raise` |
+| `exam.tinels_sign_elbow` | `exam.tinel_elbow` |
+| `exam.valgus_stress_test` | `exam.valgus_stress_knee`(P06 原文標 MCL) |
+| `exam.varus_stress_test` | `exam.varus_stress_knee`(P06 原文標 LCL) |
+| `pattern.insomnia_heart_kidney_disharmony` | `pattern.heart_kidney_not_communicating` |
+| `pattern.liver_fire_flaring` | `pattern.liver_fire` |
+| `pattern.liver_wind_stirring` | `pattern.liver_wind` |
 
 ### 開工授權(2026-12-21,登記到這裡就可以動工,不用再等)
 
