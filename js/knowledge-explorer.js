@@ -150,6 +150,18 @@
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
     return dialog.showModal();
   }
+  function openDiagnosis(type,id) {
+    root.addEventListener("hashchange",()=>{
+      if (location.hash !== "#ws/condition") return;
+      const f=document.getElementById("conditionFilter");
+      f.value=id;
+      document.querySelector('[data-dx-type="'+(type==="condition"?"cond":"tdis")+'"]').click();
+      const target=document.querySelector('[data-record-id="'+CSS.escape(id)+'"]');
+      target?.closest("details")?.setAttribute("open","");
+      requestAnimationFrame(()=>target?.scrollIntoView({block:"start"}));
+    },{once:true});
+    location.hash="ws/condition";
+  }
   let index;
   function mount({K,kind,host,input,render,esc,english,search}) {
     const model = catalog(K,kind);
@@ -363,15 +375,7 @@
       }
       if(type===kind) return choose(id);
       if(type!=="condition" && type!=="tdis")return navigate(type,id);
-      root.addEventListener("hashchange",()=>{
-          const f=document.getElementById("conditionFilter");
-          f.value=id;
-          document.querySelector('[data-dx-type="'+(type==="condition"?"cond":"tdis")+'"]').click();
-          const target=document.querySelector('[data-record-id="'+CSS.escape(id)+'"]');
-          target?.closest("details")?.setAttribute("open","");
-          requestAnimationFrame(()=>target?.scrollIntoView({block:"start"}));
-      },{once:true});
-      location.hash="ws/condition";
+      openDiagnosis(type,id);
     }
     function choose(id){
       if(!rows.some(r=>r.id===id))return;
@@ -429,5 +433,5 @@
     input.addEventListener("knowledge-select",e=>{input.value="";group=null;choose(e.detail);});
     return ()=>show();
   }
-  root.AcuTingExplorer={mount,catalog,graph,navigate,referenceDialog};
+  root.AcuTingExplorer={mount,catalog,graph,navigate,referenceDialog,openDiagnosis};
 })(globalThis);

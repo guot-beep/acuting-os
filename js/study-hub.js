@@ -21,7 +21,8 @@
     shoulder: ["肩", "Shoulder"], elbow: ["肘", "Elbow"], wrist_hand: ["手腕與手", "Wrist & hand"],
     hip_sacroiliac: ["髖與薦髂", "Hip & sacroiliac"]
   };
-  let exams, pool, round;
+  let exams, pool, round, outline;
+  let node = "ACPL Appendix A", filter = "";
   let view = "overview", region = "", query = "";
   const missed = new Set(), seen = new Set();
   const lab = r => r.curriculum_refs?.find(ref => /^swcs2_lab#\d+$/.test(ref));
@@ -44,6 +45,69 @@
     const ratio = coverage ? `${coverage.matched}/${coverage.entries} ${text("條目","entries")} · ` : "";
     return link(kind, zh, en, `${ratio}${count} ${text("張卡","cards")}`);
   }
+  // Only the reviewed appendix index supplies exam membership. Group multiple
+  // examples under the original heading and keep partial mappings visible.
+  function indexOutline() {
+    const tags = K.boardTags;
+    const groups = new Map();
+    const rows = new Map([...(K.conditionCanon?.records || []), ...(K.supplementRecords?.records || []),
+      ...(globalThis.ACUTING_APP_DATA?.extraPoints || [])].map(r => [r.id,r]));
+    function group(key, entry) {
+      if (!groups.has(key)) groups.set(key,new Map());
+      const entries = groups.get(key);
+      if (!entries.has(entry)) entries.set(entry,{entry, links:[]});
+      return entries.get(entry);
+    }
+    for (const r of tags.records || []) {
+      for (const t of r.tags || []) {
+        if (!["ACPL","BIO"].includes(t.exam) || t.basis !== "appendix_listed" ||
+            !t.node?.startsWith(t.exam+" Appendix ") || !t.entry) continue;
+        const card = rows.get(r.id);
+        const g = group(t.node,t.entry);
+        if (!card || card.review_status === "deprecated") { g.missing = true; continue; }
+        g.links.push({card,example:t.example_of});
+      }
+    }
+    for (const item of tags.unmatched || []) {
+      if (!["ACPL","BIO"].includes(item.exam)) continue;
+      const g = group(item.node,item.entry);
+      g.missing = item.heading_unmatched;
+      g.examples = item.examples_unmatched;
+    }
+    for (const entry of tags.category_only?.["BIO Appendix B"] || []) group("BIO Appendix B",entry);
+    return groups;
+  }
+  function boardResults() {
+    const categories = node === "BIO Appendix B";
+    const groups = [...outline.get(node).values()].filter(g => [g.entry,...g.links.flatMap(({card,example}) =>
+      [example,card.name_zh,card.name_en,card.nameZh,card.nameEn,card.pinyin,card.code])]
+      .some(value => value?.toLowerCase().includes(filter.trim().toLowerCase())));
+    return `<p role="status">${groups.length} / ${outline.get(node).size} · ${categories ?
+      text("僅列藥物分類，未指定個別藥物","Categories only, no individual drugs") :
+      text("附錄節選，範圍不限於此","Illustrative, not exhaustive")}</p>` +
+      groups.map(g => `<div class="study-entry"><strong lang="en">${esc(g.entry)}</strong>
+        ${g.links.map(({card,example}) => {
+          const label = (example ? esc(text("括號舉例","Example"))+" · "+esc(example)+" — " : "") +
+            pair(card.name_zh || card.nameZh,card.name_en || card.nameEn);
+          if (card.id.startsWith("ex.")) return `<a href="#point/${encodeURIComponent(card.code)}">${label} →</a>`;
+          if (card.id.startsWith("cond.")) return `<button data-cond="${esc(card.id)}">${label} →</button>`;
+          // Supplements have no standalone reader. Show the mapped name without a dead link.
+          return `<p>${label}</p>`;
+        }).join("")}
+        ${g.missing ? `<p>${text("條目尚未配對","Heading not mapped")}</p>` : ""}
+        ${g.examples?.length ? `<p>${text("未配對舉例","Unmapped examples")} · ${esc(g.examples.join(", "))}</p>` : ""}
+      </div>`).join("");
+  }
+  function boardStudy() {
+    if (!outline) outline = indexOutline();
+    if (!outline.has(node)) node = outline.keys().next().value;
+    if (!node) return text("尚無附錄資料","No appendix data");
+    return `<div class="study-search"><select id="studyAppendix" aria-label="NCBAHM">
+      ${[...outline.keys()].sort().map(k => `<option${node===k?" selected":""}>${esc(k)}</option>`).join("")}</select>
+      <input id="studyTerm" type="search" aria-label="${text("搜尋附錄","Search appendix")}"
+      placeholder="${text("搜尋附錄、卡名","Search appendix or card")}" value="${esc(filter)}"></div>
+      <div id="studyEntries">${boardResults()}</div>`;
+  }
   function overview() {
     const gap = K.boardTags?.unmatched?.filter(item => item.exam === "CH" && item.node === "CH Appendix C");
     return `<div class="study-columns">
@@ -57,16 +121,17 @@
         ${link("#ws/preshift","今日診前單","Pre-shift")}
       </div>
       <div class="study-list">
-        <h3>${pair("國考附錄","NCBAHM · CH 2026")}</h3>
-        ${appendix("herb","A","中藥","Appendix A · Herbs")}
-        ${appendix("formula","C","方劑","Appendix C · Formulas")}
+        <h3>${pair("國考附錄","NCBAHM 2026")}</h3>
+        ${appendix("herb","A","中藥","Herbs · CH Appendix A")}
+        ${appendix("formula","C","方劑","Formulas · CH Appendix C")}
         ${gap?.length ? `<details><summary>${text("附錄 C 未連到卡片","Unlinked Appendix C entries")} (${gap.length})</summary>${gap.map(item=>`<p>${esc(item.entry)}</p>`).join("")}</details>` : ""}
+        ${K.boardTags?.coverage?.["ACPL Appendix A"] ? link("outline","針灸與生醫","ACPL · BIO") : ""}
         <h3>${pair("校內課程與考試","Coursework & exams")}</h3>
         ${link(board,"入診考與國考","Clinic Entry Exam · Board Exam", "Board Prep")}
         <p>${text("在 Board Prep 選入診考練中醫基礎，或選國考看進度與弱項。","In Board Prep, choose Clinic Entry Exam for foundations or Board Exam for progress and weak topics.")}</p>
         <div class="study-courses">
           ${link(board+"#swcs1","西醫臨床一","SWCS 1")}
-          ${link(board+"#swcs2-final","二・期末","SWCS 2 Final")}
+          ${link(board+"#swcs2-final","西醫二期末","SWCS 2 Final")}
           ${link(board+"#swcs3","西醫臨床三","SWCS 3")}
         </div>
       </div>
@@ -112,13 +177,15 @@
     return `<div class="study-quiz">
       <p>${round.index+1} / ${total}　·　${text("哪張檢查卡記載了這項陽性發現？","Which test card lists this positive finding?")}</p>
       <h3>${pair(row.positive_finding_zh,row.positive_finding_en)}</h3>
-      <div class="study-options">${options.map(r =>
-        `<button data-answer="${esc(r.id)}"${answer ? ' disabled aria-pressed="' + (answer === r.id) + '"' : ''}>${name(r)}</button>`).join("")}</div>
-      ${answer ? `<div role="status"><strong>${answer === row.id ? text("答對","Correct") : text("再練一次","Review this")} · ${name(row)}</strong>
+      ${answer ? `<div role="status" tabindex="-1">
+        ${answer === row.id ? "" : `<p>${text("你的選擇","Your choice")} · ${name(options.find(r => r.id === answer))}</p>`}
+        <strong>${answer === row.id ? text("答對","Correct") : text("原卡答案","Card answer")} · ${name(row)}</strong>
         ${row.cautions_zh || row.cautions_en ? `<p class="kv-alert">${pair(row.cautions_zh,row.cautions_en)}</p>` : ""}
         <p>${pair(row.limitations_zh,row.limitations_en)}</p></div>
         <button data-exam="${esc(row.id)}">${text("檢查原卡與來源","Card & sources")}</button>
-        <button data-go="next">${round.index+1===total ? text("看結果","Results") : text("下一題","Next")}</button>` : ""}
+        <button data-go="next">${round.index+1===total ? text("看結果","Results") : text("下一題","Next")}</button>` :
+        `<div class="study-options">${options.map(r =>
+          `<button data-answer="${esc(r.id)}">${name(r)}</button>`).join("")}</div>`}
     </div>`;
   }
   function render(focus = false) {
@@ -129,18 +196,23 @@
       <div><p class="eyebrow">SWCS 2　/　LAB</p><h3>${pair("理學檢查","Physical examination")}</h3>
       <p>${text("本頁已練","Practiced here")} ${seen.size} / ${pool.length}　·　${text("重整後清除","Resets on reload")}</p></div>
       <div class="study-actions">
-        ${ready ? `<button data-go="start">${resume ? text("繼續自測","Resume") : text("自測 5 題","5 questions")}</button>` : ""}
-        <button data-go="browse">${text("速查","Browse")} ${exams.length}</button>
+        ${ready && view !== "quiz" ? `<button data-go="start">${resume ? text("繼續自測","Resume") : text("自測 5 題","5 questions")}</button>` : ""}
+        ${view === "browse" ? "" : `<button data-go="browse">${text("速查","Browse")} ${exams.length}</button>`}
         ${missed.size && !resume ? `<button data-go="retry">${text("重練錯題","Retry")} ${missed.size}</button>` : ""}
       </div></div>
       ${view !== "overview" ? `<button data-go="overview">← ${text("學習總覽","Overview")}</button>` : ""}
-      <div class="study-view" tabindex="-1">${view==="overview" ? overview() : view==="browse" ? directory() : quiz()}</div>`;
-    if (focus) host.querySelector(".study-view").focus();
+      <div class="study-view" tabindex="-1">${({overview,browse:directory,quiz,outline:boardStudy})[view]()}</div>`;
+    if (focus) {
+      const target = host.querySelector('.study-quiz [role="status"]') || host.querySelector(".study-view");
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
+    }
   }
   host.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
-    const {exam, go, answer} = b.dataset;
+    const {exam, go, answer, cond} = b.dataset;
+    if (cond) return globalThis.AcuTingExplorer.openDiagnosis("condition",cond);
     if (exam) return api.openExam(exam);
     if (["pharm","herb","formula"].includes(go)) return api.openStudyList(go);
     if (answer) {
@@ -159,6 +231,14 @@
     render(true);
   });
   host.addEventListener("input", e => {
+    if (e.target.id === "studyAppendix" || e.target.id === "studyTerm") {
+      if (e.target.id === "studyAppendix") {
+        node = e.target.value;
+        filter = host.querySelector("#studyTerm").value = "";
+      } else filter = e.target.value;
+      host.querySelector("#studyEntries").innerHTML = boardResults();
+      return;
+    }
     if (e.target.id !== "studyQuery" && e.target.id !== "studyRegion") return;
     if (e.target.id === "studyQuery") query = e.target.value;
     else region = e.target.value;
