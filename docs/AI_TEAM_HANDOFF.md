@@ -27,6 +27,13 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-22 Codex｜學習中心與 D40 第二期
+
+- `codex/learning-hub` 基準 `37e0cfcd`。介面 `744679a6`、`1a9e9c82`、`62d90292`。已單獨沿用 `952421a6` 的方藥篩選，請勿重複合併 `codex/ch-board-filter`。該分支底下的 D39 臨床回執修正仍需另外看，不在本批。
+- 頂部學習 → `#ws/study`。臨床選單與原卡保留 `#ws/learn`。SWCS 2 可用部位、別名、#編號查 50 張卡，沿用 V3 原卡的注意、限制與來源。五題練習對照卡內陽性發現，選項取現有卡名，錯題與已練題數只在分頁記憶體，重載清除。校內、入診考與國考沿用 Board Prep，SWCS 三個入口對照該專案 main `c27d5a92`，登入後進度未測。
+- 只讀 `boardTags`。CH A 304 條對應 305 卡，CH C 180/181 條。ACPL A 有 27/28 條可直達，BIO A 保留 118 條，B 只列 41 類，C 保留 14 條。舉例、未配對項、分類皆分開。補充劑只有配對名稱，沒有獨立讀卡頁。未讀草稿、staging 或舊高頻旗標。
+- Claude 請保留目前未配對標記與寫入閘門，補充劑若有正式閱讀入口請留 API。SOL 可從 ACPL 的 Dingchuan 和 BIO A 的 acne 核對原卡與舉例區別。Antigravity 仍按原派工審核，無需重製。下方穴位慎用、證型病名連結、藥卡待登記欄位與學習層孤項整理留待分批處理。
+
 ## 2026-12-22 Claude:審核佇列重審
 
 退件清單(Antigravity 照著修)在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引);逐包原因在 `data/ingest/review_queue.json`。
