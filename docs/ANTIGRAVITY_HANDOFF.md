@@ -18,6 +18,7 @@
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `373a32d4` | 待核准 43(Ting 40 · SOL/安全 25) | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
 | `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | on_hold |
+| `package08_r4` | 尚未開分支,請用 `antigravity/p08-r4-patient-education-studio-20261222` | 用 `patient-education-contract.js check` 自檢 | not_ready |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -50,6 +51,34 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 0) | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 2) | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
+
+### ✅ R4 個人化衛教(`SOL-ANTI-20261221-R4`)— 登記 2026-12-22,可開工
+
+Ting 2026-12-22 轉來 SOL 派工單,要求登記。**Production Authorization = NOT_GRANTED**,LU1 P0 安全修正優先。
+規格正本:[`docs/PATIENT_EDUCATION_CONTRACT.md`](PATIENT_EDUCATION_CONTRACT.md)。blueprint 本機有兩版,GAP 編號不同;下表用內容對。
+
+| 裁決 | 對應(舊版 / Rev2) | 結果 |
+|---|---|---|
+| DEC_05 | — | **有條件通過**:四個洞要補(契約 §3),SOL 仍須確認臨床內容 |
+| DOMS、橫紋肌溶解、肌痛的 id | GAP_01 / GAP_01 | 查過 511 筆病症、154 筆症狀,三者都沒有同義卡。新建 `cond.rhabdomyolysis`、`sym.myalgia`;**不建 `cond.doms`**(不是疾病)。纖維肌痛症、風濕性多肌痛症、`sym.muscle_cramp` 都不是同義 |
+| `edu.*` 集合 | — / GAP_02 | 位置預留,第一批內容核准時才登記;先用契約自檢 |
+| 派工登記 | — / GAP_03 | 本節即登記 |
+| 功能、語言、飲食欄位 | GAP_02 / GAP_04 | 最小格式已定(契約 §4),資料層還沒做 |
+| 8 個 safety token | GAP_03 / GAP_05 | 收 4(其中 1 個改名)、退 4(契約 §4) |
+| 病人輸出 / 外部 prompt 過濾 | GAP_04 / GAP_06 | 改用允許清單,只做無字插圖(契約 §6) |
+| 併入 P08 或另開包 | — / GAP_08 | 另開 `package08_r4`,相依 P08 Rev 8;P08 的 4 個額外主題留在 P08 |
+
+**派工單**
+- **允許的檔案**:`data/staging/package08/**`(Rev 8,在原 P08 分支)、`data/staging/package08_r4/**`(新分支,從最新 main 開)。
+- **禁止**:其他一切,包括 `data/**` 正式檔、`js/**`、`scripts/**`、`docs/**`、病例。
+- **範圍(1)P08 Rev 8**:補契約 §3 四個洞,各加測試。
+- **範圍(2)R4 模組 15 個**:`edu.` + `neck_shoulder_pain` `frozen_shoulder` `rotator_cuff` `low_back_pain` `sciatica` `headache_migraine` `insomnia` `stress_anxiety` `dyspepsia` `constipation` `dysmenorrhea` `heavy_menstrual_bleeding` `menopause` `fatigue` `post_exercise_soreness`。
+- **範圍(3)兩張新卡**:`cond.rhabdomyolysis`、`sym.myalgia`,用 `acuting-knowledge-patch-v1` 的 `add_record`。落庫前,第 15 題的 `trigger_refs` 會被擋,這是預期的。
+- **驗證**:`node scripts/patient-education-contract.js check <檔>`;兩張新卡用 `node scripts/knowledge-ingest.js check <patch>`。
+- **交件標準**:14/15 PASS(第 15 題只剩查無 id),新卡 blocked 0,來源逐條可開。
+
+**現有草稿要改的**(用本機 Rev2 產生檔實測,0/15 符合):禁忌 28/28 條只有英文;就醫條件 15/15 個模組只有英文;
+action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷和穴位按壓寫在一起;8 個指引來源只有自訂代號,要換成可查的 PMID、DOI 或網址。
 
 ### 開工授權(2026-12-21,登記到這裡就可以動工,不用再等)
 

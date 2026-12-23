@@ -1394,3 +1394,13 @@ Context: 量到的現況(2026-12-16 main)——同一件事「這筆在不在 NC
   P06 Track A 的 domain 對照改存 `data/exams/board_topic_map.json`(300 列,全部 draft;3 個退役證型 id 已改指正名、28 個過期 exam id 用課程編號對回);
   只有 `approved` 且寫了 `approved_by` 的列會變成 `topic_mapped` 標記。
 - **Reconsider only if**:考綱改版(換副本、重跑產生器、`outline_version` 換新);或需要逐卡人工覆寫考綱標記(那時才加一個手寫的覆寫檔,仍不寫進卡片)。
+
+## D41 — 病人衛教(P08 / R4):掛在 AVS v3 上,不另建系統;一本臨床狀態帳 · PROPOSED(Claude 設計 2026-12-22;待 Ting 核准)
+
+全文:`docs/PATIENT_EDUCATION_CONTRACT.md`;可執行版 `scripts/patient-education-contract.js`。Production Authorization = NOT_GRANTED。
+
+1. 衛教選擇存在 `soap.avsSnapshots[]`,追蹤用下一次 SOAP 的既有欄位;不新開病例或選擇紀錄表。
+2. 疾病用既有 `cond.*`,功能限制放 `functionalStatus`,只有當下安全狀態與醫囑才是 `safety.*`。八個提案收 4、退 4。
+3. 臨床狀態一本帳 `case.clinicalStates[]`,append-only;「有」要有確認人與理由才能解除;不知道一律擋。
+4. DOMS 不是疾病,不建 `cond.doms`;新卡只有 `cond.rhabdomyolysis` 與 `sym.myalgia`,走一般 `add_record` 審核。
+5. 外部 AI 只畫沒有字的插圖,prompt 用允許清單,收不到病例資料。

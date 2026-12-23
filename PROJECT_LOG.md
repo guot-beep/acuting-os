@@ -1,3 +1,10 @@
+# 2026-12-22 — R4 病人衛教治理裁決(Claude)
+
+- 分支 claude/r4-patient-education-governance-20261222。新增 docs/PATIENT_EDUCATION_CONTRACT.md、scripts/patient-education-contract.js 與測試;D41 PROPOSED。
+- 正式資料、js、病例 0 筆變動。Production Authorization = NOT_GRANTED。
+- test-patient-education-contract「PASS — 64 條」。P08 Rev 7 自帶測試重跑「Total assertion errors: 0」;另外餵 10 種壞輸入,四類沒處理好,寫進 Rev 8 退件。
+- 逐項裁決在 docs/ANTIGRAVITY_HANDOFF.md 的 R4 節。
+
 # 2026-12-22 — Codex · 藥櫃搜尋與補登用量
 
 - 分支 codex/inventory-usage-release，基準 e0379699。只改藥櫃 UI 與交接。

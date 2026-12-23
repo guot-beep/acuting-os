@@ -136,9 +136,9 @@
       "architecture_review": "partial",
       "integration_readiness": "on_hold",
       "blockers": [
-        "patient_education 沒有正式集合與畫面,三個資料契約要先定",
-        "紅旗規格格式不完整時的處理(A4 DEC_05)要 SOL + Claude",
-        "SOL 未驗收 Rev7;驗收前不開放自動選取"
+        "DEC_05 有條件通過(2026-12-22):Rev 8 要補四個洞,見 docs/PATIENT_EDUCATION_CONTRACT.md §3",
+        "SOL 未驗收;驗收前不開放自動選取",
+        "patient_education 正式集合等第一批內容核准才登記"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08",
@@ -150,6 +150,25 @@
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
       },
       "architecture_review_note": "39 個合成情境重跑 0 個斷言錯誤;畫面端未測(沒有畫面)。"
+    },
+    {
+      "package_id": "package08_r4",
+      "branch": "antigravity/p08-r4-patient-education-studio-20261222",
+      "scope": "R4 個人化衛教:15 個模組 + cond.rhabdomyolysis、sym.myalgia 兩張新卡(SOL-ANTI-20261221-R4)",
+      "record_count": "15 模組 + 2 新卡(未交件)",
+      "source_verification": "pending",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "partial",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "分支尚未建立(2026-12-22 登記)",
+        "相依 P08 Rev 8",
+        "D41 待 Ting 核准;Production Authorization = NOT_GRANTED"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/package08_r4",
+      "architecture_review_note": "本機 Rev2 草稿用契約檢查 0/15 符合,退件清單在派工單。"
     },
     {
       "package_id": "package09",
@@ -1208,7 +1227,7 @@
       "architecture_review": "partial",
       "integration_readiness": "on_hold",
       "blockers": [
-        "DEC_05(P08 紅旗規格)要 SOL",
+        "DEC_05 架構有條件通過(2026-12-22),SOL 待確認臨床內容",
         "DEC_07(穴位慎用中英混排)是畫面問題 → Codex",
         "DEC_08 派工已登記;SI19、TE6 錯字等下一批一起修"
       ],
