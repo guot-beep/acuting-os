@@ -110,7 +110,12 @@
       return true;
     }).sort((a, b) => { const dos = (x) => (Number.isFinite(x.s.dos) ? x.s.dos : 1e12);   // Infinity − Infinity 是 NaN,排序會亂
       return (b.s.low - a.s.low) || (dos(a) - dos(b)) || a.p.nameZh.localeCompare(b.p.nameZh); });
-    const sel = selected && product(selected);
+    // 只有仍在篩選結果中的品項才能顯示批次操作。清除篩選後也不復活舊選取。
+    const sel = selected && rows.find(({ p }) => p.id === selected)?.p;
+    if (selected && !sel) {
+      selected = "";
+      editingProduct = "";
+    }
     return `<div class="hi-two">
       <section class="hi-panel">
         <div class="hi-toolbar">
@@ -134,7 +139,7 @@
           : `<div class="hi-empty"><b>藥櫃還是空的</b><p>先到「入庫」建立第一個品項並入一批;之後用量、開方、補貨提醒都會從這裡算。</p><button type="button" class="hi-primary" data-hi-go="receive">去入庫</button></div>`}
         <p class="hi-hint">補貨點 = 日均用量 × (補貨要多久 ${inv.settings.leadDays} 天 + 安全天數 ${inv.settings.safetyDays} 天);★ 常用的低於 ${inv.settings.frequentMinG} g 另外提醒。</p>
       </section>
-      <aside class="hi-panel">${sel ? detailHtml(sel) : `<h3>藥品細節</h3><p class="hi-hint">點左邊任一列:每一批的批號、效期、開封日、還剩多少、每克成本,以及下一瓶該開哪一批(先到期先用)。</p>`}</aside>
+      <aside class="hi-panel">${sel ? detailHtml(sel) : `<h3>藥品細節</h3><p class="hi-hint">選擇清單中的藥品，查看批次或記用量。</p>`}</aside>
     </div>`;
   }
   function detailHtml(p) {
@@ -206,23 +211,32 @@
   }
 
   // ── 記用量 ──
-  const useDraft = { pid: "", grams: "", purpose: "自用", note: "", date: "" };
-  function useHtml() {
-    const p = useDraft.pid && product(useDraft.pid);
-    const s = p ? H.stats(inv, p, today()) : null;
-    const recent = inv.txns.filter((x) => x.type === "use").slice(-10).reverse();
-    const nextExpired = s && s.next && H.isExpired(s.next, today());
+  const useDraft = { pid: "", grams: "", purpose: "自用", note: "", date: null };
+  function selectUseProduct(pid) {
+    if (pid !== useDraft.pid) Object.assign(useDraft, { pid, grams: "", note: "", date: null });
+  }
+  function usageLotHint(p, onDate) {
+    if (!H.isISODate(onDate)) return '<div class="hi-msg is-err" role="status">請填寫用量日期</div>';
+    const s = p ? H.stats(inv, p, onDate) : null;
+    const nextExpired = s && s.next && H.isExpired(s.next, onDate);
     const expiredG = s ? Math.round((s.stock - s.usable) * 10) / 10 : 0;
+    return s ? `<div class="hi-hint">庫存 ${fmtG(s.stock)} · 會先扣 ${s.next ? `批號 ${esc(s.next.lotNo || "—")}(${s.next.openedDate ? "已開封" : "未開封,這次記為開封"},效期 ${esc(s.next.expiry)})` : "—"}</div>
+          ${nextExpired ? `<div class="hi-msg is-err" role="status">沒過期的已經用完,剩下的 ${fmtG(expiredG)} 都是已過期的批次。真的用了才記;不用的話到庫存頁把那批報廢。</div>`
+            : expiredG > 0 ? `<div class="hi-hint"><b class="hi-warn-text">另有 ${fmtG(expiredG)} 已過期</b>,排在最後才扣;不用的話到庫存頁報廢。</div>` : ""}` : "";
+  }
+  function useHtml() {
+    const p = inv.products.find((x) => x.id === useDraft.pid && !x.archived);
+    if (!p) selectUseProduct("");
+    const onDate = useDraft.date ?? today();
+    const recent = inv.txns.filter((x) => x.type === "use").slice(-10).reverse();
     return `<div class="hi-two">
       <section class="hi-panel">
         <h3>記一筆用量</h3>
         <label class="hi-f"><span>藥品</span><select id="hiUsePid"><option value="">選一個…</option>${inv.products.filter((x) => !x.archived).map((x) => `<option value="${attr(x.id)}" ${x.id === useDraft.pid ? "selected" : ""}>${esc(x.nameZh)} · ${esc(x.brand)}</option>`).join("")}</select></label>
-        ${s ? `<div class="hi-hint">庫存 ${fmtG(s.stock)} · 會先扣 ${s.next ? `批號 ${esc(s.next.lotNo || "—")}(${s.next.openedDate ? "已開封" : "未開封,這次記為開封"},效期 ${esc(s.next.expiry)})` : "—"}</div>
-          ${nextExpired ? `<div class="hi-msg is-err" role="status">沒過期的已經用完,剩下的 ${fmtG(expiredG)} 都是已過期的批次。真的用了才記;不用的話到庫存頁把那批報廢。</div>`
-            : expiredG > 0 ? `<div class="hi-hint"><b class="hi-warn-text">另有 ${fmtG(expiredG)} 已過期</b>,排在最後才扣;不用的話到庫存頁報廢。</div>` : ""}` : ""}
+        <div id="hiUseLotHint">${usageLotHint(p, onDate)}</div>
         <div class="hi-grid2">
           <label class="hi-f"><span>用了幾克</span><input id="hiUseG" type="number" inputmode="decimal" min="0.5" step="0.5" value="${attr(useDraft.grams)}" placeholder="例:6"></label>
-          <label class="hi-f"><span>日期</span><input id="hiUseDate" type="date" value="${attr(useDraft.date || today())}"></label>
+          <label class="hi-f"><span>日期</span><input id="hiUseDate" type="date" required value="${attr(onDate)}"></label>
         </div>
         <div class="hi-chips" role="group" aria-label="給誰用">${H.PURPOSES.filter((x) => x !== "自家病人").map((x) => `<button type="button" data-hi-purpose="${attr(x)}" aria-pressed="${useDraft.purpose === x}">${x}</button>`).join("")}</div>
         <label class="hi-f"><span>備註(選填)</span><input id="hiUseNote" value="${attr(useDraft.note)}"></label>
@@ -650,7 +664,7 @@
       r.addEventListener("click", pick);
       r.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
     });
-    el.querySelectorAll("[data-hi-quick-use]").forEach((b) => b.addEventListener("click", () => { useDraft.pid = b.dataset.hiQuickUse; tab = "use"; render(); }));
+    el.querySelectorAll("[data-hi-quick-use]").forEach((b) => b.addEventListener("click", () => { selectUseProduct(b.dataset.hiQuickUse); tab = "use"; render(); }));
     el.querySelectorAll("[data-hi-quick-recv]").forEach((b) => b.addEventListener("click", () => { recvDraft.pid = b.dataset.hiQuickRecv; tab = "receive"; render(); }));
     el.querySelectorAll("[data-hi-frequent]").forEach((b) => b.addEventListener("click", () => {
       const next = JSON.parse(JSON.stringify(inv)); const p = next.products.find((x) => x.id === b.dataset.hiFrequent); p.frequent = !p.frequent;
@@ -753,16 +767,35 @@
       });
     }));
     // 記用量
-    el.querySelector("#hiUsePid")?.addEventListener("change", (e) => { useDraft.pid = e.target.value; render(); });
-    el.querySelectorAll("[data-hi-purpose]").forEach((b) => b.addEventListener("click", () => { useDraft.purpose = b.dataset.hiPurpose; useDraft.grams = val(el, "hiUseG"); useDraft.note = val(el, "hiUseNote"); render(); }));
+    el.querySelector("#hiUsePid")?.addEventListener("change", (e) => { selectUseProduct(e.target.value); render(); });
+    const purposeButtons = el.querySelectorAll("[data-hi-purpose]");
+    purposeButtons.forEach((b) => b.addEventListener("click", () => {
+      useDraft.purpose = b.dataset.hiPurpose;
+      purposeButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === b)));
+    }));
+    for (const [id, key] of [["hiUseG", "grams"], ["hiUseNote", "note"]]) {
+      el.querySelector("#" + id)?.addEventListener("input", (e) => { useDraft[key] = e.target.value; });
+    }
+    el.querySelector("#hiUseDate")?.addEventListener("input", () => {
+      useDraft.date = val(el, "hiUseDate");
+      el.querySelector("#hiUseLotHint").innerHTML = usageLotHint(product(useDraft.pid), useDraft.date);
+    });
     el.querySelector("#hiUseSave")?.addEventListener("click", () => {
       Object.assign(useDraft, { grams: val(el, "hiUseG"), date: val(el, "hiUseDate"), note: val(el, "hiUseNote") });
-      if (!useDraft.pid) { msg = { text: "先選藥品", ok: false }; return render(); }
+      const p = product(useDraft.pid);
+      if (!p || p.archived || val(el, "hiUsePid") !== p.id) {
+        msg = { text: "請重新選擇藥品", ok: false };
+        return render();
+      }
+      if (!H.isISODate(useDraft.date)) {
+        el.querySelector("#hiUseLotHint").innerHTML = usageLotHint(p, useDraft.date);
+        el.querySelector("#hiUseDate").focus();
+        return;
+      }
       try {
-        const p = product(useDraft.pid);
-        if (commit(H.use(inv, useDraft.pid, Number(useDraft.grams), useDraft.date || today(), useDraft.purpose, useDraft.note, newId), "")) {
+        if (commit(H.use(inv, useDraft.pid, Number(useDraft.grams), useDraft.date, useDraft.purpose, useDraft.note, newId), "")) {
           msg = { text: `已扣 ${useDraft.grams} g ${p.nameZh},剩 ${fmtG(H.stats(inv, product(useDraft.pid), today()).stock)}`, ok: true };
-          useDraft.grams = ""; useDraft.note = "";
+          useDraft.grams = ""; useDraft.note = ""; useDraft.date = null;
         }
       } catch (e) { msg = { text: e.message, ok: false }; }
       render();

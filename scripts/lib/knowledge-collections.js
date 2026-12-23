@@ -36,7 +36,7 @@ const COLLECTIONS = {
  * 臨床安全欄位:命中 = 高風險,要 SOL 與臨床安全兩個核准才能落庫。
  * 寧可多抓:誤判成高風險的代價是多等一個核准,漏抓的代價是未審的劑量上線。
  */
-const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning|black_?box|boxed|pregnan|lactat|breastfeed|interaction|hdi|red_?flag|depth|needling|overdose|adverse|side_?effect|max_|safety|incompatib|forbidden|禁|毒)/i;
+const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning|black_?box|boxed|pregnan|lactat|breastfeed|interaction|hdi|red_?flag|depth|needling|danger|acumethod|monitoring|renal_|hepatic_|mistreat|overdose|adverse|side_?effect|max_|safety|incompatib|forbidden|禁|毒)/i;
 
 /** 這些集合整筆都視為安全層(每一欄都高風險)。 */
 const SAFETY_COLLECTIONS = new Set(["red_flags"]);
@@ -65,4 +65,27 @@ function looksLikeId(s) {
   return typeof s === "string" && !/\s/.test(s) && collectionForId(s) !== null && s.length < 120;
 }
 
-module.exports = { COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+/**
+ * 欄位名看不出來、但裡面裝著安全內容的鍵。acupuncture_scope.precautions 是「什麼情況不能碰」,
+ * 欄位名卻不含安全字眼;2026-12-22 之前 P13 的 142 條因此只等架構核准就能上線。
+ */
+const SAFETY_SUBKEY_RE = /precaution/i;
+
+/** 物件欄位裡只准填固定詞彙的鍵。validate-condition-standard.js C12 用同一份,不各寫一次。 */
+const SCOPE_EVIDENCE = new Set(["guideline", "label_derived", "course", "clinical_judgment", "unknown"]);
+const SUBFIELD_ENUMS = {
+  "conditions.acupuncture_scope_zh": { evidence: SCOPE_EVIDENCE },
+  "conditions.acupuncture_scope_en": { evidence: SCOPE_EVIDENCE },
+};
+
+/** 陣列欄位每一格只准填這些詞(PATTERN_CARD_TEMPLATE:氣/血/津液/精的病變;熱、濕、寒是病邪,屬 pathogenic_factor_ids)。 */
+const ENTRY_ENUMS = {
+  "patterns.qi_blood_fluid": new Set(["qi", "blood", "fluid", "essence", "phlegm", "yin", "yang"]),
+};
+
+/** 欄位名普通、內文卻在下急症/禁忌/停藥指示:照安全層審,不能只等架構核准(P14 配穴理由寫「嚴禁局部進針」、P18 問診寫「撥打 911」)。 */
+const SAFETY_TEXT_RE = /\b(?:911|988)\b|急診|急症|急救|嚴禁|禁用|禁針|禁忌|忌用|停藥|黑框|防氣胸|立即(?:就醫|送醫|轉診|醫療|起針|導尿)|\b(?:emergenc(?:y|ies)|contraindicat\w*|boxed|black[- ]box|do not needle|never needle|stop taking|pneumothorax)\b/i;
+/** 給開發者看的註記,不能印到卡片上。 */
+const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|(?<=[\s\S])\bexam\.\w+\b|\bexam\.\w+\b(?=[\s\S])|\bSWCS\d\b/i;
+
+module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
