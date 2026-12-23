@@ -1,0 +1,82 @@
+diff --git a/scripts/patient-education-contract.js b/scripts/patient-education-contract.js
+index 42ca2fc..a0a3f28 100644
+--- a/scripts/patient-education-contract.js
++++ b/scripts/patient-education-contract.js
+@@ -40,6 +40,15 @@ const STATES = ["known_present", "known_absent", "history", "not_applicable", "u
+ /** 會擋住建議的已知風險。 */
+ const RISK = new Set(["known_present", "history"]);
+ const RELEASED = (e) => Boolean(text(e.confirmedBy) && text(e.reason));
++/** 帳上有一列「不是明確沒有」、key 又不認得(safety.anticoagulant_use、抗凝血劑):它可能就是在講這個項目,
++ *  所以任何 safety.* 都不能在這時候判成「沒有」。先請醫師把那一列改成標準 key。 */
++function hasUnreadableRisk(entries, key) {
++  const norm = (v) => text(v).toLowerCase();
++  if (!norm(key).startsWith("safety.")) return false;
++  const known = new Set([...EXISTING_SAFETY_KEYS, ...NEW_SAFETY_KEYS, ...Object.keys(REJECTED_SAFETY_KEYS)]);
++  return (Array.isArray(entries) ? entries : []).some((e) => isObj(e) && (e.source === "recorded" || !text(e.source))
++    && !["known_absent", "not_applicable"].includes(norm(e.state)) && !known.has(norm(e.key)) && !/^(cond|functional)\./.test(norm(e.key)));
++}
+ const isObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+ const text = (v) => (typeof v === "string" ? v.trim() : "");
+ function isDate(v) {
+@@ -55,7 +64,8 @@ function isDate(v) {
+  * 不對稱是刻意的:過期只會削弱「沒有」,不會削弱「有」。
+  */
+ function resolveClinicalState(entries, key, { visitId, evaluationDate } = {}) {
+-  const out = (state, reason) => ({ key, state, blocks: state === "known_present" || state === "history" || state === "unknown", reason });
++  const out = (state, reason) => (["known_absent", "not_applicable"].includes(state) && hasUnreadableRisk(entries, key)
++    ? { key, state: "unknown", blocks: true, reason: "unrecognized_key_present" } : { key, state, blocks: state === "known_present" || state === "history" || state === "unknown", reason });
+   if (!isDate(evaluationDate)) return out("unknown", "evaluation_date_invalid");
+   const norm = (v) => text(v).toLowerCase();
+   const rows = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && norm(e.key) === norm(key));
+@@ -168,7 +178,7 @@ const BASE_LOCALES = { en: "en", "zh-Hant": "zh" };
+ const EXTRA_LOCALES = ["zh-Hans", "ko", "ru", "ja", "es", "vi"];
+ const TRANSLATION_STATUS = ["ai_draft_requires_qualified_clinical_language_review", "clinically_reviewed"];
+ const EVIDENCE_STATUS = ["source_verified", "source_pending"];
+-const INTERNAL_ID = /\b(pattern|cond|tdis|safety|modality|metric|avs|herb|formula|point|pair|note|case|sym|drug|rf|edu|functional)\.[a-z0-9_]/i;
++const INTERNAL_ID = /\b(pattern|cond|tdis|safety|modality|metric|avs|herb|formula|point|pair|note|case|sym|drug|rf|edu|functional|soap|exam|drugclass|drugtarget|handoff|exposure|expevt|adverse_event|supp|ear|tung)\.[a-z0-9_]|\bex\.[a-z]{1,3}\d/i;
+ const NAMED_SOURCES = require("./lib/knowledge-collections.js").NAMED_SOURCE_TYPES;
+
+ /** 病人看得到的全部文字,攤平成 { key: text }。翻譯要逐 key 對齊,少一條就不能交付。 */
+@@ -197,7 +207,11 @@ function localeDeliverable(m, locale) {
+   if (t.status !== "clinically_reviewed" || !text(t.reviewed_by) || !isDate(t.reviewed_at)) return no("TRANSLATION_NOT_REVIEWED");
+   if (t.source_hash !== sourceHash(m)) return no("TRANSLATION_OUTDATED");
+   const strings = isObj(t.strings) ? t.strings : {};
+-  if (!Object.keys(patientStrings(m, "en")).every((k) => text(strings[k]))) return no("TRANSLATION_INCOMPLETE");
++  const want = Object.keys(patientStrings(m, "en"));
++  if (!want.every((k) => text(strings[k]))) return no("TRANSLATION_INCOMPLETE");
++  // 多出來的 key 沒有英文本文可以對,審的人看不到;原本 "contraindications:99" 會直接進海報 prompt
++  if (Object.keys(strings).some((k) => !want.includes(k))) return no("TRANSLATION_UNEXPECTED_KEY");
++  if (want.some((k) => INTERNAL_ID.test(strings[k]))) return no("TEXT_HAS_INTERNAL_ID");
+   return { ok: true, strings };
+ }
+
+@@ -312,7 +326,7 @@ function buildIllustrationPrompt(input) {
+     + `${foods.length ? ` Show: ${foods.join(", ")}.` : ""} No text, letters, numbers, logos, needles or medicine containers.` };
+ }
+
+-const POSTER_INPUT_KEYS = ["module", "preset", "actionIds", "locales", "evaluationDate", "redFlags", "clinicianConfirmed"];
++const POSTER_INPUT_KEYS = ["module", "preset", "actionIds", "locales", "evaluationDate", "redFlags", "clinicianConfirmed", "modeBEnabled"];
+ /**
+  * Mode B(受控輔助,預設關):整張海報的草稿 prompt。只放審過的模組原文,逐字鎖定;同樣收不到病例。
+  * 選了哪幾條是醫師為這位病人挑的,所以只能傳 action id,由這裡取原文,不能傳文字。
+@@ -323,6 +337,7 @@ function buildPosterDraftPrompt(input) {
+   if (!isObj(input)) return { ok: false, reasons: ["INPUT_MISSING"] };
+   for (const k of Object.keys(input)) if (!POSTER_INPUT_KEYS.includes(k)) reasons.push(`UNEXPECTED_INPUT:${k}`);
+   const m = isObj(input.module) ? input.module : {};
++  if (input.modeBEnabled !== true) reasons.push("MODE_B_DISABLED");   // 契約 §6:預設關,Ting 另外打開
+   if (input.clinicianConfirmed !== true) reasons.push("CLINICIAN_NOT_CONFIRMED");
+   if (!Object.prototype.hasOwnProperty.call(PRESETS, String(input.preset))) reasons.push("PRESET_UNKNOWN");
+   if (m.external_image !== "allowed") reasons.push("MODULE_EXTERNAL_IMAGE_NOT_ALLOWED");
+diff --git a/scripts/test-patient-education-contract.js b/scripts/test-patient-education-contract.js
+index 465110f..993dc93 100644
+--- a/scripts/test-patient-education-contract.js
++++ b/scripts/test-patient-education-contract.js
+@@ -101,7 +101,7 @@ eq("沒翻譯就擋,不改印英文", C.localeDeliverable(okm(), "vi"), { ok: fa
+   m.actions[0].instruction_en = "Changed."; eq("英文改過,翻譯失效", C.localeDeliverable(m, "ko").reason, "TRANSLATION_OUTDATED"); }
+
+ // --- Mode B
+-const pin = (x = {}, m = {}) => ({ module: { ...okm(), ...m }, preset: "a4_print", actionIds: ["edu.demo.warmth"], locales: ["en", "zh-Hant"], evaluationDate: "2026-12-22", redFlags: open, clinicianConfirmed: true, ...x });
++const pin = (x = {}, m = {}) => ({ module: { ...okm(), ...m }, preset: "a4_print", actionIds: ["edu.demo.warmth"], locales: ["en", "zh-Hant"], evaluationDate: "2026-12-22", redFlags: open, clinicianConfirmed: true, modeBEnabled: true, ...x });
+ { const r = C.buildPosterDraftPrompt(pin()); eq("Mode B 只出草稿,安全句齊全", [r.ok, r.draftOnly, r.requiresHumanReview, ["Warm pack.", "溫敷。", "! Call.", "! 就醫。", "! Stop.", "! No."].every((t) => r.prompt.includes(t)), /edu\./.test(r.prompt)], [true, true, true, true, false]); }
+ const nob = { "沒確認": pin({ clinicianConfirmed: undefined }), "帶病例": pin({ case: {} }), "自由文字": pin({ actionIds: ["take rest"] }), "4 條": pin({ actionIds: ["a", "b", "c", "d"] }), "三語": pin({ locales: ["en", "zh-Hant", "ko"] }),
+   "未審語言": pin({ locales: ["en", "vi"] }), "急症": pin({ redFlags: { lifestyleAllowed: false } }), "敏感主題": pin({}, { external_image: "never" }), "未核准": pin({}, { review_status: "draft" }), "過期": pin({}, { review_due_at: "2026-01-01" }),
