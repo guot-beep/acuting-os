@@ -37,8 +37,8 @@ ok(/0\.5-0\.8/.test(broken.withholdDepth(X, "斜刺0.5-0.8寸")), "負控:拿掉
 ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(point, point.combinePointsEn)", "withholdDepth(point, rawText)", "withholdDepth(point, evidenceTextRaw(point))"].every((x) => src.includes(x)), "四個出口都接上守門");
 // ---- C7-2:中文只給斜/橫刺、英文指示直刺;以及共用出口 AcuTingPointSafety ----
 {
-  const psSrc = src.match(/\nconst POINT_SAFETY = \{[\s\S]*?\n\};\nglobalThis\.AcuTingPointSafety = POINT_SAFETY;\n/); if (!psSrc) throw new Error("app.js 找不到 POINT_SAFETY");
-  const c = load(); vm.runInContext(psSrc[0] + "\nthis.PS = POINT_SAFETY;", c); const PS = c.PS; c.contentMode = "bilingual";
+  const psSrc = src.match(/\nfunction pointSafetyApi\(\) \{[\s\S]*?\n\}\nglobalThis\.AcuTingPointSafety = pointSafetyApi\(\);\n/); if (!psSrc) throw new Error("app.js 找不到 pointSafetyApi");
+  const c = load(); vm.runInContext(psSrc[0].replace(/\nglobalThis[^\n]*/, "") + "\nthis.PS = pointSafetyApi();", c); const PS = c.PS; c.contentMode = "bilingual";
   const byCode = new Map(pts.map((p) => [p.code, p]));
   const T = (zh, en, cautions) => ({ code: "X1", needling: zh, acumethod_zh: zh, acumethod_en: en, cautions: cautions || "" });
   ok(PS.conflict(T("斜刺0.3～0.5寸", "Perpendicular or oblique insertion 0.5 cun in the intercostal space")) === "angle", "胸壁:中文斜刺、英文直刺 → 攔");
