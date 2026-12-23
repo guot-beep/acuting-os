@@ -1,0 +1,1057 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "point_safety_20261222",
+  "batch": "depth15",
+  "branch": "claude/lr14-st12-safety-review-20261222",
+  "base_main_sha": "c9d4166d",
+  "status": "REVIEW_ONLY",
+  "scope": "15 個穴位中英針刺深度不一致,改照課件(BL12 BL16 BL41–BL51 SP21 PC3)。SOL 尚未裁決。",
+  "source_pending": [
+    "WHO 2008 穴位標準原頁",
+    "CCAHM CNT 手冊第 7 版原頁",
+    "教材原書(目前只有 CloudTCM 轉錄)"
+  ],
+  "items": [
+    {
+      "item_id": "point_safety_20261222.depth15.BL12.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL12",
+      "field": "acumethod_zh",
+      "value": "斜刺0.5-0.7寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.5-0.7寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.2: \"Obliquely 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.156: \"Obliquely 0.5-0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/318",
+          "locator": "教材轉錄(原書未核):三本皆斜刺0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL12.acumethod_en",
+      "op": "correct",
+      "record_id": "BL12",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.5–0.7 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.2: \"Obliquely 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.156: \"Obliquely 0.5-0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/318",
+          "locator": "教材轉錄(原書未核):三本皆斜刺0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL16.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL16",
+      "field": "acumethod_zh",
+      "value": "斜刺0.5-0.7寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.5-0.7寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.3: \"Obliquely 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.160: \"Obliquely 0.5-0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/322",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.5～0.7寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL16.acumethod_en",
+      "op": "correct",
+      "record_id": "BL16",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.5–0.7 cun toward the spine. Back-Shu of Governor. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. Back-Shu of Governor. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.3: \"Obliquely 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.160: \"Obliquely 0.5-0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/322",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.5～0.7寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL41.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL41",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.6: \"Perpendicular 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.182: \"Perpendicularly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/345",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL41.acumethod_en",
+      "op": "correct",
+      "record_id": "BL41",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。課件的角度是直刺,見給 SOL 的 B 題;稿子維持斜刺。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.6: \"Perpendicular 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.182: \"Perpendicularly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/345",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;《經絡腧穴學》斜刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL42.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL42",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.6: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.182: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/346",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另四本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL42.acumethod_en",
+      "op": "correct",
+      "record_id": "BL42",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.6: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.182: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/346",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另四本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL43.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL43",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Perpendicular 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.183: \"Perpendicularly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/347",
+          "locator": "教材轉錄(原書未核):四本皆斜刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL43.acumethod_en",
+      "op": "correct",
+      "record_id": "BL43",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Key point for deficiency & exhaustion. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. Key point for deficiency & exhaustion. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。課件的角度是直刺,見給 SOL 的 B 題;稿子維持斜刺。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Perpendicular 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.183: \"Perpendicularly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/347",
+          "locator": "教材轉錄(原書未核):四本皆斜刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL44.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL44",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.184: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/348",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另四本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL44.acumethod_en",
+      "op": "correct",
+      "record_id": "BL44",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.184: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/348",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另四本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL45.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL45",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique down 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.184: \"Obliquely and inferiorly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/349",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;《腧穴學》0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL45.acumethod_en",
+      "op": "correct",
+      "record_id": "BL45",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun downward. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "深度與方向改照課件(Oblique down);0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique down 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.184: \"Obliquely and inferiorly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/349",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;《腧穴學》0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL45.combine_points_zh",
+      "op": "correct",
+      "record_id": "BL45",
+      "field": "combine_points_zh",
+      "value": "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：\n\n1. 配大椎、肩外俞穴治肩背痛：\n\n原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。\n\n2. 配定喘、膻中穴治咳嗽、氣喘：\n\n原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。\n\n3. 配大椎、外關穴治熱病、瘧疾：\n\n原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。\n\n刺灸法：\n\n針刺：向下斜刺 0.3-0.5 寸（課件），局部酸脹感為佳。需注意避免深刺，以免造成氣胸。\n\n艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。",
+      "expect": "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：\n\n1. 配大椎、肩外俞穴治肩背痛：\n\n原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。\n\n2. 配定喘、膻中穴治咳嗽、氣喘：\n\n原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。\n\n3. 配大椎、外關穴治熱病、瘧疾：\n\n原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。\n\n刺灸法：\n\n針刺：一般向椎體方向斜刺0.5～0.8寸，局部酸脹感為佳。需注意避免深刺，以免造成氣胸。\n\n艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。",
+      "reason": "同一句針法的副本,方向與深度都和課件相反(課件 Oblique down 0.3-0.5)。同段定位也錯,見給 SOL 的 G 題,這裡只改針法。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique down 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.184: \"Obliquely and inferiorly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/349",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;《腧穴學》0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL45.clinical_pearls",
+      "op": "correct",
+      "record_id": "BL45",
+      "field": "clinical_pearls",
+      "value": [
+        "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：",
+        "1. 配大椎、肩外俞穴治肩背痛：",
+        "原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。",
+        "2. 配定喘、膻中穴治咳嗽、氣喘：",
+        "原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。",
+        "3. 配大椎、外關穴治熱病、瘧疾：",
+        "原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。",
+        "刺灸法：",
+        "針刺：向下斜刺 0.3-0.5 寸（課件），局部酸脹感為佳。需注意避免深刺，以免造成氣胸。",
+        "艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。"
+      ],
+      "expect": [
+        "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：",
+        "1. 配大椎、肩外俞穴治肩背痛：",
+        "原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。",
+        "2. 配定喘、膻中穴治咳嗽、氣喘：",
+        "原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。",
+        "3. 配大椎、外關穴治熱病、瘧疾：",
+        "原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。",
+        "刺灸法：",
+        "針刺：一般向椎體方向斜刺0.5～0.8寸，局部酸脹感為佳。需注意避免深刺，以免造成氣胸。",
+        "艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。"
+      ],
+      "reason": "同一句針法的副本,方向與深度都和課件相反(課件 Oblique down 0.3-0.5)。同段定位也錯,見給 SOL 的 G 題,這裡只改針法。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique down 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.184: \"Obliquely and inferiorly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/349",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;《腧穴學》0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL46.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL46",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.185: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/350",
+          "locator": "教材轉錄(原書未核):兩本皆斜刺0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL46.acumethod_en",
+      "op": "correct",
+      "record_id": "BL46",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.185: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/350",
+          "locator": "教材轉錄(原書未核):兩本皆斜刺0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL47.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL47",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.185: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/351",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL47.acumethod_en",
+      "op": "correct",
+      "record_id": "BL47",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.185: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/351",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL48.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL48",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.186: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/352",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL48.acumethod_en",
+      "op": "correct",
+      "record_id": "BL48",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.186: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/352",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL49.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL49",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.186: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/353",
+          "locator": "教材轉錄(原書未核):三本皆斜刺0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL49.acumethod_en",
+      "op": "correct",
+      "record_id": "BL49",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax in thoracic region.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax in thoracic region.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.186: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/353",
+          "locator": "教材轉錄(原書未核):三本皆斜刺0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL50.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL50",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.187: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/354",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL50.acumethod_en",
+      "op": "correct",
+      "record_id": "BL50",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun toward the spine. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax in thoracic region.",
+      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax in thoracic region.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.187: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/354",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本0.5～0.8寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL51.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL51",
+      "field": "acumethod_zh",
+      "value": "斜刺0.3-0.5寸\n【教材對照】另有教材寫斜刺 0.5-0.8 寸，較課件深。",
+      "expect": "斜刺0.3-0.5寸",
+      "reason": "第一行不變;補上較深一說的出處性質,中英兩側才看得到同一件事。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.187: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/355",
+          "locator": "教材轉錄(原書未核):《經絡腧穴學》斜刺0.5～0.8寸;另三本寫直刺0.5～1.0或0.8～1寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.BL51.acumethod_en",
+      "op": "correct",
+      "record_id": "BL51",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun. Course depth; some textbooks list a deeper 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun. CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文深度比中文與兩份課件都深,改照課件;0.5–0.8 保留為教材另一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+          "locator": "p.7: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.187: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/355",
+          "locator": "教材轉錄(原書未核):《經絡腧穴學》斜刺0.5～0.8寸;另三本寫直刺0.5～1.0或0.8～1寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.SP21.cautions_en",
+      "op": "correct",
+      "record_id": "SP21",
+      "field": "cautions_en",
+      "value": [
+        "Deep needling is strictly forbidden: it may injure the lung.",
+        "⚠️ Deep perpendicular insertion is strictly contraindicated: it may injure the lung and cause pneumothorax."
+      ],
+      "expect": [
+        "6th intercostal space on mid-axillary line; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax risk)."
+      ],
+      "reason": "原 1 句(內含 0.5-0.8 cun)對 2 句中文;改成逐句對應,深度只留在針法欄。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/4 SPLEEN CHANNEL OF FOOT TAI YIN.md",
+          "locator": "p.3: \"Obliquely 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.110: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/265",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本斜刺或平刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.SP21.exam_pearl",
+      "op": "correct",
+      "record_id": "SP21",
+      "field": "exam_pearl",
+      "value": "★ 大包為脾之大絡。主治全身疼痛、四肢無力與胸脅痛（「脾之大絡大包」）。斜刺 0.3-0.5 寸（課件），⚠️ 嚴禁深刺以免氣胸。",
+      "expect": "★ 大包為脾之大絡。主治全身疼痛、四肢無力與胸脅痛（「脾之大絡大包」）。斜刺0.5-0.8寸，⚠️ 嚴禁深刺以免氣胸。",
+      "reason": "深度與課件一致;英文補上中文已有的氣胸警告。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/4 SPLEEN CHANNEL OF FOOT TAI YIN.md",
+          "locator": "p.3: \"Obliquely 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.110: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/265",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本斜刺或平刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.SP21.exam_pearl_en",
+      "op": "correct",
+      "record_id": "SP21",
+      "field": "exam_pearl_en",
+      "value": "★ Dabao is the Great Luo-Connecting point of Spleen. Primary point for general body aches, limb weakness, and chest pain. Oblique 0.3-0.5 inch (course handout); ⚠️ no deep insertion — pneumothorax risk.",
+      "expect": "★ Dabao is the Great Luo-Connecting point of Spleen. Primary point for general body aches, limb weakness, and chest pain. Oblique 0.5-0.8 inch.",
+      "reason": "深度與課件一致;英文補上中文已有的氣胸警告。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/4 SPLEEN CHANNEL OF FOOT TAI YIN.md",
+          "locator": "p.3: \"Obliquely 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.110: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/265",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本斜刺或平刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.SP21.examPearl",
+      "op": "correct",
+      "record_id": "SP21",
+      "field": "examPearl",
+      "value": "★ 大包為脾之大絡。主治全身疼痛、四肢無力與胸脅痛（「脾之大絡大包」）。斜刺 0.3-0.5 寸（課件），⚠️ 嚴禁深刺以免氣胸。",
+      "expect": "★ 大包為脾之大絡。主治全身疼痛、四肢無力與胸脅痛（「脾之大絡大包」）。斜刺0.5-0.8寸，⚠️ 嚴禁深刺以免氣胸。",
+      "reason": "深度與課件一致;英文補上中文已有的氣胸警告。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/4 SPLEEN CHANNEL OF FOOT TAI YIN.md",
+          "locator": "p.3: \"Obliquely 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.110: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/265",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本斜刺或平刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.SP21.examPearlEn",
+      "op": "correct",
+      "record_id": "SP21",
+      "field": "examPearlEn",
+      "value": "★ Dabao is the Great Luo-Connecting point of Spleen. Primary point for general body aches, limb weakness, and chest pain. Oblique 0.3-0.5 inch (course handout); ⚠️ no deep insertion — pneumothorax risk.",
+      "expect": "★ Dabao is the Great Luo-Connecting point of Spleen. Primary point for general body aches, limb weakness, and chest pain. Oblique 0.5-0.8 inch.",
+      "reason": "深度與課件一致;英文補上中文已有的氣胸警告。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/4 SPLEEN CHANNEL OF FOOT TAI YIN.md",
+          "locator": "p.3: \"Obliquely 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.110: \"Obliquely 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/265",
+          "locator": "教材轉錄(原書未核):《中國針灸學》斜刺0.3～0.5寸;另三本斜刺或平刺0.5～0.8寸。沒有一本寫直刺"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.PC3.acumethod_zh",
+      "op": "correct",
+      "record_id": "PC3",
+      "field": "acumethod_zh",
+      "value": "直刺0.5～0.7寸，或用三稜針點刺放血\n【教材對照】另有教材寫直刺 0.8-1 寸，較課件深。",
+      "expect": "直刺0.5～0.7寸，或用三稜針點刺放血",
+      "reason": "第一行不變;補上較深一說。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/9 PERICARDIUM CHANNEL OF HAND JUE YIN.md",
+          "locator": "p.1: \"Perpendicular 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.235: \"Perpendicularly 0.5 - 0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/174",
+          "locator": "教材轉錄(原書未核):直刺0.5～1.0寸、0.8～1寸(三本)、1～1.5寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.PC3.acumethod_en",
+      "op": "correct",
+      "record_id": "PC3",
+      "field": "acumethod_en",
+      "value": "Perpendicular insertion 0.5–0.7 cun, or prick with a three-edged needle to bleed. He-Sea (Water) point. Course depth; some textbooks list a deeper 0.8–1.0 cun. CAUTION: Avoid brachial artery puncture.",
+      "expect": "Perpendicular insertion 0.8–1.0 cun, or prick cubital vein to bleed. He-Sea (Water) point. CAUTION: Avoid brachial artery puncture.",
+      "reason": "英文深度比中文與兩份課件深;放血工具照課件原文。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/9 PERICARDIUM CHANNEL OF HAND JUE YIN.md",
+          "locator": "p.1: \"Perpendicular 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.235: \"Perpendicularly 0.5 - 0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/174",
+          "locator": "教材轉錄(原書未核):直刺0.5～1.0寸、0.8～1寸(三本)、1～1.5寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.PC3.exam_pearl",
+      "op": "correct",
+      "record_id": "PC3",
+      "field": "exam_pearl",
+      "value": "★ 曲澤為合穴（水）。清熱瀉火、和胃止嘔與涼血解毒要穴，可刺血治療急性吐瀉與暑熱病。直刺 0.5-0.7 寸（課件）或點刺出血，避免刺傷肱動脈。",
+      "expect": "★ 曲澤為合穴（水）。清熱瀉火、和胃止嘔與涼血解毒要穴，可刺血治療急性吐瀉與暑熱病。直刺0.8-1.0寸或點刺出血，避免刺傷肱動脈。",
+      "reason": "深度與課件一致。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/9 PERICARDIUM CHANNEL OF HAND JUE YIN.md",
+          "locator": "p.1: \"Perpendicular 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.235: \"Perpendicularly 0.5 - 0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/174",
+          "locator": "教材轉錄(原書未核):直刺0.5～1.0寸、0.8～1寸(三本)、1～1.5寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.PC3.exam_pearl_en",
+      "op": "correct",
+      "record_id": "PC3",
+      "field": "exam_pearl_en",
+      "value": "★ Quze is the He-Sea (Water) point for clearing Heart fire, harmonizing Stomach, and cooling blood. Prick to bleed for acute vomiting, diarrhea, or sunstroke. Perpendicular 0.5-0.7 inch (course handout); avoid brachial artery.",
+      "expect": "★ Quze is the He-Sea (Water) point for clearing Heart fire, harmonizing Stomach, and cooling blood. Prick to bleed for acute vomiting, diarrhea, or sunstroke. Perpendicular 0.8-1.0 inch; avoid brachial artery.",
+      "reason": "深度與課件一致。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/9 PERICARDIUM CHANNEL OF HAND JUE YIN.md",
+          "locator": "p.1: \"Perpendicular 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.235: \"Perpendicularly 0.5 - 0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/174",
+          "locator": "教材轉錄(原書未核):直刺0.5～1.0寸、0.8～1寸(三本)、1～1.5寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.PC3.examPearl",
+      "op": "correct",
+      "record_id": "PC3",
+      "field": "examPearl",
+      "value": "★ 曲澤為合穴（水）。清熱瀉火、和胃止嘔與涼血解毒要穴，可刺血治療急性吐瀉與暑熱病。直刺 0.5-0.7 寸（課件）或點刺出血，避免刺傷肱動脈。",
+      "expect": "★ 曲澤為合穴（水）。清熱瀉火、和胃止嘔與涼血解毒要穴，可刺血治療急性吐瀉與暑熱病。直刺0.8-1.0寸或點刺出血，避免刺傷肱動脈。",
+      "reason": "深度與課件一致。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/9 PERICARDIUM CHANNEL OF HAND JUE YIN.md",
+          "locator": "p.1: \"Perpendicular 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.235: \"Perpendicularly 0.5 - 0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/174",
+          "locator": "教材轉錄(原書未核):直刺0.5～1.0寸、0.8～1寸(三本)、1～1.5寸"
+        }
+      ]
+    },
+    {
+      "item_id": "point_safety_20261222.depth15.PC3.examPearlEn",
+      "op": "correct",
+      "record_id": "PC3",
+      "field": "examPearlEn",
+      "value": "★ Quze is the He-Sea (Water) point for clearing Heart fire, harmonizing Stomach, and cooling blood. Prick to bleed for acute vomiting, diarrhea, or sunstroke. Perpendicular 0.5-0.7 inch (course handout); avoid brachial artery.",
+      "expect": "★ Quze is the He-Sea (Water) point for clearing Heart fire, harmonizing Stomach, and cooling blood. Prick to bleed for acute vomiting, diarrhea, or sunstroke. Perpendicular 0.8-1.0 inch; avoid brachial artery.",
+      "reason": "深度與課件一致。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/9 PERICARDIUM CHANNEL OF HAND JUE YIN.md",
+          "locator": "p.1: \"Perpendicular 0.5-0.7 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.235: \"Perpendicularly 0.5 - 0.7 cun\""
+        },
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/174",
+          "locator": "教材轉錄(原書未核):直刺0.5～1.0寸、0.8～1寸(三本)、1～1.5寸"
+        }
+      ]
+    }
+  ]
+}

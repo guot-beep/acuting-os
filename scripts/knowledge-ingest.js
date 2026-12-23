@@ -377,7 +377,7 @@ function bilingualProblems(field, value, siblingValue) {
 }
 /* 穴位檔的中文側沒有 _zh 後綴(361.json:contraindications ↔ contraindications_en;經外奇穴:cautions ↔ cautionsEn)。
  * 2026-12-21 契約:不另開 contraindications_zh(同一個欄位長兩種形狀),改由這張表認得既有的配對。 */
-const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "cautions", needlingEn: "needling", locationEn: "location" };
+const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "cautions", needlingEn: "needling", locationEn: "location", exam_pearl_en: "exam_pearl" };
 /** 英文欄的中文側:先看 _zh;記錄沒有 _zh 而有不帶後綴的中文欄時,用那一欄。 */
 const siblingKey = (field, rec, pend = {}) => {
   const normal = siblingOf(field), bare = BARE_ZH_SIDE[field];

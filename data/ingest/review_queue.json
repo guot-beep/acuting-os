@@ -1661,6 +1661,26 @@
         "superseded": 0,
         "returned_reasons": {}
       }
+    },
+    {
+      "package_id": "point_safety_20261222",
+      "scope": "針刺安全修正:批次 lr14_st12(LR14、ST12,23 條);批次 depth15(BL12 BL16 BL41–BL51 SP21 PC3 中英深度改照課件,39 條;SP21.acumethod_en 由 needling_direction_20261222 交)",
+      "record_count": "17",
+      "source_verification": "partial",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "integration_commits": [],
+      "blockers": [
+        "SOL 尚未裁決;Ting 尚未核准",
+        "SOURCE_PENDING:WHO 穴位標準、CNT 手冊原頁"
+      ],
+      "branch": "claude/lr14-st12-safety-review-20261222",
+      "base_main_sha": "fa9e4970",
+      "staging_dir": "data/staging/point_safety_20261222",
+      "declared_status": "REVIEW_ONLY",
+      "note": "取代 package17 裡 LR14、ST12 的 needling/acumethod/cautions 同名條目;那幾條的 ST12「斜刺 0.2～0.3 寸或改指壓」以 CNT 手冊為據但未核到原頁,留給 SOL 決定。"
     }
   ]
 }
