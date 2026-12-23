@@ -1,3 +1,11 @@
+## 2026-12-22 — Codex Priority 0
+
+- C5 與學習中心整合見 [交接](docs/AI_TEAM_HANDOFF.md)，審核 #140。
+- 學習實作 2 → 1，CH C 驗收 180 → 181。正式資料差異 0。
+- `PASS test-withheld-depth`、`PASS safety-direction-regressions: 26/26`。
+- Chromium 學習中心五尺寸雙語與英文共 10 組，診前查穴返回五尺寸位移 0 px，臨床寫入 0。
+- 待審，未部署。後續順序依 Claude 交接。
+
 ## 2026-12-21 — C4 學習入口與考綱篩選
 
 - [C4 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc4-學習入口與考綱篩選) · `d9f2277c` / `2ccf8428`。

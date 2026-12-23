@@ -51,9 +51,11 @@ async page => {
       await p.screenshot({path:"output/playwright/c3-"+width+".png"});
       await link.click();
       await p.waitForURL("**/#point/LI4");
+      // The URL changes before the hash router mounts the point reader.
+      await p.waitForFunction(()=>document.body.dataset.activeWs==="acu" && document.body.classList.contains("point-detail-mode"));
       await p.goBack();
       await p.waitForURL("**/#ws/preshift");
-      await p.waitForFunction(()=>document.querySelector('[data-ps-entry="fixture-a"] .clinical-brief')?.dataset.cbDepth==="clinical",null,{timeout:5000});
+      await p.waitForFunction(()=>document.body.dataset.activeWs==="preshift" && document.querySelector('[data-ps-entry="fixture-a"] .clinical-brief')?.dataset.cbDepth==="clinical",null,{timeout:5000});
       await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
       if(await cb.getAttribute("data-cb-depth")!=="clinical" || !await cb.locator(".cb-acupuncture details").first().evaluate(d=>d.open))throw Error("Reading state lost");
       const final=await link.evaluate(n=>n.getBoundingClientRect().top);
