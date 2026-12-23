@@ -18,7 +18,7 @@
 |---|---|---|---|
 | S1 | 期門、缺盆的刺法與深度 | 23 條 | `claude/lr14-st12-safety-review-20261222` |
 | S2 | 15 穴中英深度不一致(BL12、16、41–51、SP21、PC3) | 40 條 | 同上 |
-| S3 | SI14、SP21、GB22、GB23、CV16 的刺向 | 見佇列 | `needling_direction_20261222`(SP21 與 S2 重疊,擇一) |
+| S3 | SI14、SP21、GB22、GB23、CV16 的刺向 | 5 條 | `needling_direction_20261222`(含 SP21 英文刺法) |
 | S4 | 症狀卡夾帶急診或停藥指示 | 75 條 | P18 第 1–6 批 |
 | S5 | 藥物標的分類的 7 題 | 7 題 | `claude/p12-atomic-staging-20261221` 的 `drugtarget_atomization.json` |
 | S6 | 其餘安全欄(穴位、中藥、西藥、證型、病症) | 合計 1,239 條 | `data/ingest/review_queue.json` |
