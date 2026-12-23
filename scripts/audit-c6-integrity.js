@@ -205,6 +205,24 @@ function auditBilingual(cols) {
   return out;
 }
 
+/** 缺字的英文句:字還在一些,但標點前面沒有字(「Located at ; , 12 artery veinbranch」)。整段只剩標點的歸 HOLLOW_EN。 */
+const orphanPunct = (s) => (String(s).match(/(?:^|[\s;,.:(（])[;,:](?=\s|$)|\s\.(?=\s|$)|（\s*）|\(\s*\)/g) || []).length;
+/** 同一張卡裡,不同的中文標籤翻成同一個英文(「消腫 / 活絡 / 下血」全是 TCM Action)。 */
+function auditEnglishDamage(cols) {
+  const out = []; const broken = new Map(), collapsed = new Map(); const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+  for (const [coll, { records }] of Object.entries(cols)) for (const r of records) {
+    if (L.isDeprecated(r)) continue; const id = L.idOf(r);
+    for (const k of Object.keys(r)) {
+      if (/_en$/.test(k)) { const t = L.textOf(r[k]); if (!L.isHollowEnglish(t) && orphanPunct(t) >= 3) push(broken, `${coll}|${k}`, [id, t]); }
+      const zk = k.replace(/_en$/, "_zh"); if (!/_en$/.test(k) || !Array.isArray(r[k]) || !Array.isArray(r[zk]) || r[k].length !== r[zk].length) continue;
+      const m = new Map(); r[k].forEach((e, i) => { if (typeof e === "string" && typeof r[zk][i] === "string") push(m, e.trim(), r[zk][i].trim()); });
+      for (const [e, zs] of m) if (new Set(zs).size >= 3) push(collapsed, `${coll}|${k}|${e}`, [id, `${[...new Set(zs)].join("、")} → ${e}`]);
+    }
+  }
+  const emitAll = (m, rule, sev, msg) => { for (const [key, l] of [...m].sort()) { const [coll, field, disc] = key.split("|"); if (l.length < (disc ? 10 : 3)) continue; out.push({ rule, severity: sev, collection: coll, record_id: `(${l.length} 張)`, field, discriminator: disc || "", message_zh: `${l.length} 張卡${msg}`, evidence: `${l[0][0]}: ${L.clip(l[0][1], 140)}`, extra: { affected_count: l.length, affected_ids: l.map((x) => x[0]).sort() } }); } };
+  emitAll(broken, "BROKEN_EN", "medium", "的英文句子缺字(標點前面沒有字)"); emitAll(collapsed, "EN_LABEL_COLLAPSED", "medium", "把 3 個以上不同的中文標籤印成同一個英文");
+  return out;
+}
 function auditTwins(cols) {
   const out = [];
   for (const [coll, { records }] of Object.entries(cols)) for (const r of records) {
@@ -280,7 +298,7 @@ function run({ collections, bundle, templateMin } = {}) {
   const cols = collections || L.loadCollections();
   const refs = auditReferences(cols); const fm = fieldMatrix(cols);
   const gen = bundle === null ? { issues: [], mapping: {}, unregistered: [] } : auditGenerated(cols, (bundle = bundle || loadBundle()));
-  const raw = [...auditDuplicates(cols), ...refs.issues, ...auditReferenceTypes(cols, refs.index), ...auditOrphans(cols, refs.inDeg, refs.outDeg), ...auditTemplates(cols, templateMin), ...auditBilingual(cols), ...auditTwins(cols), ...(bundle ? auditUnregistered(bundle, gen.unregistered) : []), ...gen.issues, ...fm.issues];
+  const raw = [...auditDuplicates(cols), ...refs.issues, ...auditReferenceTypes(cols, refs.index), ...auditOrphans(cols, refs.inDeg, refs.outDeg), ...auditTemplates(cols, templateMin), ...auditBilingual(cols), ...auditEnglishDamage(cols), ...auditTwins(cols), ...(bundle ? auditUnregistered(bundle, gen.unregistered) : []), ...gen.issues, ...fm.issues];
   const issues = L.sortIssues(raw.map(L.makeIssue));
   return {
     tool: "audit-c6-integrity", contract: "c6-audit-v1", input_fingerprint: L.fingerprint(cols),
@@ -306,4 +324,4 @@ const render = (r) => {
   return lines.join("\n");
 };
 if (require.main === module) L.emit(run(), render);
-module.exports = { run, auditTemplates, auditBilingual, auditReferences, auditGenerated, fieldMatrix, auditTwins, auditDuplicates };
+module.exports = { run, auditTemplates, auditBilingual, auditReferences, auditGenerated, fieldMatrix, auditTwins, auditDuplicates, auditEnglishDamage };

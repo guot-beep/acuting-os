@@ -160,11 +160,17 @@ function loadTickets(root = ROOT) {
   const git = (args) => execFileSync("git", args, { cwd: root, maxBuffer: 1 << 29, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
   const queue = readJson("data/ingest/review_queue.json", root).packages;
   const byRecord = new Map(); const unreadable = []; let items = 0;
+  const heads = [...new Set(queue.map((p) => p.head_sha).filter(Boolean))];
+  /** 轉換稿有時放在別包的分支(例:P13 第一批在 p12-atomic),或已在 main;先找自己的,再找其他登記過的分支,最後找工作目錄。 */
+  const readPatch = (p, f) => {
+    const rel = `${p.staging_dir || "data/staging"}/${f}`;
+    for (const sha of [p.head_sha, ...heads].filter(Boolean)) { try { return JSON.parse(git(["show", `${sha}:${rel}`])); } catch (_) { /* 換下一個 */ } }
+    return readJson(rel, root);
+  };
   for (const p of queue) {
     for (const f of (p.gate && p.gate.patch_files) || []) {
       try {
-        const hit = git(["ls-tree", "-r", "--name-only", p.head_sha, "--", p.staging_dir || "data/staging"]).split("\n").find((x) => x.endsWith(`/${f}`) || x.endsWith(f));
-        for (const it of JSON.parse(git(["show", `${p.head_sha}:${hit}`])).items || []) {
+        for (const it of readPatch(p, f).items || []) {
           items++;
           const id = it.record_id || (it.record && idOf(it.record));
           if (!byRecord.has(id)) byRecord.set(id, []);

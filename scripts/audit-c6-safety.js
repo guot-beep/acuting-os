@@ -241,6 +241,29 @@ function auditStopMedication(cols) {
   }
   return out;
 }
+/**
+ * 安全清單裡的物件用了畫面從來不讀的鍵:清單有印、那句話沒印(「一欄兩形」)。
+ * validate-field-shape-consistency 看得到兩形,看不到後果;這裡只問「這個鍵名有沒有出現在畫面程式裡」。
+ */
+function rendererSource() {
+  const fs = require("fs"), path = require("path"); const files = ["app.js", "index.html", "scripts/build-data.js", ...fs.readdirSync(path.join(L.ROOT, "js")).filter((x) => x.endsWith(".js")).sort().map((x) => `js/${x}`)];
+  return files.map((x) => fs.readFileSync(path.join(L.ROOT, x), "utf8")).join("\n");
+}
+function auditUnreadSafetyKeys(cols, src = rendererSource()) {
+  const out = []; const known = new Map(); const read = (k) => { if (!known.has(k)) known.set(k, new RegExp(`\\b${k}\\b`).test(src)); return known.get(k); };
+  for (const [coll, { records }] of Object.entries(cols)) for (const r of records) {
+    if (L.isDeprecated(r)) continue;
+    for (const k of Object.keys(r)) {
+      if (!Array.isArray(r[k]) || !(L.REGISTRY.SAFETY_FIELD_RE.test(k) || coll === "red_flags") || /artifact/.test(k)) continue;
+      r[k].forEach((o, i) => { if (!o || typeof o !== "object") return; for (const q of Object.keys(o)) {
+        if (!/^\w+$/.test(q) || /source|url|status|quote|page_title|supports_flag|evidence/.test(q) || typeof o[q] !== "string" || !o[q].trim() || read(q)) continue;
+        const siblings = Object.keys(o).filter((x) => x !== q && /effect|text|finding|action/.test(x) && !L.isEmpty(o[x]) && read(x));
+        out.push({ rule: "SAFETY_TEXT_NOT_RENDERED", severity: siblings.length ? "medium" : "high", collection: coll, record_id: L.idOf(r), field: `${k}[${i}].${q}`, message_zh: `安全清單用了畫面不讀的鍵 ${q}${siblings.length ? "(同一列另有會印的文字)" : ",這一列只印得出名稱,印不出後果"}`, extra: detail(r, `${k}[${i}].${q}`, o[q], `${k}[${i}]`, JSON.stringify(Object.keys(o)), "否:有這段文字,畫面程式沒有讀這個鍵名", coll === "drugs" ? "Codex/Claude(顯示);內容 SOL" : "SOL") });
+      } });
+    }
+  }
+  return out;
+}
 /** 病症卡沒有任何紅旗,而且卡上也沒有「審查過、沒有特有紅旗」的說明。 */
 function auditRedFlagAbsence(conds) {
   return conds.filter((r) => !L.isDeprecated(r) && L.isEmpty(r.red_flags_zh) && L.isEmpty(r.red_flags_en) && L.isEmpty(r.red_flag_refs)).map((r) => ({ rule: "RED_FLAGS_ABSENT_SILENT", severity: "medium", collection: "conditions", record_id: L.idOf(r), field: "red_flags_zh", message_zh: `「${r.name_zh}」沒有紅旗,也沒有說明是「查過沒有」還是「還沒查」`, extra: detail(r, "red_flags_zh", "(空)", "-", "-", "區塊整段不出現", "SOL / Antigravity 補來源") }));
@@ -249,7 +272,7 @@ function auditRedFlagAbsence(conds) {
 function run({ collections, tickets } = {}) {
   const cols = collections || L.loadCollections();
   const rec = (n) => (cols[n] || { records: [] }).records;
-  const raw = [...auditPointSafety(rec("acupoints")), ...auditRoleClaims(rec("acupoints")), ...auditBilingualMeaning(cols), ...auditHerbs(cols), ...auditIndicationVsContra(cols), ...auditExams(rec("exams")), ...auditStopMedication(cols), ...auditRedFlagAbsence(rec("conditions"))];
+  const raw = [...auditPointSafety(rec("acupoints")), ...auditRoleClaims(rec("acupoints")), ...auditBilingualMeaning(cols), ...auditHerbs(cols), ...auditIndicationVsContra(cols), ...auditExams(rec("exams")), ...auditStopMedication(cols), ...auditRedFlagAbsence(rec("conditions")), ...auditUnreadSafetyKeys(cols)];
   const issues = L.sortIssues(raw.map(L.makeIssue)); let ticketInfo = { checked: false };
   if (tickets) {
     for (const i of issues) {
@@ -269,4 +292,4 @@ const render = (r) => {
   return lines.join("\n");
 };
 if (require.main === module) L.emit(run({ tickets: process.argv.includes("--no-tickets") ? null : L.loadTickets() }), render);
-module.exports = { run, auditPointSafety, auditRoleClaims, auditBilingualMeaning, auditHerbs, auditIndicationVsContra, auditExams, auditStopMedication, auditRedFlagAbsence, polarity };
+module.exports = { run, auditPointSafety, auditRoleClaims, auditBilingualMeaning, auditHerbs, auditIndicationVsContra, auditExams, auditStopMedication, auditRedFlagAbsence, auditUnreadSafetyKeys, polarity };

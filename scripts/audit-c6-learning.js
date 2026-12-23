@@ -84,8 +84,8 @@ function run({ collections, channels, comparisons, boardTags, vocabulary, pathwa
   const unlinkedExams = biomedical[1].unlinked, wrongPts = [...wrongRole.keys()].sort(); const setOf = (d) => acupuncture.find((a) => a.domain === d);
   const g = (rank, id, zh, evidence, axis, owner, dup) => ({ rank, id, title_zh: zh, evidence, source_axis: axis, recommended_owner: owner, duplicate_of: dup || null });
   const gaps = [
-    g(1, "role_claims_wrong", "配穴段落把特定穴講錯(足三里、曲池、陽陵泉寫成原穴等)", `被講錯的穴 ${wrongPts.length} 個,出現在 ${new Set([...wrongRole.values()].flatMap((s) => [...s])).size} 張卡;跟特定穴名單直接矛盾`, "curriculum", "Antigravity 出修正提案,Ting 對課件核"),
-    g(2, "hollow_combine_en", "英文配穴只剩標點", `可用 ${combEn}/${points.length}`, "supplement", "Claude 決定先隱藏或清空,Antigravity 重譯"),
+    g(1, "role_claims_wrong", "配穴段落把特定穴講錯(足三里、曲池、陽陵泉寫成原穴等)", `被講錯的穴 ${wrongPts.length} 個,出現在 ${new Set([...wrongRole.values()].flatMap((s) => [...s])).size} 張卡;跟特定穴名單直接矛盾`, "curriculum", "Antigravity 出修正提案,Ting 對課件核", "部分:ACUPOINT_EYESON_01 AP-18(30 穴樣本)"),
+    g(2, "hollow_combine_en", "英文配穴只剩標點", `可用 ${combEn}/${points.length}`, "supplement", "Claude 決定先隱藏或清空,Antigravity 重譯", "ACUPOINT_EYESON_01 AP-19(已知未修)"),
     g(3, "channel_en_placeholder", "經絡英文側是所有經共用的空話,還蓋掉中文", channelRows.filter((c) => c.hidden_chinese_in_english_mode.length).map((c) => c.code).join("、"), "curriculum", "Codex 先改成顯示中文原文;Antigravity 重譯"),
     g(4, "extra_vessel_false_divergent", "奇經八脈英文寫有「經別」「經筋」", channelRows.filter((c) => c.not_applicable_but_asserted.length).map((c) => c.code).join("、"), "curriculum", "SOL 確認後拿掉"),
     g(5, "four_seas", "四海穴沒有名單", `課件 11 穴,卡上有標的 ${setOf("four_seas").identity_on_card};缺 ${setOf("four_seas").identity_missing.join("、")}`, "curriculum", "Claude 加分類(架構)", P11),
@@ -93,9 +93,9 @@ function run({ collections, channels, comparisons, boardTags, vocabulary, pathwa
     g(7, "command_window", "四總穴、天窗穴沒有結構化名單", "只有 point_identity 散文", "curriculum", "Claude 加分類(架構)", P11),
     g(8, "crossing_points", "交會穴只有散文", `散文標「交會穴」${points.filter((p) => /交會穴/.test(L.textOf(p.point_identity_zh))).length} 張`, "curriculum", "Antigravity 照 AP Point Book 出名單", "schoolExamScope cee.crossing"),
     g(9, "cnt", "潔針技術沒有內容", "ACPL Domain II 佔 15%,正式庫 0 張", "national", "Ting 提供 CNT 手冊;SOL 審", "P11 CEE_CAND_03"),
-    g(10, "pearl_template_zh", "中文考點是通用句", `有逐穴內容的 ${pearlZh}/${points.length}`, "curriculum", "Antigravity 依各經課件補"),
-    g(11, "pearl_en", "英文考點是通用句或殘骸", `可用 ${pearlEn}/${points.length}`, "curriculum", "Antigravity"),
-    g(12, "exam_unlinked", "理學檢查沒有連病症", unlinkedExams.join("、"), "curriculum", "Antigravity 出 add_relation;部分病症卡不存在"),
+    g(10, "pearl_template_zh", "中文考點是通用句", `有逐穴內容的 ${pearlZh}/${points.length}`, "curriculum", "Antigravity 依各經課件補", "ACUPOINT_EYESON_01 AP-29"),
+    g(11, "pearl_en", "英文考點是通用句或殘骸", `可用 ${pearlEn}/${points.length}`, "curriculum", "Antigravity", "ACUPOINT_EYESON_01 AP-05、AP-29"),
+    g(12, "exam_unlinked", "理學檢查沒有連病症", unlinkedExams.join("、"), "curriculum", "Antigravity 出 add_relation;5 張有現成病症卡可評估(腦膜炎、胸廓出口、莫頓神經瘤)"),
     g(13, "sciatica_chain", "坐骨神經痛從症狀走不到直腿抬高試驗", "sym.radiating_leg_pain 沒有任何病症連過來", "supplement", "Antigravity 出 add_relation(4 筆)"),
     g(14, "exam_action", "理學檢查陽性之後怎麼做", `有寫的 ${biomedical[1].with_action_if_positive.have}/${exams.length}`, "curriculum", "Antigravity;SOL 審"),
     g(15, "labs", "檢驗判讀沒有集合", "SWCS3、BIO 都會用到", "national", "Claude 契約 → Antigravity P18/19", "schoolExamScope cee.swcs3_labs"),

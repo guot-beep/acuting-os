@@ -52,6 +52,10 @@ const none = new Set();
   const h = rules(I.auditBilingual({ acupoints: col([{ id: "X1", combine_points_en: "，，，、。 paired with ，。 、 paired with : + + : ，，，，。、、。" }, { id: "X2", combine_points_en: "LI4, LR3: Four Gates; ST36 for tonification." }]) }), "HOLLOW_EN");
   ok(h.length === 1 && h[0].extra.affected_ids.join() === "X1", "殘骸+:只剩標點的英文會抓;-:正常短句不報");
   ok(!L.isHollowEnglish("LU7, LI4, ST36.") && !L.isHollowEnglish(""), "殘骸-:穴位清單與空字串不算"); }
+{ const bad = "Located at ; , 12 artery vein branch ; distributed with 12 nerve ( ) . Muscle layer here , ."; const r = I.auditEnglishDamage({ acupoints: col([{ code: "X1", anatomy_en: bad }, { code: "X3", anatomy_en: bad }, { code: "X4", anatomy_en: bad }, { code: "X2", anatomy_en: "Located at the wrist; branches of the median nerve, radial artery." }]) });
+  ok(r.length === 1 && r[0].rule === "BROKEN_EN" && r[0].extra.affected_ids.join() === "X1,X3,X4", "缺字+:標點前沒有字會抓;-:正常句子不報");
+  const tag = (en) => I.auditEnglishDamage({ acupoints: col(Array.from({ length: 12 }, (_, i) => ({ code: `T${i}`, action_tags_zh: ["消腫", "活絡", "下血"], action_tags_en: en }))) }).length;
+  ok(tag(["TCM Action", "TCM Action", "TCM Action"]) === 1, "標籤+:三個不同中文都翻成同一個英文會抓"); ok(tag(["Reduce swelling", "Open collaterals", "Move blood"]) === 0, "標籤-:各有英文不報"); }
 /* 6. 樣板 */
 { const t = "Traverse through fascial seams along the anatomical course of this channel.";
   const many = Array.from({ length: 12 }, (_, i) => ({ id: `herb.h${i}`, name_en: `Herb${i}`, clinical_story_en: `${t.replace("this channel", `Herb${i}`)}` }));
@@ -92,6 +96,10 @@ const none = new Set();
   ok(rules(t("血壓 119 mmHg 以上 1190", "x"), "EMERGENCY_NUMBER").length === 1 && rules(t("1190 mg", "1190 mg"), "EMERGENCY_NUMBER").length === 0, "急救號碼:1190 這種數字不算(單獨的 119 一律列候選,由人看)"); }
 { const r = S.auditIndicationVsContra({ herbs: col([{ id: "herb.a", indications_zh: ["氣虛自汗"], contraindications_zh: ["氣虛自汗者禁用"] }, { id: "herb.b", indications_zh: ["太陰虛寒證"], contraindications_zh: ["陰虛者禁用"] }, { id: "herb.c", indications_zh: ["氣虛證"], contraindications_zh: ["濕熱者禁用"] }]), formulas: col([]) });
   ok(r.length === 1 && r[0].record_id === "herb.a", "主治禁忌+:同一證型兩邊都有會抓;-:「太陰虛寒」不是陰虛、不同證型不報"); }
+{ const d = (row) => S.auditUnreadSafetyKeys({ drugs: col([{ id: "drug.a", drug_interactions_graded: [row] }]) }, "g.effect_en || g.with_label_en");
+  ok(d({ with_label_en: "SSRIs", interaction_en: "Potentially fatal" })[0].severity === "high", "未顯示+:後果寫在畫面不讀的鍵會抓,而且是 high");
+  ok(d({ with_label_en: "SSRIs", effect_en: "Potentially fatal" }).length === 0, "未顯示-:寫在會讀的鍵不報");
+  ok(d({ effect_en: "x", label_recommendation_en: "Monitor" })[0].severity === "medium", "未顯示:同列另有會印的文字 = medium"); }
 /* 9. 推理鏈 */
 { const mk = (link) => ({ symptoms: col([{ id: "sym.t", definition_zh: "x", inquiry_zh: [1], red_flags_zh: ["x"], differentiation_zh: [{ points_to: ["pattern.p"] }], supporting_measurements: ["metric.pain_score"] }]), conditions: col([{ id: "cond.t", sign_symptom_ids: link ? ["sym.t"] : [], red_flags_zh: ["x"], related_patterns: ["pattern.p"] }]), tcm_diseases: col([{ id: "tdis.t" }]), exams: col([{ id: "exam.t", supports_condition_ids: ["cond.t"] }]), patterns: col([{ id: "pattern.p", treatment_principle_zh: "補", typical_points: ["ST36"], typical_formulas: ["formula.f"] }]), pattern_registry: col([{ id: "pattern.p" }]), acupoints: col([{ code: "ST36" }]), extra_points: col([]), formulas: col([{ id: "formula.f", name_zh: "方", composition: [{ herb_id: "herb.h" }] }]), herbs: col([{ id: "herb.h" }]) });
   const topics = [{ id: "t", zh: "測", symptoms: ["sym.t"], conditions: ["cond.t"], tdis: ["tdis.t"] }];
@@ -100,6 +108,8 @@ const none = new Set();
   ok(g(false).physical_exam.status === "existing_disconnected", "推理鏈+:病症沒連症狀,檢查變成有卡但走不到");
   ok(g(true).diagnostic_tests.status === "missing_knowledge", "推理鏈:沒有檢驗資料 = 缺,不是通過");
   let threw = false; try { P.run({ collections: mk(true), topics: [{ ...topics[0], conditions: ["cond.gone"] }] }); } catch (_) { threw = true; } ok(threw, "推理鏈:主題表指到不存在的卡要丟錯"); }
+{ const m = (link, text) => P.examMentions({ conditions: col([{ id: "cond.meningitis", western_context_en: text }]), exams: col([{ id: "exam.kernig_sign", supports_condition_ids: link }]) }).length;
+  ok(m([], "Kernig sign may be positive.") === 1, "檢查點名+:正文點名但沒有連結會抓"); ok(m(["cond.meningitis"], "Kernig sign may be positive.") === 0 && m([], "Neck stiffness.") === 0, "檢查點名-:已連結、沒點名都不報"); }
 /* 10. 編號穩定、可重現、唯讀 */
 { ok(L.issueId("A", "herbs", "herb.a", "x") === L.issueId("A", "herbs", "herb.a", "x") && L.issueId("A", "herbs", "herb.a", "x") !== L.issueId("A", "herbs", "herb.b", "x"), "編號:同輸入同號,不同記錄不同號");
   const c1 = L.loadCollections(); const strip = (r) => JSON.stringify(r);

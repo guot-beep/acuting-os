@@ -44,6 +44,20 @@ function firstMention(rec, re, skip) {
   return null;
 }
 
+/** 檢查的識別詞:專有名詞才算(「drawer」「compression」這種一般詞會誤中)。 */
+const EXAM_WORDS = { "exam.kernig_sign": /\bKernig/, "exam.brudzinski_sign": /\bBrudzinski/, "exam.babinski_sign": /\bBabinski/, "exam.straight_leg_raise": /straight[- ]leg[- ]rais|\bSLR\b|直腿抬高|Las[eè]gue/i, "exam.homan_sign": /\bHoman/, "exam.thompson_test": /\bThompson/, "exam.mcmurray": /\bMcMurray/, "exam.anterior_drawer_ankle": /anterior drawer|前抽屜/i, "exam.romberg_test": /\bRomberg/, "exam.cervical_compression": /\bSpurling/, "exam.adson_test": /\bAdson/, "exam.wright_test": /\bWright(?:'s)? (?:test|sign|maneuver)/, "exam.painful_arc": /painful[- ]arc|疼痛弧/i, "exam.drop_arm": /drop[- ]arm/i, "exam.obrien_test": /\bO['’]Brien/, "exam.speed_test": /\bSpeed['’]?s? test/, "exam.yergason_test": /\bYergason/, "exam.cozen_test": /\bCozen/, "exam.mills_test": /\bMills? test|\bMill['’]s/, "exam.tinel_elbow": /\bTinel/, "exam.reverse_phalen": /reverse Phalen/i, "exam.finkelstein_test": /\bFinkelstein/, "exam.slump_test": /slump test/i, "exam.faber_patrick": /\bFABER\b|\bPatrick/, "exam.ober_test": /\bOber/, "exam.patellar_grind": /patellar grind|\bClarke['’]?s?\b/i, "exam.apley_compression": /Apley.{0,12}(?:compression|grind)/i, "exam.morton_test": /Morton['’]?s? (?:test|squeeze)|\bMulder/ };
+/** 病症卡正文點名了某項檢查,那張檢查卡卻沒有連回這個病症:知識已經在,只差一條 id。 */
+function examMentions(cols) {
+  const out = []; const ex = new Map(cols.exams.records.map((e) => [L.idOf(e), e]));
+  for (const c of cols.conditions.records) {
+    if (L.isDeprecated(c)) continue;
+    for (const [id, re] of Object.entries(EXAM_WORDS)) {
+      const e = ex.get(id); if (!e || L.isDeprecated(e) || arr(e.supports_condition_ids).includes(c.id)) continue;
+      const m = firstMention(c, re, /^(acupoint_protocol|risk_factors)/); if (m) out.push({ condition: c.id, exam: id, field: m.field, quote: m.quote });
+    }
+  }
+  return out.sort((a, b) => (a.condition + a.exam < b.condition + b.exam ? -1 : 1));
+}
 function run({ collections, topics = TOPICS } = {}) {
   const cols = collections || L.loadCollections(); const by = {};
   for (const [n, c] of Object.entries(cols)) by[n] = new Map(c.records.map((r) => [L.idOf(r), r]));
@@ -123,8 +137,8 @@ function run({ collections, topics = TOPICS } = {}) {
   const out = L.sortIssues(issues.map(L.makeIssue));
   const seen = new Set(); const dedup = out.filter((i) => (seen.has(i.issue_id) ? false : seen.add(i.issue_id)));
   const matrix = {}; for (const r of rows) for (const [k, s] of Object.entries(r.stages)) { matrix[k] = matrix[k] || {}; matrix[k][s.status] = (matrix[k][s.status] || 0) + 1; }
-  return { tool: "audit-c6-pathways", contract: "c6-audit-v1", input_fingerprint: L.fingerprint(cols), policy: ["中西醫關係一律多對多,不建立一對一等同。", "缺口只列出,不推論應該連什麼;要補關聯走 knowledge-ingest add_relation。", "existing_reachable 只代表連得到,不代表內容經臨床核准。"], topics: rows.length, stage_status_counts: matrix, counts: { by_severity: L.countBy(dedup, (i) => i.severity), by_field: L.countBy(dedup, (i) => i.field) }, coverage: rows, issues: dedup };
+  return { tool: "audit-c6-pathways", contract: "c6-audit-v1", input_fingerprint: L.fingerprint(cols), policy: ["中西醫關係一律多對多,不建立一對一等同。", "缺口只列出,不推論應該連什麼;要補關聯走 knowledge-ingest add_relation。", "existing_reachable 只代表連得到,不代表內容經臨床核准。"], topics: rows.length, stage_status_counts: matrix, counts: { by_severity: L.countBy(dedup, (i) => i.severity), by_field: L.countBy(dedup, (i) => i.field) }, exam_named_in_condition_text_without_link: examMentions(cols), coverage: rows, issues: dedup };
 }
 const render = (r) => { const S = Object.keys(r.stage_status_counts); const M = { existing_reachable: "通", existing_disconnected: "斷", existing_not_rendered: "未顯示", unsupported_relationship: "未查證", missing_knowledge: "缺", not_applicable: "不適用" }; return [`C6 臨床推理鏈 — ${r.topics} 個主題 / 輸入指紋 ${r.input_fingerprint}`, ...r.coverage.map((t) => `${t.topic_zh.padEnd(8, " ")} ${S.map((k) => `${k}=${M[t.stages[k].status]}`).join(" ")}`), JSON.stringify(r.stage_status_counts), JSON.stringify(r.counts)].join("\n"); };
 if (require.main === module) L.emit(run(), render);
-module.exports = { run, TOPICS };
+module.exports = { run, examMentions, TOPICS };
