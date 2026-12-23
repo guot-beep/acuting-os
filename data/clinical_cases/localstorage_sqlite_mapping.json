@@ -45,9 +45,9 @@
     "validation": "every destination table.column is asserted to exist in schema.sql before this file is written"
   },
   "counts": {
-    "total_fields": 137,
+    "total_fields": 144,
     "by_status": {
-      "mapped": 122,
+      "mapped": 129,
       "no_destination_yet": 15
     }
   },
@@ -1320,6 +1320,76 @@
       "data_loss_risk": "none",
       "status": "mapped",
       "note": "病人衛教契約 §4(2026-12-22,additive;D41 核准前沒有畫面會寫)。"
+    },
+    {
+      "source_scope": "clinicalStates",
+      "source_field": "key",
+      "destination": "case_clinical_states.state_key",
+      "transformation": "as-is",
+      "nullable": false,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "衛教契約 §4;由 case.clinicalStates 那條展開寫入。"
+    },
+    {
+      "source_scope": "clinicalStates",
+      "source_field": "state",
+      "destination": "case_clinical_states.state",
+      "transformation": "as-is",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "衛教契約 §4;由 case.clinicalStates 那條展開寫入。"
+    },
+    {
+      "source_scope": "clinicalStates",
+      "source_field": "asOf",
+      "destination": "case_clinical_states.as_of",
+      "transformation": "as-is",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "衛教契約 §4;由 case.clinicalStates 那條展開寫入。"
+    },
+    {
+      "source_scope": "clinicalStates",
+      "source_field": "visitId",
+      "destination": "case_clinical_states.visit_id",
+      "transformation": "as-is",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "衛教契約 §4;由 case.clinicalStates 那條展開寫入。"
+    },
+    {
+      "source_scope": "clinicalStates",
+      "source_field": "source",
+      "destination": "case_clinical_states.source",
+      "transformation": "as-is",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "衛教契約 §4;由 case.clinicalStates 那條展開寫入。"
+    },
+    {
+      "source_scope": "clinicalStates",
+      "source_field": "confirmedBy",
+      "destination": "case_clinical_states.confirmed_by",
+      "transformation": "as-is",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "衛教契約 §4;由 case.clinicalStates 那條展開寫入。"
+    },
+    {
+      "source_scope": "clinicalStates",
+      "source_field": "reason",
+      "destination": "case_clinical_states.reason",
+      "transformation": "as-is",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "衛教契約 §4;由 case.clinicalStates 那條展開寫入。"
     }
   ],
   "residual_gaps": {
