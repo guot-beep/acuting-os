@@ -50,6 +50,20 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-23 Claude:SOL C7(五條分支,都沒併 main)
+
+| 分支 | 內容 | 給誰 |
+|---|---|---|
+| `claude/c7-ingest-safety-20261223` | 入庫引擎補繞道、核准綁版本、`simulate-ingest`、逐條帳本、SOL 排序、P18 安全句 | SOL、Antigravity |
+| `claude/c7-point-safety-20261223` | 中英針法矛盾的守門、`AcuTingPointSafety.safeField(point, field)`、深度對照檔 | SOL、Codex |
+| `claude/c7-learning-contract-20261223` | `js/study-scope-query.js`、`study_point_sets.json`、檢驗影像轉換稿、圖譜閘門 | Codex |
+| `claude/c7-r4-integrity-20261223` | R4 臨床狀態漏洞修正與 14 組測試(接 `c1-r4`,**D41 前不併**) | Codex(原型從這條開) |
+| `claude/c7-avs-safety-20261223` | 診後單安全旗標認否定句、擋內部編號、定稿不可變 | Ting |
+
+**給 Codex(P11 入診考)**:直接用 `AcuTingStudyScope.build(ACUTING_KNOWLEDGE, ACUTING_POINTS_361, { depthConflict: (p) => AcuTingPointSafety.conflict(p) })`。
+`studyItems(範圍)` 出題、`scopesOf(id)` 分開回學校與國考、`pointFacts(code)`、`clinicalChain(cond)`。課件互相矛盾的穴在 `disputed`,不出題;`gaps` 要照印。
+`index.html` 還沒載入這支,由你加。穴位的針刺文字一律走 `safeField`,不直接讀 `acumethod_*`;CI 會擋。
+
 ## 2026-12-22 Claude:審核佇列第二輪(P13、P14 正文逐張讀過)
 
 - **等 Ting 核准**:P13 第一批 383 條、80 張病症卡,名單在 `data/staging/p13_first_batch_20261222/approval_request.json`;模擬入庫後病症驗證器 0 缺陷、棘輪沒有退步。
