@@ -104,7 +104,11 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 ### 順帶量到、這次沒動
 
 - **命令列產生器** `scripts/generate-avs.js` 不理會「預設不勾」:虛構的「化療中」病例跑一次,main 與 Rev 2 都會直接印出腫瘤治療段。
-- **診前單** `js/preshift.js` 另有一份抗凝血字典:英文名 7/10、中文名 0/10、商品名 5/9,候選詞 5/12。用藥帳裡選了藥物卡的,診前單另外靠卡片的 `bleeding_risk` 判斷(讀程式碼得知,沒有實測)。
+- **診前單** `js/preshift.js` 另有一份抗凝血字典。用 main 的程式跑虛構病例(2026-12-23):
+  - 「目前用藥」欄打藥名:英文 7/10(漏 Aspirin、Prasugrel、Ticagrelor)、中文 0/10、商品名 5/9。
+  - 用藥帳有選藥卡(使用中):10/10 會警示。
+  - 用藥帳**只打藥名、沒選藥卡**:0/29,英文名也不認得。藥名會照樣列在「結構化用藥」,只是沒有出血風險警示。
+  - 安全旗標打中文藥名:原文會照樣顯示,但不會歸到「抗凝血」。
 - 病人只有西藥、沒有中藥時,「請依本次提供的方式使用中藥或營養品」仍會預設勾選並印出:引擎把任何使用中的藥都算成「有中藥」。
 - 病例的「目前用藥」自由文字欄引擎沒有讀。
 
@@ -166,7 +170,7 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 | 誰 | 問題 | 現況 |
 |---|---|---|
 | Ting | C7 的 `c7-avs-safety` 要不要等 C8 patch 一起落地 | **已裁定:C7 先單獨落地**(2026-12-23) |
-| Ting | 短代號改成「獨立成詞才擋」、顯示代號列入禁印 | **待裁**;提案與 Rev 2 已含 |
+| Ting | 短代號改成「獨立成詞才擋」、顯示代號列入禁印 | **已裁定:同意**(2026-12-23);Rev 2 已含 |
 | SOL Q1 | 哪些狀態可以不提醒(提案:只有 absent / allergy / unrelated;historical、resolved、other_person 等照樣提醒) | **已裁**:三層 L1/L2/L0,見 Rev 2 |
 | SOL Q2 | 化療、放療已結束,還要不要列出「腫瘤治療中」(預設不勾)。`js/avs.js` 檔頭 §6.2 寫只有進行中才算,C7 測試要求「no longer on chemo」仍要列 | **已裁**:分成治療中、已結束、狀態不明,見 Rev 2 |
 | SOL Q3 | 藥名詞彙。`data/pharmacology/drugs.json` 有 10 種抗凝血/抗血小板藥,引擎認得英文名 8/10(缺 enoxaparin、prasugrel)、**中文名 0/10**、商品名 4/9(缺 Jantoven、Lovenox、Pradaxa、Effient、Brilinta)。庫裡沒有、也不認得的:edoxaban、可邁丁、保栓通、blood thinner、薄血藥 | **已裁**:准擴充,見 Rev 2 |
