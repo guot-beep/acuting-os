@@ -179,10 +179,12 @@
       "source_verification": "not_applicable",
       "sol_review": "pending",
       "clinical_safety": "not_applicable",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "語言資料契約與共用 localization 架構待 Claude 審查;大量 UI 修改交 Codex(UI freeze)"
+        "畫面語言修改交 Codex(UI freeze)",
+        "43 條編碼修復是改內容,要逐條交 correct 並由 Ting 核准",
+        "「Inflammatory bowel syndrome」不可譯成「發炎性腸病／腸躁症」:那是兩種病,要先查原方出處"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package09",
@@ -192,7 +194,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:語言規格通過(英文、繁中、雙語三種模式,不默默換語言)。病人衛教語言跟 R4 用同一個欄位 handoutPreference.language。自帶測試重跑 8/8。"
     },
     {
       "package_id": "package10",
@@ -204,10 +207,13 @@
       "source_verification": "not_applicable",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "關聯類型要對照 data/config/relation_registry.json(29 條邊)審查;安全關聯規則要臨床安全核准"
+        "退役 id 對照要照 ANTIGRAVITY_HANDOFF 的 13 條補齊",
+        "理學檢查與症狀的連結仍缺來源,不准猜",
+        "3 組症狀別名重疊(反胃、咳痰、非刻意體重減輕)待 SOL",
+        "2 張缺方、1 個缺穴待來源與核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package10",
@@ -217,7 +223,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:36 條退役 id 對照,原有 23 條全部指得到現行卡;留空的 13 條已由 Claude 對出。沙參一拆二那條要看原文決定南或北。關聯一律只存一側。自帶測試重跑 6/6。"
     },
     {
       "package_id": "package11",
@@ -229,10 +236,12 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "CEE 資料契約待審:Bastyr 課程與 NCBAHM 國考要獨立來源標記,不能混成一個 board 標記"
+        "Bastyr 針灸 CEE 官方範圍檔不在 curriculum/,要 Ting 提供",
+        "穴位分類新增鍵要連同讀取端一起改,由 Claude 做",
+        "肩前穴缺卡待來源與核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package11",
@@ -242,7 +251,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:學校、國考、補充三軸分開標記,通過。四海穴逐穴對過 Ting 的課件(Wk 8 entry exit 4 seas.pdf#p7-p8),一致。百蟲窩拼音 Baizhongwo → Baichongwo,課程清單與 ACPL 附錄 A 都支持,請交 correct。自帶測試重跑 5/5。"
     },
     {
       "package_id": "package12",

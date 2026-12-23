@@ -91,6 +91,26 @@ Ting 授權後生效的只有「研究與 staging」;P08 的正式上線繼續�
 **現有草稿要改的**(用本機 Rev2 產生檔實測,0/15 符合):禁忌 28/28 條只有英文;就醫條件 15/15 個模組只有英文;
 action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷和穴位按壓寫在一起;8 個指引來源只有自訂代號,要換成可查的 PMID、DOI 或網址。
 
+### P09 / P10 / P11 架構審查(2026-12-22)
+
+三包都是 partial,原因與下一步在 `data/ingest/review_queue.json`。P10 留空的 13 個退役或寫錯的 id,正確對照如下(都是現行卡):
+
+| P06 / P10 用的 id | 改用 |
+|---|---|
+| `formula.du_qi_wan_import_stub` | `formula.du_qi_wan` |
+| `formula.fu_yuan_huo_xue_tang_import_stub` | `formula.fu_yuan_huo_xue_tang` |
+| `formula.ling_jiao_gou_teng_yin` | `formula.ling_jiao_gou_teng_tang` |
+| `herb.han_lian_cao` | `herb.mo_han_lian` |
+| `exam.ankle_anterior_drawer` | `exam.anterior_drawer_ankle` |
+| `exam.mortons_test` | `exam.morton_test` |
+| `exam.slr` | `exam.straight_leg_raise` |
+| `exam.tinels_sign_elbow` | `exam.tinel_elbow` |
+| `exam.valgus_stress_test` | `exam.valgus_stress_knee`(P06 原文標 MCL) |
+| `exam.varus_stress_test` | `exam.varus_stress_knee`(P06 原文標 LCL) |
+| `pattern.insomnia_heart_kidney_disharmony` | `pattern.heart_kidney_not_communicating` |
+| `pattern.liver_fire_flaring` | `pattern.liver_fire` |
+| `pattern.liver_wind_stirring` | `pattern.liver_wind` |
+
 ### 開工授權(2026-12-21,登記到這裡就可以動工,不用再等)
 
 | 批次 | 狀態 | 範圍 |

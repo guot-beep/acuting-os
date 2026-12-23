@@ -7,6 +7,7 @@
 - 修 bug:knowledge-ingest 把症狀卡的 taxonomy_ids 當成症狀卡 id 查,任何新症狀卡都會被誤擋。
 - test-patient-education-contract「PASS — 86 條」;test-knowledge-ingest 30 passed。P08 Rev 7 自帶測試重跑「Total assertion errors: 0」;另外餵 10 種壞輸入,四類沒處理好,寫進 Rev 8 退件。
 - 逐項裁決在 docs/ANTIGRAVITY_HANDOFF.md 的 R4 節。
+- P09/P10/P11 架構審查:三包皆 partial;P10 留空的 13 個 id 對照補齊(13/13 指到現行卡)。
 
 # 2026-12-22 — Codex · 藥櫃搜尋與補登用量
 
