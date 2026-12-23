@@ -1,3 +1,11 @@
+# 2026-12-23 — 安全顯示第二批:GV1 針法矛盾、12 種藥的交互作用後果(Claude;Ting 核准「修好並上線」)
+
+- 分支 claude/safety-display-fix-20261223,疊在 `cc267d8e` 上。只改顯示,穴位與藥物資料 0 筆變動。
+- **GV1**:危險句寫 never perpendicular,針法寫直刺 0.5–1.0,改印「來源衝突」。不顯示針法的穴 22 → 23。課件 AP Point Book p.343 也寫直刺,所以是危險句對不上課件,**哪邊對要 SOL 裁**。
+- 規則只認整個方向被禁;「no perpendicular deep insertion」只禁深刺,不算。**CV14** 的危險句是「shallow oblique … only」,這條規則不攔,仍待 SOL。
+- **12 種藥**:後果寫在 `interaction_en`,藥卡只讀 `effect_*`,原本只印藥名(phenelzine 的血清素症候群)。現在 135 列都印得出後果;這 12 列沒有中文,中文模式照印英文原文。
+- 測試:`node scripts/test-drug-interaction-render.js`(新,進 CI)、`node scripts/test-point-danger-render.js`(加 5 條)。
+
 # 2026-12-23 — 穴位安全顯示:英文危險警告、5 穴針法矛盾(Claude;Ting 核准「修好並上線」)
 
 - 分支 claude/point-danger-en-20261223,併入 claude/c7-point-safety-20261223(`45c69677`,決定清單 T6 小修)。只改顯示,穴位資料 0 筆變動。

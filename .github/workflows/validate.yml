@@ -287,6 +287,8 @@ jobs:
         run: node scripts/test-withheld-depth.js
       - name: per-point danger lines print in both languages (negative controls included)
         run: node scripts/test-point-danger-render.js
+      - name: graded drug interactions print their consequence, not just the drug name (negative control included)
+        run: node scripts/test-drug-interaction-render.js
       - name: point depth dossier (every depth claim beside the course line; warnings are not instructions)
         run: node scripts/test-point-depth-dossier.js
       - name: point depth dossier is current

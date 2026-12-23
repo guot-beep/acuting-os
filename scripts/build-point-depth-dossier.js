@@ -55,7 +55,7 @@ function build() {
   for (const p of pts) {
     const claimsOf = []; for (const f of FIELDS) for (const c of claims(s(p[f]))) claimsOf.push({ field: f, ...c });
     const say = claimsOf.filter((c) => !c.warning), k = course.get(p.code), cc = k ? claims(k.text).filter((c) => !c.warning) : [];
-    const flag = guard({ code: p.code, techniqueNotes: s(p.needling), acumethodZh: s(p.acumethod_zh), acumethodEn: s(p.acumethod_en), cautions: s(p.cautions) });
+    const flag = guard({ code: p.code, techniqueNotes: s(p.needling), acumethodZh: s(p.acumethod_zh), acumethodEn: s(p.acumethod_en), cautions: s(p.cautions), dangerLines: s(p.danger).split("\n").filter(Boolean) });
     const cardMax = Math.max(-1, ...say.map((c) => c.max || -1)), courseMax = Math.max(-1, ...cc.map((c) => c.max || -1)), maxes = [...new Set(say.map((c) => c.max).filter((x) => x))];
     const cardPerp = say.some((c) => c.says.includes("perpendicular")), coursePerp = cc.some((c) => c.says.includes("perpendicular"));
     const issues = [];
