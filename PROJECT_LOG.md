@@ -1,3 +1,170 @@
+# 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
+
+- 併入 `claude/c7-avs-safety-20261223`(`f1284d9c`,2 個 commit),只動 `js/avs.js`、`scripts/test-avs-checkout.js`。**沒有**併 `c7-r4-integrity`(契約/帳本),也沒有併 C8 的兩份 patch。醫學資料、病例 0 筆變動。
+- **改善**:表單提示字 `safety.anticoagulant_use`、`safety.possible_pregnancy` 對得上規則了;「無糖尿病」「not pregnant」這類明確否定不再跳提醒;病人文件擋下 `herb.`/`formula.`/`note.`/`case.` 等內部 id;定稿後再改草稿不會改到定稿。
+- **已知代價(落地前已告知 Ting)**:C8 的 181 條虛構案例,「該提醒卻安靜」5 → 38(修好 4、留下 1、新增 37);整體通過 73 → 78。會變安靜的寫法例如「沒有否認懷孕」「not taking warfarin as prescribed」「aspirin allergy but takes it daily」「無懷孕評估」。
+- 修正稿 `data/staging/c8_clinical_safety/avs_c8_on_c7.patch` 在分支 `claude/c8-clinical-safety-engine-20261223`,等 SOL 審。數字重現:在該分支跑 `node scripts/test-c8-clinical-safety.js --matrix`。
+- 驗證器原文:`test-avs-checkout` 169 passed, 0 failed;`validate-avs-library` PASS — 0 failures, 0 warning(s);`check-validation-ratchet` PASS — no regressions.
+
+# 2026-12-23 — 安全顯示第二批:GV1 針法矛盾、12 種藥的交互作用後果(Claude;Ting 核准「修好並上線」)
+
+- 分支 claude/safety-display-fix-20261223,疊在 `cc267d8e` 上。只改顯示,穴位與藥物資料 0 筆變動。
+- **GV1**:危險句寫 never perpendicular,針法寫直刺 0.5–1.0,改印「來源衝突」。不顯示針法的穴 22 → 23。課件 AP Point Book p.343 也寫直刺,所以是危險句對不上課件,**哪邊對要 SOL 裁**。
+- 規則只認整個方向被禁;「no perpendicular deep insertion」只禁深刺,不算。**CV14** 的危險句是「shallow oblique … only」,這條規則不攔,仍待 SOL。
+- **12 種藥**:後果寫在 `interaction_en`,藥卡只讀 `effect_*`,原本只印藥名(phenelzine 的血清素症候群)。現在 135 列都印得出後果;這 12 列沒有中文,中文模式照印英文原文。
+- 測試:`node scripts/test-drug-interaction-render.js`(新,進 CI)、`node scripts/test-point-danger-render.js`(加 5 條)。
+
+# 2026-12-23 — 穴位安全顯示:英文危險警告、5 穴針法矛盾(Claude;Ting 核准「修好並上線」)
+
+- 分支 claude/point-danger-en-20261223,併入 claude/c7-point-safety-20261223(`45c69677`,決定清單 T6 小修)。只改顯示,穴位資料 0 筆變動。
+- **28 穴英文危險警告**:`danger` 原本只併進中文安全提醒,英文模式漏印 28/28。現在排在英文禁忌段最前面;BL61–BL67 有 6 穴原文是中文,照印並標明來源語言。
+- **5 穴針法矛盾**(SI14、GB22、GB23、CV16、BL10):中文只給斜刺或橫刺、英文卻寫直刺,改為不顯示針法。
+- **連帶修正**:針法被攔的穴,英文禁忌行還印著同一個深度(GB22「0.5-0.8 cun」等),改走同一道守門。
+- 測試 `test-point-danger-render.js`(9 條,含 2 條負控)進 CI。量測:`node scripts/test-point-danger-render.js`。
+- **未處理**:GV1 英文針法寫直刺、危險句寫 never perpendicular;CV14 也有直刺與「只可斜刺」並存。需 SOL 核對後改資料。
+
+# 2026-12-23 — 審核佇列第四輪:P18 第 1–5 批加深正文(Claude)
+
+- 分支 claude/review-queue-d-20261223,疊在 claude/queue-debt-20261222(`55f7c4fd`)上。正式醫學資料、畫面、病例 0 筆變動。
+- 讀過 126 張症狀卡新增的 444 組中英問診與鑑別:中文全文讀完;英文用程式比對數字、藥名、舌脈與警語,對不上的才逐條讀。
+- 中英筆數、證型連結是否存在、既有內容是否保留:0 筆問題。
+- 退件 150 → 172(新增 22 條,正文夾帶 exam.xxx 或 SWCS2)。另有 7 處證型連結不對、5 處中英不一致、12 張英文漏舌脈,寫在派工單。
+- 引擎 INTERNAL_NOTE_RE 加理學檢查 id 與課號,附正反測試;只有 P18 受影響。
+
+# 2026-12-22 — SOL C6 整合:深度外漏、R4 存檔層、佇列清理、學校考試範圍(Claude)
+
+- **深度外漏(Ting 核准,已上線 `8396f9d1`)**:頂端與內文已擋的深度,還從考試重點(期門、大包、缺盆、天突、曲澤、十宣)、配穴(BL45)、研究段(SP12、ST12)印出來;22 個頭皮穴印著程式寫死的「0.2～0.5 寸」。測試 `test-withheld-depth.js`。
+- **R4 存檔層(`claude/c1-r4-data-layer-20261222`,未併,等 D41)**:4 個病例欄位 + 快照 education;虛構病例 12 條測試,含負控與 SQLite 逐值讀回。
+- **佇列**:退件 328 → 150(以第二輪規則計)。164 條機械轉換(`data/staging/queue_lift_20261222/`),14 條已被 SOL 更正取代。**醫學內容入庫 0 條。**
+- **模擬入庫抓到**:P13 的幽門桿菌、急性腎損傷兩張卡寫停藥但沒寫由開藥醫師決定,引擎沒擋、病症驗證器會擋,已退件。
+- **學校考試範圍** `data/exams/school_exam_scope.json`:17 類,12 類有資料、5 類標缺口,標明不是官方範圍;檢驗入庫契約寫進 `KNOWLEDGE_PATCH_CONTRACT.md`。
+# 2026-12-22 — 審核佇列第三輪:P17、P18 來源與正文(Claude)
+
+- 分支 claude/review-queue-c-20261222,基準 b1eef089。只改佇列說明與退件清單;正式醫學資料、畫面、病例、引擎 0 筆變動。
+- P17、P18 來源欄 30 個 PMID 用 Europe PMC 查證:全部存在;2 個指到不相干論文(17 張卡),1 篇作者寫錯(28 穴),1 篇標題範圍標錯(4 張)。
+- 只差架構核准的正文 45 條讀過:41 條沒有問題,4 條退回(EX-LE8 改稿說明、腰痠連到未裁定的證型卡,各中英 2 條)。
+- 15 穴進針深度稿(claude/lr14-st12-safety-review-20261222)引用課件 30 處,逐字對得上頁碼;內容仍待 SOL。
+
+# 2026-12-22 — 審核佇列第二輪:P13、P14 正文審查,引擎補三條規則(Claude)
+
+- 分支 claude/review-queue-b-20261222,基準 0cd2cb32。正式醫學資料、畫面、病例 0 筆變動。
+- 逐張讀 P14 56 張、P13 三批待核准正文、P12 分類記錄 146 筆。佇列:待核准 3263、退件 328、可直接入庫 0。
+- 引擎新增:正文有急症/禁忌/停藥指示 → 要 SOL + 臨床安全(多 225 條);正文夾帶開發註記 → 擋(6 條);qi_blood_fluid 填病邪 → 擋(10 條)。
+- 內容退回:P14 第 1 批 12 張配穴理由寫到卡上沒有的穴;7 張代用方或無出處的方;P13 5 張症狀對應錯(思覺失調症連「意識改變」等)。
+- P13 第一批 383 條、80 張卡備妥等 Ting 核准;拋棄式工作目錄模擬入庫,病症驗證器 0 缺陷、棘輪沒有退步。
+- test-knowledge-ingest 38 passed;queue --check PASS 39 包。
+
+## 2026-12-22 — 蠲痹湯上線,考綱 Appendix C 181/181(Claude)
+
+Ting:「先上」(對「蠲痹湯缺君臣，要不要帶缺口上線」)。
+
+- 新卡 `formula.juan_bi_tang`(《醫學心悟》版):組成 11 味(另加肉桂為替代)、劑量範圍、舌脈、禁忌取自 American Dragon Juan Bi Tang 頁;功效、證型和 AD 181 第 069 條一致。卡片在瀏覽器讀過。
+- 同名異方：課件 p.756、CloudTCM 304、臺灣中藥典第 55 方是另一首七味方，備註寫明不可混用。
+- formula_correctness 天花板 3→4(no-chief 2),baseline history 附 Ting 原話。來源補齊即歸零。
+- 不掛 `field_sources.actions_zh`:formula-standard 把它當「已照模板整理完」的標記並要求君臣。本卡還不夠格，所以不掛;驗證器沒有改。
+- `node scripts/build-board-tags.js`:CH Appendix A 304/304、C 181/181。
+- 卡上看到三個舊有顯示問題(不是這次造成的，沒修):組成摘要把替代藥算進味數(顯示 12 味、實為 11);來源區只列課件、不列網站來源;羌活＋獨活藥對英文有破字。
+
+# 2026-12-22 — 審核佇列重審:模擬入庫、退件 312 條、引擎補兩種擋法(Claude)
+
+- 分支 claude/review-queue-20261222,基準 c9d4166d。正式醫學資料、畫面、病例 0 筆變動。
+- 把 P13、P14、P17、P18 的 patch 在拋棄式工作目錄模擬入庫再跑正式驗證器:P13 三批會新增 515 個擋路缺陷(C11 362、C12 153),引擎原本回報擋下 0。
+- 引擎新增 shape_mismatch(跟正式庫形狀不同,從現有記錄導出)與 value_not_in_vocabulary。原本標「架構通過」的 package13 三批、package18_batch6 改回部分通過。
+- 閘門漏洞:acupuncture_scope 裡有「注意事項」,以前只要架構核准;現在要 SOL + 臨床安全。
+- 230 個 PMID 全部存在;3 個張冠李戴(32698780 乳癌篩檢、37252751 氟斑牙、15238367 西洋參掛人參)。
+- 5 個胸背穴位(SI14、SP21、GB22、GB23、CV16)線上英文卡寫可直刺,中文與課件都不是:更正稿 REVIEW_ONLY,待核准 5、擋下 0。
+- 首次審 package07_batch2、package15_16、package18_19:皆部分通過。test-knowledge-ingest 35 passed;queue --check PASS 39 包。
+
+# 2026-12-22 — R4 病人衛教治理裁決(Claude)
+
+- 分支 claude/r4-patient-education-governance-20261222。新增 docs/PATIENT_EDUCATION_CONTRACT.md、scripts/patient-education-contract.js 與測試;D41 PROPOSED。
+- 正式資料、js、病例 0 筆變動。Production Authorization = NOT_GRANTED。
+- Rev 2 派工(C-R4-01~05):R4 併回 package08;Ting「授權並併進 main」:研究與 staging 解除暫停,正式上線繼續暫停。補 8 語言、Mode B、集合登記條件、Codex 交接。
+- 新卡提案 2 張(cond.rhabdomyolysis、sym.myalgia)在 data/staging/package08/r4_cards/,待核准 2、擋下 0。
+- 修 bug:knowledge-ingest 把症狀卡的 taxonomy_ids 當成症狀卡 id 查,任何新症狀卡都會被誤擋。
+- test-patient-education-contract「PASS — 86 條」;test-knowledge-ingest 30 passed。P08 Rev 7 自帶測試重跑「Total assertion errors: 0」;另外餵 10 種壞輸入,四類沒處理好,寫進 Rev 8 退件。
+- 逐項裁決在 docs/ANTIGRAVITY_HANDOFF.md 的 R4 節。
+- P09/P10/P11 架構審查:三包皆 partial;P10 留空的 13 個 id 對照補齊(13/13 指到現行卡)。
+
+# 2026-12-22 — Codex · 藥櫃搜尋與補登用量
+
+- 分支 codex/inventory-usage-release，基準 e0379699。只改藥櫃 UI 與交接。
+- 虛構品項篩掉後舊操作 1 → 0。補登 12/11 改用途後仍為 12/11，乙方 200 → 195 g，甲方 180 → 180 g。
+- validate-herb-inventory 130 PASS，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
+- build-data、build-site 與 validate-content-junk exit 0。既有方劑參考量提醒保留。正式庫存寫入 0。
+- 發布後用虛構帳本回讀，操作與驗證見 [團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-22-藥櫃搜尋與補登用量codex)。
+
+# 2026-12-21 — P12 標的原子化、考綱標記第二期、學習層編輯往返、審核佇列重建(Claude)
+
+Ting 工作單「大型整合續工」;P12 甲方案由她核准(架構核准不等於醫學內容核准)。正式庫醫學內容 0 筆變動。現況與接手看 `docs/AI_TEAM_HANDOFF.md`。
+
+- **標的原子化**:22 條複合標的拆開,osteoclast FPPS 兩筆合一,舊 id 對照留在 `data/ingest/drugtarget_atomization.json`。161 張藥卡重整:153 張可審、8 張退件。驗證器從此擋複合標的。
+- **考綱標記**:485 → 655 筆。ACPL Appendix A 27/28、BIO Appendix A 條目 55/118 + 舉例 72/110、BIO Appendix C 舉例 18/35。Track A 300 列改存草稿,3 個退役證型 id、28 個過期 exam id 已改。
+- **審核閘門漏洞**:穴位 `danger`/`acumethod`、西藥監測與腎肝考量、證型誤治原本只要架構核准就能入庫,現在都要 SOL + 臨床安全。
+- **審核佇列**:27 → 36 包,擋下 49 → 0,可審 3,586 條。
+- **半年回顧拼音**:簡稱(Mai Dong、Sheng Di)與炮製字(Fa Ban Xia、Chao Bai Zhu)對得到正名。Juan Bi Tang 仍對不到,因為沒有卡。
+- **學習層**:用虛構病例加「編輯再存」往返測試 11 項。寫入閘門沒動。發現改就診日期後學習項目會無聲消失,交 Codex 做整理畫面。
+- **測試**:test-drug-target-query 14、test-knowledge-ingest 28、test-rx-profile 101、validate-case-learning 158,皆 0 失敗。
+
+# 2026-12-21 — 修 bug:半年開藥回顧第二輪(每天總量、假方、假藥味)(Claude)
+
+Ting:「修好半年回顧的計算錯誤」。疊在 75e4f893(跨行漏算)之上,修同一支解析器剩下的四個錯。
+
+- **每天總量讀不到**:「5g. Tid」「5g, tid」中間有標點就沒讀到,那張方不進克數與罐數。
+- **日期當藥味**:「Prescription dated 2026-11-04」被讀成一味 2026 份的藥,其他味的比例幾乎歸零。中文「處方日期2026-…」同。
+- **多算一張方**:藥卡拼音寫「Zhi Chuan Wu / Chuan Wu」,建表沒拆斜線 → 認不出來,結構化連結又補成另一張方。
+- **小數被切開**:「甘草 2.5 g」被讀成份數 2;同一行接服法(「甘草 40 5g tid」)會漏最後一味。
+- **數字**(12/18 私人備份,只在本機跑):確認有開的處方 27 → 24 張(少的 3 張都是假方),有每天總量 17 → 21 張,藥味 108 → 104(少 1 個假藥味、3 個重複連結)。
+- **測試**:`node scripts/test-rx-profile.js` 84 passed / 0 failed(原 72;新測試在前一版上失敗 8 條)。
+- 病例、儲存層、canonical 資料都沒動。「Mai Dong」「Juan Bi Tang」等拼音仍對不到藥卡,只影響分類歸併,不影響份數比例。
+
+# 2026-12-21 — 修 bug:半年開藥回顧漏算每行最後一味藥(Claude)
+
+Ting:「修，直接上線」。
+
+- **問題**:`js/rx-profile.js` 判斷「份數後面是不是單位」時用 `\s`,會跨到下一行。處方下一行是數字開頭(「5g, tid」)時,上一行最後一味整個不見,份數比例與推算的科中罐數跟著錯。
+- **修法**:中文、英文兩條規則都只看同一行(`[^\S\n]`)。同一行寫了單位的照舊不算。
+- **數字**:線上 32 次有開藥(沒標「未確認」)的就診,11 次受影響,每次少一味。用 12/18 備份比對修改前後:59 段處方文字多讀到 25 味、少掉 0 味、處方張數不變。
+- **測試**:`node scripts/test-rx-profile.js` 72 passed / 0 failed(原 66;新測試在舊程式上失敗 4 條)。
+- 病例、儲存層、canonical 資料都沒動。
+
+# 2026-12-16 — Codex · Knowledge V3 試行
+
+- 症狀與辨證鑑別改單卡閱讀、分類與實際關聯導航，可自選兩個證型並排。分支 codex/knowledge-v3，基準 74ac3603。
+- 症狀 154 → 154、鑑別 43 → 43，6,367 對直接關係。五種寬度驗收。375 px 頭痛安全區 y 3,241 → 660，鑑別頁寬 535 → 375。
+- validate-symptom-standard「PASS — 0 blocking defects.」與「validate-comparison-standard: PASS」。互動、建置、分類與引用檢查通過。內容檢查沿用基線。
+- 試行使用合成資料。未改 canonical、病例或寫入閘門。仍有 5 個未解析引用及 1 張無直接關係的症狀卡。
+- Claude、SOL 與 Antigravity 交接見 docs/AI_TEAM_HANDOFF.md。擴展前先核對 docs/KNOWLEDGE_V3_PILOT.md。
+
+## 2026-12-16 — Orchestrator v1:交付驗收工具(Claude)
+
+- **做了什麼**:`scripts/check-delivery-scope.js`(分支前綴 → 憲法 §一 判 HARD/SOFT、刪行/刪檔、同檔碰撞、對 main 衝突、已併入)、`.claude/hooks/readonly-guard.js`、三個唯讀 agent、`acuting-intake` skill、`acuting-dispatch` 指向既有 `skills/`。沒有新佇列檔、沒有改任何資料或畫面。
+- **數字**:`test-check-delivery-scope` 34/34、`test-readonly-guard` 50/50(含 Git Bash 實際 hook 指令:push exit 2、log exit 0、讀 Downloads exit 2);兩支進 CI green job。
+- **乾跑**(main @ de7dcaa3 時的 21 條未併入分支):HARD 1 條(`antigravity/integrate-p0-p11-pharm65-20261216`:js/knowledge.js、styles.css、2 支 scripts,皆來自合併 commit 的衝突解法)、對 main 衝突 7 條、已併入 1 條。
+- **未解**:agent 檔實際被 Claude Code 載入、hook 在子代理裡觸發,要第一次真跑時由 monitor 的「守門自檢」確認(本機 headless CLI 沒登入,量不到)。雲端已有每小時「Antigravity patrol」(會自己落地)與每天 5:00 晨報,跟本工具重疊,是否改用本工具、停掉自動落地,等 Ting 裁定 —— 所以這次**沒有**新增本機排程。
+- **研究包**:auditor 與 intake 直接用 `scripts/knowledge-ingest.js` check/preview/queue(aeff0b85),package 狀態正本是 `data/ingest/review_queue.json`;守門擋 apply/rollback/lift。
+- **下一步**:Ting 裁定巡檢排程(見「未解」)。
+
+## 2026-12-16 — 研究包整合引擎 knowledge-ingest v1(Claude)
+
+Ting:「Knowledge Infrastructure & Mass Ingestion Program」Priority 0/1 基礎設施。
+
+- **做了什麼**:`scripts/knowledge-ingest.js`(discover / check / preview / apply / rollback / lift / queue)+ 契約 `docs/KNOWLEDGE_PATCH_CONTRACT.md` + 審核佇列 `data/ingest/review_queue.json`(P06–P14 共 11 列)+ 欄位擴充登記 `data/ingest/field_extensions.json`(空)。重用 apply-field-ledger 的路徑解析;退役判定與 validate-retired-id-references 同一規則。
+- **數字**:`node scripts/test-knowledge-ingest.js` 23/23;故意弄壞 12 種 12/12 抓到。真資料乾跑(唯讀,沒寫):P13 lift 326 條 → 待核准 326、擋下 0(高風險 51);P14 lift 679 條 → 待核准 504、擋下 175(7 個證型庫沒用過的欄位)。
+- **canonical 資料 0 筆變動**;沒有碰 UI、病例、D1。CI 加兩步(引擎合成測試、佇列格式)。
+- **未做**:P07 安全修正轉契約條目(等 SOL)、P08/P09/P10/P11 契約審查、P06 A/E、核准檔範本與第一次正式 apply。
+- 研究包交件格式已寫進 ANTIGRAVITY_HANDOFF;AI_TEAM_HANDOFF 一段連結。
+
+## 2026-12-16 — 考綱缺卡:桂枝加龍骨牡蠣湯上線、蠲痹湯待裁(Claude)
+
+Ting:「D40 核准，羚角鉤藤飲跟湯是同一首方」「先補那兩張缺的方劑卡」。
+
+- D40 → ACCEPTED。羚角鉤藤飲 → 湯卡(別名表 `scripts/lib/ncbahm-ch-appendix-c.js` ALIASES,產生器／修正器／驗證器共用);湯卡 `on_board_list` 改 true。
+- **桂枝加龍骨牡蠣湯**新卡:7 味、劑量、君臣佐使、功效、主治取自課件 CHM Formulation 2 p.4;證型取自 AD 181 第 053 條;出處典籍與禁忌沒有來源，留空。桂枝湯 formula_family 併入反向關係。卡片在瀏覽器讀過。
+- CH Appendix C 現在 180/181(`node scripts/build-board-tags.js`)。
+- **蠲痹湯未落地，待 Ting 裁定**:考綱英文名指《醫學心悟》版。組成 11 味、劑量範圍、舌脈、禁忌都有 American Dragon 來源，但沒有君臣，會讓 formula_correctness 棘輪 3→4。課件 p.756、CloudTCM 304、臺灣中藥典第 55 方是另一首同名七味方，不可混用。
+- 踩坑：先跑 build-data 再跑 build-board-tags,bundle 的 boardTags 會是舊的，CI「generated data is committed and current」擋下。
+
 ## 2026-12-16 — D40 考綱標記格式第一期(Claude)
 
 Ting:「繼續做考綱標記的欄位格式」。
