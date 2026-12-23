@@ -6100,6 +6100,10 @@ function needlingDepthConflict(point) {
   // 對整串做 /perpendicular/ 會把警告讀成許可,在兩邊其實一致的穴上誤報衝突。
   const enInstruction = enText.split(/CAUTION|⚠|Contraindicat/i)[0];
   if (zhForbidsPerp && /perpendicular/i.test(enInstruction)) return mark("angle");
+  // 修 bug(2026-12-23,SOL C7-2):中文沒寫「嚴禁」兩個字,但針法只給斜刺/橫刺,英文卻指示直刺 —— 同一種矛盾。
+  // SI14、GB22、GB23、CV16(胸壁、胸骨、肺尖)原本因此照印「Perpendicular … 0.5–0.8 cun」。只在危險區攔,四肢穴不動。
+  const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
+  if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhOwn) && !/直刺/.test(zhOwn)) return "angle";
   if (Number.isFinite(zhMax) && Number.isFinite(enMax) && enMax > zhMax + 0.05) return mark("depth");
   return null;
 }
@@ -6119,6 +6123,29 @@ function withholdDepth(point, text) {
   }).join("");
 }
 
+/* 其他畫面(學習卡、速查、圖譜)要印穴位的針刺文字,一律走這裡,不准直接讀原始欄位。
+ * 收原始記錄(acumethod_zh)或轉換後的穴位(acumethodZh)都行。
+ * status:withheld = 有來源衝突,深度已換成標記;no_data = 沒資料(不等於安全);as_recorded = 沒偵測到衝突(也不等於已核准)。 */
+function pointSafetyApi() {
+  return {
+    view(p) {
+      const s = (v) => (Array.isArray(v) ? v.filter(Boolean).join("\n") : String(v || ""));
+      return { code: p.code, techniqueNotes: s(p.techniqueNotes || p.needling), acumethodZh: s(p.acumethodZh || p.acumethod_zh), acumethodEn: s(p.acumethodEn || p.acumethod_en),
+        cautions: [s(p.cautions), s(p.cautions_zh), s(p.contraindications)].filter(Boolean).join("\n") };
+    },
+    conflict(p) { const c = p ? needlingDepthConflict(this.view(p)) : null; return c && !c.endsWith("-soft") ? c : null; },
+    safeField(p, field) {
+      const raw = p ? (Array.isArray(p[field]) ? p[field].filter(Boolean).join("\n") : String(p[field] || "")) : "";
+      if (!raw.trim()) return { status: "no_data", text: "" };
+      if (!this.conflict(p)) return { status: "as_recorded", text: raw };
+      // 針法欄本身整句是指示:方向(直刺)跟深度一起攔,只換數字會留下「Perpendicular insertion」
+      if (/^(acumethod|needling|technique)/i.test(field)) return { status: "withheld", text: contentMode === "english" ? "[needling withheld — source conflict]" : "［針刺方法來源衝突，不顯示］" };
+      return { status: "withheld", text: withholdDepth(this.view(p), raw) };
+    }
+  };
+}
+globalThis.AcuTingPointSafety = pointSafetyApi();
+
 function needlingArticle(point) {
   const parts = [];
   const rawConflict = needlingDepthConflict(point);
@@ -6135,12 +6162,12 @@ function needlingArticle(point) {
     parts.push(contentMode === "english"
       ? {
           self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own contraindication field forbids it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
-          angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion, the English one prescribes it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
+          angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion or gives only oblique/transverse, while the English one prescribes perpendicular. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           depth: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion depth (the English figure is deeper). Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
         }[depthConflict]
       : {
           self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的禁忌欄寫嚴禁直刺。在來源覆核完成前不顯示數字。請查證教材。",
-          angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺而英文指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
+          angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺或只給斜刺、橫刺,英文卻指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
           depth: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針深度的敘述不一致(英文側較深),在來源覆核完成前不顯示數字。請查證教材。",
         }[depthConflict]);
   }

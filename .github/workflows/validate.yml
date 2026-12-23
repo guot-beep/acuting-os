@@ -285,6 +285,10 @@ jobs:
         run: node scripts/test-safety-direction-regressions.js
       - name: withheld needling depth never leaks to other sections
         run: node scripts/test-withheld-depth.js
+      - name: point depth dossier (every depth claim beside the course line; warnings are not instructions)
+        run: node scripts/test-point-depth-dossier.js
+      - name: point depth dossier is current
+        run: node scripts/build-point-depth-dossier.js --check
       - name: knowledge review queue shape
         run: node scripts/knowledge-ingest.js queue --check
       - name: patient education contract (red flags, clinical states, D39 triggers, external image allowlist)
