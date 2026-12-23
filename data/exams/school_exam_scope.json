@@ -145,14 +145,69 @@
       "id": "cee.command",
       "title_zh": "四總穴",
       "title_en": "Command points",
-      "members": null,
+      "members": {
+        "point_sets": [
+          "pointset.four_command"
+        ]
+      },
       "course_sources": [
         "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf"
       ],
       "related_board_nodes": [
         "ACPL III.B.1"
       ],
-      "gap_zh": "point_category_members.json 還沒有總穴、四海、天窗穴這幾類"
+      "disputed_note_zh": "課件另把 GV26 標為急救總穴,屬擴充"
+    },
+    {
+      "id": "cee.four_seas",
+      "title_zh": "四海",
+      "title_en": "Four Seas",
+      "members": {
+        "point_sets": [
+          "pointset.sea_qi",
+          "pointset.sea_blood",
+          "pointset.sea_grain",
+          "pointset.sea_marrow"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Wk 8 entry exit 4 seas.pdf",
+        "curriculum/acupoints/AP Point Book (1).pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.e"
+      ]
+    },
+    {
+      "id": "cee.entry_exit",
+      "title_zh": "入穴、出穴",
+      "title_en": "Entry and exit points",
+      "members": {
+        "point_sets": [
+          "pointset.entry",
+          "pointset.exit"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Wk 8 entry exit 4 seas.pdf",
+        "curriculum/acupoints/AP Point Book (1).pdf"
+      ],
+      "related_board_nodes": []
+    },
+    {
+      "id": "cee.window_sky",
+      "title_zh": "天窗穴",
+      "title_en": "Window of the Sky points",
+      "members": {
+        "point_sets": [
+          "pointset.window_sky"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Window to the Sky & Xi-Cleft points.pdf",
+        "curriculum/acupoints/AP Point Book (1).pdf"
+      ],
+      "related_board_nodes": []
     },
     {
       "id": "cee.crossing",

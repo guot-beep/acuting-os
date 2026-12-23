@@ -1,0 +1,200 @@
+{
+  "dataset": "study_point_sets",
+  "contract": "acuting-study-point-sets-v1",
+  "official_blueprint": false,
+  "review_status": "draft",
+  "policy": [
+    "穴位分類(point_categories)是封閉的標準清單,這裡放它沒有、但課件有整理的組別;不改穴位卡,不抄卡片內容,只存代碼與出處。",
+    "members = 列出的每一份課件都一致的成員;disputed = 課件彼此不同,或跟穴位卡不同。畫面不准把 disputed 當標準答案。",
+    "sources 指到課件抽出的文字檔與頁碼;validate-study-contract.js 會重新從課件抽一次名單來比,改錯代碼會紅。",
+    "依課件整理,不是學校公布的考試範圍,也不是 NCBAHM 考綱。"
+  ],
+  "sources": {
+    "wk8ee": {
+      "file": "curriculum/acupoints/Wk 8 entry exit 4 seas.md",
+      "page": 5
+    },
+    "wk8seas": {
+      "file": "curriculum/acupoints/Wk 8 entry exit 4 seas.md",
+      "page": 7
+    },
+    "apb14": {
+      "file": "curriculum/acupoints/AP Point Book (1).md",
+      "page": 14
+    },
+    "apb15": {
+      "file": "curriculum/acupoints/AP Point Book (1).md",
+      "page": 15
+    },
+    "apb16": {
+      "file": "curriculum/acupoints/AP Point Book (1).md",
+      "page": 16
+    },
+    "win3": {
+      "file": "curriculum/acupoints/Window to the Sky & Xi-Cleft points.md",
+      "page": 3
+    },
+    "lu": {
+      "file": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.md",
+      "page": 2
+    },
+    "li": {
+      "file": "curriculum/acupoints/2 LARGE INTESTINE CHANNEL OF HAND YANG MING.md",
+      "page": 1
+    },
+    "st": {
+      "file": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.md",
+      "page": 5
+    },
+    "tx": {
+      "file": "curriculum/acupoints/Therapeutics Notes Comprehensive (1).md",
+      "page": 33
+    },
+    "du": {
+      "file": "curriculum/acupoints/14 DU CHANNEL (GOVERNING VESSEL).md",
+      "page": 5
+    },
+    "du4": {
+      "file": "curriculum/acupoints/14 DU CHANNEL (GOVERNING VESSEL).md",
+      "page": 4
+    },
+    "bl": {
+      "file": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.md",
+      "page": 2
+    }
+  },
+  "sets": [
+    {
+      "id": "pointset.four_command",
+      "title_zh": "四總穴",
+      "title_en": "Four command points",
+      "scope_id": "cee.command",
+      "ordered": false,
+      "members": [
+        { "code": "ST36", "role": "abdomen", "sources": ["st"] },
+        { "code": "BL40", "role": "lower_back", "sources": ["tx"] },
+        { "code": "LU7", "role": "head_posterior_neck", "sources": ["lu"] },
+        { "code": "LI4", "role": "face_mouth", "sources": ["li"] }
+      ],
+      "disputed": [
+        { "code": "GV26", "claim_zh": "課件也標 Command Point(急救),屬六總穴的擴充,不在四總穴內", "sources": ["du"] }
+      ]
+    },
+    {
+      "id": "pointset.sea_qi",
+      "title_zh": "四海:氣海",
+      "title_en": "Four Seas: Sea of Qi",
+      "scope_id": "cee.four_seas",
+      "members": [
+        { "code": "CV17", "sources": ["wk8seas", "apb15"] },
+        { "code": "ST9", "sources": ["wk8seas", "apb15"] },
+        { "code": "GV15", "sources": ["wk8seas", "apb15", "du4"] }
+      ],
+      "disputed": [
+        { "code": "GV14", "claim_zh": "第 8 週課件列入;AP Point Book 沒列", "sources": ["wk8seas"] },
+        { "code": "BL10", "claim_zh": "AP Point Book 與膀胱經課件列入;第 8 週課件沒列", "sources": ["apb15", "bl"] }
+      ]
+    },
+    {
+      "id": "pointset.sea_blood",
+      "title_zh": "四海:血海",
+      "title_en": "Four Seas: Sea of Blood",
+      "scope_id": "cee.four_seas",
+      "members": [
+        { "code": "BL11", "sources": ["wk8seas", "apb15"] },
+        { "code": "ST37", "sources": ["wk8seas", "apb15"] },
+        { "code": "ST39", "sources": ["wk8seas", "apb15"] }
+      ],
+      "disputed": []
+    },
+    {
+      "id": "pointset.sea_grain",
+      "title_zh": "四海:水穀之海",
+      "title_en": "Four Seas: Sea of Water and Grain",
+      "scope_id": "cee.four_seas",
+      "members": [
+        { "code": "ST30", "sources": ["wk8seas", "apb15"] },
+        { "code": "ST36", "sources": ["wk8seas", "apb15"] }
+      ],
+      "disputed": []
+    },
+    {
+      "id": "pointset.sea_marrow",
+      "title_zh": "四海:髓海",
+      "title_en": "Four Seas: Sea of Marrow",
+      "scope_id": "cee.four_seas",
+      "members": [
+        { "code": "GV16", "sources": ["wk8seas", "apb15"] },
+        { "code": "GV20", "sources": ["wk8seas", "apb15"] }
+      ],
+      "disputed": [
+        { "code": "GV17", "claim_zh": "AP Point Book 列入;第 8 週課件沒列", "sources": ["apb15"] }
+      ]
+    },
+    {
+      "id": "pointset.entry",
+      "title_zh": "入穴",
+      "title_en": "Entry points",
+      "scope_id": "cee.entry_exit",
+      "members": [
+        { "code": "LU1", "role": "LU", "sources": ["wk8ee", "apb14"] },
+        { "code": "LI4", "role": "LI", "sources": ["wk8ee", "apb14"] },
+        { "code": "ST1", "role": "ST", "sources": ["wk8ee", "apb14"] },
+        { "code": "SP1", "role": "SP", "sources": ["wk8ee", "apb14"] },
+        { "code": "HT1", "role": "HT", "sources": ["wk8ee", "apb14"] },
+        { "code": "SI1", "role": "SI", "sources": ["wk8ee", "apb14"] },
+        { "code": "BL1", "role": "BL", "sources": ["wk8ee", "apb14"] },
+        { "code": "KI1", "role": "KI", "sources": ["wk8ee", "apb14"] },
+        { "code": "PC1", "role": "PC", "sources": ["wk8ee", "apb14"] },
+        { "code": "TE1", "role": "TE", "sources": ["wk8ee", "apb14"] },
+        { "code": "GB1", "role": "GB", "sources": ["wk8ee", "apb14"] },
+        { "code": "LR1", "role": "LR", "sources": ["wk8ee", "apb14"] }
+      ],
+      "disputed": []
+    },
+    {
+      "id": "pointset.exit",
+      "title_zh": "出穴",
+      "title_en": "Exit points",
+      "scope_id": "cee.entry_exit",
+      "members": [
+        { "code": "LU7", "role": "LU", "sources": ["wk8ee", "apb14"] },
+        { "code": "LI20", "role": "LI", "sources": ["wk8ee", "apb14"] },
+        { "code": "ST42", "role": "ST", "sources": ["wk8ee", "apb14"] },
+        { "code": "SP21", "role": "SP", "sources": ["wk8ee", "apb14"] },
+        { "code": "HT9", "role": "HT", "sources": ["wk8ee", "apb14"] },
+        { "code": "SI19", "role": "SI", "sources": ["wk8ee", "apb14"] },
+        { "code": "BL67", "role": "BL", "sources": ["wk8ee", "apb14"] },
+        { "code": "KI22", "role": "KI", "sources": ["wk8ee", "apb14"] },
+        { "code": "PC8", "role": "PC", "sources": ["wk8ee", "apb14"] },
+        { "code": "GB41", "role": "GB", "sources": ["wk8ee", "apb14"] },
+        { "code": "LR14", "role": "LR", "sources": ["wk8ee", "apb14"] }
+      ],
+      "disputed": [
+        { "code": "TE22", "claim_zh": "第 8 週課件的三焦經出穴(括號另註 TE23)", "sources": ["wk8ee"] },
+        { "code": "TE23", "claim_zh": "AP Point Book 的三焦經出穴", "sources": ["apb14"] }
+      ]
+    },
+    {
+      "id": "pointset.window_sky",
+      "title_zh": "天窗穴",
+      "title_en": "Window of the Sky points",
+      "scope_id": "cee.window_sky",
+      "members": [
+        { "code": "ST9", "sources": ["win3", "apb16"] },
+        { "code": "LI18", "sources": ["win3", "apb16"] },
+        { "code": "TE16", "sources": ["win3", "apb16"] },
+        { "code": "BL10", "sources": ["win3", "apb16"] },
+        { "code": "LU3", "sources": ["win3", "apb16"] },
+        { "code": "CV22", "sources": ["win3", "apb16"] },
+        { "code": "SI16", "sources": ["win3", "apb16"] },
+        { "code": "SI17", "sources": ["win3", "apb16"] },
+        { "code": "GV16", "sources": ["win3", "apb16"] },
+        { "code": "PC1", "sources": ["win3", "apb16"] }
+      ],
+      "disputed": [
+        { "code": "GB9", "claim_zh": "天窗穴課件在 SI17 旁以括號加註天衝(GB9);AP Point Book 沒列", "sources": ["win3"] }
+      ]
+    }
+  ]
+}

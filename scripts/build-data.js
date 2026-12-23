@@ -215,6 +215,7 @@ const knowledge = {
   // D40 考綱軸:產生檔(scripts/build-board-tags.js),畫面只讀這份;查不到 = 不顯示考綱標記。
   boardTags: readJson("data/exams/board_tags.json"),
   schoolExamScope: readJson("data/exams/school_exam_scope.json"),
+  studyPointSets: readJson("data/exams/study_point_sets.json"),
   redFlagPatterns: readJson("data/pathology/red_flag_patterns.json"),
   // Initial-intake minimum dataset (2026-08-09). Self-reported race/ethnicity
   // checkboxes are rendered from this list at runtime — see
@@ -395,7 +396,7 @@ const KNOWLEDGE_PARTS = {
     "tcmDiseaseTaxonomy", "patternFamilyVocabulary", "formulaActionGroups",
     "demographicVocabulary", "supplementCategoryVocabulary", "lifestyleFactorVocabulary",
     "exposureVocabulary", "adverseEventVocabulary", "modalityVocabulary",
-    "avsAdviceLibrary", "clinicProfile",
+    "avsAdviceLibrary", "clinicProfile", "boardTags", "schoolExamScope", "studyPointSets",
   ],
   ref: [
     "channelsAndCharts", "pharmDrugs", "pharmDrugClasses", "pharmDrugTargets",

@@ -9,8 +9,9 @@ const rows = (name) => { const c = K.COLLECTIONS[name]; if (!c) return null; con
 const scope = J("data/exams/school_exam_scope.json"), bad = [], out = [];
 const points = rows("acupoints"), exams = rows("exams"), channels = Object.values(J("data/channels/channels_and_charts.json")).map((c) => c.code);
 const nodes = new Set(); for (const r of J("data/exams/board_topic_map.json").records) for (const n of r.nodes) nodes.add(n);
+const SETS = J("data/exams/study_point_sets.json").sets;
 if (scope.official_blueprint !== false) bad.push("official_blueprint 只有拿到學校官方範圍檔、並加上 blueprint_file 才能改") ;
-const KEYS = new Set(["point_categories", "channels", "collections", "exam_refs"]), ids = new Set();
+const KEYS = new Set(["point_categories", "channels", "collections", "exam_refs", "point_sets"]), ids = new Set();
 for (const d of scope.domains) {
   if (!/^cee\.[a-z0-9_]+$/.test(d.id) || ids.has(d.id)) bad.push(`${d.id}: id 格式不對或重複`); ids.add(d.id);
   if (!d.title_zh || !d.title_en) bad.push(`${d.id}: 缺中文或英文標題`);
@@ -23,6 +24,7 @@ for (const d of scope.domains) {
   for (const c of d.members.channels || []) { if (!channels.includes(c)) bad.push(`${d.id}: 經絡 ${c} 不存在`); else n++; }
   for (const c of d.members.collections || []) { const r = rows(c); if (!r || !r.length) bad.push(`${d.id}: 集合 ${c} 不存在或是空的`); else n += r.length; }
   if (d.members.exam_refs) { const m = exams.filter((e) => (e.curriculum_refs || []).some((x) => x.startsWith(d.members.exam_refs))).length; if (!m) bad.push(`${d.id}: 課程編號 ${d.members.exam_refs} 選到 0 筆`); n += m; }
+  for (const id of d.members.point_sets || []) { const s = SETS.find((x) => x.id === id); if (!s || !s.members.length) bad.push(`${d.id}: 穴位組 ${id} 不存在或是空的`); else n += s.members.length; }
   if (!n) bad.push(`${d.id}: 選到 0 筆`); out.push(`${d.id} ${n}`);
 }
 if (scope.domains.length < 13) bad.push(`只讀到 ${scope.domains.length} 類`);

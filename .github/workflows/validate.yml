@@ -947,6 +947,8 @@ jobs:
         run: node scripts/build-board-tags.js --check
       - name: school exam scope selectors resolve and never pose as an official blueprint
         run: node scripts/validate-school-exam-scope.js
+      - name: study contract (point sets re-read from course files, school vs board scope never merged, gaps stated)
+        run: node scripts/validate-study-contract.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: found_in_formulas counts stay within bounds
