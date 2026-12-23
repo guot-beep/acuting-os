@@ -35,4 +35,29 @@ for (const mode of ["bilingual", "english"]) { ctx.contentMode = mode; ok(!/\d/.
 const broken = load((s) => s.replace('if (!raw || !conflict || conflict.endsWith("-soft")) return raw;', "return raw;"));
 ok(/0\.5-0\.8/.test(broken.withholdDepth(X, "斜刺0.5-0.8寸")), "負控:拿掉守門就會漏");
 ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(point, point.combinePointsEn)", "withholdDepth(point, rawText)", "withholdDepth(point, evidenceTextRaw(point))"].every((x) => src.includes(x)), "四個出口都接上守門");
+// ---- C7-2:中文只給斜/橫刺、英文指示直刺;以及共用出口 AcuTingPointSafety ----
+{
+  const psSrc = src.match(/\nconst POINT_SAFETY = \{[\s\S]*?\n\};\nglobalThis\.AcuTingPointSafety = POINT_SAFETY;\n/); if (!psSrc) throw new Error("app.js 找不到 POINT_SAFETY");
+  const c = load(); vm.runInContext(psSrc[0] + "\nthis.PS = POINT_SAFETY;", c); const PS = c.PS; c.contentMode = "bilingual";
+  const byCode = new Map(pts.map((p) => [p.code, p]));
+  const T = (zh, en, cautions) => ({ code: "X1", needling: zh, acumethod_zh: zh, acumethod_en: en, cautions: cautions || "" });
+  ok(PS.conflict(T("斜刺0.3～0.5寸", "Perpendicular or oblique insertion 0.5 cun in the intercostal space")) === "angle", "胸壁:中文斜刺、英文直刺 → 攔");
+  ok(PS.conflict(T("斜刺0.3～0.5寸", "Oblique insertion 0.3–0.5 cun in the intercostal space. CAUTION: deep perpendicular insertion risks pneumothorax.")) === null, "英文的 perpendicular 是警告 → 不攔");
+  ok(PS.conflict(T("直刺或斜刺0.3～0.5寸", "Perpendicular insertion 0.3–0.5 cun", "近大血管、動脈")) === null, "中文本來就准直刺 → 不攔");
+  ok(PS.conflict(T("橫刺0.3～0.5寸", "Perpendicular insertion 0.3–0.5 cun on the dorsum of the foot")) === null, "四肢穴沒有危險結構字樣 → 不攔(仍是資料問題)");
+  // 正式資料:不綁穴位代碼。英文仍指示直刺、中文沒有直刺的危險區穴,每一個都要被攔;資料修好後這裡自然變 0
+  const perp = (p) => /perpendicular/i.test(String(p.acumethod_en || "").split(/CAUTION|⚠|Contraindicat/i)[0]) && !/直刺/.test(String(p.needling || "") + String(p.acumethod_zh || "")) && /斜刺|橫刺|平刺|沿皮/.test(String(p.needling || "") + String(p.acumethod_zh || ""))
+    && /肺尖|近肺|氣胸|胸壁|肋間|胸骨/.test([].concat(p.cautions || [], p.cautions_zh || [], p.contraindications || []).join(""));
+  const hit = pts.filter(perp); ok(hit.every((p) => PS.conflict(p)), `正式資料英文直刺、中文斜橫的胸背穴 ${hit.length} 個全攔:${hit.map((p) => p.code).join(" ")}`);
+  // 共用出口:每一穴每一個會提到針刺的欄位都不能漏深度,也不能把「沒資料」說成安全
+  const FIELDS = ["acumethod_zh", "acumethod_en", "needling", "cautions_zh", "cautions_en", "exam_pearl", "exam_pearl_en", "combine_points_zh", "combine_points_en", "modern_research_zh", "evidence", "clinical_pearls", "contraindications"];
+  const bad = []; let withheld = 0;
+  for (const p of pts) for (const mode of ["bilingual", "english"]) { c.contentMode = mode; const k = PS.conflict(p); for (const f of FIELDS) { const r = PS.safeField(p, f); if (r.status === "withheld") withheld++; if (k && (DEPTH_AFTER.test(r.text) || r.status === "as_recorded")) bad.push(p.code + "/" + f); if (!r.text && r.status !== "no_data") bad.push(p.code + "/" + f + "/空"); } }
+  ok(withheld > 0 && bad.length === 0, `共用出口:攔下 ${withheld} 欄次,漏出 ${bad.length} ${bad.slice(0, 5).join(" ")}`);
+  ok(PS.safeField({ code: "Z" }, "acumethod_en").status === "no_data" && PS.safeField(null, "needling").status === "no_data", "沒資料回 no_data,不回「安全」");
+  ok(!Object.values({ a: PS.safeField(byCode.get("ST36"), "acumethod_zh").status }).includes("safe"), "沒偵測到衝突只說 as_recorded");
+  // 掃描:js/ 底下其他檔要讀穴位針刺欄位,就得走 AcuTingPointSafety
+  const raw = /\.(?:acumethod_(?:zh|en)|acumethod(?:Zh|En)|techniqueNotes)\b/; const off = fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js") && raw.test(fs.readFileSync(path.join(ROOT, "js", f), "utf8")) && !/AcuTingPointSafety/.test(fs.readFileSync(path.join(ROOT, "js", f), "utf8")));
+  ok(off.length === 0, `js/ 沒有繞過守門直接讀針刺欄位的檔 ${off.join(" ")}`);
+}
 console.log(fail ? `FAIL test-withheld-depth: ${fail}` : "PASS test-withheld-depth"); process.exit(fail ? 1 : 0);
