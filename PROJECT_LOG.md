@@ -5,6 +5,86 @@
 - 同名異劑型 1 → 2 個品項。相同兩列預設入庫 400 → 200 g。既有庫存、病例寫入 0 筆。
 - validate-herb-inventory 130 → 151 項，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
 - build-data、build-site、validate-content-junk exit 0。保留既有參考量提醒。發布後比對靜態資產與虛構帳本，不回填歷史資料。
+- 12/23 Claude 接手落地:Codex 用量用完、停在等 CI。那次 CI 紅在搜尋排序那步(run 51267271370),與藥櫃無關。併入 main `4f5e2678` 重跑,另刪 `FORM_WORDS` 重複的 `other` 鍵。
+
+# 2026-12-23 — 更正:C7 診後摘要落地後的通過數是 77,不是 78(Claude)
+
+- 今天「診後摘要安全旗標與病人輸出閘門:C7 單獨落地」那筆寫「整體通過 73 → 78」。78 是連同沒有落地的契約分支 `c7-r4-integrity` 一起量的;只算已落地的 main `44c442cf`,實測 **77/181**。「該提醒卻安靜」5 → 38 不變。
+- 重現:在分支 `claude/c8-clinical-safety-engine-20261223` 跑 `node scripts/test-c8-clinical-safety.js`(不帶參數)。只改本檔。
+
+# 2026-12-23 — D40 第二期:BIO 附錄別名補對(Claude)
+
+- 分支 claude/d40-phase2。只改 `scripts/lib/ncbahm-outline-lists.js` 別名表(+23 條，每條附理由)與產生檔;卡片資料 0 筆變動。
+- BIO Appendix A 標題 55 → 68/118、例子 72 → 83/110;考綱標記 656 → 698 條，舊標記 0 條遺失。量測:`node scripts/build-board-tags.js`。
+- 範圍不確定的不對(tachycardia、strep、Foodborne illness、STI);沒標記 ≠ 不考。
+- 剩下的是缺卡:BIO A 約 7 個標題 + 10 餘個例子、BIO C 17 種補充品、ACPL 肩前。
+
+# 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
+
+- 併入 `claude/c7-avs-safety-20261223`(`f1284d9c`,2 個 commit),只動 `js/avs.js`、`scripts/test-avs-checkout.js`。**沒有**併 `c7-r4-integrity`(契約/帳本),也沒有併 C8 的兩份 patch。醫學資料、病例 0 筆變動。
+- **改善**:表單提示字 `safety.anticoagulant_use`、`safety.possible_pregnancy` 對得上規則了;「無糖尿病」「not pregnant」這類明確否定不再跳提醒;病人文件擋下 `herb.`/`formula.`/`note.`/`case.` 等內部 id;定稿後再改草稿不會改到定稿。
+- **已知代價(落地前已告知 Ting)**:C8 的 181 條虛構案例,「該提醒卻安靜」5 → 38(修好 4、留下 1、新增 37);整體通過 73 → 78。會變安靜的寫法例如「沒有否認懷孕」「not taking warfarin as prescribed」「aspirin allergy but takes it daily」「無懷孕評估」。
+- 修正稿 `data/staging/c8_clinical_safety/avs_c8_on_c7.patch` 在分支 `claude/c8-clinical-safety-engine-20261223`,等 SOL 審。數字重現:在該分支跑 `node scripts/test-c8-clinical-safety.js --matrix`。
+- 驗證器原文:`test-avs-checkout` 169 passed, 0 failed;`validate-avs-library` PASS — 0 failures, 0 warning(s);`check-validation-ratchet` PASS — no regressions.
+
+# 2026-12-23 — 安全顯示第二批:GV1 針法矛盾、12 種藥的交互作用後果(Claude;Ting 核准「修好並上線」)
+
+- 分支 claude/safety-display-fix-20261223,疊在 `cc267d8e` 上。只改顯示,穴位與藥物資料 0 筆變動。
+- **GV1**:危險句寫 never perpendicular,針法寫直刺 0.5–1.0,改印「來源衝突」。不顯示針法的穴 22 → 23。課件 AP Point Book p.343 也寫直刺,所以是危險句對不上課件,**哪邊對要 SOL 裁**。
+- 規則只認整個方向被禁;「no perpendicular deep insertion」只禁深刺,不算。**CV14** 的危險句是「shallow oblique … only」,這條規則不攔,仍待 SOL。
+- **12 種藥**:後果寫在 `interaction_en`,藥卡只讀 `effect_*`,原本只印藥名(phenelzine 的血清素症候群)。現在 135 列都印得出後果;這 12 列沒有中文,中文模式照印英文原文。
+- 測試:`node scripts/test-drug-interaction-render.js`(新,進 CI)、`node scripts/test-point-danger-render.js`(加 5 條)。
+
+# 2026-12-23 — 穴位安全顯示:英文危險警告、5 穴針法矛盾(Claude;Ting 核准「修好並上線」)
+
+- 分支 claude/point-danger-en-20261223,併入 claude/c7-point-safety-20261223(`45c69677`,決定清單 T6 小修)。只改顯示,穴位資料 0 筆變動。
+- **28 穴英文危險警告**:`danger` 原本只併進中文安全提醒,英文模式漏印 28/28。現在排在英文禁忌段最前面;BL61–BL67 有 6 穴原文是中文,照印並標明來源語言。
+- **5 穴針法矛盾**(SI14、GB22、GB23、CV16、BL10):中文只給斜刺或橫刺、英文卻寫直刺,改為不顯示針法。
+- **連帶修正**:針法被攔的穴,英文禁忌行還印著同一個深度(GB22「0.5-0.8 cun」等),改走同一道守門。
+- 測試 `test-point-danger-render.js`(9 條,含 2 條負控)進 CI。量測:`node scripts/test-point-danger-render.js`。
+- **未處理**:GV1 英文針法寫直刺、危險句寫 never perpendicular;CV14 也有直刺與「只可斜刺」並存。需 SOL 核對後改資料。
+
+# 2026-12-23 — 審核佇列第四輪:P18 第 1–5 批加深正文(Claude)
+
+- 分支 claude/review-queue-d-20261223,疊在 claude/queue-debt-20261222(`55f7c4fd`)上。正式醫學資料、畫面、病例 0 筆變動。
+- 讀過 126 張症狀卡新增的 444 組中英問診與鑑別:中文全文讀完;英文用程式比對數字、藥名、舌脈與警語,對不上的才逐條讀。
+- 中英筆數、證型連結是否存在、既有內容是否保留:0 筆問題。
+- 退件 150 → 172(新增 22 條,正文夾帶 exam.xxx 或 SWCS2)。另有 7 處證型連結不對、5 處中英不一致、12 張英文漏舌脈,寫在派工單。
+- 引擎 INTERNAL_NOTE_RE 加理學檢查 id 與課號,附正反測試;只有 P18 受影響。
+
+# 2026-12-22 — SOL C6 整合:深度外漏、R4 存檔層、佇列清理、學校考試範圍(Claude)
+
+- **深度外漏(Ting 核准,已上線 `8396f9d1`)**:頂端與內文已擋的深度,還從考試重點(期門、大包、缺盆、天突、曲澤、十宣)、配穴(BL45)、研究段(SP12、ST12)印出來;22 個頭皮穴印著程式寫死的「0.2～0.5 寸」。測試 `test-withheld-depth.js`。
+- **R4 存檔層(`claude/c1-r4-data-layer-20261222`,未併,等 D41)**:4 個病例欄位 + 快照 education;虛構病例 12 條測試,含負控與 SQLite 逐值讀回。
+- **佇列**:退件 328 → 150(以第二輪規則計)。164 條機械轉換(`data/staging/queue_lift_20261222/`),14 條已被 SOL 更正取代。**醫學內容入庫 0 條。**
+- **模擬入庫抓到**:P13 的幽門桿菌、急性腎損傷兩張卡寫停藥但沒寫由開藥醫師決定,引擎沒擋、病症驗證器會擋,已退件。
+- **學校考試範圍** `data/exams/school_exam_scope.json`:17 類,12 類有資料、5 類標缺口,標明不是官方範圍;檢驗入庫契約寫進 `KNOWLEDGE_PATCH_CONTRACT.md`。
+# 2026-12-22 — 審核佇列第三輪:P17、P18 來源與正文(Claude)
+
+- 分支 claude/review-queue-c-20261222,基準 b1eef089。只改佇列說明與退件清單;正式醫學資料、畫面、病例、引擎 0 筆變動。
+- P17、P18 來源欄 30 個 PMID 用 Europe PMC 查證:全部存在;2 個指到不相干論文(17 張卡),1 篇作者寫錯(28 穴),1 篇標題範圍標錯(4 張)。
+- 只差架構核准的正文 45 條讀過:41 條沒有問題,4 條退回(EX-LE8 改稿說明、腰痠連到未裁定的證型卡,各中英 2 條)。
+- 15 穴進針深度稿(claude/lr14-st12-safety-review-20261222)引用課件 30 處,逐字對得上頁碼;內容仍待 SOL。
+
+# 2026-12-22 — 審核佇列第二輪:P13、P14 正文審查,引擎補三條規則(Claude)
+
+- 分支 claude/review-queue-b-20261222,基準 0cd2cb32。正式醫學資料、畫面、病例 0 筆變動。
+- 逐張讀 P14 56 張、P13 三批待核准正文、P12 分類記錄 146 筆。佇列:待核准 3263、退件 328、可直接入庫 0。
+- 引擎新增:正文有急症/禁忌/停藥指示 → 要 SOL + 臨床安全(多 225 條);正文夾帶開發註記 → 擋(6 條);qi_blood_fluid 填病邪 → 擋(10 條)。
+- 內容退回:P14 第 1 批 12 張配穴理由寫到卡上沒有的穴;7 張代用方或無出處的方;P13 5 張症狀對應錯(思覺失調症連「意識改變」等)。
+- P13 第一批 383 條、80 張卡備妥等 Ting 核准;拋棄式工作目錄模擬入庫,病症驗證器 0 缺陷、棘輪沒有退步。
+- test-knowledge-ingest 38 passed;queue --check PASS 39 包。
+
+## 2026-12-22 — 蠲痹湯上線,考綱 Appendix C 181/181(Claude)
+
+Ting:「先上」(對「蠲痹湯缺君臣，要不要帶缺口上線」)。
+
+- 新卡 `formula.juan_bi_tang`(《醫學心悟》版):組成 11 味(另加肉桂為替代)、劑量範圍、舌脈、禁忌取自 American Dragon Juan Bi Tang 頁;功效、證型和 AD 181 第 069 條一致。卡片在瀏覽器讀過。
+- 同名異方：課件 p.756、CloudTCM 304、臺灣中藥典第 55 方是另一首七味方，備註寫明不可混用。
+- formula_correctness 天花板 3→4(no-chief 2),baseline history 附 Ting 原話。來源補齊即歸零。
+- 不掛 `field_sources.actions_zh`:formula-standard 把它當「已照模板整理完」的標記並要求君臣。本卡還不夠格，所以不掛;驗證器沒有改。
+- `node scripts/build-board-tags.js`:CH Appendix A 304/304、C 181/181。
+- 卡上看到三個舊有顯示問題(不是這次造成的，沒修):組成摘要把替代藥算進味數(顯示 12 味、實為 11);來源區只列課件、不列網站來源;羌活＋獨活藥對英文有破字。
 
 # 2026-12-22 — 審核佇列重審:模擬入庫、退件 312 條、引擎補兩種擋法(Claude)
 

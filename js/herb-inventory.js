@@ -300,7 +300,7 @@
   };
   const BULK_DEFAULT_ORDER = ["nameZh", "brand", "form", "packageG", "stockG", "price", "expiry", "source"];
   const FORM_WORDS = { granule: ["科中", "顆粒", "濃縮顆粒", "granule"], powder: ["濃縮散", "粉", "powder"], capsule: ["膠囊", "capsule"],
-    honeypill: ["蜜丸", "丸劑", "pill"], raw: ["水藥", "飲片", "生藥", "raw"], other: ["其他", "other"], other: ["其他", "other"] };
+    honeypill: ["蜜丸", "丸劑", "pill"], raw: ["水藥", "飲片", "生藥", "raw"], other: ["其他", "other"] };
   const SOURCE_WORDS = { taiwan: ["台灣", "臺灣", "taiwan"], canada: ["加拿大", "canada"], baijia: ["百家"], us_online: ["網購", "美國", "online", "amazon"] };
   const truthy = (v) => /^(y|yes|是|有|v|✓|x|1|true|★)$/i.test(str(v).trim());
   function bulkDate(v) {

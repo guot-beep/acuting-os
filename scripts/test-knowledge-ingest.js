@@ -402,5 +402,34 @@ t("acupuncture_scope:裡面有 precautions → 要 SOL 與臨床安全;證據等
   assert.ok(statusOf(run("limited_adjunctive_evidence"), "zh").reasons.some((x) => /^value_not_in_vocabulary/.test(x)));
 });
 
+t("普通欄位的內文在下急症/禁忌指示 → 要 SOL 與臨床安全;一般內文不升級", () => {
+  const run = (zh, en) => statusOf(KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("etiology", zh, en)), { byItem: ARCH }), "zh");
+  assert.deepStrictEqual(run("突發意識改變須撥打 911。", "Call 911 for sudden altered consciousness.").reasons, ["awaiting_sol", "awaiting_clinical_safety"]);
+  assert.deepStrictEqual(run("急性紅腫關節嚴禁局部進針。", "Do not needle an acutely inflamed joint.").reasons, ["awaiting_sol", "awaiting_clinical_safety"]);
+  assert.deepStrictEqual(run("合併發燒須盡快就醫。", "Fever: go to the emergency department.").reasons, ["awaiting_sol", "awaiting_clinical_safety"], "英文側有指示,中文側也要一起審");
+  assert.strictEqual(run("反覆用力抓握。", "Repetitive gripping.").status, "ready");
+});
+
+t("內文夾帶開發註記(檔名、待建錄)→ 擋;來源欄不受影響", () => {
+  const run = (zh, en) => statusOf(KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("etiology", zh, en)), { byItem: ARCH }), "zh");
+  assert.ok(run("代表方待建錄於 formulas.json。", "Pending canonical formula entry in formulas.json.").reasons.some((x) => /^internal_note_in_content/.test(x)));
+  assert.ok(!run("反覆用力抓握。", "Repetitive gripping.").reasons.some((x) => /^internal_note/.test(x)));
+  // 理學檢查 id 與課號是內部代碼,夾在句子裡就會印到卡片上;單獨一個 id(連結欄)不算
+  assert.ok(run("檢查霍曼氏徵象（exam.homan_sign）。", "Check Homan sign.").reasons.some((x) => /^internal_note_in_content/.test(x)));
+  assert.ok(run("依 SWCS2 檢查主動活動度。", "Assess active ROM.").reasons.some((x) => /^internal_note_in_content/.test(x)));
+  const { INTERNAL_NOTE_RE } = require("./lib/knowledge-collections");
+  for (const ok of ["exam.homan_sign", "swcs2_lab#12", "Physical exam. Check the pulse."]) assert.ok(!INTERNAL_NOTE_RE.test(ok), ok);
+});
+
+t("qi_blood_fluid 只收氣血津液精陰陽,病邪(heat/damp/cold)不算", () => {
+  const { ENTRY_ENUMS } = require("./lib/knowledge-collections.js");
+  const ok = ENTRY_ENUMS["patterns.qi_blood_fluid"];
+  for (const v of ["heat", "damp", "cold"]) assert.ok(!ok.has(v), v);
+  const lib = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/pathology/pattern_library.json"), "utf8")).records;
+  const used = lib.flatMap((r) => r.qi_blood_fluid || []);
+  assert.ok(used.length > 0, "正式庫抽到 0 筆");
+  assert.deepStrictEqual(used.filter((v) => !ok.has(v)), []);
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

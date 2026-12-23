@@ -1966,10 +1966,13 @@
       : "";
 
     const gradedRows = Array.isArray(record.drug_interactions_graded) ? record.drug_interactions_graded : [];
+    /* 修 bug(2026-12-23,安全,凍結例外):12 種藥把後果寫在 interaction_en,這裡只讀 effect_*,
+     * 於是只印藥名 —— phenelzine 印「SSRIs」,沒印「Potentially fatal Serotonin Syndrome」。沒有中文的照印英文原文。 */
+    const gradedEffect = (g) => modeText(g.effect_zh || g.effect_en || g.interaction_en, g.effect_en || g.interaction_en || g.effect_zh);
     const graded = gradedRows.length
       ? `<ul>${gradedRows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           const sev = g.severity || g.grade || "";
           return `<li><strong>${esc(who)}</strong>${sev ? ` <span class="k-tag">${esc(sev)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("")}</ul>`
@@ -1986,7 +1989,7 @@
         const rows = Array.isArray(record.herb_drug_interactions_graded) ? record.herb_drug_interactions_graded : [];
         const list = rows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           return `<li><strong>${esc(who)}</strong>${g.severity ? ` <span class="k-tag">${esc(g.severity)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("");
         return (list ? `<ul>${list}</ul>` : "") + pair(record.herb_drug_interaction_note_zh, record.herb_drug_interaction_note_en);
