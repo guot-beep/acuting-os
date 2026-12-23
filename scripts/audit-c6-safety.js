@@ -136,7 +136,20 @@ function* allPairs(r) {
 }
 const EMERG_ZH = /急診|立即就醫|立即送醫|撥打|救護車|急救/, EMERG_EN = /\b(?:emergenc\w*|911|999|112|ambulance|immediate(?:ly)?|urgent\w*|right away|at once|A&E|ED)\b/i;
 const EMERG_EN_HARD = /\b(?:call 911|emergency (?:care|department|room|services|evaluation|referral)|ambulance)\b/i, EMERG_ZH_ANY = /急|立即|立刻|馬上|盡速|儘速|就醫|轉診|送醫|轉介/;
-function auditBilingualMeaning(cols) {
+/** 中醫病名卡只印 renderTdis 讀到的欄位。直接看那段程式讀了哪些 t.<欄位>,接線之後這裡會自己變。 */
+function tdisFieldsOnCard(src) {
+  const at = src.indexOf("const renderTdis ="); if (at < 0) throw new Error("js/knowledge.js 找不到 renderTdis");
+  const body = src.slice(at, src.indexOf("const renderPatterns", at)); const f = new Set([...body.matchAll(/\bt\.(\w+)/g)].map((m) => m[1]));
+  if (/redFlagRows\(|redFlagsBlock\(/.test(body)) { f.add("red_flags_zh"); f.add("red_flags_en"); }
+  return f;
+}
+function auditTdisHidden(tdis, onCard) {
+  const watch = ["red_flags_zh", "red_flags_en", "treatment_principle_zh", "pathomechanism_zh", "etiology_zh", "key_manifestations_zh"]; const out = [];
+  for (const k of watch) { const ids = tdis.filter((r) => !L.isDeprecated(r) && !L.isEmpty(r[k])).map(L.idOf); if (!ids.length || onCard.has(k)) continue; const flag = /red_flags/.test(k); const r = tdis.find((x) => L.idOf(x) === ids[0]);
+    out.push({ rule: "FIELD_NOT_ON_CARD", severity: flag ? "high" : "low", collection: "tcm_diseases", record_id: `(${ids.length} 張)`, field: k, message_zh: `${ids.length} 張中醫病名卡有 ${k},卡片沒有印${flag ? ";而且因為有值,「⚠ 無安全警訊」標記也不出現" : ""}`, extra: { ...detail(r, k, L.textOf(r[k]), "js/knowledge.js renderTdis", "沒有讀這個欄位", "否", flag ? "Ting(接線或撤下);接線由 Claude/Codex" : "Codex"), affected_count: ids.length } }); }
+  return out;
+}
+function auditBilingualMeaning(cols, onCard = new Set()) {
   const out = [];
   for (const coll of ["conditions", "tcm_diseases", "symptoms", "exams", "drugs", "drug_classes", "herbs", "formulas", "red_flags", "patterns"]) {
     if (!cols[coll]) continue;
@@ -144,7 +157,7 @@ function auditBilingualMeaning(cols) {
       if (L.isDeprecated(r)) continue; const id = L.idOf(r);
       for (const [p, zh, en, ek] of allPairs(r)) {
         const safety = L.REGISTRY.SAFETY_FIELD_RE.test(p) || coll === "red_flags" || coll === "exams";
-        const mk = (rule, severity, disc, msg) => out.push({ rule, severity, collection: coll, record_id: id, field: p, discriminator: disc, message_zh: msg, extra: detail(r, p, zh, ek, en, "欄位有上卡(依 audit-dark-fields)", coll === "drugs" || coll === "herbs" || coll === "formulas" ? "SOL(藥物安全)" : "SOL") });
+        const mk = (rule, severity, disc, msg) => out.push({ rule, severity, collection: coll, record_id: id, field: p, discriminator: disc, message_zh: msg, extra: detail(r, p, zh, ek, en, coll === "tcm_diseases" && !onCard.has(p.split(/[.[]/)[0]) ? "否:中醫病名卡目前不印這個欄位;一接線就會出現" : "是(欄位有上卡)", coll === "drugs" || coll === "herbs" || coll === "formulas" ? "SOL(藥物安全)" : "SOL") });
         if (zh.length < 420) for (const h of polarity(zh, en)) mk("POLARITY", safety ? "high" : "medium", h.id, `中英兩側方向相反的候選:${h.id}`);
         // 119 是臺灣號碼。Ting 在美國執業,英文側都寫 911;988 也是美國專線,同一句混寫就更明顯
         if (/(?<![\d.])119(?!\d)/.test(zh)) mk("EMERGENCY_NUMBER", "high", "119", `中文寫撥打 119(臺灣號碼)${/911/.test(en) ? ",英文同一句寫 911" : ""}${/988/.test(zh) ? ";同句又寫 988(美國專線)" : ""}`);
@@ -200,6 +213,7 @@ function depthlessDose(r) {
   return m.length ? Math.max(...m) : null;
 }
 /** 功效/主治 跟 禁忌 出現同一個證型詞。 */
+const base2 = (s) => String(s).split(/[.[]/)[0];
 const PATTERN_TERMS = ["陰虛火旺", "脾胃虛寒", "脾虛便溏", "氣虛", "血虛", "陽虛", "濕熱", "實熱", "肝陽上亢", "表虛自汗", "陰虛", "痰濕", "食積", "血瘀"];
 const NEG_TAIL = /(?:無火|而火不甚)/;
 function auditIndicationVsContra(cols) {
@@ -236,7 +250,7 @@ function auditStopMedication(cols) {
     if (L.isDeprecated(r)) continue;
     for (const k of Object.keys(r)) {
       if (/artifact|source|note|url/.test(k)) continue;
-      for (const [p, s] of L.strings(r[k], k)) for (const sent of s.split(/[。\n]|\.\s/)) if (STOP_RE.test(sent) && !STOP_OK.test(sent)) out.push({ rule: "STOP_MED_UNQUALIFIED", severity: "low", collection: coll, record_id: L.idOf(r), field: p, discriminator: L.clip(sent, 60), message_zh: "出現停藥/停用字樣,同一句沒有「由處方醫師決定」", extra: detail(r, p, sent, "-", "-", "欄位有上卡", "SOL(藥物安全)") });
+      for (const [p, s] of L.strings(r[k], k)) for (const sent of s.split(/[。\n]|\.\s/)) if (STOP_RE.test(sent) && !STOP_OK.test(sent)) out.push({ rule: "STOP_MED_UNQUALIFIED", severity: "low", collection: coll, record_id: L.idOf(r), field: p, discriminator: L.clip(sent, 60), message_zh: "出現停藥/停用字樣,同一句沒有「由處方醫師決定」", extra: detail(r, p, sent, "-", "-", coll === "tcm_diseases" ? "否:中醫病名卡不印" : "是(欄位有上卡;artifact 類除外)", "SOL(藥物安全)") });
     }
   }
   return out;
@@ -269,10 +283,25 @@ function auditRedFlagAbsence(conds) {
   return conds.filter((r) => !L.isDeprecated(r) && L.isEmpty(r.red_flags_zh) && L.isEmpty(r.red_flags_en) && L.isEmpty(r.red_flag_refs)).map((r) => ({ rule: "RED_FLAGS_ABSENT_SILENT", severity: "medium", collection: "conditions", record_id: L.idOf(r), field: "red_flags_zh", message_zh: `「${r.name_zh}」沒有紅旗,也沒有說明是「查過沒有」還是「還沒查」`, extra: detail(r, "red_flags_zh", "(空)", "-", "-", "區塊整段不出現", "SOL / Antigravity 補來源") }));
 }
 
+/**
+ * 待審稿的英文安全欄有沒有拿通用句湊陣列長度。
+ * 等長閘門會誘發這種寫法:中文有四條具體警告,英文就補「Clinical safety alignment (3): …」。入庫後英文讀者會以為四條都翻了。
+ */
+const PADDING = [/Clinical safety alignment\s*\(\d+\)/i, /individualized habitus depth and contraindication rules/i, /listed on the canonical Chinese card/i, /^Follow individualized Clean Needle Technique \(CNT\) depth and anatomical precautions\.?$/i];
+function auditStagedPadding(tickets) {
+  const rows = [];
+  for (const [id, list] of tickets.byRecord) for (const t of list) {
+    if (!/_en$|En$/.test(t.field)) continue; const lines = t.text.split("\n").filter((x) => PADDING.some((re) => re.test(x.trim())));
+    if (lines.length) rows.push({ package_id: t.package_id, record_id: id, field: t.field, padded_lines: lines.length, total_lines: t.text.split("\n").length, sample: L.clip(lines[0], 140) });
+  }
+  rows.sort((a, b) => (a.package_id + a.record_id < b.package_id + b.record_id ? -1 : 1));
+  return { items: rows.length, records: new Set(rows.map((r) => r.record_id)).size, by_package: L.countBy(rows, (r) => r.package_id), rows };
+}
 function run({ collections, tickets } = {}) {
   const cols = collections || L.loadCollections();
   const rec = (n) => (cols[n] || { records: [] }).records;
-  const raw = [...auditPointSafety(rec("acupoints")), ...auditRoleClaims(rec("acupoints")), ...auditBilingualMeaning(cols), ...auditHerbs(cols), ...auditIndicationVsContra(cols), ...auditExams(rec("exams")), ...auditStopMedication(cols), ...auditRedFlagAbsence(rec("conditions")), ...auditUnreadSafetyKeys(cols)];
+  const onCard = tdisFieldsOnCard(require("fs").readFileSync(require("path").join(L.ROOT, "js", "knowledge.js"), "utf8"));
+  const raw = [...auditPointSafety(rec("acupoints")), ...auditRoleClaims(rec("acupoints")), ...auditBilingualMeaning(cols, onCard), ...auditTdisHidden(rec("tcm_diseases"), onCard), ...auditHerbs(cols), ...auditIndicationVsContra(cols), ...auditExams(rec("exams")), ...auditStopMedication(cols), ...auditRedFlagAbsence(rec("conditions")), ...auditUnreadSafetyKeys(cols)];
   const issues = L.sortIssues(raw.map(L.makeIssue)); let ticketInfo = { checked: false };
   if (tickets) {
     for (const i of issues) {
@@ -280,10 +309,13 @@ function run({ collections, tickets } = {}) {
       const fields = new Set([i.exact_field_path, i.conflicting_field_path, i.field].filter(Boolean).flatMap((f) => String(f).split("/")).map(base));
       const same = all.filter((t) => fields.has(base(t.field)));
       i.existing_ticket = same.length ? { status: "same_field_in_queue", items: [...new Set(same.map((t) => `${t.package_id}:${t.op}:${t.field}`))] } : all.length ? { status: "record_in_queue_other_field", items: [...new Set(all.map((t) => t.package_id))] } : { status: "none_found", items: [] };
+      // 有同欄位的工單 ≠ 真的補到那句警告:讀待審稿的英文,看有沒有那個安全概念
+      const concept = i.rule === "SAFETY_MISSING_EN" && i.collection === "acupoints" ? CONCEPTS.find((c) => i.message_zh.includes(`「${c.id}」`)) : null;
+      if (concept) { const by = all.filter((t) => EN_ON_SCREEN.includes(base2(t.field)) && concept.en.test(t.text)); i.existing_ticket.fixes_this = by.length > 0; i.existing_ticket.fixed_by = [...new Set(by.map((t) => `${t.package_id}:${t.field}`))]; }
     }
     ticketInfo = { checked: true, queue_items: tickets.items, unreadable_patches: tickets.unreadable };
   }
-  return { tool: "audit-c6-safety", contract: "c6-audit-v1", input_fingerprint: L.fingerprint(cols), disclaimer: "全部是待查候選,不是醫學結論。Production Authorization = NOT_GRANTED。", tickets: ticketInfo, counts: { by_severity: L.countBy(issues, (i) => i.severity), by_rule: L.countBy(issues, (i) => i.rule), by_collection: L.countBy(issues, (i) => i.collection) }, issues };
+  return { tool: "audit-c6-safety", contract: "c6-audit-v1", input_fingerprint: L.fingerprint(cols), disclaimer: "全部是待查候選,不是醫學結論。Production Authorization = NOT_GRANTED。", tickets: ticketInfo, staged_padding: tickets ? auditStagedPadding(tickets) : null, counts: { by_severity: L.countBy(issues, (i) => i.severity), by_rule: L.countBy(issues, (i) => i.rule), by_collection: L.countBy(issues, (i) => i.collection) }, issues };
 }
 const render = (r) => {
   const w = process.argv.indexOf("--worklist"); const lines = [`C6 安全矛盾候選 — 輸入指紋 ${r.input_fingerprint}`, JSON.stringify(r.counts.by_severity)];
@@ -292,4 +324,4 @@ const render = (r) => {
   return lines.join("\n");
 };
 if (require.main === module) L.emit(run({ tickets: process.argv.includes("--no-tickets") ? null : L.loadTickets() }), render);
-module.exports = { run, auditPointSafety, auditRoleClaims, auditBilingualMeaning, auditHerbs, auditIndicationVsContra, auditExams, auditStopMedication, auditRedFlagAbsence, auditUnreadSafetyKeys, polarity };
+module.exports = { run, auditPointSafety, auditRoleClaims, auditBilingualMeaning, auditHerbs, auditIndicationVsContra, auditExams, auditStopMedication, auditRedFlagAbsence, auditUnreadSafetyKeys, auditStagedPadding, auditTdisHidden, tdisFieldsOnCard, polarity };

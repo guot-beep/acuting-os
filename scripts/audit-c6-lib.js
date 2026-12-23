@@ -174,7 +174,7 @@ function loadTickets(root = ROOT) {
           items++;
           const id = it.record_id || (it.record && idOf(it.record));
           if (!byRecord.has(id)) byRecord.set(id, []);
-          byRecord.get(id).push({ package_id: p.package_id, op: it.op, field: String(it.field || "") });
+          byRecord.get(id).push({ package_id: p.package_id, op: it.op, field: String(it.field || ""), text: textOf(it.value === undefined ? it.record : it.value) });
         }
       } catch (_) { unreadable.push(`${p.package_id}:${f}`); }
     }

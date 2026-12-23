@@ -100,6 +100,10 @@ const none = new Set();
   ok(d({ with_label_en: "SSRIs", interaction_en: "Potentially fatal" })[0].severity === "high", "未顯示+:後果寫在畫面不讀的鍵會抓,而且是 high");
   ok(d({ with_label_en: "SSRIs", effect_en: "Potentially fatal" }).length === 0, "未顯示-:寫在會讀的鍵不報");
   ok(d({ effect_en: "x", label_recommendation_en: "Monitor" })[0].severity === "medium", "未顯示:同列另有會印的文字 = medium"); }
+{ const p = (text) => S.auditStagedPadding({ byRecord: new Map([["CV3", [{ package_id: "p", op: "deepen", field: "cautions_en", text }]]]) }).items;
+  ok(p("4 cun below navel.\nClinical safety alignment (2): Maintain individualized CNT depth.") === 1, "湊數+:待審稿用通用句補長度會抓"); ok(p("Contraindicated in pregnancy.\nEmpty the bladder first.") === 0, "湊數-:真的翻譯不報"); }
+{ const src = (body) => `const renderTdis = (list) => list.map((t) => \`${body}\`); const renderPatterns = 1;`; const rec = [{ id: "tdis.a", red_flags_zh: ["胸痛 → 送醫"] }];
+  ok(S.auditTdisHidden(rec, S.tdisFieldsOnCard(src("${t.definition_zh}"))).length === 1, "未上卡+:紅旗有資料、卡片沒讀會抓"); ok(S.auditTdisHidden(rec, S.tdisFieldsOnCard(src("${redFlagRows(t)}"))).length === 0, "未上卡-:接線之後自動不報"); }
 /* 9. 推理鏈 */
 { const mk = (link) => ({ symptoms: col([{ id: "sym.t", definition_zh: "x", inquiry_zh: [1], red_flags_zh: ["x"], differentiation_zh: [{ points_to: ["pattern.p"] }], supporting_measurements: ["metric.pain_score"] }]), conditions: col([{ id: "cond.t", sign_symptom_ids: link ? ["sym.t"] : [], red_flags_zh: ["x"], related_patterns: ["pattern.p"] }]), tcm_diseases: col([{ id: "tdis.t" }]), exams: col([{ id: "exam.t", supports_condition_ids: ["cond.t"] }]), patterns: col([{ id: "pattern.p", treatment_principle_zh: "補", typical_points: ["ST36"], typical_formulas: ["formula.f"] }]), pattern_registry: col([{ id: "pattern.p" }]), acupoints: col([{ code: "ST36" }]), extra_points: col([]), formulas: col([{ id: "formula.f", name_zh: "方", composition: [{ herb_id: "herb.h" }] }]), herbs: col([{ id: "herb.h" }]) });
   const topics = [{ id: "t", zh: "測", symptoms: ["sym.t"], conditions: ["cond.t"], tdis: ["tdis.t"] }];

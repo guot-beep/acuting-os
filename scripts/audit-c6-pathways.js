@@ -64,6 +64,7 @@ function run({ collections, topics = TOPICS } = {}) {
   const active = (n, id) => { const r = by[n] && by[n].get(id); return r && !L.isDeprecated(r) ? r : null; };
   const registry = by.pattern_registry || new Map(); const lib = by.patterns || new Map();
   const formulaByName = new Map((cols.formulas ? cols.formulas.records : []).filter((r) => !L.isDeprecated(r)).map((r) => [r.name_zh, L.idOf(r)]));
+  const onCard = require("./audit-c6-safety.js").tdisFieldsOnCard(fs.readFileSync(path.join(L.ROOT, "js", "knowledge.js"), "utf8"));
   const rows = []; const issues = [];
   for (const t of topics) {
     for (const [n, ids] of [["symptoms", t.symptoms], ["conditions", t.conditions], ["tcm_diseases", t.tdis]]) for (const id of ids) if (!active(n, id)) throw new Error(`${t.id}:${id} 不存在或已退役,主題表要更新`);
@@ -110,6 +111,10 @@ function run({ collections, topics = TOPICS } = {}) {
     for (const p of [...unresolved, ...retired]) flag("high", "pat", p, "related_patterns", "證型 id 不存在或已退役");
     for (const p of regOnly) flag("medium", "pat-card", p, "patterns", "證型只在登錄檔,沒有內容卡");
     const condNoPat = conds.filter((c) => !arr(c.related_patterns).length).map(L.idOf); stage.tcm_pattern.conditions_without_pattern = condNoPat;
+
+    // 中醫病名卡:病機、治則、紅旗都有資料,但卡片沒有印(audit-c6-safety 的 FIELD_NOT_ON_CARD)
+    const tdisHidden = ["red_flags_zh", "pathomechanism_zh", "treatment_principle_zh"].filter((k) => !onCard.has(k) && t.tdis.some((i) => !L.isEmpty(by.tcm_diseases.get(i)[k])));
+    put("tcm_disease_card", tdisHidden.length ? "existing_not_rendered" : "existing_reachable", { ids: t.tdis, fields_with_data_not_on_card: tdisHidden });
 
     const cards = pats.map((p) => lib.get(p)).filter((p) => p && !L.isDeprecated(p));
     const noTx = cards.filter((p) => L.isEmpty(p.treatment_principle_zh)).map(L.idOf);
