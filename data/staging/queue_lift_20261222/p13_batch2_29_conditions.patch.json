@@ -1985,27 +1985,6 @@
       ]
     },
     {
-      "item_id": "package13.batch2.metabolic_syndrome.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.metabolic_syndrome",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.fatigue",
-        "sym.excessive_thirst",
-        "sym.limb_heaviness",
-        "sym.hypersomnia"
-      ],
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "Metabolic Syndrome: Updates on Pathophysiology and Management in 2021. (Int J Mol Sci 2022 Jan 12)",
-          "locator": "PMID:35054972",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35054972/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
       "item_id": "package13.batch2.metabolic_syndrome.sources",
       "op": "deepen",
       "record_id": "cond.metabolic_syndrome",
@@ -2374,26 +2353,6 @@
       ]
     },
     {
-      "item_id": "package13.batch2.dyslipidemia.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.dyslipidemia",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.fatigue",
-        "sym.limb_heaviness",
-        "sym.dizziness"
-      ],
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Dyslipidemia: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. (J Am Coll Cardiol 2026 May 19)",
-          "locator": "PMID:41824590",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41824590/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
       "item_id": "package13.batch2.dyslipidemia.sources",
       "op": "deepen",
       "record_id": "cond.dyslipidemia",
@@ -2555,27 +2514,6 @@
         "source": "PMID 36727674（Hepatology 2023）——AASLD 脂肪肝臨床評估與處置指引",
         "note": "心血管疾病為脂肪肝病人首要死因，不可開立未監測肝功能之宣稱保肝草藥取代減重與代謝控制。研究包標示:輔助治療證據有限"
       },
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease. (Hepatology 2023 May 1)",
-          "locator": "PMID:36727674",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/36727674/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "item_id": "package13.batch2.nafld.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.nafld",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.fatigue",
-        "sym.hypochondriac_pain",
-        "sym.abdominal_bloating",
-        "sym.limb_heaviness"
-      ],
       "sources": [
         {
           "type": "pubmed",
@@ -4565,6 +4503,11 @@
       "evidence_to_unknown": 54,
       "pmid_fixed_items": 0
     },
-    "note": "只轉形狀與已核對的 PMID;醫學內容一字未改,未核准。"
+    "note": "只轉形狀與已核對的 PMID;醫學內容一字未改,未核准。",
+    "removed_returned_items": [
+      "cond.dyslipidemia:sign_symptom_ids",
+      "cond.metabolic_syndrome:sign_symptom_ids",
+      "cond.nafld:sign_symptom_ids"
+    ]
   }
 }

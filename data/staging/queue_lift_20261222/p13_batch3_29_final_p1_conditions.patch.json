@@ -1305,27 +1305,6 @@
       ]
     },
     {
-      "item_id": "package13.batch3.alopecia.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.alopecia",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.hair_loss",
-        "sym.anxiety",
-        "sym.fatigue",
-        "sym.insomnia"
-      ],
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "European expert consensus statement on the systemic treatment of alopecia areata. (J Eur Acad Dermatol Venereol 2024 Apr)",
-          "locator": "PMID:38169088",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/38169088/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
       "item_id": "package13.batch3.alopecia.sources",
       "op": "deepen",
       "record_id": "cond.alopecia",
@@ -2936,28 +2915,6 @@
       ]
     },
     {
-      "item_id": "package13.batch3.schizophrenia.sign_symptom_ids",
-      "op": "fill",
-      "record_id": "cond.schizophrenia",
-      "field": "sign_symptom_ids",
-      "value": [
-        "sym.insomnia",
-        "sym.restlessness",
-        "sym.anxiety",
-        "sym.poor_concentration",
-        "sym.altered_consciousness"
-      ],
-      "sources": [
-        {
-          "type": "pubmed",
-          "title": "Schizophrenia-An Overview. (JAMA Psychiatry 2020 Feb 1)",
-          "locator": "PMID:31664453",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/31664453/",
-          "verified_at": "2026-12-17"
-        }
-      ]
-    },
-    {
       "item_id": "package13.batch3.schizophrenia.sources",
       "op": "fill",
       "record_id": "cond.schizophrenia",
@@ -4405,6 +4362,10 @@
       "evidence_to_unknown": 58,
       "pmid_fixed_items": 0
     },
-    "note": "只轉形狀與已核對的 PMID;醫學內容一字未改,未核准。"
+    "note": "只轉形狀與已核對的 PMID;醫學內容一字未改,未核准。",
+    "removed_returned_items": [
+      "cond.schizophrenia:sign_symptom_ids",
+      "cond.alopecia:sign_symptom_ids"
+    ]
   }
 }

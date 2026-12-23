@@ -29,8 +29,8 @@
 | `package12_batch6` | `antigravity/p12-pharmacology-batch6-20261216` @ `6790070f` | 併入 `package12_atomic` | on_hold |
 | `package12_taxonomy_reconciliation` | `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | 併入 `package12_atomic` | on_hold |
 | `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `78c94ad9` | 待核准 250 · **退件 76**(Ting 0 · SOL/安全 57) | not_ready |
-| `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 待核准 200 · **退件 32**(Ting 25 · SOL/安全 58) | not_ready |
-| `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 待核准 200 · **退件 26**(Ting 11 · SOL/安全 68) | not_ready |
+| `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 待核准 197 · **退件 32**(Ting 25 · SOL/安全 58) | not_ready |
+| `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 待核准 198 · **退件 26**(Ting 11 · SOL/安全 68) | not_ready |
 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `c52795b4` | 待核准 679(Ting 0 · SOL/安全 231) | not_ready |
 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `97df52b7` | 待核准 299 · **退件 16**(Ting 40 · SOL/安全 34) | not_ready |
 | `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 研究文件 | not_ready |
@@ -104,6 +104,11 @@ action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷
 | `package13_batch2` | 血脂異常的症狀連結整組拿掉;代謝症候群、脂肪肝拿掉「肢體沉重」 |
 | `package13_batch3` | 思覺失調症拿掉 `sym.altered_consciousness`;斑禿拿掉疲倦、失眠 |
 | `package12_atomic` | G-CSF 受體位置「骨髓骨髓系」改「骨髓的骨髓系」 |
+| `package17` / `package17_batch3` | PMID 12924840 的作者改成 Peuker E, Cummings M(9 穴 / 19 穴) |
+| `package17_batch6` | EX-LE8 解剖拿掉「非外側腓總神經」這句改稿說明 |
+| `package18_batch3` / `batch4` / `batch5` | 一張卡只列真的用到的出處,不要整批套同一串;MedlinePlus 要給具體頁面 |
+| `package18_batch6` | 來源欄也有那 2 個錯的 PMID(17 張);37338872 只談憂鬱與自殺風險 |
+| `package18_symptoms` | 腰痠先拿掉 `pattern.wind_damp_bi` |
 
 ### 🔁 退件(2026-12-22 晚,Claude 重審)— 照這張修,修完交同一個分支
 
@@ -114,7 +119,7 @@ action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷
 |---|---|---|
 | `package13` | 76 | 風險因子改成物件 `{factor, direction, modifiable, source}`;`direction` 只能是 `increases` / `decreases`,`modifiable` 是 true / false。針灸範圍改成物件 `{can_treat, precautions, co_management, evidence, source}` |
 | `package13_batch2` / `batch3` | 剩 32 / 26 | 只剩風險因子(同上)。證據等級 112 條 Claude 已轉好,**從 `data/staging/queue_lift_20261222/` 那兩份接著改**。另外改寫 `cond.h_pylori_infection`、`cond.acute_kidney_injury`、`cond.cad` 的 `co_management`:講到停藥一律寫「由開藥醫師決定」 |
-| `package18_batch6` | 0 | 不用再改:Claude 已轉好並核對兩個 PMID(37252752、32698717),在 `data/staging/queue_lift_20261222/` |
+| `package18_batch6` | 0 | 形狀與兩個 PMID(37252752、32698717)Claude 已改好,在 `data/staging/queue_lift_20261222/`。**只剩一件**:那份裡 14 條把 PMID 37338872 標成「焦慮與憂鬱」,它只談憂鬱與自殺風險篩檢,標籤要改 |
 | `package07` / `package17` / `package17_batch2` | 8 / 5 / 1 | 甘草、丹參、LU1 已由 SOL 安全更正上線,從 patch 拿掉 |
 | `package17_batch3` | — | BL40 英文刺深(1.0–1.5 寸,中文 0.5–1 寸)跟新增的警告打架,要用 `correct` 一起交。CV16 由 Claude 另案處理 |
 | `package07_batch2` | — | 轉契約格式;PMID 15238367 是西洋參,不能掛人參 |
