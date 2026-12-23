@@ -24,6 +24,11 @@
       "date": "2026-12-01",
       "change": "soap.examFindings / soap.referralDecision 從 no_destination_yet 改為 mapped:schema.sql 加 visit_exam_findings、visit_referral_decisions(投影表 32 → 34)",
       "found_by": "main CI:scripts/test-clinical-sqlite-service.js T5 投影 halt(20766881 起)"
+    },
+    {
+      "date": "2026-12-22",
+      "change": "加 case.clinicalStates / functionalStatus / handoutPreference / foodPreference(投影表 35 → 38,cases 加 6 欄)",
+      "found_by": "docs/PATIENT_EDUCATION_CONTRACT.md §4"
     }
   ],
   "policy": [
@@ -40,9 +45,9 @@
     "validation": "every destination table.column is asserted to exist in schema.sql before this file is written"
   },
   "counts": {
-    "total_fields": 132,
+    "total_fields": 137,
     "by_status": {
-      "mapped": 117,
+      "mapped": 122,
       "no_destination_yet": 15
     }
   },
@@ -1275,6 +1280,46 @@
       "source_field": "prePostScores",
       "transformation": "array→rows (parent visit_id): metricId→metric_id, scoreBefore→score_before, scoreAfter→score_after ('' → NULL), note→note",
       "note": "Phase B2(2026-12-02,Ting「核准 Phase B」「SOAP 加前後欄位」)。同一次就診的治療前 / 後分數;outcomeMetrics 是一診一個值,存不下兩個時間點,所以另開一欄而不改它的語意。'' = 沒量 → NULL,0 是量了 0 分(D4,兩者不合併)。同一指標一診可以多筆(部位寫在 note);前後都沒量、也沒備註的整筆 normalizer 不存。"
+    },
+    {
+      "source_scope": "case",
+      "source_field": "clinicalStates",
+      "destination": "case_clinical_states[]",
+      "transformation": "array→rows (parent case_id, seq = 原順序)",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "病人衛教契約 §4(2026-12-22,additive;D41 核准前沒有畫面會寫)。append-only。不認得的 state 原樣保留,判讀時算不知道。"
+    },
+    {
+      "source_scope": "case",
+      "source_field": "functionalStatus",
+      "destination": "cases.mobility_support / vision_format / hand_dexterity / fall_risk + case_thermal_sensation[]",
+      "transformation": "object→columns + array→rows",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "病人衛教契約 §4(2026-12-22,additive;D41 核准前沒有畫面會寫)。'' → NULL(沒問過);'unknown' 照存(問了不知道)。"
+    },
+    {
+      "source_scope": "case",
+      "source_field": "handoutPreference",
+      "destination": "cases.handout_language / interpreter_needed",
+      "transformation": "object→columns",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "病人衛教契約 §4(2026-12-22,additive;D41 核准前沒有畫面會寫)。跟介面語言是兩回事。"
+    },
+    {
+      "source_scope": "case",
+      "source_field": "foodPreference",
+      "destination": "case_food_preferences[]",
+      "transformation": "object→rows (kind = rule | cuisine)",
+      "nullable": true,
+      "data_loss_risk": "none",
+      "status": "mapped",
+      "note": "病人衛教契約 §4(2026-12-22,additive;D41 核准前沒有畫面會寫)。"
     }
   ],
   "residual_gaps": {

@@ -387,6 +387,16 @@
     return { ok: true };
   }
 
+  /* 臨床狀態帳本 append-only:原有每一列都要以同樣內容、同樣順序留在最前面,只能往後加。
+   * 少一列「有」,下次重放就可能變成「沒有」或「不知道」,所以改寫與截斷一律拒絕。 */
+  function clinicalStatesExtend(before, after) {
+    const b = before || [], a = after || [];
+    if (a.length < b.length) return { ok: false, reason: `clinical states truncated (${b.length} → ${a.length})` };
+    const row = (e) => JSON.stringify(["key", "state", "asOf", "visitId", "source", "confirmedBy", "reason"].map((k) => String((e && e[k]) ?? "")));
+    for (let i = 0; i < b.length; i++) if (row(b[i]) !== row(a[i])) return { ok: false, reason: `clinical state #${i} rewritten in place` };
+    return { ok: true };
+  }
+
   /* Clinical 契約不變量(Codex audit §2/§4)——單一來源:
    * scripts/validate-clinical-invariants.js(CI)與 app.js 的 import 前驗證
    * 都呼叫這裡,規則只寫一份。回傳 {failures:[], warnings:[]}。 */
@@ -479,15 +489,31 @@
    * 4) 缺 timestamp 或同 timestamp 時不自動選 winner —— latest-wins 需要
    *    「latest」真實存在;比不出先後就把欄位留空 + needsReview,輸出人工
    *    裁決清單,絕不假裝知道答案(D4)。 */
-  const PATIENT_FIELDS = ["birthYearMonth", "birthYear", "sex", "genderIdentity", "raceEthnicity", "raceEthnicityDetail", "occupation", "allergyStatus", "allergies"];
+  /* 衛教契約 §4 的三個「人」層物件欄位。沒有值時**整個鍵不出現**(不是 ""),
+   * 這樣沒填過的舊病例,推導出來的 patient 與 migration plan 跟加欄位之前逐位元組相同。 */
+  const PATIENT_OBJECT_FIELDS = ["functionalStatus", "handoutPreference", "foodPreference"];
+  const PATIENT_FIELDS = ["birthYearMonth", "birthYear", "sex", "genderIdentity", "raceEthnicity", "raceEthnicityDetail", "occupation", "allergyStatus", "allergies", ...PATIENT_OBJECT_FIELDS];
   const SET_LIKE_FIELDS = new Set(["raceEthnicity"]);
+
+  // 物件欄位:鍵排序、空值不算;全空 = 沒填過。"unknown" 是問過的答案,不是空。
+  function canonicalObject(v) {
+    if (Array.isArray(v)) return v.map(canonicalObject).filter((x) => x !== undefined).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+    if (!v || typeof v !== "object") return v === "" || v === null ? undefined : v;
+    const out = {};
+    for (const k of Object.keys(v).sort()) {
+      const x = canonicalObject(v[k]);
+      if (x !== undefined && !(typeof x === "object" && !Object.keys(x).length)) out[k] = x;
+    }
+    return out;
+  }
 
   function canonicalValue(field, raw) {
     const v = raw ?? "";
+    if (PATIENT_OBJECT_FIELDS.includes(field)) return JSON.stringify(canonicalObject(v) ?? "");
     if (SET_LIKE_FIELDS.has(field) && Array.isArray(v)) return JSON.stringify([...v].map(String).sort());
     return JSON.stringify(v);
   }
-  function isEmptyCanonical(cv) { return cv === '""' || cv === "[]" || cv === "0" || cv === "null"; }
+  function isEmptyCanonical(cv) { return cv === '""' || cv === "[]" || cv === "{}" || cv === "0" || cv === "null"; }
 
   function derivePatientsFromCases(cases) {
     const byCode = new Map();
@@ -505,7 +531,7 @@
           .map((c) => ({ caseId: c.id, updatedAt: String(c.updatedAt || ""), value: c[f] ?? "", canonical: canonicalValue(f, c[f]) }))
           .filter((e) => !isEmptyCanonical(e.canonical));
         const distinct = [...new Set(nonEmpty.map((e) => e.canonical))];
-        if (distinct.length === 0) { patient[f] = ""; continue; }
+        if (distinct.length === 0) { if (!PATIENT_OBJECT_FIELDS.includes(f)) patient[f] = ""; continue; }
         if (distinct.length === 1) { patient[f] = nonEmpty[0].value; continue; }
         // 真 conflict:記錄全部來源。
         patient.conflicts[f] = nonEmpty.map((e) => ({ value: e.value, caseId: e.caseId, updatedAt: e.updatedAt }));
@@ -591,7 +617,7 @@
     const derived = derivePatientsFromCases(cases);
     const patients = [];
     for (const p of derived) {
-      const fields = Object.fromEntries(["birthYearMonth", "birthYear", "sex", "genderIdentity", "raceEthnicity", "raceEthnicityDetail", "occupation", "allergyStatus", "allergies"].map((f) => p.needsReview.includes(f) ? [f, null] : [f, p[f]]));
+      const fields = Object.fromEntries(PATIENT_FIELDS.filter((f) => f in p).map((f) => p.needsReview.includes(f) ? [f, null] : [f, p[f]]));
       const applied = [];
       for (const adj of adjudications || []) {
         if (adj.patientCode === p.patientCode && p.needsReview.includes(adj.field)) {
@@ -713,6 +739,8 @@
       for (const oldCase of current.cases) {
         const newCase = newById.get(oldCase.id);
         if (!newCase) { failures.push(`case ${oldCase.id} present in current staging but missing from imported envelope (history truncation)`); continue; }
+        const states = clinicalStatesExtend(oldCase.clinicalStates, newCase.clinicalStates);
+        if (!states.ok) failures.push(`case ${oldCase.id}: ${states.reason}`);
         for (const kind of ["agentExposures", "environmentalExposures"]) {
           const oldRows = oldCase[kind] || [];
           const newRows = new Map((newCase[kind] || []).map((r) => [r.id, r]));
@@ -1079,6 +1107,7 @@
     checkClinicalInvariants,
     canonicalEventPayload,
     exposureHistoryExtends,
+    clinicalStatesExtend,
     createExposure,
     applyExposureChange,
     getCurrentExposures,

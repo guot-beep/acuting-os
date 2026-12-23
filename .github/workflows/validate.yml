@@ -797,6 +797,8 @@ jobs:
       # SQLite、寫進去、再讀回來逐欄比對,並印出 105 條規則的互斥分桶
       # (自動 70 / 逐條 28 / 有值就停 2 / 刻意不做 5,合計必須等於 105)。
       # 寫到 os.tmpdir(),不碰 repo,也不需要真實臨床資料。
+      - name: patient education data layer (unknown never becomes absent, append-only, immutable snapshot, round trip)
+        run: node scripts/test-education-data-layer.js
       - name: SQLite shadow export runs (mapping rules actually execute)
         run: node scripts/export-clinical-to-sqlite.js --self-test
 

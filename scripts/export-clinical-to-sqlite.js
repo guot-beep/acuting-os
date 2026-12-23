@@ -29,7 +29,7 @@
  *   node scripts/export-clinical-to-sqlite.js --self-test
  *
  * `--into`(2026-09-01,遷移日加的):不砍檔、不建新檔,而是在**既有的** .db 裡
- * 把 schema.sql 的 35 張投影表整組 DROP 再重建。給 clinical-sqlite-service.js
+ * 把 schema.sql 的 38 張投影表整組 DROP 再重建。給 clinical-sqlite-service.js
  * 用 —— 那個檔案裡還有 clinical_kv(病例信封正本),這支只准碰 schema.sql
  * 列名的表,其餘一律不動。整個重建在單一交易裡,中途失敗就整組回滾,
  * 上一版投影原樣留著。
@@ -221,6 +221,10 @@ const HANDLERS = {
   "case.previousTreatment": () => true,
   "case.icpcChapters": () => true,          // D34:explodeCase → case_icpc_chapters
   "case.careContexts": () => true,          // D34:explodeCase → case_care_contexts
+  "case.clinicalStates": () => true,        // 衛教契約 §4:→ case_clinical_states
+  "case.functionalStatus": () => true,      // → cases 四欄 + case_thermal_sensation
+  "case.handoutPreference": () => true,     // → cases 兩欄
+  "case.foodPreference": () => true,        // → case_food_preferences
   "case.categorySecondary": () => true,     // 11/02:explodeCase → case_category_secondary
   "soap.acupointLinks": () => true,
   "soap.retentionMinutes": () => true,
@@ -361,6 +365,9 @@ for (const c of cases) {
   const row = { id: S(c.id), patient_id: pid, case_title: S(c.caseTitle) || "(未命名)" };
   applySimple(caseRules, c, "cases", row);
   row.id = S(c.id); row.patient_id = pid;                       // 不讓 simple 覆蓋鍵
+  const fs4 = c.functionalStatus || {}, ho = c.handoutPreference || {};
+  Object.assign(row, { mobility_support: S(fs4.mobilitySupport), vision_format: S(fs4.visionFormat), hand_dexterity: S(fs4.handDexterity),
+    fall_risk: S(fs4.fallRisk), handout_language: S(ho.language), interpreter_needed: S(ho.interpreterNeeded) });
   if (!row.case_title) row.case_title = "(未命名)";              // NOT NULL
   put("cases", row);
 
@@ -402,6 +409,11 @@ for (const c of cases) {
   explodeCase("case_icpc_chapters", c.icpcChapters, "icpc_chapter");
   explodeCase("case_care_contexts", c.careContexts, "care_context");
   explodeCase("case_category_secondary", c.categorySecondary, "category");
+  (c.clinicalStates || []).forEach((e, i) => put("case_clinical_states", { case_id: S(c.id), seq: i, state_key: S(e.key), state: S(e.state),
+    as_of: S(e.asOf), visit_id: S(e.visitId), source: S(e.source), confirmed_by: S(e.confirmedBy), reason: S(e.reason) }));
+  (fs4.thermalSensation || []).forEach((r, i) => put("case_thermal_sensation", { case_id: S(c.id), seq: i, site: S(r.site), state: S(r.state), as_of: S(r.asOf) }));
+  for (const [kind, list] of [["rule", (c.foodPreference || {}).rules], ["cuisine", (c.foodPreference || {}).cuisines]])
+    for (const v of (list || [])) if (S(v)) put("case_food_preferences", { case_id: S(c.id), kind, value: S(v) });
   explodeObjects("case_agent_exposures", c.agentExposures, "case_id", S(c.id), "agentexp");
   explodeObjects("case_environmental_exposures", c.environmentalExposures, "case_id", S(c.id), "envexp");
 
@@ -569,7 +581,7 @@ db.exec("COMMIT;");   // 先提交再量檔案大小,否則 fresh 模式印出 0
 const total = [...counts.values()].reduce((a, b) => a + b, 0);
 console.log(`\n合計 ${total} 列,寫在 ${counts.size} 張表。檔案 ${(fs.statSync(outFile).size / 1024).toFixed(0)} KB`);
 console.log(`\n⚠️  ${outFile} 是臨床資料,絕對不可 commit(D7)。`);
-if (INTO) console.log("    這 35 張是查詢用的投影表,由 clinical-sqlite-service.js 在每次存檔後重建;正本是同一個檔案裡的 clinical_kv。");
+if (INTO) console.log("    這 38 張是查詢用的投影表,由 clinical-sqlite-service.js 在每次存檔後重建;正本是同一個檔案裡的 clinical_kv。");
 else console.log("    localStorage 仍是唯一正本;不要這份副本時直接刪檔,app 完全不受影響。");
 
 db.close();
