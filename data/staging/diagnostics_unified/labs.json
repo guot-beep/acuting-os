@@ -1,0 +1,1908 @@
+{
+ "contract": "acuting-diagnostics-staging-v1",
+ "review_status": "REVIEW_ONLY",
+ "note": "機械轉換,不是核准。每筆的 missing 是入庫前還缺什麼;numbers_without_source 核准前要補出處或拿掉。",
+ "records": [
+  {
+   "record": {
+    "id": "lab.cbc",
+    "review_status": "draft",
+    "name_en": "Complete Blood Count (CBC with Differential)",
+    "name_zh": "全血球計數（含白血球分類）",
+    "abbreviations": [
+     "CBC"
+    ],
+    "panel_member_ids": [],
+    "specimen": "Whole blood (EDTA lavender-top tube)",
+    "unit": "WBC x10^3/mcL; RBC x10^6/mcL; Hb g/dL; Hct %; Platelets x10^3/mcL",
+    "unit_si": "WBC x10^9/L; RBC x10^12/L; Hb g/L; Hct L/L; Platelets x10^9/L",
+    "family": "Hematology",
+    "purpose_en": "Assesses all three hematopoietic lineages: red cells and oxygen-carrying capacity (Hb/Hct) with mean corpuscular volume (MCV classifying microcytic, normocytic, macrocytic anemia), white cells and differential (neutrophils, lymphocytes, monocytes, eosinophils, basophils) reflecting infection/inflammation/immune status, and platelets for primary hemostasis.",
+    "purpose_zh": "評估骨髓造血三大細胞系：紅血球攜氧能力（Hb/Hct）與紅血球平均體積（MCV 分類小球性、正球性、大球性貧血）、白血球與五項分類（嗜中性球、淋巴球、單核球、嗜酸性球、嗜鹼性球）反映感染發炎與免疫狀態，以及血小板評估初期止血凝塊能力。",
+    "high_causes_en": [
+     "WBC: bacterial infection, acute inflammation, corticosteroids (demargination), leukemia/myeloproliferative disorders.",
+     "Hb/Hct: dehydration (hemoconcentration), polycythemia vera, chronic hypoxia/COPD, testosterone therapy.",
+     "Platelets: reactive thrombocytosis (iron deficiency, inflammation, post-splenectomy), essential thrombocythemia."
+    ],
+    "high_causes_zh": [
+     "白血球升高：細菌感染、急性發炎、類固醇用藥、白血病／骨髓增生性疾病。",
+     "血紅素／血比容升高：脫水血液濃縮、真性紅血球增多症、慢性缺氧／COPD、睪固酮治療。",
+     "血小板升高：反應性增多（缺鐵、發炎、脾切除後）、原發性血小板增多症。"
+    ],
+    "low_causes_en": [
+     "WBC/ANC: chemotherapy/myelosuppression, viral suppression, autoimmune disease, sepsis, medications (clozapine, methimazole, mycophenolate).",
+     "Hb/Hct: acute/chronic blood loss, iron/B12/folate deficiency, anemia of chronic disease, hemolysis, bone marrow failure.",
+     "Platelets: ITP, heparin-induced thrombocytopenia (HIT), liver cirrhosis/hypersplenism, DIC, medications (valproate, TMP-SMX)."
+    ],
+    "low_causes_zh": [
+     "白血球／嗜中性球低下：化療骨髓抑制、病毒感染、自體免疫、敗血症、藥物（clozapine、methimazole、mycophenolate）。",
+     "血紅素低下：急慢性失血、缺鐵／缺 B12／缺葉酸、慢性病貧血、溶血、骨髓衰竭。",
+     "血小板低下：免疫性血小板低下（ITP）、肝素誘發血小板低下（HIT）、肝硬化脾亢、DIC、藥物（丙戊酸等）。"
+    ],
+    "confounders_en": [
+     "EDTA-induced platelet clumping causes pseudothrombocytopenia (confirm on peripheral smear/citrate tube); acute hemorrhage may show falsely normal Hb initially before plasma equilibration."
+    ],
+    "confounders_zh": [
+     "EDTA 抗凝管致血小板凝集可造成「偽性血小板低下」（須抹片確認）；急性大出血初期尚未體液平衡前血紅素可能暫時看似正常。"
+    ],
+    "range_caveat_en": "Reference intervals vary by sex (higher Hb/Hct in adult males), age (pediatrics), pregnancy (physiologic dilutional anemia), and altitude. A single low Hb screens for anemia but requires MCV/RDW/reticulocytes/iron/B12 to classify etiology; critical ANC (< 500/mcL) or severe thrombocytopenia (< 50,000/mcL) alters immediate infection/bleeding management and acupuncture safety.",
+    "range_caveat_zh": "參考區間隨性別、年齡、懷孕（生理性稀釋貧血）與高海拔而異。單一血紅素偏低僅提示貧血，仍須搭配 MCV、RDW、網狀紅血球與鐵／B12 檢驗鑑別病因；嗜中性球絕對值（ANC < 500/mcL）或血小板嚴重低下（< 50,000/mcL）直接影響感染／出血風險與針灸安全性。",
+    "urgent_referral_en": [
+     "Fever with ANC < 500/mcL (febrile neutropenia -> EMERGENCY 911/ED); Hb < 7 g/dL or symptomatic anemia with chest pain/syncope; platelets < 20,000/mcL or active mucosal bleeding; blasts on differential -> urgent hematology/ED."
+    ],
+    "urgent_referral_zh": [
+     "發燒伴 ANC < 500/mcL（嗜中性球低下發燒——急診危象）；血紅素 < 7 g/dL 或伴胸痛暈厥；血小板 < 20,000/mcL 或黏膜出血；分類出現芽細胞 -> 立即急診／血液科。"
+    ],
+    "related_condition_ids": [
+     "cond.anemia",
+     "cond.iron_deficiency_anemia",
+     "cond.neutropenia",
+     "cond.thrombocytopenia",
+     "cond.polycythemia_vera",
+     "cond.leukemia"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#1"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+     ]
+    }
+   },
+   "missing": [
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "< 500",
+    "< 50,000",
+    "< 7",
+    "< 20,000"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.mcv",
+    "review_status": "draft",
+    "name_en": "Mean Corpuscular Volume (MCV)",
+    "name_zh": "平均紅血球容積（MCV）",
+    "abbreviations": [
+     "MCV"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "fL (femtoliters)",
+    "unit_si": "fL",
+    "family": "Hematology",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Macrocytic (> 100 fL): Vitamin B12 or folate deficiency (megaloblastic), chronic alcohol use, liver disease, hypothyroidism, marked reticulocytosis, myelodysplastic syndrome, drugs (methotrexate, hydroxyurea, zidovudine)."
+    ],
+    "high_causes_zh": [
+     "大球性（>100 fL）：維生素 B12 或葉酸缺乏、長期飲酒、肝病、甲狀腺低下、顯著網狀紅血球增多、骨髓化生不良、藥物（methotrexate 等）。"
+    ],
+    "low_causes_en": [
+     "Microcytic (< 80 fL): Iron deficiency anemia, thalassemia trait/disease, anemia of chronic inflammation (late), sideroblastic anemia, lead toxicity."
+    ],
+    "low_causes_zh": [
+     "小球性（<80 fL）：缺鐵性貧血、地中海型貧血、長期慢性病發炎貧血、鐵粒幼細胞貧血、鉛中毒。"
+    ],
+    "confounders_en": [
+     "Marked reticulocytosis (reticulocytes are larger than mature RBCs), cold agglutinins, or severe hyperglycemia can spuriously elevate MCV; dual iron + B12/folate deficiency masks MCV shift (check RDW and peripheral smear!)."
+    ],
+    "confounders_zh": [
+     "網狀紅血球過多、冷凝集素或極度高血糖會使 MCV 假性偏高；合併缺鐵與缺 B12 會互相抵銷使 MCV 看似正常（須併看 RDW 與血片）。"
+    ],
+    "range_caveat_en": "Reference interval varies by age (higher in newborns, lower in young children) and analyzer. Used as a morphologic classification aid (microcytic < 80 fL, normocytic 80–100 fL, macrocytic > 100 fL) — NEVER a standalone diagnosis because combined deficiencies (e.g., iron + B12) can yield a misleadingly normal MCV!",
+    "range_caveat_zh": "參考區間隨年齡與儀器略有差異。作為貧血形態分類工具（小球 <80 fL、正球 80–100 fL、大球 >100 fL），絕不可單獨判讀——例如同時缺鐵與缺 B12 時 MCV 可能呈現假性正常。",
+    "urgent_referral_en": [
+     "MCV > 110–115 fL with neurologic deficits (subacute combined degeneration from B12 deficiency -> urgent B12/MMA evaluation before giving isolated folate!)."
+    ],
+    "urgent_referral_zh": [
+     "MCV > 110–115 fL 合併肢體麻木步態不穩（維生素 B12 缺乏致脊髓亞急性聯合變性——須優先補測 B12，切勿未排除缺 B12 先單補葉酸！）。"
+    ],
+    "related_condition_ids": [
+     "cond.anemia",
+     "cond.iron_deficiency_anemia",
+     "cond.thalassemia",
+     "cond.vitamin_b12_deficiency"
+    ],
+    "curriculum_refs": [],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/mcv-mean-corpuscular-volume/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "< 80",
+    "80–100 fL",
+    "> 100",
+    "<80",
+    ">100",
+    "> 110",
+    "115 fL"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.rdw",
+    "review_status": "draft",
+    "name_en": "Red Cell Distribution Width (RDW)",
+    "name_zh": "紅血球分布寬度（RDW）",
+    "abbreviations": [
+     "RDW"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "% (RDW-CV) or fL (RDW-SD)",
+    "unit_si": "% or fL",
+    "family": "Hematology",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Iron deficiency anemia (typically low MCV + HIGH RDW), B12/folate deficiency, mixed nutritional deficiencies (normal MCV + HIGH RDW!), recent blood transfusion, marked reticulocytosis, liver disease."
+    ],
+    "high_causes_zh": [
+     "缺鐵性貧血（典型為低 MCV 併高 RDW）、B12／葉酸缺乏、混合營養缺乏（正常 MCV 併高 RDW）、近期輸血、網狀紅血球增多、肝病。"
+    ],
+    "low_causes_en": [
+     "Low RDW is generally not clinically significant (uniform RBC size; note uncomplicated thalassemia minor classically shows low MCV with NORMAL RDW)."
+    ],
+    "low_causes_zh": [
+     "偏低一般無臨床病理意義（紅血球大小均一；單純輕型地中海型貧血典型呈現低 MCV 併正常 RDW）。"
+    ],
+    "confounders_en": [
+     "Cannot distinguish thalassemia from iron deficiency alone without iron studies/ferritin and hemoglobin electrophoresis; rises nonspecifically in chronic inflammatory states."
+    ],
+    "confounders_zh": [
+     "無法單憑 RDW 區分缺鐵與地中海型貧血，仍須搭配鐵蛋白、鐵代謝與血紅素電泳確認。"
+    ],
+    "range_caveat_en": "Quantifies anisocytosis (variation in RBC size); varies by hematology analyzer method (RDW-CV vs RDW-SD). Interpreted alongside MCV — not a standalone diagnostic test.",
+    "range_caveat_zh": "反映紅血球大小不均程度（RDW-CV 或 RDW-SD 依儀器而異）。須搭配 MCV 共同解讀，不能單獨判讀疾病。",
+    "urgent_referral_en": [
+     "High RDW with progressive anemia/cytopenias or older adult iron-deficiency pattern -> prompt medical workup including GI blood loss evaluation."
+    ],
+    "urgent_referral_zh": [
+     "高 RDW 合併進行性貧血或高齡新發缺鐵表現 -> 須轉診醫療評估（含排除消化道慢性出血）。"
+    ],
+    "related_condition_ids": [
+     "cond.iron_deficiency_anemia",
+     "cond.thalassemia",
+     "cond.vitamin_b12_deficiency",
+     "cond.anemia"
+    ],
+    "curriculum_refs": [],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/rdw-red-cell-distribution-width/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.reticulocytes",
+    "review_status": "draft",
+    "name_en": "Reticulocyte Count (Absolute & Index)",
+    "name_zh": "網狀紅血球計數",
+    "abbreviations": [
+     "Retic"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "% of RBCs and absolute count (x10^3/mcL)",
+    "unit_si": "Fraction and x10^9/L",
+    "family": "Hematology",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Appropriate marrow response to acute hemorrhage, hemolytic anemia (immune, G6PD, sickle cell), or early response (5–10 days) to iron/B12/folate/erythropoietin replacement."
+    ],
+    "high_causes_zh": [
+     "急性失血後代償、溶血性貧血（自體免疫、蠶豆症、鐮刀型貧血），或補充鐵劑／B12／葉酸後約 5–10 天之造血恢復期。"
+    ],
+    "low_causes_en": [
+     "Hypoproliferative marrow: untreated iron/B12/folate deficiency, chronic kidney disease (low EPO), anemia of chronic inflammation, aplastic anemia, marrow infiltration, chemotherapy/drug suppression."
+    ],
+    "low_causes_zh": [
+     "骨髓增生低下：未治療之缺鐵／B12／葉酸缺乏、慢性腎病（促紅素不足）、慢性病貧血、再生不良性貧血、骨髓浸潤、化療或藥物抑制。"
+    ],
+    "confounders_en": [
+     "Takes 3–5 days after acute blood loss to rise; interpretation depends on hematocrit correction and concurrent LDH/haptoglobin/bilirubin when evaluating hemolysis."
+    ],
+    "confounders_zh": [
+     "急性失血後需 3–5 天才會上升；評估溶血須合併 LDH、結合珠蛋白與間接膽紅素判讀。"
+    ],
+    "range_caveat_en": "Assesses bone marrow erythropoietic response to anemia; raw percentage MUST be corrected for severity of anemia (absolute reticulocyte count or Reticulocyte Production Index, RPI) — an apparently \"normal\" 1.5% in severe anemia actually indicates inadequate marrow response!",
+    "range_caveat_zh": "評估骨髓對貧血之造血代償能力；百分比必須依貧血程度校正（建議看絕對網狀紅血球數或生成指數 RPI）——重度貧血時看似「正常」的 1.5% 其實代表骨髓反應不足。",
+    "urgent_referral_en": [
+     "Very low reticulocytes with rapidly dropping Hb (aplastic crisis) or briskly elevated reticulocytes with jaundice/dark urine/tachycardia (acute severe hemolysis -> urgent ED/hematology)."
+    ],
+    "urgent_referral_zh": [
+     "極低網狀紅血球伴血紅素驟降（再生不良危象），或顯著升高伴黃疸茶色尿心悸（急性溶血 -> 立即急診／血液科）。"
+    ],
+    "related_condition_ids": [
+     "cond.anemia",
+     "cond.iron_deficiency_anemia",
+     "cond.chronic_kidney_disease"
+    ],
+    "curriculum_refs": [],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/reticulocyte-count/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "1.5%"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.ferritin",
+    "review_status": "draft",
+    "name_en": "Serum Ferritin",
+    "name_zh": "血清鐵蛋白",
+    "abbreviations": [
+     "Ferritin"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "ng/mL",
+    "unit_si": "mcg/L (numerically identical to ng/mL)",
+    "family": "Hematology / Iron Studies",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Acute or chronic inflammation/infection (acute-phase reactant!), liver disease/alcohol/MASLD, hereditary hemochromatosis, iron overload from repeated transfusions, malignancy, Still's disease / HLH (extreme elevation)."
+    ],
+    "high_causes_zh": [
+     "急慢性發炎或感染（急性期反應蛋白！）、肝病／飲酒／脂肪肝、遺傳性血色素沉著症、反覆輸血鐵過載、惡性腫瘤、成人史迪爾氏病／HLH（極端飆升）。"
+    ],
+    "low_causes_en": [
+     "Iron deficiency (most specific single laboratory indicator of depleted iron stores when low), chronic occult GI or menstrual blood loss, malabsorption (celiac, H. pylori, post-bariatric surgery), pregnancy."
+    ],
+    "low_causes_zh": [
+     "鐵缺乏（偏低時為體內鐵庫存耗竭最具特異性指標）、慢性消化道或月經失血、腸道吸收不良（乳糜瀉、胃幽門桿菌、減重手術後）、懷孕。"
+    ],
+    "confounders_en": [
+     "Normal or elevated ferritin DOES NOT rule out iron deficiency if CRP/ESR is elevated, liver enzymes are raised, or patient has CKD/HF; check TSAT and CRP simultaneously."
+    ],
+    "confounders_zh": [
+     "當 CRP／ESR 升高、肝損傷或慢性腎病／心衰存在時，正常或偏高鐵蛋白並不能排除缺鐵，必須同時核對轉鐵蛋白飽和度（TSAT）與 CRP。"
+    ],
+    "range_caveat_en": "CRITICAL REFERENCE VS DIAGNOSTIC THRESHOLD DISTINCTION: Many lab lower reference limits list 10–15 ng/mL, YET clinical guidelines (e.g., AGA/WHO) recognize ferritin < 30–45 ng/mL as indicative of depleted iron stores in otherwise healthy adults, and < 100 ng/mL (with TSAT < 20%) in CKD, heart failure, or chronic inflammation because ferritin is an ACUTE-PHASE REACTANT!",
+    "range_caveat_zh": "「參考區間與臨床閾值差異」關鍵案例：許多檢驗室下限列 10–15 ng/mL，但臨床指引指出健康成人 < 30–45 ng/mL 即常提示鐵庫存耗竭；且因鐵蛋白屬「急性期反應蛋白」，發炎、慢性腎病或心衰病人即使 < 100 ng/mL（併 TSAT < 20%）仍可能功能性缺鐵！",
+    "urgent_referral_en": [
+     "New iron deficiency in men or postmenopausal women (must evaluate for occult GI malignancy/bleeding!); ferritin > 1,000 ng/mL (organ iron overload / hepatic cirrhosis risk or hyperinflammatory syndrome -> specialist evaluation)."
+    ],
+    "urgent_referral_zh": [
+     "男性或停經後女性新發缺鐵須安排腸胃道檢查排除隱性出血或腫瘤；鐵蛋白 > 1,000 ng/mL 具器官鐵沉積或高發炎風險須專科評估。"
+    ],
+    "related_condition_ids": [
+     "cond.iron_deficiency_anemia",
+     "cond.anemia",
+     "cond.cirrhosis",
+     "cond.chronic_kidney_disease"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#2"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/ferritin-blood-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "10–15 ng/mL",
+    "< 30",
+    "45 ng/mL",
+    "< 100",
+    "< 20",
+    "> 1,000"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.iron_tibc_tsat",
+    "review_status": "draft",
+    "name_en": "Serum Iron, TIBC, and Transferrin Saturation (TSAT)",
+    "name_zh": "血清鐵、總鐵結合能（TIBC）與轉鐵蛋白飽和度（TSAT）",
+    "abbreviations": [
+     "Iron / TIBC / TSAT"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "Iron & TIBC: mcg/dL; TSAT: % (Iron / TIBC x 100)",
+    "unit_si": "Iron & TIBC: mcmol/L; TSAT: %",
+    "family": "Hematology / Iron Studies",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "High Iron/TSAT + low/normal TIBC: hereditary hemochromatosis, iron poisoning/excess supplementation, hemolysis, repeated transfusions, acute liver necrosis. High TIBC: iron deficiency, pregnancy, oral estrogens."
+    ],
+    "high_causes_zh": [
+     "血清鐵／TSAT 升高併 TIBC 正常或偏低：血色素沉著症、鐵劑過量、溶血、反覆輸血、急性肝壞死。TIBC 升高：缺鐵、懷孕、口服雌激素。"
+    ],
+    "low_causes_en": [
+     "Low Iron/TSAT + HIGH TIBC: classic iron deficiency. Low Iron/TSAT + LOW/normal TIBC: anemia of chronic inflammation/disease, malnutrition, nephrotic syndrome."
+    ],
+    "low_causes_zh": [
+     "血清鐵／TSAT 偏低併 TIBC 升高：典型缺鐵。血清鐵／TSAT 偏低併 TIBC 偏低或正常：慢性發炎貧血、營養不良、腎病症候群。"
+    ],
+    "confounders_en": [
+     "Recent oral iron pills acutely spike serum iron/TSAT even in iron-deficient patients; always interpret together with ferritin, CBC, and CRP."
+    ],
+    "confounders_zh": [
+     "近期服用鐵劑會短暫拉高血清鐵與 TSAT 造成誤判；必須與鐵蛋白、CBC 及 CRP 綜合判讀。"
+    ],
+    "range_caveat_en": "Serum iron exhibits marked diurnal variation (higher in morning) and shifts rapidly after meals or iron supplements — draw fasting in the morning! TSAT < 20% supports iron deficiency (including functional iron deficiency in inflammation/CKD/HF), whereas persistently elevated TSAT > 45% screens for hereditary hemochromatosis.",
+    "range_caveat_zh": "血清鐵具顯著晝夜節律（晨間較高）並受飲食與鐵劑影響，宜晨間空腹抽血。TSAT < 20% 支持缺鐵（含發炎／腎病／心衰之功能性缺鐵）；持續 > 45% 則須篩查遺傳性血色素沉著症。",
+    "urgent_referral_en": [
+     "Acute iron pill ingestion overdose (especially pediatric — GI hemorrhage, metabolic acidosis, liver failure -> 911/Poison Control); persistent TSAT > 45% with elevated ferritin -> genetic/liver workup."
+    ],
+    "urgent_referral_zh": [
+     "急性鐵劑過量誤食（尤於兒童——致命腸胃出血與代謝酸中毒，立即 911）；持續 TSAT > 45% 併高鐵蛋白須專科評估血鐵沉積。"
+    ],
+    "related_condition_ids": [
+     "cond.iron_deficiency_anemia",
+     "cond.anemia",
+     "cond.chronic_kidney_disease"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#2"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/iron-tests/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "< 20",
+    "> 45",
+    "> 911"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.vitamin_b12",
+    "review_status": "draft",
+    "name_en": "Vitamin B12 (Cobalamin)",
+    "name_zh": "維生素 B12（鈷胺素）",
+    "abbreviations": [
+     "Vit B12"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "pg/mL",
+    "unit_si": "pmol/L",
+    "family": "Hematology / Nutrition",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "B12 supplementation/injections (most common benign cause); unexplained marked elevation without supplements can accompany myeloproliferative disorders, hepatic disease, or renal failure."
+    ],
+    "high_causes_zh": [
+     "補充劑／注射（最常見良性原因）；未補充卻異常飆高時須留意骨髓增生性疾病、肝病或腎衰竭。"
+    ],
+    "low_causes_en": [
+     "Pernicious anemia (intrinsic factor antibodies), strict vegan diet without fortified foods/supplements, LONG-TERM METFORMIN or PPI/H2-blocker therapy, atrophic gastritis, bariatric/ileal resection, celiac/Crohn disease, nitrous oxide exposure."
+    ],
+    "low_causes_zh": [
+     "惡性貧血（內因子抗體）、未額外補充之嚴格純素飲食、長期服用二甲雙胍（metformin）或質子幫浦抑制劑（PPI）、萎縮性胃炎、胃腸減重或迴腸切除、乳糜瀉／克隆氏症、笑氣暴露。"
+    ],
+    "confounders_en": [
+     "Anti-intrinsic factor antibodies can interfere with some competitive immunoassays (falsely normal B12!); isolated high-dose folate can mask megaloblastic anemia while allowing irreversible B12 neurologic degeneration to progress."
+    ],
+    "confounders_zh": [
+     "部分免疫分析法可能受內因子抗體干擾致假正常；單補高劑量葉酸可能掩蓋貧血卻放任不可逆神經退化持續惡化。"
+    ],
+    "range_caveat_en": "CRITICAL BORDERLINE ZONE: Values < 200 pg/mL strongly suggest deficiency, whereas 200–300 (or 350) pg/mL is a grey zone where tissue deficiency may still exist — confirm with elevated Methylmalonic Acid (MMA) and homocysteine! Neurologic injury can occur WITHOUT anemia or macrocytosis.",
+    "range_caveat_zh": "灰區判讀關鍵：< 200 pg/mL 高度支持缺乏，但 200–350 pg/mL 灰區仍可能存在組織缺乏，須加驗甲基丙二酸（MMA）與同半胱胺酸確認！神經損傷可於「尚未出現貧血或大球紅血球前」即已發生。",
+    "urgent_referral_en": [
+     "Progressive paresthesias, loss of vibration/proprioception, ataxia, weakness, or cognitive changes (subacute combined degeneration -> prompt medical B12/MMA evaluation and urgent replacement)."
+    ],
+    "urgent_referral_zh": [
+     "進行性肢端麻木、振動覺／本體感覺喪失、步態不穩或認知改變（脊髓亞急性聯合變性 -> 儘速醫療評估並及早補充）。"
+    ],
+    "related_condition_ids": [
+     "cond.vitamin_b12_deficiency",
+     "cond.peripheral_neuropathy",
+     "cond.anemia"
+    ],
+    "curriculum_refs": [],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "< 200"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.folate",
+    "review_status": "draft",
+    "name_en": "Serum Folate (Vitamin B9)",
+    "name_zh": "血清葉酸（維生素 B9）",
+    "abbreviations": [
+     "Folate"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "ng/mL",
+    "unit_si": "nmol/L",
+    "family": "Hematology / Nutrition",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Folic acid supplementation or fortified food intake (generally benign, though high supplemental folic acid can mask B12-deficiency anemia)."
+    ],
+    "high_causes_zh": [
+     "葉酸補充劑或強化食品攝取（一般良性，但高劑量補充可能掩蓋 B12 缺乏性貧血）。"
+    ],
+    "low_causes_en": [
+     "Inadequate intake/alcohol use disorder, malabsorption (celiac/IBD), increased demand (pregnancy, chronic hemolytic anemia, exfoliative dermatitis), folate-antagonist drugs (methotrexate, trimethoprim, phenytoin, sulfasalazine)."
+    ],
+    "low_causes_zh": [
+     "攝取不足／酒精使用障礙、腸道吸收不良、需求增加（懷孕、慢性溶血）、抗葉酸藥物（methotrexate、trimethoprim、phenytoin、sulfasalazine）。"
+    ],
+    "confounders_en": [
+     "Hemolyzed blood specimens release RBC folate and falsely elevate serum folate; recent single folate-rich meal can transiently normalize serum folate despite depleted tissue stores."
+    ],
+    "confounders_zh": [
+     "檢體溶血會釋出紅血球內葉酸使血清值假性偏高；檢驗前單餐攝取高葉酸食物亦可能短暫掩蓋組織缺乏。"
+    ],
+    "range_caveat_en": "Serum folate reflects recent dietary intake (days) and drops quickly with acute poor intake; RBC folate reflects longer-term stores (months) but has higher lab assay variability. Always check Vitamin B12 alongside folate in macrocytic anemia or neuropathy.",
+    "range_caveat_zh": "血清葉酸反映近數日飲食攝取；紅血球葉酸反映數月儲存量但檢驗室方法變異較大。評估大球性貧血或神經病變時必須與維生素 B12 同時檢查。",
+    "urgent_referral_en": [
+     "Folate deficiency in pregnancy / reproductive potential (neural tube defect risk -> prompt obstetric/primary care supplementation); never treat macrocytic anemia with folate before checking B12."
+    ],
+    "urgent_referral_zh": [
+     "孕期或備孕期葉酸缺乏（胎兒神經管缺陷風險 -> 及早產科評估補充）；大球性貧血切勿在未驗 B12 前單獨補葉酸。"
+    ],
+    "related_condition_ids": [
+     "cond.anemia",
+     "cond.vitamin_b12_deficiency"
+    ],
+    "curriculum_refs": [],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.cmp",
+    "review_status": "draft",
+    "name_en": "Comprehensive Metabolic Panel (CMP)",
+    "name_zh": "全面代謝檢驗套組（CMP）",
+    "abbreviations": [
+     "CMP"
+    ],
+    "panel_member_ids": [],
+    "specimen": "Serum or plasma (fasting often requested for glucose)",
+    "unit": "14 analytes: Na/K/Cl/CO2 (mEq/L), Glucose/BUN/Cr/Ca/TBil (mg/dL), Total Protein/Albumin (g/dL), AST/ALT/ALP (U/L)",
+    "unit_si": "mmol/L (electrolytes/glucose/BUN/Ca), mcmol/L (Cr/TBil), g/L (protein/albumin), U/L (enzymes)",
+    "family": "Chemistry",
+    "purpose_en": "BMP (8 analytes) evaluates fluid/electrolyte balance (Na, K, Cl, CO2/bicarbonate), acid-base status, renal waste clearance (BUN, creatinine), glucose, and calcium; CMP (14 analytes) adds hepatic proteins and enzymes (albumin, total protein, bilirubin, ALP, ALT, AST).",
+    "purpose_zh": "BMP（8 項）評估體液電解質平衡（鈉、鉀、氯、碳酸氫根）、酸鹼狀態、腎臟過濾排泄（BUN、肌酸酐）、血糖與鈣；CMP（14 項）在此基礎上加上肝膽蛋白質與酵素（白蛋白、總蛋白、膽紅素、ALP、ALT、AST）。",
+    "high_causes_en": [
+     "Patterns vary by component: hyperglycemia (diabetes/stress/steroids), azotemia (dehydration/AKI/CKD), hypercalcemia (hyperparathyroidism/malignancy), transaminitis/cholestasis (liver/biliary injury)."
+    ],
+    "high_causes_zh": [
+     "依異常細項判讀：高血糖（糖尿病／壓力／類固醇）、氮質血症（脫水／腎損）、高血鈣（副甲狀腺亢進／腫瘤）、肝膽指數升高（肝細胞或膽道損傷）。"
+    ],
+    "low_causes_en": [
+     "Hypoalbuminemia (malnutrition, cirrhosis, nephrotic syndrome, chronic inflammation — remember to check ionized calcium or albumin-corrected calcium!), hyponatremia/hypokalemia, hypoglycemia."
+    ],
+    "low_causes_zh": [
+     "低白蛋白（營養不良、肝硬化、腎病症候群、慢性發炎——低白蛋白時須評估游離鈣或白蛋白校正鈣！）、低血鈉／低血鉀、低血糖。"
+    ],
+    "confounders_en": [
+     "Non-fasting draw affects glucose; tourniquet stasis/hemolysis skews potassium and calcium; isolated mild incidental abnormality in an asymptomatic patient often warrants repeat confirmation rather than immediate diagnosis."
+    ],
+    "confounders_zh": [
+     "非空腹影響血糖；止血帶綁太久或溶血干擾鉀與鈣；無症狀者單一輕微異常常須複驗確認，不以單次數據定論。"
+    ],
+    "range_caveat_en": "Broad 14-test baseline chemistry screen of electrolytes, acid-base (bicarbonate/CO2), renal function, glucose, calcium, protein/albumin, and hepatobiliary enzymes. Reference ranges vary by lab, fasting status (glucose), age, sex, and pregnancy (lower albumin, higher placental ALP).",
+    "range_caveat_zh": "涵蓋 14 項電解質、酸鹼平衡（碳酸氫根）、腎功能、血糖、鈣、白蛋白與肝膽酵素之基礎生化篩檢。參考區間受檢驗室、空腹狀態、年齡性別與懷孕（孕期白蛋白偏低、胎盤來源 ALP 偏高）影響。",
+    "urgent_referral_en": [
+     "Critical electrolyte shifts (K+ >= 6.0 or <= 2.5 mEq/L, Na+ < 120 or > 160 mEq/L), severe hypoglycemia (< 54 mg/dL) or DKA/HHS pattern, acute creatinine surge with oliguria, or acute severe hepatotoxicity -> urgent/emergency medical care."
+    ],
+    "urgent_referral_zh": [
+     "危急電解質異常（血鉀 >=6.0 或 <=2.5、血鈉 <120 或 >160 mEq/L）、嚴重低血糖或酮酸中毒、肌酸酐驟升併少尿或急性重度肝損傷 -> 緊急醫療／急診處置。"
+    ],
+    "related_condition_ids": [
+     "cond.chronic_kidney_disease",
+     "cond.acute_kidney_injury",
+     "cond.cirrhosis",
+     "cond.hyponatremia",
+     "cond.hyperkalemia",
+     "cond.hypokalemia",
+     "cond.hypercalcemia",
+     "cond.hypocalcemia"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#3"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/"
+     ]
+    }
+   },
+   "missing": [
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    ">= 6.0",
+    "<= 2.5",
+    "< 120",
+    "> 160",
+    "< 54",
+    ">=6.0",
+    "<=2.5",
+    "<120",
+    ">160"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.liver_panel",
+    "review_status": "draft",
+    "name_en": "Liver Function / Hepatic Panel (AST, ALT, ALP, Total & Direct Bilirubin)",
+    "name_zh": "肝膽功能檢驗（AST、ALT、ALP、總／直接膽紅素）",
+    "abbreviations": [
+     "LFTs (AST/ALT/ALP/Bilirubin)"
+    ],
+    "panel_member_ids": [],
+    "specimen": "Serum or plasma",
+    "unit": "AST/ALT/ALP: U/L; Bilirubin: mg/dL",
+    "unit_si": "AST/ALT/ALP: U/L; Bilirubin: mcmol/L",
+    "family": "Chemistry / Hepatobiliary",
+    "purpose_en": "Separate three distinct hepatic dimensions: (1) **hepatocellular injury** (ALT more liver-specific; AST also in cardiac/skeletal muscle), (2) **cholestasis/biliary obstruction** (ALP with GGT and direct bilirubin), and (3) **true hepatic synthetic function** (albumin and PT/INR, rather than transaminases alone).",
+    "purpose_zh": "臨床必須區分三大功能維度：(1) **肝細胞損傷型**（ALT 較具肝特異性、AST 亦存在心肌與骨骼肌）；(2) **膽汁鬱積型**（ALP 與 GGT、直接膽紅素升高）；(3) **肝臟合成功能**（真正反映肝功能者為白蛋白與凝血時間 PT/INR，而非單看轉氨酶）。",
+    "high_causes_en": [
+     "Hepatocellular pattern (AST/ALT predominant): viral hepatitis, MASLD/NAFLD, alcohol-associated liver disease (often AST:ALT >= 2:1), drug/herb-induced liver injury (acetaminophen, statins, Augmentin, He Shou Wu, Lei Gong Teng), ischemic hepatitis.",
+     "Cholestatic pattern (ALP + direct bilirubin predominant): biliary obstruction/gallstones, PBC/PSC, infiltrative liver disease, cholestatic DILI (remember bone growth/Paget/pregnancy also elevate ALP -> check GGT to confirm hepatic origin!).",
+     "Indirect hyperbilirubinemia: Gilbert syndrome, hemolysis."
+    ],
+    "high_causes_zh": [
+     "肝細胞損傷型（AST／ALT 為主）：病毒性肝炎、脂肪肝、酒精性肝病（常見 AST:ALT >=2:1）、藥物或草藥性肝損傷（乙醯胺酚、阿莫西林／克拉維酸、何首烏、雷公藤）、缺血性肝炎。",
+     "膽汁鬱積型（ALP＋直接膽紅素為主）：膽道阻塞／膽結石、原發性膽汁性膽管炎、膽汁鬱積性藥傷（骨骼病變與懷孕亦升高 ALP，須加驗 GGT 確認肝膽來源！）。",
+     "間接膽紅素升高：吉伯特氏症候群、溶血。"
+    ],
+    "low_causes_en": [
+     "Low ALP can be seen in zinc/magnesium deficiency, hypothyroidism, Wilson disease (fulminant), or hypophosphatasia; low AST/ALT rarely pathological (severe B6 deficiency/uremia)."
+    ],
+    "low_causes_zh": [
+     "ALP 偏低可見於鋅鎂缺乏、甲狀腺低下、低磷酸酶症或威爾森氏症；AST／ALT 偏低少見臨床病理意義。"
+    ],
+    "confounders_en": [
+     "Intense strenuous exercise or muscle injury elevates AST (and mildly ALT) — verify with CK! Normal transaminases DO NOT exclude compensated cirrhosis."
+    ],
+    "confounders_zh": [
+     "劇烈運動或肌肉損傷可推升 AST（甚至輕升 ALT），須檢驗 CK 鑑別；轉胺酶正常亦不能排除代償期肝硬化。"
+    ],
+    "range_caveat_en": "AST/ALT/ALP reflect cellular/biliary INJURY rather than true synthetic \"function\" (true liver synthetic function is assessed via albumin and PT/INR!). Note AST also resides in skeletal muscle and myocardium (rhabdomyolysis/vigorous exercise spikes AST > ALT!). True healthy ALT upper limits (ACG: ~29–33 U/L men, 19–25 U/L women) are often lower than many commercial lab cutoffs.",
+    "range_caveat_zh": "AST／ALT／ALP 反映肝細胞或膽道「損傷」，真正肝臟「合成功能」須看白蛋白與 PT／INR！AST 亦存在於骨骼肌與心肌（橫紋肌溶解或劇烈運動可使 AST 升高）；且臨床健康 ALT 上限常低於部分商業檢驗室報告值。",
+    "urgent_referral_en": [
+     "Hy's Law pattern (ALT/AST > 3x ULN + Total Bilirubin > 2x ULN without biliary obstruction), jaundice + coagulopathy (INR >= 1.5) + encephalopathy (ACUTE LIVER FAILURE -> IMMEDIATE ED!), or Charcot triad (fever + jaundice + RUQ pain = ascending cholangitis -> EMERGENCY!)."
+    ],
+    "urgent_referral_zh": [
+     "海氏法則警訊（轉胺酶 >3 倍上限併總膽紅素 >2 倍上限）、黃疸併凝血異常（INR >=1.5）與意識混亂（急性肝衰竭——立即急診！），或發燒＋黃疸＋右上腹痛（急性膽管炎——急症！）。"
+    ],
+    "related_condition_ids": [
+     "cond.cirrhosis",
+     "cond.viral_hepatitis",
+     "cond.chronic_hepatitis_b",
+     "cond.chronic_hepatitis_c",
+     "cond.autoimmune_hepatitis",
+     "cond.primary_biliary_cholangitis",
+     "cond.acute_cholecystitis",
+     "cond.gallstone_disease"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#4"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/liver-function-tests/"
+     ]
+    }
+   },
+   "missing": [
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "29–33 U/L",
+    "19–25 U/L",
+    ">= 2",
+    "> 3",
+    "> 2",
+    ">= 1.5",
+    ">3",
+    ">2",
+    ">=1.5"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.creatinine_egfr",
+    "review_status": "draft",
+    "name_en": "Serum Creatinine and Estimated Glomerular Filtration Rate (eGFR)",
+    "name_zh": "血清肌酸酐與估算腎絲球過濾率（eGFR）",
+    "abbreviations": [
+     "Cr / eGFR"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "Creatinine: mg/dL; eGFR: mL/min/1.73m2",
+    "unit_si": "Creatinine: mcmol/L; eGFR: mL/min/1.73m2",
+    "family": "Chemistry / Renal",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "High Cr / Low eGFR: AKI (prerenal dehydration/NSAIDs/ACEi, intrinsic ATN/AIN/glomerulonephritis, postrenal obstruction), CKD (diabetes, hypertension, PKD), high muscle mass or creatine supplementation (non-pathologic Cr rise!), or tubular secretion blockers (trimethoprim, cimetidine, fenofibrate — pseudo-elevation!)."
+    ],
+    "high_causes_zh": [
+     "肌酸酐升高／eGFR 下降：急性腎損傷（脫水、NSAIDs、泌尿阻塞、腎實質損傷）、慢性腎病（糖尿病、高血壓）、高肌肉量或肌酸補充劑（非病理性微升），或阻斷腎小管分泌藥物（trimethoprim、cimetidine——偽性升高！）。"
+    ],
+    "low_causes_en": [
+     "Low Cr: low muscle mass/sarcopenia, frailty, amputation, malnutrition, pregnancy (physiologic hyperfiltration -> lower baseline Cr!). Warning: low muscle mass can make eGFR OVERESTIMATE true kidney function!"
+    ],
+    "low_causes_zh": [
+     "肌酸酐偏低：肌少症、衰弱高齡、截肢、營養不良或懷孕（生理性高過濾）。警訊：肌量極低之長者可能使 eGFR 高估真實腎功能而致藥物過量！"
+    ],
+    "confounders_en": [
+     "Wait for steady state before trusting eGFR; for narrow-index renally cleared drugs (DOACs, sotalol, metformin, gabapentin, colchicine), always check whether dosing uses Cockcroft-Gault CrCl or eGFR."
+    ],
+    "confounders_zh": [
+     "須於腎功能穩定態判讀 eGFR；窄治療指數腎排泄藥物（DOACs、sotalol、metformin、gabapentin、秋水仙素）須依仿單確認採用 CrCl 或 eGFR 調整劑量。"
+    ],
+    "range_caveat_en": "KDIGO 2024 (PMID 38490803): Race-free CKD-EPI 2021 creatinine equation (and combined creatinine–cystatin C when extremes of muscle mass exist!) is recommended. CKD diagnosis requires abnormalities persisting >= 3 MONTHS (eGFR < 60 mL/min/1.73m2 and/or markers of kidney damage like urine ACR >= 30 mg/g). eGFR is INVALID during acute rapidly changing kidney injury (AKI)!",
+    "range_caveat_zh": "依 KDIGO 2024 指引（PMID 38490803）：採用去種族化 CKD-EPI 2021 公式（肌量極端者建議併測胱蛋白 C）。慢性腎病須異常持續至少 3 個月（eGFR < 60 或尿白蛋白／肌酸酐比 >= 30 mg/g）；急性腎損傷（AKI）數值快速波動時 eGFR 公式不適用！",
+    "urgent_referral_en": [
+     "Rapid creatinine rise (>= 0.3 mg/dL in 48h or >= 1.5x baseline) with oliguria/anuria, hyperkalemia, pulmonary edema, uremic confusion/pericarditis -> immediate ED/nephrology evaluation."
+    ],
+    "urgent_referral_zh": [
+     "肌酸酐 48 小時內急升 >= 0.3 mg/dL 或 >= 1.5 倍基準併少尿無尿、高血鉀、肺水腫或尿毒意識改變 -> 立即急診／腎臟科。"
+    ],
+    "related_condition_ids": [
+     "cond.chronic_kidney_disease",
+     "cond.acute_kidney_injury",
+     "cond.polycystic_kidney_disease"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#5"
+    ],
+    "field_sources": {
+     "record": [
+      {
+       "pmid": "38490803",
+       "citation": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024 Apr;105(4S):S117-S314.",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
+      },
+      "https://medlineplus.gov/lab-tests/estimated-glomerular-filtration-rate-egfr-and-gfr-tests/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    ">= 3",
+    "< 60",
+    ">= 30",
+    ">= 0.3",
+    ">= 1.5"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.electrolytes",
+    "review_status": "draft",
+    "name_en": "Electrolyte Panel (Sodium, Potassium, Chloride, Bicarbonate)",
+    "name_zh": "電解質套組（鈉、鉀、氯、碳酸氫根）",
+    "abbreviations": [
+     "Na / K / Cl / HCO3"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "mEq/L",
+    "unit_si": "mmol/L (numerically identical for monovalent ions)",
+    "family": "Chemistry",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Hyperkalemia: CKD/AKI, ACEi/ARB/ARNI/spironolactone/eplerenone/TMP-SMX/NSAIDs, acidosis, rhabdomyolysis/hemolysis.",
+     "Hypernatremia: free water loss/dehydration, impaired thirst in elderly, diabetes insipidus.",
+     "High HCO3: metabolic alkalosis (vomiting, loop/thiazide diuretics, primary hyperaldosteronism, licorice pseudoaldosteronism) or chronic respiratory acidosis compensation."
+    ],
+    "high_causes_zh": [
+     "高血鉀：急慢性腎損、ACEi／ARB／ARNI／保鉀利尿劑／TMP-SMX／NSAIDs、酸中毒、橫紋肌溶解。",
+     "高血鈉：水分流失脫水、高齡渴覺退化、尿崩症。",
+     "高碳酸氫根：代謝性鹼中毒（嘔吐、利尿劑、原發性醛固酮過多、甘草假性醛固酮增多症）或慢性呼吸性酸中毒代償。"
+    ],
+    "low_causes_en": [
+     "Hypokalemia: loop/thiazide diuretics, vomiting/diarrhea, insulin shift, licorice/Gan Cao, hyperaldosteronism (raises arrhythmia/TdP risk!).",
+     "Hyponatremia: SIADH (SSRIs, carbamazepine, malignancy, pulmonary/CNS), heart failure, cirrhosis, thiazides, polydipsia.",
+     "Low HCO3: metabolic acidosis (DKA, lactic acidosis, renal failure, severe diarrhea, toxic alcohols) or respiratory alkalosis compensation."
+    ],
+    "low_causes_zh": [
+     "低血鉀：環／噻嗪類利尿劑、嘔吐腹瀉、甘草過量、醛固酮過多（顯著升高心律不整／TdP 風險！）。",
+     "低血鈉：SIADH（SSRI、carbamazepine、肺／腦病變）、心衰、肝硬化、噻嗪利尿劑、過量飲水。",
+     "低碳酸氫根：代謝性酸中毒（DKA、乳酸中毒、腎衰、嚴重腹瀉）或呼吸性鹼中毒代償。"
+    ],
+    "confounders_en": [
+     "PSEUDOHYPERKALEMIA (specimen hemolysis, prolonged tourniquet fist-clenching, extreme leukocytosis/thrombocytosis -> repeat unhemolyzed draw + check ECG immediately!); PSEUDOHYPONATREMIA in severe hyperglycemia (correct Na+ for glucose!) or severe hypertriglyceridemia/paraproteinemia."
+    ],
+    "confounders_zh": [
+     "偽性高血鉀（抽血溶血、緊握拳綁止血帶過久、極端白血球／血小板增多——須重抽確認且危急值立即做心電圖！）；重度高血糖會致稀釋性低血鈉須經血糖校正。"
+    ],
+    "range_caveat_en": "Reference ranges vary slightly across laboratories. Clinical urgency depends heavily on BOTH absolute value AND rate of change (acute hyponatremia causes fatal cerebral edema; chronic severe hyponatremia risks osmotic demyelination if overcorrected too rapidly!).",
+    "range_caveat_zh": "各檢驗室參考區間略有微差；臨床危急程度取決於「絕對數值」與「變化速度」（急性低血鈉可致腦水腫，慢性重度低血鈉過快矯正則具滲透性去髓鞘風險）。",
+    "urgent_referral_en": [
+     "K+ >= 6.0 mEq/L (or ECG peaked T waves/widened QRS) or K+ <= 2.5 mEq/L; Na+ < 120 mEq/L with confusion/seizures; HCO3 < 15 mEq/L with tachypnea/high anion gap -> IMMEDIATE 911/ED."
+    ],
+    "urgent_referral_zh": [
+     "血鉀 >=6.0（或心電圖異常）或 <=2.5 mEq/L；血鈉 <120 mEq/L 併意識混亂抽搐；碳酸氫根 <15 mEq/L 併呼吸急促 -> 立即撥打 911 送急診。"
+    ],
+    "related_condition_ids": [
+     "cond.hyperkalemia",
+     "cond.hypokalemia",
+     "cond.hyponatremia",
+     "cond.primary_hyperaldosteronism",
+     "cond.diabetes_insipidus"
+    ],
+    "curriculum_refs": [],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/electrolyte-panel/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    ">= 6.0",
+    "<= 2.5",
+    "< 120",
+    "< 15",
+    ">=6.0",
+    "<=2.5",
+    "<120",
+    "<15"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.hba1c",
+    "review_status": "draft",
+    "name_en": "Hemoglobin A1c (Glycated Hemoglobin)",
+    "name_zh": "糖化血色素（HbA1c）",
+    "abbreviations": [
+     "HbA1c"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "% (NGSP)",
+    "unit_si": "mmol/mol (IFCC)",
+    "family": "Endocrine / Metabolic",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Chronic hyperglycemia over prior ~2–3 months (diabetes mellitus, prediabetes); FALSELY ELEVATED when RBC lifespan is prolonged (untreated iron deficiency anemia, B12/folate deficiency, asplenia) or certain hemoglobin variants."
+    ],
+    "high_causes_zh": [
+     "近 2–3 個月慢性高血糖（糖尿病／前期）；紅血球壽命延長情境（未治療之缺鐵／B12 貧血、無脾）可能致「假性偏高」。"
+    ],
+    "low_causes_en": [
+     "Tight glycemic control / hypoglycemia; FALSELY LOWERED whenever RBC turnover is accelerated: hemolytic anemia, acute/chronic blood loss, recent transfusion, pregnancy (2nd/3rd trimester — DO NOT use HbA1c to screen for gestational diabetes!), CKD/hemodialysis/erythropoietin therapy, cirrhosis, or hemoglobinopathies (HbS/HbC/thalassemia)."
+    ],
+    "low_causes_zh": [
+     "血糖控制良好或反覆低血糖；紅血球更新加速情境將致「假性偏低」：溶血、失血、近期輸血、懷孕中晚期（孕期妊娠糖尿病篩檢禁用 HbA1c！）、慢性腎病洗腎／促紅素治療、肝硬化或血紅素病變。"
+    ],
+    "confounders_en": [
+     "In conditions altering RBC turnover or hemoglobin variants, use plasma glucose criteria, CGM, or fructosamine/glycated albumin instead of HbA1c."
+    ],
+    "confounders_zh": [
+     "遇紅血球壽命異常或血紅素變異體時，應改以血漿血糖、連續血糖監測（CGM）或果糖胺評估，不可單憑 HbA1c。"
+    ],
+    "range_caveat_en": "ADA 2025 Standards of Care (PMID 39651986) DIAGNOSTIC THRESHOLDS (distinct from general population reference range!): Normal < 5.7%; Prediabetes 5.7–6.4%; Diabetes >= 6.5% (requires NGSP-certified lab assay and confirmatory repeat test unless classic hyperglycemic crisis is present; individualized glycemic targets for treated diabetes differ from diagnostic thresholds, e.g., < 7% for many nonpregnant adults, relaxed in frail elderly!).",
+    "range_caveat_zh": "依 ADA 2025 標準（PMID 39651986）之「診斷閾值」與治療目標有別：正常 < 5.7%、糖尿病前期 5.7–6.4%、糖尿病閾值 >= 6.5%（須經 NGSP 認證檢驗室且無急性高血糖危象時須重複驗證；治療目標依年齡與共病個人化，常規成人多設 <7%，衰弱長者放寬防低血糖）。",
+    "urgent_referral_en": [
+     "HbA1c >= 10% with polyuria, polydipsia, unintentional weight loss, or ketosis symptoms -> prompt medical evaluation for severe uncontrolled diabetes/insulin consideration."
+    ],
+    "urgent_referral_zh": [
+     "HbA1c >= 10% 合併多飲多尿、體重驟降或酮酸症狀 -> 儘速就醫評估重度高血糖與治療調整。"
+    ],
+    "related_condition_ids": [
+     "cond.type_1_diabetes",
+     "cond.gestational_diabetes",
+     "cond.diabetic_neuropathy"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#6"
+    ],
+    "field_sources": {
+     "record": [
+      {
+       "pmid": "39651986",
+       "citation": "ADA Professional Practice Committee. 2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2025. Diabetes Care. 2025 Jan 1;48(Suppl 1):S27-S49.",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/39651986/"
+      },
+      "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "< 5.7",
+    "5.7–6.4%",
+    ">= 6.5",
+    "< 7",
+    "<7",
+    ">= 10"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.fasting_glucose",
+    "review_status": "draft",
+    "name_en": "Fasting Plasma Glucose (and Random/OGTT Blood Glucose)",
+    "name_zh": "空腹血漿血糖（與隨機／耐糖血糖）",
+    "abbreviations": [
+     "FPG"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "mg/dL",
+    "unit_si": "mmol/L (divide mg/dL by 18.02)",
+    "family": "Endocrine / Metabolic",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Type 1/Type 2/gestational diabetes, acute physiologic stress (infection, MI, stroke, surgery), systemic corticosteroids, atypical antipsychotics, pancreatitis, Cushing syndrome, pheochromocytoma, non-fasting draw."
+    ],
+    "high_causes_zh": [
+     "各型糖尿病、急性生理壓力（感染、心肌梗塞、中風、手術）、類固醇、非典型抗精神病藥、胰臟炎、庫欣氏症、未確實空腹。"
+    ],
+    "low_causes_en": [
+     "Insulin or sulfonylurea excess/missed meal (most common!), alcohol-impaired gluconeogenesis, severe sepsis, adrenal insufficiency, liver failure, insulinoma, post-bariatric reactive hypoglycemia."
+    ],
+    "low_causes_zh": [
+     "胰島素或磺醯脲類過量／未進食（最常見！）、飲酒抑制糖質新生、嚴重敗血症、腎上腺功能不全、肝衰竭、胰島素瘤、胃切除後反應性低血糖。"
+    ],
+    "confounders_en": [
+     "Delayed plasma separation from RBCs in unpreserved tubes causes ongoing in-vitro glycolysis (~5–7% drop per hour -> pseudohypoglycemia); capillary fingerstick meters can diverge from venous plasma in shock/poor perfusion."
+    ],
+    "confounders_zh": [
+     "採血後未即時離心分離血球會因體外糖解使血糖假性下降（每小時約 5–7%）；休克或末梢循環不良時指尖血糖與靜脈血漿值可能有落差。"
+    ],
+    "range_caveat_en": "ADA 2025 (PMID 39651986) Fasting (>= 8 h no caloric intake) thresholds: Normal < 100 mg/dL; Impaired Fasting Glucose (prediabetes) 100–125 mg/dL; Diabetes threshold >= 126 mg/dL (confirmed on repeat/2nd test) OR random plasma glucose >= 200 mg/dL with classic hyperglycemic symptoms. Pregnancy GDM uses distinct OGTT thresholds.",
+    "range_caveat_zh": "依 ADA 2025 標準（空腹至少 8 小時）：正常 < 100 mg/dL、空腹血糖偏高（前期）100–125 mg/dL、糖尿病閾值 >= 126 mg/dL（須確認複驗）或隨機血糖 >= 200 mg/dL 併典型三多一少症狀；妊娠糖尿病採專屬口服耐糖閾值。",
+    "urgent_referral_en": [
+     "Hypoglycemia < 70 mg/dL (Level 2 < 54 mg/dL; Level 3 altered mental status/seizure -> immediate glucose/glucagon & 911!); Hyperglycemia > 250–300 mg/dL with nausea, vomiting, belly pain, fruity breath, or rapid breathing (DKA/HHS -> EMERGENCY 911!)."
+    ],
+    "urgent_referral_zh": [
+     "低血糖 < 70 mg/dL（< 54 或意識混亂抽搐立即補糖／升糖素並撥打 911！）；高血糖 > 250–300 mg/dL 合併噁心嘔吐、腹痛或呼吸急促（DKA／HHS 立即撥打 911！）。"
+    ],
+    "related_condition_ids": [
+     "cond.type_1_diabetes",
+     "cond.gestational_diabetes",
+     "cond.diabetic_neuropathy"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#6"
+    ],
+    "field_sources": {
+     "record": [
+      {
+       "pmid": "39651986",
+       "citation": "ADA Professional Practice Committee. 2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2025. Diabetes Care. 2025 Jan 1;48(Suppl 1):S27-S49.",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/39651986/"
+      },
+      "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    ">= 8",
+    "< 100",
+    "100–125 mg/dL",
+    ">= 126",
+    ">= 200",
+    "5–7%",
+    "< 70",
+    "< 54",
+    "> 250",
+    "300 mg/dL"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.tsh_free_t4",
+    "review_status": "draft",
+    "name_en": "Thyroid-Stimulating Hormone (TSH) and Free Thyroxine (Free T4)",
+    "name_zh": "促甲狀腺素（TSH）與游離甲狀腺素（Free T4）",
+    "abbreviations": [
+     "TSH / Free T4"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "TSH: mIU/L (or mcIU/mL); Free T4: ng/dL",
+    "unit_si": "TSH: mIU/L; Free T4: pmol/L",
+    "family": "Endocrine",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "High TSH + Low Free T4: overt primary hypothyroidism (Hashimoto, post-ablation, lithium/amiodarone). High TSH + Normal Free T4: subclinical hypothyroidism, recovery from non-thyroidal illness, levothyroxine non-adherence. Low TSH + High Free T4: overt hyperthyroidism (Graves, toxic nodule, thyroiditis)."
+    ],
+    "high_causes_zh": [
+     "高 TSH 併低 Free T4：顯性原發性甲低（橋本氏甲狀腺炎、鋰鹽／amiodarone）。高 TSH 併正常 Free T4：亞臨床甲低。低 TSH 併高 Free T4：顯性甲亢（葛瑞夫茲氏病、毒性結節、甲狀腺炎）。"
+    ],
+    "low_causes_en": [
+     "Low TSH + Low/inappropriately normal Free T4: central (pituitary) hypothyroidism or non-thyroidal illness syndrome (sick euthyroid) in acute severe hospitalization!"
+    ],
+    "low_causes_zh": [
+     "低 TSH 併低或偏低正常 Free T4：中樞性甲低，或住院急重症之「非甲狀腺疾病症候群（病態正常甲狀腺）」。"
+    ],
+    "confounders_en": [
+     "HIGH-DOSE BIOTIN SUPPLEMENTS (Vitamin B7 — common in hair/nail/skin vitamins!) interfere with streptavidin-biotin immunoassays -> can mimic Graves hyperthyroidism (falsely LOW TSH + falsely HIGH Free T4/T3!) -> FDA Safety Communication advises pausing high-dose biotin before thyroid labs (per lab guidance, typically 48–72 hours)!"
+    ],
+    "confounders_zh": [
+     "高劑量生物素（Biotin，常見於護髮護甲保健品！）會干擾鏈黴親和素－生物素免疫檢驗，造成「假性甲亢」（TSH 假低、Free T4 假高）——依 FDA 安全警訊，抽血前須向醫師與檢驗室確認暫停高劑量生物素！"
+    ],
+    "range_caveat_en": "Reference ranges vary substantially by assay platform, PREGNANCY TRIMESTER (hCG stimulates TSH receptor -> lower trimester-specific TSH upper limits!), and older age (physiologic mild TSH upward drift in octogenarians). TSH alone misses CENTRAL (pituitary/hypothalamic) hypothyroidism -> always pair with Free T4 when central disease is suspected.",
+    "range_caveat_zh": "參考區間隨試劑平台、懷孕期別（hCG 刺激致孕期 TSH 上限較低）與高齡（80 歲以上生理性微升）差異顯著。單驗 TSH 會漏掉腦下垂體性「中樞甲低」，懷疑中樞病變時必須併測 Free T4。",
+    "urgent_referral_en": [
+     "Fever + extreme tachycardia/AFib + agitation/delirium with suppressed TSH/high Free T4 (THYROID STORM -> 911 EMERGENCY!); hypothermia + hypoventilation + altered mental status + hyponatremia with extreme hypothyroidism (MYXEDEMA COMA -> 911 EMERGENCY!)."
+    ],
+    "urgent_referral_zh": [
+     "高燒併極速心搏／心房顫動與躁動譫妄（甲狀腺風暴——立即 911！）；低體溫、呼吸抑制、意識混亂與低血鈉（黏液水腫昏迷——立即 911！）。"
+    ],
+    "related_condition_ids": [
+     "cond.hypothyroidism",
+     "cond.subclinical_hypothyroidism",
+     "cond.hyperthyroidism",
+     "cond.subacute_thyroiditis",
+     "cond.thyroid_nodule"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#6"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "> 911"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.lipid_panel",
+    "review_status": "draft",
+    "name_en": "Lipid Panel (Total Cholesterol, LDL-C, HDL-C, Triglycerides, Non-HDL-C)",
+    "name_zh": "血脂套組（總膽固醇、LDL-C、HDL-C、三酸甘油酯）",
+    "abbreviations": [
+     "Lipids (TC/LDL/HDL/TG)"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "mg/dL",
+    "unit_si": "mmol/L",
+    "family": "Cardiometabolic",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "LDL-C: familial hypercholesterolemia, diet/metabolic factors, secondary causes (HYPOTHYROIDISM, nephrotic syndrome, cholestasis, corticosteroids, pregnancy!).",
+     "Triglycerides: insulin resistance/uncontrolled diabetes, alcohol, obesity, hypothyroidism, CKD, drugs (oral estrogens, beta-blockers, thiazides, retinoids, atypical antipsychotics)."
+    ],
+    "high_causes_zh": [
+     "LDL-C 升高：家族性高膽固醇血症、飲食代謝及次發性原因（甲狀腺低下、腎病症候群、膽汁鬱積、類固醇、懷孕）。",
+     "三酸甘油酯升高：胰島素阻抗／控制不良糖尿病、飲酒、肥胖、甲低、腎病及藥物（口服雌激素、非典型抗精神病藥等）。"
+    ],
+    "low_causes_en": [
+     "Low HDL-C: metabolic syndrome, smoking, physical inactivity, hypertriglyceridemia, rare paradoxical drop with fibrates/TZDs. Very low LDL/TC: malnutrition, hyperthyroidism, cirrhosis, acute severe illness/sepsis."
+    ],
+    "low_causes_zh": [
+     "HDL-C 偏低：代謝症候群、吸菸、缺乏運動、高三酸甘油酯。極低總膽固醇／LDL：營養不良、甲亢、肝硬化或急性重病。"
+    ],
+    "confounders_en": [
+     "Friedewald calculated LDL-C becomes inaccurate when triglycerides >= 400 mg/dL (use Martin-Hopkins/Sampson equation or direct LDL-C); non-fasting panels are acceptable for initial ASCVD screening, but repeat fasting if non-fasting TG >= 400 mg/dL; acute MI/inflammation transiently lowers LDL for 6–8 weeks."
+    ],
+    "confounders_zh": [
+     "三酸甘油酯 >= 400 mg/dL 時傳統 Friedewald 計算 LDL 不準確（須改直接法或新版公式）；非空腹可作初步篩檢，若非空腹 TG >= 400 須改空腹複驗；急性心肌梗塞或感染後 6–8 週內血脂可能短暫偏低。"
+    ],
+    "range_caveat_en": "CLASSIC REFERENCE VS RISK-STRATIFIED TREATMENT TARGET DISTINCTION: \"Desirable\" population cutoffs (e.g., LDL < 100 mg/dL) differ markedly from clinical prevention targets (AHA/ACC very-high-risk ASCVD LDL target < 70 or < 55 mg/dL; primary severe hypercholesterolemia >= 190 mg/dL; pancreatitis threshold TG >= 500–1,000 mg/dL!). Treatment decisions use 10-year/30-year cardiovascular risk calculators, NOT an isolated lab flag.",
+    "range_caveat_zh": "「一般參考值與心血管風險治療目標差異」典範：一般理想值（如 LDL < 100 mg/dL）與極高風險動脈硬化病人治療目標（< 70 或 < 55 mg/dL）截然不同；LDL >= 190 mg/dL 須評估家族性高膽固醇血症，三酸甘油酯 >= 500 mg/dL 具急性胰臟炎風險。用藥決策須依整體心血管風險計算而非單一紅字。",
+    "urgent_referral_en": [
+     "Triglycerides >= 500–1,000 mg/dL (especially with severe epigastric pain radiating to back -> acute hypertriglyceridemic pancreatitis -> ED!); LDL >= 190 mg/dL with tendon xanthomas/early family MI -> urgent lipid/cardiology evaluation."
+    ],
+    "urgent_referral_zh": [
+     "三酸甘油酯 >= 500–1,000 mg/dL（尤其合併劇烈上腹痛放射至背部——急性胰臟炎急診！）；LDL >= 190 mg/dL 合併肌腱黃色瘤或早發家族心肌梗塞 -> 轉診評估。"
+    ],
+    "related_condition_ids": [
+     "cond.dyslipidemia",
+     "cond.familial_hypercholesterolemia",
+     "cond.hypothyroidism",
+     "cond.acute_coronary_syndrome"
+    ],
+    "curriculum_refs": [],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "< 100",
+    "< 70",
+    "< 55",
+    ">= 190",
+    ">= 500",
+    "1,000 mg/dL",
+    ">= 400"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.esr_crp",
+    "review_status": "draft",
+    "name_en": "Erythrocyte Sedimentation Rate (ESR) and C-Reactive Protein (CRP)",
+    "name_zh": "紅血球沉降速率（ESR）與 C-反應蛋白（CRP）",
+    "abbreviations": [
+     "ESR / CRP"
+    ],
+    "panel_member_ids": [],
+    "specimen": "Serum/plasma (CRP); Whole blood (ESR)",
+    "unit": "ESR: mm/hr; standard CRP: mg/L (or mg/dL); hs-CRP: mg/L",
+    "unit_si": "ESR: mm/hr; CRP: mg/L",
+    "family": "Inflammation / Rheumatology",
+    "purpose_en": "CRP is synthesized rapidly by the liver under IL-6 stimulation, rising and falling quickly with acute inflammation or infection; ESR indirectly measures fibrinogen and immunoglobulins via RBC settling rate, changing more slowly than CRP.",
+    "purpose_zh": "CRP 由肝臟受 IL-6 等發炎細胞激素刺激合成，於急性感染或組織損傷後數小時內快速上升並隨發炎消退迅速下降；ESR 測量抗凝血中紅血球一小時內沉降速率，受纖維蛋白原與免疫球蛋白影響，上升與回落均較 CRP 緩慢。",
+    "high_causes_en": [
+     "Bacterial/systemic infections, autoimmune/rheumatic flares (giant cell arteritis, polymyalgia rheumatica, RA, SLE, vasculitis), tissue injury/surgery, malignancy, obesity (mild CRP elevation)."
+    ],
+    "high_causes_zh": [
+     "細菌或全身感染、風濕免疫發作（巨細胞動脈炎、風濕性多發性肌痛、類風濕、紅斑性狼瘡、血管炎）、組織損傷術後、惡性腫瘤、肥胖（輕度升高）。"
+    ],
+    "low_causes_en": [
+     "Low/normal ESR/CRP reduces probability of active severe systemic inflammation, BUT normal ESR/CRP does NOT completely exclude giant cell arteritis (rare ~4% normal ESR), SLE flares (CRP often remains low unless serositis/infection!), or localized mechanical musculoskeletal pain."
+    ],
+    "low_causes_zh": [
+     "偏低或正常可降低全身活動性發炎機率，但並不能完全排除少數正常 ESR 之巨細胞動脈炎或部分紅斑性狼瘡發作（SLE 單純發作時 CRP 常不高，若飆高反須警惕合併感染！）。"
+    ],
+    "confounders_en": [
+     "ESR is artificially elevated by anemia, macrocytosis, and paraproteins, and artificially LOWERED by polycythemia, sickle cell disease, extreme leukocytosis, or hypofibrinogenemia; note unit traps (mg/L vs mg/dL differ by 10-fold!)."
+    ],
+    "confounders_zh": [
+     "貧血與單株球蛋白使 ESR 假高，紅血球增多與鐮刀型貧血使 ESR 假低；判讀 CRP 務必核對單位（mg/L 與 mg/dL 相差 10 倍！）。"
+    ],
+    "range_caveat_en": "NONSPECIFIC markers of systemic inflammation — NEVER diagnose a specific condition alone! ESR rises physiologically with AGE (rough clinical rule: men ~age/2, women ~(age+10)/2), female sex, pregnancy, and anemia, and responds slowly (days-weeks). CRP rises and falls rapidly (hours-days). Distinguish standard CRP (infection/inflammation) from high-sensitivity CRP (hs-CRP, CV risk stratification — uninterpretable during acute infection!).",
+    "range_caveat_zh": "皆屬「非特異性」全身發炎指標，絕不可單獨判讀疾病！ESR 隨年齡、女性、懷孕與貧血生理性上升且變化較慢；CRP 升降迅速（數小時至數日）。並須區分一般發炎用 CRP 與心血管風險分層用高敏感 hs-CRP（急性感染時 hs-CRP 不具心血管分層意義）。",
+    "urgent_referral_en": [
+     "Age >= 50 with new temporal headache, jaw claudication, scalp tenderness, or visual changes + markedly elevated ESR/CRP (GIANT CELL ARTERITIS -> SAME-DAY EMERGENCY ophthalmology/rheumatology to prevent irreversible blindness!); fever + severe spinal pain + high ESR/CRP (epidural abscess/osteomyelitis -> ED!)."
+    ],
+    "urgent_referral_zh": [
+     "50 歲以上新發太陽穴頭痛、咀嚼痛、頭皮壓痛或視力變化伴 ESR／CRP 顯著升高（巨細胞動脈炎——當日緊急就醫防永久失明！）；發燒併劇烈背痛與高發炎指數（硬膜外膿瘍／脊椎骨髓炎——急診！）。"
+    ],
+    "related_condition_ids": [
+     "cond.giant_cell_arteritis",
+     "cond.systemic_lupus_erythematosus",
+     "cond.vasculitis_unspecified"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#7"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/"
+     ]
+    }
+   },
+   "missing": [
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "4%",
+    ">= 50"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.pt_inr",
+    "review_status": "draft",
+    "name_en": "Prothrombin Time (PT) and International Normalized Ratio (INR)",
+    "name_zh": "凝血酶原時間（PT）與國際標準化比值（INR）",
+    "abbreviations": [
+     "PT / INR"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "PT: seconds; INR: dimensionless ratio",
+    "unit_si": "PT: seconds; INR: ratio",
+    "family": "Coagulation",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Warfarin therapy/over-anticoagulation (especially after interacting antibiotics like TMP-SMX/fluconazole/metronidazole or herbal interactions like Dan Shen), Vitamin K deficiency, liver failure/cirrhosis, DIC, factor VII/common-pathway deficiency, massive transfusion."
+    ],
+    "high_causes_zh": [
+     "Warfarin 治療或過度抗凝（尤其併用 TMP-SMX、fluconazole、metronidazole 或丹參等交互作用後）、維生素 K 缺乏、肝衰竭／肝硬化、DIC、凝血因子缺乏。"
+    ],
+    "low_causes_en": [
+     "Subtherapeutic warfarin (missed doses, sudden surge in vitamin K intake, CYP inducers like rifampin/carbamazepine/St. John's wort -> thromboembolic stroke/DVT risk!)."
+    ],
+    "low_causes_zh": [
+     "Warfarin 抗凝不足（漏服、突增大量維生素 K 飲食或併用 rifampin／聖約翰草等誘導劑 -> 血栓中風風險！）。"
+    ],
+    "confounders_en": [
+     "High hematocrit (> 55%) or underfilled citrate tubes falsely prolong PT/INR; DOACs cause unpredictable variable PT changes that DO NOT reliably rule in or rule out clinically significant anticoagulant activity."
+    ],
+    "confounders_zh": [
+     "高血比容（>55%）或藍頭管抽血量不足會致 PT／INR 假性延長；DOACs 對 PT 影響不穩定，正常 PT 無法排除體內殘留 DOAC 抗凝作用。"
+    ],
+    "range_caveat_en": "Evaluates extrinsic & common coagulation pathways (Factors VII, X, V, II, fibrinogen). INR standardizes PT across thromboplastin reagents SPECIFICALLY for WARFARIN monitoring (typical therapeutic INR 2.0–3.0, or 2.5–3.5 for mechanical mitral valves) — DO NOT use INR to measure DOAC (apixaban/rivaroxaban/dabigatran) anticoagulation intensity! Also serves as a key synthetic liver-function & MELD score marker.",
+    "range_caveat_zh": "評估外源性與共同凝血路徑。INR 專為校正不同試劑以監測「Warfarin」抗凝強度（常見目標 2.0–3.0，機械瓣膜 2.5–3.5）——絕不可用 INR 評估 DOACs（apixaban／rivaroxaban／dabigatran）之抗凝效力！亦為肝臟合成功能與 MELD 分數核心指標。",
+    "urgent_referral_en": [
+     "Supratherapeutic INR (e.g., > 4.5–5.0, especially > 9–10 or ANY elevated INR with active bleeding, head trauma, melena, hematuria, or sudden severe headache -> IMMEDIATE ED!). In acupuncture clinic: avoid needling/deep work/cupping when INR is supratherapeutic or patient has unexplained ecchymoses."
+    ],
+    "urgent_referral_zh": [
+     "超標 INR（如 > 4.5–5.0，尤 > 9 或任何 INR 升高合併活動性出血、頭部撞擊、黑便、血尿或突發劇烈頭痛 -> 立即急診！）。針灸診間遇超標 INR 或不明大面積瘀斑應暫緩侵入操作並轉診。"
+    ],
+    "related_condition_ids": [
+     "cond.cirrhosis",
+     "cond.upper_gi_bleeding",
+     "cond.pulmonary_embolism"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#8"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "> 55",
+    "> 4.5",
+    "> 9"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.aptt",
+    "review_status": "draft",
+    "name_en": "Activated Partial Thromboplastin Time (aPTT)",
+    "name_zh": "活化部分凝血活酶時間（aPTT）",
+    "abbreviations": [
+     "aPTT / PTT"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "seconds",
+    "unit_si": "seconds",
+    "family": "Coagulation",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Unfractionated heparin therapy (or heparin line contamination!), dabigatran, severe liver disease, DIC, hemophilia A (Factor VIII) or B (Factor IX), von Willebrand disease, Factor XI/XII deficiency, OR LUPUS ANTICOAGULANT (antiphospholipid syndrome — paradoxically causes THROMBOSIS, not bleeding! Use mixing study to distinguish factor deficiency vs inhibitor!)."
+    ],
+    "high_causes_zh": [
+     "傳統肝素治療（或管路肝素污染）、dabigatran、重度肝病、DIC、A／B 型血友病、類血友病（vWD）、或狼瘡抗凝物（抗磷脂症候群——體外延長 aPTT 但體內反而易血栓！須靠混合試驗區分因子缺乏或抑制物）。"
+    ],
+    "low_causes_en": [
+     "Elevated Factor VIII / acute-phase hypercoagulability or traumatic venipuncture activation (rarely actionable alone)."
+    ],
+    "low_causes_zh": [
+     "急性期第八因子升高或抽血困難組織因子混入，單獨縮短較少具直接診斷價值。"
+    ],
+    "confounders_en": [
+     "Heparin contamination from indwelling IV catheters, underfilled citrate tubes, and high hematocrit falsely prolong aPTT; Factor XII deficiency markedly prolongs aPTT WITHOUT causing clinical bleeding."
+    ],
+    "confounders_zh": [
+     "留置針管殘留肝素、抽血不足與高血比容會假性延長 aPTT；第十二因子缺乏雖顯著延長 aPTT 卻不引起臨床出血。"
+    ],
+    "range_caveat_en": "Evaluates intrinsic & common coagulation pathways (Factors XII, XI, IX, VIII, X, V, II, fibrinogen). Reference ranges & therapeutic unfractionated heparin (UFH) target seconds vary WIDELY by local lab reagent/instrument (anti-Xa assays increasingly replace aPTT for UFH monitoring). Normal aPTT does NOT rule out LMWH (enoxaparin) or Factor Xa DOAC activity!",
+    "range_caveat_zh": "評估內源性與共同凝血路徑。參考秒數與傳統肝素（UFH）治療目標隨各院試劑差異極大（臨床愈常以 anti-Xa 取代監測）。正常 aPTT 並不能排除低分子量肝素（enoxaparin）或 Factor Xa 抑制劑之抗凝活性！",
+    "urgent_referral_en": [
+     "Unexpectedly prolonged aPTT with active mucocutaneous/joint/retroperitoneal bleeding (e.g., acquired Factor VIII inhibitor or severe over-heparinization -> immediate ED/hematology)."
+    ],
+    "urgent_referral_zh": [
+     "不明原因 aPTT 延長合併關節／黏膜／後腹腔出血（如後天性第八因子抑制物或肝素過量 -> 立即急診／血液科）。"
+    ],
+    "related_condition_ids": [
+     "cond.upper_gi_bleeding",
+     "cond.cirrhosis",
+     "cond.systemic_lupus_erythematosus"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#8"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/partial-thromboplastin-time-ptt-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.urinalysis",
+    "review_status": "draft",
+    "name_en": "Urinalysis (Dipstick & Microscopy)",
+    "name_zh": "尿液常規檢查（試紙與顯微鏡檢）",
+    "abbreviations": [
+     "UA"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "Specific gravity, pH, qualitative dipstick (neg to 3+/4+), microscopy (RBC/WBC per HPF, casts per LPF)",
+    "unit_si": "Same reporting conventions across most labs",
+    "family": "Renal / Urologic",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Leukocyte esterase + nitrites + pyuria: UTI/pyelonephritis (note Enterococcus/Staph do NOT produce nitrites!).",
+     "RBCs / dysmorphic RBCs / RBC casts: glomerulonephritis, nephrolithiasis, UTI, urothelial malignancy.",
+     "Protein: glomerular disease (confirm with quantitative ACR/UPCR), transient fever/exercise/orthostatic proteinuria.",
+     "Ketones: DKA (including euglycemic DKA on SGLT2 inhibitors!), starvation, alcohol.",
+     "Glucose: hyperglycemia > ~180 mg/dL OR expected pharmacologic glucosuria on SGLT2 inhibitors!"
+    ],
+    "high_causes_zh": [
+     "白血球酯酶／亞硝酸鹽／膿尿：泌尿道感染或腎盂腎炎（注意部分細菌不產亞硝酸鹽）。",
+     "紅血球／變形紅血球／紅血球圓柱：腎絲球腎炎、尿路結石、感染、泌尿道腫瘤。",
+     "尿蛋白：腎絲球病變（須定量 ACR／UPCR）、短暫發燒或運動性蛋白尿。",
+     "尿酮：糖尿病酮酸中毒（含 SGLT2 抑制劑正常血糖型 DKA！）、飢餓。",
+     "尿糖：血糖超過腎閾值或使用 SGLT2 抑制劑預期現象。"
+    ],
+    "low_causes_en": [
+     "Persistently low specific gravity (~1.001–1.005): excess water intake, diabetes insipidus, impaired renal concentrating ability."
+    ],
+    "low_causes_zh": [
+     "持續低比重（~1.001–1.005）：大量飲水、尿崩症或腎濃縮功能受損。"
+    ],
+    "confounders_en": [
+     "Menstrual blood or poor midstream clean-catch contaminates specimens (squamous epithelial cells!); phenazopyridine (AZO) turns urine bright orange and invalidates colorimetric dipstick pads; dipstick protein detects albumin well but misses Bence-Jones light chains (multiple myeloma!)."
+    ],
+    "confounders_zh": [
+     "經血或未取中段清潔尿會造成檢體污染（見大量鱗狀上皮細胞）；止痛藥 phenazopyridine 使尿呈橘紅色干擾試紙判讀；傳統試紙測不到多發性骨髓瘤輕鏈蛋白（Bence-Jones）。"
+    ],
+    "range_caveat_en": "Evaluates hydration, kidney parenchymal injury, urinary infection, glycosuria, ketonuria, and hematuria. CRITICAL CLINICAL RULE: Positive leukocyte esterase/nitrites in an ASYMPTOMATIC older adult represents asymptomatic bacteriuria (generally NOT treated with antibiotics outside pregnancy or urologic procedures!); dipstick \"blood\" detects hemoglobin/myoglobin too — ALWAYS confirm true hematuria with microscopy (>= 3 RBC/HPF)!",
+    "range_caveat_zh": "評估水分狀態、腎實質損傷、泌尿感染、尿糖、尿酮與血尿。核心臨床原則：無症狀高齡者試紙白血球酯酶／亞硝酸鹽陽性多為無症狀菌尿（孕婦與泌尿手術前除外一般不給抗生素）；試紙潛血陽性亦可見於溶血或橫紋肌溶解（肌紅蛋白），必須以顯微鏡確認真性紅血球（>=3 RBC/HPF）！",
+    "urgent_referral_en": [
+     "Fever + flank/CVA pain + pyuria (pyelonephritis -> urgent medical/ED!); painless gross hematuria in adults (rule out bladder/renal cancer promptly!); dipstick blood 3+ with ZERO RBCs on microscopy + severe muscle pain (rhabdomyolysis myoglobinuria -> EMERGENCY ED!); RBC casts + hypertension + edema (acute glomerulonephritis -> urgent nephrology)."
+    ],
+    "urgent_referral_zh": [
+     "發燒併側腰叩痛與膿尿（腎盂腎炎——儘速急診／醫療）；成人無痛性肉眼血尿（務必泌尿科排除腫瘤）；試紙潛血強陽性但顯微鏡無紅血球併肌痛（橫紋肌溶解肌紅蛋白尿——立即急診！）；紅血球圓柱併高血壓水腫（急性腎絲球腎炎）。"
+    ],
+    "related_condition_ids": [
+     "cond.recurrent_uti",
+     "cond.pyelonephritis",
+     "cond.chronic_kidney_disease",
+     "cond.acute_kidney_injury"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#5"
+    ],
+    "field_sources": {
+     "record": [
+      {
+       "pmid": "38490803",
+       "citation": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024 Apr;105(4S):S117-S314.",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
+      },
+      "https://medlineplus.gov/urinalysis.html"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    ">= 3",
+    ">=3",
+    "180 mg/dL"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.urine_acr",
+    "review_status": "draft",
+    "name_en": "Urine Albumin-to-Creatinine Ratio (uACR)",
+    "name_zh": "尿液白蛋白／肌酸酐比值（uACR）",
+    "abbreviations": [
+     "Urine ACR (uACR)"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "mg/g creatinine",
+    "unit_si": "mg/mmol creatinine (divide mg/g by 8.84)",
+    "family": "Renal / Cardiometabolic",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Diabetic kidney disease, hypertensive nephrosclerosis, primary/secondary glomerulopathies; TRANSIENT non-CKD elevations from vigorous exercise within 24h, active UTI, fever, marked hyperglycemia, uncontrolled hypertension, heart failure decompensation, or menstruation."
+    ],
+    "high_causes_zh": [
+     "糖尿病腎病變、高血壓腎病、腎絲球病變；以及「短暫非慢性腎病」誘因：24 小時內劇烈運動、活動性尿路感染、發燒、顯著高血糖、高血壓飆升、心衰惡化或經期污染。"
+    ],
+    "low_causes_en": [
+     "Reduction in uACR reflects positive therapeutic response to ACEi/ARB, SGLT2 inhibitors (dapagliflozin/empagliflozin), finerenone, or BP/glycemic optimization."
+    ],
+    "low_causes_zh": [
+     "uACR 下降反映 ACEi／ARB、SGLT2 抑制劑及血壓血糖控制發揮腎臟保護效益。"
+    ],
+    "confounders_en": [
+     "Prefer first-morning spot urine sample to minimize orthostatic proteinuria; extreme muscle mass (very high or very low urine creatinine denominator) can slightly skew ratio; measures albumin only (for suspected tubular or myeloma non-albumin proteinuria, also check total urine protein-to-creatinine ratio UPCR)."
+    ],
+    "confounders_zh": [
+     "建議採晨起第一泡尿以減少姿勢性蛋白尿干擾；肌量極端者可能影響肌酸酐分母；本檢驗專測白蛋白，懷疑腎小管或多發性骨髓瘤蛋白尿須加測總尿蛋白比值（UPCR）。"
+    ],
+    "range_caveat_en": "KDIGO 2024 (PMID 38490803) ALBUMINURIA CATEGORIES: A1 normal-to-mildly increased < 30 mg/g; A2 moderately increased 30–300 mg/g (formerly \"microalbuminuria\"); A3 severely increased > 300 mg/g. Detects early diabetic/hypertensive kidney damage BEFORE eGFR falls! Confirm persistent elevation with 2 of 3 specimens over 3–6 months.",
+    "range_caveat_zh": "依 KDIGO 2024 分期（PMID 38490803）：A1 < 30 mg/g、A2 中度升高 30–300 mg/g（舊稱微白蛋白尿）、A3 重度升高 > 300 mg/g。可在 eGFR 尚未下降前及早偵測糖尿病與高血壓腎病變；確認慢性蛋白尿須於 3–6 個月內至少 2/3 次異常。",
+    "urgent_referral_en": [
+     "Nephrotic-range albuminuria (> 2,200 mg/g or UPCR > 3,500 mg/g) with periorbital/leg edema, hypoalbuminemia, and hyperlipidemia (nephrotic syndrome -> urgent nephrology evaluation; high VTE risk!)."
+    ],
+    "urgent_referral_zh": [
+     "腎病症候群等級重度蛋白尿併眼瞼下肢水腫、低白蛋白與高血脂 -> 轉診腎臟專科（並警覺高靜脈血栓風險）。"
+    ],
+    "related_condition_ids": [
+     "cond.chronic_kidney_disease",
+     "cond.type_1_diabetes",
+     "cond.hypertension"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#5"
+    ],
+    "field_sources": {
+     "record": [
+      {
+       "pmid": "38490803",
+       "citation": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024 Apr;105(4S):S117-S314.",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
+      },
+      "https://medlineplus.gov/lab-tests/microalbumin-creatinine-ratio/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "< 30",
+    "> 300",
+    "> 2,200",
+    "> 3,500"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.troponin",
+    "review_status": "draft",
+    "name_en": "High-Sensitivity Cardiac Troponin (I or T)",
+    "name_zh": "高敏感心肌旋轉蛋白（Troponin I / T）",
+    "abbreviations": [
+     "hs-cTnI / hs-cTnT"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "ng/L (hs-cTn) or ng/mL (conventional)",
+    "unit_si": "ng/L",
+    "family": "Cardiology / Emergency",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Type 1 MI (coronary plaque rupture/thrombosis), Type 2 MI (supply-demand mismatch: sepsis, severe anemia, tachyarrhythmia, hypertensive emergency), acute/chronic heart failure, myocarditis/pericarditis, pulmonary embolism, Takotsubo cardiomyopathy, aortic dissection, chronic CKD (stable chronic elevation — look for serial delta!), extreme endurance exercise."
+    ],
+    "high_causes_zh": [
+     "第一型心肌梗塞（冠脈斑塊破裂栓塞）、第二型心肌梗塞（供需失衡：敗血症、重度貧血、快速心律不整、高血壓急症）、急慢性心衰、心肌炎／心包膜炎、肺栓塞、章魚壺心肌病、主動脈剝離、慢性腎病（常呈穩定慢性微升，須看連續變化幅度！）。"
+    ],
+    "low_causes_en": [
+     "Normal serial hs-cTn across validated 0h/1h or 0h/2h protocols has very high negative predictive value for ruling out acute MI, YET unstable angina can present with normal troponins!"
+    ],
+    "low_causes_zh": [
+     "經認證之 0／1 小時或 0／2 小時連續高敏感檢驗皆陰性具極高排除急性心肌梗塞陰性預測值，但不穩定心絞痛仍可能呈正常旋轉蛋白！"
+    ],
+    "confounders_en": [
+     "Troponin I and T values from DIFFERENT manufacturers are NOT numerically interchangeable! High-dose BIOTIN supplements can cause falsely LOW hs-cTnT on susceptible assays (FDA warning — potentially masking acute MI!); skeletal myopathy can mildly elevate cTnT."
+    ],
+    "confounders_zh": [
+     "不同廠牌 Troponin I 與 T 數值不可直接比較！高劑量生物素（Biotin）可能於部分檢驗法致「假性偏低」而掩蓋急性心肌梗塞（FDA 警訊）；骨骼肌病變偶可微升 cTnT。"
+    ],
+    "range_caveat_en": "Fourth Universal Definition of MI (Thygesen 2018, PMID 30153967): Elevated troponin > 99th percentile URL (SEX-SPECIFIC AND ASSAY-SPECIFIC!) defines MYOCARDIAL INJURY — NOT automatically acute plaque-rupture Type 1 MI! Acute MI requires a SERIAL RISE AND/OR FALL plus clinical evidence of acute myocardial ischemia (symptoms, ECG changes, imaging, or angiogram).",
+    "range_caveat_zh": "依第四版心肌梗塞通用定義（PMID 30153967）：數值高於第 99 百分位上限（具性別與試劑專屬切點！）代表「心肌損傷」，不等於單靠一次抽血即可判定急性冠狀動脈栓塞（第一型心肌梗塞），仍須連續追蹤「上升或下降動態變化」並配合症狀、心電圖或影像缺血證據。",
+    "urgent_referral_en": [
+     "ANY patient with suspected acute chest pain/pressure, jaw/arm/back radiation, dyspnea, diaphoresis, nausea, or syncope -> DO NOT wait for outpatient lab testing; CALL 911 IMMEDIATELY for EMS ECG & ED evaluation!"
+    ],
+    "urgent_referral_zh": [
+     "任何疑似急性胸痛壓迫、放射至下顎／手臂／背部、呼吸困難、冒冷汗、噁心或暈厥 -> 絕不可開立門診抽血等待，必須立即撥打 911 送急診做心電圖與連續旋轉蛋白評估！"
+    ],
+    "related_condition_ids": [
+     "cond.acute_coronary_syndrome",
+     "cond.angina_pectoris",
+     "cond.heart_failure",
+     "cond.pulmonary_embolism",
+     "cond.pericarditis"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#8"
+    ],
+    "field_sources": {
+     "record": [
+      {
+       "pmid": "30153967",
+       "citation": "Thygesen K, et al. Fourth Universal Definition of Myocardial Infarction (2018). J Am Coll Cardiol. 2018 Oct 30;72(18):2231-2264.",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/30153967/"
+      },
+      "https://medlineplus.gov/lab-tests/troponin-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "> 99"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.bnp",
+    "review_status": "draft",
+    "name_en": "Natriuretic Peptides (BNP and NT-proBNP)",
+    "name_zh": "利鈉肽（BNP 與 NT-proBNP）",
+    "abbreviations": [
+     "BNP / NT-proBNP"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "pg/mL",
+    "unit_si": "ng/L (numerically identical to pg/mL)",
+    "family": "Cardiology",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "Acute or chronic heart failure (HFrEF and HFpEF), atrial fibrillation, acute coronary syndrome, pulmonary embolism / pulmonary hypertension, chronic kidney disease (especially NT-proBNP!), sepsis, older age, valvular heart disease."
+    ],
+    "high_causes_zh": [
+     "急慢性心臟衰竭、心房顫動、急性冠心症、肺栓塞／肺高壓、慢性腎病（尤影響 NT-proBNP）、敗血症、高齡、瓣膜性心臟病。"
+    ],
+    "low_causes_en": [
+     "OBESITY (higher BMI -> paradoxically LOWER BNP/NT-proBNP even in true heart failure! Do not dismiss HF in obesity solely on borderline BNP!), flash pulmonary edema (early), constrictive pericarditis."
+    ],
+    "low_causes_zh": [
+     "肥胖（高 BMI 即使確實心衰仍可能出現「假性偏低」利鈉肽，切勿單憑臨界值排除肥胖病人之心衰！）、超急性肺水腫極早期、縮窄性心包膜炎。"
+    ],
+    "confounders_en": [
+     "CRITICAL PHARMACOLOGY INTERACTION: SACUBITRIL/VALSARTAN (Entresto, neprilysin inhibitor) inhibits degradation of BNP (falsely elevating BNP!) while leaving NT-proBNP unaffected -> ALWAYS monitor Entresto patients with NT-proBNP, NOT BNP!"
+    ],
+    "confounders_zh": [
+     "核心藥理干擾：服用沙庫巴曲／纈沙坦（Entresto，neprilysin 抑制劑）會阻斷 BNP 分解使其藥理性升高，但「不影響」NT-proBNP——服用 Entresto 病人追蹤心衰務必檢驗 NT-proBNP！"
+    ],
+    "range_caveat_en": "Released by ventricular myocytes under wall stretch. Cutoffs differ sharply between BNP vs NT-proBNP, acute ED vs outpatient settings, and AGE (NT-proBNP acute rule-in thresholds increase by age: > 450 [<50 yr], > 900 [50–75 yr], > 1,800 pg/mL [>75 yr]!). Primary clinical strength is HIGH NEGATIVE PREDICTIVE VALUE to help rule out acute heart failure in dyspnea.",
+    "range_caveat_zh": "心室壁張力增加時分泌。BNP 與 NT-proBNP 數值截然不同，且受急診／門診情境與年齡顯著影響（NT-proBNP 急性心衰切點隨年齡分段提高）。臨床最大優勢為陰性預測值極高，助於在呼吸困難病人排除急性心衰。",
+    "urgent_referral_en": [
+     "Markedly elevated BNP/NT-proBNP with rest dyspnea, orthopnea, pink frothy sputum, hypoxia, or rapid weight gain/edema -> acute decompensated heart failure -> EMERGENCY 911/ED."
+    ],
+    "urgent_referral_zh": [
+     "顯著升高併靜息喘促、端坐呼吸、粉紅泡沫痰、缺氧或體重水腫驟增 -> 急性失代償心衰，立即撥打 911 送急診。"
+    ],
+    "related_condition_ids": [
+     "cond.heart_failure",
+     "cond.pulmonary_embolism",
+     "cond.pulmonary_hypertension",
+     "cond.acute_coronary_syndrome"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#8"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/natriuretic-peptide-tests-bnp-nt-probnp/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "> 450",
+    "<50",
+    "> 900",
+    "> 1,800",
+    ">75"
+   ],
+   "unresolved_condition_ids": []
+  },
+  {
+   "record": {
+    "id": "lab.d_dimer",
+    "review_status": "draft",
+    "name_en": "D-Dimer Assay",
+    "name_zh": "D-雙合體（D-Dimer）",
+    "abbreviations": [
+     "D-dimer"
+    ],
+    "panel_member_ids": [],
+    "specimen": null,
+    "unit": "ng/mL FEU or mcg/mL FEU (OR D-DU — units differ 2-fold!)",
+    "unit_si": "mcg/L FEU or mg/L FEU",
+    "family": "Coagulation / Vascular Emergency",
+    "purpose_en": null,
+    "purpose_zh": null,
+    "high_causes_en": [
+     "VTE (DVT, pulmonary embolism), DIC, acute aortic dissection, AND MANY NON-VTE CAUSES: recent surgery/trauma, active malignancy, infection/sepsis/COVID-19, PREGNANCY (rises steadily across trimesters!), older age, liver cirrhosis, heart failure, hospitalized/inflammatory states."
+    ],
+    "high_causes_zh": [
+     "靜脈血栓（DVT、肺栓塞）、DIC、主動脈剝離，以及大量非血栓原因：近期手術／外傷、惡性腫瘤、感染／敗血症、懷孕（隨孕期生理性遞增！）、高齡、肝硬化、心衰與發炎狀態。"
+    ],
+    "low_causes_en": [
+     "Negative quantitative high-sensitivity D-dimer in a LOW pretest probability patient strongly lowers likelihood of acute DVT/PE."
+    ],
+    "low_causes_zh": [
+     "低驗前機率病人若高敏感定量 D-dimer 陰性，可高度降低急性 DVT／PE 可能性。"
+    ],
+    "confounders_en": [
+     "Not standardized across assays (FEU vs D-DU; quantitative ELISA vs qualitative point-of-care); sensitivity drops if symptoms have lasted > 1–2 weeks or anticoagulation has already started."
+    ],
+    "confounders_zh": [
+     "各廠牌試劑未完全標準化（FEU 與 D-DU 換算差 2 倍）；症狀拖延超過 1–2 週或已開始抗凝治療後敏感度會下降。"
+    ],
+    "range_caveat_en": "CRITICAL CLINICAL RULE: High SENSITIVITY, VERY LOW SPECIFICITY! Validated ONLY to help RULE OUT DVT/PE in patients with LOW or INTERMEDIATE pretest probability (e.g., Wells score) — NEVER use a negative D-dimer alone in a HIGH pretest probability patient (proceed directly to Doppler ultrasound / CTPA!), and NEVER diagnose DVT/PE from a positive D-dimer alone! Age-adjusted cutoffs (age x 10 ng/mL FEU for age > 50) improve specificity in validated PE pathways. Watch units closely (FEU vs D-DU differ by 2x!).",
+    "range_caveat_zh": "核心臨床規則：「高敏感度、極低特異度」！僅限搭配臨床驗前機率（如 Wells 分數低／中度風險）作為「排除」DVT／PE 工具——高風險病人不可只抽 D-dimer 應直接安排影像檢查，且陽性 D-dimer 絕不等於單獨確立血栓！50 歲以上於認證肺栓塞流程可採年齡校正切點（年齡 x 10 ng/mL FEU）；並須嚴核單位（FEU 與 D-DU 差兩倍！）。",
+    "urgent_referral_en": [
+     "Sudden pleuritic chest pain, dyspnea, tachycardia, hemoptysis, syncope (suspected PE) or acute unilateral warm swollen tender calf/thigh (suspected DVT) -> DO NOT massage/needle affected limb; IMMEDIATE ED referral (911 for cardiopulmonary symptoms!)."
+    ],
+    "urgent_referral_zh": [
+     "突發胸膜痛、呼吸急促、心搏過速、咳血或暈厥（疑似肺栓塞），或突發單側小腿／大腿腫熱疼痛（疑似 DVT）-> 嚴禁針刺或推拿患肢，立即轉急診（伴心肺症狀立即撥打 911！）。"
+    ],
+    "related_condition_ids": [
+     "cond.pulmonary_embolism",
+     "cond.superficial_thrombophlebitis"
+    ],
+    "curriculum_refs": [
+     "swcs3_lab#8"
+    ],
+    "field_sources": {
+     "record": [
+      "https://medlineplus.gov/lab-tests/d-dimer-test/"
+     ]
+    }
+   },
+   "missing": [
+    "specimen",
+    "purpose_en",
+    "purpose_zh",
+    "field_sources 只有整張卡層級,沒有逐欄出處"
+   ],
+   "numbers_without_source": [
+    "10 ng/mL",
+    "> 50",
+    "> 1"
+   ],
+   "unresolved_condition_ids": []
+  }
+ ],
+ "swcs3_families": [
+  {
+   "staged_id": "swcs3_lab_family.01_cbc",
+   "name_en": "Complete Blood Count (CBC with Differential)",
+   "name_zh": "全血球計數與白血球分類（CBC w/ diff）",
+   "abbreviations": [
+    "CBC",
+    "RBC",
+    "Hb/Hgb",
+    "Hct",
+    "MCV",
+    "WBC",
+    "ANC",
+    "PLT"
+   ],
+   "merged_into": [
+    "lab.cbc"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.02_iron_studies",
+   "name_en": "Iron Studies",
+   "name_zh": "鐵質代謝檢查（鐵蛋白、血清鐵、總鐵結合力、運鐵蛋白飽和度）",
+   "abbreviations": [
+    "Ferritin",
+    "Serum Iron",
+    "TIBC",
+    "TSAT"
+   ],
+   "merged_into": [
+    "lab.ferritin",
+    "lab.iron_tibc_tsat"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.03_bmp_cmp",
+   "name_en": "Basic / Comprehensive Metabolic Panel (BMP / CMP)",
+   "name_zh": "基礎與全面代謝套組（BMP／CMP）",
+   "abbreviations": [
+    "BMP",
+    "CMP",
+    "Na+",
+    "K+",
+    "Cl-",
+    "CO2/HCO3-",
+    "BUN",
+    "Cr",
+    "Glucose",
+    "Ca2+"
+   ],
+   "merged_into": [
+    "lab.cmp"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.04_liver_panel",
+   "name_en": "Liver Function / Hepatic Panel",
+   "name_zh": "肝功能與膽道酵素檢查（LFTs）",
+   "abbreviations": [
+    "AST",
+    "ALT",
+    "ALP",
+    "GGT",
+    "Bilirubin",
+    "Albumin",
+    "PT/INR"
+   ],
+   "merged_into": [
+    "lab.liver_panel"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.05_renal_panel",
+   "name_en": "Renal & Urinary Diagnostics",
+   "name_zh": "腎功能與尿液檢查（肌酸酐、eGFR、尿白蛋白／肌酸酐比值、尿液分析）",
+   "abbreviations": [
+    "Cr",
+    "BUN",
+    "eGFR",
+    "uACR",
+    "UA"
+   ],
+   "merged_into": [
+    "lab.creatinine_egfr",
+    "lab.urinalysis",
+    "lab.urine_acr"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.06_endocrine_panel",
+   "name_en": "Endocrine & Metabolic Panel (Thyroid & Glycemic)",
+   "name_zh": "內分泌與代謝檢驗（甲狀腺軸 TSH/Free T4 與血糖 HbA1c／空腹血糖）",
+   "abbreviations": [
+    "TSH",
+    "Free T4",
+    "HbA1c",
+    "FPG",
+    "Lipid Panel"
+   ],
+   "merged_into": [
+    "lab.tsh_free_t4",
+    "lab.hba1c",
+    "lab.fasting_glucose"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.07_inflammatory_markers",
+   "name_en": "Inflammatory Markers (CRP & ESR)",
+   "name_zh": "發炎指標（C-反應蛋白 CRP 與紅血球沉降速率 ESR）",
+   "abbreviations": [
+    "CRP",
+    "hs-CRP",
+    "ESR"
+   ],
+   "merged_into": [
+    "lab.esr_crp"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.08_cardiac_coag",
+   "name_en": "Cardiac Biomarkers & Coagulation Panel",
+   "name_zh": "心臟生物標記與凝血功能檢查（Troponin、BNP/NT-proBNP、PT/INR、aPTT）",
+   "abbreviations": [
+    "hs-cTnI/T",
+    "BNP",
+    "NT-proBNP",
+    "PT",
+    "INR",
+    "aPTT"
+   ],
+   "merged_into": [
+    "lab.troponin",
+    "lab.bnp",
+    "lab.d_dimer",
+    "lab.pt_inr",
+    "lab.aptt"
+   ],
+   "needs": []
+  },
+  {
+   "staged_id": "swcs3_lab_family.09_reproductive",
+   "name_en": "Reproductive & Pregnancy Diagnostics",
+   "name_zh": "生殖內分泌與妊娠檢測（hCG、FSH/LH、雌二醇、黃體素、泌乳素、AMH）",
+   "abbreviations": [
+    "β-hCG",
+    "FSH",
+    "LH",
+    "E2",
+    "P4",
+    "PRL",
+    "AMH"
+   ],
+   "merged_into": [],
+   "needs": [
+    "要指定對應哪幾個 lab.* 或新增 lab.*(由人決定,不靠名稱猜)"
+   ]
+  }
+ ]
+}

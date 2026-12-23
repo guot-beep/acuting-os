@@ -1,0 +1,49 @@
+{
+ "note": "已知積欠;只准變少",
+ "retired": [
+  "formulas.composition: formula.zi_xue_dan → herb.qing_mu_xiang"
+ ],
+ "dangling": [
+  "drugs.drug_interactions_graded: drug.carbamazepine → drugclass.oral_contraceptives",
+  "drugs.drug_interactions_graded: drug.clonidine → drugclass.antihypertensives",
+  "drugs.drug_interactions_graded: drug.disulfiram → drug.metronidazole",
+  "drugs.drug_interactions_graded: drug.gabapentin → drugclass.opioids",
+  "drugs.drug_interactions_graded: drug.losartan → drug.lithium_carbonate",
+  "drugs.drug_interactions_graded: drug.phenelzine → drugclass.ssri",
+  "drugs.drug_interactions_graded: drug.prazosin → drugclass.pde5_inhibitors",
+  "drugs.drug_interactions_graded: drug.warfarin → drug.duloxetine",
+  "drugs.drug_interactions_graded: drug.warfarin → drug.venlafaxine",
+  "formulas.comparisons: formula.xiao_qing_long_tang → formula.ling_gan_wu_wei_jiang_xin_tang",
+  "formulas.composition: formula.hao_qin_qing_dan_tang → formula.bi_yu_san",
+  "formulas.formula_family: formula.bai_hu_tang → formula.bai_hu_jia_cang_zhu_tang",
+  "formulas.formula_family: formula.bai_hu_tang → formula.bai_hu_jia_gui_zhi_tang",
+  "formulas.formula_family: formula.bai_hu_tang → formula.bai_hu_jia_ren_shen_tang",
+  "formulas.formula_family: formula.gui_zhi_tang → formula.gui_zhi_jia_ge_gen_tang",
+  "formulas.formula_family: formula.xiao_qing_long_tang → formula.xiao_qing_long_jia_shi_gao_tang",
+  "patterns.related_biomedical_condition_ids: pattern.blood_stasis → cond.thrombosis",
+  "patterns.related_biomedical_condition_ids: pattern.cloudy_lin → cond.chyluria",
+  "patterns.related_biomedical_condition_ids: pattern.cloudy_lin → cond.lipiduria",
+  "patterns.related_biomedical_condition_ids: pattern.liver_wind → cond.hypertensive_crisis",
+  "patterns.related_biomedical_condition_ids: pattern.liver_wind → cond.stroke",
+  "patterns.related_tcm_disease_ids: pattern.blood_lin_excess → tdis.niao_xue",
+  "patterns.related_tcm_disease_ids: pattern.spleen_qi_deficiency → tdis.fu_zhang",
+  "patterns.typical_formulas: pattern.cloudy_lin → formula.bi_xie_fen_qing_yin",
+  "patterns.typical_formulas: pattern.fatigue_lin → formula.wu_bi_shan_yao_wan",
+  "patterns.typical_formulas: pattern.qi_lin_excess → formula.chen_xiang_san",
+  "patterns.typical_formulas: pattern.stone_lin → formula.shi_wei_san"
+ ],
+ "duplicates": [
+  "acupoints: outermound = GB36 / ST26",
+  "formulas: rhinoceroshornandrehmanniadecoction = formula.xi_jiao_di_huang_tang / formula.xi_jiao_di_huang_wan",
+  "herbs: ginkgosemen = herb.bai_guo / herb.yin_xing",
+  "herbs: stephaniaroot = herb.fang_ji / herb.han_fang_ji",
+  "herbs: 木通 = herb.chuan_mu_tong / herb.mu_tong",
+  "herbs: 烏頭 = herb.cao_wu / herb.chuan_wu",
+  "herbs: 米酒 = herb.bai_jiu / herb.jiu",
+  "herbs: 銀杏 = herb.bai_guo / herb.yin_xing",
+  "herbs: 防己 = herb.fang_ji / herb.han_fang_ji",
+  "symptoms: unintentionalweightloss = sym.wasting / sym.weight_loss",
+  "symptoms: 反胃 = sym.nausea / sym.vomiting",
+  "symptoms: 咳痰 = sym.cough / sym.sputum"
+ ]
+}
