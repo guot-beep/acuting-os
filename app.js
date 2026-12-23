@@ -6105,6 +6105,10 @@ function needlingDepthConflict(point) {
   const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
   if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhOwn) && !/直刺/.test(zhOwn)) return "angle";
   if (Number.isFinite(zhMax) && Number.isFinite(enMax) && enMax > zhMax + 0.05) return mark("depth");
+  // 修 bug(2026-12-23):中文欄常放兩個來源(課件 0.3–0.5、對照 0.5–0.8),拿最大值比就永遠比不出來。
+  // 胸壁、臟器附近改成:中文任一來源的上限比英文淺,就攔(KI22–27、SP17–20、ST18、GB24 原本照印較深的那個)。
+  const zhEach = [...zhOwn.matchAll(/(\d+(?:\.\d+)?)\s*[–\-~～至]\s*(\d+(?:\.\d+)?)\s*(?:cun|寸|吋)/gi)].map((m) => parseFloat(m[2]));
+  if (wall && zhEach.length > 1 && Number.isFinite(enMax) && enMax > Math.min(...zhEach) + 0.05) return "depth";
   return null;
 }
 

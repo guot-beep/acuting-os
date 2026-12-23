@@ -44,6 +44,9 @@ ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(poi
   ok(PS.conflict(T("斜刺0.3～0.5寸", "Perpendicular or oblique insertion 0.5 cun in the intercostal space")) === "angle", "胸壁:中文斜刺、英文直刺 → 攔");
   ok(PS.conflict(T("斜刺0.3～0.5寸", "Oblique insertion 0.3–0.5 cun in the intercostal space. CAUTION: deep perpendicular insertion risks pneumothorax.")) === null, "英文的 perpendicular 是警告 → 不攔");
   ok(PS.conflict(T("直刺或斜刺0.3～0.5寸", "Perpendicular insertion 0.3–0.5 cun", "近大血管、動脈")) === null, "中文本來就准直刺 → 不攔");
+  ok(PS.conflict(T("斜刺0.3～0.5寸\n【對照】斜刺 0.5-0.8 寸", "Oblique insertion 0.5–0.8 cun in the intercostal space")) === "depth", "中文兩個來源、英文只印較深的:胸壁 → 攔");
+  ok(PS.conflict(T("斜刺0.3～0.5寸\n【對照】斜刺 0.5-0.8 寸", "Oblique insertion 0.3–0.5 cun in the intercostal space")) === null, "英文印的是較淺的那個 → 不攔");
+  ok(PS.conflict(T("直刺0.3～0.5寸\n【對照】直刺 0.5-0.8 寸", "Perpendicular insertion 0.5–0.8 cun")) === null, "四肢穴兩個來源 → 不攔");
   ok(PS.conflict(T("橫刺0.3～0.5寸", "Perpendicular insertion 0.3–0.5 cun on the dorsum of the foot")) === null, "四肢穴沒有危險結構字樣 → 不攔(仍是資料問題)");
   // 正式資料:不綁穴位代碼。英文仍指示直刺、中文沒有直刺的危險區穴,每一個都要被攔;資料修好後這裡自然變 0
   const perp = (p) => /perpendicular/i.test(String(p.acumethod_en || "").split(/CAUTION|⚠|Contraindicat/i)[0]) && !/直刺/.test(String(p.needling || "") + String(p.acumethod_zh || "")) && /斜刺|橫刺|平刺|沿皮/.test(String(p.needling || "") + String(p.acumethod_zh || ""))
