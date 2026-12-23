@@ -4,7 +4,7 @@ REVIEW_ONLY。Production Authorization = NOT_GRANTED。沒有任何一條因為�
 由 `node scripts/audit-c7-build.js` 產生,不手改。基準 main `8396f9d1`,帳本 `28d2ab19`。
 
 3656 條併成 **2210** 個審核單位(同一張卡同一件事:中文、英文、出處一起看)。每條的來源與內容版本都留著。
-待處理的逐條原稿 5,553,320 字元;待審清單 2,276,088 字元(41%)。
+待處理的逐條原稿 5,553,320 字元;待審清單 2,389,444 字元(43%)。
 
 ## 先做這幾件(依臨床風險與解除阻塞的效益)
 
@@ -35,7 +35,7 @@ REVIEW_ONLY。Production Authorization = NOT_GRANTED。沒有任何一條因為�
 
 ## 要 Ting 裁的(只有這三題)
 
-1. 病症卡以哪一份為底:P13(Antigravity)或 `codex/condition-safety-b1`?建議:逐卡併排給 SOL 看,紅旗 14 張先看。
+1. 病症卡以哪一份為底:P13(Antigravity)或 `codex/condition-safety-b1`?建議:逐卡併排給 SOL 看,紅旗 14 張先看(已並排在 `batches/RED_FLAGS_TWO_DRAFTS.md`)。
 2. 英文模式把 `danger` 印出來,可以嗎?建議可以:不改任何醫學文字。
 3. 中醫證型的分類欄(related_tcm_disease_ids、qi_blood_fluid、zang_fu)要不要上卡?不上就先不收這 92 條。
 

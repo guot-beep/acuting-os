@@ -4,44 +4,20 @@ REVIEW_ONLY。Production Authorization = NOT_GRANTED。29 個審核單位(41 條
 改前 = main `8396f9d1`。只列變動的句子。這份清單不是核准;核准要逐條登記,條目編號與內容版本在 `review_units.json` 同名單位的 `items`。
 
 同一張卡不在這批、卡在別人手上的單位(安全內容請一起裁,不要只核准半張卡):
-- cond.common_cold::western_context:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.hpa_dysregulation::summary:要 SOL 與臨床安全審
-- cond.essential_tremor::red_flags:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.insulin_resistance::red_flags:要 SOL 與臨床安全審
-- cond.chronic_cough::western_context:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.common_cold::acupuncture_scope:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.crps::acupuncture_scope:要 SOL 與臨床安全審
-- cond.de_quervain::acupuncture_scope:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.duodenitis::acupuncture_scope:要 SOL 與臨床安全審
-- cond.edema_fluid::acupuncture_scope:要 SOL 與臨床安全審
-- cond.epididymitis::acupuncture_scope:要 SOL 與臨床安全審
-- cond.hpa_dysregulation::acupuncture_scope:要 SOL 與臨床安全審
-- cond.hpa_dysregulation::western_context:要 SOL 與臨床安全審
-- cond.interstitial_cystitis::acupuncture_scope:要 SOL 與臨床安全審
-- cond.learning_disorder::acupuncture_scope:要 SOL 與臨床安全審
-- cond.lymphadenopathy::acupuncture_scope:要 SOL 與臨床安全審
-- cond.chronic_cough::acupuncture_scope:引擎退件,要重交
-- cond.chronic_cough::risk_factors:引擎退件,要重交
-- cond.chronic_cough::summary:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.chronic_sinusitis::acupuncture_scope:引擎退件,要重交
-- cond.chronic_sinusitis::risk_factors:引擎退件,要重交
-- cond.chronic_sinusitis::summary:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.chronic_sinusitis::western_context:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.common_cold::risk_factors:引擎退件,要重交
-- cond.common_cold::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.common_cold::summary:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.de_quervain::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.de_quervain::risk_factors:引擎退件,要重交
-- cond.de_quervain::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.duodenitis::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.duodenitis::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.edema_fluid::risk_factors:引擎退件,要重交
-- cond.essential_tremor::acupuncture_scope:引擎退件,要重交
-- cond.essential_tremor::risk_factors:引擎退件,要重交
-- cond.essential_tremor::summary:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.essential_tremor::western_context:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.hpa_dysregulation::risk_factors:引擎退件,要重交
-- cond.interstitial_cystitis::risk_factors:引擎退件,要重交
+- cond.chronic_cough:western_context(兩份稿)、acupuncture_scope(退件)、risk_factors(退件)、summary(兩份稿)
+- cond.chronic_sinusitis:acupuncture_scope(退件)、risk_factors(退件)、summary(兩份稿)、western_context(兩份稿)
+- cond.common_cold:western_context(兩份稿)、acupuncture_scope(兩份稿)、risk_factors(退件)、sources(兩份稿)、summary(兩份稿)
+- cond.crps:acupuncture_scope(等 SOL)
+- cond.de_quervain:acupuncture_scope(兩份稿)、etiology(兩份稿)、risk_factors(退件)、sources(兩份稿)
+- cond.duodenitis:acupuncture_scope(等 SOL)、etiology(兩份稿)、sources(兩份稿)
+- cond.edema_fluid:acupuncture_scope(等 SOL)、risk_factors(退件)
+- cond.epididymitis:acupuncture_scope(等 SOL)
+- cond.essential_tremor:red_flags(兩份稿)、acupuncture_scope(退件)、risk_factors(退件)、summary(兩份稿)、western_context(兩份稿)
+- cond.hpa_dysregulation:summary(等 SOL)、acupuncture_scope(等 SOL)、western_context(等 SOL)、risk_factors(退件)
+- cond.insulin_resistance:red_flags(等 SOL)
+- cond.interstitial_cystitis:acupuncture_scope(等 SOL)、risk_factors(退件)
+- cond.learning_disorder:acupuncture_scope(等 SOL)
+- cond.lymphadenopathy:acupuncture_scope(等 SOL)
 
 ### 1. cond.chronic_cough · sign_symptom_ids
 先處理:**要 Ting 核准**

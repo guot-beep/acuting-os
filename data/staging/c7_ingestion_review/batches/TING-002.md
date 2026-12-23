@@ -4,48 +4,27 @@ REVIEW_ONLY。Production Authorization = NOT_GRANTED。30 個審核單位(39 條
 改前 = main `8396f9d1`。只列變動的句子。這份清單不是核准;核准要逐條登記,條目編號與內容版本在 `review_units.json` 同名單位的 `items`。
 
 同一張卡不在這批、卡在別人手上的單位(安全內容請一起裁,不要只核准半張卡):
-- herb.chai_hu::clinical_use_note:要 SOL 與臨床安全審
-- BL67::cautions:引擎退件,要重交
-- cond.schizophrenia::acupuncture_scope:要 SOL 與臨床安全審
-- BL60::cautions:引擎退件,要重交
-- cond.acute_ischemic_stroke::acupuncture_scope:要 SOL 與臨床安全審
-- ex.le10::cautions:要 SOL 與臨床安全審
-- ex.le2::cautions:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.le3::cautions:要 SOL 與臨床安全審
-- ex.le5::cautions:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.le6::cautions:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.le7::cautions:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.ue11::cautions:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.ue2::cautions:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.ue7::cautions:安全內容的出處只有書名或網站首頁,找不到那一句
-- herb.chai_hu::cautions:要 SOL 與臨床安全審
-- BL60::danger:安全內容的出處只有書名或網站首頁,找不到那一句
-- BL67::danger:安全內容的出處只有書名或網站首頁,找不到那一句
-- cond.anovulation::red_flags:要 SOL 與臨床安全審
-- cond.sibo::acupuncture_scope:要 SOL 與臨床安全審
-- cond.ulcerative_colitis::acupuncture_scope:要 SOL 與臨床安全審
-- ex.le3::anatomy:要 SOL 與臨床安全審
-- ex.le6::anatomy:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.le7::anatomy:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.ue11::anatomy:安全內容的出處只有書名或網站首頁,找不到那一句
-- ex.ue2::anatomy:安全內容的出處只有書名或網站首頁,找不到那一句
-- cond.acute_ischemic_stroke::etiology:要 SOL 與臨床安全審
-- cond.acute_kidney_injury::acupuncture_scope:引擎退件,要重交
-- cond.acute_kidney_injury::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.acute_pid::acupuncture_scope:要 SOL 與臨床安全審
-- cond.ankle_sprain::acupuncture_scope:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.sibo::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.sibo::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.tmd::acupuncture_scope:引擎退件,要重交
-- cond.tmd::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.tmd::risk_factors:引擎退件,要重交
-- cond.tmd::western_pathology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.ulcerative_colitis::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.ulcerative_colitis::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.acute_kidney_injury::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.ankle_sprain::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.ankle_sprain::risk_factors:引擎退件,要重交
-- cond.ankle_sprain::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
+- cond.schizophrenia:acupuncture_scope(等 SOL)
+- cond.sibo:acupuncture_scope(等 SOL)、etiology(兩份稿)、sources(兩份稿)
+- cond.tmd:acupuncture_scope(退件)、etiology(兩份稿)、risk_factors(退件)、western_pathology(兩份稿)
+- cond.ulcerative_colitis:acupuncture_scope(等 SOL)、etiology(兩份稿)、sources(兩份稿)
+- ex.le10:cautions(等 SOL)
+- ex.le2:cautions(缺頁碼)
+- ex.le3:cautions(等 SOL)、anatomy(等 SOL)
+- ex.le5:cautions(缺頁碼)
+- ex.le6:cautions(缺頁碼)、anatomy(缺頁碼)
+- ex.le7:cautions(缺頁碼)、anatomy(缺頁碼)
+- ex.ue11:cautions(缺頁碼)、anatomy(缺頁碼)
+- ex.ue2:cautions(缺頁碼)、anatomy(缺頁碼)
+- ex.ue7:cautions(缺頁碼)
+- herb.chai_hu:clinical_use_note(等 SOL)、cautions(等 SOL)
+- BL60:cautions(退件)、danger(缺頁碼)
+- BL67:cautions(退件)、danger(缺頁碼)
+- cond.acute_ischemic_stroke:acupuncture_scope(等 SOL)、etiology(等 SOL)
+- cond.acute_kidney_injury:acupuncture_scope(退件)、etiology(兩份稿)、sources(兩份稿)
+- cond.acute_pid:acupuncture_scope(等 SOL)
+- cond.ankle_sprain:acupuncture_scope(兩份稿)、etiology(兩份稿)、risk_factors(退件)、sources(兩份稿)
+- cond.anovulation:red_flags(等 SOL)
 
 ### 1. cond.schizophrenia · etiology
 先處理:**要 Ting 核准**

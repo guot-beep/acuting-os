@@ -154,7 +154,11 @@ async function renderUnit(R, pins, u, n, refs) {
       for (const x of d.added) o.push(`  - 改後 + ${esc(x)}`);
       if (it.reason) o.push(`  - 理由:${esc(it.reason).slice(0, 300)}`);
     }
-    for (const x of r.overlaps) o.push(`  - 另一條分支 \`${x.branch}\`:${x.state === "same_proposal" ? "內容相同" : "**內容不同**"}`);
+    for (const x of r.overlaps) {
+      o.push(`  - 另一條分支 \`${x.branch}\`:${x.state === "same_proposal" ? "內容相同" : "**內容不同**,它寫的是:"}`);
+      if (x.state !== "same_proposal") { const br = pins.branches.find((y) => y.ref === x.branch), other = L.getAt((await records(br.sha, r.collection)).get(r.record_id) || {}, it.field), dd = L.diffValue(L.getAt(cur || {}, it.field), other);
+        for (const y of dd.removed) o.push(`    - 另一份改前 − ${esc(y)}`); for (const y of dd.added) o.push(`    - 另一份 + ${esc(y)}`); }
+    }
     if (BASE_ZH[r.baseline]) o.push(`  - 基準:${BASE_ZH[r.baseline]}`);
     if (r.renderer !== "named") o.push(`  - 畫面:${{ not_found: "**程式裡找不到這個欄位**", other_file: "卡片程式沒直接讀,別支 js 有讀", stem_only: "只找到字根,可能是動態組出來的" }[r.renderer]}`);
     if ((r.edit_notes || []).length) o.push("  - **這一條寫了改稿說明,核准會把舊的寫法印回卡上;不要核准這一條,等重交**");
@@ -171,9 +175,10 @@ async function renderUnit(R, pins, u, n, refs) {
   o.push("");
   return o.join("\n");
 }
+const SHORT = { returned: "退件", edit_note_in_content: "退件", renderer_missing: "畫面沒讀", stale_baseline: "過時", other_branch_differs: "兩份稿", source_not_locatable: "缺頁碼", clinical_safety_review: "等 SOL", ting_approval: "等 Ting" };
 /** 同一張卡還有別的單位卡在別人手上 → 明講,避免只核准半張卡(只改一半,深度守門會放行、兩個數字一起印)。 */
 const siblingNote = (R, b) => { const inB = new Set(b.units.map((u) => u.unit_id)), recs = new Set(b.units.map((u) => u.record_id)), out = R.units.filter((u) => recs.has(u.record_id) && !inB.has(u.unit_id) && !["superseded", "already_on_main", "architecture_only"].includes(u.primary));
-  return out.length ? ["同一張卡不在這批、卡在別人手上的單位(安全內容請一起裁,不要只核准半張卡):", ...out.map((u) => `- ${u.unit_id}:${L.BLOCKERS.find((x) => x[0] === u.primary)[3]}`), ""] : []; };
+  return out.length ? ["同一張卡不在這批、卡在別人手上的單位(安全內容請一起裁,不要只核准半張卡):", ...[...recs].map((rec) => [rec, out.filter((u) => u.record_id === rec)]).filter(([, l]) => l.length).map(([rec, l]) => `- ${rec}:${l.map((u) => `${u.concept}(${SHORT[u.primary]})`).join("、")}`), ""] : []; };
 async function renderBatch(R, pins, b, owner) {
   const head = [`# ${b.batch_id}`, "", `REVIEW_ONLY。Production Authorization = NOT_GRANTED。${b.units.length} 個審核單位(${b.units.reduce((n, u) => n + u.rows.length, 0)} 條)、${new Set(b.units.map((u) => u.record_id)).size} 張卡;負責:${owner}。`, "改前 = main `" + pins.main.slice(0, 8) + "`。只列變動的句子。這份清單不是核准;核准要逐條登記,條目編號與內容版本在 `review_units.json` 同名單位的 `items`。", "", ...siblingNote(R, b)];
   const body = [], refs = new Map(); let n = 0; for (const u of b.units) body.push(await renderUnit(R, pins, u, ++n, refs));
@@ -218,6 +223,8 @@ async function outputs(R, pins) {
   files["batches.json"] = lines({ contract: "c7-review-batches-v1", max_units: L.BATCH_MAX, print: "node scripts/audit-c7-build.js --batch <batch_id>" }, "batches",
     Object.entries(bat).flatMap(([o, bs]) => bs.map((b) => ({ batch_id: b.batch_id, owner: o, units: b.units.length, rows: b.units.reduce((n, u) => n + u.rows.length, 0), blockers: tally(b.units, (u) => u.primary), cards: [...new Set(b.units.map((u) => u.record_id))] }))));
   for (const o of ["sol", "ting"]) for (const b of bat[o].slice(0, MD_BATCHES)) files[`batches/${b.batch_id}.md`] = await renderBatch(R, pins, b, o === "sol" ? "SOL + 臨床安全,之後 Ting" : "Ting");
+  const two = units.filter((u) => u.concept === "red_flags" && u.blockers.includes("other_branch_differs"));
+  if (two.length) files["batches/RED_FLAGS_TWO_DRAFTS.md"] = await renderBatch(R, pins, { batch_id: "紅旗兩份稿並排", units: two }, "Ting 選底稿,SOL 審內容");
   return { files, diag, bat, items };
 }
 
@@ -267,7 +274,7 @@ ${diag.totals.rows} 條併成 **${diag.totals.units}** 個審核單位(同一張
 
 ## 要 Ting 裁的(只有這三題)
 
-1. 病症卡以哪一份為底:P13(Antigravity)或 \`codex/condition-safety-b1\`?建議:逐卡併排給 SOL 看,紅旗 ${redFlag.length} 張先看。
+1. 病症卡以哪一份為底:P13(Antigravity)或 \`codex/condition-safety-b1\`?建議:逐卡併排給 SOL 看,紅旗 ${redFlag.length} 張先看(已並排在 \`batches/RED_FLAGS_TWO_DRAFTS.md\`)。
 2. 英文模式把 \`danger\` 印出來,可以嗎?建議可以:不改任何醫學文字。
 3. 中醫證型的分類欄(${Object.keys(rg.renderer.not_found).map((k) => k.split(".")[1]).join("、")})要不要上卡?不上就先不收這 ${rowsOf((u) => u.primary === "renderer_missing")} 條。
 

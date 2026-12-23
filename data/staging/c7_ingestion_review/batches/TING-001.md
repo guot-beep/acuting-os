@@ -4,50 +4,20 @@ REVIEW_ONLY。Production Authorization = NOT_GRANTED。29 個審核單位(41 條
 改前 = main `8396f9d1`。只列變動的句子。這份清單不是核准;核准要逐條登記,條目編號與內容版本在 `review_units.json` 同名單位的 `items`。
 
 同一張卡不在這批、卡在別人手上的單位(安全內容請一起裁,不要只核准半張卡):
-- cond.postherpetic_neuralgia::red_flags:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.alcohol_use::acupuncture_scope:要 SOL 與臨床安全審
-- cond.alcohol_use::summary:要 SOL 與臨床安全審
-- cond.alcohol_use::western_context:要 SOL 與臨床安全審
-- cond.alopecia::acupuncture_scope:要 SOL 與臨床安全審
-- cond.bph::western_context:要 SOL 與臨床安全審
-- cond.cad::acupuncture_scope:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.chronic_fatigue::acupuncture_scope:要 SOL 與臨床安全審
-- cond.cluster_headache::acupuncture_scope:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.crohn_disease::acupuncture_scope:要 SOL 與臨床安全審
-- cond.crohn_disease::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.dyslipidemia::acupuncture_scope:要 SOL 與臨床安全審
-- cond.dyslipidemia::summary:要 SOL 與臨床安全審
-- cond.dyslipidemia::western_context:要 SOL 與臨床安全審
-- cond.erectile_dysfunction::western_context:要 SOL 與臨床安全審
-- cond.h_pylori_infection::acupuncture_scope:引擎退件,要重交
-- cond.hiatal_hernia::acupuncture_scope:要 SOL 與臨床安全審
-- cond.obesity::acupuncture_scope:要 SOL 與臨床安全審
-- cond.alcohol_use::risk_factors:引擎退件,要重交
-- cond.alopecia::risk_factors:引擎退件,要重交
-- cond.bph::risk_factors:引擎退件,要重交
-- cond.cad::risk_factors:引擎退件,要重交
-- cond.cad::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.cad::summary:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.cad::western_context:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.chronic_fatigue::risk_factors:引擎退件,要重交
-- cond.cluster_headache::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.cluster_headache::risk_factors:引擎退件,要重交
-- cond.cluster_headache::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.copd::acupuncture_scope:引擎退件,要重交
-- cond.copd::risk_factors:引擎退件,要重交
-- cond.copd::summary:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.copd::western_context:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.crohn_disease::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.dyslipidemia::risk_factors:引擎退件,要重交
-- cond.h_pylori_infection::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.h_pylori_infection::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.hiatal_hernia::etiology:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.hiatal_hernia::sources:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.obesity::risk_factors:引擎退件,要重交
-- cond.postherpetic_neuralgia::acupuncture_scope:引擎退件,要重交
-- cond.postherpetic_neuralgia::risk_factors:引擎退件,要重交
-- cond.postherpetic_neuralgia::summary:另一條未併分支對同一欄有不同內容,先定用哪一份
-- cond.postherpetic_neuralgia::western_context:另一條未併分支對同一欄有不同內容,先定用哪一份
+- cond.alcohol_use:acupuncture_scope(等 SOL)、summary(等 SOL)、western_context(等 SOL)、risk_factors(退件)
+- cond.alopecia:acupuncture_scope(等 SOL)、risk_factors(退件)
+- cond.bph:western_context(等 SOL)、risk_factors(退件)
+- cond.cad:acupuncture_scope(兩份稿)、risk_factors(退件)、sources(兩份稿)、summary(兩份稿)、western_context(兩份稿)
+- cond.chronic_fatigue:acupuncture_scope(等 SOL)、risk_factors(退件)
+- cond.cluster_headache:acupuncture_scope(兩份稿)、etiology(兩份稿)、risk_factors(退件)、sources(兩份稿)
+- cond.copd:acupuncture_scope(退件)、risk_factors(退件)、summary(兩份稿)、western_context(兩份稿)
+- cond.crohn_disease:acupuncture_scope(等 SOL)、etiology(兩份稿)、sources(兩份稿)
+- cond.dyslipidemia:acupuncture_scope(等 SOL)、summary(等 SOL)、western_context(等 SOL)、risk_factors(退件)
+- cond.erectile_dysfunction:western_context(等 SOL)
+- cond.h_pylori_infection:acupuncture_scope(退件)、etiology(兩份稿)、sources(兩份稿)
+- cond.hiatal_hernia:acupuncture_scope(等 SOL)、etiology(兩份稿)、sources(兩份稿)
+- cond.obesity:acupuncture_scope(等 SOL)、risk_factors(退件)
+- cond.postherpetic_neuralgia:red_flags(兩份稿)、acupuncture_scope(退件)、risk_factors(退件)、summary(兩份稿)、western_context(兩份稿)
 
 ### 1. cond.alcohol_use · sign_symptom_ids
 先處理:**要 Ting 核准**
