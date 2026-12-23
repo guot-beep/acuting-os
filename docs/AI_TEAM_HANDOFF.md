@@ -58,13 +58,18 @@
 - Playwright CLI run-code 於 127.0.0.1:18441，scripts/validate-{workspace-display,condition-preview,reader-resilience,language-render,study-preview,preshift-return-ui}.js。前 3 支於同步前驗證 19 路由 × 5 寬 × 2 語言、切卡、離線已載入內容、延遲 800 ms、長字、合成警示缺譯、觸控模擬、Tab、列印事件與 CSS 2 倍。後 3 支於同步後驗證 17 組語言與讀取狀態、CH A 304/304 對 305 卡、C 181/181 含蠲痹湯、理學檢查 50 張、自測、兩條關聯路徑、合成新複診。正式登入、實機與實體列印未測。
 - 診前從已選病人按最近用穴或追問各一次，無手動捲動。390/1280 原追問底端距卡頂 1593/1392 px，新增原方藥連結後 1792/1450 px。查穴一次加返回一次，原版退回速查，現於五尺寸詳情與展開狀態保留，偏移 0 px。關聯方藥只限已解析結構化 ID，Esc 返回。Public EN 已載入合成資料仍顯示計數與最近病例，是否改權限請 Ting / Claude 裁定。未載入改顯示未知，未改存取規則。
 - `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/c5-ui-verification` HARD 0 / SOFT 10（病例顯示、測試腳本），`node scripts/validate-<name>.js` 的 ui-freeze、knowledge-explorer、symptom-standard、comparison-standard、interactions、content-junk、case-learning、import-receipt、preshift、preshift-export、learning-queue、school-exam-scope、knowledge-parts，以及 test-safety-direction-regressions、build-data、build-site 均 exit 0。160/62/222/45，學習佇列 61+1 失敗 → 62 通過，安全 26。症狀 154、鑑別 43、關係 6379（主線 +12），5 未解析、1 無直接關聯保留。CI 逐 SHA 查 GitHub。P09 接資料混語、警告原文，P11 接 17 類校內範圍。
+## Codex｜Priority 0 單一審核版
+
+- [#140](https://github.com/guot-beep/acuting-os/pull/140) 沿用 `codex/learning-hub` 作交付分支，整合提交 `ed130a56` 的第一父為 C5 `e48dad30`（已包含 Hub `1f61ca03`），第二父為 main `5682e12d`。不再分別合併 C1–C5 或舊預覽。直達 `#ws/study`，正式導覽仍為 `#ws/learn`。待審，未部署。
+- 範圍 HARD 0、SOFT 9。臨床摘要只動顯示，八支腳本是唯讀報表或 UI 回歸。附錄 C 改驗 181 張，診前返回須等穴位頁真正掛載，原時間上限、狀態及位移檢查保留。P09、P11 另排。
 
 ## 2026-12-22 Codex｜學習中心與 D40 第二期
 
-- `codex/learning-hub` 基準 `37e0cfcd`。介面 `744679a6`、`1a9e9c82`、`62d90292`。已單獨沿用 `952421a6` 的方藥篩選，請勿重複合併 `codex/ch-board-filter`。該分支底下的 D39 臨床回執修正仍需另外看，不在本批。
-- 頂部學習 → `#ws/study`。臨床選單與原卡保留 `#ws/learn`。SWCS 2 可用部位、別名、#編號查 50 張卡，沿用 V3 原卡的注意、限制與來源。五題練習對照卡內陽性發現，選項取現有卡名，錯題與已練題數只在分頁記憶體，重載清除。校內、入診考與國考沿用 Board Prep，SWCS 三個入口對照該專案 main `c27d5a92`，登入後進度未測。
-- 只讀 `boardTags`。CH A 304 條對應 305 卡，CH C 180/181 條。ACPL A 有 27/28 條可直達，BIO A 保留 118 條，B 只列 41 類，C 保留 14 條。舉例、未配對項、分類皆分開。補充劑只有配對名稱，沒有獨立讀卡頁。未讀草稿、staging 或舊高頻旗標。
+- `codex/learning-hub` 基準 `37e0cfcd`。介面 `744679a6`、`1a9e9c82`、`62d90292`。已單獨沿用 `952421a6` 的方藥篩選，請勿重複合併 `codex/ch-board-filter`。D39 回執已由 C5 納入。
+- 整合版直達 `#ws/study`;頂部學習 → `#ws/study`(Ting 12/23 裁定「改指學習中心」),臨床選單與原卡保留 `#ws/learn`。SWCS 2 可用部位、別名、#編號查 50 張卡，沿用 V3 原卡的注意、限制與來源。五題練習對照卡內陽性發現，選項取現有卡名，錯題與已練題數只在分頁記憶體，重載清除。校內、入診考與國考沿用 Board Prep，SWCS 三個入口對照該專案 main `c27d5a92`，登入後進度未測。
+- 只讀 `boardTags`。CH A 304 條對應 305 卡，CH C 181/181 條。ACPL A 有 27/28 條可直達，BIO A 保留 118 條，B 只列 41 類，C 保留 14 條。舉例、未配對項、分類皆分開。補充劑只有配對名稱，沒有獨立讀卡頁。未讀草稿、staging 或舊高頻旗標。
 - Claude 請保留目前未配對標記與寫入閘門，補充劑若有正式閱讀入口請留 API。SOL 可從 ACPL 的 Dingchuan 和 BIO A 的 acne 核對原卡與舉例區別。Antigravity 仍按原派工審核，無需重製。下方穴位慎用、證型病名連結、藥卡待登記欄位與學習層孤項整理留待分批處理。
+
 
 ## 2026-12-22 Claude:審核佇列第二輪(P13、P14 正文逐張讀過)
 
