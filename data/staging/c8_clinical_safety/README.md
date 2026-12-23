@@ -27,14 +27,14 @@ SOL 審的是 `3ef84809`,裁定 APPROVED FOR STAGING REVISION ONLY。Rev 2 取�
 
 | 檔案 | 內容 |
 |---|---|
-| `avs_c8_rev2.patch` | `js/avs.js`:L1/L2/L0 狀態層、共用藥名對照 `AcuTingDrugAlias`、用藥帳連動、腫瘤治療階段、Q5 提示。套在 main 上 |
-| `checkout_c8_rev2_ui.patch` | `app.js`:結帳畫面的「安全確認(僅醫師端)」區、定稿前提示。**兩份要一起落地**,只套引擎的話醫師看不到要確認的項目 |
-| `scripts/test-c8-rev2-safety.js` | Rev 2 測試 213 條,並重跑原 181 條與 C7 的 169 條 |
+| `avs_c8_rev2.patch` | `js/avs.js`:L1/L2/L0 狀態層、共用藥名對照 `AcuTingDrugAlias`、用藥帳連動、腫瘤治療階段、Q5 單獨印。套在 main 上 |
+| `checkout_c8_rev2_ui.patch` | `app.js`:結帳畫面的「安全確認(僅醫師端)」區、用藥漏填提示。**兩份要一起落地**,只套引擎的話醫師看不到要確認的項目 |
+| `scripts/test-c8-rev2-safety.js` | Rev 2 測試 219 條,並重跑原 181 條與 C7 的 169 條 |
 | `rev2_contract.json` | 版本化契約:SOL Q2 改變了哪 7 條舊測試的預期,逐條寫原因與取代它的新測試 |
 | `rev2_expected.json`、`rev2_heldout.json` | 結果紀錄;引擎定稿後才寫的 141 句 |
 
 ```
-node scripts/test-c8-rev2-safety.js        # 213/213,且結果跟紀錄一致 → PASS
+node scripts/test-c8-rev2-safety.js        # 219/219,且結果跟紀錄一致 → PASS
 node scripts/test-c8-clinical-safety.js --matrix   # 原 181 條的三個版本沒變 → PASS
 ```
 
@@ -93,9 +93,13 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 
 還不認得:ASA、LMWH、DOAC、NOAC、阿士匹靈(香港寫法)。
 
-### Q5 診斷(只提示,沒有改列印)
+### Q5:沒有用藥列時的中藥注意事項(Ting 2026-12-23 裁定 A:照樣印)
 
-草稿有勾「中藥注意事項」、但沒有任何用藥列時,紙本不會印那幾句。Rev 2 在畫面上列出是哪幾句,定稿前再問一次。舊定稿的內容與重印結果逐字不變,有測試。
+- main 的行為:勾了「中藥注意事項」、但沒有任何用藥列,紙本不會印那幾句,也沒有提示。
+- Rev 2:HTML 與純文字都單獨印在原有的「調理品怎麼吃」標題下,沒有新增病人文字。
+- **只適用新的定稿**:定稿時蓋記號 `herbCautionStandalone`,草稿與有記號的定稿才單獨印。舊定稿沒有記號,重印與 main 逐字相同;從舊定稿建更正版,新版會印、舊版不變。
+- 畫面仍提示「沒有任何用藥列,可能是用藥漏填」。定稿前不再多問一次,因為那幾句已經不會遺失。
+- 命令列產生器有自己的版面,這次沒改,沒有用藥列時仍不印。
 
 ### 順帶量到、這次沒動
 
@@ -167,7 +171,7 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 | SOL Q2 | 化療、放療已結束,還要不要列出「腫瘤治療中」(預設不勾)。`js/avs.js` 檔頭 §6.2 寫只有進行中才算,C7 測試要求「no longer on chemo」仍要列 | **已裁**:分成治療中、已結束、狀態不明,見 Rev 2 |
 | SOL Q3 | 藥名詞彙。`data/pharmacology/drugs.json` 有 10 種抗凝血/抗血小板藥,引擎認得英文名 8/10(缺 enoxaparin、prasugrel)、**中文名 0/10**、商品名 4/9(缺 Jantoven、Lovenox、Pradaxa、Effient、Brilinta)。庫裡沒有、也不認得的:edoxaban、可邁丁、保栓通、blood thinner、薄血藥 | **已裁**:准擴充,見 Rev 2 |
 | SOL Q4 | 用藥帳有 warfarin(current/prn),抗凝血提醒不會出現;引擎只讀安全旗標欄。要接的話可用藥物庫的 `drugclass_id` 判斷 | **已裁**:P0,見 Rev 2 |
-| Ting | 沒有用藥列時,勾選的「中藥注意事項」不會印給病人 | **待裁**;Rev 2 只加提示,沒改列印 |
+| Ting | 沒有用藥列時,勾選的「中藥注意事項」不會印給病人 | **已裁定 A:照樣印,只適用新的定稿**(2026-12-23);Rev 2 已含 |
 | Ting | 「要確認」的抗凝血寫法(例如 not taking warfarin as prescribed),病人紙本那段要不要預設勾選 | **已裁定:維持預設勾選**,醫師可取消(2026-12-23);Rev 2 已是這樣 |
 | Ting | 診前單要不要改用同一份藥名對照;命令列產生器要不要照「預設不勾」 | **待裁**;沒改 |
 | Ting | 病人只有西藥時,「請依本次提供的方式使用中藥或營養品」仍預設勾選,要不要改 | **待裁**;沒改 |

@@ -1,7 +1,7 @@
 diff --git a/js/avs.js b/js/avs.js
 --- a/js/avs.js
 +++ b/js/avs.js
-@@ -37,58 +37,366 @@
+@@ -37,58 +37,370 @@
 
    const AVS_CATEGORIES = ["aftercare", "lifestyle", "diet", "exercise", "special", "herb_caution"];
 
@@ -138,20 +138,7 @@ diff --git a/js/avs.js b/js/avs.js
 +    for (const a of SAFETY_ALIASES) for (const re of a.res) for (const m of clause.matchAll(new RegExp(re.source, "gi"))) out.push({ token: a.token, index: m.index, word: m[0] });
 +    return out;
 +  }
-
--  /* 否定句(2026-12-23):只有「否定詞緊貼在用語前面」才算沒有 —— 「無糖尿病」「not pregnant」「denies warfarin use」。
--   * 其他一律當作有:不確定(「無法排除懷孕」「not pregnant?」)、沒做檢查(「no pregnancy test」)、
--   * 只是今天沒吃(「no aspirin today」)、停藥(「warfarin stopped 2024」,停多久才算沒有是臨床判斷)。
--   * 多給一條提醒醫師可以勾掉;少給一條沒有人會發現。 */
--  const NEG_BEFORE = /(?:^|[^a-z])(?:no|not|non|denies|denied|without|never)[\s-]+(?:(?:any|a|an|known|current|currently|history|of|on|taking|using|use|been|had|have|the)[\s-]+)*$|(?:無|无|沒有|没有|否認|否认|並無|并无|未服用|未使用|未)(?:任何|目前|已知|使用|服用|接受|有|正在|過|过|病史|史)*$/i;
--  const NEG_UNDONE = /[?？]|不確定|不确定|待確認|待确认|today|yesterday|since|until|last\s|recent|yet|今天|今日|昨|上週|上周|最近|暫時|暂时|^\s*(?:test|screen|lab|check)|^[^,，。]{0,4}(?:檢查|检查|檢驗|检验|測試|测试|驗孕)|\b(?:but|except|unless)\b|但|除/i;
--  const ALLERGY = /(?:aller\w*|過敏|过敏)/i;
--  function matchState(clause, m) {
--    const before = clause.slice(0, m.index), after = clause.slice(m.index + m[0].length).replace(/^[a-z]+/i, "");
--    if (NEG_BEFORE.test(before) && !NEG_UNDONE.test(after)) return "absent";
--    // 對某個藥過敏 = 不會在吃它;同一句裡還有「正在吃」就不算
--    if (/^\s*(?:aller|過敏|过敏)/i.test(after) || /(?:allergic to|allergy to|對|对)\s*$/i.test(before) && ALLERGY.test(clause)) return "allergy";
--    return "present";
++
 +  /* 「no diabetes or hypertension」「no chemo or radiation」:or 兩邊都是認得的名詞,「no」才管到兩邊。不認得的字(regularly…)一律不算。 */
 +  const PLAIN_NOUN = /^\s*(?:hypertension|htn|high blood pressure|heart disease|cancer|stroke|seizures?|asthma|icd|defibrillator|surgery)\s*[.!]?\s*$/i;
 +  const isNoun = (t) => PLAIN_NOUN.test(t) || mentionsIn(t).some((x) => !t.slice(0, x.index).trim() && TAIL_OK.test(t.slice(x.index + x.word.length)));
@@ -159,8 +146,7 @@ diff --git a/js/avs.js b/js/avs.js
 +    const head = before.match(NEG_START), left = head && before.slice(head[0].length).match(/^(.+?)\s+n?or\s+$/i), right = after.match(/^\s+n?or\s+(.+)$/i);
 +    if (right && !isNoun(right[1])) return false;
 +    return left ? isNoun(left[1]) && (!!right || TAIL_OK.test(after)) : !!right && NEG_FULL.test(before);
-   }
--  /** 每一條自由文字怎麼判的;給醫師端與測試看,判定本身在 normalizeSafetyFlags。 */
++  }
 +
 +  function matchState(clauses, i, m) {
 +    const token = m.token, clause = clauses[i], before = clause.slice(0, m.index), word = m.word;
@@ -214,7 +200,20 @@ diff --git a/js/avs.js b/js/avs.js
 +    if ((DRUG_TOKENS.has(token) || ONCOLOGY.has(token) || /suppressant|抑制[劑剂]/i.test(clause)) && !CURRENT_USE.test(clause)) return S("present", "mention_only");
 +    return S("present", "stated");
 +  }
-+
+
+-  /* 否定句(2026-12-23):只有「否定詞緊貼在用語前面」才算沒有 —— 「無糖尿病」「not pregnant」「denies warfarin use」。
+-   * 其他一律當作有:不確定(「無法排除懷孕」「not pregnant?」)、沒做檢查(「no pregnancy test」)、
+-   * 只是今天沒吃(「no aspirin today」)、停藥(「warfarin stopped 2024」,停多久才算沒有是臨床判斷)。
+-   * 多給一條提醒醫師可以勾掉;少給一條沒有人會發現。 */
+-  const NEG_BEFORE = /(?:^|[^a-z])(?:no|not|non|denies|denied|without|never)[\s-]+(?:(?:any|a|an|known|current|currently|history|of|on|taking|using|use|been|had|have|the)[\s-]+)*$|(?:無|无|沒有|没有|否認|否认|並無|并无|未服用|未使用|未)(?:任何|目前|已知|使用|服用|接受|有|正在|過|过|病史|史)*$/i;
+-  const NEG_UNDONE = /[?？]|不確定|不确定|待確認|待确认|today|yesterday|since|until|last\s|recent|yet|今天|今日|昨|上週|上周|最近|暫時|暂时|^\s*(?:test|screen|lab|check)|^[^,，。]{0,4}(?:檢查|检查|檢驗|检验|測試|测试|驗孕)|\b(?:but|except|unless)\b|但|除/i;
+-  const ALLERGY = /(?:aller\w*|過敏|过敏)/i;
+-  function matchState(clause, m) {
+-    const before = clause.slice(0, m.index), after = clause.slice(m.index + m[0].length).replace(/^[a-z]+/i, "");
+-    if (NEG_BEFORE.test(before) && !NEG_UNDONE.test(after)) return "absent";
+-    // 對某個藥過敏 = 不會在吃它;同一句裡還有「正在吃」就不算
+-    if (/^\s*(?:aller|過敏|过敏)/i.test(after) || /(?:allergic to|allergy to|對|对)\s*$/i.test(before) && ALLERGY.test(clause)) return "allergy";
+-    return "present";
 +  /* 表單提示字教過的舊寫法 → 標準 token。只收提示字裡真的出現過的兩個,不憑空加。 */
 +  const TOKEN_ALIASES = { "safety.anticoagulant_use": ["safety.anticoagulant", "present"], "safety.possible_pregnancy": ["safety.pregnancy", "suspected"] };
 +  /* 契約 §4 收下、但還沒有建議規則的 token。認得它們,才不會被文字比對誤接到別的項目(active_heavy_bleeding ≠ bleeding_tendency)。 */
@@ -224,7 +223,8 @@ diff --git a/js/avs.js b/js/avs.js
 +    if (r.state === "absent" || r.state === "allergy" || r.state === "unrelated") return "L0";
 +    if (r.state === "other_person") return r.reason === "about_someone_else" ? "L0" : "L2";
 +    return r.state === "present" && !PRESENT_BUT_REVIEW.has(r.reason) ? "L1" : "L2";
-+  }
+   }
+-  /** 每一條自由文字怎麼判的;給醫師端與測試看,判定本身在 normalizeSafetyFlags。 */
 +
 +  /** 每一條輸入怎麼判的,給醫師端與測試看。**每條輸入至少回一列**:對不上任何項目的是 token:null / reason:"no_engine_rule",不准默默消失。 */
    function explainSafetyFlags(rawFlags) {
@@ -396,14 +396,18 @@ diff --git a/js/avs.js b/js/avs.js
 +    return out;
 +  }
 +
-+  /** 草稿缺什麼(SOL Q5,只提示;要不要改列印由 Ting 決定)。勾了中藥注意事項、卻沒有用藥列,那幾句不會印出來。 */
++  /** 沒有用藥列時,中藥注意事項單獨印(Ting 2026-12-23 裁定)。只適用草稿與之後的定稿;
++   *  以前的定稿沒有這個記號,重印照舊,一字不變。 */
++  const printsHerbCautionAlone = (s) => s.status === "draft" || s.herbCautionStandalone === true;
++
++  /** 草稿缺什麼(只提示,不擋)。勾了中藥注意事項、卻沒有用藥列:可能是用藥漏填。 */
 +  function draftWarnings(draft) {
 +    const d = draft || {}, texts = [...(d.renderedAdvice || []).filter((a) => a.selected !== false), ...(d.clinicianAddedAdvice || [])].filter((a) => a.category === "herb_caution" && String(a.text_zh || "").trim()).map((a) => String(a.text_zh).trim());
-+    return texts.length && !(d.medicationInstructionsSnapshot || []).length ? [{ code: "herb_caution_without_medication_rows", message_zh: `有 ${texts.length} 句「中藥注意事項」不會印給病人:這份摘要沒有任何中藥或營養品列。請先補用藥,或把這幾句改放到別的類別。`, texts }] : [];
++    return texts.length && !(d.medicationInstructionsSnapshot || []).length ? [{ code: "herb_caution_without_medication_rows", message_zh: `這份摘要沒有任何用藥列,這 ${texts.length} 句「中藥注意事項」會單獨印給病人。如果是用藥漏填,請先補。`, texts }] : [];
    }
 
    /* ---- 療法來源解析(§7)------------------------------------------------
-@@ -128,7 +436,7 @@
+@@ -128,7 +440,7 @@
     * 「為什麼建議?」展開,絕不進入病人輸出(render 端結構上拿不到它)。
     * triggers.safety 為 canonical token 精確比對;legacy triggers.safetyFlags
     * (自由字串)先過同一個別名正規化再精確比對 —— 不再有子字串誤觸。 */
@@ -412,7 +416,7 @@ diff --git a/js/avs.js b/js/avs.js
      const out = [];
      for (const rule of records || []) {
        if (rule.active === false) continue;
-@@ -137,24 +445,28 @@
+@@ -137,24 +449,28 @@
        for (const p of t.patterns || []) if (ctx.patterns.has(p)) hits.push(p);
        for (const c of t.conditions || []) if (ctx.conditions.has(c)) hits.push(c);
        for (const m of t.modalities || []) if (ctx.modalityIds.has(m)) hits.push(m);
@@ -446,7 +450,7 @@ diff --git a/js/avs.js b/js/avs.js
      /* 「使用中」用**肯定式**判準,與 clinical-store.getCurrentExposures 同一把尺。
       * 舊版寫成否定式 !/stopped|past/,於是 status 為 'unknown'、""(legacy)、
       * 或任何打錯的值都會被當成使用中 —— 而病人跨 case 總帳與病例的 current
-@@ -183,7 +495,8 @@
+@@ -183,7 +499,8 @@
        conditions: new Set([...(kase.westernConditions || []), ...(kase.easternDiseases || []), ...(note.westernConditionLinks || []), ...(note.easternDiseaseLinks || [])]),
        modalityIds: resolved.modalityIds,
        modalitySource: resolved.source,
@@ -456,7 +460,7 @@ diff --git a/js/avs.js b/js/avs.js
        hasActiveHerbs: activeMeds.length > 0,
        activeMeds
      };
-@@ -194,10 +507,10 @@
+@@ -194,10 +511,10 @@
    }
 
    /* ---- Draft 生成(§4 Step 3-4)----------------------------------------- */
@@ -470,7 +474,7 @@ diff --git a/js/avs.js b/js/avs.js
      if (typeof nameOfAgent !== "function") nameOfAgent = () => null;
      /* 劑量留空就是留空。舊版寫 `e.doseText || "依醫囑"` —— 劑量欄是選填,
       * 沒填時病人文件會印出「用量:依醫囑」,而資料裡沒有任何醫囑,那四個字
-@@ -234,7 +547,7 @@
+@@ -234,7 +551,7 @@
          ruleId: c.rule.id,
          category: c.rule.category || "lifestyle",
          text_zh: c.rule.advice_zh || "",
@@ -479,7 +483,33 @@ diff --git a/js/avs.js b/js/avs.js
          matchedTriggers: c.matchedTriggers,
          // evidenceType/sourceRefs 是醫師端判斷輔助(這條建議的證據等級與
          // 具名來源),跟 matchedTriggers 同一個命運:draft 階段帶著,
-@@ -504,7 +817,8 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+@@ -302,6 +619,7 @@
+       ...JSON.parse(JSON.stringify(draft)),   // 深拷貝:定稿後再改草稿物件(education、用藥表),不能連帶改到歷史
+       status: "finalized",
+       finalizedAt: now || new Date().toISOString(),
++      herbCautionStandalone: true,   // 印法記號,見 printsHerbCautionAlone
+       selectedAdviceRuleIds: kept.map((a) => a.ruleId).filter(Boolean),
+       renderedAdvice: kept.map((a) => ({ ruleId: a.ruleId || "", category: a.category || "lifestyle", text_zh: String(a.text_zh).trim() })),
+       clinicianAddedAdvice: custom.map((a) => ({ category: a.category || "lifestyle", text_zh: String(a.text_zh).trim() }))
+@@ -377,7 +695,7 @@ ul{margin:4px 0;padding-left:20px}
+     const medTable = meds.length
+       // 沒記錄的劑量/頻率印「—」,不補任何指示語(見 buildDraftSnapshot 註解)
+       ? `<table><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${meds.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.dose) || "—"}</td><td>${esc(r.freq) || "—"}</td></tr>`).join("")}${byCat("herb_caution").map((t) => `<tr><td colspan="3" class="note">${esc(t)}</td></tr>`).join("")}</table>`
+-      : "";
++      : printsHerbCautionAlone(snapshot) ? ul(byCat("herb_caution")) : "";
+     /* 紅旗與自我觀察是兩件事,不能合成一份清單。
+      * patientObservationPromptsSnapshot 來自 outcome_metrics 的 patient_prompt_zh
+      * ——「上次月經到這次月經開始,間隔大約幾天?」這類**追蹤題目**;
+@@ -469,7 +787,7 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+       meds.forEach((r) => push(`・${r.name}　${r.dose || "—"}　${r.freq || "—"}`));
+       byCat("herb_caution").forEach((t) => push(`　※ ${t}`));
+       push();
+-    }
++    } else if (printsHerbCautionAlone(snapshot)) section("調理品怎麼吃", byCat("herb_caution"));
+
+     section("特別注意", byCat("special"));
+     section("什麼情況請盡快與我們聯絡或就醫", watch);
+@@ -504,7 +822,8 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
    const BANNED_ID_PREFIXES = ["pattern.", "cond.", "tdis.", "safety.", "modality.", "metric.", "avs."];
    /* 2026-12-23:這些前綴是普通英文字,不能只比「herb.」(「press the point.」會誤擋)。
     * 要後面緊接著 id 才算;剝掉 tag 之後兩句會黏在一起(「point.</p><p>Then」),那個變體再要求長得像 id。 */
@@ -489,7 +519,7 @@ diff --git a/js/avs.js b/js/avs.js
    const WORD_ID = new RegExp(`(?:^|[^a-z0-9_])(${BANNED_WORD_PREFIXES.join("|")})\\.([a-z0-9][a-z0-9_]*)`, "g");
 
    function canonicalizeForScan(text) {
-@@ -525,7 +839,22 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+@@ -525,7 +844,22 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
          .replace(/&amp;/gi, "&");
        if (t === prev) break;   // 真定點:再解也不變
      }
@@ -513,7 +543,7 @@ diff --git a/js/avs.js b/js/avs.js
    }
 
    function findBannedTokens(text, patientCode) {
-@@ -535,16 +864,18 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+@@ -535,16 +869,18 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
      for (const variant of [canon, visible]) {
        for (const p of BANNED_ID_PREFIXES) if (variant.includes(p)) hits.add(p);
        for (const m of variant.matchAll(WORD_ID)) if (variant === canon || /_|^[a-z]{1,3}\d/.test(m[2])) hits.add(m[1] + ".");
@@ -535,7 +565,7 @@ diff --git a/js/avs.js b/js/avs.js
    }
 
    /* ---- 歷史 append-only 比對器(Codex NO-GO HIGH-1 修復)------------------
-@@ -649,6 +980,9 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+@@ -649,6 +985,9 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
      SAFETY_CANONICAL_TOKENS: SAFETY_ALIASES.map((a) => a.token),
      normalizeSafetyFlags,
      explainSafetyFlags,

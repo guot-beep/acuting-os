@@ -20,7 +20,7 @@ diff --git a/app.js b/app.js
 +      </section>`;
 +}
 +
-+// 勾了中藥注意事項、卻沒有用藥列 → 那幾句不會印。讀畫面上現在的值,不動 avsWorkingDraft。
++// 勾了中藥注意事項、卻沒有用藥列 → 提示可能漏填用藥(那幾句會單獨印)。讀畫面上現在的值,不動 avsWorkingDraft。
 +function avsDraftWarningsHtml(draft) {
 +  return AcuTingAVS.draftWarnings(draft).map((w) => `<p class="avs-co-warn">⚠ ${escapeHtml(w.message_zh)}<br><small>${escapeHtml(w.texts.join(" / "))}</small></p>`).join("");
 +}
@@ -72,11 +72,3 @@ diff --git a/app.js b/app.js
    const addCustomBtn = body.querySelector("#avsAddCustomBtn");
    if (addCustomBtn) addCustomBtn.addEventListener("click", () => {
      collectAvsDraftFromDom();
-@@ -13769,6 +13805,7 @@ function wireAvsCheckoutEvents() {
-     if (avsWorkingDraft.modalitySource === "inferred") {
-       if (!confirm("⚠ 治療項目由舊自由文字推斷(非結構化記錄)。已確認「今天」區塊內容正確?")) return;
-     }
-+    for (const w of AcuTingAVS.draftWarnings(avsWorkingDraft)) if (!confirm(`⚠ ${w.message_zh}\n\n${w.texts.join("\n")}\n\n仍要定稿?`)) return;
-     let nextSnaps;
-     try {
-       nextSnaps = AcuTingAVS.finalizeSnapshot(AcuTingAVS.upsertDraft(snaps, avsWorkingDraft), avsWorkingDraft.id);

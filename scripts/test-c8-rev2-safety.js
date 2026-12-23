@@ -136,14 +136,20 @@ check("定稿保護", "定稿不帶 matchedTriggers,也沒有「待確認」字�
 for (const x of ["herb.huang_qi", "formula.gui_zhi_tang", "note.mxyz12", "case.abc123", "safety.pregnancy", "drug.warfarin", "med.low_dose_aspirin", "ear.at4"]) check("內部代碼", `病人文件出現 ${x} 會被擋`, () => R2.checkPatientOutputSafety(`<p>請看 ${x}</p>`, { patientCode: "FAKE-0001" }).length > 0);
 check("內部代碼", "用藥帳觸發的摘要,本身通過輸出檢查", () => { const { html, text } = paper(R2, ledger(led("drug.warfarin", "current", { nameText: "虛構藥名" })), {}); return !R2.checkPatientOutputSafety(html, { patientCode: "FAKE-0001" }).length && !R2.checkPatientOutputSafety(text, { patientCode: "FAKE-0001" }).length; });
 
-// ---- 6. Q5:中藥注意事項沒有用藥列(只診斷,不改列印)
-const HERB = [{ category: "herb_caution", text_zh: "虛構中藥注意" }], q5 = (avs, d) => ({ warns: avs.draftWarnings ? avs.draftWarnings(d).length : 0, printed: avs.renderPatientHtml(d, {}).includes("虛構中藥注意") && avs.renderPatientText(d, {}).includes("虛構中藥注意") });
-const D = (x) => ({ ...FIN, status: "draft", renderedAdvice: [], clinicianAddedAdvice: HERB, ...x });
-check("Q5", "重現:沒有用藥列時不會印,main 也沒有任何提示", () => { const r = q5(E.main.avs, D()); return !r.printed && !r.warns; });
-check("Q5", "rev2:同一份草稿會提示,列出是哪幾句", () => { const w = R2.draftWarnings(D()); return w.length === 1 && w[0].texts.join() === "虛構中藥注意" && /不會印給病人/.test(w[0].message_zh); });
-check("Q5", "有用藥列、沒勾、或文字是空的 → 不提示", () => !R2.draftWarnings(D({ medicationInstructionsSnapshot: [{ name: "虛構方" }] })).length && !R2.draftWarnings(D({ clinicianAddedAdvice: [], renderedAdvice: [{ ...HERB[0], selected: false }] })).length && !R2.draftWarnings(D({ clinicianAddedAdvice: [{ category: "herb_caution", text_zh: " " }] })).length);
-check("Q5", "真的會發生:開了知識庫沒有名稱的中藥,建議列出、用藥列是空的", () => { const d = draftOf(R2, ledger(led("formula.fictional", "current")), {}); return !d.medicationInstructionsSnapshot.length && d.renderedAdvice.some((a) => a.category === "herb_caution" && a.selected) && R2.draftWarnings(d).length === 1; });
-check("Q5", "提示不改草稿、也不改列印結果", () => { const d = D(), was = JSON.stringify(d); R2.draftWarnings(d); return JSON.stringify(d) === was && !q5(R2, d).printed; });
+// ---- 6. Q5:中藥注意事項沒有用藥列。Ting 2026-12-23 選 A:單獨印;只適用新的定稿,舊定稿不變
+const HERB = [{ category: "herb_caution", text_zh: "虛構中藥注意" }], outs = (avs, d) => [avs.renderPatientHtml(d, {}), avs.renderPatientText(d, {})], prints = (avs, d) => outs(avs, d).every((t) => t.includes("虛構中藥注意")), notPrinted = (avs, d) => outs(avs, d).every((t) => !t.includes("虛構中藥注意"));
+const D = (x) => ({ ...FIN, status: "draft", renderedAdvice: [], clinicianAddedAdvice: HERB, ...x }), likeMain = (d) => JSON.stringify(outs(R2, d)) === JSON.stringify(outs(E.main.avs, d)), fin2 = (d) => R2.finalizeSnapshot([d], d.id)[0], ROW = { medicationInstructionsSnapshot: [{ name: "虛構方", dose: "", freq: "BID" }] };
+check("Q5", "重現:沒有用藥列時不會印,main 也沒有任何提示", () => notPrinted(E.main.avs, D()) && !E.main.avs.draftWarnings);
+check("Q5", "rev2:草稿預覽與新定稿都單獨印(HTML 與純文字)", () => prints(R2, D()) && prints(R2, fin2(D())) && prints(R2, JSON.parse(JSON.stringify(fin2(D())))));
+check("Q5", "只用文件原有的標題,沒有新增病人文字", () => { const strip = (t) => t.replace(/<section><h2>調理品怎麼吃<\/h2><ul><li>虛構中藥注意<\/li><\/ul><\/section>\n?/, "").replace("【調理品怎麼吃】\n・虛構中藥注意\n\n", "").replace(/\n+/g, "\n"); const [h, t] = outs(R2, D()), [mh, mt] = outs(E.main.avs, D()); return strip(h) === mh.replace(/\n+/g, "\n") && strip(t) === mt.replace(/\n+/g, "\n") || "多了別的字"; });
+check("Q5", "舊定稿與已被取代的舊版:照舊不印,跟 main 逐字相同", () => [FIN, { ...FIN, status: "superseded" }].every((d) => notPrinted(R2, d) && likeMain(d)));
+check("Q5", "從舊定稿建更正版:新版會印,舊版仍不印", () => { const c = R2.createCorrectionDraft([FIN]), l = R2.finalizeSnapshot([FIN, c], c.id); return prints(R2, l.find((x) => x.id === c.id)) && notPrinted(R2, l.find((x) => x.id === FIN.id)); });
+check("Q5", "有用藥列時,草稿與新定稿都跟 main 逐字相同", () => likeMain(D(ROW)) && likeMain(fin2(D(ROW))));
+check("Q5", "沒勾或文字是空的 → 不印、不提示、不留空標題", () => [D({ clinicianAddedAdvice: [], renderedAdvice: [{ ...HERB[0], selected: false }] }), D({ clinicianAddedAdvice: [{ category: "herb_caution", text_zh: " " }] })].every((d) => notPrinted(R2, d) && !R2.draftWarnings(d).length && outs(R2, d).every((t) => !t.includes("調理品怎麼吃"))));
+check("Q5", "提示:說會單獨印、可能漏填用藥,並列出是哪幾句;有用藥列就不提示", () => { const w = R2.draftWarnings(D()); return w.length === 1 && w[0].texts.join() === "虛構中藥注意" && /會單獨印給病人/.test(w[0].message_zh) && !/不會印/.test(w[0].message_zh) && /漏填/.test(w[0].message_zh) && !R2.draftWarnings(D(ROW)).length; });
+check("Q5", "真的會發生:開了知識庫沒有名稱的中藥,用藥列是空的,勾著的那句現在會印", () => { const d = draftOf(R2, ledger(led("formula.fictional", "current")), {}), h = d.renderedAdvice.find((x) => x.category === "herb_caution" && x.selected); return !d.medicationInstructionsSnapshot.length && !!h && outs(R2, fin2(d)).every((t) => t.includes(h.text_zh)) && outs(E.main.avs, d).every((t) => !t.includes(h.text_zh)); });
+check("Q5", "單獨印的那幾句一樣要過輸出檢查", () => R2.checkPatientOutputSafety(outs(R2, D({ clinicianAddedAdvice: [{ category: "herb_caution", text_zh: "請看 herb.huang_qi" }] }))[0], { patientCode: "FAKE-0001" }).length > 0);
+check("Q5", "提示不改草稿", () => { const d = D(), was = JSON.stringify(d); R2.draftWarnings(d); return JSON.stringify(d) === was; });
 
 // ---- 7. 畫面 patch:套得上、放對地方
 const ui = path.join(TMP, "ui"); put(ui, "app.js", show(SHA.main, "app.js")); patch(ui, "checkout_c8_rev2_ui.patch");
