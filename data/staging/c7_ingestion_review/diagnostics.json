@@ -1,0 +1,550 @@
+{
+  "contract": "c7-queue-diagnostics-v1",
+  "production_authorization": "NOT_GRANTED",
+  "reproduce": "node scripts/audit-c7-build.js --check",
+  "note": "結構與流程的狀態,不是醫學結論;沒有任何一條因此核准。rows = 帳本條數;units = 同一張卡同一件事合併後的審核單位。",
+  "pinned": {
+    "main": "8396f9d10853b227ebcec0b63f1540a6ba6a0193",
+    "ledger": "28d2ab1911986ec810308c350051666108245703",
+    "c6": "3976dc089dbe01da453e39e029cda91834a0032a"
+  },
+  "totals": {
+    "rows": 3656,
+    "by_state": {
+      "needs_approval": 3388,
+      "returned": 250,
+      "superseded": 18
+    },
+    "units": 2210,
+    "units_to_review": 2206,
+    "cards": 836
+  },
+  "primary_blocker_units": {
+    "ting_approval": 815,
+    "clinical_safety_review": 744,
+    "architecture_only": 187,
+    "returned": 167,
+    "other_branch_differs": 115,
+    "source_not_locatable": 113,
+    "renderer_missing": 65,
+    "superseded": 4
+  },
+  "primary_blocker_rows": {
+    "superseded": 8,
+    "already_on_main": 0,
+    "returned": 356,
+    "edit_note_in_content": 0,
+    "renderer_missing": 92,
+    "stale_baseline": 0,
+    "other_branch_differs": 260,
+    "source_not_locatable": 234,
+    "clinical_safety_review": 1193,
+    "ting_approval": 1326,
+    "architecture_only": 187,
+    "renderer_wrong_slot": 0
+  },
+  "any_blocker_units": {
+    "ting_approval": 1920,
+    "clinical_safety_review": 955,
+    "architecture_only": 225,
+    "returned": 171,
+    "renderer_wrong_slot": 152,
+    "source_not_locatable": 130,
+    "other_branch_differs": 115,
+    "renderer_missing": 65,
+    "edit_note_in_content": 4,
+    "superseded": 4
+  },
+  "owner_units": {
+    "ting": 815,
+    "sol": 744,
+    "claude": 302,
+    "antigravity": 280,
+    "codex": 65,
+    "handled": 4
+  },
+  "sol_units_by_tier": {
+    "tier_3": 373,
+    "tier_4": 301,
+    "tier_2": 195,
+    "tier_1": 86
+  },
+  "rules": {
+    "duplicate_proposals": {
+      "cross_package_units": [
+        {
+          "unit": "BL23::acumethod",
+          "packages": [
+            "package17",
+            "package17_batch2"
+          ]
+        },
+        {
+          "unit": "BL23::cautions",
+          "packages": [
+            "package17",
+            "package17_batch2"
+          ]
+        },
+        {
+          "unit": "CV14::acumethod",
+          "packages": [
+            "package17",
+            "package17_batch2"
+          ]
+        },
+        {
+          "unit": "GB25::acumethod",
+          "packages": [
+            "package17",
+            "package17_batch2"
+          ]
+        },
+        {
+          "unit": "LR13::acumethod",
+          "packages": [
+            "package17",
+            "package17_batch2"
+          ]
+        },
+        {
+          "unit": "LR14::acumethod",
+          "packages": [
+            "package17",
+            "package17_batch2",
+            "point_safety_20261222"
+          ]
+        },
+        {
+          "unit": "LR14::cautions",
+          "packages": [
+            "package17",
+            "point_safety_20261222"
+          ]
+        },
+        {
+          "unit": "SP21::cautions",
+          "packages": [
+            "package17",
+            "point_safety_20261222"
+          ]
+        },
+        {
+          "unit": "ST12::cautions",
+          "packages": [
+            "package17",
+            "point_safety_20261222"
+          ]
+        }
+      ],
+      "superseded_rows": 18
+    },
+    "baseline": {
+      "fresh": 3089,
+      "not_applicable": 299
+    },
+    "stale_items": [],
+    "base_unknown_packages": {},
+    "other_branches": {
+      "since": "2026-12-01",
+      "scanned": 66,
+      "with_canonical_change": [
+        {
+          "ref": "antigravity/clinical-safety-a1-p12-20261216",
+          "sha": "8ffe4043",
+          "date": "2026-12-16",
+          "same_proposal": 0,
+          "different_proposal": 3,
+          "records": [
+            "sym.facial_deviation"
+          ]
+        },
+        {
+          "ref": "antigravity/integrate-p0-p11-pharm65-20261216",
+          "sha": "2d272e6b",
+          "date": "2026-12-16",
+          "same_proposal": 0,
+          "different_proposal": 0,
+          "records": []
+        },
+        {
+          "ref": "antigravity/pharm-rxnorm-integrity-65-20261216",
+          "sha": "26aa869f",
+          "date": "2026-12-16",
+          "same_proposal": 0,
+          "different_proposal": 0,
+          "records": []
+        },
+        {
+          "ref": "codex/condition-safety-b1",
+          "sha": "5ba07a0c",
+          "date": "2026-12-16",
+          "same_proposal": 1,
+          "different_proposal": 198,
+          "records": [
+            "cond.acute_kidney_injury",
+            "cond.ankle_sprain",
+            "cond.cad",
+            "cond.chronic_constipation",
+            "cond.chronic_cough",
+            "cond.chronic_diarrhea",
+            "cond.chronic_sinusitis",
+            "cond.cinv",
+            "cond.cluster_headache",
+            "cond.common_cold",
+            "cond.copd",
+            "cond.crohn_disease",
+            "cond.de_quervain",
+            "cond.diabetic_neuropathy",
+            "cond.dizziness_vertigo",
+            "cond.duodenitis",
+            "cond.essential_tremor",
+            "cond.food_sensitivity",
+            "cond.gallbladder_dysfunction",
+            "cond.h_pylori_infection",
+            "cond.hemorrhoids",
+            "cond.hiatal_hernia",
+            "cond.migraine_vestibular",
+            "cond.myofascial_pain",
+            "cond.nausea_vomiting",
+            "cond.patellofemoral_pain",
+            "cond.pertussis",
+            "cond.plantar_fasciitis",
+            "cond.poor_circulation",
+            "cond.post_op_ileus",
+            "cond.post_viral_cough",
+            "cond.postherpetic_neuralgia",
+            "cond.primary_biliary_cholangitis",
+            "cond.sibo",
+            "cond.stroke_rehab",
+            "cond.thoracic_outlet_syndrome",
+            "cond.tmd",
+            "cond.trigger_finger",
+            "cond.ulcerative_colitis",
+            "cond.varicose_veins"
+          ]
+        }
+      ]
+    },
+    "field_conflict_or_schema": {
+      "shape_mismatch": 134,
+      "internal_note_in_content": 96,
+      "value_not_in_vocabulary": 10,
+      "held_by_package": 8,
+      "scope_of_practice": 2
+    },
+    "sources": {
+      "grade_all": {
+        "exact": 1810,
+        "page": 926,
+        "document": 652
+      },
+      "grade_needs_sol": {
+        "exact": 1000,
+        "page": 303,
+        "document": 251
+      },
+      "blanket_min_cards": 10,
+      "blanket_rows": 1062,
+      "blanket_sets": 11,
+      "needs_sol_not_locatable_by_package": {
+        "package17_batch4": 73,
+        "package14": 60,
+        "package18_batch2": 44,
+        "package18_symptoms": 44
+      }
+    },
+    "renderer": {
+      "stem_only": {},
+      "other_file": {},
+      "not_found": {
+        "patterns.related_tcm_disease_ids": 25,
+        "patterns.qi_blood_fluid": 24,
+        "patterns.zang_fu": 16
+      }
+    },
+    "new_card_fields_not_found": {
+      "drugs.brand_names_zh": 153,
+      "drugs.drugsystem_ids": 153,
+      "drugs.medlineplus_url": 153,
+      "drugs.medlineplus_url_kind": 153,
+      "drugs.medlineplus_verified_on": 153,
+      "drugs.dailymed_label_format": 134,
+      "drugs.has_boxed_warning": 134,
+      "drugs.verification_status": 134,
+      "drugs.patient_education_en": 78,
+      "drugs.patient_education_zh": 78,
+      "drugs.dosage_forms_and_routes_en": 28,
+      "drugs.dosage_forms_and_routes_zh": 28,
+      "drug_targets.location_en": 26,
+      "drug_targets.location_zh": 26,
+      "drug_classes.mechanism_overview_en": 17,
+      "drug_classes.mechanism_overview_zh": 17,
+      "drugs.formulation_scope_note_en": 6,
+      "drugs.formulation_scope_note_zh": 6,
+      "drug_targets.description_en": 3,
+      "drug_targets.description_zh": 3
+    },
+    "edit_note_in_content": [
+      {
+        "item_id": "package17.urgent_siblings.LR13.needling",
+        "text": [
+          "沿腹壁淺斜刺 0.3～0.5 寸（進針前先觸診排除肝脾腫大）；嚴禁盲目深部直刺（右側深鄰肝臟、左側深鄰脾臟；已修正原「直刺 0.5～0.8 寸」）。"
+        ]
+      },
+      {
+        "item_id": "package17.urgent_siblings.GB25.needling",
+        "text": [
+          "淺斜刺 0.3～0.5 寸（依個別體型保守控深）；瘦弱體型、多囊腎或抗凝患者嚴禁深部直刺（穴下緊鄰腎臟；已修正原「直刺 0.3～0.5 寸」）。"
+        ]
+      },
+      {
+        "item_id": "package17.urgent_siblings.BL23.cautions",
+        "text": [
+          "微向脊柱方向斜刺或依個別腰肌厚度保守直刺 0.5～0.8 寸；消瘦體型、多囊腎、單腎或抗凝病人嚴禁深刺以免傷及腎臟（已修正原無條件「直刺 0.8-1.2 寸」）；亦不可重叩腎區。"
+        ]
+      },
+      {
+        "item_id": "package17.urgent_siblings.BL23.acumethod_zh",
+        "text": [
+          "微向脊柱方向斜刺或依個別腰肌厚度保守直刺 0.5～0.8 寸；消瘦體型、多囊腎、單腎或抗凝病人嚴禁深刺（穴下正對腎臟；已修正原「直刺 0.8-1.2 寸」）。"
+        ]
+      }
+    ],
+    "renderer_wrong_slot": {
+      "rows": 152,
+      "field": "acupoints.danger",
+      "why": "app.js adapt361Record 把 danger 併進中文安全提醒;needlingArticle 的英文分支不印它",
+      "on_main_hidden_in_english": [
+        {
+          "code": "BL61",
+          "danger": "跟骨外側淺層，無特殊深部危險；局部皮膚破損或感染時避開。"
+        },
+        {
+          "code": "BL62",
+          "danger": "外踝下方淺層，無特殊深部危險；局部皮膚破損時避開。"
+        },
+        {
+          "code": "BL63",
+          "danger": "足外側淺層，無特殊深部危險；局部皮膚破損時避開。"
+        },
+        {
+          "code": "BL65",
+          "danger": "第 5 蹠骨小頭後外側淺層，無特殊深部危險。"
+        },
+        {
+          "code": "BL66",
+          "danger": "足小趾本節前外側淺層，無特殊深部危險。"
+        },
+        {
+          "code": "BL67",
+          "danger": "孕期使用屬受訓醫者的臨床決策；自行針灸或施灸不建議。"
+        },
+        {
+          "code": "CV2",
+          "danger": "Full bladder lies beneath — have the patient void before needling. Contraindicated in pregnancy."
+        },
+        {
+          "code": "CV3",
+          "danger": "Void bladder first. Contraindicated in pregnancy."
+        },
+        {
+          "code": "CV8",
+          "danger": "Needling is contraindicated at this point — moxibustion only."
+        },
+        {
+          "code": "CV14",
+          "danger": "Left lobe of the liver and the heart region lie deep — shallow oblique insertion directed inferiorly only."
+        },
+        {
+          "code": "CV15",
+          "danger": "Liver and heart region deep to the point — shallow, inferiorly-directed insertion only."
+        },
+        {
+          "code": "CV22",
+          "danger": "Trachea, brachiocephalic vein, and aortic arch lie deep — advanced technique required; beginners should not needle deeply."
+        },
+        {
+          "code": "GV1",
+          "danger": "Rectum lies anterior — needle parallel to the sacrum, never perpendicular."
+        },
+        {
+          "code": "GV15",
+          "danger": "Medulla oblongata lies deep — needle slowly toward the mandible, never upward or deep. Potentially fatal if misdirected."
+        },
+        {
+          "code": "GV16",
+          "danger": "Medulla oblongata lies deep — same precautions as GV15."
+        },
+        {
+          "code": "GB22",
+          "danger": "Pneumothorax risk — oblique or transverse insertion along the intercostal space only."
+        },
+        {
+          "code": "GB23",
+          "danger": "Pneumothorax risk — no perpendicular deep insertion."
+        },
+        {
+          "code": "GB24",
+          "danger": "Liver and gallbladder lie deep — oblique insertion only."
+        },
+        {
+          "code": "GB25",
+          "danger": "Kidney lies deep — no deep insertion."
+        },
+        {
+          "code": "PC1",
+          "danger": "Pneumothorax risk if needled deeply — oblique or transverse insertion only."
+        },
+        {
+          "code": "PC3",
+          "danger": "Brachial artery lies medially — avoid the vessel."
+        },
+        {
+          "code": "PC7",
+          "danger": "Median nerve lies directly beneath — avoid strong stimulation."
+        },
+        {
+          "code": "LR10",
+          "danger": "Femoral vessels nearby — avoid the pulsating artery."
+        },
+        {
+          "code": "LR12",
+          "danger": "Femoral artery immediately medial — palpate and avoid."
+        },
+        {
+          "code": "LR13",
+          "danger": "Liver (right) and spleen (left) lie deep to this point — no deep insertion, especially with organomegaly."
+        },
+        {
+          "code": "TE15",
+          "danger": "Apex of the lung lies deep — no deep insertion (pneumothorax risk)."
+        },
+        {
+          "code": "TE17",
+          "danger": "Facial nerve trunk and deep vessels beneath — gentle technique only."
+        },
+        {
+          "code": "TE22",
+          "danger": "Superficial temporal artery adjacent — palpate and avoid."
+        }
+      ]
+    },
+    "approvals_needed_rows": {
+      "architecture": 3388,
+      "ting": 2835,
+      "clinical_safety": 1554,
+      "sol": 1554
+    },
+    "patch_moved_since_ledger": []
+  },
+  "c6_p0_coverage": [
+    {
+      "id": "C6-P0-1",
+      "title_zh": "英文模式看不到「孕婦禁針」",
+      "records": 12,
+      "with_candidate": {
+        "BL67": [
+          "cautions→AG-001"
+        ],
+        "CV2": [
+          "cautions→SOL-006"
+        ],
+        "CV3": [
+          "cautions→AG-001"
+        ],
+        "CV4": [
+          "cautions→AG-001"
+        ],
+        "CV5": [
+          "cautions→SOL-006"
+        ],
+        "LI11": [
+          "cautions→AG-001"
+        ],
+        "ST25": [
+          "cautions→AG-001"
+        ],
+        "ST30": [
+          "cautions→AG-001"
+        ]
+      },
+      "no_candidate": [
+        "ST26",
+        "ST27",
+        "ST28",
+        "ST29"
+      ],
+      "already_in_danger_field_but_not_printed_in_english": [
+        "CV2",
+        "CV3"
+      ]
+    },
+    {
+      "id": "C6-P0-3",
+      "title_zh": "胸部與肺尖穴位:英文只印較深的刺深,守門沒有攔",
+      "records": 16,
+      "with_candidate": {
+        "GB21": [
+          "acumethod→SOL-001"
+        ],
+        "GB22": [
+          "acumethod→SOL-001"
+        ],
+        "GB23": [
+          "acumethod→SOL-001"
+        ]
+      },
+      "no_candidate": [
+        "GB24",
+        "KI22",
+        "KI23",
+        "KI24",
+        "KI25",
+        "KI26",
+        "KI27",
+        "SP17",
+        "SP18",
+        "SP19",
+        "SP20",
+        "ST18",
+        "TE15"
+      ],
+      "already_in_danger_field_but_not_printed_in_english": []
+    },
+    {
+      "id": "C6-P0-4",
+      "title_zh": "英文模式看不到氣胸警告",
+      "records": 9,
+      "with_candidate": {
+        "SI15": [
+          "cautions→SOL-005"
+        ],
+        "SP19": [
+          "cautions→SOL-006"
+        ],
+        "SP20": [
+          "cautions→SOL-006"
+        ],
+        "ST11": [
+          "cautions→AG-001"
+        ]
+      },
+      "no_candidate": [
+        "GB22",
+        "GB23",
+        "SI14",
+        "SP17",
+        "SP18"
+      ],
+      "already_in_danger_field_but_not_printed_in_english": [
+        "GB22",
+        "GB23"
+      ]
+    }
+  ],
+  "reading_size": {
+    "raw_chars": 5553320,
+    "brief_chars": 2276088
+  }
+}

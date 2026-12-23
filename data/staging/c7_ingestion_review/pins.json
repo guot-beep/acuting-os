@@ -1,0 +1,313 @@
+{
+ "contract": "c7-pins-v1",
+ "main": "8396f9d10853b227ebcec0b63f1540a6ba6a0193",
+ "ledger": "28d2ab1911986ec810308c350051666108245703",
+ "c6": "3976dc089dbe01da453e39e029cda91834a0032a",
+ "overlap_since": "2026-12-01",
+ "overlap_scanned": 66,
+ "patches": [
+  {
+   "package_id": "package07",
+   "file": "p07_herbal_safety_9_records.patch.json",
+   "path": "data/staging/package07/p07_herbal_safety_9_records.patch.json",
+   "sha256": "b6bbcadfb2fd69f2",
+   "branch": "origin/antigravity/p07-herbal-safety-native-patch-20261221",
+   "ledger_sha": "373a32d4cc7e3705e6a6e3d1a3b4495e5b5b94e2",
+   "tip": "373a32d4cc7e3705e6a6e3d1a3b4495e5b5b94e2"
+  },
+  {
+   "package_id": "package13",
+   "file": "p13_batch1_lifted.patch.json",
+   "path": "data/staging/package13/p13_batch1_lifted.patch.json",
+   "sha256": "93f91e1c0dcc3d1d",
+   "branch": "origin/claude/p12-atomic-staging-20261221",
+   "ledger_sha": "4c02c204778532bb83b90f63afa6eae2fda096d9",
+   "tip": "4c02c204778532bb83b90f63afa6eae2fda096d9"
+  },
+  {
+   "package_id": "package13_batch2",
+   "file": "p13_batch2_29_conditions.patch.json",
+   "path": "data/staging/queue_lift_20261222/p13_batch2_29_conditions.patch.json",
+   "sha256": "da962b84a6beecfa",
+   "branch": "origin/claude/c7-ingest-safety-20261223",
+   "ledger_sha": "28d2ab1911986ec810308c350051666108245703",
+   "tip": "28d2ab1911986ec810308c350051666108245703"
+  },
+  {
+   "package_id": "package13_batch3",
+   "file": "p13_batch3_29_final_p1_conditions.patch.json",
+   "path": "data/staging/queue_lift_20261222/p13_batch3_29_final_p1_conditions.patch.json",
+   "sha256": "166849ef84781043",
+   "branch": "origin/claude/c7-ingest-safety-20261223",
+   "ledger_sha": "28d2ab1911986ec810308c350051666108245703",
+   "tip": "28d2ab1911986ec810308c350051666108245703"
+  },
+  {
+   "package_id": "package14",
+   "file": "p14_batch1_lifted.patch.json",
+   "path": "data/staging/package14/p14_batch1_lifted.patch.json",
+   "sha256": "695400a8dddb2693",
+   "branch": "origin/claude/p12-atomic-staging-20261221",
+   "ledger_sha": "4c02c204778532bb83b90f63afa6eae2fda096d9",
+   "tip": "4c02c204778532bb83b90f63afa6eae2fda096d9"
+  },
+  {
+   "package_id": "package14_batch2",
+   "file": "p14_batch2_31_p1_patterns.patch.json",
+   "path": "data/staging/package14_batch2/p14_batch2_31_p1_patterns.patch.json",
+   "sha256": "06bd15bc24b0aecb",
+   "branch": "origin/antigravity/p14-tcm-pattern-deepening-batch2-20261216",
+   "ledger_sha": "97df52b7bcf668bb4ea75eb955adfd3608b90369",
+   "tip": "97df52b7bcf668bb4ea75eb955adfd3608b90369"
+  },
+  {
+   "package_id": "package17",
+   "file": "p17_batch1_high_risk_25.patch.json",
+   "path": "data/staging/package17/p17_batch1_high_risk_25.patch.json",
+   "sha256": "1fb46a457a4883c3",
+   "branch": "origin/antigravity/p17-b1-native-and-urgent-siblings-20261221",
+   "ledger_sha": "f95fe8b9157ce8163bc235db39cda53fb8574c56",
+   "tip": "f95fe8b9157ce8163bc235db39cda53fb8574c56"
+  },
+  {
+   "package_id": "package17",
+   "file": "p17_urgent_sibling_safety_corrections.patch.json",
+   "path": "data/staging/package17/p17_urgent_sibling_safety_corrections.patch.json",
+   "sha256": "64a1352cb2d3f929",
+   "branch": "origin/antigravity/p17-b1-native-and-urgent-siblings-20261221",
+   "ledger_sha": "f95fe8b9157ce8163bc235db39cda53fb8574c56",
+   "tip": "f95fe8b9157ce8163bc235db39cda53fb8574c56"
+  },
+  {
+   "package_id": "package17_batch2",
+   "file": "p17_batch2_thoracic_abdom_30.patch.json",
+   "path": "data/staging/package17_batch2/p17_batch2_thoracic_abdom_30.patch.json",
+   "sha256": "a5322a0d9a6baad6",
+   "branch": "origin/antigravity/p17-acupoints-high-risk-batch2-20261216",
+   "ledger_sha": "f2d0e5a484e7d6adefca17a4dec4c98c8f9d06dd",
+   "tip": "f2d0e5a484e7d6adefca17a4dec4c98c8f9d06dd"
+  },
+  {
+   "package_id": "package17_batch2",
+   "file": "urgent_safety_corrections.patch.json",
+   "path": "data/staging/package17_batch2/urgent_safety_corrections.patch.json",
+   "sha256": "332b8264dd14944f",
+   "branch": "origin/antigravity/p17-acupoints-high-risk-batch2-20261216",
+   "ledger_sha": "f2d0e5a484e7d6adefca17a4dec4c98c8f9d06dd",
+   "tip": "f2d0e5a484e7d6adefca17a4dec4c98c8f9d06dd"
+  },
+  {
+   "package_id": "package17_batch3",
+   "file": "p17_batch3_head_neck_neurovascular_extra_30.patch.json",
+   "path": "data/staging/package17_batch3/p17_batch3_head_neck_neurovascular_extra_30.patch.json",
+   "sha256": "2a117cc5d3ae99aa",
+   "branch": "origin/antigravity/p17-acupoints-head-neck-extra-batch3-20261216",
+   "ledger_sha": "5ecfaa3dce84225c770ce0855134dc7b86b5137c",
+   "tip": "5ecfaa3dce84225c770ce0855134dc7b86b5137c"
+  },
+  {
+   "package_id": "package17_batch4",
+   "file": "p17_batch4_extremities_joints_extra_30.patch.json",
+   "path": "data/staging/package17_batch4/p17_batch4_extremities_joints_extra_30.patch.json",
+   "sha256": "af9040d2ca053537",
+   "branch": "origin/antigravity/p17-acupoints-extremities-extra-batch4-20261217",
+   "ledger_sha": "40554dfeda8ea1559caeb92621c6787534f7dd3c",
+   "tip": "40554dfeda8ea1559caeb92621c6787534f7dd3c"
+  },
+  {
+   "package_id": "package18_batch2",
+   "file": "p18_symptoms_batch2_27.patch.json",
+   "path": "data/staging/package18_batch2/p18_symptoms_batch2_27.patch.json",
+   "sha256": "95f241dd1e450c06",
+   "branch": "origin/antigravity/p18-symptom-differential-chains-batch2-20261217",
+   "ledger_sha": "ad107002edb0dfeda954f6446087c53e3b7e3109",
+   "tip": "ad107002edb0dfeda954f6446087c53e3b7e3109"
+  },
+  {
+   "package_id": "package18_symptoms",
+   "file": "p18_symptoms_batch1_25.patch.json",
+   "path": "data/staging/package18_symptoms/p18_symptoms_batch1_25.patch.json",
+   "sha256": "978f55c8cbcbdee3",
+   "branch": "origin/antigravity/p18-symptom-differential-chains-batch1-20261216",
+   "ledger_sha": "91dd0d69e44344e858638cceadb4bbe6ee69b594",
+   "tip": "91dd0d69e44344e858638cceadb4bbe6ee69b594"
+  },
+  {
+   "package_id": "package12_atomic",
+   "file": "p12_atomic_taxonomy.patch.json",
+   "path": "data/staging/package12_atomic/p12_atomic_taxonomy.patch.json",
+   "sha256": "1c999fbc64f2fb36",
+   "branch": "origin/claude/p12-atomic-staging-20261221",
+   "ledger_sha": "4c02c204778532bb83b90f63afa6eae2fda096d9",
+   "tip": "4c02c204778532bb83b90f63afa6eae2fda096d9"
+  },
+  {
+   "package_id": "package12_atomic",
+   "file": "p12_atomic_drugs.patch.json",
+   "path": "data/staging/package12_atomic/p12_atomic_drugs.patch.json",
+   "sha256": "73c6aed9d33d9f45",
+   "branch": "origin/claude/p12-atomic-staging-20261221",
+   "ledger_sha": "4c02c204778532bb83b90f63afa6eae2fda096d9",
+   "tip": "4c02c204778532bb83b90f63afa6eae2fda096d9"
+  },
+  {
+   "package_id": "package12_atomic",
+   "file": "p12_atomic_drugs_held.patch.json",
+   "path": "data/staging/package12_atomic/p12_atomic_drugs_held.patch.json",
+   "sha256": "dd4a3e4c3ffcfe69",
+   "branch": "origin/claude/p12-atomic-staging-20261221",
+   "ledger_sha": "4c02c204778532bb83b90f63afa6eae2fda096d9",
+   "tip": "4c02c204778532bb83b90f63afa6eae2fda096d9"
+  },
+  {
+   "package_id": "package12_main_safety_zh",
+   "file": "p12_main65_safety_zh_immediate_7.patch.json",
+   "path": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json",
+   "sha256": "47ea73079e7b57d5",
+   "branch": "origin/antigravity/p12-main65-safety-zh-translation-20261221",
+   "ledger_sha": "c5619caecf5ccb83870dd1a0deeada956a2225a7",
+   "tip": "c5619caecf5ccb83870dd1a0deeada956a2225a7"
+  },
+  {
+   "package_id": "package12_main_safety_zh",
+   "file": "p12_main65_field_extension_88.patch.json",
+   "path": "data/staging/package12_main_safety_zh/p12_main65_field_extension_88.patch.json",
+   "sha256": "6088e9aa3de49223",
+   "branch": "origin/claude/p12-atomic-staging-20261221",
+   "ledger_sha": "4c02c204778532bb83b90f63afa6eae2fda096d9",
+   "tip": "4c02c204778532bb83b90f63afa6eae2fda096d9"
+  },
+  {
+   "package_id": "package17_batch5",
+   "file": "p17_batch5_30_torso_spine_vascular.patch.json",
+   "path": "data/staging/package17_batch5/p17_batch5_30_torso_spine_vascular.patch.json",
+   "sha256": "f2307f9704dd6821",
+   "branch": "origin/antigravity/p17-acupoints-batch5-20261221",
+   "ledger_sha": "9d59e9e0471e9f5c83ee7209e749cb3b7435c42b",
+   "tip": "9d59e9e0471e9f5c83ee7209e749cb3b7435c42b"
+  },
+  {
+   "package_id": "package17_batch6",
+   "file": "p17_batch6_30_gb_repairs_and_extra.patch.json",
+   "path": "data/staging/package17_batch6/p17_batch6_30_gb_repairs_and_extra.patch.json",
+   "sha256": "7ffe959b232e4a2e",
+   "branch": "origin/antigravity/p17-acupoints-batch6-20261221",
+   "ledger_sha": "32ca58e5b282caa39d28a2dfac40f966fab0e812",
+   "tip": "32ca58e5b282caa39d28a2dfac40f966fab0e812"
+  },
+  {
+   "package_id": "package18_batch3",
+   "file": "p18_symptoms_batch3_25.patch.json",
+   "path": "data/staging/package18_batch3/p18_symptoms_batch3_25.patch.json",
+   "sha256": "defe6715cf1fc7f6",
+   "branch": "origin/antigravity/p18-symptom-differential-chains-batch3-20261221",
+   "ledger_sha": "41a6461573efd8f15abaf430516536ad5abcdecb",
+   "tip": "41a6461573efd8f15abaf430516536ad5abcdecb"
+  },
+  {
+   "package_id": "package18_batch4",
+   "file": "p18_symptoms_batch4_25.patch.json",
+   "path": "data/staging/package18_batch4/p18_symptoms_batch4_25.patch.json",
+   "sha256": "a8e6b3c5eeb64363",
+   "branch": "origin/antigravity/p18-symptom-differential-chains-batch4-20261221",
+   "ledger_sha": "d63d1b6d0472c09c2e8d16d45367504e85a01e35",
+   "tip": "d63d1b6d0472c09c2e8d16d45367504e85a01e35"
+  },
+  {
+   "package_id": "package18_batch5",
+   "file": "p18_symptoms_batch5_26.patch.json",
+   "path": "data/staging/package18_batch5/p18_symptoms_batch5_26.patch.json",
+   "sha256": "8e281e412b9d93dc",
+   "branch": "origin/antigravity/p18-symptom-differential-chains-batch5-20261221",
+   "ledger_sha": "e4372533c34dc02fe40a5a8b5b6368317520c228",
+   "tip": "e4372533c34dc02fe40a5a8b5b6368317520c228"
+  },
+  {
+   "package_id": "package18_batch6",
+   "file": "p18_symptoms_batch6_26.patch.json",
+   "path": "data/staging/queue_lift_20261222/p18_symptoms_batch6_26.patch.json",
+   "sha256": "d2b9371d3929fcb3",
+   "branch": "origin/claude/c7-ingest-safety-20261223",
+   "ledger_sha": "28d2ab1911986ec810308c350051666108245703",
+   "tip": "28d2ab1911986ec810308c350051666108245703"
+  },
+  {
+   "package_id": "needling_direction_20261222",
+   "file": "en_direction_5.patch.json",
+   "path": "data/staging/needling_direction_20261222/en_direction_5.patch.json",
+   "sha256": "5493f4cfe080153a",
+   "branch": "origin/claude/c7-ingest-safety-20261223",
+   "ledger_sha": "28d2ab1911986ec810308c350051666108245703",
+   "tip": "28d2ab1911986ec810308c350051666108245703"
+  },
+  {
+   "package_id": "needling_direction_20261222",
+   "file": "complete_fields.patch.json",
+   "path": "data/staging/needling_direction_20261222/complete_fields.patch.json",
+   "sha256": "58c5e4a9caf0f293",
+   "branch": "origin/claude/c7-ingest-safety-20261223",
+   "ledger_sha": "28d2ab1911986ec810308c350051666108245703",
+   "tip": "28d2ab1911986ec810308c350051666108245703"
+  },
+  {
+   "package_id": "point_safety_20261222",
+   "file": "lr14_st12.patch.json",
+   "path": "data/staging/point_safety_20261222/lr14_st12.patch.json",
+   "sha256": "fa2ff96e4c2153ff",
+   "branch": "origin/claude/c7-ingest-safety-20261223",
+   "ledger_sha": "28d2ab1911986ec810308c350051666108245703",
+   "tip": "28d2ab1911986ec810308c350051666108245703"
+  },
+  {
+   "package_id": "point_safety_20261222",
+   "file": "depth15.patch.json",
+   "path": "data/staging/point_safety_20261222/depth15.patch.json",
+   "sha256": "43a3aa024ba7a231",
+   "branch": "origin/claude/c7-ingest-safety-20261223",
+   "ledger_sha": "28d2ab1911986ec810308c350051666108245703",
+   "tip": "28d2ab1911986ec810308c350051666108245703"
+  }
+ ],
+ "branches": [
+  {
+   "ref": "antigravity/clinical-safety-a1-p12-20261216",
+   "sha": "8ffe4043746cc35c3ce8daa810e1962fd58687f5",
+   "base": "a3827477949beb244b17d37b96998abd826a7f8d",
+   "date": "2026-12-16",
+   "files": [
+    "data/pathology/condition_canon_shortlist.json",
+    "data/symptoms/symptoms.json"
+   ]
+  },
+  {
+   "ref": "antigravity/integrate-p0-p11-pharm65-20261216",
+   "sha": "2d272e6b83c4de5692dce413b191605b8c844f1f",
+   "base": "6da5c167d5336722d6809125784a89622217ab72",
+   "date": "2026-12-16",
+   "files": [
+    "data/pharmacology/drug_classes.json",
+    "data/pharmacology/drug_targets.json",
+    "data/pharmacology/drugs.json"
+   ]
+  },
+  {
+   "ref": "antigravity/pharm-rxnorm-integrity-65-20261216",
+   "sha": "26aa869fe1f9abcd444d9224ef38c5a074355d34",
+   "base": "a3827477949beb244b17d37b96998abd826a7f8d",
+   "date": "2026-12-16",
+   "files": [
+    "data/pharmacology/drugs.json"
+   ]
+  },
+  {
+   "ref": "codex/condition-safety-b1",
+   "sha": "5ba07a0c23c1accd0f0c72371aa4d131fa25be9c",
+   "base": "8b5b09e13554db9ee9f31d224a5b412ec1b50c91",
+   "date": "2026-12-16",
+   "files": [
+    "data/pathology/condition_canon_shortlist.json",
+    "data/pathology/tdis_registry.json"
+   ]
+  }
+ ]
+}
