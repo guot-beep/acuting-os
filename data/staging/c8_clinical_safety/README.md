@@ -1,18 +1,21 @@
 # C8 臨床安全判斷引擎:回歸測試與待審修正
 
 > REVIEW_ONLY,Production Authorization = NOT_GRANTED。全部虛構資料,沒有讀病例、沒有連 D1。
-> `js/avs.js` 與衛教契約正由 C7 兩條未合併分支修改,所以 C8 **沒有動這兩個檔**,修正只以 patch 形式放在這裡。
+> C8 **沒有動** `js/avs.js` 與衛教契約,修正只以 patch 形式放在這裡。
+>
+> **2026-12-23 更新**:Ting 裁定「C7 先單獨落地」,`c7-avs-safety` 已併入 main(`44c442cf`)。
+> `avs_c8_on_c7.patch` 可以直接套在現在的 main 上;`contract_c8_on_c7.patch` 還要先有 `c7-r4-integrity`(未併)。
 
 | 檔案 | 內容 |
 |---|---|
 | `scripts/test-c8-clinical-safety.js` | 181 條回歸測試,可量 main、C7、提案三個版本 |
-| `avs_c8_on_c7.patch` | `js/avs.js` 的修正,套在 `claude/c7-avs-safety-20261223` @ `f1284d9c` 上 |
+| `avs_c8_on_c7.patch` | `js/avs.js` 的修正,套在 main 上(`js/avs.js` 與 `f1284d9c` 逐字相同) |
 | `contract_c8_on_c7.patch` | 衛教契約的修正(含它的測試一行),套在 `claude/c7-r4-integrity-20261223` @ `e44ba1cb` 上 |
 | `expected_results.json` | 三個版本逐條的失敗清單與待裁現況 |
 
 ```
 node scripts/test-c8-clinical-safety.js --matrix             # 三個版本跟紀錄一致 → PASS
-node scripts/test-c8-clinical-safety.js                      # 量目前工作樹;現在是 main 的引擎,會 FAIL,這是對的
+node scripts/test-c8-clinical-safety.js                      # 量目前工作樹;還沒套 patch 就會 FAIL,這是對的
 node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 ```
 
@@ -20,7 +23,7 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 
 ## Before / After
 
-| | main `cc267d8e` | C7 待核准版 | C7 + C8 提案 |
+| | C7 落地前的 main `cc267d8e` | C7(已落地) | C7 + C8 提案 |
 |---|---|---|---|
 | 通過 | 73/181 | 78/181 | 181/181 |
 | 漏報(該提醒卻安靜) | 5 | **38** | 0 |
@@ -37,7 +40,9 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 ## 重現的缺陷
 
 1. **C7 版把「漏報」從 5 條變成 38 條。** 它用清單列出「哪些否定不算數」,清單補不完。「沒有否認懷孕」「not taking warfarin as prescribed」「no aspirin for 3 days」
-   「aspirin allergy but takes it daily」「not pregnant, hCG positive」都變成不提醒;main 原本會提醒。**C7 那條不建議單獨落地。**
+   「aspirin allergy but takes it daily」「not pregnant, hCG positive」都變成不提醒;C7 之前的 main 會提醒。
+   **對紙本的影響**:新增的 37 條裡,13 條是懷孕與糖尿病,建議庫本來就沒有對應文字,印出來沒有差別;
+   另外 24 條會少印「抗凝血/出血」或「腫瘤治療中」那一段(`avs_advice_library.json` 只有這兩條規則讀安全旗標)。
 2. `safety.anticoagulant_use`、`safety.possible_pregnancy`(SOAP 表單提示字)在 main 對不上任何規則。C7 已修,提案保留。
 3. 契約帳本新的一列「有」若 key 寫成 `safety.anticoagulant_use`、`抗凝血劑`、`drug.warfarin`,會被忽略,舊的「沒有」照樣放行。main 與 C7 都有。
 4. 「pain radiating to left leg」被當成放射治療中。main 與 C7 都有。
@@ -69,7 +74,7 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 
 | 誰 | 問題 | 現況 |
 |---|---|---|
-| Ting | C7 的 `c7-avs-safety` 要不要等 C8 patch 一起落地 | 建議一起 |
+| Ting | C7 的 `c7-avs-safety` 要不要等 C8 patch 一起落地 | **已裁定:C7 先單獨落地**(2026-12-23) |
 | Ting | 短代號改成「獨立成詞才擋」、顯示代號列入禁印 | 提案已含 |
 | SOL | 哪些狀態可以不提醒(提案:只有 absent / allergy / unrelated) | 提案已含 |
 | SOL | 化療已完成是否還要觸發「治療中」。`js/avs.js` 檔頭 §6.2 說不要,C7 測試說要 | 提案照 C7,仍觸發 |
