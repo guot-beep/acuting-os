@@ -727,16 +727,12 @@
       <!-- 學習佇列(Phase B1,2026-12-02 Ting「核准 Phase B」):問 preceptor / 判定無變化或加重的就診 / 知識庫找不到的詞,
            每一題寫答案、連到卡片、一鍵狀態。畫面 js/learning-queue-ui.js,計算 js/learning-queue.js(真值表 scripts/validate-learning-queue.js)。
            題目從病例現算(病例只讀);狀態與答案跟病例同一個雲端、同一個通行碼。 -->
-      <section class="learn-section" data-workspace="learn" id="learnWorkspace" aria-label="學習佇列 Learning queue">
+      <section class="learn-section" data-workspace="learn" id="learnWorkspace" aria-labelledby="learnHeading">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">Learning queue</p>
-            <h2 data-mode-text data-bilingual="學習佇列 / Learning queue" data-english="Learning queue">學習佇列 / Learning queue</h2>
-          </div>
-          <span class="data-pill">問 preceptor · 回頭看的就診 · 知識缺口</span>
+          <h2 id="learnHeading" data-mode-text data-bilingual="學習佇列 / Learning queue" data-english="Learning queue">學習佇列 / Learning queue</h2>
         </div>
         <div id="studyPreview" hidden></div>
-        <div id="learnApp" class="learn-app"><p class="note">載入中…</p></div>
+        <div id="learnApp" class="learn-app"><p class="note" data-mode-text data-bilingual="載入中… / Loading…" data-english="Loading…">載入中… / Loading…</p></div>
       </section>
 
       <!-- 活動義診系列(2026-11-30):單次、快速、量大的義診。畫面 js/outreach-ui.js,計算 js/outreach.js(真值表 scripts/validate-outreach.js)。

@@ -122,6 +122,7 @@
     const shown = all.filter(cur.test).filter((g) => !kindFilter || g.kind === kindFilter);
     const countOf = (t) => all.filter(t.test).filter((g) => !kindFilter || g.kind === kindFilter).length;
     el.innerHTML = `
+      <p class="data-pill">${tr("問 preceptor · 回頭看的就診 · 知識缺口","Preceptor questions · Visits to review · Knowledge gaps")}</p>
       <div class="lq-bar">
         <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(tr(t.zh,t.en))} <b>${countOf(t)}</b></button>`).join("")}</div>
         <div class="lq-kinds">${[["", "全部來源","All sources"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh,v.en])].map(([k, zh,en]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(tr(zh,en))}${k ? ` <small>${s.byKind[k] || 0} ${tr("待處理","open")}</small>` : ""}</button>`).join("")}</div>
