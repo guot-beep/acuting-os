@@ -512,6 +512,9 @@ function adapt361Record(record) {
     // 361 條逐穴警告存在資料裡,從來沒有一條到過畫面。逐穴的放前面。
     pointCautionsEn: record.cautions_en || [],
     cautionsEn: record.contraindications_en || [],
+    // 修 bug(2026-12-23,安全):danger 原本只併進上面的中文 cautions,28 穴的逐穴危險句(GB22 氣胸、CV2/CV3 孕期)
+    // 在英文模式一條都沒印。單獨留一份給 needlingArticle 的英文分支。
+    dangerLines: (Array.isArray(record.danger) ? record.danger : String(record.danger || "").split("\n")).map((s) => String(s).trim()).filter(Boolean),
     techniqueNotes: needling361Text(record.needling),
     nccaomHighYield: record.nccaom_high_yield || [],
     // Board emphasis, read off the curriculum's own asterisks (2 = **, 1 = *).
@@ -1649,18 +1652,9 @@ function openSearchTarget(kind, data) {
     goToSection("ws/condition");                            // API 還沒載入時的退路:證型住在病症 workspace
     return;
   }
-  if (kind === "symptom") {
-    // 症狀區有自己的過濾框:帶著名字過去,清單直接收斂到那一筆。
-    goToSection("symptomSection");
-    requestAnimationFrame(() => {
-      const f = document.getElementById("symptomFilter");
-      if (f) { f.value = data.name || ""; f.dispatchEvent(new Event("input", { bubbles: true })); }
-    });
-    return;
-  }
-  if (kind === "comparison") {
-    // 鑑別卡樣板的 data-record-id 是 e22b7f9c 才補的(RENDER_COST_2026-09-07 §7-1);時序見 goToSectionAndFlashCard
-    goToSectionAndFlashCard("comparisonSection", data.id);
+  if (kind === "symptom" || kind === "comparison") {
+    if (globalThis.AcuTingExplorer) return globalThis.AcuTingExplorer.navigate(kind, data.id);
+    goToSectionAndFlashCard(kind + "Section", data.id);
   }
 }
 
@@ -5222,7 +5216,7 @@ function examPearlSection(point) {
   const star = Number(point.exam_star || point.examStar) || 0;
   const en = contentMode === "english";
   const heading = en ? "Exam Pearl" : "考試重點";
-  const pearl = en ? (pearlEn || pearlZh) : pearlZh;
+  const pearl = withholdDepth(point, en ? (pearlEn || pearlZh) : pearlZh);
   const scope = en ? (scopeEn || scopeZh) : scopeZh;
   return `<section class="point-exam-pearl${star >= 2 ? " is-high" : ""}">
     <h3>${star ? (star >= 2 ? "★★ " : "★ ") : "💡 "}${escapeHtml(heading)}</h3>
@@ -5740,6 +5734,12 @@ function primaryFunctionEn(point) {
 }
 
 function shortTechnique(point) {
+  // 修 bug(2026-12-22):內文的 needlingDepthConflict 已經把自相矛盾的危險區穴位 fail-closed,
+  // 這一格卻照印第一行(期門印「直刺0.3～0.5寸」)。同一道判斷,兩個地方都要遵守。
+  const conflict = needlingDepthConflict(point);
+  if (conflict && !conflict.endsWith("-soft")) {
+    return contentMode === "english" ? "⚠️ Source conflict — technique withheld, see below" : "⚠️ 來源衝突，不顯示進針數字（見下方）";
+  }
   // English mode used to still show this tile in Chinese (acumethodZh was
   // checked unconditionally first) even when an English needling method was
   // on record. Check the mode-matching field first, the other language only
@@ -5765,7 +5765,8 @@ function shortTechnique(point) {
   if (depth) return depth;
   const match = text.match(/(?:平刺|直刺|斜刺|oblique|transverse|perpendicular)[^。\n；;]*/i);
   if (match) return match[0];
-  return contentMode === "english" ? "Perpendicular / Oblique needling 0.2-0.5 cun" : "直刺或斜刺 0.2～0.5 寸";
+  // 修 bug(2026-12-22):原本這裡寫死「直刺或斜刺 0.2～0.5 寸」,22 個頭皮穴因此印出沒有來源的角度與深度。沒有就說沒有。
+  return contentMode === "english" ? "Not stated in source — verify before needling" : "來源未載明針法，請查證";
 }
 
 function inferMoxaText(point) {
@@ -6016,7 +6017,7 @@ function combinePointsSection(point) {
   // directly instead of running it through the 中文 card parser below, which
   // expects 一、二、三 / colon patterns that don't apply to English prose.
   if (contentMode === "english" && point.combinePointsEn) {
-    const paragraphs = String(point.combinePointsEn).split(/\n{2,}/).filter(Boolean)
+    const paragraphs = withholdDepth(point, point.combinePointsEn).split(/\n{2,}/).filter(Boolean)
       .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br>")}</p>`).join("");
     return studySection(title, paragraphs, "link");
   }
@@ -6027,7 +6028,7 @@ function combinePointsSection(point) {
   // 2. If no pre-structured cards, parse raw combination text dynamically into card grid framework
   if (!cards || cards.length === 0) {
     const rawText = point.combinePointsZh || (point.combinationsZh ? point.combinationsZh.join("\n") : "") || point.applications_zh || "";
-    cards = parseAnyCombinationTextToCards(rawText);
+    cards = parseAnyCombinationTextToCards(withholdDepth(point, rawText));
   }
 
   let cardsHtml = "";
@@ -6055,7 +6056,11 @@ function combinePointsSection(point) {
 function classicalRefsSection(point) {
   if (!point.classicalRefs || !point.classicalRefs.length) return "";
   const title = contentMode === "english" ? "Classical Literature References" : "📜 古籍經典引用";
-  const text = point.classicalRefs.map(r => `《${r.source_zh}》：${r.excerpt_zh}`).join("\n\n");
+  // 有些引文寫的是古代刺法(LU1「針三分」):引文照錄,但要當場標明不是操作指引(SOL 2026-12-21)。
+  const text = point.classicalRefs.map(r => {
+    const note = contentMode === "english" ? (r.note_en || r.note_zh) : r.note_zh;
+    return `《${r.source_zh}》：${r.excerpt_zh}${note ? `\n⚠️ ${note}` : ""}`;
+  }).join("\n\n");
   return studySection(title, text, "book");
 }
 
@@ -6098,9 +6103,60 @@ function needlingDepthConflict(point) {
   // 對整串做 /perpendicular/ 會把警告讀成許可,在兩邊其實一致的穴上誤報衝突。
   const enInstruction = enText.split(/CAUTION|⚠|Contraindicat/i)[0];
   if (zhForbidsPerp && /perpendicular/i.test(enInstruction)) return mark("angle");
+  // 修 bug(2026-12-23,安全):逐穴危險句(danger)明寫禁直刺,針法卻寫直刺(GV1「never perpendicular」對「直刺0.5～1寸」)。
+  // 只認「整個方向被禁」;「no perpendicular deep insertion」「no deep perpendicular」只禁深刺,不算。危險句本身就是危險區的證據,不降級成 -soft。
+  const dangerText = [].concat(point.dangerLines || []).join("\n");
+  const dangerForbidsPerp = /\b(?:never|not|no|avoid)\s+(?:needle\s+|insert\s+)?perpendicular(?:ly)?\b(?!\s+deep)/i.test(dangerText) || /(?:嚴禁|不可|不宜|禁止?)直刺(?!過?深)/.test(dangerText);
+  if (dangerForbidsPerp && (/直刺\s*\d/.test(zhOwn) || /perpendicular/i.test(enInstruction))) return "self";
+  // 修 bug(2026-12-23,SOL C7-2):中文沒寫「嚴禁」兩個字,但針法只給斜刺/橫刺,英文卻指示直刺 —— 同一種矛盾。
+  // SI14、GB22、GB23、CV16(胸壁、胸骨、肺尖)原本因此照印「Perpendicular … 0.5–0.8 cun」。只在危險區攔,四肢穴不動。
+  const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
+  if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhOwn) && !/直刺/.test(zhOwn)) return "angle";
   if (Number.isFinite(zhMax) && Number.isFinite(enMax) && enMax > zhMax + 0.05) return mark("depth");
   return null;
 }
+
+// 修 bug(2026-12-22,SOL C0):內文與頂端已 fail-closed,但考試重點、配穴、研究段的散文裡還寫著同一個被攔的深度
+// (期門考點「斜刺0.5-0.8寸」)。硬衝突時把「講針刺的句子」裡的深度數字換成標記,其餘文字照印。
+// 不碰「旁開1.5寸」這類定位數字:只換同一句裡在刺/針/insert 之後出現的數字。
+function withholdDepth(point, text) {
+  const conflict = needlingDepthConflict(point);
+  const raw = String(text || "");
+  if (!raw || !conflict || conflict.endsWith("-soft")) return raw;
+  const mark = contentMode === "english" ? "[depth withheld — source conflict]" : "［深度來源衝突，不顯示］";
+  const depth = /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/gi;
+  return raw.split(/([。；;\n]|\.(?=\s|$))/).map((part) => {
+    const at = part.search(/刺|進針|insert|needl|perpendicular|oblique|transverse/i);
+    if (at < 0) return part;
+    const held = part.slice(0, at) + part.slice(at).replace(depth, mark);
+    // 修 bug(2026-12-23,安全):方向本身有衝突(self / angle)時,只換數字會留下「perpendicular [depth withheld]」,
+    // 跟同一張卡的「never perpendicular」並排(GV1)。指示性的直刺連同數字一起拿掉;「嚴禁直刺 …」是警告,留著。
+    return conflict === "depth" ? held : held.replace(/(?<!禁|不可|不宜|不得|避免|never |avoid |not |no |deep )(?:perpendicular(?:ly)?(?: insertion)?|直刺)\s*(?=\[depth withheld|［深度來源衝突)/gi, "");
+  }).join("");
+}
+
+/* 其他畫面(學習卡、速查、圖譜)要印穴位的針刺文字,一律走這裡,不准直接讀原始欄位。
+ * 收原始記錄(acumethod_zh)或轉換後的穴位(acumethodZh)都行。
+ * status:withheld = 有來源衝突,深度已換成標記;no_data = 沒資料(不等於安全);as_recorded = 沒偵測到衝突(也不等於已核准)。 */
+function pointSafetyApi() {
+  return {
+    view(p) {
+      const s = (v) => (Array.isArray(v) ? v.filter(Boolean).join("\n") : String(v || ""));
+      return { code: p.code, techniqueNotes: s(p.techniqueNotes || p.needling), acumethodZh: s(p.acumethodZh || p.acumethod_zh), acumethodEn: s(p.acumethodEn || p.acumethod_en),
+        cautions: [s(p.cautions), s(p.cautions_zh), s(p.contraindications)].filter(Boolean).join("\n"), dangerLines: s(p.dangerLines || p.danger).split("\n").filter(Boolean) };
+    },
+    conflict(p) { const c = p ? needlingDepthConflict(this.view(p)) : null; return c && !c.endsWith("-soft") ? c : null; },
+    safeField(p, field) {
+      const raw = p ? (Array.isArray(p[field]) ? p[field].filter(Boolean).join("\n") : String(p[field] || "")) : "";
+      if (!raw.trim()) return { status: "no_data", text: "" };
+      if (!this.conflict(p)) return { status: "as_recorded", text: raw };
+      // 針法欄本身整句是指示:方向(直刺)跟深度一起攔,只換數字會留下「Perpendicular insertion」
+      if (/^(acumethod|needling|technique)/i.test(field)) return { status: "withheld", text: contentMode === "english" ? "[needling withheld — source conflict]" : "［針刺方法來源衝突，不顯示］" };
+      return { status: "withheld", text: withholdDepth(this.view(p), raw) };
+    }
+  };
+}
+globalThis.AcuTingPointSafety = pointSafetyApi();
 
 function needlingArticle(point) {
   const parts = [];
@@ -6118,12 +6174,12 @@ function needlingArticle(point) {
     parts.push(contentMode === "english"
       ? {
           self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own contraindication field forbids it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
-          angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion, the English one prescribes it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
+          angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion or gives only oblique/transverse, while the English one prescribes perpendicular. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           depth: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion depth (the English figure is deeper). Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
         }[depthConflict]
       : {
           self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的禁忌欄寫嚴禁直刺。在來源覆核完成前不顯示數字。請查證教材。",
-          angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺而英文指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
+          angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺或只給斜刺、橫刺,英文卻指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
           depth: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針深度的敘述不一致(英文側較深),在來源覆核完成前不顯示數字。請查證教材。",
         }[depthConflict]);
   }
@@ -6160,9 +6216,12 @@ function needlingArticle(point) {
     // 逐穴警告優先,通用句在後。兩者都印,因為 cautions_en 常同時帶進針方式,
     // 而 contraindications_en 偶爾(4/361)確實帶了逐穴內容 —— 丟掉哪一邊都會漏。
     // 逐穴那條放前面:讀的人先看到「這一穴會出什麼事」,而不是先看到衛生守則。
-    const perPointEn = asText(point.pointCautionsEn);
+    // 針法被攔時,這一欄常寫著同一個被攔的深度(GB22「oblique/transverse 0.5-0.8 cun」),要走同一道守門。
+    const perPointEn = withholdDepth(point, asText(point.pointCautionsEn));
     const genericEn = asText(point.cautionsEn);
     const enParts = [];
+    // 危險句排最前面。資料是中文的(BL61–BL67)照原文印並標明,不翻譯。
+    for (const line of point.dangerLines || []) enParts.push(/[\u4e00-\u9fff]/.test(line) ? `(source text, Chinese) ${line}` : `⚠️ ${line}`);
     if (perPointEn) enParts.push(perPointEn);
     if (genericEn && genericEn !== perPointEn) enParts.push(genericEn);
     if (enParts.length) parts.push(`CONTRAINDICATIONS:\n${enParts.join("\n")}`);
@@ -6181,6 +6240,10 @@ function needlingArticle(point) {
 }
 
 function evidenceText(point) {
+  return withholdDepth(point, evidenceTextRaw(point));
+}
+
+function evidenceTextRaw(point) {
   // Anatomy has its own display in pointLocationArticle (right after
   // Location, where Ting asked for it) — it used to also print here under
   // 現代研究/臨床提醒, so every point showed its anatomy twice. This section is

@@ -594,6 +594,8 @@
   const pharmDrugs = (K.pharmDrugs && K.pharmDrugs.records) || [];
   const pharmClassById = new Map(((K.pharmDrugClasses && K.pharmDrugClasses.records) || []).map((c) => [c.id, c]));
   const pharmTargetById = new Map(((K.pharmDrugTargets && K.pharmDrugTargets.records) || []).map((t) => [t.id, t]));
+  /** 一張藥卡的全部標的記錄(舊卡只有 drugtarget_id;規則在 js/drug-target-query.js)。 */
+  const pharmTargetsOf = (d) => window.AcuTingDrugTargets.targetIdsOf(d).map((id) => pharmTargetById.get(id)).filter(Boolean);
   const formulaById = new Map(formulas.map((record) => [record.id, record]));
   const herbById = new Map(herbs.map((record) => [record.id, record]));
 
@@ -1530,8 +1532,9 @@
             return [base, sub].filter(Boolean).join(" · ") || "待補";
           })()],
           ["作用標的 Target", (() => {
-            const t = pharmTargetById.get(record.drugtarget_id);
-            if (t) return modeText(t.name_zh || t.name_en, t.name_en || t.name_zh);
+            // 多標的藥(drugtarget_ids,2026-12-21 原子化契約)要全部列出;只讀單數欄位會讓第二個標的消失。
+            const names = pharmTargetsOf(record).map((t) => modeText(t.name_zh || t.name_en, t.name_en || t.name_zh));
+            if (names.length) return names.join(contentMode === "english" ? "; " : "；");
             // 沒有標的時,資料自己解釋了為什麼(「滲透作用不經受體,drugtarget_id
             // 刻意為 null」)。印那句話,比印「待補」誠實 —— 待補暗示總有一天會補。
             return usableText(record.target_note_zh) || usableText(record.target_note_en) || "待補";
@@ -1963,10 +1966,13 @@
       : "";
 
     const gradedRows = Array.isArray(record.drug_interactions_graded) ? record.drug_interactions_graded : [];
+    /* 修 bug(2026-12-23,安全,凍結例外):12 種藥把後果寫在 interaction_en,這裡只讀 effect_*,
+     * 於是只印藥名 —— phenelzine 印「SSRIs」,沒印「Potentially fatal Serotonin Syndrome」。沒有中文的照印英文原文。 */
+    const gradedEffect = (g) => modeText(g.effect_zh || g.effect_en || g.interaction_en, g.effect_en || g.interaction_en || g.effect_zh);
     const graded = gradedRows.length
       ? `<ul>${gradedRows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           const sev = g.severity || g.grade || "";
           return `<li><strong>${esc(who)}</strong>${sev ? ` <span class="k-tag">${esc(sev)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("")}</ul>`
@@ -1976,13 +1982,14 @@
       boxed,
       acuBlock,
       detailSection("禁忌", "Contraindications", pair(record.contraindications_zh, record.contraindications_en)),
-      detailSection("與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label", (() => {
+      detailSection(...((record.herb_drug_interactions_graded || []).length ? ["與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label"] : ["與中藥的交互作用", "Herb-drug interactions"]), (() => {
+        // 只有逐味分級的那幾張是標籤點名的;自由註記不一定,標題不替它宣稱。
         // herb_drug_interactions_graded(8 種藥)逐味列出標籤點名的中藥 ——
         // 對一個中西醫並用的診所,這是這張卡最直接的用途,先前完全沒上過畫面。
         const rows = Array.isArray(record.herb_drug_interactions_graded) ? record.herb_drug_interactions_graded : [];
         const list = rows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           return `<li><strong>${esc(who)}</strong>${g.severity ? ` <span class="k-tag">${esc(g.severity)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("");
         return (list ? `<ul>${list}</ul>` : "") + pair(record.herb_drug_interaction_note_zh, record.herb_drug_interaction_note_en);
@@ -2881,13 +2888,13 @@
     const classes = [...new Set(pharmDrugs.map(classNameOf).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
     const renderPharm = (list) => list.map((d) => {
-      const target = pharmTargetById.get(d.drugtarget_id);
+      const targets = pharmTargetsOf(d);
       // A gap_note is the honest state of a field nobody could source yet, so
       // it is shown rather than hidden — the card should not read as complete.
       const gap = usableText(d.gap_note_zh);
       const answer = `
           <p class="k-meta">${esc(classNameOf(d))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
-          ${target ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(modeText(target.name_zh || target.name_en, target.name_en || target.name_zh))}</p>` : ""}
+          ${targets.length ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(targets.map((t) => modeText(t.name_zh || t.name_en, t.name_en || t.name_zh)).join(contentMode === "english" ? "; " : "；"))}</p>` : ""}
           ${usableText(d.mechanism_zh) || usableText(d.mechanism_en) ? `<p class="k-meta">${esc(modeText(d.mechanism_zh || d.mechanism_en, d.mechanism_en || d.mechanism_zh))}</p>` : ""}
           ${d.mnemonic_en ? `<p class="k-tags"><span class="k-chip k-chip--mnemonic">${esc(d.mnemonic_en)}</span></p>` : ""}`;
       return `
@@ -2959,6 +2966,19 @@
   }
 
   // ---- Comparisons ---------------------------------------------------------
+  // Keep the source cards and safety text accessible if the optional explorer
+  // script was blocked or a cached page only loaded knowledge.js.
+  function mountReader(options, rows) {
+    if (globalThis.AcuTingExplorer) return globalThis.AcuTingExplorer.mount(options);
+    const { input, host, search, render } = options;
+    const refresh = () => {
+      const q = String(input.value || "").trim().toLowerCase();
+      const hits = q ? rows.filter(r => search(r).toLowerCase().includes(q)) : rows;
+      host.innerHTML = render(hits) || '<p class="k-missing">查無資料 / No matches</p>';
+    };
+    input.addEventListener("input", refresh);
+    return refresh;
+  }
   const comparisonHost = el("comparisonRecords");
   if (comparisonHost) {
     const comparisons = (K.comparisons && K.comparisons.records) || [];
@@ -3077,7 +3097,7 @@
             <strong>${esc(record.title_zh || record.id)} <small>${esc(record.title_en || "")}</small></strong>
             ${statusPill(record.review_status || record.status)}
           </header>
-          <p class="k-meta">${esc(record.id)} · ${esc(record.authored_by || "owner")} · contrast table skeleton</p>
+          <small class="kv-caption">${esc(record.id)} · ${esc(record.authored_by || "owner")}</small>
           <div class="k-comparison-meta-row">
             ${sourceLabel ? `<span class="k-link-chip">source: ${esc(sourceLabel)}</span>` : ""}
             <span class="k-fill-chip">${stats.filled}/${stats.total} cells filled</span>
@@ -3115,32 +3135,19 @@
       <input type="search" id="comparisonFilter" placeholder="${esc(modeText("搜尋鑑別表、證型、比較軸… Search comparison, pattern, axis", "Search comparisons, patterns, axes..."))}" class="k-filter" />
       <div class="k-grid k-grid-wide" id="comparisonGrid"></div>`;   /* 內容由 renderWhenWorkspaceOpens 補,見檔頭 */
 
-    /* 原本是匿名 input 監聽器;取名字才能讓第一次渲染重用同一段邏輯,
-       不必把整段條件複製一份(複製 = 兩份會分岔)。查無記錄時的字從
-       「No comparison records yet.」變成下面的「No matching comparison records.」——
-       目前 43 筆,只有整層清空才會看到,記在 audit 的 §10(審查後修正)。 */
+    let comparisonReader;
     const updateComparisonGrid = () => {
-      const q = String((el("comparisonFilter") || {}).value || "").trim().toLowerCase();
-      const hit = comparisons.filter((record) => {
-        const text = [
-          record.id,
-          record.title_zh,
-          record.title_en,
-          record.authored_by,
-          record.status,
-          record.review_status,
-          record.source_condition_id,
-          conditionLabel(record.source_condition_id),
-          ...(record.compares || []),
-          ...(record.compares || []).map(patternLabel),
-          ...(record.dimensions || [])
-        ].join(" ").toLowerCase();
-        return !q || text.includes(q);
-      });
-      el("comparisonGrid").innerHTML = renderComparisons(hit) || '<p class="k-missing">No matching comparison records.</p>';
+      comparisonReader ||= mountReader({
+        K, kind: "comparison", host: el("comparisonGrid"), input: el("comparisonFilter"),
+        render: renderComparisons, esc, english: isEnglishMode,
+        search: r => [r.id, r.title_zh, r.title_en, r.authored_by, r.status, r.review_status,
+          r.source_condition_id, conditionLabel(r.source_condition_id), ...(r.compares || []),
+          ...(r.compares || []).map(patternLabel), ...(r.dimensions || []), JSON.stringify(r.cells)].join(" ")
+      }, comparisons);
+      comparisonReader();
     };
-    el("comparisonFilter").addEventListener("input", updateComparisonGrid);
-    renderWhenWorkspaceOpens("comparison", updateComparisonGrid);
+    const refreshComparisons = renderWhenWorkspaceOpens("comparison", updateComparisonGrid);
+    document.addEventListener("acuting:content-mode", refreshComparisons);
   }
 
   // ---- Conditions ----------------------------------------------------------
@@ -3201,7 +3208,9 @@
     const patternChips = (ids) => (ids || []).map((pid) => {
       const label = entityLabel(pid);
       return label && label !== pid
-        ? `<span class="k-entity-chip">${esc(label)}</span>`
+        ? (globalThis.ACUTING_KNOWLEDGE_API?.hasRecord?.("pattern", pid)
+          ? `<button type="button" data-kv="open" value="${esc(pid)}">${esc(label)}</button>`
+          : `<span class="k-entity-chip">${esc(label)}</span>`)
         : `<span class="k-entity-chip is-unresolved" title="${esc(pid)}">${esc(modeText("尚無證型卡", "no pattern card"))}</span>`;
     }).join("");
     const diffBlock = (s) => {
@@ -3249,28 +3258,29 @@
       const metrics = (s.supporting_measurements || []).map((m) => `<span class="k-tag">${esc(entityLabel(m) || m)}</span>`).join("");
       return `<article class="k-card k-symptom-card" data-record-id="${esc(s.id)}">
         <header><strong>${esc(english() ? (s.name_en || s.name_zh || "") : (s.name_zh || ""))} <small>${esc(english() ? "" : (s.name_en || ""))}</small></strong></header>
-        <p class="k-meta">${esc(s.id)}${s.primary_mode ? ` · ${esc(s.primary_mode)}` : ""}</p>
-        ${aliases.length ? `<p class="k-symptom-aliases"><small>${esc(modeText("別名 Also called:", "Also called:"))} ${esc(aliases.join(" · "))}</small></p>` : ""}
         ${def ? `<p class="k-symptom-def">${def}</p>` : ""}
-        ${words ? `<p class="k-symptom-words">${esc(modeText("病人這樣講 Patients say:", "Patients say: "))}${words}</p>` : ""}
-        ${inquiryBlock(s)}
-        ${diffBlock(s)}
         ${safetyBlock(s)}
+        ${words ? `<p class="k-symptom-words">${esc(modeText("病人這樣講 Patients say:", "Patients say: "))}${words}</p>` : ""}
+        ${aliases.length ? `<p class="k-symptom-aliases"><small>${esc(modeText("別名 Also called:", "Also called:"))} ${esc(aliases.join(" · "))}</small></p>` : ""}
+        ${count(s.inquiry_zh,s.inquiry_en) ? `<details><summary>${esc(modeText("問診 · Inquiry", "Inquiry"))}</summary>${inquiryBlock(s)}</details>` : ""}
+        ${count(s.differentiation_zh,s.differentiation_en) ? `<details><summary>${esc(modeText("辨證鑑別 · Differentiation", "Differentiation"))}</summary>${diffBlock(s)}</details>` : ""}
+        <small class="kv-caption">${esc(s.id)}${s.primary_mode ? ` · ${esc(s.primary_mode)}` : ""}</small>
         ${metrics ? `<p class="k-tags">${esc(modeText("可追蹤指標 Trackable metrics:", "Trackable metrics: "))}${metrics}</p>` : ""}
         ${(s.safety_review_sources || []).length ? `<details class="k-condition-related"><summary>${esc(modeText("安全覆核來源 Safety review sources", "Safety review sources"))}</summary><ul>${(s.safety_review_sources || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
       </article>`;
     }).join("");
 
+    let symptomReader;
     const updateSymptoms = () => {
-      const q = String((el("symptomFilter") || {}).value || "").trim().toLowerCase();
-      const hit = !q ? symptoms : symptoms.filter((s) =>
-        JSON.stringify([s.name_zh, s.name_en, s.aliases_zh, s.aliases_en, s.patient_words_zh, s.patient_words_en, s.id]).toLowerCase().includes(q));
-      symptomHost.innerHTML = renderSymptoms(hit) || `<p class="k-detail-empty">${esc(modeText("沒有符合的症狀", "No matching symptom"))}</p>`;
-      const sum = el("symptomSummary");
-      if (sum) sum.textContent = `${hit.length} / ${symptoms.length}`;
+      symptomReader ||= mountReader({
+        K, kind: "symptom", host: symptomHost, input: el("symptomFilter"),
+        render: renderSymptoms, esc, english: isEnglishMode,
+        search: s => JSON.stringify([s.name_zh, s.name_en, s.aliases_zh, s.aliases_en, s.pinyin,
+          s.patient_words_zh, s.patient_words_en, s.id, s.definition_zh, s.definition_en])
+      }, symptoms);
+      symptomReader();
     };
-    const rerenderSymptoms = renderWhenWorkspaceOpens("symptom", updateSymptoms);   /* 124 張,見檔頭 */
-    if (el("symptomFilter")) el("symptomFilter").addEventListener("input", updateSymptoms);
+    const rerenderSymptoms = renderWhenWorkspaceOpens("symptom", updateSymptoms);
     document.addEventListener("acuting:content-mode", rerenderSymptoms);   // 畫過才隨語言重畫
   }
 
@@ -3553,6 +3563,14 @@
         ? (p.treatment_principle_en || p.treatment_principle_zh || "")
         : (p.treatment_principle_zh || p.treatment_principle_en || "");
 
+      // 標本與治療安全(P14 欄位契約 2026-12-21,PATTERN_CARD_TEMPLATE §4.7)
+      const ROOT_BRANCH = { root: ["標本：本", "Root (ben)"], branch: ["標本：標", "Branch (biao)"], both: ["標本：標本兼見", "Root and branch"] };
+      const treatmentSafety = [
+        ["禁忌", "Contraindications", p.contraindications_zh, p.contraindications_en],
+        ["慎用", "Cautions", p.cautions_zh, p.cautions_en],
+        ["誤治後果", "If mistreated", p.mistreatment_consequence_zh, p.mistreatment_consequence_en],
+      ].map(([zh, en, a, b]) => [isEn ? en : zh, (isEn ? firstNonEmptyList(b, a) : firstNonEmptyList(a, b)).map(usableText).filter(Boolean)]).filter(([, rows]) => rows.length);
+
       const formulas = firstNonEmptyList(p.primary_formula_ids, p.typical_formulas);
       const points = firstNonEmptyList(p.primary_acupoint_ids, p.typical_points);
       const conditions = firstNonEmptyList(p.related_biomedical_condition_ids);
@@ -3585,7 +3603,7 @@
 
           <div class="k-big-card-header">
             <h2 class="k-big-card-title">${isEn ? esc(p.name_en) : esc(p.name_zh)} <small>${isEn ? esc(p.name_zh) : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
-            <p class="k-meta">ID: <code>${esc(p.id)}</code>${patternFamilyLabel(p, isEn) ? ` · ${esc(patternFamilyLabel(p, isEn))}` : ""}${eightPrinciples.length ? ` · ${eightPrinciples.map(esc).join(" · ")}` : ""}</p>
+            <p class="k-meta">ID: <code>${esc(p.id)}</code>${patternFamilyLabel(p, isEn) ? ` · ${esc(patternFamilyLabel(p, isEn))}` : ""}${ROOT_BRANCH[p.root_or_branch] ? ` · ${esc(ROOT_BRANCH[p.root_or_branch][isEn ? 1 : 0])}` : ""}${eightPrinciples.length ? ` · ${eightPrinciples.map(esc).join(" · ")}` : ""}</p>
             ${aliases.length ? `<p class="k-tags"><strong>${isEn ? "Aliases:" : "別名："}</strong> ${aliases.map((alias) => `<span class="k-tag">${esc(alias)}</span>`).join("")}</p>` : ""}
           </div>
 
@@ -3663,6 +3681,13 @@
                   ? `<span class="k-tag">${esc(entityLabel(id))}</span>`
                   : `<span${unresolvedChipAttrs(id, "尚無病症卡", "no condition card yet")}>${esc(entityLabel(id))} ⚠</span>`
                 ).join(" ")}</p>` : ""}
+            </div>
+          ` : ""}
+
+          ${treatmentSafety.length ? `
+            <div class="k-big-card-section" data-pattern-treatment-safety>
+              <h3>${isEn ? "Treatment Safety" : "治療禁忌與誤治 Treatment Safety"}</h3>
+              ${treatmentSafety.map(([label, rows]) => `<p><strong>${esc(label)}${isEn ? ":" : "："}</strong> ${rows.map(esc).join(isEn ? "; " : "；")}</p>`).join("")}
             </div>
           ` : ""}
 
