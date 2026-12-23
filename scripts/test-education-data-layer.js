@@ -22,7 +22,7 @@ const FAKE = { id: "case.fake", patientCode: "FAKE-1", caseTitle: "虛構", upda
   clinicalStates: [S("safety.pregnancy", "known_absent"), S("safety.bleeding_tendency", "known_present")],
   functionalStatus: { mobilitySupport: "assisted", visionFormat: "large_print", handDexterity: "unknown", fallRisk: "present", thermalSensation: [{ site: "foot_left", state: "impaired", asOf: D }] },
   handoutPreference: { language: "zh-Hant", interpreterNeeded: "unknown" }, foodPreference: { rules: ["halal"], cuisines: ["taiwanese"] },
-  soapNotes: [{ id: V, visitDate: D, avsSnapshots: [{ id: "avs.1", visitId: V, version: 1, status: "draft", renderedAdvice: [{ ruleId: "r", text_zh: "虛構建議", selected: true }], clinicianAddedAdvice: [],
+  soapNotes: [{ id: V, visitDate: D, avsSnapshots: [{ id: "avs.1", visitId: V, version: 1, status: "draft", renderedAdvice: [{ ruleId: "r", category: "lifestyle", text_zh: "虛構建議", selected: true }], clinicianAddedAdvice: [],
     education: { moduleId: "edu.fake", moduleHash: "h1", actionIds: ["edu.fake.a1"], locales: ["en", "zh-Hant"], overrides: [{ actionId: "edu.fake.a1", reason: "OVERRIDE_REASON_XYZ" }] } }] }] };
 
 t("存檔→讀回→匯出→匯入,四個欄位與 education 一字不差", () => {
