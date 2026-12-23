@@ -3,7 +3,7 @@
   "package_id": "package18",
   "batch": "batch2",
   "branch": "antigravity/p18-symptom-differential-chains-batch2-20261217",
-  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "base_main_sha": "cc267d8e",
   "scope": "P18 Symptom Differential Chains Batch 2: All 27/27 remaining P2_THIN_DIFFERENTIAL_CHAIN symptoms deepened (including filling sym.facial_pain 0->4 TCM differentials, adding Physical Exam Focus + Diagnostic Workup across all 27 high-acuity symptoms -> 0 P0, 0 P1, 0 P2 symptom gaps remaining; cumulative 52/154 symptoms deepened; association != diagnosis; draft / REVIEW_ONLY; Production Authorization = NOT_GRANTED).",
   "items": [
     {
@@ -34,7 +34,7 @@
         },
         {
           "dimension": "檢驗與檢查方向",
-          "why": "急性伴發燒血便須檢驗糞便細菌培養、寄生蟲及近期抗生素史之 C. diff 毒素；持續裏急後重逾 2 週或伴體重減輕、貧血、50 歲以上者必須安排大腸鏡排除直腸腫瘤或潰瘍性直腸炎！"
+          "why": "急性伴發燒血便須檢驗糞便細菌培養、寄生蟲及近期抗生素史之 C. diff 毒素；持續裏急後重逾 2 週或伴體重減輕、貧血、45 歲（依 USPSTF 2021 大腸直腸癌篩檢指引）以上者必須安排大腸鏡排除直腸腫瘤或潰瘍性直腸炎！"
         }
       ],
       "sources": [
@@ -350,7 +350,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Assess suprapubic tenderness/distension, CVA percussion, pelvic floor tone/prolapse/atrophy in women, prostate/PVR in men, plus a 3-day bladder diary"
+          "why": "Assess suprapubic tenderness/distension, CVA percussion, pelvic floor tone/prolapse/atrophy in women, prostate/PVR in men over age 50, plus a 3-day bladder diary"
         },
         {
           "dimension": "Diagnostic workup",
@@ -720,7 +720,7 @@
           "points_to": [
             "pattern.blood_deficiency"
           ],
-          "distinguishing": "Blood Deficiency (check CBC/ferritin) without severe lumbar cold collapse"
+          "distinguishing": "Blood Deficiency (check CBC/ferritin) without severe lumbar cold collapse; pale tongue, thin pulse"
         }
       ],
       "sources": [
@@ -963,7 +963,7 @@
           "points_to": [
             "pattern.liver_fire"
           ],
-          "distinguishing": "Liver Fire adds ocular redness and emotional volatility"
+          "distinguishing": "Liver Fire adds ocular redness and emotional volatility; wiry, rapid pulse"
         },
         {
           "variant": "Heat intolerance with profuse sweating, intense thirst for ice water, rapid hunger, surging pulse",
@@ -1854,7 +1854,7 @@
         },
         {
           "dimension": "Diagnostic workup",
-          "why": "ALL new hemoptysis requires medical evaluation: chest X-ray, CBC, PT/INR/aPTT, CMP & urinalysis (pulmonary-renal vasculitis!), sputum AFB/TB if risk, and chest CT +/- bronchoscopy for smokers >=40 or persistent/large-volume bleeding (even if CXR is normal!)"
+          "why": "ALL new hemoptysis requires medical evaluation: chest X-ray, CBC, PT/INR/aPTT, CMP & urinalysis (pulmonary-renal vasculitis!), sputum AFB/TB if risk, and chest CT +/- bronchoscopy for smokers >=40 or persistent/large-volume bleeding (even if CXR is normal!) (massive hemoptysis >100–200 mL/24 h requires emergency management)."
         }
       ],
       "sources": [
@@ -1963,7 +1963,7 @@
           "points_to": [
             "pattern.phlegm_heat_in_lung"
           ],
-          "distinguishing": "Excess Phlegm-Heat scorching Lung collaterals (e.g., acute infection/bronchiectasis)"
+          "distinguishing": "Excess Phlegm-Heat scorching Lung collaterals (e.g., acute infection/bronchiectasis); slippery, rapid pulse"
         },
         {
           "variant": "Brisk bright-red hemoptysis with intense heat signs and crimson tongue",
@@ -2051,7 +2051,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "量測雙側小腿圍（脛骨粗隆下 10 cm 差距 >=3 cm 具高度 DVT 意義！）、觸診皮溫紅腫、評估 Wells DVT 評分、確認足背／脛後動脈脈搏與凹陷壓痕；注意「霍曼氏徵象（exam.homan_sign）靈敏度與特異度極低，絕不可用來排除或判定 DVT！」"
+          "why": "量測雙側小腿圍（脛骨粗隆下 10 cm 差距 >=3 cm 具高度 DVT 意義！）、觸診皮溫紅腫、評估 Wells DVT 評分、確認足背／脛後動脈脈搏與凹陷壓痕；注意「霍曼氏徵象靈敏度與特異度極低，絕不可用來排除或判定 DVT！」"
         },
         {
           "dimension": "檢驗與急診檢查方向",
@@ -2101,7 +2101,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Measure bilateral calf circumference 10 cm below tibial tuberosity (>=3 cm asymmetry increases DVT probability!), assess warmth/erythema/pitting, compute Wells DVT score, and check pedal pulses; Homan sign (exam.homan_sign) is UNRELIABLE and NEVER rules out DVT!"
+          "why": "Measure bilateral calf circumference 10 cm below tibial tuberosity (>=3 cm asymmetry increases DVT probability!), assess warmth/erythema/pitting, compute Wells DVT score, and check pedal pulses; Homan sign is UNRELIABLE and NEVER rules out DVT!"
         },
         {
           "dimension": "Diagnostic workup",
@@ -2800,7 +2800,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "立即執行中風 BE-FAST 篩檢並記錄精確「最後正常時間」！檢查腦神經（exam.cn7_facial 顏面、軟顎上提、伸舌偏向）、言語流暢度與理解力（區分構音障礙 dysarthria vs 失語症 aphasia）、眼瞼下垂／複視（重症肌無力！）及四肢肌力協調"
+          "why": "立即執行中風 BE-FAST 篩檢並記錄精確「最後正常時間」！檢查腦神經（顏面神經（第七對腦神經）檢查 顏面、軟顎上提、伸舌偏向）、言語流暢度與理解力（區分構音障礙 dysarthria vs 失語症 aphasia）、眼瞼下垂／複視（重症肌無力！）及四肢肌力協調"
         },
         {
           "dimension": "檢驗與急診檢查方向",
@@ -2850,7 +2850,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "IMMEDIATE BE-FAST stroke screen & document exact Last Known Well time! Assess cranial nerves (exam.cn7_facial, palate, tongue), speech articulation vs language comprehension (dysarthria vs aphasia), ptosis/diplopia (myasthenia gravis), and focal limb weakness/ataxia"
+          "why": "IMMEDIATE BE-FAST stroke screen & document exact Last Known Well time! Assess cranial nerves (CN VII (facial nerve) exam, palate, tongue), speech articulation vs language comprehension (dysarthria vs aphasia), ptosis/diplopia (myasthenia gravis), and focal limb weakness/ataxia"
         },
         {
           "dimension": "Diagnostic workup",
@@ -3401,9 +3401,7 @@
         },
         {
           "variant": "冷汗伴嚴重低血壓休克、四肢厥冷、神志恍惚、脈微欲絕",
-          "points_to": [
-            "pattern.yang_deficiency"
-          ],
+          "points_to": [],
           "distinguishing": "中醫「亡陽脫證」對應現代醫學休克／急重症，立即撥打 911 急救，絕非門診處理！"
         },
         {
@@ -3459,9 +3457,7 @@
         },
         {
           "variant": "Profuse cold clammy sweat with icy limbs, obtundation, faint fading pulse",
-          "points_to": [
-            "pattern.yang_deficiency"
-          ],
+          "points_to": [],
           "distinguishing": "Classical Yang Collapse corresponds to acute shock/cardiac arrest -> CALL 911 IMMEDIATELY!"
         },
         {
@@ -3548,7 +3544,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "區分「急性新發偏癱（立即 911 中風急救，記錄最後正常時間！）」vs「陳舊穩定中風後遺症」；標準神經檢查含上下肢肌力分級（0–5）、肌張力痙攣、深腱反射亢進與巴賓斯基徵象（exam.babinski_sign）、感覺缺損、視野與吞嚥安全"
+          "why": "區分「急性新發偏癱（立即 911 中風急救，記錄最後正常時間！）」vs「陳舊穩定中風後遺症」；標準神經檢查含上下肢肌力分級（0–5）、肌張力痙攣、深腱反射亢進與巴賓斯基徵象、感覺缺損、視野與吞嚥安全"
         },
         {
           "dimension": "檢驗與急診檢查方向",
@@ -3598,7 +3594,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "FIRST separate ACUTE NEW hemiplegia (CALL 911 IMMEDIATELY; log Last Known Well!) from chronic stabilized post-stroke hemiparesis; neurological exam covers 0-5 motor strength, spasticity tone, hyperreflexia, Babinski sign (exam.babinski_sign), sensation, visual fields, and swallow safety"
+          "why": "FIRST separate ACUTE NEW hemiplegia (CALL 911 IMMEDIATELY; log Last Known Well!) from chronic stabilized post-stroke hemiparesis; neurological exam covers 0-5 motor strength, spasticity tone, hyperreflexia, Babinski sign, sensation, visual fields, and swallow safety"
         },
         {
           "dimension": "Diagnostic workup",
@@ -3798,7 +3794,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "突發顏面歪斜第一步永遠優先排除急性腦中風（立即檢查肢體無力、言語不清、視力／平衡異常；額部皺眉測試「絕不可延誤 911 急救」，因腦幹橋腦中風亦會累及前額！）；穩定周邊面癱檢查 exam.cn7_facial、閉眼不全角膜暴露保護，以及外耳道水泡（Ramsay Hunt 帶狀皰疹）與腮腺觸診"
+          "why": "突發顏面歪斜第一步永遠優先排除急性腦中風（立即檢查肢體無力、言語不清、視力／平衡異常；額部皺眉測試「絕不可延誤 911 急救」，因腦幹橋腦中風亦會累及前額！）；穩定周邊面癱檢查 顏面神經（第七對腦神經）檢查、閉眼不全角膜暴露保護，以及外耳道水泡（Ramsay Hunt 帶狀皰疹）與腮腺觸診"
         },
         {
           "dimension": "檢驗與檢查方向",
@@ -3848,7 +3844,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Sudden facial droop ALWAYS prioritizes immediate 911 stroke triage (check arm weakness, speech, vision, balance — forehead wrinkling NEVER delays 911 because pontine stroke can involve the forehead too!); once stroke is excluded, assess exam.cn7_facial, eye-closure corneal protection, ear canal vesicles (Ramsay Hunt), and parotid gland"
+          "why": "Sudden facial droop ALWAYS prioritizes immediate 911 stroke triage (check arm weakness, speech, vision, balance — forehead wrinkling NEVER delays 911 because pontine stroke can involve the forehead too!); once stroke is excluded, assess CN VII (facial nerve) exam, eye-closure corneal protection, ear canal vesicles (Ramsay Hunt), and parotid gland"
         },
         {
           "dimension": "Diagnostic workup",
@@ -4160,9 +4156,7 @@
         },
         {
           "variant": "神志昏蒙伴四肢厥冷、大汗淋漓、呼吸微弱、脈微欲絕",
-          "points_to": [
-            "pattern.yang_deficiency"
-          ],
+          "points_to": [],
           "distinguishing": "中醫危重脫證對應休克／心跳呼吸停止前期，立即撥打 911 並視需要啟動急救復甦！"
         }
       ],
@@ -4218,9 +4212,7 @@
         },
         {
           "variant": "Impaired consciousness with icy limbs, profuse cold sweat, faint breathing and pulse",
-          "points_to": [
-            "pattern.yang_deficiency"
-          ],
+          "points_to": [],
           "distinguishing": "Classical Collapse pattern -> CALL 911 / EMS resuscitation immediately!"
         }
       ],
@@ -4403,9 +4395,7 @@
         },
         {
           "variant": "身目黃染伴皮膚劇烈搔癢、灰白陶土色大便、茶色尿",
-          "points_to": [
-            "pattern.blood_stasis"
-          ],
+          "points_to": [],
           "distinguishing": "膽汁鬱積或阻塞性黃疸（高度警覺總膽管結石、PBC 或胰膽腫瘤，須立即超音波／MRCP／ERCP！）"
         },
         {
@@ -4723,7 +4713,7 @@
           "points_to": [
             "pattern.blood_stasis"
           ],
-          "distinguishing": "Intestinal Blood Stasis — mandatory colonoscopy to rule out neoplasm or ischemic colitis"
+          "distinguishing": "Intestinal Blood Stasis — mandatory colonoscopy to rule out neoplasm or ischemic colitis; dark purple tongue"
         },
         {
           "variant": "Bright-red streaks on dry hard stools with straining and dry tongue",
@@ -5071,7 +5061,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "對稱量測肢體周徑、檢查局部（神經根／周邊神經壓迫，如大魚際萎縮提示重度腕隧道正中神經損傷、骨間肌萎縮提示尺神經／胸廓出口！）vs 廣泛對稱萎縮，並評估「肌束顫動（fasciculations）」、肌力、深腱反射（exam.deep_tendon_reflexes）與巴賓斯基徵象（exam.babinski_sign，上下運動神經元並存警示 ALS！）"
+          "why": "對稱量測肢體周徑、檢查局部（神經根／周邊神經壓迫，如大魚際萎縮提示重度腕隧道正中神經損傷、骨間肌萎縮提示尺神經／胸廓出口！）vs 廣泛對稱萎縮，並評估「肌束顫動（fasciculations）」、肌力、深腱反射與巴賓斯基徵象（Babinski 徵象，上下運動神經元並存警示 ALS！）"
         },
         {
           "dimension": "檢驗與檢查方向",
@@ -5125,7 +5115,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Measure symmetric limb circumferences; distinguish focal (thenar atrophy -> severe CTS; first dorsal interosseous -> ulnar/nTOS!) vs generalized wasting; check fasciculations, motor strength, DTRs (exam.deep_tendon_reflexes), and Babinski sign (exam.babinski_sign — mixed UMN+LMN suggests ALS!)"
+          "why": "Measure symmetric limb circumferences; distinguish focal (thenar atrophy -> severe CTS; first dorsal interosseous -> ulnar/nTOS!) vs generalized wasting; check fasciculations, motor strength, DTRs, and Babinski sign (Babinski sign — mixed UMN+LMN suggests ALS!)"
         },
         {
           "dimension": "Diagnostic workup",
@@ -5238,7 +5228,7 @@
           "points_to": [
             "pattern.spleen_qi_deficiency"
           ],
-          "distinguishing": "Spleen governs muscles — check nutrition, sarcopenia, malabsorption"
+          "distinguishing": "Spleen governs muscles — check nutrition, sarcopenia, malabsorption; greasy tongue coating"
         },
         {
           "variant": "Wasting with sinew stiffness/cramping, dry eyes, lumbar weakness, dry red tongue",
@@ -5836,7 +5826,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "優先以耳鏡排除耳垢栓塞、鼓膜穿孔或中耳積液，並執行音叉檢查 exam.weber_rinne 與 exam.cn8_vestibulocochlear 初步區分「傳導性」vs「感音神經性」聽力損失！突發單側感音神經性耳聾（<=72 小時）為耳鼻喉急症（黃金類固醇搶救窗！）"
+          "why": "優先以耳鏡排除耳垢栓塞、鼓膜穿孔或中耳積液，並執行音叉檢查 Weber 與 Rinne 音叉檢查 與 前庭耳蝸神經（第八對腦神經）檢查 初步區分「傳導性」vs「感音神經性」聽力損失！突發單側感音神經性耳聾（<=72 小時）為耳鼻喉急症（黃金類固醇搶救窗！）"
         },
         {
           "dimension": "檢驗與用藥核對",
@@ -5890,7 +5880,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Perform otoscopy (rule out cerumen impaction, perforation, effusion) and Weber/Rinne tuning-fork exam (exam.weber_rinne + exam.cn8_vestibulocochlear) to separate conductive vs sensorineural loss! Sudden unilateral SNHL (<=72h) is an ENT urgency (early corticosteroid salvage window!)"
+          "why": "Perform otoscopy (rule out cerumen impaction, perforation, effusion) and Weber/Rinne tuning-fork exam (Weber and Rinne tuning fork tests + CN VIII (vestibulocochlear nerve) exam) to separate conductive vs sensorineural loss! Sudden unilateral SNHL (<=72h) is an ENT urgency (early corticosteroid salvage window!)"
         },
         {
           "dimension": "Workup & medication review",
@@ -6101,7 +6091,7 @@
         },
         {
           "dimension": "理學檢查方向",
-          "why": "執行三叉神經感覺與咬肌檢查（exam.cn5_trigeminal）、顳顎關節觸診與張口軌跡、鼻竇壓痛叩診、口腔牙齒評估，以及「50 歲以上太陽穴動脈壓痛／視力篩檢（排除巨細胞動脈炎 GCA！）」與額眼周／鼻尖皮疹（帶狀皰疹！）"
+          "why": "執行三叉神經感覺與咬肌檢查、顳顎關節觸診與張口軌跡、鼻竇壓痛叩診、口腔牙齒評估，以及「50 歲以上太陽穴動脈壓痛／視力篩檢（排除巨細胞動脈炎 GCA！）」與額眼周／鼻尖皮疹（帶狀皰疹！）"
         },
         {
           "dimension": "檢驗與檢查方向",
@@ -6163,7 +6153,7 @@
         },
         {
           "dimension": "Physical exam focus",
-          "why": "Perform trigeminal sensory/motor exam (exam.cn5_trigeminal), TMJ palpation/tracking, sinus percussion, dental inspection, temporal artery tenderness & visual check if age >50 (Giant Cell Arteritis!), and forehead/nasal-tip skin check (herpes zoster!)"
+          "why": "Perform trigeminal sensory/motor exam, TMJ palpation/tracking, sinus percussion, dental inspection, temporal artery tenderness & visual check if age >50 (Giant Cell Arteritis!), and forehead/nasal-tip skin check (herpes zoster!)"
         },
         {
           "dimension": "Diagnostic workup",
@@ -6261,7 +6251,7 @@
           "points_to": [
             "pattern.wind_cold"
           ],
-          "distinguishing": "Wind-Cold invading facial channels (classic trigeminal-type trigger sensitivity)"
+          "distinguishing": "Wind-Cold invading facial channels (classic trigeminal-type trigger sensitivity); thin white tongue coating, tight pulse"
         },
         {
           "variant": "Burning throbbing facial pain with swollen gums, halitosis, thirst, yellow coating",
@@ -6282,7 +6272,7 @@
           "points_to": [
             "pattern.liver_qi_stagnation"
           ],
-          "distinguishing": "Liver Qi stagnation tightening sinews (commonly parallels TMD/bruxism)"
+          "distinguishing": "Liver Qi stagnation tightening sinews (commonly parallels TMD/bruxism); wiry pulse"
         }
       ],
       "sources": [
