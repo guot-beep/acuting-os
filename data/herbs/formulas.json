@@ -143470,6 +143470,238 @@
           "curriculum/herbs/CHM_Formulation_2_course_package_extracted.md#p4"
         ]
       }
+    },
+    {
+      "id": "formula.juan_bi_tang",
+      "name_zh": "蠲痹湯",
+      "name_en": "Remove Painful Obstruction Decoction",
+      "pinyin": "Juan Bi Tang",
+      "review_status": "draft",
+      "category": "祛濕劑 / Dispel Dampness",
+      "category_zh": "祛濕劑",
+      "category_en": "Dispel Dampness",
+      "public_safe": false,
+      "on_board_list": true,
+      "board_name_en": "Remove Painful Obstructions from Awakening of the Mind in Medical Studies",
+      "exam_importance": "★ NCBAHM 2026 CH 考綱 Appendix C 官方應試方劑 —— Domain I.B（方劑，11%：組成／君臣佐使／功效主治／配伍／八法／替代）、Domain II（安全，24%：禁忌與毒性）、Domain III.A（開方，22%）",
+      "exam_star": 1,
+      "source_classic": "《醫學心悟》",
+      "composition": [
+        {
+          "herb_id": "herb.qiang_huo",
+          "herb_zh": "羌活",
+          "name_zh": "羌活",
+          "herb_en": "Notopterygium root",
+          "name_en": "Notopterygium root",
+          "pinyin": "Qiang Huo",
+          "dose_g": "3-10g",
+          "pharmaceutical_latin": "Rx. et Rz. Notopterygii",
+          "decoction_reference_g": "3-10g"
+        },
+        {
+          "herb_id": "herb.du_huo",
+          "herb_zh": "獨活",
+          "name_zh": "獨活",
+          "herb_en": "Angelica Pubescens",
+          "name_en": "Angelica Pubescens",
+          "pinyin": "Du Huo",
+          "dose_g": "3-10g",
+          "pharmaceutical_latin": "Rx. Angelicae Pubescentis",
+          "decoction_reference_g": "3-10g"
+        },
+        {
+          "herb_id": "herb.qin_jiao",
+          "herb_zh": "秦艽",
+          "name_zh": "秦艽",
+          "herb_en": "Gentiana Macrophylla Root",
+          "name_en": "Gentiana Macrophylla Root",
+          "pinyin": "Qin Jiao",
+          "dose_g": "3-10g",
+          "pharmaceutical_latin": "Rx. Gentianae Macrophyllae",
+          "decoction_reference_g": "3-10g"
+        },
+        {
+          "herb_id": "herb.sang_zhi",
+          "herb_zh": "桑枝",
+          "name_zh": "桑枝",
+          "herb_en": "Mulberry Twig",
+          "name_en": "Mulberry Twig",
+          "pinyin": "Sang Zhi",
+          "dose_g": "9-30g",
+          "pharmaceutical_latin": "Ram. Mori",
+          "decoction_reference_g": "9-30g"
+        },
+        {
+          "herb_id": "herb.hai_feng_teng",
+          "herb_zh": "海風藤",
+          "name_zh": "海風藤",
+          "herb_en": "Kadsura Pepper Stem",
+          "name_en": "Kadsura Pepper Stem",
+          "pinyin": "Hai Feng Teng",
+          "dose_g": "9-30g",
+          "pharmaceutical_latin": "Caulis Piperis Kadsurae",
+          "decoction_reference_g": "9-30g"
+        },
+        {
+          "herb_id": "herb.dang_gui",
+          "herb_zh": "當歸",
+          "name_zh": "當歸",
+          "herb_en": "Chinese Angelica Root",
+          "name_en": "Chinese Angelica Root",
+          "pinyin": "Dang Gui",
+          "dose_g": "6-10g",
+          "pharmaceutical_latin": "Rx. Angelicae Sinensis",
+          "decoction_reference_g": "6-10g"
+        },
+        {
+          "herb_id": "herb.chuan_xiong",
+          "herb_zh": "川芎",
+          "name_zh": "川芎",
+          "herb_en": "Sichuan Lovage Rhizome",
+          "name_en": "Sichuan Lovage Rhizome",
+          "pinyin": "Chuan Xiong",
+          "dose_g": "2-10g",
+          "pharmaceutical_latin": "Rz. Chuanxiong",
+          "decoction_reference_g": "2-10g"
+        },
+        {
+          "herb_id": "herb.ru_xiang",
+          "herb_zh": "乳香",
+          "name_zh": "乳香",
+          "herb_en": "Frankincense",
+          "name_en": "Frankincense",
+          "pinyin": "Ru Xiang",
+          "dose_g": "2.5-7.5g",
+          "pharmaceutical_latin": "Olibanum",
+          "decoction_reference_g": "2.5-7.5g"
+        },
+        {
+          "herb_id": "herb.mu_xiang",
+          "herb_zh": "木香",
+          "name_zh": "木香",
+          "herb_en": "Aucklandia Root",
+          "name_en": "Aucklandia Root",
+          "pinyin": "Mu Xiang",
+          "dose_g": "2.5-10g",
+          "pharmaceutical_latin": "Rx. Aucklandiae",
+          "decoction_reference_g": "2.5-10g"
+        },
+        {
+          "herb_id": "herb.gui_zhi",
+          "herb_zh": "桂枝",
+          "name_zh": "桂枝",
+          "herb_en": "Cinnamon Twig",
+          "name_en": "Cinnamon Twig",
+          "pinyin": "Gui Zhi",
+          "dose_g": "1.5-10g",
+          "pharmaceutical_latin": "Ram. Cinnamomi",
+          "decoction_reference_g": "1.5-10g"
+        },
+        {
+          "herb_id": "herb.rou_gui",
+          "herb_zh": "(肉桂)",
+          "name_zh": "(肉桂)",
+          "herb_en": "Cinnamon Bark",
+          "name_en": "Cinnamon Bark",
+          "pinyin": "Rou Gui",
+          "dose_g": "3g",
+          "is_alternate": true,
+          "in_formula_zh": "替代藥材:重症以肉桂代桂枝。",
+          "in_formula_en": "Alternate: substitutes for Gui Zhi in severe cases.",
+          "pharmaceutical_latin": "Cx. Cinnamomi",
+          "decoction_reference_g": "3g"
+        },
+        {
+          "herb_id": "herb.zhi_gan_cao",
+          "herb_zh": "炙甘草",
+          "name_zh": "炙甘草",
+          "herb_en": "Honey-fried Licorice Root",
+          "name_en": "Honey-fried Licorice Root",
+          "pinyin": "Zhi Gan Cao",
+          "dose_g": "1.5-4.5g",
+          "pharmaceutical_latin": "Rx. Glycyrrhizae Preparata",
+          "decoction_reference_g": "1.5-4.5g"
+        }
+      ],
+      "actions_en": [
+        "Removes Wind-Dampness",
+        "Disperses Cold",
+        "Eliminates painful obstruction",
+        "Circulates Qi and Blood",
+        "Relieves pain"
+      ],
+      "actions_zh": [
+        "祛風除濕",
+        "散寒",
+        "蠲痹",
+        "行氣活血",
+        "止痛"
+      ],
+      "pattern_indications_en": [
+        "Wind-Cold-Damp Bi",
+        "Muscular atrophy from Qi and Blood stagnation"
+      ],
+      "pattern_indications_zh": [
+        "風寒濕痹",
+        "氣血瘀滯所致肌肉萎縮"
+      ],
+      "tongue_en": "Slightly purple body or purple spots; thick white coating.",
+      "tongue_zh": "舌質略紫或有紫斑，苔厚白。",
+      "pulse_en": "Slippery; or slightly floating or slightly rough; or slow and soft; or wiry and tight; or floating and wiry.",
+      "pulse_zh": "滑；或略浮、略澀；或遲緩；或弦緊；或浮弦。",
+      "contraindications_en": [
+        "Contraindicated for those with Damp-Heat in the channels."
+      ],
+      "contraindications_zh": [
+        "經絡有濕熱者禁用。"
+      ],
+      "safety_source_url": "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html",
+      "curation_note": "2026-12-16 補建(NCBAHM 2026 CH Appendix C 有、repo 原本沒有)。**同名異方**:考綱英文名指《醫學心悟》蠲痹湯(本卡,羌活、獨活、秦艽、桑枝、海風藤等 11 味);課件 CHM Formulation 2(教材 p.756)教的是另一首七味蠲痹湯(羌活、薑黃、當歸、黃耆、白芍、防風、炙甘草,上半身痛兼氣血虛),CloudTCM 304 與臺灣中藥典第 55 方也是那一版(《楊氏家藏方》系),不可混用。組成與劑量範圍、舌脈、禁忌取自 American Dragon Juan Bi Tang 頁;該頁功效與證型和 repo 內 AD 181 考綱方檔第 069 條一致。來源沒有君臣佐使,不自行標註。 功效中文(actions_zh)譯自同一來源(見 actions_en 的出處);刻意不標 field_sources.actions_zh,因為那是「已照模板整理完」的標記(validate-formula-standard 據此要求君臣佐使),本卡缺君臣、還不夠格。找到君臣來源後補 role 並把這個出處加回。上線依據:Ting 2026-12-22「先上」。",
+      "field_sources": {
+        "on_board_list": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "exam_importance": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "board_name_en": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）"
+        ],
+        "source_classic": [
+          "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf（Appendix C 官方應試方劑表）(英文名 …from Awakening of the Mind in Medical Studies = 《醫學心悟》)"
+        ],
+        "composition": [
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ],
+        "actions_en": [
+          "curriculum/formulas/NCBAHM_2026_AD_181_Formulas_Name_Actions_Syndromes.md#069 Juan Bi Tang",
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ],
+        "pattern_indications_en": [
+          "curriculum/formulas/NCBAHM_2026_AD_181_Formulas_Name_Actions_Syndromes.md#069 Juan Bi Tang"
+        ],
+        "pattern_indications_zh": [
+          "curriculum/formulas/NCBAHM_2026_AD_181_Formulas_Name_Actions_Syndromes.md#069 Juan Bi Tang"
+        ],
+        "tongue_en": [
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ],
+        "tongue_zh": [
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ],
+        "pulse_en": [
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ],
+        "pulse_zh": [
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ],
+        "contraindications_en": [
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ],
+        "contraindications_zh": [
+          "https://www.americandragon.com/Herb%20Formulas%20copy/JuanBiTang.html"
+        ]
+      }
     }
   ]
 }

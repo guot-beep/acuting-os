@@ -12,7 +12,7 @@ async page=>{
       for(const language of ["bilingual","english"]){
         await p.evaluate(lang=>document.getElementById(lang==="english"?"modeEnglishBtn":"modeBilingualBtn").click(),language);
         if(await host.locator(".study-preview-nav section").count()!==4)throw Error("Study groups");
-        for(const [kind,ratio,count] of [["herb","304/304",305],["formula","180/181",180]]){
+        for(const [kind,ratio,count] of [["herb","304/304",305],["formula","181/181",181]]){
           const button=host.locator('[data-go="'+kind+'"]');
           const label=await button.innerText();
           if(!label.includes(ratio)||!label.includes(String(count)))throw Error("CH entries "+label);
@@ -36,7 +36,7 @@ async page=>{
         counts.push({width,language,shoulder:n,exams:50});
       }
     }
-    for(const [kind,n] of [["herb",305],["formula",180]]){
+    for(const [kind,n] of [["herb",305],["formula",181]]){
       await host.locator('[data-go="'+kind+'"]').click();
       await p.waitForFunction(k=>document.body.dataset.activeWs===k,kind);
       const cards=p.locator("#"+kind+"Grid article");

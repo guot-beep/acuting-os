@@ -5255,7 +5255,7 @@ function examPearlSection(point) {
   const star = Number(point.exam_star || point.examStar) || 0;
   const en = contentMode === "english";
   const heading = en ? "Exam Pearl" : "考試重點";
-  const pearl = en ? (pearlEn || pearlZh) : pearlZh;
+  const pearl = withholdDepth(point, en ? (pearlEn || pearlZh) : pearlZh);
   const scope = en ? (scopeEn || scopeZh) : scopeZh;
   return `<section class="point-exam-pearl${star >= 2 ? " is-high" : ""}">
     <h3>${star ? (star >= 2 ? "★★ " : "★ ") : "💡 "}${escapeHtml(heading)}</h3>
@@ -5804,7 +5804,8 @@ function shortTechnique(point) {
   if (depth) return depth;
   const match = text.match(/(?:平刺|直刺|斜刺|oblique|transverse|perpendicular)[^。\n；;]*/i);
   if (match) return match[0];
-  return contentMode === "english" ? "Perpendicular / Oblique needling 0.2-0.5 cun" : "直刺或斜刺 0.2～0.5 寸";
+  // 修 bug(2026-12-22):原本這裡寫死「直刺或斜刺 0.2～0.5 寸」,22 個頭皮穴因此印出沒有來源的角度與深度。沒有就說沒有。
+  return contentMode === "english" ? "Not stated in source — verify before needling" : "來源未載明針法，請查證";
 }
 
 function inferMoxaText(point) {
@@ -6055,7 +6056,7 @@ function combinePointsSection(point) {
   // directly instead of running it through the 中文 card parser below, which
   // expects 一、二、三 / colon patterns that don't apply to English prose.
   if (contentMode === "english" && point.combinePointsEn) {
-    const paragraphs = String(point.combinePointsEn).split(/\n{2,}/).filter(Boolean)
+    const paragraphs = withholdDepth(point, point.combinePointsEn).split(/\n{2,}/).filter(Boolean)
       .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br>")}</p>`).join("");
     return studySection(title, paragraphs, "link");
   }
@@ -6066,7 +6067,7 @@ function combinePointsSection(point) {
   // 2. If no pre-structured cards, parse raw combination text dynamically into card grid framework
   if (!cards || cards.length === 0) {
     const rawText = point.combinePointsZh || (point.combinationsZh ? point.combinationsZh.join("\n") : "") || point.applications_zh || "";
-    cards = parseAnyCombinationTextToCards(rawText);
+    cards = parseAnyCombinationTextToCards(withholdDepth(point, rawText));
   }
 
   let cardsHtml = "";
@@ -6143,6 +6144,21 @@ function needlingDepthConflict(point) {
   if (zhForbidsPerp && /perpendicular/i.test(enInstruction)) return mark("angle");
   if (Number.isFinite(zhMax) && Number.isFinite(enMax) && enMax > zhMax + 0.05) return mark("depth");
   return null;
+}
+
+// 修 bug(2026-12-22,SOL C0):內文與頂端已 fail-closed,但考試重點、配穴、研究段的散文裡還寫著同一個被攔的深度
+// (期門考點「斜刺0.5-0.8寸」)。硬衝突時把「講針刺的句子」裡的深度數字換成標記,其餘文字照印。
+// 不碰「旁開1.5寸」這類定位數字:只換同一句裡在刺/針/insert 之後出現的數字。
+function withholdDepth(point, text) {
+  const conflict = needlingDepthConflict(point);
+  const raw = String(text || "");
+  if (!raw || !conflict || conflict.endsWith("-soft")) return raw;
+  const mark = contentMode === "english" ? "[depth withheld — source conflict]" : "［深度來源衝突，不顯示］";
+  const depth = /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/gi;
+  return raw.split(/([。；;\n]|\.(?=\s|$))/).map((part) => {
+    const at = part.search(/刺|進針|insert|needl|perpendicular|oblique|transverse/i);
+    return at < 0 ? part : part.slice(0, at) + part.slice(at).replace(depth, mark);
+  }).join("");
 }
 
 function needlingArticle(point) {
@@ -6224,6 +6240,10 @@ function needlingArticle(point) {
 }
 
 function evidenceText(point) {
+  return withholdDepth(point, evidenceTextRaw(point));
+}
+
+function evidenceTextRaw(point) {
   // Anatomy has its own display in pointLocationArticle (right after
   // Location, where Ting asked for it) — it used to also print here under
   // 現代研究/臨床提醒, so every point showed its anatomy twice. This section is
