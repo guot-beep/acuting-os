@@ -168,8 +168,9 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 | SOL Q3 | 藥名詞彙。`data/pharmacology/drugs.json` 有 10 種抗凝血/抗血小板藥,引擎認得英文名 8/10(缺 enoxaparin、prasugrel)、**中文名 0/10**、商品名 4/9(缺 Jantoven、Lovenox、Pradaxa、Effient、Brilinta)。庫裡沒有、也不認得的:edoxaban、可邁丁、保栓通、blood thinner、薄血藥 | **已裁**:准擴充,見 Rev 2 |
 | SOL Q4 | 用藥帳有 warfarin(current/prn),抗凝血提醒不會出現;引擎只讀安全旗標欄。要接的話可用藥物庫的 `drugclass_id` 判斷 | **已裁**:P0,見 Rev 2 |
 | Ting | 沒有用藥列時,勾選的「中藥注意事項」不會印給病人 | **待裁**;Rev 2 只加提示,沒改列印 |
-| Ting | 「要確認」的抗凝血寫法(例如 not taking warfarin as prescribed),病人紙本那段要不要預設勾選 | **待裁**;Rev 2 維持勾選,醫師可取消 |
+| Ting | 「要確認」的抗凝血寫法(例如 not taking warfarin as prescribed),病人紙本那段要不要預設勾選 | **已裁定:維持預設勾選**,醫師可取消(2026-12-23);Rev 2 已是這樣 |
 | Ting | 診前單要不要改用同一份藥名對照;命令列產生器要不要照「預設不勾」 | **待裁**;沒改 |
+| Ting | 病人只有西藥時,「請依本次提供的方式使用中藥或營養品」仍預設勾選,要不要改 | **待裁**;沒改 |
 
 ## 剩餘風險
 
