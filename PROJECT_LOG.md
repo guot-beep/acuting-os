@@ -10,6 +10,26 @@
 - 結論:PR #140 現 HEAD NO-GO;C5 `ca5e18fc` + main `44c442cf` CONDITIONAL GO。衝突只有日誌。
 - 重現:`node scripts/uat-release-readiness.js <工作樹>`「PASS 36 · FAIL 1 · INFO 3」;`compare-card-text.js` 雙語模式不見 0。
 - 全文:[RELEASE_READINESS_C10_2026-12-23](docs/RELEASE_READINESS_C10_2026-12-23.md)。
+# 2026-12-23 — CV14 針法矛盾也改為不顯示(Claude;Ting「CV14 也改，直接上線」)
+
+- 只改顯示,穴位資料 0 筆變動。危險句寫 shallow oblique insertion directed inferiorly **only**,針法寫直刺 0.3～0.8 寸,改印「來源衝突」。不顯示針法的穴 23 → 24。
+- 規則:危險句只准斜刺/橫刺,就是不准直刺;只限深淺、或有條件准直刺的不算。28 個有危險句的穴裡,現在 0 個還印著相反的直刺指示。
+- 考點句「直刺或向下斜刺［深度不顯示］」只留斜刺(CV14、BL10);研究描述的原話不改寫(ST12)。提示句改寫成「本卡自己的安全警告禁止或限制直刺」,原句「禁忌欄寫嚴禁直刺」對 CV14(只准斜刺)與 ST12(嚴禁直刺「過深」)都不準。
+- **待 SOL 裁**:課件 AP Point Book p.332(CV14)、p.343(GV1)都寫直刺,跟危險句相反。兩穴的說法並列在 `data/audits/point_depth_dossier.json`。
+- **沒動、待 Ting 決定**:開真畫面掃 24 個被擋的穴,中文模式的【安全提醒】沒有經過守門,ST12(「宜直刺 0.3-0.5 寸」「嚴格控制在 0.3–0.5 吋」)與 SP21(「僅可斜刺 0.3–0.5 吋」)仍印深度;英文模式 0 穴。ST12 的刺法另在 SOL 的 S1。
+- 測試:`node scripts/test-point-danger-render.js`、`node scripts/test-withheld-depth.js`(各加 4 條,含負控)。
+
+# 2026-12-23 — 更正:C7 診後摘要落地後的通過數是 77,不是 78(Claude)
+
+- 今天「診後摘要安全旗標與病人輸出閘門:C7 單獨落地」那筆寫「整體通過 73 → 78」。78 是連同沒有落地的契約分支 `c7-r4-integrity` 一起量的;只算已落地的 main `44c442cf`,實測 **77/181**。「該提醒卻安靜」5 → 38 不變。
+- 重現:在分支 `claude/c8-clinical-safety-engine-20261223` 跑 `node scripts/test-c8-clinical-safety.js`(不帶參數)。只改本檔。
+
+# 2026-12-23 — D40 第二期:BIO 附錄別名補對(Claude)
+
+- 分支 claude/d40-phase2。只改 `scripts/lib/ncbahm-outline-lists.js` 別名表(+23 條，每條附理由)與產生檔;卡片資料 0 筆變動。
+- BIO Appendix A 標題 55 → 68/118、例子 72 → 83/110;考綱標記 656 → 698 條，舊標記 0 條遺失。量測:`node scripts/build-board-tags.js`。
+- 範圍不確定的不對(tachycardia、strep、Foodborne illness、STI);沒標記 ≠ 不考。
+- 剩下的是缺卡:BIO A 約 7 個標題 + 10 餘個例子、BIO C 17 種補充品、ACPL 肩前。
 
 # 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
 
