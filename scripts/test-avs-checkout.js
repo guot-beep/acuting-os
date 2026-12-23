@@ -641,5 +641,11 @@ console.log("C7 — 病人輸出:一般英文字當前綴的內部 id 也擋");
   for (const x of ["Press the point. Then rest.", "<p>Press the point.</p><p>Then rest</p>", "In any case.<br>2 days later", "Take the herb.</li><li>Drink water", "請按壓穴位。", "special note.\nCall us"]) assert(AVS.findBannedTokens(x).length === 0, `不誤擋:${x}`);
 }
 
+{
+  const d = draftFor(makeCase({ agentExposures: [{ agentId: "x", nameText: "虛構藥", doseText: "1", status: "current" }] }), makeNote({ modalitiesPerformed: ["modality.acupuncture"] }));
+  const fin = AVS.finalizeSnapshot([d], d.id, "2026-12-23T00:00:00Z")[0], before = JSON.stringify(fin);
+  d.medicationInstructionsSnapshot[0].name = "改掉"; assert(JSON.stringify(fin) === before, "定稿後改草稿物件,定稿的用藥表不跟著變");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
