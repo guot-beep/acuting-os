@@ -11,6 +11,7 @@
   const label = (en, zh) => `<span class="cb-en" lang="en">${esc(en)}</span><span class="cb-zh" lang="zh-Hant">${esc(zh)}</span>`;
   const languageKey = "acuting-clinical-label-language";
   function labelMode() {
+    if (root.document?.body?.dataset?.contentMode === "english") return "en";
     try {
       const value = root.localStorage.getItem(languageKey);
       return value === "en" || value === "zh" ? value : "both";

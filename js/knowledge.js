@@ -81,10 +81,19 @@
   function modeText(bilingual, english) {
     return isEnglishMode() ? english : bilingual;
   }
+  // Keep source text verbatim. Never infer a translation or pair independent lists.
+  function originalText(value) {
+    return isEnglishMode() && /[\u3400-\u9fff]/.test(value) ? "Original text: Chinese · " + value : value;
+  }
+  function categoryText(value) {
+    if (!isEnglishMode()) return value;
+    const parts = value.split(" / ");
+    return /[\u3400-\u9fff]/.test(parts[0]) && /^[a-z]/i.test(parts[1] || "") ? parts.slice(1).join(" / ") : originalText(value);
+  }
   function displayLabel(zh, en, fallback = "") {
     const cleanZh = String(zh || "").trim();
     const cleanEn = String(en || "").trim();
-    if (isEnglishMode()) return cleanEn || cleanZh || fallback;
+    if (isEnglishMode()) return cleanEn || originalText(cleanZh || fallback);
     return cleanZh && cleanEn ? `${cleanZh} \u00B7 ${cleanEn}` : (cleanZh || cleanEn || fallback);
   }
   function applyKnowledgeModeText() {
@@ -366,8 +375,8 @@
     const list = (ids || []).filter(Boolean);
     if (!list.length) return "";
     return list.map((id) => SYMPTOM_IDS.has(id)
-      ? `<span class="k-entity-chip"><small>症狀</small>${esc(entityLabel(id))}</span>`
-      : `<span class="k-entity-chip is-unresolved" title="${esc(id)} — 尚無症狀卡 / no symptom card yet"><small>症狀</small>${esc(entityLabel(id))} ⚠</span>`
+      ? `<span class="k-entity-chip"><small>${modeText("症狀", "Symptom")}</small>${esc(entityLabel(id))}</span>`
+      : `<span class="k-entity-chip is-unresolved" title="${esc(id)} — ${modeText("尚無症狀卡 / no symptom card yet","No symptom card yet")}"><small>${modeText("症狀", "Symptom")}</small>${esc(entityLabel(id))} ⚠</span>`
     ).join("");
   }
 
@@ -724,6 +733,13 @@
   function detailPairedList(zh, en, emptyText = "待補 / Content pending source review") {
     const z = cleanList(zh), e = cleanList(en);
     if (!z.length && !e.length) return `<p class="k-detail-empty">${esc(emptyText)}</p>`;
+    if (isEnglishMode()) {
+      const english = e.length ? detailList(e, emptyText) : "";
+      // Mismatched source lists can include additional contraindications.
+      const source = z.length && z.length !== e.length
+        ? '<strong class="kv-gap">Original text: Chinese</strong>' + detailList(z, emptyText) : "";
+      return english + source;
+    }
     if (z.length && e.length && z.length === e.length) {
       return `<ol class="k-paired-list">${z.map((v, i) => {
         const zhStr = (v || "").trim();
@@ -767,7 +783,7 @@
 
   function detailSection(titleZh, titleEn, content) {
     if (isPlaceholderOnly(content)) return "";
-    return `<section class="k-detail-section"><h3>${esc(titleZh)} <small>${esc(titleEn)}</small></h3>${content}</section>`;
+    return `<section class="k-detail-section"><h3>${esc(displayLabel(titleZh, titleEn))}</h3>${content}</section>`;
   }
 
   /* 目標存不存在必須在這裡檢查，不能等使用者點下去。
@@ -1878,7 +1894,7 @@
     const cautionsHasContent = cautionsZh.length || cautionsEn.length;
     const contraHtml = (contraHasContent || cautionsHasContent)
       ? `${contraHasContent ? `${cautionsHasContent ? `<h4 class="k-subhead">禁忌 Contraindications</h4>` : ""}${detailPairedList(contraindicationsZh, contraindicationsEn)}` : ""}` +
-        `${cautionsHasContent ? `<h4 class="k-subhead">注意事項 Cautions</h4>${detailPairedList(cautionsZh, cautionsEn)}` : ""}`
+        `${cautionsHasContent ? `<h4 class="k-subhead">${modeText("注意事項 Cautions","Cautions")}</h4>${detailPairedList(cautionsZh, cautionsEn)}` : ""}`
       : detailList(safetyList(safety));
 
     return [
@@ -2655,7 +2671,7 @@
       const renderEnhanced = (list) => list.map((f) => {
         const contentReady = hasContent(f);
         const meta = [
-          categoryLabel(f),
+          categoryText(categoryLabel(f)),
           f.tier ? `tier: ${f.tier}` : "",
           /* raw snake_case 不上畫面(§LABEL RESOLVERS):列表卡也要走 resolver,
              detail 頁本來就解析,漏的是這裡。 */
@@ -2667,7 +2683,7 @@
           return `
             <article class="k-row k-formula-skeleton" data-record-id="${esc(f.id)}">
               <div>
-                <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+                <strong>${isEnglishMode() ? esc(f.pinyin || f.name_en || originalText(f.name_zh)) : `${esc(f.name_zh)} <small>${esc(f.pinyin)}</small>`}</strong>
                 <p class="k-en">${esc(f.name_en)}</p>
                 <p class="k-meta">${boardMark("formula", f.id)}${esc(meta)} · draft content pending</p>
               </div>
@@ -2681,7 +2697,7 @@
         return `
           <article class="k-card" data-record-id="${esc(f.id)}">
             <header>
-              <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+              <strong>${isEnglishMode() ? esc(f.pinyin || f.name_en || originalText(f.name_zh)) : `${esc(f.name_zh)} <small>${esc(f.pinyin)}</small>`}</strong>
               ${statusPill(f.review_status)}
             </header>
             <p class="k-en">${esc(f.name_en)}</p>
@@ -2787,7 +2803,7 @@
     const render = (list) => list.map((f) => `
       <article class="k-card">
         <header>
-          <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+          <strong>${isEnglishMode() ? esc(f.pinyin || f.name_en || originalText(f.name_zh)) : `${esc(f.name_zh)} <small>${esc(f.pinyin)}</small>`}</strong>
           ${statusPill(f.review_status)}
         </header>
         <p class="k-en">${esc(f.name_en)}</p>
@@ -2832,12 +2848,12 @@
       return `
         <article class="k-card k-herb-card" data-record-id="${esc(h.id)}">
           <header>
-            <strong>${esc(h.name_zh)} <small>${esc(h.pinyin)}</small></strong>
+            <strong>${isEnglishMode() ? esc(h.pinyin || h.name_en || originalText(h.name_zh)) : `${esc(h.name_zh)} <small>${esc(h.pinyin)}</small>`}</strong>
             ${statusPill(h.review_status)}
           </header>
           <p class="k-en">${esc(h.name_en)}</p>
-          <p class="k-meta">${boardMark("herb", h.id)}${esc(herbCategory(h))}</p>
-          <p class="k-meta">${esc(herbChannelsZh(h).join(" / "))}</p>
+          <p class="k-meta">${boardMark("herb", h.id)}${esc(categoryText(herbCategory(h)))}</p>
+          <p class="k-meta">${esc(originalText(herbChannelsZh(h).join(" / ")))}</p>
           <p class="k-tags">${modernInlineChips(modernTags, 5)}${exteriorChips}</p>
           ${formulaLinks.length ? `<p class="k-meta">${esc(modeText("相關方劑：", "Related formulas:"))} ${formulaChips(formulaLinks)}</p>` : ""}
           ${safetyFlags.length ? `<p class="k-flags">${esc(modeText("審核：", "Review:"))} ${safetyFlags.map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}
@@ -3114,11 +3130,11 @@
       // usableText 而不是 trim 真值:格子裡若放的是「（待補）」這種佔位字,
       // 它不是內容,不該擋掉下面的自動彙整、也不該印出來。
       const owned = usableText(((record.cells || {})[compareId] || {})[dimension]);
-      if (owned) return esc(owned);
+      if (owned) return esc(originalText(owned));
       const auto = usableText(autoCell(record, compareId, dimension));
       const diff = dimension === "辨證要點" ? cardDifferentiators(record, compareId) : "";
       if (auto || diff) {
-        const body = [auto, diff].filter(Boolean).map((t) => esc(t)).join("<br>");
+        const body = [auto, diff].filter(Boolean).map((t) => esc(originalText(t))).join("<br>");
         return '<span class="k-cell-auto" title="卡片引用:自動彙整自本卡欄位,非鑑別點">' + body + "</span>";
       }
       /* 這裡原本印「待 Ting 填寫」——把內部工作分派印給讀卡的人看,而且是寫死在
@@ -3137,7 +3153,7 @@
       return `
         <article class="k-card k-comparison-card" data-record-id="${esc(record.id)}">
           <header>
-            <strong>${esc(record.title_zh || record.id)} <small>${esc(record.title_en || "")}</small></strong>
+            <strong>${esc(displayLabel(record.title_zh, record.title_en, record.id))}</strong>
             ${statusPill(record.review_status || record.status)}
           </header>
           <small class="kv-caption">${esc(record.id)} · ${esc(record.authored_by || "owner")}</small>
@@ -3156,14 +3172,14 @@
               <tbody>
                 ${dimensions.map((dimension) => `
                   <tr>
-                    <th>${esc(dimension)}</th>
+                    <th>${esc(originalText(dimension))}</th>
                     ${compares.map((id) => `<td>${cellText(record, id, dimension)}</td>`).join("")}
                   </tr>`).join("")}
               </tbody>
             </table>
           </div>
-          <p class="k-meta k-auto-legend">淡色格=卡片引用(自動彙整自各方劑/證型本卡,非鑑別點);鑑別點僅 Ting 填寫(模板 §0)</p>
-          ${record.notes_zh ? `<p class="k-meta">${esc(record.notes_zh)}</p>` : ""}
+          <p class="k-meta k-auto-legend">${modeText("淡色格=卡片引用(自動彙整自各方劑/證型本卡,非鑑別點);鑑別點僅 Ting 填寫(模板 §0)", "Shaded cells quote source cards. Only Ting supplies distinguishing features.")}</p>
+          ${record.notes_zh ? `<p class="k-meta">${esc(displayLabel(record.notes_zh,record.notes_en))}</p>` : ""}
         </article>`;
     }).join("");
 

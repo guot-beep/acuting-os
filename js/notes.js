@@ -632,6 +632,7 @@
   }
 
   function bindTransfer() {
+    document.addEventListener("acuting:content-mode", renderNotesTransfer);
     document.addEventListener("click", (event) => {
       if (!event.target.closest || !event.target.closest("[data-notes-export]")) return;
       showTransferStatus(runExport());
