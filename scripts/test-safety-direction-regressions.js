@@ -159,5 +159,21 @@ for (const id of Object.keys(RULES)) {
     if (RULES[id](r).length <= bad.length) { fail++; console.error(`FAIL ${id} 破壞測試 #${i + 1} 沒被抓到`); }
   });
 }
+// ---- 顯示端:真的跑 app.js 的兩個函式。來源衝突的穴位,頂端那一格不准印出進針數字 ----
+const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8").replace(/\r\n/g, "\n");
+const grab = (name) => { const m = app.match(new RegExp(`\\nfunction ${name}\\(point\\) \\{[\\s\\S]*?\\n\\}\\n`)); if (!m) throw new Error(`app.js 找不到 ${name}`); return m[0]; };
+const tile = (src, mode) => new Function("contentMode", "formatTechniqueNotes", src + "; return { shortTechnique, needlingDepthConflict };")(mode, () => "");
+const src = grab("shortTechnique") + grab("needlingDepthConflict");
+const view = (p) => ({ acumethodZh: p.acumethod_zh, acumethodEn: p.acumethod_en, cautions: p.cautions, techniqueNotes: p.needling || "", needling: p.needling });
+const bothBad = { acumethod_zh: "直刺0.3～0.5寸", acumethod_en: "Oblique 0.5 cun. CAUTION: pneumothorax", cautions: "嚴禁直刺深刺以免氣胸。" };
+const okPoint = { acumethod_zh: "斜刺 0.3～0.5 寸。", acumethod_en: "Oblique 0.3–0.5 cun.", cautions: "" };
+for (const mode of ["bilingual", "english"]) {
+  const f = tile(src, mode);
+  checks += 2;
+  if (/\d/.test(f.shortTechnique(view(bothBad)))) { fail++; console.error(`FAIL 頂端格(${mode}):來源衝突仍印出數字`); }
+  if (!/0\.3/.test(f.shortTechnique(view(okPoint)))) { fail++; console.error(`FAIL 頂端格(${mode}):沒有衝突的穴位也被藏掉`); }
+}
+const conflicts = (points.records || points).filter((p) => { const c = tile(src, "bilingual").needlingDepthConflict(view(p)); return c && !c.endsWith("-soft"); });
+console.log(`     來源衝突、不顯示進針數字的穴位 ${conflicts.length}:${conflicts.map((p) => p.code).join(" ")}`);
 console.log(`${fail ? "FAIL" : "PASS"} safety-direction-regressions: ${checks - fail}/${checks}`);
 process.exit(fail ? 1 : 0);

@@ -5731,6 +5731,12 @@ function primaryFunctionEn(point) {
 }
 
 function shortTechnique(point) {
+  // 修 bug(2026-12-22):內文的 needlingDepthConflict 已經把自相矛盾的危險區穴位 fail-closed,
+  // 這一格卻照印第一行(期門印「直刺0.3～0.5寸」)。同一道判斷,兩個地方都要遵守。
+  const conflict = needlingDepthConflict(point);
+  if (conflict && !conflict.endsWith("-soft")) {
+    return contentMode === "english" ? "⚠️ Source conflict — technique withheld, see below" : "⚠️ 來源衝突，不顯示進針數字（見下方）";
+  }
   // English mode used to still show this tile in Chinese (acumethodZh was
   // checked unconditionally first) even when an English needling method was
   // on record. Check the mode-matching field first, the other language only
