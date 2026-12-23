@@ -5,6 +5,7 @@
  *
  *   node scripts/simulate-ingest.js <patch.json>... [--only-low] [--jobs 5] [--json <out>] [--keep]
  *
+ * 寫入前的基準結果依「HEAD + 驗證器清單」快取在系統暫存目錄,同一個 HEAD 第二次起只跑寫入後那一半。
  * patch 依參數順序套用(有相依的前置包放前面)。--only-low 只假核准低風險條目。
  * 主工作目錄一個字都不會動:兩棵樹(before / after)都是本工具自己建的 detached worktree,跑完移除。
  * 這是資料品質檢查,不是核准:過了只代表「寫進去不會弄壞東西」,不代表醫學內容正確。
@@ -72,8 +73,14 @@ async function main(argv) {
     }
     for (const t of trees) execFileSync(process.execPath, ["scripts/build-data.js"], { cwd: t, stdio: "ignore" });
     const cmds = validatorsFrom(fs.readFileSync(path.join(REPO, ".github/workflows/validate.yml"), "utf8"));
-    const all = await pool(trees.flatMap((t) => cmds.map((c) => () => run(c, t))), Number(val("--jobs", 5)));
-    const before = all.slice(0, cmds.length), after = all.slice(cmds.length);
+    const key = require("crypto").createHash("sha256").update(summary.head + JSON.stringify(cmds)).digest("hex").slice(0, 16);
+    const cache = path.join(os.tmpdir(), `sim-ingest-baseline-${key}.json`);
+    let before = null;
+    try { before = JSON.parse(fs.readFileSync(cache, "utf8")); } catch { /* 第一次 */ }
+    const todo = before ? [trees[1]] : [...trees].reverse();
+    const all = await pool(todo.flatMap((t) => cmds.map((c) => () => run(c, t))), Number(val("--jobs", 5)));
+    const after = all.slice(0, cmds.length);
+    if (!before) { before = all.slice(cmds.length); if (!before.some((x) => x.code === "timeout")) fs.writeFileSync(cache, JSON.stringify(before)); }
     summary.validators = cmds.length; summary.red_before = before.filter((x) => x.code !== 0).length; summary.red_after = after.filter((x) => x.code !== 0).length;
     summary.regressions = compare(cmds, before, after);
   } finally {
