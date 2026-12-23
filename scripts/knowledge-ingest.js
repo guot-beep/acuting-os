@@ -275,8 +275,11 @@ const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "c
 /** 英文欄的中文側:先看 _zh;記錄沒有 _zh 而有不帶後綴的中文欄時,用那一欄。 */
 const siblingKey = (field, rec, pend = {}) => {
   const normal = siblingOf(field), bare = BARE_ZH_SIDE[field];
-  if (!bare) return normal;
   const has = (k) => k && (pend[k] !== undefined || (rec && rec[k] !== undefined));
+  // 中藥卡的功效英文側叫 actions_en(js/knowledge.js 逐索引配對 functions_zh ↔ actions_en),沒有 functions_en
+  if (field === "functions_zh" && !has(normal) && has("actions_en")) return "actions_en";
+  if (field === "actions_en" && !has(normal) && has("functions_zh")) return "functions_zh";
+  if (!bare) return normal;
   return !has(normal) && has(bare) ? bare : normal;
 };
 const siblingOf = (field) => (/_en$/.test(field) ? field.replace(/_en$/, "_zh") : /_zh$/.test(field) ? field.replace(/_zh$/, "_en") : null);

@@ -340,5 +340,15 @@ t("最外層是陣列的檔(361.json)寫回時不整檔重排", () => {
   assert.strictEqual(fs.readFileSync(f, "utf8"), JSON.stringify(recs, null, 2) + "\n");
 });
 
+t("中藥功效的英文側是 actions_en:兩條一起改可過,只改一邊而條數不同會擋", () => {
+  const root = fixtureRoot(); const f = path.join(root, "data/herbs/herb_canon_shortlist.json"); fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, JSON.stringify({ records: [{ id: "herb.t", functions_zh: ["止血", "活血"], actions_en: ["Stop Bleeding", "Invigorate Blood"] }] }));
+  const zh = { item_id: "z", op: "correct", record_id: "herb.t", field: "functions_zh", expect: ["止血", "活血"], value: ["活血"], reason: "x", sources: SRC };
+  const en = { item_id: "e", op: "correct", record_id: "herb.t", field: "actions_en", expect: ["Stop Bleeding", "Invigorate Blood"], value: ["Invigorate Blood"], reason: "x", sources: SRC };
+  const both = KI.evaluate(new KI.Store(root), patch([zh, en]), { byItem: ARCH });
+  assert.ok(["z", "e"].every((i) => statusOf(both, i).status === "needs_approval"), JSON.stringify(both.results));
+  assert.ok(statusOf(KI.evaluate(new KI.Store(root), patch([zh]), { byItem: ARCH }), "z").reasons.some((x) => /bilingual_length_mismatch/.test(x)));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
