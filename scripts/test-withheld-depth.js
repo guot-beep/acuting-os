@@ -40,9 +40,15 @@ ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(poi
   const left = (c) => { c.contentMode = "english"; return [c.withholdDepth(S, "Between coccyx and anus; perpendicular 0.5-1.0 cun."), c.withholdDepth(S, "直刺0.5～1寸")]; };
   ok(left(ctx).every((t) => /withheld/.test(t) && !/perpendicular|直刺/i.test(t)), "方向衝突:直刺連同數字一起拿掉");
   ok(/嚴禁直刺/.test(ctx.withholdDepth(S, "嚴禁直刺0.5寸以上")) && /avoid perpendicular/.test(ctx.withholdDepth(S, "avoid perpendicular 0.5 cun")), "警告句的「嚴禁直刺」留著");
-  ok(left(load((s) => s.replace('conflict === "depth" ? held', "true ? held"))).some((t) => /perpendicular|直刺/i.test(t)), "負控:拿掉這條就留下方向");
-  const res = pts.flatMap((p) => { const v = view(p), c = ctx.needlingDepthConflict(v); if (c !== "self" && c !== "angle") return []; return ["english", "bilingual"].flatMap((m) => { ctx.contentMode = m; return ["cautions_en", "cautions_zh", "exam_pearl", "exam_pearl_en", "combine_points_zh", "combine_points_en"].filter((k) => /(?<!禁|不可|不宜|不得|避免|never |avoid |not |no |deep )(?:perpendicular(?:ly)?(?: insertion)?|直刺)\s*(?:\[depth|［深度)/i.test(ctx.withholdDepth(v, [].concat(p[k] || []).join("\n")))).map((k) => p.code + "/" + k); }); });
-  ok(res.length === 0, `正式資料方向衝突的穴,殘留方向 ${res.length} ${res.slice(0, 5).join(" ")}`); }
+  ok(left(load((s) => s.replace('if (conflict === "depth") return held;', "return held;"))).some((t) => /perpendicular|直刺/i.test(t)), "負控:拿掉這條就留下方向");
+  // 「直刺或向下斜刺」只拿掉直刺那一半(CV14、BL10);先說了禁止的整句留著;研究描述不改寫
+  const cut = (t, c = ctx) => { c.contentMode = "english"; return c.withholdDepth(S, t); };
+  ok(/^向下斜刺\[/.test(cut("直刺或向下斜刺0.5-0.8寸")) && /^oblique downward insertion \[/.test(cut("Perpendicular or oblique downward insertion 0.5–0.8 cun")) && /^斜刺\[/.test(cut("斜刺或直刺0.5寸")) && /^Oblique \[/.test(cut("Oblique or perpendicular 0.5 cun")), "「直刺或斜刺」只留斜刺");
+  ok(/^Never oblique or perpendicular \[/.test(cut("Never oblique or perpendicular 0.5 cun")) && /先直刺或斜剌缺盆\[/.test(cut("先直刺或斜剌缺盆0.5寸")), "禁止句與研究描述的原話不改寫");
+  const NEG = /禁|不可|不宜|不得|避免|忌|勿|\b(?:never|avoid|not?|deep)\b/i, dir = pts.filter((p) => ["self", "angle"].includes(ctx.needlingDepthConflict(view(p))));
+  const residue = (c) => dir.flatMap((p) => ["english", "bilingual"].flatMap((m) => { c.contentMode = m; return ["cautions", "cautions_en", "cautions_zh", "exam_pearl", "exam_pearl_en", "combine_points_zh", "combine_points_en"].filter((k) => c.withholdDepth(view(p), [].concat(p[k] || []).join("\n")).split(/[,，。；;\n]|\.(?=\s|$)/).some((x) => /\[depth withheld|［深度來源衝突/.test(x) && /perpendicular|直刺/i.test(x) && !NEG.test(x))).map((k) => p.code + "/" + m + "/" + k); }));
+  ok(dir.length > 0 && residue(ctx).length === 0, `正式資料方向衝突 ${dir.length} 穴(${dir.map((p) => p.code).join(" ")}),殘留直刺指示 ${residue(ctx).length} ${residue(ctx).slice(0, 5).join(" ")}`);
+  ok(residue(load((s) => s.replace("drop(held, perp + or + other)", "held"))).length > 0, "負控:不處理「直刺或…」就抓得到(CV14、BL10 考點句)"); }
 // ---- C7-2:中文只給斜/橫刺、英文指示直刺;以及共用出口 AcuTingPointSafety ----
 {
   const psSrc = src.match(/\nfunction pointSafetyApi\(\) \{[\s\S]*?\n\}\nglobalThis\.AcuTingPointSafety = pointSafetyApi\(\);\n/); if (!psSrc) throw new Error("app.js 找不到 pointSafetyApi");
