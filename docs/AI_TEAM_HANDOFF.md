@@ -27,6 +27,77 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## ▶ 給 Codex:12/22 22:45 起的工程優先序(唯一清單,做完一條再開下一條)
+
+**先整線,再加功能。** 實測(2026-12-22,main `37e0cfcd`):`c1`→`c5` 是一條疊起來的線,`codex/c5-ui-verification` @ `287144a6` 已包含 `learning-receipt-ui`、`c1`–`c4`。`codex/learning-hub` @ `1f61ca03`(已含 ACPL、BIO 串接)是另一條。
+
+| 步驟 0:整線 | 內容 |
+|---|---|
+| 併法 | 以 `c5` 併最新 main(只有 `PROJECT_LOG.md` 衝突,兩邊都留),再併 `learning-hub`(衝突:`index.html`、`js/knowledge-explorer.js`) |
+| 重複 | 兩條都做了學習入口。**留 `js/study-hub.js`(`#ws/study`)**;`js/study-preview.js` 的關聯路徑與部位篩選搬進去後,拿掉 `?preview=study` |
+| 舊分支 | `c1`–`c4`、`learning-receipt-ui` 之後不再各自更新 |
+| 不要動 | `app.js` 的 `needlingDepthConflict`、`withholdDepth`、`shortTechnique`(安全守門,CI 有測試) |
+
+| 順序 | Track | 現有檔案 | 相依 | 可改 | 禁止 | 驗收 | 要 Ting? |
+|---|---|---|---|---|---|---|---|
+| 1 | **P09 語言** | `scripts/validate-language-render.js`、`scripts/report-render-translation-gaps.js`(c5,608 筆候選);P09 盤點 `data/staging/package09/`(只當線索) | 步驟 0 | `js/**` 顯示層、`styles.css`、上述兩支 | 不補譯文、不改 `data/**`;原文缺英譯要標「原文中文」,不准默默印中文 | 18 個工作區英文模式:介面文字中文 0;資料缺譯全列進清單(id、欄位、語言);中文模式仍中英並列 | 否。Public EN 是否顯示病例數字要問 |
+| 2 | **P11 入診考** | `js/study-hub.js`、`ACUTING_KNOWLEDGE.boardTags`、理學檢查 50 張、穴位 `point_identity_*`、`ACUTING_KNOWLEDGE.schoolExamScope`(17 類,12 類有資料;成員用選取條件現算) | 步驟 0;官方範圍檔缺;5 類照 `gap_zh` 顯示缺口 | `js/study-hub.js`、樣式、測試 | 不建新知識卡;不讀 staging;不把校內範圍寫成國考範圍 | 樹狀:十二正經/奇經八脈/特定穴/CNT/理學檢查/SWCS 1–3;每題能回原卡;標明「依課件整理,非學校官方範圍」 | **要**:學校 CEE 範圍檔 |
+| 3 | **P08/R4 衛教原型** | `docs/PATIENT_EDUCATION_CONTRACT.md` §7、`scripts/patient-education-contract.js`、`js/avs.js` | 契約已定;存檔層在 `claude/c1-r4-data-layer-20261222`(D41 核准前不併,原型從這條分支開) | 新檔 `js/patient-education-ui.js`,自己的分支 | 不併 main、不接真實病例、不改 `js/avs.js`、不另寫判定;Mode B 不出現 | 8 語言選單(未審語言顯示原因)、單語/雙語、手機/A4/大字;急症時整塊不出現;「不知道」顯示「還沒問」 | 併 main 前要 D41 |
+| 4 | **P10 圖譜** | `js/knowledge-explorer.js`(6,367 對關係) | 步驟 0;13 個 id 對照在 `docs/ANTIGRAVITY_HANDOFF.md`「P09 / P10 / P11 架構審查」 | 顯示層 | 不手填反向關聯;沒來源的邊不畫;退役 id 不顯示 | 症狀/疾病/證型/穴位/方劑/理學檢查六類可逐層展開;一次只開一層;未解析引用維持 5 以下 | 否 |
+| 5 | **臨床流程** | `js/preshift-ui.js`、`js/clinical-brief-ui.js`、`js/prepost-ui.js`、AVS checkout、`AcuTingCaseLearning.audit()` | Track 3 的衛教步驟 | 顯示與版面 | 不加新表單欄位;不合併 D39 的六類來源;不動寫入閘門 | 用虛構病例走完 診前→上次治療→診斷→SOAP→結帳→追蹤,**點擊數比現在少**,前後都要量 | 改流程順序前先給她看 |
+
+**Board App 與本系統共用知識的方式:** 知識只有一份,在本系統的 bundle。`https://boardprep.acuting.com/` 不在這個 repo,先用連結互通;要顯示卡片內容就讀同一份 `data/generated/`,不另抄。校內考試讀 `schoolExamScope`、國考讀 `boardTags`,兩個標記分開顯示。
+
+共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
+
+## 2026-12-22 Claude:審核佇列第二輪(P13、P14 正文逐張讀過)
+
+- **等 Ting 核准**:P13 第一批 383 條、80 張病症卡,名單在 `data/staging/p13_first_batch_20261222/approval_request.json`;模擬入庫後病症驗證器 0 缺陷、棘輪沒有退步。
+- **SOL**:引擎現在會抓正文裡的急症、禁忌、停藥指示,多出 225 條要 SOL 與臨床安全(總數 1,352)。
+- **Antigravity**:第二輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。
+- 蠲痹湯已上線,下面那一項不用再等。
+
+## 2026-12-22 Claude:審核佇列重審
+
+退件清單(Antigravity 照著修)在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引);逐包原因在 `data/ingest/review_queue.json`。
+
+- **SOL 先審**:`needling_direction_20261222`(5 個胸背穴位,線上英文寫可直刺)。其次是 P18 第 1–5 批裡夾帶急診或停藥指示的 65 條。
+- **Ting 要裁**:蠲痹湯用哪個版本;P18 第 1–5 批的加深內容(SOL 看完之後)。
+- **以後新包**:`check` 退件數是 0 才審內容。
+
+## 2026-12-22 Claude:R4 病人衛教治理裁決(REVIEW_ONLY)
+
+規格 [PATIENT_EDUCATION_CONTRACT.md](PATIENT_EDUCATION_CONTRACT.md);逐項裁決與 Antigravity 派工 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。正式資料、畫面、病例 0 筆變動。
+
+- **Codex**:照契約 §7 用虛構資料做畫面原型,留在自己的分支。不併 main、不接真實病例;Mode B 預設不出現。
+- **SOL 要審**:DEC_05 補洞後的 Rev 8、P0 七條安全內容、4 個收下的 safety token 各自擋什麼、兩張新卡(`data/staging/package08/r4_cards/`)。
+- **Ting 已授權**(2026-12-22):P08 研究與 staging 解除暫停,R4 可動工;正式上線繼續暫停。
+- **Ting 要裁**:D41。
+- **引擎修正**:`knowledge-ingest` 新增症狀卡時,`taxonomy_ids` 改對分類詞彙表。以前任何新症狀卡都會被誤擋。
+- **已知問題(現行 `js/avs.js`,這次沒動)**:`normalizeSafetyFlags` 不認否定句與過去式。「not pregnant」「無糖尿病」「warfarin stopped 2024」「aspirin allergy」都會被當成「有」;
+  反過來,SOAP 表單提示文字教人填的 `safety.anticoagulant_use` 對不上任何建議規則,抗凝血提醒不會出現。`findBannedTokens` 也不擋 `herb.`、`formula.`、`note.`、`case.` 代碼。
+
+## 2026-12-21 Claude:P12 標的原子化、考綱標記第二期、學習層編輯往返 → Codex 接手
+
+研究包現況與退件看 [ANTIGRAVITY_HANDOFF 派工索引](ANTIGRAVITY_HANDOFF.md#派工索引);逐包閘門數字在 `data/ingest/review_queue.json`。
+正式庫的醫學內容這次**一筆都沒動**:3,586 條可審、0 條擋下、0 條已核准。
+
+### 給 Codex 的資料契約(恢復額度後直接做,不用等 Claude)
+
+| 要做的畫面 | 直接讀 | 規則 |
+|---|---|---|
+| **Board Study Center** | `ACUTING_KNOWLEDGE.boardTags`(core 分片):`records` 是陣列,每筆 `{ id, tags: [{ exam, node, entry, basis, match, example_of?, alias_basis? }] }`,655 筆;`coverage`、`unmatched`、`category_only` | 只有 CH 附錄是窮舉。ACPL / BIO 附錄自己寫「不限於此」→ **不准顯示「不在考綱」**。`example_of` 要標明是括號舉例。`data/exams/board_topic_map.json` 300 列全是草稿,不准上畫面;核准後會自動變成 `basis: "topic_mapped"` |
+| **Knowledge V3 西藥** | `js/drug-target-query.js`(全域 `AcuTingDrugTargets`):`targetIdsOf(drug)`、`buildIndex({drugs, targets, legacyMap})` → `drugsFor(targetId)`、`query({ all: [ids], any: [ids] })`、`resolve(舊 id)`、`unresolved` | 一味藥可以有多個標的,不要直接讀 `drugtarget_id`。沒有標的時印 `target_note_zh/en`,不要印「未知」 |
+| **Knowledge V3 證型** | 大卡區塊 `data-pattern-treatment-safety`(`contraindications_*`、`cautions_*` 陣列,`mistreatment_consequence_*` 字串)、`root_or_branch` = root / branch / both | 已會印,可改樣式;欄位空就整塊不出現 |
+| **Clinical Learning Layer** | `AcuTingCaseLearning`:`forNote(soapId, cases)` 讀;`audit(doc, cases)` → `orphans`、`mismatched`、`invalidItems` | 寫入閘門照舊關著。**缺一個整理畫面**:改了就診日期或刪了就診,學習項目會從卡上消失(資料還在),目前沒有畫面告訴 Ting。用 `audit()` 列出來 |
+
+### 要 Codex 修的畫面問題
+
+1. **穴位慎用中英混在一起**(`app.js` 約 474–480 行):把舊 `cautions` 與英文 `danger` 併進中文卡,例 GB2、GB19。要分語言,絕對禁忌與慎用也分兩塊。
+2. **`related_tcm_disease_ids` 沒有畫面印**:P14 有 25 條等它,先補渲染再收。
+3. 161 張新藥卡帶四個還沒登記的欄位(`brand_names_zh` 161、`patient_education` 78、`dosage_forms_and_routes` 28、`formulation_scope_note` 6):要印再告訴 Claude 登記,不印就不收。
+4. `learningTitles` 還缺 `lesson`(12/16 就列了)。
+
 ## 2026-12-16 Codex｜[Knowledge V3 試行](KNOWLEDGE_V3_PILOT.md)
 
 - [PR #139](https://github.com/guot-beep/acuting-os/pull/139) 僅試行 Symptoms 和 Pattern Comparisons。範圍檢查 HARD 0。唯一 SOFT 為新增唯讀測試 `scripts/validate-knowledge-explorer.js`，核對分類涵蓋、正反向引用與缺口，未修改既有驗證器。
@@ -70,9 +141,9 @@ Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是�
 
 ## 下一階段任務清單(2026-12-16 Claude 排;依「實際學習效益 / 管理成本」排序)
 
-1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 180/181(缺卡 1:蠲痹湯),CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期待做:ACPL Appendix A(副本兩欄抽成一行)、BIO 附錄、Track A domain 對照(先改指 7 個退役 id)。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
+1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(12/21 第二期:加 ACPL 27/28、BIO)(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 181/181,CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期待做:ACPL Appendix A(副本兩欄抽成一行)、BIO 附錄、Track A domain 對照(先改指 7 個退役 id)。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
 2. **Claude**:中藥考綱標記補齊。Appendix A 有 296 味對得上 repo,但目前只有 48 味標了 `ncbahm_2026_official`。做法沿用方劑那支解析器加閘門。
-3. **Claude**:桂枝加龍骨牡蠣湯 ✅ 已上線(課件 p.4 全欄有來源)。**蠲痹湯待 Ting 裁定**:考綱指《醫學心悟》版(American Dragon 頁有組成、劑量範圍、舌脈、禁忌),但沒有任何來源標君臣佐使,加進去會讓 formula_correctness 棘輪 3→4(no-chief)。課件、CloudTCM、臺灣中藥典教的是另一首同名七味方(《楊氏家藏方》系),不可混用。卡片草稿在 Claude 的 scratchpad `add-two-formulas.js jbt`,核准後一行就能落地。順序提醒:改資料後先跑 `build-board-tags.js` 再跑 `build-data.js`,反了 bundle 會舊。
+3. **Claude**:考綱缺卡兩張都已上線。桂枝加龍骨牡蠣湯(課件 p.4 全欄有來源);蠲痹湯(《醫學心悟》版,Ting 12/22「先上」),組成/劑量範圍/舌脈/禁忌來自 American Dragon,**缺君臣佐使**(棘輪 no-chief 2,找到來源就補 role 並把 `field_sources.actions_zh` 加回)。課件、CloudTCM、臺灣中藥典教的是另一首同名七味方，不可混用。順序提醒:改資料後先跑 `build-board-tags.js` 再跑 `build-data.js`。
 4. **Ting 核**:30 張新症狀卡是 draft。需要裁定的有兩件:咳嗽卡的別名「咳痰」要不要移到新的咳痰卡;便秘卡的別名「大便乾結」要不要移到大便乾硬卡。
 5. **Codex(12/19 起)**:上表 1 → 2 → 5;3 等契約定好再做。
 6. **Antigravity**:P07 / P07 Batch 2 / P08 三支分支自稱有授權,main 沒有派工單,等 Ting 確認。確認後由 Claude 在 ANTIGRAVITY_HANDOFF 補登。
@@ -134,6 +205,11 @@ Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒�
 `validate-import-receipt` 42 → 52;突變測試 12/12。真瀏覽器(隔離 port、虛構病例、本機儲存):預覽恰好列出 4 張查不到的卡、
 真的病症卡沒有誤報;寫入後收據 `written / +4 / gaps 4`、知識缺口 4 筆;重放 `already_imported`、缺口次數不變;病例頁印出值得學三段。
 第一版的 `cond.*` 查錯集合就是真瀏覽器抓到的(正則接線檢查看不出來),所以多了 G20 真值表。
+
+## 2026-12-22 藥櫃搜尋與補登用量（Codex）
+
+Ting 核准試用版。操作變更限於 `js/herb-inventory-ui.js`。搜尋或篩選後，若原品項不在清單內，收起明細與操作。切換用途保留日期、克數和備註。批次提示依補登日期更新，空日期不能扣庫存。另選品項會清空前一品項的日期、克數及備註。儲存格式、既有帳、計算層和同步流程不變。
+用虛構甲方 180 g 和乙方 200 g 複驗。選甲方後搜尋乙方，應收起甲方操作。選乙方，填 12/11、5 g、測試，再改為家人。清空日期送出應拒絕，補回日期後只扣乙方 5 g。回讀甲方 180 g、乙方 195 g，日期 12/11。請勿拿正式帳測試。
 
 ## 2026-12-15 藥櫃批次包裝算式（Codex）
 

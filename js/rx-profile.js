@@ -64,10 +64,11 @@
 
   // ── 自由文字開方解析 ──
   const CJK = "\\u3400-\\u9fff";
-  const UNIT_AFTER = "(?:g|G|克|公克|mg|ml|mL|毫升|次|天|日|包|錢|兩|%|週|周|月|年|歲|點|時|分|\\/|x|×|\\d)";
+  const UNIT_AFTER = "(?:g|G|克|公克|mg|ml|mL|毫升|次|天|日|包|錢|兩|%|週|周|月|年|歲|點|時|分|\\/|x|×)";
   // 份數後面的單位只看同一行([^\S\n]):原本用 \s 會跨行,下一行「5g, tid」開頭時最後一味整個不見(2026-12-21 修 bug)
-  const ITEM_CJK = new RegExp(`([${CJK}]{2,14})\\s*(\\d+(?:\\.\\d+)?)(?![^\\S\\n]*${UNIT_AFTER})`, "g");
-  const ITEM_LATIN = /([A-Z][a-z]+(?:[ -][A-Z]?[a-z]+){1,4})\s+(\d+(?:\.\d+)?)(?![^\S\n]*(?:g|G|mg|ml|mL|%|x|×|times|days?|d\b|\/|\d))/g;
+  // 數字後面緊接著數字或小數點 = 還沒讀完(「2.5 g」不是份數 2);日期「2026-11-04」的年份也不是份數。
+  const ITEM_CJK = new RegExp(`([${CJK}]{2,14})\\s*(?!(?:19|20)\\d\\d-\\d)(\\d+(?:\\.\\d+)?)(?!\\d|\\.\\d|[^\\S\\n]*${UNIT_AFTER})`, "g");
+  const ITEM_LATIN = /([A-Z][a-z]+(?:[ -][A-Z]?[a-z]+){1,4})\s+(?!(?:19|20)\d\d-\d)(\d+(?:\.\d+)?)(?!\d|\.\d|[^\S\n]*(?:g|G|mg|ml|mL|%|x|×|times|days?|d\b|\/))/g;
   const ZH_NUM = { 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
   const ABBR = { QD: 1, BID: 2, TID: 3, QID: 4 };
   const PREFIXES = /^(製|炙|炒|生|酒|醋|鹽|蜜|焦)/;
@@ -91,7 +92,7 @@
     m = chunk.match(/(?:一天|每天|每日|一日)\s*([一二兩三四五六]|\d)\s*\/?\s*次/);
     if (m) times = ZH_NUM[m[1]] || num(m[1]);
     if (times === null) { m = chunk.match(/\b(QD|BID|TID|QID)\b/i); if (m) times = ABBR[m[1].toUpperCase()]; }
-    if (perDose === null && times !== null) { m = chunk.match(/(\d+(?:\.\d+)?)\s*(?:g|G)\s*(?:QD|BID|TID|QID)\b/i); if (m) perDose = num(m[1]); }
+    if (perDose === null && times !== null) { m = chunk.match(/(\d+(?:\.\d+)?)\s*(?:g|G)[\s,.;,。;]*(?:QD|BID|TID|QID)\b/i); if (m) perDose = num(m[1]); }
     m = chunk.match(/(?:每天|每日|一天)\s*(\d+(?:\.\d+)?)\s*(?:g|G|克)/) || chunk.match(/(\d+(?:\.\d+)?)\s*(?:g|G|克)\s*(?:\/\s*(?:day|天|日)|per day|daily|每天|每日)/i);
     if (m) perDay = num(m[1]);
     // 天數:「7天份」「x 7 days」。不算:「11月26日」(日期)、「3 天後回診」「2 天前」(不是開藥天數)、「一天三次」(沒有阿拉伯數字)
@@ -271,7 +272,20 @@
   // 退役卡(review_status deprecated)不收:否則開方會被算到一張已經不存在的卡上(全線通病,見 dangling-scan 記憶)。
   // 同名時:名字以 湯/散/丸/飲/膏/丹/方 結尾算方劑,其餘算單味藥。
   const FORMULA_SUFFIX = /(湯|散|丸|飲|膏|丹|方|湯加減)$/;
-  const SYNONYMS = { "麥冬": "麥門冬", "天冬": "天門冬" };
+  // [中文簡稱, 拼音簡稱, 卡片正名] —— 中文與拼音同一張表,不准只修一邊。
+  // 只收「同一味 / 同一方的另一個寫法」;卡片不存在就略過(蠲痹湯沒有卡 → 照實對不到)。
+  const SYNONYMS = [
+    ["麥冬", "Mai Dong", "麥門冬"], ["天冬", "Tian Dong", "天門冬"],
+    ["生地", "Sheng Di", "生地黃"], ["熟地", "Shu Di", "熟地黃"], ["丹皮", "Dan Pi", "牡丹皮"],
+    ["枸杞", "Gou Qi", "枸杞子"], ["棗仁", "Zao Ren", "酸棗仁"], ["元胡", "Yuan Hu", "延胡索"], ["玄胡", "Xuan Hu", "延胡索"],
+    ["山萸肉", "Shan Yu Rou", "山茱萸"], ["浙貝", "Zhe Bei", "浙貝母"], ["川貝", "Chuan Bei", "川貝母"],
+    ["生脈飲", "Sheng Mai Yin", "生脈散"], ["丹梔逍遙散", "Dan Zhi Xiao Yao San", "加味逍遙散"],
+    ["歸脾丸", "Gui Pi Wan", "歸脾湯"], ["補中益氣丸", "Bu Zhong Yi Qi Wan", "補中益氣湯"], ["二陳丸", "Er Chen Wan", "二陳湯"],
+    ["", "Yin Chiao San", "銀翹散"],
+  ];
+  // 拼音炮製字:對應中文的 PREFIXES。只在整個名字查不到時才去掉,而且只准對到單味藥、去掉後至少兩個音節
+  //(「Zhi Mu」「Sheng Jiang」自己就是正名,先整串查到,不會走到這裡)
+  const LATIN_PREFIX = /^(?:zhi|fa|jiang|chao|sheng|jiu|cu|yan|mi|jiao|duan) (?=[a-z]+ [a-z]+)/;
   function buildResolver(K) {
     const zh = new Map(), lat = new Map();
     const put = (map, key, kind, id, name) => {
@@ -279,6 +293,7 @@
       const prev = map.get(key);
       if (!prev || (prev.kind !== kind && (kind === "formula") === FORMULA_SUFFIX.test(name))) map.set(key, { kind, id, name });
     };
+    const slashParts = [];   // 「Zhi Chuan Wu / Chuan Wu」= 兩個寫法;全部卡收完才補,不搶別張卡的正名
     const latinKey = (s) => str(s).toLowerCase().replace(/[^a-z]+/g, " ").trim();
     for (const [kind, coll] of [["formula", "formulas"], ["herb", "herbs"]]) {
       for (const r of arr(((K || {})[coll] || {}).records)) {
@@ -286,12 +301,26 @@
         const nameZh = str(r.name_zh).trim();
         put(zh, nameZh, kind, r.id, nameZh);
         arr(r.aliases_zh).forEach((a) => put(zh, str(a).trim(), kind, r.id, nameZh));
-        [r.pinyin, r.name_en, ...arr(r.aliases_en)].forEach((s) => put(lat, latinKey(s), kind, r.id, nameZh));
+        [r.pinyin, r.name_en, ...arr(r.aliases_en)].forEach((s) => {
+          put(lat, latinKey(s), kind, r.id, nameZh);
+          if (str(s).includes("/")) str(s).split("/").forEach((x) => slashParts.push([latinKey(x), kind, r.id, nameZh]));
+        });
       }
     }
+    slashParts.forEach(([key, kind, id, name]) => { if (!lat.has(key)) put(lat, key, kind, id, name); });
     // 通用簡稱 → 卡片正名(只收沒有歧義的;「芍藥」分不出白芍赤芍、「膽南星」是天南星的另一個炮製品,都不收)
-    for (const [short, full] of Object.entries(SYNONYMS)) if (!zh.has(short) && zh.has(full)) zh.set(short, zh.get(full));
-    const resolve = (name) => zh.get(str(name).trim()) || lat.get(latinKey(name)) || null;
+    for (const [short, pinyin, full] of SYNONYMS) {
+      if (!zh.has(full)) continue;
+      if (short && !zh.has(short)) zh.set(short, zh.get(full));
+      if (!lat.has(latinKey(pinyin))) lat.set(latinKey(pinyin), zh.get(full));
+    }
+    const resolve = (name) => {
+      const k = latinKey(name);
+      const hit = zh.get(str(name).trim()) || lat.get(k);
+      if (hit) return hit;
+      const base = LATIN_PREFIX.test(k) ? lat.get(k.replace(LATIN_PREFIX, "")) : null;
+      return base && base.kind === "herb" ? base : null;
+    };
     resolve.nameOf = (kind, id) => {
       const r = arr(((K || {})[kind === "formula" ? "formulas" : "herbs"] || {}).records).find((x) => x && x.id === id);
       return r ? str(r.name_zh) : "";

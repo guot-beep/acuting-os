@@ -1,0 +1,375 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package08",
+  "batch": "r4_cards",
+  "branch": "claude/r4-patient-education-governance-20261222",
+  "base_main_sha": "80dac8fe",
+  "scope": "R4 運動後痠痛衛教需要的兩張新卡(待審提案,REVIEW_ONLY):橫紋肌溶解症、肌肉痠痛",
+  "items": [
+    {
+      "item_id": "package08.r4_cards.cond.rhabdomyolysis",
+      "op": "add_record",
+      "record_id": "cond.rhabdomyolysis",
+      "record": {
+        "id": "cond.rhabdomyolysis",
+        "entity_type": "biomedical_condition",
+        "name_zh": "橫紋肌溶解症",
+        "name_en": "Rhabdomyolysis",
+        "category": "pain_msk",
+        "icd_hint": "M62.82",
+        "aliases_zh": [
+          "橫紋肌溶解"
+        ],
+        "aliases_en": [
+          "Rhabdo"
+        ],
+        "review_status": "draft",
+        "authored_by": "model_draft",
+        "summary_zh": "橫紋肌溶解症是骨骼肌受損分解,肌紅蛋白、肌酸激酶與電解質等細胞內容物進入血液的臨床症候群,可造成急性腎損傷、電解質異常與心律不整。常見表現是肌肉痛、無力與深色尿,但只憑症狀無法確定,需要抽血驗肌酸激酶。",
+        "summary_en": "Rhabdomyolysis is a clinical syndrome in which skeletal muscle breaks down and releases intracellular contents such as myoglobin, creatine kinase and electrolytes into the blood. It can cause acute kidney injury, electrolyte disturbance and arrhythmia. Muscle pain, weakness and dark urine are common, but symptoms alone cannot confirm it; blood testing for creatine kinase is needed.",
+        "western_context_zh": "診斷主要靠血中肌酸激酶(CK),常以高於正常上限 5 倍為參考。CK 不一定馬上升高,需要重複抽血看趨勢。尿液試紙不能用來排除:肌紅蛋白很快被清除,可能驗不到。治療重點是及早補液、處理電解質異常與腎損傷,嚴重時需要透析。此處僅供文件對照,不是治療指示。",
+        "western_context_en": "Diagnosis rests mainly on serum creatine kinase (CK), often using 5 times the upper limit of normal as a reference. CK may not rise right away, so repeat tests are needed to see the trend. A urine dipstick cannot exclude it: myoglobin clears quickly and may not be found. Care centers on early fluids and on treating electrolyte disturbance and kidney injury, with dialysis in severe cases. Documentation context only, not a treatment instruction.",
+        "western_pathology_zh": "肌肉損傷後,肌紅蛋白釋入血液並由腎臟過濾,其分解產物可傷害腎小管細胞;同時釋出的鉀離子可造成危險的心律不整。原因分為創傷性(擠壓傷、長時間不動)與非創傷性(病毒感染、代謝性肌病、藥物或物質、癲癇發作、遺傳疾病)。",
+        "western_pathology_en": "After muscle injury, myoglobin enters the blood and is filtered by the kidney, where its breakdown products can damage kidney cells; released electrolytes can cause dangerous heart rhythms. Causes are grouped as traumatic (crush injury, prolonged immobilization) and nontraumatic (viral illness, metabolic myopathy, drugs or substances, seizures, inherited disorders).",
+        "red_flags_zh": [
+          "肌肉痛明顯超過活動量應有的程度,或合併無力、深色尿(茶色或可樂色)任何一項:立即就醫抽血驗 CK,不要當成一般運動後痠痛",
+          "尿液顏色正常或試紙陰性不能排除本病,症狀可能在受傷後數小時到數天才出現",
+          "尿量明顯減少:可能已有腎損傷,立即急診",
+          "心悸、昏厥或抽搐:可能為電解質異常或心律不整,立即撥打急救電話",
+          "患肢腫脹、疼痛劇烈且持續加重:須排除腔室症候群,立即急診"
+        ],
+        "red_flags_en": [
+          "Muscle pain clearly worse than the activity would explain, or any weakness or dark (tea- or cola-colored) urine: seek immediate care and CK blood testing; do not treat it as ordinary post-exercise soreness",
+          "Normal urine color or a negative dipstick does not exclude it, and symptoms may begin hours to days after the injury",
+          "Markedly reduced urine output: possible kidney injury, go to the emergency department now",
+          "Palpitations, fainting or seizure: possible electrolyte disturbance or arrhythmia, call emergency services",
+          "A swollen limb with severe, worsening pain: compartment syndrome must be excluded, go to the emergency department now"
+        ],
+        "risk_factors_zh": [
+          {
+            "factor": "創傷或擠壓傷",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "劇烈或過度的體力活動",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "高溫環境",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)"
+          },
+          {
+            "factor": "statin 類降血脂藥,以及古柯鹼、安非他命、海洛因等物質",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "遺傳性肌肉疾病",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "癲癇發作、某些感染、低血磷或低血鉀",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Trauma or crush injury",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "Severe physical exertion",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "Heat exposure",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)"
+          },
+          {
+            "factor": "Statins, and substances such as cocaine, amphetamines and heroin",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "Genetic muscle diseases",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          },
+          {
+            "factor": "Seizures, certain infections, low blood phosphate or potassium",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用。這是需要緊急就醫的疾病,本次未查針灸對本病的證據",
+          "precautions": "懷疑本病時不施針、不按摩患處,先轉急診",
+          "co_management": "由急診、腎臟科或內科主治。恢復後何時重新運動由主治醫師決定",
+          "evidence": "unknown",
+          "source": null
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not applicable. This is a condition needing urgent medical care; evidence on acupuncture for it was not searched in this batch",
+          "precautions": "When suspected, do not needle or massage the area; refer to emergency care first",
+          "co_management": "Managed by emergency, nephrology or internal medicine. The treating physician decides when exercise can resume",
+          "evidence": "unknown",
+          "source": null
+        },
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls NBK448168: Rhabdomyolysis (read 2026-12-22)",
+            "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)"
+          ],
+          "summary_en": [
+            "StatPearls NBK448168: Rhabdomyolysis (read 2026-12-22)",
+            "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)"
+          ],
+          "western_context_zh": [
+            "StatPearls NBK448168: Rhabdomyolysis (read 2026-12-22)",
+            "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)",
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          ],
+          "western_context_en": [
+            "StatPearls NBK448168: Rhabdomyolysis (read 2026-12-22)",
+            "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)",
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)"
+          ],
+          "western_pathology_zh": [
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)",
+            "StatPearls NBK448168: Rhabdomyolysis (read 2026-12-22)",
+            "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)"
+          ],
+          "western_pathology_en": [
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)",
+            "StatPearls NBK448168: Rhabdomyolysis (read 2026-12-22)",
+            "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)"
+          ],
+          "red_flags_zh": [
+            "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)",
+            "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)",
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)",
+            "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract)"
+          ],
+          "red_flags_en": [
+            "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)",
+            "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)",
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)",
+            "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract)"
+          ],
+          "risk_factors_zh": [
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)",
+            "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)"
+          ],
+          "risk_factors_en": [
+            "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (read 2026-12-22)",
+            "CDC/NIOSH: About Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/about/index.html (read 2026-12-22)"
+          ],
+          "acupuncture_scope_zh": [
+            "unknown — 保守範圍聲明,待 SOL/Ting 審"
+          ],
+          "acupuncture_scope_en": [
+            "unknown — 保守範圍聲明,待 SOL/Ting 審"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html",
+          "locator": "Signs and symptoms; Testing; Urine tests are not accurate"
+        },
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/niosh/rhabdo/about/index.html",
+          "locator": "What it is; Risk factors; Compartment syndrome"
+        },
+        {
+          "type": "url",
+          "id": "https://medlineplus.gov/ency/article/000473.htm",
+          "locator": "Causes; Symptoms; Treatment"
+        },
+        {
+          "type": "ncbi_bookshelf",
+          "id": "NBK448168",
+          "locator": "Continuing Education Activity"
+        },
+        {
+          "type": "pubmed",
+          "id": "19005354",
+          "locator": "abstract"
+        }
+      ]
+    },
+    {
+      "item_id": "package08.r4_cards.sym.myalgia",
+      "op": "add_record",
+      "record_id": "sym.myalgia",
+      "record": {
+        "id": "sym.myalgia",
+        "name_zh": "肌肉痠痛",
+        "name_en": "Myalgia",
+        "pinyin": "ji rou suan tong",
+        "pinyin_toned": "jī ròu suān tòng",
+        "aliases_zh": [
+          "肌痛",
+          "肌肉痛"
+        ],
+        "aliases_en": [
+          "Muscle pain",
+          "Muscle aches"
+        ],
+        "taxonomy_ids": [
+          "sym.pain",
+          "sym.general_limb"
+        ],
+        "tradition": "both",
+        "observation_modes": [
+          "patient_reported"
+        ],
+        "primary_mode": "patient_reported",
+        "definition_zh": "肌肉的痠、痛或觸痛,可以是局部或全身。最常見的原因是緊繃、使用過度或受傷,也可能是感染、藥物或全身性疾病的表現。它是症狀,不是診斷;與陣發性強直收縮的肌肉抽筋不同。",
+        "definition_en": "Aching, pain or tenderness felt in muscle, local or widespread. Tension, overuse and injury are the most common causes, but it can also reflect infection, medicines or systemic disease. It is a symptom, not a diagnosis, and differs from a muscle cramp, which is a sudden sustained contraction.",
+        "patient_words_zh": "「全身肌肉痠痛」「運動完隔天整個腿痠到不行」「一按就痛」",
+        "patient_words_en": "\"My muscles ache all over\", \"my legs were so sore the day after I worked out\", \"it hurts when I press on it\"",
+        "clinical_attributes": {
+          "location": {
+            "applicable": true,
+            "vocabulary": "symptom_taxonomy"
+          },
+          "quality": {
+            "applicable": true,
+            "vocabulary": "symptom_quality"
+          },
+          "laterality": {
+            "applicable": true,
+            "vocabulary": "symptom_laterality"
+          },
+          "timing": {
+            "applicable": true,
+            "vocabulary": "symptom_timing"
+          },
+          "severity": {
+            "applicable": false,
+            "why": "實例值，屬病例層（§8）"
+          },
+          "duration": {
+            "applicable": false,
+            "why": "實例值，屬病例層（§8）"
+          }
+        },
+        "inquiry_zh": [
+          {
+            "dimension": "部位",
+            "why": "局部痠痛多與使用過度、受傷有關;全身痠痛要想到感染、藥物或全身性疾病"
+          },
+          {
+            "dimension": "時間",
+            "why": "活動當下或之後開始;運動後延遲痠痛約在 48–72 小時最明顯"
+          },
+          {
+            "dimension": "誘因",
+            "why": "新的或過量的運動、外傷、最近開始或調整藥物(例如 statin)、蜱蟲叮咬"
+          },
+          {
+            "dimension": "伴隨症",
+            "why": "發燒、皮疹、無力、深色尿、尿量減少、呼吸困難"
+          },
+          {
+            "dimension": "病程",
+            "why": "超過 3 天沒有改善,應就醫評估"
+          }
+        ],
+        "inquiry_en": [
+          {
+            "dimension": "Location",
+            "why": "Local soreness usually relates to overuse or injury; widespread aching suggests infection, medicines or systemic disease"
+          },
+          {
+            "dimension": "Timing",
+            "why": "Begins during or after activity; delayed-onset soreness peaks around 48–72 hours"
+          },
+          {
+            "dimension": "Triggers",
+            "why": "New or excessive exercise, trauma, a recently started or adjusted medicine such as a statin, a tick bite"
+          },
+          {
+            "dimension": "Accompanying signs",
+            "why": "Fever, rash, weakness, dark urine, reduced urine, shortness of breath"
+          },
+          {
+            "dimension": "Course",
+            "why": "More than 3 days without improvement warrants medical evaluation"
+          }
+        ],
+        "safety_review_status": "specific_red_flags_present",
+        "safety_review_sources": [
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)",
+          "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (read 2026-12-22)"
+        ],
+        "safety_flags": [],
+        "red_flags_zh": [
+          "肌肉痛明顯超過活動量應有的程度,或合併無力、茶色尿、尿量減少 → 排除橫紋肌溶解症,立即就醫;尿色正常不能排除",
+          "肌肉痛合併呼吸困難、吞嚥困難、肢體不能動、頸部僵硬或高燒 → 立即急診",
+          "最近開始或調整 statin 等藥物後出現肌肉痛 → 聯絡開藥醫師,不要自行停藥"
+        ],
+        "red_flags_en": [
+          "Muscle pain clearly worse than the activity would explain, or with weakness, tea-colored urine or reduced urine → rule out rhabdomyolysis, seek immediate care; normal urine color does not exclude it",
+          "Muscle pain with trouble breathing or swallowing, inability to move a body part, stiff neck or high fever → emergency care now",
+          "Muscle pain after starting or changing a medicine such as a statin → contact the prescriber; do not stop the medicine on your own"
+        ],
+        "supporting_measurements": [],
+        "sources": [
+          "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (read 2026-12-22)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22)",
+          "PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract)"
+        ],
+        "field_sources": {
+          "definition_zh/en": "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (read 2026-12-22)",
+          "inquiry_zh/en": "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (read 2026-12-22);PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract)",
+          "red_flags_zh/en": "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-22);MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (read 2026-12-22)",
+          "differentiation": "未填 —— 中醫鑑別要有教材頁碼才寫"
+        },
+        "source_type": "government_health_reference",
+        "review_status": "draft",
+        "authored_by": "model_draft"
+      },
+      "sources": [
+        {
+          "type": "url",
+          "id": "https://medlineplus.gov/ency/article/003178.htm",
+          "locator": "Causes; When to Contact a Medical Professional"
+        },
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html",
+          "locator": "Signs and symptoms; Testing; Urine tests are not accurate"
+        },
+        {
+          "type": "pubmed",
+          "id": "30537791",
+          "locator": "abstract"
+        }
+      ]
+    }
+  ]
+}
