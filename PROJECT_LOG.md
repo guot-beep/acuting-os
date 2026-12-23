@@ -1,12 +1,21 @@
 # 2026-12-23 — 中醫病名卡印出急症紅旗(Claude;未上線,等 Ting 核准 119 → 911)
 
-- 分支 claude/mystifying-lehmann-4269c9,基準 4f5e2678,已併入 main db27c59a。只改顯示,醫學資料 0 筆變動。待裁清單 C3 的方案 (a)。
+- 分支 claude/mystifying-lehmann-4269c9,基準 4f5e2678,已併入 main 3fc2a76a。只改顯示,醫學資料 0 筆變動。待裁清單 C3 的方案 (a)。
 - **病名卡紅旗上畫面 0 → 159/160 張**(461 條,中英兩種模式);沒有紅旗的 tdis.yue_jing_bu_tiao 照舊掛標記。沿用病症卡的 redFlagRows。
 - 接線時補兩個缺口:10 條的急迫等級寫 *_referral,原本查不到就不印標籤;113 條的來源寫內部檔案路徑與記錄 id,提示改印那張卡的病名。
 - **上線前要做**:15 張、18 句中文紅旗寫「119」,美國要打 911。Ting 核准後只換數字,並把測試的 PENDING_119 改成 0。
 - **未處理**:字串形狀的 84 張(都標「骨架卡」)有 80 張來源欄註明未經課件或白名單查證,另 3 張部分內容待查;4 條等級標「儘速/緊急」而動作寫「立即就醫」(痞滿、吞酸、痔瘡、梅核氣),要 SOL 核對。
 - 停在診斷頁直接切語言,卡片不會重畫;提示文字在英文模式仍是中文。兩項都是既有行為,codex/learning-hub 已修、未併。
 - 量測:`node scripts/test-tdis-red-flag-render.js`(新,進 CI,含 4 條負控)→「PASS test-tdis-red-flag-render」。
+
+# 2026-12-22 — Codex · 藥櫃六項防錯
+
+- Ting 核准六項。分支 codex/inventory-six-guards，基準 0cd2cb32。範圍及驗收見 [團隊交接](docs/AI_TEAM_HANDOFF.md#藥櫃六項防錯codex)。
+- 虛構病例切換後殘留 1 → 0 味。空白盤點造成的誤扣 200 → 0 g。入庫預填效期 1 → 0。
+- 同名異劑型 1 → 2 個品項。相同兩列預設入庫 400 → 200 g。既有庫存、病例寫入 0 筆。
+- validate-herb-inventory 130 → 151 項，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
+- build-data、build-site、validate-content-junk exit 0。保留既有參考量提醒。發布後比對靜態資產與虛構帳本，不回填歷史資料。
+- 12/23 Claude 接手落地:Codex 用量用完、停在等 CI。那次 CI 紅在「分支要能併進 main」(run 51267271370;只有本檔衝突)。併入 main `db27c59a` 重跑,另刪 `FORM_WORDS` 重複的 `other` 鍵。
 
 # 2026-12-23 — CV14 針法矛盾也改為不顯示(Claude;Ting「CV14 也改，直接上線」)
 

@@ -375,6 +375,8 @@ async function twoDevices() {
   }
 }
 
+require("./test-herb-inventory-ui.js")(name => require("node:fs").readFileSync(path.join(__dirname, "../js", name), "utf8"), check);
+
 twoDevices().catch((e) => { check("兩台裝置測試跑完", () => "例外:" + (e && e.stack || e)); }).then(() => {
   if (failures.length) {
     console.error(`\nFAIL — ${failures.length} 項`);
