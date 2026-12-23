@@ -35,6 +35,15 @@ function overlay(record, items) {
   return r;
 }
 
+/** 跟 js/knowledge.js safetyList 同一個取法:中英各自先看 safety_info,沒有才用記錄頂層。 */
+const side = (r, k) => { const s = (r.safety_info || {})[k]; return s && s.length ? { from: "safety_info", list: s } : { from: "top", list: r[k] || [] }; };
+const shownList = (r, f) => [...side(r, f + "_zh").list, ...side(r, f + "_en").list];
+/** 兩側同層、等長,卡片才會中英配對;不然英文會掉到另一段。 */
+const pairing = (r, f) => {
+  const z = side(r, f + "_zh"), e = side(r, f + "_en");
+  return z.from === e.from && z.list.length === e.list.length ? [] : [`${f}: 畫面上中英配不起來(${z.from} ${z.list.length} / ${e.from} ${e.list.length})`];
+};
+
 // ---- 規則:回傳問題清單,空的就是過 ----
 const RULES = {
   LU1(r) {
@@ -61,6 +70,39 @@ const RULES = {
     }
     return bad;
   },
+  "herb.gan_cao"(r) {
+    const bad = [];
+    const shown = shownList(r, "cautions");
+    const all = text(r);
+    if (/醛固酮(減少|缺乏|低下)/.test(all) || /pseudo-?hypoaldosteron/i.test(all)) bad.push("假性醛固酮增多症寫成減少");
+    for (const v of [r.cautions, ...shown]) if (/500 ?mg/i.test(v || "")) bad.push("無出處的 500 mg 又出現在安全欄");
+    for (const [lang, inc, adi, sens, notHerb] of [["zh", /假性醛固酮增多症/, /不足以建立[^。]*ADI/, /敏感族群/, /不是甘草飲片重量/],
+      ["en", /pseudo(hyper)?aldosteronism/i, /ADI\) has not been established/, /Susceptible individuals/, /not a weight of licorice root/]]) {
+      const t = shown.filter((s) => (lang === "zh") === /[㐀-鿿]/.test(s)).join("\n");
+      for (const re of [inc, adi, sens, notHerb]) if (!re.test(t)) bad.push(`cautions_${lang}: 缺 ${re.source}`);
+    }
+    return bad.concat(pairing(r, "cautions"));
+  },
+  "herb.dan_shen"(r) {
+    const bad = [];
+    const caut = shownList(r, "cautions").join("\n"), contra = shownList(r, "contraindications").join("\n");
+    // import_artifacts 是留存原文的地方,不檢查
+    const live = text({ ...r, import_artifacts: null, modern_functions_detail_zh: null });
+    if (/血壓[^。；\n]{0,6}升高|血壓過高者忌用/.test(live)) bad.push("擴張血管卻寫血壓升高");
+    if (/(rais|increas|elevat)\w* blood pressure/i.test(live)) bad.push("英文寫血壓升高");
+    if (/止血|補氣/.test(live) || /stop\w* bleeding|tonif\w+ qi/i.test(live)) bad.push("單味功效仍列止血或補氣");
+    if (/涼血止血/.test(text(r.modern_functions_detail_zh))) bad.push("功效說明仍寫涼血止血");
+    for (const f of ["活血祛瘀", "通經止痛", "清心除煩", "涼血消癰"]) if (!(r.functions_zh || []).includes(f)) bad.push(`核心功效缺 ${f}`);
+    if ((r.functions_zh || []).length !== (r.actions_en || []).length) bad.push("functions_zh 與 actions_en 條數不同");
+    if (!/孕期應避免使用/.test(contra) || !/Avoid use during pregnancy/.test(contra)) bad.push("畫面上的禁忌區缺孕期警示");
+    if (/孕婦[^。；]{0,8}慎用。/.test(text(r.safety_info)) || /caution during pregnancy/i.test(contra)) bad.push("安全層仍把孕期寫成只是慎用");
+    if (!/增加低血壓風險/.test(caut) || !/increase the risk of hypotension/.test(caut)) bad.push("缺低血壓警示");
+    if (!/warfarin 者應避免併用/.test(caut)) bad.push("缺 warfarin 警示");
+    for (const w of ["藥理交互作用", "檢測干擾", "毒性風險"]) if (!caut.includes(w)) bad.push(`digoxin 沒分開寫:${w}`);
+    if (!/讀數改變不等於血中真實濃度改變/.test(caut)) bad.push("檢測干擾被當成真實濃度");
+    if (/經典古訓/.test(caut)) bad.push("慎用區被古訓佔住");
+    return bad.concat(pairing(r, "cautions"), pairing(r, "contraindications"));
+  },
 };
 /** 把當初的錯句放回去,每一個都必須被抓到。 */
 const SABOTAGE = {
@@ -73,8 +115,24 @@ const SABOTAGE = {
     (r) => { r.classical_refs.forEach((c) => { delete c.note_zh; }); },
     (r) => { r.cautions_en = r.cautions_en.slice(0, 1); },
   ],
+  "herb.gan_cao": [
+    (r) => { r.cautions = "可能產生「假性醛固酮減少症」。"; },
+    (r) => { r.cautions_zh[2] = "長期高劑量服用甘草甜素（每日超過 500mg，連續 1 個月）可能產生假性醛固酮增多症。"; },
+    (r) => { r.cautions_en[2] = "Prolonged high-dose glycyrrhizin (>500 mg/day for a month) may cause pseudoaldosteronism."; },
+    (r) => { r.cautions_en.splice(4, 1); },
+  ],
+  "herb.dan_shen": [
+    (r) => { r.cautions += "\n血壓過高者忌用：丹參擴張血管，血壓過高者使用恐導致血壓進一步升高。"; },
+    (r) => { r.functions_zh[1] = "止血"; },
+    (r) => { r.actions_en[1] = "Stop Bleeding"; },
+    (r) => { r.clinical_use_note += "補氣"; },
+    (r) => { r.safety_info.cautions_zh = ["Bastyr 經典古訓：「一味丹參散，功同四物湯」"]; },
+    (r) => { r.safety_info.toxicity_zh = "無毒。月經過多及孕婦慎用。"; },
+    (r) => { r.contraindications_zh.shift(); },
+    (r) => { r.cautions_zh = r.cautions_zh.filter((x) => !/檢測干擾/.test(x)); r.cautions_en = r.cautions_en.filter((x) => !/assay interference/.test(x)); },
+  ],
 };
-const BATCH = { LU1: "lu1" };
+const BATCH = { LU1: "lu1", "herb.gan_cao": "herbs", "herb.dan_shen": "herbs" };
 
 const points = read("data/acupoints/361.json");
 const herbs = read("data/herbs/herb_canon_shortlist.json").records;
