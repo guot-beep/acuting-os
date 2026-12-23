@@ -1228,21 +1228,21 @@
       "scope": "寫反的安全句修正(SOL 2026-12-21 裁決):LU1 批次 lu1;甘草、丹參批次 herbs",
       "record_count": "3",
       "source_verification": "partial",
-      "sol_review": "partial",
-      "clinical_safety": "partial",
-      "architecture_review": "partial",
-      "integration_readiness": "partial",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
+      "architecture_review": "approved",
+      "integration_readiness": "integrated",
       "blockers": [
-        "批次 lu1 已入庫(Ting 2026-12-22 核准)。批次 herbs(甘草、丹參)仍 REVIEW_ONLY,待 SOL 覆核與 Ting 核准,在 claude/herb-safety-review-20261221",
-        "SOURCE_PENDING:WHO 穴位標準、CNT 手冊、《中國藥典》原頁未核"
+        "SOURCE_PENDING(不擋入庫,尚未核原頁):WHO 穴位標準、CNT 手冊、《中國藥典》、三軍總醫院 C0084、古籍原版本"
       ],
       "integration_commits": [
-        "4201fd12"
+        "4201fd12",
+        "39448bdb"
       ],
       "branch": "claude/lu1-safety-review-20261221",
       "base_main_sha": "e0379699",
       "staging_dir": "data/staging/sol_safety_20261221",
-      "declared_status": "REVIEW_ONLY",
+      "declared_status": "INTEGRATED",
       "note": "取代 package07(甘草、丹參)與 package17(LU1 needling/acumethod/cautions)裡的同名條目;那幾條不要再落。"
     }
   ]
