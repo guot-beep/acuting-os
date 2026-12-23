@@ -5,7 +5,16 @@
 - 同名異劑型 1 → 2 個品項。相同兩列預設入庫 400 → 200 g。既有庫存、病例寫入 0 筆。
 - validate-herb-inventory 130 → 151 項，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
 - build-data、build-site、validate-content-junk exit 0。保留既有參考量提醒。發布後比對靜態資產與虛構帳本，不回填歷史資料。
-- 12/23 Claude 接手落地:Codex 用量用完、停在等 CI。那次 CI 紅在搜尋排序那步(run 51267271370),與藥櫃無關。併入 main `4f5e2678` 重跑,另刪 `FORM_WORDS` 重複的 `other` 鍵。
+- 12/23 Claude 接手落地:Codex 用量用完、停在等 CI。那次 CI 紅在「分支要能併進 main」(run 51267271370;只有本檔衝突)。併入 main `db27c59a` 重跑,另刪 `FORM_WORDS` 重複的 `other` 鍵。
+
+# 2026-12-23 — CV14 針法矛盾也改為不顯示(Claude;Ting「CV14 也改，直接上線」)
+
+- 只改顯示,穴位資料 0 筆變動。危險句寫 shallow oblique insertion directed inferiorly **only**,針法寫直刺 0.3～0.8 寸,改印「來源衝突」。不顯示針法的穴 23 → 24。
+- 規則:危險句只准斜刺/橫刺,就是不准直刺;只限深淺、或有條件准直刺的不算。28 個有危險句的穴裡,現在 0 個還印著相反的直刺指示。
+- 考點句「直刺或向下斜刺［深度不顯示］」只留斜刺(CV14、BL10);研究描述的原話不改寫(ST12)。提示句改寫成「本卡自己的安全警告禁止或限制直刺」,原句「禁忌欄寫嚴禁直刺」對 CV14(只准斜刺)與 ST12(嚴禁直刺「過深」)都不準。
+- **待 SOL 裁**:課件 AP Point Book p.332(CV14)、p.343(GV1)都寫直刺,跟危險句相反。兩穴的說法並列在 `data/audits/point_depth_dossier.json`。
+- **沒動、待 Ting 決定**:開真畫面掃 24 個被擋的穴,中文模式的【安全提醒】沒有經過守門,ST12(「宜直刺 0.3-0.5 寸」「嚴格控制在 0.3–0.5 吋」)與 SP21(「僅可斜刺 0.3–0.5 吋」)仍印深度;英文模式 0 穴。ST12 的刺法另在 SOL 的 S1。
+- 測試:`node scripts/test-point-danger-render.js`、`node scripts/test-withheld-depth.js`(各加 4 條,含負控)。
 
 # 2026-12-23 — 更正:C7 診後摘要落地後的通過數是 77,不是 78(Claude)
 
