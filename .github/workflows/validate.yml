@@ -283,6 +283,8 @@ jobs:
 
       - name: Safety-direction regressions (LU1 / licorice / danshen)
         run: node scripts/test-safety-direction-regressions.js
+      - name: withheld needling depth never leaks to other sections
+        run: node scripts/test-withheld-depth.js
       - name: knowledge review queue shape
         run: node scripts/knowledge-ingest.js queue --check
       - name: patient education contract (red flags, clinical states, D39 triggers, external image allowlist)
