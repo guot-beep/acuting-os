@@ -48,6 +48,13 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-22 Claude:審核佇列第二輪(P13、P14 正文逐張讀過)
+
+- **等 Ting 核准**:P13 第一批 383 條、80 張病症卡,名單在 `data/staging/p13_first_batch_20261222/approval_request.json`;模擬入庫後病症驗證器 0 缺陷、棘輪沒有退步。
+- **SOL**:引擎現在會抓正文裡的急症、禁忌、停藥指示,多出 225 條要 SOL 與臨床安全(總數 1,352)。
+- **Antigravity**:第二輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。
+- 蠲痹湯已由 Ting 裁定,下面那一項不用再等。
+
 ## 2026-12-22 Claude:審核佇列重審
 
 退件清單(Antigravity 照著修)在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引);逐包原因在 `data/ingest/review_queue.json`。
