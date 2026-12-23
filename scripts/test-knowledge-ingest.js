@@ -209,6 +209,17 @@ t("新增卡片:要 draft、不准 _staged、重名擋下;合格的寫入", () =
   assert.ok(read(root, "data/pathology/condition_canon_shortlist.json").records.some((r) => r.id === "cond.de_quervain"));
 });
 
+t("新症狀卡:taxonomy_ids 對分類詞彙表,不對症狀卡;其他欄位的壞 id 照擋", () => {
+  const root = fixtureRoot();
+  fs.mkdirSync(path.join(root, "data/config"), { recursive: true });
+  fs.writeFileSync(path.join(root, "data/config/symptom_taxonomy.json"), JSON.stringify({ categories: [{ id: "sym.pain" }] }));
+  const card = (id, x) => ({ item_id: id, op: "add_record", record_id: `sym.${id}`, record: { id: `sym.${id}`, name_zh: `測試${id}`, name_en: `Test ${id}`, review_status: "draft", ...x }, sources: SRC });
+  const res = KI.evaluate(new KI.Store(root), patch([card("ok", { taxonomy_ids: ["sym.pain"] }), card("bad", { taxonomy_ids: ["sym.nope"] }), card("ref", { taxonomy_ids: ["sym.pain"], differentiation_zh: [{ points_to: ["pattern.nope"] }], differentiation_en: [{ points_to: ["pattern.nope"] }] })]), approvalsFile(root, ARCH));
+  assert.ok(!statusOf(res, "ok").reasons.some((r) => /unknown_/.test(r)));
+  assert.ok(statusOf(res, "bad").reasons.includes("unknown_taxonomy_id: sym.nope"));
+  assert.ok(statusOf(res, "ref").reasons.some((r) => r.startsWith("unknown_id_reference: pattern.nope")));
+});
+
 t("新欄位(集合裡沒人用過)擋下;登記進 field_extensions 後才收", () => {
   const root = fixtureRoot();
   const items = [

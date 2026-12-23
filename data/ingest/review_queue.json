@@ -128,7 +128,7 @@
       "branch": "antigravity/p08-patient-education-research-20261216",
       "head_sha": "5da806c7",
       "base_main_sha": "ab129e42",
-      "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev7)",
+      "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev7);R4 子包:個人化衛教 15 模組、8 語言、插圖規格(SOL-ANTI-20261221-R4)",
       "record_count": "15 主題",
       "source_verification": "in_review",
       "sol_review": "in_review",
@@ -136,9 +136,10 @@
       "architecture_review": "partial",
       "integration_readiness": "on_hold",
       "blockers": [
-        "DEC_05 有條件通過(2026-12-22):Rev 8 要補四個洞,見 docs/PATIENT_EDUCATION_CONTRACT.md §3",
-        "SOL 未驗收;驗收前不開放自動選取",
-        "patient_education 正式集合等第一批內容核准才登記"
+        "R4 研究與 staging 要 Ting 授權解除暫停(登記規格已備妥);正式上線繼續暫停",
+        "DEC_05 架構有條件通過:Rev 8 要補四個洞,見 docs/PATIENT_EDUCATION_CONTRACT.md §3",
+        "SOL 未驗收;驗收前不開放選取",
+        "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08",
@@ -149,26 +150,24 @@
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
       },
-      "architecture_review_note": "39 個合成情境重跑 0 個斷言錯誤;畫面端未測(沒有畫面)。"
+      "architecture_review_note": "Rev 7:39 個合成情境 0 個斷言錯誤;另餵 10 種壞輸入,四類沒處理好。R4 本機 Rev 2 草稿用契約檢查 0/15 符合。畫面端未測(沒有畫面)。"
     },
     {
-      "package_id": "package08_r4",
-      "branch": "antigravity/p08-r4-patient-education-studio-20261222",
-      "scope": "R4 個人化衛教:15 個模組 + cond.rhabdomyolysis、sym.myalgia 兩張新卡(SOL-ANTI-20261221-R4)",
-      "record_count": "15 模組 + 2 新卡(未交件)",
-      "source_verification": "pending",
+      "package_id": "package08_r4_cards",
+      "branch": "claude/r4-patient-education-governance-20261222",
+      "scope": "R4 需要的兩張新卡提案:cond.rhabdomyolysis、sym.myalgia(不建 cond.doms)",
+      "record_count": "2 新卡",
+      "source_verification": "in_review",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "partial",
+      "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "分支尚未建立(2026-12-22 登記)",
-        "相依 P08 Rev 8",
-        "D41 待 Ting 核准;Production Authorization = NOT_GRANTED"
+        "SOL 與臨床安全審核"
       ],
       "integration_commits": [],
-      "staging_dir": "data/staging/package08_r4",
-      "architecture_review_note": "本機 Rev2 草稿用契約檢查 0/15 符合,退件清單在派工單。"
+      "staging_dir": "data/staging/package08/r4_cards",
+      "architecture_review_note": "check:待核准 2、擋下 0。中醫鑑別欄刻意留空,要有教材頁碼才寫。"
     },
     {
       "package_id": "package09",

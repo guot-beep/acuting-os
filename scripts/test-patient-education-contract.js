@@ -59,10 +59,13 @@ eq("契約與 AVS 都沒有讀學習層", /acuting-case-learning|AcuTingCaseLear
 
 // --- 模組
 const good = () => ({ id: "edu.demo", title_en: "Demo", title_zh: "示範", review_status: "draft", auto_selectable: false, external_image: "allowed", trigger_refs: ["sym.neck_pain"],
-  actions: [{ action_id: "edu.demo.warmth", domain: "thermal_therapy_hot_cold", evidence_layer: "evidence_informed", target_site: "shoulder", requires: ["functional.thermalSensation"], instruction_en: "Warm pack.", instruction_zh: "溫敷。" }],
+  actions: [{ action_id: "edu.demo.warmth", domain: "thermal_therapy_hot_cold", evidence_layer: "evidence_informed", target_site: "shoulder", evidence_status: "source_verified", source_ids: ["1"], requires: ["functional.thermalSensation"], instruction_en: "Warm pack.", instruction_zh: "溫敷。" }],
   defined_red_flags: [{ tier: "emergency", text_en: "Call.", text_zh: "就醫。" }], contraindications: [{ text_en: "No.", text_zh: "不可。" }], stop_conditions: [{ text_en: "Stop.", text_zh: "停止。" }],
   teach_back_en: "When?", teach_back_zh: "何時?", sources: [{ type: "pubmed", id: "1", locator: "x" }] });
 const known = new Set(["sym.neck_pain"]);
+const tr = (m) => ({ status: "ai_draft_requires_qualified_clinical_language_review", source_hash: C.sourceHash(m),
+  strings: { title: "T", teach_back: "T", "action:edu.demo.warmth": "T", "defined_red_flags:0": "T", "contraindications:0": "T", "stop_conditions:0": "T" } });
+{ const m = good(); m.translations = { ko: tr(m) }; eq("AI 草稿翻譯可交件", C.checkModule(m, { known }), []); }
 eq("合格模組", C.checkModule(good(), { known }), []);
 const breaks = {
   "核准自填": (m) => { m.review_status = "approved"; }, "自動選取": (m) => { m.auto_selectable = true; }, "佔位 id": (m) => { m.trigger_refs = ["SOURCE_PENDING"]; },
@@ -71,6 +74,9 @@ const breaks = {
   "紅旗只有英文": (m) => { delete m.defined_red_flags[0].text_zh; }, "沒有急症紅旗": (m) => { m.defined_red_flags[0].tier = "same_day"; },
   "病人文字有代碼": (m) => { m.actions[0].instruction_en = "See cond.migraine"; }, "動作 id 不屬於模組": (m) => { m.actions[0].action_id = "edu.other.a"; },
   "AI 當來源": (m) => { m.sources[0].type = "gemini"; }, "沒寫外送": (m) => { delete m.external_image; },
+  "沒寫來源狀態": (m) => { delete m.actions[0].evidence_status; }, "來源指不到": (m) => { m.actions[0].source_ids = ["9"]; },
+  "翻譯自填已審": (m) => { m.translations = { ko: { ...tr(m), status: "clinically_reviewed", reviewed_by: "x", reviewed_at: "2026-12-01" } }; },
+  "翻譯缺句": (m) => { m.translations = { ko: tr(m) }; delete m.translations.ko.strings.teach_back; },
 };
 for (const [n, f] of Object.entries(breaks)) { const m = good(); f(m); eq(`模組:${n}`, C.checkModule(m, { known }).length > 0, true); }
 
@@ -84,6 +90,23 @@ const no = { "帶病例": inp({ case: {} }), "帶備註": inp({ note: "x" }), "�
   "敏感主題": inp({}, { external_image: "never" }), "場景有代碼": inp({}, { illustration_scene_en: "Show cond.migraine" }), "場景有數字": inp({}, { illustration_scene_en: "Person aged 67" }),
   "場景有中文": inp({}, { illustration_scene_en: "肩痛" }), "版型": inp({ preset: "toString" }) };
 for (const [n, i] of Object.entries(no)) eq(`不可匯出:${n}`, C.buildIllustrationPrompt(i).ok, false);
+
+// --- 語言
+const okm = () => ({ ...good(), review_status: "approved", review_due_at: "2027-12-01" });
+const signed = (m) => ({ ...tr(m), status: "clinically_reviewed", reviewed_by: "reviewer", reviewed_at: "2026-12-01" });
+eq("中英可交付", ["en", "zh-Hant"].map((l) => C.localeDeliverable(okm(), l).ok), [true, true]);
+eq("沒翻譯就擋,不改印英文", C.localeDeliverable(okm(), "vi"), { ok: false, reason: "TRANSLATION_MISSING" });
+{ const m = okm(); m.translations = { ko: tr(m) }; eq("AI 草稿不可交付", C.localeDeliverable(m, "ko").reason, "TRANSLATION_NOT_REVIEWED");
+  m.translations.ko = signed(m); eq("審過可交付", C.localeDeliverable(m, "ko").ok, true);
+  m.actions[0].instruction_en = "Changed."; eq("英文改過,翻譯失效", C.localeDeliverable(m, "ko").reason, "TRANSLATION_OUTDATED"); }
+
+// --- Mode B
+const pin = (x = {}, m = {}) => ({ module: { ...okm(), ...m }, preset: "a4_print", actionIds: ["edu.demo.warmth"], locales: ["en", "zh-Hant"], evaluationDate: "2026-12-22", redFlags: open, clinicianConfirmed: true, ...x });
+{ const r = C.buildPosterDraftPrompt(pin()); eq("Mode B 只出草稿,安全句齊全", [r.ok, r.draftOnly, r.requiresHumanReview, ["Warm pack.", "溫敷。", "! Call.", "! 就醫。", "! Stop.", "! No."].every((t) => r.prompt.includes(t)), /edu\./.test(r.prompt)], [true, true, true, true, false]); }
+const nob = { "沒確認": pin({ clinicianConfirmed: undefined }), "帶病例": pin({ case: {} }), "自由文字": pin({ actionIds: ["take rest"] }), "4 條": pin({ actionIds: ["a", "b", "c", "d"] }), "三語": pin({ locales: ["en", "zh-Hant", "ko"] }),
+  "未審語言": pin({ locales: ["en", "vi"] }), "急症": pin({ redFlags: { lifestyleAllowed: false } }), "敏感主題": pin({}, { external_image: "never" }), "未核准": pin({}, { review_status: "draft" }), "過期": pin({}, { review_due_at: "2026-01-01" }),
+  "來源待查": pin({}, { actions: [{ ...good().actions[0], evidence_status: "source_pending" }] }) };
+for (const [n, i] of Object.entries(nob)) eq(`Mode B 擋:${n}`, C.buildPosterDraftPrompt(i).ok, false);
 
 if (fails.length) { console.error(`FAIL — ${fails.length} 條\n${fails.join("\n")}`); process.exit(1); }
 console.log(`PASS — ${pass} 條`);

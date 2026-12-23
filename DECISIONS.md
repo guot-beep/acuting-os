@@ -1403,4 +1403,6 @@ Context: 量到的現況(2026-12-16 main)——同一件事「這筆在不在 NC
 2. 疾病用既有 `cond.*`,功能限制放 `functionalStatus`,只有當下安全狀態與醫囑才是 `safety.*`。八個提案收 4、退 4。
 3. 臨床狀態一本帳 `case.clinicalStates[]`,append-only;「有」要有確認人與理由才能解除;不知道一律擋。
 4. DOMS 不是疾病,不建 `cond.doms`;新卡只有 `cond.rhabdomyolysis` 與 `sym.myalgia`,走一般 `add_record` 審核。
-5. 外部 AI 只畫沒有字的插圖,prompt 用允許清單,收不到病例資料。
+5. 外部 AI:Mode A(無字插圖)為預設;Mode B(整張海報草稿)受控、預設關。兩者都用允許清單,收不到病例資料。
+6. 8 個語言;沒經合格譯者審過的翻譯不給病人,也不默默改印英文。
+7. `edu.*` 集合開檔時整筆列為安全層,要 SOL 與臨床安全兩個核准。

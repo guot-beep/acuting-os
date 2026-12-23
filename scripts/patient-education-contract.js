@@ -135,8 +135,43 @@ function assessRedFlags(screen) {
 // ---------------------------------------------------------------------------
 // 模組檢查(契約 §2)
 const CJK = /[㐀-鿿]/;
+/** 8 個語言。en、zh-Hant 是模組本文(_en / _zh);其餘 6 個放 translations,沒經合格譯者審過就不能給病人。 */
+const BASE_LOCALES = { en: "en", "zh-Hant": "zh" };
+const EXTRA_LOCALES = ["zh-Hans", "ko", "ru", "ja", "es", "vi"];
+const TRANSLATION_STATUS = ["ai_draft_requires_qualified_clinical_language_review", "clinically_reviewed"];
+const EVIDENCE_STATUS = ["source_verified", "source_pending"];
 const INTERNAL_ID = /\b(pattern|cond|tdis|safety|modality|metric|avs|herb|formula|point|pair|note|case|sym|drug|rf|edu|functional)\.[a-z0-9_]/i;
 const NAMED_SOURCES = require("./lib/knowledge-collections.js").NAMED_SOURCE_TYPES;
+
+/** 病人看得到的全部文字,攤平成 { key: text }。翻譯要逐 key 對齊,少一條就不能交付。 */
+function patientStrings(m, lang) {
+  const out = { title: m["title_" + lang], teach_back: m["teach_back_" + lang] };
+  (Array.isArray(m.actions) ? m.actions : []).forEach((a) => { if (isObj(a)) out["action:" + a.action_id] = a["instruction_" + lang]; });
+  for (const k of ["defined_red_flags", "contraindications", "stop_conditions"]) {
+    (Array.isArray(m[k]) ? m[k] : []).forEach((c, i) => { if (isObj(c)) out[k + ":" + i] = c["text_" + lang]; });
+  }
+  return out;
+}
+/** 英文本文的指紋。英文改過,舊翻譯就自動失效。 */
+function sourceHash(m) {
+  return require("crypto").createHash("sha256").update(JSON.stringify(patientStrings(m, "en"))).digest("hex").slice(0, 16);
+}
+/** 這個模組能不能用這個語言交給病人。不行就說原因,絕不默默改印英文。 */
+function localeDeliverable(m, locale) {
+  const no = (reason) => ({ ok: false, reason });
+  if (!isObj(m) || m.review_status !== "approved") return no("MODULE_NOT_APPROVED");
+  if (Object.prototype.hasOwnProperty.call(BASE_LOCALES, locale)) {
+    return Object.values(patientStrings(m, BASE_LOCALES[locale])).every(text) ? { ok: true, strings: patientStrings(m, BASE_LOCALES[locale]) } : no("TEXT_MISSING");
+  }
+  if (!EXTRA_LOCALES.includes(locale)) return no("LOCALE_UNKNOWN");
+  const t = isObj(m.translations) ? m.translations[locale] : null;
+  if (!isObj(t)) return no("TRANSLATION_MISSING");
+  if (t.status !== "clinically_reviewed" || !text(t.reviewed_by) || !isDate(t.reviewed_at)) return no("TRANSLATION_NOT_REVIEWED");
+  if (t.source_hash !== sourceHash(m)) return no("TRANSLATION_OUTDATED");
+  const strings = isObj(t.strings) ? t.strings : {};
+  if (!Object.keys(patientStrings(m, "en")).every((k) => text(strings[k]))) return no("TRANSLATION_INCOMPLETE");
+  return { ok: true, strings };
+}
 
 function checkPair(errs, at, en, zh) {
   if (!text(en) || !text(zh)) { errs.push(`${at}: 中英要成對`); return; }
@@ -172,6 +207,10 @@ function checkModule(m, { known } = {}) {
     actionIds.add(a.action_id);
     if (!DOMAINS.includes(a.domain)) errs.push(`${at}: domain 不認得`);
     if (!EVIDENCE_LAYERS.includes(a.evidence_layer)) errs.push(`${at}: evidence_layer 不認得`);
+    if (!EVIDENCE_STATUS.includes(a.evidence_status)) errs.push(`${at}: evidence_status 要寫 source_verified 或 source_pending`);
+    const srcIds = new Set((Array.isArray(m.sources) ? m.sources : []).map((x) => isObj(x) && x.id));
+    if (!Array.isArray(a.source_ids) || (a.evidence_status === "source_verified" && !a.source_ids.length)) errs.push(`${at}: source_ids 要列出支持這一條的來源`);
+    else for (const id of a.source_ids) if (!srcIds.has(id)) errs.push(`${at}: source_ids 指到 sources 沒有的 ${String(id).slice(0, 40)}`);
     checkPair(errs, `${at}.instruction`, a.instruction_en, a.instruction_zh);
     if (!Array.isArray(a.requires)) errs.push(`${at}: requires 要是陣列(沒有條件就 [])`);
     else for (const k of a.requires) {
@@ -201,6 +240,17 @@ function checkModule(m, { known } = {}) {
   checkPair(errs, "teach_back", m.teach_back_en, m.teach_back_zh);
   if (!Array.isArray(m.sources) || !m.sources.length) errs.push("sources 必填");
   else m.sources.forEach((s, i) => { if (!isObj(s) || !NAMED_SOURCES.has(s.type) || !text(s.id) || !text(s.locator)) errs.push(`sources[${i}]: type/id/locator 不齊或不是具名來源`); });
+  if (m.translations !== undefined) {
+    if (!isObj(m.translations)) errs.push("translations 要是物件");
+    else for (const [loc, t] of Object.entries(m.translations)) {
+      if (!EXTRA_LOCALES.includes(loc)) { errs.push(`translations: 不認得語言 ${loc}`); continue; }
+      if (!isObj(t) || t.status !== TRANSLATION_STATUS[0] || t.reviewed_by || t.reviewed_at) errs.push(`translations.${loc}: 交件時只能是 AI 草稿,不准自填已審`);
+      if (isObj(t) && t.source_hash !== sourceHash(m)) errs.push(`translations.${loc}: source_hash 對不上現在的英文`);
+      const strings = isObj(t) && isObj(t.strings) ? t.strings : {};
+      for (const k of Object.keys(patientStrings(m, "en"))) if (!text(strings[k])) errs.push(`translations.${loc}: 缺 ${k}`);
+      for (const v of Object.values(strings)) if (INTERNAL_ID.test(String(v))) errs.push(`translations.${loc}: 有內部代碼`);
+    }
+  }
   return errs;
 }
 
@@ -234,9 +284,41 @@ function buildIllustrationPrompt(input) {
     + `${foods.length ? ` Show: ${foods.join(", ")}.` : ""} No text, letters, numbers, logos, needles or medicine containers.` };
 }
 
+const POSTER_INPUT_KEYS = ["module", "preset", "actionIds", "locales", "evaluationDate", "redFlags", "clinicianConfirmed"];
+/**
+ * Mode B(受控輔助,預設關):整張海報的草稿 prompt。只放審過的模組原文,逐字鎖定;同樣收不到病例。
+ * 選了哪幾條是醫師為這位病人挑的,所以只能傳 action id,由這裡取原文,不能傳文字。
+ * 產物永遠是草稿:人工六點檢查過才能給病人。
+ */
+function buildPosterDraftPrompt(input) {
+  const reasons = [];
+  if (!isObj(input)) return { ok: false, reasons: ["INPUT_MISSING"] };
+  for (const k of Object.keys(input)) if (!POSTER_INPUT_KEYS.includes(k)) reasons.push(`UNEXPECTED_INPUT:${k}`);
+  const m = isObj(input.module) ? input.module : {};
+  if (input.clinicianConfirmed !== true) reasons.push("CLINICIAN_NOT_CONFIRMED");
+  if (!Object.prototype.hasOwnProperty.call(PRESETS, String(input.preset))) reasons.push("PRESET_UNKNOWN");
+  if (m.external_image !== "allowed") reasons.push("MODULE_EXTERNAL_IMAGE_NOT_ALLOWED");
+  if (!isDate(input.evaluationDate) || !isDate(m.review_due_at) || input.evaluationDate > m.review_due_at) reasons.push("MODULE_REVIEW_EXPIRED_OR_UNDATED");
+  if (!isObj(input.redFlags) || input.redFlags.lifestyleAllowed !== true) reasons.push("RED_FLAG_GATE_CLOSED");
+  const ids = Array.isArray(input.actionIds) ? input.actionIds : [];
+  const known = new Map((Array.isArray(m.actions) ? m.actions : []).filter(isObj).map((a) => [a.action_id, a]));
+  if (!ids.length || ids.length > 3 || new Set(ids).size !== ids.length || ids.some((id) => !known.has(id))) reasons.push("ACTIONS_INVALID");
+  else if (ids.some((id) => known.get(id).evidence_status !== "source_verified")) reasons.push("ACTION_SOURCE_PENDING");
+  const locales = Array.isArray(input.locales) ? input.locales : [];
+  if (!locales.length || locales.length > 2 || new Set(locales).size !== locales.length) reasons.push("LOCALES_INVALID");
+  const got = locales.map((l) => [l, localeDeliverable(m, l)]);
+  for (const [l, d] of got) if (!d.ok) reasons.push(`${d.reason}:${String(l).slice(0, 12)}`);
+  if (reasons.length) return { ok: false, reasons };
+  const blocks = got.map(([l, { strings: x }]) => [`[${l}]`, x.title, ...ids.map((id, i) => `${i + 1}. ${x["action:" + id]}`),
+    ...Object.keys(x).filter((k) => /^(stop_conditions|contraindications|defined_red_flags):/.test(k)).map((k) => `! ${x[k]}`), x.teach_back].join("\n"));
+  const body = blocks.join("\n\n");
+  if (INTERNAL_ID.test(body)) return { ok: false, reasons: ["TEXT_HAS_INTERNAL_ID"] };
+  return { ok: true, draftOnly: true, requiresHumanReview: true, prompt: `Health-education handout, ${PRESETS[input.preset]}. Render the text below exactly as written. Do not add, remove, shorten or translate anything. Keep every line starting with "!" fully visible.\n\n${body}` };
+}
+
 module.exports = { CONTRACT, DOMAINS, EVIDENCE_LAYERS, TIERS, REGISTRY_TIER, NEW_SAFETY_KEYS, EXISTING_SAFETY_KEYS, REJECTED_SAFETY_KEYS,
   FUNCTIONAL_KEYS, PER_VISIT_KEYS, STATES, TRIGGER_FIELDS, resolveClinicalState, resolveThermalSensation, collectTriggers, assessRedFlags,
-  checkModule, buildIllustrationPrompt };
+  BASE_LOCALES, EXTRA_LOCALES, sourceHash, localeDeliverable, checkModule, buildIllustrationPrompt, buildPosterDraftPrompt };
 
 // ---------------------------------------------------------------------------
 if (require.main === module) {
