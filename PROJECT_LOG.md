@@ -1,3 +1,12 @@
+# 2026-12-22 — Codex · 藥櫃六項防錯
+
+- Ting 核准六項。分支 codex/inventory-six-guards，基準 0cd2cb32。範圍及驗收見 [團隊交接](docs/AI_TEAM_HANDOFF.md#藥櫃六項防錯codex)。
+- 虛構病例切換後殘留 1 → 0 味。空白盤點造成的誤扣 200 → 0 g。入庫預填效期 1 → 0。
+- 同名異劑型 1 → 2 個品項。相同兩列預設入庫 400 → 200 g。既有庫存、病例寫入 0 筆。
+- validate-herb-inventory 130 → 151 項，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
+- build-data、build-site、validate-content-junk exit 0。保留既有參考量提醒。發布後比對靜態資產與虛構帳本，不回填歷史資料。
+- 12/23 Claude 接手落地:Codex 用量用完、停在等 CI。那次 CI 紅在「分支要能併進 main」(run 51267271370;只有本檔衝突)。併入 main `db27c59a` 重跑,另刪 `FORM_WORDS` 重複的 `other` 鍵。
+
 # 2026-12-23 — CV14 針法矛盾也改為不顯示(Claude;Ting「CV14 也改，直接上線」)
 
 - 只改顯示,穴位資料 0 筆變動。危險句寫 shallow oblique insertion directed inferiorly **only**,針法寫直刺 0.3～0.8 寸,改印「來源衝突」。不顯示針法的穴 23 → 24。

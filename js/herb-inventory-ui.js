@@ -55,6 +55,9 @@
     const id = p.knowledgeId || (p.nameZh ? findKnowledgeId(p.kind, p.nameZh, p.nameEn) : "");
     return `<button type="button" class="hi-kb" data-hi-kb="${attr(kind)}|${attr(id)}" title="打開${kind === "formula" ? "方劑" : "中藥"}卡">${esc(text || (kind === "formula" ? "方劑卡" : "中藥卡"))} ↗</button>`;
   }
+  function productOption(p) {
+    return [p.nameZh, p.brand, H.FORMS[p.form], p.code].filter(Boolean).map(esc).join(" · ");
+  }
   function productName(p) {
     return `${p.frequent ? `<span class="hi-star" title="常用">★</span> ` : ""}${esc(p.nameZh)}${p.organic ? ` <span class="hi-pill hi-ok">有機</span>` : ""}
       <small>${esc(p.nameEn)} · ${esc(p.brand)}${p.code ? " · " + esc(p.code) : ""}${originText(p) ? " · " + esc(originText(p)) : ""}</small>`;
@@ -232,7 +235,7 @@
     return `<div class="hi-two">
       <section class="hi-panel">
         <h3>記一筆用量</h3>
-        <label class="hi-f"><span>藥品</span><select id="hiUsePid"><option value="">選一個…</option>${inv.products.filter((x) => !x.archived).map((x) => `<option value="${attr(x.id)}" ${x.id === useDraft.pid ? "selected" : ""}>${esc(x.nameZh)} · ${esc(x.brand)}</option>`).join("")}</select></label>
+        <label class="hi-f"><span>藥品</span><select id="hiUsePid"><option value="">選一個…</option>${inv.products.filter((x) => !x.archived).map((x) => `<option value="${attr(x.id)}" ${x.id === useDraft.pid ? "selected" : ""}>${productOption(x)}</option>`).join("")}</select></label>
         <div id="hiUseLotHint">${usageLotHint(p, onDate)}</div>
         <div class="hi-grid2">
           <label class="hi-f"><span>用了幾克</span><input id="hiUseG" type="number" inputmode="decimal" min="0.5" step="0.5" value="${attr(useDraft.grams)}" placeholder="例:6"></label>
@@ -255,13 +258,13 @@
     return `<div class="hi-two">
       <section class="hi-panel">
         <h3>入庫一批</h3>
-        <label class="hi-f"><span>藥品(新品項請先在右邊建立)</span><select id="hiRecvPid"><option value="">選一個…</option>${inv.products.filter((x) => !x.archived).map((x) => `<option value="${attr(x.id)}" ${x.id === recvDraft.pid ? "selected" : ""}>${esc(x.nameZh)} · ${esc(x.brand)} · ${x.packageG} g</option>`).join("")}</select></label>
+        <label class="hi-f"><span>藥品(新品項請先在右邊建立)</span><select id="hiRecvPid"><option value="">選一個…</option>${inv.products.filter((x) => !x.archived).map((x) => `<option value="${attr(x.id)}" ${x.id === recvDraft.pid ? "selected" : ""}>${productOption(x)} · ${x.packageG} g</option>`).join("")}</select></label>
         <div class="hi-grid2">
           <label class="hi-f"><span>包裝數</span><input id="hiRecvN" type="number" min="1" value="1"></label>
           <label class="hi-f"><span>每包裝克數</span><input id="hiRecvPkg" type="number" min="1" value="${p ? p.packageG : 100}"></label>
           <label class="hi-f"><span>總價(美金)</span><input id="hiRecvPrice" type="number" min="0" step="0.01" placeholder="例:24.50"></label>
           <label class="hi-f"><span>批號 Lot</span><input id="hiRecvLot" placeholder="瓶身上的批號"></label>
-          <label class="hi-f"><span>有效期限</span><input id="hiRecvExp" type="date" value="${H.addMonths(today(), 30)}"></label>
+          <label class="hi-f"><span>有效期限</span><input id="hiRecvExp" required placeholder="瓶身 YYYY-MM 或 YYYY-MM-DD" aria-describedby="hiExpHint"><small class="hi-hint" id="hiExpHint" aria-live="polite"></small></label>
           <label class="hi-f"><span>購買日</span><input id="hiRecvDate" type="date" value="${today()}"></label>
           <label class="hi-f"><span>購買地點</span><input id="hiRecvPlace" placeholder="例:百家中藥行、台北 永康藥局"></label>
         </div>
@@ -297,25 +300,31 @@
   let bulkText = "", bulkPreview = null;
   function bulkHtml() {
     const rows = bulkPreview ? bulkPreview.rows : [];
-    const ok = rows.filter((r) => !r.errors.length);
+    const ok = rows.filter(r => !r.errors.length && !r.duplicate);
+    const repeats = rows.filter(r => r.duplicate).length;
     return `<section class="hi-panel" id="hiBulk"><h3>一次貼上清單建檔</h3>
       <p class="hi-hint">從 Excel / Google 試算表選取整張表複製貼上(第一列放標題),或照下面範例一行一筆。認得的標題:品名、品牌、種類、劑型、品牌編號、每包克數、包數、現有克數、價格(美金)、效期、購買日、購買地、地點、產地、製造地、有機、常用、批號。
         效期可寫 2027-08-31、2027/8/31 或只寫 2027-08(當月最後一天)。「現有克數」可填 2X100（2 包 × 100 g，共 200 g）。有「包數」又有「現有克數」時,會先入買的量、再記一筆「建檔時已用掉」,每克成本才算得對。</p>
       <textarea id="hiBulkText" rows="7" spellcheck="false" placeholder="${attr(BULK_EXAMPLE)}">${esc(bulkText)}</textarea>
       <div class="hi-toolbar"><button type="button" id="hiBulkPreview">預覽</button><button type="button" id="hiBulkExample">放入範例</button>
-        ${bulkPreview ? `<button type="button" class="hi-primary" id="hiBulkApply" ${ok.length ? "" : "disabled"}>建立 ${ok.length} 筆</button><span class="hi-hint">${rows.length - ok.length ? `${rows.length - ok.length} 列有錯,不會建立` : "全部可以建立"}</span>` : ""}</div>
+        ${bulkPreview ? `<button type="button" class="hi-primary" id="hiBulkApply" ${ok.length ? "" : "disabled"}>建立 ${ok.length} 筆</button><span class="hi-hint">${rows.length - ok.length - repeats} 列有錯${repeats ? ` · ${repeats} 列疑似重複，預設跳過` : ""}</span>` : ""}</div>
       ${bulkPreview ? `<div class="hi-table-wrap"><table class="hi-table"><thead><tr><th>列</th><th>品名</th><th>種類 · 劑型</th><th class="num">現有</th><th class="num">US$</th><th>效期</th><th>購買地</th><th>狀態</th></tr></thead><tbody>
-        ${rows.map((r) => `<tr><td class="num">${r.line}</td><td>${esc(r.product.nameZh || "—")} <small class="hi-hint">${esc(r.product.brand)}</small></td>
+        ${rows.map((r) => `<tr><td class="num">${r.line}</td><td>${esc(r.product.nameZh || "—")} <small class="hi-hint">${esc(r.product.brand)} ${esc(r.product.code)}</small>${r.lot?.lotNo ? `<br>批號 ${esc(r.lot.lotNo)}` : ""}</td>
           <td>${H.KINDS[r.product.kind]} · ${H.FORMS[r.product.form]}</td><td class="num">${r.lot ? fmtG(r.lot.stockG) : "—"}</td><td class="num">${r.lot ? r.lot.price : "—"}</td>
           <td>${r.lot ? esc(r.lot.expiry) : "—"}</td><td>${H.SOURCES[r.product.source]}</td>
-          <td>${r.errors.length ? `<span class="hi-pill hi-warn">${r.errors.map(esc).join(";")}</span>` : r.warnings.length ? `<span class="hi-pill hi-amber">${r.warnings.map(esc).join(";")}</span>` : `<span class="hi-pill hi-ok">OK</span>`}</td></tr>`).join("")}
+          <td>${r.duplicate ? `<label><input type="checkbox" data-hi-repeat="${r.line}">第 ${r.line} 列確為另一次進貨（+${fmtG(r.lot.stockG)}）</label><br>` : ""}${r.errors.length ? `<span class="hi-pill hi-warn">${r.errors.map(esc).join(";")}</span>` : r.warnings.length ? `<span class="hi-pill hi-amber">${r.warnings.map(esc).join(";")}</span>` : `<span class="hi-pill hi-ok">OK</span>`}</td></tr>`).join("")}
       </tbody></table></div>` : ""}
     </section>`;
   }
 
   // ── 開藥紀錄 ──
   let rxLens = "patient", rxPick = "";
-  const rxDraft = { patientCode: "", sexAge: "", caseId: "", condition: "", category: "", pattern: "", note: "", items: [{ productId: "", gpd: "", days: "7" }] };
+  // Session-only drafts. Never copy a prescription to another case or to an unlinked form.
+  const rxDrafts = new Map();
+  let rxDraft = newRxDraft();
+  function newRxDraft() {
+    return { patientCode: "", sexAge: "", caseId: "", condition: "", category: "", pattern: "", note: "", items: [{ productId: "", gpd: "", days: "7" }] };
+  }
   function homeCases() {
     const cases = typeof clinicalCases !== "undefined" ? clinicalCases : [];
     return cases.filter((c) => c.clinicSite === "home");
@@ -361,7 +370,7 @@
       <aside class="hi-panel"><h3>開一張方(自家病人)</h3>
         ${hc.length ? `<label class="hi-f"><span>從自家病例帶入</span><select id="hiRxCase"><option value="">— 不連病例 —</option>${hc.map((c) => `<option value="${attr(c.id)}" ${c.id === d.caseId ? "selected" : ""}>${esc((S ? S.caseLabelText(c) : "") || c.displayCode || c.patientCode)} · ${esc(c.caseTitle || "")}</option>`).join("")}</select></label>` : `<p class="hi-hint">還沒有看診地點是「自家」的病例;可以直接填病人代號,或先在病例標籤把看診地點設成自家。</p>`}
         <div class="hi-grid2">
-          <label class="hi-f"><span>病人顯示代號</span><input id="hiRxCode" list="hiRxCodes" value="${attr(d.patientCode)}" placeholder="例:AQZ"></label>
+          <label class="hi-f"><span>病人顯示代號</span><input id="hiRxCode" ${d.caseId ? "readonly" : 'list="hiRxCodes"'} value="${attr(d.patientCode)}" placeholder="例:AQZ"></label>
           <label class="hi-f"><span>性別/年齡</span><input id="hiRxSex" value="${attr(d.sexAge)}" placeholder="F/41"></label>
           <label class="hi-f"><span>病症</span><input id="hiRxCond" list="hiRxConds" value="${attr(d.condition)}" placeholder="例:失眠"></label>
           <label class="hi-f"><span>❤️ 類別</span><select id="hiRxCat"><option value="">—</option>${Object.keys(CATS).map((k) => `<option value="${k}" ${d.category === k ? "selected" : ""}>${esc(catLabel(k))}</option>`).join("")}</select></label>
@@ -371,7 +380,7 @@
         <datalist id="hiRxCodes">${[...new Set(inv.rx.map((r) => r.patientCode))].map((c) => `<option value="${attr(c)}">`).join("")}</datalist>
         <datalist id="hiRxConds">${[...new Set(inv.rx.map((r) => r.condition))].map((c) => `<option value="${attr(c)}">`).join("")}</datalist>
         ${d.items.map((l, i) => `<div class="hi-grid3 hi-rx-line">
-          <label class="hi-f"><span>藥 ${i + 1}</span><select data-hi-xi="${i}" data-hi-xk="productId"><option value="">選藥…</option>${inv.products.filter((p) => !p.archived).map((p) => `<option value="${attr(p.id)}" ${p.id === l.productId ? "selected" : ""}>${esc(p.nameZh)} · ${esc(p.brand)}</option>`).join("")}</select></label>
+          <label class="hi-f"><span>藥 ${i + 1}</span><select data-hi-xi="${i}" data-hi-xk="productId"><option value="">選藥…</option>${inv.products.filter((p) => !p.archived).map((p) => `<option value="${attr(p.id)}" ${p.id === l.productId ? "selected" : ""}>${productOption(p)}</option>`).join("")}</select></label>
           <label class="hi-f"><span>每天幾克</span><input type="number" step="0.5" min="0" data-hi-xi="${i}" data-hi-xk="gpd" value="${attr(l.gpd)}"></label>
           <label class="hi-f"><span>幾天</span><input type="number" min="1" data-hi-xi="${i}" data-hi-xk="days" value="${attr(l.days)}"></label></div>`).join("")}
         <div class="hi-toolbar"><button type="button" id="hiRxAdd">+ 再加一味 / 一方</button></div>
@@ -729,15 +738,28 @@
     el.querySelector("#hiBulkExample")?.addEventListener("click", () => { bulkText = BULK_EXAMPLE; bulkPreview = null; render(); root().querySelector("#hiBulk")?.scrollIntoView({ block: "start" }); });
     el.querySelector("#hiBulkPreview")?.addEventListener("click", () => {
       bulkText = val(el, "hiBulkText");
-      bulkPreview = H.parseBulk(bulkText, inv.products);
+      bulkPreview = H.parseBulk(bulkText, inv.products, inv.lots);
       if (!bulkPreview.rows.length) msg = { text: "沒有讀到任何一列", ok: false };
       render(); root().querySelector("#hiBulk")?.scrollIntoView({ block: "start" });
     });
+    const confirmedLines = () => new Set(Array.from(el.querySelectorAll("[data-hi-repeat]:checked"), x => Number(x.dataset.hiRepeat)));
+    el.querySelectorAll("[data-hi-repeat]").forEach(box => box.addEventListener("change", () => {
+      const count = bulkPreview.rows.filter(r => !r.errors.length && !r.duplicate).length + confirmedLines().size;
+      const apply = el.querySelector("#hiBulkApply");
+      apply.disabled = count === 0;
+      apply.textContent = `建立 ${count} 筆`;
+    }));
     el.querySelector("#hiBulkApply")?.addEventListener("click", () => {
       try {
         if (!bulkPreview || bulkText !== bulkInput?.value) throw new Error("內容已變更，請重新預覽");
-        const res = H.applyBulk(inv, H.parseBulk(bulkText, inv.products).rows, newId, today(), findKnowledgeId);
-        if (commit(res.data, `已建立 ${res.products} 個品項、入庫 ${res.lots} 批`)) { bulkText = ""; bulkPreview = null; tab = "stock"; }
+        const fresh = H.parseBulk(bulkText, inv.products, inv.lots);
+        if (JSON.stringify(fresh.rows) !== JSON.stringify(bulkPreview.rows)) {
+          bulkPreview = null;
+          throw new Error("庫存已變更，請重新預覽");
+        }
+        const res = H.applyBulk(inv, fresh.rows, newId, today(), findKnowledgeId, confirmedLines());
+        if (!res.products && !res.lots) throw new Error("沒有新增品項或批次，未寫入");
+        if (commit(res.data, `已建立 ${res.products} 個品項、入庫 ${res.lots} 批${res.skipped ? `，跳過 ${res.skipped} 列疑似重複` : ""}`)) { bulkText = ""; bulkPreview = null; tab = "stock"; }
       } catch (err) { msg = { text: err.message, ok: false }; }
       render();
     });
@@ -745,11 +767,19 @@
       const lot = inv.lots.find((l) => l.id === b.dataset.hiAdjust);
       const cell = b.closest(".hi-lot");
       if (!cell || cell.querySelector(".hi-adjust-form")) return;
-      cell.insertAdjacentHTML("beforeend", `<span class="hi-adjust-form"><label class="hi-f"><span>實際還剩幾克</span><input type="number" step="0.5" min="0" value="${H.lotRemaining(inv, lot.id)}"></label><input placeholder="原因(選填)"><button type="button" class="hi-primary">記盤點</button></span>`);
+      cell.insertAdjacentHTML("beforeend", `<span class="hi-adjust-form"><label class="hi-f"><span>實際還剩幾克</span><input type="number" step="0.01" min="0" required value="${H.lotRemaining(inv, lot.id)}"></label><input placeholder="原因(選填)"><button type="button" class="hi-primary">記盤點</button></span>`);
       const [gEl, nEl, ok] = cell.querySelectorAll(".hi-adjust-form input, .hi-adjust-form button");
+      gEl.addEventListener("input", () => gEl.setCustomValidity(""));
       ok.addEventListener("click", () => {
         try {
-          const delta = Number(gEl.value) - H.lotRemaining(inv, lot.id);
+          const actual = gEl.valueAsNumber, before = H.lotRemaining(inv, lot.id);
+          if (!Number.isFinite(actual) || actual < 0 || Math.abs(actual * 100 - Math.round(actual * 100)) > 1e-8) {
+            gEl.setCustomValidity("請輸入實際克數，最多兩位小數。空白不代表 0。");
+            gEl.reportValidity();
+            return;
+          }
+          const delta = actual - before;
+          if (actual === 0 && before > 0 && !window.confirm(`確認盤點歸零？批號 ${lot.lotNo || "—"}，${before} g → 0 g`)) return;
           if (!delta) { msg = { text: "跟帳上一樣,沒有調整", ok: true }; return render(); }
           commit(H.adjust(inv, lot.id, delta, today(), "adjust", nEl.value, newId), `已記盤點(${delta > 0 ? "+" : ""}${Math.round(delta * 10) / 10} g)`);
         } catch (e) { msg = { text: e.message, ok: false }; }
@@ -804,11 +834,26 @@
     const cost = () => { const price = Number(val(el, "hiRecvPrice")), g = Number(val(el, "hiRecvN")) * Number(val(el, "hiRecvPkg")); const c = el.querySelector("#hiRecvCost"); if (c) c.textContent = price > 0 && g > 0 ? `每克 US$ ${(price / g).toFixed(3)} · 共 ${g} g` : "輸入總價後,這裡顯示每克成本。"; };
     ["hiRecvPrice", "hiRecvN", "hiRecvPkg"].forEach((id) => el.querySelector("#" + id)?.addEventListener("input", cost));
     el.querySelector("#hiRecvPid")?.addEventListener("change", (e) => { recvDraft.pid = e.target.value; render(); });
+    const exp = el.querySelector("#hiRecvExp");
+    exp?.addEventListener("input", () => {
+      exp.setCustomValidity("");
+      const date = H.bulkDate(exp.value);
+      el.querySelector("#hiExpHint").textContent = date ? "入帳效期 " + date + "（只有年月時取月底）" : "";
+    });
     el.querySelector("#hiRecvSave")?.addEventListener("click", () => {
       try {
-        if (!recvDraft.pid) throw new Error("先選藥品");
-        const r = H.receiveLot(inv, { productId: recvDraft.pid, gramsInit: Number(val(el, "hiRecvN")) * Number(val(el, "hiRecvPkg")), price: Number(val(el, "hiRecvPrice")),
-          lotNo: val(el, "hiRecvLot").trim(), expiry: val(el, "hiRecvExp"), purchaseDate: val(el, "hiRecvDate") || today(), place: val(el, "hiRecvPlace").trim() }, newId);
+        const p = product(recvDraft.pid);
+        if (!p || p.archived || val(el, "hiRecvPid") !== p.id) throw new Error("先選藥品");
+        const expiry = H.bulkDate(exp.value);
+        if (!expiry) {
+          exp.setCustomValidity("請依瓶身填有效期限，只有年月時取該月最後一天");
+          exp.reportValidity();
+          return;
+        }
+        const lot = { productId: p.id, gramsInit: Number(val(el, "hiRecvN")) * Number(val(el, "hiRecvPkg")), price: Number(val(el, "hiRecvPrice")),
+          lotNo: val(el, "hiRecvLot").trim(), expiry, purchaseDate: val(el, "hiRecvDate") || today(), place: val(el, "hiRecvPlace").trim() };
+        const r = H.receiveLot(inv, lot, newId);
+        if (H.duplicateLot(inv.lots, lot) && !window.confirm(`${p.nameZh} · ${lot.lotNo || "無批號"} 已有相似批次。確認是另一次進貨，再加 ${lot.gramsInit} g？`)) return;
         commit(r.data, `已入庫 ${product(recvDraft.pid).nameZh} ${r.lot.gramsInit} g,每克 US$ ${H.costPerGram(r.lot).toFixed(3)}`);
       } catch (e) { msg = { text: e.message, ok: false }; }
       render();
@@ -830,15 +875,17 @@
     el.querySelectorAll("[data-hi-rx-lens]").forEach((b) => b.addEventListener("click", () => { rxLens = b.dataset.hiRxLens; rxPick = ""; render(); }));
     el.querySelectorAll("[data-hi-rx-pick]").forEach((b) => b.addEventListener("click", () => { rxPick = b.dataset.hiRxPick; render(); }));
     const keep = () => {
-      Object.assign(rxDraft, { patientCode: val(el, "hiRxCode").trim().toUpperCase(), sexAge: val(el, "hiRxSex").trim(), condition: val(el, "hiRxCond").trim(),
+      Object.assign(rxDraft, { patientCode: rxDraft.caseId ? rxDraft.patientCode : val(el, "hiRxCode").trim().toUpperCase(), sexAge: val(el, "hiRxSex").trim(), condition: val(el, "hiRxCond").trim(),
         category: val(el, "hiRxCat"), pattern: val(el, "hiRxPat").trim(), note: val(el, "hiRxNote").trim() });
       el.querySelectorAll("[data-hi-xi]").forEach((x) => { rxDraft.items[Number(x.dataset.hiXi)][x.dataset.hiXk] = x.value; });
     };
+    el.querySelector("#hiRxSave")?.closest(".hi-panel")?.addEventListener("input", keep);
     el.querySelector("#hiRxCase")?.addEventListener("change", (e) => { keep(); fillRxFromCase(e.target.value); render(); });
     el.querySelector("#hiRxAdd")?.addEventListener("click", () => { keep(); rxDraft.items.push({ productId: "", gpd: "", days: rxDraft.items[0].days || "7" }); render(); });
     el.querySelector("#hiRxSave")?.addEventListener("click", () => {
       keep();
       try {
+        checkRxLink(el);
         const r = H.prescribe(inv, Object.assign({}, rxDraft, { date: today() }), newId);
         if (commit(r.data, `已開方:${r.rx.patientCode} ${r.rx.condition},共扣 ${fmtG(H.rxTotal(r.rx))}`)) {
           rxLens = "patient"; rxPick = r.rx.patientCode;
@@ -913,17 +960,40 @@
   }
 
   // 從自家病例帶入開方欄位(代號、性別年齡、病症、類別、證型)
+  const linkedCode = c => String(window.AcuTingCaseSearch?.caseLabel(c)?.displayCode || c.displayCode || c.patientCode || "").trim().toUpperCase();
+  function resolveHomeCase(caseId) {
+    const found = homeCases().filter(c => c.id === caseId);
+    return found.length === 1 ? found[0] : null;
+  }
   function fillRxFromCase(caseId) {
-    const c = caseId && typeof clinicalCases !== "undefined" ? clinicalCases.find((x) => x.id === caseId) : null;
-    rxDraft.caseId = c ? c.id : "";
-    if (!c) return;
-    const S = window.AcuTingCaseSearch;
-    const label = S ? S.caseLabel(c) : {};
-    rxDraft.patientCode = label.displayCode || c.patientCode || "";
-    rxDraft.sexAge = label.sexAge || "";
-    rxDraft.condition = c.caseTitle || c.chiefComplaint || "";
-    rxDraft.category = c.categoryPrimary || "";
-    rxDraft.pattern = (c.tcmPatterns || [])[0] || "";
+    const c = caseId && resolveHomeCase(caseId);
+    const next = newRxDraft();
+    if (c && linkedCode(c)) {
+      const code = linkedCode(c);
+      const cached = rxDrafts.get(c.id);
+      if (cached && cached.code === code && cached.patient === c.patientCode) {
+        rxDraft = cached.draft;
+        return;
+      }
+      const label = window.AcuTingCaseSearch?.caseLabel(c);
+      Object.assign(next, { caseId: c.id, patientCode: code, sexAge: label?.sexAge || "",
+        condition: c.caseTitle || c.chiefComplaint || "", category: c.categoryPrimary || "", pattern: (c.tcmPatterns || [])[0] || "" });
+      rxDrafts.set(c.id, { code, patient: c.patientCode, draft: next });
+    } else if (caseId) {
+      msg = { text: "無法核對病例及代號，請重新選擇病例", ok: false };
+    }
+    rxDraft = next;
+  }
+  function checkRxLink(el) {
+    const id = rxDraft.caseId;
+    if (val(el, "hiRxCase") !== id) throw new Error("病例選取已變更，請重新選擇");
+    if (!id) return;
+    const c = resolveHomeCase(id), cached = rxDrafts.get(id);
+    if (!c || !cached || cached.draft !== rxDraft || cached.patient !== c.patientCode ||
+        !cached.code || linkedCode(c) !== cached.code || rxDraft.patientCode !== cached.code ||
+        val(el, "hiRxCode").trim().toUpperCase() !== cached.code) {
+      throw new Error("病例與代號不符，未扣庫存。請重新選擇病例");
+    }
   }
 
   // 病例頁呼叫:這個病例在藥櫃的開藥紀錄(只讀),以及「開藥」入口
@@ -946,7 +1016,6 @@
   function startRxForCase(caseId) {
     ensure();
     fillRxFromCase(caseId);
-    rxDraft.items = [{ productId: "", gpd: "", days: "7" }];
     tab = "rx";
     if (window.location.hash === "#ws/herbinv") render();
     else window.location.hash = "#ws/herbinv";
