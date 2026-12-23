@@ -13,21 +13,30 @@
     "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。"
   ],
   "updated_at": "2026-12-22",
-  "main_sha": "c9d4166d",
+  "main_sha": "fe7f7b9b",
   "totals": {
     "packages": 39,
     "with_contract_patch": 21,
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3279,
-    "blocked": 312,
+    "needs_approval": 3443,
+    "blocked": 134,
     "awaiting": {
-      "ting": 978,
-      "sol": 1127,
-      "clinical_safety": 1127
+      "ting": 1030,
+      "sol": 1239,
+      "clinical_safety": 1239
     },
-    "no_sol_or_ting_gate": 1558
+    "no_sol_or_ting_gate": 1558,
+    "superseded_items": 14,
+    "by_class": {
+      "A_architecture_only": 0,
+      "B_shape_or_evidence_returned": 134,
+      "C_clinical_safety": 1239,
+      "D_ting": 2204,
+      "E_superseded": 14,
+      "note": "D 含引擎不要求 SOL/Ting 的新增條目:架構已看過,但仍是醫學內容,不能只憑架構核准入庫。P18 另有 75 條夾帶急診或停藥指示,引擎算在 D,實際要先給 SOL。"
+    }
   },
   "packages": [
     {
@@ -43,8 +52,8 @@
       "architecture_review": "approved",
       "integration_readiness": "partial",
       "blockers": [
-        "Track A 考綱對照:已整理成 data/exams/board_topic_map.json(300 列 draft,退役 id 與過期 exam id 已改),逐列等人審",
-        "Track E SWCS1/3 檢驗:data/exams 沒有檢驗項目的正式入庫契約"
+        "Track A 考綱對照:data/exams/board_topic_map.json 300 列 draft,等 Ting 決定",
+        "Track E:契約已定(docs/KNOWLEDGE_PATCH_CONTRACT.md「檢驗與檢查」)。SWCS1 15 組轉 exam.*,SWCS3 9 類轉 lab.*;lab.* 等第一批核准才開集合"
       ],
       "integration_commits": [
         "db86829c"
@@ -86,14 +95,15 @@
         ],
         "ready": 0,
         "needs_approval": 35,
-        "blocked": 8,
+        "blocked": 0,
         "awaiting": {
           "architecture": 35,
           "ting": 32,
           "sol": 19,
           "clinical_safety": 19
         },
-        "no_sol_or_ting_gate": 0
+        "no_sol_or_ting_gate": 0,
+        "superseded": 8
       },
       "research_branch": "antigravity/p07-academic-safety-research-20261216"
     },
@@ -244,7 +254,8 @@
       "blockers": [
         "Bastyr 針灸 CEE 官方範圍檔不在 curriculum/,要 Ting 提供",
         "穴位分類新增鍵要連同讀取端一起改,由 Claude 做",
-        "肩前穴缺卡待來源與核准"
+        "肩前穴缺卡待來源與核准",
+        "13 領域已轉成 data/exams/school_exam_scope.json(17 類,12 類有資料、5 類標缺口),標明不是官方範圍"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package11",
@@ -539,8 +550,10 @@
       "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "退件 86 條:風險因子要交物件(factor / direction / modifiable / source),純字串畫面讀不到(32 條);針灸範圍的 evidence 自創等級(54 條),只能用 guideline / label_derived / course / clinical_judgment / unknown",
-        "其餘待核准;針灸範圍含「注意事項」,補核准時要 SOL + 臨床安全"
+        "退件剩 32 條:風險因子要交物件(factor / direction / modifiable / source)",
+        "Claude 已把 54 條針灸範圍的自創證據等級改成 unknown,原等級保留在 note;審核看 claude_lift 那份",
+        "cond.h_pylori_infection、cond.acute_kidney_injury 的針灸範圍寫停藥,沒寫由開藥醫師決定;cond.cad 的「絕不可建議停用」會被同一條檢查誤判,一起改寫",
+        "針灸範圍含注意事項,核准時要 SOL + 臨床安全"
       ],
       "integration_commits": [],
       "branch": "antigravity/p13-condition-deepening-batch2-20261216",
@@ -555,17 +568,19 @@
           "p13_batch2_29_conditions.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 146,
-        "blocked": 86,
+        "needs_approval": 200,
+        "blocked": 32,
         "awaiting": {
-          "architecture": 146,
+          "architecture": 200,
           "ting": 25,
-          "sol": 0,
-          "clinical_safety": 0
+          "sol": 54,
+          "clinical_safety": 54
         },
-        "no_sol_or_ting_gate": 121
+        "no_sol_or_ting_gate": 121,
+        "note": "數字以 claude_lift 那份為準"
       },
-      "architecture_review_note": "2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。"
+      "architecture_review_note": "2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。",
+      "claude_lift": "data/staging/queue_lift_20261222/p13_batch2_29_conditions.patch.json"
     },
     {
       "package_id": "package13_batch3",
@@ -577,8 +592,9 @@
       "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "退件 84 條:風險因子要交物件(factor / direction / modifiable / source),純字串畫面讀不到(26 條);針灸範圍的 evidence 自創等級(58 條),同 batch2",
-        "其餘待核准;針灸範圍含「注意事項」,補核准時要 SOL + 臨床安全"
+        "退件剩 26 條:風險因子要交物件(factor / direction / modifiable / source)",
+        "Claude 已把 58 條針灸範圍的自創證據等級改成 unknown,原等級保留在 note;審核看 claude_lift 那份",
+        "針灸範圍含注意事項,核准時要 SOL + 臨床安全"
       ],
       "integration_commits": [],
       "branch": "antigravity/p13-condition-deepening-batch3-20261216",
@@ -593,17 +609,19 @@
           "p13_batch3_29_final_p1_conditions.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 142,
-        "blocked": 84,
+        "needs_approval": 200,
+        "blocked": 26,
         "awaiting": {
-          "architecture": 142,
+          "architecture": 200,
           "ting": 11,
-          "sol": 0,
-          "clinical_safety": 0
+          "sol": 58,
+          "clinical_safety": 58
         },
-        "no_sol_or_ting_gate": 131
+        "no_sol_or_ting_gate": 131,
+        "note": "數字以 claude_lift 那份為準"
       },
-      "architecture_review_note": "2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。"
+      "architecture_review_note": "2026-12-22:原本標通過,模擬入庫後正式驗證器報錯,改回部分通過。29 篇 PMID 都存在,標題對得上。",
+      "claude_lift": "data/staging/queue_lift_20261222/p13_batch3_29_final_p1_conditions.patch.json"
     },
     {
       "package_id": "package14",
@@ -650,10 +668,10 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "partial",
+      "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "醫學內容未核准(逐條名單由 check 印出)"
+        "模擬入庫 0 新缺陷(2026-12-22),架構通過;醫學內容未核准:40 條 deepen 要 Ting,275 條新增也要她點頭"
       ],
       "integration_commits": [],
       "branch": "antigravity/p14-tcm-pattern-deepening-batch2-20261216",
@@ -737,14 +755,15 @@
         ],
         "ready": 0,
         "needs_approval": 110,
-        "blocked": 5,
+        "blocked": 0,
         "awaiting": {
           "architecture": 110,
           "ting": 58,
           "sol": 85,
           "clinical_safety": 85
         },
-        "no_sol_or_ting_gate": 25
+        "no_sol_or_ting_gate": 25,
+        "superseded": 5
       },
       "research_branch": "antigravity/p17-acupoints-high-risk-batch1-20261216"
     },
@@ -776,14 +795,15 @@
         ],
         "ready": 0,
         "needs_approval": 132,
-        "blocked": 1,
+        "blocked": 0,
         "awaiting": {
           "architecture": 132,
           "ting": 62,
           "sol": 100,
           "clinical_safety": 100
         },
-        "no_sol_or_ting_gate": 30
+        "no_sol_or_ting_gate": 30,
+        "superseded": 1
       }
     },
     {
@@ -870,7 +890,7 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "理學檢查 15 項轉 add_record,欄位照現有 50 張:indications_* → screens_for_*,if_positive_referral_guidance_* → if_positive,sources → field_sources",
-        "檢驗 24 項與影像 11 項:先留 staging,跟 package06 Track E 一起等檢驗集合契約",
+        "檢驗 24 項照契約「檢驗與檢查」轉 lab.*,跟 package06 Track E 重複的只交一張;影像 11 項另案",
         "轉診與紅旗要 SOL + 臨床安全"
       ],
       "integration_commits": [],
@@ -1232,11 +1252,10 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "partial",
+      "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "退件 52 條(26 張的 inquiry 中英):新增的 156 個問診面向用 angle / question,正式欄位是 dimension / why,寫進去畫面是空的",
-        "2 個 PMID 指到不相干的論文:32698780 是乳癌篩檢(要的是 AUA/SUFU 血尿指引),37252751 是氟斑牙(要的是 2023 更年期非荷爾蒙治療聲明,應為 37252752)",
+        "Claude 已轉好:156 個問診面向改成 dimension / why,2 個 PMID 改成 32698717(AUA/SUFU 血尿)與 37252752(更年期非荷爾蒙聲明),書目已對過;審核看 claude_lift 那份",
         "10 條夾帶急診或停藥指示,要 SOL 看過;Ting 未核准 deepen"
       ],
       "integration_commits": [],
@@ -1253,17 +1272,19 @@
           "p18_symptoms_batch6_26.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 46,
-        "blocked": 52,
+        "needs_approval": 98,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 46,
-          "ting": 20,
+          "architecture": 98,
+          "ting": 72,
           "sol": 2,
           "clinical_safety": 2
         },
-        "no_sol_or_ting_gate": 26
+        "no_sol_or_ting_gate": 26,
+        "note": "數字以 claude_lift 那份為準"
       },
-      "architecture_review_note": "2026-12-22:原本標通過,改回部分通過。血尿指引的正確 PMID 由 Antigravity 查證後交,不猜。"
+      "architecture_review_note": "2026-12-22:原本標通過,改回部分通過。血尿指引的正確 PMID 由 Antigravity 查證後交,不猜。",
+      "claude_lift": "data/staging/queue_lift_20261222/p18_symptoms_batch6_26.patch.json"
     },
     {
       "package_id": "cross_package_quality_audit",

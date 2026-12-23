@@ -100,13 +100,13 @@ action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷
 | 包 | 退件 | 要改什麼 |
 |---|---|---|
 | `package13` | 76 | 風險因子改成物件 `{factor, direction, modifiable, source}`;`direction` 只能是 `increases` / `decreases`,`modifiable` 是 true / false。針灸範圍改成物件 `{can_treat, precautions, co_management, evidence, source}` |
-| `package13_batch2` / `batch3` | 86 / 84 | 風險因子同上;`evidence` 只能用 `guideline` `label_derived` `course` `clinical_judgment` `unknown`,原本的「證據有限」「不適用」寫進 `note` |
-| `package18_batch6` | 52 | 問診面向的 `angle` → `dimension`、`question` → `why`。PMID 37252751 → 37252752;32698780 是乳癌篩檢,換成 AUA/SUFU 血尿指引的正確 PMID(自己查證) |
+| `package13_batch2` / `batch3` | 剩 32 / 26 | 只剩風險因子(同上)。證據等級 112 條 Claude 已轉好,**從 `data/staging/queue_lift_20261222/` 那兩份接著改**。另外改寫 `cond.h_pylori_infection`、`cond.acute_kidney_injury`、`cond.cad` 的 `co_management`:講到停藥一律寫「由開藥醫師決定」 |
+| `package18_batch6` | 0 | 不用再改:Claude 已轉好並核對兩個 PMID(37252752、32698717),在 `data/staging/queue_lift_20261222/` |
 | `package07` / `package17` / `package17_batch2` | 8 / 5 / 1 | 甘草、丹參、LU1 已由 SOL 安全更正上線,從 patch 拿掉 |
 | `package17_batch3` | — | BL40 英文刺深(1.0–1.5 寸,中文 0.5–1 寸)跟新增的警告打架,要用 `correct` 一起交。CV16 由 Claude 另案處理 |
 | `package07_batch2` | — | 轉契約格式;PMID 15238367 是西洋參,不能掛人參 |
 | `package15_16` | — | 轉契約格式,不開新欄位:併入現有 `cautions` / `contraindications` / `pharmaceutical_latin`;劑量單獨交並附出處;方劑禁忌要教材頁碼。蠲痹湯先不交,等 Ting 裁定版本 |
-| `package18_19` | — | 只轉理學檢查 15 項(`add_record`):`indications_*` → `screens_for_*`、`if_positive_referral_guidance_*` → `if_positive`、`sources` → `field_sources`;檢驗與影像先留著 |
+| `package18_19` | — | 只轉理學檢查 15 項(`add_record`):`indications_*` → `screens_for_*`、`if_positive_referral_guidance_*` → `if_positive`、`sources` → `field_sources`;檢驗照 `docs/KNOWLEDGE_PATCH_CONTRACT.md`「檢驗與檢查」轉 `lab.*`,影像先留著。P06 Track E 也照同一節,兩包重複的檢驗只交一張 |
 
 ### P09 / P10 / P11 架構審查(2026-12-22)
 
