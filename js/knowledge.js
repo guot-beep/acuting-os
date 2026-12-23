@@ -594,6 +594,8 @@
   const pharmDrugs = (K.pharmDrugs && K.pharmDrugs.records) || [];
   const pharmClassById = new Map(((K.pharmDrugClasses && K.pharmDrugClasses.records) || []).map((c) => [c.id, c]));
   const pharmTargetById = new Map(((K.pharmDrugTargets && K.pharmDrugTargets.records) || []).map((t) => [t.id, t]));
+  /** 一張藥卡的全部標的記錄(舊卡只有 drugtarget_id;規則在 js/drug-target-query.js)。 */
+  const pharmTargetsOf = (d) => window.AcuTingDrugTargets.targetIdsOf(d).map((id) => pharmTargetById.get(id)).filter(Boolean);
   const formulaById = new Map(formulas.map((record) => [record.id, record]));
   const herbById = new Map(herbs.map((record) => [record.id, record]));
 
@@ -1530,8 +1532,9 @@
             return [base, sub].filter(Boolean).join(" · ") || "待補";
           })()],
           ["作用標的 Target", (() => {
-            const t = pharmTargetById.get(record.drugtarget_id);
-            if (t) return modeText(t.name_zh || t.name_en, t.name_en || t.name_zh);
+            // 多標的藥(drugtarget_ids,2026-12-21 原子化契約)要全部列出;只讀單數欄位會讓第二個標的消失。
+            const names = pharmTargetsOf(record).map((t) => modeText(t.name_zh || t.name_en, t.name_en || t.name_zh));
+            if (names.length) return names.join(contentMode === "english" ? "; " : "；");
             // 沒有標的時,資料自己解釋了為什麼(「滲透作用不經受體,drugtarget_id
             // 刻意為 null」)。印那句話,比印「待補」誠實 —— 待補暗示總有一天會補。
             return usableText(record.target_note_zh) || usableText(record.target_note_en) || "待補";
@@ -1963,10 +1966,13 @@
       : "";
 
     const gradedRows = Array.isArray(record.drug_interactions_graded) ? record.drug_interactions_graded : [];
+    /* 修 bug(2026-12-23,安全,凍結例外):12 種藥把後果寫在 interaction_en,這裡只讀 effect_*,
+     * 於是只印藥名 —— phenelzine 印「SSRIs」,沒印「Potentially fatal Serotonin Syndrome」。沒有中文的照印英文原文。 */
+    const gradedEffect = (g) => modeText(g.effect_zh || g.effect_en || g.interaction_en, g.effect_en || g.interaction_en || g.effect_zh);
     const graded = gradedRows.length
       ? `<ul>${gradedRows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           const sev = g.severity || g.grade || "";
           return `<li><strong>${esc(who)}</strong>${sev ? ` <span class="k-tag">${esc(sev)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("")}</ul>`
@@ -1976,13 +1982,14 @@
       boxed,
       acuBlock,
       detailSection("禁忌", "Contraindications", pair(record.contraindications_zh, record.contraindications_en)),
-      detailSection("與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label", (() => {
+      detailSection(...((record.herb_drug_interactions_graded || []).length ? ["與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label"] : ["與中藥的交互作用", "Herb-drug interactions"]), (() => {
+        // 只有逐味分級的那幾張是標籤點名的;自由註記不一定,標題不替它宣稱。
         // herb_drug_interactions_graded(8 種藥)逐味列出標籤點名的中藥 ——
         // 對一個中西醫並用的診所,這是這張卡最直接的用途,先前完全沒上過畫面。
         const rows = Array.isArray(record.herb_drug_interactions_graded) ? record.herb_drug_interactions_graded : [];
         const list = rows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           return `<li><strong>${esc(who)}</strong>${g.severity ? ` <span class="k-tag">${esc(g.severity)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("");
         return (list ? `<ul>${list}</ul>` : "") + pair(record.herb_drug_interaction_note_zh, record.herb_drug_interaction_note_en);
@@ -2881,13 +2888,13 @@
     const classes = [...new Set(pharmDrugs.map(classNameOf).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
     const renderPharm = (list) => list.map((d) => {
-      const target = pharmTargetById.get(d.drugtarget_id);
+      const targets = pharmTargetsOf(d);
       // A gap_note is the honest state of a field nobody could source yet, so
       // it is shown rather than hidden — the card should not read as complete.
       const gap = usableText(d.gap_note_zh);
       const answer = `
           <p class="k-meta">${esc(classNameOf(d))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
-          ${target ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(modeText(target.name_zh || target.name_en, target.name_en || target.name_zh))}</p>` : ""}
+          ${targets.length ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(targets.map((t) => modeText(t.name_zh || t.name_en, t.name_en || t.name_zh)).join(contentMode === "english" ? "; " : "；"))}</p>` : ""}
           ${usableText(d.mechanism_zh) || usableText(d.mechanism_en) ? `<p class="k-meta">${esc(modeText(d.mechanism_zh || d.mechanism_en, d.mechanism_en || d.mechanism_zh))}</p>` : ""}
           ${d.mnemonic_en ? `<p class="k-tags"><span class="k-chip k-chip--mnemonic">${esc(d.mnemonic_en)}</span></p>` : ""}`;
       return `
@@ -3556,6 +3563,14 @@
         ? (p.treatment_principle_en || p.treatment_principle_zh || "")
         : (p.treatment_principle_zh || p.treatment_principle_en || "");
 
+      // 標本與治療安全(P14 欄位契約 2026-12-21,PATTERN_CARD_TEMPLATE §4.7)
+      const ROOT_BRANCH = { root: ["標本：本", "Root (ben)"], branch: ["標本：標", "Branch (biao)"], both: ["標本：標本兼見", "Root and branch"] };
+      const treatmentSafety = [
+        ["禁忌", "Contraindications", p.contraindications_zh, p.contraindications_en],
+        ["慎用", "Cautions", p.cautions_zh, p.cautions_en],
+        ["誤治後果", "If mistreated", p.mistreatment_consequence_zh, p.mistreatment_consequence_en],
+      ].map(([zh, en, a, b]) => [isEn ? en : zh, (isEn ? firstNonEmptyList(b, a) : firstNonEmptyList(a, b)).map(usableText).filter(Boolean)]).filter(([, rows]) => rows.length);
+
       const formulas = firstNonEmptyList(p.primary_formula_ids, p.typical_formulas);
       const points = firstNonEmptyList(p.primary_acupoint_ids, p.typical_points);
       const conditions = firstNonEmptyList(p.related_biomedical_condition_ids);
@@ -3588,7 +3603,7 @@
 
           <div class="k-big-card-header">
             <h2 class="k-big-card-title">${isEn ? esc(p.name_en) : esc(p.name_zh)} <small>${isEn ? esc(p.name_zh) : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
-            <p class="k-meta">ID: <code>${esc(p.id)}</code>${patternFamilyLabel(p, isEn) ? ` · ${esc(patternFamilyLabel(p, isEn))}` : ""}${eightPrinciples.length ? ` · ${eightPrinciples.map(esc).join(" · ")}` : ""}</p>
+            <p class="k-meta">ID: <code>${esc(p.id)}</code>${patternFamilyLabel(p, isEn) ? ` · ${esc(patternFamilyLabel(p, isEn))}` : ""}${ROOT_BRANCH[p.root_or_branch] ? ` · ${esc(ROOT_BRANCH[p.root_or_branch][isEn ? 1 : 0])}` : ""}${eightPrinciples.length ? ` · ${eightPrinciples.map(esc).join(" · ")}` : ""}</p>
             ${aliases.length ? `<p class="k-tags"><strong>${isEn ? "Aliases:" : "別名："}</strong> ${aliases.map((alias) => `<span class="k-tag">${esc(alias)}</span>`).join("")}</p>` : ""}
           </div>
 
@@ -3666,6 +3681,13 @@
                   ? `<span class="k-tag">${esc(entityLabel(id))}</span>`
                   : `<span${unresolvedChipAttrs(id, "尚無病症卡", "no condition card yet")}>${esc(entityLabel(id))} ⚠</span>`
                 ).join(" ")}</p>` : ""}
+            </div>
+          ` : ""}
+
+          ${treatmentSafety.length ? `
+            <div class="k-big-card-section" data-pattern-treatment-safety>
+              <h3>${isEn ? "Treatment Safety" : "治療禁忌與誤治 Treatment Safety"}</h3>
+              ${treatmentSafety.map(([label, rows]) => `<p><strong>${esc(label)}${isEn ? ":" : "："}</strong> ${rows.map(esc).join(isEn ? "; " : "；")}</p>`).join("")}
             </div>
           ` : ""}
 

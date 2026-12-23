@@ -10,6 +10,7 @@
  *   D. 未對應穴位:耳穴 / 阿是 / M-UE-48 照樣顯示原文,組別解析照樣掛在組上。
  *   E. 同日與歷史切面:診前(before)看不到當天的學習項目,當天看得到。
  *   F. 往返:匯入 → 重匯 → 回讀,學習項目逐項相同;SOAP 的醫師欄位逐字不變、tcmPatternSelections 沒被 AI 填。
+ *   H. 編輯往返(2026-12-21):匯入後用表單編輯再存(真的執行 app.js 的白名單建構器)→ 學習項目不變;改日期 / 刪就診 → 不顯示但仍在、audit() 列得出來。
  *   G. 接線:app.js 三個工作區共用 clinicalBriefView 的 forNote;index.html 載入順序;v1 欄位清單 = normalizeSoapNote 白名單。
  * 全部虛構病例,不讀任何真實資料、不連任何雲端。 */
 "use strict";
@@ -21,7 +22,7 @@ const B = require("../js/clinical-brief-ui.js");
 const S = require("../js/acu-sets.js");
 const A = require("../js/auto-link.js");
 const P = require("../js/preshift.js");
-const { readNormalizerShapes } = require("./lib/clinical-normalizer-shape.js");
+const { readNormalizerShapes, loadNormalizers } = require("./lib/clinical-normalizer-shape.js");
 
 const ROOT = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -433,6 +434,41 @@ function importRound(state, items, choices, opts) {
   const base = L.emptyDoc(); const baseSnap = JSON.stringify(base);
   const m = L.mergeLearning(base, "soap.x", { caseId: "case.x", visitDate: "2026-12-08", items: [NEW_LEARN[3]] });
   check("C13 mergeLearning 不改原物件", JSON.stringify(base) === baseSnap && m.added === 1 && !!m.doc.notes["soap.x"]);
+}
+
+// ── H. 編輯往返:表單編輯再存,學習層不准跟著變 ─────────────────────────
+{
+  const N = loadNormalizers(read("app.js"));
+  const saveNote = (cur, patch) => JSON.parse(JSON.stringify(N.run("normalizeSoapNote", { ...cur, ...patch, id: cur.id, createdAt: cur.createdAt || "", updatedAt: NOW })));
+  const it = itemOf({ ref: "fx-ref-edit" });
+  const plan = H.planHandoff(CASES, [it], {});
+  const row = plan.rows[0], noteId = row.learning.noteId;
+  const doc = H.applyHandoffLearning(L.emptyDoc(), [it], plan).doc;
+  const saved = H.applyHandoff(CASES, [it], plan, NOW, () => "PT-FX9100").find((c) => c.id === CASE_A.id);
+  const itemsNow = (d, cs) => { const r = readerOf(JSON.stringify(d)).forNote(noteId, cs); return r && L.canon(r.learning.items); };
+  const before = itemsNow(doc, [saved]);
+  check("H0 起點:匯入後讀得到 6 項", before === L.canon(NEW_LEARN));
+  const swap = (c, n) => ({ ...c, soapNotes: c.soapNotes.map((x) => (x.id === n.id ? n : x)) });
+  const cur = saved.soapNotes.find((n) => n.id === noteId);
+  const e1 = saveNote(cur, { subjective: "Fictional edited text", pointsUsed: cur.pointsUsed + "\nLI-4 / 合谷 (R)", tcmPatternSelections: [{ patternId: "pattern.fictional", isPrimary: true, role: "primary" }] });
+  check("H1 表單改文字、加穴、選證型後存檔 → 學習項目逐項不變", itemsNow(doc, [swap(saved, e1)]) === before);
+  check("H1 編輯真的存進去了(不是空跑)", e1.subjective === "Fictional edited text" && e1.pointsUsed.includes("合谷") && e1.tcmPatternSelections.length === 1);
+  const e3 = saveNote(saveNote(e1, {}), {});
+  check("H2 沒改東西連存三次 → SOAP 不變、學習項目不變", L.canon(e3) === L.canon(e1) && itemsNow(doc, [swap(saved, e3)]) === before);
+  const wholeCase = JSON.parse(JSON.stringify(N.run("normalizeClinicalCase", swap(saved, e1))));
+  check("H3 整份病例重新載入(normalizeClinicalCase)→ 學習項目不變", itemsNow(doc, [wholeCase]) === before);
+  check("H3 學習內容沒有漏進病歷", !NEW_LEARN.some((x) => (x.en && JSON.stringify(wholeCase).includes(x.en)) || (x.zh && JSON.stringify(wholeCase).includes(x.zh))));
+  const moved = [swap(saved, saveNote(cur, { visitDate: "2026-12-09" }))];
+  const au = L.audit(doc, moved);
+  check("H4 改了就診日期 → 不顯示(不猜),audit() 列在 mismatched", itemsNow(doc, moved) === null && au.mismatched.length === 1 && au.mismatched[0].soapId === noteId && !au.orphans.length, au);
+  check("H4 日期改回來 → 原樣回來(資料沒有被動過)", itemsNow(doc, [swap(moved[0], saveNote(moved[0].soapNotes.find((n) => n.id === noteId), { visitDate: "2026-12-08" }))]) === before);
+  const gone = [{ ...saved, soapNotes: saved.soapNotes.filter((n) => n.id !== noteId) }];
+  const ao = L.audit(doc, gone);
+  check("H5 刪掉那筆就診 → 不顯示、不刪學習項目,audit() 列在 orphans", itemsNow(doc, gone) === null && ao.orphans.length === 1 && ao.orphans[0].items === 6, ao);
+  const reviewed = clone(doc); reviewed.notes[noteId].items[0].review = "reviewed";
+  const replay = L.mergeLearning(reviewed, noteId, { caseId: CASE_A.id, visitDate: "2026-12-08", items: clone(NEW_LEARN) });
+  check("H6 編輯後重放同一份 → 加 0 項,標過 reviewed 的不被蓋回", !replay.error && replay.added === 0 && replay.doc.notes[noteId].items[0].review === "reviewed", replay);
+  check("H7 白名單建構器全部用真的程式跑,沒有替身", N.stubbed.length === 0, N.stubbed);
 }
 
 // ── G. 接線與漂移 ───────────────────────────────────────────────────────

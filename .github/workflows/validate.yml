@@ -277,8 +277,26 @@ jobs:
       # 研究包進正式庫的唯一入口:合成資料跑新增/補空/重跑/衝突/退役/未核准隔離/回滾
       - name: knowledge ingest engine (synthetic fixtures)
         run: node scripts/test-knowledge-ingest.js
+      # 標的原子化(Ting 2026-12-21 甲方案):單標的搜尋、反向引用、多標的查詢、舊 id 對照、重複概念。
+      - name: drug target query (atomic targets, reverse refs, multi-target, legacy ids, duplicates)
+        run: node scripts/test-drug-target-query.js
+
+      - name: Safety-direction regressions (LU1 / licorice / danshen)
+        run: node scripts/test-safety-direction-regressions.js
+      - name: withheld needling depth never leaks to other sections
+        run: node scripts/test-withheld-depth.js
+      - name: per-point danger lines print in both languages (negative controls included)
+        run: node scripts/test-point-danger-render.js
+      - name: graded drug interactions print their consequence, not just the drug name (negative control included)
+        run: node scripts/test-drug-interaction-render.js
+      - name: point depth dossier (every depth claim beside the course line; warnings are not instructions)
+        run: node scripts/test-point-depth-dossier.js
+      - name: point depth dossier is current
+        run: node scripts/build-point-depth-dossier.js --check
       - name: knowledge review queue shape
         run: node scripts/knowledge-ingest.js queue --check
+      - name: patient education contract (red flags, clinical states, D39 triggers, external image allowlist)
+        run: node scripts/test-patient-education-contract.js
 
       - name: CARE draft PHI export boundary (never claims a draft is clean)
         run: node scripts/validate-care-draft-phi.js
@@ -935,6 +953,8 @@ jobs:
       # D40:考綱標記產生檔要是最新,且方劑/中藥布林旗標不准宣稱超過 board_tags。
       - name: board_tags.json is fresh and booleans never claim more than the outline (D40)
         run: node scripts/build-board-tags.js --check
+      - name: school exam scope selectors resolve and never pose as an official blueprint
+        run: node scripts/validate-school-exam-scope.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: found_in_formulas counts stay within bounds
