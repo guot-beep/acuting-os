@@ -45,7 +45,8 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 1. **C7 版把「漏報」從 5 條變成 38 條。** 它用清單列出「哪些否定不算數」,清單補不完。「沒有否認懷孕」「not taking warfarin as prescribed」「no aspirin for 3 days」
    「aspirin allergy but takes it daily」「not pregnant, hCG positive」都變成不提醒;C7 之前的 main 會提醒。
    **對紙本的影響**:新增的 37 條裡,13 條是懷孕與糖尿病,建議庫本來就沒有對應文字,印出來沒有差別;
-   另外 24 條會少印「抗凝血/出血」或「腫瘤治療中」那一段(`avs_advice_library.json` 只有這兩條規則讀安全旗標)。
+   另外 24 條裡,23 條會少印「抗凝血/出血」那一段;1 條(「尚未化療」)只是少列一個「腫瘤治療中」的建議,那段預設不勾、醫師勾了才印。
+   `avs_advice_library.json` 只有這兩條規則讀安全旗標。
 2. `safety.anticoagulant_use`、`safety.possible_pregnancy`(SOAP 表單提示字)在 main 對不上任何規則。C7 已修,提案保留。
 3. 契約帳本新的一列「有」若 key 寫成 `safety.anticoagulant_use`、`抗凝血劑`、`drug.warfarin`,會被忽略,舊的「沒有」照樣放行。main 與 C7 都有。
 4. 「pain radiating to left leg」被當成放射治療中。main 與 C7 都有。
@@ -79,10 +80,10 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 |---|---|---|
 | Ting | C7 的 `c7-avs-safety` 要不要等 C8 patch 一起落地 | **已裁定:C7 先單獨落地**(2026-12-23) |
 | Ting | 短代號改成「獨立成詞才擋」、顯示代號列入禁印 | 提案已含 |
-| SOL | 哪些狀態可以不提醒(提案:只有 absent / allergy / unrelated) | 提案已含 |
-| SOL | 化療已完成是否還要觸發「治療中」。`js/avs.js` 檔頭 §6.2 說不要,C7 測試說要 | 提案照 C7,仍觸發 |
-| SOL | 引擎不認得 enoxaparin、edoxaban、prasugrel、blood thinner、華法林、可邁丁、阿斯匹靈、保栓通、薄血藥 | 沒加,要核准詞彙 |
-| SOL | 用藥帳有 warfarin(使用中),抗凝血提醒不會出現;引擎只讀安全旗標欄 | 沒改,屬新規則 |
+| SOL Q1 | 哪些狀態可以不提醒(提案:只有 absent / allergy / unrelated;historical、resolved、other_person 等照樣提醒) | 提案已含 |
+| SOL Q2 | 化療、放療已結束,還要不要列出「腫瘤治療中」(預設不勾)。`js/avs.js` 檔頭 §6.2 寫只有進行中才算,C7 測試要求「no longer on chemo」仍要列 | 提案照 C7,仍列出 |
+| SOL Q3 | 藥名詞彙。`data/pharmacology/drugs.json` 有 10 種抗凝血/抗血小板藥,引擎認得英文名 8/10(缺 enoxaparin、prasugrel)、**中文名 0/10**、商品名 4/9(缺 Jantoven、Lovenox、Pradaxa、Effient、Brilinta)。庫裡沒有、也不認得的:edoxaban、可邁丁、保栓通、blood thinner、薄血藥 | 沒加,要核准詞彙 |
+| SOL Q4 | 用藥帳有 warfarin(current/prn),抗凝血提醒不會出現;引擎只讀安全旗標欄。要接的話可用藥物庫的 `drugclass_id` 判斷 | 沒改,屬新規則 |
 | Ting | 沒有用藥列時,勾選的「中藥注意事項」不會印給病人,也沒有警告 | 沒改:會動到舊定稿的重印內容 |
 
 ## 剩餘風險
