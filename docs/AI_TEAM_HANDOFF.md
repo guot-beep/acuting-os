@@ -27,6 +27,18 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-22 Claude:R4 病人衛教治理裁決(REVIEW_ONLY)
+
+規格 [PATIENT_EDUCATION_CONTRACT.md](PATIENT_EDUCATION_CONTRACT.md);逐項裁決與 Antigravity 派工 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。正式資料、畫面、病例 0 筆變動。
+
+- **Codex**:照契約 §7 用虛構資料做畫面原型,留在自己的分支。不併 main、不接真實病例;Mode B 預設不出現。
+- **SOL 要審**:DEC_05 補洞後的 Rev 8、P0 七條安全內容、4 個收下的 safety token 各自擋什麼、兩張新卡(`data/staging/package08/r4_cards/`)。
+- **Ting 已授權**(2026-12-22):P08 研究與 staging 解除暫停,R4 可動工;正式上線繼續暫停。
+- **Ting 要裁**:D41。
+- **引擎修正**:`knowledge-ingest` 新增症狀卡時,`taxonomy_ids` 改對分類詞彙表。以前任何新症狀卡都會被誤擋。
+- **已知問題(現行 `js/avs.js`,這次沒動)**:`normalizeSafetyFlags` 不認否定句與過去式。「not pregnant」「無糖尿病」「warfarin stopped 2024」「aspirin allergy」都會被當成「有」;
+  反過來,SOAP 表單提示文字教人填的 `safety.anticoagulant_use` 對不上任何建議規則,抗凝血提醒不會出現。`findBannedTokens` 也不擋 `herb.`、`formula.`、`note.`、`case.` 代碼。
+
 ## 2026-12-21 Claude:P12 標的原子化、考綱標記第二期、學習層編輯往返 → Codex 接手
 
 研究包現況與退件看 [ANTIGRAVITY_HANDOFF 派工索引](ANTIGRAVITY_HANDOFF.md#派工索引);逐包閘門數字在 `data/ingest/review_queue.json`。

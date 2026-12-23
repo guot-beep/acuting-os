@@ -128,17 +128,18 @@
       "branch": "antigravity/p08-patient-education-research-20261216",
       "head_sha": "5da806c7",
       "base_main_sha": "ab129e42",
-      "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev7)",
+      "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev7);R4 子包:個人化衛教 15 模組、8 語言、插圖規格(SOL-ANTI-20261221-R4)",
       "record_count": "15 主題",
       "source_verification": "in_review",
       "sol_review": "in_review",
       "clinical_safety": "pending",
       "architecture_review": "partial",
-      "integration_readiness": "on_hold",
+      "integration_readiness": "not_ready",
       "blockers": [
-        "patient_education 沒有正式集合與畫面,三個資料契約要先定",
-        "紅旗規格格式不完整時的處理(A4 DEC_05)要 SOL + Claude",
-        "SOL 未驗收 Rev7;驗收前不開放自動選取"
+        "正式上線繼續暫停(Production Authorization = NOT_GRANTED);Ting 2026-12-22 只解除研究與 staging",
+        "DEC_05 架構有條件通過:Rev 8 要補四個洞,見 docs/PATIENT_EDUCATION_CONTRACT.md §3",
+        "SOL 未驗收;驗收前不開放選取",
+        "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08",
@@ -149,7 +150,24 @@
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
       },
-      "architecture_review_note": "39 個合成情境重跑 0 個斷言錯誤;畫面端未測(沒有畫面)。"
+      "architecture_review_note": "Rev 7:39 個合成情境 0 個斷言錯誤;另餵 10 種壞輸入,四類沒處理好。R4 本機 Rev 2 草稿用契約檢查 0/15 符合。畫面端未測(沒有畫面)。"
+    },
+    {
+      "package_id": "package08_r4_cards",
+      "branch": "claude/r4-patient-education-governance-20261222",
+      "scope": "R4 需要的兩張新卡提案:cond.rhabdomyolysis、sym.myalgia(不建 cond.doms)",
+      "record_count": "2 新卡",
+      "source_verification": "in_review",
+      "sol_review": "pending",
+      "clinical_safety": "pending",
+      "architecture_review": "approved",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "SOL 與臨床安全審核"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/package08/r4_cards",
+      "architecture_review_note": "check:待核准 2、擋下 0。中醫鑑別欄刻意留空,要有教材頁碼才寫。"
     },
     {
       "package_id": "package09",
@@ -161,10 +179,12 @@
       "source_verification": "not_applicable",
       "sol_review": "pending",
       "clinical_safety": "not_applicable",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "語言資料契約與共用 localization 架構待 Claude 審查;大量 UI 修改交 Codex(UI freeze)"
+        "畫面語言修改交 Codex(UI freeze)",
+        "43 條編碼修復是改內容,要逐條交 correct 並由 Ting 核准",
+        "「Inflammatory bowel syndrome」不可譯成「發炎性腸病／腸躁症」:那是兩種病,要先查原方出處"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package09",
@@ -174,7 +194,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:語言規格通過(英文、繁中、雙語三種模式,不默默換語言)。病人衛教語言跟 R4 用同一個欄位 handoutPreference.language。自帶測試重跑 8/8。"
     },
     {
       "package_id": "package10",
@@ -186,10 +207,13 @@
       "source_verification": "not_applicable",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "關聯類型要對照 data/config/relation_registry.json(29 條邊)審查;安全關聯規則要臨床安全核准"
+        "退役 id 對照要照 ANTIGRAVITY_HANDOFF 的 13 條補齊",
+        "理學檢查與症狀的連結仍缺來源,不准猜",
+        "3 組症狀別名重疊(反胃、咳痰、非刻意體重減輕)待 SOL",
+        "2 張缺方、1 個缺穴待來源與核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package10",
@@ -199,7 +223,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:36 條退役 id 對照,原有 23 條全部指得到現行卡;留空的 13 條已由 Claude 對出。沙參一拆二那條要看原文決定南或北。關聯一律只存一側。自帶測試重跑 6/6。"
     },
     {
       "package_id": "package11",
@@ -211,10 +236,12 @@
       "source_verification": "pending",
       "sol_review": "pending",
       "clinical_safety": "pending",
-      "architecture_review": "pending",
+      "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "CEE 資料契約待審:Bastyr 課程與 NCBAHM 國考要獨立來源標記,不能混成一個 board 標記"
+        "Bastyr 針灸 CEE 官方範圍檔不在 curriculum/,要 Ting 提供",
+        "穴位分類新增鍵要連同讀取端一起改,由 Claude 做",
+        "肩前穴缺卡待來源與核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package11",
@@ -224,7 +251,8 @@
       "gate": {
         "patch_files": [],
         "note": "沒有 .patch.json —— 舊格式要先 lift,或本包只是研究文件不入庫"
-      }
+      },
+      "architecture_review_note": "2026-12-22:學校、國考、補充三軸分開標記,通過。四海穴逐穴對過 Ting 的課件(Wk 8 entry exit 4 seas.pdf#p7-p8),一致。百蟲窩拼音 Baizhongwo → Baichongwo,課程清單與 ACPL 附錄 A 都支持,請交 correct。自帶測試重跑 5/5。"
     },
     {
       "package_id": "package12",
@@ -1208,7 +1236,7 @@
       "architecture_review": "partial",
       "integration_readiness": "on_hold",
       "blockers": [
-        "DEC_05(P08 紅旗規格)要 SOL",
+        "DEC_05 架構有條件通過(2026-12-22),SOL 待確認臨床內容",
         "DEC_07(穴位慎用中英混排)是畫面問題 → Codex",
         "DEC_08 派工已登記;SI19、TE6 錯字等下一批一起修"
       ],

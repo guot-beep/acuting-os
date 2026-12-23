@@ -284,6 +284,13 @@ const siblingKey = (field, rec, pend = {}) => {
 };
 const siblingOf = (field) => (/_en$/.test(field) ? field.replace(/_en$/, "_zh") : /_zh$/.test(field) ? field.replace(/_zh$/, "_en") : null);
 
+/** 症狀卡的 taxonomy_ids 指向分類詞彙表(sym.pain…),跟症狀卡同前綴、不同層(SYMPTOM_CARD_TEMPLATE §3),不能拿去找症狀卡。 */
+function checkTaxonomyIds(store, value, reasons) {
+  const f = store.load("data/config/symptom_taxonomy.json");
+  const ids = new Set(((f && f.json.categories) || []).map((c) => c.id));
+  for (const s of strings(value)) if (!ids.has(s)) reasons.push(`unknown_taxonomy_id: ${s}`);
+}
+
 function checkRefs(store, value, reasons, selfId) {
   for (const s of strings(value)) {
     if (!K.looksLikeId(s) || s === selfId) continue;
@@ -338,6 +345,10 @@ function judge(store, patch, item, approvals, pendingByRecord) {
       const refsOnly = { ...rec };
       delete refsOnly.id;
       delete refsOnly.legacy_ids; // 舊 id 對照:本來就不該是現行記錄
+      if (collection === "symptoms" && rec.taxonomy_ids !== undefined) {
+        checkTaxonomyIds(store, rec.taxonomy_ids, reasons);
+        delete refsOnly.taxonomy_ids;
+      }
       checkRefs(store, refsOnly, reasons, rec.id);
       const fresh = Object.keys(rec).filter((k) => !store.knownField(collection, k));
       if (fresh.length) r.warnings = [`new_field: ${fresh.join(", ")} 在 ${collection} 沒人用過也沒登記,畫面不會印`];
