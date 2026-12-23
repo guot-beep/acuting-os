@@ -28,6 +28,8 @@ const COLLECTIONS = {
   medications:      { file: "data/medications/western_medications.json",    key: "records", prefixes: ["med."] },
   exams:            { file: "data/exams/clinical_exams.json",               key: "records", prefixes: ["exam."] },
   comparisons:      { file: "data/knowledge/comparisons.json",              key: "records", prefixes: ["cmp."] },
+  // 補充劑(D17 骨架層)2026-12-23 登記:BIO Appendix C 缺卡由 package20 補,不再另寫 importer
+  supplements:      { file: "data/supplements/supplements.json",            key: "records", prefixes: ["supp."] },
   extra_points:     { file: "data/acupoints/extra_points.json",             key: null,      prefixes: ["ex."] },
   acupoints:        { file: "data/acupoints/361.json",                      key: null,      pattern: /^(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|SJ|GB|LR|LV|GV|DU|CV|REN)\d+$/ },
 };
@@ -39,7 +41,8 @@ const COLLECTIONS = {
 const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning|black_?box|boxed|pregnan|lactat|breastfeed|interaction|hdi|red_?flag|depth|needling|danger|acumethod|monitoring|renal_|hepatic_|mistreat|overdose|adverse|side_?effect|max_|safety|incompatib|forbidden|禁|毒)/i;
 
 /** 這些集合整筆都視為安全層(每一欄都高風險)。 */
-const SAFETY_COLLECTIONS = new Set(["red_flags"]);
+// supplements:卡的內容幾乎全是劑量、交互作用、安全提醒,而且會印進病例用藥的安全提醒(app.js supplementSafetyNotes)
+const SAFETY_COLLECTIONS = new Set(["red_flags", "supplements"]);
 
 /** 安全欄位的來源必須是具名、可查的類型(憲法紅線 4)。 */
 const NAMED_SOURCE_TYPES = new Set([
