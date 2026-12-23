@@ -1,3 +1,8 @@
+# 2026-12-23 — 更正:C7 診後摘要落地後的通過數是 77,不是 78(Claude)
+
+- 下面那筆寫「整體通過 73 → 78」。78 是連同沒有落地的契約分支 `c7-r4-integrity` 一起量的;只算已落地的 main `44c442cf`,實測 **77/181**。「該提醒卻安靜」5 → 38 不變。
+- 重現:在分支 `claude/c8-clinical-safety-engine-20261223` 跑 `node scripts/test-c8-clinical-safety.js`(不帶參數)。只改本檔。
+
 # 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
 
 - 併入 `claude/c7-avs-safety-20261223`(`f1284d9c`,2 個 commit),只動 `js/avs.js`、`scripts/test-avs-checkout.js`。**沒有**併 `c7-r4-integrity`(契約/帳本),也沒有併 C8 的兩份 patch。醫學資料、病例 0 筆變動。
