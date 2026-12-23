@@ -36,8 +36,8 @@
     },
     "CH Appendix C": {
       "entries": 181,
-      "matched": 180,
-      "unmatched": 1
+      "matched": 181,
+      "unmatched": 0
     },
     "ACPL Appendix A": {
       "entries": 28,
@@ -117,11 +117,6 @@
     "domain 節點主題對照已整理成草稿,等人審(topic_map)"
   ],
   "unmatched": [
-    {
-      "exam": "CH",
-      "node": "CH Appendix C",
-      "entry": "Juan Bi Tang (Remove Painful Obstructions from Awakening of the Mind in Medical Studies)"
-    },
     {
       "exam": "ACPL",
       "node": "ACPL Appendix A",
@@ -3479,6 +3474,18 @@
           "exam": "CH",
           "node": "CH Appendix C",
           "entry": "Ju Pi Zhu Ru Tang (Tangerine Peel and Bamboo Shavings Decoction)",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "formula.juan_bi_tang",
+      "tags": [
+        {
+          "exam": "CH",
+          "node": "CH Appendix C",
+          "entry": "Juan Bi Tang (Remove Painful Obstructions from Awakening of the Mind in Medical Studies)",
           "basis": "appendix_listed",
           "match": "pinyin"
         }
