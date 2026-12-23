@@ -181,9 +181,30 @@ const points = read("data/acupoints/361.json");
 const herbs = read("data/herbs/herb_canon_shortlist.json").records;
 const find = (id) => (points.records || points).find((p) => p.code === id) || herbs.find((h) => h.id === id);
 const auditDir = path.join(ROOT, "data/ingest/audit");
+// 兩份課件都明寫的深度(上限,寸)與卡片角度。中英兩側第一個深度都要是它;BL41、BL43 課件寫直刺,稿子維持斜刺,待 SOL。
+const DEPTH = { BL12: [0.7, "斜刺"], BL16: [0.7, "斜刺"], SP21: [0.5, "橫刺"], PC3: [0.7, "直刺"] };
+for (let n = 41; n <= 51; n++) DEPTH["BL" + n] = [0.5, "斜刺"];
+const EN_ANGLE = { 斜刺: /^Oblique/, 橫刺: /^Transverse/, 直刺: /^Perpendicular/ };
+const firstMax = (t) => { const m = /(\d(?:\.\d+)?)\s*[–~～-]\s*(\d(?:\.\d+)?)/.exec(t || ""); return m ? Number(m[2]) : null; };
+for (const [code, [max, angle]] of Object.entries(DEPTH)) {
+  BATCH[code] = [PTS, "depth15"];
+  RULES[code] = (r) => {
+    const bad = [];
+    for (const k of ["needling", "acumethod_zh", "acumethod_en"]) if (firstMax(r[k]) !== max) bad.push(`${k}: 第一個深度上限要是課件的 ${max}`);
+    if (!String(r.acumethod_zh).split("\n")[0].includes(angle)) bad.push(`acumethod_zh: 第一行角度要是${angle}`);
+    if (!EN_ANGLE[angle].test(r.acumethod_en || "")) bad.push("acumethod_en: 角度與中文不同");
+    if (/^(SP21|PC3)$/.test(code)) for (const k of ["exam_pearl", "exam_pearl_en"]) if (firstMax(r[k]) !== max) bad.push(`${k}: 考點深度與課件不同`);
+    return bad;
+  };
+  SABOTAGE[code] = [
+    (r) => { r.acumethod_en = r.acumethod_en.replace(/\d\.\d–\d\.\d/, "0.5–1.0"); },
+    (r) => { r.acumethod_en = (angle === "直刺" ? "Oblique " : "Perpendicular ") + r.acumethod_en; },
+  ];
+}
 const landed = ([pkg, batch]) => fs.existsSync(auditDir) && fs.readdirSync(auditDir).some((f) => f.startsWith(`${pkg}__${batch}__`));
 
 let fail = 0, checks = 0;
+const finalOf = {};
 for (const id of Object.keys(RULES)) {
   const live = find(id);
   let target = live, mode = "正式資料";
@@ -192,6 +213,7 @@ for (const id of Object.keys(RULES)) {
     target = overlay(live, patch.items.filter((x) => x.record_id === id));
     mode = `PENDING:正式資料尚有 ${RULES[id](live).length} 個問題,驗的是修正稿套上後的結果`;
   }
+  finalOf[id] = target;
   const bad = RULES[id](target);
   checks++;
   if (bad.length) { fail++; console.error(`FAIL ${id} (${mode})\n  - ${bad.join("\n  - ")}`); } else console.log(`ok   ${id} (${mode})`);
@@ -215,6 +237,12 @@ for (const mode of ["bilingual", "english"]) {
   checks += 2;
   if (/\d/.test(f.shortTechnique(view(bothBad)))) { fail++; console.error(`FAIL 頂端格(${mode}):來源衝突仍印出數字`); }
   if (!/0\.3/.test(f.shortTechnique(view(okPoint)))) { fail++; console.error(`FAIL 頂端格(${mode}):沒有衝突的穴位也被藏掉`); }
+}
+// 修正稿套上後,這 17 穴的來源衝突要真的解除,頂端才會恢復數字
+for (const code of [...Object.keys(DEPTH), "LR14", "ST12"]) {
+  checks++;
+  const c = tile(src, "bilingual").needlingDepthConflict(view(finalOf[code]));
+  if (c) { fail++; console.error(`FAIL ${code}: 修正後仍被判為來源衝突(${c})`); }
 }
 const conflicts = (points.records || points).filter((p) => { const c = tile(src, "bilingual").needlingDepthConflict(view(p)); return c && !c.endsWith("-soft"); });
 console.log(`     來源衝突、不顯示進針數字的穴位 ${conflicts.length}:${conflicts.map((p) => p.code).join(" ")}`);
