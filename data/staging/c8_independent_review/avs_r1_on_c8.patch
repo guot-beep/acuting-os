@@ -1,0 +1,61 @@
+diff --git a/js/avs.js b/js/avs.js
+index 52b2041..9cd9ef8 100644
+--- a/js/avs.js
++++ b/js/avs.js
+@@ -79,7 +79,14 @@
+   const RESOLVED = /\b(?:stopped|discontinued|completed|finished|resolved|ended|quit|no longer|any\s?more)\b|\bd\/c\b|已停|停用|停藥|停药|停了|不再|結束|结束|完成|痊癒|痊愈|緩解|缓解/i;
+   const HISTORICAL = /\b(?:history of|hx of|previous(?:ly)?|prior|past|former(?:ly)?|used to)\b|\bh\/o\b|曾|過去|过去|以前|病史|懷孕史|妊娠史|產後|产后/i;
+   const ALLERGY_AFTER = /^\s*[:：(]?\s*(?:aller\w*|過敏|过敏)/i;
+-  const REACTION_ONLY = /^(?:[\s():：.]|mild|moderate|severe|hives|rash|urticaria|anaphylaxis|swelling|to it|蕁麻疹|荨麻疹|起疹|皮疹|紅疹|休克)*$/i;
++  const REACTION_ONLY = /^(?:[\s():：.-]|mild|moderate|severe|hives|rash|urticaria|anaphylaxis|swelling|to it|蕁麻疹|荨麻疹|起疹|皮疹|紅疹|休克)*$/i;
++
++  /* 這幾項是「病或狀態」,不是藥。「未服用糖尿病藥物」「糖尿病藥物:無」否定的是藥,不是病。 */
++  const NOT_A_DRUG = new Set(["safety.diabetes", "safety.pregnancy", "safety.bleeding_tendency", "safety.pacemaker"]);
++  const ABOUT_TREATMENT = /\b(?:medications?|meds|drugs?|agents?|treatment|therapy|tak(?:e|ing))\b|[藥药]|服用/i;
++  const RADIATION_CARE = /^radiat(?:ing|es)\s+(?:therap|treat)|\b(?:cancer|tumou?r|oncolog\w*)\b|癌|腫瘤|肿瘤/i;
++  /* 全形字、零寬字元看起來一樣、比對不到(中文輸入法常打出「ｗａｒｆａｒｉｎ」);跟病人輸出閘門用同一種收斂。 */
++  const plainText = (s) => s.normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "");
+ 
+   function matchState(clauses, i, m, token) {
+     const clause = clauses[i], before = clause.slice(0, m.index), word = m[0];
+@@ -87,7 +94,8 @@
+     const isNamed = (s) => SAFETY_ALIASES.some((a) => a.res.some((re) => re.test(s)));
+     const others = clauses.filter((c, j) => j !== i && c.trim() && !isNamed(c));
+     const S = (state, reason) => ({ state, reason });
+-    if (/^radiat/i.test(word) && /^radiat(?:ing|es)\b/i.test(clause.slice(m.index))) return S("unrelated", "pain_radiation");
++    if (/^radiat/i.test(word) && /^radiat(?:ing|es)\b/i.test(clause.slice(m.index)))
++      return RADIATION_CARE.test(clause.slice(m.index)) || RADIATION_CARE.test(clause) ? S("unknown", "ambiguous_term") : S("unrelated", "pain_radiation");
+     if (word === "電療" || (/^radiat/i.test(word) && /pain|ache|numb|tingl|痛|麻/i.test(clause))) return S("unknown", "ambiguous_term");
+     if (/^妊娠$/.test(word) && /^(?:期)?(?:糖尿病|高血壓|高血压)/.test(after) || /^pregnan/i.test(word) && /^[\s-]*induced/i.test(after)) return S("unknown", "compound_term");
+     if (NOT_ASSESSED.test(clause)) return S("not_assessed", "not_assessed");
+@@ -107,6 +115,7 @@
+       // 「no bleeding」只說現在沒流血,不是沒有出血傾向;「無懷孕史」「no known pregnancy」不是現在沒懷孕
+       if (token === "safety.bleeding_tendency" && !/tendenc|disorder|history|hx|傾向|倾向|易出血|史/i.test(clause)) return S("unknown", "negation_about_something_else");
+       if (token === "safety.pregnancy" && /history|hx|known|史|已知/i.test(clause)) return S("unknown", "negation_about_something_else");
++      if (NOT_A_DRUG.has(token) && ABOUT_TREATMENT.test(before + " " + clause.slice(m.index + word.length))) return S("unknown", "negation_about_something_else");
+       return others.length ? S("unknown", "negation_with_other_text") : S("absent", "stated_absent");
+     }
+     if (NEG_ANY.test(before)) return S("unknown", "negation_not_understood");
+@@ -137,9 +146,9 @@
+       return n;
+     };
+     for (const raw of rawFlags || []) {
+-      const s = String(raw || "").trim();
+-      if (!s) continue;
+-      const parts = /^safety\./i.test(s) ? s.split(/[\s,，、]+(?=safety\.)/i) : [s];
++      const s = String(raw || "").trim(), plain = plainText(s).trim();
++      if (!plain) continue;
++      const parts = /^safety\./i.test(plain) ? plain.split(/[\s,，、]+(?=safety\.)/i) : [plain];
+       for (const p of parts) {
+         const t = p.trim().replace(/[,，、]+$/, "").toLowerCase();
+         if (!/^safety\./.test(t)) {
+@@ -582,7 +591,8 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+   /* 2026-12-23:這些前綴是普通英文字,不能只比「herb.」(「press the point.」會誤擋)。
+    * 要後面緊接著 id 才算;剝掉 tag 之後兩句會黏在一起(「point.</p><p>Then」),那個變體再要求長得像 id。 */
+   const BANNED_WORD_PREFIXES = ["herb", "formula", "pair", "point", "note", "case", "soap", "drug", "drugclass", "sym", "exam", "rf", "med", "handoff", "edu",
+-    "ear", "tung", "drugtarget", "supp", "functional", "exposure", "expevt", "adverse_event", "western_condition", "eastern_disease"];
++    "ear", "tung", "drugtarget", "supp", "functional", "exposure", "expevt", "adverse_event", "western_condition", "eastern_disease",
++    "tdx", "cmp", "cee", "pat", "reth", "life", "organ", "rfp", "drugsystem"];
+   const WORD_ID = new RegExp(`(?:^|[^a-z0-9_])(${BANNED_WORD_PREFIXES.join("|")})\\.([a-z0-9][a-z0-9_]*)`, "g");
+ 
+   function canonicalizeForScan(text) {
