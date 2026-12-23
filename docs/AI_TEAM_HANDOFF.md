@@ -50,6 +50,15 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-23 Codex｜C5 整線
+
+- `codex/c5-ui-verification` 承接 C0–C4 與 learning-hub 1f61ca03，基準 cc267d8e，產品 197ee7e6。只審整合差異。舊入口說明由本段取代。學習中心直接預覽 `#ws/study`，正式導覽保留 `#ws/learn`，病症單卡 `?preview=condition#ws/condition`。未合入 main 或部署。
+- 路徑以 `git diff --name-only cc267d8e...197ee7e6` 為準。app.js、index.html、styles.css、js/ 顯示層和 router、scripts/ 顯示測試與清單、兩份交接。與本輪主線比無 data/、src/ 差異。日誌保留兩邊。主線新增的安全攔截未修改。
+- 24ba3b43 本機 Chromium 1280×900，同版正常頁與預覽各五次，毫秒中位/最慢。首次 2320.8/2579.8 → 502.1/557.1，再入 498.1/527.4 → 115.4/148.1，DOM 37478 → 2020。headache 28 筆，64.1/69.4 → 66.1/74。選第二張 33.7/114.5 → 34.1/50.2（原版展開定位，預覽替換單卡）。跨頁回程 85/131.1 → 82.4/94.3。搜尋與選卡中位未改善。未量正式網站速度。
+- Playwright CLI run-code 於 127.0.0.1:18441，scripts/validate-{workspace-display,condition-preview,reader-resilience,language-render,study-preview,preshift-return-ui}.js。前 3 支於同步前驗證 19 路由 × 5 寬 × 2 語言、切卡、離線已載入內容、延遲 800 ms、長字、合成警示缺譯、觸控模擬、Tab、列印事件與 CSS 2 倍。後 3 支於同步後驗證 17 組語言與讀取狀態、CH A 304/304 對 305 卡、C 181/181 含蠲痹湯、理學檢查 50 張、自測、兩條關聯路徑、合成新複診。正式登入、實機與實體列印未測。
+- 診前從已選病人按最近用穴或追問各一次，無手動捲動。390/1280 原追問底端距卡頂 1593/1392 px，新增原方藥連結後 1792/1450 px。查穴一次加返回一次，原版退回速查，現於五尺寸詳情與展開狀態保留，偏移 0 px。關聯方藥只限已解析結構化 ID，Esc 返回。Public EN 已載入合成資料仍顯示計數與最近病例，是否改權限請 Ting / Claude 裁定。未載入改顯示未知，未改存取規則。
+- `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/c5-ui-verification` HARD 0 / SOFT 10（病例顯示、測試腳本），`node scripts/validate-<name>.js` 的 ui-freeze、knowledge-explorer、symptom-standard、comparison-standard、interactions、content-junk、case-learning、import-receipt、preshift、preshift-export、learning-queue、school-exam-scope、knowledge-parts，以及 test-safety-direction-regressions、build-data、build-site 均 exit 0。160/62/222/45，學習佇列 61+1 失敗 → 62 通過，安全 26。症狀 154、鑑別 43、關係 6379（主線 +12），5 未解析、1 無直接關聯保留。CI 逐 SHA 查 GitHub。P09 接資料混語、警告原文，P11 接 17 類校內範圍。
+
 ## 2026-12-22 Codex｜學習中心與 D40 第二期
 
 - `codex/learning-hub` 基準 `37e0cfcd`。介面 `744679a6`、`1a9e9c82`、`62d90292`。已單獨沿用 `952421a6` 的方藥篩選，請勿重複合併 `codex/ch-board-filter`。該分支底下的 D39 臨床回執修正仍需另外看，不在本批。
