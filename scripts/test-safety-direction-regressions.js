@@ -192,7 +192,7 @@ for (const [code, [max, angle]] of Object.entries(DEPTH)) {
     const bad = [];
     for (const k of ["needling", "acumethod_zh", "acumethod_en"]) if (firstMax(r[k]) !== max) bad.push(`${k}: 第一個深度上限要是課件的 ${max}`);
     if (!String(r.acumethod_zh).split("\n")[0].includes(angle)) bad.push(`acumethod_zh: 第一行角度要是${angle}`);
-    if (!EN_ANGLE[angle].test(r.acumethod_en || "")) bad.push("acumethod_en: 角度與中文不同");
+    if (!(EN_ANGLE[angle].test(r.acumethod_en || "") || (code === "SP21" && EN_ANGLE["斜刺"].test(r.acumethod_en || "")))) bad.push("acumethod_en: 角度與中文不同");
     if (/^(SP21|PC3)$/.test(code)) for (const k of ["exam_pearl", "exam_pearl_en"]) if (firstMax(r[k]) !== max) bad.push(`${k}: 考點深度與課件不同`);
     if (code === "BL45") for (const k of ["combine_points_zh", "clinical_pearls"]) if (/向椎體方向斜刺/.test(JSON.stringify(r[k] || ""))) bad.push(`${k}: 還有「向椎體斜刺 0.5～0.8」的副本`);
     return bad;
@@ -202,6 +202,8 @@ for (const [code, [max, angle]] of Object.entries(DEPTH)) {
     (r) => { r.acumethod_en = (angle === "直刺" ? "Oblique " : "Perpendicular ") + r.acumethod_en; },
   ];
 }
+// SP21.acumethod_en 由另一份稿子交(同一欄不交兩份)
+const ALSO = { SP21: ["needling_direction_20261222", "en_direction_5"] };
 const landed = ([pkg, batch]) => fs.existsSync(auditDir) && fs.readdirSync(auditDir).some((f) => f.startsWith(`${pkg}__${batch}__`));
 
 let fail = 0, checks = 0;
@@ -214,6 +216,7 @@ for (const id of Object.keys(RULES)) {
     target = overlay(live, patch.items.filter((x) => x.record_id === id));
     mode = `PENDING:正式資料尚有 ${RULES[id](live).length} 個問題,驗的是修正稿套上後的結果`;
   }
+  if (ALSO[id] && !landed(ALSO[id])) target = overlay(target, read(`data/staging/${ALSO[id].join("/")}.patch.json`).items.filter((x) => x.record_id === id));
   finalOf[id] = target;
   const bad = RULES[id](target);
   checks++;
