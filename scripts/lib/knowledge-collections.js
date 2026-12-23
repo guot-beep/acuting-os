@@ -90,9 +90,31 @@ const SAFETY_TEXT_RE = new RegExp([
   "\\b(?:emergenc(?:y|ies)|ambulance|contraindicat\\w*|boxed|black[- ]box|do not needle|never needle|avoid needling|stop taking|discontinu\\w*|withhold|pneumothorax|anticoagula\\w*|suicid\\w*|self-harm|anaphyla\\w*|life-threatening|fatal)\\b",
   "\\bthe ER\\b", "\\bseek (?:immediate|urgent)", "\\d\\s*(?:mg|mcg|[µμ]g|毫克|微克)(?![a-z])", "\\d\\s*(?:cun\\b|寸)",
 ].join("|"), "i");
+/**
+ * 共同照護欄寫到停藥,卻沒說由開藥醫師決定 = 超出執業範圍。「絕不可建議停用」是反過來提醒,不算。
+ * 引擎與 validate-condition-standard.js C12 用同一支。
+ */
+const STOP_DRUG_RE = /停藥|停用|discontinu\w*|stop(?:ping)? taking/gi;
+function stopsDrugWithoutPrescriber(text) {
+  const s = String(text || "");
+  if (/聯絡|諮詢|contact|consult/i.test(s)) return false;
+  return [...s.matchAll(STOP_DRUG_RE)].some((m) => !/(?:不可|不得|不要|勿|避免|不應|never|not|don't|avoid)[^。.;;!!]{0,24}$/i.test(s.slice(0, m.index)));
+}
+
+/**
+ * 有些欄位的「已查證」要靠另一本查證帳:帳裡沒有這味藥,validate-pharm-standard 會擋(P0)。
+ * 研究包要把帳一起交(--evidence <file>),不能只交卡。2026-12-23:P12 的 153 張新藥卡引擎 0 擋下,落庫卻多 306 個 P0。
+ */
+const EVIDENCE_LEDGERS = {
+  drugs: [
+    { file: "data/pharmacology/dailymed_api_responses.json", when: (r) => r.dailymed_setid, ok: (r, e) => e.setid === r.dailymed_setid, need: ["drug_id", "setid", "active_ingredient", "verified_sections", "source_endpoint", "retrieved_date"] },
+    { file: "data/pharmacology/medlineplus_verified_links.json", when: (r) => /^verified_/.test(r.medlineplus_url_kind || ""), ok: (r, e) => e.medlineplus_url_kind === r.medlineplus_url_kind && (e.medlineplus_url || "") === (r.medlineplus_url || ""), need: ["drug_id", "medlineplus_url_kind", "medlineplus_verified_on", "source_index_page"] },
+  ],
+};
+
 /** 只有這些欄位能用 source_update;別的欄位用它等於繞過 Ting 與安全核准把正文加進去。 */
 const SOURCE_FIELD_RE = /^(?:sources|field_sources|safety_review_sources|classical_refs|curriculum_refs)$/;
 /** 給開發者看的註記,不能印到卡片上。 */
 const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|\baligned to [a-z_]+(?:\[\d+\])?|clinical safety alignment \(\d+\)|listed on the canonical|verified consistent with|正典(?:英文|中文)卡片|\b[a-z]+_(?:zh|en)\[\d+\]/i;
 
-module.exports = { SOURCE_FIELD_RE, ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+module.exports = { stopsDrugWithoutPrescriber, EVIDENCE_LEDGERS, SOURCE_FIELD_RE, ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

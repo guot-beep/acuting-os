@@ -555,5 +555,33 @@ t("雙語訊號:數字、禁止、急症對不上才報;正常改寫不報;訊�
   assert.ok(r.every((x) => x.status === "needs_approval" && x.reasons.includes("awaiting_sol")));
 });
 
+t("新藥卡的查證帳:沒附就擋、附了但編號不同也擋、齊了才寫,而且回滾會一起拿掉", () => {
+  const DM = "data/pharmacology/dailymed_api_responses.json", ML = "data/pharmacology/medlineplus_verified_links.json", id = "drug.testamol", sid = "4ba277b9-65c2-4361-b8da-eb91068d3076", url = "https://medlineplus.gov/druginfo/meds/a600001.html";
+  const mk = () => { const root = fixtureRoot(); for (const f of [DM, ML]) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), "[]\n"); } return root; };
+  const items = [{ item_id: "d", op: "add_record", record_id: id, record: { id, name_zh: "測試藥", name_en: "Testamol", review_status: "draft", dailymed_setid: sid, medlineplus_url: url, medlineplus_url_kind: "verified_exact" }, sources: SRC }];
+  const dm = { drug_id: id, setid: sid, active_ingredient: "TESTAMOL", verified_sections: ["WARNINGS"], source_endpoint: "x", retrieved_date: "2026-12-22" }, ml = { drug_id: id, medlineplus_url: url, medlineplus_url_kind: "verified_exact", medlineplus_verified_on: "2026-12-22", source_index_page: "x" };
+  const ap = { byItem: approveAll(items, "sol", "clinical_safety") };
+  assert.strictEqual(KI.evaluate(new KI.Store(mk()), patch(items), ap).results[0].reasons.filter((x) => /^evidence_ledger_missing/.test(x)).length, 2);
+  const wrong = new KI.Store(mk()); wrong.addEvidence(DM, [{ ...dm, setid: "0" + sid.slice(1) }]); wrong.addEvidence(ML, [ml]);
+  assert.ok(KI.evaluate(wrong, patch(items), ap).results[0].reasons.some((x) => /^evidence_ledger_mismatch/.test(x)));
+  assert.throws(() => new KI.Store(mk()).addEvidence(DM, [{ drug_id: id, setid: sid }]), /缺/);
+  assert.throws(() => new KI.Store(mk()).addEvidence("data/x.json", [dm]), /不認得/);
+  const root = mk(), st = new KI.Store(root); st.addEvidence(DM, [dm]); st.addEvidence(ML, [ml, { ...ml, drug_id: "drug.other" }]);
+  const r = KI.applyPatch(st, patch(items), ap, { now: "2026-12-23T00:00:00Z" });
+  assert.strictEqual(r.results[0].status, "ready"); assert.deepStrictEqual(read(root, DM).map((x) => x.drug_id), [id]); assert.deepStrictEqual(read(root, ML).map((x) => x.drug_id), [id], "只寫有落庫的那味");
+  KI.rollback(new KI.Store(root), read(root, path.relative(root, r.auditFile))); assert.deepStrictEqual(read(root, DM), []); assert.ok(!read(root, "data/pharmacology/drugs.json").records.some((x) => x.id === id));
+});
+t("共同照護寫停藥:沒寫由開藥醫師決定就擋;「絕不可建議停用」「請聯絡原醫師」不算", () => {
+  for (const s of ["服藥期間建議停用該藥。", "Discontinue the PPI before testing."]) assert.ok(K.stopsDrugWithoutPrescriber(s), s);
+  for (const s of ["絕不可建議病人停用史他汀。", "NEVER advise stopping taking statins.", "停藥前請聯絡開藥醫師。", "定期回診。", ""]) assert.ok(!K.stopsDrugWithoutPrescriber(s), s);
+});
+t("對側是一段文字時,本側交一段文字不算形狀不合(不受其他包先後影響)", () => {
+  const root = fixtureRoot(), rel = "data/pharmacology/drugs.json", j = read(root, rel);
+  for (let i = 0; i < 25; i++) j.records.push({ id: "drug.f" + i, name_en: "F" + i, monitoring_requirements_zh: ["監測"], monitoring_requirements_en: ["Monitor"] });
+  j.records[0].monitoring_requirements_en = "Monitor INR."; j.records.push({ id: "drug.g", name_en: "G" }); fs.writeFileSync(path.join(root, rel), JSON.stringify(j, null, 2));
+  const go = (id) => KI.evaluate(new KI.Store(root), patch([{ item_id: "z", op: "fill", record_id: id, field: "monitoring_requirements_zh", value: "監測 INR。", sources: SRC }]), { byItem: ARCH }).results[0].reasons;
+  assert.ok(!go("drug.digoxin").some((x) => /^shape_mismatch/.test(x))); assert.ok(go("drug.g").some((x) => /^shape_mismatch/.test(x)));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

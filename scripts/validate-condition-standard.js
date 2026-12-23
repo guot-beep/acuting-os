@@ -211,7 +211,7 @@ const BILINGUAL_PAIRS = [
  * measure while looking complete. */
 const RISK_DIRECTIONS = new Set(["increases", "decreases"]);
 const SCOPE_KEYS = new Set(["can_treat", "precautions", "co_management"]);
-const { SCOPE_EVIDENCE } = require("./lib/knowledge-collections.js");
+const { SCOPE_EVIDENCE, stopsDrugWithoutPrescriber } = require("./lib/knowledge-collections.js");
 
 // --- helpers ----------------------------------------------------------------
 function readJson(rel) {
@@ -412,7 +412,7 @@ for (const rec of scope) {
     // anticoagulant is the prescriber's call. Ticagrelor's own label says to
     // manage bleeding without discontinuing where possible.
     const co = String(s.co_management || "");
-    if (/停藥|停用|discontinu|stop taking/i.test(co) && !/聯絡|諮詢|contact|consult/i.test(co)) {
+    if (stopsDrugWithoutPrescriber(co)) {
       add("C12", `${field}.co_management suggests stopping a medication without routing it to the prescriber — out of scope (§5.6)`);
     }
   }

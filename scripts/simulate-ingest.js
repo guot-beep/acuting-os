@@ -3,7 +3,7 @@
  * simulate-ingest.js — 「引擎 0 擋下」之後的第二關:在拋棄式 worktree 假裝全部核准、真的寫入、
  * 重建產生檔,再跑 CI 用的正式驗證器,只列**比寫入前更糟**的項目。
  *
- *   node scripts/simulate-ingest.js <patch.json>... [--only-low] [--jobs 5] [--json <out>] [--keep]
+ *   node scripts/simulate-ingest.js <patch.json>... [--evidence <file>]... [--only-low] [--jobs 5] [--json <out>] [--keep]
  *
  * 寫入前的基準結果依「HEAD + 驗證器清單」快取在系統暫存目錄,同一個 HEAD 第二次起只跑寫入後那一半。
  * patch 依參數順序套用(有相依的前置包放前面)。--only-low 只假核准低風險條目。
@@ -40,17 +40,19 @@ async function pool(jobs, n) { const out = []; let i = 0; await Promise.all(Arra
 function compare(cmds, before, after) {
   const rows = [];
   cmds.forEach((c, i) => {
-    const b = before[i], a = after[i], old = defectLines(b.out);
+    const b = before[i], a = after[i], old = defectLines(b.out), seen = new Set(b.out.split(/\r?\n/).map((s) => s.trim()));
+    const detail = a.out.split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !seen.has(s));
     const fresh = [...defectLines(a.out)].filter((l) => !old.has(l));
-    if (a.code !== b.code && a.code !== 0) rows.push({ cmd: c, kind: "newly_failing", code: `${b.code}→${a.code}`, fresh, tail: a.out.trim().split("\n").slice(-6) });
-    else if (a.code !== 0 && fresh.length) rows.push({ cmd: c, kind: "more_defects", code: String(a.code), fresh, tail: [] });
+    if (a.code !== b.code && a.code !== 0) rows.push({ cmd: c, kind: "newly_failing", code: `${b.code}→${a.code}`, fresh, tail: a.out.trim().split("\n").slice(-6), detail });
+    else if (a.code !== 0 && fresh.length) rows.push({ cmd: c, kind: "more_defects", code: String(a.code), fresh, tail: [], detail });
   });
   return rows;
 }
 
 async function main(argv) {
   const val = (f, d) => { const i = argv.indexOf(f); return i < 0 ? d : argv[i + 1]; };
-  const takes = new Set(["--jobs", "--json"]);
+  const takes = new Set(["--jobs", "--json", "--evidence"]);
+  const evidence = argv.flatMap((a, i) => (a === "--evidence" ? [JSON.parse(fs.readFileSync(argv[i + 1], "utf8"))] : []));
   const patches = argv.filter((a, i) => !a.startsWith("--") && !takes.has(argv[i - 1])).map((p) => path.resolve(p));
   if (!patches.length) { console.error("usage: simulate-ingest.js <patch.json>... [--only-low] [--jobs 5] [--json <out>] [--keep]"); return 2; }
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "sim-ingest-")), trees = ["before", "after"].map((n) => path.join(base, n));
@@ -60,6 +62,7 @@ async function main(argv) {
     const KI = require("./knowledge-ingest.js");
     for (const f of patches) {
       const patch = JSON.parse(fs.readFileSync(f, "utf8")), store = new KI.Store(trees[1]);
+      for (const e of evidence) store.addEvidence(e.ledger, e.rows);
       const pre = KI.evaluate(store, patch, { byItem: {} });
       if (pre.fatal.length) { summary.patches.push({ file: path.basename(f), fatal: pre.fatal }); continue; }
       const byItem = {};

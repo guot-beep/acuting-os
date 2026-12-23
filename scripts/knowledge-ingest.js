@@ -13,6 +13,7 @@
  *   preview <patch> [--approvals <f>]          check + 逐條前後對照(dry-run diff)
  *     check / preview 可加 --assume <前置 patch>(可重複):當作前置包的新記錄已經在庫裡來判,
  *     只在記憶體裡,不寫檔;用來驗有 depends_on 的研究包。apply 不收這個旗標。
+ *     --evidence <file>(可重複,check / preview / apply 都收):{ ledger, rows } 查證帳,新藥卡要一起交
  *   apply   <patch> --approvals <f> [--build]  只寫「ready」的條目;寫稽核檔與回滾帳
  *   rollback <audit> [--dry-run]               照稽核檔逆向還原(現況必須仍等於當初寫入的值)
  *   lift --from-additive <file> --package <id> --batch <b> --out <f>
@@ -116,6 +117,7 @@ class Store {
   constructor(root) {
     this.root = root;
     this.files = new Map(); // rel -> {raw, json}
+    this.evidence = new Map(); // "帳檔::drug_id" → 隨包附上的查證紀錄(還沒寫進庫)
     this._retired = null;
     this._index = null;
   }
@@ -213,6 +215,18 @@ class Store {
       this._shapes.set(key, { value: measure(vals), entry: measure(vals.filter(Array.isArray).flat()) });
     }
     return this._shapes.get(key);
+  }
+  /** 隨包附上的查證帳。欄位不齊的整份拒收:半套的帳會讓驗證器以為查過了。 */
+  addEvidence(rel, rows) {
+    const L = Object.values(K.EVIDENCE_LEDGERS).flat().find((x) => x.file === rel);
+    if (!L) throw new Error(`不認得的查證帳: ${rel}`);
+    if (!Array.isArray(rows) || !rows.length) throw new Error(`查證帳是空的: ${rel}`);
+    for (const r of rows) {
+      const miss = L.need.filter((k) => isEmpty(r && r[k]));
+      if (miss.length) throw new Error(`查證帳 ${rel} 的 ${(r && r.drug_id) || "?"} 缺 ${miss.join("/")}`);
+      this.evidence.set(`${rel}::${r.drug_id}`, r);
+    }
+    return rows.length;
   }
   /** patch 基準版當時的值;讀不到(不是 repo、sha 不在)回 known:false,不猜。 */
   baseValue(collection, id, steps, sha) {
@@ -387,7 +401,7 @@ const siblingOf = (field) => (/_en$/.test(field) ? field.replace(/_en$/, "_zh") 
  * 形狀不合 = 寫得進去、畫面讀不到。2026-12-22:P13 的風險因子交成純字串(畫面只讀 .factor)、
  * P18 第 6 批的問診面向用 angle/question(畫面只讀 .dimension/.why),引擎都回報 0 擋下。
  */
-function checkShape(store, collection, field, value, reasons) {
+function checkShape(store, collection, field, value, reasons, mateValue) {
   const kind = (v) => (Array.isArray(v) ? "array" : v === null ? "null" : typeof v);
   const { value: vs, entry: es } = store.shapeOf(collection, field);
   const one = (v, s, where) => {
@@ -398,7 +412,9 @@ function checkShape(store, collection, field, value, reasons) {
   const bad = [];
   // 一段文字 ↔ 一串文字:畫面(detailPairedList)兩種都印,契約也要求安全清單交陣列,不算形狀不合
   const textList = Array.isArray(value) && value.every((v) => typeof v === "string");
-  if (vs && !(vs.kind === "string" && textList)) { const b = one(value, vs, field); if (b) bad.push(b); }
+  // 對側現在是一段文字:本側也交一段文字才配得起來(正式庫的多數形狀會隨新卡改變,不能讓先後順序決定誰合格)
+  const matchesMate = typeof value === "string" && typeof mateValue === "string" && vs && vs.kind === "array";
+  if (vs && !(vs.kind === "string" && textList) && !matchesMate) { const b = one(value, vs, field); if (b) bad.push(b); }
   if (es && Array.isArray(value)) {
     const hits = value.map((v, i) => one(v, es, `${field}[${i}]`)).filter(Boolean);
     if (hits.length) bad.push(`${hits[0]}${hits.length > 1 ? `;另有 ${hits.length - 1} 條同樣問題` : ""}`);
@@ -407,9 +423,21 @@ function checkShape(store, collection, field, value, reasons) {
   const words = K.ENTRY_ENUMS[`${collection}.${field}`];
   const odd = words && Array.isArray(value) ? value.filter((v) => !words.has(v)) : [];
   if (odd.length) reasons.push(`value_not_in_vocabulary: ${field} "${odd.join(", ")}" 不在 ${[...words].join(" | ")}`);
+  if (/^acupuncture_scope_/.test(field) && kind(value) === "object" && K.stopsDrugWithoutPrescriber(value.co_management)) reasons.push(`scope_of_practice: ${field}.co_management 寫到停藥,要寫明由開藥醫師決定`);
   const enums = K.SUBFIELD_ENUMS[`${collection}.${field}`];
   if (enums && kind(value) === "object") for (const [k, ok] of Object.entries(enums)) {
     if (value[k] !== undefined && !ok.has(value[k])) reasons.push(`value_not_in_vocabulary: ${field}.${k} "${value[k]}" 不在 ${[...ok].join(" | ")}`);
+  }
+}
+
+/** 卡片宣稱「已查證」的連結,查證帳裡要有同一筆;帳可以隨包附上(--evidence)。 */
+function checkEvidence(store, collection, rec, reasons) {
+  for (const L of K.EVIDENCE_LEDGERS[collection] || []) {
+    if (!L.when(rec)) continue;
+    const f = store.load(L.file), row = ((f && f.json) || []).find((e) => e && e.drug_id === rec.id) || store.evidence.get(`${L.file}::${rec.id}`);
+    const name = L.file.split("/").pop();
+    if (!row) reasons.push(`evidence_ledger_missing: ${name} 沒有 ${rec.id},查證帳要跟卡片一起交(--evidence)`);
+    else if (!L.ok(rec, row)) reasons.push(`evidence_ledger_mismatch: ${name} 的 ${rec.id} 跟卡片上的編號或網址不同`);
   }
 }
 
@@ -492,7 +520,7 @@ function judge(store, patch, item, approvals, pendingByRecord) {
       for (const k of Object.keys(rec)) {
         for (const p of bilingualProblems(k, rec[k], rec[siblingOf(k)])) reasons.push(p);
       }
-      for (const k of Object.keys(rec)) if (!isEmpty(rec[k])) checkShape(store, collection, k, rec[k], reasons);
+      for (const k of Object.keys(rec)) if (!isEmpty(rec[k])) checkShape(store, collection, k, rec[k], reasons, rec[siblingOf(k)]);
       const refsOnly = { ...rec };
       delete refsOnly.id;
       delete refsOnly.legacy_ids; // 舊 id 對照:本來就不該是現行記錄
@@ -501,6 +529,7 @@ function judge(store, patch, item, approvals, pendingByRecord) {
         delete refsOnly.taxonomy_ids;
       }
       checkRefs(store, refsOnly, reasons, rec.id);
+      checkEvidence(store, collection, rec, reasons);
       const fresh = Object.keys(rec).filter((k) => !store.knownField(collection, k));
       if (fresh.length) r.warnings = [`new_field: ${fresh.join(", ")} 在 ${collection} 沒人用過也沒登記,畫面不會印`];
       before = null; after = rec;
@@ -572,7 +601,7 @@ function judge(store, patch, item, approvals, pendingByRecord) {
           else { setAt(box, steps, after); topAfter = box[topKey]; }
         } catch (e) { reasons.push(`schema: ${item.field} 寫不進去(${e.message})`); }
       }
-      if (!isEmpty(topAfter) && !K.SOURCE_FIELD_RE.test(topKey)) checkShape(store, collection, topKey, topAfter, reasons);
+      if (!isEmpty(topAfter) && !K.SOURCE_FIELD_RE.test(topKey)) checkShape(store, collection, topKey, topAfter, reasons, siblingKey(topKey, existing, pend) ? existing[siblingKey(topKey, existing, pend)] : undefined);
       const sib = siblingKey(topKey, existing, pend);
       if (sib) {
         const sibVal = pend[sib] !== undefined ? pend[sib] : existing[sib];
@@ -682,6 +711,12 @@ function applyPatch(store, patch, approvals, opts = {}) {
     const c = K.COLLECTIONS[again.collection];
     const f = store.load(c.file);
     if (it.op === "add_record") {
+      for (const L of K.EVIDENCE_LEDGERS[again.collection] || []) {
+        const row = store.evidence.get(`${L.file}::${it.record_id}`), lf = row && store.load(L.file);
+        if (!row || !lf || lf.json.some((e) => e.drug_id === it.record_id)) continue;
+        lf.json.push(JSON.parse(JSON.stringify(row))); lf.dirty = true;
+        entries.push({ item_id: `${it.item_id}::evidence`, op: "evidence_row", file: L.file, record_id: it.record_id, path: null, before: null, after: row });
+      }
       (c.key ? f.json[c.key] : f.json).push(JSON.parse(JSON.stringify(it.record)));
       entries.push({ item_id: it.item_id, op: it.op, file: c.file, record_id: it.record_id, content_sha: contentSha(it), path: null, before: null, after: it.record });
     } else {
@@ -709,6 +744,12 @@ function rollback(store, audit, opts = {}) {
   if (audit.contract !== AUDIT_CONTRACT) throw new Error(`not an ingest audit file (${AUDIT_CONTRACT})`);
   const out = { restored: [], conflicts: [] };
   for (const e of [...audit.entries].reverse()) {
+    if (e.op === "evidence_row") {
+      const lf = store.load(e.file), i = lf.json.findIndex((r) => r && r.drug_id === e.record_id);
+      if (i >= 0 && !same(lf.json[i], e.after)) { out.conflicts.push(`${e.item_id}: 查證帳後來又被改過,不移除`); continue; }
+      if (i >= 0) { lf.json.splice(i, 1); lf.dirty = true; }
+      out.restored.push(e.item_id); continue;
+    }
     const collection = Object.keys(K.COLLECTIONS).find((n) => K.COLLECTIONS[n].file === e.file);
     const f = store.load(e.file);
     const recs = K.COLLECTIONS[collection].key ? f.json[K.COLLECTIONS[collection].key] : f.json;
@@ -868,6 +909,7 @@ function main(argv) {
     const assumed = argv.flatMap((a, i) => (a === "--assume" ? [argv[i + 1]] : []));
     if (assumed.length && cmd === "apply") { console.error("apply 不收 --assume:前置包要先真的落庫"); return 2; }
     for (const f of assumed) { const n = assumePatch(store, JSON.parse(fs.readFileSync(f, "utf8"))); if (!asJson) console.log(`假設前置已落庫:${path.basename(f)} 新記錄 ${n} 筆(只在記憶體)`); }
+    for (const f of argv.flatMap((a, i) => (a === "--evidence" ? [argv[i + 1]] : []))) { const e = JSON.parse(fs.readFileSync(f, "utf8")); store.addEvidence(e.ledger, e.rows); }
     if (cmd === "apply" && !argVal(argv, "--approvals")) { console.error("apply 一定要 --approvals(明確核准才寫)"); return 2; }
     const res = cmd === "apply" ? applyPatch(store, patch, approvals, { dryRun: argv.includes("--dry-run") }) : evaluate(store, patch, approvals);
     if (res.fatal.length) { console.error("FAIL 契約格式:\n  " + res.fatal.join("\n  ")); return 1; }
