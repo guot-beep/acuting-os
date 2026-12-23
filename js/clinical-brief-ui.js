@@ -346,13 +346,20 @@
       const recorded = has(visit.formulaHerbs);
       const original = text(recorded ? visit.formulaHerbs : [...arr(visit.formulaLinks), ...arr(visit.herbLinks)]);
       const reading = herbalReading(original);
+      const references = [["formula", visit.formulaLinks], ["herb", visit.herbLinks]].flatMap(([kind, ids]) =>
+        [...new Set(arr(ids))].map(id => {
+          const item = o.referenceCard?.(kind, id);
+          if (!item) return "";
+          return `<button type="button" class="ghost" data-cb-reference="${kind}" data-cb-card="${esc(id)}">${label(item.name_en || id, item.name_zh || id)}</button>`;
+        })).join("");
       const source = reading === original ? "" : `<details class="cb-full" data-cb-original><summary>${label("Source record", "原文")}</summary><div class="cb-original">${esc(original)}</div></details>`;
       const [status, caption] = unverified ? ["unverified", label("Issuance unverified", "未確認開立")] :
         recorded ? ["recorded", label("Recorded herbs · Current use unknown", "原記方藥 · 服用未確認")] :
           ["references", label("Herbal references only", "僅有方藥連結")];
       return `<div class="cb-herbal-record" data-rx-status="${status}">
         <div class="cb-metadata cb-herbal-visit">${treatmentVisit(visit, P, treatmentStamp)} <span class="cb-herbal-status">${caption}</span></div>
-        ${has(reading) ? `<div class="cb-original">${esc(reading)}</div>` : ""}${source}</div>`;
+        ${has(reading) ? `<div class="cb-original">${esc(reading)}</div>` : ""}${source}
+        ${references ? `<div class="cb-references">${label("Linked study cards","關聯學習卡")}${references}</div>` : ""}</div>`;
     };
     const quick = s.quick;
     const asks = (quick?.ask || D.ask).filter((a) => a.kind !== "preceptor" && !String(a.source || "").includes("下次計畫"));

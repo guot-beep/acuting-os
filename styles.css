@@ -9335,6 +9335,9 @@ details.soap-previous-visit { display: block; }
 .cb-language-note { margin: .5rem 0 1.25rem; }
 .cb-en + .cb-zh { margin-left: .55em; }
 .cb-zh { font-weight: 400; }
+.cb-references { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; margin-top:.55rem; }
+.cb-references button { min-height:44px; max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+@media print { .cb-references { display:none; } }
 .clinical-brief[data-cb-mode="en"] .cb-zh { display: none; }
 .clinical-brief[data-cb-mode="zh"] .cb-en { display: none; }
 .clinical-brief[data-cb-mode="zh"] .cb-zh { margin-left: 0; }

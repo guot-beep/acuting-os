@@ -116,7 +116,11 @@
       <div class="ps-title"><strong>${esc(s.title || s.chiefComplaint || "未命名病例")}</strong></div>
       <div class="ps-lastvisit">上次就診 <b>${esc(s.lastVisit || "—")}</b>${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""} · 共 ${s.visits} 診
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
-      ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate, safetyFirst: true, patientActions: `
+      ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate, safetyFirst: true,
+        referenceCard: (kind,id) => {
+          if (!window.ACUTING_KNOWLEDGE_API?.hasRecord?.(kind,id)) return null;
+          return window.ACUTING_KNOWLEDGE?.[kind==="formula"?"formulas":"herbs"]?.records?.find(r=>r.id===id);
+        }, patientActions: `
       <div class="ps-actions ps-primary-action">
         <button type="button" class="ghost" data-ps-acupuncture>最近用穴 · Points</button>
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例 · Case</button>
@@ -444,6 +448,10 @@
   }
 
   function wire(el) {
+    el.querySelectorAll("[data-cb-reference]").forEach(button=>button.addEventListener("click",()=>{
+      const {cbReference,cbCard}=button.dataset;
+      if(window.ACUTING_KNOWLEDGE_API?.hasRecord?.(cbReference,cbCard)) openKnowledgeRecord(cbReference,cbCard);
+    }));
     const choose = (id, fromSelect) => {
       if (!id) return;
       activeByDate[date] = id;
