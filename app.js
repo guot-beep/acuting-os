@@ -6127,7 +6127,11 @@ function withholdDepth(point, text) {
   const depth = /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/gi;
   return raw.split(/([。；;\n]|\.(?=\s|$))/).map((part) => {
     const at = part.search(/刺|進針|insert|needl|perpendicular|oblique|transverse/i);
-    return at < 0 ? part : part.slice(0, at) + part.slice(at).replace(depth, mark);
+    if (at < 0) return part;
+    const held = part.slice(0, at) + part.slice(at).replace(depth, mark);
+    // 修 bug(2026-12-23,安全):方向本身有衝突(self / angle)時,只換數字會留下「perpendicular [depth withheld]」,
+    // 跟同一張卡的「never perpendicular」並排(GV1)。指示性的直刺連同數字一起拿掉;「嚴禁直刺 …」是警告,留著。
+    return conflict === "depth" ? held : held.replace(/(?<!禁|不可|不宜|不得|避免|never |avoid |not |no |deep )(?:perpendicular(?:ly)?(?: insertion)?|直刺)\s*(?=\[depth withheld|［深度來源衝突)/gi, "");
   }).join("");
 }
 
