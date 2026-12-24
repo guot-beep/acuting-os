@@ -1,13 +1,13 @@
 {
   "contract": "acuting-knowledge-patch-v1",
   "package_id": "package12",
-  "batch": "p12_atomic_7_repaired_single_ingredient_drugs",
+  "batch": "p12_atomic_7_repaired_single_ingredient_drugs_r9",
   "branch": "antigravity/p12-b123-native-and-taxonomy-delta-20261221",
-  "base_main_sha": "fa8b3248",
-  "scope": "Repaired 7 of 8 held P12 atomic drugs using live single-ingredient US FDA DailyMed SPLs (removing combo-label leakage and absent boxed_warning/contraindications claims without turning general precautions into absolute contraindications); drug.ethinyl_estradiol honestly kept held because no standalone US single-ingredient oral SPL exists.",
+  "base_main_sha": "53bd0a20",
+  "scope": "Round 9 full XML-aligned redelivery of 7 single-ingredient P12 drug cards addressing every finding in claude/p12-atomic-staging-20261221 redelivery_2026_12_24 (0 errors on scripts/audit-drug-label-sections.js); drug.ethinyl_estradiol kept held as honest gap per Claude agreement.",
   "items": [
     {
-      "item_id": "package12.p12_repair_20261223.drug.indapamide",
+      "item_id": "package12.p12_repair_20261224.drug.indapamide",
       "op": "add_record",
       "record_id": "drug.indapamide",
       "record": {
@@ -70,8 +70,8 @@
         "drug_interactions_zh": [
           "併用鋰鹽顯著減少排泄導致重度鋰中毒！併用毛地黃（digoxin）若低血鉀極易誘發致命心律不整！併用 NSAIDs 減弱降壓且增急性腎損風險！"
         ],
-        "pregnancy_lactation_en": "FDA SPL §8.1: Diuretics do not prevent gestational hypertension/preeclampsia and may impair placental perfusion; avoid routine use in pregnancy. Lactation (§8.2): Thiazide-like diuretics may suppress milk production.",
-        "pregnancy_lactation_zh": "懷孕期（§8.1）不建議常規用於妊娠高血壓以免降低胎盤灌流。哺乳期（§8.2）可能抑制乳汁分泌。",
+        "pregnancy_lactation_en": "Pregnancy (PRECAUTIONS — Pregnancy): routine use of diuretics in an otherwise healthy pregnant woman is inappropriate; use in pregnancy only if clearly needed. Nursing Mothers: it is not known whether indapamide is excreted in human milk; because most drugs are excreted in human milk, if use of this drug is deemed essential, the patient should stop nursing.",
+        "pregnancy_lactation_zh": "懷孕期（注意事項—懷孕）：健康孕婦不適宜常規使用利尿劑，孕期僅於明確必要時使用。哺乳期（哺乳婦女）：尚不清楚是否分泌至人乳；因多數藥物會進入人乳，若必須用藥應停止哺乳。",
         "monitoring_requirements_en": [
           "Serum potassium, sodium, magnesium, calcium, creatinine/eGFR, uric acid, fasting glucose, and orthostatic BP."
         ],
@@ -169,7 +169,7 @@
       }
     },
     {
-      "item_id": "package12.p12_repair_20261223.drug.triamterene",
+      "item_id": "package12.p12_repair_20261224.drug.triamterene",
       "op": "add_record",
       "record_id": "drug.triamterene",
       "record": {
@@ -205,20 +205,22 @@
           "Severe or progressive kidney disease or dysfunction (with the possible exception of nephrosis).",
           "Severe hepatic disease.",
           "Hypersensitivity to triamterene or any of its components.",
-          "Concomitant potassium-sparing diuretics or potassium supplementation (hyperkalemia risk) and pre-existing hyperkalemia."
+          "Pre-existing hyperkalemia or concomitant use of other potassium-sparing agents or potassium supplements."
         ],
         "contraindications_zh": [
           "無尿。",
           "嚴重或進行性腎臟疾病或腎功能障礙（腎病症候群可能除外）。",
           "嚴重肝臟疾病。",
           "對氨苯蝶啶或其任何成分過敏。",
-          "原有高血鉀，或併用其他保鉀利尿劑或補鉀製劑（高血鉀風險）。"
+          "原有高血鉀，或併用其他保鉀製劑或補鉀製劑。"
         ],
         "warnings_en": [
-          "FATAL HYPERKALEMIA (boxed!), TRIAMTERENE KIDNEY STONES (crystalluria/nephrolithiasis — caution in stone formers!), folate-antagonist megaloblastic anemia (weak DHFR inhibitor in cirrhotic/folate-deficient patients!), AKI especially with NSAIDs (notably indomethacin!)."
+          "Hyperkalemia (WARNINGS): abnormal elevation of serum potassium (>5.5 mEq/L) can occur, especially in renal impairment, diabetes, elderly patients, or concomitant potassium-sparing/potassium-raising drugs, and may cause fatal cardiac arrhythmias; monitor serum potassium periodically.",
+          "Triamterene nephrolithiasis (drug crystals/kidney stones—use cautiously in patients with a history of renal stones); weak folic acid antagonism (megaloblastic anemia risk in cirrhosis or folate deficiency); acute renal failure when combined with NSAIDs (especially indomethacin)."
         ],
         "warnings_zh": [
-          "致命高血鉀（黑框！）、藥物結晶致腎結石風險（結石史慎用！）、微弱葉酸拮抗作用（肝硬化或葉酸缺乏者恐致巨幼紅血球貧血），以及併用 NSAIDs（尤其 indomethacin）引發急性腎損傷！"
+          "高血鉀（警語節）：可能發生血清鉀異常升高（大於 5.5 mEq/L），尤見於腎功能不全、糖尿病、高齡或併用保鉀／升鉀藥物者，可能引發致命心律不整，須定期監測血鉀。",
+          "藥物結晶致腎結石風險（結石史慎用）；微弱葉酸拮抗作用（肝硬化或葉酸缺乏者恐致巨幼紅血球貧血）；併用非類固醇消炎止痛藥（尤其吲哚美辛）可能引發急性腎衰竭。"
         ],
         "adverse_effects_en": [
           "Nausea, dizziness, leg cramps, mild fatigue, bluish fluorescence of urine (harmless)."
@@ -227,10 +229,10 @@
           "噁心、頭暈、腿部抽筋、疲倦、無害之尿液淡藍螢光。"
         ],
         "serious_adverse_effects_en": [
-          "Fatal hyperkalemic cardiac arrest (boxed), acute renal failure (especially with indomethacin/NSAIDs), triamterene nephrolithiasis, megaloblastic anemia."
+          "Severe hyperkalemia and cardiac arrest; acute renal failure (especially with indomethacin/NSAIDs); triamterene nephrolithiasis; megaloblastic anemia."
         ],
         "serious_adverse_effects_zh": [
-          "致命高血鉀心跳停止（黑框）、急性腎衰竭、藥物性腎結石、巨幼紅血球貧血。"
+          "重度高血鉀與心跳停止、急性腎衰竭（尤其併用吲哚美辛等非類固醇消炎藥時）、藥物性腎結石與巨幼紅血球貧血。"
         ],
         "drug_interactions_en": [
           "ACE inhibitors, ARBs, spironolactone, trimethoprim/TMP-SMX, potassium supplements, salt substitutes (KCl) -> LIFE-THREATENING HYPERKALEMIA!; indomethacin/NSAIDs -> acute reversible renal failure!; lithium (reduces clearance)."
@@ -238,8 +240,8 @@
         "drug_interactions_zh": [
           "併用 ACEI、ARB、螺內酯、TMP-SMX 抗生素、補鉀劑或「低鈉高鉀鹽」可致致命高血鉀！併用 indomethacin 等 NSAIDs 易引發急性腎衰竭！併用鋰鹽增鋰中毒風險。"
         ],
-        "pregnancy_lactation_en": "FDA SPL §8.1: Crosses placenta; weak folate antagonism — avoid routine use in pregnancy unless strictly necessary. Lactation (§8.2): Excreted in animal milk; avoid or switch to safer alternatives.",
-        "pregnancy_lactation_zh": "懷孕期（§8.1）穿透胎盤且具微弱葉酸拮抗，孕期非必要應避免。哺乳期（§8.2）建議改用更安全替代藥物。",
+        "pregnancy_lactation_en": "Pregnancy (PRECAUTIONS — Pregnancy): crosses the placental barrier and appears in cord blood; use during pregnancy only if clearly needed. Nursing Mothers: triamterene appears in animal milk and may appear in human milk; if use of the drug is deemed essential, the patient should stop nursing.",
+        "pregnancy_lactation_zh": "懷孕期（注意事項—懷孕）：會通過胎盤並出現在臍帶血中，孕期僅於明確必要時方可使用。哺乳期（哺乳婦女）：動物試驗顯示會分泌至乳汁，可能進入人乳，若必須用藥應停止哺乳。",
         "monitoring_requirements_en": [
           "Frequent serum potassium, serum creatinine/eGFR, BUN, CBC/folate in chronic liver disease, and blood pressure."
         ],
@@ -343,7 +345,7 @@
       }
     },
     {
-      "item_id": "package12.p12_repair_20261223.drug.hydrocodone",
+      "item_id": "package12.p12_repair_20261224.drug.hydrocodone",
       "op": "add_record",
       "record_id": "drug.hydrocodone",
       "record": {
@@ -370,13 +372,13 @@
         "mechanism_en": "Schedule II full mu-opioid receptor agonist (partially O-demethylated by CYP2D6 to more potent hydromorphone and N-demethylated by CYP3A4) suppressing ascending pain signaling and medullary respiratory drive.",
         "mechanism_zh": "第二級管制全效 mu-鴉片受體促效劑（部分經 CYP2D6 轉化為更強效氫嗎啡酮、並經 CYP3A4 代謝），強力抑制中樞痛覺傳導與延腦呼吸驅動。",
         "indications_en": [
-          "Severe acute or chronic pain requiring opioid therapy where alternative non-opioid treatments are inadequate (oral ER single-entity tablets or IR combination products with acetaminophen/ibuprofen — WATCH HIDDEN ACETAMINOPHEN TOTAL DOSE <=3–4 g/day!)."
+          "Management of severe and persistent pain that requires an opioid analgesic and cannot be adequately treated with alternative options, including immediate-release opioids (extended-release single-entity capsules; not for as-needed [PRN] use)."
         ],
         "indications_zh": [
-          "非鴉片療法不足以控制之重度急慢性疼痛（單方緩釋錠或含乙醯胺酚／布洛芬複方錠——務必加總隱藏乙醯胺酚每日總量勿逾 3–4 克！）。"
+          "用於其他替代方案（包含速釋鴉片類止痛藥）無法充分控制、且須以鴉片類止痛藥治療之重度且持續性疼痛（單方緩釋膠囊；不可作為需要時臨時止痛使用）。"
         ],
-        "boxed_warning_en": "Addiction, abuse, and misuse; life-threatening respiratory depression; accidental ingestion (especially by children); neonatal opioid withdrawal syndrome with prolonged pregnancy use; CYP3A4 interaction risks; and risks from concomitant use with benzodiazepines or other CNS depressants (profound sedation, respiratory depression, coma, and death).",
-        "boxed_warning_zh": "成癮、濫用與誤用風險；危及生命之呼吸抑制；誤服致死風險（尤以兒童為甚）；孕期長期使用致新生兒鴉片類戒斷症候群；細胞色素代謝酶交互作用風險；與苯二氮平類或其他中樞神經抑制劑併用可致深度鎮靜、呼吸抑制、昏迷及死亡。",
+        "boxed_warning_en": "Addiction, abuse, and misuse; life-threatening respiratory depression; accidental ingestion (especially by children); risks from concomitant use with benzodiazepines or other CNS depressants including alcohol (profound sedation, respiratory depression, coma, death; alcohol also causes rapid release of a potentially fatal dose); swallow capsules whole—do not crush, chew, or dissolve; neonatal opioid withdrawal syndrome with prolonged pregnancy use; and CYP3A4 interaction risks.",
+        "boxed_warning_zh": "成癮、濫用與誤用風險；危及生命之呼吸抑制；誤服致死風險（尤以兒童為甚）；與苯二氮平類或其他中樞神經抑制劑（含酒精）併用可致深度鎮靜、呼吸抑制、昏迷與死亡，且併用酒精可致藥物快速釋放引發致命過量；膠囊必須整顆吞服，不可壓碎、咀嚼或溶解；孕期長期使用致新生兒鴉片類戒斷症候群；以及細胞色素代謝酶交互作用風險。",
         "contraindications_en": [
           "Significant respiratory depression.",
           "Acute or severe bronchial asthma in an unmonitored setting or in the absence of resuscitative equipment.",
@@ -389,16 +391,32 @@
           "已知或疑似腸胃道阻塞，包含麻痺性腸阻塞。",
           "對氫可酮或產品任何成分過敏。"
         ],
-        "warnings_en": [],
-        "warnings_zh": [],
+        "warnings_en": [
+          "Addiction, abuse, and misuse; life-threatening respiratory depression; swallow capsules whole (crushing, chewing, or dissolving can cause rapid release of a potentially fatal dose).",
+          "Concomitant use with benzodiazepines, other CNS depressants, or alcohol risks profound sedation, respiratory depression, coma, and death (alcohol may also trigger dose dumping).",
+          "Opioid-induced hyperalgesia (OIH) and allodynia; life-threatening respiratory depression in chronic pulmonary disease, elderly, cachectic, or debilitated patients; adrenal insufficiency; severe hypotension; increased intracranial pressure; seizure risk; and serotonin syndrome with serotonergic drugs.",
+          "CYP3A4 inhibitors (e.g., macrolides, azole antifungals, protease inhibitors) increase hydrocodone exposure and fatal overdose risk; CYP3A4 inducers decrease efficacy or precipitate withdrawal."
+        ],
+        "warnings_zh": [
+          "成癮、濫用與誤用及危及生命之呼吸抑制；膠囊須整顆吞服（壓碎、咀嚼或溶解可致藥物快速釋放而引發致命過量）。",
+          "與苯二氮平類、其他中樞神經抑制劑或酒精併用可能導致深度鎮靜、呼吸抑制、昏迷與死亡（酒精亦可能引發劑量傾瀉）。",
+          "鴉片類誘發痛覺過敏與異痛；慢性肺病、高齡、惡病質或衰弱病人之致命呼吸抑制；腎上腺功能不全；重度低血壓；顱內壓升高；癲癇風險；與血清素藥物併用之血清素症候群。",
+          "細胞色素代謝酶抑制劑會升高氫可酮血中濃度並增加致命過量風險；誘導劑則降低療效或誘發戒斷。"
+        ],
         "adverse_effects_en": [
           "Constipation (does NOT develop tolerance — needs prophylactic bowel regimen!), drowsiness/sedation, nausea/vomiting, dizziness, pruritus, urinary retention, miosis."
         ],
         "adverse_effects_zh": [
           "頑固便秘（不會產生耐受性，須常規預防排便！）、嗜睡鎮靜、噁心嘔吐、頭暈、搔癢、尿滯留、瞳孔縮小。"
         ],
-        "serious_adverse_effects_en": [],
-        "serious_adverse_effects_zh": [],
+        "serious_adverse_effects_en": [
+          "Life-threatening respiratory depression and apnea; fatal accidental overdose; profound sedation and coma (especially with benzodiazepines or alcohol).",
+          "Severe hypotension and syncope; adrenal insufficiency; serotonin syndrome; seizures; paralytic ileus; and neonatal opioid withdrawal syndrome."
+        ],
+        "serious_adverse_effects_zh": [
+          "危及生命之呼吸抑制與呼吸中止、誤服致死、深度鎮靜與昏迷（尤以併用苯二氮平類或酒精時）。",
+          "重度低血壓與暈厥、腎上腺功能不全、血清素症候群、癲癇發作、麻痺性腸阻塞與新生兒鴉片類戒斷症候群。"
+        ],
         "drug_interactions_en": [
           "Benzodiazepines, Z-drugs, gabapentin/pregabalin, muscle relaxants, alcohol -> BOXED FATAL RESPIRATORY DEPRESSION!; strong CYP3A4 inhibitors (clarithromycin, azoles, ritonavir, grapefruit -> FATAL OVERDOSE!); serotonergic drugs (serotonin syndrome); mixed agonist-antagonists (buprenorphine/pentazocine -> precipitated withdrawal)."
         ],
@@ -510,7 +528,7 @@
       }
     },
     {
-      "item_id": "package12.p12_repair_20261223.drug.loperamide",
+      "item_id": "package12.p12_repair_20261224.drug.loperamide",
       "op": "add_record",
       "record_id": "drug.loperamide",
       "record": {
@@ -534,20 +552,24 @@
         "mechanism_en": "Peripherally acting synthetic mu-opioid agonist slowing intestinal peristalsis and fluid secretion without CNS euphoria at OTC/Rx doses <=16 mg/day — HOWEVER, supratherapeutic abuse doses overwhelm P-gp and block cardiac hERG K+ / Na+ channels causing FATAL TORSADES DE POINTES!",
         "mechanism_zh": "周邊作用合成 mu-鴉片促效劑，減緩腸蠕動與分泌（常規劑量由血腦屏障 P-gp 阻擋而無中樞成癮）；惟超量濫用會阻斷心臟鉀／鈉通道誘發致命「尖端扭轉型心室頻脈與猝死」！",
         "indications_en": [
-          "Control and symptomatic relief of acute nonspecific diarrhea and chronic diarrhea associated with inflammatory bowel disease (in remission/mild) or traveler diarrhea (OTC max 8 mg/day; Rx max 16 mg/day; oral capsules/tablets/liquid)."
+          "Controls symptoms of diarrhea, including Travelers' Diarrhea (OTC oral liquid-filled capsules)."
         ],
         "indications_zh": [
-          "急性非特異性腹瀉、旅遊者腹瀉及穩定慢性腹瀉之對症止瀉（非處方上限每日 8 mg、處方上限 16 mg；口服錠／膠囊／液劑）。"
+          "緩解腹瀉症狀，包含旅行者腹瀉（非處方口服液態軟膠囊）。"
         ],
         "contraindications_en": [],
         "contraindications_zh": [],
         "warnings_en": [
-          "OTC Drug Facts (Do not use): do not use if you have bloody or black stool, or in children under 12 years of age (per OTC liquid-filled capsule label); taking more than directed can cause serious heart rhythm problems (QT prolongation, Torsades de Pointes) and death.",
-          "FATAL CARDIAC ARRHYTHMIAS / TORSADES AT HIGH DOSES OR WITH INHIBITORS (boxed!), TOXIC MEGACOLON / ILEUS in invasive colitis or C. difficile (STOP immediately if fever, bloody stools, or abdominal distension develop!), dehydration/electrolyte replacement MUST accompany antidiarrheal use, CNS depression in hepatic impairment."
+          "Allergy alert and Do not use (OTC Drug Facts): do not use if you have ever had a rash or other allergic reaction to loperamide hydrochloride, if you have bloody or black stool, or in children under 12 years of age.",
+          "Heart alert (OTC Drug Facts): taking more than directed can cause serious heart problems (cardiac arrhythmia) or death.",
+          "Ask a doctor before use if you have fever, mucus in the stool, a history of abnormal heart rhythm, or liver disease.",
+          "Stop use and ask a doctor if symptoms get worse, diarrhea lasts for more than 2 days, or you get abdominal swelling or bulging (may be signs of a serious condition)."
         ],
         "warnings_zh": [
-          "非處方藥標示（請勿使用）：若出現血便或黑便，或十二歲以下兒童（依本非處方膠囊仿單）請勿使用；超過建議劑量可能引發嚴重心律不整（QT 間期延長、多型性心室心搏過速）與死亡風險。",
-          "超量或交互致致命心律不整（黑框！）、侵襲性感染／C. diff 誤服致毒性巨結腸與腸梗阻（出現發燒、血便或腹脹立即停藥就醫！），止瀉絕不可取代口服補液與電解質！"
+          "過敏警訊與請勿使用（非處方藥標示）：若曾對洛哌丁胺出現皮疹或其他過敏反應、有血便或黑便，或十二歲以下兒童請勿使用。",
+          "心臟警訊（非處方藥標示）：超過建議劑量可能引發嚴重心臟問題（心律不整）或死亡。",
+          "使用前請先詢問醫師：若合併發燒、黏液便、心律不整病史或肝臟疾病。",
+          "停用並就醫：若症狀惡化、腹瀉持續超過兩天，或出現腹脹或腹部膨隆（可能為嚴重疾病徵象）。"
         ],
         "adverse_effects_en": [
           "Constipation, mild abdominal cramping, dizziness, drowsiness, dry mouth, nausea."
@@ -556,10 +578,10 @@
           "便秘、輕度腹絞痛、頭暈、嗜睡、口乾、噁心。"
         ],
         "serious_adverse_effects_en": [
-          "Torsades de Pointes / cardiac arrest / sudden death (boxed), toxic megacolon / paralytic ileus, severe allergic reaction, pediatric respiratory depression."
+          "Serious cardiac arrhythmias (QT prolongation, Torsades de Pointes) and death with higher-than-directed doses; severe allergic reactions; abdominal swelling or worsening colitis if used inappropriately."
         ],
         "serious_adverse_effects_zh": [
-          "尖端扭轉型心室頻脈／心跳停止（黑框）、毒性巨結腸／麻痺性腸梗阻、幼兒呼吸抑制。"
+          "超過建議劑量引發嚴重心律不整與死亡、嚴重過敏反應，以及不當使用時之腹脹或結腸炎惡化。"
         ],
         "drug_interactions_en": [
           "CYP3A4 inhibitors (itraconazole, clarithromycin, ritonavir), CYP2C8 inhibitors (gemfibrozil!), and P-gp inhibitors (quinidine, ritonavir, amiodarone, verapamil -> DRAMATICALLY raise plasma & CNS/cardiac loperamide levels -> QT prolongation/Torsades!); QT-prolonging drugs (amiodarone, sotalol, haloperidol, fluoroquinolones)."
@@ -567,8 +589,8 @@
         "drug_interactions_zh": [
           "CYP3A4 抑制劑（itraconazole、clarithromycin）、CYP2C8 抑制劑（gemfibrozil）與 P-gp 抑制劑（quinidine、ritonavir、verapamil）會大幅推升洛哌丁胺血中與中樞心臟濃度致致命心律不整！避免併用其他延長 QT 藥物。"
         ],
-        "pregnancy_lactation_en": "FDA SPL §8.1: Limited human data without clear teratogenicity; hydration/electrolytes are first-line in pregnancy. Lactation (§8.2): Minimal transfer into breast milk; generally compatible at standard short-term OTC doses.",
-        "pregnancy_lactation_zh": "懷孕期（§8.1）以補液電解質為先，非必要避免。哺乳期（§8.2）常規短程劑量乳汁含量極微，一般相容。",
+        "pregnancy_lactation_en": "OTC Drug Facts: If pregnant or breast-feeding, ask a health professional before use.",
+        "pregnancy_lactation_zh": "非處方藥標示：懷孕或哺乳期間，使用前請先詢問醫療專業人員。",
         "monitoring_requirements_en": [
           "Hydration status, stool frequency/blood/fever (stop & seek medical care if no improvement in 48h or bloody/febrile!), total daily dose adherence (<=8 mg OTC / <=16 mg Rx), and ECG if syncope or suspected overuse."
         ],
@@ -673,7 +695,7 @@
       }
     },
     {
-      "item_id": "package12.p12_repair_20261223.drug.senna",
+      "item_id": "package12.p12_repair_20261224.drug.senna",
       "op": "add_record",
       "record_id": "drug.senna",
       "record": {
@@ -699,20 +721,22 @@
         "mechanism_en": "Botanical anthraquinone glycoside prodrug (derived from Senna alexandrina — same botanical family as TCM Fan Xie Ye!) hydrolyzed by colonic bacteria into active rhein-anthrone, which stimulates colonic propulsive peristalsis and fluid secretion (onset 6–12 hours, typically taken at bedtime!).",
         "mechanism_zh": "源自番瀉葉（Senna alexandrina，與中藥番瀉葉同源！）之蒽醌類前驅藥，經結腸細菌水解為活性蒽酮刺激結腸蠕動與分泌（通常睡前服，6–12 小時晨起排便）。",
         "indications_en": [
-          "Occasional constipation, OPIOID-INDUCED CONSTIPATION prophylaxis (first-line stimulant alongside osmotic laxative — note docusate alone is ineffective!), and short-term bowel evacuation (OTC oral tablets/syrup/tea)."
+          "Relieves occasional constipation (irregularity); generally produces a bowel movement in 6 to 12 hours (OTC sennosides 8.6 mg tablets)."
         ],
         "indications_zh": [
-          "偶發性便秘及鴉片類止痛藥誘發便秘之預防與治療（一線刺激型瀉藥，常配滲透型瀉藥；口服錠／糖漿／茶劑）。"
+          "緩解偶發性便秘（排便不規則）；通常於服藥後六至十二小時內產生排便（非處方番瀉苷 8.6 毫克錠劑）。"
         ],
         "contraindications_en": [],
         "contraindications_zh": [],
         "warnings_en": [
-          "CHRONIC OVERUSE / LAXATIVE ABUSE -> ELECTROLYTE DEPLETION (HYPOKALEMIA -> arrhythmias, muscle weakness, digoxin toxicity!), dehydration, and benign reversible brown-black colonic mucosal pigmentation (\"MELANOSIS COLI\" seen on colonoscopy).",
-          "Avoid prolonged unmonitored daily OTC use >1 week without medical evaluation (except supervised opioid-induced constipation regimens); harmless reddish-brown/yellow-brown urine discoloration!"
+          "Do not use (OTC Drug Facts): do not use laxative products for longer than 1 week unless directed by a doctor.",
+          "Ask a doctor before use if you have stomach pain, nausea, vomiting, or have noticed a sudden change in bowel habits that continues over a period of 2 weeks.",
+          "Stop use and ask a doctor if you have rectal bleeding or fail to have a bowel movement after use of a laxative (these may indicate a serious condition)."
         ],
         "warnings_zh": [
-          "長期濫用或過量可致嚴重脫水與「低血鉀」（誘發心律不整、肌無力與毛地黃中毒！）及良性可逆之結腸黏膜棕黑著色（結腸黑變病 melanosis coli）。",
-          "除醫師指導鴉片便秘預防外，不建議自行連續服用逾 1 週；服藥後尿液呈無害黃褐或淡紅褐色須事先衛教。"
+          "請勿使用（非處方藥標示）：未經醫師指示，請勿連續使用瀉劑產品超過一週。",
+          "使用前請先詢問醫師：若有腹痛、噁心、嘔吐，或排便習慣突然改變並持續超過兩週。",
+          "停用並就醫：若使用瀉劑後出現直腸出血或仍無排便（可能代表嚴重疾病）。"
         ],
         "adverse_effects_en": [
           "Abdominal cramping/griping, diarrhea, nausea, harmless yellow-brown/reddish urine discoloration, melanosis coli with prolonged use."
@@ -732,8 +756,8 @@
         "drug_interactions_zh": [
           "併用毛地黃（digoxin）若致低血鉀極易引發致命心律不整！併用排鉀利尿劑、類固醇或甘草疊加低血鉀！急性腹瀉可能干擾華法林 INR。"
         ],
-        "pregnancy_lactation_en": "FDA OTC / AGA: Short-term use generally low systemic absorption, though PEG 3350/fiber are preferred first-line in pregnancy (avoid high-dose stimulant cramping near term!). Lactation: Active metabolites minimally excreted; compatible at standard short-term doses.",
-        "pregnancy_lactation_zh": "懷孕期優先選擇纖維與聚乙二醇 3350，避免高劑量刺激腹絞痛誘發子宮不適。哺乳期常規短程劑量一般相容。",
+        "pregnancy_lactation_en": "OTC Drug Facts: If pregnant or breast-feeding, ask a health professional before use.",
+        "pregnancy_lactation_zh": "非處方藥標示：懷孕或哺乳期間，使用前請先詢問醫療專業人員。",
         "monitoring_requirements_en": [
           "Bowel frequency/cramping, hydration, serum potassium if chronic daily use (especially with digoxin/diuretics), and colorectal cancer alarm signs."
         ],
@@ -831,7 +855,7 @@
       }
     },
     {
-      "item_id": "package12.p12_repair_20261223.drug.loratadine",
+      "item_id": "package12.p12_repair_20261224.drug.loratadine",
       "op": "add_record",
       "record_id": "drug.loratadine",
       "record": {
@@ -857,22 +881,22 @@
         "mechanism_en": "Long-acting once-daily second-generation selective peripheral H1-receptor inverse agonist (metabolized via CYP3A4/CYP2D6 to active desloratadine) relieving histamine-mediated sneezing, rhinorrhea, and hives WITHOUT first-gen anticholinergic delirium (preferred over diphenhydramine in older adults!).",
         "mechanism_zh": "長效每日一次第二代選擇性周邊 H1 抗組織胺（經 CYP3A4／2D6 轉化為活性 desloratadine），緩解過敏性鼻炎與蕁麻疹且幾乎無中樞嗜睡與抗膽鹼譫妄（高齡顯著優於一代 diphenhydramine！）。",
         "indications_en": [
-          "Seasonal and perennial allergic rhinitis and chronic idiopathic urticaria (OTC oral tablets/ODT/syrup; note Claritin-D contains PSEUDOEPHEDRINE decongestant — check BP/cardiac risk!)."
+          "Temporarily relieves symptoms due to hay fever or other upper respiratory allergies: runny nose, itchy watery eyes, sneezing, and itching of the nose or throat (OTC 10 mg tablets)."
         ],
         "indications_zh": [
-          "季節性／常年性過敏性鼻炎與慢性自發性蕁麻疹（非處方口服錠／口溶錠／糖漿；注意 Claritin-D 複方含偽麻黃鹼充血劑，高血壓心臟病須慎辨！）。"
+          "暫時緩解花粉熱或其他上呼吸道過敏症狀：流鼻水、眼睛搔癢流淚、打噴嚏與鼻喉搔癢（非處方 10 毫克錠劑）。"
         ],
         "contraindications_en": [],
         "contraindications_zh": [],
         "warnings_en": [
-          "OTC Drug Facts (Do not use): do not use if you have ever had an allergic reaction to this product or any of its ingredients.",
-          "NOT FOR ACUTE ANAPHYLAXIS (epinephrine IM is the ONLY life-saving first-line treatment for anaphylaxis — antihistamines NEVER reverse airway swelling or hypotension!).",
-          "Adjust interval to 10 mg every OTHER day in hepatic impairment or renal impairment (CrCl <30 mL/min); distinguish plain Claritin from Claritin-D (pseudoephedrine raises BP, HR, insomnia, urinary retention!); stop >=3–7 days prior to allergy skin-prick testing (suppresses wheal-and-flare response!)."
+          "Do not use (OTC Drug Facts): do not use if you have ever had an allergic reaction to this product or any of its ingredients.",
+          "Ask a doctor before use if you have liver or kidney disease; your doctor should determine if you need a different dose.",
+          "Stop use and ask a doctor if an allergic reaction to this product occurs; seek medical help right away. Do not take more than directed (taking more than directed may cause drowsiness)."
         ],
         "warnings_zh": [
-          "非處方藥標示（請勿使用）：若曾對本產品或其任何成分過敏請勿使用。",
-          "絕不可用於急性過敏性休克急救（肌肉注射腎上腺素才是唯一救命一線藥！）。",
-          "肝功能不全或腎功能不全（CrCl <30）須改為隔日服用；務必區分純 Claritin 與含偽麻黃鹼之 Claritin-D（恐升血壓心悸與尿滯留！）；過敏皮膚點刺試驗前須停藥 3–7 天免偽陰性！"
+          "請勿使用（非處方藥標示）：若曾對本產品或其任何成分過敏請勿使用。",
+          "使用前請先詢問醫師：若有肝臟或腎臟疾病，應由醫師評估是否須調整劑量。",
+          "停用並就醫：若發生過敏反應應立即停用並尋求醫療協助；切勿超過建議劑量（過量可能引起嗜睡）。"
         ],
         "adverse_effects_en": [
           "Generally very well tolerated; mild headache, mild dry mouth, fatigue/drowsiness (rare at 10 mg — higher at supratherapeutic doses)."
@@ -892,8 +916,8 @@
         "drug_interactions_zh": [
           "CYP3A4／2D6 抑制劑（如 ketoconazole、erythromycin、cimetidine）會略升血中濃度，常規劑量下未見顯著心電圖 QT 延長。"
         ],
-        "pregnancy_lactation_en": "FDA OTC / ACOG: Large human cohort data show NO increased congenital malformations -> one of the PREFERRED first-line safe oral antihistamines in pregnancy! Lactation: Very low transfer into human milk -> preferred compatible antihistamine.",
-        "pregnancy_lactation_zh": "懷孕期（ACOG）大量人體實證未見致畸，為孕期首選安全口服抗組織胺之一！哺乳期（極低入乳量）亦為首選安全相容藥物。",
+        "pregnancy_lactation_en": "OTC Drug Facts: If pregnant or breast-feeding, ask a health professional before use.",
+        "pregnancy_lactation_zh": "非處方藥標示：懷孕或哺乳期間，使用前請先詢問醫療專業人員。",
         "monitoring_requirements_en": [
           "Allergic symptom control, label verification (plain loratadine vs \"-D\" pseudoephedrine combo!), and hepatic/renal dosing interval check."
         ],
@@ -992,7 +1016,7 @@
       }
     },
     {
-      "item_id": "package12.p12_repair_20261223.drug.fexofenadine",
+      "item_id": "package12.p12_repair_20261224.drug.fexofenadine",
       "op": "add_record",
       "record_id": "drug.fexofenadine",
       "record": {
@@ -1016,20 +1040,24 @@
         "mechanism_en": "Active carboxylic-acid metabolite of terfenadine that selectively blocks peripheral H1 receptors WITHOUT cardiac hERG/QT toxicity and with virtually ZERO blood-brain barrier penetration (FAA-approved for airline pilots!) — uniquely depends on intestinal OATP1A2 uptake (BLOCKED BY FRUIT JUICES!).",
         "mechanism_zh": "特非那定之無心臟 QT 毒性活性代謝物，具高度周邊 H1 選擇性且幾乎零穿透血腦屏障（最不嗜睡！），唯一獨特藥動特徵為高度依賴腸道 OATP1A2 吸收轉運——「果汁會大幅阻斷吸收使藥效失效」！",
         "indications_en": [
-          "Seasonal allergic rhinitis and chronic idiopathic urticaria (OTC oral tablets/ODT/suspension; take with PLAIN WATER ONLY — never fruit juice!; watch Allegra-D pseudoephedrine combo!)."
+          "Temporarily relieves symptoms due to hay fever or other upper respiratory allergies: runny nose, itchy watery eyes, sneezing, and itching of the nose or throat (OTC tablets)."
         ],
         "indications_zh": [
-          "季節性過敏性鼻炎與慢性自發性蕁麻疹（非處方口服錠／口溶錠／懸浮液；必須配「白開水」吞服，絕不可配果汁！並留意 Allegra-D 含偽麻黃鹼）。"
+          "暫時緩解花粉熱或其他上呼吸道過敏症狀：流鼻水、眼睛搔癢流淚、打噴嚏與鼻喉搔癢（非處方錠劑）。"
         ],
         "contraindications_en": [],
         "contraindications_zh": [],
         "warnings_en": [
-          "FRUIT JUICE BIOAVAILABILITY LOSS (grapefruit, orange, and apple juices inhibit intestinal OATP1A2 uptake transporters -> slash fexofenadine blood levels by 30–70% -> ALWAYS swallow with plain water and separate fruit juices by >=4 hours!!).",
-          "ALUMINUM/MAGNESIUM ANTACIDS reduce absorption by ~40% (separate >=2 hours!); reduce starting frequency to 60 mg once daily in severe renal impairment; NOT for acute anaphylaxis; stop 3–7 days before allergy skin testing; distinguish plain Allegra from Allegra-D!"
+          "Do not use (OTC Drug Facts): do not use if you have ever had an allergic reaction to this product or any of its ingredients.",
+          "Ask a doctor before use if you have kidney disease; your doctor should determine if you need a different dose.",
+          "When using this product (OTC Drug Facts): do not take more than directed; do not take at the same time as aluminum or magnesium antacids; do not take with fruit juices; take with water.",
+          "Stop use and ask a doctor if an allergic reaction to this product occurs; seek medical help right away."
         ],
         "warnings_zh": [
-          "獨特果汁交互失效：葡萄柚汁、柳橙汁與蘋果汁抑制腸道 OATP1A2 吸收轉運體，會使非索非那定血中濃度暴跌 30–70%——必須配白開水服用並與果汁間隔至少 4 小時！！",
-          "含鋁／鎂制酸劑降低吸收約 40%（須間隔至少 2 小時）；重度腎損須減頻次；絕不可取代腎上腺素急救過敏休克；區分單方 Allegra 與 Allegra-D！"
+          "請勿使用（非處方藥標示）：若曾對本產品或其任何成分過敏請勿使用。",
+          "使用前請先詢問醫師：若有腎臟疾病，應由醫師評估是否須調整劑量。",
+          "使用注意事項（非處方藥標示）：切勿超過建議劑量；請勿與含鋁或鎂之制酸劑同時服用；請勿配果汁服用，應配白開水吞服。",
+          "停用並就醫：若發生過敏反應應立即停用並尋求醫療協助。"
         ],
         "adverse_effects_en": [
           "Lowest sedation profile in class (~placebo!); occasional mild headache, mild nausea, or viral URI-like fatigue."
@@ -1044,13 +1072,15 @@
           "極罕見過敏反應或血管性水腫。"
         ],
         "drug_interactions_en": [
-          "GRAPEFRUIT, ORANGE, AND APPLE JUICE (OATP1A2 inhibition -> major efficacy loss!); aluminum/magnesium antacids (cut AUC ~41% -> separate >=2h!); ketoconazole/erythromycin (P-gp inhibition increases fexofenadine levels ~2–3x without QT prolongation, unlike old terfenadine)."
+          "Aluminum or magnesium antacids: do not take at the same time as fexofenadine (reduces absorption per OTC Drug Facts).",
+          "Fruit juices: do not take fexofenadine with fruit juices; take with water (reduces absorption per OTC Drug Facts)."
         ],
         "drug_interactions_zh": [
-          "葡萄柚汁、柳橙汁、蘋果汁大幅阻斷吸收失效！含鋁鎂胃藥降低吸收約 41%（間隔 >=2 小時）；P-gp 抑制劑（ketoconazole／erythromycin）使濃度升高 2–3 倍但無心臟 QT 延長風險。"
+          "含鋁或鎂制酸劑：請勿與非索非那定同時服用（依非處方藥標示會影響吸收）。",
+          "果汁：請勿配果汁服用，應配白開水吞服（依非處方藥標示會影響吸收）。"
         ],
-        "pregnancy_lactation_en": "FDA OTC / ACOG: Observational data show no clear increase in major birth defects (loratadine/cetirizine have slightly larger human cohorts). Lactation: Minimal milk transfer; compatible.",
-        "pregnancy_lactation_zh": "懷孕期觀察資料未見顯著致畸（孕期實證樣本以 loratadine／cetirizine 較多）；哺乳期安全相容。",
+        "pregnancy_lactation_en": "OTC Drug Facts: If pregnant or breast-feeding, ask a health professional before use.",
+        "pregnancy_lactation_zh": "非處方藥標示：懷孕或哺乳期間，使用前請先詢問醫療專業人員。",
         "monitoring_requirements_en": [
           "Allergy symptom relief (verify patient takes with plain water, NOT juice or antacids!), check plain vs Allegra-D pseudoephedrine combo, and renal frequency adjustment."
         ],

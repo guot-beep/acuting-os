@@ -59,5 +59,53 @@
     "drugs": 56,
     "fields": 112
   },
-  "note_for_claude": "Merge p12_atomic_8_rejected_drugs_repaired.patch.json (7 single-ingredient drugs, 0 blocked) and p12_atomic_56_drugs_112_en_notes_rewritten.json (112 EN clinical notes) into claude/p12-atomic-staging-20261221; keep drug.ethinyl_estradiol held due to no single-ingredient US FDA DailyMed SPL."
+  "note_for_claude": "Merge p12_atomic_8_rejected_drugs_repaired.patch.json (7 single-ingredient drugs, 0 blocked) and p12_atomic_56_drugs_112_en_notes_rewritten.json (112 EN clinical notes) into claude/p12-atomic-staging-20261221; keep drug.ethinyl_estradiol held due to no single-ingredient US FDA DailyMed SPL.",
+  "round9_redelivery_20261224": {
+    "base_main_sha": "53bd0a20",
+    "en_notes_112_status": "ADOPTED_INTO_CLAUDE_P12_ATOMIC (112/112)",
+    "audit_drug_label_sections_verified": true,
+    "drugs_repaired_count": 7,
+    "honest_gap_agreed": "drug.ethinyl_estradiol",
+    "per_drug_fixes": [
+      {
+        "id": "drug.indapamide",
+        "setid": "59cd3331-7afe-432a-8b50-39533fd5f392",
+        "fix": "Removed nonexistent §8.1/§8.2 numbering; aligned Nursing Mothers verbatim to live XML (unknown excretion; if essential, stop nursing)."
+      },
+      {
+        "id": "drug.triamterene",
+        "setid": "11380f30-9c0f-4397-b5a7-2ed66611be73",
+        "fix": "Removed boxed_warning and all stray boxed mentions; aligned hyperkalemia strictly to WARNINGS; removed nonexistent §8.1/§8.2 numbers and aligned Pregnancy/Nursing Mothers verbatim."
+      },
+      {
+        "id": "drug.hydrocodone",
+        "setid": "a7b8ea07-e926-f0a5-c20d-92f23ed350d0",
+        "fix": "Restored full non-APAP §5 warnings & serious adverse effects; added alcohol & swallow-whole-capsule to boxed warning; restricted indications strictly to ER severe persistent pain."
+      },
+      {
+        "id": "drug.loperamide",
+        "setid": "5a728c6d-26ec-3316-e063-6394a90ade08",
+        "fix": "Removed all stray boxed mentions & nonexistent §8.1; removed Rx dosing; incorporated all OTC Allergy/Heart/Do-not-use/Ask-a-doctor/Stop-use rules verbatim."
+      },
+      {
+        "id": "drug.senna",
+        "setid": "564bc9a5-13b5-4cce-a349-6b2e122683ed",
+        "fix": "Aligned indications strictly to OTC occasional constipation (removed unsourced opioid-constipation claim); added all OTC Do-not-use/Ask-a-doctor/Stop-use rules verbatim."
+      },
+      {
+        "id": "drug.loratadine",
+        "setid": "c6a3056e-792e-52a4-e053-2a95a90a8361",
+        "fix": "Removed unsourced alternate-day / CrCl<30 dosing and unverified 'preferred/safe' pregnancy phrasing; aligned strictly to OTC Drug Facts."
+      },
+      {
+        "id": "drug.fexofenadine",
+        "setid": "53e87aa4-9db3-9ded-e063-6294a90a319e",
+        "fix": "Added missed OTC allergy Do-not-use warning; removed unsourced 30-70% & 40-41% numbers and unverified 'compatible' pregnancy wording; aligned strictly to live OTC XML."
+      },
+      {
+        "id": "drug.ethinyl_estradiol",
+        "status": "kept_held_honest_gap_agreed_by_claude"
+      }
+    ]
+  }
 }
