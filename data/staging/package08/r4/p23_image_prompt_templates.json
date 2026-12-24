@@ -1,0 +1,189 @@
+{
+  "contract": "acuting-patient-education-v1",
+  "package_id": "package08",
+  "subpackage": "r4_p23_image_prompts",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "governance": {
+    "architecture_rule": "Strict allowlist only (scripts/patient-education-contract.js buildIllustrationPrompt). NEVER pass patient names, codes, age, visit dates, diagnoses, medications, SOAP text, or religion into any external ChatGPT/Gemini prompt.",
+    "default_mode": "Mode A — No-Text Flat Illustration (text rendered strictly inside AcuTing OS to prevent hallucinated medical instructions or misspellings across languages).",
+    "mode_b_policy": "Mode B (Controlled Poster Draft) remains OFF by default; requires explicit Ting activation, approved module, verified locales (max 2), and 6-point human review before patient delivery.",
+    "restricted_external_image_never_topics": [
+      "self-harm/suicidal ideation",
+      "eating disorders",
+      "active oncology",
+      "pregnancy loss/heavy active bleeding",
+      "sexually transmitted infections"
+    ],
+    "multilingual_roadmap": {
+      "base_locales": [
+        "en",
+        "zh-Hant"
+      ],
+      "extended_locales_supported_by_contract": [
+        "zh-Hans",
+        "ko",
+        "ja",
+        "ru",
+        "es",
+        "vi"
+      ],
+      "safety_gate": "Every extended locale requires matching source_hash + status='clinically_reviewed' + reviewed_by + reviewed_at before patient delivery; unreviewed AI drafts are blocked automatically with explicit reason."
+    }
+  },
+  "templates_8_priority_topics": [
+    {
+      "topic_key": "neck_shoulder_pain",
+      "module_id": "edu.neck_shoulder_pain",
+      "title_zh": "頸肩疼痛",
+      "title_en": "Neck and Shoulder Pain",
+      "external_image": "allowed",
+      "illustration_scene_en": "Person sitting upright at a desk with neutral neck alignment and relaxed shoulders, soft morning window light",
+      "food_objects_en": [
+        "warm herbal tea cup",
+        "steamed greens",
+        "ginger slices"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person sitting upright at a desk with neutral neck alignment and relaxed shoulders, soft morning window light Show: warm herbal tea cup, steamed greens, ginger slices. No text, letters, numbers, logos, needles or medicine containers."
+    },
+    {
+      "topic_key": "frozen_shoulder",
+      "module_id": "edu.frozen_shoulder",
+      "title_zh": "五十肩",
+      "title_en": "Frozen Shoulder",
+      "external_image": "allowed",
+      "illustration_scene_en": "Person leaning gently with one hand supported on a table while letting the opposite arm swing softly in a small pendulum circle",
+      "food_objects_en": [
+        "warm soup bowl",
+        "fresh berries",
+        "walnuts"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person leaning gently with one hand supported on a table while letting the opposite arm swing softly in a small pendulum circle Show: warm soup bowl, fresh berries, walnuts. No text, letters, numbers, logos, needles or medicine containers."
+    },
+    {
+      "topic_key": "low_back_pain",
+      "module_id": "edu.low_back_pain",
+      "title_zh": "腰痛",
+      "title_en": "Low Back Pain",
+      "external_image": "allowed",
+      "illustration_scene_en": "Person walking comfortably outdoors on a flat park path with upright relaxed posture and supportive shoes",
+      "food_objects_en": [
+        "warm water glass",
+        "steamed broccoli",
+        "baked salmon fillet"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person walking comfortably outdoors on a flat park path with upright relaxed posture and supportive shoes Show: warm water glass, steamed broccoli, baked salmon fillet. No text, letters, numbers, logos, needles or medicine containers."
+    },
+    {
+      "topic_key": "insomnia",
+      "module_id": "edu.insomnia",
+      "title_zh": "睡眠問題",
+      "title_en": "Sleep & Insomnia",
+      "external_image": "allowed",
+      "illustration_scene_en": "Quiet dim bedroom at dusk with an open book on a bedside table, warm lamp light, and phone set aside in another room",
+      "food_objects_en": [
+        "chamomile tea cup",
+        "oats",
+        "banana"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Quiet dim bedroom at dusk with an open book on a bedside table, warm lamp light, and phone set aside in another room Show: chamomile tea cup, oats, banana. No text, letters, numbers, logos, needles or medicine containers."
+    },
+    {
+      "topic_key": "digestive_support",
+      "module_id": "edu.dyspepsia",
+      "title_zh": "消化問題",
+      "title_en": "Digestive Support (Dyspepsia & Constipation)",
+      "external_image": "allowed",
+      "illustration_scene_en": "Calm dining table setting with a modest warm meal, glass of water, and relaxed seated posture during mindful eating",
+      "food_objects_en": [
+        "warm rice porridge",
+        "steamed pears",
+        "leafy greens"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Calm dining table setting with a modest warm meal, glass of water, and relaxed seated posture during mindful eating Show: warm rice porridge, steamed pears, leafy greens. No text, letters, numbers, logos, needles or medicine containers."
+    },
+    {
+      "topic_key": "exercise_recovery",
+      "module_id": "edu.post_exercise_soreness",
+      "title_zh": "運動恢復",
+      "title_en": "Exercise Recovery",
+      "external_image": "allowed",
+      "illustration_scene_en": "Person performing light cool-down walking and gentle calf stretching on a clean indoor mat with a water bottle nearby",
+      "food_objects_en": [
+        "water bottle",
+        "tart cherries",
+        "plain yogurt bowl"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person performing light cool-down walking and gentle calf stretching on a clean indoor mat with a water bottle nearby Show: water bottle, tart cherries, plain yogurt bowl. No text, letters, numbers, logos, needles or medicine containers."
+    },
+    {
+      "topic_key": "menstrual_care",
+      "module_id": "edu.dysmenorrhea",
+      "title_zh": "女性經期照護",
+      "title_en": "Menstrual Care",
+      "external_image": "allowed",
+      "illustration_scene_en": "Person relaxing on a cozy sofa holding a cloth-wrapped warm compress gently over the lower abdomen with a cup of warm tea",
+      "food_objects_en": [
+        "warm ginger tea",
+        "spinach",
+        "lentil soup"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person relaxing on a cozy sofa holding a cloth-wrapped warm compress gently over the lower abdomen with a cup of warm tea Show: warm ginger tea, spinach, lentil soup. No text, letters, numbers, logos, needles or medicine containers."
+    },
+    {
+      "topic_key": "post_acupuncture_home_care",
+      "module_id": "edu.post_acupuncture_home_care",
+      "title_zh": "針灸後居家照護",
+      "title_en": "Post-Acupuncture Home Care",
+      "external_image": "allowed",
+      "illustration_scene_en": "Calm person resting comfortably at home with a glass of warm water and a light blanket, peaceful natural lighting",
+      "food_objects_en": [
+        "warm water",
+        "steamed vegetables",
+        "oatmeal bowl"
+      ],
+      "recommended_presets": [
+        "mobile_9x16",
+        "pocket_card_4x6",
+        "a4_print"
+      ],
+      "contract_dry_run_status": "PASS (synthetic approved preview only; production requires real SOL+Ting module approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Calm person resting comfortably at home with a glass of warm water and a light blanket, peaceful natural lighting Show: warm water, steamed vegetables, oatmeal bowl. No text, letters, numbers, logos, needles or medicine containers."
+    }
+  ]
+}

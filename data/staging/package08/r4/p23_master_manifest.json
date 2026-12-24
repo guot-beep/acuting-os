@@ -1,0 +1,38 @@
+{
+  "package_id": "package08_r4_p23_extension",
+  "dispatch_ref": "SOL Master Dispatch P23 — Personalized Patient Education (extending P08 Rev 8 / R4 @ 5b421d96)",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p23-personalized-patient-education-20261223",
+  "base_main_sha": "290f89e5",
+  "created_at": "2026-12-23",
+  "governance_checks": {
+    "edu_collection_in_knowledge_collections_js": false,
+    "collection_registry_modified": false,
+    "parallel_schema_created": false,
+    "existing_p08_r4_15_modules_duplicated": false,
+    "real_patient_phi_included": false,
+    "r4_cards_touched": false
+  },
+  "existing_p08_r4_verified": {
+    "branch": "origin/antigravity/p08-patient-education-research-20261216",
+    "head_sha": "5b421d96",
+    "scope_status": "HARD 0 / SOFT 0",
+    "existing_modules_count": 15,
+    "existing_r4_coverage_of_p23_8_topics": "7/8 already covered (neck_shoulder_pain, frozen_shoulder, low_back_pain/sciatica, insomnia/stress_anxiety, dyspepsia/constipation, post_exercise_soreness, dysmenorrhea/heavy_menstrual_bleeding/menopause); 1/8 missing (post_acupuncture_home_care) added cleanly here."
+  },
+  "deliverables": [
+    {
+      "file": "data/staging/package08/r4/p23_post_acupuncture_module.json",
+      "scope": "New contract-compliant module edu.post_acupuncture_home_care (9/9 elements, 3 actions, 3-tier red flags incl. delayed pneumothorax 911 alert, named sources)."
+    },
+    {
+      "file": "data/staging/package08/r4/p23_image_prompt_templates.json",
+      "scope": "De-identified Mode A allowlist image prompt templates for ChatGPT/Gemini across all 8 P23 topics (8/8 verified via buildIllustrationPrompt()), Mode B default-OFF governance, and 8-language extensibility spec."
+    },
+    {
+      "file": "data/staging/package08/r4/p23_personalization_enrichment_matrix.json",
+      "scope": "Complete 8-topic x 9-element bilingual personalization matrix integrated with P08/R4 clinical-state, medication, functional, dietary, and language contracts."
+    }
+  ]
+}

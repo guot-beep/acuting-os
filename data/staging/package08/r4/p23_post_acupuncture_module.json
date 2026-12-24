@@ -1,0 +1,156 @@
+{
+  "contract": "acuting-patient-education-v1",
+  "package_id": "package08",
+  "subpackage": "r4_p23_addition",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "modules": [
+    {
+      "id": "edu.post_acupuncture_home_care",
+      "title_en": "Post-Acupuncture Home Care and Safety",
+      "title_zh": "針灸後居家照護與安全須知",
+      "review_status": "draft",
+      "auto_selectable": false,
+      "mode_b_enabled": false,
+      "external_image": "allowed",
+      "illustration_scene_en": "Calm person resting comfortably at home with a glass of warm water and a light blanket, peaceful natural lighting",
+      "food_objects_en": [
+        "warm water",
+        "steamed vegetables",
+        "oatmeal bowl"
+      ],
+      "trigger_refs": [
+        "sym.fatigue",
+        "sym.dizziness",
+        "sym.neck_pain",
+        "sym.shoulder_pain",
+        "sym.low_back_pain"
+      ],
+      "patient_summary_en": "After acupuncture, mild local aching, light bruising, or temporary tiredness can occur for one to two days as your body settles. Simple hydration, gentle rest, and keeping treated skin clean support safe recovery while helping you spot rare symptoms that need prompt medical attention.",
+      "patient_summary_zh": "針灸治療後一至兩天內，局部輕微痠脹、小範圍瘀青或短暫疲倦感均屬常見身體調節反應。適當補充溫水、溫和休息並保持針孔皮膚清潔，有助安全恢復，並可及早留意罕見但需就醫之警訊。",
+      "actions": [
+        {
+          "action_id": "edu.post_acupuncture_home_care.site_hygiene_rest",
+          "domain": "home_self_care",
+          "evidence_layer": "clinical_safety",
+          "evidence_status": "source_verified",
+          "source_ids": [
+            "ccaom_cnt_7e",
+            "nccih_acup_safety"
+          ],
+          "requires": [
+            "safety.anticoagulant",
+            "safety.antiplatelet",
+            "safety.bleeding_tendency",
+            "safety.immunosuppressed"
+          ],
+          "instruction_en": "Keep needle and moxibustion sites clean and dry for the rest of the day, drink water, eat a light warm meal if hungry, and rest gently rather than rushing into heavy exertion; note that mild soreness or a small bruise usually fades within a few days.",
+          "instruction_zh": "治療當日保持針孔與艾灸部位清潔乾燥，適量飲用溫水並攝取溫和輕食，以溫和休息取代劇烈勞累；局部輕微痠脹或小片瘀青通常於數日內逐漸消退。"
+        },
+        {
+          "action_id": "edu.post_acupuncture_home_care.gentle_movement",
+          "domain": "exercise_and_mobility",
+          "evidence_layer": "general_wellness",
+          "evidence_status": "source_verified",
+          "source_ids": [
+            "nccih_acup_safety"
+          ],
+          "requires": [
+            "functional.fallRisk"
+          ],
+          "instruction_en": "Choose light walking or gentle, pain-free stretching for the first 24 hours and pause intense high-impact training, heavy lifting, or sauna/hot-tub sessions until the next day if you feel tired or sore.",
+          "instruction_zh": "治療後二十四小時內以輕鬆散步或溫和無痛伸展為主，若感疲倦或局部痠脹，請待隔日再恢復高強度運動、負重訓練、三溫暖或熱水池浸泡。"
+        },
+        {
+          "action_id": "edu.post_acupuncture_home_care.thermal_site_check",
+          "domain": "thermal_therapy_hot_cold",
+          "evidence_layer": "clinical_safety",
+          "evidence_status": "source_verified",
+          "source_ids": [
+            "ccaom_cnt_7e",
+            "pmid_43118194"
+          ],
+          "requires": [
+            "functional.thermalSensation",
+            "safety.diabetes"
+          ],
+          "target_site": "treated_acupuncture_or_moxibustion_site",
+          "instruction_en": "If your clinician advised gentle warmth for residual muscle tightness, use only a cloth-wrapped warm pack on intact skin with normal temperature sensation, and never place heat on fresh bruises, cupping blisters, or moxibustion-reddened skin.",
+          "instruction_zh": "若醫師建議以溫敷舒緩局部肌肉緊繃，請確認皮膚完整且溫覺正常後以毛巾包覆溫熱敷袋短時使用，切勿在新鮮瘀青、拔罐水泡或艾灸發紅處施熱。"
+        }
+      ],
+      "defined_red_flags": [
+        {
+          "tier": "emergency",
+          "text_en": "Call 911 or go to the nearest emergency department immediately if you develop chest pain, chest tightness, shortness of breath, painful breathing, fainting, or sudden severe dizziness—even hours after treatment on the chest, upper back, or shoulders.",
+          "text_zh": "若治療後（即使已隔數小時，特別是胸背或肩部施針後）出現胸痛、胸悶、呼吸困難、深呼吸刺痛、昏厥或突發劇烈頭暈，請立即撥打 911 或前往急診。"
+        },
+        {
+          "tier": "same_day",
+          "text_en": "Seek same-day medical evaluation for spreading redness, warmth, swelling, pus, or fever at a needle or moxibustion site, a burn blister, or new persistent numbness or limb weakness.",
+          "text_zh": "若針孔或艾灸處出現擴散性紅腫熱痛、化膿、發燒、燙傷水泡，或新發持續麻木與肢體無力，請於當日就醫評估。"
+        },
+        {
+          "tier": "routine_follow_up",
+          "text_en": "Contact the clinic for routine guidance if mild post-treatment soreness or bruising does not start improving after 3 to 5 days.",
+          "text_zh": "若治療後輕微局部痠痛或瘀青於三至五天後仍未見改善，請聯繫診所安排追蹤。"
+        }
+      ],
+      "contraindications": [
+        {
+          "text_en": "Avoid scratching, vigorously massaging, or soaking fresh needle sites in hot tubs, public pools, or open water on the day of treatment.",
+          "text_zh": "治療當日避免搔抓、強力揉按針孔，或將新鮮針孔浸泡於熱水按摩池、公共泳池或自然水域。"
+        },
+        {
+          "text_en": "Avoid alcohol, sedating substances, or driving immediately if you feel lightheaded or unusually drowsy after your session.",
+          "text_zh": "治療後若感頭昏或明顯嗜睡，請避免飲酒、併用鎮靜物質或立即駕車，待完全清醒穩定再行離開。"
+        }
+      ],
+      "stop_conditions": [
+        {
+          "text_en": "Stop any home stretching or warmth immediately and contact the clinic or medical care if pain sharply worsens, bruising rapidly expands, or skin turns red, hot, or blistered.",
+          "text_zh": "若居家伸展或溫敷期間疼痛急劇加重、瘀青迅速擴大，或皮膚出現紅腫發熱或起水泡，請立即停止並聯繫診所或就醫。"
+        }
+      ],
+      "clinician_confirmation_items_en": [
+        "Confirm whether chest, upper back, supraclavicular, or flank points were needled today and deliver explicit delayed-pneumothorax red-flag counseling.",
+        "Review active anticoagulant, antiplatelet, immunosuppressant, or diabetes status before clearing local bruising observation or home thermal therapy.",
+        "Verify whether cupping marks or moxibustion warmth were applied today and confirm intact local thermal sensation."
+      ],
+      "clinician_confirmation_items_zh": [
+        "確認今日是否施針於胸壁、上背、鎖骨上或脅肋區域，並明確交代延遲性氣胸就醫警訊。",
+        "確認病人目前是否使用抗凝血／抗血小板藥物、免疫抑制劑或具糖尿病史，以決定瘀青觀察與居家溫敷安全邊界。",
+        "確認今日是否合併拔罐或艾灸，並確認局部皮膚溫覺完整。"
+      ],
+      "teach_back_en": "In your own words, which warning symptoms after acupuncture would tell you to seek emergency care right away rather than waiting?",
+      "teach_back_zh": "請問您可以用自己的話說明，針灸後若出現哪些警訊應該立刻急診就醫、而不是在家觀察嗎？",
+      "sources": [
+        {
+          "id": "ccaom_cnt_7e",
+          "type": "textbook",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.) — Post-Treatment Care, Infection Control, and Adverse Event Prevention"
+        },
+        {
+          "id": "nccih_acup_safety",
+          "type": "url",
+          "locator": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety — NCCIH Acupuncture Safety Overview"
+        },
+        {
+          "id": "pmid_42714775",
+          "type": "pubmed",
+          "locator": "PMID 42714775 (2026) — Acupuncture-related pneumothorax: 14-case series and literature review"
+        },
+        {
+          "id": "pmid_38481267",
+          "type": "pubmed",
+          "locator": "PMID 38481267 (2024) — Systematic review of acupuncture-related traumatic adverse events"
+        },
+        {
+          "id": "pmid_43118194",
+          "type": "pubmed",
+          "locator": "PMID 43118194 (2026) — Moxibustion-induced burns risk prevention framework"
+        }
+      ]
+    }
+  ]
+}

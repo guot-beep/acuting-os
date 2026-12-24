@@ -1,0 +1,277 @@
+{
+  "contract": "acuting-patient-education-v1",
+  "package_id": "package08",
+  "subpackage": "r4_p23_personalization_matrix",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "reuses_existing_p08_r4_commit": "5b421d96 (antigravity/p08-patient-education-research-20261216)",
+  "no_parallel_schema": true,
+  "edu_collection_registered": false,
+  "personalization_inputs_contract": {
+    "allowed_sources": [
+      "SOAP structured links (westernConditionLinks, symptomLinks, tcmPatternSelections, easternDiseaseLinks) with source='recorded' ONLY — never AI learning layer (D39)",
+      "case.clinicalStates[] via resolveClinicalState() (known_present / known_absent / history / unknown; unknown blocks gated actions)",
+      "case.agentExposures[] (current/prn vs stopped; e.g., anticoagulants, antiplatelets, sedatives, hormonal therapy)",
+      "functionalStatus (mobilitySupport, visionFormat, handDexterity, fallRisk, thermalSensation[] by site)",
+      "handoutPreference (language independent of UI language; interpreterNeeded)",
+      "foodPreference (dietary rules & cuisines; allergies checked separately via allergyStatus)"
+    ],
+    "prohibited_in_handout_and_prompts": [
+      "real patient PHI",
+      "internal record IDs (cond.*/sym.*/edu.*/rf.*)",
+      "unapproved diagnoses printed as labels",
+      "unverified source_pending actions"
+    ]
+  },
+  "topics_8_priority_coverage": [
+    {
+      "topic_zh": "頸肩疼痛",
+      "topic_en": "Neck and Shoulder Pain",
+      "linked_module_ids": [
+        "edu.neck_shoulder_pain"
+      ],
+      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "多數非特異性頸肩痛與長時間低頭姿勢負荷、肌肉緊繃與關節活動不足相關；溫和活動與姿勢調整通常有助逐步緩解。",
+        "1_patient_explanation_en": "Most nonspecific neck and shoulder pain stems from sustained posture strain, muscle tension, and reduced mobility; gentle movement and ergonomic resets typically support gradual recovery.",
+        "2_daily_adjustments_zh": "螢幕調至平視高度、每 45 分鐘起身活動 1 分鐘、避免低頭滑手機與單肩長期背重物。",
+        "2_daily_adjustments_en": "Keep screens at eye level, take 1-minute movement resets every 45 minutes, and avoid prolonged downward phone posture or heavy single-shoulder bags.",
+        "3_home_self_care_zh": "確認皮膚溫覺正常後以毛巾包覆溫熱敷後頸上肩 15 分鐘。",
+        "3_home_self_care_en": "Apply a cloth-wrapped warm compress to the posterior neck and upper shoulders for 15 minutes only if skin temperature sensation is normal.",
+        "4_diet_routine_zh": "規律睡眠與枕頭高度支撐頸椎自然曲線；均衡飲食與充足水分有助減少肌肉疲勞。",
+        "4_diet_routine_en": "Maintain consistent sleep and a supportive pillow keeping the neck neutral; stay hydrated with balanced warm meals.",
+        "5_exercise_stretching_zh": "每日兩次 3–5 分鐘無痛範圍收下巴與繞肩，避免快速甩頭或暴力扳頸。",
+        "5_exercise_stretching_en": "Perform gentle, pain-free chin tucks and shoulder rolls 3-5 minutes twice daily; avoid forceful neck cracking or rapid end-range stretching.",
+        "6_avoid_zh": "避免溫覺減退處熱敷、外傷後強行拉筋及未經評估之高力道頸部推拿。",
+        "6_avoid_en": "Avoid heat on insensate skin, forceful stretching after trauma, and aggressive unscreened neck manipulation.",
+        "7_seek_care_zh": "手腳新發無力麻木、步態不穩、大小便控制異常，或發燒合併劇烈頭痛頸僵立即急診；外傷後或漸進上肢麻痛當日就醫。",
+        "7_seek_care_en": "Emergency care for new limb weakness/numbness, gait trouble, bowel/bladder changes, or fever with severe headache/stiff neck; same-day care for post-trauma or worsening arm paresthesia.",
+        "8_clinician_confirm_zh": "確認後頸溫覺（thermalSensation）、排除頸椎外傷／脊髓病變及確認降壓／抗凝血用藥。",
+        "8_clinician_confirm_en": "Confirm posterior neck thermal sensation, exclude cervical trauma/myelopathy, and review anticoagulant/cardiovascular status.",
+        "9_sources": [
+          "PMID 28666405 (JOSPT Neck Pain CPG)",
+          "PMID 40665902 (2025 Nonspecific Neck Pain CPG)"
+        ]
+      }
+    },
+    {
+      "topic_zh": "五十肩",
+      "topic_en": "Frozen Shoulder (Adhesive Capsulitis)",
+      "linked_module_ids": [
+        "edu.frozen_shoulder",
+        "edu.rotator_cuff"
+      ],
+      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "五十肩是肩關節囊發炎增厚與沾黏導致主動與被動活動同步受限的慢行過程，常經歷疼痛僵硬期、沾黏期與逐步解凍期。",
+        "1_patient_explanation_en": "Frozen shoulder involves inflammation and thickening of the shoulder joint capsule restricting both active and passive motion across freezing, frozen, and gradual thawing phases.",
+        "2_daily_adjustments_zh": "穿衣先穿患側、調整睡眠側臥以枕頭支撐患臂減少夜間拉扯痛。",
+        "2_daily_adjustments_en": "Dress the affected arm first and support the arm with a pillow during sleep to reduce night pulling pain.",
+        "3_home_self_care_zh": "溫和熱敷（確認溫覺正常）後進行輕度鐘擺運動，動作維持在微緊繃而不誘發劇痛範圍。",
+        "3_home_self_care_en": "Use gentle cloth-wrapped warmth (if thermal sensation is intact) before mild pendulum exercises within a tolerable stretch without sharp pain.",
+        "4_diet_routine_zh": "若合併糖尿病或甲狀腺疾病，穩定血糖與按醫囑用藥對肩囊恢復極為關鍵；規律作息減少夜間痛醒。",
+        "4_diet_routine_en": "If diabetic or hypothyroid, steady glycemic and endocrine control with your physician is essential for recovery; keep regular sleep routines.",
+        "5_exercise_stretching_zh": "採輕柔鐘擺運動與無痛爬牆伸展，切忌在急性疼痛發炎期暴力拉開關節。",
+        "5_exercise_stretching_en": "Use gentle pendulum swings and pain-limited assisted elevation; never force painful aggressive stretching during the acute freezing phase.",
+        "6_avoid_zh": "避免突然高舉提重物、強拉患臂與在感覺異常皮膚熱敷。",
+        "6_avoid_en": "Avoid sudden overhead lifting, forceful passive yanking of the arm, and heat over impaired skin sensation.",
+        "7_seek_care_zh": "左肩痛合併胸悶呼吸困難冒冷汗立即撥打 911；外傷畸形、肩部紅腫發燒或突發完全無法抬手立即就醫。",
+        "7_seek_care_en": "Call 911 for shoulder pain with chest pressure, dyspnea, or diaphoresis; urgent care for traumatic deformity, hot swollen febrile joint, or sudden inability to lift the arm.",
+        "8_clinician_confirm_zh": "確認糖尿病／甲狀腺共病、溫覺、排除旋轉肌袖全層撕裂與轉移性心胸痛。",
+        "8_clinician_confirm_en": "Confirm diabetes/thyroid comorbidities, shoulder thermal sensation, and exclude full-thickness cuff tear or referred cardiac pain.",
+        "9_sources": [
+          "PMID 23636125 (JOSPT Adhesive Capsulitis CPG)",
+          "PMID 22773322 (Shoulder Exam Meta-Analysis)"
+        ]
+      }
+    },
+    {
+      "topic_zh": "腰痛",
+      "topic_en": "Low Back Pain",
+      "linked_module_ids": [
+        "edu.low_back_pain",
+        "edu.sciatica"
+      ],
+      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "多數急性下背痛屬良性機械性肌肉韌帶負荷失衡，保持適度日常活動較長期臥床更有利恢復。",
+        "1_patient_explanation_en": "Most acute low back pain is benign mechanical strain; staying gently active supports faster recovery than prolonged bed rest.",
+        "2_daily_adjustments_zh": "避免久坐超過 30–45 分鐘、搬物屈膝近身勿彎腰扭轉、側睡膝間夾枕維持腰椎中立。",
+        "2_daily_adjustments_en": "Break up sitting every 30-45 minutes, bend at the knees keeping loads close without twisting, and place a pillow between knees when side-sleeping.",
+        "3_home_self_care_zh": "依溫覺安全確認採毛巾包覆溫熱敷 15 分鐘緩解肌肉痙攣，搭配短時平坦散步。",
+        "3_home_self_care_en": "Use a cloth-wrapped warm compress for 15 minutes (when thermal sensation is intact) to ease muscle guarding, paired with short flat walks.",
+        "4_diet_routine_zh": "均衡飲食、維持健康體重與充足睡眠有助減輕脊柱負荷與疼痛敏感度。",
+        "4_diet_routine_en": "Balanced nutrition, healthy weight support, and consistent sleep reduce spinal load and pain sensitivity.",
+        "5_exercise_stretching_zh": "每日漸進平坦散步與輕度核心穩定訓練；遇下肢放射麻痛加劇立即停止挑釁動作。",
+        "5_exercise_stretching_en": "Gradually build flat walking and gentle core stabilization; stop any movement that worsens leg-radiating pain or numbness.",
+        "6_avoid_zh": "避免長期絕對臥床、高負荷深彎扭腰及未經評估之劇烈整脊。",
+        "6_avoid_en": "Avoid prolonged strict bed rest, heavy flexed-twisting lifts, and forceful unscreened spinal manipulation.",
+        "7_seek_care_zh": "會陰鞍部麻木、急性排尿困難或失禁、雙腿進行性無力，或突發撕裂樣背痛伴頭暈冒汗立即撥打 911。",
+        "7_seek_care_en": "Call 911 immediately for saddle numbness, new urinary retention/incontinence, progressive bilateral leg weakness, or sudden tearing back pain with dizziness.",
+        "8_clinician_confirm_zh": "確認馬尾紅旗篩檢完成、跌倒風險（fallRisk）、腰部溫覺、骨質疏鬆／癌症病史與抗凝血用藥。",
+        "8_clinician_confirm_en": "Confirm completed cauda equina screen, fall risk, lumbar thermal sensation, osteoporosis/cancer history, and anticoagulant use.",
+        "9_sources": [
+          "PMID 28192789 (ACP Low Back Pain Guideline)",
+          "PMID 34719942 (JOSPT Low Back Pain CPG)"
+        ]
+      }
+    },
+    {
+      "topic_zh": "睡眠問題",
+      "topic_en": "Sleep & Insomnia",
+      "linked_module_ids": [
+        "edu.insomnia",
+        "edu.stress_anxiety"
+      ],
+      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "慢性失眠常與生理時鐘紊亂、睡前交感神經過度警覺及壓力循環相關，建立固定起床時間與刺激控制為國際一線非藥物基礎。",
+        "1_patient_explanation_en": "Chronic insomnia is commonly maintained by circadian drift, pre-sleep hyperarousal, and conditioned wakefulness in bed; fixed wake times and stimulus control are first-line behavioral foundations.",
+        "2_daily_adjustments_zh": "每天固定時間起床、早晨接觸自然日光、睡前 1 小時遠離螢幕藍光與工作訊息。",
+        "2_daily_adjustments_en": "Wake at the same time daily, get morning daylight exposure, and dim screens and work tasks at least 1 hour before bed.",
+        "3_home_self_care_zh": "睡前 10 分鐘緩慢腹式呼吸或溫水泡腳（確認足部溫覺正常）；若躺床超過 20 分鐘清醒，起身於微光處做靜態放鬆待有睡意再回床。",
+        "3_home_self_care_en": "Practice 10 minutes of slow paced breathing or a lukewarm foot soak (if foot thermal sensation is intact); if awake >20 minutes in bed, step out to a dim quiet activity until sleepy.",
+        "4_diet_routine_zh": "午後避免咖啡因與提神補充品，睡前 3 小時避免酒精與過飽宵夜（酒精會破壞後半夜深度睡眠）。",
+        "4_diet_routine_en": "Avoid caffeine after early afternoon and avoid alcohol or heavy meals within 3 hours of bedtime (alcohol fragments late-night sleep).",
+        "5_exercise_stretching_zh": "日間規律中等強度運動有助提升睡眠驅力，但睡前 2–3 小時內避免劇烈高強度訓練。",
+        "5_exercise_stretching_en": "Regular daytime moderate exercise supports sleep drive; avoid vigorous high-intensity workouts within 2-3 hours of bedtime.",
+        "6_avoid_zh": "切勿自行突然停用處方安眠藥或抗憂鬱藥，亦勿自行疊加含鎮靜成分補充品（如纈草）與處方鎮靜藥或酒精。",
+        "6_avoid_en": "Never abruptly stop prescribed sleep or psychiatric medications, and do not stack sedating supplements (e.g., valerian) with prescription sedatives or alcohol.",
+        "7_seek_care_zh": "出現自傷或自殺念頭立即撥打 988／911；伴隨打鼾呼吸中止喘醒、嚴重日間嗜睡開車打盹或持續數日完全不睡伴情緒高漲躁動儘速就醫。",
+        "7_seek_care_en": "Call 988/911 immediately for self-harm or suicidal thoughts; seek prompt medical care for witnessed breathing pauses/gasping, dangerous daytime sleepiness, or decreased need for sleep with mania.",
+        "8_clinician_confirm_zh": "篩查睡眠呼吸中止症、憂鬱／雙極性障礙、處方鎮靜藥與咖啡因／補充品交互，以及足部溫覺（若建議泡腳）。",
+        "8_clinician_confirm_en": "Screen for sleep apnea, mood/bipolar disorder, prescription sedative/supplement interactions, and foot thermal sensation if foot soak is offered.",
+        "9_sources": [
+          "PMID 33285081 (AASM Behavioral & Psychological Treatments for Chronic Insomnia)",
+          "PMID 27136449 (ACP Insomnia Guideline)"
+        ]
+      }
+    },
+    {
+      "topic_zh": "消化問題",
+      "topic_en": "Digestive Support (Dyspepsia & Constipation)",
+      "linked_module_ids": [
+        "edu.dyspepsia",
+        "edu.constipation"
+      ],
+      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "功能性消化不良與便秘常與進食節律、纖維水分攝取、腸腦軸壓力反應及腸胃蠕動節奏有關，規律飲食習慣與溫和活動為居家核心。",
+        "1_patient_explanation_en": "Functional dyspepsia and constipation frequently reflect meal pacing, fluid/fiber balance, gut-brain stress signaling, and motility rhythms; steady meal routines and gentle movement form the foundation.",
+        "2_daily_adjustments_zh": "定時少量細嚼慢嚥、餐後保持直立 2–3 小時避免立刻平躺、利用晨起胃結腸反射養成規律排便時間並可墊腳凳抬高膝蓋。",
+        "2_daily_adjustments_en": "Eat smaller unhurried meals, remain upright 2-3 hours after eating, and use a footstool with a relaxed morning bathroom routine.",
+        "3_home_self_care_zh": "溫和順時針腹部輕撫（孕期與急腹症禁用）；記錄飲食與症狀日誌協助醫師找出個人誘發食物。",
+        "3_home_self_care_en": "Gentle clockwise abdominal stroking (avoid in pregnancy or acute abdominal pain) and a brief symptom-food log to identify personal triggers.",
+        "4_diet_routine_zh": "消化不良者減少高脂辛辣咖啡酒精與碳酸飲品；便秘者循序增加可溶性纖維與足夠飲水（依個人飲食規則與限水／限鉀醫囑調整）。",
+        "4_diet_routine_en": "For dyspepsia, limit heavy fatty, spicy, caffeinated, or alcoholic triggers; for constipation, gradually increase soluble fiber and water consistent with dietary rules and any medical fluid/potassium restrictions.",
+        "5_exercise_stretching_zh": "餐後 10–15 分鐘溫和散步有助腸胃排空與蠕動；避免飽餐後立刻彎腰擠壓腹部或劇烈跑步。",
+        "5_exercise_stretching_en": "A gentle 10-15 minute post-meal walk supports motility; avoid intense abdominal compression or vigorous running right after eating.",
+        "6_avoid_zh": "避免未經醫師評估長期濫用刺激性瀉藥或非類固醇消炎藥（NSAIDs，傷胃黏膜）。",
+        "6_avoid_en": "Avoid chronic unsupervised stimulant laxatives or frequent NSAIDs that irritate gastric mucosa.",
+        "7_seek_care_zh": "吐血、黑便／血便、劇烈硬腹、持續嘔吐無法進水立即急診；進行性吞嚥困難、不明原因體重減輕、貧血或新發 50 歲以上排便習慣改變儘速就醫。",
+        "7_seek_care_en": "Emergency care for vomiting blood, black/bloody stools, rigid severe abdominal pain, or intractable vomiting; prompt evaluation for progressive dysphagia, unexplained weight loss, anemia, or new bowel changes over age 50.",
+        "8_clinician_confirm_zh": "確認過敏史、飲食偏好（foodPreference）、限鉀／限水醫囑（safety.potassium_restriction_ordered）、懷孕狀態及用藥清單（如鴉片類、NSAIDs、鐵劑）。",
+        "8_clinician_confirm_en": "Confirm food allergies/preferences, any potassium/fluid restriction orders, pregnancy status, and constipating/gastrotoxic medications (opioids, NSAIDs, iron).",
+        "9_sources": [
+          "PMID 28631728 (ACG/CAG Dyspepsia Guideline)",
+          "PMID 37267028 (AGA/ACG Chronic Idiopathic Constipation Guideline)"
+        ]
+      }
+    },
+    {
+      "topic_zh": "運動恢復",
+      "topic_en": "Exercise Recovery (Post-Exercise Soreness)",
+      "linked_module_ids": [
+        "edu.post_exercise_soreness"
+      ],
+      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json; sym.myalgia card pending)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "運動後 24–72 小時出現之對稱性肌肉延遲痠痛（DOMS）多為肌纖維適應新負荷的良性發炎修復過程，通常於 3–5 天內自然消退。",
+        "1_patient_explanation_en": "Symmetric muscle aching peaking 24-72 hours after unaccustomed exercise (DOMS) reflects normal muscle adaptation and typically resolves within 3-5 days.",
+        "2_daily_adjustments_zh": "給予受累肌群 48 小時漸進恢復期、維持正常步態活動並確保當晚充足睡眠促進組織修復。",
+        "2_daily_adjustments_en": "Allow 48 hours before repeating heavy loads on the same muscle group, stay lightly active, and prioritize restorative sleep.",
+        "3_home_self_care_zh": "輕度主動恢復（輕鬆步行或單車）與適度補水；冷敷或溫敷均須確認溫覺完整且單次不超過 15 分鐘。",
+        "3_home_self_care_en": "Use light active recovery (easy walking or cycling) and hydration; any brief cold or warm pack requires intact thermal sensation and <=15 minutes.",
+        "4_diet_routine_zh": "運動後依個人飲食偏好補充適量完整蛋白質、碳水化合物與水分電解質（若有腎臟病／限鉀醫囑須遵醫囑）。",
+        "4_diet_routine_en": "Refuel with balanced protein, carbohydrates, and fluids per personal dietary rules (respecting any renal/potassium restrictions).",
+        "5_exercise_stretching_zh": "進行輕柔動態活動，避免在肌肉僵痛高峰強行高重量訓練或過度拉扯引發拉傷。",
+        "5_exercise_stretching_en": "Perform light mobility work; avoid maximal lifts or aggressive ballistic stretching during peak soreness.",
+        "6_avoid_zh": "若具運動後不適惡化（PEM，如慢性疲勞症候群）切勿強制執行漸進加量訓練；避免脫水狀態下大量服用止痛消炎藥。",
+        "6_avoid_en": "Do not push graded exertion if post-exertional malaise (PEM) is present; avoid heavy NSAID dosing while dehydrated.",
+        "7_seek_care_zh": "出現茶色／可樂色深尿、肌肉劇烈腫脹緊繃發硬、少尿或全身虛弱（疑橫紋肌溶解或腔室症候群）立即撥打 911 送急診。",
+        "7_seek_care_en": "Call 911 / go to the ED immediately for tea- or cola-colored urine, severe tense muscle swelling, low urine output, or extreme weakness (suspected rhabdomyolysis or compartment syndrome).",
+        "8_clinician_confirm_zh": "篩查運動後不適惡化（safety.post_exertional_malaise）、他汀類降脂藥用藥史、溫覺狀態與限鉀醫囑。",
+        "8_clinician_confirm_en": "Screen for post-exertional malaise, statin therapy, thermal sensation, and potassium restriction orders.",
+        "9_sources": [
+          "PMID 30971937 (Recovery Strategies After Exercise Review)",
+          "StatPearls — Rhabdomyolysis Emergency Triage"
+        ]
+      }
+    },
+    {
+      "topic_zh": "女性經期照護",
+      "topic_en": "Menstrual & Perimenopausal Care",
+      "linked_module_ids": [
+        "edu.dysmenorrhea",
+        "edu.heavy_menstrual_bleeding",
+        "edu.menopause"
+      ],
+      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "原發性經痛多與經期子宮前列腺素升高引起平滑肌收縮相關；若經血量過大（浸濕衛生棉頻率高、大血塊）或影響日常生活，須由西醫排查貧血與器質性婦科病因。",
+        "1_patient_explanation_en": "Primary dysmenorrhea is driven by prostaglandin-mediated uterine contractions; unusually heavy bleeding, large clots, or disruptive pain warrants medical evaluation for anemia and structural gynecologic causes.",
+        "2_daily_adjustments_zh": "經期注意腹部與足部保暖、減少過度勞累並記錄經期天數、出血量與伴隨症狀以利回診追蹤。",
+        "2_daily_adjustments_en": "Keep the lower abdomen and feet comfortably warm, pace workload during heavy flow days, and track cycle duration, flow volume, and symptoms.",
+        "3_home_self_care_zh": "確認下腹皮膚溫覺正常且排除懷孕與大量活動性出血後，可以毛巾包覆溫熱敷下腹 15–20 分鐘舒緩經痛；自我穴位按壓須先確認非懷孕狀態。",
+        "3_home_self_care_en": "Use a cloth-wrapped warm compress over the lower abdomen for 15-20 minutes if thermal sensation is intact and pregnancy/active heavy bleeding are excluded; confirm non-pregnancy before any self-acupressure.",
+        "4_diet_routine_zh": "選擇溫熱清淡均衡餐食，經血偏多者注意富含鐵質食物搭配維生素 C（依飲食偏好調整）；減少冰冷刺激飲品、過量咖啡因與酒精。",
+        "4_diet_routine_en": "Favor warm balanced meals with iron-rich foods paired with vitamin C per dietary preferences; limit excessive caffeine, alcohol, and very cold/irritating foods.",
+        "5_exercise_stretching_zh": "輕度散步、伸展或溫和骨盆放鬆運動有助減輕輕中度經痛；大量出血或頭暈時暫停劇烈運動。",
+        "5_exercise_stretching_en": "Light walking or gentle restorative stretching can help mild-to-moderate cramps; pause vigorous exercise during heavy bleeding or dizziness.",
+        "6_avoid_zh": "大量活動性出血、疑似懷孕或下腹溫覺減退時禁用熱敷或強刺激穴位按壓；荷爾蒙敏感腫瘤史者勿自行使用植物雌激素／荷爾蒙補充品。",
+        "6_avoid_en": "Avoid abdominal heat or strong acupressure during active heavy bleeding, possible pregnancy, or impaired sensation; avoid unsupervised phytoestrogen/hormonal supplements with hormone-sensitive malignancy history.",
+        "7_seek_care_zh": "每小時浸透一片以上衛生棉連續兩小時、頭暈昏厥心悸、突發劇烈單側下腹痛合併驗孕陽性或發燒惡臭分泌物立即急診。",
+        "7_seek_care_en": "Go to the ED immediately for soaking >=1 pad per hour for 2 consecutive hours, dizziness/fainting, severe unilateral lower abdominal pain with possible pregnancy, or fever with foul discharge.",
+        "8_clinician_confirm_zh": "每次就診重問懷孕狀態（safety.pregnancy）與當下大量出血（safety.active_heavy_bleeding），確認荷爾蒙敏感腫瘤史（safety.hormone_sensitive_malignancy）、抗凝血用藥與下腹溫覺。",
+        "8_clinician_confirm_en": "Re-confirm pregnancy and active heavy bleeding at every visit; verify hormone-sensitive malignancy history, anticoagulant use, and lower abdominal thermal sensation.",
+        "9_sources": [
+          "PMID 30365193 (ACOG Dysmenorrhea Committee Opinion)",
+          "PMID 30475498 (NICE Heavy Menstrual Bleeding Guideline)"
+        ]
+      }
+    },
+    {
+      "topic_zh": "針灸後居家照護",
+      "topic_en": "Post-Acupuncture Home Care",
+      "linked_module_ids": [
+        "edu.post_acupuncture_home_care"
+      ],
+      "module_location": "p23 branch (data/staging/package08/r4/p23_post_acupuncture_module.json — NEW)",
+      "nine_element_audit": {
+        "1_patient_explanation_zh": "針灸治療後一至兩天內，局部輕微痠脹、小範圍瘀青或短暫疲倦感均屬常見身體調節反應。適當補充溫水、溫和休息並保持針孔皮膚清潔，有助安全恢復，並可及早留意罕見但需就醫之警訊。",
+        "1_patient_explanation_en": "After acupuncture, mild local aching, light bruising, or temporary tiredness can occur for one to two days as your body settles. Simple hydration, gentle rest, and keeping treated skin clean support safe recovery while helping you spot rare symptoms that need prompt medical attention.",
+        "2_daily_adjustments_zh": "治療當日減少劇烈勞動與奔波，保持針孔乾燥清潔並預留短暫靜休時間。",
+        "2_daily_adjustments_en": "Pace activities lightly on treatment day, keep treated skin clean and dry, and allow brief calm recovery time.",
+        "3_home_self_care_zh": "治療當日保持針孔與艾灸部位清潔乾燥，適量飲用溫水並攝取溫和輕食，以溫和休息取代劇烈勞累；局部輕微痠脹或小片瘀青通常於數日內逐漸消退。",
+        "3_home_self_care_en": "Keep needle and moxibustion sites clean and dry for the rest of the day, drink water, eat a light warm meal if hungry, and rest gently rather than rushing into heavy exertion; note that mild soreness or a small bruise usually fades within a few days.",
+        "4_diet_routine_zh": "適量飲用溫水、攝取溫和均衡餐食，避免當日飲酒或空腹劇烈活動。",
+        "4_diet_routine_en": "Drink warm water and eat a light balanced meal; avoid alcohol or strenuous exertion on an empty stomach.",
+        "5_exercise_stretching_zh": "治療後二十四小時內以輕鬆散步或溫和無痛伸展為主，若感疲倦或局部痠脹，請待隔日再恢復高強度運動、負重訓練、三溫暖或熱水池浸泡。",
+        "5_exercise_stretching_en": "Choose light walking or gentle, pain-free stretching for the first 24 hours and pause intense high-impact training, heavy lifting, or sauna/hot-tub sessions until the next day if you feel tired or sore.",
+        "6_avoid_zh": "治療當日避免搔抓、強力揉按針孔，或將新鮮針孔浸泡於熱水按摩池、公共泳池或自然水域。 治療後若感頭昏或明顯嗜睡，請避免飲酒、併用鎮靜物質或立即駕車，待完全清醒穩定再行離開。",
+        "6_avoid_en": "Avoid scratching, vigorously massaging, or soaking fresh needle sites in hot tubs, public pools, or open water on the day of treatment. Avoid alcohol, sedating substances, or driving immediately if you feel lightheaded or unusually drowsy after your session.",
+        "7_seek_care_zh": "[emergency] 若治療後（即使已隔數小時，特別是胸背或肩部施針後）出現胸痛、胸悶、呼吸困難、深呼吸刺痛、昏厥或突發劇烈頭暈，請立即撥打 911 或前往急診。 [same_day] 若針孔或艾灸處出現擴散性紅腫熱痛、化膿、發燒、燙傷水泡，或新發持續麻木與肢體無力，請於當日就醫評估。 [routine_follow_up] 若治療後輕微局部痠痛或瘀青於三至五天後仍未見改善，請聯繫診所安排追蹤。",
+        "7_seek_care_en": "[emergency] Call 911 or go to the nearest emergency department immediately if you develop chest pain, chest tightness, shortness of breath, painful breathing, fainting, or sudden severe dizziness—even hours after treatment on the chest, upper back, or shoulders. [same_day] Seek same-day medical evaluation for spreading redness, warmth, swelling, pus, or fever at a needle or moxibustion site, a burn blister, or new persistent numbness or limb weakness. [routine_follow_up] Contact the clinic for routine guidance if mild post-treatment soreness or bruising does not start improving after 3 to 5 days.",
+        "8_clinician_confirm_zh": "確認今日是否施針於胸壁、上背、鎖骨上或脅肋區域，並明確交代延遲性氣胸就醫警訊。 確認病人目前是否使用抗凝血／抗血小板藥物、免疫抑制劑或具糖尿病史，以決定瘀青觀察與居家溫敷安全邊界。 確認今日是否合併拔罐或艾灸，並確認局部皮膚溫覺完整。",
+        "8_clinician_confirm_en": "Confirm whether chest, upper back, supraclavicular, or flank points were needled today and deliver explicit delayed-pneumothorax red-flag counseling. Review active anticoagulant, antiplatelet, immunosuppressant, or diabetes status before clearing local bruising observation or home thermal therapy. Verify whether cupping marks or moxibustion warmth were applied today and confirm intact local thermal sensation.",
+        "9_sources": [
+          "CCAOM Clean Needle Technique Manual (7th ed.) — Post-Treatment Care, Infection Control, and Adverse Event Prevention",
+          "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety — NCCIH Acupuncture Safety Overview",
+          "PMID 42714775 (2026) — Acupuncture-related pneumothorax: 14-case series and literature review",
+          "PMID 38481267 (2024) — Systematic review of acupuncture-related traumatic adverse events",
+          "PMID 43118194 (2026) — Moxibustion-induced burns risk prevention framework"
+        ]
+      }
+    }
+  ]
+}
