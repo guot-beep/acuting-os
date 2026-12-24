@@ -23,7 +23,7 @@
   };
   let exams, pool, round, outline;
   let node = "ACPL Appendix A", filter = "";
-  let view = "overview", region = "", query = "";
+  let view = "overview", query = "", fromSchool = false;
   const missed = new Set(), seen = new Set();
   const lab = r => r.curriculum_refs?.find(ref => /^swcs2_lab#\d+$/.test(ref));
   const number = r => Number(lab(r).split("#")[1]);
@@ -182,26 +182,41 @@
     const current = groups.find(g=>g.key===school.group) || groups[0];
     const gap = d.gap_zh ? `<p class="cee-gap">${english() ? "Chinese original · " : ""}<span lang="zh-Hant">${esc(d.gap_zh)}</span></p>` : "";
     const sources = (d.course_sources||[]).map(path=>`<li>${esc(path.split("/").pop())}</li>`).join("");
-    return `<section class="cee-detail" tabindex="-1">
-      <h4>${pair(d.title_zh,d.title_en)}</h4>
-      ${current ? `<div class="cee-groups">${groups.length>1 ? groups.map(g=>`<button type="button" data-school-group="${esc(g.key)}" aria-pressed="${current===g}">${pair(...g.labels)} · ${g.rows.length}</button>`).join("") : ""}</div>
+    return `<section class="cee-detail" tabindex="-1" aria-label="${esc(text(d.title_zh,d.title_en))}">
+      ${current?.rows.length ? `<div class="cee-groups">${groups.length>1 ? groups.map(g=>`<button type="button" data-school-group="${esc(g.key)}" aria-pressed="${current===g}">${pair(...g.labels)} · ${g.rows.length}</button>`).join("") : ""}</div>
         <label>${text("查這一組","Search this group")} <input id="ceeQuery" type="search" autocomplete="off" value="${esc(school.term)}"></label>
         <div id="ceeResults">${schoolList(current)}</div>` :
         `<strong>${text("尚無可核對的卡片","No linked study cards")}</strong>${gap}`}
       ${sources ? `<details><summary>${text("課件來源","Course sources")} · ${d.course_sources.length}</summary><ul>${sources}</ul></details>` : ""}
     </section>`;
   }
+  function courses() {
+    return `<div class="study-courses">
+          ${link(board+"#swcs1","西醫臨床一","SWCS 1")}
+          ${link(board+"#swcs2-final","西醫二期末","SWCS 2 Final")}
+          ${link(board+"#swcs3","西醫臨床三","SWCS 3")}
+        </div>`;
+  }
   function schoolStudy() {
     const domains = schoolDomains();
-    const linked = domains.filter(d=>d.members).length;
+    const available = new Set(domains.filter(d=>schoolGroups(d).some(g=>g.rows.length)).map(d=>d.id));
     return `<section class="cee">
       <h3>${pair("入診考","Clinic Entry Exam")}</h3>
       <p>${pair("依課件整理，非學校官方範圍","Based on coursework. Not the official school exam outline.")}</p>
-      <p class="cee-key">${text("有卡片","Linked")} ${linked} / ${domains.length} · ${text("缺口","Gaps")} ${domains.length-linked}</p>
+      <div class="study-list">
+        <h4>${pair("西醫臨床課程","SWCS courses")} · Board Prep ↗</h4>
+        ${courses()}
+        ${!available.has("cee.swcs1_skills") && !available.has("cee.swcs3_labs") ?
+          `<p>${pair("本站尚未收錄 SWCS 1 技能與 SWCS 3 檢驗判讀卡。","SWCS 1 skills and SWCS 3 lab interpretation cards are not available here yet.")}</p>` : ""}
+        ${link("browse","按部位、症狀或疾病找檢查","Browse by region, symptom or condition",String(exams.length))}
+        ${pool.length>=5 ? link("start","理學檢查自測","Physical exam quiz",round && round.index<round.questions.length ? text("繼續","Resume") : "5") : ""}
+        ${missed.size && !(round && round.index<round.questions.length) ? link("retry","重練錯題","Retry missed questions",String(missed.size)) : ""}
+      </div>
+      <p class="cee-key">${text("有卡片的課件類別","Topics with linked cards")} ${available.size} / ${domains.length} · ${text("缺口","Gaps")} ${domains.length-available.size}</p>
       ${domains.map(d=>`<div class="cee-domain">
         <button type="button" data-school-domain="${esc(d.id)}" aria-expanded="${school.domain===d.id}">
           <span>${pair(d.title_zh,d.title_en)}</span>
-          <small>${d.members ? "" : text("缺口","Gap")} ${school.domain===d.id?"−":"+"}</small>
+          <small>${available.has(d.id) ? "" : text("缺口","Gap")} ${school.domain===d.id?"−":"+"}</small>
         </button>${school.domain===d.id ? schoolDetail(d) : ""}
       </div>`).join("")}
     </section>`;
@@ -260,28 +275,70 @@
         ${schoolDomains().length ? link("school","入診考課件分類","Clinic Entry Exam coursework",String(schoolDomains().length)) : ""}
         ${link(board,"入診考與國考","Clinic Entry Exam · Board Exam", "Board Prep")}
         <p>${text("在 Board Prep 選入診考練中醫基礎，或選國考看進度與弱項。","In Board Prep, choose Clinic Entry Exam for foundations or Board Exam for progress and weak topics.")}</p>
-        <div class="study-courses">
-          ${link(board+"#swcs1","西醫臨床一","SWCS 1")}
-          ${link(board+"#swcs2-final","西醫二期末","SWCS 2 Final")}
-          ${link(board+"#swcs3","西醫臨床三","SWCS 3")}
-        </div>
+        ${courses()}
       </div>
     </div>`;
   }
-  function results() {
+  // Follow exam → condition → symptom IDs only. A symptom must belong to
+  // the selected condition, even when an exam references several conditions.
+  const methods = {
+    neurologic_sign:["神經學徵象","Neurologic sign"], physical_test:["理學測試","Physical test"],
+    physical_sign:["理學徵象","Physical sign"], cranial_nerve_exam:["腦神經檢查","Cranial nerve exam"],
+    neurologic_exam:["神經學檢查","Neurologic exam"]
+  };
+  const facets = {studyRegion:"",studySymptom:"",studyCondition:"",studyMethod:""};
+  const lookup = list => new Map((list || []).filter(live).map(r=>[r.id,r]));
+  const diagnoses = lookup(K.conditionCanon?.records);
+  const symptoms = lookup(K.symptoms?.records);
+  const linked = exam => (exam.supports_condition_ids || []).map(id=>diagnoses.get(id)).filter(Boolean);
+  function examPath() {
+    const {studyRegion:region,studySymptom:sym,studyCondition:cond,studyMethod:method} = facets;
+    const area = exams.filter(r=>!region || r.region===region);
+    const relevant = d => !sym || d.sign_symptom_ids?.includes(sym);
+    const conditions = area.flatMap(linked);
+    const signs = conditions.flatMap(d=>d.sign_symptom_ids || []).filter(id=>symptoms.has(id));
+    const rows = area.filter(r=>{
+      const ds = linked(r);
+      if (cond==="unlinked") return !sym && !ds.length;
+      return (!sym && !cond) || ds.some(d=>relevant(d) && (!cond || d.id===cond));
+    });
+    return {
+      regions:exams.map(r=>r.region), signs, conditions:conditions.filter(relevant).map(d=>d.id),
+      unlinked:!sym && area.some(r=>!linked(r).length), types:rows.map(r=>r.exam_type),
+      rows:rows.filter(r=>!method || r.exam_type===method)
+    };
+  }
+  function results(path=examPath()) {
     const term = query.trim().toLowerCase();
-    const rows = exams.filter(r => (!region || region === r.region) &&
-      [r.name_en,r.name_zh,...(r.aliases || []), "#"+number(r)].some(s => s?.toLowerCase().includes(term)));
-    return `<p role="status">${rows.length} / ${exams.length}</p>` + rows.map(r =>
-      `<button data-exam="${esc(r.id)}"><span>${name(r)}</span><small>${missed.has(r.id)?text("再練","Retry"):""} #${number(r)} →</small></button>`).join("");
+    const rows = path.rows.filter(r=>[r.name_en,r.name_zh,...(r.aliases || []), "#"+number(r)]
+      .some(s => s?.toLowerCase().includes(term)));
+    const selected = [symptoms.get(facets.studySymptom),diagnoses.get(facets.studyCondition)].filter(Boolean);
+    return (selected.length ? `<div class="study-selection">${selected.map(name).join(" → ")}</div>` : "") +
+      `<p role="status">${rows.length} / ${exams.length} ${rows.length ? "" : text("查無符合的檢查","No matching exams")}</p>` + rows.map(r =>
+      `<button data-exam="${esc(r.id)}"><span>${name(r)}</span><small>${!linked(r).length ? text("缺疾病連結","No condition link") : ""}
+        ${missed.has(r.id)?text("再練","Retry"):""} #${number(r)} →</small></button>`).join("");
   }
   function directory() {
-    const keys = Array.from(new Set(exams.map(r => r.region)));
-    return `<div class="study-search"><input type="search" id="studyQuery" value="${esc(query)}"
+    const path = examPath();
+    const label = ([zh,en]) => english() ? en : [zh,en].filter(Boolean).join(" · ");
+    const title = r => label([r.name_zh,r.name_en]);
+    function select(id,all,keys,display) {
+      const options = Array.from(new Set(keys), k=>[k,display(k)]).sort((a,b)=>a[1].localeCompare(b[1]));
+      return `<select id="${id}" aria-label="${esc(label(all))}">
+        <option value="">${esc(label(all))}</option>${options.map(([k,v])=>
+          `<option value="${esc(k)}"${facets[id]===k?" selected":""}>${esc(v)}</option>`).join("")}</select>`;
+    }
+    return `<p>${pair("可從症狀開始。症狀依疾病卡連結，僅供查找。","Start with a symptom or region. Symptom links come from condition cards and are for navigation only.")}</p>
+      <div class="study-search study-path">
+      ${select("studyRegion",["全部部位","All regions"],path.regions,k=>label(regions[k] || [k,k]))}
+      ${select("studySymptom",["全部症狀","All symptoms"],path.signs,k=>title(symptoms.get(k)))}
+      ${select("studyCondition",["全部疾病","All conditions"],path.unlinked?[...path.conditions,"unlinked"]:path.conditions,
+        k=>k==="unlinked" ? label(["缺疾病連結","No condition link"]) : title(diagnoses.get(k)))}
+      ${select("studyMethod",["全部檢查方式","All exam types"],path.types,k=>label(methods[k] || [k,k]))}
+      </div><div class="study-search"><input type="search" id="studyQuery" value="${esc(query)}"
       aria-label="${text("搜尋檢查","Search exams")}" placeholder="${text("檢查名稱、別名或 #編號","Test, alias or #number")}">
-      <select id="studyRegion" aria-label="${text("部位","Region")}"><option value="">${text("全部部位","All regions")}</option>
-      ${keys.map(k => `<option value="${esc(k)}"${region === k ? " selected" : ""}>${regions[k] ? text(...regions[k]) : text("其他","Other")}</option>`).join("")}</select></div>
-      <div class="study-list study-directory" id="studyResults">${results()}</div>`;
+      <button type="button" data-go="clear">${text("清除篩選","Clear filters")}</button></div>
+      <div class="study-list study-directory" id="studyResults">${results(path)}</div>`;
   }
   function shuffle(rows) {
     const copy = rows.slice();
@@ -342,6 +399,7 @@
         ${missed.size && !resume ? `<button data-go="retry">${text("重練錯題","Retry")} ${missed.size}</button>` : ""}
       </div></div>
       ${view !== "overview" ? `<button data-go="overview">← ${text("學習總覽","Overview")}</button>` : ""}
+      ${fromSchool ? `<button type="button" data-go="school">← ${text("入診考課件","Clinic Entry Exam")}</button>` : ""}
       <div class="study-view" tabindex="-1">${({overview,browse:directory,quiz,outline:boardStudy})[view]()}</div>`;
     if (focus) {
       const target = host.querySelector('.study-quiz [role="status"]') || host.querySelector(".study-view");
@@ -359,6 +417,13 @@
     if (sym) return globalThis.AcuTingExplorer.navigate("symptom",sym);
     if (exam) return api.openExam(exam);
     if (["pharm","herb","formula"].includes(go)) return api.openStudyList(go);
+    if (go==="clear") {
+      for (const key of Object.keys(facets)) facets[key]="";
+      query="";
+      return render(true);
+    }
+    if (go==="overview") fromSchool=false;
+    if (view==="school" && go!=="overview") fromSchool=true;
     if (answer) {
       const q = round.questions[round.index];
       if (q.answer || !q.options.some(r => r.id === answer)) return;
@@ -390,10 +455,17 @@
       host.querySelector("#studyEntries").innerHTML = boardResults();
       return;
     }
-    if (e.target.id !== "studyQuery" && e.target.id !== "studyRegion") return;
-    if (e.target.id === "studyQuery") query = e.target.value;
-    else region = e.target.value;
-    host.querySelector("#studyResults").innerHTML = results();
+    const id = e.target.id;
+    if (id==="studyQuery") {
+      query=e.target.value;
+      host.querySelector("#studyResults").innerHTML=results();
+    } else if (Object.hasOwn(facets,id)) {
+      facets[id]=e.target.value;
+      const keys=Object.keys(facets);
+      for (const child of keys.slice(keys.indexOf(id)+1)) facets[child]="";
+      host.querySelector(".study-view").innerHTML=directory();
+      host.querySelector("#"+id).focus({preventScroll:true});
+    }
   });
   function activate() {
     if (document.body.dataset.activeWs !== "study") return;

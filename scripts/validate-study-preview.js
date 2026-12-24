@@ -25,6 +25,30 @@ async page=>{
         // Verify the additional school tree without treating it as a board appendix.
         await host.locator('[data-go="school"]').click();
         if(await host.locator('[data-school-domain]').count()!==17)throw Error("School domains");
+        if(await host.locator(".cee .study-courses a").count()!==3)throw Error("Missing SWCS links");
+        if(width===390 || width===1440) {
+          await host.locator('[data-go="browse"]').click();
+          const select = (key,value)=>host.locator("#study"+key).selectOption(value);
+          await select("Condition","unlinked");
+          if(await host.locator("[data-exam]").count()!==12)throw Error("Unlinked exams");
+          await select("Region","lumbar");
+          await select("Symptom","sym.weakness");
+          await select("Condition","cond.lumbar_disc_herniation");
+          await select("Method","physical_test");
+          const ids=await host.locator("[data-exam]").evaluateAll(rows=>rows.map(n=>n.dataset.exam).sort());
+          if(ids.join()!=="exam.slump_test,exam.straight_leg_raise")throw Error("Exam relations "+ids);
+          await p.evaluate(lang=>document.getElementById(lang==="english"?"modeBilingualBtn":"modeEnglishBtn").click(),language);
+          if(await host.locator("#studySymptom").inputValue()!=="sym.weakness" || await host.locator("[data-exam]").count()!==2)throw Error("Exam filters lost");
+          await p.evaluate(lang=>document.getElementById(lang==="english"?"modeEnglishBtn":"modeBilingualBtn").click(),language);
+          if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error("Exam filter overflow");
+          await host.locator('[data-exam="exam.straight_leg_raise"]').click();
+          if(!await p.locator(".kv-exam [data-exam-guidance]").isVisible())throw Error("Filtered original missing");
+          await p.keyboard.press("Escape");
+          if(await host.locator("#studyCondition").inputValue()!=="cond.lumbar_disc_herniation")throw Error("Exam return");
+          await host.locator('[data-go="clear"]').click();
+          if(await host.locator("[data-exam]").count()!==50)throw Error("Filter reset");
+          await host.locator('[data-go="school"]').click();
+        }
         await host.locator('[data-school-domain="cee.cnt_safety"]').click();
         if(await host.locator("[data-school-card]").count() || !await host.locator(".cee-gap").isVisible())throw Error("CNT scope gap");
         await host.locator('[data-school-domain="cee.location_needling"]').click();
@@ -83,6 +107,28 @@ async page=>{
       await host.locator("[data-answer]").first().click();
       await host.locator('[data-go="next"]').click();
     }
+    // Force a wrong answer by reading the bilingual prompt against the source card.
+    await host.locator('[data-go="overview"]').click();
+    await host.locator('[data-go="school"]').click();
+    await host.locator('[data-go="start"]').click();
+    await p.locator("#modeEnglishBtn").click();
+    const expected = await p.evaluate(()=>{
+      const question = document.querySelector(".study-quiz h3").textContent;
+      return ACUTING_KNOWLEDGE.clinicalExams.records.find(r=>r.positive_finding_en===question)?.id;
+    });
+    if (!expected) throw Error("Quiz source not resolved");
+    await host.locator('[data-answer]:not([data-answer="'+expected+'"])').first().click();
+    const source = host.locator('.study-quiz [data-exam]');
+    if(await source.getAttribute("data-exam")!==expected)throw Error("Wrong source after miss");
+    await source.click();
+    if(!await p.locator(".kv-exam [data-exam-guidance]").isVisible())throw Error("Quiz original unavailable");
+    await p.keyboard.press("Escape");
+    for(let i=0;i<5;i++){
+      if(i) await host.locator("[data-answer]").first().click();
+      await host.locator('[data-go="next"]').click();
+    }
+    await host.locator('[data-go="retry"]').click();
+    if(!await host.locator('.study-quiz [data-answer]').first().isVisible())throw Error("Missed questions unavailable");
     const paths=await p.evaluate(()=>{
       const K=ACUTING_KNOWLEDGE,G=AcuTingExplorer.graph(K,[...ACUTING_POINTS_361,...ACUTING_APP_DATA.extraPoints]);
       const choose=(id,kind)=>[...G.edges.get(id).keys()].filter(to=>G.nodes.get(to).kind===kind);
