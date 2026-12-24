@@ -84,7 +84,7 @@
 
 1. **先跑 `node scripts/audit-drug-label-sections.js <檔>`**(會連線抓標籤)。章節號、黑框、禁忌對不上就會列出來。
 2. **拿掉一句,不是清空整欄。** 氫可酮為了刪乙醯胺酚,把警語和嚴重不良反應四欄清空了。
-3. **標籤說「只在明確需要時使用」,就不能寫成「安全」「首選」。** 153 張裡有 13 張這樣寫,已改回標籤原意。指引的說法可以加,但要附那份指引的出處。
+3. **標籤說「只在明確需要時使用」,就不能寫成「安全」「首選」「相容」。** 153 張裡有 8 張這樣寫,已改回標籤原意。指引的說法可以加,但要附那份指引的出處。
 4. **引用的標籤要對得上卡片的用途。** levonorgestrel、famotidine 引非處方標籤,內容卻在講避孕器或處方適應症;阿托品引到眼藥水或自動注射器。
 5. **還缺的**:線上 9 張西藥的警語整欄空白(digoxin、levothyroxine、lisinopril、amlodipine、atorvastatin、hydrochlorothiazide、spironolactone、acetazolamide、mannitol)。沒有人在做,可以接。
 
