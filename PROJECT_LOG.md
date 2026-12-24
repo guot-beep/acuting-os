@@ -4,6 +4,12 @@
 - 僅用虛構帳本，正式庫存與病例寫入 0。日期缺漏不回填，不可自動扣用。
 - 併入落地由 Claude 做：原分支 CI 只因落後 main、日誌相撞而紅，程式內容照 `7dad12e8` 原樣。
 - 發布後比對首頁與兩支藥櫃程式，再以隔離資料驗證操作。
+## 2026-12-23 — BL60 崑崙英文針法:內踝改外踝(Claude;Ting「改崑崙」)
+
+- `acumethod_en` 的「behind medial malleolus」改「behind the lateral malleolus」。內踝後是 KI3 太谿;同卡中英文定位、AP Point Book、膀胱經講義第 8 頁都寫外踝。深度、孕婦禁針等其他字一字未動。
+- 全庫找過同一句,只有這一處寫反;腎經循行的「behind the medial malleolus (KI 3)」是對的。
+- 測試加一條:定位只寫一側踝或上髁的穴,針法不准寫另一側。重現:`node scripts/test-point-danger-render.js`。
+
 ## 2026-12-23 — 沒有通行證時,開頁不再跳「臨床儲存層完整性錯誤」(Claude,修 bug;Ting「Ok」)
 
 - 沒通行證的裝置開頁會先跳瀏覽器警告,看起來像壞掉,其實只是還沒輸入通行碼。通行碼框已在畫面上時就不再跳。
