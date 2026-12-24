@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第九輪,對照 main `38a8c9f7`,44 包,**退件 17 條**,待核准 3,981 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十輪,對照 main `38a8c9f7`,44 包,**退件 98 條**,待核准 3,846 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -51,9 +51,9 @@
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
 | `package20` | `antigravity/p20-board-gap-cards-20261223` @ `afbdcf1d` | 待核准 35(Ting 0 · SOL/安全 35) · 讀過要改 14 張 · category 待裁 4 張 | not_ready(見下方 C9 退件) |
-| `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 141(Ting 111 · SOL/安全 89) · 內容未讀 | not_ready |
-| `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `1238f838` | 待核准 200(Ting 160 · SOL/安全 200) · 內容未讀 | not_ready |
-| `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 38(Ting 0 · SOL/安全 10) · 內容未讀 | not_ready |
+| `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
+| `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `1238f838` | 待核准 144(Ting 138 · SOL/安全 144) · **退件 56** · 修正稿見第十輪 | not_ready |
+| `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
 
 ### 📋 P21、P22、P23、夜間整理 Track A–F — 補登派工(2026-12-23,**只限研究與 staging**)
 
@@ -71,6 +71,28 @@
 | **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | 還沒有分支,成果只在 Antigravity 本機。開 `antigravity/overnight-consolidation-20261223` 交上來 | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 沒推上來,**沒驗過**。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第十輪:P21、P22(2026-12-24,Claude;紅旗逐條對過引用文獻的全文)
+
+| 稿 | 結果 |
+|---|---|
+| 病症紅旗來源 228 條 / 114 卡 | 101 卡 202 條改好(`data/staging/queue_lift_20261223/p21_red_flag_sources.patch.json`):38 卡每一條都找得到、63 卡只有一部分,卡片會繼續標「部分紅旗來源尚未查證」。**13 卡 26 條退件**。414 條紅旗裡 267 條在引用的文獻找得到 |
+| 登記檔 `rf.*` 40 條 | 6 條改好(`p21_rf_evidence.patch.json`)、**34 條退件**(其中 11 條只找到一部分依據,句子附在退件檔) |
+| 穴位 19 條 | SP17、SP18、SI14 的 9 條改好(`p21_thoracic_points_en.patch.json`)、**10 條退件** |
+| 灸法 54 條 | 不採用。27 穴頁碼都對,但線上已經並列「課本說不宜灸、講義說可灸」,這份稿多半只寫一邊 |
+| P22 連結 28 條 | 27 條改好(`p22_links_checked.patch.json`,拿掉 13 個卡片自己沒寫到的症狀)、**1 條退件** |
+| P22 新檢查 10 張 | **全退**,先等 Ting 決定檢查卡的範圍 |
+
+理由逐條在 `data/staging/package21_returned/` 與 `data/staging/package22_returned/`。這一輪只查「文獻有沒有講到」,紅旗內容對不對沒有裁定。
+
+下次交件之前:
+
+1. **引疾病專書,不等於紅旗有出處。** 要翻到講那一條的句子。引句是疾病定義的,一律退。
+2. **不要整欄換掉 `field_sources.red_flags_*`。** 原本寫著「還沒查證」的句子一刪,卡片上的提醒就消失。只有每一條都找到依據時才能刪;只找到一部分,要寫明第幾條沒有。
+3. **StatPearls、PubMed 放 `non_whitelist_evidence`,不是 `evidence`。** 填錯欄位驗證器會擋(RF5)。只支持半條的不要填,卡片會拿掉「查無官方出處」。
+4. **文獻主題要對得上。** 退件裡有解剖章節、電燒手術章節、只講肥胖低通氣的章節,被拿來當整個病的出處。
+5. **湯普森試驗陽性是跟腱斷裂**,不能連到跟腱病變。
+6. **準確度只抄來源的數字。** Lachman 寫 80–85%/90–94%,引用的那篇寫 87%/93%;Thessaly 寫 65–90%,來源的內側半月板是 56.2%。`curriculum_refs` 不要自己取名。
 
 ### 🔁 第九輪:P07、P12 重交稿(2026-12-24,Claude;逐條對過 DailyMed 原文)
 

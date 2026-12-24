@@ -20,22 +20,22 @@
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3981,
+    "needs_approval": 3846,
     "blocked": 0,
     "awaiting": {
-      "ting": 1334,
-      "sol": 1879,
-      "clinical_safety": 1879
+      "ting": 1271,
+      "sol": 1797,
+      "clinical_safety": 1797
     },
-    "no_sol_or_ting_gate": 1620,
-    "superseded_items": 6,
-    "returned_by_review": 17,
+    "no_sol_or_ting_gate": 1593,
+    "superseded_items": 60,
+    "returned_by_review": 98,
     "by_class": {
       "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 17,
-      "C_clinical_safety": 1879,
-      "D_ting": 2102,
-      "E_superseded": 6
+      "B_shape_or_evidence_returned": 98,
+      "C_clinical_safety": 1797,
+      "D_ting": 2049,
+      "E_superseded": 60
     }
   },
   "packages": [
@@ -1427,7 +1427,7 @@
       "base_main_sha": "03e1d73b",
       "scope": "臨床安全證據:34 張病症紅旗來源、9 穴安全候選、27 穴灸法候選",
       "record_count": "141",
-      "source_verification": "pending",
+      "source_verification": "partial",
       "sol_review": "pending",
       "clinical_safety": "pending",
       "integration_readiness": "not_ready",
@@ -1436,8 +1436,9 @@
       "touches_outside_staging": false,
       "architecture_review": "pending",
       "blockers": [
-        "內容還沒有人逐條讀過;擋下 0 不等於核准",
-        "CV14、GV1 針向與頁面不一致,等 SOL 裁",
+        "病症紅旗來源逐條對過引用文獻全文:有依據的改好放在 claude_lift,找不到的退件;逐卡對照在 data/staging/package21_returned/p21_red_flags_returned.json",
+        "穴位 19 條:SP17、SP18、SI14 的 9 條改好;ST26–ST29 孕期禁忌沒有頁碼、CV14 與 GV1 刺向互相矛盾,共 10 條退件",
+        "灸法 54 條不採用:27 穴線上已有兩份課件並列的說明(03e1d73b)",
         "SOL + 臨床安全未核准"
       ],
       "staging_dir": "data/staging/package21",
@@ -1449,16 +1450,23 @@
           "batch3_moxa_safety_candidates.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 141,
+        "needs_approval": 73,
         "blocked": 0,
         "awaiting": {
-          "architecture": 141,
-          "ting": 111,
-          "sol": 89,
-          "clinical_safety": 89
+          "architecture": 73,
+          "ting": 70,
+          "sol": 73,
+          "clinical_safety": 73
         },
-        "no_sol_or_ting_gate": 26
-      }
+        "no_sol_or_ting_gate": 0,
+        "returned_by_review": 14,
+        "superseded": 54,
+        "note": "數字以 claude_lift 為準"
+      },
+      "claude_lift": [
+        "data/staging/queue_lift_20261223/p21_red_flag_sources.patch.json",
+        "data/staging/queue_lift_20261223/p21_thoracic_points_en.patch.json"
+      ]
     },
     {
       "package_id": "package21_batch2",
@@ -1467,7 +1475,7 @@
       "base_main_sha": "3c58a110",
       "scope": "臨床安全證據續:其餘病症紅旗來源、登記檔 40 條 rf.* 引文",
       "record_count": "200",
-      "source_verification": "pending",
+      "source_verification": "partial",
       "sol_review": "pending",
       "clinical_safety": "pending",
       "integration_readiness": "not_ready",
@@ -1476,8 +1484,9 @@
       "touches_outside_staging": false,
       "architecture_review": "pending",
       "blockers": [
-        "內容還沒有人逐條讀過;擋下 0 不等於核准",
-        "rf.* 的 StatPearls 引文是否支持那一句,要逐條核;核完前不改 provenance_status",
+        "登記檔 40 條:原稿填錯欄位,引句多半是疾病定義。6 條換成講到該紅旗的句子、改放 non_whitelist_evidence;34 條退件(其中 11 條只找到一部分依據)",
+        "病症紅旗來源跟 package21 併在同一份 claude_lift",
+        "provenance_status 不改",
         "SOL + 臨床安全未核准"
       ],
       "staging_dir": "data/staging/package21_batch2",
@@ -1492,16 +1501,23 @@
           "batch9_registry_final12_red_flags.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 200,
+        "needs_approval": 144,
         "blocked": 0,
         "awaiting": {
-          "architecture": 200,
-          "ting": 160,
-          "sol": 200,
-          "clinical_safety": 200
+          "architecture": 144,
+          "ting": 138,
+          "sol": 144,
+          "clinical_safety": 144
         },
-        "no_sol_or_ting_gate": 0
-      }
+        "no_sol_or_ting_gate": 0,
+        "returned_by_review": 56,
+        "superseded": 0,
+        "note": "數字以 claude_lift 為準"
+      },
+      "claude_lift": [
+        "data/staging/queue_lift_20261223/p21_red_flag_sources.patch.json",
+        "data/staging/queue_lift_20261223/p21_rf_evidence.patch.json"
+      ]
     },
     {
       "package_id": "package22",
@@ -1510,7 +1526,7 @@
       "base_main_sha": "56b9c04c",
       "scope": "SWCS 理學檢查連結 28、新理學檢查 10、7 域症狀樹",
       "record_count": "38",
-      "source_verification": "pending",
+      "source_verification": "partial",
       "sol_review": "pending",
       "clinical_safety": "pending",
       "integration_readiness": "not_ready",
@@ -1519,8 +1535,8 @@
       "touches_outside_staging": false,
       "architecture_review": "pending",
       "blockers": [
-        "內容還沒有人逐條讀過;擋下 0 不等於核准",
-        "10 個新檢查屬高風險,等 SOL + 臨床安全"
+        "連結 28 條:27 條留下(拿掉 13 個卡片自己沒寫到的症狀),湯普森試驗→跟腱病變退件(陽性代表跟腱斷裂)",
+        "新檢查 10 張退回:D38 只收 SWCS2 Lab 50 項,要 Ting 決定範圍;理由在 data/staging/package22_returned/p22_returned.json"
       ],
       "staging_dir": "data/staging/package22",
       "merges_clean_with_main": true,
@@ -1530,16 +1546,20 @@
           "batch2_new_swcs_exams.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 38,
+        "needs_approval": 27,
         "blocked": 0,
         "awaiting": {
-          "architecture": 38,
+          "architecture": 27,
           "ting": 0,
-          "sol": 10,
-          "clinical_safety": 10
+          "sol": 0,
+          "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 28
-      }
+        "no_sol_or_ting_gate": 27,
+        "returned_by_review": 11,
+        "superseded": 0,
+        "note": "數字以 claude_lift 為準"
+      },
+      "claude_lift": "data/staging/queue_lift_20261223/p22_links_checked.patch.json"
     },
     {
       "package_id": "cross_package_quality_audit",

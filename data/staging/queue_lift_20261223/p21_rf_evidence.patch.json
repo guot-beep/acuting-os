@@ -7,30 +7,6 @@
   "scope": "P21-A Batch 7: Verbatim StatPearls evidence[] candidates for 28/40 provenance_status=not_found rf.* records in red_flag_registry.json (leaving provenance_status transition to Claude/SOL after clinical review).",
   "items": [
     {
-      "item_id": "package21_lift.rf.endometriosis.legacy02.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.endometriosis.legacy02",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33620854/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Endometriosis",
-          "section": "History and Physical",
-          "quote_en": "can produce gastrointestinal symptoms or cyclic rectal bleeding",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24). 涵蓋範圍:只講到腸,膀胱沒有。",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "33620854",
-          "locator": "Endometriosis — History and Physical"
-        }
-      ]
-    },
-    {
       "item_id": "package21_lift.rf.recurrent_pregnancy_loss.legacy04.non_whitelist_evidence",
       "op": "fill",
       "record_id": "rf.recurrent_pregnancy_loss.legacy04",
@@ -79,30 +55,6 @@
       ]
     },
     {
-      "item_id": "package21_lift.rf.frozen_shoulder.legacy02.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.frozen_shoulder.legacy02",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/30422550/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Adhesive Capsulitis (Frozen Shoulder)",
-          "section": "Table: Conditions Similar to Adhesive Capsulitis",
-          "quote_en": "Progressive pain, night pain, weight loss",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24). 涵蓋範圍:只講到腫瘤,發燒與感染沒有。",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "30422550",
-          "locator": "Adhesive Capsulitis (Frozen Shoulder) — Table: Conditions Similar to Adhesive Capsulitis"
-        }
-      ]
-    },
-    {
       "item_id": "package21_lift.rf.lateral_epicondylitis.legacy02.non_whitelist_evidence",
       "op": "fill",
       "record_id": "rf.lateral_epicondylitis.legacy02",
@@ -123,78 +75,6 @@
           "type": "pubmed",
           "id": "28613744",
           "locator": "Lateral Epicondylitis (Tennis Elbow) — History and Physical"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.medial_epicondylitis.legacy03.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.medial_epicondylitis.legacy03",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/30085542/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Medial Epicondylitis (Golfer's Elbow)",
-          "section": "Differential Diagnosis",
-          "quote_en": "Medial epicondyle avulsion fracture (especially in skeletally immature athletes)",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24).",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "30085542",
-          "locator": "Medial Epicondylitis (Golfer's Elbow) — Differential Diagnosis"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.de_quervain.legacy02.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.de_quervain.legacy02",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28723034/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "De Quervain Tenosynovitis",
-          "section": "Differential Diagnosis",
-          "quote_en": "Sensory branch of radial nerve neuritis (Wartenberg's syndrome)",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24).",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "28723034",
-          "locator": "De Quervain Tenosynovitis — Differential Diagnosis"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.de_quervain.legacy03.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.de_quervain.legacy03",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28723034/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "De Quervain Tenosynovitis",
-          "section": "Differential Diagnosis",
-          "quote_en": "Radial styloid fracture",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24). 涵蓋範圍:只列為鑑別,沒寫外傷後劇痛。",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "28723034",
-          "locator": "De Quervain Tenosynovitis — Differential Diagnosis"
         }
       ]
     },
@@ -223,30 +103,6 @@
       ]
     },
     {
-      "item_id": "package21_lift.rf.plantar_fasciitis.legacy01.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.plantar_fasciitis.legacy01",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28613727/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Plantar Fasciitis",
-          "section": "History and Physical",
-          "quote_en": "stress fractures, and nerve entrapments such as tarsal tunnel syndrome in the differential",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24). 涵蓋範圍:沒寫夜間痛、休息痛。",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "28613727",
-          "locator": "Plantar Fasciitis — History and Physical"
-        }
-      ]
-    },
-    {
       "item_id": "package21_lift.rf.cluster_headache.legacy01.non_whitelist_evidence",
       "op": "fill",
       "record_id": "rf.cluster_headache.legacy01",
@@ -267,126 +123,6 @@
           "type": "pubmed",
           "id": "31334961",
           "locator": "Cluster Headache — Evaluation"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.acute_lumbar_sprain.legacy03.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.acute_lumbar_sprain.legacy03",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/30844200/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Low Back Pain: Evaluation and Management",
-          "section": "History and Physical",
-          "quote_en": "Fracture risk increases with significant trauma",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24). 涵蓋範圍:沒寫不能負重。",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "30844200",
-          "locator": "Low Back Pain: Evaluation and Management — History and Physical"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.pms.legacy03.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.pms.legacy03",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/32809533/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Premenstrual Syndrome (Archived)",
-          "section": "Complications",
-          "quote_en": "evidence that relates PMS to increased suicidal risk",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24). 涵蓋範圍:只講到自殺風險。",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "32809533",
-          "locator": "Premenstrual Syndrome (Archived) — Complications"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.pmdd.legacy03.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.pmdd.legacy03",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/30335340/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Premenstrual Disorders",
-          "section": "Toxicity and Adverse Effect Management",
-          "quote_en": "Suicidality represents a significant concern among individuals with PMDD",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24). 涵蓋範圍:只講到自殺風險。",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "30335340",
-          "locator": "Premenstrual Disorders — Toxicity and Adverse Effect Management"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.meniscus_injury.legacy01.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.meniscus_injury.legacy01",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41401258/",
-          "source_org": "PubMed",
-          "page_title": "Bucket-Handle Meniscus Tears: Epidemiology, Diagnosis, Management, and Outcomes",
-          "section": "Abstract",
-          "quote_en": "often cause mechanical symptoms such as locking, restricted motion, and pain",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24).",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "41401258",
-          "locator": "Bucket-Handle Meniscus Tears: Epidemiology, Diagnosis, Management, and Outcomes — Abstract"
-        }
-      ]
-    },
-    {
-      "item_id": "package21_lift.rf.meniscus_injury.legacy02.non_whitelist_evidence",
-      "op": "fill",
-      "record_id": "rf.meniscus_injury.legacy02",
-      "field": "non_whitelist_evidence",
-      "value": [
-        {
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/30252255/",
-          "source_org": "StatPearls (NCBI Bookshelf)",
-          "page_title": "Hemarthrosis",
-          "section": "History and Physical",
-          "quote_en": "Anterior cruciate ligament rupture is the most common associated injury",
-          "retrieved_at": "2026-12-24"
-        }
-      ],
-      "reason": "Sentence located in the cited text (Europe PMC, 2026-12-24).",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "30252255",
-          "locator": "Hemarthrosis — History and Physical"
         }
       ]
     },
