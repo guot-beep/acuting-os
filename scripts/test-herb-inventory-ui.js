@@ -7,6 +7,7 @@ const assert = require("node:assert/strict");
 
 function run(read, check) {
   const today = "2026-12-16";
+  let clock = today;
   let seq = 0, writes = 0, raw, confirmed = false, adjustment;
   const id = prefix => prefix + (++seq);
   const cases = ["A", "B"].map(k => ({ id: k, patientCode: "DEMO-" + k, displayCode: "TEST-" + k, clinicSite: "home", caseTitle: "demo " + k }));
@@ -34,7 +35,7 @@ function run(read, check) {
     querySelector(s) { return this.querySelectorAll(s)[0]; }
   };
   const context = vm.createContext({
-    clinicalCases: cases, localDateISO: () => today, addEventListener() {}, location: { hash: "#ws/herbinv" },
+    clinicalCases: cases, localDateISO: () => clock, addEventListener() {}, location: { hash: "#ws/herbinv" },
     confirm: () => confirmed, scrollY: 42, scrollTo(x, y) { this.scrollY = y; },
     document: { readyState: "loading", addEventListener() {}, getElementById: k => k === "herbInvApp" ? root : null },
     AcuTingClinicalBackend: { readKey: () => raw, writeKey(k, v) { raw = v; writes++; } }
@@ -198,6 +199,14 @@ function run(read, check) {
   get("hiUseSave").click();
   check("分批只寫一次，回報可扣與帳面餘額", () =>
     writes === 4 && root.html.includes("今日可扣 2 g · 帳面 102 g") && JSON.parse(raw).txns.length === d.txns.length + 2);
+
+  // 跨年:「最近記的」去年的紀錄要印年份,今年的照舊只印月日
+  const day = '<span class="hi-mono">';
+  tab("use");
+  check("最近記的:今年的只印月日", () => root.html.includes(day + "12-") && !root.html.includes(day + "2026-12-"));
+  clock = "2027-01-02"; tab("use");
+  check("最近記的:過了元旦，去年的印完整日期", () => root.html.includes(day + "2026-12-") && !root.html.includes(day + "12-"));
+  clock = today;
 
   // 購買日填成未來:入庫擋下;已在帳上的批次要說明為什麼扣不了
   const wrongYear = line.replace("2026-12-01", "2027-12-01");

@@ -585,7 +585,7 @@ h1 {
 .verdict-dot-watch { background: #c98a2a !important; }
 .verdict-dot-muted { background: #9a9a9a !important; }
 .verdict-dot-none { background: #d8d8d8 !important; }
-.case-timeline-node .ctl-label { font-weight: 700; font-size: 0.82rem; }
+.case-timeline-node .ctl-label { color: var(--ink); font-weight: 700; font-size: 0.82rem; }
 .case-timeline-node .ctl-date { color: #7a6f56; font-size: 0.72rem; }
 .case-timeline-node .ctl-snip { color: #40484a; font-size: 0.72rem; line-height: 1.25; }
 .soap-note-flash {

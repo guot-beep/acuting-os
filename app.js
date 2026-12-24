@@ -315,6 +315,8 @@ const TREATMENT_CONTEXT_LABEL_PREFIX = "［療程背景］";
  * 但初次 render(檔案上方)就可能畫到 SOAP 面板 —— 宣告留在那裡是 TDZ(validate-boot-order 抓到,2026-12-01 前移)。 */
 const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
 
+// 穴位卡「病症卡有列出本穴」的整頁匯入門檻(用在 conditionListsPoint);宣告在這裡同上面的 TDZ 理由。
+const POINT_LINK_DUMP_THRESHOLD = 20;
 const KNOWLEDGE_GAP_STORAGE_KEY = "acuting-knowledge-gaps-v1";
 // A5 缺口雲端同步(說明在 readKnowledgeGaps 上方);宣告在這裡同上面的 TDZ 理由。
 const knowledgeGapKeyOf = (g) => `${g.fieldName}␟${g.query}`;
@@ -1377,6 +1379,7 @@ function unifiedSearch(rawQuery) {
     return { total: scored.length, best: scored.length ? scored[0].s : Infinity, items: scored.slice(0, GR_PER_GROUP).map((x) => x.rec) };
   };
 
+  const symptomNames = new Map(knowledgeRecords("symptoms").map((s) => [s.id, `${s.name_zh || ""} ${s.name_en || ""}`]));
   return {
     // Tags are kept short precisely so they can be searched and joined, but the
     // point index never included them — the 151 restored/translated tags were
@@ -1404,9 +1407,11 @@ function unifiedSearch(rawQuery) {
         // (clicking 腰膝痠痛 on a card searches for it and must find these herbs)
         txt(h.condition_tags_zh), txt(h.condition_tags_en), txt(h.indications_zh),
         txt(h.modern_functions_zh), txt(h.actions_en)]),
+    // 內文只比對卡上看得到的字:摘要與症狀標籤。以前比對 tcm_patterns —— 那是匯入的通用分型,卡上不印,
+    // 69 張卡共用同樣幾組字,搜「勃起」會跳出原發性痛經、五十肩等 44 張(2026-12-24 修 bug)。
     conditions: pick(knowledgeRecords("conditionCanon"),
       (c) => [c.name_zh, c.name_en, c.id, idSlug(c.id), txt(c.aliases_zh), txt(c.aliases_en)],
-      (c) => [c.category, txt(c.tcm_patterns)]),
+      (c) => [c.category, c.summary_zh, ...(c.sign_symptom_ids || []).map((id) => symptomNames.get(id))]),
     cases: pick(clinicalCases,
       (c) => [c.patientCode, c.caseTitle],
       (c) => [c.chiefComplaint, txt(c.westernConditions), txt(c.tcmPatterns)]),
@@ -5352,6 +5357,23 @@ function pointCompareSection(point) {
 /* §6.5 (B) 連接層 — both vocabularies, because a case is written in 西醫病名
    but the reasoning is 病 → 證 → 穴. LI4 carries 115 conditions, so the list
    collapses past a dozen rather than burying the rest of the card. */
+/* 病症卡自己有沒有把這個穴列出來。20 筆以上是整頁匯入的清單,病症卡只給筆數、不列名
+   (js/knowledge.js 的 DUMP_THRESHOLD,兩邊要同一個數字,scripts/test-point-condition-links.js 會對)。 */
+function conditionListsPoint(condition, code) {
+  const list = Array.isArray(condition && condition.acupoint_protocols) ? condition.acupoint_protocols : [];
+  if (!code || !list.length || list.length >= POINT_LINK_DUMP_THRESHOLD) return false;
+  // 「BL31,32,33,34」這種合寫:逗號後只有數字的,沿用前面的經絡代碼。
+  return list.some((p) => {
+    let prefix = "";
+    return String(typeof p === "string" ? p : (p && p.code) || "").toUpperCase().split(/[,、\s]+/).some((part) => {
+      const m = /^([A-Z-]*?)(\d+)$/.exec(part);
+      if (!m) return part === code;
+      if (m[1]) prefix = m[1];
+      return prefix + Number(m[2]) === code || part === code;
+    });
+  });
+}
+
 function pointLinkSection(point) {
   const K = globalThis.ACUTING_KNOWLEDGE || {};
   const condById = new Map((K.conditionCanon?.records || []).map((c) => [c.id, c]));
@@ -5375,9 +5397,21 @@ function pointLinkSection(point) {
     </div>`;
   };
 
-  const conds = (point.relatedConditions || []).map((id) => condById.get(id)).filter(Boolean);
-  const pats = (point.tcmPatternIds || []).map((id) => patById.get(id)).filter(Boolean);
+  /* 2026-12-24 修 bug:related_conditions 是從病症卡的穴位清單反推的,1,692 條裡只有 340 條病症卡自己還列著;
+     1,082 條來自 20 穴以上的整頁匯入(病症卡寫明不是處方、不列出),270 條來自已撤下的共用四穴樣板。
+     照印就等於把病症卡撤掉的內容從穴位卡放回來 —— 合谷、三陰交因此掛著妊娠劇吐、胎位不正。資料不動,只改顯示。 */
+  const allConds = (point.relatedConditions || []).map((id) => condById.get(id)).filter(Boolean);
+  const conds = allConds.filter((c) => conditionListsPoint(c, point.code));
+  const unlisted = allConds.length - conds.length;
+  const ungraded = conds.filter((c) => ["", "unassessed"].includes((c.acupoint_protocol_evidence || {}).protocol_status || "")).length;
+  /* 舊代號換成對到的正式證型再去重:127 個舊代號有 117 個跟同一穴的正式證型重複印兩次;
+     「氣血不和」「臟腑虛弱」是已判定不登記的匯入樣板,不印(2026-12-24 修 bug)。 */
+  const pats = [...new Set((point.tcmPatternIds || []).map((id) => {
+    const p = patById.get(id);
+    return p && !p.retired_as_import_artifact ? patById.get(p.canonical_id) || p : null;
+  }))].filter(Boolean);
 
+  const patName = (p) => (contentMode === "english" && p.name_en) || p.name_zh;
   const condChip = (c) => {
     const zh = c.name_zh || c.id;
     const en = c.name_en || c.icd10_en || "";
@@ -5424,10 +5458,15 @@ function pointLinkSection(point) {
   const condsSection = condGroupsHtml
     ? `<details class="point-links__auto-wrap">
         <summary>${contentMode === "english"
-          ? `All linked conditions <b>${conds.length}</b> — auto-derived from condition protocols, not ranked by importance`
-          : `全部關聯病症 <b>${conds.length}</b> —— 由病症處方自動連結，未分主次`}</summary>
+          ? `Condition cards that list this point <b>${conds.length}</b> — auto-linked, not a prescription${ungraded ? `; ${ungraded} not yet assessed for evidence` : ""}`
+          : `病症卡有列出本穴 <b>${conds.length}</b> 張 —— 自動連結，不是處方建議${ungraded ? `；其中 ${ungraded} 張還沒查證療效` : ""}`}</summary>
         <div class="point-links__category-wrap">${condGroupsHtml}</div>
       </details>`
+    : "";
+  const unlistedNote = unlisted
+    ? `<p class="k-meta">${contentMode === "english"
+        ? `${unlisted} more links come only from whole-page imports or a withdrawn shared template, with no condition-specific basis, so they are not listed.`
+        : `另有 ${unlisted} 張只來自整頁匯入的清單或已撤下的共用樣板，沒有針對該病的依據，所以不列出。`}</p>`
     : "";
 
   // Curated lead conditions: what this point is actually FOR, in board terms.
@@ -5460,8 +5499,9 @@ function pointLinkSection(point) {
     // canon marks which, so the chip says so rather than presenting them as
     // one flat vocabulary.
     block(contentMode === "english" ? "TCM patterns" : "相關中醫證候", pats, (p) =>
-      `<button type="button" class="point-link point-link--pat${p.kind === "方證" ? " is-formula-pattern" : ""}" data-search-term="${escapeAttribute(p.name_zh)}">${escapeHtml(p.name_zh)}${p.formula_zh ? `<span class="pl-formula">${escapeHtml(p.formula_zh)}</span>` : ""}</button>`),
-    condsSection
+      `<button type="button" class="point-link point-link--pat${p.kind === "方證" ? " is-formula-pattern" : ""}" data-search-term="${escapeAttribute(patName(p))}">${escapeHtml(patName(p))}${p.formula_zh && contentMode !== "english" ? `<span class="pl-formula">${escapeHtml(p.formula_zh)}</span>` : ""}</button>`),
+    condsSection,
+    unlistedNote
   ].join("");
   if (!html) return "";
   return `<section class="study-section point-links">
@@ -11951,13 +11991,13 @@ function renderCaseTimeline(notes) {
   const nodes = chrono.map((note) => {
     const v = OUTCOME_VERDICTS[note.outcomeVerdict];
     const tone = v ? v.tone : "none";
-    const label = note.visitNumber ? `#${note.visitNumber}` : (note.visitDate || "").slice(5);
+    const label = note.visitNumber ? `#${note.visitNumber}` : AcuTingCaseSearch.shortDate(note.visitDate, "-");
     const snippet = (note.outcomes || note.assessment || "").slice(0, 22);
     return `
       <button type="button" class="case-timeline-node" data-jump-soap="${escapeAttribute(note.id)}" title="${escapeAttribute([note.visitDate, v ? v.zh : ""].filter(Boolean).join(" · "))}">
         <span class="ctl-dot verdict-dot-${tone}"></span>
         <span class="ctl-label">${escapeHtml(label)}</span>
-        <small class="ctl-date">${escapeHtml((note.visitDate || "").slice(5))}</small>
+        <small class="ctl-date">${escapeHtml(AcuTingCaseSearch.shortDate(note.visitDate, "-"))}</small>
         ${snippet ? `<small class="ctl-snip">${escapeHtml(snippet)}</small>` : ""}
       </button>`;
   }).join("");
