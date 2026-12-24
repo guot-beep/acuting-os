@@ -1,3 +1,7 @@
+## 2026-12-23 — 考綱「nausea」連到症狀卡(Claude;Ting「把 nausea 也連到症狀卡」)
+
+- BIO Appendix A「Side effects secondary to cancer treatment」的舉例 nausea → `sym.nausea`(噁心)。舉例 84 → 85/110,條目 69/118 不變。同一條的 pain 仍未配對。卡片內容 0 筆變動。
+
 ## 2026-12-23 — 考綱「Dysuria」連到症狀卡(Claude;Ting「把 Dysuria 連到症狀卡」)
 
 - BIO Appendix A 的 Dysuria 與舉例 painful urination → `sym.dysuria`(尿痛)。條目 68 → 69/118,舉例 83 → 84/110。產生程式的別名可指到症狀卡,名稱比對範圍不變。
