@@ -25,5 +25,15 @@
       "bytes": 24677,
       "sha256": "332b8264dd14944fc009aeb01cdbeff35859fca325dda0ab93bbb1022cc61982"
     }
-  ]
+  ],
+  "phase2_consolidation_repair_20261223": {
+    "base_main_sha": "fa8b3248",
+    "aligned_from_claude_round6_lift": "data/staging/queue_lift_20261223/p17_batch2_thoracic_abdom_30.patch.json",
+    "superseded_lu1_removed": {
+      "main_patch": 0,
+      "urgent_patch": 1,
+      "total": 1
+    },
+    "pmid_12924840_wrong_author_count": 0
+  }
 }

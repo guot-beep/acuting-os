@@ -3,7 +3,7 @@
   "package_id": "package17",
   "batch": "batch2",
   "branch": "antigravity/p17-acupoints-high-risk-batch2-20261216",
-  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "base_main_sha": "fa8b3248",
   "scope": "P17 Batch 2: 30 high-risk thoracic/lumbar Back-Shu, outer Bladder line, and abdominal/pelvic acupoints (anatomical danger, bilingual CNT cautions, and named PubMed/CCAHM/WHO sources)",
   "items": [
     {
@@ -3148,13 +3148,15 @@
       "field": "cautions_en",
       "value": [
         "Subxiphoid location; oblique downward 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated.",
-        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "⚠️ Never needle deeply upward: risk of injuring the heart or liver.",
+        "AP Point Book (course text, PDF p. 333): \"Traditionally not recommended to moxa\"; CV channel handout (PDF p. 4): \"Moxibustion Applicable\".",
         "Needle strictly obliquely INFERIORLY along the superficial epigastric wall; NEVER needle perpendicularly or superiorly toward the heart/diaphragm; avoid in hepatomegaly, pregnancy, or thin habitus without superficial angle."
       ],
       "expect": [
-        "Subxiphoid location; oblique downward 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated."
+        "Subxiphoid location; oblique downward 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated.",
+        "AP Point Book (course text, PDF p. 333): \"Traditionally not recommended to moxa\"; CV channel handout (PDF p. 4): \"Moxibustion Applicable\"."
       ],
-      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -3190,13 +3192,15 @@
       "value": [
         "深部為肝與心，不可深刺。",
         "⚠️ 嚴禁向上深刺以免刺傷心臟或肝臟。",
-        "嚴格僅限向下沿淺層腹壁斜刺；絕對禁止直刺或向上朝心包橫膈方向進針，以免誤傷心臟與肝左葉。"
+        "課本 AP Point Book（PDF 第 333 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；CV 經絡講義（PDF 第 4 頁）寫可灸，原文「Moxibustion Applicable」。",
+        "嚴格僅限向下沿淺層腹壁斜刺；絕對禁止直刺或向上朝心包橫膈方向進針，以免誤傷心臟與肝左葉；肝腫大、懷孕，或體型瘦薄而無法淺角度進針者避用。"
       ],
       "expect": [
         "深部為肝與心，不可深刺。",
-        "⚠️ 嚴禁向上深刺以免刺傷心臟或肝臟。"
+        "⚠️ 嚴禁向上深刺以免刺傷心臟或肝臟。",
+        "課本 AP Point Book（PDF 第 333 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；CV 經絡講義（PDF 第 4 頁）寫可灸，原文「Moxibustion Applicable」。"
       ],
-      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -4791,5 +4795,9 @@
         }
       ]
     }
-  ]
+  ],
+  "created_at": "2026-12-21",
+  "lifted_by": "claude",
+  "lifted_at": "2026-12-23",
+  "lift_note": "從 Antigravity 分支轉成可審的版本;內容未核准。對齊 12/23 上線的灸法說明"
 }

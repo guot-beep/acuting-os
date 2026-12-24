@@ -3,7 +3,7 @@
   "package_id": "package17",
   "batch": "urgent_safety_queue",
   "branch": "antigravity/p17-acupoints-high-risk-batch2-20261216",
-  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "base_main_sha": "fa8b3248",
   "scope": "URGENT SAFETY PATCH QUEUE: 13 targeted corrections across 8 high-risk acupoints (GB21, ST12, LU1, LR14, CV14, LR13, GB25, BL23) fixing unsafe perpendicular lung/heart/liver/spleen/kidney needling text and factual meridian errors",
   "items": [
     {
@@ -178,47 +178,6 @@
           "id": "23317392",
           "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.urgent.LU1.needling",
-      "op": "correct",
-      "record_id": "LU1",
-      "field": "needling",
-      "expect": "直刺0.3～0.5寸，局部酸脹\n\n向外斜刺0.5-0.8寸，局部酸脹，針感可向前胸及上肢放散。不可向內側深刺，以免傷及肺臟。\n\n《素問·刺禁論》：刺膺中陷中肺，為喘逆仰息。\n\n《針灸大成》：針三分，留五呼，灸五壯。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。",
-      "value": "向外側斜刺或平刺 0.5～0.8 寸（遠離胸腔朝肩外側方向進針）；嚴禁垂直進針或向胸腔內側深刺以防氣胸。",
-      "reason": "Remove conflicting unsafe perpendicular lead-in (\"直刺0.3～0.5寸\") over the 1st intercostal space/upper lung lobe per CCAHM CNT 7th ed. & Peuker 2003.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
-          "url": "https://iris.who.int/handle/10665/353407"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
-          "url": "https://www.ccahm.org/"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
-        },
-        {
-          "type": "pubmed",
-          "id": "42714775",
-          "locator": "Kameda Y, et al. Gen Thorac Cardiovasc Surg. 2026 Sep 9 (14-case pneumothorax review)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/"
         }
       ]
     },
