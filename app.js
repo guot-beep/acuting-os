@@ -2386,7 +2386,10 @@ function loadClinicalCases() {
       return AcuTingClinicalStore.load().map(normalizeClinicalCase);
     } catch (e) {
       markBootIntegrityError(e.message);
-      alert("臨床儲存層完整性錯誤,已進入唯讀保護:\n" + e.message);
+      // 只是還沒輸入通行碼:輸入框已經在畫面上說明了,不再跳「完整性錯誤」(看起來像壞掉)。
+      // 訊息裡要含有那個框的整句話才算(store 會在外面包一層);其他任何讀取錯誤照樣跳。唯讀鎖上面已經上了,兩種都鎖。
+      const promptFor = window.AcuTingClinicalBackend && window.AcuTingClinicalBackend.passphrasePromptFor;
+      if (!promptFor || !e.message.includes(promptFor)) alert("臨床儲存層完整性錯誤,已進入唯讀保護:\n" + e.message);
       return [];
     }
   }
