@@ -62,7 +62,8 @@
     "drugs_label_level_sources_only": 161,
     "boilerplate_strings_dropped": 142,
     "drugs_with_unmapped_flags": 111,
-    "drugs_on_combination_label": 5
+    "drugs_on_combination_label": 5,
+    "english_is_template": 0
   },
   "return_to_antigravity": {
     "combination_label": [
@@ -175,680 +176,6 @@
         "id": "drug.evolocumab",
         "field": "drug_interactions_en",
         "claimed": "DRUG_INTERACTIONS"
-      }
-    ],
-    "english_is_template": [
-      {
-        "id": "drug.enalapril",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "高鉀草藥濃煎或低鈉高鉀代鹽具疊加高血鉀風險；避免高劑量甘草（升壓拮抗藥效）與麻黃（升壓與心律風險）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.enalapril",
-        "field": "acupuncture_note_en",
-        "zh": "留意起立頭暈並緩慢起身；若病人久咳不癒須辨識是否為藥物乾咳；若見臉唇舌腫脹喘鳴立即撥打 911 急救。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.ramipril",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免高劑量甘草（升壓）與麻黃；腎病者留意高鉀草藥濃煎與代鹽疊加高血鉀。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.ramipril",
-        "field": "acupuncture_note_en",
-        "zh": "姿勢轉換宜緩慢防姿勢性低血壓；臉唇舌腫脹或突發喘鳴立即撥打 911。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.candesartan",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免高劑量甘草與麻黃；慢性腎病病人避免高鉀代鹽與高鉀濃煎草藥。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.candesartan",
-        "field": "acupuncture_note_en",
-        "zh": "起針後緩慢坐起以防姿勢性低血壓；留意心衰病人體重水腫或呼吸困難變化。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.irbesartan",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免高劑量甘草（升壓）與麻黃；糖尿病腎病病人審慎避免高鉀補充劑與腎毒性草藥。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.irbesartan",
-        "field": "acupuncture_note_en",
-        "zh": "留意糖尿病神經病變合併姿勢性低血壓，起針後緩慢坐起並留意血糖狀態。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.olmesartan",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "若病人長期服奧美沙坦合併久瀉消瘦，切勿單當作脾腎陽虛開中藥止瀉，須即刻轉診內科評估停藥；並避甘草與麻黃。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.olmesartan",
-        "field": "acupuncture_note_en",
-        "zh": "高警訊臨床辨識：病人因慢性頑固水瀉消瘦求診針灸且正服奧美沙坦時，應高度懷疑藥物誘發類乳糜瀉腸病變並儘速轉診原處方醫師！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.telmisartan",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免甘草與麻黃；若同時服用毛地黃與替米沙坦須防中藥引起低血鉀誘發地高辛中毒。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.telmisartan",
-        "field": "acupuncture_note_en",
-        "zh": "起針緩慢起身防姿勢性低血壓；注意病人是否同時服用地高辛並篩查噁心視覺異常。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.bisoprolol",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免麻黃（拮抗降壓並誘發心律波動）與高劑量甘草；慎防大劑量烏頭類與心率藥物交互。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.bisoprolol",
-        "field": "acupuncture_note_en",
-        "zh": "進針前測靜息脈率（若 <50 次/分伴頭暈暈厥即轉診）；留意四肢冰冷常屬藥物效應而非純陽虛。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.torsemide",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁併用甘草（雙重疊加嚴重低血鉀與心律不整風險！）及刺激性瀉下藥（大黃、番瀉葉）；慎用大劑量利水藥疊加脫水。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.torsemide",
-        "field": "acupuncture_note_en",
-        "zh": "提醒病人避免過度脫水並留意姿勢性低血壓；新發耳鳴聽力下降、劇烈小腿抽筋心悸或大腳趾急性痛風須即回診驗電解質。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.bumetanide",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁併用甘草（嚴重疊加低血鉀與心律不整風險）及刺激性瀉下中藥；避免大劑量利水藥疊加脫水。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.bumetanide",
-        "field": "acupuncture_note_en",
-        "zh": "問診注意全身抽筋痠痛可能源於布美他尼與低血鉀／低血鎂；起針放慢以防姿勢性暈眩。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.amiloride",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁高鉀低鈉代鹽與高鉀濃煎草藥濃縮劑（疊加致命高血鉀）；避免甘草干擾電解質平衡。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.amiloride",
-        "field": "acupuncture_note_en",
-        "zh": "若病人出現突發廣泛肌無力、肢端麻木或心悸／心跳過緩，高度警覺嚴重高血鉀並立即轉急診！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.doxazosin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免麻黃（拮抗降壓）與過量鎮靜／擴血管補品疊加頭暈跌倒。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.doxazosin",
-        "field": "acupuncture_note_en",
-        "zh": "極高姿勢性頭暈風險：針刺結束起針後務必先坐床緣 1–2 分鐘確認無頭暈再緩慢站起，防診間暈厥跌倒！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.pravastatin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免併用紅麴（含天然洛伐他汀成分，疊加橫紋肌溶解與肝損風險）；避免併用已知肝毒性草藥（何首烏、雷公藤）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.pravastatin",
-        "field": "acupuncture_note_en",
-        "zh": "門診遇廣泛近端肌痛無力或茶色尿須與一般肌筋膜痛鑑別，立即轉診驗肌酸激酶與腎功能排除橫紋肌溶解！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.liraglutide",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "胃排空延緩易使苦寒濃煎湯劑加重噁心；併用降糖草藥且有併用胰島素或磺醯脲類時須防低血糖。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.liraglutide",
-        "field": "acupuncture_note_en",
-        "zh": "避開近期皮下注射點針刺；若因噁心求診針灸須先排除劇烈持續上腹痛放射至背部（急性胰臟炎立即急診！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.dulaglutide",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "苦寒濃煎中藥可能加重噁心腹脹；若併用胰島素／磺醯脲類與降糖草藥須密切追蹤血糖。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.dulaglutide",
-        "field": "acupuncture_note_en",
-        "zh": "避開皮下注射處進針；劇烈持續上腹痛放射至背部或反覆嘔吐少尿立即轉急診排除胰臟炎與急性腎損。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.citalopram",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁併用聖約翰草（明確人體臨床血清素症候群風險！）；避免甘草（低血鉀誘發西酞普蘭 QT 心律不整！）；審慎併用活血抗血小板草藥。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.citalopram",
-        "field": "acupuncture_note_en",
-        "zh": "留意輕度出血瘀青傾向；若見高燒、肌肉抽搐陣攣、大汗與躁動（血清素症候群）或暈厥心悸（QT 延長）立即撥打 911 急救！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.paroxetine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁併用聖約翰草（血清素症候群）；審慎併用活血抗血小板草藥與鎮靜草藥（疊加嗜睡跌倒）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.paroxetine",
-        "field": "acupuncture_note_en",
-        "zh": "絕不可建議病人自行驟停帕羅西汀（極易引發嚴重戒斷頭暈與電擊感！）；問診若病人服他莫昔芬且同服帕羅西汀須提醒儘速與腫瘤科／藥師核對！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.diazepam",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免疊加鎮靜草藥（卡瓦椒、纈草等）與酒精；避免聖約翰草（誘導代謝致戒斷發作風險）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.diazepam",
-        "field": "acupuncture_note_en",
-        "zh": "上下診療床嚴防跌倒；即使針灸改善焦慮或肌肉緊繃，絕不可建議病人驟停地西泮（須由處方醫師漸進減量防戒斷癲癇！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.oxcarbazepine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "若出現任何新發皮疹嚴禁以中藥清熱自行處理，須即刻急診排除 SJS／TEN；避免聖約翰草。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.oxcarbazepine",
-        "field": "acupuncture_note_en",
-        "zh": "三叉神經痛病人常用本藥：若病人突發頭痛噁心、神智遲鈍或走路不穩，須警覺藥物性嚴重低血鈉立即轉診抽血！見任何皮疹／口腔潰瘍立即急診。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.indomethacin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免疊加活血抗血小板草藥（丹參、當歸、紅花、銀杏——疊加出血風險）及含水楊酸外用／複方製品。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.indomethacin",
-        "field": "acupuncture_note_en",
-        "zh": "具顯著血小板抑制與胃出血風險：禁用放血與重刮痧，出針確實壓迫止血；若高齡病人突發前額頭痛或意識模糊須警覺本藥中樞副作用；黑便／吐血立即急診。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.baclofen",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免併用鎮靜草藥（卡瓦椒、纈草）及酒精以免加重昏沉跌倒。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.baclofen",
-        "field": "acupuncture_note_en",
-        "zh": "上下診療床防跌倒；絕對不可建議病人因針灸舒緩痙攣而自行停藥（驟停可致幻覺、癲癇與高燒急症！）；若見突發高燒躁動幻覺或急性意識不清（尤其腎病病人）立即撥打 911！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.tizanidine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免併用肝毒性草藥（何首烏、雷公藤）及鎮靜草藥（卡瓦椒、纈草）；避免突然大量飲茶或戒菸劇變（菸草影響 CYP1A2）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.tizanidine",
-        "field": "acupuncture_note_en",
-        "zh": "門診常見嚴重口乾、昏沉與起身頭暈：起針後務必先坐穩確認血壓意識再起身；若病人同時因泌尿道感染獲開環丙沙星（ciprofloxacin），立即提醒核對處方醫師／藥師（絕對禁忌！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.esomeprazole",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免聖約翰草（誘導代謝降效）；服中藥補鐵／礦物方時注意胃酸降低可能減少鐵吸收；若久服逾年應提醒追蹤 B12 與血鎂。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.esomeprazole",
-        "field": "acupuncture_note_en",
-        "zh": "若病人同時服氯吡格雷（Plavix）與 Nexium 須提醒向心臟科／藥師核對！若見吞嚥困難、黑便或體重減輕（紅旗）立即轉診腸胃鏡檢查。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.levalbuterol",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁併用麻黃（疊加擬交感心搏過速、高血壓與心律不整風險！）；避免過量咖啡因／辛弗林；高劑量甘草會加重低血鉀。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.levalbuterol",
-        "field": "acupuncture_note_en",
-        "zh": "病人務必隨身攜帶急救吸入器進診間！若出現說話不成句、呼吸輔助肌明顯收縮、嘴唇發紫或急救吸入無效（氣喘重積危象），立即撥打 911 急救，切勿單靠針灸處理急性缺氧！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.ipratropium",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "全身吸收極低，無顯著代謝交互作用；避免併用含莨菪鹼之強抗膽鹼草藥（洋金花）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.ipratropium",
-        "field": "acupuncture_note_en",
-        "zh": "提醒慢性阻塞性肺病（肺氣腫／肺大泡）病人於胸背部針刺具極高氣胸風險——嚴格禁止胸背直刺深刺，改以淺斜／平刺或安全遠端穴位！若見霧化後單眼劇痛視糊見光暈立即眼科急診。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.medroxyprogesterone",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "使用口服劑型時避免聖約翰草；若病人因無月經求診中醫「通經活血」，務必先問清楚是否正施打 Depo-Provera（藥物預期無月經，切勿誤當血瘀閉經猛攻破血！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.medroxyprogesterone",
-        "field": "acupuncture_note_en",
-        "zh": "問診關鍵：無月經或點狀出血常為 Depo-Provera 預期效應；留意高齡／長期用藥者骨鬆風險；單側腿腫痛或突發胸痛氣喘（VTE 警訊）立即撥打 911！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.anastrozole",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "乳癌荷爾蒙受體陽性病人應避免高劑量植物雌激素萃取補充劑（如濃縮大豆異黃酮、葛根素濃縮品、紅花苜蓿、升麻等——具潛在受體交互爭議，須先獲腫瘤科醫師明確同意！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.anastrozole",
-        "field": "acupuncture_note_en",
-        "zh": "腫瘤支持重點：（1）乳癌腋窩淋巴結清掃患側上肢嚴格遵守避針／防淋巴水腫原則；（2）雖關節痛常見於本藥，但若出現新發局限性夜間加劇骨痛或背痛伴神經症狀，必須先轉腫瘤科影像排除骨轉移！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.tamsulosin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免麻黃（擬交感收縮膀胱頸可誘發急性尿滯留！）及強抗膽鹼成分；審慎確認鋸棕櫚等保健品與症狀追蹤。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.tamsulosin",
-        "field": "acupuncture_note_en",
-        "zh": "起針緩慢起身防頭暈；中醫辨證遇「不射精／精少」須先排除坦索羅辛常見藥源性逆行射精；若突發完全解不出尿併下腹脹痛（急性尿滯留）立即轉急診導尿！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.liothyronine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁併用麻黃或海藻／昆布等高碘草藥（干擾甲狀腺軸並誘發心悸心律不整！）；含礦物中藥（龍骨、牡蠣）與制酸劑／鈣鐵須間隔至少 4 小時以免影響吸收。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.liothyronine",
-        "field": "acupuncture_note_en",
-        "zh": "進針前必量靜息脈率：若病人出現心悸、手抖、怕熱失眠或胸悶，切勿僅當心腎不交處理，須警覺 T3 過量或心房顫動並立即轉診驗甲狀腺功能與心電圖！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.risperidone",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免聖約翰草（誘導代謝降效）與麻黃；若女性病人因閉經／溢乳求診中醫，須先核對是否為利培酮引起之藥源性高泌乳素血症！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.risperidone",
-        "field": "acupuncture_note_en",
-        "zh": "若出現高燒、全身肌肉鉛管樣僵硬、大汗與意識混亂（NMS 急症）立即撥打 911！留意起針姿勢性暈眩。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.olanzapine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免鎮靜草藥與酒精；若病人正進行「戒菸針灸」，務必提醒告知精神科醫師追蹤奧氮平濃度（戒菸會使血中濃度明顯升高！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.olanzapine",
-        "field": "acupuncture_note_en",
-        "zh": "戒菸針灸核心提醒：戒菸將移除 CYP1A2 誘導使奧氮平血中濃度大幅上升，須同步通知處方醫師評估減量！見發燒僵直意識混亂（NMS）或皮疹發燒淋巴腫（DRESS）立即急診。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.aripiprazole",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免聖約翰草（誘導 CYP3A4 降低療效）與麻黃（加重焦躁靜坐不能）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.aripiprazole",
-        "field": "acupuncture_note_en",
-        "zh": "門診遇服用阿立哌唑且主訴「全身坐立難安、腳停不下來、失眠焦躁」病人，須辨識可能為藥物性靜坐不能（而非單純肝鬱／心火），建議回診精神科調整劑量！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.mirtazapine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免聖約翰草（血清素症候群與誘導代謝）及鎮靜草藥（卡瓦椒、纈草疊加晨間昏沉跌倒）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.mirtazapine",
-        "field": "acupuncture_note_en",
-        "zh": "病人服用米氮平若突發不明發燒、劇烈喉痛或口腔潰瘍，切勿單當外感風熱針灸，須立即轉診驗全血球計數排除藥物性顆粒球缺乏！上下床留意嗜睡防跌。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.buspirone",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免大量葡萄柚汁（FDA 仿單明確警示 CYP3A4 升高血中濃度！）及聖約翰草（血清素症候群與誘導代謝雙重風險）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.buspirone",
-        "field": "acupuncture_note_en",
-        "zh": "針刺直接風險低，與焦慮針灸相容度佳；提醒病人固定餐前或餐後服用，勿單當「臨時止恐慌藥」且轉藥期不可驟停既有苯二氮平。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.pramipexole",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免鎮靜草藥（加重突發睡眠）及含利血平／多巴胺耗竭成分；若病人服不寧腿藥後反而白天更難受，提醒回診評估「症狀強化反跳」，切勿自行停藥！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.pramipexole",
-        "field": "acupuncture_note_en",
-        "zh": "上下診療床防姿勢性低血壓與巴金森步態跌倒；留意若病人針灸後改善睡眠／腿部不適，切勿自行驟停普拉克索（防嚴重戒斷症候群 DAWS！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.memantine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "無已知重大肝酶草藥交互作用；留意避免大幅改變尿液酸鹼值之極端補充劑，並防高齡鎮靜疊加。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.memantine",
-        "field": "acupuncture_note_en",
-        "zh": "上下診療床注意失智長者安全與防跌；若突然意識混亂加劇或幻覺須排查泌尿道感染（鹼化尿液致美金剛蓄積）或腎功能惡化！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.cephalexin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免於療程中加用苦寒瀉下中藥加重腹瀉；無重大 CYP 交互作用。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.cephalexin",
-        "field": "acupuncture_note_en",
-        "zh": "嚴禁於急性蜂窩性組織炎紅腫熱痛區局部針刺或拔罐！若出現持續水瀉／血便發燒（困難梭狀芽孢桿菌）或廣泛蕁麻疹腫脹立即轉急診。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.ceftriaxone",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "接受注射型第三代頭孢菌素代表正值中重度急性感染期，應以主治醫療團隊治療為優先，避免未核對中藥加重腹瀉或干擾抗凝。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.ceftriaxone",
-        "field": "acupuncture_note_en",
-        "zh": "門診遇近期接受肌注／靜注頭孢曲松病人，先確認急性感染（如腎盂腎炎、肺炎、腦膜炎）是否已穩定控制；見發燒復燃、右上腹痛、茶色尿溶血或嚴重水瀉立即轉急診。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.clarithromycin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免甘草（低血鉀誘發克拉黴素 QT 心律不整！）、紅麴（疊加史達汀橫紋肌溶解風險！）及肝毒性草藥（何首烏）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.clarithromycin",
-        "field": "acupuncture_note_en",
-        "zh": "高警訊藥單核對：若門診病人剛開立克拉黴素且同時長期服用秋水仙素、辛伐他汀、阿哌沙班／華法林、氨氯地平或他克莫司，務必立即提醒聯絡醫師／藥師核查致命交互作用！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.levofloxacin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "含礦物陽離子中藥（石膏、龍骨、牡蠣、海螵蛸、自然銅）依多價陽離子螯合機轉須與左氧氟沙星間隔至少 2 小時以上！避免甘草（低血鉀誘發 QT 延長）與光敏草藥（白芷、補骨脂）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.levofloxacin",
-        "field": "acupuncture_note_en",
-        "zh": "骨傷科核心紅旗：若服用左氧氟沙星病人出現跟腱／肩部肌腱疼痛腫脹，嚴禁局部針刺、重按揉或牽拉運動，立即提醒停藥回診防肌腱完全斷裂！若見突發撕裂樣胸背痛（主動脈剝離）立即撥打 911！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.nitrofurantoin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "蠶豆症病人禁用蠶豆及黃連／小檗鹼等溶血誘因；避免併用肝毒性草藥（何首烏）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.nitrofurantoin",
-        "field": "acupuncture_note_en",
-        "zh": "臨床重要辨識：（1）病人服藥期間若出現「發燒＋側腰叩痛（CVA）」代表腎盂腎炎，呋喃妥因無法治療腎實質感染，須立即轉診換藥！（2）長期預防服藥者若新發乾咳喘促（肺纖維化）或雙腳麻刺（神經病變）須即回診停藥！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.clindamycin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "切勿開立苦寒瀉下中藥加重腸道菌叢失衡；若出現腹瀉切勿僅以中藥止瀉，須即刻驗困難梭狀芽孢桿菌毒素！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.clindamycin",
-        "field": "acupuncture_note_en",
-        "zh": "高警訊腹瀉紅旗：病人近 2 個月內曾服克林黴素（常見於牙科或皮膚膿瘍）後出現持續水瀉、腹絞痛、發燒或血便 -> 絕不可單純針灸止瀉或建議服非處方止瀉藥，須立即轉診醫療檢驗 C. diff！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.valacyclovir",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免併用腎毒性草藥（含馬兜鈴酸藥材）並維持充足水分；帶狀皰疹初期應優先配合抗病毒黃金 72 小時窗。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.valacyclovir",
-        "field": "acupuncture_note_en",
-        "zh": "帶狀皰疹門診必知：（1）未破水泡絕對不可直接針刺破皮（防繼發感染與病毒擴散）；（2）若鼻尖／額眼周出疹（眼分支帶狀皰疹）須當日急診眼科防失明！（3）若服藥高齡者突發幻覺或神智錯亂立即轉診驗腎功能排除神經毒性！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.oseltamivir",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "隨餐服用減少噁心；避免於高燒急性感染期以發汗峻劑致脫水；若病人有呼吸困難或胸痛須先就醫而非僅調養。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.oseltamivir",
-        "field": "acupuncture_note_en",
-        "zh": "急性流感傳染期應遵守感染管制隔離防護；若病人出現呼吸急促、血氧下降、胸痛、意識混亂或退燒後再度高燒，立即轉急診評估重症流感或繼發肺炎！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.terbinafine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "絕對禁止於口服特比萘芬 6–12 週療程期間併用任何已知肝毒性草藥（何首烏、雷公藤、黃藥子、白鮮皮——疊加嚴重肝衰竭風險！）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.terbinafine",
-        "field": "acupuncture_note_en",
-        "zh": "臨床重要篩查：若病人因食慾不振、極度倦怠、黃疸茶色尿、味覺喪失或莫名憂鬱求診中醫且正服口服灰指甲藥（Lamisil），須高度懷疑肝損傷或藥物不良反應並立即轉診停藥驗肝功能！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.hydroxychloroquine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "狼瘡病人避免宣稱「增強免疫力」之補益或免疫刺激草藥（如紫錐花、大劑量未評估免疫補品）及光敏草藥（白芷、補骨脂）；含礦物制酸中藥須與本藥錯開 4 小時；避免甘草（低血鉀誘發 QT 延長）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.hydroxychloroquine",
-        "field": "acupuncture_note_en",
-        "zh": "提醒紅斑性狼瘡病人絕不可自行停用羥氯喹（即使懷孕或症狀穩定）；若病人主訴新發閱讀困難、中心視野缺損、漸進近端肌無力或心悸暈厥，立即轉診眼科或風濕科！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.sulfasalazine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免併用肝毒性草藥（何首烏、雷公藤）與蠶豆症溶血誘因；若男性備孕病人來診中醫求子且正服柳氮磺吡啶，務必告知該藥為常見可逆性少精原因，應與風濕／腸胃科討論換藥！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.sulfasalazine",
-        "field": "acupuncture_note_en",
-        "zh": "生殖與安全雙提醒：（1）男科備孕問診必查是否服柳氮磺吡啶（可逆少精症）；（2）見發燒喉痛、不明瘀青、皮疹水泡或黃疸立即轉診驗血球與肝功能！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.etanercept",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "屬大分子融合蛋白，無 CYP 交互作用；切勿開立宣稱「強力增強免疫」之草藥抵銷自體免疫控制，且任何發燒感染徵象應優先回診風濕科暫停注射。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.etanercept",
-        "field": "acupuncture_note_en",
-        "zh": "嚴守潔針無菌技術（CNT），絕對避開近期皮下注射部位與紅腫關節進針，禁艾灸燙傷起泡與梅花針放血！若病人出現持續咳嗽盜汗體重減輕（結核警訊）、發燒寒顫或新發視力模糊肢體麻木（去髓鞘警訊）立即轉診！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.sildenafil",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁搭配來路不明「壯陽草藥膠囊」（FDA 歷年屢查出非法摻雜未標示西地那非／他達拉非致重複過量與硝酸鹽致命交互！）；避免葡萄柚汁（抑制 CYP3A4）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.sildenafil",
-        "field": "acupuncture_note_en",
-        "zh": "急診救命關鍵：若服用西地那非病人於診間突發胸痛撥打 911，務必明確告知救護人員「病人 24 小時內曾服西地那非」，以防急救誤給舌下硝化甘油致致命休克！突發視力或聽力喪失立即轉急診！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.tadalafil",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "嚴禁併用不明壯陽草藥膠囊（防非法摻西藥過量）；避免葡萄柚汁（抑制 CYP3A4）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.tadalafil",
-        "field": "acupuncture_note_en",
-        "zh": "門診兩大實用知識：（1）病人若因「突發下背痠痛與大腿肌痛」就診針灸，問診可排查是否前日剛服 Cialis（常見自限性 PDE11 副作用，48 小時內緩解！）；（2）診間胸痛送醫務必告知救護團隊「48 小時內曾服他達拉非」，嚴禁誤給硝化甘油！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.febuxostat",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免併用肝毒性草藥（何首烏、雷公藤）及麻黃（疊加心血管負擔）；痛風飲食調養須避免高嘌呤濃肉湯、內臟、啤酒與高果糖飲品。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.febuxostat",
-        "field": "acupuncture_note_en",
-        "zh": "急性紅腫痛風關節避開局部直刺；提醒病人剛開始吃降尿酸藥前幾個月反覆小發作屬常見溶解反應，切勿自行停藥！若見胸痛氣喘、單側無力或黃疸立即急診！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.evolocumab",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "無已知 CYP 中西藥交互作用；高心血管風險病人仍須避免麻黃與高劑量甘草，並持續配合地中海／得舒健康飲食。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.evolocumab",
-        "field": "acupuncture_note_en",
-        "zh": "針刺直接風險極低，僅須避開近期腹部／大腿／上臂皮下注射處進針；留意病人多屬高危動脈硬化族群（常併用阿斯匹靈或抗凝血藥，須同步核對出血風險）。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.canagliflozin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免大劑量利水滲濕藥於衰弱高齡病人疊加脫水；併用胰島素／磺醯脲類與降糖草藥須防低血糖。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.canagliflozin",
-        "field": "acupuncture_note_en",
-        "zh": "雙重核心紅旗：（1）嚴格檢查糖尿病足——絕不可於缺血、潰瘍、感覺減退足部施灸、照熱燈或遠端針刺，見新發足部傷口／發黑立即轉診！（2）見噁心嘔吐腹痛呼吸急促立即警覺正常血糖型 DKA 轉急診；見會陰紅腫劇痛發燒（佛尼爾氏壞疽）立即 911！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.linagliptin",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免聖約翰草（誘導 P-gp／CYP3A4 降效）；單用低血糖風險低但併用胰島素或磺醯脲類配降糖草藥仍須測血糖。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.linagliptin",
-        "field": "acupuncture_note_en",
-        "zh": "骨傷與皮膚科實用紅旗：若糖尿病病人突發「嚴重多關節劇痛」且正服 DPP-4 抑制劑（Tradjenta／Januvia），須辨識藥物誘發致殘性關節痛並提醒回診評估停藥；見皮膚緊繃大水泡（類天皰瘡）或劇烈上腹痛（胰臟炎）立即轉診！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.glimepiride",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "極高疊加低血糖警訊：合併降糖草藥（黃連／小檗鹼、人參、苦瓜、葫蘆巴）或針灸空腹來診易誘發低血糖！蠶豆症者禁蠶豆與黃連。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.glimepiride",
-        "field": "acupuncture_note_en",
-        "zh": "診間低血糖高風險藥物：進針前務必確認病人已按時進餐（空腹禁針！）；診間常備口服葡萄糖片，若見發抖冒冷汗糊塗立即測血糖處置，意識不清立即撥打 911！高齡病人尤須防低血糖跌倒。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.cetirizine",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "無重大 CYP 交互作用；若病人停用 Zyrtec 數日後突發全身無疹劇癢求診中醫「風疹／血虛生風」，務必辨識 FDA 2025 停藥反跳搔癢現象！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.cetirizine",
-        "field": "acupuncture_note_en",
-        "zh": "針刺安全風險低，與過敏性鼻炎針灸高度相容；留意門診遇長期服 Zyrtec 驟停後全身劇癢病人，應向其衛教藥物反跳搔癢並回診評估漸進減量。",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.budesonide",
-        "field": "herb_drug_interaction_note_en",
-        "zh": "避免大量葡萄柚汁（抑制 CYP3A4 增全身吸收）；避免麻黃；中醫舌診若見舌苔突呈白色凝乳狀可拭去斑塊，先排查是否為吸入類固醇未漱口引起之口腔鵝口瘡而非單純白厚膩苔！",
-        "zh_sources": null
-      },
-      {
-        "id": "drug.budesonide",
-        "field": "acupuncture_note_en",
-        "zh": "中醫舌診核心陷阱：吸入類固醇未確實漱口極易引起「口腔白色念珠菌（鵝口瘡）」，切勿誤判為寒濕白厚苔而開溫燥藥，須衛教吸後漱口並轉診抗黴菌漱口水治療！並嚴禁對肺氣腫／氣喘病人胸背深直刺。",
-        "zh_sources": null
       }
     ],
     "flags_outside_vocabulary": {
@@ -1399,6 +726,50 @@
         "never_needle_bp_dialysis_fistula_arm",
         "benzyl_alcohol_preg_infant_ci"
       ]
+    },
+    "redelivery_2026_12_24": {
+      "from": "35b3e82a:data/staging/package12/p12_atomic_8_rejected_drugs_repaired.patch.json",
+      "verdict": "7 張都不採用,舊的退件稿也維持不採用",
+      "checked_against": "DailyMed 標籤 XML(2026-12-24 下載)",
+      "common_zh": [
+        "只拿掉黑框欄位不夠:別的欄位還寫著「黑框」。",
+        "標籤沒有 §8.1／§8.2 編號就不能寫 FDA SPL §8.1／§8.2。非處方標籤只寫「懷孕或哺乳請先問醫療人員」。",
+        "清空欄位前先確認剩下的內容還有地方放。"
+      ],
+      "items": [
+        {
+          "id": "drug.hydrocodone",
+          "reason_zh": "最嚴重:為了拿掉乙醯胺酚,把 warnings 與 serious_adverse_effects 中英四欄整個清空。只能刪乙醯胺酚那幾句,其餘照 §5 寫回。黑框漏了「與酒精併用」與「膠囊要整顆吞」。適應症還寫著複方與短效用法,這份標籤只限重度持續疼痛、不可需要時才吃。"
+        },
+        {
+          "id": "drug.triamterene",
+          "reason_zh": "標籤沒有黑框,但 warnings 與 serious_adverse_effects 四欄仍寫「黑框」。高血鉀請照 WARNINGS 節寫。懷孕那段寫「§8.1」,標籤沒有這個編號。"
+        },
+        {
+          "id": "drug.loperamide",
+          "reason_zh": "標籤沒有黑框,四欄仍寫「黑框」。清空的禁忌要核對有沒有全部搬到警語;標籤另有「對 loperamide 起過疹或過敏者勿用」「腹瀉超過 2 天、腹脹就停用就醫」「發燒、黏液便、肝病、心律不整史先問醫師」沒寫進去。懷孕那段寫「§8.1」,這是非處方標籤,沒有。適應症的處方用量不在這份標籤。"
+        },
+        {
+          "id": "drug.senna",
+          "reason_zh": "標籤的停用條件沒寫進去:直腸出血、用了仍不解便要停用就醫;腹痛、噁心、嘔吐、排便習慣突然改變逾 2 週先問醫師。鴉片類便秘預防不在這份標籤,要另給出處。"
+        },
+        {
+          "id": "drug.loratadine",
+          "reason_zh": "「肝腎功能不全改隔日」與「CrCl <30」不在這份標籤,標籤只說先問醫師。要另給處方標籤出處。請勿使用那句已補對。"
+        },
+        {
+          "id": "drug.fexofenadine",
+          "reason_zh": "manifest 寫「標籤沒有請勿使用」是錯的:原文有「對本產品或任何成分過敏者勿用」,卡上漏了。果汁降 30–70%、制酸劑降 40% 等數字不在這份標籤,要另給出處。"
+        },
+        {
+          "id": "drug.indapamide",
+          "reason_zh": "換對單方標籤,禁忌也對。只剩懷孕、哺乳寫「§8.1／§8.2」:標籤沒有編號,而且原文說不知道是否進入母乳、必須用藥就停止哺乳,跟卡上「可能抑制乳汁」不同。"
+        },
+        {
+          "id": "drug.ethinyl_estradiol",
+          "reason_zh": "同意維持缺口,不硬掛複方標籤。"
+        }
+      ]
     }
   },
   "drug_target_changes": [
@@ -1772,6 +1143,139 @@
     "propylthiouracil 的 5'-去碘酶",
     "sotalol 的 beta 阻斷",
     "amitriptyline 的 H1/alpha-1/毒蕈鹼阻斷是否列為標的(或只算不良反應來源)",
-    "metronidazole、nitrofurantoin 的 DNA 是否要列為分子標的"
-  ]
+    "metronidazole、nitrofurantoin 的 DNA 是否要列為分子標的",
+    "ketorolac:引用的現行口服標籤寫哺乳「須謹慎」,卡片的黑框、禁忌、哺乳三處寫「哺乳禁用」。要照標籤改,還是保留較嚴的說法並另給出處?"
+  ],
+  "resolved_2026_12_24": {
+    "english_is_template": {
+      "drugs": 56,
+      "fields": 112,
+      "from": "antigravity/p12-b123-native-and-taxonomy-delta-20261221 @ 35b3e82a",
+      "note_zh": "112 條英文逐條對過中文,全部採用;中文改 1 條:anastrozole 的「升麻」改「黑升麻」(black cohosh 不是中藥升麻)。這兩個欄位是臨床整理,沒有逐句出處,field_sources 不寫。"
+    },
+    "taxonomy_typo": "drugtarget.gcsf_receptor 的重複字已改"
+  },
+  "label_section_check_2026_12_24": {
+    "method_zh": "153 張各自引用的 DailyMed 標籤全文下載後比對:寫到的章節號在不在、黑框與禁忌節在不在。",
+    "result_zh": "22 張寫了標籤沒有的章節號;其中 nebivolol 在標籤摘要裡有,不算錯。黑框 153 張都對得上。",
+    "number_or_wording_only": [
+      "drug.fenofibrate",
+      "drug.dicyclomine",
+      "drug.ramipril",
+      "drug.methimazole",
+      "drug.famotidine",
+      "drug.ketorolac"
+    ],
+    "rewritten_from_label": [
+      {
+        "id": "drug.bisoprolol",
+        "removed_or_needs_source": "「可通過胎盤」「生長遲滯」「乳汁含量極微」",
+        "before_en": "FDA SPL §8.1: Crosses placenta; maternal beta-blockers can cause fetal/neonatal bradycardia, hypotension, hypoglycemia, and IUGR — monitor neonate closely if used. Lactation (§8.2): Very small amounts in breast milk; monitor infant for bradycardia/lethargy.",
+        "before_zh": "懷孕期（§8.1）可通過胎盤致胎兒／新生兒心搏過緩、低血糖與生長遲滯，須監測新生兒。哺乳期（§8.2）乳汁含量極微，留意嬰兒心率與活動力。"
+      },
+      {
+        "id": "drug.tizanidine",
+        "removed_or_needs_source": null,
+        "before_en": "FDA SPL §8.1: No adequate human data; animal embryofetal toxicity and prolonged gestation -> weigh risk/benefit. Lactation (§8.2): Unknown human milk transfer; high lipid solubility suggests transfer — weigh risks.",
+        "before_zh": "懷孕期（§8.1）缺乏足夠人體資料且動物具胚胎毒性。哺乳期（§8.2）脂溶性高可能進入乳汁，須權衡風險。"
+      },
+      {
+        "id": "drug.ceftriaxone",
+        "removed_or_needs_source": "「觀察資料無重大致畸風險」「孕期首選」「哺乳相容」",
+        "before_en": "FDA SPL §8.1: Observational human data show no major birth-defect risk; preferred parenteral cephalosporin in pregnancy (e.g., pyelonephritis, gonorrhea). Lactation (§8.2): Low transfer in breast milk; compatible.",
+        "before_zh": "懷孕期（§8.1）未見重大致畸風險，為孕期腎盂腎炎或淋病常用一線注射抗生素。哺乳期（§8.2）少量分泌，可相容。"
+      },
+      {
+        "id": "drug.nitrofurantoin",
+        "removed_or_needs_source": "ACOG「第二孕期可用」",
+        "before_en": "FDA SPL §4 & §8.1: CONTRAINDICATED at term (38–42 weeks) and during labor/delivery (neonatal hemolytic anemia); ACOG notes avoid in 1st trimester if alternatives exist (2nd trimester acceptable when clinically needed). Lactation (§8.2): Avoid if nursing infant < 1 month or G6PD-deficient.",
+        "before_zh": "懷孕期（§4 與 §8.1）：足月（38–42 週）與分娩期絕對禁用（新生兒溶血！），孕第一期有替代時亦應避免。哺乳期（§8.2）：1 個月以下或蠶豆症嬰兒禁止哺乳暴露。"
+      },
+      {
+        "id": "drug.clindamycin",
+        "removed_or_needs_source": null,
+        "before_en": "FDA SPL §8.1: Systemic clindamycin observational studies in 2nd/3rd trimesters show no increased congenital malformation risk; used when beta-lactam allergy requires anaerobic/Gram-positive coverage. Lactation (§8.2): Excreted in human milk; monitor breastfed infant for diarrhea, thrush, or bloody stools.",
+        "before_zh": "懷孕期（§8.1）孕中晚期研究未見先天畸形增加。哺乳期（§8.2）分泌至乳汁，須密切留意嬰兒腹瀉、血便或鵝口瘡。"
+      },
+      {
+        "id": "drug.sulfasalazine",
+        "removed_or_needs_source": "「孕期相容」「每日葉酸 2 mg」(ACR／AGA)",
+        "before_en": "FDA SPL §8.1 + ACR/AGA Guidelines: Compatible during pregnancy for IBD/RA with MANDATORY high-dose folic acid supplementation (typically 2 mg/day) to offset folate antagonism and prevent neural tube defects. Lactation (§8.2): Low milk levels; avoid/use caution if infant is premature, jaundiced, < 1 month, or G6PD-deficient.",
+        "before_zh": "懷孕期（§8.1 與專科指引）可相容於發炎性腸病／關節炎控制，但「必須每日補充較高劑量葉酸（通常 2 mg）」以防神經管缺陷。哺乳期（§8.2）早產、黃疸、未滿月或蠶豆症嬰兒慎避。"
+      },
+      {
+        "id": "drug.glyburide",
+        "removed_or_needs_source": "「可通過胎盤」「巨嬰較胰島素多」(ADA)「少量入乳」",
+        "before_en": "FDA SPL §8.1 + ADA Standards of Care: Crosses placenta -> higher rates of neonatal hypoglycemia and macrosomia than insulin; insulin is preferred first-line pharmacotherapy in pregnancy! Lactation (§8.2): Minimal milk transfer; monitor nursing infant for hypoglycemia.",
+        "before_zh": "懷孕期（§8.1 與 ADA 指引）：可穿透胎盤並較胰島素易致新生兒低血糖與巨嬰，孕期首選藥物為胰島素！哺乳期（§8.2）須留意嬰兒低血糖徵象。"
+      },
+      {
+        "id": "drug.amphetamine",
+        "removed_or_needs_source": "「血管收縮」",
+        "before_en": "FDA SPL §8.1: Stimulants may cause vasoconstriction and increased risk of prematurity/low birth weight; monitor neonate for withdrawal irritability/feeding difficulty. Lactation (§8.2): Excreted in breast milk -> FDA label advises AGAINST breastfeeding while taking amphetamines!",
+        "before_zh": "懷孕期（§8.1）血管收縮具早產與低出生體重風險，新生兒須觀察戒斷徵象。哺乳期（§8.2）分泌入乳汁，FDA 仿單不建議哺乳使用！"
+      },
+      {
+        "id": "drug.minocycline",
+        "removed_or_needs_source": "「短期(<3 週)嬰兒吸收低」",
+        "before_en": "FDA SPL §8.1: Crosses placenta -> fetal bone growth inhibition and permanent tooth discoloration in 2nd/3rd trimesters -> AVOID in pregnancy! Lactation (§8.2): Short-term (<3 wks) generally low infant absorption due to milk calcium chelation, but prolonged acne courses NOT recommended during breastfeeding.",
+        "before_zh": "懷孕期（§8.1）可致胎兒骨骼抑制與永久牙齒染色，孕期避免！哺乳期（§8.2）長期痤瘡療程不建議哺乳使用。"
+      },
+      {
+        "id": "drug.fosfomycin",
+        "removed_or_needs_source": "「人體資料無致畸」「哺乳相容」(ACOG)",
+        "before_en": "FDA SPL §8.1 + ACOG: Human pregnancy data show NO increased congenital anomalies -> widely accepted single-dose option for uncomplicated lower UTI / asymptomatic bacteriuria in pregnancy! Lactation (§8.2): Low transfer into human milk; generally compatible.",
+        "before_zh": "懷孕期（§8.1 與 ACOG）：人體資料未見致畸風險，為孕期單純下泌尿道感染可選單劑用藥。哺乳期（§8.2）少量分泌，一般相容。"
+      },
+      {
+        "id": "drug.acyclovir",
+        "removed_or_needs_source": "「孕期標準一線」「36 週起抑制治療」(ACOG)「哺乳相容」",
+        "before_en": "FDA SPL §8.1 + ACOG: Extensive pregnancy registry data demonstrate NO increased risk of congenital malformations -> standard safe first-line antiviral in pregnancy (critical for HSV suppression from 36 weeks to prevent neonatal herpes!). Lactation (§8.2): Low transfer; compatible.",
+        "before_zh": "懷孕期（§8.1 與 ACOG）：大型懷孕登錄資料未見致畸風險，為孕期治療與 36 週後抑發預防新生兒皰疹之安全標準藥！哺乳期（§8.2）安全相容。"
+      },
+      {
+        "id": "drug.lactulose",
+        "removed_or_needs_source": "「孕期、哺乳一般安全」",
+        "before_en": "FDA SPL §8.1: Minimal systemic absorption; generally considered safe in pregnancy when needed. Lactation (§8.2): Minimal absorption; compatible.",
+        "before_zh": "懷孕期（§8.1）與哺乳期（§8.2）幾乎不被全身吸收，一般安全相容。"
+      },
+      {
+        "id": "drug.polyethylene_glycol",
+        "removed_or_needs_source": "「孕期首選」(AGA)「哺乳相容」",
+        "before_en": "FDA SPL §8.1 + AGA: Minimal systemic absorption -> considered a PREFERRED first-line safe osmotic laxative in pregnancy when fiber/hydration are insufficient! Lactation (§8.2): Virtually no systemic absorption -> compatible.",
+        "before_zh": "懷孕期（§8.1 與 AGA 指引）：幾乎不被吸收，於高纖飲水不足時為孕期首選安全滲透型軟便藥！哺乳期（§8.2）安全相容。"
+      },
+      {
+        "id": "drug.penicillin_v",
+        "removed_or_needs_source": "「孕期一線安全」「哺乳相容」",
+        "before_en": "FDA SPL §8.1: Extensive human pregnancy experience shows NO increased risk of congenital malformations -> first-line safe antibiotic in pregnancy! Lactation (§8.2): Minimal milk transfer; compatible (watch infant for mild loose stools/thrush).",
+        "before_zh": "懷孕期（§8.1）大量人體實證未見致畸風險，屬孕期一線安全抗生素！哺乳期（§8.2）安全相容，留意嬰兒輕度軟便或鵝口瘡。"
+      },
+      {
+        "id": "drug.levonorgestrel",
+        "removed_or_needs_source": "「哺乳相容」(CDC)「誤服未見致畸」",
+        "before_en": "FDA SPL §8.1: IUD contraindicated in pregnancy (remove promptly if strings visible to prevent septic miscarriage/preterm birth); oral EC is ineffective once implanted and shows no teratogenic signal if taken inadvertently. Lactation (§8.2): Progestin-only methods (IUD & EC) are CDC-SAFE compatible during breastfeeding!",
+        "before_zh": "懷孕期（§8.1）IUD 禁用（若意外懷孕須由婦產科盡速處理）；事後藥已著床無效且未見致畸。哺乳期（§8.2）純黃體素（IUD 與事後藥）屬 CDC 認證哺乳安全相容方法！"
+      }
+    ],
+    "rule_zh": "比標籤寬鬆、又沒有出處的說法拿掉(要放回去得先有指引出處);比標籤嚴格的說法先留著。",
+    "label_covers_other_product": [
+      {
+        "id": "drug.levonorgestrel",
+        "note_zh": "引用的是非處方事後藥標籤,卡片的適應症與禁忌多半在講子宮內避孕器。要加避孕器標籤,或拆成兩段。"
+      },
+      {
+        "id": "drug.famotidine",
+        "note_zh": "引用的是非處方標籤,卡片寫的是處方適應症(GERD、潰瘍、ZES)與 tizanidine 交互作用。改引處方標籤。"
+      },
+      {
+        "id": "drug.polyethylene_glycol",
+        "note_zh": "禁忌寫腸阻塞,非處方標籤沒有禁忌節;標籤的「腎臟病者勿用,除非醫師監督」沒寫進去。"
+      },
+      {
+        "id": "drug.bisacodyl",
+        "note_zh": "禁忌寫腸阻塞、急腹症,非處方標籤沒有禁忌節;出處要另給。"
+      }
+    ]
+  }
 }
