@@ -1,0 +1,473 @@
+{
+  "package_id": "package21_clinical_safety_evidence_b2",
+  "dispatch_ref": "SOL Master Dispatch P21-A Continuation (closing remaining unverified red flags, 4/4 Droracle.ai, and eab90fc8 rf.* registry backlog)",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "3c58a110",
+  "created_at": "2026-12-23",
+  "cumulative_p21a_progress": {
+    "initial_flagged_unverified_conditions": 111,
+    "verified_in_p21_batch1_of_111": 32,
+    "verified_in_p21_batch4_to_6_of_111": 67,
+    "cumulative_verified_of_111": 99,
+    "honest_remaining_needing_manual_guideline_lookup": 12,
+    "droracle_ai_contaminated_total": 4,
+    "droracle_ai_replaced_cumulative": "4/4 (acute_ischemic_stroke, pleural_effusion, sibo in Batch 1; rectal_prolapse ASCRS 2026 CPG PMID 43001538 in Batch 4)",
+    "urgency_downgrades": 0
+  },
+  "registry_rf_not_found_audit": {
+    "total_not_found_in_registry": 40,
+    "bucket_no_official_source_27": 27,
+    "bucket_registry_vs_card_mismatch_13": 13,
+    "staged_in_batch7_with_verbatim_statpearls_quote": 28,
+    "remaining_needing_manual_guideline_quote": 12,
+    "note": "Batch 7 fills evidence[] only and does NOT modify provenance_status; SOL should verify whether each StatPearls overview supports the specific legacy trigger sentence before Claude transitions provenance_status.",
+    "audit_table": [
+      {
+        "rf_id": "rf.endometriosis.legacy01",
+        "entity_id": "cond.endometriosis",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Acute severe pelvic pain — rule out ruptured or torsed endometrioma",
+        "candidate_pmid": "33620854",
+        "candidate_title": "Endometriosis",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.endometriosis.legacy02",
+        "entity_id": "cond.endometriosis",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Cyclical bowel or bladder bleeding suggests deep infiltrating disease — refer for specialist assessment",
+        "candidate_pmid": "33620854",
+        "candidate_title": "Endometriosis",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.uterine_fibroids.legacy03",
+        "entity_id": "cond.uterine_fibroids",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Rapid growth or growth after menopause — rule out malignancy (uterine sarcoma)",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.pms.legacy03",
+        "entity_id": "cond.pms",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Rapid worsening affecting safety or function",
+        "candidate_pmid": "32809533",
+        "candidate_title": "Premenstrual Syndrome (Archived)",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.female_infertility.legacy03",
+        "entity_id": "cond.female_infertility",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Known tubal disease, severe endometriosis, or azoospermia needs specialist care",
+        "candidate_pmid": "32310493",
+        "candidate_title": "Female Infertility",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.male_infertility.legacy01",
+        "entity_id": "cond.male_infertility",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Azoospermia or severe abnormalities — refer to urology/reproductive medicine and genetic evaluation",
+        "candidate_pmid": "32965929",
+        "candidate_title": "Male Infertility",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.diminished_ovarian_reserve.legacy02",
+        "entity_id": "cond.diminished_ovarian_reserve",
+        "bucket": "no_official_source_27",
+        "trigger_en": "If pregnancy is desired, refer to reproductive medicine early given time-sensitivity",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.diminished_ovarian_reserve.legacy03",
+        "entity_id": "cond.diminished_ovarian_reserve",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Menopausal symptoms affecting quality of life",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.recurrent_pregnancy_loss.legacy04",
+        "entity_id": "cond.recurrent_pregnancy_loss",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Confirmed antiphospholipid syndrome or thrombosis history needs co-managed specialist care",
+        "candidate_pmid": "32119347",
+        "candidate_title": "Recurrent Pregnancy Loss",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.breech_presentation.legacy04",
+        "entity_id": "cond.breech_presentation",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Any external cephalic version must be performed by an obstetrician under monitoring",
+        "candidate_pmid": "28846227",
+        "candidate_title": "Breech Presentation",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.thin_endometrium.legacy02",
+        "entity_id": "cond.thin_endometrium",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Recurrent implantation failure — refer to reproductive medicine",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.pmdd.legacy03",
+        "entity_id": "cond.pmdd",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Rapid worsening affecting safety",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.secondary_dysmenorrhea.legacy04",
+        "entity_id": "cond.secondary_dysmenorrhea",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Deep dyspareunia with cyclical bowel/bladder symptoms suggests deep infiltrating endometriosis",
+        "candidate_pmid": "32809669",
+        "candidate_title": "Dysmenorrhea",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.acute_lumbar_sprain.legacy03",
+        "entity_id": "cond.acute_lumbar_sprain",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Severe pain unable to bear weight after trauma → rule out fracture",
+        "candidate_pmid": "30844200",
+        "candidate_title": "Low Back Pain: Evaluation and Management",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.cervical_spondylosis.legacy01",
+        "entity_id": "cond.cervical_spondylosis",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Unsteady gait, clumsy hands, positive Hoffmann/Babinski → cervical myelopathy, image and refer",
+        "candidate_pmid": "31855384",
+        "candidate_title": "Cervical Spondylosis",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.whiplash.legacy01",
+        "entity_id": "cond.whiplash",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Midline bony tenderness, numbness/weakness, altered consciousness (positive Canadian C-spine rule) → image to exclude fracture/dislocation",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.whiplash.legacy02",
+        "entity_id": "cond.whiplash",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Progressive neurological symptoms → neurosurgical assessment",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.whiplash.legacy03",
+        "entity_id": "cond.whiplash",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Severe headache or swallowing/voice change → rule out vascular injury",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.frozen_shoulder.legacy02",
+        "entity_id": "cond.frozen_shoulder",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Night pain with weight loss or fever → rule out infection or tumour",
+        "candidate_pmid": "30422550",
+        "candidate_title": "Adhesive Capsulitis (Frozen Shoulder)",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.lateral_epicondylitis.legacy02",
+        "entity_id": "cond.lateral_epicondylitis",
+        "bucket": "no_official_source_27",
+        "trigger_en": "With hand numbness or weakness → rule out radial (posterior interosseous) nerve entrapment",
+        "candidate_pmid": "28613744",
+        "candidate_title": "Lateral Epicondylitis (Tennis Elbow)",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.lateral_epicondylitis.legacy03",
+        "entity_id": "cond.lateral_epicondylitis",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+        "candidate_pmid": "28613744",
+        "candidate_title": "Lateral Epicondylitis (Tennis Elbow)",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.medial_epicondylitis.legacy03",
+        "entity_id": "cond.medial_epicondylitis",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+        "candidate_pmid": "30085542",
+        "candidate_title": "Medial Epicondylitis (Golfer's Elbow)",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.carpal_tunnel.legacy03",
+        "entity_id": "cond.carpal_tunnel",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Acute swelling and numbness after trauma → rule out acute carpal tunnel syndrome (emergency)",
+        "candidate_pmid": "32965906",
+        "candidate_title": "Electrodiagnostic Evaluation of Carpal Tunnel Syndrome",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.de_quervain.legacy02",
+        "entity_id": "cond.de_quervain",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "With numbness → rule out superficial radial nerve irritation",
+        "candidate_pmid": "28723034",
+        "candidate_title": "De Quervain Tenosynovitis",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.de_quervain.legacy03",
+        "entity_id": "cond.de_quervain",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Severe pain after trauma → rule out radial styloid fracture",
+        "candidate_pmid": "28723034",
+        "candidate_title": "De Quervain Tenosynovitis",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.trigger_finger.legacy02",
+        "entity_id": "cond.trigger_finger",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Locking after trauma → rule out tendon rupture or foreign body",
+        "candidate_pmid": "29083657",
+        "candidate_title": "Trigger Finger",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.meniscus_injury.legacy01",
+        "entity_id": "cond.meniscus_injury",
+        "bucket": "no_official_source_27",
+        "trigger_en": "True locking with inability to extend → bucket-handle tear, refer for assessment",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.meniscus_injury.legacy02",
+        "entity_id": "cond.meniscus_injury",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Large haemarthrosis (swelling within hours) after trauma → rule out ligament rupture or osteochondral fracture",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.ankle_sprain.legacy01",
+        "entity_id": "cond.ankle_sprain",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Unable to take four steps and bony tenderness (positive Ottawa ankle rules) → X-ray to exclude fracture",
+        "candidate_pmid": "29083595",
+        "candidate_title": "Acute Ankle Sprain",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.ankle_sprain.legacy03",
+        "entity_id": "cond.ankle_sprain",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Proximal fibular tenderness → rule out Maisonneuve fracture",
+        "candidate_pmid": "29083595",
+        "candidate_title": "Acute Ankle Sprain",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.plantar_fasciitis.legacy01",
+        "entity_id": "cond.plantar_fasciitis",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Night or rest pain, or inability to bear weight after trauma → rule out calcaneal stress fracture",
+        "candidate_pmid": "28613727",
+        "candidate_title": "Plantar Fasciitis",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.achilles_tendinopathy.legacy01",
+        "entity_id": "cond.achilles_tendinopathy",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Sudden 'kicked in the heel' sensation, inability to push off, positive Thompson test → Achilles rupture, refer",
+        "candidate_pmid": "30844176",
+        "candidate_title": "Achilles Tendinopathy",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.hip_osteoarthritis.legacy01",
+        "entity_id": "cond.hip_osteoarthritis",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Rest or night pain with weight loss → rule out tumour or infection",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.piriformis_syndrome.legacy03",
+        "entity_id": "cond.piriformis_syndrome",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Night pain, weight loss → rule out pelvic tumour",
+        "candidate_pmid": "28846222",
+        "candidate_title": "Piriformis Syndrome",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.fibromyalgia.legacy03",
+        "entity_id": "cond.fibromyalgia",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Fixed focal pain rather than widespread → reconsider a structural cause",
+        "candidate_pmid": "31082018",
+        "candidate_title": "Fibromyalgia",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.myofascial_pain.legacy02",
+        "entity_id": "cond.myofascial_pain",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Fever, weight loss → rule out infection or tumour",
+        "candidate_pmid": "29763057",
+        "candidate_title": "Myofascial Pain Syndrome",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.myofascial_pain.legacy03",
+        "entity_id": "cond.myofascial_pain",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "Progressive neurological symptoms → rule out radiculopathy or myelopathy",
+        "candidate_pmid": "29763057",
+        "candidate_title": "Myofascial Pain Syndrome",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.tmd.legacy03",
+        "entity_id": "cond.tmd",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
+        "candidate_pmid": null,
+        "candidate_title": null,
+        "status": "remaining_needs_primary_monograph"
+      },
+      {
+        "rf_id": "rf.migraine.legacy04",
+        "entity_id": "cond.migraine",
+        "bucket": "no_official_source_27",
+        "trigger_en": "Aura lasting over an hour or always the same side → needs further assessment",
+        "candidate_pmid": "32809622",
+        "candidate_title": "Migraine Headache",
+        "status": "staged_in_batch7"
+      },
+      {
+        "rf_id": "rf.cluster_headache.legacy01",
+        "entity_id": "cond.cluster_headache",
+        "bucket": "registry_vs_card_mismatch_13",
+        "trigger_en": "First-ever attack or change in pattern → image to exclude a secondary cause (e.g. cavernous sinus lesion)",
+        "candidate_pmid": "31334961",
+        "candidate_title": "Cluster Headache",
+        "status": "staged_in_batch7"
+      }
+    ]
+  },
+  "honest_remaining_12_conditions": [
+    {
+      "id": "cond.colonic_polyp",
+      "name_en": "Colonic Polyp",
+      "category": "gi"
+    },
+    {
+      "id": "cond.social_anxiety_disorder",
+      "name_en": "Social Anxiety Disorder",
+      "category": "psych_sleep"
+    },
+    {
+      "id": "cond.nightmare_disorder",
+      "name_en": "Nightmare Disorder",
+      "category": "psych_sleep"
+    },
+    {
+      "id": "cond.hyperventilation_syndrome",
+      "name_en": "Hyperventilation Syndrome",
+      "category": "respiratory"
+    },
+    {
+      "id": "cond.folliculitis",
+      "name_en": "Folliculitis",
+      "category": "derm"
+    },
+    {
+      "id": "cond.xerosis",
+      "name_en": "Xerosis (Dry Skin)",
+      "category": "derm"
+    },
+    {
+      "id": "cond.stasis_dermatitis",
+      "name_en": "Stasis Dermatitis",
+      "category": "derm"
+    },
+    {
+      "id": "cond.stress_urinary_incontinence",
+      "name_en": "Stress Urinary Incontinence",
+      "category": "uro_renal"
+    },
+    {
+      "id": "cond.ocular_hypertension",
+      "name_en": "Ocular Hypertension",
+      "category": "ent_eye"
+    },
+    {
+      "id": "cond.taste_disorder",
+      "name_en": "Taste Disorder",
+      "category": "ent_eye"
+    },
+    {
+      "id": "cond.vocal_cord_nodules",
+      "name_en": "Vocal Cord Nodules",
+      "category": "ent_eye"
+    },
+    {
+      "id": "cond.deviated_nasal_septum",
+      "name_en": "Deviated Nasal Septum",
+      "category": "ent_eye"
+    }
+  ],
+  "deliverables": [
+    {
+      "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
+      "records": 22,
+      "items": 44
+    },
+    {
+      "file": "data/staging/package21_batch2/batch5_red_flags_cardio_msk_uro_endo.patch.json",
+      "records": 21,
+      "items": 42
+    },
+    {
+      "file": "data/staging/package21_batch2/batch6_red_flags_derm_ent_psych.patch.json",
+      "records": 25,
+      "items": 50
+    },
+    {
+      "file": "data/staging/package21_batch2/batch7_registry_unsourced_red_flags.patch.json",
+      "records": 28,
+      "items": 28
+    }
+  ]
+}

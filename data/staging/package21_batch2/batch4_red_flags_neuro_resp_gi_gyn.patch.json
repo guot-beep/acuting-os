@@ -1,0 +1,916 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_clinical_safety_evidence_b2",
+  "batch": "batch4_neuro_resp_gi_gyn",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "3c58a110",
+  "scope": "P21-A Batch 4: 22 conditions (Neuro, Resp, GI incl. cond.rectal_prolapse ASCRS 2026 CPG replacing 4th/4 Droracle.ai, OB/GYN) — 0 urgency downgrades.",
+  "items": [
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.intracerebral_hemorrhage.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.intracerebral_hemorrhage",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI StatPearls: Intracerebral Hemorrhagic Stroke (NBK553103, retrieved 2026-08)",
+        "established biomedical knowledge (anticoagulant-associated ICH as an emergency reversal indication) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Intracerebral Hemorrhagic Stroke (NBK553103, retrieved 2026-08)",
+        "StatPearls — Intracerebral Hemorrhagic Stroke (2026) (PMID 31971743)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31971743 (StatPearls — Intracerebral Hemorrhagic Stroke (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31971743",
+          "locator": "StatPearls — Intracerebral Hemorrhagic Stroke (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.intracerebral_hemorrhage.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.intracerebral_hemorrhage",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI StatPearls: Intracerebral Hemorrhagic Stroke (NBK553103, retrieved 2026-08)",
+        "established biomedical knowledge (anticoagulant-associated ICH as an emergency reversal indication) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Intracerebral Hemorrhagic Stroke (NBK553103, retrieved 2026-08)",
+        "StatPearls — Intracerebral Hemorrhagic Stroke (2026) (PMID 31971743)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31971743 (StatPearls — Intracerebral Hemorrhagic Stroke (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31971743",
+          "locator": "StatPearls — Intracerebral Hemorrhagic Stroke (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.alzheimer_disease.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.alzheimer_disease",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (delirium vs. dementia distinction; acute confusion/fever/focal deficit as emergency triggers) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Alzheimer Disease (2026) (PMID 29763097)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763097 (StatPearls — Alzheimer Disease (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763097",
+          "locator": "StatPearls — Alzheimer Disease (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.alzheimer_disease.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.alzheimer_disease",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (delirium vs. dementia distinction; acute confusion/fever/focal deficit as emergency triggers) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Alzheimer Disease (2026) (PMID 29763097)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763097 (StatPearls — Alzheimer Disease (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763097",
+          "locator": "StatPearls — Alzheimer Disease (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.huntington_disease.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.huntington_disease",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (elevated suicide risk and dysphagia/aspiration as recognized HD complications) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Huntington Disease (2025) (PMID 32644592)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644592 (StatPearls — Huntington Disease (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644592",
+          "locator": "StatPearls — Huntington Disease (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.huntington_disease.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.huntington_disease",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (elevated suicide risk and dysphagia/aspiration as recognized HD complications) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Huntington Disease (2025) (PMID 32644592)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644592 (StatPearls — Huntington Disease (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644592",
+          "locator": "StatPearls — Huntington Disease (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.crps.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.crps",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (vascular/compartment syndrome and infection as CRPS mimics requiring emergency exclusion) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Complex Regional Pain Syndrome (2025) (PMID 28613470)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28613470 (StatPearls — Complex Regional Pain Syndrome (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613470",
+          "locator": "StatPearls — Complex Regional Pain Syndrome (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.crps.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.crps",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (vascular/compartment syndrome and infection as CRPS mimics requiring emergency exclusion) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Complex Regional Pain Syndrome (2025) (PMID 28613470)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28613470 (StatPearls — Complex Regional Pain Syndrome (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613470",
+          "locator": "StatPearls — Complex Regional Pain Syndrome (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.medication_overuse_headache.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.medication_overuse_headache",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Medication-Overuse Headache (2026) (PMID 30844177)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30844177 (StatPearls — Medication-Overuse Headache (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30844177",
+          "locator": "StatPearls — Medication-Overuse Headache (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.medication_overuse_headache.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.medication_overuse_headache",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Medication-Overuse Headache (2026) (PMID 30844177)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30844177 (StatPearls — Medication-Overuse Headache (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30844177",
+          "locator": "StatPearls — Medication-Overuse Headache (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.occipital_neuralgia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.occipital_neuralgia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Occipital Neuralgia (2023) (PMID 30855865)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30855865 (StatPearls — Occipital Neuralgia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30855865",
+          "locator": "StatPearls — Occipital Neuralgia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.occipital_neuralgia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.occipital_neuralgia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Occipital Neuralgia (2023) (PMID 30855865)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30855865 (StatPearls — Occipital Neuralgia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30855865",
+          "locator": "StatPearls — Occipital Neuralgia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.dystonia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.dystonia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI StatPearls: Dystonic Reactions (NBK531466, retrieved 2026-08)",
+        "Wikipedia summary of Status dystonicus, cross-checked against established biomedical knowledge — flag for Ting to source-check with a primary neurology reference"
+      ],
+      "value": [
+        "NCBI StatPearls: Dystonic Reactions (NBK531466, retrieved 2026-08)",
+        "StatPearls — Dystonia (2023) (PMID 28846290)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28846290 (StatPearls — Dystonia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846290",
+          "locator": "StatPearls — Dystonia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.dystonia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.dystonia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI StatPearls: Dystonic Reactions (NBK531466, retrieved 2026-08)",
+        "Wikipedia summary of Status dystonicus, cross-checked against established biomedical knowledge — flag for Ting to source-check with a primary neurology reference"
+      ],
+      "value": [
+        "NCBI StatPearls: Dystonic Reactions (NBK531466, retrieved 2026-08)",
+        "StatPearls — Dystonia (2023) (PMID 28846290)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28846290 (StatPearls — Dystonia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846290",
+          "locator": "StatPearls — Dystonia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.hemifacial_spasm.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hemifacial_spasm",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (asymmetric/bilateral presentation and additional cranial nerve deficits as red flags for secondary HFS) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hemifacial Spasm (2024) (PMID 30252364)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30252364 (StatPearls — Hemifacial Spasm (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30252364",
+          "locator": "StatPearls — Hemifacial Spasm (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.hemifacial_spasm.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hemifacial_spasm",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (asymmetric/bilateral presentation and additional cranial nerve deficits as red flags for secondary HFS) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hemifacial Spasm (2024) (PMID 30252364)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30252364 (StatPearls — Hemifacial Spasm (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30252364",
+          "locator": "StatPearls — Hemifacial Spasm (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.cubital_tunnel_syndrome.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.cubital_tunnel_syndrome",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (progressive motor loss as surgical urgency marker; compartment syndrome as a post-traumatic mimic) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Cubital Tunnel Syndrome (2023) (PMID 30855847)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30855847 (StatPearls — Cubital Tunnel Syndrome (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30855847",
+          "locator": "StatPearls — Cubital Tunnel Syndrome (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.cubital_tunnel_syndrome.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.cubital_tunnel_syndrome",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (progressive motor loss as surgical urgency marker; compartment syndrome as a post-traumatic mimic) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Cubital Tunnel Syndrome (2023) (PMID 30855847)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30855847 (StatPearls — Cubital Tunnel Syndrome (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30855847",
+          "locator": "StatPearls — Cubital Tunnel Syndrome (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.peroneal_nerve_entrapment.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.peroneal_nerve_entrapment",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Common Peroneal Nerve Anatomy & Entrapment (2022) (PMID 30422563)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30422563 (StatPearls — Common Peroneal Nerve Anatomy & Entrapment (2022)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30422563",
+          "locator": "StatPearls — Common Peroneal Nerve Anatomy & Entrapment (2022)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.peroneal_nerve_entrapment.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.peroneal_nerve_entrapment",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Common Peroneal Nerve Anatomy & Entrapment (2022) (PMID 30422563)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30422563 (StatPearls — Common Peroneal Nerve Anatomy & Entrapment (2022)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30422563",
+          "locator": "StatPearls — Common Peroneal Nerve Anatomy & Entrapment (2022)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.radial_nerve_palsy.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.radial_nerve_palsy",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Radial Nerve Injury (2023) (PMID 30725989)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30725989 (StatPearls — Radial Nerve Injury (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725989",
+          "locator": "StatPearls — Radial Nerve Injury (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.radial_nerve_palsy.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.radial_nerve_palsy",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Radial Nerve Injury (2023) (PMID 30725989)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30725989 (StatPearls — Radial Nerve Injury (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725989",
+          "locator": "StatPearls — Radial Nerve Injury (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.multiple_system_atrophy",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "Movement Disorder Society Prodromal Multiple System Atrophy Criteria Validation (2026) (PMID 42444112)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42444112 (Movement Disorder Society Prodromal Multiple System Atrophy Criteria Validation (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42444112",
+          "locator": "Movement Disorder Society Prodromal Multiple System Atrophy Criteria Validation (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.multiple_system_atrophy",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "Movement Disorder Society Prodromal Multiple System Atrophy Criteria Validation (2026) (PMID 42444112)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42444112 (Movement Disorder Society Prodromal Multiple System Atrophy Criteria Validation (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42444112",
+          "locator": "Movement Disorder Society Prodromal Multiple System Atrophy Criteria Validation (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.hypersensitivity_pneumonitis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hypersensitivity_pneumonitis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Hypersensitivity Pneumonitis: Diagnostic and Therapeutic Challenges (PMC8495410)",
+        "established biomedical knowledge (acute hypoxemia as emergency) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Hypersensitivity Pneumonitis: Diagnostic and Therapeutic Challenges (PMC8495410)",
+        "StatPearls — Hypersensitivity Pneumonitis (2026) (PMID 29763093)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763093 (StatPearls — Hypersensitivity Pneumonitis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763093",
+          "locator": "StatPearls — Hypersensitivity Pneumonitis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.hypersensitivity_pneumonitis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hypersensitivity_pneumonitis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Hypersensitivity Pneumonitis: Diagnostic and Therapeutic Challenges (PMC8495410)",
+        "established biomedical knowledge (acute hypoxemia as emergency) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Hypersensitivity Pneumonitis: Diagnostic and Therapeutic Challenges (PMC8495410)",
+        "StatPearls — Hypersensitivity Pneumonitis (2026) (PMID 29763093)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763093 (StatPearls — Hypersensitivity Pneumonitis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763093",
+          "locator": "StatPearls — Hypersensitivity Pneumonitis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.emphysema.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.emphysema",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (acute exacerbation/respiratory failure signs, pneumothorax risk from bullae) — not source-verified, flag for Ting to source-check",
+        "NORD: Alpha-1 Antitrypsin Deficiency — liver disease association"
+      ],
+      "value": [
+        "NORD: Alpha-1 Antitrypsin Deficiency — liver disease association",
+        "StatPearls — Chronic Obstructive Pulmonary Disease (COPD) (2026) (PMID 32644707)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644707 (StatPearls — Chronic Obstructive Pulmonary Disease (COPD) (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644707",
+          "locator": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD) (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.emphysema.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.emphysema",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (acute exacerbation/respiratory failure signs, pneumothorax risk from bullae) — not source-verified, flag for Ting to source-check",
+        "NORD: Alpha-1 Antitrypsin Deficiency — liver disease association"
+      ],
+      "value": [
+        "NORD: Alpha-1 Antitrypsin Deficiency — liver disease association",
+        "StatPearls — Chronic Obstructive Pulmonary Disease (COPD) (2026) (PMID 32644707)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644707 (StatPearls — Chronic Obstructive Pulmonary Disease (COPD) (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644707",
+          "locator": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD) (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.pneumoconiosis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.pneumoconiosis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Clinical judgment based on established pneumoconiosis complications (TB co-infection, cor pulmonale, acute silicosis) — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Pneumoconiosis (2026) (PMID 32310362)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32310362 (StatPearls — Pneumoconiosis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310362",
+          "locator": "StatPearls — Pneumoconiosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.pneumoconiosis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.pneumoconiosis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Clinical judgment based on established pneumoconiosis complications (TB co-infection, cor pulmonale, acute silicosis) — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Pneumoconiosis (2026) (PMID 32310362)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32310362 (StatPearls — Pneumoconiosis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310362",
+          "locator": "StatPearls — Pneumoconiosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Systematic Review — Neurogenic Paradoxical Vocal Fold Motion (2026) (PMID 42715799)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42715799 (Systematic Review — Neurogenic Paradoxical Vocal Fold Motion (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42715799",
+          "locator": "Systematic Review — Neurogenic Paradoxical Vocal Fold Motion (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Systematic Review — Neurogenic Paradoxical Vocal Fold Motion (2026) (PMID 42715799)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42715799 (Systematic Review — Neurogenic Paradoxical Vocal Fold Motion (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42715799",
+          "locator": "Systematic Review — Neurogenic Paradoxical Vocal Fold Motion (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.gastroparesis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.gastroparesis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Mayo Clinic Proceedings: Gastroparesis (via search, retrieved 2026-08)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (bezoar/obstruction and glycemic-instability items)"
+      ],
+      "value": [
+        "StatPearls — Gastroparesis (2026) (PMID 31855372)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31855372 (StatPearls — Gastroparesis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31855372",
+          "locator": "StatPearls — Gastroparesis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.gastroparesis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.gastroparesis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Mayo Clinic Proceedings: Gastroparesis (via search, retrieved 2026-08)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (bezoar/obstruction and glycemic-instability items)"
+      ],
+      "value": [
+        "StatPearls — Gastroparesis (2026) (PMID 31855372)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31855372 (StatPearls — Gastroparesis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31855372",
+          "locator": "StatPearls — Gastroparesis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Oxford Academic: Diagnosing Crohn's disease in presumed cryptoglandular perianal fistulas — PREFAB Delphi consensus (academic.oup.com, retrieved 2026-08); Fournier's gangrene: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Clinical Review — Management of Fistula in Ano (2026) (PMID 43114038)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 43114038 (Clinical Review — Management of Fistula in Ano (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43114038",
+          "locator": "Clinical Review — Management of Fistula in Ano (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Oxford Academic: Diagnosing Crohn's disease in presumed cryptoglandular perianal fistulas — PREFAB Delphi consensus (academic.oup.com, retrieved 2026-08); Fournier's gangrene: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Clinical Review — Management of Fistula in Ano (2026) (PMID 43114038)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 43114038 (Clinical Review — Management of Fistula in Ano (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43114038",
+          "locator": "Clinical Review — Management of Fistula in Ano (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.rectal_prolapse",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Droracle.ai: What are the signs of a strangulated rectal prolapse? (via search, retrieved 2026-08)",
+        "PMC: Strangled rectal prolapse in young adults — A case report (NCBI, retrieved 2026-08, via search)"
+      ],
+      "value": [
+        "PMC: Strangled rectal prolapse in young adults — A case report (NCBI, retrieved 2026-08, via search)",
+        "ASCRS Clinical Practice Guidelines for Full-Thickness Rectal Prolapse (2026) (PMID 43001538)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 43001538 (ASCRS Clinical Practice Guidelines for Full-Thickness Rectal Prolapse (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43001538",
+          "locator": "ASCRS Clinical Practice Guidelines for Full-Thickness Rectal Prolapse (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.rectal_prolapse",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Droracle.ai: What are the signs of a strangulated rectal prolapse? (via search, retrieved 2026-08)",
+        "PMC: Strangled rectal prolapse in young adults — A case report (NCBI, retrieved 2026-08, via search)"
+      ],
+      "value": [
+        "PMC: Strangled rectal prolapse in young adults — A case report (NCBI, retrieved 2026-08, via search)",
+        "ASCRS Clinical Practice Guidelines for Full-Thickness Rectal Prolapse (2026) (PMID 43001538)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 43001538 (ASCRS Clinical Practice Guidelines for Full-Thickness Rectal Prolapse (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43001538",
+          "locator": "ASCRS Clinical Practice Guidelines for Full-Thickness Rectal Prolapse (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (standard exclusion of malignancy for postmenopausal bleeding/non-healing vulvar lesions)"
+      ],
+      "value": [
+        "StatPearls — Genitourinary Syndrome of Menopause (2026) (PMID 32644723)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644723 (StatPearls — Genitourinary Syndrome of Menopause (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644723",
+          "locator": "StatPearls — Genitourinary Syndrome of Menopause (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (standard exclusion of malignancy for postmenopausal bleeding/non-healing vulvar lesions)"
+      ],
+      "value": [
+        "StatPearls — Genitourinary Syndrome of Menopause (2026) (PMID 32644723)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644723 (StatPearls — Genitourinary Syndrome of Menopause (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644723",
+          "locator": "StatPearls — Genitourinary Syndrome of Menopause (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.pelvic_organ_prolapse.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.pelvic_organ_prolapse",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (acute retention/incarcerated or ulcerated prolapse as recognized surgical urgencies)"
+      ],
+      "value": [
+        "StatPearls — Pelvic Organ Prolapse (2025) (PMID 33085376)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33085376 (StatPearls — Pelvic Organ Prolapse (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33085376",
+          "locator": "StatPearls — Pelvic Organ Prolapse (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.pelvic_organ_prolapse.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.pelvic_organ_prolapse",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (acute retention/incarcerated or ulcerated prolapse as recognized surgical urgencies)"
+      ],
+      "value": [
+        "StatPearls — Pelvic Organ Prolapse (2025) (PMID 33085376)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33085376 (StatPearls — Pelvic Organ Prolapse (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33085376",
+          "locator": "StatPearls — Pelvic Organ Prolapse (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.endometrial_polyp.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.endometrial_polyp",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (postmenopausal bleeding malignancy workup is standard biomedical practice)"
+      ],
+      "value": [
+        "StatPearls — Endometrial Polyp (2026) (PMID 32491756)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491756 (StatPearls — Endometrial Polyp (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491756",
+          "locator": "StatPearls — Endometrial Polyp (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.endometrial_polyp.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.endometrial_polyp",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (postmenopausal bleeding malignancy workup is standard biomedical practice)"
+      ],
+      "value": [
+        "StatPearls — Endometrial Polyp (2026) (PMID 32491756)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491756 (StatPearls — Endometrial Polyp (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491756",
+          "locator": "StatPearls — Endometrial Polyp (2026)"
+        }
+      ]
+    }
+  ]
+}

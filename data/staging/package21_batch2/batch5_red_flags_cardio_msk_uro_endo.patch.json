@@ -1,0 +1,880 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_clinical_safety_evidence_b2",
+  "batch": "batch5_cardio_msk_uro_endo",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "3c58a110",
+  "scope": "P21-A Batch 5: 21 conditions (Cardio, MSK, Uro/Renal, Endocrine) — 0 urgency downgrades.",
+  "items": [
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.lymphedema.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.lymphedema",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Taming the SRU: Lymphedema and Its Mimics",
+        "SHM Abstracts: Cellulitis or DVT: Do Any Clinical Features Help to Differentiate",
+        "established biomedical knowledge (sepsis signs in lymphedema-associated cellulitis, malignancy-related rapid swelling) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "Taming the SRU: Lymphedema and Its Mimics",
+        "SHM Abstracts: Cellulitis or DVT: Do Any Clinical Features Help to Differentiate",
+        "StatPearls — Lymphedema (2025) (PMID 30725924)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30725924 (StatPearls — Lymphedema (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725924",
+          "locator": "StatPearls — Lymphedema (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.lymphedema.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.lymphedema",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Taming the SRU: Lymphedema and Its Mimics",
+        "SHM Abstracts: Cellulitis or DVT: Do Any Clinical Features Help to Differentiate",
+        "established biomedical knowledge (sepsis signs in lymphedema-associated cellulitis, malignancy-related rapid swelling) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "Taming the SRU: Lymphedema and Its Mimics",
+        "SHM Abstracts: Cellulitis or DVT: Do Any Clinical Features Help to Differentiate",
+        "StatPearls — Lymphedema (2025) (PMID 30725924)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30725924 (StatPearls — Lymphedema (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725924",
+          "locator": "StatPearls — Lymphedema (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.left_ventricular_hypertrophy.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.left_ventricular_hypertrophy",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI StatPearls: Left Ventricular Hypertrophy (NBK557534)",
+        "established biomedical knowledge (progression to heart failure/arrhythmia, hypertrophic cardiomyopathy sudden death risk) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Left Ventricular Hypertrophy (NBK557534)",
+        "StatPearls — Left Ventricular Hypertrophy (2026) (PMID 32491466)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491466 (StatPearls — Left Ventricular Hypertrophy (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491466",
+          "locator": "StatPearls — Left Ventricular Hypertrophy (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.left_ventricular_hypertrophy.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.left_ventricular_hypertrophy",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI StatPearls: Left Ventricular Hypertrophy (NBK557534)",
+        "established biomedical knowledge (progression to heart failure/arrhythmia, hypertrophic cardiomyopathy sudden death risk) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Left Ventricular Hypertrophy (NBK557534)",
+        "StatPearls — Left Ventricular Hypertrophy (2026) (PMID 32491466)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491466 (StatPearls — Left Ventricular Hypertrophy (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491466",
+          "locator": "StatPearls — Left Ventricular Hypertrophy (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.atherosclerosis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.atherosclerosis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NHLBI: Atherosclerosis — Causes and Risk Factors",
+        "established biomedical knowledge (acute coronary syndrome, stroke, acute/critical limb ischemia as atherosclerotic emergencies) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "NHLBI: Atherosclerosis — Causes and Risk Factors",
+        "StatPearls — Atherosclerosis (2026) (PMID 29939576)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29939576 (StatPearls — Atherosclerosis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29939576",
+          "locator": "StatPearls — Atherosclerosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.atherosclerosis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.atherosclerosis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NHLBI: Atherosclerosis — Causes and Risk Factors",
+        "established biomedical knowledge (acute coronary syndrome, stroke, acute/critical limb ischemia as atherosclerotic emergencies) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "NHLBI: Atherosclerosis — Causes and Risk Factors",
+        "StatPearls — Atherosclerosis (2026) (PMID 29939576)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29939576 (StatPearls — Atherosclerosis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29939576",
+          "locator": "StatPearls — Atherosclerosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.familial_hypercholesterolemia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.familial_hypercholesterolemia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Mayo Clinic: Familial hypercholesterolemia — Diagnosis & treatment",
+        "established biomedical knowledge (premature ACS presentation, homozygous FH pediatric urgency) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Familial Hypercholesterolemia (2023) (PMID 29489287)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29489287 (StatPearls — Familial Hypercholesterolemia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29489287",
+          "locator": "StatPearls — Familial Hypercholesterolemia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.familial_hypercholesterolemia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.familial_hypercholesterolemia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Mayo Clinic: Familial hypercholesterolemia — Diagnosis & treatment",
+        "established biomedical knowledge (premature ACS presentation, homozygous FH pediatric urgency) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Familial Hypercholesterolemia (2023) (PMID 29489287)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29489287 (StatPearls — Familial Hypercholesterolemia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29489287",
+          "locator": "StatPearls — Familial Hypercholesterolemia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.pseudogout.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.pseudogout",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (septic-arthritis exclusion, pseudo-septic presentation, crowned dens syndrome per PMC12877702 case literature), not individually source-verified line by line — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Calcium Pyrophosphate Deposition Disease (2026) (PMID 30986010)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30986010 (StatPearls — Calcium Pyrophosphate Deposition Disease (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30986010",
+          "locator": "StatPearls — Calcium Pyrophosphate Deposition Disease (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.pseudogout.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.pseudogout",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (septic-arthritis exclusion, pseudo-septic presentation, crowned dens syndrome per PMC12877702 case literature), not individually source-verified line by line — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Calcium Pyrophosphate Deposition Disease (2026) (PMID 30986010)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30986010 (StatPearls — Calcium Pyrophosphate Deposition Disease (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30986010",
+          "locator": "StatPearls — Calcium Pyrophosphate Deposition Disease (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.sarcopenia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.sarcopenia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC7284486: Association of Sarcopenic Dysphagia with Underlying Sarcopenia Following Hip Fracture Surgery; established biomedical knowledge for the malignancy/myositis-exclusion flags, not individually source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Sarcopenia (2023) (PMID 32809648)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809648 (StatPearls — Sarcopenia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809648",
+          "locator": "StatPearls — Sarcopenia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.sarcopenia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.sarcopenia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC7284486: Association of Sarcopenic Dysphagia with Underlying Sarcopenia Following Hip Fracture Surgery; established biomedical knowledge for the malignancy/myositis-exclusion flags, not individually source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Sarcopenia (2023) (PMID 32809648)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809648 (StatPearls — Sarcopenia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809648",
+          "locator": "StatPearls — Sarcopenia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.si_joint_dysfunction.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.si_joint_dysfunction",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "StatPearls NBK470299 (red flags: trauma, unexplained weight loss, fever, bowel/bladder change, cancer, night pain, per AAFP/StatPearls consensus); established biomedical knowledge for septic sacroiliitis flag — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Sacroiliac Joint Injury (2025) (PMID 32491804)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491804 (StatPearls — Sacroiliac Joint Injury (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491804",
+          "locator": "StatPearls — Sacroiliac Joint Injury (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.si_joint_dysfunction.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.si_joint_dysfunction",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "StatPearls NBK470299 (red flags: trauma, unexplained weight loss, fever, bowel/bladder change, cancer, night pain, per AAFP/StatPearls consensus); established biomedical knowledge for septic sacroiliitis flag — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Sacroiliac Joint Injury (2025) (PMID 32491804)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491804 (StatPearls — Sacroiliac Joint Injury (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491804",
+          "locator": "StatPearls — Sacroiliac Joint Injury (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.subacromial_impingement.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.subacromial_impingement",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Total Ortho Sports Medicine: Shoulder Impingement vs Rotator Cuff Tear (retrieved 2026-08) — established biomedical knowledge on septic arthritis/tumor red flags cross-referenced, not source-verified for this exact condition, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Shoulder Impingement Syndrome (2026) (PMID 32119405)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32119405 (StatPearls — Shoulder Impingement Syndrome (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32119405",
+          "locator": "StatPearls — Shoulder Impingement Syndrome (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.subacromial_impingement.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.subacromial_impingement",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Total Ortho Sports Medicine: Shoulder Impingement vs Rotator Cuff Tear (retrieved 2026-08) — established biomedical knowledge on septic arthritis/tumor red flags cross-referenced, not source-verified for this exact condition, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Shoulder Impingement Syndrome (2026) (PMID 32119405)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32119405 (StatPearls — Shoulder Impingement Syndrome (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32119405",
+          "locator": "StatPearls — Shoulder Impingement Syndrome (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.shoulder_labral_tear.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.shoulder_labral_tear",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (mechanical locking, neurovascular exclusion, suprascapular nerve/paralabral cyst per StatPearls NBK538284 and UpToDate SLAP summary), not individually source-verified line by line — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Superior Labrum Lesions (2023) (PMID 32491594)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491594 (StatPearls — Superior Labrum Lesions (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491594",
+          "locator": "StatPearls — Superior Labrum Lesions (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.shoulder_labral_tear.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.shoulder_labral_tear",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (mechanical locking, neurovascular exclusion, suprascapular nerve/paralabral cyst per StatPearls NBK538284 and UpToDate SLAP summary), not individually source-verified line by line — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Superior Labrum Lesions (2023) (PMID 32491594)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491594 (StatPearls — Superior Labrum Lesions (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491594",
+          "locator": "StatPearls — Superior Labrum Lesions (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Narrative Review — Clinical Management of Patellar Tendinopathy (2026) (PMID 42881687)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42881687 (Narrative Review — Clinical Management of Patellar Tendinopathy (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42881687",
+          "locator": "Narrative Review — Clinical Management of Patellar Tendinopathy (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Narrative Review — Clinical Management of Patellar Tendinopathy (2026) (PMID 42881687)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42881687 (Narrative Review — Clinical Management of Patellar Tendinopathy (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42881687",
+          "locator": "Narrative Review — Clinical Management of Patellar Tendinopathy (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.shin_splints.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.shin_splints",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "True Sports Physical Therapy / Michigan Foot Doctors clinical comparison of MTSS vs. tibial stress fracture (focal tenderness, night pain, hop test); established biomedical knowledge for the compartment-syndrome/DVT exclusion flags — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Medial Tibial Stress Syndrome (2025) (PMID 30860714)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30860714 (StatPearls — Medial Tibial Stress Syndrome (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30860714",
+          "locator": "StatPearls — Medial Tibial Stress Syndrome (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.shin_splints.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.shin_splints",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "True Sports Physical Therapy / Michigan Foot Doctors clinical comparison of MTSS vs. tibial stress fracture (focal tenderness, night pain, hop test); established biomedical knowledge for the compartment-syndrome/DVT exclusion flags — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Medial Tibial Stress Syndrome (2025) (PMID 30860714)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30860714 (StatPearls — Medial Tibial Stress Syndrome (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30860714",
+          "locator": "StatPearls — Medial Tibial Stress Syndrome (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.generalized_osteoarthritis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.generalized_osteoarthritis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Primary Osteoarthritis (2026) (PMID 32491740)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491740 (StatPearls — Primary Osteoarthritis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491740",
+          "locator": "StatPearls — Primary Osteoarthritis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.generalized_osteoarthritis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.generalized_osteoarthritis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Primary Osteoarthritis (2026) (PMID 32491740)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491740 (StatPearls — Primary Osteoarthritis (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491740",
+          "locator": "StatPearls — Primary Osteoarthritis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.shoulder_instability.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.shoulder_instability",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "StatPearls: Anterior Glenohumeral Joint Dislocation (NBK557862) and Injury of axillary nerve literature (Wikipedia summary of sourced clinical findings); established biomedical knowledge for the hyperlaxity/EDS flag — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Multidirectional Shoulder Instability (2025) (PMID 32491658)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491658 (StatPearls — Multidirectional Shoulder Instability (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491658",
+          "locator": "StatPearls — Multidirectional Shoulder Instability (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.shoulder_instability.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.shoulder_instability",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "StatPearls: Anterior Glenohumeral Joint Dislocation (NBK557862) and Injury of axillary nerve literature (Wikipedia summary of sourced clinical findings); established biomedical knowledge for the hyperlaxity/EDS flag — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Multidirectional Shoulder Instability (2025) (PMID 32491658)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491658 (StatPearls — Multidirectional Shoulder Instability (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491658",
+          "locator": "StatPearls — Multidirectional Shoulder Instability (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.urge_urinary_incontinence.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.urge_urinary_incontinence",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "AAFP: Diagnosis of Urinary Incontinence (aafp.org/afp/2013/0415/p543)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (cauda equina syndrome as a red flag for new-onset incontinence)"
+      ],
+      "value": [
+        "AAFP: Diagnosis of Urinary Incontinence (aafp.org/afp/2013/0415/p543)",
+        "StatPearls — Urge Incontinence (2022) (PMID 33085319)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33085319 (StatPearls — Urge Incontinence (2022)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33085319",
+          "locator": "StatPearls — Urge Incontinence (2022)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.urge_urinary_incontinence.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.urge_urinary_incontinence",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "AAFP: Diagnosis of Urinary Incontinence (aafp.org/afp/2013/0415/p543)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (cauda equina syndrome as a red flag for new-onset incontinence)"
+      ],
+      "value": [
+        "AAFP: Diagnosis of Urinary Incontinence (aafp.org/afp/2013/0415/p543)",
+        "StatPearls — Urge Incontinence (2022) (PMID 33085319)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33085319 (StatPearls — Urge Incontinence (2022)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33085319",
+          "locator": "StatPearls — Urge Incontinence (2022)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.mixed_urinary_incontinence.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.mixed_urinary_incontinence",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Urinary Incontinence (2024) (PMID 32644521)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644521 (StatPearls — Urinary Incontinence (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644521",
+          "locator": "StatPearls — Urinary Incontinence (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.mixed_urinary_incontinence.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.mixed_urinary_incontinence",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Urinary Incontinence (2024) (PMID 32644521)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32644521 (StatPearls — Urinary Incontinence (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644521",
+          "locator": "StatPearls — Urinary Incontinence (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.premature_ejaculation.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.premature_ejaculation",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC12195409: Prevalence of Sexual Dysfunction with CP/CPPS (retrieved 2026-08); thyroid/mood flags: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Premature Ejaculation (2023) (PMID 31536307)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31536307 (StatPearls — Premature Ejaculation (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31536307",
+          "locator": "StatPearls — Premature Ejaculation (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.premature_ejaculation.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.premature_ejaculation",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC12195409: Prevalence of Sexual Dysfunction with CP/CPPS (retrieved 2026-08); thyroid/mood flags: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Premature Ejaculation (2023) (PMID 31536307)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31536307 (StatPearls — Premature Ejaculation (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31536307",
+          "locator": "StatPearls — Premature Ejaculation (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.peyronie_disease.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.peyronie_disease",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Ubie Doctor's Note: Painful Erections: Why Priapism is an Emergency (retrieved 2026-08) — flagged for Ting to source-check against AUA guideline"
+      ],
+      "value": [
+        "StatPearls — Peyronie Disease (2024) (PMID 32809463)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809463 (StatPearls — Peyronie Disease (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809463",
+          "locator": "StatPearls — Peyronie Disease (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.peyronie_disease.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.peyronie_disease",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Ubie Doctor's Note: Painful Erections: Why Priapism is an Emergency (retrieved 2026-08) — flagged for Ting to source-check against AUA guideline"
+      ],
+      "value": [
+        "StatPearls — Peyronie Disease (2024) (PMID 32809463)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809463 (StatPearls — Peyronie Disease (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809463",
+          "locator": "StatPearls — Peyronie Disease (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.subclinical_hypothyroidism.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.subclinical_hypothyroidism",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "American Thyroid Association: Treatment decisions in patients with subclinical hypothyroidism (thyroid.org)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (pregnancy TSH elevation and fetal neurodevelopment risk)"
+      ],
+      "value": [
+        "American Thyroid Association: Treatment decisions in patients with subclinical hypothyroidism (thyroid.org)",
+        "StatPearls — Subclinical Hypothyroidism (2024) (PMID 30725655)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30725655 (StatPearls — Subclinical Hypothyroidism (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725655",
+          "locator": "StatPearls — Subclinical Hypothyroidism (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.subclinical_hypothyroidism.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.subclinical_hypothyroidism",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "American Thyroid Association: Treatment decisions in patients with subclinical hypothyroidism (thyroid.org)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (pregnancy TSH elevation and fetal neurodevelopment risk)"
+      ],
+      "value": [
+        "American Thyroid Association: Treatment decisions in patients with subclinical hypothyroidism (thyroid.org)",
+        "StatPearls — Subclinical Hypothyroidism (2024) (PMID 30725655)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30725655 (StatPearls — Subclinical Hypothyroidism (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725655",
+          "locator": "StatPearls — Subclinical Hypothyroidism (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.hyperparathyroidism.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hyperparathyroidism",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (hypercalcemic crisis, hungry bone syndrome), not source-verified for this specific card — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Primary Hyperparathyroidism (2026) (PMID 28722924)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28722924 (StatPearls — Primary Hyperparathyroidism (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722924",
+          "locator": "StatPearls — Primary Hyperparathyroidism (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.hyperparathyroidism.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hyperparathyroidism",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (hypercalcemic crisis, hungry bone syndrome), not source-verified for this specific card — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Primary Hyperparathyroidism (2026) (PMID 28722924)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28722924 (StatPearls — Primary Hyperparathyroidism (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722924",
+          "locator": "StatPearls — Primary Hyperparathyroidism (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.hyperuricemia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hyperuricemia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (septic arthritis mimicking gout flare), not source-verified for this specific card — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hyperuricemia (2023) (PMID 29083565)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083565 (StatPearls — Hyperuricemia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083565",
+          "locator": "StatPearls — Hyperuricemia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.hyperuricemia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hyperuricemia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (septic arthritis mimicking gout flare), not source-verified for this specific card — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hyperuricemia (2023) (PMID 29083565)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083565 (StatPearls — Hyperuricemia (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083565",
+          "locator": "StatPearls — Hyperuricemia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.male_hypogonadism.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.male_hypogonadism",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Springer, Current Urology Reports: Pituitary Dysfunction Among Men Presenting with Hypogonadism",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (testicular torsion as acute emergency mimicker)"
+      ],
+      "value": [
+        "Springer, Current Urology Reports: Pituitary Dysfunction Among Men Presenting with Hypogonadism",
+        "StatPearls — Male Hypogonadism (2024) (PMID 30422528)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30422528 (StatPearls — Male Hypogonadism (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30422528",
+          "locator": "StatPearls — Male Hypogonadism (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.male_hypogonadism.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.male_hypogonadism",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Springer, Current Urology Reports: Pituitary Dysfunction Among Men Presenting with Hypogonadism",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (testicular torsion as acute emergency mimicker)"
+      ],
+      "value": [
+        "Springer, Current Urology Reports: Pituitary Dysfunction Among Men Presenting with Hypogonadism",
+        "StatPearls — Male Hypogonadism (2024) (PMID 30422528)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30422528 (StatPearls — Male Hypogonadism (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30422528",
+          "locator": "StatPearls — Male Hypogonadism (2024)"
+        }
+      ]
+    }
+  ]
+}

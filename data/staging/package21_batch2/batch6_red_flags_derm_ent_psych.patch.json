@@ -1,0 +1,1026 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_clinical_safety_evidence_b2",
+  "batch": "batch6_derm_ent_psych",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "3c58a110",
+  "scope": "P21-A Batch 6: 25 conditions (Derm, ENT/Eye, Psych/Sleep) — 0 urgency downgrades.",
+  "items": [
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.seborrheic_dermatitis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.seborrheic_dermatitis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Seborrheic Dermatitis (2024) (PMID 31869171)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31869171 (StatPearls — Seborrheic Dermatitis (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31869171",
+          "locator": "StatPearls — Seborrheic Dermatitis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.seborrheic_dermatitis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.seborrheic_dermatitis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Seborrheic Dermatitis (2024) (PMID 31869171)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31869171 (StatPearls — Seborrheic Dermatitis (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31869171",
+          "locator": "StatPearls — Seborrheic Dermatitis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.onychomycosis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.onychomycosis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Onychomycosis (2025) (PMID 28722883)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28722883 (StatPearls — Onychomycosis (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722883",
+          "locator": "StatPearls — Onychomycosis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.onychomycosis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.onychomycosis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Onychomycosis (2025) (PMID 28722883)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28722883 (StatPearls — Onychomycosis (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722883",
+          "locator": "StatPearls — Onychomycosis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.nummular_eczema.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.nummular_eczema",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Nummular Dermatitis (2024) (PMID 33351436)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33351436 (StatPearls — Nummular Dermatitis (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33351436",
+          "locator": "StatPearls — Nummular Dermatitis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.nummular_eczema.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.nummular_eczema",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Nummular Dermatitis (2024) (PMID 33351436)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33351436 (StatPearls — Nummular Dermatitis (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33351436",
+          "locator": "StatPearls — Nummular Dermatitis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tinea_corporis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.tinea_corporis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tinea Corporis (2025) (PMID 31335080)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31335080 (StatPearls — Tinea Corporis (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31335080",
+          "locator": "StatPearls — Tinea Corporis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tinea_corporis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.tinea_corporis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tinea Corporis (2025) (PMID 31335080)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 31335080 (StatPearls — Tinea Corporis (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31335080",
+          "locator": "StatPearls — Tinea Corporis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tinea_cruris.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.tinea_cruris",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tinea Cruris (2023) (PMID 32119489)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32119489 (StatPearls — Tinea Cruris (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32119489",
+          "locator": "StatPearls — Tinea Cruris (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tinea_cruris.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.tinea_cruris",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tinea Cruris (2023) (PMID 32119489)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32119489 (StatPearls — Tinea Cruris (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32119489",
+          "locator": "StatPearls — Tinea Cruris (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.molluscum_contagiosum.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.molluscum_contagiosum",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Medscape: Molluscum Contagiosum — Background, Pathophysiology, Etiology",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Medscape: Molluscum Contagiosum — Background, Pathophysiology, Etiology",
+        "StatPearls — Molluscum Contagiosum (2025) (PMID 28722927)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28722927 (StatPearls — Molluscum Contagiosum (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722927",
+          "locator": "StatPearls — Molluscum Contagiosum (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.molluscum_contagiosum.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.molluscum_contagiosum",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Medscape: Molluscum Contagiosum — Background, Pathophysiology, Etiology",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Medscape: Molluscum Contagiosum — Background, Pathophysiology, Etiology",
+        "StatPearls — Molluscum Contagiosum (2025) (PMID 28722927)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28722927 (StatPearls — Molluscum Contagiosum (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722927",
+          "locator": "StatPearls — Molluscum Contagiosum (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.lichen_planus.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.lichen_planus",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI PMC: Risk of Malignant Transformation in 3173 Subjects with OLP (PMC8616266)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI PMC: Risk of Malignant Transformation in 3173 Subjects with OLP (PMC8616266)",
+        "StatPearls — Oral Lichen Planus (2025) (PMID 35201729)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 35201729 (StatPearls — Oral Lichen Planus (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "35201729",
+          "locator": "StatPearls — Oral Lichen Planus (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.lichen_planus.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.lichen_planus",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI PMC: Risk of Malignant Transformation in 3173 Subjects with OLP (PMC8616266)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI PMC: Risk of Malignant Transformation in 3173 Subjects with OLP (PMC8616266)",
+        "StatPearls — Oral Lichen Planus (2025) (PMID 35201729)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 35201729 (StatPearls — Oral Lichen Planus (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "35201729",
+          "locator": "StatPearls — Oral Lichen Planus (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prurigo_nodularis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.prurigo_nodularis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Prurigo Nodularis (2024) (PMID 29083653)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083653 (StatPearls — Prurigo Nodularis (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083653",
+          "locator": "StatPearls — Prurigo Nodularis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prurigo_nodularis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.prurigo_nodularis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Prurigo Nodularis (2024) (PMID 29083653)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083653 (StatPearls — Prurigo Nodularis (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083653",
+          "locator": "StatPearls — Prurigo Nodularis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.pityriasis_rosea.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.pityriasis_rosea",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: The risks of pityriasis rosea in pregnancy: a review (PMC11737478, retrieved 2026-08)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: The risks of pityriasis rosea in pregnancy: a review (PMC11737478, retrieved 2026-08)",
+        "StatPearls — Pityriasis Rosea (2024) (PMID 28846360)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28846360 (StatPearls — Pityriasis Rosea (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846360",
+          "locator": "StatPearls — Pityriasis Rosea (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.pityriasis_rosea.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.pityriasis_rosea",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: The risks of pityriasis rosea in pregnancy: a review (PMC11737478, retrieved 2026-08)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: The risks of pityriasis rosea in pregnancy: a review (PMC11737478, retrieved 2026-08)",
+        "StatPearls — Pityriasis Rosea (2024) (PMID 28846360)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 28846360 (StatPearls — Pityriasis Rosea (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846360",
+          "locator": "StatPearls — Pityriasis Rosea (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.hidradenitis_suppurativa.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hidradenitis_suppurativa",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hidradenitis Suppurativa (2024) (PMID 30521288)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30521288 (StatPearls — Hidradenitis Suppurativa (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30521288",
+          "locator": "StatPearls — Hidradenitis Suppurativa (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.hidradenitis_suppurativa.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hidradenitis_suppurativa",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hidradenitis Suppurativa (2024) (PMID 30521288)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30521288 (StatPearls — Hidradenitis Suppurativa (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30521288",
+          "locator": "StatPearls — Hidradenitis Suppurativa (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Melasma (2026) (PMID 29083744)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083744 (StatPearls — Melasma (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083744",
+          "locator": "StatPearls — Melasma (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Melasma (2026) (PMID 29083744)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083744 (StatPearls — Melasma (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083744",
+          "locator": "StatPearls — Melasma (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "REIDAC Registry Study — Dyshidrotic Eczema Clinical Profile (2026) (PMID 42144272)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42144272 (REIDAC Registry Study — Dyshidrotic Eczema Clinical Profile (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42144272",
+          "locator": "REIDAC Registry Study — Dyshidrotic Eczema Clinical Profile (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "REIDAC Registry Study — Dyshidrotic Eczema Clinical Profile (2026) (PMID 42144272)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42144272 (REIDAC Registry Study — Dyshidrotic Eczema Clinical Profile (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42144272",
+          "locator": "REIDAC Registry Study — Dyshidrotic Eczema Clinical Profile (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.hordeolum.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hordeolum",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hordeolum (Stye) (2024) (PMID 29083787)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083787 (StatPearls — Hordeolum (Stye) (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083787",
+          "locator": "StatPearls — Hordeolum (Stye) (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.hordeolum.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hordeolum",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Hordeolum (Stye) (2024) (PMID 29083787)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29083787 (StatPearls — Hordeolum (Stye) (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083787",
+          "locator": "StatPearls — Hordeolum (Stye) (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.strabismus.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.strabismus",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (stroke, third-nerve palsy, and leukocoria as classic red-flag strabismus presentations), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Strabismus (2026) (PMID 32809617)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809617 (StatPearls — Strabismus (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809617",
+          "locator": "StatPearls — Strabismus (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.strabismus.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.strabismus",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (stroke, third-nerve palsy, and leukocoria as classic red-flag strabismus presentations), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Strabismus (2026) (PMID 32809617)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809617 (StatPearls — Strabismus (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809617",
+          "locator": "StatPearls — Strabismus (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tympanic_membrane_perforation.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.tympanic_membrane_perforation",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Merck Manual Professional Edition: Traumatic Perforation of the Tympanic Membrane (merckmanuals.com, retrieved 2026-08); intracranial complication risk: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tympanic Membrane Perforation (2025) (PMID 32491810)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491810 (StatPearls — Tympanic Membrane Perforation (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491810",
+          "locator": "StatPearls — Tympanic Membrane Perforation (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tympanic_membrane_perforation.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.tympanic_membrane_perforation",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Merck Manual Professional Edition: Traumatic Perforation of the Tympanic Membrane (merckmanuals.com, retrieved 2026-08); intracranial complication risk: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tympanic Membrane Perforation (2025) (PMID 32491810)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32491810 (StatPearls — Tympanic Membrane Perforation (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491810",
+          "locator": "StatPearls — Tympanic Membrane Perforation (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.laryngopharyngeal_reflux.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.laryngopharyngeal_reflux",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (overlap of red-flag symptoms with laryngeal malignancy), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Laryngopharyngeal Reflux (2025) (PMID 30137832)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30137832 (StatPearls — Laryngopharyngeal Reflux (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30137832",
+          "locator": "StatPearls — Laryngopharyngeal Reflux (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.laryngopharyngeal_reflux.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.laryngopharyngeal_reflux",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (overlap of red-flag symptoms with laryngeal malignancy), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Laryngopharyngeal Reflux (2025) (PMID 30137832)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 30137832 (StatPearls — Laryngopharyngeal Reflux (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30137832",
+          "locator": "StatPearls — Laryngopharyngeal Reflux (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.nasal_polyps.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.nasal_polyps",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (unilateral/bleeding mass and pediatric CF association), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Nasal Polyps (2025) (PMID 32809581)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809581 (StatPearls — Nasal Polyps (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809581",
+          "locator": "StatPearls — Nasal Polyps (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.nasal_polyps.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.nasal_polyps",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (unilateral/bleeding mass and pediatric CF association), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Nasal Polyps (2025) (PMID 32809581)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809581 (StatPearls — Nasal Polyps (2025)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809581",
+          "locator": "StatPearls — Nasal Polyps (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.specific_phobia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.specific_phobia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (cardiorespiratory mimics of panic, suicide risk screening) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Specific Phobia (2024) (PMID 29763098)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763098 (StatPearls — Specific Phobia (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763098",
+          "locator": "StatPearls — Specific Phobia (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.specific_phobia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.specific_phobia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (cardiorespiratory mimics of panic, suicide risk screening) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Specific Phobia (2024) (PMID 29763098)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763098 (StatPearls — Specific Phobia (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763098",
+          "locator": "StatPearls — Specific Phobia (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.seasonal_affective_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.seasonal_affective_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Seasonal Affective Disorder (2024) (PMID 33760504)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33760504 (StatPearls — Seasonal Affective Disorder (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33760504",
+          "locator": "StatPearls — Seasonal Affective Disorder (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.seasonal_affective_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.seasonal_affective_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Seasonal Affective Disorder (2024) (PMID 33760504)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 33760504 (StatPearls — Seasonal Affective Disorder (2024)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33760504",
+          "locator": "StatPearls — Seasonal Affective Disorder (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tourette_syndrome.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.tourette_syndrome",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (PANDAS/PANS association, tic mimics in neurological disease) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tourette Syndrome and Other Tic Disorders (2026) (PMID 29763133)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763133 (StatPearls — Tourette Syndrome and Other Tic Disorders (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763133",
+          "locator": "StatPearls — Tourette Syndrome and Other Tic Disorders (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.tourette_syndrome.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.tourette_syndrome",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (PANDAS/PANS association, tic mimics in neurological disease) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Tourette Syndrome and Other Tic Disorders (2026) (PMID 29763133)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29763133 (StatPearls — Tourette Syndrome and Other Tic Disorders (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29763133",
+          "locator": "StatPearls — Tourette Syndrome and Other Tic Disorders (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.trichotillomania.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.trichotillomania",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Hair-pulling disorder (Trichotillomania): Etiopathogenesis, diagnosis and treatment — trichobezoar complications",
+        "established biomedical knowledge (alopecia areata differential) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Hair-pulling disorder (Trichotillomania): Etiopathogenesis, diagnosis and treatment — trichobezoar complications",
+        "StatPearls — Trichotillomania (2023) (PMID 29630238)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29630238 (StatPearls — Trichotillomania (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29630238",
+          "locator": "StatPearls — Trichotillomania (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.trichotillomania.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.trichotillomania",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Hair-pulling disorder (Trichotillomania): Etiopathogenesis, diagnosis and treatment — trichobezoar complications",
+        "established biomedical knowledge (alopecia areata differential) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Hair-pulling disorder (Trichotillomania): Etiopathogenesis, diagnosis and treatment — trichobezoar complications",
+        "StatPearls — Trichotillomania (2023) (PMID 29630238)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 29630238 (StatPearls — Trichotillomania (2023)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29630238",
+          "locator": "StatPearls — Trichotillomania (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.prolonged_grief_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Clinical Review — Prolonged Grief Disorder (2026) (PMID 42576470)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42576470 (Clinical Review — Prolonged Grief Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42576470",
+          "locator": "Clinical Review — Prolonged Grief Disorder (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.prolonged_grief_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Clinical Review — Prolonged Grief Disorder (2026) (PMID 42576470)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42576470 (Clinical Review — Prolonged Grief Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42576470",
+          "locator": "Clinical Review — Prolonged Grief Disorder (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.separation_anxiety_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.separation_anxiety_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Separation Anxiety Disorder (2026) (PMID 32809628)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809628 (StatPearls — Separation Anxiety Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809628",
+          "locator": "StatPearls — Separation Anxiety Disorder (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.separation_anxiety_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.separation_anxiety_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Separation Anxiety Disorder (2026) (PMID 32809628)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809628 (StatPearls — Separation Anxiety Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809628",
+          "locator": "StatPearls — Separation Anxiety Disorder (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (dermatologic infection risk from chronic skin picking is a standard clinical concern)"
+      ],
+      "value": [
+        "Comprehensive Review — Excoriation (Skin-Picking) Disorder (2026) (PMID 42858128)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42858128 (Comprehensive Review — Excoriation (Skin-Picking) Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42858128",
+          "locator": "Comprehensive Review — Excoriation (Skin-Picking) Disorder (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (dermatologic infection risk from chronic skin picking is a standard clinical concern)"
+      ],
+      "value": [
+        "Comprehensive Review — Excoriation (Skin-Picking) Disorder (2026) (PMID 42858128)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 42858128 (Comprehensive Review — Excoriation (Skin-Picking) Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42858128",
+          "locator": "Comprehensive Review — Excoriation (Skin-Picking) Disorder (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.acute_stress_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.acute_stress_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (general psychiatric safety-assessment standard of care for suicidality/dissociation in trauma-related disorders)"
+      ],
+      "value": [
+        "StatPearls — Acute Stress Disorder (2026) (PMID 32809650)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809650 (StatPearls — Acute Stress Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809650",
+          "locator": "StatPearls — Acute Stress Disorder (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.acute_stress_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.acute_stress_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (general psychiatric safety-assessment standard of care for suicidality/dissociation in trauma-related disorders)"
+      ],
+      "value": [
+        "StatPearls — Acute Stress Disorder (2026) (PMID 32809650)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with visually curated Europe PMC-verified PMID 32809650 (StatPearls — Acute Stress Disorder (2026)); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809650",
+          "locator": "StatPearls — Acute Stress Disorder (2026)"
+        }
+      ]
+    }
+  ]
+}
