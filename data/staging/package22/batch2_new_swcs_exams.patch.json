@@ -1,0 +1,711 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package22_swcs_clinical_integration",
+  "batch": "batch2_new_exams",
+  "branch": "antigravity/p22-swcs-clinical-integration-20261223",
+  "base_main_sha": "290f89e5",
+  "scope": "P22: 10 high-yield SWCS2/NCBAHM physical exams (Neer, Hawkins-Kennedy, Empty Can/Jobe, Spurling, Lachman, Thessaly, Phalen, Wrist Tinel, 10-g Monofilament, 128-Hz Tuning Fork) with bilingual limitations, confounders, cautions, and explicit non-standalone-diagnosis guardrails.",
+  "items": [
+    {
+      "item_id": "package22.batch2.exam.neer_impingement",
+      "op": "add_record",
+      "record_id": "exam.neer_impingement",
+      "record": {
+        "id": "exam.neer_impingement",
+        "exam_type": "physical_test",
+        "region": "shoulder",
+        "name_en": "Neer Impingement Sign",
+        "name_zh": "尼爾夾擠徵象（Neer Impingement Sign）",
+        "aliases": [
+          "Neer test",
+          "Neer impingement test"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#shoulder_impingement"
+        ],
+        "screens_for_en": "Subacromial pain syndrome / supraspinatus impingement beneath the coracoacromial arch",
+        "screens_for_zh": "肩峰下疼痛症候群與棘上肌肌腱於喙肩弓下方之夾擠刺激",
+        "supports_condition_ids": [
+          "cond.subacromial_impingement",
+          "cond.rotator_cuff"
+        ],
+        "procedure_en": "Patient seated or standing with arm relaxed. Clinician stabilizes the scapula posteriorly with one hand to prevent scapular rotation, internally rotates the patient's straight arm, and passively elevates the arm forward in the scapular plane to full flexion.",
+        "procedure_zh": "病人坐姿或站姿放鬆。檢查者一手固定肩胛骨防止代償旋轉，另一手將病人伸直患臂內旋後，於肩胛平面被動前舉至最大屈曲角度。",
+        "positive_finding_en": "Reproduction of anterolateral shoulder pain near end-range passive elevation (typically 70-120 degrees or overhead). A negative finding (painless full passive elevation) makes isolated subacromial impingement less likely, though partial tears may still exist.",
+        "positive_finding_zh": "被動前舉高舉時重現肩前外側疼痛。陰性結果（全程無痛被動高舉）降低單純肩峰下夾擠可能性，但仍不可完全排除部分肌腱撕裂。",
+        "limitations_en": "Meta-analysis pooled sensitivity 72% and specificity 60% (Hegedus 2012). A single positive Neer sign does NOT confirm a rotator cuff tear or specific pathoanatomic lesion; common confounders include adhesive capsulitis (capsular stiffness), AC joint arthritis, biceps tendinopathy, and labral pathology. Interpret within a multi-test cluster (with Hawkins-Kennedy, painful arc, and resisted strength testing).",
+        "limitations_zh": "統合分析顯示合併敏感度 72%、特異度 60%（Hegedus 2012）。單一陽性絕不等同確診旋轉肌袖斷裂；常見混淆包括五十肩關節囊沾黏、肩鎖關節炎、肱二頭肌肌腱炎與盂唇損傷，須與 Hawkins-Kennedy、疼痛弧及阻力肌力測試合併判讀。",
+        "cautions_en": "Avoid forceful end-range passive elevation in suspected acute shoulder dislocation, recent fracture, severe osteoporosis, or acute post-surgical repair.",
+        "cautions_zh": "疑似急性肩關節脫臼、近期骨折、嚴重骨質疏鬆或肩袖術後早期切勿強力被動高舉至終端角度。",
+        "accuracy": {
+          "sensitivity": "72%",
+          "specificity": "60%",
+          "lr_positive": null,
+          "population_en": "Meta-analysis of diagnostic accuracy studies for subacromial impingement (Hegedus 2012)",
+          "population_zh": "肩峰下夾擠診斷準確度統合分析（Hegedus 2012）",
+          "source": "pm_hegedus2012",
+          "quote_en": "For subacromial impingement, the meta-analysis revealed that the pooled sensitivity and specificity for the Neer test was 72% and 60%, respectively, for the Hawkins-Kennedy test was 79% and 59%, respectively, and for the painful arc was 53% and 76%, respectively."
+        },
+        "if_positive": {
+          "en": "Combine with Hawkins-Kennedy, painful arc, and external rotation resistance; refer for diagnostic ultrasound or orthopedic evaluation if profound weakness, traumatic onset, or failure to improve with conservative care.",
+          "zh": "合併 Hawkins-Kennedy、疼痛弧與外旋阻力肌力測試；若伴明顯無力、外傷發作或保守治療無效，轉診西醫安排超音波／影像或骨科評估。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_shoulder_impinge",
+              "quote_en": "Subacromial impingement has been reported to account for approximately 44% to 65% of all shoulder complaints."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_hegedus2012",
+              "quote_en": "For subacromial impingement, the meta-analysis revealed that the pooled sensitivity and specificity for the Neer test was 72% and 60%, respectively."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "22773322",
+          "locator": "Hegedus et al. (2012) Br J Sports Med — Shoulder physical exam meta-analysis"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.hawkins_kennedy",
+      "op": "add_record",
+      "record_id": "exam.hawkins_kennedy",
+      "record": {
+        "id": "exam.hawkins_kennedy",
+        "exam_type": "physical_test",
+        "region": "shoulder",
+        "name_en": "Hawkins-Kennedy Impingement Test",
+        "name_zh": "霍金斯－甘迺迪夾擠試驗（Hawkins-Kennedy Test）",
+        "aliases": [
+          "Hawkins test",
+          "Hawkins-Kennedy sign"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#shoulder_impingement"
+        ],
+        "screens_for_en": "Subacromial impingement of the supraspinatus tendon against the coracoacromial ligament",
+        "screens_for_zh": "棘上肌肌腱於喙肩韌帶下方之肩峰下夾擠刺激",
+        "supports_condition_ids": [
+          "cond.subacromial_impingement",
+          "cond.rotator_cuff"
+        ],
+        "procedure_en": "Patient seated or standing. Clinician passively elevates the shoulder to 90 degrees of forward flexion (in the sagittal or scapular plane) with the elbow flexed to 90 degrees, stabilizes the proximal arm, and gently internally rotates the humerus.",
+        "procedure_zh": "病人坐姿或站姿。檢查者將患側肩關節被動前屈 90°、肘關節屈曲 90°，固定上臂並溫和執行肱骨內旋動作。",
+        "positive_finding_en": "Reproduction of anterolateral or superior shoulder pain with internal rotation. A negative result helps reduce the probability of subacromial impingement (moderate sensitivity 79%), but does not rule out rotator cuff tendinopathy or deep tears alone.",
+        "positive_finding_zh": "內旋時重現肩前外側或上方疼痛。陰性結果有助降低肩峰下夾擠機率（敏感度 79%），但仍無法單憑一項排除旋轉肌袖病變。",
+        "limitations_en": "Pooled sensitivity 79% and specificity 59% (Hegedus 2012). Low specificity means a single positive test NEVER establishes a definitive diagnosis; common confounders include internal impingement, posterior capsule tightness, adhesive capsulitis, AC joint pathology, and SLAP lesions.",
+        "limitations_zh": "統合分析敏感度 79%、特異度 59%（Hegedus 2012）。特異度偏低故單一陽性絕不可等同確診；常見混淆包括關節囊沾黏、後關節囊緊繃、肩鎖關節炎與上盂唇損傷。",
+        "cautions_en": "Apply gentle torque only; avoid in acute anterior/posterior instability, acute humeral fracture, or recent rotator cuff surgery.",
+        "cautions_zh": "僅施以溫和內旋力道；急性肩關節不穩定、肱骨骨折或肩袖術後早期禁用。",
+        "accuracy": {
+          "sensitivity": "79%",
+          "specificity": "59%",
+          "lr_positive": null,
+          "population_en": "Meta-analysis of diagnostic accuracy studies for subacromial impingement (Hegedus 2012)",
+          "population_zh": "肩峰下夾擠診斷準確度統合分析（Hegedus 2012）",
+          "source": "pm_hegedus2012",
+          "quote_en": "For subacromial impingement, the meta-analysis revealed that the pooled sensitivity and specificity for the Neer test was 72% and 60%, respectively, for the Hawkins-Kennedy test was 79% and 59%, respectively, and for the painful arc was 53% and 76%, respectively."
+        },
+        "if_positive": {
+          "en": "Use as part of a shoulder impingement cluster (with painful arc and infraspinatus strength testing); refer for medical imaging if acute trauma, marked weakness, or red flags are present.",
+          "zh": "納入肩峰下夾擠檢查群組綜合判讀；若具急性外傷、明顯肌力喪失或紅旗警訊，轉診西醫進行影像與骨科評估。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_shoulder_impinge",
+              "quote_en": "Subacromial impingement has been reported to account for approximately 44% to 65% of all shoulder complaints."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_hegedus2012",
+              "quote_en": "for the Hawkins-Kennedy test was 79% and 59%, respectively"
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "22773322",
+          "locator": "Hegedus et al. (2012) Br J Sports Med — Shoulder physical exam meta-analysis"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.empty_can_jobe",
+      "op": "add_record",
+      "record_id": "exam.empty_can_jobe",
+      "record": {
+        "id": "exam.empty_can_jobe",
+        "exam_type": "physical_test",
+        "region": "shoulder",
+        "name_en": "Empty Can Test (Jobe Test)",
+        "name_zh": "空罐試驗（Jobe Test）",
+        "aliases": [
+          "Jobe test",
+          "Supraspinatus test"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#rotator_cuff"
+        ],
+        "screens_for_en": "Supraspinatus tendinopathy or full-thickness supraspinatus tendon tear",
+        "screens_for_zh": "棘上肌肌腱病變或棘上肌全層撕裂篩檢",
+        "supports_condition_ids": [
+          "cond.rotator_cuff",
+          "cond.subacromial_impingement"
+        ],
+        "procedure_en": "Patient seated or standing with arm elevated to 90 degrees in the scapular plane (30 degrees anterior to coronal plane), full internal rotation (thumb pointing downward as if emptying a can). Clinician applies steady downward resistance at the forearm while comparing bilateral strength and pain.",
+        "procedure_zh": "病人坐姿或站姿，患臂於肩胛平面（冠狀面前方 30°）抬高 90° 並完全內旋（拇指朝下如倒空罐子）。檢查者於前臂施加穩定向下阻力，對比雙側肌力與疼痛反應。",
+        "positive_finding_en": "True weakness (inability to hold against resistance compared with the unaffected side) is more specific for a supraspinatus tear than pain alone. A negative finding (symmetric full strength and no pain) lowers suspicion for a significant full-thickness supraspinatus tear.",
+        "positive_finding_zh": "與健側相比出現真性無力（難以抵抗阻力）對棘上肌撕裂具較高指向性，單純疼痛特異度較低。雙側對稱有力且無痛則降低全層斷裂可能性。",
+        "limitations_en": "Single-arm or double-arm Jobe testing cannot definitively confirm a full-thickness tear without imaging (PMID 37547080); pain inhibition from subacromial bursitis, cervical C5 radiculopathy, or suprascapular nerve entrapment frequently confounds weakness assessment.",
+        "limitations_zh": "單臂或雙臂空罐試驗均無法在無影像下單獨確診全層肌腱斷裂（PMID 37547080）；肩峰下滑囊炎疼痛抑制、頸椎 C5 神經根壓迫或肩胛上神經夾擠常造成假陽性無力。",
+        "cautions_en": "Apply gradual isometric resistance only; stop immediately if acute severe pain or shoulder giving-way occurs, and avoid in acute trauma/fracture.",
+        "cautions_zh": "僅施予漸進等長阻力；遇急性劇痛或肩部失力立即停止，急性外傷疑似骨折者禁測。",
+        "accuracy": {
+          "sensitivity": "varies (higher for weakness vs pain alone)",
+          "specificity": "varies (improved when weakness is criterion)",
+          "lr_positive": null,
+          "population_en": "Outpatient shoulder cohorts evaluated for full-thickness supraspinatus tear (PMID 37547080)",
+          "population_zh": "疑似全層棘上肌斷裂門診肩痛族群（PMID 37547080）",
+          "source": "sp_rotator_cuff_anat",
+          "quote_en": "The Jobe test is commonly used to diagnose full-thickness (FT) supraspinatus (SSP) tendon tear."
+        },
+        "if_positive": {
+          "en": "Pair with drop arm test, external rotation lag sign, and C5 myotome exam; refer to primary care/orthopedics for diagnostic ultrasound or MRI when acute traumatic weakness or suspected full-thickness tear is present.",
+          "zh": "合併落臂試驗、外旋滯後徵象與 C5 肌節神經檢查；若具急性外傷無力或懷疑全層撕裂，轉診西醫安排超音波或 MRI。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_rotator_cuff_anat",
+              "quote_en": "The Jobe test is commonly used to diagnose full-thickness (FT) supraspinatus (SSP) tendon tear."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_rotator_cuff_anat",
+              "quote_en": "Rotator cuff pathology is a frequent cause of shoulder pain, weakness, impaired overhead function, and glenohumeral instability."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "37547080",
+          "locator": "PubMed PMID 37547080 (2023) — Single-Arm and Double-Arm Jobe Test"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.spurling_test",
+      "op": "add_record",
+      "record_id": "exam.spurling_test",
+      "record": {
+        "id": "exam.spurling_test",
+        "exam_type": "physical_test",
+        "region": "cervical",
+        "name_en": "Spurling Test (Foraminal Compression Test)",
+        "name_zh": "史柏林試驗（Spurling Test／頸椎神經孔壓迫試驗）",
+        "aliases": [
+          "Spurling maneuver",
+          "Cervical foraminal compression test"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#cervical_radiculopathy"
+        ],
+        "screens_for_en": "Cervical nerve root compression / cervical radiculopathy via neural foraminal narrowing",
+        "screens_for_zh": "頸椎神經孔狹窄所致之頸神經根壓迫與神經根病變",
+        "supports_condition_ids": [
+          "cond.radiculopathy",
+          "cond.cervical_spondylosis"
+        ],
+        "procedure_en": "Patient seated upright. Ask patient to actively extend and laterally flex/rotate the cervical spine toward the symptomatic side; if no radicular symptoms occur, the clinician gently applies controlled axial downward pressure on the crown of the head (never forceful).",
+        "procedure_zh": "病人端坐。先請病人主動將頸部微伸展並向患側側屈旋轉；若尚未誘發神經根症狀，檢查者再於頭頂施加溫和受控之垂直軸向壓力（嚴禁猛力按壓）。",
+        "positive_finding_en": "Reproduction of radicular pain, burning, tingling, or paresthesia radiating down the ipsilateral upper extremity in a dermatomal distribution (localized neck pain alone is NOT a positive Spurling sign). A negative result does NOT rule out cervical radiculopathy due to variable/low sensitivity.",
+        "positive_finding_zh": "誘發同側上肢沿皮節放射之疼痛、灼熱或麻刺感（單純局部頸痛不算陽性）。因敏感度偏低且變異大，陰性結果絕不可排除頸神經根病變。",
+        "limitations_en": "Demonstrates high specificity but low-to-variable sensitivity (StatPearls PMID 29630204); a single positive Spurling test supports clinical suspicion but does NOT confirm the exact spinal level or etiology without full neurologic exam and MRI when indicated. Confounders include cervical facet arthropathy (local/referred non-dermatomal pain), myofascial trigger points, and thoracic outlet syndrome.",
+        "limitations_zh": "具高特異度但低至中等變異敏感度（StatPearls PMID 29630204）；單一陽性僅提高臨床懷疑，須配合完整肌節／皮節／反射檢查及必要 MRI 確認節段與病因；常見混淆含小面關節痛、肌筋膜激痛點與胸廓出口症候群。",
+        "cautions_en": "STRICTLY CONTRAINDICATED in suspected cervical fracture/trauma, atlantoaxial instability (rheumatoid arthritis, Down syndrome), cervical myelopathy (hyperreflexia, gait ataxia, Lhermitte sign), vertebral artery insufficiency, spinal malignancy, or severe osteoporosis.",
+        "cautions_zh": "疑似頸椎外傷骨折、寰樞椎不穩定（類風濕關節炎）、頸椎脊髓病變（反射亢進、步態不穩、Lhermitte 徵象）、椎動脈供血不足、脊椎腫瘤或嚴重骨質疏鬆者**嚴禁施測**。",
+        "accuracy": {
+          "sensitivity": "low-to-moderate (variable across studies)",
+          "specificity": "high (typically >85%)",
+          "lr_positive": null,
+          "population_en": "Patients with neck pain evaluated for cervical radiculopathy (StatPearls PMID 29630204)",
+          "population_zh": "頸痛病人評估頸神經根病變（StatPearls PMID 29630204）",
+          "source": "sp_cervical_radic",
+          "quote_en": "Various diagnostic accuracy studies on the validity of the Spurling test have demonstrated high specificity but variable sensitivity."
+        },
+        "if_positive": {
+          "en": "Perform full upper-extremity dermatomal sensory, myotomal strength, and deep tendon reflex exam plus myelopathy screen (Hoffmann/Babinski/gait); refer urgently if progressive motor deficit or myelopathy signs are present.",
+          "zh": "立即完成上肢皮節感覺、肌節肌力、深腱反射及脊髓病變篩檢（Babinski／步態）；若出現進行性肌無力或脊髓壓迫徵象須緊急轉診西醫。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_cervical_radic",
+              "quote_en": "Neck pain affects approximately 10% of the adult population at any given time."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_cervical_radic",
+              "quote_en": "Various diagnostic accuracy studies on the validity of the Spurling test have demonstrated high specificity but variable sensitivity."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29630204",
+          "locator": "StatPearls — Spurling Test (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.lachman_test",
+      "op": "add_record",
+      "record_id": "exam.lachman_test",
+      "record": {
+        "id": "exam.lachman_test",
+        "exam_type": "physical_test",
+        "region": "knee",
+        "name_en": "Lachman Test",
+        "name_zh": "拉赫曼試驗（Lachman Test）",
+        "aliases": [
+          "Anterior cruciate ligament Lachman test"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#knee_ligament"
+        ],
+        "screens_for_en": "Anterior cruciate ligament (ACL) tear / anterior tibial translation instability",
+        "screens_for_zh": "前十字韌帶（ACL）撕裂與脛骨前移不穩定篩檢",
+        "supports_condition_ids": [
+          "cond.meniscus_injury",
+          "cond.knee_osteoarthritis"
+        ],
+        "procedure_en": "Patient supine with the tested knee relaxed in 20-30 degrees of flexion. Clinician stabilizes the distal femur with one hand and grasps the proximal tibia with the other hand, pulling the tibia briskly anteriorly while assessing both translation amount and endpoint quality compared with the uninjured knee.",
+        "procedure_zh": "病人仰臥，患膝放鬆屈曲 20°–30°。檢查者一手固定股骨遠端，另一手握持脛骨近端快速向前牽拉，與健側比較脛骨前移幅度與終點阻力（堅實或軟弱）。",
+        "positive_finding_en": "Increased anterior tibial translation relative to the contralateral knee with a soft or mushy/absent endpoint. A firm, symmetric endpoint makes complete ACL rupture much less likely, though partial tears or acute hamstring guarding can yield false negatives.",
+        "positive_finding_zh": "與健側相比脛骨前移明顯增加且終點鬆軟或缺乏明確頓點。對稱堅實終點降低完全斷裂機率，但急性膕繩肌保護性痙攣或部分撕裂仍可出現假陰性。",
+        "limitations_en": "Widely considered the most sensitive bedside clinical test for ACL rupture (StatPearls PMID 32119302), though recent meta-analyses caution that earlier reviews overestimated accuracy when multiligament injuries were pooled (PMID 35150292). A single positive test does NOT confirm isolated ACL tear without MRI; confounders include posterior cruciate ligament (PCL) tear causing posterior tibial sag (false-positive anterior shift back to neutral) and hamstring spasm.",
+        "limitations_zh": "被視為床邊篩檢前十字韌帶斷裂最敏感之理學檢查（StatPearls PMID 32119302），但 2022 年統合分析提醒多韌帶損傷常高估準確度（PMID 35150292）；單一陽性不可在無 MRI 下確診，須先排除後十字韌帶斷裂所致脛骨後沉假陽性及膕繩肌痙攣。",
+        "cautions_en": "Inspect first for posterior tibial sag (PCL tear) and acute hemarthrosis; do not perform forceful translation in suspected tibial plateau/distal femur fracture or acute locked knee.",
+        "cautions_zh": "施測前先觀察有無脛骨後沉（後十字韌帶斷裂）與急性關節積血；疑似脛骨平台／股骨遠端骨折或急性關節卡鎖禁強力施測。",
+        "accuracy": {
+          "sensitivity": "high (traditionally ~80-85%; lower in isolated acute tears)",
+          "specificity": "high (~90-94%)",
+          "lr_positive": null,
+          "population_en": "Patients with suspected ACL tear (StatPearls PMID 32119302; PMID 35150292)",
+          "population_zh": "疑似前十字韌帶損傷病人（StatPearls PMID 32119302; PMID 35150292）",
+          "source": "sp_acl",
+          "quote_en": "The Lachman test is a physical examination maneuver used to assess the integrity of the anterior cruciate ligament in a suspected anterior cruciate ligament (ACL) injury."
+        },
+        "if_positive": {
+          "en": "Refer to orthopedics/sports medicine for knee radiographs (rule out avulsion/Segond fracture) and MRI to evaluate ACL, menisci, and collateral ligaments; do not rely solely on acupuncture for acute unstable ligament tears.",
+          "zh": "轉診骨科／運動醫學科安排 X 光（排除撕脫骨折）與 MRI 評估韌帶及半月板合併傷；急性不穩定韌帶斷裂不可僅以針灸處理。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_acl",
+              "quote_en": "The Lachman test is a physical examination maneuver used to assess the integrity of the anterior cruciate ligament in a suspected anterior cruciate ligament (ACL) injury."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_acl",
+              "quote_en": "The test is used to evaluate the anterior translation of the tibia in relation to the femur and is considered a variant of the anterior drawer test."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32119302",
+          "locator": "StatPearls — Lachman Test (2023)"
+        },
+        {
+          "type": "pubmed",
+          "id": "35150292",
+          "locator": "Knee Surg Sports Traumatol Arthrosc (2022) — ACL Clinical Tests Meta-Analysis"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.thessaly_test",
+      "op": "add_record",
+      "record_id": "exam.thessaly_test",
+      "record": {
+        "id": "exam.thessaly_test",
+        "exam_type": "physical_test",
+        "region": "knee",
+        "name_en": "Thessaly Test",
+        "name_zh": "塞薩利試驗（Thessaly Test）",
+        "aliases": [
+          "Dynamic weight-bearing meniscal test"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#knee_meniscus"
+        ],
+        "screens_for_en": "Medial or lateral meniscal tear under dynamic weight-bearing knee rotation",
+        "screens_for_zh": "動態負重旋轉下之內側或外側半月板撕裂篩檢",
+        "supports_condition_ids": [
+          "cond.meniscus_injury",
+          "cond.knee_osteoarthritis"
+        ],
+        "procedure_en": "Test the uninjured knee first for patient familiarity. Standing on one leg while holding the clinician's outstretched hands for balance only, the patient flexes the stance knee to 20 degrees (sometimes also 5 degrees) and smoothly rotates the femur internally and externally three times.",
+        "procedure_zh": "先測健側使病人熟悉動作。病人單腳站立（雙手輕握檢查者雙手僅作平衡輔助），將支撐膝微屈 20°（可輔以 5°），平穩地向內外旋轉身體與股骨三次。",
+        "positive_finding_en": "Joint-line discomfort/pain, catching, or locking sensation along the medial or lateral joint line during rotation. A negative test lowers suspicion of a symptomatic unstable meniscal tear but does not exclude degenerative or partial tears.",
+        "positive_finding_zh": "旋轉時於內側或外側關節線誘發疼痛、卡頓或鎖死感。陰性降低有症狀不穩定半月板撕裂可能性，但仍不可完全排除退化性或部分撕裂。",
+        "limitations_en": "Accuracy varies across outpatient cohorts and is comparable to joint-line tenderness and McMurray testing rather than standalone diagnostic (PMID 32983383); a single positive test NEVER confirms a meniscal tear. Confounders include knee osteoarthritis, patellofemoral pain, ACL instability, and collateral ligament sprains.",
+        "limitations_zh": "門診研究顯示診斷準確度與關節線壓痛及 McMurray 相當而非單獨確診工具（PMID 32983383）；單一陽性絕不等同確診，常見混淆包括膝退化性關節炎、髕股疼痛、前十字韌帶不穩定及側副韌帶扭傷。",
+        "cautions_en": "Contraindicated in acute inability to bear weight, suspected knee fracture, acute locked knee, severe balance impairment/high fall risk, or gross ligamentous instability.",
+        "cautions_zh": "無法負重、疑似膝部骨折、急性關節卡鎖、嚴重平衡障礙／高跌倒風險或明顯韌帶不穩定者禁測。",
+        "accuracy": {
+          "sensitivity": "moderate-to-high (varies ~65-90% across cohorts)",
+          "specificity": "moderate (~60-80%)",
+          "lr_positive": null,
+          "population_en": "Outpatient knee-pain cohorts evaluated for meniscal tears (PMID 32983383)",
+          "population_zh": "門診膝痛評估半月板撕裂族群（PMID 32983383）",
+          "source": "sp_meniscal",
+          "quote_en": "The aim of this study was to investigate the accuracy of the Thessaly test and comparing it with those of McMurray and Joint-line tenderness tests for diagnosing meniscal tears."
+        },
+        "if_positive": {
+          "en": "Combine with joint-line tenderness and McMurray test; refer to primary care or orthopedics for MRI evaluation if mechanical locking, recurrent effusion, or failure to respond to conservative care.",
+          "zh": "合併關節線壓痛與 McMurray 試驗判讀；若伴機械性卡鎖、反覆積液或保守治療無效，轉診西醫安排 MRI 評估。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_meniscal",
+              "quote_en": "The Thessaly test is a commonly used orthopedic test for meniscus tear evaluation."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_meniscal",
+              "quote_en": "The aim of this study was to investigate the accuracy of the Thessaly test and comparing it with those of McMurray and Joint-line tenderness tests for diagnosing meniscal tears."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32983383",
+          "locator": "PubMed PMID 32983383 (2020) — Comparison of Thessaly, Joint Line Tenderness, and McMurray"
+        },
+        {
+          "type": "pubmed",
+          "id": "34404437",
+          "locator": "PubMed PMID 34404437 (2021) — Thessaly Test Meniscal Extrusion"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.phalen_test",
+      "op": "add_record",
+      "record_id": "exam.phalen_test",
+      "record": {
+        "id": "exam.phalen_test",
+        "exam_type": "physical_test",
+        "region": "wrist_hand",
+        "name_en": "Phalen Test (Wrist Flexion Test)",
+        "name_zh": "法倫試驗（Phalen Test／屈腕壓迫試驗）",
+        "aliases": [
+          "Phalen maneuver",
+          "Phalen sign"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#carpal_tunnel"
+        ],
+        "screens_for_en": "Median nerve compression at the carpal tunnel (carpal tunnel syndrome)",
+        "screens_for_zh": "腕隧道處正中神經壓迫（腕隧道症候群）篩檢",
+        "supports_condition_ids": [
+          "cond.carpal_tunnel"
+        ],
+        "procedure_en": "Patient seated or standing. Ask patient to place the dorsal surfaces of both hands together with wrists maximally but unforcedly flexed (90 degrees), elbows relaxed, and hold for up to 60 seconds while reporting any paresthesia.",
+        "procedure_zh": "病人坐姿或站姿。請病人將雙手手背相貼使雙腕自然最大屈曲約 90°、手肘放鬆，維持最多 60 秒並記錄是否出現麻刺感及出現時間。",
+        "positive_finding_en": "Reproduction of numbness, tingling, or paresthesia in the median nerve distribution (palmar thumb, index, middle, and radial half of ring finger) within 60 seconds. A negative test does NOT exclude carpal tunnel syndrome, particularly in mild or very severe denervated cases.",
+        "positive_finding_zh": "60 秒內於正中神經支配區（掌側拇指、食指、中指及無名指橈側半）誘發麻木或針刺感。陰性結果不可排除腕隧道症候群（輕度或重度軸索喪失皆可能呈陰性）。",
+        "limitations_en": "Correlation with nerve conduction studies is imperfect (PMID 41133630); a single positive Phalen sign does NOT confirm carpal tunnel syndrome. Confounders include C6/C7 cervical radiculopathy, pronator teres syndrome, diabetic polyneuropathy, and wrist osteoarthritis limiting wrist flexion.",
+        "limitations_zh": "與神經傳導檢查之相關性並非絕對（PMID 41133630），單一陽性絕不等同確診腕隧道症候群；常見混淆包含 C6／C7 頸神經根壓迫、旋前圓肌症候群、糖尿病周邊神經病變及腕關節炎限制屈腕。",
+        "cautions_en": "Do not force wrist flexion in acute wrist trauma, rheumatoid wrist instability, or severe wrist arthritis.",
+        "cautions_zh": "急性腕部外傷、類風濕腕關節不穩定或重度腕關節炎切勿強迫過度屈腕。",
+        "accuracy": {
+          "sensitivity": "moderate (~50-75%)",
+          "specificity": "moderate (~60-80%)",
+          "lr_positive": null,
+          "population_en": "Patients evaluated for carpal tunnel syndrome against electrodiagnostic studies (PMID 41133630)",
+          "population_zh": "以神經傳導檢查對照評估之腕隧道症候群病人（PMID 41133630）",
+          "source": "sp_carpal_tunnel",
+          "quote_en": "Positive Tinel or Phalen signs are not always related to abnormal results in electroneurographic examinations of sensory and motor nerve fibers, which are intended to confirm final diagnoses."
+        },
+        "if_positive": {
+          "en": "Inspect for thenar eminence atrophy and abductor pollicis brevis weakness and screen cervical spine for double-crush radiculopathy; refer to primary care/neurology for nerve conduction studies if thenar atrophy, constant numbness, or progressive weakness is present.",
+          "zh": "檢查大魚際肌萎縮與外展拇短肌肌力並篩查頸椎雙重壓迫；若見大魚際萎縮、持續麻木或進行性無力，轉診西醫安排神經傳導檢查。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_carpal_tunnel",
+              "quote_en": "To compare the classification of CTS by the Phalen test with electromyography."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_carpal_tunnel",
+              "quote_en": "Positive Tinel or Phalen signs are not always related to abnormal results in electroneurographic examinations of sensory and motor nerve fibers, which are intended to confirm final diagnoses."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "41133630",
+          "locator": "PubMed PMID 41133630 (2025) — Correlations of Tinel and Phalen Signs with NCS"
+        },
+        {
+          "type": "pubmed",
+          "id": "32536790",
+          "locator": "PubMed PMID 32536790 (2020) — Phalen Test Positivation Time and EMG"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.tinel_wrist",
+      "op": "add_record",
+      "record_id": "exam.tinel_wrist",
+      "record": {
+        "id": "exam.tinel_wrist",
+        "exam_type": "physical_test",
+        "region": "wrist_hand",
+        "name_en": "Hoffmann-Tinel Sign at the Wrist",
+        "name_zh": "腕部提內爾徵象（Wrist Tinel Sign）",
+        "aliases": [
+          "Tinel sign carpal tunnel",
+          "Hoffmann-Tinel wrist sign"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#carpal_tunnel"
+        ],
+        "screens_for_en": "Median nerve irritation or focal demyelination/regeneration within the carpal tunnel",
+        "screens_for_zh": "腕隧道內正中神經受壓刺激或局部髓鞘損傷篩檢",
+        "supports_condition_ids": [
+          "cond.carpal_tunnel"
+        ],
+        "procedure_en": "Patient seated with forearm supinated and wrist resting in neutral on a flat surface. Clinician lightly taps 4-6 times with a fingertip or reflex hammer directly over the volar wrist crease at the carpal tunnel (over the median nerve).",
+        "procedure_zh": "病人坐姿，前臂旋後、手腕中立位平放。檢查者以指腹或叩診錘輕叩腕掌側橫紋正中（腕隧道正中神經走行處）4 至 6 下。",
+        "positive_finding_en": "Tingling, electric-shock, or pins-and-needles sensation radiating distally into the thumb, index, middle, or radial ring finger. A negative sign does NOT rule out carpal tunnel syndrome given limited sensitivity.",
+        "positive_finding_zh": "向遠端拇指、食指、中指或無名指橈側放射之觸電感或麻刺感。因敏感度有限，陰性結果絕不可排除腕隧道症候群。",
+        "limitations_en": "Systematic review and meta-analysis (PMID 42254332) highlights widely variable diagnostic accuracy depending on percussion technique and limited standalone sensitivity; false positives also occur in generalized polyneuropathy or hypermobility syndromes (PMID 41245868). Never diagnose CTS from a positive Tinel sign alone.",
+        "limitations_zh": "2026 年系統性回顧與統合分析指出叩診手法差異導致準確度變異大且單獨敏感度不足（PMID 42254332），廣泛多發性神經病變或關節過度活動亦可見假陽性；絕不可單憑陽性確診腕隧道症候群。",
+        "cautions_en": "Tap gently only; avoid direct percussion over open wounds, acute wrist fractures, or local skin infection.",
+        "cautions_zh": "僅輕柔叩擊；避開開放傷口、急性腕骨骨折或局部皮膚感染處。",
+        "accuracy": {
+          "sensitivity": "low-to-moderate (widely variable by technique)",
+          "specificity": "moderate-to-high",
+          "lr_positive": null,
+          "population_en": "Systematic review and meta-analysis of carpal tunnel syndrome cohorts (PMID 42254332)",
+          "population_zh": "腕隧道症候群診斷系統性回顧與統合分析（PMID 42254332）",
+          "source": "sp_carpal_tunnel",
+          "quote_en": "The Hoffmann-Tinel sign is used to diagnose and assess Carpal Tunnel Syndrome (CTS) but reported diagnostic accuracy varies widely, with multiple methods used to perform the test."
+        },
+        "if_positive": {
+          "en": "Pair with Phalen test, sensory mapping of median vs ulnar digits, and thenar motor exam; refer for electrodiagnostic studies if motor weakness, atrophy, or refractory nocturnal paresthesias occur.",
+          "zh": "配合 Phalen 試驗、正中與尺神經指端感覺對照及大魚際肌力檢查；若伴肌無力、萎縮或持續夜間麻醒，轉診西醫安排神經傳導檢查。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_carpal_tunnel",
+              "quote_en": "The Hoffmann-Tinel sign is used to diagnose and assess Carpal Tunnel Syndrome (CTS) but reported diagnostic accuracy varies widely, with multiple methods used to perform the test."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_carpal_tunnel",
+              "quote_en": "Positive Tinel or Phalen signs are not always related to abnormal results in electroneurographic examinations of sensory and motor nerve fibers, which are intended to confirm final diagnoses."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42254332",
+          "locator": "PubMed PMID 42254332 (2026) — Hoffmann-Tinel Sign Meta-Analysis"
+        },
+        {
+          "type": "pubmed",
+          "id": "41133630",
+          "locator": "PubMed PMID 41133630 (2025) — Tinel and Phalen vs NCS"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.monofilament_10g",
+      "op": "add_record",
+      "record_id": "exam.monofilament_10g",
+      "record": {
+        "id": "exam.monofilament_10g",
+        "exam_type": "physical_test",
+        "region": "neurologic",
+        "name_en": "10-g Semmes-Weinstein Monofilament Test",
+        "name_zh": "10 克單絲尼龍壓力覺測試（10-g Monofilament Test）",
+        "aliases": [
+          "Semmes-Weinstein monofilament test",
+          "Loss of protective sensation (LOPS) screen"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#peripheral_neuropathy"
+        ],
+        "screens_for_en": "Loss of protective sensation (LOPS) and diabetic foot ulceration risk in peripheral neuropathy",
+        "screens_for_zh": "周邊神經病變所致足底保護性感覺喪失（LOPS）與糖尿病足潰瘍風險篩檢",
+        "supports_condition_ids": [
+          "cond.diabetic_neuropathy",
+          "cond.peripheral_neuropathy"
+        ],
+        "procedure_en": "First demonstrate the sensation on the patient's forehead or hand. With patient's eyes closed and feet resting comfortably, apply a calibrated 10-g nylon monofilament perpendicularly to intact plantar skin (avoiding calluses, scars, or ulcers—typically great toe, 1st/3rd/5th metatarsal heads) until the filament buckles into a C-shape for ~1 second; include occasional sham touches and ask the patient to say 'yes' when felt.",
+        "procedure_zh": "先於病人前額或手背示範觸感。請病人閉眼，將校正 10 克尼龍單絲垂直輕壓完整足底皮膚（避開厚繭、疤痕與潰瘍，常測大趾腹及第 1、3、5 蹠骨頭）至單絲彎曲呈 C 字形約 1 秒，並穿插空白測試請病人回報是否感覺到。",
+        "positive_finding_en": "Inability to perceive the 10-g monofilament at one or more tested plantar sites indicates loss of protective sensation (LOPS) and elevated risk of neuropathic foot ulceration. A normal (negative) result does NOT exclude early small-fiber or mild peripheral neuropathy.",
+        "positive_finding_zh": "一處以上足底測點無法察覺 10 克單絲壓力即提示保護性感覺喪失與足部潰瘍高風險。正常結果（陰性）絕不可排除早期小纖維或輕度周邊神經病變。",
+        "limitations_en": "Detects advanced large-fiber protective sensation loss rather than early small-fiber neuropathy (PMID 39329628; PMID 37989348); a single abnormal site indicates LOPS risk but requires combination with 128-Hz vibration, pinprick/temperature, ankle reflexes, and physician metabolic workup to establish etiology. Confounders include plantar calluses, cold feet, edema, and uncalibrated fatigued filaments.",
+        "limitations_zh": "主要偵測較晚期大纖維保護性感覺喪失，對早期小纖維神經病變敏感度低（PMID 39329628）；單一異常提示潰瘍高風險，但須合併 128 Hz 音叉震動覺、針刺／溫覺、踝反射與西醫代謝病因檢查，且足底厚繭、水腫或單絲疲乏皆會干擾結果。",
+        "cautions_en": "NEVER apply monofilament directly onto open foot ulcers, necrotic tissue, or infected wounds; loss of protective sensation is a CRITICAL safety flag for acupuncture/moxibustion clinics (strictly avoid direct heat/moxibustion on insensate feet to prevent severe burns and MRSA infection).",
+        "cautions_zh": "嚴禁直接按壓開放性足部潰瘍、壞死組織或感染傷口；篩出保護性感覺喪失為針灸門診重大安全警訊，該部位嚴禁直接熱敷或無嚴密控溫之艾灸以免造成嚴重燙傷與感染。",
+        "accuracy": {
+          "sensitivity": "low-to-moderate for early DPN; higher for LOPS/ulcer risk",
+          "specificity": "high for LOPS",
+          "lr_positive": null,
+          "population_en": "Patients with diabetes screened for loss of protective sensation (PMID 39329628)",
+          "population_zh": "糖尿病足保護性感覺喪失篩檢族群（PMID 39329628）",
+          "source": "sp_neuropathy",
+          "quote_en": "The resulting reduction in protective sensitivity in the plantar region requires early detection to prevent ulceration and ultimately amputation. The primary method employed for evaluating this sensitivity loss is the 10 gf Semmes-Weinstein monofilament test."
+        },
+        "if_positive": {
+          "en": "Document impaired foot sensation as a clinic thermal/moxibustion safety precaution; refer to primary care or podiatry for comprehensive diabetic foot exam, glycemic/B12/thyroid workup, protective footwear, and urgent care if any ulcer or redness is present.",
+          "zh": "將足部感覺減退記錄為門診熱敷與艾灸安全警訊；轉診西醫或足病科進行完整足部評估、血糖／B12／甲狀腺檢查與防護鞋衛教，若有破皮紅腫立即就醫。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_neuropathy",
+              "quote_en": "The primary method employed for evaluating this sensitivity loss is the 10 gf Semmes-Weinstein monofilament test."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_neuropathy",
+              "quote_en": "The resulting reduction in protective sensitivity in the plantar region requires early detection to prevent ulceration and ultimately amputation."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "39329628",
+          "locator": "PubMed PMID 39329628 (2024) — 10-g Semmes-Weinstein Monofilament for Diabetic Foot"
+        },
+        {
+          "type": "pubmed",
+          "id": "37989348",
+          "locator": "PubMed PMID 37989348 (2023) — 10-g Monofilament Diagnostic Limitations"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.tuning_fork_128hz",
+      "op": "add_record",
+      "record_id": "exam.tuning_fork_128hz",
+      "record": {
+        "id": "exam.tuning_fork_128hz",
+        "exam_type": "physical_test",
+        "region": "neurologic",
+        "name_en": "128-Hz Tuning Fork Vibration Sense Test",
+        "name_zh": "128 Hz 音叉震動覺測試（128-Hz Vibration Sense Test）",
+        "aliases": [
+          "128-Hz vibration test",
+          "Distal vibratory sensation exam"
+        ],
+        "curriculum_refs": [
+          "swcs2_lab#peripheral_neuropathy"
+        ],
+        "screens_for_en": "Large-fiber dorsal-column / peripheral sensory neuropathy (diabetic, B12-deficiency, or toxic neuropathy)",
+        "screens_for_zh": "大纖維周邊感覺神經病變與脊髓背柱傳導障礙（糖尿病、維生素 B12 缺乏或藥物相關神經病變）",
+        "supports_condition_ids": [
+          "cond.diabetic_neuropathy",
+          "cond.peripheral_neuropathy"
+        ],
+        "procedure_en": "Strike a 128-Hz tuning fork gently and demonstrate vibration on the patient's sternum or wrist. With patient's eyes closed, place the vibrating base firmly on the bony prominence of the dorsal interphalangeal joint of the great toe (comparing side-to-side and against the clinician's own perception, or testing on/off discrimination); if diminished distally, move proximally (medial malleolus, tibial tuberosity) to map the gradient.",
+        "procedure_zh": "輕敲 128 Hz 音叉先於病人胸骨或手腕示範震動感。請病人閉眼，將震動音叉底座穩定置於大腳趾趾間關節背側骨突（對比雙側並與檢查者自身感覺對照或採有無震動辨識）；若遠端減退則向近端內踝、脛骨粗隆測試以界定感覺梯度。",
+        "positive_finding_en": "Absent or markedly diminished vibration perception at the great toes (often earlier than 10-g monofilament loss) indicates large-fiber sensory neuropathy or dorsal-column dysfunction. A normal test does NOT rule out pure small-fiber neuropathy (burning pain/temperature loss).",
+        "positive_finding_zh": "大腳趾震動覺消失或明顯早於檢查者減退（常早於單絲異常），提示大纖維感覺神經病變或背柱功能障礙。正常結果不可排除純小纖維神經病變（灼痛／溫痛覺異常）。",
+        "limitations_en": "Vibration threshold normally declines mildly with advancing age (>65-70 years), creating potential false positives in older adults; a single abnormal vibration exam does NOT identify etiology (diabetes, B12 deficiency, alcohol, chemotherapy, spinal stenosis) and must be paired with 10-g monofilament, pinprick/temperature, reflexes, and lab workup (PMID 42928304).",
+        "limitations_zh": "高齡者（>65–70 歲）遠端震動閾值可能輕度生理性下降造成假陽性；單一異常無法判定病因（糖尿病、B12 缺乏、酒精、化療或脊髓病變），須搭配 10 克單絲、針刺／溫覺、深腱反射及抽血檢查（PMID 42928304）。",
+        "cautions_en": "Avoid pressing over ulcerated, acutely fractured, or severely tender bony prominences; remember to use a 128-Hz fork (NOT 512-Hz hearing fork) for vibratory sensation.",
+        "cautions_zh": "避開潰瘍、急性骨折或劇痛骨突；震動覺篩檢必用 128 Hz 音叉（不可誤用 512 Hz 聽力音叉）。",
+        "accuracy": {
+          "sensitivity": "moderate-to-high for large-fiber DPN",
+          "specificity": "moderate (decreases in older age)",
+          "lr_positive": null,
+          "population_en": "Clinical consensus on diabetic sensorimotor polyneuropathy evaluation (PMID 42928304)",
+          "population_zh": "糖尿病感覺運動多發性神經病變臨床評估共識（PMID 42928304）",
+          "source": "sp_neuropathy",
+          "quote_en": "Diabetic sensorimotor polyneuropathy (DSPN), the most common form of diabetic peripheral neuropathy (DPN), is a chronic complication of diabetes associated with sensory loss, foot ulceration, lower-limb amputation, reduced quality of life, and increased mortality."
+        },
+        "if_positive": {
+          "en": "Pair with 10-g monofilament, Romberg/gait balance check, and ankle reflexes; refer to primary care for neuropathy workup (HbA1c, vitamin B12, TSH, SPEP as indicated) and flag clinic thermal/fall safety precautions.",
+          "zh": "合併 10 克單絲、Romberg／步態平衡與踝反射檢查；轉診西醫進行神經病變病因檢驗（糖化血色素、維生素 B12、甲狀腺功能等），並標記門診防燙與防跌安全注意。"
+        },
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_neuropathy",
+              "quote_en": "Diabetic sensorimotor polyneuropathy (DSPN), the most common form of diabetic peripheral neuropathy (DPN), is a chronic complication of diabetes associated with sensory loss, foot ulceration, lower-limb amputation, reduced quality of life, and increased mortality."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_neuropathy",
+              "quote_en": "Diabetic sensorimotor polyneuropathy (DSPN), the most common form of diabetic peripheral neuropathy (DPN), is a chronic complication of diabetes associated with sensory loss, foot ulceration, lower-limb amputation, reduced quality of life, and increased mortality."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42928304",
+          "locator": "PubMed PMID 42928304 (2026) — Diabetic Sensorimotor Polyneuropathy Clinical Consensus"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "package_id": "package22_swcs_clinical_integration",
+  "dispatch_ref": "SOL Master Dispatch P22 — SWCS 1-3 Clinical Knowledge Integration",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p22-swcs-clinical-integration-20261223",
+  "base_main_sha": "290f89e5",
+  "created_at": "2026-12-23",
+  "non_duplication_check": "Verified zero overlap with Package 05 (50 canonical exams) and Package 06 (B/C/D landed conditions & Track A/E).",
+  "deliverables": [
+    {
+      "file": "data/staging/package22/batch1_exam_condition_symptom_links.patch.json",
+      "items": 28,
+      "scope": "21 MSK/neuro condition sign_symptom_ids + 7 exam supports_condition_ids; resolves 14 of 20 previously unreachable exams from Symptoms."
+    },
+    {
+      "file": "data/staging/package22/batch2_new_swcs_exams.patch.json",
+      "items": 10,
+      "scope": "10 new SWCS2/NCBAHM physical exams (Neer, Hawkins-Kennedy, Empty Can/Jobe, Spurling, Lachman, Thessaly, Phalen, Wrist Tinel, 10-g Monofilament, 128-Hz Tuning Fork)."
+    },
+    {
+      "file": "data/staging/package22/swcs_symptom_tree_integration.json",
+      "domains": 7,
+      "scope": "7-domain Symptom -> Anatomy -> Biomedical differential -> Physical exam -> Red flags -> TCM pattern -> Treatment considerations structured learning tree (100% canonical/staged ID verified)."
+    }
+  ],
+  "claude_integration_notes": [
+    "6 remaining unreachable exams (exam.anterior_drawer_knee, exam.posterior_drawer_knee, exam.valgus_stress_knee, exam.varus_stress_knee, exam.knee_ml_stability, exam.ober_test) lack dedicated canonical knee-ligament (ACL/PCL/MCL/LCL) or IT-band syndrome condition cards in condition_canon_shortlist.json; deferred rather than inventing unauthorized condition IDs.",
+    "New source keys referenced in batch2_new_swcs_exams.patch.json (sp_cervical_radic, sp_carpal_tunnel, sp_neuropathy) should be added to clinical_exams.json top-level sources registry when Claude ingests batch2 (all PubMed PMIDs are provided in patch item sources: 22773322, 37547080, 29630204, 32119302, 35150292, 32983383, 34404437, 41133630, 32536790, 42254332, 39329628, 37989348, 42928304)."
+  ]
+}

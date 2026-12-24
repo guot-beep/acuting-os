@@ -1,0 +1,485 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package22_swcs_clinical_integration",
+  "batch": "batch1_relations",
+  "branch": "antigravity/p22-swcs-clinical-integration-20261223",
+  "base_main_sha": "290f89e5",
+  "scope": "P22: Restore Symptom -> Condition -> Exam reachability across 7 MSK/neuro domains (21 condition sign_symptom_ids links + 7 exam supports_condition_ids links; resolves 14 of 20 previously unreachable exams).",
+  "items": [
+    {
+      "item_id": "package22.batch1.cond.subacromial_impingement.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.subacromial_impingement",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.shoulder_pain"
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "22773322",
+          "locator": "Hegedus et al. (2012) Br J Sports Med — Shoulder physical exam"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.shoulder_instability.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.shoulder_instability",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.shoulder_pain",
+        "sym.weakness"
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "22773322",
+          "locator": "Hegedus et al. (2012) Br J Sports Med — Shoulder instability"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.spondylolisthesis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.spondylolisthesis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain",
+        "sym.radiating_leg_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lumbar",
+          "locator": "curriculum/conditions/LBP1.md (Bastyr SWCS2 lumbar differential)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.spondylolysis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.spondylolysis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lumbar",
+          "locator": "curriculum/conditions/LBP1.md (Bastyr SWCS2 lumbar differential)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.ankylosing_spondylitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.ankylosing_spondylitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain",
+        "sym.morning_stiffness"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lumbar",
+          "locator": "curriculum/conditions/LBP1.md (inflammatory back pain)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.sciatica.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.sciatica",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain",
+        "sym.radiating_leg_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lumbar",
+          "locator": "curriculum/conditions/LBP1.md (sciatica presentation)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.patellofemoral_pain.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.patellofemoral_pain",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.knee_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Patellofemoral pain screening"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.patellar_tendinopathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.knee_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Anterior knee tendinopathy"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.radiculopathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.radiculopathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.neck_pain",
+        "sym.low_back_pain",
+        "sym.radiating_leg_pain",
+        "sym.numbness",
+        "sym.weakness"
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29630204",
+          "locator": "StatPearls — Spurling Test / Cervical Radiculopathy (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.thoracic_outlet_syndrome.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.thoracic_outlet_syndrome",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.neck_pain",
+        "sym.shoulder_pain",
+        "sym.numbness",
+        "sym.weakness"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Adson/Wright TOS screening"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.cubital_tunnel_syndrome.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.cubital_tunnel_syndrome",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.elbow_pain",
+        "sym.numbness",
+        "sym.weakness"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Ulnar nerve entrapment (Tinel elbow)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.peroneal_nerve_entrapment.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.peroneal_nerve_entrapment",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.knee_pain",
+        "sym.numbness",
+        "sym.weakness",
+        "sym.unsteady_gait"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Neuro",
+          "locator": "Bastyr SWCS2 Neurologic Exam — Peroneal neuropathy/foot drop"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.radial_nerve_palsy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.radial_nerve_palsy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.wrist_hand_pain",
+        "sym.weakness",
+        "sym.numbness"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Neuro",
+          "locator": "Bastyr SWCS2 Neurologic Exam — Radial nerve wrist drop"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.lateral_epicondylitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.lateral_epicondylitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.elbow_pain",
+        "sym.weakness"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Cozen/Mills lateral epicondylitis"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.medial_epicondylitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.medial_epicondylitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.elbow_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Elbow tendinopathy differential"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.de_quervain.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.de_quervain",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.wrist_hand_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Finkelstein test for De Quervain tenosynovitis"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.ankle_sprain.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.ankle_sprain",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.ankle_foot_pain",
+        "sym.joint_swelling"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Ankle drawer stability tests"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.plantar_fasciitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.plantar_fasciitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.heel_pain",
+        "sym.ankle_foot_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Heel pain differential"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.achilles_tendinopathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.achilles_tendinopathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.heel_pain",
+        "sym.ankle_foot_pain"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Achilles tendinopathy / Thompson screen"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.numbness",
+        "sym.weakness",
+        "sym.unsteady_gait",
+        "sym.ankle_foot_pain"
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "39329628",
+          "locator": "PubMed PMID 39329628 (2024) — Semmes-Weinstein Monofilament for Diabetic Foot"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.cond.hip_osteoarthritis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.hip_osteoarthritis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.hip_pain",
+        "sym.limb_stiffness",
+        "sym.unsteady_gait"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — FABER / Scour hip assessment"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.exam.kernig_sign.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.kernig_sign",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.meningitis"
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29261975",
+          "locator": "StatPearls — Bacterial Meningitis (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.exam.brudzinski_sign.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.brudzinski_sign",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.meningitis"
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29261975",
+          "locator": "StatPearls — Bacterial Meningitis (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.exam.thompson_test.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.thompson_test",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.achilles_tendinopathy"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Thompson test for Achilles rupture/pathology"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.exam.adson_test.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.adson_test",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.thoracic_outlet_syndrome"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Adson maneuver for thoracic outlet syndrome"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.exam.wright_test.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.wright_test",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.thoracic_outlet_syndrome"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Wright hyperabduction test for TOS"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.exam.morton_test.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.morton_test",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.morton_neuroma"
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "SWCS2_Lab",
+          "locator": "Bastyr SWCS2 Lab — Morton squeeze test for interdigital neuroma"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch1.exam.painful_arc.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.painful_arc",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.subacromial_impingement"
+      ],
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "22773322",
+          "locator": "Hegedus et al. (2012) Br J Sports Med — Subacromial impingement"
+        }
+      ]
+    }
+  ]
+}

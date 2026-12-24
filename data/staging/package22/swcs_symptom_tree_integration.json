@@ -1,0 +1,367 @@
+{
+  "package_id": "package22_swcs_clinical_integration",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "base_main_sha": "290f89e5",
+  "principle": "Single positive physical exam findings NEVER equal confirmed diagnosis; always integrate history, exam clusters, red-flag triage, and medical imaging/electrodiagnostics when indicated. No 1:1 Western-to-TCM equivalence.",
+  "domains": [
+    {
+      "domain_id": "p22.shoulder_pain",
+      "title_zh": "肩部疼痛",
+      "title_en": "Shoulder Pain",
+      "symptom_ids": [
+        "sym.shoulder_pain",
+        "sym.limb_stiffness"
+      ],
+      "anatomy_zh": "盂肱關節、肩鎖關節、肩峰下空間（棘上肌肌腱、肩峰下滑囊）、旋轉肌袖四肌、肱二頭肌長頭肌腱、肩胛盂唇及臂神經叢；並須留意橫膈／心臟／膽囊轉移痛。",
+      "anatomy_en": "Glenohumeral joint, AC joint, subacromial space (supraspinatus tendon, subacromial bursa), rotator cuff complex, long head of biceps tendon, glenoid labrum, brachial plexus; always consider referred cardiac/diaphragmatic/hepatobiliary pain.",
+      "biomedical_differentials": [
+        "cond.subacromial_impingement",
+        "cond.rotator_cuff",
+        "cond.frozen_shoulder",
+        "cond.shoulder_labral_tear",
+        "cond.shoulder_instability",
+        "cond.thoracic_outlet_syndrome"
+      ],
+      "physical_exams": [
+        "exam.painful_arc",
+        "exam.neer_impingement",
+        "exam.hawkins_kennedy",
+        "exam.empty_can_jobe",
+        "exam.drop_arm",
+        "exam.apley_scratch",
+        "exam.speed_test",
+        "exam.yergason_test",
+        "exam.obrien_test"
+      ],
+      "red_flags_zh": [
+        "左肩／雙肩轉移痛合併胸悶、呼吸困難、冒冷汗或噁心（排除急性冠心症）",
+        "外傷後肩部畸形、無法主動外展或神經血管缺損（排除脫臼／骨折／急性全層撕裂）",
+        "肩關節急性紅腫熱痛合併發燒（排除化膿性關節炎）",
+        "無外傷夜痛伴體重驟降或癌症史（排除轉移性骨腫瘤／Pancoast 肺尖腫瘤）"
+      ],
+      "red_flags_en": [
+        "Left/bilateral shoulder pain with chest pressure, dyspnea, diaphoresis, or nausea (rule out ACS)",
+        "Post-traumatic deformity, inability to abduct, or neurovascular deficit (dislocation/fracture/acute massive cuff tear)",
+        "Acutely hot, swollen shoulder with fever (rule out septic arthritis)",
+        "Night pain with unexplained weight loss or cancer history (bone metastasis / Pancoast tumor)"
+      ],
+      "tcm_patterns": [
+        "pattern.wind_cold_damp_bi",
+        "pattern.qi_stagnation_blood_stasis",
+        "pattern.liver_blood_deficiency"
+      ],
+      "treatment_considerations_zh": "先排除心源性與外傷骨折／全層斷裂紅旗；依經絡循行區分前肩（手太陰／手陽明，如 LI15、肩前）、外側（手少陽 TE14）與後肩（手太陽 SI9、SI11）；胸肩交界穴（如 GB21、SI14、LU1–2）嚴格控深防氣胸；結凍期五十肩避免暴力鬆動。",
+      "treatment_considerations_en": "Exclude cardiac referral, fracture, and acute massive tear first; differentiate by channel region (anterior LU/LI incl. LI15 & Jianqian, lateral TE14, posterior SI9/SI11); enforce strict thoracic/supraclavicular depth limits (GB21, SI14, LU1-2) to prevent pneumothorax; avoid aggressive forceful manipulation in acute freezing adhesive capsulitis."
+    },
+    {
+      "domain_id": "p22.cervical_pain",
+      "title_zh": "頸椎疼痛",
+      "title_en": "Cervical / Neck Pain",
+      "symptom_ids": [
+        "sym.neck_pain",
+        "sym.upper_back_pain",
+        "sym.limb_stiffness"
+      ],
+      "anatomy_zh": "頸椎 C1–C7 椎體、椎間盤、鉤椎與小面關節、C1–C8 神經根、頸段脊髓、椎動脈、上斜方肌／提肩胛肌／胸鎖乳突肌及臂神經叢。",
+      "anatomy_en": "Cervical vertebrae C1-C7, intervertebral discs, uncovertebral/facet joints, C1-C8 nerve roots, cervical spinal cord, vertebral arteries, upper trapezius/levator scapulae/SCM, and brachial plexus.",
+      "biomedical_differentials": [
+        "cond.neck_pain_stiff",
+        "cond.cervical_spondylosis",
+        "cond.whiplash",
+        "cond.radiculopathy",
+        "cond.thoracic_outlet_syndrome",
+        "cond.meningitis"
+      ],
+      "physical_exams": [
+        "exam.spurling_test",
+        "exam.cervical_compression",
+        "exam.cervical_distraction",
+        "exam.adson_test",
+        "exam.wright_test",
+        "exam.deep_tendon_reflexes",
+        "exam.babinski_sign",
+        "exam.kernig_sign",
+        "exam.brudzinski_sign"
+      ],
+      "red_flags_zh": [
+        "高燒、劇烈頭痛、頸僵畏光或意識改變（排除腦膜炎，立即 911）",
+        "突發劇烈單側頸痛伴 Horner 徵象、眩暈、複視、構音困難或共濟失調（排除頸／椎動脈剝離）",
+        "雙手精細動作退步、步態不穩、反射亢進或 Babinski 陽性（頸椎脊髓病變）",
+        "高能量外傷、類風濕寰樞不穩、進行性上肢肌力喪失或惡性腫瘤史"
+      ],
+      "red_flags_en": [
+        "Fever, severe headache, neck stiffness, photophobia, or altered mentation (rule out meningitis — call 911)",
+        "Sudden severe unilateral neck pain with Horner syndrome, vertigo, diplopia, dysarthria, or ataxia (cervical artery dissection)",
+        "Clumsy hands, gait ataxia, hyperreflexia, or positive Babinski (cervical myelopathy)",
+        "Major trauma, RA atlantoaxial instability, progressive limb weakness, or malignancy history"
+      ],
+      "tcm_patterns": [
+        "pattern.wind_cold_damp_bi",
+        "pattern.qi_stagnation_blood_stasis",
+        "pattern.liver_yang_rising",
+        "pattern.kidney_yin_deficiency"
+      ],
+      "treatment_considerations_zh": "外傷、脊髓病變或類風濕不穩禁行頸椎軸壓挑釁試驗（Spurling／壓頂）；後頸上段枕下區（GV15、GV16、GB20、BL10）嚴格控制深度與向對側眼／鼻尖方向，嚴禁向延髓腦幹方向深刺；先排除腦膜炎與動脈剝離再行針灸。",
+      "treatment_considerations_en": "Contraindicate axial-loading provocation tests (Spurling/compression) in trauma, myelopathy, or RA instability; strictly limit depth and avoid cranial-medullary angulation at suboccipital points (GV15, GV16, GB20, BL10); clear meningitis and arterial dissection before acupuncture."
+    },
+    {
+      "domain_id": "p22.lumbar_pain",
+      "title_zh": "腰椎疼痛",
+      "title_en": "Lumbar / Low Back Pain",
+      "symptom_ids": [
+        "sym.low_back_pain",
+        "sym.radiating_leg_pain",
+        "sym.morning_stiffness"
+      ],
+      "anatomy_zh": "腰椎 L1–L5、薦髂關節、腰椎間盤、黃韌帶與椎管／神經孔、馬尾神經叢、坐骨神經、豎脊肌／腰方肌／梨狀肌，及腹主動脈與腎臟轉移痛源。",
+      "anatomy_en": "Lumbar vertebrae L1-L5, sacroiliac joints, intervertebral discs, spinal canal/foramina, cauda equina, sciatic nerve, erector spinae/quadratus lumborum/piriformis, plus retroperitoneal/aortic/renal referral sources.",
+      "biomedical_differentials": [
+        "cond.acute_lumbar_sprain",
+        "cond.chronic_low_back_pain",
+        "cond.lumbar_disc_herniation",
+        "cond.sciatica",
+        "cond.lumbar_spinal_stenosis",
+        "cond.spondylolisthesis",
+        "cond.spondylolysis",
+        "cond.ankylosing_spondylitis"
+      ],
+      "physical_exams": [
+        "exam.straight_leg_raise",
+        "exam.slump_test",
+        "exam.bonnet_test",
+        "exam.minors_sign",
+        "exam.faber_patrick",
+        "exam.yeoman_test",
+        "exam.piriformis_test",
+        "exam.deep_tendon_reflexes",
+        "exam.gait_assessment"
+      ],
+      "red_flags_zh": [
+        "鞍部麻木、急性尿滯留／大小便失禁或雙側下肢進行性無力（馬尾症候群 — 立即急診手術評估）",
+        "老年／高血壓／吸菸者突發撕裂樣腰背痛合併低血壓或搏動性腹塊（腹主動脈瘤破裂 — 立即 911）",
+        "發燒、靜脈藥癮或免疫低下合併脊椎劇烈叩痛（脊椎硬膜外膿瘍／骨髓炎）",
+        "惡性腫瘤史、不明原因體重減輕、夜間靜息劇痛或骨質疏鬆跌倒後壓迫性骨折"
+      ],
+      "red_flags_en": [
+        "Saddle anesthesia, acute urinary retention/incontinence, or bilateral progressive leg weakness (cauda equina syndrome — immediate ED)",
+        "Sudden tearing back/flank pain with hypotension or pulsatile abdominal mass (ruptured AAA — call 911)",
+        "Fever, IV drug use, or immunocompromise with focal spinal percussion tenderness (epidural abscess/osteomyelitis)",
+        "History of cancer, unexplained weight loss, unrelenting night pain, or fragility fracture risk"
+      ],
+      "tcm_patterns": [
+        "pattern.kidney_yang_deficiency",
+        "pattern.kidney_yin_deficiency",
+        "pattern.wind_cold_damp_bi",
+        "pattern.qi_stagnation_blood_stasis"
+      ],
+      "treatment_considerations_zh": "馬尾症候群與腹主動脈瘤為零延遲急診轉診；神經張力試驗（SLR／Slump）僅作篩檢不可單獨確診椎間盤突出；上腰背腎區（BL23 以上／BL52）注意腎臟深度；指導核心穩定與漸進活動，避免急性期長期臥床。",
+      "treatment_considerations_en": "Cauda equina syndrome and ruptured AAA demand zero-delay emergency transfer; neural tension tests (SLR/Slump) screen but do not confirm disc herniation alone; observe kidney depth precautions in upper lumbar/flank points; combine acupuncture with graded mobility rather than prolonged bed rest."
+    },
+    {
+      "domain_id": "p22.knee_pain",
+      "title_zh": "膝關節疼痛",
+      "title_en": "Knee Pain",
+      "symptom_ids": [
+        "sym.knee_pain",
+        "sym.joint_swelling",
+        "sym.limb_stiffness"
+      ],
+      "anatomy_zh": "股脛關節與髕股關節、內外側半月板、前後十字韌帶（ACL/PCL）、內外側副韌帶（MCL/LCL）、髕腱與鵝足滑囊、膕窩神經血管束及腰髖轉移痛。",
+      "anatomy_en": "Tibiofemoral and patellofemoral joints, medial/lateral menisci, ACL/PCL, MCL/LCL, patellar tendon, pes anserine bursa, popliteal neurovascular bundle, and referred hip/lumbar pain.",
+      "biomedical_differentials": [
+        "cond.knee_osteoarthritis",
+        "cond.meniscus_injury",
+        "cond.patellofemoral_pain",
+        "cond.patellar_tendinopathy",
+        "cond.hip_osteoarthritis"
+      ],
+      "physical_exams": [
+        "exam.lachman_test",
+        "exam.anterior_drawer_knee",
+        "exam.posterior_drawer_knee",
+        "exam.valgus_stress_knee",
+        "exam.varus_stress_knee",
+        "exam.knee_ml_stability",
+        "exam.mcmurray",
+        "exam.thessaly_test",
+        "exam.apley_compression",
+        "exam.apley_distraction",
+        "exam.patellar_grind"
+      ],
+      "red_flags_zh": [
+        "單膝急性劇痛、紅腫發熱、活動極度受限合併發燒（化膿性關節炎 — 立即急診關節穿刺）",
+        "急性外傷後無法負重 4 步、骨性壓痛或明顯畸形（依 Ottawa 膝關節規則轉診 X 光排除骨折）",
+        "外傷後快速大積血、真性關節卡鎖不能伸直或遠端足背動脈消失（十字韌帶／桶柄狀半月板／膝脫臼血管傷）",
+        "單側小腿腫脹發熱壓痛（排除深部靜脈栓塞 DVT，勿誤認單純貝克氏囊腫）"
+      ],
+      "red_flags_en": [
+        "Acutely hot, erythematous, swollen knee with fever or severe ROM restriction (septic arthritis — immediate ED arthrocentesis)",
+        "Inability to bear weight 4 steps, focal osseous tenderness, or deformity post-trauma (Ottawa Knee Rules radiograph)",
+        "Rapid large hemarthrosis, true mechanical locking, or absent pedal pulses (ACL/bucket-handle meniscus/vascular injury)",
+        "Unilateral calf swelling/warmth (rule out DVT rather than assuming ruptured Baker cyst)"
+      ],
+      "tcm_patterns": [
+        "pattern.wind_cold_damp_bi",
+        "pattern.heat_bi",
+        "pattern.kidney_yang_deficiency",
+        "pattern.qi_stagnation_blood_stasis"
+      ],
+      "treatment_considerations_zh": "化膿性關節炎、人工膝關節腔及 DVT 嚴禁局部針刺；人工膝關節病人僅可於嚴格無菌下取遠端穴或避開關節囊；膝關節炎可依循證指引結合針灸與股四頭肌肌力訓練。",
+      "treatment_considerations_en": "Never needle a suspected septic joint, prosthetic knee joint capsule, or DVT limb; in knee osteoarthritis, pair evidence-informed acupuncture with quadriceps strengthening and weight/load management."
+    },
+    {
+      "domain_id": "p22.nerve_compression",
+      "title_zh": "神經壓迫與夾擠症候群",
+      "title_en": "Nerve Compression & Entrapment Syndromes",
+      "symptom_ids": [
+        "sym.numbness",
+        "sym.weakness",
+        "sym.radiating_leg_pain",
+        "sym.muscle_atrophy"
+      ],
+      "anatomy_zh": "神經根出口（頸／腰神經孔）、胸廓出口（斜角肌間隙／肋鎖間隙／胸小肌下）、腕隧道（正中神經）、肘隧道（尺神經）、腓骨頭頸部（總腓神經）、梨狀肌區（坐骨神經）及趾間隧道（莫頓神經瘤）。",
+      "anatomy_en": "Cervical/lumbar neural foramina, thoracic outlet (scalene/costoclavicular/pectoralis minor), carpal tunnel (median nerve), cubital tunnel (ulnar nerve), fibular neck (common peroneal nerve), piriformis region (sciatic), and intermetatarsal space (Morton neuroma).",
+      "biomedical_differentials": [
+        "cond.radiculopathy",
+        "cond.carpal_tunnel",
+        "cond.cubital_tunnel_syndrome",
+        "cond.thoracic_outlet_syndrome",
+        "cond.peroneal_nerve_entrapment",
+        "cond.radial_nerve_palsy",
+        "cond.morton_neuroma",
+        "cond.lumbar_disc_herniation"
+      ],
+      "physical_exams": [
+        "exam.spurling_test",
+        "exam.straight_leg_raise",
+        "exam.slump_test",
+        "exam.phalen_test",
+        "exam.reverse_phalen",
+        "exam.tinel_wrist",
+        "exam.tinel_elbow",
+        "exam.adson_test",
+        "exam.wright_test",
+        "exam.morton_test",
+        "exam.deep_tendon_reflexes"
+      ],
+      "red_flags_zh": [
+        "快速進展肌無力（垂足、垂腕、握力驟失）或明顯肌肉萎縮（大魚際／骨間肌萎縮 — 須轉診神經傳導與外科減壓評估）",
+        "中樞上運動神經元徵象（Babinski 陽性、反射亢進、陣攣、馬尾症狀）",
+        "胸廓出口合併患肢發紺水腫或脈搏消失（靜脈／動脈型 TOS 血栓缺血急症）"
+      ],
+      "red_flags_en": [
+        "Rapidly progressive motor deficit (foot drop, wrist drop, grip loss) or overt muscle atrophy (thenar/intrinsic wasting — refer for NCS/EMG and decompression assessment)",
+        "Upper motor neuron signs (Babinski, hyperreflexia, clonus, cauda equina)",
+        "Cyanosis, marked arm swelling, or pulselessness in TOS (vascular venous/arterial TOS emergency)"
+      ],
+      "tcm_patterns": [
+        "pattern.qi_stagnation_blood_stasis",
+        "pattern.phlegm_damp",
+        "pattern.blood_deficiency"
+      ],
+      "treatment_considerations_zh": "單一挑釁試驗（Phalen／Tinel／Adson／Spurling）假陽性與假陰性皆常見，須對照皮節／肌節圖譜並警惕雙重壓迫（如頸神經根合併腕隧道）；局部穴位（如 PC7、HT3、GB34）避免反覆強刺激直接針擊神經幹引起神經損傷。",
+      "treatment_considerations_en": "Provocative tests (Phalen/Tinel/Adson/Spurling) are screening tools only—map sensory/motor distributions and check for double-crush lesions; avoid repetitive direct needle trauma to nerve trunks (median at PC7, ulnar at elbow, common peroneal at fibular head)."
+    },
+    {
+      "domain_id": "p22.tendon_ligament_injury",
+      "title_zh": "肌腱與韌帶損傷",
+      "title_en": "Tendon & Ligament Injuries",
+      "symptom_ids": [
+        "sym.elbow_pain",
+        "sym.wrist_hand_pain",
+        "sym.ankle_foot_pain",
+        "sym.heel_pain",
+        "sym.knee_pain"
+      ],
+      "anatomy_zh": "伸腕／屈腕肌總腱（肱骨外上髁與內上髁）、第一伸肌間室肌腱（拇短伸肌／外展拇長肌）、旋轉肌袖與髕腱、阿基里斯腱、足底筋膜、膝十字／側副韌帶及踝外側前距腓韌帶（ATFL）。",
+      "anatomy_en": "Common wrist extensor/flexor tendons (lateral/medial epicondyles), 1st dorsal extensor compartment (EPB/APL), rotator cuff & patellar tendons, Achilles tendon, plantar fascia, knee cruciate/collateral ligaments, and lateral ankle ligaments (ATFL/CFL).",
+      "biomedical_differentials": [
+        "cond.lateral_epicondylitis",
+        "cond.medial_epicondylitis",
+        "cond.de_quervain",
+        "cond.achilles_tendinopathy",
+        "cond.plantar_fasciitis",
+        "cond.patellar_tendinopathy",
+        "cond.ankle_sprain",
+        "cond.rotator_cuff"
+      ],
+      "physical_exams": [
+        "exam.cozen_test",
+        "exam.mills_test",
+        "exam.finkelstein_test",
+        "exam.thompson_test",
+        "exam.anterior_drawer_ankle",
+        "exam.posterior_drawer_ankle",
+        "exam.lachman_test",
+        "exam.valgus_stress_knee",
+        "exam.varus_stress_knee",
+        "exam.empty_can_jobe"
+      ],
+      "red_flags_zh": [
+        "疑似肌腱完全斷裂（阿基里斯腱啪聲＋Thompson 陽性＋可觸及缺口、肱二頭肌 Popeye 畸形、無法主動伸膝）",
+        "急性外傷後無法負重或骨性壓痛（依 Ottawa 踝足／膝規則轉診 X 光排除骨折）",
+        "近期使用氟喹諾酮類抗生素後突發雙側或無外傷肌腱劇痛腫脹（藥物誘發肌腱斷裂高風險）",
+        "傷處局部開放傷口、嚴重腫脹壓痛併感覺麻木或發燒（感染／腔室症候群）"
+      ],
+      "red_flags_en": [
+        "Suspected complete tendon rupture (audible pop + positive Thompson test + palpable gap in Achilles; inability to straight-leg raise in extensor rupture)",
+        "Inability to bear weight or focal bone tenderness post-trauma (Ottawa Ankle/Foot/Knee Rules radiograph)",
+        "Sudden atraumatic tendon pain/swelling during or after fluoroquinolone antibiotic exposure (boxed rupture risk)",
+        "Open wound, tense compartment swelling with paresthesia, or fever/cellulitis"
+      ],
+      "tcm_patterns": [
+        "pattern.qi_stagnation_blood_stasis",
+        "pattern.wind_cold_damp_bi",
+        "pattern.liver_blood_deficiency"
+      ],
+      "treatment_considerations_zh": "完全肌腱斷裂與骨折須先轉診骨科／急診；慢性肌腱病變（網球肘、阿基里斯腱、髕腱、足底筋膜）除針灸舒筋活絡外，須配合漸進離心負荷訓練與負荷管理；避免在急性血腫或剛注射類固醇之肌腱實質反覆深刺。",
+      "treatment_considerations_en": "Refer complete ruptures and Ottawa-positive fractures to orthopedics/urgent care first; chronic tendinopathies benefit from combining acupuncture with progressive eccentric/heavy-slow resistance loading; avoid deep needling into acute hematomas or recent corticosteroid-injected tendon substance."
+    },
+    {
+      "domain_id": "p22.peripheral_neuropathy",
+      "title_zh": "周邊神經病變",
+      "title_en": "Peripheral Neuropathy",
+      "symptom_ids": [
+        "sym.numbness",
+        "sym.weakness",
+        "sym.unsteady_gait",
+        "sym.muscle_cramp",
+        "sym.ankle_foot_pain"
+      ],
+      "anatomy_zh": "長度依賴性周邊大纖維（震動覺、本體覺、深腱反射）與小纖維（痛覺、溫覺、自主神經纖維），典型呈對稱「手套－襪套樣」由遠端足趾向近端進展。",
+      "anatomy_en": "Length-dependent large sensory/motor fibers (vibration, proprioception, reflexes) and small fibers (pain, temperature, autonomic), classically progressing symmetrically in a distal 'stocking-glove' pattern.",
+      "biomedical_differentials": [
+        "cond.diabetic_neuropathy",
+        "cond.peripheral_neuropathy",
+        "cond.lumbar_spinal_stenosis",
+        "cond.peroneal_nerve_entrapment"
+      ],
+      "physical_exams": [
+        "exam.monofilament_10g",
+        "exam.tuning_fork_128hz",
+        "exam.romberg_test",
+        "exam.gait_assessment",
+        "exam.deep_tendon_reflexes"
+      ],
+      "red_flags_zh": [
+        "數日內快速上升性對稱無力合併反射消失或呼吸吞嚥困難（格林－巴利症候群 GBS — 立即 911 送急診）",
+        "足底出現無痛性破皮潰瘍、紅腫發熱、膿液或急性無痛紅腫變形足（夏科氏神經關節病變／糖尿病足感染 — 緊急轉診）",
+        "不對稱多發單神經病變合併紫斑或體重下降（排除血管炎、惡性腫瘤副腫瘤症候群）"
+      ],
+      "red_flags_en": [
+        "Rapidly ascending weakness over days with areflexia or respiratory/bulbar compromise (Guillain-Barre syndrome — call 911)",
+        "Painless plantar ulcer, erythema/warmth/drainage, or acutely warm swollen deformed foot (Charcot neuroarthropathy / diabetic foot infection — urgent referral)",
+        "Asymmetric mononeuritis multiplex with purpura or systemic weight loss (vasculitis / paraneoplastic syndrome)"
+      ],
+      "tcm_patterns": [
+        "pattern.blood_deficiency",
+        "pattern.qi_stagnation_blood_stasis",
+        "pattern.damp_heat_lower_burner",
+        "pattern.kidney_yin_deficiency"
+      ],
+      "treatment_considerations_zh": "篩檢出保護性感覺喪失（10 克單絲或 128 Hz 音叉異常）後，**嚴禁在感覺減退足部施用熱敷袋、遠紅外線過近照射或無直視嚴密控溫之艾灸**以防致命性燙傷與 MRSA 感染；同時轉診西醫排查可逆病因（血糖、維生素 B12、甲狀腺、酒精／化療用藥）並評估防跌安全。",
+      "treatment_considerations_en": "Once loss of protective sensation is detected (abnormal 10-g monofilament or 128-Hz tuning fork), **strictly avoid hot packs, unmonitored thermal lamps, or direct moxibustion on insensate feet** to prevent severe burns and MRSA infection; ensure medical workup for reversible causes (HbA1c, B12, TSH, neurotoxic drugs) and fall prevention."
+    }
+  ]
+}
