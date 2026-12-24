@@ -1,0 +1,98 @@
+{
+  "status": "REVIEW_ONLY",
+  "checked_at": "2026-12-23",
+  "note_zh": "中文翻譯忠實，問題在現行英文。英文沒先改好，中文不能上。",
+  "items": [
+    {
+      "item_id": "package12.main65_safety_zh.warfarin.pregnancy_lactation_zh",
+      "record_id": "drug.warfarin",
+      "field": "pregnancy_lactation_zh",
+      "reason_zh": "英文寫懷孕一律禁忌，漏了標籤的例外：機械瓣膜孕婦（血栓高風險）可能利大於弊。先改英文。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.lisinopril.pregnancy_lactation_zh",
+      "record_id": "drug.lisinopril",
+      "field": "pregnancy_lactation_zh",
+      "reason_zh": "「一發現懷孕就停藥」正確，但「D 級」是已停用的字母分級。要照現行 8.1 節重寫英文。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.metoprolol.pregnancy_lactation_zh",
+      "record_id": "drug.metoprolol",
+      "field": "pregnancy_lactation_zh",
+      "reason_zh": "「懷孕分級 C」在引用的標籤找不到（字母分級已停用）。標籤寫的是新生兒風險：出生後可能低血壓、低血糖、心搏過緩、呼吸抑制，要觀察；不是「胎兒心搏過緩」。要照現行 8.1 節重寫英文。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.rivaroxaban.renal_considerations_zh",
+      "record_id": "drug.rivaroxaban",
+      "field": "renal_considerations_zh",
+      "reason_zh": "英文寫 VTE 適應症 CrCl <30 避免。XARELTO 現行標籤（2026-09-10）是 CrCl <15 避免；卡片引用的那份標籤（Micro Labs 學名藥）查不到 deep vein thrombosis 這個詞，不能支持 VTE 閾值。先改英文與來源。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）；https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.aspirin.monitoring_requirements_zh",
+      "record_id": "drug.aspirin",
+      "field": "monitoring_requirements_zh",
+      "reason_zh": "英文最後一句是內部流程（pending designation of a professional Rx monograph），中文照翻了，會印到卡上。中英一起刪掉那句再交。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.oxycodone.hepatic_considerations_zh",
+      "record_id": "drug.oxycodone",
+      "field": "hepatic_considerations_zh",
+      "reason_zh": "「1/3 到 1/2」在引用的 ROXICODONE 標籤找不到；標籤寫「低於一般劑量起始、小心調整」。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbamazepine.renal_considerations_zh",
+      "record_id": "drug.carbamazepine",
+      "field": "renal_considerations_zh",
+      "reason_zh": "「清除率可能改變」在引用的標籤找不到；標籤只要求基線與定期尿液檢查、BUN。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.carbamazepine.hepatic_considerations_zh",
+      "record_id": "drug.carbamazepine",
+      "field": "hepatic_considerations_zh",
+      "reason_zh": "標籤禁忌欄沒有肝病。標籤寫的是基線與定期肝功能；出現肝功能異常或活動性肝病時依臨床判斷停藥。「禁忌」說重了。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.disulfiram.hepatic_considerations_zh",
+      "record_id": "drug.disulfiram",
+      "field": "hepatic_considerations_zh",
+      "reason_zh": "標籤禁忌欄是嚴重心肌病、冠狀動脈阻塞、精神病、過敏；肝硬化或肝功能不全列在「極度小心」，不是禁忌。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.albuterol.renal_considerations_zh",
+      "record_id": "drug.albuterol",
+      "field": "renal_considerations_zh",
+      "reason_zh": "引用的標籤全文沒有 renal，「無須調整劑量」沒有出處。標籤沒寫不等於不用調整。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.atropine.renal_considerations_zh",
+      "record_id": "drug.atropine",
+      "field": "renal_considerations_zh",
+      "reason_zh": "引用的標籤全文沒有 renal，「清除率下降」沒有出處。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.prazosin.renal_considerations_zh",
+      "record_id": "drug.prazosin",
+      "field": "renal_considerations_zh",
+      "reason_zh": "引用的標籤沒有腎功能不全的劑量建議，「敏感度提高、最低劑量起始」沒有出處。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    },
+    {
+      "item_id": "package12.main65_safety_zh.prazosin.hepatic_considerations_zh",
+      "record_id": "drug.prazosin",
+      "field": "hepatic_considerations_zh",
+      "reason_zh": "引用的標籤沒有肝功能不全的劑量建議，「清除率下降、調降劑量」沒有出處。",
+      "source_checked": "DailyMed 標籤（卡片引用的 setid）"
+    }
+  ]
+}
