@@ -1059,7 +1059,7 @@
         "111 張的 325 個 safety flag 不在 16 字詞彙表",
         "SOL 要判的題:標的 7 題在 data/ingest/drugtarget_atomization.json sol_questions,另加 ketorolac 哺乳 1 題在 master_manifest.json sol_questions",
         "4 張非處方標籤的卡內容超出標籤(levonorgestrel、famotidine、polyethylene glycol、bisacodyl),要補出處",
-        "21 張 26 條禁忌或警語在引用的標籤找不到:逐條在 master_manifest.json label_text_check_2026_12_24 的 needs_source_zh,要補出處或由 SOL 裁定刪除",
+        "22 張 27 條禁忌或警語在引用的標籤找不到:逐條在 master_manifest.json label_text_check_2026_12_24 與 label_scope_check_2026_12_24 的 needs_source_zh,要補出處或由 SOL 裁定刪除",
         "mycophenolate 四欄仍寫 REMS,標籤沒有這一段,列入 SOL 題"
       ],
       "integration_commits": [],
@@ -1071,8 +1071,8 @@
         "p12_atomic_taxonomy",
         "p12_atomic_drugs"
       ],
-      "architecture_review_note": "標的拆解、舊 id 對照、欄位契約已核准;不等於醫學內容核准。 2026-12-24:56 張的 112 條英文說明逐條對過後補回;22 張寫錯標籤章節號的懷孕哺乳等欄已照標籤改正,其中 15 張整欄重寫。 第十二輪:153 張的黑框與禁忌逐張對過各自引用的標籤全文,改 67 張;再查自稱黑框的句子與交互作用欄的「禁用」,改 15 張;合計 72 張。49 張補回標籤有、卡上漏掉的內容,21 張 26 條在引用的標籤找不到。交互作用有沒有漏項、一般不良反應還沒對。",
-      "head_sha": "7ecfc77b",
+      "architecture_review_note": "標的拆解、舊 id 對照、欄位契約已核准;不等於醫學內容核准。 2026-12-24:56 張的 112 條英文說明逐條對過後補回;22 張寫錯標籤章節號的懷孕哺乳等欄已照標籤改正,其中 15 張整欄重寫。 第十二輪:153 張的黑框與禁忌逐張對過各自引用的標籤全文,改 67 張;再查自稱黑框的句子與交互作用欄的「禁用」,改 15 張;再拿標籤的交互作用節對,30 張補上漏掉的併用警告;合計 82 張。49 張補回標籤有、卡上漏掉的內容,22 張 27 條在引用的標籤找不到。一般不良反應還沒對。",
+      "head_sha": "5f5db4e2",
       "base_main_sha": "f975ea6a",
       "merges_clean_with_main": true,
       "touches_outside_staging": false,
