@@ -715,11 +715,11 @@
     },
     {
       "item_id": "package17.batch4.HT3.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "HT3",
       "field": "cautions_en",
       "value": [
-        "Medial popliteal/cubital crease; avoid brachial artery and ulnar nerve.",
+        "Medial end of the cubital crease; avoid brachial artery and ulnar nerve.",
         "Elbow trauma or numbness must be evaluated first.",
         "In the depression at the medial end of the elbow crease; avoid the brachial artery and ulnar nerve.",
         "Hazardous anatomy: Located between the medial end of the cubital crease and medial epicondyle adjacent to the ulnar nerve (posteriorly) and inferior ulnar collateral/brachial vessels; avoid deep posteromedial angling.",
@@ -745,7 +745,7 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:popliteal 是膝後,本穴在肘橫紋內側端;正式卡原句寫錯,一起更正。",
       "expect": [
         "Medial popliteal/cubital crease; avoid brachial artery and ulnar nerve."
       ]
@@ -985,7 +985,7 @@
         "Elbow numbness must be evaluated.",
         "Avoid the ulnar nerve.",
         "Hazardous anatomy: Lies DIRECTLY inside the cubital tunnel groove between the olecranon and medial epicondyle housing the superficial ulnar nerve trunk; deep needling risks direct ulnar nerve trauma and hand paresthesia/weakness.",
-        "CNT & operational safety: Needle superficially (0.3-0.5 cun) with elbow flexed and NEVER repeatedly thrust to elicit electric shocks; withdraw immediately on ulnar paresthesia."
+        "CNT & operational safety: Needle superficially (0.3-0.5 cun) with elbow flexed and NEVER repeatedly thrust to elicit electric shocks; withdraw immediately on ulnar paresthesia. With cubital tunnel syndrome (positive Tinel sign), choose distal or nearby alternative points."
       ],
       "sources": [
         {
@@ -1007,7 +1007,7 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:補上中文同一條的肘管症候群那句。",
       "expect": [
         "Between olecranon & medial epicondyle; perpendicular 0.3-0.5 cun. Avoid ulnar nerve."
       ]
@@ -1107,11 +1107,11 @@
     },
     {
       "item_id": "package17.batch4.LI10.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "LI10",
       "field": "cautions_en",
       "value": [
-        "2 cun below LI11; perpendicular 0.8-1.2 cun.",
+        "2 cun below LI11; perpendicular 0.8-1.2 cun. Acute trauma, infection or neurological symptoms must be assessed first.",
         "Hazardous anatomy: Lies over the brachioradialis/extensor carpi radialis muscles directly above the deep branch of the radial nerve (posterior interosseous nerve traversing the supinator arcade of Frohse) and radial recurrent vessels.",
         "CNT & clinical safety: Avoid overly deep insertion into the supinator canal or excessive high-intensity electroacupuncture; adjust depth promptly if motor twitching or sharp radial-nerve radiation occurs."
       ],
@@ -1135,7 +1135,10 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en."
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "expect": [
+        "2 cun below LI11; perpendicular 0.8-1.2 cun."
+      ]
     },
     {
       "item_id": "package17.batch4.LI10.danger",
@@ -1359,11 +1362,11 @@
     },
     {
       "item_id": "package17.batch4.LI15.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "LI15",
       "field": "cautions_en",
       "value": [
-        "Anterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun.",
+        "Anterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun. Weakness after trauma, suspected dislocation, infection or severe night pain needs medical evaluation.",
         "Hazardous anatomy: Directly overlies the subacromial/subdeltoid bursa and glenohumeral joint capsule (with axillary nerve and posterior circumflex humeral vessels deeper/posteriorly); breach of asepsis risks septic shoulder arthritis.",
         "CNT & clinical safety: Enforce strict CNT skin preparation; avoid deep intra-articular needling in patients with prosthetic shoulder joints, severe immunocompromise, or acute hot effused shoulder (rule out septic arthritis!)."
       ],
@@ -1387,7 +1390,10 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en."
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "expect": [
+        "Anterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun."
+      ]
     },
     {
       "item_id": "package17.batch4.LI15.danger",
@@ -1456,9 +1462,9 @@
       "record_id": "TE14",
       "field": "cautions_zh",
       "value": [
+        "位於肩峰後下方凹陷處。",
         "危險解剖結構：位於肩峰後下方凹陷，深層緊鄰「盂肱關節囊後壁」、肩峰下滑囊、腋神經與旋肱後動脈（四邊孔出口處）；向內下方深刺易傷腋神經或穿入肩關節腔。",
-        "CNT 與臨床安全：嚴守 CNT 無菌操作以防關節腔感染；避免向內下方過度深刺或穿透四邊孔神經血管束；人工肩關節置換或免疫抑制病人採淺刺或遠端取穴。",
-        "遵循正典英文卡片所載之解剖定位與安全進針注意事項。"
+        "CNT 與臨床安全：嚴守 CNT 無菌操作以防關節腔感染；避免向內下方過度深刺或穿透四邊孔神經血管束；人工肩關節置換或免疫抑制病人採淺刺或遠端取穴。"
       ],
       "sources": [
         {
@@ -1479,7 +1485,8 @@
           "locator": "Standard Anatomical Localization",
           "verified_at": "2026-12-18"
         }
-      ]
+      ],
+      "reason": "2026-12-24 Claude:「遵循正典英文卡片…」沒有內容,換成對應英文第一行的定位;深度另列 SOL 題組 N6-Q4。"
     },
     {
       "item_id": "package17.batch4.TE14.cautions_en",
@@ -1608,11 +1615,11 @@
     },
     {
       "item_id": "package17.batch4.SP11.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "SP11",
       "field": "cautions_en",
       "value": [
-        "6 cun above SP10; perpendicular 0.5-1.0 cun.",
+        "6 cun above SP10; perpendicular 0.5-1.0 cun. Avoid the artery. Su Wen (Ci Jin Lun): piercing the large vessel of the inner thigh causes bleeding that does not stop.",
         "Hazardous anatomy: Located on the medial thigh directly over the subsartorial/adductor canal (Hunter canal) containing the FEMORAL ARTERY, femoral vein, and saphenous nerve; deep needling risks femoral arterial hemorrhage.",
         "CNT & safety boundary: Palpate for femoral arterial pulsation and keep insertion conservative away from vessels; avoid needling in anticoagulated patients or over medial thigh varicosities/suspected DVT."
       ],
@@ -1636,7 +1643,10 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en."
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "expect": [
+        "6 cun above SP10; perpendicular 0.5-1.0 cun."
+      ]
     },
     {
       "item_id": "package17.batch4.SP11.danger",
@@ -2096,7 +2106,7 @@
       "value": [
         "深部臀區需熟悉解剖，避免坐骨神經過強刺激。",
         "危險解剖結構：位於臀部梨狀肌深層，正對全身最粗大之「坐骨神經」主幹與臀下動靜脈！深刺方向偏內或反覆暴力提插追求強烈下肢電擊感，可能造成「坐骨神經醫源性損傷」或臀深血腫！",
-        "CNT 與臨床安全：取側臥位屈上腿、依體型選擇適當長針（2–3 寸），一旦出現輕微遠端傳導感應即停止深進並微退針，嚴禁暴力反覆搗刺神經！抗凝病人慎防深層臀部血腫壓迫坐骨神經！"
+        "CNT 與臨床安全：取側臥位屈上腿、依體型選擇適當長針，一旦出現輕微遠端傳導感應即停止深進並微退針，嚴禁暴力反覆搗刺神經！抗凝病人慎防深層臀部血腫壓迫坐骨神經！"
       ],
       "sources": [
         {
@@ -2118,7 +2128,10 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh. 2026-12-24 Claude:課件與卡上針法是 1.5–2.5 寸,拿掉較深的 2–3 寸。",
+      "expect": [
+        "深部臀區需熟悉解剖，避免坐骨神經過強刺激。"
+      ]
     },
     {
       "item_id": "package17.batch4.GB30.cautions_en",

@@ -398,6 +398,8 @@ function checkRefs(store, value, reasons, selfId) {
   }
 }
 
+const proseList = (v) => strings(v).join("。");
+
 /** 一條 item 的完整判定。pending = 同一包裡排在它前面的條目寫入後的狀態(用來判雙語對側)。 */
 function judge(store, patch, item, approvals, pendingByRecord, templates) {
   const reasons = [];
@@ -517,6 +519,15 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
         checkRefs(store, item.value, reasons, item.record_id);
       }
       if (steps.length === 1 && !isEmpty(after)) checkShape(store, collection, steps[0].key, after, reasons);
+      if (/^(cautions|danger|contraindications)/.test(steps[0].key)) {
+        // 只跟卡上中文針法比;針法本身要改就在同一包一起改
+        const card = K.needleDepths(proseList(pend.needling !== undefined ? pend.needling : existing.needling));
+        const kept = strings(current), deepest = Math.max(...card);
+        // 原句一字不改、只在後面接新句的行,只看新接的部分
+        const added = (s) => kept.reduce((t, c) => t.split(c.replace(/[.。]$/, "")).join(""), s);
+        const deep = card.length && strings(after).find((s) => K.needleDepths(added(s)).some((n) => n > deepest));
+        if (deep) textProblems.push(`depth_deeper_than_card: 警告新寫的寸數比卡上針法(最深 ${deepest} 寸)深:「${deep.slice(0, 60)}」`);
+      }
       const sib = siblingKey(steps[0].key, existing, pend);
       if (steps.length === 1 && sib) {
         const sibVal = pend[sib] !== undefined ? pend[sib] : existing[sib];

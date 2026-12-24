@@ -1087,17 +1087,17 @@
     },
     {
       "item_id": "package17.batch3.TE17.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "TE17",
       "field": "cautions_en",
       "value": [
-        "Depression posterior to ear lobe; perpendicular 0.8-1.2 cun.",
+        "Depression posterior to ear lobe; perpendicular 0.8-1.2 cun. The facial nerve and neck vessels lie deep: control direction and depth.",
         "Needle gently at conservative depth avoiding aggressive deep thrusting/twirling near the stylomastoid foramen; avoid high-intensity electroacupuncture in acute Bell palsy."
       ],
       "expect": [
         "Depression posterior to ear lobe; perpendicular 0.8-1.2 cun."
       ],
-      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length.",
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
       "sources": [
         {
           "type": "who",
@@ -1253,7 +1253,7 @@
       "record_id": "GB2",
       "field": "cautions_zh",
       "value": [
-        "既有定位與基礎操作提示（詳見英文條目並配合個別體型調整）。",
+        "耳屏間切跡前方凹陷處，張口取穴。",
         "微張口進針並避開顳淺動脈搏動，避免深刺入顳顎關節腔內或強手法，出針按壓止血。"
       ],
       "sources": [
@@ -1275,7 +1275,8 @@
           "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
         }
-      ]
+      ],
+      "reason": "2026-12-24 Claude:「詳見英文條目」沒有內容,換成對應英文第一行的定位。"
     },
     {
       "item_id": "package17.batch3.GB2.sources",
@@ -1377,7 +1378,7 @@
       "record_id": "GB19",
       "field": "cautions_zh",
       "value": [
-        "既有定位與基礎操作提示（詳見英文條目並配合個別體型調整）。",
+        "與枕外隆凸上緣平齊，沿皮下橫刺。",
         "僅限沿顱骨表面平刺；出針輕壓防頭皮血腫，避免向下深探枕骨大孔區。"
       ],
       "sources": [
@@ -1399,7 +1400,8 @@
           "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
         }
-      ]
+      ],
+      "reason": "2026-12-24 Claude:「詳見英文條目」沒有內容,換成對應英文第一行的定位與刺向。"
     },
     {
       "item_id": "package17.batch3.GB19.sources",
@@ -1469,17 +1471,17 @@
     },
     {
       "item_id": "package17.batch3.GV14.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "GV14",
       "field": "cautions_en",
       "value": [
-        "Below C7 spinous process; perpendicular/slightly upward 0.5-1.0 cun.",
+        "Below C7 spinous process; perpendicular/slightly upward 0.5-1.0 cun. Avoid deep needling at the cervicothoracic junction; use caution in patients with spinal disease.",
         "Insert slightly obliquely superiorly or at conservative midline depth strictly superficial to the ligamentum flavum; avoid deep perpendicular thrusting, especially in anticoagulated patients (spinal epidural hematoma hazard!)."
       ],
       "expect": [
         "Below C7 spinous process; perpendicular/slightly upward 0.5-1.0 cun."
       ],
-      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length.",
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
       "sources": [
         {
           "type": "who",
@@ -1790,13 +1792,13 @@
       "value": [
         "Axillary fossa location; avoid axillary artery and median/ulnar nerves.",
         "Swollen local lymph nodes must be evaluated first.",
-        "In the hollow of the axilla; perpendicular 0.5-1.0 cun; avoid the axillary artery and the median and ulnar nerves.",
+        "In the hollow of the axilla; avoid the axillary artery and the median and ulnar nerves.",
         "Palpate and displace the axillary artery carefully; needle conservatively WITHOUT deep medial/posterior probing; avoid vigorous manipulation or electroacupuncture; contraindicated in axillary lymphedema/post-axillary lymph node dissection!"
       ],
       "expect": [
         "Axillary fossa location; avoid axillary artery and median/ulnar nerves."
       ],
-      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:卡上針法 0.3–0.5 寸、課件 0.5–1.0 寸互相打架,等 SOL(N6-Q4);英文先不印較深的數字。",
       "sources": [
         {
           "type": "who",
@@ -2533,17 +2535,17 @@
     },
     {
       "item_id": "package17.batch3.LR3.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "LR3",
       "field": "cautions_en",
       "value": [
-        "Distal to junction of 1st & 2nd metatarsals; perpendicular 0.5-1.0 cun.",
+        "Distal to junction of 1st & 2nd metatarsals; perpendicular 0.5-1.0 cun. Avoid where there is local swelling, pain or a wound.",
         "Palpate arterial pulsation before needling; avoid distal foot needling in severe peripheral arterial disease (critical limb ischemia), diabetic foot ulceration, or acute cellulitis; apply hemostasis after withdrawal."
       ],
       "expect": [
         "Distal to junction of 1st & 2nd metatarsals; perpendicular 0.5-1.0 cun."
       ],
-      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length.",
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
       "sources": [
         {
           "type": "who",

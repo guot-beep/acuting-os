@@ -1775,11 +1775,11 @@
     },
     {
       "item_id": "package17.batch1_native.CV17.cautions_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "CV17",
       "field": "cautions_en",
       "value": [
-        "Midpoint between nipples; transverse 0.3-0.5 cun.",
+        "Midpoint between nipples; transverse 0.3-0.5 cun. Chest pain, breathing difficulty or cold sweats need immediate medical care.",
         "STRICTLY TRANSVERSE (subcutaneous, parallel to the sternal surface, ~15° or flatter) ONLY — NEVER perpendicular insertion at CV17 under any circumstance! Do not apply electroacupuncture across the precordium.",
         "RED FLAGS & EMERGENCY ACTION: Sudden severe chest pain, diaphoresis, hypotension, tachycardia, lightheadedness/syncope, or muffled heart sounds/JVD -> SUSPECT CARDIAC TAMPONADE, CALL 911 IMMEDIATELY."
       ],
@@ -1830,7 +1830,7 @@
       "expect": [
         "Midpoint between nipples; transverse 0.3-0.5 cun."
       ],
-      "reason": "Deepen CV17.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags."
+      "reason": "Deepen CV17.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。"
     },
     {
       "item_id": "package17.batch1_native.CV17.sources",

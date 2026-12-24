@@ -94,6 +94,19 @@ const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical
 const BROKEN_TEXT_RE = /\bundefined\b|\bNaN\b|\[object Object\]|[（(][，、；]|。。|[，、；][，、；。]|(?:^|[；。])[、+]|\b(?:and|with|or|on|distal)\s+[,;]|(?:^|;\s*)\+\s|[A-Za-z]\s+\.$/;
 
 /** 只叫人「照規範、看中文卡」而沒寫內容的替代句:行數對得上,讀英文的人卻看不到那條警告(2026-12-23:P17 71 穴 114 行)。 */
-const PLACEHOLDER_LINE_RE = /\baligned to \w+\[|\blisted on the canonical (?:Chinese )?card\b|\bClinical safety alignment\b|\bsee (?:the )?Chinese (?:card|version|text)\b|^Follow individualized Clean Needle Technique|(?:詳見|請見|參見)英文(?:卡|版)/i;
+const PLACEHOLDER_LINE_RE = /\baligned to \w+\[|\blisted on the canonical (?:Chinese )?card\b|\bClinical safety alignment\b|\bsee (?:the )?Chinese (?:card|version|text)\b|^Follow individualized Clean Needle Technique|(?:詳見|請見|參見|遵循|依照)(?:正典)?英文(?:卡片?|版|條目)/i;
 
-module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, BROKEN_TEXT_RE, PLACEHOLDER_LINE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+/** 警告裡新寫的進針寸數,不能比同一張卡的針法還深(2026-12-24:P17 第 6 批 17 穴把英文較深的數字抄進中文警告)。
+ *  只看有刺法動詞的短句;「嚴禁深於 1–2 寸」這類禁止句與「外踝上 4–5 寸」這類定位句不算。 */
+const DEPTH_RANGE_RE = /(\d+(?:\.\d+)?)\s*[–—~～〜─至-]\s*(\d+(?:\.\d+)?)\s*(?:寸|吋|cun\b)/g;
+function needleDepths(text) {
+  const out = [];
+  for (const clause of String(text || "").split(/[;；。!！]|[,，](?!\d)/)) {
+    if (!/刺|進針|needl|insert|perpendicular|oblique|subcutaneous|transverse|depth/i.test(clause)) continue;
+    if (/禁|不可|不得|不宜|切勿|避免|never|avoid|do not|forbid|prohibit|contraindicat/i.test(clause)) continue;
+    for (const m of clause.matchAll(DEPTH_RANGE_RE)) out.push(+m[2]);
+  }
+  return out;
+}
+
+module.exports = { needleDepths, ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, BROKEN_TEXT_RE, PLACEHOLDER_LINE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

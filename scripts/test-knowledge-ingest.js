@@ -475,6 +475,11 @@ t("2026-12-23 重交稿的四種新錯:中英結構不同、樣板句、壞句�
   const line = (en) => statusOf(KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("red_flags", ["胸痛時立即就醫。"], [en])), { byItem: ARCH }), "en").reasons.some((x) => /^placeholder_line/.test(x));
   for (const bad of ["Clinical anatomical safety caution (aligned to cautions_zh[1] for BL15): follow CNT.", "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.", "Clinical safety alignment (2): Maintain individualized CNT depth.", "Follow precautions listed on the canonical Chinese card."]) assert.ok(line(bad), bad);
   for (const ok of ["Chest pain needs immediate medical care.", "Avoid deep needling; follow Clean Needle Technique depth limits of 0.3-0.5 cun."]) assert.ok(!line(ok), ok);
+  for (const bad of ["遵循正典英文卡片所載之解剖定位與安全進針注意事項。", "既有定位與基礎操作提示（詳見英文條目並配合個別體型調整）。"]) assert.ok(K.PLACEHOLDER_LINE_RE.test(bad), bad);
+  // 進針寸數:禁止句、定位句不算;有刺法動詞的才算
+  assert.deepStrictEqual(K.needleDepths("耳上髮際處，沿皮下平刺 0.5–0.8 寸。"), [0.8]);
+  assert.deepStrictEqual(K.needleDepths("Hairline above ear; subcutaneous 0.5-0.8 cun."), [0.8]);
+  for (const none of ["外踝上約 4–5 寸處穿出深筋膜。", "嚴禁直刺超過 1–2 寸。", "Never insert 1.0-2.0 cun.", "旁開 1.5 寸。"]) assert.deepStrictEqual(K.needleDepths(none), [], none);
   // 查證過程與研究包自評不印上卡
   for (const bad of ["verified via NCBI efetch XML", "P18 Batch 3 稿", "Research pack rating: moderate", "研究包標示:中等", "待 SOL 裁定", "（穴下緊鄰腎臟；已修正原「直刺 0.3～0.5 寸」）。"]) assert.ok(K.INTERNAL_NOTE_RE.test(bad), bad);
 });
@@ -490,6 +495,21 @@ t("正式卡原有的英文引句一字不改就不重判;新寫的、改過的�
   assert.strictEqual(flagged([...old, "併用利尿劑時監測血鉀。"]), false);
   assert.strictEqual(flagged([...old, "Monitor serum potassium with diuretics."]), true);
   assert.strictEqual(flagged([old[0], quote, quote.replace("moxa", "use moxa here")]), true);
+});
+
+const KC = require("./lib/knowledge-collections.js");
+t("警告新寫的寸數比卡上針法深就擋;原句照舊、只在後面接新句的不擋", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ki-depth-")); fs.cpSync(fixtureRoot(), root, { recursive: true });
+  const f = path.join(root, KC.COLLECTIONS.acupoints.file); fs.mkdirSync(path.dirname(f), { recursive: true });
+  const live = "Temporal hairline; subcutaneous 0.5-0.8 cun.";
+  const rec = { id: "GB4", code: "GB4", needling: "平刺0.3～0.5寸", cautions_zh: ["避開顳淺動脈。"], cautions_en: [live] };
+  fs.writeFileSync(f, JSON.stringify([rec]));
+  const deep = (field, value) => statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "k", op: "correct", record_id: "GB4", field, value, expect: rec[field], reason: "測試", sources: SRC }]), { byItem: ARCH }), "k")
+    .reasons.some((x) => x.startsWith("depth_deeper_than_card"));
+  assert.strictEqual(deep("cautions_zh", ["避開顳淺動脈。", "沿皮下平刺 0.5–0.8 寸。"]), true);
+  assert.strictEqual(deep("cautions_zh", ["避開顳淺動脈。", "沿皮下平刺 0.3–0.5 寸。"]), false);
+  assert.strictEqual(deep("cautions_en", [live + " Avoid the superficial temporal artery."]), false);
+  assert.strictEqual(deep("cautions_en", [live + " Insert 1.0-1.5 cun."]), true);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);
