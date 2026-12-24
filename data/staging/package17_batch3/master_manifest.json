@@ -20,5 +20,44 @@
       "bytes": 196608,
       "sha256": "2a117cc5d3ae99aa9191fa40c1c9862997d6cab1e546cb8d66a96a3ba3a2e52a"
     }
-  ]
+  ],
+  "phase2_consolidation_repair_20261223": {
+    "base_main_sha": "fa8b3248",
+    "aligned_from_claude_round6_lift": "data/staging/queue_lift_20261223/p17_batch3_head_neck_neurovascular_extra_30.patch.json",
+    "pmid_12924840_author_fixed_to_peuker_cummings": {
+      "points_count": 19,
+      "points": [
+        "ST2",
+        "ST5",
+        "ST10",
+        "ST11",
+        "LI17",
+        "LI18",
+        "SI16",
+        "TE17",
+        "GB2",
+        "GB19",
+        "GV14",
+        "BL10",
+        "ex.hn1",
+        "ex.hn3",
+        "ex.hn4",
+        "ex.hn5",
+        "ex.hn7",
+        "ex.hn14",
+        "ex.hn15"
+      ],
+      "source_entries_fixed": 69
+    },
+    "bl40_depth_audit_unresolved": {
+      "status": "unresolved_awaiting_sol_ruling (no depth unilaterally chosen per SOL Phase 1 rule)",
+      "canonical_zh_needling": "直刺0.5-1寸，或用三稜針點刺出血。",
+      "canonical_en_acumethod": "Perpendicular insertion 1.0–1.5 cun, or prick popliteal vein to cause bleeding.",
+      "bastyr_ap_point_book_p180": "NEEDLING: Perpendicularly 0.5 - 1.0 cun. Or prick with a three-edged needle to cause bleeding.",
+      "bastyr_bl_handout_p6": "UB-40* Wei3 Zhong1 委中 Bend Middle He Sea Point Earth Point Lumbar Command Point Moxibustion Applicable UB-41 Local Point Fu4 Fen1 附分 Moxibustion Applicable Attached Branch UB-42* Local Point Po4 Hu4 魄户 Moxibustion Applicable Po Door Kimberly Chenoweth URINARY BLADDER CHANNEL OF FOOT TAI YANG Location/Needling Method Fu",
+      "deadman_2e_primary": "unavailable locally",
+      "cam_primary": "unavailable locally",
+      "action_required": "SOL to rule whether canonical acumethod_en should be aligned to 0.5–1.0 cun (matching ZH & AP Point Book p.180) or retain 1.0–1.5 cun alongside popliteal neurovascular caution."
+    }
+  }
 }
