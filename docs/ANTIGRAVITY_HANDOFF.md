@@ -50,7 +50,7 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `afbdcf1d` | 待核准 35(Ting 0 · SOL/安全 35) · 讀過要改 14 張 · category 待裁 4 張 | not_ready(見下方 C9 退件) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `afbdcf1d` | 待核准 35(Ting 0 · SOL/安全 35) · 讀過要改 14 張 · category 已裁,4 張照填 | not_ready(見下方 C9 退件) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `1238f838` | 待核准 144(Ting 138 · SOL/安全 144) · **退件 56** · 修正稿見第十輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
@@ -139,7 +139,7 @@
 | `cond.measles` | 暴露後 72 小時、6 天的預防與 97% 不在所引的 CDC 頁,補 CDC/ACIP 那一頁 |
 | `ex.ue18` | 引用網址多一個分號會 404(`Jianneiling.html;`)。原本被引擎誤擋,已修引擎,不用改卡遷就 |
 
-`category` 空白 4 張(`supp.dhea`、`supp.digestive_enzymes`、兩張順勢療法):現有 8 類都不合,**先不要自己填**,等裁定要不要增類。正式驗證器會擋,這 4 張在裁定前不能落庫。
+`category` 空白 4 張,Ting 2026-12-24 裁定「新增這三類」,照填:`supp.digestive_enzymes` → `enzymes`;`supp.dhea` → `hormones_precursors`;`supp.arnica_homeopathic`、`supp.nux_vomica_homeopathic` → `homeopathic`。這只解決分類,不是醫學核准。
 
 **Package 08 R4**
 - **日、韓、西、俄、越五語 700/700 條是「AI 草稿」標籤加英文原文,沒有翻譯。** `zh-Hans` 半轉換。契約檢查只看格式,15/15 PASS 看不出來。沒翻就留空寫進 `gaps`。
@@ -223,7 +223,7 @@ node -e "console.log(require('./scripts/lib/knowledge-collections.js').collectio
 補充劑卡的形狀(Claude 12/23 用真資料試過,引擎收得下):
 - 跟正式庫 36 張同一組鍵。`interaction_focus` 一定要有 `staging_ref`,寫 `"package20_board_gap_cards/batch2"`(不寫檔名,引擎會當開發註記擋下)。
 - 中英成對:有 `common_forms_en`、`typical_dose_range_en`、`evidence_snapshot_en` 就要有對應的 `_zh`(這三個 `_zh` 欄 12/23 已登記);`key_safety_notes` 每一條 `note_en`、`note_zh` 都要有(病例用藥的安全提醒會印 `note_zh`)。
-- `category` 只用現有 8 種:vitamins、minerals、amino_acids_performance、antioxidants_coenzymes、botanical_extracts、fatty_acids、probiotics、multi_ingredient。歸不進去的(兩項順勢療法、DHEA)先空著並在 manifest 說明,詞彙由 Claude 決定。
+- `category` 只用這 11 種:vitamins、minerals、amino_acids_performance、antioxidants_coenzymes、botanical_extracts、fatty_acids、probiotics、multi_ingredient、enzymes、hormones_precursors、homeopathic(後 3 種 2026-12-24 新增)。歸不進去的先空著並在 manifest 說明。
 - `interaction_flags` 是審閱旗標,不是斷言(`supplements.json` 的 policy)。
 - 來源依 `SUPP_CARD_TEMPLATE.md` §2;安全欄位(劑量、交互作用、安全提醒)必須是具名來源:NIH ODS、NCCIH、MedlinePlus、LiverTox(NCBI Bookshelf)、DailyMed、PubMed。
 
