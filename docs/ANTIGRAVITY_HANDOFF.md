@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-23 第六輪,對照 main `b7f6ba4b`,39 包,**退件 75 條**,待核准 3473 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-23 第七輪,對照 main `fa8b3248`,40 包,**退件 4 條**,待核准 3558 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -34,10 +34,10 @@
 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `15b7bb7d` | 待核准 671(Ting 0 · SOL/安全 229) · **修正稿在 main** | not_ready |
 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `dc857c13` | 待核准 299(Ting 38 · SOL/安全 34) · **修正稿在 main** | not_ready |
 | `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 研究文件 | not_ready |
-| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | **退件 21** · 待核准 89 · 已取代 5(Ting 43 · SOL/安全 64) · **修正稿在 main** | not_ready |
-| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | **退件 26** · 待核准 106 · 已取代 1(Ting 48 · SOL/安全 76) · **修正稿在 main** | not_ready |
-| `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | **退件 11** · 待核准 99(Ting 48 · SOL/安全 69) · **修正稿在 main** | not_ready |
-| `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | **退件 13** · 待核准 117(Ting 85 · SOL/安全 68) · **修正稿在 main** | not_ready |
+| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | 待核准 110 · 已取代 5(Ting 60 · SOL/安全 85) · **修正稿在 main** | not_ready |
+| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 待核准 132 · 已取代 1(Ting 62 · SOL/安全 102) · **修正稿在 main** | not_ready |
+| `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 待核准 110(Ting 59 · SOL/安全 80) · **修正稿在 main** | not_ready |
+| `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 待核准 130(Ting 96 · SOL/安全 81) · **修正稿在 main** | not_ready |
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `9c276786` | 待核准 135(Ting 133 · SOL/安全 50) · **修正稿在 main** | not_ready |
 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
@@ -198,13 +198,13 @@ Ting 原話:「授權並併進 main」。她回答的問題是:解除 P08「研�
 **現有草稿要改的**(用本機 Rev2 產生檔實測,0/15 符合):禁忌 28/28 條只有英文;就醫條件 15/15 個模組只有英文;
 action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷和穴位按壓寫在一起;8 個指引來源只有自訂代號,要換成可查的 PMID、DOI 或網址。
 
-### 🔁 退件第六輪(2026-12-23,Claude 對齊 P17 六批)
+### 🔁 退件第六、七輪(2026-12-23,Claude 對齊 P17 六批、補英文)
 
 12/23 上線的灸法說明改了注意事項欄,P17 有 16 穴 37 條照改之前寫的稿子會把它蓋掉。Claude 已對齊,六份修正稿在 `data/staging/queue_lift_20261223/p17_*.patch.json`。**接著改請從那六份開始。**
 
 | 包 | 要改什麼 |
 |---|---|
-| `package17` / `_batch2` / `_batch3` / `_batch4` | 71 穴的 `cautions_en` 用樣板句頂替中文安全句(「follow CCAHM CNT…」「Clinical safety alignment (n)…」「…listed on the canonical Chinese card」「Follow individualized … precautions」)。有些內容英文別行已經講到(GB21、LI4、SP6、CV1 的孕婦禁針就在英文第一行),有些整欄英文都找不到:抽查 26 穴,11 穴有缺,例如 BL15「胸痛、心律不整或自傷風險需立即醫療處理」、ST25「急性腹痛需先排除外科急症」、GV15「傳統禁灸」、ST2「不宜灸」、KI24「心肺症狀先轉醫療評估」;另 6 穴是 CV6、CV12、KI3、LI4(可瀉不可補)、PC6(孕婦輕刺激)、SI16。**每一行中文都要有自己的英文**,第 4 批的樣板句放在最後一行,前面幾行也因此錯位。逐穴:GB21、ST12、LU2、BL13、BL15、BL17、CV22、GV15、GV16、GB20、ST9、SI17、BL1、ST1、GB1、CV12、LR13、LR14、SP21、LI4、SP6、BL12、BL14、BL16、BL18、BL19、BL20、BL21、BL22、BL41、BL42、BL44、BL46、CV1、CV3、CV4、CV6、CV14、KI11、KI21、KI24、KI27、ST18、ST25、ST30、GB24、GB25、ST2、ST5、ST10、ST11、LI17、LI18、SI16、HT1、PC6、HT7、KI3、LU5、PC3、PC7、HT3、HT8、SI8、LI11、SP12、ST35、ST36、LR12、BL60、BL67 |
+| `package17` / `_batch2` / `_batch3` / `_batch4` | **已由 Claude 補好(第七輪)**:71 穴 114 行樣板英文逐行換成翻譯,第 4 批錯位的行也排回來。引擎現在會擋這種句子(`placeholder_line`),之後每一行中文都要交自己的英文 |
 | `package17_batch3` | BL40 英文刺深 1.0–1.5 寸比中文 0.5–1 寸深,英文針法用 `correct` 一起交(12/22 退過,還沒改)。CV16 要等 `needling_direction_20261222` 先入庫 |
 | `package17_batch6` | EX-LE8 退 4 條:解剖與英文注意事項夾改稿說明(「非外側腓總神經」「replaces anatomically erroneous legacy reference…」);新警告寫嚴禁深刺,卡上針法仍是直刺 0.5–1.0 寸,針法要一起改 |
 
