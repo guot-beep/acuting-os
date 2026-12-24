@@ -13,7 +13,7 @@
 
 **等 SOL 的醫學複核(不用你看,SOL 裁完才會回到你這裡)**
 
-要貼給 SOL 的題組:[sol_batches_20261224](research_packs/sol_batches_20261224/README.md),10 份、47 題,從 N1 開始一次貼一份。S1–S4 已拆進題組。
+要貼給 SOL 的題組:[sol_batches_20261224](research_packs/sol_batches_20261224/README.md),11 份、51 題,從 N1 開始一次貼一份。S1–S4 已拆進題組。
 
 | # | 項目 | 數量 | 位置 |
 |---|---|---|---|
@@ -22,7 +22,7 @@
 | S3 | SI14、SP21、GB22、GB23、CV16 的刺向 | 5 條 | `needling_direction_20261222`(含 SP21 英文刺法) |
 | S4 | 症狀卡夾帶急診或停藥指示 | 198 條 | P18 第 1–6 批 |
 | S5 | 藥物標的分類的 7 題 | 7 題 | `claude/p12-atomic-staging-20261221` 的 `drugtarget_atomization.json` |
-| S6 | 所有待 SOL 的安全條目(含 S1 以外各包與 S4) | 1538 條 | `data/ingest/review_queue.json` |
+| S6 | 所有待 SOL 的安全條目(含 S1 以外各包與 S4) | 1881 條 | `data/ingest/review_queue.json` |
 
 以下是 8 月的舊清單,還沒逐條重核。
 

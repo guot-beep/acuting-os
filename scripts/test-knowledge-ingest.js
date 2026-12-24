@@ -512,5 +512,24 @@ t("警告新寫的寸數比卡上針法深就擋;原句照舊、只在後面接�
   assert.strictEqual(deep("cautions_en", [live + " Insert 1.0-1.5 cun."]), true);
 });
 
+t("新增經外奇穴:中文側沒有 _zh 後綴也認得配對;真的缺一側、長度不同、英文欄混中文照擋", () => {
+  const root = fixtureRoot(); const f = path.join(root, "data/acupoints/extra_points.json");
+  fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, "[]\n");
+  const full = { id: "ex.t1", code: "EX-T1", nameZh: "試穴", nameEn: "Test point", review_status: "draft",
+    location: "肩前部。", locationEn: "Anterior shoulder.", needling: "直刺。", needlingEn: "Perpendicular.",
+    cautions: ["勿向內側深刺。"], cautionsEn: ["Avoid deep medial insertion."],
+    exam_importance: "考綱列名。", exam_importance_en: "Listed in the outline.", exam_pearl: "定位在前。", exam_pearl_en: "Located anteriorly." };
+  const run = (over) => statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "x", op: "add_record", record_id: "ex.t1", record: { ...full, ...over }, sources: SRC }]), { byItem: ARCH }), "x");
+  assert.strictEqual(run({}).collection, "extra_points");
+  assert.strictEqual(run({}).status, "needs_approval", JSON.stringify(run({}).reasons));
+  for (const [en, zh] of [["locationEn", "location"], ["needlingEn", "needling"], ["cautionsEn", "cautions"], ["exam_importance_en", "exam_importance"], ["exam_pearl_en", "exam_pearl"]]) {
+    for (const gone of [undefined, "", []]) assert.deepStrictEqual(run({ [zh]: gone }).reasons.filter((x) => /^bilingual_pair_missing/.test(x)), [`bilingual_pair_missing: ${en} 有值,對側沒有`], zh);
+    assert.ok(run({ [en]: Array.isArray(full[en]) ? ["深刺 deep"] : "深刺 deep" }).reasons.some((x) => x === `en_has_cjk: ${en}`), en);
+  }
+  assert.ok(run({ cautionsEn: ["One.", "Two."] }).reasons.some((x) => /^bilingual_length_mismatch/.test(x)));
+  // 有 _zh 欄的記錄照舊看 _zh,不會因為另有不帶後綴的欄位就放行
+  assert.ok(run({ contraindications: "孕婦禁針。", contraindications_zh: "", contraindications_en: "No needling in pregnancy." }).reasons.some((x) => /^bilingual_pair_missing: contraindications_en/.test(x)));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

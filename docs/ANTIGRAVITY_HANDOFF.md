@@ -9,15 +9,15 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-23 第七輪,對照 main `fa8b3248`,40 包,**退件 4 條**,待核准 3558 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第八輪,對照 main `38a8c9f7`,44 包,**退件 13 條**,待核准 3,985 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
 |---|---|---|---|
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
-| `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `373a32d4` | 待核准 35 · 已取代 8(Ting 32 · SOL/安全 26) | not_ready |
+| `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 53(Ting 46 · SOL/安全 42) | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5da806c7` | 研究文件 | not_ready(正式上線暫停) |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `5b421d96`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張待核准(`package08_r4_cards`) | not_ready(正式上線暫停;R4 五語譯文退件) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -34,23 +34,84 @@
 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `15b7bb7d` | 待核准 671(Ting 0 · SOL/安全 229) · **修正稿在 main** | not_ready |
 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `dc857c13` | 待核准 299(Ting 38 · SOL/安全 34) · **修正稿在 main** | not_ready |
 | `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 研究文件 | not_ready |
-| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | 待核准 110 · 已取代 5(Ting 60 · SOL/安全 85) · **修正稿在 main** | not_ready |
-| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 待核准 132 · 已取代 1(Ting 62 · SOL/安全 102) · **修正稿在 main** | not_ready |
-| `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 待核准 110(Ting 59 · SOL/安全 80) · **修正稿在 main** | not_ready |
+| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `d753ecfc` | 待核准 110 · 已取代 5(Ting 60 · SOL/安全 85) · **修正稿在 main** | not_ready |
+| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `7e284db8` | 待核准 132 · 已取代 1(Ting 62 · SOL/安全 102) · **修正稿在 main** | not_ready |
+| `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `ffa70495` | 待核准 110(Ting 59 · SOL/安全 80) · **修正稿在 main** | not_ready |
 | `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 待核准 130(Ting 96 · SOL/安全 81) · **修正稿在 main** | not_ready |
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `9c276786` | 待核准 135(Ting 133 · SOL/安全 50) · **修正稿在 main** | not_ready |
 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `4c02c204` | 待核准 307(Ting 0 · SOL/安全 162) | not_ready |
-| `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | 待核准 95(Ting 0 · SOL/安全 95) | not_ready |
+| `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | **退件 13** · 待核准 82(Ting 0 · SOL/安全 82) · **修正稿在 `data/staging/package12_main_safety_zh_c9/`** | not_ready |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) · **修正稿在 main** | not_ready |
-| `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `32ca58e5` | **退件 4** · 待核准 117(Ting 64 · SOL/安全 112) · **修正稿在 main** | not_ready |
+| `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `74b13405` | 待核准 123(Ting 68 · SOL/安全 116) · **修正稿在 main** | not_ready |
 | `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `9a7f2540` | 待核准 89(Ting 64 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `6a399a0b` | 待核准 93(Ting 68 · SOL/安全 30) · **修正稿在 main** | not_ready |
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20_board_gap_cards` | `antigravity/p20-board-gap-cards-20261223`(尚未建立) | 尚未交件 | **已派工 2026-12-23**(見下方 Package 20) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `afbdcf1d` | 待核准 35(Ting 0 · SOL/安全 35) · 讀過要改 14 張 · category 待裁 4 張 | not_ready(見下方 C9 退件) |
+| `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 141(Ting 111 · SOL/安全 89) · 內容未讀 | not_ready |
+| `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `1238f838` | 待核准 200(Ting 160 · SOL/安全 200) · 內容未讀 | not_ready |
+| `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 38(Ting 0 · SOL/安全 10) · 內容未讀 | not_ready |
+
+### 📋 P21、P22、P23、夜間整理 Track A–F — 補登派工(2026-12-23,**只限研究與 staging**)
+
+**授權。** 分支先開了,派工單沒登記,這一節補上。Ting 2026-12-23 貼入 SOL C9 任務,原文:「明確授權研究、證據整理及獨立 staging patch。不授權直接修改 canonical 或正式部署。」**Production Authorization = NOT_GRANTED**。每一條仍照引擎逐條核准才落庫。
+
+**四單共用**
+- **禁止的檔案**:`data/**` 正式檔、`data/generated/**`、`data/ingest/**`、`js/**`、`app.js`、`scripts/**`、`docs/**`、病例。不併 main、不部署。
+- **守則**:照下方 Package 20「每一張都要守的」六條。另外兩條:PMID 存在、標題對,不等於支持那一句,交件前打開摘要或頁面,找到支持的句子再寫;來源沒寫的數字不要掛在那個來源底下。
+- **驗證**:每個 patch 跑 `node scripts/knowledge-ingest.js check <檔>`,`blocked` 要是 0。
+- **完成的定義**:擋下 0、每條來源打得開而且支持該句、查不到的列在 manifest 的 `gaps`、逐欄位報數字。之後等 SOL 讀內容。
+
+| 單 | 分支 | 允許的檔案 | id 清單 | 現況(實測) |
+|---|---|---|---|---|
+| **P21** Clinical Safety Evidence | `antigravity/p21-clinical-safety-evidence-20261223`、`antigravity/p21-batch2-remaining-red-flags-20261223` | `data/staging/package21/**`、`data/staging/package21_batch2/**` | 兩份 `master_manifest.json` 列的病症與 `rf.*`;穴位 ST26–29、SI14、SP17、SP18、CV14、GV1;27 穴灸法 | 141 + 200 條,擋下 0。只補來源與候選,**不改 `provenance_status`、不降緊急等級** |
+| **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
+| **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
+| **夜間整理 Track A–F** | 還沒有分支,成果只在 Antigravity 本機。開 `antigravity/overnight-consolidation-20261223` 交上來 | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 沒推上來,**沒驗過**。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第八輪:P17 要照做的三件事(2026-12-24,Claude)
+
+修正稿在 `data/staging/queue_lift_20261223/p17_*.patch.json`,**接著改請從那幾份開始**,你 12/23 晚上的重交稿只採用了 EX-LE8。
+
+1. **警告裡不要寫比課件深的寸數。** 第 6 批 18 穴(GB4–13、29、31、32、35–38、41)把英文較深的數字抄進中文警告,例如 GB4 課件 0.3–0.5、警告寫 0.5–0.8。已拿掉,引擎會擋(`depth_deeper_than_card`)。
+2. **英文第一行只有定位和深度時,中文第一條警告會漏掉。** 8 穴已補(CV17、TE17、GV14、LR3、LI10、LI15、SP11、SI8)。交件前逐行對一次。
+3. **來源要有頁碼。** 第 4 批 130 條都掛同三個來源(Deadman、CNT 手冊、WHO),沒有頁碼,沒辦法逐條核對。請補頁碼;找不到就寫進 manifest 的 `gaps`。
+
+### 🔁 C9 退件(2026-12-23,Claude 逐條讀過 P20、P12 中文、R4)
+
+**Package 20**(引用跟內容對不上;PMID 41 個都存在、標題也對,問題在內容)
+
+| id | 要改什麼 |
+|---|---|
+| `supp.saw_palmetto` | MedlinePlus 970 是 Wild Yam 的頁,出血警語等於沒來源;320 mg 不在 NCCIH 頁 |
+| `supp.same` | MedlinePlus 786 是 404,改引 NCCIH SAMe 頁;Cochrane 不支持血清素症候群那條 |
+| `supp.l_glutamine` | 劑量與安全引 PMID 43090421,那是書目計量分析;「ICU 有害」引 42875940,該統合分析是死亡率無差異 |
+| `supp.choline` | ODS 寫沒有已知有臨床意義的藥物交互作用,卡上卻列降壓藥、膽鹼藥、methotrexate |
+| `supp.potassium` | calcineurin 抑制劑、NSAID 不在 ODS 頁,另補來源 |
+| `supp.vitamin_c` | warfarin、血糖試紙干擾不在 ODS 頁,另補來源 |
+| `supp.five_htp` | 劑量 50–300 mg 跟來源(常用 150–800、一年內最多 400)不合;嗜酸性白血球增多那段寫得比來源肯定;carbidopa 英文寫禁忌、中文寫避免 |
+| `supp.guarana` | 孕期 200 mg 是 ACOG 的數字,卻掛 MedlinePlus(該頁是 300);2–6% 含量、甲狀腺不在該頁 |
+| `supp.yohimbine` | 標示不實 0–140%、甲狀腺、clonidine、肝腎病不在 NCCIH 頁 |
+| `supp.valerian` | 300–600 mg 不在 NCCIH 頁 |
+| `supp.l_lysine` | 來源還警告膽囊疾病,卡上漏了 |
+| `cond.implanted_devices` | PMC13299824 是 11 位節律器病人的前導研究,結果**沒有**觀察到干擾,卡上拿它當禁忌依據。保守避免要引 CNT 手冊頁碼,並照實寫這份研究的結果 |
+| `cond.measles` | 暴露後 72 小時、6 天的預防與 97% 不在所引的 CDC 頁,補 CDC/ACIP 那一頁 |
+| `ex.ue18` | 引用網址多一個分號會 404(`Jianneiling.html;`)。原本被引擎誤擋,已修引擎,不用改卡遷就 |
+
+`category` 空白 4 張(`supp.dhea`、`supp.digestive_enzymes`、兩張順勢療法):現有 8 類都不合,**先不要自己填**,等裁定要不要增類。正式驗證器會擋,這 4 張在裁定前不能落庫。
+
+**Package 08 R4**
+- **日、韓、西、俄、越五語 700/700 條是「AI 草稿」標籤加英文原文,沒有翻譯。** `zh-Hans` 半轉換。契約檢查只看格式,15/15 PASS 看不出來。沒翻就留空寫進 `gaps`。
+- `edu.post_exercise_soreness` 五處:快速加重的無力要列 911,不是當天就醫;例行回診 7 天,來源是超過 3 天;高峰 24–72 小時,來源是 48–72;要寫「尿色正常也不能排除」;PMID 30537791 不支持主動恢復的建議。
+- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)已由 Claude 改到 revision 2,在分支 `claude/c9-r4-cards-landing-20261223`,等核准。核准檔照原話寫好後才跑:
+```bash
+node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_cards.patch.json --approvals data/ingest/approvals/<核准檔>.json
+```
+
+**Package 12 中文安全欄**:95 條對讀完。82 條留(改了 9 條用字),13 條退:中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_13.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
 ### 📋 Package 20 考綱缺卡(`package20_board_gap_cards`)— Ting 2026-12-23 授權,**研究與 staging 可開工**
 
