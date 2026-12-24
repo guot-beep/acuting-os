@@ -50,7 +50,7 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `afbdcf1d` | 待核准 35(Ting 0 · SOL/安全 35) · 讀過要改 14 張 · category 已裁,4 張照填 | not_ready(見下方 C9 退件) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `afbdcf1d` | **35 張都要改**:SOL 裁 21 張(修正 16 · 退件 5 · 核准 0)· C9 退件 14 | not_ready(見下方「Package 20 SOL 裁定」) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `1238f838` | 待核准 144(Ting 138 · SOL/安全 144) · **退件 56** · 修正稿見第十輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
@@ -170,6 +170,29 @@ node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_ca
 ```
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
+
+### 🔁 Package 20 SOL 裁定(2026-12-24)— 21 張 0 張核准,**Antigravity 可以開始改**
+
+SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../data/staging/package20/sol_verdict_20261224.md)(每張附原句、中英改法)。**Production Authorization = NOT_GRANTED**。
+
+| SOL 結論 | 張數 | id |
+|---|---|---|
+| 至少一項退件(先做) | 5 | `supp.dhea`、`cond.labor_preparation`、`supp.nux_vomica_homeopathic`、`cond.opioid_use_disorder`、`supp.digestive_enzymes` |
+| 照改後複審 | 16 | `cond.`burns、post_bariatric_surgery、peritonitis、foodborne_illness、giardiasis、enterobiasis、chlamydia、gonorrhea、suicidal_ideation、pediculosis、melanocytic_nevus、mrsa_infection、breast_lump;`supp.`collagen、arnica_homeopathic、wild_yam |
+
+**怎麼交**
+- 同一個分支、同三個 patch 檔,先接上最新 main。改完的條目 `revision` 加 1。上面 C9 退件的 14 張一起重交,`category` 四張照填。
+- 改法照 SOL 給的中英句子。SOL 只列出要換的片段,同一個意思在別的欄位(摘要、背景、紅旗、針灸範圍)也出現時要一起改,不要留下互相矛盾的兩句。
+- **SOL 只寫來源名稱,沒有網址。** 每個來源自己打開,找到支持那一句的原文,再把網址寫進 `sources`、`field_sources`。找不到就不要寫那一句,列進 manifest 的 `gaps`。
+- `check` 要擋下 0。交件時附一張表:id、改了哪些欄位、每句的來源網址。
+
+**Claude 核對過的補充(跟 SOL 原文不同時照這裡)**
+- **不要引 Mayo Clinic**(專案禁用來源)。DHEA 的交互作用用原本的 MedlinePlus 331 頁就夠:頁上有抗凝血/抗血小板、fulvestrant、tamoxifen、芳香環酶抑制劑、triazolam、CYP3A4,已打開確認。
+- `supp.dhea`:SOL 建議的 `staged_label` 是自創值,先對 `supplements` 既有的寫法;`status: possible_concern` 可用。
+- `cond.opioid_use_disorder`:PMC6486042 已確認開頭寫「This is a protocol for a Cochrane Review」,沒有結果,不能當療效證據。PMID 33912273 是減用鴉片類的小型前導試驗。另外中文紅旗把芬太尼寫成「長效鴉片」,英文沒有這樣寫:改成「naloxone 作用時間比許多鴉片類短,醒來後仍可能再次呼吸抑制」。
+- `cond.labor_preparation`:SOL 沒能打開的 Bastyr AP Point Book 六頁(p.36、101、174、194、201、280)Claude 已逐頁核對,卡上轉述都對得上;p.201(BL67)與 p.280(GB21)本身**沒有**寫孕期禁忌,不要寫成有。教材怎麼寫,跟現代證據支不支持,兩件事分開寫。這張另外要有產科背景的人看過才複審,**排最後,不要擋其他張**。
+- `cond.burns`:美國燒傷協會轉介表確認是 **≥10%** TBSA;小於 10% 的部分皮層燒傷列在「諮詢」。
+- PMID 存在、標題對,不等於支持那一句。這次 OUD 就是這樣漏掉的。
 
 ### 📋 Package 20 考綱缺卡(`package20_board_gap_cards`)— Ting 2026-12-23 授權,**研究與 staging 可開工**
 
