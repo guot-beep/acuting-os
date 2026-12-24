@@ -28,6 +28,8 @@ const COLLECTIONS = {
   medications:      { file: "data/medications/western_medications.json",    key: "records", prefixes: ["med."] },
   exams:            { file: "data/exams/clinical_exams.json",               key: "records", prefixes: ["exam."] },
   comparisons:      { file: "data/knowledge/comparisons.json",              key: "records", prefixes: ["cmp."] },
+  // 補充劑(D17 骨架層)2026-12-23 登記:BIO Appendix C 缺卡由 package20 補,不再另寫 importer
+  supplements:      { file: "data/supplements/supplements.json",            key: "records", prefixes: ["supp."] },
   extra_points:     { file: "data/acupoints/extra_points.json",             key: null,      prefixes: ["ex."] },
   acupoints:        { file: "data/acupoints/361.json",                      key: null,      pattern: /^(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|SJ|GB|LR|LV|GV|DU|CV|REN)\d+$/ },
 };
@@ -39,7 +41,8 @@ const COLLECTIONS = {
 const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning|black_?box|boxed|pregnan|lactat|breastfeed|interaction|hdi|red_?flag|depth|needling|danger|acumethod|monitoring|renal_|hepatic_|mistreat|overdose|adverse|side_?effect|max_|safety|incompatib|forbidden|禁|毒)/i;
 
 /** 這些集合整筆都視為安全層(每一欄都高風險)。 */
-const SAFETY_COLLECTIONS = new Set(["red_flags"]);
+// supplements:卡的內容幾乎全是劑量、交互作用、安全提醒,而且會印進病例用藥的安全提醒(app.js supplementSafetyNotes)
+const SAFETY_COLLECTIONS = new Set(["red_flags", "supplements"]);
 
 /** 安全欄位的來源必須是具名、可查的類型(憲法紅線 4)。 */
 const NAMED_SOURCE_TYPES = new Set([
@@ -86,6 +89,24 @@ const ENTRY_ENUMS = {
 /** 欄位名普通、內文卻在下急症/禁忌/停藥指示:照安全層審,不能只等架構核准(P14 配穴理由寫「嚴禁局部進針」、P18 問診寫「撥打 911」)。 */
 const SAFETY_TEXT_RE = /\b(?:911|988)\b|急診|急症|急救|嚴禁|禁用|禁針|禁忌|忌用|停藥|黑框|防氣胸|立即(?:就醫|送醫|轉診|醫療|起針|導尿)|\b(?:emergenc(?:y|ies)|contraindicat\w*|boxed|black[- ]box|do not needle|never needle|stop taking|pneumothorax)\b/i;
 /** 給開發者看的註記,不能印到卡片上。 */
-const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|(?<=[\s\S])\bexam\.\w+\b|\bexam\.\w+\b(?=[\s\S])|\bSWCS\d\b/i;
+const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|(?<=[\s\S])\bexam\.\w+\b|\bexam\.\w+\b(?=[\s\S])|\bSWCS\d\b|\befetch\b|\bP\d\d Batch \d|Research pack rating|研究包標示|待\s*SOL|pending SOL|已(?:修正|更正|移除)原|(?:危險|衝突|矛盾|直刺)舊文|erroneous legacy/i;
+/** 程式把值拼壞、或用刪字的方式改稿留下的殘句(2026-12-23:來源印成「PMID:undefined」、配穴理由剩「神闕（，隔鹽」)。 */
+const BROKEN_TEXT_RE = /\bundefined\b|\bNaN\b|\[object Object\]|[（(][，、；]|。。|[，、；][，、；。]|(?:^|[；。])[、+]|\b(?:and|with|or|on|distal)\s+[,;]|(?:^|;\s*)\+\s|[A-Za-z]\s+\.$/;
 
-module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+/** 只叫人「照規範、看中文卡」而沒寫內容的替代句:行數對得上,讀英文的人卻看不到那條警告(2026-12-23:P17 71 穴 114 行)。 */
+const PLACEHOLDER_LINE_RE = /\baligned to \w+\[|\blisted on the canonical (?:Chinese )?card\b|\bClinical safety alignment\b|\bsee (?:the )?Chinese (?:card|version|text)\b|^Follow individualized Clean Needle Technique|(?:詳見|請見|參見|遵循|依照)(?:正典)?英文(?:卡片?|版|條目)/i;
+
+/** 警告裡新寫的進針寸數,不能比同一張卡的針法還深(2026-12-24:P17 第 6 批 17 穴把英文較深的數字抄進中文警告)。
+ *  只看有刺法動詞的短句;「嚴禁深於 1–2 寸」這類禁止句與「外踝上 4–5 寸」這類定位句不算。 */
+const DEPTH_RANGE_RE = /(\d+(?:\.\d+)?)\s*[–—~～〜─至-]\s*(\d+(?:\.\d+)?)\s*(?:寸|吋|cun\b)/g;
+function needleDepths(text) {
+  const out = [];
+  for (const clause of String(text || "").split(/[;；。!！]|[,，](?!\d)/)) {
+    if (!/刺|進針|needl|insert|perpendicular|oblique|subcutaneous|transverse|depth/i.test(clause)) continue;
+    if (/禁|不可|不得|不宜|切勿|避免|never|avoid|do not|forbid|prohibit|contraindicat/i.test(clause)) continue;
+    for (const m of clause.matchAll(DEPTH_RANGE_RE)) out.push(+m[2]);
+  }
+  return out;
+}
+
+module.exports = { needleDepths, ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, BROKEN_TEXT_RE, PLACEHOLDER_LINE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

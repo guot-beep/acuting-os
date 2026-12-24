@@ -240,6 +240,10 @@ jobs:
       # 非 loopback 不探測、毒丸、負控。合成 fixture + 暫存 .db,不碰任何真實病例。
       - name: SQLite clinical service + browser adapter
         run: node scripts/test-clinical-sqlite-service.js
+      # 沒有通行證的裝置(2026-12-23 修 bug):輸入框原本關不掉,把公開的知識庫也蓋住(違反 D33 附記)。
+      # 按鈕與 Esc 關得掉、關掉後病例仍唯讀(零寫入)、徽章與橫條能再叫出來;第一次設定框同一套;負控 11 條。
+      - name: passphrase prompt can be dismissed, cases stay read-only, prompt can be reopened
+        run: node scripts/test-passphrase-prompt-dismiss.js
 
       # D33 D1 積木(純 Node 可測,不需 Cloudflare 帳號):
       - name: Access JWT verification (RS256 only, JWKS rotation, alg-confusion negatives)
@@ -287,6 +291,8 @@ jobs:
         run: node scripts/test-withheld-depth.js
       - name: per-point danger lines print in both languages (negative controls included)
         run: node scripts/test-point-danger-render.js
+      - name: graded drug interactions print their consequence, not just the drug name (negative control included)
+        run: node scripts/test-drug-interaction-render.js
       - name: point depth dossier (every depth claim beside the course line; warnings are not instructions)
         run: node scripts/test-point-depth-dossier.js
       - name: point depth dossier is current
@@ -363,6 +369,9 @@ jobs:
       # 改名/新增同名卡會讓它們紅,所以放在 D1 部署閘門與 CARE 草稿 PHI 閘門之後,紅了不擋安全層(審查 M5)。
       - name: unified search ranking contract (seed queries, real data)
         run: node scripts/test-unified-search.js
+      # 穴位卡的關聯病症只能列病症卡自己還列著的;撤掉的樣板與整頁匯入不能從穴位卡再印出來(2026-12-24)。
+      - name: point card condition links match the condition cards
+        run: node scripts/test-point-condition-links.js
       # 病例頁改版(2026-10-31):病人分組 / 身分欄優先的兩組搜尋 / 關注度·ICPC-2·診所篩選 / ATG-1984F 代號解析。
       # 虛構病例真值表,測 js/case-search.js 真正在跑的那份(require,不複製邏輯)。
       - name: case search contract (patient grouping, two-bucket search, tag filters)
@@ -765,6 +774,10 @@ jobs:
       # R3 兩條渲染路徑都讀 finding。負控 4/4 已驗(含「函式改名時 gate 要出聲」)。
       - name: red flag shapes (renderer must handle both string and object)
         run: node scripts/validate-red-flag-shapes.js
+      # 2026-12-23:中醫病名卡 160 張裡 159 張有急症紅旗,診斷頁一條都沒印 —— renderTdis 沒接 redFlagRows。
+      # 上面那支只看 redFlagRows 認不認得兩種形狀,看不到「有沒有人呼叫它」;這支跑真的渲染讀畫面。
+      - name: TCM disease cards print their own red flags (real renderer, both languages, negative controls included)
+        run: node scripts/test-tdis-red-flag-render.js
 
       # 2026-08-28:A1(a) 把方劑安全欄按方向拆成 contraindications_*/cautions_*,
       # 資料層零遺失、所有驗證器全綠、棘輪 flat —— 而卡面上少了 423 句,
@@ -955,6 +968,10 @@ jobs:
         run: node scripts/validate-school-exam-scope.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
+      - name: ids, field names and file paths are turned into card names before they reach the reader
+        run: node scripts/test-reader-text.js
+      - name: 西藥標籤比對工具的測試(不連線)
+        run: node scripts/test-audit-drug-label-sections.js
       - name: found_in_formulas counts stay within bounds
         run: node scripts/validate-found-in-formulas-integrity.js
       - name: herb pair sources actually reach the card
