@@ -3480,19 +3480,22 @@
     };
 
     /* 紅旗的來源欄自己寫著還沒查證(「… flag for Ting to source-check」)的,清單開頭要講 ——
-     * 不然沒查證的紅旗跟查證過的看起來一樣可信。只看這張卡的 field_sources,不列名單:來源補成正式出處,
-     * 這一行就自己消失。開頭引了課件檔、只有補寫的那部分待查的,寫「部分」;其他一律當整份沒查證。 */
+     * 不然沒查證的紅旗跟查證過的看起來一樣可信。病症卡、病名卡都走這裡。只看這張卡的 field_sources,
+     * 不列名單:來源補成正式出處,這一行就自己消失。
+     * 有一行開頭就列出可以核對的出處(課件檔、「單位: 篇名」、PMC/NBK 編號)、待查的只是另外補上的一般醫學知識
+     * (established … knowledge)的,寫「部分」。「Searched / Checked curriculum/ …」是找過、沒找到,不算出處。
+     * 認不出來的一律當整份沒查證。 */
     const rfSourceNote = (r) => {
       const note = Object.entries(r.field_sources || {}).filter(([k]) => /^red_flags/.test(k)).flatMap(([, v]) => asList(v)).join("\n");
       if (!/source-check\b/i.test(note)) return "";
-      const partial = /^curriculum\/\S/.test(note);
+      const partial = /\bestablished\b/i.test(note) && note.split("\n").some((s) =>
+        !/^(?:searched|checked)\b/i.test(s) && /^(?:curriculum\/\S|[^:—;(]+: \S|[^—;(]*\b(?:PMC|NBK)\d)/.test(s));
       return `<p><span class="k-pill-warn">${esc(partial
         ? modeText("部分紅旗來源尚未查證", "Some red flag sources not yet verified")
         : modeText("紅旗來源尚未查證", "Red flag source not yet verified"))}</span></p>`;
     };
 
-    /** sourceNote:印在清單開頭的一行,目前只有病名卡傳。病症卡也有來源欄寫著沒查證的,要不要標待裁(PROJECT_LOG 2026-12-23)。 */
-    const redFlagRows = (c, sourceNote = "") => {
+    const redFlagRows = (c) => {
       const zh = asList(c.red_flags_zh).map(rfForReader), en = asList(c.red_flags_en).map(rfForReader), ids = asList(c.red_flag_record_ids);
       const n = Math.max(zh.length, en.length);
       if (!n) return "";
@@ -3518,7 +3521,7 @@
         const why = rfTitle(zh[i]) || rfTitle(en[i]);
         rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${esc(text)}</span></li>`);
       }
-      return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary>${sourceNote}<ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
+      return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary>${rfSourceNote(c)}<ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
     };
 
     // `sources` (docs/CONDITION_CARD_TEMPLATE.md §3.4) is the canonical field —
@@ -4132,7 +4135,7 @@ ${treatmentBlock(c)}
     const renderTdis = (list) => list.map((t) => `
       <article class="k-card k-condition-card" data-record-id="${esc(t.id)}">
         <header><strong>${esc(t.name_zh)} <small>${esc(t.name_en || "")}</small></strong>${statusPill(t.review_status)}${hasRedFlags(t) ? "" : noFlagBadge}</header>
-        ${redFlagRows(t, rfSourceNote(t))}
+        ${redFlagRows(t)}
         <p class="k-meta">${esc(t.id)}${t.pinyin ? ` · ${esc(t.pinyin)}` : ""}${t.classical_source ? ` · ${esc(t.classical_source)}` : ""}</p>
         ${t.definition_zh ? `<p>${esc(t.definition_zh)}</p>` : ""}
         ${asList(t.key_manifestation_ids).length ? `<p class="k-tags">${symptomChips(asList(t.key_manifestation_ids))}</p>` : ""}
