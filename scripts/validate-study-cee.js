@@ -87,7 +87,7 @@ function sweep(label) {
 const values = (html, cee) => [...html.matchAll(new RegExp(`data-cee="${cee}" data-val="([^"]*)"`, "g"))].map(m => m[1]);
 for (lang of ["bilingual", "english"]) {
   page = make(); const L = m => `${lang}/${m}`;
-  ok(/非學校官方考試範圍|Not the official school exam scope/.test(sweep(L("dash"))), "少了「非學校官方」標示");
+  ok((english() ? /Not the official school exam scope/ : /非學校官方考試範圍/).test(sweep(L("dash"))), "少了「非學校官方」標示");
   checks++; assert.equal((page.view().match(/cee-tile"/g) || []).length, 8, "入口不是 8 個");
   go("page", "tree");
   for (const b of values(sweep(L("tree")), "branch")) {

@@ -10152,6 +10152,7 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 #studyBody .cee [data-go=start] { background:transparent; color:var(--accent-dark); }
 #studyBody .cee [data-go=start] :is(small,b,[lang=en]) { color:var(--muted); }
 #studyBody .cee-chip small [lang=en] { margin-inline-start:.3em; }
+.cee > h3 { margin:1rem 0 .5rem; }
 #studyBody .cee p > a { display:inline-flex; align-items:center; min-height:44px; padding:0 .3rem; }
 .cee-regions { display:grid; grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); gap:.4rem; margin:.65rem 0; }
 #studyBody .cee-regions button { min-height:44px; padding:.5rem .7rem; border:1px solid var(--line-strong); border-radius:.8rem; text-align:left; white-space:normal; }
