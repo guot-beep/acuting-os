@@ -1,0 +1,40 @@
+{
+  "package_id": "package21_clinical_safety_evidence",
+  "dispatch_ref": "SOL Master Dispatch P21 — Clinical Safety Evidence",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p21-clinical-safety-evidence-20261223",
+  "base_main_sha": "290f89e5",
+  "created_at": "2026-12-23",
+  "ui_or_code_modified": false,
+  "deliverables": [
+    {
+      "file": "data/staging/package21/batch1_condition_red_flags.patch.json",
+      "items": 68,
+      "records": 34,
+      "scope": "34 high-acuity western condition red-flag source verifications (68 bilingual field_sources items; 0 urgency downgrades)"
+    },
+    {
+      "file": "data/staging/package21/batch2_acupoint_safety_candidates.patch.json",
+      "items": 19,
+      "records": 9,
+      "scope": "9 high-risk acupoints (ST26-29, SI14, SP17, SP18, CV14, GV1) bilingual safety & conflict candidates"
+    },
+    {
+      "file": "data/staging/package21/batch3_moxa_safety_candidates.patch.json",
+      "items": 54,
+      "records": 27,
+      "scope": "27 priority unflagged Bastyr AP Point Book moxibustion points (54 bilingual moxa items)"
+    },
+    {
+      "file": "data/staging/package21/safety_evidence_dossier.json",
+      "scope": "Complete SOL ruling dossier: 111 unverified conditions + 71 empty + 4 Droracle; CV14/GV1/ST26-29/SI14/SP17/SP18 + 361-point depth gaps; 43-point AP Point Book moxa 5-tier matrix"
+    }
+  ],
+  "unresolved_risks_for_sol": [
+    "77 remaining unverified condition cards (out of 111) + 71 empty-source cards + cond.rectal_prolapse (Droracle.ai) queued for P21-A Batch 2-4.",
+    "CV14 & GV1 needling-direction conflict (AP Point Book perpendicular vs card danger oblique/parallel) held pending SOL ruling.",
+    "25 shown chest/back points deeper than AP Point Book and 9 English-perpendicular/Chinese-non-perpendicular points require SOL conservative depth ruling.",
+    "4 moxa Source Disagreement points (SP1, BL36, BL37, BL43) and 3 tag-contradiction points (SP11, SP12, ST12) await SOL ruling."
+  ]
+}

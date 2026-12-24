@@ -1,0 +1,440 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_clinical_safety_evidence",
+  "batch": "batch2_acupoint_safety",
+  "branch": "antigravity/p21-clinical-safety-evidence-20261223",
+  "base_main_sha": "290f89e5",
+  "scope": "P21-B: Candidate acupoint safety updates for SOL ruling — ST26-29 English pregnancy cautions, SI14/SP17/SP18 pneumothorax warnings, and CV14/GV1 organ hazard + direction-conflict documentation (no premature needling-direction overwrite).",
+  "items": [
+    {
+      "item_id": "package21.batch2.ST26.cautions_en",
+      "op": "correct",
+      "record_id": "ST26",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun below navel, 2 cun lateral; perpendicular 0.8-1.0 cun."
+      ],
+      "reason": "Add missing English pregnancy contraindication matching existing Chinese cautions_zh on lower-abdominal point ST26.",
+      "value": [
+        "Lower abdominal point (1 cun below navel, 2 cun lateral (level with CV7)): contraindicated in pregnancy (CCAOM Clean Needle Technique Manual)."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p74",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p74"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.ST26.contraindications_en",
+      "op": "correct",
+      "record_id": "ST26",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on ST26 with explicit lower-abdominal pregnancy contraindication.",
+      "value": "Lower abdominal point (1 cun inferior to umbilicus, 2 cun lateral to midline): contraindicated in pregnancy per lower-abdominal needling safety standards (CCAOM Clean Needle Technique Manual; Bastyr AP Point Book #p74 localizes below umbilicus).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p74",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p74"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.ST27.cautions_en",
+      "op": "correct",
+      "record_id": "ST27",
+      "field": "cautions_en",
+      "expect": [
+        "2 cun below navel, 2 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "Add missing English pregnancy contraindication matching existing Chinese cautions_zh on lower-abdominal point ST27.",
+      "value": [
+        "Lower abdominal point (2 cun below navel, 2 cun lateral (level with CV5)): contraindicated in pregnancy (CCAOM Clean Needle Technique Manual).",
+        "Acute urinary retention requires urgent medical catheterization; do not rely solely on acupuncture."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p74",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p74"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.ST27.contraindications_en",
+      "op": "correct",
+      "record_id": "ST27",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on ST27 with explicit lower-abdominal pregnancy contraindication.",
+      "value": "Lower abdominal point (2 cun inferior to umbilicus, 2 cun lateral to midline): contraindicated in pregnancy per lower-abdominal needling safety standards; acute urinary retention requires urgent medical catheterization (CCAOM Clean Needle Technique Manual; Bastyr AP Point Book #p74).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p74",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p74"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.ST28.cautions_en",
+      "op": "correct",
+      "record_id": "ST28",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun below navel, 2 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "Add missing English pregnancy contraindication matching existing Chinese cautions_zh on lower-abdominal point ST28.",
+      "value": [
+        "Lower abdominal point (3 cun below navel, 2 cun lateral (level with CV4)): contraindicated in pregnancy (CCAOM Clean Needle Technique Manual).",
+        "Acute urinary retention requires urgent medical catheterization; do not rely solely on acupuncture."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p75",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p75"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.ST28.contraindications_en",
+      "op": "correct",
+      "record_id": "ST28",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on ST28 with explicit lower-abdominal pregnancy contraindication.",
+      "value": "Lower abdominal point (3 cun inferior to umbilicus, 2 cun lateral to midline): contraindicated in pregnancy; acute urinary retention requires urgent medical evaluation (CCAOM Clean Needle Technique Manual; Bastyr AP Point Book #p75).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p75",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p75"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.ST29.cautions_en",
+      "op": "correct",
+      "record_id": "ST29",
+      "field": "cautions_en",
+      "expect": [
+        "4 cun below navel, 2 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "Add missing English pregnancy contraindication matching existing Chinese cautions_zh on lower-abdominal point ST29.",
+      "value": [
+        "Lower abdominal point (4 cun below navel, 2 cun lateral (level with CV3)): contraindicated in pregnancy (CCAOM Clean Needle Technique Manual)."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p76",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p76"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.ST29.contraindications_en",
+      "op": "correct",
+      "record_id": "ST29",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on ST29 with explicit lower-abdominal pregnancy contraindication.",
+      "value": "Lower abdominal gynecologic point (4 cun inferior to umbilicus, 2 cun lateral to midline; moves lower-burner blood stasis): contraindicated in pregnancy (CCAOM Clean Needle Technique Manual; Bastyr AP Point Book #p76).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p76",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p76"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Lower abdominal points contraindicated in pregnancy"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SI14.danger",
+      "op": "fill",
+      "record_id": "SI14",
+      "field": "danger",
+      "value": [
+        "Pneumothorax risk (upper thoracic back, 3 cun lateral to T1): avoid deep or perpendicular insertion. Source conflict pending SOL ruling: Bastyr AP Point Book p.139 specifies oblique 0.3-0.7 cun; card English text previously listed perpendicular/oblique 0.5-0.8 cun."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p139",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p139"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SI14.cautions_en",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun lateral to T1 spinous process; oblique 0.5-0.8 cun."
+      ],
+      "reason": "Align English cautions_en with pneumothorax warning and Bastyr AP Point Book p139 on SI14.",
+      "value": [
+        "Upper thoracic back near lung apex (3 cun lateral to T1): pneumothorax risk — oblique shallow insertion only; avoid deep perpendicular needling (Bastyr AP Point Book p.139: oblique 0.3-0.7 cun; source depth/direction discrepancy pending SOL ruling)."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p139",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p139"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SI14.contraindications_en",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on thoracic point SI14 with explicit pneumothorax warning.",
+      "value": "Pneumothorax hazard (lung apex / thoracic cavity lies deep at T1 level): avoid perpendicular or deep insertion. Bastyr AP Point Book p.139 specifies oblique 0.3-0.7 cun; deeper/perpendicular English text flagged for SOL ruling.",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p139",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p139"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SP17.danger",
+      "op": "fill",
+      "record_id": "SP17",
+      "field": "danger",
+      "value": [
+        "Pneumothorax risk (5th intercostal space, 6 cun lateral to midline): oblique or transverse insertion along the intercostal space only; avoid perpendicular or deep insertion. Source depth discrepancy pending SOL ruling: Bastyr AP Point Book p.108 specifies oblique 0.3-0.5 cun vs eLotus/AD 0.5-0.8 cun."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p108",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p108"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SP17.cautions_en",
+      "op": "correct",
+      "record_id": "SP17",
+      "field": "cautions_en",
+      "expect": [
+        "5th intercostal space; oblique/transverse 0.5-0.8 cun."
+      ],
+      "reason": "Align English cautions_en with pneumothorax warning and Bastyr AP Point Book p108 on SP17.",
+      "value": [
+        "Thoracic intercostal point (5th ICS, 6 cun lateral): pneumothorax risk — shallow oblique/transverse insertion along intercostal space only; avoid deep perpendicular insertion (Bastyr AP Point Book p.108: oblique 0.3-0.5 cun; avoid deep insertion).",
+        "Chest pain or dyspnea requires urgent medical triage before acupuncture."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p108",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p108"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SP17.contraindications_en",
+      "op": "correct",
+      "record_id": "SP17",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on thoracic point SP17 with explicit pneumothorax warning.",
+      "value": "Pneumothorax hazard (5th intercostal space directly overlies pleura/lung): oblique or transverse shallow insertion only; avoid perpendicular or deep insertion. Bastyr AP Point Book p.108 explicitly states 'Obliquely 0.3-0.5 cun Caution: Avoid deep insertion' (depth discrepancy vs eLotus/AD 0.5-0.8 cun pending SOL ruling).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p108",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p108"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SP18.danger",
+      "op": "fill",
+      "record_id": "SP18",
+      "field": "danger",
+      "value": [
+        "Pneumothorax risk (4th intercostal space, 6 cun lateral to midline): oblique or transverse insertion along the intercostal space only; avoid perpendicular or deep insertion. Source depth discrepancy pending SOL ruling: Bastyr AP Point Book p.109 specifies oblique 0.3-0.5 cun vs eLotus/AD 0.5-0.8 cun."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p109",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p109"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SP18.cautions_en",
+      "op": "correct",
+      "record_id": "SP18",
+      "field": "cautions_en",
+      "expect": [
+        "4th intercostal space; oblique/transverse 0.5-0.8 cun."
+      ],
+      "reason": "Align English cautions_en with pneumothorax warning and Bastyr AP Point Book p109 on SP18.",
+      "value": [
+        "Thoracic intercostal point (4th ICS, 6 cun lateral): pneumothorax risk — shallow oblique/transverse insertion only; never needle deeply or perpendicularly (Bastyr AP Point Book p.109: oblique 0.3-0.5 cun, CAUTION: AVOID DEEP INSERTION)."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p109",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p109"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.SP18.contraindications_en",
+      "op": "correct",
+      "record_id": "SP18",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on thoracic point SP18 with explicit pneumothorax warning.",
+      "value": "Pneumothorax hazard (4th intercostal space directly overlies pleura/lung): oblique or transverse shallow insertion only; never needle deeply or perpendicularly. Bastyr AP Point Book p.109 explicitly states 'Obliquely 0.3-0.5 cun CAUTION: AVOID DEEP INSERTION' (depth discrepancy vs eLotus/AD 0.5-0.8 cun pending SOL ruling).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p109",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p109"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Thoracic wall pneumothorax prevention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.CV14.contraindications_en",
+      "op": "correct",
+      "record_id": "CV14",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on CV14 with explicit liver/heart safety hazard and documented direction conflict for SOL ruling.",
+      "value": "Epigastric organ hazard (left lobe of liver and heart lie deep, especially with hepatomegaly): strictly avoid deep or upward insertion. Needling direction source conflict pending SOL ruling: Bastyr AP Point Book p.332 lists perpendicular 0.3-0.8 cun, whereas the card danger note restricts insertion to shallow inferior oblique only.",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p332",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p332"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Upper abdominal / epigastric organ safety"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch2.GV1.contraindications_en",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "Replace generic boilerplate contraindications_en on GV1 with explicit rectal-injury safety hazard and documented direction conflict for SOL ruling.",
+      "value": "Rectal injury hazard (rectum lies directly anterior between coccyx tip and anus); avoid local infection sites. Needling direction source conflict pending SOL ruling: Bastyr AP Point Book p.343 lists perpendicular 0.5-1.0 cun, whereas the card danger note specifies needling parallel/oblique along the sacrum and never perpendicularly.",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p343",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p343"
+        },
+        {
+          "type": "textbook",
+          "id": "CCAOM_CNT_7e",
+          "locator": "CCAOM Clean Needle Technique Manual (7th ed.): Perineal/coccygeal anatomical safety"
+        }
+      ]
+    }
+  ]
+}

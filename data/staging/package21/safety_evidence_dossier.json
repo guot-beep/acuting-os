@@ -1,0 +1,1302 @@
+{
+  "package_id": "package21_clinical_safety_evidence",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "base_main_sha": "290f89e5",
+  "created_at": "2026-12-23",
+  "part_a_western_condition_red_flags": {
+    "measured_active_conditions": 511,
+    "flagged_unverified_red_flag_sources_total": 111,
+    "empty_red_flag_field_sources_total": 71,
+    "droracle_ai_contaminated_total": 4,
+    "droracle_ids": [
+      "cond.rectal_prolapse",
+      "cond.sibo",
+      "cond.pleural_effusion",
+      "cond.acute_ischemic_stroke"
+    ],
+    "batch1_verified_count": 34,
+    "batch1_covers_droracle": [
+      "cond.acute_ischemic_stroke",
+      "cond.pleural_effusion",
+      "cond.sibo"
+    ],
+    "batch1_remaining_droracle": [
+      "cond.rectal_prolapse (adult StatPearls PMID pending lookup; pediatric PMID 30335341 rejected as age-specific)"
+    ],
+    "urgency_downgrades": 0,
+    "remaining_unverified_queue_for_batch2": [
+      {
+        "id": "cond.genitourinary_syndrome_menopause",
+        "category": "gyn_fertility",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.pelvic_organ_prolapse",
+        "category": "gyn_fertility",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.endometrial_polyp",
+        "category": "gyn_fertility",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.pseudogout",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.sarcopenia",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.si_joint_dysfunction",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.subacromial_impingement",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.shoulder_labral_tear",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.patellar_tendinopathy",
+        "category": "pain_msk",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.shin_splints",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.generalized_osteoarthritis",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.shoulder_instability",
+        "category": "pain_msk",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.colonic_polyp",
+        "category": "gi",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.anal_fistula",
+        "category": "gi",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.gastroparesis",
+        "category": "gi",
+        "rf_count": 5
+      },
+      {
+        "id": "cond.social_anxiety_disorder",
+        "category": "psych_sleep",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.specific_phobia",
+        "category": "psych_sleep",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.seasonal_affective_disorder",
+        "category": "psych_sleep",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.nightmare_disorder",
+        "category": "psych_sleep",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.tourette_syndrome",
+        "category": "psych_sleep",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.trichotillomania",
+        "category": "psych_sleep",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.prolonged_grief_disorder",
+        "category": "psych_sleep",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.separation_anxiety_disorder",
+        "category": "psych_sleep",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.excoriation_disorder",
+        "category": "psych_sleep",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.acute_stress_disorder",
+        "category": "psych_sleep",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.hypersensitivity_pneumonitis",
+        "category": "respiratory",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.emphysema",
+        "category": "respiratory",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.pneumoconiosis",
+        "category": "respiratory",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.hyperventilation_syndrome",
+        "category": "respiratory",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.cubital_tunnel_syndrome",
+        "category": "neuro",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.alzheimer_disease",
+        "category": "neuro",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.intracerebral_hemorrhage",
+        "category": "neuro",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.peroneal_nerve_entrapment",
+        "category": "neuro",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.radial_nerve_palsy",
+        "category": "neuro",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.huntington_disease",
+        "category": "neuro",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.crps",
+        "category": "neuro",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.medication_overuse_headache",
+        "category": "neuro",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.occipital_neuralgia",
+        "category": "neuro",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.multiple_system_atrophy",
+        "category": "neuro",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.dystonia",
+        "category": "neuro",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.hemifacial_spasm",
+        "category": "neuro",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.seborrheic_dermatitis",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.onychomycosis",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.dyshidrotic_eczema",
+        "category": "derm",
+        "rf_count": 2
+      },
+      {
+        "id": "cond.nummular_eczema",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.tinea_corporis",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.tinea_cruris",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.molluscum_contagiosum",
+        "category": "derm",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.lichen_planus",
+        "category": "derm",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.prurigo_nodularis",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.pityriasis_rosea",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.hidradenitis_suppurativa",
+        "category": "derm",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.melasma",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.folliculitis",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.xerosis",
+        "category": "derm",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.stasis_dermatitis",
+        "category": "derm",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.subclinical_hypothyroidism",
+        "category": "endo_metabolic",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.hyperparathyroidism",
+        "category": "endo_metabolic",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.hyperuricemia",
+        "category": "endo_metabolic",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.male_hypogonadism",
+        "category": "endo_metabolic",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.lymphedema",
+        "category": "cardio",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.left_ventricular_hypertrophy",
+        "category": "cardio",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.atherosclerosis",
+        "category": "cardio",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.familial_hypercholesterolemia",
+        "category": "cardio",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.stress_urinary_incontinence",
+        "category": "uro_renal",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.urge_urinary_incontinence",
+        "category": "uro_renal",
+        "rf_count": 5
+      },
+      {
+        "id": "cond.mixed_urinary_incontinence",
+        "category": "uro_renal",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.premature_ejaculation",
+        "category": "uro_renal",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.peyronie_disease",
+        "category": "uro_renal",
+        "rf_count": 4
+      },
+      {
+        "id": "cond.hordeolum",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.ocular_hypertension",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.strabismus",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.taste_disorder",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.tympanic_membrane_perforation",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.vocal_cord_dysfunction",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.laryngopharyngeal_reflux",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.vocal_cord_nodules",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.deviated_nasal_septum",
+        "category": "ent_eye",
+        "rf_count": 3
+      },
+      {
+        "id": "cond.nasal_polyps",
+        "category": "ent_eye",
+        "rf_count": 3
+      }
+    ],
+    "verified_batch1_matrix": [
+      {
+        "id": "cond.aortic_dissection",
+        "domain": "cardiovascular",
+        "pmid": "28722992",
+        "title": "StatPearls — Aortic Dissection (2024)",
+        "urgency_audit": "emergency (verified; no downgrade)"
+      },
+      {
+        "id": "cond.infective_endocarditis",
+        "domain": "cardiovascular",
+        "pmid": "32491573",
+        "title": "StatPearls — Infective Endocarditis (2026)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.atrial_flutter",
+        "domain": "cardiovascular",
+        "pmid": "37603670",
+        "title": "StatPearls — Electrophysiology Study and Ablation of Atrial Flutter (2023)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.aortic_stenosis",
+        "domain": "cardiovascular",
+        "pmid": "32491560",
+        "title": "StatPearls — Aortic Stenosis (2026)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.hypertensive_heart_disease",
+        "domain": "cardiovascular",
+        "pmid": "30969622",
+        "title": "StatPearls — Hypertensive Heart Disease (2025)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.mitral_valve_prolapse",
+        "domain": "cardiovascular",
+        "pmid": "29262039",
+        "title": "StatPearls — Mitral Valve Prolapse (2026)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.acute_ischemic_stroke",
+        "domain": "neurological",
+        "pmid": "30570990",
+        "title": "StatPearls — Acute Stroke: Evaluation and Management (2026)",
+        "urgency_audit": "emergency (verified; replaces Droracle.ai; no downgrade)"
+      },
+      {
+        "id": "cond.als",
+        "domain": "neurological",
+        "pmid": "32310611",
+        "title": "StatPearls — Amyotrophic Lateral Sclerosis (2024)",
+        "urgency_audit": "emergency/urgent (respiratory/bulbar; verified; no downgrade)"
+      },
+      {
+        "id": "cond.normal_pressure_hydrocephalus",
+        "domain": "neurological",
+        "pmid": "31194404",
+        "title": "StatPearls — Idiopathic Normal Pressure Hydrocephalus (2026)",
+        "urgency_audit": "urgent/emergency (verified; no downgrade)"
+      },
+      {
+        "id": "cond.dementia",
+        "domain": "neurological",
+        "pmid": "32644712",
+        "title": "StatPearls — Frontotemporal Dementia / Dementia Evaluation (2026)",
+        "urgency_audit": "urgent/emergency (delirium/acute change; verified; no downgrade)"
+      },
+      {
+        "id": "cond.lung_abscess",
+        "domain": "respiratory_infection",
+        "pmid": "32310380",
+        "title": "StatPearls — Lung Abscess (2024)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.mycoplasma_pneumonia",
+        "domain": "respiratory_infection",
+        "pmid": "28613531",
+        "title": "StatPearls — Mycoplasma pneumoniae Infection (2026)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.solitary_pulmonary_nodule",
+        "domain": "oncology_respiratory",
+        "pmid": "32310603",
+        "title": "StatPearls — Solitary Pulmonary Nodule (2024)",
+        "urgency_audit": "urgent (malignancy workup; verified; no downgrade)"
+      },
+      {
+        "id": "cond.idiopathic_pulmonary_fibrosis",
+        "domain": "respiratory",
+        "pmid": "28846333",
+        "title": "StatPearls — Idiopathic Pulmonary Fibrosis (2026)",
+        "urgency_audit": "emergency/urgent (verified; no downgrade)"
+      },
+      {
+        "id": "cond.latent_tuberculosis_infection",
+        "domain": "infection_respiratory",
+        "pmid": "38261712",
+        "title": "StatPearls — Latent Tuberculosis (2024)",
+        "urgency_audit": "urgent (active TB exclusion; verified; no downgrade)"
+      },
+      {
+        "id": "cond.pleural_effusion",
+        "domain": "respiratory",
+        "pmid": "28846252",
+        "title": "StatPearls — Pleural Effusion (2024)",
+        "urgency_audit": "emergency/urgent (replaces Droracle.ai; no downgrade)"
+      },
+      {
+        "id": "cond.sleep_related_hypoventilation",
+        "domain": "respiratory",
+        "pmid": "31194373",
+        "title": "StatPearls — Obesity-Hypoventilation Syndrome (2025)",
+        "urgency_audit": "emergency/urgent (hypercapnic failure; verified; no downgrade)"
+      },
+      {
+        "id": "cond.acute_cholecystitis",
+        "domain": "acute_abdomen",
+        "pmid": "29083809",
+        "title": "StatPearls — Acute Cholecystitis (2025)",
+        "urgency_audit": "emergency (verified; no downgrade)"
+      },
+      {
+        "id": "cond.achalasia",
+        "domain": "gi_oncology",
+        "pmid": "30137800",
+        "title": "StatPearls — Achalasia (2026)",
+        "urgency_audit": "urgent (pseudoachalasia/malignancy & aspiration; verified; no downgrade)"
+      },
+      {
+        "id": "cond.primary_biliary_cholangitis",
+        "domain": "gi_hepatobiliary",
+        "pmid": "29083627",
+        "title": "StatPearls — Primary Biliary Cholangitis (2026)",
+        "urgency_audit": "emergency/urgent (decompensated cirrhosis; verified; no downgrade)"
+      },
+      {
+        "id": "cond.sibo",
+        "domain": "gi",
+        "pmid": "31536241",
+        "title": "StatPearls — Small Intestinal Bacterial Overgrowth (2023)",
+        "urgency_audit": "urgent (replaces Droracle.ai & unverified flag; no downgrade)"
+      },
+      {
+        "id": "cond.placenta_previa",
+        "domain": "obgyn_emergency",
+        "pmid": "30969640",
+        "title": "StatPearls — Placenta Previa (2026)",
+        "urgency_audit": "emergency (no digital vaginal exam; verified; no downgrade)"
+      },
+      {
+        "id": "cond.placental_abruption",
+        "domain": "obgyn_emergency",
+        "pmid": "29493960",
+        "title": "StatPearls — Placental Abruption (2025)",
+        "urgency_audit": "emergency (verified; no downgrade)"
+      },
+      {
+        "id": "cond.mastitis",
+        "domain": "obgyn_infection",
+        "pmid": "32491714",
+        "title": "StatPearls — Acute Mastitis (2024)",
+        "urgency_audit": "urgent (abscess/sepsis/inflammatory breast cancer exclusion; verified; no downgrade)"
+      },
+      {
+        "id": "cond.ovarian_cyst",
+        "domain": "obgyn_emergency",
+        "pmid": "32809376",
+        "title": "StatPearls — Ovarian Cyst (2023)",
+        "urgency_audit": "emergency (torsion/rupture/ectopic; verified; no downgrade)"
+      },
+      {
+        "id": "cond.gestational_diabetes",
+        "domain": "obgyn",
+        "pmid": "31424780",
+        "title": "StatPearls — Gestational Diabetes (2025)",
+        "urgency_audit": "emergency/urgent (DKA/preeclampsia/fetal movement; verified; no downgrade)"
+      },
+      {
+        "id": "cond.adenomyosis",
+        "domain": "obgyn_oncology",
+        "pmid": "30969690",
+        "title": "StatPearls — Adenomyosis (2026)",
+        "urgency_audit": "urgent (postmenopausal bleeding/malignancy exclusion; verified; no downgrade)"
+      },
+      {
+        "id": "cond.glomerulonephritis",
+        "domain": "renal_emergency",
+        "pmid": "30855843",
+        "title": "StatPearls — Infection-Related Glomerulonephritis (2025)",
+        "urgency_audit": "emergency/urgent (AKI/hypertensive emergency; verified; no downgrade)"
+      },
+      {
+        "id": "cond.neurogenic_bladder",
+        "domain": "neuro_urology",
+        "pmid": "32809452",
+        "title": "StatPearls — Neurogenic Bladder (2023)",
+        "urgency_audit": "emergency (cauda equina/autonomic dysreflexia; verified; no downgrade)"
+      },
+      {
+        "id": "cond.polymyalgia_rheumatica",
+        "domain": "rheum_emergency",
+        "pmid": "30725959",
+        "title": "StatPearls — Polymyalgia Rheumatica (2025)",
+        "urgency_audit": "emergency (giant cell arteritis vision loss; verified; no downgrade)"
+      },
+      {
+        "id": "cond.scarlet_fever",
+        "domain": "infection",
+        "pmid": "29939666",
+        "title": "StatPearls — Scarlet Fever (2026)",
+        "urgency_audit": "urgent/emergency (verified; no downgrade)"
+      },
+      {
+        "id": "cond.vocal_cord_paralysis",
+        "domain": "oncology_airway",
+        "pmid": "32809687",
+        "title": "StatPearls — Bilateral Vocal Cord Paralysis (2026)",
+        "urgency_audit": "emergency/urgent (stridor/malignancy exclusion; verified; no downgrade)"
+      },
+      {
+        "id": "cond.impetigo",
+        "domain": "infection",
+        "pmid": "28613693",
+        "title": "StatPearls — Impetigo (2023)",
+        "urgency_audit": "urgent (cellulitis/PSGN; verified; no downgrade)"
+      },
+      {
+        "id": "cond.furuncle_carbuncle",
+        "domain": "infection",
+        "pmid": "32119346",
+        "title": "StatPearls — Carbuncle (2023)",
+        "urgency_audit": "urgent/emergency (MRSA/sepsis/facial triangle; verified; no downgrade)"
+      }
+    ]
+  },
+  "part_b_acupoint_safety_audit": {
+    "point_depth_dossier_totals": {
+      "points": 361,
+      "course_needling_found": 346,
+      "listed": 236,
+      "chest": 57,
+      "withheld_on_screen": 26,
+      "shown_chest_deeper_than_course": 25,
+      "perpendicular_against_course": 26,
+      "english_perpendicular_chinese_not": 9
+    },
+    "cv14_gv1_direction_conflicts": [
+      {
+        "code": "CV14",
+        "ap_point_book": "curriculum/acupoints/AP Point Book (1).pdf#p332 — Perpendicularly 0.3 - 0.8 cun",
+        "card_danger": "Left lobe of the liver and the heart region lie deep — shallow oblique insertion directed inferiorly only.",
+        "card_needling": "直刺0.3～0.8寸",
+        "card_acumethod_en": "Perpendicular or oblique downward insertion 0.5–0.8 cun",
+        "sol_question": "Rule whether CV14 allows shallow perpendicular 0.3-0.5/0.8 cun per AP Point Book p.332 / CAM or must be restricted exclusively to shallow inferior oblique insertion per Deadman/card danger note."
+      },
+      {
+        "code": "GV1",
+        "ap_point_book": "curriculum/acupoints/AP Point Book (1).pdf#p343 — Perpendicularly 0.5 - 1.0 cun",
+        "card_danger": "Rectum lies anterior — needle parallel to the sacrum, never perpendicular.",
+        "card_needling": "直刺0.5～1寸",
+        "card_acumethod_en": "Perpendicular or slightly upward insertion 0.5–1.0 cun",
+        "sol_question": "Rule whether GV1 must be restricted strictly to oblique/superior insertion parallel to the coccyx/sacrum (never perpendicular toward anterior rectum) overriding AP Point Book p.343 perpendicular wording."
+      }
+    ],
+    "st26_to_st29_pregnancy_audit": {
+      "finding": "All 4 lower-abdominal points (ST26-29, 1-4 cun below umbilicus) carry Chinese pregnancy contraindications in cautions_zh/contraindications, but cautions_en and contraindications_en completely omit pregnancy warnings (generic boilerplate). Bastyr AP Point Book p.74-76 lists lower-abdominal locations and 0.7-1.2 cun depth without per-point pregnancy tags; ST28 Chinese note citing '課件明列可下胎盤或死胎' was NOT found verbatim in AP Point Book p.75 or Stomach channel markdown files and is flagged for SOL/Deadman source check. Candidate batch2 patch restores English lower-abdominal pregnancy contraindications per CCAOM CNT Manual.",
+      "points": [
+        "ST26",
+        "ST27",
+        "ST28",
+        "ST29"
+      ]
+    },
+    "si14_sp17_sp18_pneumothorax_audit": [
+      {
+        "code": "SI14",
+        "ap_point_book": "p.139: Obliquely 0.3 - 0.7 cun",
+        "card_zh": "斜刺0.5-0.8寸",
+        "card_en": "Perpendicular or oblique insertion 0.5–0.8 cun",
+        "screen_status": "withheld",
+        "defects": [
+          "EN allows perpendicular while ZH/AP forbid",
+          "Card depth deeper than AP 0.3-0.7",
+          "danger array empty"
+        ]
+      },
+      {
+        "code": "SP17",
+        "ap_point_book": "p.108: Obliquely 0.3 - 0.5 cun Caution: Avoid deep insertion",
+        "card_zh": "橫刺0.3～0.5寸 / eLotus 0.5-0.8寸",
+        "card_en": "Oblique or subcutaneous insertion 0.5–0.8 cun",
+        "screen_status": "shown (chest deeper than course!)",
+        "defects": [
+          "Card EN/eLotus 0.5-0.8 deeper than AP 0.3-0.5",
+          "danger array empty",
+          "contraindications_en boilerplate"
+        ]
+      },
+      {
+        "code": "SP18",
+        "ap_point_book": "p.109: Obliquely 0.3 - 0.5 cun CAUTION: AVOID DEEP INSERTION",
+        "card_zh": "橫刺0.3～0.5寸 / eLotus 0.5-0.8寸",
+        "card_en": "Oblique or subcutaneous insertion 0.5–0.8 cun",
+        "screen_status": "shown (chest deeper than course!)",
+        "defects": [
+          "Card EN/eLotus 0.5-0.8 deeper than AP 0.3-0.5",
+          "danger array empty",
+          "contraindications_en boilerplate"
+        ]
+      }
+    ],
+    "chest_back_high_risk_gaps_from_361_dossier": {
+      "withheld_on_screen_26": [
+        "SI14",
+        "SP21",
+        "CV16",
+        "GB22",
+        "GB23",
+        "LR14",
+        "BL12",
+        "BL16",
+        "BL41",
+        "BL42",
+        "BL43",
+        "BL44",
+        "BL45",
+        "BL46",
+        "BL47",
+        "BL48",
+        "BL49",
+        "BL50",
+        "BL51",
+        "ST12",
+        "CV14",
+        "CV22",
+        "BL10",
+        "SP12",
+        "PC3",
+        "GV1"
+      ],
+      "english_perpendicular_chinese_not_9": [
+        "SI14",
+        "SP21",
+        "CV16",
+        "GB22",
+        "GB23",
+        "LU2",
+        "BL10",
+        "GV2",
+        "BL36"
+      ],
+      "shown_chest_deeper_than_course_25": [
+        "SI15",
+        "BL11",
+        "BL13",
+        "BL14",
+        "BL15",
+        "BL17",
+        "BL18",
+        "BL20",
+        "GB21",
+        "LI16",
+        "SP17",
+        "SP18",
+        "SP19",
+        "SP20",
+        "ST18",
+        "KI22",
+        "KI23",
+        "KI24",
+        "KI25",
+        "KI26",
+        "KI27",
+        "CV15",
+        "GB24",
+        "PC1",
+        "TE15"
+      ],
+      "sol_ruling_needed": "25 thoracic/back points currently shown on screen display deeper eLotus/AD ranges (0.5-0.8 cun) than Bastyr AP Point Book (0.3-0.5 or 0.5-0.7 cun), and 9 points allow perpendicular in English while Chinese/course do not. Recommend SOL rule a unified conservative thoracic depth cap before batch-editing acumethod_en."
+    }
+  },
+  "part_c_moxibustion_safety_audit": {
+    "policy_rule": "Five-tier classification enforced: Contraindication | Precaution | Traditionally not recommended | Source disagreement | Not stated. Source silence ('Not stated') is NEVER converted to safe-to-moxa or contraindicated.",
+    "ap_point_book_total_restricted": 43,
+    "classification_counts_among_43": {
+      "Contraindication": 2,
+      "Precaution": 3,
+      "Traditionally not recommended": 34,
+      "Source disagreement": 4
+    },
+    "priority_27_in_batch3_patch": [
+      {
+        "code": "LU8",
+        "ap_page": 26,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa"
+      },
+      {
+        "code": "LU10",
+        "ap_page": 28,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa"
+      },
+      {
+        "code": "ST7",
+        "ap_page": 62,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa"
+      },
+      {
+        "code": "ST32",
+        "ap_page": 79,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa"
+      },
+      {
+        "code": "SP1",
+        "ap_page": 95,
+        "classification": "Source disagreement",
+        "ap_quote": "classically not recommended to moxa (?!)"
+      },
+      {
+        "code": "SP7",
+        "ap_page": 102,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa"
+      },
+      {
+        "code": "SP9",
+        "ap_page": 104,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa"
+      },
+      {
+        "code": "SP16",
+        "ap_page": 108,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "OTHER: classically not recommended to moxa"
+      },
+      {
+        "code": "SP20",
+        "ap_page": 110,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "OTHER: classically not recommended to moxa"
+      },
+      {
+        "code": "SI9",
+        "ap_page": 137,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "OTHER: classically not recommended to moxa"
+      },
+      {
+        "code": "BL11",
+        "ap_page": 155,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa."
+      },
+      {
+        "code": "BL30",
+        "ap_page": 173,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "traditionally not recommended to moxa"
+      },
+      {
+        "code": "BL36",
+        "ap_page": 176,
+        "classification": "Source disagreement",
+        "ap_quote": "traditionally not recommended to moxa. CAM text says OK."
+      },
+      {
+        "code": "BL37",
+        "ap_page": 178,
+        "classification": "Source disagreement",
+        "ap_quote": "Traditionally not recommended to moxa. CAM text says OK. / Maciocia: moxa for sciatica"
+      },
+      {
+        "code": "BL40",
+        "ap_page": 181,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "Traditionally not recommended to moxa."
+      },
+      {
+        "code": "BL43",
+        "ap_page": 183,
+        "classification": "Source disagreement",
+        "ap_quote": "Traditionally not recommended to moxa. CAM text says OK."
+      },
+      {
+        "code": "BL62",
+        "ap_page": 196,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "Traditionally not recommended to moxa."
+      },
+      {
+        "code": "TE16",
+        "ap_page": 256,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "traditionally not recommended to moxa."
+      },
+      {
+        "code": "TE18",
+        "ap_page": 258,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "OTHER: Traditionally not recommended to moxa."
+      },
+      {
+        "code": "GB15",
+        "ap_page": 276,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "traditionally not recommended to moxa."
+      },
+      {
+        "code": "GB22",
+        "ap_page": 281,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "traditionally not recommended to moxa"
+      },
+      {
+        "code": "GB29",
+        "ap_page": 286,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "traditionally not recommended to moxa."
+      },
+      {
+        "code": "GB33",
+        "ap_page": 289,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "classically not recommended to moxa"
+      },
+      {
+        "code": "GB42",
+        "ap_page": 297,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "OTHER: traditionally not recommended to moxa"
+      },
+      {
+        "code": "CV15",
+        "ap_page": 333,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "Traditionally not recommended to moxa."
+      },
+      {
+        "code": "GV6",
+        "ap_page": 347,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "traditionally not recommended to moxa"
+      },
+      {
+        "code": "GV7",
+        "ap_page": 348,
+        "classification": "Traditionally not recommended",
+        "ap_quote": "traditionally not recommended to moxa."
+      }
+    ],
+    "additional_points_for_sol_ruling": {
+      "has_text_note_but_header_shows_ok_4": [
+        "LI1 (p.33)",
+        "LU3 (p.21)",
+        "LU11 (p.29)",
+        "SI18 (p.142)"
+      ],
+      "tag_contradicts_moxa_field_and_ap_not_stated_3": [
+        "SP11 (AP: Not stated)",
+        "SP12 (AP: Not stated)",
+        "ST12 (AP: Not stated; card moxa says 不宜灸 but tags say 可灸)"
+      ]
+    },
+    "ap_43_complete_table": [
+      {
+        "code": "LU3",
+        "p": 21,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "has_note_top_shows_ok"
+      },
+      {
+        "code": "LU8",
+        "p": 26,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "LU10",
+        "p": 28,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "LU11",
+        "p": 29,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "has_note_top_shows_ok"
+      },
+      {
+        "code": "LI1",
+        "p": 33,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "has_note_top_shows_ok"
+      },
+      {
+        "code": "LI19",
+        "p": 49,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "LI20",
+        "p": 50,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "ST1",
+        "p": 57,
+        "ap_quote": "Moxabustion is forbidden.",
+        "classification": "Contraindication",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "ST7",
+        "p": 62,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "ST8",
+        "p": 63,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "ST9",
+        "p": 64,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Precaution",
+        "card_status": "flagged_not_recommended (carotid artery)"
+      },
+      {
+        "code": "ST17",
+        "p": 68,
+        "ap_quote": "NEEDLING: Do not needle or moxa.",
+        "classification": "Contraindication",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "ST32",
+        "p": 79,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "SP1",
+        "p": 95,
+        "ap_quote": "classically not recommended to moxa (?!)",
+        "classification": "Source disagreement",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "SP7",
+        "p": 102,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "SP9",
+        "p": 104,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "SP16",
+        "p": 108,
+        "ap_quote": "OTHER: classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "SP20",
+        "p": 110,
+        "ap_quote": "OTHER: classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "SI9",
+        "p": 137,
+        "ap_quote": "OTHER: classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "SI18",
+        "p": 142,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "has_note_top_shows_ok"
+      },
+      {
+        "code": "BL2",
+        "p": 149,
+        "ap_quote": "Traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "BL6",
+        "p": 151,
+        "ap_quote": "OTHER: Traditionally not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "BL11",
+        "p": 155,
+        "ap_quote": "classically not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "BL30",
+        "p": 173,
+        "ap_quote": "traditionally not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "BL36",
+        "p": 176,
+        "ap_quote": "traditionally not recommended to moxa. CAM text says OK.",
+        "classification": "Source disagreement",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "BL37",
+        "p": 178,
+        "ap_quote": "Traditionally not recommended to moxa. CAM text says OK. / Maciocia: moxa for sciatica",
+        "classification": "Source disagreement",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "BL40",
+        "p": 181,
+        "ap_quote": "Traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "BL43",
+        "p": 183,
+        "ap_quote": "Traditionally not recommended to moxa. CAM text says OK.",
+        "classification": "Source disagreement",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "BL62",
+        "p": 196,
+        "ap_quote": "Traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "TE16",
+        "p": 256,
+        "ap_quote": "traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "TE18",
+        "p": 258,
+        "ap_quote": "OTHER: Traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "TE23",
+        "p": 260,
+        "ap_quote": "traditionally not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "flagged_not_recommended"
+      },
+      {
+        "code": "GB15",
+        "p": 276,
+        "ap_quote": "traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "GB22",
+        "p": 281,
+        "ap_quote": "traditionally not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "GB29",
+        "p": 286,
+        "ap_quote": "traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "GB33",
+        "p": 289,
+        "ap_quote": "classically not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "GB42",
+        "p": 297,
+        "ap_quote": "OTHER: traditionally not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "CV15",
+        "p": 333,
+        "ap_quote": "Traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "GV6",
+        "p": 347,
+        "ap_quote": "traditionally not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "GV7",
+        "p": 348,
+        "ap_quote": "traditionally not recommended to moxa.",
+        "classification": "Traditionally not recommended",
+        "card_status": "unflagged_in_priority_27"
+      },
+      {
+        "code": "GV15",
+        "p": 355,
+        "ap_quote": "traditionally not recommended to moxa",
+        "classification": "Precaution",
+        "card_status": "flagged_not_recommended (brainstem/nape)"
+      },
+      {
+        "code": "GV16",
+        "p": 356,
+        "ap_quote": "traditionally not recommended to moxa",
+        "classification": "Precaution",
+        "card_status": "flagged_not_recommended (brainstem/nape)"
+      },
+      {
+        "code": "GV27",
+        "p": 364,
+        "ap_quote": "OTHER: traditionally not recommended to moxa",
+        "classification": "Traditionally not recommended",
+        "card_status": "flagged_not_recommended"
+      }
+    ]
+  }
+}

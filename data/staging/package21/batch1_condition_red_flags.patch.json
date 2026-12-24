@@ -1,0 +1,1432 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_clinical_safety_evidence",
+  "batch": "batch1_condition_red_flags",
+  "branch": "antigravity/p21-clinical-safety-evidence-20261223",
+  "base_main_sha": "290f89e5",
+  "scope": "P21-A: Replace unverified / Droracle.ai / Mayo red-flag source entries on 34 highest-acuity western conditions (cardio, neuro, resp, infection, acute abdomen, OB/GYN, oncology) with Europe PMC-verified StatPearls PMIDs without downgrading urgency.",
+  "items": [
+    {
+      "item_id": "package21.batch1.cond.aortic_dissection.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.aortic_dissection",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Mayo Clinic: Aortic dissection — Symptoms & causes (mayoclinic.org, retrieved 2026-08)",
+        "MSD Manual Professional Edition: Aortic Dissection",
+        "established biomedical knowledge (inter-arm BP differential, tamponade physiology in dissection) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "MSD Manual Professional Edition: Aortic Dissection",
+        "StatPearls — Aortic Dissection (2024) (PMID 28722992)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28722992 after clinical safety audit (emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722992",
+          "locator": "StatPearls — Aortic Dissection (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.aortic_dissection.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.aortic_dissection",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Mayo Clinic: Aortic dissection — Symptoms & causes (mayoclinic.org, retrieved 2026-08)",
+        "MSD Manual Professional Edition: Aortic Dissection",
+        "established biomedical knowledge (inter-arm BP differential, tamponade physiology in dissection) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "MSD Manual Professional Edition: Aortic Dissection",
+        "StatPearls — Aortic Dissection (2024) (PMID 28722992)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28722992 after clinical safety audit (emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28722992",
+          "locator": "StatPearls — Aortic Dissection (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.infective_endocarditis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.infective_endocarditis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Mayo Clinic: Endocarditis — Symptoms & causes",
+        "MDCalc: Duke Criteria for Infective Endocarditis",
+        "established biomedical knowledge (septic embolization presentations, Janeway lesions/Osler nodes as clinical signs) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "MDCalc: Duke Criteria for Infective Endocarditis",
+        "StatPearls — Infective Endocarditis (2026) (PMID 32491573)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32491573 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491573",
+          "locator": "StatPearls — Infective Endocarditis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.infective_endocarditis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.infective_endocarditis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Mayo Clinic: Endocarditis — Symptoms & causes",
+        "MDCalc: Duke Criteria for Infective Endocarditis",
+        "established biomedical knowledge (septic embolization presentations, Janeway lesions/Osler nodes as clinical signs) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "MDCalc: Duke Criteria for Infective Endocarditis",
+        "StatPearls — Infective Endocarditis (2026) (PMID 32491573)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32491573 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491573",
+          "locator": "StatPearls — Infective Endocarditis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Antithrombotic therapy in atrial flutter: To anticoagulate or not (PMC11885911)",
+        "established biomedical knowledge (1:1 conduction hemodynamic collapse, cardioembolic stroke, decompensated heart failure signs) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Antithrombotic therapy in atrial flutter: To anticoagulate or not (PMC11885911)",
+        "StatPearls — Electrophysiology Study and Ablation of Atrial Flutter (2023) (PMID 37603670)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 37603670 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "37603670",
+          "locator": "StatPearls — Electrophysiology Study and Ablation of Atrial Flutter (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Antithrombotic therapy in atrial flutter: To anticoagulate or not (PMC11885911)",
+        "established biomedical knowledge (1:1 conduction hemodynamic collapse, cardioembolic stroke, decompensated heart failure signs) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Antithrombotic therapy in atrial flutter: To anticoagulate or not (PMC11885911)",
+        "StatPearls — Electrophysiology Study and Ablation of Atrial Flutter (2023) (PMID 37603670)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 37603670 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "37603670",
+          "locator": "StatPearls — Electrophysiology Study and Ablation of Atrial Flutter (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.aortic_stenosis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.aortic_stenosis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "GPNotebook: AS (aortic stenosis) — urgent referral criteria",
+        "JACC Cardiovascular Imaging: Syncope: The Underestimated Threat in Severe Aortic Stenosis",
+        "established biomedical knowledge (soft/inaudible A2 as sign of critical stenosis) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "GPNotebook: AS (aortic stenosis) — urgent referral criteria",
+        "JACC Cardiovascular Imaging: Syncope: The Underestimated Threat in Severe Aortic Stenosis",
+        "StatPearls — Aortic Stenosis (2026) (PMID 32491560)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32491560 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491560",
+          "locator": "StatPearls — Aortic Stenosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.aortic_stenosis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.aortic_stenosis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "GPNotebook: AS (aortic stenosis) — urgent referral criteria",
+        "JACC Cardiovascular Imaging: Syncope: The Underestimated Threat in Severe Aortic Stenosis",
+        "established biomedical knowledge (soft/inaudible A2 as sign of critical stenosis) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "GPNotebook: AS (aortic stenosis) — urgent referral criteria",
+        "JACC Cardiovascular Imaging: Syncope: The Underestimated Threat in Severe Aortic Stenosis",
+        "StatPearls — Aortic Stenosis (2026) (PMID 32491560)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32491560 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491560",
+          "locator": "StatPearls — Aortic Stenosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.hypertensive_heart_disease.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hypertensive_heart_disease",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI StatPearls: Hypertensive Heart Disease (NBK539800)",
+        "established biomedical knowledge (hypertensive emergency, new AFib from atrial enlargement, aortic dissection association) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Hypertensive Heart Disease (NBK539800)",
+        "StatPearls — Hypertensive Heart Disease (2025) (PMID 30969622)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30969622 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969622",
+          "locator": "StatPearls — Hypertensive Heart Disease (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.hypertensive_heart_disease.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hypertensive_heart_disease",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI StatPearls: Hypertensive Heart Disease (NBK539800)",
+        "established biomedical knowledge (hypertensive emergency, new AFib from atrial enlargement, aortic dissection association) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Hypertensive Heart Disease (NBK539800)",
+        "StatPearls — Hypertensive Heart Disease (2025) (PMID 30969622)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30969622 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969622",
+          "locator": "StatPearls — Hypertensive Heart Disease (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.mitral_valve_prolapse.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.mitral_valve_prolapse",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Mitral Valve Prolapse and Mitral Annular Disjunction Arrhythmic Syndromes: Diagnosis, Risk Stratification and Management (PMC11262405)",
+        "established biomedical knowledge (chordal rupture presentation, family history sudden death risk stratification) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Mitral Valve Prolapse and Mitral Annular Disjunction Arrhythmic Syndromes: Diagnosis, Risk Stratification and Management (PMC11262405)",
+        "StatPearls — Mitral Valve Prolapse (2026) (PMID 29262039)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29262039 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29262039",
+          "locator": "StatPearls — Mitral Valve Prolapse (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.mitral_valve_prolapse.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.mitral_valve_prolapse",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Mitral Valve Prolapse and Mitral Annular Disjunction Arrhythmic Syndromes: Diagnosis, Risk Stratification and Management (PMC11262405)",
+        "established biomedical knowledge (chordal rupture presentation, family history sudden death risk stratification) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Mitral Valve Prolapse and Mitral Annular Disjunction Arrhythmic Syndromes: Diagnosis, Risk Stratification and Management (PMC11262405)",
+        "StatPearls — Mitral Valve Prolapse (2026) (PMID 29262039)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29262039 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29262039",
+          "locator": "StatPearls — Mitral Valve Prolapse (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.acute_ischemic_stroke.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.acute_ischemic_stroke",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Diagnosis and management of acute ischemic stroke: speed is critical",
+        "droracle.ai: What is the recommended time window for thrombolysis (tPA) in acute ischemic stroke?"
+      ],
+      "value": [
+        "PMC: Diagnosis and management of acute ischemic stroke: speed is critical",
+        "StatPearls — Acute Stroke: Evaluation and Management (2026) (PMID 30570990)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30570990 after clinical safety audit (emergency (verified; replaces Droracle.ai; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30570990",
+          "locator": "StatPearls — Acute Stroke: Evaluation and Management (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.acute_ischemic_stroke.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.acute_ischemic_stroke",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Diagnosis and management of acute ischemic stroke: speed is critical",
+        "droracle.ai: What is the recommended time window for thrombolysis (tPA) in acute ischemic stroke?"
+      ],
+      "value": [
+        "PMC: Diagnosis and management of acute ischemic stroke: speed is critical",
+        "StatPearls — Acute Stroke: Evaluation and Management (2026) (PMID 30570990)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30570990 after clinical safety audit (emergency (verified; replaces Droracle.ai; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30570990",
+          "locator": "StatPearls — Acute Stroke: Evaluation and Management (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.als.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.als",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Cleveland Clinic: Amyotrophic Lateral Sclerosis (ALS) — What It Is & Symptoms (retrieved 2026-08)",
+        "established biomedical knowledge (respiratory failure and aspiration as leading causes of ALS mortality) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "Cleveland Clinic: Amyotrophic Lateral Sclerosis (ALS) — What It Is & Symptoms (retrieved 2026-08)",
+        "StatPearls — Amyotrophic Lateral Sclerosis (2024) (PMID 32310611)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32310611 after clinical safety audit (emergency/urgent (respiratory/bulbar; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310611",
+          "locator": "StatPearls — Amyotrophic Lateral Sclerosis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.als.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.als",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Cleveland Clinic: Amyotrophic Lateral Sclerosis (ALS) — What It Is & Symptoms (retrieved 2026-08)",
+        "established biomedical knowledge (respiratory failure and aspiration as leading causes of ALS mortality) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "Cleveland Clinic: Amyotrophic Lateral Sclerosis (ALS) — What It Is & Symptoms (retrieved 2026-08)",
+        "StatPearls — Amyotrophic Lateral Sclerosis (2024) (PMID 32310611)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32310611 after clinical safety audit (emergency/urgent (respiratory/bulbar; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310611",
+          "locator": "StatPearls — Amyotrophic Lateral Sclerosis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.normal_pressure_hydrocephalus.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.normal_pressure_hydrocephalus",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Idiopathic Normal Pressure Hydrocephalus (2026) (PMID 31194404)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31194404 after clinical safety audit (urgent/emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31194404",
+          "locator": "StatPearls — Idiopathic Normal Pressure Hydrocephalus (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.normal_pressure_hydrocephalus.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.normal_pressure_hydrocephalus",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Idiopathic Normal Pressure Hydrocephalus (2026) (PMID 31194404)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31194404 after clinical safety audit (urgent/emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31194404",
+          "locator": "StatPearls — Idiopathic Normal Pressure Hydrocephalus (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.dementia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.dementia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (delirium vs. dementia distinction; DLB antipsychotic sensitivity) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Frontotemporal Dementia / Dementia Evaluation (2026) (PMID 32644712)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32644712 after clinical safety audit (urgent/emergency (delirium/acute change; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644712",
+          "locator": "StatPearls — Frontotemporal Dementia / Dementia Evaluation (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.dementia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.dementia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (delirium vs. dementia distinction; DLB antipsychotic sensitivity) — not source-verified this session, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Frontotemporal Dementia / Dementia Evaluation (2026) (PMID 32644712)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32644712 after clinical safety audit (urgent/emergency (delirium/acute change; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32644712",
+          "locator": "StatPearls — Frontotemporal Dementia / Dementia Evaluation (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.lung_abscess.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.lung_abscess",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "StatPearls: Lung Abscess (NBK555920)",
+        "established biomedical knowledge (empyema, tension pneumothorax, vascular erosion hemoptysis as complications) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Lung Abscess (NBK555920)",
+        "StatPearls — Lung Abscess (2024) (PMID 32310380)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32310380 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310380",
+          "locator": "StatPearls — Lung Abscess (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.lung_abscess.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.lung_abscess",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "StatPearls: Lung Abscess (NBK555920)",
+        "established biomedical knowledge (empyema, tension pneumothorax, vascular erosion hemoptysis as complications) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Lung Abscess (NBK555920)",
+        "StatPearls — Lung Abscess (2024) (PMID 32310380)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32310380 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310380",
+          "locator": "StatPearls — Lung Abscess (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.mycoplasma_pneumonia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.mycoplasma_pneumonia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Atypical Stevens-Johnson Syndrome Associated With Mycoplasma Pneumoniae (PMC8896837)",
+        "established biomedical knowledge (severe pneumonia/respiratory failure, encephalitis complications) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Atypical Stevens-Johnson Syndrome Associated With Mycoplasma Pneumoniae (PMC8896837)",
+        "StatPearls — Mycoplasma pneumoniae Infection (2026) (PMID 28613531)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28613531 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613531",
+          "locator": "StatPearls — Mycoplasma pneumoniae Infection (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.mycoplasma_pneumonia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.mycoplasma_pneumonia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Atypical Stevens-Johnson Syndrome Associated With Mycoplasma Pneumoniae (PMC8896837)",
+        "established biomedical knowledge (severe pneumonia/respiratory failure, encephalitis complications) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Atypical Stevens-Johnson Syndrome Associated With Mycoplasma Pneumoniae (PMC8896837)",
+        "StatPearls — Mycoplasma pneumoniae Infection (2026) (PMID 28613531)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28613531 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613531",
+          "locator": "StatPearls — Mycoplasma pneumoniae Infection (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.solitary_pulmonary_nodule.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.solitary_pulmonary_nodule",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Clinical judgment based on established malignant pulmonary nodule warning features (growth, spiculation, systemic symptoms) — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Solitary Pulmonary Nodule (2024) (PMID 32310603)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32310603 after clinical safety audit (urgent (malignancy workup; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310603",
+          "locator": "StatPearls — Solitary Pulmonary Nodule (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.solitary_pulmonary_nodule.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.solitary_pulmonary_nodule",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Clinical judgment based on established malignant pulmonary nodule warning features (growth, spiculation, systemic symptoms) — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Solitary Pulmonary Nodule (2024) (PMID 32310603)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32310603 after clinical safety audit (urgent (malignancy workup; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310603",
+          "locator": "StatPearls — Solitary Pulmonary Nodule (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.idiopathic_pulmonary_fibrosis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.idiopathic_pulmonary_fibrosis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (acute exacerbation, pulmonary hypertension/cor pulmonale, elevated pneumothorax/PE risk in IPF) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Idiopathic Pulmonary Fibrosis (2026) (PMID 28846333)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28846333 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846333",
+          "locator": "StatPearls — Idiopathic Pulmonary Fibrosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.idiopathic_pulmonary_fibrosis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.idiopathic_pulmonary_fibrosis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (acute exacerbation, pulmonary hypertension/cor pulmonale, elevated pneumothorax/PE risk in IPF) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Idiopathic Pulmonary Fibrosis (2026) (PMID 28846333)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28846333 after clinical safety audit (emergency/urgent (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846333",
+          "locator": "StatPearls — Idiopathic Pulmonary Fibrosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.latent_tuberculosis_infection.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.latent_tuberculosis_infection",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (progression symptoms to active TB, isoniazid/rifampin hepatotoxicity, pre-biologic/transplant screening) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Latent Tuberculosis (2024) (PMID 38261712)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 38261712 after clinical safety audit (urgent (active TB exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "38261712",
+          "locator": "StatPearls — Latent Tuberculosis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.latent_tuberculosis_infection.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.latent_tuberculosis_infection",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (progression symptoms to active TB, isoniazid/rifampin hepatotoxicity, pre-biologic/transplant screening) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Latent Tuberculosis (2024) (PMID 38261712)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 38261712 after clinical safety audit (urgent (active TB exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "38261712",
+          "locator": "StatPearls — Latent Tuberculosis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.pleural_effusion.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.pleural_effusion",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Medicine Today: Pleural effusion — recognition, triage and treatment (retrieved 2026-08)",
+        "droracle.ai: What constitutes a pleural effusion emergency (retrieved 2026-08)"
+      ],
+      "value": [
+        "Medicine Today: Pleural effusion — recognition, triage and treatment (retrieved 2026-08)",
+        "StatPearls — Pleural Effusion (2024) (PMID 28846252)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28846252 after clinical safety audit (emergency/urgent (replaces Droracle.ai; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846252",
+          "locator": "StatPearls — Pleural Effusion (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.pleural_effusion.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.pleural_effusion",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Medicine Today: Pleural effusion — recognition, triage and treatment (retrieved 2026-08)",
+        "droracle.ai: What constitutes a pleural effusion emergency (retrieved 2026-08)"
+      ],
+      "value": [
+        "Medicine Today: Pleural effusion — recognition, triage and treatment (retrieved 2026-08)",
+        "StatPearls — Pleural Effusion (2024) (PMID 28846252)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28846252 after clinical safety audit (emergency/urgent (replaces Droracle.ai; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28846252",
+          "locator": "StatPearls — Pleural Effusion (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.sleep_related_hypoventilation.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.sleep_related_hypoventilation",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Clinical judgment based on established hypoventilation/cor pulmonale complications — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Obesity-Hypoventilation Syndrome (2025) (PMID 31194373)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31194373 after clinical safety audit (emergency/urgent (hypercapnic failure; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31194373",
+          "locator": "StatPearls — Obesity-Hypoventilation Syndrome (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.sleep_related_hypoventilation.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.sleep_related_hypoventilation",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Clinical judgment based on established hypoventilation/cor pulmonale complications — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Obesity-Hypoventilation Syndrome (2025) (PMID 31194373)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31194373 after clinical safety audit (emergency/urgent (hypercapnic failure; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31194373",
+          "locator": "StatPearls — Obesity-Hypoventilation Syndrome (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.acute_cholecystitis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.acute_cholecystitis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: New diagnostic criteria and severity assessment of acute cholecystitis in revised Tokyo guidelines (PMC3429769, retrieved 2026-08); Charcot's triad/perforation: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Acute Cholecystitis (2025) (PMID 29083809)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29083809 after clinical safety audit (emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083809",
+          "locator": "StatPearls — Acute Cholecystitis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.acute_cholecystitis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.acute_cholecystitis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: New diagnostic criteria and severity assessment of acute cholecystitis in revised Tokyo guidelines (PMC3429769, retrieved 2026-08); Charcot's triad/perforation: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Acute Cholecystitis (2025) (PMID 29083809)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29083809 after clinical safety audit (emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083809",
+          "locator": "StatPearls — Acute Cholecystitis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.achalasia.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.achalasia",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Annals of Esophagus: Achalasia subtypes are front and center of the Chicago classification (aoe.amegroups.org, retrieved 2026-08); rest: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Achalasia (2026) (PMID 30137800)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30137800 after clinical safety audit (urgent (pseudoachalasia/malignancy & aspiration; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30137800",
+          "locator": "StatPearls — Achalasia (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.achalasia.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.achalasia",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Annals of Esophagus: Achalasia subtypes are front and center of the Chicago classification (aoe.amegroups.org, retrieved 2026-08); rest: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Achalasia (2026) (PMID 30137800)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30137800 after clinical safety audit (urgent (pseudoachalasia/malignancy & aspiration; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30137800",
+          "locator": "StatPearls — Achalasia (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.primary_biliary_cholangitis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.primary_biliary_cholangitis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (decompensated-cirrhosis complications: ascites/encephalopathy, variceal bleeding, cholangitis)"
+      ],
+      "value": [
+        "StatPearls — Primary Biliary Cholangitis (2026) (PMID 29083627)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29083627 after clinical safety audit (emergency/urgent (decompensated cirrhosis; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083627",
+          "locator": "StatPearls — Primary Biliary Cholangitis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.primary_biliary_cholangitis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.primary_biliary_cholangitis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (decompensated-cirrhosis complications: ascites/encephalopathy, variceal bleeding, cholangitis)"
+      ],
+      "value": [
+        "StatPearls — Primary Biliary Cholangitis (2026) (PMID 29083627)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29083627 after clinical safety audit (emergency/urgent (decompensated cirrhosis; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29083627",
+          "locator": "StatPearls — Primary Biliary Cholangitis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.sibo.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.sibo",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Droracle.ai: Symptoms of vitamin B12 deficiency in a patient with SIBO history (via search, retrieved 2026-08)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (fever/bloody stool as exclusion criteria)"
+      ],
+      "value": [
+        "StatPearls — Small Intestinal Bacterial Overgrowth (2023) (PMID 31536241)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31536241 after clinical safety audit (urgent (replaces Droracle.ai & unverified flag; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31536241",
+          "locator": "StatPearls — Small Intestinal Bacterial Overgrowth (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.sibo.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.sibo",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Droracle.ai: Symptoms of vitamin B12 deficiency in a patient with SIBO history (via search, retrieved 2026-08)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (fever/bloody stool as exclusion criteria)"
+      ],
+      "value": [
+        "StatPearls — Small Intestinal Bacterial Overgrowth (2023) (PMID 31536241)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31536241 after clinical safety audit (urgent (replaces Droracle.ai & unverified flag; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31536241",
+          "locator": "StatPearls — Small Intestinal Bacterial Overgrowth (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.placenta_previa.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.placenta_previa",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (no digital vaginal exam, emergency management of previa bleeding, accreta spectrum risk with prior cesarean are standard obstetric teaching)"
+      ],
+      "value": [
+        "StatPearls — Placenta Previa (2026) (PMID 30969640)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30969640 after clinical safety audit (emergency (no digital vaginal exam; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969640",
+          "locator": "StatPearls — Placenta Previa (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.placenta_previa.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.placenta_previa",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (no digital vaginal exam, emergency management of previa bleeding, accreta spectrum risk with prior cesarean are standard obstetric teaching)"
+      ],
+      "value": [
+        "StatPearls — Placenta Previa (2026) (PMID 30969640)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30969640 after clinical safety audit (emergency (no digital vaginal exam; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969640",
+          "locator": "StatPearls — Placenta Previa (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.placental_abruption.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.placental_abruption",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Medscape: Abruptio Placentae (retrieved 2026-08); established biomedical knowledge (concealed abruption masking severity), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Placental Abruption (2025) (PMID 29493960)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29493960 after clinical safety audit (emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29493960",
+          "locator": "StatPearls — Placental Abruption (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.placental_abruption.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.placental_abruption",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Medscape: Abruptio Placentae (retrieved 2026-08); established biomedical knowledge (concealed abruption masking severity), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Placental Abruption (2025) (PMID 29493960)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29493960 after clinical safety audit (emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29493960",
+          "locator": "StatPearls — Placental Abruption (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.mastitis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.mastitis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI PMC: Risk factors and prognosis of acute lactation mastitis developing into a breast abscess (PMC9436116, retrieved 2026-08); established biomedical knowledge (inflammatory breast cancer mimicker), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Acute Mastitis (2024) (PMID 32491714)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32491714 after clinical safety audit (urgent (abscess/sepsis/inflammatory breast cancer exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491714",
+          "locator": "StatPearls — Acute Mastitis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.mastitis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.mastitis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI PMC: Risk factors and prognosis of acute lactation mastitis developing into a breast abscess (PMC9436116, retrieved 2026-08); established biomedical knowledge (inflammatory breast cancer mimicker), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Acute Mastitis (2024) (PMID 32491714)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32491714 after clinical safety audit (urgent (abscess/sepsis/inflammatory breast cancer exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32491714",
+          "locator": "StatPearls — Acute Mastitis (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.ovarian_cyst.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.ovarian_cyst",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Johns Hopkins Medicine: What Risks Are Associated with a Ruptured Ovarian Cyst? (retrieved 2026-08); established biomedical knowledge (malignancy workup for postmenopausal complex mass), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Ovarian Cyst (2023) (PMID 32809376)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32809376 after clinical safety audit (emergency (torsion/rupture/ectopic; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809376",
+          "locator": "StatPearls — Ovarian Cyst (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.ovarian_cyst.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.ovarian_cyst",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Johns Hopkins Medicine: What Risks Are Associated with a Ruptured Ovarian Cyst? (retrieved 2026-08); established biomedical knowledge (malignancy workup for postmenopausal complex mass), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Ovarian Cyst (2023) (PMID 32809376)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32809376 after clinical safety audit (emergency (torsion/rupture/ectopic; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809376",
+          "locator": "StatPearls — Ovarian Cyst (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (DKA in pregnancy, coexisting preeclampsia symptoms, decreased fetal movement as standard obstetric red flags)"
+      ],
+      "value": [
+        "StatPearls — Gestational Diabetes (2025) (PMID 31424780)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31424780 after clinical safety audit (emergency/urgent (DKA/preeclampsia/fetal movement; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31424780",
+          "locator": "StatPearls — Gestational Diabetes (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (DKA in pregnancy, coexisting preeclampsia symptoms, decreased fetal movement as standard obstetric red flags)"
+      ],
+      "value": [
+        "StatPearls — Gestational Diabetes (2025) (PMID 31424780)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 31424780 after clinical safety audit (emergency/urgent (DKA/preeclampsia/fetal movement; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31424780",
+          "locator": "StatPearls — Gestational Diabetes (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.adenomyosis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.adenomyosis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (malignancy/anemia/infection differentials for uterine enlargement and heavy bleeding)"
+      ],
+      "value": [
+        "StatPearls — Adenomyosis (2026) (PMID 30969690)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30969690 after clinical safety audit (urgent (postmenopausal bleeding/malignancy exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969690",
+          "locator": "StatPearls — Adenomyosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.adenomyosis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.adenomyosis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (malignancy/anemia/infection differentials for uterine enlargement and heavy bleeding)"
+      ],
+      "value": [
+        "StatPearls — Adenomyosis (2026) (PMID 30969690)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30969690 after clinical safety audit (urgent (postmenopausal bleeding/malignancy exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969690",
+          "locator": "StatPearls — Adenomyosis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.glomerulonephritis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.glomerulonephritis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Clinical judgment based on established glomerulonephritis emergency presentations (pulmonary-renal syndrome, hypertensive emergency) — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Infection-Related Glomerulonephritis (2025) (PMID 30855843)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30855843 after clinical safety audit (emergency/urgent (AKI/hypertensive emergency; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30855843",
+          "locator": "StatPearls — Infection-Related Glomerulonephritis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.glomerulonephritis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.glomerulonephritis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Clinical judgment based on established glomerulonephritis emergency presentations (pulmonary-renal syndrome, hypertensive emergency) — established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Infection-Related Glomerulonephritis (2025) (PMID 30855843)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30855843 after clinical safety audit (emergency/urgent (AKI/hypertensive emergency; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30855843",
+          "locator": "StatPearls — Infection-Related Glomerulonephritis (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.neurogenic_bladder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.neurogenic_bladder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Merck Manual Professional Edition: Neurogenic Bladder (retrieved 2026-08); autonomic dysreflexia flag: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Neurogenic Bladder (2023) (PMID 32809452)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32809452 after clinical safety audit (emergency (cauda equina/autonomic dysreflexia; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809452",
+          "locator": "StatPearls — Neurogenic Bladder (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.neurogenic_bladder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.neurogenic_bladder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Merck Manual Professional Edition: Neurogenic Bladder (retrieved 2026-08); autonomic dysreflexia flag: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Neurogenic Bladder (2023) (PMID 32809452)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32809452 after clinical safety audit (emergency (cauda equina/autonomic dysreflexia; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809452",
+          "locator": "StatPearls — Neurogenic Bladder (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.polymyalgia_rheumatica.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.polymyalgia_rheumatica",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (GCA overlap with PMR is well documented in StatPearls NBK537274), not individually source-verified line by line — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Polymyalgia Rheumatica (2025) (PMID 30725959)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30725959 after clinical safety audit (emergency (giant cell arteritis vision loss; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725959",
+          "locator": "StatPearls — Polymyalgia Rheumatica (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.polymyalgia_rheumatica.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.polymyalgia_rheumatica",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (GCA overlap with PMR is well documented in StatPearls NBK537274), not individually source-verified line by line — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Polymyalgia Rheumatica (2025) (PMID 30725959)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 30725959 after clinical safety audit (emergency (giant cell arteritis vision loss; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30725959",
+          "locator": "StatPearls — Polymyalgia Rheumatica (2025)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.scarlet_fever.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.scarlet_fever",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "CDC: About Rheumatic Fever; established biomedical knowledge (post-streptococcal glomerulonephritis, toxic shock) not source-verified in this search — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Scarlet Fever (2026) (PMID 29939666)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29939666 after clinical safety audit (urgent/emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29939666",
+          "locator": "StatPearls — Scarlet Fever (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.scarlet_fever.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.scarlet_fever",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "CDC: About Rheumatic Fever; established biomedical knowledge (post-streptococcal glomerulonephritis, toxic shock) not source-verified in this search — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Scarlet Fever (2026) (PMID 29939666)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 29939666 after clinical safety audit (urgent/emergency (verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29939666",
+          "locator": "StatPearls — Scarlet Fever (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.vocal_cord_paralysis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_paralysis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "CHEST: Life-threatening stridor caused by vocal cord paralysis in lung adenocarcinoma (journal.chestnet.org, retrieved 2026-08); airway-emergency framing: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Bilateral Vocal Cord Paralysis (2026) (PMID 32809687)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32809687 after clinical safety audit (emergency/urgent (stridor/malignancy exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809687",
+          "locator": "StatPearls — Bilateral Vocal Cord Paralysis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.vocal_cord_paralysis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_paralysis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "CHEST: Life-threatening stridor caused by vocal cord paralysis in lung adenocarcinoma (journal.chestnet.org, retrieved 2026-08); airway-emergency framing: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls — Bilateral Vocal Cord Paralysis (2026) (PMID 32809687)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32809687 after clinical safety audit (emergency/urgent (stridor/malignancy exclusion; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809687",
+          "locator": "StatPearls — Bilateral Vocal Cord Paralysis (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.impetigo.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.impetigo",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Impetigo — Bacteriologic Features and Renal Involvement (PMC1516328)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Impetigo — Bacteriologic Features and Renal Involvement (PMC1516328)",
+        "StatPearls — Impetigo (2023) (PMID 28613693)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28613693 after clinical safety audit (urgent (cellulitis/PSGN; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613693",
+          "locator": "StatPearls — Impetigo (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.impetigo.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.impetigo",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Impetigo — Bacteriologic Features and Renal Involvement (PMC1516328)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC: Impetigo — Bacteriologic Features and Renal Involvement (PMC1516328)",
+        "StatPearls — Impetigo (2023) (PMID 28613693)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 28613693 after clinical safety audit (urgent (cellulitis/PSGN; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613693",
+          "locator": "StatPearls — Impetigo (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.furuncle_carbuncle.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.furuncle_carbuncle",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI Bookshelf: Overview — Boils and carbuncles (NBK513141)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI Bookshelf: Overview — Boils and carbuncles (NBK513141)",
+        "StatPearls — Carbuncle (2023) (PMID 32119346)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32119346 after clinical safety audit (urgent/emergency (MRSA/sepsis/facial triangle; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32119346",
+          "locator": "StatPearls — Carbuncle (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21.batch1.cond.furuncle_carbuncle.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.furuncle_carbuncle",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI Bookshelf: Overview — Boils and carbuncles (NBK513141)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI Bookshelf: Overview — Boils and carbuncles (NBK513141)",
+        "StatPearls — Carbuncle (2023) (PMID 32119346)"
+      ],
+      "reason": "Replace unverified/consumer/Droracle red-flag source markers with Europe PMC-verified StatPearls PMID 32119346 after clinical safety audit (urgent/emergency (MRSA/sepsis/facial triangle; verified; no downgrade)); urgency levels preserved intact.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32119346",
+          "locator": "StatPearls — Carbuncle (2023)"
+        }
+      ]
+    }
+  ]
+}
