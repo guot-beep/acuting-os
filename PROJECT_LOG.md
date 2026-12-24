@@ -1,3 +1,7 @@
+## 2026-12-23 — 考綱「nausea」連到症狀卡(Claude;Ting「把 nausea 也連到症狀卡」)
+
+- BIO Appendix A「Side effects secondary to cancer treatment」的舉例 nausea → `sym.nausea`(噁心)。舉例 84 → 85/110,條目 69/118 不變。同一條的 pain 仍未配對。卡片內容 0 筆變動。
+
 # 2026-12-23 — 藥櫃:購買日填成未來時,擋下並說明原因(Claude,修 bug)
 
 - 今晚上線的「當時未購入的批次不扣用」帶出的副作用:購買日填成未來(例如年份打錯)照樣入庫,庫存有量、可用 0 g,畫面沒說原因。
