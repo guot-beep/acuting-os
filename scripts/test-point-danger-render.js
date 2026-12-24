@@ -39,9 +39,9 @@ const DEPTH_ZH = /(?:刺|進針|控制在?)[^。；;\n]*?\d+(?:\.\d+)?\s*(?:[–
 const held = (r) => !!r.conflict && !r.conflict.endsWith("-soft"), heldPts = pts.filter((p) => held(show(p, "bilingual")));
 const zhLeaks = (view) => heldPts.filter((p) => DEPTH_ZH.test(view(p, "bilingual").text)).map((p) => p.code);
 ok(heldPts.length > 0 && zhLeaks(show).length === 0, `針法被攔的 ${heldPts.length} 穴,中文整段漏出深度 ${zhLeaks(show).length} ${zhLeaks(show).join(" ")}`);
-// 灸法說法不一的 32 穴,講灸法的那幾行改印在艾灸段;其餘的行原樣、原順序留在安全提醒。
-const BOOK31 = "LU3 LU8 LU10 LU11 LI1 ST7 ST32 SP1 SP7 SP9 SP16 SP20 SI9 SI18 BL11 BL30 BL36 BL37 BL40 BL43 BL62 TE16 TE18 GB15 GB22 GB29 GB33 GB42 CV15 GV6 GV7".split(" "), DISPUTED = new Set([...BOOK31, "LU5"]);
-const aboutMoxa = (line) => /^(?:課本 AP Point Book（PDF 第 \d+ 頁）寫|課件註記：(?:有稱)?不宜灸$)/.test(line.trim());
+// 灸法說法不一的 36 穴,講灸法的那幾行改印在艾灸段;其餘的行原樣、原順序留在安全提醒。
+const BOOK31 = "LU3 LU8 LU10 LU11 LI1 ST7 ST32 SP1 SP7 SP9 SP16 SP20 SI9 SI18 BL11 BL30 BL36 BL37 BL40 BL43 BL62 TE16 TE18 GB15 GB22 GB29 GB33 GB42 CV15 GV6 GV7".split(" "), HAND4 = ["BL3", "BL8", "BL10", "GB9"], DISPUTED = new Set([...BOOK31, "LU5", ...HAND4]);
+const aboutMoxa = (line) => /^(?:課本 AP Point Book（PDF 第 \d+ 頁）寫|[A-Z]{2} 經絡講義（PDF 第 \d+ 頁）寫|課件註記：(?:有稱)?不宜灸$)/.test(line.trim());
 const touched = pts.filter((p) => { const r = show(p, "bilingual"); const own = String(r.point.cautions || "").split("\n").filter((l) => !(DISPUTED.has(p.code) && aboutMoxa(l))).join("\n"); return !held(r) && own && !r.text.includes(own); }).map((p) => p.code);
 ok(touched.length === 0, `沒被攔的 ${pts.length - heldPts.length} 穴,安全提醒一字不動;被改到 ${touched.length} ${touched.slice(0, 5).join(" ")}`);
 const W = { code: "X4", needling: "直刺0.3～0.5寸", acumethod_zh: "直刺0.3～0.5寸", acumethod_en: "Perpendicular insertion 0.3–0.5 cun", contraindications: ["⚠️ 深刺可能刺穿肺 —— 嚴格控制在 0.3–0.5 吋", "動脈在旁開 4 寸處"], cautions: "嚴禁直刺過深，宜直刺 0.3-0.5 寸，深刺易傷及肺尖引起氣胸。" };
@@ -92,7 +92,9 @@ ok(saysYes(load(function broken(s) { return s.replace("不建議|不宜|禁", "�
 ok(saysYes(load(function broken(s) { return s.replace(" || /穴不可艾灸。[\\s\\S]*請勿嘗試在[^。]{1,6}穴上使用/.test(moxa)", ""); })).join() === "BL5/bilingual,BL5/english", "負控:只看艾灸欄開頭,五處就漏掉");
 // ---- 課本說不宜灸、艾灸欄卻寫著步驟:頂端、內文都要說「來源說法不一」,而且印得出是哪一句(Ting 2026-12-23「標上，直接上線」) ----
 const bothSay = { bilingual: "來源說法不一", english: "Sources disagree" }, BOOKLINE = { bilingual: /^課本 AP Point Book（PDF 第 (\d+) 頁）寫.+?原文「(.+?)」；(.+?)講義（PDF 第 (\d+) 頁）寫.+?原文「(.+?)」。$/, english: /^AP Point Book \(course text, PDF p\. (\d+)\): "(.+?)"; (.+?) channel handout \(PDF p\. (\d+)\): "(.+?)"\.$/ };
-const cited = (p, m) => [].concat((m === "english" ? p.cautions_en : p.cautions_zh) || []).filter((l) => BOOKLINE[m].test(l));
+// 課本有條目但沒提灸法、只有講義寫不灸的 4 穴(Ting 2026-12-23「Ok」):只引講義,並寫明跟本卡的步驟不一致,不寫成課本說的。
+const HANDLINE = { bilingual: /^([A-Z]{2}) 經絡講義（PDF 第 (\d+) 頁）寫(不灸|有人說不灸)，原文「(.+?)」；本卡艾灸欄寫有施灸步驟，兩者不一致。$/, english: /^([A-Z]{2}) channel handout \(PDF p\. (\d+)\): "(.+?)"; this card's moxibustion section gives steps, so the two disagree\.$/ };
+const cited = (p, m) => [].concat((m === "english" ? p.cautions_en : p.cautions_zh) || []).filter((l) => (HAND4.includes(p.code) ? HANDLINE : BOOKLINE)[m].test(l));
 const small = (html) => (html.match(/<small>([\s\S]*?)<\/small>/) || [])[1] || "";
 const unsaid = (view) => pts.filter((p) => DISPUTED.has(p.code)).flatMap((p) => ["bilingual", "english"].filter((m) => {
   const r = view(p, m), line = p.code === "LU5" ? "課件註記：有稱不宜灸" : cited(p, m)[0], stepsAt = r.text.indexOf(String(p.moxa_zh).trim());
@@ -119,11 +121,26 @@ const wrong = (list, shift = 0) => list.filter((code) => { const p = pts.find((x
 // 卡片上的頁碼是那一句所在的頁;來源欄的 #p 照這個庫的慣例指向該穴條目的起始頁(只有 BL40 跨頁:條目 180、那一句 181)。
 ok(wrong(BOOK31).length === 0, `${BOOK31.length} 句引文的頁碼、穴名、原句、來源欄都跟 repo 裡的課本一致;不符 ${wrong(BOOK31).length} ${wrong(BOOK31).join(" ")}`);
 // 這一行會被別的程式掃(進針攔截的器官字眼、深度檔案的胸部分類、卡片的解剖詞):只准講灸法,不准帶進臟腑或部位的字(原本寫「肺經講義」,天府就被歸成胸部穴)。
-const ORGAN = /[肺心肝脾腎胃膽腸胸腹背頭眼耳]|膀胱|動脈|血管|神經|lung|heart|liver|spleen|kidney|stomach|bladder|intestin|chest|arter|spin/i, loud = BOOK31.filter((c) => ["bilingual", "english"].some((m) => { const p = pts.find((x) => x.code === c), l = cited(p, m)[0]; const off = { ...p, cautions: p.cautions.split("\n").filter((x) => x !== l).join("\n"), cautions_zh: p.cautions_zh.filter((x) => x !== l), contraindications: p.contraindications.filter((x) => x !== l), cautions_en: p.cautions_en.filter((x) => x !== l) }; return ORGAN.test(l) || show(p, m).conflict !== show(off, m).conflict; }));
+const ORGAN = /[肺心肝脾腎胃膽腸胸腹背頭眼耳]|膀胱|動脈|血管|神經|lung|heart|liver|spleen|kidney|stomach|bladder|intestin|chest|arter|spin/i, loud = [...BOOK31, ...HAND4].filter((c) => ["bilingual", "english"].some((m) => { const p = pts.find((x) => x.code === c), l = cited(p, m)[0]; const off = { ...p, cautions: p.cautions.split("\n").filter((x) => x !== l).join("\n"), cautions_zh: p.cautions_zh.filter((x) => x !== l), contraindications: p.contraindications.filter((x) => x !== l), cautions_en: p.cautions_en.filter((x) => x !== l) }; return ORGAN.test(l) || show(p, m).conflict !== show(off, m).conflict; }));
 ok(loud.length === 0, `新加的灸法句不帶臟腑字,也不改變進針攔截的判定;有 ${loud.length} ${loud.join(" ")}`);
 ok(wrong(BOOK31, 1).length === BOOK31.length, "負控:頁碼差一頁,每一句都抓得到");
 const stillYes = [...new Set(book.map((x) => x.code))].filter((c) => !noMoxa.some((p) => p.code === c) && !DISPUTED.has(c));
 ok(new Set(book.map((x) => x.code)).size === 44 && stillYes.length === 0, `課本寫不宜灸或禁灸的 ${new Set(book.map((x) => x.code)).size} 穴,頂端不是不宜灸就是說法不一;漏 ${stillYes.join(" ") || 0}`);
+// 只有講義寫不灸的 4 穴:原句要在講義裡「那一穴自己的段落」,不能只是同一頁有這幾個字(同頁別的穴也寫 No Moxibustion)。
+const rows = {}; for (const [pre, [label, file]] of Object.entries({ ...HAND, HT: ["HT|HE", "5 HEART CHANNEL OF HAND SHAO YIN"] })) { let page = 0, at = ""; let l; try { l = course(file); } catch { continue; } for (const line of l) { const pg = line.match(/^## p\.(\d+)/), h = line.match(new RegExp("^\\W*(?:" + label + ")\\s*-?\\s*(\\d{1,2})\\*{0,2}(?=\\s|$)", "i")); if (pg) { page = Number(pg[1]); continue; } if (h) { at = pre + Number(h[1]); if (!rows[at]) rows[at] = { page, text: "" }; } if (at) rows[at].text += " " + line.split("•")[0].trim(); } }
+// 文字檔第 1 頁把 UB-3、UB-4 兩個標籤排在一起、兩句灸法接在後面;原稿用 pdftotext -table 與 -raw 重抽都是 UB-3 No Moxibustion、UB-4 Moxibustion Applicable(2026-12-23)。
+if (/^(?:(?!moxib).)*No Moxibustion(?:(?!moxib).)*Moxibustion Applicable/i.test(rows.BL4.text)) { rows.BL3.text += " No Moxibustion"; rows.BL4.text = rows.BL4.text.replace("No Moxibustion", ""); }
+const wrong4 = (table) => HAND4.filter((code) => { const p = pts.find((x) => x.code === code), z = (cited(p, "bilingual")[0] || "").match(HANDLINE.bilingual), e = (cited(p, "english")[0] || "").match(HANDLINE.english), row = table[code], pre = code.replace(/\d+/, "");
+  return !z || !e || !row || cited(p, "bilingual").length !== 1 || cited(p, "english").length !== 1 || z[1] !== pre || e[1] !== pre || z[2] !== e[2] || z[4] !== e[3] || (z[3] === "有人說不灸") !== /some say/i.test(z[4]) || row.page !== Number(z[2]) || !row.text.replace(/\s+/g, " ").includes(z[4]) || book.some((x) => x.code === code) || !["cautions_zh", "cautions_en"].every((k) => (p.field_sources[k] || []).includes("curriculum/acupoints/" + HAND[pre][1] + ".pdf#p" + z[2])); });
+ok(wrong4(rows).length === 0, `只有講義寫不灸的 ${HAND4.length} 穴:頁碼、原句、來源欄都對得回講義裡那一穴的段落;不符 ${wrong4(rows).join(" ") || 0}`);
+ok(wrong4({ ...rows, BL3: rows.BL4, BL8: rows.BL7, BL10: rows.BL9, GB9: rows.GB10 }).length === HAND4.length, "負控:拿隔壁穴的段落來對,每一句都抓得到");
+// 反過來:14 份講義裡寫不灸(或有人說不灸)的每一穴,頂端都不准印可施灸。名單是原稿 PDF 用 pdftotext -table 逐列抽的(repo 的文字檔有幾頁標籤錯位,只拿來旁證)。
+// GV22、GV23 不在內:講義寫的是嬰幼兒不針不灸,是對象限制,同一格另寫 Applicable。
+const HANDNO = "LU3 LU5 LU11 LI1 LI19 LI20 ST1 ST2 ST8 ST9 SI18 BL1 BL2 BL3 BL6 BL8 BL10 TE23 GB1 GB9 GV6 GV15 GV16 GV26 GV27 GV28".split(" "), handYes = (view) => pts.filter((p) => HANDNO.includes(p.code) && YES.test(view(p, "bilingual").moxa)).map((p) => p.code);
+const inText = Object.keys(rows).filter((c) => /no mox|say no/i.test(rows[c].text) && !["GV22", "GV23"].includes(c)), unlisted = inText.filter((c) => !HANDNO.includes(c));
+ok(inText.length >= 18 && unlisted.length === 0, `文字檔裡讀得到的 ${inText.length} 穴都在名單內;多出 ${unlisted.join(" ") || 0}`);
+ok(handYes(show).length === 0 && HANDNO.every((c) => pts.some((p) => p.code === c)), `講義寫不灸的 ${HANDNO.length} 穴,頂端都不印可施灸;漏 ${handYes(show).join(" ") || 0}`);
+ok(handYes(load(function broken(s) { return s.replace("|寫(?:有人說)?不灸/", "/"); })).join() === HAND4.join(), "負控:判斷式不認「寫不灸」,正好漏這 4 穴");
 const tileLeaks = (view) => heldPts.filter((p) => ["bilingual", "english"].some((m) => DEPTH_ZH.test(view(p, m).moxa) || DEPTH.test(view(p, m).moxa))).map((p) => p.code);
 ok(tileLeaks(show).length === 0, `針法被攔的 ${heldPts.length} 穴,頂端艾灸格的小字漏出深度 ${tileLeaks(show).length} ${tileLeaks(show).join(" ")}`);
 ok(tileLeaks(load(function broken(s) { return s.replace("withholdDepth(point, point.cautions) || zh", "point.cautions || zh"); })).length > 0, "負控:頂端格的小字不過守門就漏");

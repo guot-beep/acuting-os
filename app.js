@@ -5829,7 +5829,7 @@ function moxaProhibited(point) {
 function moxaDisputeLines(point) {
   const pick = (value, no, who) => (Array.isArray(value) ? value : String(value || "").split("\n")).map((line) => String(line || "").trim())
     .filter((line, i, all) => line && all.indexOf(line) === i && line.split(/[。；;]/).some((part) => no.test(part) && !who.test(part)));
-  const zh = pick(point.cautions, /不宜灸|不可灸|禁灸/, /孕|妊娠|經期|月經|既有|不把禁灸/);
+  const zh = pick(point.cautions, /不宜灸|不可灸|禁灸|寫(?:有人說)?不灸/, /孕|妊娠|經期|月經|既有|不把禁灸/);
   if (contentMode !== "english") return zh;
   const en = pick(point.pointCautionsEn, /not recommended to moxa|\bno mox(?:a|ibustion)\b/i, /pregnan|menstru/i);
   return en.length ? en : zh.map((line) => `(source text, Chinese) ${line}`);
