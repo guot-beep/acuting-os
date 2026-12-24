@@ -49,7 +49,7 @@
       "matched": 69,
       "unmatched": 49,
       "examples": 110,
-      "examples_matched": 84
+      "examples_matched": 85
     },
     "BIO Appendix C": {
       "entries": 14,
@@ -359,7 +359,6 @@
       "entry": "Side effects secondary to cancer treatment (e.g., nausea, pain)",
       "heading_unmatched": true,
       "examples_unmatched": [
-        "nausea",
         "pain"
       ]
     },
@@ -9197,6 +9196,20 @@
           "basis": "appendix_listed",
           "match": "alias",
           "alias_basis": "考綱列的是症狀,庫內是症狀卡「尿痛」"
+        }
+      ]
+    },
+    {
+      "id": "sym.nausea",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Side effects secondary to cancer treatment (e.g., nausea, pain)",
+          "basis": "appendix_listed",
+          "example_of": "nausea",
+          "match": "alias",
+          "alias_basis": "考綱列在癌症治療副作用下;庫內是症狀卡「噁心」"
         }
       ]
     }
