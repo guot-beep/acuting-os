@@ -1144,7 +1144,9 @@
     "sotalol 的 beta 阻斷",
     "amitriptyline 的 H1/alpha-1/毒蕈鹼阻斷是否列為標的(或只算不良反應來源)",
     "metronidazole、nitrofurantoin 的 DNA 是否要列為分子標的",
-    "ketorolac:引用的現行口服標籤寫哺乳「須謹慎」,卡片的黑框、禁忌、哺乳三處寫「哺乳禁用」。要照標籤改,還是保留較嚴的說法並另給出處?"
+    "ketorolac:引用的現行口服標籤寫哺乳「須謹慎」,卡片的黑框、禁忌、哺乳三處寫「哺乳禁用」。要照標籤改,還是保留較嚴的說法並另給出處?",
+    "needs_source_zh 裡的臨床慣例(如路易氏體失智症避用 haloperidol、心因性休克避用 nifedipine):要補哪份來源留在卡上,還是拿掉?",
+    "mycophenolate:現行 CellCept 標籤全文沒有 REMS,交互作用、懷孕哺乳、監測、衛教四欄仍寫 REMS,要拿掉嗎?"
   ],
   "resolved_2026_12_24": {
     "english_is_template": {
@@ -1275,6 +1277,731 @@
       {
         "id": "drug.bisacodyl",
         "note_zh": "禁忌寫腸阻塞、急腹症,非處方標籤沒有禁忌節;出處要另給。"
+      }
+    ]
+  },
+  "label_text_check_2026_12_24": {
+    "method_zh": "153 張各自引用的 DailyMed 標籤全文下載,黑框節與禁忌節逐張對卡片中英文。警告、不良反應、交互作用三欄還沒對。",
+    "rule_zh": "標籤有列、卡上沒有的補回;卡上寫禁忌但標籤放在別節的,移到警告欄並註明章節;引用的標籤全文找不到的,留在警告欄標「來源待補」或列在 needs_source_zh。全部仍待 SOL 核准。",
+    "cards_checked": 153,
+    "cards_changed": 67,
+    "fields_changed": {
+      "contraindications": 57,
+      "boxed_warning": 18,
+      "warnings": 32,
+      "pregnancy_lactation": 2,
+      "has_boxed_warning": 4,
+      "drug_interactions": 1,
+      "herb_drug_interaction_note": 1
+    },
+    "changes": [
+      {
+        "id": "drug.lithium",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "對賦形劑過敏"
+        ],
+        "needs_source_zh": [
+          "嚴重虛弱列為禁忌",
+          "「除住院每日監測血鋰外禁忌」"
+        ]
+      },
+      {
+        "id": "drug.tramadol",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "對本藥或鴉片類過敏",
+          "無急救設備"
+        ]
+      },
+      {
+        "id": "drug.morphine",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "併用 MAOIs 或 14 天內用過",
+          "無急救設備"
+        ]
+      },
+      {
+        "id": "drug.metoclopramide",
+        "changed": [
+          "contraindications",
+          "boxed_warning",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "副神經節瘤",
+          "黑框:曾有 TD 者禁用、出現徵象立即停藥"
+        ]
+      },
+      {
+        "id": "drug.sotalol",
+        "changed": [
+          "contraindications",
+          "boxed_warning",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "黑框:QT 達 500 毫秒的處置"
+        ],
+        "needs_source_zh": [
+          "CrCl < 40 mL/min 於心房顫動維持時禁用",
+          "竇性心搏過緩 < 50 次/分的界線",
+          "不同 sotalol 製劑不可互換(黑框)"
+        ]
+      },
+      {
+        "id": "drug.valproate",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ]
+      },
+      {
+        "id": "drug.ketorolac",
+        "changed": [
+          "contraindications",
+          "boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "阿斯匹靈／NSAIDs 後氣喘、蕁麻疹或過敏反應",
+          "黑框:高齡、低體重、腎功能的劑量調整"
+        ],
+        "kept_zh": "哺乳期禁用未動,SOL 題目已列"
+      },
+      {
+        "id": "drug.ramipril",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "對本藥或任何 ACE 抑制劑過敏"
+        ]
+      },
+      {
+        "id": "drug.enalapril",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ]
+      },
+      {
+        "id": "drug.amiloride",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "含鉀代鹽與高鉀飲食"
+        ]
+      },
+      {
+        "id": "drug.citalopram",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "中文補 linezolid／亞甲藍"
+        ]
+      },
+      {
+        "id": "drug.paroxetine",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "linezolid／亞甲藍"
+        ]
+      },
+      {
+        "id": "drug.mirtazapine",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "中文補 linezolid／亞甲藍"
+        ]
+      },
+      {
+        "id": "drug.buspirone",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "中文補 linezolid／亞甲藍"
+        ]
+      },
+      {
+        "id": "drug.bupropion",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "linezolid／亞甲藍"
+        ]
+      },
+      {
+        "id": "drug.diazepam",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ],
+        "needs_source_zh": [
+          "重症肌無力、重度呼吸功能不全、睡眠呼吸中止症、重度肝功能不全列為禁忌"
+        ]
+      },
+      {
+        "id": "drug.medroxyprogesterone",
+        "changed": [
+          "contraindications",
+          "warnings",
+          "pregnancy_lactation"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "腦血管疾病(原寫中風)",
+          "延遲施打的界線 15 週改 13 週"
+        ]
+      },
+      {
+        "id": "drug.atomoxetine",
+        "changed": [
+          "contraindications",
+          "boxed_warning",
+          "warnings",
+          "has_boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "嗜鉻細胞瘤病史",
+          "黑框:考慮停藥、告知家屬"
+        ]
+      },
+      {
+        "id": "drug.amphetamine",
+        "changed": [
+          "contraindications",
+          "warnings",
+          "has_boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "嗜鉻細胞瘤或病史",
+          "中文補過敏",
+          "linezolid／亞甲藍"
+        ],
+        "needs_source_zh": [
+          "未控制高血壓應避免"
+        ]
+      },
+      {
+        "id": "drug.methylphenidate",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "嗜鉻細胞瘤或病史",
+          "遺傳性果糖不耐等三種糖類代謝問題"
+        ]
+      },
+      {
+        "id": "drug.sumatriptan",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ]
+      },
+      {
+        "id": "drug.rizatriptan",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "其他顯著心血管疾病"
+        ],
+        "needs_source_zh": [
+          "WPW 列為 rizatriptan 禁忌"
+        ]
+      },
+      {
+        "id": "drug.labetalol",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ]
+      },
+      {
+        "id": "drug.tizanidine",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ]
+      },
+      {
+        "id": "drug.clarithromycin",
+        "changed": [
+          "contraindications",
+          "warnings",
+          "drug_interactions"
+        ],
+        "restored_from_label_zh": [
+          "對任何巨環類過敏",
+          "lurasidone",
+          "中文補 cisapride、lomitapide"
+        ],
+        "needs_source_zh": [
+          "替格瑞洛列為禁忌(兩邊標籤都沒有;Brilinta 寫避免)"
+        ]
+      },
+      {
+        "id": "drug.nitrofurantoin",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏",
+          "即將分娩"
+        ]
+      },
+      {
+        "id": "drug.nebivolol",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ]
+      },
+      {
+        "id": "drug.risedronate",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "過敏"
+        ]
+      },
+      {
+        "id": "drug.nitroglycerin",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "循環衰竭與休克"
+        ]
+      },
+      {
+        "id": "drug.cefuroxime",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "對青黴素等其他乙內醯胺類過敏"
+        ],
+        "needs_source_zh": [
+          "與青黴素交叉過敏約 1–2%(標籤沒有,要補文獻)"
+        ]
+      },
+      {
+        "id": "drug.metronidazole",
+        "changed": [
+          "contraindications",
+          "herb_drug_interaction_note"
+        ],
+        "restored_from_label_zh": [
+          "中文補滴蟲病第一孕期"
+        ],
+        "note_zh": "拿掉標籤沒有的「§4」"
+      },
+      {
+        "id": "drug.azathioprine",
+        "changed": [
+          "contraindications",
+          "boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "中文補曾用烷化劑之 RA 病人",
+          "黑框:致突變性與血液毒性"
+        ],
+        "note_zh": "拿掉標籤沒有的「§4」;皮膚癌不在黑框(警告欄已有)"
+      },
+      {
+        "id": "drug.penicillin_v",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "放寬回標籤原意:任何過敏反應都算"
+        ]
+      },
+      {
+        "id": "drug.allopurinol",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "放寬回標籤原意:任何過敏反應都算"
+        ]
+      },
+      {
+        "id": "drug.hydralazine",
+        "changed": [
+          "contraindications"
+        ],
+        "needs_source_zh": [
+          "英文「without beta-blocker protection」的但書(標籤沒有,會讓人以為併用 β 阻斷劑就可以用)"
+        ]
+      },
+      {
+        "id": "drug.dicyclomine",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "青光眼不限隅角閉鎖型",
+          "中文補急性出血且心血管狀態不穩"
+        ]
+      },
+      {
+        "id": "drug.amiodarone",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "病竇症候群"
+        ]
+      },
+      {
+        "id": "drug.diphenhydramine",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "不可作局部麻醉",
+          "對結構相近抗組織胺過敏"
+        ]
+      },
+      {
+        "id": "drug.polyethylene_glycol",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "腎臟病"
+        ],
+        "needs_source_zh": [
+          "腸阻塞、急性急腹症列為禁忌"
+        ]
+      },
+      {
+        "id": "drug.methotrexate",
+        "changed": [
+          "contraindications",
+          "boxed_warning",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "黑框:嚴重過敏",
+          "黑框:胃腸道"
+        ],
+        "needs_source_zh": [
+          "酗酒／慢性肝病、既有血球異常、免疫不全症候群列為禁忌"
+        ]
+      },
+      {
+        "id": "drug.tamoxifen",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "note_zh": "拿掉標籤沒有的「§4」;懷孕是標籤警語,不是禁忌"
+      },
+      {
+        "id": "drug.cilostazol",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ]
+      },
+      {
+        "id": "drug.haloperidol",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "needs_source_zh": [
+          "路易氏體失智症列為禁忌"
+        ]
+      },
+      {
+        "id": "drug.fluconazole",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "needs_source_zh": [
+          "cisapride(標籤全文沒有)"
+        ]
+      },
+      {
+        "id": "drug.flecainide",
+        "changed": [
+          "contraindications",
+          "boxed_warning",
+          "warnings",
+          "has_boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "整個黑框:引用的標籤漏標黑框代碼,內文寫「see Boxed WARNINGS」;改引 Epic Pharma 標籤的黑框"
+        ],
+        "note_zh": "近期心肌梗塞與結構性心臟病不在標籤禁忌節,移到黑框與警告"
+      },
+      {
+        "id": "drug.isosorbide_mononitrate",
+        "changed": [
+          "contraindications"
+        ],
+        "note_zh": "PDE-5／riociguat 禁忌改引 sildenafil、riociguat 標籤"
+      },
+      {
+        "id": "drug.nifedipine",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "needs_source_zh": [
+          "心因性休克禁用",
+          "速放劑型禁用於高血壓或急性心肌梗塞"
+        ]
+      },
+      {
+        "id": "drug.canagliflozin",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "needs_source_zh": [
+          "透析病人列為禁忌"
+        ]
+      },
+      {
+        "id": "drug.amoxicillin_clavulanate",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "note_zh": "875 mg 腎功能限制是用法用量,不是禁忌"
+      },
+      {
+        "id": "drug.liraglutide",
+        "changed": [
+          "contraindications",
+          "warnings",
+          "pregnancy_lactation"
+        ],
+        "note_zh": "現行 Saxenda 標籤已不把懷孕列為禁忌"
+      },
+      {
+        "id": "drug.pioglitazone",
+        "changed": [
+          "contraindications",
+          "boxed_warning",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "黑框:有症狀心衰竭不建議使用、發生心衰竭的處置"
+        ],
+        "note_zh": "ALT > 2.5 倍是試驗排除條件,改成標籤的 > 3 倍中斷"
+      },
+      {
+        "id": "drug.adalimumab",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "note_zh": "標籤沒有禁忌;不應起始的情況移到警告",
+        "needs_source_zh": [
+          "NYHA III–IV 級心衰竭不應起始(標籤寫謹慎)"
+        ]
+      },
+      {
+        "id": "drug.montelukast",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "note_zh": "急性氣喘是使用限制,不是禁忌"
+      },
+      {
+        "id": "drug.indomethacin",
+        "changed": [
+          "contraindications",
+          "warnings"
+        ],
+        "needs_source_zh": [
+          "栓劑於直腸炎或近期直腸出血禁用"
+        ]
+      },
+      {
+        "id": "drug.olanzapine",
+        "changed": [
+          "contraindications",
+          "boxed_warning",
+          "warnings"
+        ],
+        "note_zh": "腦血管事件不在黑框;肌注併用改照 Zyprexa 標籤「不建議」"
+      },
+      {
+        "id": "drug.levonorgestrel",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "事後藥的三條「不要使用」",
+          "Mirena 標籤的完整禁忌"
+        ],
+        "needs_source_zh": [
+          "複方口服避孕藥的禁忌整塊缺(卡上品牌寫 Combined OCPs)",
+          "嚴重肝硬化(Mirena 寫急性肝病或肝腫瘤)"
+        ]
+      },
+      {
+        "id": "drug.torsemide",
+        "changed": [
+          "contraindications"
+        ],
+        "restored_from_label_zh": [
+          "中文補 povidone"
+        ]
+      },
+      {
+        "id": "drug.mycophenolate",
+        "changed": [
+          "boxed_warning",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "黑框:B 型與 C 型肝炎再活化、原蟲感染"
+        ],
+        "needs_source_zh": [
+          "Mycophenolate REMS(現行標籤全文沒有;交互作用、懷孕哺乳、監測、衛教四欄仍寫 REMS)"
+        ]
+      },
+      {
+        "id": "drug.propylthiouracil",
+        "changed": [
+          "boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "黑框:須肝移植案例"
+        ],
+        "needs_source_zh": [
+          "甲狀腺風暴(黑框沒有;適應症欄仍寫)"
+        ]
+      },
+      {
+        "id": "drug.tacrolimus",
+        "changed": [
+          "boxed_warning",
+          "warnings"
+        ],
+        "note_zh": "病毒名與專科監督移到警告(標籤 §5、§2.1)"
+      },
+      {
+        "id": "drug.denosumab",
+        "changed": [
+          "boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "黑框:CKD-MBD 顯著升高風險、須專長人員監督"
+        ],
+        "needs_source_zh": [
+          "黑框中的心律不整、癲癇發作(標籤全文沒有)"
+        ]
+      },
+      {
+        "id": "drug.risperidone",
+        "changed": [
+          "boxed_warning",
+          "warnings"
+        ],
+        "note_zh": "腦血管事件與 1.6–1.7 倍移到警告"
+      },
+      {
+        "id": "drug.levofloxacin",
+        "changed": [
+          "boxed_warning",
+          "warnings"
+        ],
+        "restored_from_label_zh": [
+          "黑框:立即停藥並避免整類、三種感染僅限無其他選擇時"
+        ]
+      },
+      {
+        "id": "drug.liothyronine",
+        "changed": [
+          "boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "黑框:與擬交感胺類食慾抑制劑併用風險更高"
+        ],
+        "needs_source_zh": [
+          "猝死(標籤全文沒有)"
+        ]
+      },
+      {
+        "id": "drug.etanercept",
+        "changed": [
+          "boxed_warning"
+        ],
+        "restored_from_label_zh": [
+          "黑框:初篩陰性仍須監測活動性結核"
+        ],
+        "note_zh": "B 型肝炎不在黑框(警告與監測欄已有)"
+      },
+      {
+        "id": "drug.buprenorphine",
+        "changed": [
+          "boxed_warning"
+        ],
+        "note_zh": "CYP3A4 不在黑框(交互作用欄已有)"
+      },
+      {
+        "id": "drug.epoetin_alfa",
+        "changed": [
+          "has_boxed_warning"
+        ],
+        "note_zh": "補 has_boxed_warning"
       }
     ]
   }
