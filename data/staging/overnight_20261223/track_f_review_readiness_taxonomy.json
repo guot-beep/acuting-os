@@ -1,0 +1,265 @@
+{
+  "generated_at": "2026-12-23",
+  "mode": "READ_ONLY_LOCAL_PREPARATION",
+  "production_authorization": "NOT_GRANTED",
+  "base_main_sha": "53bd0a20",
+  "readiness_classification": {
+    "Evidence complete, awaiting approval": [
+      {
+        "id": "package08/r4_cards (sym.myalgia, cond.rhabdomyolysis)",
+        "count": 2,
+        "notes": "On origin/main; 0 blocked; awaiting architecture+SOL+clinical_safety approval — unblocks P08 R4 14/15 -> 15/15 PASS"
+      },
+      {
+        "id": "package20_board_gap_cards batch1 (cond.*) & batch2 (supp.*)",
+        "count": 34,
+        "notes": "Registered in ANTIGRAVITY_HANDOFF; 0 blocked on v5; B2 has 4 category:null awaiting Claude vocabulary"
+      },
+      {
+        "id": "package21_batch1 + package21_batch2 (B4/B5/B6/B8) condition red-flag sources",
+        "count": 114,
+        "notes": "111/111 flagged conditions + 4/4 Droracle.ai replaced; 0 blocked on v5; awaiting formal dispatch registration + SOL/Ting approval"
+      },
+      {
+        "id": "package21_batch2 rf.* direct/spot-check tier (B7/B9 subset)",
+        "count": 6,
+        "notes": "Verbatim PubMed/JBJS/StatPearls quotes directly matching trigger (1 direct verified-ready + 5 spot-check); awaiting formal registration + SOL approval"
+      },
+      {
+        "id": "package22 batch1 (28 links) + batch2 (10 exams)",
+        "count": 38,
+        "notes": "0 blocked on v5; awaiting formal dispatch registration + SOL/architecture approval"
+      },
+      {
+        "id": "package12_main_safety_zh (B1 7 + B2 88)",
+        "count": 95,
+        "notes": "Registered; 0 content blockers; 95/95 awaiting SOL+clinical_safety approval"
+      },
+      {
+        "id": "package17_batch4 (extremities/joints extra 30)",
+        "count": 130,
+        "notes": "Registered; 0 content blockers; awaiting SOL/Ting approval"
+      }
+    ],
+    "Evidence incomplete": [
+      {
+        "id": "Track A Deadman (2nd ed.) & CAM (3rd/4th ed.) primary textbook verification",
+        "count": 119,
+        "notes": "Primary Deadman/CAM texts unavailable locally; Bastyr AP Point Book (119/119) & 14 channel handouts (113/119) extracted verbatim; zero page numbers fabricated"
+      },
+      {
+        "id": "Track B 34/40 rf.* abstract-level or society-CPG-mismatch items (incl. Priority 6)",
+        "count": 34,
+        "notes": "All 40/40 have verified verbatim PubMed abstract quotes, but 34/40 (esp. Priority 6 & 13 card-vs-registry mismatch items) benefit from opening full-text society guidelines (ACOG/ESHRE/NICE/AAOS/IHS/NIAMS) before switching provenance_status"
+      },
+      {
+        "id": "Track E 5 missing knee/hip canonical condition entities",
+        "count": 5,
+        "notes": "ACL/MCL/LCL/PCL tear (cond.knee_ligament_injury) and ITBS (cond.iliotibial_band_syndrome) absent from canonical condition_canon_shortlist.json; temporary canonical bridges prepared locally (6/6 0 blocked)"
+      },
+      {
+        "id": "package12_atomic returned items (8 combo/unverified labels, 56 cards / 112 templated EN, 325 flags)",
+        "count": 8,
+        "notes": "Registered backlog requiring single-ingredient FDA DailyMed labels & non-templated EN rewrite"
+      },
+      {
+        "id": "package07_batch2 (herb.xi_yang_shen PMID 15238367 reassignment + missing herb cards)",
+        "count": 3,
+        "notes": "Registered backlog needing contract format lift & correct herb attribution"
+      }
+    ],
+    "Source disagreement": [
+      {
+        "id": "Track A CV14 & GV1 needling direction conflicts (withheld on screen)",
+        "count": 2,
+        "notes": "AP Point Book (p.332, p.343) vs canonical card direction/angle; unresolved awaiting SOL"
+      },
+      {
+        "id": "Track A 9 EN-perpendicular vs ZH-non-perpendicular acupoints",
+        "count": 9,
+        "notes": "SI14, SP21, CV16, GB22, GB23, LU2, BL10, GV2, BL36 — highest immediate safety risk (5 chest points withheld on screen); unresolved awaiting SOL"
+      },
+      {
+        "id": "Track A 25 shown chest points deeper in card than Bastyr AP Point Book",
+        "count": 25,
+        "notes": "SI15, BL11/13/14/15/17/18/20, GB21/24, LI16, SP17-20, ST18, KI22-27, CV15, PC1, TE15 — unresolved; no averaging or auto-min"
+      },
+      {
+        "id": "Track A ST26-29 pregnancy asymmetry & ST28 source controversy",
+        "count": 4,
+        "notes": "ST28 ZH claims '課件明列可下胎盤或死胎' not found in AP Point Book p.75 or ST Handout p.3; EN missing pregnancy warning on ST26-29"
+      },
+      {
+        "id": "Track C 34/41 moxibustion source disagreement points (4 P21-C + 21/23 APB-vs-Handout + 5 Claude reverse + 4 Claude handout-no-moxa)",
+        "count": 34,
+        "notes": "SP1, BL36, BL37, BL43; HT7, SP11, SP12, ST12, GV25; BL3, BL8, BL10, GB9; plus 21 of 23 APB traditionally-not-recommended points listed 'Moxibustion Applicable' in Bastyr handouts"
+      },
+      {
+        "id": "Track B 13 rf.* card-vs-registry contradiction items (9 conditions)",
+        "count": 13,
+        "notes": "Cards cite AAOS/NICHD/ASRM/NIAMS/AAPM&R/IHS while red_flag_registry.json marks provenance_status=not_found"
+      }
+    ],
+    "Superseded": [
+      {
+        "id": "package07 licorice (3) + danshen (5) items superseded by sol_safety_20261221 (1efdf9a7)",
+        "count": 8,
+        "notes": "Must be stripped from p07_herbal_safety_9_records.patch.json before apply"
+      },
+      {
+        "id": "package17 B1 (5) + B2 (1) LU1 items superseded by sol_safety_20261221",
+        "count": 6,
+        "notes": "Must be stripped from P17 B1/B2 patches before apply"
+      }
+    ],
+    "Duplicate": [
+      {
+        "id": "Track E exam.knee_ml_stability vs exam.valgus_stress_knee + exam.varus_stress_knee",
+        "count": 1,
+        "notes": "Composite coronal stability umbrella overlapping dedicated MCL/LCL tests; preserve without hard-delete per DECISIONS.md, link or designate umbrella"
+      },
+      {
+        "id": "P23 7/8 priority topics already covered by P08 R4 r4_modules_15.json",
+        "count": 7,
+        "notes": "Avoided duplication; P23 added only 1 net-new module (edu.post_acupuncture_home_care) + Mode A prompts & personalization matrix"
+      }
+    ],
+    "Engineering dependency": [
+      {
+        "id": "P20-ENG-01: scripts/knowledge-ingest.js:412 add_record siblingOf vs siblingKey & BARE_ZH_SIDE",
+        "count": 1,
+        "notes": "Blocks package20/batch3_extra_point.patch.json (ex.ue18) with 5 false-positive bilingual_pair_missing errors; Claude-owned fix"
+      },
+      {
+        "id": "P20 B2 4 supplements category:null vocabulary decision",
+        "count": 4,
+        "notes": "Claude vocabulary decision needed for homeopathic/hormonal/enzyme supplements"
+      },
+      {
+        "id": "P23 / P08 R4 edu.* collection registry",
+        "count": 1,
+        "notes": "Deferred by design until first R4 batch approved (ANTIGRAVITY_HANDOFF GAP_02); P08 R4 15/15 PASS also depends on Claude landing r4_cards patch after approval"
+      },
+      {
+        "id": "P17 B5 CV16 depends on Claude needling_direction_20261222",
+        "count": 1,
+        "notes": "Must land EN direction fix before P17 B5 warning"
+      },
+      {
+        "id": "Formal dispatch registration in docs/ANTIGRAVITY_HANDOFF.md for P21, P22, P23, and Overnight Consolidation",
+        "count": 4,
+        "notes": "Required by governance before creating/updating remote staging patches for Tracks A, B, C, E"
+      }
+    ]
+  },
+  "sol_decision_matrix": [
+    {
+      "priority_tier": "Tier 1 — Immediate Single-Decision Batch (Unblocks P08 R4 15/15 & High-Yield Safety)",
+      "id": "package08.r4_cards (sym.myalgia, cond.rhabdomyolysis)",
+      "current_value": "Not in canonical symptoms.json / condition_canon_shortlist.json (causes R4 14/15 FAIL on edu.post_exercise_soreness)",
+      "candidate_change": "Approve Claude's data/staging/package08/r4_cards/p08_r4_cards.patch.json (2 items, 0 blocked)",
+      "source": "data/staging/package08/r4_cards/p08_r4_cards.patch.json; ANTIGRAVITY_HANDOFF.md L180/194",
+      "risk": "Low (standard symptom + high-acuity rhabdomyolysis red-flag card)",
+      "decision_needed": "Approve 2 canonical cards for Claude apply so R4 reaches 15/15 PASS without modifying validator or module."
+    },
+    {
+      "priority_tier": "Tier 1 — Immediate Single-Decision Batch",
+      "id": "Track A — 5 Withheld Chest EN-Perpendicular Points (SI14, SP21, CV16, GB22, GB23)",
+      "current_value": "acumethod_en permits 'Perpendicular' while ZH/Bastyr restrict to oblique/transverse (all 5 currently screen=withheld)",
+      "candidate_change": "Remove 'Perpendicular' from acumethod_en; align to Bastyr AP Point Book oblique/subcutaneous wording (depth ceiling ruled separately)",
+      "source": "AP Point Book (1).pdf#p139 (SI14), #p110 (SP21), #p334 (CV16), #p281 (GB22/23); point_depth_dossier.json",
+      "risk": "HIGH (pneumothorax / sternum / intercostal hazard if EN user follows perpendicular instruction)",
+      "decision_needed": "Authorize immediate removal of 'Perpendicular' from EN fields on all 5 chest points as a single safety ruling?"
+    },
+    {
+      "priority_tier": "Tier 1 — Immediate Single-Decision Batch",
+      "id": "Track A — 4 Non-Withheld EN-Perpendicular Points (LU2, BL10, GV2, BL36)",
+      "current_value": "Flagged english_perpendicular_chinese_not in dossier (LU2 caution phrase parsed as perp; BL10 APB p.154 says perp 0.5-0.8; GV2 APB p.344 says oblique upward; BL36 APB p.176 says perp 1.0-1.5)",
+      "candidate_change": "LU2: clarify EN caution syntax; GV2: change EN to oblique upward per APB p.344; BL10: confirm medulla-safe downward-oblique vs APB perp; BL36: align ZH/EN wording",
+      "source": "AP Point Book (1).pdf#p20 (LU2), #p154 (BL10), #p344 (GV2), #p176 (BL36)",
+      "risk": "HIGH on LU2 (lung apex) & BL10 (medulla); LOW-MOD on GV2/BL36",
+      "decision_needed": "Approve per-point direction alignment for LU2, BL10, GV2, BL36?"
+    },
+    {
+      "priority_tier": "Tier 1 — Immediate Single-Decision Batch",
+      "id": "Track A — CV14 & GV1 Needling Direction Conflicts (withheld)",
+      "current_value": "Withheld on screen; AP Point Book p.332 (CV14: Perp 0.3-0.8) & p.343 (GV1: Perp 0.5-1.0) conflict with oblique-inferior / coccyx-rectum safety notes",
+      "candidate_change": "Adopt explicit oblique-inferior (CV14, liver/heart protection) & oblique-upward along coccyx avoiding rectum (GV1) pending Deadman/CAM confirmation",
+      "source": "AP Point Book (1).pdf#p332, #p343; 13 REN#p3; 14 DU#p1; Deadman/CAM unavailable locally",
+      "risk": "HIGH (liver/heart apex on CV14; rectal perforation on GV1)",
+      "decision_needed": "Confirm oblique direction standard for CV14 & GV1 so screen withholding can be lifted safely?"
+    },
+    {
+      "priority_tier": "Tier 1 — Immediate Single-Decision Batch",
+      "id": "P21-A Condition Red-Flag Sources (111/111 flagged + 4/4 Droracle.ai = 114 cards)",
+      "current_value": "Unverified 'flag for Ting' / consumer / Droracle.ai source strings in field_sources.red_flags_en/_zh",
+      "candidate_change": "Replace with PubMed/StatPearls/AAO/ASCRS verified PMIDs (P21 B1 + P21-B2 B4/B5/B6/B8; 0 urgency downgrades, 0 blocked)",
+      "source": "antigravity/p21-clinical-safety-evidence-20261223 @ 09c54297 & p21-batch2 @ 1238f838",
+      "risk": "Low (metadata source upgrade only; zero clinical text/urgency weakening)",
+      "decision_needed": "Register P21 in ANTIGRAVITY_HANDOFF.md and approve batch source-metadata replacement (114 cards)?"
+    },
+    {
+      "priority_tier": "Tier 2 — Policy / Standard Ruling Needed Before Batch Edit",
+      "id": "Track A — 25 Shown Chest Points Deeper in Card than Bastyr AP Point Book",
+      "current_value": "Card EN/eLotus depths (mostly 0.5-0.8 cun) exceed AP Point Book (mostly 0.3-0.5 or 0.5-0.7 cun) across SI15, BL11/13/14/15/17/18/20, GB21/24, LI16, SP17-20, ST18, KI22-27, CV15, PC1, TE15",
+      "candidate_change": "Unresolved — await SOL authority hierarchy policy (Bastyr AP Point Book vs Deadman 2nd ed. vs CAM) before setting canonical depth range; zero averaging",
+      "source": "data/audits/point_depth_dossier.json + track_a_acupoint_safety_matrix.json (Deadman/CAM primary unavailable locally)",
+      "risk": "HIGH (thoracic pneumothorax / visceral puncture risk)",
+      "decision_needed": "Establish authoritative primary depth standard (e.g., Deadman vs Bastyr AP Point Book) or supply Deadman/CAM primary excerpts for these 25 points?"
+    },
+    {
+      "priority_tier": "Tier 2 — Policy / Standard Ruling Needed",
+      "id": "Track A — ST26–29 Pregnancy Asymmetry & ST28 Source Controversy",
+      "current_value": "ST28 ZH claims '課件明列可下胎盤或死胎' (unverified in AP Point Book p.75 & ST Handout p.3); ST26-29 EN lack pregnancy precaution",
+      "candidate_change": "Add uniform lower-abdominal pregnancy precaution to ST26-29 EN; verify or remove unsubstantiated '課件明列' attribution on ST28",
+      "source": "AP Point Book (1).pdf#p74-76; 3 STOMACH CHANNEL#p3-4; Deadman/CAM unavailable locally",
+      "risk": "HIGH (obstetric safety / false primary-source attribution)",
+      "decision_needed": "Approve lower-abdominal pregnancy precaution wording for ST26–29 and decide disposition of ST28 '下胎盤或死胎' claim?"
+    },
+    {
+      "priority_tier": "Tier 2 — Policy / Standard Ruling Needed",
+      "id": "Track C — 34 Moxibustion Source Disagreement Points (SP1, BL36, BL37, BL43; 21/23 APB-vs-Handout; 5 Reverse; 4 Handout-No-Moxa)",
+      "current_value": "AP Point Book 'traditionally not recommended' conflicts with Bastyr Channel Handouts 'Moxibustion Applicable' (25 pts), plus 5 reverse card-vs-handout conflicts (HT7, SP11, SP12, ST12, GV25) and 4 handout-no-moxa (BL3, BL8, BL10, GB9)",
+      "candidate_change": "Preserve 'Sources disagree' UI badge; adopt explicit method-stratified wording distinguishing direct scarring moxa (restricted/contraindicated) vs indirect moxa stick (clinically used e.g. SP1 bleeding, BL43 tonic)",
+      "source": "track_c_moxibustion_consolidation.json; AP Point Book (1).pdf; 14 Bastyr channel handouts",
+      "risk": "MEDIUM-HIGH (thermal injury near vessels/face/hairline vs misleading prohibition of classical indirect moxa on SP1/BL43)",
+      "decision_needed": "Approve method-stratified moxibustion policy (direct scarring vs indirect) and adjudicate SP1, BL43, HT7, SP11, SP12, ST12, GV25?"
+    },
+    {
+      "priority_tier": "Tier 2 — Policy / Standard Ruling Needed",
+      "id": "Track B — 40 rf.* Registry Evidence Candidates (6 Direct/Spot-Check vs 34 Fulltext/Mismatch incl. Priority 6)",
+      "current_value": "40 records provenance_status='not_found' (27 no-source + 13 card-vs-registry mismatch); all 40 now have verbatim PubMed abstract evidence[] staged in P21-B2 B7/B9",
+      "candidate_change": "Approve direct-match tier first (e.g. rf.whiplash.legacy01, rf.meniscus_injury.legacy01/.02, rf.uterine_fibroids.legacy03); keep provenance_status='not_found' on Priority 6 & 13 mismatch items until full-text society CPG quotes (ACOG/ESHRE/NICE/AAOS/IHS) are attached",
+      "source": "track_b_red_flag_refinement_audit.json; P21-B2 B7/B9 @ 1238f838",
+      "risk": "HIGH if abstract-level quotes are over-credited as full-text guideline verification",
+      "decision_needed": "Confirm whether abstract-level PubMed quotes satisfy verified threshold for direct matches, and authorize full-text CPG lookup for the remaining 34?"
+    },
+    {
+      "priority_tier": "Tier 3 — Structural & Backlog Alignment",
+      "id": "Track E — Final 6 Unreachable Physical Exams (50/50 Reachability) & Missing Knee/Hip Entities",
+      "current_value": "6 exams (anterior_drawer_knee, ober_test, valgus_stress_knee, varus_stress_knee, posterior_drawer_knee, knee_ml_stability) have supports_condition_ids=[]",
+      "candidate_change": "Local candidate patch links all 6 to canonical cond.meniscus_injury / cond.patellofemoral_pain / cond.hip_osteoarthritis / cond.knee_osteoarthritis (6/6 0 blocked) as interim differential links; flag missing cond.knee_ligament_injury & cond.iliotibial_band_syndrome and umbrella overlap on knee_ml_stability",
+      "source": "track_e_swcs_6_exams_consolidation.json; local_candidate_p22_batch3_6_exams.patch.json",
+      "risk": "Low (all diagnostic limitations preserved; no single-positive-as-diagnosis claim)",
+      "decision_needed": "Register P22, approve interim differential bridges (reaching 50/50 exam reachability), and decide whether to add cond.knee_ligament_injury / cond.iliotibial_band_syndrome in a future package?"
+    },
+    {
+      "priority_tier": "Tier 3 — Structural & Backlog Alignment",
+      "id": "Existing Backlog Quick Wins: package12_main_safety_zh (95) & package17_batch4 (130) + P07/P17 cleanup",
+      "current_value": "Registered in ANTIGRAVITY_HANDOFF & review_queue.json; 0 blocked",
+      "candidate_change": "SOL can batch-review package12_main_safety_zh (95, 0 content blockers) & package17_batch4 (130, 0 content blockers) immediately; authorize Antigravity cleanup pass on P07 (strip 8 superseded + split 8 drug deltas), P17 B1/B2/B3/B6 (strip 6 LU1 superseded, fix Peuker & Cummings author on 28 pts, clean EX-LE8 note), and P12 atomic 8 returned cards",
+      "source": "data/ingest/review_queue.json (main 7791a375)",
+      "risk": "Low-Med (strictly inside already-registered P07/P12/P17 branches)",
+      "decision_needed": "Confirm next Antigravity cleanup priority among registered P07/P12/P17 vs formal registration of P21/P22/P23?"
+    }
+  ],
+  "summary_counts": {
+    "track_a_points_audited": 119,
+    "track_b_rf_audited": 40,
+    "track_c_moxa_points_audited": 41,
+    "track_d_reproduced_failures": 1,
+    "track_e_unreachable_exams_diagnosed": 6,
+    "sol_decision_rows": 11
+  },
+  "governance_disclaimer": "RESEARCH INVENTORY ONLY — NOT an SOL ruling and NOT formal approval. Track D (sym.myalgia) already handled by C9 and omitted here; Track E delivered on antigravity/p22-swcs-clinical-integration-20261223 per ANTIGRAVITY_HANDOFF.md."
+}

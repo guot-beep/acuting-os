@@ -1,0 +1,30 @@
+{
+  "package_id": "overnight_consolidation_20261223",
+  "branch": "antigravity/overnight-consolidation-20261223",
+  "base_main_sha": "53bd0a20",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "dispatch_ref": "docs/ANTIGRAVITY_HANDOFF.md (88cc765b C9 registration: 夜間整理 Track A–F)",
+  "deliverables": [
+    {
+      "file": "data/staging/overnight_20261223/track_a_acupoint_safety_matrix_119.json",
+      "scope": "Track A: 119 high-risk points + Phase 2 5-chest direction candidates (cross-checked with en_direction_5) + CV14/GV1/BL10 withheld + 25 chest depths unresolved + ST26-29/ST28 isolated attribution fix"
+    },
+    {
+      "file": "data/staging/overnight_20261223/track_b_red_flag_strict_audit.json",
+      "scope": "Track B: Strict red-flag support audit of 114 condition cards + 40 rf.* reconciled with Claude Round 10"
+    },
+    {
+      "file": "data/staging/overnight_20261223/track_c_moxibustion_strict_41.json",
+      "scope": "Track C: 41-point moxibustion matrix preserving 34 Sources disagree; 41/41 method_unspecified_in_source in Bastyr primary texts"
+    },
+    {
+      "file": "data/staging/overnight_20261223/track_f_review_readiness_taxonomy.json",
+      "scope": "Track F: 6-category readiness inventory (research summary only, not an SOL ruling)"
+    }
+  ],
+  "omitted_by_design": {
+    "track_d": "Already resolved by Claude C9 (sym.myalgia in r4_cards); not repeated.",
+    "track_e": "Delivered in data/staging/package22/ on antigravity/p22-swcs-clinical-integration-20261223 per ANTIGRAVITY_HANDOFF.md."
+  }
+}
