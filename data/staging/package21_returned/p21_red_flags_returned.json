@@ -1,0 +1,421 @@
+{
+  "reviewed_at": "2026-12-24",
+  "reviewed_by": "Claude",
+  "method_zh": "用 Europe PMC 取得引用文獻的全文(130 篇專書章節)或摘要,逐條紅旗找對應句子。只看「這份文獻有沒有講到」,沒有裁定紅旗本身對不對。",
+  "rule_zh": "白名單以外的出處放 non_whitelist_evidence;填進 evidence 會被登記表驗證器擋(RF5),卡片也會少掉「查無官方出處」。",
+  "condition_sources_returned": [
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_en",
+      "record_id": "cond.multiple_system_atrophy",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42444112 Prospective Validation of the Movement Disorder Society Prodromal Multiple System Atrophy Criteria in Pure Autonomic Failure."
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_zh",
+      "record_id": "cond.multiple_system_atrophy",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42444112 Prospective Validation of the Movement Disorder Society Prodromal Multiple System Atrophy Criteria in Pure Autonomic Failure."
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42715799 Neurogenic Paradoxical Vocal Fold Motion: A Systematic Review of Central and Pheripheral Nervous System Disorders."
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_zh",
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42715799 Neurogenic Paradoxical Vocal Fold Motion: A Systematic Review of Central and Pheripheral Nervous System Disorders."
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_en",
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43114038 Management of Fistula in Ano-Can We Optimise Management?"
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_zh",
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43114038 Management of Fistula in Ano-Can We Optimise Management?"
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_en",
+      "record_id": "cond.rectal_prolapse",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43001538 The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse."
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_zh",
+      "record_id": "cond.rectal_prolapse",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43001538 The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse."
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause"
+    },
+    {
+      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause"
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_en",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42881687 Clinical Management of Patellar Tendinopathy in Athletes: A Narrative Review of Diagnosis, Treatment, and Return to Sport."
+    },
+    {
+      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_zh",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42881687 Clinical Management of Patellar Tendinopathy in Athletes: A Narrative Review of Diagnosis, Treatment, and Return to Sport."
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_en",
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:29083744 Melasma"
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_zh",
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:29083744 Melasma"
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_en",
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "2 條紅旗在引用的文獻裡一條都找不到。引用:42144272 Epidemiological, Clinical and Allergic Profile of Patients With Dyshidrotic Eczema (Acute and Recurrent Vesicular Dermatitis): Evaluation of the Spanish Registry of Research in Contact Dermatitis and Cutaneous Allergy (REIDAC)."
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_zh",
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "2 條紅旗在引用的文獻裡一條都找不到。引用:42144272 Epidemiological, Clinical and Allergic Profile of Patients With Dyshidrotic Eczema (Acute and Recurrent Vesicular Dermatitis): Evaluation of the Spanish Registry of Research in Contact Dermatitis and Cutaneous Allergy (REIDAC)."
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_en",
+      "record_id": "cond.prolonged_grief_disorder",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42576470 Prolonged grief disorder in end-of-life care: current literature and future directions."
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_zh",
+      "record_id": "cond.prolonged_grief_disorder",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42576470 Prolonged grief disorder in end-of-life care: current literature and future directions."
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_en",
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42858128 Excoriation (Skin-Picking) Disorder: A Comprehensive Review"
+    },
+    {
+      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_zh",
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42858128 Excoriation (Skin-Picking) Disorder: A Comprehensive Review"
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_en",
+      "record_id": "cond.hyperventilation_syndrome",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42151863 A comprehensive comparison of primary hyperventilation syndrome versus hyperventilation syndrome secondary to respiratory infections.;19127893 [The hyperventilation syndrome]."
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_zh",
+      "record_id": "cond.hyperventilation_syndrome",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42151863 A comprehensive comparison of primary hyperventilation syndrome versus hyperventilation syndrome secondary to respiratory infections.;19127893 [The hyperventilation syndrome]."
+    },
+    {
+      "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_en",
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:37603670 Electrophysiology Study and Ablation of Atrial Flutter"
+    },
+    {
+      "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_zh",
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:37603670 Electrophysiology Study and Ablation of Atrial Flutter"
+    },
+    {
+      "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_en",
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_en",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:31424780 Gestational Diabetes"
+    },
+    {
+      "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_zh",
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_zh",
+      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:31424780 Gestational Diabetes"
+    }
+  ],
+  "registry_evidence_returned": [
+    {
+      "item_id": "package21_batch2.batch7.rf.endometriosis.legacy01.evidence",
+      "record_id": "rf.endometriosis.legacy01",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.female_infertility.legacy03.evidence",
+      "record_id": "rf.female_infertility.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.male_infertility.legacy01.evidence",
+      "record_id": "rf.male_infertility.legacy01",
+      "field": "evidence",
+      "reason_zh": "這條 12/23 已有出處,不用再補"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.breech_presentation.legacy04.evidence",
+      "record_id": "rf.breech_presentation.legacy04",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.secondary_dysmenorrhea.legacy04.evidence",
+      "record_id": "rf.secondary_dysmenorrhea.legacy04",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.lateral_epicondylitis.legacy03.evidence",
+      "record_id": "rf.lateral_epicondylitis.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.carpal_tunnel.legacy03.evidence",
+      "record_id": "rf.carpal_tunnel.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.trigger_finger.legacy02.evidence",
+      "record_id": "rf.trigger_finger.legacy02",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.ankle_sprain.legacy01.evidence",
+      "record_id": "rf.ankle_sprain.legacy01",
+      "field": "evidence",
+      "reason_zh": "這條 12/23 已有出處,不用再補"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.ankle_sprain.legacy03.evidence",
+      "record_id": "rf.ankle_sprain.legacy03",
+      "field": "evidence",
+      "reason_zh": "這條 12/23 已有出處,不用再補"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.piriformis_syndrome.legacy03.evidence",
+      "record_id": "rf.piriformis_syndrome.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.fibromyalgia.legacy03.evidence",
+      "record_id": "rf.fibromyalgia.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.myofascial_pain.legacy02.evidence",
+      "record_id": "rf.myofascial_pain.legacy02",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.myofascial_pain.legacy03.evidence",
+      "record_id": "rf.myofascial_pain.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch7.rf.migraine.legacy04.evidence",
+      "record_id": "rf.migraine.legacy04",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.uterine_fibroids.legacy03.evidence",
+      "record_id": "rf.uterine_fibroids.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.diminished_ovarian_reserve.legacy02.evidence",
+      "record_id": "rf.diminished_ovarian_reserve.legacy02",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.diminished_ovarian_reserve.legacy03.evidence",
+      "record_id": "rf.diminished_ovarian_reserve.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.thin_endometrium.legacy02.evidence",
+      "record_id": "rf.thin_endometrium.legacy02",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.whiplash.legacy02.evidence",
+      "record_id": "rf.whiplash.legacy02",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.whiplash.legacy03.evidence",
+      "record_id": "rf.whiplash.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.hip_osteoarthritis.legacy01.evidence",
+      "record_id": "rf.hip_osteoarthritis.legacy01",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    },
+    {
+      "item_id": "package21_batch2.batch9.rf.tmd.legacy03.evidence",
+      "record_id": "rf.tmd.legacy03",
+      "field": "evidence",
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+    }
+  ],
+  "verdict_by_card_zh": "1=文獻裡找得到,0=找不到;順序同卡片 red_flags_en",
+  "verdict_by_card": {
+    "cond.intracerebral_hemorrhage": "1111",
+    "cond.alzheimer_disease": "0001",
+    "cond.huntington_disease": "1101",
+    "cond.crps": "1100",
+    "cond.medication_overuse_headache": "110",
+    "cond.occipital_neuralgia": "010",
+    "cond.dystonia": "0011",
+    "cond.hemifacial_spasm": "1110",
+    "cond.cubital_tunnel_syndrome": "100",
+    "cond.peroneal_nerve_entrapment": "011",
+    "cond.radial_nerve_palsy": "101",
+    "cond.multiple_system_atrophy": "000",
+    "cond.hypersensitivity_pneumonitis": "1111",
+    "cond.emphysema": "1111",
+    "cond.pneumoconiosis": "1111",
+    "cond.vocal_cord_dysfunction": "000",
+    "cond.gastroparesis": "10111",
+    "cond.anal_fistula": "000",
+    "cond.rectal_prolapse": "0000",
+    "cond.genitourinary_syndrome_menopause": "000",
+    "cond.pelvic_organ_prolapse": "0010",
+    "cond.endometrial_polyp": "101",
+    "cond.lymphedema": "1111",
+    "cond.left_ventricular_hypertrophy": "1111",
+    "cond.atherosclerosis": "1111",
+    "cond.familial_hypercholesterolemia": "1111",
+    "cond.pseudogout": "0111",
+    "cond.sarcopenia": "0010",
+    "cond.si_joint_dysfunction": "1111",
+    "cond.subacromial_impingement": "0001",
+    "cond.shoulder_labral_tear": "0011",
+    "cond.patellar_tendinopathy": "000",
+    "cond.shin_splints": "1110",
+    "cond.generalized_osteoarthritis": "0010",
+    "cond.shoulder_instability": "0110",
+    "cond.urge_urinary_incontinence": "11101",
+    "cond.mixed_urinary_incontinence": "0111",
+    "cond.premature_ejaculation": "0011",
+    "cond.peyronie_disease": "1000",
+    "cond.subclinical_hypothyroidism": "111",
+    "cond.hyperparathyroidism": "1111",
+    "cond.hyperuricemia": "0100",
+    "cond.male_hypogonadism": "100",
+    "cond.seborrheic_dermatitis": "111",
+    "cond.onychomycosis": "001",
+    "cond.nummular_eczema": "110",
+    "cond.tinea_corporis": "100",
+    "cond.tinea_cruris": "111",
+    "cond.molluscum_contagiosum": "1010",
+    "cond.lichen_planus": "1111",
+    "cond.prurigo_nodularis": "111",
+    "cond.pityriasis_rosea": "111",
+    "cond.hidradenitis_suppurativa": "1110",
+    "cond.melasma": "000",
+    "cond.dyshidrotic_eczema": "00",
+    "cond.hordeolum": "111",
+    "cond.strabismus": "111",
+    "cond.tympanic_membrane_perforation": "111",
+    "cond.laryngopharyngeal_reflux": "010",
+    "cond.nasal_polyps": "111",
+    "cond.specific_phobia": "0100",
+    "cond.seasonal_affective_disorder": "100",
+    "cond.tourette_syndrome": "1111",
+    "cond.trichotillomania": "1010",
+    "cond.prolonged_grief_disorder": "000",
+    "cond.separation_anxiety_disorder": "011",
+    "cond.excoriation_disorder": "0000",
+    "cond.acute_stress_disorder": "1111",
+    "cond.colonic_polyp": "101",
+    "cond.social_anxiety_disorder": "110",
+    "cond.nightmare_disorder": "010",
+    "cond.hyperventilation_syndrome": "0000",
+    "cond.folliculitis": "111",
+    "cond.xerosis": "1111",
+    "cond.stasis_dermatitis": "110",
+    "cond.stress_urinary_incontinence": "1110",
+    "cond.ocular_hypertension": "110",
+    "cond.taste_disorder": "001",
+    "cond.vocal_cord_nodules": "011",
+    "cond.deviated_nasal_septum": "100",
+    "cond.aortic_dissection": "1111",
+    "cond.infective_endocarditis": "1111",
+    "cond.atrial_flutter": "0000",
+    "cond.aortic_stenosis": "1111",
+    "cond.hypertensive_heart_disease": "1011",
+    "cond.mitral_valve_prolapse": "1111",
+    "cond.acute_ischemic_stroke": "11111",
+    "cond.als": "1110",
+    "cond.normal_pressure_hydrocephalus": "001",
+    "cond.dementia": "0011",
+    "cond.lung_abscess": "1011",
+    "cond.mycoplasma_pneumonia": "1110",
+    "cond.solitary_pulmonary_nodule": "1000",
+    "cond.idiopathic_pulmonary_fibrosis": "1111",
+    "cond.latent_tuberculosis_infection": "1110",
+    "cond.pleural_effusion": "1101",
+    "cond.sleep_related_hypoventilation": "1100",
+    "cond.acute_cholecystitis": "101",
+    "cond.achalasia": "111",
+    "cond.primary_biliary_cholangitis": "1110",
+    "cond.sibo": "1100",
+    "cond.placenta_previa": "1111",
+    "cond.placental_abruption": "1111",
+    "cond.mastitis": "1100",
+    "cond.ovarian_cyst": "1111",
+    "cond.gestational_diabetes": "0000",
+    "cond.adenomyosis": "0111",
+    "cond.glomerulonephritis": "1011",
+    "cond.neurogenic_bladder": "1111",
+    "cond.polymyalgia_rheumatica": "1010",
+    "cond.scarlet_fever": "111",
+    "cond.vocal_cord_paralysis": "111",
+    "cond.impetigo": "1111",
+    "cond.furuncle_carbuncle": "1101"
+  }
+}
