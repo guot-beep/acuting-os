@@ -84,7 +84,7 @@
   function displayLabel(zh, en, fallback = "") {
     const cleanZh = String(zh || "").trim();
     const cleanEn = String(en || "").trim();
-    if (isEnglishMode()) return cleanEn || cleanZh || fallback;
+    if (isEnglishMode()) return cleanEn || (cleanZh && /[\u3400-\u9fff]/.test(cleanZh) ? "Chinese original · "+cleanZh : cleanZh) || fallback;
     return cleanZh && cleanEn ? `${cleanZh} \u00B7 ${cleanEn}` : (cleanZh || cleanEn || fallback);
   }
   function applyKnowledgeModeText() {
@@ -1517,6 +1517,22 @@
     return comparisonGroupLabel(record.comparison_group) || "—";
   }
 
+  function categoryDisplay(record, fallback) {
+    const raw=record.category || record.category_zh || record.category_en || fallback;
+    if (!isEnglishMode()) return raw;
+    const split=String(raw).indexOf(" / ");
+    return record.category_en || (split>=0 ? String(raw).slice(split+3) : displayLabel(raw,"",fallback));
+  }
+  function herbChannelsEn(record) {
+    const en=cleanList(record.tcm_properties?.meridian_tropism_en);
+    return (en.length ? en : cleanList(record.channels_en)).join(" / ");
+  }
+  function herbChannelDisplay(h) {
+    const zh = esc(herbChannelsZh(h).join(" / "));
+    const en = esc(herbChannelsEn(h));
+    if (isEnglishMode()) return en || (zh ? "Chinese original · " + zh : "");
+    return [zh, en].filter(Boolean).join(" · ");
+  }
   function detailShell(record, kind, panels) {
     const boardEntry = boardLists[kind]?.get(record.id)?.entry;
     /* Once detailSection() drops placeholder-only sections, a tab can end up
@@ -1618,7 +1634,7 @@
     return `
       <div class="k-detail-shell">
         <div class="k-detail-toolbar">
-          <span>${esc(kind === "formula" ? "方劑資料庫 / Formula" : kind === "pharm" ? "西藥資料庫 / Drug label" : "中藥資料庫 / Materia Medica")}</span>
+          <span>${esc(kind === "formula" ? modeText("方劑資料庫 / Formula","Formula") : kind === "pharm" ? modeText("西藥資料庫 / Drug label","Drug label") : modeText("中藥資料庫 / Materia Medica","Materia Medica"))}</span>
           <select class="reading-chapters" data-detail-chapters aria-label="${esc(modeText("章節導覽", "Chapters"))}">
             <option value="">${esc(modeText("跳至章節…", "Jump to chapter…"))}</option>
             ${panels.map((panel, index) => `<option value="${esc(panel.id)}">${String(index + 1).padStart(2, "0")} ${esc(panel.label)}</option>`).join("")}
@@ -1626,12 +1642,13 @@
           <button type="button" class="k-detail-close" data-detail-close aria-label="${esc(modeText("關閉詳情", "Close details"))}">${esc(modeText("返回列表", "Back to list"))}</button>
         </div>
         <header class="k-detail-hero">
-          <div class="k-detail-watermark" aria-hidden="true">${esc((record.name_zh || record.pinyin || "?").slice(0, 1))}</div>
+          <div class="k-detail-watermark" aria-hidden="true">${esc((modeText(record.name_zh, record.name_en) || record.pinyin || "?").slice(0, 1))}</div>
           <div class="k-detail-hero-top">
             <div>
-              <div class="k-detail-badges"><span>${esc(record.category || record.category_en || kind)}</span>${boardMark(kind, record.id)}</div>
+              <div class="k-detail-badges"><span>${esc(categoryDisplay(record,kind))}</span>${boardMark(kind, record.id)}</div>
               ${boardEntry ? `<p class="k-detail-eyebrow">${esc(boardEntry)}</p>` : ""}
-              ${kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(record.name_en)}</p>` : `
+              ${isEnglishMode() ? `<h2>${esc(displayLabel(record.name_zh,record.name_en,record.pinyin))} <small>${esc(record.pinyin || record.pinyin_toned || "")}</small></h2>
+              ${record.pharmaceutical_latin || record.latin_name ? `<p class="k-detail-en k-detail-latin">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}` : kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(record.name_en)}</p>` : `
               <h2>${esc(record.name_zh || record.name_en)} <small>${esc(record.pinyin || record.pinyin_toned || "")} · ${esc(record.name_en || "")}</small></h2>
               ${(record.pharmaceutical_latin || record.latin_name) ? `<p class="k-detail-en k-detail-latin">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}
               `}
@@ -2658,7 +2675,7 @@
       const renderEnhanced = (list) => list.map((f) => {
         const contentReady = hasContent(f);
         const meta = [
-          categoryLabel(f),
+          categoryDisplay(f,categoryLabel(f)),
           f.tier ? `tier: ${f.tier}` : "",
           /* raw snake_case 不上畫面(§LABEL RESOLVERS):列表卡也要走 resolver,
              detail 頁本來就解析,漏的是這裡。 */
@@ -2670,7 +2687,7 @@
           return `
             <article class="k-row k-formula-skeleton" data-record-id="${esc(f.id)}">
               <div>
-                <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+                <strong>${esc(modeText(f.name_zh, f.pinyin || f.name_en))} ${isEnglishMode() ? "" : `<small>${esc(f.pinyin)}</small>`}</strong>
                 <p class="k-en">${esc(f.name_en)}</p>
                 <p class="k-meta">${boardMark("formula", f.id)}${esc(meta)} · draft content pending</p>
               </div>
@@ -2684,7 +2701,7 @@
         return `
           <article class="k-card" data-record-id="${esc(f.id)}">
             <header>
-              <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+              <strong>${esc(modeText(f.name_zh, f.pinyin || f.name_en))} ${isEnglishMode() ? "" : `<small>${esc(f.pinyin)}</small>`}</strong>
               ${statusPill(f.review_status)}
             </header>
             <p class="k-en">${esc(f.name_en)}</p>
@@ -2835,12 +2852,12 @@
       return `
         <article class="k-card k-herb-card" data-record-id="${esc(h.id)}">
           <header>
-            <strong>${esc(h.name_zh)} <small>${esc(h.pinyin)}</small></strong>
+            <strong>${esc(modeText(h.name_zh, h.pinyin || h.name_en))} ${isEnglishMode() ? "" : `<small>${esc(h.pinyin)}</small>`}</strong>
             ${statusPill(h.review_status)}
           </header>
           <p class="k-en">${esc(h.name_en)}</p>
-          <p class="k-meta">${boardMark("herb", h.id)}${esc(herbCategory(h))}</p>
-          <p class="k-meta">${esc(herbChannelsZh(h).join(" / "))}</p>
+          <p class="k-meta">${boardMark("herb", h.id)}${esc(categoryDisplay(h,herbCategory(h)))}</p>
+          <p class="k-meta">${herbChannelDisplay(h)}</p>
           <p class="k-tags">${modernInlineChips(modernTags, 5)}${exteriorChips}</p>
           ${formulaLinks.length ? `<p class="k-meta">${esc(modeText("相關方劑：", "Related formulas:"))} ${formulaChips(formulaLinks)}</p>` : ""}
           ${safetyFlags.length ? `<p class="k-flags">${esc(modeText("審核：", "Review:"))} ${safetyFlags.map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}

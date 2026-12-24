@@ -175,7 +175,7 @@
     const el = root();
     if (!el) return;
     const data = session.ensure();
-    if (!data) { el.innerHTML = `<p class="mj-warn">讀不到月誌:${esc(session.error())}</p>`; return; }
+    if (!data) { el.innerHTML = `<p class="mj-warn" role="alert"><strong data-mode-text data-bilingual="讀不到月誌 · Journal unavailable" data-english="Journal unavailable">${document.body.dataset.contentMode==="english"?"Journal unavailable":"讀不到月誌 · Journal unavailable"}</strong><br>${esc(session.error())}</p>`; return; }
     const today = new Date();
     const months = J.monthList(cases(), data, today);
     const pending = J.pendingMonth(cases(), data, today);
