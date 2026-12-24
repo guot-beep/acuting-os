@@ -1897,6 +1897,16 @@
       "review_status": "draft",
       "authored_by": "migration:claude",
       "evidence": [],
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.asrm.org/practice-guidance/practice-committee-documents/diagnosis-and-treatment-of-infertility-in-men-auaasrm-guideline-part-i-2020/",
+          "source_org": "ASRM / AUA",
+          "page_title": "Diagnosis and treatment of infertility in men: AUA/ASRM guideline part I (2020)",
+          "section": "Guideline statements — assessment, karyotype and Y-chromosome microdeletion",
+          "quote_en": "should be evaluated by a male reproductive expert",
+          "retrieved_at": "2026-12-23"
+        }
+      ],
       "notes": "Legacy clinical flag exists on the card; no whitelisted official provenance located (Task C accepted 2026-08-08). Queued for the human provenance backlog — do not delete, do not auto-source."
     },
     {
@@ -5222,8 +5232,8 @@
     {
       "id": "rf.ankle_sprain.legacy01",
       "entity_id": "cond.ankle_sprain",
-      "trigger_zh": "受傷後無法負重四步且骨性壓痛（Ottawa 踝準則陽性）→ 需 X 光排除骨折",
-      "trigger_en": "Unable to take four steps and bony tenderness (positive Ottawa ankle rules) → X-ray to exclude fracture",
+      "trigger_zh": "踝足外傷後，當下與就診時都無法自行走四步，或內外踝後緣／尖端有骨頭壓痛（Ottawa 踝準則陽性）→ 需 X 光排除骨折",
+      "trigger_en": "After an ankle or foot injury, unable to take four steps unaided both right away and at the visit, or bony tenderness at the back edge or tip of either malleolus (positive Ottawa ankle rules) → X-ray to exclude fracture",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5231,6 +5241,16 @@
       "review_status": "draft",
       "authored_by": "migration:claude",
       "evidence": [],
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+          "source_org": "StatPearls",
+          "page_title": "Acute Ankle Sprain",
+          "section": "Evaluation — Ottawa ankle rules",
+          "quote_en": "defined as the inability to take at least 4 steps",
+          "retrieved_at": "2026-12-23"
+        }
+      ],
       "notes": "Whitelisted provenance search RAN (Task C, accepted 2026-08-08) and found no whole-claim official support. Pages checked: [\"https://medlineplus.gov/ency/patientinstructions/000574.htm\",\"https://medlineplus.gov/ankleinjuriesanddisorders.html\",\"https://medlineplus.gov/fractures.html\"]. Human provenance backlog — do not delete, do not invent.",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
@@ -5283,6 +5303,16 @@
       "review_status": "draft",
       "authored_by": "migration:claude",
       "evidence": [],
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+          "source_org": "StatPearls",
+          "page_title": "Acute Ankle Sprain",
+          "section": "History and Physical — palpation",
+          "quote_en": "tenderness at the proximal fibula suggests a possible Maisonneuve fracture",
+          "retrieved_at": "2026-12-23"
+        }
+      ],
       "notes": "Whitelisted provenance search RAN (Task C, accepted 2026-08-08) and found no whole-claim official support. Pages checked: [\"https://medlineplus.gov/ency/patientinstructions/000574.htm\",\"https://medlineplus.gov/ankleinjuriesanddisorders.html\",\"https://medlineplus.gov/fractures.html\"]. Human provenance backlog — do not delete, do not invent.",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
