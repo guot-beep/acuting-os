@@ -184,15 +184,16 @@
     "acu.set": ["Set rationale", "逐組配穴解析"], "herb.formula": ["Herbal rationale", "方證方義"], "herb.safety": ["Herbal safety review", "方藥安全複習"],
     "bio.differential": ["Biomedical differential", "西醫鑑別"], "bio.red_flag": ["Red flag to verify", "待查證紅旗"],
     "ask.must": ["Priority question", "必問"], "ask.if_time": ["If time allows", "有時間再問"], "ask.preceptor": ["Ask preceptor", "請教督導"],
-    verify: ["Verify source", "核對原文"],
+    verify: ["Verify source", "核對原文"], lesson: ["What to learn", "值得學"],
   };
   function learningEntry(entry, compact = false) {
     const title = learningTitles[entry.section];
+    const lesson = entry.section === "lesson";
     const review = entry.source === "ai_learning" ? reviews[entry.review || "unreviewed"] : null;
     const verified = supports[entry.support];
     const role = roles[entry.role];
     const evidence = [
-      ["for", "Supporting findings", "支持依據"],
+      lesson ? ["for", "Record clues", "病歷線索"] : ["for", "Supporting findings", "支持依據"],
       ["against", "Findings against", "反對依據"],
       ["missing", "Missing information", "缺少資料"],
     ].map(([key, en, zh]) => arr(entry[key]).length
@@ -210,10 +211,11 @@
       ${title && !compact ? `<h5>${label(...title)}${entry.section === "acu.set" && Number.isInteger(entry.setIndex) ? ` · ${esc(entry.setIndex)}` : ""}</h5>` : ""}
       ${role || verified ? `<p class="cb-source">${role ? label(...role) : ""}${role && verified ? " · " : ""}${verified ? label(...verified) : ""}</p>` : ""}
       ${bilingualText(entry)}
-      ${entry.field || entry.purpose ? `<p class="cb-source">${esc(entry.field || entry.purpose)}</p>` : ""}
+      ${entry.field || (!lesson && entry.purpose) ? `<p class="cb-source">${esc(entry.field || entry.purpose)}</p>` : ""}
       ${!teaching && attribution.length ? `<details class="cb-attribution"><summary>${label("Source", "來源")}</summary>${esc(attribution.join(" · "))}</details>` : ""}
       ${entry.patternId || arr(entry.refs).length ? `<p class="cb-source">${label("Knowledge references", "知識卡參照")} · ${esc([entry.patternId, ...arr(entry.refs)].filter(Boolean).join(" · "))}</p>` : ""}
-      ${evidence ? `<details class="cb-full"><summary>${label("Pattern evidence", "辨證依據")}</summary><dl class="cb-evidence">${evidence}</dl></details>` : ""}
+      ${evidence ? `<details class="cb-full"><summary>${lesson ? label("Why it matters", "為什麼值得學") : label("Pattern evidence", "辨證依據")}</summary><dl class="cb-evidence">${evidence}</dl></details>` : ""}
+      ${lesson && has(entry.purpose) ? `<dl>${row("Next time", "下次怎麼用", entry.purpose)}</dl>` : ""}
     </article>`;
   }
 
@@ -335,7 +337,7 @@
       return dateMark(visit);
     };
     const treatmentStamp = (visit) => {
-      if (visit === v.last && !o.caseOverview) return `<span class="cb-date">${label("Same visit", "同次就診")}</span>`;
+      if (visit === v.last && !o.caseOverview && !o.safetyFirst) return `<span class="cb-date">${label("Same visit", "同次就診")}</span>`;
       datedVisits.add(visit);
       return dateMark(visit);
     };
@@ -344,13 +346,20 @@
       const recorded = has(visit.formulaHerbs);
       const original = text(recorded ? visit.formulaHerbs : [...arr(visit.formulaLinks), ...arr(visit.herbLinks)]);
       const reading = herbalReading(original);
+      const references = [["formula", visit.formulaLinks], ["herb", visit.herbLinks]].flatMap(([kind, ids]) =>
+        [...new Set(arr(ids))].map(id => {
+          const item = o.referenceCard?.(kind, id);
+          if (!item) return "";
+          return `<button type="button" class="ghost" data-cb-reference="${kind}" data-cb-card="${esc(id)}">${label(item.name_en || id, item.name_zh || id)}</button>`;
+        })).join("");
       const source = reading === original ? "" : `<details class="cb-full" data-cb-original><summary>${label("Source record", "原文")}</summary><div class="cb-original">${esc(original)}</div></details>`;
       const [status, caption] = unverified ? ["unverified", label("Issuance unverified", "未確認開立")] :
         recorded ? ["recorded", label("Recorded herbs · Current use unknown", "原記方藥 · 服用未確認")] :
           ["references", label("Herbal references only", "僅有方藥連結")];
       return `<div class="cb-herbal-record" data-rx-status="${status}">
         <div class="cb-metadata cb-herbal-visit">${treatmentVisit(visit, P, treatmentStamp)} <span class="cb-herbal-status">${caption}</span></div>
-        ${has(reading) ? `<div class="cb-original">${esc(reading)}</div>` : ""}${source}</div>`;
+        ${has(reading) ? `<div class="cb-original">${esc(reading)}</div>` : ""}${source}
+        ${references ? `<div class="cb-references">${label("Linked study cards","關聯學習卡")}${references}</div>` : ""}</div>`;
     };
     const quick = s.quick;
     const asks = (quick?.ask || D.ask).filter((a) => a.kind !== "preceptor" && !String(a.source || "").includes("下次計畫"));
@@ -390,6 +399,8 @@
       (otherAsks.length ? `<h5>${label("Ask at visit", "問診核對")}</h5>${list(otherAsks)}` : "") +
       (optionalQuestions.length ? `<details class="cb-full"><summary>${label("Additional questions", "其他問診與督導問題")}</summary>${optionalQuestions.map((e) => learningEntry(e)).join("")}</details>` : "");
     const learning = o.includeLearning === false ? "" : deeperLearning(v);
+    const firstVisit = o.safetyFirst && !v.last;
+    const intake = firstVisit ? section("Intake", "新診資料", background ? `<dl data-source="recorded">${background}</dl>` : `<p class="cb-empty">${label("Intake not recorded","尚無初診資料")}</p>`) : "";
     const chief = sameText(c.chiefComplaint, c.caseTitle) ? "" : row("Chief complaint", "主訴", c.chiefComplaint);
     const symptoms = sameText(n.subjective, c.chiefComplaint) ? "" : symptomRow(n.subjective);
     const progress = row("Outcome", "療效", n.outcomes) + metricRows;
@@ -410,17 +421,17 @@
     return `<div class="clinical-brief${o.caseOverview ? " cb-case-overview" : ""}" data-cb-mode="${esc(o.mode || labelMode())}" data-cb-depth="quick">
       ${o.caseOverview || o.safetyFirst ? "" : readingModes}
       ${safety}
-      ${o.safetyFirst ? (o.patientActions || "") + readingModes : ""}
+      ${o.safetyFirst ? (typeof o.patientActions==="function" ? o.patientActions(!!followup) : o.patientActions || "") + readingModes : ""}
       ${o.caseOverview ? `<div class="cb-case-core">
         <div class="cb-case-findings"><div class="cb-case-diagnoses">${tcm}${western}</div>${reasoning}</div>
         ${acupuncture}
       </div>${o.sectionNavigation || ""}${readingModes}${highlights}`
-        : `${highlights}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
+        : `${highlights}${intake}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
       ${section("Herbs", "方藥", herbalRecord(v.rx) + herbalRecord(v.unverifiedRx,true))}
       ${section("Treatment response", "治療反應", (progress ? `<dl>${progress}</dl>` : "") + (o.prepostView && v.last ? o.prepostView(v.last) : ""))}
-      ${section("Follow-up", "下次追蹤", followup)}
+      ${o.safetyFirst && followup ? `<section class="cb-section cb-followup" tabindex="-1"><h4>${label("Follow-up","下次追蹤")}</h4>${followup}</section>` : section("Follow-up", "下次追蹤", followup)}
       <div data-cb-extra>
-        ${section("History & examination","病史與檢查",(background || objective ? `<dl>${background}${objective}</dl>` : "") + (o.examView && v.last ? o.examView(v.last) : ""))}
+        ${section("History & examination","病史與檢查",((!firstVisit && background) || objective ? `<dl>${firstVisit ? "" : background}${objective}</dl>` : "") + (o.examView && v.last ? o.examView(v.last) : ""))}
       </div>
       <div data-cb-record>
         ${o.includeHistory !== false ? section("Visit records","就診原文",originalVisits.map((visit)=>`<div class="cb-record-visit"><h5>${esc(source(visit,P) || "Undated · 未填日期")}</h5>${fullSource(visit)}</div>`).join("")) : ""}

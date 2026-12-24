@@ -1,3 +1,91 @@
+## 2026-12-23 — 學習中心整線:補完驗收,等 Ting 說上線(Claude)
+
+- 接手中斷的 `claude/study-hub-landing-20261223`(`1a6b87de` = main `fb32753b` + PR #140 + C5 + 學習中心入口)。`data/`、`src/`、`js/avs.js`、`js/clinical-store.js`、CI 設定對 main 差異 0。
+- 分支 CI 綠(run 51481495573)。C10 十項畫面驗收:PASS 44、FAIL 0、INFO 3。
+- CI 不含的 6 支瀏覽器測試都有通過紀錄。`validate-preshift-return-ui` 第一次開頁逾時 30 秒(當時 CPU 滿載),單獨重跑 2 次都過,位移 0px。
+- 全卡比對(前一棒跑的,同一個 SHA):雙語模式安全文字消失 0 句;英文模式 15 句,數量與 C10 逐張確認過的「中文換成英文」相同。
+- **給 Codex:P09 有兩份。** `codex/p09-display-followup`(`6e8527e9`,CI 綠,已含 main 與 C5)和 `codex/p09-language-consistency`(`cfcd6fdc`)。各自疊上這條線,程式零衝突;兩份疊在一起有 8 段衝突(`js/knowledge.js` 5、`js/learning-queue-ui.js` 3,用 `cd69255d` 量),已看過的都是缺英譯的標示寫法不同。建議以前者為主,再搬後者獨有的 `js/router.js`、`js/notes.js`、`js/clinical-brief-ui.js`、`js/knowledge-explorer.js`。
+
+## 2026-12-23 — C5 整線、診前回程與病症閱讀
+
+- [C5 交接](docs/AI_TEAM_HANDOFF.md#2026-12-23-codexc5-整線) · 基準 cc267d8e，產品 197ee7e6，學習中心整合 1f61ca03。
+- 診斷 DOM 37478 → 2020。診前五尺寸查穴返回原位，查方藥 Esc 回原按鈕。
+- 16 支本機驗證與建置 exit 0。CH C 180 → 181，關聯 6367 → 6379 來自主線。正式資料無本線差異。
+- Public EN 資料混語、已登入狀態與實機待驗。未更動權限、部署或主線。
+- 下批 P09 顯示與 P11 校內課程範圍，分支依序承接。
+## 2026-12-22 — Codex Priority 0
+
+- C5 與學習中心整合見 [交接](docs/AI_TEAM_HANDOFF.md)，審核 #140。
+- 學習實作 2 → 1，CH C 驗收 180 → 181。正式資料差異 0。
+- `PASS test-withheld-depth`、`PASS safety-direction-regressions: 26/26`。
+- Chromium 學習中心五尺寸雙語與英文共 10 組，診前查穴返回五尺寸位移 0 px，臨床寫入 0。
+- 待審，未部署。後續順序依 Claude 交接。
+
+## 2026-12-21 — C4 學習入口與考綱篩選
+
+- [C4 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc4-學習入口與考綱篩選) · `d9f2277c` / `2ccf8428`。
+- 304/304 附錄 A 對 305 卡、180/181 附錄 C 對 180 卡；50 張理學檢查（肩部 6），6367 關係不變。
+- Chromium 兩尺寸與兩條直接圖譜路徑驗證。學習測試因主線新增 149 → 160，`validate-case-learning: 160 PASS / 0 FAIL`，`validate-exam-standard: PASS`。
+- 608 條語言候選交內容線，待核。C4 預覽等待 Ting 選擇，正式入口未開。
+- 下一步整體 C5 CI 與裝置回歸。
+
+## 2026-12-21 — C3 診前閱讀回程
+
+- [C3 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc3-診前閱讀) · `1dfce36e`。
+- 新診 HPI 進速查，查穴返回原連結偏移 0 px（390/1280 px）。合成新診及複診各一。
+- `validate-case-learning: 149 PASS / 0 FAIL`、`validate-preshift: 222 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`。
+- 查藥往返與完整語言矩陣待查。
+- 交驗收後續 C4。
+
+## 2026-12-21 — C2 病症單卡預覽
+
+- [效能與預覽交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc2-病症單卡預覽) · `65c28e81`，接 C1。
+- 5 次測量 DOM 35,498 → 2,015，首進中位 1179.8 → 235.1 ms，再進 595.1 → 116.5 ms，搜尋 28 → 28。
+- Chromium 五尺寸×兩語言均無文件溢出，精確選卡、返回與正常入口隔離通過；`Interaction audit passed.`、`validate-comparison-standard: PASS`。
+- 選卡/返回五次計時、列印及 C1 全站語言缺口待測。
+- 提供獨立預覽，正式入口待 Ting 裁定。
+
+## 2026-12-21 — C1 語言回歸第一批
+
+- [C1 團隊交接](docs/AI_TEAM_HANDOFF.md#2026-12-21-codexc1-語言修正第一批) · `56ab7f60`。
+- 9 項 Chromium 檢查通過，診斷、症狀搜尋與病例搜尋標籤修正。
+- `validate-learning-queue: 62 PASS / 0 FAIL`、`Interaction audit passed.`、`validate-comparison-standard: PASS`。
+- 其他工作區仍有語言欄位缺口，合成臨床登入及完整矩陣待測。
+- C2 同尺寸基準五次，病症首進中位 1179.8 ms、慢值 1248.1 ms，重進 595.1 / 621.7 ms、DOM 35,498；獨立預覽接續。
+
+## 2026-12-21 — Codex C0 回執追加驗收
+
+- 基準 `f975ea6a`，D39 既有分支追加測試 `cf83b840`。保留主線半年回顧與 V3 交接。
+- `validate-import-receipt: 62 PASS / 0 FAIL`（58 → 62），新增空回執、初次寫入、病例成功但學習失敗及摘要隱私檢查。
+- `validate-case-learning: 149 PASS / 0 FAIL`、`validate-preshift: 222 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`。
+- 使用合成資料，正式病歷 0 寫入。
+- 送獨立 Draft PR，後續 C1 另起分支。
+
+## 2026-12-16 — Codex 修正 D39 學習層顯示
+
+- [團隊交接與 IA V3 提案](docs/AI_TEAM_HANDOFF.md#2026-12-16-codexd39-學習摘要與匯入回執) · 介面與測試 `173faca7`。
+- 學習層測試 147 → 149，回執 52 → 58。正式病例寫入 0。
+- `validate-case-learning: 149 PASS / 0 FAIL`、`validate-import-receipt: 58 PASS / 0 FAIL`、`validate-preshift: 222 PASS / 0 FAIL`、`validate-preshift-export: 45 PASS / 0 FAIL`、`Interaction audit passed.`。build-data 無資料差異，content-junk 既有警告後 PASS。
+- 合成畫面 390 / 1280 px。靜態預覽沒有 D1，唯讀保護生效，未驗證正式寫入。
+- 分支待驗收，IA V3 導覽分組待 Ting 確認。
+
+# 2026-12-22 — Codex · Learning Hub
+
+- `codex/learning-hub`，基準 `37e0cfcd`。入口、分工與待辦見 [團隊交接](docs/AI_TEAM_HANDOFF.md)。無 canonical、臨床契約或資料異動。
+- 學習入口從佇列擴至總覽與 SWCS 2 原卡 50 張。D40 篩選中藥 366 → 305、方劑 226 → 180，關閉篩選恢復全表。
+- `node scripts/build-board-tags.js --check` 回報「build-board-tags --check — PASS」。`validate-learning-queue: 62 PASS / 0 FAIL`、`validate-case-learning: 158 PASS / 0 FAIL`、`Interaction audit passed.`。
+- 合成 Chromium 在 375、390、768、1280、1440 px 共 228 項檢查通過，攔截寫入 0。學習 → 自測，五題後重練錯題。正式 Board Prep 登入後行為未驗證。
+- 未配對條目保留。建置沿用 boardTags 自動歸入 core 的既有警告。下一批檢查病例學習層顯示與來源分離。
+
+# 2026-12-23 — 修 bug:沒有通行證也能看知識卡,輸入框關得掉了(Claude;主線派工)
+
+- 違反的裁定:D33 附記「知識庫維持公開,只有 /__clinical/* 需要通行證」。新手機、換瀏覽器、滿 30 天的裝置,打開知識卡會被「輸入病例通行碼」整頁蓋住,只有一個按鈕,Esc 沒反應。
+- 改 `js/clinical-sqlite-backend.js` 的顯示與開關:加「先看知識庫」按鈕,Esc 效果相同(中文輸入法取消選字的 Esc 不算)。`poisonBackend`、伺服器驗證、通行證存放、D1 都沒動。
+- 再叫出來的入口有兩個:左下徽章沿用,改成「🔒 病例鎖著(唯讀) — 輸入通行碼」,每一頁都能按;病例、病人、診前單、藥櫃、義診、月誌六頁頂端多一條紅色橫條。只留徽章不夠:病例頁鎖著時會寫「這個入口目前有 0 筆病例,按新增病例」,看起來像空簿子。
+- 第一次設定框(`setup_required`,整個病例庫沒人訂過通行碼、或忘記通行碼重發設定碼之後)一樣會蓋住每一台裝置的知識庫,所以用同一套。
+- 沒處理:沒有通行證時,開頁還會先跳一個瀏覽器警告「臨床儲存層完整性錯誤」(`app.js` 的 `loadClinicalCases`),按確定才看得到畫面;字面像壞掉,其實只是沒登入。
+- 測試:`node scripts/test-passphrase-prompt-dismiss.js`(12 條 + 負控 11 條,已接 CI)。真瀏覽器 1280 與 390 寬各走一次(本機假伺服器固定回 401)。
+
 # 2026-12-23 — 病症卡:來源沒查證的紅旗,也在清單開頭標出來(Claude;Ting「也要標」)
 
 - 只改顯示,醫學資料 0 筆變動。裁掉下面「中醫病名卡」那筆留的待裁。
@@ -132,6 +220,7 @@
 - **佇列**:退件 328 → 150(以第二輪規則計)。164 條機械轉換(`data/staging/queue_lift_20261222/`),14 條已被 SOL 更正取代。**醫學內容入庫 0 條。**
 - **模擬入庫抓到**:P13 的幽門桿菌、急性腎損傷兩張卡寫停藥但沒寫由開藥醫師決定,引擎沒擋、病症驗證器會擋,已退件。
 - **學校考試範圍** `data/exams/school_exam_scope.json`:17 類,12 類有資料、5 類標缺口,標明不是官方範圍;檢驗入庫契約寫進 `KNOWLEDGE_PATCH_CONTRACT.md`。
+
 # 2026-12-22 — 審核佇列第三輪:P17、P18 來源與正文(Claude)
 
 - 分支 claude/review-queue-c-20261222,基準 b1eef089。只改佇列說明與退件清單;正式醫學資料、畫面、病例、引擎 0 筆變動。
