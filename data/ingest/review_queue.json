@@ -20,20 +20,20 @@
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3846,
+    "needs_approval": 3831,
     "blocked": 0,
     "awaiting": {
       "ting": 1271,
-      "sol": 1797,
-      "clinical_safety": 1797
+      "sol": 1782,
+      "clinical_safety": 1782
     },
     "no_sol_or_ting_gate": 1593,
     "superseded_items": 60,
-    "returned_by_review": 98,
+    "returned_by_review": 113,
     "by_class": {
       "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 98,
-      "C_clinical_safety": 1797,
+      "B_shape_or_evidence_returned": 113,
+      "C_clinical_safety": 1782,
       "D_ting": 2049,
       "E_superseded": 60
     }
@@ -1100,14 +1100,14 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "82 條中文對讀過、改了 9 條;SOL + 臨床安全未核准",
-        "13 條退件:中文忠實,但現行英文跟標籤對不上或沒出處,要先改英文。逐條理由在 data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_13.json"
+        "67 條中文對讀過;SOL 題組 C2,SOL + 臨床安全未核准",
+        "28 條退件:現行英文跟標籤對不上、沒出處或來源劑型不對,要先改英文(SOL 題組 C3)。逐條理由在 data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package12_main_safety_zh",
       "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
       "scope": "main 既有 65 張西藥的安全欄中文(監測、過量、腎、肝等)",
-      "record_count": "95(修正稿 82 + 退件 13)",
+      "record_count": "95(修正稿 67 + 退件 28)",
       "companion_branch": "claude/p12-atomic-staging-20261221",
       "head_sha": "c5619cae",
       "base_main_sha": "f975ea6a",
@@ -1115,22 +1115,22 @@
       "touches_outside_staging": false,
       "gate": {
         "patch_files": [
-          "p12_main_safety_zh_82.patch.json"
+          "p12_main_safety_zh_67.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 82,
+        "needs_approval": 67,
         "blocked": 0,
         "awaiting": {
-          "architecture": 82,
+          "architecture": 67,
           "ting": 0,
-          "sol": 82,
-          "clinical_safety": 82
+          "sol": 67,
+          "clinical_safety": 67
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 13,
+        "returned_by_review": 28,
         "note": "數字以 claude_lift 那份為準"
       },
-      "claude_lift": "data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_82.patch.json",
+      "claude_lift": "data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_67.patch.json",
       "superseded_patches": [
         "p12_main65_safety_zh_immediate_7.patch.json",
         "p12_main65_field_extension_88.patch.json",
@@ -1396,7 +1396,7 @@
       "architecture_review": "partial",
       "blockers": [
         "補充劑 11 張引用不支持內容、病症 2 張引用要改、EX-UE18 一個網址 404,逐張見 docs/ANTIGRAVITY_HANDOFF.md Package 20 C9 退件",
-        "4 張補充劑 category 空白,詞彙表 8 類都不合,等裁定要不要增類;正式驗證器會擋",
+        "4 張補充劑 category 空白:Ting 2026-12-24 已核准增加 enzymes、hormones_precursors、homeopathic 三類,等 Antigravity 照填",
         "SOL + 臨床安全未核准"
       ],
       "staging_dir": "data/staging/package20",

@@ -203,6 +203,20 @@ check("改代號:撞自己另一個病例的舊代號不算撞(同一人)", () =
 check("改代號:原本沒有代號的病人也能設", () => { const r = RC("p4", "AXV"); return r.ok && r.from === "" && r.to === "AXV"; });
 check("改代號:字母不是 A/B/W/M、格式錯、找不到病例 → 擋", () => !RC("p1", "ZXQ").ok && !RC("p1", "W2Q").ok && !RC("nope", "AXQ").ok);
 
+/* 跨年(2026-12-24):今年的日期省略年份,去年的要印完整日期 */
+const NY = new Date(2027, 0, 2, 9);
+check("短日期:今年省略年份;去年印完整;分隔可換", () => S.shortDate("2027-01-01", "", NY) === "01/01" && S.shortDate("2026-12-29", "", NY) === "2026-12-29" && S.shortDate("2027-01-01", "-", NY) === "01-01");
+check("短日期:元旦清晨用本地日期,不用 UTC", () => S.shortDate("2026-12-31", "", new Date(2026, 11, 31, 23, 30)) === "12/31" && S.shortDate("2026-12-31", "", new Date(2027, 0, 1, 0, 30)) === "2026-12-31");
+check("短日期:空白與非日期照原樣,不猜", () => S.shortDate("") === "" && S.shortDate(undefined) === "" && S.shortDate("去年底") === "去年底");
+{
+  const app = require("fs").readFileSync(require("path").join(__dirname, "..", "app.js"), "utf8");
+  const at = app.indexOf("function renderCaseTimeline("), src = app.slice(at, app.indexOf("\n}\n", app.indexOf("return", app.indexOf(".join(\"\")", at))) + 3);
+  const render = new Function("AcuTingCaseSearch", "OUTCOME_VERDICTS", "escapeHtml", "escapeAttribute", src + "; return renderCaseTimeline;")(S, {}, String, String);
+  const y = new Date().getFullYear();
+  const html = render([{ id: "b", visitNumber: 2, visitDate: y + "-01-01" }, { id: "a", visitNumber: 1, visitDate: (y - 1) + "-12-29" }]);
+  check("病例時間軸:去年的那一診印年份,今年的不印", () => html.includes(">" + (y - 1) + "-12-29</small>") && html.includes(">01-01</small>"));
+}
+
 if (failures.length) {
   console.error(`\nFAIL — ${failures.length} 項`);
   process.exit(1);
