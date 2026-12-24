@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p20-board-gap-cards-20261223",
-  "base_main_sha": "290f89e5",
+  "base_main_sha": "3c1bb49c",
   "created_at": "2026-12-23",
   "scope": "NCBAHM 2026 Board Exam gap cards: 17 BIO Appendix A conditions (batch1), 17 BIO Appendix C supplements (batch2), and 1 ACPL Appendix A extra point ex.ue18 Jianqian/Jianneiling (batch3).",
   "precheck_synonym_audit": {
@@ -92,7 +92,9 @@
       "file": "data/staging/package20/batch3_extra_point.patch.json",
       "collection": "extra_points",
       "count": 1,
-      "ids": ["ex.ue18"],
+      "ids": [
+        "ex.ue18"
+      ],
       "field_coverage": {
         "location_en_zh": "1/1",
         "needling_en_zh": "1/1",
@@ -137,18 +139,83 @@
     "forbidden_consumer_sites_used": 0,
     "ai_sources_used": 0,
     "pubmed_pmids_verified_via_europepmc": [
-      "28613524", "29763063", "43118194", "42272806",
-      "37276282", "29261889", "30252385", "28846337",
-      "30020611", "30725659", "30725971", "32644329",
-      "33351435", "31985959", "33912273", "29262055",
-      "29489282", "29262023", "33085315", "28846330",
-      "29489200", "32809592", "29036756", "42077234",
-      "39699410", "43047139", "43090421", "42875940",
-      "30881246", "37717022", "37854210", "30521237",
-      "42992483", "42329224", "37345871", "31643579",
-      "38359657", "42698408", "29083795", "11428178",
-      "19222119", "27727432", "42654296"
+      "28613524",
+      "29763063",
+      "43118194",
+      "42272806",
+      "37276282",
+      "29261889",
+      "30252385",
+      "28846337",
+      "30020611",
+      "30725659",
+      "30725971",
+      "32644329",
+      "33351435",
+      "31985959",
+      "33912273",
+      "29262055",
+      "29489282",
+      "29262023",
+      "33085315",
+      "28846330",
+      "29489200",
+      "32809592",
+      "29036756",
+      "42077234",
+      "39699410",
+      "43047139",
+      "43090421",
+      "42875940",
+      "30881246",
+      "37717022",
+      "37854210",
+      "30521237",
+      "42992483",
+      "42329224",
+      "37345871",
+      "31643579",
+      "38359657",
+      "42698408",
+      "29083795",
+      "11428178",
+      "19222119",
+      "27727432",
+      "42654296"
     ],
-    "pmc_ids_verified": ["PMC6486042", "PMC13299824"]
+    "pmc_ids_verified": [
+      "PMC6486042",
+      "PMC13299824"
+    ]
+  },
+  "updated_at": "2026-12-24",
+  "c9_remediation_20261224": {
+    "summary": "All 14 C9-returned cards repaired with live-verified primary sources (HTTP 200 / PubMed XML / DailyMed SPL) and all 4 Ting-approved supplement categories filled per 2026-12-24 ruling.",
+    "categories_filled_4": {
+      "supp.digestive_enzymes": "enzymes",
+      "supp.dhea": "hormones_precursors",
+      "supp.arnica_homeopathic": "homeopathic",
+      "supp.nux_vomica_homeopathic": "homeopathic"
+    },
+    "returned_cards_repaired_14": [
+      "cond.implanted_devices (reported PMC13299824 accurately as 11-patient pilot observing NO EMI; grounded conservative EA avoidance in CCAOM CNT Manual 7th ed., exact page recorded in gaps)",
+      "cond.measles (added CDC/ACIP MMWR 2013 PMID 23760231 for ~97% 2-dose MMR effectiveness and 72-hr MMR / 6-day IG PEP)",
+      "supp.saw_palmetto (removed mislinked MedlinePlus 970 Wild Yam; cited NCCIH, Cochrane 2023 PMID 37345871, RCT PMID 39042923, bleeding review PMID 36304597, hematoma case PMID 37426613)",
+      "supp.same (removed 404 MedlinePlus 786; cited live NCCIH SAMe In Depth URL for serotonin/bipolar/levodopa/Pneumocystis; kept Cochrane PMID 27727432 strictly for efficacy/dosing)",
+      "supp.l_glutamine (replaced bibliometric PMID 43090421 and neutral PMID 42875940 with NEJM REDOXS RCT PMID 23594003 and FDA DailyMed Endari SPL d5a783f4-12ef-4326-8faa-40018e45ba3b)",
+      "supp.choline (aligned strictly to NIH ODS: no known clinically relevant drug interactions; removed unsupported antihypertensive/cholinergic/methotrexate claims)",
+      "supp.potassium (added PMID 25047526 and PMID 34292479 for NSAIDs and calcineurin-inhibitor hyperkalemia alongside NIH ODS)",
+      "supp.vitamin_c (added PMID 23592361 for warfarin resistance case reports and PMID 25127026 / PMID 25162951 for high-dose IV POC glucometer interference alongside NIH ODS)",
+      "supp.five_htp (aligned dose to MedlinePlus 794 150-800 mg/day / up to 400 mg/day up to 1 yr; tempered EMS certainty per MedlinePlus; aligned carbidopa EN/ZH symmetrically)",
+      "supp.guarana (added ACOG Committee Opinion No. 462 PMID 20664420 for <200 mg/day pregnancy limit alongside MedlinePlus 935 >300 mg/day; removed unsourced 2-6% and thyroid claims)",
+      "supp.yohimbine (added Cohen et al. 2016 PMID 26391406 exact 23%-147% mislabeling; aligned safety/interactions strictly to NCCIH + PMID 26391406, removing unsourced thyroid/clonidine/renal-hepatic claims)",
+      "supp.valerian (cited both NCCIH verbatim 300-600 mg/day up to 6 weeks and systematic review PMID 33086877; removed unlinked NIH ODS parenthetical)",
+      "supp.l_lysine (added gallbladder disease and cardiovascular disease theoretical risk caution verbatim from PMID 30881246)",
+      "ex.ue18 (removed trailing semicolon touching https://www.americandragon.com/Points/Jianneiling.html in field_sources.indications; verified engine fix on origin/main 3c1bb49c)"
+    ],
+    "gaps": [
+      "cond.implanted_devices: Exact page number in CCAOM Clean Needle Technique Manual (7th ed.) for pacemaker/ICD electroacupuncture avoidance could not be verified from local repo files; left unnumbered pending physical manual lookup.",
+      "ex.ue18: Layer-by-layer anatomical depths and Deadman textbook verification remain pending (local Bastyr AP Point Book does not include Jianqian)."
+    ]
   }
 }
