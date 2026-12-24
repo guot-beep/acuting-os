@@ -972,6 +972,9 @@ jobs:
         run: node scripts/validate-study-cee.js
       - name: school course topics panel (17 topics, gaps shown, filters)
         run: node scripts/validate-school-study-ui.js
+      # 症狀樹(C11 T4):每一層都是卡片上真有的直接關聯、沒選證型不給治療知識、未解析引用 ≤ 5。
+      - name: knowledge explorer and symptom path (direct links only, unresolved references capped)
+        run: node scripts/validate-knowledge-explorer.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: ids, field names and file paths are turned into card names before they reach the reader

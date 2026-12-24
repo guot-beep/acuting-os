@@ -21,6 +21,7 @@
     shoulder: ["肩", "Shoulder"], elbow: ["肘", "Elbow"], wrist_hand: ["手腕與手", "Wrist & hand"],
     hip_sacroiliac: ["髖與薦髂", "Hip & sacroiliac"]
   };
+  globalThis.AcuTingStudyHub = { regions }; // 部位名稱只有這一份,症狀樹也用
   let exams, pool, round, outline;
   let node = "ACPL Appendix A", filter = "";
   let view = "overview", query = "", fromSchool = false, cee = null;

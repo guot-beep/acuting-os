@@ -10184,3 +10184,30 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
   .cee-regions { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .cee-detail { padding-inline:.25rem; }
 }
+
+/* 症狀樹(js/knowledge-explorer.js) */
+.kv-section .section-heading .k-toolbar.kv-off { display:none; }
+.kv-starts { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-bottom:.6rem; }
+.kv-starts > span { color:var(--muted); font-size:.85rem; }
+.kv-starts button, .kv-walk button, .kv-list button { min-height:44px; }
+.kv-solo .kv-page { grid-column:1 / -1; max-width:92ch; }
+.kv-walk { margin:1rem 0; }
+.kv-walk h4, .kv-walk h5 { margin:.4rem 0; }
+.kv-layout .kv-layer { display:block; width:100%; margin:0; padding:.6rem .7rem; border:0; border-top:1px solid var(--line-strong); border-radius:0; background:transparent; text-align:start; font-weight:600; }
+.kv-layout .kv-layer[aria-expanded="true"] { background:var(--kv-wash); color:var(--kv-ink); border-radius:.6rem; }
+.kv-layout .kv-layer-alert { color:#a3271c; }
+.kv-layer-body { padding:.6rem .4rem 1rem .9rem; border-inline-start:3px solid var(--line-strong); margin:.3rem 0 .6rem; }
+.kv-step { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem .5rem; align-items:center; padding:.45rem 0; border-bottom:1px solid var(--line); }
+.kv-step.kv-text { display:block; line-height:1.65; }
+.kv-step small { grid-column:1 / -1; color:#456372; font-size:.8rem; }
+.kv-step > :is(button,a):first-child { text-align:start; justify-self:start; }
+.kv-step a { display:inline-flex; align-items:center; min-height:44px; }
+.kv-text b { display:block; margin-top:.4rem; }
+.kv-text span[lang=en] { display:block; color:var(--muted); }
+.kv-warn { border-inline-start:4px solid #b7791f; padding-inline-start:.7rem; }
+.kv-trailline { color:var(--muted); font-size:.88rem; }
+.kv-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr)); gap:.35rem; padding:.6rem 0; }
+.kv-list button { text-align:start; overflow-wrap:anywhere; }
+.kv-find { display:grid; gap:.3rem; margin-bottom:.7rem; }
+.kv-find input { min-height:44px; }
+@media (max-width:560px) { .kv-step:not(.kv-text) { grid-template-columns:minmax(0,1fr); } .kv-step .kv-next { justify-self:start; } }
