@@ -1,3 +1,21 @@
+## 2026-12-23 — Inventory usage and alerts
+
+```json
+{"branch":"codex/inventory-date-and-alerts","main_base":"fb32753b","handoff":"docs/AI_TEAM_HANDOFF.md#藥櫃補登與提醒codex","inventory_tests":172,"storage_guards":12,"production_data_writes":0}
+```
+
+## 2026-12-22 — Inventory safeguards
+
+```json
+{"branch":"codex/inventory-six-guards","main_base":"0cd2cb32","handoff":"docs/AI_TEAM_HANDOFF.md#藥櫃六項防錯codex","inventory_tests":151,"storage_guards":12,"production_data_writes":0}
+```
+
+## 2026-12-22 — Inventory usage
+
+```json
+{"branch":"codex/inventory-usage-release","main_base":"e0379699","handoff":"docs/AI_TEAM_HANDOFF.md#2026-12-22-藥櫃搜尋與補登用量codex","production_data_writes":0}
+```
+
 ## 2026-12-15 — Pharmacology cards and self-test
 
 ```json

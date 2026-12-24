@@ -92,14 +92,49 @@
   const lotRemaining = (data, lotId) => round2(data.txns.filter((x) => x.lotId === lotId).reduce((s, x) => s + x.grams, 0));
   const costPerGram = (lot) => (lot.gramsInit > 0 ? lot.price / lot.gramsInit : 0);
   const lotsOf = (data, pid) => data.lots.filter((l) => l.productId === pid).map((l) => Object.assign({}, l, { remaining: lotRemaining(data, l.id) }));
-  // FEFO:已開封的先用完,再用效期最早的。給了 asOf(今天)時,**已過期的批次排到最後** ——
-  // 原本過期批的效期最早,反而排第一,畫面會標「下一瓶用這批」、開方也先從它扣。
   const isExpired = (lot, asOf) => !!asOf && !!lot.expiry && lot.expiry < asOf;
-  const fefo = (lots, asOf) => lots.filter((l) => l.remaining > 0.001)
-    .sort((a, b) => (isExpired(a, asOf) ? 1 : 0) - (isExpired(b, asOf) ? 1 : 0)
-      || (b.openedDate ? 1 : 0) - (a.openedDate ? 1 : 0) || str(a.expiry).localeCompare(str(b.expiry)));
-  // 還沒過期、可以拿來用的量
-  const usableG = (data, pid, asOf) => lotsOf(data, pid).filter((l) => l.remaining > 0.001 && !isExpired(l, asOf)).reduce((s, l) => s + l.remaining, 0);
+  const purchased = (lot, date) => isISODate(lot.purchaseDate) && lot.purchaseDate <= date;
+  const opened = (lot, date) => !!lot.openedDate && (!date || lot.openedDate <= date);
+  const fefo = (lots, date) => lots.filter(l => l.remaining > 0.001 &&
+    (!date || (purchased(l, date) && isISODate(l.expiry) && !isExpired(l, date))))
+    .sort((a, b) => Number(opened(b, date)) - Number(opened(a, date)) || str(a.expiry).localeCompare(str(b.expiry)));
+
+  // A backdated debit must leave every subsequent day's balance nonnegative.
+  // Walk later days backwards so a later adjustment or return cannot fund an earlier debit.
+  function debitRoom(data, lot, date) {
+    const later = new Map();
+    for (const x of data.txns) {
+      if (x.lotId !== lot.id || x.date <= date) continue;
+      later.set(x.date, (later.get(x.date) || 0) + x.grams);
+    }
+    let balance = lot.remaining, room = balance;
+    for (const day of [...later.keys()].sort().reverse()) {
+      balance = round2(balance - later.get(day));
+      room = Math.min(room, balance);
+    }
+    return Math.max(0, room);
+  }
+  function usagePlan(data, pid, date, grams, lots = lotsOf(data, pid)) {
+    needDate(date, "日期");
+    const eligible = fefo(lots, date);
+    const takes = [];
+    let available = 0, needed = round2(num(grams)), next = null;
+    for (const lot of eligible) {
+      const room = debitRoom(data, lot, date);
+      if (room <= 0) continue;
+      if (!next) next = lot;
+      available += room;
+      if (needed <= 0) continue;
+      const take = Math.min(needed, room);
+      takes.push({ lot, grams: take });
+      needed = round2(needed - take);
+    }
+    const expired = round2(lots.filter(l => l.remaining > 0 && purchased(l, date) && isExpired(l, date))
+      .reduce((sum, l) => sum + l.remaining, 0));
+    const held = round2(lots.reduce((sum, l) => sum + Math.max(0, l.remaining), 0) - available - expired);
+    return { available: round2(available), expired, held, next, short: needed > 0, takes: needed > 0 ? [] : takes };
+  }
+  const usableG = (data, pid, asOf) => usagePlan(data, pid, asOf || isoOf(new Date())).available;
   function shelfMonths(data, p) {
     if (p.openedShelfMonths !== "" && p.openedShelfMonths > 0) return p.openedShelfMonths;
     return num((data.settings.shelfByForm || {})[p.form]) || 12;
@@ -129,21 +164,23 @@
     const window = firstUse ? Math.min(90, Math.max(30, daysBetween(firstUse, t) + 1)) : 90;
     const adu = usageG(data, p.id, window, t) / window;
     const reorderAuto = Math.ceil(adu * (num(S.leadDays) + num(S.safetyDays)));
-    const reorder = p.reorderG !== "" ? num(p.reorderG) : reorderAuto;
+    const manual = p.reorderG != null && p.reorderG !== "";
+    const reorder = manual ? num(p.reorderG) : reorderAuto;
     const expired = live.filter((l) => l.expiry && l.expiry < t);
     // 最快到期的排最前面(畫面的「N 天到期」拿第一筆;原本照入庫順序,會顯示 81 天而漏掉 9 天那批)
     const expiring = live.filter((l) => l.expiry && l.expiry >= t && daysBetween(t, l.expiry) <= num(S.expiryWarnDays))
       .sort((a, b) => str(a.expiry).localeCompare(str(b.expiry)));
-    const usable = round1(live.filter((l) => !isExpired(l, t)).reduce((s, l) => s + l.remaining, 0));
+    const plan = usagePlan(data, p.id, t, 0, live);
+    const usable = plan.available;
     const dos = adu > 0 ? usable / adu : Infinity;
     const openedLong = live.filter((l) => l.openedDate && addMonths(l.openedDate, shelfMonths(data, p)) < t);
     const frequentLow = !!p.frequent && usable < num(S.frequentMinG === undefined ? 20 : S.frequentMinG);
-    const low = frequentLow || (adu > 0 && usable <= reorder) || (usable <= 0.001 && !!lastUse);
+    const low = frequentLow || ((manual || adu > 0) && usable <= reorder) || (usable <= 0.001 && !!lastUse);
     // 久未使用:從最後一次用量算;從沒用過的,從現存最早那批的購買日算(剛入庫的不算久未使用)
     const idleSince = lastUse || live.map((l) => l.purchaseDate).filter(Boolean).sort()[0] || "";
     const slow = stock > 0 && !!idleSince && daysBetween(idleSince, t) > num(S.slowDays);
     const value = live.reduce((s, l) => s + l.remaining * costPerGram(l), 0);
-    return { lots, live, stock, usable, adu, reorder, reorderAuto, dos, lastUse, expired, expiring, openedLong, frequentLow, low, slow, value, next: fefo(lots, t)[0] || null };
+    return { lots, live, stock, usable, adu, reorder, reorderAuto, dos, lastUse, expired, expiring, openedLong, frequentLow, low, slow, value, manual, next: plan.next, expiredG: plan.expired, heldG: plan.held };
   }
 
   // ── 寫入(都回傳新的 data,不改原物件)──
@@ -162,23 +199,18 @@
     d.txns.push({ id: newId("txn"), date: l.purchaseDate, type: "receive", productId: l.productId, lotId: l.id, grams: l.gramsInit, purpose: "", note: "", rxId: "" });
     return { data: d, lot: l };
   }
-  // 用量:依 FEFO 從一批或多批扣(沒過期的先扣,過期的排最後)。庫存不夠就整筆拒絕(不扣半套)。
+  // 預覽、記用量與開方共用同一批次計畫。可扣量不足時，整筆不寫。
   function use(data, pid, grams, date, purpose, note, newId, rxId) {
     const g = round2(num(grams));
     if (!(g > 0)) throw new Error("克數要大於 0");
     needDate(date, "日期");
-    const order = fefo(lotsOf(data, pid), date);
-    const avail = order.reduce((s, l) => s + l.remaining, 0);
-    if (avail + 1e-9 < g) throw new Error(`庫存只剩 ${round1(avail)} g,不夠扣 ${g} g`);
+    const plan = usagePlan(data, pid, date, g);
+    if (plan.short) throw new Error(`${date} 可扣庫存只剩 ${plan.available} g，不足 ${g} g。未扣庫存，請核對購買日、效期與異動紀錄。`);
     const d = clone(data);
-    let need = g;
-    for (const l of order) {
-      if (need <= 1e-9) break;
-      const take = Math.min(need, l.remaining);
+    for (const { lot: l, grams: take } of plan.takes) {
       const real = d.lots.find((x) => x.id === l.id);
       if (!real.openedDate) real.openedDate = date;
       d.txns.push({ id: newId("txn"), date, type: "use", productId: pid, lotId: l.id, grams: -round2(take), purpose: str(purpose), note: str(note), rxId: str(rxId) });
-      need -= take;
     }
     return d;
   }
@@ -205,12 +237,11 @@
     const need = new Map();
     items.forEach((l) => need.set(l.productId, (need.get(l.productId) || 0) + l.gpd * l.days));
     for (const [pid, g] of need) {
-      const avail = fefo(lotsOf(data, pid)).reduce((s, l) => s + l.remaining, 0);
-      const p = data.products.find((x) => x.id === pid);
-      if (avail + 1e-9 < g) throw new Error(`${p ? p.nameZh : "?"} 庫存只剩 ${round1(avail)} g,這張方要 ${round1(g)} g`);
-      // 給病人的藥不從過期批次出:沒過期的不夠就整張方拒絕,由她決定(報廢、或效期填錯就去改)。
-      const good = usableG(data, pid, str(rx.date));
-      if (good + 1e-9 < g) throw new Error(`${p ? p.nameZh : "?"} 沒過期的只剩 ${round1(good)} g,這張方要 ${round1(g)} g —— 其餘 ${round1(avail - good)} g 是已過期的批次,不開給病人。過期的請報廢;效期填錯的話到該批「修改這批資訊」。`);
+      const plan = usagePlan(data, pid, rx.date, g);
+      if (!plan.short) continue;
+      const name = data.products.find(x => x.id === pid)?.nameZh || "?";
+      const expired = plan.expired ? `另有 ${plan.expired} g 是已過期的批次,不開給病人。` : "";
+      throw new Error(`${name} 可扣庫存只剩 ${plan.available} g，這張方要 ${round2(g)} g。${expired}請核對購買日、效期與異動紀錄。`);
     }
     const r = { id: newId("rx"), date: str(rx.date), patientCode: str(rx.patientCode), sexAge: str(rx.sexAge), caseId: str(rx.caseId),
       condition: str(rx.condition), category: str(rx.category), pattern: str(rx.pattern), note: str(rx.note), items };
@@ -322,7 +353,31 @@
     for (const [k, words] of Object.entries(table)) if (words.some((w) => t.includes(w.toLowerCase()))) return k;
     return fallback;
   }
-  function parseBulk(text, existing) {
+  // Keep the same matching rules for the preview, rows within this paste, and the final ledger.
+  const fieldKey = v => str(v).trim().normalize("NFKC").toUpperCase();
+  function bulkTarget(products, row) {
+    const p = row.product;
+    const named = products.filter(x => fieldKey(x.nameZh) === fieldKey(p.nameZh) && fieldKey(x.brand) === fieldKey(p.brand));
+    if (!named.length) return {};
+    if (!row.formGiven && named.some(x => x.form !== p.form)) return { error: "同名品項有不同劑型，請填劑型" };
+    const forms = named.filter(x => x.form === p.form && (!row.kindGiven || x.kind === p.kind));
+    const matches = forms.filter(x => fieldKey(x.code) === fieldKey(p.code));
+    if (matches.length > 1 || (!matches.length && forms.some(x => !fieldKey(x.code) || !fieldKey(p.code))) || (!fieldKey(p.code) && forms.length > 1)) {
+      return { error: "無法唯一配對，請核對種類、劑型及品牌編號" };
+    }
+    if (!matches.length) return { warning: "規格不同，另建品項" };
+    if (matches[0].archived) return { error: "相符品項已封存，請先核對" };
+    return { product: matches[0] };
+  }
+  function duplicateLot(lots, lot) {
+    const no = fieldKey(lot.lotNo);
+    return lots.some(x => x.productId === lot.productId && (no
+      ? fieldKey(x.lotNo) === no
+      : !fieldKey(x.lotNo) && x.expiry === lot.expiry && x.gramsInit === lot.gramsInit && x.price === lot.price));
+  }
+  const bulkLot = (lot, productId, today) => ({ productId, gramsInit: lot.boughtG, price: lot.price,
+    expiry: lot.expiry, purchaseDate: lot.purchaseDate || today, place: lot.place, lotNo: lot.lotNo });
+  function parseBulk(text, existing, existingLots = []) {
     const lines = str(text).split(/\r?\n/).filter((l) => l.trim() && !l.trimStart().startsWith("#"));
     if (!lines.length) return { rows: [], usedHeader: false };
     const split = (l) => (l.includes("\t") ? l.split("\t") : l.split(/\s*[,，]\s*/)).map((c) => c.trim());
@@ -332,15 +387,17 @@
     const usedHeader = "nameZh" in colOf;
     const order = usedHeader ? colOf : Object.fromEntries(BULK_DEFAULT_ORDER.map((k, i) => [k, i]));
     const body = usedHeader ? lines.slice(1) : lines;
-    const products = arr(existing);
+    const products = arr(existing).slice(), lots = arr(existingLots).slice();
     const rows = body.map((line, n) => {
       const c = split(line);
       const get = (k) => (k in order ? str(c[order[k]]).trim() : "");
       const errors = [], warnings = [];
       const nameZh = get("nameZh");
       if (!nameZh) errors.push("沒有品名");
-      const form = wordMatch(FORM_WORDS, get("form"), "granule");
+      const form = wordMatch(FORM_WORDS, get("form"), get("form") ? "" : "granule");
+      if (!form) errors.push("無法辨識劑型，請核對");
       const kindRaw = get("kind");
+      if (kindRaw && !/方劑|formula|單味|single/i.test(kindRaw)) errors.push("無法辨識種類，請核對");
       // 沒寫種類:名字結尾是 湯/散/丸/飲/丹/膏/方 → 方劑,否則單味藥(預覽會顯示,可回頭在試算表改)
       const kind = /方劑|formula/i.test(kindRaw) ? "formula" : /單味|single/i.test(kindRaw) ? "single" : (/[湯散丸飲丹膏方]$/.test(nameZh) ? "formula" : "single");
       // 現有克數允許「包數 × 每包克數」。不把運算符、負號或未知單位直接刪掉。
@@ -379,25 +436,47 @@
       const purchaseRaw = get("purchaseDate");
       if (purchaseRaw && !bulkDate(purchaseRaw)) errors.push(`看不懂購買日「${purchaseRaw}」`);
       const brand = get("brand");
-      const dup = products.find((p) => p.nameZh === nameZh && str(p.brand) === brand);
-      if (dup) warnings.push("藥櫃已有同名同品牌 —— 會入到那個品項,不另建");
       const sourceText = get("source");
-      return { line: n + 1 + (usedHeader ? 1 : 0), errors, warnings, existingProductId: dup ? dup.id : "",
+      const row = { line: n + 1 + (usedHeader ? 1 : 0), errors, warnings, existingProductId: "",
+        kindGiven: !!kindRaw, formGiven: !!get("form"), duplicate: false,
         product: { nameZh, nameEn: get("nameEn"), kind, form, brand, code: get("code"), ratio: form === "raw" || form === "honeypill" ? "" : "5:1", packageG,
           source: wordMatch(SOURCE_WORDS, sourceText, sourceText ? "other" : "other"), madeIn: get("madeIn"), origin: get("origin"),
           organic: truthy(get("organic")), frequent: truthy(get("frequent")), reorderG: "", openedShelfMonths: "", knowledgeId: "", archived: false },
         lot: stockG > 0 ? { boughtG: packs > 0 ? Math.max(totalG, stockG) : stockG, stockG, price, expiry, purchaseDate: bulkDate(purchaseRaw),
           place: get("place") || (wordMatch(SOURCE_WORDS, sourceText, "") ? "" : sourceText), lotNo: get("lotNo") } : null };
+      if (errors.length) return row;
+      const target = bulkTarget(products, row);
+      if (target.error) { errors.push(target.error); return row; }
+      if (target.warning) warnings.push(target.warning);
+      let match = target.product;
+      if (match) {
+        row.product.kind = match.kind;
+        row.existingProductId = match.previewLine ? "" : match.id;
+        warnings.push(match.previewLine ? "同第 " + match.previewLine + " 列品項" : "加入既有品項");
+      } else {
+        match = { ...row.product, id: Symbol(), previewLine: row.line };
+        products.push(match);
+      }
+      if (row.lot) {
+        const lot = bulkLot(row.lot, match.id, "");
+        row.duplicate = duplicateLot(lots, lot);
+        if (!row.duplicate) lots.push(lot);
+      }
+      return row;
     });
     return { rows, usedHeader };
   }
   // 只套用沒有錯誤的列;買的量 > 現有量時,先入「買的量」再記一筆「建檔時已用掉」,每克成本才對。
-  function applyBulk(data, rows, newId, today, knowledgeIdOf) {
+  function applyBulk(data, rows, newId, today, knowledgeIdOf, confirmed = new Set()) {
     let d = clone(data);
-    let products = 0, lots = 0;
+    let products = 0, lots = 0, skipped = 0;
     for (const r of rows) {
       if (r.errors.length) continue;
-      let pid = r.existingProductId || (d.products.find((p) => p.nameZh === r.product.nameZh && str(p.brand) === r.product.brand) || {}).id;
+      const target = bulkTarget(d.products, r);
+      if (target.error || (r.existingProductId && r.existingProductId !== target.product?.id)) {
+        throw new Error(target.error || "品項已變更，請重新預覽");
+      }
+      let pid = target.product?.id;
       if (!pid) {
         pid = newId("prod");
         const p = Object.assign({ id: pid }, r.product);
@@ -406,8 +485,12 @@
         products++;
       }
       if (r.lot) {
-        const res = receiveLot(d, { productId: pid, gramsInit: r.lot.boughtG, price: r.lot.price, expiry: r.lot.expiry,
-          purchaseDate: r.lot.purchaseDate || today, place: r.lot.place, lotNo: r.lot.lotNo }, newId);
+        const lot = bulkLot(r.lot, pid, today);
+        if (duplicateLot(d.lots, lot) && !(r.duplicate && confirmed.has(r.line))) {
+          skipped++;
+          continue;
+        }
+        const res = receiveLot(d, lot, newId);
         d = res.data;
         if (r.lot.boughtG > r.lot.stockG) {
           d.txns.push({ id: newId("txn"), date: today, type: "adjust", productId: pid, lotId: res.lot.id, grams: -round2(r.lot.boughtG - r.lot.stockG), purpose: "", note: "建檔時已用掉", rxId: "" });
@@ -416,7 +499,7 @@
         lots++;
       }
     }
-    return { data: d, products, lots };
+    return { data: d, products, lots, skipped };
   }
 
   // ── 報表 ──
@@ -447,18 +530,21 @@
     }));
     return [...agg.values()].map((a) => Object.assign(a, { avgGpd: a.gpdSum / a.times })).sort((a, b) => b.times - a.times || b.totalG - a.totalG);
   }
-  // 採購清單:低於補貨點 / 有過期 / 快過期而且扣掉快過期的就不夠的;補到目標天數,換算整包裝
+  // 效期提醒與補貨分開。缺少用量依據時只列缺口，不指定採購包數。
   function shoppingList(data, today) {
     const t = today || isoOf(new Date());
-    return data.products.filter((p) => !p.archived).map((p) => ({ p, s: stats(data, p, t) }))
-      .filter(({ s }) => s.low || s.expired.length || (s.expiring.length && s.stock - s.expiring.reduce((a, l) => a + l.remaining, 0) <= s.reorder))
+    return data.products.filter(p => !p.archived).map(p => ({ p, s: stats(data, p, t) }))
+      .filter(({ s }) => s.low)
       .map(({ p, s }) => {
-        const usable = s.live.filter((l) => !l.expiry || l.expiry >= t).reduce((a, l) => a + l.remaining, 0);
-        const needG = Math.max(0, s.adu * num(data.settings.targetDays) - usable);
-        const packs = Math.max(1, Math.ceil(needG / (p.packageG || 100)));
-        const lastLot = [...s.lots].sort((a, b) => str(b.purchaseDate).localeCompare(str(a.purchaseDate)))[0];
-        const why = s.expired.length ? "有過期批次要換掉" : s.frequentLow ? `常用藥剩 ${s.usable} g` : s.low ? `剩 ${s.usable} g,約 ${Number.isFinite(s.dos) ? Math.floor(s.dos) : 0} 天用完` : "現有的批次快過期";
-        return { p, s, packs, estUSD: lastLot ? costPerGram(lastLot) * packs * p.packageG : null, why, lastPlace: lastLot ? lastLot.place : "" };
+        const threshold = Math.max(s.reorder, s.frequentLow ? num(data.settings.frequentMinG) : 0);
+        const gap = Math.max(0, round2(threshold - s.usable));
+        const needG = round2(s.adu * num(data.settings.targetDays) - s.usable);
+        const packs = needG > 0 ? Math.ceil(needG / (p.packageG || 100)) : null;
+        const lastLot = [...s.lots].filter(l => purchased(l, t)).sort((a, b) => b.purchaseDate.localeCompare(a.purchaseDate))[0];
+        const reason = s.frequentLow ? "常用藥" : s.manual ? "手動補貨點" : "補貨提醒";
+        const why = `${reason} · 可用 ${s.usable} g` + (gap ? ` · 距門檻差 ${gap} g` : "") +
+          (!packs ? (s.adu ? " · 已達目標天數" : " · 用量不足以估算包數") : "");
+        return { p, s, packs, gap, estUSD: packs && lastLot ? costPerGram(lastLot) * packs * p.packageG : null, why, lastPlace: lastLot ? lastLot.place : "" };
       });
   }
   // Email 提醒內容:★ 常用而且低於門檻的。沒有就回 null(不寄)。
@@ -469,7 +555,7 @@
     if (!hits.length) return null;
     return {
       subject: `AcuTing 藥櫃:${hits.length} 個常用藥低於 ${min} g`,
-      lines: hits.map((x) => `${x.p.nameZh}(${x.p.brand || "未填品牌"})可用的剩 ${x.s.usable} g${x.s.stock > x.s.usable ? `(另有 ${round1(x.s.stock - x.s.usable)} g 已過期)` : ""} —— 常在${SOURCES[x.p.source]}買`),
+      lines: hits.map((x) => `${x.p.nameZh}(${x.p.brand || "未填品牌"})可用的剩 ${x.s.usable} g${x.s.expiredG ? `(另有 ${x.s.expiredG} g 已過期)` : ""}${x.s.heldG ? `(另有 ${x.s.heldG} g 待核對)` : ""} —— 常在${SOURCES[x.p.source]}買`),
       productIds: hits.map((x) => x.p.id),
     };
   }
@@ -525,8 +611,8 @@
     STORAGE_KEY, SCHEMA, SOURCES, KINDS, FORMS, MADE_IN, BRANDS, PURPOSES, DEFAULT_SETTINGS,
     emptyData, normalize, isoOf, addDays, addMonths, daysBetween,
     lotRemaining, costPerGram, lotsOf, fefo, isExpired, usableG, isISODate, shelfMonths, usageTxns, usageG, stats,
-    receiveLot, use, adjust, prescribe, rxTotal, rxCost, groupRx, conditionSummary, shoppingList, frequentLowEmail,
-    editProduct, editLot, voidRx, parseBulk, applyBulk, bulkDate, matchKnowledgeId,
+    receiveLot, usagePlan, use, adjust, prescribe, rxTotal, rxCost, groupRx, conditionSummary, shoppingList, frequentLowEmail,
+    editProduct, editLot, voidRx, duplicateLot, parseBulk, applyBulk, bulkDate, matchKnowledgeId,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingHerbInventory = api;
