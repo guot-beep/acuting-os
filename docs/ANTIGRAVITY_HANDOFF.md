@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-23 第四輪,對照 main `8396f9d1`,39 包,**退件 172 條**(Claude 轉好 164 條、14 條已被取代))。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-23 第六輪,對照 main `b7f6ba4b`,39 包,**退件 75 條**,待核准 3473 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -28,27 +28,27 @@
 | `package12_batch5` | `antigravity/p12-pharmacology-batch5-20261216` @ `def127bb` | 併入 `package12_atomic` | on_hold |
 | `package12_batch6` | `antigravity/p12-pharmacology-batch6-20261216` @ `6790070f` | 併入 `package12_atomic` | on_hold |
 | `package12_taxonomy_reconciliation` | `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | 併入 `package12_atomic` | on_hold |
-| `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `78c94ad9` | 待核准 250 · **退件 76**(Ting 0 · SOL/安全 57) | not_ready |
-| `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `3791f534` | 待核准 197 · **退件 32**(Ting 25 · SOL/安全 58) | not_ready |
-| `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `65b3181d` | 待核准 198 · **退件 26**(Ting 11 · SOL/安全 68) | not_ready |
-| `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `c52795b4` | 待核准 679(Ting 0 · SOL/安全 231) | not_ready |
-| `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `97df52b7` | 待核准 299 · **退件 16**(Ting 40 · SOL/安全 34) | not_ready |
+| `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `a9dfc8b4` | 待核准 326(Ting 0 · SOL/安全 95) · **修正稿在 main** | not_ready |
+| `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `e852ec0e` | 待核准 229(Ting 27 · SOL/安全 58) · **修正稿在 main** | not_ready |
+| `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `07de4f5f` | 待核准 224(Ting 11 · SOL/安全 68) · **修正稿在 main** | not_ready |
+| `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `15b7bb7d` | 待核准 671(Ting 0 · SOL/安全 229) · **修正稿在 main** | not_ready |
+| `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `dc857c13` | 待核准 299(Ting 38 · SOL/安全 34) · **修正稿在 main** | not_ready |
 | `package15_16` | `antigravity/p15-16-herbs-formulas-batch1-20261216` @ `64b19fdb` | 研究文件 | not_ready |
-| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | 待核准 110 · 已取代 5(Ting 58 · SOL/安全 85) | not_ready |
-| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | 待核准 132 · 已取代 1(Ting 62 · SOL/安全 102) | not_ready |
-| `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | 待核准 110(Ting 57 · SOL/安全 80) | not_ready |
-| `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | 待核准 130(Ting 96 · SOL/安全 81) | not_ready |
+| `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `f95fe8b9` | **退件 21** · 待核准 89 · 已取代 5(Ting 43 · SOL/安全 64) · **修正稿在 main** | not_ready |
+| `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `f2d0e5a4` | **退件 26** · 待核准 106 · 已取代 1(Ting 48 · SOL/安全 76) · **修正稿在 main** | not_ready |
+| `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `5ecfaa3d` | **退件 11** · 待核准 99(Ting 48 · SOL/安全 69) · **修正稿在 main** | not_ready |
+| `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | **退件 13** · 待核准 117(Ting 85 · SOL/安全 68) · **修正稿在 main** | not_ready |
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
-| `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `ad107002` | 退件 14 · 待核准 121(Ting 119 · SOL/安全 38) | not_ready |
-| `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `91dd0d69` | 退件 5 · 待核准 146(Ting 108 · SOL/安全 32) | not_ready |
+| `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `9c276786` | 待核准 135(Ting 133 · SOL/安全 50) · **修正稿在 main** | not_ready |
+| `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `4c02c204` | 待核准 307(Ting 0 · SOL/安全 162) | not_ready |
 | `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | 待核准 95(Ting 0 · SOL/安全 95) | not_ready |
-| `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) | not_ready |
-| `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `32ca58e5` | 待核准 121(Ting 61 · SOL/安全 114) | not_ready |
-| `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `41a64615` | 退件 1 · 待核准 88(Ting 63 · SOL/安全 28) | not_ready |
-| `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `d63d1b6d` | 退件 2 · 待核准 91(Ting 66 · SOL/安全 29) | not_ready |
-| `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `e4372533` | 待核准 94(Ting 68 · SOL/安全 28) | not_ready |
-| `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `f4df9b44` | 待核准 98(Ting 72 · SOL/安全 28) | not_ready |
+| `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) · **修正稿在 main** | not_ready |
+| `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `32ca58e5` | **退件 4** · 待核准 117(Ting 64 · SOL/安全 112) · **修正稿在 main** | not_ready |
+| `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `9a7f2540` | 待核准 89(Ting 64 · SOL/安全 28) · **修正稿在 main** | not_ready |
+| `package18_batch4` | `antigravity/p18-symptom-differential-chains-batch4-20261221` @ `6a399a0b` | 待核准 93(Ting 68 · SOL/安全 30) · **修正稿在 main** | not_ready |
+| `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
+| `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
 | `package20_board_gap_cards` | `antigravity/p20-board-gap-cards-20261223`(尚未建立) | 尚未交件 | **已派工 2026-12-23**(見下方 Package 20) |
 
@@ -197,6 +197,44 @@ Ting 原話:「授權並併進 main」。她回答的問題是:解除 P08「研�
 
 **現有草稿要改的**(用本機 Rev2 產生檔實測,0/15 符合):禁忌 28/28 條只有英文;就醫條件 15/15 個模組只有英文;
 action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷和穴位按壓寫在一起;8 個指引來源只有自訂代號,要換成可查的 PMID、DOI 或網址。
+
+### 🔁 退件第六輪(2026-12-23,Claude 對齊 P17 六批)
+
+12/23 上線的灸法說明改了注意事項欄,P17 有 16 穴 37 條照改之前寫的稿子會把它蓋掉。Claude 已對齊,六份修正稿在 `data/staging/queue_lift_20261223/p17_*.patch.json`。**接著改請從那六份開始。**
+
+| 包 | 要改什麼 |
+|---|---|
+| `package17` / `_batch2` / `_batch3` / `_batch4` | 71 穴的 `cautions_en` 用樣板句頂替中文安全句(「follow CCAHM CNT…」「Clinical safety alignment (n)…」「…listed on the canonical Chinese card」「Follow individualized … precautions」)。有些內容英文別行已經講到(GB21、LI4、SP6、CV1 的孕婦禁針就在英文第一行),有些整欄英文都找不到:抽查 26 穴,11 穴有缺,例如 BL15「胸痛、心律不整或自傷風險需立即醫療處理」、ST25「急性腹痛需先排除外科急症」、GV15「傳統禁灸」、ST2「不宜灸」、KI24「心肺症狀先轉醫療評估」;另 6 穴是 CV6、CV12、KI3、LI4(可瀉不可補)、PC6(孕婦輕刺激)、SI16。**每一行中文都要有自己的英文**,第 4 批的樣板句放在最後一行,前面幾行也因此錯位。逐穴:GB21、ST12、LU2、BL13、BL15、BL17、CV22、GV15、GV16、GB20、ST9、SI17、BL1、ST1、GB1、CV12、LR13、LR14、SP21、LI4、SP6、BL12、BL14、BL16、BL18、BL19、BL20、BL21、BL22、BL41、BL42、BL44、BL46、CV1、CV3、CV4、CV6、CV14、KI11、KI21、KI24、KI27、ST18、ST25、ST30、GB24、GB25、ST2、ST5、ST10、ST11、LI17、LI18、SI16、HT1、PC6、HT7、KI3、LU5、PC3、PC7、HT3、HT8、SI8、LI11、SP12、ST35、ST36、LR12、BL60、BL67 |
+| `package17_batch3` | BL40 英文刺深 1.0–1.5 寸比中文 0.5–1 寸深,英文針法用 `correct` 一起交(12/22 退過,還沒改)。CV16 要等 `needling_direction_20261222` 先入庫 |
+| `package17_batch6` | EX-LE8 退 4 條:解剖與英文注意事項夾改稿說明(「非外側腓總神經」「replaces anatomically erroneous legacy reference…」);新警告寫嚴禁深刺,卡上針法仍是直刺 0.5–1.0 寸,針法要一起改 |
+
+**以後照做:**
+1. 一行只講一件事。灸法跟禁針寫在同一行,畫面會把整行搬到艾灸段,禁針的警告就不在安全提醒裡(LU8,已拆行)。
+2. 交件前併最新 main 再跑 `check`;注意事項欄用 `deepen`,正式卡原有的每一行都要原樣留著。
+
+### 🔁 退件第五輪(2026-12-23 傍晚,Claude 審 11 包重交稿)
+
+上一輪的退件大多真的改好了。但重交時長出新的錯,新引擎擋下 250 條;能直接修的 Claude 都修好了,放在 `data/staging/queue_lift_20261223/`(10 份)。
+**接著改請從那 10 份開始**(`package18_symptoms` 沒有修正稿,用你自己分支那份);`queue_lift_20261222/` 作廢。
+
+**引擎新增四種擋法**(說明在 [`KNOWLEDGE_PATCH_CONTRACT.md`](KNOWLEDGE_PATCH_CONTRACT.md) 第四節),交件前併最新 main 再跑 `check`:
+中英結構不同、樣板句、壞句、查證過程或自評印上卡。
+
+**這次的教訓,以後照做:**
+1. 退件說「拿掉某個字」,是整句重寫,不是只挖掉那個字(12 張配穴理由因此變成壞句,真寒假熱的英文還弄丟「絕不可針神闕」)。神闕不在那張卡的穴位表,修正稿整句拿掉;要寫回來就連「禁針」一起。
+2. 退件說「改成物件」,是把內容拆到對的格子,不是整段塞進第一格、其他格貼同一句(19 張針灸範圍)。
+3. 風險因子一列只放一個因子。年齡跟肥胖寫在同一列,「可不可以介入」就一定有一半是錯的。
+4. 來源欄印出來要是真的書目。`PMID:undefined` 是程式沒接到值,交件前打開看一眼。
+
+| 包 | 還要改什麼(修正稿裡沒辦法代改的) |
+|---|---|
+| `package13` 三批 | 5 張的來源是治療或分類指引,不一定支持風險因子,請換成真的報告風險因子的來源:便秘 37211380、本態性震顫 29193359、肥胖 40789597、攝護腺肥大 34384237、飲酒問題 37934220。攝護腺肥大「年齡增長」有兩列(一列是正式卡原有的),用 `correct` 合併。長新冠「微血管內皮凝血失調、免疫持續活化與自律神經失衡」是機轉,移到病因 |
+| `package14` | 這次把 302 處來源改掛教科書名,其中 132 處原本的出處沒有提到那本書:改回真的來源,補頁碼。`Huangdi`、`Lei`、`Suwen`、`Wu`、`Jingui`、`Jisheng`、`Danxi`、`Classical`、`Standard`、`Umbrella`、`Canonical` 要寫完整書名與篇章 |
+| `package14_batch2` | 31 張共用同一組教材:補頁碼 |
+| `package18_symptoms` / `package18_batch2` | 25 / 27 張都只寫同一串「Bates;MedlinePlus/NIH;Maciocia」:寫到章節與具體頁面 |
+| `package18_batch3` / `batch4` / `batch5` | 整批共用的指引串 Claude 已拿掉,只留給真的講那個症狀的 8 張。其餘 68 張要補各自的來源;有急診或停藥指示的先補 |
+| `package18_batch6` | 26 張仍是 4 組共用的指引串(例:勃起功能障礙指引掛在尿滯留、遺尿):一張卡只列它真的用到的 |
+| P18 全部 | Bates 第 13 版的章號請對目錄核一次:「Ch. 17 & 24:神經與頭頸」「Ch. 21–22:乳房與女性生殖」跟 Claude 記得的目錄對不上,沒查到公開目錄可以確認 |
 
 ### 🔁 退件第四輪(2026-12-23,Claude 讀過 P18 第 1–5 批的加深正文)
 

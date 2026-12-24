@@ -11,6 +11,7 @@
   const label = (en, zh) => `<span class="cb-en" lang="en">${esc(en)}</span><span class="cb-zh" lang="zh-Hant">${esc(zh)}</span>`;
   const languageKey = "acuting-clinical-label-language";
   function labelMode() {
+    if (root.document?.body?.dataset?.contentMode === "english") return "en";
     try {
       const value = root.localStorage.getItem(languageKey);
       return value === "en" || value === "zh" ? value : "both";
@@ -18,8 +19,18 @@
       return "both";
     }
   }
+  // Global EN is a display override. Restore the saved clinical preference on return.
+  function syncLabels() {
+    const mode = labelMode();
+    root.document.querySelectorAll("[data-cb-mode]").forEach(el => { el.dataset.cbMode = mode; });
+    root.document.querySelectorAll("select[data-cb-language]").forEach(el => {
+      el.value = mode;
+      el.disabled = root.document.body.dataset.contentMode === "english";
+    });
+  }
+  root.document?.addEventListener("acuting:content-mode", syncLabels);
   function languageControl(mode) {
-    return `<label class="ps-language">語言 Language<select data-cb-language>
+    return `<label class="ps-language">語言 Language<select data-cb-language${root.document?.body?.dataset?.contentMode === "english" ? " disabled" : ""}>
       <option value="both"${mode === "both" ? " selected" : ""}>EN + 繁中</option>
       <option value="en"${mode === "en" ? " selected" : ""}>English</option>
       <option value="zh"${mode === "zh" ? " selected" : ""}>繁體中文</option>
@@ -167,7 +178,7 @@
     if (!has(en) && !has(zh)) return "";
     const available = has(en) ? "en" : "zh";
     return `<div class="cb-original" lang="${available === "en" ? "en" : "zh-Hant"}">${esc(value[available])}</div>
-      <small class="cb-source" data-available-language="${available}">${pending()}</small>`;
+      <small class="cb-source" data-available-language="${available}">${available === "zh" ? label("Original text: Chinese · Translation pending","翻譯待補") : pending()}</small>`;
   }
   const reviews = {unreviewed: ["Unreviewed", "尚未審閱"], reviewed: ["Reviewed", "已審閱"],
     confirmed_by_preceptor: ["Confirmed by preceptor", "督導已確認"]};
@@ -271,7 +282,7 @@
       const name = !/[一-鿿]/.test(point.raw) && point.mapped ? point.nameZh : "";
       const side = { L: ["Left", "左"], R: ["Right", "右"], B: ["Bilateral", "雙側"] }[point.side];
       const display = point.mapped
-        ? `<a class="note-term-link" href="#point/${esc(encodeURIComponent(point.code))}" title="${esc(point.code)}">${esc(point.raw)}${name ? ` <span lang="zh-Hant">${esc(name)}</span>` : ""}</a>`
+        ? `<a class="note-term-link" href="#point/${esc(encodeURIComponent(point.code))}" title="${esc(point.code)}">${esc(point.raw)}${name ? ` <span class="cb-zh" lang="zh-Hant">${esc(name)}</span>` : ""}</a>`
         : `<span class="cb-original">${esc(point.raw)}</span>`;
       // The parser already stripped explicit side markers from text. Keep the original marker in raw.
       const sideInRaw = point.raw.trim() !== point.text || /\bbilateral(?:ly)?\b/i.test(point.raw);

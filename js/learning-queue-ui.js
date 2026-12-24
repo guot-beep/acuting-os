@@ -16,6 +16,7 @@
   const esc = (v) => (typeof escapeHtml === "function" ? escapeHtml(v) : String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])));
   const attr = (v) => (typeof escapeAttribute === "function" ? escapeAttribute(v) : esc(v));
   const tr = (zh,en) => document.body.dataset.contentMode === "english" ? en : zh;
+  const sourceText = value => esc(tr(value, /[\u3400-\u9fff]/.test(value) ? "Original text: Chinese · " + value : value));
   const cases = () => (typeof clinicalCases !== "undefined" && Array.isArray(clinicalCases) ? clinicalCases : []);
   const gaps = () => { try { return typeof readKnowledgeGaps === "function" ? readKnowledgeGaps() : []; } catch (_) { return []; } };
 
@@ -94,7 +95,7 @@
     const when = s.visitDate ? esc(s.visitDate) : tr("日期未填","Date not recorded");
     if (!s.caseId) return `<li class="lq-src"><span>${when}</span></li>`;
     return `<li class="lq-src"><button type="button" class="lq-open-case" data-lq-case="${attr(s.caseId)}">${esc(s.caseLabel || "—")}</button>
-      <span>${esc(s.caseTitle || "")}</span><span>${when}</span>${s.detail ? `<small>${esc(s.detail)}</small>` : ""}</li>`;
+      <span>${esc(s.caseTitle || "")}</span><span>${when}</span>${s.detail ? `<small>${sourceText(s.detail)}</small>` : ""}</li>`;
   }
 
   function groupHtml(g) {
@@ -103,7 +104,7 @@
     const many = g.sources.length > 1 ? `<span class="lq-many">${tr(`同樣的問題出現在 ${g.sources.length} 診`,`Repeated across ${g.sources.length} visits`)}</span>` : "";
     return `<article class="lq-item lq-kind-${attr(g.kind)}" data-lq-group="${attr(g.key)}">
       <header class="lq-head"><span class="lq-kind">${esc(tr(k.zh,k.en))}</span>${many}<span class="lq-state">${esc(status ? tr(status.zh,status.en) : "")}</span></header>
-      <p class="lq-q">${esc(g.text)}</p>
+      <p class="lq-q">${sourceText(g.text)}</p>
       <ul class="lq-srcs">${g.sources.slice(0, 1).map(sourceHtml).join("")}</ul>
       ${g.sources.length > 1 ? `<details class="lq-source-history"><summary>${tr(`其餘 ${g.sources.length - 1} 筆來源`,`Other sources (${g.sources.length - 1})`)}</summary><ul class="lq-srcs">${g.sources.slice(1).map(sourceHtml).join("")}</ul></details>` : ""}
       <label class="lq-a-label">${tr("答案 / 筆記","Answer / notes")}<textarea class="lq-a" rows="${g.answer ? 3 : 2}" placeholder="${tr("寫下 preceptor 的回答、查到的資料、下次的做法…(提到的穴位代碼、方劑或中藥名會自動連到卡片)","Add notes or your next step. Point codes and recognized herb and formula names link to cards.")}">${esc(g.answer)}</textarea></label>
@@ -127,7 +128,7 @@
         <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(tr(t.zh,t.en))} <b>${countOf(t)}</b></button>`).join("")}</div>
         <div class="lq-kinds">${[["", "全部來源","All sources"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh,v.en])].map(([k, zh,en]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(tr(zh,en))}${k ? ` <small>${s.byKind[k] || 0} ${tr("待處理","open")}</small>` : ""}</button>`).join("")}</div>
       </div>
-      <p class="lq-where">${esc(whereText())} · ${tr("題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。","Questions are derived from cases. This queue stores the status, answer and linked cards.")}</p>
+      <p class="lq-where">${esc(whereText())} · ${tr("題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。","Questions are derived from cases. Only status, answers and card links are saved here. Case records stay unchanged.")}</p>
       ${lastLoad.locked ? `<p class="lq-msg is-error">${esc(lastLoad.locked)}</p>` : ""}
       ${msg.text ? `<p class="lq-msg${msg.ok ? "" : " is-error"}" role="status">${esc(msg.text)}</p>` : ""}
       ${shown.length ? shown.map(groupHtml).join("") : `<p class="lq-empty">${tab === "open" ? tr("沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。","No open questions. Preceptor questions, visits marked unchanged or worsened, and unresolved knowledge references appear here.") : tr("這一頁目前是空的。","This list is empty.")}</p>`}`;
@@ -203,7 +204,7 @@
     try { hits = L.questionsFor(groups(), kind, id); } catch (_) { return ""; }
     if (!hits.length) return "";
     return `<section class="lq-card-qa"><h5>${tr("我問過的問題與答案","My questions and answers")} <small>${hits.length} ${tr("題 · 學習佇列","questions · Learning queue")}</small></h5><ul>${hits.slice(0, 8).map((g) => `<li>
-      <p class="lq-card-q"><b>${tr("問","Q")}</b> ${esc(g.text)}</p><p class="lq-card-a"><b>${tr("答","A")}</b> ${esc(g.answer)}</p>
+      <p class="lq-card-q"><b>${tr("問","Q")}</b> ${sourceText(g.text)}</p><p class="lq-card-a"><b>${tr("答","A")}</b> ${sourceText(g.answer)}</p>
       <small>${esc(L.KINDS[g.kind]?.[tr("zh","en")] || "")}${g.latestDate ? " · " + esc(g.latestDate) : ""}</small></li>`).join("")}</ul>
       <a href="#ws/learn" class="lq-card-more">${tr("打開學習佇列","Open learning queue")}</a></section>`;
   }

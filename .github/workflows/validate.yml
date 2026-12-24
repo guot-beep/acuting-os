@@ -240,6 +240,10 @@ jobs:
       # 非 loopback 不探測、毒丸、負控。合成 fixture + 暫存 .db,不碰任何真實病例。
       - name: SQLite clinical service + browser adapter
         run: node scripts/test-clinical-sqlite-service.js
+      # 沒有通行證的裝置(2026-12-23 修 bug):輸入框原本關不掉,把公開的知識庫也蓋住(違反 D33 附記)。
+      # 按鈕與 Esc 關得掉、關掉後病例仍唯讀(零寫入)、徽章與橫條能再叫出來;第一次設定框同一套;負控 11 條。
+      - name: passphrase prompt can be dismissed, cases stay read-only, prompt can be reopened
+        run: node scripts/test-passphrase-prompt-dismiss.js
 
       # D33 D1 積木(純 Node 可測,不需 Cloudflare 帳號):
       - name: Access JWT verification (RS256 only, JWKS rotation, alg-confusion negatives)

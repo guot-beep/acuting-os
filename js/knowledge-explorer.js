@@ -112,7 +112,8 @@
     location.hash=hash;
   }
   function readerText(esc,english) {
-    const tr = (z,e) => english() ? (e||z) : [z,e!==z?e:""].filter(Boolean).join(" · ");
+    const hasChinese = value => /[\u3400-\u9fff]/.test(value);
+    const tr = (z,e) => english() ? (e || (hasChinese(z) ? "Original text: Chinese · " + z : z)) : [z,e!==z?e:""].filter(Boolean).join(" · ");
     // Missing names stay visibly unlabelled, never turn an internal slug into a diagnosis.
     const name = r => tr(r.name_zh||r.title_zh||r.trigger_zh, r.name_en||r.title_en||r.trigger_en) ||
       tr("名稱未登錄","Name unavailable")+" · "+r.id;
@@ -120,9 +121,9 @@
       const line = v => arr(v).length ? v.join(" · ") : typeof v==="string" ? v : "";
       const zh=line(z), en=line(e);
       if (!zh && !en) return '<span class="kv-gap">—</span>';
-      return (zh && english() && !en ? '<strong class="kv-gap">English unavailable · Chinese original</strong> ' : "") +
+      return (hasChinese(zh) && english() && !en ? '<strong class="kv-gap">Original text: Chinese</strong> ' : "") +
         (zh && (!english()||!en) ? `<span lang="zh-Hant">${esc(zh)}</span>` : "") +
-        (en && (english() || zh!==en) ? `<span lang="en">${esc(en)}</span>` : "");
+        (en && (english() || zh!==en) ? `<span lang="en">${english() && hasChinese(en) ? '<strong class="kv-gap">Includes Chinese source text</strong> ' : ""}${esc(en)}</span>` : "");
     };
     const both = (r,k) => pair(r[k+"_zh"],r[k+"_en"]);
     return {tr,name,pair,both};
@@ -320,7 +321,7 @@
       const tableMatches=choices.every(id=>current.compares.includes(id));
       const clue=tableMatches && current.dimensions.find(d=>["主症","Chief pattern cue / 主辨證線索"].includes(d));
       if(clue && choices.some(id=>current.cells?.[id]?.[clue])) {
-        fields.unshift(["原表主症","Original cues",p=>esc(current.cells[p.id]?.[clue]||"—")]);
+        fields.unshift(["原表主症","Original cues",p=>pair(current.cells[p.id]?.[clue],"")]);
       }
       const interview=shared.map(s=>`<details><summary>${esc(name(s))}</summary>
         ${pairRows.map(p=>{

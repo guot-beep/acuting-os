@@ -29,6 +29,11 @@
 
 ## ▶ 給 Codex:12/22 22:45 起的工程優先序(唯一清單,做完一條再開下一條)
 
+**步驟 0 已完成:學習中心 2026-12-23 上線(main `bcbc98e0`)。**
+- **Codex 接下來**:從最新 main 開新分支,不要再從 `learning-hub`、`c5` 往下做。P09 兩條怎麼併見 `PROJECT_LOG.md` 同日「學習中心整線」。
+- `js/knowledge.js` 的 `noFlagBadge` 現在是函式,要寫 `noFlagBadge()`;少了括號會把程式碼印到卡上。
+- 考綱標記的畫面由 Claude 負責(Ting 12/23「你掌控見面」,更正:「介面」)。P11 入診考範圍的畫面還沒做。
+
 **先整線,再加功能。** 實測(2026-12-22,main `37e0cfcd`):`c1`→`c5` 是一條疊起來的線,`codex/c5-ui-verification` @ `287144a6` 已包含 `learning-receipt-ui`、`c1`–`c4`。`codex/learning-hub` @ `1f61ca03`(已含 ACPL、BIO 串接)是另一條。
 
 | 步驟 0:整線 | 內容 |
@@ -50,12 +55,35 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
-## 2026-12-23 Codex｜P09 語言與診前控制項
+## 2026-12-24 Codex｜P09 英文與雙語顯示
 
-- `codex/p09-display-followup` 基於 ca5e18fc，cd69255d 改 js/ 的 knowledge、learning-queue-ui、preshift-ui、outreach-ui、monthly-journal-ui、herb-inventory-ui 與兩支語言腳本。8365b4c9 同步 main fb32753b，保留兩邊日誌與中醫病名紅旗來源。與 Claude 學習入口 82cb3d09 預演只有日誌衝突，整線時需保留其導覽裁定。
-- CLI `run-code --filename=../scripts/validate-language-render.js` 17 → 29 項通過（診前控制項擴寫前），涵蓋有資料的學習問題、草稿、藥卡標題、四組無法載入提示。新增至 33 項的最後一版、自動返回腳本重跑被自動核准服務額度擋住。另用 Node vm 與合成班表實跑 EN → 雙語 → EN，檢查摘要入口、交接警語、轉義、日期及標籤；實機、真實登入、匯出選項切換尚未驗證。保留獨立臨床語言、輸入文字與後端錯誤，部分動態提示待查。Public EN 計數規則未動。
-- `node scripts/report-render-translation-gaps.js` 從 608 → 881 筆候選，補掃穴位、英欄混語等。只輸出 record_id、field、locale，非確認缺譯。functions 359、part_used 243、locationEn 175，交 Antigravity 複查。無正式資料差異。
-- `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/p09-display-followup` 24 檔 HARD 0 SOFT 10。C5 同組 16 支與 node scripts/test-{tdis-red-flag-render,point-danger-render,withheld-depth,herb-inventory-ui,drug-interaction-render,avs-checkout,herb-inventory-guards}.js、validate-{herb-inventory,red-flag-shapes}.js 均 exit 0。下一步 P11 只用 schoolExamScope。
+- `codex/p09-global-integration-20261224` 產品 d9d53b93，主線 bb1f29dc。6e8527e9 與起點 17bb79b7 相撞 2 檔（日誌、knowledge 的紅旗來源），再取 cfcd6fdc 獨有變更時 knowledge 5 處、learning-queue-ui 3 處。保留主線來源、警告、noFlagBadge()、歸經轉義、臨床偏好與未載入狀態。無 data/、D1 或規則變更。未合併至 main，未部署。
+- Playwright Chromium 隔離本機檔案、阻擋外站與臨床服務。各列 PASS 指 1440 與 390 px × 英文與雙語的初始工作區可載入、無頁面溢出、英文未標來源中文 0。計可見含漢字文字節點、選項與控制屬性，含共用導覽，非唯一字串。基線取整合期間 main 1242b55f，修後數量均為已明示來源的原文。每次冷啟動有 2 筆攔截錯誤（字型、臨床連線），其餘 console error 與 pageerror 0。
+- 缺英是 --rendered 的 missing 欄位，與畫面節點不同單位。— 表示無獨立雙語欄位盤點，跨卡頁按原卡計。資料交給 Antigravity 判讀，混合文字和長度差不等同缺譯。未逐句認證醫學等義。
+
+| 工作區 | 狀態 | 前 桌/手 | 修後中文 | 減少 桌/手 | 缺英 | Antigravity 核對 | Console 桌/手 |
+|---|---|---:|---:|---:|---:|---|---:|
+| Home | PASS | 13/14 | 0 | 13/14 | — | — | 2/2 |
+| Quality | PASS | 26/27 | 0 | 26/27 | — | — | 0/0 |
+| Acupuncture Points | PASS | 184/185 | 175 | 9/10 | 0 | 混寫 175，董氏陣列差 360 | 0/0 |
+| Channels | PASS | 41/42 | 32 | 9/10 | — | 經脈原文 | 0/0 |
+| Formulas | PASS | 463/464 | 48 | 415/416 | 0 | 加減缺中 3，混寫 4，長度 1 | 0/0 |
+| Herbs | PASS | 1102/1103 | 6 | 1096/1097 | 1 | 禁忌，藥用部位缺中 174，混寫 7，長度 18 | 0/0 |
+| Pharmacology | PASS | 42/43 | 33 | 9/10 | 33 | gap_note，警告缺中 1 | 0/0 |
+| Symptoms / Knowledge Explorer | PASS | 9/10 | 0 | 9/10 | 0 | 症狀混寫 9 | 0/0 |
+| Comparison | PASS | 12/13 | 2 | 10/11 | — | 比較原文 | 0/0 |
+| Conditions / Patterns / TDIS | PASS | 1865/1866 | 720 | 1145/1146 | 192 | 取穴證據 133，轉介 31，疾病注意 26，感覺缺損 2，混寫 45 | 0/0 |
+| Sources | PASS | 29/30 | 20 | 9/10 | — | 保留原書名 | 0/0 |
+| Cases / Clinical Brief | PASS | 9/10 | 0 | 9/10 | — | 僅虛構資料 | 0/0 |
+| Pre-shift | PASS | 11/12 | 0 | 11/12 | — | — | 0/0 |
+| Learning Hub / Physical Examination | PASS | 9/10 | 0 | 9/10 | 0 | 50 張檢查所查欄位 | 0/0 |
+| Learning Queue | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Outreach | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Monthly Journal | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Herb Inventory | PASS | 12/13 | 0 | 12/13 | — | — | 0/0 |
+| Patients | PASS | 10/11 | 0 | 10/11 | — | 僅虛構資料 | 0/0 |
+
+- 復核用 `scripts/validate-language-render.js`（76 格與 33 項），`node scripts/report-render-translation-gaps.js --rendered --reasons`（逐 id/欄/語言）。原 main 腳本 608（英 361、中 247），擴欄直接對照 881，按顯示取值含取穴證據 1,023（缺英 226、缺中 178、混寫 240、長度差 379）。三種口徑不相減。症狀樹 154 → 26 → Headache → 證型 → 方劑，兩層返回與診前回程偏移 0 px。另驗臨床服務離線、空清單、虛構病例與展開摘要。實機、真實服務及全庫逐句審譯不在測試內。
 
 ## 2026-12-23 Codex｜C5 整線
 
@@ -65,20 +93,27 @@
 - Playwright CLI run-code 於 127.0.0.1:18441，scripts/validate-{workspace-display,condition-preview,reader-resilience,language-render,study-preview,preshift-return-ui}.js。前 3 支於同步前驗證 19 路由 × 5 寬 × 2 語言、切卡、離線已載入內容、延遲 800 ms、長字、合成警示缺譯、觸控模擬、Tab、列印事件與 CSS 2 倍。後 3 支於同步後驗證 17 組語言與讀取狀態、CH A 304/304 對 305 卡、C 181/181 含蠲痹湯、理學檢查 50 張、自測、兩條關聯路徑、合成新複診。正式登入、實機與實體列印未測。
 - 診前從已選病人按最近用穴或追問各一次，無手動捲動。390/1280 原追問底端距卡頂 1593/1392 px，新增原方藥連結後 1792/1450 px。查穴一次加返回一次，原版退回速查，現於五尺寸詳情與展開狀態保留，偏移 0 px。關聯方藥只限已解析結構化 ID，Esc 返回。Public EN 已載入合成資料仍顯示計數與最近病例，是否改權限請 Ting / Claude 裁定。未載入改顯示未知，未改存取規則。
 - `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/c5-ui-verification` HARD 0 / SOFT 10（病例顯示、測試腳本），`node scripts/validate-<name>.js` 的 ui-freeze、knowledge-explorer、symptom-standard、comparison-standard、interactions、content-junk、case-learning、import-receipt、preshift、preshift-export、learning-queue、school-exam-scope、knowledge-parts，以及 test-safety-direction-regressions、build-data、build-site 均 exit 0。160/62/222/45，學習佇列 61+1 失敗 → 62 通過，安全 26。症狀 154、鑑別 43、關係 6379（主線 +12），5 未解析、1 無直接關聯保留。CI 逐 SHA 查 GitHub。P09 接資料混語、警告原文，P11 接 17 類校內範圍。
+## Codex｜Priority 0 單一審核版
+
+- [#140](https://github.com/guot-beep/acuting-os/pull/140) 沿用 `codex/learning-hub` 作交付分支，整合提交 `ed130a56` 的第一父為 C5 `e48dad30`（已包含 Hub `1f61ca03`），第二父為 main `5682e12d`。不再分別合併 C1–C5 或舊預覽。直達 `#ws/study`，正式導覽仍為 `#ws/learn`。待審，未部署。
+- 範圍 HARD 0、SOFT 9。臨床摘要只動顯示，八支腳本是唯讀報表或 UI 回歸。附錄 C 改驗 181 張，診前返回須等穴位頁真正掛載，原時間上限、狀態及位移檢查保留。P09、P11 另排。
 
 ## 2026-12-22 Codex｜學習中心與 D40 第二期
 
-- `codex/learning-hub` 基準 `37e0cfcd`。介面 `744679a6`、`1a9e9c82`、`62d90292`。已單獨沿用 `952421a6` 的方藥篩選，請勿重複合併 `codex/ch-board-filter`。該分支底下的 D39 臨床回執修正仍需另外看，不在本批。
-- 頂部學習 → `#ws/study`。臨床選單與原卡保留 `#ws/learn`。SWCS 2 可用部位、別名、#編號查 50 張卡，沿用 V3 原卡的注意、限制與來源。五題練習對照卡內陽性發現，選項取現有卡名，錯題與已練題數只在分頁記憶體，重載清除。校內、入診考與國考沿用 Board Prep，SWCS 三個入口對照該專案 main `c27d5a92`，登入後進度未測。
-- 只讀 `boardTags`。CH A 304 條對應 305 卡，CH C 180/181 條。ACPL A 有 27/28 條可直達，BIO A 保留 118 條，B 只列 41 類，C 保留 14 條。舉例、未配對項、分類皆分開。補充劑只有配對名稱，沒有獨立讀卡頁。未讀草稿、staging 或舊高頻旗標。
+- `codex/learning-hub` 基準 `37e0cfcd`。介面 `744679a6`、`1a9e9c82`、`62d90292`。已單獨沿用 `952421a6` 的方藥篩選，請勿重複合併 `codex/ch-board-filter`。D39 回執已由 C5 納入。
+- 整合版直達 `#ws/study`;頂部學習 → `#ws/study`(Ting 12/23 裁定「改指學習中心」),臨床選單與原卡保留 `#ws/learn`。SWCS 2 可用部位、別名、#編號查 50 張卡，沿用 V3 原卡的注意、限制與來源。五題練習對照卡內陽性發現，選項取現有卡名，錯題與已練題數只在分頁記憶體，重載清除。校內、入診考與國考沿用 Board Prep，SWCS 三個入口對照該專案 main `c27d5a92`，登入後進度未測。
+- 只讀 `boardTags`。CH A 304 條對應 305 卡，CH C 181/181 條。ACPL A 有 27/28 條可直達，BIO A 保留 118 條，B 只列 41 類，C 保留 14 條。舉例、未配對項、分類皆分開。補充劑只有配對名稱，沒有獨立讀卡頁。未讀草稿、staging 或舊高頻旗標。
 - Claude 請保留目前未配對標記與寫入閘門，補充劑若有正式閱讀入口請留 API。SOL 可從 ACPL 的 Dingchuan 和 BIO A 的 acne 核對原卡與舉例區別。Antigravity 仍按原派工審核，無需重製。下方穴位慎用、證型病名連結、藥卡待登記欄位與學習層孤項整理留待分批處理。
 
-## 2026-12-22 Claude:審核佇列第二輪(P13、P14 正文逐張讀過)
 
-- **等 Ting 核准**:P13 第一批 383 條、80 張病症卡,名單在 `data/staging/p13_first_batch_20261222/approval_request.json`;模擬入庫後病症驗證器 0 缺陷、棘輪沒有退步。
-- **SOL**:引擎現在會抓正文裡的急症、禁忌、停藥指示,多出 225 條要 SOL 與臨床安全(總數 1,352)。
-- **Antigravity**:第二輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。
-- 蠲痹湯已上線,下面那一項不用再等。
+## 2026-12-23 Claude:審核佇列第六輪(P17 對齊灸法說明)
+
+- **退件 75 條、待核准 3473 條、可直接入庫 0 條。** P13、P14、P18 的 10 份與 P17 的 6 份修正稿都在 `data/staging/queue_lift_20261223/`。
+- **P17 還不能整批入庫**:模擬入庫後 3 支驗證器會紅,原因是 CV16(要跟英文刺法更正一起上)、BL40(英文較深)、EX-LE8(警告與針法打架);另外 2 處是測試寫死現況,入庫時要一起更新(SI14 等 5 穴的顯示狀態、LU8 多一行灸法說明)。
+- **先不要核准 P17 的英文注意事項**:71 穴的英文用樣板句頂替中文安全句,已退回。
+- **等 Ting 核准**:P13 第一批 383 條、80 張病症卡(內容跟 12/22 那份一字不差,只更新編號與出處版本),名單在 `data/staging/p13_first_batch_20261222/approval_request.json`。
+- **SOL**:要看 1453 條。P17 有 4 穴正式卡的英文第一行跟新警告打架(GV6、GV7 寫 perpendicular,警告只准斜刺;SP20、TE16 深度 0.5–0.8 對 0.3–0.5 寸)。其餘先看 19 張病症的針灸範圍(`package13`)、12 張證型的配穴理由(`package14`);風險因子「可不可以介入」由 Claude 改判 25 列,請抽看。
+- **Antigravity**:第五、六輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。第五輪剩下的幾乎都是來源要寫到頁。
 
 ## 2026-12-22 Claude:審核佇列重審
 
@@ -296,6 +331,17 @@ Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒�
 `validate-import-receipt` 42 → 52;突變測試 12/12。真瀏覽器(隔離 port、虛構病例、本機儲存):預覽恰好列出 4 張查不到的卡、
 真的病症卡沒有誤報;寫入後收據 `written / +4 / gaps 4`、知識缺口 4 筆;重放 `already_imported`、缺口次數不變;病例頁印出值得學三段。
 第一版的 `cond.*` 查錯集合就是真瀏覽器抓到的(正則接線檢查看不出來),所以多了 G20 真值表。
+
+## 藥櫃補登與提醒（Codex）
+
+2026-12-23，Ting 核准第二優先五項。沿用資料格式與儲存流程，不重算舊交易。
+
+- 補登、一般用量與開方共用 `usagePlan`。購買日到效期當日可扣，日期缺漏、當時未購入或已過期不自動扣。保留後續每日最低結餘，避免預支後來的盤點增加量或退回量。
+- 預覽按批號列出克數，不足整筆拒絕。儲存後分列今日可扣與帳面量。原允許自用扣過期批的測試已改為驗證拒絕及保留原帳。
+- 最近用量保留撤銷前扣量，標示已撤銷、淨用量 0 g。
+- 效期提醒獨立於採購。無用量史仍檢查手動門檻，顯示缺口，無估算依據時包數待確認。
+- 六種提醒各自篩選，區分已過期與即將過期，可清除或返回原搜尋、購買地與位置。
+- `node scripts/validate-herb-inventory.js` 172 項含 42 項隔離操作與資料測試，另有 12 項儲存保護。回讀用公開靜態檔與虛構帳本。
 
 ## 藥櫃六項防錯（Codex）
 

@@ -9,6 +9,8 @@ async page => {
       const url = route.request().url();
       return url.startsWith("http://127.0.0.1:18441/") && !url.includes("/__clinical/") ? route.continue() : route.abort();
     });
+    const errors=[];
+    p.on("pageerror", error => errors.push(error.name));
     p.on("dialog", dialog => dialog.dismiss());
     await p.goto("http://127.0.0.1:18441/#ws/condition", {waitUntil:"domcontentloaded"});
     const mode = async value => p.evaluate(value => document.getElementById(value==="english"?"modeEnglishBtn":"modeBilingualBtn").click(),value);
@@ -17,6 +19,48 @@ async page => {
       await p.waitForFunction(ws=>document.body.dataset.activeWs===ws,ws);
     };
     const han = /[\u3400-\u9fff]/;
+    // Count visible text nodes and control attributes, including select options.
+    // The common shell is part of every route. Never return the contents of records.
+    const matrix = [];
+    const workspaces = await p.evaluate(() => [...new Set(Array.from(document.querySelectorAll("section[data-workspace]"), el => el.dataset.workspace))]);
+    if (workspaces.length < 19 || !await p.evaluate(() => window.ACUTING_KNOWLEDGE?.clinicalExams?.records?.length)) throw Error("Incomplete workspace or knowledge load");
+    for (const width of [1440,390]) {
+      await p.setViewportSize({width,height:width===390?844:900});
+      for (const language of ["bilingual","english"]) {
+        await mode(language);
+        for (const ws of workspaces) {
+          await routeTo(ws);
+          const stats = await p.evaluate(async () => {
+            await new Promise(done => requestAnimationFrame(()=>requestAnimationFrame(done)));
+            const counts = {han:0, marked:0, overflow:document.documentElement.scrollWidth-innerWidth};
+            const inspect = (el,value) => {
+              if (!/[\u3400-\u9fff]/.test(value) || !el.getClientRects().length || !el.checkVisibility({visibilityProperty:true})) return;
+              counts.han++;
+              if (document.body.dataset.contentMode !== "english") return;
+              if (/Original text: Chinese|Includes Chinese source text/.test(value)) {counts.marked++;return;}
+              for (let node=el; node && !node.matches("body,main,article"); node=node.parentElement) {
+                const cue=node.querySelector(":scope > .source-language,:scope > .kv-gap,:scope > .pattern-source-language");
+                if(cue?.getClientRects().length && cue.textContent.includes("Chinese")) {counts.marked++;break;}
+              }
+            };
+            const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+            while(walker.nextNode()){
+              const n=walker.currentNode;
+              if(n.parentElement && !n.parentElement.matches("script,style,textarea,option")) inspect(n.parentElement,n.data);
+            }
+            for(const el of document.querySelectorAll("[aria-label],[title],[placeholder],select")){
+              for(const attr of ["aria-label","title","placeholder"]) inspect(el,el.getAttribute(attr));
+              if(el.matches("select")) for(const option of el.options) inspect(el,option.label);
+            }
+            return counts;
+          });
+          matrix.push({ws,width,language,...stats});
+        }
+      }
+    }
+    const failed = matrix.filter(row => row.overflow>1 || (row.language==="english" ? row.han!==row.marked : !row.han));
+    if(failed.length || errors.length) throw Error(JSON.stringify({failed,errors}));
+    await routeTo("condition");
     await mode("bilingual");
     await mode("english");
     const heading = await p.locator("#conditionRecords > .mini-heading").innerText();
@@ -116,6 +160,7 @@ async page => {
     if(han.test(shiftText)||!shiftText.includes("Select a case first.")||!shiftText.includes("Read-only handoff"))throw Error("Shift labels or warning");
     for(const area of await controls.all())if(han.test(await area.ariaSnapshot()))throw Error("Shift control labels");
     if(await p.locator("#psDayNote").inputValue()!=="Synthetic draft"||await p.locator("[data-ps-export-case]").isChecked()||preference!==await p.evaluate(()=>AcuTingClinicalBriefUI.labelMode()))throw Error("Shift draft, selection or clinical language changed");
-    return {checks:33,selected:before,state};
+    if (errors.length) throw Error("Uncaught browser errors: "+errors.join(", "));
+    return {checks:33,selected:before,state,matrix};
   } finally { await p.close(); }
 }

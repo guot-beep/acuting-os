@@ -2386,7 +2386,10 @@ function loadClinicalCases() {
       return AcuTingClinicalStore.load().map(normalizeClinicalCase);
     } catch (e) {
       markBootIntegrityError(e.message);
-      alert("臨床儲存層完整性錯誤,已進入唯讀保護:\n" + e.message);
+      // 只是還沒輸入通行碼:輸入框已經在畫面上說明了,不再跳「完整性錯誤」(看起來像壞掉)。
+      // 訊息裡要含有那個框的整句話才算(store 會在外面包一層);其他任何讀取錯誤照樣跳。唯讀鎖上面已經上了,兩種都鎖。
+      const promptFor = window.AcuTingClinicalBackend && window.AcuTingClinicalBackend.passphrasePromptFor;
+      if (!promptFor || !e.message.includes(promptFor)) alert("臨床儲存層完整性錯誤,已進入唯讀保護:\n" + e.message);
       return [];
     }
   }
@@ -5812,15 +5815,32 @@ function shortTechnique(point) {
 
 /* 艾灸欄一開頭就寫不宜／禁止的穴(睛明、承泣、人迎、乳中…)。頂端格與內文共用這一支,不要各寫一份判斷。
  * 修 bug(2026-12-23,安全,Ting 核准):頂端格原本只看「艾灸欄超過 5 個字」就印「可施灸」,
- * 22 個禁灸穴的頂端因此跟自己的內文相反,英文模式也印「As indicated」。 */
+ * 22 個禁灸穴的頂端因此跟自己的內文相反,英文模式也印「As indicated」。
+ * 同日再補五處(BL5):它的艾灸欄先寫標題,第二句才是「五處穴不可艾灸…請勿嘗試在五處穴上使用」,後面的步驟是講別的穴。 */
 function moxaProhibited(point) {
-  return /^(不宜運用灸法|禁灸|不可灸|不宜灸)/.test(String(point.moxaZh || "").trim());
+  const moxa = String(point.moxaZh || "").trim();
+  return /^(不宜運用灸法|禁灸|不可灸|不宜灸)/.test(moxa) || /穴不可艾灸。[\s\S]*請勿嘗試在[^。]{1,6}穴上使用/.test(moxa);
+}
+
+/* 「來源說法不一」:艾灸欄寫著步驟,同一張卡的注意事項卻有一行說這一穴不宜灸(Ting 2026-12-23「標上，直接上線」)。
+ * 回傳那幾行原句。一行裡逐句看:「孕婦禁灸」「經期不宜灸」是對象的限制,不是這一穴的爭議;
+ * 「既有『禁灸』…不把禁灸寫成共識」(EX-HN6 耳尖)是找不到來源的舊文字,不能說成「有來源說不宜灸」。
+ * 英文模式先找英文行;沒有英文行就照印中文原句並標明,不能因為沒翻譯就不提。 */
+function moxaDisputeLines(point) {
+  const pick = (value, no, who) => (Array.isArray(value) ? value : String(value || "").split("\n")).map((line) => String(line || "").trim())
+    .filter((line, i, all) => line && all.indexOf(line) === i && line.split(/[。；;]/).some((part) => no.test(part) && !who.test(part)));
+  const zh = pick(point.cautions, /不宜灸|不可灸|禁灸|寫(?:有人說)?不灸/, /孕|妊娠|經期|月經|既有|不把禁灸/);
+  if (contentMode !== "english") return zh;
+  const en = pick(point.pointCautionsEn, /not recommended to moxa|\bno mox(?:a|ibustion)\b/i, /pregnan|menstru/i);
+  return en.length ? en : zh.map((line) => `(source text, Chinese) ${line}`);
 }
 
 /* 頂端的「艾灸」格。不宜灸、來源沒說的穴,小字不可以寫「依體質與病勢判斷」—— 那會把它們說成看情況就能灸。 */
 function moxaHeroFact(point) {
   const english = contentMode === "english";
   const text = point.moxibustion || inferMoxaText(point);
+  // 說法不一時,小字印的就是互相不同的那幾句,不是整段注意事項。
+  if (text === "來源說法不一") return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, withholdDepth(point, moxaDisputeLines(point).join("\n")));
   const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
     : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
     : ["依體質與病勢判斷", "Based on presentation and contraindications"];
@@ -5838,7 +5858,7 @@ function inferMoxaText(point) {
   const silent = /未說明(?:艾灸|灸法)|未提供[^。；，]*灸法/.test(moxa)
     && !/(?:[：:記載寫列稱明]『?(?:可灸|艾灸|灸\s*\d))|可配合艾灸/.test(moxa.replace(/未說明(?:艾灸|灸法)/g, ""));
   if (silent) return "來源未載明";
-  if (moxa.length > 5) return "可施灸 (詳見內文步驟)";
+  if (moxa.length > 5) return moxaDisputeLines(point).length ? "來源說法不一" : "可施灸 (詳見內文步驟)";
   const caution = `${point.cautions || ""} ${point.techniqueNotes || ""}`;
   if (/禁灸|不宜灸|moxa contraindicated/i.test(caution)) return "不建議";
   if (/艾灸|moxa/i.test(caution)) return "依證適用";
@@ -5850,6 +5870,7 @@ function inferMoxaText(point) {
 
 function moxaTextEn(text) {
   if (/來源未載明/.test(text)) return "Not stated in source";
+  if (/來源說法不一/.test(text)) return "Sources disagree";
   if (/不建議|不宜|禁|contra/i.test(text)) return "Not recommended";
   if (/適用|moxa|施灸|依證/i.test(text)) return "As indicated";
   return "As indicated / Warm moxibustion";
@@ -6269,6 +6290,10 @@ function needlingArticle(point) {
           depth: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針深度的敘述不一致(英文側較深),在來源覆核完成前不顯示數字。請查證教材。",
         }[depthConflict]);
   }
+  // 灸法說法不一:那幾句印在艾灸段、步驟前面,安全提醒不再重複同一句。
+  const moxaDisputes = inferMoxaText(point) === "來源說法不一" ? moxaDisputeLines(point) : [];
+  const disputeText = moxaDisputes.length ? withholdDepth(point, moxaDisputes.join("\n")) : "";
+  const exceptDisputes = (text) => text.split("\n").filter((line) => !moxaDisputes.includes(line.trim())).join("\n");
   if (contentMode === "english") {
     if (depthConflict) { /* 數字已被 fail-closed 抑制,見函式頂端 */ }
     else if (point.acumethodEn) parts.push(`TECHNIQUES:\n${point.acumethodEn}`);
@@ -6283,6 +6308,8 @@ function needlingArticle(point) {
     const moxaZhText = String(point.moxaZh || "").trim();
     if (moxaProhibited(point)) {
       parts.push(`MOXIBUSTION & HEAT THERAPY:\n⚠️ ${moxaZhText}`);
+    } else if (disputeText) {
+      parts.push(`MOXIBUSTION & HEAT THERAPY:\n⚠️ Sources disagree on whether to moxa this point. Verify before use.\n${disputeText}\n\n${point.moxaEn || `Steps (source text, Chinese):\n${moxaZhText}`}`);
     } else if (point.moxaEn) {
       parts.push(`MOXIBUSTION & HEAT THERAPY:\n${point.moxaEn}`);
     } else if (moxaZhText) {
@@ -6302,7 +6329,7 @@ function needlingArticle(point) {
     // 而 contraindications_en 偶爾(4/361)確實帶了逐穴內容 —— 丟掉哪一邊都會漏。
     // 逐穴那條放前面:讀的人先看到「這一穴會出什麼事」,而不是先看到衛生守則。
     // 針法被攔時,這一欄常寫著同一個被攔的深度(GB22「oblique/transverse 0.5-0.8 cun」),要走同一道守門。
-    const perPointEn = withholdDepth(point, asText(point.pointCautionsEn));
+    const perPointEn = withholdDepth(point, exceptDisputes(asText(point.pointCautionsEn)));
     const genericEn = asText(point.cautionsEn);
     const enParts = [];
     // 危險句排最前面。資料是中文的(BL61–BL67)照原文印並標明,不翻譯。
@@ -6318,9 +6345,10 @@ function needlingArticle(point) {
 
     if (point.needleSensationZh) parts.push(`【針感】\n${point.needleSensationZh}`);
 
-    if (point.moxaZh) parts.push(`【艾灸與熱療】\n${point.moxaZh}`);
+    if (point.moxaZh) parts.push(`【艾灸與熱療】\n${disputeText ? `⚠️ 來源說法不一：有來源說這一穴不宜灸，施灸前請先查證。\n${disputeText}\n\n` : ""}${point.moxaZh}`);
     // 修 bug(2026-12-23,安全):上面剛說「不顯示數字」,安全提醒卻照印同一個被攔的深度(ST12、SP21、CV22)。走同一道守門,警告的其他字都留。
-    if (point.cautions) parts.push(`【安全提醒】\n${withholdDepth(point, point.cautions)}`);
+    const cautions = exceptDisputes(String(point.cautions || ""));
+    if (cautions.trim()) parts.push(`【安全提醒】\n${withholdDepth(point, cautions)}`);
   }
   return parts.filter(Boolean).join("\n\n");
 }
