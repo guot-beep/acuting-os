@@ -1,3 +1,7 @@
+## 2026-12-23 — 考綱「nausea」連到症狀卡(Claude;Ting「把 nausea 也連到症狀卡」)
+
+- BIO Appendix A「Side effects secondary to cancer treatment」的舉例 nausea → `sym.nausea`(噁心)。舉例 84 → 85/110,條目 69/118 不變。同一條的 pain 仍未配對。卡片內容 0 筆變動。
+
 ## 2026-12-23 — ASRM 女性不孕評估網址換成 2026 年版(Claude;Ting「把 ASRM 網址換成 2026 年版，直接上線」)
 
 - 2021 年版網址已打不開(網站回「Page not found」,但狀態碼是 200,只看狀態碼的檢查抓不到)。2026 年版開頭寫明取代 2021 年的同名文件(原出處 Fertil Steril 2021;116:1255–65,新版 2026;126:1027–36)。
