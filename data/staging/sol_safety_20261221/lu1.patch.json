@@ -1,0 +1,335 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_safety_20261221",
+  "batch": "lu1",
+  "branch": "claude/lu1-safety-review-20261221",
+  "base_main_sha": "e0379699",
+  "status": "REVIEW_ONLY",
+  "scope": "LU1 中府針刺方向安全修正(P0)。依 SOL 2026-12-21 裁決 A;Production Authorization: NOT_GRANTED。",
+  "source_pending": [
+    "WHO 2008 穴位標準原頁",
+    "CCAHM CNT 手冊第 7 版原頁",
+    "《素問》《針灸大成》原版本(目前只有 CloudTCM 轉錄)"
+  ],
+  "items": [
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.needling",
+      "op": "correct",
+      "record_id": "LU1",
+      "field": "needling",
+      "value": "建議向外側斜刺 0.5～0.8 寸，局部酸脹，針感可向前胸及上肢放散。\n\n避免向內側深刺及垂直深刺，以降低肺部損傷及氣胸風險。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。",
+      "expect": "直刺0.3～0.5寸，局部酸脹\n\n向外斜刺0.5-0.8寸，局部酸脹，針感可向前胸及上肢放散。不可向內側深刺，以免傷及肺臟。\n\n《素問·刺禁論》：刺膺中陷中肺，為喘逆仰息。\n\n《針灸大成》：針三分，留五呼，灸五壯。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。",
+      "reason": "SOL 2026-12-21 裁決 A:移除現代操作欄的直刺指引(原「直刺0.3～0.5寸」出自 CloudTCM 現代針法,不是古籍);兩句古籍引文移到 classical_refs。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/Techniques 3 points.md",
+          "locator": "LU-1*: \"Obliquely 0.5-0.8 cun toward lateral aspect of chest\"; \"Never puncture deeply towards medial aspect (Pneumothorax danger)\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.pdf",
+          "locator": "p.1 LU-1* precautions"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker & Cummings 2003, chest/abdomen/back anatomy (abstract checked only)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding 2013, acupuncture-associated pneumothorax (abstract checked only)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.acumethod_zh",
+      "op": "correct",
+      "record_id": "LU1",
+      "field": "acumethod_zh",
+      "value": "建議向外側斜刺 0.5～0.8 寸，局部酸脹，針感可向前胸及上肢放散。\n\n避免向內側深刺及垂直深刺，以降低肺部損傷及氣胸風險。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。\n【eLotus/AD 對照】第 1 肋間隙乳頭外 2 寸，向外斜刺 0.5-0.8 寸。",
+      "expect": "直刺0.3～0.5寸，局部酸脹\n\n向外斜刺0.5-0.8寸，局部酸脹，針感可向前胸及上肢放散。不可向內側深刺，以免傷及肺臟。\n\n《素問·刺禁論》：刺膺中陷中肺，為喘逆仰息。\n\n《針灸大成》：針三分，留五呼，灸五壯。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。\n【eLotus/AD 對照】第 1 肋間隙乳頭外 2 寸，向外斜刺 0.5-0.8 寸。",
+      "reason": "同上。卡片頂端「針法」格只印本欄第一行,原本印出的就是直刺。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/Techniques 3 points.md",
+          "locator": "LU-1*: \"Obliquely 0.5-0.8 cun toward lateral aspect of chest\"; \"Never puncture deeply towards medial aspect (Pneumothorax danger)\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.pdf",
+          "locator": "p.1 LU-1* precautions"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker & Cummings 2003, chest/abdomen/back anatomy (abstract checked only)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding 2013, acupuncture-associated pneumothorax (abstract checked only)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.acumethod_en",
+      "op": "correct",
+      "record_id": "LU1",
+      "field": "acumethod_en",
+      "value": "Oblique needling toward the lateral chest is recommended: 0.5–0.8 cun, in the 1st intercostal space. Front-Mu of Lung & Meeting point of Lung and Spleen channels (Zhongfu). CAUTION: Avoid deep medial or perpendicular insertion due to the risk of lung injury and pneumothorax.",
+      "expect": "Oblique insertion 0.5–0.8 cun laterally toward shoulder in 1st intercostal space. Front-Mu of Lung & Meeting point of Lung and Spleen channels (Zhongfu). CAUTION: STRICTLY AVOID DEEP MEDIAL PERPENDICULAR INSERTION TO PREVENT PNEUMOTHORAX.",
+      "reason": "中英語意對齊;原文「DEEP MEDIAL PERPENDICULAR」把兩種危險方向併成一種。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/Techniques 3 points.md",
+          "locator": "LU-1*: \"Obliquely 0.5-0.8 cun toward lateral aspect of chest\"; \"Never puncture deeply towards medial aspect (Pneumothorax danger)\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.pdf",
+          "locator": "p.1 LU-1* precautions"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker & Cummings 2003, chest/abdomen/back anatomy (abstract checked only)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding 2013, acupuncture-associated pneumothorax (abstract checked only)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.cautions",
+      "op": "correct",
+      "record_id": "LU1",
+      "field": "cautions",
+      "value": "建議向外側斜刺。避免向內側深刺及垂直深刺，以降低肺部損傷及氣胸風險。",
+      "expect": "嚴禁向外側或深刺，宜向外斜刺 0.5-0.8 寸，以免傷及肺臟造成氣胸。",
+      "reason": "原句「嚴禁向外側」把安全方向寫成禁止。依 SOL 裁決不做「外側→內側」單詞替換,改用 SOL 核定句。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/Techniques 3 points.md",
+          "locator": "LU-1*: \"Obliquely 0.5-0.8 cun toward lateral aspect of chest\"; \"Never puncture deeply towards medial aspect (Pneumothorax danger)\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.pdf",
+          "locator": "p.1 LU-1* precautions"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker & Cummings 2003, chest/abdomen/back anatomy (abstract checked only)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding 2013, acupuncture-associated pneumothorax (abstract checked only)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.cautions_zh",
+      "op": "deepen",
+      "record_id": "LU1",
+      "field": "cautions_zh",
+      "value": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "中府穴下方肌肉偏薄，按壓保健時勿用大力",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。",
+        "建議向外側斜刺。避免向內側深刺及垂直深刺，以降低肺部損傷及氣胸風險。"
+      ],
+      "expect": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "中府穴下方肌肉偏薄，按壓保健時勿用大力",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "reason": "原三句保留,加 SOL 核定句。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/Techniques 3 points.md",
+          "locator": "LU-1*: \"Obliquely 0.5-0.8 cun toward lateral aspect of chest\"; \"Never puncture deeply towards medial aspect (Pneumothorax danger)\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.pdf",
+          "locator": "p.1 LU-1* precautions"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker & Cummings 2003, chest/abdomen/back anatomy (abstract checked only)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding 2013, acupuncture-associated pneumothorax (abstract checked only)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.cautions_en",
+      "op": "correct",
+      "record_id": "LU1",
+      "field": "cautions_en",
+      "value": [
+        "Never puncture deeply toward the medial aspect — pneumothorax risk (stated in the course handout).",
+        "The muscle layer beneath LU1 is thin; do not press hard during self-massage.",
+        "⚠️ Deep medial or deep perpendicular insertion is strictly contraindicated: it may injure the lung and cause pneumothorax.",
+        "Oblique needling toward the lateral chest is recommended. Avoid deep medial or perpendicular insertion due to the risk of lung injury and pneumothorax."
+      ],
+      "expect": [
+        "1st intercostal space; oblique 0.5-0.8 cun laterally. ⚠️ Deep medial insertion contraindicated (pneumothorax risk)."
+      ],
+      "reason": "與 cautions_zh 四句逐句對齊;原英文句的定位與深度(1st intercostal space, 0.5-0.8 cun)保留在 acumethod_en。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/Techniques 3 points.md",
+          "locator": "LU-1*: \"Obliquely 0.5-0.8 cun toward lateral aspect of chest\"; \"Never puncture deeply towards medial aspect (Pneumothorax danger)\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.pdf",
+          "locator": "p.1 LU-1* precautions"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker & Cummings 2003, chest/abdomen/back anatomy (abstract checked only)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding 2013, acupuncture-associated pneumothorax (abstract checked only)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.contraindications_en",
+      "op": "correct",
+      "record_id": "LU1",
+      "field": "contraindications_en",
+      "value": "SAFETY WARNING: Avoid deep medial or perpendicular insertion toward the thoracic cavity to prevent pneumothorax.",
+      "expect": "SAFETY WARNING: Avoid deep perpendicular or internal insertion towards thoracic cavity to prevent pneumothorax.",
+      "reason": "「internal」語意不明,改成 medial。",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/Techniques 3 points.md",
+          "locator": "LU-1*: \"Obliquely 0.5-0.8 cun toward lateral aspect of chest\"; \"Never puncture deeply towards medial aspect (Pneumothorax danger)\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/1 LUNG CHANNEL OF HAND TAI YIN.pdf",
+          "locator": "p.1 LU-1* precautions"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker & Cummings 2003, chest/abdomen/back anatomy (abstract checked only)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding 2013, acupuncture-associated pneumothorax (abstract checked only)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_safety_20261221.lu1.LU1.classical_refs",
+      "op": "deepen",
+      "record_id": "LU1",
+      "field": "classical_refs",
+      "value": [
+        {
+          "source_zh": "黃帝內經-靈樞",
+          "excerpt_zh": "邪在肺，則病皮膚痛，寒熱，上氣喘，汗出，欬動肩背，取之膺中外腧，背三節五藏之傍，以手疾按之，快然乃刺之，取之缺盆中以越之。",
+          "url": "https://cloudtcm.com/shu/t1/25/23"
+        },
+        {
+          "source_zh": "針灸甲乙經",
+          "excerpt_zh": "肺系急，胸中痛，惡寒，胸滿悒悒然，善嘔膽，胸中熱，喘，逆氣，氣相追逐，多濁唾，不得息，肩背風，汗出，面腹腫，鬲中食噎，不下食，喉痹，肩息肺脹，皮膚骨痛，寒熱煩滿，中府主之",
+          "url": "https://cloudtcm.com/shu/t1/326/106"
+        },
+        {
+          "source_zh": "備急千金要方",
+          "excerpt_zh": "上氣咳嗽，短氣氣滿，食不下，灸肺募五十壯。",
+          "url": "https://cloudtcm.com/shu/t1/550/1274"
+        },
+        {
+          "source_zh": "針灸大成",
+          "excerpt_zh": "主腹脹，四肢腫，食不下，喘氣胸滿，肩背痛，嘔啘，咳逆上氣，肺系急，肺寒熱，胸悚悚，膽熱嘔逆，咳唾濁涕，風汗出，皮痛面腫，少氣不得臥，傷寒胸中熱，飛尸遁疰，癭瘤",
+          "url": "https://cloudtcm.com/shu/t1/324/125"
+        },
+        {
+          "source_zh": "素問·刺禁論",
+          "excerpt_zh": "刺膺中陷中肺，為喘逆仰息。",
+          "url": "https://cloudtcm.com/acupoint/161",
+          "note_zh": "歷史文獻，非現代臨床操作指引",
+          "note_en": "Historical text — not modern clinical needling guidance"
+        },
+        {
+          "source_zh": "針灸大成",
+          "excerpt_zh": "針三分，留五呼，灸五壯。",
+          "url": "https://cloudtcm.com/acupoint/161",
+          "note_zh": "歷史文獻，非現代臨床操作指引",
+          "note_en": "Historical text — not modern clinical needling guidance"
+        }
+      ],
+      "expect": [
+        {
+          "source_zh": "黃帝內經-靈樞",
+          "excerpt_zh": "邪在肺，則病皮膚痛，寒熱，上氣喘，汗出，欬動肩背，取之膺中外腧，背三節五藏之傍，以手疾按之，快然乃刺之，取之缺盆中以越之。",
+          "url": "https://cloudtcm.com/shu/t1/25/23"
+        },
+        {
+          "source_zh": "針灸甲乙經",
+          "excerpt_zh": "肺系急，胸中痛，惡寒，胸滿悒悒然，善嘔膽，胸中熱，喘，逆氣，氣相追逐，多濁唾，不得息，肩背風，汗出，面腹腫，鬲中食噎，不下食，喉痹，肩息肺脹，皮膚骨痛，寒熱煩滿，中府主之",
+          "url": "https://cloudtcm.com/shu/t1/326/106"
+        },
+        {
+          "source_zh": "備急千金要方",
+          "excerpt_zh": "上氣咳嗽，短氣氣滿，食不下，灸肺募五十壯。",
+          "url": "https://cloudtcm.com/shu/t1/550/1274"
+        },
+        {
+          "source_zh": "針灸大成",
+          "excerpt_zh": "主腹脹，四肢腫，食不下，喘氣胸滿，肩背痛，嘔啘，咳逆上氣，肺系急，肺寒熱，胸悚悚，膽熱嘔逆，咳唾濁涕，風汗出，皮痛面腫，少氣不得臥，傷寒胸中熱，飛尸遁疰，癭瘤",
+          "url": "https://cloudtcm.com/shu/t1/324/125"
+        }
+      ],
+      "reason": "兩句引文原文不動,從操作欄移到歷史文獻欄並標註非操作指引。",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://cloudtcm.com/acupoint/161",
+          "locator": "CloudTCM 中府頁轉錄;古籍原版本未核(SOURCE_PENDING)"
+        }
+      ]
+    }
+  ]
+}
