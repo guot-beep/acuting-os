@@ -78,5 +78,16 @@
     },
     "source_recheck_queue_untouched": true,
     "canonical_writes_performed": 0
+  },
+  "round9_atropine_fix_20261224": {
+    "base_main_sha": "53bd0a20",
+    "atropine_setid_updated_to": "fbfdf718-befe-ad22-e053-6294a90a3715",
+    "atropine_label_title": "ATROPINE SULFATE INJECTION, SOLUTION [MEDEFIL, INC.]",
+    "items_total_in_pharm_split": 20,
+    "changes_per_p07_atropine_returned_4": [
+      "Replaced auto-injector 4a4fa6e8 with IV Medefil fbfdf718 covering bradycardia, antisialagogue & organophosphate indications",
+      "Updated dailymed_setid, dailymed_label_title, dailymed_url, boxed_warning_checked_note_zh/_en, and all field_sources keys together so zero fields still reference ophthalmic a116af5c",
+      "Restricted drug_interactions_en/_zh strictly to §7.1 Mexiletine (removed 2 non-label sentences) and corrected ZH term to 生物可用率"
+    ]
   }
 }
