@@ -42,7 +42,7 @@
 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `9c276786` | 待核准 135(Ting 133 · SOL/安全 50) · **修正稿在 main** | not_ready |
 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `0d769854` | 待核准 307(Ting 0 · SOL/安全 162) | not_ready |
-| `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | **退件 13** · 待核准 82(Ting 0 · SOL/安全 82) · **修正稿在 `data/staging/package12_main_safety_zh_c9/`** | not_ready |
+| `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | **退件 28** · 待核准 67(Ting 0 · SOL/安全 67) · **修正稿在 `data/staging/package12_main_safety_zh_c9/`** | not_ready |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) · **修正稿在 main** | not_ready |
 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `74b13405` | 待核准 123(Ting 68 · SOL/安全 116) · **修正稿在 main** | not_ready |
 | `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `9a7f2540` | 待核准 89(Ting 64 · SOL/安全 28) · **修正稿在 main** | not_ready |
@@ -169,7 +169,7 @@
 node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_cards.patch.json --approvals data/ingest/approvals/<核准檔>.json
 ```
 
-**Package 12 中文安全欄**:95 條對讀完。82 條留(改了 9 條用字),13 條退:中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_13.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
+**Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
 ### 📋 Package 20 考綱缺卡(`package20_board_gap_cards`)— Ting 2026-12-23 授權,**研究與 staging 可開工**
 
