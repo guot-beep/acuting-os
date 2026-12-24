@@ -3,7 +3,7 @@
   "package_id": "package17",
   "batch": "urgent_8_points_sibling_safety_corrections",
   "branch": "antigravity/p17-b1-native-and-urgent-siblings-20261221",
-  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "base_main_sha": "fa8b3248",
   "scope": "Fix 15 lingering unsafe sibling-field contradictions (including opposite-direction LU1.cautions typo and residual perpendicular depths on ST12, LU1, LR14, CV14, LR13, GB25, BL23) discovered during A2 cross-check of the 8 urgent safety points, with zero overlap against urgent_safety_corrections.patch.json (f2d0e5a4), B1 native, or B2.",
   "items": [
     {
@@ -84,111 +84,6 @@
       "expect": "嚴禁直刺過深，宜直刺 0.3-0.5 寸，深刺易傷及鎖骨下動靜脈及肺尖引起氣胸。",
       "value": "嚴禁直刺與深刺！穴下正對肺尖與鎖骨下動靜脈，僅限淺斜刺 0.2～0.3 寸或指壓，以防氣胸或大血管／臂神經叢損傷（已修正原「宜直刺 0.3-0.5 寸」矛盾舊文）。",
       "reason": "Legacy ST12.cautions string still instructs \"宜直刺 0.3-0.5 寸\", contradicting ST12.needling safety correction.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
-          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.urgent_siblings.LU1.cautions",
-      "op": "correct",
-      "record_id": "LU1",
-      "field": "cautions",
-      "expect": "嚴禁向外側或深刺，宜向外斜刺 0.5-0.8 寸，以免傷及肺臟造成氣胸。",
-      "value": "嚴禁向內側或垂直深刺，宜向外側（朝肩關節方向）斜刺或平刺 0.5～0.8 寸，以免刺傷肺臟造成氣胸（修正原「嚴禁向外側…宜向外斜刺」方向自我矛盾錯誤）。",
-      "reason": "CRITICAL OPPOSITE-DIRECTION TYPO in canonical LU1.cautions (\"嚴禁向外側或深刺，宜向外斜刺 0.5-0.8 寸\" — laterally is the safe direction, MEDIAL/perpendicular causes pneumothorax!).",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
-          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.urgent_siblings.LU1.acumethod_zh",
-      "op": "correct",
-      "record_id": "LU1",
-      "field": "acumethod_zh",
-      "expect": "直刺0.3～0.5寸，局部酸脹\n\n向外斜刺0.5-0.8寸，局部酸脹，針感可向前胸及上肢放散。不可向內側深刺，以免傷及肺臟。\n\n《素問·刺禁論》：刺膺中陷中肺，為喘逆仰息。\n\n《針灸大成》：針三分，留五呼，灸五壯。\n\n課件：向胸部外側斜刺 0.5–0.8 吋。切勿向內側深刺（氣胸風險）。\n【eLotus/AD 對照】第 1 肋間隙乳頭外 2 寸，向外斜刺 0.5-0.8 寸。",
-      "value": "向外側（朝肩關節方向）斜刺或平刺 0.5～0.8 寸；嚴禁垂直進針或向胸腔內側深刺，以防刺傷肺臟致氣胸（已移除原「直刺 0.3～0.5 寸」衝突首行）。",
-      "reason": "Sibling field LU1.acumethod_zh still leads with conflicting unsafe \"直刺0.3～0.5寸\" over 1st intercostal space/lung apex.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
-          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.urgent_siblings.LU1.acumethod_en",
-      "op": "deepen",
-      "record_id": "LU1",
-      "field": "acumethod_en",
-      "expect": "Oblique insertion 0.5–0.8 cun laterally toward shoulder in 1st intercostal space. Front-Mu of Lung & Meeting point of Lung and Spleen channels (Zhongfu). CAUTION: STRICTLY AVOID DEEP MEDIAL PERPENDICULAR INSERTION TO PREVENT PNEUMOTHORAX.",
-      "value": "Oblique insertion 0.5–0.8 cun laterally toward shoulder in 1st intercostal space. Front-Mu of Lung & Meeting point of Lung and Spleen channels (Zhongfu). CAUTION: STRICTLY AVOID DEEP MEDIAL PERPENDICULAR INSERTION TO PREVENT PNEUMOTHORAX. (Verified consistent with LU1.acumethod_zh: lateral oblique/transverse 0.5–0.8 cun away from thoracic cavity ONLY; NEVER insert perpendicularly or medially.)",
-      "reason": "Bilingual English pair kept synchronized with corrected LU1.acumethod_zh.",
       "sources": [
         {
           "type": "who",

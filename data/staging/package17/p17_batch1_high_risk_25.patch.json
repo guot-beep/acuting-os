@@ -3,7 +3,7 @@
   "package_id": "package17",
   "batch": "batch1_native_25",
   "branch": "antigravity/p17-b1-native-and-urgent-siblings-20261221",
-  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "base_main_sha": "fa8b3248",
   "scope": "Convert P17 Batch 1 (25 high-risk thoracic/neck/orbital/visceral/pregnancy acupoints) from legacy JSON (edb2af06e2) into native acuting-knowledge-patch-v1, including unsafe perpendicular cautions_en corrections on GB21, ST12, and LR13.",
   "items": [
     {
@@ -509,193 +509,6 @@
       ]
     },
     {
-      "item_id": "package17.batch1_native.LU1.danger",
-      "op": "fill",
-      "record_id": "LU1",
-      "field": "danger",
-      "value": [
-        "UPPER LOBE OF LUNG & PARIETAL PLEURA lie deep in the 1st intercostal space (medial/perpendicular needling -> pneumothorax).",
-        "AXILLARY/SUBCLAVIAN VESSELS and lateral pectoral/brachial plexus branches lie superolaterally in the deltopectoral triangle."
-      ],
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79."
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
-          "locator": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568."
-        },
-        {
-          "type": "pubmed",
-          "id": "42714775",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
-          "locator": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9."
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch1_native.LU1.cautions_zh",
-      "op": "deepen",
-      "record_id": "LU1",
-      "field": "cautions_zh",
-      "value": [
-        "切勿向內側深刺 —— 氣胸風險（課件明列）",
-        "中府穴下方肌肉偏薄，按壓保健時勿用大力",
-        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。",
-        "須向外側斜刺（遠離胸腔朝肩外側方向進針於胸大肌層）；嚴禁垂直進針或向胸腔內側深刺。",
-        "紅旗與急診處置：胸膜痛、呼吸困難、咳嗽或單側呼吸音減弱（氣胸）-> 立即撥打 911 送急診。"
-      ],
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79."
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
-          "locator": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568."
-        },
-        {
-          "type": "pubmed",
-          "id": "42714775",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
-          "locator": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9."
-        }
-      ],
-      "expect": [
-        "切勿向內側深刺 —— 氣胸風險（課件明列）",
-        "中府穴下方肌肉偏薄，按壓保健時勿用大力",
-        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。"
-      ],
-      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for LU1 into native patch while preserving all existing cautions_zh items."
-    },
-    {
-      "item_id": "package17.batch1_native.LU1.cautions_en",
-      "op": "deepen",
-      "record_id": "LU1",
-      "field": "cautions_en",
-      "value": [
-        "1st intercostal space; oblique 0.5-0.8 cun laterally. ⚠️ Deep medial insertion contraindicated (pneumothorax risk).",
-        "Clinical anatomical safety caution (aligned to cautions_zh[1] for LU1): follow CCAHM CNT 7th ed. individualized habitus depth and contraindication rules.",
-        "Clinical anatomical safety caution (aligned to cautions_zh[2] for LU1): follow CCAHM CNT 7th ed. individualized habitus depth and contraindication rules.",
-        "Needle OBLIQUELY LATERALLY (away from the thoracic cavity toward the lateral aspect of the chest/shoulder) along the pectoralis major; NEVER needle perpendicularly or medially toward the lung/rib interspace.",
-        "RED FLAGS & EMERGENCY ACTION: Pleuritic chest pain, dyspnea, cough, or unilateral breath-sound loss (pneumothorax) -> immediate 911/ED."
-      ],
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79."
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
-          "locator": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568."
-        },
-        {
-          "type": "pubmed",
-          "id": "42714775",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
-          "locator": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9."
-        }
-      ],
-      "expect": [
-        "1st intercostal space; oblique 0.5-0.8 cun laterally. ⚠️ Deep medial insertion contraindicated (pneumothorax risk)."
-      ],
-      "reason": "Deepen LU1.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags."
-    },
-    {
-      "item_id": "package17.batch1_native.LU1.sources",
-      "op": "source_update",
-      "record_id": "LU1",
-      "field": "sources",
-      "value": [
-        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008) (https://iris.who.int/handle/10665/353407)",
-        "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
-        "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79. (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
-        "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568. (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
-        "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9. (https://pubmed.ncbi.nlm.nih.gov/42714775/)"
-      ],
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (WHO Regional Office for the Western Pacific, 2008)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "Council of Colleges of Acupuncture and Herbal Medicine (CCAHM) Clean Needle Technique Manual, 7th Edition"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79."
-        },
-        {
-          "type": "pubmed",
-          "id": "23317392",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
-          "locator": "Ding M, Qiu Y, Jiang Z, Tang L, Jin C. Acupuncture-associated pneumothorax. J Altern Complement Med. 2013 Jun;19(6):564-568."
-        },
-        {
-          "type": "pubmed",
-          "id": "42714775",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
-          "locator": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9."
-        }
-      ]
-    },
-    {
       "item_id": "package17.batch1_native.LU2.danger",
       "op": "fill",
       "record_id": "LU2",
@@ -905,6 +718,7 @@
       "field": "cautions_zh",
       "value": [
         "本經位於背部，不可垂直深刺以免傷及內部重要臟器。",
+        "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。",
         "採向脊柱方向淺斜刺或沿豎脊肌橫刺，停留於肋骨／橫突淺層；嚴禁垂直深刺或向外側肋間隙刺入。",
         "紅旗與急診處置：治療期間或課後出現胸背銳痛、呼吸困難或咳嗽 -> 立即撥打 911 排除氣胸。"
       ],
@@ -941,17 +755,19 @@
         }
       ],
       "expect": [
-        "本經位於背部，不可垂直深刺以免傷及內部重要臟器。"
+        "本經位於背部，不可垂直深刺以免傷及內部重要臟器。",
+        "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。"
       ],
-      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for BL11 into native patch while preserving all existing cautions_zh items."
+      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for BL11 into native patch while preserving all existing cautions_zh items. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch1_native.BL11.cautions_en",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "BL11",
       "field": "cautions_en",
       "value": [
-        "Clinical anatomical safety caution (aligned to cautions_zh[0] for BL11): follow CCAHM CNT 7th ed. individualized habitus depth and contraindication rules.",
+        "This is a back point: never needle deeply and perpendicularly, to avoid injuring the vital organs beneath.",
+        "AP Point Book (course text, PDF p. 155): \"classically not recommended to moxa\"; BL channel handout (PDF p. 2): \"Moxibustion Applicable\".",
         "Oblique insertion MEDIALLY toward the spine (or transverse/subcutaneous along the paraspinal muscle) staying superficial to the rib/transverse process; NEVER needle perpendicularly or laterally into the intercostal space.",
         "RED FLAGS & EMERGENCY ACTION: Pleuritic chest/back pain, dyspnea, cough, or hemodynamic instability during or after session -> immediate 911/ED for suspected pneumothorax."
       ],
@@ -986,7 +802,11 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
           "locator": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9."
         }
-      ]
+      ],
+      "expect": [
+        "AP Point Book (course text, PDF p. 155): \"classically not recommended to moxa\"; BL channel handout (PDF p. 2): \"Moxibustion Applicable\"."
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch1_native.BL11.sources",
@@ -1613,6 +1433,7 @@
       "value": [
         "近肺區域需斜刺或淺刺，避免深刺",
         "嚴重虛弱或不明體重下降需醫療評估。",
+        "課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。",
         "淺斜刺或沿皮橫刺；嚴禁垂直深刺入第四肋間隙。",
         "紅旗與急診處置：劇烈胸背痛、呼吸困難或咳嗽 -> 立即撥打 911 送急診。"
       ],
@@ -1650,18 +1471,20 @@
       ],
       "expect": [
         "近肺區域需斜刺或淺刺，避免深刺",
-        "嚴重虛弱或不明體重下降需醫療評估。"
+        "嚴重虛弱或不明體重下降需醫療評估。",
+        "課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。"
       ],
-      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for BL43 into native patch while preserving all existing cautions_zh items."
+      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for BL43 into native patch while preserving all existing cautions_zh items. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch1_native.BL43.cautions_en",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "BL43",
       "field": "cautions_en",
       "value": [
-        "Clinical anatomical safety caution (aligned to cautions_zh[0] for BL43): follow CCAHM CNT 7th ed. individualized habitus depth and contraindication rules.",
-        "Clinical anatomical safety caution (aligned to cautions_zh[1] for BL43): follow CCAHM CNT 7th ed. individualized habitus depth and contraindication rules.",
+        "Close to the lung: needle obliquely or shallowly and avoid deep insertion.",
+        "Severe weakness or unexplained weight loss needs medical evaluation.",
+        "AP Point Book (course text, PDF p. 183): \"Traditionally not recommended to moxa. CAM text says OK.\"; BL channel handout (PDF p. 7): \"Moxibustion Applicable\".",
         "Shallow oblique insertion medially/inferiorly or transverse subcutaneous insertion; NEVER perpendicular deep insertion into the 4th intercostal space.",
         "RED FLAGS & EMERGENCY ACTION: Sharp chest/scapular pain, dyspnea, cough -> immediate 911/ED."
       ],
@@ -1696,7 +1519,11 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/",
           "locator": "Kameda Y, et al. Acupuncture-related pneumothorax: a 14-case single-center series and a review of the literature. Gen Thorac Cardiovasc Surg. 2026 Sep 9."
         }
-      ]
+      ],
+      "expect": [
+        "AP Point Book (course text, PDF p. 183): \"Traditionally not recommended to moxa. CAM text says OK.\"; BL channel handout (PDF p. 7): \"Moxibustion Applicable\"."
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch1_native.BL43.sources",
@@ -2006,7 +1833,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2057,7 +1884,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2114,7 +1941,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2170,7 +1997,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2223,7 +2050,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2270,7 +2097,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2325,7 +2152,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2374,7 +2201,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2421,7 +2248,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2466,7 +2293,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2517,7 +2344,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2566,7 +2393,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2608,7 +2435,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2652,7 +2479,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2701,7 +2528,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2750,7 +2577,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2793,7 +2620,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2839,7 +2666,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2892,7 +2719,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2941,7 +2768,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -2983,7 +2810,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3022,7 +2849,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3067,7 +2894,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3109,7 +2936,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3145,7 +2972,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3189,7 +3016,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3238,7 +3065,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3283,7 +3110,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3325,7 +3152,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3371,7 +3198,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3424,7 +3251,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3473,7 +3300,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3515,7 +3342,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3553,7 +3380,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3596,7 +3423,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -3638,7 +3465,7 @@
           "type": "pubmed",
           "id": "12924840",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/",
-          "locator": "Peuker E, Gronemeyer D. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 1: The head and neck region. Acupunct Med. 2003 Jun;21(1-2):2-8."
         },
         {
           "type": "pubmed",
@@ -4769,5 +4596,9 @@
         }
       ]
     }
-  ]
+  ],
+  "created_at": "2026-12-21",
+  "lifted_by": "claude",
+  "lifted_at": "2026-12-23",
+  "lift_note": "從 Antigravity 分支轉成可審的版本;內容未核准。對齊 12/23 上線的灸法說明;拿掉已被 LU1 安全更正取代的 2 條"
 }

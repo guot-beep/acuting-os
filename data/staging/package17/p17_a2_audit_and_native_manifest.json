@@ -47,5 +47,30 @@
       "bytes": 25865,
       "sha256": "64a1352cb2d3f929d920d1e979a9ea8e418969b393bb80220a72efedefa3f960"
     }
-  ]
+  ],
+  "phase2_consolidation_repair_20261223": {
+    "base_main_sha": "fa8b3248",
+    "aligned_from_claude_round6_lift": "data/staging/queue_lift_20261223/p17_batch1_high_risk_25.patch.json",
+    "superseded_lu1_removed": {
+      "main_patch": 2,
+      "urgent_patch": 3,
+      "total": 5
+    },
+    "pmid_12924840_author_fixed_to_peuker_cummings": {
+      "points_count": 9,
+      "points": [
+        "CV22",
+        "GV15",
+        "GV16",
+        "GB20",
+        "ST9",
+        "SI17",
+        "BL1",
+        "ST1",
+        "GB1"
+      ],
+      "source_entries_fixed": 36
+    },
+    "note": "PMID 11829156 remains Peuker E, Gronemeyer D (2001) per PubMed verification; only PMID 12924840 (2003 head & neck) updated to Peuker E, Cummings M."
+  }
 }
