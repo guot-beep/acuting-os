@@ -6,6 +6,7 @@
 - **引擎**:新增 `placeholder_line`,擋「aligned to cautions_zh[1]」「listed on the canonical Chinese card」這類替代句。`test-knowledge-ingest.js` 41/41。
 - **模擬入庫**:692 條、0 擋;英文找不到孕期警告的穴 27 → 13。24 支驗證器 21 支過,3 支紅的原因跟第六輪相同(BL40、EX-LE8、寫死現況的測試)。
 - **SOL 題組**:`docs/research_packs/sol_batches_20261224/` 10 份、47 題,涵蓋 608/1,385 條載入的待 SOL 條目;只整理,沒有裁定。
+- **考綱缺卡、圖譜連結**:兩份清單寫在共同交接(2026-12-24 兩節);缺卡扣掉 P20 後剩病症 4 張、西藥 4 類;症狀走不到病症 66/154。只量,不改卡。
 - **改稿說明**:P17 正文 9 條夾「已修正原「直刺…」」,清掉並讓引擎擋下;醫學內容不變。
 
 ## 2026-12-23 — 考綱「Dysuria」連到症狀卡(Claude;Ting「把 Dysuria 連到症狀卡」)
