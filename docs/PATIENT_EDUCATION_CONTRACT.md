@@ -130,7 +130,7 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 
 | 步驟 | 畫面 | 呼叫 | 規則 |
 |---|---|---|---|
-| 1 最新病情 | checkout 帶出目前狀態 | `resolveClinicalState()`、`resolveThermalSensation()` | 「不知道」要顯示成「還沒問」,不能留白或顯示成「沒有」 |
+| 1 最新病情 | checkout 帶出目前狀態 | `resolveClinicalState()`、`resolveThermalSensation()`;每條 `requires` 一律問 `resolveRequirement()` | 「不知道」要顯示成「還沒問」,不能留白或顯示成「沒有」 |
 | 2 急症攔截 | 在所有衛教之前 | `assessRedFlags()` | 急症或當日就醫:不顯示生活衛教與外部 AI 按鈕。`manualConfirmationRequired`:停下來請醫師判斷 |
 | 3 候選建議 | 依結構化連結列出 | `collectTriggers()` | 只列候選,不預先勾選;不讀學習層 |
 | 4 選擇與編輯 | 醫師選 0–3 條 | `requires` 逐條對步驟 1 | 被擋的要顯示原因;醫師放行要寫理由。改過的文字標「醫師修改」,**不能進 Mode B**,翻譯也失效 |
