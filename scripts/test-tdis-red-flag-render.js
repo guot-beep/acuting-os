@@ -11,8 +11,8 @@
  *   F7 沒有一條寫「119」(使用者在美國,要打 911;原有 15 張,Ting 2026-12-23 核准改字)
  *   F8 來源欄自稱沒查證的卡,清單開頭要寫「紅旗來源尚未查證」(只有補寫部分待查的寫「部分」);其他卡不准有。
  *      這一條連病症卡一起查:兩種卡走同一個 redFlagRows(病症卡 111 張,Ting 2026-12-23 核准)
- *   F9 病症卡:登記檔記著「找過官方來源、沒找到」的那一條紅旗,後面要寫「查無官方出處」(27 條,Ting 2026-12-23 核准);
- *      有出處的、卡片來源欄另外列了出處的、登記檔位置對不上的,都不准標
+ *   F9 病症卡:登記檔記著「找過官方來源、沒找到」的那一條紅旗,後面要寫「查無官方出處」(37 條,Ting 2026-12-23 核准);
+ *      有出處的(含白名單以外補上的 non_whitelist_evidence)、登記檔位置對不上的,都不准標
  * 負控在最後:拿掉渲染、弄壞物件形狀、拿掉標籤查表、拿掉來源改寫、把 911 換回 119、拿掉來源標示、
  * 拿掉標示的判斷、把「部分」當整份、把整份當「部分」,每一種都要被抓到。
  *
@@ -103,21 +103,21 @@ const kindOf = new Map(SHAPES.map((r) => [r.id, r.kind]));
 /* F9 的期望值從來源檔算:用紅旗文字去登記檔找同一張卡的記錄,不看位置,跟渲染端走不同的路。 */
 const registry = JSON.parse(fs.readFileSync(path.join(ROOT, "data/pathology/red_flag_registry.json"), "utf8")).records;
 const NO_SOURCE = { bilingual: "查無官方出處", english: "No official source found" };
-const isEmpty = (f) => !(f.evidence || []).some((e) => e.source_url);
+const isEmpty = (f) => ![...(f.evidence || []), ...(f.non_whitelist_evidence || [])].some((e) => e.source_url);
 const recordFor = (r, text) => registry.find((f) => f.entity_id === r.id && f.trigger_zh === text);
-const citesFlags = (r) => noteOf(r).trim() !== "";
 const lacksSource = (r) => (r.red_flags_zh || []).map((v) => { const f = !isObj(v) && recordFor(r, v); return !!f && isEmpty(f); });
 const URL1 = [{ source_url: "https://example.org/a", quote_en: "quote" }];
-const FLAG_CASES = [   // [說明, 該不該標, 登記檔的 evidence, 改寫卡片]
+const FLAG_CASES = [   // [說明, 該不該標, 登記檔的 evidence, 改寫卡片, 白名單以外的出處]
   ["登記檔沒找到、卡片也沒列", true, [], {}],
   ["登記檔有出處", false, URL1, {}],
-  ["卡片來源欄列了學會文件", false, [], { field_sources: { red_flags_zh: ["AAOS — Sprained Ankle"] } }],
+  ["卡片來源欄列了學會文件、登記檔沒找到", true, [], { field_sources: { red_flags_zh: ["AAOS — Sprained Ankle"] } }],
   ["登記檔的位置對不上", false, [], { red_flags_zh: ["別的紅旗"], red_flags_en: ["another flag"] }],
   ["紅旗自己帶出處", false, [], { red_flags_zh: [{ finding: "紅旗", source: "NIDDK" }], red_flags_en: [{ finding: "flag", source: "NIDDK" }] }],
   ["沒有登記檔記錄", false, null, {}],
-].map(([why, want, evidence, over], i) => {
+  ["白名單以外補了出處", false, [], {}, URL1],
+].map(([why, want, evidence, over, extra], i) => {
   const id = `cond.flag_case_${i}`, rf = `rf.flag_case_${i}`;
-  if (evidence) K.redFlagRegistry.records.push({ id: rf, entity_id: id, trigger_zh: "紅旗", trigger_en: "flag", provenance_status: evidence.length ? "sourced" : "not_found", evidence });
+  if (evidence) K.redFlagRegistry.records.push({ id: rf, entity_id: id, trigger_zh: "紅旗", trigger_en: "flag", provenance_status: evidence.length ? "sourced" : "not_found", evidence, ...(extra && { non_whitelist_evidence: extra }) });
   return { why, want, id, name_zh: `條 ${i}`, name_en: `Case ${i}`, red_flags_zh: ["紅旗"], red_flags_en: ["flag"], red_flag_record_ids: [rf], ...over };
 });
 K.conditionCanon.records.push(...FLAG_CASES);
@@ -130,7 +130,7 @@ function auditNoSource(source) {
     const cards = openDx(source, mode)();
     for (const r of [...records, ...conditions, ...FLAG_CASES]) {
       const html = cards.get(r.id) || "", rows = [...html.matchAll(/<li class="k-red-flag-item">([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]));
-      const want = caseOf.has(r.id) ? [caseOf.get(r.id)] : lacksSource(r).map((x) => x && !citesFlags(r));
+      const want = caseOf.has(r.id) ? [caseOf.get(r.id)] : lacksSource(r);
       if (rows.length !== flagsOf(r, mode).length) { bad.push(`${r.id}/${mode} 印 ${rows.length} 條`); continue; }
       rows.forEach((text, i) => {
         const got = text.endsWith(NO_SOURCE[mode]);
@@ -221,9 +221,9 @@ const label = auditLabel(SRC), n = label.seen, shapes = (k) => SHAPES.filter((r)
 const live = [...records, ...conditions].filter((r) => flagsOf(r, "bilingual").length), open = live.filter(isOpen);
 ok(conditions.length > 0 && !label.bad.length, `F8 來源欄自稱沒查證的卡,清單開頭都有標:病名卡整份 ${n.tdis.all / 2}、部分 ${n.tdis.part / 2},病症卡整份 ${n.cond.all / 2}、部分 ${n.cond.part / 2};其餘 ${(n.tdis.none + n.cond.none) / 2} 張不標;${SHAPES.length} 種寫法的判定都對,不符 ${label.bad.length}${few(label.bad)}`);
 
-const nosrc = auditNoSource(SRC), lacking = conditions.filter((r) => lacksSource(r).some(Boolean)), mark = lacking.filter((r) => !citesFlags(r)), disputed = lacking.filter(citesFlags);
+const nosrc = auditNoSource(SRC), lacking = conditions.filter((r) => lacksSource(r).some(Boolean)), added = registry.filter((f) => (f.non_whitelist_evidence || []).length);
 const count = (list) => list.reduce((s, r) => s + lacksSource(r).filter(Boolean).length, 0);
-ok(registry.length > 0 && nosrc.seen.plain > 0 && nosrc.seen.marked === count(mark) * 2 && !nosrc.bad.length, `F9 登記檔查無官方出處的 ${count(mark)} 條(${mark.length} 張病症卡)後面都有標,其餘 ${nosrc.seen.plain / 2} 條不標(含卡片另外列了出處的 ${count(disputed)} 條、${disputed.length} 張);${FLAG_CASES.length} 種情形的判定都對,不符 ${nosrc.bad.length}${few(nosrc.bad)}`);
+ok(registry.length > 0 && nosrc.seen.plain > 0 && nosrc.seen.marked === count(lacking) * 2 && !nosrc.bad.length, `F9 登記檔查無官方出處的 ${count(lacking)} 條(${lacking.length} 張病症卡)後面都有標,其餘 ${nosrc.seen.plain / 2} 條不標(含白名單以外補了出處的 ${added.length} 條);${FLAG_CASES.length} 種情形的判定都對,不符 ${nosrc.bad.length}${few(nosrc.bad)}`);
 
 // ---- 負控:每一種都要真的改到程式,而且數字要對得上 ----
 const cut = (from, to) => { const out = SRC.replace(from, to); if (out === SRC) throw new Error(`負控沒有改到程式,測試無效:${from}`); return out; };
@@ -249,11 +249,11 @@ const N9 = mislabel("const partial = ", "const partial = true || "), nAdmit = op
 ok(N9 === nAdmit * 2, `負控:把整份當「部分」,只承認沒查的 ${nAdmit} 張 × 2 抓到(抓到 ${N9})`);
 
 const wrongMark = (from, to) => auditNoSource(cut(from, to)).bad.length, yes = FLAG_CASES.filter((r) => r.want).length;
-const N10 = wrongMark("${aligned && rfNoSource(c, f) ?", "${false ?");
-ok(N10 === (count(mark) + yes) * 2, `負控:拿掉「查無官方出處」,${count(mark) + yes} 條(含假卡)× 2 全部抓到(抓到 ${N10})`);
-const N11 = wrongMark("const rfNoSource = (c, f) => f.provenance", "const rfNoSource = (c, f) => (c = {}) && f.provenance");
-ok(N11 === (count(disputed) + 1) * 2, `負控:不看卡片自己列的出處,${count(disputed) + 1} 條 × 2 抓到(抓到 ${N11})`);
-const N12 = wrongMark("${aligned && rfNoSource(c, f) ?", "${f && rfNoSource(c, f) ?");
+const N10 = wrongMark("${aligned && rfNoSource(f) ?", "${false ?");
+ok(N10 === (count(lacking) + yes) * 2, `負控:拿掉「查無官方出處」,${count(lacking) + yes} 條(含假卡)× 2 全部抓到(抓到 ${N10})`);
+const N11 = wrongMark(" && !asList(f.non_whitelist_evidence).length", "");
+ok(N11 === (added.length + 1) * 2, `負控:不看白名單以外補的出處,${added.length + 1} 條 × 2 抓到(抓到 ${N11})`);
+const N12 = wrongMark("${aligned && rfNoSource(f) ?", "${f && rfNoSource(f) ?");
 ok(N12 > 0, `負控:位置對不上也標,抓到 ${N12}`);
 
 console.log(fail ? `FAIL test-tdis-red-flag-render: ${fail}` : "PASS test-tdis-red-flag-render"); process.exit(fail ? 1 : 0);

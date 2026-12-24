@@ -335,8 +335,10 @@ function templateSentences(patch) {
   return seen;
 }
 /* 穴位檔的中文側沒有 _zh 後綴(361.json:contraindications ↔ contraindications_en;經外奇穴:cautions ↔ cautionsEn)。
+ * 考點兩欄(exam_importance、exam_pearl)全庫中文側都沒有後綴。新增記錄與補欄位都走 siblingKey,不能只用 siblingOf。
  * 2026-12-21 契約:不另開 contraindications_zh(同一個欄位長兩種形狀),改由這張表認得既有的配對。 */
-const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "cautions", needlingEn: "needling", locationEn: "location" };
+const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "cautions", needlingEn: "needling", locationEn: "location",
+  exam_importance_en: "exam_importance", exam_pearl_en: "exam_pearl" };
 /** 英文欄的中文側:先看 _zh;記錄沒有 _zh 而有不帶後綴的中文欄時,用那一欄。 */
 const siblingKey = (field, rec, pend = {}) => {
   const normal = siblingOf(field), bare = BARE_ZH_SIDE[field];
@@ -398,6 +400,8 @@ function checkRefs(store, value, reasons, selfId) {
   }
 }
 
+const proseList = (v) => strings(v).join("。");
+
 /** 一條 item 的完整判定。pending = 同一包裡排在它前面的條目寫入後的狀態(用來判雙語對側)。 */
 function judge(store, patch, item, approvals, pendingByRecord, templates) {
   const reasons = [];
@@ -422,6 +426,8 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
   if (note) textProblems.push(`internal_note_in_content: 「${note}」是開發註記,寫進 manifest,不印到卡片上`);
   const broken = proseOf(item).map((s) => { const m = s.match(K.BROKEN_TEXT_RE); return m && s.slice(Math.max(0, m.index - 12), m.index + m[0].length + 8); }).find(Boolean);
   if (broken) textProblems.push(`broken_text: 「…${broken}…」是壞句或沒填到的值`);
+  const empty = proseOf(item).find((s) => K.PLACEHOLDER_LINE_RE.test(s));
+  if (empty) textProblems.push(`placeholder_line: 「${empty.slice(0, 70)}」沒有內容,要逐行翻出對側那一句`);
   if (templates && item.value && typeof item.value === "object" && !Array.isArray(item.value)) {
     for (const [k, v] of Object.entries(item.value)) {
       const n = typeof v === "string" ? (templates.get(`${item.field}.${k}::${v.trim()}`) || new Set()).size : 0;
@@ -451,7 +457,7 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
         if (clash) { reasons.push(`possible_duplicate: "${clash}" 已是 ${other.id} 的名稱/別名`); break; }
       }
       for (const k of Object.keys(rec)) {
-        for (const p of bilingualProblems(k, rec[k], rec[siblingOf(k)])) reasons.push(p);
+        for (const p of bilingualProblems(k, rec[k], rec[siblingKey(k, rec)])) reasons.push(p);
       }
       for (const k of Object.keys(rec)) if (!isEmpty(rec[k])) checkShape(store, collection, k, rec[k], reasons);
       const refsOnly = { ...rec };
@@ -515,6 +521,15 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
         checkRefs(store, item.value, reasons, item.record_id);
       }
       if (steps.length === 1 && !isEmpty(after)) checkShape(store, collection, steps[0].key, after, reasons);
+      if (/^(cautions|danger|contraindications)/.test(steps[0].key)) {
+        // 只跟卡上中文針法比;針法本身要改就在同一包一起改
+        const card = K.needleDepths(proseList(pend.needling !== undefined ? pend.needling : existing.needling));
+        const kept = strings(current), deepest = Math.max(...card);
+        // 原句一字不改、只在後面接新句的行,只看新接的部分
+        const added = (s) => kept.reduce((t, c) => t.split(c.replace(/[.。]$/, "")).join(""), s);
+        const deep = card.length && strings(after).find((s) => K.needleDepths(added(s)).some((n) => n > deepest));
+        if (deep) textProblems.push(`depth_deeper_than_card: 警告新寫的寸數比卡上針法(最深 ${deepest} 寸)深:「${deep.slice(0, 60)}」`);
+      }
       const sib = siblingKey(steps[0].key, existing, pend);
       if (steps.length === 1 && sib) {
         const sibVal = pend[sib] !== undefined ? pend[sib] : existing[sib];
