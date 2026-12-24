@@ -11,6 +11,7 @@
   const label = (en, zh) => `<span class="cb-en" lang="en">${esc(en)}</span><span class="cb-zh" lang="zh-Hant">${esc(zh)}</span>`;
   const languageKey = "acuting-clinical-label-language";
   function labelMode() {
+    if (root.document?.body?.dataset?.contentMode === "english") return "en";
     try {
       const value = root.localStorage.getItem(languageKey);
       return value === "en" || value === "zh" ? value : "both";
@@ -18,8 +19,18 @@
       return "both";
     }
   }
+  // Global EN is a display override. Restore the saved clinical preference on return.
+  function syncLabels() {
+    const mode = labelMode();
+    root.document.querySelectorAll("[data-cb-mode]").forEach(el => { el.dataset.cbMode = mode; });
+    root.document.querySelectorAll("select[data-cb-language]").forEach(el => {
+      el.value = mode;
+      el.disabled = root.document.body.dataset.contentMode === "english";
+    });
+  }
+  root.document?.addEventListener("acuting:content-mode", syncLabels);
   function languageControl(mode) {
-    return `<label class="ps-language">語言 Language<select data-cb-language>
+    return `<label class="ps-language">語言 Language<select data-cb-language${root.document?.body?.dataset?.contentMode === "english" ? " disabled" : ""}>
       <option value="both"${mode === "both" ? " selected" : ""}>EN + 繁中</option>
       <option value="en"${mode === "en" ? " selected" : ""}>English</option>
       <option value="zh"${mode === "zh" ? " selected" : ""}>繁體中文</option>

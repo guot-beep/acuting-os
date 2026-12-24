@@ -161,3 +161,250 @@
 
   route();
 })();
+
+// Late-rendered workspace chrome outside the data-mode-* templates. Keep form
+// nodes and listeners intact. Never match a translation against record bodies.
+(function workspaceLanguage() {
+  const labels = {
+    "工作區 Workspaces": "Workspaces",
+    "主要工作區": "Main workspaces",
+    "匯入穴位資料(不是病例;病例請到病例頁的「⋯ 更多 → 匯入病例」)": "Import point data only. To import cases, use Cases → More → Import cases.",
+    "My Clinical Notes · 筆記進出": "Clinical notes transfer",
+    "快速操作 Quick actions": "Quick actions",
+    "搜尋 Search": "Search",
+    "上一頁 Back": "Back",
+    "選單 Menu": "Menu",
+    "鑑別表格子 Comparison cells": "Comparison cells",
+    "GB93 Candidate Links / 耳穴候選查證": "GB93 candidate links",
+    "候選碼只用於查證，不是正式穴位資料。確認名稱、耳區、定位圖與來源後再升級為 index record。": "Candidate codes are for verification only. Verify the name, ear region, location diagram and source before indexing.",
+    "代碼已確認": "Code confirmed",
+    "中文名已確認": "Chinese name confirmed",
+    "英文名/翻譯已補": "English name or translation supplied",
+    "耳區已確認": "Ear region confirmed",
+    "圖源 URL 已檢查": "Diagram URL checked",
+    "臨床細節未查前維持 index_only": "Keep index_only until clinical details are verified",
+    "正本在 SQLite;投影表在第一次存檔後建立": "SQLite is authoritative. Projection tables are created on first save.",
+    "⛔ 病例服務無法使用 — 唯讀保護中(重新整理;持續的話把訊息貼給 Claude)": "⛔ Clinical service unavailable — read-only protection active. Refresh and report persistent errors.",
+    "顯示代號": "Display code",
+    "病人編號(還沒設顯示代號)": "Patient ID (no display code)",
+    "病人編號(永久、系統用)": "Permanent system patient ID",
+    "用穴": "Points used",
+    "病例總覽": "Overview",
+    "臨床學習": "Clinical learning",
+    "心得": "Reflection",
+    "Write reflection · 寫臨床心得": "Write reflection",
+    "+ 加入今天診前單": "+ Add to today's roster",
+    "+ 就診": "+ Visit",
+    "新增一筆 SOAP;日期預設今天,可帶入上次治療": "Add SOAP for today with optional prior treatment",
+    "更多": "More",
+    "Overview 病例總覽": "Overview",
+    "TCM diagnosis 中醫辨證": "TCM diagnosis",
+    "Acupuncture records 針灸紀錄": "Acupuncture records",
+    "Case sections 病例區域": "Case sections",
+    "Reading depth 閱讀層級": "Reading depth",
+    "★ 未標": "★ Unmarked",
+    "🌙 進度未確認": "🌙 Progress unconfirmed",
+    "❤️ 未分類": "❤️ Unclassified",
+    "標籤 ▾": "Tags ▾",
+    "完整病例資料": "Full case details",
+    "尚未記錄的區塊": "Sections without entries",
+    "尚未記錄": "Not documented",
+    "+ 用藥與補充劑": "+ Medications and supplements",
+    "+ 環境暴露": "+ Environmental exposure",
+    "成效追蹤": "Outcome tracking",
+    "在 SOAP 的「數值指標」填分數後,這一區會出現": "Enter scores in SOAP metrics to show this section.",
+    "Visit History 歷史 SOAP": "Visit history",
+    "Sort visits · 就診排序": "Sort visits",
+    "Undated · 未填日期": "Undated",
+    "Longitudinal review · 病程回顧與照護完整度": "Longitudinal review",
+    "Clinical Learning 中西醫臨床學習": "Clinical learning",
+    "中西醫臨床學習": "Clinical learning",
+    "臨床心得": "Clinical reflection",
+    "學習與原記鑑別推理，非確診或治療醫囑；來源未標 AI／醫師時不自行歸因。": "Learning and recorded differential reasoning only. No confirmed diagnosis or treatment order. Unspecified authorship stays unattributed.",
+    "Learning queue · 查看學習佇列 →": "Learning queue →",
+    "My Notes 臨床心得": "My notes",
+    "語言 Language": "Language",
+    "發表同意 Consent: 未詢問 Not asked": "Publication consent: Not asked",
+    "跨 case 警訊聚合 Safety flags": "Safety flags across cases",
+    "Case 清單": "Cases",
+    "用藥/補充劑總帳 Meds & Supplements ledger": "Medications and supplements ledger",
+    "尚未記錄用藥或補充劑。": "No medications or supplements documented.",
+    "前一天": "Previous day",
+    "後一天": "Next day",
+    "診前日期 Shift date": "Shift date",
+    "回今天": "Today",
+    "班表工具": "Roster",
+    "Schedule 今日班表": "Schedule",
+    "班表": "Schedule",
+    "Patients 班表病例": "Patients",
+    "這天還沒有排病人。可從「班表工具」加入病例，時間可稍後填寫。": "No patients scheduled. Add a case in Roster tools. You can set the time later.",
+    "當天心得": "Shift notes",
+    "當天心得 Shift notes": "Shift notes",
+    "有空檔或下班後寫一下今天的整體心得(會加上時間;只加不改)": "Write your shift reflection. Entries are timestamped and append-only.",
+    "存當天心得": "Save shift notes",
+    "列印整天": "Full day",
+    "+ 新增活動": "+ New event",
+    "存在:本機病例服務": "Storage: local clinical service",
+    "存在:雲端(與病例同一本)": "Storage: clinical cloud",
+    "現場紅旗 Red flags — 做到什麼程度、之後給什麼建議": "On-site red flags — care limits and follow-up advice",
+    "還沒有活動。按「+ 新增活動」或匯入活動檔。": "No events yet. Create or import an event.",
+    "匯入活動檔 Import": "Import event",
+    "下一場活動的口述框架 Framework": "Dictation guide for the next event",
+    "系統依就診日期現算,只是計數,不判斷療效好壞": "Counts by visit date. No judgment of treatment effectiveness.",
+    "就診": "Visits",
+    "病人": "Patients",
+    "新病人": "New patients",
+    "回診病人": "Returning patients",
+    "病人數": "Patients",
+    "還沒寫": "No entry yet",
+    "Reminders for next month — 下個月打開時會排在最上面讓你勾": "Reminders appear at the top of next month’s journal",
+    "這個月的數字": "This month",
+    "看診地點": "Sites",
+    "❤️ 類別": "❤️ Categories",
+    "最常用的穴位": "Most used points",
+    "方劑": "Formulas",
+    "證型": "Patterns",
+    "處置": "Interventions",
+    "地點未填": "Site not recorded",
+    "未分類": "Unclassified",
+    "沒有結構化記錄": "No structured records",
+    "未填": "Not recorded",
+    "未選": "Not selected",
+    "記錄數字": "Documentation",
+    "有寫療效 / 變化": "Response or change documented",
+    "有治療前後分數(結構化指標)": "Structured pre/post scores",
+    "有療效判定": "Outcome assessed",
+    "有按語 / 若無效的下一步(反省)": "Reflection or next step if ineffective",
+    "有衛教 / 注意事項": "Education or precautions",
+    "用穴是結構化的(算得進排行)": "Structured points included in ranking",
+    "我寫的": "My writing",
+    "開始寫這個月": "Write this month’s entry",
+    "編輯": "Edit",
+    "搜尋所有月份 Search my journal": "Search my journal",
+    "每個月怎麼寫 Framework": "Monthly writing guide",
+    "這個月還沒有有日期的就診。": "No dated visits this month.",
+    "藥櫃功能": "Inventory tools",
+    "庫存": "Stock",
+    "開藥紀錄": "Prescriptions",
+    "記用量": "Log usage",
+    "入庫": "Receive",
+    "採購清單": "Shopping list",
+    "數據": "Analytics",
+    "半年回顧": "Six-month review",
+    "設定": "Settings",
+    "搜尋藥櫃": "Search inventory",
+    "搜尋藥名、品牌、編號、產地…": "Name, brand, code or origin…",
+    "種類": "Type",
+    "在哪裡買": "Supplier",
+    "只看要處理的": "Needs attention",
+    "看封存的": "Archived",
+    "藥櫃還是空的": "Inventory is empty",
+    "先到「入庫」建立第一個品項並入一批;之後用量、開方、補貨提醒都會從這裡算。": "Receive the first batch to start tracking usage, prescriptions and reorder reminders.",
+    "去入庫": "Receive stock",
+    "選擇清單中的藥品，查看批次或記用量。": "Select an item to view batches or log usage.",
+    "藥品細節": "Item details",
+    "藥櫃讀不到": "Inventory unavailable",
+    "病例服務沒連上或通行碼過期時會這樣;重新整理頁面。這時不會寫入任何東西。": "Service unavailable or session expired. Refresh the page. Writes are blocked.",
+    "需要補貨 · 低於補貨點": "Reorder · below threshold",
+    "開封過久 · 超過開封後期限": "Beyond the open-container limit",
+    "半年開藥回顧 · 還沒做過": "Six-month review · not started",
+    "半年開藥回顧 · 到期了": "Six-month review · due",
+    "去看": "Review",
+    "這次先不要": "Not now",
+    "病例也讀不到的話,先在病例頁輸入通行碼。": "If cases are unavailable, sign in on the Cases page first.",
+  };
+
+  const shell = ".data-missing-banner,.workspace-shortcuts,.nav-panel__body,[data-english='Import points JSON'],.fab-stack,.fab,#notesTransferPanel .eyebrow,#acuting-sqlite-badge,.rx-review-banner span,.rx-review-banner button";
+  const chrome = {
+    quality: "#progressMatrix small,.health-quality-grid article > strong,#knowledgeLineMatrix small,#healthComparisonTables,#healthComparisonTables + small,.mini-heading strong,.mini-heading span,#gb93NextBatchText,.gb93-checklist span",
+    cases: ".cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline",
+    patients: ".case-list-item small,.case-meta,.timeline-head strong,.case-empty,.cb-full > summary,h3",
+    preshift: ".ps-datebar button,#psDate,.ps-stats span,.ps-manage summary,.ps-roster,.ps-roster h4,.ps-roster-list,.case-empty,.ps-daynote,.ps-daynote h4,#psDayNote,#psSaveDayNote,.note.warn",
+    herbinv: ".hi-panel h3,.hi-error b,.hi-error p,.hi-alert span,.hi-tabs,.hi-tabs button,#hiQ,#hiSource,#hiKind,.hi-hint,.hi-empty b,.hi-empty p,.hi-empty button",
+    journal: ".mj-title,.mj-block h4,.mj-block h5,.mj-block small,.mj-table td,.mj-tabs small,.mj-head button,.mj-empty,.mj-warn,.mj-block .note,.mj-plain li,.mj-search summary,.mj-framework summary,p.note",
+    outreach: ".or-warn,.or-toolbar button,.or-redflags summary,.or-import summary,.or-framework summary,.or-empty,p.note",
+    learn: ".lq-where"
+  };
+  const common = ".case-jump,.cb-reading-modes,.cb-section,.cb-acupuncture,.ps-language,#caseSecKey,#caseSecSoap,#caseSecLearning,#caseSecMyNotes";
+  const english = () => document.body.dataset.contentMode === "english";
+  const saved = new WeakMap();
+  const replacements = [
+    [/^全部可查點 (\d+)；標準經穴 (\d+)$/, "Searchable points $1 · Standard points $2"],
+    [/^(\d+) 完成 · (\d+) 部分 · (\d+) 空$/, "$1 complete · $2 partial · $3 empty"],
+    [/^先查證 (.+)，確認名稱、耳區、圖源後再升級為 index record。$/, "Verify $1 first. Confirm name, region and diagram source before indexing."],
+    [/^(\d+\/\d+) 有內容 · cells 有字 (\d+) · cells 空 (\d+)（Ting 專屬,模型不代填）$/, "$1 with content · $2 filled · $3 empty (Ting only, no AI entries)"],
+    [/^(\d+\/\d+) template-grade；其餘舊卡待重修$/, "$1 template-grade · legacy cards need revision"],
+    [/^(.+) · 本地卡 (\d+) 張；source_checked 仍按本地卡計$/, "$1 · based on $2 local cards"],
+    [/^NCBAHM (\d+) · 本地卡 (\d+)（NCBAHM 覆蓋為 ([-\d]+) 快照）$/, "NCBAHM $1 · $2 local cards (coverage as of $3)"],
+    [/^(\d+\/\d+) NCBAHM 覆蓋 · 缺 (\d+)（NCBAHM 覆蓋為 ([-\d]+) 快照）$/, "$1 NCBAHM coverage · $2 missing (as of $3)"],
+    [/^(.+) · Reasoning & preceptor questions 推理與督導問題$/, "$1 · Reasoning & preceptor questions"],
+    [/^最近就診 Last visit /,"Last visit "], [/ · 最近就診 /," · Last visit "],
+    [/^尚無過往或當日就診/,"No past or current visit"], [/^(\d+) 天前/,"$1 days ago"],
+    [/ · 共 (\d+) 診/," · Visits: $1"], [/(\d+) 筆未來紀錄/,"Future records: $1"], [/(\d+) 筆未填日期/,"Undated: $1"],
+    [/^(\d{4}) 年 (\d+) 月$/, "$1 / $2"], [/^(\d+) 診( · 未寫)?$/, (_,n,p)=> "Visits: "+n+(p?" · No entry":"")],
+    [/^(\d+) 位$/, "Patients: $1"],
+    [/^另有 (\d+) 診的用穴只寫在自由文字,沒有算進穴位排行。$/, "Visits with free-text points excluded from rankings: $1."],
+    [/^自我評估可以參考;分母 = 這個月 (\d+) 診$/, "Denominator: $1 visits this month"],
+    [/^全部病歷裡有 (\d+) 診沒有就診日期,算不進任何一個月 —— 補上日期,月誌的數字才完整。$/, "Undated visits excluded from all monthly totals: $1. Add dates for complete totals."],
+    [/^常用藥快用完 · 低於 ([\d.]+) g$/, "Frequent items · below $1 g"],
+    [/^即將 \/ 已過期 · (\d+) 天內$/, "Expired or due within $1 days"],
+    [/^久未使用 · (\d+) 天沒用$/, "Unused for $1 days"],
+    [/^庫存價值 · 近 30 天用 (.*)$/, "Stock value · 30-day usage $1"],
+    [/^補貨點 = 日均用量 × \(補貨要多久 (\d+) 天 \+ 安全天數 (\d+) 天\);★ 常用的低於 ([\d.]+) g 另外提醒。$/, "Reorder point = daily average × ($1 lead days + $2 safety days). Frequent items also alert below $3 g."],
+    [/^🗓 (可以做第一次半年開藥回顧了|半年開藥回顧到了):這半年接觸的病例、有開藥的病例、開了哪些方,以及科中大約要買幾罐。$/, "Six-month review due. Review cases, prescriptions, formulas and estimated supply needs."],
+    [/^(今天 · )?週([日一二三四五六])$/, (_,today,day)=>(today?"Today · ":"")+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]["日一二三四五六".indexOf(day)]],
+    [/^讀不到診前單:/,"Pre-shift unavailable: "], [/^讀不到月誌:/,"Journal unavailable: "], [/^讀不到活動記錄:/,"Events unavailable: "],
+    [/。已進入唯讀保護 —— 重新整理;若持續,把這段貼給 Claude。/, ". Read-only protection active. Refresh and report persistent errors."],
+    [/^⚠ 資料檔未載入:(.+?)。在修好之前.*$/, "⚠ Data files unavailable: $1. A clean result may indicate missing data. Verify the local files and refresh with Ctrl+F5."],
+    [/雲端讀不到\(/,"Cloud read failed ("], [/這個部署宣告有病例服務\(([\w-]+)\),但探測不到\(/,"Configured clinical service ($1) unreachable ("]
+  ];
+  function translate(value) {
+    const key = value.trim();
+    if (!/[\u3400-\u9fff]/.test(key)) return value;
+    const label = Object.hasOwn(labels,key) ? labels[key] : replacements.reduce((s,[re,en])=>s.replace(re,en),key);
+    return value.replace(key,()=>label);
+  }
+
+  function update(node, attr) {
+    const value = attr ? node.getAttribute(attr) : node.data;
+    if (value == null) return;
+    const cache = saved.get(node);
+    let next;
+    if (english()) {
+      next = translate(value);
+      if (next === value) return;
+      const state = cache || new Map();
+      state.set(attr, {value,next});
+      saved.set(node,state);
+    } else {
+      const prev = cache?.get(attr);
+      if (!prev || prev.next !== value) return;
+      next = prev.value;
+      cache.delete(attr);
+    }
+    if (attr) node.setAttribute(attr,next);
+    else node.data = next;
+  }
+  function apply(root, selectors) {
+    for (const el of root.querySelectorAll(selectors)) {
+      for (const attr of ["placeholder","aria-label","title"]) update(el,attr);
+      if (el.matches("input,select,textarea,section,nav,aside,.cb-reading-modes,[data-mode-text]")) continue;
+      for (const n of el.childNodes) if (n.nodeType === 3) update(n,null);
+    }
+  }
+  // Observe only mounted legacy chrome. Don't re-render a form on language change.
+  const observer = new MutationObserver(refresh);
+  function refresh() {
+    observer.disconnect();
+    apply(document,shell);
+    const ws = document.body.dataset.activeWs;
+    if (chrome[ws]) for (const section of document.querySelectorAll('section[data-workspace="'+ws+'"]')) {
+      apply(section,chrome[ws]+","+common);
+      if (english()) observer.observe(section,{childList:true,subtree:true});
+    }
+  }
+  document.addEventListener("acuting:content-mode",()=>queueMicrotask(refresh));
+  document.addEventListener("DOMContentLoaded",refresh);
+  window.addEventListener("hashchange",()=>queueMicrotask(refresh));
+  window.addEventListener("load",refresh);
+})();
