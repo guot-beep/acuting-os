@@ -291,6 +291,14 @@
   const diagnoses = lookup(K.conditionCanon?.records);
   const symptoms = lookup(K.symptoms?.records);
   const linked = exam => (exam.supports_condition_ids || []).map(id=>diagnoses.get(id)).filter(Boolean);
+  function examGap(r) {
+    const ds=linked(r);
+    if (!ds.length) return text("缺疾病連結","No condition link");
+    if (!ds.some(d=>d.sign_symptom_ids?.some(id=>symptoms.has(id)))) {
+      return text("疾病尚缺症狀連結","No linked symptom via condition");
+    }
+    return "";
+  }
   function examPath() {
     const {studyRegion:region,studySymptom:sym,studyCondition:cond,studyMethod:method} = facets;
     const area = exams.filter(r=>!region || r.region===region);
@@ -315,7 +323,7 @@
     const selected = [symptoms.get(facets.studySymptom),diagnoses.get(facets.studyCondition)].filter(Boolean);
     return (selected.length ? `<div class="study-selection">${selected.map(name).join(" → ")}</div>` : "") +
       `<p role="status">${rows.length} / ${exams.length} ${rows.length ? "" : text("查無符合的檢查","No matching exams")}</p>` + rows.map(r =>
-      `<button data-exam="${esc(r.id)}"><span>${name(r)}</span><small>${!linked(r).length ? text("缺疾病連結","No condition link") : ""}
+      `<button data-exam="${esc(r.id)}"><span>${name(r)}</span><small>${examGap(r)}
         ${missed.has(r.id)?text("再練","Retry"):""} #${number(r)} →</small></button>`).join("");
   }
   function directory() {
@@ -467,11 +475,14 @@
       host.querySelector("#"+id).focus({preventScroll:true});
     }
   });
-  function activate() {
+  function activate(event) {
     if (document.body.dataset.activeWs !== "study") return;
+    // A delayed hashchange can arrive after Back. Restore only on the actual return.
+    if (event?.newURL && event.newURL!==location.href) return;
+    const returnKey=school.returnTo || document.activeElement?.dataset.schoolCard;
     render();
-    if (view==="school" && school.returnTo) {
-      const card=host.querySelector(`[data-school-card="${CSS.escape(school.returnTo)}"]`);
+    if (view==="school" && returnKey) {
+      const card=host.querySelector(`[data-school-card="${CSS.escape(returnKey)}"]`);
       school.returnTo="";
       card?.focus({preventScroll:true});
       card?.scrollIntoView({block:"nearest"});

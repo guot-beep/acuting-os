@@ -29,6 +29,8 @@ async page=>{
         if(width===390 || width===1440) {
           await host.locator('[data-go="browse"]').click();
           const select = (key,value)=>host.locator("#study"+key).selectOption(value);
+          const missingLinks=await host.locator("[data-exam] small").allTextContents();
+          if(missingLinks.filter(t=>/疾病尚缺症狀連結|No linked symptom via condition/.test(t)).length!==8)throw Error("Missing indirect symptom links");
           await select("Condition","unlinked");
           if(await host.locator("[data-exam]").count()!==12)throw Error("Unlinked exams");
           await select("Region","lumbar");
@@ -68,7 +70,7 @@ async page=>{
         if(await host.locator("#ceeQuery").inputValue()!=="ST36")throw Error("School search lost");
         await host.locator('[data-school-domain="cee.channels_extra"]').click();
         await host.locator('[data-school-card="Du"]').click();
-        await p.waitForFunction(()=>document.querySelector('.meridian-pill-btn.active[data-ch-code="Du"]'),null,{timeout:5000});
+        await p.waitForFunction(()=>document.body.dataset.activeWs==="channels" && location.hash==="#ws/channels" && document.querySelector('.meridian-pill-btn.active[data-ch-code="Du"]'),null,{timeout:5000});
         await p.goBack();
         await p.waitForFunction(()=>document.activeElement?.dataset.schoolCard==="Du",null,{timeout:5000});
         await host.locator('[data-school-domain="cee.physical_exam"]').click();
@@ -107,11 +109,11 @@ async page=>{
       await host.locator("[data-answer]").first().click();
       await host.locator('[data-go="next"]').click();
     }
-    // Force a wrong answer by reading the bilingual prompt against the source card.
+    // Resolve the prompt against its source card and deliberately select a distractor.
     await host.locator('[data-go="overview"]').click();
     await host.locator('[data-go="school"]').click();
     await host.locator('[data-go="start"]').click();
-    await p.locator("#modeEnglishBtn").click();
+    await p.evaluate(()=>document.getElementById("modeEnglishBtn").click());
     const expected = await p.evaluate(()=>{
       const question = document.querySelector(".study-quiz h3").textContent;
       return ACUTING_KNOWLEDGE.clinicalExams.records.find(r=>r.positive_finding_en===question)?.id;
