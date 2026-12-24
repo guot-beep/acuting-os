@@ -46,10 +46,10 @@
     },
     "BIO Appendix A": {
       "entries": 118,
-      "matched": 68,
-      "unmatched": 50,
+      "matched": 69,
+      "unmatched": 49,
       "examples": 110,
-      "examples_matched": 83
+      "examples_matched": 85
     },
     "BIO Appendix C": {
       "entries": 14,
@@ -359,7 +359,6 @@
       "entry": "Side effects secondary to cancer treatment (e.g., nausea, pain)",
       "heading_unmatched": true,
       "examples_unmatched": [
-        "nausea",
         "pain"
       ]
     },
@@ -440,15 +439,6 @@
       "node": "BIO Appendix A",
       "entry": "Prostate conditions (e.g., benign prostatic hyperplasia (BPH), prostatitis)",
       "heading_unmatched": true
-    },
-    {
-      "exam": "BIO",
-      "node": "BIO Appendix A",
-      "entry": "Dysuria (e.g., painful urination, retention)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "painful urination"
-      ]
     },
     {
       "exam": "BIO",
@@ -9193,6 +9183,33 @@
           "example_of": "K",
           "match": "alias",
           "alias_basis": "Vitamins 之例"
+        }
+      ]
+    },
+    {
+      "id": "sym.dysuria",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Dysuria (e.g., painful urination, retention)",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱列的是症狀,庫內是症狀卡「尿痛」"
+        }
+      ]
+    },
+    {
+      "id": "sym.nausea",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Side effects secondary to cancer treatment (e.g., nausea, pain)",
+          "basis": "appendix_listed",
+          "example_of": "nausea",
+          "match": "alias",
+          "alias_basis": "考綱列在癌症治療副作用下;庫內是症狀卡「噁心」"
         }
       ]
     }
