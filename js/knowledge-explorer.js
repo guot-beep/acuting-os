@@ -254,11 +254,12 @@
       map.className="kv-map";
       map.innerHTML=`<summary>${esc(tr("關聯地圖","Knowledge map"))}</summary><div class="kv-network"></div>`;
       map.addEventListener("toggle",()=>{if(map.open && !history.length){history=[selected];drawMap();}});
+      const reader=root.AcuTingReaderText, fieldName=k=>reader?reader.label(k,english()):k, sourceText=s=>reader?reader.source(s,{english:english()}):s;
       if(isSym) {
         const extras=Object.entries(current.clinical_attributes||{}).filter(([,v])=>v.diagnostic_note_zh||v.diagnostic_note_en);
-        const notes=extras.map(([k,v])=>`<p>${esc(k)} · ${both(v,"diagnostic_note")}</p>`).join("");
-        const sources=arr(current.sources).map(s=>`<li>${esc(s)}</li>`).join("")+
-          Object.entries(current.field_sources||{}).map(([k,v])=>`<li>${esc(k)} · ${esc(typeof v==="string"?v:JSON.stringify(v))}</li>`).join("");
+        const notes=extras.map(([k,v])=>`<p>${esc(fieldName(k))} · ${both(v,"diagnostic_note")}</p>`).join("");
+        const sources=arr(current.sources).map(s=>`<li>${esc(sourceText(s))}</li>`).join("")+
+          Object.entries(current.field_sources||{}).map(([k,v])=>`<li>${esc(fieldName(k))} · ${esc(sourceText(typeof v==="string"?v:arr(v).join("；")||JSON.stringify(v)))}</li>`).join("");
         card.querySelector(".kv-caption").before(map);
         if(notes||sources)card.insertAdjacentHTML("beforeend",`<details><summary>${esc(tr("進階與來源","Notes & sources"))}</summary>${notes}<ul>${sources}</ul></details>`);
       } else {

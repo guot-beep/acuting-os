@@ -1,0 +1,483 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package22",
+  "batch": "links_checked",
+  "branch": "antigravity/p22-swcs-clinical-integration-20261223",
+  "base_main_sha": "290f89e5",
+  "scope": "P22: Restore Symptom -> Condition -> Exam reachability across 7 MSK/neuro domains (21 condition sign_symptom_ids links + 7 exam supports_condition_ids links; resolves 14 of 20 previously unreachable exams).",
+  "items": [
+    {
+      "item_id": "package22_lift.batch1.cond.subacromial_impingement.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.subacromial_impingement",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.shoulder_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.subacromial_impingement",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.shoulder_instability.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.shoulder_instability",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.shoulder_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.shoulder_instability",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.spondylolisthesis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.spondylolisthesis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.spondylolisthesis",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.spondylolysis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.spondylolysis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.spondylolysis",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.ankylosing_spondylitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.ankylosing_spondylitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.ankylosing_spondylitis",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.sciatica.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.sciatica",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.low_back_pain",
+        "sym.radiating_leg_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.sciatica",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.patellofemoral_pain.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.patellofemoral_pain",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.knee_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.patellofemoral_pain",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.patellar_tendinopathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.knee_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.patellar_tendinopathy",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.radiculopathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.radiculopathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.neck_pain",
+        "sym.low_back_pain",
+        "sym.radiating_leg_pain",
+        "sym.numbness",
+        "sym.weakness"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.radiculopathy",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.thoracic_outlet_syndrome.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.thoracic_outlet_syndrome",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.numbness"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.thoracic_outlet_syndrome",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.cubital_tunnel_syndrome.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.cubital_tunnel_syndrome",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.numbness",
+        "sym.weakness"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.cubital_tunnel_syndrome",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.peroneal_nerve_entrapment.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.peroneal_nerve_entrapment",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.numbness",
+        "sym.weakness",
+        "sym.unsteady_gait"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.peroneal_nerve_entrapment",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.radial_nerve_palsy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.radial_nerve_palsy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.weakness",
+        "sym.numbness"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.radial_nerve_palsy",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.lateral_epicondylitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.lateral_epicondylitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.elbow_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.lateral_epicondylitis",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.medial_epicondylitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.medial_epicondylitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.elbow_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.medial_epicondylitis",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.de_quervain.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.de_quervain",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.wrist_hand_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.de_quervain",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.ankle_sprain.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.ankle_sprain",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.ankle_foot_pain",
+        "sym.joint_swelling"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.ankle_sprain",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.plantar_fasciitis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.plantar_fasciitis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.heel_pain",
+        "sym.ankle_foot_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.plantar_fasciitis",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.achilles_tendinopathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.achilles_tendinopathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.heel_pain",
+        "sym.ankle_foot_pain"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.achilles_tendinopathy",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.numbness"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.diabetic_neuropathy",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.cond.hip_osteoarthritis.sign_symptom_ids",
+      "op": "add_relation",
+      "record_id": "cond.hip_osteoarthritis",
+      "field": "sign_symptom_ids",
+      "value": [
+        "sym.hip_pain",
+        "sym.limb_stiffness",
+        "sym.unsteady_gait"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "cond.hip_osteoarthritis",
+          "locator": "data/pathology/condition_canon_shortlist.json summary_en / western_pathology_en"
+        }
+      ],
+      "reason": "Each symptom is stated in the card's own clinical description; links not stated there were removed."
+    },
+    {
+      "item_id": "package22_lift.batch1.exam.kernig_sign.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.kernig_sign",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.meningitis"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "exam.kernig_sign",
+          "locator": "data/exams/clinical_exams.json screens_for_en"
+        }
+      ],
+      "reason": "Matches the finding this exam card already says it screens for (screens_for_en)."
+    },
+    {
+      "item_id": "package22_lift.batch1.exam.brudzinski_sign.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.brudzinski_sign",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.meningitis"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "exam.brudzinski_sign",
+          "locator": "data/exams/clinical_exams.json screens_for_en"
+        }
+      ],
+      "reason": "Matches the finding this exam card already says it screens for (screens_for_en)."
+    },
+    {
+      "item_id": "package22_lift.batch1.exam.adson_test.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.adson_test",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.thoracic_outlet_syndrome"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "exam.adson_test",
+          "locator": "data/exams/clinical_exams.json screens_for_en"
+        }
+      ],
+      "reason": "Matches the finding this exam card already says it screens for (screens_for_en)."
+    },
+    {
+      "item_id": "package22_lift.batch1.exam.wright_test.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.wright_test",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.thoracic_outlet_syndrome"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "exam.wright_test",
+          "locator": "data/exams/clinical_exams.json screens_for_en"
+        }
+      ],
+      "reason": "Matches the finding this exam card already says it screens for (screens_for_en)."
+    },
+    {
+      "item_id": "package22_lift.batch1.exam.morton_test.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.morton_test",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.morton_neuroma"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "exam.morton_test",
+          "locator": "data/exams/clinical_exams.json screens_for_en"
+        }
+      ],
+      "reason": "Matches the finding this exam card already says it screens for (screens_for_en)."
+    },
+    {
+      "item_id": "package22_lift.batch1.exam.painful_arc.supports_condition_ids",
+      "op": "add_relation",
+      "record_id": "exam.painful_arc",
+      "field": "supports_condition_ids",
+      "value": [
+        "cond.subacromial_impingement"
+      ],
+      "sources": [
+        {
+          "type": "repo_card",
+          "id": "exam.painful_arc",
+          "locator": "data/exams/clinical_exams.json screens_for_en"
+        }
+      ],
+      "reason": "Matches the finding this exam card already says it screens for (screens_for_en)."
+    }
+  ]
+}

@@ -63,10 +63,12 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
   證型 `mistreatment_*`（2026-12-21 補上）；裡面含「注意事項」的物件欄位，例如 `acupuncture_scope`（2026-12-22 補上）；
   任何欄位的正文出現急症、禁忌、停藥這類指示，中英成對一起算（2026-12-22 補上，詞表 `SAFETY_TEXT_RE`）。
 - 正文夾帶開發註記（`internal_note_in_content`，2026-12-22 補上）：檔名、「待建錄」、理學檢查 id（`exam.xxx`）、課號（`SWCS2`）寫在 manifest 或連結欄，不寫進會印到卡片的欄位。
-  2026-12-23 起也擋查證過程與自評（`efetch`、`P18 Batch 3`、`Research pack rating`、「研究包標示」、「待 SOL」）：這些寫在條目的 `author_note`。
+  2026-12-23 起也擋查證過程與自評（`efetch`、`P18 Batch 3`、`Research pack rating`、「研究包標示」、「待 SOL」）和改稿說明（「已修正原「直刺…」」、「危險舊文」）：這些寫在條目的 `author_note`。改稿說明會把舊深度又印回卡上。
 - 中英結構不同（`bilingual_structure_mismatch`，2026-12-23）：同一列的 `direction`、`modifiable`、數字與連結 id，中英必須一樣。
 - 樣板句（`template_sentence`，2026-12-23）：物件欄位裡同一句貼在 5 張以上的卡。寫這張卡自己的內容，沒有就留空並說明。
 - 壞句（`broken_text`，2026-12-23）：`undefined`、「。。」、「（，」、句尾「 .」這類。退件要刪掉某個字時，整句重寫，不要只挖掉那個字。
+- 替代句（`placeholder_line`，2026-12-23）：「請遵照規範」「aligned to cautions_zh[1]」「listed on the canonical Chinese card」這類只湊行數、沒寫內容的句子。逐行翻出對側那一句。中文側的「詳見英文條目」「遵循正典英文卡片」也算。
+- 寸數比針法深（`depth_deeper_than_card`，2026-12-24）：穴位警告新寫的進針寸數，不能比同一張卡的中文針法深。深度只寫在針法欄；針法真的要改，就在同一包附課件頁碼一起改。
 - 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
 - 指向退役記錄或退役 id。引擎會附上建議的正名，但不會自動改指。
 - 想改 `id`、`code`、`review_status`。

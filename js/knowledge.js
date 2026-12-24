@@ -112,8 +112,12 @@
     }
   }
   document.addEventListener("acuting:content-mode", applyKnowledgeModeText);
+  // 印字的唯一出口:內部代號、欄位名、檔案路徑在這裡換成讀者看得懂的字(js/reader-text.js)。
+  // 整個值就是一個代號時不動(那是連結用的 id);沒載入那支就照原文印。
+  const READER = typeof window !== "undefined" && window.AcuTingReaderText;
+  const readerSource = (text) => (READER ? READER.source(text, { english: contentMode === "english" }) : String(text == null ? "" : text));
   function esc(v) {
-    return String(v == null ? "" : v)
+    return String(v == null ? "" : typeof READER === "object" ? READER.plain(v) : v)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
@@ -476,7 +480,7 @@
     const members = (pair.herbs || []).map((id) => {
       const h = herbById.get(id);
       const label = h ? modeText(`${h.name_zh || h.pinyin} · ${h.pinyin || ""}`.trim(), h.pinyin || displayLabel(h.name_zh,h.name_en)) : id.replace(/^herb\./, "");
-      return h ? relationButton(h.id, label, "herb") : `<span class="k-static-chip">${esc(label)}</span>`;
+      return h ? relationButton(h.id, label, "herb") : `<span class="k-static-chip">${esc(READER ? READER.name(id, contentMode === "english") : label)}</span>`;
     }).join('<span class="k-pair-plus">＋</span>');
     return `<article class="k-pair${warn ? " is-warning" : ""}">
       <header>
@@ -872,7 +876,10 @@
       .slice(0, 2);
     curriculumRefs.forEach((ref) => {
       const page = (ref.match(/#p(\d+)/) || [])[1];
-      const base = ref.split("/").pop().split("#")[0].replace(/\.(pdf|csv|xlsx|md)$/, "").replace(/_/g, " ");
+      // 檔名 = 第一個副檔名之前;後面若是「; 別的書名」就照印,是別的檔案路徑就不印(內部稽核檔不是課件)。
+      const cut = ref.match(/^(.*?)\.(?:pdf|csv|xlsx|md|json)\b(.*)$/s), rest = cut ? cut[2].split("#")[0] : "";
+      const base = (cut ? cut[1] : ref).split("/").pop().split("#")[0].replace(/_/g, " ") + (/^;/.test(rest) && !/[\/]|\.(?:md|json)\b/.test(rest) ? rest : "");
+      if (!base.trim()) return;
       html += `<div style="display:inline-block;padding:6px 12px;background:#f6efdd;border:1px solid #e0d3ae;border-radius:6px;color:#6b5620;font-size:0.85em;">📘 課件 ${esc(base)}${page ? ` p${esc(page)}` : ""}</div>`;
     });
     if (record.safety_review_pending) {
@@ -3633,11 +3640,11 @@
       if (!entries.length) return "";
       const rendered = entries.map((entry) => {
         const match = entry.match(/https?:\/\/\S+/);
-        if (!match) return `<span class="k-source-text">${esc(entry)}</span>`;
+        if (!match) return `<span class="k-source-text">${esc(readerSource(entry))}</span>`;
         const url = match[0];
         const before = entry.slice(0, match.index).replace(/[:\-–—]\s*$/, "").trim();
         const after = entry.slice(match.index + url.length).trim();
-        const label = [before, after].filter(Boolean).join(" ") || url;
+        const label = readerSource([before, after].filter(Boolean).join(" ")) || url;
         return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
       }).join("");
       return `<div class="k-source-links k-condition-source-links">${rendered}</div>`;
@@ -3942,7 +3949,7 @@
       if (entry.quality === "CLEAN" || entry.quality === "MINOR") return "";
       const [zh, en] = QUALITY_LABEL[entry.quality];
       return `<p class="k-quality-banner k-quality-${esc(entry.quality.toLowerCase())}">${esc(modeText(zh, en))}${
-        entry.evidence ? ` <small>${esc(entry.evidence)}</small>` : ""
+        entry.evidence ? ` <small>${esc(readerSource(entry.evidence))}</small>` : ""
       }</p>`;
     };
     /* 條件卡的西醫欄位與針灸範圍(2026-08-12,A0c 條件層)。
@@ -3988,7 +3995,7 @@
       return `<div class="k-condition-scope"><strong>${esc(modeText("針灸範圍 Scope", "Acupuncture scope"))}</strong>
         ${body}
         ${note ? `<p class="k-scope-note">${esc(note)}</p>` : ""}
-        ${usableText(s.source) ? `<small>${esc(modeText("來源:", "Source: "))}${esc(usableText(s.source))}</small>` : ""}</div>`;
+        ${usableText(s.source) ? `<small>${esc(modeText("來源:", "Source: "))}${esc(readerSource(usableText(s.source)))}</small>` : ""}</div>`;
     };
 
     const riskBlock = (c) => {
@@ -4152,11 +4159,12 @@
          * 這是 tcm_patterns 第一次出現在封存紀錄裡。沒有這一行,下面的
          * `LABEL[...] || fieldOf(a)` 會把欄位名 tcm_patterns 原樣印在 69 張卡上。 */
         tcm_patterns: "辨證分型",
+        classical_references_zh: "古籍引文", classical_references_en: "古籍引文(英)",
         "acupuncture_scope_zh.note": "針灸範圍備註", "acupuncture_scope_en.note": "針灸範圍備註(英)",
       };
       const rows = arts.map((a) => {
         const name = LABEL[fieldOf(a)] || fieldOf(a);
-        const why = usableText(a.reason);
+        const why = usableText(contentMode === "english" ? (a.reason_en || a.reason) : a.reason);
         return `<li><strong>${esc(name)}</strong>${why ? `<br><small>${esc(why)}</small>` : ""}</li>`;
       }).join("");
       return `<details class="k-removed-note"><summary>${esc(modeText(
