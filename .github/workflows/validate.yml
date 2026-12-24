@@ -240,6 +240,10 @@ jobs:
       # 非 loopback 不探測、毒丸、負控。合成 fixture + 暫存 .db,不碰任何真實病例。
       - name: SQLite clinical service + browser adapter
         run: node scripts/test-clinical-sqlite-service.js
+      # 沒有通行證的裝置(2026-12-23 修 bug):輸入框原本關不掉,把公開的知識庫也蓋住(違反 D33 附記)。
+      # 按鈕與 Esc 關得掉、關掉後病例仍唯讀(零寫入)、徽章與橫條能再叫出來;第一次設定框同一套;負控 11 條。
+      - name: passphrase prompt can be dismissed, cases stay read-only, prompt can be reopened
+        run: node scripts/test-passphrase-prompt-dismiss.js
 
       # D33 D1 積木(純 Node 可測,不需 Cloudflare 帳號):
       - name: Access JWT verification (RS256 only, JWKS rotation, alg-confusion negatives)
@@ -277,8 +281,26 @@ jobs:
       # 研究包進正式庫的唯一入口:合成資料跑新增/補空/重跑/衝突/退役/未核准隔離/回滾
       - name: knowledge ingest engine (synthetic fixtures)
         run: node scripts/test-knowledge-ingest.js
+      # 標的原子化(Ting 2026-12-21 甲方案):單標的搜尋、反向引用、多標的查詢、舊 id 對照、重複概念。
+      - name: drug target query (atomic targets, reverse refs, multi-target, legacy ids, duplicates)
+        run: node scripts/test-drug-target-query.js
+
+      - name: Safety-direction regressions (LU1 / licorice / danshen)
+        run: node scripts/test-safety-direction-regressions.js
+      - name: withheld needling depth never leaks to other sections
+        run: node scripts/test-withheld-depth.js
+      - name: per-point danger lines print in both languages (negative controls included)
+        run: node scripts/test-point-danger-render.js
+      - name: graded drug interactions print their consequence, not just the drug name (negative control included)
+        run: node scripts/test-drug-interaction-render.js
+      - name: point depth dossier (every depth claim beside the course line; warnings are not instructions)
+        run: node scripts/test-point-depth-dossier.js
+      - name: point depth dossier is current
+        run: node scripts/build-point-depth-dossier.js --check
       - name: knowledge review queue shape
         run: node scripts/knowledge-ingest.js queue --check
+      - name: patient education contract (red flags, clinical states, D39 triggers, external image allowlist)
+        run: node scripts/test-patient-education-contract.js
 
       - name: CARE draft PHI export boundary (never claims a draft is clean)
         run: node scripts/validate-care-draft-phi.js
@@ -749,6 +771,10 @@ jobs:
       # R3 兩條渲染路徑都讀 finding。負控 4/4 已驗(含「函式改名時 gate 要出聲」)。
       - name: red flag shapes (renderer must handle both string and object)
         run: node scripts/validate-red-flag-shapes.js
+      # 2026-12-23:中醫病名卡 160 張裡 159 張有急症紅旗,診斷頁一條都沒印 —— renderTdis 沒接 redFlagRows。
+      # 上面那支只看 redFlagRows 認不認得兩種形狀,看不到「有沒有人呼叫它」;這支跑真的渲染讀畫面。
+      - name: TCM disease cards print their own red flags (real renderer, both languages, negative controls included)
+        run: node scripts/test-tdis-red-flag-render.js
 
       # 2026-08-28:A1(a) 把方劑安全欄按方向拆成 contraindications_*/cautions_*,
       # 資料層零遺失、所有驗證器全綠、棘輪 flat —— 而卡面上少了 423 句,
@@ -935,6 +961,8 @@ jobs:
       # D40:考綱標記產生檔要是最新,且方劑/中藥布林旗標不准宣稱超過 board_tags。
       - name: board_tags.json is fresh and booleans never claim more than the outline (D40)
         run: node scripts/build-board-tags.js --check
+      - name: school exam scope selectors resolve and never pose as an official blueprint
+        run: node scripts/validate-school-exam-scope.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: found_in_formulas counts stay within bounds

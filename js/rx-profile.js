@@ -272,7 +272,20 @@
   // 退役卡(review_status deprecated)不收:否則開方會被算到一張已經不存在的卡上(全線通病,見 dangling-scan 記憶)。
   // 同名時:名字以 湯/散/丸/飲/膏/丹/方 結尾算方劑,其餘算單味藥。
   const FORMULA_SUFFIX = /(湯|散|丸|飲|膏|丹|方|湯加減)$/;
-  const SYNONYMS = { "麥冬": "麥門冬", "天冬": "天門冬" };
+  // [中文簡稱, 拼音簡稱, 卡片正名] —— 中文與拼音同一張表,不准只修一邊。
+  // 只收「同一味 / 同一方的另一個寫法」;卡片不存在就略過(蠲痹湯沒有卡 → 照實對不到)。
+  const SYNONYMS = [
+    ["麥冬", "Mai Dong", "麥門冬"], ["天冬", "Tian Dong", "天門冬"],
+    ["生地", "Sheng Di", "生地黃"], ["熟地", "Shu Di", "熟地黃"], ["丹皮", "Dan Pi", "牡丹皮"],
+    ["枸杞", "Gou Qi", "枸杞子"], ["棗仁", "Zao Ren", "酸棗仁"], ["元胡", "Yuan Hu", "延胡索"], ["玄胡", "Xuan Hu", "延胡索"],
+    ["山萸肉", "Shan Yu Rou", "山茱萸"], ["浙貝", "Zhe Bei", "浙貝母"], ["川貝", "Chuan Bei", "川貝母"],
+    ["生脈飲", "Sheng Mai Yin", "生脈散"], ["丹梔逍遙散", "Dan Zhi Xiao Yao San", "加味逍遙散"],
+    ["歸脾丸", "Gui Pi Wan", "歸脾湯"], ["補中益氣丸", "Bu Zhong Yi Qi Wan", "補中益氣湯"], ["二陳丸", "Er Chen Wan", "二陳湯"],
+    ["", "Yin Chiao San", "銀翹散"],
+  ];
+  // 拼音炮製字:對應中文的 PREFIXES。只在整個名字查不到時才去掉,而且只准對到單味藥、去掉後至少兩個音節
+  //(「Zhi Mu」「Sheng Jiang」自己就是正名,先整串查到,不會走到這裡)
+  const LATIN_PREFIX = /^(?:zhi|fa|jiang|chao|sheng|jiu|cu|yan|mi|jiao|duan) (?=[a-z]+ [a-z]+)/;
   function buildResolver(K) {
     const zh = new Map(), lat = new Map();
     const put = (map, key, kind, id, name) => {
@@ -296,8 +309,18 @@
     }
     slashParts.forEach(([key, kind, id, name]) => { if (!lat.has(key)) put(lat, key, kind, id, name); });
     // 通用簡稱 → 卡片正名(只收沒有歧義的;「芍藥」分不出白芍赤芍、「膽南星」是天南星的另一個炮製品,都不收)
-    for (const [short, full] of Object.entries(SYNONYMS)) if (!zh.has(short) && zh.has(full)) zh.set(short, zh.get(full));
-    const resolve = (name) => zh.get(str(name).trim()) || lat.get(latinKey(name)) || null;
+    for (const [short, pinyin, full] of SYNONYMS) {
+      if (!zh.has(full)) continue;
+      if (short && !zh.has(short)) zh.set(short, zh.get(full));
+      if (!lat.has(latinKey(pinyin))) lat.set(latinKey(pinyin), zh.get(full));
+    }
+    const resolve = (name) => {
+      const k = latinKey(name);
+      const hit = zh.get(str(name).trim()) || lat.get(k);
+      if (hit) return hit;
+      const base = LATIN_PREFIX.test(k) ? lat.get(k.replace(LATIN_PREFIX, "")) : null;
+      return base && base.kind === "herb" ? base : null;
+    };
     resolve.nameOf = (kind, id) => {
       const r = arr(((K || {})[kind === "formula" ? "formulas" : "herbs"] || {}).records).find((x) => x && x.id === id);
       return r ? str(r.name_zh) : "";
