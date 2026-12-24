@@ -4525,6 +4525,7 @@ ${treatmentBlock(c)}
         const fn = API._resolvers[kind];
         return typeof fn === "function" ? !!fn(String(id || "")) : false;
       });
+      API.redFlagsHtml = redFlagRows; // 學習中心共用同一份警訊畫法(分級、未查證標示都在裡面)
       API.openPattern = (id) => {
         const found = patternRecordById.get(String(id || ""));
         if (!found) return false;

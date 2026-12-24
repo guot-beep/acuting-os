@@ -1,4 +1,4 @@
-// Read-only study workspace. Practice state lives only in this page's memory.
+// Read-only study workspace. The five-question quiz lives in this page's memory; learned / review marks go through js/study-cee.js (this device only).
 (function () {
   "use strict";
   const host = document.getElementById("studyBody");
@@ -23,11 +23,12 @@
   };
   let exams, pool, round, outline;
   let node = "ACPL Appendix A", filter = "";
-  let view = "overview", query = "", fromSchool = false;
+  let view = "overview", query = "", fromSchool = false, cee = null;
   const missed = new Set(), seen = new Set();
   const lab = r => r.curriculum_refs?.find(ref => /^swcs2_lab#\d+$/.test(ref));
   const number = r => Number(lab(r).split("#")[1]);
   function init() {
+    cee = globalThis.AcuTingCee?.create({ K, api, english, text, esc, pair, exams:()=>exams, courses }) || null;
     exams = (K.clinicalExams?.records || []).filter(r =>
       r.review_status !== "deprecated" && r.status !== "retired" && lab(r)).sort((a,b) => number(a)-number(b));
     pool = exams.filter(r => r.positive_finding_en && r.positive_finding_zh && r.name_en && r.name_zh);
@@ -388,9 +389,10 @@
     if (!exams) init();
     const ready = pool.length >= 5;
     const resume = round && round.index < round.questions.length;
-    if (view==="school") {
-      host.innerHTML = `<button type="button" data-go="overview">← ${text("學習總覽","Overview")}</button>
-        <div class="study-view" tabindex="-1">${schoolStudy()}</div>`;
+    if (view==="school" || view==="topics") {
+      const dashboard = cee && view==="school"; // 模組沒載入時退回課件類別,不留空白頁
+      host.innerHTML = `<button type="button" data-go="${cee && view==="topics" ? "school" : "overview"}">← ${cee && view==="topics" ? text("入診考","Clinic Entry Exam") : text("學習總覽","Overview")}</button>
+        <div class="study-view" tabindex="-1">${dashboard ? cee.view() : schoolStudy()}</div>`;
       if (focus) {
         const title = host.querySelector(".study-view");
         title.focus({preventScroll:true});
@@ -416,6 +418,8 @@
     }
   }
   host.addEventListener("click", e => {
+    const ceeButton = e.target.closest("[data-cee]");
+    if (ceeButton && cee && !ceeButton.disabled) return ceeRender(cee.click(ceeButton.dataset));
     const schoolButton = e.target.closest("[data-school-domain],[data-school-group],[data-school-page],[data-school-card]");
     if (schoolButton && !schoolButton.disabled) return schoolAction(schoolButton);
     const b = e.target.closest("button");
@@ -431,14 +435,15 @@
       return render(true);
     }
     if (go==="overview") fromSchool=false;
-    if (view==="school" && go!=="overview") fromSchool=true;
+    if ((view==="school" || view==="topics") && !["overview","school","topics"].includes(go)) fromSchool=true;
+    if (go==="school") fromSchool=false;
     if (answer) {
       const q = round.questions[round.index];
       if (q.answer || !q.options.some(r => r.id === answer)) return;
       q.answer = answer;
       seen.add(q.row.id);
       if (answer === q.row.id) { round.score++; missed.delete(q.row.id); }
-      else missed.add(q.row.id);
+      else { missed.add(q.row.id); cee?.progress.set("exam|"+q.row.id, "review"); } // 答錯的進「待複習」
     } else if (go === "next") round.index++;
     else if (go === "retry") start(true);
     else if (go === "start") {
@@ -447,7 +452,17 @@
     } else view = go;
     render(true);
   });
+  /* 入診考頁自己重畫。換頁回到頁首;展開、遮答案時焦點留在剛按的那顆鈕,畫面不跳。 */
+  function ceeRender(result) {
+    if (!result) return;
+    if (result.top) return render(true);
+    render();
+    const target = host.querySelector(result.focus);
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:"nearest"});
+  }
   host.addEventListener("input", e => {
+    if (cee && (e.target.id==="ceeDdx" || e.target.dataset?.ceeFilter)) return ceeRender(cee.change(e.target));
     if (e.target.id==="ceeQuery") {
       school.term=e.target.value;
       school.page=0;
@@ -481,7 +496,7 @@
     if (event?.newURL && event.newURL!==location.href) return;
     const returnKey=school.returnTo || document.activeElement?.dataset.schoolCard;
     render();
-    if (view==="school" && returnKey) {
+    if ((view==="school" || view==="topics") && returnKey) {
       const card=host.querySelector(`[data-school-card="${CSS.escape(returnKey)}"]`);
       school.returnTo="";
       card?.focus({preventScroll:true});
