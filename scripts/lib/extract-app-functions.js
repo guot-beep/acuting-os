@@ -55,4 +55,13 @@ function extractConst(src, name) {
 function extractFunctions(src, names) { return names.map((n) => extractFunction(src, n)).join("\n") + "\n"; }
 function extractConsts(src, names) { return names.map((n) => extractConst(src, n)).join("\n") + "\n"; }
 
-module.exports = { extractFunction, extractConst, extractFunctions, extractConsts };
+/* 穴位記錄 → 畫面上的 point,跑 app.js 真正的轉換器。針法守門看的 cautions,是轉換時把四個來源欄併起來的;
+ * 測試自己拼一份會漏欄位(2026-12-23:漏了 contraindications、cautions_zh,把畫面上被擋的 26 穴報成 24)。 */
+function pointAdapter(src) {
+  const vm = require("vm");
+  const ctx = vm.createContext({ channelPrefixMeta: {}, channelCodeFromPointCode: (c) => String(c).replace(/\d+$/, "") });
+  vm.runInContext(extractFunctions(src, ["needling361Text", "adapt361Record"]), ctx);
+  return (record) => ctx.adapt361Record(record);
+}
+
+module.exports = { extractFunction, extractConst, extractFunctions, extractConsts, pointAdapter };

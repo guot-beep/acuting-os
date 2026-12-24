@@ -11,8 +11,23 @@
         "A": 304,
         "C": 181
       }
+    },
+    "ACPL": {
+      "file": "curriculum/board/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.md",
+      "appendix_counts": {
+        "A": 28
+      }
+    },
+    "BIO": {
+      "file": "curriculum/board/January 2026 BIO Exam Content Outline with Bibliography-2.md",
+      "appendix_counts": {
+        "A": 118,
+        "B": 41,
+        "C": 14
+      }
     }
   },
+  "exhaustive_note": "CH 兩份附錄是窮舉清單;ACPL 與 BIO 的附錄原文寫「not exclusively limited to」—— 沒標記不代表不考,畫面不得顯示「不在考綱」。",
   "coverage": {
     "CH Appendix A": {
       "entries": 304,
@@ -21,23 +36,3076 @@
     },
     "CH Appendix C": {
       "entries": 181,
-      "matched": 180,
+      "matched": 181,
+      "unmatched": 0
+    },
+    "ACPL Appendix A": {
+      "entries": 28,
+      "matched": 27,
       "unmatched": 1
+    },
+    "BIO Appendix A": {
+      "entries": 118,
+      "matched": 69,
+      "unmatched": 49,
+      "examples": 110,
+      "examples_matched": 85
+    },
+    "BIO Appendix C": {
+      "entries": 14,
+      "matched": 0,
+      "unmatched": 14,
+      "examples": 35,
+      "examples_matched": 18
     }
   },
+  "topic_map": {
+    "file": "data/exams/board_topic_map.json",
+    "rows": {
+      "draft": 300,
+      "approved": 0,
+      "rejected": 0
+    }
+  },
+  "category_only": {
+    "BIO Appendix B": [
+      "Allergy/sinus",
+      "Central nervous system (CNS) stimulants/attention deficit",
+      "Analgesic",
+      "Anti-angina",
+      "Anti-anxiety",
+      "Cough",
+      "Antiasthmatic",
+      "Dermatological",
+      "Antibiotic",
+      "Substances of abuse",
+      "Anticancer",
+      "Fertility",
+      "Anticoagulant",
+      "Gastrointestinal",
+      "Antidementia",
+      "Hormonal replacement therapy",
+      "Antidepressants",
+      "Immune modulators/biologics",
+      "Antidiabetic",
+      "Mood stabilizer",
+      "Antidiarrheal",
+      "Non-steroidal anti-inflammatory drugs (NSAIDs)",
+      "Antifungal",
+      "Antihyperlipidemic",
+      "Antihypertension",
+      "Opioids",
+      "Antinausea",
+      "Osteoporosis",
+      "Anti-Parkinson",
+      "Sexual dysfunction",
+      "Antipsychotics",
+      "Sleep",
+      "Antiseizure",
+      "Smoking cessation",
+      "Antiviral",
+      "Steroids",
+      "Birth control",
+      "Stool softeners/laxatives",
+      "Cannabinoids",
+      "Thyroid",
+      "Weight management"
+    ]
+  },
   "not_covered_yet": [
-    "ACPL Appendix A(PDF 兩欄被抽成同一行,無法逐條解析)",
-    "BIO Appendix A/B/C",
-    "考綱 domain 節點的主題對照(basis topic_mapped,見 D40 §4)"
+    "BIO Appendix B 是藥物類別,要對到 drugclass.*(topic_mapped,等 P12 分類落庫後再審)",
+    "domain 節點主題對照已整理成草稿,等人審(topic_map)"
   ],
   "unmatched": [
     {
-      "exam": "CH",
-      "node": "CH Appendix C",
-      "entry": "Juan Bi Tang (Remove Painful Obstructions from Awakening of the Mind in Medical Studies)"
+      "exam": "ACPL",
+      "node": "ACPL Appendix A",
+      "entry": "Jianqian/Jianneiling",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Arrhythmia (e.g., atrial fibrillation, premature ventricular contraction, tachycardia)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "tachycardia"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Blood pressure disorders (e.g., hypertension, hypotension)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Burns",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "lice"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Noncontagious skin conditions (e.g., acne, eczema, alopecia, moles)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "moles"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Adrenal disorders (e.g., Cushing’s, Addison’s)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Metabolic syndrome/insulin resistance (e.g., Diabetes Type 2)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Thyroid disorders (e.g., Hashimoto’s thyroiditis, Graves’ disease)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Gallbladder conditions (e.g., cholelithiasis, cholecystitis)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Gastric bypass",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Peptic ulcer (e.g., H. pylori, Campylobacter)",
+      "examples_unmatched": [
+        "Campylobacter"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Peritonitis",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Bleeding and coagulation disorders (e.g., pulmonary embolism)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Disorders of platelets (e.g., thrombocytopenia)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Disorders of red blood cells (e.g., anemia, polycythemia, sickle cell)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Disorders of white blood cells (e.g., neutropenia)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Bacterial infections (e.g., E. coli, strep, MRSA, impetigo)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "E. coli",
+        "strep",
+        "MRSA"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Foodborne illness",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Parasitic infections",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Sexually transmitted infections",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Viral infections (e.g., shingles, measles, influenza, post-viral illness)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "measles",
+        "post-viral illness"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Mood disorders (e.g., depression, bi-polar disorder)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Spectrum disorder (e.g., autism)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Substance use disorder (e.g., alcohol, opioids, nicotine)",
+      "examples_unmatched": [
+        "opioids"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Suicidal ideation",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Acute, subacute, and chronic musculoskeletal conditions (e.g., trauma, degenerative disorders)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "trauma",
+        "degenerative disorders"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Affecting the appendicular skeleton (e.g., meniscal injuries, frozen shoulder)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Affecting the axial skeleton (e.g., disc herniation, TMJD)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Disorders of the central nervous system (e.g., cauda equina)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Headaches (e.g., cluster, tension, migraine)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Neuro-degenerative (e.g., multiple sclerosis, Parkinson’s disease)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Other (e.g., Guillain-Barre, restless leg syndrome)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Cancer (e.g., organs, blood, bone, skin)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "organs",
+        "blood",
+        "bone",
+        "skin"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Side effects secondary to cancer treatment (e.g., nausea, pain)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "pain"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Conditions of the ear (e.g., otitis media, tinnitus)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Conditions of the eye (e.g., macular degeneration, conjunctivitis)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Conditions of the nose and throat (e.g., sinusitis, allergic rhinitis)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Respiratory tract infections (e.g., bronchitis, pneumonia)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Breast conditions (e.g., lumps, mastitis)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "lumps"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Infertility (e.g., polycystic ovarian syndrome (PCOS), low sperm count)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Menopause (e.g., normal and with complications)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "normal and with complications"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Menstrual and uterine disorders (e.g., dysmenorrhea, endometriosis, fibroids)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Perinatal support (e.g., labor preparation, postpartum)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "labor preparation"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Pregnancy (e.g., normal and with complications)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "normal and with complications"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Prostate conditions (e.g., benign prostatic hyperplasia (BPH), prostatitis)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Infections (e.g., cystitis, pyelonephritis)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Pelvic floor dysfunction (e.g., pelvic floor prolapse)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Implants (e.g., pacemakers, breasts, other body part enhancements, muscles that have been treated with Botox)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "pacemakers",
+        "breasts",
+        "other body part enhancements",
+        "muscles that have been treated with Botox"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Multi-system conditions (e.g., chronic fatigue, fibromyalgia)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Sleep disorders (e.g., narcolepsy, sleep apnea, insomnia)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix A",
+      "entry": "Non-dermatological fungal infections (e.g., candidiasis)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Amino acids (e.g., L-glutamine, L-lysine, choline)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "L-glutamine",
+        "L-lysine",
+        "choline"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Anabolic supplements (e.g., creatine)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Antioxidants (e.g., coenzyme Q10, selenium)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Bone/Joint health (e.g., glucosamine, collagen)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "collagen"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Digestive support (e.g., enzymes, probiotics)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "enzymes"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Energy support (e.g., ashwagandha, guarana)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "guarana"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Essential fatty acids (e.g., fish oils)",
+      "heading_unmatched": true
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Herbal supplements (e.g., saw palmetto, valerian, turmeric)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "saw palmetto",
+        "valerian"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Homeopathic remedies (e.g., arnica, nux vomica)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "arnica",
+        "nux vomica"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Hormonal support (e.g., melatonin, wild yam, DHEA)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "wild yam",
+        "DHEA"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Minerals (e.g., calcium, magnesium, potassium, iron)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "potassium"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Mood support (e.g., St. John's Wort, SAMe, 5-HTP)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "SAMe",
+        "5-HTP"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Sexual function support (e.g., yohimbine)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "yohimbine"
+      ]
+    },
+    {
+      "exam": "BIO",
+      "node": "BIO Appendix C",
+      "entry": "Vitamins (e.g., A, B1-B12, C, D, E, K)",
+      "heading_unmatched": true,
+      "examples_unmatched": [
+        "C"
+      ]
     }
   ],
   "records": [
+    {
+      "id": "cond.acne",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Noncontagious skin conditions (e.g., acne, eczema, alopecia, moles)",
+          "basis": "appendix_listed",
+          "example_of": "acne",
+          "match": "alias",
+          "alias_basis": "卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.acromegaly",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Pituitary disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;垂體腫瘤所致的兩張卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.acute_bacterial_sinusitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Conditions of the nose and throat (e.g., sinusitis, allergic rhinitis)",
+          "basis": "appendix_listed",
+          "example_of": "sinusitis",
+          "match": "alias",
+          "alias_basis": "慢性/急性細菌性鼻竇炎卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.acute_bronchitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Respiratory tract infections (e.g., bronchitis, pneumonia)",
+          "basis": "appendix_listed",
+          "example_of": "bronchitis",
+          "match": "alias",
+          "alias_basis": "急性/慢性支氣管炎卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.acute_cholecystitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Gallbladder conditions (e.g., cholelithiasis, cholecystitis)",
+          "basis": "appendix_listed",
+          "example_of": "cholecystitis",
+          "match": "alias",
+          "alias_basis": "庫內唯一膽囊炎卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.acute_ischemic_stroke",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Stroke",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "急性缺血性中風卡 + 中風復健卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.acute_pancreatitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Pancreatitis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "急性/慢性胰臟炎卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.addison_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Adrenal disorders (e.g., Cushing’s, Addison’s)",
+          "basis": "appendix_listed",
+          "example_of": "Addison’s",
+          "match": "alias",
+          "alias_basis": "口語簡稱"
+        }
+      ]
+    },
+    {
+      "id": "cond.adhd",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Attention-deficit/hyperactivity disorder (ADHD)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.age_related_macular_degeneration",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Conditions of the eye (e.g., macular degeneration, conjunctivitis)",
+          "basis": "appendix_listed",
+          "example_of": "macular degeneration",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.alcohol_use",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Substance use disorder (e.g., alcohol, opioids, nicotine)",
+          "basis": "appendix_listed",
+          "example_of": "alcohol",
+          "match": "alias",
+          "alias_basis": "物質使用障礙之酒精"
+        }
+      ]
+    },
+    {
+      "id": "cond.allergic_rhinitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Conditions of the nose and throat (e.g., sinusitis, allergic rhinitis)",
+          "basis": "appendix_listed",
+          "example_of": "allergic rhinitis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.alopecia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Noncontagious skin conditions (e.g., acne, eczema, alopecia, moles)",
+          "basis": "appendix_listed",
+          "example_of": "alopecia",
+          "match": "alias",
+          "alias_basis": "卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.alzheimer_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Dementia (e.g., Alzheimer’s disease)",
+          "basis": "appendix_listed",
+          "example_of": "Alzheimer’s disease",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.anemia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Disorders of red blood cells (e.g., anemia, polycythemia, sickle cell)",
+          "basis": "appendix_listed",
+          "example_of": "anemia",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.aneurysm",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Aneurysm",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.angina_pectoris",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Angina pectoris",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.anxiety",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Anxiety disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;庫內焦慮症各卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.appendicitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Appendicitis",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.asthma",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Asthma",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.atherosclerosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Atherosclerosis (e.g., coronary artery disease, peripheral vascular disease)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.atrial_fibrillation",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Arrhythmia (e.g., atrial fibrillation, premature ventricular contraction, tachycardia)",
+          "basis": "appendix_listed",
+          "example_of": "atrial fibrillation",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.autism_spectrum_disorder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Spectrum disorder (e.g., autism)",
+          "basis": "appendix_listed",
+          "example_of": "autism",
+          "match": "alias",
+          "alias_basis": "簡稱"
+        }
+      ]
+    },
+    {
+      "id": "cond.autoimmune_hepatitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Hepatitis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "肝炎各型卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.bells_palsy",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Bell’s palsy",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.bipolar_disorder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Mood disorders (e.g., depression, bi-polar disorder)",
+          "basis": "appendix_listed",
+          "example_of": "bi-polar disorder",
+          "match": "alias",
+          "alias_basis": "連字號"
+        }
+      ]
+    },
+    {
+      "id": "cond.bowel_obstruction",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Intestinal/biliary obstruction",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "腸阻塞卡;膽道阻塞無卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.bph",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Prostate conditions (e.g., benign prostatic hyperplasia (BPH), prostatitis)",
+          "basis": "appendix_listed",
+          "example_of": "benign prostatic hyperplasia (BPH)",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.cad",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Atherosclerosis (e.g., coronary artery disease, peripheral vascular disease)",
+          "basis": "appendix_listed",
+          "example_of": "coronary artery disease",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.cauda_equina_syndrome",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Disorders of the central nervous system (e.g., cauda equina)",
+          "basis": "appendix_listed",
+          "example_of": "cauda equina",
+          "match": "alias",
+          "alias_basis": "簡稱"
+        }
+      ]
+    },
+    {
+      "id": "cond.celiac_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Food sensitivity/allergies (e.g., celiac disease, lactose intolerance)",
+          "basis": "appendix_listed",
+          "example_of": "celiac disease",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.cellulitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+          "basis": "appendix_listed",
+          "example_of": "cellulitis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_bronchitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Respiratory tract infections (e.g., bronchitis, pneumonia)",
+          "basis": "appendix_listed",
+          "example_of": "bronchitis",
+          "match": "alias",
+          "alias_basis": "急性/慢性支氣管炎卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_fatigue",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Multi-system conditions (e.g., chronic fatigue, fibromyalgia)",
+          "basis": "appendix_listed",
+          "example_of": "chronic fatigue",
+          "match": "alias",
+          "alias_basis": "同義"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_gastritis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Gastritis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "庫內唯一胃炎卡(慢性)"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_hepatitis_b",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Hepatitis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "肝炎各型卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_hepatitis_c",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Hepatitis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "肝炎各型卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_pancreatitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Pancreatitis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "急性/慢性胰臟炎卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_prostatitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Prostate conditions (e.g., benign prostatic hyperplasia (BPH), prostatitis)",
+          "basis": "appendix_listed",
+          "example_of": "prostatitis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.chronic_sinusitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Conditions of the nose and throat (e.g., sinusitis, allergic rhinitis)",
+          "basis": "appendix_listed",
+          "example_of": "sinusitis",
+          "match": "alias",
+          "alias_basis": "慢性/急性細菌性鼻竇炎卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.cirrhosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Cirrhosis",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.cluster_headache",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Headaches (e.g., cluster, tension, migraine)",
+          "basis": "appendix_listed",
+          "example_of": "cluster",
+          "match": "alias",
+          "alias_basis": "Headaches 之例"
+        }
+      ]
+    },
+    {
+      "id": "cond.colonic_polyp",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Gastrointestinal polyps",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "庫內唯一腸胃息肉卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.concussion_mtbi",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Concussion and traumatic brain injury (TBI)",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "同義"
+        }
+      ]
+    },
+    {
+      "id": "cond.conjunctivitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Conditions of the eye (e.g., macular degeneration, conjunctivitis)",
+          "basis": "appendix_listed",
+          "example_of": "conjunctivitis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.copd",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Chronic obstructive pulmonary disease (COPD)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.crohn_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Inflammatory bowel disease (e.g., Crohn’s disease, ulcerative colitis)",
+          "basis": "appendix_listed",
+          "example_of": "Crohn’s disease",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.cushing_syndrome",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Adrenal disorders (e.g., Cushing’s, Addison’s)",
+          "basis": "appendix_listed",
+          "example_of": "Cushing’s",
+          "match": "alias",
+          "alias_basis": "口語簡稱"
+        }
+      ]
+    },
+    {
+      "id": "cond.cystitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Infections (e.g., cystitis, pyelonephritis)",
+          "basis": "appendix_listed",
+          "example_of": "cystitis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.deep_vein_thrombosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Deep vein thrombosis",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.dementia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Dementia (e.g., Alzheimer’s disease)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.depression",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Mood disorders (e.g., depression, bi-polar disorder)",
+          "basis": "appendix_listed",
+          "example_of": "depression",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.diverticular_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Diverticular diseases (e.g., diverticulosis, diverticulitis)",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "單複數"
+        }
+      ]
+    },
+    {
+      "id": "cond.dizziness_vertigo",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Vertigo",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "卡名帶「頭暈」"
+        }
+      ]
+    },
+    {
+      "id": "cond.down_syndrome",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Down syndrome",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.dyslipidemia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Dyslipidemia",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.eating_disorder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Eating disorders (e.g., anorexia nervosa, bulimia nervosa)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.eczema",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Noncontagious skin conditions (e.g., acne, eczema, alopecia, moles)",
+          "basis": "appendix_listed",
+          "example_of": "eczema",
+          "match": "alias",
+          "alias_basis": "卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.ehlers_danlos_syndrome",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Ehlers-Danlos syndrome (EDS)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.endometriosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Menstrual and uterine disorders (e.g., dysmenorrhea, endometriosis, fibroids)",
+          "basis": "appendix_listed",
+          "example_of": "endometriosis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.epilepsy",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Epilepsy",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.erectile_dysfunction",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Erectile dysfunction (ED)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.fibromyalgia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Multi-system conditions (e.g., chronic fatigue, fibromyalgia)",
+          "basis": "appendix_listed",
+          "example_of": "fibromyalgia",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.food_sensitivity",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Food sensitivity/allergies (e.g., celiac disease, lactose intolerance)",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "卡名只寫前半"
+        }
+      ]
+    },
+    {
+      "id": "cond.frozen_shoulder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Affecting the appendicular skeleton (e.g., meniscal injuries, frozen shoulder)",
+          "basis": "appendix_listed",
+          "example_of": "frozen shoulder",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.gallstone_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Gallbladder conditions (e.g., cholelithiasis, cholecystitis)",
+          "basis": "appendix_listed",
+          "example_of": "cholelithiasis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.gerd",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Gastroesophageal reflux disease (GERD)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.giant_cell_arteritis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Temporal arteritis",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.gout",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Gout",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.graves_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Thyroid disorders (e.g., Hashimoto’s thyroiditis, Graves’ disease)",
+          "basis": "appendix_listed",
+          "example_of": "Graves’ disease",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.guillain_barre_syndrome",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Other (e.g., Guillain-Barre, restless leg syndrome)",
+          "basis": "appendix_listed",
+          "example_of": "Guillain-Barre",
+          "match": "alias",
+          "alias_basis": "簡稱"
+        }
+      ]
+    },
+    {
+      "id": "cond.h_pylori_infection",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Peptic ulcer (e.g., H. pylori, Campylobacter)",
+          "basis": "appendix_listed",
+          "example_of": "H. pylori",
+          "match": "alias",
+          "alias_basis": "同義"
+        }
+      ]
+    },
+    {
+      "id": "cond.hashimoto",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Thyroid disorders (e.g., Hashimoto’s thyroiditis, Graves’ disease)",
+          "basis": "appendix_listed",
+          "example_of": "Hashimoto’s thyroiditis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.heart_failure",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Congestive heart failure",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.hemochromatosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Hemochromatosis",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.hemorrhoids",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Hemorrhoids",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.herpes_zoster",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Viral infections (e.g., shingles, measles, influenza, post-viral illness)",
+          "basis": "appendix_listed",
+          "example_of": "shingles",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.hiatal_hernia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Hiatal hernia",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.hyperparathyroidism",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Parathyroid disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;副甲狀腺亢進/低下卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.hypertension",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Blood pressure disorders (e.g., hypertension, hypotension)",
+          "basis": "appendix_listed",
+          "example_of": "hypertension",
+          "match": "alias",
+          "alias_basis": "高血壓卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.hypoparathyroidism",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Parathyroid disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;副甲狀腺亢進/低下卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.hypotension",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Blood pressure disorders (e.g., hypertension, hypotension)",
+          "basis": "appendix_listed",
+          "example_of": "hypotension",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.ibd",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Inflammatory bowel disease (e.g., Crohn’s disease, ulcerative colitis)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.ibs",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Irritable bowel syndrome (IBS)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.impetigo",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Bacterial infections (e.g., E. coli, strep, MRSA, impetigo)",
+          "basis": "appendix_listed",
+          "example_of": "impetigo",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.influenza",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Viral infections (e.g., shingles, measles, influenza, post-viral illness)",
+          "basis": "appendix_listed",
+          "example_of": "influenza",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.insomnia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Sleep disorders (e.g., narcolepsy, sleep apnea, insomnia)",
+          "basis": "appendix_listed",
+          "example_of": "insomnia",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.lactose_intolerance",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Food sensitivity/allergies (e.g., celiac disease, lactose intolerance)",
+          "basis": "appendix_listed",
+          "example_of": "lactose intolerance",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.lumbar_disc_herniation",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Affecting the axial skeleton (e.g., disc herniation, TMJD)",
+          "basis": "appendix_listed",
+          "example_of": "disc herniation",
+          "match": "alias",
+          "alias_basis": "庫內唯一椎間盤突出卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.lyme_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Lyme disease",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.male_infertility",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Infertility (e.g., polycystic ovarian syndrome (PCOS), low sperm count)",
+          "basis": "appendix_listed",
+          "example_of": "low sperm count",
+          "match": "alias",
+          "alias_basis": "男性不孕卡涵蓋精子數少"
+        }
+      ]
+    },
+    {
+      "id": "cond.marfan_syndrome",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Marfan syndrome",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.mastitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Breast conditions (e.g., lumps, mastitis)",
+          "basis": "appendix_listed",
+          "example_of": "mastitis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.meniscus_injury",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Affecting the appendicular skeleton (e.g., meniscal injuries, frozen shoulder)",
+          "basis": "appendix_listed",
+          "example_of": "meniscal injuries",
+          "match": "alias",
+          "alias_basis": "單複數"
+        }
+      ]
+    },
+    {
+      "id": "cond.migraine",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Headaches (e.g., cluster, tension, migraine)",
+          "basis": "appendix_listed",
+          "example_of": "migraine",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.mixed_urinary_incontinence",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Incontinence",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;壓力性/急迫性/混合性尿失禁卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.multiple_sclerosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Neuro-degenerative (e.g., multiple sclerosis, Parkinson’s disease)",
+          "basis": "appendix_listed",
+          "example_of": "multiple sclerosis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.myasthenia_gravis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Myasthenia gravis",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.myocardial_infarction",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Myocardial infarction",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.narcolepsy",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Sleep disorders (e.g., narcolepsy, sleep apnea, insomnia)",
+          "basis": "appendix_listed",
+          "example_of": "narcolepsy",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.nephrolithiasis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Kidney stones",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.neutropenia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Disorders of white blood cells (e.g., neutropenia)",
+          "basis": "appendix_listed",
+          "example_of": "neutropenia",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.obesity",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Obesity",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.obsessive_compulsive_disorder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Obsessive-compulsive disorder (OCD)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.onychomycosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+          "basis": "appendix_listed",
+          "example_of": "fungal infections",
+          "match": "alias",
+          "alias_basis": "皮膚真菌感染各卡(考綱列在 Contagious skin conditions 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.osteoporosis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Bone density disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "庫內唯一骨密度卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.otitis_media",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Conditions of the ear (e.g., otitis media, tinnitus)",
+          "basis": "appendix_listed",
+          "example_of": "otitis media",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.parkinsons",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Neuro-degenerative (e.g., multiple sclerosis, Parkinson’s disease)",
+          "basis": "appendix_listed",
+          "example_of": "Parkinson’s disease",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.pcos",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Infertility (e.g., polycystic ovarian syndrome (PCOS), low sperm count)",
+          "basis": "appendix_listed",
+          "example_of": "polycystic ovarian syndrome (PCOS)",
+          "match": "alias",
+          "alias_basis": "同義"
+        }
+      ]
+    },
+    {
+      "id": "cond.pelvic_organ_prolapse",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Pelvic floor dysfunction (e.g., pelvic floor prolapse)",
+          "basis": "appendix_listed",
+          "example_of": "pelvic floor prolapse",
+          "match": "alias",
+          "alias_basis": "同義"
+        }
+      ]
+    },
+    {
+      "id": "cond.peptic_ulcer",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Peptic ulcer (e.g., H. pylori, Campylobacter)",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.peripheral_arterial_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Atherosclerosis (e.g., coronary artery disease, peripheral vascular disease)",
+          "basis": "appendix_listed",
+          "example_of": "peripheral vascular disease",
+          "match": "alias",
+          "alias_basis": "周邊血管病,考綱歸在動脈粥狀硬化下 = 周邊動脈疾病"
+        }
+      ]
+    },
+    {
+      "id": "cond.peripheral_neuropathy",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Peripheral neuropathies",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "單複數"
+        }
+      ]
+    },
+    {
+      "id": "cond.pneumonia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Respiratory tract infections (e.g., bronchitis, pneumonia)",
+          "basis": "appendix_listed",
+          "example_of": "pneumonia",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.pneumothorax",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Pneumothorax",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.polycythemia_vera",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Disorders of red blood cells (e.g., anemia, polycythemia, sickle cell)",
+          "basis": "appendix_listed",
+          "example_of": "polycythemia",
+          "match": "alias",
+          "alias_basis": "庫內唯一紅血球增多卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.postherpetic_neuralgia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Post-herpetic neuralgia",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "連字號"
+        }
+      ]
+    },
+    {
+      "id": "cond.postpartum_depression",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Perinatal support (e.g., labor preparation, postpartum)",
+          "basis": "appendix_listed",
+          "example_of": "postpartum",
+          "match": "alias",
+          "alias_basis": "產後各卡(考綱列在 Perinatal support 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.postpartum_hemorrhage",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Perinatal support (e.g., labor preparation, postpartum)",
+          "basis": "appendix_listed",
+          "example_of": "postpartum",
+          "match": "alias",
+          "alias_basis": "產後各卡(考綱列在 Perinatal support 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.postpartum_hypolactation",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Perinatal support (e.g., labor preparation, postpartum)",
+          "basis": "appendix_listed",
+          "example_of": "postpartum",
+          "match": "alias",
+          "alias_basis": "產後各卡(考綱列在 Perinatal support 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.pots",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Postural orthostatic tachycardia syndrome (POTS)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.premature_ventricular_contractions",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Arrhythmia (e.g., atrial fibrillation, premature ventricular contraction, tachycardia)",
+          "basis": "appendix_listed",
+          "example_of": "premature ventricular contraction",
+          "match": "alias",
+          "alias_basis": "單複數"
+        }
+      ]
+    },
+    {
+      "id": "cond.primary_dysmenorrhea",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Menstrual and uterine disorders (e.g., dysmenorrhea, endometriosis, fibroids)",
+          "basis": "appendix_listed",
+          "example_of": "dysmenorrhea",
+          "match": "alias",
+          "alias_basis": "原發性/續發性痛經卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.prolactinoma",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Pituitary disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;垂體腫瘤所致的兩張卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.psoriasis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Psoriasis",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.ptsd",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Post-traumatic stress disorder (PTSD)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.pulmonary_embolism",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Bleeding and coagulation disorders (e.g., pulmonary embolism)",
+          "basis": "appendix_listed",
+          "example_of": "pulmonary embolism",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.pyelonephritis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Infections (e.g., cystitis, pyelonephritis)",
+          "basis": "appendix_listed",
+          "example_of": "pyelonephritis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.radiculopathy",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Radiculopathies (e.g., sciatica)",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "單複數"
+        }
+      ]
+    },
+    {
+      "id": "cond.raynaud",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Raynaud’s phenomenon",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.restless_legs",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Other (e.g., Guillain-Barre, restless leg syndrome)",
+          "basis": "appendix_listed",
+          "example_of": "restless leg syndrome",
+          "match": "alias",
+          "alias_basis": "單複數"
+        }
+      ]
+    },
+    {
+      "id": "cond.rheumatoid_arthritis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Rheumatoid arthritis (RA)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.scabies",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+          "basis": "appendix_listed",
+          "example_of": "scabies",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.schizophrenia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Schizophrenia",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.sciatica",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Radiculopathies (e.g., sciatica)",
+          "basis": "appendix_listed",
+          "example_of": "sciatica",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.secondary_dysmenorrhea",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Menstrual and uterine disorders (e.g., dysmenorrhea, endometriosis, fibroids)",
+          "basis": "appendix_listed",
+          "example_of": "dysmenorrhea",
+          "match": "alias",
+          "alias_basis": "原發性/續發性痛經卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.separation_anxiety_disorder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Anxiety disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;庫內焦慮症各卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.sibo",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Small intestinal bacterial overgrowth (SIBO)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.sickle_cell_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Disorders of red blood cells (e.g., anemia, polycythemia, sickle cell)",
+          "basis": "appendix_listed",
+          "example_of": "sickle cell",
+          "match": "alias",
+          "alias_basis": "簡稱"
+        }
+      ]
+    },
+    {
+      "id": "cond.sleep_apnea",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Sleep disorders (e.g., narcolepsy, sleep apnea, insomnia)",
+          "basis": "appendix_listed",
+          "example_of": "sleep apnea",
+          "match": "alias",
+          "alias_basis": "卡名帶限定語"
+        }
+      ]
+    },
+    {
+      "id": "cond.smoking_cessation",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Substance use disorder (e.g., alcohol, opioids, nicotine)",
+          "basis": "appendix_listed",
+          "example_of": "nicotine",
+          "match": "alias",
+          "alias_basis": "尼古丁使用障礙 = 戒菸卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.social_anxiety_disorder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Anxiety disorders",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;庫內焦慮症各卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.stress_urinary_incontinence",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Incontinence",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;壓力性/急迫性/混合性尿失禁卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.stroke_rehab",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Stroke",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "急性缺血性中風卡 + 中風復健卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.substance_use_disorder",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Addictions",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "成癮 = 物質使用障礙"
+        },
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Substance use disorder (e.g., alcohol, opioids, nicotine)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.systemic_lupus_erythematosus",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Systemic lupus erythematosus (SLE)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.t2dm",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Metabolic syndrome/insulin resistance (e.g., Diabetes Type 2)",
+          "basis": "appendix_listed",
+          "example_of": "Diabetes Type 2",
+          "match": "alias",
+          "alias_basis": "語序"
+        }
+      ]
+    },
+    {
+      "id": "cond.tension_headache",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Headaches (e.g., cluster, tension, migraine)",
+          "basis": "appendix_listed",
+          "example_of": "tension",
+          "match": "alias",
+          "alias_basis": "Headaches 之例"
+        }
+      ]
+    },
+    {
+      "id": "cond.thrombocytopenia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Disorders of platelets (e.g., thrombocytopenia)",
+          "basis": "appendix_listed",
+          "example_of": "thrombocytopenia",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.tinea_capitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+          "basis": "appendix_listed",
+          "example_of": "fungal infections",
+          "match": "alias",
+          "alias_basis": "皮膚真菌感染各卡(考綱列在 Contagious skin conditions 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.tinea_corporis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+          "basis": "appendix_listed",
+          "example_of": "fungal infections",
+          "match": "alias",
+          "alias_basis": "皮膚真菌感染各卡(考綱列在 Contagious skin conditions 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.tinea_cruris",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+          "basis": "appendix_listed",
+          "example_of": "fungal infections",
+          "match": "alias",
+          "alias_basis": "皮膚真菌感染各卡(考綱列在 Contagious skin conditions 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.tinea_pedis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Contagious skin conditions (e.g., lice, fungal infections, scabies, cellulitis)",
+          "basis": "appendix_listed",
+          "example_of": "fungal infections",
+          "match": "alias",
+          "alias_basis": "皮膚真菌感染各卡(考綱列在 Contagious skin conditions 下)"
+        }
+      ]
+    },
+    {
+      "id": "cond.tinnitus",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Conditions of the ear (e.g., otitis media, tinnitus)",
+          "basis": "appendix_listed",
+          "example_of": "tinnitus",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.tmd",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Affecting the axial skeleton (e.g., disc herniation, TMJD)",
+          "basis": "appendix_listed",
+          "example_of": "TMJD",
+          "match": "alias",
+          "alias_basis": "縮寫變體"
+        }
+      ]
+    },
+    {
+      "id": "cond.transient_ischemic_attack",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Transient ischemic attack (TIA)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.trigeminal_neuralgia",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Trigeminal neuralgia",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.tuberculosis_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Tuberculosis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "同義"
+        }
+      ]
+    },
+    {
+      "id": "cond.type_1_diabetes",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Diabetes Type 1",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "語序"
+        }
+      ]
+    },
+    {
+      "id": "cond.ulcerative_colitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Inflammatory bowel disease (e.g., Crohn’s disease, ulcerative colitis)",
+          "basis": "appendix_listed",
+          "example_of": "ulcerative colitis",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.urge_urinary_incontinence",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Incontinence",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱類別名;壓力性/急迫性/混合性尿失禁卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.urinary_retention",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Dysuria (e.g., painful urination, retention)",
+          "basis": "appendix_listed",
+          "example_of": "retention",
+          "match": "alias",
+          "alias_basis": "考綱列在 Dysuria 下 = 尿滯留"
+        }
+      ]
+    },
+    {
+      "id": "cond.uterine_fibroids",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Menstrual and uterine disorders (e.g., dysmenorrhea, endometriosis, fibroids)",
+          "basis": "appendix_listed",
+          "example_of": "fibroids",
+          "match": "alias",
+          "alias_basis": "簡稱"
+        }
+      ]
+    },
+    {
+      "id": "cond.valvular_heart_disease",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Valvular disease",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "同義"
+        }
+      ]
+    },
+    {
+      "id": "cond.viral_hepatitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Hepatitis",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "肝炎各型卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.vulvovaginal_candidiasis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Non-dermatological fungal infections (e.g., candidiasis)",
+          "basis": "appendix_listed",
+          "example_of": "candidiasis",
+          "match": "alias",
+          "alias_basis": "庫內唯一念珠菌卡(非皮膚)"
+        }
+      ]
+    },
+    {
+      "id": "ex.b1",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Dingchuan",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.b2",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Huatuojiaji",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.b4",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Pigen",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.b7",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Yaoyan",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.b8",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Shiqizhuixue/Shiqizhuixia",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "十七椎穴/十七椎下 = 十七椎"
+        }
+      ]
+    },
+    {
+      "id": "ex.ca1",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Zigong",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.ca2",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Tituo",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn1",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Sishencong",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn15",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Bailao",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "百勞 = 頸百勞"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn16",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Anmian",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn3",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Yintang",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn4",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Yuyao",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn5",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Taiyang",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn6",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Erjian",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.hn8",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Bitong",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "鼻通 M-HN-14 = 上迎香 EX-HN8(卡上 evidence 已記載課件與 AD 稱 Bitong)"
+        }
+      ]
+    },
+    {
+      "id": "ex.le10",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Bafeng",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.le2",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Heding",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.le3",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Baichongwo",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "百蟲窩;卡上拼音誤植為 Baizhongwo,待修"
+        }
+      ]
+    },
+    {
+      "id": "ex.le5",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Xiyan/Neixiyan",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.le6",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Dannangxue",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.le7",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Lanweixue",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.ue10",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Sifeng",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.ue11",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Shixuan",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.ue2",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Erbai",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.ue7",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Yaotongxue",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.ue8",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Luozhen",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "落枕穴 = 外勞宮(卡名「外勞宮（落枕穴）」)"
+        }
+      ]
+    },
+    {
+      "id": "ex.ue9",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Baxie",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
     {
       "id": "formula.ba_zhen_tang",
       "tags": [
@@ -849,6 +3917,18 @@
           "exam": "CH",
           "node": "CH Appendix C",
           "entry": "Ju Pi Zhu Ru Tang (Tangerine Peel and Bamboo Shavings Decoction)",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "formula.juan_bi_tang",
+      "tags": [
+        {
+          "exam": "CH",
+          "node": "CH Appendix C",
+          "entry": "Juan Bi Tang (Remove Painful Obstructions from Awakening of the Mind in Medical Studies)",
           "basis": "appendix_listed",
           "match": "pinyin"
         }
@@ -5862,6 +8942,274 @@
           "entry": "Zi Wan (Asteris Radix)",
           "basis": "appendix_listed",
           "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "supp.ashwagandha",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Energy support (e.g., ashwagandha, guarana)",
+          "basis": "appendix_listed",
+          "example_of": "ashwagandha",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.b_complex",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Vitamins (e.g., A, B1-B12, C, D, E, K)",
+          "basis": "appendix_listed",
+          "example_of": "B1-B12",
+          "match": "alias",
+          "alias_basis": "Vitamins 之例"
+        }
+      ]
+    },
+    {
+      "id": "supp.calcium",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Minerals (e.g., calcium, magnesium, potassium, iron)",
+          "basis": "appendix_listed",
+          "example_of": "calcium",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.coq10",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Antioxidants (e.g., coenzyme Q10, selenium)",
+          "basis": "appendix_listed",
+          "example_of": "coenzyme Q10",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.creatine",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Anabolic supplements (e.g., creatine)",
+          "basis": "appendix_listed",
+          "example_of": "creatine",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.curcumin",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Herbal supplements (e.g., saw palmetto, valerian, turmeric)",
+          "basis": "appendix_listed",
+          "example_of": "turmeric",
+          "match": "alias",
+          "alias_basis": "薑黃萃取"
+        }
+      ]
+    },
+    {
+      "id": "supp.glucosamine",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Bone/Joint health (e.g., glucosamine, collagen)",
+          "basis": "appendix_listed",
+          "example_of": "glucosamine",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.iron",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Minerals (e.g., calcium, magnesium, potassium, iron)",
+          "basis": "appendix_listed",
+          "example_of": "iron",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.magnesium",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Minerals (e.g., calcium, magnesium, potassium, iron)",
+          "basis": "appendix_listed",
+          "example_of": "magnesium",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.melatonin",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Hormonal support (e.g., melatonin, wild yam, DHEA)",
+          "basis": "appendix_listed",
+          "example_of": "melatonin",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.omega_3",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Essential fatty acids (e.g., fish oils)",
+          "basis": "appendix_listed",
+          "example_of": "fish oils",
+          "match": "alias",
+          "alias_basis": "魚油 = EPA/DHA 來源"
+        }
+      ]
+    },
+    {
+      "id": "supp.probiotics",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Digestive support (e.g., enzymes, probiotics)",
+          "basis": "appendix_listed",
+          "example_of": "probiotics",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.selenium",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Antioxidants (e.g., coenzyme Q10, selenium)",
+          "basis": "appendix_listed",
+          "example_of": "selenium",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.st_johns_wort",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Mood support (e.g., St. John's Wort, SAMe, 5-HTP)",
+          "basis": "appendix_listed",
+          "example_of": "St. John's Wort",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.vitamin_a",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Vitamins (e.g., A, B1-B12, C, D, E, K)",
+          "basis": "appendix_listed",
+          "example_of": "A",
+          "match": "alias",
+          "alias_basis": "Vitamins 之例"
+        }
+      ]
+    },
+    {
+      "id": "supp.vitamin_d3",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Vitamins (e.g., A, B1-B12, C, D, E, K)",
+          "basis": "appendix_listed",
+          "example_of": "D",
+          "match": "alias",
+          "alias_basis": "Vitamins 之例"
+        }
+      ]
+    },
+    {
+      "id": "supp.vitamin_e",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Vitamins (e.g., A, B1-B12, C, D, E, K)",
+          "basis": "appendix_listed",
+          "example_of": "E",
+          "match": "alias",
+          "alias_basis": "Vitamins 之例"
+        }
+      ]
+    },
+    {
+      "id": "supp.vitamin_k",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Vitamins (e.g., A, B1-B12, C, D, E, K)",
+          "basis": "appendix_listed",
+          "example_of": "K",
+          "match": "alias",
+          "alias_basis": "Vitamins 之例"
+        }
+      ]
+    },
+    {
+      "id": "sym.dysuria",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Dysuria (e.g., painful urination, retention)",
+          "basis": "appendix_listed",
+          "match": "alias",
+          "alias_basis": "考綱列的是症狀,庫內是症狀卡「尿痛」"
+        }
+      ]
+    },
+    {
+      "id": "sym.nausea",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Side effects secondary to cancer treatment (e.g., nausea, pain)",
+          "basis": "appendix_listed",
+          "example_of": "nausea",
+          "match": "alias",
+          "alias_basis": "考綱列在癌症治療副作用下;庫內是症狀卡「噁心」"
         }
       ]
     }
