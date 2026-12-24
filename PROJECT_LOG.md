@@ -1,3 +1,8 @@
+## 2026-12-23 — 考綱清單:類別已連到卡卻印「條目尚未配對」(Claude,修 bug)
+
+- BIO Appendix A 有 37 個類別(例如 Thyroid disorders)、Appendix C 有 11 個,底下的舉例已對到卡,畫面卻說尚未配對。改成「類別名稱，已對到的是上面的舉例」;真的沒卡的(A 13 條、C 3 條)照舊顯示。
+- 交接檔標明步驟 0 整線完成。資料 0 筆變動。
+
 ## 2026-12-23 — 學習中心整線:補完驗收,等 Ting 說上線(Claude)
 
 - 接手中斷的 `claude/study-hub-landing-20261223`(`1a6b87de` = main `fb32753b` + PR #140 + C5 + 學習中心入口)。`data/`、`src/`、`js/avs.js`、`js/clinical-store.js`、CI 設定對 main 差異 0。

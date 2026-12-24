@@ -29,6 +29,11 @@
 
 ## ▶ 給 Codex:12/22 22:45 起的工程優先序(唯一清單,做完一條再開下一條)
 
+**步驟 0 已完成:學習中心 2026-12-23 上線(main `bcbc98e0`)。**
+- **Codex 接下來**:從最新 main 開新分支,不要再從 `learning-hub`、`c5` 往下做。P09 兩條怎麼併見 `PROJECT_LOG.md` 同日「學習中心整線」。
+- `js/knowledge.js` 的 `noFlagBadge` 現在是函式,要寫 `noFlagBadge()`;少了括號會把程式碼印到卡上。
+- 考綱標記的畫面由 Claude 負責(Ting 12/23「你掌控見面」,更正:「介面」)。P11 入診考範圍的畫面還沒做。
+
 **先整線,再加功能。** 實測(2026-12-22,main `37e0cfcd`):`c1`→`c5` 是一條疊起來的線,`codex/c5-ui-verification` @ `287144a6` 已包含 `learning-receipt-ui`、`c1`–`c4`。`codex/learning-hub` @ `1f61ca03`(已含 ACPL、BIO 串接)是另一條。
 
 | 步驟 0:整線 | 內容 |
