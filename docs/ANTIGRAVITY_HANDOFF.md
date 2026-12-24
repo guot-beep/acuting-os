@@ -50,7 +50,7 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `afbdcf1d` | **35 張都要改**:SOL 裁 21 張(修正 16 · 退件 5 · 核准 0)· C9 退件 14 | not_ready(見下方「Package 20 SOL 裁定」) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `00acc1cc` | **35 張都要改**:SOL 分兩批裁完(修正 29 · 退件 6 · 核准 0) | not_ready(見下方「Package 20 SOL 裁定」) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `1238f838` | 待核准 144(Ting 138 · SOL/安全 144) · **退件 56** · 修正稿見第十輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
@@ -171,9 +171,11 @@ node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_ca
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
-### 🔁 Package 20 SOL 裁定(2026-12-24)— 21 張 0 張核准,**Antigravity 可以開始改**
+### 🔁 Package 20 SOL 裁定(2026-12-24)— 35 張 0 張核准,**Antigravity 可以開始改**
 
-SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../data/staging/package20/sol_verdict_20261224.md)(每張附原句、中英改法)。**Production Authorization = NOT_GRANTED**。
+SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../data/staging/package20/sol_verdict_20261224.md)(每張附原句、中英改法)。C9 退的 14 張重交後(`00acc1cc`)也裁完了,見本節最後「第二批」。**Production Authorization = NOT_GRANTED**。
+
+**第一批 21 張**
 
 | SOL 結論 | 張數 | id |
 |---|---|---|
@@ -181,9 +183,9 @@ SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../dat
 | 照改後複審 | 16 | `cond.`burns、post_bariatric_surgery、peritonitis、foodborne_illness、giardiasis、enterobiasis、chlamydia、gonorrhea、suicidal_ideation、pediculosis、melanocytic_nevus、mrsa_infection、breast_lump;`supp.`collagen、arnica_homeopathic、wild_yam |
 
 **怎麼交**
-- 同一個分支、同三個 patch 檔,先接上最新 main。改完的條目 `revision` 加 1。上面 C9 退件的 14 張一起重交,`category` 四張照填。
+- 同一個分支、同三個 patch 檔,先接上最新 main。改完的條目 `revision` 加 1。兩批可以分開交;`category` 四張已填對,不用再動。
 - 改法照 SOL 給的中英句子。SOL 只列出要換的片段,同一個意思在別的欄位(摘要、背景、紅旗、針灸範圍)也出現時要一起改,不要留下互相矛盾的兩句。
-- **SOL 只寫來源名稱,沒有網址。** 每個來源自己打開,找到支持那一句的原文,再把網址寫進 `sources`、`field_sources`。找不到就不要寫那一句,列進 manifest 的 `gaps`。
+- **第一批 SOL 只寫來源名稱,沒有網址。** 每個來源自己打開,找到支持那一句的原文,再把網址寫進 `sources`、`field_sources`。找不到就不要寫那一句,列進 manifest 的 `gaps`。
 - `check` 要擋下 0。交件時附一張表:id、改了哪些欄位、每句的來源網址。
 
 **Claude 核對過的補充(跟 SOL 原文不同時照這裡)**
@@ -193,6 +195,24 @@ SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../dat
 - `cond.labor_preparation`:SOL 沒能打開的 Bastyr AP Point Book 六頁(p.36、101、174、194、201、280)Claude 已逐頁核對,卡上轉述都對得上;p.201(BL67)與 p.280(GB21)本身**沒有**寫孕期禁忌,不要寫成有。教材怎麼寫,跟現代證據支不支持,兩件事分開寫。這張另外要有產科背景的人看過才複審,**排最後,不要擋其他張**。
 - `cond.burns`:美國燒傷協會轉介表確認是 **≥10%** TBSA;小於 10% 的部分皮層燒傷列在「諮詢」。
 - PMID 存在、標題對,不等於支持那一句。這次 OUD 就是這樣漏掉的。
+
+**第二批 14 張**(C9 退件後重交;C9 要求的來源修正都有改到,上面那張 C9 退件表不用再做)
+
+SOL 裁定原文:[`data/staging/package20/sol_verdict_batch2_20261224.md`](../data/staging/package20/sol_verdict_batch2_20261224.md)(附原句、中英改法、完整網址)。
+
+| SOL 結論 | 張數 | id |
+|---|---|---|
+| 退件 | 1 | `ex.ue18` |
+| 照改後複審 | 13 | `cond.`measles、implanted_devices;`supp.`vitamin_c、potassium、l_glutamine、l_lysine、choline、guarana、saw_palmetto、valerian、same、five_htp、yohimbine |
+
+Claude 核對過的補充:
+- `ex.ue18`:**所有深度與方向的數字、「麻電感到指端」都拿掉**(`needling`、`needlingEn`、`acumethodZh/En`、`techniqueNotes`、`cautions`、`cautionsEn`),只留定位、考綱身分與氣胸警訊。SOL 的暫存句有「尚未完成審核」這種作業用語,寫上卡時改成讀者看得懂的話,例如「沒有找到可靠的進針深度來源」。
+- `supp.saw_palmetto`:PMID 36304597 摘要已確認寫「saw palmetto are not associated with bleeding」,卡片拿它當出血警告是引反了。
+- `supp.five_htp`:MedlinePlus 794 頁已確認有「CNS depressants … slowed breathing」,卡上漏了,照 SOL 補。
+- `supp.potassium`:SOL 中文句的「飲食 AI」寫成「飲食足夠攝取量」,不要留英文縮寫。
+- `cond.implanted_devices`:SOL 說 CNT 手冊第 7 版印刷頁 47 建議植入電子裝置的病人**全身都避免電針**,比卡上嚴。Claude 沒有開手冊核頁,你打開那一頁確認後再寫頁碼。
+- SOL 引的網址 55 個都試過,沒有 404;CDC、NIH ODS 會擋自動程式(403),用瀏覽器開。
+- 「建議」三項(劑量分類、證據分級、兩級警示)是系統設計,不是這包的工作,不用做。
 
 ### 📋 Package 20 考綱缺卡(`package20_board_gap_cards`)— Ting 2026-12-23 授權,**研究與 staging 可開工**
 

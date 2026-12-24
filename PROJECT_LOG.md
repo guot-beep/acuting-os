@@ -48,6 +48,12 @@
 - Chromium 76 格、33 項，Interaction audit passed. warnings 0 / failures 0。紅旗、刺深、交互、庫存通過。課件錨點 445/448 可確認，指錯 0。
 - 缺中 178、混寫 240、長度差 379 待原資料線判讀。矩陣見 docs/AI_TEAM_HANDOFF.md。P11 另線，未合併至 main 或部署。
 
+# 2026-12-24 — Package 20 第二批 14 張 SOL 裁定:0 張核准,派回 Antigravity(Claude;Ting「你要問甚麼自己掌控介面後去SOL問」)
+
+- **沒有任何卡入庫,正式醫學資料 0 筆變動。** 至此 35 張 SOL 都裁過:修正後複審 29、退件 6、雙項核准 0。
+- 第二批修正 13、退件 1(`ex.ue18`,進針深度沒有可靠來源)。原文 `data/staging/package20/sol_verdict_batch2_20261224.md`,修改單在 `docs/ANTIGRAVITY_HANDOFF.md`「Package 20 SOL 裁定」。
+- 抽核 2 條都屬實:鋸棕櫚引的回顧寫「與出血無關」,卡片卻當出血警告用;5-HTP 頁有呼吸抑制警告,卡上漏了。
+
 # 2026-12-24 — Package 20 送 SOL 裁定:21 張 0 張核准,派回 Antigravity(Claude;Ting「SOL 審完了,整合 Package 20」「你要問甚麼自己掌控介面後去SOL問」)
 
 - **沒有任何卡入庫,正式醫學資料 0 筆變動。** repo 與聊天紀錄都沒有 SOL 對 P20 的核准,所以由 Claude 在 ChatGPT 直接問 SOL(6.2 Sol,最高思考強度)。
