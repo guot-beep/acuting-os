@@ -9331,6 +9331,15 @@ details.soap-previous-visit { display: block; }
 .clinical-brief { font-size: 1rem; line-height: 1.6; color: var(--ink); min-width: 0; }
 .cb-language-note, .cb-source, .cb-empty { color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .cb-language-note { margin: .5rem 0 1.25rem; }
+/* P09: only companion labels are suppressed. Never hide unpaired record text. */
+body[data-content-mode="english"] .case-meta .cb-zh,
+body[data-content-mode="english"] #caseSecInfo > summary > [lang="zh-Hant"],
+body[data-content-mode="english"] .case-actions [data-case-acupuncture] > span[lang="en"],
+body[data-content-mode="english"] .case-actions #addSoapInline > span[lang="en"],
+body[data-content-mode="english"] .case-reading-tools > summary > span[lang="en"],
+body[data-content-mode="english"] .point-tag:has(.pt-en) .pt-zh,
+body[data-content-mode="english"] .hero-watermark { display: none; }
+.source-language { display: inline; font-size: .83em; font-weight: 600; overflow-wrap: anywhere; }
 .cb-en + .cb-zh { margin-left: .55em; }
 .cb-zh { font-weight: 400; }
 .cb-references { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; margin-top:.55rem; }

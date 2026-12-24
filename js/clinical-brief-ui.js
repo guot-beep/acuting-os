@@ -178,7 +178,7 @@
     if (!has(en) && !has(zh)) return "";
     const available = has(en) ? "en" : "zh";
     return `<div class="cb-original" lang="${available === "en" ? "en" : "zh-Hant"}">${esc(value[available])}</div>
-      <small class="cb-source" data-available-language="${available}">${pending()}</small>`;
+      <small class="cb-source" data-available-language="${available}">${available === "zh" ? label("Original text: Chinese · Translation pending","翻譯待補") : pending()}</small>`;
   }
   const reviews = {unreviewed: ["Unreviewed", "尚未審閱"], reviewed: ["Reviewed", "已審閱"],
     confirmed_by_preceptor: ["Confirmed by preceptor", "督導已確認"]};
@@ -282,7 +282,7 @@
       const name = !/[一-鿿]/.test(point.raw) && point.mapped ? point.nameZh : "";
       const side = { L: ["Left", "左"], R: ["Right", "右"], B: ["Bilateral", "雙側"] }[point.side];
       const display = point.mapped
-        ? `<a class="note-term-link" href="#point/${esc(encodeURIComponent(point.code))}" title="${esc(point.code)}">${esc(point.raw)}${name ? ` <span lang="zh-Hant">${esc(name)}</span>` : ""}</a>`
+        ? `<a class="note-term-link" href="#point/${esc(encodeURIComponent(point.code))}" title="${esc(point.code)}">${esc(point.raw)}${name ? ` <span class="cb-zh" lang="zh-Hant">${esc(name)}</span>` : ""}</a>`
         : `<span class="cb-original">${esc(point.raw)}</span>`;
       // The parser already stripped explicit side markers from text. Keep the original marker in raw.
       const sideInRaw = point.raw.trim() !== point.text || /\bbilateral(?:ly)?\b/i.test(point.raw);

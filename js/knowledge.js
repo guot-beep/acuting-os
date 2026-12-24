@@ -1538,7 +1538,7 @@
   function categoryDisplay(record, fallback) {
     const raw=record.category || record.category_zh || record.category_en || fallback;
     if (!isEnglishMode()) return raw;
-    return record.category_en || categoryText(String(raw));
+    return record.category_en || categoryText(String(raw || ""));
   }
   function herbChannelsEn(record) {
     const en=cleanList(record.tcm_properties?.meridian_tropism_en);
@@ -1760,7 +1760,9 @@
       const zhReason = cleanList(item.in_formula_zh || item.role_reason_zh || item.function_in_formula_zh || item.role_note_zh || item.elucidation_zh).join("； ");
       const enReason = cleanList(item.in_formula_en || item.actions_en).join("; ");
       let roleReasonHtml = "";
-      if (zhReason && enReason && zhReason !== enReason) {
+      if (isEnglishMode() && cleanList(item.in_formula_en).length && enReason) {
+        roleReasonHtml = esc(originalText(enReason));
+      } else if (zhReason && enReason && zhReason !== enReason) {
         roleReasonHtml = `${esc(zhReason)}<br><small class="k-en" style="color:var(--text-muted, #71717a); display:block; margin-top:4px; line-height:1.4; font-weight:normal;">${esc(enReason)}</small>`;
       } else {
         roleReasonHtml = esc(zhReason || enReason);
@@ -1806,7 +1808,7 @@
         const raw = (zh[i] || "").trim();
         const z = contentlessZh(raw) ? "" : raw;
         const e = (en[i] || "").trim();
-        const label = isEnglishMode() ? originalText(e || z) : (z && e && z.toLowerCase() !== e.toLowerCase()) ? `${z} \u00B7 ${e}` : (z || e);
+        const label = displayLabel(z, e);
         if (!label) continue;
         items.push({ label, search: z || e, kindZh, kindEn });
       }
@@ -1933,7 +1935,7 @@
           ? (record.dose_adjustment_note_en || record.dose_adjustment_note_zh)
           : (record.dose_adjustment_note_zh || record.dose_adjustment_note_en));
         return n ? `<p class="k-admin">${esc(modeText("服法補充 Administration note：", "Administration note: "))}${esc(n)}</p>` : "";
-      })()}${showGranule ? `<p class="k-dose-caution">濃縮藥粉克數受廠牌、濃縮倍率、劑型與處方情境影響；必須保留來源，不由生藥克數自動換算。</p>` : ""}` : `<p class="k-detail-empty">組成待補 / Composition pending</p>${record.composition_cleared_note ? `<p class="k-comp-suspect">⚠️ 原本這裡有一筆「組成」，其實是方名去掉劑型後綴被當成藥材（例：瀉心湯 → 瀉心），已清除。真正的組成待由課件補齊。</p>` : ""}`) },
+      })()}${showGranule ? `<p class="k-dose-caution">${modeText("濃縮藥粉克數受廠牌、濃縮倍率、劑型與處方情境影響；必須保留來源，不由生藥克數自動換算。","Granule weights depend on manufacturer, concentration, dosage form and prescribing context. Retain the source. Do not convert automatically from raw herb weights.")}</p>` : ""}` : `<p class="k-detail-empty">組成待補 / Composition pending</p>${record.composition_cleared_note ? `<p class="k-comp-suspect">⚠️ 原本這裡有一筆「組成」，其實是方名去掉劑型後綴被當成藥材（例：瀉心湯 → 瀉心），已清除。真正的組成待由課件補齊。</p>` : ""}`) },
       { id: "pairs", label: "藥對 Herb pairs", content: detailSection("藥對與配伍意義", "Herb pairs and why they are paired", formulaPairsSection(record)) },
       { id: "clinical", label: "臨床理解 Clinical", content: `${formulaHdiSection(record)}${detailSection("我的病例", "Visits where I prescribed this", formulaCaseSection(record))}${formulaDepthSection(record, "zhu_zhi_zh", "主治深度 病機展開", "Indication depth (CloudTCM source notes)")}${formulaDepthSection(record, "notes_zh", "源流與臨床筆記", "History & clinical notes (CloudTCM source notes)")}${formulaModernSection(record)}${detailSection("現代藥理（逐味）", "Modern pharmacology, herb by herb", (() => {
         // pharmacology_zh(42 張)是「這個方裡每一味現代藥理上做什麼」——
@@ -2448,25 +2450,18 @@
         label: "對藥與古文 Pairing & Classics", 
         content: `
           ${detailSection("經典對藥 (Herb Pairs)", "Key pairings and rationale", herbPairsBlock(record, keyPairs))}
-          ${/* classical_text_zh/_en 也是兩種形狀:21 筆字串 + 19 筆陣列。
-               陣列走到 esc()/linkifyHerbs 會被逗號黏成一句,而且這個欄位在
-               卡上出現**兩次**(下面兩個區塊),所以同一份內容壞兩遍。
-               陣列先攤成換行分隔的字串,兩處都把換行渲染成 <br>。
-               (兩個區塊印同一個欄位這件事本身也可疑,但那是區塊結構的問題,
-                凍結期不動;已列待裁。) */ ""}
+          ${/* Keep the classical text and translation together. Arrays retain line breaks. */ ""}
           ${(() => {
             const flat = (v) => (Array.isArray(v)
               ? v.filter((x) => String(x || "").trim()).join("\n")
               : String(v || ""));
             const zh = flat(record.classical_text_zh);
             const en = flat(record.classical_text_en);
-            if (!zh) return "";
+            if (!zh && !en) return "";
             const brZh = linkifyHerbs(zh, record.id).replace(/\n/g, "<br>");
             const brEn = en ? esc(en).replace(/\n/g, "<br>") : "";
             return detailSection("古籍原文 (Classical Text)", "Materia medica text and translation",
-              `<blockquote class="k-classic">${brZh}${brEn ? `<span class="k-classic-en">${brEn}</span>` : ""}</blockquote>`)
-              + detailSection("古文典籍記載", "Classical text quotation",
-                `<blockquote class="k-classic-quote" style="border-left:3px solid #d97706;padding-left:10px;font-style:italic;color:#451a03;margin:8px 0;line-height:1.6;">${esc(zh).replace(/\n/g, "<br>")}</blockquote>`);
+              `<blockquote class="k-classic">${brZh}${brEn && en !== zh ? `<span class="k-classic-en">${brEn}</span>` : ""}</blockquote>`);
           })()}
           ${/* clinical_use_note_zh 是**另一則**筆記,不是 clinical_use_note 的中文版:
                 9 張卡兩者都有,而內容重疊為 0。前者是「學習辨識」,後者記的是
@@ -3268,7 +3263,7 @@
     // 一段文字:雙語模式兩行並列;只有一邊就印那一邊(查不到時使用者看到的是單一語言,不是空白)
     const biText = (zh, en) => {
       const z = String(zh || "").trim(), e = String(en || "").trim();
-      if (english()) return e ? esc(e) : z ? `<strong lang="en">English translation unavailable.</strong> <span lang="zh-Hant">${esc(z)}</span>` : "";
+      if (english()) return e ? esc(originalText(e)) : z ? `<strong lang="en">English translation unavailable. Original text: Chinese.</strong> <span lang="zh-Hant">${esc(z)}</span>` : "";
       if (z && e && z !== e) return `<span class="kp-zh">${esc(z)}</span><span class="kp-en">${esc(e)}</span>`;
       return esc(z || e);
     };
@@ -3278,7 +3273,7 @@
       if (english()) {
         if (e.length === z.length && e.length) return e.map(r => `<li>${rowHtml(r, null)}</li>`).join("");
         const translated = e.map(r => `<li>${rowHtml(r, null)}</li>`).join("");
-        return translated + (z.length ? `<li><details open><summary>English translation incomplete. Review original entries.</summary><ul lang="zh-Hant">${z.map(r=>`<li>${rowHtml(r,null)}</li>`).join("")}</ul></details></li>` : "");
+        return translated + (z.length ? `<li><details open><summary>English translation incomplete. Review original entries. Original text: Chinese.</summary><ul lang="zh-Hant">${z.map(r=>`<li>${rowHtml(r,null)}</li>`).join("")}</ul></details></li>` : "");
       }
       if (z.length && e.length && z.length === e.length && z.every((r, i) => !same || same(r, e[i]))) {
         return z.map((r, i) => `<li>${rowHtml(r, e[i])}</li>`).join("");
@@ -3619,7 +3614,7 @@
             : "");
         const why = isEnglishMode() ? rfTitle(en[i]) || rfTitle(zh[i]) : rfTitle(zh[i]) || rfTitle(en[i]);
         const missing = isEnglishMode() && !enText && zhText;
-        const warningText = missing ? `<strong lang="en">English safety translation unavailable. Review the original.</strong> <span lang="zh-Hant">${esc(zhText)}</span>`
+        const warningText = missing ? `<strong lang="en">English safety translation unavailable. Review the original. Original text: Chinese.</strong> <span lang="zh-Hant">${esc(zhText)}</span>`
           : esc(text) + (!isEnglishMode() && zhText && enText && zhText !== enText ? `<span class="kp-en" lang="en">${esc(enText)}</span>` : "");
         rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${warningText}${aligned && rfNoSource(f) ? ` <span class="k-pill-warn">${esc(modeText("查無官方出處", "No official source found"))}</span>` : ""}</span></li>`);
       }
@@ -3724,7 +3719,7 @@
           <!-- Big Card Top Bar & Language Switcher -->
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; border-bottom: 1px solid #e5dccb; padding-bottom: 0.6rem;">
             <div id="bigCardLangSwitcher" class="k-cloud-disease-categories" style="margin: 0;">
-              <button type="button" class="${!isEn ? 'is-active' : ''}" data-modal-lang="zh">🇹🇼 中文大卡</button>
+              <button type="button" class="${!isEn ? 'is-active' : ''}" data-modal-lang="zh">${isEn ? "Chinese card" : "🇹🇼 中文大卡"}</button>
               <button type="button" class="${isEn ? 'is-active' : ''}" data-modal-lang="en">🇺🇸 English Card</button>
             </div>
             ${/* 2026-08-28:這裡原本是手寫的一份 pill —— class 寫死 k-status-draft、
@@ -3827,12 +3822,12 @@
           <!-- 5. 急症紅旗 (如有) -->
           ${p.red_flags_zh?.length ? `
             <div class="k-big-card-section">
-              <h3>5. 急症紅旗 Safety Red Flags</h3>
+              <h3>${isEn ? "5. Safety red flags" : "5. 急症紅旗 Safety Red Flags"}</h3>
               <div class="k-red-flag-box">
                 ${/* 同一個兩種形狀的問題(見 redFlagRows 上方):證型卡目前沒有
                      物件形狀的紅旗,但兩邊用同一個資料欄位,哪天有了就會在這裡
                      印出 [object Object]。一行的事,現在就擋掉。 */ ""}
-                <strong>🚨 急症紅旗：</strong> ${p.red_flags_zh.map((v) => esc(v && typeof v === "object" ? [v.finding, v.recommended_action].filter(Boolean).join(" → ") : String(v || ""))).join(" · ")}
+                <strong>🚨 ${isEn ? "Red flags · Original text: Chinese" : "急症紅旗："}</strong> ${p.red_flags_zh.map((v) => esc(v && typeof v === "object" ? [v.finding, v.recommended_action].filter(Boolean).join(" → ") : String(v || ""))).join(" · ")}
               </div>
             </div>
           ` : ""}
@@ -3848,6 +3843,13 @@
           </div>` : ""}
         </div>
       `;
+      if (isEn) {
+        for (const block of modal.querySelectorAll(".k-big-card-section p,.k-source-links li,.k-tags")) {
+          if (/[\u3400-\u9fff]/.test(block.textContent) && !block.textContent.includes("Original text: Chinese")) {
+            block.prepend("Includes Chinese source text · ");
+          }
+        }
+      }
       modal.classList.add("is-open");
 
       // Bind language switcher inside Big Card Modal
@@ -3861,9 +3863,9 @@
       document.getElementById("patternModalCloseBtn").addEventListener("click", () => {
         modal.classList.remove("is-open");
       });
-      modal.addEventListener("click", (e) => {
+      modal.onclick = (e) => {
         if (e.target === modal) modal.classList.remove("is-open");
-      });
+      };
     }
 
     const renderPatternCard = (p, langMode = patternLangMode) => {
@@ -4049,7 +4051,7 @@
       if (!L) return "";
       const [zh, en, fg, bg] = L;
       const sourceLine = value => /[\u3400-\u9fff]/.test(value) ? modeText(value, "Original text: Chinese · " + value) : value;
-      const note = usableText(ev.evidence_note_zh);
+      const note = usableText(ev.evidence_note_zh), noteEn = usableText(ev.evidence_note_en);
       const rationale = contentMode === "english"
         ? (usableText(ev.point_rationale_en) || usableText(ev.point_rationale_zh))
         : usableText(ev.point_rationale_zh);
@@ -4059,8 +4061,9 @@
         <strong>${esc(modeText(zh, en))}</strong>
         ${rationale ? `<p style="margin:4px 0 0;">${esc(sourceLine(rationale))}</p>` : ""}
         ${note ? `<p style="margin:4px 0 0;">${esc(sourceLine(note))}</p>` : ""}
+        ${noteEn && noteEn !== note ? `<p lang="en">${esc(sourceLine(noteEn))}</p>` : ""}
         ${conflict ? `<p style="margin:4px 0 0;"><strong>${esc(modeText("與現有卡片說法衝突", "Conflicts with the existing card"))}：</strong>${esc(
-            [conflict.existing_says, conflict.source_says].filter(Boolean).join(" ／ "))}</p>` : ""}
+            sourceLine([conflict.existing_says, conflict.source_says].filter(Boolean).join(" ／ ")))}</p>` : ""}
         ${/* 批次專屬的安全欄位。B5 的感覺缺失施灸安全、B8 的患部局部針刺禁忌 ——
               收集它們的整個理由就是要讓施術者看到,存進資料卻不畫出來等於沒收集。 */ ""}
         ${SAFETY_LISTS.map(([field, zh, en]) => {

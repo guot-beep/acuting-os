@@ -123,7 +123,7 @@
       if (!zh && !en) return '<span class="kv-gap">—</span>';
       return (hasChinese(zh) && english() && !en ? '<strong class="kv-gap">Original text: Chinese</strong> ' : "") +
         (zh && (!english()||!en) ? `<span lang="zh-Hant">${esc(zh)}</span>` : "") +
-        (en && (english() || zh!==en) ? `<span lang="en">${esc(en)}</span>` : "");
+        (en && (english() || zh!==en) ? `<span lang="en">${english() && hasChinese(en) ? '<strong class="kv-gap">Includes Chinese source text</strong> ' : ""}${esc(en)}</span>` : "");
     };
     const both = (r,k) => pair(r[k+"_zh"],r[k+"_en"]);
     return {tr,name,pair,both};

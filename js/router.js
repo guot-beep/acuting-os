@@ -166,6 +166,35 @@
 // nodes and listeners intact. Never match a translation against record bodies.
 (function workspaceLanguage() {
   const labels = {
+    "← 病例列表": "← Case list",
+    "新增病例 New case": "New case",
+    "編輯病例": "Edit case",
+    "就診歷程": "Visit history",
+    "EN + 繁中": "English + Traditional Chinese",
+    "繁體中文": "Traditional Chinese",
+    "這筆內容看過了嗎？": "Reviewed this record?",
+    "這筆內容已標記": "Reviewed",
+    "✓ 內容正確": "✓ Correct",
+    "! 有問題": "! Report issue",
+    "取消標記": "Clear review",
+    "取消": "Cancel",
+    "匯出審查結果": "Export reviews",
+    "哪裡有問題？（會存進審查結果，之後照著改）": "Describe the issue for the review log.",
+    "例如：組成缺一味、劑量怪怪的、這個主治不對…": "Describe the missing or incorrect information…",
+    "記下來": "Save note",
+    "雲端中醫 CloudTCM ↗": "CloudTCM ↗",
+    "索引頁": "Index",
+    "★ 考點": "★ Key point",
+    "★★ 考試重點": "★★ High yield",
+    "課件標記 ★ 考試重點 (board key point)": "Course mark ★ Board key point",
+    "課件標記 ★★ 重點中的重點 (board high-yield)": "Course mark ★★ Board high yield",
+    "相關穴道與常用配穴": "Related points and combinations",
+    "沒有符合條件的穴位。可以調整搜尋，或新增一筆資料。": "No matching points. Adjust your search or add a record.",
+    "待補": "Pending",
+    "待補 / Content pending source review": "Content pending source review",
+    "組成待補 / Composition pending": "Composition pending",
+    "Wikimedia Commons 圖像 ↗": "Wikimedia Commons image ↗",
+    "外部圖文只作藥材辨識與學習參考；同名藥、炮製品與混淆品仍須核對來源。": "External references are for study and identification. Verify sources for shared names, processed forms and lookalikes.",
     "工作區 Workspaces": "Workspaces",
     "主要工作區": "Main workspaces",
     "匯入穴位資料(不是病例;病例請到病例頁的「⋯ 更多 → 匯入病例」)": "Import point data only. To import cases, use Cases → More → Import cases.",
@@ -314,21 +343,22 @@
     "病例也讀不到的話,先在病例頁輸入通行碼。": "If cases are unavailable, sign in on the Cases page first.",
   };
 
-  const shell = ".data-missing-banner,.workspace-shortcuts,.nav-panel__body,[data-english='Import points JSON'],.fab-stack,.fab,#notesTransferPanel .eyebrow,#acuting-sqlite-badge,.rx-review-banner span,.rx-review-banner button";
+  const shell = ".data-missing-banner,.workspace-shortcuts,.nav-panel__body,[data-english='Import points JSON'],.fab-stack,.fab,.fab__label,#notesTransferPanel .eyebrow,#acuting-sqlite-badge,.rx-review-banner span,.rx-review-banner button";
   const chrome = {
     quality: "#progressMatrix small,.health-quality-grid article > strong,#knowledgeLineMatrix small,#healthComparisonTables,#healthComparisonTables + small,.mini-heading strong,.mini-heading span,#gb93NextBatchText,.gb93-checklist span",
-    cases: ".cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline",
+    cases: "#caseBackToList,[data-case-acupuncture],[data-reflection-edit],.cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline",
     patients: ".case-list-item small,.case-meta,.timeline-head strong,.case-empty,.cb-full > summary,h3",
     preshift: ".ps-datebar button,#psDate,.ps-stats span,.ps-manage summary,.ps-roster,.ps-roster h4,.ps-roster-list,.case-empty,.ps-daynote,.ps-daynote h4,#psDayNote,#psSaveDayNote,.note.warn",
     herbinv: ".hi-panel h3,.hi-error b,.hi-error p,.hi-alert span,.hi-tabs,.hi-tabs button,#hiQ,#hiSource,#hiKind,.hi-hint,.hi-empty b,.hi-empty p,.hi-empty button",
-    journal: ".mj-title,.mj-block h4,.mj-block h5,.mj-block small,.mj-table td,.mj-tabs small,.mj-head button,.mj-empty,.mj-warn,.mj-block .note,.mj-plain li,.mj-search summary,.mj-framework summary,p.note",
+    journal: ".mj-title,.mj-block h4,.mj-block h5,.mj-block small,.mj-table td:first-child,.mj-tabs small,.mj-head button,.mj-empty,.mj-warn,.mj-block .note,.mj-search summary,.mj-framework summary,p.note",
     outreach: ".or-warn,.or-toolbar button,.or-redflags summary,.or-import summary,.or-framework summary,.or-empty,p.note",
     learn: ".lq-where"
   };
-  const common = ".case-jump,.cb-reading-modes,.cb-section,.cb-acupuncture,.ps-language,#caseSecKey,#caseSecSoap,#caseSecLearning,#caseSecMyNotes";
+  const common = "select[data-cb-language] option,.case-jump,.cb-reading-modes,.cb-section,.cb-acupuncture,.ps-language,#caseSecKey,#caseSecSoap,#caseSecLearning,#caseSecMyNotes";
   const english = () => document.body.dataset.contentMode === "english";
   const saved = new WeakMap();
   const replacements = [
+    [/^已標記 (\d+) 筆$/, "Reviewed: $1"],
     [/^全部可查點 (\d+)；標準經穴 (\d+)$/, "Searchable points $1 · Standard points $2"],
     [/^(\d+) 完成 · (\d+) 部分 · (\d+) 空$/, "$1 complete · $2 partial · $3 empty"],
     [/^先查證 (.+)，確認名稱、耳區、圖源後再升級為 index record。$/, "Verify $1 first. Confirm name, region and diagram source before indexing."],
@@ -392,17 +422,105 @@
       for (const n of el.childNodes) if (n.nodeType === 3) update(n,null);
     }
   }
+  // The legacy search renderer already supplies stable keys. Keep its ranking,
+  // event targets and search terms. Only replace the visible knowledge labels.
+  const collections = {herb:"herbs",formula:"formulas",symptom:"symptoms",comparison:"comparisons",
+    condition:"conditionCanon",pharm:"pharmDrugs",pattern:"patternLibrary"};
+  function searchLabels(root) {
+    const k = window.ACUTING_KNOWLEDGE;
+    if (!k || !english()) return;
+    for (const item of root.querySelectorAll(".gr-item:not([data-kind='case'])")) {
+      const {kind, id, code} = item.dataset;
+      const name = item.querySelector(".gr-item__name");
+      const sub = item.querySelector(".gr-item__sub");
+      const record = k[collections[kind]]?.records?.find(r => r.id === id);
+      if (!name || !hasHan(name.textContent + (sub?.textContent || ""))) continue;
+      const label = record?.name_en || record?.title_en || record?.pinyin ||
+        (kind === "point" && name.querySelector("small")?.textContent);
+      if (label) {
+        const star = name.querySelector(".exam-star-mark");
+        if (name.textContent !== (star?.textContent || "") + label) {
+          name.replaceChildren(...(star ? [star] : []), label);
+        }
+      }
+      if (sub && label) {
+        const secondary = kind === "point" ? code : [record?.pinyin,record?.category_en,
+          ...(kind === "pharm" && Array.isArray(record.brand_names_en) ? record.brand_names_en : [])]
+          .filter(v => v && v !== label).join(" · ");
+        if (secondary && secondary !== code && sub.textContent !== secondary) sub.textContent = secondary;
+        else if (!secondary && sub.textContent === label) sub.textContent = "";
+      }
+    }
+  }
+
+  const hasHan = value => /[\u3400-\u9fff]/.test(value);
+  // Retain mixed citations, point names and unavailable translations verbatim.
+  // One cue per source block, never inside an input, saved note or clinical record.
+  function markSources(root, selector) {
+    if (!english()) return;
+    for (const block of root.querySelectorAll(selector)) {
+      if (!hasHan(block.textContent) || block.querySelector(".source-language") ||
+          block.textContent.includes("Original text: Chinese")) continue;
+      const cue = document.createElement("small");
+      cue.className = "source-language";
+      cue.lang = "en";
+      cue.textContent = "Includes Chinese source text · ";
+      block.prepend(cue);
+    }
+  }
+  const review = ".rv-label,.rv-btn,.rv-count,.rv-link,.rv-note,.rv-note-input";
+  function refreshCard(dialog) {
+    apply(dialog, review + ",.k-src-link,.k-src-note,.k-detail-note,.k-source-citations a,.k-detail-empty,.k-source-citations strong");
+    markSources(dialog, ".k-song-text,.k-exam-scope,.k-exam-pearl,.k-exam-badge,.k-formula-song .k-detail-note,.k-pair-meaning," +
+      ".kf-change,.kf-ind,.k-fcompare li,.kr-table td small,.k-dose-role,.k-source-citations > *," +
+      ".k-detail-section > p,.k-detail-section > .k-chip-cloud,.k-detail-list > li,.k-herb-mechanism summary," +
+      ".k-herb-mechanism p,.k-classic,.k-classic-quote,.k-detail-panel > div[style],.k-detail-section > blockquote");
+  }
+  function refreshLegacy(ws) {
+    const results = document.querySelector("#globalResults");
+    if (results && ws === "home") {
+      searchLabels(results);
+      apply(results, ".exam-star-mark");
+      markSources(results, ".gr-item:not([data-kind='case']) .gr-item__name,.gr-item:not([data-kind='case']) .gr-item__sub");
+      watch(results);
+    }
+    const dialog = document.querySelector("#knowledgeDetailDialog");
+    if (dialog?.open) {
+      refreshCard(dialog);
+      watch(dialog);
+    }
+    if (ws === "acu") {
+      const detail = document.getElementById("detailCard");
+      if (detail) {
+        apply(detail, review + ",.point-sidebar,.exam-star,.exam-star-mark,.src-chip,.empty-detail");
+        markSources(detail, ".point-page-toolbar > span,.point-hero-top h2,.study-copy,.pep-scope,.pcmp-row,.hero-fact-grid article,.point-tags");
+        watch(detail);
+      }
+      const cards = document.getElementById("cards");
+      if (cards) { markSources(cards, ".card > p"); watch(cards); }
+    }
+    if (ws === "channels") markSources(document, "#channelsWorkspace :is(.elotus-banner-subtitle,.special-point-box,.point-badge,em,.rich-bullet-item)");
+    if (ws === "sources") markSources(document,"#sourceSection .source-card strong");
+  }
+  function watch(target) {
+    if (english()) observer.observe(target,{childList:true,subtree:true});
+  }
   // Observe only mounted legacy chrome. Don't re-render a form on language change.
   const observer = new MutationObserver(refresh);
   function refresh() {
     observer.disconnect();
+    if (!english()) document.querySelectorAll(".source-language").forEach(cue => cue.remove());
     apply(document,shell);
     const ws = document.body.dataset.activeWs;
+    refreshLegacy(ws);
     if (chrome[ws]) for (const section of document.querySelectorAll('section[data-workspace="'+ws+'"]')) {
       apply(section,chrome[ws]+","+common);
       if (english()) observer.observe(section,{childList:true,subtree:true});
     }
   }
+  document.addEventListener("toggle", event => {
+    if (event.target.id === "knowledgeDetailDialog") refresh();
+  }, true);
   document.addEventListener("acuting:content-mode",()=>queueMicrotask(refresh));
   document.addEventListener("DOMContentLoaded",refresh);
   window.addEventListener("hashchange",()=>queueMicrotask(refresh));
