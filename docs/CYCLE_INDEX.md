@@ -29,7 +29,7 @@ Ting 12/23 23:02 起改用衝刺排程:主線視窗裡的重複排程,每天 3:2
 1. **P17 第 4 批修正稿**(C9 指出,已核對屬實):TE14 中文有替代句「遵循正典英文卡片…」,引擎的 `placeholder_line` 沒擋到,補規則;HT3 英文「Medial popliteal/cubital crease」,popliteal 是膝後,線上正式卡也有這個錯。
 2. **題組補兩題**:LR12(針法寫直刺 0.5–0.8,警告寫一般禁針;股動脈方位前後不一致)、BL60(同卡「孕期慎用」與「孕婦禁針」並存)。
 3. **C9 說的其他項還沒核對**:PC7、SP12、SP11、SI8 深度,LI10、LI11、LI15、ex.ue2 英文少句,BL67 danger 中英混欄,ex.le2 大隱靜脈,來源沒有頁碼。
-4. **併 C9 治理分支** `claude/c9-governance-20261223` @ `a0082f5d`(要 Ting 同意才推 main):試併只有日誌相撞;併完重算佇列 totals。`claude/c9-r4-cards-landing-20261223` @ `cd49b553` 遠端 CI 紅,C9 在查;等 SOL 核准,不要併、不要跑 apply。
+4. **併 C9 治理分支** `claude/c9-governance-20261223` @ `a0082f5d`(要 Ting 同意才推 main):試併只有日誌相撞;併完重算佇列 totals。`claude/c9-r4-cards-landing-20261223` @ `960a9aaf`(C9 回報 CI 綠)只有新卡提案:等 SOL 核准,不要併、不要跑 apply。
 
 別的題目:C8 安全引擎等 SOL 最終驗收;P08、P12 中文安全句、P20 由 C9 視窗處理;考綱別名與連結由 C6 視窗處理。
 
