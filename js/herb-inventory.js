@@ -94,6 +94,8 @@
   const lotsOf = (data, pid) => data.lots.filter((l) => l.productId === pid).map((l) => Object.assign({}, l, { remaining: lotRemaining(data, l.id) }));
   const isExpired = (lot, asOf) => !!asOf && !!lot.expiry && lot.expiry < asOf;
   const purchased = (lot, date) => isISODate(lot.purchaseDate) && lot.purchaseDate <= date;
+  // 購買日晚於今天(多半是年份打錯)或沒填的批次不會被扣用;入庫時先擋,舊的在畫面說明原因。
+  const purchaseIssue = (lot, today) => !isISODate(lot.purchaseDate) ? "沒填購買日" : lot.purchaseDate > today ? "購買日晚於今天" : "";
   const opened = (lot, date) => !!lot.openedDate && (!date || lot.openedDate <= date);
   const fefo = (lots, date) => lots.filter(l => l.remaining > 0.001 &&
     (!date || (purchased(l, date) && isISODate(l.expiry) && !isExpired(l, date))))
@@ -377,7 +379,7 @@
   }
   const bulkLot = (lot, productId, today) => ({ productId, gramsInit: lot.boughtG, price: lot.price,
     expiry: lot.expiry, purchaseDate: lot.purchaseDate || today, place: lot.place, lotNo: lot.lotNo });
-  function parseBulk(text, existing, existingLots = []) {
+  function parseBulk(text, existing, existingLots = [], today = "") {
     const lines = str(text).split(/\r?\n/).filter((l) => l.trim() && !l.trimStart().startsWith("#"));
     if (!lines.length) return { rows: [], usedHeader: false };
     const split = (l) => (l.includes("\t") ? l.split("\t") : l.split(/\s*[,，]\s*/)).map((c) => c.trim());
@@ -435,6 +437,7 @@
       if (packs > 0 && stockG > totalG + 1e-9) warnings.push(`現有 ${stockG} g 比 ${packs} 包 × ${packageG} g 還多 —— 照現有克數入庫,請確認包數`);
       const purchaseRaw = get("purchaseDate");
       if (purchaseRaw && !bulkDate(purchaseRaw)) errors.push(`看不懂購買日「${purchaseRaw}」`);
+      if (today && bulkDate(purchaseRaw) > today) errors.push(`購買日「${purchaseRaw}」晚於今天,請核對年份`);
       const brand = get("brand");
       const sourceText = get("source");
       const row = { line: n + 1 + (usedHeader ? 1 : 0), errors, warnings, existingProductId: "",
@@ -611,7 +614,7 @@
     STORAGE_KEY, SCHEMA, SOURCES, KINDS, FORMS, MADE_IN, BRANDS, PURPOSES, DEFAULT_SETTINGS,
     emptyData, normalize, isoOf, addDays, addMonths, daysBetween,
     lotRemaining, costPerGram, lotsOf, fefo, isExpired, usableG, isISODate, shelfMonths, usageTxns, usageG, stats,
-    receiveLot, usagePlan, use, adjust, prescribe, rxTotal, rxCost, groupRx, conditionSummary, shoppingList, frequentLowEmail,
+    receiveLot, purchaseIssue, usagePlan, use, adjust, prescribe, rxTotal, rxCost, groupRx, conditionSummary, shoppingList, frequentLowEmail,
     editProduct, editLot, voidRx, duplicateLot, parseBulk, applyBulk, bulkDate, matchKnowledgeId,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
