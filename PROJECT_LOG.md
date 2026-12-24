@@ -1,3 +1,11 @@
+# 2026-12-24 — C11 Track 1:接手 P09 全站中英切換(Claude;修 bug,未併 main、未部署)
+
+- 分支 `claude/c11-p09-language-20261224` = Codex `fe799ebf` + 最新 main。Codex 的成果全部保留,沒有重做。
+- **逐條核對有沒有因為換語言而少印安全內容**(2,427 張卡、main 與分支各畫一次):中英版 0 條消失;英文版有 1,427 條中文改印英文,1,379 條的同條英文確認在畫面上,43 條是匯入暫存欄的重複,其餘 5 條逐一看過都還在。
+- **新修**:切換語言後,正在看的卡會漂走最多約 400px。`app.js` `setContentMode()` 切換前記住畫面中間那一塊、重畫後放回;9 頁 × 2 寬度 × 來回 36 次,偏差中位數 0、最大 81px。閘門加進 `validate-language-render.js`(33 → 34 項)。
+- 翻譯缺口重算:main 的舊口徑仍是 608;依實際顯示重算是 1,023 個候選(`report-render-translation-gaps.js --rendered`)。缺譯交 Antigravity,沒有自行補醫學內容。
+- 沒收的一項:Codex 未提交的「手機工具列移到頁首」,屬版面變動,要 Ting 決定。
+
 # 2026-12-24 — 給 SOL 的核准題組 C1–C5(Claude;Ting「整理一份給 SOL 的核准題組」)
 
 - 5 份 22 題,接在 E、N 題後面:`docs/research_packs/sol_batches_20261224/README.md`。正式醫學資料 0 筆變動,沒有登記核准。

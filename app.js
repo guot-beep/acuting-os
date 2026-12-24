@@ -2028,12 +2028,37 @@ if (document.readyState === "complete") setTimeout(settleAcuCardsGate, 0);
 else document.addEventListener("DOMContentLoaded", settleAcuCardsGate);
 window.addEventListener("load", settleAcuCardsGate);
 
+/* 切換語言會整頁重畫,中英文長短不同,原本在看的那張卡會漂走(量到最多約 400px,手機半個畫面)。
+ * 切換前記住畫面中間那一塊,重畫後放回同一個高度。有記錄 id 的用 id 找,沒有的用它在這一頁的位置找。 */
+function readingAnchor() {
+  const page = [...document.querySelectorAll("section[data-workspace]")].find((el) => el.dataset.workspace === document.body.dataset.activeWs && el.offsetHeight);
+  if (!page || window.scrollY < 40) return () => {};
+  let el = null;
+  for (const y of [0.45, 0.35, 0.55, 0.65]) for (const x of [0.5, 0.35, 0.65, 0.2, 0.8]) {
+    el = el || document.elementFromPoint(innerWidth * x, innerHeight * y)?.closest("[data-record-id],[data-code],article,li,tr,details,h3,h4,p");
+    if (el && !page.contains(el)) el = null;
+  }
+  if (!el) return () => {};
+  const top = el.getBoundingClientRect().top;
+  const attr = ["data-record-id", "data-code"].find((name) => el.hasAttribute(name));
+  const same = attr ? `${el.tagName}[${attr}="${CSS.escape(el.getAttribute(attr))}"]` : "";
+  const path = [];
+  for (let node = el; node !== page; node = node.parentElement) path.unshift([...node.parentElement.children].indexOf(node));
+  return () => {
+    const now = (same && [...page.querySelectorAll(same)].find((node) => node.offsetHeight)) || path.reduce((node, i) => node && node.children[i], page);
+    if (now && now.tagName === el.tagName && now.offsetHeight) window.scrollBy({ top: now.getBoundingClientRect().top - top, behavior: "instant" });
+  };
+}
+
 function setContentMode(mode) {
+  const restoreReading = readingAnchor();
   contentMode = mode;
   localStorage.setItem(CONTENT_MODE_KEY, contentMode);
   updateContentModeUI();
   document.dispatchEvent(new CustomEvent("acuting:content-mode", { detail: { mode: contentMode } }));
   render();
+  restoreReading();
+  setTimeout(restoreReading, 0); // 導覽與標題在 microtask 才換字(js/router.js),高度會再變一次
 }
 
 function updateContentModeUI() {

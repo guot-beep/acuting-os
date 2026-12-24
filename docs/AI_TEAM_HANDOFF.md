@@ -83,7 +83,7 @@
 | Herb Inventory | PASS | 12/13 | 0 | 12/13 | — | — | 0/0 |
 | Patients | PASS | 10/11 | 0 | 10/11 | — | 僅虛構資料 | 0/0 |
 
-- 復核用 `scripts/validate-language-render.js`（76 格與 33 項），`node scripts/report-render-translation-gaps.js --rendered --reasons`（逐 id/欄/語言）。原 main 腳本 608（英 361、中 247），擴欄直接對照 881，按顯示取值含取穴證據 1,023（缺英 226、缺中 178、混寫 240、長度差 379）。三種口徑不相減。症狀樹 154 → 26 → Headache → 證型 → 方劑，兩層返回與診前回程偏移 0 px。另驗臨床服務離線、空清單、虛構病例與展開摘要。實機、真實服務及全庫逐句審譯不在測試內。
+- 2026-12-24 由 Claude 接手（C11 T1，分支 `claude/c11-p09-language-20261224`）；復核用 `scripts/validate-language-render.js`（76 格與 34 項），`node scripts/report-render-translation-gaps.js --rendered --reasons`（逐 id/欄/語言）。原 main 腳本 608（英 361、中 247），擴欄直接對照 881，按顯示取值含取穴證據 1,023（缺英 226、缺中 178、混寫 240、長度差 379）。三種口徑不相減。症狀樹 154 → 26 → Headache → 證型 → 方劑，兩層返回與診前回程偏移 0 px。另驗臨床服務離線、空清單、虛構病例與展開摘要。實機、真實服務及全庫逐句審譯不在測試內。
 
 ## 2026-12-23 Claude｜C9 治理
 
