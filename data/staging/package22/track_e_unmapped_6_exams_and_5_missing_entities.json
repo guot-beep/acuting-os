@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-12-23",
+  "mode": "LOCAL_PREPARATION_AWAITING_FORMAL_REGISTRATION",
+  "withdrawn_inaccurate_50_of_50_patch": {
+    "file_deleted": "C:\\Users\\guoti\\.gemini\\antigravity\\brain\\80faf012-540d-456d-8631-f802bc3a8287\\scratch\\overnight_consolidation\\local_candidate_p22_batch3_6_exams.patch.json",
+    "deleted_successfully": true,
+    "reason": "Per SOL Phase 5 ruling: do NOT force 50/50 exam reachability by inserting imprecise supports_condition_ids bridges; preserve true unmapped state (6/50 unmapped) until missing canonical condition cards or a typed relation schema (primary vs differential vs related) are approved."
+  },
+  "missing_5_entities_gap_registry": [
+    {
+      "proposed_id": "cond.acl_injury",
+      "name_en": "Anterior Cruciate Ligament (ACL) Injury",
+      "name_zh": "前十字韌帶損傷",
+      "canonical_duplicate_check": [],
+      "primary_exams": [
+        "exam.anterior_drawer_knee",
+        "exam.lachman_test (P22 B2 staged)"
+      ],
+      "symptoms": [
+        "sym.knee_pain",
+        "sym.joint_swelling"
+      ],
+      "red_flags_note": "Rapid traumatic hemarthrosis (<2h), knee dislocation / multiligament vascular compromise (popliteal artery), locked knee (concomitant bucket-handle meniscus tear)."
+    },
+    {
+      "proposed_id": "cond.pcl_injury",
+      "name_en": "Posterior Cruciate Ligament (PCL) Injury",
+      "name_zh": "後十字韌帶損傷",
+      "canonical_duplicate_check": [],
+      "primary_exams": [
+        "exam.posterior_drawer_knee"
+      ],
+      "symptoms": [
+        "sym.knee_pain",
+        "sym.joint_swelling"
+      ],
+      "red_flags_note": "Dashboard trauma / multiligament knee dislocation (popliteal artery & peroneal nerve injury — vascular emergency)."
+    },
+    {
+      "proposed_id": "cond.mcl_injury",
+      "name_en": "Medial Collateral Ligament (MCL) Injury",
+      "name_zh": "膝內側副韌帶損傷",
+      "canonical_duplicate_check": [],
+      "primary_exams": [
+        "exam.valgus_stress_knee",
+        "exam.knee_ml_stability"
+      ],
+      "symptoms": [
+        "sym.knee_pain",
+        "sym.joint_swelling"
+      ],
+      "red_flags_note": "Valgus laxity at 0 degrees full extension warns of combined cruciate / posteromedial corner injury requiring urgent orthopedic/MRI evaluation."
+    },
+    {
+      "proposed_id": "cond.lcl_injury",
+      "name_en": "Lateral Collateral Ligament (LCL) Injury",
+      "name_zh": "膝外側副韌帶損傷",
+      "canonical_duplicate_check": [],
+      "primary_exams": [
+        "exam.varus_stress_knee",
+        "exam.knee_ml_stability"
+      ],
+      "symptoms": [
+        "sym.knee_pain",
+        "sym.joint_swelling"
+      ],
+      "red_flags_note": "Varus instability frequently coexists with posterolateral corner (PLC) injury and common peroneal nerve palsy (foot drop — urgent referral)."
+    },
+    {
+      "proposed_id": "cond.iliotibial_band_syndrome",
+      "name_en": "Iliotibial Band Syndrome (ITBS)",
+      "name_zh": "髂脛束症候群",
+      "canonical_duplicate_check": [],
+      "primary_exams": [
+        "exam.ober_test"
+      ],
+      "symptoms": [
+        "sym.knee_pain",
+        "sym.hip_pain"
+      ],
+      "red_flags_note": "Lateral knee swelling/effusion, true mechanical locking, or systemic fever/night pain are atypical for ITBS and require ruling out lateral meniscal tear, LCL injury, stress fracture, or septic arthritis."
+    }
+  ],
+  "six_truly_unmapped_exams_four_role_model": [
+    {
+      "exam_id": "exam.anterior_drawer_knee",
+      "current_supports_condition_ids": [],
+      "preserved_unmapped_until_approved": true,
+      "primary_examination_target": "ACL tear / anterior tibiofemoral translation laxity (missing canonical entity: cond.acl_injury)",
+      "differential_diagnosis": [
+        "Concomitant meniscal tear (cond.meniscus_injury)",
+        "PCL tear with posterior tibial sag (false-positive anterior drawer)",
+        "Osteochondral / tibial spine fracture"
+      ],
+      "related_condition_canonical": [
+        "cond.meniscus_injury"
+      ],
+      "diagnostic_limitations": "Accurate in chronic injuries but not in acute ones. Single positive test does NOT equal confirmed diagnosis; MRI is primary confirmatory imaging."
+    },
+    {
+      "exam_id": "exam.posterior_drawer_knee",
+      "current_supports_condition_ids": [],
+      "preserved_unmapped_until_approved": true,
+      "primary_examination_target": "PCL insufficiency / posterior tibiofemoral laxity (missing canonical entity: cond.pcl_injury)",
+      "differential_diagnosis": [
+        "Multiligamentous knee dislocation / PLC injury",
+        "Concomitant meniscal injury (cond.meniscus_injury)"
+      ],
+      "related_condition_canonical": [
+        "cond.meniscus_injury"
+      ],
+      "diagnostic_limitations": "Critical pitfall: if resting posterior tibial sag is not recognized first, pulling the sagged tibia back to neutral during an Anterior Drawer test mimics a false-positive ACL tear. Acute hemarthrosis and muscle guarding can reduce sensitivity. Single positive test does NOT equal confirmed diagnosis."
+    },
+    {
+      "exam_id": "exam.valgus_stress_knee",
+      "current_supports_condition_ids": [],
+      "preserved_unmapped_until_approved": true,
+      "primary_examination_target": "MCL sprain/tear at 20–30 deg flexion; combined cruciate/PMC injury if laxity persists at 0 deg (missing canonical entity: cond.mcl_injury)",
+      "differential_diagnosis": [
+        "Medial meniscal tear (cond.meniscus_injury)",
+        "Combined ACL/MCL/medial meniscus injury",
+        "Tibial plateau fracture"
+      ],
+      "related_condition_canonical": [
+        "cond.meniscus_injury"
+      ],
+      "diagnostic_limitations": "Acute pain and hamstring/quadriceps muscle guarding can mask true laxity immediately after injury; laxity at full extension (0 degrees) warns of combined cruciate/posteromedial corner injury requiring MRI/orthopedic evaluation. Single positive test does NOT equal confirmed diagnosis."
+    },
+    {
+      "exam_id": "exam.varus_stress_knee",
+      "current_supports_condition_ids": [],
+      "preserved_unmapped_until_approved": true,
+      "primary_examination_target": "LCL / fibular collateral ligament & posterolateral corner injury (missing canonical entity: cond.lcl_injury)",
+      "differential_diagnosis": [
+        "Lateral meniscal tear (cond.meniscus_injury)",
+        "Combined ACL/PCL/PLC injury",
+        "Common peroneal nerve injury"
+      ],
+      "related_condition_canonical": [
+        "cond.meniscus_injury"
+      ],
+      "diagnostic_limitations": "Isolated LCL tears are uncommon—varus instability frequently coexists with posterolateral corner (PLC) and ACL/PCL injuries; painful guarding can produce false negatives in acute trauma. Single positive test does NOT equal confirmed diagnosis."
+    },
+    {
+      "exam_id": "exam.knee_ml_stability",
+      "current_supports_condition_ids": [],
+      "preserved_unmapped_until_approved": true,
+      "umbrella_overlap_note": "Composite coronal stability test overlapping exam.valgus_stress_knee + exam.varus_stress_knee; preserve without hard-delete per DECISIONS.md",
+      "primary_examination_target": "Coronal-plane MCL/LCL and combined cruciate knee stability (missing canonical entities: cond.mcl_injury, cond.lcl_injury)",
+      "differential_diagnosis": [
+        "Multiligamentous knee instability",
+        "Concomitant meniscal tear (cond.meniscus_injury)",
+        "Advanced knee OA with pseudolaxity (cond.knee_osteoarthritis)"
+      ],
+      "related_condition_canonical": [
+        "cond.meniscus_injury",
+        "cond.knee_osteoarthritis"
+      ],
+      "diagnostic_limitations": "Manual laxity grading is subjective and affected by pain-induced guarding, effusion, and patient body habitus; stress radiographs or MRI are required to objectively quantify multiligamentous laxity. Single positive test does NOT equal confirmed diagnosis."
+    },
+    {
+      "exam_id": "exam.ober_test",
+      "current_supports_condition_ids": [],
+      "preserved_unmapped_until_approved": true,
+      "primary_examination_target": "Iliotibial band / TFL / lateral hip abductor & hip capsule tightness (missing canonical entity: cond.iliotibial_band_syndrome)",
+      "differential_diagnosis": [
+        "Patellofemoral pain syndrome (cond.patellofemoral_pain)",
+        "Greater trochanteric pain syndrome / gluteal tendinopathy",
+        "Hip osteoarthritis (cond.hip_osteoarthritis)"
+      ],
+      "related_condition_canonical": [
+        "cond.patellofemoral_pain",
+        "cond.hip_osteoarthritis"
+      ],
+      "diagnostic_limitations": "Modern biomechanical studies indicate Ober's test reflects combined restriction of the hip abductor musculature (gluteus medius/minimus) and hip joint capsule—not solely isolated ITB tension; poor pelvic stabilization causes false negatives. Single positive test does NOT equal confirmed diagnosis."
+    }
+  ],
+  "base_main_sha": "53bd0a20",
+  "branch": "antigravity/p22-swcs-clinical-integration-20261223"
+}

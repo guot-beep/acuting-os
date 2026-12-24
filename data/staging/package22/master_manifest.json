@@ -27,5 +27,16 @@
   "claude_integration_notes": [
     "6 remaining unreachable exams (exam.anterior_drawer_knee, exam.posterior_drawer_knee, exam.valgus_stress_knee, exam.varus_stress_knee, exam.knee_ml_stability, exam.ober_test) lack dedicated canonical knee-ligament (ACL/PCL/MCL/LCL) or IT-band syndrome condition cards in condition_canon_shortlist.json; deferred rather than inventing unauthorized condition IDs.",
     "New source keys referenced in batch2_new_swcs_exams.patch.json (sp_cervical_radic, sp_carpal_tunnel, sp_neuropathy) should be added to clinical_exams.json top-level sources registry when Claude ingests batch2 (all PubMed PMIDs are provided in patch item sources: 22773322, 37547080, 29630204, 32119302, 35150292, 32983383, 34404437, 41133630, 32536790, 42254332, 39329628, 37989348, 42928304)."
-  ]
+  ],
+  "phase2_and_round10_alignment_20261224": {
+    "base_main_sha": "53bd0a20",
+    "batch1_aligned_from_claude_round10": {
+      "source": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
+      "items_kept": 27,
+      "removed_thompson_achilles_tendinopathy_error": true,
+      "removed_13_unsourced_symptoms": true
+    },
+    "batch2_new_10_exams_status": "held_pending_ting_exam_scope_decision (per data/staging/package22_returned/p22_returned.json; Lachman & Thessaly accuracy discrepancies noted for rewrite if Ting approves expansion)",
+    "track_e_added": "data/staging/package22/track_e_unmapped_6_exams_and_5_missing_entities.json (inaccurate 50/50 forced bridge withdrawn; 6/50 true unmapped preserved; 5 missing knee/ITB entities verified 0 canonical duplicates)"
+  }
 }
