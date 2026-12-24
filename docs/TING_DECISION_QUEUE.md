@@ -20,7 +20,7 @@
 | S3 | SI14、SP21、GB22、GB23、CV16 的刺向 | 5 條 | `needling_direction_20261222`(含 SP21 英文刺法) |
 | S4 | 症狀卡夾帶急診或停藥指示 | 198 條 | P18 第 1–6 批 |
 | S5 | 藥物標的分類的 7 題 | 7 題 | `claude/p12-atomic-staging-20261221` 的 `drugtarget_atomization.json` |
-| S6 | 所有待 SOL 的安全條目(含 S1 以外各包與 S4) | 1526 條 | `data/ingest/review_queue.json` |
+| S6 | 所有待 SOL 的安全條目(含 S1 以外各包與 S4) | 1453 條 | `data/ingest/review_queue.json` |
 
 以下是 8 月的舊清單,還沒逐條重核。
 

@@ -475,5 +475,18 @@ t("2026-12-23 重交稿的四種新錯:中英結構不同、樣板句、壞句�
   for (const bad of ["verified via NCBI efetch XML", "P18 Batch 3 稿", "Research pack rating: moderate", "研究包標示:中等", "待 SOL 裁定"]) assert.ok(K.INTERNAL_NOTE_RE.test(bad), bad);
 });
 
+t("正式卡原有的英文引句一字不改就不重判;新寫的、改過的英文句照擋", () => {
+  const root = fixtureRoot(); const f = path.join(root, "data/pharmacology/drugs.json");
+  const quote = "課本寫傳統上不宜灸，原文「Traditionally not recommended to moxa」。";
+  const j = JSON.parse(fs.readFileSync(f, "utf8")); j.records[0].drug_interactions_zh.push(quote); j.records[0].drug_interactions_en.push("Course text: moxa not recommended.");
+  fs.writeFileSync(f, JSON.stringify(j, null, 2) + "\n");
+  const old = j.records[0].drug_interactions_zh;
+  const flagged = (value) => statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "k", op: "deepen", record_id: "drug.digoxin", field: "drug_interactions_zh", value, reason: "測試", sources: SRC }]), { byItem: ARCH }), "k")
+    .reasons.some((x) => x.startsWith("zh_has_english_sentence"));
+  assert.strictEqual(flagged([...old, "併用利尿劑時監測血鉀。"]), false);
+  assert.strictEqual(flagged([...old, "Monitor serum potassium with diuretics."]), true);
+  assert.strictEqual(flagged([old[0], quote, quote.replace("moxa", "use moxa here")]), true);
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

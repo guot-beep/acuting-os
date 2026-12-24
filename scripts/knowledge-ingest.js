@@ -288,9 +288,11 @@ function checkSources(item, risk, reasons) {
   }
 }
 
-function bilingualProblems(field, value, siblingValue) {
+function bilingualProblems(field, value, siblingValue, current) {
   const out = [];
-  if (/_zh$/.test(field) && strings(value).some((s) => EN_SENTENCE_RE.test(s.replace(/\([^)]*\)|（[^）]*）/g, "")))) {
+  // 正式卡原本就有、一字沒改的那幾行不重判(例:灸法說明引的課本英文原句);新寫的、改過的照判
+  const kept = new Set(Array.isArray(current) ? current.filter((s) => typeof s === "string") : []);
+  if (/_zh$/.test(field) && strings(value).filter((s) => !kept.has(s)).some((s) => EN_SENTENCE_RE.test(s.replace(/\([^)]*\)|（[^）]*）/g, "")))) {
     out.push(`zh_has_english_sentence: ${field}`);
   }
   if ((/_en$/.test(field) || BARE_ZH_SIDE[field]) && strings(value).some((s) => CJK_RE.test(s))) out.push(`en_has_cjk: ${field}`);
@@ -516,7 +518,7 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
       const sib = siblingKey(steps[0].key, existing, pend);
       if (steps.length === 1 && sib) {
         const sibVal = pend[sib] !== undefined ? pend[sib] : existing[sib];
-        for (const p of bilingualProblems(steps[0].key, after, sibVal)) reasons.push(p);
+        for (const p of bilingualProblems(steps[0].key, after, sibVal, existing[steps[0].key])) reasons.push(p);
       }
     }
   }

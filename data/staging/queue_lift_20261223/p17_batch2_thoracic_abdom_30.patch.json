@@ -1,0 +1,4803 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package17",
+  "batch": "batch2",
+  "branch": "antigravity/p17-acupoints-high-risk-batch2-20261216",
+  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "scope": "P17 Batch 2: 30 high-risk thoracic/lumbar Back-Shu, outer Bladder line, and abdominal/pelvic acupoints (anatomical danger, bilingual CNT cautions, and named PubMed/CCAHM/WHO sources)",
+  "items": [
+    {
+      "item_id": "package17.batch2.BL12.danger",
+      "op": "fill",
+      "record_id": "BL12",
+      "field": "danger",
+      "value": [
+        "Lung and parietal pleura lie deep to the 2nd thoracic intercostal space; perpendicular or lateral deep needling risks iatrogenic pneumothorax."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL12.cautions_en",
+      "op": "fill",
+      "record_id": "BL12",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Oblique insertion medially toward the spine or shallow transverse insertion only; never needle perpendicularly into the thoracic cavity (high pneumothorax risk in thin habitus or COPD)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL12.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL12",
+      "field": "cautions_zh",
+      "value": [
+        "上背近肺區域需注意深度",
+        "發熱咳喘嚴重或呼吸困難需醫療評估。",
+        "僅限向脊柱方向淺斜刺或沿皮橫刺；嚴禁垂直深刺入胸腔（瘦弱體型與肺氣腫病人氣胸風險極高）。"
+      ],
+      "expect": [
+        "上背近肺區域需注意深度",
+        "發熱咳喘嚴重或呼吸困難需醫療評估。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL12.sources",
+      "op": "source_update",
+      "record_id": "BL12",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.danger",
+      "op": "fill",
+      "record_id": "BL14",
+      "field": "danger",
+      "value": [
+        "Lung, parietal pleura, and deep posterior mediastinum/pericardium lie deep to the 4th thoracic intercostal space; perpendicular needling risks pneumothorax."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.cautions_en",
+      "op": "fill",
+      "record_id": "BL14",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Shallow oblique insertion medially toward spine or transverse insertion only; never perpendicular deep insertion; avoid cross-chest electroacupuncture."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL14",
+      "field": "cautions_zh",
+      "value": [
+        "胸背近肺區域避免深刺",
+        "胸痛或心律異常需醫療評估。",
+        "僅限向脊柱方向淺斜刺或橫刺；嚴禁垂直深刺，並避免胸背跨心電針。"
+      ],
+      "expect": [
+        "胸背近肺區域避免深刺",
+        "胸痛或心律異常需醫療評估。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.sources",
+      "op": "source_update",
+      "record_id": "BL14",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.danger",
+      "op": "fill",
+      "record_id": "BL16",
+      "field": "danger",
+      "value": [
+        "Lung, parietal pleura, and descending thoracic aorta (left) lie deep to the 6th thoracic intercostal space; perpendicular needling risks pneumothorax."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.cautions_en",
+      "op": "fill",
+      "record_id": "BL16",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Shallow oblique insertion medially toward spine or transverse insertion only; adjust depth conservatively in thin or emphysematous patients."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL16",
+      "field": "cautions_zh",
+      "value": [
+        "背胸區避免深刺",
+        "不明胸腹痛需先排除急症。",
+        "僅限向脊柱方向淺斜刺或橫刺；消瘦或肺氣腫病人須進一步減淺深度。"
+      ],
+      "expect": [
+        "背胸區避免深刺",
+        "不明胸腹痛需先排除急症。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.sources",
+      "op": "source_update",
+      "record_id": "BL16",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.danger",
+      "op": "fill",
+      "record_id": "BL18",
+      "field": "danger",
+      "value": [
+        "Lower lobe of lung, costodiaphragmatic pleural recess, and liver (right) / spleen-stomach (left) lie deep to the 9th thoracic intercostal space."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.cautions_en",
+      "op": "fill",
+      "record_id": "BL18",
+      "field": "cautions_en",
+      "value": [
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique insertion medially toward spine or transverse insertion only; deep perpendicular needling risks both pneumothorax and hepatic/splenic trauma."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL18",
+      "field": "cautions_zh",
+      "value": [
+        "肝膽區疼痛、黃疸、視覺急變需醫療評估",
+        "背部避免深刺。",
+        "僅限向脊柱方向淺斜刺或橫刺；垂直深刺兼具氣胸與肝脾臟器損傷風險。"
+      ],
+      "expect": [
+        "肝膽區疼痛、黃疸、視覺急變需醫療評估",
+        "背部避免深刺。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.sources",
+      "op": "source_update",
+      "record_id": "BL18",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.danger",
+      "op": "fill",
+      "record_id": "BL19",
+      "field": "danger",
+      "value": [
+        "Costodiaphragmatic pleural recess, diaphragm, and liver (right) / spleen (left) lie directly deep to the 10th thoracic intercostal space."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.cautions_en",
+      "op": "fill",
+      "record_id": "BL19",
+      "field": "cautions_en",
+      "value": [
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique medially or transverse insertion only; never needle perpendicularly or deeply, especially in thin habitus or hepatosplenomegaly."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL19",
+      "field": "cautions_zh",
+      "value": [
+        "黃疸、劇烈右上腹痛或發熱需醫療評估",
+        "背部避免深刺。",
+        "僅限向內淺斜刺或橫刺；嚴禁垂直深刺，瘦弱或肝脾腫大者尤須警惕。"
+      ],
+      "expect": [
+        "黃疸、劇烈右上腹痛或發熱需醫療評估",
+        "背部避免深刺。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.sources",
+      "op": "source_update",
+      "record_id": "BL19",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.danger",
+      "op": "fill",
+      "record_id": "BL20",
+      "field": "danger",
+      "value": [
+        "Inferior pleural reflection (costodiaphragmatic recess), diaphragm, liver (right), spleen (left), and upper pole of kidneys lie deep to T11 paraspinal zone."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.cautions_en",
+      "op": "fill",
+      "record_id": "BL20",
+      "field": "cautions_en",
+      "value": [
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Shallow oblique insertion toward spine or transverse insertion only; avoid deep perpendicular insertion (pleural and renal/visceral puncture risk)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL20",
+      "field": "cautions_zh",
+      "value": [
+        "背部局部感染、骨折或不明痛點需先評估。",
+        "僅限向脊柱淺斜刺或橫刺；避免深部直刺以防傷及胸膜下界與肝脾腎臟。"
+      ],
+      "expect": [
+        "背部局部感染、骨折或不明痛點需先評估。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.sources",
+      "op": "source_update",
+      "record_id": "BL20",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.danger",
+      "op": "fill",
+      "record_id": "BL21",
+      "field": "danger",
+      "value": [
+        "Upper pole of kidneys (especially left), posterior pleural recess, and retroperitoneal vessels lie deep to T12 paraspinal region."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.cautions_en",
+      "op": "fill",
+      "record_id": "BL21",
+      "field": "cautions_en",
+      "value": [
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Oblique insertion medially toward spine or conservative individualized depth only; deep perpendicular insertion in thin adults risks renal or pleural injury."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL21",
+      "field": "cautions_zh",
+      "value": [
+        "劇烈腹痛、嘔血黑便或持續嘔吐需醫療評估",
+        "背部避免深刺。",
+        "宜向脊柱方向斜刺或依個別體型保守掌握深度；消瘦體型深部直刺具腎臟或胸膜損傷風險。"
+      ],
+      "expect": [
+        "劇烈腹痛、嘔血黑便或持續嘔吐需醫療評估",
+        "背部避免深刺。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.sources",
+      "op": "source_update",
+      "record_id": "BL21",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.danger",
+      "op": "fill",
+      "record_id": "BL22",
+      "field": "danger",
+      "value": [
+        "Kidneys lie directly anterior to L1 paraspinal musculature (Peuker CT data show skin-to-kidney distance can be < 3–4 cm in thin adults!)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.cautions_en",
+      "op": "fill",
+      "record_id": "BL22",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over the kidneys (renal injury risk).",
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Individualize depth conservatively by body habitus and prefer slight medial obliquity; avoid deep perpendicular needling in thin patients, solitary kidney, polycystic kidney disease, or anticoagulation."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL22",
+      "field": "cautions_zh",
+      "value": [
+        "水腫、尿少或腎病疑慮需醫療評估",
+        "腰背操作注意深度。",
+        "必須依個別體型保守控深並微向內斜刺；消瘦體型、單腎、多囊腎或抗凝用藥者嚴禁深部直刺以防腎穿刺出血。"
+      ],
+      "expect": [
+        "水腫、尿少或腎病疑慮需醫療評估",
+        "腰背操作注意深度。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.sources",
+      "op": "source_update",
+      "record_id": "BL22",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.danger",
+      "op": "fill",
+      "record_id": "BL23",
+      "field": "danger",
+      "value": [
+        "Kidneys (bilateral) lie directly deep beneath L2 paraspinal muscles; deep perpendicular insertion (> individualized habitus depth) risks renal parenchymal puncture or retroperitoneal hematoma (Peuker 2003)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.cautions_en",
+      "op": "fill",
+      "record_id": "BL23",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over the kidneys (renal injury risk).",
+        "Adapt needle depth strictly to body habitus (do not blindly apply deep 1.2 cun insertion in slender adults); exercise heightened caution in anticoagulation, polycystic kidney disease, or renal transplant history."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL23",
+      "field": "cautions_zh",
+      "value": [
+        "腎俞穴是不能重敲擊的。特別是有腎病，腎積水的患者，如果敲擊會加重病情！",
+        "深度須嚴格依體型調整（消瘦者切勿一概深刺至 1.2 寸）；抗凝用藥、多囊腎或腎病史者須高度審慎以防腎實質損傷與後腹腔血腫。"
+      ],
+      "expect": [
+        "腎俞穴是不能重敲擊的。特別是有腎病，腎積水的患者，如果敲擊會加重病情！"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.sources",
+      "op": "source_update",
+      "record_id": "BL23",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.danger",
+      "op": "fill",
+      "record_id": "BL41",
+      "field": "danger",
+      "value": [
+        "Lung and parietal pleura lie immediately deep to the 2nd intercostal space on the outer Bladder line (3 cun lateral to T2) with thin soft-tissue cover."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.cautions_en",
+      "op": "fill",
+      "record_id": "BL41",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Shallow oblique or transverse insertion only along rib line; never perpendicular deep insertion (high pneumothorax risk)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL41",
+      "field": "cautions_zh",
+      "value": [
+        "上背近肺區域，避免深刺",
+        "胸背劇痛或呼吸症狀需先醫療評估。",
+        "僅限沿肋緣淺斜刺或平刺；嚴禁垂直深刺（高氣胸風險）。"
+      ],
+      "expect": [
+        "上背近肺區域，避免深刺",
+        "胸背劇痛或呼吸症狀需先醫療評估。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.sources",
+      "op": "source_update",
+      "record_id": "BL41",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.danger",
+      "op": "fill",
+      "record_id": "BL42",
+      "field": "danger",
+      "value": [
+        "Lung and parietal pleura lie directly beneath the 3rd intercostal space (3 cun lateral to T3); scapula protraction further thins overlying muscle."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "42714775",
+          "locator": "Kameda Y, et al. Gen Thorac Cardiovasc Surg. 2026 Sep 9 (14-case pneumothorax review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.cautions_en",
+      "op": "fill",
+      "record_id": "BL42",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Shallow oblique or transverse insertion only; never perpendicular insertion into the intercostal space."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "42714775",
+          "locator": "Kameda Y, et al. Gen Thorac Cardiovasc Surg. 2026 Sep 9 (14-case pneumothorax review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL42",
+      "field": "cautions_zh",
+      "value": [
+        "胸背區避免深刺",
+        "氣喘急性發作、胸痛或呼吸困難需立即就醫。",
+        "僅限淺斜刺或沿皮橫刺；嚴禁垂直刺入第三肋間隙以防氣胸。"
+      ],
+      "expect": [
+        "胸背區避免深刺",
+        "氣喘急性發作、胸痛或呼吸困難需立即就醫。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "42714775",
+          "locator": "Kameda Y, et al. Gen Thorac Cardiovasc Surg. 2026 Sep 9 (14-case pneumothorax review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.sources",
+      "op": "source_update",
+      "record_id": "BL42",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Kameda Y, et al. Gen Thorac Cardiovasc Surg. 2026 Sep 9 (14-case pneumothorax review) (https://pubmed.ncbi.nlm.nih.gov/42714775/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "42714775",
+          "locator": "Kameda Y, et al. Gen Thorac Cardiovasc Surg. 2026 Sep 9 (14-case pneumothorax review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42714775/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.danger",
+      "op": "fill",
+      "record_id": "BL44",
+      "field": "danger",
+      "value": [
+        "Lung and parietal pleura lie directly beneath the 5th intercostal space (3 cun lateral to T5); outer thoracic Bladder line has minimal buffer over ribs."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.cautions_en",
+      "op": "fill",
+      "record_id": "BL44",
+      "field": "cautions_en",
+      "value": [
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique medially/inferiorly or transverse insertion only; never perpendicular deep insertion."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL44",
+      "field": "cautions_zh",
+      "value": [
+        "胸痛、心律不整或自傷風險需醫療評估",
+        "背部避免深刺。",
+        "僅限向內下淺斜刺或沿皮平刺；絕對禁止垂直深刺。"
+      ],
+      "expect": [
+        "胸痛、心律不整或自傷風險需醫療評估",
+        "背部避免深刺。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.sources",
+      "op": "source_update",
+      "record_id": "BL44",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.danger",
+      "op": "fill",
+      "record_id": "BL46",
+      "field": "danger",
+      "value": [
+        "Lower lung margin and pleural cavity lie directly beneath the 7th intercostal space (3 cun lateral to T7)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.cautions_en",
+      "op": "fill",
+      "record_id": "BL46",
+      "field": "cautions_en",
+      "value": [
+        "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique or transverse insertion strictly within superficial muscle; never perpendicular deep needling."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL46",
+      "field": "cautions_zh",
+      "value": [
+        "吞嚥困難、胸痛或持續嘔吐需醫療評估",
+        "背部避免深刺。",
+        "僅限於淺層肌肉內斜刺或平刺；嚴禁垂直深刺以防氣胸。"
+      ],
+      "expect": [
+        "吞嚥困難、胸痛或持續嘔吐需醫療評估",
+        "背部避免深刺。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.sources",
+      "op": "source_update",
+      "record_id": "BL46",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.danger",
+      "op": "fill",
+      "record_id": "BL47",
+      "field": "danger",
+      "value": [
+        "Costodiaphragmatic pleural recess, liver (right), and spleen (left) lie immediately beneath the 9th intercostal space (3 cun lateral to T9)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.cautions_en",
+      "op": "fill",
+      "record_id": "BL47",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique or transverse insertion only; never perpendicular insertion (dual pneumothorax and liver/spleen injury hazard)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL47",
+      "field": "cautions_zh",
+      "value": [
+        "不可深刺，以防氣胸",
+        "僅限淺斜刺或沿皮橫刺；嚴禁直刺以免同時危及胸膜與肝脾。"
+      ],
+      "expect": [
+        "不可深刺，以防氣胸"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.sources",
+      "op": "source_update",
+      "record_id": "BL47",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.danger",
+      "op": "fill",
+      "record_id": "BL52",
+      "field": "danger",
+      "value": [
+        "Kidneys lie directly anterior to the outer lumbar musculature (3 cun lateral to L2) with thinner protective paraspinal bulk than BL23 -> heightened renal puncture hazard!"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.cautions_en",
+      "op": "fill",
+      "record_id": "BL52",
+      "field": "cautions_en",
+      "value": [
+        "Avoid deep perpendicular insertion over the kidneys (renal injury risk).",
+        "Because lateral erector/quadratus bulk is thinner at 3 cun lateral to L2, keep depth conservative and avoid deep perpendicular thrusting (especially in slender patients, polycystic kidneys, or anticoagulation)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL52",
+      "field": "cautions_zh",
+      "value": [
+        "腎病、泌尿感染、神經壓迫或劇烈腰痛需醫療評估。",
+        "腰椎旁開 3 寸處肌層較腎俞薄，直刺更易傷及腎臟；必須保守控深並於消瘦、多囊腎或抗凝病人特別慎用。"
+      ],
+      "expect": [
+        "腎病、泌尿感染、神經壓迫或劇烈腰痛需醫療評估。"
+      ],
+      "reason": "Add source-verified CNT anatomical safety caution in bilingual parity with newly filled cautions_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.sources",
+      "op": "source_update",
+      "record_id": "BL52",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.danger",
+      "op": "fill",
+      "record_id": "CV1",
+      "field": "danger",
+      "value": [
+        "Perineal body, pelvic floor neurovascular structures (pudendal vessels/nerve), urethra/prostate (male), and vagina/rectum (female) lie immediately deep."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.cautions_en",
+      "op": "deepen",
+      "record_id": "CV1",
+      "field": "cautions_en",
+      "value": [
+        "Perineal location; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (4): Maintain individualized CNT depth and anatomical organ protection.",
+        "High-sensitivity anatomical region; contraindicated in pregnancy (traditional/CNT standard) and avoided in routine outpatient practice due to infection, trauma, and chaperone/informed-consent governance."
+      ],
+      "expect": [
+        "Perineal location; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.cautions_zh",
+      "op": "deepen",
+      "record_id": "CV1",
+      "field": "cautions_zh",
+      "value": [
+        "孕婦慎用",
+        "局部感染時避開。",
+        "⚠️ 孕婦嚴禁針刺。",
+        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。",
+        "會陰深層緊鄰尿道、陰道、直腸及陰部神經血管；懷孕期禁針，常規門診亦因解剖與感染風險高度避用。"
+      ],
+      "expect": [
+        "孕婦慎用",
+        "局部感染時避開。",
+        "⚠️ 孕婦嚴禁針刺。",
+        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.sources",
+      "op": "source_update",
+      "record_id": "CV1",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.danger",
+      "op": "deepen",
+      "record_id": "CV3",
+      "field": "danger",
+      "value": [
+        "Void bladder first. Contraindicated in pregnancy.",
+        "Urinary bladder lies directly deep to the lower midline (1 cun superior to pubic symphysis) and gravid uterus in pregnancy -> MUST empty bladder before needling!"
+      ],
+      "expect": [
+        "Void bladder first. Contraindicated in pregnancy."
+      ],
+      "reason": "Append source-verified anatomical danger structures per Peuker 2003 (PMID 14620301) and CCAHM CNT 7th ed. while preserving existing canonical text.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.cautions_en",
+      "op": "deepen",
+      "record_id": "CV3",
+      "field": "cautions_en",
+      "value": [
+        "4 cun below navel; perpendicular 0.5-1.0 cun. ⚠️ Empty bladder prior to needling.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "Mandatory CNT protocol: instruct patient to void bladder immediately before needling; avoid deep insertion; contraindicated in pregnancy (traditional/CNT standard: lower abdomen over gravid uterus)."
+      ],
+      "expect": [
+        "4 cun below navel; perpendicular 0.5-1.0 cun. ⚠️ Empty bladder prior to needling."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.cautions_zh",
+      "op": "deepen",
+      "record_id": "CV3",
+      "field": "cautions_zh",
+      "value": [
+        "孕婦禁針",
+        "膀胱充盈時不可深刺。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱。",
+        "潔針安全必行規範：進針前必須囑病人先排空膀胱以防刺傷充盈膀胱；孕期下腹部禁針。"
+      ],
+      "expect": [
+        "孕婦禁針",
+        "膀胱充盈時不可深刺。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.sources",
+      "op": "source_update",
+      "record_id": "CV3",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.danger",
+      "op": "fill",
+      "record_id": "CV4",
+      "field": "danger",
+      "value": [
+        "Small intestine loops, full urinary bladder (inferiorly), and gravid uterus (pregnancy) lie directly deep beneath the linea alba."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "Park J, et al. Acupunct Med. 2014 Jun;32(3):257-266 (safety of acupuncture in pregnancy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.cautions_en",
+      "op": "deepen",
+      "record_id": "CV4",
+      "field": "cautions_en",
+      "value": [
+        "3 cun below navel; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder prior to needling.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Ensure patient voids bladder before needling; adapt depth strictly to abdominal wall thickness in thin patients; contraindicated during pregnancy (traditional/CNT standard for lower abdomen)."
+      ],
+      "expect": [
+        "3 cun below navel; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder prior to needling."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "Park J, et al. Acupunct Med. 2014 Jun;32(3):257-266 (safety of acupuncture in pregnancy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.cautions_zh",
+      "op": "deepen",
+      "record_id": "CV4",
+      "field": "cautions_zh",
+      "value": [
+        "孕期、腹部急症或不明出血需避免自行刺激。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱；瘦弱者深刺有刺破腹膜風險。",
+        "進針前先排空膀胱，消瘦體型須淺刺防傷腸管；懷孕期下腹部列為傳統與潔針標準禁針。"
+      ],
+      "expect": [
+        "孕期、腹部急症或不明出血需避免自行刺激。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱；瘦弱者深刺有刺破腹膜風險。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "Park J, et al. Acupunct Med. 2014 Jun;32(3):257-266 (safety of acupuncture in pregnancy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.sources",
+      "op": "source_update",
+      "record_id": "CV4",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)",
+        "Park J, et al. Acupunct Med. 2014 Jun;32(3):257-266 (safety of acupuncture in pregnancy) (https://pubmed.ncbi.nlm.nih.gov/24554789/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "Park J, et al. Acupunct Med. 2014 Jun;32(3):257-266 (safety of acupuncture in pregnancy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554789/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.danger",
+      "op": "fill",
+      "record_id": "CV6",
+      "field": "danger",
+      "value": [
+        "Peritoneal cavity, small intestine loops, and gravid uterus (pregnancy) lie directly deep beneath the lower abdominal midline."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.cautions_en",
+      "op": "deepen",
+      "record_id": "CV6",
+      "field": "cautions_en",
+      "value": [
+        "1.5 cun below navel; perpendicular 0.8-1.2 cun.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Individualize depth to abdominal wall thickness (shallow in slender/elderly patients); contraindicated during pregnancy (traditional/CNT lower abdominal precaution); avoid deep needling in ascites or acute abdomen."
+      ],
+      "expect": [
+        "1.5 cun below navel; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.cautions_zh",
+      "op": "deepen",
+      "record_id": "CV6",
+      "field": "cautions_zh",
+      "value": [
+        "孕期與腹部不明疼痛應先諮詢專業人員。",
+        "避開腹壁下動靜脈。",
+        "依腹壁厚度保守控深（瘦弱長者宜淺刺）；孕期下腹部依傳統與潔針標準禁針；腹水或急腹症禁止深刺。"
+      ],
+      "expect": [
+        "孕期與腹部不明疼痛應先諮詢專業人員。",
+        "避開腹壁下動靜脈。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.sources",
+      "op": "source_update",
+      "record_id": "CV6",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV14.danger",
+      "op": "deepen",
+      "record_id": "CV14",
+      "field": "danger",
+      "value": [
+        "Left lobe of the liver and the heart region lie deep — shallow oblique insertion directed inferiorly only.",
+        "Left lobe of liver, stomach, transverse colon, and superiorly the pericardium/heart (inferior to xiphoid process) lie directly deep -> NEVER needle deeply or superiorly!"
+      ],
+      "expect": [
+        "Left lobe of the liver and the heart region lie deep — shallow oblique insertion directed inferiorly only."
+      ],
+      "reason": "Append source-verified anatomical danger structures per Peuker 2003 (PMID 14620301) and CCAHM CNT 7th ed. while preserving existing canonical text.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV14.cautions_en",
+      "op": "deepen",
+      "record_id": "CV14",
+      "field": "cautions_en",
+      "value": [
+        "6 cun above navel; oblique 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated (liver/heart risk).",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "Shallow oblique insertion inferiorly or conservative superficial depth only; NEVER angle superiorly toward the xiphoid/pericardium or deeply perpendicularly (especially in thin habitus, hepatomegaly, or cardiomegaly)."
+      ],
+      "expect": [
+        "6 cun above navel; oblique 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated (liver/heart risk)."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV14.cautions_zh",
+      "op": "deepen",
+      "record_id": "CV14",
+      "field": "cautions_zh",
+      "value": [
+        "不可深刺",
+        "肝腫大者尤其危險。",
+        "⚠️ 嚴禁向上深刺以免刺傷肝臟（右）或心臟（左）。",
+        "僅限向下微斜淺刺或保守淺刺；絕對禁止向上朝劍突心包方向斜刺或垂直深刺（瘦弱、肝腫大或心臟擴大者風險極高）。"
+      ],
+      "expect": [
+        "不可深刺",
+        "肝腫大者尤其危險。",
+        "⚠️ 嚴禁向上深刺以免刺傷肝臟（右）或心臟（左）。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV14.sources",
+      "op": "source_update",
+      "record_id": "CV14",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.danger",
+      "op": "deepen",
+      "record_id": "CV15",
+      "field": "danger",
+      "value": [
+        "Liver and heart region deep to the point — shallow, inferiorly-directed insertion only.",
+        "Xiphoid process, pericardium/heart (superiorly), and left lobe of liver (deep) lie immediately beneath the epigastric angle -> fatal cardiac/hepatic trauma if angled superiorly or deeply!"
+      ],
+      "expect": [
+        "Liver and heart region deep to the point — shallow, inferiorly-directed insertion only."
+      ],
+      "reason": "Append source-verified anatomical danger structures per Peuker 2003 (PMID 14620301) and CCAHM CNT 7th ed. while preserving existing canonical text.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.cautions_en",
+      "op": "deepen",
+      "record_id": "CV15",
+      "field": "cautions_en",
+      "value": [
+        "Subxiphoid location; oblique downward 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated.",
+        "⚠️ Never needle deeply upward: risk of injuring the heart or liver.",
+        "AP Point Book (course text, PDF p. 333): \"Traditionally not recommended to moxa\"; CV channel handout (PDF p. 4): \"Moxibustion Applicable\".",
+        "Needle strictly obliquely INFERIORLY along the superficial epigastric wall; NEVER needle perpendicularly or superiorly toward the heart/diaphragm; avoid in hepatomegaly, pregnancy, or thin habitus without superficial angle."
+      ],
+      "expect": [
+        "Subxiphoid location; oblique downward 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated.",
+        "AP Point Book (course text, PDF p. 333): \"Traditionally not recommended to moxa\"; CV channel handout (PDF p. 4): \"Moxibustion Applicable\"."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.cautions_zh",
+      "op": "deepen",
+      "record_id": "CV15",
+      "field": "cautions_zh",
+      "value": [
+        "深部為肝與心，不可深刺。",
+        "⚠️ 嚴禁向上深刺以免刺傷心臟或肝臟。",
+        "課本 AP Point Book（PDF 第 333 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；CV 經絡講義（PDF 第 4 頁）寫可灸，原文「Moxibustion Applicable」。",
+        "嚴格僅限向下沿淺層腹壁斜刺；絕對禁止直刺或向上朝心包橫膈方向進針，以免誤傷心臟與肝左葉；肝腫大、懷孕，或體型瘦薄而無法淺角度進針者避用。"
+      ],
+      "expect": [
+        "深部為肝與心，不可深刺。",
+        "⚠️ 嚴禁向上深刺以免刺傷心臟或肝臟。",
+        "課本 AP Point Book（PDF 第 333 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；CV 經絡講義（PDF 第 4 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.sources",
+      "op": "source_update",
+      "record_id": "CV15",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.danger",
+      "op": "fill",
+      "record_id": "KI11",
+      "field": "danger",
+      "value": [
+        "Urinary bladder (when full), spermatic cord/round ligament, inferior epigastric vessels, and gravid uterus lie directly deep at the superior border of the pubic symphysis."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.cautions_en",
+      "op": "deepen",
+      "record_id": "KI11",
+      "field": "cautions_en",
+      "value": [
+        "5 cun below navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder first.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "Mandatory bladder voiding prior to needling; avoid deep insertion; contraindicated in pregnancy (lower abdominal CNT standard) and caution for hematoma in anticoagulation."
+      ],
+      "expect": [
+        "5 cun below navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder first."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.cautions_zh",
+      "op": "deepen",
+      "record_id": "KI11",
+      "field": "cautions_zh",
+      "value": [
+        "下腹部、孕期、術後、腫塊、急腹症或不明原因疼痛需專業評估",
+        "避免深刺傷及膀胱或腹腔結構。",
+        "⚠️ 針刺前排空膀胱。",
+        "進針前必先排空膀胱，避免深刺；孕期下腹部依潔針規範禁針，抗凝用藥者留意腹壁下血管血腫風險。"
+      ],
+      "expect": [
+        "下腹部、孕期、術後、腫塊、急腹症或不明原因疼痛需專業評估",
+        "避免深刺傷及膀胱或腹腔結構。",
+        "⚠️ 針刺前排空膀胱。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.sources",
+      "op": "source_update",
+      "record_id": "KI11",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.danger",
+      "op": "fill",
+      "record_id": "KI21",
+      "field": "danger",
+      "value": [
+        "Right lobe/left lobe of liver (right side), stomach (left side), and superior epigastric vessels lie immediately deep 6 cun above umbilicus (0.5 cun lateral to midline)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.cautions_en",
+      "op": "deepen",
+      "record_id": "KI21",
+      "field": "cautions_en",
+      "value": [
+        "6 cun above navel, 0.5 cun lateral; perpendicular 0.5-0.8 cun. Avoid deep insertion.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Keep insertion shallow and individualized (avoid deep perpendicular thrusting, especially on right side or in hepatomegaly/cirrhosis/anticoagulation)."
+      ],
+      "expect": [
+        "6 cun above navel, 0.5 cun lateral; perpendicular 0.5-0.8 cun. Avoid deep insertion."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.cautions_zh",
+      "op": "deepen",
+      "record_id": "KI21",
+      "field": "cautions_zh",
+      "value": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+        "⚠️ 避免深刺傷及肝胃。",
+        "須保守淺刺（尤於右側、肝腫大、肝硬化或抗凝用藥者避免深部直刺，以防傷及肝臟、胃與腹壁上血管）。"
+      ],
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+        "⚠️ 避免深刺傷及肝胃。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.sources",
+      "op": "source_update",
+      "record_id": "KI21",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.danger",
+      "op": "fill",
+      "record_id": "KI24",
+      "field": "danger",
+      "value": [
+        "Lung, parietal pleura, internal thoracic artery/vein, and heart/pericardium (left side!) lie immediately deep to the 3rd intercostal space (2 cun lateral to midline)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.cautions_en",
+      "op": "deepen",
+      "record_id": "KI24",
+      "field": "cautions_en",
+      "value": [
+        "3rd intercostal space; oblique/transverse 0.5-0.8 cun. ⚠️ Deep insertion risks pneumothorax.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "STRICTLY shallow oblique or transverse insertion along the intercostal space only; NEVER perpendicular insertion (critical pneumothorax and left-sided cardiac tamponade hazard!)."
+      ],
+      "expect": [
+        "3rd intercostal space; oblique/transverse 0.5-0.8 cun. ⚠️ Deep insertion risks pneumothorax."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.cautions_zh",
+      "op": "deepen",
+      "record_id": "KI24",
+      "field": "cautions_zh",
+      "value": [
+        "胸部穴位需嚴格安全審核",
+        "避免深刺，心肺症狀先轉醫療評估。",
+        "⚠️ 嚴禁深刺以免氣胸。",
+        "嚴格僅限沿第三肋間隙淺斜刺或平刺；絕對禁止直刺（高氣胸風險，且左側緊鄰心包心臟！）。"
+      ],
+      "expect": [
+        "胸部穴位需嚴格安全審核",
+        "避免深刺，心肺症狀先轉醫療評估。",
+        "⚠️ 嚴禁深刺以免氣胸。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.sources",
+      "op": "source_update",
+      "record_id": "KI24",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.danger",
+      "op": "fill",
+      "record_id": "KI27",
+      "field": "danger",
+      "value": [
+        "Lung apex, parietal pleura, subclavian vein, and brachiocephalic vessels lie immediately deep beneath the lower clavicular border (2 cun lateral to midline)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.cautions_en",
+      "op": "deepen",
+      "record_id": "KI27",
+      "field": "cautions_en",
+      "value": [
+        "Inferior border of clavicle; oblique/transverse 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax risk).",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "Strictly shallow oblique/transverse insertion along the anterior chest wall only; NEVER perpendicular deep insertion (pneumothorax and subclavian/internal thoracic vascular injury hazard)."
+      ],
+      "expect": [
+        "Inferior border of clavicle; oblique/transverse 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax risk)."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.cautions_zh",
+      "op": "deepen",
+      "record_id": "KI27",
+      "field": "cautions_zh",
+      "value": [
+        "鎖骨下胸部高風險區，嚴禁深刺",
+        "需注意氣胸、血管與肺尖風險。胸痛、喘、呼吸困難須先醫療評估。",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。",
+        "嚴格僅限沿前胸壁淺斜刺或平刺；絕對禁止垂直深刺以防氣胸與鎖骨下血管損傷。"
+      ],
+      "expect": [
+        "鎖骨下胸部高風險區，嚴禁深刺",
+        "需注意氣胸、血管與肺尖風險。胸痛、喘、呼吸困難須先醫療評估。",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.sources",
+      "op": "source_update",
+      "record_id": "KI27",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.danger",
+      "op": "fill",
+      "record_id": "ST18",
+      "field": "danger",
+      "value": [
+        "Lung, parietal pleura, heart/pericardium (left 5th intercostal space!), breast tissue/implants, and intercostal vessels lie directly deep beneath the 5th intercostal space."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.cautions_en",
+      "op": "deepen",
+      "record_id": "ST18",
+      "field": "cautions_en",
+      "value": [
+        "5th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion risks pneumothorax.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Strictly shallow transverse/oblique insertion along the 5th rib/intercostal space ONLY; NEVER perpendicular insertion (pneumothorax and left cardiac puncture risk); avoid needling into breast implants or acute purulent mastitis abscess."
+      ],
+      "expect": [
+        "5th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion risks pneumothorax."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST18",
+      "field": "cautions_zh",
+      "value": [
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列）—— 斜刺 0.3–0.5 吋",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。",
+        "嚴格僅限沿第五肋間隙淺斜刺或平刺；絕對禁止垂直進針（氣胸及左側心臟穿刺風險）；避開乳房植入物與化膿性乳腺膿瘍。"
+      ],
+      "expect": [
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列）—— 斜刺 0.3–0.5 吋",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.sources",
+      "op": "source_update",
+      "record_id": "ST18",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "30927540",
+          "locator": "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927540/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.danger",
+      "op": "fill",
+      "record_id": "ST25",
+      "field": "danger",
+      "value": [
+        "Peritoneal cavity, ascending/descending colon, small intestine, inferior epigastric artery (within rectus sheath!), and gravid uterus in pregnancy lie deep 2 cun lateral to umbilicus."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.cautions_en",
+      "op": "deepen",
+      "record_id": "ST25",
+      "field": "cautions_en",
+      "value": [
+        "2 cun lateral to navel; perpendicular 0.8-1.2 cun.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "Individualize depth to abdominal wall thickness (shallow in thin adults); contraindicated during pregnancy (traditional/CNT mid-lower abdominal standard); caution for rectus sheath hematoma in anticoagulated patients!"
+      ],
+      "expect": [
+        "2 cun lateral to navel; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST25",
+      "field": "cautions_zh",
+      "value": [
+        "⚠️ 孕婦禁用 —— 臍旁腹部穴，可動胎氣",
+        "急性腹痛（闌尾炎等）需先排除外科急症",
+        "瘦弱者深刺避開腹膜。",
+        "依腹壁厚度調整深度（瘦弱者宜淺刺）；孕期依傳統與潔針標準禁針腹部；抗凝用藥病人須警覺腹直肌鞘內腹壁下動脈血腫風險。"
+      ],
+      "expect": [
+        "⚠️ 孕婦禁用 —— 臍旁腹部穴，可動胎氣",
+        "急性腹痛（闌尾炎等）需先排除外科急症",
+        "瘦弱者深刺避開腹膜。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.sources",
+      "op": "source_update",
+      "record_id": "ST25",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)",
+        "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention) (https://pubmed.ncbi.nlm.nih.gov/39460372/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.danger",
+      "op": "fill",
+      "record_id": "ST30",
+      "field": "danger",
+      "value": [
+        "Femoral artery/vein/nerve (inferolaterally), spermatic cord (males), round ligament, inferior epigastric vessels, and bladder/gravid uterus lie immediately deep in the inguinal region."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.cautions_en",
+      "op": "deepen",
+      "record_id": "ST30",
+      "field": "cautions_en",
+      "value": [
+        "Superior border of pubic symphysis, 2 cun lateral; perpendicular 0.5-1.0 cun.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Clinical safety alignment (3): Maintain individualized CNT depth and anatomical organ protection.",
+        "Palpate femoral pulse carefully and keep insertion superficial/conservative; contraindicated in pregnancy; avoid deep insertion in inguinal hernia, femoral aneurysm, or anticoagulation."
+      ],
+      "expect": [
+        "Superior border of pubic symphysis, 2 cun lateral; perpendicular 0.5-1.0 cun."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST30",
+      "field": "cautions_zh",
+      "value": [
+        "⚠️ 孕婦禁用",
+        "腹股溝處有股動脈，避免深刺傷及血管",
+        "避開精索與股血管。",
+        "仔細避開股動脈搏動與精索結構並採淺刺；孕期禁針，腹股溝疝氣或抗凝用藥病人避免深刺。"
+      ],
+      "expect": [
+        "⚠️ 孕婦禁用",
+        "腹股溝處有股動脈，避免深刺傷及血管",
+        "避開精索與股血管。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.sources",
+      "op": "source_update",
+      "record_id": "ST30",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.danger",
+      "op": "deepen",
+      "record_id": "GB24",
+      "field": "danger",
+      "value": [
+        "Liver and gallbladder lie deep — oblique insertion only.",
+        "Pleural cavity/lower lung margin, diaphragm, liver/gallbladder (right), and stomach/spleen (left) lie immediately beneath the 7th intercostal space."
+      ],
+      "expect": [
+        "Liver and gallbladder lie deep — oblique insertion only."
+      ],
+      "reason": "Append source-verified anatomical danger structures per Peuker 2003 (PMID 14620301) and CCAHM CNT 7th ed. while preserving existing canonical text.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.cautions_en",
+      "op": "deepen",
+      "record_id": "GB24",
+      "field": "cautions_en",
+      "value": [
+        "7th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (liver/lung risk).",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Strictly shallow oblique or transverse insertion along the 7th rib/intercostal space ONLY; NEVER perpendicular insertion (pneumothorax and biliary/hepatic/splenic puncture hazard)."
+      ],
+      "expect": [
+        "7th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (liver/lung risk)."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.cautions_zh",
+      "op": "deepen",
+      "record_id": "GB24",
+      "field": "cautions_zh",
+      "value": [
+        "深部為肝膽與胸腔，不可深刺。",
+        "⚠️ 嚴禁深刺以免傷及肝臟（右）或肺臟。",
+        "嚴格僅限沿第七肋間隙淺斜刺或平刺；絕對禁止垂直進針，以防氣胸及誤傷肝膽脾臟。"
+      ],
+      "expect": [
+        "深部為肝膽與胸腔，不可深刺。",
+        "⚠️ 嚴禁深刺以免傷及肝臟（右）或肺臟。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.sources",
+      "op": "source_update",
+      "record_id": "GB24",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.danger",
+      "op": "deepen",
+      "record_id": "GB25",
+      "field": "danger",
+      "value": [
+        "Kidney lies deep — no deep insertion.",
+        "Kidneys lie directly deep to the free tip of the 12th rib, with inferior pleural recess superiorly and liver (right)/spleen (left) anteriorly -> deep perpendicular insertion risks renal/visceral hemorrhage!"
+      ],
+      "expect": [
+        "Kidney lies deep — no deep insertion."
+      ],
+      "reason": "Append source-verified anatomical danger structures per Peuker 2003 (PMID 14620301) and CCAHM CNT 7th ed. while preserving existing canonical text.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.cautions_en",
+      "op": "deepen",
+      "record_id": "GB25",
+      "field": "cautions_en",
+      "value": [
+        "Lower border of 12th rib free end; perpendicular 0.8-1.0 cun. ⚠️ Avoid deep renal puncture.",
+        "Clinical safety alignment (2): Maintain individualized CNT depth and anatomical organ protection.",
+        "Use shallow oblique insertion or conservative individualized depth only; NEVER blindly apply 0.8–1.0 cun perpendicular depth in slender adults, polycystic kidney disease, or anticoagulation."
+      ],
+      "expect": [
+        "Lower border of 12th rib free end; perpendicular 0.8-1.0 cun. ⚠️ Avoid deep renal puncture."
+      ],
+      "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.cautions_zh",
+      "op": "deepen",
+      "record_id": "GB25",
+      "field": "cautions_zh",
+      "value": [
+        "深部為腎臟，不可深刺。",
+        "⚠️ 深刺避開腎臟。",
+        "宜採淺斜刺或依體型保守控深；消瘦體型、多囊腎或抗凝病人嚴禁套用 0.8–1.0 寸垂直深刺以防腎臟或內臟出血。"
+      ],
+      "expect": [
+        "深部為腎臟，不可深刺。",
+        "⚠️ 深刺避開腎臟。"
+      ],
+      "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.sources",
+      "op": "source_update",
+      "record_id": "GB25",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-21",
+  "lifted_by": "claude",
+  "lifted_at": "2026-12-23",
+  "lift_note": "從 Antigravity 分支轉成可審的版本;內容未核准。對齊 12/23 上線的灸法說明"
+}
