@@ -76,12 +76,12 @@
 - Claude 請保留目前未配對標記與寫入閘門，補充劑若有正式閱讀入口請留 API。SOL 可從 ACPL 的 Dingchuan 和 BIO A 的 acne 核對原卡與舉例區別。Antigravity 仍按原派工審核，無需重製。下方穴位慎用、證型病名連結、藥卡待登記欄位與學習層孤項整理留待分批處理。
 
 
-## 2026-12-22 Claude:審核佇列第二輪(P13、P14 正文逐張讀過)
+## 2026-12-23 Claude:審核佇列第五輪(P13、P14、P18 重交稿)
 
-- **等 Ting 核准**:P13 第一批 383 條、80 張病症卡,名單在 `data/staging/p13_first_batch_20261222/approval_request.json`;模擬入庫後病症驗證器 0 缺陷、棘輪沒有退步。
-- **SOL**:引擎現在會抓正文裡的急症、禁忌、停藥指示,多出 225 條要 SOL 與臨床安全(總數 1,352)。
-- **Antigravity**:第二輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。
-- 蠲痹湯已上線,下面那一項不用再等。
+- **退件 0 條、待核准 3548 條、可直接入庫 0 條。** 11 包重交稿逐條對過;10 份修正稿在 `data/staging/queue_lift_20261223/`,一起模擬入庫後病症、證型、症狀驗證器 0 缺陷,棘輪沒有退步。
+- **等 Ting 核准**:P13 第一批 383 條、80 張病症卡(內容跟 12/22 那份一字不差,只更新編號與出處版本),名單在 `data/staging/p13_first_batch_20261222/approval_request.json`。
+- **SOL**:要看 1526 條。先看 19 張病症的針灸範圍(`package13`)、12 張證型的配穴理由(`package14`);風險因子「可不可以介入」由 Claude 改判 25 列,請抽看。
+- **Antigravity**:第五輪退件表在 [ANTIGRAVITY_HANDOFF](ANTIGRAVITY_HANDOFF.md#派工索引)。剩下的幾乎都是來源要寫到頁。
 
 ## 2026-12-22 Claude:審核佇列重審
 

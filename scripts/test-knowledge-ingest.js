@@ -449,5 +449,31 @@ t("補充劑集合(2026-12-23 登記):supp.* 找得到集合,整張卡都算高�
   assert.ok(bad.reasons.some((x) => /^bilingual_pair_missing/.test(x)), JSON.stringify(bad.reasons));
 });
 
+t("2026-12-23 重交稿的四種新錯:中英結構不同、樣板句、壞句、查證過程印上卡", () => {
+  const K = require("./lib/knowledge-collections.js");
+  // 中英結構:方向、可否介入、連到哪張證型卡,兩側必須一樣
+  const rf = (modifiable, direction) => [{ factor: "x", direction, modifiable, source: "PMID 1" }];
+  const run = (zh, en) => {
+    const res = KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("risk_factors", zh, en)), { byItem: ARCH });
+    return ["zh", "en"].map((id) => statusOf(res, id).reasons.filter((x) => /^bilingual_structure_mismatch/.test(x)).length);
+  };
+  assert.deepStrictEqual(run(rf(true, "increases"), rf(false, "increases")), [1, 1]);
+  assert.deepStrictEqual(run(rf(true, "increases"), rf(true, "decreases")), [1, 1]);
+  assert.deepStrictEqual(run(rf(true, "increases"), rf(true, "increases")), [0, 0]);
+  // 樣板句:同一句貼在五張以上的卡才算;四張不算
+  const tpl = (n) => {
+    const items = Array.from({ length: n }, (_, i) => ({ item_id: "t" + i, op: "deepen", record_id: "cond.t" + i, field: "acupuncture_scope_zh",
+      value: { can_treat: "這張卡自己的內容第" + i + "句,各不相同。", precautions: "施針前詳細評估,並遵守無菌操作原則。", co_management: "共照", evidence: "unknown", source: "PMID 1" }, sources: SRC }));
+    return KI.evaluate(new KI.Store(shapeRoot()), patch(items), { byItem: ARCH }).results.filter((r) => r.reasons.some((x) => /^template_sentence: acupuncture_scope_zh\.precautions/.test(x))).length;
+  };
+  assert.strictEqual(tpl(5), 5);
+  assert.strictEqual(tpl(4), 0);
+  // 壞句與沒填到的值
+  for (const bad of ["PMID:undefined (PMID:37252462)", "神闕（，隔鹽灸）", "加重。。", "Middle Qi .", "BL13 and , BL23"]) assert.ok(K.BROKEN_TEXT_RE.test(bad), bad);
+  for (const ok of ["疼痛（夜間加重）。", "Fever; and chills.", "Use BL13, BL23 and KI3.", "HT7 + KI3 (Yuan-Source pairing)", "undefinedness"]) assert.ok(!K.BROKEN_TEXT_RE.test(ok), ok);
+  // 查證過程與研究包自評不印上卡
+  for (const bad of ["verified via NCBI efetch XML", "P18 Batch 3 稿", "Research pack rating: moderate", "研究包標示:中等", "待 SOL 裁定"]) assert.ok(K.INTERNAL_NOTE_RE.test(bad), bad);
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
