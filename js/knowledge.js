@@ -3545,6 +3545,12 @@
         : modeText("紅旗來源尚未查證", "Red flag source not yet verified"))}</span></p>`;
     };
 
+    /* 單一條紅旗:登記檔(red_flag_registry)記著找過官方來源、沒找到(not_found、evidence 是空的),這一條後面要講。
+     * 卡片的來源欄另外列了紅旗出處的不標:兩邊說法不同,畫面不替它們選邊。
+     * 只在登記檔那一條跟卡片這一條對得上(aligned)時才用 —— 對不上就不印,紅旗文字照印。 */
+    const rfNoSource = (c, f) => f.provenance_status === "not_found" && !asList(f.evidence).length
+      && !Object.entries(c.field_sources || {}).some(([k, v]) => /^red_flags/.test(k) && asList(v).length);
+
     const redFlagRows = (c) => {
       const zh = asList(c.red_flags_zh).map(rfForReader), en = asList(c.red_flags_en).map(rfForReader), ids = asList(c.red_flag_record_ids);
       const n = Math.max(zh.length, en.length);
@@ -3572,7 +3578,7 @@
         const missing = isEnglishMode() && !enText && zhText;
         const warningText = missing ? `<strong lang="en">English safety translation unavailable. Review the original.</strong> <span lang="zh-Hant">${esc(zhText)}</span>`
           : esc(text) + (!isEnglishMode() && zhText && enText && zhText !== enText ? `<span class="kp-en" lang="en">${esc(enText)}</span>` : "");
-        rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${warningText}</span></li>`);
+        rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${warningText}${aligned && rfNoSource(c, f) ? ` <span class="k-pill-warn">${esc(modeText("查無官方出處", "No official source found"))}</span>` : ""}</span></li>`);
       }
       return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary>${rfSourceNote(c)}<ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
     };
