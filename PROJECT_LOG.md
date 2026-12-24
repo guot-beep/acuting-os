@@ -1,3 +1,13 @@
+## 2026-12-23 — 踝扭傷紅旗「且」改「或」,3 條補出處,10 條加標「查無官方出處」(Claude;Ting「照建議改」)
+
+- 踝扭傷 #1:Ottawa 踝準則是「走不了四步」或「踝部骨頭壓痛」任一項就要照 X 光,卡片原本寫「且」,只有其中一項的骨折會漏掉。中英同步改,寫法照庫裡的踝足症狀卡。
+- 上一則待核的 13 條,逐份打開卡片引用的學會文件核對:1 條有寫、5 條部分、7 條沒寫。沒寫只表示不能當出處,不代表紅旗是錯的。
+- 補出處 3 條:踝扭傷 #1、#3(StatPearls NBK459212)、男性不育 #1(ASRM/AUA 指引)。這些網站不在紅旗登記檔的官方白名單,所以另放 `non_whitelist_evidence`,`evidence` 與 `not_found` 不動,白名單與驗證器的筆數沒有放寬。
+- 其餘 10 條(7 張卡)照標「查無官方出處」,連同先前共 37 條、29 張。規則改成只看登記檔,卡片來源欄列了學會文件的不再豁免。
+- `validate-b123-legacy-migration.js` 要求紅旗等於凍結匯出檔;加一個具名例外,只認踝扭傷 #1 這一句新字,其他照擋。
+- 待處理:ASRM 女性不孕 2021 年版網址已失效(有 2026 年版);庫裡 18 個 NIAMS 頁面當天全轉到機構首頁,過幾天再測。
+- 重現:`node scripts/test-tdis-red-flag-render.js`(F9 與負控)、`node scripts/validate-b123-legacy-migration.js`。
+
 ## 2026-12-23 — BL60 崑崙英文針法:內踝改外踝(Claude;Ting「改崑崙」)
 
 - `acumethod_en` 的「behind medial malleolus」改「behind the lateral malleolus」。內踝後是 KI3 太谿;同卡中英文定位、AP Point Book、膀胱經講義第 8 頁都寫外踝。深度、孕婦禁針等其他字一字未動。
