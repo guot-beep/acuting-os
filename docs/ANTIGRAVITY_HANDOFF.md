@@ -41,7 +41,7 @@
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `9c276786` | 待核准 135(Ting 133 · SOL/安全 50) · **修正稿在 main** | not_ready |
 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
-| `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `5f5db4e2` | 待核准 307(Ting 0 · SOL/安全 162) · 黑框、禁忌與交互作用已對標籤,見第十二輪 | not_ready |
+| `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `c06c1c59` | 待核准 307(Ting 0 · SOL/安全 162) · 黑框、禁忌、交互作用與不良反應已對標籤,見第十二輪 | not_ready |
 | `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | **退件 28** · 待核准 67(Ting 0 · SOL/安全 67) · **修正稿在 `data/staging/package12_main_safety_zh_c9/`** | not_ready |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) · **修正稿在 main** | not_ready |
 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `74b13405` | 待核准 123(Ting 68 · SOL/安全 116) · **修正稿在 main** | not_ready |
@@ -80,7 +80,7 @@
 | P08 R4(`867dca86`) | **收**。700 條假譯文與半轉換的 zh-Hans 已清空;`edu.post_exercise_soreness` 五處都改對,新引的 PMID 29755363 支持主動恢復。剩兩個字:`tick bite` 寫成「蟲咬」要改「蜱蟲叮咬」,「症兆」改「徵兆」 |
 | 夜間 Track A(`85a1157b`) | **收**。7 穴頁碼與引文都對;講義引文整欄已撤 |
 | 夜間 Track C 灸法 | **仍退 10 穴**。改對 7 穴(SP1、SP9、TE16、CV15、ST9、GV15、GV16);另外 10 穴的原文欄填了一句「verified in Round 11 full-page check」,那不是書上的字,頁碼也空白或錯 |
-| P12 西藥新卡 153 張(Claude 自己對) | 改 82 張,`claude/p12-atomic-staging-20261221` @ `5f5db4e2` |
+| P12 西藥新卡 153 張(Claude 自己對) | 改 97 張,`claude/p12-atomic-staging-20261221` @ `c06c1c59` |
 
 **P21 仍退的 3 條**:
 - `cond.genitourinary_syndrome_menopause` 中英 2 條:PMID 35576939 的期刊是 RBGO Gynecology & Obstetrics,不是 Medicina。文中只說「使用陰道雌激素期間出現停經後出血要評估」,沒有講排除子宮內膜或子宮頸病變。
@@ -98,6 +98,7 @@
 5. 寫「FDA 黑框警告:」之後,只能接黑框裡有的內容。9 張把 Brugada、癲癇、過量致死等也接在後面,看起來都像黑框。
 6. 標籤寫 avoid 或 not recommended 的,中文不能寫「禁用」「嚴禁」。
 7. 標籤交互作用節寫 avoid、contraindicated、not recommended 的藥要逐一列出;這輪有 30 張漏列。
+8. 標籤第 5 節每個小標都要看過;會影響停藥或急診的一定要寫(這輪補 30 張)。頭孢類別把 DRESS 當成都有,引用的標籤沒寫就不能寫。
 
 ### 🔁 第十一輪:夜間整理 Track A–F、P22 重交(2026-12-24,Claude;逐穴對過課件原文)
 
