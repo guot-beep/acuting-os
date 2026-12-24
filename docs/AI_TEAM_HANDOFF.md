@@ -55,6 +55,12 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-24 Codex｜P11 入診考學習預覽
+
+- `codex/p11-school-study` 延續 68e42c8a，基於 P09，產品 ab4ff559。直接開 `#ws/study` → Clinic Entry Exam coursework。與 P09 的差異限 js/study-hub.js、styles.css、scripts/validate-school-study-ui.js、scripts/validate-study-preview.js 及兩份交接。正式導覽與 NCBAHM 標記不動。未合併至 main 或部署。
+- 校內課件 17 類中 12 類有卡。總穴等分類、交會穴、CNT、SWCS 1 技能及 SWCS 3 檢驗判讀缺卡。缺官方 CEE 考綱。SWCS 1–3 沿用原 Board Prep 連結，只驗入口。站內 SWCS 2 有 50 張，按部位 → 症狀 → 疾病 → 檢查方式縮小範圍，可跳層。依 supports_condition_ids 與 sign_symptom_ids 取現有連結，38 張有疾病連結，其中 30 張可從症狀到達。12 張缺疾病、另 8 張缺症狀路徑，仍可依部位或名稱查找。自測、錯題只存本頁記憶體。
+- `node scripts/validate-school-study-ui.js` 17 類、5 缺、28 組、1,000 次卡片歸屬（跨組重複）。`scripts/validate-study-preview.js` Chromium 375/390/768/1280/1440 × 兩模式通過。390/1440 腰椎 → 無力 → 腰椎椎間盤突出 → 理學測試 2 張，切語言與回原卡保留篩選。ST36、督脈返回、紅旗提示、5 題、強制答錯與原卡重練通過。互動檢查 0 警告、0 失敗。無病例、D1 或知識資料寫入。
+
 ## 2026-12-24 Codex｜P09 英文與雙語顯示
 
 - `codex/p09-global-integration-20261224` 原驗收 0941e0cb，已同步主線 53bd0a20 並保留 Claude 的 reader-text、nausea 與安全修正。6e8527e9 與起點 17bb79b7 相撞 2 檔（日誌、knowledge 的紅旗來源），再取 cfcd6fdc 獨有變更時 knowledge 5 處、learning-queue-ui 3 處。保留主線來源、警告、noFlagBadge()、歸經轉義、臨床偏好與未載入狀態。無 data/、D1 或規則變更。未合併至 main，未部署。
