@@ -315,6 +315,8 @@ const TREATMENT_CONTEXT_LABEL_PREFIX = "［療程背景］";
  * 但初次 render(檔案上方)就可能畫到 SOAP 面板 —— 宣告留在那裡是 TDZ(validate-boot-order 抓到,2026-12-01 前移)。 */
 const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
 
+// 穴位卡「病症卡有列出本穴」的整頁匯入門檻(用在 conditionListsPoint);宣告在這裡同上面的 TDZ 理由。
+const POINT_LINK_DUMP_THRESHOLD = 20;
 const KNOWLEDGE_GAP_STORAGE_KEY = "acuting-knowledge-gaps-v1";
 // A5 缺口雲端同步(說明在 readKnowledgeGaps 上方);宣告在這裡同上面的 TDZ 理由。
 const knowledgeGapKeyOf = (g) => `${g.fieldName}␟${g.query}`;
@@ -5357,7 +5359,6 @@ function pointCompareSection(point) {
    collapses past a dozen rather than burying the rest of the card. */
 /* 病症卡自己有沒有把這個穴列出來。20 筆以上是整頁匯入的清單,病症卡只給筆數、不列名
    (js/knowledge.js 的 DUMP_THRESHOLD,兩邊要同一個數字,scripts/test-point-condition-links.js 會對)。 */
-const POINT_LINK_DUMP_THRESHOLD = 20;
 function conditionListsPoint(condition, code) {
   const list = Array.isArray(condition && condition.acupoint_protocols) ? condition.acupoint_protocols : [];
   if (!code || !list.length || list.length >= POINT_LINK_DUMP_THRESHOLD) return false;
