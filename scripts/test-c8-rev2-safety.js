@@ -3,6 +3,7 @@
 /* C8 Rev 2 — 依 SOL 2026-12-23 裁定的回歸測試。全部虛構資料,不讀病例、不連網。說明:data/staging/c8_clinical_safety/README.md
  *
  *   node scripts/test-c8-rev2-safety.js            跑全部,並跟 rev2_expected.json 比對(一致且沒有失敗 → exit 0)
+ *   node scripts/test-c8-rev2-safety.js --tree     rev2 改量工作樹裡真的檔案(整合分支用),不套 patch
  *   node scripts/test-c8-rev2-safety.js --write    重寫 rev2_expected.json
  *   加 -v 列出每一條
  *
@@ -15,17 +16,17 @@ const { execFileSync, spawnSync } = require("child_process");
 const ROOT = path.resolve(__dirname, ".."), STAGE = path.join(ROOT, "data/staging/c8_clinical_safety");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8").replace(/\r\n/g, "\n"), json = (p) => JSON.parse(read(p));
 const die = (msg) => { console.error("UNMEASURED — " + msg); process.exit(2); };
-const args = process.argv.slice(2), verbose = args.includes("-v");
+const args = process.argv.slice(2), verbose = args.includes("-v"), TREE = args.includes("--tree");
 
 // ---- 版本來源(釘死 commit)
-const SHA = { before: "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7", main: "58bb4eb13c3171f736f81b4ea4f6c0d7ac27f470", contract: "e44ba1cbeef43ed63b6829f3b2d7d8080bc45e04" };
+const SHA = { before: "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7", main: "fb32753bf17eac6f83317e512f225d8d0d5edf9a", contract: "e44ba1cbeef43ed63b6829f3b2d7d8080bc45e04" };
 const show = (sha, f) => { try { return execFileSync("git", ["show", `${sha}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] }); } catch { return die(`拿不到 ${sha.slice(0, 8)}:${f}(先 git fetch)`); } };
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "c8r2-"));
 process.on("exit", () => fs.rmSync(TMP, { recursive: true, force: true }));
 const put = (dir, f, s) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), s); };
 const patch = (dir, name) => { put(dir, "p.patch", fs.readFileSync(path.join(STAGE, name), "utf8").replace(/\r\n/g, "\n")); try { execFileSync("git", ["apply", "p.patch"], { cwd: dir, stdio: "pipe", env: { ...process.env, GIT_CEILING_DIRECTORIES: path.dirname(dir) } }); } catch (e) { die(`${name} 套不上:${String(e.stderr || e).slice(0, 200)}`); } };
 const AVS = "js/avs.js", dirs = {};
-for (const [name, sha, p] of [["before", SHA.before], ["main", SHA.main], ["rev1", SHA.main, "avs_c8_on_c7.patch"], ["rev2", SHA.main, "avs_c8_rev2.patch"]]) { dirs[name] = path.join(TMP, name); put(dirs[name], AVS, show(sha, AVS)); if (p) patch(dirs[name], p); }
+for (const [name, sha, p] of [["before", SHA.before], ["main", SHA.main], ["rev1", SHA.main, "avs_c8_on_c7.patch"], ["rev2", SHA.main, "avs_c8_rev2.patch"]]) { dirs[name] = path.join(TMP, name); put(dirs[name], AVS, TREE && name === "rev2" ? read(AVS) : show(sha, AVS)); if (p && !(TREE && name === "rev2")) patch(dirs[name], p); }
 const load = (name) => { const box = vm.createContext({ console }); vm.runInContext(fs.readFileSync(path.join(dirs[name], AVS), "utf8"), box); return { avs: box.AcuTingAVS || die(name + " 沒有匯出 AcuTingAVS"), alias: box.AcuTingDrugAlias }; };
 const E = Object.fromEntries(Object.keys(dirs).map((n) => [n, load(n)])), R2 = E.rev2.avs, ALIAS = E.rev2.alias || die("rev2 沒有匯出 AcuTingDrugAlias");
 const DRUGS = json("data/pharmacology/drugs.json").records, LIB = json("data/config/avs_advice_library.json").records, MOD = json("data/config/modality_vocabulary.json").records;
@@ -152,7 +153,7 @@ check("Q5", "單獨印的那幾句一樣要過輸出檢查", () => R2.checkPatie
 check("Q5", "提示不改草稿", () => { const d = D(), was = JSON.stringify(d); R2.draftWarnings(d); return JSON.stringify(d) === was; });
 
 // ---- 7. 畫面 patch:套得上、放對地方
-const ui = path.join(TMP, "ui"); put(ui, "app.js", show(SHA.main, "app.js")); patch(ui, "checkout_c8_rev2_ui.patch");
+const ui = path.join(TMP, "ui"); put(ui, "app.js", TREE ? read("app.js") : show(SHA.main, "app.js")); if (!TREE) patch(ui, "checkout_c8_rev2_ui.patch");
 const app = fs.readFileSync(path.join(ui, "app.js"), "utf8").replace(/\r\n/g, "\n");
 put(ui, "app.js", app); put(ui, "scripts/validate-boot-order.js", show(SHA.main, "scripts/validate-boot-order.js"));
 check("畫面 patch", "過得了開機順序檢查 validate-boot-order(常數不能在第一次渲染時還沒宣告)", () => { const r = spawnSync(process.execPath, [path.join(ui, "scripts/validate-boot-order.js")], { encoding: "utf8" }); return r.status === 0 || (r.stdout + r.stderr).trim().split("\n").slice(-1)[0]; });
@@ -160,7 +161,7 @@ check("畫面 patch", "語法正確,安全確認在「建議指示」之前,寫�
 check("畫面 patch", "病人文件的兩個產生函式沒有用到安全確認", () => ["function avsRenderChecked", "function avsRenderTextChecked"].every((f) => { const s = app.slice(app.indexOf(f), app.indexOf("\n}\n", app.indexOf(f))); return s.length > 100 && !/assessSafety|describeSafety|SafetyReview/.test(s); }));
 
 // ---- 8. 診前單 patch(Ting 2026-12-23 准):改用同一份藥名對照,只加不減
-const PS = "js/preshift.js", psDir = path.join(TMP, "ps"); put(psDir, PS, show(SHA.main, PS)); const psMain = fs.readFileSync(path.join(psDir, PS), "utf8"); patch(psDir, "preshift_c8_rev2.patch"); const psNew = fs.readFileSync(path.join(psDir, PS), "utf8");
+const PS = "js/preshift.js", psDir = path.join(TMP, "ps"); put(psDir, PS, show(SHA.main, PS)); const psMain = fs.readFileSync(path.join(psDir, PS), "utf8"); if (TREE) put(psDir, PS, read(PS)); else patch(psDir, "preshift_c8_rev2.patch"); const psNew = fs.readFileSync(path.join(psDir, PS), "utf8");
 const sheet = (src, withEngine) => { const box = vm.createContext({ console }); if (withEngine) vm.runInContext(fs.readFileSync(path.join(dirs.rev2, AVS), "utf8"), box); vm.runInContext(src, box); return box.AcuTingPreshift || die("preshift 沒有匯出"); };
 const PM0 = sheet(psMain, false), PM2 = sheet(psNew, true), PMx = sheet(psNew, false);
 const BASE = { id: "case.fake", patientCode: "FAKE-0001", caseTitle: "虛構", soapNotes: [] }, cards = (item) => ({ drugs: (item.agentExposures || []).filter((e) => /^drug\./.test(e.agentId) && ["current", "prn"].includes(e.status)).map((e) => ({ exposureId: e.id, agentId: e.agentId, name: e.agentId, flags: inScope.some((d) => d.id === e.agentId) ? [{ id: "bleeding_risk" }] : [] })) });
@@ -200,7 +201,7 @@ const S181 = { before: suite(ROOT, "--target=main"), c7: suite(ROOT, "--target=c
 check("原 181 條", "案例數還是 181", () => Object.values(S181).every((s) => s.total === 181 && s.pass + s.fails.length === 181) || JSON.stringify(Object.fromEntries(Object.entries(S181).map(([k, s]) => [k, [s.pass, s.fails.length, s.total]]))));
 const superseded = CONTRACT.superseded.filter((x) => x.suite === "test-c8-clinical-safety.js").map((x) => x.id).sort();
 check("原 181 條", "rev2 沒過的,剛好是 rev2_contract.json 列的那幾條", () => { const got = S181.rev2.fails.map((x) => x.replace(/^\[.*?\] /, "")).sort(); return JSON.stringify(got) === JSON.stringify(superseded) || `實際:${got.join(" | ")}`; });
-put(run, "scripts/test-avs-checkout.js", read("scripts/test-avs-checkout.js")); put(run, "scripts/generate-avs.js", read("scripts/generate-avs.js"));
+put(run, "scripts/test-avs-checkout.js", show(SHA.main, "scripts/test-avs-checkout.js")); put(run, "scripts/generate-avs.js", read("scripts/generate-avs.js"));
 for (const f of CONTRACT.c7_suite_files) put(run, f, read(f));
 const c7 = node(run, "scripts/test-avs-checkout.js"), c7m = c7.match(/(\d+) passed, (\d+) failed/) || die("C7 測試沒跑完:" + c7.slice(-400)), c7fails = [...c7.matchAll(/✗ FAIL: (.*)$/gm)].map((x) => x[1].trim());
 check("C7 的測試", "test-avs-checkout 沒過的,剛好是契約列的那幾條", () => { const want = CONTRACT.superseded.filter((x) => x.suite === "test-avs-checkout.js").map((x) => x.id); return JSON.stringify([...new Set(c7fails)].sort()) === JSON.stringify(want.sort()) && +c7m[1] + +c7m[2] === 169 || `${c7m[0]}:${c7fails.join(" | ")}`; });

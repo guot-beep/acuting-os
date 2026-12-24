@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+/* C8 Rev 2 RC 整合驗收:量的是**工作樹裡真的檔案**(js/avs.js、app.js、scripts/generate-avs.js),不是 patch。
+ *   1. 命令列產生器印的,跟網站結帳畫面剛打開的那份逐字相同(網站那邊跑 app.js 真的函式)
+ *   2. SOL 裁定的狀態在結帳畫面上顯示成什麼
+ *   3. 沒有用藥列時,紙本不會讓病人以為做過藥物交互作用審查
+ *   4. 舊定稿(用落地前的引擎做的)重印逐字不變、資料不變
+ *   5. 退回落地前的版本時,新定稿還讀得到
+ * 全部虛構資料。不讀病例、不連網路。用法:node scripts/test-c8-rc-integration.js [-v] */
+"use strict";
+const fs = require("fs"), os = require("os"), path = require("path"), vm = require("vm");
+const { execFileSync, spawn } = require("child_process");
+const { extractFunctions, extractConsts } = require("./lib/extract-app-functions.js");
+const ROOT = path.resolve(__dirname, ".."), BASE = "fb32753bf17eac6f83317e512f225d8d0d5edf9a";   // 落地前的 main
+const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r\n/g, "\n");
+const die = (m) => { console.error("UNMEASURED — " + m); process.exit(2); };
+const old = (f) => { try { return execFileSync("git", ["show", `${BASE}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] }).replace(/\r\n/g, "\n"); } catch { return die(`拿不到 ${BASE.slice(0, 8)}:${f}`); } };
+const K = require("./lib/load-knowledge.js").loadKnowledge() || die("知識庫載不進來");
+const verbose = process.argv.includes("-v"), out = [];
+const check = (id, fn) => { let r; try { r = fn(); } catch (e) { r = "丟例外:" + e.message; } out.push({ id, ok: r === true, note: r === true ? "" : String(r).slice(0, 400) }); };
+
+// app.js 真的函式 + 指定版本的引擎
+const site = (avsSrc, appSrc, names) => {
+  const alerts = [], box = vm.createContext({ console, alert: (m) => alerts.push(m), ACUTING_KNOWLEDGE: K });
+  vm.runInContext(avsSrc, box);
+  vm.runInContext((/^const avsDrugRecords = /m.test(appSrc) ? extractConsts(appSrc, ["avsDrugRecords"]) : "") + extractFunctions(appSrc, names), box);
+  return { box, alerts, AVS: box.AcuTingAVS };
+};
+const COMMON = ["avsAgentNameOf", "buildAvsDraftFor", "avsRenderChecked", "avsRenderTextChecked", "escapeHtml", "escapeAttribute", "renderAvsMedExclusions"];
+const NEW = site(read("js/avs.js"), read("app.js"), [...COMMON, "renderAvsSafetyReview", "avsDraftWarningsHtml"]), OLD = site(old("js/avs.js"), old("app.js"), COMMON);
+
+// ---- 虛構病例
+const row = (x) => ({ id: "exp.fake", agentId: "", nameText: "", doseText: "", frequencyText: "", status: "current", events: [], ...x });
+const mk = (kase, note) => ({ id: "case.fake", patientCode: "FAKE-0001", caseTitle: "虛構", safetyFlags: [], allergies: "", westernConditions: [], easternDiseases: [], agentExposures: [], ...kase,
+  soapNotes: [{ id: "n1", visitDate: "2026-12-10", modalitiesPerformed: ["modality.acupuncture"], safetyFlagLinks: [], formulaLinks: [], medicationLinks: [], outcomeMetrics: [], followUp: "內部盤算 QQXX", ...note }] });
+const CASES = {
+  "什麼都沒有": mk(), "化療中": mk({ safetyFlags: ["化療中"] }), "放療中": mk({ safetyFlags: ["currently receiving radiation therapy"] }), "化療已結束": mk({ safetyFlags: ["chemotherapy completed 2018"] }),
+  "no longer on chemo": mk({ safetyFlags: ["no longer on chemo"] }), "尚未化療": mk({ safetyFlags: ["尚未化療"] }), "化療狀態不明": mk({ safetyFlags: ["chemo status unknown"] }), "pain radiating": mk({ safetyFlags: ["pain radiating to left leg"] }),
+  "旗標 on warfarin": mk({ safetyFlags: ["on warfarin"] }), "旗標 no warfarin": mk({ safetyFlags: ["no warfarin"] }), "not taking warfarin as prescribed": mk({ safetyFlags: ["not taking warfarin as prescribed"] }),
+  "曾用 warfarin": mk({ safetyFlags: ["warfarin stopped 2024"] }), "媽媽吃 warfarin": mk({ safetyFlags: ["patient's mother takes warfarin"] }), "旗標過敏又每天吃": mk({ safetyFlags: ["aspirin allergy but takes it daily"] }),
+  "只有過敏": mk({ allergies: "aspirin (hives)" }), "過敏又在用": mk({ allergies: "aspirin", agentExposures: [row({ agentId: "drug.aspirin" })] }),
+  "用藥帳使用中": mk({ agentExposures: [row({ agentId: "drug.warfarin", doseText: "5 mg", frequencyText: "每日一次" })] }), "用藥帳需要時用": mk({ agentExposures: [row({ agentId: "drug.aspirin", status: "prn" })] }),
+  "用藥帳已停": mk({ agentExposures: [row({ agentId: "drug.warfarin", status: "stopped", stopApprox: "2026-11" })] }), "用藥帳狀態不明": mk({ agentExposures: [row({ agentId: "drug.warfarin", status: "unknown", doseText: "5 mg" })] }),
+  "用藥帳只打可邁丁": mk({ agentExposures: [row({ nameText: "可邁丁" })] }), "旗標沒有、用藥帳使用中": mk({ safetyFlags: ["no anticoagulants"], agentExposures: [row({ agentId: "drug.warfarin" })] }),
+  "本次開方": mk({}, { formulaLinks: ["formula.jia_wei_xiao_yao_san"] }), "SOAP 西藥欄": mk({}, { medicationLinks: ["drug.warfarin"] }), "名稱解析不到": mk({ agentExposures: [row({ agentId: "herb.not_a_real_card" })] }),
+  "追蹤題目": mk({}, { outcomeMetrics: [{ metricId: ((K.outcomeMetrics.records || []).find((r) => r.patient_prompt_zh) || {}).id, value: 3 }] }), "拔罐加推斷療法": mk({}, { modalitiesPerformed: [], modalities: "拔罐、針刺" })
+};
+const names = Object.keys(CASES), noteOf = (k) => k.soapNotes[0];
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "c8rc-")); process.on("exit", () => fs.rmSync(tmp, { recursive: true, force: true }));
+const cli = (kase, extra = []) => new Promise((res) => {
+  const f = path.join(tmp, `${Math.random().toString(36).slice(2)}.json`), body = JSON.stringify([kase]); fs.writeFileSync(f, body);
+  const p = spawn(process.execPath, [path.join(ROOT, "scripts/generate-avs.js"), f, "--case", kase.id, ...extra]); let o = "", e = "";
+  p.stdout.setEncoding("utf8").on("data", (d) => { o += d; }); p.stderr.setEncoding("utf8").on("data", (d) => { e += d; });
+  p.on("close", (code) => res({ code, html: o.replace(/\r\n/g, "\n").replace(/\n$/, ""), err: e, untouched: fs.readFileSync(f, "utf8") === body }));
+});
+const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const j = i++; r[j] = await jobs[j](); } })); return r; };
+
+(async () => {
+  const web = Object.fromEntries(names.map((n) => [n, NEW.box.avsRenderChecked(NEW.box.buildAvsDraftFor(CASES[n], noteOf(CASES[n])), CASES[n], noteOf(CASES[n]))]));
+  const own = mk({ safetyFlags: ["化療中"] }, { avsSummary: "近況句", avsLifestyle: "作息句", avsDiet: "飲食句", avsExercise: "運動句", avsSafety: "安全句", avsFollowUp: "兩週後回診" });
+  const leak = mk({}, { avsLifestyle: "請看 herb.huang_qi" });
+  const ran = await pool([...names.map((n) => () => cli(CASES[n])), () => cli(own), () => cli(own, ["--skip", "summary,special,safety,followup"]), () => cli(leak)], 6);
+  const C = Object.fromEntries(names.map((n, i) => [n, ran[i]])), [mine, skipped, blocked] = ran.slice(names.length);
+
+  // ---- 1. 命令列 = 網站
+  for (const n of names) check(`命令列=網站/${n}`, () => C[n].code === 0 && !!web[n] && C[n].html === web[n] || `code ${C[n].code};長度 ${C[n].html.length} vs ${String(web[n]).length};${C[n].err.slice(0, 160)}`);
+  check("命令列/預設不勾的腫瘤段不印,醫師端有說", () => ["化療中", "放療中", "化療狀態不明"].every((n) => !/在這段治療期間/.test(C[n].html) && /沒有印,要在結帳畫面勾選才會印:在這段治療期間/.test(C[n].err)));
+  check("命令列/狀態不明的藥不印,劑量沒填印「—」不印「依醫囑」", () => !/<table>/.test(C["用藥帳狀態不明"].html) && Object.values(C).every((c) => !/依醫囑/.test(c.html)) && /—/.test(C["用藥帳需要時用"].html));
+  check("命令列/醫師端的話只在 stderr,紙本沒有;內部下次計畫、追蹤題目也沒有", () => { const bad = names.filter((n) => /醫師端|安全確認|不一致|QQXX|這段期間請留意/.test(C[n].html)); return !bad.length && /不一致/.test(C["旗標沒有、用藥帳使用中"].err) && /過敏/.test(C["只有過敏"].err) || bad.join(); });
+  check("命令列/寫給病人的欄位都有印,--skip 仍有效,緊急就醫段拿不掉", () => ["近況句", "作息句", "飲食句", "運動句", "安全句", "回診安排:兩週後回診"].every((t) => mine.html.includes(t)) && !/近況句|安全句|兩週後回診/.test(skipped.html) && /作息句/.test(skipped.html) && /什麼情況請盡快與我們聯絡或就醫/.test(skipped.html));
+  check("命令列/內部代碼一樣擋下,不輸出", () => blocked.code === 1 && !blocked.html && /SAFETY ABORT/.test(blocked.err));
+  check("命令列/不改輸入檔", () => ran.every((r) => r.untouched));
+
+  // ---- 2. 結帳畫面上的安全確認(app.js 真的渲染),對 SOL 裁定
+  const tones = (k) => [...NEW.box.renderAvsSafetyReview(k, noteOf(k)).matchAll(/data-avs-safety="(\w+)"/g)].map((m) => m[1]);
+  const ticked = (k, re) => { const a = NEW.box.buildAvsDraftFor(k, noteOf(k)).renderedAdvice.find((x) => re.test(x.text_zh)); return !a ? "沒列" : a.selected ? "已勾" : "未勾"; };
+  const BLOOD = /抗凝血或抗血小板/, TUMOR = /在這段治療期間/, screen = [];
+  for (const [n, want, re, box] of [["旗標 on warfarin", "active", BLOOD, "已勾"], ["用藥帳使用中", "active", BLOOD, "已勾"], ["用藥帳需要時用", "active", BLOOD, "已勾"], ["用藥帳只打可邁丁", "active", BLOOD, "已勾"], ["SOAP 西藥欄", "active", BLOOD, "已勾"],
+    ["用藥帳已停", "review", BLOOD, "未勾"], ["用藥帳狀態不明", "review", BLOOD, "未勾"], ["曾用 warfarin", "review", BLOOD, null], ["not taking warfarin as prescribed", "review", BLOOD, "已勾"], ["旗標沒有、用藥帳使用中", "conflict", BLOOD, "已勾"],
+    ["旗標 no warfarin", "cleared", BLOOD, "沒列"], ["媽媽吃 warfarin", "cleared", BLOOD, "沒列"], ["只有過敏", "allergy", BLOOD, "沒列"], ["過敏又在用", "active+allergy", BLOOD, "已勾"], ["旗標過敏又每天吃", "allergy+conflict", BLOOD, "已勾"],
+    ["化療中", "active", TUMOR, "未勾"], ["放療中", "active", TUMOR, "未勾"], ["化療狀態不明", "review", TUMOR, "未勾"], ["化療已結束", "review", TUMOR, "沒列"], ["no longer on chemo", "review", TUMOR, "沒列"], ["尚未化療", "review", TUMOR, "沒列"], ["pain radiating", "cleared", TUMOR, "沒列"]]) {
+    const t = tones(CASES[n]).sort().join("+"), b = ticked(CASES[n], re); screen.push(`  ${n}:醫師端 ${t};病人紙本 ${b}`);
+    check(`SOL 裁定/${n} → ${want}${box ? ";紙本 " + box : ""}`, () => t === want && (!box || b === box) || `${t};${b}`);
+  }
+
+  // ---- 3. 沒有用藥列、單獨印中藥注意事項
+  const CLAIM = /已(?:經)?(?:完成|做過|確認|審查|審核|比對|檢查|評估)|(?:沒有|無|不會有)(?:發現)?(?:任何)?(?:藥物)?交互作用|可以(?:安全|放心)|安全無虞|no (?:known )?interactions?/i;
+  const alone = NEW.box.buildAvsDraftFor(CASES["名稱解析不到"], noteOf(CASES["名稱解析不到"])), aloneHtml = NEW.AVS.renderPatientHtml(alone, {}), aloneText = NEW.AVS.renderPatientText(alone, {});
+  check("沒有用藥列/注意事項有印,沒有空的用藥表", () => !alone.medicationInstructionsSnapshot.length && [aloneHtml, aloneText].every((t) => /調理品怎麼吃/.test(t) && /告知開藥的醫師或藥師/.test(t)) && !/<table>/.test(aloneHtml));
+  check("沒有用藥列/紙本沒有任何「已審查、沒有交互作用、可以安全使用」的說法", () => ![aloneHtml, aloneText].some((t) => CLAIM.test(t.replace(/<style>[\s\S]*?<\/style>/, ""))));
+  check("沒有用藥列/那段文字自己要求個別評估,並叫病人告知醫師或藥師", () => /取代個別的交互作用評估/.test(aloneText) && /不要自行停藥/.test(aloneText));
+  check("沒有用藥列/建議庫每一句都沒有上述說法(抓得到反例)", () => CLAIM.test("已完成藥物交互作用審查") && CLAIM.test("沒有藥物交互作用") && !(K.avsAdviceLibrary.records || []).some((r) => r.active !== false && CLAIM.test(r.advice_zh)));
+  check("沒有用藥列/醫師端提示可能漏填,並列出解析不到名稱的那一筆", () => /可能|漏填/.test(NEW.box.avsDraftWarningsHtml(alone)) && /解析不到名稱/.test(NEW.box.renderAvsMedExclusions(CASES["名稱解析不到"])));
+
+  // ---- 4. 舊定稿重印
+  const plain = (x) => JSON.parse(JSON.stringify(x)), reprint = (S, snap, k) => [S.box.avsRenderChecked(snap, k, noteOf(k)), S.box.avsRenderTextChecked(snap, k, noteOf(k))];
+  const history = names.map((n) => { const k = plain(CASES[n]), d = OLD.box.buildAvsDraftFor(k, noteOf(k)); d.renderedAdvice.forEach((a, i) => { if (i % 2) a.selected = true; }); d.clinicianAddedAdvice = [{ category: "herb_caution", text_zh: "飯後半小時服用" }, { category: "special", text_zh: "自訂句" }];
+    let s = plain(OLD.AVS.finalizeSnapshot([d], d.id, "2026-12-01T00:00:00Z")); const fix = OLD.AVS.createCorrectionDraft(s, "2026-12-02T00:00:00Z"); if (fix) s = plain(OLD.AVS.finalizeSnapshot(OLD.AVS.upsertDraft(s, fix), fix.id, "2026-12-02T00:00:00Z")); return { n, k, s }; });
+  const snaps = history.flatMap((h) => h.s.map((x) => ({ ...h, x })));
+  check(`舊定稿/${names.length} 個病例的定稿與被取代版本,HTML 與純文字重印逐字不變`, () => { const bad = snaps.filter(({ x, k }) => { const a = reprint(OLD, x, k), b = reprint(NEW, x, k); return !a[0] || !a[1] || a[0] !== b[0] || a[1] !== b[1]; }); return snaps.length >= names.length * 2 && !bad.length || `${snaps.length} 份,不同 ${bad.length}:${bad.map((b) => b.n).slice(0, 4)}`; });
+  check("舊定稿/重印、打開結帳都不改 snapshot,也不補新記號", () => { const was = JSON.stringify(history.map((h) => h.s)); for (const { x, k } of snaps) { reprint(NEW, x, k); NEW.box.renderAvsSafetyReview(k, noteOf(k)); if (x.status === "finalized") NEW.AVS.createCorrectionDraft([x]); } return JSON.stringify(history.map((h) => h.s)) === was && !was.includes("herbCautionStandalone"); });
+  check("舊定稿/沒有用藥列的舊定稿,重印仍不印注意事項;從它建的更正版定稿後才印", () => { const h = history.find((x) => x.n === "什麼都沒有"), last = h.s.find((x) => x.status === "finalized"), fix = NEW.AVS.createCorrectionDraft(h.s, "2026-12-23T00:00:00Z"), after = NEW.AVS.finalizeSnapshot(NEW.AVS.upsertDraft(h.s, fix), fix.id, "2026-12-23T00:00:00Z"), v3 = after.find((x) => x.id === fix.id), same = after.find((x) => x.id === last.id); return !/飯後半小時/.test(NEW.AVS.renderPatientHtml(last, {})) && /飯後半小時/.test(NEW.AVS.renderPatientHtml(v3, {})) && NEW.AVS.renderPatientHtml(same, {}) === OLD.AVS.renderPatientHtml(last, {}); });
+  check("舊定稿/歷史檢查器仍認得(append-only、不變量)", () => history.every((h) => { const before = { ...noteOf(h.k), avsSnapshots: h.s }, r = NEW.AVS.avsHistoryExtends(before, plain(before)), inv = NEW.AVS.checkAvsInvariants([{ ...h.k, soapNotes: [before] }]); return JSON.stringify(r) === JSON.stringify(OLD.AVS.avsHistoryExtends(before, plain(before))) && JSON.stringify(inv) === JSON.stringify(OLD.AVS.checkAvsInvariants([{ ...h.k, soapNotes: [before] }])); }));
+  // 內容不變,但「能不能印」的檢查變嚴、也修了誤擋:把兩個方向都釘住,不藏起來
+  const base = snaps.find((x) => x.n === "什麼都沒有" && x.x.status === "finalized"), withText = (t) => ({ ...plain(base.x), clinicianAddedAdvice: [{ category: "special", text_zh: t }] });
+  const gate = (S, t, k) => !!S.box.avsRenderChecked(withText(t), { ...base.k, ...k }, noteOf(base.k));
+  check("舊定稿/檢查變嚴的已知差異:舊定稿文字裡夾了顯示代號或 ear. 代碼 → 以前會印,現在擋下", () => [["請 ZZQ 按時回診", { displayCode: "ZZQ" }], ["按 ear.shen_men", {}]].every(([t, k]) => gate(OLD, t, k) && !gate(NEW, t, k)));
+  check("舊定稿/檢查修正的已知差異:代號是 LI 這種短代號 → 以前每份都擋,現在會印", () => !gate(OLD, "多喝水", { patientCode: "LI" }) && gate(NEW, "多喝水", { patientCode: "LI" }));
+
+  // ---- 5. 退回時的相容
+  const fresh = names.map((n) => { const k = plain(CASES[n]), d = NEW.box.buildAvsDraftFor(k, noteOf(k)); return { n, k, s: plain(NEW.AVS.finalizeSnapshot([d], d.id, "2026-12-23T00:00:00Z")) }; });
+  check("退回/落地前的程式讀得到新定稿,不變量通過", () => fresh.every((h) => JSON.stringify(OLD.AVS.checkAvsInvariants([{ ...h.k, soapNotes: [{ ...noteOf(h.k), avsSnapshots: h.s }] }])) === JSON.stringify(OLD.AVS.checkAvsInvariants([{ ...h.k, soapNotes: [{ ...noteOf(h.k), avsSnapshots: [] }] }]))));
+  const differs = fresh.filter((h) => OLD.AVS.renderPatientHtml(h.s[0], {}) !== NEW.AVS.renderPatientHtml(h.s[0], {})).map((h) => h.n);
+  check("退回/新定稿用舊程式重印,只有「單獨印的注意事項」會少掉", () => JSON.stringify(differs) === JSON.stringify(["名稱解析不到"]) || differs.join());
+
+  const bad = out.filter((o) => !o.ok);
+  for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"} ${o.id}${o.ok ? "" : " — " + o.note}`);
+  if (verbose) console.log("\n結帳畫面\n" + screen.join("\n"));
+  if (out.length < 55 || new Set(out.map((o) => o.id)).size !== out.length) die(`條數不對(${out.length})`);
+  console.log(`\n${bad.length ? "FAIL" : "PASS"} c8-rc-integration:${out.length - bad.length}/${out.length}(舊定稿 ${snaps.length} 份)`);
+  process.exit(bad.length ? 1 : 0);
+})().catch((e) => die(e.stack));

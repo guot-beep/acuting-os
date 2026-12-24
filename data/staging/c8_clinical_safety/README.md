@@ -21,6 +21,29 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 
 這支測試**沒有接進 CI**:接了 main 會立刻變紅。修正落地的同一個 commit 再接。
 
+## 整合候選版(RC,2026-12-23)
+
+分支 `claude/c8-rev2-rc-20261223`,從 main `fb32753b` 開出,**三份 patch 已實際套用**,一份一個 commit。沒有併 main、沒有部署。
+
+| commit | 內容 | 原始 commit(審核分支) |
+|---|---|---|
+| `46a29fa2` | `js/avs.js` = main + `avs_c8_rev2.patch` | `2d9c69d6` → `83de3590` |
+| `d4254850` | `app.js` = main + `checkout_c8_rev2_ui.patch` | `2d9c69d6` → `83de3590`(`c6ce6195` 只改行號) |
+| `a9ee79a0` | `js/preshift.js` = main + `preshift_c8_rev2.patch` | `c6ce6195` |
+| `4f3e4c55` | `scripts/generate-avs.js`:命令列改走網站同一條路 | 新增,SOL RC 第 8 點 |
+
+```
+node scripts/test-c8-rc-integration.js      # 68/68:命令列=網站、SOL 裁定、紙本說法、舊定稿重印、退回相容
+node scripts/test-c8-rev2-safety.js --tree  # 233/233,量工作樹裡真的檔案
+```
+
+- **CI 有一步是紅的,而且是預期的**:`test-avs-checkout.js` 168/169,紅的那條是「no longer on chemo」,SOL Q2 已改語意、契約有登記。
+  那支是既有的 CI 閘門,任務單寫明不得修改,所以改法只放在 `ci_contract_rc.patch`(舊寫法留著、登記過的改驗新語意、並把 68 條接進 CI),**等核准才套**。
+- **舊定稿重印**:內容逐字不變。但「能不能印」的檢查變了:舊定稿文字裡如果夾了顯示代號或 `ear.` 這類代碼,以前會印,現在會擋;代號是 `LI` 這種短代號的,以前每份都擋,現在會印。
+- **命令列產生器 v1 → v2**:27 個虛構病例,v1 沒有一個跟網站相同(腫瘤段照印、狀態不明的藥照印、劑量沒填印「依醫囑」、SOAP 開的方不印、追蹤題目照印);v2 27/27 逐字相同。「近況小結」不再自成一段,改列在「居家照護計畫」。
+- **退回**:照順序 revert 四個程式 commit 就回到 main 的檔案。唯一差別:RC 上線期間定稿、而且沒有用藥列的那幾份,退回後重印會少掉單獨印的注意事項(資料不會壞)。
+- 原 181 條量工作樹是 163/181:6 條在契約裡,另 12 條屬於 R4 衛教契約(`contract_c8_on_c7.patch`),不在這次範圍。
+
 ## Rev 2(SOL 2026-12-23 裁定後)
 
 SOL 審的是 `3ef84809`,裁定 APPROVED FOR STAGING REVISION ONLY。Rev 2 取代 `avs_c8_on_c7.patch`(留著供比對,原 181 條與 baseline 一字未改)。
@@ -189,7 +212,8 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 | Ting | 沒有用藥列時,勾選的「中藥注意事項」不會印給病人 | **已裁定 A:照樣印,只適用新的定稿**(2026-12-23);Rev 2 已含 |
 | Ting | 「要確認」的抗凝血寫法(例如 not taking warfarin as prescribed),病人紙本那段要不要預設勾選 | **已裁定:維持預設勾選**,醫師可取消(2026-12-23);Rev 2 已是這樣 |
 | Ting | 診前單改用同一份藥名對照 | **已裁定:准**(2026-12-23);`preshift_c8_rev2.patch` |
-| Ting | 命令列產生器要不要照「預設不勾」 | **待裁**;沒改 |
+| SOL | 命令列產生器跟網站用同一套判讀 | **已裁定:修**(2026-12-23 RC 第 8 點);RC 已含 |
+| SOL | `ci_contract_rc.patch`(改既有 CI 測試的一條預期,並接上 68 條) | **待裁** |
 | Ting | 病人只有西藥時,「請依本次提供的方式使用中藥或營養品」仍預設勾選,要不要改 | **待裁**;沒改 |
 
 ## 剩餘風險
