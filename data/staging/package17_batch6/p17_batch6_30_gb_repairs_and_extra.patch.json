@@ -3,7 +3,7 @@
   "package_id": "package17_batch6",
   "batch": "batch6_gb27_corrupted_cautions_and_extra3_30",
   "branch": "antigravity/p17-acupoints-batch6-20261221",
-  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "base_main_sha": "fa8b3248",
   "scope": "Repair ALL 27 remaining non-thoracic Gallbladder acupoints carrying corrupted chest/back viscera boilerplate cautions (GB4-18, GB29, GB31-33, GB35-38, GB40-43) + enrich/repair 3 high-priority lower-limb Extra Points (ex.le3 Baichongwo pinyin fix + anatomy, ex.le8 medial malleolus wrong-nerve fix + anatomy, ex.le10 Bafeng anatomy + diabetic-foot safety). Strictly disjoint from B1-B5 (145 points).",
   "items": [
     {
@@ -721,9 +721,9 @@
       "op": "correct",
       "record_id": "GB9",
       "field": "cautions",
-      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。",
-      "value": "位於耳後上方頭皮血管吻合區（耳後動靜脈與枕小神經分支），僅沿皮下平刺並於拔針後按壓止血；嬰幼兒囟門／顱縫未閉及開顱術後缺損區禁針。",
-      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB9 (顳部) with verified region-specific anatomical cautions.",
+      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\nGB 經絡講義（PDF 第 2 頁）寫有人說不灸，原文「Some say No Moxibustion」；本卡艾灸欄寫有施灸步驟，兩者不一致。",
+      "value": "位於耳後上方頭皮血管吻合區（耳後動靜脈與枕小神經分支），僅沿皮下平刺並於拔針後按壓止血；嬰幼兒囟門／顱縫未閉及開顱術後缺損區禁針。\nGB 經絡講義（PDF 第 2 頁）寫有人說不灸，原文「Some say No Moxibustion」；本卡艾灸欄寫有施灸步驟，兩者不一致。",
+      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB9 (顳部) with verified region-specific anatomical cautions. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -786,11 +786,12 @@
     },
     {
       "item_id": "package17.batch6.GB9.cautions_zh",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB9",
       "field": "cautions_zh",
       "value": [
         "率谷（GB8）後 0.5 寸顳後部，沿皮下平刺 0.5–0.8 寸。",
+        "GB 經絡講義（PDF 第 2 頁）寫有人說不灸，原文「Some say No Moxibustion」；本卡艾灸欄寫有施灸步驟，兩者不一致。",
         "位於耳後上方頭皮血管吻合區（耳後動靜脈與枕小神經分支），僅沿皮下平刺並於拔針後按壓止血；嬰幼兒囟門／顱縫未閉及開顱術後缺損區禁針。"
       ],
       "sources": [
@@ -817,7 +818,11 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-4 to GB-18) — Needling Depth & Cranial Cautions"
         }
-      ]
+      ],
+      "expect": [
+        "GB 經絡講義（PDF 第 2 頁）寫有人說不灸，原文「Some say No Moxibustion」；本卡艾灸欄寫有施灸步驟，兩者不一致。"
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch6.GB9.cautions_en",
@@ -825,13 +830,15 @@
       "record_id": "GB9",
       "field": "cautions_en",
       "expect": [
-        "0.5 cun posterior to GB8; subcutaneous 0.5-0.8 cun."
+        "0.5 cun posterior to GB8; subcutaneous 0.5-0.8 cun.",
+        "GB channel handout (PDF p. 2): \"Some say No Moxibustion\"; this card's moxibustion section gives steps, so the two disagree."
       ],
       "value": [
         "0.5 cun posterior to GB8; subcutaneous 0.5-0.8 cun.",
-        "Overlies posterior auricular arterial anastomoses and lesser occipital nerve branches; use subcutaneous transverse needling with post-withdrawal compression, and never needle over cranial burr holes/craniotomy defects."
+        "GB channel handout (PDF p. 2): \"Some say No Moxibustion\"; this card's moxibustion section gives steps, so the two disagree.",
+        "Overlies posterior auricular arterial anastomoses and lesser occipital nerve branches; use subcutaneous transverse needling with post-withdrawal compression, and never needle over cranial burr holes/craniotomy defects or an infant's open fontanelle or sutures."
       ],
-      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB9 while preserving existing location/depth text.",
+      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB9 while preserving existing location/depth text. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -1573,9 +1580,9 @@
       "op": "correct",
       "record_id": "GB15",
       "field": "cautions",
-      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。",
-      "value": "位於眶上動靜脈與眶上神經終末分支路徑上，皮薄貼額骨；限皮下淺平刺 0.3–0.5 寸，避開局部皮膚病灶與開顱疤痕，拔針按壓止血。",
-      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB15 (前頭) with verified region-specific anatomical cautions.",
+      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\n課本 AP Point Book（PDF 第 276 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "value": "位於眶上動靜脈與眶上神經終末分支路徑上，皮薄貼額骨；限皮下淺平刺 0.3–0.5 寸，避開局部皮膚病灶與開顱疤痕，拔針按壓止血。\n課本 AP Point Book（PDF 第 276 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB15 (前頭) with verified region-specific anatomical cautions. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -1638,11 +1645,12 @@
     },
     {
       "item_id": "package17.batch6.GB15.cautions_zh",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB15",
       "field": "cautions_zh",
       "value": [
         "前髮際內 0.5 寸（瞳孔直上），沿皮下平刺 0.3–0.5 寸。",
+        "課本 AP Point Book（PDF 第 276 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。",
         "位於眶上動靜脈與眶上神經終末分支路徑上，皮薄貼額骨；限皮下淺平刺 0.3–0.5 寸，避開局部皮膚病灶與開顱疤痕，拔針按壓止血。"
       ],
       "sources": [
@@ -1669,7 +1677,11 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-4 to GB-18) — Needling Depth & Cranial Cautions"
         }
-      ]
+      ],
+      "expect": [
+        "課本 AP Point Book（PDF 第 276 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch6.GB15.cautions_en",
@@ -1677,13 +1689,15 @@
       "record_id": "GB15",
       "field": "cautions_en",
       "expect": [
-        "0.5 cun within anterior hairline; subcutaneous 0.3-0.5 cun."
+        "0.5 cun within anterior hairline; subcutaneous 0.3-0.5 cun.",
+        "AP Point Book (course text, PDF p. 276): \"traditionally not recommended to moxa\"; GB channel handout (PDF p. 2): \"Moxibustion Applicable\"."
       ],
       "value": [
         "0.5 cun within anterior hairline; subcutaneous 0.3-0.5 cun.",
-        "Overlies terminal branches of supraorbital vessels and nerve over thin frontal scalp; restrict to shallow subcutaneous transverse needling 0.3-0.5 cun with post-withdrawal compression."
+        "AP Point Book (course text, PDF p. 276): \"traditionally not recommended to moxa\"; GB channel handout (PDF p. 2): \"Moxibustion Applicable\".",
+        "Overlies terminal branches of supraorbital vessels and nerve over thin frontal scalp; restrict to shallow subcutaneous transverse needling 0.3-0.5 cun, avoid local skin lesions and craniotomy scars, and compress after withdrawal."
       ],
-      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB15 while preserving existing location/depth text.",
+      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB15 while preserving existing location/depth text. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -2141,9 +2155,9 @@
       "op": "correct",
       "record_id": "GB29",
       "field": "cautions",
-      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。",
-      "value": "深部鄰近旋股外側動脈分支、臀上神經及髖關節囊；避免過度向深部內上方刺入髖關節腔（人工全髖關節置換術 THA 患側須嚴守無菌且禁深刺關節囊！）。",
-      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB29 (髖部) with verified region-specific anatomical cautions.",
+      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\n課本 AP Point Book（PDF 第 286 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "value": "深部鄰近旋股外側動脈分支、臀上神經及髖關節囊；避免過度向深部內上方刺入髖關節腔（人工全髖關節置換術 THA 患側須嚴守無菌且禁深刺關節囊！）。\n課本 AP Point Book（PDF 第 286 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB29 (髖部) with verified region-specific anatomical cautions. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -2206,11 +2220,12 @@
     },
     {
       "item_id": "package17.batch6.GB29.cautions_zh",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB29",
       "field": "cautions_zh",
       "value": [
         "髂前上棘與股骨大轉子連線中點，直刺 1.0–1.5 寸。",
+        "課本 AP Point Book（PDF 第 286 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
         "深部鄰近旋股外側動脈分支、臀上神經及髖關節囊；避免過度向深部內上方刺入髖關節腔（人工全髖關節置換術 THA 患側須嚴守無菌且禁深刺關節囊！）。"
       ],
       "sources": [
@@ -2237,7 +2252,11 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-29 to GB-43) — Lower Extremity Cautions"
         }
-      ]
+      ],
+      "expect": [
+        "課本 AP Point Book（PDF 第 286 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch6.GB29.cautions_en",
@@ -2245,13 +2264,15 @@
       "record_id": "GB29",
       "field": "cautions_en",
       "expect": [
-        "Midpoint between ASIS and greater trochanter; perpendicular 1.0-1.5 cun."
+        "Midpoint between ASIS and greater trochanter; perpendicular 1.0-1.5 cun.",
+        "AP Point Book (course text, PDF p. 286): \"traditionally not recommended to moxa\"; GB channel handout (PDF p. 5): \"Moxibustion Applicable\"."
       ],
       "value": [
         "Midpoint between ASIS and greater trochanter; perpendicular 1.0-1.5 cun.",
+        "AP Point Book (course text, PDF p. 286): \"traditionally not recommended to moxa\"; GB channel handout (PDF p. 5): \"Moxibustion Applicable\".",
         "Overlies lateral femoral circumflex vessels, superior gluteal nerve, and hip joint capsule; avoid deep superomedial entry into the hip joint cavity (strict asepsis and no deep capsular needling over a prosthetic hip / THA!)."
       ],
-      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB29 while preserving existing location/depth text.",
+      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB29 while preserving existing location/depth text. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -2567,9 +2588,9 @@
       "op": "correct",
       "record_id": "GB33",
       "field": "cautions",
-      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。",
-      "value": "緊鄰「膝關節囊外側」與膝上外側動靜脈、髂脛束滑囊；嚴禁向關節腔深刺以防化膿性關節炎，人工膝關節置換術（TKA）或急性紅腫熱積液患膝禁深刺入腔！",
-      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB33 (膝部) with verified region-specific anatomical cautions.",
+      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\n課本 AP Point Book（PDF 第 289 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "value": "緊鄰「膝關節囊外側」與膝上外側動靜脈、髂脛束滑囊；嚴禁向關節腔深刺以防化膿性關節炎，人工膝關節置換術（TKA）或急性紅腫熱積液患膝禁深刺入腔！\n課本 AP Point Book（PDF 第 289 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB33 (膝部) with verified region-specific anatomical cautions. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -2632,11 +2653,12 @@
     },
     {
       "item_id": "package17.batch6.GB33.cautions_zh",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB33",
       "field": "cautions_zh",
       "value": [
         "股骨外上髁上方凹陷，直刺 0.8–1.0 寸。",
+        "課本 AP Point Book（PDF 第 289 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
         "緊鄰「膝關節囊外側」與膝上外側動靜脈、髂脛束滑囊；嚴禁向關節腔深刺以防化膿性關節炎，人工膝關節置換術（TKA）或急性紅腫熱積液患膝禁深刺入腔！"
       ],
       "sources": [
@@ -2663,7 +2685,11 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-29 to GB-43) — Lower Extremity Cautions"
         }
-      ]
+      ],
+      "expect": [
+        "課本 AP Point Book（PDF 第 289 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch6.GB33.cautions_en",
@@ -2671,13 +2697,15 @@
       "record_id": "GB33",
       "field": "cautions_en",
       "expect": [
-        "Depression superior to lateral femoral epicondyle; perpendicular 0.8-1.0 cun."
+        "Depression superior to lateral femoral epicondyle; perpendicular 0.8-1.0 cun.",
+        "AP Point Book (course text, PDF p. 289): \"classically not recommended to moxa\"; GB channel handout (PDF p. 5): \"Moxibustion Applicable\"."
       ],
       "value": [
         "Depression superior to lateral femoral epicondyle; perpendicular 0.8-1.0 cun.",
+        "AP Point Book (course text, PDF p. 289): \"classically not recommended to moxa\"; GB channel handout (PDF p. 5): \"Moxibustion Applicable\".",
         "Adjacent to lateral knee joint capsule, superior lateral genicular vessels, and ITB bursa; avoid deep intra-articular needling to prevent septic arthritis — strictly avoid joint entry in prosthetic knees (TKA) or acute hot effusions."
       ],
-      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB33 while preserving existing location/depth text.",
+      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB33 while preserving existing location/depth text. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -3561,9 +3589,9 @@
       "op": "correct",
       "record_id": "GB42",
       "field": "cautions",
-      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。",
-      "value": "足背組織極薄，鄰近跖背動靜脈、趾背神經與伸趾肌腱；僅淺刺 0.3–0.5 寸避開肌腱與血管，糖尿病足或嚴重下肢缺血（PAD）者高度慎用，拔針按壓防足背瘀青。",
-      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB42 (足背) with verified region-specific anatomical cautions.",
+      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\n課本 AP Point Book（PDF 第 297 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "value": "足背組織極薄，鄰近跖背動靜脈、趾背神經與伸趾肌腱；僅淺刺 0.3–0.5 寸避開肌腱與血管，糖尿病足或嚴重下肢缺血（PAD）者高度慎用，拔針按壓防足背瘀青。\n課本 AP Point Book（PDF 第 297 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB42 (足背) with verified region-specific anatomical cautions. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -3626,11 +3654,12 @@
     },
     {
       "item_id": "package17.batch6.GB42.cautions_zh",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB42",
       "field": "cautions_zh",
       "value": [
         "足背第 4、5 跖骨間（第 4 跖趾關節後方），直刺 0.3–0.5 寸。",
+        "課本 AP Point Book（PDF 第 297 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。",
         "足背組織極薄，鄰近跖背動靜脈、趾背神經與伸趾肌腱；僅淺刺 0.3–0.5 寸避開肌腱與血管，糖尿病足或嚴重下肢缺血（PAD）者高度慎用，拔針按壓防足背瘀青。"
       ],
       "sources": [
@@ -3657,7 +3686,11 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-29 to GB-43) — Lower Extremity Cautions"
         }
-      ]
+      ],
+      "expect": [
+        "課本 AP Point Book（PDF 第 297 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
     },
     {
       "item_id": "package17.batch6.GB42.cautions_en",
@@ -3665,13 +3698,15 @@
       "record_id": "GB42",
       "field": "cautions_en",
       "expect": [
-        "Between 4th & 5th metatarsals; perpendicular 0.3-0.5 cun."
+        "Between 4th & 5th metatarsals; perpendicular 0.3-0.5 cun.",
+        "AP Point Book (course text, PDF p. 297): \"traditionally not recommended to moxa\"; GB channel handout (PDF p. 7): \"Moxibustion Applicable\"."
       ],
       "value": [
         "Between 4th & 5th metatarsals; perpendicular 0.3-0.5 cun.",
-        "Very thin dorsal foot skin overlying dorsal metatarsal vessels, digital nerves, and extensor tendons; restrict to shallow insertion 0.3-0.5 cun avoiding tendons and vessels, with extreme caution in diabetic foot or PAD."
+        "AP Point Book (course text, PDF p. 297): \"traditionally not recommended to moxa\"; GB channel handout (PDF p. 7): \"Moxibustion Applicable\".",
+        "Very thin dorsal foot skin overlying dorsal metatarsal vessels, digital nerves, and extensor tendons; restrict to shallow insertion 0.3-0.5 cun avoiding tendons and vessels, with extreme caution in diabetic foot or PAD; compress after withdrawal to prevent bruising."
       ],
-      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB42 while preserving existing location/depth text.",
+      "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB42 while preserving existing location/depth text. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "sources": [
         {
           "type": "who",
@@ -4048,7 +4083,7 @@
       "op": "fill",
       "record_id": "ex.le8",
       "field": "anatomyEn",
-      "value": "Located directly over the prominence of the medial malleolus where extremely thin skin overlies tibial periosteum; anteriorly adjacent to the great saphenous vein and saphenous nerve, and posteriorly adjacent to the posterior tibial artery and tibial nerve (NOT the lateral common peroneal nerve).",
+      "value": "Located directly over the prominence of the medial malleolus where extremely thin skin overlies tibial periosteum; anteriorly adjacent to the great saphenous vein and saphenous nerve, and posteriorly adjacent to the posterior tibial artery and tibial nerve.",
       "sources": [
         {
           "type": "who",
@@ -4118,7 +4153,7 @@
         "Mind common peroneal nerve."
       ],
       "value": [
-        "Skin directly over the medial malleolus is paper-thin against tibial periosteum (traditionally moxaed or superficially pricked; never needle deeply perpendicular into bone/periosteum). Avoid the anterior great saphenous vein/saphenous nerve and posterior tibial vessels/nerve (replaces anatomically erroneous legacy reference to the lateral common peroneal nerve). In diabetic neuropathy or PAD, exercise extreme burn precautions with moxibustion to prevent non-healing ulcers."
+        "Skin directly over the medial malleolus is paper-thin against tibial periosteum (traditionally moxaed or superficially pricked; never needle deeply perpendicular into bone/periosteum). Avoid the anterior great saphenous vein/saphenous nerve and posterior tibial vessels/nerve. In diabetic neuropathy or PAD, exercise extreme burn precautions with moxibustion to prevent non-healing ulcers."
       ],
       "reason": "Bilingual English correction replacing erroneous \"common peroneal nerve\" caution on medial malleolus with verified medial malleolar anatomy and diabetic-foot moxa safety.",
       "sources": [
@@ -4283,6 +4318,78 @@
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Extra Points Lower Extremity (EX-LE3 Baichongwo, EX-LE8 Neihuaijian, EX-LE10 Bafeng)"
         }
       ]
+    },
+    {
+      "item_id": "package17.batch6.ex_le8.needling",
+      "op": "correct",
+      "record_id": "ex.le8",
+      "field": "needling",
+      "expect": "直刺 0.5-1.0 寸，可灸。",
+      "value": "灸 3–5 壯，或以三稜針淺點刺出血；內踝尖皮薄近骨膜，避免垂直深刺。",
+      "reason": "Align needling field with canonical techniqueNotes (moxibustion 3-5 cones or superficial prick to bleed) and medial malleolar periosteal safety caution.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) & NCBAHM 2026 ACPL Appendix A — nomenclature & surface anatomical location ONLY"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Extra Point Neurovascular, Bloodletting, Moxibustion & Diabetic Foot Safety"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132."
+        },
+        {
+          "type": "textbook",
+          "id": "Deadman-2e",
+          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Extra Points Lower Extremity (EX-LE3 Baichongwo, EX-LE8 Neihuaijian, EX-LE10 Bafeng)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch6.ex_le8.needlingEn",
+      "op": "correct",
+      "record_id": "ex.le8",
+      "field": "needlingEn",
+      "expect": "Perpendicular insertion 0.5-1.0 cun; moxibustion applicable.",
+      "value": "Moxibustion 3–5 cones, or superficial prick to bleed; avoid deep perpendicular needling over the thin skin and tibial periosteum of the medial malleolus.",
+      "reason": "Bilingual EN companion aligning needlingEn with canonical techniqueNotes and medial malleolar periosteal safety caution.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) & NCBAHM 2026 ACPL Appendix A — nomenclature & surface anatomical location ONLY"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Extra Point Neurovascular, Bloodletting, Moxibustion & Diabetic Foot Safety"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
+          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132."
+        },
+        {
+          "type": "textbook",
+          "id": "Deadman-2e",
+          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Extra Points Lower Extremity (EX-LE3 Baichongwo, EX-LE8 Neihuaijian, EX-LE10 Bafeng)"
+        }
+      ]
     }
-  ]
+  ],
+  "created_at": "2026-12-21",
+  "lifted_by": "claude",
+  "lifted_at": "2026-12-23",
+  "lift_note": "從 Antigravity 分支轉成可審的版本;內容未核准。對齊 12/23 上線的灸法說明"
 }
