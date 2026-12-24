@@ -55,6 +55,10 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-23 Claude｜C9 治理
+
+- P21–P23、夜間 Track A–F 派工已補登,P20、P12 中文、R4 的退件清單在 [`ANTIGRAVITY_HANDOFF.md`](ANTIGRAVITY_HANDOFF.md)「C9 退件」。C8 由另一個 Claude 視窗負責,本次沒動。
+
 ## 2026-12-23 Codex｜C5 整線
 
 - `codex/c5-ui-verification` 承接 C0–C4 與 learning-hub 1f61ca03，基準 cc267d8e，產品 197ee7e6。只審整合差異。舊入口說明由本段取代。學習中心直接預覽 `#ws/study`，正式導覽保留 `#ws/learn`，病症單卡 `?preview=condition#ws/condition`。未合入 main 或部署。
