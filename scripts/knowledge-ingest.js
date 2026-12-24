@@ -335,8 +335,10 @@ function templateSentences(patch) {
   return seen;
 }
 /* 穴位檔的中文側沒有 _zh 後綴(361.json:contraindications ↔ contraindications_en;經外奇穴:cautions ↔ cautionsEn)。
+ * 考點兩欄(exam_importance、exam_pearl)全庫中文側都沒有後綴。新增記錄與補欄位都走 siblingKey,不能只用 siblingOf。
  * 2026-12-21 契約:不另開 contraindications_zh(同一個欄位長兩種形狀),改由這張表認得既有的配對。 */
-const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "cautions", needlingEn: "needling", locationEn: "location" };
+const BARE_ZH_SIDE = { contraindications_en: "contraindications", cautionsEn: "cautions", needlingEn: "needling", locationEn: "location",
+  exam_importance_en: "exam_importance", exam_pearl_en: "exam_pearl" };
 /** 英文欄的中文側:先看 _zh;記錄沒有 _zh 而有不帶後綴的中文欄時,用那一欄。 */
 const siblingKey = (field, rec, pend = {}) => {
   const normal = siblingOf(field), bare = BARE_ZH_SIDE[field];
@@ -451,7 +453,7 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
         if (clash) { reasons.push(`possible_duplicate: "${clash}" 已是 ${other.id} 的名稱/別名`); break; }
       }
       for (const k of Object.keys(rec)) {
-        for (const p of bilingualProblems(k, rec[k], rec[siblingOf(k)])) reasons.push(p);
+        for (const p of bilingualProblems(k, rec[k], rec[siblingKey(k, rec)])) reasons.push(p);
       }
       for (const k of Object.keys(rec)) if (!isEmpty(rec[k])) checkShape(store, collection, k, rec[k], reasons);
       const refsOnly = { ...rec };
