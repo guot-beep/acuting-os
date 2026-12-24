@@ -6,6 +6,10 @@
 - **順手修**:病例時間軸的診次(#7、#8)是白字印在淺藍底上,看不見;補上字色。掃過 88 個按鈕樣式名,沒有其他同類。
 - **會到期的閘門**:6 份西藥標籤 2026-12-15/16 取得、週期 90 天;沒重查也沒排進佇列的話,2027-03-16 起 2 份(oxycodone、insulin glargine)、03-17 起 6 份(加 valsartan、simvastatin、fluoxetine、diclofenac)會讓 `validate-source-freshness` 變紅,到期前 14 天會先提醒;ICD FY2027 到 2027-09-30。
 - 資料、病例、庫存 0 筆變動。
+# 2026-12-24 — 補充劑分類增加三類:酵素、荷爾蒙與前驅物、順勢製劑(Claude;Ting「新增這三類」)
+
+- `data/config/supplement_category_vocabulary.json` 8 → 11 類。現有 36 張補充劑卡 0 筆變動。
+- 用途是讓 P20 的消化酵素、DHEA、兩張順勢製劑有類可歸;這 4 張仍要 SOL 與臨床安全核准才落庫,P20 其他引用退件不變。
 
 ## 2026-12-24 — ASRM 黃體功能不足網址換成打得開的那個(Claude;Ting「也換掉，直接上線」)
 
