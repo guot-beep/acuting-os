@@ -123,15 +123,25 @@
       if (!doc || error) return unavailable;
       const {orphans, mismatched, invalidItems} = api.audit(doc, cases());
       if (!orphans.length && !mismatched.length && !invalidItems.length) return "";
+      // 病例 id 沒有爭議(兩邊相同,或只是那一診不見了)才給名稱與按鈕;病例不符的不猜是哪一位。
+      const openBtn = r => {
+        const id = r.actual ? (r.stored.caseId === r.actual.caseId ? r.actual.caseId : "") : r.caseId;
+        const c = id && cases().find(x => x && x.id === id);
+        if (!c) return "";
+        const S = window.AcuTingCaseSearch;
+        const name = (S && S.caseLabelText ? S.caseLabelText(c) : "") || c.displayCode || c.patientCode || id;
+        return ` · <button type="button" class="lq-open-case" data-lq-case="${attr(id)}">${esc(name)}</button>`;
+      };
+      const total = orphans.length + mismatched.length + invalidItems.length;
       const group = (title, items, describe) => items.length ? `<h4>${title} · ${items.length}</h4>
-        <ul>${items.map(item => `<li><code>${esc(item.soapId)}</code> · ${esc(describe(item))}</li>`).join("")}</ul>` : "";
+        <ul>${items.map(item => `<li><code>${esc(item.soapId)}</code> · ${esc(describe(item))}${openBtn(item)}</li>`).join("")}</ul>` : "";
       const mismatch = r => [
         r.stored.caseId !== r.actual.caseId && tr("病例不符","Case mismatch"),
         r.stored.visitDate !== r.actual.visitDate && tr("學習層 ","Learning ") + r.stored.visitDate + " / SOAP " + r.actual.visitDate
       ].filter(Boolean).join(" · ");
-      return `<details class="lq-audit"><summary>${tr("學習項目需核對 · Review learning links","Review learning links")}</summary>
-        <p>${tr("原項目仍保留。請在原交接檔核對就診識別碼和日期。此處僅列出差異，不會重新配對或刪除。",
-          "Check visit IDs and dates in the original handoff. No items have been reassigned or deleted.")}</p>
+      return `<details class="lq-audit"><summary>${tr("學習筆記對不上病歷 · Review learning links","Review learning links")} · ${total}</summary>
+        <p>${tr("這些筆記都還在，只是目前不會顯示在病例裡。多半是就診日期改過，或那一診被刪掉；日期改回一致就會再出現。這裡只列出，不會改動或刪除。",
+          "These notes are kept but hidden from the case, usually because the visit date changed or the visit was removed. They reappear once the dates match. Nothing here is changed or deleted.")}</p>
         ${group(tr("找不到唯一就診 · Missing or duplicate visit","Missing or duplicate visit"), orphans, r => r.visitDate + " · " + r.items + tr(" 項"," item(s)"))}
         ${group(tr("病例或日期不符 · Case or date mismatch","Case or date mismatch"), mismatched, mismatch)}
         ${group(tr("項目格式需核對 · Invalid item","Invalid item"), invalidItems, r => r.id || tr("缺少項目編號","Missing item ID"))}
