@@ -11991,13 +11991,13 @@ function renderCaseTimeline(notes) {
   const nodes = chrono.map((note) => {
     const v = OUTCOME_VERDICTS[note.outcomeVerdict];
     const tone = v ? v.tone : "none";
-    const label = note.visitNumber ? `#${note.visitNumber}` : (note.visitDate || "").slice(5);
+    const label = note.visitNumber ? `#${note.visitNumber}` : AcuTingCaseSearch.shortDate(note.visitDate, "-");
     const snippet = (note.outcomes || note.assessment || "").slice(0, 22);
     return `
       <button type="button" class="case-timeline-node" data-jump-soap="${escapeAttribute(note.id)}" title="${escapeAttribute([note.visitDate, v ? v.zh : ""].filter(Boolean).join(" · "))}">
         <span class="ctl-dot verdict-dot-${tone}"></span>
         <span class="ctl-label">${escapeHtml(label)}</span>
-        <small class="ctl-date">${escapeHtml((note.visitDate || "").slice(5))}</small>
+        <small class="ctl-date">${escapeHtml(AcuTingCaseSearch.shortDate(note.visitDate, "-"))}</small>
         ${snippet ? `<small class="ctl-snip">${escapeHtml(snippet)}</small>` : ""}
       </button>`;
   }).join("");
