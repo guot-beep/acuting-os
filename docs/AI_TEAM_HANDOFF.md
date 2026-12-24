@@ -50,6 +50,13 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-23 Codex｜P09 語言與診前控制項
+
+- `codex/p09-display-followup` 基於 ca5e18fc，cd69255d 改 js/ 的 knowledge、learning-queue-ui、preshift-ui、outreach-ui、monthly-journal-ui、herb-inventory-ui 與兩支語言腳本。8365b4c9 同步 main fb32753b，保留兩邊日誌與中醫病名紅旗來源。與 Claude 學習入口 82cb3d09 預演只有日誌衝突，整線時需保留其導覽裁定。
+- CLI `run-code --filename=../scripts/validate-language-render.js` 17 → 29 項通過（診前控制項擴寫前），涵蓋有資料的學習問題、草稿、藥卡標題、四組無法載入提示。新增至 33 項的最後一版、自動返回腳本重跑被自動核准服務額度擋住。另用 Node vm 與合成班表實跑 EN → 雙語 → EN，檢查摘要入口、交接警語、轉義、日期及標籤；實機、真實登入、匯出選項切換尚未驗證。保留獨立臨床語言、輸入文字與後端錯誤，部分動態提示待查。Public EN 計數規則未動。
+- `node scripts/report-render-translation-gaps.js` 從 608 → 881 筆候選，補掃穴位、英欄混語等。只輸出 record_id、field、locale，非確認缺譯。functions 359、part_used 243、locationEn 175，交 Antigravity 複查。無正式資料差異。
+- `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/p09-display-followup` 24 檔 HARD 0 SOFT 10。C5 同組 16 支與 node scripts/test-{tdis-red-flag-render,point-danger-render,withheld-depth,herb-inventory-ui,drug-interaction-render,avs-checkout,herb-inventory-guards}.js、validate-{herb-inventory,red-flag-shapes}.js 均 exit 0。下一步 P11 只用 schoolExamScope。
+
 ## 2026-12-23 Codex｜C5 整線
 
 - `codex/c5-ui-verification` 承接 C0–C4 與 learning-hub 1f61ca03，基準 cc267d8e，產品 197ee7e6。只審整合差異。舊入口說明由本段取代。學習中心直接預覽 `#ws/study`，正式導覽保留 `#ws/learn`，病症單卡 `?preview=condition#ws/condition`。未合入 main 或部署。
