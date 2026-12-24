@@ -64,10 +64,11 @@ function tagAppendix({ letter, node, records }) {
   return { tags, unmatched, count: entries.length };
 }
 
-/** 第二期清單:名稱完全相等或寫明別名才標;一名對到兩筆就停手。 */
-function tagList({ exam, node, entries, records, namesOf }) {
+/** 第二期清單:名稱完全相等或寫明別名才標;一名對到兩筆就停手。
+ *  aliasRecords = 別的類別(例如症狀卡),只有寫明的別名指得到,不參加名稱比對。 */
+function tagList({ exam, node, entries, records, namesOf, aliasRecords = [] }) {
   if (entries.length !== L.EXPECTED[node]) throw new Error(`${node} 解析出 ${entries.length} 條,預期 ${L.EXPECTED[node]},停手`);
-  const idx = new Map(), byId = new Set(records.map((r) => r.id));
+  const idx = new Map(), byId = new Set([...records, ...aliasRecords].map((r) => r.id));
   for (const r of records) for (const n of namesOf(r)) { const k = L.nameKey(n); if (k) (idx.get(k) || idx.set(k, new Set()).get(k)).add(r.id); }
   const used = new Set(), tags = [], unmatched = [];
   const find = (name) => {
@@ -130,7 +131,7 @@ function build() {
   const a = tagAppendix({ letter: "A", node: "CH Appendix A", records: readRecords("data/herbs/herb_canon_shortlist.json") });
   const c = tagAppendix({ letter: "C", node: "CH Appendix C", records: readRecords("data/herbs/formulas.json") });
   const p = tagList({ exam: "ACPL", node: "ACPL Appendix A", entries: L.acplAppendixA(), records: readRecords("data/acupoints/extra_points.json"), namesOf: (r) => [r.pinyin] });
-  const bioA = tagList({ exam: "BIO", node: "BIO Appendix A", entries: L.bioAppendixA(), records: readRecords("data/pathology/condition_canon_shortlist.json"), namesOf: enNames });
+  const bioA = tagList({ exam: "BIO", node: "BIO Appendix A", entries: L.bioAppendixA(), records: readRecords("data/pathology/condition_canon_shortlist.json"), namesOf: enNames, aliasRecords: readRecords("data/symptoms/symptoms.json") });
   const bioC = tagList({ exam: "BIO", node: "BIO Appendix C", entries: L.bioAppendixC(), records: readRecords("data/supplements/supplements.json"), namesOf: enNames });
   const bioB = L.bioAppendixB();
   if (bioB.length !== L.EXPECTED["BIO Appendix B"]) throw new Error(`BIO Appendix B 解析出 ${bioB.length} 條,停手`);

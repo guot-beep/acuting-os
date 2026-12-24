@@ -13,6 +13,8 @@
 
 **等 SOL 的醫學複核(不用你看,SOL 裁完才會回到你這裡)**
 
+要貼給 SOL 的題組:[sol_batches_20261224](research_packs/sol_batches_20261224/README.md),11 份、51 題,從 N1 開始一次貼一份。S1–S4 已拆進題組。
+
 | # | 項目 | 數量 | 位置 |
 |---|---|---|---|
 | S1 | 期門、缺盆的刺法與深度 | 23 條 | `claude/lr14-st12-safety-review-20261222` |
@@ -20,7 +22,7 @@
 | S3 | SI14、SP21、GB22、GB23、CV16 的刺向 | 5 條 | `needling_direction_20261222`(含 SP21 英文刺法) |
 | S4 | 症狀卡夾帶急診或停藥指示 | 198 條 | P18 第 1–6 批 |
 | S5 | 藥物標的分類的 7 題 | 7 題 | `claude/p12-atomic-staging-20261221` 的 `drugtarget_atomization.json` |
-| S6 | 所有待 SOL 的安全條目(含 S1 以外各包與 S4) | 1526 條 | `data/ingest/review_queue.json` |
+| S6 | 所有待 SOL 的安全條目(含 S1 以外各包與 S4) | 1881 條 | `data/ingest/review_queue.json` |
 
 以下是 8 月的舊清單,還沒逐條重核。
 
@@ -196,7 +198,7 @@ grep -c "herb_drug_interactions" js/knowledge.js app.js   # 0 和 0
   而英文 `acumethod_en` 寫「Perpendicular or oblique insertion 0.5–0.8 cun」—— **英文允許直刺**。
 - **LR14 期門**:自身 `needling` 寫「直刺 0.3～0.5 寸」,而自身 `cautions_zh` 寫
   「⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸或傷及肝脾」—— **同一張卡自己打自己**。
-- **BL60 崑崙**:英文寫「behind medial malleolus」(內踝後方)—— 那是 KI3 的位置,**左右side 錯了**。
+- **BL60 崑崙**:英文寫「behind medial malleolus」(內踝後方)—— 那是 KI3 的位置,**左右side 錯了**。(2026-12-23 Ting「改崑崙」:已改為 lateral malleolus)
 
 **這不是格式問題,是兩份來源(CloudTCM 與 eLotus)給了兩個數字而沒有人對帳。**
 我方**不會**自己選一邊 —— 決定哪個深度是對的是臨床判斷,而且錯的方向會傷到病人。
