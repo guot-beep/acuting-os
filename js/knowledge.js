@@ -1523,10 +1523,15 @@
     const split=String(raw).indexOf(" / ");
     return record.category_en || (split>=0 ? String(raw).slice(split+3) : displayLabel(raw,"",fallback));
   }
-  function herbChannelDisplay(record) {
-    const zh=herbChannelsZh(record);
+  function herbChannelsEn(record) {
     const en=cleanList(record.tcm_properties?.meridian_tropism_en);
-    return displayLabel([].concat(zh).join(" / "),(en.length ? en : cleanList(record.channels_en)).join(" / "));
+    return (en.length ? en : cleanList(record.channels_en)).join(" / ");
+  }
+  function herbChannelDisplay(h) {
+    const zh = esc(herbChannelsZh(h).join(" / "));
+    const en = esc(herbChannelsEn(h));
+    if (isEnglishMode()) return en || (zh ? "Chinese original · " + zh : "");
+    return [zh, en].filter(Boolean).join(" · ");
   }
   function detailShell(record, kind, panels) {
     const boardEntry = boardLists[kind]?.get(record.id)?.entry;
@@ -2852,7 +2857,7 @@
           </header>
           <p class="k-en">${esc(h.name_en)}</p>
           <p class="k-meta">${boardMark("herb", h.id)}${esc(categoryDisplay(h,herbCategory(h)))}</p>
-          <p class="k-meta">${esc(herbChannelDisplay(h))}</p>
+          <p class="k-meta">${herbChannelDisplay(h)}</p>
           <p class="k-tags">${modernInlineChips(modernTags, 5)}${exteriorChips}</p>
           ${formulaLinks.length ? `<p class="k-meta">${esc(modeText("相關方劑：", "Related formulas:"))} ${formulaChips(formulaLinks)}</p>` : ""}
           ${safetyFlags.length ? `<p class="k-flags">${esc(modeText("審核：", "Review:"))} ${safetyFlags.map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}
