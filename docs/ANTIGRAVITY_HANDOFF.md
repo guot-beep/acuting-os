@@ -9,13 +9,13 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第八輪,對照 main `38a8c9f7`,44 包,**退件 13 條**,待核准 3,985 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第九輪,對照 main `38a8c9f7`,44 包,**退件 17 條**,待核准 3,981 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
 |---|---|---|---|
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
-| `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 53(Ting 46 · SOL/安全 42) | not_ready |
+| `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 49(Ting 44 · SOL/安全 40)· 退件 4 | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
 | `package08` | `antigravity/p08-patient-education-research-20261216` @ `5b421d96`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張待核准(`package08_r4_cards`) | not_ready(正式上線暫停;R4 五語譯文退件) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
@@ -41,7 +41,7 @@
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `9c276786` | 待核准 135(Ting 133 · SOL/安全 50) · **修正稿在 main** | not_ready |
 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
-| `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `4c02c204` | 待核准 307(Ting 0 · SOL/安全 162) | not_ready |
+| `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `0d769854` | 待核准 307(Ting 0 · SOL/安全 162) | not_ready |
 | `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | **退件 13** · 待核准 82(Ting 0 · SOL/安全 82) · **修正稿在 `data/staging/package12_main_safety_zh_c9/`** | not_ready |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) · **修正稿在 main** | not_ready |
 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `74b13405` | 待核准 123(Ting 68 · SOL/安全 116) · **修正稿在 main** | not_ready |
@@ -71,6 +71,22 @@
 | **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | 還沒有分支,成果只在 Antigravity 本機。開 `antigravity/overnight-consolidation-20261223` 交上來 | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 沒推上來,**沒驗過**。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第九輪:P07、P12 重交稿(2026-12-24,Claude;逐條對過 DailyMed 原文)
+
+| 稿 | 結果 |
+|---|---|
+| P07 西藥 16 條(`b5696ef2`) | 12 條改好,在 `data/staging/queue_lift_20261223/p07_pharm_8_drugs_split.patch.json`;**阿托品 4 條退件**,理由在 `data/staging/package07_returned/p07_atropine_returned_4.json` |
+| P12 英文說明 112 條(`35b3e82a`) | 全部採用,已併進 `claude/p12-atomic-staging-20261221` |
+| P12「修好」的 7 張藥卡(`35b3e82a`) | **7 張都退**,逐張理由在該分支 `package12_atomic/master_manifest.json` 的 `return_to_antigravity.redelivery_2026_12_24` |
+
+下次交西藥稿之前:
+
+1. **先跑 `node scripts/audit-drug-label-sections.js <檔>`**(會連線抓標籤)。章節號、黑框、禁忌對不上就會列出來。
+2. **拿掉一句,不是清空整欄。** 氫可酮為了刪乙醯胺酚,把警語和嚴重不良反應四欄清空了。
+3. **標籤說「只在明確需要時使用」,就不能寫成「安全」「首選」。** 153 張裡有 13 張這樣寫,已改回標籤原意。指引的說法可以加,但要附那份指引的出處。
+4. **引用的標籤要對得上卡片的用途。** levonorgestrel、famotidine 引非處方標籤,內容卻在講避孕器或處方適應症;阿托品引到眼藥水或自動注射器。
+5. **還缺的**:線上 9 張西藥的警語整欄空白(digoxin、levothyroxine、lisinopril、amlodipine、atorvastatin、hydrochlorothiazide、spironolactone、acetazolamide、mannitol)。沒有人在做,可以接。
 
 ### 🔁 第八輪:P17 要照做的三件事(2026-12-24,Claude)
 
@@ -324,7 +340,7 @@ action_id 不以模組 id 開頭 13/31 條(6 個模組);頭痛第 2 條把冷敷
 | `package14_batch2` | 10 條氣血津液欄拿掉 heat / damp / cold。3 張的開發註記移到 manifest。氣秘、熱擾胸膈、痰蒙心竅的代用方拿掉(現行卡寫明刻意留空)。`pattern.wind_damp_bi` 先不要交。教材補頁碼 |
 | `package13_batch2` | 血脂異常的症狀連結整組拿掉;代謝症候群、脂肪肝拿掉「肢體沉重」 |
 | `package13_batch3` | 思覺失調症拿掉 `sym.altered_consciousness`;斑禿拿掉疲倦、失眠 |
-| `package12_atomic` | G-CSF 受體位置「骨髓骨髓系」改「骨髓的骨髓系」 |
+| `package12_atomic` | G-CSF 受體位置的重複字(2026-12-24 Claude 已改) |
 | `package17` / `package17_batch3` | PMID 12924840 的作者改成 Peuker E, Cummings M(9 穴 / 19 穴) |
 | `package17_batch6` | EX-LE8 解剖拿掉「非外側腓總神經」這句改稿說明 |
 | `package18_batch3` / `batch4` / `batch5` | 一張卡只列真的用到的出處,不要整批套同一串;MedlinePlus 要給具體頁面 |
