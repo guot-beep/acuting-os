@@ -5,6 +5,11 @@
 - 只列出,不改不刪。匯入回執統計不完整時也會明說。
 - 新測試 `scripts/test-learning-audit-ui.js` 11 條加負控,已進 CI。交接檔 3 處過期說明(寫「還沒有畫面」但其實已有)一併更正。
 - 醫學資料、病例、庫存 0 筆變動。
+# 2026-12-24 — Package 20 送 SOL 裁定:21 張 0 張核准,派回 Antigravity(Claude;Ting「SOL 審完了,整合 Package 20」「你要問甚麼自己掌控介面後去SOL問」)
+
+- **沒有任何卡入庫,正式醫學資料 0 筆變動。** repo 與聊天紀錄都沒有 SOL 對 P20 的核准,所以由 Claude 在 ChatGPT 直接問 SOL(6.2 Sol,最高思考強度)。
+- SOL 裁定:修正後複審 16、至少一項退件 5、雙項核准 0。原文 `data/staging/package20/sol_verdict_20261224.md`;修改單在 `docs/ANTIGRAVITY_HANDOFF.md`「Package 20 SOL 裁定」。C9 退的 14 張不在這次裁定內。
+- Claude 抽核 SOL 的理由,4 件都屬實:DHEA 引用頁明寫出血風險、卡上卻標「來源沒提」;OUD 引的 Cochrane 是計畫書、沒有結果;美國燒傷協會門檻是 ≥10%;Bastyr 六頁跟卡上轉述相符。
 
 # 2026-12-24 — 給 SOL 的核准題組 C1–C5(Claude;Ting「整理一份給 SOL 的核准題組」)
 
