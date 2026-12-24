@@ -965,6 +965,8 @@ jobs:
         run: node scripts/validate-school-exam-scope.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
+      - name: ids, field names and file paths are turned into card names before they reach the reader
+        run: node scripts/test-reader-text.js
       - name: found_in_formulas counts stay within bounds
         run: node scripts/validate-found-in-formulas-integrity.js
       - name: herb pair sources actually reach the card
