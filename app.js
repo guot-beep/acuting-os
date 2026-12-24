@@ -5042,7 +5042,6 @@ function renderDetail(point) {
   if (selectedCodeEl) selectedCodeEl.textContent = `${point.code} ${point.nameZh}`;
   const related = relatedPoints(point);
   const pairings = commonPairings(point);
-  const moxaText = point.moxibustion || inferMoxaText(point);
   const sourceLinks = externalPointLinks(point);
   detailCard.innerHTML = `
     <nav class="point-breadcrumb" aria-label="breadcrumb">${escapeHtml(breadcrumbText(point))}</nav>
@@ -5076,7 +5075,7 @@ function renderDetail(point) {
               ${heroFact(contentMode === "english" ? "Channel" : "所屬經絡", contentMode === "english" ? shortMeridianEn(point) : shortMeridian(point), point.code)}
               ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
               ${heroFact(contentMode === "english" ? "Needling" : "針刺/手法", shortTechnique(point), contentMode === "english" ? "Verify with professional sources and clinical training" : "依專業來源與臨床訓練判斷")}
-              ${heroFact(contentMode === "english" ? "Moxibustion" : "艾灸", contentMode === "english" ? moxaTextEn(moxaText) : moxaText, contentMode === "english" ? "Based on presentation and contraindications" : (point.cautions || "依體質與病勢判斷"))}
+              ${moxaHeroFact(point)}
             `}
           </div>
         </section>
@@ -5811,16 +5810,47 @@ function shortTechnique(point) {
   return contentMode === "english" ? "Not stated in source — verify before needling" : "來源未載明針法，請查證";
 }
 
+/* 艾灸欄一開頭就寫不宜／禁止的穴(睛明、承泣、人迎、乳中…)。頂端格與內文共用這一支,不要各寫一份判斷。
+ * 修 bug(2026-12-23,安全,Ting 核准):頂端格原本只看「艾灸欄超過 5 個字」就印「可施灸」,
+ * 22 個禁灸穴的頂端因此跟自己的內文相反,英文模式也印「As indicated」。 */
+function moxaProhibited(point) {
+  return /^(不宜運用灸法|禁灸|不可灸|不宜灸)/.test(String(point.moxaZh || "").trim());
+}
+
+/* 頂端的「艾灸」格。不宜灸、來源沒說的穴,小字不可以寫「依體質與病勢判斷」—— 那會把它們說成看情況就能灸。 */
+function moxaHeroFact(point) {
+  const english = contentMode === "english";
+  const text = point.moxibustion || inferMoxaText(point);
+  const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
+    : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
+    : ["依體質與病勢判斷", "Based on presentation and contraindications"];
+  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? en : withholdDepth(point, point.cautions) || zh);
+}
+
+/* 頂端格只准照這張卡自己的文字寫。
+ * 修 bug(2026-12-23,安全,Ting 核准):最後一行原本是「依證溫灸或溫針」/「As indicated / Warm moxibustion」,
+ * 一句灸法都沒寫的卡(董氏穴、頭皮針為主)全都印成可灸 —— 那是程式的預設值,沒有來源。
+ * 董氏穴的來源檔有 moxa_zh,但 277 張只有 10 句、按部位整批套(背部穴也寫「手掌微血管豐富」),不是逐穴來源,不可拿來填這一格。 */
 function inferMoxaText(point) {
-  if (point.moxaZh && point.moxaZh.length > 5) return "可施灸 (詳見內文步驟)";
+  const moxa = String(point.moxaZh || "").trim();
+  if (moxaProhibited(point) || /明列禁灸/.test(moxa)) return "不宜灸";
+  // 奇穴的艾灸欄是查證紀錄,不是步驟:「來源均未說明艾灸」不能因為字數夠長就算可灸。有任何一個來源明寫可灸的照舊。
+  const silent = /未說明(?:艾灸|灸法)|未提供[^。；，]*灸法/.test(moxa)
+    && !/(?:[：:記載寫列稱明]『?(?:可灸|艾灸|灸\s*\d))|可配合艾灸/.test(moxa.replace(/未說明(?:艾灸|灸法)/g, ""));
+  if (silent) return "來源未載明";
+  if (moxa.length > 5) return "可施灸 (詳見內文步驟)";
   const caution = `${point.cautions || ""} ${point.techniqueNotes || ""}`;
   if (/禁灸|不宜灸|moxa contraindicated/i.test(caution)) return "不建議";
   if (/艾灸|moxa/i.test(caution)) return "依證適用";
-  return contentMode === "english" ? "As indicated / Warm moxibustion" : "依證溫灸或溫針";
+  // 只認說「這一穴」的句型;灸別的穴(「並艾灸後背心肺區」)不算。
+  const own = `${caution} ${point.needling || ""} ${point.explanationZh || ""}`;
+  if (/可灸|灸\s*\d|灸療[一二三四五六七八九十]|針上灸/.test(own)) return contentMode === "english" ? "As indicated / Warm moxibustion" : "依證溫灸或溫針";
+  return "來源未載明";
 }
 
 function moxaTextEn(text) {
-  if (/不建議|禁|contra/i.test(text)) return "Not recommended";
+  if (/來源未載明/.test(text)) return "Not stated in source";
+  if (/不建議|不宜|禁|contra/i.test(text)) return "Not recommended";
   if (/適用|moxa|施灸|依證/i.test(text)) return "As indicated";
   return "As indicated / Warm moxibustion";
 }
@@ -6149,6 +6179,15 @@ function needlingDepthConflict(point) {
   // SI14、GB22、GB23、CV16(胸壁、胸骨、肺尖)原本因此照印「Perpendicular … 0.5–0.8 cun」。只在危險區攔,四肢穴不動。
   const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
   if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhOwn) && !/直刺/.test(zhOwn)) return "angle";
+  // 修 bug(2026-12-23,安全):逐穴危險句(danger)明寫禁直刺,針法卻寫直刺(GV1「never perpendicular」對「直刺0.5～1寸」)。
+  // 只認「整個方向被禁」;「no perpendicular deep insertion」「no deep perpendicular」只禁深刺,不算。危險句本身就是危險區的證據,不降級成 -soft。
+  const dangerText = [].concat(point.dangerLines || []).join("\n");
+  const dangerForbidsPerp = /\b(?:never|not|no|avoid)\s+(?:needle\s+|insert\s+)?perpendicular(?:ly)?\b(?!\s+deep)/i.test(dangerText) || /(?:嚴禁|不可|不宜|禁止?)直刺(?!過?深)/.test(dangerText);
+  // CV14(Ting 2026-12-23 核准):危險句不寫「禁直刺」,而是「shallow oblique insertion … only」。只准斜刺/橫刺,就是不准直刺。
+  // 同一句自己提到直刺的不算(那是在講直刺的條件);「shallow insertion only」只限深淺,不限方向,也不算。
+  const dangerObliqueOnly = dangerText.split(/[;。；\n]|\.(?=\s|$)/).some((t) => !/perpendicular|直刺/i.test(t)
+    && (/\b(?:oblique|transverse|subcutaneous)(?:ly)?\b.*\bonly\b|\bonly\s+(?:\w+\s+){0,2}(?:oblique|transverse|subcutaneous)/i.test(t) || /[只僅](?:能|可|准|宜|限)?.{0,6}(?:斜|平|橫|沿皮)刺/.test(t)));
+  if ((dangerForbidsPerp || dangerObliqueOnly) && (/直刺(?:或[^。；，,\d]{0,8})?\s*\d/.test(zhOwn) || /perpendicular/i.test(enInstruction))) return "self";
   if (Number.isFinite(zhMax) && Number.isFinite(enMax) && enMax > zhMax + 0.05) return mark("depth");
   return null;
 }
@@ -6164,7 +6203,21 @@ function withholdDepth(point, text) {
   const depth = /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/gi;
   return raw.split(/([。；;\n]|\.(?=\s|$))/).map((part) => {
     const at = part.search(/刺|進針|insert|needl|perpendicular|oblique|transverse/i);
-    return at < 0 ? part : part.slice(0, at) + part.slice(at).replace(depth, mark);
+    if (at < 0) return part;
+    const held = part.slice(0, at) + part.slice(at).replace(depth, mark);
+    if (conflict === "depth") return held;
+    // 修 bug(2026-12-23,安全):方向本身有衝突(self / angle)時,只換數字會留下「perpendicular [depth withheld]」(GV1)
+    // 或「直刺或向下斜刺［…］」(CV14、BL10),跟同一張卡的警告並排。指示性的直刺一起拿掉,另一個方向留著。
+    // 不動的:同一小句裡先說了禁止的(「嚴禁直刺 …」是警告);中間夾了別的字的(研究描述「先直刺或斜剌缺盆」,不改寫別人的研究)。
+    const end = "\\s*(?=\\[depth withheld|［深度來源衝突)", perp = "(?:perpendicular(?:ly)?(?: insertion)?|直刺)", or = "\\s*(?:\\bor\\b|或|、|/)\\s*";
+    const other = "(?=(?:[向上下內外前後微稍斜平橫沿皮刺\\s]|slightly|oblique(?:ly)?|transverse(?:ly)?|upward|downward|inferiorly|superiorly|insertion)+(?:\\[depth withheld|［深度來源衝突))";
+    const drop = (text, re) => text.replace(new RegExp(re, "gi"), (m, ...a) => {
+      const at = a.find((x) => typeof x === "number"), before = text.slice(0, at).split(/[,，]/).pop();
+      if (/禁|不可|不宜|不得|避免|忌|勿|\b(?:never|avoid|not?|deep)\b/i.test(before)) return m;
+      return /^\s/.test(m) && /^\S/.test(text.slice(at + m.length)) ? " " : "";
+    });
+    // 第三道:方向寫在數字後面的(CV22「insert 0.2 cun perpendicularly then turn downward」)
+    return drop(drop(drop(held, perp + or + other), "(?:" + or + ")?" + perp + end), "(?<=source conflict\\]|不顯示］)\\s*" + perp);
   }).join("");
 }
 
@@ -6176,7 +6229,7 @@ function pointSafetyApi() {
     view(p) {
       const s = (v) => (Array.isArray(v) ? v.filter(Boolean).join("\n") : String(v || ""));
       return { code: p.code, techniqueNotes: s(p.techniqueNotes || p.needling), acumethodZh: s(p.acumethodZh || p.acumethod_zh), acumethodEn: s(p.acumethodEn || p.acumethod_en),
-        cautions: [s(p.cautions), s(p.cautions_zh), s(p.contraindications)].filter(Boolean).join("\n") };
+        cautions: [s(p.cautions), s(p.cautions_zh), s(p.contraindications)].filter(Boolean).join("\n"), dangerLines: s(p.dangerLines || p.danger).split("\n").filter(Boolean) };
     },
     conflict(p) { const c = p ? needlingDepthConflict(this.view(p)) : null; return c && !c.endsWith("-soft") ? c : null; },
     safeField(p, field) {
@@ -6206,12 +6259,12 @@ function needlingArticle(point) {
   if (depthConflict) {
     parts.push(contentMode === "english"
       ? {
-          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own contraindication field forbids it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
+          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own safety warning forbids or restricts it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion or gives only oblique/transverse, while the English one prescribes perpendicular. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           depth: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion depth (the English figure is deeper). Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
         }[depthConflict]
       : {
-          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的禁忌欄寫嚴禁直刺。在來源覆核完成前不顯示數字。請查證教材。",
+          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的安全警告禁止或限制直刺。在來源覆核完成前不顯示數字。請查證教材。",
           angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺或只給斜刺、橫刺,英文卻指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
           depth: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針深度的敘述不一致(英文側較深),在來源覆核完成前不顯示數字。請查證教材。",
         }[depthConflict]);
@@ -6228,8 +6281,7 @@ function needlingArticle(point) {
     // 這裡不翻譯、不新增內容,只是在中文明文禁灸時不顯示那句生成的「可灸」,
     // 改為原樣呈現中文禁灸聲明。寧可讓英文讀者看到中文,也不要讓他在眼睛旁邊點艾炷。
     const moxaZhText = String(point.moxaZh || "").trim();
-    const moxaProhibited = /^(不宜運用灸法|禁灸|不可灸|不宜灸)/.test(moxaZhText);
-    if (moxaProhibited) {
+    if (moxaProhibited(point)) {
       parts.push(`MOXIBUSTION & HEAT THERAPY:\n⚠️ ${moxaZhText}`);
     } else if (point.moxaEn) {
       parts.push(`MOXIBUSTION & HEAT THERAPY:\n${point.moxaEn}`);
@@ -6258,7 +6310,7 @@ function needlingArticle(point) {
     if (perPointEn) enParts.push(perPointEn);
     if (genericEn && genericEn !== perPointEn) enParts.push(genericEn);
     if (enParts.length) parts.push(`CONTRAINDICATIONS:\n${enParts.join("\n")}`);
-    else if (point.cautions) parts.push(`CONTRAINDICATIONS / SAFETY:\n${point.cautions}`);
+    else if (point.cautions) parts.push(`CONTRAINDICATIONS / SAFETY:\n${withholdDepth(point, point.cautions)}`);
   } else {
     if (depthConflict) { /* 數字已被 fail-closed 抑制,見函式頂端 */ }
     else if (point.acumethodZh) parts.push(`【針刺法】\n${point.acumethodZh}`);
@@ -6267,7 +6319,8 @@ function needlingArticle(point) {
     if (point.needleSensationZh) parts.push(`【針感】\n${point.needleSensationZh}`);
 
     if (point.moxaZh) parts.push(`【艾灸與熱療】\n${point.moxaZh}`);
-    if (point.cautions) parts.push(`【安全提醒】\n${point.cautions}`);
+    // 修 bug(2026-12-23,安全):上面剛說「不顯示數字」,安全提醒卻照印同一個被攔的深度(ST12、SP21、CV22)。走同一道守門,警告的其他字都留。
+    if (point.cautions) parts.push(`【安全提醒】\n${withholdDepth(point, point.cautions)}`);
   }
   return parts.filter(Boolean).join("\n\n");
 }
@@ -6320,7 +6373,7 @@ function evidenceTextRaw(point) {
 }
 
 function cautionText(point) {
-  let cautionStr = point.cautions || "";
+  let cautionStr = withholdDepth(point, point.cautions);
   if (typeof cautionStr !== "string") cautionStr = String(cautionStr);
   const lines = Array.from(new Set(
     cautionStr.split("\n").map(l => l.trim()).filter(l => l.length > 0)
@@ -10845,7 +10898,7 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
         const p = list.find((x) => String(x.code || "").toUpperCase() === code);
         if (!p) return "";
         const en = Array.isArray(p.pointCautionsEn) ? p.pointCautionsEn.join("\n") : String(p.pointCautionsEn || "");
-        return [p.cautions, en].filter(Boolean).join("\n");
+        return withholdDepth(p, [p.cautions, en].filter(Boolean).join("\n"));   // 卡片不顯示的深度,診前單也不引
       },
       metricLabel: (id) => (typeof outcomeMetricPanelLabel === "function" ? outcomeMetricPanelLabel(id) : String(id).replace(/^metric\./, "")),
       formulaName: (id) => (typeof resolveFormulaName === "function" ? resolveFormulaName(id) : id),

@@ -1,3 +1,99 @@
+# 2026-12-23 — 沒有灸法來源的卡,頂端不再自己寫可灸(Claude;Ting「Ok」)
+
+- 只改顯示,穴位資料 0 筆變動。300 張卡的原文沒說這一穴能不能灸(董氏穴 275、頭皮針 22、LR9、EX-LE10、EX-LE12),頂端原本印程式的預設值「依證溫灸或溫針」/「As indicated / Warm moxibustion」,改印「來源未載明」/「Not stated in source」。
+- 「22 個禁灸穴」那筆的要裁(1)一起改完:14 個奇穴印「來源未載明」,EX-HN9 內迎香(eLotus 明列禁灸)印「不宜灸」。
+- **更正**:先前跟 Ting 說「295 張完全沒有灸法資料」,兩處不準。(1) 實際 300 張,多的 5 張(T11.01 T11.24 T33.13 T77.19 T1010.15)原文提到的是灸別的穴。(2) 董氏穴的來源檔其實有 `moxa_zh`,277 張全有,但只有 10 種句子、按部位整批套,背部的 TDT 穴也寫「手掌微血管豐富」,沒有逐穴來源(630e6163 進來的)。畫面從來沒讀這一欄,這次也沒接上去。**要不要從資料裡清掉,待裁。**
+- 照舊不動:原文說這一穴可灸的 18 張(EX-UE13 等 16 個奇穴、T33.07 火腑海、T88.09 通腎),有來源明寫可灸的 35 個奇穴。真畫面掃 947 筆 × 兩種語言,改的正好是這 315 張。
+- 測試:`node scripts/test-point-danger-render.js`(+8 條,含 3 條負控)。提到灸法的卡都要在人工讀過的名單上,新的卡沒讀過就紅。
+
+# 2026-12-23 — 中醫病名卡:來源沒查證的紅旗,清單開頭標出來(Claude;主線依 Ting「做最好的決定」判斷)
+
+- 只改顯示,醫學資料 0 筆變動。紅旗上線之後,來源欄自己寫著沒查證的,跟查證過的看起來一樣。
+- **83 張有標**:80 張整份沒查證,印「紅旗來源尚未查證」;3 張(精癃、耳眩暈、綠風內障)只有補寫的部分待查,印「部分紅旗來源尚未查證」。其餘 76 張不標,含引課件的噎膈。
+- 只看記錄自己的 `field_sources`,不列名單;來源補成正式出處,標示就自己消失。沿用病症卡紅旗的 34 張也核過:被沿用的 50 張沒有一張自稱沒查證。
+- **待裁**:病症卡 511 張裡有 111 張的紅旗來源也寫著「flag for Ting to source-check」(62 張只寫一般醫學知識,49 張另引了出處、只有部分待查),畫面沒標。只標病名卡,這 111 張會更像查過的。
+- 4 條等級標籤比動作文字輕的(痞滿、吞酸、痔瘡、梅核氣)等 SOL,沒動。
+- 測試:`node scripts/test-tdis-red-flag-render.js`(+F8、+3 條負控)。
+
+# 2026-12-23 — 派工 Package 20:考綱缺卡 35 張給 Antigravity(Claude;Ting「好」「你掌控介面,然後直接派發給 Antigravity」)
+
+- 派工單在 [ANTIGRAVITY_HANDOFF](docs/ANTIGRAVITY_HANDOFF.md#派工索引):17 張病症(BIO Appendix A)、17 張補充劑(BIO Appendix C)、1 個經外奇穴肩前(ACPL Appendix A)。
+- 架構:`knowledge-collections.js` 登記 `supplements`(`supp.*`,整個集合算安全層);`field_extensions.json` 登記補充劑 3 個 `_zh` 對側欄;`test-knowledge-ingest.js` 39/39(新增 1 條)。
+- 派工前用真資料試過一張補充劑樣本卡:引擎回「待核准」、擋下 0。35 個新 id 都沒被佔用。
+
+# 2026-12-23 — 22 個禁灸穴的頂端不再寫「可施灸」(Claude;Ting「好」)
+
+- 只改顯示,穴位資料 0 筆變動。頂端「艾灸」格原本只看艾灸欄有沒有超過 5 個字,有就印「可施灸 (詳見內文步驟)」/「As indicated」;22 穴的艾灸欄寫的正是「不宜運用灸法」,頂端因此跟內文相反:BL1 BL2 BL6 GB1 GV15 GV16 GV25 GV26 GV27 GV28 HT7 LI19 LI20 SP11 SP12 ST1 ST2 ST8 ST9 ST12 ST17 TE23。
+- 改印「不宜灸」/「Not recommended」,跟內文共用同一個判斷 `moxaProhibited`;英文小字改成請看下方艾灸段。真畫面掃 947 筆 × 兩種語言:22 穴全對,其他穴一格都沒變。
+- **沒處理,要裁(1)**:15 個奇穴頂端也印「可施灸」,內文卻寫來源沒說或禁灸:EX-HN4 EX-HN5 EX-HN7 EX-HN9(eLotus 明列禁灸) EX-HN11 EX-HN12 EX-HN13 EX-HN17 EX-HN18 EX-HN19 EX-HN21 EX-HN22 EX-CA2 EX-UE7 EX-UE10。
+- **沒處理,要裁(2)**:課件 AP Point Book 有 43 穴寫 classically/traditionally not recommended to moxa(ST1、ST17 寫禁)。12 穴卡片已寫不宜;4 穴有註記但頂端仍印可施灸(LI1 LU3 LU11 SI18);27 穴的警告與標籤都沒提:LU8 LU10 ST7 ST32 SP1 SP7 SP9 SP16 SP20 SI9 BL11 BL30 BL36 BL37 BL40 BL43 BL62 TE16 TE18 GB15 GB22 GB29 GB33 GB42 CV15 GV6 GV7(BL36、BL37、BL43 課件另註 CAM text says OK)。
+- **沒處理,要裁(3)**:SP11、SP12、ST12 的標籤仍寫「可灸」,跟自己的艾灸欄相反;課件這三穴沒有寫灸法。
+- 測試:`node scripts/test-point-danger-render.js`(+8 條,含 3 條負控;頂端格小字的深度守門改成實際渲染來查)。`test-withheld-depth.js` 的接線字串跟著程式搬動更新。
+
+# 2026-12-23 — ST12、SP21、CV22 中文警告裡被攔的深度不再印出(Claude;Ting「做最好的決定」)
+
+- 只改顯示,穴位資料 0 筆變動。針法欄已改印「不顯示數字」,中文模式的【安全提醒】與頂端艾灸格卻照印同一個深度(ST12「宜直刺 0.3-0.5 寸」、SP21「僅可斜刺 0.3–0.5 吋」、CV22「先直刺 0.2 寸…」)。三處改走同一道守門;警告的其他字、定位數字都留。
+- 診前單「可能遇到的問題」引用同一張卡的注意事項,ST12、SP21 也會帶出深度,一併改走守門。
+- **更正**:上一筆寫「被擋的穴 24」「英文模式 0 穴」,兩個都少算。對照檔與兩支測試自己拼輸入,少併 `contraindications`、`cautions_zh`;361 穴實際被擋 **26**(多 SP12、CV22)。CV22 的英文還留著「insert […] perpendicularly」,這次一起拿掉。三支腳本改用 app.js 的正式轉換器,`data/audits/point_depth_dossier.json` 已重產(withheld_on_screen 24 → 26)。
+- 沒被攔的 335 穴,安全提醒一字不動(測試逐穴比對)。真畫面掃全部 947 穴裡被擋的 27 張 × 兩種語言:剩 1 張,EX-UE11 十宣的考試重點仍印淺刺 0.1～0.2 寸。那是兩份來源一致的值;它被攔是因為卡上提到已排除的舊值 0.5～1.0 寸。沒動。
+- 沒處理:361 穴的英文欄有「中文字被拿掉剩標點」的殘骸(ST12 考試重點印成「。 ST12 ST18 「」， 0.3–0.5 。」),另案。
+- 測試:`node scripts/test-point-danger-render.js`(+6 條)、`node scripts/test-withheld-depth.js`(+2 條),都含負控。
+
+# 2026-12-23 — 中醫病名卡印出急症紅旗,119 改成 911(Claude;Ting「核准」)
+
+- 分支 claude/mystifying-lehmann-4269c9,基準 4f5e2678,已併入 main 3fc2a76a。醫學資料只換 18 句裡的電話號碼,其餘只改顯示。待裁清單 C3 的方案 (a)。
+- **病名卡紅旗上畫面 0 → 159/160 張**(461 條,中英兩種模式);沒有紅旗的 tdis.yue_jing_bu_tiao 照舊掛標記。沿用病症卡的 redFlagRows。
+- 接線時補兩個缺口:10 條的急迫等級寫 *_referral,原本查不到就不印標籤;113 條的來源寫內部檔案路徑與記錄 id,提示改印那張卡的病名。
+- **119 → 911**:15 張、18 句(19 處)中文紅旗,只換數字,Ting 核准。英文版本來就沒有 119。測試改成一條都不准有。
+- **未處理**:字串形狀的 84 張(都標「骨架卡」)有 80 張來源欄註明未經課件或白名單查證,另 3 張部分內容待查;4 條等級標「儘速/緊急」而動作寫「立即就醫」(痞滿、吞酸、痔瘡、梅核氣),要 SOL 核對。
+- 停在診斷頁直接切語言,卡片不會重畫;提示文字在英文模式仍是中文。兩項都是既有行為,codex/learning-hub 已修、未併。
+- 量測:`node scripts/test-tdis-red-flag-render.js`(新,進 CI,含 5 條負控)→「PASS test-tdis-red-flag-render」。
+
+# 2026-12-22 — Codex · 藥櫃六項防錯
+
+- Ting 核准六項。分支 codex/inventory-six-guards，基準 0cd2cb32。範圍及驗收見 [團隊交接](docs/AI_TEAM_HANDOFF.md#藥櫃六項防錯codex)。
+- 虛構病例切換後殘留 1 → 0 味。空白盤點造成的誤扣 200 → 0 g。入庫預填效期 1 → 0。
+- 同名異劑型 1 → 2 個品項。相同兩列預設入庫 400 → 200 g。既有庫存、病例寫入 0 筆。
+- validate-herb-inventory 130 → 151 項，test-herb-inventory-guards「PASS — 12 條」，validate-interactions「"warnings": 0, "failures": 0」。
+- build-data、build-site、validate-content-junk exit 0。保留既有參考量提醒。發布後比對靜態資產與虛構帳本，不回填歷史資料。
+- 12/23 Claude 接手落地:Codex 用量用完、停在等 CI。那次 CI 紅在「分支要能併進 main」(run 51267271370;只有本檔衝突)。併入 main `db27c59a` 重跑,另刪 `FORM_WORDS` 重複的 `other` 鍵。
+
+# 2026-12-23 — CV14 針法矛盾也改為不顯示(Claude;Ting「CV14 也改，直接上線」)
+
+- 只改顯示,穴位資料 0 筆變動。危險句寫 shallow oblique insertion directed inferiorly **only**,針法寫直刺 0.3～0.8 寸,改印「來源衝突」。不顯示針法的穴 23 → 24。
+- 規則:危險句只准斜刺/橫刺,就是不准直刺;只限深淺、或有條件准直刺的不算。28 個有危險句的穴裡,現在 0 個還印著相反的直刺指示。
+- 考點句「直刺或向下斜刺［深度不顯示］」只留斜刺(CV14、BL10);研究描述的原話不改寫(ST12)。提示句改寫成「本卡自己的安全警告禁止或限制直刺」,原句「禁忌欄寫嚴禁直刺」對 CV14(只准斜刺)與 ST12(嚴禁直刺「過深」)都不準。
+- **待 SOL 裁**:課件 AP Point Book p.332(CV14)、p.343(GV1)都寫直刺,跟危險句相反。兩穴的說法並列在 `data/audits/point_depth_dossier.json`。
+- **沒動、待 Ting 決定**:開真畫面掃 24 個被擋的穴,中文模式的【安全提醒】沒有經過守門,ST12(「宜直刺 0.3-0.5 寸」「嚴格控制在 0.3–0.5 吋」)與 SP21(「僅可斜刺 0.3–0.5 吋」)仍印深度;英文模式 0 穴。ST12 的刺法另在 SOL 的 S1。
+- 測試:`node scripts/test-point-danger-render.js`、`node scripts/test-withheld-depth.js`(各加 4 條,含負控)。
+
+# 2026-12-23 — 更正:C7 診後摘要落地後的通過數是 77,不是 78(Claude)
+
+- 今天「診後摘要安全旗標與病人輸出閘門:C7 單獨落地」那筆寫「整體通過 73 → 78」。78 是連同沒有落地的契約分支 `c7-r4-integrity` 一起量的;只算已落地的 main `44c442cf`,實測 **77/181**。「該提醒卻安靜」5 → 38 不變。
+- 重現:在分支 `claude/c8-clinical-safety-engine-20261223` 跑 `node scripts/test-c8-clinical-safety.js`(不帶參數)。只改本檔。
+
+# 2026-12-23 — D40 第二期:BIO 附錄別名補對(Claude)
+
+- 分支 claude/d40-phase2。只改 `scripts/lib/ncbahm-outline-lists.js` 別名表(+23 條，每條附理由)與產生檔;卡片資料 0 筆變動。
+- BIO Appendix A 標題 55 → 68/118、例子 72 → 83/110;考綱標記 656 → 698 條，舊標記 0 條遺失。量測:`node scripts/build-board-tags.js`。
+- 範圍不確定的不對(tachycardia、strep、Foodborne illness、STI);沒標記 ≠ 不考。
+- 剩下的是缺卡:BIO A 約 7 個標題 + 10 餘個例子、BIO C 17 種補充品、ACPL 肩前。
+
+# 2026-12-23 — 診後摘要安全旗標與病人輸出閘門:C7 單獨落地(Claude;Ting「C7 先單獨落地」)
+
+- 併入 `claude/c7-avs-safety-20261223`(`f1284d9c`,2 個 commit),只動 `js/avs.js`、`scripts/test-avs-checkout.js`。**沒有**併 `c7-r4-integrity`(契約/帳本),也沒有併 C8 的兩份 patch。醫學資料、病例 0 筆變動。
+- **改善**:表單提示字 `safety.anticoagulant_use`、`safety.possible_pregnancy` 對得上規則了;「無糖尿病」「not pregnant」這類明確否定不再跳提醒;病人文件擋下 `herb.`/`formula.`/`note.`/`case.` 等內部 id;定稿後再改草稿不會改到定稿。
+- **已知代價(落地前已告知 Ting)**:C8 的 181 條虛構案例,「該提醒卻安靜」5 → 38(修好 4、留下 1、新增 37);整體通過 73 → 78。會變安靜的寫法例如「沒有否認懷孕」「not taking warfarin as prescribed」「aspirin allergy but takes it daily」「無懷孕評估」。
+- 修正稿 `data/staging/c8_clinical_safety/avs_c8_on_c7.patch` 在分支 `claude/c8-clinical-safety-engine-20261223`,等 SOL 審。數字重現:在該分支跑 `node scripts/test-c8-clinical-safety.js --matrix`。
+- 驗證器原文:`test-avs-checkout` 169 passed, 0 failed;`validate-avs-library` PASS — 0 failures, 0 warning(s);`check-validation-ratchet` PASS — no regressions.
+
+# 2026-12-23 — 安全顯示第二批:GV1 針法矛盾、12 種藥的交互作用後果(Claude;Ting 核准「修好並上線」)
+
+- 分支 claude/safety-display-fix-20261223,疊在 `cc267d8e` 上。只改顯示,穴位與藥物資料 0 筆變動。
+- **GV1**:危險句寫 never perpendicular,針法寫直刺 0.5–1.0,改印「來源衝突」。不顯示針法的穴 22 → 23。課件 AP Point Book p.343 也寫直刺,所以是危險句對不上課件,**哪邊對要 SOL 裁**。
+- 規則只認整個方向被禁;「no perpendicular deep insertion」只禁深刺,不算。**CV14** 的危險句是「shallow oblique … only」,這條規則不攔,仍待 SOL。
+- **12 種藥**:後果寫在 `interaction_en`,藥卡只讀 `effect_*`,原本只印藥名(phenelzine 的血清素症候群)。現在 135 列都印得出後果;這 12 列沒有中文,中文模式照印英文原文。
+- 測試:`node scripts/test-drug-interaction-render.js`(新,進 CI)、`node scripts/test-point-danger-render.js`(加 5 條)。
 ## 2026-12-23 — C5 整線、診前回程與病症閱讀
 
 - [C5 交接](docs/AI_TEAM_HANDOFF.md#2026-12-23-codexc5-整線) · 基準 cc267d8e，產品 197ee7e6，學習中心整合 1f61ca03。

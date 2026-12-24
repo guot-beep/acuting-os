@@ -216,7 +216,7 @@ Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是�
 
 ## 下一階段任務清單(2026-12-16 Claude 排;依「實際學習效益 / 管理成本」排序)
 
-1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(12/21 第二期:加 ACPL 27/28、BIO)(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 181/181,CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期待做:ACPL Appendix A(副本兩欄抽成一行)、BIO 附錄、Track A domain 對照(先改指 7 個退役 id)。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
+1. **Claude**:`board_tags` 第一期 ✅(D40 已核准):產生檔 `data/exams/board_tags.json` 已進 bundle(12/21 第二期:加 ACPL 27/28、BIO)(`ACUTING_KNOWLEDGE.boardTags`,core 分片),CH Appendix A 304/304、C 181/181,CI `build-board-tags --check` 守。**Codex 現在可以做考綱入口**:只讀 `boardTags`,查不到就不顯示,不准用 `exam_star` 頂替(D40 §7)。第二期現況(12/23):ACPL 27/28(缺肩前卡)、BIO Appendix A 標題 68/118 + 例子 83/110(其餘多為類別名，例子已對上;真缺卡:Burns、Gastric bypass、Peritonitis、Foodborne illness、Parasitic、STI、Suicidal ideation 等)、BIO Appendix C 例子 18/35(缺 17 張補充品卡，例如維生素 C、SAMe、5-HTP、collagen)。缺卡 35 張已派 Antigravity [Package 20](ANTIGRAVITY_HANDOFF.md#派工索引)(17 病症、17 補充劑、肩前;引擎 12/23 起認 `supp.*`);Track A domain 對照仍是草稿，等人審。另有舊旗標待清:方劑 `ncbahm_2026_official` 3 筆、`exam_rating` 3 筆不在考綱;`nccaom_high_yield` 41 筆無來源，卻印在方劑列表卡上。清理前先讀渲染端。
 2. **Claude**:中藥考綱標記補齊。Appendix A 有 296 味對得上 repo,但目前只有 48 味標了 `ncbahm_2026_official`。做法沿用方劑那支解析器加閘門。
 3. **Claude**:考綱缺卡兩張都已上線。桂枝加龍骨牡蠣湯(課件 p.4 全欄有來源);蠲痹湯(《醫學心悟》版,Ting 12/22「先上」),組成/劑量範圍/舌脈/禁忌來自 American Dragon,**缺君臣佐使**(棘輪 no-chief 2,找到來源就補 role 並把 `field_sources.actions_zh` 加回)。課件、CloudTCM、臺灣中藥典教的是另一首同名七味方，不可混用。順序提醒:改資料後先跑 `build-board-tags.js` 再跑 `build-data.js`。
 4. **Ting 核**:30 張新症狀卡是 draft。需要裁定的有兩件:咳嗽卡的別名「咳痰」要不要移到新的咳痰卡;便秘卡的別名「大便乾結」要不要移到大便乾硬卡。
@@ -289,6 +289,15 @@ Ting「你做該做的」。四件都是資料層,**沒有改任何畫面、沒�
 `validate-import-receipt` 42 → 52;突變測試 12/12。真瀏覽器(隔離 port、虛構病例、本機儲存):預覽恰好列出 4 張查不到的卡、
 真的病症卡沒有誤報;寫入後收據 `written / +4 / gaps 4`、知識缺口 4 筆;重放 `already_imported`、缺口次數不變;病例頁印出值得學三段。
 第一版的 `cond.*` 查錯集合就是真瀏覽器抓到的(正則接線檢查看不出來),所以多了 G20 真值表。
+
+## 藥櫃六項防錯（Codex）
+
+Ting 核准搜尋與用量修正後的六項。限 `js/herb-inventory.js`、`js/herb-inventory-ui.js`、藥櫃測試及交接。病例與庫存儲存介面、schema 和舊帳不變。僅使用模擬資料。
+
+- 開方草稿依病例在本頁記憶體分開，重新整理即清空。連結時鎖顯示代號，送出核對當前自家病例、代號、病人及下拉選擇。解除連結開空白表單。
+- 空白盤點不寫入，明確歸零須確認。單筆入庫必填瓶身效期，年月取當月底並顯示。舊效期不重算。
+- 批次匯入核對品名、品牌、劑型、種類及編號，同表和既有帳採相同比對。疑似重複（同品項同批號，或無批號且效期、入庫量及價格相同）預設跳過，可逐列確認是另一次進貨。單筆重複進貨也會確認。
+- `node scripts/validate-herb-inventory.js` 包含 21 項新測試。另跑 `node scripts/test-herb-inventory-guards.js`、`node scripts/validate-interactions.js` 和建置。瀏覽器驗收換病例與解除連結、退回原草稿、空白盤點、閏月效期、分開建檔、第二次進貨。歷史疑點不自動修正。
 
 ## 2026-12-22 藥櫃搜尋與補登用量（Codex）
 

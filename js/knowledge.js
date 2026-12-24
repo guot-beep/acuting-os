@@ -2013,10 +2013,13 @@
       : "";
 
     const gradedRows = Array.isArray(record.drug_interactions_graded) ? record.drug_interactions_graded : [];
+    /* 修 bug(2026-12-23,安全,凍結例外):12 種藥把後果寫在 interaction_en,這裡只讀 effect_*,
+     * 於是只印藥名 —— phenelzine 印「SSRIs」,沒印「Potentially fatal Serotonin Syndrome」。沒有中文的照印英文原文。 */
+    const gradedEffect = (g) => modeText(g.effect_zh || g.effect_en || g.interaction_en, g.effect_en || g.interaction_en || g.effect_zh);
     const graded = gradedRows.length
       ? `<ul>${gradedRows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           const sev = g.severity || g.grade || "";
           return `<li><strong>${esc(who)}</strong>${sev ? ` <span class="k-tag">${esc(sev)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("")}</ul>`
@@ -2033,7 +2036,7 @@
         const rows = Array.isArray(record.herb_drug_interactions_graded) ? record.herb_drug_interactions_graded : [];
         const list = rows.filter((g) => g && (g.with_label_zh || g.with_label_en)).map((g) => {
           const who = modeText(g.with_label_zh || g.with_label_en, g.with_label_en || g.with_label_zh);
-          const eff = modeText(g.effect_zh || g.effect_en, g.effect_en || g.effect_zh);
+          const eff = gradedEffect(g);
           return `<li><strong>${esc(who)}</strong>${g.severity ? ` <span class="k-tag">${esc(g.severity)}</span>` : ""}${eff ? ` — ${esc(eff)}` : ""}</li>`;
         }).join("");
         return (list ? `<ul>${list}</ul>` : "") + pair(record.herb_drug_interaction_note_zh, record.herb_drug_interaction_note_en);
@@ -3526,8 +3529,33 @@
     const rfTitle = (v) => (isRfObject(v)
       ? [v.rationale, v.source ? `${modeText("來源","Source")}: ${v.source}` : ""].filter(Boolean).join(" · ") : "");
 
-    const redFlagRows = (c) => {
-      const zh = asList(c.red_flags_zh), en = asList(c.red_flags_en), ids = asList(c.red_flag_record_ids);
+    /* 病名卡有 113 條紅旗的 source 寫的是內部出處(「reused from data/pathology/… entity cond.x (rf.x.y)」)。
+     * 檔案路徑與記錄 id 不是給讀卡的人看的:換成那張卡的病名,後面另寫的外部出處(NIDDK、MedlinePlus)照留。
+     * 有路徑卻抓不到卡片 id:提示裡不印來源,紅旗文字照印。抓到 id 卻查不到病名:entityLabel 會美化 id ——
+     * 今天引用到的 48 張卡都查得到,由 scripts/test-tdis-red-flag-render.js 守。 */
+    const rfForReader = (v) => {
+      const s = isRfObject(v) ? String(v.source || "") : "";
+      if (!/\bdata\/[a-z_]+\//.test(s)) return v;
+      const cards = [...new Set(s.match(/\b(?:cond|tdis)\.[a-z0-9_]+/g) || [])].map((id) => entityLabel(id)).join(modeText("、", ", "));
+      const original = (s.match(/(?:original evidence |\/ (?=MedlinePlus))(.+)$/) || [])[1];
+      return { ...v, source: [cards && modeText(`沿用卡片「${cards}」的紅旗`, `carried over from the card: ${cards}`), original].filter(Boolean).join(" · ") };
+    };
+
+    /* 紅旗的來源欄自己寫著還沒查證(「… flag for Ting to source-check」)的,清單開頭要講 ——
+     * 不然沒查證的紅旗跟查證過的看起來一樣可信。只看這張卡的 field_sources,不列名單:來源補成正式出處,
+     * 這一行就自己消失。開頭引了課件檔、只有補寫的那部分待查的,寫「部分」;其他一律當整份沒查證。 */
+    const rfSourceNote = (r) => {
+      const note = Object.entries(r.field_sources || {}).filter(([k]) => /^red_flags/.test(k)).flatMap(([, v]) => asList(v)).join("\n");
+      if (!/source-check\b/i.test(note)) return "";
+      const partial = /^curriculum\/\S/.test(note);
+      return `<p><span class="k-pill-warn">${esc(partial
+        ? modeText("部分紅旗來源尚未查證", "Some red flag sources not yet verified")
+        : modeText("紅旗來源尚未查證", "Red flag source not yet verified"))}</span></p>`;
+    };
+
+    /** sourceNote:印在清單開頭的一行,目前只有病名卡傳。病症卡也有來源欄寫著沒查證的,要不要標待裁(PROJECT_LOG 2026-12-23)。 */
+    const redFlagRows = (c, sourceNote = "") => {
+      const zh = asList(c.red_flags_zh).map(rfForReader), en = asList(c.red_flags_en).map(rfForReader), ids = asList(c.red_flag_record_ids);
       const n = Math.max(zh.length, en.length);
       if (!n) return "";
       const rows = [];
@@ -3538,11 +3566,14 @@
         // 物件永遠不會等於 registry 的 trigger 字串,所以 aligned 自然為 false ——
         // 那是對的:沒有對齊就不該掛 registry 的分級。
         const aligned = f && (f.trigger_zh === zh[i] || (en[i] && f.trigger_en === en[i]));
-        const v = aligned && f.tier ? RF_TIER_VOCAB[f.tier] : null;
-        // registry 沒對上時,用紅旗自己帶的 urgency_level(物件形狀才有)
+        // registry 沒對上時,用紅旗自己帶的 urgency_level(物件形狀才有)。這一欄有兩套詞彙(待裁 C4):
+        // 病症卡寫 urgent,病名卡有 10 條寫 registry 的 urgent_referral / routine_referral —— 兩套都認,
+        // 不然分級標籤會靜靜消失。兩套都查不到:不印標籤,紅旗文字照印。
         const u = isRfObject(zh[i]) ? zh[i].urgency_level : (isRfObject(en[i]) ? en[i].urgency_level : null);
+        const tier = aligned && f.tier ? f.tier : u;
+        const v = RF_TIER_VOCAB[tier] || null;
         const badge = v
-          ? `<span class="k-red-flag-tier ${RF_TIER_CLASS[f.tier] || ""}">${esc(modeText(v.zh, String(v.en || "").split(/[—(]/)[0].trim()))}</span>`
+          ? `<span class="k-red-flag-tier ${RF_TIER_CLASS[tier] || ""}">${esc(modeText(v.zh, String(v.en || "").split(/[—(]/)[0].trim()))}</span>`
           : (u && RF_URGENCY_LABEL[u]
             ? `<span class="k-red-flag-tier ${RF_URGENCY_CLASS[u] || ""}">${esc(modeText(RF_URGENCY_LABEL[u].zh, RF_URGENCY_LABEL[u].en))}</span>`
             : "");
@@ -3552,7 +3583,7 @@
           : esc(text) + (!isEnglishMode() && zhText && enText && zhText !== enText ? `<span class="kp-en" lang="en">${esc(enText)}</span>` : "");
         rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${warningText}</span></li>`);
       }
-      return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary><ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
+      return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary>${sourceNote}<ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
     };
 
     // `sources` (docs/CONDITION_CARD_TEMPLATE.md §3.4) is the canonical field —
@@ -4166,6 +4197,7 @@ ${treatmentBlock(c)}
     const renderTdis = (list) => list.map((t) => `
       <article class="k-card k-condition-card" data-record-id="${esc(t.id)}">
         <header><strong>${esc(displayLabel(t.name_zh,t.name_en))}</strong>${statusPill(t.review_status)}${hasRedFlags(t) ? "" : noFlagBadge()}</header>
+        ${redFlagRows(t, rfSourceNote(t))}
         <p class="k-meta">${esc(t.id)}${t.pinyin ? ` · ${esc(t.pinyin)}` : ""}${t.classical_source ? ` · ${esc(t.classical_source)}` : ""}</p>
         ${t.definition_zh || t.definition_en ? `<p>${esc(modeText(t.definition_zh || t.definition_en,t.definition_en || t.definition_zh))}</p>` : ""}
         ${asList(t.key_manifestation_ids).length ? `<p class="k-tags">${symptomChips(asList(t.key_manifestation_ids))}</p>` : ""}

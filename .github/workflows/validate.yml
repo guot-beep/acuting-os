@@ -287,6 +287,8 @@ jobs:
         run: node scripts/test-withheld-depth.js
       - name: per-point danger lines print in both languages (negative controls included)
         run: node scripts/test-point-danger-render.js
+      - name: graded drug interactions print their consequence, not just the drug name (negative control included)
+        run: node scripts/test-drug-interaction-render.js
       - name: point depth dossier (every depth claim beside the course line; warnings are not instructions)
         run: node scripts/test-point-depth-dossier.js
       - name: point depth dossier is current
@@ -765,6 +767,10 @@ jobs:
       # R3 兩條渲染路徑都讀 finding。負控 4/4 已驗(含「函式改名時 gate 要出聲」)。
       - name: red flag shapes (renderer must handle both string and object)
         run: node scripts/validate-red-flag-shapes.js
+      # 2026-12-23:中醫病名卡 160 張裡 159 張有急症紅旗,診斷頁一條都沒印 —— renderTdis 沒接 redFlagRows。
+      # 上面那支只看 redFlagRows 認不認得兩種形狀,看不到「有沒有人呼叫它」;這支跑真的渲染讀畫面。
+      - name: TCM disease cards print their own red flags (real renderer, both languages, negative controls included)
+        run: node scripts/test-tdis-red-flag-render.js
 
       # 2026-08-28:A1(a) 把方劑安全欄按方向拆成 contraindications_*/cautions_*,
       # 資料層零遺失、所有驗證器全綠、棘輪 flat —— 而卡面上少了 423 句,
