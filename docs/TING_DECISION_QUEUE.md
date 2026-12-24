@@ -13,6 +13,8 @@
 
 **等 SOL 的醫學複核(不用你看,SOL 裁完才會回到你這裡)**
 
+要貼給 SOL 的題組:[sol_batches_20261224](research_packs/sol_batches_20261224/README.md),10 份、47 題,從 N1 開始一次貼一份。S1–S4 已拆進題組。
+
 | # | 項目 | 數量 | 位置 |
 |---|---|---|---|
 | S1 | 期門、缺盆的刺法與深度 | 23 條 | `claude/lr14-st12-safety-review-20261222` |

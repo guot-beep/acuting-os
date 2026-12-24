@@ -476,7 +476,7 @@ t("2026-12-23 重交稿的四種新錯:中英結構不同、樣板句、壞句�
   for (const bad of ["Clinical anatomical safety caution (aligned to cautions_zh[1] for BL15): follow CNT.", "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.", "Clinical safety alignment (2): Maintain individualized CNT depth.", "Follow precautions listed on the canonical Chinese card."]) assert.ok(line(bad), bad);
   for (const ok of ["Chest pain needs immediate medical care.", "Avoid deep needling; follow Clean Needle Technique depth limits of 0.3-0.5 cun."]) assert.ok(!line(ok), ok);
   // 查證過程與研究包自評不印上卡
-  for (const bad of ["verified via NCBI efetch XML", "P18 Batch 3 稿", "Research pack rating: moderate", "研究包標示:中等", "待 SOL 裁定"]) assert.ok(K.INTERNAL_NOTE_RE.test(bad), bad);
+  for (const bad of ["verified via NCBI efetch XML", "P18 Batch 3 稿", "Research pack rating: moderate", "研究包標示:中等", "待 SOL 裁定", "（穴下緊鄰腎臟；已修正原「直刺 0.3～0.5 寸」）。"]) assert.ok(K.INTERNAL_NOTE_RE.test(bad), bad);
 });
 
 t("正式卡原有的英文引句一字不改就不重判;新寫的、改過的英文句照擋", () => {
