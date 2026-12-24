@@ -10035,6 +10035,26 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 #studyBody :is(.study-actions,.study-quiz) button { background:var(--panel); border:1px solid var(--line-strong); border-radius:12px; }
 #studyBody button:is([data-go=start],[data-go=next]) { color:white; background:var(--accent); border-color:var(--accent); }
 .study-view { padding:clamp(1rem,3vw,2rem); scroll-margin-top:9rem; }
+.cee { max-width: 60rem; margin: auto; overflow-wrap: anywhere; }
+.cee-key, .cee-domain small { color: var(--accent-dark); font-weight: 700; }
+.cee-domain { border-top: 1px solid var(--line-strong); }
+#studyBody .cee-domain > button { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: .9rem .65rem; gap: .5rem; }
+#studyBody .cee-domain > button[aria-expanded=true] { background: var(--accent); color: white; border-radius: .7rem; }
+.cee-domain > button[aria-expanded=true] small { color: inherit; }
+.cee-domain small { white-space: nowrap; }
+.cee-detail { padding: 1rem .5rem; }
+.cee-detail h4 { margin: 0 0 .7rem; }
+.cee-detail input { display: block; width: 100%; min-width: 0; font-size: 1rem; min-height: 44px; }
+.cee-groups, .cee-pages { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .65rem 0; }
+#studyBody .cee-groups button, #studyBody .cee-pages button { border: 1px solid var(--line-strong); border-radius: 1rem; padding: .5rem .8rem; }
+#studyBody .cee-groups button[aria-pressed=true] { background: var(--accent-dark); color: white; }
+#studyBody .cee-pages button:disabled { opacity: .5; cursor: default; }
+.cee-pages [role=status] { margin-right: auto; font-variant-numeric: tabular-nums; }
+.cee-cards { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); margin-bottom: 1rem; }
+#studyBody .cee-cards :is(button,a) { display: grid; text-align: left; gap: .35rem; align-content: start; border: 1px solid var(--line-strong); border-radius: .85rem; color: var(--ink); background: var(--panel); }
+#studyBody .cee-cards [lang=en] { display: block; margin: .25rem 0 0; color: var(--muted); font-weight: 400; }
+.cee-gap { border-inline-start: .25rem solid var(--gold); padding-inline-start: .8rem; }
+#studyBody .cee :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .study-view:focus { outline:none; }
 .study-columns { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,4vw,3.75rem); }
 .study-list { min-width:0; }

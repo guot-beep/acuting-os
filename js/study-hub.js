@@ -108,6 +108,129 @@
       placeholder="${text("搜尋附錄、卡名","Search appendix or card")}" value="${esc(filter)}"></div>
       <div id="studyEntries">${boardResults()}</div>`;
   }
+  // School coursework is separate from boardTags. Resolve membership against
+  // the loaded collections only. Never synthesize missing curriculum material.
+  const school = {domain:"",group:"",term:"",page:0,returnTo:""};
+  const schoolDomains = () => K.schoolExamScope?.domains || [];
+  const live = row => row && row.status !== "retired" && row.review_status !== "deprecated";
+  const sectionNames = {
+    acupoints:["經穴","Standard points"], extra_points:["經外奇穴","Extra points"],
+    symptoms:["症狀","Symptoms"], patterns:["證型","Patterns"], comparisons:["鑑別","Comparisons"]
+  };
+  function schoolGroups(domain) {
+    const m = domain.members;
+    if (!m) return [];
+    const app = globalThis.ACUTING_APP_DATA;
+    const points = globalThis.ACUTING_POINTS_361 || [];
+    const groups = [];
+    function add(key,kind,labels,records) {
+      const rows = (records || []).filter(live).filter(r => kind==="point" || kind==="channel" ? r.code : r.id);
+      groups.push({key,kind,labels,rows});
+    }
+    for (const key of m.point_categories || []) {
+      const category = app?.pointCategoryVocabulary?.categories?.find(c=>c.id===key);
+      add(key,"point",[category?.label_zh || key,category?.label_en || key],
+        points.filter(r=>r.point_categories?.includes(key)));
+    }
+    if (m.channels) add("channels","channel",["循行","Pathways"],
+      m.channels.map(code=>K.channelsAndCharts?.find(c=>c.code===code)));
+    if (m.exam_refs) add("exam","exam",["理學檢查","Exams"],
+      exams.filter(r=>r.curriculum_refs.some(ref=>ref.startsWith(m.exam_refs))));
+    const collections = {
+      acupoints:["point",points], extra_points:["point",app?.extraPoints],
+      symptoms:["symptom",K.symptoms?.records], patterns:["pattern",K.patternLibrary?.records],
+      comparisons:["comparison",K.comparisons?.records]
+    };
+    for (const key of m.collections || []) {
+      if (!Object.hasOwn(collections,key)) continue;
+      const [kind,rows] = collections[key];
+      add(key,kind,sectionNames[key],rows);
+    }
+    return groups;
+  }
+  const schoolPageSize = 16;
+  function schoolList(group) {
+    const {kind,rows} = group;
+    const term = school.term.trim().toLowerCase();
+    const matches = rows.filter(r=>!term || [r.code,r.nameZh,r.nameEn,r.name_zh,r.name_en,r.title_zh,r.title_en,r.pinyin]
+      .filter(Boolean).join(" ").toLowerCase().includes(term));
+    const pages = Math.ceil(matches.length/schoolPageSize);
+    school.page = Math.max(0,Math.min(school.page,pages-1));
+    const start = school.page*schoolPageSize;
+    const cards = matches.slice(start,start+schoolPageSize).map(r=>{
+      const key = kind==="channel" || kind==="point" ? r.code : r.id;
+      const zh = r.nameZh || r.name_zh || r.title_zh;
+      const en = r.nameEn || r.name_en || r.title_en || r.pinyin;
+      const title = english() && !en && zh ? "Chinese original · "+esc(zh) : pair(zh||"",en||"");
+      const label = r.code || (kind==="exam" ? "SWCS 2 · "+number(r) : text(...group.labels));
+      const body = `<small>${esc(label)} <span aria-hidden="true">↗</span></small><strong>${title || esc(key)}</strong>`;
+      const attrs = `data-school-card="${esc(key)}" data-kind="${kind}"`;
+      return kind==="point" ? `<a ${attrs} href="#point/${encodeURIComponent(key)}">${body}</a>` :
+        `<button type="button" ${attrs}>${body}</button>`;
+    }).join("");
+    return `<div class="cee-pages">
+      <span role="status">${matches.length ? `${start+1}–${Math.min(start+schoolPageSize,matches.length)} / ${matches.length}` :
+        (rows.length ? text("找不到符合的卡片","No matching cards") : text("此組資料未載入","Group unavailable"))}</span>
+      ${pages>1 ? `<button type="button" data-school-page="-1" ${school.page===0?"disabled":""}>${text("上一頁","Previous")}</button>
+      <button type="button" data-school-page="1" ${school.page===pages-1?"disabled":""}>${text("下一頁","Next")}</button>` : ""}
+      </div><div class="cee-cards">${cards}</div>`;
+  }
+  function schoolDetail(d) {
+    const groups = schoolGroups(d);
+    const current = groups.find(g=>g.key===school.group) || groups[0];
+    const gap = d.gap_zh ? `<p class="cee-gap">${english() ? "Chinese original · " : ""}<span lang="zh-Hant">${esc(d.gap_zh)}</span></p>` : "";
+    const sources = (d.course_sources||[]).map(path=>`<li>${esc(path.split("/").pop())}</li>`).join("");
+    return `<section class="cee-detail" tabindex="-1">
+      <h4>${pair(d.title_zh,d.title_en)}</h4>
+      ${current ? `<div class="cee-groups">${groups.length>1 ? groups.map(g=>`<button type="button" data-school-group="${esc(g.key)}" aria-pressed="${current===g}">${pair(...g.labels)} · ${g.rows.length}</button>`).join("") : ""}</div>
+        <label>${text("查這一組","Search this group")} <input id="ceeQuery" type="search" autocomplete="off" value="${esc(school.term)}"></label>
+        <div id="ceeResults">${schoolList(current)}</div>` :
+        `<strong>${text("尚無可核對的卡片","No linked study cards")}</strong>${gap}`}
+      ${sources ? `<details><summary>${text("課件來源","Course sources")} · ${d.course_sources.length}</summary><ul>${sources}</ul></details>` : ""}
+    </section>`;
+  }
+  function schoolStudy() {
+    const domains = schoolDomains();
+    const linked = domains.filter(d=>d.members).length;
+    return `<section class="cee">
+      <h3>${pair("入診考","Clinic Entry Exam")}</h3>
+      <p>${pair("依課件整理，非學校官方範圍","Based on coursework. Not the official school exam outline.")}</p>
+      <p class="cee-key">${text("有卡片","Linked")} ${linked} / ${domains.length} · ${text("缺口","Gaps")} ${domains.length-linked}</p>
+      ${domains.map(d=>`<div class="cee-domain">
+        <button type="button" data-school-domain="${esc(d.id)}" aria-expanded="${school.domain===d.id}">
+          <span>${pair(d.title_zh,d.title_en)}</span>
+          <small>${d.members ? "" : text("缺口","Gap")} ${school.domain===d.id?"−":"+"}</small>
+        </button>${school.domain===d.id ? schoolDetail(d) : ""}
+      </div>`).join("")}
+    </section>`;
+  }
+  function schoolAction(button) {
+    const {schoolCard:key,kind,schoolDomain,schoolGroup,schoolPage} = button.dataset;
+    if (key) {
+      if (kind==="exam") return api.openExam(key);
+      if (kind==="pattern") return api.openPattern(key);
+      school.returnTo=key;
+      if (kind==="point") return; // Native point deep link.
+      if (kind==="channel") {
+        window.addEventListener("hashchange",()=>{
+          if(location.hash==="#ws/channels") document.querySelector(`.meridian-pill-btn[data-ch-code="${CSS.escape(key)}"]`)?.click();
+        },{once:true});
+        location.hash="ws/channels";
+        return;
+      }
+      return globalThis.AcuTingExplorer.navigate(kind,key);
+    }
+    if (schoolDomain || schoolGroup) {
+      if (schoolDomain) school.domain=school.domain===schoolDomain?"":schoolDomain;
+      Object.assign(school,{group:schoolGroup||"",term:"",page:0});
+    } else school.page+=Number(schoolPage);
+    render();
+    const focus = schoolDomain ? host.querySelector(`[data-school-domain="${CSS.escape(schoolDomain)}"]`) :
+      schoolGroup ? host.querySelector('[data-school-group][aria-pressed="true"]') :
+      host.querySelector("[data-school-card]");
+    focus?.focus({preventScroll:true});
+    focus?.scrollIntoView({block:"nearest"});
+  }
   function overview() {
     const gap = K.boardTags?.unmatched?.filter(item => item.exam === "CH" && item.node === "CH Appendix C");
     const groups=[
@@ -132,6 +255,7 @@
         ${gap?.length ? `<details><summary>${text("附錄 C 未連到卡片","Unlinked Appendix C entries")} (${gap.length})</summary>${gap.map(item=>`<p>${esc(item.entry)}</p>`).join("")}</details>` : ""}
         ${K.boardTags?.coverage?.["ACPL Appendix A"] ? link("outline","針灸與生醫","ACPL · BIO") : ""}
         <h3>${pair("校內課程與考試","Coursework & exams")}</h3>
+        ${schoolDomains().length ? link("school","入診考課件分類","Clinic Entry Exam coursework",String(schoolDomains().length)) : ""}
         ${link(board,"入診考與國考","Clinic Entry Exam · Board Exam", "Board Prep")}
         <p>${text("在 Board Prep 選入診考練中醫基礎，或選國考看進度與弱項。","In Board Prep, choose Clinic Entry Exam for foundations or Board Exam for progress and weak topics.")}</p>
         <div class="study-courses">
@@ -197,6 +321,16 @@
     if (!exams) init();
     const ready = pool.length >= 5;
     const resume = round && round.index < round.questions.length;
+    if (view==="school") {
+      host.innerHTML = `<button type="button" data-go="overview">← ${text("學習總覽","Overview")}</button>
+        <div class="study-view" tabindex="-1">${schoolStudy()}</div>`;
+      if (focus) {
+        const title = host.querySelector(".study-view");
+        title.focus({preventScroll:true});
+        title.scrollIntoView({block:"start"});
+      }
+      return;
+    }
     host.innerHTML = `<div class="study-lab">
       <div><p class="eyebrow">SWCS 2　/　LAB</p><h3>${pair("理學檢查","Physical examination")}</h3>
       <p>${text("本頁已練","Practiced here")} ${seen.size} / ${pool.length}　·　${text("重整後清除","Resets on reload")}</p></div>
@@ -214,6 +348,8 @@
     }
   }
   host.addEventListener("click", e => {
+    const schoolButton = e.target.closest("[data-school-domain],[data-school-group],[data-school-page],[data-school-card]");
+    if (schoolButton && !schoolButton.disabled) return schoolAction(schoolButton);
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
     const {exam, go, answer, cond} = b.dataset;
@@ -236,6 +372,13 @@
     render(true);
   });
   host.addEventListener("input", e => {
+    if (e.target.id==="ceeQuery") {
+      school.term=e.target.value;
+      school.page=0;
+      const groups=schoolGroups(schoolDomains().find(d=>d.id===school.domain));
+      host.querySelector("#ceeResults").innerHTML=schoolList(groups.find(g=>g.key===school.group)||groups[0]);
+      return;
+    }
     if (e.target.id === "studyAppendix" || e.target.id === "studyTerm") {
       if (e.target.id === "studyAppendix") {
         node = e.target.value;
@@ -250,7 +393,14 @@
     host.querySelector("#studyResults").innerHTML = results();
   });
   function activate() {
-    if (document.body.dataset.activeWs === "study") render();
+    if (document.body.dataset.activeWs !== "study") return;
+    render();
+    if (view==="school" && school.returnTo) {
+      const card=host.querySelector(`[data-school-card="${CSS.escape(school.returnTo)}"]`);
+      school.returnTo="";
+      card?.focus({preventScroll:true});
+      card?.scrollIntoView({block:"nearest"});
+    }
   }
   window.addEventListener("hashchange", activate);
   document.addEventListener("acuting:content-mode", activate);

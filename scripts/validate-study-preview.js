@@ -22,6 +22,36 @@ async page=>{
           await host.evaluate(h=>h.scrollIntoView({block:"start"}));
           await p.screenshot({path:"output/playwright/c4-study-"+width+".png"});
         }
+        // Verify the additional school tree without treating it as a board appendix.
+        await host.locator('[data-go="school"]').click();
+        if(await host.locator('[data-school-domain]').count()!==17)throw Error("School domains");
+        await host.locator('[data-school-domain="cee.cnt_safety"]').click();
+        if(await host.locator("[data-school-card]").count() || !await host.locator(".cee-gap").isVisible())throw Error("CNT scope gap");
+        await host.locator('[data-school-domain="cee.location_needling"]').click();
+        if(await host.locator("[data-school-card]").count()!==16)throw Error("School pagination");
+        await host.locator("#ceeQuery").fill("ST36");
+        const point=host.locator('[data-school-card="ST36"]');
+        if(await point.getAttribute("href")!=="#point/ST36")throw Error("School point reference");
+        if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error("Coursework overflow "+width);
+        if(language==="english" && [390,1280].includes(width)){
+          await host.locator(".cee-detail").evaluate(n=>n.scrollIntoView({block:"center"}));
+          await p.screenshot({path:"output/playwright/p11-school-"+width+".png"});
+        }
+        await point.press("Enter");
+        await p.waitForFunction(()=>document.body.dataset.activeWs==="acu" && location.hash==="#point/ST36");
+        await p.goBack();
+        await p.waitForFunction(()=>document.activeElement?.dataset.schoolCard==="ST36",null,{timeout:5000});
+        if(await host.locator("#ceeQuery").inputValue()!=="ST36")throw Error("School search lost");
+        await host.locator('[data-school-domain="cee.channels_extra"]').click();
+        await host.locator('[data-school-card="Du"]').click();
+        await p.waitForFunction(()=>document.querySelector('.meridian-pill-btn.active[data-ch-code="Du"]'),null,{timeout:5000});
+        await p.goBack();
+        await p.waitForFunction(()=>document.activeElement?.dataset.schoolCard==="Du",null,{timeout:5000});
+        await host.locator('[data-school-domain="cee.physical_exam"]').click();
+        await host.locator('[data-school-card]').first().click();
+        if(!await p.locator(".kv-exam [data-exam-guidance]").isVisible())throw Error("Original exam unavailable");
+        await p.keyboard.press("Escape");
+        await host.locator('[data-go="overview"]').click();
         await host.locator('[data-go="browse"]').first().click();
         await host.locator("#studyRegion").selectOption("shoulder");
         const n=await host.locator("[data-exam]").count();
