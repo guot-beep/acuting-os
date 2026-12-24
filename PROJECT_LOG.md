@@ -6,6 +6,11 @@
 - 翻譯缺口重算:main 的舊口徑仍是 608;依實際顯示重算是 1,023 個候選(`report-render-translation-gaps.js --rendered`)。缺譯交 Antigravity,沒有自行補醫學內容。
 - 沒收的一項:Codex 未提交的「手機工具列移到頁首」,屬版面變動,要 Ting 決定。
 
+## 2026-12-24 — Codex P09｜全站英文與雙語顯示（修 bug）
+- 整合 6e8527e9 與 cfcd6fdc 的顯示差異，同步主線 53bd0a20 的閱讀與考綱修正。安全規則、資料與實際病例未改。
+- 英文 19 區含中文節點桌/手 3867/3886 → 1036/1036，未標來源 0。主線舊口徑 608，依顯示重算 1023 候選，缺英 226。
+- Chromium 76 格、33 項，Interaction audit passed. warnings 0 / failures 0。紅旗、刺深、交互、庫存通過。課件錨點 445/448 可確認，指錯 0。
+- 缺中 178、混寫 240、長度差 379 待原資料線判讀。矩陣見 docs/AI_TEAM_HANDOFF.md。P11 另線，未合併至 main 或部署。
 
 # 2026-12-24 — Package 20 送 SOL 裁定:21 張 0 張核准,派回 Antigravity(Claude;Ting「SOL 審完了,整合 Package 20」「你要問甚麼自己掌控介面後去SOL問」)
 
