@@ -1,0 +1,691 @@
+{
+  "package_id": "package12",
+  "artifact": "p12_atomic_56_drugs_112_en_notes_rewritten",
+  "base_main_sha": "fa8b3248",
+  "reference_claude_branch": "claude/p12-atomic-staging-20261221 @ 4c02c204",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "totals": {
+    "drugs_covered": 56,
+    "fields_rewritten": 112,
+    "template_strings_remaining": 0
+  },
+  "additional_taxonomy_typo_flagged": {
+    "target": "p12_atomic_taxonomy.patch.json (G-CSF receptor location)",
+    "fix": "骨髓骨髓系前驅細胞 -> 骨髓的骨髓系前驅細胞"
+  },
+  "items": [
+    {
+      "record_id": "drug.enalapril",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "高鉀草藥濃煎或低鈉高鉀代鹽具疊加高血鉀風險；避免高劑量甘草（升壓拮抗藥效）與麻黃（升壓與心律風險）。",
+      "rewritten_en": "Concentrated high-potassium herbal decoctions or low-sodium potassium salt substitutes add hyperkalemia risk; avoid high-dose licorice (Gan Cao, elevates blood pressure and antagonizes antihypertensive effect) and ephedra (Ma Huang, hypertension and arrhythmia risk)."
+    },
+    {
+      "record_id": "drug.enalapril",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "留意起立頭暈並緩慢起身；若病人久咳不癒須辨識是否為藥物乾咳；若見臉唇舌腫脹喘鳴立即撥打 911 急救。",
+      "rewritten_en": "Watch for orthostatic dizziness and have the patient rise slowly; if a chronic dry cough persists, consider ACE-inhibitor-induced cough; call 911 immediately if facial, lip, or tongue swelling or stridor develops (angioedema)."
+    },
+    {
+      "record_id": "drug.ramipril",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免高劑量甘草（升壓）與麻黃；腎病者留意高鉀草藥濃煎與代鹽疊加高血鉀。",
+      "rewritten_en": "Avoid high-dose licorice (Gan Cao, elevates blood pressure) and ephedra (Ma Huang); in chronic kidney disease, watch for additive hyperkalemia with concentrated high-potassium herbal decoctions or potassium salt substitutes."
+    },
+    {
+      "record_id": "drug.ramipril",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "姿勢轉換宜緩慢防姿勢性低血壓；臉唇舌腫脹或突發喘鳴立即撥打 911。",
+      "rewritten_en": "Change positions slowly after treatment to prevent orthostatic hypotension; call 911 immediately for facial, lip, or tongue swelling or sudden stridor."
+    },
+    {
+      "record_id": "drug.candesartan",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免高劑量甘草與麻黃；慢性腎病病人避免高鉀代鹽與高鉀濃煎草藥。",
+      "rewritten_en": "Avoid high-dose licorice (Gan Cao) and ephedra (Ma Huang); patients with chronic kidney disease should avoid potassium salt substitutes and high-potassium concentrated herbal decoctions."
+    },
+    {
+      "record_id": "drug.candesartan",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "起針後緩慢坐起以防姿勢性低血壓；留意心衰病人體重水腫或呼吸困難變化。",
+      "rewritten_en": "Have the patient sit up slowly after needle removal to prevent orthostatic hypotension; monitor heart-failure patients for sudden weight gain, worsening edema, or dyspnea."
+    },
+    {
+      "record_id": "drug.irbesartan",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免高劑量甘草（升壓）與麻黃；糖尿病腎病病人審慎避免高鉀補充劑與腎毒性草藥。",
+      "rewritten_en": "Avoid high-dose licorice (Gan Cao, elevates blood pressure) and ephedra (Ma Huang); patients with diabetic nephropathy should carefully avoid high-potassium supplements and nephrotoxic herbs."
+    },
+    {
+      "record_id": "drug.irbesartan",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "留意糖尿病神經病變合併姿勢性低血壓，起針後緩慢坐起並留意血糖狀態。",
+      "rewritten_en": "Watch for orthostatic hypotension compounded by diabetic neuropathy; rise slowly after needle removal and check glycemic stability."
+    },
+    {
+      "record_id": "drug.olmesartan",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "若病人長期服奧美沙坦合併久瀉消瘦，切勿單當作脾腎陽虛開中藥止瀉，須即刻轉診內科評估停藥；並避甘草與麻黃。",
+      "rewritten_en": "If a patient on long-term olmesartan develops chronic diarrhea and weight loss, do not simply treat as Spleen-Kidney Yang deficiency with antidiarrheal herbs—refer promptly to internal medicine to evaluate discontinuation; also avoid licorice (Gan Cao) and ephedra (Ma Huang)."
+    },
+    {
+      "record_id": "drug.olmesartan",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "高警訊臨床辨識：病人因慢性頑固水瀉消瘦求診針灸且正服奧美沙坦時，應高度懷疑藥物誘發類乳糜瀉腸病變並儘速轉診原處方醫師！",
+      "rewritten_en": "High-alert clinical recognition: if a patient taking olmesartan seeks acupuncture for chronic refractory watery diarrhea and weight loss, strongly suspect olmesartan-induced sprue-like enteropathy and refer urgently to the prescriber."
+    },
+    {
+      "record_id": "drug.telmisartan",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免甘草與麻黃；若同時服用毛地黃與替米沙坦須防中藥引起低血鉀誘發地高辛中毒。",
+      "rewritten_en": "Avoid licorice (Gan Cao) and ephedra (Ma Huang); if taking digoxin concurrently with telmisartan, guard against herb-induced hypokalemia precipitating digoxin toxicity."
+    },
+    {
+      "record_id": "drug.telmisartan",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "起針緩慢起身防姿勢性低血壓；注意病人是否同時服用地高辛並篩查噁心視覺異常。",
+      "rewritten_en": "Rise slowly after needle removal to prevent orthostatic hypotension; check for concurrent digoxin use and screen for nausea or visual disturbances."
+    },
+    {
+      "record_id": "drug.bisoprolol",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免麻黃（拮抗降壓並誘發心律波動）與高劑量甘草；慎防大劑量烏頭類與心率藥物交互。",
+      "rewritten_en": "Avoid ephedra (Ma Huang, antagonizes blood-pressure lowering and triggers arrhythmia) and high-dose licorice (Gan Cao); use caution with high-dose aconite preparations interacting with heart-rate-controlling therapy."
+    },
+    {
+      "record_id": "drug.bisoprolol",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "進針前測靜息脈率（若 <50 次/分伴頭暈暈厥即轉診）；留意四肢冰冷常屬藥物效應而非純陽虛。",
+      "rewritten_en": "Measure resting pulse before needling (refer promptly if below 50 bpm with dizziness or syncope); note that cold extremities often reflect beta-blocker pharmacology rather than pure Yang deficiency."
+    },
+    {
+      "record_id": "drug.torsemide",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁併用甘草（雙重疊加嚴重低血鉀與心律不整風險！）及刺激性瀉下藥（大黃、番瀉葉）；慎用大劑量利水藥疊加脫水。",
+      "rewritten_en": "Strictly avoid concurrent licorice (Gan Cao, compounds severe hypokalemia and arrhythmia risk) and stimulant laxative herbs (rhubarb/Da Huang, senna/Fan Xie Ye); use caution with high-dose diuretic herbs that can compound dehydration."
+    },
+    {
+      "record_id": "drug.torsemide",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "提醒病人避免過度脫水並留意姿勢性低血壓；新發耳鳴聽力下降、劇烈小腿抽筋心悸或大腳趾急性痛風須即回診驗電解質。",
+      "rewritten_en": "Remind patients to avoid dehydration and watch for orthostatic hypotension; refer promptly for electrolyte testing if new tinnitus or hearing loss, severe calf cramps with palpitations, or acute first-toe gout flares occur."
+    },
+    {
+      "record_id": "drug.bumetanide",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁併用甘草（嚴重疊加低血鉀與心律不整風險）及刺激性瀉下中藥；避免大劑量利水藥疊加脫水。",
+      "rewritten_en": "Strictly avoid concurrent licorice (Gan Cao, compounds severe hypokalemia and arrhythmia risk) and stimulant laxative herbs; avoid high-dose diuretic herbs that compound volume depletion."
+    },
+    {
+      "record_id": "drug.bumetanide",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "問診注意全身抽筋痠痛可能源於布美他尼與低血鉀／低血鎂；起針放慢以防姿勢性暈眩。",
+      "rewritten_en": "During intake, recognize that generalized muscle cramps and aches may stem from bumetanide-induced hypokalemia or hypomagnesemia; have the patient rise slowly after needling to prevent orthostatic dizziness."
+    },
+    {
+      "record_id": "drug.amiloride",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁高鉀低鈉代鹽與高鉀濃煎草藥濃縮劑（疊加致命高血鉀）；避免甘草干擾電解質平衡。",
+      "rewritten_en": "Strictly avoid high-potassium salt substitutes and concentrated high-potassium herbal decoctions (additive life-threatening hyperkalemia); avoid licorice (Gan Cao) interfering with electrolyte balance."
+    },
+    {
+      "record_id": "drug.amiloride",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "若病人出現突發廣泛肌無力、肢端麻木或心悸／心跳過緩，高度警覺嚴重高血鉀並立即轉急診！",
+      "rewritten_en": "If the patient develops sudden generalized muscle weakness, acral paresthesias, or palpitations/bradycardia, suspect severe hyperkalemia and refer immediately to emergency care."
+    },
+    {
+      "record_id": "drug.doxazosin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免麻黃（拮抗降壓）與過量鎮靜／擴血管補品疊加頭暈跌倒。",
+      "rewritten_en": "Avoid ephedra (Ma Huang, antagonizes antihypertensive effect) and excessive sedative or vasodilatory supplements that compound dizziness and fall risk."
+    },
+    {
+      "record_id": "drug.doxazosin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "極高姿勢性頭暈風險：針刺結束起針後務必先坐床緣 1–2 分鐘確認無頭暈再緩慢站起，防診間暈厥跌倒！",
+      "rewritten_en": "Very high orthostatic dizziness risk: after needle removal, have the patient sit on the table edge for 1 to 2 minutes to confirm absence of dizziness before standing slowly to prevent in-clinic syncope or falls."
+    },
+    {
+      "record_id": "drug.pravastatin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免併用紅麴（含天然洛伐他汀成分，疊加橫紋肌溶解與肝損風險）；避免併用已知肝毒性草藥（何首烏、雷公藤）。",
+      "rewritten_en": "Avoid red yeast rice (Hong Qu, contains natural lovastatin and compounds rhabdomyolysis and hepatotoxicity risk) and known hepatotoxic herbs (such as He Shou Wu or Lei Gong Teng)."
+    },
+    {
+      "record_id": "drug.pravastatin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "門診遇廣泛近端肌痛無力或茶色尿須與一般肌筋膜痛鑑別，立即轉診驗肌酸激酶與腎功能排除橫紋肌溶解！",
+      "rewritten_en": "Differentiate diffuse proximal muscle pain, weakness, or dark tea-colored urine from routine myofascial pain—refer immediately for creatine kinase and renal function testing to rule out rhabdomyolysis."
+    },
+    {
+      "record_id": "drug.liraglutide",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "胃排空延緩易使苦寒濃煎湯劑加重噁心；併用降糖草藥且有併用胰島素或磺醯脲類時須防低血糖。",
+      "rewritten_en": "Delayed gastric emptying can cause bitter-cold concentrated herbal decoctions to worsen nausea; monitor for hypoglycemia if combined with glucose-lowering herbs alongside insulin or sulfonylureas."
+    },
+    {
+      "record_id": "drug.liraglutide",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "避開近期皮下注射點針刺；若因噁心求診針灸須先排除劇烈持續上腹痛放射至背部（急性胰臟炎立即急診！）。",
+      "rewritten_en": "Avoid needling directly over recent subcutaneous injection sites; if a patient seeks acupuncture for nausea, first rule out severe persistent epigastric pain radiating to the back (acute pancreatitis requires immediate emergency care)."
+    },
+    {
+      "record_id": "drug.dulaglutide",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "苦寒濃煎中藥可能加重噁心腹脹；若併用胰島素／磺醯脲類與降糖草藥須密切追蹤血糖。",
+      "rewritten_en": "Bitter-cold concentrated herbal decoctions may aggravate nausea and bloating; closely monitor blood glucose if glucose-lowering herbs are used alongside insulin or sulfonylureas."
+    },
+    {
+      "record_id": "drug.dulaglutide",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "避開皮下注射處進針；劇烈持續上腹痛放射至背部或反覆嘔吐少尿立即轉急診排除胰臟炎與急性腎損。",
+      "rewritten_en": "Avoid needling over subcutaneous injection sites; refer immediately to emergency care for severe persistent epigastric pain radiating to the back or repeated vomiting with oliguria to exclude pancreatitis or acute kidney injury."
+    },
+    {
+      "record_id": "drug.citalopram",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁併用聖約翰草（明確人體臨床血清素症候群風險！）；避免甘草（低血鉀誘發西酞普蘭 QT 心律不整！）；審慎併用活血抗血小板草藥。",
+      "rewritten_en": "Strictly avoid concurrent St. John's wort (established human clinical risk of serotonin syndrome); avoid licorice (Gan Cao, hypokalemia increases citalopram QT arrhythmia risk); use blood-invigorating antiplatelet herbs cautiously."
+    },
+    {
+      "record_id": "drug.citalopram",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "留意輕度出血瘀青傾向；若見高燒、肌肉抽搐陣攣、大汗與躁動（血清素症候群）或暈厥心悸（QT 延長）立即撥打 911 急救！",
+      "rewritten_en": "Watch for mild bruising or bleeding tendency; call 911 immediately for high fever, clonus or muscle twitching, diaphoresis, and agitation (serotonin syndrome) or syncope and palpitations (QT prolongation)."
+    },
+    {
+      "record_id": "drug.paroxetine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁併用聖約翰草（血清素症候群）；審慎併用活血抗血小板草藥與鎮靜草藥（疊加嗜睡跌倒）。",
+      "rewritten_en": "Strictly avoid St. John's wort (serotonin syndrome risk); use caution with blood-invigorating antiplatelet herbs and sedating herbs (additive drowsiness and fall risk)."
+    },
+    {
+      "record_id": "drug.paroxetine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "絕不可建議病人自行驟停帕羅西汀（極易引發嚴重戒斷頭暈與電擊感！）；問診若病人服他莫昔芬且同服帕羅西汀須提醒儘速與腫瘤科／藥師核對！",
+      "rewritten_en": "Never advise abrupt self-discontinuation of paroxetine (high risk of severe withdrawal dizziness and electric-shock sensations); if a patient takes tamoxifen concurrently with paroxetine, advise prompt verification with oncology or a pharmacist."
+    },
+    {
+      "record_id": "drug.diazepam",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免疊加鎮靜草藥（卡瓦椒、纈草等）與酒精；避免聖約翰草（誘導代謝致戒斷發作風險）。",
+      "rewritten_en": "Avoid additive sedative herbs (such as kava or valerian) and alcohol; avoid St. John's wort (metabolic induction may reduce diazepam levels and precipitate withdrawal)."
+    },
+    {
+      "record_id": "drug.diazepam",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "上下診療床嚴防跌倒；即使針灸改善焦慮或肌肉緊繃，絕不可建議病人驟停地西泮（須由處方醫師漸進減量防戒斷癲癇！）。",
+      "rewritten_en": "Prevent falls when getting on and off the treatment table; even if acupuncture improves anxiety or muscle tension, never advise abrupt discontinuation of diazepam (tapering must be managed by the prescriber to prevent withdrawal seizures)."
+    },
+    {
+      "record_id": "drug.oxcarbazepine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "若出現任何新發皮疹嚴禁以中藥清熱自行處理，須即刻急診排除 SJS／TEN；避免聖約翰草。",
+      "rewritten_en": "Never treat any new-onset rash independently with heat-clearing herbs—refer immediately to emergency care to exclude Stevens-Johnson syndrome or toxic epidermal necrolysis; avoid St. John's wort."
+    },
+    {
+      "record_id": "drug.oxcarbazepine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "三叉神經痛病人常用本藥：若病人突發頭痛噁心、神智遲鈍或走路不穩，須警覺藥物性嚴重低血鈉立即轉診抽血！見任何皮疹／口腔潰瘍立即急診。",
+      "rewritten_en": "Commonly prescribed for trigeminal neuralgia: if sudden headache, nausea, mental slowing, or gait instability occurs, suspect drug-induced severe hyponatremia and refer promptly for serum sodium testing; any rash or oral ulceration requires immediate emergency evaluation."
+    },
+    {
+      "record_id": "drug.indomethacin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免疊加活血抗血小板草藥（丹參、當歸、紅花、銀杏——疊加出血風險）及含水楊酸外用／複方製品。",
+      "rewritten_en": "Avoid additive blood-invigorating antiplatelet herbs (Dan Shen, Dang Gui, Hong Hua, ginkgo—compounded bleeding risk) and salicylate-containing topical or combination products."
+    },
+    {
+      "record_id": "drug.indomethacin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "具顯著血小板抑制與胃出血風險：禁用放血與重刮痧，出針確實壓迫止血；若高齡病人突發前額頭痛或意識模糊須警覺本藥中樞副作用；黑便／吐血立即急診。",
+      "rewritten_en": "Significant platelet inhibition and GI bleeding risk: avoid bloodletting and heavy gua sha, and apply firm hemostasis upon needle removal; in older adults, new frontal headache or confusion may indicate CNS adverse effects; melena or hematemesis requires immediate emergency care."
+    },
+    {
+      "record_id": "drug.baclofen",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免併用鎮靜草藥（卡瓦椒、纈草）及酒精以免加重昏沉跌倒。",
+      "rewritten_en": "Avoid concurrent sedative herbs (kava, valerian) and alcohol to prevent compounded somnolence and falls."
+    },
+    {
+      "record_id": "drug.baclofen",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "上下診療床防跌倒；絕對不可建議病人因針灸舒緩痙攣而自行停藥（驟停可致幻覺、癲癇與高燒急症！）；若見突發高燒躁動幻覺或急性意識不清（尤其腎病病人）立即撥打 911！",
+      "rewritten_en": "Guard against falls on and off the table; never advise stopping baclofen even if acupuncture eases spasticity (abrupt withdrawal can cause hallucinations, seizures, and hyperthermia); call 911 immediately for sudden fever, agitation, hallucinations, or acute confusion (especially in renal impairment)."
+    },
+    {
+      "record_id": "drug.tizanidine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免併用肝毒性草藥（何首烏、雷公藤）及鎮靜草藥（卡瓦椒、纈草）；避免突然大量飲茶或戒菸劇變（菸草影響 CYP1A2）。",
+      "rewritten_en": "Avoid hepatotoxic herbs (He Shou Wu, Lei Gong Teng) and sedative herbs (kava, valerian); avoid abrupt major changes in heavy tea intake or smoking status (tobacco smoke modulates CYP1A2)."
+    },
+    {
+      "record_id": "drug.tizanidine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "門診常見嚴重口乾、昏沉與起身頭暈：起針後務必先坐穩確認血壓意識再起身；若病人同時因泌尿道感染獲開環丙沙星（ciprofloxacin），立即提醒核對處方醫師／藥師（絕對禁忌！）。",
+      "rewritten_en": "Severe dry mouth, drowsiness, and orthostatic dizziness are common: have the patient sit steadily to verify blood pressure and alertness before standing; if ciprofloxacin was newly prescribed (e.g., for UTI), immediately advise contacting the prescriber or pharmacist (absolute contraindication)."
+    },
+    {
+      "record_id": "drug.esomeprazole",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免聖約翰草（誘導代謝降效）；服中藥補鐵／礦物方時注意胃酸降低可能減少鐵吸收；若久服逾年應提醒追蹤 B12 與血鎂。",
+      "rewritten_en": "Avoid St. John's wort (metabolic induction reduces efficacy); note that reduced gastric acid may impair iron absorption from iron-rich or mineral formulas; for therapy exceeding 1 year, remind patients to discuss vitamin B12 and magnesium monitoring."
+    },
+    {
+      "record_id": "drug.esomeprazole",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "若病人同時服氯吡格雷（Plavix）與 Nexium 須提醒向心臟科／藥師核對！若見吞嚥困難、黑便或體重減輕（紅旗）立即轉診腸胃鏡檢查。",
+      "rewritten_en": "If taking clopidogrel alongside esomeprazole, advise prompt verification with cardiology or a pharmacist; refer immediately for GI endoscopy evaluation if dysphagia, melena, or unintentional weight loss (alarm symptoms) appear."
+    },
+    {
+      "record_id": "drug.levalbuterol",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁併用麻黃（疊加擬交感心搏過速、高血壓與心律不整風險！）；避免過量咖啡因／辛弗林；高劑量甘草會加重低血鉀。",
+      "rewritten_en": "Strictly avoid ephedra (Ma Huang, additive sympathomimetic tachycardia, hypertension, and arrhythmia); avoid excessive caffeine or synephrine; high-dose licorice (Gan Cao) can worsen hypokalemia."
+    },
+    {
+      "record_id": "drug.levalbuterol",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "病人務必隨身攜帶急救吸入器進診間！若出現說話不成句、呼吸輔助肌明顯收縮、嘴唇發紫或急救吸入無效（氣喘重積危象），立即撥打 911 急救，切勿單靠針灸處理急性缺氧！",
+      "rewritten_en": "Ensure the patient brings their rescue inhaler to every visit; if unable to speak in full sentences, using accessory respiratory muscles prominently, cyanotic, or unresponsive to rescue inhalation (status asthmaticus), call 911 immediately—never rely on acupuncture alone for acute hypoxia."
+    },
+    {
+      "record_id": "drug.ipratropium",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "全身吸收極低，無顯著代謝交互作用；避免併用含莨菪鹼之強抗膽鹼草藥（洋金花）。",
+      "rewritten_en": "Minimal systemic absorption with no major hepatic metabolic interactions; avoid strong belladonna-alkaloid anticholinergic herbs (such as Yang Jin Hua / Datura)."
+    },
+    {
+      "record_id": "drug.ipratropium",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "提醒慢性阻塞性肺病（肺氣腫／肺大泡）病人於胸背部針刺具極高氣胸風險——嚴格禁止胸背直刺深刺，改以淺斜／平刺或安全遠端穴位！若見霧化後單眼劇痛視糊見光暈立即眼科急診。",
+      "rewritten_en": "Patients with COPD (emphysema/bullae) carry high pneumothorax risk on thoracic and dorsal points—strictly prohibit deep perpendicular thoracic needling and use shallow oblique/transverse or safe distal points; refer immediately to emergency ophthalmology for unilateral eye pain, blurred vision, or halos after nebulization."
+    },
+    {
+      "record_id": "drug.medroxyprogesterone",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "使用口服劑型時避免聖約翰草；若病人因無月經求診中醫「通經活血」，務必先問清楚是否正施打 Depo-Provera（藥物預期無月經，切勿誤當血瘀閉經猛攻破血！）。",
+      "rewritten_en": "Avoid St. John's wort with oral formulations; if a patient seeks TCM blood-moving therapy for amenorrhea, first verify whether she receives injectable Depo-Provera (expected drug-induced amenorrhea—do not misdiagnose as blood-stasis amenorrhea and aggressively break blood)."
+    },
+    {
+      "record_id": "drug.medroxyprogesterone",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "問診關鍵：無月經或點狀出血常為 Depo-Provera 預期效應；留意高齡／長期用藥者骨鬆風險；單側腿腫痛或突發胸痛氣喘（VTE 警訊）立即撥打 911！",
+      "rewritten_en": "Key intake check: amenorrhea or spotting is an expected effect of Depo-Provera; keep long-term bone-density loss in mind; call 911 immediately for unilateral leg swelling/pain or sudden chest pain/dyspnea (VTE warning)."
+    },
+    {
+      "record_id": "drug.anastrozole",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "乳癌荷爾蒙受體陽性病人應避免高劑量植物雌激素萃取補充劑（如濃縮大豆異黃酮、葛根素濃縮品、紅花苜蓿、升麻等——具潛在受體交互爭議，須先獲腫瘤科醫師明確同意！）。",
+      "rewritten_en": "Patients with hormone-receptor-positive breast cancer should avoid high-dose concentrated phytoestrogen supplements (such as concentrated soy isoflavones, concentrated puerarin, red clover, or black cohosh) due to potential receptor-interaction debate unless explicitly cleared by oncology."
+    },
+    {
+      "record_id": "drug.anastrozole",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "腫瘤支持重點：（1）乳癌腋窩淋巴結清掃患側上肢嚴格遵守避針／防淋巴水腫原則；（2）雖關節痛常見於本藥，但若出現新發局限性夜間加劇骨痛或背痛伴神經症狀，必須先轉腫瘤科影像排除骨轉移！",
+      "rewritten_en": "Oncology-support essentials: (1) strictly observe needle-avoidance and lymphedema precautions on the affected arm after axillary lymph-node dissection; (2) although arthralgia is common with anastrozole, new localized nocturnal bone pain or back pain with neurologic deficits requires prompt oncology imaging to exclude bone metastasis."
+    },
+    {
+      "record_id": "drug.tamsulosin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免麻黃（擬交感收縮膀胱頸可誘發急性尿滯留！）及強抗膽鹼成分；審慎確認鋸棕櫚等保健品與症狀追蹤。",
+      "rewritten_en": "Avoid ephedra (Ma Huang, sympathomimetic bladder-neck constriction can precipitate acute urinary retention) and strong anticholinergic agents; review concurrent saw palmetto supplements carefully alongside symptom tracking."
+    },
+    {
+      "record_id": "drug.tamsulosin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "起針緩慢起身防頭暈；中醫辨證遇「不射精／精少」須先排除坦索羅辛常見藥源性逆行射精；若突發完全解不出尿併下腹脹痛（急性尿滯留）立即轉急診導尿！",
+      "rewritten_en": "Rise slowly after needling to prevent dizziness; when evaluating anejaculation or reduced semen volume, first exclude common tamsulosin-induced retrograde ejaculation; refer immediately to emergency care for catheterization if complete inability to void with suprapubic distension occurs."
+    },
+    {
+      "record_id": "drug.liothyronine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁併用麻黃或海藻／昆布等高碘草藥（干擾甲狀腺軸並誘發心悸心律不整！）；含礦物中藥（龍骨、牡蠣）與制酸劑／鈣鐵須間隔至少 4 小時以免影響吸收。",
+      "rewritten_en": "Strictly avoid ephedra (Ma Huang) and high-iodine marine herbs such as Hai Zao or Kun Bu (disrupt thyroid axis and trigger palpitations or arrhythmias); separate mineral-containing herbs (Long Gu, Mu Li) and calcium/iron/antacids by at least 4 hours to avoid impaired absorption."
+    },
+    {
+      "record_id": "drug.liothyronine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "進針前必量靜息脈率：若病人出現心悸、手抖、怕熱失眠或胸悶，切勿僅當心腎不交處理，須警覺 T3 過量或心房顫動並立即轉診驗甲狀腺功能與心電圖！",
+      "rewritten_en": "Always check resting pulse before needling: if palpitations, tremor, heat intolerance, insomnia, or chest tightness arise, do not treat solely as Heart-Kidney disharmony—suspect T3 excess or atrial fibrillation and refer promptly for thyroid labs and ECG."
+    },
+    {
+      "record_id": "drug.risperidone",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免聖約翰草（誘導代謝降效）與麻黃；若女性病人因閉經／溢乳求診中醫，須先核對是否為利培酮引起之藥源性高泌乳素血症！",
+      "rewritten_en": "Avoid St. John's wort (metabolic induction lowers efficacy) and ephedra (Ma Huang); in female patients seeking TCM care for amenorrhea or galactorrhea, first check for risperidone-induced hyperprolactinemia."
+    },
+    {
+      "record_id": "drug.risperidone",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "若出現高燒、全身肌肉鉛管樣僵硬、大汗與意識混亂（NMS 急症）立即撥打 911！留意起針姿勢性暈眩。",
+      "rewritten_en": "Call 911 immediately for high fever, lead-pipe muscular rigidity, diaphoresis, and confusion (neuroleptic malignant syndrome emergency); monitor for orthostatic dizziness when rising after needling."
+    },
+    {
+      "record_id": "drug.olanzapine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免鎮靜草藥與酒精；若病人正進行「戒菸針灸」，務必提醒告知精神科醫師追蹤奧氮平濃度（戒菸會使血中濃度明顯升高！）。",
+      "rewritten_en": "Avoid sedative herbs and alcohol; if a patient is undergoing smoking-cessation acupuncture, remind them to notify their psychiatrist to monitor olanzapine levels (stopping smoking significantly increases serum olanzapine concentrations)."
+    },
+    {
+      "record_id": "drug.olanzapine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "戒菸針灸核心提醒：戒菸將移除 CYP1A2 誘導使奧氮平血中濃度大幅上升，須同步通知處方醫師評估減量！見發燒僵直意識混亂（NMS）或皮疹發燒淋巴腫（DRESS）立即急診。",
+      "rewritten_en": "Core smoking-cessation alert: quitting smoking removes CYP1A2 induction and can markedly raise olanzapine levels, requiring prescriber review for dose reduction; refer urgently to emergency care for fever with rigidity/confusion (NMS) or rash with fever and lymphadenopathy (DRESS)."
+    },
+    {
+      "record_id": "drug.aripiprazole",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免聖約翰草（誘導 CYP3A4 降低療效）與麻黃（加重焦躁靜坐不能）。",
+      "rewritten_en": "Avoid St. John's wort (CYP3A4 induction lowers efficacy) and ephedra (Ma Huang, worsens restlessness and akathisia)."
+    },
+    {
+      "record_id": "drug.aripiprazole",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "門診遇服用阿立哌唑且主訴「全身坐立難安、腳停不下來、失眠焦躁」病人，須辨識可能為藥物性靜坐不能（而非單純肝鬱／心火），建議回診精神科調整劑量！",
+      "rewritten_en": "When a patient taking aripiprazole reports intense inner restlessness, inability to keep the legs still, insomnia, and agitation, consider drug-induced akathisia rather than simple Liver Qi stagnation or Heart Fire, and advise psychiatric review for dose adjustment."
+    },
+    {
+      "record_id": "drug.mirtazapine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免聖約翰草（血清素症候群與誘導代謝）及鎮靜草藥（卡瓦椒、纈草疊加晨間昏沉跌倒）。",
+      "rewritten_en": "Avoid St. John's wort (serotonin syndrome and metabolic induction) and sedative herbs (kava, valerian compounding morning grogginess and fall risk)."
+    },
+    {
+      "record_id": "drug.mirtazapine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "病人服用米氮平若突發不明發燒、劇烈喉痛或口腔潰瘍，切勿單當外感風熱針灸，須立即轉診驗全血球計數排除藥物性顆粒球缺乏！上下床留意嗜睡防跌。",
+      "rewritten_en": "If a patient taking mirtazapine develops unexplained fever, severe sore throat, or oral ulcers, do not treat solely as exterior Wind-Heat—refer immediately for a complete blood count to exclude drug-induced agranulocytosis; guard against drowsiness-related falls on and off the table."
+    },
+    {
+      "record_id": "drug.buspirone",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免大量葡萄柚汁（FDA 仿單明確警示 CYP3A4 升高血中濃度！）及聖約翰草（血清素症候群與誘導代謝雙重風險）。",
+      "rewritten_en": "Avoid large amounts of grapefruit juice (FDA label warns CYP3A4 inhibition elevates buspirone levels) and St. John's wort (dual risk of serotonin syndrome and metabolic induction)."
+    },
+    {
+      "record_id": "drug.buspirone",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "針刺直接風險低，與焦慮針灸相容度佳；提醒病人固定餐前或餐後服用，勿單當「臨時止恐慌藥」且轉藥期不可驟停既有苯二氮平。",
+      "rewritten_en": "Direct needling risk is low and compatibility with anxiety acupuncture is good; remind patients to take it consistently either with or without food, not as an as-needed panic rescue drug, and never abruptly stop existing benzodiazepines during transition."
+    },
+    {
+      "record_id": "drug.pramipexole",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免鎮靜草藥（加重突發睡眠）及含利血平／多巴胺耗竭成分；若病人服不寧腿藥後反而白天更難受，提醒回診評估「症狀強化反跳」，切勿自行停藥！",
+      "rewritten_en": "Avoid sedative herbs (worsen sudden sleep episodes) and reserpine-like or dopamine-depleting agents; if restless-legs symptoms worsen earlier in the day, advise prescriber evaluation for augmentation rather than self-discontinuation."
+    },
+    {
+      "record_id": "drug.pramipexole",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "上下診療床防姿勢性低血壓與巴金森步態跌倒；留意若病人針灸後改善睡眠／腿部不適，切勿自行驟停普拉克索（防嚴重戒斷症候群 DAWS！）。",
+      "rewritten_en": "Guard against orthostatic hypotension and Parkinsonian gait falls when getting on and off the table; even if acupuncture improves sleep or leg discomfort, never advise abrupt cessation of pramipexole (risk of dopamine agonist withdrawal syndrome, DAWS)."
+    },
+    {
+      "record_id": "drug.memantine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "無已知重大肝酶草藥交互作用；留意避免大幅改變尿液酸鹼值之極端補充劑，並防高齡鎮靜疊加。",
+      "rewritten_en": "No known major hepatic CYP herb-drug interactions; avoid extreme supplements that markedly alkalinize urine, and guard against additive sedation in older adults."
+    },
+    {
+      "record_id": "drug.memantine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "上下診療床注意失智長者安全與防跌；若突然意識混亂加劇或幻覺須排查泌尿道感染（鹼化尿液致美金剛蓄積）或腎功能惡化！",
+      "rewritten_en": "Maintain fall safety for older adults with dementia when mounting or dismounting the table; if confusion or hallucinations suddenly worsen, evaluate for urinary tract infection (alkaline urine causes memantine accumulation) or declining renal function."
+    },
+    {
+      "record_id": "drug.cephalexin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免於療程中加用苦寒瀉下中藥加重腹瀉；無重大 CYP 交互作用。",
+      "rewritten_en": "Avoid adding bitter-cold purgative herbs during antibiotic therapy that can worsen diarrhea; no major CYP interactions."
+    },
+    {
+      "record_id": "drug.cephalexin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "嚴禁於急性蜂窩性組織炎紅腫熱痛區局部針刺或拔罐！若出現持續水瀉／血便發燒（困難梭狀芽孢桿菌）或廣泛蕁麻疹腫脹立即轉急診。",
+      "rewritten_en": "Strictly avoid local needling or cupping directly over acute erythematous, warm, swollen cellulitis; refer urgently to emergency care for persistent watery/bloody diarrhea with fever (C. difficile) or widespread urticaria/swelling."
+    },
+    {
+      "record_id": "drug.ceftriaxone",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "接受注射型第三代頭孢菌素代表正值中重度急性感染期，應以主治醫療團隊治療為優先，避免未核對中藥加重腹瀉或干擾抗凝。",
+      "rewritten_en": "Receiving parenteral third-generation cephalosporin indicates moderate-to-severe acute infection—prioritize the primary medical team's care and avoid unverified herbs that worsen diarrhea or affect anticoagulation."
+    },
+    {
+      "record_id": "drug.ceftriaxone",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "門診遇近期接受肌注／靜注頭孢曲松病人，先確認急性感染（如腎盂腎炎、肺炎、腦膜炎）是否已穩定控制；見發燒復燃、右上腹痛、茶色尿溶血或嚴重水瀉立即轉急診。",
+      "rewritten_en": "In patients who recently received IM or IV ceftriaxone, confirm the acute infection (such as pyelonephritis, pneumonia, or meningitis) is clinically controlled; refer immediately to emergency care for recurrent fever, right-upper-quadrant pain, dark urine suggesting hemolysis, or severe watery diarrhea."
+    },
+    {
+      "record_id": "drug.clarithromycin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免甘草（低血鉀誘發克拉黴素 QT 心律不整！）、紅麴（疊加史達汀橫紋肌溶解風險！）及肝毒性草藥（何首烏）。",
+      "rewritten_en": "Avoid licorice (Gan Cao, hypokalemia increases clarithromycin QT arrhythmia risk), red yeast rice (Hong Qu, compounded statin rhabdomyolysis risk), and hepatotoxic herbs (He Shou Wu)."
+    },
+    {
+      "record_id": "drug.clarithromycin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "高警訊藥單核對：若門診病人剛開立克拉黴素且同時長期服用秋水仙素、辛伐他汀、阿哌沙班／華法林、氨氯地平或他克莫司，務必立即提醒聯絡醫師／藥師核查致命交互作用！",
+      "rewritten_en": "High-alert medication review: if a patient newly prescribed clarithromycin also takes chronic colchicine, simvastatin, apixaban/warfarin, amlodipine, or tacrolimus, advise immediate contact with their physician or pharmacist to check for potentially fatal interactions."
+    },
+    {
+      "record_id": "drug.levofloxacin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "含礦物陽離子中藥（石膏、龍骨、牡蠣、海螵蛸、自然銅）依多價陽離子螯合機轉須與左氧氟沙星間隔至少 2 小時以上！避免甘草（低血鉀誘發 QT 延長）與光敏草藥（白芷、補骨脂）。",
+      "rewritten_en": "Separate mineral cation-containing herbs (Shi Gao, Long Gu, Mu Li, Hai Piao Xiao, Zi Ran Tong) from levofloxacin by at least 2 hours due to polyvalent cation chelation; avoid licorice (Gan Cao, hypokalemia-related QT prolongation) and photosensitizing herbs (Bai Zhi, Bu Gu Zhi)."
+    },
+    {
+      "record_id": "drug.levofloxacin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "骨傷科核心紅旗：若服用左氧氟沙星病人出現跟腱／肩部肌腱疼痛腫脹，嚴禁局部針刺、重按揉或牽拉運動，立即提醒停藥回診防肌腱完全斷裂！若見突發撕裂樣胸背痛（主動脈剝離）立即撥打 911！",
+      "rewritten_en": "Core musculoskeletal red flag: if a patient taking levofloxacin develops Achilles or shoulder tendon pain or swelling, strictly prohibit local needling, deep massage, or stretching and advise immediate prescriber evaluation to prevent tendon rupture; call 911 immediately for sudden tearing chest or back pain (aortic dissection)."
+    },
+    {
+      "record_id": "drug.nitrofurantoin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "蠶豆症病人禁用蠶豆及黃連／小檗鹼等溶血誘因；避免併用肝毒性草藥（何首烏）。",
+      "rewritten_en": "In patients with G6PD deficiency, avoid fava beans and hemolytic triggers such as Huang Lian / berberine; avoid concurrent hepatotoxic herbs (He Shou Wu)."
+    },
+    {
+      "record_id": "drug.nitrofurantoin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "臨床重要辨識：（1）病人服藥期間若出現「發燒＋側腰叩痛（CVA）」代表腎盂腎炎，呋喃妥因無法治療腎實質感染，須立即轉診換藥！（2）長期預防服藥者若新發乾咳喘促（肺纖維化）或雙腳麻刺（神經病變）須即回診停藥！",
+      "rewritten_en": "Key clinical differentiators: (1) fever with costovertebral angle tenderness indicates pyelonephritis—nitrofurantoin does not treat renal parenchymal infection and requires immediate referral to switch therapy; (2) in long-term prophylaxis, new dry cough/dyspnea (pulmonary fibrosis) or bilateral foot paresthesias (neuropathy) warrant prompt prescriber evaluation for discontinuation."
+    },
+    {
+      "record_id": "drug.clindamycin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "切勿開立苦寒瀉下中藥加重腸道菌叢失衡；若出現腹瀉切勿僅以中藥止瀉，須即刻驗困難梭狀芽孢桿菌毒素！",
+      "rewritten_en": "Do not prescribe bitter-cold purgative herbs that worsen gut dysbiosis; if diarrhea occurs, do not treat solely with antidiarrheal herbs—arrange prompt C. difficile toxin testing."
+    },
+    {
+      "record_id": "drug.clindamycin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "高警訊腹瀉紅旗：病人近 2 個月內曾服克林黴素（常見於牙科或皮膚膿瘍）後出現持續水瀉、腹絞痛、發燒或血便 -> 絕不可單純針灸止瀉或建議服非處方止瀉藥，須立即轉診醫療檢驗 C. diff！",
+      "rewritten_en": "High-alert diarrhea red flag: persistent watery diarrhea, abdominal cramping, fever, or bloody stool within 2 months of clindamycin exposure (often from dental or abscess care) must never be managed solely with antidiarrheal acupuncture or OTC antidiarrheals—refer immediately for medical C. difficile testing."
+    },
+    {
+      "record_id": "drug.valacyclovir",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免併用腎毒性草藥（含馬兜鈴酸藥材）並維持充足水分；帶狀皰疹初期應優先配合抗病毒黃金 72 小時窗。",
+      "rewritten_en": "Avoid nephrotoxic herbs (such as aristolochic acid-containing botanicals) and maintain adequate hydration; in acute herpes zoster, prioritize the 72-hour antiviral treatment window."
+    },
+    {
+      "record_id": "drug.valacyclovir",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "帶狀皰疹門診必知：（1）未破水泡絕對不可直接針刺破皮（防繼發感染與病毒擴散）；（2）若鼻尖／額眼周出疹（眼分支帶狀皰疹）須當日急診眼科防失明！（3）若服藥高齡者突發幻覺或神智錯亂立即轉診驗腎功能排除神經毒性！",
+      "rewritten_en": "Herpes zoster clinic essentials: (1) never needle directly through intact vesicles (risk of secondary infection and viral spread); (2) rash involving the nasal tip, forehead, or periorbital region (herpes zoster ophthalmicus) requires same-day emergency ophthalmology care; (3) sudden hallucinations or confusion in older adults warrants urgent renal function testing for neurotoxicity."
+    },
+    {
+      "record_id": "drug.oseltamivir",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "隨餐服用減少噁心；避免於高燒急性感染期以發汗峻劑致脫水；若病人有呼吸困難或胸痛須先就醫而非僅調養。",
+      "rewritten_en": "Taking with food reduces nausea; avoid harsh diaphoretic formulas during acute high fever that may cause dehydration; prioritize medical evaluation over tonic care if dyspnea or chest pain is present."
+    },
+    {
+      "record_id": "drug.oseltamivir",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "急性流感傳染期應遵守感染管制隔離防護；若病人出現呼吸急促、血氧下降、胸痛、意識混亂或退燒後再度高燒，立即轉急診評估重症流感或繼發肺炎！",
+      "rewritten_en": "Maintain infection-control isolation precautions during contagious acute influenza; refer immediately to emergency care for tachypnea, hypoxemia, chest pain, confusion, or recurrent high fever after initial defervescence (severe influenza or secondary pneumonia)."
+    },
+    {
+      "record_id": "drug.terbinafine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "絕對禁止於口服特比萘芬 6–12 週療程期間併用任何已知肝毒性草藥（何首烏、雷公藤、黃藥子、白鮮皮——疊加嚴重肝衰竭風險！）。",
+      "rewritten_en": "Strictly avoid all known hepatotoxic herbs (He Shou Wu, Lei Gong Teng, Huang Yao Zi, Bai Xian Pi) throughout the 6-to-12-week oral terbinafine course due to compounded severe liver failure risk."
+    },
+    {
+      "record_id": "drug.terbinafine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "臨床重要篩查：若病人因食慾不振、極度倦怠、黃疸茶色尿、味覺喪失或莫名憂鬱求診中醫且正服口服灰指甲藥（Lamisil），須高度懷疑肝損傷或藥物不良反應並立即轉診停藥驗肝功能！",
+      "rewritten_en": "Key clinical screening: if a patient taking oral terbinafine for onychomycosis presents with anorexia, profound fatigue, jaundice, dark urine, taste loss, or unexplained depression, strongly suspect hepatotoxicity or adverse drug reaction and refer immediately for liver function tests and discontinuation evaluation."
+    },
+    {
+      "record_id": "drug.hydroxychloroquine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "狼瘡病人避免宣稱「增強免疫力」之補益或免疫刺激草藥（如紫錐花、大劑量未評估免疫補品）及光敏草藥（白芷、補骨脂）；含礦物制酸中藥須與本藥錯開 4 小時；避免甘草（低血鉀誘發 QT 延長）。",
+      "rewritten_en": "In systemic lupus erythematosus, avoid immune-stimulating supplements (such as echinacea or unassessed high-dose immune tonics) and photosensitizing herbs (Bai Zhi, Bu Gu Zhi); separate mineral antacid herbs by 4 hours; avoid licorice (Gan Cao, hypokalemia-related QT prolongation)."
+    },
+    {
+      "record_id": "drug.hydroxychloroquine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "提醒紅斑性狼瘡病人絕不可自行停用羥氯喹（即使懷孕或症狀穩定）；若病人主訴新發閱讀困難、中心視野缺損、漸進近端肌無力或心悸暈厥，立即轉診眼科或風濕科！",
+      "rewritten_en": "Remind SLE patients never to self-discontinue hydroxychloroquine (even in pregnancy or remission); refer promptly to ophthalmology or rheumatology for new reading difficulty, central visual-field loss, progressive proximal muscle weakness, or palpitations/syncope."
+    },
+    {
+      "record_id": "drug.sulfasalazine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免併用肝毒性草藥（何首烏、雷公藤）與蠶豆症溶血誘因；若男性備孕病人來診中醫求子且正服柳氮磺吡啶，務必告知該藥為常見可逆性少精原因，應與風濕／腸胃科討論換藥！",
+      "rewritten_en": "Avoid hepatotoxic herbs (He Shou Wu, Lei Gong Teng) and G6PD hemolytic triggers; in male patients seeking TCM fertility support while taking sulfasalazine, inform them it is a common reversible cause of oligospermia and advise discussing alternatives with rheumatology or gastroenterology."
+    },
+    {
+      "record_id": "drug.sulfasalazine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "生殖與安全雙提醒：（1）男科備孕問診必查是否服柳氮磺吡啶（可逆少精症）；（2）見發燒喉痛、不明瘀青、皮疹水泡或黃疸立即轉診驗血球與肝功能！",
+      "rewritten_en": "Dual reproductive and safety reminders: (1) screen male fertility patients for sulfasalazine use (reversible oligospermia); (2) refer immediately for blood counts and liver tests if fever, sore throat, unexplained bruising, blistering rash, or jaundice develop."
+    },
+    {
+      "record_id": "drug.etanercept",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "屬大分子融合蛋白，無 CYP 交互作用；切勿開立宣稱「強力增強免疫」之草藥抵銷自體免疫控制，且任何發燒感染徵象應優先回診風濕科暫停注射。",
+      "rewritten_en": "As a large fusion protein, it has no CYP interactions; do not prescribe strong immune-stimulating herbs that counter autoimmune disease control, and refer to rheumatology to hold injections at any sign of fever or infection."
+    },
+    {
+      "record_id": "drug.etanercept",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "嚴守潔針無菌技術（CNT），絕對避開近期皮下注射部位與紅腫關節進針，禁艾灸燙傷起泡與梅花針放血！若病人出現持續咳嗽盜汗體重減輕（結核警訊）、發燒寒顫或新發視力模糊肢體麻木（去髓鞘警訊）立即轉診！",
+      "rewritten_en": "Maintain strict Clean Needle Technique (CNT), avoid recent subcutaneous injection sites and acutely inflamed joints, and prohibit blistering moxibustion or plum-blossom bloodletting; refer promptly for persistent cough, night sweats, and weight loss (TB warning), fever/chills, or new blurred vision/numbness (demyelination warning)."
+    },
+    {
+      "record_id": "drug.sildenafil",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁搭配來路不明「壯陽草藥膠囊」（FDA 歷年屢查出非法摻雜未標示西地那非／他達拉非致重複過量與硝酸鹽致命交互！）；避免葡萄柚汁（抑制 CYP3A4）。",
+      "rewritten_en": "Strictly prohibit unverified 'male enhancement' herbal capsules (FDA repeatedly finds undeclared sildenafil/tadalafil causing overdose and fatal nitrate interactions); avoid grapefruit juice (CYP3A4 inhibition)."
+    },
+    {
+      "record_id": "drug.sildenafil",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "急診救命關鍵：若服用西地那非病人於診間突發胸痛撥打 911，務必明確告知救護人員「病人 24 小時內曾服西地那非」，以防急救誤給舌下硝化甘油致致命休克！突發視力或聽力喪失立即轉急診！",
+      "rewritten_en": "Life-saving emergency rule: if a patient taking sildenafil develops chest pain in clinic and 911 is called, explicitly inform EMS that sildenafil was taken within 24 hours so nitroglycerin is not given (fatal hypotension); sudden vision or hearing loss requires immediate emergency care."
+    },
+    {
+      "record_id": "drug.tadalafil",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "嚴禁併用不明壯陽草藥膠囊（防非法摻西藥過量）；避免葡萄柚汁（抑制 CYP3A4）。",
+      "rewritten_en": "Strictly avoid unverified male-enhancement herbal capsules (risk of undeclared PDE5-inhibitor adulteration and overdose); avoid grapefruit juice (CYP3A4 inhibition)."
+    },
+    {
+      "record_id": "drug.tadalafil",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "門診兩大實用知識：（1）病人若因「突發下背痠痛與大腿肌痛」就診針灸，問診可排查是否前日剛服 Cialis（常見自限性 PDE11 副作用，48 小時內緩解！）；（2）診間胸痛送醫務必告知救護團隊「48 小時內曾服他達拉非」，嚴禁誤給硝化甘油！",
+      "rewritten_en": "Two practical clinic points: (1) in patients presenting with sudden low-back ache and thigh myalgia, check whether tadalafil was taken the prior day (common self-limited PDE11 effect resolving within 48 hours); (2) for in-clinic chest pain requiring 911, explicitly inform EMS of tadalafil use within 48 hours to prevent fatal nitroglycerin administration."
+    },
+    {
+      "record_id": "drug.febuxostat",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免併用肝毒性草藥（何首烏、雷公藤）及麻黃（疊加心血管負擔）；痛風飲食調養須避免高嘌呤濃肉湯、內臟、啤酒與高果糖飲品。",
+      "rewritten_en": "Avoid hepatotoxic herbs (He Shou Wu, Lei Gong Teng) and ephedra (Ma Huang, added cardiovascular load); gout dietary counseling should avoid high-purine rich meat broths, organ meats, beer, and high-fructose beverages."
+    },
+    {
+      "record_id": "drug.febuxostat",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "急性紅腫痛風關節避開局部直刺；提醒病人剛開始吃降尿酸藥前幾個月反覆小發作屬常見溶解反應，切勿自行停藥！若見胸痛氣喘、單側無力或黃疸立即急診！",
+      "rewritten_en": "Avoid direct local needling into an acutely swollen, erythematous gouty joint; remind patients that recurrent mild flares during the first months of urate-lowering therapy are expected mobilization flares—do not self-discontinue; refer immediately to emergency care for chest pain, dyspnea, unilateral weakness, or jaundice."
+    },
+    {
+      "record_id": "drug.evolocumab",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "無已知 CYP 中西藥交互作用；高心血管風險病人仍須避免麻黃與高劑量甘草，並持續配合地中海／得舒健康飲食。",
+      "rewritten_en": "No known CYP herb-drug interactions; high cardiovascular-risk patients should still avoid ephedra (Ma Huang) and high-dose licorice (Gan Cao) while maintaining heart-healthy Mediterranean or DASH dietary patterns."
+    },
+    {
+      "record_id": "drug.evolocumab",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "針刺直接風險極低，僅須避開近期腹部／大腿／上臂皮下注射處進針；留意病人多屬高危動脈硬化族群（常併用阿斯匹靈或抗凝血藥，須同步核對出血風險）。",
+      "rewritten_en": "Direct needling risk is very low—simply avoid recent subcutaneous injection sites on the abdomen, thigh, or upper arm; note that these patients typically have high atherosclerotic risk and often take concurrent aspirin or anticoagulants, so check bleeding precautions."
+    },
+    {
+      "record_id": "drug.canagliflozin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免大劑量利水滲濕藥於衰弱高齡病人疊加脫水；併用胰島素／磺醯脲類與降糖草藥須防低血糖。",
+      "rewritten_en": "Avoid high-dose diuretic/damp-draining herbs in frail older adults (compounded volume depletion); monitor blood glucose carefully when glucose-lowering herbs are combined with insulin or sulfonylureas."
+    },
+    {
+      "record_id": "drug.canagliflozin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "雙重核心紅旗：（1）嚴格檢查糖尿病足——絕不可於缺血、潰瘍、感覺減退足部施灸、照熱燈或遠端針刺，見新發足部傷口／發黑立即轉診！（2）見噁心嘔吐腹痛呼吸急促立即警覺正常血糖型 DKA 轉急診；見會陰紅腫劇痛發燒（佛尼爾氏壞疽）立即 911！",
+      "rewritten_en": "Dual core red flags: (1) inspect diabetic feet carefully—never apply moxibustion, heat lamps, or distal needling to ischemic, ulcerated, or insensate feet, and refer promptly for any new wound or discoloration; (2) suspect euglycemic DKA (immediate emergency care) for nausea, vomiting, abdominal pain, and tachypnea, and call 911 immediately for perineal erythema, severe pain, and fever (Fournier gangrene)."
+    },
+    {
+      "record_id": "drug.linagliptin",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免聖約翰草（誘導 P-gp／CYP3A4 降效）；單用低血糖風險低但併用胰島素或磺醯脲類配降糖草藥仍須測血糖。",
+      "rewritten_en": "Avoid St. John's wort (P-gp/CYP3A4 induction lowers efficacy); monotherapy hypoglycemia risk is low, but monitor blood glucose if glucose-lowering herbs are combined with insulin or sulfonylureas."
+    },
+    {
+      "record_id": "drug.linagliptin",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "骨傷與皮膚科實用紅旗：若糖尿病病人突發「嚴重多關節劇痛」且正服 DPP-4 抑制劑（Tradjenta／Januvia），須辨識藥物誘發致殘性關節痛並提醒回診評估停藥；見皮膚緊繃大水泡（類天皰瘡）或劇烈上腹痛（胰臟炎）立即轉診！",
+      "rewritten_en": "Practical MSK and dermatology red flags: if a patient with diabetes taking a DPP-4 inhibitor develops severe disabling polyarthralgia, recognize potential drug-induced arthralgia and advise prescriber evaluation for discontinuation; refer promptly for tense bullae (bullous pemphigoid) or severe epigastric pain (pancreatitis)."
+    },
+    {
+      "record_id": "drug.glimepiride",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "極高疊加低血糖警訊：合併降糖草藥（黃連／小檗鹼、人參、苦瓜、葫蘆巴）或針灸空腹來診易誘發低血糖！蠶豆症者禁蠶豆與黃連。",
+      "rewritten_en": "High additive hypoglycemia alert: combining glucose-lowering herbs (Huang Lian/berberine, ginseng, bitter melon, fenugreek) or arriving fasting for acupuncture readily precipitates hypoglycemia; in G6PD deficiency, avoid fava beans and Huang Lian."
+    },
+    {
+      "record_id": "drug.glimepiride",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "診間低血糖高風險藥物：進針前務必確認病人已按時進餐（空腹禁針！）；診間常備口服葡萄糖片，若見發抖冒冷汗糊塗立即測血糖處置，意識不清立即撥打 911！高齡病人尤須防低血糖跌倒。",
+      "rewritten_en": "High-risk in-clinic hypoglycemia drug: verify the patient has eaten on schedule before needling (do not needle fasting); keep oral glucose tablets on hand, check blood glucose immediately for tremor, cold sweats, or confusion, and call 911 for altered consciousness; guard older adults closely against hypoglycemia-related falls."
+    },
+    {
+      "record_id": "drug.cetirizine",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "無重大 CYP 交互作用；若病人停用 Zyrtec 數日後突發全身無疹劇癢求診中醫「風疹／血虛生風」，務必辨識 FDA 2025 停藥反跳搔癢現象！",
+      "rewritten_en": "No major CYP interactions; if a patient develops severe generalized pruritus without rash days after stopping cetirizine and seeks TCM care for Wind-rash or Blood-deficiency Wind, recognize the FDA 2025 post-discontinuation rebound pruritus phenomenon."
+    },
+    {
+      "record_id": "drug.cetirizine",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "針刺安全風險低，與過敏性鼻炎針灸高度相容；留意門診遇長期服 Zyrtec 驟停後全身劇癢病人，應向其衛教藥物反跳搔癢並回診評估漸進減量。",
+      "rewritten_en": "Low acupuncture risk with high compatibility for allergic rhinitis care; when encountering generalized severe itching after abrupt cessation of long-term cetirizine, educate the patient on drug-withdrawal rebound pruritus and advise prescriber review for gradual tapering."
+    },
+    {
+      "record_id": "drug.budesonide",
+      "field": "herb_drug_interaction_note_en",
+      "aligned_zh": "避免大量葡萄柚汁（抑制 CYP3A4 增全身吸收）；避免麻黃；中醫舌診若見舌苔突呈白色凝乳狀可拭去斑塊，先排查是否為吸入類固醇未漱口引起之口腔鵝口瘡而非單純白厚膩苔！",
+      "rewritten_en": "Avoid large quantities of grapefruit juice (CYP3A4 inhibition increases systemic absorption) and ephedra (Ma Huang); on TCM tongue inspection, sudden white curd-like removable plaques should be evaluated as oral candidiasis from un-rinsed inhaled corticosteroid rather than simple thick white greasy coating."
+    },
+    {
+      "record_id": "drug.budesonide",
+      "field": "acupuncture_note_en",
+      "aligned_zh": "中醫舌診核心陷阱：吸入類固醇未確實漱口極易引起「口腔白色念珠菌（鵝口瘡）」，切勿誤判為寒濕白厚苔而開溫燥藥，須衛教吸後漱口並轉診抗黴菌漱口水治療！並嚴禁對肺氣腫／氣喘病人胸背深直刺。",
+      "rewritten_en": "Core TCM tongue-diagnosis pitfall: failure to rinse after inhaled corticosteroids frequently causes oral candidiasis (thrush)—do not misdiagnose as Cold-Damp thick white coating and prescribe warm-drying herbs; teach post-inhalation rinsing and refer for antifungal rinse; also prohibit deep perpendicular thoracic needling in emphysema/asthma."
+    }
+  ]
+}

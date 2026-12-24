@@ -1,0 +1,63 @@
+{
+  "package_id": "package12",
+  "branch": "antigravity/p12-b123-native-and-taxonomy-delta-20261221",
+  "base_main_sha": "fa8b3248",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "rejected_8_drugs_repaired_count": 7,
+  "rejected_8_drugs_honest_gap_count": 1,
+  "rejected_8_drugs_audit": [
+    {
+      "id": "drug.indapamide",
+      "status": "repaired_single_ingredient",
+      "new_setid": "59cd3331-7afe-432a-8b50-39533fd5f392",
+      "fix": "Replaced telmisartan/amlodipine/indapamide triple-combo SPL with single-ingredient Indapamide tablet SPL; contraindications aligned verbatim to live §CONTRAINDICATIONS."
+    },
+    {
+      "id": "drug.triamterene",
+      "status": "repaired_single_ingredient",
+      "new_setid": "11380f30-9c0f-4397-b5a7-2ed66611be73",
+      "fix": "Replaced triamterene/HCTZ combo SPL with single-ingredient Triamterene capsule SPL; removed unverified boxed_warning_en/_zh (verified BOXED: NONE in live XML); aligned contraindications to live SPL."
+    },
+    {
+      "id": "drug.hydrocodone",
+      "status": "repaired_single_ingredient",
+      "new_setid": "a7b8ea07-e926-f0a5-c20d-92f23ed350d0",
+      "fix": "Replaced hydrocodone/acetaminophen combo SPL with single-ingredient Hydrocodone Bitartrate ER capsule SPL; stripped acetaminophen hepatotoxicity items; aligned boxed warning & contraindications to live SPL."
+    },
+    {
+      "id": "drug.loperamide",
+      "status": "repaired_absent_boxed_removed",
+      "new_setid": "5a728c6d-26ec-3316-e063-6394a90ade08",
+      "fix": "Removed boxed_warning_en/_zh absent from OTC SPL 5a728c6d-26ec-3316-e063-6394a90ade08; moved OTC 'Do not use' (bloody/black stool, <12y) and overdose cardiac arrhythmia warning cleanly into warnings_en/_zh without elevating precautions into absent Rx sections."
+    },
+    {
+      "id": "drug.senna",
+      "status": "repaired_single_ingredient",
+      "new_setid": "564bc9a5-13b5-4cce-a349-6b2e122683ed",
+      "fix": "Replaced docusate/sennosides combo SPL with single-ingredient Senna 8.6 mg tablet OTC SPL; emptied contraindications_en/_zh (OTC Drug Facts has no Rx CONTRAINDICATIONS section) and placed OTC 1-week Do-not-use notice under warnings."
+    },
+    {
+      "id": "drug.loratadine",
+      "status": "repaired_absent_contra_removed",
+      "new_setid": "c6a3056e-792e-52a4-e053-2a95a90a8361",
+      "fix": "Updated to live single-ingredient OTC SPL; cleared contraindications_en/_zh (no Rx CONTRAINDICATIONS section on OTC Drug Facts) and kept OTC allergy 'Do not use' strictly in warnings_en/_zh."
+    },
+    {
+      "id": "drug.fexofenadine",
+      "status": "repaired_absent_contra_removed",
+      "new_setid": "53e87aa4-9db3-9ded-e063-6294a90a319e",
+      "fix": "Updated to live single-ingredient OTC SPL; cleared contraindications_en/_zh (verified CONTRA: NONE & OTC_DNU: NONE in live XML); general fruit-juice/antacid absorption precautions remain under drug_interactions/warnings, never absolute contraindications."
+    },
+    {
+      "id": "drug.ethinyl_estradiol",
+      "status": "kept_held_honest_gap",
+      "reason": "No standalone single-ingredient oral ethinyl estradiol US FDA DailyMed SPL exists (marketed in the US only inside combined hormonal contraceptives). Per ANTIGRAVITY_HANDOFF L308 & SOL Phase 1, do not force-attach a combination label or fabricate single-ingredient SPL claims."
+    }
+  ],
+  "templated_en_rewritten": {
+    "drugs": 56,
+    "fields": 112
+  },
+  "note_for_claude": "Merge p12_atomic_8_rejected_drugs_repaired.patch.json (7 single-ingredient drugs, 0 blocked) and p12_atomic_56_drugs_112_en_notes_rewritten.json (112 EN clinical notes) into claude/p12-atomic-staging-20261221; keep drug.ethinyl_estradiol held due to no single-ingredient US FDA DailyMed SPL."
+}
