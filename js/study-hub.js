@@ -50,7 +50,7 @@
   function indexOutline() {
     const tags = K.boardTags;
     const groups = new Map();
-    const rows = new Map([...(K.conditionCanon?.records || []), ...(K.supplementRecords?.records || []),
+    const rows = new Map([...(K.conditionCanon?.records || []), ...(K.supplementRecords?.records || []), ...(K.symptoms?.records || []),
       ...(globalThis.ACUTING_APP_DATA?.extraPoints || [])].map(r => [r.id,r]));
     function group(key, entry) {
       if (!groups.has(key)) groups.set(key,new Map());
@@ -91,6 +91,7 @@
             pair(card.name_zh || card.nameZh,card.name_en || card.nameEn);
           if (card.id.startsWith("ex.")) return `<a href="#point/${encodeURIComponent(card.code)}">${label} →</a>`;
           if (card.id.startsWith("cond.")) return `<button data-cond="${esc(card.id)}">${label} →</button>`;
+          if (card.id.startsWith("sym.")) return `<button data-sym="${esc(card.id)}">${label} →</button>`;
           // Supplements have no standalone reader. Show the mapped name without a dead link.
           return `<p>${label}</p>`;
         }).join("")}
@@ -217,8 +218,9 @@
   host.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
-    const {exam, go, answer, cond} = b.dataset;
+    const {exam, go, answer, cond, sym} = b.dataset;
     if (cond) return globalThis.AcuTingExplorer.openDiagnosis("condition",cond);
+    if (sym) return globalThis.AcuTingExplorer.navigate("symptom",sym);
     if (exam) return api.openExam(exam);
     if (["pharm","herb","formula"].includes(go)) return api.openStudyList(go);
     if (answer) {
