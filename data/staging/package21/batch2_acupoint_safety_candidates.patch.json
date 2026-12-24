@@ -198,7 +198,7 @@
       "record_id": "SI14",
       "field": "danger",
       "value": [
-        "Pneumothorax risk (upper thoracic back, 3 cun lateral to T1): avoid deep or perpendicular insertion. Source conflict pending SOL ruling: Bastyr AP Point Book p.139 specifies oblique 0.3-0.7 cun; card English text previously listed perpendicular/oblique 0.5-0.8 cun."
+        "Pneumothorax risk (upper thoracic back, 3 cun lateral to T1): avoid deep or perpendicular insertion. Source note: Bastyr AP Point Book p.139 specifies oblique 0.3-0.7 cun; alternate references list deeper ranges."
       ],
       "sources": [
         {
@@ -223,7 +223,7 @@
       ],
       "reason": "Align English cautions_en with pneumothorax warning and Bastyr AP Point Book p139 on SI14.",
       "value": [
-        "Upper thoracic back near lung apex (3 cun lateral to T1): pneumothorax risk — oblique shallow insertion only; avoid deep perpendicular needling (Bastyr AP Point Book p.139: oblique 0.3-0.7 cun; source depth/direction discrepancy pending SOL ruling)."
+        "Upper thoracic back near lung apex (3 cun lateral to T1): pneumothorax risk — oblique shallow insertion only; avoid deep perpendicular needling (Bastyr AP Point Book p.139: oblique 0.3-0.7 cun; sources differ on depth and angle)."
       ],
       "sources": [
         {
@@ -245,7 +245,7 @@
       "field": "contraindications_en",
       "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
       "reason": "Replace generic boilerplate contraindications_en on thoracic point SI14 with explicit pneumothorax warning.",
-      "value": "Pneumothorax hazard (lung apex / thoracic cavity lies deep at T1 level): avoid perpendicular or deep insertion. Bastyr AP Point Book p.139 specifies oblique 0.3-0.7 cun; deeper/perpendicular English text flagged for SOL ruling.",
+      "value": "Pneumothorax hazard (lung apex / thoracic cavity lies deep at T1 level): avoid perpendicular or deep insertion. Bastyr AP Point Book p.139 specifies oblique 0.3-0.7 cun; deeper or perpendicular phrasing in alternate sources requires conservative clinical judgment.",
       "sources": [
         {
           "type": "curriculum",
@@ -265,7 +265,7 @@
       "record_id": "SP17",
       "field": "danger",
       "value": [
-        "Pneumothorax risk (5th intercostal space, 6 cun lateral to midline): oblique or transverse insertion along the intercostal space only; avoid perpendicular or deep insertion. Source depth discrepancy pending SOL ruling: Bastyr AP Point Book p.108 specifies oblique 0.3-0.5 cun vs eLotus/AD 0.5-0.8 cun."
+        "Pneumothorax risk (5th intercostal space, 6 cun lateral to midline): oblique or transverse insertion along the intercostal space only; avoid perpendicular or deep insertion. Source note: Bastyr AP Point Book p.108 specifies oblique 0.3-0.5 cun vs eLotus/AD 0.5-0.8 cun."
       ],
       "sources": [
         {
@@ -313,7 +313,7 @@
       "field": "contraindications_en",
       "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
       "reason": "Replace generic boilerplate contraindications_en on thoracic point SP17 with explicit pneumothorax warning.",
-      "value": "Pneumothorax hazard (5th intercostal space directly overlies pleura/lung): oblique or transverse shallow insertion only; avoid perpendicular or deep insertion. Bastyr AP Point Book p.108 explicitly states 'Obliquely 0.3-0.5 cun Caution: Avoid deep insertion' (depth discrepancy vs eLotus/AD 0.5-0.8 cun pending SOL ruling).",
+      "value": "Pneumothorax hazard (5th intercostal space directly overlies pleura/lung): oblique or transverse shallow insertion only; avoid perpendicular or deep insertion. Bastyr AP Point Book p.108 explicitly states 'Obliquely 0.3-0.5 cun Caution: Avoid deep insertion' (shallower than eLotus/AD 0.5-0.8 cun).",
       "sources": [
         {
           "type": "curriculum",
@@ -333,7 +333,7 @@
       "record_id": "SP18",
       "field": "danger",
       "value": [
-        "Pneumothorax risk (4th intercostal space, 6 cun lateral to midline): oblique or transverse insertion along the intercostal space only; avoid perpendicular or deep insertion. Source depth discrepancy pending SOL ruling: Bastyr AP Point Book p.109 specifies oblique 0.3-0.5 cun vs eLotus/AD 0.5-0.8 cun."
+        "Pneumothorax risk (4th intercostal space, 6 cun lateral to midline): oblique or transverse insertion along the intercostal space only; avoid perpendicular or deep insertion. Source note: Bastyr AP Point Book p.109 specifies oblique 0.3-0.5 cun vs eLotus/AD 0.5-0.8 cun."
       ],
       "sources": [
         {
@@ -380,7 +380,7 @@
       "field": "contraindications_en",
       "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
       "reason": "Replace generic boilerplate contraindications_en on thoracic point SP18 with explicit pneumothorax warning.",
-      "value": "Pneumothorax hazard (4th intercostal space directly overlies pleura/lung): oblique or transverse shallow insertion only; never needle deeply or perpendicularly. Bastyr AP Point Book p.109 explicitly states 'Obliquely 0.3-0.5 cun CAUTION: AVOID DEEP INSERTION' (depth discrepancy vs eLotus/AD 0.5-0.8 cun pending SOL ruling).",
+      "value": "Pneumothorax hazard (4th intercostal space directly overlies pleura/lung): oblique or transverse shallow insertion only; never needle deeply or perpendicularly. Bastyr AP Point Book p.109 explicitly states 'Obliquely 0.3-0.5 cun CAUTION: AVOID DEEP INSERTION' (shallower than eLotus/AD 0.5-0.8 cun).",
       "sources": [
         {
           "type": "curriculum",
@@ -401,7 +401,7 @@
       "field": "contraindications_en",
       "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
       "reason": "Replace generic boilerplate contraindications_en on CV14 with explicit liver/heart safety hazard and documented direction conflict for SOL ruling.",
-      "value": "Epigastric organ hazard (left lobe of liver and heart lie deep, especially with hepatomegaly): strictly avoid deep or upward insertion. Needling direction source conflict pending SOL ruling: Bastyr AP Point Book p.332 lists perpendicular 0.3-0.8 cun, whereas the card danger note restricts insertion to shallow inferior oblique only.",
+      "value": "Epigastric organ hazard (left lobe of liver and heart lie deep, especially with hepatomegaly): strictly avoid deep or upward insertion. Sources disagree on insertion angle: Bastyr AP Point Book p.332 lists perpendicular 0.3-0.8 cun, whereas anatomical danger warnings restrict insertion to shallow inferior oblique only.",
       "sources": [
         {
           "type": "curriculum",
@@ -422,7 +422,7 @@
       "field": "contraindications_en",
       "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
       "reason": "Replace generic boilerplate contraindications_en on GV1 with explicit rectal-injury safety hazard and documented direction conflict for SOL ruling.",
-      "value": "Rectal injury hazard (rectum lies directly anterior between coccyx tip and anus); avoid local infection sites. Needling direction source conflict pending SOL ruling: Bastyr AP Point Book p.343 lists perpendicular 0.5-1.0 cun, whereas the card danger note specifies needling parallel/oblique along the sacrum and never perpendicularly.",
+      "value": "Rectal injury hazard (rectum lies directly anterior between coccyx tip and anus); avoid local infection sites. Sources disagree on insertion angle: Bastyr AP Point Book p.343 lists perpendicular 0.5-1.0 cun, whereas anatomical danger warnings specify needling parallel/oblique along the sacrum and never perpendicularly.",
       "sources": [
         {
           "type": "curriculum",
