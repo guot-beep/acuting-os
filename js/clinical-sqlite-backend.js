@@ -24,8 +24,9 @@
  *   app 走既有的唯讀保護。**絕不**靜默退回 localStorage —— 那會讓她在一本空簿上建新病例,
  *   幾天後才發現兩本簿子。
  *
- * UI 凍結(D32)聲明:左下角徽章是這支唯一的介面新增,用途是讓人一眼知道「這個分頁
- *   正在寫哪一個儲存」—— 兩本簿子並存的期間,這是安全資訊,不是功能。 */
+ * UI 凍結(D32)聲明:左下角徽章的用途是讓人一眼知道「這個分頁正在寫哪一個儲存」——
+ *   兩本簿子並存的期間,這是安全資訊,不是功能。沒有通行證時,徽章與病例類頁面頂端的橫條
+ *   是重新叫出通行碼輸入框的入口(2026-12-23 修 bug:輸入框原本關不掉,把公開的知識庫也蓋住)。 */
 (function (global) {
   "use strict";
   const API = "/__clinical";
@@ -40,6 +41,7 @@
   const TOKEN_KEY = "acuting-clinical-auth-token";
   const PROMPT_ID = "acuting-passphrase-prompt";
   const SEED_ID = "acuting-seed-prompt";
+  const LOCK_BAR_ID = "acuting-clinical-lock-bar";
   const readToken = () => { try { return global.localStorage.getItem(TOKEN_KEY) || ""; } catch (_) { return ""; } };
   const writeToken = (t) => { try { global.localStorage.setItem(TOKEN_KEY, t); return true; } catch (_) { return false; } };
   const clearToken = () => { try { global.localStorage.removeItem(TOKEN_KEY); } catch (_) { /* */ } };
@@ -197,8 +199,75 @@
     };
   }
 
-  /* 通行碼輸入框。刻意做成「蓋住整頁、只能輸入」的樣子:病例讀不到的時候,
-   * 讓她以為 app 壞了比讓她看到一本空簿子好 —— 後者才是真的危險。 */
+  /* 通行碼輸入框 / 第一次設定框。知識庫是公開的(D33 附記),所以兩種框都關得掉:按「先看知識庫」或 Esc。
+   * 關掉的只是框 —— 毒丸 backend 已經裝好,病例照樣讀不到、寫不進。
+   * 真正的危險是「看到一本空簿子」(病例頁會寫 0 筆病例),所以關掉之後由 renderLockEntry 接手:
+   * 每一頁的左下徽章、病例類頁面頂端的橫條,都說「鎖著」並且能再把框叫出來。 */
+  const DISMISS_BUTTON = '<button type="button" data-dismiss style="margin-top:8px;width:100%;padding:11px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;cursor:pointer;">先看知識庫</button>';
+  function makeDismissible(wrap) {
+    const d = global.document;
+    const before = d.activeElement;
+    const close = () => {
+      d.removeEventListener("keydown", onKey, true);
+      wrap.remove();                                       // 打到一半的通行碼跟著 DOM 一起丟掉
+      try { if (before && before !== d.body && before.focus) before.focus({ preventScroll: true }); } catch (_) { /* */ }
+    };
+    const onKey = (ev) => {
+      if (ev.key !== "Escape") return;
+      if (ev.isComposing || ev.keyCode === 229) return;    // 中文輸入法的 Esc 是取消選字,不是關框
+      ev.preventDefault();
+      ev.stopPropagation();                                // 不要順手把底下的選單 / 搜尋結果也關掉
+      close();
+    };
+    wrap.querySelector("[data-dismiss]").addEventListener("click", close);
+    d.addEventListener("keydown", onKey, true);
+  }
+
+  /* 需要病例(通行碼後面的資料)才有意義的 workspace;名字與 js/router.js 的 WORKSPACES 相同。 */
+  const CLINICAL_WORKSPACES = ["cases", "patients", "preshift", "herbinv", "outreach", "journal"];
+
+  /** 鎖著的時候再叫出輸入框的兩個入口:沿用左下徽章(每一頁都有)+ 病例類頁面頂端的橫條。 */
+  function renderLockEntry(needsSetup, open) {
+    const d = global.document;
+    if (!d || !d.body) return;
+    const action = needsSetup ? "設定通行碼" : "輸入通行碼";
+    const badge = d.getElementById(BADGE_ID);
+    if (badge) {
+      badge.textContent = "";
+      badge.style.padding = "0";
+      const b = d.createElement("button");
+      b.type = "button";
+      b.style.cssText = "display:block;min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:transparent;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:left;cursor:pointer;";
+      b.textContent = "🔒 病例鎖著(唯讀) — " + action;
+      b.addEventListener("click", open);
+      badge.appendChild(b);
+    }
+    const main = d.querySelector("main");
+    if (!main || d.getElementById(LOCK_BAR_ID)) return;
+    // 只靠 body[data-active-ws](router.js 設的)決定顯示,不必監聽換頁
+    const css = d.createElement("style");
+    css.textContent = "#" + LOCK_BAR_ID + "{display:none}" +
+      CLINICAL_WORKSPACES.map((w) => 'body[data-active-ws="' + w + '"] #' + LOCK_BAR_ID).join(",") +
+      "{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:12px 16px;" +
+      "border-radius:12px;background:#7f1d1d;color:#fff;font:15px/1.6 system-ui,-apple-system,'Noto Sans TC',sans-serif}";
+    d.head.appendChild(css);
+    const bar = d.createElement("div");
+    bar.id = LOCK_BAR_ID;
+    bar.setAttribute("role", "note");
+    const text = d.createElement("span");
+    text.textContent = needsSetup
+      ? "🔒 病例庫還沒設定通行碼。這一頁現在看不到病例資料,也不會存檔。"
+      : "🔒 病例鎖著,不是空的。輸入通行碼之前,這一頁看不到資料,也不會存檔。";
+    const go = d.createElement("button");
+    go.type = "button";
+    go.style.cssText = "min-height:44px;width:auto;padding:8px 18px;border:0;border-radius:9px;background:#fff;color:#7f1d1d;font-weight:600;font-size:15px;cursor:pointer;";
+    go.textContent = action;
+    go.addEventListener("click", open);
+    bar.appendChild(text);
+    bar.appendChild(go);
+    main.insertBefore(bar, main.firstChild);
+  }
+
   /* 第一次設定:整個部署還沒有人訂過通行碼(伺服器回 setup_required)。
    * 要設定碼是因為這個 repo 公開 —— git 裡只能放高熵的一次性碼,
    * 她記得住的那句通行碼在這裡才第一次產生,雜湊直接寫進 D1。 */
@@ -226,13 +295,14 @@
       '<p style="margin:8px 0 0;color:#64748b;font-size:12.5px;">中文一個字算 2 分、其他算 1 分,總分至少 16、字數至少 8。不要用生日、電話、診所名字。</p>' +
       '<p data-err style="margin:10px 0 0;color:#b91c1c;font-size:13.5px;min-height:1.2em;"></p>' +
       '<button type="submit" style="margin-top:12px;width:100%;padding:11px;font-size:16px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;cursor:pointer;">設定並進入病例</button>' +
+      DISMISS_BUTTON +
       "</form>";
     const form = wrap.querySelector("form");
     const code = wrap.querySelector("[data-code]");
     const p1 = wrap.querySelector("[data-p1]");
     const p2 = wrap.querySelector("[data-p2]");
     const err = wrap.querySelector("[data-err]");
-    const btn = wrap.querySelector("button");
+    const btn = wrap.querySelector('button[type="submit"]');
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       if (!code.value.trim()) { err.textContent = "還沒貼設定碼。"; return; }
@@ -262,6 +332,7 @@
       if (r.status === 0) { err.textContent = "連不上伺服器,檢查網路後再試。"; return; }
       err.textContent = "伺服器回了非預期的結果(HTTP " + r.status + ")。把這個數字告訴 Claude。";
     });
+    makeDismissible(wrap);
     d.body.appendChild(wrap);
     try { code.focus(); } catch (_) { /* */ }
     if (opts && opts.onRendered) opts.onRendered(wrap);
@@ -274,7 +345,7 @@
     wrap.id = PROMPT_ID;
     wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true");
-    wrap.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.92);display:flex;align-items:center;justify-content:center;padding:20px;";
+    wrap.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.92);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;";
     wrap.innerHTML =
       '<form style="background:#fff;max-width:420px;width:100%;border-radius:14px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:15px/1.6 system-ui,-apple-system,&quot;Noto Sans TC&quot;,sans-serif;color:#0f172a;">' +
       '<h2 style="margin:0 0 6px;font-size:19px;">輸入病例通行碼</h2>' +
@@ -283,11 +354,12 @@
       'style="width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="妳訂的那句話">' +
       '<p data-err style="margin:10px 0 0;color:#b91c1c;font-size:13.5px;min-height:1.2em;"></p>' +
       '<button type="submit" style="margin-top:12px;width:100%;padding:11px;font-size:16px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;cursor:pointer;">進入病例</button>' +
+      DISMISS_BUTTON +
       '</form>';
     const form = wrap.querySelector("form");
     const input = wrap.querySelector("input");
     const err = wrap.querySelector("[data-err]");
-    const btn = wrap.querySelector("button");
+    const btn = wrap.querySelector('button[type="submit"]');
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       const pass = input.value;
@@ -313,6 +385,7 @@
       if (r.status === 0) { err.textContent = "連不上伺服器,檢查網路後再試。"; return; }
       err.textContent = "伺服器回了非預期的結果(HTTP " + r.status + ")。把這個數字告訴 Claude。";
     });
+    makeDismissible(wrap);
     d.body.appendChild(wrap);
     try { input.focus(); } catch (_) { /* */ }
     if (opts && opts.onRendered) opts.onRendered(wrap);
@@ -462,9 +535,10 @@
           const res = poisonNow(needsSetup
             ? "這個病例庫還沒設定通行碼。用設定碼完成第一次設定。"
             : "需要通行碼才能開病例。輸入之後這台裝置 30 天內免再打。");
+          const openPrompt = () => (needsSetup ? renderSetupPrompt : renderPassphrasePrompt)(transport, opts);
           try {
-            if (needsSetup) renderSetupPrompt(transport, opts);
-            else renderPassphrasePrompt(transport, opts);
+            renderLockEntry(needsSetup, openPrompt);       // 先放好「再叫出來」的入口,再跳框
+            openPrompt();
           } catch (e) { try { console.error("通行碼輸入框無法顯示:", e && e.message); } catch (_) { /* */ } }
           res.needsPassphrase = true;
           res.needsSetup = needsSetup;
@@ -528,7 +602,7 @@
     return { installed: true, revision: backend.state().revision, db: ping.db, backend: ping.backend || "sqlite", email: ping.email || null };
   }
 
-  global.AcuTingClinicalSqliteBackend = { install, makeBackend, poisonBackend, renderBadge, renderPassphrasePrompt, renderSetupPrompt, renderSeedPrompt, localBookSummary, MARKER, API, CONFLICT_BACKUP_KEY, TOKEN_KEY, SEED_ID };
+  global.AcuTingClinicalSqliteBackend = { install, makeBackend, poisonBackend, renderBadge, renderPassphrasePrompt, renderSetupPrompt, renderSeedPrompt, localBookSummary, MARKER, API, CONFLICT_BACKUP_KEY, TOKEN_KEY, SEED_ID, CLINICAL_WORKSPACES };
 
   // 瀏覽器裡自動安裝(script 是 defer,store 已在前面載好)。Node 測試環境只匯出,不自動跑。
   if (global.document && global.XMLHttpRequest && global.location) {
