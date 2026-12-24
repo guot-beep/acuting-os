@@ -89,6 +89,8 @@ const ENTRY_ENUMS = {
 /** 欄位名普通、內文卻在下急症/禁忌/停藥指示:照安全層審,不能只等架構核准(P14 配穴理由寫「嚴禁局部進針」、P18 問診寫「撥打 911」)。 */
 const SAFETY_TEXT_RE = /\b(?:911|988)\b|急診|急症|急救|嚴禁|禁用|禁針|禁忌|忌用|停藥|黑框|防氣胸|立即(?:就醫|送醫|轉診|醫療|起針|導尿)|\b(?:emergenc(?:y|ies)|contraindicat\w*|boxed|black[- ]box|do not needle|never needle|stop taking|pneumothorax)\b/i;
 /** 給開發者看的註記,不能印到卡片上。 */
-const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|(?<=[\s\S])\bexam\.\w+\b|\bexam\.\w+\b(?=[\s\S])|\bSWCS\d\b/i;
+const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical|(?<=[\s\S])\bexam\.\w+\b|\bexam\.\w+\b(?=[\s\S])|\bSWCS\d\b|\befetch\b|\bP\d\d Batch \d|Research pack rating|研究包標示|待\s*SOL|pending SOL/i;
+/** 程式把值拼壞、或用刪字的方式改稿留下的殘句(2026-12-23:來源印成「PMID:undefined」、配穴理由剩「神闕（，隔鹽」)。 */
+const BROKEN_TEXT_RE = /\bundefined\b|\bNaN\b|\[object Object\]|[（(][，、；]|。。|[，、；][，、；。]|(?:^|[；。])[、+]|\b(?:and|with|or|on|distal)\s+[,;]|(?:^|;\s*)\+\s|[A-Za-z]\s+\.$/;
 
-module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, BROKEN_TEXT_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

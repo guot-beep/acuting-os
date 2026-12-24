@@ -298,9 +298,39 @@ function bilingualProblems(field, value, siblingValue) {
     if (!isEmpty(value) && isEmpty(siblingValue)) out.push(`bilingual_pair_missing: ${field} 有值,對側沒有`);
     if (Array.isArray(value) && Array.isArray(siblingValue) && value.length !== siblingValue.length) {
       out.push(`bilingual_length_mismatch: ${field} ${value.length} vs ${siblingValue.length}`);
+    } else if (Array.isArray(value) && Array.isArray(siblingValue)) {
+      const odd = value.flatMap((v, i) => structureDiff(v, siblingValue[i]).map((k) => `[${i}].${k}`));
+      if (odd.length) out.push(`bilingual_structure_mismatch: ${field} ${odd.slice(0, 4).join("、")}${odd.length > 4 ? ` 等 ${odd.length} 處` : ""} 中英不同`);
     }
   }
   return out;
+}
+/**
+ * 同一條的中文側與英文側,不是文字的鍵必須一樣:可不可以介入、方向、連到哪張證型卡。
+ * 2026-12-23:P13 風險因子有 13 條中文「可介入」英文「不可改變」,P18 黃疸只拿掉中文那側的證型連結,引擎都沒報。
+ */
+function structureDiff(a, b) {
+  if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) || Array.isArray(b)) return [];
+  const coded = (v) => typeof v === "boolean" || typeof v === "number" || (Array.isArray(v) && v.length > 0 && v.every((s) => K.looksLikeId(s)));
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => (k === "direction" || coded(a[k]) || coded(b[k])) && !(isEmpty(a[k]) && isEmpty(b[k])) && !same(a[k], b[k]));
+}
+/**
+ * 物件欄位裡同一句話貼在五張以上的卡 = 樣板,不是這張卡的內容。
+ * 2026-12-23:P13 把 19 張針灸範圍改成物件時,原文整段塞進 can_treat(連「嚴禁」也在裡面),注意事項與共照填同一句。
+ */
+const TEMPLATE_MIN_RECORDS = 5;
+function templateSentences(patch) {
+  const seen = new Map();
+  for (const it of patch.items) {
+    if (!it.value || typeof it.value !== "object" || Array.isArray(it.value)) continue;
+    for (const [k, v] of Object.entries(it.value)) {
+      if (typeof v !== "string" || v.trim().length < 12 || /^source/.test(k)) continue;
+      const key = `${it.field}.${k}::${v.trim()}`;
+      if (!seen.has(key)) seen.set(key, new Set());
+      seen.get(key).add(it.record_id);
+    }
+  }
+  return seen;
 }
 /* 穴位檔的中文側沒有 _zh 後綴(361.json:contraindications ↔ contraindications_en;經外奇穴:cautions ↔ cautionsEn)。
  * 2026-12-21 契約:不另開 contraindications_zh(同一個欄位長兩種形狀),改由這張表認得既有的配對。 */
@@ -367,7 +397,7 @@ function checkRefs(store, value, reasons, selfId) {
 }
 
 /** 一條 item 的完整判定。pending = 同一包裡排在它前面的條目寫入後的狀態(用來判雙語對側)。 */
-function judge(store, patch, item, approvals, pendingByRecord) {
+function judge(store, patch, item, approvals, pendingByRecord, templates) {
   const reasons = [];
   const r = { item_id: item.item_id, op: item.op, record_id: item.record_id, field: item.field || null };
   if (!item.item_id) reasons.push("schema: item_id 必填");
@@ -384,8 +414,18 @@ function judge(store, patch, item, approvals, pendingByRecord) {
   const mateVal = mate && (pendingByRecord.get(item.record_id) || {})[mate];
   if (risk === "low" && mateVal && riskOf({ op: item.op, field: mate, value: mateVal }, collection) === "high") risk = "high";
   r.risk = risk;
+  // 內文問題先收著、最後才併進 reasons:先放進去會讓後面的結構檢查被跳過,作者一次只看得到一個錯
+  const textProblems = [];
   const note = proseOf(item).map((s) => (s.match(K.INTERNAL_NOTE_RE) || [])[0]).find(Boolean);
-  if (note) reasons.push(`internal_note_in_content: 「${note}」是開發註記,寫進 manifest,不印到卡片上`);
+  if (note) textProblems.push(`internal_note_in_content: 「${note}」是開發註記,寫進 manifest,不印到卡片上`);
+  const broken = proseOf(item).map((s) => { const m = s.match(K.BROKEN_TEXT_RE); return m && s.slice(Math.max(0, m.index - 12), m.index + m[0].length + 8); }).find(Boolean);
+  if (broken) textProblems.push(`broken_text: 「…${broken}…」是壞句或沒填到的值`);
+  if (templates && item.value && typeof item.value === "object" && !Array.isArray(item.value)) {
+    for (const [k, v] of Object.entries(item.value)) {
+      const n = typeof v === "string" ? (templates.get(`${item.field}.${k}::${v.trim()}`) || new Set()).size : 0;
+      if (n >= TEMPLATE_MIN_RECORDS) textProblems.push(`template_sentence: ${item.field}.${k} 同一句貼在 ${n} 張卡,要寫這張卡自己的內容或留空`);
+    }
+  }
   const existing = store.find(collection, item.record_id);
   const pend = pendingByRecord.get(item.record_id) || {};
 
@@ -480,6 +520,7 @@ function judge(store, patch, item, approvals, pendingByRecord) {
       }
     }
   }
+  reasons.push(...textProblems);
   if (item.op !== "source_update") checkSources(item, risk, reasons);
   else if (!Array.isArray(item.sources) && strings(item.value).length === 0) reasons.push("no_sources");
 
@@ -525,7 +566,8 @@ function evaluate(store, patch, approvals) {
     if (!pending.has(it.record_id)) pending.set(it.record_id, {});
     pending.get(it.record_id)[it.field] = it.value;
   }
-  const results = patch.items.map((it) => judge(store, patch, it, approvals, pending));
+  const templates = templateSentences(patch);
+  const results = patch.items.map((it) => judge(store, patch, it, approvals, pending, templates));
   // 雙語成對:一邊沒過,另一邊也不准單獨上(不然正式庫會出現只有一種語言的欄位)
   const byKey = new Map(patch.items.map((it, i) => [`${it.record_id}::${it.field}`, i]));
   let changed = true;
