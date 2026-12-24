@@ -2004,5 +2004,150 @@
         "note_zh": "補 has_boxed_warning"
       }
     ]
+  },
+  "label_scope_check_2026_12_24": {
+    "method_zh": "61 張有黑框的卡,把警告、嚴重不良反應、交互作用欄裡自稱黑框的句子,跟標籤黑框節逐句比對;153 張交互作用欄寫禁用的,跟標籤 §4 與全文比對",
+    "cards_changed": 15,
+    "changes": [
+      {
+        "record_id": "drug.lithium",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh",
+          "drug_interactions_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.bupropion",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.amitriptyline",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.methotrexate",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.morphine",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh",
+          "drug_interactions_en",
+          "drug_interactions_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.metoclopramide",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh",
+          "drug_interactions_en",
+          "drug_interactions_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.bumetanide",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.amiloride",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.liothyronine",
+        "fields": [
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ],
+        "note_zh": "黑框內外分開寫,黑框只留標籤黑框有的內容"
+      },
+      {
+        "record_id": "drug.adalimumab",
+        "fields": [
+          "drug_interactions_en",
+          "drug_interactions_zh"
+        ],
+        "note_zh": "用語照標籤:標籤寫避免或不建議的,不寫成禁用"
+      },
+      {
+        "record_id": "drug.azathioprine",
+        "fields": [
+          "drug_interactions_en",
+          "drug_interactions_zh"
+        ],
+        "note_zh": "用語照標籤:標籤寫避免或不建議的,不寫成禁用"
+      },
+      {
+        "record_id": "drug.minocycline",
+        "fields": [
+          "drug_interactions_en",
+          "drug_interactions_zh"
+        ],
+        "note_zh": "用語照標籤:標籤寫避免或不建議的,不寫成禁用"
+      },
+      {
+        "record_id": "drug.edoxaban",
+        "fields": [
+          "drug_interactions_zh"
+        ],
+        "note_zh": "用語照標籤:標籤寫避免或不建議的,不寫成禁用"
+      },
+      {
+        "record_id": "drug.doxycycline",
+        "fields": [
+          "drug_interactions_zh"
+        ],
+        "note_zh": "用語照標籤:標籤寫避免或不建議的,不寫成禁用"
+      },
+      {
+        "record_id": "drug.indomethacin",
+        "fields": [
+          "drug_interactions_zh"
+        ],
+        "note_zh": "用語照標籤:標籤寫避免或不建議的,不寫成禁用"
+      }
+    ],
+    "not_checked_zh": "交互作用欄有沒有漏掉標籤 §7 的重要項目,還沒對"
   }
 }
