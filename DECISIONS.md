@@ -1391,6 +1391,7 @@ Context: 量到的現況(2026-12-16 main)——同一件事「這筆在不在 NC
 - **第二期(2026-12-21,架構已上;內容對照未審)**:解析器 `scripts/lib/ncbahm-outline-lists.js`。ACPL Appendix A 27/28(缺卡:Jianqian)、BIO Appendix A 條目 55/118 +
   括號舉例 72/110(其餘多是「Thyroid disorders」這種類別名,不自動對)、BIO Appendix C 舉例 18/35。舉例用 `example_of` 標明;英文名相等的 `match` 值是 `name`。
   ACPL/BIO 附錄原文寫「not exclusively limited to」,**不是窮舉**,畫面不得顯示「不在考綱」。BIO Appendix B 是藥物類別,只列不標,等 P12 分類落庫後對 `drugclass.*`。
+  別名可以指到別類的卡(2026-12-23:Dysuria → 症狀卡 `sym.dysuria`);名稱比對仍只在該附錄自己的類別裡做。
   P06 Track A 的 domain 對照改存 `data/exams/board_topic_map.json`(300 列,全部 draft;3 個退役證型 id 已改指正名、28 個過期 exam id 用課程編號對回);
   只有 `approved` 且寫了 `approved_by` 的列會變成 `topic_mapped` 標記。
 - **Reconsider only if**:考綱改版(換副本、重跑產生器、`outline_version` 換新);或需要逐卡人工覆寫考綱標記(那時才加一個手寫的覆寫檔,仍不寫進卡片)。

@@ -2,7 +2,7 @@
 /**
  * 沒有通行證的裝置:輸入框關得掉、關掉之後病例仍然唯讀、可以再叫出來(2026-12-23 修 bug)。
  *
- * 知識庫是公開的,只有 /__clinical/* 需要通行證(DECISIONS D33 附記)。輸入框原本蓋住整頁又關不掉,
+ * 知識庫是公開的,只有 /__clinical/* 需要通行證(DECISIONS D33 附記)。也守開頁警告:還沒輸入通行碼不跳,真的讀取錯誤照跳。輸入框原本蓋住整頁又關不掉,
  * 等於把知識卡也鎖住。這支在小型假 DOM 裡跑**真的** js/clinical-store.js + js/clinical-sqlite-backend.js,
  * 假伺服器永遠回 401;不連網、不碰任何真實病例或通行碼。
  *
@@ -13,7 +13,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert");
 const ROOT = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r\n/g, "\n");
-const STORE_SRC = read("js/clinical-store.js"), SRC = read("js/clinical-sqlite-backend.js");
+const STORE_SRC = read("js/clinical-store.js"), SRC = read("js/clinical-sqlite-backend.js"), APP_SRC = read("app.js");
 
 // ── 假 DOM:只做這支要用的部分 ─────────────────────────────────────────
 function makeDocument(withMeta) {
@@ -75,7 +75,17 @@ function makeDocument(withMeta) {
   return doc;
 }
 
-function boot(src, { setup = false } = {}) {
+/* app.js 開機讀病例的那幾段原文(不是仿寫):頂層先呼叫、let 後宣告的順序也照 app.js,TDZ 才會一樣。 */
+function appBootSource(app) {
+  const fn = (name) => { const m = app.match(new RegExp("^function " + name + "\\([\\s\\S]*?^}$", "m")); assert(m, "app.js 找不到 " + name); return m[0]; };
+  const line = (re) => { const m = app.match(re); assert(m, "app.js 找不到 " + re); return m[0]; };
+  return ["const normalizeClinicalCase = (c) => c; const CASE_STORAGE_KEY = 'acuting-clinical-cases-v1';",
+    line(/^let clinicalCases = loadClinicalCases\(\);$/m), line(/^let clinicalStoreIntegrityError = .*$/m),
+    fn("loadClinicalCases"), fn("persistClinicalCases")].join("\n") +
+    "\nglobalThis.appBoot = { cases: clinicalCases, lock: () => clinicalStoreIntegrityError, persist: persistClinicalCases };";
+}
+
+function boot(src, { setup = false, reply = null, sabotage = null } = {}) {
   const doc = makeDocument(true), calls = [], ls = new Map();
   const g = {
     document: doc, console: { error() {}, log() {}, warn() {} }, JSON, Map, Set, Date, Object, Array, String, Number, Error, Promise,
@@ -87,20 +97,23 @@ function boot(src, { setup = false } = {}) {
     open(m, p) { this.m = m; this.p = p; } setRequestHeader() {}
     send(body) {
       calls.push(this.m + " " + this.p);
+      if (reply) { this.status = reply.status; this.responseText = JSON.stringify(reply.body); return; }
       const right = this.p === "/__clinical/auth" && JSON.parse(body).passphrase === "fake-correct";
       this.status = right ? 200 : 401;
       this.responseText = JSON.stringify(right ? { token: "fake-token" }
         : { service: "acuting-clinical-sqlite", backend: "d1", error: "auth_required", auth_mode: "passphrase", setup_required: setup });
     }
   };
+  const alerts = []; g.alert = (m) => alerts.push(String(m));
+  if (sabotage) sabotage(g, ls);
   vm.createContext(g);
   vm.runInContext(STORE_SRC, g); vm.runInContext(src, g);
-  return { g, doc, calls, ls };
+  return { g, doc, calls, ls, alerts };
 }
 
 const PROMPT = "acuting-passphrase-prompt", BADGE = "acuting-sqlite-badge", BAR = "acuting-clinical-lock-bar";
 
-function runAll(src) {
+function runAll(src, app = APP_SRC) {
   const done = [];
   const check = (name, fn) => { try { fn(); } catch (e) { e.message = name + " —— " + e.message; throw e; } done.push(name); };
   const throws = (fn) => { let t = null; try { fn(); } catch (e) { t = e; } return t; };
@@ -177,6 +190,33 @@ function runAll(src) {
     }
     for (const ws of ["acu", "herb", "formula", "home"]) assert(!css.includes(`"${ws}"`), "知識頁不該有橫條:" + ws);
   });
+  // ── 開頁的瀏覽器警告:只有「還沒輸入通行碼、而且框真的在畫面上」才不跳 ──
+  const appBoot = (w) => { vm.runInContext(appBootSource(app), w.g); return w.g.appBoot; };
+  const lockedApp = (w, a) => {                    // 不管跳不跳警告,app 這一側都要鎖著
+    assert.strictEqual(a.cases.length, 0); assert(a.lock(), "app 的唯讀鎖沒有上"); assert.strictEqual(a.lock(), w.g.__acutingBootIntegrityError);
+    const n = w.alerts.length, before = JSON.stringify([...w.ls]);
+    assert.strictEqual(a.persist(), false, "存檔沒有被擋"); assert.strictEqual(w.alerts.length, n + 1, "存檔被擋卻沒有說");
+    assert.strictEqual(JSON.stringify([...w.ls]), before, "有東西寫進 localStorage");
+  };
+  for (const setup of [false, true]) check((setup ? "[第一次設定框] " : "[輸入框] ") + "開頁不跳「完整性錯誤」警告,但病例照樣鎖著、存檔照樣被擋", () => {
+    const w = boot(src, { setup }), a = appBoot(w);
+    assert(w.doc.getElementById(PROMPT), "框不在"); assert.deepStrictEqual(w.alerts, [], "還是跳了警告");
+    lockedApp(w, a); locked(w);
+  });
+  const LOUD = [
+    ["通行碼框畫不出來", { sabotage: (g) => { const ap = g.document.body.appendChild; g.document.body.appendChild = function (c) { if (c.id === PROMPT) throw new Error("壞了"); return ap.call(this, c); }; } }],
+    ["病例服務設定不全(503)", { reply: { status: 503, body: { service: "acuting-clinical-sqlite", error: "misconfigured" } } }],
+    ["Access 擋下(401,不是通行碼模式)", { reply: { status: 401, body: { service: "acuting-clinical-sqlite", error: "auth_required" } } }],
+    ["連接器那支檔沒有載入", { noBackend: true }],
+    ["框在畫面上,但撞到的是別的讀取錯誤", { after: (g) => { g.AcuTingClinicalStore.load = () => { throw new Error("別的錯誤"); }; } }],
+    ["本機病例資料壞掉", { reply: { status: 404, body: {} }, sabotage: (g, ls) => { g.document.head.children = []; g.location.hostname = "example.test"; ls.set("acuting-clinical-cases-v1", "{壞掉"); } }],
+  ];
+  for (const [name, o] of LOUD) check("真的有問題照樣跳警告:" + name, () => {
+    const w = boot(o.noBackend ? "" : src, o); if (o.after) o.after(w.g);
+    const a = appBoot(w);
+    assert.strictEqual(w.alerts.length, 1, "應該剛好跳一次,實際 " + w.alerts.length); assert(/完整性錯誤/.test(w.alerts[0]));
+    lockedApp(w, a);
+  });
   return done;
 }
 
@@ -197,14 +237,25 @@ const MUTANTS = [
   ["橫條漏掉病例頁", (s) => s.replace('CLINICAL_WORKSPACES = ["cases", ', "CLINICAL_WORKSPACES = [")],
   ["設定狀態跳成登入框", (s) => s.replace("(needsSetup ? renderSetupPrompt : renderPassphrasePrompt)", "(renderPassphrasePrompt)")],
 ];
+const APP_MUTANTS = [
+  ["app.js 又無條件跳警告", (s) => s.replace("if (!promptFor || !e.message.includes(promptFor)) alert(", "alert(")],
+  ["app.js 永遠不跳警告", (s) => s.replace("if (!promptFor || !e.message.includes(promptFor)) alert(", "if (false) alert(")],
+  ["框在就什麼錯都不跳(沒比對訊息)", (s) => s.replace("!promptFor || !e.message.includes(promptFor)", "!promptFor")],
+  ["不跳警告時連唯讀鎖也沒上", (s) => s.replace("      markBootIntegrityError(e.message);\n      // 只是還沒輸入通行碼", "      // 只是還沒輸入通行碼")],
+];
+MUTANTS.push(
+  ["框沒跳出來也說跳了", (s) => s.replace("            renderLockEntry(needsSetup, openPrompt);", "            global.AcuTingClinicalBackend.passphrasePromptFor = res.why;\n            renderLockEntry(needsSetup, openPrompt);")],
+  ["框跳了卻沒告訴 app.js", (s) => s.replace("global.AcuTingClinicalBackend.passphrasePromptFor = res.why;", "")],
+  ["每一種毒丸都說是在等通行碼", (s) => s.replace("      const poison = poisonBackend(msg);\n", "      const poison = poisonBackend(msg); poison.passphrasePromptFor = msg;\n")]);
 let bad = 0;
-for (const [name, mutate] of MUTANTS) {
-  const broken = mutate(SRC);
-  if (broken === SRC) { bad++; console.log("FAIL 負控沒有換到任何東西:" + name); continue; }
+const RUNS = [...MUTANTS.map((m) => [...m, SRC, (b) => runAll(b)]), ...APP_MUTANTS.map((m) => [...m, APP_SRC, (b) => runAll(SRC, b)])];
+for (const [name, mutate, original, run] of RUNS) {
+  const broken = mutate(original);
+  if (broken === original) { bad++; console.log("FAIL 負控沒有換到任何東西:" + name); continue; }
   let caught = null;
-  try { runAll(broken); } catch (e) { caught = e; }
+  try { run(broken); } catch (e) { caught = e; }
   if (!caught) { bad++; console.log("FAIL 負控沒被抓到:" + name); }
   else console.log("PASS 負控變紅:" + name + " ← " + caught.message.split("\n")[0]);
 }
-console.log(`\n${passed.length} 條檢查通過,負控 ${MUTANTS.length - bad}/${MUTANTS.length} 變紅`);
+console.log(`\n${passed.length} 條檢查通過,負控 ${RUNS.length - bad}/${RUNS.length} 變紅`);
 process.exit(bad ? 1 : 0);
