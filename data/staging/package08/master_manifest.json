@@ -326,10 +326,39 @@
     "GitHub Actions remote CI (pending Draft PR)",
     "Human clinical sign-off by SOL/Ting and Claude schema approval"
   ],
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-24",
   "rev5_note": "Moved Gate 0 active emergency override strictly ahead of evaluation_date, tri-state enum, locale, source_status, and review_due_at gates; separated safety_triage_output from lifestyle_packet_output; added SYN_AT_23..SYN_AT_25 compound negative tests (25/25 PASS).",
   "rev6_note": "Hardened pre-Gate-0 payload parsing against malformed candidate_modules, atomic_actions, red flag entries, and safety_context; isolated collectConcurrentAdministrativeFaults in try/catch so collector exceptions NEVER suppress emergency safety_triage_output; added SYN_AT_26..SYN_AT_30 (30/30 PASS); fully synchronized manifest version, test counts, base SHA (ab129e42), and SHA-256 digests across all 4 files.",
   "rev7_note": "Fixed normalizeRedFlagList ID-vs-severity order bug: active_red_flags emergency entries missing or having empty/whitespace/non-string red_flag_id now preserve tier=emergency, halt lifestyle publication (0 actions), set manual_clinical_confirmation_required=true, emit zero fabricated IDs, and cannot be downgraded by concurrent same_day entries. Added conflicting same-ID tier precedence (emergency wins) and candidate contract spec malformed_red_flag_conservative_handling_candidate_spec for Claude/SOL review. Added 9 Rev 7 negative controls (39/39 PASS). Completed full 15-topic / 45-red-flag bilingual & patient-vs-clinician audit (15 substantive wording/escalation/source repairs; 45/45 separated patient_facing vs clinician_rationale; 8/8 SOURCE_PENDING subdomains explicitly set auto_selectable=false; deprecated PMID 37338876 purged from Task A ledger).",
   "production_authorization": "NOT_GRANTED",
-  "mode_b_enabled": false
+  "mode_b_enabled": false,
+  "base_main_sha": "8da872e0",
+  "c9_track_e_remediation_20261224": {
+    "status": "REVIEW_ONLY_STAGING",
+    "production_authorization": "NOT_GRANTED",
+    "d41_gate": "NOT_APPROVED — do not request production launch",
+    "removed_placeholder_translation_strings": {
+      "ja_ko_es_ru_vi_removed": 700,
+      "zh_hans_half_converted_removed": 140,
+      "handling": "Cleared to translations: {} on all 15 modules so scripts/patient-education-contract.js localeDeliverable() returns TRANSLATION_MISSING instead of serving unreviewed English placeholders."
+    },
+    "post_exercise_soreness_fixes_5": [
+      "Moved rapidly worsening muscle weakness from same_day to emergency (call 911 / immediate ED)",
+      "Changed routine_follow_up threshold from >7 days to >3 days (aligned with MedlinePlus 003178)",
+      "Changed DOMS peak window from 24-72 hours to 48-72 hours",
+      "Added explicit warning that normal urine color does not rule out rhabdomyolysis (CDC NIOSH)",
+      "Replaced PMID 30537791 (pathogenesis only) with live-verified Dupuy et al. 2018 meta-analysis PMID 29755363 supporting active recovery for DOMS"
+    ],
+    "four_tier_review_classification": {
+      "tier_1_verified_medical_content": "0/15 approved (15/15 draft modules have live-verified sources in en/zh-Hant, awaiting SOL + Ting formal clinical approval; 0 approved for production)",
+      "tier_2_completed_translations": "en + zh-Hant base bilingual pairs present on 15/15 modules; extended locales (zh-Hans, ja, ko, es, ru, vi) = 0/15 (cleared placeholder drafts honestly)",
+      "tier_3_needs_language_review": "zh-Hans, ja, ko, es, ru, vi (all 6 extended locales across 15 modules = 90 locale slots require qualified clinical translation + human language review before any patient delivery; NEVER marked approved)",
+      "tier_4_needs_medical_review": "15/15 modules (all 15 draft modules awaiting SOL medical review and Ting D41 governance decision; edu.post_exercise_soreness also awaits C9 sym.myalgia canonical landing)"
+    },
+    "p23_mode_a_image_prompts": "Verified PHI-free allowlist-only Mode A templates exist on antigravity/p23-personalized-patient-education-20261223 (zero names, DOB, case numbers, SOAP text, or patient identifiers).",
+    "gaps": [
+      "sym.myalgia canonical landing pending C9/SOL approval of claude/c9-r4-cards-landing-20261223 (causes expected 14/15 PASS on edu.post_exercise_soreness)",
+      "Extended locales (zh-Hans, ja, ko, es, ru, vi) require dedicated qualified medical translation after en/zh-Hant medical approval so source_hash remains stable"
+    ]
+  }
 }

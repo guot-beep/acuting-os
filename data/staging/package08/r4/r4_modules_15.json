@@ -2,13 +2,13 @@
   "contract": "acuting-patient-education-v1",
   "package_id": "package08",
   "subpackage": "r4",
-  "revision": "rev8",
+  "revision": "r4-v2-c9-remediation-20261224",
   "branch": "antigravity/p08-patient-education-research-20261216",
-  "base_main_sha": "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7",
-  "review_status": "REVIEW_ONLY",
+  "base_main_sha": "8da872e0",
+  "review_status": "draft",
   "production_authorization": "NOT_GRANTED",
   "mode_b_enabled": false,
-  "note_zh": "15 個 R4 病人衛教模組對齊 PATIENT_EDUCATION_CONTRACT §2。第 15 題 edu.post_exercise_soreness 依派工單使用 sym.myalgia，在 r4_cards 落庫前預期阻塞。",
+  "note_zh": "2026-12-24 C9 退件修復版：已清除 5 語英文佔位假譯文（ja/ko/es/ru/vi 700 條）與半轉換 zh-Hans（140 條），於 translations 保留空物件並改列實誠缺口（確保系統回傳 TRANSLATION_MISSING 不靜默印英文）；修正 edu.post_exercise_soreness 五處臨床與來源錯誤。所有 15 模組維持 draft，待 SOL 與 Ting 醫學審核；Production Authorization = NOT_GRANTED，D41 未核准前不得要求正式上線。",
   "modules": [
     {
       "id": "edu.neck_shoulder_pain",
@@ -113,110 +113,7 @@
           "locator": "PMID 40665902 — Clinical Practice Guideline: Nonspecific Neck Pain (2025)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "78a04762fe1c361d",
-          "strings": {
-            "title": "颈肩痛居家照護",
-            "teach_back": "请問您可以說說出現哪些症状时应該立刻停止运动并盡快就医吗？",
-            "action:edu.neck_shoulder_pain.gentle_rom": "每天兩次进行三至五分钟温和、无痛范围内的颈部活动（缓慢收下巴与繞肩）。",
-            "action:edu.neck_shoulder_pain.ergonomics": "將螢幕調整至与视線齊平，每伏案工作四十五分钟起身活动并調整姿势一分钟。",
-            "action:edu.neck_shoulder_pain.warm_compress": "确认皮肤温觉正常后，用毛巾包裹温热敷袋敷于后颈与上肩十五分钟。",
-            "defined_red_flags:0": "若出現新发手腳无力、麻木、行走困难、大小便失禁，或剧烈头痛合併发烧与颈部僵硬，请立即前往急诊。",
-            "defined_red_flags:1": "若外伤后颈痛或伴隨放射至手臂且逐渐加重的麻刺感，请于当日就医评估。",
-            "defined_red_flags:2": "若经居家照護二至四週后颈肩僵痛仍未缓解，请預約常规回诊。",
-            "contraindications:0": "皮肤感觉减退、开放性伤口或急性红肿处切勿热敷。",
-            "contraindications:1": "避免用力扳动颈部关节或快速过度拉伸。",
-            "stop_conditions:0": "若活动时出現銳痛放射、头晕、视力改变或手臂麻木，请立即停止并联系诊所。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "78a04762fe1c361d",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Neck and Shoulder Pain Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Can you tell me which symptoms would mean you should stop exercises and seek urgent medical care?",
-            "action:edu.neck_shoulder_pain.gentle_rom": "[AI 초안 - 임상 번역 검토 필요] Perform gentle, pain-free neck range-of-motion movements (slow chin tucks and shoulder rolls) for 3 to 5 minutes twice daily.",
-            "action:edu.neck_shoulder_pain.ergonomics": "[AI 초안 - 임상 번역 검토 필요] Position your screen at eye level and take a 1-minute posture reset break every 45 minutes of desk work.",
-            "action:edu.neck_shoulder_pain.warm_compress": "[AI 초안 - 임상 번역 검토 필요] Apply a warm, cloth-wrapped compress to the back of the neck and upper shoulders for 15 minutes if skin sensation is normal.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for new arm or leg weakness, numbness, difficulty walking, loss of bowel or bladder control, or severe headache with fever and stiff neck.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical evaluation for radiating arm pain with progressive tingling or neck pain following trauma.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Schedule routine follow-up if neck stiffness persists beyond 2 to 4 weeks despite conservative care.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not apply heat over areas with reduced skin sensation, open wounds, or acute swelling.",
-            "contraindications:1": "[AI 초안 - 임상 번역 검토 필요] Avoid forceful neck cracking or rapid end-range stretching.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop immediately if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "78a04762fe1c361d",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Neck and Shoulder Pain Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Can you tell me which symptoms would mean you should stop exercises and seek urgent medical care?",
-            "action:edu.neck_shoulder_pain.gentle_rom": "[Черновик ИИ — требуется клиническая проверка перевода] Perform gentle, pain-free neck range-of-motion movements (slow chin tucks and shoulder rolls) for 3 to 5 minutes twice daily.",
-            "action:edu.neck_shoulder_pain.ergonomics": "[Черновик ИИ — требуется клиническая проверка перевода] Position your screen at eye level and take a 1-minute posture reset break every 45 minutes of desk work.",
-            "action:edu.neck_shoulder_pain.warm_compress": "[Черновик ИИ — требуется клиническая проверка перевода] Apply a warm, cloth-wrapped compress to the back of the neck and upper shoulders for 15 minutes if skin sensation is normal.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for new arm or leg weakness, numbness, difficulty walking, loss of bowel or bladder control, or severe headache with fever and stiff neck.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical evaluation for radiating arm pain with progressive tingling or neck pain following trauma.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule routine follow-up if neck stiffness persists beyond 2 to 4 weeks despite conservative care.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not apply heat over areas with reduced skin sensation, open wounds, or acute swelling.",
-            "contraindications:1": "[Черновик ИИ — требуется клиническая проверка перевода] Avoid forceful neck cracking or rapid end-range stretching.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop immediately if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "78a04762fe1c361d",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Neck and Shoulder Pain Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Can you tell me which symptoms would mean you should stop exercises and seek urgent medical care?",
-            "action:edu.neck_shoulder_pain.gentle_rom": "[AI下書き・臨床翻訳レビュー必須] Perform gentle, pain-free neck range-of-motion movements (slow chin tucks and shoulder rolls) for 3 to 5 minutes twice daily.",
-            "action:edu.neck_shoulder_pain.ergonomics": "[AI下書き・臨床翻訳レビュー必須] Position your screen at eye level and take a 1-minute posture reset break every 45 minutes of desk work.",
-            "action:edu.neck_shoulder_pain.warm_compress": "[AI下書き・臨床翻訳レビュー必須] Apply a warm, cloth-wrapped compress to the back of the neck and upper shoulders for 15 minutes if skin sensation is normal.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for new arm or leg weakness, numbness, difficulty walking, loss of bowel or bladder control, or severe headache with fever and stiff neck.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical evaluation for radiating arm pain with progressive tingling or neck pain following trauma.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Schedule routine follow-up if neck stiffness persists beyond 2 to 4 weeks despite conservative care.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not apply heat over areas with reduced skin sensation, open wounds, or acute swelling.",
-            "contraindications:1": "[AI下書き・臨床翻訳レビュー必須] Avoid forceful neck cracking or rapid end-range stretching.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop immediately if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "78a04762fe1c361d",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Neck and Shoulder Pain Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Can you tell me which symptoms would mean you should stop exercises and seek urgent medical care?",
-            "action:edu.neck_shoulder_pain.gentle_rom": "[Borrador IA - requiere revisión clínica de traducción] Perform gentle, pain-free neck range-of-motion movements (slow chin tucks and shoulder rolls) for 3 to 5 minutes twice daily.",
-            "action:edu.neck_shoulder_pain.ergonomics": "[Borrador IA - requiere revisión clínica de traducción] Position your screen at eye level and take a 1-minute posture reset break every 45 minutes of desk work.",
-            "action:edu.neck_shoulder_pain.warm_compress": "[Borrador IA - requiere revisión clínica de traducción] Apply a warm, cloth-wrapped compress to the back of the neck and upper shoulders for 15 minutes if skin sensation is normal.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for new arm or leg weakness, numbness, difficulty walking, loss of bowel or bladder control, or severe headache with fever and stiff neck.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical evaluation for radiating arm pain with progressive tingling or neck pain following trauma.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Schedule routine follow-up if neck stiffness persists beyond 2 to 4 weeks despite conservative care.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not apply heat over areas with reduced skin sensation, open wounds, or acute swelling.",
-            "contraindications:1": "[Borrador IA - requiere revisión clínica de traducción] Avoid forceful neck cracking or rapid end-range stretching.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop immediately if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "78a04762fe1c361d",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Neck and Shoulder Pain Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Can you tell me which symptoms would mean you should stop exercises and seek urgent medical care?",
-            "action:edu.neck_shoulder_pain.gentle_rom": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Perform gentle, pain-free neck range-of-motion movements (slow chin tucks and shoulder rolls) for 3 to 5 minutes twice daily.",
-            "action:edu.neck_shoulder_pain.ergonomics": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Position your screen at eye level and take a 1-minute posture reset break every 45 minutes of desk work.",
-            "action:edu.neck_shoulder_pain.warm_compress": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Apply a warm, cloth-wrapped compress to the back of the neck and upper shoulders for 15 minutes if skin sensation is normal.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for new arm or leg weakness, numbness, difficulty walking, loss of bowel or bladder control, or severe headache with fever and stiff neck.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical evaluation for radiating arm pain with progressive tingling or neck pain following trauma.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule routine follow-up if neck stiffness persists beyond 2 to 4 weeks despite conservative care.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not apply heat over areas with reduced skin sensation, open wounds, or acute swelling.",
-            "contraindications:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Avoid forceful neck cracking or rapid end-range stretching.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop immediately if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.frozen_shoulder",
@@ -302,104 +199,7 @@
           "locator": "PMID 23636125 — Kelley et al., JOSPT 2013 Adhesive Capsulitis CPG"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "9df18541aee49ae4",
-          "strings": {
-            "title": "五十肩（沾黏性肩囊炎）居家照護",
-            "teach_back": "您会如何判断肩部伸展是否维持在安全且可耐受的范围内？",
-            "action:edu.frozen_shoulder.pendulum": "每天兩次在可耐受的温和拉伸范围内进行二至三分钟钟擺擺臂运动。",
-            "action:edu.frozen_shoulder.pre_stretch_heat": "确认皮肤温觉正常后，在温和伸展前以毛巾包裹温热敷袋敷于患侧肩部十至十五分钟。",
-            "defined_red_flags:0": "若肩痛伴隨胸痛、呼吸困难、冒冷汗，或关节突发红肿热痛合併发烧，请立即前往急诊。",
-            "defined_red_flags:1": "若跌倒或外伤后突然无法抬起手臂，请于当日就医评估。",
-            "defined_red_flags:2": "若夜间疼痛影響睡眠或四至六週活动度未見改善，请安排常规回诊。",
-            "contraindications:0": "在发炎疼痛期切勿强行拉开肩关节或忍受剧烈撕裂痛。",
-            "contraindications:1": "若皮肤温觉受损、局部发热红肿或有伤口，请勿热敷。",
-            "stop_conditions:0": "若伸展时疼痛驟增或运动后酸痛持续超过兩小时，请停止并調整强度。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "9df18541aee49ae4",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Frozen Shoulder Mobility Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] How will you judge whether your shoulder stretch is staying in a safe, tolerable range?",
-            "action:edu.frozen_shoulder.pendulum": "[AI 초안 - 임상 번역 검토 필요] Perform gentle pendulum swings within a comfortable, tolerable stretch range for 2 to 3 minutes twice daily.",
-            "action:edu.frozen_shoulder.pre_stretch_heat": "[AI 초안 - 임상 번역 검토 필요] Apply a cloth-wrapped warm compress to the stiff shoulder for 10 to 15 minutes before gentle stretching if skin sensation is intact.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for shoulder pain accompanied by chest pain, shortness of breath, sweating, or sudden hot red swollen joint with fever.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day evaluation for sudden loss of ability to lift the arm after a fall or injury.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Follow up routinely if night pain disrupts sleep or range of motion fails to improve over 4 to 6 weeks.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not force the shoulder through sharp or tearing pain during the freezing inflammatory stage.",
-            "contraindications:1": "[AI 초안 - 임상 번역 검토 필요] Avoid heat therapy if thermal sensation is impaired or over inflamed, hot, or broken skin.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop stretching if pain escalates sharply or aching lasts more than 2 hours after exercise."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "9df18541aee49ae4",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Frozen Shoulder Mobility Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] How will you judge whether your shoulder stretch is staying in a safe, tolerable range?",
-            "action:edu.frozen_shoulder.pendulum": "[Черновик ИИ — требуется клиническая проверка перевода] Perform gentle pendulum swings within a comfortable, tolerable stretch range for 2 to 3 minutes twice daily.",
-            "action:edu.frozen_shoulder.pre_stretch_heat": "[Черновик ИИ — требуется клиническая проверка перевода] Apply a cloth-wrapped warm compress to the stiff shoulder for 10 to 15 minutes before gentle stretching if skin sensation is intact.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for shoulder pain accompanied by chest pain, shortness of breath, sweating, or sudden hot red swollen joint with fever.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day evaluation for sudden loss of ability to lift the arm after a fall or injury.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Follow up routinely if night pain disrupts sleep or range of motion fails to improve over 4 to 6 weeks.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not force the shoulder through sharp or tearing pain during the freezing inflammatory stage.",
-            "contraindications:1": "[Черновик ИИ — требуется клиническая проверка перевода] Avoid heat therapy if thermal sensation is impaired or over inflamed, hot, or broken skin.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop stretching if pain escalates sharply or aching lasts more than 2 hours after exercise."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "9df18541aee49ae4",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Frozen Shoulder Mobility Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] How will you judge whether your shoulder stretch is staying in a safe, tolerable range?",
-            "action:edu.frozen_shoulder.pendulum": "[AI下書き・臨床翻訳レビュー必須] Perform gentle pendulum swings within a comfortable, tolerable stretch range for 2 to 3 minutes twice daily.",
-            "action:edu.frozen_shoulder.pre_stretch_heat": "[AI下書き・臨床翻訳レビュー必須] Apply a cloth-wrapped warm compress to the stiff shoulder for 10 to 15 minutes before gentle stretching if skin sensation is intact.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for shoulder pain accompanied by chest pain, shortness of breath, sweating, or sudden hot red swollen joint with fever.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day evaluation for sudden loss of ability to lift the arm after a fall or injury.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Follow up routinely if night pain disrupts sleep or range of motion fails to improve over 4 to 6 weeks.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not force the shoulder through sharp or tearing pain during the freezing inflammatory stage.",
-            "contraindications:1": "[AI下書き・臨床翻訳レビュー必須] Avoid heat therapy if thermal sensation is impaired or over inflamed, hot, or broken skin.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop stretching if pain escalates sharply or aching lasts more than 2 hours after exercise."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "9df18541aee49ae4",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Frozen Shoulder Mobility Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] How will you judge whether your shoulder stretch is staying in a safe, tolerable range?",
-            "action:edu.frozen_shoulder.pendulum": "[Borrador IA - requiere revisión clínica de traducción] Perform gentle pendulum swings within a comfortable, tolerable stretch range for 2 to 3 minutes twice daily.",
-            "action:edu.frozen_shoulder.pre_stretch_heat": "[Borrador IA - requiere revisión clínica de traducción] Apply a cloth-wrapped warm compress to the stiff shoulder for 10 to 15 minutes before gentle stretching if skin sensation is intact.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for shoulder pain accompanied by chest pain, shortness of breath, sweating, or sudden hot red swollen joint with fever.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day evaluation for sudden loss of ability to lift the arm after a fall or injury.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Follow up routinely if night pain disrupts sleep or range of motion fails to improve over 4 to 6 weeks.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not force the shoulder through sharp or tearing pain during the freezing inflammatory stage.",
-            "contraindications:1": "[Borrador IA - requiere revisión clínica de traducción] Avoid heat therapy if thermal sensation is impaired or over inflamed, hot, or broken skin.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop stretching if pain escalates sharply or aching lasts more than 2 hours after exercise."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "9df18541aee49ae4",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Frozen Shoulder Mobility Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] How will you judge whether your shoulder stretch is staying in a safe, tolerable range?",
-            "action:edu.frozen_shoulder.pendulum": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Perform gentle pendulum swings within a comfortable, tolerable stretch range for 2 to 3 minutes twice daily.",
-            "action:edu.frozen_shoulder.pre_stretch_heat": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Apply a cloth-wrapped warm compress to the stiff shoulder for 10 to 15 minutes before gentle stretching if skin sensation is intact.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for shoulder pain accompanied by chest pain, shortness of breath, sweating, or sudden hot red swollen joint with fever.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day evaluation for sudden loss of ability to lift the arm after a fall or injury.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Follow up routinely if night pain disrupts sleep or range of motion fails to improve over 4 to 6 weeks.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not force the shoulder through sharp or tearing pain during the freezing inflammatory stage.",
-            "contraindications:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Avoid heat therapy if thermal sensation is impaired or over inflamed, hot, or broken skin.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop stretching if pain escalates sharply or aching lasts more than 2 hours after exercise."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.rotator_cuff",
@@ -484,98 +284,7 @@
           "locator": "PMID 30881554 — Long et al., Septic Arthritis ED Evaluation (2019)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "c1752b38816f6c9a",
-          "strings": {
-            "title": "旋转肌袖肩痛居家照護",
-            "teach_back": "在肩部恢复期间，您会先調整哪些日常舉手过头的动作？",
-            "action:edu.rotator_cuff.load_modification": "暫时减少反复舉手过头的提重动作，搬运物品时盡量貼近身体。",
-            "action:edu.rotator_cuff.scapular_control": "每天一次練習十下温和无痛的肩胛骨后收下沉动作。",
-            "defined_red_flags:0": "若剧烈肩痛合併发烧、关节红肿发热，或伴隨胸闷压迫感与呼吸困难，请立即前往急诊。",
-            "defined_red_flags:1": "若跌倒或猛力拉扯后突然完全无法舉臂，请于当日就医评估。",
-            "defined_red_flags:2": "若疼痛持续超过四週或影響穿衣与日常伸手取物，请安排回诊。",
-            "contraindications:0": "恢复期间切勿进行大重量过头推舉或会引发夾擠銳痛的动作。",
-            "stop_conditions:0": "若出現銳利卡頓痛、突发无力或夜间疼痛加剧，请立即停止运动。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "c1752b38816f6c9a",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Rotator Cuff Shoulder Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Which daily overhead activities will you modify first while your shoulder heals?",
-            "action:edu.rotator_cuff.load_modification": "[AI 초안 - 임상 번역 검토 필요] Temporarily reduce repetitive overhead lifting and keep objects close to your body when carrying.",
-            "action:edu.rotator_cuff.scapular_control": "[AI 초안 - 임상 번역 검토 필요] Practice gentle pain-free scapular squeezes (drawing shoulder blades back and down) for 10 repetitions once daily.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for severe shoulder pain with fever, joint redness and warmth, or chest pressure and shortness of breath.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical evaluation for sudden complete weakness lifting the arm after an acute fall or heavy pull.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Arrange routine follow-up if pain persists beyond 4 weeks or limits daily dressing and reaching.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not perform heavy overhead pressing or painful impingement movements during recovery.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop exercise if sharp catching pain, sudden weakness, or night pain worsens."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "c1752b38816f6c9a",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Rotator Cuff Shoulder Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Which daily overhead activities will you modify first while your shoulder heals?",
-            "action:edu.rotator_cuff.load_modification": "[Черновик ИИ — требуется клиническая проверка перевода] Temporarily reduce repetitive overhead lifting and keep objects close to your body when carrying.",
-            "action:edu.rotator_cuff.scapular_control": "[Черновик ИИ — требуется клиническая проверка перевода] Practice gentle pain-free scapular squeezes (drawing shoulder blades back and down) for 10 repetitions once daily.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for severe shoulder pain with fever, joint redness and warmth, or chest pressure and shortness of breath.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical evaluation for sudden complete weakness lifting the arm after an acute fall or heavy pull.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Arrange routine follow-up if pain persists beyond 4 weeks or limits daily dressing and reaching.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not perform heavy overhead pressing or painful impingement movements during recovery.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop exercise if sharp catching pain, sudden weakness, or night pain worsens."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "c1752b38816f6c9a",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Rotator Cuff Shoulder Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Which daily overhead activities will you modify first while your shoulder heals?",
-            "action:edu.rotator_cuff.load_modification": "[AI下書き・臨床翻訳レビュー必須] Temporarily reduce repetitive overhead lifting and keep objects close to your body when carrying.",
-            "action:edu.rotator_cuff.scapular_control": "[AI下書き・臨床翻訳レビュー必須] Practice gentle pain-free scapular squeezes (drawing shoulder blades back and down) for 10 repetitions once daily.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for severe shoulder pain with fever, joint redness and warmth, or chest pressure and shortness of breath.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical evaluation for sudden complete weakness lifting the arm after an acute fall or heavy pull.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Arrange routine follow-up if pain persists beyond 4 weeks or limits daily dressing and reaching.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not perform heavy overhead pressing or painful impingement movements during recovery.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop exercise if sharp catching pain, sudden weakness, or night pain worsens."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "c1752b38816f6c9a",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Rotator Cuff Shoulder Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Which daily overhead activities will you modify first while your shoulder heals?",
-            "action:edu.rotator_cuff.load_modification": "[Borrador IA - requiere revisión clínica de traducción] Temporarily reduce repetitive overhead lifting and keep objects close to your body when carrying.",
-            "action:edu.rotator_cuff.scapular_control": "[Borrador IA - requiere revisión clínica de traducción] Practice gentle pain-free scapular squeezes (drawing shoulder blades back and down) for 10 repetitions once daily.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for severe shoulder pain with fever, joint redness and warmth, or chest pressure and shortness of breath.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical evaluation for sudden complete weakness lifting the arm after an acute fall or heavy pull.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Arrange routine follow-up if pain persists beyond 4 weeks or limits daily dressing and reaching.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not perform heavy overhead pressing or painful impingement movements during recovery.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop exercise if sharp catching pain, sudden weakness, or night pain worsens."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "c1752b38816f6c9a",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Rotator Cuff Shoulder Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Which daily overhead activities will you modify first while your shoulder heals?",
-            "action:edu.rotator_cuff.load_modification": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Temporarily reduce repetitive overhead lifting and keep objects close to your body when carrying.",
-            "action:edu.rotator_cuff.scapular_control": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Practice gentle pain-free scapular squeezes (drawing shoulder blades back and down) for 10 repetitions once daily.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for severe shoulder pain with fever, joint redness and warmth, or chest pressure and shortness of breath.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical evaluation for sudden complete weakness lifting the arm after an acute fall or heavy pull.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Arrange routine follow-up if pain persists beyond 4 weeks or limits daily dressing and reaching.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not perform heavy overhead pressing or painful impingement movements during recovery.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop exercise if sharp catching pain, sudden weakness, or night pain worsens."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.low_back_pain",
@@ -664,104 +373,7 @@
           "locator": "PMID 28192789 — Qaseem et al., ACP Low Back Pain CPG (Ann Intern Med 2017)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "27f8eb2a8272f612",
-          "strings": {
-            "title": "下背痛居家照護",
-            "teach_back": "下背痛出現哪些緊急警訊时必須立刻前往急诊？",
-            "action:edu.low_back_pain.stay_active_walk": "在可耐受范围内保持温和活动，每天进行數次十分钟平地散步，避免长时间卧床。",
-            "action:edu.low_back_pain.superficial_heat": "确认皮肤温觉正常后，以毛巾包裹温热敷袋敷于下背部十五至二十分钟以舒缓肌肉緊繃。",
-            "defined_red_flags:0": "若出現新发大小便失禁、解尿困难、会阴部麻木或双腿逐渐无力，请立即前往急诊。",
-            "defined_red_flags:1": "若下背痛伴隨发烧、畏寒，或发生于明顯外伤或跌倒后，请于当日就医评估。",
-            "defined_red_flags:2": "若二至四週后疼痛未改善或影響行走与工作，请安排常规回诊。",
-            "contraindications:0": "皮肤麻木、有伤口或温觉减退时切勿使用热敷。",
-            "contraindications:1": "急性下背痛期间避免彎腰扭转搬重物。",
-            "stop_conditions:0": "若疼痛开始放射至腿部并伴隨麻木或足部无力，请立即停止活动并联系医师。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "27f8eb2a8272f612",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Low Back Pain Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] What emergency warning signs with low back pain mean you must go to the emergency room right away?",
-            "action:edu.low_back_pain.stay_active_walk": "[AI 초안 - 임상 번역 검토 필요] Stay gently active with short 10-minute flat walks as tolerated rather than prolonged bed rest.",
-            "action:edu.low_back_pain.superficial_heat": "[AI 초안 - 임상 번역 검토 필요] Apply a cloth-wrapped warm pack to the lower back for 15 to 20 minutes to ease muscle tension if skin sensation is normal.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for new bowel or bladder incontinence, urinary retention, numbness in the groin or saddle area, or progressive weakness in both legs.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day evaluation for back pain with fever, unexplained chills, or following significant trauma or fall.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Follow up routinely if pain fails to improve after 2 to 4 weeks or limits walking and work.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not apply heat over numb skin, open wounds, or if you have impaired thermal sensation.",
-            "contraindications:1": "[AI 초안 - 임상 번역 검토 필요] Avoid heavy bending and twisting lifts while acute back pain is active.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop activity and contact your clinician if pain begins radiating down the leg with numbness or foot weakness."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "27f8eb2a8272f612",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Low Back Pain Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] What emergency warning signs with low back pain mean you must go to the emergency room right away?",
-            "action:edu.low_back_pain.stay_active_walk": "[Черновик ИИ — требуется клиническая проверка перевода] Stay gently active with short 10-minute flat walks as tolerated rather than prolonged bed rest.",
-            "action:edu.low_back_pain.superficial_heat": "[Черновик ИИ — требуется клиническая проверка перевода] Apply a cloth-wrapped warm pack to the lower back for 15 to 20 minutes to ease muscle tension if skin sensation is normal.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for new bowel or bladder incontinence, urinary retention, numbness in the groin or saddle area, or progressive weakness in both legs.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day evaluation for back pain with fever, unexplained chills, or following significant trauma or fall.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Follow up routinely if pain fails to improve after 2 to 4 weeks or limits walking and work.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not apply heat over numb skin, open wounds, or if you have impaired thermal sensation.",
-            "contraindications:1": "[Черновик ИИ — требуется клиническая проверка перевода] Avoid heavy bending and twisting lifts while acute back pain is active.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop activity and contact your clinician if pain begins radiating down the leg with numbness or foot weakness."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "27f8eb2a8272f612",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Low Back Pain Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] What emergency warning signs with low back pain mean you must go to the emergency room right away?",
-            "action:edu.low_back_pain.stay_active_walk": "[AI下書き・臨床翻訳レビュー必須] Stay gently active with short 10-minute flat walks as tolerated rather than prolonged bed rest.",
-            "action:edu.low_back_pain.superficial_heat": "[AI下書き・臨床翻訳レビュー必須] Apply a cloth-wrapped warm pack to the lower back for 15 to 20 minutes to ease muscle tension if skin sensation is normal.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for new bowel or bladder incontinence, urinary retention, numbness in the groin or saddle area, or progressive weakness in both legs.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day evaluation for back pain with fever, unexplained chills, or following significant trauma or fall.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Follow up routinely if pain fails to improve after 2 to 4 weeks or limits walking and work.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not apply heat over numb skin, open wounds, or if you have impaired thermal sensation.",
-            "contraindications:1": "[AI下書き・臨床翻訳レビュー必須] Avoid heavy bending and twisting lifts while acute back pain is active.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop activity and contact your clinician if pain begins radiating down the leg with numbness or foot weakness."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "27f8eb2a8272f612",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Low Back Pain Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] What emergency warning signs with low back pain mean you must go to the emergency room right away?",
-            "action:edu.low_back_pain.stay_active_walk": "[Borrador IA - requiere revisión clínica de traducción] Stay gently active with short 10-minute flat walks as tolerated rather than prolonged bed rest.",
-            "action:edu.low_back_pain.superficial_heat": "[Borrador IA - requiere revisión clínica de traducción] Apply a cloth-wrapped warm pack to the lower back for 15 to 20 minutes to ease muscle tension if skin sensation is normal.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for new bowel or bladder incontinence, urinary retention, numbness in the groin or saddle area, or progressive weakness in both legs.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day evaluation for back pain with fever, unexplained chills, or following significant trauma or fall.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Follow up routinely if pain fails to improve after 2 to 4 weeks or limits walking and work.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not apply heat over numb skin, open wounds, or if you have impaired thermal sensation.",
-            "contraindications:1": "[Borrador IA - requiere revisión clínica de traducción] Avoid heavy bending and twisting lifts while acute back pain is active.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop activity and contact your clinician if pain begins radiating down the leg with numbness or foot weakness."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "27f8eb2a8272f612",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Low Back Pain Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] What emergency warning signs with low back pain mean you must go to the emergency room right away?",
-            "action:edu.low_back_pain.stay_active_walk": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stay gently active with short 10-minute flat walks as tolerated rather than prolonged bed rest.",
-            "action:edu.low_back_pain.superficial_heat": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Apply a cloth-wrapped warm pack to the lower back for 15 to 20 minutes to ease muscle tension if skin sensation is normal.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for new bowel or bladder incontinence, urinary retention, numbness in the groin or saddle area, or progressive weakness in both legs.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day evaluation for back pain with fever, unexplained chills, or following significant trauma or fall.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Follow up routinely if pain fails to improve after 2 to 4 weeks or limits walking and work.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not apply heat over numb skin, open wounds, or if you have impaired thermal sensation.",
-            "contraindications:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Avoid heavy bending and twisting lifts while acute back pain is active.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop activity and contact your clinician if pain begins radiating down the leg with numbness or foot weakness."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.sciatica",
@@ -843,98 +455,7 @@
           "locator": "PMID 31744805 — Jensen et al., Diagnosis and Treatment of Sciatica (BMJ 2019)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "99046796aa9c91ce",
-          "strings": {
-            "title": "坐骨神经痛居家照護",
-            "teach_back": "出現哪些新的腿部或排尿症状时需要立即急诊评估？",
-            "action:edu.sciatica.paced_walking": "在平地进行短时间舒适散步，每坐三十分钟起身变換姿势，避免久坐。",
-            "action:edu.sciatica.sleep_pillow": "侧睡时于双膝间夾枕头，或仰睡时于膝下墊枕头，以减轻腰椎張力。",
-            "defined_red_flags:0": "若出現会阴部麻木、大小便失禁、无法排尿、突发垂足或双腿无力，请立即前往急诊。",
-            "defined_red_flags:1": "若腿部无力快速加重，或剧痛无法缓解合併发烧，请于当日就医评估。",
-            "defined_red_flags:2": "若腿部放射痛持续超过四至六週，请安排常规回诊。",
-            "contraindications:0": "避免用力彎腰碰腳尖等会诱发沿腿部电擊樣放射痛的剧烈拉伸。",
-            "stop_conditions:0": "若任何动作使膝下麻木、刺痛或无力感加重，请立即停止。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "99046796aa9c91ce",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Sciatica Nerve-Pain Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Which new leg or bladder symptoms mean you should seek emergency evaluation immediately?",
-            "action:edu.sciatica.paced_walking": "[AI 초안 - 임상 번역 검토 필요] Take brief, comfortable walks on level ground and change sitting posture every 30 minutes to avoid prolonged sitting.",
-            "action:edu.sciatica.sleep_pillow": "[AI 초안 - 임상 번역 검토 필요] Place a pillow between your knees when side-lying or under your knees when lying on your back to reduce lower-spine strain.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for saddle numbness, loss of bowel or bladder control, inability to urinate, or sudden foot drop or bilateral leg weakness.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical evaluation for rapidly worsening leg weakness or severe unrelenting pain with fever.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Schedule follow-up if radiating leg pain persists beyond 4 to 6 weeks.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Avoid aggressive toe-touch stretching that reproduces sharp electric shooting pain down the leg.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop any movement that intensifies numbness, tingling, or weakness below the knee."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "99046796aa9c91ce",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Sciatica Nerve-Pain Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Which new leg or bladder symptoms mean you should seek emergency evaluation immediately?",
-            "action:edu.sciatica.paced_walking": "[Черновик ИИ — требуется клиническая проверка перевода] Take brief, comfortable walks on level ground and change sitting posture every 30 minutes to avoid prolonged sitting.",
-            "action:edu.sciatica.sleep_pillow": "[Черновик ИИ — требуется клиническая проверка перевода] Place a pillow between your knees when side-lying or under your knees when lying on your back to reduce lower-spine strain.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for saddle numbness, loss of bowel or bladder control, inability to urinate, or sudden foot drop or bilateral leg weakness.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical evaluation for rapidly worsening leg weakness or severe unrelenting pain with fever.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule follow-up if radiating leg pain persists beyond 4 to 6 weeks.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Avoid aggressive toe-touch stretching that reproduces sharp electric shooting pain down the leg.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop any movement that intensifies numbness, tingling, or weakness below the knee."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "99046796aa9c91ce",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Sciatica Nerve-Pain Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Which new leg or bladder symptoms mean you should seek emergency evaluation immediately?",
-            "action:edu.sciatica.paced_walking": "[AI下書き・臨床翻訳レビュー必須] Take brief, comfortable walks on level ground and change sitting posture every 30 minutes to avoid prolonged sitting.",
-            "action:edu.sciatica.sleep_pillow": "[AI下書き・臨床翻訳レビュー必須] Place a pillow between your knees when side-lying or under your knees when lying on your back to reduce lower-spine strain.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for saddle numbness, loss of bowel or bladder control, inability to urinate, or sudden foot drop or bilateral leg weakness.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical evaluation for rapidly worsening leg weakness or severe unrelenting pain with fever.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Schedule follow-up if radiating leg pain persists beyond 4 to 6 weeks.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Avoid aggressive toe-touch stretching that reproduces sharp electric shooting pain down the leg.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop any movement that intensifies numbness, tingling, or weakness below the knee."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "99046796aa9c91ce",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Sciatica Nerve-Pain Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Which new leg or bladder symptoms mean you should seek emergency evaluation immediately?",
-            "action:edu.sciatica.paced_walking": "[Borrador IA - requiere revisión clínica de traducción] Take brief, comfortable walks on level ground and change sitting posture every 30 minutes to avoid prolonged sitting.",
-            "action:edu.sciatica.sleep_pillow": "[Borrador IA - requiere revisión clínica de traducción] Place a pillow between your knees when side-lying or under your knees when lying on your back to reduce lower-spine strain.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for saddle numbness, loss of bowel or bladder control, inability to urinate, or sudden foot drop or bilateral leg weakness.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical evaluation for rapidly worsening leg weakness or severe unrelenting pain with fever.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Schedule follow-up if radiating leg pain persists beyond 4 to 6 weeks.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Avoid aggressive toe-touch stretching that reproduces sharp electric shooting pain down the leg.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop any movement that intensifies numbness, tingling, or weakness below the knee."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "99046796aa9c91ce",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Sciatica Nerve-Pain Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Which new leg or bladder symptoms mean you should seek emergency evaluation immediately?",
-            "action:edu.sciatica.paced_walking": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Take brief, comfortable walks on level ground and change sitting posture every 30 minutes to avoid prolonged sitting.",
-            "action:edu.sciatica.sleep_pillow": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Place a pillow between your knees when side-lying or under your knees when lying on your back to reduce lower-spine strain.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for saddle numbness, loss of bowel or bladder control, inability to urinate, or sudden foot drop or bilateral leg weakness.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical evaluation for rapidly worsening leg weakness or severe unrelenting pain with fever.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule follow-up if radiating leg pain persists beyond 4 to 6 weeks.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Avoid aggressive toe-touch stretching that reproduces sharp electric shooting pain down the leg.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop any movement that intensifies numbness, tingling, or weakness below the knee."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.headache_migraine",
@@ -1036,104 +557,7 @@
           "locator": "PMID 43158636 — Headache & Migraine Non-Pharmacologic Evidence (P08 Verified)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "3c2e37268504bb0d",
-          "strings": {
-            "title": "头痛与偏头痛居家照護",
-            "teach_back": "请問您可以說出兩種需要立刻去急诊的头痛警訊吗？",
-            "action:edu.headache_migraine.trigger_diary": "记录簡易头痛日誌（发作时间、睡眠、饮水、饮食与止痛药使用天數），回诊时提供医师參考。",
-            "action:edu.headache_migraine.cool_compress": "确认皮肤温觉正常后，于安靜昏暗处休息并以毛巾包裹冷敷袋敷于額头十五分钟。",
-            "action:edu.headache_migraine.gentle_acupressure": "确认非怀孕状态下，配合缓慢呼吸以指腹轻柔打圈按压双侧太陽穴一至兩分钟。",
-            "defined_red_flags:0": "若出現突发雷擊般最剧烈头痛、发烧合併颈部僵硬、意識混亂、肢体无力、言语不清或突发视力喪失，请立即前往急诊。",
-            "defined_red_flags:1": "若五十歲以上成人新发太陽穴头痛合併咀嚼下頷疼痛或头皮压痛，请于当日就医评估。",
-            "defined_red_flags:2": "若头痛频率增加或每週需使用急性止痛药超过兩天，请安排回诊评估。",
-            "contraindications:0": "切勿將冰块直接接觸裸露皮肤；怀孕期间未经医师确认请勿自行强按穴位。",
-            "stop_conditions:0": "若头痛迅速加剧或出現任何神经或视力异常症状，请立即停止居家处置并就医。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "3c2e37268504bb0d",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Headache and Migraine Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Can you name two headache warning signs that mean you should go to emergency care right away?",
-            "action:edu.headache_migraine.trigger_diary": "[AI 초안 - 임상 번역 검토 필요] Keep a simple headache diary recording onset time, sleep hours, hydration, meals, and acute medication days to share at follow-up.",
-            "action:edu.headache_migraine.cool_compress": "[AI 초안 - 임상 번역 검토 필요] Rest in a quiet, dark room and apply a cloth-wrapped cool compress to the forehead for 15 minutes if skin sensation is intact.",
-            "action:edu.headache_migraine.gentle_acupressure": "[AI 초안 - 임상 번역 검토 필요] If not pregnant, apply gentle circular finger pressure to the temples for 1 to 2 minutes while breathing slowly.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for a sudden thunderclap worst-ever headache, fever with stiff neck, confusion, weakness, slurred speech, or sudden vision loss.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical evaluation for new temple headache with jaw pain while chewing or scalp tenderness in adults over 50.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Follow up routinely if headaches increase in frequency or require acute pain medication more than 2 days per week.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Avoid direct ice on bare skin and avoid strong acupressure points if pregnant without clinician approval.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop self-care immediately if headache worsens rapidly or any neurological or visual symptom appears."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "3c2e37268504bb0d",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Headache and Migraine Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Can you name two headache warning signs that mean you should go to emergency care right away?",
-            "action:edu.headache_migraine.trigger_diary": "[Черновик ИИ — требуется клиническая проверка перевода] Keep a simple headache diary recording onset time, sleep hours, hydration, meals, and acute medication days to share at follow-up.",
-            "action:edu.headache_migraine.cool_compress": "[Черновик ИИ — требуется клиническая проверка перевода] Rest in a quiet, dark room and apply a cloth-wrapped cool compress to the forehead for 15 minutes if skin sensation is intact.",
-            "action:edu.headache_migraine.gentle_acupressure": "[Черновик ИИ — требуется клиническая проверка перевода] If not pregnant, apply gentle circular finger pressure to the temples for 1 to 2 minutes while breathing slowly.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for a sudden thunderclap worst-ever headache, fever with stiff neck, confusion, weakness, slurred speech, or sudden vision loss.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical evaluation for new temple headache with jaw pain while chewing or scalp tenderness in adults over 50.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Follow up routinely if headaches increase in frequency or require acute pain medication more than 2 days per week.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Avoid direct ice on bare skin and avoid strong acupressure points if pregnant without clinician approval.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop self-care immediately if headache worsens rapidly or any neurological or visual symptom appears."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "3c2e37268504bb0d",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Headache and Migraine Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Can you name two headache warning signs that mean you should go to emergency care right away?",
-            "action:edu.headache_migraine.trigger_diary": "[AI下書き・臨床翻訳レビュー必須] Keep a simple headache diary recording onset time, sleep hours, hydration, meals, and acute medication days to share at follow-up.",
-            "action:edu.headache_migraine.cool_compress": "[AI下書き・臨床翻訳レビュー必須] Rest in a quiet, dark room and apply a cloth-wrapped cool compress to the forehead for 15 minutes if skin sensation is intact.",
-            "action:edu.headache_migraine.gentle_acupressure": "[AI下書き・臨床翻訳レビュー必須] If not pregnant, apply gentle circular finger pressure to the temples for 1 to 2 minutes while breathing slowly.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for a sudden thunderclap worst-ever headache, fever with stiff neck, confusion, weakness, slurred speech, or sudden vision loss.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical evaluation for new temple headache with jaw pain while chewing or scalp tenderness in adults over 50.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Follow up routinely if headaches increase in frequency or require acute pain medication more than 2 days per week.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Avoid direct ice on bare skin and avoid strong acupressure points if pregnant without clinician approval.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop self-care immediately if headache worsens rapidly or any neurological or visual symptom appears."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "3c2e37268504bb0d",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Headache and Migraine Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Can you name two headache warning signs that mean you should go to emergency care right away?",
-            "action:edu.headache_migraine.trigger_diary": "[Borrador IA - requiere revisión clínica de traducción] Keep a simple headache diary recording onset time, sleep hours, hydration, meals, and acute medication days to share at follow-up.",
-            "action:edu.headache_migraine.cool_compress": "[Borrador IA - requiere revisión clínica de traducción] Rest in a quiet, dark room and apply a cloth-wrapped cool compress to the forehead for 15 minutes if skin sensation is intact.",
-            "action:edu.headache_migraine.gentle_acupressure": "[Borrador IA - requiere revisión clínica de traducción] If not pregnant, apply gentle circular finger pressure to the temples for 1 to 2 minutes while breathing slowly.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for a sudden thunderclap worst-ever headache, fever with stiff neck, confusion, weakness, slurred speech, or sudden vision loss.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical evaluation for new temple headache with jaw pain while chewing or scalp tenderness in adults over 50.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Follow up routinely if headaches increase in frequency or require acute pain medication more than 2 days per week.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Avoid direct ice on bare skin and avoid strong acupressure points if pregnant without clinician approval.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop self-care immediately if headache worsens rapidly or any neurological or visual symptom appears."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "3c2e37268504bb0d",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Headache and Migraine Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Can you name two headache warning signs that mean you should go to emergency care right away?",
-            "action:edu.headache_migraine.trigger_diary": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Keep a simple headache diary recording onset time, sleep hours, hydration, meals, and acute medication days to share at follow-up.",
-            "action:edu.headache_migraine.cool_compress": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Rest in a quiet, dark room and apply a cloth-wrapped cool compress to the forehead for 15 minutes if skin sensation is intact.",
-            "action:edu.headache_migraine.gentle_acupressure": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] If not pregnant, apply gentle circular finger pressure to the temples for 1 to 2 minutes while breathing slowly.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for a sudden thunderclap worst-ever headache, fever with stiff neck, confusion, weakness, slurred speech, or sudden vision loss.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical evaluation for new temple headache with jaw pain while chewing or scalp tenderness in adults over 50.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Follow up routinely if headaches increase in frequency or require acute pain medication more than 2 days per week.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Avoid direct ice on bare skin and avoid strong acupressure points if pregnant without clinician approval.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop self-care immediately if headache worsens rapidly or any neurological or visual symptom appears."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.insomnia",
@@ -1218,98 +642,7 @@
           "locator": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-adds-boxed-warning-risk-serious-injuries-caused-sleepwalking-certain-prescription-insomnia"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "0324f72d4ae4531c",
-          "strings": {
-            "title": "失眠与健康睡眠居家照護",
-            "teach_back": "如果躺床約二十分钟仍完全清醒，您会怎麼做？",
-            "action:edu.insomnia.fixed_wake_time": "每天（包含週末）维持固定起床时间，并在起床后三十分钟内接觸自然晨光。",
-            "action:edu.insomnia.stimulus_control": "若躺床約二十分钟仍无法入睡，请起身在昏暗安靜处从事放松活动，有睡意时再回到床上。",
-            "defined_red_flags:0": "若出現自伤或自殺念头、严重意識混亂，或服用处方安眠药后发生危險夢遊行为，请立即求助急诊或危機專線。",
-            "defined_red_flags:1": "若突发严重日间嗜睡危及安全，或連续極少睡眠伴隨急性躁动，请于当日就医评估。",
-            "defined_red_flags:2": "若伴隨大聲打鼾与呼吸暫停，或失眠持续超过四週，请安排常规回诊。",
-            "contraindications:0": "切勿在未諮詢开药医师前自行突然停用处方安眠药物。",
-            "stop_conditions:0": "若作息調整導致危險的日间嗜睡或跌倒風險，请盡快联系医师。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "0324f72d4ae4531c",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Healthy Sleep and Insomnia Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] What will you do if you are still wide awake in bed after about 20 minutes?",
-            "action:edu.insomnia.fixed_wake_time": "[AI 초안 - 임상 번역 검토 필요] Wake up at the same time every morning, including weekends, and get natural morning light within 30 minutes of waking.",
-            "action:edu.insomnia.stimulus_control": "[AI 초안 - 임상 번역 검토 필요] If unable to fall asleep after about 20 minutes, leave bed for a quiet dim activity and return only when sleepy.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical review for sudden severe daytime sleepiness causing near-accidents or acute mania with minimal sleep.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Follow up routinely for loud snoring with witnessed breathing pauses or insomnia lasting more than 4 weeks.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Never abruptly stop prescribed sleep medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Contact your clinician promptly if sleep restriction causes unsafe daytime drowsiness or falls."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "0324f72d4ae4531c",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Healthy Sleep and Insomnia Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] What will you do if you are still wide awake in bed after about 20 minutes?",
-            "action:edu.insomnia.fixed_wake_time": "[Черновик ИИ — требуется клиническая проверка перевода] Wake up at the same time every morning, including weekends, and get natural morning light within 30 minutes of waking.",
-            "action:edu.insomnia.stimulus_control": "[Черновик ИИ — требуется клиническая проверка перевода] If unable to fall asleep after about 20 minutes, leave bed for a quiet dim activity and return only when sleepy.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical review for sudden severe daytime sleepiness causing near-accidents or acute mania with minimal sleep.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Follow up routinely for loud snoring with witnessed breathing pauses or insomnia lasting more than 4 weeks.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Never abruptly stop prescribed sleep medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Contact your clinician promptly if sleep restriction causes unsafe daytime drowsiness or falls."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "0324f72d4ae4531c",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Healthy Sleep and Insomnia Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] What will you do if you are still wide awake in bed after about 20 minutes?",
-            "action:edu.insomnia.fixed_wake_time": "[AI下書き・臨床翻訳レビュー必須] Wake up at the same time every morning, including weekends, and get natural morning light within 30 minutes of waking.",
-            "action:edu.insomnia.stimulus_control": "[AI下書き・臨床翻訳レビュー必須] If unable to fall asleep after about 20 minutes, leave bed for a quiet dim activity and return only when sleepy.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical review for sudden severe daytime sleepiness causing near-accidents or acute mania with minimal sleep.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Follow up routinely for loud snoring with witnessed breathing pauses or insomnia lasting more than 4 weeks.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Never abruptly stop prescribed sleep medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Contact your clinician promptly if sleep restriction causes unsafe daytime drowsiness or falls."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "0324f72d4ae4531c",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Healthy Sleep and Insomnia Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] What will you do if you are still wide awake in bed after about 20 minutes?",
-            "action:edu.insomnia.fixed_wake_time": "[Borrador IA - requiere revisión clínica de traducción] Wake up at the same time every morning, including weekends, and get natural morning light within 30 minutes of waking.",
-            "action:edu.insomnia.stimulus_control": "[Borrador IA - requiere revisión clínica de traducción] If unable to fall asleep after about 20 minutes, leave bed for a quiet dim activity and return only when sleepy.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical review for sudden severe daytime sleepiness causing near-accidents or acute mania with minimal sleep.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Follow up routinely for loud snoring with witnessed breathing pauses or insomnia lasting more than 4 weeks.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Never abruptly stop prescribed sleep medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Contact your clinician promptly if sleep restriction causes unsafe daytime drowsiness or falls."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "0324f72d4ae4531c",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Healthy Sleep and Insomnia Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] What will you do if you are still wide awake in bed after about 20 minutes?",
-            "action:edu.insomnia.fixed_wake_time": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Wake up at the same time every morning, including weekends, and get natural morning light within 30 minutes of waking.",
-            "action:edu.insomnia.stimulus_control": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] If unable to fall asleep after about 20 minutes, leave bed for a quiet dim activity and return only when sleepy.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical review for sudden severe daytime sleepiness causing near-accidents or acute mania with minimal sleep.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Follow up routinely for loud snoring with witnessed breathing pauses or insomnia lasting more than 4 weeks.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Never abruptly stop prescribed sleep medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Contact your clinician promptly if sleep restriction causes unsafe daytime drowsiness or falls."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.stress_anxiety",
@@ -1398,98 +731,7 @@
           "locator": "PMID 41087640 — 911 and 988 Use in Mental Health Crises (2026)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "6561b5b6d24eb8e6",
-          "strings": {
-            "title": "压力与焦虑日常調适",
-            "teach_back": "如果焦虑恶化为緊急危機状态，您知道要联系誰或前往哪裡求助吗？",
-            "action:edu.stress_anxiety.paced_breathing": "每天兩次練習五分钟慢速节律呼吸（轻吸气四秒、缓呼气六秒）。",
-            "action:edu.stress_anxiety.aerobic_walk": "每週多數日子安排二十分钟中等强度戶外散步，幫助稳定情緒与自律神经。",
-            "defined_red_flags:0": "若处于立即人身危險、自伤或伴隨胸痛呼吸困难，请立刻拨打急救电话或前往急诊；心理危機支援请联系当地心理危機專線（美國可拨打或傳訊九八八）。",
-            "defined_red_flags:1": "若恐慌急剧恶化、无法维持基本生活，或調整药物后出現躁动合併发烧与震顫，请于当日就医。",
-            "defined_red_flags:2": "若焦虑連续兩週以上影響睡眠、工作或人際生活，请安排回诊评估。",
-            "contraindications:0": "未经开药医师指導，切勿自行停用或更改身心科处方药物。",
-            "stop_conditions:0": "若呼吸練習时感到头晕请先暫停；若出現危機念头请立刻尋求緊急協助。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "6561b5b6d24eb8e6",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Stress and Anxiety Regulation",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Who will you call or where will you go if anxiety ever becomes an immediate crisis?",
-            "action:edu.stress_anxiety.paced_breathing": "[AI 초안 - 임상 번역 검토 필요] Practice slow paced breathing (inhale gently for 4 seconds, exhale smoothly for 6 seconds) for 5 minutes twice daily.",
-            "action:edu.stress_anxiety.aerobic_walk": "[AI 초안 - 임상 번역 검토 필요] Schedule a 20-minute moderate outdoor walk most days of the week to support mood and autonomic balance.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day clinical evaluation for worsening panic, inability to care for daily needs, or agitation with fever and tremor after medication changes.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Follow up routinely if anxiety interferes with sleep, work, or relationships for more than 2 weeks.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not stop or change prescribed psychiatric medications without guidance from your prescribing clinician.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop breathing exercises if you feel lightheaded, and seek immediate help if crisis thoughts arise."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "6561b5b6d24eb8e6",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Stress and Anxiety Regulation",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Who will you call or where will you go if anxiety ever becomes an immediate crisis?",
-            "action:edu.stress_anxiety.paced_breathing": "[Черновик ИИ — требуется клиническая проверка перевода] Practice slow paced breathing (inhale gently for 4 seconds, exhale smoothly for 6 seconds) for 5 minutes twice daily.",
-            "action:edu.stress_anxiety.aerobic_walk": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule a 20-minute moderate outdoor walk most days of the week to support mood and autonomic balance.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day clinical evaluation for worsening panic, inability to care for daily needs, or agitation with fever and tremor after medication changes.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Follow up routinely if anxiety interferes with sleep, work, or relationships for more than 2 weeks.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not stop or change prescribed psychiatric medications without guidance from your prescribing clinician.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop breathing exercises if you feel lightheaded, and seek immediate help if crisis thoughts arise."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "6561b5b6d24eb8e6",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Stress and Anxiety Regulation",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Who will you call or where will you go if anxiety ever becomes an immediate crisis?",
-            "action:edu.stress_anxiety.paced_breathing": "[AI下書き・臨床翻訳レビュー必須] Practice slow paced breathing (inhale gently for 4 seconds, exhale smoothly for 6 seconds) for 5 minutes twice daily.",
-            "action:edu.stress_anxiety.aerobic_walk": "[AI下書き・臨床翻訳レビュー必須] Schedule a 20-minute moderate outdoor walk most days of the week to support mood and autonomic balance.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day clinical evaluation for worsening panic, inability to care for daily needs, or agitation with fever and tremor after medication changes.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Follow up routinely if anxiety interferes with sleep, work, or relationships for more than 2 weeks.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not stop or change prescribed psychiatric medications without guidance from your prescribing clinician.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop breathing exercises if you feel lightheaded, and seek immediate help if crisis thoughts arise."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "6561b5b6d24eb8e6",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Stress and Anxiety Regulation",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Who will you call or where will you go if anxiety ever becomes an immediate crisis?",
-            "action:edu.stress_anxiety.paced_breathing": "[Borrador IA - requiere revisión clínica de traducción] Practice slow paced breathing (inhale gently for 4 seconds, exhale smoothly for 6 seconds) for 5 minutes twice daily.",
-            "action:edu.stress_anxiety.aerobic_walk": "[Borrador IA - requiere revisión clínica de traducción] Schedule a 20-minute moderate outdoor walk most days of the week to support mood and autonomic balance.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day clinical evaluation for worsening panic, inability to care for daily needs, or agitation with fever and tremor after medication changes.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Follow up routinely if anxiety interferes with sleep, work, or relationships for more than 2 weeks.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not stop or change prescribed psychiatric medications without guidance from your prescribing clinician.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop breathing exercises if you feel lightheaded, and seek immediate help if crisis thoughts arise."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "6561b5b6d24eb8e6",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stress and Anxiety Regulation",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Who will you call or where will you go if anxiety ever becomes an immediate crisis?",
-            "action:edu.stress_anxiety.paced_breathing": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Practice slow paced breathing (inhale gently for 4 seconds, exhale smoothly for 6 seconds) for 5 minutes twice daily.",
-            "action:edu.stress_anxiety.aerobic_walk": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule a 20-minute moderate outdoor walk most days of the week to support mood and autonomic balance.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day clinical evaluation for worsening panic, inability to care for daily needs, or agitation with fever and tremor after medication changes.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Follow up routinely if anxiety interferes with sleep, work, or relationships for more than 2 weeks.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not stop or change prescribed psychiatric medications without guidance from your prescribing clinician.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop breathing exercises if you feel lightheaded, and seek immediate help if crisis thoughts arise."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.dyspepsia",
@@ -1575,98 +817,7 @@
           "locator": "https://www.niddk.nih.gov/health-information/digestive-diseases/indigestion-dyspepsia"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4db11583e17ed244",
-          "strings": {
-            "title": "消化不良与胃食道逆流居家照護",
-            "teach_back": "晚餐建議在躺床睡觉前至少幾个小时吃完？",
-            "action:edu.dyspepsia.meal_timing": "採取少量細嚼慢咽的进食方式，并于睡前至少二至三小时完成晚餐。",
-            "action:edu.dyspepsia.head_elevation": "若有夜间火烧心或逆流，可將床头墊高約十五公分或改採左侧卧睡姿。",
-            "defined_red_flags:0": "若出現吐血、解黑便、突发剧烈上腹痛，或胸痛放射至下頷或手臂，请立即前往急诊。",
-            "defined_red_flags:1": "若持续呕吐无法进水或吞咽困难逐渐加重，请于当日就医评估。",
-            "defined_red_flags:2": "若出現非預期体重减轻、容易早飽或六十歲后新发消化不良，请安排就医检查。",
-            "contraindications:0": "未諮詢开药医师前，切勿自行停用处方制酸劑或心血管药物。",
-            "stop_conditions:0": "若火烧心或上腹不适加剧，或二至四週未見改善，请联系医师。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4db11583e17ed244",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Indigestion and Reflux Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] How many hours before lying down should you aim to finish your evening meal?",
-            "action:edu.dyspepsia.meal_timing": "[AI 초안 - 임상 번역 검토 필요] Eat smaller, unhurried meals and finish dinner at least 2 to 3 hours before lying down.",
-            "action:edu.dyspepsia.head_elevation": "[AI 초안 - 임상 번역 검토 필요] If nighttime heartburn occurs, elevate the head of the bed by 6 inches or sleep on your left side.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for vomiting blood, black tarry stools, severe sudden upper abdominal pain, or chest pain radiating to the jaw or arm.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical evaluation for persistent vomiting preventing fluids or progressive difficulty swallowing.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Schedule routine evaluation for unintended weight loss, early fullness, or new indigestion after age 60.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not abruptly stop prescribed acid-suppressing or cardiac medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Contact your clinician if heartburn or upper abdominal discomfort worsens or fails to respond within 2 to 4 weeks."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4db11583e17ed244",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Indigestion and Reflux Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] How many hours before lying down should you aim to finish your evening meal?",
-            "action:edu.dyspepsia.meal_timing": "[Черновик ИИ — требуется клиническая проверка перевода] Eat smaller, unhurried meals and finish dinner at least 2 to 3 hours before lying down.",
-            "action:edu.dyspepsia.head_elevation": "[Черновик ИИ — требуется клиническая проверка перевода] If nighttime heartburn occurs, elevate the head of the bed by 6 inches or sleep on your left side.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for vomiting blood, black tarry stools, severe sudden upper abdominal pain, or chest pain radiating to the jaw or arm.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical evaluation for persistent vomiting preventing fluids or progressive difficulty swallowing.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule routine evaluation for unintended weight loss, early fullness, or new indigestion after age 60.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not abruptly stop prescribed acid-suppressing or cardiac medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Contact your clinician if heartburn or upper abdominal discomfort worsens or fails to respond within 2 to 4 weeks."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4db11583e17ed244",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Indigestion and Reflux Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] How many hours before lying down should you aim to finish your evening meal?",
-            "action:edu.dyspepsia.meal_timing": "[AI下書き・臨床翻訳レビュー必須] Eat smaller, unhurried meals and finish dinner at least 2 to 3 hours before lying down.",
-            "action:edu.dyspepsia.head_elevation": "[AI下書き・臨床翻訳レビュー必須] If nighttime heartburn occurs, elevate the head of the bed by 6 inches or sleep on your left side.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for vomiting blood, black tarry stools, severe sudden upper abdominal pain, or chest pain radiating to the jaw or arm.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical evaluation for persistent vomiting preventing fluids or progressive difficulty swallowing.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Schedule routine evaluation for unintended weight loss, early fullness, or new indigestion after age 60.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not abruptly stop prescribed acid-suppressing or cardiac medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Contact your clinician if heartburn or upper abdominal discomfort worsens or fails to respond within 2 to 4 weeks."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4db11583e17ed244",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Indigestion and Reflux Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] How many hours before lying down should you aim to finish your evening meal?",
-            "action:edu.dyspepsia.meal_timing": "[Borrador IA - requiere revisión clínica de traducción] Eat smaller, unhurried meals and finish dinner at least 2 to 3 hours before lying down.",
-            "action:edu.dyspepsia.head_elevation": "[Borrador IA - requiere revisión clínica de traducción] If nighttime heartburn occurs, elevate the head of the bed by 6 inches or sleep on your left side.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for vomiting blood, black tarry stools, severe sudden upper abdominal pain, or chest pain radiating to the jaw or arm.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical evaluation for persistent vomiting preventing fluids or progressive difficulty swallowing.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Schedule routine evaluation for unintended weight loss, early fullness, or new indigestion after age 60.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not abruptly stop prescribed acid-suppressing or cardiac medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Contact your clinician if heartburn or upper abdominal discomfort worsens or fails to respond within 2 to 4 weeks."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4db11583e17ed244",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Indigestion and Reflux Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] How many hours before lying down should you aim to finish your evening meal?",
-            "action:edu.dyspepsia.meal_timing": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Eat smaller, unhurried meals and finish dinner at least 2 to 3 hours before lying down.",
-            "action:edu.dyspepsia.head_elevation": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] If nighttime heartburn occurs, elevate the head of the bed by 6 inches or sleep on your left side.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for vomiting blood, black tarry stools, severe sudden upper abdominal pain, or chest pain radiating to the jaw or arm.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical evaluation for persistent vomiting preventing fluids or progressive difficulty swallowing.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule routine evaluation for unintended weight loss, early fullness, or new indigestion after age 60.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not abruptly stop prescribed acid-suppressing or cardiac medications without consulting your prescribing clinician.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Contact your clinician if heartburn or upper abdominal discomfort worsens or fails to respond within 2 to 4 weeks."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.constipation",
@@ -1751,98 +902,7 @@
           "locator": "PMID 39886333 — Highlights From Joint AGA/ACG Constipation Guideline (2024)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "7d62d15fbdc9d9d5",
-          "strings": {
-            "title": "慢性便秘居家照護",
-            "teach_back": "为什麼增加膳食纤维时需要同时配合充足的饮水？",
-            "action:edu.constipation.fiber_fluid": "若无医囑限水，请配合充足饮水并循序渐进增加水溶性膳食纤维（如燕麥、洋車前子或蔬果）。",
-            "action:edu.constipation.toilet_posture": "餐后有便意时及时如廁，腳下可墊矮凳輔助排便姿势，避免久坐用力憋气。",
-            "defined_red_flags:0": "若出現剧烈且持续加重之腹痛、腹部僵硬、无法排气或持续呕吐，请立即前往急诊。",
-            "defined_red_flags:1": "若出現大量鮮血便伴隨头晕，或突发完全无法排便合併明顯腹胀，请于当日就医评估。",
-            "defined_red_flags:2": "若五十歲以上新发便秘、不明原因体重减轻或伴隨缺鐵性贫血，请安排就医检查。",
-            "contraindications:0": "疑似腸阻塞或饮水不足时，切勿突然大量补充膨胀性纤维补充劑。",
-            "stop_conditions:0": "若出現剧烈腹絞痛、严重腹胀或血便，请停止加量并联系医师。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "7d62d15fbdc9d9d5",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Constipation Relief Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Why is it important to pair extra dietary fiber with adequate water intake?",
-            "action:edu.constipation.fiber_fluid": "[AI 초안 - 임상 번역 검토 필요] Gradually increase soluble dietary fiber (such as oats, psyllium, or fruits) alongside adequate daily water intake unless fluid-restricted.",
-            "action:edu.constipation.toilet_posture": "[AI 초안 - 임상 번역 검토 필요] Respond promptly to bowel urges after meals and elevate your feet on a small footstool while avoiding prolonged straining.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for severe worsening abdominal pain, rigid abdomen, inability to pass gas, or persistent vomiting.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Arrange routine medical evaluation for new-onset constipation over age 50, unintended weight loss, or iron-deficiency anemia.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not rapidly add bulk fiber supplements without adequate fluids or if bowel obstruction is suspected.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop fiber escalation and contact your clinician if severe cramping, bloating, or rectal bleeding develops."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "7d62d15fbdc9d9d5",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Constipation Relief Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Why is it important to pair extra dietary fiber with adequate water intake?",
-            "action:edu.constipation.fiber_fluid": "[Черновик ИИ — требуется клиническая проверка перевода] Gradually increase soluble dietary fiber (such as oats, psyllium, or fruits) alongside adequate daily water intake unless fluid-restricted.",
-            "action:edu.constipation.toilet_posture": "[Черновик ИИ — требуется клиническая проверка перевода] Respond promptly to bowel urges after meals and elevate your feet on a small footstool while avoiding prolonged straining.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for severe worsening abdominal pain, rigid abdomen, inability to pass gas, or persistent vomiting.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Arrange routine medical evaluation for new-onset constipation over age 50, unintended weight loss, or iron-deficiency anemia.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not rapidly add bulk fiber supplements without adequate fluids or if bowel obstruction is suspected.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop fiber escalation and contact your clinician if severe cramping, bloating, or rectal bleeding develops."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "7d62d15fbdc9d9d5",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Constipation Relief Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Why is it important to pair extra dietary fiber with adequate water intake?",
-            "action:edu.constipation.fiber_fluid": "[AI下書き・臨床翻訳レビュー必須] Gradually increase soluble dietary fiber (such as oats, psyllium, or fruits) alongside adequate daily water intake unless fluid-restricted.",
-            "action:edu.constipation.toilet_posture": "[AI下書き・臨床翻訳レビュー必須] Respond promptly to bowel urges after meals and elevate your feet on a small footstool while avoiding prolonged straining.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for severe worsening abdominal pain, rigid abdomen, inability to pass gas, or persistent vomiting.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Arrange routine medical evaluation for new-onset constipation over age 50, unintended weight loss, or iron-deficiency anemia.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not rapidly add bulk fiber supplements without adequate fluids or if bowel obstruction is suspected.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop fiber escalation and contact your clinician if severe cramping, bloating, or rectal bleeding develops."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "7d62d15fbdc9d9d5",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Constipation Relief Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Why is it important to pair extra dietary fiber with adequate water intake?",
-            "action:edu.constipation.fiber_fluid": "[Borrador IA - requiere revisión clínica de traducción] Gradually increase soluble dietary fiber (such as oats, psyllium, or fruits) alongside adequate daily water intake unless fluid-restricted.",
-            "action:edu.constipation.toilet_posture": "[Borrador IA - requiere revisión clínica de traducción] Respond promptly to bowel urges after meals and elevate your feet on a small footstool while avoiding prolonged straining.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for severe worsening abdominal pain, rigid abdomen, inability to pass gas, or persistent vomiting.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Arrange routine medical evaluation for new-onset constipation over age 50, unintended weight loss, or iron-deficiency anemia.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not rapidly add bulk fiber supplements without adequate fluids or if bowel obstruction is suspected.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop fiber escalation and contact your clinician if severe cramping, bloating, or rectal bleeding develops."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "7d62d15fbdc9d9d5",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Constipation Relief Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Why is it important to pair extra dietary fiber with adequate water intake?",
-            "action:edu.constipation.fiber_fluid": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Gradually increase soluble dietary fiber (such as oats, psyllium, or fruits) alongside adequate daily water intake unless fluid-restricted.",
-            "action:edu.constipation.toilet_posture": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Respond promptly to bowel urges after meals and elevate your feet on a small footstool while avoiding prolonged straining.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for severe worsening abdominal pain, rigid abdomen, inability to pass gas, or persistent vomiting.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Arrange routine medical evaluation for new-onset constipation over age 50, unintended weight loss, or iron-deficiency anemia.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not rapidly add bulk fiber supplements without adequate fluids or if bowel obstruction is suspected.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop fiber escalation and contact your clinician if severe cramping, bloating, or rectal bleeding develops."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.dysmenorrhea",
@@ -1935,98 +995,7 @@
           "locator": "PMID 29470343 — ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy (2018)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4264d5f21f6cefa0",
-          "strings": {
-            "title": "经痛居家照護",
-            "teach_back": "出現哪些骨盆疼痛警訊时应該立刻急诊，而不要繼续在家热敷？",
-            "action:edu.dysmenorrhea.lower_abdomen_heat": "确认皮肤温觉正常后，以毛巾包裹温热敷袋敷于下腹部十五至二十分钟以舒缓经痛。",
-            "action:edu.dysmenorrhea.gentle_exercise": "于整个经期週期中维持每週三次低强度有氧活动或温和伸展运动。",
-            "defined_red_flags:0": "若出現突发剧烈單侧下腹痛、头晕昏厥、可能怀孕伴隨出血，或高烧合併异味分泌物，请立即前往急诊。",
-            "defined_red_flags:1": "若剧烈经痛对常规照護完全无效，或合併发烧与骨盆压痛，请于当日就医评估。",
-            "defined_red_flags:2": "若经痛逐月加重或影響上班上學，请安排婦科常规评估。",
-            "contraindications:0": "切勿將热敷直接貼于裸露皮肤或温觉受损处；若有可能怀孕切勿延誤就医。",
-            "stop_conditions:0": "若疼痛突然转为單侧剧痛或出血量暴增，请立即停止居家照護并就医。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4264d5f21f6cefa0",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Menstrual Cramp Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Which pelvic pain warning signs mean you should seek emergency care instead of using home heat?",
-            "action:edu.dysmenorrhea.lower_abdomen_heat": "[AI 초안 - 임상 번역 검토 필요] Apply a cloth-wrapped warm heating pad to the lower abdomen for 15 to 20 minutes to ease menstrual cramping if skin sensation is intact.",
-            "action:edu.dysmenorrhea.gentle_exercise": "[AI 초안 - 임상 번역 검토 필요] Engage in regular low-intensity aerobic movement or gentle stretching 3 times per week across your cycle.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for severe sudden one-sided pelvic pain, dizziness or fainting, possible pregnancy with bleeding, or high fever with foul-smelling discharge.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical evaluation for severe cramps not relieved by usual measures or fever with pelvic tenderness.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Schedule routine gynecologic evaluation if menstrual pain progressively worsens over months or causes missed work or school.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not apply direct heat over bare skin or if thermal sensation is impaired, and do not delay evaluation if pregnancy is possible.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop self-care and seek urgent evaluation if pain shifts suddenly to one side or bleeding becomes heavy."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4264d5f21f6cefa0",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Menstrual Cramp Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Which pelvic pain warning signs mean you should seek emergency care instead of using home heat?",
-            "action:edu.dysmenorrhea.lower_abdomen_heat": "[Черновик ИИ — требуется клиническая проверка перевода] Apply a cloth-wrapped warm heating pad to the lower abdomen for 15 to 20 minutes to ease menstrual cramping if skin sensation is intact.",
-            "action:edu.dysmenorrhea.gentle_exercise": "[Черновик ИИ — требуется клиническая проверка перевода] Engage in regular low-intensity aerobic movement or gentle stretching 3 times per week across your cycle.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for severe sudden one-sided pelvic pain, dizziness or fainting, possible pregnancy with bleeding, or high fever with foul-smelling discharge.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical evaluation for severe cramps not relieved by usual measures or fever with pelvic tenderness.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule routine gynecologic evaluation if menstrual pain progressively worsens over months or causes missed work or school.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not apply direct heat over bare skin or if thermal sensation is impaired, and do not delay evaluation if pregnancy is possible.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop self-care and seek urgent evaluation if pain shifts suddenly to one side or bleeding becomes heavy."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4264d5f21f6cefa0",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Menstrual Cramp Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Which pelvic pain warning signs mean you should seek emergency care instead of using home heat?",
-            "action:edu.dysmenorrhea.lower_abdomen_heat": "[AI下書き・臨床翻訳レビュー必須] Apply a cloth-wrapped warm heating pad to the lower abdomen for 15 to 20 minutes to ease menstrual cramping if skin sensation is intact.",
-            "action:edu.dysmenorrhea.gentle_exercise": "[AI下書き・臨床翻訳レビュー必須] Engage in regular low-intensity aerobic movement or gentle stretching 3 times per week across your cycle.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for severe sudden one-sided pelvic pain, dizziness or fainting, possible pregnancy with bleeding, or high fever with foul-smelling discharge.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical evaluation for severe cramps not relieved by usual measures or fever with pelvic tenderness.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Schedule routine gynecologic evaluation if menstrual pain progressively worsens over months or causes missed work or school.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not apply direct heat over bare skin or if thermal sensation is impaired, and do not delay evaluation if pregnancy is possible.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop self-care and seek urgent evaluation if pain shifts suddenly to one side or bleeding becomes heavy."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4264d5f21f6cefa0",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Menstrual Cramp Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Which pelvic pain warning signs mean you should seek emergency care instead of using home heat?",
-            "action:edu.dysmenorrhea.lower_abdomen_heat": "[Borrador IA - requiere revisión clínica de traducción] Apply a cloth-wrapped warm heating pad to the lower abdomen for 15 to 20 minutes to ease menstrual cramping if skin sensation is intact.",
-            "action:edu.dysmenorrhea.gentle_exercise": "[Borrador IA - requiere revisión clínica de traducción] Engage in regular low-intensity aerobic movement or gentle stretching 3 times per week across your cycle.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for severe sudden one-sided pelvic pain, dizziness or fainting, possible pregnancy with bleeding, or high fever with foul-smelling discharge.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical evaluation for severe cramps not relieved by usual measures or fever with pelvic tenderness.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Schedule routine gynecologic evaluation if menstrual pain progressively worsens over months or causes missed work or school.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not apply direct heat over bare skin or if thermal sensation is impaired, and do not delay evaluation if pregnancy is possible.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop self-care and seek urgent evaluation if pain shifts suddenly to one side or bleeding becomes heavy."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "4264d5f21f6cefa0",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Menstrual Cramp Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Which pelvic pain warning signs mean you should seek emergency care instead of using home heat?",
-            "action:edu.dysmenorrhea.lower_abdomen_heat": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Apply a cloth-wrapped warm heating pad to the lower abdomen for 15 to 20 minutes to ease menstrual cramping if skin sensation is intact.",
-            "action:edu.dysmenorrhea.gentle_exercise": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Engage in regular low-intensity aerobic movement or gentle stretching 3 times per week across your cycle.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for severe sudden one-sided pelvic pain, dizziness or fainting, possible pregnancy with bleeding, or high fever with foul-smelling discharge.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical evaluation for severe cramps not relieved by usual measures or fever with pelvic tenderness.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule routine gynecologic evaluation if menstrual pain progressively worsens over months or causes missed work or school.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not apply direct heat over bare skin or if thermal sensation is impaired, and do not delay evaluation if pregnancy is possible.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop self-care and seek urgent evaluation if pain shifts suddenly to one side or bleeding becomes heavy."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.heavy_menstrual_bleeding",
@@ -2115,98 +1084,7 @@
           "locator": "https://medlineplus.gov/vaginalbleeding.html"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "799c331e1e1dcb63",
-          "strings": {
-            "title": "月经过多安全照護",
-            "teach_back": "每小时湿透卫生棉達到什麼標準时应該立刻前往急诊？",
-            "action:edu.heavy_menstrual_bleeding.bleeding_log": "记录卫生棉或棉條更換频率、血块大小与出血總天數，回诊时提供婦科或主治医师评估。",
-            "action:edu.heavy_menstrual_bleeding.hydration_rest": "在等待医療评估期间，于经量較多日适度休息并稳定补充水分。",
-            "defined_red_flags:0": "若連续兩小时每小时湿透一片以上卫生棉或棉條、出現头晕昏厥或呼吸急促，或可能怀孕伴隨大量出血，请立即前往急诊。",
-            "defined_red_flags:1": "若排出大块血块并伴隨明顯疲倦、脸色苍白或心悸，请于当日就医评估。",
-            "defined_red_flags:2": "若经期超过七天、非经期出血或停经后出現任何阴道出血，请盡快安排婦科检查。",
-            "contraindications:0": "月经大量出血期间，未经医师评估切勿自行服用阿司匹林、抗凝血保健品或未经核对之中药。",
-            "stop_conditions:0": "若起身头晕、胸痛或出血速度加快，请立即前往急诊。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "799c331e1e1dcb63",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Heavy Menstrual Bleeding Safety Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] What hourly pad-soaking threshold means you should go straight to emergency care?",
-            "action:edu.heavy_menstrual_bleeding.bleeding_log": "[AI 초안 - 임상 번역 검토 필요] Track pad or tampon saturation frequency, clot size, and total bleeding days to share with your gynecologist or primary clinician.",
-            "action:edu.heavy_menstrual_bleeding.hydration_rest": "[AI 초안 - 임상 번역 검토 필요] Prioritize gentle rest and steady oral hydration during heavy flow days while awaiting medical evaluation.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately if soaking through 1 or more pads or tampons every hour for 2 consecutive hours, feeling faint or short of breath, or having heavy bleeding with possible pregnancy.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day medical evaluation for passing large clots with marked fatigue, pallor, or rapid heartbeat.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Schedule prompt gynecologic evaluation for periods lasting longer than 7 days, bleeding between periods, or any postmenopausal bleeding.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Go to emergency care immediately if dizziness on standing, chest pain, or rapid soaking develops."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "799c331e1e1dcb63",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Heavy Menstrual Bleeding Safety Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] What hourly pad-soaking threshold means you should go straight to emergency care?",
-            "action:edu.heavy_menstrual_bleeding.bleeding_log": "[Черновик ИИ — требуется клиническая проверка перевода] Track pad or tampon saturation frequency, clot size, and total bleeding days to share with your gynecologist or primary clinician.",
-            "action:edu.heavy_menstrual_bleeding.hydration_rest": "[Черновик ИИ — требуется клиническая проверка перевода] Prioritize gentle rest and steady oral hydration during heavy flow days while awaiting medical evaluation.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately if soaking through 1 or more pads or tampons every hour for 2 consecutive hours, feeling faint or short of breath, or having heavy bleeding with possible pregnancy.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day medical evaluation for passing large clots with marked fatigue, pallor, or rapid heartbeat.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule prompt gynecologic evaluation for periods lasting longer than 7 days, bleeding between periods, or any postmenopausal bleeding.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Go to emergency care immediately if dizziness on standing, chest pain, or rapid soaking develops."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "799c331e1e1dcb63",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Heavy Menstrual Bleeding Safety Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] What hourly pad-soaking threshold means you should go straight to emergency care?",
-            "action:edu.heavy_menstrual_bleeding.bleeding_log": "[AI下書き・臨床翻訳レビュー必須] Track pad or tampon saturation frequency, clot size, and total bleeding days to share with your gynecologist or primary clinician.",
-            "action:edu.heavy_menstrual_bleeding.hydration_rest": "[AI下書き・臨床翻訳レビュー必須] Prioritize gentle rest and steady oral hydration during heavy flow days while awaiting medical evaluation.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately if soaking through 1 or more pads or tampons every hour for 2 consecutive hours, feeling faint or short of breath, or having heavy bleeding with possible pregnancy.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day medical evaluation for passing large clots with marked fatigue, pallor, or rapid heartbeat.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Schedule prompt gynecologic evaluation for periods lasting longer than 7 days, bleeding between periods, or any postmenopausal bleeding.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Go to emergency care immediately if dizziness on standing, chest pain, or rapid soaking develops."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "799c331e1e1dcb63",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Heavy Menstrual Bleeding Safety Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] What hourly pad-soaking threshold means you should go straight to emergency care?",
-            "action:edu.heavy_menstrual_bleeding.bleeding_log": "[Borrador IA - requiere revisión clínica de traducción] Track pad or tampon saturation frequency, clot size, and total bleeding days to share with your gynecologist or primary clinician.",
-            "action:edu.heavy_menstrual_bleeding.hydration_rest": "[Borrador IA - requiere revisión clínica de traducción] Prioritize gentle rest and steady oral hydration during heavy flow days while awaiting medical evaluation.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately if soaking through 1 or more pads or tampons every hour for 2 consecutive hours, feeling faint or short of breath, or having heavy bleeding with possible pregnancy.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day medical evaluation for passing large clots with marked fatigue, pallor, or rapid heartbeat.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Schedule prompt gynecologic evaluation for periods lasting longer than 7 days, bleeding between periods, or any postmenopausal bleeding.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Go to emergency care immediately if dizziness on standing, chest pain, or rapid soaking develops."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "799c331e1e1dcb63",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Heavy Menstrual Bleeding Safety Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] What hourly pad-soaking threshold means you should go straight to emergency care?",
-            "action:edu.heavy_menstrual_bleeding.bleeding_log": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Track pad or tampon saturation frequency, clot size, and total bleeding days to share with your gynecologist or primary clinician.",
-            "action:edu.heavy_menstrual_bleeding.hydration_rest": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Prioritize gentle rest and steady oral hydration during heavy flow days while awaiting medical evaluation.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately if soaking through 1 or more pads or tampons every hour for 2 consecutive hours, feeling faint or short of breath, or having heavy bleeding with possible pregnancy.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day medical evaluation for passing large clots with marked fatigue, pallor, or rapid heartbeat.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule prompt gynecologic evaluation for periods lasting longer than 7 days, bleeding between periods, or any postmenopausal bleeding.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Go to emergency care immediately if dizziness on standing, chest pain, or rapid soaking develops."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.menopause",
@@ -2287,98 +1165,7 @@
           "locator": "PMID 37252752 — The 2023 Nonhormone Therapy Position Statement of The North American Menopause Society (Menopause 2023)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "f290e93b321af81c",
-          "strings": {
-            "title": "更年期潮热与日常照護",
-            "teach_back": "为什麼停经后出現任何阴道出血都需要盡快就医检查？",
-            "action:edu.menopause.cooling_environment": "穿着透气轻薄的分層衣物、保持卧室凉爽并适度使用电扇，以舒缓潮热与夜间盗汗。",
-            "action:edu.menopause.trigger_awareness": "觀察并节制个人潮热诱因（如酒精、辛辣食物或过燙饮品），任何市售植物性保健品请先与医师核对。",
-            "defined_red_flags:0": "若出現胸痛、呼吸困难、突发剧烈头痛，或大量阴道出血伴隨头晕，请立即前往急诊。",
-            "defined_red_flags:1": "若持续心悸伴隨头昏或出現突发严重情緒危機，请于当日就医评估。",
-            "defined_red_flags:2": "若停经滿十二个月后出現任何阴道出血，请盡快安排婦科检查。",
-            "contraindications:0": "若有荷爾蒙敏感性恶性肿瘤病史，未经肿瘤科医师核准切勿自行服用植物性雌激素或荷爾蒙保健品。",
-            "stop_conditions:0": "若潮热严重干擾睡眠或出現停经后点状出血，请盡快联系医师。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "f290e93b321af81c",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Menopause Vasomotor Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] Why should any bleeding after menopause be evaluated promptly by a clinician?",
-            "action:edu.menopause.cooling_environment": "[AI 초안 - 임상 번역 검토 필요] Dress in breathable light layers, keep the bedroom cool, and use a small fan to manage hot flashes comfortably.",
-            "action:edu.menopause.trigger_awareness": "[AI 초안 - 임상 번역 검토 필요] Notice and moderate personal hot-flash triggers such as alcohol, spicy foods, or very hot beverages, and review any over-the-counter botanical products with your clinician.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for chest pain, shortness of breath, sudden severe headache, or heavy vaginal bleeding with dizziness.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day evaluation for persistent palpitations with lightheadedness or sudden severe mood crisis.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Schedule prompt gynecologic evaluation for any bleeding after 12 months without a menstrual period.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not start phytoestrogen or over-the-counter hormone supplements if you have a history of hormone-sensitive malignancy without oncology clearance.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Contact your clinician if hot flashes severely disrupt sleep or any postmenopausal spotting occurs."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "f290e93b321af81c",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Menopause Vasomotor Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] Why should any bleeding after menopause be evaluated promptly by a clinician?",
-            "action:edu.menopause.cooling_environment": "[Черновик ИИ — требуется клиническая проверка перевода] Dress in breathable light layers, keep the bedroom cool, and use a small fan to manage hot flashes comfortably.",
-            "action:edu.menopause.trigger_awareness": "[Черновик ИИ — требуется клиническая проверка перевода] Notice and moderate personal hot-flash triggers such as alcohol, spicy foods, or very hot beverages, and review any over-the-counter botanical products with your clinician.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for chest pain, shortness of breath, sudden severe headache, or heavy vaginal bleeding with dizziness.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day evaluation for persistent palpitations with lightheadedness or sudden severe mood crisis.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule prompt gynecologic evaluation for any bleeding after 12 months without a menstrual period.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not start phytoestrogen or over-the-counter hormone supplements if you have a history of hormone-sensitive malignancy without oncology clearance.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Contact your clinician if hot flashes severely disrupt sleep or any postmenopausal spotting occurs."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "f290e93b321af81c",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Menopause Vasomotor Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] Why should any bleeding after menopause be evaluated promptly by a clinician?",
-            "action:edu.menopause.cooling_environment": "[AI下書き・臨床翻訳レビュー必須] Dress in breathable light layers, keep the bedroom cool, and use a small fan to manage hot flashes comfortably.",
-            "action:edu.menopause.trigger_awareness": "[AI下書き・臨床翻訳レビュー必須] Notice and moderate personal hot-flash triggers such as alcohol, spicy foods, or very hot beverages, and review any over-the-counter botanical products with your clinician.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for chest pain, shortness of breath, sudden severe headache, or heavy vaginal bleeding with dizziness.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day evaluation for persistent palpitations with lightheadedness or sudden severe mood crisis.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Schedule prompt gynecologic evaluation for any bleeding after 12 months without a menstrual period.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not start phytoestrogen or over-the-counter hormone supplements if you have a history of hormone-sensitive malignancy without oncology clearance.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Contact your clinician if hot flashes severely disrupt sleep or any postmenopausal spotting occurs."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "f290e93b321af81c",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Menopause Vasomotor Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] Why should any bleeding after menopause be evaluated promptly by a clinician?",
-            "action:edu.menopause.cooling_environment": "[Borrador IA - requiere revisión clínica de traducción] Dress in breathable light layers, keep the bedroom cool, and use a small fan to manage hot flashes comfortably.",
-            "action:edu.menopause.trigger_awareness": "[Borrador IA - requiere revisión clínica de traducción] Notice and moderate personal hot-flash triggers such as alcohol, spicy foods, or very hot beverages, and review any over-the-counter botanical products with your clinician.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for chest pain, shortness of breath, sudden severe headache, or heavy vaginal bleeding with dizziness.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day evaluation for persistent palpitations with lightheadedness or sudden severe mood crisis.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Schedule prompt gynecologic evaluation for any bleeding after 12 months without a menstrual period.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not start phytoestrogen or over-the-counter hormone supplements if you have a history of hormone-sensitive malignancy without oncology clearance.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Contact your clinician if hot flashes severely disrupt sleep or any postmenopausal spotting occurs."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "f290e93b321af81c",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Menopause Vasomotor Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Why should any bleeding after menopause be evaluated promptly by a clinician?",
-            "action:edu.menopause.cooling_environment": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Dress in breathable light layers, keep the bedroom cool, and use a small fan to manage hot flashes comfortably.",
-            "action:edu.menopause.trigger_awareness": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Notice and moderate personal hot-flash triggers such as alcohol, spicy foods, or very hot beverages, and review any over-the-counter botanical products with your clinician.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for chest pain, shortness of breath, sudden severe headache, or heavy vaginal bleeding with dizziness.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day evaluation for persistent palpitations with lightheadedness or sudden severe mood crisis.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule prompt gynecologic evaluation for any bleeding after 12 months without a menstrual period.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not start phytoestrogen or over-the-counter hormone supplements if you have a history of hormone-sensitive malignancy without oncology clearance.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Contact your clinician if hot flashes severely disrupt sleep or any postmenopausal spotting occurs."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.fatigue",
@@ -2459,98 +1246,7 @@
           "locator": "https://medlineplus.gov/chronicfatiguesyndrome.html"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "26515818679ddd7b",
-          "strings": {
-            "title": "疲劳与体力节奏管理照護",
-            "teach_back": "您会如何分配日常活动节奏，讓自己在过度疲憊前先休息？",
-            "action:edu.fatigue.activity_pacing": "將日常工作拆分成小段落，在感到精疲力竭前先安排計畫性休息，避免过度透支后崩溃。",
-            "action:edu.fatigue.sleep_hydration": "维持规律的睡眠与进餐时间，并于日间稳定补充水分。",
-            "defined_red_flags:0": "若疲劳伴隨胸痛、靜止时呼吸困难、昏厥、意識混亂或單侧肢体严重无力，请立即前往急诊。",
-            "defined_red_flags:1": "若合併持续高烧、靜止心跳过快或起身严重头晕，请于当日就医评估。",
-            "defined_red_flags:2": "若不明原因疲劳持续超过二至四週、伴隨体重减轻或持续盗汗，请安排医療检查。",
-            "contraindications:0": "若存在运动后症状恶化（劳累后不适），切勿勉强进行渐进式剧烈运动。",
-            "stop_conditions:0": "若活动后二十四至四十八小时内症状明顯恶化，请立即下調活动量并告知医师。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "26515818679ddd7b",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Fatigue Energy-Pacing Self-Care",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] How will you pace your daily tasks so you rest before reaching exhaustion?",
-            "action:edu.fatigue.activity_pacing": "[AI 초안 - 임상 번역 검토 필요] Break daily tasks into smaller blocks with planned rest pauses before exhaustion sets in, avoiding boom-and-bust overexertion.",
-            "action:edu.fatigue.sleep_hydration": "[AI 초안 - 임상 번역 검토 필요] Maintain consistent sleep and meal schedules and drink water steadily through the day.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for fatigue with chest pain, shortness of breath at rest, fainting, confusion, or severe weakness on one side of the body.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day evaluation for persistent high fever, rapid heart rate at rest, or severe dizziness when standing.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Schedule routine medical workup for unexplained fatigue lasting more than 2 to 4 weeks, unintended weight loss, or persistent night sweats.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not push through graded strenuous exercise if you experience post-exertional symptom crashes.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Scale back activity immediately if symptoms worsen 24 to 48 hours after exertion."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "26515818679ddd7b",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Fatigue Energy-Pacing Self-Care",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] How will you pace your daily tasks so you rest before reaching exhaustion?",
-            "action:edu.fatigue.activity_pacing": "[Черновик ИИ — требуется клиническая проверка перевода] Break daily tasks into smaller blocks with planned rest pauses before exhaustion sets in, avoiding boom-and-bust overexertion.",
-            "action:edu.fatigue.sleep_hydration": "[Черновик ИИ — требуется клиническая проверка перевода] Maintain consistent sleep and meal schedules and drink water steadily through the day.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for fatigue with chest pain, shortness of breath at rest, fainting, confusion, or severe weakness on one side of the body.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day evaluation for persistent high fever, rapid heart rate at rest, or severe dizziness when standing.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Schedule routine medical workup for unexplained fatigue lasting more than 2 to 4 weeks, unintended weight loss, or persistent night sweats.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not push through graded strenuous exercise if you experience post-exertional symptom crashes.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Scale back activity immediately if symptoms worsen 24 to 48 hours after exertion."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "26515818679ddd7b",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Fatigue Energy-Pacing Self-Care",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] How will you pace your daily tasks so you rest before reaching exhaustion?",
-            "action:edu.fatigue.activity_pacing": "[AI下書き・臨床翻訳レビュー必須] Break daily tasks into smaller blocks with planned rest pauses before exhaustion sets in, avoiding boom-and-bust overexertion.",
-            "action:edu.fatigue.sleep_hydration": "[AI下書き・臨床翻訳レビュー必須] Maintain consistent sleep and meal schedules and drink water steadily through the day.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for fatigue with chest pain, shortness of breath at rest, fainting, confusion, or severe weakness on one side of the body.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day evaluation for persistent high fever, rapid heart rate at rest, or severe dizziness when standing.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Schedule routine medical workup for unexplained fatigue lasting more than 2 to 4 weeks, unintended weight loss, or persistent night sweats.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not push through graded strenuous exercise if you experience post-exertional symptom crashes.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Scale back activity immediately if symptoms worsen 24 to 48 hours after exertion."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "26515818679ddd7b",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Fatigue Energy-Pacing Self-Care",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] How will you pace your daily tasks so you rest before reaching exhaustion?",
-            "action:edu.fatigue.activity_pacing": "[Borrador IA - requiere revisión clínica de traducción] Break daily tasks into smaller blocks with planned rest pauses before exhaustion sets in, avoiding boom-and-bust overexertion.",
-            "action:edu.fatigue.sleep_hydration": "[Borrador IA - requiere revisión clínica de traducción] Maintain consistent sleep and meal schedules and drink water steadily through the day.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for fatigue with chest pain, shortness of breath at rest, fainting, confusion, or severe weakness on one side of the body.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day evaluation for persistent high fever, rapid heart rate at rest, or severe dizziness when standing.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Schedule routine medical workup for unexplained fatigue lasting more than 2 to 4 weeks, unintended weight loss, or persistent night sweats.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not push through graded strenuous exercise if you experience post-exertional symptom crashes.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Scale back activity immediately if symptoms worsen 24 to 48 hours after exertion."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "26515818679ddd7b",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Fatigue Energy-Pacing Self-Care",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] How will you pace your daily tasks so you rest before reaching exhaustion?",
-            "action:edu.fatigue.activity_pacing": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Break daily tasks into smaller blocks with planned rest pauses before exhaustion sets in, avoiding boom-and-bust overexertion.",
-            "action:edu.fatigue.sleep_hydration": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Maintain consistent sleep and meal schedules and drink water steadily through the day.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for fatigue with chest pain, shortness of breath at rest, fainting, confusion, or severe weakness on one side of the body.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day evaluation for persistent high fever, rapid heart rate at rest, or severe dizziness when standing.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Schedule routine medical workup for unexplained fatigue lasting more than 2 to 4 weeks, unintended weight loss, or persistent night sweats.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not push through graded strenuous exercise if you experience post-exertional symptom crashes.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Scale back activity immediately if symptoms worsen 24 to 48 hours after exertion."
-          }
-        }
-      }
+      "translations": {}
     },
     {
       "id": "edu.post_exercise_soreness",
@@ -2572,11 +1268,11 @@
           "evidence_status": "source_verified",
           "source_ids": [
             "medlineplus_myalgia",
-            "pmid_30537791"
+            "pmid_29755363"
           ],
           "requires": [],
-          "instruction_en": "Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume.",
-          "instruction_zh": "進行輕鬆散步與溫和關節活動等低強度主動恢復，並循序漸進調整訓練量。"
+          "instruction_en": "Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume; stop if pain is sharp, asymmetric, or worsening.",
+          "instruction_zh": "可進行輕鬆散步與溫和關節活動等低強度主動恢復，並循序漸進調整訓練量；若出現尖銳痛、不對稱腫痛或持續惡化應立即停止。"
         },
         {
           "action_id": "edu.post_exercise_soreness.hydration",
@@ -2588,25 +1284,25 @@
             "medlineplus_myalgia"
           ],
           "requires": [],
-          "instruction_en": "Rehydrate steadily after exercise and monitor urine color; normal recovery soreness peaks within 24 to 72 hours and steadily improves.",
-          "instruction_zh": "運動後穩定補充水分並留意尿液顏色；正常延遲性肌肉痠痛通常於二十四至七十二小時達高峰後逐步緩解。"
+          "instruction_en": "Rehydrate steadily after exercise and monitor symptoms; typical delayed-onset muscle soreness peaks at 48 to 72 hours and gradually improves. Note that normal urine color does not rule out rhabdomyolysis.",
+          "instruction_zh": "運動後穩定補充水分並留意身體症狀；一般延遲性肌肉痠痛通常於四十八至七十二小時達高峰後逐步緩解。請注意：尿液顏色正常並不能排除橫紋肌溶解症。"
         }
       ],
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Seek emergency care immediately for dark tea-colored or cola-colored urine, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise.",
-          "text_zh": "若劇烈運動後出現深茶色或可樂色尿液、肌肉嚴重腫脹發硬、肢體無法活動或尿量銳減，請立即前往急診排除橫紋肌溶解症。"
+          "text_en": "Call 911 or seek emergency care immediately for dark tea-colored or cola-colored urine, rapidly worsening muscle weakness, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise (note: normal urine color does not rule out rhabdomyolysis).",
+          "text_zh": "若劇烈運動後出現深茶色或可樂色尿液、快速加重的肌肉無力、肌肉嚴重腫脹發硬、肢體無法活動或尿量銳減，請立即撥打 911 或前往急診排除橫紋肌溶解症（請注意：尿液顏色正常並不能排除橫紋肌溶解症）。"
         },
         {
           "tier": "same_day",
-          "text_en": "Seek same-day evaluation for severe muscle pain with fever, rash, or rapidly worsening weakness.",
-          "text_zh": "若劇烈肌肉疼痛伴隨發燒、皮疹或快速加重的無力，請於當日就醫評估。"
+          "text_en": "Seek same-day medical evaluation for severe muscle pain accompanied by fever, rash, signs of infection, or swelling after a tick bite or new medication.",
+          "text_zh": "若劇烈肌肉疼痛伴隨發燒、皮疹、感染症兆，或於蟲咬或新用藥物後出現腫痛，請於當日就醫評估。"
         },
         {
           "tier": "routine_follow_up",
-          "text_en": "Follow up routinely if muscle pain persists beyond 7 days or recurs with minimal exertion.",
-          "text_zh": "若肌肉痠痛持續超過七天或極輕微活動即反覆發作，請安排回診評估。"
+          "text_en": "Follow up routinely if muscle pain persists beyond 3 days without improvement or recurs with minimal exertion.",
+          "text_zh": "若肌肉痠痛持續超過三天仍未改善，或於極輕微活動後即反覆發作，請安排門診評估。"
         }
       ],
       "contraindications": [
@@ -2617,8 +1313,8 @@
       ],
       "stop_conditions": [
         {
-          "text_en": "Stop training immediately and seek urgent medical care if urine darkens or muscle swelling escalates.",
-          "text_zh": "若尿色變深或肌肉腫痛加劇，請立即停止訓練並緊急就醫。"
+          "text_en": "Stop training immediately and seek emergency medical care if urine darkens, muscle swelling escalates, or muscle weakness worsens rapidly—even if urine color looks normal.",
+          "text_zh": "若尿色變深、肌肉腫痛加劇或肌肉無力快速加重，即使尿液顏色看似正常，也請立即停止訓練並緊急就醫。"
         }
       ],
       "teach_back_en": "What urine color or swelling signs after hard exercise mean you must seek emergency medical care?",
@@ -2635,103 +1331,18 @@
           "locator": "https://medlineplus.gov/ency/article/003178.htm"
         },
         {
-          "id": "pmid_30537791",
+          "id": "pmid_29755363",
           "type": "pubmed",
-          "locator": "PMID 30537791 — Post-Exercise Recovery Evidence (Verified in R4 Cards)"
+          "locator": "PMID 29755363 — Dupuy et al., Front Physiol 2018 (99-study meta-analysis: active recovery reduces DOMS magnitude)"
         }
       ],
-      "translations": {
-        "zh-Hans": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "bc65abc613958046",
-          "strings": {
-            "title": "运动后肌肉酸痛恢复照護",
-            "teach_back": "剧烈运动后出現哪些尿液顏色或肿胀表現时必須立即前往急诊？",
-            "action:edu.post_exercise_soreness.active_recovery": "进行轻松散步与温和关节活动等低强度主动恢复，并循序渐进調整訓練量。",
-            "action:edu.post_exercise_soreness.hydration": "运动后稳定补充水分并留意尿液顏色；正常延遲性肌肉酸痛通常于二十四至七十二小时達高峰后逐步缓解。",
-            "defined_red_flags:0": "若剧烈运动后出現深茶色或可樂色尿液、肌肉严重肿胀发硬、肢体无法活动或尿量銳减，请立即前往急诊排除横纹肌溶解症。",
-            "defined_red_flags:1": "若剧烈肌肉疼痛伴隨发烧、皮疹或快速加重的无力，请于当日就医评估。",
-            "defined_red_flags:2": "若肌肉酸痛持续超过七天或極轻微活动即反复发作，请安排回诊评估。",
-            "contraindications:0": "若出現明顯肌肉肿胀或深色尿液，切勿繼续剧烈或高温运动。",
-            "stop_conditions:0": "若尿色变深或肌肉肿痛加剧，请立即停止訓練并緊急就医。"
-          }
-        },
-        "ko": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "bc65abc613958046",
-          "strings": {
-            "title": "[AI 초안 - 임상 번역 검토 필요] Post-Exercise Muscle Soreness Recovery",
-            "teach_back": "[AI 초안 - 임상 번역 검토 필요] What urine color or swelling signs after hard exercise mean you must seek emergency medical care?",
-            "action:edu.post_exercise_soreness.active_recovery": "[AI 초안 - 임상 번역 검토 필요] Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume.",
-            "action:edu.post_exercise_soreness.hydration": "[AI 초안 - 임상 번역 검토 필요] Rehydrate steadily after exercise and monitor urine color; normal recovery soreness peaks within 24 to 72 hours and steadily improves.",
-            "defined_red_flags:0": "[AI 초안 - 임상 번역 검토 필요] Seek emergency care immediately for dark tea-colored or cola-colored urine, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise.",
-            "defined_red_flags:1": "[AI 초안 - 임상 번역 검토 필요] Seek same-day evaluation for severe muscle pain with fever, rash, or rapidly worsening weakness.",
-            "defined_red_flags:2": "[AI 초안 - 임상 번역 검토 필요] Follow up routinely if muscle pain persists beyond 7 days or recurs with minimal exertion.",
-            "contraindications:0": "[AI 초안 - 임상 번역 검토 필요] Do not resume intense eccentric or high-heat workouts while severe muscle swelling or dark urine is present.",
-            "stop_conditions:0": "[AI 초안 - 임상 번역 검토 필요] Stop training immediately and seek urgent medical care if urine darkens or muscle swelling escalates."
-          }
-        },
-        "ru": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "bc65abc613958046",
-          "strings": {
-            "title": "[Черновик ИИ — требуется клиническая проверка перевода] Post-Exercise Muscle Soreness Recovery",
-            "teach_back": "[Черновик ИИ — требуется клиническая проверка перевода] What urine color or swelling signs after hard exercise mean you must seek emergency medical care?",
-            "action:edu.post_exercise_soreness.active_recovery": "[Черновик ИИ — требуется клиническая проверка перевода] Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume.",
-            "action:edu.post_exercise_soreness.hydration": "[Черновик ИИ — требуется клиническая проверка перевода] Rehydrate steadily after exercise and monitor urine color; normal recovery soreness peaks within 24 to 72 hours and steadily improves.",
-            "defined_red_flags:0": "[Черновик ИИ — требуется клиническая проверка перевода] Seek emergency care immediately for dark tea-colored or cola-colored urine, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise.",
-            "defined_red_flags:1": "[Черновик ИИ — требуется клиническая проверка перевода] Seek same-day evaluation for severe muscle pain with fever, rash, or rapidly worsening weakness.",
-            "defined_red_flags:2": "[Черновик ИИ — требуется клиническая проверка перевода] Follow up routinely if muscle pain persists beyond 7 days or recurs with minimal exertion.",
-            "contraindications:0": "[Черновик ИИ — требуется клиническая проверка перевода] Do not resume intense eccentric or high-heat workouts while severe muscle swelling or dark urine is present.",
-            "stop_conditions:0": "[Черновик ИИ — требуется клиническая проверка перевода] Stop training immediately and seek urgent medical care if urine darkens or muscle swelling escalates."
-          }
-        },
-        "ja": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "bc65abc613958046",
-          "strings": {
-            "title": "[AI下書き・臨床翻訳レビュー必須] Post-Exercise Muscle Soreness Recovery",
-            "teach_back": "[AI下書き・臨床翻訳レビュー必須] What urine color or swelling signs after hard exercise mean you must seek emergency medical care?",
-            "action:edu.post_exercise_soreness.active_recovery": "[AI下書き・臨床翻訳レビュー必須] Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume.",
-            "action:edu.post_exercise_soreness.hydration": "[AI下書き・臨床翻訳レビュー必須] Rehydrate steadily after exercise and monitor urine color; normal recovery soreness peaks within 24 to 72 hours and steadily improves.",
-            "defined_red_flags:0": "[AI下書き・臨床翻訳レビュー必須] Seek emergency care immediately for dark tea-colored or cola-colored urine, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise.",
-            "defined_red_flags:1": "[AI下書き・臨床翻訳レビュー必須] Seek same-day evaluation for severe muscle pain with fever, rash, or rapidly worsening weakness.",
-            "defined_red_flags:2": "[AI下書き・臨床翻訳レビュー必須] Follow up routinely if muscle pain persists beyond 7 days or recurs with minimal exertion.",
-            "contraindications:0": "[AI下書き・臨床翻訳レビュー必須] Do not resume intense eccentric or high-heat workouts while severe muscle swelling or dark urine is present.",
-            "stop_conditions:0": "[AI下書き・臨床翻訳レビュー必須] Stop training immediately and seek urgent medical care if urine darkens or muscle swelling escalates."
-          }
-        },
-        "es": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "bc65abc613958046",
-          "strings": {
-            "title": "[Borrador IA - requiere revisión clínica de traducción] Post-Exercise Muscle Soreness Recovery",
-            "teach_back": "[Borrador IA - requiere revisión clínica de traducción] What urine color or swelling signs after hard exercise mean you must seek emergency medical care?",
-            "action:edu.post_exercise_soreness.active_recovery": "[Borrador IA - requiere revisión clínica de traducción] Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume.",
-            "action:edu.post_exercise_soreness.hydration": "[Borrador IA - requiere revisión clínica de traducción] Rehydrate steadily after exercise and monitor urine color; normal recovery soreness peaks within 24 to 72 hours and steadily improves.",
-            "defined_red_flags:0": "[Borrador IA - requiere revisión clínica de traducción] Seek emergency care immediately for dark tea-colored or cola-colored urine, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise.",
-            "defined_red_flags:1": "[Borrador IA - requiere revisión clínica de traducción] Seek same-day evaluation for severe muscle pain with fever, rash, or rapidly worsening weakness.",
-            "defined_red_flags:2": "[Borrador IA - requiere revisión clínica de traducción] Follow up routinely if muscle pain persists beyond 7 days or recurs with minimal exertion.",
-            "contraindications:0": "[Borrador IA - requiere revisión clínica de traducción] Do not resume intense eccentric or high-heat workouts while severe muscle swelling or dark urine is present.",
-            "stop_conditions:0": "[Borrador IA - requiere revisión clínica de traducción] Stop training immediately and seek urgent medical care if urine darkens or muscle swelling escalates."
-          }
-        },
-        "vi": {
-          "status": "ai_draft_requires_qualified_clinical_language_review",
-          "source_hash": "bc65abc613958046",
-          "strings": {
-            "title": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Post-Exercise Muscle Soreness Recovery",
-            "teach_back": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] What urine color or swelling signs after hard exercise mean you must seek emergency medical care?",
-            "action:edu.post_exercise_soreness.active_recovery": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume.",
-            "action:edu.post_exercise_soreness.hydration": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Rehydrate steadily after exercise and monitor urine color; normal recovery soreness peaks within 24 to 72 hours and steadily improves.",
-            "defined_red_flags:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek emergency care immediately for dark tea-colored or cola-colored urine, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise.",
-            "defined_red_flags:1": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Seek same-day evaluation for severe muscle pain with fever, rash, or rapidly worsening weakness.",
-            "defined_red_flags:2": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Follow up routinely if muscle pain persists beyond 7 days or recurs with minimal exertion.",
-            "contraindications:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Do not resume intense eccentric or high-heat workouts while severe muscle swelling or dark urine is present.",
-            "stop_conditions:0": "[Bản nháp AI - cần thẩm định dịch thuật lâm sàng] Stop training immediately and seek urgent medical care if urine darkens or muscle swelling escalates."
-          }
-        }
-      }
+      "translations": {}
     }
-  ]
+  ],
+  "track_e_four_tier_review_status": {
+    "tier_1_verified_medical_content": "0/15 approved (15/15 draft modules have live-verified sources in en/zh-Hant, awaiting SOL + Ting formal clinical approval; 0 approved for production)",
+    "tier_2_completed_translations": "en + zh-Hant base bilingual pairs present on 15/15 modules; extended locales (zh-Hans, ja, ko, es, ru, vi) = 0/15 (cleared placeholder drafts honestly)",
+    "tier_3_needs_language_review": "zh-Hans, ja, ko, es, ru, vi (all 6 extended locales across 15 modules = 90 locale slots require qualified clinical translation + human language review before any patient delivery; NEVER marked approved)",
+    "tier_4_needs_medical_review": "15/15 modules (all 15 draft modules awaiting SOL medical review and Ting D41 governance decision; edu.post_exercise_soreness also awaits C9 sym.myalgia canonical landing)"
+  }
 }
