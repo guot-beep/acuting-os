@@ -217,8 +217,10 @@ console.log("過期批次(不排第一、不開給病人)");
   check("開方只從沒過期的批次扣", () => { const r = H.prescribe(E, { date: T, patientCode: "ZZZ", condition: "虛構", items: [{ productId: "p.e", gpd: 5, days: 7 }] }, newId);
     return r.data.txns.filter((x) => x.type === "use").every((x) => x.lotId === goodLot.lot.id); });
   check("沒過期的不夠 → 整張方拒絕,訊息說出是過期批(零寫入)", () => throws(() => H.prescribe(E, { date: T, patientCode: "ZZZ", condition: "虛構", items: [{ productId: "p.e", gpd: 10, days: 7 }] }, newId), /已過期的批次,不開給病人/));
-  check("自用的用量可以動到過期批,但排在最後才扣", () => { const d = H.use(E, "p.e", 60, T, "自用", "", newId); const u = d.txns.filter((x) => x.type === "use");
-    return u.length === 2 && u[0].lotId === goodLot.lot.id && u[0].grams === -50 && u[1].lotId === oldLot.lot.id && u[1].grams === -10; });
+  check("自用不可跨扣過期批，整筆拒絕且不改舊帳", () => {
+    const before = JSON.stringify(E);
+    return throws(() => H.use(E, "p.e", 60, T, "自用", "", newId), /可扣庫存只剩/) && JSON.stringify(E) === before;
+  });
   check("沒給日期的 fefo(舊呼叫法)維持原本順序:效期最早的在前", () => H.fefo(H.lotsOf(E, "p.e"))[0].id === oldLot.lot.id);
 }
 
@@ -375,11 +377,13 @@ async function twoDevices() {
   }
 }
 
+require("./test-herb-inventory-ui.js")(name => require("node:fs").readFileSync(path.join(__dirname, "../js", name), "utf8"), check);
+
 twoDevices().catch((e) => { check("兩台裝置測試跑完", () => "例外:" + (e && e.stack || e)); }).then(() => {
   if (failures.length) {
     console.error(`\nFAIL — ${failures.length} 項`);
     process.exit(1);
   }
-  console.log("\nPASS — 藥櫃帳只加不改、FEFO(過期批排最後、不開給病人)、補貨與常用門檻、到期與開封期限、開方、撤銷、開藥紀錄分組、採購清單、兩台裝置不互蓋,都照規格。");
+  console.log("\nPASS — 藥櫃帳只加不改、FEFO(不自動扣過期批)、補貨與常用門檻、到期與開封期限、開方、撤銷、開藥紀錄分組、採購清單、兩台裝置不互蓋,都照規格。");
   process.exit(0);
 });

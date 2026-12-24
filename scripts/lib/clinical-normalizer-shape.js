@@ -73,11 +73,8 @@ function typeOf(v) {
   return typeof v;
 }
 
-/**
- * @param {string} appSrc app.js 全文
- * @returns {{scopes:Object, uncaptured:string[], resolved:string[], stubbed:string[]}}
- */
-function readNormalizerShapes(appSrc) {
+/** 在沙箱裡真的執行 app.js 的兩支白名單建構器。run(名稱, 值) → 回傳值;resolved / stubbed 隨執行累積。 */
+function loadNormalizers(appSrc) {
   const vm = require("vm");
   const grab = makeGrabber(appSrc);
 
@@ -106,7 +103,8 @@ function readNormalizerShapes(appSrc) {
         if (!m) throw e;
         const name = m[1];
         const src = grab.fn(name) || grab.decl(name);
-        if (src) { vm.runInContext(src, sandbox); resolved.push(name); }
+        // 沙箱裡一律用 var:const 在同一個程序第二次建沙箱時會撞「already been declared」(V8 編譯快取,2026-12-21)
+        if (src) { vm.runInContext(src.replace(/^(?:const|let) /, "var "), sandbox); resolved.push(name); }
         else {
           // 抓不到就給一個中性 stub,並記下來讓 gate 印出去
           sandbox[name] = function () { return []; };
@@ -116,6 +114,16 @@ function readNormalizerShapes(appSrc) {
     }
     throw new Error(`解析 ${fnName} 的相依超過 ${MAX_RESOLVE_ROUNDS} 輪仍未收斂`);
   };
+
+  return { run, resolved, stubbed };
+}
+
+/**
+ * @param {string} appSrc app.js 全文
+ * @returns {{scopes:Object, uncaptured:string[], resolved:string[], stubbed:string[]}}
+ */
+function readNormalizerShapes(appSrc) {
+  const { run, resolved, stubbed } = loadNormalizers(appSrc);
 
   const emptyCase = run("normalizeClinicalCase", {});
   const emptySoap = run("normalizeSoapNote", {});
@@ -189,4 +197,4 @@ function readNormalizerShapes(appSrc) {
   };
 }
 
-module.exports = { readNormalizerShapes };
+module.exports = { readNormalizerShapes, loadNormalizers };
