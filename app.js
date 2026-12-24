@@ -1314,6 +1314,10 @@ function txt(v) {
 function modeText(bilingual, english) {
   return contentMode === "english" ? english : bilingual;
 }
+// 切換語言時不用重畫整頁的版本(setContentMode 會更新 data-mode-text)。
+function modeSpan(bilingual, english) {
+  return `<span data-mode-text data-bilingual="${escapeAttribute(bilingual)}" data-english="${escapeAttribute(english)}">${escapeHtml(modeText(bilingual, english))}</span>`;
+}
 
 function scoreMatch(q, ...fields) {
   const hay = fields.filter(Boolean).map((v) => String(v).toLowerCase());
@@ -9100,7 +9104,7 @@ function renderPatientCaseContext(item) {
         ${stage ? "" : `<span class="case-tag-empty">未確認 —— 不顯示月亮</span>`}
       </div>
       <div class="case-tag-line"><span class="case-tag-key">❤️ 類別</span>${hearts || `<span class="case-tag-empty">未分類</span>`}
-        ${suggestion ? `<span class="case-suggest">建議 ${S.CASE_CATEGORIES[suggestion.code].icon} ${escapeHtml(S.CASE_CATEGORIES[suggestion.code].zh)}<small>(主訴有「${escapeHtml(suggestion.hits.slice(0, 3).join("」「"))}」)</small><button type="button" class="ghost" data-accept-suggest="${suggestion.code}">採用</button></span>` : ""}
+        ${suggestion ? `<span class="case-suggest">${modeSpan(`建議 ${S.CASE_CATEGORIES[suggestion.code].icon} ${S.CASE_CATEGORIES[suggestion.code].zh}`, `Suggested ${S.CASE_CATEGORIES[suggestion.code].icon} ${S.CASE_CATEGORIES[suggestion.code].en}`)}<small>${modeSpan(`(主訴有「${suggestion.hits.slice(0, 3).join("」「")}」)`, `(chief complaint has "${suggestion.hits.slice(0, 3).join('", "')}")`)}</small><button type="button" class="ghost" data-accept-suggest="${suggestion.code}">採用</button></span>` : ""}
         <span class="case-tag-key case-tag-key-inline">情境</span>${chips(item.careContexts || [], (k) => S.CARE_CONTEXTS[k] ? `<span class="case-context">${escapeHtml(S.CARE_CONTEXTS[k].zh)}</span>` : "", "無")}
         ${S.CLINIC_SITES[item.clinicSite] ? `<span class="case-clinic">${escapeHtml(S.CLINIC_SITES[item.clinicSite].zh)}</span>` : ""}
         ${window.AcuTingOutreachUI ? AcuTingOutreachUI.caseChipHtml(item) : ""}
@@ -10912,7 +10916,7 @@ function renderVisitBrief(item, notesDesc) {
     // 「無」等於替她回答了一個沒問過的安全問題。同一份程式碼在
     // computeCareReadiness 早就寫下這條規則(「none recorded is
     // indistinguishable from not-asked → partial, never ok」),這裡沒跟上。
-    ltRows.push(["上次以來的不良事件", aeCount ? `本次記錄 ${aeCount} 筆` : "未記錄(不等於沒有)"]);
+    ltRows.push(["上次以來的不良事件", aeCount ? modeText(`本次記錄 ${aeCount} 筆`, `Recorded this visit: ${aeCount}`) : modeText("未記錄(不等於沒有)", "Not recorded. This does not mean none")]);
     if (L.patientPerspective) ltRows.push(["病人今日優先事項", L.patientPerspective]);
     lastTreatmentHtml = `<div class="brief-last">
       <small class="brief-last-label">上次治療 Last treatment</small>
@@ -11863,8 +11867,10 @@ function linkifyNoteTerms(value, separators, resolveTerm, fallback) {
 function linkifyPointsUsed(value, fallback = "未填") {
   // Point lists split on commas or any whitespace ("LI4 LR3 太陽").
   const index = buildPointTermIndex();
+  // 病歷寫 SJ5 / LV3 / UB40,卡片是 TE5 / LR3 / BL40(對照同 js/auto-link.js)。只影響連結,原文照印。
+  const alias = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
   return linkifyNoteTerms(value, /([,，、;；\/\n\s]+)/, (term) => {
-    const code = index.get(term.toUpperCase()) || index.get(term) || index.get(term.toLowerCase());
+    const code = index.get(term.toUpperCase()) || index.get(term.toUpperCase().replace(/^([A-Z]+)-?(?=\d+$)/, (_, p) => alias[p] || p)) || index.get(term) || index.get(term.toLowerCase());
     return code ? `#point/${encodeURIComponent(code)}` : "";
   }, fallback);
 }
@@ -11945,6 +11951,8 @@ function renderSoapNoteCard(note, { subjective, referral } = recordedSoapReading
   const miniCells = [
     cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),
     cell("手法 Modalities", modalText),
+    cell("留針 Retention", has(note.retentionMinutes) ? `${note.retentionMinutes} min` : ""),
+    cell("進針數 Needles", note.needleCount),
     cell("方藥 Formula / Herbs", herbText, linkifyFormulaHerbs(herbText)),
     cell("生命徵象 Vitals", note.vitals),
     cell("療效 Outcomes", note.outcomes),
@@ -11979,6 +11987,8 @@ function renderSoapNoteCard(note, { subjective, referral } = recordedSoapReading
         ${miniCells}
         ${formatNumericOutcomeMetrics(note).map(([label, val]) => `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(val)}</span></div>`).join("")}
       </div>
+      ${/* 醫囑與下次追問:原本只有進編輯才看得到(2026-12-24,C11 T5 修正) */""}
+      ${(note.advice || note.followUp) ? `<div class="tcm-dx-row">${cell("醫囑 Advice", note.advice)}${cell("下次追蹤 Follow-up", note.followUp)}</div>` : ""}
       ${renderLifestyleAdverseEventsView(note)}
       ${window.AcuTingPrePostUI?.view(note) || ""}
       ${renderSoapExamView(note)}

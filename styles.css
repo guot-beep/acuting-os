@@ -922,6 +922,7 @@ h1 {
 
 .clinical-mini-grid span {
   color: var(--ink);
+  white-space: pre-line;   /* 用穴原文的 Set 1 / Set 2 分行要留著 */
   font-size: 0.86rem;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -6571,7 +6572,7 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
 body.nav-open .nav-panel { transform: none; box-shadow: -18px 0 50px rgba(24, 59, 75, 0.18); }
 
 .nav-panel__head {
-  position: sticky; top: 0;
+  position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; justify-content: space-between;
   padding: 1.15rem 1.3rem;
   background: var(--nav-bg);
@@ -9351,6 +9352,9 @@ body[data-content-mode="english"] .hero-watermark { display: none; }
 @media print { .cb-references { display:none; } }
 .clinical-brief[data-cb-mode="en"] .cb-zh { display: none; }
 .clinical-brief[data-cb-mode="zh"] .cb-en { display: none; }
+.cb-only-en, .clinical-brief[data-cb-mode="en"] .cb-not-en { display: none; }
+.clinical-brief[data-cb-mode="en"] .cb-only-en { display: inline; }
+[data-cb-medicines] ul { margin: 0; padding-inline-start: 1.1rem; }
 .clinical-brief[data-cb-mode="zh"] .cb-zh { margin-left: 0; }
 .cb-section { padding: 1.35rem 0; border-top: 1px solid var(--line); }
 .cb-section h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .4rem; margin: 0 0 1rem; font: 600 1.05rem/1.5 var(--sans); color: var(--ink); }

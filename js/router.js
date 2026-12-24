@@ -196,6 +196,11 @@
     "編輯標籤": "Edit tags",
     "Edit profile · 編輯資料": "Edit profile",
     "結帳 Checkout": "Checkout",
+    "舌質 Tongue body": "Tongue body", "舌苔 Coating": "Coating", "脈象 Pulse": "Pulse", "留針 Retention": "Retention", "進針數 Needles": "Needles",
+    "醫囑 Advice": "Advice", "下次追蹤 Follow-up": "Follow-up", "HPI · 現病史": "HPI", "PMH · 既往史": "PMH", "Goals · 就診目標": "Goals",
+    "用藥與補充劑 Meds & Supplements": "Meds & Supplements", "+ 新增 Add": "+ Add", "未結構化(intake 原文) Unstructured (from intake)": "Unstructured (from intake)",
+    "上次治療 Last treatment": "Last treatment", "留針/手法": "Retention / technique", "效果維持": "Effect lasted", "醫囑": "Advice",
+    "上次以來的不良事件": "Adverse events since last visit", "病人今日優先事項": "Patient's priority today", "病程泳道 Timeline": "Timeline", "已在今天名單 →": "On today's list →", "尚無就診": "No visits yet", "採用": "Use",
     "主觀 Subjective": "Subjective",
     "客觀 Objective": "Objective",
     "評估 Assessment": "Assessment",
@@ -427,7 +432,7 @@
   const shell = ".data-missing-banner,.workspace-shortcuts,.nav-panel__body,[data-english='Import points JSON'],.fab-stack,.fab,.fab__label,#notesTransferPanel .eyebrow,#acuting-sqlite-badge,.rx-review-banner span,.rx-review-banner button";
   const chrome = {
     quality: "#progressMatrix small,.health-quality-grid article > strong,#knowledgeLineMatrix small,#healthComparisonTables,#healthComparisonTables + small,.mini-heading strong,.mini-heading span,#gb93NextBatchText,.gb93-checklist span",
-    cases: ".case-tag-key,.case-tier-btn,.case-tag-empty,#editCaseTagsInline,#caseSecInfo > button,.case-actions > button,.soap-block-sub," +
+    cases: ".case-tag-key,.case-tier-btn,.case-tag-empty,#editCaseTagsInline,#caseSecInfo > button,.case-actions > button,.soap-block-sub,.brief-last-label,.brief-last .brief-row > small,.agent-exposure-unstructured > small,.case-suggest > button,.swimlane-panel svg text," +
       ".clinical-mini-grid > div > small,.tcm-dx-row > div > small,.soap-reflection-view > div > small,.timeline-head strong,.timeline-date,.brief-last-empty,.care-readiness-head small,.care-readiness-head button,.care-row > small,.care-row > span,.cb-row dt," +
       "#caseBackToList,[data-case-acupuncture],[data-reflection-edit],.cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline",
     patients: ".case-empty p,.case-list-item small,.case-meta,.timeline-head strong,.case-empty,.cb-full > summary,h3",
@@ -441,6 +446,7 @@
   const english = () => document.body.dataset.contentMode === "english";
   const saved = new WeakMap();
   const replacements = [
+    [/^建議 (\S+)$/, "Suggested $1"],
     [/^即將過期 · (\d+) 天內$/, "Expiring within $1 days"],
     [/^(\d{4}-\d\d-\d\d)\(首診\)$/, "$1 (first visit)"],
     [/^已標記 (\d+) 筆$/, "Reviewed: $1"],

@@ -91,7 +91,7 @@
       <summary>${ui("全班安全 · Shift safety","Shift safety")}${flagged ? ` <strong class="ps-stat-warn">${flagged} ${ui("位待核","to review")}</strong>` : ""}</summary>
       ${any ? `<table class="ps-review-table"><tbody>${rows.map(({ e, s }) => `<tr><td class="ps-time">${esc(e.time || "--:--")}</td>
         <th scope="row"><button type="button" class="ghost ps-review-pick" data-ps-select="${attr(e.id)}">${esc(s.displayCode || s.patientId || "—")}</button></th>
-        <td>${s.quick && s.quick.keywords.length ? s.quick.keywords.map((k) => `<span class="ps-kw">${esc(k)}</span>`).join("") : `<span class="ps-q-none">${ui("沒有記錄的","None recorded")}</span>`}</td></tr>`).join("")}</tbody></table>`
+        <td>${s.quick && s.quick.keywords.length ? s.quick.keywords.map((k) => `<span class="ps-kw">${ui(k, window.AcuTingClinicalBriefUI?.cueEn?.(k) || k)}</span>`).join("") : `<span class="ps-q-none">${ui("沒有記錄的","None recorded")}</span>`}</td></tr>`).join("")}</tbody></table>`
         : `<p class="ps-q-none">${ui("無已記錄旗標 No flags on record","No flags on record")}</p>`}
     </details>`;
   }
@@ -650,7 +650,7 @@
     const data = item ? store.ensure() : null;
     if (!data) return "";
     return P.dayEntries(data, today()).some((e) => e.caseId === item.id)
-      ? `<a class="ghost" href="#ws/preshift">已在今天名單 →</a>`
+      ? `<a class="ghost" href="#ws/preshift">${ui("已在今天名單 →", "On today's list →")}</a>`
       : `<button type="button" class="ghost" data-ps-case-add="${attr(item.id)}">+ 加入今天診前單</button>`;
   }
   function wireCase(container) {

@@ -160,15 +160,70 @@
     const evidence = items.filter((a) => a.source || a.snippet);
     return `<ul class="cb-guidance">${items.map((a) => {
       const verify = a.level === "high" || a.level === "flag" || a.kind === "ask_meds" || a.family || a.negated;
-      return `<li${verify ? ' class="cb-verify"' : ""}><div class="cb-original">${esc(a.text || a.label)}</div>
+      return `<li${verify ? ' class="cb-verify"' : ""}><div class="cb-original">${cue(a.text || a.label)}</div>
         ${a.family ? label("Check family history", "核對是否為家族史") : a.negated ? label("Check wording", "核對原文是否為否定") : ""}</li>`;
     }).join("")}</ul>${evidence.length ? `<details class="cb-full cb-evidence-sources"><summary>${label("Sources", "來源")}</summary>
-      <ul>${evidence.map((a) => `<li>${esc([a.label || a.text, a.source, a.snippet].filter(Boolean).join(" · "))}</li>`).join("")}</ul></details>` : ""}`;
+      <ul>${evidence.map((a) => `<li>${[cue(a.label || a.text || ""), cue(a.source || ""), esc(a.snippet || "")].filter(Boolean).join(" · ")}</li>`).join("")}</ul></details>` : ""}`;
   }
   function fullSource(note) {
     if (!note) return "";
     return `<details class="cb-full" data-cb-original><summary>${label("Source record", "原文")}</summary><dl>${Object.entries(note).filter(([,v]) => has(v)).map(([k,v]) => row(k,"",v && typeof v === "object" ? JSON.stringify(v,null,2) : v)).join("")}</dl></details>`;
   }
+  /* 英文模式的安全句(2026-12-24,C11 T5 修正)。規則句由 js/preshift.js 用中文樣板組成;這裡只換顯示,不碰規則、不動病歷原文。
+   * 認得樣板才換;認不得(她自己寫的旗標、藥卡原句)就照原文印,不猜。 */
+  const CUE_TERMS = { "氣胸": "Pneumothorax", "氣胸史": "Pneumothorax history", "懷孕": "Pregnancy", "懷孕 / 備孕": "Pregnancy / TTC", "高血壓": "Hypertension", "抗凝血": "Anticoagulant",
+    "抗凝血藥": "Anticoagulant drug", "心律調節器": "Pacemaker", "癲癇": "Seizure", "出血傾向": "Bleeding disorder", "糖尿病": "Diabetes", "癌症": "Cancer", "紅旗": "Red flag",
+    "安全旗標": "Safety flag", "上次 SOAP 安全警示": "Safety alert in the last SOAP", "過敏": "Allergies", "結構化用藥(藥卡旗標)": "Medication list (drug card flag)",
+    "病名": "case title", "主訴": "chief complaint", "既往史": "past history", "現病史": "history of present illness", "用藥": "medication text", "婦科史": "menstrual and obstetric history", "西醫診斷": "biomedical diagnosis",
+    "上次 S": "last S", "上次 A": "last A", "上次 P": "last P", "上次醫囑": "last advice", "上次問 preceptor": "last question for the preceptor", "問 preceptor": "question for the preceptor",
+    "成效指標": "outcome measures", "不良事件": "adverse events", "方藥": "herbs", "用穴": "points", "西醫檢查": "biomedical exam", "S/O 與症狀卡": "S/O and symptom cards",
+    "藥卡旗標 × 中藥卡 / 補充劑卡旗標(D38 B 層)": "Drug card flag × herb or supplement card flag", "中藥卡旗標 × 最近處方": "Herb card flag × recent prescriptions" };
+  // 規則自己的標籤要一字不差才換(js/preshift.js KEYWORD_RULES);「懷孕 LMP unknown」這種她寫的內容不能被切掉前半。
+  const CUE_LABELS = { "氣胸 Pneumothorax": "Pneumothorax", "懷孕 / 備孕 Pregnancy / TTC": "Pregnancy / TTC", "高血壓 Hypertension": "Hypertension", "抗凝血 / 抗血小板 Anticoagulant": "Anticoagulant",
+    "心律調節器 Pacemaker": "Pacemaker", "癲癇 Seizure": "Seizure", "出血傾向 Bleeding disorder": "Bleeding disorder", "糖尿病 Diabetes": "Diabetes", "癌症 Cancer / 化療": "Cancer / chemotherapy", "紅旗 Red flag": "Red flag" };
+  function cueTerm(value) {
+    const raw = text(value).trim(), family = raw.endsWith("(可能是家人的)"), t = family ? raw.slice(0, -"(可能是家人的)".length) : raw;
+    const en = CUE_TERMS[t] || CUE_LABELS[t] || null;
+    return en && family ? en + " (may be a family member)" : en;
+  }
+  const CARD_LANG = (quote) => /[\u4e00-\u9fff]/.test(quote) ? " (card text in Chinese)" : "";
+  const CUE_RULES = [
+    [/^確認:(.+?)\(病歷寫的可能是「沒有」:「([\s\S]*)」\)$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)} (the record may say "no": "${b}")`],
+    [/^確認:(.+?\(可能是家人的\)):「([\s\S]*)」$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)}: "${b}"`],
+    [/^確認:(.+)$/, (a) => cueTerm(a) && `Confirm: ${cueTerm(a)}`],
+    [/^上次扎過 (.+?),病人有(.+?) —— 穴位卡:([\s\S]+)$/, (a, b, c) => cueTerm(b) && `Needled last time: ${a.replace(/、/g, ", ")}. On record: ${cueTerm(b)}. Point card: ${c.replace(/;/g, "; ")}${CARD_LANG(c)}`],
+    [/^(.+?):病人有(.+?),穴位卡寫「([\s\S]*)」$/, (a, b, c) => cueTerm(b) && `${a}: on record, ${cueTerm(b)}. Point card: 「${c}」${CARD_LANG(c)}`],
+    [/^用藥有出血風險:([\s\S]+)$/, (a) => `Medicine with bleeding risk: ${a}`],
+    [/^過敏 ([\s\S]+)$/, (a) => `Allergy: ${a}`],
+    [/^上次發生過:([\s\S]+)$/, (a) => `Happened last time: ${a}`],
+    [/^上次的不良反應現在如何:([\s\S]+)$/, (a) => `How is the reaction from last time: ${a}`],
+    [/^再量一次 ([\s\S]+)\(上次 ([^)]*)\)$/, (a, b) => `Measure again: ${a} (last ${b})`],
+    [/^上次就診是 (\d+) 天前:近況、用藥、旗標都要重新問$/, (a) => `Last visit was ${a} days ago. Ask again about current condition, medicines and flags`],
+    [/^兩張卡都標了([^:]+):(.+?) × (.+?) —— 不是交互作用的證據$/, (a, b, c) => `Both cards are flagged「${a}」: ${b} × ${c.replace(/、/g, ", ")}. This is not evidence of an interaction`],
+    [/^(\S+?):針刺注意「([\s\S]*)」$/, (a, b) => `${a}: needling caution「${b}」${CARD_LANG(b)}`],
+    [/^目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `No current medicines on record, so herbs could not be checked against them. Ask what medicines are taken and record them. Recent prescriptions touch: ${a}`],
+    [/^目前用藥只有文字、沒有整理成清單,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `Current medicines are recorded as text only, not as a list, so herbs could not be checked against them. Ask what medicines are taken and add them to the list. Recent prescriptions touch: ${a}`],
+    [/^病人有懷孕 \/ 備孕紀錄:處方要請 preceptor 確認$/, () => "Pregnancy or TTC on record. Ask the preceptor to confirm the prescription"],
+    [/^穴位卡 (.+?) 的注意事項 × 病人(.+)$/, (a, b) => cueTerm(b) && `Point card ${a.replace(/、/g, ", ")} cautions × ${cueTerm(b)} on record`],
+    [/^穴位卡 (.+?) 的注意事項\(深度\)$/, (a) => `Point card ${a} cautions (depth)`],
+    [/^(.+?)文字提到,沒有正式旗標$/, (a) => `Mentioned in ${cueTerm(a) || a}, no formal flag`],
+    [/^病歷「(.+)」$/, (a) => `Record: ${cueTerm(a) || a}`],
+    [/^(\S+) SOAP「(.+?)」$/, (a, b) => cueTerm(b) && `${a === "上次" ? "Last" : a} SOAP, ${cueTerm(b)}`],
+    [/^上次就診 (\S+)$/, (a) => `Last visit ${a}`],
+    [/^(\S+) × (\S+)$/, (a, b) => cueTerm(b) && `${a} × ${cueTerm(b)}`],
+    [/^(\d+) 個月沒來$/, (a) => `${a} months since last visit`],
+    [/^(.+)\?$/, (a) => cueTerm(a) && `${cueTerm(a)}?`],
+  ];
+  /** 規則句 → 英文;認不得回空字串。 */
+  function cueEn(value) {
+    const t = text(value).trim();
+    if (!/[\u4e00-\u9fff]/.test(t)) return "";
+    const direct = cueTerm(t);
+    if (direct) return direct;
+    for (const [re, make] of CUE_RULES) { const m = re.exec(t); const en = m && make(...m.slice(1)); if (en) return en; }
+    return "";
+  }
+  const cue = (value) => { const en = cueEn(value); return en ? `<span class="cb-not-en">${esc(value)}</span><span class="cb-only-en" lang="en">${esc(en)}</span>` : esc(value); };
   const pending = () => label("Translation pending", "翻譯待補");
   function bilingualText(value) {
     const { en, zh } = value;
@@ -335,6 +390,15 @@
     }).join("");
   }
 
+  function medicineRow(c) {
+    const states = { current: null, prn: ["As needed", "需要時用"], unknown: ["Status unknown", "狀態不明"], "": ["Status unknown", "狀態不明"] };
+    const listed = arr(c.agentExposures).filter((e) => e && states[e.status || ""] !== undefined).map((e) =>
+      `<li>${esc([e.nameText || e.agentId, e.doseText, e.frequencyText].filter(has).join(" · "))}${states[e.status || ""] ? ` <small>(${label(...states[e.status || ""])})</small>` : ""}</li>`).join("");
+    const raw = has(c.currentMeds) ? `<div class="cb-original">${esc(text(c.currentMeds))}</div>` : "";
+    return `<div class="cb-row" data-cb-medicines><dt>${label("Current medication", "目前用藥")}</dt><dd>${listed ? `<ul>${listed}</ul>` : ""}${raw}${
+      listed || raw ? "" : `<strong>${label("Not recorded. Ask today.", "沒有記錄,今天要問")}</strong>`}</dd></div>`;
+  }
+
   function render(v, options) {
     const o = options || {}, c = v.item, n = v.last || {}, s = v.summary, D = s.drafts, P = v.P;
     const metricRows = arr(n.outcomeMetrics).filter((m) => has(m.valueNumber)).map((m) => row(o.metricLabel ? o.metricLabel(m.metricId) : m.metricId,"",[m.valueNumber,m.unit].filter(has).join(" "))).join("");
@@ -373,7 +437,10 @@
         ${references ? `<div class="cb-references">${label("Linked study cards","關聯學習卡")}${references}</div>` : ""}</div>`;
     };
     const quick = s.quick;
-    const asks = (quick?.ask || D.ask).filter((a) => a.kind !== "preceptor" && !String(a.source || "").includes("下次計畫"));
+    // 規則只看用藥清單;只有文字時說「沒記錄」會跟旁邊印出來的用藥互相矛盾(C11 T5 修正,只換說法)。
+    const onlyText = has(c.currentMeds) && !arr(c.agentExposures).length;
+    const asks = (quick?.ask || D.ask).filter((a) => a.kind !== "preceptor" && !String(a.source || "").includes("下次計畫"))
+      .map((a) => a.kind === "ask_meds" && onlyText ? { ...a, text: a.text.replace(/^目前用藥沒記錄,/, "目前用藥只有文字、沒有整理成清單,") } : a);
     const isPriority = (a) => a.level === "high" || a.level === "flag" || a.kind === "ask_meds";
     // Keep the canonical quick review order. Add existing detailed safety rows only where
     // the quick projection does not already cover them, including family/negation sources.
@@ -394,7 +461,7 @@
     const objective = row("Objective findings", "客觀檢查原文",n.objective) + row("Tongue body", "舌質",n.tongueBody) +
       row("Tongue coating", "舌苔",n.tongueCoating) + row("Pulse", "脈象",n.pulse) + row("Vital signs", "生命徵象",n.vitals);
     const background = row("History of present illness","現病史",c.historyPresent) + row("Past medical history","既往史",c.pastHistory) +
-      row("Goals","就診目標",c.goals) + row("Medication text","目前用藥原文",c.currentMeds);
+      row("Goals","就診目標",c.goals) + (o.safetyFirst ? "" : row("Medication text","目前用藥原文",c.currentMeds));
     const originalVisits = [...v.history, ...v.unknownDate];
     const biomedical = row("Case diagnoses","病例西醫診斷",c.westernConditions) +
       row("Visit diagnosis","就診診斷",uniqueValues(n.westernConditionLinks, c.westernConditions));
@@ -415,6 +482,9 @@
     const chief = sameText(c.chiefComplaint, c.caseTitle) ? "" : row("Chief complaint", "主訴", c.chiefComplaint);
     const symptoms = sameText(n.subjective, c.chiefComplaint) ? "" : symptomRow(n.subjective);
     const progress = row("Outcome", "療效", n.outcomes) + metricRows;
+    // 診前卡:目前用藥放在速查(2026-12-24,C11 T5)。原本收在「詳情」裡,看診前要多點一次才看得到抗凝血藥。
+    // 只搬位置:用藥帳與原文都照印;沒記錄就說沒記錄,不寫成「沒有用藥」。
+    const medicines = !o.safetyFirst ? "" : medicineRow(c);
     const readingModes = `<div class="cb-reading-modes" role="group" aria-label="Reading depth 閱讀層級">
         <button type="button" class="ghost" data-cb-set="quick" aria-pressed="true">${label("Brief", "速查")}</button>
         <button type="button" class="ghost" data-cb-set="clinical" aria-pressed="false">${label("Details", "詳情")}</button>
@@ -428,7 +498,7 @@
         ? label("See the recorded assessment", "西醫診斷未結構化，見原記評估")
         : label("No recorded biomedical diagnosis", "未記載西醫診斷")}</p>` : "") + assessment);
     const reasoning = reasoningHtml(v, visitStamp, o.caseOverview);
-    const highlights = section("Clinical highlights", "病例重點", chief || symptoms ? `<dl>${chief}${symptoms}</dl>` : "", o.latestDateInHeader ? "" : dateMark(v.last));
+    const highlights = section("Clinical highlights", "病例重點", chief || symptoms || medicines ? `<dl>${chief}${symptoms}${medicines}</dl>` : "", o.latestDateInHeader ? "" : dateMark(v.last));
     return `<div class="clinical-brief${o.caseOverview ? " cb-case-overview" : ""}" data-cb-mode="${esc(o.mode || labelMode())}" data-cb-depth="quick">
       ${o.caseOverview || o.safetyFirst ? "" : readingModes}
       ${safety}
@@ -482,7 +552,7 @@
       return duplicate ? {...r,dupOf:r.caseId,caseId:""} : r;
     });
   }
-  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,isVisitDate,readingProjection,herbalReading,latestRecordedDate,reviewSchedule,resolveScheduleRows};
+  const api = {build,render,acupunctureHtml,fullSource,deeperLearning,label,labelMode,languageControl,isVisitDate,readingProjection,herbalReading,latestRecordedDate,reviewSchedule,resolveScheduleRows,cueEn};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AcuTingClinicalBriefUI = api;
 })(typeof window !== "undefined" ? window : globalThis);
