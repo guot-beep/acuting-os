@@ -55,6 +55,36 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-24 Codex｜P09 英文與雙語顯示
+
+- `codex/p09-global-integration-20261224` 產品 d9d53b93，主線 bb1f29dc。6e8527e9 與起點 17bb79b7 相撞 2 檔（日誌、knowledge 的紅旗來源），再取 cfcd6fdc 獨有變更時 knowledge 5 處、learning-queue-ui 3 處。保留主線來源、警告、noFlagBadge()、歸經轉義、臨床偏好與未載入狀態。無 data/、D1 或規則變更。未合併至 main，未部署。
+- Playwright Chromium 隔離本機檔案、阻擋外站與臨床服務。各列 PASS 指 1440 與 390 px × 英文與雙語的初始工作區可載入、無頁面溢出、英文未標來源中文 0。計可見含漢字文字節點、選項與控制屬性，含共用導覽，非唯一字串。基線取整合期間 main 1242b55f，修後數量均為已明示來源的原文。每次冷啟動有 2 筆攔截錯誤（字型、臨床連線），其餘 console error 與 pageerror 0。
+- 缺英是 --rendered 的 missing 欄位，與畫面節點不同單位。— 表示無獨立雙語欄位盤點，跨卡頁按原卡計。資料交給 Antigravity 判讀，混合文字和長度差不等同缺譯。未逐句認證醫學等義。
+
+| 工作區 | 狀態 | 前 桌/手 | 修後中文 | 減少 桌/手 | 缺英 | Antigravity 核對 | Console 桌/手 |
+|---|---|---:|---:|---:|---:|---|---:|
+| Home | PASS | 13/14 | 0 | 13/14 | — | — | 2/2 |
+| Quality | PASS | 26/27 | 0 | 26/27 | — | — | 0/0 |
+| Acupuncture Points | PASS | 184/185 | 175 | 9/10 | 0 | 混寫 175，董氏陣列差 360 | 0/0 |
+| Channels | PASS | 41/42 | 32 | 9/10 | — | 經脈原文 | 0/0 |
+| Formulas | PASS | 463/464 | 48 | 415/416 | 0 | 加減缺中 3，混寫 4，長度 1 | 0/0 |
+| Herbs | PASS | 1102/1103 | 6 | 1096/1097 | 1 | 禁忌，藥用部位缺中 174，混寫 7，長度 18 | 0/0 |
+| Pharmacology | PASS | 42/43 | 33 | 9/10 | 33 | gap_note，警告缺中 1 | 0/0 |
+| Symptoms / Knowledge Explorer | PASS | 9/10 | 0 | 9/10 | 0 | 症狀混寫 9 | 0/0 |
+| Comparison | PASS | 12/13 | 2 | 10/11 | — | 比較原文 | 0/0 |
+| Conditions / Patterns / TDIS | PASS | 1865/1866 | 720 | 1145/1146 | 192 | 取穴證據 133，轉介 31，疾病注意 26，感覺缺損 2，混寫 45 | 0/0 |
+| Sources | PASS | 29/30 | 20 | 9/10 | — | 保留原書名 | 0/0 |
+| Cases / Clinical Brief | PASS | 9/10 | 0 | 9/10 | — | 僅虛構資料 | 0/0 |
+| Pre-shift | PASS | 11/12 | 0 | 11/12 | — | — | 0/0 |
+| Learning Hub / Physical Examination | PASS | 9/10 | 0 | 9/10 | 0 | 50 張檢查所查欄位 | 0/0 |
+| Learning Queue | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Outreach | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Monthly Journal | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Herb Inventory | PASS | 12/13 | 0 | 12/13 | — | — | 0/0 |
+| Patients | PASS | 10/11 | 0 | 10/11 | — | 僅虛構資料 | 0/0 |
+
+- 復核用 `scripts/validate-language-render.js`（76 格與 33 項），`node scripts/report-render-translation-gaps.js --rendered --reasons`（逐 id/欄/語言）。原 main 腳本 608（英 361、中 247），擴欄直接對照 881，按顯示取值含取穴證據 1,023（缺英 226、缺中 178、混寫 240、長度差 379）。三種口徑不相減。症狀樹 154 → 26 → Headache → 證型 → 方劑，兩層返回與診前回程偏移 0 px。另驗臨床服務離線、空清單、虛構病例與展開摘要。實機、真實服務及全庫逐句審譯不在測試內。
+
 ## 2026-12-23 Codex｜C5 整線
 
 - `codex/c5-ui-verification` 承接 C0–C4 與 learning-hub 1f61ca03，基準 cc267d8e，產品 197ee7e6。只審整合差異。舊入口說明由本段取代。學習中心直接預覽 `#ws/study`，正式導覽保留 `#ws/learn`，病症單卡 `?preview=condition#ws/condition`。未合入 main 或部署。
