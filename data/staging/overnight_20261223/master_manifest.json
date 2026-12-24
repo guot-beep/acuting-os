@@ -1,7 +1,7 @@
 {
   "package_id": "overnight_consolidation_20261223",
   "branch": "antigravity/overnight-consolidation-20261223",
-  "base_main_sha": "53bd0a20",
+  "base_main_sha": "8da872e0",
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "dispatch_ref": "docs/ANTIGRAVITY_HANDOFF.md (88cc765b C9 registration: 夜間整理 Track A–F)",
@@ -26,5 +26,20 @@
   "omitted_by_design": {
     "track_d": "Already resolved by Claude C9 (sym.myalgia in r4_cards); not repeated.",
     "track_e": "Delivered in data/staging/package22/ on antigravity/p22-swcs-clinical-integration-20261223 per ANTIGRAVITY_HANDOFF.md."
+  },
+  "updated_at": "2026-12-24",
+  "round11_and_track_c_d_updates_20261224": {
+    "files": [
+      "track_a_acupoint_safety_matrix_119.json (fixed 7 Point Book pages/excerpts: LU5/6/8/9/10, SP6, ST26; withdrew corrupted multi-column PDF lecture excerpt column across all 119 rows)",
+      "track_c_moxibustion_strict_41.json (updated all 17 Point Book classically/traditionally-not-recommended moxa entries; flagged do_not_overwrite_canonical=true against online 03e1d73b; 54 P21 moxa items NOT resubmitted)",
+      "track_f_review_readiness_taxonomy.json (marked superseded for SOL routing; authoritative queue is docs/research_packs/sol_batches_20261224/)",
+      "track_c_cee_readiness_handoff_matrix.json (NEW: Track C2 Acupuncture Big Picture gap audit, Track C3 50-exam SWCS 1-3 regional chains & 10 held P22 audit, Track C4 Claude C11 handoff matrix separating schoolExamScope vs boardTags)"
+    ],
+    "track_d_p21_points_returned_reconciliation": {
+      "ST28": "Already covered by Claude staging patch data/staging/pregnancy_en_20261223/course_10.patch.json — do NOT resubmit",
+      "ST26_ST27_ST29": "Routed to SOL Pack N5 (docs/research_packs/sol_batches_20261224/N5.md) — do NOT resubmit without textbook page",
+      "CV14_GV1": "Routed to SOL Packs N1-N4 (withheld direction conflicts; do NOT print source comparisons on card)",
+      "SP17_SP18_SI14": "Already adopted by Claude in data/staging/queue_lift_20261223/p21_thoracic_points_en.patch.json — do NOT redo"
+    }
   }
 }

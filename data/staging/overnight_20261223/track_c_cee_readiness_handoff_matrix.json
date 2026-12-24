@@ -1,0 +1,1297 @@
+{
+  "contract": "acuting-cee-readiness-handoff-v1",
+  "generated_at": "2026-12-24",
+  "base_main_sha": "8da872e0",
+  "mode": "READ_ONLY_AUDIT_AND_C11_HANDOFF",
+  "production_authorization": "NOT_GRANTED",
+  "governance_guardrails": {
+    "schoolExamScope_vs_boardTags_separation": "CRITICAL: data/exams/school_exam_scope.json has official_blueprint=false — it is a Bastyr curriculum study classification, NEVER the official school CEE syllabus. data/exams/board_tags.json maps NCBAHM 2026 national board outlines. Claude C11 UI must keep these two badges strictly separated.",
+    "no_fabricated_ids_or_50_of_50_links": "Do NOT fabricate missing condition IDs or inaccurate supports_condition_ids to force 50/50 exam connectivity.",
+    "no_resubmission_of_p22_10_held_exams": "P22 10 new exams remain held per Round 10 (D38 §10 50-item SWCS2 Lab scope cap) awaiting Ting scope ruling."
+  },
+  "c2_acupuncture_big_picture_audit": {
+    "canonical_totals": {
+      "points_361": 361,
+      "extra_points": 72,
+      "channels_and_charts_entries": 20
+    },
+    "topics": [
+      {
+        "topic": "Twelve Primary Channels (十二正經)",
+        "schoolExamScope_id": "cee.channels_primary",
+        "boardTags_nodes": [
+          "ACPL III.B.3.a"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "12 channels (LU..LR) + 309 primary channel points in 361.json",
+        "source": "data/channels/channels_and_charts.json; data/acupoints/361.json",
+        "missing_gaps": "None for channel list; some depth/caution conflicts pending SOL Packs N1-N6"
+      },
+      {
+        "topic": "Eight Extraordinary Vessels (奇經八脈)",
+        "schoolExamScope_id": "cee.channels_extra",
+        "boardTags_nodes": [
+          "ACPL III.B.3.a"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "8 vessels (Du, Ren, Chong, Dai, Yangqiao, Yinqiao, Yangwei, Yinwei) + 52 Du/Ren points",
+        "source": "data/channels/channels_and_charts.json; data/acupoints/361.json",
+        "missing_gaps": "CV14/GV1 needling direction conflicts withheld pending SOL Packs N1-N4"
+      },
+      {
+        "topic": "Five Shu Points (五輸穴)",
+        "schoolExamScope_id": "cee.five_shu",
+        "boardTags_nodes": [
+          "ACPL III.B.4.a",
+          "ACPL III.B.4.j"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "60 points (60/60 complete)",
+        "source": "data/config/point_category_members.json#five_shu",
+        "missing_gaps": "None in membership"
+      },
+      {
+        "topic": "Yuan-Source & Luo-Connecting (原穴、絡穴)",
+        "schoolExamScope_id": "cee.yuan_luo",
+        "boardTags_nodes": [
+          "ACPL III.B.4.h"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "yuan=12 (12), luo=15 (15)",
+        "source": "data/config/point_category_members.json#membership",
+        "missing_gaps": "None in membership"
+      },
+      {
+        "topic": "Xi-Cleft Points (郄穴)",
+        "schoolExamScope_id": "cee.xi_cleft",
+        "boardTags_nodes": [
+          "ACPL III.B.4.k"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "xi=16 (16)",
+        "source": "data/config/point_category_members.json#membership",
+        "missing_gaps": "None in membership"
+      },
+      {
+        "topic": "Front-Mu & Back-Shu Points (募穴、背俞穴)",
+        "schoolExamScope_id": "cee.mu_shu",
+        "boardTags_nodes": [
+          "ACPL III.B.4.f",
+          "ACPL III.B.4.g"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "front_mu=12 (12), back_shu=12 (12)",
+        "source": "data/config/point_category_members.json#membership",
+        "missing_gaps": "Thoracic Back-Shu EN/ZH depth discrepancies pending SOL adjudication"
+      },
+      {
+        "topic": "Eight Influential & Eight Confluent (八會穴、八脈交會穴)",
+        "schoolExamScope_id": "cee.influential + cee.confluent",
+        "boardTags_nodes": [
+          "ACPL III.B.4.c",
+          "ACPL III.B.4.d"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "influential=8 (zang/fu/qi/xue/jin/mai/gu/sui), confluent=8 (8)",
+        "source": "data/config/point_category_members.json#membership",
+        "missing_gaps": "None in membership"
+      },
+      {
+        "topic": "Lower He-Sea Points (下合穴)",
+        "schoolExamScope_id": "cee.lower_he",
+        "boardTags_nodes": [
+          "ACPL III.B.4.a"
+        ],
+        "structured_status": "AVAILABLE",
+        "canonical_count": "lower_he=6 (6)",
+        "source": "data/config/point_category_members.json#membership",
+        "missing_gaps": "None in membership"
+      },
+      {
+        "topic": "Four Command & Four Seas Points (四總穴、四海穴)",
+        "schoolExamScope_id": "cee.command (members=null)",
+        "boardTags_nodes": [
+          "ACPL III.B.1"
+        ],
+        "structured_status": "GAP_READ_ONLY",
+        "canonical_count": "0 structured memberships in point_category_members.json",
+        "source": "curriculum/acupoints/Competency+checklist+-+Acupuncture.md; Wk 8 entry exit 4 seas.md",
+        "missing_gaps": "point_category_members.json lacks command_points, four_seas, and window_of_sky keys (read-only gap; do not add without dispatch)"
+      },
+      {
+        "topic": "Entry & Exit Points (起止／交接穴) & Crossing Points (交會穴)",
+        "schoolExamScope_id": "cee.crossing (members=null); Entry/Exit unmapped",
+        "boardTags_nodes": [
+          "ACPL III.B.3.a"
+        ],
+        "structured_status": "GAP_READ_ONLY",
+        "canonical_count": "0 structured memberships",
+        "source": "curriculum/acupoints/Wk 8 entry exit 4 seas.md; AP Point Book (1).md",
+        "missing_gaps": "Prose-only in curriculum; no structured entry_exit or crossing_points table in canonical JSON (read-only gap)"
+      },
+      {
+        "topic": "CNT & Needling Safety (潔針技術與針灸安全)",
+        "schoolExamScope_id": "cee.cnt_safety (members=null) + cee.location_needling",
+        "boardTags_nodes": [
+          "ACPL II",
+          "ACPL IV.A"
+        ],
+        "structured_status": "PARTIAL_SAFETY_PENDING_SOL",
+        "canonical_count": "361 points + 72 extra points (plus P20 ex.ue18 staged); CNT manual structured cards=0",
+        "source": "data/audits/point_depth_dossier.json; docs/research_packs/sol_batches_20261224/N1-N6.md; curriculum/acupoints/Techniques 1 & 2 Notes.md",
+        "missing_gaps": "CCAOM CNT Manual original book text SOURCE_PENDING; 25 thoracic depth discrepancies & ST26-29/CV14/GV1 awaiting SOL N1-N6"
+      }
+    ]
+  },
+  "c3_swcs_physical_exam_audit": {
+    "canonical_total": 50,
+    "mapped_to_conditions_count": 38,
+    "unmapped_count": 12,
+    "priority_regions_summary": {
+      "shoulder": 6,
+      "cervical": 2,
+      "lumbar": 4,
+      "knee": 9,
+      "neurologic_and_cranial_nerves": 12
+    },
+    "all_regions_breakdown": {
+      "neurologic": {
+        "count": 6,
+        "mapped": 4,
+        "exam_ids": [
+          "exam.kernig_sign",
+          "exam.brudzinski_sign",
+          "exam.babinski_sign",
+          "exam.deep_tendon_reflexes",
+          "exam.gait_assessment",
+          "exam.romberg_test"
+        ],
+        "exams": [
+          {
+            "id": "exam.kernig_sign",
+            "name_en": "Kernig sign",
+            "name_zh": "Kernig 徵",
+            "curriculum_refs": [
+              "swcs2_lab#11"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": false,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.brudzinski_sign",
+            "name_en": "Brudzinski sign",
+            "name_zh": "Brudzinski 徵",
+            "curriculum_refs": [
+              "swcs2_lab#12"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": false,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.babinski_sign",
+            "name_en": "Babinski sign (plantar response)",
+            "name_zh": "Babinski 徵(足底反應)",
+            "curriculum_refs": [
+              "swcs2_lab#10"
+            ],
+            "supports_condition_ids": [
+              "cond.acute_ischemic_stroke"
+            ],
+            "linked_symptom_ids_count": 5,
+            "linked_condition_red_flags_count": 5,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.deep_tendon_reflexes",
+            "name_en": "Deep Tendon Reflexes (DTRs)",
+            "name_zh": "深層肌腱反射（DTRs）",
+            "curriculum_refs": [
+              "swcs2_lab#7"
+            ],
+            "supports_condition_ids": [
+              "cond.lumbar_disc_herniation",
+              "cond.cervical_spondylosis",
+              "cond.guillain_barre_syndrome",
+              "cond.peripheral_neuropathy",
+              "cond.multiple_sclerosis",
+              "cond.cauda_equina_syndrome"
+            ],
+            "linked_symptom_ids_count": 9,
+            "linked_condition_red_flags_count": 24,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.gait_assessment",
+            "name_en": "Gait Assessment",
+            "name_zh": "步態評估（Gait Assessment）",
+            "curriculum_refs": [
+              "swcs2_lab#8"
+            ],
+            "supports_condition_ids": [
+              "cond.parkinsons",
+              "cond.peripheral_neuropathy",
+              "cond.lumbar_spinal_stenosis",
+              "cond.hip_osteoarthritis",
+              "cond.acute_ischemic_stroke"
+            ],
+            "linked_symptom_ids_count": 9,
+            "linked_condition_red_flags_count": 20,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.romberg_test",
+            "name_en": "Romberg Test",
+            "name_zh": "Romberg 試驗（閉目難立徵）",
+            "curriculum_refs": [
+              "swcs2_lab#9"
+            ],
+            "supports_condition_ids": [
+              "cond.peripheral_neuropathy",
+              "cond.diabetic_neuropathy",
+              "cond.multiple_sclerosis"
+            ],
+            "linked_symptom_ids_count": 6,
+            "linked_condition_red_flags_count": 9,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "lumbar": {
+        "count": 4,
+        "mapped": 4,
+        "exam_ids": [
+          "exam.straight_leg_raise",
+          "exam.slump_test",
+          "exam.bonnet_test",
+          "exam.minors_sign"
+        ],
+        "exams": [
+          {
+            "id": "exam.straight_leg_raise",
+            "name_en": "Straight leg raise (SLR)",
+            "name_zh": "直腿抬高試驗(SLR)",
+            "curriculum_refs": [
+              "swcs2_lab#29"
+            ],
+            "supports_condition_ids": [
+              "cond.lumbar_disc_herniation",
+              "cond.radiculopathy",
+              "cond.sciatica"
+            ],
+            "linked_symptom_ids_count": 3,
+            "linked_condition_red_flags_count": 9,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.slump_test",
+            "name_en": "Slump Test",
+            "name_zh": "坐姿駝背神經張力試驗（Slump Test）",
+            "curriculum_refs": [
+              "swcs2_lab#28"
+            ],
+            "supports_condition_ids": [
+              "cond.lumbar_disc_herniation",
+              "cond.sciatica"
+            ],
+            "linked_symptom_ids_count": 3,
+            "linked_condition_red_flags_count": 6,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.bonnet_test",
+            "name_en": "Bonnet’s Test",
+            "name_zh": "Bonnet 試驗（梨狀肌／坐骨神經內收內旋抬腿試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#30"
+            ],
+            "supports_condition_ids": [
+              "cond.piriformis_syndrome",
+              "cond.sciatica"
+            ],
+            "linked_symptom_ids_count": 2,
+            "linked_condition_red_flags_count": 6,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.minors_sign",
+            "name_en": "Minor’s Sign",
+            "name_zh": "Minor 徵（起立支撐代償徵）",
+            "curriculum_refs": [
+              "swcs2_lab#31"
+            ],
+            "supports_condition_ids": [
+              "cond.sciatica",
+              "cond.lumbar_disc_herniation"
+            ],
+            "linked_symptom_ids_count": 3,
+            "linked_condition_red_flags_count": 6,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "lower_leg": {
+        "count": 1,
+        "mapped": 1,
+        "exam_ids": [
+          "exam.homan_sign"
+        ],
+        "exams": [
+          {
+            "id": "exam.homan_sign",
+            "name_en": "Homan sign",
+            "name_zh": "Homan 徵",
+            "curriculum_refs": [
+              "swcs2_lab#50"
+            ],
+            "supports_condition_ids": [
+              "cond.deep_vein_thrombosis"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 5,
+            "has_limitations": true,
+            "has_cautions": false,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "ankle_foot": {
+        "count": 4,
+        "mapped": 2,
+        "exam_ids": [
+          "exam.thompson_test",
+          "exam.anterior_drawer_ankle",
+          "exam.posterior_drawer_ankle",
+          "exam.morton_test"
+        ],
+        "exams": [
+          {
+            "id": "exam.thompson_test",
+            "name_en": "Thompson test (calf squeeze)",
+            "name_zh": "Thompson 試驗(小腿擠壓)",
+            "curriculum_refs": [
+              "swcs2_lab#49"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": false,
+            "has_cautions": false,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.anterior_drawer_ankle",
+            "name_en": "Anterior drawer test (ankle)",
+            "name_zh": "前抽屜試驗(踝)",
+            "curriculum_refs": [
+              "swcs2_lab#46"
+            ],
+            "supports_condition_ids": [
+              "cond.ankle_sprain"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": false,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.posterior_drawer_ankle",
+            "name_en": "Ankle Posterior Drawer Test",
+            "name_zh": "踝關節後抽屜試驗（Ankle Posterior Drawer Test）",
+            "curriculum_refs": [
+              "swcs2_lab#47"
+            ],
+            "supports_condition_ids": [
+              "cond.ankle_sprain"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.morton_test",
+            "name_en": "Morton’s Test (Metatarsal Squeeze / Mulder’s Maneuver)",
+            "name_zh": "Morton 試驗（前足擠壓試驗／Mulder 彈響測試）",
+            "curriculum_refs": [
+              "swcs2_lab#48"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "knee": {
+        "count": 9,
+        "mapped": 4,
+        "exam_ids": [
+          "exam.mcmurray",
+          "exam.anterior_drawer_knee",
+          "exam.valgus_stress_knee",
+          "exam.varus_stress_knee",
+          "exam.posterior_drawer_knee",
+          "exam.patellar_grind",
+          "exam.apley_compression",
+          "exam.apley_distraction",
+          "exam.knee_ml_stability"
+        ],
+        "exams": [
+          {
+            "id": "exam.mcmurray",
+            "name_en": "McMurray test",
+            "name_zh": "McMurray 試驗",
+            "curriculum_refs": [
+              "swcs2_lab#42"
+            ],
+            "supports_condition_ids": [
+              "cond.meniscus_injury"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": false,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.anterior_drawer_knee",
+            "name_en": "Anterior drawer test (knee)",
+            "name_zh": "前抽屜試驗(膝)",
+            "curriculum_refs": [
+              "swcs2_lab#39"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": false,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.valgus_stress_knee",
+            "name_en": "Valgus Stress Test (Medial Collateral Ligament)",
+            "name_zh": "膝外翻壓力試驗（內側副韌帶 MCL 試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#37"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.varus_stress_knee",
+            "name_en": "Varus Stress Test (Lateral Collateral Ligament)",
+            "name_zh": "膝內翻壓力試驗（外側副韌帶 LCL 試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#38"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.posterior_drawer_knee",
+            "name_en": "Posterior Drawer Test (PCL)",
+            "name_zh": "膝後抽屜試驗（後十字韌帶 PCL 試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#40"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.patellar_grind",
+            "name_en": "Patellar Grind Test (Clarke’s Sign)",
+            "name_zh": "髕骨研磨試驗（Clarke 徵）",
+            "curriculum_refs": [
+              "swcs2_lab#41"
+            ],
+            "supports_condition_ids": [
+              "cond.patellofemoral_pain"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.apley_compression",
+            "name_en": "Apley’s Compression Test (Apley Grind Test)",
+            "name_zh": "Apley 壓迫研磨試驗（半月板試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#43"
+            ],
+            "supports_condition_ids": [
+              "cond.meniscus_injury"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.apley_distraction",
+            "name_en": "Apley’s Distraction Test",
+            "name_zh": "Apley 牽引試驗（膝副韌帶／關節囊鑑別試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#44"
+            ],
+            "supports_condition_ids": [
+              "cond.meniscus_injury"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.knee_ml_stability",
+            "name_en": "Medial and Lateral Stability Tests (General Knee Stability)",
+            "name_zh": "膝關節內外側穩定度綜合檢查",
+            "curriculum_refs": [
+              "swcs2_lab#45"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "cranial_nerves": {
+        "count": 6,
+        "mapped": 6,
+        "exam_ids": [
+          "exam.cn2_optic",
+          "exam.cn3_oculomotor",
+          "exam.cn5_trigeminal",
+          "exam.cn7_facial",
+          "exam.cn8_vestibulocochlear",
+          "exam.weber_rinne"
+        ],
+        "exams": [
+          {
+            "id": "exam.cn2_optic",
+            "name_en": "CN II – Optic Nerve Examination",
+            "name_zh": "第二對腦神經（視神經）檢查",
+            "curriculum_refs": [
+              "swcs2_lab#1"
+            ],
+            "supports_condition_ids": [
+              "cond.acute_ischemic_stroke"
+            ],
+            "linked_symptom_ids_count": 5,
+            "linked_condition_red_flags_count": 5,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.cn3_oculomotor",
+            "name_en": "CN III – Oculomotor Nerve Examination",
+            "name_zh": "第三對腦神經（動眼神經）檢查",
+            "curriculum_refs": [
+              "swcs2_lab#2"
+            ],
+            "supports_condition_ids": [
+              "cond.myasthenia_gravis",
+              "cond.acute_ischemic_stroke"
+            ],
+            "linked_symptom_ids_count": 5,
+            "linked_condition_red_flags_count": 10,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.cn5_trigeminal",
+            "name_en": "CN V – Trigeminal Nerve Examination",
+            "name_zh": "第五對腦神經（三叉神經）檢查",
+            "curriculum_refs": [
+              "swcs2_lab#3"
+            ],
+            "supports_condition_ids": [
+              "cond.trigeminal_neuralgia",
+              "cond.acute_ischemic_stroke"
+            ],
+            "linked_symptom_ids_count": 5,
+            "linked_condition_red_flags_count": 6,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.cn7_facial",
+            "name_en": "CN VII – Facial Nerve Examination",
+            "name_zh": "第七對腦神經（顏面神經）檢查",
+            "curriculum_refs": [
+              "swcs2_lab#4"
+            ],
+            "supports_condition_ids": [
+              "cond.bells_palsy",
+              "cond.acute_ischemic_stroke"
+            ],
+            "linked_symptom_ids_count": 5,
+            "linked_condition_red_flags_count": 10,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.cn8_vestibulocochlear",
+            "name_en": "CN VIII – Vestibulocochlear Nerve Examination",
+            "name_zh": "第八對腦神經（前庭耳蝸神經）檢查",
+            "curriculum_refs": [
+              "swcs2_lab#5"
+            ],
+            "supports_condition_ids": [
+              "cond.bppv",
+              "cond.vestibular_neuritis",
+              "cond.menieres",
+              "cond.tinnitus"
+            ],
+            "linked_symptom_ids_count": 5,
+            "linked_condition_red_flags_count": 13,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.weber_rinne",
+            "name_en": "Hearing Tests – Weber and Rinne",
+            "name_zh": "聽力音叉檢查（Weber 與 Rinne 試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#6"
+            ],
+            "supports_condition_ids": [
+              "cond.menieres",
+              "cond.tinnitus"
+            ],
+            "linked_symptom_ids_count": 3,
+            "linked_condition_red_flags_count": 7,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "cervical": {
+        "count": 2,
+        "mapped": 2,
+        "exam_ids": [
+          "exam.cervical_compression",
+          "exam.cervical_distraction"
+        ],
+        "exams": [
+          {
+            "id": "exam.cervical_compression",
+            "name_en": "Cervical Compression Test (Spurling’s Test)",
+            "name_zh": "頸椎壓迫試驗（Spurling 試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#13"
+            ],
+            "supports_condition_ids": [
+              "cond.cervical_spondylosis",
+              "cond.neck_pain_stiff"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 6,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.cervical_distraction",
+            "name_en": "Cervical Distraction Test",
+            "name_zh": "頸椎牽引試驗（Cervical Distraction Test）",
+            "curriculum_refs": [
+              "swcs2_lab#14"
+            ],
+            "supports_condition_ids": [
+              "cond.cervical_spondylosis"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "thoracic_outlet": {
+        "count": 2,
+        "mapped": 0,
+        "exam_ids": [
+          "exam.adson_test",
+          "exam.wright_test"
+        ],
+        "exams": [
+          {
+            "id": "exam.adson_test",
+            "name_en": "Adson’s Test",
+            "name_zh": "Adson 試驗（斜角肌間隙胸廓出口試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#15"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.wright_test",
+            "name_en": "Wright’s Test (Hyperabduction Test)",
+            "name_zh": "Wright 試驗（過度外展胸廓出口試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#16"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "shoulder": {
+        "count": 6,
+        "mapped": 6,
+        "exam_ids": [
+          "exam.apley_scratch",
+          "exam.painful_arc",
+          "exam.drop_arm",
+          "exam.obrien_test",
+          "exam.speed_test",
+          "exam.yergason_test"
+        ],
+        "exams": [
+          {
+            "id": "exam.apley_scratch",
+            "name_en": "Apley’s Scratch Test",
+            "name_zh": "Apley 摸背試驗（肩關節複合活動度測試）",
+            "curriculum_refs": [
+              "swcs2_lab#17"
+            ],
+            "supports_condition_ids": [
+              "cond.frozen_shoulder",
+              "cond.rotator_cuff"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 6,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.painful_arc",
+            "name_en": "Painful Arc Test",
+            "name_zh": "疼痛弧試驗（Painful Arc Test）",
+            "curriculum_refs": [
+              "swcs2_lab#18"
+            ],
+            "supports_condition_ids": [
+              "cond.rotator_cuff"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.drop_arm",
+            "name_en": "Drop Arm Test",
+            "name_zh": "落臂試驗（Drop Arm Test）",
+            "curriculum_refs": [
+              "swcs2_lab#19"
+            ],
+            "supports_condition_ids": [
+              "cond.rotator_cuff"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.obrien_test",
+            "name_en": "O’Brien’s Test (Active Compression Test)",
+            "name_zh": "O’Brien 試驗（主動壓迫試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#20"
+            ],
+            "supports_condition_ids": [
+              "cond.shoulder_labral_tear"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 4,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.speed_test",
+            "name_en": "Speed’s Test",
+            "name_zh": "Speed 試驗（肱二頭肌長頭肌腱試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#21"
+            ],
+            "supports_condition_ids": [
+              "cond.shoulder_labral_tear",
+              "cond.rotator_cuff"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 7,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.yergason_test",
+            "name_en": "Yergason’s Test",
+            "name_zh": "Yergason 試驗（二頭肌長頭穩定度與 SLAP 試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#22"
+            ],
+            "supports_condition_ids": [
+              "cond.shoulder_labral_tear"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 4,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "elbow": {
+        "count": 3,
+        "mapped": 3,
+        "exam_ids": [
+          "exam.cozen_test",
+          "exam.mills_test",
+          "exam.tinel_elbow"
+        ],
+        "exams": [
+          {
+            "id": "exam.cozen_test",
+            "name_en": "Cozen’s Test",
+            "name_zh": "Cozen 試驗（網球肘抗阻伸腕試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#23"
+            ],
+            "supports_condition_ids": [
+              "cond.lateral_epicondylitis"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.mills_test",
+            "name_en": "Mill’s Test",
+            "name_zh": "Mill 試驗（網球肘被動伸展試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#24"
+            ],
+            "supports_condition_ids": [
+              "cond.lateral_epicondylitis"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.tinel_elbow",
+            "name_en": "Tinel’s Sign (Elbow / Cubital Tunnel)",
+            "name_zh": "肘部 Tinel 徵（肘隧道尺神經叩擊徵）",
+            "curriculum_refs": [
+              "swcs2_lab#25"
+            ],
+            "supports_condition_ids": [
+              "cond.peripheral_neuropathy"
+            ],
+            "linked_symptom_ids_count": 4,
+            "linked_condition_red_flags_count": 4,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "wrist_hand": {
+        "count": 2,
+        "mapped": 2,
+        "exam_ids": [
+          "exam.reverse_phalen",
+          "exam.finkelstein_test"
+        ],
+        "exams": [
+          {
+            "id": "exam.reverse_phalen",
+            "name_en": "Reverse Phalen’s Test (Prayer Test)",
+            "name_zh": "反向 Phalen 試驗（合掌祈禱試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#26"
+            ],
+            "supports_condition_ids": [
+              "cond.carpal_tunnel"
+            ],
+            "linked_symptom_ids_count": 3,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.finkelstein_test",
+            "name_en": "Finkelstein’s Test",
+            "name_zh": "Finkelstein 試驗（媽媽手／第一背側伸肌室試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#27"
+            ],
+            "supports_condition_ids": [
+              "cond.de_quervain"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      },
+      "hip_sacroiliac": {
+        "count": 5,
+        "mapped": 4,
+        "exam_ids": [
+          "exam.faber_patrick",
+          "exam.scour_test",
+          "exam.yeoman_test",
+          "exam.ober_test",
+          "exam.piriformis_test"
+        ],
+        "exams": [
+          {
+            "id": "exam.faber_patrick",
+            "name_en": "FABER (Patrick’s) Test",
+            "name_zh": "FABER 試驗（Patrick 氏「4」字試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#32"
+            ],
+            "supports_condition_ids": [
+              "cond.hip_osteoarthritis"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.scour_test",
+            "name_en": "Scour Test (Hip Quadrant Test)",
+            "name_zh": "髖關節研磨試驗（Scour 試驗／象限試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#33"
+            ],
+            "supports_condition_ids": [
+              "cond.hip_osteoarthritis"
+            ],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 3,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.yeoman_test",
+            "name_en": "Yeoman’s Test",
+            "name_zh": "Yeoman 試驗（俯臥伸髖薦髂關節誘發試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#34"
+            ],
+            "supports_condition_ids": [
+              "cond.chronic_low_back_pain"
+            ],
+            "linked_symptom_ids_count": 1,
+            "linked_condition_red_flags_count": 4,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.ober_test",
+            "name_en": "Ober’s Test",
+            "name_zh": "Ober 試驗（髂脛束／闊筋膜張肌緊繃測試）",
+            "curriculum_refs": [
+              "swcs2_lab#35"
+            ],
+            "supports_condition_ids": [],
+            "linked_symptom_ids_count": 0,
+            "linked_condition_red_flags_count": 0,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          },
+          {
+            "id": "exam.piriformis_test",
+            "name_en": "Piriformis Test (FAIR Test)",
+            "name_zh": "梨狀肌試驗（FAIR 屈曲內收內旋試驗）",
+            "curriculum_refs": [
+              "swcs2_lab#36"
+            ],
+            "supports_condition_ids": [
+              "cond.piriformis_syndrome",
+              "cond.sciatica"
+            ],
+            "linked_symptom_ids_count": 2,
+            "linked_condition_red_flags_count": 6,
+            "has_limitations": true,
+            "has_cautions": true,
+            "review_status": "draft"
+          }
+        ]
+      }
+    },
+    "unmapped_canonical_exams": [
+      {
+        "id": "exam.kernig_sign",
+        "region": "neurologic",
+        "name_en": "Kernig sign",
+        "name_zh": "Kernig 徵"
+      },
+      {
+        "id": "exam.brudzinski_sign",
+        "region": "neurologic",
+        "name_en": "Brudzinski sign",
+        "name_zh": "Brudzinski 徵"
+      },
+      {
+        "id": "exam.thompson_test",
+        "region": "ankle_foot",
+        "name_en": "Thompson test (calf squeeze)",
+        "name_zh": "Thompson 試驗(小腿擠壓)"
+      },
+      {
+        "id": "exam.anterior_drawer_knee",
+        "region": "knee",
+        "name_en": "Anterior drawer test (knee)",
+        "name_zh": "前抽屜試驗(膝)"
+      },
+      {
+        "id": "exam.adson_test",
+        "region": "thoracic_outlet",
+        "name_en": "Adson’s Test",
+        "name_zh": "Adson 試驗（斜角肌間隙胸廓出口試驗）"
+      },
+      {
+        "id": "exam.wright_test",
+        "region": "thoracic_outlet",
+        "name_en": "Wright’s Test (Hyperabduction Test)",
+        "name_zh": "Wright 試驗（過度外展胸廓出口試驗）"
+      },
+      {
+        "id": "exam.ober_test",
+        "region": "hip_sacroiliac",
+        "name_en": "Ober’s Test",
+        "name_zh": "Ober 試驗（髂脛束／闊筋膜張肌緊繃測試）"
+      },
+      {
+        "id": "exam.valgus_stress_knee",
+        "region": "knee",
+        "name_en": "Valgus Stress Test (Medial Collateral Ligament)",
+        "name_zh": "膝外翻壓力試驗（內側副韌帶 MCL 試驗）"
+      },
+      {
+        "id": "exam.varus_stress_knee",
+        "region": "knee",
+        "name_en": "Varus Stress Test (Lateral Collateral Ligament)",
+        "name_zh": "膝內翻壓力試驗（外側副韌帶 LCL 試驗）"
+      },
+      {
+        "id": "exam.posterior_drawer_knee",
+        "region": "knee",
+        "name_en": "Posterior Drawer Test (PCL)",
+        "name_zh": "膝後抽屜試驗（後十字韌帶 PCL 試驗）"
+      },
+      {
+        "id": "exam.knee_ml_stability",
+        "region": "knee",
+        "name_en": "Medial and Lateral Stability Tests (General Knee Stability)",
+        "name_zh": "膝關節內外側穩定度綜合檢查"
+      },
+      {
+        "id": "exam.morton_test",
+        "region": "ankle_foot",
+        "name_en": "Morton’s Test (Metatarsal Squeeze / Mulder’s Maneuver)",
+        "name_zh": "Morton 試驗（前足擠壓試驗／Mulder 彈響測試）"
+      }
+    ],
+    "track_e_knee_and_itb_missing_entities_accepted_round11": [
+      "ACL injury (needed for exam.anterior_drawer_knee)",
+      "PCL injury (needed for exam.posterior_drawer_knee)",
+      "MCL injury (needed for exam.valgus_stress_knee / exam.knee_ml_stability)",
+      "LCL injury (needed for exam.varus_stress_knee / exam.knee_ml_stability)",
+      "Iliotibial band syndrome (needed for exam.ober_test)",
+      "Achilles tendon rupture (needed for exam.thompson_test — Round 10 confirmed MUST NOT link to cond.achilles_tendinopathy)"
+    ],
+    "p22_10_held_new_exams_audit_not_resubmitted": {
+      "status": "HELD_AWAITING_TING_SCOPE_RULING_NOT_RESUBMITTED",
+      "scope_blocker": "D38 第 10 點只收 SWCS2 Lab 的 50 項,50 個編號都已用掉。這 10 張在範圍外,curriculum_refs 填的 swcs2_lab#shoulder_impingement 之類不是課件編號,驗證器會擋。要 Ting 決定檢查卡範圍要不要擴大。",
+      "accuracy_and_source_corrections_recorded_for_future_if_authorized": [
+        {
+          "item_id": "package22.batch2.exam.neer_impingement",
+          "record_id": "exam.neer_impingement",
+          "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+        },
+        {
+          "item_id": "package22.batch2.exam.hawkins_kennedy",
+          "record_id": "exam.hawkins_kennedy",
+          "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+        },
+        {
+          "item_id": "package22.batch2.exam.empty_can_jobe",
+          "record_id": "exam.empty_can_jobe",
+          "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+        },
+        {
+          "item_id": "package22.batch2.exam.spurling_test",
+          "record_id": "exam.spurling_test",
+          "reason_zh": "特異度「typically >85%」與引句跟全文對不上,要重抄"
+        },
+        {
+          "item_id": "package22.batch2.exam.lachman_test",
+          "record_id": "exam.lachman_test",
+          "reason_zh": "連到半月板損傷與膝關節炎,但這個檢查看的是前十字韌帶。準確度寫 80-85%/90-94%,引用的 StatPearls 寫 87%/93%"
+        },
+        {
+          "item_id": "package22.batch2.exam.thessaly_test",
+          "record_id": "exam.thessaly_test",
+          "reason_zh": "準確度寫 65-90%,引用的研究裡內側半月板只有 56.2%"
+        },
+        {
+          "item_id": "package22.batch2.exam.phalen_test",
+          "record_id": "exam.phalen_test",
+          "reason_zh": "準確度 50-75%/60-80% 在兩篇來源裡都找不到"
+        },
+        {
+          "item_id": "package22.batch2.exam.tinel_wrist",
+          "record_id": "exam.tinel_wrist",
+          "reason_zh": "來源有數字(肌腱鎚叩診合併敏感度 62.1%、特異度 78.9%),卡上只寫「低到中」"
+        },
+        {
+          "item_id": "package22.batch2.exam.monofilament_10g",
+          "record_id": "exam.monofilament_10g",
+          "reason_zh": "來源有數字(敏感度 0.53–0.60),卡上只寫「低到中」"
+        },
+        {
+          "item_id": "package22.batch2.exam.tuning_fork_128hz",
+          "record_id": "exam.tuning_fork_128hz",
+          "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+        }
+      ]
+    }
+  },
+  "c4_claude_c11_handoff_matrix": [
+    {
+      "Topic": "P20 BIO App A (17 Conditions)",
+      "Existing_IDs": "17 staged new cond.* on antigravity/p20-board-gap-cards-20261223 @ 00acc1cc",
+      "Source": "NCBAHM BIO 2026 App A; StatPearls/CDC/ACIP/PubMed (all 14 C9 returns repaired)",
+      "Available": "17/17 staged (0 blocked)",
+      "Missing": "CCAOM CNT Manual exact page for cond.implanted_devices",
+      "Review_Required": "SOL + Clinical Safety + Architecture (0 canonical landed); boardTags rebuild after landing"
+    },
+    {
+      "Topic": "P20 BIO App C (17 Supplements)",
+      "Existing_IDs": "17 staged new supp.* on antigravity/p20-board-gap-cards-20261223 @ 00acc1cc",
+      "Source": "NIH ODS, NCCIH, MedlinePlus, LiverTox, DailyMed Endari, PubMed (all 11 C9 returns repaired; 4 Ting categories filled)",
+      "Available": "17/17 staged (0 blocked)",
+      "Missing": "None in category vocabulary",
+      "Review_Required": "SOL + Clinical Safety + Architecture (whole supp.* collection is safety-gated)"
+    },
+    {
+      "Topic": "P20 ACPL App A (ex.ue18 Jianqian)",
+      "Existing_IDs": "1 staged new ex.ue18 on antigravity/p20-board-gap-cards-20261223 @ 00acc1cc",
+      "Source": "NCBAHM ACPL App A; Bastyr Therapeutics Notes p.35/p.140; American Dragon M-UE-48 (semicolon URL fixed; engine unblocked)",
+      "Available": "1/1 staged (0 blocked)",
+      "Missing": "Deadman textbook anatomical depth verification",
+      "Review_Required": "SOL + Clinical Safety + Architecture"
+    },
+    {
+      "Topic": "CEE Acupuncture Categories (schoolExamScope)",
+      "Existing_IDs": "361 points + 72 extra + 5 Shu (60), Yuan (12), Luo (15), Xi (16), Mu (12), Shu (12), Influential (8), Confluent (8), Lower He (6)",
+      "Source": "data/exams/school_exam_scope.json (official_blueprint: false) + data/config/point_category_members.json",
+      "Available": "9/13 schoolExamScope domains have structured members",
+      "Missing": "cee.command (Four Command/Four Seas/Window of Sky), cee.crossing, Entry/Exit points, cee.cnt_safety",
+      "Review_Required": "UI must display \"Bastyr curriculum study scope (NOT official CEE syllabus)\"; keep separate from boardTags"
+    },
+    {
+      "Topic": "SWCS 1-3 Physical Exams & Links",
+      "Existing_IDs": "50 canonical exam.* in data/exams/clinical_exams.json + 27 checked links in p22_links_checked.patch.json",
+      "Source": "SWCS2 Lab (D38 §10); P22 Round 10/11 accepted links & Track E audit",
+      "Available": "38/50 currently linked canonically; 27 P22 links accepted into queue",
+      "Missing": "SWCS1 15 skill groups (P06 Track E), SWCS3 9 lab categories (lab.* collection not open), 6 unmapped knee/ITB/Achilles-rupture entities; 10 P22 new exams held outside D38 §10",
+      "Review_Required": "Ting scope ruling before expanding beyond 50 SWCS2 Lab exams; architecture approval on p22_links_checked"
+    },
+    {
+      "Topic": "P08/R4 Patient Education Prototype Data",
+      "Existing_IDs": "15 draft edu.* modules on antigravity/p08-patient-education-research-20261216 @ 867dca86 + Mode A prompts on P23",
+      "Source": "docs/PATIENT_EDUCATION_CONTRACT.md; CDC/NIH/MedlinePlus/PubMed (700 fake + 140 zh-Hans placeholders cleared; 5 DOMS fixes applied)",
+      "Available": "14/15 contract PASS (en + zh-Hant base pair); PHI-free Mode A prompts verified",
+      "Missing": "sym.myalgia canonical landing (C9 claude/c9-r4-cards-landing-20261223); real clinical translations for 6 extended locales",
+      "Review_Required": "SOL medical review + Ting D41 governance decision (Production Authorization = NOT_GRANTED)"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "generated_at": "2026-12-23",
   "mode": "READ_ONLY_LOCAL_PREPARATION",
   "production_authorization": "NOT_GRANTED",
-  "base_main_sha": "53bd0a20",
+  "base_main_sha": "8da872e0",
   "readiness_classification": {
     "Evidence complete, awaiting approval": [
       {
@@ -261,5 +261,13 @@
     "track_e_unreachable_exams_diagnosed": 6,
     "sol_decision_rows": 11
   },
-  "governance_disclaimer": "RESEARCH INVENTORY ONLY — NOT an SOL ruling and NOT formal approval. Track D (sym.myalgia) already handled by C9 and omitted here; Track E delivered on antigravity/p22-swcs-clinical-integration-20261223 per ANTIGRAVITY_HANDOFF.md."
+  "governance_disclaimer": "RESEARCH INVENTORY ONLY — NOT an SOL ruling and NOT formal approval. Track D (sym.myalgia) already handled by C9 and omitted here; Track E delivered on antigravity/p22-swcs-clinical-integration-20261223 per ANTIGRAVITY_HANDOFF.md.",
+  "round11_supersession_notice_20261224": {
+    "status": "SUPERSEDED_FOR_SOL_ROUTING",
+    "authoritative_sol_queue": "docs/research_packs/sol_batches_20261224/ (C1-C5, E1-E5, N1-N6, index.json)",
+    "withdrawn_stale_items": [
+      "P21 114-card single bulk approval request — SUPERSEDED by Round 10 per-bullet audit (38 fully verified, 63 partially verified in p21_red_flag_sources.patch.json, 13 returned -> 6 recovered in Track A / 7 gaps)",
+      "P22 50/50 physical exam bridge request — WITHDRAWN (Track E accepted in Round 11: 6 knee exams remain honestly unlinked pending 5 missing canonical condition cards)"
+    ]
+  }
 }
