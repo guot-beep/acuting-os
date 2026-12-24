@@ -70,7 +70,7 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 - 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
 - 指向退役記錄或退役 id。引擎會附上建議的正名，但不會自動改指。
 - 想改 `id`、`code`、`review_status`。
-- `_zh` 欄位裡出現英文句子，或 `_en` 欄位裡出現中文。
+- `_zh` 欄位裡出現英文句子，或 `_en` 欄位裡出現中文。正式卡原本就有、一字沒改的行（例：灸法說明引的課本英文原句）不重判。
 - 形狀跟正式庫不同（`shape_mismatch`，2026-12-22 補上）：正式庫每一條都有的鍵，新條目也要有；正式庫是物件，就不能交字串。
   例：風險因子要 `factor`、`direction`、`modifiable`、`source`；問診面向要 `dimension`、`why`。一段文字換成一串文字可以。
 - 固定詞彙的欄位自創值（`value_not_in_vocabulary`）：針灸範圍的 `evidence` 只收五種，見 `scripts/lib/knowledge-collections.js`。
