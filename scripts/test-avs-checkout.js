@@ -618,5 +618,34 @@ console.log("DRY_CLINIC_LOG #13 — 加味逍遙散 repro 打到端產物(HTML+T
   }
 }
 
+console.log("C7 — 安全旗標:否定、不確定、過敏、表單提示寫法");
+{
+  const has = (raw, tok) => AVS.normalizeSafetyFlags([].concat(raw)).has("safety." + tok);
+  for (const [raw, tok] of [["not pregnant", "pregnancy"], ["無糖尿病", "diabetes"], ["沒有懷孕", "pregnancy"], ["denies anticoagulant use", "anticoagulant"], ["no history of bleeding", "bleeding_tendency"],
+    ["未服用抗凝血劑", "anticoagulant"], ["non-diabetic", "diabetes"], ["aspirin allergy", "antiplatelet"], ["對 aspirin 過敏", "antiplatelet"], ["否認出血傾向", "bleeding_tendency"], ["not on warfarin", "anticoagulant"]])
+    assert(!has(raw, tok), `「${raw}」不算有 ${tok}`);
+  // 看起來像否定、其實不能當成沒有:漏掉的代價比多一條提醒大
+  for (const [raw, tok] of [["warfarin stopped 2024", "anticoagulant"], ["無法排除懷孕", "pregnancy"], ["not pregnant?", "pregnancy"], ["not sure if pregnant", "pregnancy"], ["possible pregnancy", "pregnancy"],
+    ["no pregnancy test done", "pregnancy"], ["未做懷孕檢查", "pregnancy"], ["no aspirin today", "antiplatelet"], ["無高血壓、糖尿病", "diabetes"], ["糖尿病,無併發症", "diabetes"], ["沒有停 warfarin", "anticoagulant"],
+    ["no complications, on warfarin", "anticoagulant"], ["aspirin allergy, takes clopidogrel", "antiplatelet"], ["無懷孕檢查", "pregnancy"], ["not controlled diabetes", "diabetes"], ["no longer on chemo", "active_chemotherapy"], ["no warfarin since Monday", "anticoagulant"]])
+    assert(has(raw, tok), `「${raw}」仍要提醒 ${tok}`);
+  assert(has(["not pregnant", "pregnant"], "pregnancy"), "同一人兩筆矛盾:有的那筆算數");
+  assert(has("safety.anticoagulant_use", "anticoagulant") && has("safety.possible_pregnancy", "pregnancy"), "表單提示字的寫法對得上建議規則");
+  assert(has("safety.pregnancy", "pregnancy") && AVS.normalizeSafetyFlags(["safety.custom_x"]).has("safety.custom_x"), "標準 token 原樣保留");
+  const d = draftFor(makeCase({ safetyFlags: [] }), makeNote({ modalitiesPerformed: ["modality.acupuncture"], safetyFlagLinks: ["safety.anticoagulant_use"] }));
+  assert(ruleIds(d).includes("avs.anticoagulant_precautions"), "照表單提示填,抗凝血提醒會出現(修正前不會)");
+}
+console.log("C7 — 病人輸出:一般英文字當前綴的內部 id 也擋");
+{
+  for (const x of ["see herb.huang_qi", "FORMULA.gui_zhi_tang", "point.st36", "note.mxyz12", "case.abc", "herb.<b>huang_qi</b>", "herb&#46;huang_qi", "sym.headache", "drug.warfarin"]) assert(AVS.findBannedTokens(x).length > 0, `擋下:${x}`);
+  for (const x of ["Press the point. Then rest.", "<p>Press the point.</p><p>Then rest</p>", "In any case.<br>2 days later", "Take the herb.</li><li>Drink water", "請按壓穴位。", "special note.\nCall us"]) assert(AVS.findBannedTokens(x).length === 0, `不誤擋:${x}`);
+}
+
+{
+  const d = draftFor(makeCase({ agentExposures: [{ agentId: "x", nameText: "虛構藥", doseText: "1", status: "current" }] }), makeNote({ modalitiesPerformed: ["modality.acupuncture"] }));
+  const fin = AVS.finalizeSnapshot([d], d.id, "2026-12-23T00:00:00Z")[0], before = JSON.stringify(fin);
+  d.medicationInstructionsSnapshot[0].name = "改掉"; assert(JSON.stringify(fin) === before, "定稿後改草稿物件,定稿的用藥表不跟著變");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
