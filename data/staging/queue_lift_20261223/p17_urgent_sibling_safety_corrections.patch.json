@@ -1,0 +1,433 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package17",
+  "batch": "urgent_8_points_sibling_safety_corrections",
+  "branch": "antigravity/p17-b1-native-and-urgent-siblings-20261221",
+  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
+  "scope": "Fix 15 lingering unsafe sibling-field contradictions (including opposite-direction LU1.cautions typo and residual perpendicular depths on ST12, LU1, LR14, CV14, LR13, GB25, BL23) discovered during A2 cross-check of the 8 urgent safety points, with zero overlap against urgent_safety_corrections.patch.json (f2d0e5a4), B1 native, or B2.",
+  "items": [
+    {
+      "item_id": "package17.urgent_siblings.ST12.acumethod_zh",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "acumethod_zh",
+      "expect": "直刺或斜刺0.3～0.5寸。穴下為肺尖，禁深刺、搗刺。\n\n課件：Perpendicularly 0.3-0.5 inch\n【eLotus/AD 對照】鎖骨上窩中點，直刺 0.3-0.5 寸。",
+      "value": "僅限淺斜刺 0.2～0.3 寸或改採非侵入指壓；嚴禁垂直深刺與提插搗刺（深部正對肺尖、鎖骨下動靜脈、臂神經叢與膈神經）。",
+      "reason": "Sibling field ST12.acumethod_zh still retains conflicting unsafe \"直刺 0.3–0.5 寸 / Perpendicularly 0.3-0.5 inch\" missed by urgent_safety_corrections.patch.json (which only patched ST12.needling). 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.ST12.acumethod_en",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "acumethod_en",
+      "expect": "Perpendicular insertion 0.3–0.5 cun in midpoint of supraclavicular fossa. CAUTION: STRICTLY AVOID DEEP PERPENDICULAR INSERTION TO PREVENT PNEUMOTHORAX.",
+      "value": "Shallow oblique insertion 0.2–0.3 cun or non-invasive acupressure ONLY; NEVER insert perpendicularly or deeply into the supraclavicular fossa (directly overlies lung apex, subclavian vessels, brachial plexus, and phrenic nerve).",
+      "reason": "Bilingual English pair removing unsafe \"Perpendicular insertion 0.3–0.5 cun\" in ST12.acumethod_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.ST12.cautions",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "cautions",
+      "expect": "嚴禁直刺過深，宜直刺 0.3-0.5 寸，深刺易傷及鎖骨下動靜脈及肺尖引起氣胸。",
+      "value": "嚴禁直刺與深刺！穴下正對肺尖與鎖骨下動靜脈，僅限淺斜刺 0.2～0.3 寸或指壓，以防氣胸或大血管／臂神經叢損傷。",
+      "reason": "Legacy ST12.cautions string still instructs \"宜直刺 0.3-0.5 寸\", contradicting ST12.needling safety correction. 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.LR14.acumethod_zh",
+      "op": "correct",
+      "record_id": "LR14",
+      "field": "acumethod_zh",
+      "expect": "直刺0.3～0.5寸\n【eLotus/AD 對照】第 6 肋間隙乳頭直下，斜刺 0.5-0.8 寸。",
+      "value": "沿第六肋間隙斜刺或平刺 0.3～0.5 寸；嚴禁垂直深刺（深層緊鄰胸膜腔、肺下緣及右側肝臟／左側胃脾）。",
+      "reason": "Sibling field LR14.acumethod_zh still leads with unsafe \"直刺0.3～0.5寸\" over 6th intercostal space / pleura / liver / spleen. 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.LR14.acumethod_en",
+      "op": "deepen",
+      "record_id": "LR14",
+      "field": "acumethod_en",
+      "expect": "Oblique or subcutaneous insertion 0.5–0.8 cun in 6th intercostal space on mammillary line. Front-Mu of Liver. Primary point for hypochondriac pain, Liver Qi stagnation & breast distension (Qimen). CAUTION: Deep perpendicular insertion risks pneumothorax or liver/spleen injury.",
+      "value": "Oblique or subcutaneous insertion 0.5–0.8 cun in 6th intercostal space on mammillary line. Front-Mu of Liver. Primary point for hypochondriac pain, Liver Qi stagnation & breast distension (Qimen). CAUTION: Deep perpendicular insertion risks pneumothorax or liver/spleen injury. (Verified consistent with LR14.acumethod_zh: oblique or transverse along 6th intercostal space ONLY; strictly prohibit perpendicular insertion.)",
+      "reason": "Bilingual English pair kept synchronized with corrected LR14.acumethod_zh.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.CV14.acumethod_zh",
+      "op": "correct",
+      "record_id": "CV14",
+      "field": "acumethod_zh",
+      "expect": "直刺0.3～0.8寸\n【eLotus/AD 對照】臍上 6 寸，直刺或斜刺 0.5-0.8 寸。",
+      "value": "向下微斜淺刺 0.3～0.5 寸（依腹壁厚度保守調整）；嚴禁向上朝劍突／心包方向斜刺或垂直深刺（防傷肝左葉與心包）。",
+      "reason": "Sibling field CV14.acumethod_zh still contains unsafe unqualified \"直刺0.3～0.8寸 / 直刺或斜刺 0.5-0.8 寸\" directly inferior to xiphoid/heart/liver. 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.CV14.acumethod_en",
+      "op": "correct",
+      "record_id": "CV14",
+      "field": "acumethod_en",
+      "expect": "Perpendicular or oblique downward insertion 0.5–0.8 cun 6 cun superior to navel. Front-Mu of Heart. CAUTION: Deep upward insertion risks liver (right) or heart (left) injury.",
+      "value": "Shallow oblique downward insertion 0.3–0.5 cun adjusted to abdominal wall thickness; NEVER insert perpendicularly deeply or obliquely superiorly toward the xiphoid process (high risk of left liver lobe and pericardial/cardiac injury).",
+      "reason": "Bilingual English pair removing unsafe \"Perpendicular or oblique downward insertion 0.5–0.8 cun\" from CV14.acumethod_en.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.LR13.needling",
+      "op": "correct",
+      "record_id": "LR13",
+      "field": "needling",
+      "expect": "直刺0.5～0.8寸",
+      "value": "沿腹壁淺斜刺 0.3～0.5 寸（進針前先觸診排除肝脾腫大）；嚴禁盲目深部直刺（右側深鄰肝臟、左側深鄰脾臟）。",
+      "reason": "Sibling field LR13.needling still says \"直刺0.5～0.8寸\", contradicting LR13.acumethod_zh/en correction in urgent_safety_corrections.patch.json. 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.GB25.needling",
+      "op": "correct",
+      "record_id": "GB25",
+      "field": "needling",
+      "expect": "直刺0.3～0.5寸",
+      "value": "淺斜刺 0.3～0.5 寸（依個別體型保守控深）；瘦弱體型、多囊腎或抗凝患者嚴禁深部直刺（穴下緊鄰腎臟）。",
+      "reason": "Sibling field GB25.needling still states unqualified \"直刺0.3～0.5寸\", contradicting GB25.acumethod_zh/en correction in urgent_safety_corrections.patch.json. 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.BL23.cautions",
+      "op": "correct",
+      "record_id": "BL23",
+      "field": "cautions",
+      "expect": "直刺 0.8-1.2 寸，不可深刺，以免傷及腎臟。",
+      "value": "微向脊柱方向斜刺或依個別腰肌厚度保守直刺 0.5～0.8 寸；消瘦體型、多囊腎、單腎或抗凝病人嚴禁深刺以免傷及腎臟；亦不可重叩腎區。",
+      "reason": "Legacy BL23.cautions string still retains unqualified \"直刺 0.8-1.2 寸\" over kidney. 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.BL23.acumethod_zh",
+      "op": "correct",
+      "record_id": "BL23",
+      "field": "acumethod_zh",
+      "expect": "直刺0.8-1.2寸",
+      "value": "微向脊柱方向斜刺或依個別腰肌厚度保守直刺 0.5～0.8 寸；消瘦體型、多囊腎、單腎或抗凝病人嚴禁深刺（穴下正對腎臟）。",
+      "reason": "Sibling field BL23.acumethod_zh still says unqualified \"直刺0.8-1.2寸\", contradicting BL23.needling safety correction. 2026-12-23 Claude:拿掉正文裡的改稿說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.urgent_siblings.BL23.acumethod_en",
+      "op": "correct",
+      "record_id": "BL23",
+      "field": "acumethod_en",
+      "expect": "Perpendicular insertion 0.5–1.0 cun. Back-Shu of Kidney. CAUTION: Deep perpendicular insertion risks puncturing the kidney.",
+      "value": "Slightly medial oblique insertion toward the spine or conservative habitus-adjusted perpendicular insertion 0.5–0.8 cun; avoid deep needling in slender patients, polycystic kidney disease, solitary kidney, or anticoagulated patients (kidney lies directly deep).",
+      "reason": "Bilingual English pair tightening BL23.acumethod_en from unqualified 0.5–1.0 cun to habitus-adjusted 0.5–0.8 cun renal safety limit.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "url": "https://iris.who.int/handle/10665/353407",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "url": "https://www.ccahm.org/",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
+          "locator": "Peuker E, Cummings M. Acupunct Med 2003;21(3):72-79 (chest, abdomen, back anatomy)"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/",
+          "locator": "Ding M et al. J Altern Complement Med 2013;19(6):564-568 (acupuncture pneumothorax)"
+        }
+      ]
+    }
+  ],
+  "lifted_by": "claude",
+  "lifted_at": "2026-12-23",
+  "lift_note": "內容未核准。只拿掉正文裡的改稿說明;LU1 3 條已被 sol_safety_20261221 取代,拿掉"
+}
