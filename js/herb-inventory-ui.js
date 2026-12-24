@@ -65,6 +65,7 @@
   function statusPills(s) {
     const S = inv.settings, out = [];
     if (s.expired.length) out.push(`<span class="hi-pill hi-warn">已過期</span>`);
+    if (s.live.some(l => H.purchaseIssue(l, today()))) out.push(`<span class="hi-pill hi-warn">購買日待核對</span>`);
     if (s.frequentLow) out.push(`<span class="hi-pill hi-warn">常用 &lt; ${S.frequentMinG} g</span>`);
     else if (s.low) out.push(`<span class="hi-pill hi-warn">補貨</span>`);
     if (s.expiring.length) out.push(`<span class="hi-pill hi-amber">${H.daysBetween(today(), s.expiring[0].expiry)} 天到期</span>`);
@@ -195,10 +196,11 @@
         const left = H.daysBetween(t, l.expiry);
         const openedUntil = l.openedDate ? H.addMonths(l.openedDate, H.shelfMonths(inv, p)) : "";
         const isNext = s.next && s.next.id === l.id;
+        const dateIssue = l.remaining > 0.001 ? H.purchaseIssue(l, t) : "";
         return `<div class="hi-lot ${isNext ? "is-next" : ""}">
           <span><b class="hi-mono">批號 ${esc(l.lotNo || "—")}</b> ${isNext ? `<span class="hi-pill hi-ok">下一瓶用這批</span>` : ""}</span>
           <span class="num">${l.remaining > 0.001 ? fmtG(l.remaining) : "用完"}</span>
-          <span class="hi-meta">效期 ${esc(l.expiry)}(${left < 0 ? `<b class="hi-warn-text">已過期 ${-left} 天</b>` : `${left} 天`})· 買於 ${esc(l.purchaseDate)} ${esc(l.place)} ·
+          <span class="hi-meta">效期 ${esc(l.expiry)}(${left < 0 ? `<b class="hi-warn-text">已過期 ${-left} 天</b>` : `${left} 天`})· 買於 ${esc(l.purchaseDate || "—")} ${esc(l.place)}${dateIssue ? ` <b class="hi-warn-text">${dateIssue},暫不扣用。請按「修改這批資訊」核對</b>` : ""} ·
             US$ ${l.price.toFixed(2)}(${H.costPerGram(l).toFixed(3)}/g)·
             ${l.openedDate ? `開封 ${esc(l.openedDate)}${openedUntil < t && l.remaining > 0.001 ? ` <b class="hi-amber-text">· 開封已超過建議期限</b>` : `,建議 ${openedUntil} 前用完`}` : "未開封"}</span>
           <span class="hi-lot-actions">${l.remaining > 0.001 ? `<button type="button" data-hi-adjust="${attr(l.id)}">盤點調整</button><button type="button" data-hi-discard="${attr(l.id)}">報廢這批</button>` : ""}<button type="button" data-hi-edit-lot="${attr(l.id)}">修改這批資訊</button></span>
@@ -772,6 +774,9 @@
       cell.querySelector("[data-hi-el-save]").addEventListener("click", () => {
         const patch = {};
         cell.querySelectorAll("[data-hi-el]").forEach((x) => { patch[x.dataset.hiEl] = x.value; });
+        const buy = cell.querySelector('[data-hi-el="purchaseDate"]'), issue = H.purchaseIssue(patch, today());
+        buy.setCustomValidity(issue && `${issue},這批會無法扣用,請核對`);
+        if (issue) { buy.reportValidity(); return; }
         try { commit(H.editLot(inv, lot.id, patch), "這批資訊已更新(克數沒動)"); } catch (err) { msg = { text: err.message, ok: false }; }
         render();
       });
@@ -794,7 +799,7 @@
     el.querySelector("#hiBulkExample")?.addEventListener("click", () => { bulkText = BULK_EXAMPLE; bulkPreview = null; render(); root().querySelector("#hiBulk")?.scrollIntoView({ block: "start" }); });
     el.querySelector("#hiBulkPreview")?.addEventListener("click", () => {
       bulkText = val(el, "hiBulkText");
-      bulkPreview = H.parseBulk(bulkText, inv.products, inv.lots);
+      bulkPreview = H.parseBulk(bulkText, inv.products, inv.lots, today());
       if (!bulkPreview.rows.length) msg = { text: "沒有讀到任何一列", ok: false };
       render(); root().querySelector("#hiBulk")?.scrollIntoView({ block: "start" });
     });
@@ -808,7 +813,7 @@
     el.querySelector("#hiBulkApply")?.addEventListener("click", () => {
       try {
         if (!bulkPreview || bulkText !== bulkInput?.value) throw new Error("內容已變更，請重新預覽");
-        const fresh = H.parseBulk(bulkText, inv.products, inv.lots);
+        const fresh = H.parseBulk(bulkText, inv.products, inv.lots, today());
         if (JSON.stringify(fresh.rows) !== JSON.stringify(bulkPreview.rows)) {
           bulkPreview = null;
           throw new Error("庫存已變更，請重新預覽");
@@ -908,6 +913,13 @@
         if (!expiry) {
           exp.setCustomValidity("請依瓶身填有效期限，只有年月時取該月最後一天");
           exp.reportValidity();
+          return;
+        }
+        const buy = el.querySelector("#hiRecvDate");
+        buy?.setCustomValidity("");
+        if (val(el, "hiRecvDate") > today()) {
+          buy.setCustomValidity("購買日晚於今天,請核對年份");
+          buy.reportValidity();
           return;
         }
         const lot = { productId: p.id, gramsInit: Number(val(el, "hiRecvN")) * Number(val(el, "hiRecvPkg")), price: Number(val(el, "hiRecvPrice")),
