@@ -198,6 +198,24 @@ function run(read, check) {
   get("hiUseSave").click();
   check("分批只寫一次，回報可扣與帳面餘額", () =>
     writes === 4 && root.html.includes("今日可扣 2 g · 帳面 102 g") && JSON.parse(raw).txns.length === d.txns.length + 2);
+
+  // 購買日填成未來:入庫擋下;已在帳上的批次要說明為什麼扣不了
+  const wrongYear = line.replace("2026-12-01", "2027-12-01");
+  const strict = (input) => H.parseBulk([header, input].join("\n"), [], [], today).rows[0].errors.join();
+  check("貼上清單:購買日晚於今天擋下，今天與空白可收", () => /晚於今天/.test(strict(wrongYear)) &&
+    !strict(line.replace("2026-12-01", today)) && !strict(line.replace("2026-12-01", "")));
+  d = H.editLot(d, later, {purchaseDate:"2027-12-15"});
+  raw = JSON.stringify(d); tab("stock");
+  check("清單標出購買日待核對，正常品項不標", () => (root.html.match(/購買日待核對/g) || []).length === 1);
+  root.querySelectorAll("[data-hi-pid]").find(x => x.dataset.hiPid === "mix").click();
+  check("批次細節說明不扣用的原因", () => root.html.includes("購買日晚於今天,暫不扣用"));
+  const count = writes;
+  tab("receive"); change("hiRecvPid","mix");
+  for (const [key, value] of [["hiRecvPid","mix"],["hiRecvN","1"],["hiRecvPkg","100"],["hiRecvPrice","10"],["hiRecvExp","2028-12"],["hiRecvDate","2027-01-02"]]) get(key).value = value;
+  get("hiRecvSave").click();
+  check("單筆入庫擋下未來購買日，已填內容保留", () => writes === count && /晚於今天/.test(get("hiRecvDate").error) && get("hiRecvPrice").value === "10");
+  get("hiRecvDate").value = today; get("hiRecvSave").click();
+  check("改回今天可正常入庫", () => writes === count + 1 && JSON.parse(raw).lots.length === d.lots.length + 1);
 }
 module.exports = run;
 if (require.main === module) run(name => fs.readFileSync(path.join(__dirname, "../js", name), "utf8"), (name, test) => { assert.ok(test(), name); console.log("PASS", name); });
