@@ -196,7 +196,7 @@ grep -c "herb_drug_interactions" js/knowledge.js app.js   # 0 和 0
   而英文 `acumethod_en` 寫「Perpendicular or oblique insertion 0.5–0.8 cun」—— **英文允許直刺**。
 - **LR14 期門**:自身 `needling` 寫「直刺 0.3～0.5 寸」,而自身 `cautions_zh` 寫
   「⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸或傷及肝脾」—— **同一張卡自己打自己**。
-- **BL60 崑崙**:英文寫「behind medial malleolus」(內踝後方)—— 那是 KI3 的位置,**左右side 錯了**。
+- **BL60 崑崙**:英文寫「behind medial malleolus」(內踝後方)—— 那是 KI3 的位置,**左右side 錯了**。(2026-12-23 Ting「改崑崙」:已改為 lateral malleolus)
 
 **這不是格式問題,是兩份來源(CloudTCM 與 eLotus)給了兩個數字而沒有人對帳。**
 我方**不會**自己選一邊 —— 決定哪個深度是對的是臨床判斷,而且錯的方向會傷到病人。

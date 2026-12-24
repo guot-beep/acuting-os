@@ -1,3 +1,9 @@
+## 2026-12-23 — BL60 崑崙英文針法:內踝改外踝(Claude;Ting「改崑崙」)
+
+- `acumethod_en` 的「behind medial malleolus」改「behind the lateral malleolus」。內踝後是 KI3 太谿;同卡中英文定位、AP Point Book、膀胱經講義第 8 頁都寫外踝。深度、孕婦禁針等其他字一字未動。
+- 全庫找過同一句,只有這一處寫反;腎經循行的「behind the medial malleolus (KI 3)」是對的。
+- 測試加一條:定位只寫一側踝或上髁的穴,針法不准寫另一側。重現:`node scripts/test-point-danger-render.js`。
+
 ## 2026-12-23 — 病症卡:27 條紅旗後面標「查無官方出處」(Claude;Ting「Ok」)
 
 - 紅旗登記檔記著「找過官方來源、沒找到」的 27 條(22 張病症卡),每一條後面印「查無官方出處」/ "No official source found"。同一張卡上有出處的紅旗不標。

@@ -141,6 +141,12 @@ const inText = Object.keys(rows).filter((c) => /no mox|say no/i.test(rows[c].tex
 ok(inText.length >= 18 && unlisted.length === 0, `文字檔裡讀得到的 ${inText.length} 穴都在名單內;多出 ${unlisted.join(" ") || 0}`);
 ok(handYes(show).length === 0 && HANDNO.every((c) => pts.some((p) => p.code === c)), `講義寫不灸的 ${HANDNO.length} 穴,頂端都不印可施灸;漏 ${handYes(show).join(" ") || 0}`);
 ok(handYes(load(function broken(s) { return s.replace("|寫(?:有人說)?不灸/", "/"); })).join() === HAND4.join(), "負控:判斷式不認「寫不灸」,正好漏這 4 穴");
+// 內外寫反(BL60 崑崙的英文針法曾寫 behind medial malleolus,那是 KI3 的位置;Ting 2026-12-23「改崑崙」):定位只提一側的穴,針法不准寫另一側。
+const SIDES = [[/內踝|medial\s+malleol/i, /外踝|lateral\s+malleol/i], [/內上髁|medial\s+(?:humeral\s+)?epicondyl/i, /外上髁|lateral\s+(?:humeral\s+)?epicondyl/i]], flatText = (...v) => v.flat(9).filter((x) => typeof x === "string").join(" ");
+const sided = (list) => list.flatMap((p) => { const loc = flatText(p.location_zh, p.location, p.location_en), tech = flatText(p.acumethod_zh, p.acumethod_en, p.needling, p.exam_pearl, p.exam_pearl_en); return SIDES.filter(([inner, outer]) => inner.test(loc) !== outer.test(loc)).map(([inner, outer]) => ({ code: p.code, bad: (inner.test(loc) ? outer : inner).test(tech) && !(inner.test(loc) ? inner : outer).test(tech) })); });
+const flipped = (list) => sided(list).filter((x) => x.bad).map((x) => x.code);
+ok(sided(pts).length >= 15 && flipped(pts).length === 0, `定位只寫一側踝或上髁的 ${sided(pts).length} 穴,針法沒有寫到另一側;寫反 ${flipped(pts).join(" ") || 0}`);
+ok(flipped(pts.map((p) => (p.code === "BL60" ? { ...p, acumethod_en: p.acumethod_en.replace("the lateral", "medial") } : p))).join() === "BL60", "負控:把崑崙改回 medial 就抓得到");
 const tileLeaks = (view) => heldPts.filter((p) => ["bilingual", "english"].some((m) => DEPTH_ZH.test(view(p, m).moxa) || DEPTH.test(view(p, m).moxa))).map((p) => p.code);
 ok(tileLeaks(show).length === 0, `針法被攔的 ${heldPts.length} 穴,頂端艾灸格的小字漏出深度 ${tileLeaks(show).length} ${tileLeaks(show).join(" ")}`);
 ok(tileLeaks(load(function broken(s) { return s.replace("withholdDepth(point, point.cautions) || zh", "point.cautions || zh"); })).length > 0, "負控:頂端格的小字不過守門就漏");
