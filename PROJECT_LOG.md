@@ -1,3 +1,8 @@
+## 2026-12-23 — 考綱「Dysuria」連到症狀卡(Claude;Ting「把 Dysuria 連到症狀卡」)
+
+- BIO Appendix A 的 Dysuria 與舉例 painful urination → `sym.dysuria`(尿痛)。條目 68 → 69/118,舉例 83 → 84/110。產生程式的別名可指到症狀卡,名稱比對範圍不變。
+- 學習中心點「尿痛」直接開該症狀卡(凍結例外)。卡片內容 0 筆變動。
+
 ## 2026-12-23 — BL60 崑崙英文針法:內踝改外踝(Claude;Ting「改崑崙」)
 
 - `acumethod_en` 的「behind medial malleolus」改「behind the lateral malleolus」。內踝後是 KI3 太谿;同卡中英文定位、AP Point Book、膀胱經講義第 8 頁都寫外踝。深度、孕婦禁針等其他字一字未動。
