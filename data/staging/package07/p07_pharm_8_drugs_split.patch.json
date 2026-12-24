@@ -1,0 +1,332 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package07",
+  "batch": "pharm_8_drugs_split",
+  "branch": "antigravity/p07-herbal-safety-native-patch-20261221",
+  "base_main_sha": "fa8b3248",
+  "scope": "Split multi-field P07 western drug safety deltas into strict 1-field-per-item contract operations across the 5 drugs with remaining live deltas on origin/main (metformin, alprazolam, sertraline, celecoxib, atropine); lorazepam, zolpidem, and mannitol setid verified already covered on main fa8b3248. Source recheck queue untouched.",
+  "items": [
+    {
+      "item_id": "package07.pharm_split.drug.metformin.pregnancy_lactation_en",
+      "op": "deepen",
+      "record_id": "drug.metformin",
+      "field": "pregnancy_lactation_en",
+      "expect": "Pregnancy: limited data insufficient to determine drug-associated risk for major birth defects or miscarriage; published studies have not reported a clear association. Risks to mother/fetus are associated with poorly-controlled diabetes itself. Lactation: metformin is present in human milk (infant dose ~0.11%-1% of maternal weight-adjusted dose); insufficient data on breastfed-infant effects — weigh developmental/health benefits of breastfeeding against maternal need.",
+      "value": "Pregnancy: limited data insufficient to determine drug-associated risk for major birth defects or miscarriage; published studies have not reported a clear association. Risks to mother/fetus are associated with poorly-controlled diabetes itself. Lactation: metformin is present in human milk (infant dose ~0.11%-1% of maternal weight-adjusted dose); insufficient data on breastfed-infant effects — weigh developmental/health benefits of breastfeeding against maternal need. Females of reproductive potential (§8.3): advise premenopausal anovulatory females of the potential for unintended pregnancy due to restored ovulation.",
+      "reason": "Split multi-field metformin delta into single field: add FDA SPL §8.3 reproductive potential counseling.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+          "locator": "FDA DailyMed SPL §8.3, §8.5, §8.7 — Metformin Hydrochloride"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.metformin.pregnancy_lactation_zh",
+      "op": "deepen",
+      "record_id": "drug.metformin",
+      "field": "pregnancy_lactation_zh",
+      "expect": "孕期:現有資料有限,不足以判定重大出生缺陷或流產之藥物相關風險;已發表研究未見明確關聯。孕期糖尿病控制不良本身即對母胎有風險。哺乳:metformin 會分泌至人乳(嬰兒劑量約為母體體重校正劑量之 0.11%-1%);對哺乳嬰兒影響資料不足——應權衡哺乳之發展/健康益處與母親用藥需求。",
+      "value": "孕期:現有資料有限,不足以判定重大出生缺陷或流產之藥物相關風險;已發表研究未見明確關聯。孕期糖尿病控制不良本身即對母胎有風險。哺乳:metformin 會分泌至人乳(嬰兒劑量約為母體體重校正劑量之 0.11%-1%);對哺乳嬰兒影響資料不足——應權衡哺乳之發展/健康益處與母親用藥需求。 具生育能力女性：無排卵之停經前女性可能因恢復排卵而有意外懷孕風險，應事先提醒。",
+      "reason": "Split multi-field metformin delta into single field (ZH companion for §8.3).",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+          "locator": "FDA DailyMed SPL §8.3, §8.5, §8.7 — Metformin Hydrochloride"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.metformin.warnings_en",
+      "op": "deepen",
+      "record_id": "drug.metformin",
+      "field": "warnings_en",
+      "expect": [
+        "Lactic acidosis — see boxed warning",
+        "Vitamin B12 deficiency: measure hematological parameters annually and B12 at 2-3 year intervals",
+        "Hypoglycemia with concomitant insulin/insulin secretagogue use — lower dose of the other agent may be required",
+        "No conclusive evidence of macrovascular risk reduction from clinical studies"
+      ],
+      "value": [
+        "Lactic acidosis — see boxed warning",
+        "Vitamin B12 deficiency: measure hematological parameters annually and B12 at 2-3 year intervals",
+        "Hypoglycemia with concomitant insulin/insulin secretagogue use — lower dose of the other agent may be required",
+        "No conclusive evidence of macrovascular risk reduction from clinical studies",
+        "Geriatric use (§8.5): assess renal function more frequently in older adults due to age-related decline in renal clearance.",
+        "Hepatic impairment (§8.7): avoid use in patients with clinical or laboratory evidence of hepatic disease due to impaired lactate clearance and increased lactic acidosis risk."
+      ],
+      "reason": "Split multi-field metformin delta into single field: add FDA SPL §8.5 geriatric renal monitoring and §8.7 hepatic impairment avoidance.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+          "locator": "FDA DailyMed SPL §8.3, §8.5, §8.7 — Metformin Hydrochloride"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.metformin.warnings_zh",
+      "op": "deepen",
+      "record_id": "drug.metformin",
+      "field": "warnings_zh",
+      "expect": [
+        "乳酸中毒——見黑框警語",
+        "維生素 B12 缺乏:建議每年測血液學參數,每 2-3 年測 B12",
+        "併用胰島素/胰島素促泌劑時之低血糖——可能需降低另一藥物劑量",
+        "臨床試驗尚無確切證據顯示可降低大血管疾病風險"
+      ],
+      "value": [
+        "乳酸中毒——見黑框警語",
+        "維生素 B12 缺乏:建議每年測血液學參數,每 2-3 年測 B12",
+        "併用胰島素/胰島素促泌劑時之低血糖——可能需降低另一藥物劑量",
+        "臨床試驗尚無確切證據顯示可降低大血管疾病風險",
+        "高齡族群：因腎功能隨年齡下降，應更頻繁評估腎功能。",
+        "肝功能不全：有臨床或檢驗肝病證據者應避免使用，因乳酸清除下降會增加乳酸中毒風險。"
+      ],
+      "reason": "Split multi-field metformin delta into single field (ZH companion for §8.5 & §8.7).",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa",
+          "locator": "FDA DailyMed SPL §8.3, §8.5, §8.7 — Metformin Hydrochloride"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.alprazolam.drug_interactions_en",
+      "op": "correct",
+      "record_id": "drug.alprazolam",
+      "field": "drug_interactions_en",
+      "expect": [
+        "Opioids: increased respiratory depression risk",
+        "Other CNS depressants: additive CNS-depressant effects",
+        "Digoxin: increased risk of digoxin toxicity",
+        "Strong CYP3A inhibitors (ketoconazole, itraconazole, except ritonavir): contraindicated — up to ~4-fold increase in alprazolam levels",
+        "CYP3A inhibitors nefazodone, fluvoxamine, cimetidine: consider dose reduction",
+        "CYP3A inducers: may reduce alprazolam efficacy",
+        "Ritonavir: dosage adjustment needed per specific protocol"
+      ],
+      "value": [
+        "Opioids: increased respiratory depression risk",
+        "Other CNS depressants: additive CNS-depressant effects",
+        "Digoxin: increased risk of digoxin toxicity, especially in patients over 65 years of age; monitor for signs of digoxin toxicity",
+        "Strong CYP3A inhibitors (ketoconazole, itraconazole, except ritonavir): contraindicated — up to ~4-fold increase in alprazolam levels",
+        "CYP3A inhibitors nefazodone, fluvoxamine, cimetidine: consider dose reduction",
+        "CYP3A inducers: may reduce alprazolam efficacy",
+        "Ritonavir: dosage adjustment needed per specific protocol"
+      ],
+      "reason": "Split multi-field alprazolam delta: refine §7.1 digoxin age >65 monitoring detail (§8.2 breastfeeding already present on main).",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "0cf8b567-201b-44fa-8fd3-c74023aff44f",
+          "locator": "FDA DailyMed SPL §7.1 — Alprazolam (Digoxin >65 years)"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.alprazolam.drug_interactions_zh",
+      "op": "correct",
+      "record_id": "drug.alprazolam",
+      "field": "drug_interactions_zh",
+      "expect": [
+        "鴉片類藥物:呼吸抑制風險增加",
+        "其他中樞神經抑制劑:相加性中樞抑制效應",
+        "Digoxin:digoxin 毒性風險增加",
+        "強效 CYP3A 抑制劑(ketoconazole、itraconazole,ritonavir 除外):禁忌併用——可使阿普唑侖濃度增加達約 4 倍",
+        "CYP3A 抑制劑 nefazodone、fluvoxamine、cimetidine:應考慮減量",
+        "CYP3A 誘導劑:可能降低阿普唑侖療效",
+        "Ritonavir:需依特定方案調整劑量"
+      ],
+      "value": [
+        "鴉片類藥物:呼吸抑制風險增加",
+        "其他中樞神經抑制劑:相加性中樞抑制效應",
+        "地高辛：增加地高辛中毒風險，尤見於六十五歲以上高齡患者，須監測中毒徵象",
+        "強效 CYP3A 抑制劑(ketoconazole、itraconazole,ritonavir 除外):禁忌併用——可使阿普唑侖濃度增加達約 4 倍",
+        "CYP3A 抑制劑 nefazodone、fluvoxamine、cimetidine:應考慮減量",
+        "CYP3A 誘導劑:可能降低阿普唑侖療效",
+        "Ritonavir:需依特定方案調整劑量"
+      ],
+      "reason": "Split multi-field alprazolam delta (ZH companion for §7.1 digoxin >65 years).",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "0cf8b567-201b-44fa-8fd3-c74023aff44f",
+          "locator": "FDA DailyMed SPL §7.1 — Alprazolam (Digoxin >65 years)"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.sertraline.pregnancy_lactation_en",
+      "op": "deepen",
+      "record_id": "drug.sertraline",
+      "field": "pregnancy_lactation_en",
+      "expect": "Pregnancy: exposure to SSRIs, particularly in the month before delivery, associated with less than 2-fold increase in postpartum hemorrhage risk; published epidemiologic studies of first-trimester exposure suggest no difference in major birth defect risk vs. background rate, though some studies report increases for specific defects (inconclusive). Third-trimester exposure has clinical considerations for neonates. Lactation: published data demonstrate low levels of sertraline/metabolites in human milk (~2% of maternal serum level in one pooled analysis); no adverse reactions observed in studied infants.",
+      "value": "Pregnancy: exposure to SSRIs, particularly in the month before delivery, associated with less than 2-fold increase in postpartum hemorrhage risk; published epidemiologic studies of first-trimester exposure suggest no difference in major birth defect risk vs. background rate, though some studies report increases for specific defects (inconclusive). Third-trimester exposure has clinical considerations for neonates. Lactation: published data demonstrate low levels of sertraline/metabolites in human milk (~2% of maternal serum level in one pooled analysis); no adverse reactions observed in studied infants. Late third-trimester SSRI exposure has been associated with neonatal persistent pulmonary hypertension of the newborn (PPHN) and neonatal adaptation/withdrawal signs requiring clinical monitoring.",
+      "reason": "Split multi-field sertraline delta: add §8.1 third-trimester PPHN and neonatal withdrawal detail (§7.1 warfarin/CYP2D6 already present on main).",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52c88667-c67e-4d42-b319-afb354713b1e",
+          "locator": "FDA DailyMed SPL §8.1 — Sertraline Hydrochloride"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.sertraline.pregnancy_lactation_zh",
+      "op": "deepen",
+      "record_id": "drug.sertraline",
+      "field": "pregnancy_lactation_zh",
+      "expect": "孕期:暴露於 SSRI(尤其產前一個月)與產後大出血風險增加不到 2 倍相關;已發表流行病學研究顯示第一孕期暴露之重大先天缺陷風險與背景值無差異,惟部分研究顯示特定缺陷增加(尚無定論)。第三孕期暴露對新生兒有臨床注意事項。哺乳:已發表資料顯示人乳中舍曲林/代謝物濃度低(一項匯總分析約為母體血清濃度之 2%);研究中之嬰兒未見不良反應。",
+      "value": "孕期:暴露於 SSRI(尤其產前一個月)與產後大出血風險增加不到 2 倍相關;已發表流行病學研究顯示第一孕期暴露之重大先天缺陷風險與背景值無差異,惟部分研究顯示特定缺陷增加(尚無定論)。第三孕期暴露對新生兒有臨床注意事項。哺乳:已發表資料顯示人乳中舍曲林/代謝物濃度低(一項匯總分析約為母體血清濃度之 2%);研究中之嬰兒未見不良反應。 第三孕期後期暴露可能增加新生兒持續性肺動脈高壓與新生兒適應不良或戒斷症狀風險，產後須臨床監測。",
+      "reason": "Split multi-field sertraline delta (ZH companion for §8.1 PPHN & neonatal withdrawal).",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52c88667-c67e-4d42-b319-afb354713b1e",
+          "locator": "FDA DailyMed SPL §8.1 — Sertraline Hydrochloride"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.celecoxib.drug_interactions_en",
+      "op": "fill",
+      "record_id": "drug.celecoxib",
+      "field": "drug_interactions_en",
+      "value": [
+        "Anticoagulants (warfarin, DOACs), antiplatelets, and SSRIs/SNRIs: synergistic risk of serious GI and systemic bleeding.",
+        "ACE inhibitors, ARBs, beta-blockers, and diuretics: diminished antihypertensive or natriuretic effects and heightened acute kidney injury risk.",
+        "CYP2C9 inhibitors (e.g., fluconazole) or known/suspected CYP2C9 poor metabolizers: increased celecoxib exposure; initiate at half the lowest recommended dose.",
+        "Lithium and methotrexate: reduced renal clearance increasing toxicity risk; cyclosporine: increased nephrotoxicity."
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "locator": "FDA DailyMed SPL §7 Table 3 & §8.3 — Celecoxib"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.celecoxib.drug_interactions_zh",
+      "op": "fill",
+      "record_id": "drug.celecoxib",
+      "field": "drug_interactions_zh",
+      "value": [
+        "抗凝血劑（如華法林與直接口服抗凝劑）、抗血小板藥與血清素再吸收抑制劑：協同增加嚴重腸胃道與全身出血風險。",
+        "血管張力素轉換酶抑制劑、血管張力素受體阻斷劑、乙型阻斷劑與利尿劑：減弱降壓或利尿效果並增加急性腎損傷風險。",
+        "細胞色素氧化酶二型抑制劑（如氟康唑）或慢代謝基因型：血中藥物濃度升高，起始劑量須減半。",
+        "鋰鹽與胺甲喋呤：腎清除下降致中毒風險上升；環孢素：增加腎毒性。"
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "locator": "FDA DailyMed SPL §7 Table 3 & §8.3 — Celecoxib"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.celecoxib.pregnancy_lactation_en",
+      "op": "deepen",
+      "record_id": "drug.celecoxib",
+      "field": "pregnancy_lactation_en",
+      "expect": "Use of NSAIDs, including celecoxib, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Limit dose/duration between about 20 and 30 weeks gestation; avoid use at about 30 weeks gestation and later. Lactation: limited data from 3 published reports (12 breastfeeding women) showed low levels of celecoxib in breast milk (calculated average infant dose 10-40 mcg/kg/day, <1% of weight-based therapeutic dose for a 2-year-old).",
+      "value": "Use of NSAIDs, including celecoxib, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Limit dose/duration between about 20 and 30 weeks gestation; avoid use at about 30 weeks gestation and later. Lactation: limited data from 3 published reports (12 breastfeeding women) showed low levels of celecoxib in breast milk (calculated average infant dose 10-40 mcg/kg/day, <1% of weight-based therapeutic dose for a 2-year-old). Females of reproductive potential (§8.3): NSAIDs may delay or prevent rupture of ovarian follicles (reversible female infertility); consider withdrawal in women experiencing difficulty conceiving.",
+      "reason": "Split multi-field celecoxib delta: add §8.3 reversible female infertility precaution.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "locator": "FDA DailyMed SPL §7 Table 3 & §8.3 — Celecoxib"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.celecoxib.pregnancy_lactation_zh",
+      "op": "deepen",
+      "record_id": "drug.celecoxib",
+      "field": "pregnancy_lactation_zh",
+      "expect": "NSAID(含塞來昔布)可能造成胎兒動脈導管早閉及胎兒腎功能異常,導致羊水過少,部分病例併發新生兒腎功能損傷。妊娠約 20 至 30 週間應限制劑量與療程;妊娠約 30 週起及之後應避免使用。哺乳:3 篇已發表報告(共 12 位哺乳婦女)之有限資料顯示乳汁中塞來昔布濃度低(推算嬰兒平均每日劑量 10-40 mcg/kg,低於 2 歲兒童體重校正治療劑量之 1%)。",
+      "value": "NSAID(含塞來昔布)可能造成胎兒動脈導管早閉及胎兒腎功能異常,導致羊水過少,部分病例併發新生兒腎功能損傷。妊娠約 20 至 30 週間應限制劑量與療程;妊娠約 30 週起及之後應避免使用。哺乳:3 篇已發表報告(共 12 位哺乳婦女)之有限資料顯示乳汁中塞來昔布濃度低(推算嬰兒平均每日劑量 10-40 mcg/kg,低於 2 歲兒童體重校正治療劑量之 1%)。 具生育能力女性：非類固醇消炎止痛藥可能延遲或阻止濾泡破裂而致可逆性女性不孕，備孕困難者應考慮停藥。",
+      "reason": "Split multi-field celecoxib delta (ZH companion for §8.3 reversible female infertility).",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d799328f-9ea0-4b64-9667-8feaa97f150c",
+          "locator": "FDA DailyMed SPL §7 Table 3 & §8.3 — Celecoxib"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.atropine.dailymed_setid",
+      "op": "correct",
+      "record_id": "drug.atropine",
+      "field": "dailymed_setid",
+      "expect": "a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+      "value": "4a4fa6e8-0e0a-0e76-e054-00144ff8d46c",
+      "reason": "Replace ophthalmic eye-drop setid with verified parenteral Atropine Sulfate Injection setid matching systemic pharmacology scope.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4a4fa6e8-0e0a-0e76-e054-00144ff8d46c",
+          "locator": "FDA DailyMed SPL — N/A (ATROPINE SULFATE INJECTION USP, 1 MG/0.7 ML) INJECTION N/A (ATROPINE SULFATE INJECTION USP, 0.5 MG/0.7 ML) INJECTION N/A (ATROPINE INJECTION, 2 MG) INJECTION [RAFA LABORATORIES, LTD.] (parenteral systemic route replacing ophthalmic eye-drop setid)"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.atropine.dailymed_url",
+      "op": "correct",
+      "record_id": "drug.atropine",
+      "field": "dailymed_url",
+      "expect": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a116af5c-ba4c-408c-9a02-4bc33772aa8d",
+      "value": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a4fa6e8-0e0a-0e76-e054-00144ff8d46c",
+      "reason": "Align DailyMed URL to parenteral Atropine Sulfate Injection setid.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4a4fa6e8-0e0a-0e76-e054-00144ff8d46c",
+          "locator": "FDA DailyMed SPL — N/A (ATROPINE SULFATE INJECTION USP, 1 MG/0.7 ML) INJECTION N/A (ATROPINE SULFATE INJECTION USP, 0.5 MG/0.7 ML) INJECTION N/A (ATROPINE INJECTION, 2 MG) INJECTION [RAFA LABORATORIES, LTD.] (parenteral systemic route replacing ophthalmic eye-drop setid)"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.atropine.drug_interactions_en",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "drug_interactions_en",
+      "value": [
+        "Mexiletine: atropine delays gastrointestinal absorption of oral mexiletine without changing overall bioavailability.",
+        "Other anticholinergic agents (e.g., tricyclic antidepressants, first-generation antihistamines, antispasmodics): additive antimuscarinic adverse effects (dry mouth, urinary retention, blurred vision, delirium, hyperthermia).",
+        "Agents sensitive to delayed gastric emptying: altered absorption rate when co-administered with systemic atropine."
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4a4fa6e8-0e0a-0e76-e054-00144ff8d46c",
+          "locator": "FDA DailyMed SPL — N/A (ATROPINE SULFATE INJECTION USP, 1 MG/0.7 ML) INJECTION N/A (ATROPINE SULFATE INJECTION USP, 0.5 MG/0.7 ML) INJECTION N/A (ATROPINE INJECTION, 2 MG) INJECTION [RAFA LABORATORIES, LTD.] (parenteral systemic route replacing ophthalmic eye-drop setid)"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.pharm_split.drug.atropine.drug_interactions_zh",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "drug_interactions_zh",
+      "value": [
+        "美西律：阿托品會延遲口服美西律之腸胃吸收，但不改變總體生體可用率。",
+        "其他抗膽鹼藥物（如三環抗憂鬱藥、第一代抗組織胺、解痙藥）：具相加抗毒蕈鹼不良反應（口乾、尿滯留、視力模糊、譫妄、高熱）。",
+        "受胃排空延遲影響之口服藥物：與全身性阿托品併用時可能改變吸收速率。"
+      ],
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "4a4fa6e8-0e0a-0e76-e054-00144ff8d46c",
+          "locator": "FDA DailyMed SPL — N/A (ATROPINE SULFATE INJECTION USP, 1 MG/0.7 ML) INJECTION N/A (ATROPINE SULFATE INJECTION USP, 0.5 MG/0.7 ML) INJECTION N/A (ATROPINE INJECTION, 2 MG) INJECTION [RAFA LABORATORIES, LTD.] (parenteral systemic route replacing ophthalmic eye-drop setid)"
+        }
+      ]
+    }
+  ]
+}

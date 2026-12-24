@@ -3,102 +3,9 @@
   "package_id": "package07",
   "batch": "native_safety_9_records",
   "branch": "antigravity/p07-herbal-safety-native-patch-20261221",
-  "base_main_sha": "92f699b875f059c455adc8d73ac87e87d2e5f5d7",
-  "scope": "Convert P07/P07 Batch 2 9-record high-risk herbal/formula safety audits (Chuan Wu & Cao Wu verified separately) against live origin/main ab129e42 into native acuting-knowledge-patch-v1, skipping already-landed fixes and correcting mis-cited NBK548723 -> NBK548777 + PMID:21264326.",
+  "base_main_sha": "fa8b3248",
+  "scope": "P07 herbal safety patch cleaned against origin/main fa8b3248: 8 superseded Gan Cao (3) & Dan Shen (5) items removed (already landed in sol_safety_20261221 / 1efdf9a7), 35 active herbal items preserved, plus 2 verified herb.xi_yang_shen (American ginseng) warfarin RCT items (PMID 15238367) reassigned from herb.ren_shen.",
   "items": [
-    {
-      "item_id": "package07.native_safety.herb.gan_cao.cautions",
-      "op": "correct",
-      "record_id": "herb.gan_cao",
-      "field": "cautions",
-      "expect": "甘草注意事項重點\n禁忌與京大戟、芫花、甘遂同用。\n實證中滿腹脹忌服。\n濕盛脹滿、浮腫者不宜使用。\n久服較大劑量的生甘草可引起浮腫。\n甘草流浸膏在治療胃潰瘍時，易發生血壓增高、浮腫等症狀。\n長期高劑量服用甘草甜素（每日超過 500mg，連續服用 1 個月），可能產生「假性醛固酮減少症」。",
-      "value": "甘草注意事項重點\n禁忌與京大戟、芫花、甘遂同用。\n實證中滿腹脹忌服。\n濕盛脹滿、浮腫者不宜使用。\n久服較大劑量的生甘草可引起浮腫。\n甘草流浸膏在治療胃潰瘍時，易發生血壓增高、浮腫等症狀。\n長期或過量攝取甘草甜素（高齡、高血壓或併服利尿劑／digoxin 等敏感族群每日 ≥100 mg 即可能誘發，非僅 >500 mg／日連續 1 個月），可能產生「假性醛固酮增多症」（高血壓、低血鉀、水腫與心律不整風險）。",
-      "reason": "Legacy cautions string on origin/main still retains opposite-meaning typo \"假性醛固酮減少症\" (fixed in cautions_zh[2] only) and overly lenient >500 mg/day threshold.",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "33481180",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/33481180/",
-          "locator": "J Nat Med 2021 — licorice-induced pseudoaldosteronism causative agents"
-        },
-        {
-          "type": "guideline",
-          "id": "EU-SCF-2003-Glycyrrhizin",
-          "url": "https://www.fda.gov/consumers/consumer-updates/black-licorice-trick-or-treat",
-          "locator": "EU SCF 2003 100 mg/day glycyrrhizic acid upper limit; US FDA Consumer Update on black licorice hypokalemia/arrhythmia (adults >=40y)"
-        }
-      ]
-    },
-    {
-      "item_id": "package07.native_safety.herb.gan_cao.cautions_zh",
-      "op": "correct",
-      "record_id": "herb.gan_cao",
-      "field": "cautions_zh",
-      "expect": [
-        "久服較大劑量的生甘草可引起浮腫。",
-        "甘草流浸膏用於胃潰瘍時，易發生血壓增高、浮腫。",
-        "長期高劑量服用甘草甜素（每日超過 500mg，連續 1 個月）可能產生假性醛固酮增多症。",
-        "American Dragon 列高血壓、水腫、高血糖狀態、骨質疏鬆者慎用。",
-        "American Dragon 列可能改變皮質類固醇藥效；與毛地黃類強心苷（digoxin）併用需慎。"
-      ],
-      "value": [
-        "久服較大劑量的生甘草可引起浮腫。",
-        "甘草流浸膏用於胃潰瘍時，易發生血壓增高、浮腫。",
-        "長期或過量攝取甘草甜素（glycyrrhizin）經代謝物抑制腎臟 11β-HSD2，可引發假性醛固酮增多症（高血壓、低血鉀、水腫、代謝性鹼中毒，並可因低血鉀誘發 QT 延長／尖端扭轉型心律不整）；歐盟 SCF（2003）、WHO 與美國 FDA 警訊顯示高齡、高血壓或併服排鉀利尿劑／皮質類固醇／毛地黃（digoxin）者每日攝取 ≥100 mg 甘草甜素即可能誘發，並非僅於 >500 mg／日連續 1 個月才發生（去甘草甜素製劑 DGL 風險不同）。",
-        "American Dragon 列高血壓、水腫、高血糖狀態、骨質疏鬆者慎用。",
-        "American Dragon 列可能改變皮質類固醇藥效；與毛地黃類強心苷（digoxin）併用需慎。"
-      ],
-      "reason": "Correct dangerously lenient >500 mg/day for 1 month glycyrrhizin threshold in index 2 to EU SCF/WHO/FDA >=100 mg/day susceptible threshold and add hypokalemia/QTc/digoxin/diuretic warning while preserving items 0,1,3,4.",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "33481180",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/33481180/",
-          "locator": "J Nat Med 2021 — licorice-induced pseudoaldosteronism causative agents"
-        },
-        {
-          "type": "guideline",
-          "id": "EU-SCF-2003-Glycyrrhizin",
-          "url": "https://www.fda.gov/consumers/consumer-updates/black-licorice-trick-or-treat",
-          "locator": "EU SCF 2003 100 mg/day glycyrrhizic acid upper limit; US FDA Consumer Update on black licorice hypokalemia/arrhythmia (adults >=40y)"
-        }
-      ]
-    },
-    {
-      "item_id": "package07.native_safety.herb.gan_cao.cautions_en",
-      "op": "correct",
-      "record_id": "herb.gan_cao",
-      "field": "cautions_en",
-      "expect": [
-        "Long-term use of larger doses of raw Gan Cao can cause edema.",
-        "Licorice fluid extract used for gastric ulcer readily raises blood pressure and causes edema.",
-        "Prolonged high-dose glycyrrhizin (>500 mg/day for a month) may cause pseudoaldosteronism.",
-        "American Dragon lists caution in hypertension, edema, hyperglycemic states and osteoporosis.",
-        "American Dragon notes it may alter the effect of corticosteroids; use cautiously with cardiac glycosides such as digoxin."
-      ],
-      "value": [
-        "Long-term use of larger doses of raw Gan Cao can cause edema.",
-        "Licorice fluid extract used for gastric ulcer readily raises blood pressure and causes edema.",
-        "Repeated or excessive glycyrrhizin intake inhibits renal 11-beta-HSD2 via glycyrrhetinic acid, causing pseudohyperaldosteronism (hypertension, hypokalemia, edema, metabolic alkalosis, and hypokalemia-triggered QTc prolongation / torsades de pointes). EU SCF (2003), WHO, and US FDA advisories document reactions at >=100 mg/day glycyrrhizic acid in susceptible, elderly, hypertensive, or diuretic/corticosteroid/digoxin-treated patients—not only above 500 mg/day for 1 month (deglycyrrhizinated licorice [DGL] differs).",
-        "American Dragon lists caution in hypertension, edema, hyperglycemic states and osteoporosis.",
-        "American Dragon notes it may alter the effect of corticosteroids; use cautiously with cardiac glycosides such as digoxin."
-      ],
-      "reason": "Bilingual English pair for cautions_zh index 2 pseudoaldosteronism threshold correction (>=100 mg/day vs >500 mg/day) and hypokalemia/arrhythmia warning.",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "33481180",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/33481180/",
-          "locator": "J Nat Med 2021 — licorice-induced pseudoaldosteronism causative agents"
-        },
-        {
-          "type": "guideline",
-          "id": "EU-SCF-2003-Glycyrrhizin",
-          "url": "https://www.fda.gov/consumers/consumer-updates/black-licorice-trick-or-treat",
-          "locator": "EU SCF 2003 100 mg/day glycyrrhizic acid upper limit; US FDA Consumer Update on black licorice hypokalemia/arrhythmia (adults >=40y)"
-        }
-      ]
-    },
     {
       "item_id": "package07.native_safety.herb.gan_cao.modern_functions_zh",
       "op": "correct",
@@ -206,178 +113,6 @@
           "id": "EU-SCF-2003-Glycyrrhizin",
           "url": "https://www.fda.gov/consumers/consumer-updates/black-licorice-trick-or-treat",
           "locator": "EU SCF 2003 100 mg/day glycyrrhizic acid upper limit; US FDA Consumer Update on black licorice hypokalemia/arrhythmia (adults >=40y)"
-        }
-      ]
-    },
-    {
-      "item_id": "package07.native_safety.herb.dan_shen.cautions",
-      "op": "correct",
-      "record_id": "herb.dan_shen",
-      "field": "cautions",
-      "expect": "丹參注意事項\n無瘀血者慎服：丹參具有活血化瘀的作用，若非瘀血證狀，應慎用。\n孕婦忌用：丹參活血化瘀，孕婦使用恐對胎兒造成影響。\n月經期間忌用：丹參活血化瘀，月經期間使用恐加重月經量。\n腹瀉者忌用：丹參促進腸道蠕動，腹瀉者使用恐加重病情。\n血壓過高者忌用：丹參擴張血管，血壓過高者使用恐導致血壓進一步升高。\n出血性疾病患者忌用：丹參活血化瘀，出血性疾病患者使用恐加重病情。",
-      "value": "丹參注意事項\n無瘀血者慎服：丹參具有活血化瘀的作用，若非瘀血證狀，應慎用。\n孕婦忌用：丹參活血化瘀，孕婦使用恐對胎兒造成影響。\n月經期間忌用：丹參活血化瘀，月經期間使用恐加重月經量。\n腹瀉者忌用：丹參促進腸道蠕動，腹瀉者使用恐加重病情。\n低血壓患者慎用：丹參可能擴張血管並降低血壓；使用丹參注射製劑時尤應監測血壓與過敏反應（口服煎劑與靜脈注射劑風險不同）。\n出血性疾病患者忌用：丹參活血化瘀，出血性疾病患者使用恐加重病情。",
-      "reason": "Legacy cautions string on origin/main still contains self-contradictory \"血壓過高者忌用：丹參擴張血管，血壓過高者使用恐導致血壓進一步升高\" (already corrected in cautions_zh[4] only).",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "11302416",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11302416/",
-          "locator": "Chan TYK, Ann Pharmacother 2001 — warfarin and danshen human case reports & PK/PD interaction"
-        },
-        {
-          "type": "dailymed",
-          "id": "4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "locator": "FDA Digoxin DailyMed SPL §7 Drug Interactions / Laboratory Test Interactions (names Danshen assay interference)"
-        },
-        {
-          "type": "pharmacopoeia",
-          "id": "ChP-2020-Salviae-Miltiorrhizae-Radix",
-          "locator": "Chinese Pharmacopoeia 2020 — Salviae Miltiorrhizae Radix et Rhizoma canonical actions (活血祛瘀、通經止痛、清心除煩、涼血消癰; NOT 止血)"
-        }
-      ]
-    },
-    {
-      "item_id": "package07.native_safety.herb.dan_shen.cautions_zh",
-      "op": "deepen",
-      "record_id": "herb.dan_shen",
-      "field": "cautions_zh",
-      "expect": [
-        "無瘀血者慎服：丹參具有活血化瘀的作用，若非瘀血證狀，應慎用。",
-        "孕婦忌用：丹參活血化瘀，孕婦使用恐對胎兒造成影響。",
-        "月經期間忌用：丹參活血化瘀，月經期間使用恐加重月經量。",
-        "腹瀉者忌用：丹參促進腸道蠕動，腹瀉者使用恐加重病情。",
-        "丹參可能擴張血管並降低血壓,低血壓患者慎用;使用丹參注射製劑時尤應監測血壓。",
-        "出血性疾病患者忌用：丹參活血化瘀，出血性疾病患者使用恐加重病情。"
-      ],
-      "value": [
-        "無瘀血者慎服：丹參具有活血化瘀的作用，若非瘀血證狀，應慎用。",
-        "孕婦忌用：丹參活血化瘀，孕婦使用恐對胎兒造成影響。",
-        "月經期間忌用：丹參活血化瘀，月經期間使用恐加重月經量。",
-        "腹瀉者忌用：丹參促進腸道蠕動，腹瀉者使用恐加重病情。",
-        "丹參可能擴張血管並降低血壓,低血壓患者慎用;使用丹參注射製劑時尤應監測血壓。",
-        "出血性疾病患者忌用：丹參活血化瘀，出血性疾病患者使用恐加重病情。",
-        "高優先藥物交互（人體病例與藥動／藥效研究）：併服 warfarin 可顯著升高 INR 與增加嚴重出血風險，原則上避免併用；併服抗血小板藥（aspirin、clopidogrel）或直接口服抗凝劑（DOACs）須警戒出血（臨床前／藥效學分層）。",
-        "檢驗干擾（FDA Digoxin 仿單具名警告）：丹參成分與部分血清地高辛（digoxin）免疫分析試劑具交叉反應，可能導致偽高或偽低之檢驗值（屬檢驗干擾而非真實游離藥物濃度變化，須告知檢驗與處方醫師）。"
-      ],
-      "reason": "Preserve all 6 existing items (including already-fixed BP note at index 4) and append human warfarin INR/bleeding interaction (PMID:11302416) and FDA Digoxin SPL immunoassay interference.",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "11302416",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11302416/",
-          "locator": "Chan TYK, Ann Pharmacother 2001 — warfarin and danshen human case reports & PK/PD interaction"
-        },
-        {
-          "type": "dailymed",
-          "id": "4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "locator": "FDA Digoxin DailyMed SPL §7 Drug Interactions / Laboratory Test Interactions (names Danshen assay interference)"
-        },
-        {
-          "type": "pharmacopoeia",
-          "id": "ChP-2020-Salviae-Miltiorrhizae-Radix",
-          "locator": "Chinese Pharmacopoeia 2020 — Salviae Miltiorrhizae Radix et Rhizoma canonical actions (活血祛瘀、通經止痛、清心除煩、涼血消癰; NOT 止血)"
-        }
-      ]
-    },
-    {
-      "item_id": "package07.native_safety.herb.dan_shen.cautions_en",
-      "op": "deepen",
-      "record_id": "herb.dan_shen",
-      "field": "cautions_en",
-      "expect": [
-        "Use cautiously without Blood stasis — Dan Shen invigorates the Blood and dispels stasis, and should be used cautiously absent a Blood-stasis pattern.",
-        "Contraindicated in pregnancy — Dan Shen invigorates the Blood and dispels stasis, which may affect the fetus.",
-        "Contraindicated during menstruation — Dan Shen invigorates the Blood and dispels stasis, which may increase menstrual flow.",
-        "Contraindicated in diarrhea — Dan Shen promotes intestinal motility, which may worsen diarrhea.",
-        "Dan Shen may dilate blood vessels and lower blood pressure; use cautiously in hypotension. Blood pressure should be monitored especially closely when using Dan Shen injectable preparations.",
-        "Contraindicated in bleeding disorders — Dan Shen invigorates the Blood and dispels stasis, which may worsen bleeding disorders."
-      ],
-      "value": [
-        "Use cautiously without Blood stasis — Dan Shen invigorates the Blood and dispels stasis, and should be used cautiously absent a Blood-stasis pattern.",
-        "Contraindicated in pregnancy — Dan Shen invigorates the Blood and dispels stasis, which may affect the fetus.",
-        "Contraindicated during menstruation — Dan Shen invigorates the Blood and dispels stasis, which may increase menstrual flow.",
-        "Contraindicated in diarrhea — Dan Shen promotes intestinal motility, which may worsen diarrhea.",
-        "Dan Shen may dilate blood vessels and lower blood pressure; use cautiously in hypotension. Blood pressure should be monitored especially closely when using Dan Shen injectable preparations.",
-        "Contraindicated in bleeding disorders — Dan Shen invigorates the Blood and dispels stasis, which may worsen bleeding disorders.",
-        "HIGH-PRIORITY HUMAN DRUG INTERACTION: Co-administration with warfarin has documented human case reports and PK/PD evidence of marked INR elevation and serious bleeding—avoid combination; maintain precautionary bleeding vigilance with antiplatelets (aspirin, clopidogrel) or DOACs (preclinical/pharmacodynamic tier).",
-        "LABORATORY ASSAY INTERFERENCE (FDA Digoxin SPL named): Danshen constituents cross-react with certain serum digoxin immunoassays, causing falsely elevated or reduced measured digoxin levels without necessarily changing free drug concentration—notify clinician/lab."
-      ],
-      "reason": "Bilingual English pair deepening cautions_en with human warfarin interaction and FDA Digoxin SPL lab assay interference.",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "11302416",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11302416/",
-          "locator": "Chan TYK, Ann Pharmacother 2001 — warfarin and danshen human case reports & PK/PD interaction"
-        },
-        {
-          "type": "dailymed",
-          "id": "4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "locator": "FDA Digoxin DailyMed SPL §7 Drug Interactions / Laboratory Test Interactions (names Danshen assay interference)"
-        },
-        {
-          "type": "pharmacopoeia",
-          "id": "ChP-2020-Salviae-Miltiorrhizae-Radix",
-          "locator": "Chinese Pharmacopoeia 2020 — Salviae Miltiorrhizae Radix et Rhizoma canonical actions (活血祛瘀、通經止痛、清心除煩、涼血消癰; NOT 止血)"
-        }
-      ]
-    },
-    {
-      "item_id": "package07.native_safety.herb.dan_shen.functions_zh_idx1",
-      "op": "correct",
-      "record_id": "herb.dan_shen",
-      "field": "functions_zh[1]",
-      "expect": "止血",
-      "value": "清心除煩（依《中國藥典》更正原誤植之「止血」，避免與活血化瘀／抗血小板作用矛盾）",
-      "reason": "Remove contradictory unsourced \"止血\" at functions_zh[1] and align with canonical Chinese Pharmacopoeia 2020 action 清心除煩 (uses indexed subpath because herb.dan_shen pairs functions_zh with actions_en rather than functions_en).",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "11302416",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11302416/",
-          "locator": "Chan TYK, Ann Pharmacother 2001 — warfarin and danshen human case reports & PK/PD interaction"
-        },
-        {
-          "type": "dailymed",
-          "id": "4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "locator": "FDA Digoxin DailyMed SPL §7 Drug Interactions / Laboratory Test Interactions (names Danshen assay interference)"
-        },
-        {
-          "type": "pharmacopoeia",
-          "id": "ChP-2020-Salviae-Miltiorrhizae-Radix",
-          "locator": "Chinese Pharmacopoeia 2020 — Salviae Miltiorrhizae Radix et Rhizoma canonical actions (活血祛瘀、通經止痛、清心除煩、涼血消癰; NOT 止血)"
-        }
-      ]
-    },
-    {
-      "item_id": "package07.native_safety.herb.dan_shen.actions_en_idx1",
-      "op": "correct",
-      "record_id": "herb.dan_shen",
-      "field": "actions_en[1]",
-      "expect": "Stop Bleeding",
-      "value": "Clears Heart Fire and relieves irritability (corrected from erroneous import \"Stop Bleeding\", which contradicted Blood-invigorating/antiplatelet activity per ChP 2020)",
-      "reason": "Bilingual English pair for functions_zh[1] replacing contradictory \"Stop Bleeding\" with canonical ChP 2020 action.",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "11302416",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11302416/",
-          "locator": "Chan TYK, Ann Pharmacother 2001 — warfarin and danshen human case reports & PK/PD interaction"
-        },
-        {
-          "type": "dailymed",
-          "id": "4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ba277b9-65c2-4361-b8da-eb91068d3076",
-          "locator": "FDA Digoxin DailyMed SPL §7 Drug Interactions / Laboratory Test Interactions (names Danshen assay interference)"
-        },
-        {
-          "type": "pharmacopoeia",
-          "id": "ChP-2020-Salviae-Miltiorrhizae-Radix",
-          "locator": "Chinese Pharmacopoeia 2020 — Salviae Miltiorrhizae Radix et Rhizoma canonical actions (活血祛瘀、通經止痛、清心除煩、涼血消癰; NOT 止血)"
         }
       ]
     },
@@ -1687,6 +1422,74 @@
           "id": "Japan-PMDA-MHLW-TJ9-1996",
           "url": "https://www.pmda.go.jp/english/",
           "locator": "Japan PMDA / MHLW 1996 Emergency Safety Information & Tsumura TJ-9 Sho-saiko-to Package Insert §2 Contraindications (interferon, liver cirrhosis, liver cancer, platelets <=100,000/mm3) & §11.1 Clinically Significant Adverse Reactions"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.native_safety.herb.xi_yang_shen.cautions_zh",
+      "op": "deepen",
+      "record_id": "herb.xi_yang_shen",
+      "field": "cautions_zh",
+      "expect": [
+        "中陽衰微，胃有寒濕者忌服，因西洋參性寒涼，容易傷及脾胃陽氣。",
+        "臟寒者服之，即作腹痛，鬱火服之，火不透發，反生寒熱。",
+        "忌鐵器及火炒，因鐵器和火炒會破壞西洋參中的有效成分。",
+        "不宜與藜蘆同用，因藜蘆具有毒性，與西洋參同用可能產生不良反應。",
+        "患有自體免疫性疾病的人士，如多發性硬化、風濕性關節炎等，不宜服用西洋參，因其具有增強免疫力的功效，可能導致病情加重。",
+        "免疫系統過度活躍的患者應慎用，如炎症性腸病等，因西洋參會進一步增強免疫力，可能加重症狀。",
+        "嚴重心臟病患者應慎用西洋參，因其具有強心作用，可能加重心臟負擔。"
+      ],
+      "value": [
+        "中陽衰微，胃有寒濕者忌服，因西洋參性寒涼，容易傷及脾胃陽氣。",
+        "臟寒者服之，即作腹痛，鬱火服之，火不透發，反生寒熱。",
+        "忌鐵器及火炒，因鐵器和火炒會破壞西洋參中的有效成分。",
+        "不宜與藜蘆同用，因藜蘆具有毒性，與西洋參同用可能產生不良反應。",
+        "患有自體免疫性疾病的人士，如多發性硬化、風濕性關節炎等，不宜服用西洋參，因其具有增強免疫力的功效，可能導致病情加重。",
+        "免疫系統過度活躍的患者應慎用，如炎症性腸病等，因西洋參會進一步增強免疫力，可能加重症狀。",
+        "嚴重心臟病患者應慎用西洋參，因其具有強心作用，可能加重心臟負擔。",
+        "與華法林併用須監測國際標準化比值：一項納入二十名年輕健康受試者的隨機雙盲安慰劑對照試驗顯示，西洋參可顯著降低華法林最高國際標準化比值與血中藥物曲線下面積；臨床研究對象非長期治療劑量病人，惟開始或停用西洋參時仍應與開藥醫師共同追蹤凝血數值。"
+      ],
+      "reason": "Reassign verified PMID 15238367 (Panax quinquefolius / American ginseng warfarin RCT, n=20 healthy volunteers) from herb.ren_shen to the studied species herb.xi_yang_shen.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "15238367",
+          "locator": "Yuan CS et al. Ann Intern Med. 2004;141(1):23-27 — American ginseng (Panax quinquefolius) reduces warfarin's effect in healthy patients (RCT, n=20)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15238367/"
+        }
+      ]
+    },
+    {
+      "item_id": "package07.native_safety.herb.xi_yang_shen.cautions_en",
+      "op": "deepen",
+      "record_id": "herb.xi_yang_shen",
+      "field": "cautions_en",
+      "expect": [
+        "Contraindicated in declining Middle Yang with Stomach Cold-Damp — Xi Yang Shen's cold nature can readily damage Spleen-Stomach Yang Qi.",
+        "In those with internal Cold, it can cause abdominal pain; in constrained Fire, it fails to vent the Fire and instead produces alternating chills and fever.",
+        "Avoid processing with iron implements or dry-frying — these can destroy its active constituents.",
+        "Avoid combining with Li Lu (Veratrum) — Li Lu is toxic, and concurrent use with Xi Yang Shen may cause adverse reactions.",
+        "Not suitable in autoimmune disease such as multiple sclerosis or rheumatoid arthritis — its immune-enhancing action may worsen the condition.",
+        "Use cautiously in overactive immune conditions such as inflammatory bowel disease — it may further enhance immunity and aggravate symptoms.",
+        "Use cautiously in severe heart disease — its cardiotonic action may increase cardiac burden."
+      ],
+      "value": [
+        "Contraindicated in declining Middle Yang with Stomach Cold-Damp — Xi Yang Shen's cold nature can readily damage Spleen-Stomach Yang Qi.",
+        "In those with internal Cold, it can cause abdominal pain; in constrained Fire, it fails to vent the Fire and instead produces alternating chills and fever.",
+        "Avoid processing with iron implements or dry-frying — these can destroy its active constituents.",
+        "Avoid combining with Li Lu (Veratrum) — Li Lu is toxic, and concurrent use with Xi Yang Shen may cause adverse reactions.",
+        "Not suitable in autoimmune disease such as multiple sclerosis or rheumatoid arthritis — its immune-enhancing action may worsen the condition.",
+        "Use cautiously in overactive immune conditions such as inflammatory bowel disease — it may further enhance immunity and aggravate symptoms.",
+        "Use cautiously in severe heart disease — its cardiotonic action may increase cardiac burden.",
+        "Monitor INR when combined with warfarin: a randomized, double-blind, placebo-controlled trial in 20 healthy young volunteers showed American ginseng (Panax quinquefolius) significantly reduced peak INR (difference -0.19; 95% CI -0.36 to -0.07; P = 0.0012) and plasma warfarin AUC; although studied in healthy volunteers rather than patients on chronic therapeutic warfarin, INR monitoring with the prescribing clinician is advised when starting or stopping American ginseng."
+      ],
+      "reason": "Bilingual EN companion for verified PMID 15238367 (American ginseng / Panax quinquefolius warfarin RCT, n=20 healthy volunteers) on herb.xi_yang_shen.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "15238367",
+          "locator": "Yuan CS et al. Ann Intern Med. 2004;141(1):23-27 — American ginseng (Panax quinquefolius) reduces warfarin's effect in healthy patients (RCT, n=20)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15238367/"
         }
       ]
     }

@@ -39,5 +39,44 @@
       "bytes": 13782,
       "sha256": "000bc742f01a544c3e7fa7b14b4f1644edb7dc24c9afd01f8cc977e83b569e7d"
     }
-  ]
+  ],
+  "phase2_consolidation_repair_20261223": {
+    "base_main_sha": "fa8b3248",
+    "superseded_removed_count": 2,
+    "superseded_removed_ids": [
+      "package07.native_safety.herb.gan_cao.cautions",
+      "package07.native_safety.herb.gan_cao.cautions_zh",
+      "package07.native_safety.herb.gan_cao.cautions_en",
+      "package07.native_safety.herb.dan_shen.cautions",
+      "package07.native_safety.herb.dan_shen.cautions_zh",
+      "package07.native_safety.herb.dan_shen.cautions_en",
+      "package07.native_safety.herb.dan_shen.functions_zh_idx1",
+      "package07.native_safety.herb.dan_shen.actions_en_idx1"
+    ],
+    "herbal_patch_items_after": 37,
+    "pmid_15238367_verified_reassignment": {
+      "pmid": "15238367",
+      "citation": "Yuan CS et al. Ann Intern Med. 2004;141(1):23-27",
+      "studied_species": "American ginseng (Panax quinquefolius) -> herb.xi_yang_shen (NOT herb.ren_shen)",
+      "population_limitation": "20 young healthy volunteers rather than patients on chronic therapeutic warfarin",
+      "items_added": [
+        "package07.native_safety.herb.xi_yang_shen.cautions_zh",
+        "package07.native_safety.herb.xi_yang_shen.cautions_en"
+      ]
+    },
+    "western_8_drugs_split_reconciliation": {
+      "patch_file": "data/staging/package07/p07_pharm_8_drugs_split.patch.json",
+      "total_atomic_items": 16,
+      "metformin": "4 single-field items (pregnancy_lactation_en/_zh, warnings_en/_zh)",
+      "alprazolam": "2 single-field items (drug_interactions_en/_zh >65y digoxin); pregnancy_lactation already covered on main",
+      "lorazepam": "0 items needed — neonatal sedation/withdrawal & psychiatric pregnancy exposure registry already present on main fa8b3248",
+      "sertraline": "2 single-field items (pregnancy_lactation_en/_zh §8.1 PPHN); DDI already covered on main",
+      "zolpidem": "0 items needed — opioid respiratory depression, late 3rd-trimester neonatal signs & 23h lactation pump-and-discard already present on main fa8b3248",
+      "celecoxib": "4 single-field items (drug_interactions_en/_zh fill, pregnancy_lactation_en/_zh §8.3)",
+      "atropine": "4 single-field items (dailymed_setid -> 4a4fa6e8-0e0a-0e76-e054-00144ff8d46c, dailymed_url, drug_interactions_en/_zh); PLLR pregnancy text deferred pending verbatim SPL §8 XML check rather than inventing prose",
+      "mannitol": "dailymed_setid (0d914965-7001-45cb-ba51-d7c5964b05bc) already landed on main fa8b3248; empty §5/§7/§8 fields left honest open gap pending live Osmitrol SPL XML extraction"
+    },
+    "source_recheck_queue_untouched": true,
+    "canonical_writes_performed": 0
+  }
 }
