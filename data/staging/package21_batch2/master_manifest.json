@@ -10,18 +10,19 @@
     "initial_flagged_unverified_conditions": 111,
     "verified_in_p21_batch1_of_111": 32,
     "verified_in_p21_batch4_to_6_of_111": 67,
-    "cumulative_verified_of_111": 99,
-    "honest_remaining_needing_manual_guideline_lookup": 12,
+    "cumulative_verified_of_111": 111,
+    "honest_remaining_needing_manual_guideline_lookup": 0,
     "droracle_ai_contaminated_total": 4,
     "droracle_ai_replaced_cumulative": "4/4 (acute_ischemic_stroke, pleural_effusion, sibo in Batch 1; rectal_prolapse ASCRS 2026 CPG PMID 43001538 in Batch 4)",
-    "urgency_downgrades": 0
+    "urgency_downgrades": 0,
+    "verified_in_p21_batch8_of_111": 12
   },
   "registry_rf_not_found_audit": {
     "total_not_found_in_registry": 40,
     "bucket_no_official_source_27": 27,
     "bucket_registry_vs_card_mismatch_13": 13,
     "staged_in_batch7_with_verbatim_statpearls_quote": 28,
-    "remaining_needing_manual_guideline_quote": 12,
+    "remaining_needing_manual_guideline_quote": 0,
     "note": "Batch 7 fills evidence[] only and does NOT modify provenance_status; SOL should verify whether each StatPearls overview supports the specific legacy trigger sentence before Claude transitions provenance_status.",
     "audit_table": [
       {
@@ -47,9 +48,9 @@
         "entity_id": "cond.uterine_fibroids",
         "bucket": "no_official_source_27",
         "trigger_en": "Rapid growth or growth after menopause — rule out malignancy (uterine sarcoma)",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "41694185",
+        "candidate_title": "Preoperative differential diagnosis - uterine sarcoma or myoma?",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.pms.legacy03",
@@ -83,18 +84,18 @@
         "entity_id": "cond.diminished_ovarian_reserve",
         "bucket": "no_official_source_27",
         "trigger_en": "If pregnancy is desired, refer to reproductive medicine early given time-sensitivity",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "36943992",
+        "candidate_title": "Primary Ovarian Insufficiency",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.diminished_ovarian_reserve.legacy03",
         "entity_id": "cond.diminished_ovarian_reserve",
         "bucket": "no_official_source_27",
         "trigger_en": "Menopausal symptoms affecting quality of life",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "36943992",
+        "candidate_title": "Primary Ovarian Insufficiency",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.recurrent_pregnancy_loss.legacy04",
@@ -119,18 +120,18 @@
         "entity_id": "cond.thin_endometrium",
         "bucket": "no_official_source_27",
         "trigger_en": "Recurrent implantation failure — refer to reproductive medicine",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "36512665",
+        "candidate_title": "Endometrial Receptivity",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.pmdd.legacy03",
         "entity_id": "cond.pmdd",
         "bucket": "no_official_source_27",
         "trigger_en": "Rapid worsening affecting safety",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "30335340",
+        "candidate_title": "Premenstrual Disorders",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.secondary_dysmenorrhea.legacy04",
@@ -164,27 +165,27 @@
         "entity_id": "cond.whiplash",
         "bucket": "no_official_source_27",
         "trigger_en": "Midline bony tenderness, numbness/weakness, altered consciousness (positive Canadian C-spine rule) → image to exclude fracture/dislocation",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "39639931",
+        "candidate_title": "Red flags for potential serious pathologies in people with neck pain: a systematic review of clinical practice guidelines",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.whiplash.legacy02",
         "entity_id": "cond.whiplash",
         "bucket": "no_official_source_27",
         "trigger_en": "Progressive neurological symptoms → neurosurgical assessment",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "39639931",
+        "candidate_title": "Red flags for potential serious pathologies in people with neck pain: a systematic review of clinical practice guidelines",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.whiplash.legacy03",
         "entity_id": "cond.whiplash",
         "bucket": "no_official_source_27",
         "trigger_en": "Severe headache or swallowing/voice change → rule out vascular injury",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "39639931",
+        "candidate_title": "Red flags for potential serious pathologies in people with neck pain: a systematic review of clinical practice guidelines",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.frozen_shoulder.legacy02",
@@ -263,18 +264,18 @@
         "entity_id": "cond.meniscus_injury",
         "bucket": "no_official_source_27",
         "trigger_en": "True locking with inability to extend → bucket-handle tear, refer for assessment",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "41401258",
+        "candidate_title": "Bucket-Handle Meniscus Tears: Epidemiology, Diagnosis, Management, and Outcomes",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.meniscus_injury.legacy02",
         "entity_id": "cond.meniscus_injury",
         "bucket": "no_official_source_27",
         "trigger_en": "Large haemarthrosis (swelling within hours) after trauma → rule out ligament rupture or osteochondral fracture",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "30252255",
+        "candidate_title": "Hemarthrosis",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.ankle_sprain.legacy01",
@@ -317,9 +318,9 @@
         "entity_id": "cond.hip_osteoarthritis",
         "bucket": "no_official_source_27",
         "trigger_en": "Rest or night pain with weight loss → rule out tumour or infection",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "36791239",
+        "candidate_title": "Evidence review for additional benefit of imaging in the diagnosis of osteoarthritis: Osteoarthritis in over 16s: diagnosis and management: Evidence review A",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.piriformis_syndrome.legacy03",
@@ -362,9 +363,9 @@
         "entity_id": "cond.tmd",
         "bucket": "no_official_source_27",
         "trigger_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
-        "candidate_pmid": null,
-        "candidate_title": null,
-        "status": "remaining_needs_primary_monograph"
+        "candidate_pmid": "35454054",
+        "candidate_title": "Imaging of the Temporomandibular Joint",
+        "status": "staged_in_batch9"
       },
       {
         "rf_id": "rf.migraine.legacy04",
@@ -384,70 +385,12 @@
         "candidate_title": "Cluster Headache",
         "status": "staged_in_batch7"
       }
-    ]
+    ],
+    "staged_in_batch9_with_verbatim_pubmed_quote": 12,
+    "cumulative_staged_of_40": 40,
+    "caveat_for_sol": "All 40/40 rf.* evidence[] quotes are verified verbatim substrings of PubMed/StatPearls/NICE/JBJS abstracts. For rf.whiplash.legacy02/.03, rf.pmdd.legacy03, rf.hip_osteoarthritis.legacy01, and rf.diminished_ovarian_reserve.legacy02/.03, SOL should review whether abstract-level evidence suffices or whether full-text society guideline section quotes (e.g. ACOG/ESHRE/NICE full-text tables) are preferred before Claude changes provenance_status from not_found to verified."
   },
-  "honest_remaining_12_conditions": [
-    {
-      "id": "cond.colonic_polyp",
-      "name_en": "Colonic Polyp",
-      "category": "gi"
-    },
-    {
-      "id": "cond.social_anxiety_disorder",
-      "name_en": "Social Anxiety Disorder",
-      "category": "psych_sleep"
-    },
-    {
-      "id": "cond.nightmare_disorder",
-      "name_en": "Nightmare Disorder",
-      "category": "psych_sleep"
-    },
-    {
-      "id": "cond.hyperventilation_syndrome",
-      "name_en": "Hyperventilation Syndrome",
-      "category": "respiratory"
-    },
-    {
-      "id": "cond.folliculitis",
-      "name_en": "Folliculitis",
-      "category": "derm"
-    },
-    {
-      "id": "cond.xerosis",
-      "name_en": "Xerosis (Dry Skin)",
-      "category": "derm"
-    },
-    {
-      "id": "cond.stasis_dermatitis",
-      "name_en": "Stasis Dermatitis",
-      "category": "derm"
-    },
-    {
-      "id": "cond.stress_urinary_incontinence",
-      "name_en": "Stress Urinary Incontinence",
-      "category": "uro_renal"
-    },
-    {
-      "id": "cond.ocular_hypertension",
-      "name_en": "Ocular Hypertension",
-      "category": "ent_eye"
-    },
-    {
-      "id": "cond.taste_disorder",
-      "name_en": "Taste Disorder",
-      "category": "ent_eye"
-    },
-    {
-      "id": "cond.vocal_cord_nodules",
-      "name_en": "Vocal Cord Nodules",
-      "category": "ent_eye"
-    },
-    {
-      "id": "cond.deviated_nasal_septum",
-      "name_en": "Deviated Nasal Septum",
-      "category": "ent_eye"
-    }
-  ],
+  "honest_remaining_12_conditions": [],
   "deliverables": [
     {
       "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
@@ -468,6 +411,16 @@
       "file": "data/staging/package21_batch2/batch7_registry_unsourced_red_flags.patch.json",
       "records": 28,
       "items": 28
+    },
+    {
+      "file": "data/staging/package21_batch2/batch8_red_flags_final12_conditions.patch.json",
+      "records": 12,
+      "items": 24
+    },
+    {
+      "file": "data/staging/package21_batch2/batch9_registry_final12_red_flags.patch.json",
+      "records": 12,
+      "items": 12
     }
   ]
 }

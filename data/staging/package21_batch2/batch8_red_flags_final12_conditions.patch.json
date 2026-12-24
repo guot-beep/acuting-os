@@ -1,0 +1,546 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_clinical_safety_evidence_b2",
+  "batch": "batch8_red_flags_final12_conditions",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "3c58a110",
+  "scope": "P21-A Batch 8: Final 12 low-acuity conditions from the 111-card unverified red-flag backlog (bringing cumulative verified coverage to 111/111 with zero urgency downgrades).",
+  "items": [
+    {
+      "item_id": "package21_batch2.batch8.cond.colonic_polyp.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.colonic_polyp",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Cleveland Clinic: Colon Polyps — Different Types & Cancer Risk (my.clevelandclinic.org, retrieved 2026-08); FAP/Lynch surveillance framing: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Colorectal Polyps and Polyposis Syndromes (NBK430761; PMID 28613512, 2026)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 28613512); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613512",
+          "locator": "StatPearls NBK430761 — Colorectal Polyps and Polyposis Syndromes (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.colonic_polyp.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.colonic_polyp",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Cleveland Clinic: Colon Polyps — Different Types & Cancer Risk (my.clevelandclinic.org, retrieved 2026-08); FAP/Lynch surveillance framing: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Colorectal Polyps and Polyposis Syndromes (NBK430761; PMID 28613512, 2026)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 28613512); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "28613512",
+          "locator": "StatPearls NBK430761 — Colorectal Polyps and Polyposis Syndromes (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.social_anxiety_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.social_anxiety_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Social Anxiety Disorder (NBK555890; PMID 32310350, 2022)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 32310350); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310350",
+          "locator": "StatPearls NBK555890 — Social Anxiety Disorder (2022)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.social_anxiety_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.social_anxiety_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Social Anxiety Disorder (NBK555890; PMID 32310350, 2022)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 32310350); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32310350",
+          "locator": "StatPearls NBK555890 — Social Anxiety Disorder (2022)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.nightmare_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.nightmare_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Parasomnias in Adults (NBK560524; PMID 32809359, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 32809359); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809359",
+          "locator": "StatPearls NBK560524 — Parasomnias in Adults (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.nightmare_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.nightmare_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Parasomnias in Adults (NBK560524; PMID 32809359, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 32809359); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32809359",
+          "locator": "StatPearls NBK560524 — Parasomnias in Adults (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hyperventilation_syndrome",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "established biomedical knowledge (PE/pneumothorax/MI and stroke as mimickers) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "BMC Infectious Diseases: Primary vs Secondary Hyperventilation Syndrome (PMID 42151863, 2026)",
+        "Revue Medicale Suisse: The Hyperventilation Syndrome — Diagnosis of Exclusion (PMID 19127893, 2008)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 42151863, PMID 19127893); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42151863",
+          "locator": "Primary vs secondary hyperventilation syndrome (BMC Infect Dis, 2026)"
+        },
+        {
+          "type": "pubmed",
+          "id": "19127893",
+          "locator": "The hyperventilation syndrome — diagnosis of exclusion (Rev Med Suisse, 2008)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hyperventilation_syndrome",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "established biomedical knowledge (PE/pneumothorax/MI and stroke as mimickers) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "BMC Infectious Diseases: Primary vs Secondary Hyperventilation Syndrome (PMID 42151863, 2026)",
+        "Revue Medicale Suisse: The Hyperventilation Syndrome — Diagnosis of Exclusion (PMID 19127893, 2008)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 42151863, PMID 19127893); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42151863",
+          "locator": "Primary vs secondary hyperventilation syndrome (BMC Infect Dis, 2026)"
+        },
+        {
+          "type": "pubmed",
+          "id": "19127893",
+          "locator": "The hyperventilation syndrome — diagnosis of exclusion (Rev Med Suisse, 2008)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.folliculitis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.folliculitis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "NCBI StatPearls: Folliculitis (NBK547754)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Folliculitis (NBK547754)",
+        "StatPearls: Folliculitis (NBK547754; PMID 31613534, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 31613534); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31613534",
+          "locator": "StatPearls NBK547754 — Folliculitis (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.folliculitis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.folliculitis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "NCBI StatPearls: Folliculitis (NBK547754)",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "NCBI StatPearls: Folliculitis (NBK547754)",
+        "StatPearls: Folliculitis (NBK547754; PMID 31613534, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 31613534); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31613534",
+          "locator": "StatPearls NBK547754 — Folliculitis (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.xerosis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.xerosis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (systemic-disease workup for chronic generalized pruritus/xerosis)"
+      ],
+      "value": [
+        "StatPearls: Xeroderma (NBK565884; PMID 33351442, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 33351442); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33351442",
+          "locator": "StatPearls NBK565884 — Xeroderma (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.xerosis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.xerosis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (systemic-disease workup for chronic generalized pruritus/xerosis)"
+      ],
+      "value": [
+        "StatPearls: Xeroderma (NBK565884; PMID 33351442, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 33351442); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33351442",
+          "locator": "StatPearls NBK565884 — Xeroderma (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.stasis_dermatitis.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.stasis_dermatitis",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Dermatitis: Stasis Dermatitis — Burden of Disease, Diagnosis, and Treatment (PMID 37782143, 2024)",
+        "StatPearls: Venous Insufficiency (NBK430975; PMID 28613694, 2026)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 37782143, PMID 28613694); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "37782143",
+          "locator": "Stasis Dermatitis: Burden of Disease, Diagnosis, and Treatment (Dermatitis, 2024)"
+        },
+        {
+          "type": "pubmed",
+          "id": "28613694",
+          "locator": "StatPearls NBK430975 — Venous Insufficiency (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.stasis_dermatitis.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.stasis_dermatitis",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Dermatitis: Stasis Dermatitis — Burden of Disease, Diagnosis, and Treatment (PMID 37782143, 2024)",
+        "StatPearls: Venous Insufficiency (NBK430975; PMID 28613694, 2026)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 37782143, PMID 28613694); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "37782143",
+          "locator": "Stasis Dermatitis: Burden of Disease, Diagnosis, and Treatment (Dermatitis, 2024)"
+        },
+        {
+          "type": "pubmed",
+          "id": "28613694",
+          "locator": "StatPearls NBK430975 — Venous Insufficiency (2026)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.stress_urinary_incontinence.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.stress_urinary_incontinence",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Stress Urinary Incontinence (NBK539769; PMID 30969591, 2024)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 30969591); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969591",
+          "locator": "StatPearls NBK539769 — Stress Urinary Incontinence (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.stress_urinary_incontinence.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.stress_urinary_incontinence",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Stress Urinary Incontinence (NBK539769; PMID 30969591, 2024)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 30969591); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "30969591",
+          "locator": "StatPearls NBK539769 — Stress Urinary Incontinence (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.ocular_hypertension.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.ocular_hypertension",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge (acute angle-closure glaucoma as a distinct emergency mimicking/co-occurring with elevated IOP), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma Suspect (Ophthalmology; PMID 34933743, 2021)",
+        "StatPearls: Intraocular Pressure (NBK532237; PMID 30335270, 2024)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 34933743, PMID 30335270); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "34933743",
+          "locator": "AAO Primary Open-Angle Glaucoma Suspect Preferred Practice Pattern (Ophthalmology, 2021)"
+        },
+        {
+          "type": "pubmed",
+          "id": "30335270",
+          "locator": "StatPearls NBK532237 — Intraocular Pressure (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.ocular_hypertension.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.ocular_hypertension",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge (acute angle-closure glaucoma as a distinct emergency mimicking/co-occurring with elevated IOP), not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma Suspect (Ophthalmology; PMID 34933743, 2021)",
+        "StatPearls: Intraocular Pressure (NBK532237; PMID 30335270, 2024)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 34933743, PMID 30335270); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "34933743",
+          "locator": "AAO Primary Open-Angle Glaucoma Suspect Preferred Practice Pattern (Ophthalmology, 2021)"
+        },
+        {
+          "type": "pubmed",
+          "id": "30335270",
+          "locator": "StatPearls NBK532237 — Intraocular Pressure (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.taste_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.taste_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Ageusia (NBK549775; PMID 31747182, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 31747182); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31747182",
+          "locator": "StatPearls NBK549775 — Ageusia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.taste_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.taste_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Ageusia (NBK549775; PMID 31747182, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 31747182); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31747182",
+          "locator": "StatPearls NBK549775 — Ageusia (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.vocal_cord_nodules.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_nodules",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Dysphonia (NBK565881; PMID 33351439, 2024)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 33351439); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33351439",
+          "locator": "StatPearls NBK565881 — Dysphonia (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.vocal_cord_nodules.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_nodules",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Dysphonia (NBK565881; PMID 33351439, 2024)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 33351439); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33351439",
+          "locator": "StatPearls NBK565881 — Dysphonia (2024)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.deviated_nasal_septum.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.deviated_nasal_septum",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Septoplasty (NBK567718; PMID 33620795, 2022)",
+        "StatPearls: Nasal Septal Hematoma (NBK470247; PMID 29261856, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 33620795, PMID 29261856); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33620795",
+          "locator": "StatPearls NBK567718 — Septoplasty (2022)"
+        },
+        {
+          "type": "pubmed",
+          "id": "29261856",
+          "locator": "StatPearls NBK470247 — Nasal Septal Hematoma (2023)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.batch8.cond.deviated_nasal_septum.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.deviated_nasal_septum",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "StatPearls: Septoplasty (NBK567718; PMID 33620795, 2022)",
+        "StatPearls: Nasal Septal Hematoma (NBK470247; PMID 29261856, 2023)"
+      ],
+      "reason": "Replace unverified red-flag source markers with PubMed/StatPearls/AAO-verified clinical monographs (PMID 33620795, PMID 29261856); existing urgency levels preserved with zero downgrades.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "33620795",
+          "locator": "StatPearls NBK567718 — Septoplasty (2022)"
+        },
+        {
+          "type": "pubmed",
+          "id": "29261856",
+          "locator": "StatPearls NBK470247 — Nasal Septal Hematoma (2023)"
+        }
+      ]
+    }
+  ]
+}
