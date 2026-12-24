@@ -12,7 +12,7 @@ function run(read, check) {
   const cases = ["A", "B"].map(k => ({ id: k, patientCode: "DEMO-" + k, displayCode: "TEST-" + k, clinicSite: "home", caseTitle: "demo " + k }));
   const element = (value = "") => ({
     value, dataset: {}, addEventListener(k, fn) { this[k] = fn; },
-    setCustomValidity(msg) { this.error = msg; }, reportValidity() {}, focus() {},
+    setCustomValidity(msg) { this.error = msg; }, reportValidity() {}, focus() {}, setSelectionRange() {},
     get valueAsNumber() { return this.value === "" ? NaN : Number(this.value); },
     closest() { return this; }, querySelector() { return null; },
     insertAdjacentHTML() { adjustment = [element(), element(), element()]; },
@@ -35,7 +35,7 @@ function run(read, check) {
   };
   const context = vm.createContext({
     clinicalCases: cases, localDateISO: () => today, addEventListener() {}, location: { hash: "#ws/herbinv" },
-    confirm: () => confirmed,
+    confirm: () => confirmed, scrollY: 42, scrollTo(x, y) { this.scrollY = y; },
     document: { readyState: "loading", addEventListener() {}, getElementById: k => k === "herbInvApp" ? root : null },
     AcuTingClinicalBackend: { readKey: () => raw, writeKey(k, v) { raw = v; writes++; } }
   });
@@ -109,6 +109,95 @@ function run(read, check) {
   items().forEach((x,i) => { x.value = [pid,"5","2"][i]; }); get("hiRxSave").click();
   const ledger = JSON.parse(raw);
   check("正確連結開方只扣一次並保留原始入庫", () => writes === 3 && ledger.rx[0].caseId === "B" && ledger.rx[0].patientCode === "TEST-B" && stock(ledger) === 90 && JSON.stringify(ledger.txns[0]) === JSON.stringify(init.txns[0]));
+
+  const cancelled = H.voidRx(ledger, ledger.rx[0].id, today, "demo", id);
+  raw = JSON.stringify(cancelled);
+  tab("use");
+  check("撤銷仍見原扣量，淨用量歸零且原交易不變", () =>
+    root.html.includes("<s>10 g</s> · 已撤銷 · 淨用量 0 g") && stock(cancelled) === 100 &&
+    H.usageG(cancelled, pid, 30, today) === 0 && JSON.stringify(cancelled.txns.slice(0, ledger.txns.length)) === JSON.stringify(ledger.txns));
+
+  let d = H.normalize({products: [
+    {id:"mix", nameZh:"混合測試"}, {id:"old", nameZh:"過期測試"},
+    {id:"threshold", nameZh:"門檻測試", reorderG:50}, {id:"fav", nameZh:"常用測試", frequent:true},
+    {id:"soon", nameZh:"將到期測試"}, {id:"open", nameZh:"開封測試"},
+    {id:"archive", nameZh:"封存測試", frequent:true, archived:true}
+  ]});
+  const add = (productId, gramsInit, lotNo, purchaseDate="2026-12-01", expiry="2028-12-31") => {
+    const r = H.receiveLot(d, {productId, gramsInit, lotNo, purchaseDate, expiry, price:10}, id);
+    d = r.data;
+    return r.lot.id;
+  };
+  add("mix",100,"X","2026-12-01","2026-12-10");
+  const later = add("mix",5,"L","2026-12-15");
+  const back = "2026-12-11";
+  const rejects = fn => { try { fn(); } catch(e) { return /可扣庫存只剩/.test(e.message); } return false; };
+  const start = JSON.stringify(d);
+  check("補登不借用未來購入批次，開方與記用量一致", () =>
+    rejects(() => H.use(d,"mix",1,back,"","",id)) &&
+    rejects(() => H.prescribe(d,{date:back,patientCode:"TEST",condition:"demo",items:[{productId:"mix",gpd:1,days:1}]},id)) &&
+    JSON.stringify(d) === start);
+  check("效期當日仍可扣，隔日不自動扣", () => H.usagePlan(d,"mix","2026-12-10",1).available === 100 &&
+    H.usagePlan(d,"mix",back,1).available === 0 && !H.usagePlan(d,"mix",back,1).next);
+  check("缺購買日只保留在帳，暫不自動扣", () => {
+    const missing = H.editLot(d,later,{purchaseDate:""});
+    return stock(missing) === 105 && H.usagePlan(missing,"mix",today,1).held === 5 && rejects(() => H.use(missing,"mix",1,today,"","",id));
+  });
+  check("補登尊重後續最低餘額，不能預支盤點增加量", () => {
+    const used = H.use(d,"mix",4,today,"","",id);
+    const credit = H.adjust(used,later,20,"2026-12-17","adjust","",id);
+    return H.usagePlan(credit,"mix","2026-12-15",2).available === 1 && rejects(() => H.use(credit,"mix",2,"2026-12-15","","",id));
+  });
+  const input = (key, value) => { const target = get(key); target.value = value; target.input({target}); };
+  raw = start;
+  tab("use"); change("hiUsePid","mix"); input("hiUseG","8");
+  check("不足 8 g 顯示 5 g 可扣和過期量，不建議部分扣帳", () =>
+    /可扣 5 g.*已過期 100 g/.test(get("hiUseLotHint").innerHTML) && get("hiUseLotHint").innerHTML.includes("整筆不扣"));
+  input("hiUseDate",back);
+  check("更換日期即時重算", () => get("hiUseLotHint").innerHTML.includes("可扣 0 g"));
+  input("hiUseDate",today); get("hiUsePid").value = "mix"; get("hiUseSave").click();
+  check("超額儲存攔截，沒有寫入", () => raw === start && writes === 3 && root.html.includes("可扣庫存只剩 5 g"));
+  const early = add("mix",500,"E","2026-12-01","2028-11-30");
+  const split = H.use(d,"mix",503,today,"","",id).txns.slice(-2);
+  raw = JSON.stringify(d); tab("use"); change("hiUsePid","mix"); input("hiUseG","503");
+  check("分批預覽與實際扣量相符", () => /將扣 E（.*?） 500 g、L（.*?） 3 g/.test(get("hiUseLotHint").innerHTML) &&
+    split[0].lotId === early && split[0].grams === -500 && split[1].lotId === later && split[1].grams === -3);
+  add("old",25,"EX","2026-12-01","2026-12-12");
+  add("threshold",10,"M"); add("fav",5,"F");
+  add("soon",200,"S","2026-12-01","2026-12-31");
+  const opened = add("open",200,"O","2024-01-01");
+  d = H.editLot(d,opened,{openedDate:"2024-01-01"});
+  const shopping = H.shoppingList(d,today);
+  const manual = shopping.find(x => x.p.id === "threshold");
+  check("無用量史依手動門檻提示缺口，不猜包數或金額", () => manual.gap === 40 && manual.packs === null && manual.estUSD === null);
+  check("過期或即期本身不觸發採購，封存不計", () => shopping.length === 2 && shopping.some(x => x.p.id === "fav"));
+  raw = JSON.stringify(d); tab("stock"); input("hiQ","門檻");
+  const showing = () => root.querySelectorAll("[data-hi-pid]").map(x => x.dataset.hiPid).sort().join(",");
+  const alert = key => choose("alert",key);
+  alert("expired");
+  check("已過期只見對應品項、批號，不受先前搜尋影響", () => showing() === "mix,old" && root.html.includes("批號 X") && root.html.includes("批號 EX") && !get("hiQ").value);
+  alert("expiring");
+  check("即將過期不混入過期或開封", () => showing() === "soon" && root.html.includes("批號 S"));
+  alert("openedLong");
+  check("開封過久只顯示相關批次", () => showing() === "open" && root.html.includes("批號 O"));
+  alert("slow");
+  check("久未使用精準篩選", () => showing() === "open");
+  context.scrollY = 100;
+  get("hiAlertBack").click();
+  check("切換多個提醒後還原先前搜尋與位置", () => get("hiQ").value === "門檻" && showing() === "threshold" && context.scrollY === 42);
+  tab("shop"); choose("where","taiwan"); alert("frequent");
+  check("常用不足解除舊購買地篩選，不列其他補貨品項", () => root.html.includes("常用測試") && !root.html.includes("門檻測試"));
+  alert("low");
+  check("補貨提示、複製內容與估價一致", () => root.html.includes("門檻測試") && root.html.includes("距門檻差 40 g") &&
+    root.html.includes("數量待確認") && !/× null|× 1 包|已估 US\$ 0/.test(root.html));
+  get("hiAlertBack").click();
+  check("返回原購買地", () => root.html.includes('data-hi-where="taiwan" aria-pressed="true"'));
+  alert("expired"); get("hiAlertClear").click();
+  check("清除提醒回完整未封存清單，瀏覽預覽皆不寫帳", () => showing().split(",").length === 6 && !get("hiAlertClear") && writes === 3 && raw === JSON.stringify(d));
+  tab("use"); change("hiUsePid","mix"); input("hiUseG","503"); get("hiUsePid").value = "mix";
+  get("hiUseSave").click();
+  check("分批只寫一次，回報可扣與帳面餘額", () =>
+    writes === 4 && root.html.includes("今日可扣 2 g · 帳面 102 g") && JSON.parse(raw).txns.length === d.txns.length + 2);
 }
 module.exports = run;
 if (require.main === module) run(name => fs.readFileSync(path.join(__dirname, "../js", name), "utf8"), (name, test) => { assert.ok(test(), name); console.log("PASS", name); });
