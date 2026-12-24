@@ -20,9 +20,9 @@
  *   R2 資料:物件形狀的 urgency_level 必須在受控詞彙內,否則分級標籤會靜靜消失。
  *   R3 渲染:條件卡與證型卡的紅旗路徑都必須讀 `finding`(= 認得物件形狀)。
  *
- * 已知殘留(不是這支的缺陷,是待辦):tdisRegistry 有 200 筆物件形狀的紅旗,
- * 但 TDIS 卡**根本沒有渲染紅旗的區塊** —— 那 75 張卡的紅旗整個是暗的。
- * 那是「接線」問題不是「形狀」問題,列在 docs/TING_PENDING_RULINGS 裡。
+ * 這支看不到的:函式認得兩種形狀,不代表每一種卡都有呼叫它。中醫病名卡就是這樣,
+ * 159 張的紅旗到 2026-12-23 才接上同一個 redFlagRows;「有沒有真的印在畫面上」
+ * 由 test-tdis-red-flag-render.js 守。
  *
  * 用法:node scripts/validate-red-flag-shapes.js [--worklist]
  */

@@ -5,5 +5,147 @@
     "每一筆寫明 field、為什麼需要、哪個畫面會印(沒有渲染端的欄位寫進去也沒人看得到)、登記日期與核准原話。",
     "安全類欄位的形狀照 data/config/field_shape_convention.json(一律陣列、_en 長度 = _zh)。"
   ],
-  "collections": {}
+  "collections": {
+    "drugs": [
+      {
+        "field": "drugtarget_ids",
+        "why": "一味藥的全部原子標的(陣列);drugtarget_id 保留為主要標的",
+        "printed_by": "js/knowledge.js 西藥卡「作用標的」",
+        "registered": "2026-12-21",
+        "approval": "Ting 2026-12-21「核准採用甲方案:drugtarget 原子化」"
+      },
+      {
+        "field": "target_note_en",
+        "why": "沒有單一分子標的時說明原因;中文欄 target_note_zh 已在用(drug.mannitol),補成對的英文欄",
+        "printed_by": "js/knowledge.js 西藥卡「作用標的」",
+        "registered": "2026-12-21",
+        "approval": "Ting 2026-12-21「核准採用甲方案:drugtarget 原子化」"
+      },
+      {
+        "field": "herb_drug_interaction_note_en",
+        "why": "中文欄已在用(20 張),補成對的英文欄",
+        "printed_by": "js/knowledge.js pharmPanels 安全頁(已經會印)",
+        "registered": "2026-12-21",
+        "approval": "既有欄位的雙語對側,不是新概念;隨 P12 甲方案一併登記"
+      },
+      {
+        "field": "acupuncture_note_en",
+        "why": "中文欄已在用(20 張),補成對的英文欄",
+        "printed_by": "js/knowledge.js pharmPanels 安全頁(已經會印)",
+        "registered": "2026-12-21",
+        "approval": "既有欄位的雙語對側,不是新概念;隨 P12 甲方案一併登記"
+      },
+      {
+        "field": "monitoring_requirements_zh",
+        "why": "英文欄已在用(35 張),補成對的中文欄",
+        "printed_by": "js/knowledge.js pharmPanels 安全頁(已經會印)",
+        "registered": "2026-12-21",
+        "approval": "既有欄位的雙語對側,不是新概念;隨 P12 甲方案一併登記"
+      },
+      {
+        "field": "overdose_zh",
+        "why": "英文欄已在用(10 張),補成對的中文欄",
+        "printed_by": "js/knowledge.js pharmPanels",
+        "registered": "2026-12-21",
+        "approval": "既有欄位的雙語對側,不是新概念;只核准欄位,不核准內容"
+      },
+      {
+        "field": "renal_considerations_zh",
+        "why": "英文欄已在用(22 張),補成對的中文欄",
+        "printed_by": "js/knowledge.js pharmPanels",
+        "registered": "2026-12-21",
+        "approval": "既有欄位的雙語對側,不是新概念;只核准欄位,不核准內容"
+      },
+      {
+        "field": "hepatic_considerations_zh",
+        "why": "英文欄已在用(21 張),補成對的中文欄",
+        "printed_by": "js/knowledge.js pharmPanels",
+        "registered": "2026-12-21",
+        "approval": "既有欄位的雙語對側,不是新概念;只核准欄位,不核准內容"
+      }
+    ],
+    "drug_targets": [
+      {
+        "field": "legacy_ids",
+        "why": "拆分前的複合 id 對照,舊 id 查詢會解析到這裡",
+        "printed_by": "不印;js/drug-target-query.js 查詢用",
+        "registered": "2026-12-21",
+        "approval": "Ting 2026-12-21「核准採用甲方案:drugtarget 原子化」"
+      }
+    ],
+    "patterns": [
+      {
+        "field": "contraindications_zh",
+        "why": "治法禁忌(陣列)",
+        "printed_by": "js/knowledge.js 證型大卡「治療禁忌與誤治」",
+        "registered": "2026-12-21",
+        "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
+      },
+      {
+        "field": "contraindications_en",
+        "why": "同上,英文側",
+        "printed_by": "js/knowledge.js 證型大卡「治療禁忌與誤治」",
+        "registered": "2026-12-21",
+        "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
+      },
+      {
+        "field": "cautions_zh",
+        "why": "慎用(陣列)",
+        "printed_by": "js/knowledge.js 證型大卡「治療禁忌與誤治」",
+        "registered": "2026-12-21",
+        "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
+      },
+      {
+        "field": "cautions_en",
+        "why": "同上,英文側",
+        "printed_by": "js/knowledge.js 證型大卡「治療禁忌與誤治」",
+        "registered": "2026-12-21",
+        "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
+      },
+      {
+        "field": "mistreatment_consequence_zh",
+        "why": "誤治後果(字串)",
+        "printed_by": "js/knowledge.js 證型大卡「治療禁忌與誤治」",
+        "registered": "2026-12-21",
+        "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
+      },
+      {
+        "field": "mistreatment_consequence_en",
+        "why": "同上,英文側",
+        "printed_by": "js/knowledge.js 證型大卡「治療禁忌與誤治」",
+        "registered": "2026-12-21",
+        "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
+      },
+      {
+        "field": "root_or_branch",
+        "why": "標本,受控值 root / branch / both",
+        "printed_by": "js/knowledge.js 證型大卡標頭",
+        "registered": "2026-12-21",
+        "approval": "欄位名與語意早已列在 docs/PATTERN_CARD_TEMPLATE.md §4.7;Ting 2026-12-21 工作單指名補「P14 七個新證型欄位契約」。只核准欄位,不核准內容"
+      }
+    ],
+    "supplements": [
+      {
+        "field": "common_forms_zh",
+        "why": "common_forms_en 的中文對側(引擎要求新卡中英成對)",
+        "printed_by": "目前沒有畫面印(_en 也沒有);補充劑還沒有知識卡畫面,介面由 Claude 接",
+        "registered": "2026-12-23",
+        "approval": "Ting 2026-12-23「好」(把 BIO 附錄缺卡整包派給 Antigravity)、「你掌控介面,然後直接派發給 Antigravity」;既有 _en 欄位的中文對側"
+      },
+      {
+        "field": "typical_dose_range_zh",
+        "why": "typical_dose_range_en 的中文對側(劑量欄,安全層)",
+        "printed_by": "目前沒有畫面印(_en 也沒有);補充劑還沒有知識卡畫面,介面由 Claude 接",
+        "registered": "2026-12-23",
+        "approval": "Ting 2026-12-23「好」(把 BIO 附錄缺卡整包派給 Antigravity)、「你掌控介面,然後直接派發給 Antigravity」;既有 _en 欄位的中文對側"
+      },
+      {
+        "field": "evidence_snapshot_zh",
+        "why": "evidence_snapshot_en 的中文對側",
+        "printed_by": "目前沒有畫面印;app.js 資料健康表只用 _en 算填寫率",
+        "registered": "2026-12-23",
+        "approval": "Ting 2026-12-23「好」(把 BIO 附錄缺卡整包派給 Antigravity)、「你掌控介面,然後直接派發給 Antigravity」;既有 _en 欄位的中文對側"
+      }
+    ]
+  }
 }

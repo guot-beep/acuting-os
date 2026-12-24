@@ -103,7 +103,7 @@
     const flags = s.attention.filter((a) => a.level === "flag").length;
     const dayVisits = view.dayVisits;
     const st = statusLabel(e);
-    return `<article class="ps-card${activeByDate[date] === e.id ? " is-active" : ""}${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}${isNext ? " is-next" : ""}${st ? " is-cancelled" : ""}" data-ps-entry="${attr(e.id)}">
+    return `<article class="ps-card${activeByDate[date] === e.id ? " is-active" : ""}${e.done ? " is-done" : ""}${flags ? " has-flag" : ""}${isNext ? " is-next" : ""}${st ? " is-cancelled" : ""}" data-ps-entry="${attr(e.id)}" data-ps-previous-visit="${attr(view.last?.id || "")}" data-ps-reading-case="${attr(c.id)}">
       ${st ? `<p class="ps-status-tag" role="status">${esc(st)}${e.statusAt ? ` · ${esc(fmtStamp(e.statusAt).slice(11))}` : ""} <button type="button" class="ghost ps-noprint" data-ps-status="${attr(e.id)}" data-ps-status-to="">恢復 Restore</button></p>` : ""}
       ${isNext ? `<span class="ps-next-badge">下一位</span>` : ""}
       <div class="ps-row1">
@@ -116,9 +116,14 @@
       <div class="ps-title"><strong>${esc(s.title || s.chiefComplaint || "未命名病例")}</strong></div>
       <div class="ps-lastvisit">上次就診 <b>${esc(s.lastVisit || "—")}</b>${s.daysSince !== null && s.daysSince >= 0 ? `(${s.daysSince} 天前)` : ""} · 共 ${s.visits} 診
         ${e.done && e.doneAt ? `<span class="ps-donetag">✓ ${esc(fmtStamp(e.doneAt).slice(11))} 完成</span>` : ""}</div>
-      ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate, safetyFirst: true, patientActions: `
+      ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate, safetyFirst: true,
+        referenceCard: (kind,id) => {
+          if (!window.ACUTING_KNOWLEDGE_API?.hasRecord?.(kind,id)) return null;
+          return window.ACUTING_KNOWLEDGE?.[kind==="formula"?"formulas":"herbs"]?.records?.find(r=>r.id===id);
+        }, patientActions: hasFollowUp => `
       <div class="ps-actions ps-primary-action">
         <button type="button" class="ghost" data-ps-acupuncture>最近用穴 · Points</button>
+        ${hasFollowUp ? `<button type="button" class="ghost" data-ps-followup>${document.body.dataset.contentMode==="english"?"Follow-up":"追問 · Follow-up"}</button>` : ""}
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">打開病例 · Case</button>
       </div>`})}
       ${dayVisits.length ? `<h4 class="ps-current-visit">Selected-day visits · ${esc(date)} 當日紀錄</h4>` : ""}
@@ -444,6 +449,10 @@
   }
 
   function wire(el) {
+    el.querySelectorAll("[data-cb-reference]").forEach(button=>button.addEventListener("click",()=>{
+      const {cbReference,cbCard}=button.dataset;
+      if(window.ACUTING_KNOWLEDGE_API?.hasRecord?.(cbReference,cbCard)) openKnowledgeRecord(cbReference,cbCard);
+    }));
     const choose = (id, fromSelect) => {
       if (!id) return;
       activeByDate[date] = id;
@@ -573,10 +582,10 @@
       if (run((d) => P.addNote(d, { caseId: "", date, text: dn ? dn.value : "" }, nowStamp(), newId), "當天心得已存")) delete drafts["day:" + date];
       render();
     });
-    el.querySelectorAll("[data-ps-acupuncture]").forEach((b) => b.addEventListener("click", () => {
-      const acupuncture = b.closest(".ps-card")?.querySelector(".cb-acupuncture");
-      acupuncture?.focus({ preventScroll: true });
-      acupuncture?.scrollIntoView({ block: "start" });
+    el.querySelectorAll("[data-ps-acupuncture], [data-ps-followup]").forEach((b) => b.addEventListener("click", () => {
+      const target = b.closest(".ps-card")?.querySelector(b.hasAttribute("data-ps-followup")?".cb-followup":".cb-acupuncture");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start" });
     }));
     el.querySelectorAll("[data-ps-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.psOpen)));
     el.querySelectorAll("[data-ps-edit-visit]").forEach((b) => b.addEventListener("click", () => {
