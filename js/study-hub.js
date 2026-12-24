@@ -94,7 +94,8 @@
           // Supplements have no standalone reader. Show the mapped name without a dead link.
           return `<p>${label}</p>`;
         }).join("")}
-        ${g.missing ? `<p>${text("條目尚未配對","Heading not mapped")}</p>` : ""}
+        ${/* 類別名(Thyroid disorders)沒有專屬卡是正常的;底下已連到卡時不說「尚未配對」 */
+          g.missing ? `<p>${g.links.length ? text("類別名稱，已對到的是上面的舉例","Category heading, linked through the examples above") : text("條目尚未配對","Heading not mapped")}</p>` : ""}
         ${g.examples?.length ? `<p>${text("未配對舉例","Unmapped examples")} · ${esc(g.examples.join(", "))}</p>` : ""}
       </div>`).join("");
   }
