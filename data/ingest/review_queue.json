@@ -1384,7 +1384,7 @@
     {
       "package_id": "package20",
       "branch": "antigravity/p20-board-gap-cards-20261223",
-      "head_sha": "afbdcf1d",
+      "head_sha": "00acc1cc",
       "base_main_sha": "290f89e5",
       "scope": "考綱缺卡:病症 17、補充劑 17、經外奇穴 1",
       "record_count": "35 新卡",
@@ -1397,9 +1397,9 @@
       "touches_outside_staging": false,
       "architecture_review": "partial",
       "blockers": [
-        "SOL 2026-12-24:21 張 0 張核准,16 張照裁定改完複審、5 張退件重寫,逐張見 docs/ANTIGRAVITY_HANDOFF.md「Package 20 SOL 裁定」",
-        "C9 退件 14 張(補充劑 11、病症 2、EX-UE18)還沒重交",
-        "cond.labor_preparation:SOL 要求先由具產科背景的臨床審核者確認,再複審"
+        "SOL 2026-12-24:35 張 0 張雙項核准,29 張照裁定改完複審、6 張退件重寫,逐張見 docs/ANTIGRAVITY_HANDOFF.md「Package 20 SOL 裁定」",
+        "cond.labor_preparation:SOL 要求先由具產科背景的臨床審核者確認,再複審",
+        "ex.ue18:針刺方向與深度沒有合格來源,SOL 不准上操作數字"
       ],
       "staging_dir": "data/staging/package20",
       "merges_clean_with_main": true,
@@ -1421,7 +1421,7 @@
         "no_sol_or_ting_gate": 0
       },
       "architecture_review_note": "2026-12-23 C9:EX-UE18 原本被引擎誤擋(新卡沒把已登記的考點中英欄當成一對),已修引擎,沒有替單一 id 開例外。模擬入庫 35 條,29 支驗證器 28 支過,唯一紅的是上面 4 張 category。",
-      "sol_review_note": "2026-12-24 SOL 裁定 21 張(原文 data/staging/package20/sol_verdict_20261224.md):雙項核准 0;修正後複審 16;至少一項退件 5(cond.opioid_use_disorder、cond.labor_preparation、supp.digestive_enzymes、supp.nux_vomica_homeopathic、supp.dhea)。其餘 14 張是 C9 退件,SOL 還沒看。"
+      "sol_review_note": "2026-12-24 SOL 分兩批裁完 35 張,雙項核准 0。第一批 21 張(@afbdcf1d):修正後複審 16、退件 5。第二批 14 張(@00acc1cc):修正後複審 13、退件 1(ex.ue18);supp.choline 只有臨床安全一項核准。原文 data/staging/package20/sol_verdict_20261224.md、sol_verdict_batch2_20261224.md。"
     },
     {
       "package_id": "package21",
