@@ -18,7 +18,7 @@ const BASE = [CASE("case.fx-a", "ZQX", [{ id: "soap.fx-a1", visitDate: "2026-12-
 const DOC = { "soap.fx-a1": { caseId: "case.fx-a", visitDate: "2026-12-01", items: [ITEM("n1"), ITEM("n2")] } };
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
-function screen({ cases, notes, raw, mode = "bilingual", ui = read("js/learning-queue-ui.js") }) {
+function screen({ cases, notes, raw, cloudDown, mode = "bilingual", ui = read("js/learning-queue-ui.js") }) {
   let writes = 0;
   const el = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, contains: () => false };
   const LS = { getItem: () => null, setItem() { writes++; }, removeItem() { writes++; } };
@@ -27,12 +27,13 @@ function screen({ cases, notes, raw, mode = "bilingual", ui = read("js/learning-
     document: { body: { dataset: { contentMode: mode } }, getElementById: (id) => (id === "learnApp" ? el : null), addEventListener() {}, querySelector: () => null, querySelectorAll: () => [] },
     AcuTingKeepTyping: { make: () => ({ after() {}, base() {}, clear() {}, before() {} }) },
   };
+  if (cloudDown) w.AcuTingCloudMirror = { makeMirror: () => ({ load: () => ({ mode: "cloud-down", error: "HTTP 401", value: null }) }) };
   w.window = w; w.globalThis = w;
   vm.createContext(w);
   for (const f of ["js/case-search.js", "js/learning-queue.js", "js/case-learning.js"]) vm.runInContext(read(f), w, { filename: f });
   const api = w.AcuTingCaseLearning;
   const text = raw !== undefined ? raw : JSON.stringify({ ...api.emptyDoc(), notes });
-  w.AcuTingCaseLearning = { ...api, ...api.createReader({ read: () => text, cases: () => cases }) };
+  w.AcuTingCaseLearning = { ...api, ...api.createReader({ read: () => { if (cloudDown) throw new Error("HTTP 401"); return text; }, cases: () => cases }) };
   vm.runInContext(ui, w, { filename: "js/learning-queue-ui.js" });
   w.AcuTingLearningQueueUI.render();
   const m = /<details class="lq-audit">[\s\S]*?<\/details>/.exec(el.innerHTML);
@@ -67,10 +68,13 @@ function run(ui) {
   const broken = S({ cases: clone(BASE), raw: "{壞掉" });
   check("學習層讀不懂:明說無法核對,不當成沒事", /暫時無法核對/.test(broken.html));
 
+  const down = S({ cases: [], cloudDown: true });
+  check("沒登入:只說雲端沒接上,不再多報一個錯", /雲端沒接上/.test(down.html) && !/暫時無法核對/.test(down.html));
+
   const en = S({ cases: moved, notes: clone(DOC), mode: "english" });
   check("英文模式:有英文說明,沒有中文", /hidden from the case/.test(en.audit) && !/[\u4e00-\u9fff]/.test(en.audit));
 
-  const all = [good, date, orphan, wrong, broken, en];
+  const all = [good, date, orphan, wrong, broken, down, en];
   check("不印筆記內文;0 次寫入", all.every((r) => !r.html.includes("SENTINEL") && r.writes === 0));
   return out;
 }

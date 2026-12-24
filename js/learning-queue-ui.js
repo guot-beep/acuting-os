@@ -120,7 +120,7 @@
     if (!api?.readDoc || !api.audit || typeof clinicalCases === "undefined" || !Array.isArray(clinicalCases)) return unavailable;
     try {
       const {doc, error} = api.readDoc();
-      if (!doc || error) return unavailable;
+      if (!doc || error) return lastLoad.mode === "cloud-down" ? "" : unavailable;   // 雲端沒接上:下面 whereText 已經說了,不重複報錯
       const {orphans, mismatched, invalidItems} = api.audit(doc, cases());
       if (!orphans.length && !mismatched.length && !invalidItems.length) return "";
       // 病例 id 沒有爭議(兩邊相同,或只是那一診不見了)才給名稱與按鈕;病例不符的不猜是哪一位。
