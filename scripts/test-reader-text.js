@@ -20,6 +20,7 @@ is(P("反甘草（十八反，見 cautions_en）；醋制"), "反甘草（十八
 is(P("（alternate name — see formula.ling_jiao_gou_teng_tang)"), "（alternate name — see Ling Jiao Gou Teng Tang)", "英文句裡的方名用拼音");
 is(P("攝護腺炎（cond.chronic_prostatitis）為不同疾病"), "攝護腺炎為不同疾病", "卡名帶長括號,前面已寫主名");
 is(P("而慢性感染（見 cond.post_covid）為不同階段"), "而慢性感染（見 新冠後症候群）為不同階段".replace("見 ", "見"), "不印「文件情境」註記");
+is(P("心脾兩虛 / Heart & Spleen Dual Deficiency / pattern.heart_spleen_deficiency"), "心脾兩虛 / Heart & Spleen Dual Deficiency", "名稱後面不再接代號");
 is(P("比照 CONDITION_CARD_TEMPLATE.md §3.3『unassessed』;流程(流程見 docs/research_packs/X_PLAN.md)。"), "比照 病症卡撰寫規範『unassessed』;流程。", "內部規格檔");
 is(P("See off_label_en for the critical distinction"), "See off-label use for the critical distinction", "英文句換成英文說法");
 is(P("來源:curriculum/conditions/INFERTI.md"), "來源:課件 INFERTI", "課件路徑");
@@ -32,7 +33,7 @@ is(R.source("curriculum/conditions 課程講義 + AcuTing OS 整理", o), "課�
 is(R.label("red_flags_zh/en", true), "Red flags", "英文標題首字大寫");
 is(R.label("differentiation_zh/en 胃火", false), "鑑別 胃火", "欄位標題");
 is(R.label("inquiry_zh/en", true), "Inquiry", "英文標題");
-for (const same of ["pattern.liver_fire", "cautions_en", "直刺 0.5–1.0 寸；孕婦禁用。", "見 https://a.org/x_y_z/cond.pcos?file_no=20 說明",
+for (const same of ["**粗體記號**留給卡片自己處理", "pattern.liver_fire", "cautions_en", "直刺 0.5–1.0 寸；孕婦禁用。", "見 https://a.org/x_y_z/cond.pcos?file_no=20 說明",
   "some_unknown_token 照舊", "CYP3A4、5-HT2A、e.g. IL-6", "herb.ntin.edu.tw 網站"]) is(P(same), same, "不准動");
 // 正本裡的每一段安全文字:換完之後,數字與中文否定字一個都不能少
 const K = globalThis.ACUTING_KNOWLEDGE, bits = (s) => (s.replace(/(?:[a-z]+_)+[a-z0-9]+/g, "").match(/\d+(?:\.\d+)?|禁|忌|不|勿|避免|慎/g) || []).join("|");

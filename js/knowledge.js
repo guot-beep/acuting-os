@@ -103,8 +103,12 @@
     }
   }
   document.addEventListener("acuting:content-mode", applyKnowledgeModeText);
+  // 印字的唯一出口:內部代號、欄位名、檔案路徑在這裡換成讀者看得懂的字(js/reader-text.js)。
+  // 整個值就是一個代號時不動(那是連結用的 id);沒載入那支就照原文印。
+  const READER = typeof window !== "undefined" && window.AcuTingReaderText;
+  const readerSource = (text) => (READER ? READER.source(text, { english: contentMode === "english" }) : String(text == null ? "" : text));
   function esc(v) {
-    return String(v == null ? "" : v)
+    return String(v == null ? "" : typeof READER === "object" ? READER.plain(v) : v)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
@@ -466,8 +470,8 @@
     const warn = rel && rel.safety_critical;
     const members = (pair.herbs || []).map((id) => {
       const h = herbById.get(id);
-      const label = h ? `${h.name_zh || h.pinyin} · ${h.pinyin || ""}`.trim() : (window.AcuTingReaderText ? window.AcuTingReaderText.name(id) : id.replace(/^herb\./, ""));
-      return h ? relationButton(h.id, label, "herb") : `<span class="k-static-chip">${esc(label)}</span>`;
+      const label = h ? `${h.name_zh || h.pinyin} · ${h.pinyin || ""}`.trim() : id.replace(/^herb\./, "");
+      return h ? relationButton(h.id, label, "herb") : `<span class="k-static-chip">${esc(READER && !h ? READER.name(id) : label)}</span>`;
     }).join('<span class="k-pair-plus">＋</span>');
     return `<article class="k-pair${warn ? " is-warning" : ""}">
       <header>
@@ -477,16 +481,16 @@
       </header>
       ${/* 這六行過去都用裸真值判斷,於是佔位字(「（待補）」/"(pending)")會被當成內容印出來。
             改走 usableText():它會把佔位字、亂碼、連續問號一律當成空。 */""}
-      ${usableText(pair.pair_meaning_zh) ? `<p class="k-pair-meaning">${esc(usableText(pair.pair_meaning_zh))}</p>` : ""}
-      ${usableText(pair.pair_meaning_en) ? `<p class="k-pair-meaning-en">${esc(usableText(pair.pair_meaning_en))}</p>` : ""}
-      ${usableText(pair.indication_zh) ? `<p class="k-pair-line"><strong>主治</strong> ${esc(usableText(pair.indication_zh))}</p>` : ""}
+      ${usableText(pair.pair_meaning_zh) ? `<p class="k-pair-meaning">${esc(pair.pair_meaning_zh)}</p>` : ""}
+      ${usableText(pair.pair_meaning_en) ? `<p class="k-pair-meaning-en">${esc(pair.pair_meaning_en)}</p>` : ""}
+      ${usableText(pair.indication_zh) ? `<p class="k-pair-line"><strong>主治</strong> ${esc(pair.indication_zh)}</p>` : ""}
       ${/* 暗欄位接線:216/218 筆有 indication_en,但這張卡過去只讀 _zh ——
             其中 37 筆只有英文,於是主治整行不見,資料明明在庫裡。
             比照上面 pair_meaning 的作法,兩種語言各印一行:不做 fallback
             假裝英文是中文,也不代為翻譯,有什麼就顯示什麼。 */""}
-      ${usableText(pair.indication_en) ? `<p class="k-pair-line k-pair-line-en"><strong>Indication</strong> ${esc(usableText(pair.indication_en))}</p>` : ""}
-      ${usableText(pair.caution_zh) ? `<p class="k-pair-line k-pair-caution"><strong>注意</strong> ${esc(usableText(pair.caution_zh))}</p>` : ""}
-      ${usableText(pair.teaching_note_zh) ? `<p class="k-pair-line k-pair-teach"><strong>學習提示</strong> ${esc(usableText(pair.teaching_note_zh))}</p>` : ""}
+      ${usableText(pair.indication_en) ? `<p class="k-pair-line k-pair-line-en"><strong>Indication</strong> ${esc(pair.indication_en)}</p>` : ""}
+      ${usableText(pair.caution_zh) ? `<p class="k-pair-line k-pair-caution"><strong>注意</strong> ${esc(pair.caution_zh)}</p>` : ""}
+      ${usableText(pair.teaching_note_zh) ? `<p class="k-pair-line k-pair-teach"><strong>學習提示</strong> ${esc(pair.teaching_note_zh)}</p>` : ""}
     </article>`;
   }
 
@@ -671,14 +675,7 @@
     const text = String(value || "").trim();
     if (!text || /\?{2,}/.test(text) || text.includes("\uFFFD")) return "";
     if (PLACEHOLDER_RES.some((re) => re.test(text))) return "";
-    return readerText(text);
-  }
-  function readerSource(text) {
-    return window.AcuTingReaderText ? window.AcuTingReaderText.source(text, { english: contentMode === "english" }) : String(text == null ? "" : text);
-  }
-  // 內部代號、欄位名、路徑換成讀者看得懂的字(js/reader-text.js);沒載入就照原文印。
-  function readerText(text) {
-    return window.AcuTingReaderText ? window.AcuTingReaderText.plain(text) : String(text == null ? "" : text);
+    return text;
   }
 
   function cleanList(values) {
@@ -1641,7 +1638,7 @@
             <div>
               <div class="k-detail-badges"><span>${esc(record.category || record.category_en || kind)}</span>${boardMark(kind, record.id)}</div>
               ${boardEntry ? `<p class="k-detail-eyebrow">${esc(boardEntry)}</p>` : ""}
-              ${kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(readerText(record.name_en))}</p>` : `
+              ${kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(record.name_en)}</p>` : `
               <h2>${esc(record.name_zh || record.name_en)} <small>${esc(record.pinyin || record.pinyin_toned || "")} · ${esc(record.name_en || "")}</small></h2>
               ${(record.pharmaceutical_latin || record.latin_name) ? `<p class="k-detail-en k-detail-latin">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}
               `}
@@ -2339,8 +2336,8 @@
         id: "core", 
         label: "考試與傳統核心 Exam Core", 
         content: `
-          ${record.exam_importance ? `<p class="k-exam-badge" style="color:#d97706;font-weight:bold;margin-bottom:8px;">${esc(readerText(record.exam_importance))}</p>` : ""}
-          ${record.exam_pearl ? `<div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0;border-radius:4px;color:#14532d;font-size:0.95em;"><strong>💡 考試重點 Exam Pearl:</strong> ${esc(readerText(record.exam_pearl))}</div>` : ""}
+          ${record.exam_importance ? `<p class="k-exam-badge" style="color:#d97706;font-weight:bold;margin-bottom:8px;">${esc(record.exam_importance)}</p>` : ""}
+          ${record.exam_pearl ? `<div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0;border-radius:4px;color:#14532d;font-size:0.95em;"><strong>💡 考試重點 Exam Pearl:</strong> ${esc(record.exam_pearl)}</div>` : ""}
           <div class="k-detail-columns">
             ${detailSection("性味", "Properties & Temp", `<p><strong>${esc(props.four_natures_zh || usableText(record.properties_taste_temp || record.taste_temperature_zh) || "待補")}</strong> · ${esc(Array.isArray(props.five_flavors_zh) ? props.five_flavors_zh.join("、") : "")}</p>`)}
             ${/* channels_en 有 87 張卡帶值,先前一次都沒被讀過 —— 英文模式的讀者
@@ -2369,7 +2366,7 @@
               const main = dd.kind === "reference"
                 ? `${esc(dd.text)}<br><small class="k-dose-note">參考範圍 · 來源 ${dd.sourceUrl ? `<a href="${esc(dd.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(dd.source)}</a>` : esc(dd.source)}(單一來源,未經藥典核對)</small>`
                 : dd.kind === "held"
-                  ? `待補<br><small class="k-dose-note">資料裡有數字,但暫不顯示:${esc(readerText(dd.reason))}</small>`
+                  ? `待補<br><small class="k-dose-note">資料裡有數字,但暫不顯示:${esc(dd.reason)}</small>`
                   : esc(dd.text || "待補");
               return `<p><strong>生藥日服量：</strong>${main}</p>${dose.granule_dose_g ? `<p><strong>濃縮藥粉 (5:1)：</strong>${esc(dose.granule_dose_g)}</p>` : ""}`;
             })())}
@@ -3041,7 +3038,7 @@
     const patternLabels = new Map();
     const addPatternLabel = (record) => {
       if (!record || !record.id) return;
-      patternLabels.set(record.id, [record.name_zh, record.name_en].filter(Boolean).join(" / "));
+      patternLabels.set(record.id, [record.name_zh, record.name_en, record.id].filter(Boolean).join(" / "));
     };
     (((K.patternLibrary || {}).records) || []).forEach(addPatternLabel);
     (((K.conditions || {}).tcm_patterns) || []).forEach(addPatternLabel);
@@ -3097,7 +3094,7 @@
     const conditionLabels = new Map();
     (((K.conditions || {}).records) || []).forEach((record) => {
       if (!record || !record.id) return;
-      conditionLabels.set(record.id, [record.name_zh, record.name_en].filter(Boolean).join(" / "));
+      conditionLabels.set(record.id, [record.name_zh, record.name_en, record.id].filter(Boolean).join(" / "));
     });
     const conditionLabel = (id) => conditionLabels.get(id) || id || "";
     const cellStats = (record) => {
@@ -3365,7 +3362,7 @@
     const conditionPatternLabel = (id) => {
       const pattern = patternRecordById.get(id);
       return pattern
-        ? [pattern.name_zh, pattern.name_en].filter(Boolean).join(" / ")
+        ? [pattern.name_zh, pattern.name_en, pattern.id].filter(Boolean).join(" / ")
         : id;
     };
 
@@ -3752,7 +3749,7 @@
                 }).join("")}
               </div>` : ""}
               ${principleText ? `<p><strong>${isEn ? "[Treatment Principle]" : "【治則治法】"}</strong> ${esc(principleText)}</p>` : ""}
-              ${(!isEn && p.exam_pearls_zh) ? `<p><strong>💡 考點提示：</strong> ${esc(readerText(p.exam_pearls_zh))}</p>` : ""}
+              ${(!isEn && p.exam_pearls_zh) ? `<p><strong>💡 考點提示：</strong> ${esc(p.exam_pearls_zh)}</p>` : ""}
             </div>
           ` : ""}
 
@@ -4024,7 +4021,7 @@
       return `<div class="k-protocol-evidence" style="background:${bg};color:${fg};padding:8px 12px;border-radius:6px;margin:6px 0;font-size:0.92em;">
         <strong>${esc(modeText(zh, en))}</strong>
         ${rationale ? `<p style="margin:4px 0 0;">${esc(rationale)}</p>` : ""}
-        ${note ? `<p style="margin:4px 0 0;">${esc(note).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")}</p>` : ""}
+        ${note ? `<p style="margin:4px 0 0;">${esc(note)}</p>` : ""}
         ${conflict ? `<p style="margin:4px 0 0;"><strong>${esc(modeText("與現有卡片說法衝突", "Conflicts with the existing card"))}：</strong>${esc(
             [conflict.existing_says, conflict.source_says].filter(Boolean).join(" ／ "))}</p>` : ""}
         ${/* 批次專屬的安全欄位。B5 的感覺缺失施灸安全、B8 的患部局部針刺禁忌 ——

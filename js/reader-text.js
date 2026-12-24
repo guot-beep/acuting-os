@@ -94,6 +94,11 @@
       if (r && [r.zh, r.en, r.pinyin, nameOf(id)].some((n) => n && (before.endsWith(squash(n)) || before.endsWith(squash(n).replace(/[（(].*$/, ""))))) return "";
       return x.replace(id, () => put(nameOf(id)));
     });
+    // 「心脾兩虛 / Heart & Spleen Dual Deficiency / pattern.xxx」:名稱後面再接一次代號,拿掉
+    s = s.replace(new RegExp("\\s*[\\/·]\\s*(" + ID_SRC + ")\\s*$"), (x, id, at, whole) => {
+      const r = names.get(id), before = squash(whole.slice(Math.max(0, at - 80), at));
+      return r && [r.zh, r.en, r.pinyin].some((n) => n && before.endsWith(squash(n))) ? "" : x;
+    });
     // 代號後面緊接括號寫了名稱:「cond.ibd（發炎性腸道疾病）」只留名稱
     s = s.replace(new RegExp("\\b(" + ID_SRC + ")\\s*[（(〔]([^（()）〔〕]{2,60})[）)〕]", "g"), (x, id, inner) => {
       const r = names.get(id);

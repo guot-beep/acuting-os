@@ -109,7 +109,7 @@ function main() {
     }
     // 有穴位的卡,證據說明必須上畫面
     const pts = Array.isArray(r.acupoint_protocols) ? r.acupoint_protocols : [];
-    if (pts.length && ev.evidence_note_zh && !html.replace(/<\/?strong>/g, "").includes(ctx.esc(ev.evidence_note_zh).replace(/\*\*/g, "").slice(0, 24))) {
+    if (pts.length && ev.evidence_note_zh && !html.includes(ctx.esc(ev.evidence_note_zh).slice(0, 24))) {
       fail.push(`${r.id} 有 ${pts.length} 個穴位,但 evidence_note_zh 沒有出現在輸出裡`);
     }
     // 有 scope 衝突就必須顯示
