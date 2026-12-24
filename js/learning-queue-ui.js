@@ -72,14 +72,14 @@
     const K = globalThis.ACUTING_KNOWLEDGE || {};
     if (kind === "point") return id;
     const rec = ((K[kind === "formula" ? "formulas" : "herbs"] || {}).records || []).find((r) => r.id === id);
-    return rec ? (rec.name_zh || rec.name || id) : id;
+    return rec ? tr(rec.name_zh || rec.name || id, rec.name_en || rec.pinyin || id) : id;
   }
   function openLink(link) {
     const [kind, ...rest] = link.split(":"); const id = rest.join(":");
     if (kind === "point") { window.location.hash = "#point/" + encodeURIComponent(id); return; }
     if (typeof openKnowledgeRecord === "function") openKnowledgeRecord(kind, id);
   }
-  const chips = (links, removable) => links.map((l) => `<span class="lq-chip"><button type="button" class="lq-link" data-lq-open-link="${attr(l)}">${esc(linkLabel(l))}</button>${removable ? `<button type="button" class="lq-x" data-lq-unlink="${attr(l)}" aria-label="移除連結">×</button>` : ""}</span>`).join("");
+  const chips = (links, removable) => links.map((l) => `<span class="lq-chip"><button type="button" class="lq-link" data-lq-open-link="${attr(l)}">${esc(linkLabel(l))}</button>${removable ? `<button type="button" class="lq-x" data-lq-unlink="${attr(l)}" aria-label="${tr("移除連結","Remove link")}">×</button>` : ""}</span>`).join("");
 
   // ── 畫面狀態 ──
   let tab = "open", kindFilter = "", msg = { text: "", ok: true };
@@ -91,25 +91,25 @@
   ];
 
   function sourceHtml(s) {
-    const when = s.visitDate ? esc(s.visitDate) : "日期未填";
+    const when = s.visitDate ? esc(s.visitDate) : tr("日期未填","Date not recorded");
     if (!s.caseId) return `<li class="lq-src"><span>${when}</span></li>`;
     return `<li class="lq-src"><button type="button" class="lq-open-case" data-lq-case="${attr(s.caseId)}">${esc(s.caseLabel || "—")}</button>
       <span>${esc(s.caseTitle || "")}</span><span>${when}</span>${s.detail ? `<small>${esc(s.detail)}</small>` : ""}</li>`;
   }
 
   function groupHtml(g) {
-    const k = L.KINDS[g.kind] || { zh: g.kind };
-    const statusBtns = L.STATUS.map((s) => `<button type="button" class="lq-status${g.status === s.key ? " is-on" : ""}" data-lq-status="${s.key}" aria-pressed="${g.status === s.key}">${esc(s.icon)} ${esc(s.zh)}</button>`).join("");
-    const many = g.sources.length > 1 ? `<span class="lq-many">同樣的問題出現在 ${g.sources.length} 診</span>` : "";
+    const k = L.KINDS[g.kind] || { zh: g.kind,en:g.kind }, status = L.STATUS.find(s=>s.key===g.status);
+    const statusBtns = L.STATUS.map((s) => `<button type="button" class="lq-status${g.status === s.key ? " is-on" : ""}" data-lq-status="${s.key}" aria-pressed="${g.status === s.key}">${esc(s.icon)} ${esc(tr(s.zh,s.en))}</button>`).join("");
+    const many = g.sources.length > 1 ? `<span class="lq-many">${tr(`同樣的問題出現在 ${g.sources.length} 診`,`Repeated across ${g.sources.length} visits`)}</span>` : "";
     return `<article class="lq-item lq-kind-${attr(g.kind)}" data-lq-group="${attr(g.key)}">
-      <header class="lq-head"><span class="lq-kind">${esc(k.zh)}</span>${many}<span class="lq-state">${esc((L.STATUS.find((s) => s.key === g.status) || {}).zh || "")}</span></header>
+      <header class="lq-head"><span class="lq-kind">${esc(tr(k.zh,k.en))}</span>${many}<span class="lq-state">${esc(status ? tr(status.zh,status.en) : "")}</span></header>
       <p class="lq-q">${esc(g.text)}</p>
       <ul class="lq-srcs">${g.sources.slice(0, 1).map(sourceHtml).join("")}</ul>
-      ${g.sources.length > 1 ? `<details class="lq-source-history"><summary>其餘 ${g.sources.length - 1} 筆來源</summary><ul class="lq-srcs">${g.sources.slice(1).map(sourceHtml).join("")}</ul></details>` : ""}
-      <label class="lq-a-label">答案 / 筆記<textarea class="lq-a" rows="${g.answer ? 3 : 2}" placeholder="寫下 preceptor 的回答、查到的資料、下次的做法…(提到的穴位代碼、方劑或中藥名會自動連到卡片)">${esc(g.answer)}</textarea></label>
-      <div class="lq-links">${g.links.length ? chips(g.links, true) : `<small class="lq-nolink">還沒有連到卡片</small>`}
-        <input class="lq-link-input" type="text" placeholder="加卡片:ST36、葛根湯…" aria-label="加一張卡片連結"><button type="button" class="lq-link-add">加</button></div>
-      <div class="lq-actions"><button type="button" class="lq-save">存答案</button><span class="lq-status-row">${statusBtns}</span></div>
+      ${g.sources.length > 1 ? `<details class="lq-source-history"><summary>${tr(`其餘 ${g.sources.length - 1} 筆來源`,`Other sources (${g.sources.length - 1})`)}</summary><ul class="lq-srcs">${g.sources.slice(1).map(sourceHtml).join("")}</ul></details>` : ""}
+      <label class="lq-a-label">${tr("答案 / 筆記","Answer / notes")}<textarea class="lq-a" rows="${g.answer ? 3 : 2}" placeholder="${tr("寫下 preceptor 的回答、查到的資料、下次的做法…(提到的穴位代碼、方劑或中藥名會自動連到卡片)","Add notes or your next step. Point codes and recognized herb and formula names link to cards.")}">${esc(g.answer)}</textarea></label>
+      <div class="lq-links">${g.links.length ? chips(g.links, true) : `<small class="lq-nolink">${tr("還沒有連到卡片","No linked cards")}</small>`}
+        <input class="lq-link-input" type="text" placeholder="${tr("加卡片:ST36、葛根湯…","Point code or Chinese herb or formula name")}" aria-label="${tr("加一張卡片連結","Link a card")}"><button type="button" class="lq-link-add">${tr("加","Add")}</button></div>
+      <div class="lq-actions"><button type="button" class="lq-save">${tr("存答案","Save answer")}</button><span class="lq-status-row">${statusBtns}</span></div>
     </article>`;
   }
 
@@ -144,11 +144,11 @@
       const st = loadState();
       const safe = L.guardStale(st, group.ids, typing.base("a|" + group.key), patch, (window.AcuTingCloudMirror || {}).SEPARATOR || "\n\n");
       const r = saveState(L.applyPatch(st, group.ids, safe, new Date().toISOString(), group.text), group.ids);
-      msg = r.mode === "cloud-down" ? { text: `${okText} —— 但${whereText()}`, ok: false } : { text: `${okText}(${whereText()})`, ok: true };
+      msg = r.mode === "cloud-down" ? { text: `${okText} · ${whereText()}`, ok: false } : { text: `${okText}(${whereText()})`, ok: true };
       if ("answer" in patch) typing.clear("a|" + group.key);
       if ("links" in patch) typing.clear("k|" + group.key);
     } catch (err) {
-      msg = { text: "沒有存到:" + String((err && err.message) || err), ok: false };
+      msg = { text: tr("沒有存到:","Not saved · ") + String((err && err.message) || err), ok: false };
     }
     render();
   }
@@ -167,23 +167,23 @@
         const ix = linkIdx();
         const found = ix ? L.linksFromText(ta.value, ix.A, ix.pIdx, ix.hIdx) : [];
         const links = [...new Set([...g.links, ...found])];
-        act(g, { answer: ta.value, links }, found.length ? `已存答案,連到 ${found.length} 張卡` : "已存答案");
+        act(g, { answer: ta.value, links }, found.length ? tr(`已存答案,連到 ${found.length} 張卡`,`Saved · ${found.length} linked cards`) : tr("已存答案","Answer saved"));
       });
       card.querySelectorAll("[data-lq-status]").forEach((b) => b.addEventListener("click", () => {
         const st = L.STATUS.find((x) => x.key === b.dataset.lqStatus);
         // 狀態按鈕順手把框裡還沒存的答案一起存,免得按了「結案」字不見
         const patch = ta.value !== g.answer ? { status: b.dataset.lqStatus, answer: ta.value } : { status: b.dataset.lqStatus };
-        act(g, patch, `已標成「${st ? st.zh : b.dataset.lqStatus}」`);
+        act(g, patch, tr(`已標成「${st ? st.zh : b.dataset.lqStatus}」`,`Marked ${st?.en || b.dataset.lqStatus}`));
       }));
       card.querySelectorAll("[data-lq-unlink]").forEach((b) => b.addEventListener("click", () => {
-        act(g, { links: g.links.filter((l) => l !== b.dataset.lqUnlink) }, "已移除這個連結");
+        act(g, { links: g.links.filter((l) => l !== b.dataset.lqUnlink) }, tr("已移除這個連結","Link removed"));
       }));
       const inp = card.querySelector(".lq-link-input");
       const add = () => {
         const ix = linkIdx();
         const found = ix ? L.linksFromText(inp.value, ix.A, ix.pIdx, ix.hIdx) : [];
-        if (!found.length) { msg = { text: `「${inp.value.trim()}」對不到唯一的一張卡(穴位寫代碼,如 ST36;方劑 / 中藥寫完整中文名)`, ok: false }; render(); return; }
-        act(g, { links: [...new Set([...g.links, ...found])] }, `已連到 ${found.map(linkLabel).join("、")}`);
+        if (!found.length) { msg = { text: tr(`「${inp.value.trim()}」對不到唯一的一張卡(穴位寫代碼,如 ST36;方劑 / 中藥寫完整中文名)`,`No unique match for “${inp.value.trim()}”. Use a point code or full Chinese formula or herb name.`), ok: false }; render(); return; }
+        act(g, { links: [...new Set([...g.links, ...found])] }, tr("已連到 ","Linked to ")+found.map(linkLabel).join(" · "));
       };
       card.querySelector(".lq-link-add")?.addEventListener("click", add);
       inp?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
@@ -202,10 +202,10 @@
     let hits = [];
     try { hits = L.questionsFor(groups(), kind, id); } catch (_) { return ""; }
     if (!hits.length) return "";
-    return `<section class="lq-card-qa"><h5>我問過的問題與答案 <small>${hits.length} 題 · 學習佇列</small></h5><ul>${hits.slice(0, 8).map((g) => `<li>
-      <p class="lq-card-q"><b>問</b> ${esc(g.text)}</p><p class="lq-card-a"><b>答</b> ${esc(g.answer)}</p>
-      <small>${esc((L.KINDS[g.kind] || {}).zh || "")}${g.latestDate ? " · " + esc(g.latestDate) : ""}</small></li>`).join("")}</ul>
-      <a href="#ws/learn" class="lq-card-more">打開學習佇列</a></section>`;
+    return `<section class="lq-card-qa"><h5>${tr("我問過的問題與答案","My questions and answers")} <small>${hits.length} ${tr("題 · 學習佇列","questions · Learning queue")}</small></h5><ul>${hits.slice(0, 8).map((g) => `<li>
+      <p class="lq-card-q"><b>${tr("問","Q")}</b> ${esc(g.text)}</p><p class="lq-card-a"><b>${tr("答","A")}</b> ${esc(g.answer)}</p>
+      <small>${esc(L.KINDS[g.kind]?.[tr("zh","en")] || "")}${g.latestDate ? " · " + esc(g.latestDate) : ""}</small></li>`).join("")}</ul>
+      <a href="#ws/learn" class="lq-card-more">${tr("打開學習佇列","Open learning queue")}</a></section>`;
   }
 
   /** 給首頁 / 導覽(Codex)用的數字。 */

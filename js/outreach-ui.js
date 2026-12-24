@@ -170,7 +170,7 @@
     const el = root();
     if (!el) return;
     const data = session.ensure();
-    if (!data) { el.innerHTML = `<p class="or-warn">讀不到活動記錄:${esc(session.error())}</p>`; return; }
+    if (!data) { el.innerHTML = `<p class="or-warn" role="alert"><strong data-mode-text data-bilingual="讀不到活動記錄 · Events unavailable" data-english="Events unavailable">${document.body.dataset.contentMode==="english"?"Events unavailable":"讀不到活動記錄 · Events unavailable"}</strong><br>${esc(session.error())}</p>`; return; }
     const events = O.sortEvents(data);
     if (!events.some((e) => e.id === selected)) selected = events[0] ? events[0].id : "";
     const ev = events.find((e) => e.id === selected) || null;

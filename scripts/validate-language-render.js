@@ -65,6 +65,57 @@ async page => {
       const labels=await p.locator(selector).evaluateAll(list=>list.map(n=>[n.innerText,n.placeholder,n.getAttribute("aria-label")].join(" ")));
       if(!labels.length||han.test(labels.join(""))) throw Error("Untranslated "+selector+" "+labels.filter(s=>han.test(s)).length);
     }
-    return {checks:17,selected:before,state};
+    await p.evaluate(()=>{
+      clinicalCases=[normalizeClinicalCase({id:"fixture-questions",patientCode:"FX-TEST-01",caseTitle:"Synthetic case",
+        soapNotes:["one","two"].map(id=>({id,visitDate:"2026-11-20",referralOrSupervisorQuestion:"Synthetic question"}))})];
+    });
+    await routeTo("learn");
+    const item=p.locator(".lq-item").first();
+    await item.locator(".lq-a").fill("Synthetic unsaved answer");
+    await mode("bilingual");
+    await mode("english");
+    if(await item.locator(".lq-a").inputValue()!=="Synthetic unsaved answer")throw Error("Draft lost");
+    if(han.test(await item.ariaSnapshot())||han.test(await item.innerText()))throw Error("Question controls");
+    for(const kind of ["herb","formula","pharm"]){
+      await routeTo(kind);
+      const first=p.locator("#"+kind+"Grid article").first();
+      if(han.test(await first.locator("header").innerText()))throw Error("Card header "+kind);
+      await first.locator(".k-open-detail").click();
+      if(han.test(await p.locator("#knowledgeDetailDialog h2").first().innerText()))throw Error("Dialog title "+kind);
+      await p.keyboard.press("Escape");
+    }
+    for(const [route,root,label] of [["preshift","preshiftApp","Pre-shift"],["outreach","outreachApp","Events"],["journal","journalApp","Journal"],["herbinv","herbInvApp","Inventory"]]){
+      await routeTo(route);
+      const title=p.locator("#"+root+" [role=alert] :is(b,strong)").first();
+      await title.waitFor({timeout:3500});
+      await mode("bilingual");
+      if(!han.test(await title.innerText()))throw Error("Missing bilingual alert "+route);
+      await mode("english");
+      if(await title.innerText()!==label+" unavailable")throw Error("Missing English alert "+route);
+    }
+    await routeTo("preshift");
+    const preference=await p.evaluate(()=>{
+      const day=localDateISO(),data={days:{[day]:{entries:[{id:"fixture-a",caseId:clinicalCases[0].id,time:"09:00"}]}},notes:[]};
+      const backend=window.AcuTingClinicalBackend;
+      backend.readKey=key=>key===AcuTingPreshift.STORAGE_KEY?JSON.stringify(data):null;
+      backend.writeKey=()=>{throw Error("Read-only fixture");};
+      backend.refresh=()=>{};
+      AcuTingPreshiftUI.reload();
+      AcuTingPreshiftUI.render();
+      return AcuTingClinicalBriefUI.labelMode();
+    });
+    await p.locator("#psDayNote").fill("Synthetic draft");
+    await p.locator("#psHandoffExport summary").click();
+    await p.locator("[data-ps-export-case]").uncheck();
+    await p.locator("[data-ps-export-preview]").click();
+    const controls=p.locator(".ps-head,#psHandoffExport,.ps-roster,.ps-primary-action,.ps-daynote");
+    await mode("bilingual");
+    if(!han.test(await p.locator(".ps-head").ariaSnapshot()))throw Error("Bilingual shift labels");
+    await mode("english");
+    const shiftText=await controls.evaluateAll(nodes=>nodes.map(n=>n.innerText).join(" "));
+    if(han.test(shiftText)||!shiftText.includes("Select a case first.")||!shiftText.includes("Read-only handoff"))throw Error("Shift labels or warning");
+    for(const area of await controls.all())if(han.test(await area.ariaSnapshot()))throw Error("Shift control labels");
+    if(await p.locator("#psDayNote").inputValue()!=="Synthetic draft"||await p.locator("[data-ps-export-case]").isChecked()||preference!==await p.evaluate(()=>AcuTingClinicalBriefUI.labelMode()))throw Error("Shift draft, selection or clinical language changed");
+    return {checks:33,selected:before,state};
   } finally { await p.close(); }
 }
