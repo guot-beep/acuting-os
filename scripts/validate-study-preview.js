@@ -24,8 +24,17 @@ async page=>{
         }
         // Verify the additional school tree without treating it as a board appendix.
         await host.locator('[data-go="school"]').click();
-        if(await host.locator('[data-school-domain]').count()!==17)throw Error("School domains");
-        if(await host.locator(".cee .study-courses a").count()!==3)throw Error("Missing SWCS links");
+        // 入診考首頁:八個入口、範圍聲明、與國考分開
+        if(await host.locator(".cee-tile").count()!==8)throw Error("Clinic entry tiles");
+        const scope=await host.locator(".cee").innerText();
+        if(!(language==="english"?/Not the official school exam scope/i:/非學校官方考試範圍/).test(scope))throw Error("Scope statement");
+        const go=(act,val)=>host.locator('[data-cee="'+act+'"]'+(val?'[data-val="'+val+'"]':"")).first();
+        if(width===390 || width===1280) for(const page of ["tree","compare","safety","swcs","ddx","patterns","cards"]) {
+          await go("page",page).click();
+          if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error("Exam page overflow "+page+" "+width);
+          await go("page","dash").click();
+          if(await host.locator(".cee-tile").count()!==8)throw Error("Back from "+page);
+        }
         if(width===390 || width===1440) {
           await host.locator('[data-go="browse"]').click();
           const select = (key,value)=>host.locator("#study"+key).selectOption(value);
@@ -51,6 +60,9 @@ async page=>{
           if(await host.locator("[data-exam]").count()!==50)throw Error("Filter reset");
           await host.locator('[data-go="school"]').click();
         }
+        await host.locator('[data-go="topics"]').click();
+        if(await host.locator('[data-school-domain]').count()!==17)throw Error("School domains");
+        if(await host.locator(".cee .study-courses a").count()!==3)throw Error("Missing SWCS links");
         await host.locator('[data-school-domain="cee.cnt_safety"]').click();
         if(await host.locator("[data-school-card]").count() || !await host.locator(".cee-gap").isVisible())throw Error("CNT scope gap");
         await host.locator('[data-school-domain="cee.location_needling"]').click();
@@ -77,6 +89,7 @@ async page=>{
         await host.locator('[data-school-card]').first().click();
         if(!await p.locator(".kv-exam [data-exam-guidance]").isVisible())throw Error("Original exam unavailable");
         await p.keyboard.press("Escape");
+        await host.locator('[data-go="school"]').click();
         await host.locator('[data-go="overview"]').click();
         await host.locator('[data-go="browse"]').first().click();
         await host.locator("#studyRegion").selectOption("shoulder");

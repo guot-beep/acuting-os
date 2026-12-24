@@ -160,7 +160,18 @@ async page => {
     if(han.test(shiftText)||!shiftText.includes("Select a case first.")||!shiftText.includes("Read-only handoff"))throw Error("Shift labels or warning");
     for(const area of await controls.all())if(han.test(await area.ariaSnapshot()))throw Error("Shift control labels");
     if(await p.locator("#psDayNote").inputValue()!=="Synthetic draft"||await p.locator("[data-ps-export-case]").isChecked()||preference!==await p.evaluate(()=>AcuTingClinicalBriefUI.labelMode()))throw Error("Shift draft, selection or clinical language changed");
+    // 切換語言後,原本在看的那張卡要留在原位(改之前手機會漂走約 400px)
+    for(const width of [1440,390]) {
+      await p.setViewportSize({width,height:900}); await mode("bilingual"); await p.evaluate(()=>{location.hash="ws/pharm";}); await p.waitForTimeout(900);
+      const drift=await p.evaluate(async()=>{
+        const settle=()=>new Promise(r=>setTimeout(r,600)); scrollTo(0,2600); await settle();
+        const card=[...document.querySelectorAll("#pharmGrid [data-record-id]")].find(e=>{const r=e.getBoundingClientRect();return r.top<=innerHeight*.45&&r.bottom>=innerHeight*.45;}), id=card?.dataset.recordId;
+        if(!id)return null; const top=card.getBoundingClientRect().top; setContentMode("english"); await settle();
+        return Math.abs(document.querySelector(`#pharmGrid [data-record-id="${id}"]`).getBoundingClientRect().top-top);
+      });
+      if(drift===null||drift>60)throw Error(`Reading position lost on language change: ${width}px drift ${drift}`);
+    }
     if (errors.length) throw Error("Uncaught browser errors: "+errors.join(", "));
-    return {checks:33,selected:before,state,matrix};
+    return {checks:34,selected:before,state,matrix};
   } finally { await p.close(); }
 }

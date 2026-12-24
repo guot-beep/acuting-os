@@ -369,6 +369,9 @@ jobs:
       # 改名/新增同名卡會讓它們紅,所以放在 D1 部署閘門與 CARE 草稿 PHI 閘門之後,紅了不擋安全層(審查 M5)。
       - name: unified search ranking contract (seed queries, real data)
         run: node scripts/test-unified-search.js
+      # 穴位卡的關聯病症只能列病症卡自己還列著的;撤掉的樣板與整頁匯入不能從穴位卡再印出來(2026-12-24)。
+      - name: point card condition links match the condition cards
+        run: node scripts/test-point-condition-links.js
       # 病例頁改版(2026-10-31):病人分組 / 身分欄優先的兩組搜尋 / 關注度·ICPC-2·診所篩選 / ATG-1984F 代號解析。
       # 虛構病例真值表,測 js/case-search.js 真正在跑的那份(require,不複製邏輯)。
       - name: case search contract (patient grouping, two-bucket search, tag filters)
@@ -963,6 +966,12 @@ jobs:
         run: node scripts/build-board-tags.js --check
       - name: school exam scope selectors resolve and never pose as an official blueprint
         run: node scripts/validate-school-exam-scope.js
+      # 入診考學習頁(C11 T2):課件引文真的在那一頁、穴位代碼存在且與卡片分類一致、題庫不重複有答案、
+      # 每頁中英文都畫得出來、進度讀不懂時唯讀不覆寫、不連網不碰病例。
+      - name: clinic entry exam pages (quotes on cited pages, codes resolve, progress never overwritten)
+        run: node scripts/validate-study-cee.js
+      - name: school course topics panel (17 topics, gaps shown, filters)
+        run: node scripts/validate-school-study-ui.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: ids, field names and file paths are turned into card names before they reach the reader

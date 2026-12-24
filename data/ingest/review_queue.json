@@ -20,20 +20,20 @@
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3846,
+    "needs_approval": 3831,
     "blocked": 0,
     "awaiting": {
       "ting": 1271,
-      "sol": 1797,
-      "clinical_safety": 1797
+      "sol": 1782,
+      "clinical_safety": 1782
     },
     "no_sol_or_ting_gate": 1593,
     "superseded_items": 60,
-    "returned_by_review": 98,
+    "returned_by_review": 113,
     "by_class": {
       "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 98,
-      "C_clinical_safety": 1797,
+      "B_shape_or_evidence_returned": 113,
+      "C_clinical_safety": 1782,
       "D_ting": 2049,
       "E_superseded": 60
     }
@@ -1100,14 +1100,14 @@
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "82 條中文對讀過、改了 9 條;SOL + 臨床安全未核准",
-        "13 條退件:中文忠實,但現行英文跟標籤對不上或沒出處,要先改英文。逐條理由在 data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_13.json"
+        "67 條中文對讀過;SOL 題組 C2,SOL + 臨床安全未核准",
+        "28 條退件:現行英文跟標籤對不上、沒出處或來源劑型不對,要先改英文(SOL 題組 C3)。逐條理由在 data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package12_main_safety_zh",
       "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
       "scope": "main 既有 65 張西藥的安全欄中文(監測、過量、腎、肝等)",
-      "record_count": "95(修正稿 82 + 退件 13)",
+      "record_count": "95(修正稿 67 + 退件 28)",
       "companion_branch": "claude/p12-atomic-staging-20261221",
       "head_sha": "c5619cae",
       "base_main_sha": "f975ea6a",
@@ -1115,22 +1115,22 @@
       "touches_outside_staging": false,
       "gate": {
         "patch_files": [
-          "p12_main_safety_zh_82.patch.json"
+          "p12_main_safety_zh_67.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 82,
+        "needs_approval": 67,
         "blocked": 0,
         "awaiting": {
-          "architecture": 82,
+          "architecture": 67,
           "ting": 0,
-          "sol": 82,
-          "clinical_safety": 82
+          "sol": 67,
+          "clinical_safety": 67
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 13,
+        "returned_by_review": 28,
         "note": "數字以 claude_lift 那份為準"
       },
-      "claude_lift": "data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_82.patch.json",
+      "claude_lift": "data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_67.patch.json",
       "superseded_patches": [
         "p12_main65_safety_zh_immediate_7.patch.json",
         "p12_main65_field_extension_88.patch.json",
@@ -1387,17 +1387,17 @@
       "scope": "考綱缺卡:病症 17、補充劑 17、經外奇穴 1",
       "record_count": "35 新卡",
       "source_verification": "partial",
-      "sol_review": "pending",
-      "clinical_safety": "pending",
+      "sol_review": "partial",
+      "clinical_safety": "partial",
       "integration_readiness": "not_ready",
       "integration_commits": [],
       "declared_status": "REVIEW_ONLY",
       "touches_outside_staging": false,
       "architecture_review": "partial",
       "blockers": [
-        "補充劑 11 張引用不支持內容、病症 2 張引用要改、EX-UE18 一個網址 404,逐張見 docs/ANTIGRAVITY_HANDOFF.md Package 20 C9 退件",
-        "4 張補充劑 category 空白:Ting 2026-12-24 已核准增加 enzymes、hormones_precursors、homeopathic 三類,等 Antigravity 照填",
-        "SOL + 臨床安全未核准"
+        "SOL 2026-12-24:21 張 0 張核准,16 張照裁定改完複審、5 張退件重寫,逐張見 docs/ANTIGRAVITY_HANDOFF.md「Package 20 SOL 裁定」",
+        "C9 退件 14 張(補充劑 11、病症 2、EX-UE18)還沒重交",
+        "cond.labor_preparation:SOL 要求先由具產科背景的臨床審核者確認,再複審"
       ],
       "staging_dir": "data/staging/package20",
       "merges_clean_with_main": true,
@@ -1418,7 +1418,8 @@
         },
         "no_sol_or_ting_gate": 0
       },
-      "architecture_review_note": "2026-12-23 C9:EX-UE18 原本被引擎誤擋(新卡沒把已登記的考點中英欄當成一對),已修引擎,沒有替單一 id 開例外。模擬入庫 35 條,29 支驗證器 28 支過,唯一紅的是上面 4 張 category。"
+      "architecture_review_note": "2026-12-23 C9:EX-UE18 原本被引擎誤擋(新卡沒把已登記的考點中英欄當成一對),已修引擎,沒有替單一 id 開例外。模擬入庫 35 條,29 支驗證器 28 支過,唯一紅的是上面 4 張 category。",
+      "sol_review_note": "2026-12-24 SOL 裁定 21 張(原文 data/staging/package20/sol_verdict_20261224.md):雙項核准 0;修正後複審 16;至少一項退件 5(cond.opioid_use_disorder、cond.labor_preparation、supp.digestive_enzymes、supp.nux_vomica_homeopathic、supp.dhea)。其餘 14 張是 C9 退件,SOL 還沒看。"
     },
     {
       "package_id": "package21",
