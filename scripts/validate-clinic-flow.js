@@ -24,12 +24,13 @@ async function shift(browser, S, short, width, cancelFirst = false) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("popup", async (w) => { n.prints++; last = await w.content().catch(() => ""); await w.close().catch(() => {}); });
   page.on("framenavigated", (f) => { if (f === page.mainFrame()) n.jumps++; });
-  const click = async (sel) => { const at = page.locator(sel).filter({ visible: true }).first(); await at.click({ timeout: 8000 }); n.clicks++; await page.waitForTimeout(60); };
+  const click = async (sel) => { const at = page.locator(sel).filter({ visible: true }).first(); await at.click({ timeout: 20000 }); n.clicks++; await page.waitForTimeout(60); };
+  const printed = async (count) => { for (let t = 0; n.prints < count && t < 200; t++) await page.waitForTimeout(100); };
   const openWorkspace = async (hash) => { await click("#fabMenu"); await page.waitForTimeout(400); await click(`.workspace-nav a[href="${hash}"]`); await page.waitForFunction((h) => location.hash === h, hash, { timeout: 5000 }); await page.waitForTimeout(150); };
   // 手機沒有班表清單:下一位用 ›,跳著選要開下拉再點(2 下)。
   const choose = async (id) => {
     const at = page.locator(`[data-ps-select="${id}"]`).filter({ visible: true }).first();
-    if (await at.count()) { await at.click({ timeout: 8000 }); n.clicks++; } else { await page.selectOption("#psPatientSelect", id, { timeout: 8000 }); n.clicks += 2; }
+    if (await at.count()) { await at.click({ timeout: 20000 }); n.clicks++; } else { await page.selectOption("#psPatientSelect", id, { timeout: 20000 }); n.clicks += 2; }
     await page.waitForTimeout(60);
   };
   const mark = (name) => { const seen = Object.values(part).reduce((a, x) => a + x, 0); part[name] = n.clicks + n.system - seen; };
@@ -57,9 +58,9 @@ async function shift(browser, S, short, width, cancelFirst = false) {
     if (short) { const chooser = page.waitForEvent("filechooser"); await click("[data-flow-import]"); await (await chooser).setFiles(file); }
     else { await openWorkspace("#ws/cases"); await click("#caseMoreMenu > summary"); const chooser = page.waitForEvent("filechooser"); await click("label:has(#importHandoffFile)"); await (await chooser).setFiles(file); }
     n.system += SYSTEM.file;
-    await page.waitForSelector("[data-ho-backup]", { timeout: 8000 });
+    await page.waitForSelector("[data-ho-backup]", { timeout: 20000 });
     await click("[data-ho-backup]"); await click("[data-ho-apply]:not([disabled])");
-    await page.waitForFunction(() => clinicalCases.every((c) => c.soapNotes.some((v) => v.visitDate === localDateISO())), null, { timeout: 8000 });
+    await page.waitForFunction(() => clinicalCases.every((c) => c.soapNotes.some((v) => v.visitDate === localDateISO())), null, { timeout: 20000 });
     mark("import");
     // 病歷卡:醫囑、下次追問、留針、針數都要印;用穴的 Set 分行要留著;SJ 寫法要連得到卡
     if (!short) {
@@ -83,7 +84,7 @@ async function shift(browser, S, short, width, cancelFirst = false) {
           need(!state.done && !state.final && n.prints === 0, "按取消之後不能定稿、打勾或列印:" + JSON.stringify(state));
         }
         await click("#avsFinalizeBtn + [data-flow]");
-        await page.waitForTimeout(450); n.system += SYSTEM.print;
+        await printed(i + 1); n.system += SYSTEM.print;
         await click("#closeAvsCheckout");
         need(page.url() === before, "精簡流程結帳後要留在診前單");
         if (cancelFirst) break;
@@ -96,7 +97,7 @@ async function shift(browser, S, short, width, cancelFirst = false) {
         if (!await pay.filter({ visible: true }).count()) { await page.locator(`#soap-${visit} summary, details:has([data-checkout-soap="${visit}"]) > summary`).filter({ visible: true }).last().click(); n.clicks++; }
         await click(`[data-checkout-soap="${visit}"]`);
         await click("#avsFinalizeBtn"); await click("#avsCheckoutBody [data-avs-print]");
-        await page.waitForTimeout(450); n.system += SYSTEM.print;
+        await printed(i + 1); n.system += SYSTEM.print;
         await click("#closeAvsCheckout");
       }
     }

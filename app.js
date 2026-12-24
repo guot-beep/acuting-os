@@ -14852,7 +14852,7 @@ function renderChannelOverviewCard(ch) {
           
           <div style="margin-top: 0.85rem;">
             <div class="channel-point-search-bar" style="margin-bottom: 0.85rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <input type="text" id="channelPointSearchInput" class="form-control" placeholder="${en ? '🔍 Search points, actions, indications (e.g. Insomnia, Hypertension, Migraine...)' : '🔍 搜尋本經穴位、主治、功用（如：失眠、高血壓、偏頭痛...）'}" style="flex: 1; min-width: 260px; max-width: 450px; padding: 0.45rem 0.8rem; border: 1px solid #bce0d0; border-radius: 6px; font-size: 0.9rem;">
+              <input type="text" id="channelPointSearchInput" aria-label="${en ? "Search points on this channel" : "搜尋本經穴位 Search points"}" class="form-control" placeholder="${en ? '🔍 Search points, actions, indications (e.g. Insomnia, Hypertension, Migraine...)' : '🔍 搜尋本經穴位、主治、功用（如：失眠、高血壓、偏頭痛...）'}" style="flex: 1; min-width: 260px; max-width: 450px; padding: 0.45rem 0.8rem; border: 1px solid #bce0d0; border-radius: 6px; font-size: 0.9rem;">
               <span id="channelPointSearchCount" style="font-size: 0.82rem; color: #5a7566; font-weight: 700;">${en ? `Showing all ${ch.points_curriculum.length} points` : `顯示全部 ${ch.points_curriculum.length} 穴`}</span>
             </div>
 

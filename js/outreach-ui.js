@@ -155,7 +155,7 @@
     const label = (k) => { const f = O.FIELDS.find((x) => x.key === k); return f ? f.zh : k; };
     return `<details class="or-import" ${importText || p ? "open" : ""}><summary>匯入活動檔 Import</summary>
       <p class="note">貼上 Claude 給你的活動檔(schema ${esc(O.IMPORT_SCHEMA)})→ 預覽 → 加入。已經有的活動只會補空白欄位,不會蓋掉你寫過的字。</p>
-      <textarea id="orImportText" rows="5" placeholder='{"schema":"${esc(O.IMPORT_SCHEMA)}","event":{...}}'>${esc(importText)}</textarea>
+      <textarea id="orImportText" rows="5" aria-label="貼上活動匯入檔 Paste event import" placeholder='{"schema":"${esc(O.IMPORT_SCHEMA)}","event":{...}}'>${esc(importText)}</textarea>
       <div class="or-actions"><button type="button" class="ghost" data-or-preview>預覽</button>
         ${p && p.ok && p.mode !== "same" ? `<button type="button" data-or-apply>加入</button>` : ""}</div>
       ${p ? (p.ok ? `<div class="or-preview">

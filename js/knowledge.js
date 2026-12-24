@@ -107,6 +107,9 @@
     const pharmFilter = el("pharmFilter");
     if (pharmFilter) pharmFilter.placeholder = modeText("搜尋藥名、分類、機轉、適應症、記憶法…", "Search drugs, class, mechanism, indications, mnemonics…");
     if (conditionFilter) conditionFilter.placeholder = modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD...");
+    for (const [id, zh, en] of [["formulaFilter","篩選方劑 Filter formulas","Filter formulas"],["herbFilter","篩選中藥 Filter herbs","Filter herbs"],["conditionFilter","篩選病症 Filter conditions","Filter conditions"]]) {
+      el(id)?.setAttribute("aria-label", modeText(zh, en));
+    }
     for (const [kind, zh, en] of [["formula","方劑分類篩選","Formula categories"],["herb","中藥分類篩選","Herb categories"],["pharm","西藥分類篩選","Drug categories"]]) {
       el(kind+"CatChips")?.setAttribute("aria-label",modeText(zh,en));
     }
@@ -2743,7 +2746,7 @@
       const box = document.createElement("div");
       box.innerHTML = `
         <div class="k-toolbar k-toolbar--single">
-          <input type="search" id="formulaFilter" placeholder="${esc(modeText("搜尋方劑、拼音、分類、證型、現代標籤… Search formula, pinyin, category, pattern...", "Search formulas, pinyin, category, patterns, modern tags..."))}" class="k-filter" />
+          <input type="search" id="formulaFilter" aria-label="${esc(modeText("篩選方劑 Filter formulas", "Filter formulas"))}" placeholder="${esc(modeText("搜尋方劑、拼音、分類、證型、現代標籤… Search formula, pinyin, category, pattern...", "Search formulas, pinyin, category, patterns, modern tags..."))}" class="k-filter" />
         </div>
         ${boardFilter("formula")}
         <details class="k-category-drawer">
@@ -2850,7 +2853,7 @@
         <strong>Formula Records / 方劑草稿（${records.length}）</strong>
         <span>來源：data/herbs/formulas.json · 全部為 draft，尚未 source-checked，不可作臨床依據。</span>
       </div>
-      <input type="search" id="formulaFilter" placeholder="篩選方名 / pinyin / category…" class="k-filter" />
+      <input type="search" id="formulaFilter" aria-label="${esc(modeText("篩選方劑 Filter formulas", "Filter formulas"))}" placeholder="篩選方名 / pinyin / category…" class="k-filter" />
       <div class="k-grid" id="formulaGrid">${render(records)}</div>`;
     formulaHost.appendChild(box);
 
@@ -2896,7 +2899,7 @@
 
     herbHost.innerHTML = `
       <div class="k-toolbar k-toolbar--single">
-        <input type="search" id="herbFilter" placeholder="${esc(modeText("搜尋中藥、拼音、功效、主治、方劑… Search herb, pinyin, action, indication...", "Search herbs, pinyin, actions, indications, formulas..."))}" class="k-filter" />
+        <input type="search" id="herbFilter" aria-label="${esc(modeText("篩選中藥 Filter herbs", "Filter herbs"))}" placeholder="${esc(modeText("搜尋中藥、拼音、功效、主治、方劑… Search herb, pinyin, action, indication...", "Search herbs, pinyin, actions, indications, formulas..."))}" class="k-filter" />
       </div>
       ${boardFilter("herb")}
       <details class="k-category-drawer">
@@ -4432,7 +4435,7 @@ ${treatmentBlock(c)}
         <button type="button" data-dx-type="tdis">${esc(modeText("中醫病名", "TCM disease"))} ${tdisRecords.length}</button>
         <button type="button" data-dx-type="pattern">${esc(modeText("證型", "Pattern"))} ${patternRecords.length}</button>
       </div>
-      <input type="search" id="conditionFilter" placeholder="${esc(modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD..."))}" class="k-filter" />
+      <input type="search" id="conditionFilter" aria-label="${esc(modeText("篩選病症 Filter conditions", "Filter conditions"))}" placeholder="${esc(modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD..."))}" class="k-filter" />
       <div id="conditionGrid"></div>
         <p class="k-meta" data-dx-cloud-note>${esc(cloudNote())}</p>`;
 

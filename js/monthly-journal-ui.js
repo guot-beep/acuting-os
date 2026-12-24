@@ -153,7 +153,7 @@
   function searchHtml(data) {
     const hits = query ? J.searchEntries(data, query) : [];
     return `<details class="mj-search" ${query ? "open" : ""}><summary>搜尋所有月份 Search my journal</summary>
-      <input id="mjQuery" type="search" value="${attr(query)}" placeholder="例:手法、溝通、IT band" />
+      <input id="mjQuery" type="search" aria-label="搜尋月誌 Search journal" value="${attr(query)}" placeholder="例:手法、溝通、IT band" />
       ${query ? (hits.length ? `<ul class="mj-plain">${hits.map((h) => `<li><button type="button" class="ghost" data-mj-select="${attr(h.month)}">${esc(monthLabel(h.month))}</button> <small>${esc(h.label)}</small><div class="mj-pre mj-snip">${esc(h.text.slice(0, 160))}${h.text.length > 160 ? "…" : ""}</div></li>`).join("")}</ul>` : `<div class="mj-empty">沒有找到</div>`) : ""}
     </details>`;
   }

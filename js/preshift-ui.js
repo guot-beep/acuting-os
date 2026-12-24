@@ -226,7 +226,7 @@
   function pickerHtml() {
     return `<section class="ps-picker ps-noprint" ${uiAttr("aria-label","加入病人","Add patient")}>
       <div class="ps-picker-bar">
-        <input type="search" id="psQ" ${uiAttr("placeholder",`搜尋顯示代號、病人 ID、病名… 加入${date === today() ? "今天" : date}名單`,`Search by code, ID or diagnosis to add to ${date}`)} value="${attr(q)}" autocomplete="off">
+        <input type="search" id="psQ" ${uiAttr("aria-label","搜尋病人加入名單","Search patients to add")} ${uiAttr("placeholder",`搜尋顯示代號、病人 ID、病名… 加入${date === today() ? "今天" : date}名單`,`Search by code, ID or diagnosis to add to ${date}`)} value="${attr(q)}" autocomplete="off">
         <input type="time" id="psAddTime" value="${attr(addTime)}" ${uiAttr("aria-label","預約時間(可留空)","Appointment time (optional)")} ${uiAttr("title","時間(可留空,之後再填)","Optional time. Set it later.")}>
       </div>
       <div id="psHits">${hitsHtml()}</div>
@@ -255,7 +255,7 @@
     }
     return `<details class="ps-import ps-noprint" ${importOpen ? "open" : ""}>
       <summary>${ui("貼上排程(Claude 給的日期 + 時間 + 代號)","Paste schedule (date, time and code from Claude)")}</summary>
-      <textarea id="psImpText" rows="5" ${uiAttr("placeholder","2026-12-01\n09:30 XAA\n14:30 XBB\n(一行一位,時間在前在後都可以;已在名單上的只會更新時間)","2026-12-01\n09:30 XAA\n14:30 XBB\nOne per line. Time can come first or last. Existing entries only update the time.")}>${esc(importText)}</textarea>
+      <textarea id="psImpText" rows="5" ${uiAttr("aria-label","貼上排程","Paste schedule")} ${uiAttr("placeholder","2026-12-01\n09:30 XAA\n14:30 XBB\n(一行一位,時間在前在後都可以;已在名單上的只會更新時間)","2026-12-01\n09:30 XAA\n14:30 XBB\nOne per line. Time can come first or last. Existing entries only update the time.")}>${esc(importText)}</textarea>
       <button type="button" class="ghost" id="psImpPreview">${ui("預覽","Preview")}</button>
       ${body}
     </details>`;
@@ -447,7 +447,7 @@
       <section class="ps-daynote" ${uiAttr("aria-label","當天心得","Shift notes")}>
         <h4>${ui("當天心得 Shift notes","Shift notes")}</h4>
         ${notesListHtml(dayNoteList)}
-        <textarea rows="3" maxlength="${P.MAX_NOTE_CHARS}" id="psDayNote" class="ps-noprint" ${uiAttr("placeholder","有空檔或下班後寫一下今天的整體心得(會加上時間;只加不改)","Add a time-stamped shift note. Saved notes cannot be edited.")}>${esc(drafts["day:" + date] || "")}</textarea>
+        <textarea rows="3" maxlength="${P.MAX_NOTE_CHARS}" id="psDayNote" class="ps-noprint" ${uiAttr("aria-label","今天的整體心得","Shift note")} ${uiAttr("placeholder","有空檔或下班後寫一下今天的整體心得(會加上時間;只加不改)","Add a time-stamped shift note. Saved notes cannot be edited.")}>${esc(drafts["day:" + date] || "")}</textarea>
         <button type="button" id="psSaveDayNote" class="ps-noprint">${ui("存當天心得","Save shift note")}</button>
       </section>`;
     el.querySelectorAll(".ps-card details").forEach((d,i)=>{

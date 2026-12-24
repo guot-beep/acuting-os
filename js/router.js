@@ -446,7 +446,7 @@
   const english = () => document.body.dataset.contentMode === "english";
   const saved = new WeakMap();
   const replacements = [
-    [/^建議 (\S+)$/, "Suggested $1"],
+    [/^今天(?= · (?:共|\d))/, "Today"], [/^建議 (\S+)$/, "Suggested $1"],
     [/^即將過期 · (\d+) 天內$/, "Expiring within $1 days"],
     [/^(\d{4}-\d\d-\d\d)\(首診\)$/, "$1 (first visit)"],
     [/^已標記 (\d+) 筆$/, "Reviewed: $1"],
@@ -620,6 +620,7 @@
       const cards = document.getElementById("cards");
       if (cards) { markSources(cards, ".card > p"); watch(cards); }
     }
+    if (ws === "outreach") markSources(document, ".or-redflags,.or-framework");   // 分流表沒有核准的英譯:標明原文是中文
     if (ws === "channels") markSources(document, "#channelsWorkspace :is(.elotus-banner-subtitle,.special-point-box,.point-badge,em,.rich-bullet-item)");
     if (ws === "sources") markSources(document,"#sourceSection .source-card strong");
   }
