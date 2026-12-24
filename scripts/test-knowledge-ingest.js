@@ -471,6 +471,10 @@ t("2026-12-23 重交稿的四種新錯:中英結構不同、樣板句、壞句�
   // 壞句與沒填到的值
   for (const bad of ["PMID:undefined (PMID:37252462)", "神闕（，隔鹽灸）", "加重。。", "Middle Qi .", "BL13 and , BL23"]) assert.ok(K.BROKEN_TEXT_RE.test(bad), bad);
   for (const ok of ["疼痛（夜間加重）。", "Fever; and chills.", "Use BL13, BL23 and KI3.", "HT7 + KI3 (Yuan-Source pairing)", "undefinedness"]) assert.ok(!K.BROKEN_TEXT_RE.test(ok), ok);
+  // 只叫人照規範、看中文卡的替代句:擋;真的寫出內容的安全句:不擋
+  const line = (en) => statusOf(KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("red_flags", ["胸痛時立即就醫。"], [en])), { byItem: ARCH }), "en").reasons.some((x) => /^placeholder_line/.test(x));
+  for (const bad of ["Clinical anatomical safety caution (aligned to cautions_zh[1] for BL15): follow CNT.", "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.", "Clinical safety alignment (2): Maintain individualized CNT depth.", "Follow precautions listed on the canonical Chinese card."]) assert.ok(line(bad), bad);
+  for (const ok of ["Chest pain needs immediate medical care.", "Avoid deep needling; follow Clean Needle Technique depth limits of 0.3-0.5 cun."]) assert.ok(!line(ok), ok);
   // 查證過程與研究包自評不印上卡
   for (const bad of ["verified via NCBI efetch XML", "P18 Batch 3 稿", "Research pack rating: moderate", "研究包標示:中等", "待 SOL 裁定"]) assert.ok(K.INTERNAL_NOTE_RE.test(bad), bad);
 });

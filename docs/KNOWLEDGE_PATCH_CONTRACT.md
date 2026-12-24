@@ -67,6 +67,7 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 - 中英結構不同（`bilingual_structure_mismatch`，2026-12-23）：同一列的 `direction`、`modifiable`、數字與連結 id，中英必須一樣。
 - 樣板句（`template_sentence`，2026-12-23）：物件欄位裡同一句貼在 5 張以上的卡。寫這張卡自己的內容，沒有就留空並說明。
 - 壞句（`broken_text`，2026-12-23）：`undefined`、「。。」、「（，」、句尾「 .」這類。退件要刪掉某個字時，整句重寫，不要只挖掉那個字。
+- 替代句（`placeholder_line`，2026-12-23）：「請遵照規範」「aligned to cautions_zh[1]」「listed on the canonical Chinese card」這類只湊行數、沒寫內容的句子。逐行翻出對側那一句。
 - 欄位在那個集合裡**從來沒人用過**：新欄位要先由 Claude 登記到 `data/ingest/field_extensions.json`。
 - 指向退役記錄或退役 id。引擎會附上建議的正名，但不會自動改指。
 - 想改 `id`、`code`、`review_status`。

@@ -93,4 +93,7 @@ const INTERNAL_NOTE_RE = /\b[\w-]+\.json\b|待建錄|尚待建|pending canonical
 /** 程式把值拼壞、或用刪字的方式改稿留下的殘句(2026-12-23:來源印成「PMID:undefined」、配穴理由剩「神闕（，隔鹽」)。 */
 const BROKEN_TEXT_RE = /\bundefined\b|\bNaN\b|\[object Object\]|[（(][，、；]|。。|[，、；][，、；。]|(?:^|[；。])[、+]|\b(?:and|with|or|on|distal)\s+[,;]|(?:^|;\s*)\+\s|[A-Za-z]\s+\.$/;
 
-module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, BROKEN_TEXT_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };
+/** 只叫人「照規範、看中文卡」而沒寫內容的替代句:行數對得上,讀英文的人卻看不到那條警告(2026-12-23:P17 71 穴 114 行)。 */
+const PLACEHOLDER_LINE_RE = /\baligned to \w+\[|\blisted on the canonical (?:Chinese )?card\b|\bClinical safety alignment\b|\bsee (?:the )?Chinese (?:card|version|text)\b|^Follow individualized Clean Needle Technique|(?:詳見|請見|參見)英文(?:卡|版)/i;
+
+module.exports = { ENTRY_ENUMS, SAFETY_TEXT_RE, INTERNAL_NOTE_RE, BROKEN_TEXT_RE, PLACEHOLDER_LINE_RE, SAFETY_SUBKEY_RE, SCOPE_EVIDENCE, SUBFIELD_ENUMS, COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS, NAMED_SOURCE_TYPES, FORBIDDEN_SOURCE_TYPES, collectionForId, looksLikeId };

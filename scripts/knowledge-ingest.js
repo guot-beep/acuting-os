@@ -422,6 +422,8 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
   if (note) textProblems.push(`internal_note_in_content: 「${note}」是開發註記,寫進 manifest,不印到卡片上`);
   const broken = proseOf(item).map((s) => { const m = s.match(K.BROKEN_TEXT_RE); return m && s.slice(Math.max(0, m.index - 12), m.index + m[0].length + 8); }).find(Boolean);
   if (broken) textProblems.push(`broken_text: 「…${broken}…」是壞句或沒填到的值`);
+  const empty = proseOf(item).find((s) => K.PLACEHOLDER_LINE_RE.test(s));
+  if (empty) textProblems.push(`placeholder_line: 「${empty.slice(0, 70)}」沒有內容,要逐行翻出對側那一句`);
   if (templates && item.value && typeof item.value === "object" && !Array.isArray(item.value)) {
     for (const [k, v] of Object.entries(item.value)) {
       const n = typeof v === "string" ? (templates.get(`${item.field}.${k}::${v.trim()}`) || new Set()).size : 0;
