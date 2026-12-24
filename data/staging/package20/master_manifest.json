@@ -1,0 +1,154 @@
+{
+  "package_id": "package20_board_gap_cards",
+  "dispatch_ref": "commit 509c15d7 / docs/ANTIGRAVITY_HANDOFF.md#Package-20 / SOL Master Dispatch P20",
+  "status": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p20-board-gap-cards-20261223",
+  "base_main_sha": "290f89e5",
+  "created_at": "2026-12-23",
+  "scope": "NCBAHM 2026 Board Exam gap cards: 17 BIO Appendix A conditions (batch1), 17 BIO Appendix C supplements (batch2), and 1 ACPL Appendix A extra point ex.ue18 Jianqian/Jianneiling (batch3).",
+  "precheck_synonym_audit": {
+    "canonical_conditions_checked": 511,
+    "canonical_supplements_checked": 36,
+    "canonical_extra_points_checked": 72,
+    "id_collisions": 0,
+    "notes": "Verified none of the 35 target IDs exist in canonical data; confirmed cond.stress_burnout is unrelated to cond.burns, herb.shan_yao (Dioscorea opposita) is distinct from supp.wild_yam (Dioscorea villosa), and no Ma Qian Zi herb card exists in herb_canon_shortlist for supp.nux_vomica_homeopathic."
+  },
+  "files": [
+    {
+      "batch": "batch1",
+      "file": "data/staging/package20/batch1_conditions.patch.json",
+      "collection": "conditions",
+      "count": 17,
+      "ids": [
+        "cond.burns",
+        "cond.post_bariatric_surgery",
+        "cond.peritonitis",
+        "cond.foodborne_illness",
+        "cond.giardiasis",
+        "cond.enterobiasis",
+        "cond.chlamydia",
+        "cond.gonorrhea",
+        "cond.suicidal_ideation",
+        "cond.opioid_use_disorder",
+        "cond.pediculosis",
+        "cond.melanocytic_nevus",
+        "cond.measles",
+        "cond.mrsa_infection",
+        "cond.breast_lump",
+        "cond.labor_preparation",
+        "cond.implanted_devices"
+      ],
+      "field_coverage": {
+        "summary_en_zh": "17/17",
+        "etiology_en_zh": "17/17",
+        "western_pathology_en_zh": "17/17",
+        "western_context_en_zh": "17/17",
+        "risk_factors_en_zh": "17/17",
+        "red_flags_en_zh": "17/17",
+        "acupuncture_scope_en_zh": "17/17",
+        "sign_symptom_ids": "17/17",
+        "field_sources": "17/17"
+      }
+    },
+    {
+      "batch": "batch2",
+      "file": "data/staging/package20/batch2_supplements.patch.json",
+      "collection": "supplements",
+      "count": 17,
+      "ids": [
+        "supp.vitamin_c",
+        "supp.potassium",
+        "supp.l_glutamine",
+        "supp.l_lysine",
+        "supp.choline",
+        "supp.collagen",
+        "supp.digestive_enzymes",
+        "supp.guarana",
+        "supp.saw_palmetto",
+        "supp.valerian",
+        "supp.arnica_homeopathic",
+        "supp.nux_vomica_homeopathic",
+        "supp.wild_yam",
+        "supp.dhea",
+        "supp.same",
+        "supp.five_htp",
+        "supp.yohimbine"
+      ],
+      "field_coverage": {
+        "common_forms_en_zh": "17/17",
+        "typical_dose_range_en_zh": "17/17",
+        "dose_source": "17/17",
+        "key_safety_notes_en_zh": "17/17",
+        "interaction_focus": "17/17",
+        "evidence_snapshot_en_zh": "17/17",
+        "evidence_source": "17/17",
+        "category_assigned_from_existing_8": "13/17",
+        "category_null_awaiting_claude_vocab": "4/17 (supp.digestive_enzymes, supp.arnica_homeopathic, supp.nux_vomica_homeopathic, supp.dhea)"
+      }
+    },
+    {
+      "batch": "batch3",
+      "file": "data/staging/package20/batch3_extra_point.patch.json",
+      "collection": "extra_points",
+      "count": 1,
+      "ids": ["ex.ue18"],
+      "field_coverage": {
+        "location_en_zh": "1/1",
+        "needling_en_zh": "1/1",
+        "acumethod_en_zh": "1/1",
+        "moxa_en_zh": "1/1",
+        "functions_en_zh": "1/1",
+        "patterns_en_zh": "1/1",
+        "cautions_en_zh": "1/1",
+        "pointIdentity_en_zh": "1/1",
+        "field_sources_14_keys": "1/1"
+      }
+    }
+  ],
+  "gaps_and_claude_integration_notes": [
+    {
+      "id": "P20-GAP-01",
+      "target": "batch2 categories (4 supplements)",
+      "detail": "supp.arnica_homeopathic, supp.nux_vomica_homeopathic, supp.dhea, and supp.digestive_enzymes have category set to null because none of the existing 8 supplement_category_vocabulary values accurately classify homeopathic remedies, endogenous steroid hormones, or digestive enzymes. Per dispatch instructions, vocabulary expansion is deferred to Claude."
+    },
+    {
+      "id": "P20-GAP-02",
+      "target": "cond.implanted_devices (Botox/dermal filler waiting window)",
+      "detail": "No high-level RCT or FDA label specifies a standardized waiting interval (e.g., 2 vs 4 weeks) between botulinum toxin/dermal filler injections and local facial acupuncture; card documents conservative avoidance and deference to the injecting clinician rather than inventing a numerical rule."
+    },
+    {
+      "id": "P20-GAP-03",
+      "target": "ex.ue18 Jianqian (anatomy/cautions depth consensus & eLotus URL)",
+      "detail": "Bastyr AP Point Book (1).md does not include Jianqian/Jianneiling; Bastyr Therapeutics Notes (p.35, p.140) list combinations without needling depths; eLotus URL jianqian-m-ue-48 returned HTTP 404; American Dragon M-UE-48 (HTTP 200 verified) leaves Contraindications blank and lists 3 separate depth variants (0.8-1.2 cun, 1.0-1.5 cun, 2.0-3.0 cun oblique). Layer-by-layer anatomical safety limits remain pending Deadman textbook verification."
+    },
+    {
+      "id": "P20-ENG-01",
+      "target": "scripts/knowledge-ingest.js line 412 (add_record bilingual sibling lookup on extra_points)",
+      "detail": "When running knowledge-ingest.js check on batch3_extra_point.patch.json, add_record evaluates bilingualProblems(k, rec[k], rec[siblingOf(k)]) instead of rec[siblingKey(k, rec)], and BARE_ZH_SIDE does not map exam_importance_en -> exam_importance or exam_pearl_en -> exam_pearl. Consequently, any extra_points add_record containing canonical bilingual fields (locationEn, needlingEn, cautionsEn, exam_importance_en, exam_pearl_en) triggers 5 false-positive bilingual_pair_missing blocks even though location, needling, cautions, exam_importance, and exam_pearl are all present. Antigravity did NOT modify scripts/ per constitution; Claude can resolve in 1 line in scripts/knowledge-ingest.js before ingesting batch3."
+    },
+    {
+      "id": "P20-REL-01",
+      "target": "Cross-condition links requested in dispatch (breast_lump -> breast_cancer/mastitis; labor_preparation -> preterm_labor/breech_presentation)",
+      "detail": "condition_canon_shortlist.json has no canonical related_conditions field (only related_eastern_diseases, related_patterns, sign_symptom_ids). Cross-condition differentiation is documented in prose without internal IDs; cond.measles links to tdis.ma_zhen via related_eastern_diseases."
+    }
+  ],
+  "source_policy_compliance": {
+    "forbidden_consumer_sites_used": 0,
+    "ai_sources_used": 0,
+    "pubmed_pmids_verified_via_europepmc": [
+      "28613524", "29763063", "43118194", "42272806",
+      "37276282", "29261889", "30252385", "28846337",
+      "30020611", "30725659", "30725971", "32644329",
+      "33351435", "31985959", "33912273", "29262055",
+      "29489282", "29262023", "33085315", "28846330",
+      "29489200", "32809592", "29036756", "42077234",
+      "39699410", "43047139", "43090421", "42875940",
+      "30881246", "37717022", "37854210", "30521237",
+      "42992483", "42329224", "37345871", "31643579",
+      "38359657", "42698408", "29083795", "11428178",
+      "19222119", "27727432", "42654296"
+    ],
+    "pmc_ids_verified": ["PMC6486042", "PMC13299824"]
+  }
+}
