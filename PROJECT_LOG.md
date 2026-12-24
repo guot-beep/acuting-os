@@ -1,3 +1,11 @@
+## 2026-12-23 — 學習中心整線:補完驗收,等 Ting 說上線(Claude)
+
+- 接手中斷的 `claude/study-hub-landing-20261223`(`1a6b87de` = main `fb32753b` + PR #140 + C5 + 學習中心入口)。`data/`、`src/`、`js/avs.js`、`js/clinical-store.js`、CI 設定對 main 差異 0。
+- 分支 CI 綠(run 51481495573)。C10 十項畫面驗收:PASS 44、FAIL 0、INFO 3。
+- CI 不含的 6 支瀏覽器測試都有通過紀錄。`validate-preshift-return-ui` 第一次開頁逾時 30 秒(當時 CPU 滿載),單獨重跑 2 次都過,位移 0px。
+- 全卡比對(前一棒跑的,同一個 SHA):雙語模式安全文字消失 0 句;英文模式 15 句,數量與 C10 逐張確認過的「中文換成英文」相同。
+- **給 Codex:P09 有兩份。** `codex/p09-display-followup`(`6e8527e9`,CI 綠,已含 main 與 C5)和 `codex/p09-language-consistency`(`cfcd6fdc`)。各自疊上這條線,程式零衝突;兩份疊在一起有 8 段衝突(`js/knowledge.js` 5、`js/learning-queue-ui.js` 3,用 `cd69255d` 量),已看過的都是缺英譯的標示寫法不同。建議以前者為主,再搬後者獨有的 `js/router.js`、`js/notes.js`、`js/clinical-brief-ui.js`、`js/knowledge-explorer.js`。
+
 ## 2026-12-23 — C5 整線、診前回程與病症閱讀
 
 - [C5 交接](docs/AI_TEAM_HANDOFF.md#2026-12-23-codexc5-整線) · 基準 cc267d8e，產品 197ee7e6，學習中心整合 1f61ca03。
