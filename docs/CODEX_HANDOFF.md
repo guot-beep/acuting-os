@@ -1,3 +1,9 @@
+## 2026-12-23 — Inventory usage and alerts
+
+```json
+{"branch":"codex/inventory-date-and-alerts","main_base":"fb32753b","handoff":"docs/AI_TEAM_HANDOFF.md#藥櫃補登與提醒codex","inventory_tests":172,"storage_guards":12,"production_data_writes":0}
+```
+
 ## 2026-12-22 — Inventory safeguards
 
 ```json
