@@ -128,7 +128,7 @@
         <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(tr(t.zh,t.en))} <b>${countOf(t)}</b></button>`).join("")}</div>
         <div class="lq-kinds">${[["", "全部來源","All sources"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh,v.en])].map(([k, zh,en]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(tr(zh,en))}${k ? ` <small>${s.byKind[k] || 0} ${tr("待處理","open")}</small>` : ""}</button>`).join("")}</div>
       </div>
-      <p class="lq-where">${esc(whereText())} · ${tr("題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。","Questions are derived from cases. This queue stores the status, answer and linked cards.")}</p>
+      <p class="lq-where">${esc(whereText())} · ${tr("題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。","Questions are derived from cases. Only status, answers and card links are saved here. Case records stay unchanged.")}</p>
       ${lastLoad.locked ? `<p class="lq-msg is-error">${esc(lastLoad.locked)}</p>` : ""}
       ${msg.text ? `<p class="lq-msg${msg.ok ? "" : " is-error"}" role="status">${esc(msg.text)}</p>` : ""}
       ${shown.length ? shown.map(groupHtml).join("") : `<p class="lq-empty">${tab === "open" ? tr("沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。","No open questions. Preceptor questions, visits marked unchanged or worsened, and unresolved knowledge references appear here.") : tr("這一頁目前是空的。","This list is empty.")}</p>`}`;

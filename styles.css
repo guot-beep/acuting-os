@@ -1424,12 +1424,15 @@ footer {
   min-width: 0;
 }
 
+/* Long point identifiers must fit the narrower grid below a detail card. */
+#acupointDirectory .card { min-width: 0; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+#acupointDirectory .card-head > div { min-width: 0; }
+#acupointDirectory .code-pill { max-width: 55%; white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   #acupointDirectory :is(.acupoint-browser, .cards, .card) {
     grid-template-columns: minmax(0, 1fr);
     overflow-wrap: anywhere;
   }
-  #acupointDirectory .card-head > div { min-width: 0; }
 }
 
 .map-panel,
@@ -6224,7 +6227,8 @@ body[data-content-mode="english"] .i18n-zh {
   .k-detail-sidebar-box:first-child { display: none; }
   .k-detail-toolbar > span { flex: 1 0 100%; }
   .k-detail-toolbar .reading-chapters { width: 0; }
-  .point-page-toolbar { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+  .point-page-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); gap: 0.5rem; }
+  .point-page-toolbar > span { max-width: 8rem; align-self: center; }
   .point-page-toolbar .reading-chapters { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; }
   .k-detail-columns { grid-template-columns: 1fr; }
   .k-review-banner { padding-inline: 1rem; }

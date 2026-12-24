@@ -166,7 +166,88 @@
 // nodes and listeners intact. Never match a translation against record bodies.
 (function workspaceLanguage() {
   const labels = {
-    "← 病例列表": "← Case list",
+    "需要補貨 · 依可用量": "Reorder · based on available stock",
+    "已過期 · 不扣用": "Expired · excluded from usage",
+    "手動補貨點優先。自動門檻依日均用量與備貨天數計算。": "Manual reorder points take precedence. Automatic thresholds use average daily usage and lead time.",
+    "方劑 + 單味": "Formulas and single herbs",
+    "單味藥": "Single herbs",
+    "所有購買地": "All suppliers",
+    "台灣帶回": "Taiwan",
+    "加拿大": "Canada",
+    "百家中藥行": "Bai Jia Herbal Shop",
+    "美國網購": "US online",
+    "其他": "Other",
+    "尚未有病人。": "No patients yet.",
+    "先在「病例 Cases」建立第一筆病例。": "Create the first record in Cases.",
+    "選一位病人查看跨病例總覽（頭卡、Case 清單、警訊聚合、用藥總帳）。": "Select a patient to see the profile, cases, safety flags and medication ledger.",
+    "★ 價值": "★ Teaching value",
+    "★ 重要教學": "★ Key teaching case",
+    "✨ 明顯療效": "✨ Marked improvement",
+    "☆ 一般": "☆ Routine",
+    "未標(再按一次已選的那顆 = 取消)": "Unmarked. Select the active tag again to clear it.",
+    "🌙 進度": "🌙 Progress",
+    "🌑 初診": "🌑 First visit",
+    "🌓 治療中": "🌓 In treatment",
+    "🌙 待追蹤": "🌙 Follow-up due",
+    "🌕 結案": "🌕 Closed",
+    "未確認 —— 不顯示月亮": "Unconfirmed · no moon indicator",
+    "情境": "Context",
+    "無": "None",
+    "編輯標籤": "Edit tags",
+    "Edit profile · 編輯資料": "Edit profile",
+    "結帳 Checkout": "Checkout",
+    "主觀 Subjective": "Subjective",
+    "客觀 Objective": "Objective",
+    "評估 Assessment": "Assessment",
+    "計畫 Plan": "Plan",
+    "手法 Modalities": "Modalities",
+    "方藥 Formula / Herbs": "Formula / Herbs",
+    "生命徵象 Vitals": "Vitals",
+    "療效 Outcomes": "Outcomes",
+    "證型 Pattern": "Pattern",
+    "證型/病機記錄 Dx notes": "Diagnosis notes",
+    "病機 Pathomechanism": "Pathomechanism",
+    "治法 Tx principle": "Treatment principle",
+    "鑑別考量 Differential": "Differential",
+    "按語 Reflection": "Reflection",
+    "用穴 Points": "Points",
+    "轉介／督導問題 Referral": "Referral or supervisor question",
+    "Visit Brief · 上次以來": "Visit brief · since last visit",
+    "初診，沒有前次紀錄": "First visit. No prior record.",
+    "CARE 2013 + STRICTA 2010(v0 對映,docs/CARE_READINESS_MAP_v0.md)": "CARE 2013 + STRICTA 2010 (v0 mapping, docs/CARE_READINESS_MAP_v0.md)",
+    "產生草稿 Generate draft ⚠️ 含 PHI": "Generate draft ⚠️ Contains PHI",
+    "下載一份含 PHI 的 .md 草稿(未去識別,下載前會再確認一次)": "Download a Markdown draft containing identifiable PHI. Confirmation required before download.",
+    "草稿照錄病歷原文與精確日期,屬於 PHI export。檔名不含病例標題、檔內不含病人代碼,其餘照錄 —— 投稿前必須人工去識別。": "PHI export. The draft retains the original record and exact dates. The filename omits the case title and the file omits the patient code. All other details remain. Manually de-identify the draft before submission.",
+    "○ 缺": "○ Missing",
+    "△ 部分": "△ Partial",
+    "Ask preceptor · 問醫師": "Ask preceptor",
+    "全部資料點齊備 —— 可著手 CARE 草稿。": "All fields present. You can start a CARE draft.",
+    "5a 基本資料": "5a Demographics",
+    "5b 主訴": "5b Chief complaint",
+    "5c 既往史": "5c Medical history",
+    "5c 生活/心理社會": "5c Lifestyle and psychosocial history",
+    "5c 目前用藥": "5c Current medications",
+    "5d 過往治療": "5d Prior treatment",
+    "6 客觀所見": "6 Objective findings",
+    "7 Timeline(≥2 診)": "7 Timeline (≥2 visits)",
+    "8c 診斷(西/中)": "8c Diagnosis (biomedical/TCM)",
+    "8b 鑑別思路": "8b Differential reasoning",
+    "9a 治療內容": "9a Treatment",
+    "9b 方藥細節": "9b Formula and herb details",
+    "9c 治療調整軌跡": "9c Treatment changes",
+    "10a 結構化 outcome": "10a Structured outcomes",
+    "10a 療效判定": "10a Response assessment",
+    "10d 不良事件": "10d Adverse events",
+    "12 病人視角": "12 Patient perspective",
+    "13 發表同意": "13 Publication consent",
+    "2a 進針數": "2a Needle count",
+    "2c 深度": "2c Depth",
+    "2d 得氣": "2d Deqi",
+    "2e 刺激方式": "2e Stimulation",
+    "2f 留針": "2f Retention",
+    "2g 針具": "2g Needle type",
+    "本機副本讀不懂,唯讀保護中": "Local copy unreadable. Read-only protection active.",
+    "同步模組沒有載入,這次沒有存": "Sync unavailable. Changes were not saved.",
     "新增病例 New case": "New case",
     "編輯病例": "Edit case",
     "就診歷程": "Visit history",
@@ -346,18 +427,22 @@
   const shell = ".data-missing-banner,.workspace-shortcuts,.nav-panel__body,[data-english='Import points JSON'],.fab-stack,.fab,.fab__label,#notesTransferPanel .eyebrow,#acuting-sqlite-badge,.rx-review-banner span,.rx-review-banner button";
   const chrome = {
     quality: "#progressMatrix small,.health-quality-grid article > strong,#knowledgeLineMatrix small,#healthComparisonTables,#healthComparisonTables + small,.mini-heading strong,.mini-heading span,#gb93NextBatchText,.gb93-checklist span",
-    cases: "#caseBackToList,[data-case-acupuncture],[data-reflection-edit],.cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline",
-    patients: ".case-list-item small,.case-meta,.timeline-head strong,.case-empty,.cb-full > summary,h3",
+    cases: ".case-tag-key,.case-tier-btn,.case-tag-empty,#editCaseTagsInline,#caseSecInfo > button,.case-actions > button,.soap-block-sub," +
+      ".clinical-mini-grid > div > small,.tcm-dx-row > div > small,.soap-reflection-view > div > small,.timeline-head strong,.timeline-date,.brief-last-empty,.care-readiness-head small,.care-readiness-head button,.care-row > small,.care-row > span,.cb-row dt," +
+      "#caseBackToList,[data-case-acupuncture],[data-reflection-edit],.cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline",
+    patients: ".case-empty p,.case-list-item small,.case-meta,.timeline-head strong,.case-empty,.cb-full > summary,h3",
     preshift: ".ps-datebar button,#psDate,.ps-stats span,.ps-manage summary,.ps-roster,.ps-roster h4,.ps-roster-list,.case-empty,.ps-daynote,.ps-daynote h4,#psDayNote,#psSaveDayNote,.note.warn",
-    herbinv: ".hi-panel h3,.hi-error b,.hi-error p,.hi-alert span,.hi-tabs,.hi-tabs button,#hiQ,#hiSource,#hiKind,.hi-hint,.hi-empty b,.hi-empty p,.hi-empty button",
+    herbinv: ".hi-panel h3,.hi-error b,.hi-error p,.hi-alert span,.hi-tabs,.hi-tabs button,#hiQ,#hiSource,#hiKind,#hiKind option,#hiSource option,.hi-hint,.hi-empty b,.hi-empty p,.hi-empty button",
     journal: ".mj-title,.mj-block h4,.mj-block h5,.mj-block small,.mj-table td:first-child,.mj-tabs small,.mj-head button,.mj-empty,.mj-warn,.mj-block .note,.mj-search summary,.mj-framework summary,p.note",
     outreach: ".or-warn,.or-toolbar button,.or-redflags summary,.or-import summary,.or-framework summary,.or-empty,p.note",
-    learn: ".lq-where"
+    learn: ".lq-where,.lq-msg"
   };
   const common = "select[data-cb-language] option,.case-jump,.cb-reading-modes,.cb-section,.cb-acupuncture,.ps-language,#caseSecKey,#caseSecSoap,#caseSecLearning,#caseSecMyNotes";
   const english = () => document.body.dataset.contentMode === "english";
   const saved = new WeakMap();
   const replacements = [
+    [/^即將過期 · (\d+) 天內$/, "Expiring within $1 days"],
+    [/^(\d{4}-\d\d-\d\d)\(首診\)$/, "$1 (first visit)"],
     [/^已標記 (\d+) 筆$/, "Reviewed: $1"],
     [/^全部可查點 (\d+)；標準經穴 (\d+)$/, "Searchable points $1 · Standard points $2"],
     [/^(\d+) 完成 · (\d+) 部分 · (\d+) 空$/, "$1 complete · $2 partial · $3 empty"],
@@ -391,6 +476,9 @@
   function translate(value) {
     const key = value.trim();
     if (!/[\u3400-\u9fff]/.test(key)) return value;
+    if (/^\d/.test(key) && key.includes("、") && key.split("、").every(k=>Object.hasOwn(labels,k))) {
+      return key.split("、").map(k=>labels[k]).join(", ");
+    }
     const label = Object.hasOwn(labels,key) ? labels[key] : replacements.reduce((s,[re,en])=>s.replace(re,en),key);
     return value.replace(key,()=>label);
   }
@@ -418,7 +506,12 @@
   function apply(root, selectors) {
     for (const el of root.querySelectorAll(selectors)) {
       for (const attr of ["placeholder","aria-label","title"]) update(el,attr);
-      if (el.matches("input,select,textarea,section,nav,aside,.cb-reading-modes,[data-mode-text]")) continue;
+      if (el.hasAttribute("data-mode-text")) {
+        const label = english() ? el.dataset.english : el.dataset.bilingual;
+        if (label && el.textContent !== label) el.textContent = label;
+        continue;
+      }
+      if (el.matches("input,select,textarea,section,nav,aside,.cb-reading-modes")) continue;
       for (const n of el.childNodes) if (n.nodeType === 3) update(n,null);
     }
   }
@@ -476,6 +569,27 @@
       ".k-detail-section > p,.k-detail-section > .k-chip-cloud,.k-detail-list > li,.k-herb-mechanism summary," +
       ".k-herb-mechanism p,.k-classic,.k-classic-quote,.k-detail-panel > div[style],.k-detail-section > blockquote");
   }
+  // The point heading is rendered again by the app on mode changes.
+  // Resolve by code only and keep the original if the bundle has no English name.
+  function pointHeading(detail) {
+    if (!english()) return;
+    const title = detail.querySelector(".point-hero-top h2");
+    const code = detail.querySelector(".hero-badges span:nth-child(2)")?.textContent.trim();
+    if (!code || !title || !hasHan(title.textContent)) return;
+    const data = window.ACUTING_APP_DATA;
+    const sets = [window.ACUTING_POINTS_361, data?.extraPoints, data?.auricularPoints,
+      window.ACUTING_TUNG_INDEX?.points, window.ACUTING_AURICULAR_GB93?.points];
+    const point = sets.map(rows => rows?.find(p => p.code === code)).find(Boolean);
+    const name = point?.english || point?.nameEn || point?.name_en || point?.pinyin;
+    if (!name || hasHan(name)) return;
+    const toolbar = detail.querySelector(".point-page-toolbar > span");
+    if (toolbar) toolbar.textContent = code;
+    title.textContent = name;
+    const subtitle = title.nextElementSibling;
+    if (subtitle?.matches("p")) {
+      subtitle.textContent = subtitle.textContent.split(" · ").filter(part => part !== name).join(" · ");
+    }
+  }
   function refreshLegacy(ws) {
     const results = document.querySelector("#globalResults");
     if (results && ws === "home") {
@@ -492,8 +606,9 @@
     if (ws === "acu") {
       const detail = document.getElementById("detailCard");
       if (detail) {
+        pointHeading(detail);
         apply(detail, review + ",.point-sidebar,.exam-star,.exam-star-mark,.src-chip,.empty-detail");
-        markSources(detail, ".point-page-toolbar > span,.point-hero-top h2,.study-copy,.pep-scope,.pcmp-row,.hero-fact-grid article,.point-tags");
+        markSources(detail, ".point-page-toolbar > span,.point-hero-top h2,.study-copy,.pep-scope,.pcmp-row,.hero-fact-grid article,.point-tag:not(:has(.pt-en))");
         watch(detail);
       }
       const cards = document.getElementById("cards");

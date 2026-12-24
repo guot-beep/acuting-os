@@ -3390,10 +3390,10 @@
     const patternRecords = ((K.patternLibrary && K.patternLibrary.records) || [])
       .filter((p) => p.review_status !== "deprecated");
     const patternRecordById = new Map(patternRecords.map((pattern) => [pattern.id, pattern]));
-    const conditionPatternLabel = (id) => {
+    const conditionPatternLabel = (id, en) => {
       const pattern = patternRecordById.get(id);
       return pattern
-        ? [pattern.name_zh, pattern.name_en, pattern.id].filter(Boolean).join(" / ")
+        ? (en ? pattern.name_en || originalText(pattern.name_zh) : [pattern.name_zh, pattern.name_en].filter(Boolean).join(" / "))
         : id;
     };
 
@@ -3730,7 +3730,7 @@
           </div>
 
           <div class="k-big-card-header">
-            <h2 class="k-big-card-title">${isEn ? esc(p.name_en) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
+            <h2 class="k-big-card-title">${isEn ? esc(p.name_en || originalText(p.name_zh)) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
             <p class="k-meta">ID: <code>${esc(p.id)}</code>${patternFamilyLabel(p, isEn) ? ` · ${esc(patternFamilyLabel(p, isEn))}` : ""}${ROOT_BRANCH[p.root_or_branch] ? ` · ${esc(ROOT_BRANCH[p.root_or_branch][isEn ? 1 : 0])}` : ""}${eightPrinciples.length ? ` · ${eightPrinciples.map(esc).join(" · ")}` : ""}</p>
             ${aliases.length ? `<p class="k-tags"><strong>${isEn ? "Aliases:" : "別名："}</strong> ${aliases.map((alias) => `<span class="k-tag">${esc(alias)}</span>`).join("")}</p>` : ""}
           </div>
@@ -3771,7 +3771,7 @@
                     ? (item.pulse_difference_en || item.pulse_difference_zh || "")
                     : (item.pulse_difference_zh || item.pulse_difference_en || "");
                   return `<article class="k-condition-related">
-                    <strong>${esc(conditionPatternLabel(item.pattern_id))}</strong>
+                    <strong>${esc(conditionPatternLabel(item.pattern_id, isEn))}</strong>
                     ${distinguishing ? `<p>${esc(distinguishing)}</p>` : ""}
                     ${tongueDifference ? `<p><strong>${isEn ? "Tongue:" : "舌象："}</strong> ${esc(tongueDifference)}</p>` : ""}
                     ${pulseDifference ? `<p><strong>${isEn ? "Pulse:" : "脈象："}</strong> ${esc(pulseDifference)}</p>` : ""}
@@ -3844,9 +3844,12 @@
         </div>
       `;
       if (isEn) {
-        for (const block of modal.querySelectorAll(".k-big-card-section p,.k-source-links li,.k-tags")) {
+        for (const block of modal.querySelectorAll(".k-big-card-section p,.k-big-card-section li,.k-tags,.k-condition-related small")) {
           if (/[\u3400-\u9fff]/.test(block.textContent) && !block.textContent.includes("Original text: Chinese")) {
-            block.prepend("Includes Chinese source text · ");
+            const marker = document.createElement("small");
+            marker.className = "pattern-source-language";
+            marker.textContent = "Includes Chinese source text · ";
+            block.prepend(marker);
           }
         }
       }
@@ -3863,9 +3866,9 @@
       document.getElementById("patternModalCloseBtn").addEventListener("click", () => {
         modal.classList.remove("is-open");
       });
-      modal.onclick = (e) => {
+      modal.addEventListener("click", (e) => {
         if (e.target === modal) modal.classList.remove("is-open");
-      };
+      });
     }
 
     const renderPatternCard = (p, langMode = patternLangMode) => {
@@ -3885,7 +3888,7 @@
       return `
         <article class="k-card k-pattern-card" data-record-id="${esc(p.id)}">
           <header>
-            <strong>${isEn ? esc(p.name_en) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)}</small></strong>
+            <strong>${isEn ? esc(p.name_en || originalText(p.name_zh)) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)}</small></strong>
             ${/* 2026-08-28:這裡原本是手寫的一份 pill —— class 寫死 k-status-draft、
                   文字直接印 review_status 原值。結果證型大卡上 151 顆標籤印的是小寫
                   「draft」而不是「草稿 Draft」，而且不管實際狀態是什麼都套草稿的樣式。
