@@ -1,0 +1,74 @@
+diff --git a/app.js b/app.js
+--- a/app.js
++++ b/app.js
+@@ -13419,6 +13419,34 @@ function renderAvsMedExclusions(kase) {
+   return `<div class="avs-co-warn avs-co-med-exclusions">${blocks.join("")}</div>`;
+ }
+
++/* 安全確認(C8 Rev 2):只給醫師看。跟 renderAvsMedExclusions 一樣從 live 病例現算,不寫進 snapshot。
++ * 內容是「病歷寫了什麼、要確認什麼」,不是停藥、改藥或能不能治療的建議。 */
++const avsDrugRecords = () => globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
++function renderAvsSafetyReview(kase, note) {
++  const tones = { conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", unresolved: "沒有對應規則", cleared: "不提醒" };
++  const lines = AcuTingAVS.describeSafety(AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() }));
++  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>來源:${escapeHtml(l.sources.join("、"))}</small></div>`;
++  const shown = lines.filter((l) => l.tone !== "cleared"), cleared = lines.filter((l) => l.tone === "cleared");
++  return `<section class="avs-co-section" id="avsSafetyReview">
++        <h3>安全確認 Safety check(僅醫師端,不印給病人)</h3>
++        ${shown.map(row).join("") || `<p class="avs-co-empty">安全旗標、用藥帳和過敏欄裡,沒有要確認的項目。這不代表安全,只代表沒有寫。</p>`}
++        ${cleared.length ? `<details><summary>判定不用提醒的 ${cleared.length} 項</summary>${cleared.map(row).join("")}</details>` : ""}
++      </section>`;
++}
++
++// 勾了中藥注意事項、卻沒有用藥列 → 提示可能漏填用藥(那幾句會單獨印)。讀畫面上現在的值,不動 avsWorkingDraft。
++function avsDraftWarningsHtml(draft) {
++  return AcuTingAVS.draftWarnings(draft).map((w) => `<p class="avs-co-warn">⚠ ${escapeHtml(w.message_zh)}<br><small>${escapeHtml(w.texts.join(" / "))}</small></p>`).join("");
++}
++function avsDraftFromScreen(body) {
++  const val = (sel, fallback) => { const el = body.querySelector(sel); return el ? el.value : fallback; };
++  return {
++    ...avsWorkingDraft,
++    renderedAdvice: avsWorkingDraft.renderedAdvice.map((a, i) => ({ ...a, selected: body.querySelector(`[data-avs-sel="${i}"]`)?.checked ?? a.selected, text_zh: val(`[data-avs-text="${i}"]`, a.text_zh) })),
++    clinicianAddedAdvice: avsWorkingDraft.clinicianAddedAdvice.map((a, i) => ({ category: val(`[data-avs-custom-cat="${i}"]`, a.category), text_zh: val(`[data-avs-custom-text="${i}"]`, a.text_zh) }))
++  };
++}
++
+ function avsAgentNameOf(agentId) {
+   if (!agentId) return null;
+   const k = globalThis.ACUTING_KNOWLEDGE || {};
+@@ -13440,6 +13468,7 @@ function buildAvsDraftFor(kase, note, version) {
+     modalityVocabulary: globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [],
+     outcomeMetricDefs: globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [],
+     nameOfAgent: avsAgentNameOf,
++    drugs: avsDrugRecords(),
+     version
+   });
+ }
+@@ -13638,6 +13667,7 @@ function renderAvsCheckout() {
+         ${d.todayCare.length ? `<p>${d.todayCare.map(escapeHtml).join("、")}</p>` : `<p class="avs-co-empty">無療法記錄</p>`}
+         ${sourceNote}
+       </section>
++      ${renderAvsSafetyReview(kase, note)}
+       <section class="avs-co-section">
+         <h3>2 · 建議指示 Suggested instructions</h3>
+         ${adviceRows || `<p class="avs-co-empty">沒有符合的建議(可加自訂指示)。</p>`}
+@@ -13651,6 +13681,7 @@ function renderAvsCheckout() {
+         <h3>4 · 中藥/營養品 Medicines & herbs</h3>
+         ${d.medicationInstructionsSnapshot.length ? `<table class="avs-co-med-table"><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${d.medicationInstructionsSnapshot.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dose) || "—"}</td><td>${escapeHtml(r.freq) || "—"}</td></tr>`).join("")}</table><p class="avs-co-note">來源:病例用藥帳(active);要調整請回 Meds & Supplements ledger 再重新產生。</p>` : `<p class="avs-co-empty">目前沒有 active 的中藥/營養品。</p>`}
+         ${renderAvsMedExclusions(kase)}
++        <div id="avsDraftWarnings">${avsDraftWarningsHtml(d)}</div>
+       </section>
+       <section class="avs-co-section">
+         <h3>5 · 回診 Follow-up</h3>
+@@ -13723,6 +13754,11 @@ function wireAvsCheckoutEvents() {
+
+   if (!avsWorkingDraft) return;   // 以下皆 draft 編輯模式
+
++  const warnBox = body.querySelector("#avsDraftWarnings");
++  body.querySelectorAll("[data-avs-sel],[data-avs-text],[data-avs-custom-cat],[data-avs-custom-text]").forEach((el) => el.addEventListener("change", () => {
++    if (warnBox) warnBox.innerHTML = avsDraftWarningsHtml(avsDraftFromScreen(body));
++  }));
++
+   const addCustomBtn = body.querySelector("#avsAddCustomBtn");
+   if (addCustomBtn) addCustomBtn.addEventListener("click", () => {
+     collectAvsDraftFromDom();

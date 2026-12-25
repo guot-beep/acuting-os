@@ -20,12 +20,12 @@
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3843,
+    "needs_approval": 3841,
     "blocked": 0,
     "awaiting": {
       "ting": 1281,
-      "sol": 1794,
-      "clinical_safety": 1794
+      "sol": 1792,
+      "clinical_safety": 1792
     },
     "no_sol_or_ting_gate": 1593,
     "superseded_items": 60,
@@ -33,7 +33,7 @@
     "by_class": {
       "A_architecture_only": 0,
       "B_shape_or_evidence_returned": 101,
-      "C_clinical_safety": 1794,
+      "C_clinical_safety": 1792,
       "D_ting": 2049,
       "E_superseded": 60
     }
@@ -176,35 +176,37 @@
     },
     {
       "package_id": "package08_r4_cards",
-      "branch": "claude/c9-r4-cards-landing-20261223",
+      "branch": "claude/sol-c1-verdict-20261224",
       "scope": "R4 需要的兩張新卡提案:cond.rhabdomyolysis、sym.myalgia(不建 cond.doms)",
       "record_count": "2 新卡",
-      "source_verification": "in_review",
-      "sol_review": "pending",
-      "clinical_safety": "pending",
+      "source_verification": "approved",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
       "architecture_review": "approved",
-      "integration_readiness": "not_ready",
-      "blockers": [
-        "SOL 與臨床安全核准(核准後照 docs/ANTIGRAVITY_HANDOFF.md Package 08 的指令落庫)"
+      "integration_readiness": "integrated",
+      "blockers": [],
+      "integration_commits": [
+        "89b4416a"
       ],
-      "integration_commits": [],
       "staging_dir": "data/staging/package08/r4_cards",
-      "architecture_review_note": "2026-12-23 C9 revision 2:check 待核准 2、擋下 0。危險徵象改 911、寫明痠痛 48–72 小時與橫紋肌溶解重疊、不能只憑時間分辨。中醫鑑別欄刻意留空,要有教材頁碼才寫。",
+      "architecture_review_note": "2026-12-23 C9 revision 2:check 待核准 2、擋下 0。危險徵象改 911、寫明痠痛 48–72 小時與橫紋肌溶解重疊、不能只憑時間分辨。中醫鑑別欄刻意留空,要有教材頁碼才寫。 2026-12-24 revision 3:SOL 定稿逐字帶入;模擬入庫 30 支驗證器全過。",
       "gate": {
         "patch_files": [
           "p08_r4_cards.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 2,
+        "needs_approval": 0,
         "blocked": 0,
         "awaiting": {
-          "architecture": 2,
+          "architecture": 0,
           "ting": 0,
-          "sol": 2,
-          "clinical_safety": 2
+          "sol": 0,
+          "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 0
-      }
+        "no_sol_or_ting_gate": 0,
+        "applied": 2
+      },
+      "sol_review_note": "不要重送。SOL 2026-12-24 覆審 revision 3:16 條臨床安全全過、內容 15 過;最後 1 條(創傷改「可介入」)已照定稿改成 revision 4,SOL 說不必重送。原文 docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md、sol_verdict_c1_rev3_20261224.md。"
     },
     {
       "package_id": "package09",
@@ -1384,20 +1386,20 @@
     {
       "package_id": "package20",
       "branch": "antigravity/p20-board-gap-cards-20261223",
-      "head_sha": "00acc1cc",
+      "head_sha": "b719c5b3",
       "base_main_sha": "290f89e5",
       "scope": "考綱缺卡:病症 17、補充劑 17、經外奇穴 1",
       "record_count": "35 新卡",
       "source_verification": "partial",
       "sol_review": "partial",
       "clinical_safety": "partial",
-      "integration_readiness": "not_ready",
+      "integration_readiness": "partial",
       "integration_commits": [],
       "declared_status": "REVIEW_ONLY",
       "touches_outside_staging": false,
       "architecture_review": "partial",
       "blockers": [
-        "SOL 2026-12-24:35 張 0 張雙項核准,29 張照裁定改完複審、6 張退件重寫,逐張見 docs/ANTIGRAVITY_HANDOFF.md「Package 20 SOL 裁定」",
+        "SOL 2026-12-24 複審(claude/p20-r3-fixes-20261224 @ 4e20c086):3 張雙項核准已入庫(supp.potassium、supp.l_glutamine、supp.l_lysine),31 張仍要改,見 docs/ANTIGRAVITY_HANDOFF.md「Package 20 SOL 複審」",
         "cond.labor_preparation:SOL 要求先由具產科背景的臨床審核者確認,再複審",
         "ex.ue18:針刺方向與深度沒有合格來源,SOL 不准上操作數字"
       ],

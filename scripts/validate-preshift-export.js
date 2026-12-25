@@ -99,6 +99,26 @@ const all = out.json + "\n" + out.markdown;
   check("X7 安全:旗標、過敏、目前用藥(保險那一行拿掉)", pa.safety.flags.join() === "Fictional anticoagulant use" && pa.safety.allergies.text === "Fictional penicillin"
     && pa.safety.currentMeds === "Fictional warfarin 5mg daily", pa.safety);
   check("X8 交互檢查沒跑 → 明說沒跑(不假裝比對過)", pa.safety.interactionChecked === false && /沒有跑/.test(out.markdown));
+  // 用真引擎 + 最小知識庫:沒有西藥 / 上次沒有處方可比 / 有缺口 / 全部比得到,四種狀態都要分得出來(2026-12-24)
+  {
+    const IC = require("../js/interaction-check.js");
+    const K = { pharmDrugs: { records: [{ id: "drug.fx_flagged", name_zh: "虛構藥甲", integrative_clinical_flags: ["fx"], acupuncture_note_zh: "虛構注意" }, { id: "drug.fx_blank", name_zh: "虛構藥乙" }] },
+      herbs: { records: [{ id: "herb.fx", name_zh: "虛構藥材", safety_flags: ["fx_herb"] }] }, formulas: { records: [] }, supplementRecords: { records: [] },
+      integrativeFlagCrosswalk: { risk_classes: [{ id: "fx", name_zh: "虛構類", drug_flags: ["other"], herb_flags: ["fx_herb"] }, { id: "fx2", name_zh: "虛構類二", drug_flags: ["fx"], herb_flags: ["none"] }], drug_flag_labels: {} } };
+    const run = (agentIds, herbLinks) => {
+      const item = { id: "case.fx-ex-ic", patientCode: "PT-FX9209", displayCode: "ZQT", caseTitle: "Fictional interaction case", agentExposures: agentIds.map((agentId) => ({ id: "e." + agentId, agentId, status: "current" })),
+        soapNotes: [{ id: "soap.fx-ic", visitDate: "2026-12-01", herbLinks }] };
+      const interactionCheck = (it, last) => IC.check(K, { exposures: it.agentExposures, formulaLinks: [], herbLinks: (last && last.herbLinks) || [] });
+      const view = (it) => B.build(it, { date: DATE, before: true, unconfirmedRx: A.unconfirmedRx, summaryOptions: { today: DATE, caseSearch: CS, metricLabel, interactionCheck } }, P);
+      const o = X.build({ date: DATE, generatedAt: GEN, picks: [{ caseId: item.id, time: "09:00" }], cases: [item], view, metricLabel });
+      return { s: o.data.patients[0].safety, md: o.markdown };
+    };
+    const none = run([], ["herb.fx"]), noRx = run(["drug.fx_flagged"], []), gap = run(["drug.fx_blank"], ["herb.fx"]), full = run(["drug.fx_flagged"], ["herb.fx"]);
+    check("X8b 用藥清單沒有西藥 → 不說「已比對」", none.s.interactionChecked === false && /沒有西藥/.test(none.s.interactionNote) && !/已比對/.test(none.md) && none.md.includes(none.s.interactionNote), none.s.interactionNote);
+    check("X8c 上次沒有處方可比 → 不說「已比對」", noRx.s.interactionChecked === false && /沒有比對/.test(noRx.s.interactionNote) && !/已比對/.test(noRx.md), noRx.s.interactionNote);
+    check("X8d 有藥卡沒標風險 → 說有幾項沒比對到,而且點名", gap.s.interactionChecked === true && /有幾項沒有比對到/.test(gap.md) && /虛構藥乙\(藥卡沒有標風險類別\)/.test(gap.md), gap.s);
+    check("X8e 全部比得到 → 已比對(結果見下)", full.s.interactionChecked === true && full.s.interactionNote === "已比對(結果見下)" && !/沒有比對到/.test(full.md), full.s);
+  }
   const direct = viewFor(CASES, JSON.stringify(LEARN))(CASE_A);
   check("X9 上次治療 = build 的 last(2026-12-01):天數、Provider", pa.lastTreatment.visitDate === "2026-12-01" && pa.lastTreatment.daysSince === 9
     && pa.lastTreatment.provider === direct.summary.last.provider && direct.last.id === "soap.fx-ex-a3", pa.lastTreatment);

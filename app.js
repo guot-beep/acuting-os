@@ -313,7 +313,7 @@ const TREATMENT_CONTEXT_PICKER_ALLOWLIST = [
 const TREATMENT_CONTEXT_LABEL_PREFIX = "［療程背景］";
 /* D38 西醫檢查模組沒載入時的佔位字。用它的 renderSoapExam* 在 soapExamCtx 附近,
  * 但初次 render(檔案上方)就可能畫到 SOAP 面板 —— 宣告留在那裡是 TDZ(validate-boot-order 抓到,2026-12-01 前移)。 */
-const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
+const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⊘ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
 
 // 穴位卡「病症卡有列出本穴」的整頁匯入門檻(用在 conditionListsPoint);宣告在這裡同上面的 TDZ 理由。
 const POINT_LINK_DUMP_THRESHOLD = 20;
@@ -1545,7 +1545,11 @@ function renderGlobalResults(rawQuery) {
       cp.title_en || "", { id: cp.id }));
 
   if (!groups.length) {
-    globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(modeText(
+    // 病例讀不到(例如還沒輸入通行碼)時沒有找過病例,不准說「找不到病例」
+    globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(window.__acutingBootIntegrityError ? modeText(
+      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、症狀、西藥或鑑別表。病例沒有載入,這次沒有搜尋病例。`,
+      `No acupoints, formulas, herbs, conditions, patterns, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”. Cases are not loaded and were not searched.`
+    ) : modeText(
       `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、病例、症狀、西藥或鑑別表。`,
       `No acupoints, formulas, herbs, conditions, patterns, cases, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”.`
     ))}</p>`;
@@ -3000,6 +3004,8 @@ function renderHomeQuickGrid() {
         ? (en ? "cloud · same on phone & computer" : "雲端 · 手機電腦同一本")
       : notesSummary.mode === "cloud-down" && notesSummary.unsynced
         ? (en ? `${notesSummary.unsynced} waiting for cloud` : `${notesSummary.unsynced} 則待補上雲端`)
+      : notesSummary.mode === "cloud-down"
+        ? (en ? "cloud not reached · this device only" : "雲端沒接上 · 只算這台裝置")
       : notesSummary.pending
         ? (en ? `${notesSummary.pending} not exported` : `${notesSummary.pending} 則尚未匯出`)
         : notesSummary.lastExportAt
@@ -3027,7 +3033,7 @@ function renderHomeQuickGrid() {
     <section class="home-today" aria-labelledby="homeTodayTitle">
       <div class="home-section-heading"><h3 id="homeTodayTitle">${en ? "Today's flow" : "今日工作"}</h3><span>${en ? "Prepare · chart · follow through" : "診前準備 · 診療紀錄 · 持續追蹤"}</span></div>
       <div class="home-action-grid">${actions.map(renderTile).join("")}</div>
-      ${learning ? `<a class="home-learning" href="#ws/learn"><span><strong>${en ? "Learning queue" : "學習佇列"}</strong><small>${en ? "Questions from your clinical work" : "把臨床遇到的問題，接成下一步學習"}</small></span><b>${learning.open} ${en ? "open" : "題待處理"} ↗</b></a>` : ""}
+      ${learning ? `<a class="home-learning" href="#ws/learn"><span><strong>${en ? "Learning queue" : "學習佇列"}</strong><small>${en ? "Questions from your clinical work" : "把臨床遇到的問題，接成下一步學習"}</small></span><b>${learning.open === null ? (en ? "— count unavailable" : "— 無法確認題數") : `${learning.open} ${en ? "open" : "題待處理"}`} ↗</b></a>` : ""}
     </section>
     <section class="home-library" aria-labelledby="homeLibraryTitle">
       <div class="home-section-heading"><h3 id="homeLibraryTitle">${en ? "Your clinical library" : "隨手查閱"}</h3><span>${en ? "Records and knowledge" : "病例與醫學知識"}</span></div>
@@ -7836,10 +7842,12 @@ function renderLifestyleAdverseEventsView(note) {
  * 計算全在 js/interaction-check.js(純函式,真值表 scripts/validate-interaction-check.js);這裡只畫。
  * 三層分開畫,一層一個小標題,絕不合併成同一句。系統只列配對與來源:不判斷嚴重度、不擋處方、不跳視窗。
  * 查不到時使用者看到什麼(每一種都明說,不靜默):
- *   模組沒載入          → 「⃠ 交互檢查沒有執行:模組未載入」
+ *   模組沒載入          → 「⊘ 交互檢查沒有執行:模組未載入」
  *   藥沒有卡            → 引擎的 TEXT.noCard / noAgentId 原句
  *   方劑沒有結構化組成  → TEXT.noComposition 原句
- *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」 */
+ *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」
+ *   有卡、但那一層要讀的欄位是空的 → 「⊘ 沒有比對:呋塞米(藥卡沒有標風險類別)…」(引擎的 gaps;2026-12-24)
+ *   處方只有文字、沒有連到卡片     → TEXT.rxTextOnly 原句(rx.rxText 傳處方欄原文,引擎判斷) */
 /* opts(SOAP 表單即時版用;病例頁不傳):
  *   rx              { formulaLinks, herbLinks } —— 取代「最近一次 SOAP」,即表單上正在選的處方
  *   rxWhen          範圍句裡處方那一段的說法
@@ -7851,14 +7859,14 @@ function renderInteractionCheckCard(item, opts = {}) {
   const exposures = [...(item.agentExposures || []), ...(opts.extraExposures || [])];
   const active = exposures.filter((e) => e && (e.status === "current" || e.status === "prn"));
   const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
-  if (!active.length) {
-    // 病例頁:沒有目前用藥 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
-    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⃠ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
+  if (!active.length && !(IC && exposures.some(IC.isUnsure))) {
+    // 病例頁:沒有目前用藥、也沒有狀態不明的 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
+    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⊘ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
   }
-  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⃠ 交互檢查沒有執行:模組未載入</p></section>`;
+  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⊘ 交互檢查沒有執行:模組未載入</p></section>`;
   const P = window.AcuTingPreshift;
   const last = opts.rx ? null : (P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null);
-  const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [] } : { formulaLinks: [], herbLinks: [] });
+  const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [], rxText: last.formulaHerbs || "" } : { formulaLinks: [], herbLinks: [] });
   const r = IC.check(K, { exposures, ...rx });
   const T = IC.TEXT;
   const rxWhen = opts.rxWhen || (last ? (last.visitDate ? `${last.visitDate} 的處方` : "最近一次 SOAP 的處方") : "還沒有 SOAP 處方");
@@ -7869,8 +7877,10 @@ function renderInteractionCheckCard(item, opts = {}) {
       : escapeHtml(s);
   }).join(" · ");
   const parts = [];
-  parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
-  const unchecked = r.drugs.filter((d) => !d.checked);
+  // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
+  const gapLine = (text) => `<p class="interaction-unchecked">⊘ ${escapeHtml(text)}</p>`;
+  parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。處方只比對有連到卡片的方劑和中藥,不讀文字。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
+  const unchecked = [...r.unsure.map((u) => ({ name: u.name, reason: u.text })), ...r.drugs.filter((d) => !d.checked)];
   if (unchecked.length) {
     parts.push(`<ul class="interaction-unchecked">${unchecked.map((d) => `<li>${escapeHtml(d.name || "(未命名)")}:${escapeHtml(d.reason)}</li>`).join("")}</ul>`);
   }
@@ -7879,11 +7889,13 @@ function renderInteractionCheckCard(item, opts = {}) {
   }
   // A
   const aBody = r.tierA.length
-    ? `<ul>${r.tierA.map((a) => `<li><strong>${escapeHtml(a.drugName)} × ${escapeHtml(a.otherName)}</strong>${a.via ? `(${escapeHtml(a.via)})` : ""}${a.effectZh ? ` — ${escapeHtml(a.effectZh)}` : ""} <span class="agent-safety-flag">${escapeHtml(a.evidenceLabel)}</span>${a.sources.length ? `<em>來源:${srcHtml(a.sources)}</em>` : `<em>⃠ 這一列沒有來源</em>`}${a.noteZh ? `<small>${escapeHtml(a.noteZh)}</small>` : ""}</li>`).join("")}</ul>`
-    : `<p>${escapeHtml(r.hasOtherSide ? IC.noHitText(r.comparedA) : T.noPrescription)}</p>`;
-  parts.push(`<div class="interaction-tier interaction-tier-a"><h4>A · ${escapeHtml(T.tierAHeading)}</h4>${aBody}</div>`);
-  // B
-  if (r.hasOtherSide) {
+    ? `<ul>${r.tierA.map((a) => `<li><strong>${escapeHtml(a.drugName)} × ${escapeHtml(a.otherName)}</strong>${a.via ? `(${escapeHtml(a.via)})` : ""}${a.effectZh ? ` — ${escapeHtml(a.effectZh)}` : ""} <span class="agent-safety-flag">${escapeHtml(a.evidenceLabel)}</span>${a.sources.length ? `<em>來源:${srcHtml(a.sources)}</em>` : `<em>⊘ 這一列沒有來源</em>`}${a.noteZh ? `<small>${escapeHtml(a.noteZh)}</small>` : ""}</li>`).join("")}</ul>`
+    : `<p>${escapeHtml(r.hasOtherSide ? IC.noHitTextA(r) : T.noPrescription)}</p>`;
+  // 別的藥有比到時才另外列;全部都沒有配對可比時 noHitTextA 已經說了
+  const aGap = r.hasOtherSide && r.comparedA > 0 && r.gaps.A.length ? gapLine(`沒有比對:${IC.gapText(r.gaps.A)}。`) : "";
+  parts.push(`<div class="interaction-tier interaction-tier-a"><h4>A · ${escapeHtml(T.tierAHeading)}</h4>${aBody}${aGap}</div>`);
+  // B(目前用藥裡一張藥卡都沒有 → A 那一層已經說「沒有比對」,這裡不再畫一個空的)
+  if (r.hasOtherSide && r.hasDrugCard) {
     const flagNames = (flags) => flags.map((f) => f.label).filter(Boolean).join("、");
     // 一組 = 一種藥 × 一類風險,底下列所有命中的中藥 / 補充劑(一味一行會洗版,讀不出重點)
     // 表單即時版:一組一行、藥材名用頓號串起來(開方當下只要知道「哪幾味」;各卡旗標原文在病例頁那張卡上)
@@ -7892,12 +7904,17 @@ function renderInteractionCheckCard(item, opts = {}) {
       : r.tierB.length
       ? `<ul>${IC.groupTierB(r.tierB).map((g) => `<li><strong>${escapeHtml(g.riskName)}:${escapeHtml(g.drugName)}</strong>${flagNames(g.drugFlags) ? `(藥卡:${escapeHtml(flagNames(g.drugFlags))})` : ""} ×
           <ul>${g.items.map((b) => `<li>${escapeHtml(b.otherName)}${b.via ? `(${escapeHtml(b.via)})` : ""}${flagNames(b.otherFlags) ? ` <span class="interaction-other-flags">${b.otherKind === "supp" ? "補充劑卡" : "中藥卡"}:${escapeHtml(flagNames(b.otherFlags))}</span>` : ""}${b.otherQuotes.map((q) => `<small>「${escapeHtml(q)}」</small>`).join("")}</li>`).join("")}</ul></li>`).join("")}</ul>`
-      : `<p>沒有兩張卡都標了同一類風險的組合;這不代表安全。</p>`;
-    parts.push(`<div class="interaction-tier interaction-tier-b"><h4>B · ${escapeHtml(T.tierBHeading)}</h4><p class="interaction-tier-note"><small>${escapeHtml(T.tierBNote)}</small></p>${bBody}</div>`);
+      : r.scopeB.length ? `<p>沒有兩張卡都標了同一類風險的組合;這不代表安全。</p>` : "";
+    // 比了哪幾類一定寫出來(跟 A 的「已比對 N 條」同一個道理);沒得比的另外一行點名
+    const bScope = r.scopeB.length ? `<p class="interaction-tier-note"><small>比對了:${escapeHtml(IC.scopeText(r.scopeB))}。${escapeHtml(T.tierBNote)}</small></p>` : "";
+    const bGap = r.gaps.B.length ? gapLine(`沒有比對:${IC.gapText(r.gaps.B)}。${T.notAssurance}`) : "";
+    parts.push(`<div class="interaction-tier interaction-tier-b"><h4>B · ${escapeHtml(T.tierBHeading)}</h4>${bScope}${bBody}${bGap}</div>`);
   }
-  // C
-  if (r.tierC.length) {
-    parts.push(`<div class="interaction-tier interaction-tier-c"><h4>C · ${escapeHtml(T.tierCHeading)}</h4><ul>${r.tierC.map((c) => `<li><strong>${escapeHtml(c.drugName)}</strong>:${IC.boldMarks(escapeHtml(c.noteZh || c.noteEn))}</li>`).join("")}</ul></div>`);
+  // C(表單即時版只在真的有針刺注意時畫:那裡是在選中藥,哪張藥卡沒寫針刺注意在病例頁那張卡上)
+  const cGap = !opts.live && r.gaps.C.length ? gapLine(`藥卡沒有寫針刺注意:${IC.gapNames(r.gaps.C)}。`) : "";
+  if (r.tierC.length || cGap) {
+    const cBody = r.tierC.length ? `<ul>${r.tierC.map((c) => `<li><strong>${escapeHtml(c.drugName)}</strong>:${IC.boldMarks(escapeHtml(c.noteZh || c.noteEn))}</li>`).join("")}</ul>` : "";
+    parts.push(`<div class="interaction-tier interaction-tier-c"><h4>C · ${escapeHtml(T.tierCHeading)}</h4>${cBody}${cGap}</div>`);
   }
   return `<section class="interaction-check${opts.live ? " interaction-check-live" : ""}" data-interaction-check>${head}${parts.join("")}</section>`;
 }
@@ -7942,10 +7959,10 @@ function updateSoapInteractionHits() {
  * 計算全在 js/exam-check.js(純函式,真值表 scripts/validate-exam-render.js);這裡只畫與收集。
  * 不擋存檔、不跳視窗、紅旗不自動寫進安全旗標(D17 §6)。
  * 查不到時使用者看到什麼(每一種都明說,不靜默):
- *   模組或知識庫沒載入      → 三個區塊都寫「⃠ 西醫檢查模組未載入」
+ *   模組或知識庫沒載入      → 三個區塊都寫「⊘ 西醫檢查模組未載入」
  *   還沒有症狀卡/文字觸發   → 建議區一行灰字說明會出現什麼
  *   有觸發但沒連到檢查卡    → EC.TEXT.noSuggestion(仍可手動加)
- *   列上的 examId 查不到    → 名稱寫「⃠ 知識庫找不到這個檢查:<id>」,結果照樣保留
+ *   列上的 examId 查不到    → 名稱寫「⊘ 知識庫找不到這個檢查:<id>」,結果照樣保留
  *   陽性但卡上沒寫怎麼辦    → EC.TEXT.referralUnverified;有寫但沒分級 → EC.TEXT.tierNotStated */
 function soapExamCtx() {
   const EC = window.AcuTingExamCheck, K = globalThis.ACUTING_KNOWLEDGE;
@@ -8161,7 +8178,7 @@ function renderSoapExamView(note) {
   const nameOf = (f) => {
     if (!f.examId) return f.nameText;
     const e = ctx ? ctx.EC.examById(ctx.K, f.examId) : null;
-    return e ? e.name_zh : `⃠ 知識庫找不到這個檢查:${f.examId}`;
+    return e ? e.name_zh : `⊘ 知識庫找不到這個檢查:${f.examId}`;
   };
   const resLabel = { "": "沒記", positive: "陽性", negative: "陰性", equivocal: "不確定", not_done: "沒做" };
   const sideLabel = { "": "", L: "左", R: "右", B: "雙側" };
@@ -8265,13 +8282,17 @@ function supplementSafetyNotes(card) {
   const raw = card && card.key_safety_notes;
   if (!Array.isArray(raw)) return { flagged: [], rest: [] };
   const flagged = [], rest = [];
+  const IC = globalThis.AcuTingInteractionCheck;
   for (const n of raw) {
     if (!n || typeof n !== "object") continue;
-    const text = String(n.note_zh || n.note_en || "").trim();
-    if (!text) continue;
-    const flags = Array.isArray(n.interaction_flags) ? n.interaction_flags.filter(Boolean).map(String) : [];
+    // 只有一種語言時(舊卡只有英文)兩種模式都印那一種,安全備註不因缺翻譯而消失;兩種都沒有才略過。
+    const zh = String(n.note_zh || "").trim(), en = String(n.note_en || "").trim();
+    if (!zh && !en) continue;
+    const codes = Array.isArray(n.interaction_flags) ? n.interaction_flags.filter(Boolean).map(String) : [];
+    // 旗標是代號,印對照表的名稱;查不到名稱的不印,備註本身照樣展開(分組看 codes,不看名稱)。
+    const labels = codes.map((c) => (IC ? IC.suppFlagLabel(globalThis.ACUTING_KNOWLEDGE, c) : null)).filter(Boolean);
     const source = n.source && n.source.name ? String(n.source.name) : "";
-    (flags.length ? flagged : rest).push({ text, flags, source });
+    (codes.length ? flagged : rest).push({ text: zh || en, textEn: en || zh, flags: labels.map((l) => l.zh), flagsEn: labels.map((l) => l.en), source });
   }
   return { flagged, rest };
 }
@@ -8314,7 +8335,7 @@ function medicationSafetyNotes(card) {
 function renderAgentExposureSafety(exposure) {
   const found = lookupAgentSafetyCard(exposure.agentId);
   if (!found.checked) {
-    return `<div class="agent-safety agent-safety-unchecked"><small>⃠ 未做安全檢查:${escapeHtml(found.reason)}</small></div>`;
+    return `<div class="agent-safety agent-safety-unchecked"><small>⊘ 未做安全檢查:${escapeHtml(found.reason)}</small></div>`;
   }
   const boxed = safetyFieldList(found.card, "boxed_warning_zh", "boxed_warning_en");
   const contra = safetyFieldList(found.card, "contraindications_zh", "contraindications_en");
@@ -8322,6 +8343,9 @@ function renderAgentExposureSafety(exposure) {
   const med = medicationSafetyNotes(found.card);
   // 三種卡片形狀的備註併成同一組(來源不同,可行動性判準相同)
   const notes = { flagged: [...supp.flagged, ...med.flagged], rest: [...supp.rest, ...med.rest] };
+  // 補充劑備註有中英兩份(textEn / flagsEn),跟著語言模式換;西藥備註只有一份,照印。
+  const noteText = (n) => (n.textEn ? modeSpan(n.text, n.textEn) : escapeHtml(n.text));
+  const noteFlags = (n) => (n.flagsEn ? modeSpan(n.flags.join(" · "), n.flagsEn.join(" · ")) : n.flags.map(escapeHtml).join(" · "));
   if (!boxed.length && !contra.length && !notes.flagged.length && !notes.rest.length) return "";
   const parts = [];
   // 黑框警告直接展開:FDA 最高級別的警告不該藏在要點開的地方
@@ -8331,7 +8355,7 @@ function renderAgentExposureSafety(exposure) {
   // 帶交互作用標記的補充劑備註 = 可行動的,跟黑框一樣直接展開
   if (notes.flagged.length) {
     parts.push(`<div class="agent-safety-flagged"><strong>⚠ 交互作用註記 Interaction note</strong>${notes.flagged.map((n) =>
-      `<p>${escapeHtml(n.text)}${n.flags.length ? ` <span class="agent-safety-flag">${n.flags.map(escapeHtml).join(" · ")}</span>` : ""}${n.source ? `<em>來源:${escapeHtml(n.source)}</em>` : ""}</p>`
+      `<p>${noteText(n)}${n.flags.length ? ` <span class="agent-safety-flag">${noteFlags(n)}</span>` : ""}${n.source ? `<em>來源:${escapeHtml(n.source)}</em>` : ""}</p>`
     ).join("")}</div>`);
   }
   if (contra.length) {
@@ -8339,7 +8363,7 @@ function renderAgentExposureSafety(exposure) {
   }
   if (notes.rest.length) {
     parts.push(`<details class="agent-safety-contra"><summary>其他安全備註 Other safety notes（${notes.rest.length}）</summary><ul>${notes.rest.map((n) =>
-      `<li>${escapeHtml(n.text)}${n.source ? `<em> — ${escapeHtml(n.source)}</em>` : ""}</li>`
+      `<li>${noteText(n)}${n.source ? `<em> — ${escapeHtml(n.source)}</em>` : ""}</li>`
     ).join("")}</ul></details>`);
   }
   return `<div class="agent-safety">${parts.join("")}</div>`;
@@ -8785,7 +8809,7 @@ window.AcuTingCases = {
       ? window.AcuTingLearningQueueUI.cardQaHtml(kind, id) : "";
     if (!rows.length && !qa) return "";
     if (!rows.length) {
-      const only = `<p class="k-case-count">${escapeHtml(`還沒有就診用過這個${nounZh || ""}`)}</p>${qa}`;
+      const only = `<p class="k-case-count">${escapeHtml(window.__acutingBootIntegrityError ? `病例沒有載入,看不到哪幾診用過這個${nounZh || ""}` : `還沒有就診用過這個${nounZh || ""}`)}</p>${qa}`;
       if (opts && opts.bare) return only;
       return `<section class="k-detail-section k-my-cases"><h3>我的病例 <small>Visits where I used this</small></h3>${only}</section>`;
     }
@@ -11039,7 +11063,10 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
       interactionCheck: (item, last) => {
         const IC = window.AcuTingInteractionCheck, K = globalThis.ACUTING_KNOWLEDGE;
         if (!IC || !K) return null;
-        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [] });
+        // 處方欄原文只用來判斷「有寫處方、但沒連到卡片」;標明沒確認有開的(unconfirmedRx)不算,跟病例頁採用處方同一條規則
+        const text = (last && last.formulaHerbs) || "";
+        const rxText = text && window.AcuTingAutoLink?.unconfirmedRx?.(text) ? "" : text;
+        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText });
       },
       // D38 第 1 期:上次陽性檢查 / 紅旗組合 → 本次要問。模組沒載入 → 回 [],這段不出現。
       examQuestions: (last) => {
@@ -11171,7 +11198,7 @@ function renderClinicalCaseDetail(item) {
       ${(() => {
         const rx = brief.rx;
         return renderInteractionCheckCard(item, {
-          rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [] },
+          rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [], rxText: rx?.formulaHerbs || "" },
           rxWhen: rx ? `${rx.visitDate} 原記處方` : "未記載可採用的歷史處方",
         });
       })()}
@@ -13639,6 +13666,34 @@ function renderAvsMedExclusions(kase) {
   return `<div class="avs-co-warn avs-co-med-exclusions">${blocks.join("")}</div>`;
 }
 
+/* 安全確認(C8 Rev 2):只給醫師看。跟 renderAvsMedExclusions 一樣從 live 病例現算,不寫進 snapshot。
+ * 內容是「病歷寫了什麼、要確認什麼」,不是停藥、改藥或能不能治療的建議。 */
+const avsDrugRecords = () => globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
+function renderAvsSafetyReview(kase, note) {
+  const tones = { conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", unresolved: "沒有對應規則", cleared: "不提醒" };
+  const lines = AcuTingAVS.describeSafety(AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() }));
+  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>來源:${escapeHtml(l.sources.join("、"))}</small></div>`;
+  const shown = lines.filter((l) => l.tone !== "cleared"), cleared = lines.filter((l) => l.tone === "cleared");
+  return `<section class="avs-co-section" id="avsSafetyReview">
+        <h3>安全確認 Safety check(僅醫師端,不印給病人)</h3>
+        ${shown.map(row).join("") || `<p class="avs-co-empty">安全旗標、用藥帳和過敏欄裡,沒有要確認的項目。這不代表安全,只代表沒有寫。</p>`}
+        ${cleared.length ? `<details><summary>判定不用提醒的 ${cleared.length} 項</summary>${cleared.map(row).join("")}</details>` : ""}
+      </section>`;
+}
+
+// 勾了中藥注意事項、卻沒有用藥列 → 提示可能漏填用藥(那幾句會單獨印)。讀畫面上現在的值,不動 avsWorkingDraft。
+function avsDraftWarningsHtml(draft) {
+  return AcuTingAVS.draftWarnings(draft).map((w) => `<p class="avs-co-warn">⚠ ${escapeHtml(w.message_zh)}<br><small>${escapeHtml(w.texts.join(" / "))}</small></p>`).join("");
+}
+function avsDraftFromScreen(body) {
+  const val = (sel, fallback) => { const el = body.querySelector(sel); return el ? el.value : fallback; };
+  return {
+    ...avsWorkingDraft,
+    renderedAdvice: avsWorkingDraft.renderedAdvice.map((a, i) => ({ ...a, selected: body.querySelector(`[data-avs-sel="${i}"]`)?.checked ?? a.selected, text_zh: val(`[data-avs-text="${i}"]`, a.text_zh) })),
+    clinicianAddedAdvice: avsWorkingDraft.clinicianAddedAdvice.map((a, i) => ({ category: val(`[data-avs-custom-cat="${i}"]`, a.category), text_zh: val(`[data-avs-custom-text="${i}"]`, a.text_zh) }))
+  };
+}
+
 function avsAgentNameOf(agentId) {
   if (!agentId) return null;
   const k = globalThis.ACUTING_KNOWLEDGE || {};
@@ -13660,6 +13715,7 @@ function buildAvsDraftFor(kase, note, version) {
     modalityVocabulary: globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [],
     outcomeMetricDefs: globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [],
     nameOfAgent: avsAgentNameOf,
+    drugs: avsDrugRecords(),
     version
   });
 }
@@ -13858,6 +13914,7 @@ function renderAvsCheckout() {
         ${d.todayCare.length ? `<p>${d.todayCare.map(escapeHtml).join("、")}</p>` : `<p class="avs-co-empty">無療法記錄</p>`}
         ${sourceNote}
       </section>
+      ${renderAvsSafetyReview(kase, note)}
       <section class="avs-co-section">
         <h3>2 · 建議指示 Suggested instructions</h3>
         ${adviceRows || `<p class="avs-co-empty">沒有符合的建議(可加自訂指示)。</p>`}
@@ -13871,6 +13928,7 @@ function renderAvsCheckout() {
         <h3>4 · 中藥/營養品 Medicines & herbs</h3>
         ${d.medicationInstructionsSnapshot.length ? `<table class="avs-co-med-table"><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${d.medicationInstructionsSnapshot.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dose) || "—"}</td><td>${escapeHtml(r.freq) || "—"}</td></tr>`).join("")}</table><p class="avs-co-note">來源:病例用藥帳(active);要調整請回 Meds & Supplements ledger 再重新產生。</p>` : `<p class="avs-co-empty">目前沒有 active 的中藥/營養品。</p>`}
         ${renderAvsMedExclusions(kase)}
+        <div id="avsDraftWarnings">${avsDraftWarningsHtml(d)}</div>
       </section>
       <section class="avs-co-section">
         <h3>5 · 回診 Follow-up</h3>
@@ -13942,6 +14000,11 @@ function wireAvsCheckoutEvents() {
   });
 
   if (!avsWorkingDraft) return;   // 以下皆 draft 編輯模式
+
+  const warnBox = body.querySelector("#avsDraftWarnings");
+  body.querySelectorAll("[data-avs-sel],[data-avs-text],[data-avs-custom-cat],[data-avs-custom-text]").forEach((el) => el.addEventListener("change", () => {
+    if (warnBox) warnBox.innerHTML = avsDraftWarningsHtml(avsDraftFromScreen(body));
+  }));
 
   const addCustomBtn = body.querySelector("#avsAddCustomBtn");
   if (addCustomBtn) addCustomBtn.addEventListener("click", () => {

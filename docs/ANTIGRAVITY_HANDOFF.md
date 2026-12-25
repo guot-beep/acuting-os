@@ -17,7 +17,7 @@
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 49(Ting 44 · SOL/安全 40)· 退件 4 | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `867dca86`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張待核准(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `867dca86`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張已入庫(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -50,7 +50,7 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `00acc1cc` | **35 張都要改**:SOL 分兩批裁完(修正 29 · 退件 6 · 核准 0) | not_ready(見下方「Package 20 SOL 裁定」) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `b719c5b3`;SOL 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086` | **3 張已入庫**(鉀、左旋麩醯胺酸、左旋離胺酸);31 張 SOL 複審仍要改;`cond.labor_preparation` 等產科審核者 | partial(見下方「Package 20 SOL 複審」) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `67ce6eb3` | 待核准 156(Ting 148 · SOL/安全 156) · **退件 44** · 修正稿見第十、十二輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
@@ -192,14 +192,20 @@
 **Package 08 R4**
 - **日、韓、西、俄、越五語 700/700 條是「AI 草稿」標籤加英文原文,沒有翻譯。** `zh-Hans` 半轉換。契約檢查只看格式,15/15 PASS 看不出來。沒翻就留空寫進 `gaps`。
 - `edu.post_exercise_soreness` 五處:快速加重的無力要列 911,不是當天就醫;例行回診 7 天,來源是超過 3 天;高峰 24–72 小時,來源是 48–72;要寫「尿色正常也不能排除」;PMID 30537791 不支持主動恢復的建議。
-- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)已由 Claude 改到 revision 2,在分支 `claude/c9-r4-cards-landing-20261223`,等核准。核准檔照原話寫好後才跑:
-```bash
-node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_cards.patch.json --approvals data/ingest/approvals/<核准檔>.json
-```
+- **SOL 2026-12-24 的分級比現稿嚴**:`edu.post_exercise_soreness` 不可再用「快速加重的無力」「尿量銳減」當門檻;有肌肉無力、尿量比平常少就打 911。中英定稿在上面那份原文的 Q-B,照抄;這只核准這一句,不是整個模組。
+- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)已於 2026-12-24 入庫(SOL 覆審核准、Ting「入庫並上線」,[原文](research_packs/sol_batches_20261224/sol_verdict_c1_rev3_20261224.md))。不要再送、不要再改稿。
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
-### 🔁 Package 20 SOL 裁定(2026-12-24)— 35 張 0 張核准,**Antigravity 可以開始改**
+### 🔁 Package 20 SOL 複審(2026-12-24)— 3 張入庫,31 張還要改,**先等逐張改法登記**
+
+複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086`(Antigravity 的 `b719c5b3` 加 Claude 補修)。
+- **已入庫,不要再動**:`supp.potassium`、`supp.l_glutamine`、`supp.l_lysine`。
+- **第一批 20 張**:0 張雙項核准,20 張都要改。**第二批其餘 11 張**要改;其中 vitamin_c、choline、same、five_htp 臨床安全已核准,只剩內容。
+- **逐張改法還沒登記在這裡**(SOL 的回答 Claude 還沒讀完)。登記之前不要開工。
+- 下一輪**從 `4e20c086` 接著改**,不要從 `b719c5b3`,不然 Claude 補修的地方會不見。
+
+### Package 20 SOL 第一輪裁定(2026-12-24)— 歷史,已改完一輪
 
 SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../data/staging/package20/sol_verdict_20261224.md)(每張附原句、中英改法)。C9 退的 14 張重交後(`00acc1cc`)也裁完了,見本節最後「第二批」。**Production Authorization = NOT_GRANTED**。
 
