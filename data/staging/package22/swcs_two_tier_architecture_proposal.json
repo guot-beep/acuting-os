@@ -1,0 +1,229 @@
+{
+  "proposal_id": "swcs_two_tier_exam_architecture_proposal",
+  "dispatch_ref": "SOL Dispatch 2026-12-24 Task 5",
+  "mode": "REVIEW_ONLY / STAGING — GOVERNANCE PROPOSAL ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p22-swcs-clinical-integration-20261223",
+  "generated_at": "2026-12-24",
+  "governance_guardrails": {
+    "preserve_d38_s10_core_50_denominator": true,
+    "do_not_alter_original_exam_blueprint_stats": true,
+    "do_not_expand_production_scope_without_ting_approval": true,
+    "single_positive_exam_never_equals_definitive_diagnosis": true,
+    "awaiting_ting_final_governance_decision": true
+  },
+  "tier_1_core_exam": {
+    "tier_key": "core_exam",
+    "authority_basis": "D38 §10 (Bastyr SWCS2 Lab canonical 50 physical examinations)",
+    "canonical_file": "data/exams/clinical_exams.json",
+    "exam_count": 50,
+    "region_breakdown": {
+      "neurologic": 6,
+      "lumbar": 4,
+      "lower_leg": 1,
+      "ankle_foot": 4,
+      "knee": 9,
+      "cranial_nerves": 6,
+      "cervical": 2,
+      "thoracic_outlet": 2,
+      "shoulder": 6,
+      "elbow": 3,
+      "wrist_hand": 2,
+      "hip_sacroiliac": 5
+    },
+    "exam_ids": [
+      "exam.kernig_sign",
+      "exam.brudzinski_sign",
+      "exam.babinski_sign",
+      "exam.straight_leg_raise",
+      "exam.homan_sign",
+      "exam.thompson_test",
+      "exam.mcmurray",
+      "exam.anterior_drawer_knee",
+      "exam.anterior_drawer_ankle",
+      "exam.cn2_optic",
+      "exam.cn3_oculomotor",
+      "exam.cn5_trigeminal",
+      "exam.cn7_facial",
+      "exam.cn8_vestibulocochlear",
+      "exam.weber_rinne",
+      "exam.deep_tendon_reflexes",
+      "exam.gait_assessment",
+      "exam.romberg_test",
+      "exam.cervical_compression",
+      "exam.cervical_distraction",
+      "exam.adson_test",
+      "exam.wright_test",
+      "exam.apley_scratch",
+      "exam.painful_arc",
+      "exam.drop_arm",
+      "exam.obrien_test",
+      "exam.speed_test",
+      "exam.yergason_test",
+      "exam.cozen_test",
+      "exam.mills_test",
+      "exam.tinel_elbow",
+      "exam.reverse_phalen",
+      "exam.finkelstein_test",
+      "exam.slump_test",
+      "exam.bonnet_test",
+      "exam.minors_sign",
+      "exam.faber_patrick",
+      "exam.scour_test",
+      "exam.yeoman_test",
+      "exam.ober_test",
+      "exam.piriformis_test",
+      "exam.valgus_stress_knee",
+      "exam.varus_stress_knee",
+      "exam.posterior_drawer_knee",
+      "exam.patellar_grind",
+      "exam.apley_compression",
+      "exam.apley_distraction",
+      "exam.knee_ml_stability",
+      "exam.posterior_drawer_ankle",
+      "exam.morton_test"
+    ],
+    "statistics_isolation_rule": "All CEE / SWCS2 Lab exam readiness percentages, study-hub completion counters, and schoolExamScope denominators MUST filter strictly to tier === \"core_exam\" (N = 50). Adding Clinical Extension records MUST NOT alter any Core Exam numerator or denominator.",
+    "current_connectivity_status": {
+      "canonically_linked_of_50": 38,
+      "p22_checked_links_awaiting_architecture_approval": 27,
+      "honestly_unmapped_core_exams_count": 6,
+      "honestly_unmapped_core_exams": [
+        "exam.anterior_drawer_knee",
+        "exam.posterior_drawer_knee",
+        "exam.valgus_stress_knee",
+        "exam.varus_stress_knee",
+        "exam.knee_ml_stability",
+        "exam.ober_test"
+      ],
+      "missing_canonical_condition_targets_for_unmapped_6": [
+        "ACL injury (anterior cruciate ligament tear)",
+        "PCL injury (posterior cruciate ligament tear)",
+        "MCL injury (medial collateral ligament sprain/tear)",
+        "LCL injury (lateral collateral ligament sprain/tear)",
+        "Iliotibial band syndrome (ITBS)"
+      ],
+      "reference_audit_file": "data/staging/package22/track_e_unmapped_6_exams_and_5_missing_entities.json"
+    }
+  },
+  "tier_2_clinical_extension": {
+    "tier_key": "clinical_extension",
+    "status": "PROPOSED_HOLD_AWAITING_TING_APPROVAL",
+    "default_exam_stats_inclusion": false,
+    "default_ui_visibility": "Opt-in clinical study layer, visually badged distinct from D38 §10 Core Exam 50",
+    "p22_staged_candidate_exams_count": 10,
+    "p22_staged_candidate_exams": [
+      {
+        "item_id": "package22.batch2.exam.neer_impingement",
+        "record_id": "exam.neer_impingement",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Neer Impingement Sign",
+        "name_zh": "尼爾夾擠徵象（Neer Impingement Sign）",
+        "region": "shoulder"
+      },
+      {
+        "item_id": "package22.batch2.exam.hawkins_kennedy",
+        "record_id": "exam.hawkins_kennedy",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Hawkins-Kennedy Impingement Test",
+        "name_zh": "霍金斯－甘迺迪夾擠試驗（Hawkins-Kennedy Test）",
+        "region": "shoulder"
+      },
+      {
+        "item_id": "package22.batch2.exam.empty_can_jobe",
+        "record_id": "exam.empty_can_jobe",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Empty Can Test (Jobe Test)",
+        "name_zh": "空罐試驗（Jobe Test）",
+        "region": "shoulder"
+      },
+      {
+        "item_id": "package22.batch2.exam.spurling_test",
+        "record_id": "exam.spurling_test",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Spurling Test (Foraminal Compression Test)",
+        "name_zh": "史柏林試驗（Spurling Test／頸椎神經孔壓迫試驗）",
+        "region": "cervical"
+      },
+      {
+        "item_id": "package22.batch2.exam.lachman_test",
+        "record_id": "exam.lachman_test",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Lachman Test",
+        "name_zh": "拉赫曼試驗（Lachman Test）",
+        "region": "knee"
+      },
+      {
+        "item_id": "package22.batch2.exam.thessaly_test",
+        "record_id": "exam.thessaly_test",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Thessaly Test",
+        "name_zh": "塞薩利試驗（Thessaly Test）",
+        "region": "knee"
+      },
+      {
+        "item_id": "package22.batch2.exam.phalen_test",
+        "record_id": "exam.phalen_test",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Phalen Test (Wrist Flexion Test)",
+        "name_zh": "法倫試驗（Phalen Test／屈腕壓迫試驗）",
+        "region": "wrist_hand"
+      },
+      {
+        "item_id": "package22.batch2.exam.tinel_wrist",
+        "record_id": "exam.tinel_wrist",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "Hoffmann-Tinel Sign at the Wrist",
+        "name_zh": "腕部提內爾徵象（Wrist Tinel Sign）",
+        "region": "wrist_hand"
+      },
+      {
+        "item_id": "package22.batch2.exam.monofilament_10g",
+        "record_id": "exam.monofilament_10g",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "10-g Semmes-Weinstein Monofilament Test",
+        "name_zh": "10 克單絲尼龍壓力覺測試（10-g Monofilament Test）",
+        "region": "neurologic"
+      },
+      {
+        "item_id": "package22.batch2.exam.tuning_fork_128hz",
+        "record_id": "exam.tuning_fork_128hz",
+        "current_queue_status": "returned_outside_d38_s10_scope_pending_ting_ruling",
+        "name_en": "128-Hz Tuning Fork Vibration Sense Test",
+        "name_zh": "128 Hz 音叉震動覺測試（128-Hz Vibration Sense Test）",
+        "region": "neurologic"
+      }
+    ],
+    "future_extension_domains_out_of_current_scope": [
+      {
+        "domain": "SWCS 1 Physical Exam & Vital Sign Skill Groups (15 groups)",
+        "source_audit": "P06 Track E",
+        "status": "not_staged_awaiting_scope_ruling"
+      },
+      {
+        "domain": "SWCS 3 Clinical Laboratory Categories (9 categories)",
+        "source_audit": "P06 / P18",
+        "status": "blocked_lab_collection_not_open"
+      }
+    ],
+    "mandatory_admission_gates_if_approved_by_ting": [
+      "1. Ting explicitly authorizes opening clinical_extension tier beyond D38 §10 (50 core exams).",
+      "2. Claude adds explicit tier field (\"core_exam\" | \"clinical_extension\") to exam schema/validator and isolates exam-blueprint statistics to core_exam only.",
+      "3. SOL verifies every candidate exam sensitivity/specificity/LR metric verbatim against primary peer-reviewed diagnostic accuracy studies (zero synthetic numbers; explicit diagnostic limitations and contraindications required)."
+    ]
+  },
+  "decisions_required": [
+    {
+      "owner": "Ting",
+      "question": "Approve two-tier separation (Core Exam 50 immutable per D38 §10 vs opt-in Clinical Extension tier) and decide whether the 10 P22 returned exams may enter Clinical Extension review?"
+    },
+    {
+      "owner": "Ting / Claude",
+      "question": "Authorize creating canonical condition entities for ACL/PCL/MCL/LCL injury and ITBS (or keep the 6 knee/ITB Core Exams honestly unmapped)?"
+    },
+    {
+      "owner": "Claude",
+      "question": "If Ting approves two-tier design, enforce core_exam-only denominator isolation in study-cee.js and schema validation before ingesting any Clinical Extension card."
+    }
+  ]
+}
