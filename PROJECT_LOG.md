@@ -202,6 +202,12 @@
 - 只列出,不改不刪。匯入回執統計不完整時也會明說。
 - 新測試 `scripts/test-learning-audit-ui.js` 11 條加負控,已進 CI。交接檔 3 處過期說明(寫「還沒有畫面」但其實已有)一併更正。
 - 醫學資料、病例、庫存 0 筆變動。
+## Codex · p11-course-review
+- 課件標題 0 → 4，17 類保留 5 缺口，沿用原有進度與原卡。
+- validate-school-study-ui { domains: 17, gaps: 5, groups: 28, checked: 1000 }， [study-cee] PASS 2906 項。
+- 同步基準 410eb27e，data 差異 0。不併主線、不部署。
+- 待 GitHub CI 與審核。
+
 ## 2026-12-24 — C11 併入 main 並上線(Claude;Ting「併入並上線」)
 
 - main `1d5dcbfd` → `a29837b0`:中英切換(T1)、入診考(T2)、症狀樹(T4)、診前卡與病歷卡(T5)、無障礙修正(T6)。下面三段寫的「未併 main」以這一段為準。
