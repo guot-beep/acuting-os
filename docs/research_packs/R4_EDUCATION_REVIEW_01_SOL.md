@@ -1,6 +1,8 @@
 # SOL 審核 R4-1:下背痛、頭痛、經痛的病人衛教(2026-12-24)
 
-只整理,不是核准。這些字都還沒給病人。Production Authorization = NOT_GRANTED。
+> **沒有送審。** Ting 2026-12-24「不審 直接過」,直接核准建議版;SOL 與臨床安全都沒有看過。核准紀錄:`data/ingest/approvals/package08_r4_education__1_20261224.json`。以下是當時備好的送審稿,留作底稿與出處紀錄。
+
+這些字都還沒給病人。Production Authorization = NOT_GRANTED。
 建議版檔案:`docs/research_packs/R4_EDUCATION_REVIEW_01_PROPOSAL.json`,SHA-256 `074ff619962dd6ce52bec17ea1c028de94e16390a6af1ef226098faf57754e17`。
 底稿:Antigravity P08 分支 `1cf9e82f`。使用地點是美國的針灸診所,讀的人是病人。
 
