@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十四輪,對照 main `7dcc3e3e`,46 包,**退件 55 條**,待核准 4,023 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十四輪,對照 main `0e707697`,46 包,**退件 55 條**,待核准 4,023 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |

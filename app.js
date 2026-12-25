@@ -1545,7 +1545,11 @@ function renderGlobalResults(rawQuery) {
       cp.title_en || "", { id: cp.id }));
 
   if (!groups.length) {
-    globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(modeText(
+    // 病例讀不到(例如還沒輸入通行碼)時沒有找過病例,不准說「找不到病例」
+    globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(window.__acutingBootIntegrityError ? modeText(
+      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、症狀、西藥或鑑別表。病例沒有載入,這次沒有搜尋病例。`,
+      `No acupoints, formulas, herbs, conditions, patterns, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”. Cases are not loaded and were not searched.`
+    ) : modeText(
       `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、病例、症狀、西藥或鑑別表。`,
       `No acupoints, formulas, herbs, conditions, patterns, cases, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”.`
     ))}</p>`;
@@ -3000,6 +3004,8 @@ function renderHomeQuickGrid() {
         ? (en ? "cloud · same on phone & computer" : "雲端 · 手機電腦同一本")
       : notesSummary.mode === "cloud-down" && notesSummary.unsynced
         ? (en ? `${notesSummary.unsynced} waiting for cloud` : `${notesSummary.unsynced} 則待補上雲端`)
+      : notesSummary.mode === "cloud-down"
+        ? (en ? "cloud not reached · this device only" : "雲端沒接上 · 只算這台裝置")
       : notesSummary.pending
         ? (en ? `${notesSummary.pending} not exported` : `${notesSummary.pending} 則尚未匯出`)
         : notesSummary.lastExportAt
@@ -3027,7 +3033,7 @@ function renderHomeQuickGrid() {
     <section class="home-today" aria-labelledby="homeTodayTitle">
       <div class="home-section-heading"><h3 id="homeTodayTitle">${en ? "Today's flow" : "今日工作"}</h3><span>${en ? "Prepare · chart · follow through" : "診前準備 · 診療紀錄 · 持續追蹤"}</span></div>
       <div class="home-action-grid">${actions.map(renderTile).join("")}</div>
-      ${learning ? `<a class="home-learning" href="#ws/learn"><span><strong>${en ? "Learning queue" : "學習佇列"}</strong><small>${en ? "Questions from your clinical work" : "把臨床遇到的問題，接成下一步學習"}</small></span><b>${learning.open} ${en ? "open" : "題待處理"} ↗</b></a>` : ""}
+      ${learning ? `<a class="home-learning" href="#ws/learn"><span><strong>${en ? "Learning queue" : "學習佇列"}</strong><small>${en ? "Questions from your clinical work" : "把臨床遇到的問題，接成下一步學習"}</small></span><b>${learning.open === null ? (en ? "— count unavailable" : "— 無法確認題數") : `${learning.open} ${en ? "open" : "題待處理"}`} ↗</b></a>` : ""}
     </section>
     <section class="home-library" aria-labelledby="homeLibraryTitle">
       <div class="home-section-heading"><h3 id="homeLibraryTitle">${en ? "Your clinical library" : "隨手查閱"}</h3><span>${en ? "Records and knowledge" : "病例與醫學知識"}</span></div>
@@ -8785,7 +8791,7 @@ window.AcuTingCases = {
       ? window.AcuTingLearningQueueUI.cardQaHtml(kind, id) : "";
     if (!rows.length && !qa) return "";
     if (!rows.length) {
-      const only = `<p class="k-case-count">${escapeHtml(`還沒有就診用過這個${nounZh || ""}`)}</p>${qa}`;
+      const only = `<p class="k-case-count">${escapeHtml(window.__acutingBootIntegrityError ? `病例沒有載入,看不到哪幾診用過這個${nounZh || ""}` : `還沒有就診用過這個${nounZh || ""}`)}</p>${qa}`;
       if (opts && opts.bare) return only;
       return `<section class="k-detail-section k-my-cases"><h3>我的病例 <small>Visits where I used this</small></h3>${only}</section>`;
     }

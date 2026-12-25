@@ -232,7 +232,7 @@
           <span class="clinical-note__title">📝 ${esc(title)}</span>
           ${note
             ? `<span class="clinical-note__badge">${en ? "saved" : "已記錄"} · ${esc(formatStamp(note.updated_at))}</span>`
-            : `<span class="clinical-note__badge is-empty">${en ? "add a note" : "尚未記錄"}</span>`}
+            : `<span class="clinical-note__badge is-empty">${syncMode === "cloud-down" ? (en ? "cloud notes not loaded" : "看不到雲端筆記") : en ? "add a note" : "尚未記錄"}</span>`}
         </summary>
         <div class="clinical-note__body">
           <p class="clinical-note__hint">${esc(hint)}</p>
@@ -473,6 +473,11 @@
         `Cannot export: ${locked}`) };
     }
     const total = Object.keys(readStore().notes).length;
+    if (!total && syncMode === "cloud-down") {   // 筆記可能都在雲端,只是現在讀不到:不准叫她去別的網址找
+      return { ok: false, message: t(
+        "雲端沒接上,這台裝置上沒有筆記可以匯出。寫過的筆記可能都在雲端,接上之後(例如輸入通行碼)再匯出。",
+        "The cloud is not reached and this device has no notes to export. Your notes may all be in the cloud; export again once it is connected (for example, after entering the passphrase).") };
+    }
     if (!total) {
       return { ok: false, message: t(
         `這個來源(${originLabel()})目前沒有任何筆記,沒有東西可以匯出。如果你記得寫過,很可能是寫在另一個網址或 port 上 —— 換 port 等於換一個儲存空間。`,

@@ -18,6 +18,8 @@
   const tr = (zh,en) => document.body.dataset.contentMode === "english" ? en : zh;
   const sourceText = value => esc(tr(value, /[\u3400-\u9fff]/.test(value) ? "Original text: Chinese · " + value : value));
   const cases = () => (typeof clinicalCases !== "undefined" && Array.isArray(clinicalCases) ? clinicalCases : []);
+  // 病例讀不到(還沒輸入通行碼、服務掛掉、資料壞掉):題目算不出來,不准寫成「0 題 / 沒有題目」(2026-12-24 修 bug)
+  const casesDown = () => !!window.__acutingBootIntegrityError;
   const gaps = () => { try { return typeof readKnowledgeGaps === "function" ? readKnowledgeGaps() : []; } catch (_) { return []; } };
 
   // ── 儲存:同 js/notes.js 的雲端鏡像規則(本機先寫、雲端後補、刪除不復活、雲端壞掉不覆蓋)──
@@ -118,6 +120,7 @@
   function learningAudit() {
     const api = window.AcuTingCaseLearning;
     const unavailable = `<p class="lq-msg is-error" role="status">${tr("暫時無法核對學習項目。","Learning review unavailable.")}</p>`;
+    if (casesDown()) return lastLoad.mode === "cloud-down" ? "" : unavailable;   // 沒有病例可對,不能把筆記全說成「對不上」
     if (!api?.readDoc || !api.audit || typeof clinicalCases === "undefined" || !Array.isArray(clinicalCases)) return unavailable;
     try {
       const {doc, error} = api.readDoc();
@@ -157,18 +160,20 @@
     const s = L.summary(all);
     const cur = TABS.find((t) => t.key === tab) || TABS[0];
     const shown = all.filter(cur.test).filter((g) => !kindFilter || g.kind === kindFilter);
-    const countOf = (t) => all.filter(t.test).filter((g) => !kindFilter || g.kind === kindFilter).length;
+    const down = casesDown();
+    const countOf = (t) => down ? "—" : all.filter(t.test).filter((g) => !kindFilter || g.kind === kindFilter).length;
     el.innerHTML = `
       <p class="data-pill">${tr("問 preceptor · 回頭看的就診 · 知識缺口","Preceptor questions · Visits to review · Knowledge gaps")}</p>
       ${learningAudit()}
       <div class="lq-bar">
         <div class="lq-tabs" role="tablist">${TABS.map((t) => `<button type="button" role="tab" class="lq-tab${t.key === tab ? " is-on" : ""}" aria-selected="${t.key === tab}" data-lq-tab="${t.key}">${esc(tr(t.zh,t.en))} <b>${countOf(t)}</b></button>`).join("")}</div>
-        <div class="lq-kinds">${[["", "全部來源","All sources"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh,v.en])].map(([k, zh,en]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(tr(zh,en))}${k ? ` <small>${s.byKind[k] || 0} ${tr("待處理","open")}</small>` : ""}</button>`).join("")}</div>
+        <div class="lq-kinds">${[["", "全部來源","All sources"], ...Object.entries(L.KINDS).map(([k, v]) => [k, v.zh,v.en])].map(([k, zh,en]) => `<button type="button" class="lq-kindf${kindFilter === k ? " is-on" : ""}" data-lq-kind="${attr(k)}">${esc(tr(zh,en))}${k ? ` <small>${down ? "—" : s.byKind[k] || 0} ${tr("待處理","open")}</small>` : ""}</button>`).join("")}</div>
       </div>
       <p class="lq-where">${esc(whereText())} · ${tr("題目每次從病例現算,這裡只存狀態、答案與卡片連結;病歷不會被改。","Questions are derived from cases. Only status, answers and card links are saved here. Case records stay unchanged.")}</p>
       ${lastLoad.locked ? `<p class="lq-msg is-error">${esc(lastLoad.locked)}</p>` : ""}
       ${msg.text ? `<p class="lq-msg${msg.ok ? "" : " is-error"}" role="status">${esc(msg.text)}</p>` : ""}
-      ${shown.length ? shown.map(groupHtml).join("") : `<p class="lq-empty">${tab === "open" ? tr("沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。","No open questions. Preceptor questions, visits marked unchanged or worsened, and unresolved knowledge references appear here.") : tr("這一頁目前是空的。","This list is empty.")}</p>`}`;
+      ${down ? `<p class="lq-msg is-error" role="status">${tr("病例沒有載入,題目現在看不全,不是沒有題目。","Cases are not loaded, so this list is incomplete. It does not mean there are no questions.")}</p>` : ""}
+      ${shown.length ? shown.map(groupHtml).join("") : down ? "" : `<p class="lq-empty">${tab === "open" ? tr("沒有待處理的題目。SOAP 寫了「問 preceptor」、判定「無變化 / 加重」、或知識庫找不到的詞,都會自動出現在這裡。","No open questions. Preceptor questions, visits marked unchanged or worsened, and unresolved knowledge references appear here.") : tr("這一頁目前是空的。","This list is empty.")}</p>`}`;
     wire(el, all);
     typing.after(el, keyOf);
   }
@@ -246,8 +251,8 @@
       <a href="#ws/learn" class="lq-card-more">${tr("打開學習佇列","Open learning queue")}</a></section>`;
   }
 
-  /** 給首頁 / 導覽(Codex)用的數字。 */
-  function summary() { try { return L.summary(groups()); } catch (_) { return null; } }
+  /** 給首頁 / 導覽(Codex)用的數字。病例讀不到時 open 是 null(= 不知道),不是 0。 */
+  function summary() { try { const s = L.summary(groups()); return casesDown() ? { ...s, open: null } : s; } catch (_) { return null; } }
   /** 給學習中心翻卡用:自己問過、已經有答案的題目。只讀,不帶病例與日期。 */
   function answered() { try { return groups().filter((g) => g.status === "answered" && g.answer.trim()).map((g) => ({ key: g.key, text: g.text, answer: g.answer })); } catch (_) { return []; } }
 
