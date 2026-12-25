@@ -313,7 +313,7 @@ const TREATMENT_CONTEXT_PICKER_ALLOWLIST = [
 const TREATMENT_CONTEXT_LABEL_PREFIX = "［療程背景］";
 /* D38 西醫檢查模組沒載入時的佔位字。用它的 renderSoapExam* 在 soapExamCtx 附近,
  * 但初次 render(檔案上方)就可能畫到 SOAP 面板 —— 宣告留在那裡是 TDZ(validate-boot-order 抓到,2026-12-01 前移)。 */
-const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
+const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⊘ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
 
 // 穴位卡「病症卡有列出本穴」的整頁匯入門檻(用在 conditionListsPoint);宣告在這裡同上面的 TDZ 理由。
 const POINT_LINK_DUMP_THRESHOLD = 20;
@@ -7842,11 +7842,11 @@ function renderLifestyleAdverseEventsView(note) {
  * 計算全在 js/interaction-check.js(純函式,真值表 scripts/validate-interaction-check.js);這裡只畫。
  * 三層分開畫,一層一個小標題,絕不合併成同一句。系統只列配對與來源:不判斷嚴重度、不擋處方、不跳視窗。
  * 查不到時使用者看到什麼(每一種都明說,不靜默):
- *   模組沒載入          → 「⃠ 交互檢查沒有執行:模組未載入」
+ *   模組沒載入          → 「⊘ 交互檢查沒有執行:模組未載入」
  *   藥沒有卡            → 引擎的 TEXT.noCard / noAgentId 原句
  *   方劑沒有結構化組成  → TEXT.noComposition 原句
  *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」
- *   有卡、但那一層要讀的欄位是空的 → 「⃠ 沒有比對:呋塞米(藥卡沒有標風險類別)…」(引擎的 gaps;2026-12-24)
+ *   有卡、但那一層要讀的欄位是空的 → 「⊘ 沒有比對:呋塞米(藥卡沒有標風險類別)…」(引擎的 gaps;2026-12-24)
  *   處方只有文字、沒有連到卡片     → TEXT.rxTextOnly 原句(rx.rxText 傳處方欄原文,引擎判斷) */
 /* opts(SOAP 表單即時版用;病例頁不傳):
  *   rx              { formulaLinks, herbLinks } —— 取代「最近一次 SOAP」,即表單上正在選的處方
@@ -7861,9 +7861,9 @@ function renderInteractionCheckCard(item, opts = {}) {
   const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
   if (!active.length && !(IC && exposures.some(IC.isUnsure))) {
     // 病例頁:沒有目前用藥、也沒有狀態不明的 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
-    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⃠ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
+    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⊘ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
   }
-  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⃠ 交互檢查沒有執行:模組未載入</p></section>`;
+  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⊘ 交互檢查沒有執行:模組未載入</p></section>`;
   const P = window.AcuTingPreshift;
   const last = opts.rx ? null : (P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null);
   const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [], rxText: last.formulaHerbs || "" } : { formulaLinks: [], herbLinks: [] });
@@ -7878,7 +7878,7 @@ function renderInteractionCheckCard(item, opts = {}) {
   }).join(" · ");
   const parts = [];
   // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
-  const gapLine = (text) => `<p class="interaction-unchecked">⃠ ${escapeHtml(text)}</p>`;
+  const gapLine = (text) => `<p class="interaction-unchecked">⊘ ${escapeHtml(text)}</p>`;
   parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。處方只比對有連到卡片的方劑和中藥,不讀文字。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
   const unchecked = [...r.unsure.map((u) => ({ name: u.name, reason: u.text })), ...r.drugs.filter((d) => !d.checked)];
   if (unchecked.length) {
@@ -7889,7 +7889,7 @@ function renderInteractionCheckCard(item, opts = {}) {
   }
   // A
   const aBody = r.tierA.length
-    ? `<ul>${r.tierA.map((a) => `<li><strong>${escapeHtml(a.drugName)} × ${escapeHtml(a.otherName)}</strong>${a.via ? `(${escapeHtml(a.via)})` : ""}${a.effectZh ? ` — ${escapeHtml(a.effectZh)}` : ""} <span class="agent-safety-flag">${escapeHtml(a.evidenceLabel)}</span>${a.sources.length ? `<em>來源:${srcHtml(a.sources)}</em>` : `<em>⃠ 這一列沒有來源</em>`}${a.noteZh ? `<small>${escapeHtml(a.noteZh)}</small>` : ""}</li>`).join("")}</ul>`
+    ? `<ul>${r.tierA.map((a) => `<li><strong>${escapeHtml(a.drugName)} × ${escapeHtml(a.otherName)}</strong>${a.via ? `(${escapeHtml(a.via)})` : ""}${a.effectZh ? ` — ${escapeHtml(a.effectZh)}` : ""} <span class="agent-safety-flag">${escapeHtml(a.evidenceLabel)}</span>${a.sources.length ? `<em>來源:${srcHtml(a.sources)}</em>` : `<em>⊘ 這一列沒有來源</em>`}${a.noteZh ? `<small>${escapeHtml(a.noteZh)}</small>` : ""}</li>`).join("")}</ul>`
     : `<p>${escapeHtml(r.hasOtherSide ? IC.noHitTextA(r) : T.noPrescription)}</p>`;
   // 別的藥有比到時才另外列;全部都沒有配對可比時 noHitTextA 已經說了
   const aGap = r.hasOtherSide && r.comparedA > 0 && r.gaps.A.length ? gapLine(`沒有比對:${IC.gapText(r.gaps.A)}。`) : "";
@@ -7959,10 +7959,10 @@ function updateSoapInteractionHits() {
  * 計算全在 js/exam-check.js(純函式,真值表 scripts/validate-exam-render.js);這裡只畫與收集。
  * 不擋存檔、不跳視窗、紅旗不自動寫進安全旗標(D17 §6)。
  * 查不到時使用者看到什麼(每一種都明說,不靜默):
- *   模組或知識庫沒載入      → 三個區塊都寫「⃠ 西醫檢查模組未載入」
+ *   模組或知識庫沒載入      → 三個區塊都寫「⊘ 西醫檢查模組未載入」
  *   還沒有症狀卡/文字觸發   → 建議區一行灰字說明會出現什麼
  *   有觸發但沒連到檢查卡    → EC.TEXT.noSuggestion(仍可手動加)
- *   列上的 examId 查不到    → 名稱寫「⃠ 知識庫找不到這個檢查:<id>」,結果照樣保留
+ *   列上的 examId 查不到    → 名稱寫「⊘ 知識庫找不到這個檢查:<id>」,結果照樣保留
  *   陽性但卡上沒寫怎麼辦    → EC.TEXT.referralUnverified;有寫但沒分級 → EC.TEXT.tierNotStated */
 function soapExamCtx() {
   const EC = window.AcuTingExamCheck, K = globalThis.ACUTING_KNOWLEDGE;
@@ -8178,7 +8178,7 @@ function renderSoapExamView(note) {
   const nameOf = (f) => {
     if (!f.examId) return f.nameText;
     const e = ctx ? ctx.EC.examById(ctx.K, f.examId) : null;
-    return e ? e.name_zh : `⃠ 知識庫找不到這個檢查:${f.examId}`;
+    return e ? e.name_zh : `⊘ 知識庫找不到這個檢查:${f.examId}`;
   };
   const resLabel = { "": "沒記", positive: "陽性", negative: "陰性", equivocal: "不確定", not_done: "沒做" };
   const sideLabel = { "": "", L: "左", R: "右", B: "雙側" };
@@ -8331,7 +8331,7 @@ function medicationSafetyNotes(card) {
 function renderAgentExposureSafety(exposure) {
   const found = lookupAgentSafetyCard(exposure.agentId);
   if (!found.checked) {
-    return `<div class="agent-safety agent-safety-unchecked"><small>⃠ 未做安全檢查:${escapeHtml(found.reason)}</small></div>`;
+    return `<div class="agent-safety agent-safety-unchecked"><small>⊘ 未做安全檢查:${escapeHtml(found.reason)}</small></div>`;
   }
   const boxed = safetyFieldList(found.card, "boxed_warning_zh", "boxed_warning_en");
   const contra = safetyFieldList(found.card, "contraindications_zh", "contraindications_en");

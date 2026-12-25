@@ -28,20 +28,20 @@
   const recs = (K, key) => arr(K && K[key] && K[key].records);
 
   const TEXT = {
-    noCard: "⃠ 未做安全檢查:知識庫沒有這張卡",
-    noAgentId: "⃠ 未做安全檢查:這筆用藥沒有連到知識庫卡片",
-    noComposition: "⃠ 此方沒有結構化組成,未比對",
-    notInKnowledge: "⃠ 知識庫裡找不到這個項目,未比對",
+    noCard: "⊘ 未做安全檢查:知識庫沒有這張卡",
+    noAgentId: "⊘ 未做安全檢查:這筆用藥沒有連到知識庫卡片",
+    noComposition: "⊘ 此方沒有結構化組成,未比對",
+    notInKnowledge: "⊘ 知識庫裡找不到這個項目,未比對",
     tierAHeading: "有記載的配對",
     tierBHeading: "兩張卡都標了同一類風險",
     tierBNote: "這不是交互作用的證據:只是藥卡和中藥卡各自標了同一類要審核的風險。判斷是醫師的。",
     tierCHeading: "針刺注意(藥卡原文)",
     noPrescription: "沒有可比對的處方或中藥 / 補充劑。",
     noActiveDrug: "目前沒有「使用中 / 需要時」的用藥。",
-    legacyCard: "⃠ 沒有比對:連到的是舊版藥物資料,改連到新的藥卡才會比對",
-    herbNoCard: "⃠ 方裡這一味沒有連到中藥卡,未比對",
-    rxTextOnly: "⃠ 只有文字,沒有連到方劑卡或中藥卡,未比對",
-    statusUnknown: "⃠ 用藥狀態不明,未比對;先確認還有沒有在吃",
+    legacyCard: "⊘ 沒有比對:連到的是舊版藥物資料,改連到新的藥卡才會比對",
+    herbNoCard: "⊘ 方裡這一味沒有連到中藥卡,未比對",
+    rxTextOnly: "⊘ 只有文字,沒有連到方劑卡或中藥卡,未比對",
+    statusUnknown: "⊘ 用藥狀態不明,未比對;先確認還有沒有在吃",
     noDrugCard: "沒有比對:目前用藥裡沒有連到藥卡的西藥;這不代表安全。",
     notAssurance: "沒有提醒不代表沒有風險。",
   };

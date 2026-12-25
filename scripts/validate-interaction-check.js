@@ -239,7 +239,7 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
     const g = IC.check(k, { exposures: [ex("drug.warfarin")], formulaLinks: [FXZ] });
     check(`藥卡沒有旗標(${label}):B 層 0 條,而且點名這張藥卡沒標`, g.tierB.length === 0 && has(g.gaps.B, "drug.warfarin", W.drugNoFlags) && g.scopeB.length === 0, g.gaps.B);
     const h = page(k, [ex("drug.warfarin")], note("2026-01-09", [FXZ]));
-    check(`病例頁(${label}):說「沒有比對:華法林(藥卡沒有標風險類別)」,不說「沒有兩張卡都標了」`, h.includes(`⃠ 沒有比對:華法林(${W.drugNoFlags})。${IC.TEXT.notAssurance}`) && !/沒有兩張卡都標了/.test(h), h.slice(-900));
+    check(`病例頁(${label}):說「沒有比對:華法林(藥卡沒有標風險類別)」,不說「沒有兩張卡都標了」`, h.includes(`⊘ 沒有比對:華法林(${W.drugNoFlags})。${IC.TEXT.notAssurance}`) && !/沒有兩張卡都標了/.test(h), h.slice(-900));
     check(`沒有旗標時不點名中藥(${label}):一個藥都比不到,列中藥沒有意義`, !g.gaps.B.some((x) => x.why === W.herbNoFlags));
   }
   // 2. 有旗標、但對側沒有對應類別
@@ -253,7 +253,7 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
   const gHerb = IC.check(kHerb, { exposures: [ex("drug.warfarin")], formulaLinks: [FXZ] });
   check("中藥卡沒有旗標:那一味不在 B 層命中裡,但點名沒比", !gHerb.tierB.some((b) => b.otherId === SHAO) && has(gHerb.gaps.B, SHAO, W.herbNoFlags) && gHerb.tierB.length > 0);
   const hHerb = page(kHerb, [ex("drug.warfarin")], note("2026-01-09", [FXZ]));
-  check("病例頁:別的藥材有命中時,沒標的那一味照樣點名", /出血類:華法林/.test(hHerb) && /⃠ 沒有比對:[^<]*赤芍[^<]*中藥卡沒有標風險類別/.test(hHerb));
+  check("病例頁:別的藥材有命中時,沒標的那一味照樣點名", /出血類:華法林/.test(hHerb) && /⊘ 沒有比對:[^<]*赤芍[^<]*中藥卡沒有標風險類別/.test(hHerb));
   // 4. 補充劑:空陣列 = 標過沒有(SUPP_CARD_TEMPLATE 規則 3);整張卡沒有欄位才算沒得比
   const noField = mut((_, f) => { for (const n of f("supplementRecords", "supp.omega_3").key_safety_notes) delete n.interaction_flags; });
   const emptied = mut((_, f) => { for (const n of f("supplementRecords", "supp.omega_3").key_safety_notes) n.interaction_flags = []; });
@@ -272,7 +272,7 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
   check("範圍句:中藥、補充劑兩側分開寫(血糖類沒有補充劑旗標 → 補充劑那側不寫二甲雙胍)", /^中藥 × /.test(both) && /;補充劑 × 華法林\(出血類\)$/.test(both), both);
   // 7. C 層
   const kNote = mut((_, f) => { const d = f("pharmDrugs", "drug.warfarin"); d.acupuncture_note_zh = ""; d.acupuncture_note_en = ""; });
-  check("病例頁 C 層:藥卡沒寫針刺注意 → 說沒有寫", /C · [\s\S]*⃠ 藥卡沒有寫針刺注意:華法林。/.test(page(kNote, [ex("drug.warfarin")], note("2026-01-09", [FXZ]))) && !/藥卡沒有寫針刺注意/.test(h1));
+  check("病例頁 C 層:藥卡沒寫針刺注意 → 說沒有寫", /C · [\s\S]*⊘ 藥卡沒有寫針刺注意:華法林。/.test(page(kNote, [ex("drug.warfarin")], note("2026-01-09", [FXZ]))) && !/藥卡沒有寫針刺注意/.test(h1));
   // 8. 舊版 med.*、狀態不明、組成裡沒連卡的一味、只有文字的處方
   const med = recs("medications")[0];
   const gMed = IC.check(K, { exposures: [ex(med.id)], herbLinks: [GAN] });
@@ -380,6 +380,11 @@ const openSoap = grab("openSoapEditor");
 check("app.js:開 SOAP 表單與還原草稿時都重算即時檢查 + 展開有內容的收合區", (openSoap.match(/updateSoapInteractionHits\(\)/g) || []).length >= 2 && (openSoap.match(/revealFilledSoapExtras\(\)/g) || []).length >= 2);
 check("app.js:開病例表單與還原草稿時都展開有內容的收合區", (app.match(/revealFilledFormExtras\(caseForm\)/g) || []).length >= 2);
 check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 display 蓋掉)", /\[data-legacy-if-empty\]\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8")));
+
+// 組合用符號 U+20E0 會疊在下一個字上,把「沒有比對」的「沒」遮住,讀起來意思相反(2026-12-25 手機截圖抓到)。一律用 U+2298。
+const uiFiles = ["app.js", "index.html", ...fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js")).map((f) => "js/" + f)];
+const overlapping = uiFiles.filter((f) => /\u20e0|\\u20e0/i.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
+check(`畫面程式 ${uiFiles.length} 檔:沒有會疊字的 U+20E0`, uiFiles.length > 10 && overlapping.length === 0, overlapping);
 
 console.log(`validate-interaction-check: ${pass} PASS / ${fail} FAIL`);
 process.exit(fail ? 1 : 0);

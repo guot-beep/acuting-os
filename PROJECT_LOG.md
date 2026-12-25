@@ -4,8 +4,9 @@
 - 量測(main 7dcc3e3e):65 張藥卡有 28 張在 B 層一類都比不到;360 張中藥卡有 59 張沒有 `safety_flags`,含桃仁(華法林 × 血府逐瘀湯原本漏掉它,沒有說)。
 - 一起補上:舊版 `med.*` 用藥、狀態不明的用藥、方裡沒連到中藥卡的那一味、只有文字的處方。初診病人記了用藥時,診前單也會列藥卡的針刺注意。
 - 診前匯出:用藥清單沒有西藥、或上次沒有處方可比時,不再寫「已比對」。JSON 新增 `interactionNote`。
+- 「沒有比對」前面的符號原本會疊在下一個字上,遮住「沒」字,看起來像「有比對」。全站改用不疊字的 ⊘,並加一條檢查。
 - 只改顯示與比對範圍的說明;卡片資料、旗標、病例 0 變動。補旗標是醫學判斷,等 SOL。
-- 重現:`node scripts/validate-interaction-check.js`(166 條;在副本裡做 16 種破壞,16 種都變紅)、`node scripts/validate-preshift-export.js`(49 條)。
+- 重現:`node scripts/validate-interaction-check.js`(167 條;在副本裡做 16 種破壞,16 種都變紅)、`node scripts/validate-preshift-export.js`(49 條)。
 
 ## 2026-12-24 — C8 Rev 2:診後摘要、結帳畫面與診前單共用一套安全判讀(Claude;Ting「不等SOL擬自行決定」,修 bug)
 
