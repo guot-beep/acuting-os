@@ -3,7 +3,7 @@
   "package_id": "package12_atomic",
   "branch": "claude/p12-atomic-20261221",
   "batch": "drugs",
-  "scope": "P12 新藥卡 153 張,標的已原子化、欄名已對回正式欄位",
+  "scope": "P12 新藥卡 152 張,標的已原子化、欄名已對回正式欄位",
   "items": [
     {
       "item_id": "package12.batch1_native_25.drug.amiodarone",
@@ -737,10 +737,12 @@
           "無尿症及對氯噻酮或其他磺胺衍生物過敏者。"
         ],
         "warnings_en": [
-          "Severe hypokalemia or hyponatremia (arrhythmias, seizures, confusion), acute angle-closure glaucoma / acute myopia (sulfonamide-derived idiosyncratic reaction), severe cutaneous reactions (SJS/TEN), pancreatitis, acute kidney injury/volume depletion."
+          "Severe cutaneous reactions (SJS/TEN), pancreatitis, acute kidney injury/volume depletion.",
+          "Chlorthalidone may cause significant fluid and electrolyte disturbances, including hypokalemia and hyponatremia. Monitor serum electrolytes and promptly evaluate symptoms of severe imbalance."
         ],
         "warnings_zh": [
-          "重度低血鉀或低血鈉（心律不整、抽搐、意識混亂）、急性隅角閉鎖性青光眼／急性近視（磺胺衍生物特異反應）、重度皮膚不良反應（SJS/TEN）、胰臟炎、急性腎損傷／脫水。"
+          "重度皮膚不良反應（SJS/TEN）、胰臟炎、急性腎損傷／脫水。",
+          "氯噻酮可能引起顯著體液及電解質異常，包括低血鉀與低血鈉。應監測血清電解質，出現嚴重失衡症狀時須立即接受評估。"
         ],
         "adverse_effects_en": [
           "Hypokalemia, hyponatremia, hyperuricemia (may precipitate gout), mild hyperglycemia/dyslipidemia, dizziness/orthostasis, photosensitivity, frequent urination."
@@ -749,12 +751,12 @@
           "低血鉀、低血鈉、高尿酸血症（易誘發痛風）、輕度高血糖／血脂變化、頭暈／姿勢性低血壓、光敏感、頻尿。"
         ],
         "serious_adverse_effects_en": [
-          "Severe hypokalemia or hyponatremia (arrhythmias, seizures, confusion), acute angle-closure glaucoma / acute myopia (sulfonamide-derived idiosyncratic reaction), severe cutaneous reactions (SJS/TEN), pancreatitis, acute kidney injury/volume depletion.",
-          "Not found in the cited label, source needed: arrhythmias, seizures, confusion, acute angle-closure glaucoma, and acute myopia."
+          "Severe cutaneous reactions (SJS/TEN), pancreatitis, acute kidney injury/volume depletion.",
+          "Chlorthalidone may cause significant fluid and electrolyte disturbances, including hypokalemia and hyponatremia. Monitor serum electrolytes and promptly evaluate symptoms of severe imbalance."
         ],
         "serious_adverse_effects_zh": [
-          "重度低血鉀或低血鈉（心律不整、抽搐、意識混亂）、急性隅角閉鎖性青光眼／急性近視（磺胺衍生物特異反應）、重度皮膚不良反應（SJS/TEN）、胰臟炎、急性腎損傷／脫水。",
-          "引用的標籤沒有寫，來源待補：心律不整、抽搐、意識混亂、急性隅角閉鎖性青光眼與急性近視。"
+          "重度皮膚不良反應（SJS/TEN）、胰臟炎、急性腎損傷／脫水。",
+          "氯噻酮可能引起顯著體液及電解質異常，包括低血鉀與低血鈉。應監測血清電解質，出現嚴重失衡症狀時須立即接受評估。"
         ],
         "drug_interactions_en": [
           "Lithium (reduces renal lithium clearance -> severe lithium toxicity!), digoxin (hypokalemia precipitates digoxin toxicity/arrhythmias), NSAIDs (blunt diuretic/antihypertensive effect + AKI risk), corticosteroids (additive hypokalemia), antidiabetic agents (may require dose adjustment)."
@@ -770,8 +772,8 @@
           "glucose_effects",
           "photosensitivity"
         ],
-        "acupuncture_note_en": "Assess hydration, orthostatic dizziness, and muscle cramps/weakness before needling; sudden acute eye pain + halos/blurred vision in first days/weeks = ophthalmic emergency (acute angle-closure glaucoma -> immediate ED referral!).",
-        "acupuncture_note_zh": "針刺前評估水分狀態、頭暈及肌肉抽筋無力（低血鉀／低血鈉警訊）；服藥初期若突發劇烈眼痛、視力模糊或見光暈屬急性隅角閉鎖性青光眼急症，須立即急診轉介！",
+        "acupuncture_note_en": "Assess hydration, orthostatic dizziness, and muscle cramps/weakness before needling; sudden acute eye pain with halos or blurred vision is an ophthalmic emergency -> immediate ED referral!",
+        "acupuncture_note_zh": "針刺前評估水分狀態、頭暈及肌肉抽筋無力（低血鉀／低血鈉警訊）；若突發劇烈眼痛、視力模糊或見光暈，屬眼科急症，須立即急診轉介！",
         "monitoring_requirements_en": [
           "Serum electrolytes (K+, Na+, Mg2+, Ca2+), renal function (SCr/BUN), uric acid, blood glucose/lipids, and blood pressure (within 2–4 weeks after initiation/titration)."
         ],
@@ -1642,10 +1644,10 @@
           "對甲巰咪唑過敏；懷孕第一孕期若適用 PTU 應避免使用甲巰咪唑（FDA 標籤「警告」節）。"
         ],
         "warnings_en": [
-          "Agranulocytosis (0.2–0.5%, life-threatening infection risk — abrupt sore throat/fever requires immediate CBC!), hepatotoxicity/cholestatic hepatitis, ANCA-positive vasculitis, 1st-trimester teratogenicity (aplasia cutis, choanal/esophageal atresia — PTU preferred in 1st trimester per FDA SPL), iatrogenic hypothyroidism."
+          "Agranulocytosis (life-threatening infection risk — abrupt sore throat/fever requires immediate CBC!), hepatotoxicity/cholestatic hepatitis, ANCA-positive vasculitis, 1st-trimester teratogenicity (aplasia cutis, choanal/esophageal atresia — PTU preferred in 1st trimester per FDA SPL), iatrogenic hypothyroidism."
         ],
         "warnings_zh": [
-          "顆粒性白血球缺乏症（約 0.2–0.5%，致命感染風險——突發喉嚨痛或發燒須立即抽血驗白血球！）、肝毒性／膽汁鬱積肝炎、ANCA 陽性血管炎、第一孕期致畸性（皮膚發育不全、食道／後鼻孔閉鎖——依 FDA 標籤第一孕期優先改用 PTU）、醫源性甲減。"
+          "顆粒性白血球缺乏症（致命感染風險——突發喉嚨痛或發燒須立即抽血驗白血球！）、肝毒性／膽汁鬱積肝炎、ANCA 陽性血管炎、第一孕期致畸性（皮膚發育不全、食道／後鼻孔閉鎖——依 FDA 標籤第一孕期優先改用 PTU）、醫源性甲減。"
         ],
         "adverse_effects_en": [
           "Pruritus, skin rash/urticaria, arthralgia, mild GI upset, taste alteration, transient mild leukopenia."
@@ -1654,12 +1656,12 @@
           "皮膚搔癢、皮疹／蕁麻疹、關節痠痛、輕度腸胃不適、味覺改變、暫時性輕度白血球偏低。"
         ],
         "serious_adverse_effects_en": [
-          "Agranulocytosis (0.2–0.5%, life-threatening infection risk — abrupt sore throat/fever requires immediate CBC!), hepatotoxicity/cholestatic hepatitis, ANCA-positive vasculitis, 1st-trimester teratogenicity (aplasia cutis, choanal/esophageal atresia — PTU preferred in 1st trimester per FDA SPL), iatrogenic hypothyroidism.",
-          "Not found in the cited label, source needed: the 0.2–0.5% rate for agranulocytosis."
+          "Agranulocytosis (life-threatening infection risk — abrupt sore throat/fever requires immediate CBC!), hepatotoxicity/cholestatic hepatitis, ANCA-positive vasculitis, 1st-trimester teratogenicity (aplasia cutis, choanal/esophageal atresia — PTU preferred in 1st trimester per FDA SPL), iatrogenic hypothyroidism.",
+          "Methimazole can cause life-threatening agranulocytosis. Fever or sore throat requires immediate medical assessment and a white blood cell count with differential. Discontinue methimazole if agranulocytosis is confirmed."
         ],
         "serious_adverse_effects_zh": [
-          "顆粒性白血球缺乏症（約 0.2–0.5%，致命感染風險——突發喉嚨痛或發燒須立即抽血驗白血球！）、肝毒性／膽汁鬱積肝炎、ANCA 陽性血管炎、第一孕期致畸性（皮膚發育不全、食道／後鼻孔閉鎖——依 FDA 標籤第一孕期優先改用 PTU）、醫源性甲減。",
-          "引用的標籤沒有寫，來源待補：顆粒性白血球缺乏症 0.2–0.5% 這個比例。"
+          "顆粒性白血球缺乏症（致命感染風險——突發喉嚨痛或發燒須立即抽血驗白血球！）、肝毒性／膽汁鬱積肝炎、ANCA 陽性血管炎、第一孕期致畸性（皮膚發育不全、食道／後鼻孔閉鎖——依 FDA 標籤第一孕期優先改用 PTU）、醫源性甲減。",
+          "甲巰咪唑可能引起危及生命的顆粒性白血球缺乏症。出現發燒或喉嚨痛時須立即就醫，接受白血球計數及分類檢查；確診顆粒性白血球缺乏症後須停藥。"
         ],
         "drug_interactions_en": [
           "Warfarin (may potentiate anticoagulation via hypoprothrombinemia and changing thyroid state — monitor INR!); beta-blockers, digoxin, and theophylline (clearance decreases as patient becomes euthyroid -> dose reductions often required!)."
@@ -2365,13 +2367,13 @@
         "warnings_en": [
           "FDA BOXED WARNING: Lithium toxicity occurs CLOSE TO THERAPEUTIC SERUM LEVELS! Other label warnings, not in the box: severe neurotoxicity (coarse tremor, ataxia, slurred speech, confusion, seizures, coma -> permanent cerebellar damage or death), chronic tubulointerstitial nephropathy/CKD, hypothyroidism/hyperparathyroidism, Brugada syndrome/ECG arrhythmias, Ebstein anomaly (1st-trimester fetal cardiac risk), serotonin syndrome.",
           "Avoid in Brugada syndrome or suspected Brugada syndrome (label §5.9). Avoid when CrCl is below 30 mL/min (label §2.5).",
-          "Toxicity risk rises with impaired renal function, volume depletion or dehydration, significant cardiovascular disease, and electrolyte changes, especially sodium and potassium (label §5).",
+          "Toxicity risk rises with impaired renal function, volume depletion or dehydration, significant cardiovascular disease, and electrolyte changes, especially sodium and potassium (label §5). New muscular weakness during treatment may indicate toxicity and requires prompt medical assessment.",
           "Encephalopathic syndrome with antipsychotics (weakness, fever, confusion, extrapyramidal symptoms), sometimes with irreversible brain damage: stop promptly at early signs of neurotoxicity (label §5.5)."
         ],
         "warnings_zh": [
           "FDA 黑框警告：鋰中毒濃度「極度接近治療濃度」！標籤其他警告（不在黑框內）：重度神經毒性（粗大震顫、步態不穩、口齒不清、混亂、抽搐、昏迷——可致永久小腦損傷或死亡）、慢性腎間質病變／CKD、甲狀腺低下／副甲狀腺亢進、Brugada 症候群與心律不整、第一孕期胎兒心臟畸形風險（Ebstein 異常）、血清素症候群。",
           "Brugada 症候群或疑似者應避免使用（標籤 §5.9）；CrCl < 30 mL/min 應避免使用（標籤 §2.5）。",
-          "腎功能不全、體液不足或脫水、顯著心血管疾病及電解質（尤其鈉、鉀）變化會升高鋰中毒風險（標籤 §5）。",
+          "腎功能不全、體液不足或脫水、顯著心血管疾病及電解質（尤其鈉、鉀）變化會升高鋰中毒風險（標籤 §5）。用藥期間新發肌肉無力可能是中毒徵兆，須立即接受醫療評估。",
           "與抗精神病藥併用可能發生腦病變症候群（無力、發燒、意識混亂、錐體外徑症狀），部分造成不可逆腦損傷：出現早期神經毒性徵象須立即停藥（標籤 §5.5）。"
         ],
         "adverse_effects_en": [
@@ -5400,13 +5402,13 @@
         "warnings_en": [
           "FDA BOXED WARNINGS: FATAL ACCIDENTAL DAILY (INSTEAD OF ONCE-WEEKLY) DOSING ERRORS for non-oncologic indications! Embryo-fetal toxicity/death (teratogen!); severe hypersensitivity including anaphylaxis; serious, sometimes fatal reactions of the bone marrow, GI tract, liver, lungs, skin, and kidneys (myelosuppression/pancytopenia, GI perforation/ulceration, hepatotoxicity/cirrhosis/fibrosis, acute/chronic interstitial pneumonitis, SJS/TEN, severe nephrotoxicity). Not in the box: opportunistic infections and secondary lymphoma.",
           "Do not breastfeed during treatment (label §8.2). Heavy alcohol use raises hepatotoxicity risk, and safety in hepatic impairment is unknown (label §5, §8.7).",
-          "Alcoholism or chronic liver disease, preexisting severe blood dyscrasias, and immunodeficiency syndromes: avoid for non-neoplastic diseases unless a specialist has reviewed the risk (not listed as contraindications in the cited label; source needed).",
+          "Methotrexate can cause severe hepatotoxicity, bone marrow suppression and serious infections. Heavy alcohol consumption increases hepatotoxicity risk. Patients with significant liver disease, pre-existing severe blood-count abnormalities or immunodeficiency require specialist assessment before treatment.",
           "Label §5: severe neurotoxicity that can be irreversible or fatal; accumulates in pleural effusion or ascites, which prolongs toxicity; tumor lysis syndrome in rapidly growing tumors; live vaccines are not recommended; can impair fertility."
         ],
         "warnings_zh": [
           "FDA 多重黑框警告：非腫瘤適應症「誤將每週一次當成每日服用」致死事故！胚胎胎兒致死／嚴重致畸；嚴重過敏（含過敏性休克）；骨髓、腸胃道、肝、肺、皮膚、腎的嚴重甚至致死反應（骨髓抑制／全血球低下、腸胃穿孔潰瘍、肝毒性／肝硬化、急性／慢性間質性肺炎、SJS／TEN、重度腎毒性）。以下不在黑框內：伺機感染與次發性淋巴瘤。",
           "治療期間不可哺乳（標籤 §8.2）；大量飲酒會升高肝毒性風險，肝功能不全者之安全性未知（標籤 §5、§8.7）。",
-          "酗酒或慢性肝病、既有重度血球異常、免疫不全症候群者，用於非腫瘤疾病時未經專科評估應避免（引用的標籤未列為禁忌，來源待補）。",
+          "甲氨蝶呤可能造成嚴重肝毒性、骨髓抑制及重度感染。大量飲酒會增加肝毒性風險。顯著肝病、既有嚴重血球異常或免疫功能不全患者，用藥前須經專科評估。",
           "標籤 §5：嚴重神經毒性，可能不可逆或致命；會積存於胸水或腹水而延長毒性；快速生長的腫瘤可能發生腫瘤溶解症候群；不建議接種活疫苗；可能影響生育力。"
         ],
         "adverse_effects_en": [
@@ -6159,8 +6161,8 @@
           ],
           "contraindications_en": [
             "dailymed:c950760f-0e32-483f-96f2-eecaf057c0ec#CONTRAINDICATIONS",
-            "dailymed:0b0be196-0c62-461c-94f4-9a35339b4501#CONTRAINDICATIONS",
-            "dailymed:7b57509a-3d5d-41d4-8fed-1471e26372a3#CONTRAINDICATIONS"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b0be196-0c62-461c-94f4-9a35339b4501 (second label; CONTRAINDICATIONS)",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b57509a-3d5d-41d4-8fed-1471e26372a3 (second label; CONTRAINDICATIONS)"
           ],
           "warnings_en": [
             "dailymed:c950760f-0e32-483f-96f2-eecaf057c0ec#WARNINGS"
@@ -6199,8 +6201,8 @@
           ],
           "contraindications_zh": [
             "dailymed:c950760f-0e32-483f-96f2-eecaf057c0ec",
-            "dailymed:0b0be196-0c62-461c-94f4-9a35339b4501",
-            "dailymed:7b57509a-3d5d-41d4-8fed-1471e26372a3"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b0be196-0c62-461c-94f4-9a35339b4501 (second label)",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b57509a-3d5d-41d4-8fed-1471e26372a3 (second label)"
           ],
           "warnings_zh": [
             "dailymed:c950760f-0e32-483f-96f2-eecaf057c0ec"
@@ -6559,18 +6561,20 @@
         ],
         "has_boxed_warning": false,
         "contraindications_en": [
-          "Known hypersensitivity to nifedipine."
+          "Known hypersensitivity to nifedipine.",
+          "Nifedipine extended-release tablets are contraindicated in cardiogenic shock according to this product's prescribing information. (From a second cited label; the main label for this card does not list it.)"
         ],
         "contraindications_zh": [
-          "已知對硝苯地平過敏。"
+          "已知對硝苯地平過敏。",
+          "依此產品仿單，心因性休克患者禁用硝苯地平緩釋錠。（出自另一份引用標籤；本卡的主標籤沒有列。）"
         ],
         "warnings_en": [
-          "Excessive hypotension and reflex tachycardia triggering myocardial ischemia/MI (ESPECIALLY with immediate-release nifedipine — immediate-release capsules are CONTRAINDICATED for hypertensive urgencies/routine HTN!), rare GI obstruction/bezoar from non-deformable XL tablet shells in severe GI strictures.",
-          "Cardiogenic shock: avoid (not in the cited extended-release label; source needed). Immediate-release nifedipine is not for hypertension or acute MI (not in the cited label; source needed)."
+          "Excessive hypotension and reflex tachycardia triggering myocardial ischemia/MI (ESPECIALLY with immediate-release nifedipine — immediate-release capsules are not approved for routine hypertension and should not be used for rapid blood pressure reduction!), rare GI obstruction/bezoar from non-deformable XL tablet shells in severe GI strictures.",
+          "Immediate-release nifedipine capsules are not approved for routine hypertension treatment and should not be used for rapid blood pressure reduction. Avoid their use in acute coronary syndrome and during the first one to two weeks following myocardial infarction."
         ],
         "warnings_zh": [
-          "過度低血壓與反射性心搏過速誘發心肌缺血／心肌梗塞（速放膠囊嚴禁用於高血壓急症或常規降壓！）；嚴重腸胃道狹窄者服不可變形緩釋骨架錠罕見腸阻塞。",
-          "心因性休克應避免使用（引用的緩釋劑型標籤沒有寫，來源待補）。速放劑型不用於高血壓或急性心肌梗塞（引用的標籤沒有寫，來源待補）。"
+          "過度低血壓與反射性心搏過速誘發心肌缺血／心肌梗塞（速放膠囊未獲核准用於常規高血壓治療，也不應用於快速降壓！）；嚴重腸胃道狹窄者服不可變形緩釋骨架錠罕見腸阻塞。",
+          "硝苯地平速放膠囊未獲核准用於常規高血壓治療，不應用於快速降壓；急性冠心症及心肌梗塞後最初一至兩週應避免使用。"
         ],
         "adverse_effects_en": [
           "Dose-dependent peripheral/ankle edema (arteriolar vasodilation — NOT fluid overload!), flushing, headache, dizziness, reflex tachycardia, gingival hyperplasia."
@@ -6579,10 +6583,10 @@
           "劑量相關性下肢／腳踝水腫（小動脈擴張所致，非體液過負荷！）、臉潮紅、頭痛、頭暈、反射性心跳加速、牙齦增生。"
         ],
         "serious_adverse_effects_en": [
-          "Excessive hypotension and reflex tachycardia triggering myocardial ischemia/MI (ESPECIALLY with immediate-release nifedipine — immediate-release capsules are CONTRAINDICATED for hypertensive urgencies/routine HTN!), rare GI obstruction/bezoar from non-deformable XL tablet shells in severe GI strictures."
+          "Excessive hypotension and reflex tachycardia triggering myocardial ischemia/MI (ESPECIALLY with immediate-release nifedipine — immediate-release capsules are not approved for routine hypertension and should not be used for rapid blood pressure reduction!), rare GI obstruction/bezoar from non-deformable XL tablet shells in severe GI strictures."
         ],
         "serious_adverse_effects_zh": [
-          "過度低血壓與反射性心搏過速誘發心肌缺血／心肌梗塞（速放膠囊嚴禁用於高血壓急症或常規降壓！）；嚴重腸胃道狹窄者服不可變形緩釋骨架錠罕見腸阻塞。"
+          "過度低血壓與反射性心搏過速誘發心肌缺血／心肌梗塞（速放膠囊未獲核准用於常規高血壓治療，也不應用於快速降壓！）；嚴重腸胃道狹窄者服不可變形緩釋骨架錠罕見腸阻塞。"
         ],
         "drug_interactions_en": [
           "Major CYP3A4 substrate: strong CYP3A4 inhibitors (clarithromycin, itraconazole, ritonavir, grapefruit juice!) markedly elevate nifedipine levels -> severe hypotension/edema; strong CYP3A4 inducers (rifampin, phenytoin, carbamazepine, St. John's wort) abolish efficacy!"
@@ -6631,10 +6635,12 @@
             "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#INDICATIONS_AND_USAGE"
           ],
           "contraindications_en": [
-            "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#CONTRAINDICATIONS"
+            "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#CONTRAINDICATIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb6d8f32-198e-4ccf-bf25-069c03d624fd (nifedipine extended-release label; second label — supports only the cardiogenic shock line)"
           ],
           "warnings_en": [
-            "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#WARNINGS"
+            "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#WARNINGS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51cdb22b-035f-47d7-8048-38006e2589f2 (immediate-release nifedipine capsule label; second label — supports only the immediate-release lines)"
           ],
           "adverse_effects_en": [
             "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#ADVERSE_REACTIONS"
@@ -6642,7 +6648,8 @@
           "serious_adverse_effects_en": [
             "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#WARNINGS",
             "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#PRECAUTIONS",
-            "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#ADVERSE_REACTIONS"
+            "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#ADVERSE_REACTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51cdb22b-035f-47d7-8048-38006e2589f2 (immediate-release nifedipine capsule label; second label — supports only the immediate-release lines)"
           ],
           "drug_interactions_en": [
             "dailymed:86c1bdae-c749-4ec3-90f6-7ebe8e76c461#DRUG_INTERACTIONS"
@@ -6717,6 +6724,18 @@
           "id": "Nifedipine",
           "url": "https://medlineplus.gov/druginfo/meds/a684028.html",
           "locator": "MedlinePlus Drug Information: Nifedipine"
+        },
+        {
+          "type": "dailymed",
+          "id": "fb6d8f32-198e-4ccf-bf25-069c03d624fd",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb6d8f32-198e-4ccf-bf25-069c03d624fd",
+          "locator": "nifedipine extended-release label; second label — supports only the cardiogenic shock line"
+        },
+        {
+          "type": "dailymed",
+          "id": "51cdb22b-035f-47d7-8048-38006e2589f2",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51cdb22b-035f-47d7-8048-38006e2589f2",
+          "locator": "immediate-release nifedipine capsule label; second label — supports only the immediate-release lines"
         }
       ],
       "provenance": {
@@ -7719,10 +7738,12 @@
         "mechanism_en": "Thioamide antithyroid agent that inhibits thyroid peroxidase (blocking iodide organification and T3/T4 synthesis) AND inhibits peripheral 5'-deiodinase conversion of T4 to active T3 (making it specifically valuable in thyroid storm).",
         "mechanism_zh": "硫醯胺類抗甲狀腺藥，除抑制甲狀腺過氧化酶阻斷 T3／T4 合成外，亦抑制周邊 5'-去碘酶將 T4 轉化為活性 T3（故特用於甲狀腺風暴）。",
         "indications_en": [
-          "Hyperthyroidism (Graves disease / toxic multinodular goiter) ONLY in patients intolerant of methimazole when surgery/RAI is inappropriate, specifically during the FIRST TRIMESTER of pregnancy (lower embryopathy risk than methimazole; switch back to methimazole in 2nd trimester!), and in acute thyroid storm."
+          "Hyperthyroidism (Graves disease / toxic multinodular goiter) ONLY in patients intolerant of methimazole when surgery/RAI is inappropriate, specifically during the FIRST TRIMESTER of pregnancy (lower embryopathy risk than methimazole; switch back to methimazole in 2nd trimester!).",
+          "Guideline-supported off-label use: propylthiouracil may be used as part of multimodal emergency treatment for thyroid storm because it inhibits thyroid hormone synthesis and peripheral T4-to-T3 conversion. Thyroid storm requires urgent hospital-based management."
         ],
         "indications_zh": [
-          "甲狀腺機能亢進之二線限定使用：無法耐受 methimazole 且不適宜手術／放射碘者、懷孕「第一孕期」（較 methimazole 致畸風險低，第二孕期常換回 methimazole！），以及急性甲狀腺風暴。"
+          "甲狀腺機能亢進之二線限定使用：無法耐受 methimazole 且不適宜手術／放射碘者、懷孕「第一孕期」（較 methimazole 致畸風險低，第二孕期常換回 methimazole！）。",
+          "指引支持的仿單外用途：丙基硫氧嘧啶可作為甲狀腺風暴多模式急救治療的一部分，因其能抑制甲狀腺激素合成及周邊 T4 向 T3 的轉換。甲狀腺風暴須立即接受醫院急救處置。"
         ],
         "has_boxed_warning": true,
         "boxed_warning_en": [
@@ -7799,7 +7820,8 @@
             "dailymed:b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0#CLINICAL_PHARMACOLOGY"
           ],
           "indications_en": [
-            "dailymed:b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0#INDICATIONS_AND_USAGE"
+            "dailymed:b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0#INDICATIONS_AND_USAGE",
+            "2016 ATA hyperthyroidism guideline https://journals.sagepub.com/doi/pdf/10.1089/thy.2016.0229#page=20 (thyroid storm; off-label use)"
           ],
           "contraindications_en": [
             "dailymed:b0c23a2c-b250-4c0d-9b2a-c1483faa2ca0#CONTRAINDICATIONS"
@@ -7894,6 +7916,12 @@
           "id": "Propylthiouracil",
           "url": "https://medlineplus.gov/druginfo/meds/a682465.html",
           "locator": "MedlinePlus Drug Information: Propylthiouracil"
+        },
+        {
+          "type": "url",
+          "id": "2016 ATA hyperthyroidism guideline",
+          "url": "https://journals.sagepub.com/doi/pdf/10.1089/thy.2016.0229#page=20",
+          "locator": "thyroid storm; off-label use"
         }
       ],
       "provenance": {
@@ -10793,11 +10821,11 @@
         ],
         "serious_adverse_effects_en": [
           "SEVERE TERATOGENICITY / MALE FETAL GENITAL ABNORMALITIES (hypospadias / feminization of external genitalia -> CONTRAINDICATED in pregnancy AND pregnant/potentially pregnant women MUST NOT HANDLE CRUSHED OR BROKEN TABLETS due to transdermal absorption!); lowers serum PSA by ~50% after 6 months (clinicians MUST DOUBLE measured PSA when screening for prostate cancer so cancer is NOT missed!); potential slight increase in high-grade prostate cancer detection signal; rare male breast cancer (report breast lumps/nipple discharge!), depression/suicidal ideation reports, and persistent post-discontinuation sexual side effects.",
-          "Not found in the cited label, source needed: suicidal ideation (the label lists depression)."
+          "Depression and suicidal ideation have been reported during postmarketing use of finasteride. Their frequency and causal relationship cannot be reliably established from spontaneous reports. Suicidal thoughts require immediate professional assessment."
         ],
         "serious_adverse_effects_zh": [
           "重度「致畸胎（男胎外生殖器發育異常／尿道下裂）」——孕婦禁用，且「懷孕或可能懷孕之女性絕對不可徒手觸碰壓碎或破損藥錠」（具經皮吸收風險！）；服藥 6 個月後血清 PSA 約「減半」（醫師篩檢攝護腺癌時必須將測得 PSA 乘以 2 以防漏診！）；罕見男性乳癌（乳房硬塊／乳頭分泌物速就醫！）、憂鬱與自殺意念通報。",
-          "引用的標籤沒有寫，來源待補：自殺意念（標籤列的是憂鬱）。"
+          "非那雄胺上市後曾通報憂鬱及自殺意念。自發通報無法可靠確定其發生率或因果關係。出現自殺意念時須立即接受專業評估。"
         ],
         "drug_interactions_en": [
           "Minimal clinically significant CYP drug-drug interactions (metabolized via CYP3A4 without significant CYP inhibition/induction)."
@@ -10847,14 +10875,16 @@
             "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#CONTRAINDICATIONS"
           ],
           "warnings_en": [
-            "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#WARNINGS_AND_PRECAUTIONS"
+            "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#WARNINGS_AND_PRECAUTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61e6cbb8-ddd2-4e07-b182-6348f216858b (second finasteride label §6.2; supports only the suicidal ideation line)"
           ],
           "adverse_effects_en": [
             "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#ADVERSE_REACTIONS"
           ],
           "serious_adverse_effects_en": [
             "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#WARNINGS_AND_PRECAUTIONS",
-            "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#ADVERSE_REACTIONS"
+            "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#ADVERSE_REACTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61e6cbb8-ddd2-4e07-b182-6348f216858b (second finasteride label §6.2; supports only the suicidal ideation line)"
           ],
           "drug_interactions_en": [
             "dailymed:bafe8674-b7ee-47b2-94c1-842164ca6fa1#DRUG_INTERACTIONS"
@@ -10930,6 +10960,12 @@
           "id": "Finasteride",
           "url": "https://medlineplus.gov/druginfo/meds/a698016.html",
           "locator": "MedlinePlus Drug Information: Finasteride"
+        },
+        {
+          "type": "dailymed",
+          "id": "61e6cbb8-ddd2-4e07-b182-6348f216858b",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61e6cbb8-ddd2-4e07-b182-6348f216858b",
+          "locator": "second finasteride label §6.2; supports only the suicidal ideation line"
         }
       ],
       "provenance": {
@@ -11027,17 +11063,19 @@
         ],
         "serious_adverse_effects_en": [
           "FDA BOXED WARNING: CHRONIC IMMUNOSUPPRESSION INCREASES MALIGNANCY RISK (skin cancer, lymphoma — including fatal hepatosplenic T-cell lymphoma in young IBD patients with anti-TNF!). Also causes SEVERE LIFE-THREATENING MYELOSUPPRESSION / PANCYTOPENIA (especially in TPMT or NUDT15 genetic deficiency — NUDT15 variant is highly prevalent in East Asian populations!! Test TPMT + NUDT15 BEFORE starting!), serious/opportunistic infections, acute pancreatitis (~3–5% in IBD — idiosyncratic!), hepatotoxicity / nodular regenerative hyperplasia, and severe hypersensitivity shock.",
-          "Not found in the cited label, source needed: nodular regenerative hyperplasia (the label describes hepatic veno-occlusive disease)."
+          "Long-term azathioprine therapy has been associated with nodular regenerative hyperplasia of the liver and portal hypertension. Rare, potentially life-threatening hepatic veno-occlusive disease has also been reported. Monitor liver function and investigate suspected hepatic vascular injury."
         ],
         "serious_adverse_effects_zh": [
           "FDA 黑框警告：長期免疫抑制顯著增加「惡性腫瘤風險」（皮膚癌、淋巴瘤——含年輕 IBD 併抗 TNF 之致命肝脾 T 細胞淋巴瘤！）。另可致危及生命之「重度骨髓抑制／全血球低下」（TPMT 或 NUDT15 基因變異者風險劇增——「NUDT15 變異於東亞華人族群盛行率高」，啟動前必檢！）、重度伺機感染、急性胰臟炎與肝毒性。",
-          "引用的標籤沒有寫，來源待補：結節性再生性增生（標籤寫的是肝靜脈阻塞疾病）。"
+          "長期使用硫唑嘌呤與肝臟結節性再生性增生及門脈高壓有關，另曾通報罕見但可能危及生命的肝靜脈阻塞性疾病。須監測肝功能，並針對疑似肝臟血管損傷進行評估。"
         ],
         "drug_interactions_en": [
-          "CRITICAL FATAL INTERACTION WITH XANTHINE OXIDASE INHIBITORS: ALLOPURINOL or FEBUXOSTAT! Blocks 6-MP inactivation -> SEVERE FATAL PANCYTOPENIA (avoid febuxostat completely; if allopurinol unavoidable, reduce azathioprine dose by 67–75% with weekly CBCs!). Also: ACE inhibitors & TMP-SMX (Bactrim) heighten leukopenia/anemia; ribavirin (severe pancytopenia — avoid!); avoid live vaccines (not in the cited label; source needed); warfarin (azathioprine may DECREASE warfarin INR -> monitor!)."
+          "CRITICAL FATAL INTERACTION WITH XANTHINE OXIDASE INHIBITORS: ALLOPURINOL or FEBUXOSTAT! Blocks 6-MP inactivation -> SEVERE FATAL PANCYTOPENIA (avoid febuxostat completely; if allopurinol unavoidable, reduce azathioprine dose by 67–75% with weekly CBCs!). Also: ACE inhibitors & TMP-SMX (Bactrim) heighten leukopenia/anemia; ribavirin (severe pancytopenia — avoid!); warfarin (azathioprine may DECREASE warfarin INR -> monitor!).",
+          "Live attenuated vaccines should generally be deferred during immunosuppressive azathioprine therapy. Vaccination timing and possible exceptions require evaluation of the degree of immunosuppression by the treating clinician."
         ],
         "drug_interactions_zh": [
-          "與黃嘌呤氧化酶抑制劑「ALLOPURINOL 或 FEBUXOSTAT」具「致命交互作用」（阻斷 6-MP 代謝致致命全血球低下——嚴禁併 febuxostat，若必併 allopurinol 須減量 67–75% 並每週驗血！）；併用 ACEi 或 TMP-SMX 增白血球低下；避免活性疫苗（引用的標籤沒有寫，來源待補）；可能降低 warfarin INR 須監測！"
+          "與黃嘌呤氧化酶抑制劑「ALLOPURINOL 或 FEBUXOSTAT」具「致命交互作用」（阻斷 6-MP 代謝致致命全血球低下——嚴禁併 febuxostat，若必併 allopurinol 須減量 67–75% 並每週驗血！）；併用 ACEi 或 TMP-SMX 增白血球低下；可能降低 warfarin INR 須監測！",
+          "硫唑嘌呤免疫抑制治療期間，原則上應延後接種活性減毒疫苗。接種時機及可能例外須由治療醫師依免疫抑制程度評估。"
         ],
         "herb_drug_interaction_note_en": "AVOID hepatotoxic herbs (He Shou Wu, Huang Yao Zi, Lei Gong Teng — additive hepatic & myelosuppressive toxicity!); AVOID unsupervised immunostimulatory herbs (e.g., high-dose Huang Qi/echinacea in organ transplant recipients — theoretical graft rejection concern!); avoid photosensitizing herbs (skin cancer risk!).",
         "herb_drug_interaction_note_zh": "嚴禁併用肝毒性與骨髓抑制藥材（何首烏、黃藥子、雷公藤）；器官移植受者避免未經移植團隊核准之免疫刺激中草藥（理論排斥風險）；避免光敏性藥材（皮膚癌風險！）。",
@@ -11085,7 +11123,8 @@
             "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#CONTRAINDICATIONS"
           ],
           "warnings_en": [
-            "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#WARNINGS"
+            "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#WARNINGS",
+            "NIH LiverTox https://www.ncbi.nlm.nih.gov/sites/books/NBK548332/?report=printable (nodular regenerative hyperplasia)"
           ],
           "adverse_effects_en": [
             "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#ADVERSE_REACTIONS"
@@ -11094,10 +11133,13 @@
             "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#BOXED_WARNING",
             "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#WARNINGS",
             "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#PRECAUTIONS",
-            "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#ADVERSE_REACTIONS"
+            "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#ADVERSE_REACTIONS",
+            "NIH LiverTox https://www.ncbi.nlm.nih.gov/sites/books/NBK548332/?report=printable (nodular regenerative hyperplasia)"
           ],
           "drug_interactions_en": [
-            "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#DRUG_INTERACTIONS"
+            "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#DRUG_INTERACTIONS",
+            "CDC Yellow Book, immunocompromised travelers https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/immunocompromised-travelers.html (live vaccines)",
+            "2022 ACR vaccination guideline https://pmc.ncbi.nlm.nih.gov/articles/PMC10291822/ (live attenuated vaccines)"
           ],
           "monitoring_requirements_en": [
             "dailymed:ceab8e8b-d022-4d0c-a552-cc5782446248#PRECAUTIONS"
@@ -11175,6 +11217,24 @@
           "id": "Azathioprine",
           "url": "https://medlineplus.gov/druginfo/meds/a682167.html",
           "locator": "MedlinePlus Drug Information: Azathioprine"
+        },
+        {
+          "type": "url",
+          "id": "CDC Yellow Book, immunocompromised travelers",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/immunocompromised-travelers.html",
+          "locator": "live vaccines"
+        },
+        {
+          "type": "url",
+          "id": "2022 ACR vaccination guideline",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10291822/",
+          "locator": "live attenuated vaccines"
+        },
+        {
+          "type": "url",
+          "id": "NIH LiverTox",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK548332/?report=printable",
+          "locator": "nodular regenerative hyperplasia"
         }
       ],
       "provenance": {
@@ -11260,11 +11320,13 @@
         ],
         "warnings_en": [
           "FDA BOXED WARNINGS: (1) SERIOUS AND FATAL INFECTIONS — reactivation of LATENT TUBERCULOSIS (mandatory TB test before starting!), invasive fungal infections (histoplasmosis, coccidioidomycosis, blastomycosis), bacterial sepsis, opportunistic infections; (2) MALIGNANCY — lymphoma (including fatal hepatosplenic T-cell lymphoma especially in young males with IBD on concurrent azathioprine/6-MP) and non-melanoma skin cancer! Also HEPATITIS B REACTIVATION (screen HBV before starting!), new or worsening CNS demyelinating disease (MS/optic neuritis!), new/worsening HEART FAILURE, drug-induced lupus, pancytopenia, and anaphylaxis.",
-          "Do not start during an active infection, including localized infection (label §5.1); test for latent TB and treat it before starting (boxed). Combination with abatacept or anakinra is not recommended (label §5.7, §5.11, §7.2). Use caution in heart failure: worsening and new-onset cases reported (label §5.8)."
+          "Do not start during an active infection, including localized infection (label §5.1); test for latent TB and treat it before starting (boxed). Combination with abatacept or anakinra is not recommended (label §5.7, §5.11, §7.2).",
+          "Adalimumab may cause new or worsening heart failure. Use cautiously and monitor patients with existing heart failure. For rheumatoid arthritis patients with NYHA class III or IV heart failure and inadequate response to conventional DMARDs, ACR conditionally recommends a non-TNF inhibitor biologic or targeted synthetic DMARD over a TNF inhibitor."
         ],
         "warnings_zh": [
           "FDA 黑框警告：(1) 重度與致命感染——潛伏「肺結核復發」（啟用前必篩 TB！）、侵襲性黴菌（組織漿菌等）、細菌敗血症與伺機感染；(2) 惡性腫瘤——淋巴瘤（年輕男性 IBD 併 azathioprine 具致命肝脾 T 細胞淋巴瘤風險！）與皮膚癌！另可致「B 型肝炎復發」（啟用前必篩 HBV！）、中樞去髓鞘病變（多發性硬化症／視神經炎）、惡化心衰竭、藥源性狼瘡與血球低下。",
-          "活動性感染（含局部感染）期間不可起始（標籤 §5.1）；起始前須篩檢潛伏結核並先治療（黑框）。不建議與 abatacept 或 anakinra 併用（標籤 §5.7、§5.11、§7.2）。心衰竭者須謹慎：曾通報惡化與新發案例（標籤 §5.8）。"
+          "活動性感染（含局部感染）期間不可起始（標籤 §5.1）；起始前須篩檢潛伏結核並先治療（黑框）。不建議與 abatacept 或 anakinra 併用（標籤 §5.7、§5.11、§7.2）。",
+          "阿達木單抗可能引起新發或惡化的心衰竭。既有心衰竭患者須謹慎使用並密切監測。對傳統 DMARDs 治療反應不足且合併 NYHA III–IV 級心衰竭的類風濕性關節炎患者，ACR 條件式建議優先選擇非 TNF 抑制劑生物製劑或標靶合成 DMARD。"
         ],
         "adverse_effects_en": [
           "Injection-site reactions (redness, itching, swelling), upper respiratory tract infections, sinusitis, headache, mild rash."
@@ -11328,7 +11390,8 @@
             "dailymed:4977567e-3525-44ac-9ff5-f1e74b053950#CONTRAINDICATIONS"
           ],
           "warnings_en": [
-            "dailymed:4977567e-3525-44ac-9ff5-f1e74b053950#WARNINGS_AND_PRECAUTIONS"
+            "dailymed:4977567e-3525-44ac-9ff5-f1e74b053950#WARNINGS_AND_PRECAUTIONS",
+            "2021 ACR rheumatoid arthritis guideline https://pmc.ncbi.nlm.nih.gov/articles/PMC9273041/ (NYHA class III–IV heart failure)"
           ],
           "adverse_effects_en": [
             "dailymed:4977567e-3525-44ac-9ff5-f1e74b053950#ADVERSE_REACTIONS"
@@ -11419,6 +11482,12 @@
           "id": "Adalimumab Injection",
           "url": "https://medlineplus.gov/druginfo/meds/a603010.html",
           "locator": "MedlinePlus Drug Information: Adalimumab Injection"
+        },
+        {
+          "type": "url",
+          "id": "2021 ACR rheumatoid arthritis guideline",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9273041/",
+          "locator": "NYHA class III–IV heart failure"
         }
       ],
       "provenance": {
@@ -12036,30 +12105,34 @@
           "FDA 黑框警告（危及生命之致心律不整）：索他洛爾可引發與 QT 間期延長相關、危及生命的心室頻脈。起始或重新用藥必須在能提供心臟急救與連續心電圖監測的醫療院所進行。QT 間期達 500 毫秒以上時，須減量、拉長給藥間隔或停藥。給藥前須計算肌酸酐清除率以決定給藥間隔。"
         ],
         "contraindications_en": [
-          "Sinus bradycardia, sick sinus syndrome, or second- or third-degree AV block, unless a functioning pacemaker is present.",
+          "Sinus bradycardia, sick sinus syndrome and second- or third-degree AV block are contraindications unless a functioning pacemaker is present. The AF-specific label specifies a waking sinus rate below 50 beats/min.",
           "Congenital or acquired long QT syndrome. For treatment of AFIB/AFL, also a baseline QT interval above 450 msec.",
           "Cardiogenic shock or decompensated heart failure; serum potassium below 4 mEq/L.",
-          "Bronchial asthma or related bronchospastic conditions; hypersensitivity to sotalol."
+          "Bronchial asthma or related bronchospastic conditions; hypersensitivity to sotalol.",
+          "For maintenance of sinus rhythm in atrial fibrillation or atrial flutter, the AF-specific sotalol labeling and 2023 AF guideline contraindicate use when creatinine clearance is below 40 mL/min."
         ],
         "contraindications_zh": [
-          "竇性心搏過緩、病竇症候群，或二度／三度房室傳導阻滯（裝有功能正常之心律調節器者除外）。",
+          "竇性心搏過緩、病竇症候群及二度或三度房室傳導阻滯為禁忌，裝有功能正常的心律調節器者除外。AF 專用標籤明定清醒時竇性心率低於每分鐘 50 次。",
           "先天性或後天性長 QT 症候群；用於心房顫動／撲動時，基準 QT 間期 > 450 毫秒亦禁用。",
           "心因性休克或失代償性心衰竭；血清鉀 < 4 mEq/L。",
-          "支氣管氣喘或相關支氣管痙攣疾病；對索他洛爾過敏。"
+          "支氣管氣喘或相關支氣管痙攣疾病；對索他洛爾過敏。",
+          "用於維持心房顫動或心房撲動患者的竇性心律時，依 AF 專用索他洛爾標籤及 2023 年心房顫動指引，肌酸酐清除率低於 40 mL/min 者禁用。"
         ],
         "warnings_en": [
           "QT prolongation and torsades de pointes (risk rises sharply with hypokalemia, hypomagnesemia, bradycardia, renal impairment, and high doses).",
           "Bradycardia, heart block, worsening heart failure, bronchospasm, and masking of acute hypoglycemia symptoms (tachycardia) in diabetes.",
           "Abrupt discontinuation can precipitate rebound angina, arrhythmia, or myocardial infarction.",
           "Hospitalize for at least 3 days or until steady state when starting or restarting (label §2). Lengthen the dosing interval at CrCl 59 mL/min or below, and individualize below 10 mL/min (label §2.5).",
-          "Patients with a history of anaphylaxis may react more severely to allergens and may not respond to usual epinephrine doses (label §5.9)."
+          "Patients with a history of anaphylaxis may react more severely to allergens and may not respond to usual epinephrine doses (label §5.9).",
+          "Do not substitute standard sotalol tablets for products specifically labeled sotalol AF without verifying the applicable prescribing information, indication and dosing requirements."
         ],
         "warnings_zh": [
           "QT 延長與尖端扭轉型心室頻脈（低血鉀、低血鎂、心搏過緩、腎功能不全及高劑量顯著升風險）。",
           "心搏過緩、傳導阻滯、心衰惡化、支氣管痙攣，並可能遮蔽糖尿病急性低血糖之心悸徵兆。",
           "驟然停藥可能誘發反彈性心絞痛、心律不整或心肌梗塞。",
           "起始或重新用藥須住院至少 3 天或至血中濃度穩定（標籤 §2）；CrCl 59 mL/min 以下須拉長給藥間隔，< 10 mL/min 須個別調整（標籤 §2.5）。",
-          "有過敏性休克病史者，對過敏原的反應可能更嚴重，且一般劑量的 epinephrine 可能無效（標籤 §5.9）。"
+          "有過敏性休克病史者，對過敏原的反應可能更嚴重，且一般劑量的 epinephrine 可能無效（標籤 §5.9）。",
+          "未核對適用標籤、適應症及給藥規範前，不得以一般索他洛爾錠任意替換 AF 專用產品。"
         ],
         "adverse_effects_en": [
           "Fatigue, bradycardia, dyspnea, dizziness/lightheadedness, proarrhythmia, asthenia, chest pain."
@@ -12124,10 +12197,13 @@
             "dailymed:4f5902e1-9f9f-4c6b-817d-2efbb5e28061#INDICATIONS_AND_USAGE"
           ],
           "contraindications_en": [
-            "dailymed:4f5902e1-9f9f-4c6b-817d-2efbb5e28061#CONTRAINDICATIONS"
+            "dailymed:4f5902e1-9f9f-4c6b-817d-2efbb5e28061#CONTRAINDICATIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2577dd8d-ab1b-4a55-990a-18c69395edfe (sotalol AF label; second label — supports only the lines that name the AF-specific label)",
+            "2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/ (CrCl below 40 mL/min)"
           ],
           "warnings_en": [
-            "dailymed:4f5902e1-9f9f-4c6b-817d-2efbb5e28061#WARNINGS_AND_PRECAUTIONS"
+            "dailymed:4f5902e1-9f9f-4c6b-817d-2efbb5e28061#WARNINGS_AND_PRECAUTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2577dd8d-ab1b-4a55-990a-18c69395edfe (sotalol AF label; second label — supports only the lines that name the AF-specific label)"
           ],
           "adverse_effects_en": [
             "dailymed:4f5902e1-9f9f-4c6b-817d-2efbb5e28061#ADVERSE_REACTIONS"
@@ -12224,6 +12300,18 @@
           "id": "Sotalol",
           "url": "https://medlineplus.gov/druginfo/meds/a693010.html",
           "locator": "MedlinePlus Drug Information: Sotalol"
+        },
+        {
+          "type": "dailymed",
+          "id": "2577dd8d-ab1b-4a55-990a-18c69395edfe",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2577dd8d-ab1b-4a55-990a-18c69395edfe",
+          "locator": "sotalol AF label; second label — supports only the lines that name the AF-specific label"
+        },
+        {
+          "type": "url",
+          "id": "2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/",
+          "locator": "CrCl below 40 mL/min"
         }
       ],
       "provenance": {
@@ -12496,10 +12584,10 @@
             "dailymed:ee9595d5-08a1-4529-9215-ddc3c7f929c4"
           ],
           "boxed_warning_en": [
-            "dailymed:74c1eb2a-a37f-4f33-86bf-51e0d1d0c2bc#BOXED_WARNING"
+            "official-label:https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74c1eb2a-a37f-4f33-86bf-51e0d1d0c2bc (second label; BOXED_WARNING)"
           ],
           "boxed_warning_zh": [
-            "dailymed:74c1eb2a-a37f-4f33-86bf-51e0d1d0c2bc"
+            "official-label:https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74c1eb2a-a37f-4f33-86bf-51e0d1d0c2bc (second label)"
           ]
         },
         "verification_status": "machine_metadata_verified",
@@ -14428,11 +14516,13 @@
         ],
         "warnings_en": [
           "REBOUND MULTIPLE VERTEBRAL FRACTURES AFTER DISCONTINUATION OR DELAYED DOSE: Unlike bisphosphonates, stopping or delaying Prolia causes rapid rebound bone turnover and risk of multiple vertebral compression fractures -> NEVER miss/stop without prescriber transition to an alternative antiresorptive.",
-          "Severe hypocalcemia (especially advanced CKD), osteonecrosis of the jaw (ONJ), atypical femoral fractures, serious infections (cellulitis, endocarditis, abdominal/urinary/ear infections), and dermatologic reactions."
+          "Severe hypocalcemia (especially advanced CKD), osteonecrosis of the jaw (ONJ), atypical femoral fractures, serious infections (cellulitis, endocarditis, abdominal/urinary/ear infections), and dermatologic reactions.",
+          "Severe hypocalcemia may manifest as seizures, irregular heart rhythm, confusion or muscle spasms and requires urgent medical evaluation."
         ],
         "warnings_zh": [
           "停藥或延遲施打後之「反彈性多發性脊椎壓迫性骨折」：與雙磷酸鹽不同，中斷或延誤施打 Prolia 會引發骨轉換急劇反彈，切勿擅自停打或漏打，停用前必須由醫師銜接其他抗骨吸收藥物。",
-          "嚴重低血鈣（晚期腎病風險極高）、顎骨壞死（ONJ）、非典型股骨骨折、嚴重感染（蜂窩性組織炎等）與嚴重皮膚反應。"
+          "嚴重低血鈣（晚期腎病風險極高）、顎骨壞死（ONJ）、非典型股骨骨折、嚴重感染（蜂窩性組織炎等）與嚴重皮膚反應。",
+          "重度低血鈣可能表現為痙攣發作、心律不整、意識混亂或肌肉痙攣，須緊急就醫。"
         ],
         "adverse_effects_en": [
           "Back pain, pain in extremity, musculoskeletal pain, hypercholesterolemia, cystitis, arthralgia."
@@ -14498,7 +14588,8 @@
             "dailymed:49e5afe9-a0c7-40c4-af9f-f287a80c5c88#CONTRAINDICATIONS"
           ],
           "warnings_en": [
-            "dailymed:49e5afe9-a0c7-40c4-af9f-f287a80c5c88#WARNINGS_AND_PRECAUTIONS"
+            "dailymed:49e5afe9-a0c7-40c4-af9f-f287a80c5c88#WARNINGS_AND_PRECAUTIONS",
+            "FDA Drug Safety Communication (severe hypocalcemia, Prolia) https://www.fda.gov/drugs/drug-safety-communications/fda-adds-boxed-warning-increased-risk-severe-hypocalcemia-patients-advanced-chronic-kidney-disease"
           ],
           "adverse_effects_en": [
             "dailymed:49e5afe9-a0c7-40c4-af9f-f287a80c5c88#ADVERSE_REACTIONS"
@@ -14594,6 +14685,12 @@
           "id": "Denosumab Injection",
           "url": "https://medlineplus.gov/druginfo/meds/a610023.html",
           "locator": "MedlinePlus Drug Information: Denosumab Injection"
+        },
+        {
+          "type": "url",
+          "id": "FDA Drug Safety Communication (severe hypocalcemia, Prolia)",
+          "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-adds-boxed-warning-increased-risk-severe-hypocalcemia-patients-advanced-chronic-kidney-disease",
+          "locator": "FDA Drug Safety Communication (severe hypocalcemia, Prolia)"
         }
       ],
       "provenance": {
@@ -15935,13 +16032,13 @@
           "QT PROLONGATION & TORSADES DE POINTES (especially with IV administration or higher-than-recommended doses, hypokalemia/hypomagnesemia, or concomitant QT-prolonging drugs).",
           "NEUROLEPTIC MALIGNANT SYNDROME (NMS — medical emergency: hyperpyrexia, lead-pipe muscle rigidity, altered mental status, autonomic instability, elevated CK!).",
           "High incidence of extrapyramidal symptoms (acute dystonia, akathisia, parkinsonism) and potentially irreversible tardive dyskinesia (TD); hyperprolactinemia; leukopenia/neutropenia/agranulocytosis; falls/orthostasis.",
-          "Dementia with Lewy bodies: avoid because of severe neuroleptic sensitivity (not in the cited label; source needed)."
+          "Avoid haloperidol in dementia with Lewy bodies because of marked vulnerability to severe neurological adverse effects. Haloperidol lactate injection specifically contraindicates use in this population."
         ],
         "warnings_zh": [
           "QT 延長與尖端扭轉型心室頻脈（TdP，尤其靜脈注射、超量、低血鉀／低血鎂或併用延長 QT 藥物時）。",
           "抗精神病藥惡性症候群（NMS——醫療急症：高燒、鉛管樣肌肉僵直、意識改變、自律神經不穩與 CK 飆升！）。",
           "高發生率之錐體外徑症狀（急性肌張力不全、靜坐不能、類巴金森症）與可能不可逆之遲發性運動障礙（TD）；高泌乳素血症；白血球／嗜中性球低下；跌倒與姿勢性低血壓。",
-          "路易氏體失智症：因可能對抗精神病藥極度敏感，應避免使用（引用的標籤沒有寫，來源待補）。"
+          "路易氏體失智症患者因對抗精神病藥的嚴重神經學不良反應高度敏感，應避免使用氟哌啶醇；氟哌啶醇乳酸鹽注射劑標籤明列此族群為禁忌。"
         ],
         "adverse_effects_en": [
           "Extrapyramidal symptoms (tremor, rigidity, akathisia, acute dystonia), sedation, dry mouth, constipation, blurred vision, orthostatic hypotension, hyperprolactinemia (galactorrhea/amenorrhea)."
@@ -16010,7 +16107,8 @@
           ],
           "warnings_en": [
             "dailymed:26a590a4-bcbb-a9cd-e063-6394a90a2aac#WARNINGS",
-            "dailymed:26a590a4-bcbb-a9cd-e063-6394a90a2aac#PRECAUTIONS"
+            "dailymed:26a590a4-bcbb-a9cd-e063-6394a90a2aac#PRECAUTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e702b2f0-d464-41c3-977a-d37bb22c0ab0 (haloperidol lactate injection label §4; second label — supports only the dementia with Lewy bodies line)"
           ],
           "adverse_effects_en": [
             "dailymed:26a590a4-bcbb-a9cd-e063-6394a90a2aac#ADVERSE_REACTIONS"
@@ -16108,6 +16206,12 @@
           "id": "Haloperidol",
           "url": "https://medlineplus.gov/druginfo/meds/a682180.html",
           "locator": "MedlinePlus Drug Information: Haloperidol"
+        },
+        {
+          "type": "dailymed",
+          "id": "e702b2f0-d464-41c3-977a-d37bb22c0ab0",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e702b2f0-d464-41c3-977a-d37bb22c0ab0",
+          "locator": "haloperidol lactate injection label §4; second label — supports only the dementia with Lewy bodies line"
         }
       ],
       "provenance": {
@@ -17191,7 +17295,7 @@
           ],
           "contraindications_en": [
             "dailymed:eda4b884-527c-42d3-971b-4d1678e5adbf#CONTRAINDICATIONS",
-            "dailymed:62591551-a644-4b2c-a0de-982e906fabc3#CONTRAINDICATIONS"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62591551-a644-4b2c-a0de-982e906fabc3 (second label; CONTRAINDICATIONS)"
           ],
           "warnings_en": [
             "dailymed:eda4b884-527c-42d3-971b-4d1678e5adbf#WARNINGS",
@@ -17243,7 +17347,7 @@
           ],
           "contraindications_zh": [
             "dailymed:eda4b884-527c-42d3-971b-4d1678e5adbf",
-            "dailymed:62591551-a644-4b2c-a0de-982e906fabc3"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62591551-a644-4b2c-a0de-982e906fabc3 (second label)"
           ],
           "warnings_zh": [
             "dailymed:eda4b884-527c-42d3-971b-4d1678e5adbf"
@@ -18602,11 +18706,13 @@
         "boxed_warning_zh": [],
         "contraindications_en": [
           "Hypersensitivity to fluconazole or any excipient.",
-          "Concomitant drugs that prolong the QT interval and are metabolized by CYP3A4, such as erythromycin, pimozide, and quinidine (torsades de pointes!)."
+          "Concomitant drugs that prolong the QT interval and are metabolized by CYP3A4, such as erythromycin, pimozide, and quinidine (torsades de pointes!).",
+          "Concomitant fluconazole and cisapride are contraindicated because of increased cisapride exposure, QT prolongation and risk of torsades de pointes."
         ],
         "contraindications_zh": [
           "對氟康唑或任一賦形劑過敏者禁用。",
-          "禁止併用會延長 QT 間期且經 CYP3A4 代謝之藥物，如 erythromycin、pimozide、quinidine（TdP 風險！）。"
+          "禁止併用會延長 QT 間期且經 CYP3A4 代謝之藥物，如 erythromycin、pimozide、quinidine（TdP 風險！）。",
+          "氟康唑與西沙必利禁止併用，因可能增加西沙必利暴露量、延長 QT 間期並引發尖端扭轉型心室頻脈。"
         ],
         "warnings_en": [
           "QT PROLONGATION & TORSADES DE POINTES (directly and via CYP inhibition — caution with electrolyte abnormalities, structural heart disease, or other QT-prolonging drugs).",
@@ -18685,7 +18791,8 @@
             "dailymed:126406ae-1fdc-df20-e063-6294a90a2718#INDICATIONS_AND_USAGE"
           ],
           "contraindications_en": [
-            "dailymed:126406ae-1fdc-df20-e063-6294a90a2718#CONTRAINDICATIONS"
+            "dailymed:126406ae-1fdc-df20-e063-6294a90a2718#CONTRAINDICATIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac9c72c5-5092-27db-e053-2995a90a7d12 (second fluconazole label; supports only the cisapride line)"
           ],
           "warnings_en": [
             "dailymed:126406ae-1fdc-df20-e063-6294a90a2718#WARNINGS",
@@ -18779,6 +18886,12 @@
           "id": "Fluconazole",
           "url": "https://medlineplus.gov/druginfo/meds/a690002.html",
           "locator": "MedlinePlus Drug Information: Fluconazole"
+        },
+        {
+          "type": "dailymed",
+          "id": "ac9c72c5-5092-27db-e053-2995a90a7d12",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac9c72c5-5092-27db-e053-2995a90a7d12",
+          "locator": "second fluconazole label; supports only the cisapride line"
         }
       ],
       "provenance": {
@@ -18913,11 +19026,11 @@
         ],
         "serious_adverse_effects_en": [
           "Aluminum toxicity / encephalopathy / osteomalacia in CKD/dialysis, gastric bezoar/obstruction, anaphylaxis/angioedema (rare), hyperglycemia in diabetics.",
-          "Not found in the cited label, source needed: angioedema and hyperglycemia in diabetics."
+          "Postmarketing hypersensitivity reports involving sucralfate tablets and suspension include angioedema and respiratory difficulty, although causality has not been established. Hyperglycemia has been reported in patients with diabetes receiving sucralfate oral suspension; close glucose monitoring is recommended."
         ],
         "serious_adverse_effects_zh": [
           "腎衰竭／透析病人之鋁中毒／腦病變／軟骨症、胃糞石阻塞、罕見過敏性休克／血管性水腫、糖尿病血糖升高。",
-          "引用的標籤沒有寫，來源待補：血管性水腫與糖尿病血糖升高。"
+          "硫糖鋁錠劑及懸液上市後曾通報血管性水腫及呼吸困難等過敏反應，但尚未確立因果關係。糖尿病患者使用硫糖鋁口服懸液時曾發生血糖升高，建議密切監測血糖。"
         ],
         "drug_interactions_en": [
           "MAJOR PHYSICAL ADSORPTION / CHELATION INTERACTION (FDA SPL PRECAUTIONS — PRODUCT-SPECIFIC SPACING!): Sucralfate binds and markedly reduces absorption of fluoroquinolones (ciprofloxacin/levofloxacin), tetracyclines (doxycycline), levothyroxine, digoxin, phenytoin, warfarin, ketoconazole, quinidine, and theophylline -> FDA label requires taking OTHER oral drugs AT LEAST 2 HOURS BEFORE sucralfate (and for levothyroxine/fluoroquinolones often >= 4 hours per clinical guidance!)."
@@ -18969,14 +19082,17 @@
             "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#CONTRAINDICATIONS"
           ],
           "warnings_en": [
-            "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#PRECAUTIONS"
+            "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#PRECAUTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d1907c9-d292-4cf9-bb63-ebad771bddab (sucralfate suspension label; hyperglycemia)"
           ],
           "adverse_effects_en": [
             "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#ADVERSE_REACTIONS"
           ],
           "serious_adverse_effects_en": [
             "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#PRECAUTIONS",
-            "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#ADVERSE_REACTIONS"
+            "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#ADVERSE_REACTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d1907c9-d292-4cf9-bb63-ebad771bddab (sucralfate suspension label; hyperglycemia)",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=187ce680-e3de-45cb-98f3-96e069804c62 (sucralfate label; angioedema)"
           ],
           "drug_interactions_en": [
             "dailymed:5c745485-35ed-4213-87f0-bf98e62b37cd#DRUG_INTERACTIONS"
@@ -19057,6 +19173,18 @@
           "id": "Sucralfate",
           "url": "https://medlineplus.gov/druginfo/meds/a681049.html",
           "locator": "MedlinePlus Drug Information: Sucralfate"
+        },
+        {
+          "type": "dailymed",
+          "id": "7d1907c9-d292-4cf9-bb63-ebad771bddab",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d1907c9-d292-4cf9-bb63-ebad771bddab",
+          "locator": "sucralfate suspension label; hyperglycemia"
+        },
+        {
+          "type": "dailymed",
+          "id": "187ce680-e3de-45cb-98f3-96e069804c62",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=187ce680-e3de-45cb-98f3-96e069804c62",
+          "locator": "sucralfate label; angioedema"
         }
       ],
       "provenance": {
@@ -19809,30 +19937,30 @@
         "drug_interactions_en": [
           "Antacids containing magnesium/aluminum hydroxide, proton pump inhibitors (omeprazole/lansoprazole — reduce MMF dissolution/MPA AUC!), iron, calcium/sevelamer, and cholestyramine REDUCE mycophenolate absorption -> acute rejection risk!",
           "Oral antibiotics (amoxicillin/clavulanate, ciprofloxacin, metronidazole, rifampin) disrupt enterohepatic MPA recirculation and drop active MPA exposure by ~35–50%!",
-          "Hormonal contraceptives: MMF may REDUCE efficacy of oral progestin/levonorgestrel contraceptives (use dual contraception or IUD per Mycophenolate REMS!); acyclovir/valganciclovir (competing renal tubular secretion -> monitor both); azathioprine (avoid dual antimetabolite!)."
+          "Hormonal contraceptives: mycophenolate may reduce oral contraceptive effectiveness; follow the contraception combinations specified in the prescribing information; acyclovir/valganciclovir (competing renal tubular secretion -> monitor both); azathioprine (avoid dual antimetabolite!)."
         ],
         "drug_interactions_zh": [
           "含鎂／鋁制酸劑、質子幫浦抑制劑（PPI 降低 MMF 溶解吸收！）、鐵劑、磷結合劑與 cholestyramine 顯著降低吸收，增加器官排斥風險！",
           "口服抗生素（阿莫西林／克拉維酸、ciprofloxacin、metronidazole、rifampin）阻斷腸肝循環，使活性 MPA 濃度驟降約 35–50%！",
-          "可能降低口服荷爾蒙避孕藥效果（FDA REMS 要求雙重避孕或宮內節育器！）；避免與 azathioprine 重複併用。"
+          "可能降低口服避孕藥效力，須遵循標籤指定的避孕組合；避免與 azathioprine 重複併用。"
         ],
-        "pregnancy_lactation_en": "Pregnancy (FDA SPL Boxed Warning & §8.1): SEVERE HUMAN TERATOGEN (Mycophenolate REMS) — requires negative serum/urine pregnancy test immediately before initiation, repeat test 8–10 days later, and effective contraception during therapy AND for 6 weeks after discontinuation (sexually active males must also use condoms during therapy and >= 90 days after). Lactation (§8.2): Insufficient human data; weigh potential serious infant adverse effects (immunosuppression/infection).",
-        "pregnancy_lactation_zh": "懷孕（FDA SPL 黑框警告與 §8.1）：強烈人類致畸胎藥（納管 Mycophenolate REMS）——起始前與 8–10 天後須驗孕陰性，用藥期間至停藥後 6 週內須採高度有效避孕（男性病人用藥期間至停藥後 90 天內亦須使用保險套）。哺乳（§8.2）：缺乏足夠人體安全性資料，須考量嬰兒免疫抑制與感染風險。",
+        "pregnancy_lactation_en": "Pregnancy (FDA SPL Boxed Warning & §8.1): Mycophenolate carries a boxed warning for embryofetal toxicity, including pregnancy loss and congenital malformations. The FDA no longer requires a mycophenolate REMS. Pregnancy testing is required immediately before initiation, repeated 8–10 days later and during routine follow-up. Females of reproductive potential must receive contraceptive counseling and follow acceptable contraception requirements throughout treatment and for six weeks afterward, unless abstinent. Mycophenolate may reduce oral contraceptive effectiveness; follow the contraception combinations specified in the prescribing information. Sexually active male patients and/or their female partners should use effective contraception during treatment and for at least 90 days afterward. Lactation (§8.2): Insufficient human data; weigh potential serious infant adverse effects (immunosuppression/infection).",
+        "pregnancy_lactation_zh": "懷孕（FDA SPL 黑框警告與 §8.1）：黴酚酸酯具有胚胎及胎兒毒性黑框警告，包括流產及先天畸形風險。FDA 已不再要求 mycophenolate REMS。開始用藥前須立即驗孕，8–10天後及常規追蹤期間再次驗孕。具生育能力的女性須接受避孕諮詢，並於治療期間及停藥後六週採用標籤認可的避孕方式，選擇禁慾者除外。黴酚酸酯可能降低口服避孕藥效力，須遵循標籤指定的避孕組合。有性生活的男性患者及／或其女性伴侶，建議在治療期間及停藥後至少90天採取有效避孕措施。哺乳（§8.2）：缺乏足夠人體安全性資料，須考量嬰兒免疫抑制與感染風險。",
         "herb_drug_interaction_note_en": "NEVER administer unapproved oral Chinese herbal formulas or mineral-rich herbs (Long Gu, Mu Li, Shi Gao — chelation/adsorption reduces MPA!) or \"immune-stimulating\" herbs (Huang Qi, Echinacea) in transplant/lupus patients on mycophenolate without explicit specialist approval (risk of acute graft rejection or lupus flare!).",
         "herb_drug_interaction_note_zh": "未經移植或風濕專科團隊核准前，嚴禁對服用黴酚酸酯之移植或紅斑性狼瘡病人使用任何未核准口服中藥、含礦物螯合草藥（龍骨、牡蠣、石膏——降吸收致排斥！）或宣稱「增強免疫」草藥（黃耆、紫錐花等）。",
         "acupuncture_note_en": "STRICT CNT ASEPSIS & BLEEDING/INFECTION GUARD: Check recent CBC/ANC if known — immunosuppressed and potentially neutropenic/thrombocytopenic; avoid bleeding techniques, moxa burns, and graft-site needling. NEVER open or crush capsules (teratogenic dust!). Refer IMMEDIATELY for fever/chills, black/bloody stools, severe persistent diarrhea, or progressive one-sided weakness/vision/speech changes (PML red flag!).",
         "acupuncture_note_zh": "嚴格潔針（CNT）與感染／出血防線：病人處於免疫抑制且可能伴隨嗜中性球或血小板低下，禁放血、禁艾灸燙傷、禁刺移植區。切勿拆開或磨碎膠囊（具致畸粉塵危險！）。若出現發燒畏寒、黑便／血便、持續重度腹瀉或進行性單側無力／視力／言語障礙（PML 紅旗）立即急診／轉診專科。",
         "monitoring_requirements_en": [
-          "CBC with differential weekly x 1 month, twice monthly for months 2–3, then monthly through year 1 (hold/reduce if ANC < 1.3 x 10^3/mcL per FDA SPL); pregnancy tests per REMS; renal/hepatic panels; annual skin-cancer exam."
+          "CBC with differential weekly x 1 month, twice monthly for months 2–3, then monthly through year 1 (hold/reduce if ANC < 1.3 x 10^3/mcL per FDA SPL); pregnancy test immediately before starting, again 8–10 days later, and at routine follow-up visits; renal/hepatic panels; annual skin-cancer exam."
         ],
         "monitoring_requirements_zh": [
-          "全血球計數與白血球分類（第 1 個月每週、第 2–3 個月每兩週、第 1 年每月追蹤；ANC < 1.3 x 10^3/mcL 須評估減停）；依 REMS 規定驗孕；肝腎功能與每年皮膚癌檢查。"
+          "全血球計數與白血球分類（第 1 個月每週、第 2–3 個月每兩週、第 1 年每月追蹤；ANC < 1.3 x 10^3/mcL 須評估減停）；開始用藥前立即驗孕，8–10 天後及常規追蹤時再次驗孕；肝腎功能與每年皮膚癌檢查。"
         ],
         "patient_education_en": [
-          "Swallow capsules/tablets whole — NEVER open, crush, or inhale powder; follow Mycophenolate REMS contraception and pregnancy testing strictly; avoid live vaccines and use daily sunscreen; separate aluminum/magnesium antacids; report ANY fever, infection, black/bloody stools, severe diarrhea, or new neurological changes promptly."
+          "Swallow capsules/tablets whole — NEVER open, crush, or inhale powder; follow the contraception and pregnancy testing instructions in the prescribing information strictly; avoid live vaccines and use daily sunscreen; separate aluminum/magnesium antacids; report ANY fever, infection, black/bloody stools, severe diarrhea, or new neurological changes promptly."
         ],
         "patient_education_zh": [
-          "整粒吞服，切勿拆開、磨碎或吸入藥粉；嚴格遵守 Mycophenolate REMS 避孕與驗孕規範；避免活性減毒疫苗並每日防曬；避免與含鋁／鎂制酸劑同服；出現發燒、感染、黑便／血便、嚴重腹瀉或新發神經症狀立即就醫。"
+          "整粒吞服，切勿拆開、磨碎或吸入藥粉；嚴格遵守標籤的避孕與驗孕規定；避免活性減毒疫苗並每日防曬；避免與含鋁／鎂制酸劑同服；出現發燒、感染、黑便／血便、嚴重腹瀉或新發神經症狀立即就醫。"
         ],
         "dailymed_setid": "37241e87-4af4-4dc3-a1aa-ea6f20d8dc40",
         "dailymed_label_title": "CELLCEPT (MYCOPHENOLATE MOFETIL) TABLET, FILM COATED CELLCEPT (MYCOPHENOLATE MOFETIL) CAPSULE CELLCEPT (MYCOPHENOLATE MOFETIL HYDROCHLORIDE) INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION CELLCEPT (MYCOPHENOLATE MOFETIL) POWDER, FOR SUSPENSION [GENENTECH, INC.]",
@@ -19874,7 +20002,8 @@
             "dailymed:37241e87-4af4-4dc3-a1aa-ea6f20d8dc40#DRUG_INTERACTIONS"
           ],
           "pregnancy_lactation_en": [
-            "dailymed:37241e87-4af4-4dc3-a1aa-ea6f20d8dc40#USE_IN_SPECIFIC_POPULATIONS"
+            "dailymed:37241e87-4af4-4dc3-a1aa-ea6f20d8dc40#USE_IN_SPECIFIC_POPULATIONS",
+            "FDA approval letter 2026-07-31 (REMS no longer required) https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/050722Orig1s056%2CS058%3B050723Orig1s056%2Cs058%3B050758Orig1s054%2Cs056%3B050759Orig1s063%2Cs065correctedltr.pdf"
           ],
           "monitoring_requirements_en": [
             "dailymed:37241e87-4af4-4dc3-a1aa-ea6f20d8dc40#WARNINGS_AND_PRECAUTIONS",
@@ -19956,6 +20085,12 @@
           "id": "Mycophenolate",
           "url": "https://medlineplus.gov/druginfo/meds/a601081.html",
           "locator": "MedlinePlus Drug Information: Mycophenolate"
+        },
+        {
+          "type": "url",
+          "id": "FDA approval letter 2026-07-31 (REMS no longer required)",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/050722Orig1s056%2CS058%3B050723Orig1s056%2Cs058%3B050758Orig1s054%2Cs056%3B050759Orig1s063%2Cs065correctedltr.pdf",
+          "locator": "FDA approval letter 2026-07-31 (REMS no longer required)"
         }
       ],
       "provenance": {
@@ -22380,7 +22515,7 @@
           ],
           "warnings_en": [
             "dailymed:5a9ef4ea-c76a-4d34-a604-27c5b505f5a4#WARNINGS_AND_PRECAUTIONS",
-            "dailymed:3946d389-0926-4f77-a708-0acb8153b143#USE_IN_SPECIFIC_POPULATIONS"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143 (second label; USE_IN_SPECIFIC_POPULATIONS)"
           ],
           "adverse_effects_en": [
             "dailymed:5a9ef4ea-c76a-4d34-a604-27c5b505f5a4#ADVERSE_REACTIONS"
@@ -22414,7 +22549,7 @@
           ],
           "warnings_zh": [
             "dailymed:5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
-            "dailymed:3946d389-0926-4f77-a708-0acb8153b143"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3946d389-0926-4f77-a708-0acb8153b143 (second label)"
           ],
           "adverse_effects_zh": [
             "dailymed:5a9ef4ea-c76a-4d34-a604-27c5b505f5a4"
@@ -23092,23 +23227,23 @@
           "FDA 黑框警告（三大面向）：（1）併用鴉片類可致深度鎮靜、呼吸抑制、昏迷與死亡；（2）濫用、誤用與成癮風險；（3）生理依賴與驟停致致命戒斷反應（癲癇發作），必須漸進減量。"
         ],
         "contraindications_en": [
-          "Known hypersensitivity to diazepam or any excipient; acute narrow-angle glaucoma."
+          "Known hypersensitivity to diazepam or any excipient; acute narrow-angle glaucoma.",
+          "Valium oral tablets are contraindicated in patients with myasthenia gravis, severe respiratory insufficiency, severe hepatic insufficiency or sleep apnea syndrome."
         ],
         "contraindications_zh": [
-          "已知對 diazepam 或任一賦形劑過敏；急性隅角閉鎖型青光眼。"
+          "已知對 diazepam 或任一賦形劑過敏；急性隅角閉鎖型青光眼。",
+          "Valium 口服錠禁用於重症肌無力、重度呼吸功能不全、重度肝功能不全或睡眠呼吸中止症患者。"
         ],
         "warnings_en": [
           "EXTREME ACCUMULATION IN OLDER ADULTS & LIVER DISEASE (active metabolites accumulate -> prolonged sedation, delirium, falls, hip fractures -> AGS Beers Criteria strongly avoid in >= 65 yr!).",
           "Respiratory depression with opioids/alcohol, life-threatening withdrawal seizures on abrupt cessation, paradoxical agitation, impaired driving.",
           "Not recommended under 6 months of age (label §8.4). Halve the dose in mild or moderate hepatic impairment (label §2.2).",
-          "Myasthenia gravis, severe respiratory insufficiency, sleep apnea, and severe hepatic insufficiency: avoid unless a prescriber has reviewed the risk (not in the cited label; source needed).",
           "Antiepileptic drugs, including diazepam, increase the risk of suicidal thoughts or behavior: watch for new or worsening depression or mood change (label §5.5)."
         ],
         "warnings_zh": [
           "高齡與肝病病人極易蓄積長效活性代謝物，誘發持續昏沉、譫妄、跌倒與髖部骨折（AGS Beers 準則強烈建議老年人避免！）。",
           "併用鴉片或酒精致呼吸抑制、驟停引發戒斷癲癇、反常躁動與駕駛危險。",
           "未滿 6 個月嬰兒不建議使用（標籤 §8.4）；輕中度肝功能不全者劑量減半（標籤 §2.2）。",
-          "重症肌無力、重度呼吸功能不全、睡眠呼吸中止症及重度肝功能不全者，未經處方醫師評估應避免使用（引用的標籤沒有寫，來源待補）。",
           "抗癲癇藥（包括 diazepam）會增加自殺意念或行為風險：留意新發或惡化的憂鬱與情緒變化（標籤 §5.5）。"
         ],
         "adverse_effects_en": [
@@ -23163,7 +23298,8 @@
             "dailymed:2f799120-0d08-47cd-8183-a98f0267c845#INDICATIONS_AND_USAGE"
           ],
           "contraindications_en": [
-            "dailymed:2f799120-0d08-47cd-8183-a98f0267c845#CONTRAINDICATIONS"
+            "dailymed:2f799120-0d08-47cd-8183-a98f0267c845#CONTRAINDICATIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c (Valium tablet label §4; second label)"
           ],
           "warnings_en": [
             "dailymed:2f799120-0d08-47cd-8183-a98f0267c845#WARNINGS_AND_PRECAUTIONS"
@@ -23246,6 +23382,12 @@
           "id": "Diazepam",
           "locator": "MedlinePlus Drug Information: Diazepam",
           "url": "https://medlineplus.gov/druginfo/meds/a682047.html"
+        },
+        {
+          "type": "dailymed",
+          "id": "554baee5-b171-4452-a50a-41a0946f956c",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+          "locator": "Valium tablet label §4; second label"
         }
       ]
     },
@@ -23470,23 +23612,23 @@
         "contraindications_en": [
           "Known hypersensitivity (e.g., anaphylactic or serious skin reactions) to indomethacin or any component.",
           "History of asthma, urticaria, or other allergic-type reactions after aspirin or other NSAIDs.",
-          "In the setting of coronary artery bypass graft (CABG) surgery."
+          "In the setting of coronary artery bypass graft (CABG) surgery.",
+          "Indomethacin rectal suppositories are contraindicated in patients with a history of proctitis or recent rectal bleeding."
         ],
         "contraindications_zh": [
           "已知對 indomethacin 或任一成分過敏（如過敏性休克、嚴重皮膚反應）。",
           "曾於使用阿斯匹靈或其他 NSAIDs 後發生氣喘、蕁麻疹或其他過敏反應。",
-          "冠狀動脈繞道手術（CABG）前後。"
+          "冠狀動脈繞道手術（CABG）前後。",
+          "曾有直腸炎病史或近期直腸出血者，禁用吲哚美辛直腸栓劑。"
         ],
         "warnings_en": [
           "HIGHEST CNS ADVERSE-EFFECT RATE AMONG NSAIDS (AGS Beers Criteria STRONGLY AVOID in adults >= 65 yr — severe frontal headache, dizziness, confusion, depression, psychosis, falls!).",
           "GI bleeding/perforation (boxed), MI/stroke/heart failure exacerbation (boxed), acute kidney injury & hyperkalemia, hypertension worsening, hepatotoxicity, SJS/TEN/DRESS.",
-          "Rectal suppository: avoid with proctitis or recent rectal bleeding (not in the cited capsule label; source needed).",
           "Corneal deposits and retinal changes can occur with prolonged use: blurred vision needs an eye examination, and stop if changes are found (label §5.16)."
         ],
         "warnings_zh": [
           "所有 NSAIDs 中最高中樞神經副作用（AGS Beers 準則強烈建議 65 歲以上避免使用——劇烈前額頭痛、頭暈、意識混亂、憂鬱與跌倒！）。",
           "消化道出血穿孔（黑框）、心肌梗塞／心衰惡化（黑框）、急性腎損傷與高血鉀、血壓升高、肝毒性與嚴重皮膚過敏。",
-          "栓劑：直腸炎或近期直腸出血者應避免使用（引用的膠囊標籤沒有寫，來源待補）。",
           "長期使用可能出現角膜沉積與視網膜病變：視力模糊須做眼科檢查，發現病變應停藥（標籤 §5.16）。"
         ],
         "adverse_effects_en": [
@@ -23541,7 +23683,8 @@
             "dailymed:85014b51-1354-4d16-9995-3ee33a7155fa#INDICATIONS_AND_USAGE"
           ],
           "contraindications_en": [
-            "dailymed:85014b51-1354-4d16-9995-3ee33a7155fa#CONTRAINDICATIONS"
+            "dailymed:85014b51-1354-4d16-9995-3ee33a7155fa#CONTRAINDICATIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6bb30cef-c460-4696-8acd-a453408640f4 (indomethacin suppository label §4; second label — supports only the suppository line)"
           ],
           "warnings_en": [
             "dailymed:85014b51-1354-4d16-9995-3ee33a7155fa#WARNINGS_AND_PRECAUTIONS"
@@ -23625,6 +23768,12 @@
           "id": "Indomethacin",
           "locator": "MedlinePlus Drug Information: Indomethacin",
           "url": "https://medlineplus.gov/druginfo/meds/a681027.html"
+        },
+        {
+          "type": "dailymed",
+          "id": "6bb30cef-c460-4696-8acd-a453408640f4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6bb30cef-c460-4696-8acd-a453408640f4",
+          "locator": "indomethacin suppository label §4; second label — supports only the suppository line"
         }
       ]
     },
@@ -25591,7 +25740,7 @@
           ],
           "warnings_en": [
             "dailymed:75616c31-8fed-4014-a9f2-4a028eccd586#WARNINGS_AND_PRECAUTIONS",
-            "dailymed:b418946a-1ab4-4d89-a012-d94fc361a3c4#WARNINGS_AND_PRECAUTIONS"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b418946a-1ab4-4d89-a012-d94fc361a3c4 (second label; WARNINGS_AND_PRECAUTIONS)"
           ],
           "adverse_effects_en": [
             "dailymed:75616c31-8fed-4014-a9f2-4a028eccd586#ADVERSE_REACTIONS"
@@ -25625,7 +25774,7 @@
           ],
           "warnings_zh": [
             "dailymed:75616c31-8fed-4014-a9f2-4a028eccd586",
-            "dailymed:b418946a-1ab4-4d89-a012-d94fc361a3c4"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b418946a-1ab4-4d89-a012-d94fc361a3c4 (second label)"
           ],
           "adverse_effects_zh": [
             "dailymed:75616c31-8fed-4014-a9f2-4a028eccd586"
@@ -26648,7 +26797,7 @@
           "對頭孢氨苄或其他頭孢菌素過敏者禁用。"
         ],
         "warnings_en": [
-          "Hypersensitivity reactions (anaphylaxis, SJS/TEN/DRESS — note R1 side-chain cross-reactivity with amoxicillin/ampicillin, NOT blanket cross-allergy with all penicillins!), Clostridioides difficile-associated diarrhea (CDAD — even > 2 months post-course!), direct Coombs-positive hemolytic anemia, seizures/neurotoxicity if unadjusted in severe renal impairment, false-positive urine reducing-substance glucose tests."
+          "Hypersensitivity reactions (anaphylaxis, SJS/TEN — note R1 side-chain cross-reactivity with amoxicillin/ampicillin, NOT blanket cross-allergy with all penicillins!), Clostridioides difficile-associated diarrhea (CDAD — even > 2 months post-course!), direct Coombs-positive hemolytic anemia, seizures/neurotoxicity if unadjusted in severe renal impairment, false-positive urine reducing-substance glucose tests."
         ],
         "warnings_zh": [
           "過敏反應（休克／SJS／TEN——注意與阿莫西林具相同 R1 側鏈交叉過敏風險）、困難梭狀芽孢桿菌腹瀉（停藥逾 2 個月仍可發作）、直接庫姆斯陽性溶血性貧血及重度腎損未減量致抽搐。"
@@ -26660,12 +26809,12 @@
           "腹瀉、噁心、消化不良、腹痛、皮疹／蕁麻疹、念珠菌陰道炎。"
         ],
         "serious_adverse_effects_en": [
-          "Anaphylaxis / SJS / TEN / DRESS, Clostridioides difficile colitis, immune hemolytic anemia, seizures in severe renal failure.",
-          "Not found in the cited label, source needed: DRESS."
+          "Anaphylaxis / SJS / TEN, Clostridioides difficile colitis, immune hemolytic anemia, seizures in severe renal failure.",
+          "Serious hypersensitivity reactions reported with cephalexin include anaphylaxis, Stevens–Johnson syndrome and toxic epidermal necrolysis. DRESS has also been reported with beta-lactam antibiotics as a class. Suspected severe cutaneous reactions require immediate medical evaluation and drug discontinuation."
         ],
         "serious_adverse_effects_zh": [
-          "過敏性休克／SJS／TEN／DRESS、困難梭狀芽孢桿菌腸炎、免疫性溶血性貧血、重度腎衰抽搐。",
-          "引用的標籤沒有寫，來源待補：DRESS。"
+          "過敏性休克／SJS／TEN、困難梭狀芽孢桿菌腸炎、免疫性溶血性貧血、重度腎衰抽搐。",
+          "頭孢氨苄曾通報嚴重過敏反應，包括過敏性休克、史蒂文斯－強生症候群及毒性表皮壞死溶解症。β-內醯胺類抗生素另有 DRESS 的類別性通報。疑似嚴重皮膚不良反應者須立即停藥並接受醫療評估。"
         ],
         "drug_interactions_en": [
           "METFORMIN: Cephalexin inhibits OCT2/MATE renal transporters -> increases metformin plasma exposure ~24–34% (monitor for GI upset/lactic acidosis risk in CKD!); probenecid raises cephalexin levels; warfarin (mild INR monitoring during acute infection/antibiotic)."
@@ -26741,7 +26890,8 @@
             "dailymed:266cf6e2-eb23-026f-e063-6294a90afb5f"
           ],
           "serious_adverse_effects_en": [
-            "dailymed:266cf6e2-eb23-026f-e063-6294a90afb5f"
+            "dailymed:266cf6e2-eb23-026f-e063-6294a90afb5f",
+            "DailyMed https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf (beta-lactam class warning; not a finding of this drug's own label)"
           ],
           "serious_adverse_effects_zh": [
             "dailymed:266cf6e2-eb23-026f-e063-6294a90afb5f"
@@ -26782,6 +26932,12 @@
           "id": "Cephalexin",
           "locator": "MedlinePlus Drug Information: Cephalexin",
           "url": "https://medlineplus.gov/druginfo/meds/a682733.html"
+        },
+        {
+          "type": "dailymed",
+          "id": "969a421e-37d8-499e-9e89-67e210bd5d9d",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf",
+          "locator": "beta-lactam class warning; not a finding of this drug's own label"
         }
       ]
     },
@@ -26826,7 +26982,7 @@
         ],
         "warnings_en": [
           "NEVER MIX WITH CALCIUM-CONTAINING IV SOLUTIONS (Ringer's lactate / Hartmann's / TPN calcium -> fatal precipitates in neonates; flush line thoroughly in older patients!).",
-          "Severe/fatal immune-mediated hemolytic anemia, gallbladder pseudolithiasis (biliary sludge) and urolithiasis (renal stones -> ensure hydration!), Clostridioides difficile colitis, anaphylaxis/SJS/TEN/DRESS, neurological encephalopathy/seizures in severe renal impairment."
+          "Severe/fatal immune-mediated hemolytic anemia, gallbladder pseudolithiasis (biliary sludge) and urolithiasis (renal stones -> ensure hydration!), Clostridioides difficile colitis, anaphylaxis/SJS/TEN, neurological encephalopathy/seizures in severe renal impairment."
         ],
         "warnings_zh": [
           "嚴禁與含鈣靜脈輸液（如林格氏液／全靜脈營養鈣）同管混合（新生兒可致命肺腎沉澱！）。",
@@ -26839,12 +26995,12 @@
           "注射部位疼痛／靜脈炎、腹瀉、皮疹、暫時性嗜伊紅球或肝指數上升、膽囊膽沙。"
         ],
         "serious_adverse_effects_en": [
-          "Fatal neonatal calcium-ceftriaxone precipitates, severe immune hemolytic anemia, anaphylaxis / SJS / TEN / DRESS, C. difficile colitis, biliary/renal stones, kernicterus in neonates.",
-          "Not found in the cited label, source needed: DRESS."
+          "Fatal neonatal calcium-ceftriaxone precipitates, severe immune hemolytic anemia, anaphylaxis / SJS / TEN, C. difficile colitis, biliary/renal stones, kernicterus in neonates.",
+          "Severe cutaneous reactions reported with ceftriaxone include acute generalized exanthematous pustulosis, Stevens–Johnson syndrome and toxic epidermal necrolysis. DRESS has been reported with beta-lactam antibiotics as a class. Suspected severe cutaneous reactions require immediate drug discontinuation and medical evaluation."
         ],
         "serious_adverse_effects_zh": [
-          "新生兒致命鈣鹽沉澱、嚴重免疫性溶血性貧血、過敏性休克／SJS／TEN／DRESS、困難梭狀芽孢桿菌腸炎、膽／腎結石。",
-          "引用的標籤沒有寫，來源待補：DRESS。"
+          "新生兒致命鈣鹽沉澱、嚴重免疫性溶血性貧血、過敏性休克／SJS／TEN、困難梭狀芽孢桿菌腸炎、膽／腎結石。",
+          "頭孢曲松曾通報嚴重皮膚不良反應，包括急性全身性發疹性膿皰症、史蒂文斯－強生症候群及毒性表皮壞死溶解症。β-內醯胺類抗生素另有 DRESS 的類別性通報。疑似嚴重皮膚不良反應者須立即停藥並就醫。"
         ],
         "drug_interactions_en": [
           "IV CALCIUM SOLUTIONS (Ringer's, TPN — physical incompatibility/precipitates!); warfarin (prolonged PT/INR — vitamin K depletion / infection synergy -> monitor INR!)."
@@ -26923,7 +27079,8 @@
             "dailymed:36c07ebf-b091-483e-b2c4-f0fc0c2b4186"
           ],
           "serious_adverse_effects_en": [
-            "dailymed:36c07ebf-b091-483e-b2c4-f0fc0c2b4186"
+            "dailymed:36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+            "DailyMed https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf (beta-lactam class warning; not a finding of this drug's own label)"
           ],
           "serious_adverse_effects_zh": [
             "dailymed:36c07ebf-b091-483e-b2c4-f0fc0c2b4186"
@@ -26964,6 +27121,12 @@
           "id": "Ceftriaxone Injection",
           "locator": "MedlinePlus Drug Information: Ceftriaxone Injection",
           "url": "https://medlineplus.gov/druginfo/meds/a685032.html"
+        },
+        {
+          "type": "dailymed",
+          "id": "969a421e-37d8-499e-9e89-67e210bd5d9d",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf",
+          "locator": "beta-lactam class warning; not a finding of this drug's own label"
         }
       ]
     },
@@ -27014,13 +27177,15 @@
           "QT PROLONGATION & TORSADES DE POINTES (avoid in long QT, bradycardia, hypokalemia/hypomagnesemia, or Class IA/III antiarrhythmics!).",
           "CARDIOVASCULAR MORTALITY SIGNAL IN CORONARY HEART DISEASE (FDA 2018 safety warning — CLARICOR trial increased long-term CV mortality in CAD -> consider alternative antibiotic in CAD patients!).",
           "SEVERE HEPATOTOXICITY/FATAL LIVER FAILURE, MYASTHENIA GRAVIS EXACERBATION, severe hypoglycemia with sulfonylureas/insulin, C. difficile diarrhea, SJS/TEN/DRESS.",
-          "Ranolazine: contraindicated with strong CYP3A inhibitors such as clarithromycin (ranolazine label §4). Ticagrelor: avoid strong CYP3A inhibitors (Brilinta label, Drug Interactions)."
+          "Ranolazine: contraindicated with strong CYP3A inhibitors such as clarithromycin (ranolazine label §4).",
+          "Avoid concomitant clarithromycin and ticagrelor because strong CYP3A inhibition increases ticagrelor exposure and bleeding risk."
         ],
         "warnings_zh": [
           "QT 延長與尖端扭轉型心室頻脈（長 QT、心搏過緩或低血鉀／低血鎂避免使用）。",
           "冠心病遠期心血管死亡風險警訊（FDA 2018 安全警訊——冠心病病人優先選用替代抗生素！）。",
           "嚴重肝毒性、重症肌無力惡化、併用磺醯脲類嚴重低血糖、困難梭狀芽孢桿菌腹瀉與嚴重皮膚反應。",
-          "雷諾嗪（ranolazine）：其標籤 §4 禁止與克拉黴素等強效 CYP3A 抑制劑併用。替格瑞洛（ticagrelor）：其標籤交互作用節建議避免與強效 CYP3A 抑制劑併用。"
+          "雷諾嗪（ranolazine）：其標籤 §4 禁止與克拉黴素等強效 CYP3A 抑制劑併用。",
+          "應避免克拉黴素與替格瑞洛併用，因強效 CYP3A 抑制作用會增加替格瑞洛暴露量及出血風險。"
         ],
         "adverse_effects_en": [
           "Metallic/bitter dysgeusia (very classic!), diarrhea, nausea, vomiting, abdominal pain, headache."
@@ -27078,14 +27243,16 @@
           ],
           "warnings_en": [
             "dailymed:dea5bd78-7f93-4bc4-a2e4-1b021f5fe098#WARNINGS_AND_PRECAUTIONS",
-            "dailymed:f3c09979-a44a-4197-97d2-29a207b6fc73#CONTRAINDICATIONS",
-            "dailymed:f7b3f443-e83d-4bf2-0e96-023448fed9a8#DRUG_INTERACTIONS"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3c09979-a44a-4197-97d2-29a207b6fc73 (second label; CONTRAINDICATIONS)",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7b3f443-e83d-4bf2-0e96-023448fed9a8 (second label; DRUG_INTERACTIONS)",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=789606e3-9efa-440c-84f1-f1c56fcbf0cd (ticagrelor label §7.1; second label)"
           ],
           "adverse_effects_en": [
             "dailymed:dea5bd78-7f93-4bc4-a2e4-1b021f5fe098#ADVERSE_REACTIONS"
           ],
           "drug_interactions_en": [
-            "dailymed:dea5bd78-7f93-4bc4-a2e4-1b021f5fe098#DRUG_INTERACTIONS"
+            "dailymed:dea5bd78-7f93-4bc4-a2e4-1b021f5fe098#DRUG_INTERACTIONS",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=789606e3-9efa-440c-84f1-f1c56fcbf0cd (ticagrelor label §7.1; second label)"
           ],
           "pregnancy_lactation_en": [
             "dailymed:dea5bd78-7f93-4bc4-a2e4-1b021f5fe098#USE_IN_SPECIFIC_POPULATIONS"
@@ -27107,8 +27274,8 @@
           ],
           "warnings_zh": [
             "dailymed:dea5bd78-7f93-4bc4-a2e4-1b021f5fe098",
-            "dailymed:f3c09979-a44a-4197-97d2-29a207b6fc73",
-            "dailymed:f7b3f443-e83d-4bf2-0e96-023448fed9a8"
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3c09979-a44a-4197-97d2-29a207b6fc73 (second label)",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7b3f443-e83d-4bf2-0e96-023448fed9a8 (second label)"
           ],
           "adverse_effects_zh": [
             "dailymed:dea5bd78-7f93-4bc4-a2e4-1b021f5fe098"
@@ -27167,6 +27334,12 @@
           "id": "f7b3f443-e83d-4bf2-0e96-023448fed9a8",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7b3f443-e83d-4bf2-0e96-023448fed9a8",
           "locator": "BRILINTA (TICAGRELOR) TABLET [ASTRAZENECA PHARMACEUTICALS LP] (SPL v56, Aug 07, 2026)"
+        },
+        {
+          "type": "dailymed",
+          "id": "789606e3-9efa-440c-84f1-f1c56fcbf0cd",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=789606e3-9efa-440c-84f1-f1c56fcbf0cd",
+          "locator": "ticagrelor label §7.1; second label"
         }
       ]
     },
@@ -29590,12 +29763,12 @@
         "warnings_en": [
           "LOWER LIMB AMPUTATION RISK (§5 Warnings — CANVAS trials showed ~2x risk of toe/midfoot amputation; examine feet routinely and discontinue if new foot ulcer, osteomyelitis, gangrene, or critical ischemia develops!).",
           "EUGLYCEMIC DIABETIC KETOACIDOSIS (DKA even at glucose < 250 mg/dL — hold >= 3 days before scheduled surgery!), volume depletion/hypotension/AKI, urosepsis/pyelonephritis & Fournier's gangrene, BONE FRACTURES (higher fracture signal than other SGLT2is!), genital mycotic infections, hypoglycemia with insulin/SU.",
-          "Not recommended for glycemic control when eGFR is below 30 mL/min/1.73 m2 (label §1); trials did not enroll patients on dialysis (label §8.6). FDA removed the 2017 amputation boxed warning in 2020; the risk remains in Warnings and Precautions."
+          "Canagliflozin is not recommended for glycemic control when eGFR is below 30 mL/min/1.73 m². Patients with end-stage kidney disease receiving dialysis were excluded from efficacy and safety trials. FDA removed the 2017 amputation boxed warning in 2020; the risk remains in Warnings and Precautions."
         ],
         "warnings_zh": [
           "下肢截肢風險（§5 重大警語——定期檢查雙足，出現新發足部潰瘍、感染、骨髓炎或壞疽須立即停藥轉診！）。",
           "正常血糖型酮酸中毒（血糖 <250 仍可發生——擇期手術前停藥至少 3 天！）、脫水低血壓、尿路敗血症與佛尼爾氏壞疽、骨鬆骨折風險訊號（較他款 SGLT2i 顯著）、生殖器黴菌感染與併用胰島素低血糖。",
-          "eGFR < 30 mL/min/1.73 m2 時不建議用於控制血糖（標籤 §1）；臨床試驗未收納透析病人（標籤 §8.6）。FDA 於 2020 年移除 2017 年的截肢黑框，風險仍列在警語與注意事項。"
+          "eGFR 低於 30 mL/min/1.73 m² 時，不建議使用卡格列淨控制血糖。接受透析的末期腎病患者未納入相關療效及安全性試驗。FDA 於 2020 年移除 2017 年的截肢黑框，風險仍列在警語與注意事項。"
         ],
         "adverse_effects_en": [
           "Female/male genital mycotic infections, urinary tract infections, increased urination/polyuria, thirst, constipation, orthostatic lightheadedness."
@@ -31408,11 +31581,13 @@
         ],
         "warnings_en": [
           "Abuse/misuse/overdose (boxed!), SUDDEN DEATH / STROKE / MI in patients with structural cardiac abnormalities (screen personal/family sudden-death history & ECG if indicated!), hypertension & tachycardia, psychiatric psychosis/mania exacerbation, PERIPHERAL VASCULOPATHY / RAYNAUD PHENOMENON (digital ischemia/ulcers!), serotonin syndrome, pediatric growth suppression.",
-          "Avoid in known structural cardiac abnormalities, cardiomyopathy, serious cardiac arrhythmia, coronary artery disease, or other serious cardiac disease (label Warnings). Uncontrolled hypertension: avoid (not in the cited label; source needed)."
+          "Avoid in known structural cardiac abnormalities, cardiomyopathy, serious cardiac arrhythmia, coronary artery disease, or other serious cardiac disease (label Warnings).",
+          "Amphetamine stimulants can increase blood pressure and heart rate. Assess and monitor both; uncontrolled hypertension warrants prescriber evaluation before initiation."
         ],
         "warnings_zh": [
           "濫用成癮過量（黑框！）、結構性心臟病猝死／中風／心肌梗塞風險（開藥前必篩心臟病與早發猝死家族史！）、血壓心跳升高、誘發躁症幻覺、周邊血管病變／雷諾現象（指端蒼白發紫甚至潰瘍！）、血清素症候群及兒童生長遲緩。",
-          "已知結構性心臟異常、心肌病變、嚴重心律不整、冠心病或其他嚴重心臟疾病應避免使用（標籤警語）；未控制高血壓亦應避免（引用的標籤沒有寫，來源待補）。"
+          "已知結構性心臟異常、心肌病變、嚴重心律不整、冠心病或其他嚴重心臟疾病應避免使用（標籤警語）。",
+          "安非他命類中樞神經刺激劑可能升高血壓及心率，須進行評估與監測；高血壓未獲控制者，開始用藥前須由處方醫師評估。"
         ],
         "adverse_effects_en": [
           "Decreased appetite/weight loss, insomnia, dry mouth, headache, tachycardia, irritability/anxiety, abdominal pain."
@@ -31775,11 +31950,11 @@
         ],
         "warnings_en": [
           "CORONARY ARTERY VASOSPASM / MYOCARDIAL ISCHEMIA / ARRHYTHMIAS (evaluate cardiac risk before first dose in men >40, postmenopausal women, diabetics, smokers!), CEREBROVASCULAR EVENTS, SEROTONIN SYNDROME (with SSRIs/SNRIs), MEDICATION-OVERUSE HEADACHE (limit triptans to <10 days/month!), PKU warning for Maxalt-MLT ODT (contains phenylalanine!).",
-          "Discontinue if arrhythmias occur (label §5.2). The sumatriptan label also contraindicates triptan use in Wolff-Parkinson-White syndrome; the cited rizatriptan label does not mention it."
+          "RizaFilm is contraindicated in Wolff–Parkinson–White syndrome and accessory-pathway-associated arrhythmias. For rizatriptan tablets, follow the product-specific contraindications and discontinue treatment if serious arrhythmias develop."
         ],
         "warnings_zh": [
           "冠狀動脈痙攣／心肌缺血（高心血管風險初用須先由醫師評估心臟！）、腦血管意外、血清素症候群、藥物過度使用性頭痛（每月曲坦須限 <10 天！），及口溶錠含苯丙胺酸（PKU 苯酮尿症警語）。",
-          "發生心律不整應停藥（標籤 §5.2）。sumatriptan 標籤將預激症候群（WPW）列為禁忌；引用的 rizatriptan 標籤沒有提到。"
+          "RizaFilm 口溶膜禁用於沃夫－巴金森－懷特症候群及與心臟附加傳導路徑相關的心律不整。利扎曲坦口服錠須遵循其個別產品禁忌；若發生嚴重心律不整，應停藥。"
         ],
         "adverse_effects_en": [
           "Transient \"triptan sensations\" (chest/jaw/neck tightness/heaviness — must distinguish from cardiac ischemia!), dizziness, drowsiness, fatigue, paresthesias."
@@ -31839,7 +32014,8 @@
             "dailymed:07e66554-bc85-4853-9f40-1249617630a9"
           ],
           "warnings_en": [
-            "dailymed:07e66554-bc85-4853-9f40-1249617630a9"
+            "dailymed:07e66554-bc85-4853-9f40-1249617630a9",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e36b946-cf2a-44d9-9ba7-4385cfe6b360 (RizaFilm oral film label §4; second label — supports only the RizaFilm sentence)"
           ],
           "warnings_zh": [
             "dailymed:07e66554-bc85-4853-9f40-1249617630a9"
@@ -31901,6 +32077,12 @@
           "locator": "https://medlineplus.gov/druginfo/meds/a601109.html",
           "url": "https://medlineplus.gov/druginfo/meds/a601109.html",
           "verified_at": "2026-12-17"
+        },
+        {
+          "type": "dailymed",
+          "id": "8e36b946-cf2a-44d9-9ba7-4385cfe6b360",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e36b946-cf2a-44d9-9ba7-4385cfe6b360",
+          "locator": "RizaFilm oral film label §4; second label — supports only the RizaFilm sentence"
         }
       ],
       "provenance": {
@@ -31964,12 +32146,12 @@
           "輕度噁心、上腹不適、軟便腹瀉、黑毛舌、輕微皮疹、口腔或陰道念珠菌感染。"
         ],
         "serious_adverse_effects_en": [
-          "Anaphylaxis / angioedema, SJS / TEN / DRESS, Clostridioides difficile colitis, rare hemolytic anemia / interstitial nephritis.",
-          "Not found in the cited label, source needed: SJS, TEN, and DRESS."
+          "Anaphylaxis / angioedema, exfoliative dermatitis, Clostridioides difficile colitis, rare hemolytic anemia / interstitial nephritis.",
+          "Penicillin V may cause severe hypersensitivity, including anaphylaxis and exfoliative dermatitis. Severe cutaneous reactions, including SJS, TEN and DRESS, have been reported with beta-lactam antibiotics as a class. Suspected severe reactions require immediate drug discontinuation and urgent medical evaluation."
         ],
         "serious_adverse_effects_zh": [
-          "過敏性休克／血管性水腫、SJS／TEN／DRESS、困難梭狀芽孢桿菌腸炎、罕見溶血性貧血或間質性腎炎。",
-          "引用的標籤沒有寫，來源待補：SJS、TEN 與 DRESS。"
+          "過敏性休克／血管性水腫、剝脫性皮膚炎、困難梭狀芽孢桿菌腸炎、罕見溶血性貧血或間質性腎炎。",
+          "青黴素 V 可能引起嚴重過敏反應，包括過敏性休克及剝脫性皮膚炎。β-內醯胺類抗生素曾有 SJS、TEN 及 DRESS 等嚴重皮膚不良反應的類別性通報。疑似嚴重反應者須立即停藥並緊急就醫。"
         ],
         "drug_interactions_en": [
           "Probenecid (blocks renal tubular secretion -> raises penicillin levels); methotrexate (penicillins may reduce renal MTX clearance -> monitor MTX toxicity!); tetracyclines/bacteriostatic antibiotics (theoretical antagonism — avoid combining)."
@@ -32028,7 +32210,8 @@
             "dailymed:e73087af-d485-42e2-8821-51d906e3eeaf"
           ],
           "serious_adverse_effects_en": [
-            "dailymed:e73087af-d485-42e2-8821-51d906e3eeaf"
+            "dailymed:e73087af-d485-42e2-8821-51d906e3eeaf",
+            "DailyMed https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf (beta-lactam class warning; not a finding of this drug's own label)"
           ],
           "serious_adverse_effects_zh": [
             "dailymed:e73087af-d485-42e2-8821-51d906e3eeaf"
@@ -32078,6 +32261,12 @@
           "locator": "https://medlineplus.gov/druginfo/meds/a685015.html",
           "url": "https://medlineplus.gov/druginfo/meds/a685015.html",
           "verified_at": "2026-12-17"
+        },
+        {
+          "type": "dailymed",
+          "id": "969a421e-37d8-499e-9e89-67e210bd5d9d",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf",
+          "locator": "beta-lactam class warning; not a finding of this drug's own label"
         }
       ],
       "provenance": {
@@ -32131,10 +32320,10 @@
           "已知對頭孢呋辛或其他乙內醯胺類抗生素（含青黴素類、頭孢菌素類）過敏（如過敏性休克）者禁用。"
         ],
         "warnings_en": [
-          "Anaphylaxis / serious hypersensitivity (the label contraindicates cefuroxime after hypersensitivity to any beta-lactam, including penicillins; reported cross-reactivity with penicillins is low, ~1–2%, but any exception is the prescriber's decision, never after penicillin SJS/TEN/DRESS!), Clostridioides difficile diarrhea (CDAD), Jarisch-Herxheimer reaction when treating Lyme disease (transient fever/chills/myalgia in first 24h — NOT an allergy!), renal dose adjustment if CrCl <30 mL/min, seizure risk in unadjusted renal failure."
+          "Anaphylaxis / serious hypersensitivity (the label contraindicates cefuroxime after hypersensitivity to any beta-lactam, including penicillins; serious and potentially fatal allergic reactions can occur), Clostridioides difficile diarrhea (CDAD), Jarisch-Herxheimer reaction when treating Lyme disease (transient fever/chills/myalgia in first 24h — NOT an allergy!), renal dose adjustment if CrCl <30 mL/min, seizure risk in unadjusted renal failure."
         ],
         "warnings_zh": [
-          "過敏性休克（標籤規定對任何乙內醯胺類〔含青黴素〕過敏者禁用；文獻報告與青黴素交叉過敏率低，約 1–2%，但是否例外由處方醫師決定，曾因青黴素發生 SJS／TEN／DRESS 者一律避免）、困難梭狀芽孢桿菌腹瀉、治療萊姆病首 24 小時可能出現 Jarisch-Herxheimer 反應（非過敏！），及 CrCl <30 須腎損減量防癲癇毒性。"
+          "過敏性休克（標籤規定對任何乙內醯胺類〔含青黴素〕過敏者禁用；可能發生嚴重甚至致命的過敏反應）、困難梭狀芽孢桿菌腹瀉、治療萊姆病首 24 小時可能出現 Jarisch-Herxheimer 反應（非過敏！），及 CrCl <30 須腎損減量防癲癇毒性。"
         ],
         "adverse_effects_en": [
           "Diarrhea, nausea/vomiting, bitter taste (especially suspension), vaginitis/thrush, transient LFT/eosinophil elevation."
@@ -32143,12 +32332,12 @@
           "腹瀉、噁心嘔吐、藥液苦味、念珠菌陰道炎、短暫肝酵素輕升。"
         ],
         "serious_adverse_effects_en": [
-          "Anaphylaxis / SJS / TEN / DRESS, Clostridioides difficile colitis, neurotoxicity/seizures in severe renal impairment, rare hemolytic anemia.",
-          "Not found in the cited label, source needed: DRESS."
+          "Anaphylaxis / SJS / TEN, Clostridioides difficile colitis, neurotoxicity/seizures in severe renal impairment, rare hemolytic anemia.",
+          "Cefuroxime has been associated with serious hypersensitivity and severe cutaneous reactions, including Stevens–Johnson syndrome and toxic epidermal necrolysis. DRESS is a reported beta-lactam class reaction. Suspected severe cutaneous reactions require immediate discontinuation and medical assessment."
         ],
         "serious_adverse_effects_zh": [
-          "過敏性休克／SJS／TEN／DRESS、困難梭狀芽孢桿菌腸炎、重度腎衰神經抽搐毒性。",
-          "引用的標籤沒有寫，來源待補：DRESS。"
+          "過敏性休克／SJS／TEN、困難梭狀芽孢桿菌腸炎、重度腎衰神經抽搐毒性。",
+          "頭孢呋辛可能引起嚴重過敏及皮膚不良反應，包括史蒂文斯－強生症候群及毒性表皮壞死溶解症。DRESS 為 β-內醯胺類抗生素的類別性通報反應。疑似嚴重皮膚不良反應者須立即停藥並接受醫療評估。"
         ],
         "drug_interactions_en": [
           "ACID-REDUCING AGENTS (PPIs, H2 blockers, antacids -> LOWER gastric acidity and REDUCE oral cefuroxime axetil absorption -> separate antacids/avoid unnecessary PPIs and take tablets WITH FOOD for better absorption!); warfarin (may elevate INR via gut vitamin K flora drop); probenecid (raises AUC).",
@@ -32209,7 +32398,8 @@
             "dailymed:4d06a816-4e82-4327-950d-82ba83015227"
           ],
           "serious_adverse_effects_en": [
-            "dailymed:4d06a816-4e82-4327-950d-82ba83015227"
+            "dailymed:4d06a816-4e82-4327-950d-82ba83015227",
+            "DailyMed https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf (beta-lactam class warning; not a finding of this drug's own label)"
           ],
           "serious_adverse_effects_zh": [
             "dailymed:4d06a816-4e82-4327-950d-82ba83015227"
@@ -32259,6 +32449,12 @@
           "locator": "https://medlineplus.gov/druginfo/meds/a601206.html",
           "url": "https://medlineplus.gov/druginfo/meds/a601206.html",
           "verified_at": "2026-12-17"
+        },
+        {
+          "type": "dailymed",
+          "id": "969a421e-37d8-499e-9e89-67e210bd5d9d",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=969a421e-37d8-499e-9e89-67e210bd5d9d&type=pdf",
+          "locator": "beta-lactam class warning; not a finding of this drug's own label"
         }
       ],
       "provenance": {
@@ -33018,21 +33214,21 @@
         "boxed_warning_zh": [],
         "contraindications_en": [
           "Known allergy to polyethylene glycol.",
-          "Kidney disease, except under the advice and supervision of a doctor (OTC label \"do not use\")."
+          "Kidney disease, except under the advice and supervision of a doctor (OTC label \"do not use\").",
+          "Polyethylene glycol 3350 is contraindicated in known or suspected bowel obstruction. Symptoms suggestive of obstruction require medical evaluation before use."
         ],
         "contraindications_zh": [
           "對聚乙二醇過敏。",
-          "腎臟病（非經醫師指示與監督不可使用；成藥標籤「不要使用」）。"
+          "腎臟病（非經醫師指示與監督不可使用；成藥標籤「不要使用」）。",
+          "已知或疑似腸阻塞者禁用聚乙二醇 3350。出現疑似腸阻塞症狀時，須先接受醫療評估，不可自行服用。"
         ],
         "warnings_en": [
           "Do NOT use in patients with unexplained severe abdominal pain, nausea/vomiting, rectal bleeding, or sudden unexplained change in bowel habits >2 weeks without medical evaluation (rule out colorectal cancer or obstruction!).",
-          "Excessive/prolonged high-dose diarrhea can cause dehydration and electrolyte shifts in frail elderly or renal patients; note PEG 3350 laxative (17 g) differs from large-volume electrolyte colonoscopy bowel-prep solutions!",
-          "Do not use with known or suspected bowel obstruction (not in the cited OTC label; source needed)."
+          "Excessive/prolonged high-dose diarrhea can cause dehydration and electrolyte shifts in frail elderly or renal patients; note PEG 3350 laxative (17 g) differs from large-volume electrolyte colonoscopy bowel-prep solutions!"
         ],
         "warnings_zh": [
           "若伴不明原因劇烈腹痛、噁心嘔吐、血便或 50 歲以上排便習慣突變逾 2 週，不可僅自行服瀉藥而須先就醫排除腸阻塞或大腸癌！",
-          "過量致水瀉仍可能使高齡衰弱或腎病病人脫水與電解質失衡；日常 17 克緩瀉劑與大腸鏡清腸大劑量電解質配方不同。",
-          "已知或疑似腸阻塞者不可使用（引用的成藥標籤沒有寫，來源待補）。"
+          "過量致水瀉仍可能使高齡衰弱或腎病病人脫水與電解質失衡；日常 17 克緩瀉劑與大腸鏡清腸大劑量電解質配方不同。"
         ],
         "adverse_effects_en": [
           "Bloating, flatulence, mild abdominal cramping, nausea, loose/watery stools (dose-dependent — reduce dose if loose!)."
@@ -33085,7 +33281,8 @@
             "dailymed:48488531-5d04-4af6-e063-6294a90afe4b"
           ],
           "contraindications_en": [
-            "dailymed:48488531-5d04-4af6-e063-6294a90afe4b"
+            "dailymed:48488531-5d04-4af6-e063-6294a90afe4b",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef00202d-7a97-43df-adc7-c4043b54df03 (PEG 3350 prescription powder label; second label)"
           ],
           "contraindications_zh": [
             "dailymed:48488531-5d04-4af6-e063-6294a90afe4b"
@@ -33153,6 +33350,12 @@
           "locator": "https://medlineplus.gov/druginfo/meds/a603032.html",
           "url": "https://medlineplus.gov/druginfo/meds/a603032.html",
           "verified_at": "2026-12-17"
+        },
+        {
+          "type": "dailymed",
+          "id": "ef00202d-7a97-43df-adc7-c4043b54df03",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef00202d-7a97-43df-adc7-c4043b54df03",
+          "locator": "PEG 3350 prescription powder label; second label"
         }
       ],
       "provenance": {
@@ -33518,197 +33721,6 @@
           "FDA DailyMed SPL (Dec 16, 2026, setid edc31d33-0b6e-458c-9d69-859bbb58b0df): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=edc31d33-0b6e-458c-9d69-859bbb58b0df",
           "NIH RxNorm IN 1596 (bisacodyl): https://rxnav.nlm.nih.gov/REST/rxcui/1596/properties.json",
           "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a601027.html"
-        ]
-      }
-    },
-    {
-      "item_id": "package12.batch6.drug.levonorgestrel.add_record",
-      "op": "add_record",
-      "record_id": "drug.levonorgestrel",
-      "record": {
-        "id": "drug.levonorgestrel",
-        "name_en": "Levonorgestrel",
-        "name_zh": "左炔諾孕酮",
-        "brand_names_en": [
-          "Plan B One-Step (EC)",
-          "Mirena / Kyleena / Skyla (IUD)",
-          "Combined OCPs"
-        ],
-        "brand_names_zh": [
-          "左炔諾孕酮（Plan B One-Step (EC)）",
-          "左炔諾孕酮（Mirena / Kyleena / Skyla (IUD)）",
-          "左炔諾孕酮（Combined OCPs）"
-        ],
-        "drugclass_id": "drugclass.progestins",
-        "drugsystem_ids": [
-          "drugsystem.endocrine"
-        ],
-        "drugtarget_id": "drugtarget.progesterone_receptor",
-        "rxnorm_rxcui": "6373",
-        "site_of_action_en": "Hypothalamic-pituitary-ovarian axis, cervical mucus, and endometrial progesterone receptors",
-        "site_of_action_zh": "下視丘—腦下垂體—卵巢軸、子宮頸黏液與子宮內膜黃體素受體",
-        "mechanism_en": "Synthetic second-generation progestin acting by thickening cervical mucus, thinning endometrium (IUDs — markedly cutting menstrual bleeding!), and delaying/inhibiting the LH ovulation surge (oral 1.5 mg emergency contraception — does NOT disrupt an already implanted pregnancy!).",
-        "mechanism_zh": "第二代合成黃體素，藉由增稠子宮頸黏液、使子宮內膜變薄（子宮內投藥系統顯著減少經血量！）及延後排卵前 LH 高峰（事後緊急避孕 1.5 mg——對已著床懷孕無流產作用！）。",
-        "indications_en": [
-          "Long-acting reversible contraception & heavy menstrual bleeding (levonorgestrel-releasing IUDs: Mirena/Kyleena/Liletta/Skyla), emergency contraception (OTC 1.5 mg single tablet within 72h — best ASAP!), and combined oral contraceptive component."
-        ],
-        "indications_zh": [
-          "長效可逆子宮內避孕系統與月經過多治療（Mirena 等 IUD）、非處方事後緊急避孕（性行為後 72 小時內愈早愈好）及複方口服避孕藥成分。"
-        ],
-        "boxed_warning_en": [],
-        "boxed_warning_zh": [],
-        "contraindications_en": [
-          "Emergency contraceptive pill (cited OTC label): do not use after any allergic reaction to levonorgestrel, if already pregnant (it will not work), or for regular birth control.",
-          "Levonorgestrel IUD (Mirena label §4): pregnancy or suspected pregnancy; use as emergency contraception; uterine anomaly that distorts the cavity; acute PID, or past PID without a later intrauterine pregnancy; postpartum endometritis or infected abortion in the past 3 months; untreated acute cervicitis or vaginitis; uterine or cervical malignancy; breast or other progestin-sensitive cancer, now or past; uterine bleeding of unknown cause; acute liver disease or liver tumor; conditions that raise the risk of pelvic infection; an IUD still in place; hypersensitivity to any component."
-        ],
-        "contraindications_zh": [
-          "事後避孕藥（引用的成藥標籤）：曾對 levonorgestrel 過敏、已懷孕（不會有效），或作為常規避孕者，不可使用。",
-          "Levonorgestrel 子宮內投藥系統（Mirena 標籤 §4）：懷孕或疑似懷孕；作為事後避孕；使子宮腔變形的異常；急性骨盆腔炎，或曾患骨盆腔炎且之後未曾子宮內懷孕；過去 3 個月內產後子宮內膜炎或感染性流產；未治療的急性子宮頸炎或陰道炎；子宮或子宮頸惡性腫瘤；現有或曾有乳癌或其他黃體素敏感癌症；原因不明之子宮出血；急性肝病或肝腫瘤；易發生骨盆感染的狀況；體內仍有子宮內避孕器；對任一成分過敏。"
-        ],
-        "warnings_en": [
-          "CRITICAL ECTOPIC PREGNANCY ALERT: If pregnancy occurs despite levonorgestrel IUD or emergency contraception, rule out ECTOPIC PREGNANCY IMMEDIATELY (acute unilateral pelvic pain + spotting/dizziness -> ED!).",
-          "IUD-specific risks: uterine perforation (rare, higher during postpartum/lactation insertion), expulsion, PID (first 20 days post-insertion), benign ovarian cysts, amenorrhea/spotting (expected!). Emergency contraception efficacy declines with BMI >=25–30 kg/m2 (ulipristal acetate or copper/LNG IUD more effective!) and strong CYP3A4 inducers (rifampin, carbamazepine, St. John's wort -> reduced efficacy!)."
-        ],
-        "warnings_zh": [
-          "關鍵子宮外孕紅旗：若配戴 IUD 或服事後藥後仍受孕（月經延遲逾 1 週併單側下腹劇痛／頭暈出血），必須立即就醫排除致命子宮外孕！",
-          "IUD 風險含罕見子宮穿孔、脫落、置入首 20 天骨盆炎及預期性點狀出血／閉經；事後藥於高 BMI 族群及併用強效 CYP3A4 誘導劑（如貫葉連翹、卡馬西平）時避孕效力下降！"
-        ],
-        "adverse_effects_en": [
-          "Irregular spotting/bleeding changes (or light/absent periods with Mirena IUD), mild abdominal cramping, nausea, breast tenderness, headache, mild acne/mood shifts."
-        ],
-        "adverse_effects_zh": [
-          "不規則點狀出血或月經量劇減／閉經（Mirena IUD 常見預期效應）、輕度下腹悶痛、噁心、乳房脹痛、頭痛、輕微痘痘。"
-        ],
-        "serious_adverse_effects_en": [
-          "Ruptured ectopic pregnancy (if contraceptive failure), IUD uterine perforation/embedment, pelvic inflammatory disease/sepsis (early post-insertion), anaphylaxis (rare)."
-        ],
-        "serious_adverse_effects_zh": [
-          "避孕失敗併發子宮外孕破裂、IUD 子宮穿孔、置入初期骨盆腔炎敗血症。"
-        ],
-        "drug_interactions_en": [
-          "Strong CYP3A4 inducers (rifampin, carbamazepine, phenytoin, topiramate >=200 mg, efavirenz, ST. JOHN'S WORT!) markedly accelerate oral levonorgestrel clearance -> CONTRACEPTIVE FAILURE (NOTE: LNG-IUD acts locally in uterus so systemic CYP3A4 inducers do NOT impair Mirena efficacy!)."
-        ],
-        "drug_interactions_zh": [
-          "強效 CYP3A4 誘導劑（利福平、卡馬西平、苯妥英、貫葉連翹）顯著降低「口服」左炔諾孕酮避孕效力致意外懷孕！（註：局部子宮內 Mirena IUD 避孕效力不受全身 CYP 誘導影響！）。"
-        ],
-        "pregnancy_lactation_en": "Emergency contraceptive tablet (OTC label): do not use if you are already pregnant, because it will not work; the label has no breast-feeding statement. IUD: contraindicated in pregnancy; if pregnancy occurs, refer promptly to an obstetric provider.",
-        "pregnancy_lactation_zh": "事後避孕藥（非處方標籤）：已懷孕者請勿使用，因為不會有效；標籤沒有哺乳說明。子宮內避孕器：懷孕時禁用，若意外懷孕須儘速轉婦產科處理。",
-        "monitoring_requirements_en": [
-          "Pregnancy test if menses delayed >1 week after EC or new pregnancy symptoms with IUD, IUD string check, STI screening prior to insertion, and warning signs of ectopic pregnancy or PID."
-        ],
-        "monitoring_requirements_zh": [
-          "服事後藥月經延遲逾 1 週即驗孕；IUD 追蹤線頭與骨盆感染／子宮外孕警訊。"
-        ],
-        "herb_drug_interaction_note_en": "CRITICAL: STRICTLY AVOID St. John's wort (Guan Ye Lian Qiao) with oral levonorgestrel (emergency contraception or OCPs -> CYP3A4 induction causes contraceptive failure & breakthrough bleeding!).",
-        "herb_drug_interaction_note_zh": "關鍵交互：嚴禁與「口服」左炔諾孕酮（事後藥或口服避孕藥）併用貫葉連翹（強力誘導 CYP3A4 導致避孕失敗與異常出血！）。",
-        "acupuncture_note_en": "High-yield clinical triage: (1) If a patient with a Mirena IUD has no periods, recognize this is expected local endometrial thinning — NOT pathological TCM amenorrhea needing blood-moving emmenagogues! (2) Acute unilateral pelvic pain + spotting + dizziness -> IMMEDIATE ED for ruptured ectopic pregnancy!",
-        "acupuncture_note_zh": "門診必知：（1）配戴 Mirena 子宮內避孕器常見月經極少或無月經屬局部內膜變薄之預期作用，切勿誤作病態閉經而強行破血通經！（2）單側下腹劇痛合併出血頭暈立即急診排除子宮外孕！",
-        "dailymed_setid": "49008f10-8a70-3c08-e063-6294a90a44a3",
-        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49008f10-8a70-3c08-e063-6294a90a44a3",
-        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a610021.html",
-        "review_status": "draft",
-        "drugtarget_ids": [
-          "drugtarget.progesterone_receptor"
-        ],
-        "field_sources": {
-          "mechanism_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "mechanism_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "indications_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "indications_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "contraindications_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3",
-            "dailymed:dcbd6aa2-b3fa-479a-a676-56ea742962fc#CONTRAINDICATIONS"
-          ],
-          "contraindications_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3",
-            "dailymed:dcbd6aa2-b3fa-479a-a676-56ea742962fc"
-          ],
-          "warnings_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "warnings_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "adverse_effects_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "adverse_effects_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "serious_adverse_effects_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "serious_adverse_effects_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "drug_interactions_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "drug_interactions_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "pregnancy_lactation_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "pregnancy_lactation_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "monitoring_requirements_en": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ],
-          "monitoring_requirements_zh": [
-            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
-          ]
-        },
-        "dailymed_url_kind": "verified_exact",
-        "medlineplus_url_kind": "verified_exact",
-        "medlineplus_title": "Levonorgestrel",
-        "medlineplus_verified_on": "2026-12-22"
-      },
-      "sources": [
-        {
-          "type": "dailymed",
-          "title": "LEVONORGESTREL TABLET [YYBA CORP] (Published Dec 16, 2026)",
-          "locator": "setid:49008f10-8a70-3c08-e063-6294a90a44a3",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49008f10-8a70-3c08-e063-6294a90a44a3",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "rxnorm",
-          "title": "RxNorm IN 6373 (levonorgestrel)",
-          "locator": "RxCUI:6373 (TTY:IN)",
-          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6373/properties.json",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "url",
-          "title": "MedlinePlus Drug Information: Levonorgestrel",
-          "locator": "https://medlineplus.gov/druginfo/meds/a610021.html",
-          "url": "https://medlineplus.gov/druginfo/meds/a610021.html",
-          "verified_at": "2026-12-17"
-        },
-        {
-          "type": "dailymed",
-          "id": "dcbd6aa2-b3fa-479a-a676-56ea742962fc",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dcbd6aa2-b3fa-479a-a676-56ea742962fc",
-          "locator": "MIRENA (LEVONORGESTREL) INTRAUTERINE DEVICE [BAYER HEALTHCARE PHARMACEUTICALS] (SPL v20, Nov 17, 2025)"
-        }
-      ],
-      "provenance": {
-        "rxnorm_tty": "IN",
-        "rxnorm_ingredient_name": "levonorgestrel",
-        "sources": [
-          "FDA DailyMed SPL (Dec 16, 2026, setid 49008f10-8a70-3c08-e063-6294a90a44a3): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49008f10-8a70-3c08-e063-6294a90a44a3",
-          "NIH RxNorm IN 6373 (levonorgestrel): https://rxnav.nlm.nih.gov/REST/rxcui/6373/properties.json",
-          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a610021.html"
         ]
       }
     },

@@ -50,8 +50,8 @@
   ],
   "counts": {
     "drugs": 161,
-    "drugs_reviewable": 153,
-    "drugs_held": 8,
+    "drugs_reviewable": 152,
+    "drugs_held": 9,
     "systems": 3,
     "classes": 81,
     "targets": 62,
@@ -770,7 +770,31 @@
           "reason_zh": "同意維持缺口,不硬掛複方標籤。"
         }
       ]
-    }
+    },
+    "split_by_product_type": [
+      {
+        "id": "drug.levonorgestrel",
+        "reason_zh": "SOL 2026-12-24 P12-21:單方緊急避孕藥、子宮內投藥系統、含雌激素複方避孕藥要拆成三種產品,複方禁忌不得套到單方。拆好前不入庫。",
+        "split_into": [
+          {
+            "product": "levonorgestrel 1.5 mg emergency contraceptive tablet (OTC)",
+            "label": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49008f10-8a70-3c08-e063-6294a90a44a3",
+            "from": "contraindications[0]"
+          },
+          {
+            "product": "levonorgestrel intrauterine system (Mirena)",
+            "label": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dcbd6aa2-b3fa-479a-a676-56ea742962fc",
+            "from": "contraindications[1]"
+          },
+          {
+            "product": "levonorgestrel / ethinyl estradiol combined oral contraceptive",
+            "label": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=58e85e02-93e7-42ba-b8f5-a36290c68423&type=display",
+            "contraindications_en": "Levonorgestrel/ethinyl estradiol combined oral contraceptives are contraindicated in women older than 35 who smoke; those at high risk of arterial or venous thrombosis, including previous DVT/PE, cerebrovascular disease, coronary artery disease, thrombogenic cardiac conditions or hypercoagulability; uncontrolled hypertension or hypertension with vascular disease; specified high-risk diabetes; migraine with aura or focal neurological symptoms, or any migraine in women older than 35; current or previous breast cancer; liver tumors, acute viral hepatitis or decompensated cirrhosis; unexplained abnormal uterine bleeding; and use of ombitasvir/paritaprevir/ritonavir with or without dasabuvir. Boxed warning: smoking increases serious cardiovascular risk associated with combined oral contraceptives.",
+            "contraindications_zh": "左炔諾孕酮／炔雌醇複方口服避孕藥禁用於超過35歲且吸菸的女性；動脈或靜脈血栓高風險者，包括曾有深部靜脈血栓或肺栓塞、腦血管疾病、冠狀動脈疾病、易致血栓的心臟疾病或高凝血狀態；未控制高血壓或伴血管疾病的高血壓；標籤指定的高風險糖尿病；先兆性偏頭痛、伴局部神經症狀的頭痛，或超過35歲女性的任何偏頭痛；現有或既往乳癌；肝腫瘤、急性病毒性肝炎或失代償性肝硬化；原因不明的異常子宮出血；以及使用含 ombitasvir/paritaprevir/ritonavir（無論是否合併 dasabuvir）的藥物組合。黑框警告：吸菸會增加複方口服避孕藥相關的嚴重心血管事件風險。"
+          }
+        ]
+      }
+    ]
   },
   "drug_target_changes": [
     {
@@ -2749,5 +2773,426 @@
     ],
     "left_out_zh": "卡上沒有、這次只列不補(次要、單一個案或給藥操作):lamotrigine §5.13、pramipexole §5.8、medroxyprogesterone §5.9,以及判讀檢驗、駕駛、REMS 等小標",
     "limit_zh": "45 份標籤沒有第 5 節小標,只做了①"
+  },
+  "sol_verdict_2026_12_24": {
+    "basis_zh": "SOL 逐條裁定 36 條來源缺口(原文:claude/sol-c3-verdict-20261224 的 docs/research_packs/sol_batches_20261224/SOL_VERDICT_P12.md)。裁的是指定的句子,不是整張卡;整包仍待修訂後的臨床安全覆審,Production Authorization = NOT_GRANTED。",
+    "reviewed_sha": "c06c1c59",
+    "tally": {
+      "REVISE": 24,
+      "DELETE": 3,
+      "SWAP_SOURCE": 8,
+      "KEEP_HOLD": 1
+    },
+    "applied": [
+      {
+        "id": "P12-1",
+        "verdict": "REVISE",
+        "record_id": "drug.lithium",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-2",
+        "verdict": "DELETE",
+        "record_id": "drug.lithium",
+        "note_zh": "卡上本來就沒有這條舊禁忌,不必改"
+      },
+      {
+        "id": "P12-3",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.sotalol",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-4",
+        "verdict": "REVISE",
+        "record_id": "drug.sotalol",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-5",
+        "verdict": "REVISE",
+        "record_id": "drug.sotalol",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-6",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.diazepam",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-7",
+        "verdict": "REVISE",
+        "record_id": "drug.amphetamine",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-8",
+        "verdict": "REVISE",
+        "record_id": "drug.rizatriptan",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-9",
+        "verdict": "REVISE",
+        "record_id": "drug.clarithromycin",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-10",
+        "verdict": "REVISE",
+        "record_id": "drug.cefuroxime",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-11",
+        "verdict": "DELETE",
+        "record_id": "drug.hydralazine",
+        "note_zh": "卡上已沒有「未併用 β 阻斷劑時」但書,不必改"
+      },
+      {
+        "id": "P12-12",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.polyethylene_glycol",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-13",
+        "verdict": "REVISE",
+        "record_id": "drug.methotrexate",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-14",
+        "verdict": "REVISE",
+        "record_id": "drug.haloperidol",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-15",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.fluconazole",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh"
+        ]
+      },
+      {
+        "id": "P12-16",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.nifedipine",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-17",
+        "verdict": "REVISE",
+        "record_id": "drug.nifedipine",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-18",
+        "verdict": "REVISE",
+        "record_id": "drug.canagliflozin",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-19",
+        "verdict": "REVISE",
+        "record_id": "drug.adalimumab",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-20",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.indomethacin",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh",
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-21",
+        "verdict": "REVISE",
+        "record_id": "drug.levonorgestrel",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh"
+        ]
+      },
+      {
+        "id": "P12-22",
+        "verdict": "REVISE",
+        "record_id": "drug.levonorgestrel",
+        "fields": [
+          "contraindications_en",
+          "contraindications_zh"
+        ]
+      },
+      {
+        "id": "P12-23",
+        "verdict": "REVISE",
+        "record_id": "drug.mycophenolate",
+        "fields": [
+          "drug_interactions_en",
+          "drug_interactions_zh",
+          "pregnancy_lactation_en",
+          "pregnancy_lactation_zh",
+          "monitoring_requirements_en",
+          "monitoring_requirements_zh",
+          "patient_education_en",
+          "patient_education_zh"
+        ]
+      },
+      {
+        "id": "P12-24",
+        "verdict": "REVISE",
+        "record_id": "drug.propylthiouracil",
+        "fields": [
+          "indications_en",
+          "indications_zh"
+        ]
+      },
+      {
+        "id": "P12-25",
+        "verdict": "REVISE",
+        "record_id": "drug.denosumab",
+        "fields": [
+          "warnings_en",
+          "warnings_zh"
+        ]
+      },
+      {
+        "id": "P12-26",
+        "verdict": "REVISE",
+        "record_id": "drug.liothyronine",
+        "note_zh": "卡上已照標籤寫嚴重或危及生命,沒有猝死"
+      },
+      {
+        "id": "P12-27",
+        "verdict": "REVISE",
+        "record_id": "drug.azathioprine",
+        "fields": [
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh",
+          "drug_interactions_en",
+          "drug_interactions_zh"
+        ]
+      },
+      {
+        "id": "P12-28",
+        "verdict": "KEEP_HOLD",
+        "record_id": "drug.chlorthalidone",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh",
+          "acupuncture_note_en",
+          "acupuncture_note_zh"
+        ]
+      },
+      {
+        "id": "P12-29",
+        "verdict": "REVISE",
+        "record_id": "drug.cephalexin",
+        "fields": [
+          "warnings_en",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-30",
+        "verdict": "REVISE",
+        "record_id": "drug.ceftriaxone",
+        "fields": [
+          "warnings_en",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-31",
+        "verdict": "REVISE",
+        "record_id": "drug.cefuroxime",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-32",
+        "verdict": "REVISE",
+        "record_id": "drug.penicillin_v",
+        "fields": [
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-33",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.finasteride",
+        "fields": [
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-34",
+        "verdict": "DELETE",
+        "record_id": "drug.methimazole",
+        "fields": [
+          "warnings_en",
+          "warnings_zh",
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      },
+      {
+        "id": "P12-35",
+        "verdict": "SWAP_SOURCE",
+        "record_id": "drug.azathioprine",
+        "fields": [
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh",
+          "drug_interactions_en",
+          "drug_interactions_zh"
+        ]
+      },
+      {
+        "id": "P12-36",
+        "verdict": "REVISE",
+        "record_id": "drug.sucralfate",
+        "fields": [
+          "serious_adverse_effects_en",
+          "serious_adverse_effects_zh"
+        ]
+      }
+    ],
+    "held_text": [
+      {
+        "id": "P12-28",
+        "record_id": "drug.chlorthalidone",
+        "verdict": "KEEP_HOLD",
+        "reason_zh": "SOL:有個案報告,但沒有符合來源白名單的標籤或指引;暫隱,找到正式來源才放回。",
+        "hidden": [
+          {
+            "field": "warnings_en",
+            "text": "Severe hypokalemia or hyponatremia (arrhythmias, seizures, confusion), acute angle-closure glaucoma / acute myopia (sulfonamide-derived idiosyncratic reaction), severe cutaneous reactions (SJS/TEN), pancreatitis, acute kidney injury/volume depletion."
+          },
+          {
+            "field": "warnings_zh",
+            "text": "重度低血鉀或低血鈉（心律不整、抽搐、意識混亂）、急性隅角閉鎖性青光眼／急性近視（磺胺衍生物特異反應）、重度皮膚不良反應（SJS/TEN）、胰臟炎、急性腎損傷／脫水。"
+          },
+          {
+            "field": "serious_adverse_effects_en",
+            "text": "Severe hypokalemia or hyponatremia (arrhythmias, seizures, confusion), acute angle-closure glaucoma / acute myopia (sulfonamide-derived idiosyncratic reaction), severe cutaneous reactions (SJS/TEN), pancreatitis, acute kidney injury/volume depletion."
+          },
+          {
+            "field": "serious_adverse_effects_zh",
+            "text": "重度低血鉀或低血鈉（心律不整、抽搐、意識混亂）、急性隅角閉鎖性青光眼／急性近視（磺胺衍生物特異反應）、重度皮膚不良反應（SJS/TEN）、胰臟炎、急性腎損傷／脫水。"
+          },
+          {
+            "field": "acupuncture_note_en",
+            "text": "Assess hydration, orthostatic dizziness, and muscle cramps/weakness before needling; sudden acute eye pain + halos/blurred vision in first days/weeks = ophthalmic emergency (acute angle-closure glaucoma -> immediate ED referral!)."
+          },
+          {
+            "field": "acupuncture_note_zh",
+            "text": "針刺前評估水分狀態、頭暈及肌肉抽筋無力（低血鉀／低血鈉警訊）；服藥初期若突發劇烈眼痛、視力模糊或見光暈屬急性隅角閉鎖性青光眼急症，須立即急診轉介！"
+          }
+        ]
+      }
+    ],
+    "class_warning_only_zh": "DRESS(cephalexin、ceftriaxone、cefuroxime、penicillin V)只寫成 β-內醯胺類別警告,不算個別標籤已核實。"
+  },
+  "landing_dependencies": {
+    "checked_on": "2026-12-24",
+    "checked_against": "origin/main e87d62a3, validate-pharm-standard.js --worklist after a simulated apply",
+    "open": [
+      {
+        "file": "data/pharmacology/dailymed_api_responses.json",
+        "missing_cards": 152,
+        "why": "dailymed_setid 沒有當日實抓的標籤登記;入庫前用 scripts/refresh-dailymed-evidence.js 的做法逐張實抓"
+      },
+      {
+        "file": "data/pharmacology/medlineplus_verified_links.json",
+        "missing_cards": 152,
+        "why": "medlineplus_url 標 verified_exact,但登記檔沒有這 152 筆佐證"
+      }
+    ],
+    "note": "棘輪對 main 無退步不代表可入庫;這兩份登記補齊前,整包一入庫藥理卡驗證器會多 304 條 P0。"
   }
 }

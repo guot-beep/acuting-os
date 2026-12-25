@@ -3,7 +3,7 @@
   "package_id": "package12_atomic",
   "branch": "claude/p12-atomic-20261221",
   "batch": "drugs_held",
-  "scope": "退回 Antigravity 修正的 8 張(原因見 master_manifest.return_to_antigravity),不要落庫",
+  "scope": "退回 Antigravity 修正的 9 張(原因見 master_manifest.return_to_antigravity),不要落庫",
   "items": [
     {
       "item_id": "package12.batch6.drug.indapamide.add_record",
@@ -1454,6 +1454,199 @@
           "FDA DailyMed SPL (Dec 16, 2026, setid cfa297a6-1cc7-4751-b8ea-0e57965f1ca9): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfa297a6-1cc7-4751-b8ea-0e57965f1ca9",
           "NIH RxNorm IN 4124 (ethinyl estradiol): https://rxnav.nlm.nih.gov/REST/rxcui/4124/properties.json",
           "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a625049.html"
+        ]
+      }
+    },
+    {
+      "item_id": "package12.batch6.drug.levonorgestrel.add_record",
+      "op": "add_record",
+      "record_id": "drug.levonorgestrel",
+      "record": {
+        "id": "drug.levonorgestrel",
+        "name_en": "Levonorgestrel",
+        "name_zh": "左炔諾孕酮",
+        "brand_names_en": [
+          "Plan B One-Step (EC)",
+          "Mirena / Kyleena / Skyla (IUD)",
+          "Combined OCPs"
+        ],
+        "brand_names_zh": [
+          "左炔諾孕酮（Plan B One-Step (EC)）",
+          "左炔諾孕酮（Mirena / Kyleena / Skyla (IUD)）",
+          "左炔諾孕酮（Combined OCPs）"
+        ],
+        "drugclass_id": "drugclass.progestins",
+        "drugsystem_ids": [
+          "drugsystem.endocrine"
+        ],
+        "drugtarget_id": "drugtarget.progesterone_receptor",
+        "rxnorm_rxcui": "6373",
+        "site_of_action_en": "Hypothalamic-pituitary-ovarian axis, cervical mucus, and endometrial progesterone receptors",
+        "site_of_action_zh": "下視丘—腦下垂體—卵巢軸、子宮頸黏液與子宮內膜黃體素受體",
+        "mechanism_en": "Synthetic second-generation progestin acting by thickening cervical mucus, thinning endometrium (IUDs — markedly cutting menstrual bleeding!), and delaying/inhibiting the LH ovulation surge (oral 1.5 mg emergency contraception — does NOT disrupt an already implanted pregnancy!).",
+        "mechanism_zh": "第二代合成黃體素，藉由增稠子宮頸黏液、使子宮內膜變薄（子宮內投藥系統顯著減少經血量！）及延後排卵前 LH 高峰（事後緊急避孕 1.5 mg——對已著床懷孕無流產作用！）。",
+        "indications_en": [
+          "Long-acting reversible contraception & heavy menstrual bleeding (levonorgestrel-releasing IUDs: Mirena/Kyleena/Liletta/Skyla), emergency contraception (OTC 1.5 mg single tablet within 72h — best ASAP!), and combined oral contraceptive component."
+        ],
+        "indications_zh": [
+          "長效可逆子宮內避孕系統與月經過多治療（Mirena 等 IUD）、非處方事後緊急避孕（性行為後 72 小時內愈早愈好）及複方口服避孕藥成分。"
+        ],
+        "boxed_warning_en": [],
+        "boxed_warning_zh": [],
+        "contraindications_en": [
+          "Emergency contraceptive pill (cited OTC label): do not use after any allergic reaction to levonorgestrel, if already pregnant (it will not work), or for regular birth control.",
+          "Levonorgestrel IUD (Mirena label §4): pregnancy or suspected pregnancy; use as emergency contraception; uterine anomaly that distorts the cavity; acute PID, or past PID without a later intrauterine pregnancy; postpartum endometritis or infected abortion in the past 3 months; untreated acute cervicitis or vaginitis; uterine or cervical malignancy; breast or other progestin-sensitive cancer, now or past; uterine bleeding of unknown cause; acute liver disease; benign or malignant liver tumor; conditions that raise the risk of pelvic infection; an IUD still in place; hypersensitivity to any component.",
+          "Apply the contraindications of the specific levonorgestrel formulation."
+        ],
+        "contraindications_zh": [
+          "事後避孕藥（引用的成藥標籤）：曾對 levonorgestrel 過敏、已懷孕（不會有效），或作為常規避孕者，不可使用。",
+          "Levonorgestrel 子宮內投藥系統（Mirena 標籤 §4）：懷孕或疑似懷孕；作為事後避孕；使子宮腔變形的異常；急性骨盆腔炎，或曾患骨盆腔炎且之後未曾子宮內懷孕；過去 3 個月內產後子宮內膜炎或感染性流產；未治療的急性子宮頸炎或陰道炎；子宮或子宮頸惡性腫瘤；現有或曾有乳癌或其他黃體素敏感癌症；原因不明之子宮出血；急性肝病；良性或惡性肝腫瘤；易發生骨盆感染的狀況；體內仍有子宮內避孕器；對任一成分過敏。",
+          "其他左炔諾孕酮劑型須依各自產品標籤判定禁忌。"
+        ],
+        "warnings_en": [
+          "CRITICAL ECTOPIC PREGNANCY ALERT: If pregnancy occurs despite levonorgestrel IUD or emergency contraception, rule out ECTOPIC PREGNANCY IMMEDIATELY (acute unilateral pelvic pain + spotting/dizziness -> ED!).",
+          "IUD-specific risks: uterine perforation (rare, higher during postpartum/lactation insertion), expulsion, PID (first 20 days post-insertion), benign ovarian cysts, amenorrhea/spotting (expected!). Emergency contraception efficacy declines with BMI >=25–30 kg/m2 (ulipristal acetate or copper/LNG IUD more effective!) and strong CYP3A4 inducers (rifampin, carbamazepine, St. John's wort -> reduced efficacy!)."
+        ],
+        "warnings_zh": [
+          "關鍵子宮外孕紅旗：若配戴 IUD 或服事後藥後仍受孕（月經延遲逾 1 週併單側下腹劇痛／頭暈出血），必須立即就醫排除致命子宮外孕！",
+          "IUD 風險含罕見子宮穿孔、脫落、置入首 20 天骨盆炎及預期性點狀出血／閉經；事後藥於高 BMI 族群及併用強效 CYP3A4 誘導劑（如貫葉連翹、卡馬西平）時避孕效力下降！"
+        ],
+        "adverse_effects_en": [
+          "Irregular spotting/bleeding changes (or light/absent periods with Mirena IUD), mild abdominal cramping, nausea, breast tenderness, headache, mild acne/mood shifts."
+        ],
+        "adverse_effects_zh": [
+          "不規則點狀出血或月經量劇減／閉經（Mirena IUD 常見預期效應）、輕度下腹悶痛、噁心、乳房脹痛、頭痛、輕微痘痘。"
+        ],
+        "serious_adverse_effects_en": [
+          "Ruptured ectopic pregnancy (if contraceptive failure), IUD uterine perforation/embedment, pelvic inflammatory disease/sepsis (early post-insertion), anaphylaxis (rare)."
+        ],
+        "serious_adverse_effects_zh": [
+          "避孕失敗併發子宮外孕破裂、IUD 子宮穿孔、置入初期骨盆腔炎敗血症。"
+        ],
+        "drug_interactions_en": [
+          "Strong CYP3A4 inducers (rifampin, carbamazepine, phenytoin, topiramate >=200 mg, efavirenz, ST. JOHN'S WORT!) markedly accelerate oral levonorgestrel clearance -> CONTRACEPTIVE FAILURE (NOTE: LNG-IUD acts locally in uterus so systemic CYP3A4 inducers do NOT impair Mirena efficacy!)."
+        ],
+        "drug_interactions_zh": [
+          "強效 CYP3A4 誘導劑（利福平、卡馬西平、苯妥英、貫葉連翹）顯著降低「口服」左炔諾孕酮避孕效力致意外懷孕！（註：局部子宮內 Mirena IUD 避孕效力不受全身 CYP 誘導影響！）。"
+        ],
+        "pregnancy_lactation_en": "Emergency contraceptive tablet (OTC label): do not use if you are already pregnant, because it will not work; the label has no breast-feeding statement. IUD: contraindicated in pregnancy; if pregnancy occurs, refer promptly to an obstetric provider.",
+        "pregnancy_lactation_zh": "事後避孕藥（非處方標籤）：已懷孕者請勿使用，因為不會有效；標籤沒有哺乳說明。子宮內避孕器：懷孕時禁用，若意外懷孕須儘速轉婦產科處理。",
+        "monitoring_requirements_en": [
+          "Pregnancy test if menses delayed >1 week after EC or new pregnancy symptoms with IUD, IUD string check, STI screening prior to insertion, and warning signs of ectopic pregnancy or PID."
+        ],
+        "monitoring_requirements_zh": [
+          "服事後藥月經延遲逾 1 週即驗孕；IUD 追蹤線頭與骨盆感染／子宮外孕警訊。"
+        ],
+        "herb_drug_interaction_note_en": "CRITICAL: STRICTLY AVOID St. John's wort (Guan Ye Lian Qiao) with oral levonorgestrel (emergency contraception or OCPs -> CYP3A4 induction causes contraceptive failure & breakthrough bleeding!).",
+        "herb_drug_interaction_note_zh": "關鍵交互：嚴禁與「口服」左炔諾孕酮（事後藥或口服避孕藥）併用貫葉連翹（強力誘導 CYP3A4 導致避孕失敗與異常出血！）。",
+        "acupuncture_note_en": "High-yield clinical triage: (1) If a patient with a Mirena IUD has no periods, recognize this is expected local endometrial thinning — NOT pathological TCM amenorrhea needing blood-moving emmenagogues! (2) Acute unilateral pelvic pain + spotting + dizziness -> IMMEDIATE ED for ruptured ectopic pregnancy!",
+        "acupuncture_note_zh": "門診必知：（1）配戴 Mirena 子宮內避孕器常見月經極少或無月經屬局部內膜變薄之預期作用，切勿誤作病態閉經而強行破血通經！（2）單側下腹劇痛合併出血頭暈立即急診排除子宮外孕！",
+        "dailymed_setid": "49008f10-8a70-3c08-e063-6294a90a44a3",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49008f10-8a70-3c08-e063-6294a90a44a3",
+        "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a610021.html",
+        "review_status": "draft",
+        "drugtarget_ids": [
+          "drugtarget.progesterone_receptor"
+        ],
+        "field_sources": {
+          "mechanism_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "mechanism_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "indications_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "indications_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "contraindications_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dcbd6aa2-b3fa-479a-a676-56ea742962fc (second label; CONTRAINDICATIONS)"
+          ],
+          "contraindications_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3",
+            "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dcbd6aa2-b3fa-479a-a676-56ea742962fc (second label)"
+          ],
+          "warnings_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "warnings_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "adverse_effects_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "adverse_effects_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "serious_adverse_effects_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "serious_adverse_effects_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "drug_interactions_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "drug_interactions_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "pregnancy_lactation_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "pregnancy_lactation_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "monitoring_requirements_en": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ],
+          "monitoring_requirements_zh": [
+            "dailymed:49008f10-8a70-3c08-e063-6294a90a44a3"
+          ]
+        },
+        "dailymed_url_kind": "verified_exact",
+        "medlineplus_url_kind": "verified_exact",
+        "medlineplus_title": "Levonorgestrel",
+        "medlineplus_verified_on": "2026-12-22"
+      },
+      "sources": [
+        {
+          "type": "dailymed",
+          "title": "LEVONORGESTREL TABLET [YYBA CORP] (Published Dec 16, 2026)",
+          "locator": "setid:49008f10-8a70-3c08-e063-6294a90a44a3",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49008f10-8a70-3c08-e063-6294a90a44a3",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "rxnorm",
+          "title": "RxNorm IN 6373 (levonorgestrel)",
+          "locator": "RxCUI:6373 (TTY:IN)",
+          "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6373/properties.json",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Drug Information: Levonorgestrel",
+          "locator": "https://medlineplus.gov/druginfo/meds/a610021.html",
+          "url": "https://medlineplus.gov/druginfo/meds/a610021.html",
+          "verified_at": "2026-12-17"
+        },
+        {
+          "type": "dailymed",
+          "id": "dcbd6aa2-b3fa-479a-a676-56ea742962fc",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dcbd6aa2-b3fa-479a-a676-56ea742962fc",
+          "locator": "MIRENA (LEVONORGESTREL) INTRAUTERINE DEVICE [BAYER HEALTHCARE PHARMACEUTICALS] (SPL v20, Nov 17, 2025)"
+        }
+      ],
+      "provenance": {
+        "rxnorm_tty": "IN",
+        "rxnorm_ingredient_name": "levonorgestrel",
+        "sources": [
+          "FDA DailyMed SPL (Dec 16, 2026, setid 49008f10-8a70-3c08-e063-6294a90a44a3): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49008f10-8a70-3c08-e063-6294a90a44a3",
+          "NIH RxNorm IN 6373 (levonorgestrel): https://rxnav.nlm.nih.gov/REST/rxcui/6373/properties.json",
+          "NLM MedlinePlus: https://medlineplus.gov/druginfo/meds/a610021.html"
         ]
       }
     }
