@@ -164,7 +164,7 @@ const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8").replace(/\r\n/g, 
 const grab = (name) => { const m = app.match(new RegExp(`\\nfunction ${name}\\(point\\) \\{[\\s\\S]*?\\n\\}\\n`)); if (!m) throw new Error(`app.js 找不到 ${name}`); return m[0]; };
 const tile = (src, mode) => new Function("contentMode", "formatTechniqueNotes", src + "; return { shortTechnique, needlingDepthConflict };")(mode, () => "");
 const src = grab("shortTechnique") + grab("needlingDepthConflict");
-const view = (p) => ({ acumethodZh: p.acumethod_zh, acumethodEn: p.acumethod_en, cautions: p.cautions, techniqueNotes: p.needling || "", needling: p.needling, dangerLines: [].concat(p.danger || []) });
+const view = require("./lib/extract-app-functions.js").pointAdapter(app);   // 正式轉換器:四個警告欄都併進來才是畫面上的判定
 const bothBad = { acumethod_zh: "直刺0.3～0.5寸", acumethod_en: "Oblique 0.5 cun. CAUTION: pneumothorax", cautions: "嚴禁直刺深刺以免氣胸。" };
 const okPoint = { acumethod_zh: "斜刺 0.3～0.5 寸。", acumethod_en: "Oblique 0.3–0.5 cun.", cautions: "" };
 for (const mode of ["bilingual", "english"]) {

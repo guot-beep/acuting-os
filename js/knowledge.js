@@ -81,11 +81,20 @@
   function modeText(bilingual, english) {
     return isEnglishMode() ? english : bilingual;
   }
+  // Keep source text verbatim. Never infer a translation or pair independent lists.
+  function originalText(value) {
+    return isEnglishMode() && /[\u3400-\u9fff]/.test(value) ? "Original text: Chinese · " + value : value;
+  }
+  function categoryText(value) {
+    if (!isEnglishMode()) return value;
+    const parts = value.split(" / ");
+    return /[\u3400-\u9fff]/.test(parts[0]) && /^[a-z]/i.test(parts[1] || "") ? parts.slice(1).join(" / ") : originalText(value);
+  }
   function displayLabel(zh, en, fallback = "") {
     const cleanZh = String(zh || "").trim();
     const cleanEn = String(en || "").trim();
-    if (isEnglishMode()) return cleanEn || cleanZh || fallback;
-    return cleanZh && cleanEn ? `${cleanZh} \u00B7 ${cleanEn}` : (cleanZh || cleanEn || fallback);
+    if (isEnglishMode()) return originalText(cleanEn || cleanZh || fallback);
+    return cleanZh && cleanEn && cleanZh !== cleanEn ? `${cleanZh} \u00B7 ${cleanEn}` : (cleanZh || cleanEn || fallback);
   }
   function applyKnowledgeModeText() {
     const formulaFilter = el("formulaFilter");
@@ -95,11 +104,23 @@
     const comparisonFilter = el("comparisonFilter");
     if (comparisonFilter) comparisonFilter.placeholder = modeText("搜尋鑑別表、證型、比較軸… Search comparison, pattern, axis", "Search comparisons, patterns, axes...");
     const conditionFilter = el("conditionFilter");
+    const pharmFilter = el("pharmFilter");
+    if (pharmFilter) pharmFilter.placeholder = modeText("搜尋藥名、分類、機轉、適應症、記憶法…", "Search drugs, class, mechanism, indications, mnemonics…");
     if (conditionFilter) conditionFilter.placeholder = modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD...");
+    for (const [id, zh, en] of [["formulaFilter","篩選方劑 Filter formulas","Filter formulas"],["herbFilter","篩選中藥 Filter herbs","Filter herbs"],["conditionFilter","篩選病症 Filter conditions","Filter conditions"]]) {
+      el(id)?.setAttribute("aria-label", modeText(zh, en));
+    }
+    for (const [kind, zh, en] of [["formula","方劑分類篩選","Formula categories"],["herb","中藥分類篩選","Herb categories"],["pharm","西藥分類篩選","Drug categories"]]) {
+      el(kind+"CatChips")?.setAttribute("aria-label",modeText(zh,en));
+    }
   }
   document.addEventListener("acuting:content-mode", applyKnowledgeModeText);
+  // 印字的唯一出口:內部代號、欄位名、檔案路徑在這裡換成讀者看得懂的字(js/reader-text.js)。
+  // 整個值就是一個代號時不動(那是連結用的 id);沒載入那支就照原文印。
+  const READER = typeof window !== "undefined" && window.AcuTingReaderText;
+  const readerSource = (text) => (READER ? READER.source(text, { english: contentMode === "english" }) : String(text == null ? "" : text));
   function esc(v) {
-    return String(v == null ? "" : v)
+    return String(v == null ? "" : typeof READER === "object" ? READER.plain(v) : v)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
@@ -341,8 +362,8 @@
 
   function entityKindLabel(id) {
     const p = String(id).split(".")[0];
-    return p === "pattern" ? "證型" : p === "eastern_disease" ? "中醫病名"
-      : p === "western_condition" || p === "cond" ? "西醫病名" : "";
+    return p === "pattern" ? modeText("證型","Pattern") : p === "eastern_disease" ? modeText("中醫病名","TCM disease")
+      : p === "western_condition" || p === "cond" ? modeText("西醫病名","Biomedical diagnosis") : "";
   }
 
   function entityChips(ids) {
@@ -361,8 +382,8 @@
     const list = (ids || []).filter(Boolean);
     if (!list.length) return "";
     return list.map((id) => SYMPTOM_IDS.has(id)
-      ? `<span class="k-entity-chip"><small>症狀</small>${esc(entityLabel(id))}</span>`
-      : `<span class="k-entity-chip is-unresolved" title="${esc(id)} — 尚無症狀卡 / no symptom card yet"><small>症狀</small>${esc(entityLabel(id))} ⚠</span>`
+      ? `<span class="k-entity-chip"><small>${modeText("症狀", "Symptom")}</small>${esc(entityLabel(id))}</span>`
+      : `<span class="k-entity-chip is-unresolved" title="${esc(id)} — ${modeText("尚無症狀卡 / no symptom card yet","No symptom card yet")}"><small>${modeText("症狀", "Symptom")}</small>${esc(entityLabel(id))} ⚠</span>`
     ).join("");
   }
 
@@ -399,7 +420,7 @@
     const note = usableText(record.formula_song_source_zh);
     return `
       <section class="k-detail-block k-formula-song">
-        <h3>方歌 <span class="k-detail-en">Mnemonic verse</span></h3>
+        <h3>${modeText("方歌 ","")}<span class="k-detail-en">Mnemonic verse</span></h3>
         <p class="k-song-text">${esc(song).replace(/\n/g, "<br>")}</p>
         ${note ? `<p class="k-detail-note">${esc(note)}</p>` : ""}
       </section>`;
@@ -457,12 +478,12 @@
 
   function pairCard(pair, derived) {
     const rel = PAIR_RELATIONS.get(pair.relation);
-    const relLabel = rel ? `${rel.name_zh} · ${rel.name_en}` : "";
+    const relLabel = rel ? displayLabel(rel.name_zh,rel.name_en) : "";
     const warn = rel && rel.safety_critical;
     const members = (pair.herbs || []).map((id) => {
       const h = herbById.get(id);
-      const label = h ? `${h.name_zh || h.pinyin} · ${h.pinyin || ""}`.trim() : id.replace(/^herb\./, "");
-      return h ? relationButton(h.id, label, "herb") : `<span class="k-static-chip">${esc(label)}</span>`;
+      const label = h ? modeText(`${h.name_zh || h.pinyin} · ${h.pinyin || ""}`.trim(), h.pinyin || displayLabel(h.name_zh,h.name_en)) : id.replace(/^herb\./, "");
+      return h ? relationButton(h.id, label, "herb") : `<span class="k-static-chip">${esc(READER ? READER.name(id, contentMode === "english") : label)}</span>`;
     }).join('<span class="k-pair-plus">＋</span>');
     return `<article class="k-pair${warn ? " is-warning" : ""}">
       <header>
@@ -472,16 +493,16 @@
       </header>
       ${/* 這六行過去都用裸真值判斷,於是佔位字(「（待補）」/"(pending)")會被當成內容印出來。
             改走 usableText():它會把佔位字、亂碼、連續問號一律當成空。 */""}
-      ${usableText(pair.pair_meaning_zh) ? `<p class="k-pair-meaning">${esc(pair.pair_meaning_zh)}</p>` : ""}
+      ${(!isEnglishMode() || !usableText(pair.pair_meaning_en)) && usableText(pair.pair_meaning_zh) ? `<p class="k-pair-meaning">${esc(pair.pair_meaning_zh)}</p>` : ""}
       ${usableText(pair.pair_meaning_en) ? `<p class="k-pair-meaning-en">${esc(pair.pair_meaning_en)}</p>` : ""}
-      ${usableText(pair.indication_zh) ? `<p class="k-pair-line"><strong>主治</strong> ${esc(pair.indication_zh)}</p>` : ""}
+      ${(!isEnglishMode() || !usableText(pair.indication_en)) && usableText(pair.indication_zh) ? `<p class="k-pair-line"><strong>${modeText("主治","Indication")}</strong> ${esc(originalText(pair.indication_zh))}</p>` : ""}
       ${/* 暗欄位接線:216/218 筆有 indication_en,但這張卡過去只讀 _zh ——
             其中 37 筆只有英文,於是主治整行不見,資料明明在庫裡。
             比照上面 pair_meaning 的作法,兩種語言各印一行:不做 fallback
             假裝英文是中文,也不代為翻譯,有什麼就顯示什麼。 */""}
       ${usableText(pair.indication_en) ? `<p class="k-pair-line k-pair-line-en"><strong>Indication</strong> ${esc(pair.indication_en)}</p>` : ""}
-      ${usableText(pair.caution_zh) ? `<p class="k-pair-line k-pair-caution"><strong>注意</strong> ${esc(pair.caution_zh)}</p>` : ""}
-      ${usableText(pair.teaching_note_zh) ? `<p class="k-pair-line k-pair-teach"><strong>學習提示</strong> ${esc(pair.teaching_note_zh)}</p>` : ""}
+      ${usableText(pair.caution_zh) ? `<p class="k-pair-line k-pair-caution"><strong>${modeText("注意","Caution")}</strong> ${esc(originalText(pair.caution_zh))}</p>` : ""}
+      ${usableText(pair.teaching_note_zh) ? `<p class="k-pair-line k-pair-teach"><strong>${modeText("學習提示","Study note")}</strong> ${esc(originalText(pair.teaching_note_zh))}</p>` : ""}
     </article>`;
   }
 
@@ -576,7 +597,8 @@
   };
   function statusPill(status) {
     const key = String(status || "draft");
-    return `<span class="k-status k-status-${esc(key)}">${esc(STATUS_LABEL[key] || key)}</span>`;
+    const label = STATUS_LABEL[key];
+    return `<span class="k-status k-status-${esc(key)}">${esc(label ? modeText(label,label.slice(label.indexOf(" ")+1)) : key)}</span>`;
   }
 
   if (!K) {
@@ -598,6 +620,34 @@
   const pharmTargetsOf = (d) => window.AcuTingDrugTargets.targetIdsOf(d).map((id) => pharmTargetById.get(id)).filter(Boolean);
   const formulaById = new Map(formulas.map((record) => [record.id, record]));
   const herbById = new Map(herbs.map((record) => [record.id, record]));
+
+  // D40: only an explicit CH appendix match can mark a card. Without the
+  // bundle or a match, keep the normal list and omit the exam label.
+  const boardNodes = { herb: "CH Appendix A", formula: "CH Appendix C" };
+  const boardLists = { herb: new Map(), formula: new Map() };
+  const boardRecords = K.boardTags?.records;
+  for (const record of Array.isArray(boardRecords) ? boardRecords : []) {
+    if (!Array.isArray(record?.tags)) continue;
+    const kind = herbById.has(record.id) ? "herb" : formulaById.has(record.id) ? "formula" : null;
+    if (!kind) continue;
+    const listed = record.tags.find(t => t?.exam === "CH" && t.basis === "appendix_listed"
+      && t.node === boardNodes[kind] && typeof t.entry === "string" && t.entry.trim());
+    if (listed) boardLists[kind].set(record.id, listed);
+  }
+  function boardFilter(kind) {
+    const list = boardLists[kind];
+    if (!list.size) return "";
+    // Count cards, not outline entries. North and South Sha Shen share one entry.
+    return `<label class="k-board-filter">
+      <input type="checkbox" id="${kind}BoardFilter" aria-controls="${kind}Grid">
+      <span><span class="i18n-zh">只看考綱</span><span class="i18n-en">NCBAHM ${esc(boardNodes[kind])}</span></span>
+      <small>${list.size} <span class="i18n-zh">張卡</span><span class="k-board-unit" lang="en">cards</span></small>
+    </label>`;
+  }
+  function boardMark(kind, id) {
+    const tag = boardLists[kind]?.get(id);
+    return tag ? `<span class="k-board-mark">NCBAHM ${esc(tag.node)}</span>` : "";
+  }
 
   function normalizeKey(value) {
     return String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
@@ -690,6 +740,13 @@
   function detailPairedList(zh, en, emptyText = "待補 / Content pending source review") {
     const z = cleanList(zh), e = cleanList(en);
     if (!z.length && !e.length) return `<p class="k-detail-empty">${esc(emptyText)}</p>`;
+    if (isEnglishMode()) {
+      const english = e.length ? detailList(e, emptyText) : "";
+      // Mismatched source lists can include additional contraindications.
+      const source = z.length && z.length !== e.length
+        ? '<strong class="kv-gap">Original text: Chinese</strong>' + detailList(z, emptyText) : "";
+      return english + source;
+    }
     if (z.length && e.length && z.length === e.length) {
       return `<ol class="k-paired-list">${z.map((v, i) => {
         const zhStr = (v || "").trim();
@@ -733,7 +790,7 @@
 
   function detailSection(titleZh, titleEn, content) {
     if (isPlaceholderOnly(content)) return "";
-    return `<section class="k-detail-section"><h3>${esc(titleZh)} <small>${esc(titleEn)}</small></h3>${content}</section>`;
+    return `<section class="k-detail-section"><h3>${isEnglishMode() ? esc(titleEn || titleZh) : esc(titleZh) + (titleEn && titleEn !== titleZh ? " <small>" + esc(titleEn) + "</small>" : "")}</h3>${content}</section>`;
   }
 
   /* 目標存不存在必須在這裡檢查，不能等使用者點下去。
@@ -822,7 +879,10 @@
       .slice(0, 2);
     curriculumRefs.forEach((ref) => {
       const page = (ref.match(/#p(\d+)/) || [])[1];
-      const base = ref.split("/").pop().split("#")[0].replace(/\.(pdf|csv|xlsx|md)$/, "").replace(/_/g, " ");
+      // 檔名 = 第一個副檔名之前;後面若是「; 別的書名」就照印,是別的檔案路徑就不印(內部稽核檔不是課件)。
+      const cut = ref.match(/^(.*?)\.(?:pdf|csv|xlsx|md|json)\b(.*)$/s), rest = cut ? cut[2].split("#")[0] : "";
+      const base = (cut ? cut[1] : ref).split("/").pop().split("#")[0].replace(/_/g, " ") + (/^;/.test(rest) && !/[\/]|\.(?:md|json)\b/.test(rest) ? rest : "");
+      if (!base.trim()) return;
       html += `<div style="display:inline-block;padding:6px 12px;background:#f6efdd;border:1px solid #e0d3ae;border-radius:6px;color:#6b5620;font-size:0.85em;">📘 課件 ${esc(base)}${page ? ` p${esc(page)}` : ""}</div>`;
     });
     if (record.safety_review_pending) {
@@ -909,7 +969,6 @@
     dialog = document.createElement("dialog");
     dialog.id = "knowledgeDetailDialog";
     dialog.className = "k-detail-dialog";
-    dialog.setAttribute("aria-label", "方藥學習卡詳情");
     dialog.innerHTML = '<div id="knowledgeDetailContent"></div>';
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
@@ -1010,7 +1069,7 @@
     "非 NCBAHM 2026 CH 考綱 Appendix C 列表方劑",
   ];
   function formulaExamBanner(record) {
-    const onBoard = record.on_board_list;
+    const onBoard = boardLists.formula.has(record.id);
     const pearl = usableText(record.exam_pearl);
     const scope = usableText(record.exam_importance);
     const scopeIsShared = scope && SHARED_EXAM_SCOPE.some((s) => scope.startsWith(s));
@@ -1018,7 +1077,7 @@
     if (!showScope && !pearl) return "";
     const bold = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong class="k-pearl-key">$1</strong>').replace(/\n/g, "<br>");
     return `<section class="k-exam-banner${onBoard ? " is-board" : ""}">
-      <h4>${onBoard ? "★ 考試重點 · NCBAHM 應試方劑" : "💡 學習提示"}</h4>
+      <h4>${onBoard ? modeText("★ 考試重點 · NCBAHM 應試方劑","★ NCBAHM exam formula") : modeText("💡 學習提示","💡 Study note")}</h4>
       ${showScope ? `<p class="k-exam-scope">${esc(scope)}</p>` : ""}
       ${pearl ? `<p class="k-exam-pearl">${bold(pearl)}</p>` : ""}
     </section>`;
@@ -1114,17 +1173,18 @@
     ].filter(([, v]) => v);
     if (!bits.length) return "";
     return `<div class="k-formula-glance">${bits.map(([k, v]) =>
-      `<div><span class="kfg-k">${esc(k)}</span><span class="kfg-v">${esc(v)}</span></div>`).join("")}</div>`;
+      `<div><span class="kfg-k">${esc(uiHeading(k))}</span><span class="kfg-v">${esc(originalText(v))}</span></div>`).join("")}</div>`;
   }
 
   function formulaFamilySection(record) {
     const fam = Array.isArray(record.formula_family) ? record.formula_family : [];
     if (!fam.length) return "";   // concatenated with formulaCompareSection — see detailSection
+    const relationNames = { "加":"Add", "減":"Remove", "倍":"Double", "合方":"Combine", "同類":"Related" };
     const sign = { "加": "＋", "減": "－", "倍": "×", "合方": "＋方", "同類": "≈" };
     return `<ul class="k-family">${fam.map((f) => `
       <li class="k-family__row">
-        <span class="kf-rel">${esc(sign[f.relation] || "")}${esc(f.relation || "")}</span>
-        <span class="kf-name">${esc(f.name_zh || f.formula_id || "")}</span>
+        <span class="kf-rel">${esc(modeText((sign[f.relation] || "") + (f.relation || ""),relationNames[f.relation] || originalText(f.relation || "")))}</span>
+        <span class="kf-name">${esc(displayLabel(f.name_zh,formulaById.get(f.formula_id)?.pinyin,f.formula_id))}</span>
         <span class="kf-change">${(f.change || []).map((c) => `<code>${esc(c)}</code>`).join(" ")}</span>
         <span class="kf-ind">${esc(f.indication_zh || "")}</span>
       </li>`).join("")}</ul>`;
@@ -1190,6 +1250,7 @@
   }
 
   function formulaRadarSection(record, partnerId) {
+    const radarName = r => modeText(r.name_zh, r.pinyin || displayLabel(r.name_zh, r.name_en));
     const mine = actionShares(record);
     if (!mine) return "";
     const partners = comparablePartners(record);
@@ -1230,7 +1291,7 @@
       const [x, y] = radarPoint(i, RADAR.LR / RADAR.R);
       const dx = x - RADAR.CX;
       const anchor = dx > 6 ? "start" : dx < -6 ? "end" : "middle";
-      return `<text class="kr-axis" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}">${esc(ax.zh)}</text>`;
+      return `<text class="kr-axis" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}">${esc(modeText(ax.zh, String(i+1)))}</text>`;
     }).join("");
 
     const shapes = series.map((s) =>
@@ -1242,16 +1303,16 @@
       const ax = ACTION_AXES[i];
       return `<circle class="kr-dot kr-${s.cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`
         + `<circle class="kr-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"
-             data-radar-tip="${esc(`${ax.zh} ${ax.en} · ${s.rec.name_zh} ${pct(v)}%（${grams(s.rec, ax)}g）｜${herbsOf(s.rec, ax)}`)}"/>`;
+             data-radar-tip="${esc(`${modeText(ax.zh,"")} ${ax.en} · ${radarName(s.rec)} ${pct(v)}%（${grams(s.rec, ax)}g）｜${herbsOf(s.rec, ax)}`)}"/>`;
     }).join("")).join("");
 
     const legend = series.map((s) =>
-      `<span class="kr-key"><i class="kr-sw kr-${s.cls}"></i>${esc(s.rec.name_zh)}</span>`).join("");
+      `<span class="kr-key"><i class="kr-sw kr-${s.cls}"></i>${esc(radarName(s.rec))}</span>`).join("");
 
     const chips = partners.length > 1
       ? `<div class="kr-picker">${partners.map((p) =>
           `<button type="button" class="kr-chip${p.id === (partner && partner.id) ? " is-on" : ""}"
-             data-radar-partner="${esc(p.id)}">${esc(p.name_zh)}</button>`).join("")}</div>`
+             data-radar-partner="${esc(p.id)}">${esc(radarName(p))}</button>`).join("")}</div>`
       : "";
 
     // 表格不是備份，是主要的可讀路徑：螢幕報讀、色覺障礙、以及「到底幾克」
@@ -1263,11 +1324,11 @@
       const cell = (rec, v) => v
         ? `<td><b>${pct(v)}%</b> <small>${grams(rec, ax)}g · ${esc(herbsOf(rec, ax))}</small></td>`
         : `<td class="kr-nil">—</td>`;
-      return `<tr><th scope="row">${esc(ax.zh)}<small>${esc(ax.en)}</small></th>`
+      return `<tr><th scope="row">${esc(modeText(ax.zh,String(ACTION_AXES.indexOf(ax)+1)))}<small>${esc(ax.en)}</small></th>`
         + cell(record, a) + (partner ? cell(partner, b) : "") + "</tr>";
     }).join("");
 
-    const summary = `${record.name_zh} 功效組成：`
+    const summary = isEnglishMode() ? series.map(s => radarName(s.rec) + " · " + ACTION_AXES.map((ax,i) => (i+1)+" "+ax.en+" "+pct(s.shares[i])+"%").join(", ")).join(" / ") : `${record.name_zh} 功效組成：`
       + ACTION_AXES.map((ax, i) => mine[i] ? `${ax.zh} ${pct(mine[i])}%` : "").filter(Boolean).join("、")
       + (partner ? `；對照 ${partner.name_zh}：`
         + ACTION_AXES.map((ax, i) => theirs[i] ? `${ax.zh} ${pct(theirs[i])}%` : "").filter(Boolean).join("、") : "");
@@ -1286,9 +1347,9 @@
         <div class="kr-tip" hidden></div>
       </div>
       <table class="kr-table">
-        <caption>依煎劑劑量佔比計算，非療效評分。組成裡的食材輔料（粳米等）不計入分母。</caption>
-        <thead><tr><th scope="col">功效大類</th><th scope="col">${esc(record.name_zh)}</th>
-          ${partner ? `<th scope="col">${esc(partner.name_zh)}</th>` : ""}</tr></thead>
+        <caption>${modeText("依煎劑劑量佔比計算，非療效評分。組成裡的食材輔料（粳米等）不計入分母。","Share of decoction weight, excluding food adjuncts. These percentages do not measure efficacy.")}</caption>
+        <thead><tr><th scope="col">${modeText("功效大類","Action group")}</th><th scope="col">${esc(radarName(record))}</th>
+          ${partner ? `<th scope="col">${esc(radarName(partner))}</th>` : ""}</tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>`;
@@ -1307,7 +1368,7 @@
     const enTop = usableText(record[EN_TWIN[key]]);
     const text = (contentMode === "english" && enTop) || usableText((record.chinese_depth_track || {})[key]);
     if (!text) return "";
-    return detailSection(titleZh, titleEn, `<p class="k-depth-text">${esc(text).replace(/\n/g, "<br>")}</p>`);
+    return detailSection(titleZh, titleEn, `<p class="k-depth-text">${esc(originalText(text)).replace(/\n/g, "<br>")}</p>`);
   }
 
   /* 原方 back-link. formula_family lives on the BASE formula, so opening a
@@ -1323,7 +1384,7 @@
     const chip = (url, label) =>
       `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="k-hero-src">${esc(label)} ↗</a>`;
     const links = [];
-    if (record.cloudtcm_url) links.push(chip(record.cloudtcm_url, "雲端中醫"));
+    if (record.cloudtcm_url) links.push(chip(record.cloudtcm_url, modeText("雲端中醫","CloudTCM")));
     if (record.american_dragon_url) links.push(chip(record.american_dragon_url, "American Dragon"));
     if (!links.length) return ["學習層級 Tier", record.tier || "draft"];
     return ["來源頁面 Source pages", links.join(""), true];
@@ -1435,7 +1496,7 @@
     // 課件 Chinese prose is never in the chip cloud, so it always renders; a
     // bare English list only renders when the index did not already absorb it.
     if (app.length || (appEn.length && !absorbedByModernIndex(appEn, record))) {
-      out.push(detailSection("現代應用", "What this formula treats today（課件 Applications）", detailPairedList(app, appEn)));
+      out.push(detailSection("現代應用", "Modern applications (course notes)", detailPairedList(app, appEn)));
     }
     // American Dragon's TREATS list: 24 English condition names, a different
     // granularity from the Chinese prose above. They used to share
@@ -1448,7 +1509,7 @@
     }
     // Research sentences are prose, never chips — no absorption check needed.
     const res = cleanList(record.modern_research_zh), resEn = cleanList(record.modern_research_en);
-    if (res.length || resEn.length) out.push(detailSection("現代藥理", "Modern research（課件）", detailPairedList(res, resEn)));
+    if (res.length || resEn.length) out.push(detailSection("現代藥理", "Modern research (course notes)", detailPairedList(res, resEn)));
     // modern_diseases_zh is NOT rendered. It is CloudTCM keyword co-occurrence:
     // whatever disease names happened to appear on the same page. That is why
     // 桂枝湯 carried 心肌梗塞, 痲瘋 and 麻疹, and why Ting could not work out what
@@ -1484,7 +1545,28 @@
     return comparisonGroupLabel(record.comparison_group) || "—";
   }
 
+  function categoryDisplay(record, fallback) {
+    const raw=record.category || record.category_zh || record.category_en || fallback;
+    if (!isEnglishMode()) return raw;
+    return record.category_en || categoryText(String(raw || ""));
+  }
+  function herbChannelsEn(record) {
+    const en=cleanList(record.tcm_properties?.meridian_tropism_en);
+    return (en.length ? en : cleanList(record.channels_en)).join(" / ");
+  }
+  function herbChannelDisplay(h) {
+    const zh = esc(herbChannelsZh(h).join(" / "));
+    const en = esc(herbChannelsEn(h));
+    if (isEnglishMode()) return en || (zh ? "Original text: Chinese · " + zh : "");
+    return [zh, en].filter(Boolean).join(" · ");
+  }
+  // Only for fixed "中文 English" headings, never for medical prose.
+  function uiHeading(label) {
+    return modeText(label, label.replace(/^[\u3400-\u9fff]+\s+(?=[A-Za-z])/, ""));
+  }
   function detailShell(record, kind, panels) {
+    panels = panels.map(p => ({...p, label:uiHeading(p.label)}));
+    const boardEntry = boardLists[kind]?.get(record.id)?.entry;
     /* Once detailSection() drops placeholder-only sections, a tab can end up
        with nothing in it — 藥對 on a formula with no recorded pairs. An empty
        tab is worse than a 待補 line, because it reads as a loading bug. The
@@ -1526,9 +1608,9 @@
           // 不要另外猜欄位名 —— 猜錯就印「待補」,而那會被讀成「這味藥缺資料」。
           ["分類 Class", (() => {
             const c = pharmClassById.get(record.drugclass_id);
-            const base = c ? (c.name_zh && c.name_en ? `${c.name_zh} / ${c.name_en}` : (c.name_zh || c.name_en)) : "";
+            const base = c ? displayLabel(c.name_zh,c.name_en) : "";
             // subclass_en(14 種)比大分類精確:「ACE Inhibitor」之於「降血壓藥」。
-            const sub = usableText(record.subclass_zh) || usableText(record.subclass_en);
+            const sub = displayLabel(record.subclass_zh,record.subclass_en);
             return [base, sub].filter(Boolean).join(" · ") || "待補";
           })()],
           ["作用標的 Target", (() => {
@@ -1551,7 +1633,7 @@
         ]
       : kind === "formula"
       ? [
-          ["分類 Category", record.category || record.category_en || "待補"],
+          ["分類 Category", categoryDisplay(record,modeText("待補","Not available"))],
           // Ting removed the Tier tile long ago and wants this slot to be the
           // CloudTCM link instead — it is the page she actually opens from a
           // formula card. Falls back to the tier only when no link exists, so
@@ -1571,9 +1653,9 @@
           ["主治證型 Syndromes", syndromeHeroSummary(record)]
         ]
       : [
-          ["分類 Category", record.category || record.category_en || "待補"],
+          ["分類 Category", categoryDisplay(record,modeText("待補","Not available"))],
           ["性味 Properties", usableText(record.properties_taste_temp || record.taste_temperature_zh) || "待補"],
-          ["歸經 Channels", cleanList(herbChannelsZh(record)).join("、") || "待補"],   // 見 herbChannelsZh
+          ["歸經 Channels", cleanList(herbChannelsZh(record)).join("、"), false, herbChannelsEn(record)],   // 見 herbChannelsZh
           // All three Tier-2 sites, in Ting's order (CloudTCM → American Dragon
           // → atlas), each labelled by how far it can be trusted. A derived
           // American Dragon URL and an atlas index page are useful links but
@@ -1584,7 +1666,7 @@
     return `
       <div class="k-detail-shell">
         <div class="k-detail-toolbar">
-          <span>${esc(kind === "formula" ? "方劑資料庫 / Formula" : kind === "pharm" ? "西藥資料庫 / Drug label" : "中藥資料庫 / Materia Medica")}</span>
+          <span>${esc(kind === "formula" ? modeText("方劑資料庫 / Formula","Formula") : kind === "pharm" ? modeText("西藥資料庫 / Drug label","Drug label") : modeText("中藥資料庫 / Materia Medica","Materia Medica"))}</span>
           <select class="reading-chapters" data-detail-chapters aria-label="${esc(modeText("章節導覽", "Chapters"))}">
             <option value="">${esc(modeText("跳至章節…", "Jump to chapter…"))}</option>
             ${panels.map((panel, index) => `<option value="${esc(panel.id)}">${String(index + 1).padStart(2, "0")} ${esc(panel.label)}</option>`).join("")}
@@ -1592,11 +1674,13 @@
           <button type="button" class="k-detail-close" data-detail-close aria-label="${esc(modeText("關閉詳情", "Close details"))}">${esc(modeText("返回列表", "Back to list"))}</button>
         </div>
         <header class="k-detail-hero">
-          <div class="k-detail-watermark" aria-hidden="true">${esc((record.name_zh || record.pinyin || "?").slice(0, 1))}</div>
+          <div class="k-detail-watermark" aria-hidden="true">${esc((modeText(record.name_zh, record.name_en) || record.pinyin || "?").slice(0, 1))}</div>
           <div class="k-detail-hero-top">
             <div>
-              <div class="k-detail-badges"><span>${esc(record.category || record.category_en || kind)}</span></div>
-              ${kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(record.name_en)}</p>` : `
+              <div class="k-detail-badges"><span>${esc(categoryDisplay(record,kind))}</span>${boardMark(kind, record.id)}</div>
+              ${boardEntry ? `<p class="k-detail-eyebrow">${esc(boardEntry)}</p>` : ""}
+              ${isEnglishMode() ? `<h2>${esc(displayLabel(record.name_zh,record.name_en,record.pinyin))} <small>${esc(record.pinyin || record.pinyin_toned || "")}</small></h2>
+              ${record.pharmaceutical_latin || record.latin_name ? `<p class="k-detail-en k-detail-latin">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}` : kind === "formula" ? `<h2>${esc(record.name_zh || record.pinyin)} <small>${esc(record.pinyin)}</small></h2><p class="k-detail-en">${esc(record.name_en)}</p>` : `
               <h2>${esc(record.name_zh || record.name_en)} <small>${esc(record.pinyin || record.pinyin_toned || "")} · ${esc(record.name_en || "")}</small></h2>
               ${(record.pharmaceutical_latin || record.latin_name) ? `<p class="k-detail-en k-detail-latin">${esc(record.pharmaceutical_latin || record.latin_name)}</p>` : ""}
               `}
@@ -1606,23 +1690,26 @@
           </div>
           </div>
           <div class="k-detail-fact-grid">
-            ${facts.map(([label, value, isRawHtml]) => `<article><span>${esc(label)}</span><strong>${isRawHtml ? value : esc(value)}</strong></article>`).join("")}
+            ${facts.map(([label, value, isRawHtml, englishValue]) => {
+              const text = englishValue === undefined ? originalText(value) : displayLabel(value, englishValue);
+              return `<article><span>${esc(uiHeading(label))}</span><strong>${isRawHtml ? value : esc(!text || value === "待補" ? modeText("待補","Not available") : text)}</strong></article>`;
+            }).join("")}
           </div>
         </header>
-        <div class="k-review-banner"><strong>Draft · source review pending</strong><span>私人學習參考，不是醫療建議；現代病名關聯仍需辨證與來源核對。</span></div>
+        <div class="k-review-banner"><strong>Draft · source review pending</strong><span>${modeText("私人學習參考，不是醫療建議；現代病名關聯仍需辨證與來源核對。","Private study reference only. This is not medical advice. Check sources and differentiate patterns before using biomedical associations.")}</span></div>
         <div class="k-detail-study-layout">
           <main class="k-detail-panels">
             ${panels.map((panel) => `<section class="k-detail-panel" id="knowledge-section-${panel.id}" data-detail-panel="${panel.id}" tabindex="-1"><h2>${esc(panel.label)}</h2>${panel.content}</section>`).join("")}
           </main>
-          <aside class="k-detail-sidebar" aria-label="學習卡快速導覽">
+          <aside class="k-detail-sidebar" aria-label="${modeText("學習卡快速導覽","Study card navigation")}">
             <section class="k-detail-sidebar-box">
-              <h3>快速導覽</h3>
+              <h3>${modeText("快速導覽","Quick navigation")}</h3>
               ${panels.map((panel, index) => `<button type="button" data-detail-jump="${panel.id}"><span>${String(index + 1).padStart(2, "0")}</span>${esc(panel.label)}</button>`).join("")}
             </section>
             <section class="k-detail-sidebar-box k-detail-review-box">
-              <h3>資料狀態</h3>
+              <h3>${modeText("資料狀態","Review status")}</h3>
               <p>${statusPill(record.review_status)}</p>
-              <small>內容需依教材、機構資料庫與 Ting 課件逐欄核對。</small>
+              <small>${modeText("內容需依教材、機構資料庫與 Ting 課件逐欄核對。","Check each field against textbooks, institutional databases and Ting’s course materials.")}</small>
               ${window.AcuTingReview ? window.AcuTingReview.strip(kind, record.id, record.review_status) : ""}
             </section>
           </aside>
@@ -1646,8 +1733,8 @@
          只認名字時,製附子/制附子(herb.fu_zi,卡名「附子」)這類炮製寫法連不到卡,
          沙參、茜草根、旱蓮草還會連到已退役的卡。實測 1653 列:連到卡 1512 → 1652。 */
       const herb = (item.herb_id && herbById.get(item.herb_id)) || (item.pinyin && herbByPinyin.get(normalizeKey(item.pinyin))) || (item.herb_zh && herbByNameZh.get(usableText(item.herb_zh))) || (item.herbZh && herbByNameZh.get(usableText(item.herbZh)));
-      const label = [usableText(item.herb_zh), usableText(item.pinyin), usableText(item.herb_en)].filter(Boolean).join(" • ") || "Composition item pending";
-      const role = [usableText(item.role_zh), usableText(item.role_en)].filter(Boolean).join(" • ");
+      const label = [!isEnglishMode() && usableText(item.herb_zh), usableText(item.pinyin), usableText(item.herb_en)].filter(Boolean).join(" • ") || originalText(item.herb_zh) || "Composition item pending";
+      const role = displayLabel(usableText(item.role_zh),usableText(item.role_en));
       // 原典用量 dropped from the table on Ting's call (「原典用量不用，全部
       // 用生藥煎劑就好」). Only 22 of 201 formulas carry one and the rest
       // printed a column of 待補. The field is NOT deleted from the data —
@@ -1683,7 +1770,9 @@
       const zhReason = cleanList(item.in_formula_zh || item.role_reason_zh || item.function_in_formula_zh || item.role_note_zh || item.elucidation_zh).join("； ");
       const enReason = cleanList(item.in_formula_en || item.actions_en).join("; ");
       let roleReasonHtml = "";
-      if (zhReason && enReason && zhReason !== enReason) {
+      if (isEnglishMode() && cleanList(item.in_formula_en).length && enReason) {
+        roleReasonHtml = esc(originalText(enReason));
+      } else if (zhReason && enReason && zhReason !== enReason) {
         roleReasonHtml = `${esc(zhReason)}<br><small class="k-en" style="color:var(--text-muted, #71717a); display:block; margin-top:4px; line-height:1.4; font-weight:normal;">${esc(enReason)}</small>`;
       } else {
         roleReasonHtml = esc(zhReason || enReason);
@@ -1729,7 +1818,7 @@
         const raw = (zh[i] || "").trim();
         const z = contentlessZh(raw) ? "" : raw;
         const e = (en[i] || "").trim();
-        const label = (z && e && z.toLowerCase() !== e.toLowerCase()) ? `${z} \u00B7 ${e}` : (z || e);
+        const label = displayLabel(z, e);
         if (!label) continue;
         items.push({ label, search: z || e, kindZh, kindEn });
       }
@@ -1758,7 +1847,7 @@
     }
     const allModernChips = modernItems.map((it) =>
       `<button type="button" class="k-modern-chip k-chip-${it.kindEn}" data-search-term="${esc(it.search)}"
-          title="${esc(it.kindZh)} — 點擊全站搜尋">${esc(it.label)}</button>`).join("");
+          title="${esc(modeText(it.kindZh + " — 點擊全站搜尋","Search across workspaces"))}">${esc(it.label)}</button>`).join("");
     // Count what the cloud actually shows. It was summed from the raw array
     // lengths, so the drawer label over-counted by every chip deduped away.
     const totalModernCount = modernItems.length;
@@ -1768,7 +1857,7 @@
       if (totalModernCount > 8) {
         modernIndexHtml = `<details class="k-chip-drawer" open>
           <summary class="k-chip-drawer-summary">
-            <span>現代運用標籤雲（共 ${totalModernCount} 項，點擊可折疊/展開）</span>
+            <span>${modeText(`現代運用標籤雲（共 ${totalModernCount} 項，點擊可折疊/展開）`,`Modern applications (${totalModernCount})`)}</span>
             <span class="k-chip-toggle-icon"></span>
           </summary>
           <div class="k-chip-drawer-body">
@@ -1789,7 +1878,7 @@
        lost. Same 80% test as the modern index, one shared helper. */
     const adSyndromes = cleanList(record.ad_syndromes_en);
     const adSyndromesBlock = (adSyndromes.length && !alreadyShown(adSyndromes, [indications, record.pattern_indications_en]))
-      ? `<h4 class="k-subhead">American Dragon 證型 Syndromes</h4>${detailList(adSyndromes)}`
+      ? `<h4 class="k-subhead">${modeText("American Dragon 證型 Syndromes","American Dragon syndromes")}</h4>${detailList(adSyndromes)}`
       : "";
 
     const safety = [...new Set([...(record.safety_flags || []), ...(record.herb_drug_cautions || [])])];
@@ -1842,13 +1931,13 @@
     const contraHasContent = contraindicationsZh.length || contraindicationsEn.length;
     const cautionsHasContent = cautionsZh.length || cautionsEn.length;
     const contraHtml = (contraHasContent || cautionsHasContent)
-      ? `${contraHasContent ? `${cautionsHasContent ? `<h4 class="k-subhead">禁忌 Contraindications</h4>` : ""}${detailPairedList(contraindicationsZh, contraindicationsEn)}` : ""}` +
-        `${cautionsHasContent ? `<h4 class="k-subhead">注意事項 Cautions</h4>${detailPairedList(cautionsZh, cautionsEn)}` : ""}`
+      ? `${contraHasContent ? `${cautionsHasContent ? `<h4 class="k-subhead">${modeText("禁忌 Contraindications","Contraindications")}</h4>` : ""}${detailPairedList(contraindicationsZh, contraindicationsEn)}` : ""}` +
+        `${cautionsHasContent ? `<h4 class="k-subhead">${modeText("注意事項 Cautions","Cautions")}</h4>${detailPairedList(cautionsZh, cautionsEn)}` : ""}`
       : detailList(safetyList(safety));
 
     return [
-      { id: "core", label: "考試核心 Exam Core", content: `${formulaExamBanner(record)}${formulaSongSection(record)}${formulaDerivedFrom(record)}${formulaGlanceRow(record)}<div class="k-detail-columns">${detailSection("功用", "Actions", detailPairedList(record.actions_zh, actions))}${detailSection("主治證型", "Pattern indications", detailPairedList(record.pattern_indications_zh, indications) + adSyndromesBlock)}${formulaSymptomSection(record)}${detailSection("常見加減與鑑別", "Modifications & differentiation", detailPairedList(record.modifications_zh, modifications) + (cleanList(record.ad_modifications_en).length ? `<h4 class="k-subhead">American Dragon 加減</h4>${detailList(record.ad_modifications_en)}` : ""))}${detailSection("方劑群組", "Comparison group", usableText(record.comparison_group) ? `<p>${esc(comparisonGroupLabel(record.comparison_group))}</p>` : "")}</div>${formulaDepthSection(record, "fang_yi_zh", "方義 為什麼這樣配", "Formula rationale（CloudTCM 中文深度層）")}${detailSection("方劑家族 加減變化", "Base formula → what changed → what it treats", formulaFamilySection(record))}${detailSection("類方鑑別", "How this differs from its neighbours", formulaRadarSection(record) + formulaCompareSection(record))}` },
-      { id: "composition", label: "組成中藥 Composition", content: detailSection("組成與君臣佐使 · 方劑分析", "角色 · 本方功效 · 原方用量 · 科學中藥用量；點選中藥可進入單味藥卡", composition ? `${record.composition_suspect ? `<p class="k-comp-suspect">⚠️ 這個方的組成只有一味，而且那一味就是方名的開頭 —— 很可能是匯入時被截斷，<strong>不要當成完整組成</strong>。待由課件補齊。</p>` : ""}<div class="k-dose-table-wrap"><table class="k-dose-table"><thead><tr><th>中藥 Herb</th><th>本方功效</th><th>生藥煎劑參考 g</th>${showGranule ? "<th>濃縮藥粉參考 g</th>" : ""}</tr></thead><tbody>${composition}</tbody></table></div>${(() => { const a = usableText(contentMode === "english" ? (record.administration_en || record.administration_zh) : (record.administration_zh || record.administration_en)); return a ? `<p class="k-admin">服法 Administration：${esc(a)}</p>` : ""; })()}${(() => {
+      { id: "core", label: "考試核心 Exam Core", content: `${formulaExamBanner(record)}${formulaSongSection(record)}${formulaDerivedFrom(record)}${formulaGlanceRow(record)}<div class="k-detail-columns">${detailSection("功用", "Actions", detailPairedList(record.actions_zh, actions))}${detailSection("主治證型", "Pattern indications", detailPairedList(record.pattern_indications_zh, indications) + adSyndromesBlock)}${formulaSymptomSection(record)}${detailSection("常見加減與鑑別", "Modifications & differentiation", detailPairedList(record.modifications_zh, modifications) + (cleanList(record.ad_modifications_en).length ? `<h4 class="k-subhead">${modeText("American Dragon 加減","American Dragon modifications")}</h4>${detailList(record.ad_modifications_en)}` : ""))}${detailSection("方劑群組", "Comparison group", usableText(record.comparison_group) ? `<p>${esc(comparisonGroupLabel(record.comparison_group))}</p>` : "")}</div>${formulaDepthSection(record, "fang_yi_zh", "方義 為什麼這樣配", "Formula rationale (CloudTCM source notes)")}${detailSection("方劑家族 加減變化", "Base formula → what changed → what it treats", formulaFamilySection(record))}${detailSection("類方鑑別", "How this differs from its neighbours", formulaRadarSection(record) + formulaCompareSection(record))}` },
+      { id: "composition", label: "組成中藥 Composition", content: detailSection("組成與君臣佐使 · 方劑分析", "Roles, actions and reference doses · Select an herb to open its card", composition ? `${record.composition_suspect ? `<p class="k-comp-suspect">⚠️ ${modeText("這個方的組成只有一味，而且那一味就是方名的開頭 —— 很可能是匯入時被截斷，<strong>不要當成完整組成</strong>。待由課件補齊。","The only ingredient listed matches the start of the formula name. The import may be truncated. <strong>Do not treat this as the full composition.</strong> Check course materials.")}</p>` : ""}<div class="k-dose-table-wrap"><table class="k-dose-table"><thead><tr><th>${modeText("中藥 Herb","Herb")}</th><th>${modeText("本方功效","Role in formula")}</th><th>${modeText("生藥煎劑參考 g","Decoction reference (g)")}</th>${showGranule ? `<th>${modeText("濃縮藥粉參考 g","Granule reference (g)")}</th>` : ""}</tr></thead><tbody>${composition}</tbody></table></div>${(() => { const a = usableText(contentMode === "english" ? (record.administration_en || record.administration_zh) : (record.administration_zh || record.administration_en)); return a ? `<p class="k-admin">${modeText("服法 Administration：","Administration: ")}${esc(a)}</p>` : ""; })()}${(() => {
         /* 服法補充(9 張)。這九張的 administration_zh 是空的,所以先前畫面上
          * 完全沒有服法 —— 而桂枝湯那條正是考試會問的
          * 「服後啜熱稀粥一升以助藥力,溫覆取微似汗,不可令大汗淋漓」。 */
@@ -1856,9 +1945,9 @@
           ? (record.dose_adjustment_note_en || record.dose_adjustment_note_zh)
           : (record.dose_adjustment_note_zh || record.dose_adjustment_note_en));
         return n ? `<p class="k-admin">${esc(modeText("服法補充 Administration note：", "Administration note: "))}${esc(n)}</p>` : "";
-      })()}${showGranule ? `<p class="k-dose-caution">濃縮藥粉克數受廠牌、濃縮倍率、劑型與處方情境影響；必須保留來源，不由生藥克數自動換算。</p>` : ""}` : `<p class="k-detail-empty">組成待補 / Composition pending</p>${record.composition_cleared_note ? `<p class="k-comp-suspect">⚠️ 原本這裡有一筆「組成」，其實是方名去掉劑型後綴被當成藥材（例：瀉心湯 → 瀉心），已清除。真正的組成待由課件補齊。</p>` : ""}`) },
+      })()}${showGranule ? `<p class="k-dose-caution">${modeText("濃縮藥粉克數受廠牌、濃縮倍率、劑型與處方情境影響；必須保留來源，不由生藥克數自動換算。","Granule weights depend on manufacturer, concentration, dosage form and prescribing context. Retain the source. Do not convert automatically from raw herb weights.")}</p>` : ""}` : `<p class="k-detail-empty">組成待補 / Composition pending</p>${record.composition_cleared_note ? `<p class="k-comp-suspect">⚠️ 原本這裡有一筆「組成」，其實是方名去掉劑型後綴被當成藥材（例：瀉心湯 → 瀉心），已清除。真正的組成待由課件補齊。</p>` : ""}`) },
       { id: "pairs", label: "藥對 Herb pairs", content: detailSection("藥對與配伍意義", "Herb pairs and why they are paired", formulaPairsSection(record)) },
-      { id: "clinical", label: "臨床理解 Clinical", content: `${formulaHdiSection(record)}${detailSection("我的病例", "Visits where I prescribed this", formulaCaseSection(record))}${formulaDepthSection(record, "zhu_zhi_zh", "主治深度 病機展開", "Indication depth（CloudTCM 中文深度層）")}${formulaDepthSection(record, "notes_zh", "源流與臨床筆記", "History & clinical notes（CloudTCM 中文深度層）")}${formulaModernSection(record)}${detailSection("現代藥理（逐味）", "Modern pharmacology, herb by herb", (() => {
+      { id: "clinical", label: "臨床理解 Clinical", content: `${formulaHdiSection(record)}${detailSection("我的病例", "Visits where I prescribed this", formulaCaseSection(record))}${formulaDepthSection(record, "zhu_zhi_zh", "主治深度 病機展開", "Indication depth (CloudTCM source notes)")}${formulaDepthSection(record, "notes_zh", "源流與臨床筆記", "History & clinical notes (CloudTCM source notes)")}${formulaModernSection(record)}${detailSection("現代藥理（逐味）", "Modern pharmacology, herb by herb", (() => {
         // pharmacology_zh(42 張)是「這個方裡每一味現代藥理上做什麼」——
         // 與 modern_research 的整方研究不同,先前完全沒上過畫面。
         const t = usableText(record.pharmacology_zh);
@@ -1873,7 +1962,7 @@
           : (record.constitutional_note_zh || record.constitutional_note_en));
         if (!list.length && !note) return "";
         return `${list.length ? `<p class="k-chip-cloud">${list.map((x) => `<span class="k-tag">${esc(x)}</span>`).join("")}</p>` : ""}${note ? `<p class="k-meta">${esc(note)}</p>` : ""}`;
-      })())}${formulaModernDiseaseSection(record)}${detailSection("現代運用索引", "Modern application tags（中英對照，點擊全站搜尋）", modernIndexHtml)}${detailSection("相關病名與證型", "Related conditions and patterns", relatedLinkIds.length ? `<div class="k-chip-cloud">${relatedConditions}</div>` : "")}${detailSection("相關方劑", "Compare, differentiate, continue studying", relatedFormulas ? `<div class="k-chip-cloud">${relatedFormulas}</div>` : '<p class="k-detail-empty">待補</p>')}${detailSection("學習備註", "Study context", (usableText(record.clinical_use_note) ? `<p>${esc(usableText(record.clinical_use_note))}</p>` : "<p class=\"k-detail-empty\">-</p>"))}` },
+      })())}${formulaModernDiseaseSection(record)}${detailSection("現代運用索引", "Modern applications · Select a tag to search", modernIndexHtml)}${detailSection("相關病名與證型", "Related conditions and patterns", relatedLinkIds.length ? `<div class="k-chip-cloud">${relatedConditions}</div>` : "")}${detailSection("相關方劑", "Compare, differentiate, continue studying", relatedFormulas ? `<div class="k-chip-cloud">${relatedFormulas}</div>` : '<p class="k-detail-empty">待補</p>')}${detailSection("學習備註", "Study context", (usableText(record.clinical_use_note) ? `<p>${esc(usableText(record.clinical_use_note))}</p>` : "<p class=\"k-detail-empty\">-</p>"))}` },
       { id: "safety", label: "安全與來源 Safety", content: `${detailSection("⚠️ 禁忌與注意事項", "Contraindications & Cautions", contraHtml)}${detailSection("來源", "Sources", sourceLinks(record))}` },
       // 我的臨床筆記 — her own layer, deliberately its own tab so it is never
       // confused with sourced content (see js/notes.js header).
@@ -2190,6 +2279,7 @@
     const actionsAligned = actionsEn.length === tradFunctions.length && tradFunctions.length > 0;
     const bilingualFunctions = tradFunctions.map((zh, i) => {
       const en = actionsAligned ? (actionsEn[i] || "") : "";
+      if (isEnglishMode()) return tag(originalText(en || zh));
       return en ? `<span class="k-chip" style="background:#ecfdf5;color:#047857;font-weight:500;padding:4px 10px;margin:3px;border-radius:6px;display:inline-block;">${esc(zh)} <small style="opacity:0.85;margin-left:4px;font-weight:normal;color:#065f46;">(${esc(en)})</small></span>` : tag(zh);
     }).join("");
 
@@ -2199,7 +2289,7 @@
        reason to hide content. */
     const bilingualChips = (zhList, enList, css, fallbackMap) => zhList.map((zh, i) => {
       const en = (enList && enList[i]) || (fallbackMap && fallbackMap[zh]) || "";
-      if (!en) return `<span class="k-chip" style="${css}">${esc(zh)}</span>`;
+      if (!en || isEnglishMode()) return `<span class="k-chip" style="${css}">${esc(originalText(en || zh))}</span>`;
       return `<span class="k-chip" style="${css}">${esc(zh)} <small style="opacity:0.85;margin-left:4px;font-weight:normal;">(${esc(en)})</small></span>`;
     }).join("");
 
@@ -2209,9 +2299,9 @@
        and shows every herb / formula / condition carrying that term. */
     const condEn = cleanList(record.condition_tags_en);
     const bilingualCondTags = condTags.map((zh, i) => {
-      const en = condEn[i] || CONDITION_TAG_EN_MAP[zh] || "";
-      return `<button type="button" class="k-cond-tag" data-search-term="${esc(zh)}" title="搜尋「${esc(zh)}」相關內容">` +
-        `${esc(zh)}${en ? `<small>(${esc(en)})</small>` : ""}</button>`;
+      const en = (condEn.length === condTags.length && condEn[i]) || CONDITION_TAG_EN_MAP[zh] || "";
+      return `<button type="button" class="k-cond-tag" data-search-term="${esc(zh)}" title="${esc(modeText(`搜尋「${zh}」相關內容`,"Search related content"))}">` +
+        `${esc(displayLabel(zh,en))}</button>`;
     }).join("");
     /* bilingualChips 是**逐索引**配對的,所以英文那一側必須是「同一份清單的翻譯」。
      * 兩條各自不夠的護欄,合起來才擋得住:
@@ -2295,7 +2385,7 @@
         label: "考試與傳統核心 Exam Core", 
         content: `
           ${record.exam_importance ? `<p class="k-exam-badge" style="color:#d97706;font-weight:bold;margin-bottom:8px;">${esc(record.exam_importance)}</p>` : ""}
-          ${record.exam_pearl ? `<div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0;border-radius:4px;color:#14532d;font-size:0.95em;"><strong>💡 考試重點 Exam Pearl:</strong> ${esc(record.exam_pearl)}</div>` : ""}
+          ${record.exam_pearl ? `<div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0;border-radius:4px;color:#14532d;font-size:0.95em;"><strong>${modeText("💡 考試重點 Exam Pearl:","💡 Exam pearl:")}</strong> ${esc(record.exam_pearl)}</div>` : ""}
           <div class="k-detail-columns">
             ${detailSection("性味", "Properties & Temp", `<p><strong>${esc(props.four_natures_zh || usableText(record.properties_taste_temp || record.taste_temperature_zh) || "待補")}</strong> · ${esc(Array.isArray(props.five_flavors_zh) ? props.five_flavors_zh.join("、") : "")}</p>`)}
             ${/* channels_en 有 87 張卡帶值,先前一次都沒被讀過 —— 英文模式的讀者
@@ -2322,18 +2412,18 @@
             ${detailSection("常用劑量", "Standard & Granule Dose", (() => {
               const dd = herbDoseDisplay(record, dose.standard_daily_g);
               const main = dd.kind === "reference"
-                ? `${esc(dd.text)}<br><small class="k-dose-note">參考範圍 · 來源 ${dd.sourceUrl ? `<a href="${esc(dd.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(dd.source)}</a>` : esc(dd.source)}(單一來源,未經藥典核對)</small>`
+                ? `${esc(dd.text)}<br><small class="k-dose-note">${modeText("參考範圍 · 來源","Reference range · Source")} ${dd.sourceUrl ? `<a href="${esc(dd.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(dd.source)}</a>` : esc(dd.source)}(單一來源,未經藥典核對)</small>`
                 : dd.kind === "held"
-                  ? `待補<br><small class="k-dose-note">資料裡有數字,但暫不顯示:${esc(dd.reason)}</small>`
+                  ? `${modeText("待補","Pending")}<br><small class="k-dose-note">${modeText("資料裡有數字,但暫不顯示:","Dose withheld: ")}${esc(originalText(dd.reason))}</small>`
                   : esc(dd.text || "待補");
-              return `<p><strong>生藥日服量：</strong>${main}</p>${dose.granule_dose_g ? `<p><strong>濃縮藥粉 (5:1)：</strong>${esc(dose.granule_dose_g)}</p>` : ""}`;
+              return `<p><strong>${modeText("生藥日服量：","Daily raw herb dose: ")}</strong>${main}</p>${dose.granule_dose_g ? `<p><strong>${modeText("濃縮藥粉 (5:1)：","Concentrated powder (5:1): ")}</strong>${esc(dose.granule_dose_g)}</p>` : ""}`;
             })())}
             ${detailSection("使用部位", "Part used", `<p>${esc(
               (contentMode === "english" && usableText(record.part_used_en)) || props.part_used_zh || usableText(record.part_used_en) || "待補"
             )}</p>`)}
           </div>
-          ${detailSection("功效 (Actions)", "傳統功效 · 中英對照", `<div class="k-chip-cloud">${bilingualFunctions}${actionsAligned ? "" : actionsEn.map((a) => `<span class="k-chip" style="background:#ecfdf5;color:#047857;padding:4px 10px;margin:3px;border-radius:6px;display:inline-block;">${esc(a)}</span>`).join("")}</div>`)}
-          ${(record.pao_zhi_notes_zh || record.pao_zhi_notes_en) ? detailSection("炮製作用 (Pao Zhi)", "炮製方式與臨床差異（來源見下方引用）", (() => {
+          ${detailSection("功效 (Actions)", "Traditional actions", `<div class="k-chip-cloud">${bilingualFunctions}${actionsAligned ? "" : actionsEn.map((a) => `<span class="k-chip" style="background:#ecfdf5;color:#047857;padding:4px 10px;margin:3px;border-radius:6px;display:inline-block;">${esc(a)}</span>`).join("")}</div>`)}
+          ${(record.pao_zhi_notes_zh || record.pao_zhi_notes_en) ? detailSection("炮製作用 (Pao Zhi)", "Processing and clinical differences (see sources below)", (() => {
             /* 這個欄位有兩種形狀:79 筆字串 + 26 筆**陣列**(一種炮製法一條)。
              * 陣列走到 esc() 會被逗號黏成一長句 —— 半夏的四種炮製法擠成一段,
              * 而「生半夏:毒性強,只供外用,不得內服」被埋在句尾。
@@ -2348,7 +2438,7 @@
             }
             return `<p style="${box}">${esc(v)}</p>`;
           })()) : ""}
-          ${modernPharm.length ? detailSection("現代藥理 (Modern Pharmacology)", "實證藥理作用", `<div class="k-chip-cloud">${bilingualModernPharm}</div>`) : ""}
+          ${modernPharm.length ? detailSection("現代藥理 (Modern Pharmacology)", "Pharmacological effects", `<div class="k-chip-cloud">${bilingualModernPharm}</div>`) : ""}
           ${herbModernDetailSection(record)}
         ` 
       },
@@ -2356,11 +2446,11 @@
         id: "clinical", 
         label: "主治與症狀 Indications", 
         content: `
-          ${detailSection("主治症狀與病機", "Indications（配伍中藥可點開）", indicationsZh.length ? `<ul class="k-detail-list">${indicationsZh.map((zh, i) => {
+          ${detailSection("主治症狀與病機", "Indications · Select a paired herb to open its card", indicationsZh.length ? `<ul class="k-detail-list">${indicationsZh.map((zh, i) => {
             const en = indicationsAligned ? indicationsEn[i] : "";
             return `<li>${linkifyHerbs(zh, record.id)}${en ? `<br><small style="color:#64748b;">${esc(en)}</small>` : ""}</li>`;
           }).join("")}</ul>${!indicationsAligned && indicationsEn.length ? `<div class="k-detail-list" style="margin-top:6px;color:#64748b;font-size:0.92em;">${indicationsEn.map((v) => `<p>${esc(v)}</p>`).join("")}</div>` : ""}` : (indicationsEn.length ? `<ul class="k-detail-list">${indicationsEn.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>'))}
-          ${record.key_indications_en && record.key_indications_en.length ? detailSection("重點主治 (Key Indications)", "考試重點主治（來源見下方引用）", detailList(record.key_indications_en)) : ""}
+          ${record.key_indications_en && record.key_indications_en.length ? detailSection("重點主治 (Key Indications)", "Key indications for exams (see sources below)", detailList(record.key_indications_en)) : ""}
           ${detailSection("病名與症狀索引標籤", "Common Condition Tags", `<div class="k-chip-cloud">${bilingualCondTags}</div>`)}
           ${detailSection("相關經典方劑", "Classical Formulas containing this herb", relatedFormulas ? `<div class="k-chip-cloud">${relatedFormulas}</div>` : '<p class="k-detail-empty">待補</p>')}
         ` 
@@ -2370,25 +2460,18 @@
         label: "對藥與古文 Pairing & Classics", 
         content: `
           ${detailSection("經典對藥 (Herb Pairs)", "Key pairings and rationale", herbPairsBlock(record, keyPairs))}
-          ${/* classical_text_zh/_en 也是兩種形狀:21 筆字串 + 19 筆陣列。
-               陣列走到 esc()/linkifyHerbs 會被逗號黏成一句,而且這個欄位在
-               卡上出現**兩次**(下面兩個區塊),所以同一份內容壞兩遍。
-               陣列先攤成換行分隔的字串,兩處都把換行渲染成 <br>。
-               (兩個區塊印同一個欄位這件事本身也可疑,但那是區塊結構的問題,
-                凍結期不動;已列待裁。) */ ""}
+          ${/* Keep the classical text and translation together. Arrays retain line breaks. */ ""}
           ${(() => {
             const flat = (v) => (Array.isArray(v)
               ? v.filter((x) => String(x || "").trim()).join("\n")
               : String(v || ""));
             const zh = flat(record.classical_text_zh);
             const en = flat(record.classical_text_en);
-            if (!zh) return "";
+            if (!zh && !en) return "";
             const brZh = linkifyHerbs(zh, record.id).replace(/\n/g, "<br>");
             const brEn = en ? esc(en).replace(/\n/g, "<br>") : "";
-            return detailSection("古籍原文 (Classical Text)", "本草原文與英譯",
-              `<blockquote class="k-classic">${brZh}${brEn ? `<span class="k-classic-en">${brEn}</span>` : ""}</blockquote>`)
-              + detailSection("古文典籍記載", "Classical text quotation",
-                `<blockquote class="k-classic-quote" style="border-left:3px solid #d97706;padding-left:10px;font-style:italic;color:#451a03;margin:8px 0;line-height:1.6;">${esc(zh).replace(/\n/g, "<br>")}</blockquote>`);
+            return detailSection("古籍原文 (Classical Text)", "Materia medica text and translation",
+              `<blockquote class="k-classic">${brZh}${brEn && en !== zh ? `<span class="k-classic-en">${brEn}</span>` : ""}</blockquote>`);
           })()}
           ${/* clinical_use_note_zh 是**另一則**筆記,不是 clinical_use_note 的中文版:
                 9 張卡兩者都有,而內容重疊為 0。前者是「學習辨識」,後者記的是
@@ -2421,7 +2504,7 @@
         content: `
           ${safety.toxicity_zh ? detailSection("毒性說明 (Toxicity)", "Toxicity review", `<p style="color:#b91c1c;font-weight:bold;">${esc(safety.toxicity_zh)}</p><p style="color:#7f1d1d;font-size:0.9em;">${esc(safety.toxicity_en || "")}</p>`) : ""}
           ${detailSection("禁忌症 (Contraindications)", "Strict contraindications", contraList.length ? `<ul class="k-detail-list">${contraList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
-          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy, and drug interactions（提到的中藥可點開）", cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
+          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy and drug interactions · Select an herb to open its card", cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
           ${detailSection("權威來源引用與圖像連結 (Sources & References)", "Referenced sources & external visual links", sourceLinks(record))}
         `
       },
@@ -2448,6 +2531,7 @@
       return;
     }
     const dialog = ensureDetailDialog();
+    dialog.setAttribute("aria-label", modeText("知識卡詳情","Knowledge card details"));
     const panels = kind === "formula" ? formulaPanels(record)
       : kind === "pharm" ? pharmPanels(record)
       : herbPanels(record);
@@ -2482,8 +2566,10 @@
     const select = el(selectId);
     if (!container || !select) return;
 
-    const zhOf = (raw) => String(raw).split("/")[0].trim();
-    const enOf = (raw) => String(raw).split("/").slice(1).join("/").trim();
+    // Pharmacology labels can contain slashes within either language (e.g. COX-1/COX-2).
+    const splitLabel = raw => String(raw).split(containerId === "pharmCatChips" ? " / " : "/");
+    const zhOf = (raw) => splitLabel(raw)[0].trim();
+    const enOf = (raw) => splitLabel(raw).slice(1).join("/").trim();
 
     const counts = new Map();
     records.forEach((r) => { const c = categoryFn(r); if (c) counts.set(c, (counts.get(c) || 0) + 1); });
@@ -2521,9 +2607,9 @@
 
     const chipHtml = (value, zh, en, n, active) => {
       const main = isEnglishMode() ? (en || zh) : zh;
-      const sub = isEnglishMode() ? (zh && en ? zh : "") : en;
+      const sub = isEnglishMode() ? "" : en;
       return `<button type="button" class="cat-chip${active ? " active" : ""}" data-cat="${esc(value)}">
-        <span class="cat-chip__ico" aria-hidden="true">${esc(zh.charAt(0))}</span>
+        <span class="cat-chip__ico" aria-hidden="true">${esc(main.charAt(0))}</span>
         <span class="cat-chip__t">${esc(main)}${sub ? `<small>${esc(sub)}</small>` : ""}</span>
         <span class="cat-chip__n">${n}</span>
       </button>`;
@@ -2549,6 +2635,7 @@
     };
     render();
     document.addEventListener("acuting:content-mode", render);
+    select.addEventListener("change", render);
     container.addEventListener("click", (event) => {
       const b = event.target.closest(".cat-chip");
       if (!b) return;
@@ -2619,12 +2706,11 @@
       const renderEnhanced = (list) => list.map((f) => {
         const contentReady = hasContent(f);
         const meta = [
-          categoryLabel(f),
+          categoryDisplay(f,categoryLabel(f)),
           f.tier ? `tier: ${f.tier}` : "",
           /* raw snake_case 不上畫面(§LABEL RESOLVERS):列表卡也要走 resolver,
              detail 頁本來就解析,漏的是這裡。 */
-          f.comparison_group ? `group: ${comparisonGroupLabel(f.comparison_group)}` : "",
-          f.nccaom_high_yield ? "NCCAOM high-yield" : ""
+          f.comparison_group ? `group: ${comparisonGroupLabel(f.comparison_group)}` : ""
         ].filter(Boolean).join(" · ");
         const searchTags = (f.modern_clinical_use_tags || []).slice(0, 5);
         const exteriorChips = exteriorContextChips(f);
@@ -2632,9 +2718,9 @@
           return `
             <article class="k-row k-formula-skeleton" data-record-id="${esc(f.id)}">
               <div>
-                <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+                <strong>${isEnglishMode() ? esc(f.pinyin || f.name_en || originalText(f.name_zh)) : `${esc(f.name_zh)} <small>${esc(f.pinyin)}</small>`}</strong>
                 <p class="k-en">${esc(f.name_en)}</p>
-                <p class="k-meta">${esc(meta)} · draft content pending</p>
+                <p class="k-meta">${boardMark("formula", f.id)}${esc(meta)} · draft content pending</p>
               </div>
               <div class="k-row-side">
                 ${statusPill(f.review_status)}
@@ -2646,11 +2732,11 @@
         return `
           <article class="k-card" data-record-id="${esc(f.id)}">
             <header>
-              <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+              <strong>${isEnglishMode() ? esc(f.pinyin || f.name_en || originalText(f.name_zh)) : `${esc(f.name_zh)} <small>${esc(f.pinyin)}</small>`}</strong>
               ${statusPill(f.review_status)}
             </header>
             <p class="k-en">${esc(f.name_en)}</p>
-            <p class="k-meta">${esc(meta)}</p>
+            <p class="k-meta">${boardMark("formula", f.id)}${esc(meta)}</p>
             <p class="k-tags">${cleanList(f.pattern_focus_en).slice(0, 3).map(tag).join("")}${modernInlineChips(searchTags, 5)}${exteriorChips}</p>
             ${cleanList(f.safety_flags).length ? `<p class="k-flags">! ${cleanList(f.safety_flags).map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}
             <button type="button" class="k-open-detail" data-detail-kind="formula" data-detail-id="${esc(f.id)}">${esc(modeText("查看方劑卡", "Open formula card"))}</button>
@@ -2660,8 +2746,9 @@
       const box = document.createElement("div");
       box.innerHTML = `
         <div class="k-toolbar k-toolbar--single">
-          <input type="search" id="formulaFilter" placeholder="${esc(modeText("搜尋方劑、拼音、分類、證型、現代標籤… Search formula, pinyin, category, pattern...", "Search formulas, pinyin, category, patterns, modern tags..."))}" class="k-filter" />
+          <input type="search" id="formulaFilter" aria-label="${esc(modeText("篩選方劑 Filter formulas", "Filter formulas"))}" placeholder="${esc(modeText("搜尋方劑、拼音、分類、證型、現代標籤… Search formula, pinyin, category, pattern...", "Search formulas, pinyin, category, patterns, modern tags..."))}" class="k-filter" />
         </div>
+        ${boardFilter("formula")}
         <details class="k-category-drawer">
           <summary>
             <span><span class="i18n-zh">分類篩選 </span><span class="i18n-en">Category filters</span></span>
@@ -2679,9 +2766,11 @@
       const updateFormulaGrid = () => {
         const q = el("formulaFilter").value.trim().toLowerCase();
         const category = el("formulaCategoryFilter").value;
+        const boardOnly = el("formulaBoardFilter")?.checked;
         // 修 bug(D32 凍結例外,同 09-05 中藥 functions_zh 那條):索引了 category 與 category_en 卻漏 category_zh,
         // 使用者打「解表劑」只搜得到 category 剛好是中文的卡。搜尋結果變多,畫面不變。
         const hit = records.filter((f) => {
+          if (boardOnly && !boardLists.formula.has(f.id)) return false;
           if (!recordHasConcept(f.modern_clinical_use_tags, activeConcept)) return false;
           const categoryHit = !category || category.split("||").includes(categoryLabel(f));
           const text = [
@@ -2704,6 +2793,7 @@
         el("formulaGrid").innerHTML = bar + (renderEnhanced(hit) || '<p class="k-missing">沒有符合的方劑 / No matching formulas.</p>');
       };
       el("formulaFilter").addEventListener("input", updateFormulaGrid);
+      el("formulaBoardFilter")?.addEventListener("change", updateFormulaGrid);
       el("formulaCategoryFilter").addEventListener("change", updateFormulaGrid);
       buildCategoryChips("formulaCatChips", "formulaCategoryFilter", records, categoryLabel, updateFormulaGrid, FORMULA_CATEGORY_DESC);
 
@@ -2748,11 +2838,11 @@
     const render = (list) => list.map((f) => `
       <article class="k-card">
         <header>
-          <strong>${esc(f.name_zh)} <small>${esc(f.pinyin)}</small></strong>
+          <strong>${isEnglishMode() ? esc(f.pinyin || f.name_en || originalText(f.name_zh)) : `${esc(f.name_zh)} <small>${esc(f.pinyin)}</small>`}</strong>
           ${statusPill(f.review_status)}
         </header>
         <p class="k-en">${esc(f.name_en)}</p>
-        <p class="k-meta">${esc(f.category_en)}${f.nccaom_high_yield ? " · NCCAOM high-yield" : ""}</p>
+        <p class="k-meta">${boardMark("formula", f.id)}${esc(f.category_en)}</p>
         <p class="k-tags">${cleanList(f.pattern_focus_en).map(tag).join("")}</p>
         ${cleanList(f.safety_flags).length ? `<p class="k-flags">⚠ ${cleanList(f.safety_flags).map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}
       </article>`).join("");
@@ -2763,7 +2853,7 @@
         <strong>Formula Records / 方劑草稿（${records.length}）</strong>
         <span>來源：data/herbs/formulas.json · 全部為 draft，尚未 source-checked，不可作臨床依據。</span>
       </div>
-      <input type="search" id="formulaFilter" placeholder="篩選方名 / pinyin / category…" class="k-filter" />
+      <input type="search" id="formulaFilter" aria-label="${esc(modeText("篩選方劑 Filter formulas", "Filter formulas"))}" placeholder="篩選方名 / pinyin / category…" class="k-filter" />
       <div class="k-grid" id="formulaGrid">${render(records)}</div>`;
     formulaHost.appendChild(box);
 
@@ -2793,12 +2883,12 @@
       return `
         <article class="k-card k-herb-card" data-record-id="${esc(h.id)}">
           <header>
-            <strong>${esc(h.name_zh)} <small>${esc(h.pinyin)}</small></strong>
+            <strong>${esc(modeText(h.name_zh, h.pinyin || h.name_en || originalText(h.name_zh)))} ${isEnglishMode() ? "" : `<small>${esc(h.pinyin)}</small>`}</strong>
             ${statusPill(h.review_status)}
           </header>
           <p class="k-en">${esc(h.name_en)}</p>
-          <p class="k-meta">${esc(herbCategory(h))}</p>
-          <p class="k-meta">${esc(herbChannelsZh(h).join(" / "))}</p>
+          <p class="k-meta">${boardMark("herb", h.id)}${esc(categoryDisplay(h,herbCategory(h)))}</p>
+          <p class="k-meta">${herbChannelDisplay(h)}</p>
           <p class="k-tags">${modernInlineChips(modernTags, 5)}${exteriorChips}</p>
           ${formulaLinks.length ? `<p class="k-meta">${esc(modeText("相關方劑：", "Related formulas:"))} ${formulaChips(formulaLinks)}</p>` : ""}
           ${safetyFlags.length ? `<p class="k-flags">${esc(modeText("審核：", "Review:"))} ${safetyFlags.map(safetyFlagLabel).map(esc).join(" · ")}</p>` : ""}
@@ -2809,8 +2899,9 @@
 
     herbHost.innerHTML = `
       <div class="k-toolbar k-toolbar--single">
-        <input type="search" id="herbFilter" placeholder="${esc(modeText("搜尋中藥、拼音、功效、主治、方劑… Search herb, pinyin, action, indication...", "Search herbs, pinyin, actions, indications, formulas..."))}" class="k-filter" />
+        <input type="search" id="herbFilter" aria-label="${esc(modeText("篩選中藥 Filter herbs", "Filter herbs"))}" placeholder="${esc(modeText("搜尋中藥、拼音、功效、主治、方劑… Search herb, pinyin, action, indication...", "Search herbs, pinyin, actions, indications, formulas..."))}" class="k-filter" />
       </div>
+      ${boardFilter("herb")}
       <details class="k-category-drawer">
         <summary>
           <span><span class="i18n-zh">分類篩選 </span><span class="i18n-en">Category filters</span></span>
@@ -2827,7 +2918,9 @@
     const updateHerbGrid = () => {
       const q = el("herbFilter").value.trim().toLowerCase();
       const category = el("herbCategoryFilter").value;
+      const boardOnly = el("herbBoardFilter")?.checked;
       const hit = herbs.filter((h) => {
+        if (boardOnly && !boardLists.herb.has(h.id)) return false;
         if (!recordHasConcept(h.modern_use_tags, activeConcept)) return false;
         const categoryHit = !category || category.split("||").includes(herbCategory(h));
         const text = [
@@ -2857,6 +2950,7 @@
     };
     conceptListeners.add(updateHerbGrid);
     el("herbFilter").addEventListener("input", updateHerbGrid);
+    el("herbBoardFilter")?.addEventListener("change", updateHerbGrid);
     el("herbCategoryFilter").addEventListener("change", updateHerbGrid);
     buildCategoryChips("herbCatChips", "herbCategoryFilter", herbs, herbCategory, updateHerbGrid);
     herbHost.addEventListener("click", (event) => {
@@ -2891,16 +2985,16 @@
       const targets = pharmTargetsOf(d);
       // A gap_note is the honest state of a field nobody could source yet, so
       // it is shown rather than hidden — the card should not read as complete.
-      const gap = usableText(d.gap_note_zh);
+      const gap = modeText(usableText(d.gap_note_zh) || usableText(d.gap_note_en), usableText(d.gap_note_en) || usableText(d.gap_note_zh));
       const answer = `
-          <p class="k-meta">${esc(classNameOf(d))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
+          <p class="k-meta">${esc(modeText(classNameOf(d),pharmClassById.get(d.drugclass_id)?.name_en || classNameOf(d)))}${d.suffix_en ? ` · <code>${esc(d.suffix_en)}</code>` : ""}</p>
           ${targets.length ? `<p class="k-meta">${esc(modeText("作用標的：", "Target: "))}${esc(targets.map((t) => modeText(t.name_zh || t.name_en, t.name_en || t.name_zh)).join(contentMode === "english" ? "; " : "；"))}</p>` : ""}
           ${usableText(d.mechanism_zh) || usableText(d.mechanism_en) ? `<p class="k-meta">${esc(modeText(d.mechanism_zh || d.mechanism_en, d.mechanism_en || d.mechanism_zh))}</p>` : ""}
           ${d.mnemonic_en ? `<p class="k-tags"><span class="k-chip k-chip--mnemonic">${esc(d.mnemonic_en)}</span></p>` : ""}`;
       return `
         <article class="k-card k-pharm-card" data-record-id="${esc(d.id)}">
           <header>
-            <strong>${esc(d.name_zh || d.name_en)} <small>${esc(d.name_en || "")}</small></strong>
+            <strong>${esc(displayLabel(d.name_zh,d.name_en,d.id))}</strong>
             ${statusPill(d.review_status)}
           </header>
           ${d.brand_names_en && d.brand_names_en.length ? `<p class="k-en">${esc(d.brand_names_en.join(" / "))}</p>` : ""}
@@ -2909,7 +3003,7 @@
             ${answer}
           </details>` : answer}
           ${d.exam_trap_zh || d.exam_trap_en ? `<p class="k-flags">⚠️ ${esc(modeText(d.exam_trap_zh || d.exam_trap_en, d.exam_trap_en || d.exam_trap_zh))}</p>` : ""}
-          ${gap ? `<p class="k-meta k-pharm-gap">${esc(gap)}</p>` : ""}
+          ${gap ? `<p class="k-meta k-pharm-gap">${isEnglishMode() && !usableText(d.gap_note_en) ? '<strong>⚠ English gap note unavailable. Review the original before relying on this card.</strong> ' : ""}${esc(originalText(gap))}</p>` : ""}
           <p class="k-meta">${esc(modeText("草稿 · 禁忌與交互作用引用官方標籤", "draft · contraindications and interactions cite the official label"))}</p>
           <button type="button" class="k-open-detail" data-detail-kind="pharm" data-detail-id="${esc(d.id)}">${esc(modeText("查看西藥卡", "Open drug card"))}</button>
         </article>`;
@@ -2952,7 +3046,7 @@
       });
       const summary = el("pharmCategorySummary");
       if (summary) summary.textContent = `${categorySummaryLabel(category)} · ${hit.length}`;
-      el("pharmGrid").innerHTML = renderPharm(hit) || '<p class="k-missing">沒有符合的西藥 / No matching drugs.</p>';
+      el("pharmGrid").innerHTML = renderPharm(hit) || `<p class="k-missing">${modeText("沒有符合的西藥 / No matching drugs.","No matching drugs.")}</p>`;
     };
     el("pharmFilter").addEventListener("input", updatePharmGrid);
     el("pharmRecall").addEventListener("change", updatePharmGrid);
@@ -3071,11 +3165,11 @@
       // usableText 而不是 trim 真值:格子裡若放的是「（待補）」這種佔位字,
       // 它不是內容,不該擋掉下面的自動彙整、也不該印出來。
       const owned = usableText(((record.cells || {})[compareId] || {})[dimension]);
-      if (owned) return esc(owned);
+      if (owned) return esc(originalText(owned));
       const auto = usableText(autoCell(record, compareId, dimension));
       const diff = dimension === "辨證要點" ? cardDifferentiators(record, compareId) : "";
       if (auto || diff) {
-        const body = [auto, diff].filter(Boolean).map((t) => esc(t)).join("<br>");
+        const body = [auto, diff].filter(Boolean).map((t) => esc(originalText(t))).join("<br>");
         return '<span class="k-cell-auto" title="卡片引用:自動彙整自本卡欄位,非鑑別點">' + body + "</span>";
       }
       /* 這裡原本印「待 Ting 填寫」——把內部工作分派印給讀卡的人看,而且是寫死在
@@ -3094,7 +3188,7 @@
       return `
         <article class="k-card k-comparison-card" data-record-id="${esc(record.id)}">
           <header>
-            <strong>${esc(record.title_zh || record.id)} <small>${esc(record.title_en || "")}</small></strong>
+            <strong>${esc(displayLabel(record.title_zh, record.title_en, record.id))}</strong>
             ${statusPill(record.review_status || record.status)}
           </header>
           <small class="kv-caption">${esc(record.id)} · ${esc(record.authored_by || "owner")}</small>
@@ -3113,14 +3207,14 @@
               <tbody>
                 ${dimensions.map((dimension) => `
                   <tr>
-                    <th>${esc(dimension)}</th>
+                    <th>${esc(originalText(dimension))}</th>
                     ${compares.map((id) => `<td>${cellText(record, id, dimension)}</td>`).join("")}
                   </tr>`).join("")}
               </tbody>
             </table>
           </div>
-          <p class="k-meta k-auto-legend">淡色格=卡片引用(自動彙整自各方劑/證型本卡,非鑑別點);鑑別點僅 Ting 填寫(模板 §0)</p>
-          ${record.notes_zh ? `<p class="k-meta">${esc(record.notes_zh)}</p>` : ""}
+          <p class="k-meta k-auto-legend">${modeText("淡色格=卡片引用(自動彙整自各方劑/證型本卡,非鑑別點);鑑別點僅 Ting 填寫(模板 §0)", "Shaded cells quote source cards. Only Ting supplies distinguishing features.")}</p>
+          ${record.notes_zh ? `<p class="k-meta">${esc(displayLabel(record.notes_zh,record.notes_en))}</p>` : ""}
         </article>`;
     }).join("");
 
@@ -3179,14 +3273,18 @@
     // 一段文字:雙語模式兩行並列;只有一邊就印那一邊(查不到時使用者看到的是單一語言,不是空白)
     const biText = (zh, en) => {
       const z = String(zh || "").trim(), e = String(en || "").trim();
-      if (english()) return esc(e || z);
+      if (english()) return e ? esc(originalText(e)) : z ? `<strong lang="en">English translation unavailable. Original text: Chinese.</strong> <span lang="zh-Hant">${esc(z)}</span>` : "";
       if (z && e && z !== e) return `<span class="kp-zh">${esc(z)}</span><span class="kp-en">${esc(e)}</span>`;
       return esc(z || e);
     };
     // 兩份清單:等長(且 same(i) 為真)才逐條配;否則中文一份、英文一份
     const biRows = (zhRows, enRows, rowHtml, same) => {
       const z = Array.isArray(zhRows) ? zhRows.filter(Boolean) : [], e = Array.isArray(enRows) ? enRows.filter(Boolean) : [];
-      if (english()) return (e.length ? e : z).map((r) => `<li>${rowHtml(r, null)}</li>`).join("");
+      if (english()) {
+        if (e.length === z.length && e.length) return e.map(r => `<li>${rowHtml(r, null)}</li>`).join("");
+        const translated = e.map(r => `<li>${rowHtml(r, null)}</li>`).join("");
+        return translated + (z.length ? `<li><details open><summary>English translation incomplete. Review original entries. Original text: Chinese.</summary><ul lang="zh-Hant">${z.map(r=>`<li>${rowHtml(r,null)}</li>`).join("")}</ul></details></li>` : "");
+      }
       if (z.length && e.length && z.length === e.length && z.every((r, i) => !same || same(r, e[i]))) {
         return z.map((r, i) => `<li>${rowHtml(r, e[i])}</li>`).join("");
       }
@@ -3302,15 +3400,15 @@
     const patternRecords = ((K.patternLibrary && K.patternLibrary.records) || [])
       .filter((p) => p.review_status !== "deprecated");
     const patternRecordById = new Map(patternRecords.map((pattern) => [pattern.id, pattern]));
-    const conditionPatternLabel = (id) => {
+    const conditionPatternLabel = (id, en) => {
       const pattern = patternRecordById.get(id);
       return pattern
-        ? [pattern.name_zh, pattern.name_en, pattern.id].filter(Boolean).join(" / ")
+        ? (en ? pattern.name_en || originalText(pattern.name_zh) : [pattern.name_zh, pattern.name_en].filter(Boolean).join(" / "))
         : id;
     };
 
     const cloudCounts = (K.cloudtcmRefMap && K.cloudtcmRefMap.counts) || {};
-    const cloudNote = modeText(
+    const cloudNote = () => modeText(
       `雲端中醫 ${cloudCounts.source_entries || 0} 筆已融入：${cloudCounts.matched_to_canonical || 0} 筆的來源頁掛在上方對應的卡片上；${cloudCounts.symptom_seed_for_sym || 0} 筆其實是症狀，成為 sym.* 症狀軸的種子；${cloudCounts.disease_gap_for_cond || 0} 筆是尚未建卡的西醫病名。它不再有自己的分類。`,
       `CloudTCM's ${cloudCounts.source_entries || 0} entries are dissolved: ${cloudCounts.matched_to_canonical || 0} source pages now sit on the matching cards above; ${cloudCounts.symptom_seed_for_sym || 0} were symptoms and seeded the sym.* axis; ${cloudCounts.disease_gap_for_cond || 0} are biomedical conditions not yet carded. It no longer has a classification of its own.`
     );
@@ -3411,7 +3509,7 @@
       if (!list.length) return "";
       return `<div class="k-source-links k-condition-source-links">${list.map((r) => `
         <a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">
-          <strong>雲端中醫 · ${esc(r.name_zh)}</strong>
+          <strong>${modeText("雲端中醫","CloudTCM")} · ${esc(originalText(r.name_zh))}</strong>
           <small>${esc(r.name_en_draft || "CloudTCM source page")}</small>
         </a>`).join("")}</div>`;
     };
@@ -3422,7 +3520,7 @@
     // honest; hiding it makes the gap itself invisible. Unflagged records sort
     // last inside their group and carry a warning badge.
     const hasRedFlags = (r) => asList(r.red_flags_zh).length > 0 || asList(r.red_flags_en).length > 0;
-    const noFlagBadge = `<span class="k-pill k-pill-warn" title="尚未填入安全警訊">⚠ 無安全警訊</span>`;
+    const noFlagBadge = () => `<span class="k-pill k-pill-warn" title="${esc(modeText("尚未填入安全警訊","Red flags have not been entered"))}">⚠ ${esc(modeText("尚無安全警訊資料","Red flags not entered"))}</span>`;
 
     /* A+ Clinical Safety View (2026-08-09). Structured red-flag rows joined
        from the bundled registry at render time (D13). Membership and ORDER
@@ -3465,10 +3563,44 @@
       return [v.finding, v.recommended_action].filter(Boolean).join(" → ");
     };
     const rfTitle = (v) => (isRfObject(v)
-      ? [v.rationale, v.source ? `來源:${v.source}` : ""].filter(Boolean).join(" · ") : "");
+      ? [v.rationale, v.source ? `${modeText("來源","Source")}: ${v.source}` : ""].filter(Boolean).join(" · ") : "");
+
+    /* 病名卡有 113 條紅旗的 source 寫的是內部出處(「reused from data/pathology/… entity cond.x (rf.x.y)」)。
+     * 檔案路徑與記錄 id 不是給讀卡的人看的:換成那張卡的病名,後面另寫的外部出處(NIDDK、MedlinePlus)照留。
+     * 有路徑卻抓不到卡片 id:提示裡不印來源,紅旗文字照印。抓到 id 卻查不到病名:entityLabel 會美化 id ——
+     * 今天引用到的 48 張卡都查得到,由 scripts/test-tdis-red-flag-render.js 守。 */
+    const rfForReader = (v) => {
+      const s = isRfObject(v) ? String(v.source || "") : "";
+      if (!/\bdata\/[a-z_]+\//.test(s)) return v;
+      const cards = [...new Set(s.match(/\b(?:cond|tdis)\.[a-z0-9_]+/g) || [])].map((id) => entityLabel(id)).join(modeText("、", ", "));
+      const original = (s.match(/(?:original evidence |\/ (?=MedlinePlus))(.+)$/) || [])[1];
+      return { ...v, source: [cards && modeText(`沿用卡片「${cards}」的紅旗`, `carried over from the card: ${cards}`), original].filter(Boolean).join(" · ") };
+    };
+
+    /* 紅旗的來源欄自己寫著還沒查證(「… flag for Ting to source-check」)的,清單開頭要講 ——
+     * 不然沒查證的紅旗跟查證過的看起來一樣可信。病症卡、病名卡都走這裡。只看這張卡的 field_sources,
+     * 不列名單:來源補成正式出處,這一行就自己消失。
+     * 有一行開頭就列出可以核對的出處(課件檔、「單位: 篇名」、PMC/NBK 編號)、待查的只是另外補上的一般醫學知識
+     * (established … knowledge)的,寫「部分」。「Searched / Checked curriculum/ …」是找過、沒找到,不算出處。
+     * 認不出來的一律當整份沒查證。 */
+    const rfSourceNote = (r) => {
+      const note = Object.entries(r.field_sources || {}).filter(([k]) => /^red_flags/.test(k)).flatMap(([, v]) => asList(v)).join("\n");
+      if (!/source-check\b/i.test(note)) return "";
+      const partial = /\bestablished\b/i.test(note) && note.split("\n").some((s) =>
+        !/^(?:searched|checked)\b/i.test(s) && /^(?:curriculum\/\S|[^:—;(]+: \S|[^—;(]*\b(?:PMC|NBK)\d)/.test(s));
+      return `<p><span class="k-pill-warn">${esc(partial
+        ? modeText("部分紅旗來源尚未查證", "Some red flag sources not yet verified")
+        : modeText("紅旗來源尚未查證", "Red flag source not yet verified"))}</span></p>`;
+    };
+
+    /* 單一條紅旗:登記檔(red_flag_registry)記著找過官方來源、沒找到(not_found、evidence 是空的),這一條後面要講。
+     * 後來在白名單以外找到出處的(non_whitelist_evidence)不標。卡片來源欄列了學會文件的也照標:
+     * 2026-12-23 逐份打開核對過,那些文件沒有把這一條寫完整(Ting 核准)。
+     * 只在登記檔那一條跟卡片這一條對得上(aligned)時才用 —— 對不上就不印,紅旗文字照印。 */
+    const rfNoSource = (f) => f.provenance_status === "not_found" && !asList(f.evidence).length && !asList(f.non_whitelist_evidence).length;
 
     const redFlagRows = (c) => {
-      const zh = asList(c.red_flags_zh), en = asList(c.red_flags_en), ids = asList(c.red_flag_record_ids);
+      const zh = asList(c.red_flags_zh).map(rfForReader), en = asList(c.red_flags_en).map(rfForReader), ids = asList(c.red_flag_record_ids);
       const n = Math.max(zh.length, en.length);
       if (!n) return "";
       const rows = [];
@@ -3479,18 +3611,24 @@
         // 物件永遠不會等於 registry 的 trigger 字串,所以 aligned 自然為 false ——
         // 那是對的:沒有對齊就不該掛 registry 的分級。
         const aligned = f && (f.trigger_zh === zh[i] || (en[i] && f.trigger_en === en[i]));
-        const v = aligned && f.tier ? RF_TIER_VOCAB[f.tier] : null;
-        // registry 沒對上時,用紅旗自己帶的 urgency_level(物件形狀才有)
+        // registry 沒對上時,用紅旗自己帶的 urgency_level(物件形狀才有)。這一欄有兩套詞彙(待裁 C4):
+        // 病症卡寫 urgent,病名卡有 10 條寫 registry 的 urgent_referral / routine_referral —— 兩套都認,
+        // 不然分級標籤會靜靜消失。兩套都查不到:不印標籤,紅旗文字照印。
         const u = isRfObject(zh[i]) ? zh[i].urgency_level : (isRfObject(en[i]) ? en[i].urgency_level : null);
+        const tier = aligned && f.tier ? f.tier : u;
+        const v = RF_TIER_VOCAB[tier] || null;
         const badge = v
-          ? `<span class="k-red-flag-tier ${RF_TIER_CLASS[f.tier] || ""}">${esc(modeText(v.zh, String(v.en || "").split(/[—(]/)[0].trim()))}</span>`
+          ? `<span class="k-red-flag-tier ${RF_TIER_CLASS[tier] || ""}">${esc(modeText(v.zh, String(v.en || "").split(/[—(]/)[0].trim()))}</span>`
           : (u && RF_URGENCY_LABEL[u]
             ? `<span class="k-red-flag-tier ${RF_URGENCY_CLASS[u] || ""}">${esc(modeText(RF_URGENCY_LABEL[u].zh, RF_URGENCY_LABEL[u].en))}</span>`
             : "");
-        const why = rfTitle(zh[i]) || rfTitle(en[i]);
-        rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${esc(text)}</span></li>`);
+        const why = isEnglishMode() ? rfTitle(en[i]) || rfTitle(zh[i]) : rfTitle(zh[i]) || rfTitle(en[i]);
+        const missing = isEnglishMode() && !enText && zhText;
+        const warningText = missing ? `<strong lang="en">English safety translation unavailable. Review the original. Original text: Chinese.</strong> <span lang="zh-Hant">${esc(zhText)}</span>`
+          : esc(text) + (!isEnglishMode() && zhText && enText && zhText !== enText ? `<span class="kp-en" lang="en">${esc(enText)}</span>` : "");
+        rows.push(`<li class="k-red-flag-item">${badge}<span class="k-red-flag-text"${why ? ` title="${esc(why)}"` : ""}>⚠ ${warningText}${aligned && rfNoSource(f) ? ` <span class="k-pill-warn">${esc(modeText("查無官方出處", "No official source found"))}</span>` : ""}</span></li>`);
       }
-      return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary><ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
+      return `<details class="k-condition-flags"><summary>${esc(modeText(`安全警訊 / Red flags (${n})`, `Red flags (${n})`))}</summary>${rfSourceNote(c)}<ul class="k-red-flag-list">${rows.join("")}</ul></details>`;
     };
 
     // `sources` (docs/CONDITION_CARD_TEMPLATE.md §3.4) is the canonical field —
@@ -3505,17 +3643,17 @@
       if (!entries.length) return "";
       const rendered = entries.map((entry) => {
         const match = entry.match(/https?:\/\/\S+/);
-        if (!match) return `<span class="k-source-text">${esc(entry)}</span>`;
+        if (!match) return `<span class="k-source-text">${esc(readerSource(entry))}</span>`;
         const url = match[0];
         const before = entry.slice(0, match.index).replace(/[:\-–—]\s*$/, "").trim();
         const after = entry.slice(match.index + url.length).trim();
-        const label = [before, after].filter(Boolean).join(" ") || url;
+        const label = readerSource([before, after].filter(Boolean).join(" ")) || url;
         return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
       }).join("");
       return `<div class="k-source-links k-condition-source-links">${rendered}</div>`;
     };
 
-    let patternLangMode = "zh";
+    let patternLangMode = isEnglishMode() ? "en" : "zh";
 
     function openPatternBigCardModal(p, langMode = patternLangMode) {
       let modal = document.getElementById("patternDetailModalOverlay");
@@ -3591,7 +3729,7 @@
           <!-- Big Card Top Bar & Language Switcher -->
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; border-bottom: 1px solid #e5dccb; padding-bottom: 0.6rem;">
             <div id="bigCardLangSwitcher" class="k-cloud-disease-categories" style="margin: 0;">
-              <button type="button" class="${!isEn ? 'is-active' : ''}" data-modal-lang="zh">🇹🇼 中文大卡</button>
+              <button type="button" class="${!isEn ? 'is-active' : ''}" data-modal-lang="zh">${isEn ? "Chinese card" : "🇹🇼 中文大卡"}</button>
               <button type="button" class="${isEn ? 'is-active' : ''}" data-modal-lang="en">🇺🇸 English Card</button>
             </div>
             ${/* 2026-08-28:這裡原本是手寫的一份 pill —— class 寫死 k-status-draft、
@@ -3602,7 +3740,7 @@
           </div>
 
           <div class="k-big-card-header">
-            <h2 class="k-big-card-title">${isEn ? esc(p.name_en) : esc(p.name_zh)} <small>${isEn ? esc(p.name_zh) : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
+            <h2 class="k-big-card-title">${isEn ? esc(p.name_en || originalText(p.name_zh)) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
             <p class="k-meta">ID: <code>${esc(p.id)}</code>${patternFamilyLabel(p, isEn) ? ` · ${esc(patternFamilyLabel(p, isEn))}` : ""}${ROOT_BRANCH[p.root_or_branch] ? ` · ${esc(ROOT_BRANCH[p.root_or_branch][isEn ? 1 : 0])}` : ""}${eightPrinciples.length ? ` · ${eightPrinciples.map(esc).join(" · ")}` : ""}</p>
             ${aliases.length ? `<p class="k-tags"><strong>${isEn ? "Aliases:" : "別名："}</strong> ${aliases.map((alias) => `<span class="k-tag">${esc(alias)}</span>`).join("")}</p>` : ""}
           </div>
@@ -3643,7 +3781,7 @@
                     ? (item.pulse_difference_en || item.pulse_difference_zh || "")
                     : (item.pulse_difference_zh || item.pulse_difference_en || "");
                   return `<article class="k-condition-related">
-                    <strong>${esc(conditionPatternLabel(item.pattern_id))}</strong>
+                    <strong>${esc(conditionPatternLabel(item.pattern_id, isEn))}</strong>
                     ${distinguishing ? `<p>${esc(distinguishing)}</p>` : ""}
                     ${tongueDifference ? `<p><strong>${isEn ? "Tongue:" : "舌象："}</strong> ${esc(tongueDifference)}</p>` : ""}
                     ${pulseDifference ? `<p><strong>${isEn ? "Pulse:" : "脈象："}</strong> ${esc(pulseDifference)}</p>` : ""}
@@ -3694,12 +3832,12 @@
           <!-- 5. 急症紅旗 (如有) -->
           ${p.red_flags_zh?.length ? `
             <div class="k-big-card-section">
-              <h3>5. 急症紅旗 Safety Red Flags</h3>
+              <h3>${isEn ? "5. Safety red flags" : "5. 急症紅旗 Safety Red Flags"}</h3>
               <div class="k-red-flag-box">
                 ${/* 同一個兩種形狀的問題(見 redFlagRows 上方):證型卡目前沒有
                      物件形狀的紅旗,但兩邊用同一個資料欄位,哪天有了就會在這裡
                      印出 [object Object]。一行的事,現在就擋掉。 */ ""}
-                <strong>🚨 急症紅旗：</strong> ${p.red_flags_zh.map((v) => esc(v && typeof v === "object" ? [v.finding, v.recommended_action].filter(Boolean).join(" → ") : String(v || ""))).join(" · ")}
+                <strong>🚨 ${isEn ? "Red flags · Original text: Chinese" : "急症紅旗："}</strong> ${p.red_flags_zh.map((v) => esc(v && typeof v === "object" ? [v.finding, v.recommended_action].filter(Boolean).join(" → ") : String(v || ""))).join(" · ")}
               </div>
             </div>
           ` : ""}
@@ -3715,6 +3853,16 @@
           </div>` : ""}
         </div>
       `;
+      if (isEn) {
+        for (const block of modal.querySelectorAll(".k-big-card-section p,.k-big-card-section li,.k-tags,.k-condition-related small")) {
+          if (/[\u3400-\u9fff]/.test(block.textContent) && !block.textContent.includes("Original text: Chinese")) {
+            const marker = document.createElement("small");
+            marker.className = "pattern-source-language";
+            marker.textContent = "Includes Chinese source text · ";
+            block.prepend(marker);
+          }
+        }
+      }
       modal.classList.add("is-open");
 
       // Bind language switcher inside Big Card Modal
@@ -3750,7 +3898,7 @@
       return `
         <article class="k-card k-pattern-card" data-record-id="${esc(p.id)}">
           <header>
-            <strong>${isEn ? esc(p.name_en) : esc(p.name_zh)} <small>${isEn ? esc(p.name_zh) : esc(p.name_en)}</small></strong>
+            <strong>${isEn ? esc(p.name_en || originalText(p.name_zh)) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)}</small></strong>
             ${/* 2026-08-28:這裡原本是手寫的一份 pill —— class 寫死 k-status-draft、
                   文字直接印 review_status 原值。結果證型大卡上 151 顆標籤印的是小寫
                   「draft」而不是「草稿 Draft」，而且不管實際狀態是什麼都套草稿的樣式。
@@ -3804,7 +3952,7 @@
       if (entry.quality === "CLEAN" || entry.quality === "MINOR") return "";
       const [zh, en] = QUALITY_LABEL[entry.quality];
       return `<p class="k-quality-banner k-quality-${esc(entry.quality.toLowerCase())}">${esc(modeText(zh, en))}${
-        entry.evidence ? ` <small>${esc(entry.evidence)}</small>` : ""
+        entry.evidence ? ` <small>${esc(readerSource(entry.evidence))}</small>` : ""
       }</p>`;
     };
     /* 條件卡的西醫欄位與針灸範圍(2026-08-12,A0c 條件層)。
@@ -3847,10 +3995,11 @@
        * 我自己差點重蹈覆轍:把 Cochrane 的引用與「HG 專屬證據不足」寫進 note,
        * 寫完才發現畫面不讀這個欄位,等於寫進一個看不見的抽屜。 */
       const note = usableText(s.note);
+      /* 沒有來源也要說出來(2026-12-24 Ting 核准):以前空著就整行不印,讀的人分不出「沒查過」和「漏印」。 */
       return `<div class="k-condition-scope"><strong>${esc(modeText("針灸範圍 Scope", "Acupuncture scope"))}</strong>
         ${body}
         ${note ? `<p class="k-scope-note">${esc(note)}</p>` : ""}
-        ${usableText(s.source) ? `<small>${esc(modeText("來源:", "Source: "))}${esc(usableText(s.source))}</small>` : ""}</div>`;
+        <small class="k-scope-source">${esc(modeText("來源:", "Source: "))}${esc(usableText(s.source) ? readerSource(usableText(s.source)) : modeText("未載明", "not recorded"))}</small></div>`;
     };
 
     const riskBlock = (c) => {
@@ -3859,7 +4008,7 @@
       const items = list.filter((x) => x && x.factor).map((x) => {
         const dir = x.direction === "decreases" ? "↓" : "↑";
         const mod = x.modifiable === true ? modeText("可介入", "modifiable") : x.modifiable === false ? modeText("不可改變", "fixed") : "";
-        return `<li>${esc(dir)} ${esc(x.factor)}${mod ? ` <small>(${esc(mod)})</small>` : ""}</li>`;
+        return `<li>${esc(dir)} ${esc(originalText(x.factor))}${mod ? ` <small>(${esc(mod)})</small>` : ""}</li>`;
       });
       if (!items.length) return "";
       return `<details class="k-condition-related"><summary>${esc(modeText(`風險因子（${items.length}）`, `Risk factors (${items.length})`))}</summary><ul>${items.join("")}</ul></details>`;
@@ -3915,7 +4064,8 @@
       const L = PROTOCOL_STATUS_LABEL[ev.protocol_status];
       if (!L) return "";
       const [zh, en, fg, bg] = L;
-      const note = usableText(ev.evidence_note_zh);
+      const sourceLine = value => /[\u3400-\u9fff]/.test(value) ? modeText(value, "Original text: Chinese · " + value) : value;
+      const note = usableText(ev.evidence_note_zh), noteEn = usableText(ev.evidence_note_en);
       const rationale = contentMode === "english"
         ? (usableText(ev.point_rationale_en) || usableText(ev.point_rationale_zh))
         : usableText(ev.point_rationale_zh);
@@ -3923,10 +4073,11 @@
       const conflict = ev.scope_conflict_note;
       return `<div class="k-protocol-evidence" style="background:${bg};color:${fg};padding:8px 12px;border-radius:6px;margin:6px 0;font-size:0.92em;">
         <strong>${esc(modeText(zh, en))}</strong>
-        ${rationale ? `<p style="margin:4px 0 0;">${esc(rationale)}</p>` : ""}
-        ${note ? `<p style="margin:4px 0 0;">${esc(note)}</p>` : ""}
+        ${rationale ? `<p style="margin:4px 0 0;">${esc(sourceLine(rationale))}</p>` : ""}
+        ${note ? `<p style="margin:4px 0 0;">${esc(sourceLine(note))}</p>` : ""}
+        ${noteEn && noteEn !== note ? `<p lang="en">${esc(sourceLine(noteEn))}</p>` : ""}
         ${conflict ? `<p style="margin:4px 0 0;"><strong>${esc(modeText("與現有卡片說法衝突", "Conflicts with the existing card"))}：</strong>${esc(
-            [conflict.existing_says, conflict.source_says].filter(Boolean).join(" ／ "))}</p>` : ""}
+            sourceLine([conflict.existing_says, conflict.source_says].filter(Boolean).join(" ／ ")))}</p>` : ""}
         ${/* 批次專屬的安全欄位。B5 的感覺缺失施灸安全、B8 的患部局部針刺禁忌 ——
               收集它們的整個理由就是要讓施術者看到,存進資料卻不畫出來等於沒收集。 */ ""}
         ${SAFETY_LISTS.map(([field, zh, en]) => {
@@ -3935,7 +4086,7 @@
           return `<div style="margin:6px 0 0;padding:6px 10px;background:rgba(0,0,0,.05);border-radius:5px;">
             <strong>${esc(modeText(zh, en))}</strong>
             <ul style="margin:4px 0 0;padding-left:1.1em;">${rows.map((x) =>
-              `<li>${esc(typeof x === "string" ? x : (x.text || ""))}</li>`).join("")}</ul>
+              `<li>${esc(sourceLine(typeof x === "string" ? x : (x.text || "")))}</li>`).join("")}</ul>
           </div>`;
         }).join("")}
         ${srcs.length ? `<p class="k-meta" style="margin:6px 0 0;">${esc(modeText("來源", "Sources"))}（${srcs.length}）：${
@@ -3956,7 +4107,7 @@
       const fBlock = !formulas.length ? ""
         : formulas.length >= DUMP_THRESHOLD ? dumpNote(formulas.length, "匯入方劑", "Imported formulas")
         : `<p><strong>${esc(modeText("方劑", "Formulas"))}</strong> ${formulas.map((f) =>
-            `<span class="k-tag">${esc(typeof f === "string" ? f : (f.name_zh || f.name_en || ""))}</span>`).join("")}</p>`;
+            `<span class="k-tag">${esc(typeof f === "string" ? originalText(f) : displayLabel(f.name_zh, f.name_en))}</span>`).join("")}</p>`;
       /* F-07 的共用樣板:足三里＋合谷＋三陰交＋中脘。全庫還有 67 張卡帶著它,
        * 而且都在 20 筆門檻以下,所以會照常列出 —— 讀的人會以為月經過多、閉經、
        * 骨盆腔發炎與經前不悅症共用同一組穴,那是假的。它是匯入時的預設值,
@@ -3972,8 +4123,8 @@
             "The point field currently holds the shared import default (ST36/LI4/SP6/CV12), identical on 67 cards — not a protocol for this condition."))}</p>`
         : `${protocolEvidenceBlock(c)}<p><strong>${esc(modeText("穴位", "Points"))}</strong> ${points.map((p) => {
             const code = typeof p === "string" ? p : (p.code || "");
-            const name = typeof p === "string" ? "" : (p.name_zh || p.name_en || "");
-            return `<span class="k-tag">${esc([name, code].filter(Boolean).join(" "))}</span>`;
+            const name = typeof p === "string" ? "" : displayLabel(p.name_zh, p.name_en);
+            return `<span class="k-tag">${esc([name, originalText(code)].filter(Boolean).join(" "))}</span>`;
           }).join("")}</p>`;
       if (!fBlock && !pBlock) return "";
       return `<div class="k-condition-related"><strong>${esc(modeText("記錄的治療內容", "Recorded treatment content"))}</strong>${fBlock}${pBlock}</div>`;
@@ -4012,11 +4163,12 @@
          * 這是 tcm_patterns 第一次出現在封存紀錄裡。沒有這一行,下面的
          * `LABEL[...] || fieldOf(a)` 會把欄位名 tcm_patterns 原樣印在 69 張卡上。 */
         tcm_patterns: "辨證分型",
+        classical_references_zh: "古籍引文", classical_references_en: "古籍引文(英)",
         "acupuncture_scope_zh.note": "針灸範圍備註", "acupuncture_scope_en.note": "針灸範圍備註(英)",
       };
       const rows = arts.map((a) => {
         const name = LABEL[fieldOf(a)] || fieldOf(a);
-        const why = usableText(a.reason);
+        const why = usableText(contentMode === "english" ? (a.reason_en || a.reason) : a.reason);
         return `<li><strong>${esc(name)}</strong>${why ? `<br><small>${esc(why)}</small>` : ""}</li>`;
       }).join("");
       return `<details class="k-removed-note"><summary>${esc(modeText(
@@ -4027,7 +4179,7 @@
     const longTextBlock = (c, labelZh, labelEn, zhKey, enKey) => {
       const text = usableText(contentMode === "english" ? (c[enKey] || c[zhKey]) : (c[zhKey] || c[enKey]));
       if (!text) return "";
-      return `<details class="k-condition-related"><summary>${esc(modeText(labelZh, labelEn))}</summary><p>${esc(text).replace(/\n/g, "<br>")}</p></details>`;
+      return `<details class="k-condition-related"><summary>${esc(modeText(labelZh, labelEn))}</summary><p>${esc(originalText(text)).replace(/\n/g, "<br>")}</p></details>`;
     };
 
     /* 名稱歷史(D38 第 8 點):病名會改(PCOS → PMOS,Lancet 2026-05-12),代碼不改。
@@ -4057,7 +4209,7 @@
 
     const renderConditions = (list) => list.map((c) => {
       const relatedSymptoms = asList(c.related_tcm_symptoms).map((item) =>
-        tag(`${item.name_zh || ""}${item.name_en ? ` · ${item.name_en}` : ""}`)
+        tag(displayLabel(item.name_zh,item.name_en))
       ).join("");
       const symptomIds = asList(c.sign_symptom_ids);
       /* aliases_en 在 bundle 裡併進了 name_history 的名字(build-data.js,為了搜尋)。那些名字由下面的
@@ -4067,7 +4219,7 @@
       const flags = asList(c.red_flags_zh);
       return `
         <article class="k-card k-condition-card" data-record-id="${esc(c.id)}">
-          <header><strong>${esc(c.name_zh)} <small>${esc(c.name_en)}</small></strong>${statusPill(c.review_status)}${hasRedFlags(c) ? "" : noFlagBadge}</header>
+          <header><strong>${esc(displayLabel(c.name_zh,c.name_en))}</strong>${statusPill(c.review_status)}${hasRedFlags(c) ? "" : noFlagBadge()}</header>
           ${contentQualityBanner(c.id)}
           ${redFlagRows(c)}
           ${scopeBlock(c)}
@@ -4080,10 +4232,10 @@
             const s = usableText(contentMode === "english"
               ? (c.summary_en || c.summary_zh)
               : (c.summary_zh || c.summary_en));
-            return s ? `<p>${esc(s)}</p>` : "";
+            return s ? `<p>${esc(displayLabel(usableText(c.summary_zh),usableText(c.summary_en)))}</p>` : "";
           })()}
-          ${symptomIds.length ? `<div class="k-condition-related"><strong>症狀 <small>Symptoms</small></strong><p class="k-tags">${symptomChips(symptomIds)}</p></div>` : ""}
-          ${relatedSymptoms ? `<div class="k-condition-related"><strong>相關中醫症狀 <small>Related TCM symptom</small></strong><p class="k-tags">${relatedSymptoms}</p><small>相關概念，不代表一對一診斷對照。</small></div>` : ""}
+          ${symptomIds.length ? `<div class="k-condition-related"><strong>${modeText("症狀 Symptoms","Symptoms")}</strong><p class="k-tags">${symptomChips(symptomIds)}</p></div>` : ""}
+          ${relatedSymptoms ? `<div class="k-condition-related"><strong>${modeText("相關中醫症狀 Related TCM symptoms","Related TCM symptoms")}</strong><p class="k-tags">${relatedSymptoms}</p><small>${modeText("相關概念，不代表一對一診斷對照。","Related concepts, without one-to-one diagnostic equivalence.")}</small></div>` : ""}
           ${asList(c.related_eastern_diseases).length ? `<p class="k-tags">${entityChips(c.related_eastern_diseases)}</p>` : ""}
 ${treatmentBlock(c)}
           ${riskBlock(c)}
@@ -4103,9 +4255,10 @@ ${treatmentBlock(c)}
 
     const renderTdis = (list) => list.map((t) => `
       <article class="k-card k-condition-card" data-record-id="${esc(t.id)}">
-        <header><strong>${esc(t.name_zh)} <small>${esc(t.name_en || "")}</small></strong>${statusPill(t.review_status)}${hasRedFlags(t) ? "" : noFlagBadge}</header>
-        <p class="k-meta">${esc(t.id)}${t.pinyin ? ` · ${esc(t.pinyin)}` : ""}${t.classical_source ? ` · ${esc(t.classical_source)}` : ""}</p>
-        ${t.definition_zh ? `<p>${esc(t.definition_zh)}</p>` : ""}
+        <header><strong>${esc(displayLabel(t.name_zh,t.name_en))}</strong>${statusPill(t.review_status)}${hasRedFlags(t) ? "" : noFlagBadge()}</header>
+        ${redFlagRows(t)}
+        <p class="k-meta">${esc(t.id)}${t.pinyin ? ` · ${esc(t.pinyin)}` : ""}${t.classical_source ? ` · ${esc(originalText(t.classical_source))}` : ""}</p>
+        ${t.definition_zh || t.definition_en ? `<p>${esc(displayLabel(t.definition_zh,t.definition_en))}</p>` : ""}
         ${asList(t.key_manifestation_ids).length ? `<p class="k-tags">${symptomChips(asList(t.key_manifestation_ids))}</p>` : ""}
         ${asList(t.related_patterns).length ? `<p class="k-tags">${entityChips(t.related_patterns)}</p>` : ""}${cloudRefBlock(t.id)}
       </article>`).join("");
@@ -4118,7 +4271,7 @@ ${treatmentBlock(c)}
       .filter((b) => b.items.length)
       .map((b) => `
         <details class="k-dx-group" open>
-          <summary>${esc(b.label_zh)} <small>${esc(b.label_en || "")}</small> <b>${b.items.length}</b>${b.gap ? ` <span class="k-dx-gap">⚠ ${b.gap}</span>` : ""}</summary>
+          <summary>${esc(displayLabel(b.label_zh,b.label_en))} <b>${b.items.length}</b>${b.gap ? ` <span class="k-dx-gap">⚠ ${b.gap}</span>` : ""}</summary>
           <div class="k-grid k-grid-wide">${renderer(b.items)}</div>
         </details>`).join("");
 
@@ -4131,12 +4284,12 @@ ${treatmentBlock(c)}
         const items = conds.filter((c) => c.category === cat.id).sort(bySafetyThenName);
         items.forEach((c) => seen.add(c.id));
         const missing = items.filter((c) => !hasRedFlags(c)).length;
-        return { label_zh: cat.name_zh || cat.id, label_en: cat.name_en || "", items, gap: missing ? `${missing} 缺安全警訊` : "" };
+        return { label_zh: cat.name_zh || cat.id, label_en: cat.name_en || "", items, gap: missing ? modeText(`${missing} 缺安全警訊`,`${missing} missing red flags`) : "" };
       });
       const rest = conds.filter((c) => !seen.has(c.id)).sort(bySafetyThenName);
       // 未分類桶的缺數跟其他桶同一把尺——寫死 "" 的話,無警訊卡恰好全落
       // 這桶時(2026-08-27 三張 D23 骨架卡就是),桶標題會漏報缺口。
-      if (rest.length) buckets.push({ label_zh: "未分類", label_en: "Uncategorised", items: rest, gap: (n => n ? `${n} 缺安全警訊` : "")(rest.filter((c) => !hasRedFlags(c)).length) });
+      if (rest.length) buckets.push({ label_zh: "未分類", label_en: "Uncategorised", items: rest, gap: (n => n ? modeText(`${n} 缺安全警訊`,`${n} missing red flags`) : "")(rest.filter((c) => !hasRedFlags(c)).length) });
       return buckets;
     };
 
@@ -4149,14 +4302,14 @@ ${treatmentBlock(c)}
         const missing = items.filter((t) => !hasRedFlags(t)).length;
         buckets.push({
           label_zh: `${cat.name_zh}·${leaf.name_zh}`, label_en: leaf.name_en || "",
-          items, gap: missing ? `${missing} 缺安全警訊` : "",
+          items, gap: missing ? modeText(`${missing} 缺安全警訊`,`${missing} missing red flags`) : "",
         });
       }));
       const rest = tdisRecords.filter((t) => !seen.has(t.id)).sort(bySafetyThenName);
       if (rest.length) {
         buckets.push({
           label_zh: "待分類", label_en: "Awaiting classification",
-          items: rest, gap: `${rest.length} 筆仍用舊的 classical_source_hint`,
+          items: rest, gap: modeText(`${rest.length} 筆仍用舊的 classical_source_hint`,`${rest.length} use legacy classification`),
         });
       }
       return buckets;
@@ -4173,7 +4326,7 @@ ${treatmentBlock(c)}
       if (rest.length) {
         buckets.push({
           label_zh: "待分類", label_en: "Awaiting classification",
-          items: rest, gap: `${rest.length} 筆尚未指定辨證體系`,
+          items: rest, gap: modeText(`${rest.length} 筆尚未指定辨證體系`,`${rest.length} have no pattern family`),
         });
       }
       return buckets;
@@ -4184,7 +4337,13 @@ ${treatmentBlock(c)}
     // 西醫病名, a 中醫病名 or a 證型 to find it. (Two search boxes and two
     // category bars on one page is what made this tab confusing.)
     let activeDxType = "all";
-    const dxMatches = (record, q) => !q || [
+    // C2 preview is opt-in through the local preview URL. Normal routes keep
+    // the current renderer until the proposed navigation has been accepted.
+    const dxPreview = typeof location !== "undefined" && new URLSearchParams(location.search).get("preview")==="condition";
+    let selectedDxId = "";
+    let dxResults = new Map();
+    const dxRenderers = {cond: renderConditions, tdis: renderTdis, pattern: renderPatterns};
+    const dxSearchText = record => [
       record.id, record.name_zh, record.name_en, record.pinyin, record.icd_hint,
       ...asList(record.aliases_zh), ...asList(record.aliases_en),
       ...asList(record.key_signs_zh), ...asList(record.key_signs_en), ...asList(record.key_manifestations_zh),
@@ -4199,7 +4358,31 @@ ${treatmentBlock(c)}
         item && item.distinguishing_en
       ]),
       ...asList(record.related_tcm_symptoms).flatMap((i) => [i.name_zh, i.name_en]),
-    ].filter(Boolean).join(" ").toLowerCase().includes(q);
+    ].filter(Boolean).join(" ").toLowerCase();
+    const dxWords = new WeakMap();
+    const dxMatches = (record,q) => {
+      if(!q)return true;
+      if(!dxWords.has(record))dxWords.set(record,dxSearchText(record));
+      return dxWords.get(record).includes(q);
+    };
+
+    function previewDx(sections, q) {
+      const grid = el("conditionGrid");
+      const hits = sections.flatMap(s=>s.hits.map(r=>({r,key:s.key})));
+      dxResults = new Map(hits.map(h=>[h.r.id,h]));
+      const selected = hits.find(h=>h.r.id===selectedDxId) || hits[0];
+      selectedDxId = selected?.r.id || "";
+      const name = r => displayLabel(r.name_zh,r.name_en,r.pinyin || modeText("名稱待補","Name unavailable"));
+      const leaf = (r) => `<button type="button" data-dx-pick="${esc(r.id)}"${r.id===selectedDxId?' aria-current="true"':""}>${esc(name(r))}${hasRedFlags(r)?"":'<span aria-label="'+esc(modeText("安全警訊未登錄","Red flags not entered"))+'"> ⚠</span>'}</button>`;
+      const branches = sections.filter(s=>s.hits.length).map(s=>`<details ${s.hits.some(r=>r.id===selectedDxId)||q?"open":""}><summary>${esc(modeText(s.zh,s.en))} · ${s.hits.length}</summary>
+        ${s.buckets.filter(b=>b.items.length).map(b=>`<details ${b.items.some(r=>r.id===selectedDxId)||q?"open":""}><summary>${esc(displayLabel(b.label_zh,b.label_en))} · ${b.items.length}</summary>${b.items.map(leaf).join("")}</details>`).join("")}</details>`).join("");
+      grid.innerHTML = `<div class="dx-reader kv-layout">
+        <details class="kv-index" ${matchMedia("(min-width:851px)").matches?"open":""}>
+          <summary>${esc(modeText("分類與搜尋結果","Browse results"))} · ${hits.length}</summary><nav>${branches}</nav>
+        </details><div class="kv-page">${selected ? `<div class="dx-reader-picker"><label>${esc(modeText("選擇診斷","Choose diagnosis"))}<select data-dx-select>${hits.map(({r})=>`<option value="${esc(r.id)}" ${r.id===selectedDxId?"selected":""}>${esc(name(r))}</option>`).join("")}</select></label></div>${dxRenderers[selected.key]([selected.r])}`: `<p class="k-missing">${esc(modeText("找不到相符診斷","No matching diagnosis."))}</p>`}</div></div>`;
+      const card = grid.querySelector(".kv-page article");
+      card?.querySelector(".k-condition-flags")?.setAttribute("open","");
+    }
 
     const renderDx = () => {
       const q = String(el("conditionFilter")?.value || "").trim().toLowerCase();
@@ -4207,25 +4390,35 @@ ${treatmentBlock(c)}
       const sections = [];
       if (activeDxType === "all" || activeDxType === "cond") {
         const hits = pick(conds);
-        sections.push({ key: "cond", zh: "西醫病名", en: "Biomedical conditions", n: hits.length,
-          html: renderGroups(condBuckets().map((b) => ({ ...b, items: b.items.filter((r) => dxMatches(r, q)) })), renderConditions) });
+        const buckets = condBuckets().map(b=>({...b,items:b.items.filter(r=>dxMatches(r,q))}));
+        sections.push({ key: "cond", zh: "西醫病名", en: "Biomedical conditions", n: hits.length, hits,buckets,
+          html: dxPreview ? "" : renderGroups(buckets, renderConditions) });
       }
       if (activeDxType === "all" || activeDxType === "tdis") {
         const hits = pick(tdisRecords);
-        sections.push({ key: "tdis", zh: "中醫病名", en: "TCM diseases", n: hits.length,
-          html: renderGroups(tdisBuckets().map((b) => ({ ...b, items: b.items.filter((r) => dxMatches(r, q)) })), renderTdis) });
+        const buckets = tdisBuckets().map(b=>({...b,items:b.items.filter(r=>dxMatches(r,q))}));
+        sections.push({ key: "tdis", zh: "中醫病名", en: "TCM diseases", n: hits.length,hits,buckets,
+          html: dxPreview ? "" : renderGroups(buckets, renderTdis) });
       }
       if (activeDxType === "all" || activeDxType === "pattern") {
         const hits = pick(patternRecords);
-        sections.push({ key: "pattern", zh: "證型", en: "TCM patterns", n: hits.length,
-          html: renderGroups(patternBuckets().map((b) => ({ ...b, items: b.items.filter((r) => dxMatches(r, q)) })), renderPatterns) });
+        const buckets = patternBuckets().map(b=>({...b,items:b.items.filter(r=>dxMatches(r,q))}));
+        sections.push({ key: "pattern", zh: "證型", en: "TCM patterns", n: hits.length,hits,buckets,
+          html: dxPreview ? "" : renderGroups(buckets, renderPatterns) });
       }
       const body = sections.filter((s) => s.n).map((s) => `
         <section class="k-dx-section">
-          <div class="mini-heading"><strong>${esc(s.zh)} <small>${esc(s.en)}</small> <b>${s.n}</b></strong></div>
+          <div class="mini-heading"><strong>${esc(modeText(s.zh,s.en))} ${isEnglishMode() ? "" : `<small>${esc(s.en)}</small>`} <b>${s.n}</b></strong></div>
           ${s.html}
         </section>`).join("");
-      el("conditionGrid").innerHTML = body || '<p class="k-missing">找不到相符診斷 / No matching diagnosis.</p>';
+      if(dxPreview) {
+        try { previewDx(sections,q); }
+        catch (error) {
+          console.warn("Diagnosis reader unavailable. Restoring original cards.",error);
+          el("conditionGrid").innerHTML=sections.map(s=>renderGroups(s.buckets,dxRenderers[s.key])).join("");
+        }
+      }
+      else el("conditionGrid").innerHTML = body || `<p class="k-missing">${esc(modeText("找不到相符診斷 / No matching diagnosis.","No matching diagnosis."))}</p>`;
       el("dxTypeBar")?.querySelectorAll("[data-dx-type]").forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.dxType === activeDxType);
       });
@@ -4243,11 +4436,60 @@ ${treatmentBlock(c)}
         <button type="button" data-dx-type="tdis">${esc(modeText("中醫病名", "TCM disease"))} ${tdisRecords.length}</button>
         <button type="button" data-dx-type="pattern">${esc(modeText("證型", "Pattern"))} ${patternRecords.length}</button>
       </div>
-      <input type="search" id="conditionFilter" placeholder="${esc(modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD..."))}" class="k-filter" />
+      <input type="search" id="conditionFilter" aria-label="${esc(modeText("篩選病症 Filter conditions", "Filter conditions"))}" placeholder="${esc(modeText("搜尋病名、證型、別名、拼音、ICD...", "Search diagnosis names, patterns, aliases, pinyin, ICD..."))}" class="k-filter" />
       <div id="conditionGrid"></div>
-      <p class="k-meta">${esc(cloudNote)}</p>`;
+        <p class="k-meta" data-dx-cloud-note>${esc(cloudNote())}</p>`;
 
     el("conditionFilter").addEventListener("input", renderDx);
+    if (dxPreview) {
+      condHost.closest("section[data-workspace]").classList.add("dx-preview-section","kv-section");
+      const desktop=window.matchMedia?.("(min-width:851px)");
+      desktop?.addEventListener?.("change",event=>{
+        const index=el("conditionGrid").querySelector(".kv-index");
+        if(index) index.open=event.matches;
+      });
+      // Prepare the search index only after the reader opens, outside its first paint.
+      const warmIndex=()=>{
+        if(!el("conditionGrid").querySelector(".dx-reader"))return;
+        for(const r of [...conds,...tdisRecords,...patternRecords])if(!dxWords.has(r))dxWords.set(r,dxSearchText(r));
+      };
+      el("conditionFilter").addEventListener("focus",warmIndex,{once:true});
+      if(window.requestIdleCallback){
+        const queue=()=>{if(location.hash==="#ws/condition")window.requestIdleCallback(warmIndex);};
+        window.addEventListener("hashchange",queue);
+        queue();
+      }
+      const select = id => {
+        const grid=el("conditionGrid"), result=dxResults.get(id);
+        const picker=grid.querySelector("[data-dx-select]"), card=grid.querySelector(".kv-page article");
+        if(!result || !picker || !card)return;
+        selectedDxId=id;
+        // Keep the index, open categories, selection control and its keyboard focus.
+        // Use the full renderer whenever the current card is not a single article.
+        const template=document.createElement("template");
+        template.innerHTML=dxRenderers[result.key]([result.r]);
+        if(template.content.childElementCount===1 && template.content.firstElementChild.matches("article")){
+          card.replaceWith(template.content);
+          grid.querySelector(".kv-page .k-condition-flags")?.setAttribute("open","");
+          picker.value=id;
+          grid.querySelector("[data-dx-pick][aria-current]")?.removeAttribute("aria-current");
+          const pick=grid.querySelector('[data-dx-pick="'+CSS.escape(id)+'"]');
+          pick?.setAttribute("aria-current","true");
+          for(let parent=pick?.closest("details");parent && !parent.matches(".kv-index");parent=parent.parentElement.closest("details"))parent.open=true;
+          if(!desktop?.matches)grid.querySelector(".kv-index").open=false;
+        }else renderDx();
+        const target=grid.querySelector("[data-dx-select]");
+        target?.focus({preventScroll:true});
+        if(target && (target.getBoundingClientRect().top<100||target.getBoundingClientRect().bottom>innerHeight))target.scrollIntoView({block:"center"});
+      };
+      el("conditionGrid").addEventListener("click",e=>{
+        const pick=e.target.closest("[data-dx-pick]");
+        if(pick)select(pick.dataset.dxPick);
+      });
+      el("conditionGrid").addEventListener("change",e=>{if(e.target.matches("[data-dx-select]")) select(e.target.value);});
+      window.addEventListener("beforeprint",()=>{el("conditionGrid").querySelectorAll(".kv-page details").forEach(d=>{d.dataset.dxWasOpen=String(d.open);d.open=true;});});
+      window.addEventListener("afterprint",()=>{el("conditionGrid").querySelectorAll("[data-dx-was-open]").forEach(d=>{d.open=d.dataset.dxWasOpen==="true";delete d.dataset.dxWasOpen;});});
+    }
     el("dxTypeBar").addEventListener("click", (event) => {
       const button = event.target.closest("[data-dx-type]");
       if (!button) return;
@@ -4276,10 +4518,18 @@ ${treatmentBlock(c)}
       // Object.assign 都放 hasRecord 的話,後載入的會把前一個整個蓋掉。
       API._resolvers = API._resolvers || {};
       API._resolvers.pattern = (id) => patternRecordById.has(id);
+      if(dxPreview) API.openConditionPreview = id => {
+        if(!conds.some(r=>r.id===id) && !tdisRecords.some(r=>r.id===id)) return false;
+        const activate = () => {activeDxType="all";el("conditionFilter").value=id;selectedDxId=id;renderDx();};
+        if(location.hash==="#ws/condition") activate();
+        else {window.addEventListener("hashchange",activate,{once:true});location.hash="ws/condition";}
+        return true;
+      };
       API.hasRecord = API.hasRecord || ((kind, id) => {
         const fn = API._resolvers[kind];
         return typeof fn === "function" ? !!fn(String(id || "")) : false;
       });
+      API.redFlagsHtml = redFlagRows; // 學習中心共用同一份警訊畫法(分級、未查證標示都在裡面)
       API.openPattern = (id) => {
         const found = patternRecordById.get(String(id || ""));
         if (!found) return false;
@@ -4296,12 +4546,27 @@ ${treatmentBlock(c)}
     // 第一次,之後停留在分頁內的filter/type切換仍走原本的renderDx,不受影響。
     // 2026-09-07 包 C:改走檔頭的 renderWhenWorkspaceOpens —— 同一個機制以前有兩套,這套沒有
     // fail-open(router.js 沒載到時 condition 整層無聲留白),現在只剩一份實作(審查 M2)。
-    renderWhenWorkspaceOpens("condition", renderDx);
+    const refreshDx = renderWhenWorkspaceOpens("condition", renderDx);
+    const updateDxLanguage = () => {
+      const heading = condHost.querySelector(":scope > .mini-heading");
+      heading.querySelector("strong").textContent = modeText(`診斷 / Diagnosis（西醫病名 ${conds.length} · 中醫病名 ${tdisRecords.length} · 證型 ${patternRecords.length}）`, `Diagnosis (${conds.length} biomedical · ${tdisRecords.length} TCM diseases · ${patternRecords.length} patterns)`);
+      heading.querySelector("span").textContent = modeText(`三種是不同的實體，不是同義詞：一病多證、同證異病。中西醫名稱是相關映射，不是一對一翻譯。目前 ${condMissingFlags} 筆西醫病名尚無安全警訊，已標示但未隱藏。`, `Three distinct entity types. Biomedical and TCM names have many-to-many mappings. ${condMissingFlags} biomedical conditions lack red flags and carry a warning.`);
+      const bar = el("dxTypeBar");
+      bar.setAttribute("aria-label", modeText("診斷類型","Diagnosis type"));
+      for (const [key, zh, en, n] of [["all","全部 · All","All",null],["cond","西醫病名","Biomedical",conds.length],["tdis","中醫病名","TCM disease",tdisRecords.length],["pattern","證型","Pattern",patternRecords.length]]) {
+        bar.querySelector(`[data-dx-type="${key}"]`).textContent = modeText(zh,en) + (n == null ? "" : ` ${n}`);
+      }
+      patternLangMode = isEnglishMode() ? "en" : "zh";
+      condHost.querySelector("[data-dx-cloud-note]").textContent = cloudNote();
+      refreshDx();
+    };
+    document.addEventListener("acuting:content-mode", updateDxLanguage);
   }
 
   // ---- Source registry -------------------------------------------------------
   const srcHost = el("sourceRegistry");
-  if (srcHost) {
+  function renderSourceRegistry() {
+    if (!srcHost) return;
     const sources = (K.sources && K.sources.sources) || [];
     srcHost.innerHTML = `
       <div class="mini-heading">
@@ -4316,15 +4581,15 @@ ${treatmentBlock(c)}
           // the rest say so rather than looking identical to a dead title.
           const url = s.url || "";
           const title = url
-            ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="k-src-title">${esc(s.name)} ↗</a>`
-            : `<strong>${esc(s.name)}</strong>`;
+            ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="k-src-title">${esc(originalText(s.name))} ↗</a>`
+            : `<strong>${esc(originalText(s.name))}</strong>`;
           const host = url ? (() => { try { return new URL(url).host.replace(/^www\./, ""); } catch { return ""; } })() : "";
           return `
           <article class="k-card${url ? " has-link" : ""}">
             <header>${title}<span class="k-status">${"★".repeat(s.authority || 0)}</span></header>
             <p class="k-meta">${esc(s.source_group || "")} · ${esc(s.layer || "")} · ${esc(s.access_type || "")}</p>
-            ${host ? `<p class="k-src-host">${esc(host)}</p>` : `<p class="k-src-host is-none">無線上連結（紙本／付費資料庫）</p>`}
-            <p class="k-tags">${(s.primary_use || []).slice(0, 5).map(tag).join("")}</p>
+            ${host ? `<p class="k-src-host">${esc(host)}</p>` : `<p class="k-src-host is-none">${modeText("無線上連結（紙本／付費資料庫）","No online link (print or subscription source)")}</p>`}
+            <p class="k-tags">${(s.primary_use || []).slice(0, 5).map(originalText).map(tag).join("")}</p>
           </article>`;
         }).join("")}
       </div>`;
@@ -4332,7 +4597,8 @@ ${treatmentBlock(c)}
 
   // ---- Quality: audit file summary -------------------------------------------
   const auditHost = el("auditFileStrip");
-  if (auditHost) {
+  function renderAuditSummary() {
+    if (!auditHost) return;
     // 分片後單鍵缺席不准把整個 IIFE 炸掉（openDetail 註冊在檔尾，這裡 throw
     // 會讓全站搜尋開卡靜默失效）——與其他 K.* 讀取同款防衛。
     const a = K.audit || {};
@@ -4340,22 +4606,47 @@ ${treatmentBlock(c)}
       .filter(([, v]) => v.missing_count > 0)
       .sort((x, y) => y[1].missing_count - x[1].missing_count)
       .slice(0, 6)
-      .map(([ch, v]) => `${ch} 缺 ${v.missing_count}`)
+      .map(([ch, v]) => `${ch} ${modeText("缺","missing")} ${v.missing_count}`)
       .join(" · ");
     auditHost.innerHTML = `
       <div class="mini-heading">
-        <strong>Audit File / 缺漏稽核（${esc(a.generated_on || "")}）</strong>
-        <span>來源：data/audits/missing_report.json</span>
+        <strong>${modeText("Audit File / 缺漏稽核","Audit file")} (${esc(a.generated_on || "")})</strong>
+        <span>${modeText("來源","Source")} · data/audits/missing_report.json</span>
       </div>
-      <p class="k-meta">標準經穴 ${a.total_present}/${a.total_expected}，缺 ${a.total_missing}。${esc(worst)}</p>
-      <p class="k-meta">建議下一批：${esc(a.next_recommended_batch || "—")}</p>`;
+      <p class="k-meta">${modeText("標準經穴","Standard points")} ${a.total_present}/${a.total_expected} · ${modeText("缺","Missing")} ${a.total_missing}. ${esc(worst)}</p>
+      <p class="k-meta">${modeText("建議下一批","Next batch")} · ${esc(a.next_recommended_batch || "—")}</p>`;
   }
+  renderSourceRegistry();
+  renderAuditSummary();
+  document.addEventListener("acuting:content-mode", renderSourceRegistry);
+  document.addEventListener("acuting:content-mode", renderAuditSummary);
 
   // Expose the formula/herb study-card opener so unified search (app.js) can
   // open the exact card the user clicked, rather than dumping them in a section.
   {
     const API = (globalThis.ACUTING_KNOWLEDGE_API = globalThis.ACUTING_KNOWLEDGE_API || {});
     API.openDetail = openKnowledgeDetail;
+    // Study hub shares the card filter's exact D40 matches, not a second index.
+    API.studyCount = kind => boardLists[kind]?.size;
+    API.openStudyList = kind => {
+      const recall = kind === "pharm";
+      if (!recall && !boardLists[kind]?.size) return;
+      const toggle = el(recall ? "pharmRecall" : kind + "BoardFilter");
+      if (!toggle) return;
+      el(kind + "Filter").value = "";
+      el(kind + "CategoryFilter").value = "";
+      toggle.checked = true;
+      if (!recall && activeConcept) setActiveConcept(activeConcept);
+      // On first visit the hash router renders the grid with these filters.
+      if (el(kind + "Grid").childElementCount || el(kind + "Grid").textContent.trim()) {
+        el(kind + "CategoryFilter").dispatchEvent(new Event("change"));
+      }
+      location.hash = "#ws/" + kind;
+    };
+    API.openExam = id => {
+      const r = K.clinicalExams?.records?.find(row => row.id === id);
+      if (r) globalThis.AcuTingExplorer?.referenceDialog("exam", r, K, esc, isEnglishMode);
+    };
     // 登記這三種的「查得到嗎」。openDetail 對查不到的 id 是靜靜 return,
     // 呼叫端沒有這個就無法在畫按鈕之前先知道按了會不會有反應。
     API._resolvers = API._resolvers || {};

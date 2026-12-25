@@ -126,6 +126,8 @@ const ALIASES = {
     sinusitis: { ids: ["cond.chronic_sinusitis", "cond.acute_bacterial_sinusitis"], basis: "慢性/急性細菌性鼻竇炎卡" },
     dysmenorrhea: { ids: ["cond.primary_dysmenorrhea", "cond.secondary_dysmenorrhea"], basis: "原發性/續發性痛經卡" },
     "low sperm count": ["cond.male_infertility", "男性不孕卡涵蓋精子數少"],
+    nausea: ["sym.nausea", "考綱列在癌症治療副作用下;庫內是症狀卡「噁心」"],
+    Dysuria: ["sym.dysuria", "考綱列的是症狀,庫內是症狀卡「尿痛」"], "painful urination": ["sym.dysuria", "Dysuria 的白話;症狀卡別名同字"],
     retention: ["cond.urinary_retention", "考綱列在 Dysuria 下 = 尿滯留"],
     postpartum: { ids: ["cond.postpartum_depression", "cond.postpartum_hemorrhage", "cond.postpartum_hypolactation"], basis: "產後各卡(考綱列在 Perinatal support 下)" },
   },
