@@ -1,0 +1,311 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_batch2",
+  "batch": "returned_recovery_checked",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "e2380fce",
+  "scope": "P21 第十輪退件重交(67ce6eb3)逐條對過全文後的修正稿:5 張病症卡紅旗來源 10 條、登記檔 rf.* 2 條。紅旗文字與急迫程度不變。",
+  "items": [
+    {
+      "item_id": "package21_lift.recovery.cond.multiple_system_atrophy.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.multiple_system_atrophy",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "Stridor in multiple system atrophy, Neurology 2019 (PMC6814413, PMID 31570638) — red flag 2",
+        "established biomedical knowledge (red flag 1, 3 not found in the articles above) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/3 found (2); not found: 1, 3. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31570638",
+          "locator": "PMC6814413 — Stridor in multiple system atrophy, Neurology (2019)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.multiple_system_atrophy.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.multiple_system_atrophy",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "PMC10485100: A Review on the Clinical Diagnosis of Multiple System Atrophy",
+        "Stridor in multiple system atrophy, Neurology 2019 (PMC6814413, PMID 31570638) — red flag 2",
+        "established biomedical knowledge (red flag 1, 3 not found in the articles above) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/3 found (2); not found: 1, 3. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "31570638",
+          "locator": "PMC6814413 — Stridor in multiple system atrophy, Neurology (2019)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.rectal_prolapse.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.rectal_prolapse",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Droracle.ai: What are the signs of a strangulated rectal prolapse? (via search, retrieved 2026-08)",
+        "PMC: Strangled rectal prolapse in young adults — A case report (NCBI, retrieved 2026-08, via search)"
+      ],
+      "value": [
+        "PMC: Strangled rectal prolapse in young adults — A case report (Ann Med Surg 2020, PMC7235615, PMID 32454968) — red flag 1: irreducible prolapse taken to emergency surgery",
+        "Altemeier procedure for strangulated rectal prolapse: A case report (Int J Surg Case Rep 2024, PMC10800761, PMID 38171272) — red flag 1; part of red flag 2: necrosis makes surgery urgent",
+        "established biomedical knowledge (red flag 3, 4 not found in the articles above; red flag 2: the color change is not described there) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/4 found (1), red flag 2 in part; not found: 3, 4. Replaces Droracle.ai; keeps the case report already cited. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32454968",
+          "locator": "PMC7235615 — Ann Med Surg (2020), case report"
+        },
+        {
+          "type": "pubmed",
+          "id": "38171272",
+          "locator": "PMC10800761 — Int J Surg Case Rep (2024), case report"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.rectal_prolapse.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.rectal_prolapse",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Droracle.ai: What are the signs of a strangulated rectal prolapse? (via search, retrieved 2026-08)",
+        "PMC: Strangled rectal prolapse in young adults — A case report (NCBI, retrieved 2026-08, via search)"
+      ],
+      "value": [
+        "PMC: Strangled rectal prolapse in young adults — A case report (Ann Med Surg 2020, PMC7235615, PMID 32454968) — red flag 1: irreducible prolapse taken to emergency surgery",
+        "Altemeier procedure for strangulated rectal prolapse: A case report (Int J Surg Case Rep 2024, PMC10800761, PMID 38171272) — red flag 1; part of red flag 2: necrosis makes surgery urgent",
+        "established biomedical knowledge (red flag 3, 4 not found in the articles above; red flag 2: the color change is not described there) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/4 found (1), red flag 2 in part; not found: 3, 4. Replaces Droracle.ai; keeps the case report already cited. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32454968",
+          "locator": "PMC7235615 — Ann Med Surg (2020), case report"
+        },
+        {
+          "type": "pubmed",
+          "id": "38171272",
+          "locator": "PMC10800761 — Int J Surg Case Rep (2024), case report"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.patellar_tendinopathy.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "BMC Musculoskelet Disord 2026, case report and literature review in a dialysis patient (PMC13898125, PMID 43229065) — red flag 1: sudden knee pain, impaired walking, or loss of active extension should prompt imaging for extensor mechanism rupture",
+        "established biomedical knowledge (red flag 2, 3 not found in the articles above) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/3 found (1, in a uremia/dialysis population); not found: 2, 3. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43229065",
+          "locator": "PMC13898125 — BMC Musculoskeletal Disorders (2026), case report and literature review"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.patellar_tendinopathy.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.patellar_tendinopathy",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "BMC Musculoskelet Disord 2026, case report and literature review in a dialysis patient (PMC13898125, PMID 43229065) — red flag 1: sudden knee pain, impaired walking, or loss of active extension should prompt imaging for extensor mechanism rupture",
+        "established biomedical knowledge (red flag 2, 3 not found in the articles above) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/3 found (1, in a uremia/dialysis population); not found: 2, 3. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43229065",
+          "locator": "PMC13898125 — BMC Musculoskeletal Disorders (2026), case report and literature review"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.prolonged_grief_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.prolonged_grief_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Kuo et al., Cureus 2026, retrospective record cohort (PMC13082856, PMID 41994723) — red flag 1: suicide attempts recorded more often with prolonged grief disorder (6.3% vs 2.8%, OR 2.40)",
+        "established biomedical knowledge (red flag 2, 3 not found in the articles above) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/3 found (1); not found: 2, 3. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "41994723",
+          "locator": "PMC13082856 — Cureus (2026), retrospective EHR cohort"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.prolonged_grief_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.prolonged_grief_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "Kuo et al., Cureus 2026, retrospective record cohort (PMC13082856, PMID 41994723) — red flag 1: suicide attempts recorded more often with prolonged grief disorder (6.3% vs 2.8%, OR 2.40)",
+        "established biomedical knowledge (red flag 2, 3 not found in the articles above) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 1/3 found (1); not found: 2, 3. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "41994723",
+          "locator": "PMC13082856 — Cureus (2026), retrospective EHR cohort"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.hyperventilation_syndrome.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.hyperventilation_syndrome",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "established biomedical knowledge (PE/pneumothorax/MI and stroke as mimickers) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "Ann Med Surg 2026, case series of 3 patients (PMC13851165, PMID 43163600) — part of red flag 1: chest pain and dyspnea can mimic cardiac and respiratory emergencies, so this is a diagnosis of exclusion",
+        "established biomedical knowledge (red flag 2, 3, 4 not found in the articles above; red flag 1: pulmonary embolism, pneumothorax, and myocardial ischemia are not named there) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 0/4 fully found; red flag 1 in part (exclusion of cardiac/respiratory emergencies; PE, pneumothorax, ischemia not named). Secondary hyperventilation from metabolic acidosis is mentioned, but fever, hypoxemia, and instability (4) are not. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43163600",
+          "locator": "PMC13851165 — Annals of Medicine and Surgery (2026), case series"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.cond.hyperventilation_syndrome.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.hyperventilation_syndrome",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "established biomedical knowledge (PE/pneumothorax/MI and stroke as mimickers) — not source-verified, flag for Ting to source-check"
+      ],
+      "value": [
+        "Medscape: Hyperventilation Syndrome — Clinical Presentation",
+        "Ann Med Surg 2026, case series of 3 patients (PMC13851165, PMID 43163600) — part of red flag 1: chest pain and dyspnea can mimic cardiac and respiratory emergencies, so this is a diagnosis of exclusion",
+        "established biomedical knowledge (red flag 2, 3, 4 not found in the articles above; red flag 1: pulmonary embolism, pneumothorax, and myocardial ischemia are not named there) — flag for Ting to source-check"
+      ],
+      "reason": "Checked each red flag against the full text (Europe PMC, 2026-12-24): 0/4 fully found; red flag 1 in part (exclusion of cardiac/respiratory emergencies; PE, pneumothorax, ischemia not named). Secondary hyperventilation from metabolic acidosis is mentioned, but fever, hypoxemia, and instability (4) are not. Red-flag wording and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "43163600",
+          "locator": "PMC13851165 — Annals of Medicine and Surgery (2026), case series"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.rf.endometriosis.legacy02.non_whitelist_evidence",
+      "op": "fill",
+      "record_id": "rf.endometriosis.legacy02",
+      "field": "non_whitelist_evidence",
+      "value": [
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/42500192/",
+          "source_org": "Revista Brasileira de Ginecologia e Obstetrícia (via PubMed)",
+          "page_title": "Surgical management of endometriosis: indications, patient preparation, and perioperative planning",
+          "section": "Full text (PMC13399372)",
+          "quote_en": "Women presenting with urinary or gastrointestinal involvement, including hematuria, hematochezia, or obstructive symptoms affecting the bowel or urinary tract",
+          "retrieved_at": "2026-12-24"
+        },
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/42500192/",
+          "source_org": "Revista Brasileira de Ginecologia e Obstetrícia (via PubMed)",
+          "page_title": "Surgical management of endometriosis: indications, patient preparation, and perioperative planning",
+          "section": "Full text (PMC13399372)",
+          "quote_en": "Referral to specialized or multidisciplinary centers should be considered for deep infiltrating disease",
+          "retrieved_at": "2026-12-24"
+        },
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33620854/",
+          "source_org": "StatPearls (NCBI Bookshelf)",
+          "page_title": "Endometriosis",
+          "section": "History and Physical",
+          "quote_en": "can produce gastrointestinal symptoms or cyclic rectal bleeding",
+          "retrieved_at": "2026-12-24"
+        }
+      ],
+      "reason": "Sentences located in the full text (Europe PMC, 2026-12-24). The article does not say 'cyclical' for bladder bleeding; the cyclic bowel bleeding sentence comes from StatPearls.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42500192",
+          "locator": "PMC13399372 — Surgical management of endometriosis (2026)"
+        },
+        {
+          "type": "pubmed",
+          "id": "33620854",
+          "locator": "Endometriosis — History and Physical"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.recovery.rf.meniscus_injury.legacy02.non_whitelist_evidence",
+      "op": "fill",
+      "record_id": "rf.meniscus_injury.legacy02",
+      "field": "non_whitelist_evidence",
+      "value": [
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/42534234/",
+          "source_org": "Cureus (via PubMed)",
+          "page_title": "A Systematic Approach to the Evaluation of Acute Musculoskeletal Injuries in the Emergency Department",
+          "section": "Full text (PMC13419882)",
+          "quote_en": "A rapidly developing effusion or hemarthrosis should raise concern for ACL injury, osteochondral fracture, patellar dislocation, or intra-articular fracture.",
+          "retrieved_at": "2026-12-24"
+        }
+      ],
+      "reason": "Sentences located in the full text (Europe PMC, 2026-12-24).",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42534234",
+          "locator": "PMC13419882 — Systematic Approach to Evaluation of Acute Musculoskeletal Injuries (2026)"
+        }
+      ]
+    }
+  ]
+}

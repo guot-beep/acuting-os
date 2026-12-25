@@ -1378,14 +1378,14 @@
         "bleeding_risk"
       ],
       "warnings_zh": [
-        "增加重大與致命出血風險：與其他抗凝劑、抗血小板藥、NSAIDs 或 SSRI/SNRI 併用會進一步提高出血風險；出現活動性病理性出血時應立即停藥（危及生命或失控出血可考慮特異性逆轉劑 andexanet alfa）。",
+        "增加重大與致命出血風險：與其他抗凝劑、抗血小板藥、NSAIDs 或 SSRI/SNRI 併用會進一步提高出血風險；出現活動性病理性出血時應立即停藥。最後一次服藥後，藥效可持續至少 24 小時（現行 ELIQUIS 標籤）。逆轉劑 andexanet alfa（Andexxa）已不在美國販售：FDA 認為其風險（包括血栓栓塞）大於效益（FDA 安全通告，2025-12-18）。",
         "不建議用於人工心臟瓣膜（機械瓣膜或生物瓣膜）病人，因未建立其安全與療效。",
         "不建議用於三陽性抗磷脂症候群（triple-positive APS）病人，相較維生素 K 拮抗劑其復發血栓率較高。",
         "不建議用於血流動力學不穩定或需溶栓／肺動脈取栓之急性肺栓塞病人作為未分級肝素的替代。",
         "提前停用且未銜接適當替代抗凝治療會顯著升高腦中風與血栓事件風險；椎管內麻醉或腰椎穿刺須嚴格評估硬膜外／脊髓血腫風險。"
       ],
       "warnings_en": [
-        "Serious and fatal bleeding risk: concomitant anticoagulants, antiplatelets, NSAIDs, or SSRIs/SNRIs further increase bleeding risk; discontinue for active pathological hemorrhage (andexanet alfa is a specific reversal agent for life-threatening or uncontrolled bleeding).",
+        "Serious and fatal bleeding risk: concomitant anticoagulants, antiplatelets, NSAIDs, or SSRIs/SNRIs further increase bleeding risk; discontinue for active pathological hemorrhage. Its effect can persist for at least 24 hours after the last dose (current ELIQUIS label). The reversal agent andexanet alfa (Andexxa) is no longer sold in the US: the FDA judged its risks, including thromboembolic events, to outweigh its benefits (FDA safety communication, 2025-12-18).",
         "Prosthetic heart valves: safety and efficacy have not been established; use is not recommended in patients with mechanical or bioprosthetic heart valves.",
         "Triple-positive antiphospholipid syndrome (APS): not recommended because DOAC therapy is associated with higher recurrent thrombosis rates than vitamin K antagonists.",
         "Acute pulmonary embolism with hemodynamic instability or need for thrombolysis/embolectomy: not recommended as an alternative to unfractionated heparin.",
@@ -1541,14 +1541,14 @@
         "bleeding_risk"
       ],
       "warnings_zh": [
-        "重大與致命出血風險：合併抗凝劑、抗血小板藥、NSAIDs 或 SSRI/SNRI 風險更高；發生失控或危及生命出血可考慮逆轉劑 andexanet alfa。",
+        "重大與致命出血風險：合併抗凝劑、抗血小板藥、NSAIDs 或 SSRI/SNRI 風險更高。現行標籤寫明：沒有可逆轉其抗 Xa 因子作用的專用藥物。逆轉劑 andexanet alfa（Andexxa）已不在美國販售：FDA 認為其風險（包括血栓栓塞）大於效益（FDA 安全通告，2025-12-18）。",
         "肝功能異常：中度至重度肝功能不全（Child-Pugh B 與 C）或合併凝血異常之肝病病人應避免使用，因藥品暴露量上升且出血風險顯著增加。",
         "不建議用於人工心臟瓣膜（機械或生物瓣膜）病人，亦不可用於近期經導管主動脈瓣置換術（TAVR）後抗凝（GALILEO 試驗顯示全因死亡與出血較高）。",
         "不建議用於三陽性抗磷脂症候群（triple-positive APS）病人，復發血栓風險高於維生素 K 拮抗劑。",
         "15 mg 與 20 mg 錠劑必須隨餐服用以確保吸收（生體可用率顯著受食物影響）；提前停藥增加血栓風險，椎管內處置具硬膜外／脊髓血腫風險。"
       ],
       "warnings_en": [
-        "Serious and fatal bleeding risk: concomitant anticoagulants, antiplatelets, NSAIDs, or SSRIs/SNRIs increase bleeding risk; andexanet alfa is available for life-threatening or uncontrolled bleeding.",
+        "Serious and fatal bleeding risk: concomitant anticoagulants, antiplatelets, NSAIDs, or SSRIs/SNRIs increase bleeding risk. The current label states that no specific agent to reverse its anti-factor Xa activity is available. Andexanet alfa (Andexxa) is no longer sold in the US: the FDA judged its risks, including thromboembolic events, to outweigh its benefits (FDA safety communication, 2025-12-18).",
         "Hepatic impairment: avoid use in patients with moderate (Child-Pugh B) or severe (Child-Pugh C) hepatic impairment or any hepatic disease associated with coagulopathy.",
         "Prosthetic heart valves & recent TAVR: not recommended in patients with prosthetic heart valves and not recommended after transcatheter aortic valve replacement (higher mortality and bleeding observed in GALILEO).",
         "Triple-positive antiphospholipid syndrome (APS): not recommended due to higher recurrent thrombosis rates compared with vitamin K antagonists.",
@@ -5310,7 +5310,7 @@
       "monitoring_requirements_en": "Monitor blood pressure frequently (for orthostatic hypotension or hypertensive crisis), suicidal ideation, LFTs, and adherence to tyramine-restricted diet.",
       "drug_interactions_graded": [
         {
-          "with": "drugclass.ssri",
+          "with": "drugclass.ssris",
           "with_label_en": "SSRIs (e.g. Fluoxetine, Sertraline)",
           "interaction_en": "Potentially fatal Serotonin Syndrome characterized by hyperthermia, rigidity, myoclonus, autonomic instability, and mental status changes.",
           "evidence": "documented_clinical",

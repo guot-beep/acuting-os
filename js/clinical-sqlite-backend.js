@@ -69,7 +69,7 @@
     let revision = 0, stale = false, projection = null, dbName = "", backendKind = "sqlite", email = null, authLost = false;
     const state = () => ({ kind: "sqlite", backend: backendKind, email: email, authLost: authLost, revision, projection, db: dbName, keys: mirror.size });
     // 寫入一律帶自訂標頭:逼出 CORS 預檢、而服務不回任何 CORS 標頭 → 跨站帶 cookie 的寫入到不了服務(CSRF)。
-    const WRITE_HEADERS = { "X-AcuTing-Client": "clinical-store" };
+    const WRITE_HEADERS = { "X-AcuTing-Client": "clinical-store", "X-AcuTing-Case-Fields": "d41" };   // 第二個:這一版認得衛教四欄,不會把它們丟掉
     const onChange = () => { try { if (hooks.onChange) hooks.onChange(state()); } catch (_) { /* 徽章壞了不能害存檔 */ } };
 
     function refresh() {
@@ -539,6 +539,9 @@
           try {
             renderLockEntry(needsSetup, openPrompt);       // 先放好「再叫出來」的入口,再跳框
             openPrompt();
+            /* 框真的跳出來了才記:app.js 開機讀病例時會撞到同一句 msg,看到這個就不用再跳一次警告。
+             * 框畫不出來就不記 —— 那時警告是使用者唯一看得到的說明。唯讀保護與此無關,兩種情況都照樣鎖。 */
+            global.AcuTingClinicalBackend.passphrasePromptFor = res.why;
           } catch (e) { try { console.error("通行碼輸入框無法顯示:", e && e.message); } catch (_) { /* */ } }
           res.needsPassphrase = true;
           res.needsSetup = needsSetup;

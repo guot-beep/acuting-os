@@ -211,6 +211,18 @@ check("診前先讀安全再看單筆操作與閱讀層級",
   prep.indexOf("Fixture safety flag") < prep.indexOf("Prep actions")
   && prep.indexOf("Prep actions") < prep.indexOf('data-cb-set="quick"')
   && !prep.includes("SAME DAY"));
+// C11 T5(2026-12-24):英文模式的規則句 + 診前卡速查的目前用藥
+check("每一條關鍵字規則都有英文(規則改字而英文沒跟上 → 這裡紅)", P.KEYWORD_RULES.every(([, label]) => Brief.cueEn("確認:" + label).startsWith("Confirm: ") && !/[\u4e00-\u9fff]/.test(Brief.cueEn("確認:" + label))), P.KEYWORD_RULES.filter(([, l]) => !Brief.cueEn("確認:" + l)).map((r) => r[0]));
+check("她自己寫的旗標一個字都不切、不猜", ["懷孕 LMP unknown", "高血壓 stage two on meds", "MRI showed 高血壓", "確認:不在規則裡的事"].every((t) => Brief.cueEn(t) === "") && Brief.cueEn("過敏 penicillin") === "Allergy: penicillin");
+const medCase = (more) => Brief.render(Brief.build({id:"case.synthetic-med", caseTitle:"Synthetic", chiefComplaint:"Synthetic complaint", soapNotes:[{id:"v",visitDate:"2025-12-20",subjective:"Synthetic"}], ...more}, {date:D,before:true}, P), {safetyFirst:true});
+const quickPart = (html) => html.split("<div data-cb-extra>")[0];
+check("診前卡速查直接看得到用藥原文,而且只印一次", /data-cb-medicines>[^]*?Warfarin 5 mg daily/.test(quickPart(medCase({currentMeds:"Warfarin 5 mg daily"}))) && !medCase({currentMeds:"Warfarin 5 mg daily"}).includes("用藥原文"));
+check("沒記錄用藥 → 說沒有記錄、要問;不寫成沒有用藥", /Not recorded\. Ask today\./.test(medCase({})) && !/No (?:current )?medic|沒有用藥|無用藥/i.test(quickPart(medCase({}))));
+const askMeds = (more) => { const v = Brief.build({id:"case.synthetic-ask", soapNotes:[{id:"v",visitDate:"2025-12-20"}], ...more}, {date:D,before:true}, P); v.summary.quick.ask = [{text:"目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 測試類(測試藥)", kind:"ask_meds", source:"測試"}]; return Brief.render(v, {safetyFirst:true}); };
+check("有用藥文字 → 不說「沒記錄」;什麼都沒寫 → 照說", !askMeds({currentMeds:"Synthetic med"}).includes("目前用藥沒記錄") && askMeds({currentMeds:"Synthetic med"}).includes("沒有整理成清單") && askMeds({}).includes("目前用藥沒記錄") && /recorded as text only/.test(askMeds({currentMeds:"Synthetic med"})));
+const ledger = medCase({agentExposures:[{agentId:"drug.a",nameText:"Synthetic current drug",doseText:"5 mg",status:"current"},{agentId:"drug.b",nameText:"Synthetic stopped drug",status:"stopped"},{agentId:"drug.c",nameText:"Synthetic unsure drug",status:"unknown"}]});
+check("用藥帳:在用的列出、狀態不明的標出、停用的不冒充在用", quickPart(ledger).includes("Synthetic current drug · 5 mg") && !quickPart(ledger).includes("Synthetic stopped drug") && /Synthetic unsure drug[^]*?Status unknown/.test(ledger));
+check("病例頁(非診前卡)照舊在詳情印用藥原文", Brief.render(Brief.build({id:"case.synthetic-med2",currentMeds:"Synthetic med text",soapNotes:[]}, {date:D}, P), {}).includes("目前用藥原文"));
 const caseOverview = Brief.render(view, {caseOverview:true, includeHistory:false, includeLearning:false});
 const caseLearning = Brief.deeperLearning(view, {caseOverview:true});
 check("病例首屏保留安全、原記中西醫診斷、治則、實際用穴和施作日期",

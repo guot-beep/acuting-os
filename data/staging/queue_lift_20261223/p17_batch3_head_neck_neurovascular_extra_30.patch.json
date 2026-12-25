@@ -1,0 +1,4113 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package17",
+  "batch": "batch3",
+  "branch": "antigravity/p17-acupoints-head-neck-extra-batch3-20261216",
+  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "scope": "P17 Batch 3: 20 high-risk head/neck/neurovascular standard acupoints + 10 high-risk Extra Points (EX-HN1/3/4/5/7/14/15, EX-B1/2, EX-CA1) with anatomical danger structures, CNT requirements, and PubMed citations",
+  "items": [
+    {
+      "item_id": "package17.batch3.ST2.danger",
+      "op": "fill",
+      "record_id": "ST2",
+      "field": "danger",
+      "value": [
+        "Infraorbital nerve (CN V2) and infraorbital artery/vein exit directly at the infraorbital foramen; deep superior probing threatens the inferior orbital fissure and globe."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST2.cautions_en",
+      "op": "correct",
+      "record_id": "ST2",
+      "field": "cautions_en",
+      "value": [
+        "Infraorbital foramen; perpendicular 0.2-0.4 cun. Do not needle deeply: the infraorbital nerve and vessels lie in the infraorbital foramen.",
+        "Not recommended to moxa (listed in the course text).",
+        "Insert superficially avoiding deep probing into the infraorbital foramen (sharp electric neuropathic pain -> withdraw immediately) and avoid aggressive manipulation."
+      ],
+      "expect": [
+        "Infraorbital foramen; perpendicular 0.2-0.4 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST2.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST2",
+      "field": "cautions_zh",
+      "value": [
+        "不可深刺 —— 眶下孔內有眶下神經血管（課件明列）",
+        "不宜灸（課件明列）",
+        "淺刺避開深入眶下孔（防傷眶下神經血管，若誘發劇烈電擊痛須立即退針），禁止大幅提插捻轉。"
+      ],
+      "expect": [
+        "不可深刺 —— 眶下孔內有眶下神經血管（課件明列）",
+        "不宜灸（課件明列）"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST2.sources",
+      "op": "source_update",
+      "record_id": "ST2",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events) (https://pubmed.ncbi.nlm.nih.gov/37068839/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST5.danger",
+      "op": "fill",
+      "record_id": "ST5",
+      "field": "danger",
+      "value": [
+        "Facial artery and vein cross directly over the inferior mandibular border anterior to the masseter, accompanied by the marginal mandibular branch of CN VII."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST5.cautions_en",
+      "op": "deepen",
+      "record_id": "ST5",
+      "field": "cautions_en",
+      "value": [
+        "Anterior to angle of mandible; perpendicular 0.3-0.5 cun. Avoid facial vessels.",
+        "Avoid the facial artery and vein.",
+        "Palpate and avoid the facial artery pulse before insertion; compress promptly upon withdrawal to prevent facial hematoma, especially in anticoagulated patients."
+      ],
+      "expect": [
+        "Anterior to angle of mandible; perpendicular 0.3-0.5 cun. Avoid facial vessels."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST5.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST5",
+      "field": "cautions_zh",
+      "value": [
+        "避開面動脈 —— 取穴處可觸及搏動（課件明列 Avoid Artery）",
+        "避開面動靜脈。",
+        "進針前必先觸診避開面動脈搏動；出針立即確實按壓止血以防面部血腫，抗凝病人尤須注意。"
+      ],
+      "expect": [
+        "避開面動脈 —— 取穴處可觸及搏動（課件明列 Avoid Artery）",
+        "避開面動靜脈。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST5.sources",
+      "op": "source_update",
+      "record_id": "ST5",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST10.danger",
+      "op": "fill",
+      "record_id": "ST10",
+      "field": "danger",
+      "value": [
+        "Common carotid artery, internal jugular vein, vagus nerve, thyroid gland, and trachea/larynx lie immediately deep beneath the anterior border of SCM."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST10.cautions_en",
+      "op": "correct",
+      "record_id": "ST10",
+      "field": "cautions_en",
+      "value": [
+        "Anterior border of SCM; perpendicular 0.3-0.5 cun. Right beside the common carotid artery and vagus nerve: deep needling is forbidden.",
+        "Neck: keep needling depth to 0.3–0.5 inch.",
+        "Insert superficially avoiding carotid pulsation and deep posterior/medial probing toward the thyroid, trachea, and carotid sheath; avoid deep needling in anticoagulation or thyroid enlargement."
+      ],
+      "expect": [
+        "Anterior border of SCM; perpendicular 0.3-0.5 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST10.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST10",
+      "field": "cautions_zh",
+      "value": [
+        "緊鄰頸總動脈與迷走神經，嚴禁深刺（課件明列）",
+        "頸部針刺深度控制在 0.3–0.5 吋",
+        "避開頸動脈搏動保守淺刺，嚴禁向後內深探氣管、甲狀腺與頸動脈鞘；抗凝用藥或甲狀腺腫大者避免深刺。"
+      ],
+      "expect": [
+        "緊鄰頸總動脈與迷走神經，嚴禁深刺（課件明列）",
+        "頸部針刺深度控制在 0.3–0.5 吋"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST10.sources",
+      "op": "source_update",
+      "record_id": "ST10",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST11.danger",
+      "op": "fill",
+      "record_id": "ST11",
+      "field": "danger",
+      "value": [
+        "Lung apex/pleura (inferiorly), internal jugular vein, common carotid/subclavian artery junction, vagus/phrenic nerves, and thoracic duct (left side) lie immediately deep behind the clavicular heads of SCM."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST11.cautions_en",
+      "op": "correct",
+      "record_id": "ST11",
+      "field": "cautions_en",
+      "value": [
+        "Superior border of clavicle; perpendicular 0.3-0.5 cun. Supraclavicular fossa: deep needling can reach the lung apex and great vessels and is forbidden.",
+        "Neck: keep needling depth to 0.3–0.5 inch.",
+        "Superficial insertion only (never needle deeply or inferiorly behind the clavicle -> pneumothorax and great-vessel hemorrhage risk!); avoid in anticoagulation or COPD."
+      ],
+      "expect": [
+        "Superior border of clavicle; perpendicular 0.3-0.5 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST11.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST11",
+      "field": "cautions_zh",
+      "value": [
+        "鎖骨上窩，深刺可及肺尖與大血管，嚴禁深刺",
+        "頸部針刺深度控制在 0.3–0.5 吋",
+        "僅限淺刺（嚴禁向鎖骨後下方深刺，防氣胸與鎖骨下大血管／左側胸導管大出血）；抗凝或肺氣腫病人慎避。"
+      ],
+      "expect": [
+        "鎖骨上窩，深刺可及肺尖與大血管，嚴禁深刺",
+        "頸部針刺深度控制在 0.3–0.5 吋"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ST11.sources",
+      "op": "source_update",
+      "record_id": "ST11",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI17.danger",
+      "op": "fill",
+      "record_id": "LI17",
+      "field": "danger",
+      "value": [
+        "External jugular vein (superficial), brachial plexus roots/phrenic nerve, and deep common carotid/subclavian vessels lie along the posterior SCM border."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI17.cautions_en",
+      "op": "correct",
+      "record_id": "LI17",
+      "field": "cautions_en",
+      "value": [
+        "Posterior border of SCM; perpendicular 0.3-0.5 cun. Neck mass, difficulty swallowing or breathing, or vascular disease risk needs medical evaluation.",
+        "Large vessels and nerves lie deep in the neck: never needle deeply.",
+        "Avoid visible external jugular vein and keep depth superficial without deep inferior probing toward the brachial plexus or apical pleura."
+      ],
+      "expect": [
+        "Posterior border of SCM; perpendicular 0.3-0.5 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI17.cautions_zh",
+      "op": "deepen",
+      "record_id": "LI17",
+      "field": "cautions_zh",
+      "value": [
+        "頸部腫塊、吞嚥困難、呼吸困難或血管疾病風險需醫療評估",
+        "頸部深部有大血管與神經，嚴禁深刺",
+        "避開表淺外頸靜脈並採保守淺刺，避免向深下方探刺臂神經叢、膈神經與肺尖胸膜。"
+      ],
+      "expect": [
+        "頸部腫塊、吞嚥困難、呼吸困難或血管疾病風險需醫療評估",
+        "頸部深部有大血管與神經，嚴禁深刺"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI17.sources",
+      "op": "source_update",
+      "record_id": "LI17",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI18.danger",
+      "op": "fill",
+      "record_id": "LI18",
+      "field": "danger",
+      "value": [
+        "Common carotid artery bifurcation, internal jugular vein, vagus nerve, and phrenic/cervical plexus nerves lie deep beneath the sternocleidomastoid heads."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI18.cautions_en",
+      "op": "correct",
+      "record_id": "LI18",
+      "field": "cautions_en",
+      "value": [
+        "Level with laryngeal prominence; perpendicular 0.3-0.5 cun. ⚠️ Avoid carotid artery & jugular vein. Carotid artery disease, history of syncope, neck mass, or difficulty swallowing or breathing needs medical evaluation.",
+        "Right beside the carotid artery: no deep needling and no large lifting and thrusting.",
+        "⚠️ Avoid the common carotid artery and internal jugular vein.",
+        "Insert shallowly and conservatively; avoid deep perpendicular thrusting toward the carotid sheath or simultaneous bilateral carotid-sinus zone stimulation."
+      ],
+      "expect": [
+        "Level with laryngeal prominence; perpendicular 0.3-0.5 cun. ⚠️ Avoid carotid artery & jugular vein."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI18.cautions_zh",
+      "op": "deepen",
+      "record_id": "LI18",
+      "field": "cautions_zh",
+      "value": [
+        "頸動脈疾病、暈厥史、頸部腫塊、吞嚥或呼吸困難需醫療評估",
+        "緊鄰頸動脈，嚴禁深刺與大幅提插",
+        "⚠️ 避開頸總動脈與頸內靜脈。",
+        "僅限淺刺，嚴禁向頸動脈鞘深部直刺，並避免雙側同時強刺激頸動脈區。"
+      ],
+      "expect": [
+        "頸動脈疾病、暈厥史、頸部腫塊、吞嚥或呼吸困難需醫療評估",
+        "緊鄰頸動脈，嚴禁深刺與大幅提插",
+        "⚠️ 避開頸總動脈與頸內靜脈。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LI18.sources",
+      "op": "source_update",
+      "record_id": "LI18",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.SI16.danger",
+      "op": "fill",
+      "record_id": "SI16",
+      "field": "danger",
+      "value": [
+        "External jugular vein, spinal accessory nerve (CN XI), cervical plexus, and deeper vertebral/carotid vessels lie along the posterior border of SCM at C4 level."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.SI16.cautions_en",
+      "op": "correct",
+      "record_id": "SI16",
+      "field": "cautions_en",
+      "value": [
+        "Posterior border of SCM level with laryngeal prominence; perpendicular 0.5-0.8 cun. Dense vessels and nerves in the neck: professional needling only.",
+        "Neck mass or dizziness must be evaluated first.",
+        "Avoid visible jugular veins and keep depth conservative (stop immediately if electric paresthesia radiates into shoulder/neck)."
+      ],
+      "expect": [
+        "Posterior border of SCM level with laryngeal prominence; perpendicular 0.5-0.8 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.SI16.cautions_zh",
+      "op": "deepen",
+      "record_id": "SI16",
+      "field": "cautions_zh",
+      "value": [
+        "頸部血管神經密集，需專業操作",
+        "頸部腫塊或眩暈症狀需先評估。",
+        "避開外頸靜脈並保守控深，若出現放射至頸肩之麻電感須立即退針避讓副神經與頸神經叢。"
+      ],
+      "expect": [
+        "頸部血管神經密集，需專業操作",
+        "頸部腫塊或眩暈症狀需先評估。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.SI16.sources",
+      "op": "source_update",
+      "record_id": "SI16",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.TE17.danger",
+      "op": "deepen",
+      "record_id": "TE17",
+      "field": "danger",
+      "value": [
+        "Facial nerve trunk and deep vessels beneath — gentle technique only.",
+        "Facial nerve trunk (CN VII exiting stylomastoid foramen), posterior auricular artery, external carotid artery, and deep internal jugular vein lie beneath the mastoid-mandibular depression."
+      ],
+      "expect": [
+        "Facial nerve trunk and deep vessels beneath — gentle technique only."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical neurovascular danger details while preserving existing text.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.TE17.cautions_en",
+      "op": "correct",
+      "record_id": "TE17",
+      "field": "cautions_en",
+      "value": [
+        "Depression posterior to ear lobe; perpendicular 0.8-1.2 cun. The facial nerve and neck vessels lie deep: control direction and depth.",
+        "Needle gently at conservative depth avoiding aggressive deep thrusting/twirling near the stylomastoid foramen; avoid high-intensity electroacupuncture in acute Bell palsy."
+      ],
+      "expect": [
+        "Depression posterior to ear lobe; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.TE17.cautions_zh",
+      "op": "deepen",
+      "record_id": "TE17",
+      "field": "cautions_zh",
+      "value": [
+        "深部為面神經與頸部血管，控制方向與深度。",
+        "溫和保守進針，避開莖乳孔深部強提插以免傷及顏面神經主幹與耳後血管；急性面癱避免強電針。"
+      ],
+      "expect": [
+        "深部為面神經與頸部血管，控制方向與深度。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.TE17.sources",
+      "op": "source_update",
+      "record_id": "TE17",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB2.danger",
+      "op": "fill",
+      "record_id": "GB2",
+      "field": "danger",
+      "value": [
+        "Superficial temporal artery/vein, auriculotemporal nerve, parotid gland, and facial nerve branches traverse anterior to the intertragic notch (open-mouth TMJ joint capsule immediately deep)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB2.cautions_en",
+      "op": "deepen",
+      "record_id": "GB2",
+      "field": "cautions_en",
+      "value": [
+        "Anterior to intertragic notch; open mouth, perpendicular 0.5-1.0 cun.",
+        "Insert with mouth slightly open, palpate superficial temporal pulse, avoid deep manipulation into the TMJ capsule, and compress upon withdrawal."
+      ],
+      "expect": [
+        "Anterior to intertragic notch; open mouth, perpendicular 0.5-1.0 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions preserving existing canonical entry.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB2.cautions_zh",
+      "op": "fill",
+      "record_id": "GB2",
+      "field": "cautions_zh",
+      "value": [
+        "耳屏間切跡前方凹陷處，張口取穴。",
+        "微張口進針並避開顳淺動脈搏動，避免深刺入顳顎關節腔內或強手法，出針按壓止血。"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ],
+      "reason": "2026-12-24 Claude:「詳見英文條目」沒有內容,換成對應英文第一行的定位。"
+    },
+    {
+      "item_id": "package17.batch3.GB2.sources",
+      "op": "source_update",
+      "record_id": "GB2",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB19.danger",
+      "op": "fill",
+      "record_id": "GB19",
+      "field": "danger",
+      "value": [
+        "Occipital artery/vein and greater occipital nerve traverse superficially; inferiorly lies the suboccipital region bordering the posterior cranial fossa/foramen magnum if misdirected downward."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB19.cautions_en",
+      "op": "deepen",
+      "record_id": "GB19",
+      "field": "cautions_en",
+      "value": [
+        "Level with occipital protuberance; subcutaneous 0.3-0.5 cun.",
+        "Transverse/subcutaneous insertion along the cranial periosteum only; compress gently upon withdrawal to avoid scalp hematoma."
+      ],
+      "expect": [
+        "Level with occipital protuberance; subcutaneous 0.3-0.5 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions preserving existing canonical entry.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB19.cautions_zh",
+      "op": "fill",
+      "record_id": "GB19",
+      "field": "cautions_zh",
+      "value": [
+        "與枕外隆凸上緣平齊，沿皮下橫刺。",
+        "僅限沿顱骨表面平刺；出針輕壓防頭皮血腫，避免向下深探枕骨大孔區。"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ],
+      "reason": "2026-12-24 Claude:「詳見英文條目」沒有內容,換成對應英文第一行的定位與刺向。"
+    },
+    {
+      "item_id": "package17.batch3.GB19.sources",
+      "op": "source_update",
+      "record_id": "GB19",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GV14.danger",
+      "op": "fill",
+      "record_id": "GV14",
+      "field": "danger",
+      "value": [
+        "Cervical spinal canal and epidural venous plexus lie directly anterior to the C7–T1 interspinous space (Peuker 2003; Domenicucci 2017)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GV14.cautions_en",
+      "op": "correct",
+      "record_id": "GV14",
+      "field": "cautions_en",
+      "value": [
+        "Below C7 spinous process; perpendicular/slightly upward 0.5-1.0 cun. Avoid deep needling at the cervicothoracic junction; use caution in patients with spinal disease.",
+        "Insert slightly obliquely superiorly or at conservative midline depth strictly superficial to the ligamentum flavum; avoid deep perpendicular thrusting, especially in anticoagulated patients (spinal epidural hematoma hazard!)."
+      ],
+      "expect": [
+        "Below C7 spinous process; perpendicular/slightly upward 0.5-1.0 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GV14.cautions_zh",
+      "op": "deepen",
+      "record_id": "GV14",
+      "field": "cautions_zh",
+      "value": [
+        "頸胸交界處避免深刺，脊柱疾病者需審慎。",
+        "宜微向上斜刺或保守控深於黃韌帶淺層；嚴禁深部直刺，抗凝用藥病人尤須防脊髓硬膜外血腫。"
+      ],
+      "expect": [
+        "頸胸交界處避免深刺，脊柱疾病者需審慎。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GV14.sources",
+      "op": "source_update",
+      "record_id": "GV14",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma) (https://pubmed.ncbi.nlm.nih.gov/28377250/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.BL10.danger",
+      "op": "fill",
+      "record_id": "BL10",
+      "field": "danger",
+      "value": [
+        "Vertebral artery, greater occipital nerve, and deep cervical spinal canal/subarachnoid space lie beneath the upper suboccipital musculature (C1–C2 level)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.BL10.cautions_en",
+      "op": "deepen",
+      "record_id": "BL10",
+      "field": "cautions_en",
+      "value": [
+        "Do not needle obliquely upward, to avoid injuring the medulla oblongata.",
+        "BL channel handout (PDF p. 2): \"No Moxibustion\"; this card's moxibustion section gives steps, so the two disagree.",
+        "Insert perpendicularly or slightly inferiorly at conservative depth; NEVER angle deeply superiorly and medially toward the foramen magnum/medulla oblongata."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ],
+      "expect": [
+        "BL channel handout (PDF p. 2): \"No Moxibustion\"; this card's moxibustion section gives steps, so the two disagree."
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
+    },
+    {
+      "item_id": "package17.batch3.BL10.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL10",
+      "field": "cautions_zh",
+      "value": [
+        "不可向上斜刺，以防造成延髓損傷",
+        "BL 經絡講義（PDF 第 2 頁）寫不灸，原文「No Moxibustion」；本卡艾灸欄寫有施灸步驟，兩者不一致。",
+        "保守控深直刺或微向下斜刺；絕對禁止向內上方深刺朝向枕骨大孔與延髓。"
+      ],
+      "expect": [
+        "不可向上斜刺，以防造成延髓損傷",
+        "BL 經絡講義（PDF 第 2 頁）寫不灸，原文「No Moxibustion」；本卡艾灸欄寫有施灸步驟，兩者不一致。"
+      ],
+      "reason": "Add verified head/neck/neurovascular CNT caution in bilingual parity with newly filled cautions_en. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.BL10.sources",
+      "op": "source_update",
+      "record_id": "BL10",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma) (https://pubmed.ncbi.nlm.nih.gov/28377250/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT1.danger",
+      "op": "fill",
+      "record_id": "HT1",
+      "field": "danger",
+      "value": [
+        "AXILLARY ARTERY & VEIN and BRACHIAL PLEXUS CORDS sit directly in the axillary apex; medial deep insertion penetrates the 2nd–3rd intercostal space/PLEURA!"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT1.cautions_en",
+      "op": "deepen",
+      "record_id": "HT1",
+      "field": "cautions_en",
+      "value": [
+        "Axillary fossa location; avoid axillary artery and median/ulnar nerves.",
+        "Swollen local lymph nodes must be evaluated first.",
+        "In the hollow of the axilla; avoid the axillary artery and the median and ulnar nerves.",
+        "Palpate and displace the axillary artery carefully; needle conservatively WITHOUT deep medial/posterior probing; avoid vigorous manipulation or electroacupuncture; contraindicated in axillary lymphedema/post-axillary lymph node dissection!"
+      ],
+      "expect": [
+        "Axillary fossa location; avoid axillary artery and median/ulnar nerves."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:卡上針法 0.3–0.5 寸、課件 0.5–1.0 寸互相打架,等 SOL(N6-Q4);英文先不印較深的數字。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT1.cautions_zh",
+      "op": "deepen",
+      "record_id": "HT1",
+      "field": "cautions_zh",
+      "value": [
+        "腋動脈與神經叢附近，避免深刺和強刺激",
+        "局部淋巴結腫大需先評估。",
+        "腋窩凹陷處，直刺 0.5-1.0 寸；避開腋動脈及正中、尺神經。",
+        "必先觸診避開腋動脈搏動並保守進針，嚴禁向內側胸壁深刺（防氣胸與臂神經叢傷）；乳癌腋窩淋巴結清掃後淋巴水腫患肢禁針！"
+      ],
+      "expect": [
+        "腋動脈與神經叢附近，避免深刺和強刺激",
+        "局部淋巴結腫大需先評估。",
+        "腋窩凹陷處，直刺 0.5-1.0 寸；避開腋動脈及正中、尺神經。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT1.sources",
+      "op": "source_update",
+      "record_id": "HT1",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.PC6.danger",
+      "op": "fill",
+      "record_id": "PC6",
+      "field": "danger",
+      "value": [
+        "MEDIAN NERVE lies directly between the palmaris longus and flexor carpi radialis tendons, with anterior interosseous vessels deep."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.PC6.cautions_en",
+      "op": "deepen",
+      "record_id": "PC6",
+      "field": "cautions_en",
+      "value": [
+        "Between tendons; avoid median nerve trunk. Withdraw slightly if electric sensation occurs.",
+        "May be used for nausea in pregnancy, but only with light stimulation; be careful when combining it with other strongly stimulating points.",
+        "Between the palmaris longus and flexor carpi radialis tendons; avoid the median nerve trunk and withdraw slightly if tingling or an electric sensation occurs.",
+        "Insert smoothly between tendons without aggressive lifting/thrusting; if sharp electric-shock pain radiates into digits 1–3 (direct median nerve contact!), immediately withdraw slightly to avoid iatrogenic median neurapraxia."
+      ],
+      "expect": [
+        "Between tendons; avoid median nerve trunk. Withdraw slightly if electric sensation occurs."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.PC6.cautions_zh",
+      "op": "deepen",
+      "record_id": "PC6",
+      "field": "cautions_zh",
+      "value": [
+        "針下為正中神經走行，出現電擊感屬正常，但不宜反覆強刺激以免神經損傷",
+        "孕婦可用於止嘔，但需輕刺激；合併其他強刺激穴需謹慎",
+        "掌長肌腱與橈側腕屈肌腱之間，避開正中神經幹，刺入出現麻電感時應微退針。",
+        "於掌長肌與橈側腕屈肌腱間平穩進針，禁暴力提插；若出現竄向第 1–3 指之劇烈電擊痛須立即微退針避開正中神經。"
+      ],
+      "expect": [
+        "針下為正中神經走行，出現電擊感屬正常，但不宜反覆強刺激以免神經損傷",
+        "孕婦可用於止嘔，但需輕刺激；合併其他強刺激穴需謹慎",
+        "掌長肌腱與橈側腕屈肌腱之間，避開正中神經幹，刺入出現麻電感時應微退針。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.PC6.sources",
+      "op": "source_update",
+      "record_id": "PC6",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)",
+        "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention) (https://pubmed.ncbi.nlm.nih.gov/39460372/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "39460372",
+          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LU9.danger",
+      "op": "fill",
+      "record_id": "LU9",
+      "field": "danger",
+      "value": [
+        "RADIAL ARTERY lies directly at the radial pulse depression on the wrist crease!"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LU9.cautions_en",
+      "op": "deepen",
+      "record_id": "LU9",
+      "field": "cautions_en",
+      "value": [
+        "Radial end of wrist crease; perpendicular 0.3-0.5 cun. Avoid radial artery.",
+        "Palpate and physically avoid the radial artery pulsation before shallow insertion; apply firm compression upon withdrawal (high arterial hematoma risk in anticoagulated/elderly patients)."
+      ],
+      "expect": [
+        "Radial end of wrist crease; perpendicular 0.3-0.5 cun. Avoid radial artery."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LU9.cautions_zh",
+      "op": "deepen",
+      "record_id": "LU9",
+      "field": "cautions_zh",
+      "value": [
+        "避開橈動脈（課件明列 Avoid Radial Artery）",
+        "進針前必先觸診並確實避開橈動脈搏動淺刺；出針立即確實按壓止血（抗凝與高齡病人易形成動脈血腫）。"
+      ],
+      "expect": [
+        "避開橈動脈（課件明列 Avoid Radial Artery）"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LU9.sources",
+      "op": "source_update",
+      "record_id": "LU9",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT7.danger",
+      "op": "fill",
+      "record_id": "HT7",
+      "field": "danger",
+      "value": [
+        "ULNAR ARTERY and ULNAR NERVE pass immediately radial/deep to the flexor carpi ulnaris tendon (Guyon canal!)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT7.cautions_en",
+      "op": "deepen",
+      "record_id": "HT7",
+      "field": "cautions_en",
+      "value": [
+        "Ulnar side of wrist crease; avoid ulnar vessels and nerve.",
+        "In the depression at the ulnar end of the palmar wrist crease; perpendicular 0.3-0.5 cun; avoid the ulnar artery, vein and nerve.",
+        "Insert shallowly radial to the FCU tendon avoiding the ulnar arterial pulse and ulnar nerve (withdraw immediately if sharp electric radiation shoots into digits 4–5)."
+      ],
+      "expect": [
+        "Ulnar side of wrist crease; avoid ulnar vessels and nerve."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT7.cautions_zh",
+      "op": "deepen",
+      "record_id": "HT7",
+      "field": "cautions_zh",
+      "value": [
+        "腕部神經血管密集，操作宜輕柔準確。",
+        "腕掌側橫紋尺側端凹陷處，直刺 0.3-0.5 寸；避開尺動靜脈與尺神經。",
+        "沿尺側腕屈肌腱橈側淺刺，避開尺動脈搏動與尺神經（若電擊痛竄向第 4–5 指立即退針）。"
+      ],
+      "expect": [
+        "腕部神經血管密集，操作宜輕柔準確。",
+        "腕掌側橫紋尺側端凹陷處，直刺 0.3-0.5 寸；避開尺動靜脈與尺神經。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.HT7.sources",
+      "op": "source_update",
+      "record_id": "HT7",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.KI3.danger",
+      "op": "fill",
+      "record_id": "KI3",
+      "field": "danger",
+      "value": [
+        "POSTERIOR TIBIAL ARTERY & VEIN and TIBIAL NERVE course directly through the tarsal tunnel between the medial malleolus and Achilles tendon."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.KI3.cautions_en",
+      "op": "correct",
+      "record_id": "KI3",
+      "field": "cautions_en",
+      "value": [
+        "Between medial malleolus & calcaneal tendon; perpendicular 0.5-1.0 cun. Avoid where there are local varicose veins, ankle swelling, infection or wounds.",
+        "With deep needling, watch for the local vessels and nerves.",
+        "Use caution where varicose veins are marked.",
+        "Palpate posterior tibial pulse and avoid deep aggressive manipulation into the neurovascular bundle; exercise extreme caution in severe diabetic neuropathy/PAD or venous stasis ulcers."
+      ],
+      "expect": [
+        "Between medial malleolus & calcaneal tendon; perpendicular 0.5-1.0 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.KI3.cautions_zh",
+      "op": "deepen",
+      "record_id": "KI3",
+      "field": "cautions_zh",
+      "value": [
+        "局部靜脈曲張、踝部腫脹、感染或傷口時避開",
+        "深刺需注意局部血管神經。",
+        "局部靜脈曲張明顯者須審慎。",
+        "觸診避開脛後動脈搏動與脛神經，禁強提插；重度糖尿病足神經病變、周邊動脈缺血或靜脈潰瘍區避免針刺。"
+      ],
+      "expect": [
+        "局部靜脈曲張、踝部腫脹、感染或傷口時避開",
+        "深刺需注意局部血管神經。",
+        "局部靜脈曲張明顯者須審慎。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.KI3.sources",
+      "op": "source_update",
+      "record_id": "KI3",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LR3.danger",
+      "op": "fill",
+      "record_id": "LR3",
+      "field": "danger",
+      "value": [
+        "Dorsalis pedis artery / first dorsal metatarsal artery and deep fibular nerve branch lie directly in the 1st–2nd metatarsal web depression."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LR3.cautions_en",
+      "op": "correct",
+      "record_id": "LR3",
+      "field": "cautions_en",
+      "value": [
+        "Distal to junction of 1st & 2nd metatarsals; perpendicular 0.5-1.0 cun. Avoid where there is local swelling, pain or a wound.",
+        "Palpate arterial pulsation before needling; avoid distal foot needling in severe peripheral arterial disease (critical limb ischemia), diabetic foot ulceration, or acute cellulitis; apply hemostasis after withdrawal."
+      ],
+      "expect": [
+        "Distal to junction of 1st & 2nd metatarsals; perpendicular 0.5-1.0 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LR3.cautions_zh",
+      "op": "deepen",
+      "record_id": "LR3",
+      "field": "cautions_zh",
+      "value": [
+        "局部腫痛或傷口時避開。",
+        "避開足背／第一蹠背動脈搏動；重度周邊動脈缺血、糖尿病足潰瘍或蜂窩性組織炎足部禁針；出針按壓止血。"
+      ],
+      "expect": [
+        "局部腫痛或傷口時避開。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.LR3.sources",
+      "op": "source_update",
+      "record_id": "LR3",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.BL40.danger",
+      "op": "fill",
+      "record_id": "BL40",
+      "field": "danger",
+      "value": [
+        "POPLITEAL ARTERY & VEIN and TIBIAL NERVE sit directly in the center of the popliteal fossa (deep insertion or forceful bloodletting risks popliteal vessel/nerve injury or pseudoaneurysm!)."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.BL40.cautions_en",
+      "op": "deepen",
+      "record_id": "BL40",
+      "field": "cautions_en",
+      "value": [
+        "Low back pain from sexual overexertion with Kidney deficiency: do not bleed this point, as bleeding weakens the channel further.",
+        "AP Point Book (course text, PDF p. 181): \"Traditionally not recommended to moxa\"; BL channel handout (PDF p. 6): \"Moxibustion Applicable\".",
+        "Palpate the popliteal pulse, avoid the artery and the tibial nerve, and avoid deep aggressive thrusting; NEVER needle over suspected acute DVT or Baker cyst infection; restrict bloodletting strictly to superficial visible venules with strict CNT and never in anticoagulation! Apply hemostasis on withdrawal."
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ],
+      "expect": [
+        "AP Point Book (course text, PDF p. 181): \"Traditionally not recommended to moxa\"; BL channel handout (PDF p. 6): \"Moxibustion Applicable\"."
+      ],
+      "reason": "2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。"
+    },
+    {
+      "item_id": "package17.batch3.BL40.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL40",
+      "field": "cautions_zh",
+      "value": [
+        "因為房勞過度、腎虛虧損所導致的腰痛，不適合點刺本穴出血，會讓經脈更虛弱。",
+        "課本 AP Point Book（PDF 第 181 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；BL 經絡講義（PDF 第 6 頁）寫可灸，原文「Moxibustion Applicable」。",
+        "觸診避開膕動脈與脛神經，禁深部暴力提插；疑似深層靜脈栓塞或貝克氏囊腫感染禁用；放血僅限表淺怒張靜脈且抗凝病人絕對禁用！拔針後按壓止血。"
+      ],
+      "expect": [
+        "因為房勞過度、腎虛虧損所導致的腰痛，不適合點刺本穴出血，會讓經脈更虛弱。",
+        "課本 AP Point Book（PDF 第 181 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；BL 經絡講義（PDF 第 6 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "Add verified head/neck/neurovascular CNT caution in bilingual parity with newly filled cautions_en. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.BL40.sources",
+      "op": "source_update",
+      "record_id": "BL40",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB34.danger",
+      "op": "fill",
+      "record_id": "GB34",
+      "field": "danger",
+      "value": [
+        "COMMON FIBULAR (PERONEAL) NERVE wraps superficially directly around the neck of the fibula -> iatrogenic injury causes FOOT DROP!"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB34.cautions_en",
+      "op": "deepen",
+      "record_id": "GB34",
+      "field": "cautions_en",
+      "value": [
+        "Depression anterior-inferior to fibular head; perpendicular 1.0-1.5 cun.",
+        "Insert smoothly anterior-inferior to the fibular head avoiding deep posterior probing around the fibular neck; if sharp electric shock radiates into the lateral leg/dorsum of foot, immediately withdraw and reposition to prevent common fibular nerve palsy."
+      ],
+      "expect": [
+        "Depression anterior-inferior to fibular head; perpendicular 1.0-1.5 cun."
+      ],
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB34.cautions_zh",
+      "op": "deepen",
+      "record_id": "GB34",
+      "field": "cautions_zh",
+      "value": [
+        "避免刺激腓總神經過強。",
+        "於腓骨小頭前下方平穩進針，嚴禁向腓骨頸後側深探；若出現放射至小腿外側或足背之劇烈電擊感須立即退針，防傷腓總神經導致垂足！"
+      ],
+      "expect": [
+        "避免刺激腓總神經過強。"
+      ],
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.GB34.sources",
+      "op": "source_update",
+      "record_id": "GB34",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy) (https://pubmed.ncbi.nlm.nih.gov/14740809/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14740809",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
+        },
+        {
+          "type": "pubmed",
+          "id": "11829156",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn1.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.hn1",
+      "field": "cautionsEn",
+      "value": [
+        "The curriculum, eLotus, and American Dragon state no point-specific contraindication for Sishencong; source silence must not be interpreted as absence of risk.",
+        "The curriculum/eLotus subcutaneous 0.5-1.0-cun method and center-directed orientation are not identical to AD's additional transverse 0.5-1.5-cun, group-needling, or Baihui through-needling methods. A licensed acupuncturist must select among these source variants using scalp anatomy and formal training; they are not merged into one standard.",
+        "The legacy caution for infants with an unclosed skull is retained, but direct support was not found in the four sources reviewed in this pass; it remains pending pediatric/anatomical verification.",
+        "CNT Anatomical Safety (Peuker 2003, PMID 12924840): Transverse/subcutaneous scalp insertion only; strictly avoid needling over open fontanelles in infants, craniotomy skull defects, or VP shunt tubing; compress upon withdrawal for vascular scalp hemostasis."
+      ],
+      "expect": [
+        "The curriculum, eLotus, and American Dragon state no point-specific contraindication for Sishencong; source silence must not be interpreted as absence of risk.",
+        "The curriculum/eLotus subcutaneous 0.5-1.0-cun method and center-directed orientation are not identical to AD's additional transverse 0.5-1.5-cun, group-needling, or Baihui through-needling methods. A licensed acupuncturist must select among these source variants using scalp anatomy and formal training; they are not merged into one standard.",
+        "The legacy caution for infants with an unclosed skull is retained, but direct support was not found in the four sources reviewed in this pass; it remains pending pediatric/anatomical verification."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn1.cautions",
+      "op": "deepen",
+      "record_id": "ex.hn1",
+      "field": "cautions",
+      "value": "課件、eLotus 與 American Dragon 均未列四神聰穴位專屬禁忌；不可把來源沉默解讀為無風險。課件／eLotus 的皮下刺0.5~1.0寸及朝中心取向，與 AD 另列的橫刺0.5~1.5寸、四穴成組或由百會透刺並非完全相同；須由持照針灸師依頭皮解剖與所受訓練選擇，不得合併成單一標準。原卡『顱骨未閉合嬰幼兒慎用』予以保留，但本輪四來源未找到直接支持，故標為尚待兒科／解剖來源核實。\n【潔針解剖安全】僅限頭皮沿皮平刺；嬰兒未閉合囟門、開顱骨缺損處及腦室腹腔引流管（VP shunt）路徑絕對禁針；出針按壓防頭皮血腫。",
+      "expect": "課件、eLotus 與 American Dragon 均未列四神聰穴位專屬禁忌；不可把來源沉默解讀為無風險。課件／eLotus 的皮下刺0.5~1.0寸及朝中心取向，與 AD 另列的橫刺0.5~1.5寸、四穴成組或由百會透刺並非完全相同；須由持照針灸師依頭皮解剖與所受訓練選擇，不得合併成單一標準。原卡『顱骨未閉合嬰幼兒慎用』予以保留，但本輪四來源未找到直接支持，故標為尚待兒科／解剖來源核實。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn1.sources",
+      "op": "source_update",
+      "record_id": "ex.hn1",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn3.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.hn3",
+      "field": "cautionsEn",
+      "value": [
+        "The curriculum, eLotus, and American Dragon list no point-specific contraindication for Yintang; source silence must not be interpreted as absence of risk.",
+        "AD lists both 0.3-0.5-cun and 0.5-1-cun methods, including directions toward BL2/BL1. These depth and direction variants must not be merged into a single standard.",
+        "AD lists convulsions during pregnancy under indications; this is not pregnancy needling clearance. The sources reviewed provide no pregnancy-specific technique caution.",
+        "The legacy three-edged-needle bleeding method is retained pending another source because it is not supported by the curriculum, eLotus, or AD Yintang entries reviewed here.",
+        "The legacy statement that Yintang has been incorporated into the GV/Du channel is a nomenclature issue, not a clinical contraindication, and is recorded under point identity.",
+        "CNT Anatomical Safety (Peuker 2003, PMID 12924840): Pinch skin gently and insert transversely/subcutaneously inferiorly or laterally only; avoid deep perpendicular insertion into the glabella/frontal sinus/supratrochlear vessels (bruising risk on anticoagulants)."
+      ],
+      "expect": [
+        "The curriculum, eLotus, and American Dragon list no point-specific contraindication for Yintang; source silence must not be interpreted as absence of risk.",
+        "AD lists both 0.3-0.5-cun and 0.5-1-cun methods, including directions toward BL2/BL1. These depth and direction variants must not be merged into a single standard.",
+        "AD lists convulsions during pregnancy under indications; this is not pregnancy needling clearance. The sources reviewed provide no pregnancy-specific technique caution.",
+        "The legacy three-edged-needle bleeding method is retained pending another source because it is not supported by the curriculum, eLotus, or AD Yintang entries reviewed here.",
+        "The legacy statement that Yintang has been incorporated into the GV/Du channel is a nomenclature issue, not a clinical contraindication, and is recorded under point identity."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn3.cautions",
+      "op": "deepen",
+      "record_id": "ex.hn3",
+      "field": "cautions",
+      "value": "課件、eLotus 與 American Dragon 均未列印堂穴位專屬禁忌；不可把來源沉默解讀為無風險。AD 同時列0.3~0.5寸與0.5~1寸、並有朝 BL2／BL1 方向的版本，深度和方向不得合併為單一標準。AD 將『妊娠期抽搐』列在主治中，這不是孕期針刺安全許可；本輪來源未提供孕婦專屬操作注意。既有三稜針點刺出血法未獲課件、eLotus 或 AD 本頁支持，僅保留待另源核實。既有『已歸入 GV／督脈』屬命名分類問題，移至穴位身分註記，不作臨床禁忌。\n【潔針解剖安全】輕捏眉間皮膚向下或側向沿皮平刺；避開直刺額竇與滑車上血管（抗凝病人易局部瘀青）。",
+      "expect": "課件、eLotus 與 American Dragon 均未列印堂穴位專屬禁忌；不可把來源沉默解讀為無風險。AD 同時列0.3~0.5寸與0.5~1寸、並有朝 BL2／BL1 方向的版本，深度和方向不得合併為單一標準。AD 將『妊娠期抽搐』列在主治中，這不是孕期針刺安全許可；本輪來源未提供孕婦專屬操作注意。既有三稜針點刺出血法未獲課件、eLotus 或 AD 本頁支持，僅保留待另源核實。既有『已歸入 GV／督脈』屬命名分類問題，移至穴位身分註記，不作臨床禁忌。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn3.sources",
+      "op": "source_update",
+      "record_id": "ex.hn3",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn4.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.hn4",
+      "field": "cautionsEn",
+      "value": [
+        "The curriculum describes Yuyao as very sensitive and potentially painful, directing gentle insertion parallel to the eyebrow. AD identifies the nearby supraorbital nerve exit and notes that transverse needling sensation may extend to the eyeball.",
+        "The three content sources list no formal point-specific contraindication; source silence must not be interpreted as absence of risk.",
+        "The 0.3-0.5-cun baseline must not be merged with the 0.5-1-cun transverse/through-needling variants. Longer through-needling requires a licensed acupuncturist trained in peri-orbital anatomy and the specific technique.",
+        "The legacy cautions against deep perpendicular needling and moxibustion, plus the legacy three-edged-needle bleeding method, are retained but were not directly supported by the sources reviewed.",
+        "CNT Anatomical Safety (Lee SM 2023, PMID 37068839): Supraorbital nerve and vessels exit at the supraorbital notch directly beneath the eyebrow midpoint -> transverse insertion laterally/medially ONLY, never deep perpendicular probing into the orbital roof or notch."
+      ],
+      "expect": [
+        "The curriculum describes Yuyao as very sensitive and potentially painful, directing gentle insertion parallel to the eyebrow. AD identifies the nearby supraorbital nerve exit and notes that transverse needling sensation may extend to the eyeball.",
+        "The three content sources list no formal point-specific contraindication; source silence must not be interpreted as absence of risk.",
+        "The 0.3-0.5-cun baseline must not be merged with the 0.5-1-cun transverse/through-needling variants. Longer through-needling requires a licensed acupuncturist trained in peri-orbital anatomy and the specific technique.",
+        "The legacy cautions against deep perpendicular needling and moxibustion, plus the legacy three-edged-needle bleeding method, are retained but were not directly supported by the sources reviewed."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn4.cautions",
+      "op": "deepen",
+      "record_id": "ex.hn4",
+      "field": "cautions",
+      "value": "課件提示魚腰非常敏感、可能疼痛，要求沿眉平行並輕柔進針；AD 指出眶上神經由附近眶上切跡穿出，且橫刺針感可延至眼球。三個內容來源均未列正式穴位禁忌，因此不可把來源沉默解讀為無風險。0.3~0.5寸基線與0.5~1寸橫刺／透刺版本不得合併，較長透刺須由具備眼眶周圍解剖與相應技法訓練的持照針灸師執行。既有『不宜直刺過深』『禁灸』及三稜針放血均保留，但本輪未找到直接來源支持。\n【潔針解剖安全】眉中深部即眶上切跡（眶上神經血管出口），僅限沿皮橫刺，嚴禁直刺深入眶上切跡或眼眶上壁以防血腫與神經傷。",
+      "expect": "課件提示魚腰非常敏感、可能疼痛，要求沿眉平行並輕柔進針；AD 指出眶上神經由附近眶上切跡穿出，且橫刺針感可延至眼球。三個內容來源均未列正式穴位禁忌，因此不可把來源沉默解讀為無風險。0.3~0.5寸基線與0.5~1寸橫刺／透刺版本不得合併，較長透刺須由具備眼眶周圍解剖與相應技法訓練的持照針灸師執行。既有『不宜直刺過深』『禁灸』及三稜針放血均保留，但本輪未找到直接來源支持。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn4.sources",
+      "op": "source_update",
+      "record_id": "ex.hn4",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events) (https://pubmed.ncbi.nlm.nih.gov/37068839/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn5.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.hn5",
+      "field": "cautionsEn",
+      "value": [
+        "The curriculum explicitly directs the practitioner to avoid the temporal vein and insert gently.",
+        "eLotus and AD list prick-to-bleed, and AD specifies a few drops for acute conjunctivitis or headache. The three content sources give no hemostasis protocol, so the legacy 'attend to hemostasis' warning is retained without invented steps.",
+        "AD's 0.5-1.5/1-2-cun through-needling toward GB8 and 3-cun through-needling toward ST6 differ substantially from the shared 0.3-0.5-cun baseline. They are limited to licensed acupuncturists formally trained in temporal anatomy and those techniques.",
+        "AD's martial-arts fatal-point note is a danger signal, not usable depth guidance.",
+        "The sources reviewed give no point-specific pregnancy, pediatric, or anticoagulation rules; none are guessed.",
+        "CNT Anatomical Safety (Peuker 2003, PMID 12924840): Superficial temporal artery, temporal branch of facial nerve, and thin pterion (overlying middle meningeal artery!) lie beneath Taiyang -> avoid deep perpendicular thrusting and palpate temporal pulse (never confuse giant cell arteritis temporal tenderness for routine headache!)."
+      ],
+      "expect": [
+        "The curriculum explicitly directs the practitioner to avoid the temporal vein and insert gently.",
+        "eLotus and AD list prick-to-bleed, and AD specifies a few drops for acute conjunctivitis or headache. The three content sources give no hemostasis protocol, so the legacy 'attend to hemostasis' warning is retained without invented steps.",
+        "AD's 0.5-1.5/1-2-cun through-needling toward GB8 and 3-cun through-needling toward ST6 differ substantially from the shared 0.3-0.5-cun baseline. They are limited to licensed acupuncturists formally trained in temporal anatomy and those techniques.",
+        "AD's martial-arts fatal-point note is a danger signal, not usable depth guidance.",
+        "The sources reviewed give no point-specific pregnancy, pediatric, or anticoagulation rules; none are guessed."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn5.cautions",
+      "op": "deepen",
+      "record_id": "ex.hn5",
+      "field": "cautions",
+      "value": "課件明確要求避開顳部血管並輕柔進針。eLotus 與 AD 均列點刺出血；AD 指急性結膜炎或頭痛時刺出數滴血，但三個內容來源未提供止血流程，因此既有『注意止血』保留為程序警語，不補造步驟。AD 的0.5~1.5／1~2寸向 GB8 透刺及3寸向 ST6 透刺，與共同基線0.3~0.5寸差異很大，僅限熟悉顳部解剖與該技法的持照針灸師依正式訓練選用。AD 的武術致命點註記是危險提示，不是可操作深度資料。來源未列孕婦、兒童或抗凝用藥者的專屬規則，本卡不猜。\n【潔針解剖安全】深鄰顳淺動脈與薄弱翼點（內面為腦膜中動脈），僅限淺刺或向後平刺；高齡太陽穴壓痛併咀嚼痛或視力變化須立即排除巨細胞動脈炎！",
+      "expect": "課件明確要求避開顳部血管並輕柔進針。eLotus 與 AD 均列點刺出血；AD 指急性結膜炎或頭痛時刺出數滴血，但三個內容來源未提供止血流程，因此既有『注意止血』保留為程序警語，不補造步驟。AD 的0.5~1.5／1~2寸向 GB8 透刺及3寸向 ST6 透刺，與共同基線0.3~0.5寸差異很大，僅限熟悉顳部解剖與該技法的持照針灸師依正式訓練選用。AD 的武術致命點註記是危險提示，不是可操作深度資料。來源未列孕婦、兒童或抗凝用藥者的專屬規則，本卡不猜。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn5.sources",
+      "op": "source_update",
+      "record_id": "ex.hn5",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn7.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.hn7",
+      "field": "cautionsEn",
+      "value": [
+        "High-risk orbital point. eLotus prohibits lifting, thrusting, twisting, and rotating. AD requires slow insertion without manipulation and warns that excessive depth may enter the cranial cavity.",
+        "AD explicitly states that this method should be attempted only by practitioners with appropriate clinical experience.",
+        "Immediately after withdrawal, apply firm cotton-ball pressure over the needle site for about one minute to prevent hematoma. The legacy 1-2-minute pressure note is retained as a duration variant, but the unsafe wording 'press the eyeball' is corrected to pressure over the needle site.",
+        "eLotus and AD do not address moxa, so the legacy prohibition remains pending verification.",
+        "The sources provide no point-specific pregnancy, pediatric, anticoagulant, or bleeding-disorder rules; none are guessed.",
+        "CRITICAL ORBITAL SAFETY (Lee SM 2023, PMID 37068839): Intraorbital point directly adjacent to ocular globe, inferior rectus/oblique muscles, and retrobulbar vessels -> SPECIALIST-ONLY; ZERO lifting/thrusting/twirling, NO electroacupuncture/moxa, firm post-withdrawal compression; AVOID in anticoagulation, glaucoma, or high myopia! Urgent 911/ophthalmology for eye pain, proptosis, or vision change."
+      ],
+      "expect": [
+        "High-risk orbital point. eLotus prohibits lifting, thrusting, twisting, and rotating. AD requires slow insertion without manipulation and warns that excessive depth may enter the cranial cavity.",
+        "AD explicitly states that this method should be attempted only by practitioners with appropriate clinical experience.",
+        "Immediately after withdrawal, apply firm cotton-ball pressure over the needle site for about one minute to prevent hematoma. The legacy 1-2-minute pressure note is retained as a duration variant, but the unsafe wording 'press the eyeball' is corrected to pressure over the needle site.",
+        "eLotus and AD do not address moxa, so the legacy prohibition remains pending verification.",
+        "The sources provide no point-specific pregnancy, pediatric, anticoagulant, or bleeding-disorder rules; none are guessed."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn7.cautions",
+      "op": "deepen",
+      "record_id": "ex.hn7",
+      "field": "cautions",
+      "value": "高風險眼眶穴。eLotus 明列禁提插、捻轉；AD 要求慢進針、不得提插捻轉，並警告過深可能進入顱腔。AD 明確表示本法只應由具適當臨床經驗者嘗試。出針後應立即用棉球牢固按壓針孔約1分鐘以防血腫；舊卡『按壓1~2分鐘防出血』保留為時長差異，但『壓迫眼球』已校正為按壓針孔。eLotus 與 AD 未談艾灸，故既有禁灸僅作待核實警語。來源未提供孕婦、兒童、抗凝用藥或出血性疾病的專屬規則，不猜。\n【高度眼眶危區安全】屬眶內高階專科穴，緊貼眼球與球後血管——嚴禁提插捻轉、電針與艾灸，出針須無菌棉球按壓 1–2 分鐘；抗凝用藥、青光眼、高度近視絕對避用！見眼痛突出或視力變化立即 911 眼科急診。",
+      "expect": "高風險眼眶穴。eLotus 明列禁提插、捻轉；AD 要求慢進針、不得提插捻轉，並警告過深可能進入顱腔。AD 明確表示本法只應由具適當臨床經驗者嘗試。出針後應立即用棉球牢固按壓針孔約1分鐘以防血腫；舊卡『按壓1~2分鐘防出血』保留為時長差異，但『壓迫眼球』已校正為按壓針孔。eLotus 與 AD 未談艾灸，故既有禁灸僅作待核實警語。來源未提供孕婦、兒童、抗凝用藥或出血性疾病的專屬規則，不猜。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn7.sources",
+      "op": "source_update",
+      "record_id": "ex.hn7",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events) (https://pubmed.ncbi.nlm.nih.gov/37068839/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "37068839",
+          "locator": "Lee SM, et al. Korean J Ophthalmol. 2023 Jun;37(3):255-265 (periocular acupuncture adverse events)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068839/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn14.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.hn14",
+      "field": "cautionsEn",
+      "value": [
+        "eLotus gives 0.5-0.8 cun perpendicular, AD gives 1-1.5 cun straight, and the legacy card gives 0.5-1 cun; AD's maximum must not be treated as cross-source consensus.",
+        "AD describes ipsilateral head distention/electric sensation but provides no neural target or stopping rule; do not pursue an electric sensation.",
+        "The four sources provide no layer-by-layer posterior-auricular/upper-neck neurovascular anatomy or skull-base safety boundary. Legacy warnings to avoid excessive depth/skull-base or deep-throat direction and to use caution with infection, masses, or postsurgical scarring remain procedural notes, not quoted source rules.",
+        "No point-specific pregnancy, pediatric, or other high-risk-population rule is supplied.",
+        "CNT Anatomical Safety (Peuker 2003, PMID 12924840): Posterior auricular vessels, accessory nerve, and deep vertebral/internal jugular structures lie inferior to the mastoid process -> conservative depth avoiding deep anterior-medial thrusting toward the carotid sheath."
+      ],
+      "expect": [
+        "eLotus gives 0.5-0.8 cun perpendicular, AD gives 1-1.5 cun straight, and the legacy card gives 0.5-1 cun; AD's maximum must not be treated as cross-source consensus.",
+        "AD describes ipsilateral head distention/electric sensation but provides no neural target or stopping rule; do not pursue an electric sensation.",
+        "The four sources provide no layer-by-layer posterior-auricular/upper-neck neurovascular anatomy or skull-base safety boundary. Legacy warnings to avoid excessive depth/skull-base or deep-throat direction and to use caution with infection, masses, or postsurgical scarring remain procedural notes, not quoted source rules.",
+        "No point-specific pregnancy, pediatric, or other high-risk-population rule is supplied."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn14.cautions",
+      "op": "deepen",
+      "record_id": "ex.hn14",
+      "field": "cautions",
+      "value": "eLotus 直刺0.5~0.8寸，AD 直刺1~1.5寸，既有卡片0.5~1寸；不可把 AD 最大深度當成跨來源通則。AD 記同側頭部脹感／電感，但沒有神經定位或停止規則，不能把電感當成追求目標。四來源未提供耳後上頸逐層神經血管與顱底安全界線。既有『避免過深或朝顱底／咽喉深部、局部感染／腫塊／術後瘢痕慎用』保留為解剖程序提示，不冒充來源原文。四來源未提供孕婦、兒童或其他高風險族群規則。\n【潔針解剖安全】乳突後下方鄰近耳後血管、副神經及深層椎動脈／內頸靜脈，須保守控深並避開向前內側深刺頸動脈鞘。",
+      "expect": "eLotus 直刺0.5~0.8寸，AD 直刺1~1.5寸，既有卡片0.5~1寸；不可把 AD 最大深度當成跨來源通則。AD 記同側頭部脹感／電感，但沒有神經定位或停止規則，不能把電感當成追求目標。四來源未提供耳後上頸逐層神經血管與顱底安全界線。既有『避免過深或朝顱底／咽喉深部、局部感染／腫塊／術後瘢痕慎用』保留為解剖程序提示，不冒充來源原文。四來源未提供孕婦、兒童或其他高風險族群規則。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn14.sources",
+      "op": "source_update",
+      "record_id": "ex.hn14",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn15.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.hn15",
+      "field": "cautionsEn",
+      "value": [
+        "eLotus lists perpendicular/oblique 0.5-1 cun; AD lists 0.3-0.5, 0.5-0.8, and 0.5-1 cun, but neither provides layer-by-layer paraspinal anatomy or a spinal-canal safety boundary. Do not combine a maximum depth with an arbitrary direction.",
+        "Legacy warnings to avoid deep insertion, strong stimulation, or spinal-canal direction and to use caution with cervical instability, masses, infection, or severe bony pathology are retained as anatomical/procedural notes, not quoted source rules.",
+        "AD's 100-cone scrofula combination lacks cone size, session schedule, skin protection, and burn management; it must not be treated as a general moxa dose.",
+        "No point-specific pregnancy, pediatric, or other high-risk-population rule is supplied.",
+        "CNT Anatomical Safety (Peuker 2003, PMID 12924840): Located 2 cun above GV14 and 1 cun lateral on the mid-cervical paraspinal zone -> avoid deep anterior/medial insertion toward the cervical spinal canal, vertebral artery, or nerve roots (especially in cervical stenosis or anticoagulation)."
+      ],
+      "expect": [
+        "eLotus lists perpendicular/oblique 0.5-1 cun; AD lists 0.3-0.5, 0.5-0.8, and 0.5-1 cun, but neither provides layer-by-layer paraspinal anatomy or a spinal-canal safety boundary. Do not combine a maximum depth with an arbitrary direction.",
+        "Legacy warnings to avoid deep insertion, strong stimulation, or spinal-canal direction and to use caution with cervical instability, masses, infection, or severe bony pathology are retained as anatomical/procedural notes, not quoted source rules.",
+        "AD's 100-cone scrofula combination lacks cone size, session schedule, skin protection, and burn management; it must not be treated as a general moxa dose.",
+        "No point-specific pregnancy, pediatric, or other high-risk-population rule is supplied."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn15.cautions",
+      "op": "deepen",
+      "record_id": "ex.hn15",
+      "field": "cautions",
+      "value": "eLotus 列直／斜刺0.5~1寸；AD 列0.3~0.5、0.5~0.8及0.5~1寸，均未提供逐層頸椎旁解剖或椎管安全界線。不可把最大深度與任意方向拼接。既有『避免深刺、強刺激或朝椎管方向；頸椎不穩、局部腫塊、感染或嚴重骨質問題慎用』保留為解剖程序提示，不冒充來源原文。AD 的100壯瘰癧配法缺少艾炷大小、分次、皮膚保護與灼傷管理，不能當作一般灸量。四來源未提供孕婦、兒童或其他高風險族群規則。\n【潔針解剖安全】位於大椎上 2 寸旁開 1 寸中頸段椎旁，避免向前內深刺危及頸髓、椎動脈或神經根（頸椎狹窄與抗凝用藥者尤須保守）。",
+      "expect": "eLotus 列直／斜刺0.5~1寸；AD 列0.3~0.5、0.5~0.8及0.5~1寸，均未提供逐層頸椎旁解剖或椎管安全界線。不可把最大深度與任意方向拼接。既有『避免深刺、強刺激或朝椎管方向；頸椎不穩、局部腫塊、感染或嚴重骨質問題慎用』保留為解剖程序提示，不冒充來源原文。AD 的100壯瘰癧配法缺少艾炷大小、分次、皮膚保護與灼傷管理，不能當作一般灸量。四來源未提供孕婦、兒童或其他高風險族群規則。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.hn15.sources",
+      "op": "source_update",
+      "record_id": "ex.hn15",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy) (https://pubmed.ncbi.nlm.nih.gov/12924840/)",
+        "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma) (https://pubmed.ncbi.nlm.nih.gov/28377250/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "12924840",
+          "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.b1.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.b1",
+      "field": "cautionsEn",
+      "value": [
+        "Direction and depth are inseparable: the shared value is perpendicular 0.5-0.8 cun. AD's 0.5-1-cun value appears only with a toward-the-spine or slightly spine-directed route. The 1-cun upper limit must not be reinterpreted as deep lateral, thorax-directed, or unrestricted insertion.",
+        "Pneumothorax evidence cannot cancel itself out: the CCAOM Clean Needle Technique manual reports infrequent pneumothorax events at Dingchuan in Chinese literature. A 2006 cadaveric study of points around the pleural cupula states that exceeding the limit despite standard location/direction can injure pleura, but its abstract gives no Dingchuan-specific safe depth. Neither finding supports declaring the point risk-free or inventing a universal depth.",
+        "Anatomy gap: the exact pages provide no layered tissues, pleural-cupula/spinal-canal distances, body-habitus adjustments, bony-contact guidance, needle-length rule, or stopping criteria.",
+        "Post-needling warning signs (CCAOM): immediate or delayed dyspnea/tachypnea, chest pain, dry cough, cyanosis, or sweating may indicate pneumothorax; the manual calls for emergency transport when organ puncture is suspected.",
+        "Higher-risk factors (CCAOM): lung disease, smoking history, very tall/thin physique, atrophy, or muscle loss can shorten the surface-to-lung distance and require pre-procedure assessment.",
+        "Moxa/special-population gap: both pages only say moxa is applicable. The four layers provide no point-specific pregnancy, pediatric, or other special-population protocol; source silence is not permission.",
+        "CRITICAL PNEUMOTHORAX & SPINAL SAFETY (Peuker 2003, PMID 14620301; Ding 2013, PMID 23317392): Located 0.5 cun lateral to GV14 (C7–T1) -> deep lateral/perpendicular insertion threatens the upper lung apex/pleura while deep medial insertion approaches the cervical-thoracic spinal canal! Conservative individualized depth or slight medial-inferior angle superficial to lamina only."
+      ],
+      "expect": [
+        "Direction and depth are inseparable: the shared value is perpendicular 0.5-0.8 cun. AD's 0.5-1-cun value appears only with a toward-the-spine or slightly spine-directed route. The 1-cun upper limit must not be reinterpreted as deep lateral, thorax-directed, or unrestricted insertion.",
+        "Pneumothorax evidence cannot cancel itself out: the CCAOM Clean Needle Technique manual reports infrequent pneumothorax events at Dingchuan in Chinese literature. A 2006 cadaveric study of points around the pleural cupula states that exceeding the limit despite standard location/direction can injure pleura, but its abstract gives no Dingchuan-specific safe depth. Neither finding supports declaring the point risk-free or inventing a universal depth.",
+        "Anatomy gap: the exact pages provide no layered tissues, pleural-cupula/spinal-canal distances, body-habitus adjustments, bony-contact guidance, needle-length rule, or stopping criteria.",
+        "Post-needling warning signs (CCAOM): immediate or delayed dyspnea/tachypnea, chest pain, dry cough, cyanosis, or sweating may indicate pneumothorax; the manual calls for emergency transport when organ puncture is suspected.",
+        "Higher-risk factors (CCAOM): lung disease, smoking history, very tall/thin physique, atrophy, or muscle loss can shorten the surface-to-lung distance and require pre-procedure assessment.",
+        "Moxa/special-population gap: both pages only say moxa is applicable. The four layers provide no point-specific pregnancy, pediatric, or other special-population protocol; source silence is not permission."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.b1.cautions",
+      "op": "deepen",
+      "record_id": "ex.b1",
+      "field": "cautions",
+      "value": "【方向與深度綁定】共同值為直刺0.5～0.8寸；AD 的0.5～1寸只隨朝脊柱／略向脊柱方向出現。不可將1寸上限改讀為向外側、朝胸廓或任意方向深刺。【氣胸證據不能相消】CCAOM 潔針手冊記錄中文文獻中定喘曾少見發生氣胸；2006屍體研究則指出胸膜頂周圍穴即使按標準定位方向操作，超過界限仍可破壞胸膜，但摘要未給定喘專屬安全深度。不得據其中任何一項宣稱本穴沒有氣胸風險或製造通用深度。【解剖缺口】精確頁未列逐層組織、胸膜頂／椎管距離、不同體型、骨性接觸、針具長度或停止規則。【術後警訊；CCAOM】針後立即或延遲出現呼吸困難／呼吸急促、胸痛、乾咳、發紺或出汗，屬氣胸警訊；手冊要求懷疑臟器穿刺時啟動急救轉送。【高風險因素；CCAOM】肺病、吸菸史、很高瘦、萎縮或肌量流失會縮短表面至肺的距離，必須在操作前評估。【艾灸／特殊族群缺口】兩頁僅稱可灸；四源沒有本穴孕期、兒童或其他特殊族群的點特異操作條文，來源沉默不等於安全許可。\n【氣胸與脊髓雙重紅旗】位於大椎旁開 0.5 寸（C7–T1），向外深刺危及肺尖胸膜，向內深刺逼近椎管！僅限依體型保守淺刺於椎板淺層，消瘦與肺氣腫病人高度慎用。",
+      "expect": "【方向與深度綁定】共同值為直刺0.5～0.8寸；AD 的0.5～1寸只隨朝脊柱／略向脊柱方向出現。不可將1寸上限改讀為向外側、朝胸廓或任意方向深刺。【氣胸證據不能相消】CCAOM 潔針手冊記錄中文文獻中定喘曾少見發生氣胸；2006屍體研究則指出胸膜頂周圍穴即使按標準定位方向操作，超過界限仍可破壞胸膜，但摘要未給定喘專屬安全深度。不得據其中任何一項宣稱本穴沒有氣胸風險或製造通用深度。【解剖缺口】精確頁未列逐層組織、胸膜頂／椎管距離、不同體型、骨性接觸、針具長度或停止規則。【術後警訊；CCAOM】針後立即或延遲出現呼吸困難／呼吸急促、胸痛、乾咳、發紺或出汗，屬氣胸警訊；手冊要求懷疑臟器穿刺時啟動急救轉送。【高風險因素；CCAOM】肺病、吸菸史、很高瘦、萎縮或肌量流失會縮短表面至肺的距離，必須在操作前評估。【艾灸／特殊族群缺口】兩頁僅稱可灸；四源沒有本穴孕期、兒童或其他特殊族群的點特異操作條文，來源沉默不等於安全許可。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.b1.sources",
+      "op": "source_update",
+      "record_id": "ex.b1",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma) (https://pubmed.ncbi.nlm.nih.gov/28377250/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.b2.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.b2",
+      "field": "cautionsEn",
+      "value": [
+        "Regional technique must remain separate: the curriculum/eLotus give thoracic 0.5-1.0 cun; eLotus gives lumbar 1.0-1.5 cun, while the curriculum separately lists 1-2 cun. A lumbar upper limit must never be transferred to the thoracic region.",
+        "Pleural risk: a 2024 case report documents life-threatening hemopneumothorax after thoracic Huatuo-Jiaji acupuncture. Neither proximity to the spine nor a single cun value proves safety.",
+        "Individual variation: a thoracic CT study found that skin-to-lung distance changes with anatomical level, BMI, age, and positioning, with a shortest measured distance of 0.9 cm. That value is not an EX-B2 prescription depth; it is regional evidence against a fixed universal safe depth.",
+        "AD advanced techniques: deeper nerve-root or interspinous-ligament approaches lack imaging guidance, level-specific anatomical boundaries, bony-contact rules, body-habitus adjustment, needle-length selection, and stopping criteria, so they are not included as generally executable instructions.",
+        "Post-needling warning signs: chest pain, dyspnea, dry cough, tachycardia, cyanosis, dizziness, or delayed symptoms after thoracic needling require urgent evaluation for pleural/lung injury; mild early symptoms do not exclude it.",
+        "Source gap: the four layers provide no point-specific protocol for pregnancy, children, anticoagulation/bleeding risk, prior spinal surgery, infection, severe osteoporosis, or other high-risk groups. Source silence is not permission.",
+        "SEGMENTAL ANATOMICAL SAFETY (Peuker 2003, PMID 14620301; Domenicucci 2017, PMID 28377250): Jiaji spans T1–L5 (0.5 cun lateral to spinous processes) — thoracic segments (T1–T11) carry PLEURAL/PNEUMOTHORAX risk if angled laterally and SPINAL CANAL/EPIDURAL HEMATOMA risk if angled deeply medially; lumbar segments (L1–L2) overlie kidneys laterally -> insert strictly slightly medially toward lamina at individualized depth and avoid deep needling in anticoagulated patients!"
+      ],
+      "expect": [
+        "Regional technique must remain separate: the curriculum/eLotus give thoracic 0.5-1.0 cun; eLotus gives lumbar 1.0-1.5 cun, while the curriculum separately lists 1-2 cun. A lumbar upper limit must never be transferred to the thoracic region.",
+        "Pleural risk: a 2024 case report documents life-threatening hemopneumothorax after thoracic Huatuo-Jiaji acupuncture. Neither proximity to the spine nor a single cun value proves safety.",
+        "Individual variation: a thoracic CT study found that skin-to-lung distance changes with anatomical level, BMI, age, and positioning, with a shortest measured distance of 0.9 cm. That value is not an EX-B2 prescription depth; it is regional evidence against a fixed universal safe depth.",
+        "AD advanced techniques: deeper nerve-root or interspinous-ligament approaches lack imaging guidance, level-specific anatomical boundaries, bony-contact rules, body-habitus adjustment, needle-length selection, and stopping criteria, so they are not included as generally executable instructions.",
+        "Post-needling warning signs: chest pain, dyspnea, dry cough, tachycardia, cyanosis, dizziness, or delayed symptoms after thoracic needling require urgent evaluation for pleural/lung injury; mild early symptoms do not exclude it.",
+        "Source gap: the four layers provide no point-specific protocol for pregnancy, children, anticoagulation/bleeding risk, prior spinal surgery, infection, severe osteoporosis, or other high-risk groups. Source silence is not permission."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.b2.cautions",
+      "op": "deepen",
+      "record_id": "ex.b2",
+      "field": "cautions",
+      "value": "【分區刺法】胸段與腰段必須分開：課件／eLotus 胸段0.5～1.0寸；eLotus 腰段1.0～1.5寸，課件另列1～2寸。不可把腰段上限套到胸段。【胸膜風險】2024年病例報告記錄胸段華佗夾脊針刺後危及生命的血氣胸；不可只以『靠近脊柱』或單一寸數宣稱安全。【個體差異】胸部CT研究顯示皮膚至肺距離隨解剖水平、BMI、年齡與體位改變，且最短測值僅0.9 cm；該數字不是 EX-B2 的處方深度，而是反對固定通用安全深度的區域證據。【AD進階技法】AD 所列達神經根或棘間韌帶的較深刺法缺少影像定位、各節段解剖邊界、骨性接觸、體型調整、針長與停止規則，不納入一般可執行方案。【術後警訊】胸段針刺後若出現胸痛、呼吸困難、乾咳、心搏加速、發紺、頭暈或症狀延遲出現，須立即按疑似胸膜／肺損傷轉送評估；不能因初期症狀輕微而排除。【來源缺口】四源未提供本穴孕期、兒童、抗凝／出血風險、脊柱術後、感染、嚴重骨質疏鬆或其他高風險族群的點特異方案；來源沉默不等於安全許可。\n【分節段解剖安全】華佗夾脊橫跨胸腰椎（棘突旁開 0.5 寸）：胸段向外深刺具氣胸風險、向內過深具硬膜外血腫與脊髓傷風險；腰段 L1–L2 外側鄰近腎臟——須嚴格依體型控深於椎板淺層，抗凝用藥者避免深刺！",
+      "expect": "【分區刺法】胸段與腰段必須分開：課件／eLotus 胸段0.5～1.0寸；eLotus 腰段1.0～1.5寸，課件另列1～2寸。不可把腰段上限套到胸段。【胸膜風險】2024年病例報告記錄胸段華佗夾脊針刺後危及生命的血氣胸；不可只以『靠近脊柱』或單一寸數宣稱安全。【個體差異】胸部CT研究顯示皮膚至肺距離隨解剖水平、BMI、年齡與體位改變，且最短測值僅0.9 cm；該數字不是 EX-B2 的處方深度，而是反對固定通用安全深度的區域證據。【AD進階技法】AD 所列達神經根或棘間韌帶的較深刺法缺少影像定位、各節段解剖邊界、骨性接觸、體型調整、針長與停止規則，不納入一般可執行方案。【術後警訊】胸段針刺後若出現胸痛、呼吸困難、乾咳、心搏加速、發紺、頭暈或症狀延遲出現，須立即按疑似胸膜／肺損傷轉送評估；不能因初期症狀輕微而排除。【來源缺口】四源未提供本穴孕期、兒童、抗凝／出血風險、脊柱術後、感染、嚴重骨質疏鬆或其他高風險族群的點特異方案；來源沉默不等於安全許可。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.b2.sources",
+      "op": "source_update",
+      "record_id": "ex.b2",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma) (https://pubmed.ncbi.nlm.nih.gov/28377250/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "23317392",
+          "locator": "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23317392/"
+        },
+        {
+          "type": "pubmed",
+          "id": "28377250",
+          "locator": "Domenicucci M, et al. World Neurosurg. 2017 Jun;102:695.e11-695.e14 (spinal epidural hematoma)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.ca1.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.ca1",
+      "field": "cautionsEn",
+      "value": [
+        "The curriculum explicitly states 'No Needling in Pregnancy,' so this card retains pregnancy as a needling contraindication. AD's action 'Calms the fetus' and blank contraindication field do not constitute permission for needling or moxa during pregnancy.",
+        "Technique ranges remain source-separated: curriculum perpendicular 0.5-1.2 cun or subcutaneous/oblique 1.5-2.5 cun toward the pubic symphysis; eLotus perpendicular 0.8-1.2 cun; AD perpendicular 0.5-1.2 or 0.8-1.2 cun.",
+        "AD's prolapse technique—muscle-layer insertion toward CV2, rotation, superior-lateral lift, and taping for 20-30 minutes—lacks force, tissue endpoint, fixation material, stopping/bleeding/pain rules, and high-risk population criteria; it is not a complete procedure.",
+        "The four sources provide no peritoneal, bladder/pelvic-organ, bladder-filling, postoperative/hernia, infection, anticoagulation/bleeding-risk, or body-build protocol. Curriculum/AD say moxa is applicable but give no dose or pregnancy safety.",
+        "CNT PELVIC & PREGNANCY SAFETY (Peuker 2003, PMID 14620301; Carr 2015, PMID 26362792): Located 3 cun lateral to CV3 over the lower abdominal wall, urinary bladder (when full), inferior epigastric/iliac vessels, and gravid uterus -> mandatory bladder voiding before needling and strictly contraindicated during pregnancy (traditional/CNT lower abdominal standard)."
+      ],
+      "expect": [
+        "The curriculum explicitly states 'No Needling in Pregnancy,' so this card retains pregnancy as a needling contraindication. AD's action 'Calms the fetus' and blank contraindication field do not constitute permission for needling or moxa during pregnancy.",
+        "Technique ranges remain source-separated: curriculum perpendicular 0.5-1.2 cun or subcutaneous/oblique 1.5-2.5 cun toward the pubic symphysis; eLotus perpendicular 0.8-1.2 cun; AD perpendicular 0.5-1.2 or 0.8-1.2 cun.",
+        "AD's prolapse technique—muscle-layer insertion toward CV2, rotation, superior-lateral lift, and taping for 20-30 minutes—lacks force, tissue endpoint, fixation material, stopping/bleeding/pain rules, and high-risk population criteria; it is not a complete procedure.",
+        "The four sources provide no peritoneal, bladder/pelvic-organ, bladder-filling, postoperative/hernia, infection, anticoagulation/bleeding-risk, or body-build protocol. Curriculum/AD say moxa is applicable but give no dose or pregnancy safety."
+      ],
+      "reason": "Append Peuker/CCAHM anatomical danger and CNT safety guidance while preserving all existing curriculum notes.",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.ca1.cautions",
+      "op": "deepen",
+      "record_id": "ex.ca1",
+      "field": "cautions",
+      "value": "【孕期】課件明列『No Needling in Pregnancy』，因此本卡維持孕期禁針。AD 雖列『Calms the fetus』但禁忌欄空白，不能解讀為孕期施針或灸法許可。【多技法差異】課件直刺0.5~1.2寸與向恥骨聯合皮下／斜刺1.5~2.5寸；eLotus直刺0.8~1.2寸；AD直刺0.5~1.2或0.8~1.2寸，逐源保存，不做假共識。【特殊提拉法】AD 的子宮脫垂肌層提拉、捻轉、向上外固定20~30分鐘缺乏力道、組織終點、固定材料、停止／出血／疼痛規則與高風險族群規範；不得視為完整操作流程。【腹部解剖缺口】四來源未提供腹膜、膀胱／盆腔臟器界線、膀胱充盈、術後／疝氣、感染、抗凝／出血風險或體型差異。【灸法】課件／AD僅說可灸，無劑量與孕期安全；不補造。\n【骨盆與孕期安全】位於中極旁開 3 寸，進針前必先排空膀胱並避開深刺髂血管；懷孕期依傳統與潔針下腹規範嚴禁針刺。",
+      "expect": "【孕期】課件明列『No Needling in Pregnancy』，因此本卡維持孕期禁針。AD 雖列『Calms the fetus』但禁忌欄空白，不能解讀為孕期施針或灸法許可。【多技法差異】課件直刺0.5~1.2寸與向恥骨聯合皮下／斜刺1.5~2.5寸；eLotus直刺0.8~1.2寸；AD直刺0.5~1.2或0.8~1.2寸，逐源保存，不做假共識。【特殊提拉法】AD 的子宮脫垂肌層提拉、捻轉、向上外固定20~30分鐘缺乏力道、組織終點、固定材料、停止／出血／疼痛規則與高風險族群規範；不得視為完整操作流程。【腹部解剖缺口】四來源未提供腹膜、膀胱／盆腔臟器界線、膀胱充盈、術後／疝氣、感染、抗凝／出血風險或體型差異。【灸法】課件／AD僅說可灸，無劑量與孕期安全；不補造。",
+      "reason": "補強經外奇穴解剖危險結構與潔針安全指引，保留原有課件紀錄。",
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch3.ex.ca1.sources",
+      "op": "source_update",
+      "record_id": "ex.ca1",
+      "field": "sources",
+      "value": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ],
+      "sources": [
+        {
+          "type": "who",
+          "id": "WHO-WPRO-2008",
+          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "url": "https://iris.who.int/handle/10665/353407"
+        },
+        {
+          "type": "guideline",
+          "id": "CCAHM-CNT-7E",
+          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
+          "url": "https://www.ccahm.org/"
+        },
+        {
+          "type": "pubmed",
+          "id": "14620301",
+          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-21",
+  "lifted_by": "claude",
+  "lifted_at": "2026-12-23",
+  "lift_note": "從 Antigravity 分支轉成可審的版本;內容未核准。對齊 12/23 上線的灸法說明"
+}
