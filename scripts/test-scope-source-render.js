@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/* 病症卡的「針灸範圍」一定要說清楚來源,兩種語言模式都要。
+ * 起因(2026-12-24):436 張有針灸範圍的卡,221 張沒有來源也沒說沒有;151 張印著 NIDDK、CDC 這類機構名,
+ * 打開原文卻一個字都沒提針灸 —— 讀的人會以為是機構替針灸背書。Ting 核准:標「疾病資料,原文未提針灸」,
+ * 資料裡有記的印出來,什麼都沒記的印「未載明」。
+ *
+ * 跑的是整支 js/knowledge.js + 正式 bundle,期望值取自來源檔 condition_canon_shortlist.json。
+ *   S1 張數大於 0(抓到 0 = 測試失明)          S2 每張有針灸範圍的卡剛好一行來源,不空、不是 undefined
+ *   S3 來源檔有寫的,整句都在畫面上             S4 來源檔沒寫的印「未載明」;有寫的不准印「未載明」
+ *   S5 標了「未提針灸」的卡,中英兩邊要一起標    S6 梅尼爾氏症卡要印出 NIDCD「沒有證據顯示有效」那句
+ * 負控:拿掉「未載明」、整行不印、不分語言,每一種都要被抓到。
+ *
+ * 用法:node scripts/test-scope-source-render.js */
+"use strict";
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const ROOT = path.resolve(__dirname, "..");
+const READER = require("../js/reader-text.js");
+const K = require("./lib/load-knowledge.js").loadKnowledge();
+if (!K) { console.error("FAIL 知識分片載入失敗 —— 先跑 node scripts/build-data.js"); process.exit(1); }
+const SRC = fs.readFileSync(path.join(ROOT, "js/knowledge.js"), "utf8").replace(/\r\n/g, "\n");
+const records = JSON.parse(fs.readFileSync(path.join(ROOT, "data/pathology/condition_canon_shortlist.json"), "utf8")).records
+  .filter((r) => r.acupuncture_scope_zh && typeof r.acupuncture_scope_zh === "object");
+const MODES = { bilingual: { key: "acupuncture_scope_zh", head: "來源:", none: "未載明" }, english: { key: "acupuncture_scope_en", head: "Source:", none: "not recorded" } };
+
+function stub() {
+  return {
+    innerHTML: "", textContent: "", value: "", placeholder: "", style: {}, dataset: {}, options: [], children: [],
+    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    addEventListener() {}, removeEventListener() {}, setAttribute() {}, getAttribute() { return null; }, appendChild() {}, append() {}, insertAdjacentHTML() {},
+    querySelector() { return null; }, querySelectorAll() { return []; }, closest() { return null; }, remove() {},
+  };
+}
+function cardsIn(source, mode) {
+  const hosts = {}, body = stub();
+  Object.assign(body.dataset, { activeWs: "condition", contentMode: mode });
+  const document = { body, addEventListener() {}, dispatchEvent() {}, createElement: stub, getElementById: (id) => (hosts[id] ||= stub()), querySelector: () => null, querySelectorAll: () => [] };
+  const localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  const window = { addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, location: { hash: "#ws/condition" }, localStorage,
+    AcuTingDrugTargets: require("../js/drug-target-query.js"), AcuTingReaderText: READER };
+  vm.runInContext(source, vm.createContext({ document, window, localStorage, console, setTimeout, clearTimeout, contentMode: mode, ACUTING_KNOWLEDGE: K }), { filename: "js/knowledge.js" });
+  const cards = new Map();
+  for (const m of hosts.conditionGrid.innerHTML.matchAll(/<article [^>]*data-record-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) cards.set(m[1], m[2]);
+  return cards;
+}
+const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const squash = (s) => String(s).replace(/\s+/g, " ").trim();
+const filled = (v) => typeof v === "string" && !!v.trim();
+
+function audit(source) {
+  const bad = { S2: [], S3: [], S4: [] }, seen = { sourced: 0, none: 0 };
+  for (const [mode, M] of Object.entries(MODES)) {
+    const cards = cardsIn(source, mode);
+    for (const r of records) {
+      const lines = [...(cards.get(r.id) || "").matchAll(/<small class="k-scope-source">([\s\S]*?)<\/small>/g)].map((m) => text(m[1]));
+      const line = lines[0] || "", at = `${r.id}/${mode}`, want = (r[M.key] || {}).source;
+      if (lines.length !== 1 || !line.startsWith(M.head) || !line.slice(M.head.length).trim() || /undefined|null|\[object/.test(line)) { bad.S2.push(at); continue; }
+      const said = line.slice(M.head.length).trim();
+      if (filled(want)) { seen.sourced++; if (said !== squash(READER.plain(READER.source(want, { english: mode === "english" })))) bad.S3.push(at); if (said === M.none) bad.S4.push(at); }
+      else { seen.none++; if (said !== M.none) bad.S4.push(at); }
+    }
+  }
+  return { bad, seen };
+}
+
+let fail = 0;
+const ok = (cond, msg) => { console.log(`${cond ? "  ok  " : "  FAIL"} ${msg}`); if (!cond) fail++; };
+const few = (list) => (list.length ? `:${list.slice(0, 5).join("、")}` : "");
+const { bad, seen } = audit(SRC), unsourced = records.filter((r) => !filled(r.acupuncture_scope_zh.source));
+ok(records.length > 0 && seen.sourced > 0, `S1 有針灸範圍的 ${records.length} 張,有來源 ${seen.sourced / 2}、未載明 ${seen.none / 2}`);
+ok(!bad.S2.length, `S2 每張剛好一行來源,不合的 ${bad.S2.length}${few(bad.S2)}`);
+ok(!bad.S3.length, `S3 來源檔寫的整句都在畫面上,不合的 ${bad.S3.length}${few(bad.S3)}`);
+ok(!bad.S4.length, `S4 「未載明」只出現在沒有來源的卡,不合的 ${bad.S4.length}${few(bad.S4)}`);
+const zhSaid = (r) => /未提針灸/.test(r.acupuncture_scope_zh.source || ""), enSaid = (r) => /(?:does not|do not|no) mention (?:of )?acupuncture/.test((r.acupuncture_scope_en || {}).source || "");
+const oneSided = records.filter((r) => zhSaid(r) !== enSaid(r));
+ok(records.some(zhSaid) && !oneSided.length, `S5 標「未提針灸」的 ${records.filter(zhSaid).length} 張中英一致,不一致 ${oneSided.length}${few(oneSided.map((r) => r.id))}`);
+const NIDCD = { bilingual: "NIDCD 指出：目前沒有證據顯示針灸或穴位按壓對梅尼爾氏症有效", english: "NIDCD states there is no evidence that acupuncture or acupressure is effective" };
+ok(Object.keys(MODES).every((m) => text(cardsIn(SRC, m).get("cond.menieres") || "").includes(NIDCD[m])), "S6 梅尼爾氏症卡兩種語言都印出 NIDCD 的結論");
+
+const cut = (from, to) => { const out = SRC.replace(from, to); if (out === SRC) throw new Error(`負控沒有改到程式,測試無效:${from}`); return out; };
+const N1 = audit(cut('modeText("未載明", "not recorded")', '""')).bad.S2.length;
+ok(unsourced.length === 0 || N1 === unsourced.length * 2, `負控:拿掉「未載明」,${unsourced.length} 張 × 2 全部抓到(抓到 ${N1})`);
+const N2 = audit(cut(/<small class="k-scope-source">[^\n]*<\/small>/, "")).bad.S2.length;
+ok(N2 === records.length * 2, `負控:整行不印,${records.length} 張 × 2 全部抓到(抓到 ${N2})`);
+const N3 = audit(cut('contentMode === "english" ? c.acupuncture_scope_en : c.acupuncture_scope_zh', "c.acupuncture_scope_zh")).bad.S3.length;
+ok(N3 > 0, `負控:英文模式印成中文來源,抓到 ${N3}`);
+
+console.log(fail ? `FAIL test-scope-source-render: ${fail}` : "PASS test-scope-source-render"); process.exit(fail ? 1 : 0);
