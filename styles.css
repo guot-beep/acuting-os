@@ -586,7 +586,7 @@ h1 {
 .verdict-dot-muted { background: #9a9a9a !important; }
 .verdict-dot-none { background: #d8d8d8 !important; }
 .case-timeline-node .ctl-label { color: var(--ink); font-weight: 700; font-size: 0.82rem; }
-.case-timeline-node .ctl-date { color: #7a6f56; font-size: 0.72rem; }
+.case-timeline-node .ctl-date { color: #665b43; font-size: 0.72rem; }
 .case-timeline-node .ctl-snip { color: #40484a; font-size: 0.72rem; line-height: 1.25; }
 .soap-note-flash {
   animation: soapFlash 1.2s ease;
@@ -922,6 +922,7 @@ h1 {
 
 .clinical-mini-grid span {
   color: var(--ink);
+  white-space: pre-line;   /* 用穴原文的 Set 1 / Set 2 分行要留著 */
   font-size: 0.86rem;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -1424,12 +1425,15 @@ footer {
   min-width: 0;
 }
 
+/* Long point identifiers must fit the narrower grid below a detail card. */
+#acupointDirectory .card { min-width: 0; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+#acupointDirectory .card-head > div { min-width: 0; }
+#acupointDirectory .code-pill { max-width: 55%; white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   #acupointDirectory :is(.acupoint-browser, .cards, .card) {
     grid-template-columns: minmax(0, 1fr);
     overflow-wrap: anywhere;
   }
-  #acupointDirectory .card-head > div { min-width: 0; }
 }
 
 .map-panel,
@@ -5188,7 +5192,7 @@ a { color: var(--accent-dark); }
    不再印出生 enum(2026-08-28)。 */
 .k-status-source_checked { background: #e3efe1; color: #3f6b3a; }
 .k-status-skeleton,
-.k-status-skeleton_unreviewed { background: var(--blue-soft); color: #8a8378; }
+.k-status-skeleton_unreviewed { background: var(--blue-soft); color: #5f584d; }
 .k-status-deprecated { background: #ece9e6; color: #6d6560; text-decoration: line-through; }
 .k-status-fertility { background: #f3e2da; color: var(--warn); }
 .k-missing { color: var(--warn); font-weight: 600; }
@@ -6224,7 +6228,8 @@ body[data-content-mode="english"] .i18n-zh {
   .k-detail-sidebar-box:first-child { display: none; }
   .k-detail-toolbar > span { flex: 1 0 100%; }
   .k-detail-toolbar .reading-chapters { width: 0; }
-  .point-page-toolbar { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+  .point-page-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); gap: 0.5rem; }
+  .point-page-toolbar > span { max-width: 8rem; align-self: center; }
   .point-page-toolbar .reading-chapters { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; }
   .k-detail-columns { grid-template-columns: 1fr; }
   .k-review-banner { padding-inline: 1rem; }
@@ -6567,7 +6572,7 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
 body.nav-open .nav-panel { transform: none; box-shadow: -18px 0 50px rgba(24, 59, 75, 0.18); }
 
 .nav-panel__head {
-  position: sticky; top: 0;
+  position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; justify-content: space-between;
   padding: 1.15rem 1.3rem;
   background: var(--nav-bg);
@@ -7560,7 +7565,7 @@ html { scroll-padding-top: 92px; }
 
 /* Source registry: Ting browses these sites constantly, so the title IS the
    link. Entries with no online home say so instead of looking like dead links. */
-.k-src-title { color: #38bdf8; font-weight: 700; text-decoration: none; }
+.k-src-title { color: #0369a1; font-weight: 700; text-decoration: none; }
 .k-src-title:hover, .k-src-title:focus-visible { text-decoration: underline; }
 
 /* Formula hero source chips. The bottom Sources panel uses white chips with
@@ -9331,6 +9336,15 @@ details.soap-previous-visit { display: block; }
 .clinical-brief { font-size: 1rem; line-height: 1.6; color: var(--ink); min-width: 0; }
 .cb-language-note, .cb-source, .cb-empty { color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .cb-language-note { margin: .5rem 0 1.25rem; }
+/* P09: only companion labels are suppressed. Never hide unpaired record text. */
+body[data-content-mode="english"] .case-meta .cb-zh,
+body[data-content-mode="english"] #caseSecInfo > summary > [lang="zh-Hant"],
+body[data-content-mode="english"] .case-actions [data-case-acupuncture] > span[lang="en"],
+body[data-content-mode="english"] .case-actions #addSoapInline > span[lang="en"],
+body[data-content-mode="english"] .case-reading-tools > summary > span[lang="en"],
+body[data-content-mode="english"] .point-tag:has(.pt-en) .pt-zh,
+body[data-content-mode="english"] .hero-watermark { display: none; }
+.source-language { display: inline; font-size: .83em; font-weight: 600; overflow-wrap: anywhere; }
 .cb-en + .cb-zh { margin-left: .55em; }
 .cb-zh { font-weight: 400; }
 .cb-references { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; margin-top:.55rem; }
@@ -9338,6 +9352,9 @@ details.soap-previous-visit { display: block; }
 @media print { .cb-references { display:none; } }
 .clinical-brief[data-cb-mode="en"] .cb-zh { display: none; }
 .clinical-brief[data-cb-mode="zh"] .cb-en { display: none; }
+.cb-only-en, .clinical-brief[data-cb-mode="en"] .cb-not-en { display: none; }
+.clinical-brief[data-cb-mode="en"] .cb-only-en { display: inline; }
+[data-cb-medicines] ul { margin: 0; padding-inline-start: 1.1rem; }
 .clinical-brief[data-cb-mode="zh"] .cb-zh { margin-left: 0; }
 .cb-section { padding: 1.35rem 0; border-top: 1px solid var(--line); }
 .cb-section h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .4rem; margin: 0 0 1rem; font: 600 1.05rem/1.5 var(--sans); color: var(--ink); }
@@ -9436,7 +9453,7 @@ details.soap-previous-visit { display: block; }
 .ps-review-table { border-collapse: collapse; font-size: 0.88rem; width: auto; }
 .ps-review-table td, .ps-review-table th { padding: 0.15rem 0.6rem 0.15rem 0; text-align: left; vertical-align: top; }
 .ps-kw { display: inline-block; background: #f6e3da; color: var(--warn); border-radius: 999px; padding: 0 0.5rem; margin: 0 0.25rem 0.2rem 0; font-size: 0.8rem; }
-.ps-review-pick { min-height: 0 !important; padding: 0 0.3rem; font-weight: 700; }
+.ps-review-pick { min-height: 24px !important; min-width: 24px; padding: 0 0.3rem; font-weight: 700; }
 /* Clinical Ocean Flow 2.0: progressively reveal detail within one reading surface. */
 .clinical-brief[data-cb-depth="quick"] [data-cb-extra],
 .clinical-brief:not([data-cb-depth="full"]) [data-cb-record] { display: none; }
@@ -10035,6 +10052,26 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 #studyBody :is(.study-actions,.study-quiz) button { background:var(--panel); border:1px solid var(--line-strong); border-radius:12px; }
 #studyBody button:is([data-go=start],[data-go=next]) { color:white; background:var(--accent); border-color:var(--accent); }
 .study-view { padding:clamp(1rem,3vw,2rem); scroll-margin-top:9rem; }
+.cee { max-width: 60rem; margin: auto; overflow-wrap: anywhere; }
+.cee-key, .cee-domain small { color: var(--accent-dark); font-weight: 700; }
+.cee-domain { border-top: 1px solid var(--line-strong); }
+#studyBody .cee-domain > button { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: .9rem .65rem; gap: .5rem; }
+#studyBody .cee-domain > button[aria-expanded=true] { background: var(--accent); color: white; border-radius: .7rem; }
+.cee-domain > button[aria-expanded=true] small { color: inherit; }
+.cee-domain small { white-space: nowrap; }
+.cee-detail { padding: 1rem .5rem; }
+#studyBody .cee :is([aria-expanded=true],[aria-pressed=true],[data-go=start]) :is(small,b,[lang=en]) { color:inherit; }
+.cee-detail input { display: block; width: 100%; min-width: 0; font-size: 1rem; min-height: 44px; }
+.cee-groups, .cee-pages { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .65rem 0; }
+#studyBody .cee-groups button, #studyBody .cee-pages button { border: 1px solid var(--line-strong); border-radius: 1rem; padding: .5rem .8rem; }
+#studyBody .cee-groups button[aria-pressed=true] { background: var(--accent-dark); color: white; }
+#studyBody .cee-pages button:disabled { opacity: .5; cursor: default; }
+.cee-pages [role=status] { margin-right: auto; font-variant-numeric: tabular-nums; }
+.cee-cards { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); margin-bottom: 1rem; }
+#studyBody .cee-cards :is(button,a) { display: grid; text-align: left; gap: .35rem; align-content: start; border: 1px solid var(--line-strong); border-radius: .85rem; color: var(--ink); background: var(--panel); }
+#studyBody .cee-cards [lang=en] { display: block; margin: .25rem 0 0; color: var(--muted); font-weight: 400; }
+.cee-gap { border-inline-start: .25rem solid var(--gold); padding-inline-start: .8rem; }
+#studyBody .cee :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .study-view:focus { outline:none; }
 .study-columns { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,4vw,3.75rem); }
 .study-list { min-width:0; }
@@ -10051,6 +10088,14 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 #studyBody :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 #studyBody .study-actions { gap:.45rem; }
 .study-search > * { flex:1 1 13rem; min-width:0; min-height:46px; }
+.study-path { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:.65rem; }
+.study-path select { width:100%; font-size:1rem; text-overflow:ellipsis; }
+#studyBody .study-directory small { max-width:42%; }
+.study-selection { display:none; }
+@media (max-width: 620px) {
+  .study-path { grid-template-columns:minmax(0,1fr); }
+  .study-selection { display:block; overflow-wrap:anywhere; margin:.5rem 0; }
+}
 .study-entry { padding-block:.85rem; border-bottom:1px solid var(--line); }
 #studyBody .study-entry strong[lang] { display:block; color:var(--ink); font-size:1rem; font-weight:650; margin:0; }
 #studyBody .study-entry :is(button,a) { display:block; text-align:left; padding-inline:0; }
@@ -10077,3 +10122,107 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
   #studyBody .study-actions button { font-size:.9rem; padding:.6rem; }
   #studyBody .study-lab h3 [lang=en] { display:block; margin:0; }
 }
+
+/* 入診考(js/study-cee.js) */
+.cee-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr)); gap:.7rem; margin:1rem 0; }
+#studyBody .cee-tile { display:grid; gap:.3rem; align-content:start; text-align:left; min-height:7rem; padding:.9rem; border:1px solid var(--line-strong); border-radius:.85rem; background:var(--panel); color:var(--ink); white-space:normal; }
+.cee-tile strong { color:var(--accent-dark); font-size:1.05rem; }
+.cee-tile span, .cee-tile small, .cee-src { color:var(--muted); font-size:.85rem; font-weight:400; }
+#studyBody .cee-tile strong [lang=en] { display:block; margin:0; font-weight:500; font-size:.9rem; color:inherit; }
+.cee-src { display:block; margin:.35rem 0; }
+.cee .cee-domain .cee-domain { margin-inline-start:.75rem; }
+#studyBody .cee .cee-domain .cee-domain > button[aria-expanded=true] { background:var(--surface-2); color:var(--accent-dark); }
+.cee-tools, .cee-marks, .cee-grade { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
+.cee-tools { margin:.6rem 0; }
+#studyBody .cee :is(.cee-tools,.cee-marks,.cee-links,.cee-a,.cee-table td,.cee-picked) > button, #studyBody .cee-card button, #studyBody .cee-flip, #studyBody .cee-back { min-height:44px; padding:.5rem .8rem; border:1px solid var(--line-strong); border-radius:.7rem; background:var(--panel); color:var(--accent-dark); white-space:normal; text-align:left; }
+#studyBody .cee :is(.cee-tools,.cee-marks) > button[aria-pressed=true] { background:var(--accent-dark); color:#fff; }
+.cee-rows, .cee-links { list-style:none; margin:0; padding:0; }
+.cee-rows > li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto; gap:.6rem 1rem; align-items:center; padding:.7rem 0; border-top:1px solid var(--line); }
+#studyBody .cee-q [lang=en] { display:block; margin:0; color:var(--muted); font-weight:400; }
+.cee-links > li { margin:.5rem 0; }
+.cee-links small { margin-inline-start:.5rem; color:var(--muted); }
+#studyBody .cee-chip { display:inline-flex; flex-wrap:wrap; gap:.35rem; align-items:center; min-height:44px; padding:.35rem .7rem; margin:.15rem 0; border:1px solid var(--line-strong); border-radius:.7rem; background:var(--panel); color:var(--accent-dark); text-decoration:none; }
+#studyBody .cee-chip [lang=en] { margin:0; }
+.cee-chip small { color:var(--muted); }
+.cee-differs { margin:.4rem 0; padding-inline-start:.7rem; border-inline-start:.2rem solid var(--gold); }
+.cee-scroll { overflow-x:auto; max-width:100%; }
+.cee-table { border-collapse:collapse; width:100%; }
+.cee-table th, .cee-table td { border-bottom:1px solid var(--line); padding:.3rem; text-align:left; vertical-align:top; }
+#studyBody .cee-table th [lang=en] { display:block; margin:0; font-weight:400; font-size:.8rem; }
+#studyBody .cee-table td a { display:grid; min-height:44px; padding:.2rem 0; align-content:center; white-space:nowrap; text-decoration:none; color:var(--accent-dark); }
+.cee-table td span { font-size:.85rem; color:var(--muted); }
+.cee-table td > button { width:100%; text-align:center; }
+.cee-table th[scope=row] { position:sticky; left:0; background:var(--panel); min-width:4.2rem; }
+#studyBody .cee [data-go=start] { background:transparent; color:var(--accent-dark); }
+#studyBody .cee [data-go=start] :is(small,b,[lang=en]) { color:var(--muted); }
+#studyBody .cee-chip small [lang=en] { margin-inline-start:.3em; }
+.cee > h3 { margin:1rem 0 .5rem; }
+#studyBody .cee p > a { display:inline-flex; align-items:center; min-height:44px; padding:0 .3rem; }
+.cee-regions { display:grid; grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); gap:.4rem; margin:.65rem 0; }
+#studyBody .cee-regions button { min-height:44px; padding:.5rem .7rem; border:1px solid var(--line-strong); border-radius:.8rem; text-align:left; white-space:normal; }
+#studyBody .cee-regions button[aria-pressed=true] { background:var(--accent-dark); color:#fff; }
+#studyBody .cee-regions button[aria-pressed=true] [lang=en] { color:inherit; }
+.cee-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; align-items:end; }
+.cee-filters select, #ceeDdx { display:block; width:100%; min-height:44px; font-size:1rem; }
+.cee-check { display:flex; gap:.5rem; align-items:center; min-height:44px; }
+.cee-check input { width:1.3rem; height:1.3rem; }
+.cee-card { max-width:44rem; margin:1rem auto; padding:clamp(1rem,3vw,1.75rem); border:1px solid var(--line-strong); border-radius:1rem; background:var(--panel); display:grid; gap:.8rem; justify-items:start; }
+#studyBody .cee-card h3 [lang=en] { display:block; margin:.3rem 0 0; font-size:1rem; font-weight:400; }
+.cee-answer { width:100%; padding:1rem; border-radius:.8rem; background:var(--surface-2); }
+.cee-answer:focus { outline:none; }
+.cee-grade { width:100%; }
+.cee-grade > button { flex:1 1 9rem; }
+#studyBody .cee-card .cee-grade > button { text-align:center; min-height:52px; }
+#studyBody .cee-card .cee-stop { border:0; background:none; color:var(--muted); }
+.cee-facts dt { font-weight:700; color:var(--accent-dark); margin-top:.5rem; }
+.cee-facts dd { margin:.15rem 0 0; }
+#studyBody .cee-facts [lang=en], #studyBody .cee-answer p [lang=en], #studyBody .cee-case p [lang=en] { display:block; margin:.15rem 0 0; color:var(--muted); }
+.cee-case, .cee-flags { padding:.9rem 0; border-top:1px solid var(--line-strong); }
+#studyBody .cee-case > button { min-height:44px; padding:.5rem 0; text-align:left; white-space:normal; }
+.cee details > summary { min-height:44px; display:flex; align-items:center; cursor:pointer; }
+@media (max-width:700px) {
+  .cee-rows > li { grid-template-columns:minmax(0,1fr); }
+  .cee-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  #studyBody .cee-tile { padding:.7rem; }
+  .cee .cee-domain .cee-domain { margin-inline-start:.25rem; }
+  .cee-regions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cee-detail { padding-inline:.25rem; }
+}
+
+/* 症狀樹(js/knowledge-explorer.js) */
+.kv-section .section-heading .k-toolbar.kv-off { display:none; }
+.kv-starts { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-bottom:.6rem; }
+.kv-starts > span { color:var(--muted); font-size:.85rem; }
+.kv-starts button, .kv-walk button, .kv-list button { min-height:44px; }
+.kv-solo .kv-page { grid-column:1 / -1; max-width:92ch; }
+.kv-walk { margin:1rem 0; }
+.kv-walk h4, .kv-walk h5 { margin:.4rem 0; }
+.kv-layout .kv-layer { display:block; width:100%; margin:0; padding:.6rem .7rem; border:0; border-top:1px solid var(--line-strong); border-radius:0; background:transparent; text-align:start; font-weight:600; }
+.kv-layout .kv-layer[aria-expanded="true"] { background:var(--kv-wash); color:var(--kv-ink); border-radius:.6rem; }
+.kv-layout .kv-layer-alert { color:#a3271c; }
+.kv-layer-body { padding:.6rem .4rem 1rem .9rem; border-inline-start:3px solid var(--line-strong); margin:.3rem 0 .6rem; }
+.kv-step { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem .5rem; align-items:center; padding:.45rem 0; border-bottom:1px solid var(--line); }
+.kv-step.kv-text { display:block; line-height:1.65; }
+.kv-step small { grid-column:1 / -1; color:#456372; font-size:.8rem; }
+.kv-step > :is(button,a):first-child { text-align:start; justify-self:start; }
+.kv-step a { display:inline-flex; align-items:center; min-height:44px; }
+.kv-text b { display:block; margin-top:.4rem; }
+.kv-text span[lang=en] { display:block; color:var(--muted); }
+.kv-warn { border-inline-start:4px solid #b7791f; padding-inline-start:.7rem; }
+.kv-trailline { color:var(--muted); font-size:.88rem; }
+.kv-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr)); gap:.35rem; padding:.6rem 0; }
+.kv-list button { text-align:start; overflow-wrap:anywhere; }
+.kv-find { display:grid; gap:.3rem; margin-bottom:.7rem; }
+.kv-find input { min-height:44px; }
+@media (max-width:560px) { .kv-step:not(.kv-text) { grid-template-columns:minmax(0,1fr); } .kv-step .kv-next { justify-self:start; } }
+.lq-audit {
+  background: var(--surface-2);
+  border-inline-start: 3px solid var(--accent);
+  padding: .3rem 1rem;
+  margin-block: .5rem 1rem;
+  overflow-wrap: anywhere;
+}
+.lq-audit summary { cursor:pointer; padding:.65rem 0; min-height:44px; font-weight:650; color:var(--accent-dark); }
+.lq-audit p, .lq-audit ul { color:var(--muted); line-height:1.6; margin:.3rem 0 .8rem; }
+.lq-audit h4 { margin:.65rem 0; font-size:1rem; }
+.lq-audit ul { padding-left:1.25rem; }
