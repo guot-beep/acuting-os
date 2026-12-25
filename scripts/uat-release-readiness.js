@@ -44,7 +44,11 @@ const rd=f=>JSON.parse(fs.readFileSync(path.join(root,f),"utf8"));
     const p2=await open("#ws/learn",undefined,"?preview=study");rec(1,await p2.locator("#learnApp").isVisible()&&!await p2.locator("#studyBody").isVisible(),"舊的 ?preview=study 不再開第二個學習入口");},
   async t2(){const p=await open("#ws/study");await ws(p,"study");const tx=await p.locator("#studyBody").innerText();const links=await p.locator('#studyBody a[href^="https://boardprep"]').evaluateAll(a=>a.map(x=>x.innerText.replace(/\s+/g," ").trim()+" => "+x.getAttribute("href")));
     rec(2,/CH Appendix A/.test(tx)&&/校內課程與考試/.test(tx),"國考附錄與校內課程分成兩區");rec(2,null,"外連 "+links.join(" ; "));
-    rec(2,null,"17 類校內範圍(schoolExamScope)在學習中心出現:"+(await p.evaluate(()=>{const z=ACUTING_KNOWLEDGE.schoolExamScope;const names=(z?.domains||[]).map(x=>x.label_zh||x.name_zh||x.title_zh).filter(Boolean);return names.length+" 類,畫面上找到 "+names.filter(n=>document.getElementById("studyBody").innerText.includes(n)).length;})));},
+    const names=rd("data/exams/school_exam_scope.json").domains.map(x=>[x.title_zh,x.title_en]);if(names.some(n=>!n[0]||!n[1]))throw Error("校內範圍正本缺名稱");
+    for(const m of ["bilingual","english"]){await mode(p,m);const back=p.locator('#studyBody [data-go="overview"]').first();if(await back.count())await back.click();
+      await p.locator('#studyBody [data-go="school"]').first().click();await p.locator('#studyBody [data-go="topics"]').first().click();
+      const s=await p.locator("#studyBody").innerText(),miss=names.filter(n=>!s.includes(m==="english"?n[1]:n[0]));
+      rec(2,names.length===17&&!miss.length,`${m}:學習中心 → 入診考課件 → 按課件類別,校內範圍 ${names.length-miss.length}/${names.length} 類看得到${miss.length?" 缺 "+miss.map(x=>x[0]).join("、"):""}`);}},
   async t3(){const tags=rd("data/exams/board_tags.json").records;const want=(pre,node)=>new Set(tags.filter(r=>r.id.startsWith(pre)&&r.tags.some(t=>t.node===node&&t.exam==="CH")).map(r=>r.id));
     for(const [k,node] of [["herb","CH Appendix A"],["formula","CH Appendix C"]]){const p=await open("#ws/study");await ws(p,"study");await p.locator(`#studyBody [data-go="${k}"]`).click();await ws(p,k);
       const got=new Set(await p.locator(`#${k}Grid article[data-record-id]`).evaluateAll(a=>a.map(x=>x.dataset.recordId))),w=want(k+".",node);
@@ -78,8 +82,11 @@ const rd=f=>JSON.parse(fs.readFileSync(path.join(root,f),"utf8"));
       const p2=await open("#ws/condition");await p2.waitForFunction(()=>document.querySelectorAll("#conditionGrid article").length>100,null,{timeout:60000});const f=await p2.evaluate(()=>{const K=ACUTING_KNOWLEDGE.conditionCanon.records.filter(r=>(r.red_flags_zh||[]).length||(r.red_flag_record_ids||[]).length);const has=K.filter(r=>/red flag|紅旗/i.test(document.querySelector(`#conditionGrid [data-record-id="${r.id}"]`)?.textContent||""));return [has.length,K.length,document.getElementById("conditionGrid").textContent.includes("[object Object]")];});rec(9,f[0]===f[1]&&!f[2],`病症卡紅旗區 ${f[0]}/${f[1]} 張印出,[object Object] ${f[2]?"有":"無"}`);},
   async t10(){const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");const p=await open("#ws/cases",undefined,"?preview=education");const g=await p.evaluate(()=>Object.keys(window).filter(k=>/education/i.test(k)));const t=await p.evaluate(()=>document.body.textContent);
       rec(10,!/patient-education/.test(idx)&&!g.length&&!/Mode B|衛教選擇/.test(t),`R4 腳本未載入、全域物件 ${g.length}、?preview=education 無效果`);
-      rec(10,/^## D41 .*PROPOSED/m.test(fs.readFileSync(path.join(root,"DECISIONS.md"),"utf8")),"DECISIONS D41 仍為 PROPOSED");}
+      const d=(fs.readFileSync(path.join(root,"DECISIONS.md"),"utf8").replace(/\r/g,"").split(/^## /m).find(x=>/^D41 /.test(x))||"");rec(10,/Production Authorization = NOT_GRANTED/.test(d)&&/不含:.*正式開放給病人.*Mode B/.test(d),`DECISIONS D41:${(d.match(/ACCEPTED|PROPOSED/)||["找不到"])[0]},正式開放給病人與 Mode B 仍未授權`);}
   };
-  const only=(process.env.UAT_ONLY||"").split(",").filter(Boolean),q=Object.entries(T).filter(([n])=>!only.length||only.includes(n.slice(1)));
+  const only=(process.env.UAT_ONLY||"").split(",").filter(Boolean),q=Object.entries(T).filter(([n])=>!only.length||only.includes(n.replace(/\D/g,"")));
+  const asked=q.map(([n])=>+n.replace(/\D/g,""));
   await Promise.all([0,1,2,3].map(async()=>{while(q.length){const [n,f]=q.shift();try{await Promise.race([f(),new Promise((_,no)=>setTimeout(()=>no(Error("90s limit")),90000).unref())]);}catch(e){rec(+n.replace(/\D/g,""),false,"腳本中斷:"+String(e.message).split("\n")[0].slice(0,240));}}}));
+  // 點名要跑卻沒留下紀錄 = 沒驗到,不准當成沒事(12/25 第 4 項就這樣被跳過一次)。
+  for(const n of only.length?only.map(Number):asked)if(!out.some(r=>r[0]===n))rec(n,false,"這一項沒有留下任何紀錄,等於沒驗");
   out.sort((a,b)=>a[0]-b[0]);for(const r of out)console.log(r.join("\t"));const bad=out.filter(r=>r[1]==="FAIL").length;console.log(`PASS ${out.filter(r=>r[1]==="PASS").length} · FAIL ${bad} · INFO ${out.filter(r=>r[1]==="INFO").length}`);await b.close();s.close();process.exit(bad?1:0);})();
