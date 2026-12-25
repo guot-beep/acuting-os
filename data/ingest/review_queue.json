@@ -180,13 +180,12 @@
       "scope": "R4 需要的兩張新卡提案:cond.rhabdomyolysis、sym.myalgia(不建 cond.doms)",
       "record_count": "2 新卡",
       "source_verification": "in_review",
-      "sol_review": "partial",
-      "clinical_safety": "partial",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "SOL 2026-12-24 裁過 revision 2:2 張 0 張核准。16 條裡 4 條兩項都過、12 條要改;revision 3 已照改,等 SOL 覆審",
-        "覆審兩項都過、Ting 同意後才寫核准檔落庫"
+        "等 Ting 同意入庫;同意後照 SOL 原話寫核准檔、落庫。落庫前 gate 仍顯示待核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08/r4_cards",
@@ -206,7 +205,7 @@
         },
         "no_sol_or_ting_gate": 0
       },
-      "sol_review_note": "不要重送 revision 2。題目 docs/research_packs/sol_batches_20261224/C1_FULL.md;裁定原文 docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md。內容:APPROVE 9、REVISE 7;臨床安全:APPROVE 6、REVISE 10;REJECT 0、HOLD 0。"
+      "sol_review_note": "不要重送。SOL 2026-12-24 覆審 revision 3:16 條臨床安全全過、內容 15 過;最後 1 條(創傷改「可介入」)已照定稿改成 revision 4,SOL 說不必重送。原文 docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md、sol_verdict_c1_rev3_20261224.md。"
     },
     {
       "package_id": "package09",

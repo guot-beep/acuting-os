@@ -192,8 +192,8 @@
 **Package 08 R4**
 - **日、韓、西、俄、越五語 700/700 條是「AI 草稿」標籤加英文原文,沒有翻譯。** `zh-Hans` 半轉換。契約檢查只看格式,15/15 PASS 看不出來。沒翻就留空寫進 `gaps`。
 - `edu.post_exercise_soreness` 五處:快速加重的無力要列 911,不是當天就醫;例行回診 7 天,來源是超過 3 天;高峰 24–72 小時,來源是 48–72;要寫「尿色正常也不能排除」;PMID 30537791 不支持主動恢復的建議。
-- **SOL 2026-12-24 的分級比現稿嚴**:`edu.post_exercise_soreness` 不可再用「快速加重的無力」「尿量銳減」當門檻;有肌肉無力、尿量比平常少就打 911(C1-04、C1-12)。
-- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)SOL 2026-12-24 裁過:0 張核准,12 條要改([原文](research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md))。Claude 已照改成 revision 3,在分支 `claude/sol-c1-verdict-20261224`,等 SOL 覆審。核准檔照原話寫好後才跑:
+- **SOL 2026-12-24 的分級比現稿嚴**:`edu.post_exercise_soreness` 不可再用「快速加重的無力」「尿量銳減」當門檻;有肌肉無力、尿量比平常少就打 911。中英定稿在上面那份原文的 Q-B,照抄;這只核准這一句,不是整個模組。
+- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)SOL 2026-12-24 覆審通過([原文](research_packs/sol_batches_20261224/sol_verdict_c1_rev3_20261224.md)),revision 4 在分支 `claude/sol-c1-verdict-20261224`,等 Ting 同意入庫。核准檔照原話寫好後才跑:
 ```bash
 node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_cards.patch.json --approvals data/ingest/approvals/<核准檔>.json
 ```
