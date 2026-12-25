@@ -10054,6 +10054,8 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 .study-view { padding:clamp(1rem,3vw,2rem); scroll-margin-top:9rem; }
 .cee { max-width: 60rem; margin: auto; overflow-wrap: anywhere; }
 .cee-key, .cee-domain small { color: var(--accent-dark); font-weight: 700; }
+.cee-topic-heading { margin: 1.5rem 0 .45rem; color: var(--accent-dark); }
+.cee-topic-heading [lang="en"] { margin-inline-start: .5rem; font-weight: 400; }
 .cee-domain { border-top: 1px solid var(--line-strong); }
 #studyBody .cee-domain > button { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: .9rem .65rem; gap: .5rem; }
 #studyBody .cee-domain > button[aria-expanded=true] { background: var(--accent); color: white; border-radius: .7rem; }
