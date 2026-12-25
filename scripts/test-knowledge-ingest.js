@@ -531,5 +531,33 @@ t("新增經外奇穴:中文側沒有 _zh 後綴也認得配對;真的缺一側�
   assert.ok(run({ contraindications: "孕婦禁針。", contraindications_zh: "", contraindications_en: "No needling in pregnancy." }).reasons.some((x) => /^bilingual_pair_missing: contraindications_en/.test(x)));
 });
 
+t("衛教模組:整筆安全層,要 SOL 與臨床安全;內容要過衛教契約;自己的 action_id 不算關聯", () => {
+  const root = fixtureRoot(); const f = path.join(root, KC.COLLECTIONS.patient_education.file);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  const mod = { id: "edu.finger", title_en: "Finger care", title_zh: "手指照護", review_status: "draft", auto_selectable: false, external_image: "allowed", illustration_scene_en: "A hand resting on a table.", food_objects_en: ["a bowl of soup"], trigger_refs: ["cond.trigger_finger"],
+    actions: [{ action_id: "edu.finger.warmth", domain: "thermal_therapy_hot_cold", evidence_layer: "general_wellness", evidence_status: "source_verified", source_ids: ["1"], requires: ["functional.thermalSensation"], target_site: "hand", instruction_en: "Use a warm pack.", instruction_zh: "用溫敷袋。" }],
+    defined_red_flags: [{ tier: "emergency", text_en: "Get help now.", text_zh: "馬上求助。" }], contraindications: [{ text_en: "Not on open wounds.", text_zh: "有傷口不要敷。" }], stop_conditions: [{ text_en: "Stop if it burns.", text_zh: "覺得燙就停。" }],
+    teach_back_en: "When do you stop?", teach_back_zh: "什麼時候要停?", sources: [{ type: "pubmed", id: "1", locator: "x" }] };
+  const run = (over, approvals = ARCH, op = {}) => statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "e", op: "add_record", record_id: "edu.finger", record: { ...mod, ...over }, sources: SRC, ...op }]), { byItem: approvals }), "e");
+  fs.writeFileSync(f, JSON.stringify({ records: [] }));
+  assert.deepStrictEqual([run({}).status, run({}).reasons], ["needs_approval", ["awaiting_sol", "awaiting_clinical_safety"]]);
+  assert.strictEqual(run({}, { e: { architecture: "approved", ting: "approved", sol: "not_reviewed", clinical_safety: "not_reviewed" } }).status, "needs_approval");
+  assert.strictEqual(run({}, { e: { architecture: "approved", sol: "approved", clinical_safety: "approved" } }).status, "ready");
+  const why = (over) => run(over).reasons.join("\n");
+  assert.match(why({ actions: [{ ...mod.actions[0], requires: [] }] }), /education_contract: .*functional\.thermalSensation/);
+  assert.match(why({ defined_red_flags: [{ ...mod.defined_red_flags[0], tier: "same_day" }] }), /education_contract: .*至少一條 emergency/);
+  assert.match(why({ trigger_refs: ["cond.nope"] }), /education_contract: .*正典查無 cond\.nope/);
+  assert.match(why({ note: "x" }), /education_contract: 不認得的欄位 note/);
+  assert.match(why({ illustration_scene_en: "手放在桌上" }), /en_has_cjk: illustration_scene_en/);
+  assert.match(why({ title_zh: "" }), /bilingual_pair_missing: title_en/);
+  // 改既有模組:改完的整個模組也要過契約
+  fs.writeFileSync(f, JSON.stringify({ records: [mod] }));
+  const edit = run({}, ARCH, { op: "correct", record: undefined, field: "actions[0].requires", expect: ["functional.thermalSensation"], value: ["safety.pregnancy"], reason: "測試" });
+  assert.match(edit.reasons.join("\n"), /education_contract: .*functional\.thermalSensation/);
+  // 欄名和內文都看不出是安全內容,也要兩個核准:整個集合都印給病人
+  const plain = run({}, { e: { architecture: "approved", ting: "approved" } }, { op: "correct", record: undefined, field: "title_zh", expect: "手指照護", value: "手指照護須知", reason: "測試" });
+  assert.deepStrictEqual([plain.status, plain.reasons], ["needs_approval", ["awaiting_sol", "awaiting_clinical_safety"]]);
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
