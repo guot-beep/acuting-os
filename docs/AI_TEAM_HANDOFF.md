@@ -47,7 +47,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | **P09 語言** | `scripts/validate-language-render.js`、`scripts/report-render-translation-gaps.js`(c5,608 筆候選);P09 盤點 `data/staging/package09/`(只當線索) | 步驟 0 | `js/**` 顯示層、`styles.css`、上述兩支 | 不補譯文、不改 `data/**`;原文缺英譯要標「原文中文」,不准默默印中文 | 18 個工作區英文模式:介面文字中文 0;資料缺譯全列進清單(id、欄位、語言);中文模式仍中英並列 | 否。Public EN 是否顯示病例數字要問 |
 | 2 | **P11 入診考** | `js/study-hub.js`、`ACUTING_KNOWLEDGE.boardTags`、理學檢查 50 張、穴位 `point_identity_*`、`ACUTING_KNOWLEDGE.schoolExamScope`(17 類,12 類有資料;成員用選取條件現算) | 步驟 0;官方範圍檔缺;5 類照 `gap_zh` 顯示缺口 | `js/study-hub.js`、樣式、測試 | 不建新知識卡;不讀 staging;不把校內範圍寫成國考範圍 | 樹狀:十二正經/奇經八脈/特定穴/CNT/理學檢查/SWCS 1–3;每題能回原卡;標明「依課件整理,非學校官方範圍」 | **要**:學校 CEE 範圍檔 |
-| 3 | **P08/R4 衛教原型** | `docs/PATIENT_EDUCATION_CONTRACT.md` §7、`scripts/patient-education-contract.js`、`js/avs.js` | 契約已定;存檔層在 `claude/c1-r4-data-layer-20261222`(D41 核准前不併,原型從這條分支開) | 新檔 `js/patient-education-ui.js`,自己的分支 | 不併 main、不接真實病例、不改 `js/avs.js`、不另寫判定;Mode B 不出現 | 8 語言選單(未審語言顯示原因)、單語/雙語、手機/A4/大字;急症時整塊不出現;「不知道」顯示「還沒問」 | 併 main 前要 D41 |
+| 3 | **P08/R4 衛教原型** | `docs/PATIENT_EDUCATION_CONTRACT.md` §7、`scripts/patient-education-contract.js`、`js/avs.js` | 契約已定;存檔層已於 2026-12-24 併入 main(`c4c5df61`),往返測試 `scripts/validate-education-roundtrip.js` | 新檔 `js/patient-education-ui.js`,自己的分支 | 不併 main、不接真實病例、不改 `js/avs.js`、不另寫判定;Mode B 不出現 | 8 語言選單(未審語言顯示原因)、單語/雙語、手機/A4/大字;急症時整塊不出現;「不知道」顯示「還沒問」 | D41 已核准;內容核准與正式開放還沒有 |
 | 4 | **P10 圖譜** | `js/knowledge-explorer.js`(6,367 對關係) | 步驟 0;13 個 id 對照在 `docs/ANTIGRAVITY_HANDOFF.md`「P09 / P10 / P11 架構審查」 | 顯示層 | 不手填反向關聯;沒來源的邊不畫;退役 id 不顯示 | 症狀/疾病/證型/穴位/方劑/理學檢查六類可逐層展開;一次只開一層;未解析引用維持 5 以下 | 否 |
 | 5 | **臨床流程** | `js/preshift-ui.js`、`js/clinical-brief-ui.js`、`js/prepost-ui.js`、AVS checkout、`AcuTingCaseLearning.audit()` | Track 3 的衛教步驟 | 顯示與版面 | 不加新表單欄位;不合併 D39 的六類來源;不動寫入閘門 | 用虛構病例走完 診前→上次治療→診斷→SOAP→結帳→追蹤,**點擊數比現在少**,前後都要量 | 改流程順序前先給她看 |
 
@@ -57,10 +57,10 @@
 
 ## 2026-12-24 Claude｜C11 工程接管(Ting 核准,T1、T2、T4、T5 已上線)
 
-- main `a29837b0`。沒上線:衛教原型(等 D41)、精簡門診流程(只在練習站,等 Ting)。
+- main `a29837b0`。沒上線:衛教原型(D41 已於 2026-12-24 核准架構,內容 0 份核准、尚未接進結帳)。精簡門診流程同日由 Ting 核准上線,程式在 `js/preshift-ui.js`(`openCheckout`、`wireCheckout`);C8 落地改到結帳按鈕列時,要保留 `#avsFinalizeBtn`。
 
-- 疊起來的順序:`claude/c11-p09-language-20261224` → `claude/c11-p11-exam-20261224` → `claude/c11-p10-graph-20261224` → `claude/c11-flow-20261224`。最後一條已含前三條。衛教原型 `claude/c11-r4-prototype-20261224` 另一條,D41 核准前不併。
-- 要測病例畫面不用開 wrangler:`node prototypes/clinic-flow/server.mjs`(四位虛構病人,記憶體病例庫)。`?flow=short` 是等 Ting 決定的精簡流程。
+- 疊起來的順序:`claude/c11-p09-language-20261224` → `claude/c11-p11-exam-20261224` → `claude/c11-p10-graph-20261224` → `claude/c11-flow-20261224`。最後一條已含前三條。衛教原型與存檔層(`claude/c11-r4-prototype-20261224`)已於同日併入 main;index.html 沒有載入衛教畫面,也沒有畫面會寫那四欄。
+- 要測病例畫面不用開 wrangler:`node prototypes/clinic-flow/server.mjs`(四位虛構病人,記憶體病例庫)。頁面就是正式的 `index.html`。
 - 等 C8 落地才做:結帳視窗英文化(C8 正在改 `app.js` 同一段)。
 - 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
 
@@ -109,6 +109,7 @@
 - `codex/c5-ui-verification` 承接 C0–C4 與 learning-hub 1f61ca03，基準 cc267d8e，產品 197ee7e6。只審整合差異。舊入口說明由本段取代。學習中心直接預覽 `#ws/study`，正式導覽保留 `#ws/learn`，病症單卡 `?preview=condition#ws/condition`。未合入 main 或部署。
 - 路徑以 `git diff --name-only cc267d8e...197ee7e6` 為準。app.js、index.html、styles.css、js/ 顯示層和 router、scripts/ 顯示測試與清單、兩份交接。與本輪主線比無 data/、src/ 差異。日誌保留兩邊。主線新增的安全攔截未修改。
 - 24ba3b43 本機 Chromium 1280×900，同版正常頁與預覽各五次，毫秒中位/最慢。首次 2320.8/2579.8 → 502.1/557.1，再入 498.1/527.4 → 115.4/148.1，DOM 37478 → 2020。headache 28 筆，64.1/69.4 → 66.1/74。選第二張 33.7/114.5 → 34.1/50.2（原版展開定位，預覽替換單卡）。跨頁回程 85/131.1 → 82.4/94.3。搜尋與選卡中位未改善。未量正式網站速度。
+- **執行方式(12/24)**:`node scripts/build-site.js` 後跑 `PLAYWRIGHT_DIR=<playwright-core 目錄> node scripts/run-browser-checks.js [檔名片段]`,6 支一次跑,任一支失敗就 exit 1。**直接 `node scripts/validate-xxx.js` 跑這 6 支會 exit 0 但什麼都沒測**;它們不在 CI。
 - Playwright CLI run-code 於 127.0.0.1:18441，scripts/validate-{workspace-display,condition-preview,reader-resilience,language-render,study-preview,preshift-return-ui}.js。前 3 支於同步前驗證 19 路由 × 5 寬 × 2 語言、切卡、離線已載入內容、延遲 800 ms、長字、合成警示缺譯、觸控模擬、Tab、列印事件與 CSS 2 倍。後 3 支於同步後驗證 17 組語言與讀取狀態、CH A 304/304 對 305 卡、C 181/181 含蠲痹湯、理學檢查 50 張、自測、兩條關聯路徑、合成新複診。正式登入、實機與實體列印未測。
 - 診前從已選病人按最近用穴或追問各一次，無手動捲動。390/1280 原追問底端距卡頂 1593/1392 px，新增原方藥連結後 1792/1450 px。查穴一次加返回一次，原版退回速查，現於五尺寸詳情與展開狀態保留，偏移 0 px。關聯方藥只限已解析結構化 ID，Esc 返回。Public EN 已載入合成資料仍顯示計數與最近病例，是否改權限請 Ting / Claude 裁定。未載入改顯示未知，未改存取規則。
 - `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/c5-ui-verification` HARD 0 / SOFT 10（病例顯示、測試腳本），`node scripts/validate-<name>.js` 的 ui-freeze、knowledge-explorer、symptom-standard、comparison-standard、interactions、content-junk、case-learning、import-receipt、preshift、preshift-export、learning-queue、school-exam-scope、knowledge-parts，以及 test-safety-direction-regressions、build-data、build-site 均 exit 0。160/62/222/45，學習佇列 61+1 失敗 → 62 通過，安全 26。症狀 154、鑑別 43、關係 6379（主線 +12），5 未解析、1 無直接關聯保留。CI 逐 SHA 查 GitHub。P09 接資料混語、警告原文，P11 接 17 類校內範圍。
@@ -224,7 +225,7 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 - **Codex**:照契約 §7 用虛構資料做畫面原型,留在自己的分支。不併 main、不接真實病例;Mode B 預設不出現。
 - **SOL 要審**:DEC_05 補洞後的 Rev 8、P0 七條安全內容、4 個收下的 safety token 各自擋什麼、兩張新卡(`data/staging/package08/r4_cards/`)。
 - **Ting 已授權**(2026-12-22):P08 研究與 staging 解除暫停,R4 可動工;正式上線繼續暫停。
-- **Ting 要裁**:D41。
+- **Ting 已核准**(2026-12-24):D41,只含架構。正式開放與 Mode B 另外裁。
 - **引擎修正**:`knowledge-ingest` 新增症狀卡時,`taxonomy_ids` 改對分類詞彙表。以前任何新症狀卡都會被誤擋。
 - **已知問題(現行 `js/avs.js`,這次沒動)**:`normalizeSafetyFlags` 不認否定句與過去式。「not pregnant」「無糖尿病」「warfarin stopped 2024」「aspirin allergy」都會被當成「有」;
   反過來,SOAP 表單提示文字教人填的 `safety.anticoagulant_use` 對不上任何建議規則,抗凝血提醒不會出現。`findBannedTokens` 也不擋 `herb.`、`formula.`、`note.`、`case.` 代碼。
@@ -241,7 +242,7 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 | **Board Study Center** | `ACUTING_KNOWLEDGE.boardTags`(core 分片):`records` 是陣列,每筆 `{ id, tags: [{ exam, node, entry, basis, match, example_of?, alias_basis? }] }`,655 筆;`coverage`、`unmatched`、`category_only` | 只有 CH 附錄是窮舉。ACPL / BIO 附錄自己寫「不限於此」→ **不准顯示「不在考綱」**。`example_of` 要標明是括號舉例。`data/exams/board_topic_map.json` 300 列全是草稿,不准上畫面;核准後會自動變成 `basis: "topic_mapped"` |
 | **Knowledge V3 西藥** | `js/drug-target-query.js`(全域 `AcuTingDrugTargets`):`targetIdsOf(drug)`、`buildIndex({drugs, targets, legacyMap})` → `drugsFor(targetId)`、`query({ all: [ids], any: [ids] })`、`resolve(舊 id)`、`unresolved` | 一味藥可以有多個標的,不要直接讀 `drugtarget_id`。沒有標的時印 `target_note_zh/en`,不要印「未知」 |
 | **Knowledge V3 證型** | 大卡區塊 `data-pattern-treatment-safety`(`contraindications_*`、`cautions_*` 陣列,`mistreatment_consequence_*` 字串)、`root_or_branch` = root / branch / both | 已會印,可改樣式;欄位空就整塊不出現 |
-| **Clinical Learning Layer** | `AcuTingCaseLearning`:`forNote(soapId, cases)` 讀;`audit(doc, cases)` → `orphans`、`mismatched`、`invalidItems` | 寫入閘門照舊關著。**缺一個整理畫面**:改了就診日期或刪了就診,學習項目會從卡上消失(資料還在),目前沒有畫面告訴 Ting。用 `audit()` 列出來 |
+| **Clinical Learning Layer** | `AcuTingCaseLearning`:`forNote(soapId, cases)` 讀;`audit(doc, cases)` → `orphans`、`mismatched`、`invalidItems` | 寫入閘門照舊關著。**整理畫面已有(12/24)**:學習佇列最上面「學習筆記對不上病歷」,只在對不上時出現,只列不改;測試 `scripts/test-learning-audit-ui.js` |
 
 ### 要 Codex 修的畫面問題
 
@@ -747,7 +748,7 @@ Ting 這輪說只改程式與契約實作,推 main 前要她確認。src/**、D1
 |---|---|---|
 | `forNote(soapId, cases)` | `{ learning: { caseId, visitDate, items } }` 或 `null` | 就是你 `build(case, { forNote }, P)` 期待的形狀。app.js 的 `clinicalBriefView` 已傳 `forNote: clinicalLearningForNote`(內部 = `AcuTingCaseLearning.forNote(soapId, clinicalCases)`),PreShift / Cases / Patients 三處都經過它,**你那邊不用改** |
 | `status()` | `{ key, ok, error, notes, items }` | 學習層讀不到 / 讀不懂時 `ok:false` + 中文原因;要在畫面標「學習層暫時讀不到」可以用它 |
-| `audit(doc, cases)` | `{ orphans, mismatched, invalidItems, notes, items }` | 整理畫面用:SOAP 不在的孤兒、病例或日期對不上的、形狀不合格的項目。只列不刪(契約 §5)。**還沒有畫面** |
+| `audit(doc, cases)` | `{ orphans, mismatched, invalidItems, notes, items }` | 整理畫面用:SOAP 不在的孤兒、病例或日期對不上的、形狀不合格的項目。只列不刪(契約 §5)。畫面在學習佇列(12/24,`js/learning-queue-ui.js` `learningAudit`) |
 | `readDoc()` / `writeDoc(doc)` | — | 只給匯入用,畫面不要呼叫 `writeDoc` |
 
 **相容與規則**(畫面可以依賴這些):
@@ -931,7 +932,7 @@ Ting「方向對,繼續」)。你的 Phase B 畫面請只照這份的欄位與�
 - 用藥清單空白 + 最近 180 天處方碰到風險類別時出現,文字已寫好;照一般「本次要問」印即可。
 - 想強調可以用 `kind === "ask_meds"` 挑出來;`AcuTingInteractionCheck.check()` 回傳多了 `herbRisk`(類別 × 中藥),病例頁交互檢查卡也可以拿來顯示「用藥空白,比不到」。
 
-### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08,資料層已上線,畫面還沒顯示)
+### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08 資料層;**畫面已有**,12/24 核對)
 
 - `AcuTingRxProfile.collectVisits` 回傳多了 `unconfirmed`(筆數),每個 visit 多了 `unconfirmedRx`(原因字串,含原文片段)。
   這些就診 `prescribed: false`、`prescriptions: []`,所以有開方的就診列表會少掉它們(Ting 的資料:27 → 19)。

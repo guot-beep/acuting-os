@@ -1,7 +1,6 @@
 /* 門診流程練習站(C11 T5)。只給本機看:四位虛構病人、病例庫在記憶體裡,關掉就沒了。
  *   node prototypes/clinic-flow/server.mjs [port]      預設 8735
- *   http://localhost:8735/                現在的流程
- *   http://localhost:8735/?flow=short     精簡流程(flow.js,只有這個網址會載入)
+ *   http://localhost:8735/#ws/preshift     頁面就是正式的 index.html,加一條「練習站」橫條
  * 病例 API 用正式那一支 handler(src/clinical-handler.mjs),底下換成記憶體;不連 D1、不連外網。
  * 正式站的 index.html 沒有載入這個資料夾的任何檔案。 */
 import http from "node:http";
@@ -33,7 +32,8 @@ export function memoryCore(keys) {
 }
 
 export function start(port = 0, options = {}) {
-  const handle = createClinicalHandler({ core: memoryCore(seed(options)), devBypass: true, version: "practice", dbName: "memory-practice", environment: "practice" });
+  const handle = createClinicalHandler({ core: options.core || memoryCore(seed(options)), devBypass: true, version: "practice", dbName: "memory-practice", environment: "practice" });
+  const root = options.root || ROOT;   // 測試用:同一本病例庫配另一版網頁
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${port}`);
     if (url.pathname.startsWith("/__clinical/")) {
@@ -42,13 +42,11 @@ export function start(port = 0, options = {}) {
       res.writeHead(out.status, Object.fromEntries(out.headers));
       return res.end(await out.text());
     }
-    const file = path.join(ROOT, decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname));
-    if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
+    const file = path.join(root, decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname));
+    if (!file.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
     res.writeHead(200, { "content-type": (TYPES[path.extname(file)] || "application/octet-stream") + ";charset=utf-8", "cache-control": "no-store" });
     if (url.pathname !== "/" ) return fs.createReadStream(file).pipe(res);
-    const short = url.searchParams.get("flow") === "short";
-    const other = short ? "/" : "/?flow=short";
-    res.end(fs.readFileSync(file, "utf8").replace(/<body[^>]*>/, (body) => `${body}<p id="practiceBar" style="margin:0;padding:.5rem .8rem;background:#143d52;color:#fff;font-size:.9rem">練習站 · 虛構病人 · ${short ? "精簡流程" : "現在的流程"} · <a style="color:#bfe6ee" href="${other}#ws/preshift">換成${short ? "現在的" : "精簡的"}</a></p>`).replace("</body>", short ? '<script defer src="/prototypes/clinic-flow/flow.js"></script></body>' : "</body>"));
+    res.end(fs.readFileSync(file, "utf8").replace(/<body[^>]*>/, (body) => `${body}<p id="practiceBar" style="margin:0;padding:.5rem .8rem;background:#143d52;color:#fff;font-size:.9rem">練習站 · 虛構病人 · 關掉就清空</p>`));
   });
   return new Promise((ok) => server.listen(port, "localhost", () => ok(server)));
 }

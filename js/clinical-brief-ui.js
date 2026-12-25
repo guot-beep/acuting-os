@@ -499,6 +499,8 @@
         : label("No recorded biomedical diagnosis", "未記載西醫診斷")}</p>` : "") + assessment);
     const reasoning = reasoningHtml(v, visitStamp, o.caseOverview);
     const highlights = section("Clinical highlights", "病例重點", chief || symptoms || medicines ? `<dl>${chief}${symptoms}${medicines}</dl>` : "", o.latestDateInHeader ? "" : dateMark(v.last));
+    // 診前單:上次交代要追問的,排在病例重點下面(今天就要問);其他頁維持原位。
+    const asked = o.safetyFirst && followup ? `<section class="cb-section cb-followup" tabindex="-1"><h4>${label("Follow-up","下次追蹤")}</h4>${followup}</section>` : "";
     return `<div class="clinical-brief${o.caseOverview ? " cb-case-overview" : ""}" data-cb-mode="${esc(o.mode || labelMode())}" data-cb-depth="quick">
       ${o.caseOverview || o.safetyFirst ? "" : readingModes}
       ${safety}
@@ -507,10 +509,10 @@
         <div class="cb-case-findings"><div class="cb-case-diagnoses">${tcm}${western}</div>${reasoning}</div>
         ${acupuncture}
       </div>${o.sectionNavigation || ""}${readingModes}${highlights}`
-        : `${highlights}${intake}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
+        : `${highlights}${intake}${asked}<div class="cb-tcm-core">${tcm}${acupuncture}</div>${western}${reasoning}`}
       ${section("Herbs", "方藥", herbalRecord(v.rx) + herbalRecord(v.unverifiedRx,true))}
       ${section("Treatment response", "治療反應", (progress ? `<dl>${progress}</dl>` : "") + (o.prepostView && v.last ? o.prepostView(v.last) : ""))}
-      ${o.safetyFirst && followup ? `<section class="cb-section cb-followup" tabindex="-1"><h4>${label("Follow-up","下次追蹤")}</h4>${followup}</section>` : section("Follow-up", "下次追蹤", followup)}
+      ${asked ? "" : section("Follow-up", "下次追蹤", followup)}
       <div data-cb-extra>
         ${section("History & examination","病史與檢查",((!firstVisit && background) || objective ? `<dl>${firstVisit ? "" : background}${objective}</dl>` : "") + (o.examView && v.last ? o.examView(v.last) : ""))}
       </div>

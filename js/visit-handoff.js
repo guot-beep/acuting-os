@@ -92,6 +92,8 @@
     "createdAt", "updatedAt"];
   // 交接檔(ChatGPT 產的)不准帶:醫師結論(D17 §6)與 Ting 自己的推理欄位。AI 的推理放 learning。
   const FORBIDDEN_NOTE_KEYS = ["tcmPatternSelections", "patternDifferentials", "pathomechanism", "reflection", "differentialConsidered"];
+  // 臨床狀態與功能狀態會放行或擋下衛教(衛教契約 §4),只能由醫師在系統裡確認;AI 產的交接檔不准帶。
+  const FORBIDDEN_CASE_KEYS = ["clinicalStates", "functionalStatus"];
   const SYSTEM_NOTE_KEYS = ["id", "createdAt", "updatedAt"];   // applyHandoff 會蓋掉
   function learningApi() {
     if (global.AcuTingCaseLearning) return global.AcuTingCaseLearning;
@@ -112,6 +114,7 @@
       const hasNote = !!it.note && typeof it.note === "object";
       const hasLabels = !!it.labels && typeof it.labels === "object" && !Array.isArray(it.labels);
       if (!hasNote && !hasLabels) throw new Error(`第 ${i + 1} 筆缺 note(或只補標註的 labels)`);
+      for (const k of FORBIDDEN_CASE_KEYS) if (it.newCase && it.newCase[k] !== undefined) throw new Error(`第 ${i + 1} 筆的 newCase 不准帶 ${k} —— 要由醫師在系統裡確認`);
       if (hasNote && hasLabels) throw new Error(`第 ${i + 1} 筆同時有 note 與 labels —— 就診的標註請放在 newCase`);
     });
     return doc;

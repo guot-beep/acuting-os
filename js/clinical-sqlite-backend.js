@@ -69,7 +69,7 @@
     let revision = 0, stale = false, projection = null, dbName = "", backendKind = "sqlite", email = null, authLost = false;
     const state = () => ({ kind: "sqlite", backend: backendKind, email: email, authLost: authLost, revision, projection, db: dbName, keys: mirror.size });
     // 寫入一律帶自訂標頭:逼出 CORS 預檢、而服務不回任何 CORS 標頭 → 跨站帶 cookie 的寫入到不了服務(CSRF)。
-    const WRITE_HEADERS = { "X-AcuTing-Client": "clinical-store" };
+    const WRITE_HEADERS = { "X-AcuTing-Client": "clinical-store", "X-AcuTing-Case-Fields": "d41" };   // 第二個:這一版認得衛教四欄,不會把它們丟掉
     const onChange = () => { try { if (hooks.onChange) hooks.onChange(state()); } catch (_) { /* 徽章壞了不能害存檔 */ } };
 
     function refresh() {

@@ -6642,6 +6642,33 @@ function formatStandardMeta(point) {
   ].filter(Boolean).join("\n");
 }
 
+// 病人衛教需要的臨床事實(docs/PATIENT_EDUCATION_CONTRACT.md §4)。規則只有一條:讀到什麼就留什麼。
+// 不認得的狀態、缺日期、缺來源都原樣保留,由 resolveClinicalState() 判成「不知道」—— 這裡不修正、不補值、不刪列。
+function normalizeClinicalStates(list) {
+  return (Array.isArray(list) ? list : []).filter((e) => e && typeof e === "object" && !Array.isArray(e) && e.key).map((e) => ({
+    key: String(e.key), state: String(e.state || ""), asOf: String(e.asOf || ""), visitId: String(e.visitId || ""),
+    source: String(e.source || ""), confirmedBy: String(e.confirmedBy || ""), reason: String(e.reason || "")
+  }));
+}
+// "" = 沒問過,跟 "unknown"(問了不知道)、"absent"(確認沒有)是三件事。
+function normalizeFunctionalStatus(value) {
+  const v = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return {
+    mobilitySupport: String(v.mobilitySupport || ""), visionFormat: String(v.visionFormat || ""),
+    handDexterity: String(v.handDexterity || ""), fallRisk: String(v.fallRisk || ""),
+    thermalSensation: (Array.isArray(v.thermalSensation) ? v.thermalSensation : []).filter((r) => r && typeof r === "object" && r.site)
+      .map((r) => ({ site: String(r.site), state: String(r.state || ""), asOf: String(r.asOf || "") }))
+  };
+}
+function normalizeHandoutPreference(value) {
+  const v = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return { language: String(v.language || ""), interpreterNeeded: String(v.interpreterNeeded || "") };
+}
+function normalizeFoodPreference(value) {
+  const v = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return { rules: Array.isArray(v.rules) ? v.rules.map(String) : [], cuisines: Array.isArray(v.cuisines) ? v.cuisines.map(String) : [] };
+}
+
 function normalizeClinicalCase(value) {
   return {
     id: String(value.id || createId("case")),
@@ -6782,6 +6809,11 @@ function normalizeClinicalCase(value) {
     // D17 — environmental/toxic exposures, SEPARATE from lifestyle (an
     // exposure happens TO the patient). certainty × timing are two
     // independent axes; 'suspected' is never auto-promoted to 'confirmed'.
+    // 病人衛教契約 §4(2026-12-22,additive;D41 架構已核准;衛教內容未核准,還沒有畫面會寫)。clinicalStates 是 append-only 帳本。
+    clinicalStates: normalizeClinicalStates(value.clinicalStates),
+    functionalStatus: normalizeFunctionalStatus(value.functionalStatus),
+    handoutPreference: normalizeHandoutPreference(value.handoutPreference),
+    foodPreference: normalizeFoodPreference(value.foodPreference),
     environmentalExposures: Array.isArray(value.environmentalExposures)
       ? value.environmentalExposures
           .filter((e) => e && (e.exposureId || e.nameText))
@@ -9532,9 +9564,10 @@ function renderPatientConflictsHtml(patient) {
     birthYearMonth: "出生年月 birthYearMonth", birthYear: "出生年 birthYear", sex: "性別 sex", genderIdentity: "性別認同 genderIdentity",
     raceEthnicity: "族裔 raceEthnicity", raceEthnicityDetail: "族裔細節 raceEthnicityDetail", occupation: "職業 occupation",
     allergyStatus: "過敏狀態 allergyStatus", allergies: "過敏 allergies",
+    functionalStatus: "功能狀態 functionalStatus", handoutPreference: "衛教語言 handoutPreference", foodPreference: "飲食偏好 foodPreference",
   };
   const rows = Object.entries(conflicts).map(([field, entries]) => `
-    <div class="brief-row"><small>${escapeHtml(fieldLabel[field] || field)}</small><span>${(entries || []).map((e) => escapeHtml(`${e.value || "(空 empty)"} [${caseLabel(e.caseId)}${e.updatedAt ? " · " + String(e.updatedAt).slice(0, 10) : ""}]`)).join(" vs ")}</span></div>
+    <div class="brief-row"><small>${escapeHtml(fieldLabel[field] || field)}</small><span>${(entries || []).map((e) => escapeHtml(`${(e.value && typeof e.value === "object" && !Array.isArray(e.value) ? JSON.stringify(e.value) : e.value) || "(空 empty)"} [${caseLabel(e.caseId)}${e.updatedAt ? " · " + String(e.updatedAt).slice(0, 10) : ""}]`)).join(" vs ")}</span></div>
   `).join("");
   return `
     <div class="visit-brief">
@@ -10259,6 +10292,9 @@ function handoffLearningSummary(learning) {
   if (learning.status === "failed") return "學習層未寫入。請重新匯入同一份交接檔補寫。";
   if (learning.status !== "written") return "學習層 · 寫入狀態待確認";
   const { added, same, conflicts, gaps } = learning;
+  if (![added, same, conflicts].every(n => Number.isSafeInteger(n) && n >= 0) || !Array.isArray(gaps)) {
+    return "學習層 · 統計不完整，請核對原回執";
+  }
   return `學習層 · 新增 ${added} 項 · 已有 ${same} 項 · 衝突 ${conflicts} 項${conflicts ? "（保留原內容）" : ""} · 查不到的知識卡 ${gaps.length} 張`;
 }
 
@@ -10310,7 +10346,7 @@ function handoffReceiptHtml(receipt) {
     </div>
     <p class="handoff-receipt-summary">最近一批回執 · ${handoffReceiptSummary(receipt)}</p>
     ${learningSummary ? `<p class="handoff-receipt-summary"${receipt.learning.status === "failed" ? ' role="alert"' : ""}>${escapeHtml(learningSummary)}</p>` : ""}
-    ${receipt.learning?.status === "written" && receipt.learning.gaps.length ? `<details class="handoff-receipt-gaps">
+    ${receipt.learning?.status === "written" && Array.isArray(receipt.learning.gaps) && receipt.learning.gaps.length ? `<details class="handoff-receipt-gaps">
       <summary>查看未找到的知識卡 ID</summary>
       <ul>${receipt.learning.gaps.map(id => `<li><code>${escapeHtml(id)}</code></li>`).join("")}</ul>
     </details>` : ""}
@@ -14107,6 +14143,8 @@ function findImportHistoryViolations(existingCases, incomingCases) {
         if (!check.ok) violations.push(`${inc.id}/${field}/${row.id}: ${check.reason}`);
       }
     }
+    const states = AcuTingClinicalStore.clinicalStatesExtend(cur.clinicalStates, inc.clinicalStates);
+    if (!states.ok) violations.push(`${inc.id}/clinicalStates: ${states.reason}`);
     // Codex NO-GO HIGH-1:AVS 歷史與 exposure 同等待遇 —— merge 用 incoming
     // 整筆蓋掉同 id case 之前,現存每一份 finalized/superseded snapshot 都
     // 必須在 incoming 以同 id、同 canonical payload 存在(唯一合法變化:
@@ -14234,7 +14272,9 @@ function importClinicalCases(event) {
           const raw = imported[i] && typeof imported[i] === "object" ? imported[i] : {};
           const merged = { ...existing };
           for (const key of Object.keys(inc)) {
-            if (Object.prototype.hasOwnProperty.call(raw, key)) merged[key] = inc[key];
+            if (!Object.prototype.hasOwnProperty.call(raw, key)) continue;
+            const askedOnly = window.AcuTingClinicalStore && AcuTingClinicalStore.PATIENT_OBJECT_FIELDS.includes(key);
+            merged[key] = askedOnly ? AcuTingClinicalStore.keepAnswered(existing[key], inc[key]) : inc[key];
           }
           byId.set(inc.id, merged);
         });
