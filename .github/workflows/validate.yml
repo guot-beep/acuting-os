@@ -781,6 +781,10 @@ jobs:
       # 上面那支只看 redFlagRows 認不認得兩種形狀,看不到「有沒有人呼叫它」;這支跑真的渲染讀畫面。
       - name: TCM disease cards print their own red flags (real renderer, both languages, negative controls included)
         run: node scripts/test-tdis-red-flag-render.js
+      # 2026-12-24:436 張有針灸範圍的病症卡,221 張沒說來源、151 張拿沒提針灸的機構頁當來源。
+      # 這支跑真的渲染,每張卡都要剛好一行來源,沒有就印「未載明」。
+      - name: condition cards state where the acupuncture scope comes from (real renderer, both languages, negative controls included)
+        run: node scripts/test-scope-source-render.js
 
       # 2026-08-28:A1(a) 把方劑安全欄按方向拆成 contraindications_*/cautions_*,
       # 資料層零遺失、所有驗證器全綠、棘輪 flat —— 而卡面上少了 423 句,
