@@ -100,6 +100,38 @@
     return {nodes,edges,gaps};
   }
 
+  /* ── 症狀樹 ── 一次只展開一層。每一層只讀 graph() 已有的直接關聯:沒有就說沒有,不推論、不補反向連結。
+   * pick 是走到這裡之前選的那一個(病症 / 證型),選了才往下看它的內容。回傳純資料,畫面在 mount()。 */
+  const LAYERS = {
+    symptom:["region","condition","exam","reading","flags","pattern","treatment"],
+    condition:["symptom","exam","reading","flags","pattern","treatment"],
+    pattern:["symptom","condition","tdis","differ","treatment"],
+    point:["pattern","symptom","condition"],
+    formula:["herb","pattern","symptom","condition"],
+    exam:["region","reading","condition","flags","pattern","treatment"]
+  };
+  function walk(K,G,start,pick={}) {
+    const node=G.nodes.get(start);
+    if(!node||!LAYERS[node.kind])return null;
+    const near=(id,kind)=>[...(G.edges.get(id)||[])].filter(([to])=>G.nodes.get(to).kind===kind).map(([to,source])=>({to,source,via:id}));
+    const once=rows=>[...new Map(rows.map(x=>[x.to,x])).values()];
+    const self=kind=>node.kind===kind?[{to:start}]:null;
+    const usesPattern=node.kind==="point"||node.kind==="formula";
+    const pattern=self("pattern")||once([...near(start,"pattern"),...(pick.condition&&!usesPattern?near(pick.condition,"pattern"):[])]);
+    const chosenPattern=node.kind==="pattern"?start:pattern.some(x=>x.to===pick.pattern)?pick.pattern:"";
+    // 穴位與方劑卡自己沒有症狀、病症欄:先選一個證型,才列那個證型卡寫的
+    const from=usesPattern?chosenPattern:start;
+    const condition=self("condition")||(from?near(from,"condition"):[]);
+    const chosen=condition.some(x=>x.to===pick.condition)?condition.filter(x=>x.to===pick.condition):condition;
+    const exam=self("exam")||once(chosen.flatMap(x=>near(x.to,"exam")));
+    const treatment=chosenPattern?[...near(chosenPattern,"formula"),...near(chosenPattern,"point")]:[];
+    return {kind:node.kind,layers:LAYERS[node.kind],needsPattern:usesPattern&&!chosenPattern,chosenPattern,chosenCondition:chosen.length===1&&chosen[0].to===pick.condition?pick.condition:"",
+      condition,exam,reading:exam,pattern,treatment,symptom:self("symptom")||(from?near(from,"symptom"):[]),herb:near(start,"herb"),tdis:near(start,"tdis"),
+      differ:node.kind==="pattern"?near(start,"pattern"):[],flags:[...(node.kind==="symptom"?[{to:start}]:[]),...chosen.map(x=>({to:x.to}))].filter(({to})=>{
+        const c=G.nodes.get(to).r;return arr(c.red_flags_zh).length||arr(c.red_flags_en).length||near(to,"alert").length;}),
+      region:unique(exam.map(x=>G.nodes.get(x.to).r.region)),system:arr(node.r.taxonomy_ids)};
+  }
+
   // Select only after the hash router and the lazy reader have both mounted.
   function navigate(kind,id) {
     const hash="#ws/"+kind;
@@ -112,7 +144,8 @@
     location.hash=hash;
   }
   function readerText(esc,english) {
-    const tr = (z,e) => english() ? (e||z) : [z,e!==z?e:""].filter(Boolean).join(" · ");
+    const hasChinese = value => /[\u3400-\u9fff]/.test(value);
+    const tr = (z,e) => english() ? (e || (hasChinese(z) ? "Original text: Chinese · " + z : z)) : [z,e!==z?e:""].filter(Boolean).join(" · ");
     // Missing names stay visibly unlabelled, never turn an internal slug into a diagnosis.
     const name = r => tr(r.name_zh||r.title_zh||r.trigger_zh, r.name_en||r.title_en||r.trigger_en) ||
       tr("名稱未登錄","Name unavailable")+" · "+r.id;
@@ -120,9 +153,9 @@
       const line = v => arr(v).length ? v.join(" · ") : typeof v==="string" ? v : "";
       const zh=line(z), en=line(e);
       if (!zh && !en) return '<span class="kv-gap">—</span>';
-      return (zh && english() && !en ? '<strong class="kv-gap">English unavailable · Chinese original</strong> ' : "") +
+      return (hasChinese(zh) && english() && !en ? '<strong class="kv-gap">Original text: Chinese</strong> ' : "") +
         (zh && (!english()||!en) ? `<span lang="zh-Hant">${esc(zh)}</span>` : "") +
-        (en && (english() || zh!==en) ? `<span lang="en">${esc(en)}</span>` : "");
+        (en && (english() || zh!==en) ? `<span lang="en">${english() && hasChinese(en) ? '<strong class="kv-gap">Includes Chinese source text</strong> ' : ""}${esc(en)}</span>` : "");
     };
     const both = (r,k) => pair(r[k+"_zh"],r[k+"_en"]);
     return {tr,name,pair,both};
@@ -192,7 +225,7 @@
     heading.append(isSym ? input.closest(".k-toolbar") : input);
     if(isSym) document.getElementById("symptomSummary").hidden=true;
     host.classList.add("kv-layout");
-    host.innerHTML=`<details class="kv-index"><summary></summary><nav></nav></details><div class="kv-page"></div>`;
+    host.innerHTML=(isSym?'<div class="kv-starts"></div>':"")+`<details class="kv-index"><summary></summary><nav></nav></details><div class="kv-page"></div>`;
     const tree=host.querySelector(".kv-index"), page=host.querySelector(".kv-page");
     const compact=matchMedia("(max-width: 850px)");
     tree.open=!compact.matches;
@@ -259,7 +292,11 @@
         const notes=extras.map(([k,v])=>`<p>${esc(fieldName(k))} · ${both(v,"diagnostic_note")}</p>`).join("");
         const sources=arr(current.sources).map(s=>`<li>${esc(sourceText(s))}</li>`).join("")+
           Object.entries(current.field_sources||{}).map(([k,v])=>`<li>${esc(fieldName(k))} · ${esc(sourceText(typeof v==="string"?v:arr(v).join("；")||JSON.stringify(v)))}</li>`).join("");
-        card.querySelector(".kv-caption").before(map);
+        const walkBox=document.createElement("section");
+        walkBox.className="kv-walk";
+        card.querySelector(".kv-caption").before(walkBox,map);
+        if(path.at(0)?.start!==selected)path=[{start:selected,pick:{},open:""}];
+        drawWalk();
         if(notes||sources)card.insertAdjacentHTML("beforeend",`<details><summary>${esc(tr("進階與來源","Notes & sources"))}</summary>${notes}<ul>${sources}</ul></details>`);
       } else {
         const table=card.querySelector(".k-comparison-scroll");
@@ -281,6 +318,125 @@
       }
       save();
       saved={id:selected,choices};
+    }
+
+    /* ── 症狀樹的畫面 ── */
+    const ENTRIES=["symptom","condition","pattern","point","formula","exam"];
+    const LAYER_NAMES={region:["部位","Region"],condition:["可能的病症","Possible conditions"],exam:["相關理學檢查","Physical exams"],reading:["檢查判讀","Interpretation"],
+      flags:["警訊","Red flags"],pattern:["中醫證型","TCM patterns"],treatment:["既有治療知識","Existing treatment knowledge"],symptom:["症狀","Symptoms"],tdis:["中醫病名","TCM diseases"],differ:["鑑別證型","Differential patterns"],herb:["組成藥材","Herbs"]};
+    const FIELD_NAMES={"differentiation.points_to":["辨證鑑別","Differentiation"],sign_symptom_ids:["症狀欄","Signs & symptoms"],related_patterns:["相關證型","Related patterns"],supports_condition_ids:["支持的病症","Supported conditions"],
+      typical_formulas:["常用方","Typical formulas"],typical_points:["常用穴","Typical points"],"composition.herb_id":["組成","Composition"],tcm_pattern_ids:["適用證型","Patterns"],key_manifestation_ids:["主要表現","Key manifestations"],"differential_patterns":["鑑別證型","Differential patterns"]};
+    let entry="symptom", path=[], find="", bucket="", restore=null;
+    const pathKey="acuting-v3-path";
+    try{const v=JSON.parse(sessionStorage.getItem(pathKey));if(isSym&&v&&ENTRIES.includes(v.entry)){entry=v.entry;bucket=v.bucket||"";path=arr(v.path).filter(x=>x&&typeof x.start==="string");}}catch{}
+    const savePath=()=>{try{sessionStorage.setItem(pathKey,JSON.stringify({entry,bucket,path}));}catch{}};
+    const regionName=id=>tr(...(root.AcuTingStudyHub?.regions?.[id]||[id,id.replaceAll("_"," ")]));
+    /* 「記在哪張卡的哪一欄」:用卡名與欄位名,不印內部代號 */
+    const recorded=source=>{const [id,field]=String(source||"").split(" · "),n=graphData().nodes.get(id);const [z,e]=FIELD_NAMES[field]||[field,field];return n?(english()?"Recorded on "+name(n.r)+" · "+e:"記在「"+(n.r.name_zh||name(n.r))+"」的"+z):"";};
+    function groupsOf(kind){
+      const out=new Map(),put=(k,label,id)=>{if(!out.has(k))out.set(k,{label,ids:[]});out.get(k).ids.push(id);};
+      const cats=byId(arr(K.conditionCategoryVocabulary?.categories||K.conditionCategoryVocabulary?.records)),families=byId(records(K.patternFamilyVocabulary));
+      const pts=new Map([...arr(root.ACUTING_POINTS_361),...arr(root.ACUTING_APP_DATA?.extraPoints)].map(p=>["point/"+p.code,p]));
+      for(const [id,{kind:k,r}] of graphData().nodes){
+        if(k!==kind)continue;
+        if(k==="condition"){const c=cats.get(r.category);put(r.category||"other",c?tr(c.name_zh,c.name_en):tr("未分類","Unclassified"),id);}
+        else if(k==="pattern"){const c=families.get(r.pattern_family);put(r.pattern_family||"other",c?tr(c.name_zh,c.name_en):tr("未分類","Unclassified"),id);}
+        else if(k==="exam")put(r.region,regionName(r.region),id);
+        else if(k==="formula"){const [z,e]=String(r.category||"").split(" / ");put(r.category||"other",z?tr(z,e||z):tr("未分類","Unclassified"),id);}
+        else if(k==="point"){const p=pts.get(id);put(p?.channel_en||p?.channel_zh||"extra",p?.channel_zh||p?.channel_en?tr(p.channel_zh||"",p.channel_en||p.channel_zh):tr("經外奇穴","Extra points"),id);}
+      }
+      return out;
+    }
+    const plain=r=>[r.id,r.name_zh,r.name_en,r.pinyin,...arr(r.aliases_zh),...arr(r.aliases_en)].filter(Boolean).join(" ").toLowerCase();
+    function drawEntry(){
+      if(!isSym)return;
+      host.querySelector(".kv-starts").innerHTML=`<span>${esc(tr("從哪裡開始","Start from"))}</span>`+ENTRIES.map(k=>button("entry",k,tr(...types[k]),`aria-pressed="${k===entry}"`)).join("");
+      const other=entry!=="symptom";
+      tree.hidden=other;host.classList.toggle("kv-solo",other);input.closest(".k-toolbar").classList.toggle("kv-off",other);
+      if(!other)return;
+      if(path.length&&graphData().nodes.has(path[0].start)){page.innerHTML=`<section class="kv-walk"></section>`;drawWalk();return;}
+      const all=groupsOf(entry),q=find.trim().toLowerCase();
+      const hits=q?[...graphData().nodes].filter(([,n])=>n.kind===entry&&plain(n.r).includes(q)).map(([id])=>id):null;
+      const list=ids=>`<div class="kv-list">${ids.slice(0,60).map(id=>button("start",id,name(graphData().nodes.get(id).r))).join("")}</div>${ids.length>60?`<p class="kv-caption">${esc(tr("只列前 60 筆,請再縮小搜尋","First 60 shown. Refine the search"))} · ${ids.length}</p>`:""}`;
+      page.innerHTML=`<label class="kv-find">${esc(tr("搜尋","Search"))} · ${esc(tr(...types[entry]))}<input type="search" data-kv-find value="${esc(find)}" autocomplete="off"></label>
+        <div data-kv-results>${hits?(hits.length?list(hits):`<p role="status">${esc(tr("找不到符合的卡片","No matches"))}</p>`):[...all].map(([k,g])=>button("bucket",k,(bucket===k?"− ":"+ ")+g.label+" · "+g.ids.length,`class="kv-layer" aria-expanded="${bucket===k}"`)+(bucket===k?list(g.ids):"")).join("")}</div>`;
+    }
+    const lines=(r,k)=>{const z=arr(r[k+"_zh"]),e=arr(r[k+"_en"]);return `<ul>${(english()&&e.length?e:z.length?z:e).map((_,i)=>`<li>${english()&&e.length?pair("",e[i]):pair(z[i]||"",e.length===z.length||!z.length?e[i]||"":"")}</li>`).join("")}</ul>`;};
+    function layerBody(id,w){
+      const G=graphData(),get=x=>G.nodes.get(x).r,gap=(z,e)=>`<p class="kv-gap">${esc(tr(z,e))}</p>`;
+      const row=(x,next="")=>`<div class="kv-step">${openButton(x.to)}${next}${x.source?`<small>${esc(recorded(x.source))}</small>`:""}</div>`;
+      const go=(x,kind)=>button("walk",x.to,tr("從這裡看","Go from here")+" ›",`data-kind="${kind}" class="kv-next" aria-label="${esc(tr("從這裡看","Go from here")+" · "+name(get(x.to)))}"`);
+      const pickBtn=(x,key,on,zh,en)=>button("pick",x.to,on?"✓ "+tr("已選","Selected"):tr(zh,en)+" ›",`data-pick-kind="${key}" class="kv-next" aria-pressed="${on}" aria-label="${esc(tr(zh,en)+" · "+name(get(x.to)))}"`);
+      const list=w[id],needs=w.needsPattern&&["symptom","condition"].includes(id);
+      if(needs)return gap("這張卡沒有直接寫症狀或病症。先在「中醫證型」選一個,再看那個證型寫了什麼。","This card lists no symptoms or conditions. Pick a pattern first.");
+      if(id==="region"){
+        const tags=w.system.map(t=>arr(K.symptomTaxonomy.categories).find(c=>c.id===t)).filter(Boolean).map(t=>tr(t.name_zh,t.name_en));
+        return (tags.length?`<p>${esc(tr("症狀分類","Symptom category"))}: ${esc(tags.join(" / "))}</p>`:"")+(w.region.length?`<p>${esc(tr("相關檢查的部位","Regions of the linked exams"))}: ${esc(w.region.map(regionName).join(" / "))}</p>`:gap("沒有接得到部位的理學檢查","No linked exam gives a region"));
+      }
+      if(id==="condition")return (list.length?`<p class="kv-caption">${esc(tr("卡片寫到的關聯,不等於診斷。","Related on the card. Not a diagnosis."))}</p>`:gap("沒有直接關聯的病症卡","No directly linked condition"))+
+        list.map(x=>row(x,w.kind==="condition"?"":w.layers.includes("exam")?pickBtn(x,"condition",x.to===w.chosenCondition,"只看這個","Focus on this"):go(x,"condition"))).join("");
+      if(id==="exam")return list.length?list.map(x=>row(x,go(x,"exam"))).join(""):gap("沒有接到理學檢查","No linked physical exam");
+      if(id==="reading")return list.length?list.map(x=>{const e=get(x.to);return `<div class="kv-step kv-text"><h5>${openButton(x.to)}</h5><b>${esc(tr("陽性發現","Positive finding"))}</b>${both(e,"positive_finding")}<b>${esc(tr("限制","Limitations"))}</b>${both(e,"limitations")}</div>`;}).join(""):gap("沒有接到理學檢查,所以沒有判讀","No linked exam to interpret");
+      if(id==="flags")return list.length?list.map(x=>{const n=G.nodes.get(x.to);
+        const rows=n.kind==="symptom"?`<div class="kv-alert">${lines(n.r,"red_flags")}</div>`:root.ACUTING_KNOWLEDGE_API?.redFlagsHtml?.(n.r)||`<div class="kv-alert">${lines(n.r,"red_flags")}</div>`;
+        return `<div class="kv-step kv-text"><h5>${openButton(x.to)}</h5>${rows.replace(/^\s*<details/,"<details open")}</div>`;}).join(""):gap("這幾張卡沒有登錄警訊。沒有登錄不代表沒有危險。","No red flags recorded on these cards. That does not mean there is no danger.");
+      if(id==="pattern")return list.length?list.map(x=>row(x,pickBtn(x,"pattern",x.to===w.chosenPattern,w.layers.includes("treatment")?"看治療知識":"選這個證型",w.layers.includes("treatment")?"Treatment knowledge":"Choose this pattern"))).join(""):gap("沒有直接關聯的證型卡","No directly linked pattern");
+      if(id==="treatment"){
+        if(!w.chosenPattern)return gap("先在「中醫證型」選一個。","Pick a pattern first.");
+        const of=k=>list.filter(x=>G.nodes.get(x.to).kind===k).map(x=>row(x)).join("")||gap("這張證型卡沒有寫","Not recorded on this pattern card");
+        return `<p class="kv-warn">${esc(tr("以下是證型卡上的學習知識,不是這位病人的處方。","Study knowledge from the pattern card. Not a prescription for a patient."))}</p>
+          <p><b>${esc(name(get(w.chosenPattern)))}</b></p><h5>${esc(tr("方劑","Formulas"))}</h5>${of("formula")}<h5>${esc(tr("穴位","Points"))}</h5>${of("point")}`;
+      }
+      const target={symptom:"symptom",differ:"pattern"}[id];
+      return list.length?list.map(x=>row(x,target?go(x,target):"")).join(""):gap("沒有直接關聯","No direct link");
+    }
+    function drawWalk(){
+      const box=page.querySelector(".kv-walk"),at=path.at(-1);
+      if(!box||!at)return;
+      const w=walk(K,graphData(),at.start,at.pick);
+      if(!w)return;
+      const count=id=>({region:w.region.length+w.system.length,treatment:w.chosenPattern?w.treatment.length:"—"})[id]??(w.needsPattern&&["symptom","condition"].includes(id)?"—":w[id].length);
+      const trail=path.map(p=>name(graphData().nodes.get(p.start).r)+(p.pick.condition?" › "+name(graphData().nodes.get(p.pick.condition).r):"")+(p.pick.pattern?" › "+name(graphData().nodes.get(p.pick.pattern).r):""));
+      const back=path.length>1||entry!=="symptom"||at.pick.condition||at.pick.pattern;
+      box.innerHTML=`<h4>${esc(tr("症狀樹","Symptom path"))}</h4>${back?button("walk-back","","← "+tr("上一層","Back")):""}
+        <p class="kv-trailline" role="status">${esc(trail.at(-1))}</p>${path.length>1||entry!=="symptom"?`<p>${openButton(at.start)}</p>`:""}
+        ${w.layers.map((id,i)=>button("layer",id,(i+1)+". "+tr(...LAYER_NAMES[id])+" · "+count(id),`class="kv-layer${id==="flags"?" kv-layer-alert":""}" aria-expanded="${at.open===id}"`)+(at.open===id?`<div class="kv-layer-body">${layerBody(id,w)}</div>`:"")).join("")}`;
+      savePath();
+    }
+    const focusOn=(action,value)=>{const b=[...host.querySelectorAll(`[data-kv="${action}"]`)].find(x=>x.value===value);if(b){b.focus({preventScroll:true});b.scrollIntoView({block:"nearest"});}};
+    function walkAction(kind,b){
+      const v=b.value,at=path.at(-1);
+      if(kind==="entry"){entry=v;path=[];find="";bucket="";savePath();if(v==="symptom")show();drawEntry();return focusOn("entry",v);}
+      if(kind==="bucket"){bucket=bucket===v?"":v;savePath();drawEntry();return focusOn("bucket",v);}
+      if(kind==="start"){path=[{start:v,pick:{},open:""}];drawEntry();return page.querySelector(".kv-walk button")?.focus();}
+      if(kind==="layer")at.open=at.open===v?"":v;
+      if(kind==="pick"){
+        const key=b.dataset.pickKind,on=at.pick[key]===v,pick={...at.pick};
+        if(on)delete pick[key];else pick[key]=v;
+        if(key==="condition")delete pick.pattern;
+        const order=LAYERS[graphData().nodes.get(at.start).kind];
+        at.pick=pick;if(!on)at.open=key==="condition"?"exam":order.includes("treatment")?"treatment":"symptom";
+        drawWalk();return focusOn("layer",at.open);
+      }
+      if(kind==="walk"){path.push({start:v,pick:{},open:""});drawWalk();return page.querySelector(".kv-walk button")?.focus();}
+      if(kind==="walk-back"){
+        if(at.pick.pattern){const p=at.pick.pattern;delete at.pick.pattern;at.open="pattern";drawWalk();return focusOn("pick",p);}
+        if(at.pick.condition){const c=at.pick.condition;delete at.pick.condition;at.open="condition";drawWalk();return focusOn("pick",c);}
+        const from=path.pop();
+        if(path.length){drawWalk();return focusOn("walk",from.start);}
+        savePath();drawEntry();return focusOn("start",from.start);
+      }
+      drawWalk();return focusOn(kind,v);
+    }
+    /* 點去原卡再返回:回到同一層、同一個按鈕、同一個捲動位置 */
+    if(isSym){
+      host.addEventListener("click",e=>{const b=e.target.closest('.kv-walk [data-kv="open"], .kv-walk a');if(b)restore={y:scrollY,v:b.value||b.getAttribute("href")};},true);
+      root.addEventListener("hashchange",()=>{
+        if(location.hash!=="#ws/symptom"||!restore)return;
+        const {y,v}=restore;restore=null;
+        setTimeout(()=>{scrollTo({top:y,behavior:"instant"});[...host.querySelectorAll('.kv-walk [data-kv="open"], .kv-walk a')].find(x=>(x.value||x.getAttribute("href"))===v)?.focus({preventScroll:true});},60);
+      });
+      host.addEventListener("input",e=>{if(!e.target.matches("[data-kv-find]"))return;find=e.target.value;const at=e.target.selectionStart;drawEntry();const n=page.querySelector("[data-kv-find]");n.focus();n.setSelectionRange(at,at);});
     }
 
     const openButton = id => {
@@ -321,7 +477,7 @@
       const tableMatches=choices.every(id=>current.compares.includes(id));
       const clue=tableMatches && current.dimensions.find(d=>["主症","Chief pattern cue / 主辨證線索"].includes(d));
       if(clue && choices.some(id=>current.cells?.[id]?.[clue])) {
-        fields.unshift(["原表主症","Original cues",p=>esc(current.cells[p.id]?.[clue]||"—")]);
+        fields.unshift(["原表主症","Original cues",p=>pair(current.cells[p.id]?.[clue],"")]);
       }
       const interview=shared.map(s=>`<details><summary>${esc(name(s))}</summary>
         ${pairRows.map(p=>{
@@ -403,6 +559,7 @@
       const b=e.target.closest("button[data-kv]");
       if(!b)return;
       const v=b.value;
+      if(["entry","bucket","start","layer","pick","walk","walk-back"].includes(b.dataset.kv))return walkAction(b.dataset.kv,b);
       switch(b.dataset.kv){
         case "all":case "group":
           group=groups.get(v);input.value="";
@@ -438,8 +595,8 @@
       }
     });
     input.addEventListener("input",()=>{group=null;show();});
-    input.addEventListener("knowledge-select",e=>{input.value="";group=null;choose(e.detail);});
-    return ()=>show();
+    input.addEventListener("knowledge-select",e=>{input.value="";group=null;if(isSym&&entry!=="symptom"){entry="symptom";path=[];drawEntry();}choose(e.detail);});
+    return ()=>{if(!isSym||entry==="symptom")show();drawEntry();};
   }
-  root.AcuTingExplorer={mount,catalog,graph,navigate,referenceDialog,openDiagnosis};
+  root.AcuTingExplorer={mount,catalog,graph,walk,LAYERS,navigate,referenceDialog,openDiagnosis};
 })(globalThis);
