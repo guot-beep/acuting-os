@@ -1,6 +1,6 @@
 # C8 臨床安全判斷引擎:回歸測試與待審修正
 
-> REVIEW_ONLY,Production Authorization = NOT_GRANTED。全部虛構資料,沒有讀病例、沒有連 D1。
+> 2026-12-24 Ting「不等SOL擬自行決定」:SOL 最終驗收的三題改由 Claude 裁定(見「要裁定」),通過後落 main。全部虛構資料,沒有讀病例、沒有連 D1。
 > C8 **沒有動** `js/avs.js` 與衛教契約,修正只以 patch 形式放在這裡。
 >
 > **2026-12-23 更新**:Ting 裁定「C7 先單獨落地」,`c7-avs-safety` 已併入 main(`44c442cf`)。
@@ -23,7 +23,7 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 
 ## 整合候選版(RC,2026-12-23)
 
-分支 `claude/c8-rev2-rc-20261223`,從 main `fb32753b` 開出,**三份 patch 已實際套用**,一份一個 commit。沒有併 main、沒有部署。
+分支 `claude/c8-rev2-rc-20261223`,從 main `fb32753b` 開出,**三份 patch 已實際套用**,一份一個 commit。2026-12-24 併入 main `7dcc3e3e` 後重驗。
 
 | commit | 內容 | 原始 commit(審核分支) |
 |---|---|---|
@@ -34,15 +34,15 @@ node scripts/test-c8-clinical-safety.js --target=proposal    # 提案
 
 ```
 node scripts/test-c8-rc-integration.js      # 68/68:命令列=網站、SOL 裁定、紙本說法、舊定稿重印、退回相容
-node scripts/test-c8-rev2-safety.js --tree  # 233/233,量工作樹裡真的檔案
+node scripts/test-c8-rev2-safety.js --tree  # 234/234,量工作樹裡真的檔案
 ```
 
-- **CI 有一步是紅的,而且是預期的**:`test-avs-checkout.js` 168/169,紅的那條是「no longer on chemo」,SOL Q2 已改語意、契約有登記。
-  那支是既有的 CI 閘門,任務單寫明不得修改,所以改法只放在 `ci_contract_rc.patch`(舊寫法留著、登記過的改驗新語意、並把 68 條接進 CI),**等核准才套**。
+- **CI 測試改了一條預期**(`ci_contract_rc.patch`,2026-12-24 核准並套用):`test-avs-checkout.js` 的「no longer on chemo」依 SOL Q2 改驗新語意,舊寫法留在清單;68 條整合測試接進 CI。
+- **原 181 條有一條改了範圍**:「正式站沒有載入衛教契約」原本掃整個 `js/`,D41 的原型進 main 後就會紅。改看 `index.html` 真的載入的檔案,已登記在 `rev2_contract.json`。
 - **舊定稿重印**:內容逐字不變。但「能不能印」的檢查變了:舊定稿文字裡如果夾了顯示代號或 `ear.` 這類代碼,以前會印,現在會擋;代號是 `LI` 這種短代號的,以前每份都擋,現在會印。
 - **命令列產生器 v1 → v2**:27 個虛構病例,v1 沒有一個跟網站相同(腫瘤段照印、狀態不明的藥照印、劑量沒填印「依醫囑」、SOAP 開的方不印、追蹤題目照印);v2 27/27 逐字相同。「近況小結」不再自成一段,改列在「居家照護計畫」。
 - **退回**:照順序 revert 四個程式 commit 就回到 main 的檔案。唯一差別:RC 上線期間定稿、而且沒有用藥列的那幾份,退回後重印會少掉單獨印的注意事項(資料不會壞)。
-- 原 181 條量工作樹是 163/181:6 條在契約裡,另 12 條屬於 R4 衛教契約(`contract_c8_on_c7.patch`),不在這次範圍。
+- 原 181 條量工作樹是 162/181:7 條在契約裡,另 12 條屬於 R4 衛教契約(`contract_c8_on_c7.patch`),不在這次範圍。
 
 ## Rev 2(SOL 2026-12-23 裁定後)
 
@@ -213,7 +213,9 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 | Ting | 「要確認」的抗凝血寫法(例如 not taking warfarin as prescribed),病人紙本那段要不要預設勾選 | **已裁定:維持預設勾選**,醫師可取消(2026-12-23);Rev 2 已是這樣 |
 | Ting | 診前單改用同一份藥名對照 | **已裁定:准**(2026-12-23);`preshift_c8_rev2.patch` |
 | SOL | 命令列產生器跟網站用同一套判讀 | **已裁定:修**(2026-12-23 RC 第 8 點);RC 已含 |
-| SOL | `ci_contract_rc.patch`(改既有 CI 測試的一條預期,並接上 68 條) | **待裁** |
+| Claude(Ting 12/24 授權) | `ci_contract_rc.patch`(改既有 CI 測試的一條預期,並接上 68 條) | **核准,已套用**:舊寫法留在清單,登記過的改驗新語意 |
+| Claude(Ting 12/24 授權) | 「曾用 warfarin」寫在旗標時預設勾選、用藥帳標已停時預設不勾,要不要統一 | **不統一,維持現狀**:旗標是自由文字,看不出停多久,寧可多印;用藥帳「已停」是醫師明確選的狀態,列在醫師端確認即可 |
+| Claude(Ting 12/24 授權) | RC 是否通過最終驗收 | **通過的條件**:併入最新 main 後完整 CI 全過、畫面重看過 |
 | Ting | 病人只有西藥時,「請依本次提供的方式使用中藥或營養品」仍預設勾選,要不要改 | **待裁**;沒改 |
 
 ## 剩餘風險

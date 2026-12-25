@@ -81,6 +81,17 @@
     "SOL 必要案例/no longer on chemo → L2 post_treatment(active_chemotherapy)",
     "紙本/no longer on chemo → 沒列/不印"
    ]
+  },
+  {
+   "suite": "test-c8-clinical-safety.js",
+   "id": "契約/正式站沒有載入衛教契約,也沒有呼叫 Mode B",
+   "was": "js/ 底下任何一個檔案都不能提到衛教契約或 Mode B 的函式",
+   "now": "正式頁面(index.html)實際載入的檔案,都不能提到衛教契約、衛教畫面或 Mode B 的函式",
+   "sol_clause": "不是 SOL 裁定改的:D41 衛教架構由 Ting 2026-12-24 核准",
+   "reason_zh": "D41 的原型 js/patient-education-ui.js 進了 main,但 index.html 沒有載入;舊檢查掃整個 js/ 資料夾,把沒上線的原型也算進去。改成只看正式頁面真的載入的檔案,限制沒有放寬",
+   "replaced_by": [
+    "原 181 條/正式頁面載入的檔案都沒有衛教契約、衛教畫面與 Mode B"
+   ]
   }
  ],
  "c7_suite_files": [

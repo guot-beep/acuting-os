@@ -201,6 +201,12 @@ const S181 = { before: suite(ROOT, "--target=main"), c7: suite(ROOT, "--target=c
 check("原 181 條", "案例數還是 181", () => Object.values(S181).every((s) => s.total === 181 && s.pass + s.fails.length === 181) || JSON.stringify(Object.fromEntries(Object.entries(S181).map(([k, s]) => [k, [s.pass, s.fails.length, s.total]]))));
 const superseded = CONTRACT.superseded.filter((x) => x.suite === "test-c8-clinical-safety.js").map((x) => x.id).sort();
 check("原 181 條", "rev2 沒過的,剛好是 rev2_contract.json 列的那幾條", () => { const got = S181.rev2.fails.map((x) => x.replace(/^\[.*?\] /, "")).sort(); return JSON.stringify(got) === JSON.stringify(superseded) || `實際:${got.join(" | ")}`; });
+check("原 181 條", "正式頁面載入的檔案都沒有衛教契約、衛教畫面與 Mode B", () => {
+  const list = [...read("index.html").matchAll(/<script[^>]+src="([^"?]+\.js)[^"]*"/g)].map((m) => m[1]).filter((f) => !/^https?:/.test(f));
+  if (list.length < 40 || !list.includes("app.js") || !list.includes("js/avs.js")) return `只解析到 ${list.length} 個檔案,不能算通過`;
+  const hit = [["index.html", read("index.html")], ...list.map((f) => [f, read(f)])].filter(([, t]) => /patient-education-(contract|ui)|AcuTingPatientEducation|buildPosterDraftPrompt|buildIllustrationPrompt/.test(t)).map(([f]) => f);
+  return !hit.length || hit.join("、");
+});
 put(run, "scripts/test-avs-checkout.js", show(SHA.main, "scripts/test-avs-checkout.js")); put(run, "scripts/generate-avs.js", read("scripts/generate-avs.js"));
 for (const f of CONTRACT.c7_suite_files) put(run, f, read(f));
 const c7 = node(run, "scripts/test-avs-checkout.js"), c7m = c7.match(/(\d+) passed, (\d+) failed/) || die("C7 測試沒跑完:" + c7.slice(-400)), c7fails = [...c7.matchAll(/✗ FAIL: (.*)$/gm)].map((x) => x[1].trim());
