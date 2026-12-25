@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p20-board-gap-cards-20261223",
-  "base_main_sha": "3c1bb49c",
+  "base_main_sha": "a29837b0",
   "created_at": "2026-12-23",
   "scope": "NCBAHM 2026 Board Exam gap cards: 17 BIO Appendix A conditions (batch1), 17 BIO Appendix C supplements (batch2), and 1 ACPL Appendix A extra point ex.ue18 Jianqian/Jianneiling (batch3).",
   "precheck_synonym_audit": {
@@ -216,6 +216,300 @@
     "gaps": [
       "cond.implanted_devices: Exact page number in CCAOM Clean Needle Technique Manual (7th ed.) for pacemaker/ICD electroacupuncture avoidance could not be verified from local repo files; left unnumbered pending physical manual lookup.",
       "ex.ue18: Layer-by-layer anatomical depths and Deadman textbook verification remain pending (local Bastyr AP Point Book does not include Jianqian)."
+    ]
+  },
+  "sol_round12_all35_revision": {
+    "reviewed_at": "2026-12-24",
+    "mode": "REVIEW_ONLY_STAGING",
+    "production_authorization": "NOT_GRANTED",
+    "totals": {
+      "total_cards": 35,
+      "revised_approve_with_edits_29": 29,
+      "rebuilt_from_sol_reject_6": 6,
+      "unconditional_sol_approved": 0,
+      "note": "All 35 items incremented to revision=2 for SOL Round 2 re-review. cond.labor_preparation additionally requires obstetric-background clinician sign-off; ex.ue18 remains safety-locked in staging without depth/angle guidance."
+    },
+    "ledger_35": [
+      {
+        "id": "cond.burns",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "TBSA >10% vs >=10%, alkali liquefactive necrosis, first aid, unverified PMID 43118194",
+        "revised_fields": "summary, western_pathology, western_context, risk_factors, red_flags, acupuncture_scope, sources",
+        "evidence": "ABA (PMID 33022054), StatPearls 28613524/29763063, MedlinePlus 000030, case PMID 42272806",
+        "remaining_gap": "PMID 43118194 removed (unverified); awaiting SOL re-review"
+      },
+      {
+        "id": "cond.post_bariatric_surgery",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Persistent vomiting/thiamine urgency, procedure-specific malabsorption, herbal bioavailability",
+        "revised_fields": "western_pathology, western_context, red_flags (2-tier), sources",
+        "evidence": "BOMSS 2020 (PMID 32743907)",
+        "remaining_gap": "Chinese herbal decoction bioavailability post-bariatric unverified; awaiting SOL re-review"
+      },
+      {
+        "id": "cond.peritonitis",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "IP antibiotics for PD peritonitis, no-analgesia myth, archived PMID 28846337",
+        "revised_fields": "summary, western_context, red_flags, acupuncture_scope, sources",
+        "evidence": "ISPD 2022 (PMID 35264029), Cochrane Analgesia (PMID 21249672)",
+        "remaining_gap": "AASLD SBP current guideline URL optional; awaiting SOL re-review"
+      },
+      {
+        "id": "cond.foodborne_illness",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "B. cereus emetic vs diarrheal, urgent vs emergency RF split, clinic IC",
+        "revised_fields": "etiology, red_flags, acupuncture_scope.precautions, sources",
+        "evidence": "CDC Food Safety, CDC Botulism, CDC Norovirus",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.giardiasis",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Asymptomatic non-treatment, unverified 20-40% lactose stat, severe dehydration emergency",
+        "revised_fields": "summary, western_context, red_flags (2-tier), sources",
+        "evidence": "CDC Giardia Clinical Care & Treatment",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.enterobiasis",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "OTC pyrantel pamoate, <2yo/pregnancy check, RLQ emergency triage",
+        "revised_fields": "summary, western_context, red_flags (emergency), acupuncture_scope, sources",
+        "evidence": "CDC Pinworm Clinical Overview, NIDDK Appendicitis",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.chlamydia",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Abstinence rules, >60d most recent partner, pregnancy TOC 4w + 3m, female <25 screening scope",
+        "revised_fields": "western_context, risk_factors, sources",
+        "evidence": "CDC STI Treatment Guidelines — Chlamydia",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.gonorrhea",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Intracellular phrasing, 7d abstinence + >60d partner, ocular gonorrhea emergency RF",
+        "revised_fields": "etiology, western_context, red_flags (+ocular), sources",
+        "evidence": "CDC STI Treatment Guidelines — Gonorrhea Adults",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.suicidal_ideation",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Aliases, no neurobiomarker, current ideation emergency + EMS handoff, safety plan",
+        "revised_fields": "aliases, western_pathology, risk_factors, red_flags, western_context, acupuncture_scope, sources",
+        "evidence": "NIMH 5 Action Steps, NIMH Suicide Prevention",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.opioid_use_disorder",
+        "sol_decision": "REJECT A / APPROVE_WITH_EDITS B",
+        "original_issue": "Cochrane protocol PMC6486042 misrepresented as review; incomplete overdose/naloxone + fentanyl ZH error",
+        "revised_fields": "summary, western_context, red_flags, acupuncture_scope (insufficient), sources",
+        "evidence": "CDC OUD Treatment, CDC Naloxone, PMID 33912273 (labeled pilot non-OUD)",
+        "remaining_gap": "Rebuilt from REJECT; awaiting SOL Round 2 re-review"
+      },
+      {
+        "id": "cond.pediculosis",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Subspecies taxonomy, head vs pubic pediculicides, eyelash & pediatric child-safety RF",
+        "revised_fields": "etiology, western_context, red_flags (+eyelash/child safety), sources",
+        "evidence": "CDC Head Lice Clinical Care, CDC Ectoparasitic STI Guidelines",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.melanocytic_nevus",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Melanoma can be <6 mm, biopsy by dermatologist, melanoma vs nevus risk factors, archived PMID",
+        "revised_fields": "western_context, risk_factors, red_flags, sources",
+        "evidence": "AAD ABCDEs of Melanoma, CCAHM CNT Manual",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.measles",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Day 0 infectious period, AIIR + N95 regardless of immunity, ventilation clearance, PEP contraindications, WA immediate reporting, immune amnesia",
+        "revised_fields": "etiology, western_pathology, western_context, risk_factors, red_flags, acupuncture_scope, sources",
+        "evidence": "CDC Measles Clinical Overview, Infection Control, Pink Book Ch. 13, Surv Manual Ch. 7, WA DOH PDF, PMID 31672891",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.mrsa_infection",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Beta-lactam resistance scope, I&D primary, daptomycin not for pneumonia",
+        "revised_fields": "summary, western_context, acupuncture_scope, sources",
+        "evidence": "CDC MRSA, IDSA SSTI (PMID 24973422), DailyMed Daptomycin SPL",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.breast_lump",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "ACR age tiers (<30/30-39/>=40), negative imaging caveat, any palpable mass, sepsis emergency RF, remove sym.chest_pain",
+        "revised_fields": "sign_symptom_ids, western_context, red_flags (3-item), sources",
+        "evidence": "ACR Palpable Breast Masses (PMID 37236740)",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "cond.labor_preparation",
+        "sol_decision": "REJECT / REJECT",
+        "original_issue": "36w vs term contradiction, traditional vs modern point evidence (BL67/GB21 no contraindication in Point Book), preeclampsia symptom referral independent of BP",
+        "revised_fields": "summary, western_context, red_flags (3-tier), acupuncture_scope (insufficient), sources",
+        "evidence": "NICHD, Cochrane PMID 29036756, CCAHM CNT Manual, CDC Maternal Warnings, ACOG PMID 30575639",
+        "remaining_gap": "Rebuilt from REJECT; requires obstetric-background clinician review before SOL re-review"
+      },
+      {
+        "id": "cond.implanted_devices",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Whole-body EA avoidance (incl. distal limbs), breast capsular contracture causality, PJI despite CNT, filler/Botox red flags, emergency CPR/AED without supine mandate, ICD code scope",
+        "revised_fields": "icd_hint, summary, etiology, western_pathology, western_context, red_flags, acupuncture_scope (clinical_judgment), sources",
+        "evidence": "CCAHM CNT Manual (DocID=10950), FDA Breast Implants/Fillers/Botox, PMC13299824, PMID 15670973, 42077234, 39699410",
+        "remaining_gap": "CNT printed p.47 cited per SOL check of DocID=10950; awaiting SOL re-review"
+      },
+      {
+        "id": "ex.ue18",
+        "sol_decision": "REJECT / REJECT",
+        "original_issue": "P0 unsafe unverified depths/angles/electric-to-fingertips from commercial site; moxa/systemic claims",
+        "revised_fields": "display_code, anatomy, needling, acumethod, techniqueNotes, moxa, patterns, cautions, evidence, pointIdentity, sources, field_sources",
+        "evidence": "NCBAHM ACPL Outline, CCAHM CNT Manual, PMC5911139, Bastyr Therapeutics Notes p.35/p.140",
+        "remaining_gap": "REJECTED — remains safety-locked in staging with ALL depths/angles removed pending qualified anatomical/textbook source (Deadman)"
+      },
+      {
+        "id": "supp.vitamin_c",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Nutritional vs treatment dose, kidney stone nuance, POC glucose lab confirm, niacin/simvastatin scope",
+        "revised_fields": "typical_dose_range, key_safety_notes, sources",
+        "evidence": "NIH ODS, PMID 26463139, 25127026, 30661388, 23592361",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.potassium",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "99 mg not legal/safe limit, salt substitutes, asymptomatic hyperkalemia emergency, ZH 飲食足夠攝取量",
+        "revised_fields": "typical_dose_range, evidence_snapshot, key_safety_notes, interaction_focus, sources",
+        "evidence": "NIH ODS, MedlinePlus 001179, PMID 34292479",
+        "remaining_gap": "PMID 25047526 removed (full text not verified); awaiting SOL re-review"
+      },
+      {
+        "id": "supp.l_glutamine",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Endari Rx scope vs OTC, REDOXS IV+enteral ICU scope, chest pain emergency, postinfectious IBS-D source",
+        "revised_fields": "typical_dose_range, evidence_snapshot, evidence_source, key_safety_notes, sources",
+        "evidence": "DailyMed Endari SPL, NEJM REDOXS 23594003, Gut 30108163, MedlinePlus 003079",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.l_lysine",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Overgeneralized >1-3g dose, remove unverified calcium interaction, add ocular herpes same-day urgent referral",
+        "revised_fields": "typical_dose_range, evidence_snapshot, key_safety_notes, interaction_focus, sources",
+        "evidence": "PMC6419779, PMID 33000161, NEI Corneal Conditions",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.choline",
+        "sol_decision": "APPROVE_WITH_EDITS A / APPROVE B",
+        "original_issue": "Distinguish distinct choline compounds (not synonyms), hepatic TMA->TMAO pathway",
+        "revised_fields": "common_forms, aliases, key_safety_notes[1], sources",
+        "evidence": "NIH ODS, PMC10025538",
+        "remaining_gap": "B already approved; awaiting SOL A re-review"
+      },
+      {
+        "id": "supp.collagen",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Replace uniform 2.5-15g with cited study doses (2/8/10g, 40mg UC-II), high RoB, KDIGO 2024 CKD source",
+        "revised_fields": "typical_dose_range, evidence_snapshot, key_safety_notes[1], sources",
+        "evidence": "KDIGO 2024 (PMID 38490803) + existing OA reviews",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.digestive_enzymes",
+        "sol_decision": "REJECT A / APPROVE_WITH_EDITS B",
+        "original_issue": "Pancrelipase citation cannot support bromelain/papain/alpha-galactosidase; split by ingredient & FDA labeling",
+        "revised_fields": "typical_dose_range, dose_source, key_safety_notes, interaction_focus, sources",
+        "evidence": "DailyMed CREON/Acarbose/Miglitol SPLs, MSKCC Bromelain, StatPearls 30521237",
+        "remaining_gap": "Rebuilt from REJECT; papain bleeding evidence unestablished; awaiting SOL re-review"
+      },
+      {
+        "id": "supp.guarana",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "FDA 400mg adult context, ZH adenosine sync, bleeding evidence nuance, caffeine toxicity emergency RF",
+        "revised_fields": "typical_dose_range, key_safety_notes, interaction_focus, sources",
+        "evidence": "MedlinePlus 935, ACOG 20664420, FDA Caffeine Update",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.saw_palmetto",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Inverted PMID 36304597 bleeding conclusion, remove unsourced 85-95%, theoretical 5-ARI overlap, urinary retention RF",
+        "revised_fields": "common_forms, key_safety_notes, interaction_focus, sources",
+        "evidence": "NCCIH, Cochrane 37345871, PMID 36304597 (corrected direction), PMC10324748, NIDDK",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.valerian",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "NCCIH direct dose_source, CNS respiratory emergency, chronic withdrawal note, remove unverified <3yo LiverTox claim",
+        "revised_fields": "typical_dose_range, dose_source, key_safety_notes (3-item), sources",
+        "evidence": "NCCIH, LiverTox NBK548255, AASM 27998379, PMID 33086877",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.arnica_homeopathic",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Labeling != purity/safety, add pregnancy/lactation & 2-week pre-op stop, helenalin not alkaloid",
+        "revised_fields": "typical_dose_range, key_safety_notes, interaction_focus",
+        "evidence": "MedlinePlus 721, NCCIH Homeopathy",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.nux_vomica_homeopathic",
+        "sol_decision": "APPROVE_WITH_EDITS A / REJECT B",
+        "original_issue": "ZH strychnine/brucine misnomer, universal avoidance of raw/low-dilution, immediate poison-control without waiting & no vomiting",
+        "revised_fields": "common_forms, typical_dose_range, key_safety_notes, sources",
+        "evidence": "FDA Homeopathic Products, CDC Strychnine, LiverTox PMID 37011123, NCCIH",
+        "remaining_gap": "Rebuilt from REJECT; awaiting SOL re-review"
+      },
+      {
+        "id": "supp.wild_yam",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "RCT mechanism overclaim, adulteration overstatement, strengthen estrogen-sensitive avoidance",
+        "revised_fields": "evidence_snapshot, key_safety_notes, sources",
+        "evidence": "MedlinePlus 970, Wild Yam RCT PMID 11428178",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.dhea",
+        "sol_decision": "REJECT / REJECT",
+        "original_issue": "P0 inverted anticoagulant flag vs MedlinePlus 331; missing endometriosis/fibroids/liver/metabolic/CYP3A4/INTRAROSA warnings; no Mayo Clinic",
+        "revised_fields": "common_forms, typical_dose_range, evidence_snapshot, key_safety_notes, interaction_focus (possible_bleeding_concern), sources",
+        "evidence": "MedlinePlus 331, DailyMed INTRAROSA SPL, WADA Prohibited List (Mayo Clinic excluded per project rule)",
+        "remaining_gap": "Rebuilt from REJECT; NCAA current list unverified; awaiting SOL re-review"
+      },
+      {
+        "id": "supp.same",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Research dose 800-1600 vs OA separation, serotonin syndrome emergency & bipolar mania signs",
+        "revised_fields": "typical_dose_range, dose_source, key_safety_notes, sources",
+        "evidence": "NCCIH SAMe, Cochrane 27727432/19821403, PMC4994794, MedlinePlus 007272",
+        "remaining_gap": "Awaiting SOL re-review"
+      },
+      {
+        "id": "supp.five_htp",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Historical dose != safe range, missing CNS depressant slowed breathing note, serotonin emergency, anticoagulant->insufficient_data",
+        "revised_fields": "typical_dose_range, key_safety_notes (3-item), interaction_focus, sources",
+        "evidence": "MedlinePlus 794, MedlinePlus 007272, PMC5580516",
+        "remaining_gap": "PMID 42654296 removed (full text not verified); awaiting SOL re-review"
+      },
+      {
+        "id": "supp.yohimbine",
+        "sol_decision": "APPROVE_WITH_EDITS / APPROVE_WITH_EDITS",
+        "original_issue": "Yohimbe vs yohimbine identity, 11/49 denominator for 23-147%, CV emergency, anticoagulant->insufficient_data, ZH OTC ED sync",
+        "revised_fields": "name_en, typical_dose_range, evidence_snapshot, key_safety_notes, interaction_focus, sources",
+        "evidence": "NCCIH Yohimbe, Cohen 2016 PMID 26391406, Cal Poison Control PMID 20442348",
+        "remaining_gap": "Awaiting SOL re-review"
+      }
     ]
   }
 }

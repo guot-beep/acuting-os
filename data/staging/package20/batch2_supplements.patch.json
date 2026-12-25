@@ -3,7 +3,7 @@
   "package_id": "package20_board_gap_cards",
   "batch": "batch2",
   "branch": "antigravity/p20-board-gap-cards-20261223",
-  "base_main_sha": "3c1bb49c",
+  "base_main_sha": "a29837b0",
   "scope": "NCBAHM 2026 BIO Appendix C gap supplements (17 new draft supp.* cards, entire collection high-risk safety tier)",
   "items": [
     {
@@ -31,38 +31,39 @@
           "緩衝型礦物質抗壞血酸鹽（鈉鹽／鈣鹽）",
           "微脂體維生素 C"
         ],
-        "typical_dose_range_en": "Adult RDA: 90 mg/day (men), 75 mg/day (women), +35 mg/day for smokers; adult UL: 2,000 mg/day from food and supplements combined (NIH ODS).",
-        "typical_dose_range_zh": "成人每日建議攝取量（RDA）：男性 90 毫克、女性 75 毫克、吸菸者另加 35 毫克；成人每日上限攝取量（UL）為食物與補充劑合計 2,000 毫克（美國國家衛生院膳食補充劑辦公室）。",
+        "typical_dose_range_en": "Nutritional intake references (NOT disease-treatment doses): Adult RDA is 90 mg/day (men), 75 mg/day (women), +35 mg/day for smokers; adult UL is 2,000 mg/day total intake from food and supplements combined (NIH ODS).",
+        "typical_dose_range_zh": "成人一般營養參考值（非治病劑量）：每日建議攝取量（RDA）為男性 90 毫克、女性 75 毫克、吸菸者另加 35 毫克；成人每日上限攝取量（UL）為食物與補充劑合計 2,000 毫克（美國國家衛生院膳食補充劑辦公室）。",
         "dose_source": {
           "name": "NIH ODS",
           "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
         },
         "key_safety_notes": [
           {
-            "note_en": "High intakes (>2,000 mg/day UL) commonly cause osmotic diarrhea, nausea, and abdominal cramps; supplemental vitamin C may increase urinary oxalate and calcium oxalate kidney stone risk in susceptible individuals (especially men or history of nephrolithiasis).",
-            "note_zh": "超過每日上限（2,000 毫克）常見滲透性腹瀉、噁心與腹絞痛；高劑量補充可能增加尿草酸排泄，升高易感族群（特別是有腎結石病史者）草酸鈣腎結石風險。",
+            "note_en": "High intakes (>2,000 mg/day UL) can cause osmotic diarrhea, nausea, and abdominal cramps and may increase urinary oxalate. Kidney stone findings are inconsistent, although observational studies in men report an association with higher intake; patients with renal impairment, hyperoxaluria, or a history of kidney stones should avoid unsupervised high-dose supplementation.",
+            "note_zh": "高劑量（超過每日 2,000 毫克上限）可能引起腹瀉、噁心與腹絞痛，並可能增加尿草酸排泄。腎結石研究結果並非完全一致，但部分男性觀察性研究顯示較高攝取量與結石風險增加相關；腎功能不全、高草酸尿或腎結石病史者不宜自行使用高劑量補充品。",
             "interaction_flags": [
               "kidney_stone_history",
+              "renal_impairment_hyperoxaluria",
               "iron_overload_hemochromatosis"
             ],
             "source": {
-              "name": "NIH ODS",
-              "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
+              "name": "NIH ODS / PubMed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/26463139/"
             }
           },
           {
-            "note_en": "Enhances non-heme iron absorption (caution in hemochromatosis); high-dose antioxidant supplements during chemotherapy or radiation require oncology review, and antioxidants may blunt statin/niacin HDL benefits (NIH ODS). High-dose intravenous vitamin C can cause falsely elevated point-of-care glucometer readings (PMID 25127026; PMID 25162951), and rare case reports describe possible warfarin resistance with ascorbic acid (PMID 23592361).",
-            "note_zh": "可促進非血基質鐵吸收（血色素沉著症病人慎用）；化療或放射治療期間使用高劑量抗氧化補充劑須由腫瘤科評估，抗氧化劑亦可能影響特定降脂療程（美國國家衛生院膳食補充劑辦公室）。高劑量靜脈維生素 C 可造成床邊血糖試紙假性偏高（PMID 25127026；PMID 25162951），另有罕見個案報告提示與 warfarin 併用可能出現抗凝血抗性（PMID 23592361）。",
+            "note_en": "Enhances non-heme iron absorption (caution in hemochromatosis); high-dose antioxidant supplements during chemotherapy/radiation require oncology review; vitamin C combined with other antioxidants may attenuate HDL improvement during combined niacin/simvastatin therapy (applicability to other lipid-lowering regimens is uncertain; NIH ODS). High-dose IV vitamin C can interfere with certain point-of-care glucose devices (falsely high or inaccurate readings)—notify the medical team and confirm questionable results with an unaffected laboratory method before making insulin decisions (PMID 25127026; PMID 30661388). Rare case reports raise concern for warfarin resistance (PMID 23592361; not an established universal interaction).",
+            "note_zh": "可促進非血基質鐵吸收（血色素沉著症慎用）；化療或放療期間使用高劑量抗氧化補充劑須由腫瘤科評估；美國國家衛生院膳食補充劑辦公室指出維生素 C 與其他抗氧化劑合用可能減弱 niacin／simvastatin 特定合併療程提升 HDL 的效果，是否適用其他降脂療程尚未確立。高劑量靜脈維生素 C 可干擾特定床邊血糖偵測設備造成假性高值或其他不準確結果，應告知醫療團隊並以不受干擾之實驗室方法確認，不得單憑受干擾數值調整胰島素（PMID 25127026；PMID 30661388）。另有罕見個案疑慮與 warfarin 抗性相關（PMID 23592361，屬個案層級非確立之普遍交互作用）。",
             "interaction_flags": [
               "chemotherapy_radiation_review",
               "iron_absorption",
-              "statin_niacin_review",
+              "niacin_simvastatin_review",
               "poc_glucose_interference_iv",
               "warfarin_case_reports"
             ],
             "source": {
-              "name": "NIH ODS",
-              "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
+              "name": "NIH ODS / PubMed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30661388/"
             }
           }
         ],
@@ -105,16 +106,20 @@
             "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
           },
           {
-            "name": "Am J Health Syst Pharm (2013) — Possible Warfarin Resistance Due to Ascorbic Acid: Case Report and Review",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/23592361/"
+            "name": "Am J Kidney Dis (2016) — Vitamin C Intake and Kidney Stones",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26463139/"
           },
           {
-            "name": "J Burn Care Res (2015) — Effects of Intravenous Vitamin C on Point-of-Care Glucose Monitoring",
+            "name": "J Burn Care Res (2015) — IV Vitamin C and POC Glucose Monitoring",
             "url": "https://pubmed.ncbi.nlm.nih.gov/25127026/"
           },
           {
-            "name": "J Burn Care Res (2015) — Fictitious Hyperglycemia During High-Dose Vitamin C Infusion",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/25162951/"
+            "name": "J Diabetes Sci Technol (2019) — Ascorbic Acid Interference with Glucose Meters",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30661388/"
+          },
+          {
+            "name": "Am J Health Syst Pharm (2013) — Possible Warfarin Resistance Case Report",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23592361/"
           }
         ],
         "review_status": "draft"
@@ -130,7 +135,8 @@
           "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
           "locator": "NIH ODS — Vitamin C Health Professional Fact Sheet"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.potassium",
@@ -159,27 +165,28 @@
           "葡萄糖酸鉀",
           "碳酸氫鉀"
         ],
-        "typical_dose_range_en": "Adult AI from food: 3,400 mg/day (men), 2,600 mg/day (women). U.S. OTC dietary supplements are voluntarily limited to <=99 mg elemental potassium per serving (~2% DV) due to FDA concern over small-bowel mucosal lesions from concentrated oral potassium salts (NIH ODS).",
-        "typical_dose_range_zh": "成人飲食足夠攝取量（AI）：男性 3,400 毫克／日、女性 2,600 毫克／日。美國市售非處方補充劑每份元素鉀含量普遍限於 99 毫克以下（約每日基準值 2%），主因為高濃度口服鉀鹽錠劑有造成小腸黏膜潰瘍與狹窄之風險（美國國家衛生院膳食補充劑辦公室）。",
+        "typical_dose_range_en": "Adult dietary Adequate Intake (AI) from food: 3,400 mg/day (men), 2,600 mg/day (women); dietary AIs do NOT apply to patients with impaired potassium excretion. Many U.S. potassium supplements contain no more than 99 mg elemental potassium per serving due to intestinal injury safety concerns from certain oral potassium drugs; 99 mg is neither a universal legal supplement limit nor a universally safe dose. Higher-potassium products and potassium chloride salt substitutes can also cause hyperkalemia (NIH ODS).",
+        "typical_dose_range_zh": "健康成人飲食足夠攝取量：男性每日 3,400 毫克、女性每日 2,600 毫克；飲食足夠攝取量不適用於排鉀功能受損患者。許多美國鉀補充品每份含元素鉀不超過 99 毫克，源於部分口服鉀鹽藥品的腸道損傷安全疑慮；99 毫克不是所有補充品的法定劑量上限，也不是適用所有患者的安全劑量。較高含量產品及含氯化鉀低鈉代鹽亦可能造成高血鉀（美國國家衛生院膳食補充劑辦公室）。",
         "dose_source": {
           "name": "NIH ODS",
           "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
         },
         "key_safety_notes": [
           {
-            "note_en": "High risk of life-threatening hyperkalemia and cardiac arrhythmias in chronic kidney disease or with medications that impair renal potassium excretion: ACE inhibitors, ARBs, and potassium-sparing diuretics (NIH ODS), as well as NSAIDs and calcineurin inhibitors such as tacrolimus/cyclosporine (PMID 25047526; PMID 34292479).",
-            "note_zh": "慢性腎臟病或併用抑制腎臟排鉀藥物者補充鉀具致命性高血鉀與心律不整高風險，包括血管張力素轉換酶抑制劑、血管張力素受體阻斷劑、保鉀利尿劑（美國國家衛生院膳食補充劑辦公室），以及非類固醇消炎藥與鈣調磷酸酶抑制劑如 tacrolimus／cyclosporine（PMID 25047526；PMID 34292479）。",
+            "note_en": "Patients with impaired renal function, known hyperkalemia, adrenal insufficiency, or medications that reduce potassium excretion (ACE inhibitors, ARBs, potassium-sparing diuretics, NSAIDs, and calcineurin inhibitors such as tacrolimus/cyclosporine) should NOT self-supplement without assessment of serum potassium and renal function. Reconcile ALL potassium sources (supplements, prescription potassium salts, potassium-containing salt substitutes, and other potassium products). Hyperkalemia may be completely asymptomatic; marked weakness, palpitations, syncope, or arrhythmia require immediate emergency assessment—symptoms alone cannot establish safety.",
+            "note_zh": "腎功能不全、已知高血鉀、腎上腺功能不全，或使用抑制排鉀藥物（血管張力素轉換酶抑制劑、血管張力素受體阻斷劑、保鉀利尿劑、非類固醇消炎藥及鈣調磷酸酶抑制劑如 tacrolimus／cyclosporine）者，不得在未確認血鉀及腎功能的情況下自行補鉀。用藥核對須涵蓋所有來源之鉀（補充劑、處方鉀鹽、含鉀代鹽及其他含鉀製劑）。高血鉀可能完全無症狀；出現明顯肌無力、心悸、昏厥或心律異常時須立即急診評估，不得依無症狀自行判斷安全。",
             "interaction_flags": [
               "ace_inhibitors",
               "arbs",
               "potassium_sparing_diuretics",
               "nsaids",
               "calcineurin_inhibitors",
-              "ckd_hyperkalemia"
+              "ckd_hyperkalemia",
+              "potassium_salt_substitutes"
             ],
             "source": {
-              "name": "NIH ODS",
-              "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
+              "name": "NIH ODS / MedlinePlus / PubMed",
+              "url": "https://medlineplus.gov/ency/article/001179.htm"
             }
           },
           {
@@ -213,15 +220,15 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Primary safety concern is hyperkalemia with CKD, ACE inhibitors, ARBs, potassium-sparing diuretics, NSAIDs, and calcineurin inhibitors.",
+          "focus_note_en": "Primary safety hazard is life-threatening hyperkalemia (often asymptomatic) in CKD or with ACE inhibitors, ARBs, potassium-sparing diuretics, NSAIDs, and calcineurin inhibitors; reconcile supplements, prescription potassium salts, and potassium chloride salt substitutes together.",
           "source": {
             "name": "NIH ODS / PubMed",
             "url": "https://pubmed.ncbi.nlm.nih.gov/25047526/"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Essential intracellular electrolyte required for nerve conduction, muscle contraction, and vascular tone. Higher dietary potassium intake is associated with lower blood pressure and reduced stroke risk; OTC supplements provide minimal potassium and must not replace dietary sources or medically supervised potassium therapy.",
-        "evidence_snapshot_zh": "維持神經傳導、肌肉收縮與血管張力之必需細胞內電解質。足量飲食鉀攝取與降低血壓及中風風險相關；非處方補充劑單份劑量極低，不可取代均衡飲食或醫師監控之補鉀治療。",
+        "evidence_snapshot_en": "Essential intracellular electrolyte required for nerve conduction, muscle contraction, and vascular tone. Higher dietary potassium intake is associated with lower blood pressure in healthy populations; OTC supplements and potassium chloride salt substitutes must not replace medically supervised potassium therapy and require careful screening for hyperkalemia risk.",
+        "evidence_snapshot_zh": "維持神經傳導、肌肉收縮與血管張力之必需細胞內電解質。健康族群足量飲食鉀攝取與較低血壓相關；非處方補充品與含鉀代鹽不可取代醫師監控之補鉀治療，且須嚴格篩檢高血鉀風險。",
         "evidence_source": {
           "name": "NIH ODS",
           "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
@@ -234,8 +241,8 @@
             "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
           },
           {
-            "name": "Drug Saf (2014) — Drug-Induced Hyperkalemia (NSAIDs, RAAS blockers, calcineurin inhibitors)",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/25047526/"
+            "name": "MedlinePlus — Hyperkalemia (High Potassium Level)",
+            "url": "https://medlineplus.gov/ency/article/001179.htm"
           },
           {
             "name": "Rev Endocr Metab Disord (2021) — Mechanisms and Management of Drug-Induced Hyperkalemia in Kidney Transplant Patients",
@@ -255,7 +262,8 @@
           "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
           "locator": "NIH ODS — Potassium Health Professional Fact Sheet"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.l_glutamine",
@@ -281,16 +289,16 @@
           "左旋麩醯胺酸膠囊",
           "處方級口服左旋麩醯胺酸粉劑（鐮刀型紅血球疾病專用）"
         ],
-        "typical_dose_range_en": "No established DRI for OTC supplements. Prescription L-glutamine oral powder (Endari, FDA-approved for sickle cell disease) is dosed by body weight at 5–15 g twice daily (10–30 g/day total) under physician supervision (DailyMed SPL); long-term high-dose OTC safety is not established.",
-        "typical_dose_range_zh": "非處方補充劑無官方建議攝取量。處方級左旋麩醯胺酸口服粉劑（Endari，核准用於鐮刀型紅血球疾病）須依體重由醫師開立，每日兩次、每次 5 至 15 克（每日總量 10 至 30 克；美國國家醫學圖書館 DailyMed 藥品仿單）；非處方高劑量長期安全性尚未確立。",
+        "typical_dose_range_en": "No established DRI or safe therapeutic OTC dose. Prescription Endari (L-glutamine oral powder) is FDA-approved to reduce acute complications of sickle cell disease in patients aged 5 years and older at weight-based dosing of 5–15 g twice daily (10–30 g/day total; DailyMed SPL); this indication-specific prescription regimen must NOT be extrapolated to routine OTC supplementation.",
+        "typical_dose_range_zh": "非處方補充劑無官方建議或安全治療劑量。美國食品藥物管理局核准處方級 Endari 用於減少五歲以上鐮刀型紅血球疾病患者的急性併發症，處方劑量依體重為每次 5 至 15 克、每日兩次（每日總量 10 至 30 克；DailyMed 藥品仿單）；此為特定疾病的處方藥劑量，不可直接套用為一般非處方營養補充劑量。",
         "dose_source": {
           "name": "DailyMed (FDA SPL)",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5a783f4-12ef-4326-8faa-40018e45ba3b"
         },
         "key_safety_notes": [
           {
-            "note_en": "In the NEJM REDOXS randomized trial (n=1,223 critically ill ICU adults with multiorgan failure, PMID 23594003), early high-dose glutamine was associated with significantly increased in-hospital and 6-month mortality; avoid routine high-dose glutamine in critical illness/multiorgan failure.",
-            "note_zh": "新英格蘭醫學雜誌 REDOXS 隨機對照試驗（納入 1,223 位重症加護併多重器官衰竭成人，PMID 23594003）顯示早期高劑量補充麩醯胺酸與住院及六個月死亡率顯著升高相關；重症與多重器官衰竭病人不應常規高劑量使用。",
+            "note_en": "The REDOXS randomized trial (PMID 23594003) enrolled 1,223 mechanically ventilated ICU adults with multiorgan failure and administered early intravenous and enteral glutamine, observing increased in-hospital and 6-month mortality. These results argue against routine high-dose supplementation in comparable critically ill patients but cannot be directly extrapolated to healthy adults taking oral OTC supplements.",
+            "note_zh": "REDOXS 隨機試驗（PMID 23594003）納入 1,223 位接受機械通氣且有多重器官衰竭的加護病房成人，採早期靜脈及腸道補充麩醯胺酸，結果顯示住院及六個月死亡率升高。此結果支持避免在相似重症患者常規高劑量補充，但不能直接推定一般健康成人口服補充具有相同死亡風險。",
             "interaction_flags": [
               "critical_illness_multi_organ_failure"
             ],
@@ -300,15 +308,16 @@
             }
           },
           {
-            "note_en": "Prescription L-glutamine (Endari FDA label) reports common adverse reactions including constipation, nausea, headache, abdominal pain, cough, pain in extremity, back pain, and chest pain; patients with active cancer, severe hepatic/renal disease, or complex regimens should consult their physician because OTC supplement safety data are limited.",
-            "note_zh": "處方級左旋麩醯胺酸仿單（DailyMed）記載常見不良反應含便祕、噁心、頭痛、腹痛、咳嗽、肢體痛、背痛與胸痛；非處方補充劑於癌症治療、重度肝腎疾病或多重用藥病人之安全性資料有限，使用前應諮詢醫師。",
+            "note_en": "Prescription L-glutamine (Endari FDA label) reports adverse reactions including constipation, nausea, headache, abdominal pain, cough, extremity pain, back pain, and chest pain. New or severe chest pain—particularly with dyspnea, syncope, or diaphoresis—must NEVER be dismissed as a routine supplement adverse effect and requires immediate emergency evaluation (MedlinePlus). OTC safety data in active cancer or severe hepatic/renal disease are limited.",
+            "note_zh": "處方級左旋麩醯胺酸仿單（DailyMed）記載不良反應含便祕、噁心、頭痛、腹痛、咳嗽、肢體痛、背痛與胸痛。新發、嚴重或伴呼吸困難、暈厥、出汗的胸痛絕不可視為正常補充劑副作用，應立即急診評估（美國國家醫學圖書館）。非處方補充劑於癌症或重度肝腎疾病之安全性資料有限。",
             "interaction_flags": [
+              "chest_pain_emergency_warning",
               "oncology_review",
               "limited_otc_safety_data"
             ],
             "source": {
-              "name": "DailyMed (FDA SPL)",
-              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5a783f4-12ef-4326-8faa-40018e45ba3b"
+              "name": "DailyMed / MedlinePlus",
+              "url": "https://medlineplus.gov/ency/article/003079.htm"
             }
           }
         ],
@@ -337,11 +346,11 @@
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Conditionally essential amino acid serving as a fuel for enterocytes and immune cells. Prescription L-glutamine is FDA-approved to reduce acute complications of sickle cell disease; OTC marketing claims for general gut permeability ('leaky gut'), athletic recovery, or routine IBS lack conclusive high-certainty clinical proof.",
-        "evidence_snapshot_zh": "條件必需胺基酸，為腸黏膜細胞與免疫細胞之能量來源。處方級左旋麩醯胺酸獲美國食品藥物管理局核准用於減少鐮刀型紅血球疾病急性併發症；市售補充劑宣稱改善一般腸漏、運動恢復或常規腸躁症之臨床實證仍不充分，不可視為已證實療效。",
+        "evidence_snapshot_en": "Prescription L-glutamine (Endari) is FDA-approved to reduce acute complications of sickle cell disease (ages >=5 years). Some studies suggest benefit in selected patients with postinfectious diarrhea-predominant IBS and increased intestinal permeability (PMID 30108163), but this does NOT establish efficacy for all IBS, generalized intestinal permeability complaints, or athletic recovery.",
+        "evidence_snapshot_zh": "處方級左旋麩醯胺酸（Endari）獲核准用於減少五歲以上鐮刀型紅血球疾病急性併發症。部分研究顯示具有腸道通透性異常的感染後腹瀉型腸躁症患者可能獲益（PMID 30108163），但不能推廣為所有腸躁症、一般腸漏或運動恢復用途的確立療效。",
         "evidence_source": {
-          "name": "DailyMed (FDA SPL)",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5a783f4-12ef-4326-8faa-40018e45ba3b"
+          "name": "DailyMed / PubMed (Gut 2019)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30108163/"
         },
         "related_herb_id": null,
         "related_drugclass_review_flags": [],
@@ -353,6 +362,14 @@
           {
             "name": "NEJM (2013) — REDOXS Randomized Trial of Glutamine in Critically Ill Patients",
             "url": "https://pubmed.ncbi.nlm.nih.gov/23594003/"
+          },
+          {
+            "name": "Gut (2019) — Randomised Placebo-Controlled Trial of Dietary Glutamine in Postinfectious IBS-D",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30108163/"
+          },
+          {
+            "name": "MedlinePlus — Chest Pain Emergency Evaluation",
+            "url": "https://medlineplus.gov/ency/article/003079.htm"
           }
         ],
         "review_status": "draft"
@@ -373,7 +390,8 @@
           "id": "42875940",
           "locator": "Acute Crit Care (2026) — Glutamine in Critically Ill Patients"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.l_lysine",
@@ -399,36 +417,36 @@
           "左旋離胺酸粉劑",
           "外用離胺酸護唇製劑"
         ],
-        "typical_dose_range_en": "Studied in small herpes simplex prophylaxis trials at 1,000–3,000 mg/day orally (doses <1,000 mg/day showed inconsistent or no benefit); no established supplemental UL, and long-term high-dose safety is inadequately studied (PMID 30881246).",
-        "typical_dose_range_zh": "小型單純皰疹預防臨床研究多採每日口服 1,000 至 3,000 毫克（每日低於 1,000 毫克未見一致效益）；無官方補充上限，長期高劑量安全性研究仍不足（醫學文獻回顧）。",
+        "typical_dose_range_en": "Existing herpes simplex prophylaxis trials are small and inconsistent. One small trial suggests that doses above 3 g/day may reduce recurrence, while doses <1 g/day without low-arginine diets appeared ineffective; a reliably effective or safe long-term supplemental dose has NOT been established (PMID 30881246).",
+        "typical_dose_range_zh": "既有單純皰疹預防研究規模較小且結果不一致。一項小型研究提示每日 3 克以上可能減少復發（低於每日 1 克且無低精胺酸飲食未見效益），尚無足夠證據確立可靠有效劑量或長期高劑量安全性（PMID 30881246）。",
         "dose_source": {
           "name": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
         },
         "key_safety_notes": [
           {
-            "note_en": "High oral doses can cause gastrointestinal upset (abdominal pain, diarrhea); PMID 30881246 explicitly states that patients with cardiovascular or gallbladder disease should be cautioned and warned of the theoretical risks of lysine supplementation. Use caution in renal impairment, hypercalcemia risk (lysine may increase intestinal calcium absorption), and pregnancy/lactation due to insufficient safety data.",
-            "note_zh": "高劑量口服可致腹痛與腹瀉；醫學文獻回顧（PMID 30881246）明確指出心血管疾病或膽囊疾病病人應獲警示並審慎評估補充離胺酸之理論風險。腎功能不全、高血鈣風險族群（可能增加腸道鈣吸收）及懷孕哺乳期因安全性資料不足亦應慎用。",
+            "note_en": "High doses may cause gastrointestinal symptoms. The literature (PMID 30881246 / PMC6419779) identifies theoretical safety concerns in patients with cardiovascular or gallbladder disease; supplement safety data are limited in renal impairment, pregnancy, and lactation. The cited evidence does NOT establish hypercalcemia or a clinical interaction with calcium supplements.",
+            "note_zh": "高劑量可能引起胃腸不適。醫學文獻（PMID 30881246／PMC6419779）指出心血管或膽囊疾病患者存在理論性安全疑慮；腎功能不全、懷孕及哺乳期間缺乏充分補充劑安全資料。現有來源不足以確立高血鈣或鈣補充劑交互作用。",
             "interaction_flags": [
               "gallbladder_disease",
               "cardiovascular_disease_caution",
-              "renal_impairment",
-              "calcium_supplements"
+              "renal_impairment"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
+              "name": "PubMed / PMC",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6419779/"
             }
           },
           {
-            "note_en": "Does not replace prescription antiviral therapy (acyclovir, valacyclovir) for severe, ophthalmic, immunocompromised, or frequent herpes simplex infections.",
-            "note_zh": "不可取代處方抗病毒藥物（如 acyclovir、valacyclovir）用於重症、眼部皰疹、免疫低下或頻繁復發之單純皰疹感染。",
+            "note_en": "Does not replace prescription antiviral therapy (acyclovir, valacyclovir) for severe, immunocompromised, or frequent herpes simplex infections. Suspected ocular herpes—particularly with eye pain, photophobia, or visual changes—requires urgent same-day ophthalmic assessment; lysine must NEVER delay antiviral treatment.",
+            "note_zh": "不可取代處方抗病毒藥物（如 acyclovir、valacyclovir）用於重症、免疫低下或頻繁復發之單純皰疹感染。疑似眼部皰疹，尤其出現眼痛、畏光或視力變化者，需當日緊急眼科評估，不得以離胺酸延誤抗病毒治療。",
             "interaction_flags": [
-              "antiviral_non_substitution"
+              "antiviral_non_substitution",
+              "ocular_herpes_urgent_referral"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
+              "name": "NEI / PubMed",
+              "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/corneal-conditions"
             }
           }
         ],
@@ -450,15 +468,15 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Caution in gallbladder disease and cardiovascular disease (PMID 30881246), renal impairment, and calcium co-supplementation; limited formal drug-interaction data across anticoagulant, immunosuppressant, and thyroid classes.",
+          "focus_note_en": "Theoretical caution in cardiovascular and gallbladder disease (PMC6419779); cited evidence does not establish calcium-supplement interaction; urgent same-day ophthalmology referral for suspected ocular herpes.",
           "source": {
             "name": "PubMed",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Essential amino acid hypothesized to antagonize L-arginine utilization required for herpes simplex virus replication. Evidence for HSV-1 prophylaxis is mixed and drawn largely from small, older trials—higher daily doses (>1–3 g/day) showed modest recurrence reduction in some studies, whereas acute treatment efficacy is unproven.",
-        "evidence_snapshot_zh": "人體必需胺基酸，學理上推測可能拮抗單純皰疹病毒複製所需之精胺酸。用於預防口唇單純皰疹之實證不一致且多來自早期小型試驗（部分研究於每日 1 至 3 克以上見輕度減少復發），對急性發作之療效尚未證實。",
+        "evidence_snapshot_en": "Essential amino acid hypothesized to antagonize L-arginine utilization in herpes simplex virus replication. Existing HSV prophylaxis trials are small and inconsistent; a reliably effective dose has not been established, and efficacy for acute HSV treatment is unproven.",
+        "evidence_snapshot_zh": "人體必需胺基酸，學理上推測可能拮抗單純皰疹病毒複製所需之精胺酸。既有單純皰疹預防研究規模小且結果不一致，尚未確立可靠有效劑量，對急性發作之療效亦未證實。",
         "evidence_source": {
           "name": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
@@ -467,8 +485,16 @@
         "related_drugclass_review_flags": [],
         "sources": [
           {
-            "name": "Integr Med (2017) — Lysine for Herpes Simplex Prophylaxis Review",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
+            "name": "Integr Med (2017) — Lysine for Herpes Simplex Prophylaxis Review (PMC6419779)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6419779/"
+          },
+          {
+            "name": "PubMed (2020) — Amino Acid Supplement Safety Context",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33000161/"
+          },
+          {
+            "name": "NIH National Eye Institute — Corneal Conditions / Ocular Herpes",
+            "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/corneal-conditions"
           }
         ],
         "review_status": "draft"
@@ -484,7 +510,8 @@
           "id": "30881246",
           "locator": "Integr Med (2017) — Lysine for Herpes Simplex Prophylaxis"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.choline",
@@ -495,25 +522,22 @@
         "name_zh": "膽鹼",
         "name_en": "Choline",
         "aliases": [
-          "phosphatidylcholine",
           "choline bitartrate",
-          "CDP-choline",
-          "citicoline",
-          "alpha-GPC"
+          "CDP-choline"
         ],
         "category": "amino_acids_performance",
         "maturity": "skeleton",
         "common_forms_en": [
-          "choline bitartrate",
-          "phosphatidylcholine (lecithin)",
-          "citicoline (CDP-choline)",
-          "alpha-GPC"
+          "choline bitartrate (distinct choline-containing compound; calculate intake by actual elemental choline content)",
+          "phosphatidylcholine / lecithin (distinct compound, not chemically identical to free choline)",
+          "citicoline / CDP-choline (distinct choline-containing compound, not a chemical synonym)",
+          "alpha-GPC (distinct choline-containing compound, not a chemical synonym)"
         ],
         "common_forms_zh": [
-          "酒石酸氫膽鹼",
-          "磷脂醯膽鹼（卵磷脂）",
-          "胞磷膽鹼",
-          "甘油磷醯膽鹼"
+          "酒石酸膽鹼（不同含膽鹼化合物，營養攝取量應按實際膽鹼含量計算）",
+          "磷脂醯膽鹼／卵磷脂（與游離膽鹼非化學同義物質）",
+          "胞磷膽鹼（citicoline，不同含膽鹼化合物，非化學同義物質）",
+          "α-GPC（不同含膽鹼化合物，非化學同義物質）"
         ],
         "typical_dose_range_en": "Adult AI: 550 mg/day (men), 425 mg/day (women), 450 mg/day (pregnancy), 550 mg/day (lactation); adult UL: 3,500 mg/day from all sources (NIH ODS).",
         "typical_dose_range_zh": "成人每日足夠攝取量（AI）：男性 550 毫克、女性 425 毫克、孕期 450 毫克、哺乳期 550 毫克；成人每日上限攝取量（UL）為所有來源合計 3,500 毫克（美國國家衛生院膳食補充劑辦公室）。",
@@ -536,8 +560,8 @@
             }
           },
           {
-            "note_en": "NIH ODS states that choline is not known to have any clinically relevant interactions with medications; gut microbial conversion of excess choline to trimethylamine-N-oxide (TMAO) remains an active area of cardiovascular research.",
-            "note_zh": "美國國家衛生院膳食補充劑辦公室指出，目前尚無已知具臨床意義之膽鹼藥物交互作用；腸道菌相將過量膽鹼轉化為氧化三甲胺（TMAO）與心血管風險之關聯仍屬持續研究議題。",
+            "note_en": "NIH ODS states that choline is not known to have any clinically relevant interactions with medications. Gut microorganisms can metabolize choline to trimethylamine (TMA), which is subsequently converted primarily in the liver to trimethylamine-N-oxide (TMAO); its relationship with cardiovascular risk remains under investigation (PMC10025538).",
+            "note_zh": "美國國家衛生院膳食補充劑辦公室指出，目前尚無已知具臨床意義之膽鹼藥物交互作用。腸道菌可將部分膽鹼代謝為三甲胺（TMA），其後主要經肝臟轉化為氧化三甲胺（TMAO）；TMAO 與心血管風險的關聯仍在研究中（PMC10025538）。",
             "interaction_flags": [
               "no_known_clinically_relevant_ddi",
               "tmao_research_context"
@@ -585,6 +609,10 @@
           {
             "name": "NIH ODS — Choline Health Professional Fact Sheet",
             "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/"
+          },
+          {
+            "name": "PMC (2023) — Choline, TMA, and Hepatic TMAO Metabolism Review",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10025538/"
           }
         ],
         "review_status": "draft"
@@ -600,7 +628,8 @@
           "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
           "locator": "NIH ODS — Choline Health Professional Fact Sheet"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.collagen",
@@ -628,8 +657,8 @@
           "非變性二型膠原蛋白膠囊",
           "液態膠原蛋白"
         ],
-        "typical_dose_range_en": "Clinical trials commonly study hydrolyzed collagen peptides at 2.5–15 g/day orally and undenatured type II collagen (UC-II) at 40 mg/day; collagen is NOT a complete protein (lacks tryptophan) and should not replace complete dietary protein sources.",
-        "typical_dose_range_zh": "臨床試驗常見口服劑量為水解膠原蛋白胜肽每日 2.5 至 15 克，非變性二型膠原蛋白每日 40 毫克；膠原蛋白**並非完整蛋白質**（缺乏色胺酸），不可取代日常完整蛋白質攝取。",
+        "typical_dose_range_en": "The cited knee osteoarthritis studies used different hydrolyzed collagen formulations, including approximately 2, 8, or 10 g/day; several UC-II (undenatured type II collagen) studies used 40 mg/day of specific formulations. These are study doses, NOT a universal recommended clinical regimen.",
+        "typical_dose_range_zh": "引用的膝退化性關節炎研究使用不同水解膠原蛋白製劑，包含每日約 2、8 或 10 克；多項非變性二型膠原蛋白（UC-II）研究使用每日 40 毫克特定製劑。這些為研究劑量，不是所有產品通用的臨床建議劑量。",
         "dose_source": {
           "name": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37717022/"
@@ -655,8 +684,8 @@
               "advanced_ckd_protein_limit"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/37854210/"
+              "name": "KDIGO 2024 CKD Guideline / PubMed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
             }
           }
         ],
@@ -685,8 +714,8 @@
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Meta-analyses of small-to-moderate randomized trials suggest modest short-term reductions in knee osteoarthritis pain with hydrolyzed collagen peptides or UC-II, though trials are heterogeneous and frequently industry-funded; cartilage regeneration and broad anti-aging claims remain unproven.",
-        "evidence_snapshot_zh": "中小型隨機試驗統合分析顯示水解膠原蛋白胜肽或非變性二型膠原蛋白對膝退化性關節炎疼痛可能具輕度短期緩解，但試驗異質性高且多由廠商贊助；軟骨再生或廣泛抗老化宣稱尚未獲高品質實證確立。",
+        "evidence_snapshot_en": "Incomplete protein (lacks tryptophan). Some trials and meta-analyses suggest short-term improvement in knee osteoarthritis pain, but formulations, study designs, and outcomes differ, and trials in the cited hydrolyzed collagen meta-analysis had high risk of bias. Cartilage regeneration has not been established.",
+        "evidence_snapshot_zh": "屬不完整蛋白質（缺乏色胺酸）。部分試驗與統合分析顯示短期膝關節疼痛可能改善，但製劑、試驗設計及結果存在差異，且所引用水解膠原蛋白統合分析納入之試驗具有較高偏差風險；尚無充分證據證實軟骨再生。",
         "evidence_source": {
           "name": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37717022/"
@@ -701,6 +730,10 @@
           {
             "name": "Am J Transl Res (2023) — Undenatured Collagen in Knee OA Review",
             "url": "https://pubmed.ncbi.nlm.nih.gov/37854210/"
+          },
+          {
+            "name": "KDIGO (2024, Kidney Int) — Clinical Practice Guideline for Evaluation and Management of Chronic Kidney Disease",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
           }
         ],
         "review_status": "draft"
@@ -721,7 +754,8 @@
           "id": "37854210",
           "locator": "Am J Transl Res (2023) — Undenatured Collagen Review"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.digestive_enzymes",
@@ -750,45 +784,45 @@
           "單一消化酵素產品（乳糖酶、α-半乳糖苷酶）",
           "美國食品藥物管理局核准之處方腸溶胰酶製劑（屬處方藥，與市售補充劑分開）"
         ],
-        "typical_dose_range_en": "No standardized dose for OTC multi-enzyme blends (enzyme activity units vary widely across brands). Prescription pancrelipase for exocrine pancreatic insufficiency (EPI) is dosed in USP lipase units per kg per meal under physician supervision; OTC digestive enzymes must NEVER substitute for prescription pancrelipase in EPI (PMID 30521237).",
-        "typical_dose_range_zh": "市售複方消化酵素無統一標準劑量（各廠牌酵素活性單位差異極大）。胰外分泌功能不全所需之處方胰酶須由醫師依體重與餐次脂肪酶單位精準開立，**市售消化酵素絕不可替代處方胰酶**（醫學文獻回顧）。",
+        "typical_dose_range_en": "No standardized dose exists for OTC multi-enzyme blends (enzyme activity units vary widely across brands). Prescription pancrelipase dosing (e.g., CREON, DailyMed SPL) is product-specific and adjusted according to USP lipase activity units, meals, indication, and medical assessment; prescription pancrelipase products must NOT be interchanged without clinical review, and OTC enzymes must NEVER substitute for prescription pancrelipase in EPI.",
+        "typical_dose_range_zh": "市售複方消化酵素無統一標準劑量（各廠牌酵素活性單位差異極大）。處方胰酶（如 CREON，DailyMed 仿單）劑量須依核准產品、脂肪酶活性單位、餐次、適應症及醫師評估調整，不可任意互換製劑；市售消化酵素絕不可替代處方胰酶治療胰外分泌功能不全。",
         "dose_source": {
-          "name": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
+          "name": "DailyMed (CREON SPL)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c29a4461-377f-402f-9f86-7b03f1be2aa4"
         },
         "key_safety_notes": [
           {
-            "note_en": "Distinguish prescription pancrelipase (regulated potency, enteric-coated for EPI/cystic fibrosis/chronic pancreatitis; excessive doses carry fibrosing colonopathy risk) from unregulated OTC digestive enzyme blends (unverified acid stability and potency).",
-            "note_zh": "必須嚴格區分處方胰酶（具檢定效價與腸溶保護，用於胰外分泌不全，過高劑量有纖維化結腸病變風險）與市售未受藥品效價管制的消化酵素補充品。",
+            "note_en": "Strictly distinguish FDA-regulated prescription pancrelipase (standardized enteric-coated potency for EPI/cystic fibrosis/chronic pancreatitis; excessive doses carry fibrosing colonopathy risk; porcine-derived allergen/dietary considerations; DailyMed CREON SPL) from unregulated OTC multi-enzyme blends.",
+            "note_zh": "必須嚴格區分處方胰酶（具核准效價與腸溶保護，用於胰外分泌不全，過高劑量有纖維化結腸病變風險且具豬源成分考量；DailyMed CREON 仿單）與市售未受藥品效價管制的複方消化酵素補充品。",
             "interaction_flags": [
               "prescription_pancrelipase_distinction",
-              "fibrosing_colonopathy_high_dose"
+              "fibrosing_colonopathy_high_dose",
+              "porcine_allergen_dietary"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
+              "name": "DailyMed (CREON SPL)",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c29a4461-377f-402f-9f86-7b03f1be2aa4"
             }
           },
           {
-            "note_en": "Porcine-derived pancreatin poses pork-allergy/dietary issues; bromelain or papain blends can trigger pineapple/papaya/latex cross-allergies and carry possible antiplatelet/bleeding-risk concerns with anticoagulants or antiplatelets; alpha-galactosidase may counteract acarbose/miglitol.",
-            "note_zh": "豬源胰酶涉豬肉過敏或飲食禁忌；含鳳梨酵素／木瓜酵素產品可能引發熱帶水果或乳膠交叉過敏，且與抗凝血／抗血小板藥併用具潛在出血風險；α-半乳糖苷酶可能抵消特定降糖藥作用。",
+            "note_en": "Acarbose and miglitol FDA labeling warns that digestive-enzyme preparations containing carbohydrate-splitting enzymes (such as amylase or pancreatin) may reduce their effects and should not be taken concomitantly; other enzymes require ingredient-specific pharmacist review. Bromelain-containing products may present a potential bleeding interaction (limited clinical evidence; MSKCC)—patients taking anticoagulants or antiplatelets should obtain pharmacist review; an equivalent interaction for papain has not been established by the reviewed sources.",
+            "note_zh": "Acarbose 與 miglitol 藥品仿單指出，含分解碳水化合物酵素的消化酵素製劑（例如 amylase 或 pancreatin）可能降低降糖藥效，不宜同時使用；其他酵素應依實際成分由藥師確認。含 bromelain 製品存在潛在出血交互作用疑慮但臨床證據有限（MSKCC），使用抗凝血或抗血小板藥者應由藥師審核；papain 之同等交互作用強度尚未由檢視來源確立。",
             "interaction_flags": [
-              "anticoagulants_bromelain_papain",
-              "porcine_fruit_allergen",
-              "alpha_glucosidase_inhibitors"
+              "alpha_glucosidase_inhibitors_amylase_pancreatin",
+              "anticoagulants_bromelain_review"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
+              "name": "DailyMed (Acarbose/Miglitol) / MSKCC Bromelain",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
             }
           }
         ],
         "interaction_focus": {
           "classes": {
             "anticoagulant": {
-              "status": "component_dependent",
-              "staged_label": "bromelain_papain_bleeding_flag",
-              "note_en": "Proteolytic plant enzymes (bromelain, papain) in OTC blends may increase bleeding risk with anticoagulants/antiplatelets; review exact ingredient list."
+              "status": "possible_concern",
+              "staged_label": "possible_bleeding_concern",
+              "note_en": "Bromelain-containing products may present a potential bleeding interaction, although clinical evidence is limited (MSKCC); patients taking anticoagulants or antiplatelets should obtain pharmacist review. An equivalent interaction for papain has not been established by the reviewed sources."
             },
             "immunosuppressant": {
               "status": "insufficient_data",
@@ -801,10 +835,10 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Separate FDA-approved prescription pancrelipase from OTC blends; check OTC labels for bromelain/papain (bleeding/allergy) and alpha-galactosidase (acarbose).",
+          "focus_note_en": "Component-specific review required: carbohydrate-splitting enzymes (amylase, pancreatin) may reduce acarbose/miglitol efficacy (FDA labeling); bromelain carries limited bleeding-interaction concern (MSKCC); never interchange prescription pancrelipase brands or substitute OTC blends.",
           "source": {
-            "name": "PubMed",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
+            "name": "DailyMed / MSKCC",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
@@ -818,12 +852,24 @@
         "related_drugclass_review_flags": [],
         "sources": [
           {
-            "name": "StatPearls — Pancrelipase Therapy (2025)",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
+            "name": "DailyMed (FDA SPL) — CREON (Pancrelipase) Delayed-Release Capsules",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c29a4461-377f-402f-9f86-7b03f1be2aa4"
           },
           {
-            "name": "Eur J Gastroenterol Hepatol (2026) — PERT in Luminal Disease",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/42992483/"
+            "name": "DailyMed (FDA SPL) — Acarbose Tablets (Digestive Enzyme Interaction)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
+          },
+          {
+            "name": "DailyMed (FDA SPL) — Miglitol Tablets (Digestive Enzyme Interaction)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f16ecb50-e54e-43e1-8789-eaf5bc94f332"
+          },
+          {
+            "name": "MSKCC — Bromelain Herb Monograph",
+            "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/bromelain"
+          },
+          {
+            "name": "StatPearls — Pancrelipase Therapy (pancrelipase scope only)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
           }
         ],
         "review_status": "draft"
@@ -839,7 +885,8 @@
           "id": "30521237",
           "locator": "StatPearls — Pancrelipase Therapy (2025)"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.guarana",
@@ -866,36 +913,37 @@
           "能量飲料與提神飲品",
           "複方體重管理補充品"
         ],
-        "typical_dose_range_en": "No established therapeutic dose; guarana seeds are a concentrated natural source of caffeine. In pregnancy, ACOG Committee Opinion No. 462 (PMID 20664420) advises moderate total caffeine intake of <200 mg/day, while MedlinePlus notes consuming >300 mg/day of caffeine during pregnancy has been linked to increased miscarriage and adverse-effect risks.",
-        "typical_dose_range_zh": "無官方治療劑量；瓜拿納種子富含天然咖啡因。孕期咖啡因限量依美國婦產科學會第 462 號委員會意見（PMID 20664420）建議每日總量低於 200 毫克；美國國家醫學圖書館（MedlinePlus）亦記載孕期每日攝取超過 300 毫克咖啡因與流產等不良風險增加相關。",
+        "typical_dose_range_en": "Guarana has no established therapeutic dose; evaluate total caffeine exposure from all sources (coffee, tea, energy drinks, guarana). The FDA identifies 400 mg/day as an intake generally not associated with negative effects in most healthy non-pregnant adults—NOT as a universal safety limit. During pregnancy, ACOG Committee Opinion No. 462 (PMID 20664420) advises total caffeine intake below 200 mg/day (MedlinePlus also notes >300 mg/day is linked to miscarriage risk).",
+        "typical_dose_range_zh": "瓜拿納無確立治療劑量，須計算所有來源（咖啡、茶、能量飲料、瓜拿納）的咖啡因總量。美國食品藥物管理局指出多數健康成人每日 400 毫克咖啡因通常不伴明顯不良作用，但不代表所有人的安全上限。孕期依美國婦產科學會第 462 號委員會意見（PMID 20664420）建議總咖啡因攝取應低於每日 200 毫克（美國國家醫學圖書館亦記載每日超過 300 毫克與流產風險增加相關）。",
         "dose_source": {
           "name": "MedlinePlus",
           "url": "https://medlineplus.gov/druginfo/natural/935.html"
         },
         "key_safety_notes": [
           {
-            "note_en": "Hidden/additive caffeine hazard: combining guarana with coffee, tea, energy drinks, decongestants, or prescription stimulants (amphetamine/methylphenidate) can precipitate tachycardia, cardiac arrhythmias, hypertension, tremor, severe anxiety, insomnia, or seizures.",
-            "note_zh": "隱藏與疊加咖啡因風險：與咖啡、茶、能量飲料、去充血劑或處方中樞興奮劑併用，易誘發心搏過速、心律不整、高血壓、震顫、嚴重焦慮、失眠或抽搐。",
+            "note_en": "Hidden/additive caffeine hazard: combining guarana with coffee, tea, energy drinks, decongestants, or stimulants can precipitate tachycardia, arrhythmias, hypertension, tremor, severe anxiety, insomnia, or seizures. Chest pain, syncope, persistent severe palpitations, seizures, or altered consciousness require immediate cessation of caffeine-containing products and emergency assessment.",
+            "note_zh": "隱藏與疊加咖啡因風險：與咖啡、茶、能量飲料、去充血劑或中樞興奮劑併用，易誘發心搏過速、心律不整、高血壓、震顫、嚴重焦慮、失眠或抽搐。出現胸痛、昏厥、持續嚴重心悸、癲癇或意識改變時，應立即停止攝取含咖啡因產品並尋求急診處置。",
             "interaction_flags": [
               "stimulants_additive_caffeine",
               "arrhythmia_hypertension",
-              "cns_adverse_events"
+              "caffeine_toxicity_emergency"
             ],
             "source": {
-              "name": "MedlinePlus",
-              "url": "https://medlineplus.gov/druginfo/natural/935.html"
+              "name": "MedlinePlus / FDA",
+              "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
             }
           },
           {
-            "note_en": "Avoid or strictly limit in pregnancy (high caffeine associated with miscarriage/low birth weight), breastfeeding, uncontrolled hypertension, cardiac arrhythmias, panic/anxiety disorders, and peptic ulcer/GERD; caffeine also interacts with MAOIs, clozapine, lithium, and adenosine.",
-            "note_zh": "孕期（高劑量咖啡因與流產及低出生體重相關）、哺乳期、未控高血壓、心律不整、恐慌焦慮症及消化性潰瘍者應避免或嚴格限量；咖啡因亦與單胺氧化酶抑制劑、鋰鹽、clozapine 等藥物交互作用。",
+            "note_en": "Avoid or strictly limit in pregnancy (<200 mg/day total caffeine per ACOG), breastfeeding, uncontrolled hypertension, cardiac arrhythmias, panic/anxiety disorders, and peptic ulcer/GERD. Caffeine can interact with MAOIs, clozapine, lithium, and adenosine: patients taking lithium should avoid abrupt major changes in caffeine intake, and patients undergoing adenosine cardiac stress testing should follow the testing facility's caffeine restrictions.",
+            "note_zh": "孕期（依美國婦產科學會建議每日總咖啡因低於 200 毫克）、哺乳期、未控高血壓、心律不整、恐慌焦慮症及消化性潰瘍者應避免或嚴格限量。咖啡因可與單胺氧化酶抑制劑（MAOI）、clozapine、lithium、adenosine 等藥物產生交互作用：接受 lithium 治療者不應突然大幅改變咖啡因攝取，接受 adenosine 心臟壓力測試者須遵照檢查機構的咖啡因停用指示。",
             "interaction_flags": [
               "pregnancy_limit",
               "maois",
-              "lithium_clozapine"
+              "lithium_clozapine",
+              "adenosine_stress_test"
             ],
             "source": {
-              "name": "MedlinePlus",
+              "name": "MedlinePlus / ACOG",
               "url": "https://medlineplus.gov/druginfo/natural/935.html"
             }
           }
@@ -904,8 +952,8 @@
           "classes": {
             "anticoagulant": {
               "status": "possible_concern",
-              "staged_label": "antiplatelet_caffeine_overlap",
-              "note_en": "Caffeine and guarana extracts may modestly affect platelet aggregation in vitro and compound cardiovascular risks in anticoagulated patients; review total stimulant load."
+              "staged_label": "possible_bleeding_concern",
+              "note_en": "MedlinePlus identifies a potential bleeding concern when guarana is combined with anticoagulants or antiplatelet drugs; clinical evidence is insufficient to establish the magnitude of risk, so medication reconciliation is appropriate."
             },
             "immunosuppressant": {
               "status": "no_specific_flag_in_source",
@@ -935,12 +983,16 @@
         "related_drugclass_review_flags": [],
         "sources": [
           {
-            "name": "MedlinePlus — Guarana Natural Medicines Monograph (>300 mg/day pregnancy caution & drug interactions)",
+            "name": "MedlinePlus — Guarana Natural Medicines Monograph",
             "url": "https://medlineplus.gov/druginfo/natural/935.html"
           },
           {
             "name": "ACOG Committee Opinion No. 462 (2010) — Moderate Caffeine Consumption During Pregnancy (<200 mg/day)",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20664420/"
+          },
+          {
+            "name": "FDA Consumer Update — Spilling the Beans: How Much Caffeine is Too Much?",
+            "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
           },
           {
             "name": "Food Addit Contam (2026) — Caffeine Labeling in Guarana Products",
@@ -965,7 +1017,8 @@
           "id": "42329224",
           "locator": "Food Addit Contam (2026) — Guarana Caffeine Labeling"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.saw_palmetto",
@@ -982,14 +1035,14 @@
         "category": "botanical_extracts",
         "maturity": "skeleton",
         "common_forms_en": [
-          "liposterolic berry extract softgels (standardized 85–95% fatty acids/sterols)",
+          "liposterolic berry extract softgels",
           "dried berry capsules",
           "liquid extract"
         ],
         "common_forms_zh": [
-          "脂溶性果實萃取軟膠囊（標準化脂肪酸／植物固醇）",
-          "乾燥果實膠囊",
-          "液態萃取物"
+          "脂溶性漿果萃取軟膠囊",
+          "乾燥漿果膠囊",
+          "液態萃取劑"
         ],
         "typical_dose_range_en": "Clinical trials most commonly studied 320 mg/day of standardized liposterolic extract (160 mg twice daily or 320 mg once daily; Cochrane PMID 37345871, RCT PMID 39042923); Cochrane (2023) found little to no benefit over placebo for BPH urinary symptoms. NCCIH reports general short-to-medium-term tolerability (up to 3 years) without endorsing a therapeutic dose.",
         "typical_dose_range_zh": "臨床試驗最常使用標準化脂溶性萃取物每日 320 毫克（每日兩次各 160 毫克或單次 320 毫克；Cochrane 系統性回顧 PMID 37345871、臨床試驗 PMID 39042923）；2023 年 Cochrane 回顧顯示其改善攝護腺肥大下泌尿道症狀之效果與安慰劑幾乎無差異。美國國家補充與整合健康中心指出研究中使用長達 3 年耐受性大致良好，但未訂定治療劑量。",
@@ -999,10 +1052,10 @@
         },
         "key_safety_notes": [
           {
-            "note_en": "NCCIH notes saw palmetto is generally well tolerated (mild digestive symptoms, dizziness, headache) and does not appear to affect PSA readings, but may be unsafe during pregnancy or breastfeeding; mechanistic overlap with 5-alpha-reductase inhibitors (finasteride, dutasteride) warrants review.",
-            "note_zh": "美國國家補充與整合健康中心指出鋸棕櫚大致耐受良好（偶見輕微腸胃不適、頭暈、頭痛）且似不影響攝護腺特異抗原（PSA）數值，但懷孕與哺乳期可能不安全；與 5α-還原酶抑制劑（finasteride、dutasteride）具藥理重疊須留意。",
+            "note_en": "NCCIH notes saw palmetto is generally well tolerated (mild digestive symptoms, dizziness, headache) and does not appear to affect PSA readings, but may be unsafe during pregnancy or breastfeeding. Theoretical pharmacological overlap with 5-alpha-reductase inhibitors (finasteride, dutasteride) exists, but a clinically established interaction has not been demonstrated.",
+            "note_zh": "美國國家補充與整合健康中心指出鋸棕櫚大致耐受良好（偶見輕微腸胃不適、頭暈、頭痛）且似不影響攝護腺特異抗原（PSA）數值，但懷孕與哺乳期可能不安全。與 5α-還原酶抑制劑（finasteride、dutasteride）存在理論上的藥理重疊，臨床交互作用尚未確立。",
             "interaction_flags": [
-              "5_alpha_reductase_inhibitors",
+              "5_alpha_reductase_theoretical_overlap",
               "pregnancy_lactation_avoid"
             ],
             "source": {
@@ -1011,16 +1064,15 @@
             }
           },
           {
-            "note_en": "Rare perioperative bleeding/hematoma case reports (PMID 37426613) and dietary-supplement bleeding reviews (PMID 36304597) warrant caution with anticoagulants/antiplatelets and perioperative review; do not delay medical evaluation of urinary symptoms.",
-            "note_zh": "醫學文獻記載罕見術後出血／血腫個案（PMID 37426613）與膳食補充品出血風險回顧（PMID 36304597），與抗凝血／抗血小板藥併用或手術前後須審慎評估；切勿延誤泌尿道症狀之西醫鑑別。",
+            "note_en": "Postoperative hematoma has been reported in a patient using saw palmetto (PMC10324748 / PMID 37426613), but causality is unestablished, and a 2022 dietary-supplement bleeding review (PMID 36304597) did NOT identify a clear association between saw palmetto and bleeding; patients receiving anticoagulants/antiplatelets or undergoing surgery should still disclose supplement use. Acute inability to urinate or severe lower abdominal pain requires immediate medical attention; hematuria or fever with urinary symptoms requires prompt assessment—saw palmetto must never delay diagnosis (NIDDK).",
+            "note_zh": "曾有鋸棕櫚使用與術後血腫同時出現的病例報告（PMC10324748／PMID 37426613），但因果關係未確立；2022 年補充劑出血文獻回顧（PMID 36304597）並未發現鋸棕櫚與出血具有明確關聯。使用抗凝血或抗血小板藥物及接受手術者，仍應告知醫療團隊所有補充劑使用情況。突然完全無法排尿或嚴重下腹疼痛須立即就醫；血尿或發燒合併泌尿症狀需及時評估，不得依賴鋸棕櫚延誤診斷（NIDDK）。",
             "interaction_flags": [
-              "anticoagulants",
-              "antiplatelets",
-              "perioperative_bleeding"
+              "perioperative_disclosure",
+              "acute_urinary_retention_red_flag"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/36304597/"
+              "name": "PubMed / NIDDK",
+              "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes"
             }
           }
         ],
@@ -1028,8 +1080,8 @@
           "classes": {
             "anticoagulant": {
               "status": "possible_concern",
-              "staged_label": "bleeding_case_reports",
-              "note_en": "Published bleeding review (PMID 36304597) and postoperative hematoma case report (PMID 37426613) warrant caution with anticoagulants/antiplatelets and perioperative review."
+              "staged_label": "possible_bleeding_concern",
+              "note_en": "Postoperative hematoma case report exists (causality unestablished; PMC10324748), whereas a 2022 bleeding review (PMID 36304597) found saw palmetto is NOT clearly associated with bleeding; still advise disclosure before surgery or with anticoagulant/antiplatelet therapy."
             },
             "immunosuppressant": {
               "status": "no_specific_flag_in_source",
@@ -1042,7 +1094,7 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Flag overlapping 5-alpha-reductase inhibitor (finasteride/dutasteride) activity, anticoagulant/antiplatelet bleeding caution, and pregnancy contraindication.",
+          "focus_note_en": "Theoretical 5-alpha-reductase overlap (clinical interaction unestablished); bleeding evidence does not show clear association (PMID 36304597) despite isolated case report (PMC10324748)—still disclose perioperatively; immediate care for acute urinary retention or hematuria/fever.",
           "source": {
             "name": "NCCIH / PubMed",
             "url": "https://pubmed.ncbi.nlm.nih.gov/36304597/"
@@ -1067,16 +1119,16 @@
             "url": "https://pubmed.ncbi.nlm.nih.gov/37345871/"
           },
           {
-            "name": "Nutr Health (2025) — 320 mg/day Saw Palmetto Extract RCT",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/39042923/"
-          },
-          {
-            "name": "Dietary Supplements and Bleeding Review (2022)",
+            "name": "Dietary Supplements and Bleeding Review (2022; concludes saw palmetto NOT associated with bleeding)",
             "url": "https://pubmed.ncbi.nlm.nih.gov/36304597/"
           },
           {
-            "name": "Postoperative Retroperitoneal Hematoma: Saw Palmetto Case Report (2020)",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37426613/"
+            "name": "Postoperative Retroperitoneal Hematoma Case Report (PMC10324748; causality unestablished)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10324748/"
+          },
+          {
+            "name": "NIDDK — Urinary Retention Symptoms and Causes",
+            "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes"
           }
         ],
         "review_status": "draft"
@@ -1097,7 +1149,8 @@
           "id": "37345871",
           "locator": "Cochrane (2023) — Serenoa repens for LUTS/BPH"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.valerian",
@@ -1123,21 +1176,21 @@
           "乾燥纈草根茶飲",
           "酊劑／液態萃取"
         ],
-        "typical_dose_range_en": "NCCIH states valerian has been used with apparent safety in short-term studies at doses of 300–600 mg/day for up to 6 weeks, and systematic reviews of sleep trials similarly evaluate 300–600 mg/day standardized root extracts (PMID 33086877); long-term safety is unknown.",
-        "typical_dose_range_zh": "美國國家補充與整合健康中心記載短期研究中每日 300 至 600 毫克使用最長達 6 週耐受性大致良好，睡眠臨床試驗系統性回顧（PMID 33086877）亦多探討每日 300 至 600 毫克標準化根萃取物；長期服用安全性未知。",
+        "typical_dose_range_en": "NCCIH reports short-term adult use of 300–600 mg/day for up to six weeks; preparations and extraction methods vary across studies. This range is NOT an established insomnia treatment dose, and long-term safety remains unknown.",
+        "typical_dose_range_zh": "美國國家補充與整合健康中心記載一般成人短期研究曾使用每日 300 至 600 毫克，最長六週；不同研究使用的根部製劑與萃取方式不一致。此範圍不是已確立的失眠治療劑量，長期安全性未知。",
         "dose_source": {
-          "name": "NCCIH / PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/33086877/"
+          "name": "NCCIH",
+          "url": "https://www.nccih.nih.gov/health/valerian"
         },
         "key_safety_notes": [
           {
-            "note_en": "Additive CNS depression with alcohol, benzodiazepines, Z-drugs (zolpidem), opioids, barbiturates, sedating antihistamines, and other sedative herbs (e.g., kava, hops); avoid driving or operating machinery after dosing and review perioperative hold.",
-            "note_zh": "與酒精、苯二氮平類、非苯二氮平安眠藥、鴉片類止痛藥、巴比妥類、鎮靜型抗組織胺及其他鎮靜草藥併用具中樞神經抑制疊加風險；服後避免駕駛操作機械，術前亦須評估停用。",
+            "note_en": "Valerian may have additive sedating effects with alcohol and sedative drugs; avoid unsupervised combinations with benzodiazepines, hypnotics, opioids, or other CNS depressants, and avoid driving/operating machinery if sedated. Difficulty awakening, slowed breathing, or altered consciousness requires immediate emergency assessment.",
+            "note_zh": "纈草可能與酒精及鎮靜藥產生鎮靜疊加，避免自行併用苯二氮平類、安眠藥、鴉片類及其他中樞抑制劑；服後若有嗜睡應避免駕駛操作機械。若出現難以喚醒、呼吸變慢或意識異常，須立即尋求急救。",
             "interaction_flags": [
               "sedatives_benzodiazepines",
               "alcohol",
               "opioids",
-              "perioperative_anesthesia"
+              "respiratory_depression_emergency"
             ],
             "source": {
               "name": "NCCIH",
@@ -1145,15 +1198,27 @@
             }
           },
           {
-            "note_en": "LiverTox (NCBI Bookshelf) documents rare idiosyncratic clinically apparent acute liver injury associated with valerian-containing herbal products (often multi-ingredient); stop immediately and seek medical evaluation if jaundice, dark urine, or right upper quadrant pain occurs. Insufficient safety data in pregnancy, lactation, and children <3 years.",
-            "note_zh": "美國國家衛生院肝毒性資料庫記載含纈草草藥產品（多見於複方）有罕見特發性急性肝損傷個案；若出現黃疸、茶色尿或右上腹痛應立即停用就醫。孕期、哺乳期及幼童因安全資料不足不建議使用。",
+            "note_en": "Clinically apparent liver injury associated with valerian is very rare (LiverTox NBK548255), and some reports involve multi-ingredient products with uncertain individual causality; stop use and obtain prompt medical assessment for jaundice, dark urine, or right upper quadrant pain. Safety data in pregnancy, lactation, and children are limited.",
+            "note_zh": "纈草相關臨床肝損傷極罕見（美國國家衛生院肝毒性資料庫 NBK548255），部分通報涉及複方草藥，個別產品的因果關係可能不明；出現黃疸、深色尿或右上腹痛時應立即停用並就醫。懷孕、哺乳期及兒童使用的安全資料不足。",
             "interaction_flags": [
               "hepatotoxicity_livertox",
-              "pregnancy_lactation_avoid"
+              "pregnancy_lactation_pediatric_limited"
             ],
             "source": {
               "name": "LiverTox (NCBI Bookshelf)",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/31643579/"
+              "url": "https://www.ncbi.nlm.nih.gov/books/NBK548255/"
+            }
+          },
+          {
+            "note_en": "Abrupt discontinuation after chronic use may cause withdrawal symptoms including anxiety, insomnia, and cardiac symptoms; long-term users and patients preparing for anesthesia/surgery should obtain clinician-directed discontinuation advice (NCCIH).",
+            "note_zh": "長期規律使用者突然停用可能發生焦慮、失眠、心臟相關症狀等戒斷反應；長期使用或準備接受麻醉手術者應由醫療團隊評估停用方式（美國國家補充與整合健康中心）。",
+            "interaction_flags": [
+              "chronic_use_withdrawal",
+              "perioperative_anesthesia"
+            ],
+            "source": {
+              "name": "NCCIH",
+              "url": "https://www.nccih.nih.gov/health/valerian"
             }
           }
         ],
@@ -1196,15 +1261,15 @@
             "url": "https://www.nccih.nih.gov/health/valerian"
           },
           {
-            "name": "LiverTox (NCBI Bookshelf) — Valerian",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/31643579/"
+            "name": "LiverTox (NCBI Bookshelf) — Valerian (NBK548255)",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK548255/"
           },
           {
-            "name": "Eur Neuropsychopharmacol (2024) — Valerian Umbrella Review",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/38359657/"
+            "name": "AASM (2017) — Clinical Practice Guideline for Pharmacologic Treatment of Chronic Insomnia in Adults",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27998379/"
           },
           {
-            "name": "J Evid Based Integr Med (2020) — Shinjyo et al., Valerian Root in Treating Sleep Problems: Systematic Review and Meta-Analysis",
+            "name": "J Evid Based Integr Med (2020) — Valerian Root Systematic Review and Meta-Analysis",
             "url": "https://pubmed.ncbi.nlm.nih.gov/33086877/"
           }
         ],
@@ -1226,7 +1291,8 @@
           "id": "31643579",
           "locator": "LiverTox (NCBI Bookshelf) — Valerian"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.arnica_homeopathic",
@@ -1253,16 +1319,16 @@
           "限用於完整皮膚之外用稀釋山金車凝膠／藥膏",
           "未稀釋山金車原植物（口服具劇毒，嚴禁內服）"
         ],
-        "typical_dose_range_en": "No medically established dose. Distinguish ultra-diluted homeopathic preparations (containing negligible or no measurable plant alkaloids) from botanical topical gels (applied briefly to intact skin only). Undiluted Arnica montana is poisonous if ingested (MedlinePlus; NCCIH).",
-        "typical_dose_range_zh": "無醫學確立劑量。必須明確區分高度稀釋順勢製劑（幾乎不含可測得植物毒素）與植物外用凝膠（僅限短期塗抹完整皮膚）；未稀釋之山金車原植物口服有毒，嚴禁內服（美國國家醫學圖書館；美國國家補充與整合健康中心）。",
+        "typical_dose_range_en": "No medically established dose. Properly manufactured highly diluted homeopathic products may contain no measurable starting material, but labeling does NOT guarantee actual concentration, purity, or safety. Topical botanical gels are for brief use on intact skin only; non-homeopathic oral Arnica montana presents severe poisoning risks (MedlinePlus; NCCIH).",
+        "typical_dose_range_zh": "無醫學確立劑量。適當製造的高度稀釋順勢製品可能不含可測量的原始成分，但產品標示不能保證實際濃度、純度或安全性。植物外用凝膠僅限短期塗抹完整皮膚；非順勢稀釋的山金車內服具有中毒風險（美國國家醫學圖書館；美國國家補充與整合健康中心）。",
         "dose_source": {
           "name": "MedlinePlus",
           "url": "https://medlineplus.gov/druginfo/natural/721.html"
         },
         "key_safety_notes": [
           {
-            "note_en": "Undiluted or non-homeopathic Arnica montana taken by mouth is TOXIC (contains helenalin sesquiterpene lactones), causing severe gastroenteritis, tachycardia, hypertension, organ damage, coma, or death; FDA considers non-homeopathic arnica unsafe for oral use.",
-            "note_zh": "未稀釋或非順勢稀釋之山金車口服具高度毒性（含倍半萜內酯 helenalin），可引起嚴重腸胃炎、心搏過速、高血壓、器官損傷、昏迷甚至致死。",
+            "note_en": "Non-homeopathic or undiluted Arnica montana taken by mouth is TOXIC (contains helenalin sesquiterpene lactones, active plant constituents—not alkaloids), causing severe gastroenteritis, tachycardia, hypertension, organ damage, coma, or death; FDA considers non-homeopathic arnica unsafe for oral use.",
+            "note_zh": "非順勢稀釋或未稀釋之山金車口服具高度毒性（含倍半萜內酯 helenalin 等活性植物成分），可引起嚴重腸胃炎、心搏過速、高血壓、器官損傷、昏迷甚至致死。",
             "interaction_flags": [
               "undiluted_oral_toxicity",
               "broken_skin_contraindicated"
@@ -1273,11 +1339,13 @@
             }
           },
           {
-            "note_en": "Never apply topical arnica to broken skin, open wounds, or mucous membranes (risk of systemic absorption and contact dermatitis); Asteraceae/Compositae (ragweed, daisy) allergy risk; theoretical bleeding-risk caution with anticoagulants/antiplatelets for botanical extracts.",
-            "note_zh": "外用山金車嚴禁塗抹於破損皮膚、開放傷口或黏膜（防全身吸收與接觸性皮膚炎）；菊科植物過敏者慎用；植物萃取劑型與抗凝血／抗血小板藥併用具理論出血風險。",
+            "note_en": "Avoid arnica during pregnancy and lactation. Never apply topical arnica to broken skin, open wounds, or mucous membranes; Asteraceae/Compositae allergy risk. Patients taking anticoagulant or antiplatelet medications should not self-administer arnica; notify the surgical team before planned procedures—MedlinePlus recommends discontinuing arnica at least two weeks before scheduled surgery.",
+            "note_zh": "懷孕與哺乳期間避免使用山金車。外用山金車嚴禁塗抹於破損皮膚、開放傷口或黏膜；菊科植物過敏者慎用。使用抗凝血或抗血小板藥物者應避免自行使用；預定手術前須通知手術團隊，美國國家醫學圖書館建議至少提前兩週停止使用山金車。",
             "interaction_flags": [
+              "pregnancy_lactation_avoid",
+              "perioperative_bleeding_risk",
               "asteraceae_allergy",
-              "anticoagulants_botanical_extract"
+              "anticoagulants_antiplatelets"
             ],
             "source": {
               "name": "MedlinePlus",
@@ -1288,9 +1356,9 @@
         "interaction_focus": {
           "classes": {
             "anticoagulant": {
-              "status": "component_dependent",
-              "staged_label": "homeopathic_vs_botanical_distinction",
-              "note_en": "Ultra-diluted homeopathic arnica lacks measurable active compound, whereas botanical arnica extracts carry theoretical antiplatelet/bleeding concerns and oral toxicity."
+              "status": "possible_concern",
+              "staged_label": "possible_bleeding_concern",
+              "note_en": "Patients taking anticoagulant or antiplatelet medications should not self-administer arnica; MedlinePlus recommends stopping at least two weeks before scheduled surgery."
             },
             "immunosuppressant": {
               "status": "no_specific_flag_in_source",
@@ -1350,7 +1418,8 @@
           "url": "https://medlineplus.gov/druginfo/natural/721.html",
           "locator": "MedlinePlus — Arnica"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.nux_vomica_homeopathic",
@@ -1367,42 +1436,42 @@
         "category": "homeopathic",
         "maturity": "skeleton",
         "common_forms_en": [
-          "homeopathic ultra-diluted oral pellets/tablets (e.g., 6C, 30C)",
-          "raw Strychnos nux-vomica seed (LETHAL strychnine/brucine poison — strictly distinct from homeopathic dilutions)"
+          "homeopathic diluted oral pellets/tablets (homeopathic labeling does NOT guarantee absence of toxic alkaloids or product safety)",
+          "raw Strychnos nux-vomica seed (contains lethal alkaloids strychnine and brucine — NEVER for self-administration)"
         ],
         "common_forms_zh": [
-          "順勢療法高度稀釋口服糖球／錠劑（如 6C、30C）",
-          "馬錢子原植物種子（含劇毒士的寧與番木鼈鹼，嚴禁與順勢稀釋品混淆或自行內服）"
+          "順勢稀釋口服糖球／錠劑（順勢標示不保證不含具毒性濃度生物鹼或安全無虞）",
+          "馬錢子原植物種子（含劇毒士的寧〔番木鱉鹼，strychnine〕與馬錢子鹼〔brucine〕，嚴禁自行內服）"
         ],
-        "typical_dose_range_en": "No medically established dose. Ultra-diluted homeopathic preparations (such as 30C) are diluted beyond Avogadro's limit; however, poorly manufactured low-potency dilutions or unapproved herbal products containing raw Strychnos nux-vomica pose severe strychnine poisoning risk (NCCIH; StatPearls PMID 29083795).",
-        "typical_dose_range_zh": "無醫學確立劑量。高度稀釋順勢製劑（如 30C）已稀釋至理論上不含可測得分子，但製程不良之低倍稀釋品或含馬錢子原植物之未核准產品具致命士的寧中毒風險（美國國家補充與整合健康中心；醫學毒理文獻）。",
+        "typical_dose_range_en": "No medically established or safe self-administration dose exists. Properly ultra-diluted homeopathic preparations may contain negligible starting material, but low-dilution or poorly manufactured homeopathic products may retain toxic alkaloids; homeopathic labeling (such as 6C or 30C) does NOT guarantee safety (FDA; NCCIH; CDC).",
+        "typical_dose_range_zh": "無醫學確立或可自行內服之安全劑量。低倍稀釋或製程不良之順勢產品仍可能保留有毒生物鹼，切勿將 6C、30C 等順勢標示解讀為安全保證，亦絕無原植物自行內服安全劑量（FDA；NCCIH；CDC）。",
         "dose_source": {
           "name": "StatPearls / PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/29083795/"
         },
         "key_safety_notes": [
           {
-            "note_en": "Source plant Strychnos nux-vomica (Ma Qian Zi) contains strychnine and brucine, potent glycine-receptor antagonists causing severe hyperreflexia, opisthotonos, painful awake muscular spasms, rhabdomyolysis, hyperthermia, and fatal respiratory arrest; NEVER confuse homeopathic dilutions with raw botanical nux vomica.",
-            "note_zh": "原植物馬錢子含劇毒士的寧與番木鼈鹼，為強效甘胺酸受體拮抗劑，中毒可致清醒狀態劇烈肌肉痙攣、角弓反張、橫紋肌溶解與致命呼吸停止；**絕不可將順勢稀釋品與馬錢子原植物混為一談**。",
+            "note_en": "Strychnos nux-vomica contains toxic alkaloids including strychnine and brucine, which can cause severe neuromuscular excitation, painful awake muscle spasms, respiratory failure, and death (CDC; LiverTox).",
+            "note_zh": "馬錢子含有士的寧（番木鱉鹼，strychnine）與馬錢子鹼（brucine）等有毒生物鹼，可能造成嚴重神經肌肉興奮、清醒狀態疼痛性痙攣、呼吸衰竭及死亡（CDC；LiverTox）。",
             "interaction_flags": [
-              "strychnine_lethal_toxicity_raw_plant",
+              "strychnine_brucine_lethal_toxicity",
               "manufacturing_dilution_quality"
             ],
             "source": {
-              "name": "StatPearls / PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/29083795/"
+              "name": "CDC / LiverTox",
+              "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/strychnine.html"
             }
           },
           {
-            "note_en": "Do not use any low-dilution or unstandardized nux vomica product in pregnancy, lactation, children, or liver disease; seek immediate 911 emergency care if muscle stiffness, spasms, or hyperreflexia occur after taking any nux vomica product.",
-            "note_zh": "孕婦、哺乳期、兒童與肝病病人禁用任何低倍稀釋或未標準化之馬錢子製品；服用後若出現肌肉僵硬、抽搐或反射亢進應立即撥打 911 送急診。",
+            "note_en": "No patient should self-administer raw, unstandardized, or potentially toxic alkaloid-containing nux vomica preparations; low-dilution or poorly manufactured homeopathic products may retain toxic constituents, and homeopathic labeling does not establish safety (FDA). Suspected ingestion of a potentially toxic nux vomica preparation requires immediate poison-control consultation or emergency medical assessment WITHOUT waiting for symptoms; muscle rigidity, severe spasms, respiratory difficulty, or altered consciousness requires immediate EMS (911) activation. Do NOT induce vomiting.",
+            "note_zh": "所有人均不應自行使用含馬錢子原植物、未標準化或可能含具毒性濃度生物鹼之製品；低倍稀釋及製程不良的順勢產品可能保留有毒成分，不能因標示為順勢療法而視為安全（FDA）。疑似攝入具毒性風險的馬錢子製品，即應立即聯繫毒物控制中心或接受緊急醫療評估，不得等待症狀出現；出現肌肉僵硬、劇烈痙攣、呼吸困難或意識異常時立即啟動 EMS（911），不可自行催吐。",
             "interaction_flags": [
-              "pregnancy_pediatric_avoid",
-              "emergency_spasm_red_flag"
+              "universal_avoid_raw_low_dilution",
+              "poison_control_immediate_do_not_induce_vomiting"
             ],
             "source": {
-              "name": "NCCIH",
-              "url": "https://www.nccih.nih.gov/health/homeopathy"
+              "name": "FDA / CDC",
+              "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products"
             }
           }
         ],
@@ -1441,12 +1510,20 @@
         "related_drugclass_review_flags": [],
         "sources": [
           {
-            "name": "NCCIH — Homeopathy",
-            "url": "https://www.nccih.nih.gov/health/homeopathy"
+            "name": "FDA — Homeopathic Products Safety Information",
+            "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products"
           },
           {
-            "name": "StatPearls — Strychnine Toxicity (2026)",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29083795/"
+            "name": "CDC — Strychnine Chemical Fact Sheet",
+            "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/strychnine.html"
+          },
+          {
+            "name": "LiverTox (NCBI Bookshelf) — Nux Vomica",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37011123/"
+          },
+          {
+            "name": "NCCIH — Homeopathy",
+            "url": "https://www.nccih.nih.gov/health/homeopathy"
           }
         ],
         "review_status": "draft"
@@ -1467,7 +1544,8 @@
           "id": "29083795",
           "locator": "StatPearls — Strychnine Toxicity (2026)"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.wild_yam",
@@ -1500,28 +1578,28 @@
         },
         "key_safety_notes": [
           {
-            "note_en": "Human physiology CANNOT convert diosgenin from wild yam into progesterone or estrogen (laboratory synthesis is required); however, some commercial 'wild yam creams' are adulterated or formulated with added USP progesterone, which carries systemic hormone risks.",
-            "note_zh": "人體無法自行將野山藥之薯蕷皂苷元轉為黃體素或雌激素（須經實驗室化學合成）；但部分市售「野山藥霜」實際額外添加黃體素，具全身荷爾蒙效應與風險。",
+            "note_en": "Verify the complete product ingredient list: formulations containing added progesterone or other hormones require separate medical safety evaluation and must NOT be equated with pure wild yam extract (do not assume adulteration is universal without testing).",
+            "note_zh": "應核對完整產品成分：含另外添加黃體素或其他荷爾蒙的製品，須依實際荷爾蒙成分另行評估，不得等同純野山藥萃取物。",
             "interaction_flags": [
-              "hidden_added_progesterone_creams",
-              "no_in_vivo_conversion"
+              "verify_added_hormone_ingredients",
+              "not_human_progesterone_substitute"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
+              "name": "MedlinePlus / PubMed",
+              "url": "https://medlineplus.gov/druginfo/natural/970.html"
             }
           },
           {
-            "note_en": "Caution in hormone-sensitive conditions (breast, uterine, or ovarian cancer, endometriosis, uterine fibroids) given preclinical estrogenic activity signals and potential added hormones; avoid in pregnancy and lactation, and watch for GI upset at high oral doses.",
-            "note_zh": "因細胞研究見潛在類雌激素訊號及市售品可能另含荷爾蒙，荷爾蒙敏感疾病（乳癌、子宮內膜癌、卵巢癌、子宮內膜異位症、子宮肌瘤）病人應慎用；懷孕與哺乳期避免使用。",
+            "note_en": "Patients with estrogen-sensitive conditions—including hormone-sensitive cancers (breast, uterine, ovarian), endometriosis, and uterine fibroids—should avoid self-directed use of wild yam (MedlinePlus). Patients receiving estrogen therapy require prescriber review for potential interactions; avoid use during pregnancy and lactation because safety data are insufficient.",
+            "note_zh": "具有可能因雌激素作用而惡化的疾病，包括荷爾蒙敏感癌症（乳癌、子宮癌、卵巢癌）、子宮內膜異位症或子宮肌瘤者，應避免自行使用野山藥（美國國家醫學圖書館）。正在接受雌激素治療者須先由開藥醫師評估潛在交互作用；孕期與哺乳期缺乏安全資料，應避免使用。",
             "interaction_flags": [
-              "hormone_sensitive_cancers",
-              "estrogen_hrt_overlap",
-              "pregnancy_avoid"
+              "estrogen_sensitive_conditions_avoid",
+              "estrogen_therapy_review",
+              "pregnancy_lactation_avoid"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/19222119/"
+              "name": "MedlinePlus",
+              "url": "https://medlineplus.gov/druginfo/natural/970.html"
             }
           }
         ],
@@ -1550,8 +1628,8 @@
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Promoted as a 'natural progesterone' alternative for menopausal symptoms, yet randomized placebo-controlled trial data (Komesaroff et al., 2001) showed topical wild yam extract had no significant effect on menopausal symptoms or serum/salivary sex hormone levels because humans lack the enzymatic pathway to convert diosgenin into progesterone.",
-        "evidence_snapshot_zh": "市面常宣稱為更年期「天然黃體素」，但隨機安慰劑對照試驗（2001 年）證實外用野山藥萃取物對更年期症狀及體內性荷爾蒙濃度均無顯著效果，主因為人體缺乏將薯蕷皂苷元轉為黃體素之酵素路徑。",
+        "evidence_snapshot_en": "A small 2001 randomized crossover trial (PMID 11428178) found no significant differences in menopausal symptoms or measured sex-hormone concentrations between topical wild yam cream and placebo. Diosgenin can serve as a starting material for laboratory steroid synthesis, but wild yam should NOT be treated as human progesterone supplementation (and is botanically distinct from TCM Shan Yao, Dioscorea opposita).",
+        "evidence_snapshot_zh": "2001 年一項小型隨機交叉試驗（PMID 11428178）發現，外用野山藥乳霜與安慰劑相比，未顯示更年期症狀或測量之性荷爾蒙濃度的顯著差異。薯蕷皂苷（diosgenin）可在實驗室用作合成類固醇荷爾蒙的原料，但不能因此將野山藥當作人體黃體素補充品（且與中藥山藥為不同物種）。",
         "evidence_source": {
           "name": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
@@ -1560,12 +1638,12 @@
         "related_drugclass_review_flags": [],
         "sources": [
           {
-            "name": "Climacteric (2001) — Wild Yam Extract RCT in Menopausal Women",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
+            "name": "MedlinePlus — Wild Yam Natural Medicines Monograph",
+            "url": "https://medlineplus.gov/druginfo/natural/970.html"
           },
           {
-            "name": "Am J Chin Med (2009) — Wild Yam Estrogenic Cellular Study",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/19222119/"
+            "name": "Climacteric (2001) — Wild Yam Cream Randomized Crossover Trial",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
           }
         ],
         "review_status": "draft"
@@ -1586,7 +1664,8 @@
           "id": "19222119",
           "locator": "Am J Chin Med (2009) — Wild Yam Estrogenic Activity"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.dhea",
@@ -1603,43 +1682,44 @@
         "category": "hormones_precursors",
         "maturity": "skeleton",
         "common_forms_en": [
-          "oral OTC capsules/tablets (commonly 5–50 mg)",
-          "prescription vaginal prasterone inserts (FDA-approved separately for dyspareunia due to GSM)"
+          "oral OTC DHEA capsules/tablets (NOT interchangeable with prescription vaginal prasterone)",
+          "prescription vaginal prasterone inserts (INTRAROSA, FDA-approved separately for dyspareunia due to GSM; contraindicated in undiagnosed abnormal genital bleeding)"
         ],
         "common_forms_zh": [
-          "市售口服脫氫表雄酮膠囊／錠劑（常見 5 至 50 毫克）",
-          "處方陰道用 prasterone 栓劑（另獲美國食品藥物管理局核准用於更年期性交疼痛）"
+          "非處方口服 DHEA 膠囊／錠劑（不可與處方陰道 prasterone 互相替代）",
+          "處方陰道 prasterone 栓劑（INTRAROSA，另案核准用於更年期性交疼痛；未經診斷異常生殖道出血禁用）"
         ],
-        "typical_dose_range_en": "No established safe OTC dose for routine supplementation; clinical trials of oral DHEA commonly studied 25–50 mg/day under physician monitoring. Prescription vaginal prasterone is regulated separately from OTC oral DHEA (MedlinePlus).",
-        "typical_dose_range_zh": "常規口服補充無確立安全劑量；臨床研究常見由醫師監測每日口服 25 至 50 毫克。處方陰道栓劑與市售口服補充品屬不同法規管理類別（美國國家醫學圖書館）。",
+        "typical_dose_range_en": "No established safe OTC oral dose for routine supplementation (clinical studies commonly evaluated 25–50 mg/day under medical supervision). Prescription vaginal prasterone is NOT interchangeable with oral DHEA supplements; per U.S. prescribing information (DailyMed INTRAROSA), undiagnosed abnormal genital bleeding is a contraindication and current or previous breast cancer carries an explicit labeling warning.",
+        "typical_dose_range_zh": "常規口服補充無確立安全劑量（臨床研究多在醫師監測下使用每日 25 至 50 毫克）。處方陰道 prasterone 與口服 DHEA 補充劑不可互相替代；依美國處方標籤（DailyMed INTRAROSA），未經診斷之異常生殖道出血為陰道 prasterone 禁忌，現有或既往乳癌病史須特別考慮其標籤警告。",
         "dose_source": {
           "name": "MedlinePlus",
           "url": "https://medlineplus.gov/druginfo/natural/331.html"
         },
         "key_safety_notes": [
           {
-            "note_en": "Contraindicated in hormone-sensitive malignancies (breast, prostate, ovarian, endometrial cancers) and patients on aromatase inhibitors, tamoxifen, fulvestrant, or androgen-deprivation therapy because DHEA converts endogenously to estrogens and androgens.",
-            "note_zh": "因體內可轉化為雌激素與雄激素，**荷爾蒙敏感腫瘤**（乳癌、攝護腺癌、卵巢癌、子宮內膜癌）及正在使用芳香環酶抑制劑、tamoxifen 或抗雄激素療法者**禁用**。",
+            "note_en": "DHEA is a precursor to estrogens and androgens. Patients with hormone-sensitive malignancies (breast, prostate, ovarian, endometrial cancers), endometriosis, uterine fibroids, or other conditions potentially worsened by sex hormones should NOT self-administer oral DHEA. Avoid use with tamoxifen, fulvestrant, or aromatase inhibitors, and obtain oncology review for other hormone-directed cancer therapies. DHEA may also increase bruising and bleeding risk when combined with anticoagulant or antiplatelet medications—pharmacist or prescriber review is required (MedlinePlus).",
+            "note_zh": "DHEA 可轉化為雌激素與雄激素。具有荷爾蒙敏感性腫瘤（乳癌、攝護腺癌、卵巢癌、子宮內膜癌）、子宮內膜異位症、子宮肌瘤或其他可能因性荷爾蒙作用而惡化的疾病者，不應自行使用口服 DHEA。使用 tamoxifen、fulvestrant 或芳香環酶抑制劑者應避免使用 DHEA，其他抗腫瘤荷爾蒙療法須經腫瘤專科評估。DHEA 與抗凝血或抗血小板藥物併用可能增加瘀青與出血風險，須由藥師或開藥醫師評估（美國國家醫學圖書館）。",
             "interaction_flags": [
               "hormone_sensitive_malignancy",
-              "aromatase_inhibitors",
-              "tamoxifen_sex_hormones"
+              "endometriosis_uterine_fibroids",
+              "tamoxifen_fulvestrant_aromatase_inhibitors",
+              "anticoagulant_antiplatelet_bleeding_risk"
             ],
             "source": {
-              "name": "MedlinePlus",
+              "name": "MedlinePlus / DailyMed INTRAROSA",
               "url": "https://medlineplus.gov/druginfo/natural/331.html"
             }
           },
           {
-            "note_en": "Prohibited anabolic/hormonal substance by WADA and NCAA (banned in competitive sports); adverse effects include acne, hirsutism, oily skin, voice deepening, HDL reduction, mood/manic shifts in bipolar disorder, and liver enzyme elevation; avoid in pregnancy, lactation, and PCOS.",
-            "note_zh": "列為世界反運動禁藥機構（WADA）與美國大學體育協會（NCAA）**運動禁藥**；不良反應含痤瘡、多毛、油性皮膚、聲音低沉、高密度脂蛋白下降及雙極性障礙誘發躁期；孕期、哺乳期及多囊性卵巢症候群避免使用。",
+            "note_en": "Avoid self-directed use during pregnancy, lactation, PCOS, or liver disease. Patients with diabetes, dyslipidemia, cardiovascular disease, or mood disorders require medical review because DHEA may affect glucose control, lipids (HDL reduction), androgenic symptoms, and mood stability (MedlinePlus). Prohibited anabolic/hormonal substance on the WADA Prohibited List (NCAA current list requires separate verification).",
+            "note_zh": "孕期、哺乳期、多囊性卵巢症候群（PCOS）或肝病患者應避免自行使用。糖尿病、高血脂、心血管疾病及情緒障礙患者須先接受醫療評估，因 DHEA 可能影響血糖控制、血脂（高密度脂蛋白下降）、雄激素相關症狀及情緒穩定性（美國國家醫學圖書館）。列於世界反運動禁藥機構（WADA）禁用清單（NCAA 現行規定須另案核對）。",
             "interaction_flags": [
-              "wada_banned_sport",
-              "bipolar_mania",
-              "androgenic_adverse_effects"
+              "pregnancy_lactation_pcos_liver_avoid",
+              "diabetes_lipids_cv_mood_review",
+              "wada_banned_sport"
             ],
             "source": {
-              "name": "MedlinePlus",
+              "name": "MedlinePlus / WADA",
               "url": "https://medlineplus.gov/druginfo/natural/331.html"
             }
           }
@@ -1647,9 +1727,9 @@
         "interaction_focus": {
           "classes": {
             "anticoagulant": {
-              "status": "no_specific_flag_in_source",
-              "staged_label": "no_specific_flag_in_primary_source",
-              "note_en": null
+              "status": "possible_concern",
+              "staged_label": "possible_bleeding_concern",
+              "note_en": "DHEA may increase bruising and bleeding risk when combined with anticoagulant or antiplatelet medications (MedlinePlus 331). Pharmacist or prescriber review is required."
             },
             "immunosuppressant": {
               "status": "possible_concern",
@@ -1662,15 +1742,15 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Highest-priority hazards: hormone-sensitive cancers, antagonism of tamoxifen/aromatase inhibitors/sex-hormone therapies, WADA athletic prohibition, and androgenic/mood adverse effects.",
+          "focus_note_en": "Prioritize review of anticoagulants, antiplatelets, tamoxifen, fulvestrant, aromatase inhibitors, estrogen, testosterone, antidepressants, triazolam, and potentially affected CYP3A4 substrates (MedlinePlus 331). Interaction significance depends on the specific medication and patient context.",
           "source": {
             "name": "MedlinePlus",
             "url": "https://medlineplus.gov/druginfo/natural/331.html"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Endogenous adrenal steroid precursor to testosterone and estrogens. Prescription vaginal prasterone is proven for menopausal dyspareunia; OTC oral DHEA claims for anti-aging, cognitive enhancement, athletic performance, or general fatigue lack reliable clinical efficacy and carry endocrine/oncologic risks.",
-        "evidence_snapshot_zh": "腎上腺分泌之內源性類固醇荷爾蒙前驅物，可轉化為睪固酮與雌激素。處方陰道栓劑確效改善更年期性交疼痛；市售口服脫氫表雄酮宣稱抗衰老、增進認知或運動表現均缺乏可靠臨床療效，且具內分泌與腫瘤安全風險。",
+        "evidence_snapshot_en": "Endogenous adrenal steroid precursor to estrogens and androgens. Prescription vaginal prasterone is FDA-approved for moderate-to-severe dyspareunia due to vulvar/vaginal atrophy (NOT interchangeable with oral DHEA); OTC oral DHEA claims for anti-aging, cognitive enhancement, or athletic performance lack reliable clinical efficacy and carry endocrine, oncologic, and bleeding-interaction risks.",
+        "evidence_snapshot_zh": "腎上腺分泌之雌激素與雄激素前驅物。處方陰道 prasterone 核准用於更年期外陰陰道萎縮所致性交疼痛（不可與口服 DHEA 互換）；市售口服 DHEA 宣稱抗衰老、增進認知或運動表現均缺乏可靠臨床療效，且具內分泌、腫瘤與出血交互作用風險。",
         "evidence_source": {
           "name": "MedlinePlus",
           "url": "https://medlineplus.gov/druginfo/natural/331.html"
@@ -1679,8 +1759,16 @@
         "related_drugclass_review_flags": [],
         "sources": [
           {
-            "name": "MedlinePlus — DHEA Natural Medicines Monograph",
+            "name": "MedlinePlus — DHEA Natural Medicines Monograph (anticoagulants/antiplatelets, hormone therapies, triazolam, CYP3A4)",
             "url": "https://medlineplus.gov/druginfo/natural/331.html"
+          },
+          {
+            "name": "DailyMed (FDA SPL) — INTRAROSA (Prasterone) Vaginal Insert",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ada639d4-bac0-2ad0-e053-2a95a90afce7"
+          },
+          {
+            "name": "WADA — World Anti-Doping Agency Prohibited List (DHEA / Prasterone)",
+            "url": "https://www.wada-ama.org/en/prohibited-list"
           }
         ],
         "review_status": "draft"
@@ -1696,7 +1784,8 @@
           "url": "https://medlineplus.gov/druginfo/natural/331.html",
           "locator": "MedlinePlus — DHEA"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.same",
@@ -1721,27 +1810,27 @@
           "腸溶膜衣錠（對甲苯磺酸鹽或丁二磺酸鹽）",
           "防潮鋁箔泡殼包裝口服錠"
         ],
-        "typical_dose_range_en": "Clinical trials for depression and osteoarthritis commonly studied 400–1,600 mg/day orally in divided doses (typically started low and titrated under medical supervision); long-term OTC safety data are limited (Cochrane PMID 27727432).",
-        "typical_dose_range_zh": "憂鬱與退化性關節炎臨床試驗常見口服劑量為每日分次 400 至 1,600 毫克（通常由低劑量並在醫師監督下調整）；長期自行服用之安全性資料有限（Cochrane 系統性回顧）。",
+        "typical_dose_range_en": "Depression studies have investigated varying oral and parenteral SAMe regimens, with some oral literature describing 800–1,600 mg/day (PMC4994794; Cochrane PMID 27727432). These are research-context doses, NOT an established OTC treatment regimen; osteoarthritis efficacy and safety require separate evaluation (Cochrane PMID 19821403).",
+        "typical_dose_range_zh": "憂鬱症研究曾使用不同口服與注射 SAMe 劑量，部分口服文獻討論每日 800 至 1,600 毫克（PMC4994794；Cochrane PMID 27727432）；此為研究背景，不代表已確立的非處方治療劑量。退化性關節炎的療效與安全性須依其獨立研究評估（Cochrane PMID 19821403）。",
         "dose_source": {
-          "name": "Cochrane / PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/27727432/"
+          "name": "PMC / Cochrane",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4994794/"
         },
         "key_safety_notes": [
           {
-            "note_en": "NCCIH warns SAMe may interact with drugs and supplements that increase serotonin levels (such as antidepressants, L-tryptophan, and St. John's wort) and should not be taken by people with bipolar disorder except under health care provider supervision because it may worsen mania.",
-            "note_zh": "美國國家補充與整合健康中心警示：SAMe 可能與升高血清素之藥物或補充劑（如抗憂鬱藥、色胺酸、貫葉連翹）產生交互作用；雙極性情感障礙病人除非在醫師監督下不應自行使用，因可能惡化躁期症狀。",
+            "note_en": "SAMe has potential interactions with serotonin-enhancing medications and supplements (SSRIs, SNRIs, MAOIs, 5-HTP, tryptophan, St. John's wort)—avoid unsupervised combinations; agitation, confusion, fever, clonus, or hyperreflexia should prompt immediate emergency evaluation for serotonin syndrome (incidence of SAMe-specific interactions remains uncertain). Patients with bipolar disorder should NOT self-treat with SAMe; markedly reduced need for sleep, unusual activation, pressured speech, or impulsive behavior warrants stopping self-supplementation and prompt psychiatric assessment.",
+            "note_zh": "SAMe 與增加血清素的藥物或補充劑（如 SSRI、SNRI、MAOI、5-HTP、色胺酸及貫葉連翹）存在潛在交互作用，不得自行併用；若出現激躁、意識混亂、發熱、肌陣攣或反射亢進，須警惕血清素症候群並立即急診評估（SAMe 特異性交互作用發生率尚不明）。雙極性情感障礙患者不應自行使用 SAMe；若出現睡眠需求顯著減少、異常亢奮、語速加快或衝動行為，應停止自行補充並儘速接受精神科評估。",
             "interaction_flags": [
-              "serotonin_syndrome_ssri_maoi",
+              "serotonin_syndrome_emergency_review",
               "bipolar_mania_induction"
             ],
             "source": {
-              "name": "NCCIH",
+              "name": "NCCIH / MedlinePlus",
               "url": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
             }
           },
           {
-            "note_en": "NCCIH notes SAMe may decrease the effects of levodopa (L-dopa) used for Parkinson's disease, carries a theoretical concern for immunocompromised patients (enhancing Pneumocystis growth), has unestablished safety in pregnancy, and can cause mild GI upset.",
+            "note_en": "NCCIH notes SAMe may decrease the effects of levodopa in Parkinson's disease, carries a theoretical concern for immunocompromised patients (enhancing Pneumocystis growth), has unestablished safety in pregnancy, and can cause mild GI upset.",
             "note_zh": "美國國家補充與整合健康中心指出：SAMe 可能降低帕金森氏症藥物左旋多巴（levodopa）療效，對免疫低下族群具促進肺囊蟲生長之理論疑慮，孕期安全性未確立，且可能引起輕微腸胃不適。",
             "interaction_flags": [
               "levodopa_parkinsons",
@@ -1792,8 +1881,20 @@
             "url": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
           },
           {
-            "name": "Cochrane Database Syst Rev (2016) — SAMe for Depression",
+            "name": "Cochrane Database Syst Rev (2016) — SAMe for Depression in Adults",
             "url": "https://pubmed.ncbi.nlm.nih.gov/27727432/"
+          },
+          {
+            "name": "Cochrane Database Syst Rev (2009) — SAMe for Osteoarthritis of the Knee or Hip",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19821403/"
+          },
+          {
+            "name": "PMC (2016) — Oral SAMe Depression Literature Context",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4994794/"
+          },
+          {
+            "name": "MedlinePlus — Serotonin Syndrome",
+            "url": "https://medlineplus.gov/ency/article/007272.htm"
           }
         ],
         "review_status": "draft"
@@ -1809,7 +1910,8 @@
           "id": "27727432",
           "locator": "Cochrane (2016) — SAMe for Depression in Adults"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.five_htp",
@@ -1834,18 +1936,18 @@
           "加納籽萃取五羥色胺酸膠囊／錠劑",
           "緩釋錠劑"
         ],
-        "typical_dose_range_en": "No established safe OTC dose; MedlinePlus notes adults have most often used 150–800 mg/day orally (up to 400 mg/day for up to 1 year in studies; very large doses such as 6–10 g/day can cause serious side effects and must be avoided). High-risk serotonergic supplement requiring medication reconciliation before any use (MedlinePlus).",
-        "typical_dose_range_zh": "無官方確立安全劑量；美國國家醫學圖書館記載成人最常口服每日 150 至 800 毫克（部分研究使用每日最多 400 毫克達一年；極高劑量如每日 6 至 10 克可引起嚴重不良反應，應避免）。屬高風險血清素能補充劑，使用前必做完整用藥核對（美國國家醫學圖書館）。",
+        "typical_dose_range_en": "No established safe self-supplementation dose exists. MedlinePlus describes historical adult use of 150–800 mg/day, but this must NOT be interpreted as a safe or recommended range (very large doses such as 6–10 g/day cause serious adverse effects). Reconcile all prescription drugs, OTC medications, and supplements before use, particularly serotonergic and sedating agents.",
+        "typical_dose_range_zh": "尚無確立的自行補充安全劑量。美國國家醫學圖書館記載的成人歷史使用量為每日 150 至 800 毫克，不能解讀為安全或推薦範圍（極高劑量如每日 6 至 10 克可致嚴重不良反應）。使用前須確認所有處方藥、非處方藥及補充劑，尤其是血清素相關與鎮靜類產品。",
         "dose_source": {
           "name": "MedlinePlus",
           "url": "https://medlineplus.gov/druginfo/natural/794.html"
         },
         "key_safety_notes": [
           {
-            "note_en": "HIGH RISK of potentially fatal serotonin syndrome (agitation, clonus, hyperreflexia, hyperthermia, diaphoresis, tachycardia) when combined with serotonergic drugs (SSRIs, SNRIs, MAOIs, TCAs, triptans, tramadol, dextromethorphan, or St. John's wort); avoid combining with carbidopa without specialist oversight (MedlinePlus flags moderate interaction with increased risk of rapid speech, anxiety, aggressiveness, and related CNS side effects).",
-            "note_zh": "與血清素能藥物（SSRI、SNRI、單胺氧化酶抑制劑、三環抗憂鬱藥、triptans 偏頭痛藥、tramadol、dextromethorphan 或貫葉連翹）併用，具致命性**血清素症候群**高風險（激躁、肌陣攣、反射亢進、高燒、盜汗、心搏過速）；未經專科監測應避免併用 carbidopa（美國國家醫學圖書館列為中度交互作用，可能增加語速過快、焦慮與躁動等中樞神經副作用風險）。",
+            "note_en": "Combining 5-HTP with serotonergic medications or supplements (antidepressants, tramadol, dextromethorphan, triptans, SAMe, St. John's wort, or other serotonin-enhancing products) may cause severe or potentially life-threatening serotonin syndrome; avoid unsupervised combinations. Fever, clonus, hyperreflexia, agitation, confusion, or seizures require immediate emergency assessment. Avoid combining with carbidopa without specialist oversight (moderate CNS interaction per MedlinePlus).",
+            "note_zh": "5-HTP 與血清素能藥物或補充劑（抗憂鬱藥、tramadol、dextromethorphan、triptans、SAMe、貫葉連翹或其他升高血清素產品）合用可能造成嚴重甚至危及生命的血清素症候群，避免自行併用；若出現發熱、肌陣攣、反射亢進、激躁、意識混亂或癲癇，立即急診評估。未經專科監測避免併用 carbidopa（美國國家醫學圖書館列為中度交互作用）。",
             "interaction_flags": [
-              "serotonin_syndrome_ssri_maoi_triptan",
+              "serotonin_syndrome_emergency_review",
               "carbidopa_interaction"
             ],
             "source": {
@@ -1854,11 +1956,24 @@
             }
           },
           {
-            "note_en": "Cases of eosinophilia-myalgia syndrome (EMS), a serious multisystem condition, have been reported in some people who took 5-HTP; MedlinePlus notes that while some suspect an accidental product contaminant, there is not enough scientific evidence to determine whether EMS is caused by 5-HTP itself, a contaminant, or another factor—use cautiously. Avoid in pregnancy, breastfeeding, and before surgery (stop at least 2 weeks prior).",
-            "note_zh": "部分服用 5-HTP 者曾通報嚴重多系統疾病**嗜酸性白血球增多－肌痛症候群（EMS）**；美國國家醫學圖書館指出，雖有人推測與產品意外雜質有關，但現有科學證據仍不足以確定係由 5-HTP 本身、雜質或其他因素所致，故須謹慎評估。孕期、哺乳期及手術前（至少停用兩週）應避免使用。",
+            "note_en": "5-HTP may cause drowsiness and can increase excessive sedation or respiratory depression (slowed breathing) when combined with sedatives/CNS depressants (MedlinePlus); avoid unsupervised combinations. Difficulty awakening or slowed breathing requires immediate emergency care.",
+            "note_zh": "5-HTP 可能造成嗜睡，與鎮靜藥／中樞神經抑制劑併用可能增加過度鎮靜及呼吸抑制（呼吸變慢）風險（美國國家醫學圖書館）；避免自行併用，若出現難以喚醒或呼吸減慢立即尋求急救。",
+            "interaction_flags": [
+              "cns_depressants_review",
+              "respiratory_depression_emergency"
+            ],
+            "source": {
+              "name": "MedlinePlus",
+              "url": "https://medlineplus.gov/druginfo/natural/794.html"
+            }
+          },
+          {
+            "note_en": "Cases of eosinophilia-myalgia syndrome (EMS) have been reported in some people who took 5-HTP; MedlinePlus notes there is not enough scientific evidence to determine whether EMS is caused by 5-HTP itself, a product contaminant, or another factor—use cautiously. Avoid in pregnancy, breastfeeding, and for at least two weeks before scheduled surgery.",
+            "note_zh": "部分服用 5-HTP 者曾通報嗜酸性白血球增多－肌痛症候群（EMS）；美國國家醫學圖書館指出現有科學證據不足以確定係由 5-HTP 本身、雜質或其他因素所致，故須謹慎評估。孕期、哺乳期及手術前至少兩週應避免使用。",
             "interaction_flags": [
               "ems_contaminant_history",
-              "perioperative_hold"
+              "perioperative_hold",
+              "pregnancy_lactation_avoid"
             ],
             "source": {
               "name": "MedlinePlus",
@@ -1869,9 +1984,9 @@
         "interaction_focus": {
           "classes": {
             "anticoagulant": {
-              "status": "possible_concern",
-              "staged_label": "serotonergic_platelet_overlap",
-              "note_en": "Elevated peripheral serotonin modulation can theoretically interact with antiplatelet/anticoagulant regimens when stacked with SSRIs; review bleeding and serotonergic risk."
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": "Primary sources do not establish a direct interaction between 5-HTP and anticoagulant or antiplatelet drugs; bleeding risks associated with SSRIs must not be automatically attributed to 5-HTP."
             },
             "immunosuppressant": {
               "status": "no_specific_flag_in_source",
@@ -1884,7 +1999,7 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Critical alert: severe serotonin syndrome risk with SSRIs, SNRIs, MAOIs, triptans, and tramadol; historical EMS contamination risk and perioperative discontinuation needed.",
+          "focus_note_en": "Critical alerts: serotonin syndrome with serotonergic drugs/supplements, additive sedation/respiratory depression with CNS depressants, carbidopa interaction, EMS history, and 2-week perioperative discontinuation (MedlinePlus 794).",
           "source": {
             "name": "MedlinePlus",
             "url": "https://medlineplus.gov/druginfo/natural/794.html"
@@ -1905,8 +2020,12 @@
             "url": "https://medlineplus.gov/druginfo/natural/794.html"
           },
           {
-            "name": "Nutrients (2026) — Tryptophan/Serotonin Metabolism Review",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/42654296/"
+            "name": "MedlinePlus — Serotonin Syndrome",
+            "url": "https://medlineplus.gov/ency/article/007272.htm"
+          },
+          {
+            "name": "PMC (2017) — Serotonin Syndrome Clinical Overview",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580516/"
           }
         ],
         "review_status": "draft"
@@ -1922,7 +2041,8 @@
           "url": "https://medlineplus.gov/druginfo/natural/794.html",
           "locator": "MedlinePlus — 5-HTP"
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "item_id": "package20.batch2.supp.yohimbine",
@@ -1931,7 +2051,7 @@
       "record": {
         "id": "supp.yohimbine",
         "name_zh": "育亨賓",
-        "name_en": "Yohimbine (Yohimbe Bark / Pausinystalia yohimbe)",
+        "name_en": "Yohimbe / Yohimbine",
         "aliases": [
           "yohimbe",
           "Pausinystalia yohimbe",
@@ -1947,33 +2067,34 @@
           "育亨賓樹皮萃取膠囊",
           "含鹽酸育亨賓之減重／體能／性功能補充品（市售標示不實比例高）"
         ],
-        "typical_dose_range_en": "NO recommended OTC supplement dose. NCCIH and California Poison Control surveillance flag yohimbe supplements as high-risk; in a U.S. chemical analysis of 49 retail brands (Cohen et al., 2016, PMID 26391406), only 22% listed a specific yohimbine amount and actual content ranged from 23% to 147% of label claims (with only 4.1% providing accurate quantity and adverse-effect warnings).",
-        "typical_dose_range_zh": "**不建議**自行服用任何市售非處方劑量。美國國家補充與整合健康中心及加州毒物中心監測列其為高風險補充品；美國 49 款市售品牌檢驗研究（Cohen 等，2016，PMID 26391406）顯示僅 22% 標示具體含量，實際含量介於標示值之 23% 至 147%，且僅 4.1% 同時正確標示含量與不良反應警語。",
+        "typical_dose_range_en": "NO recommended OTC supplement dose. NCCIH and California Poison Control surveillance flag yohimbe supplements as high-risk. In Cohen et al. (2016, PMID 26391406), of 49 tested U.S. retail brands, 11 (22%) specified a yohimbine quantity; among products with stated quantities, measured content ranged from 23% to 147% of label claims (this range does not represent all 49 products, and only 4.1% provided accurate quantity plus adverse-effect warnings).",
+        "typical_dose_range_zh": "不建議自行服用任何市售非處方劑量。美國國家補充與整合健康中心及加州毒物中心監測列其為高風險補充品。美國 49 種市售產品檢驗研究（Cohen 等，2016，PMID 26391406）顯示，其中 11 種（22%）標示具體育亨賓含量，在有標示量的產品中實測含量介於標示值的 23% 至 147%（此數據不代表全部 49 種產品均有可比較標示值，且僅 4.1% 同時正確標示含量與警語）。",
         "dose_source": {
           "name": "NCCIH / PubMed (Cohen 2016)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26391406/"
         },
         "key_safety_notes": [
           {
-            "note_en": "HIGH CARDIOVASCULAR & NEUROPSYCHIATRIC RISK: NCCIH reports yohimbine has been associated with cardiac arrhythmia, blood pressure problems/hypertension, heart attacks, tachycardia, anxiety, stomach problems, and seizures; poison-control callers exposed to yohimbe were more likely to require medical care than callers for other supplements.",
-            "note_zh": "具高度心血管與神經精神風險：美國國家補充與整合健康中心指出育亨賓與心律不整、血壓問題／高血壓、心肌梗塞、心搏過速、焦慮、腸胃不適及癲癇相關；毒物中心通報顯示暴露於育亨賓之個案較其他補充品更常需急診醫療處置。",
+            "note_en": "HIGH CARDIOVASCULAR & NEUROPSYCHIATRIC RISK: Unsupervised use of OTC yohimbe supplements is NOT recommended, particularly in patients with cardiovascular disease, arrhythmias, blood pressure disorders, or psychiatric/anxiety conditions (NCCIH). Yohimbine is associated with cardiac arrhythmia, blood pressure problems, myocardial infarction, tachycardia, anxiety, stomach problems, and seizures. Chest pain, syncope, severe palpitations, seizures, or altered consciousness require immediate cessation and emergency medical assessment.",
+            "note_zh": "具高度心血管與神經精神風險：不建議自行使用市售育亨賓補充品，已有心血管疾病、心律不整、血壓異常或精神焦慮疾病者尤其應避免（美國國家補充與整合健康中心）。育亨賓與心律不整、血壓異常、心肌梗塞、心搏過速、焦慮、腸胃不適及癲癇相關；出現胸痛、昏厥、嚴重心悸、癲癇或意識改變時，應立即停止補充並啟動緊急醫療處置。",
             "interaction_flags": [
               "hypertension_arrhythmia_mi",
               "anxiety_seizure",
+              "cardiovascular_emergency_warning",
               "product_mislabeling"
             ],
             "source": {
-              "name": "NCCIH",
+              "name": "NCCIH / PubMed",
               "url": "https://www.nccih.nih.gov/health/yohimbe"
             }
           },
           {
-            "note_en": "NCCIH warns yohimbe supplements are restricted or banned in many countries due to serious adverse effects and inaccurate labeling (verified 23%–147% of labeled amounts in PMID 26391406); patients with cardiovascular disease, blood pressure problems, psychiatric/anxiety disorders, or taking prescription medications (including antidepressants/MAOIs or blood pressure medications) should avoid OTC yohimbe.",
-            "note_zh": "美國國家補充與整合健康中心指出因嚴重不良反應與標示不實（PMID 26391406 實測為標示量 23% 至 147%），多國已限制或禁用育亨賓補充品；具心血管疾病、血壓異常、焦慮精神病史或正服用處方藥（含抗憂鬱藥／單胺氧化酶抑制劑或血壓藥）者應避免自行服用。",
+            "note_en": "Avoid unsupervised combinations with MAOIs, tricyclic antidepressants, or blood pressure medications, and avoid use during pregnancy and lactation. Many countries restrict or ban yohimbe supplements due to serious adverse effects and inaccurate labeling (Cohen et al., PMID 26391406).",
+            "note_zh": "不得自行與單胺氧化酶抑制劑（MAOI）、三環抗憂鬱藥或血壓藥物併用；懷孕及哺乳期間亦應避免。因嚴重不良反應與標示不實（Cohen 等，PMID 26391406），多國已限制或禁用育亨賓補充品。",
             "interaction_flags": [
-              "maois_antidepressants_review",
+              "maois_tcas_avoid",
               "blood_pressure_medications_review",
-              "restricted_banned_countries"
+              "pregnancy_lactation_avoid"
             ],
             "source": {
               "name": "NCCIH / PubMed",
@@ -1984,9 +2105,9 @@
         "interaction_focus": {
           "classes": {
             "anticoagulant": {
-              "status": "possible_concern",
-              "staged_label": "hypertensive_bleeding_risk",
-              "note_en": "Acute blood pressure spikes increase hemorrhagic risk in anticoagulated patients; advise discontinuation and clinician review."
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": "Yohimbine may cause abnormal blood pressure, but the cited evidence does not establish a direct anticoagulant interaction; assess cardiovascular risks independently and do NOT discontinue prescribed anticoagulants on this basis."
             },
             "immunosuppressant": {
               "status": "no_specific_flag_in_source",
@@ -1999,15 +2120,15 @@
               "note_en": null
             }
           },
-          "focus_note_en": "High-risk botanical per NCCIH and PMID 26391406: arrhythmias, blood pressure problems, myocardial infarction, seizures, anxiety, poison-control hospitalizations, and widespread OTC mislabeling (23%–147% of label claims).",
+          "focus_note_en": "High-risk botanical (NCCIH; PMID 26391406): arrhythmias, blood pressure problems, MI, seizures, anxiety, poison-control medical care, MAOI/TCA cautions, and mislabeling (23%-147% among the 11/49 brands stating a quantity). No direct anticoagulant interaction established.",
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/yohimbe"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Alpha-2 adrenergic receptor antagonist marketed for erectile dysfunction, athletic energy, and weight loss. NCCIH reports very little rigorous human evidence supporting yohimbe dietary supplements for any condition, OTC marketing for ED is unapproved in the U.S., and serious cardiovascular/psychiatric adverse events outweigh unproven benefits.",
-        "evidence_snapshot_zh": "市面常宣稱用於勃起功能障礙、提神或減重之 α2 腎上腺素受體拮抗劑。美國國家補充與整合健康中心指出目前缺乏嚴謹人體試驗證實育亨賓補充品對任何病症有效，且嚴重心血管與精神不良事件風險遠高於未證實之效益。",
+        "evidence_snapshot_en": "Yohimbe refers to the botanical bark or its extract; yohimbine is an active alkaloid with alpha-2 adrenergic receptor antagonist activity—botanical extracts, purified yohimbine, and yohimbine hydrochloride cannot be treated as dose-equivalent products. NCCIH reports very little rigorous human evidence supporting yohimbe dietary supplements for any condition; OTC marketing for erectile dysfunction is NOT FDA-approved in the U.S., and serious cardiovascular and neuropsychiatric adverse events outweigh unproven benefits.",
+        "evidence_snapshot_zh": "Yohimbe 為植物樹皮及其萃取物，yohimbine 為其中具 α2 腎上腺素受體拮抗作用之活性生物鹼；原植物萃取物、純化育亨賓與鹽酸育亨賓不能視為劑量或作用完全相同的產品。美國國家補充與整合健康中心指出目前缺乏嚴謹人體試驗證實育亨賓補充品對任何病症有效，美國並未核准以非處方補充品治療勃起功能障礙，且嚴重心血管與神經精神風險遠高於未證實之效益。",
         "evidence_source": {
           "name": "NCCIH",
           "url": "https://www.nccih.nih.gov/health/yohimbe"
@@ -2020,8 +2141,12 @@
             "url": "https://www.nccih.nih.gov/health/yohimbe"
           },
           {
-            "name": "Drug Test Anal (2016) — Cohen et al., Pharmaceutical Quantities of Yohimbine Found in U.S. Dietary Supplements",
+            "name": "Drug Test Anal (2016) — Cohen et al., Yohimbine Content in 49 U.S. Dietary Supplements",
             "url": "https://pubmed.ncbi.nlm.nih.gov/26391406/"
+          },
+          {
+            "name": "J Med Toxicol (2010) — California Poison Control System Yohimbe Exposure Surveillance",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20442348/"
           }
         ],
         "review_status": "draft"
@@ -2037,7 +2162,8 @@
           "url": "https://www.nccih.nih.gov/health/yohimbe",
           "locator": "NCCIH — Yohimbe"
         }
-      ]
+      ],
+      "revision": 2
     }
   ]
 }
