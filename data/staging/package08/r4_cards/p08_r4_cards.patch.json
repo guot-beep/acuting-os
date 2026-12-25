@@ -236,10 +236,10 @@
         ],
         "risk_factors_zh": [
           {
-            "factor": "創傷或擠壓傷",
+            "factor": "創傷或擠壓傷（暴露風險部分可預防）",
             "direction": "increases",
-            "modifiable": false,
-            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+            "modifiable": true,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);CDC/NIOSH: Risk Factors for Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
           },
           {
             "factor": "長時間不動、肌肉受壓或長時間手術",
@@ -310,10 +310,10 @@
         ],
         "risk_factors_en": [
           {
-            "factor": "Trauma or crush injuries",
+            "factor": "Trauma or crush injuries (exposure risk is partially preventable)",
             "direction": "increases",
-            "modifiable": false,
-            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+            "modifiable": true,
+            "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);CDC/NIOSH: Risk Factors for Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
           },
           {
             "factor": "Prolonged immobilization, muscle compression, or lengthy surgery",
@@ -466,14 +466,16 @@
             "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
             "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)",
             "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
-            "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)"
+            "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+            "CDC/NIOSH: Risk Factors for Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
           ],
           "risk_factors_en": [
             "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
             "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
             "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)",
             "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
-            "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)"
+            "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+            "CDC/NIOSH: Risk Factors for Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
           ],
           "acupuncture_scope_zh": [
             "clinical safety and referral policy (SOL C1 ruling 2026-12-24); acupuncture evidence not assessed",
@@ -545,10 +547,15 @@
           "type": "url",
           "id": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65",
           "locator": "5.1 Myopathy and Rhabdomyolysis"
+        },
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html",
+          "locator": "Risk factors"
         }
       ]
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "revised_at": "2026-12-24"
 }
