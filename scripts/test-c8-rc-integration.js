@@ -112,6 +112,14 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   const differs = fresh.filter((h) => OLD.AVS.renderPatientHtml(h.s[0], {}) !== NEW.AVS.renderPatientHtml(h.s[0], {})).map((h) => h.n);
   check("退回/新定稿用舊程式重印,只有「單獨印的注意事項」會少掉", () => JSON.stringify(differs) === JSON.stringify(["名稱解析不到"]) || differs.join());
 
+  // 診前單:C8 新增的句子在英文模式也要有英文(她寫的原文照印,不算)
+  const pb = vm.createContext({ console }); for (const f of ["js/avs.js", "js/case-search.js", "js/preshift.js", "js/clinical-brief-ui.js"]) vm.runInContext(read(f), pb);
+  const cues = (x) => { const P = pb.AcuTingPreshift, k = { id: "case.p", patientCode: "FAKE-0009", safetyFlags: [], agentExposures: [], soapNotes: [], ...x }; return P.attentionItems(k, P.lastNoteOf(k), { drugs: [] }).filter((a) => a.code === "anticoagulant"); };
+  const en = (t) => pb.AcuTingClinicalBriefUI.cueEn(t).replace("可邁丁 5 mg", "");
+  check("診前單英文/「今天要問」那句也有", () => en("確認:抗凝血 / 抗血小板 Anticoagulant(可能是過敏,不是在用):「aspirin hives」") === 'Confirm: Anticoagulant (may be an allergy, not current use): "aspirin hives"' || en("確認:抗凝血 / 抗血小板 Anticoagulant(可能是過敏,不是在用):「aspirin hives」"));
+  for (const [n, x, want] of [["用藥帳只打藥名", { agentExposures: [{ id: "e1", nameText: "可邁丁 5 mg", status: "current" }] }, /^Medicine with bleeding risk/], ["可能是過敏", { pastHistory: "對阿斯匹靈過敏" }, /may be an allergy, not current use/]])
+    check(`診前單英文/${n}`, () => { const a = cues(x); if (!a.length) return "沒有警示"; const got = a.map((c) => [en(c.label), en(c.source)]); return got.every(([l, src]) => want.test(l) && src && !/[\u4e00-\u9fff]/.test(l + src)) || JSON.stringify([a.map((c) => [c.label, c.source]), got]); });
+
   const bad = out.filter((o) => !o.ok);
   for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"} ${o.id}${o.ok ? "" : " — " + o.note}`);
   if (verbose) console.log("\n結帳畫面\n" + screen.join("\n"));
