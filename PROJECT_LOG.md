@@ -3,6 +3,13 @@
 - 肌肉痠痛、橫紋肌溶解症。16 條裡 4 條兩項都過、12 條要改。原文 `docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md`,覆審 `sol_verdict_c1_rev3_20261224.md`:臨床安全 16/16、內容 15/16,最後 1 條標籤已照定稿改,不必重送。
 - 改動最大的三處:服 statin 後出現不明肌肉痛,從「不要自行停藥」改成「暫停並當日聯絡醫師」;有肌肉無力或尿量比平常少就打 911;警訊不再限於運動後。
 - 模擬入庫:30 支驗證器全過,R4 衛教模組 14/15 → 15/15。**沒有入庫,正式資料 0 筆變動。**
+# 2026-12-24 — apixaban、rivaroxaban 兩張藥卡拿掉已撤市的逆轉劑建議(Ting 核准)
+
+- Ting:「核准，兩張藥卡的修正上線」(決策佇列 T9 結案)。只改兩張卡 `warnings_*` 第 1 條,中英各一句,共 4 句;其他欄位 0 筆變動。
+- **原本**:危及生命的出血可考慮 andexanet alfa。**現在**:apixaban 寫藥效可持續至少 24 小時(現行 ELIQUIS 標籤);rivaroxaban 寫現行標籤指出沒有專用逆轉劑;兩張都註明 Andexxa 已不在美國販售、FDA 認為風險大於效益。
+- 出處:FDA 安全通告 2025-12-18 https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa ;DailyMed ELIQUIS v39(2026-12-07)、rivaroxaban v2(2026-09-07)。
+- 這兩份標籤從重查佇列結案(3 → 1,剩 carbamazepine,見 T10)。
+
 # 2026-12-24 — 重查 52 份 DailyMed 標籤:49 份結案,3 份留下;發現兩張抗凝血藥卡的逆轉劑建議已過時
 
 - 新工具 `scripts/check-dailymed-label-versions.js`(唯讀、要連網、不在 CI;`--self-test` 6 組):比官方版本歷史與上次查證日。結果 58 份:沒改版 39、有新版 16、同一天 3、查不到 0。
