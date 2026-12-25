@@ -628,12 +628,7 @@ console.log("C7 — 安全旗標:否定、不確定、過敏、表單提示寫�
   for (const [raw, tok] of [["warfarin stopped 2024", "anticoagulant"], ["無法排除懷孕", "pregnancy"], ["not pregnant?", "pregnancy"], ["not sure if pregnant", "pregnancy"], ["possible pregnancy", "pregnancy"],
     ["no pregnancy test done", "pregnancy"], ["未做懷孕檢查", "pregnancy"], ["no aspirin today", "antiplatelet"], ["無高血壓、糖尿病", "diabetes"], ["糖尿病,無併發症", "diabetes"], ["沒有停 warfarin", "anticoagulant"],
     ["no complications, on warfarin", "anticoagulant"], ["aspirin allergy, takes clopidogrel", "antiplatelet"], ["無懷孕檢查", "pregnancy"], ["not controlled diabetes", "diabetes"], ["no longer on chemo", "active_chemotherapy"], ["no warfarin since Monday", "anticoagulant"]])
-  {
-    // SOL 2026-12-23 改了語意的舊預期,逐條登記在版本化契約。舊寫法留在上面的清單;登記過的改驗新語意,沒登記的照舊。
-    const id = `「${raw}」仍要提醒 ${tok}`, ruled = readJson("data/staging/c8_clinical_safety/rev2_contract.json").superseded.find((x) => x.suite === "test-avs-checkout.js" && x.id === id);
-    if (!ruled) assert(has(raw, tok), id);
-    else assert(!has(raw, tok) && AVS.explainSafetyFlags([raw]).some((r) => r.token === "safety." + tok && r.level === "L2"), `${id} → 契約改為:${ruled.now}(${ruled.sol_clause})`);
-  }
+    assert(has(raw, tok), `「${raw}」仍要提醒 ${tok}`);
   assert(has(["not pregnant", "pregnant"], "pregnancy"), "同一人兩筆矛盾:有的那筆算數");
   assert(has("safety.anticoagulant_use", "anticoagulant") && has("safety.possible_pregnancy", "pregnancy"), "表單提示字的寫法對得上建議規則");
   assert(has("safety.pregnancy", "pregnancy") && AVS.normalizeSafetyFlags(["safety.custom_x"]).has("safety.custom_x"), "標準 token 原樣保留");

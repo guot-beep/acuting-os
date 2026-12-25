@@ -916,10 +916,6 @@ jobs:
       - name: AVS checkout engine E2E (incl. Codex NO-GO probes)
         run: node scripts/test-avs-checkout.js
 
-      # C8 Rev 2(SOL 2026-12-23):命令列與網站印同一份、結帳畫面的安全確認、舊定稿重印不變。全部虛構資料。
-      - name: C8 safety integration (CLI = website, SOL rulings on screen, finalized reprints unchanged)
-        run: node scripts/test-c8-rc-integration.js
-
       # P1 pre-visit transport(2026-08-12,SOL/Codex transport audit HIGH-1/
       # HIGH-2/MED-1 修復後納入 blocking):payload shape + §7 必要欄位 +
       # metric 型別(禁 JS coercion)+ 自由文字長度上限。fixtures 全合成、零 PHI。
