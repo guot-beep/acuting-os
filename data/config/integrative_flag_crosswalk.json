@@ -13,6 +13,8 @@
     "cough_side_effect": { "name_zh": "副作用:咳嗽", "name_en": "Cough side effect" },
     "electrolyte_hyperkalemia": { "name_zh": "電解質:高血鉀", "name_en": "Hyperkalemia" },
     "electrolyte_hypokalemia": { "name_zh": "電解質:低血鉀", "name_en": "Hypokalemia" },
+    "electrolyte_hyponatremia": { "name_zh": "電解質:低血鈉", "name_en": "Hyponatremia" },
+    "hypokalemia_increases_toxicity": { "name_zh": "低血鉀會增加這個藥的毒性", "name_en": "Hypokalemia increases this drug's toxicity" },
     "angioedema_risk": { "name_zh": "血管性水腫風險", "name_en": "Angioedema risk" },
     "bradycardia": { "name_zh": "心跳過慢", "name_en": "Bradycardia" },
     "tachycardia": { "name_zh": "心跳過快", "name_en": "Tachycardia" },
@@ -92,7 +94,7 @@
       "id": "low_potassium",
       "name_zh": "低血鉀 / 電解質類",
       "name_en": "Low potassium / electrolytes",
-      "drug_flags": ["electrolyte_hypokalemia"],
+      "drug_flags": ["electrolyte_hypokalemia", "hypokalemia_increases_toxicity"],
       "herb_flags": ["pseudoaldosteronism_long_term", "dehydration_electrolyte_review"],
       "supplement_flags": []
     },

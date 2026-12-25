@@ -163,7 +163,7 @@ PLR 新格式(`4 CONTRAINDICATIONS` / `5 WARNINGS AND PRECAUTIONS` /
 |---|---|
 | `herb_drug_interactions_zh/en` | **每一條都要來源。** NCCIH / PubMed / 標籤 |
 | `herb_drug_interactions_graded` | 同上,分級結構化版本（8/59 筆在用） |
-| `integrative_clinical_flags` | **受控詞彙,以 `scripts/validate-pharm-standard.js` 的 `INTEGRATIVE_CLINICAL_FLAGS` 為準**（36/59 筆在用）:<br>`bleeding_risk` · `bradycardia` · `tachycardia` · `orthostatic_hypotension` · `sedation_dizziness` · `photosensitivity` · `immunosuppression` · `infection_risk` · `bone_health` · `glucose_effects` · `masking_hypoglycemia` · `electrolyte_hyperkalemia` · `electrolyte_hypokalemia` · `procedural_safety` · `cough_side_effect` · `angioedema_risk`（16 個） |
+| `integrative_clinical_flags` | **受控詞彙,以 `scripts/validate-pharm-standard.js` 的 `INTEGRATIVE_CLINICAL_FLAGS` 為準**（36/59 筆在用）:<br>`bleeding_risk` · `bradycardia` · `tachycardia` · `orthostatic_hypotension` · `sedation_dizziness` · `photosensitivity` · `immunosuppression` · `infection_risk` · `bone_health` · `glucose_effects` · `masking_hypoglycemia` · `electrolyte_hyperkalemia` · `electrolyte_hypokalemia` · `electrolyte_hyponatremia` · `hypokalemia_increases_toxicity`(藥物本身不造成低血鉀,但低血鉀會增加它的毒性;不可跟 `electrolyte_hypokalemia` 混用) · `procedural_safety` · `cough_side_effect` · `angioedema_risk`（18 個） |
 | `acupuncture_note_zh` | 針灸診察與取穴的安全提示（20/59 筆在用） |
 | `related_herb_ids` | 連 `herb.*` |
 | `related_formula_ids` | 連 `formula.*` |

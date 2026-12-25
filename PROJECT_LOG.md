@@ -4,6 +4,14 @@
 - statin 照 SOL 定稿:先問開藥醫師再吃下一劑;有嚴重肌肉損傷警訊就先停並急救。
 - 正式集合 3 → 4 個已核准。病例頁還沒有發衛教單的畫面,這次只有內容入庫。
 
+## 2026-12-25 — 21 張藥卡補風險旗標,carbamazepine 補新版標籤警語(Claude;SOL 裁定,Ting 核准後才併入 main)
+
+- **旗標**:21 張藥卡加 45 個,每一個都在卡片自己引用的 DailyMed 標籤裡找到原句,章節寫進 `field_sources.integrative_clinical_flags`。
+- **改正**:carbamazepine 拿掉低血鉀(標籤寫的是低血鈉);眼用 atropine 的心跳過慢改成心跳過快。
+- **新旗標**:`electrolyte_hyponatremia`、`hypokalemia_increases_toxicity`(digoxin:它不造成低血鉀,但低血鉀會增加它的毒性;跟甘草等中藥會提醒)。
+- **carbamazepine**(標籤 v12):補固定型藥疹與全身大皰型、HLA-A*3101、低血鈉;肝腎欄各補標籤寫的注意事項。12-25 上線的 C3 版文字保留。
+- **沒照 SOL 做的**:diltiazem 姿勢性低血壓(卡片引用的標籤沒有這句)、albuterol 血糖(只見於大劑量靜脈注射)、atenolol 血糖(已由「可能掩蓋低血糖」涵蓋)、18 張卡的「頭暈」(會讓降壓藥跟安神藥誤配成鎮靜類)。losartan、lisinopril 低血鈉與 oxycodone 呼吸抑制照 SOL 意見暫緩。
+- 重現:`node scripts/validate-interaction-check.js`、`node scripts/validate-pharm-standard.js`。裁定原文在 `data/staging/carbamazepine_label_v12_20261224/`。
 ## 2026-12-25 — Package 20:SOL 複審的 31 張改法登記完,派回 Antigravity(Claude;Ting「繼續 P20」)
 
 - SOL 兩份回答逐字存進 `data/staging/package20/sol_verdict_r2_batch1_20261224.md`(20 張 56 處)與 `sol_verdict_r2_batch2_20261224.md`(11 張 24 處),合計 80 處。
