@@ -15,8 +15,6 @@
     "note": "照建議版一字不改。逐題的底稿、改了什麼、來源原句在 docs/research_packs/R4_EDUCATION_REVIEW_01_SOL.md"
   },
   "content_sha256": {
-    "edu.low_back_pain": "683424397fbd2235de32ba0a9257d2eabfc45fd30a88d728582e57c21f85156c",
-    "edu.headache_migraine": "7116103e4fef3f5121a947012639b309899e36749d9e6dd6424fb434e1319646",
     "edu.dysmenorrhea": "4fb89c0c0eb0a71b625fb9ecf33ce0acaf09a56500bd4b5f0052a5199a003ff6"
   },
   "owner_waived_review": [
@@ -27,49 +25,55 @@
   "review_due_at": "2027-12-24(一年;Ting 沒有指定日期)",
   "scope_limit": "只有這三個主題的中英文。其他衛教主題、其他語言、正式開放給病人、Mode B 都不在內",
   "less_urgent_than_red_flag_registry": {
-    "found": "核准之後才比對到,Ting 核准時還不知道。契約 §1 第 5 點:互相矛盾時以紅旗正典為準。待 Ting 決定",
+    "found": "核准之後才比對到,Ting 核准時還不知道。契約 §1 第 5 點:互相矛盾時以紅旗正典為準。Ting 2026-12-25 裁定,見各條 resolved",
     "items": [
       {
         "module": "edu.low_back_pain",
         "text_zh": "夜間更痛",
         "now": "routine_follow_up",
         "registry": "rf.chronic_low_back_pain.legacy02 urgent_referral",
-        "source": "MedlinePlus 007425 也列在 right away:Pain that wakes you up at night"
+        "source": "MedlinePlus 007425 也列在 right away:Pain that wakes you up at night",
+        "resolved": "2026-12-25 改成當天就醫"
       },
       {
         "module": "edu.low_back_pain",
         "text_zh": "體重不明原因下降",
         "now": "routine_follow_up",
         "registry": "rf.chronic_low_back_pain.legacy02 urgent_referral",
-        "source": "MedlinePlus 007425 列在 Also contact your provider if,沒有要求馬上"
+        "source": "MedlinePlus 007425 列在 Also contact your provider if,沒有要求馬上",
+        "resolved": "2026-12-25 改成當天就醫"
       },
       {
         "module": "edu.low_back_pain",
         "text_zh": "注射藥物",
         "now": "routine_follow_up",
         "registry": "rf.chronic_low_back_pain.legacy03 urgent_referral",
-        "source": "MedlinePlus 007425 列在 Also contact your provider if,沒有要求馬上"
+        "source": "MedlinePlus 007425 列在 Also contact your provider if,沒有要求馬上",
+        "resolved": "2026-12-25 改成當天就醫"
       },
       {
         "module": "edu.headache_migraine",
         "text_zh": "二十四小時內持續加重;年過五十、最近才開始頭痛",
         "now": "same_day",
         "registry": "rf.migraine.legacy02、rf.tension_headache.legacy03 emergency_referral",
-        "source": "MedlinePlus 000424(紅旗引用的同一頁):If you cannot see your provider right away, go to the emergency room or call 911。建議版沒有寫看不到醫生要去急診"
+        "source": "MedlinePlus 000424(紅旗引用的同一頁):If you cannot see your provider right away, go to the emergency room or call 911。建議版沒有寫看不到醫生要去急診",
+        "resolved": "2026-12-25 仍是當天就醫,加「當天看不到醫生，請去急診」"
       },
       {
         "module": "edu.headache_migraine",
         "text_zh": "(沒有寫)清晨嘔吐",
         "now": "—",
         "registry": "rf.tension_headache.legacy03 emergency_referral",
-        "source": "MedlinePlus 000424 寫的是發燒、脖子僵硬、噁心、嘔吐合併頭痛"
+        "source": "MedlinePlus 000424 寫的是發燒、脖子僵硬、噁心、嘔吐合併頭痛",
+        "resolved": "文字沒有改"
       },
       {
         "module": "edu.dysmenorrhea",
         "text_zh": "月經越來越痛",
         "now": "routine_follow_up",
         "registry": "rf.secondary_dysmenorrhea.legacy01 urgent_referral",
-        "source": "NHS 與 MedlinePlus 003150 都放一般就診"
+        "source": "NHS 與 MedlinePlus 003150 都放一般就診",
+        "resolved": "文字沒有改"
       }
     ]
   },
@@ -97,5 +101,10 @@
       "sol": "not_reviewed",
       "clinical_safety": "not_reviewed"
     }
-  }
+  },
+  "superseded_content_sha256": {
+    "edu.low_back_pain": "683424397fbd2235de32ba0a9257d2eabfc45fd30a88d728582e57c21f85156c",
+    "edu.headache_migraine": "7116103e4fef3f5121a947012639b309899e36749d9e6dd6424fb434e1319646"
+  },
+  "superseded_by": "data/ingest/approvals/package08_r4_education__2_20261225.json(下背痛、頭痛改過警訊;舊指紋不再算核准)"
 }

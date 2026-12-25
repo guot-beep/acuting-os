@@ -16,7 +16,7 @@
 | 臨床狀態、功能、語言、飲食(§4) | 病例的 additive 欄位(存檔層已接,`scripts/test-education-data-layer.js`;**還沒有畫面會寫**) | 醫師 / 病人自述 |
 
 交件前用 `node scripts/patient-education-contract.js check <檔>` 自檢;正式集合用 `… landed`(內容指紋要跟核准紀錄相同,改一個字就要重新核准)。
-第 1–4 點已於 2026-12-24 接好;第 5 點有未決的差異,列在上面那份核准紀錄的 `less_urgent_than_red_flag_registry`:
+第 1–4 點已於 2026-12-24 接好;第 5 點的差異與 Ting 2026-12-25 的裁定,列在第一份核准紀錄的 `less_urgent_than_red_flag_registry`:
 
 1. 開 `data/patient_education/modules.json`(`{ "records": [] }`),登記 `patient_education: { file, key: "records", prefixes: ["edu."] }`。
 2. **把 `patient_education` 加進 `SAFETY_COLLECTIONS`**:整筆都要 SOL + 臨床安全兩個核准。不能靠欄名判斷:現行安全欄名規則

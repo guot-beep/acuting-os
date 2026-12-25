@@ -61,13 +61,13 @@
         },
         {
           "tier": "same_day",
-          "text_en": "Get medical care the same day if you have back pain and any of these: fever or chills; new weakness or numbness in one leg; severe pain that started suddenly or is quickly getting worse; pain after a hard blow or fall; blood in your urine or burning when you urinate; or you have had cancer.",
-          "text_zh": "下背痛合併以下任何一項，請當天就醫：發燒或發冷；單側腿新出現無力或麻木；突然開始的劇痛，或疼痛很快加重；受到重擊或跌倒後疼痛；血尿或解尿灼熱；或曾經得過癌症。"
+          "text_en": "Get medical care the same day if you have back pain and any of these: fever or chills; new weakness or numbness in one leg; severe pain that started suddenly or is quickly getting worse; pain after a hard blow or fall; blood in your urine or burning when you urinate; pain that is worse at night; losing weight without trying; you inject drugs; or you have had cancer.",
+          "text_zh": "下背痛合併以下任何一項，請當天就醫：發燒或發冷；單側腿新出現無力或麻木；突然開始的劇痛，或疼痛很快加重；受到重擊或跌倒後疼痛；血尿或解尿灼熱；夜間更痛；體重不明原因下降；有使用注射藥物；或曾經得過癌症。"
         },
         {
           "tier": "routine_follow_up",
-          "text_en": "Make an appointment if the pain lasts longer than 4 weeks, limits your daily activities, is worse at night, or you are losing weight without trying. Also make one if you take steroids or inject drugs.",
-          "text_zh": "若疼痛超過四週、影響日常活動、夜間更痛，或體重不明原因下降，請安排就診。有使用類固醇或注射藥物者也請就診。"
+          "text_en": "Make an appointment if the pain lasts longer than 4 weeks, limits your daily activities, or you take steroids.",
+          "text_zh": "若疼痛超過四週、影響日常活動，或有使用類固醇，請安排就診。"
         }
       ],
       "contraindications": [
@@ -166,8 +166,8 @@
         },
         {
           "tier": "same_day",
-          "text_en": "Get medical care the same day if you have a headache and any of these: jaw pain when you eat, or a sore or tender scalp; you are pregnant or gave birth in the last few weeks; it has been getting worse over 24 hours; you have had cancer or have a weak immune system; or you just started getting headaches and are older than 50.",
-          "text_zh": "頭痛合併以下任何一項，請當天就醫：吃東西時下顎痛，或頭皮一碰就痛；懷孕中，或最近幾週內生產；二十四小時內持續加重；曾經得過癌症或免疫力低下；或年過五十、最近才開始頭痛。"
+          "text_en": "Get medical care the same day if you have a headache and any of these: jaw pain when you eat, or a sore or tender scalp; you are pregnant or gave birth in the last few weeks; it has been getting worse over 24 hours; you have had cancer or have a weak immune system; or you just started getting headaches and are older than 50. If you cannot see a doctor that day, go to the emergency room.",
+          "text_zh": "頭痛合併以下任何一項，請當天就醫：吃東西時下顎痛，或頭皮一碰就痛；懷孕中，或最近幾週內生產；二十四小時內持續加重；曾經得過癌症或免疫力低下；或年過五十、最近才開始頭痛。當天看不到醫生，請去急診。"
         },
         {
           "tier": "routine_follow_up",
@@ -219,6 +219,11 @@
           "id": "pre",
           "type": "url",
           "locator": "NHS — Pre-eclampsia — https://www.nhs.uk/conditions/pre-eclampsia/"
+        },
+        {
+          "id": "ha4",
+          "type": "url",
+          "locator": "MedlinePlus — Headaches, danger signs — https://medlineplus.gov/ency/patientinstructions/000424.htm"
         }
       ],
       "translations": {}
