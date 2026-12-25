@@ -492,6 +492,19 @@
   /* 衛教契約 §4 的三個「人」層物件欄位。沒有值時**整個鍵不出現**(不是 ""),
    * 這樣沒填過的舊病例,推導出來的 patient 與 migration plan 跟加欄位之前逐位元組相同。 */
   const PATIENT_OBJECT_FIELDS = ["functionalStatus", "handoutPreference", "foodPreference"];
+  /* 合併匯入:備份裡的空白是「那時還沒問」,不是「改成沒有」,不能洗掉已經回答過的。
+   * 溫覺兩邊的列都留:只要有一列 impaired 就照樣擋,寧可多擋。 */
+  function keepAnswered(current, incoming) {
+    const cur = current || {}, inc = incoming || {}, out = { ...cur };
+    for (const k of Object.keys(inc)) {
+      if (k === "thermalSensation") {
+        const rows = [...(cur[k] || []), ...(inc[k] || [])], seen = new Set();
+        out[k] = rows.filter((r) => { const id = JSON.stringify([r.site, r.state, r.asOf]); return !seen.has(id) && seen.add(id); });
+      } else if (Array.isArray(inc[k]) ? inc[k].length : inc[k]) out[k] = inc[k];
+      else if (!(k in out)) out[k] = inc[k];
+    }
+    return out;
+  }
   const PATIENT_FIELDS = ["birthYearMonth", "birthYear", "sex", "genderIdentity", "raceEthnicity", "raceEthnicityDetail", "occupation", "allergyStatus", "allergies", ...PATIENT_OBJECT_FIELDS];
   const SET_LIKE_FIELDS = new Set(["raceEthnicity"]);
 
@@ -1107,7 +1120,7 @@
     checkClinicalInvariants,
     canonicalEventPayload,
     exposureHistoryExtends,
-    clinicalStatesExtend,
+    clinicalStatesExtend, keepAnswered, PATIENT_OBJECT_FIELDS,
     createExposure,
     applyExposureChange,
     getCurrentExposures,

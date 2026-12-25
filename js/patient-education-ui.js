@@ -1,7 +1,7 @@
 /**
  * patient-education-ui.js — 病人衛教畫面(P08 / R4)原型。規格:docs/PATIENT_EDUCATION_CONTRACT.md §7。
  *
- * REVIEW_ONLY:index.html 沒有載入這支。D41 核准前不併 main、不接真實病例。
+ * REVIEW_ONLY:index.html 沒有載入這支。D41 只核准架構;內容核准、接進結帳之前不接真實病例。
  * 這支只管畫面。能不能給、擋不擋、哪個語言可用,全部問 scripts/patient-education-contract.js;
  * 這裡沒有第二套判定,也沒有任何存檔、連網或「核准」的能力。
  *

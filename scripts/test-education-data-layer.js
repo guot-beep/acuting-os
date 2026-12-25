@@ -54,6 +54,15 @@ t("帳本只能往後加:截斷、改寫、調換順序都擋", () => {
   assert(!ok(b.slice(0, 1)) && !ok([]) && !ok([...b].reverse()) && !ok([b[0], { ...b[1], state: "known_absent" }]));
   assert(/clinicalStatesExtend\(cur\.clinicalStates, inc\.clinicalStates\)/.test(app), "合併匯入沒有接上");
 });
+t("合併匯入:備份裡的空白不會洗掉已回答的;有回答的照樣更新;溫覺有一列異常就留著", () => {
+  const full = FAKE.functionalStatus, blank = norm(app, {}).functionalStatus;
+  assert.deepStrictEqual(store.keepAnswered(full, blank), full); assert.deepStrictEqual(store.keepAnswered(undefined, full), full); assert.deepStrictEqual(store.keepAnswered(full, full), full);
+  assert.deepStrictEqual(store.keepAnswered(FAKE.foodPreference, { rules: [], cuisines: ["korean"] }), { rules: ["halal"], cuisines: ["korean"] });
+  assert.strictEqual(store.keepAnswered(full, { ...blank, fallRisk: "unknown" }).fallRisk, "unknown");
+  const later = store.keepAnswered(full, { ...blank, thermalSensation: [{ site: "foot_left", state: "intact", asOf: D }] });
+  assert.strictEqual(E.resolveThermalSensation(later, "foot_left"), "impaired");
+  assert(/askedOnly \? AcuTingClinicalStore\.keepAnswered\(existing\[key\], inc\[key\]\) : inc\[key\]/.test(app), "合併匯入沒有接上");
+});
 t("同一人兩個病例:沒填過不出現新鍵;一樣不算衝突;不一樣要記下來", () => {
   const mk = (id, u, x) => norm(app, { id, patientCode: "FAKE-1", updatedAt: u, ...x });
   const legacy = store.derivePatientsFromCases([mk("a", "2026-01-01", {}), mk("b", "2026-01-02", {})])[0];

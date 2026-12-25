@@ -6809,7 +6809,7 @@ function normalizeClinicalCase(value) {
     // D17 — environmental/toxic exposures, SEPARATE from lifestyle (an
     // exposure happens TO the patient). certainty × timing are two
     // independent axes; 'suspected' is never auto-promoted to 'confirmed'.
-    // 病人衛教契約 §4(2026-12-22,additive;D41 核准前沒有畫面會寫)。clinicalStates 是 append-only 帳本。
+    // 病人衛教契約 §4(2026-12-22,additive;D41 架構已核准;衛教內容未核准,還沒有畫面會寫)。clinicalStates 是 append-only 帳本。
     clinicalStates: normalizeClinicalStates(value.clinicalStates),
     functionalStatus: normalizeFunctionalStatus(value.functionalStatus),
     handoutPreference: normalizeHandoutPreference(value.handoutPreference),
@@ -14272,7 +14272,9 @@ function importClinicalCases(event) {
           const raw = imported[i] && typeof imported[i] === "object" ? imported[i] : {};
           const merged = { ...existing };
           for (const key of Object.keys(inc)) {
-            if (Object.prototype.hasOwnProperty.call(raw, key)) merged[key] = inc[key];
+            if (!Object.prototype.hasOwnProperty.call(raw, key)) continue;
+            const askedOnly = window.AcuTingClinicalStore && AcuTingClinicalStore.PATIENT_OBJECT_FIELDS.includes(key);
+            merged[key] = askedOnly ? AcuTingClinicalStore.keepAnswered(existing[key], inc[key]) : inc[key];
           }
           byId.set(inc.id, merged);
         });

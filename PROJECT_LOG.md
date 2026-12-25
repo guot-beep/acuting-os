@@ -1,10 +1,18 @@
-## 2026-12-24 — C11 Track 3:病人衛教 R4 畫面原型(Claude;SOL C11,Ting 轉交;隔離分支,D41 未核准不併 main)
+## 2026-12-24 — 衛教存檔層同步 main 並實測往返(Claude;Ting「開始同步測試」;D41 只核准架構,併 main 要她另外同意)
+
+- 真瀏覽器、虛構病例、記憶體病例庫:`node scripts/validate-education-roundtrip.js` 25/25(要 PLAYWRIGHT_DIR、CHROMIUM_EXE,不在 CI)。走過編輯病例、新增 SOAP、結帳定稿、交接匯入、匯出、合併匯入、完整還原、換裝置重開。
+- 抓到兩個會掉資料的洞,已修:(1) 合併匯入時,備份裡「還沒填」的功能/語言/飲食會洗掉填過的 → `AcuTingClinicalStore.keepAnswered`;(2) 加欄位之前就開著的舊網頁一存檔,四欄整組消失 → 雲端已有值時,沒帶 `X-AcuTing-Case-Fields` 的寫入回 409(舊網頁本來就會備份並請她重新載入)。
+- 兩項都有 CI 測試(`test-education-data-layer` 13 條、`test-clinical-handler` H7);故意弄壞 5 處全部抓到。
+- 已知:帳本有內容之後,加欄位之前的舊備份不能合併匯入那位病人(會被擋下並說明),只能走完整還原。
+- 下一步:Ting 決定要不要併 main;還沒有任何畫面會寫這四欄。
+
+## 2026-12-24 — C11 Track 3:病人衛教 R4 畫面原型(Claude;SOL C11,Ting 轉交;隔離分支;D41 架構同日稍後核准)
 
 - 新檔 `js/patient-education-ui.js`(index.html 沒載入)、`prototypes/patient-education/`(預覽頁,虛構病例)。判定全部呼叫契約原檔,新增一支 `resolveRequirement()`。
 - 急症、當日就醫、沒問警訊:整塊衛教不出現。「不知道」一律印「還沒問」。未核准的內容、未審的語言印不出來並說原因。插圖只有 Mode A。
 - `node scripts/test-patient-education-ui.js` 154 條;故意弄壞 7 處全部抓到。瀏覽器 3 寬 × 2 語言 × 5 病例,橫向溢出 0、錯誤 0。
 - 已知未解:韓、日、俄文沒有審過的譯文;R4 模組沒有一個核准;病情摘要不在契約欄位裡,所以不印;用藥安全提醒沒有內容。
-- 下一步:Ting 裁 D41;SOL 審模組。
+- 下一步:SOL 審模組。
 
 # 2026-12-24 — 重查 52 份 DailyMed 標籤:49 份結案,3 份留下;發現兩張抗凝血藥卡的逆轉劑建議已過時
 
