@@ -1,0 +1,240 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "package08",
+  "batch": "r4_education_3",
+  "branch": "claude/edu-post-exercise-soreness-20261224",
+  "base_main_sha": "edf93bbc",
+  "applied_at": "2026-12-25T16:33:42.167Z",
+  "files": [
+    "data/patient_education/modules.json"
+  ],
+  "entries": [
+    {
+      "item_id": "package08.r4_education_3.edu.post_exercise_soreness",
+      "op": "add_record",
+      "file": "data/patient_education/modules.json",
+      "record_id": "edu.post_exercise_soreness",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "edu.post_exercise_soreness",
+        "title_en": "Post-Exercise Muscle Soreness Recovery",
+        "title_zh": "運動後肌肉痠痛恢復照護",
+        "review_status": "draft",
+        "auto_selectable": false,
+        "mode_b_enabled": false,
+        "external_image": "allowed",
+        "illustration_scene_en": "Person walking at an easy pace on a flat path and carrying a water bottle",
+        "trigger_refs": [
+          "sym.myalgia"
+        ],
+        "actions": [
+          {
+            "action_id": "edu.post_exercise_soreness.active_recovery",
+            "domain": "exercise_and_mobility",
+            "evidence_layer": "evidence_informed",
+            "evidence_status": "source_verified",
+            "source_ids": [
+              "pmid_29755363",
+              "medlineplus_strains"
+            ],
+            "requires": [
+              "functional.fallRisk"
+            ],
+            "instruction_en": "Mild soreness, no injury or warning signs? Walk gently if safe and pain does not increase. Avoid hard training of sore muscles. Build up slowly as pain eases.",
+            "instruction_zh": "只有輕微痠痛、沒有受傷或警訊時，可以在安全且不加重疼痛的情況下散步。避免高強度訓練痠痛的肌肉。等疼痛改善，再慢慢增加活動量。"
+          },
+          {
+            "action_id": "edu.post_exercise_soreness.hydration",
+            "domain": "home_self_care",
+            "evidence_layer": "clinical_safety",
+            "evidence_status": "source_verified",
+            "source_ids": [
+              "cdc_hydration",
+              "cdc_rhabdo_about",
+              "medlineplus_myalgia"
+            ],
+            "requires": [],
+            "instruction_en": "Drink enough water before, during and after exercise. Do not overdrink. Follow your doctor's fluid limit. Do not delay urgent care to drink water.",
+            "instruction_zh": "運動前、中、後適量喝水，不要過量。遵守醫師的限水指示。不要為了喝水而延誤緊急就醫。"
+          },
+          {
+            "action_id": "edu.post_exercise_soreness.what_to_expect",
+            "domain": "practical_daily_tips",
+            "evidence_layer": "evidence_informed",
+            "evidence_status": "source_verified",
+            "source_ids": [
+              "pmid_30537791",
+              "cdc_rhabdo_signs"
+            ],
+            "requires": [],
+            "instruction_en": "Delayed muscle soreness often peaks 48–72 hours after exercise, then eases. Rhabdomyolysis (serious muscle breakdown) can also start hours or days later. Timing cannot tell them apart. Act on warning signs now.",
+            "instruction_zh": "一般延遲性肌肉痠痛常在運動後48至72小時最明顯，之後改善。橫紋肌溶解症也可能在數小時或數天後發作。不能只靠時間分辨。出現警訊時，立即依照指示就醫。"
+          }
+        ],
+        "defined_red_flags": [
+          {
+            "tier": "emergency",
+            "text_en": "If post-exercise muscle pain is accompanied by new muscle weakness (an actual loss of muscle strength rather than ordinary fatigue) or reduced urine output compared with usual, call 911 or the local emergency number immediately. Do not wait for weakness to worsen or urine output to decrease dramatically.",
+            "text_zh": "運動後肌肉疼痛若合併新出現的肌肉無力（實際肌力下降，而非單純疲倦）或尿量比平常減少，立即撥打911或當地急救電話。不要等待無力加重或尿量銳減才求助。"
+          },
+          {
+            "tier": "emergency",
+            "text_en": "Call 911 now for muscle pain plus ANY: Cannot move a body part. Trouble breathing or swallowing. Chest pain. Unusual pounding, racing or irregular heartbeat—not a normal exercise heartbeat. Confusion, fainting, seizures or vomiting. Sudden weight gain or unusual swelling from fluid buildup. Very stiff neck or high fever.",
+            "text_zh": "肌肉痛合併以下任何一項，立即打911：身體部位無法活動；呼吸或吞嚥困難；胸痛；異常心悸、心跳過快或不規則（不是運動時正常的心跳加快）；意識混亂、昏倒、抽搐或嘔吐；體重突然增加或異常的身體浮腫；頸部非常僵硬或高燒。"
+          },
+          {
+            "tier": "emergency",
+            "text_en": "Stop exercise. Emergency room (ER) now for ANY: Pain far worse than expected for your workout. Dark tea- or cola-colored urine. Unusual tiredness that stops normal tasks. Ask ER staff about possible rhabdomyolysis and CK (creatine kinase) blood tests, including repeats. Normal urine color or one early normal CK cannot rule it out. Call 911 for 911 signs or unsafe travel.",
+            "text_zh": "出現以下任何一項，停止運動並立即去急診：疼痛遠超過運動預期的程度；深茶色或可樂色尿液；異常疲倦以致無法完成平常活動。請詢問急診醫師是否可能是橫紋肌溶解症，以及是否需要抽血檢查CK（肌酸激酶）及重複檢測。正常尿色或早期一次正常CK都不能排除。符合911警訊或無法安全抵達急診時，立即打911。"
+          },
+          {
+            "tier": "emergency",
+            "text_en": "ER now for ANY: Sudden, unexplained or worsening severe muscle pain. Severe or fast-worsening muscle swelling or tightness. Severe pain much worse with stretching. Suddenly pale, cold or numb arm or leg. Fast-spreading skin redness, warmth or swelling. Do not stretch to test pain. Call 911 if travel is unsafe.",
+            "text_zh": "出現以下任何一項，立即去急診：突然、原因不明或加重的劇烈肌肉痛；嚴重或迅速加重的肌肉腫脹或緊繃；牽拉時明顯加劇的劇痛；手臂或腿部突然蒼白、冰冷或麻木；皮膚快速擴散的紅、熱或腫脹。不要刻意拉伸測試疼痛。無法安全抵達急診時，打911。"
+          },
+          {
+            "tier": "same_day",
+            "text_en": "No emergency signs? Get care today for ANY: Red, warm or swollen sore area. New unexplained swelling in one arm or leg. Fever, tick bite or rash. New pain where blood flow is poor. Muscle pain after a new drug or dose change. On a statin (cholesterol drug)? New unexplained muscle pain or tenderness, even on the same dose: get prescriber advice now before your next dose. If unreachable, get urgent care today. Emergency signs of serious muscle injury? Stop the statin for now and get emergency care now. Do not wait for a reply. No permanent stop or restart without medical advice.",
+            "text_zh": "若無急症警訊，以下任何一項須當天就醫：痠痛部位紅、熱或腫脹；新出現不明原因的單側手臂或腿部腫脹；發燒、蜱蟲叮咬或皮疹；血液循環不良處出現新疼痛；開始用藥或調整劑量後出現肌肉痛。服用statin（降膽固醇藥物）者，即使劑量沒變，新出現不明原因的肌肉痛或壓痛，也要立即聯絡開藥醫師，在下一劑前取得指示。聯絡不到，當天尋求急症醫療評估。若有嚴重肌肉損傷的急症警訊，暫停statin並立即急救就醫，不要等待回覆。不可自行永久停藥或重新用藥。"
+          },
+          {
+            "tier": "routine_follow_up",
+            "text_en": "No warning signs? Book a visit soon for soreness over 3 days or repeated mild pain after light activity. Avoid painful activities until checked. Act on warning signs now.",
+            "text_zh": "沒有警訊，但痠痛超過3天，或輕微活動後反覆出現輕微疼痛，請儘早預約就診。看診前避免引起疼痛的活動。出現警訊時，不要等待預約日期。"
+          }
+        ],
+        "contraindications": [
+          {
+            "text_en": "911 or ER signs? Medical care first. No exercise, massage or acupuncture.",
+            "text_zh": "有911或急診警訊時，先就醫。不要運動、按摩、推拿或針灸。"
+          },
+          {
+            "text_en": "While in pain, avoid high-impact exercise, lifting weights or exercise in heat.",
+            "text_zh": "疼痛期間，避免高衝擊運動、重量訓練及高溫運動。"
+          },
+          {
+            "text_en": "While recovering from rhabdomyolysis, get your treating doctor's OK before exercise, massage or acupuncture.",
+            "text_zh": "橫紋肌溶解症恢復期間，須等主治醫師同意，才能恢復運動、按摩、推拿或針灸。"
+          }
+        ],
+        "stop_conditions": [
+          {
+            "text_en": "Stop exercise for sharp or worsening pain, new one-sided swelling or any warning sign. Get care today for sharp pain lasting after stopping, worsening pain or unexplained one-sided arm or leg swelling. Follow 911/ER instructions now for emergency signs, even with normal urine color.",
+            "text_zh": "出現尖銳痛、疼痛加重、新發單側腫脹或任何警訊時，立即停止運動。停止後尖銳痛仍持續、疼痛繼續加重或單側手臂或腿部出現不明原因的腫脹，須當天就醫。符合急症警訊時，立即遵照911或急診指示，即使尿色正常也一樣。"
+          }
+        ],
+        "teach_back_en": "Which signs mean call 911? Which mean go to the ER now?",
+        "teach_back_zh": "哪些警訊要打911？哪些要立刻去急診？",
+        "sources": [
+          {
+            "id": "medlineplus_myalgia",
+            "type": "url",
+            "locator": "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm"
+          },
+          {
+            "id": "medlineplus_rhabdo",
+            "type": "url",
+            "locator": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm"
+          },
+          {
+            "id": "cdc_rhabdo_signs",
+            "type": "url",
+            "locator": "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html"
+          },
+          {
+            "id": "cdc_rhabdo_prevention",
+            "type": "url",
+            "locator": "CDC/NIOSH: Reducing Risk for Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/prevention/index.html"
+          },
+          {
+            "id": "cdc_rhabdo_about",
+            "type": "url",
+            "locator": "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html"
+          },
+          {
+            "id": "cdc_rhabdo_treatment",
+            "type": "url",
+            "locator": "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html"
+          },
+          {
+            "id": "medlineplus_palpitations",
+            "type": "url",
+            "locator": "MedlinePlus: Heart palpitations — https://medlineplus.gov/ency/article/003081.htm"
+          },
+          {
+            "id": "aaos_compartment",
+            "type": "url",
+            "locator": "AAOS OrthoInfo: Compartment Syndrome — https://orthoinfo.aaos.org/en/diseases--conditions/compartment-syndrome/"
+          },
+          {
+            "id": "svs_limb_ischemia",
+            "type": "url",
+            "locator": "Society for Vascular Surgery: Acute Limb Ischemia — https://vascular.org/patients-and-referring-physicians/conditions/acute-limb-ischemia"
+          },
+          {
+            "id": "cdc_necrotizing_fasciitis",
+            "type": "url",
+            "locator": "CDC: About Necrotizing Fasciitis — https://www.cdc.gov/group-a-strep/about/necrotizing-fasciitis.html"
+          },
+          {
+            "id": "medlineplus_gsd5",
+            "type": "url",
+            "locator": "MedlinePlus Genetics: Glycogen storage disease type V — https://medlineplus.gov/genetics/condition/glycogen-storage-disease-type-v/"
+          },
+          {
+            "id": "lipitor_label",
+            "type": "dailymed",
+            "locator": "LIPITOR (atorvastatin), sections 5.1 and 17 and Patient Information, muscle problems — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65"
+          },
+          {
+            "id": "pmid_29755363",
+            "type": "pubmed",
+            "locator": "PMID 29755363 — Dupuy et al., Front Physiol 2018 (99 studies; full text PMC5932411)"
+          },
+          {
+            "id": "pmid_30537791",
+            "type": "pubmed",
+            "locator": "PMID 30537791 — Advances in Delayed-Onset Muscle Soreness Part I, 2018 (abstract)"
+          },
+          {
+            "id": "pmid_19005354",
+            "type": "pubmed",
+            "locator": "PMID 19005354 — Return to physical activity after exertional rhabdomyolysis, 2008 (abstract)"
+          },
+          {
+            "id": "nhs_statin_pathway",
+            "type": "url",
+            "locator": "NHS England: Statin Intolerance Pathway, page 2 — https://www.england.nhs.uk/aac/wp-content/uploads/sites/50/2020/04/statin-intolerance-pathway-v2.pdf"
+          },
+          {
+            "id": "medlineplus_strains",
+            "type": "url",
+            "locator": "MedlinePlus: Strains — https://medlineplus.gov/ency/article/000042.htm"
+          },
+          {
+            "id": "medlineplus_strain_treatment",
+            "type": "url",
+            "locator": "MedlinePlus: Muscle strain treatment — https://medlineplus.gov/ency/article/002116.htm"
+          },
+          {
+            "id": "cdc_hydration",
+            "type": "url",
+            "locator": "CDC/NIOSH: Heat Stress: Hydration — https://stacks.cdc.gov/view/cdc/45851"
+          },
+          {
+            "id": "cdc_heat_illness",
+            "type": "url",
+            "locator": "CDC/NIOSH: Heat-related Illnesses — https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+          },
+          {
+            "id": "cdc_blood_clots",
+            "type": "url",
+            "locator": "CDC: About Venous Thromboembolism (Blood Clots) — https://www.cdc.gov/blood-clots/about/index.html"
+          }
+        ],
+        "translations": {}
+      }
+    }
+  ]
+}

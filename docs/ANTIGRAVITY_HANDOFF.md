@@ -251,7 +251,7 @@
 - **日、韓、西、俄、越五語 700/700 條是「AI 草稿」標籤加英文原文,沒有翻譯。** `zh-Hans` 半轉換。契約檢查只看格式,15/15 PASS 看不出來。沒翻就留空寫進 `gaps`。
 - `edu.post_exercise_soreness` 五處:快速加重的無力要列 911,不是當天就醫;例行回診 7 天,來源是超過 3 天;高峰 24–72 小時,來源是 48–72;要寫「尿色正常也不能排除」;PMID 30537791 不支持主動恢復的建議。
 - **SOL 2026-12-24 的分級比現稿嚴**:`edu.post_exercise_soreness` 不可再用「快速加重的無力」「尿量銳減」當門檻;有肌肉無力、尿量比平常少就打 911。中英定稿在上面那份原文的 Q-B,照抄;這只核准這一句,不是整個模組。
-- **`edu.post_exercise_soreness` 已由 Claude 整題改寫,請勿另改**:提案在 `docs/research_packs/R4_EDUCATION_POST_EXERCISE_SORENESS_PROPOSAL.json`(SOL 已核准內容與臨床安全,Ting 還沒同意上線)。上線由 Claude 走正式集合入庫,不要另外帶入,上面兩條不用再做。
+- **`edu.post_exercise_soreness` 已由 Claude 整題改寫,請勿另改**:提案在 `docs/research_packs/R4_EDUCATION_POST_EXERCISE_SORENESS_PROPOSAL.json`(SOL 與 Ting 已核准,2026-12-25 已入正式集合 `data/patient_education/modules.json`),不要另外帶入,上面兩條不用再做。
 - 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)已於 2026-12-24 入庫(SOL 覆審核准、Ting「入庫並上線」,[原文](research_packs/sol_batches_20261224/sol_verdict_c1_rev3_20261224.md))。不要再送、不要再改稿。
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。

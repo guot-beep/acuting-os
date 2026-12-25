@@ -1,6 +1,6 @@
 # 運動後肌肉痠痛的病人衛教:改寫稿(2026-12-25,第三版:SOL 短句版)
 
-只是改寫稿,**不是核准**。還沒給過病人。Production Authorization = NOT_GRANTED。
+2026-12-25 Ting「同意，入庫上線」,已入 `data/patient_education/modules.json`(核准紀錄 `data/ingest/approvals/package08_r4_education__3_20261225.json`)。下面是審稿時的對照。
 改寫稿檔案:`docs/research_packs/R4_EDUCATION_POST_EXERCISE_SORENESS_PROPOSAL.json`,SHA-256 `68e22649907d2fb99a05bf1073d69700bf23f87602e975eeec698f379b1c2b01`。
 底稿:Antigravity P08 分支 `1cf9e82f`。Ting 2026-12-24:「把運動後痠痛的衛教模組也改好」。
 

@@ -2,7 +2,7 @@
 
 > **狀態:架構裁定(Claude,2026-12-22,SOL-ANTI-20261221-R4 與 Rev 2 的 C-R4-01~05)。REVIEW_ONLY,Production Authorization = NOT_GRANTED。**
 > 醫學內容由 SOL 與 Ting 核准;架構通過不等於內容核准。DECISIONS D41 已由 Ting 核准(2026-12-24,只含架構)。
-> 內容已核准 3 個:下背痛、頭痛與偏頭痛、經痛(中英文)。Ting 直接核准,**SOL 與臨床安全沒有審過**;紀錄 `data/ingest/approvals/package08_r4_education__1_20261224.json`。這是單次決定,其餘照 §1 第 2 點。
+> 內容已核准 4 個(中英文)。運動後痠痛:SOL、臨床安全、Ting 都核准,紀錄 `data/ingest/approvals/package08_r4_education__3_20261225.json`。下背痛、頭痛與偏頭痛、經痛:Ting 直接核准,**SOL 與臨床安全沒有審過**;紀錄 `data/ingest/approvals/package08_r4_education__1_20261224.json`。這是單次決定,其餘照 §1 第 2 點。
 > 可執行版:`scripts/patient-education-contract.js`(純函式,沒有接到任何畫面);測試 `scripts/test-patient-education-contract.js`。
 > 不另建病例系統:病人資料只掛在現有病例 / SOAP / AVS v3 上。
 
