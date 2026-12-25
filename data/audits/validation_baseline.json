@@ -1,6 +1,6 @@
 {
   "note": "Defect-count ceiling per layer. CI fails if any count rises. Only ever lower this file — see scripts/check-validation-ratchet.js.",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-25",
   "rebaseline_history": [
     {
       "date": "2026-08-05",
@@ -218,6 +218,7 @@
         "related formula does not exist: formula.taishan_pan_shi_san": 1,
         "related formula does not exist: formula.gua_lou_xie_bai_bai_": 2,
         "related formula does not exist: formula.jiao_ai_tang": 1,
+        "related formula does not exist: formula.tong_qiao_huo_xue_ta": 1,
         "related formula does not exist: formula.sang_xing_tang": 1,
         "related formula does not exist: formula.da_bu_yin_wan": 1,
         "related formula does not exist: formula.zi_xue_dan": 5,
@@ -227,7 +228,6 @@
         "related formula does not exist: formula.yang_he_tang": 1,
         "related formula does not exist: formula.zhen_zhu_mu_wan": 2,
         "related formula does not exist: formula.fu_yuan_huo_xue_tang": 1,
-        "related formula does not exist: formula.tong_qiao_huo_xue_ta": 1,
         "related formula does not exist: formula.hao_qin_qing_dan_tan": 1,
         "Staging file contains N source_checked records.": 1
       },
@@ -266,9 +266,9 @@
       "doc": "docs/CLINICAL_WESTERN_LAYER_DESIGN.md"
     },
     "source_freshness_overdue": {
-      "defects": 52,
+      "defects": 3,
       "by_code": {
-        "dailymed_label_overdue": 52
+        "dailymed_label_overdue": 3
       },
       "doc": "docs/CLINICAL_WESTERN_LAYER_DESIGN.md"
     }
