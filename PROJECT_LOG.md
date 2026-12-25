@@ -3,6 +3,12 @@
 - 肌肉痠痛、橫紋肌溶解症。16 條裡 4 條兩項都過、12 條要改。原文 `docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md`,覆審 `sol_verdict_c1_rev3_20261224.md`:臨床安全 16/16、內容 15/16,最後 1 條標籤已照定稿改,不必重送。
 - 改動最大的三處:服 statin 後出現不明肌肉痛,從「不要自行停藥」改成「暫停並當日聯絡醫師」;有肌肉無力或尿量比平常少就打 911;警訊不再限於運動後。
 - 模擬入庫:30 支驗證器全過,R4 衛教模組 14/15 → 15/15。入庫 `89b4416a`:只新增 2 張,既有卡 0 筆變動。衛教模組仍未核准。
+## 2026-12-24 — 衛教存檔層併入 main 並上線(Claude;Ting「CI 過了就併入 main 並上線」)
+
+- main `c4c5df61`:本機 191 步全過、分支 CI 通過;線上 8 個檔與 main 一致,12 個工作區(手機英文、桌機雙語)沒有程式錯誤。沒有輸入通行碼,真實病例畫面沒有測。
+- 病例多四欄(clinicalStates、functionalStatus、handoutPreference、foodPreference),目前全空;index.html 沒有載入衛教畫面。衛教內容、正式開放、Mode B 仍未核准。
+- 下一步:C8 落地後把衛教接進結帳視窗;SOL 與臨床安全審內容。
+
 ## 2026-12-24 — 衛教存檔層同步 main 並實測往返(Claude;Ting「開始同步測試」;D41 只核准架構,併 main 要她另外同意)
 
 - 真瀏覽器、虛構病例、記憶體病例庫:`node scripts/validate-education-roundtrip.js` 25/25(要 PLAYWRIGHT_DIR、CHROMIUM_EXE,不在 CI)。走過編輯病例、新增 SOAP、結帳定稿、交接匯入、匯出、合併匯入、完整還原、換裝置重開。
