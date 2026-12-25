@@ -1,0 +1,2085 @@
+{
+ "note": "原型專用。內容是研究分支的草稿,未核准,不可交給病人。由 build-modules.js 產生。",
+ "from": [
+  {
+   "ref": "origin/antigravity/p08-patient-education-research-20261216",
+   "sha": "5b421d96bc364fba66616df58f0b31c75bf64769",
+   "file": "data/staging/package08/r4/r4_modules_15.json"
+  },
+  {
+   "ref": "origin/antigravity/p23-personalized-patient-education-20261223",
+   "sha": "72973c8871a1c866337604ea320676c6ad34f603",
+   "file": "data/staging/package08/r4/p23_post_acupuncture_module.json"
+  }
+ ],
+ "modules": [
+  {
+   "id": "edu.neck_shoulder_pain",
+   "title_en": "Neck and Shoulder Pain Self-Care",
+   "title_zh": "頸肩痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person sitting upright at a desk with neutral neck alignment and relaxed shoulders",
+   "trigger_refs": [
+    "cond.neck_pain_stiff",
+    "cond.cervical_spondylosis",
+    "sym.neck_pain"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.neck_shoulder_pain.gentle_rom",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_28666405",
+      "pmid_40665902"
+     ],
+     "requires": [],
+     "instruction_en": "Perform gentle, pain-free neck range-of-motion movements (slow chin tucks and shoulder rolls) for 3 to 5 minutes twice daily.",
+     "instruction_zh": "每天兩次進行三至五分鐘溫和、無痛範圍內的頸部活動（緩慢收下巴與繞肩）。"
+    },
+    {
+     "action_id": "edu.neck_shoulder_pain.ergonomics",
+     "domain": "posture_and_ergonomics",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_28666405"
+     ],
+     "requires": [],
+     "instruction_en": "Position your screen at eye level and take a 1-minute posture reset break every 45 minutes of desk work.",
+     "instruction_zh": "將螢幕調整至與視線齊平，每伏案工作四十五分鐘起身活動並調整姿勢一分鐘。"
+    },
+    {
+     "action_id": "edu.neck_shoulder_pain.warm_compress",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_40665902"
+     ],
+     "requires": [
+      "functional.thermalSensation"
+     ],
+     "target_site": "posterior_neck_and_upper_trapezius",
+     "instruction_en": "Apply a warm, cloth-wrapped compress to the back of the neck and upper shoulders for 15 minutes if skin sensation is normal.",
+     "instruction_zh": "確認皮膚溫覺正常後，用毛巾包裹溫熱敷袋敷於後頸與上肩十五分鐘。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for new arm or leg weakness, numbness, difficulty walking, loss of bowel or bladder control, or severe headache with fever and stiff neck.",
+     "text_zh": "若出現新發手腳無力、麻木、行走困難、大小便失禁，或劇烈頭痛合併發燒與頸部僵硬，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for radiating arm pain with progressive tingling or neck pain following trauma.",
+     "text_zh": "若外傷後頸痛或伴隨放射至手臂且逐漸加重的麻刺感，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Schedule routine follow-up if neck stiffness persists beyond 2 to 4 weeks despite conservative care.",
+     "text_zh": "若經居家照護二至四週後頸肩僵痛仍未緩解，請預約常規回診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not apply heat over areas with reduced skin sensation, open wounds, or acute swelling.",
+     "text_zh": "皮膚感覺減退、開放性傷口或急性紅腫處切勿熱敷。"
+    },
+    {
+     "text_en": "Avoid forceful neck cracking or rapid end-range stretching.",
+     "text_zh": "避免用力扳動頸部關節或快速過度拉伸。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop immediately if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness.",
+     "text_zh": "若活動時出現銳痛放射、頭暈、視力改變或手臂麻木，請立即停止並聯繫診所。"
+    }
+   ],
+   "teach_back_en": "Can you tell me which symptoms would mean you should stop exercises and seek urgent medical care?",
+   "teach_back_zh": "請問您可以說說出現哪些症狀時應該立刻停止運動並盡快就醫嗎？",
+   "sources": [
+    {
+     "id": "pmid_28666405",
+     "type": "pubmed",
+     "locator": "PMID 28666405 — Blanpied et al., JOSPT 2017 Neck Pain CPG"
+    },
+    {
+     "id": "pmid_40665902",
+     "type": "pubmed",
+     "locator": "PMID 40665902 — Clinical Practice Guideline: Nonspecific Neck Pain (2025)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "78a04762fe1c361d",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "78a04762fe1c361d",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "78a04762fe1c361d",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "78a04762fe1c361d",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "78a04762fe1c361d",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "78a04762fe1c361d",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.frozen_shoulder",
+   "title_en": "Frozen Shoulder Mobility Care",
+   "title_zh": "五十肩（沾黏性肩囊炎）居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person performing gentle pendulum arm swings while supporting the other hand on a table",
+   "trigger_refs": [
+    "cond.frozen_shoulder",
+    "sym.shoulder_pain"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.frozen_shoulder.pendulum",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_23636125"
+     ],
+     "requires": [],
+     "instruction_en": "Perform gentle pendulum swings within a comfortable, tolerable stretch range for 2 to 3 minutes twice daily.",
+     "instruction_zh": "每天兩次在可耐受的溫和拉伸範圍內進行二至三分鐘鐘擺擺臂運動。"
+    },
+    {
+     "action_id": "edu.frozen_shoulder.pre_stretch_heat",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_23636125"
+     ],
+     "requires": [
+      "functional.thermalSensation"
+     ],
+     "target_site": "affected_shoulder_joint",
+     "instruction_en": "Apply a cloth-wrapped warm compress to the stiff shoulder for 10 to 15 minutes before gentle stretching if skin sensation is intact.",
+     "instruction_zh": "確認皮膚溫覺正常後，在溫和伸展前以毛巾包裹溫熱敷袋敷於患側肩部十至十五分鐘。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for shoulder pain accompanied by chest pain, shortness of breath, sweating, or sudden hot red swollen joint with fever.",
+     "text_zh": "若肩痛伴隨胸痛、呼吸困難、冒冷汗，或關節突發紅腫熱痛合併發燒，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day evaluation for sudden loss of ability to lift the arm after a fall or injury.",
+     "text_zh": "若跌倒或外傷後突然無法抬起手臂，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Follow up routinely if night pain disrupts sleep or range of motion fails to improve over 4 to 6 weeks.",
+     "text_zh": "若夜間疼痛影響睡眠或四至六週活動度未見改善，請安排常規回診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not force the shoulder through sharp or tearing pain during the freezing inflammatory stage.",
+     "text_zh": "在發炎疼痛期切勿強行拉開肩關節或忍受劇烈撕裂痛。"
+    },
+    {
+     "text_en": "Avoid heat therapy if thermal sensation is impaired or over inflamed, hot, or broken skin.",
+     "text_zh": "若皮膚溫覺受損、局部發熱紅腫或有傷口，請勿熱敷。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop stretching if pain escalates sharply or aching lasts more than 2 hours after exercise.",
+     "text_zh": "若伸展時疼痛驟增或運動後痠痛持續超過兩小時，請停止並調整強度。"
+    }
+   ],
+   "teach_back_en": "How will you judge whether your shoulder stretch is staying in a safe, tolerable range?",
+   "teach_back_zh": "您會如何判斷肩部伸展是否維持在安全且可耐受的範圍內？",
+   "sources": [
+    {
+     "id": "pmid_23636125",
+     "type": "pubmed",
+     "locator": "PMID 23636125 — Kelley et al., JOSPT 2013 Adhesive Capsulitis CPG"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "9df18541aee49ae4",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "9df18541aee49ae4",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "9df18541aee49ae4",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "9df18541aee49ae4",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "9df18541aee49ae4",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "9df18541aee49ae4",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.rotator_cuff",
+   "title_en": "Rotator Cuff Shoulder Care",
+   "title_zh": "旋轉肌袖肩痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person performing light resistance band shoulder external rotation with elbow tucked at the side",
+   "trigger_refs": [
+    "cond.rotator_cuff",
+    "cond.subacromial_impingement",
+    "sym.shoulder_pain"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.rotator_cuff.load_modification",
+     "domain": "posture_and_ergonomics",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_31599763"
+     ],
+     "requires": [],
+     "instruction_en": "Temporarily reduce repetitive overhead lifting and keep objects close to your body when carrying.",
+     "instruction_zh": "暫時減少反覆舉手過頭的提重動作，搬運物品時盡量貼近身體。"
+    },
+    {
+     "action_id": "edu.rotator_cuff.scapular_control",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_31599763"
+     ],
+     "requires": [],
+     "instruction_en": "Practice gentle pain-free scapular squeezes (drawing shoulder blades back and down) for 10 repetitions once daily.",
+     "instruction_zh": "每天一次練習十下溫和無痛的肩胛骨後收下沉動作。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for severe shoulder pain with fever, joint redness and warmth, or chest pressure and shortness of breath.",
+     "text_zh": "若劇烈肩痛合併發燒、關節紅腫發熱，或伴隨胸悶壓迫感與呼吸困難，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for sudden complete weakness lifting the arm after an acute fall or heavy pull.",
+     "text_zh": "若跌倒或猛力拉扯後突然完全無法舉臂，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Arrange routine follow-up if pain persists beyond 4 weeks or limits daily dressing and reaching.",
+     "text_zh": "若疼痛持續超過四週或影響穿衣與日常伸手取物，請安排回診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not perform heavy overhead pressing or painful impingement movements during recovery.",
+     "text_zh": "恢復期間切勿進行大重量過頭推舉或會引發夾擠銳痛的動作。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop exercise if sharp catching pain, sudden weakness, or night pain worsens.",
+     "text_zh": "若出現銳利卡頓痛、突發無力或夜間疼痛加劇，請立即停止運動。"
+    }
+   ],
+   "teach_back_en": "Which daily overhead activities will you modify first while your shoulder heals?",
+   "teach_back_zh": "在肩部恢復期間，您會先調整哪些日常舉手過頭的動作？",
+   "sources": [
+    {
+     "id": "pmid_31599763",
+     "type": "pubmed",
+     "locator": "PMID 31599763 — Weber & Chahal, AAOS Rotator Cuff CPG Summary (2020)"
+    },
+    {
+     "id": "pmid_30881554",
+     "type": "pubmed",
+     "locator": "PMID 30881554 — Long et al., Septic Arthritis ED Evaluation (2019)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "c1752b38816f6c9a",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "c1752b38816f6c9a",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "c1752b38816f6c9a",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "c1752b38816f6c9a",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "c1752b38816f6c9a",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "c1752b38816f6c9a",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.low_back_pain",
+   "title_en": "Low Back Pain Self-Care",
+   "title_zh": "下背痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person walking comfortably outdoors on a flat path with relaxed upright posture",
+   "trigger_refs": [
+    "cond.chronic_low_back_pain",
+    "cond.acute_lumbar_sprain",
+    "sym.low_back_pain"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.low_back_pain.stay_active_walk",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_28192789"
+     ],
+     "requires": [
+      "functional.fallRisk"
+     ],
+     "instruction_en": "Stay gently active with short 10-minute flat walks as tolerated rather than prolonged bed rest.",
+     "instruction_zh": "在可耐受範圍內保持溫和活動，每天進行數次十分鐘平地散步，避免長時間臥床。"
+    },
+    {
+     "action_id": "edu.low_back_pain.superficial_heat",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_28192789"
+     ],
+     "requires": [
+      "functional.thermalSensation"
+     ],
+     "target_site": "lumbar_paraspinal_region",
+     "instruction_en": "Apply a cloth-wrapped warm pack to the lower back for 15 to 20 minutes to ease muscle tension if skin sensation is normal.",
+     "instruction_zh": "確認皮膚溫覺正常後，以毛巾包裹溫熱敷袋敷於下背部十五至二十分鐘以舒緩肌肉緊繃。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for new bowel or bladder incontinence, urinary retention, numbness in the groin or saddle area, or progressive weakness in both legs.",
+     "text_zh": "若出現新發大小便失禁、解尿困難、會陰部麻木或雙腿逐漸無力，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day evaluation for back pain with fever, unexplained chills, or following significant trauma or fall.",
+     "text_zh": "若下背痛伴隨發燒、畏寒，或發生於明顯外傷或跌倒後，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Follow up routinely if pain fails to improve after 2 to 4 weeks or limits walking and work.",
+     "text_zh": "若二至四週後疼痛未改善或影響行走與工作，請安排常規回診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not apply heat over numb skin, open wounds, or if you have impaired thermal sensation.",
+     "text_zh": "皮膚麻木、有傷口或溫覺減退時切勿使用熱敷。"
+    },
+    {
+     "text_en": "Avoid heavy bending and twisting lifts while acute back pain is active.",
+     "text_zh": "急性下背痛期間避免彎腰扭轉搬重物。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop activity and contact your clinician if pain begins radiating down the leg with numbness or foot weakness.",
+     "text_zh": "若疼痛開始放射至腿部並伴隨麻木或足部無力，請立即停止活動並聯繫醫師。"
+    }
+   ],
+   "teach_back_en": "What emergency warning signs with low back pain mean you must go to the emergency room right away?",
+   "teach_back_zh": "下背痛出現哪些緊急警訊時必須立刻前往急診？",
+   "sources": [
+    {
+     "id": "pmid_28192789",
+     "type": "pubmed",
+     "locator": "PMID 28192789 — Qaseem et al., ACP Low Back Pain CPG (Ann Intern Med 2017)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "27f8eb2a8272f612",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "27f8eb2a8272f612",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "27f8eb2a8272f612",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "27f8eb2a8272f612",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "27f8eb2a8272f612",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "27f8eb2a8272f612",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.sciatica",
+   "title_en": "Sciatica Nerve-Pain Self-Care",
+   "title_zh": "坐骨神經痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person lying on their side with a supportive pillow placed between the knees for neutral spine alignment",
+   "trigger_refs": [
+    "cond.sciatica",
+    "cond.lumbar_disc_herniation",
+    "sym.low_back_pain"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.sciatica.paced_walking",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_31744805"
+     ],
+     "requires": [
+      "functional.fallRisk"
+     ],
+     "instruction_en": "Take brief, comfortable walks on level ground and change sitting posture every 30 minutes to avoid prolonged sitting.",
+     "instruction_zh": "在平地進行短時間舒適散步，每坐三十分鐘起身變換姿勢，避免久坐。"
+    },
+    {
+     "action_id": "edu.sciatica.sleep_pillow",
+     "domain": "sleep",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_31744805"
+     ],
+     "requires": [],
+     "instruction_en": "Place a pillow between your knees when side-lying or under your knees when lying on your back to reduce lower-spine strain.",
+     "instruction_zh": "側睡時於雙膝間夾枕頭，或仰睡時於膝下墊枕頭，以減輕腰椎張力。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for saddle numbness, loss of bowel or bladder control, inability to urinate, or sudden foot drop or bilateral leg weakness.",
+     "text_zh": "若出現會陰部麻木、大小便失禁、無法排尿、突發垂足或雙腿無力，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for rapidly worsening leg weakness or severe unrelenting pain with fever.",
+     "text_zh": "若腿部無力快速加重，或劇痛無法緩解合併發燒，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Schedule follow-up if radiating leg pain persists beyond 4 to 6 weeks.",
+     "text_zh": "若腿部放射痛持續超過四至六週，請安排常規回診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Avoid aggressive toe-touch stretching that reproduces sharp electric shooting pain down the leg.",
+     "text_zh": "避免用力彎腰碰腳尖等會誘發沿腿部電擊樣放射痛的劇烈拉伸。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop any movement that intensifies numbness, tingling, or weakness below the knee.",
+     "text_zh": "若任何動作使膝下麻木、刺痛或無力感加重，請立即停止。"
+    }
+   ],
+   "teach_back_en": "Which new leg or bladder symptoms mean you should seek emergency evaluation immediately?",
+   "teach_back_zh": "出現哪些新的腿部或排尿症狀時需要立即急診評估？",
+   "sources": [
+    {
+     "id": "pmid_31744805",
+     "type": "pubmed",
+     "locator": "PMID 31744805 — Jensen et al., Diagnosis and Treatment of Sciatica (BMJ 2019)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "99046796aa9c91ce",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "99046796aa9c91ce",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "99046796aa9c91ce",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "99046796aa9c91ce",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "99046796aa9c91ce",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "99046796aa9c91ce",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.headache_migraine",
+   "title_en": "Headache and Migraine Self-Care",
+   "title_zh": "頭痛與偏頭痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Calm dimly lit bedroom with a glass of water and a folded cool cloth on a bedside table",
+   "trigger_refs": [
+    "cond.migraine",
+    "cond.tension_headache",
+    "sym.headache"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.headache_migraine.trigger_diary",
+     "domain": "practical_daily_tips",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_43158636"
+     ],
+     "requires": [],
+     "instruction_en": "Keep a simple headache diary recording onset time, sleep hours, hydration, meals, and acute medication days to share at follow-up.",
+     "instruction_zh": "記錄簡易頭痛日誌（發作時間、睡眠、飲水、飲食與止痛藥使用天數），回診時提供醫師參考。"
+    },
+    {
+     "action_id": "edu.headache_migraine.cool_compress",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_43158636"
+     ],
+     "requires": [
+      "functional.thermalSensation"
+     ],
+     "target_site": "forehead_and_temples",
+     "instruction_en": "Rest in a quiet, dark room and apply a cloth-wrapped cool compress to the forehead for 15 minutes if skin sensation is intact.",
+     "instruction_zh": "確認皮膚溫覺正常後，於安靜昏暗處休息並以毛巾包裹冷敷袋敷於額頭十五分鐘。"
+    },
+    {
+     "action_id": "edu.headache_migraine.gentle_acupressure",
+     "domain": "self_acupressure",
+     "evidence_layer": "traditional_tcm_lifestyle",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_43158636"
+     ],
+     "requires": [
+      "safety.pregnancy"
+     ],
+     "instruction_en": "If not pregnant, apply gentle circular finger pressure to the temples for 1 to 2 minutes while breathing slowly.",
+     "instruction_zh": "確認非懷孕狀態下，配合緩慢呼吸以指腹輕柔打圈按壓雙側太陽穴一至兩分鐘。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for a sudden thunderclap worst-ever headache, fever with stiff neck, confusion, weakness, slurred speech, or sudden vision loss.",
+     "text_zh": "若出現突發雷擊般最劇烈頭痛、發燒合併頸部僵硬、意識混亂、肢體無力、言語不清或突發視力喪失，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for new temple headache with jaw pain while chewing or scalp tenderness in adults over 50.",
+     "text_zh": "若五十歲以上成人新發太陽穴頭痛合併咀嚼下頷疼痛或頭皮壓痛，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Follow up routinely if headaches increase in frequency or require acute pain medication more than 2 days per week.",
+     "text_zh": "若頭痛頻率增加或每週需使用急性止痛藥超過兩天，請安排回診評估。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Avoid direct ice on bare skin and avoid strong acupressure points if pregnant without clinician approval.",
+     "text_zh": "切勿將冰塊直接接觸裸露皮膚；懷孕期間未經醫師確認請勿自行強按穴位。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop self-care immediately if headache worsens rapidly or any neurological or visual symptom appears.",
+     "text_zh": "若頭痛迅速加劇或出現任何神經或視力異常症狀，請立即停止居家處置並就醫。"
+    }
+   ],
+   "teach_back_en": "Can you name two headache warning signs that mean you should go to emergency care right away?",
+   "teach_back_zh": "請問您可以說出兩種需要立刻去急診的頭痛警訊嗎？",
+   "sources": [
+    {
+     "id": "pmid_34235884",
+     "type": "pubmed",
+     "locator": "PMID 34235884 — Maz et al., ACR/VF Giant Cell Arteritis Guideline (2021)"
+    },
+    {
+     "id": "pmid_43158636",
+     "type": "pubmed",
+     "locator": "PMID 43158636 — Headache & Migraine Non-Pharmacologic Evidence (P08 Verified)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "3c2e37268504bb0d",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "3c2e37268504bb0d",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "3c2e37268504bb0d",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "3c2e37268504bb0d",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "3c2e37268504bb0d",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "3c2e37268504bb0d",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.insomnia",
+   "title_en": "Healthy Sleep and Insomnia Care",
+   "title_zh": "失眠與健康睡眠居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Peaceful bedroom with soft lamp lighting, a book on a nightstand, and a morning alarm clock",
+   "trigger_refs": [
+    "cond.insomnia",
+    "sym.insomnia",
+    "sym.dream_disturbed_sleep"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.insomnia.fixed_wake_time",
+     "domain": "sleep",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_33164742"
+     ],
+     "requires": [],
+     "instruction_en": "Wake up at the same time every morning, including weekends, and get natural morning light within 30 minutes of waking.",
+     "instruction_zh": "每天（包含週末）維持固定起床時間，並在起床後三十分鐘內接觸自然晨光。"
+    },
+    {
+     "action_id": "edu.insomnia.stimulus_control",
+     "domain": "sleep",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_33164742"
+     ],
+     "requires": [],
+     "instruction_en": "If unable to fall asleep after about 20 minutes, leave bed for a quiet dim activity and return only when sleepy.",
+     "instruction_zh": "若躺床約二十分鐘仍無法入睡，請起身在昏暗安靜處從事放鬆活動，有睡意時再回到床上。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
+     "text_zh": "若出現自傷或自殺念頭、嚴重意識混亂，或服用處方安眠藥後發生危險夢遊行為，請立即求助急診或危機專線。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical review for sudden severe daytime sleepiness causing near-accidents or acute mania with minimal sleep.",
+     "text_zh": "若突發嚴重日間嗜睡危及安全，或連續極少睡眠伴隨急性躁動，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Follow up routinely for loud snoring with witnessed breathing pauses or insomnia lasting more than 4 weeks.",
+     "text_zh": "若伴隨大聲打鼾與呼吸暫停，或失眠持續超過四週，請安排常規回診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Never abruptly stop prescribed sleep medications without consulting your prescribing clinician.",
+     "text_zh": "切勿在未諮詢開藥醫師前自行突然停用處方安眠藥物。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Contact your clinician promptly if sleep restriction causes unsafe daytime drowsiness or falls.",
+     "text_zh": "若作息調整導致危險的日間嗜睡或跌倒風險，請盡快聯繫醫師。"
+    }
+   ],
+   "teach_back_en": "What will you do if you are still wide awake in bed after about 20 minutes?",
+   "teach_back_zh": "如果躺床約二十分鐘仍完全清醒，您會怎麼做？",
+   "sources": [
+    {
+     "id": "pmid_33164742",
+     "type": "pubmed",
+     "locator": "PMID 33164742 — Edinger et al., AASM Behavioral Treatments for Chronic Insomnia CPG (2021)"
+    },
+    {
+     "id": "fda_sleep_2019",
+     "type": "url",
+     "locator": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-adds-boxed-warning-risk-serious-injuries-caused-sleepwalking-certain-prescription-insomnia"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "0324f72d4ae4531c",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "0324f72d4ae4531c",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "0324f72d4ae4531c",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "0324f72d4ae4531c",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "0324f72d4ae4531c",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "0324f72d4ae4531c",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.stress_anxiety",
+   "title_en": "Stress and Anxiety Regulation",
+   "title_zh": "壓力與焦慮日常調適",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "never",
+   "trigger_refs": [
+    "cond.anxiety",
+    "cond.stress_burnout",
+    "cond.panic_disorder"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.stress_anxiety.paced_breathing",
+     "domain": "home_self_care",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_37338866"
+     ],
+     "requires": [],
+     "instruction_en": "Practice slow paced breathing (inhale gently for 4 seconds, exhale smoothly for 6 seconds) for 5 minutes twice daily.",
+     "instruction_zh": "每天兩次練習五分鐘慢速節律呼吸（輕吸氣四秒、緩呼氣六秒）。"
+    },
+    {
+     "action_id": "edu.stress_anxiety.aerobic_walk",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_37338866"
+     ],
+     "requires": [],
+     "instruction_en": "Schedule a 20-minute moderate outdoor walk most days of the week to support mood and autonomic balance.",
+     "instruction_zh": "每週多數日子安排二十分鐘中等強度戶外散步，幫助穩定情緒與自律神經。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
+     "text_zh": "若處於立即人身危險、自傷或伴隨胸痛呼吸困難，請立刻撥打急救電話或前往急診；心理危機支援請聯繫當地心理危機專線（美國可撥打或傳訊九八八）。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day clinical evaluation for worsening panic, inability to care for daily needs, or agitation with fever and tremor after medication changes.",
+     "text_zh": "若恐慌急劇惡化、無法維持基本生活，或調整藥物後出現躁動合併發燒與震顫，請於當日就醫。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Follow up routinely if anxiety interferes with sleep, work, or relationships for more than 2 weeks.",
+     "text_zh": "若焦慮連續兩週以上影響睡眠、工作或人際生活，請安排回診評估。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not stop or change prescribed psychiatric medications without guidance from your prescribing clinician.",
+     "text_zh": "未經開藥醫師指導，切勿自行停用或更改身心科處方藥物。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop breathing exercises if you feel lightheaded, and seek immediate help if crisis thoughts arise.",
+     "text_zh": "若呼吸練習時感到頭暈請先暫停；若出現危機念頭請立刻尋求緊急協助。"
+    }
+   ],
+   "teach_back_en": "Who will you call or where will you go if anxiety ever becomes an immediate crisis?",
+   "teach_back_zh": "如果焦慮惡化為緊急危機狀態，您知道要聯繫誰或前往哪裡求助嗎？",
+   "sources": [
+    {
+     "id": "pmid_37338866",
+     "type": "pubmed",
+     "locator": "PMID 37338866 — USPSTF Anxiety Screening Recommendation Statement (JAMA 2023)"
+    },
+    {
+     "id": "pmid_37338872",
+     "type": "pubmed",
+     "locator": "PMID 37338872 — USPSTF Depression and Suicide Risk Screening Statement (JAMA 2023)"
+    },
+    {
+     "id": "pmid_41087640",
+     "type": "pubmed",
+     "locator": "PMID 41087640 — 911 and 988 Use in Mental Health Crises (2026)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "6561b5b6d24eb8e6",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "6561b5b6d24eb8e6",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "6561b5b6d24eb8e6",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "6561b5b6d24eb8e6",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "6561b5b6d24eb8e6",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "6561b5b6d24eb8e6",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.dyspepsia",
+   "title_en": "Indigestion and Reflux Self-Care",
+   "title_zh": "消化不良與胃食道逆流居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Balanced small meal served on a simple plate with a cup of warm water on a dining table",
+   "trigger_refs": [
+    "cond.functional_dyspepsia",
+    "cond.gerd",
+    "sym.reflux"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.dyspepsia.meal_timing",
+     "domain": "diet",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_34807007",
+      "niddk_dyspepsia"
+     ],
+     "requires": [],
+     "instruction_en": "Eat smaller, unhurried meals and finish dinner at least 2 to 3 hours before lying down.",
+     "instruction_zh": "採取少量細嚼慢嚥的進食方式，並於睡前至少二至三小時完成晚餐。"
+    },
+    {
+     "action_id": "edu.dyspepsia.head_elevation",
+     "domain": "sleep",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_34807007"
+     ],
+     "requires": [],
+     "instruction_en": "If nighttime heartburn occurs, elevate the head of the bed by 6 inches or sleep on your left side.",
+     "instruction_zh": "若有夜間火燒心或逆流，可將床頭墊高約十五公分或改採左側臥睡姿。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for vomiting blood, black tarry stools, severe sudden upper abdominal pain, or chest pain radiating to the jaw or arm.",
+     "text_zh": "若出現吐血、解黑便、突發劇烈上腹痛，或胸痛放射至下頷或手臂，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for persistent vomiting preventing fluids or progressive difficulty swallowing.",
+     "text_zh": "若持續嘔吐無法進水或吞嚥困難逐漸加重，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Schedule routine evaluation for unintended weight loss, early fullness, or new indigestion after age 60.",
+     "text_zh": "若出現非預期體重減輕、容易早飽或六十歲後新發消化不良，請安排就醫檢查。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not abruptly stop prescribed acid-suppressing or cardiac medications without consulting your prescribing clinician.",
+     "text_zh": "未諮詢開藥醫師前，切勿自行停用處方制酸劑或心血管藥物。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Contact your clinician if heartburn or upper abdominal discomfort worsens or fails to respond within 2 to 4 weeks.",
+     "text_zh": "若火燒心或上腹不適加劇，或二至四週未見改善，請聯繫醫師。"
+    }
+   ],
+   "teach_back_en": "How many hours before lying down should you aim to finish your evening meal?",
+   "teach_back_zh": "晚餐建議在躺床睡覺前至少幾個小時吃完？",
+   "sources": [
+    {
+     "id": "pmid_34807007",
+     "type": "pubmed",
+     "locator": "PMID 34807007 — Katz et al., ACG Clinical Guideline for GERD (Am J Gastroenterol 2022)"
+    },
+    {
+     "id": "niddk_dyspepsia",
+     "type": "url",
+     "locator": "https://www.niddk.nih.gov/health-information/digestive-diseases/indigestion-dyspepsia"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4db11583e17ed244",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4db11583e17ed244",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4db11583e17ed244",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4db11583e17ed244",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4db11583e17ed244",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4db11583e17ed244",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.constipation",
+   "title_en": "Constipation Relief Self-Care",
+   "title_zh": "慢性便秘居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Glass of water, bowl of oats and berries, and a low footstool placed calmly in a bright home",
+   "trigger_refs": [
+    "cond.chronic_constipation",
+    "sym.constipation"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.constipation.fiber_fluid",
+     "domain": "diet",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_37211380",
+      "pmid_39886333"
+     ],
+     "requires": [],
+     "instruction_en": "Gradually increase soluble dietary fiber (such as oats, psyllium, or fruits) alongside adequate daily water intake unless fluid-restricted.",
+     "instruction_zh": "若無醫囑限水，請配合充足飲水並循序漸進增加水溶性膳食纖維（如燕麥、洋車前子或蔬果）。"
+    },
+    {
+     "action_id": "edu.constipation.toilet_posture",
+     "domain": "practical_daily_tips",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_39886333"
+     ],
+     "requires": [],
+     "instruction_en": "Respond promptly to bowel urges after meals and elevate your feet on a small footstool while avoiding prolonged straining.",
+     "instruction_zh": "餐後有便意時及時如廁，腳下可墊矮凳輔助排便姿勢，避免久坐用力憋氣。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for severe worsening abdominal pain, rigid abdomen, inability to pass gas, or persistent vomiting.",
+     "text_zh": "若出現劇烈且持續加重之腹痛、腹部僵硬、無法排氣或持續嘔吐，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
+     "text_zh": "若出現大量鮮血便伴隨頭暈，或突發完全無法排便合併明顯腹脹，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Arrange routine medical evaluation for new-onset constipation over age 50, unintended weight loss, or iron-deficiency anemia.",
+     "text_zh": "若五十歲以上新發便秘、不明原因體重減輕或伴隨缺鐵性貧血，請安排就醫檢查。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not rapidly add bulk fiber supplements without adequate fluids or if bowel obstruction is suspected.",
+     "text_zh": "疑似腸阻塞或飲水不足時，切勿突然大量補充膨脹性纖維補充劑。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop fiber escalation and contact your clinician if severe cramping, bloating, or rectal bleeding develops.",
+     "text_zh": "若出現劇烈腹絞痛、嚴重腹脹或血便，請停止加量並聯繫醫師。"
+    }
+   ],
+   "teach_back_en": "Why is it important to pair extra dietary fiber with adequate water intake?",
+   "teach_back_zh": "為什麼增加膳食纖維時需要同時配合充足的飲水？",
+   "sources": [
+    {
+     "id": "pmid_37211380",
+     "type": "pubmed",
+     "locator": "PMID 37211380 — Chang et al., AGA-ACG Chronic Idiopathic Constipation CPG (Gastroenterology 2023)"
+    },
+    {
+     "id": "pmid_39886333",
+     "type": "pubmed",
+     "locator": "PMID 39886333 — Highlights From Joint AGA/ACG Constipation Guideline (2024)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "7d62d15fbdc9d9d5",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "7d62d15fbdc9d9d5",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "7d62d15fbdc9d9d5",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "7d62d15fbdc9d9d5",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "7d62d15fbdc9d9d5",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "7d62d15fbdc9d9d5",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.dysmenorrhea",
+   "title_en": "Menstrual Cramp Self-Care",
+   "title_zh": "經痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person resting comfortably on a sofa with a cloth-wrapped warm pack and a mug of warm herbal tea",
+   "trigger_refs": [
+    "cond.primary_dysmenorrhea",
+    "cond.secondary_dysmenorrhea",
+    "sym.dysmenorrhea"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.dysmenorrhea.lower_abdomen_heat",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_30654775"
+     ],
+     "requires": [
+      "functional.thermalSensation"
+     ],
+     "target_site": "lower_abdomen",
+     "instruction_en": "Apply a cloth-wrapped warm heating pad to the lower abdomen for 15 to 20 minutes to ease menstrual cramping if skin sensation is intact.",
+     "instruction_zh": "確認皮膚溫覺正常後，以毛巾包裹溫熱敷袋敷於下腹部十五至二十分鐘以舒緩經痛。"
+    },
+    {
+     "action_id": "edu.dysmenorrhea.gentle_exercise",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_31538328"
+     ],
+     "requires": [],
+     "instruction_en": "Engage in regular low-intensity aerobic movement or gentle stretching 3 times per week across your cycle.",
+     "instruction_zh": "於整個經期週期中維持每週三次低強度有氧活動或溫和伸展運動。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for severe sudden one-sided pelvic pain, dizziness or fainting, possible pregnancy with bleeding, or high fever with foul-smelling discharge.",
+     "text_zh": "若出現突發劇烈單側下腹痛、頭暈昏厥、可能懷孕伴隨出血，或高燒合併異味分泌物，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for severe cramps not relieved by usual measures or fever with pelvic tenderness.",
+     "text_zh": "若劇烈經痛對常規照護完全無效，或合併發燒與骨盆壓痛，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Schedule routine gynecologic evaluation if menstrual pain progressively worsens over months or causes missed work or school.",
+     "text_zh": "若經痛逐月加重或影響上班上學，請安排婦科常規評估。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not apply direct heat over bare skin or if thermal sensation is impaired, and do not delay evaluation if pregnancy is possible.",
+     "text_zh": "切勿將熱敷直接貼於裸露皮膚或溫覺受損處；若有可能懷孕切勿延誤就醫。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop self-care and seek urgent evaluation if pain shifts suddenly to one side or bleeding becomes heavy.",
+     "text_zh": "若疼痛突然轉為單側劇痛或出血量暴增，請立即停止居家照護並就醫。"
+    }
+   ],
+   "teach_back_en": "Which pelvic pain warning signs mean you should seek emergency care instead of using home heat?",
+   "teach_back_zh": "出現哪些骨盆疼痛警訊時應該立刻急診，而不要繼續在家熱敷？",
+   "sources": [
+    {
+     "id": "pmid_31538328",
+     "type": "pubmed",
+     "locator": "PMID 31538328 — Armour et al., Exercise for Dysmenorrhoea (Cochrane 2019)"
+    },
+    {
+     "id": "pmid_30654775",
+     "type": "pubmed",
+     "locator": "PMID 30654775 — Armour et al., Self-Care in Primary Dysmenorrhea (2019)"
+    },
+    {
+     "id": "pmid_29470343",
+     "type": "pubmed",
+     "locator": "PMID 29470343 — ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy (2018)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4264d5f21f6cefa0",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4264d5f21f6cefa0",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4264d5f21f6cefa0",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4264d5f21f6cefa0",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4264d5f21f6cefa0",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "4264d5f21f6cefa0",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.heavy_menstrual_bleeding",
+   "title_en": "Heavy Menstrual Bleeding Safety Care",
+   "title_zh": "月經過多安全照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "never",
+   "trigger_refs": [
+    "cond.menorrhagia",
+    "cond.abnormal_uterine_bleeding",
+    "sym.heavy_menstrual_bleeding"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.heavy_menstrual_bleeding.bleeding_log",
+     "domain": "practical_daily_tips",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "acog_aub",
+      "medlineplus_vb"
+     ],
+     "requires": [
+      "safety.active_heavy_bleeding"
+     ],
+     "instruction_en": "Track pad or tampon saturation frequency, clot size, and total bleeding days to share with your gynecologist or primary clinician.",
+     "instruction_zh": "記錄衛生棉或棉條更換頻率、血塊大小與出血總天數，回診時提供婦科或主治醫師評估。"
+    },
+    {
+     "action_id": "edu.heavy_menstrual_bleeding.hydration_rest",
+     "domain": "home_self_care",
+     "evidence_layer": "general_wellness",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "medlineplus_vb"
+     ],
+     "requires": [
+      "safety.active_heavy_bleeding"
+     ],
+     "instruction_en": "Prioritize gentle rest and steady oral hydration during heavy flow days while awaiting medical evaluation.",
+     "instruction_zh": "在等待醫療評估期間，於經量較多日適度休息並穩定補充水分。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately if soaking through 1 or more pads or tampons every hour for 2 consecutive hours, feeling faint or short of breath, or having heavy bleeding with possible pregnancy.",
+     "text_zh": "若連續兩小時每小時濕透一片以上衛生棉或棉條、出現頭暈昏厥或呼吸急促，或可能懷孕伴隨大量出血，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for passing large clots with marked fatigue, pallor, or rapid heartbeat.",
+     "text_zh": "若排出大塊血塊並伴隨明顯疲倦、臉色蒼白或心悸，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Schedule prompt gynecologic evaluation for periods lasting longer than 7 days, bleeding between periods, or any postmenopausal bleeding.",
+     "text_zh": "若經期超過七天、非經期出血或停經後出現任何陰道出血，請盡快安排婦科檢查。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review.",
+     "text_zh": "月經大量出血期間，未經醫師評估切勿自行服用阿司匹林、抗凝血保健品或未經核對之中藥。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Go to emergency care immediately if dizziness on standing, chest pain, or rapid soaking develops.",
+     "text_zh": "若起身頭暈、胸痛或出血速度加快，請立即前往急診。"
+    }
+   ],
+   "teach_back_en": "What hourly pad-soaking threshold means you should go straight to emergency care?",
+   "teach_back_zh": "每小時濕透衛生棉達到什麼標準時應該立刻前往急診？",
+   "sources": [
+    {
+     "id": "acog_aub",
+     "type": "url",
+     "locator": "https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding"
+    },
+    {
+     "id": "medlineplus_vb",
+     "type": "url",
+     "locator": "https://medlineplus.gov/vaginalbleeding.html"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "799c331e1e1dcb63",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "799c331e1e1dcb63",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "799c331e1e1dcb63",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "799c331e1e1dcb63",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "799c331e1e1dcb63",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "799c331e1e1dcb63",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.menopause",
+   "title_en": "Menopause Vasomotor Self-Care",
+   "title_zh": "更年期潮熱與日常照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Well-ventilated room with breathable cotton clothing, a glass of cool water, and a small bedside fan",
+   "trigger_refs": [
+    "cond.menopause_syndrome",
+    "sym.hot_flash"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.menopause.cooling_environment",
+     "domain": "home_self_care",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_37252752"
+     ],
+     "requires": [],
+     "instruction_en": "Dress in breathable light layers, keep the bedroom cool, and use a small fan to manage hot flashes comfortably.",
+     "instruction_zh": "穿著透氣輕薄的分層衣物、保持臥室涼爽並適度使用電扇，以舒緩潮熱與夜間盜汗。"
+    },
+    {
+     "action_id": "edu.menopause.trigger_awareness",
+     "domain": "diet",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pmid_37252752"
+     ],
+     "requires": [
+      "safety.hormone_sensitive_malignancy"
+     ],
+     "instruction_en": "Notice and moderate personal hot-flash triggers such as alcohol, spicy foods, or very hot beverages, and review any over-the-counter botanical products with your clinician.",
+     "instruction_zh": "觀察並節制個人潮熱誘因（如酒精、辛辣食物或過燙飲品），任何市售植物性保健品請先與醫師核對。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for chest pain, shortness of breath, sudden severe headache, or heavy vaginal bleeding with dizziness.",
+     "text_zh": "若出現胸痛、呼吸困難、突發劇烈頭痛，或大量陰道出血伴隨頭暈，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day evaluation for persistent palpitations with lightheadedness or sudden severe mood crisis.",
+     "text_zh": "若持續心悸伴隨頭昏或出現突發嚴重情緒危機，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Schedule prompt gynecologic evaluation for any bleeding after 12 months without a menstrual period.",
+     "text_zh": "若停經滿十二個月後出現任何陰道出血，請盡快安排婦科檢查。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not start phytoestrogen or over-the-counter hormone supplements if you have a history of hormone-sensitive malignancy without oncology clearance.",
+     "text_zh": "若有荷爾蒙敏感性惡性腫瘤病史，未經腫瘤科醫師核准切勿自行服用植物性雌激素或荷爾蒙保健品。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Contact your clinician if hot flashes severely disrupt sleep or any postmenopausal spotting occurs.",
+     "text_zh": "若潮熱嚴重干擾睡眠或出現停經後點狀出血，請盡快聯繫醫師。"
+    }
+   ],
+   "teach_back_en": "Why should any bleeding after menopause be evaluated promptly by a clinician?",
+   "teach_back_zh": "為什麼停經後出現任何陰道出血都需要盡快就醫檢查？",
+   "sources": [
+    {
+     "id": "pmid_37252752",
+     "type": "pubmed",
+     "locator": "PMID 37252752 — The 2023 Nonhormone Therapy Position Statement of The North American Menopause Society (Menopause 2023)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "f290e93b321af81c",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "f290e93b321af81c",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "f290e93b321af81c",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "f290e93b321af81c",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "f290e93b321af81c",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "f290e93b321af81c",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.fatigue",
+   "title_en": "Fatigue Energy-Pacing Self-Care",
+   "title_zh": "疲勞與體力節奏管理照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Calm daily planner beside a glass of water and a comfortable chair representing paced rest breaks",
+   "trigger_refs": [
+    "cond.chronic_fatigue",
+    "sym.fatigue"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.fatigue.activity_pacing",
+     "domain": "practical_daily_tips",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "medlineplus_cfs"
+     ],
+     "requires": [
+      "safety.post_exertional_malaise"
+     ],
+     "instruction_en": "Break daily tasks into smaller blocks with planned rest pauses before exhaustion sets in, avoiding boom-and-bust overexertion.",
+     "instruction_zh": "將日常工作拆分成小段落，在感到精疲力竭前先安排計畫性休息，避免過度透支後崩潰。"
+    },
+    {
+     "action_id": "edu.fatigue.sleep_hydration",
+     "domain": "sleep",
+     "evidence_layer": "general_wellness",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "medlineplus_cfs"
+     ],
+     "requires": [],
+     "instruction_en": "Maintain consistent sleep and meal schedules and drink water steadily through the day.",
+     "instruction_zh": "維持規律的睡眠與進餐時間，並於日間穩定補充水分。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for fatigue with chest pain, shortness of breath at rest, fainting, confusion, or severe weakness on one side of the body.",
+     "text_zh": "若疲勞伴隨胸痛、靜止時呼吸困難、昏厥、意識混亂或單側肢體嚴重無力，請立即前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day evaluation for persistent high fever, rapid heart rate at rest, or severe dizziness when standing.",
+     "text_zh": "若合併持續高燒、靜止心跳過快或起身嚴重頭暈，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Schedule routine medical workup for unexplained fatigue lasting more than 2 to 4 weeks, unintended weight loss, or persistent night sweats.",
+     "text_zh": "若不明原因疲勞持續超過二至四週、伴隨體重減輕或持續盜汗，請安排醫療檢查。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not push through graded strenuous exercise if you experience post-exertional symptom crashes.",
+     "text_zh": "若存在運動後症狀惡化（勞累後不適），切勿勉強進行漸進式劇烈運動。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Scale back activity immediately if symptoms worsen 24 to 48 hours after exertion.",
+     "text_zh": "若活動後二十四至四十八小時內症狀明顯惡化，請立即下調活動量並告知醫師。"
+    }
+   ],
+   "teach_back_en": "How will you pace your daily tasks so you rest before reaching exhaustion?",
+   "teach_back_zh": "您會如何分配日常活動節奏，讓自己在過度疲憊前先休息？",
+   "sources": [
+    {
+     "id": "medlineplus_cfs",
+     "type": "url",
+     "locator": "https://medlineplus.gov/chronicfatiguesyndrome.html"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "26515818679ddd7b",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "26515818679ddd7b",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "26515818679ddd7b",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "26515818679ddd7b",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "26515818679ddd7b",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "26515818679ddd7b",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.post_exercise_soreness",
+   "title_en": "Post-Exercise Muscle Soreness Recovery",
+   "title_zh": "運動後肌肉痠痛恢復照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person drinking water and performing light recovery stretching on a mat after moderate exercise",
+   "trigger_refs": [
+    "sym.myalgia"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.post_exercise_soreness.active_recovery",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "medlineplus_myalgia",
+      "pmid_30537791"
+     ],
+     "requires": [],
+     "instruction_en": "Use light active recovery such as easy walking and gentle mobility work while gradually progressing training volume.",
+     "instruction_zh": "進行輕鬆散步與溫和關節活動等低強度主動恢復，並循序漸進調整訓練量。"
+    },
+    {
+     "action_id": "edu.post_exercise_soreness.hydration",
+     "domain": "home_self_care",
+     "evidence_layer": "clinical_safety",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "cdc_rhabdo_signs",
+      "medlineplus_myalgia"
+     ],
+     "requires": [],
+     "instruction_en": "Rehydrate steadily after exercise and monitor urine color; normal recovery soreness peaks within 24 to 72 hours and steadily improves.",
+     "instruction_zh": "運動後穩定補充水分並留意尿液顏色；正常延遲性肌肉痠痛通常於二十四至七十二小時達高峰後逐步緩解。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Seek emergency care immediately for dark tea-colored or cola-colored urine, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise.",
+     "text_zh": "若劇烈運動後出現深茶色或可樂色尿液、肌肉嚴重腫脹發硬、肢體無法活動或尿量銳減，請立即前往急診排除橫紋肌溶解症。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day evaluation for severe muscle pain with fever, rash, or rapidly worsening weakness.",
+     "text_zh": "若劇烈肌肉疼痛伴隨發燒、皮疹或快速加重的無力，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Follow up routinely if muscle pain persists beyond 7 days or recurs with minimal exertion.",
+     "text_zh": "若肌肉痠痛持續超過七天或極輕微活動即反覆發作，請安排回診評估。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not resume intense eccentric or high-heat workouts while severe muscle swelling or dark urine is present.",
+     "text_zh": "若出現明顯肌肉腫脹或深色尿液，切勿繼續劇烈或高溫運動。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop training immediately and seek urgent medical care if urine darkens or muscle swelling escalates.",
+     "text_zh": "若尿色變深或肌肉腫痛加劇，請立即停止訓練並緊急就醫。"
+    }
+   ],
+   "teach_back_en": "What urine color or swelling signs after hard exercise mean you must seek emergency medical care?",
+   "teach_back_zh": "劇烈運動後出現哪些尿液顏色或腫脹表現時必須立即前往急診？",
+   "sources": [
+    {
+     "id": "cdc_rhabdo_signs",
+     "type": "url",
+     "locator": "https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html"
+    },
+    {
+     "id": "medlineplus_myalgia",
+     "type": "url",
+     "locator": "https://medlineplus.gov/ency/article/003178.htm"
+    },
+    {
+     "id": "pmid_30537791",
+     "type": "pubmed",
+     "locator": "PMID 30537791 — Post-Exercise Recovery Evidence (Verified in R4 Cards)"
+    }
+   ],
+   "translations": {
+    "zh-Hans": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "bc65abc613958046",
+     "strings": {}
+    },
+    "ko": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "bc65abc613958046",
+     "strings": {}
+    },
+    "ru": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "bc65abc613958046",
+     "strings": {}
+    },
+    "ja": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "bc65abc613958046",
+     "strings": {}
+    },
+    "es": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "bc65abc613958046",
+     "strings": {}
+    },
+    "vi": {
+     "status": "ai_draft_requires_qualified_clinical_language_review",
+     "source_hash": "bc65abc613958046",
+     "strings": {}
+    }
+   }
+  },
+  {
+   "id": "edu.post_acupuncture_home_care",
+   "title_en": "Post-Acupuncture Home Care and Safety",
+   "title_zh": "針灸後居家照護與安全須知",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Calm person resting comfortably at home with a glass of warm water and a light blanket, peaceful natural lighting",
+   "food_objects_en": [
+    "warm water",
+    "steamed vegetables",
+    "oatmeal bowl"
+   ],
+   "trigger_refs": [
+    "sym.fatigue",
+    "sym.dizziness",
+    "sym.neck_pain",
+    "sym.shoulder_pain",
+    "sym.low_back_pain"
+   ],
+   "patient_summary_en": "After acupuncture, mild local aching, light bruising, or temporary tiredness can occur for one to two days as your body settles. Simple hydration, gentle rest, and keeping treated skin clean support safe recovery while helping you spot rare symptoms that need prompt medical attention.",
+   "patient_summary_zh": "針灸治療後一至兩天內，局部輕微痠脹、小範圍瘀青或短暫疲倦感均屬常見身體調節反應。適當補充溫水、溫和休息並保持針孔皮膚清潔，有助安全恢復，並可及早留意罕見但需就醫之警訊。",
+   "actions": [
+    {
+     "action_id": "edu.post_acupuncture_home_care.site_hygiene_rest",
+     "domain": "home_self_care",
+     "evidence_layer": "clinical_safety",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "ccaom_cnt_7e",
+      "nccih_acup_safety"
+     ],
+     "requires": [
+      "safety.anticoagulant",
+      "safety.antiplatelet",
+      "safety.bleeding_tendency",
+      "safety.immunosuppressed"
+     ],
+     "instruction_en": "Keep needle and moxibustion sites clean and dry for the rest of the day, drink water, eat a light warm meal if hungry, and rest gently rather than rushing into heavy exertion; note that mild soreness or a small bruise usually fades within a few days.",
+     "instruction_zh": "治療當日保持針孔與艾灸部位清潔乾燥，適量飲用溫水並攝取溫和輕食，以溫和休息取代劇烈勞累；局部輕微痠脹或小片瘀青通常於數日內逐漸消退。"
+    },
+    {
+     "action_id": "edu.post_acupuncture_home_care.gentle_movement",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "general_wellness",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "nccih_acup_safety"
+     ],
+     "requires": [
+      "functional.fallRisk"
+     ],
+     "instruction_en": "Choose light walking or gentle, pain-free stretching for the first 24 hours and pause intense high-impact training, heavy lifting, or sauna/hot-tub sessions until the next day if you feel tired or sore.",
+     "instruction_zh": "治療後二十四小時內以輕鬆散步或溫和無痛伸展為主，若感疲倦或局部痠脹，請待隔日再恢復高強度運動、負重訓練、三溫暖或熱水池浸泡。"
+    },
+    {
+     "action_id": "edu.post_acupuncture_home_care.thermal_site_check",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "clinical_safety",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "ccaom_cnt_7e",
+      "pmid_43118194"
+     ],
+     "requires": [
+      "functional.thermalSensation",
+      "safety.diabetes"
+     ],
+     "target_site": "treated_acupuncture_or_moxibustion_site",
+     "instruction_en": "If your clinician advised gentle warmth for residual muscle tightness, use only a cloth-wrapped warm pack on intact skin with normal temperature sensation, and never place heat on fresh bruises, cupping blisters, or moxibustion-reddened skin.",
+     "instruction_zh": "若醫師建議以溫敷舒緩局部肌肉緊繃，請確認皮膚完整且溫覺正常後以毛巾包覆溫熱敷袋短時使用，切勿在新鮮瘀青、拔罐水泡或艾灸發紅處施熱。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Call 911 or go to the nearest emergency department immediately if you develop chest pain, chest tightness, shortness of breath, painful breathing, fainting, or sudden severe dizziness—even hours after treatment on the chest, upper back, or shoulders.",
+     "text_zh": "若治療後（即使已隔數小時，特別是胸背或肩部施針後）出現胸痛、胸悶、呼吸困難、深呼吸刺痛、昏厥或突發劇烈頭暈，請立即撥打 911 或前往急診。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Seek same-day medical evaluation for spreading redness, warmth, swelling, pus, or fever at a needle or moxibustion site, a burn blister, or new persistent numbness or limb weakness.",
+     "text_zh": "若針孔或艾灸處出現擴散性紅腫熱痛、化膿、發燒、燙傷水泡，或新發持續麻木與肢體無力，請於當日就醫評估。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Contact the clinic for routine guidance if mild post-treatment soreness or bruising does not start improving after 3 to 5 days.",
+     "text_zh": "若治療後輕微局部痠痛或瘀青於三至五天後仍未見改善，請聯繫診所安排追蹤。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Avoid scratching, vigorously massaging, or soaking fresh needle sites in hot tubs, public pools, or open water on the day of treatment.",
+     "text_zh": "治療當日避免搔抓、強力揉按針孔，或將新鮮針孔浸泡於熱水按摩池、公共泳池或自然水域。"
+    },
+    {
+     "text_en": "Avoid alcohol, sedating substances, or driving immediately if you feel lightheaded or unusually drowsy after your session.",
+     "text_zh": "治療後若感頭昏或明顯嗜睡，請避免飲酒、併用鎮靜物質或立即駕車，待完全清醒穩定再行離開。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop any home stretching or warmth immediately and contact the clinic or medical care if pain sharply worsens, bruising rapidly expands, or skin turns red, hot, or blistered.",
+     "text_zh": "若居家伸展或溫敷期間疼痛急劇加重、瘀青迅速擴大，或皮膚出現紅腫發熱或起水泡，請立即停止並聯繫診所或就醫。"
+    }
+   ],
+   "clinician_confirmation_items_en": [
+    "Confirm whether chest, upper back, supraclavicular, or flank points were needled today and deliver explicit delayed-pneumothorax red-flag counseling.",
+    "Review active anticoagulant, antiplatelet, immunosuppressant, or diabetes status before clearing local bruising observation or home thermal therapy.",
+    "Verify whether cupping marks or moxibustion warmth were applied today and confirm intact local thermal sensation."
+   ],
+   "clinician_confirmation_items_zh": [
+    "確認今日是否施針於胸壁、上背、鎖骨上或脅肋區域，並明確交代延遲性氣胸就醫警訊。",
+    "確認病人目前是否使用抗凝血／抗血小板藥物、免疫抑制劑或具糖尿病史，以決定瘀青觀察與居家溫敷安全邊界。",
+    "確認今日是否合併拔罐或艾灸，並確認局部皮膚溫覺完整。"
+   ],
+   "teach_back_en": "In your own words, which warning symptoms after acupuncture would tell you to seek emergency care right away rather than waiting?",
+   "teach_back_zh": "請問您可以用自己的話說明，針灸後若出現哪些警訊應該立刻急診就醫、而不是在家觀察嗎？",
+   "sources": [
+    {
+     "id": "ccaom_cnt_7e",
+     "type": "textbook",
+     "locator": "CCAOM Clean Needle Technique Manual (7th ed.) — Post-Treatment Care, Infection Control, and Adverse Event Prevention"
+    },
+    {
+     "id": "nccih_acup_safety",
+     "type": "url",
+     "locator": "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety — NCCIH Acupuncture Safety Overview"
+    },
+    {
+     "id": "pmid_42714775",
+     "type": "pubmed",
+     "locator": "PMID 42714775 (2026) — Acupuncture-related pneumothorax: 14-case series and literature review"
+    },
+    {
+     "id": "pmid_38481267",
+     "type": "pubmed",
+     "locator": "PMID 38481267 (2024) — Systematic review of acupuncture-related traumatic adverse events"
+    },
+    {
+     "id": "pmid_43118194",
+     "type": "pubmed",
+     "locator": "PMID 43118194 (2026) — Moxibustion-induced burns risk prevention framework"
+    }
+   ],
+   "translations": {}
+  },
+  {
+   "id": "edu.layout_test",
+   "title_en": "Layout test page",
+   "title_zh": "排版測試頁",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "external_image": "never",
+   "trigger_refs": [
+    "sym.fatigue"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.layout_test.one",
+     "domain": "home_self_care",
+     "evidence_layer": "general_wellness",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "layout"
+     ],
+     "requires": [],
+     "instruction_en": "This is the first test sentence.",
+     "instruction_zh": "這是第一句測試文字。"
+    },
+    {
+     "action_id": "edu.layout_test.two",
+     "domain": "diet",
+     "evidence_layer": "general_wellness",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "layout"
+     ],
+     "requires": [],
+     "instruction_en": "This is the second test sentence. It is longer so that the line has to wrap on a phone.",
+     "instruction_zh": "這是第二句測試文字,寫得比較長,讓它在手機上必須換行。"
+    },
+    {
+     "action_id": "edu.layout_test.three",
+     "domain": "sleep",
+     "evidence_layer": "general_wellness",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "layout"
+     ],
+     "requires": [],
+     "instruction_en": "This is the third test sentence.",
+     "instruction_zh": "這是第三句測試文字。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Test sentence for the urgent box.",
+     "text_zh": "緊急區塊的測試文字。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Test sentence for the do-not box.",
+     "text_zh": "「請不要」區塊的測試文字。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Test sentence for the stop box.",
+     "text_zh": "「停下來」區塊的測試文字。"
+    }
+   ],
+   "teach_back_en": "Test question?",
+   "teach_back_zh": "測試問題?",
+   "sources": [
+    {
+     "id": "layout",
+     "type": "official",
+     "locator": "none: layout test only"
+    }
+   ],
+   "translations": {
+    "ko": {
+     "status": "clinically_reviewed",
+     "reviewed_by": "layout test only",
+     "reviewed_at": "2026-12-24",
+     "source_hash": "6418c6b0d1e632e0",
+     "strings": {
+      "title": "레이아웃 테스트 페이지",
+      "teach_back": "테스트 질문?",
+      "action:edu.layout_test.one": "첫 번째 테스트 문장입니다.",
+      "action:edu.layout_test.two": "두 번째 테스트 문장입니다. 휴대폰에서 줄이 바뀌도록 더 길게 썼습니다.",
+      "action:edu.layout_test.three": "세 번째 테스트 문장입니다.",
+      "defined_red_flags:0": "긴급 상자의 테스트 문장입니다.",
+      "contraindications:0": "금지 상자의 테스트 문장입니다.",
+      "stop_conditions:0": "중지 상자의 테스트 문장입니다."
+     }
+    },
+    "ja": {
+     "status": "clinically_reviewed",
+     "reviewed_by": "layout test only",
+     "reviewed_at": "2026-12-24",
+     "source_hash": "6418c6b0d1e632e0",
+     "strings": {
+      "title": "レイアウトのテストページ",
+      "teach_back": "テストの質問?",
+      "action:edu.layout_test.one": "これは一つ目のテスト文です。",
+      "action:edu.layout_test.two": "これは二つ目のテスト文です。スマートフォンで改行されるように長めに書いています。",
+      "action:edu.layout_test.three": "これは三つ目のテスト文です。",
+      "defined_red_flags:0": "緊急欄のテスト文です。",
+      "contraindications:0": "禁止欄のテスト文です。",
+      "stop_conditions:0": "中止欄のテスト文です。"
+     }
+    },
+    "ru": {
+     "status": "clinically_reviewed",
+     "reviewed_by": "layout test only",
+     "reviewed_at": "2026-12-24",
+     "source_hash": "6418c6b0d1e632e0",
+     "strings": {
+      "title": "Страница проверки макета",
+      "teach_back": "Проверочный вопрос?",
+      "action:edu.layout_test.one": "Это первое проверочное предложение.",
+      "action:edu.layout_test.two": "Это второе проверочное предложение. Оно длиннее, чтобы строка переносилась на телефоне.",
+      "action:edu.layout_test.three": "Это третье проверочное предложение.",
+      "defined_red_flags:0": "Проверочное предложение для срочного блока.",
+      "contraindications:0": "Проверочное предложение для блока запретов.",
+      "stop_conditions:0": "Проверочное предложение для блока остановки."
+     }
+    }
+   }
+  }
+ ]
+}
