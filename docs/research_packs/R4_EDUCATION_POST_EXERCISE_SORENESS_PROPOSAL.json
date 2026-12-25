@@ -32,8 +32,8 @@
           "requires": [
             "functional.fallRisk"
           ],
-          "instruction_en": "If you have only mild post-exercise soreness, no injury, and none of the warning signs on this sheet, gentle activity such as easy walking is fine if you can move safely without making the pain worse. Avoid strenuous training of the sore muscles and gradually increase activity as symptoms improve.",
-          "instruction_zh": "如果只是運動後的輕微痠痛，沒有受傷，也沒有這張單子上的警訊，可以在安全且不加重疼痛的情況下做輕鬆活動，例如慢慢散步。暫時避免讓痠痛的肌肉承受高強度訓練，等症狀改善後再慢慢增加運動量。"
+          "instruction_en": "Mild soreness, no injury or warning signs? Walk gently if safe and pain does not increase. Avoid hard training of sore muscles. Build up slowly as pain eases.",
+          "instruction_zh": "只有輕微痠痛、沒有受傷或警訊時，可以在安全且不加重疼痛的情況下散步。避免高強度訓練痠痛的肌肉。等疼痛改善，再慢慢增加活動量。"
         },
         {
           "action_id": "edu.post_exercise_soreness.hydration",
@@ -46,8 +46,8 @@
             "medlineplus_myalgia"
           ],
           "requires": [],
-          "instruction_en": "Stay adequately hydrated before, during, and after exercise without forcing yourself to drink excessive amounts. If your doctor has prescribed a fluid restriction, follow it. If emergency warning signs appear, do not delay medical care by trying to treat them with water alone.",
-          "instruction_zh": "運動前、運動中及運動後適量補充水分，不要強迫自己大量飲水。如果醫師要求限制水分，請遵守醫囑。若出現急症警訊，不要試圖只靠喝水改善症狀而延誤就醫。"
+          "instruction_en": "Drink enough water before, during and after exercise. Do not overdrink. Follow your doctor's fluid limit. Do not delay urgent care to drink water.",
+          "instruction_zh": "運動前、中、後適量喝水，不要過量。遵守醫師的限水指示。不要為了喝水而延誤緊急就醫。"
         },
         {
           "action_id": "edu.post_exercise_soreness.what_to_expect",
@@ -59,8 +59,8 @@
             "cdc_rhabdo_signs"
           ],
           "requires": [],
-          "instruction_en": "Typical delayed-onset muscle soreness (DOMS) often peaks around 48 to 72 hours after exercise and then gradually improves. However, rhabdomyolysis symptoms can also appear hours to days after exercise, so timing alone cannot distinguish the two. If warning signs appear at any time, follow the medical care instructions on this sheet immediately instead of waiting for the soreness to resolve.",
-          "instruction_zh": "一般延遲性肌肉痠痛（DOMS）常在運動後約 48 至 72 小時最明顯，之後逐漸改善。但橫紋肌溶解症也可能在運動後數小時至數天才出現症狀，因此不能只靠發作時間分辨。任何時候出現警訊，都應立即依照本單的指示就醫，不要等待痠痛自行消失。"
+          "instruction_en": "Delayed muscle soreness often peaks 48–72 hours after exercise, then eases. Rhabdomyolysis (serious muscle breakdown) can also start hours or days later. Timing cannot tell them apart. Act on warning signs now.",
+          "instruction_zh": "一般延遲性肌肉痠痛常在運動後48至72小時最明顯，之後改善。橫紋肌溶解症也可能在數小時或數天後發作。不能只靠時間分辨。出現警訊時，立即依照指示就醫。"
         }
       ],
       "defined_red_flags": [
@@ -71,52 +71,52 @@
         },
         {
           "tier": "emergency",
-          "text_en": "Call 911 or your local emergency number immediately if muscle pain occurs with any of the following: inability to move a body part; difficulty breathing or swallowing; chest pain, unusual palpitations or an irregular heartbeat (not the normal increase in heart rate during exercise); confusion, fainting or seizures; vomiting; sudden weight gain or unusual fluid-related swelling; a very stiff neck or high fever.",
-          "text_zh": "肌肉痛若合併以下任何一項，立即撥打 911 或當地急救電話：身體部位無法活動；呼吸或吞嚥困難；胸痛、異常心悸或心跳不規則（不是運動時正常的心跳加快）；意識混亂、昏倒或抽搐；嘔吐；體重突然增加或異常的身體浮腫；頸部非常僵硬或高燒。"
+          "text_en": "Call 911 now for muscle pain plus ANY: Cannot move a body part. Trouble breathing or swallowing. Chest pain. Unusual pounding, racing or irregular heartbeat—not a normal exercise heartbeat. Confusion, fainting, seizures or vomiting. Sudden weight gain or unusual swelling from fluid buildup. Very stiff neck or high fever.",
+          "text_zh": "肌肉痛合併以下任何一項，立即打911：身體部位無法活動；呼吸或吞嚥困難；胸痛；異常心悸、心跳過快或不規則（不是運動時正常的心跳加快）；意識混亂、昏倒、抽搐或嘔吐；體重突然增加或異常的身體浮腫；頸部非常僵硬或高燒。"
         },
         {
           "tier": "emergency",
-          "text_en": "Stop exercising and go to the emergency department immediately if you have any of the following: muscle pain far more severe than expected for the activity; dark tea- or cola-colored urine; or unusual fatigue that prevents you from completing activities you could normally do. Tell the emergency care team that you are concerned about rhabdomyolysis and ask about CK (creatine kinase) blood testing and repeat testing. Normal urine color or one early normal CK result does not rule out rhabdomyolysis. If you also have any signs that require calling 911, or cannot get to the emergency department safely, call emergency services immediately.",
-          "text_zh": "如果出現以下任何一項，立即停止運動並前往急診：肌肉痛遠比這次運動預期的程度嚴重；尿液呈深茶色或可樂色；異常疲倦，以致無法完成平常能做到的活動。請告知急診醫療人員你擔心橫紋肌溶解症，並詢問是否需要抽血檢查 CK（肌酸激酶）及重複檢測。尿色正常或早期一次 CK 正常，都不能排除橫紋肌溶解症。如果同時有需要撥打 911 的警訊，或無法安全抵達急診，請立即撥打急救電話。"
+          "text_en": "Stop exercise. Emergency room (ER) now for ANY: Pain far worse than expected for your workout. Dark tea- or cola-colored urine. Unusual tiredness that stops normal tasks. Ask ER staff about possible rhabdomyolysis and CK (creatine kinase) blood tests, including repeats. Normal urine color or one early normal CK cannot rule it out. Call 911 for 911 signs or unsafe travel.",
+          "text_zh": "出現以下任何一項，停止運動並立即去急診：疼痛遠超過運動預期的程度；深茶色或可樂色尿液；異常疲倦以致無法完成平常活動。請詢問急診醫師是否可能是橫紋肌溶解症，以及是否需要抽血檢查CK（肌酸激酶）及重複檢測。正常尿色或早期一次正常CK都不能排除。符合911警訊或無法安全抵達急診時，立即打911。"
         },
         {
           "tier": "emergency",
-          "text_en": "Go to the emergency department immediately for any of the following: severe muscle pain that starts suddenly, has no clear cause, or keeps worsening; severe or rapidly increasing muscle swelling or tightness; severe muscle pain that becomes much worse when the muscle is stretched; an arm or leg that suddenly becomes pale, cold, or numb; or a rapidly spreading area of skin redness, warmth, or swelling. Do not deliberately stretch a muscle to test the pain. If you cannot get to the emergency department safely, call 911 or your local emergency number.",
-          "text_zh": "出現以下任何一項，也要立即前往急診：突然發作、原因不明或持續加重的劇烈肌肉疼痛；嚴重或迅速增加的肌肉腫脹、緊繃；肌肉原本已經很痛，牽拉時疼痛明顯加劇；手臂或腿部突然蒼白、冰冷或麻木；皮膚發紅、發熱或腫脹的範圍快速擴散。不要刻意拉伸肌肉測試疼痛。如果無法安全抵達急診，請撥打 911 或當地急救電話。"
+          "text_en": "ER now for ANY: Sudden, unexplained or worsening severe muscle pain. Severe or fast-worsening muscle swelling or tightness. Severe pain much worse with stretching. Suddenly pale, cold or numb arm or leg. Fast-spreading skin redness, warmth or swelling. Do not stretch to test pain. Call 911 if travel is unsafe.",
+          "text_zh": "出現以下任何一項，立即去急診：突然、原因不明或加重的劇烈肌肉痛；嚴重或迅速加重的肌肉腫脹或緊繃；牽拉時明顯加劇的劇痛；手臂或腿部突然蒼白、冰冷或麻木；皮膚快速擴散的紅、熱或腫脹。不要刻意拉伸測試疼痛。無法安全抵達急診時，打911。"
         },
         {
           "tier": "same_day",
-          "text_en": "If none of the emergency warning signs above are present, seek medical assessment the same day for redness, warmth, or swelling around the sore area; new unexplained swelling of one arm or leg; fever, a tick bite, or a rash; new pain in an area with poor circulation; or muscle pain after starting a medicine or changing its dose. If you take a statin (a cholesterol-lowering medicine) and develop new unexplained muscle pain or tenderness, contact your prescriber immediately, even if your dose has not changed, and obtain instructions before your next dose. If you cannot reach the prescriber, seek same-day urgent medical assessment. If emergency signs of serious muscle injury develop, stop taking the statin and seek emergency care immediately rather than waiting for a reply. Do not permanently discontinue or restart the medicine on your own.",
-          "text_zh": "如果沒有上述急症警訊，但痠痛部位發紅、發熱或腫脹，單側手臂或腿部新出現不明原因的腫脹，有發燒、蜱蟲叮咬或皮疹，原本血液循環不良的部位出現新疼痛，或開始用藥、調整劑量後出現肌肉痛，請當天接受醫療評估。如果正在服用 statin（降膽固醇藥物），出現新的不明原因肌肉疼痛或壓痛，即使近期沒有調整劑量，也應立即聯絡開藥醫師，在下一次服藥前取得指示。若聯絡不到醫師，請尋求當日急症醫療評估。若出現疑似嚴重肌肉損傷的急症警訊，應暫停 statin 並立即急救就醫，不要等待開藥醫師回覆。不要自行永久停藥或重新開始用藥。"
+          "text_en": "No emergency signs? Get care today for ANY: Red, warm or swollen sore area. New unexplained swelling in one arm or leg. Fever, tick bite or rash. New pain where blood flow is poor. Muscle pain after a new drug or dose change. On a statin (cholesterol drug)? New unexplained muscle pain or tenderness, even on the same dose: get prescriber advice now before your next dose. If unreachable, get urgent care today. Emergency signs of serious muscle injury? Stop the statin for now and get emergency care now. Do not wait for a reply. No permanent stop or restart without medical advice.",
+          "text_zh": "若無急症警訊，以下任何一項須當天就醫：痠痛部位紅、熱或腫脹；新出現不明原因的單側手臂或腿部腫脹；發燒、蜱蟲叮咬或皮疹；血液循環不良處出現新疼痛；開始用藥或調整劑量後出現肌肉痛。服用statin（降膽固醇藥物）者，即使劑量沒變，新出現不明原因的肌肉痛或壓痛，也要立即聯絡開藥醫師，在下一劑前取得指示。聯絡不到，當天尋求急症醫療評估。若有嚴重肌肉損傷的急症警訊，暫停statin並立即急救就醫，不要等待回覆。不可自行永久停藥或重新用藥。"
         },
         {
           "tier": "routine_follow_up",
-          "text_en": "If none of the warning signs above are present, arrange a medical appointment promptly if soreness lasts more than three days or mild muscle pain repeatedly occurs after light activity. Avoid activities that repeatedly trigger the pain until you have been assessed. If any warning sign appears, do not wait for your appointment.",
-          "text_zh": "如果沒有上述警訊，但痠痛持續超過三天，或輕微活動後反覆出現輕微肌肉疼痛，請儘早安排門診評估。接受評估前，避免反覆引起疼痛的運動。如果出現上述任何警訊，不要等到預約日期。"
+          "text_en": "No warning signs? Book a visit soon for soreness over 3 days or repeated mild pain after light activity. Avoid painful activities until checked. Act on warning signs now.",
+          "text_zh": "沒有警訊，但痠痛超過3天，或輕微活動後反覆出現輕微疼痛，請儘早預約就診。看診前避免引起疼痛的活動。出現警訊時，不要等待預約日期。"
         }
       ],
       "contraindications": [
         {
-          "text_en": "If you have any sign that calls for 911 or the emergency room, do not exercise, get a massage, or have acupuncture. Get medical care first.",
-          "text_zh": "出現任何要打 911 或去急診的警訊時，不要運動、按摩、推拿或針灸，先就醫。"
+          "text_en": "911 or ER signs? Medical care first. No exercise, massage or acupuncture.",
+          "text_zh": "有911或急診警訊時，先就醫。不要運動、按摩、推拿或針灸。"
         },
         {
-          "text_en": "While you are still in pain, do not do high-impact exercise, lift weights, or exercise in the heat.",
-          "text_zh": "還在痛的時候，不要做高衝擊運動或重量訓練，也不要在很熱的地方運動。"
+          "text_en": "While in pain, avoid high-impact exercise, lifting weights or exercise in heat.",
+          "text_zh": "疼痛期間，避免高衝擊運動、重量訓練及高溫運動。"
         },
         {
-          "text_en": "If you are recovering from rhabdomyolysis, do not go back to exercise, massage or acupuncture until your treating doctor agrees.",
-          "text_zh": "橫紋肌溶解症還在恢復的人，要等主治醫師同意，才能恢復運動、按摩、推拿或針灸。"
+          "text_en": "While recovering from rhabdomyolysis, get your treating doctor's OK before exercise, massage or acupuncture.",
+          "text_zh": "橫紋肌溶解症恢復期間，須等主治醫師同意，才能恢復運動、按摩、推拿或針灸。"
         }
       ],
       "stop_conditions": [
         {
-          "text_en": "Stop exercising immediately if you develop sharp pain, worsening pain, new one-sided swelling, or any warning sign on this sheet. Seek same-day medical assessment if sharp pain persists after stopping, pain continues to worsen, or unexplained swelling develops in one arm or leg. If any emergency department or 911 warning sign is present, follow the emergency instructions above immediately, even if your urine looks normal.",
-          "text_zh": "如果運動時出現尖銳疼痛、疼痛加重、新發單側腫脹，或本單上的任何警訊，立即停止運動。若尖銳疼痛在停止活動後仍持續、疼痛繼續加重，或出現不明原因的單側手臂或腿部腫脹，請當天就醫。若符合急診或 911 警訊，立即按照上述急救指示行動，即使尿液顏色正常也一樣。"
+          "text_en": "Stop exercise for sharp or worsening pain, new one-sided swelling or any warning sign. Get care today for sharp pain lasting after stopping, worsening pain or unexplained one-sided arm or leg swelling. Follow 911/ER instructions now for emergency signs, even with normal urine color.",
+          "text_zh": "出現尖銳痛、疼痛加重、新發單側腫脹或任何警訊時，立即停止運動。停止後尖銳痛仍持續、疼痛繼續加重或單側手臂或腿部出現不明原因的腫脹，須當天就醫。符合急症警訊時，立即遵照911或急診指示，即使尿色正常也一樣。"
         }
       ],
-      "teach_back_en": "Which signs after exercise mean you should call 911, and which mean you should go to the emergency room?",
-      "teach_back_zh": "運動後出現哪些情況要打 911？哪些情況要馬上去急診？",
+      "teach_back_en": "Which signs mean call 911? Which mean go to the ER now?",
+      "teach_back_zh": "哪些警訊要打911？哪些要立刻去急診？",
       "sources": [
         {
           "id": "medlineplus_myalgia",
@@ -176,7 +176,7 @@
         {
           "id": "lipitor_label",
           "type": "dailymed",
-          "locator": "LIPITOR (atorvastatin), section 17 and Patient Information, muscle problems — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65"
+          "locator": "LIPITOR (atorvastatin), sections 5.1 and 17 and Patient Information, muscle problems — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65"
         },
         {
           "id": "pmid_29755363",
@@ -192,6 +192,11 @@
           "id": "pmid_19005354",
           "type": "pubmed",
           "locator": "PMID 19005354 — Return to physical activity after exertional rhabdomyolysis, 2008 (abstract)"
+        },
+        {
+          "id": "nhs_statin_pathway",
+          "type": "url",
+          "locator": "NHS England: Statin Intolerance Pathway, page 2 — https://www.england.nhs.uk/aac/wp-content/uploads/sites/50/2020/04/statin-intolerance-pathway-v2.pdf"
         },
         {
           "id": "medlineplus_strains",

@@ -1,8 +1,8 @@
-## 2026-12-25 — 運動後痠痛衛教模組改寫成提案,未核准(Claude;Ting「把運動後痠痛的衛教模組也改好」)
+## 2026-12-25 — 運動後痠痛衛教模組:SOL 兩輪審完,短句版通過,還沒上線(Claude;Ting「把運動後痠痛的衛教模組也改好」)
 
-- 911 第一句照抄 SOL Q-B;其餘急症分級對齊已上線的 `sym.myalgia`、`cond.rhabdomyolysis`。改前改後、依據、哪些句子 SOL 沒看過:`docs/research_packs/R4_EDUCATION_POST_EXERCISE_SORENESS.md`。
-- statin 只寫「當天問開藥醫師要不要先停」,跟卡片的「先暫停」不同,待 Ting 決定。
-- 沒有核准檔、沒有進正式集合、沒有動畫面與樣式。
+- 第一輪 5 條通過、9 條要改;改完覆審,第二版與 SOL 短句版都是內容、臨床安全 APPROVE。採短句版,14 條逐字。原文:`docs/research_packs/sol_batches_20261224/sol_verdict_edu_soreness*_20261225.md`。
+- statin 照 SOL 定稿:先問開藥醫師再吃下一劑;有嚴重肌肉損傷警訊就先停並急救。
+- 沒有核准檔、沒有進正式集合;還缺臨床人員最後確認與 Ting 同意。
 
 ## 2026-12-25 — 只有西藥的病人,中藥注意事項預設不勾(Claude;Ting「改成不勾」,修 bug)
 
