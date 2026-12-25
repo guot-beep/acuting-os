@@ -50,7 +50,7 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `b719c5b3`;SOL 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086` | **3 張已入庫**(鉀、左旋麩醯胺酸、左旋離胺酸);31 張 SOL 複審仍要改;`cond.labor_preparation` 等產科審核者 | partial(見下方「Package 20 SOL 複審」) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `b719c5b3`;SOL 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086` | **3 張已入庫**(鉀、左旋麩醯胺酸、左旋離胺酸);31 張的改法已登記(80 處),**等 Antigravity 照單改**;`cond.labor_preparation` 等產科審核者 | partial(見下方「Package 20 SOL 複審」) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `67ce6eb3` | 待核准 156(Ting 148 · SOL/安全 156) · **退件 44** · 修正稿見第十、十二輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
@@ -197,13 +197,32 @@
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
-### 🔁 Package 20 SOL 複審(2026-12-24)— 3 張入庫,31 張還要改,**先等逐張改法登記**
+### 🔁 Package 20 SOL 複審(2026-12-24)— 3 張入庫,31 張照單改,**可以開工**
 
-複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086`(Antigravity 的 `b719c5b3` 加 Claude 補修)。
-- **已入庫,不要再動**:`supp.potassium`、`supp.l_glutamine`、`supp.l_lysine`。
-- **第一批 20 張**:0 張雙項核准,20 張都要改。**第二批其餘 11 張**要改;其中 vitamin_c、choline、same、five_htp 臨床安全已核准,只剩內容。
-- **逐張改法還沒登記在這裡**(SOL 的回答 Claude 還沒讀完)。登記之前不要開工。
-- 下一輪**從 `4e20c086` 接著改**,不要從 `b719c5b3`,不然 Claude 補修的地方會不見。
+複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086`(Antigravity 的 `b719c5b3` 加 Claude 補修)。改法 12/25 登記完,共 **80 處**,每處都有現成的中英替換句:
+- 第一批 20 張 56 處:[`sol_verdict_r2_batch1_20261224.md`](../data/staging/package20/sol_verdict_r2_batch1_20261224.md)
+- 第二批 11 張 24 處:[`sol_verdict_r2_batch2_20261224.md`](../data/staging/package20/sol_verdict_r2_batch2_20261224.md)
+
+**不要動**:已入庫的 `supp.potassium`、`supp.l_glutamine`、`supp.l_lysine`;等產科審核者的 `cond.labor_preparation`。
+
+**怎麼做**
+1. 分支照舊 `antigravity/p20-board-gap-cards-20261223`,先 `git merge --ff-only origin/claude/p20-r3-fixes-20261224`(到 `4e20c086`),再開始改。從 `b719c5b3` 直接改會把 Claude 補修的地方弄丟。
+2. 照 SOL 的替換句貼,中英一起換,不要自己改寫。改過的條目 `revision` 加 1。
+3. 換完一句,在同一張卡搜舊說法。SOL 這輪退件多半是「一個欄位改了、另一個欄位還是舊的」(梨形鞭毛蟲、MRSA、馬錢子)。SOL 沒點名但意思相同的舊句,一起改,列在回報裡。
+4. 替換句底下的網址要掛到那個欄位自己的來源,不是只加在卡片最後的清單。SOL 寫「未核對」的來源移除;寫「摘要已核,可保留」的留著。
+5. 只改 `data/staging/package20/**` 的三個 patch 與 manifest。`node scripts/knowledge-ingest.js check <檔>` 的 `blocked` 要是 0。
+
+**照貼會出錯的地方(Claude 的整合註記,不改醫學意思)**
+- **麻疹**:`cdc.gov/measles/hcp/infection-control/index.html` 不要登記(SOL 自己說打不開),用 `cdc.gov/infection-control/hcp/measles/index.html`。
+- **纈草**:中文用 SOL 的定稿「使用纈草期間應避免飲酒」,不是「應避免飲酒及使用纈草」。
+- **減重手術**:必改 3 的英文第二句 `absorption` 開頭要大寫。
+- **肩前**:SOL 給的 `cnmstudent.com` 連結會轉到登入頁,讀者打不開,不要掛。定位句如果找不到打得開的來源,寫進 manifest 的 `gaps`,不要硬掛別的。
+- **肩前**:「傳統功效待合格針灸教材原文核實」這類待辦句不要上卡。`functions`、`functionsEn` 跟功能清單、標籤一起留空,待辦寫進 `gaps`。
+- **只有英文的欄位**(`note_en`、`focus_note_en`):用英文替換句。SOL 的中文句寫進 manifest,不要自己新增 `_zh` 欄位。
+- **狀態值**:`staged_label` 沿用庫裡已有的詞,SOL 已同意,不要新增。
+- **`modifiable`(植入裝置)**:欄位只收布林值就拆成兩條,疾病風險一條、操作風險一條。
+
+**交件**:回報 commit SHA,加一張 31 列的表(id、該改幾處、改了幾處、沒照貼的寫原因)。80 處要對得起來。之後 Claude 逐句比對,再送 SOL 第三輪;內容和臨床安全都 APPROVE 才入庫。
 
 ### Package 20 SOL 第一輪裁定(2026-12-24)— 歷史,已改完一輪
 
