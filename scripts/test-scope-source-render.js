@@ -8,6 +8,7 @@
  *   S1 張數大於 0(抓到 0 = 測試失明)          S2 每張有針灸範圍的卡剛好一行來源,不空、不是 undefined
  *   S3 來源檔有寫的,整句都在畫面上             S4 來源檔沒寫的印「未載明」;有寫的不准印「未載明」
  *   S5 標了「未提針灸」的卡,中英兩邊要一起標    S6 梅尼爾氏症卡要印出 NIDCD「沒有證據顯示有效」那句
+ *   S7 來源不准只寫分級名(guideline、course …):2026-12-24 有 3 張卡只印「guideline」,看不出是哪一份文件
  * 負控:拿掉「未載明」、整行不印、不分語言,每一種都要被抓到。
  *
  * 用法:node scripts/test-scope-source-render.js */
@@ -75,6 +76,10 @@ const oneSided = records.filter((r) => zhSaid(r) !== enSaid(r));
 ok(records.some(zhSaid) && !oneSided.length, `S5 標「未提針灸」的 ${records.filter(zhSaid).length} 張中英一致,不一致 ${oneSided.length}${few(oneSided.map((r) => r.id))}`);
 const NIDCD = { bilingual: "NIDCD 指出：目前沒有證據顯示針灸或穴位按壓對梅尼爾氏症有效", english: "NIDCD states there is no evidence that acupuncture or acupressure is effective" };
 ok(Object.keys(MODES).every((m) => text(cardsIn(SRC, m).get("cond.menieres") || "").includes(NIDCD[m])), "S6 梅尼爾氏症卡兩種語言都印出 NIDCD 的結論");
+const bareGrade = (list) => list.filter((r) => ["zh", "en"].some((l) => /^(?:guideline|course|clinical_judgment|label_derived|unknown)$/i.test(String((r["acupuncture_scope_" + l] || {}).source || "").trim()))).map((r) => r.id);
+const bare = bareGrade(records);
+ok(!bare.length, `S7 來源只寫分級名的 ${bare.length}${few(bare)}`);
+ok(bareGrade([{ id: "x", acupuncture_scope_zh: { source: "guideline" } }, { id: "y", acupuncture_scope_en: { source: " Course " } }, { id: "z", acupuncture_scope_zh: { source: "ACP guideline 2017" } }]).join() === "x,y", "負控:只寫 guideline / Course 的抓到,寫出文件名的不誤抓");
 
 const cut = (from, to) => { const out = SRC.replace(from, to); if (out === SRC) throw new Error(`負控沒有改到程式,測試無效:${from}`); return out; };
 const N1 = audit(cut('modeText("未載明", "not recorded")', '""')).bad.S2.length;
