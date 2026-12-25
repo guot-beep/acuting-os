@@ -147,6 +147,25 @@
   // FAB 群加一顆「新增病例」—— 切到病例 workspace,再按既有的 #newCaseBtn(唯一的新增入口,
   // 唯讀保護 / 通行碼那些守門都在它後面,這裡不另開路)。
   const fabNewCase = document.getElementById("fabNewCase");
+  // Keep the existing controls and listeners when rotating a phone.
+  const tools = document.querySelector(".fab-stack");
+  const main = document.querySelector("main.layout");
+  if (tools && main && window.matchMedia) {
+    const narrow = window.matchMedia("(max-width: 860px)");
+    const placeTools = () => {
+      const badge = document.getElementById("acuting-sqlite-badge");
+      if (narrow.matches) {
+        if (badge) main.before(badge);
+        main.before(tools);
+      } else {
+        main.after(tools);
+        if (badge) document.body.append(badge);
+      }
+    };
+    placeTools();
+    window.addEventListener("load", placeTools, {once:true});
+    narrow.addEventListener("change", placeTools);
+  }
   if (fabNewCase) {
     fabNewCase.addEventListener("click", () => {
       if (window.location.hash !== "#ws/cases") window.location.hash = "#ws/cases";

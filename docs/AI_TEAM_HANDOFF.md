@@ -115,6 +115,8 @@
 - `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/c5-ui-verification` HARD 0 / SOFT 10（病例顯示、測試腳本），`node scripts/validate-<name>.js` 的 ui-freeze、knowledge-explorer、symptom-standard、comparison-standard、interactions、content-junk、case-learning、import-receipt、preshift、preshift-export、learning-queue、school-exam-scope、knowledge-parts，以及 test-safety-direction-regressions、build-data、build-site 均 exit 0。160/62/222/45，學習佇列 61+1 失敗 → 62 通過，安全 26。症狀 154、鑑別 43、關係 6379（主線 +12），5 未解析、1 無直接關聯保留。CI 逐 SHA 查 GitHub。P09 接資料混語、警告原文，P11 接 17 類校內範圍。
 ## Codex｜Priority 0 單一審核版
 
+- `codex/p09-mobile-review`（同步 410eb27e）沿用 C11 的語言與原文標示，手機四個操作移至頁首，資料狀態改為頁內顯示。 validate-language-render passed，34 → 37 checks，writes 0。 待審，未部署。
+
 - [#140](https://github.com/guot-beep/acuting-os/pull/140) 沿用 `codex/learning-hub` 作交付分支，整合提交 `ed130a56` 的第一父為 C5 `e48dad30`（已包含 Hub `1f61ca03`），第二父為 main `5682e12d`。不再分別合併 C1–C5 或舊預覽。直達 `#ws/study`，正式導覽仍為 `#ws/learn`。待審，未部署。
 - 範圍 HARD 0、SOFT 9。臨床摘要只動顯示，八支腳本是唯讀報表或 UI 回歸。附錄 C 改驗 181 張，診前返回須等穴位頁真正掛載，原時間上限、狀態及位移檢查保留。P09、P11 另排。
 
