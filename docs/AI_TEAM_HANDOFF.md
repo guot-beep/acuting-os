@@ -55,6 +55,51 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-24 Claude｜C11 工程接管(Ting 核准,T1、T2、T4、T5 已上線)
+
+- main `a29837b0`。沒上線:衛教原型(等 D41)、精簡門診流程(只在練習站,等 Ting)。
+
+- 疊起來的順序:`claude/c11-p09-language-20261224` → `claude/c11-p11-exam-20261224` → `claude/c11-p10-graph-20261224` → `claude/c11-flow-20261224`。最後一條已含前三條。衛教原型 `claude/c11-r4-prototype-20261224` 另一條,D41 核准前不併。
+- 要測病例畫面不用開 wrangler:`node prototypes/clinic-flow/server.mjs`(四位虛構病人,記憶體病例庫)。`?flow=short` 是等 Ting 決定的精簡流程。
+- 等 C8 落地才做:結帳視窗英文化(C8 正在改 `app.js` 同一段)。
+- 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
+
+## 2026-12-24 Codex｜P11 入診考學習預覽
+
+- `codex/p11-school-study` 延續 68e42c8a，基於 P09，產品 ab4ff559。直接開 `#ws/study` → Clinic Entry Exam coursework。與 P09 的差異限 js/study-hub.js、styles.css、scripts/validate-school-study-ui.js、scripts/validate-study-preview.js 及兩份交接。正式導覽與 NCBAHM 標記不動。未合併至 main 或部署。
+- 校內課件 17 類中 12 類有卡。總穴等分類、交會穴、CNT、SWCS 1 技能及 SWCS 3 檢驗判讀缺卡。缺官方 CEE 考綱。SWCS 1–3 沿用原 Board Prep 連結，只驗入口。站內 SWCS 2 有 50 張，按部位 → 症狀 → 疾病 → 檢查方式縮小範圍，可跳層。依 supports_condition_ids 與 sign_symptom_ids 取現有連結，38 張有疾病連結，其中 30 張可從症狀到達。12 張缺疾病、另 8 張缺症狀路徑，仍可依部位或名稱查找。自測、錯題只存本頁記憶體。
+- `node scripts/validate-school-study-ui.js` 17 類、5 缺、28 組、1,000 次卡片歸屬（跨組重複）。`scripts/validate-study-preview.js` Chromium 375/390/768/1280/1440 × 兩模式通過。390/1440 腰椎 → 無力 → 腰椎椎間盤突出 → 理學測試 2 張，切語言與回原卡保留篩選。ST36、督脈返回、紅旗提示、5 題、強制答錯與原卡重練通過。互動檢查 0 警告、0 失敗。無病例、D1 或知識資料寫入。
+
+## 2026-12-24 Codex｜P09 英文與雙語顯示
+
+- `codex/p09-global-integration-20261224` 原驗收 0941e0cb，已同步主線 53bd0a20 並保留 Claude 的 reader-text、nausea 與安全修正。6e8527e9 與起點 17bb79b7 相撞 2 檔（日誌、knowledge 的紅旗來源），再取 cfcd6fdc 獨有變更時 knowledge 5 處、learning-queue-ui 3 處。保留主線來源、警告、noFlagBadge()、歸經轉義、臨床偏好與未載入狀態。無 data/、D1 或規則變更。未合併至 main，未部署。
+- Playwright Chromium 隔離本機檔案、阻擋外站與臨床服務。各列 PASS 指 1440 與 390 px × 英文與雙語的初始工作區可載入、無頁面溢出、英文未標來源中文 0。計可見含漢字文字節點、選項與控制屬性，含共用導覽，非唯一字串。基線取 main 53bd0a20，修後數量均為已明示來源的原文。每次冷啟動有 2 筆攔截錯誤（字型、臨床連線），其餘 console error 與 pageerror 0。
+- 缺英是 --rendered 的 missing 欄位，與畫面節點不同單位。— 表示無獨立雙語欄位盤點，跨卡頁按原卡計。資料交給 Antigravity 判讀，混合文字和長度差不等同缺譯。未逐句認證醫學等義。
+
+| 工作區 | 狀態 | 前 桌/手 | 修後中文 | 減少 桌/手 | 缺英 | Antigravity 核對 | Console 桌/手 |
+|---|---|---:|---:|---:|---:|---|---:|
+| Home | PASS | 13/14 | 0 | 13/14 | — | — | 2/2 |
+| Quality | PASS | 26/27 | 0 | 26/27 | — | — | 0/0 |
+| Acupuncture Points | PASS | 184/185 | 175 | 9/10 | 0 | 混寫 175，董氏陣列差 360 | 0/0 |
+| Channels | PASS | 41/42 | 32 | 9/10 | — | 經脈原文 | 0/0 |
+| Formulas | PASS | 463/464 | 48 | 415/416 | 0 | 加減缺中 3，混寫 4，長度 1 | 0/0 |
+| Herbs | PASS | 1102/1103 | 6 | 1096/1097 | 1 | 禁忌，藥用部位缺中 174，混寫 7，長度 18 | 0/0 |
+| Pharmacology | PASS | 42/43 | 33 | 9/10 | 33 | gap_note，警告缺中 1 | 0/0 |
+| Symptoms / Knowledge Explorer | PASS | 9/10 | 0 | 9/10 | 0 | 症狀混寫 9 | 0/0 |
+| Comparison | PASS | 12/13 | 2 | 10/11 | — | 比較原文 | 0/0 |
+| Conditions / Patterns / TDIS | PASS | 1865/1866 | 720 | 1145/1146 | 192 | 取穴證據 133，轉介 31，疾病注意 26，感覺缺損 2，混寫 45 | 0/0 |
+| Sources | PASS | 29/30 | 20 | 9/10 | — | 保留原書名 | 0/0 |
+| Cases / Clinical Brief | PASS | 9/10 | 0 | 9/10 | — | 僅虛構資料 | 0/0 |
+| Pre-shift | PASS | 11/12 | 0 | 11/12 | — | — | 0/0 |
+| Learning Hub / Physical Examination | PASS | 9/10 | 0 | 9/10 | 0 | 50 張檢查所查欄位 | 0/0 |
+| Learning Queue | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Outreach | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Monthly Journal | PASS | 10/11 | 0 | 10/11 | — | — | 0/0 |
+| Herb Inventory | PASS | 12/13 | 0 | 12/13 | — | — | 0/0 |
+| Patients | PASS | 10/11 | 0 | 10/11 | — | 僅虛構資料 | 0/0 |
+
+- 2026-12-24 由 Claude 接手（C11 T1，分支 `claude/c11-p09-language-20261224`）；復核用 `scripts/validate-language-render.js`（76 格與 34 項），`node scripts/report-render-translation-gaps.js --rendered --reasons`（逐 id/欄/語言）。原 main 腳本 608（英 361、中 247），擴欄直接對照 881，按顯示取值含取穴證據 1,023（缺英 226、缺中 178、混寫 240、長度差 379）。三種口徑不相減。症狀樹 154 → 26 → Headache → 證型 → 方劑，兩層返回與診前回程偏移 0 px。另驗臨床服務離線、空清單、虛構病例與展開摘要。實機、真實服務及全庫逐句審譯不在測試內。
+
 ## 2026-12-23 Claude｜C9 治理
 
 - P21–P23、夜間 Track A–F 派工已補登,P20、P12 中文、R4 的退件清單在 [`ANTIGRAVITY_HANDOFF.md`](ANTIGRAVITY_HANDOFF.md)「C9 退件」。C8 由另一個 Claude 視窗負責,本次沒動。
@@ -106,6 +151,40 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 - **證型沒有方劑的 15 張**:痰熱壅肺、痰蒙心竅、腎氣不固、血熱、風濕痹、熱痹、衝任不調、氣淋、膏淋、氣秘、熱擾胸膈,以及奇經 4 張。奇經那 4 張可能本來就只用穴位,先問來源再補。
 - **斷鏈 27 條裡只有 1 條是寫錯 id**:`drug.phenelzine` 的 `drugclass.ssri` 應為 `drugclass.ssris`(12/24 已改)。畫面印的是文字,警告沒少,只是點不開。其餘是卡還沒建,或像 `cond.stroke` 要先選急性中風或中風復健。
 - **兩邊名單不一致**:78 條只有穴位卡寫了證型、55 條只有方劑卡寫了證型。畫面會自己推反向,先不補。
+
+## 2026-12-24 Claude:33 張病症卡的「發現缺陷」標記重對;匯入清單不再從別處印出來
+
+分支 `claude/hidden-import-leaks-20261224`(從 main `53bd0a20` 開)。醫學資料 0 筆變動。Ting 12/24:「推進 main，5 張標記也拿掉」。
+
+**標記重對**(標記來自 8/12 審讀;這次拿卡片現在的畫面與資料逐張比對):
+
+| 現況 | 張數 | 卡 |
+|---|---|---|
+| 當時的缺陷已不在,整張讀過沒看到別的 | 5 | 焦慮症、流感、黃體功能不足、梅尼爾、周邊神經病變 |
+| 當時的缺陷已不在,但同卡兩段說法打架:針灸範圍寫「查證結論:證據有限」並附來源,穴位欄寫「沒有人逐穴查證過」 | 5 | 跟腱病變、急性腰扭傷、腕隧道、網球肘、落枕 |
+| 當時的缺陷已不在,但卡上寫「4 穴已移回顯示」而欄位是空的 | 7 | 繼發性閉經、橋本氏、髖關節炎、高爾夫球肘、半月板、骨鬆、雷諾 |
+| 畫面上還看得到缺陷 | 7 | 慢性胃炎、類風濕(西醫病理仍是部落格文);緊張型頭痛(寫「部分系統性回顧」,沒具名);不寧腿(研究方案含三陰交,孕期只有泛稱提醒);卵巢儲備下降、更年期、月經過多(紅旗或風險因子混入不是該類的條目) |
+| 畫面已不列,只剩資料裡的整頁匯入 | 9 | 氣喘、頸椎病、子宮內膜異位、五十肩、膝關節炎、腰椎間盤、偏頭痛、原發性痛經、坐骨神經痛 |
+
+第一列 5 張已拿掉標記(33 → 28);其他先留著,第二、三列改說明後才能拿。拿掉的做法:在 `docs/research_packs/COND_FULLDETAIL_EYESON_03.md` 最後的「重審」表加一列,再跑 `scripts/build-content-quality-overlay.js`;要整張重讀加 Ting 核准,安全暫扣的卡會被擋下。全庫「兩段說法打架」共 11 張,「4 穴移回但空白」共 29 張。
+
+**修掉的顯示錯誤**(`app.js`):
+- **穴位卡的關聯病症**:1,692 條裡,1,082 條來自病症卡自己寫明「不是處方、不列出」的整頁匯入,270 條來自已撤下的共用四穴樣板;合谷、三陰交因此還掛著妊娠劇吐、胎位不正、試管嬰兒輔助。現在只列病症卡自己還列著的 340 條(其中 276 條還沒查證療效,標題會寫出張數),其餘寫明幾張沒列。185 穴有連結,修後 109 穴還有得列。
+- **穴位卡的證候標籤**:舊代號與正式證型重複印的 117 個合成一個;「氣血不和」「臟腑虛弱」早已判定不登記,不再印;英文畫面改印英文名(剩「風火上擾證」1 個沒有英文)。
+- **搜尋病症**:以前比對卡上看不到的匯入分型,搜「勃起」跳出原發性痛經、五十肩等 44 張。改成只比對名稱、別名、摘要與症狀標籤:勃起 44 → 5、耳鳴 54 → 6、便秘 38 → 7、頭暈 1 → 14、懷孕 0 → 9。
+- 測試:`scripts/test-point-condition-links.js`(已進 CI)、`scripts/test-unified-search.js` 加一段;舊程式跑兩支都會紅。
+
+**給各方**:Codex 重做穴位卡時,關聯病症一律走 `conditionListsPoint()`,不要直接印 `related_conditions`。Antigravity 不必動資料;要讓一條連結重新出現,做法是在病症卡補有來源的穴位。
+
+**同一輪另外核對了 Antigravity 夜間整理與 P22 重交稿**,結果在 `docs/ANTIGRAVITY_HANDOFF.md`「第十一輪」。**SOL／Ting 注意**:夜間整理的穴位矩陣把別穴的針法接到期門等穴上(寫成直刺,講義是斜刺),灸法矩陣漏掉 17 穴「不建議灸」的原文;兩份都不要拿來裁定。線上的卡沒有受影響。
+
+## 2026-12-24 Claude:審核佇列第十二輪(P12 西藥、P21 與 R4 重交)
+
+- 佇列 44 包,待核准 3,831 → 3,843、退件 113 → 101。正式醫學資料 0 筆變動,網站不變。
+- **P12 西藥新卡 153 張(還沒上線)**:黑框與禁忌逐張對過各自引用的藥品標籤,連同自稱黑框的句子與「禁用」用語,再加交互作用節,再加第 5 節與不良反應,共改 97 張;49 張補回卡上漏掉的黑框或禁忌,30 張補上漏掉的併用警告,30 張補上漏掉的第 5 節警告。分支 `claude/p12-atomic-staging-20261221` @ `c06c1c59`,逐欄紀錄在該分支 `package12_atomic/master_manifest.json` 的 `label_text_check_2026_12_24`、`label_scope_check_2026_12_24`、`label_interaction_check_2026_12_24`、`label_adverse_check_2026_12_24`。**153 張對標籤這件事到此做完**,剩 SOL 裁定。
+- **等 SOL**:P12 有 29 張 36 條禁忌、警語或嚴重反應在引用的標籤找不到(例如 haloperidol 與路易氏體失智、nifedipine 與心因性休克),要指定出處或刪除;mycophenolate 四欄還寫 REMS,標籤沒有。
+- **P21、R4、夜間整理重交**:結果在 `docs/ANTIGRAVITY_HANDOFF.md`「第十二輪」。
+- **P20 不在這一輪**:`00acc1cc` 是 SOL 裁定之前交的 C9 14 張重交稿,還沒有人複審。
 
 ## 2026-12-24 Claude:審核佇列第十輪(P21、P22)
 
@@ -162,7 +241,7 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 | **Board Study Center** | `ACUTING_KNOWLEDGE.boardTags`(core 分片):`records` 是陣列,每筆 `{ id, tags: [{ exam, node, entry, basis, match, example_of?, alias_basis? }] }`,655 筆;`coverage`、`unmatched`、`category_only` | 只有 CH 附錄是窮舉。ACPL / BIO 附錄自己寫「不限於此」→ **不准顯示「不在考綱」**。`example_of` 要標明是括號舉例。`data/exams/board_topic_map.json` 300 列全是草稿,不准上畫面;核准後會自動變成 `basis: "topic_mapped"` |
 | **Knowledge V3 西藥** | `js/drug-target-query.js`(全域 `AcuTingDrugTargets`):`targetIdsOf(drug)`、`buildIndex({drugs, targets, legacyMap})` → `drugsFor(targetId)`、`query({ all: [ids], any: [ids] })`、`resolve(舊 id)`、`unresolved` | 一味藥可以有多個標的,不要直接讀 `drugtarget_id`。沒有標的時印 `target_note_zh/en`,不要印「未知」 |
 | **Knowledge V3 證型** | 大卡區塊 `data-pattern-treatment-safety`(`contraindications_*`、`cautions_*` 陣列,`mistreatment_consequence_*` 字串)、`root_or_branch` = root / branch / both | 已會印,可改樣式;欄位空就整塊不出現 |
-| **Clinical Learning Layer** | `AcuTingCaseLearning`:`forNote(soapId, cases)` 讀;`audit(doc, cases)` → `orphans`、`mismatched`、`invalidItems` | 寫入閘門照舊關著。**缺一個整理畫面**:改了就診日期或刪了就診,學習項目會從卡上消失(資料還在),目前沒有畫面告訴 Ting。用 `audit()` 列出來 |
+| **Clinical Learning Layer** | `AcuTingCaseLearning`:`forNote(soapId, cases)` 讀;`audit(doc, cases)` → `orphans`、`mismatched`、`invalidItems` | 寫入閘門照舊關著。**整理畫面已有(12/24)**:學習佇列最上面「學習筆記對不上病歷」,只在對不上時出現,只列不改;測試 `scripts/test-learning-audit-ui.js` |
 
 ### 要 Codex 修的畫面問題
 
@@ -280,7 +359,7 @@ Claude 這段期間不做大規模畫面重構;12/16 只動過兩處 UI,都是�
 5. **Codex(12/19 起)**:上表 1 → 2 → 5;3 等契約定好再做。
 6. **Antigravity**:P07 / P07 Batch 2 / P08 三支分支自稱有授權,main 沒有派工單,等 Ting 確認。確認後由 Claude 在 ANTIGRAVITY_HANDOFF 補登。
 7. **舊帳(12/24 更新)**:
-   - 卡片印出欄位名、內部代號、檔案路徑:226 句 → 0(分支 `claude/screen-internal-text-20261224`,待 Ting 同意上線)。換字在 `js/knowledge.js` 的 `esc()` 做,對照表在 `js/reader-text.js`。**Codex**:併 `codex/p09-global-integration-20261224` 時 `js/knowledge.js` 會有 1 處衝突(對照組與病症標籤那行),兩邊都留、去掉代號即可;新加的欄位不必自己處理代號。
+   - 卡片印出欄位名、內部代號、檔案路徑:226 句 → 0(已上線,main `53bd0a20`)。換字在 `js/knowledge.js` 的 `esc()` 做,對照表在 `js/reader-text.js`。**Codex**:併 `codex/p09-global-integration-20261224` 時 `js/knowledge.js` 會有 1 處衝突(對照組與病症標籤那行),兩邊都留、去掉代號即可;新加的欄位不必自己處理代號。
    - 20 張理學檢查從症狀走不到:其中 12 張沒有連任何病症,另外 8 張連到的 5 個病症沒有登錄症狀;足部「莫頓神經瘤」卡已存在,但 `exam.morton_test` 沒連過去,卡上寫的檢查代號 `exam.mortons_test` 不存在。補連結是新的醫學關係,要先核准。
    - 29 張病症卡寫著「此 4 穴…依 Ting 指示移回顯示」,但穴位欄是空的:`3fd60146`(8/24)放回去的 4 穴,在 `5987fe13`(8/26 大合併)被清掉,說明沒有跟著改。**等 Ting 選**:放回去,或維持空白並把說明改對(建議後者:12/16 已把同一套樣板的方與辨證封存)。同一次合併其他 63 個檔都比對過,沒有別的意外清空。
    - 8 張「安全暫扣」裡,憂鬱症、纖維肌痛、PCOS、試管嬰兒輔助、胎位不正、妊娠劇吐 6 張當時點名的內容已不在卡上;心臟衰竭(半夏麻黃湯、「丹梔逍遙散(轉址)」)與消化性潰瘍(附子理中湯)仍在。要不要改標記**等 SOL／Ting**。
@@ -659,7 +738,7 @@ Ting 這輪說只改程式與契約實作,推 main 前要她確認。src/**、D1
 |---|---|---|
 | `forNote(soapId, cases)` | `{ learning: { caseId, visitDate, items } }` 或 `null` | 就是你 `build(case, { forNote }, P)` 期待的形狀。app.js 的 `clinicalBriefView` 已傳 `forNote: clinicalLearningForNote`(內部 = `AcuTingCaseLearning.forNote(soapId, clinicalCases)`),PreShift / Cases / Patients 三處都經過它,**你那邊不用改** |
 | `status()` | `{ key, ok, error, notes, items }` | 學習層讀不到 / 讀不懂時 `ok:false` + 中文原因;要在畫面標「學習層暫時讀不到」可以用它 |
-| `audit(doc, cases)` | `{ orphans, mismatched, invalidItems, notes, items }` | 整理畫面用:SOAP 不在的孤兒、病例或日期對不上的、形狀不合格的項目。只列不刪(契約 §5)。**還沒有畫面** |
+| `audit(doc, cases)` | `{ orphans, mismatched, invalidItems, notes, items }` | 整理畫面用:SOAP 不在的孤兒、病例或日期對不上的、形狀不合格的項目。只列不刪(契約 §5)。畫面在學習佇列(12/24,`js/learning-queue-ui.js` `learningAudit`) |
 | `readDoc()` / `writeDoc(doc)` | — | 只給匯入用,畫面不要呼叫 `writeDoc` |
 
 **相容與規則**(畫面可以依賴這些):
@@ -843,7 +922,7 @@ Ting「方向對,繼續」)。你的 Phase B 畫面請只照這份的欄位與�
 - 用藥清單空白 + 最近 180 天處方碰到風險類別時出現,文字已寫好;照一般「本次要問」印即可。
 - 想強調可以用 `kind === "ask_meds"` 挑出來;`AcuTingInteractionCheck.check()` 回傳多了 `herbRisk`(類別 × 中藥),病例頁交互檢查卡也可以拿來顯示「用藥空白,比不到」。
 
-### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08,資料層已上線,畫面還沒顯示)
+### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08 資料層;**畫面已有**,12/24 核對)
 
 - `AcuTingRxProfile.collectVisits` 回傳多了 `unconfirmed`(筆數),每個 visit 多了 `unconfirmedRx`(原因字串,含原文片段)。
   這些就診 `prescribed: false`、`prescriptions: []`,所以有開方的就診列表會少掉它們(Ting 的資料:27 → 19)。

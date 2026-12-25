@@ -676,7 +676,10 @@
     const el = root();
     if (!el) return;
     if (!ensure()) {
-      el.innerHTML = `<div class="hi-panel hi-error"><b>藥櫃讀不到</b><p>${esc(loadError)}</p><p class="hi-hint">病例服務沒連上或通行碼過期時會這樣;重新整理頁面。這時不會寫入任何東西。</p></div>`;
+      const en=document.body.dataset.contentMode==="english";
+      const zhHint="病例服務沒連上或通行碼過期時會這樣，請重新整理。這時不會寫入任何東西。";
+      const enHint="The clinical service may be unavailable or the passcode may have expired. Refresh the page. Nothing will be written.";
+      el.innerHTML = `<div class="hi-panel hi-error" role="alert"><b data-mode-text data-bilingual="藥櫃讀不到 · Inventory unavailable" data-english="Inventory unavailable">${en?"Inventory unavailable":"藥櫃讀不到 · Inventory unavailable"}</b><p>${esc(loadError)}</p><p class="hi-hint" data-mode-text data-bilingual="${zhHint}" data-english="${enHint}">${en?enHint:zhHint}</p></div>`;
       return;
     }
     const body = { stock: stockHtml, rx: rxHtml, use: useHtml, receive: receiveHtml, shop: shopHtml, data: dataHtml, review: reviewHtml, settings: settingsHtml }[tab]();
