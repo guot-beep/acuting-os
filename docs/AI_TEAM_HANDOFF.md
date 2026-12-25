@@ -114,7 +114,7 @@
 - `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/c5-ui-verification` HARD 0 / SOFT 10（病例顯示、測試腳本），`node scripts/validate-<name>.js` 的 ui-freeze、knowledge-explorer、symptom-standard、comparison-standard、interactions、content-junk、case-learning、import-receipt、preshift、preshift-export、learning-queue、school-exam-scope、knowledge-parts，以及 test-safety-direction-regressions、build-data、build-site 均 exit 0。160/62/222/45，學習佇列 61+1 失敗 → 62 通過，安全 26。症狀 154、鑑別 43、關係 6379（主線 +12），5 未解析、1 無直接關聯保留。CI 逐 SHA 查 GitHub。P09 接資料混語、警告原文，P11 接 17 類校內範圍。
 ## Codex｜Priority 0 單一審核版
 
-- `codex/p09-mobile-review`（基於 C11 8f0e41d6）沿用 C11 的語言與原文標示，手機四個操作移至頁首，資料狀態改為頁內顯示。 validate-language-render passed，34 → 37 checks，writes 0。 待審，未部署。
+- `codex/p09-mobile-review`（同步 410eb27e）沿用 C11 的語言與原文標示，手機四個操作移至頁首，資料狀態改為頁內顯示。 validate-language-render passed，34 → 37 checks，writes 0。 待審，未部署。
 
 - [#140](https://github.com/guot-beep/acuting-os/pull/140) 沿用 `codex/learning-hub` 作交付分支，整合提交 `ed130a56` 的第一父為 C5 `e48dad30`（已包含 Hub `1f61ca03`），第二父為 main `5682e12d`。不再分別合併 C1–C5 或舊預覽。直達 `#ws/study`，正式導覽仍為 `#ws/learn`。待審，未部署。
 - 範圍 HARD 0、SOFT 9。臨床摘要只動顯示，八支腳本是唯讀報表或 UI 回歸。附錄 C 改驗 181 張，診前返回須等穴位頁真正掛載，原時間上限、狀態及位移檢查保留。P09、P11 另排。
@@ -243,7 +243,7 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 | **Board Study Center** | `ACUTING_KNOWLEDGE.boardTags`(core 分片):`records` 是陣列,每筆 `{ id, tags: [{ exam, node, entry, basis, match, example_of?, alias_basis? }] }`,655 筆;`coverage`、`unmatched`、`category_only` | 只有 CH 附錄是窮舉。ACPL / BIO 附錄自己寫「不限於此」→ **不准顯示「不在考綱」**。`example_of` 要標明是括號舉例。`data/exams/board_topic_map.json` 300 列全是草稿,不准上畫面;核准後會自動變成 `basis: "topic_mapped"` |
 | **Knowledge V3 西藥** | `js/drug-target-query.js`(全域 `AcuTingDrugTargets`):`targetIdsOf(drug)`、`buildIndex({drugs, targets, legacyMap})` → `drugsFor(targetId)`、`query({ all: [ids], any: [ids] })`、`resolve(舊 id)`、`unresolved` | 一味藥可以有多個標的,不要直接讀 `drugtarget_id`。沒有標的時印 `target_note_zh/en`,不要印「未知」 |
 | **Knowledge V3 證型** | 大卡區塊 `data-pattern-treatment-safety`(`contraindications_*`、`cautions_*` 陣列,`mistreatment_consequence_*` 字串)、`root_or_branch` = root / branch / both | 已會印,可改樣式;欄位空就整塊不出現 |
-| **Clinical Learning Layer** | `AcuTingCaseLearning`:`forNote(soapId, cases)` 讀;`audit(doc, cases)` → `orphans`、`mismatched`、`invalidItems` | 寫入閘門照舊關著。**缺一個整理畫面**:改了就診日期或刪了就診,學習項目會從卡上消失(資料還在),目前沒有畫面告訴 Ting。用 `audit()` 列出來 |
+| **Clinical Learning Layer** | `AcuTingCaseLearning`:`forNote(soapId, cases)` 讀;`audit(doc, cases)` → `orphans`、`mismatched`、`invalidItems` | 寫入閘門照舊關著。**整理畫面已有(12/24)**:學習佇列最上面「學習筆記對不上病歷」,只在對不上時出現,只列不改;測試 `scripts/test-learning-audit-ui.js` |
 
 ### 要 Codex 修的畫面問題
 
@@ -740,7 +740,7 @@ Ting 這輪說只改程式與契約實作,推 main 前要她確認。src/**、D1
 |---|---|---|
 | `forNote(soapId, cases)` | `{ learning: { caseId, visitDate, items } }` 或 `null` | 就是你 `build(case, { forNote }, P)` 期待的形狀。app.js 的 `clinicalBriefView` 已傳 `forNote: clinicalLearningForNote`(內部 = `AcuTingCaseLearning.forNote(soapId, clinicalCases)`),PreShift / Cases / Patients 三處都經過它,**你那邊不用改** |
 | `status()` | `{ key, ok, error, notes, items }` | 學習層讀不到 / 讀不懂時 `ok:false` + 中文原因;要在畫面標「學習層暫時讀不到」可以用它 |
-| `audit(doc, cases)` | `{ orphans, mismatched, invalidItems, notes, items }` | 整理畫面用:SOAP 不在的孤兒、病例或日期對不上的、形狀不合格的項目。只列不刪(契約 §5)。**還沒有畫面** |
+| `audit(doc, cases)` | `{ orphans, mismatched, invalidItems, notes, items }` | 整理畫面用:SOAP 不在的孤兒、病例或日期對不上的、形狀不合格的項目。只列不刪(契約 §5)。畫面在學習佇列(12/24,`js/learning-queue-ui.js` `learningAudit`) |
 | `readDoc()` / `writeDoc(doc)` | — | 只給匯入用,畫面不要呼叫 `writeDoc` |
 
 **相容與規則**(畫面可以依賴這些):
@@ -924,7 +924,7 @@ Ting「方向對,繼續」)。你的 Phase B 畫面請只照這份的欄位與�
 - 用藥清單空白 + 最近 180 天處方碰到風險類別時出現,文字已寫好;照一般「本次要問」印即可。
 - 想強調可以用 `kind === "ask_meds"` 挑出來;`AcuTingInteractionCheck.check()` 回傳多了 `herbRisk`(類別 × 中藥),病例頁交互檢查卡也可以拿來顯示「用藥空白,比不到」。
 
-### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08,資料層已上線,畫面還沒顯示)
+### 給 Codex:半年回顧多一個數字「沒確認有開,沒算」(2026-12-08 資料層;**畫面已有**,12/24 核對)
 
 - `AcuTingRxProfile.collectVisits` 回傳多了 `unconfirmed`(筆數),每個 visit 多了 `unconfirmedRx`(原因字串,含原文片段)。
   這些就診 `prescribed: false`、`prescriptions: []`,所以有開方的就診列表會少掉它們(Ting 的資料:27 → 19)。

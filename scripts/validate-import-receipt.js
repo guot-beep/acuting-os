@@ -224,6 +224,8 @@ const rr = (ref) => rc.rows.find((x) => x.ref === ref);
   check("UI9 病例成功而學習失敗，摘要不帶識別或失敗原文", ui.handoffReceiptHtml(partial).includes("已新增就診") &&
     ui.handoffCopySummary(partial) === "匯入回執 · 共 1 筆 · 已寫入 1 · 未寫入 0 · 錯誤 0\n學習層未寫入。請重新匯入同一份交接檔補寫。");
   check("UI10 首次只有新增", copy(H.learningReceipt({plan,results:[{added:1}]})).endsWith("新增 1 項 · 已有 0 項 · 衝突 0 項 · 查不到的知識卡 0 張"));
+  check("UI11 資料不完整不推估數字", panel({ status: "written" }).includes("統計不完整"));
+  check("UI12 非數字不得進複製摘要", !copy({ ...written, added: "SENTINEL" }).includes("SENTINEL"));
   check("W1 收據在 applyHandoffCases 成功之後才產生(失敗就 return,沒有收據)",
     /if \(plan\.toApply\.length && !applyHandoffCases\(H, plan\)\) return;\s*\n[^\n]*\n\s*handoffReceipt = H\.importReceipt\(/.test(apply)
       && apply.indexOf("handoffReceipt = H.importReceipt(") > apply.indexOf("applyHandoffCases(H, plan)"), apply.slice(0, 300));
