@@ -4566,38 +4566,48 @@
         "Aplastic anemia and agranulocytosis",
         "Toxic Epidermal Necrolysis (TEN) / SJS",
         "SIADH with severe hyponatremia",
-        "Hepatotoxicity"
+        "Hepatotoxicity",
+        "Fixed drug eruption (FDE) / generalized bullous fixed drug eruption (GBFDE)"
       ],
       "serious_adverse_effects_zh": [
         "再生不良性貧血與顆粒性白血球缺乏症",
         "毒性表皮壞死鬆解症 (TEN) / SJS",
         "SIADH 抗利尿激素分泌異常引致嚴重低血鈉",
-        "肝毒性"
+        "肝毒性",
+        "固定型藥疹（FDE）／全身大皰型固定型藥疹（GBFDE）"
       ],
       "boxed_warning_en": "1. Aplastic Anemia & Agranulocytosis: Risk 5-8 times higher than general population. Obtain baseline CBC. 2. Serious Dermatologic Reactions: SJS/TEN risk significantly heightened in patients carrying HLA-B*1502 allele (common in Asian ancestry). Test for HLA-B*1502 before initiating therapy.",
       "boxed_warning_zh": "1. 再生不良性貧血與顆粒性白血球缺乏症：風險高出一般人群 5-8 倍。須檢測基線全血球計數。2. 嚴重皮膚反應：攜帶 HLA-B*1502 基因型（亞洲血統常見）患者 SJS/TEN 風險顯著升高。開始治療前須進行 HLA-B*1502 基因檢測。",
       "warnings_en": [
         "HLA-B*1502 Screening: Strongly recommended in Asian ancestry patients prior to drug initiation.",
-        "CYP3A4 Auto-Induction: Induces its own metabolism, decreasing serum half-life over first 3-5 weeks of therapy."
+        "CYP3A4 Auto-Induction: Induces its own metabolism, decreasing serum half-life over first 3-5 weeks of therapy.",
+        "Serious skin reactions: Fixed drug eruption (FDE) may present as well-demarcated skin patches recurring at the same sites upon re-exposure. Repeated exposure may lead to generalized bullous fixed drug eruption (GBFDE), which can resemble SJS/TEN. Discontinue carbamazepine upon the first appearance of a rash unless it is clearly unrelated to the drug. If SJS/TEN, FDE, or GBFDE is suspected, do not restart carbamazepine; alternative therapy should be considered. Contact the prescribing clinician immediately to manage discontinuation, as abrupt withdrawal in patients with epilepsy may precipitate seizures or status epilepticus. Suspected SJS/TEN or GBFDE requires immediate emergency medical evaluation.",
+        "HLA-A*3101 (HLA-A*31:01): Moderately associated with carbamazepine-related hypersensitivity reactions, including SJS/TEN, maculopapular eruptions, and DRESS. Carefully weigh treatment benefits and risks before prescribing to patients known to carry this allele. A negative HLA test does not eliminate the risk of hypersensitivity reactions.",
+        "Risk of hyponatremia, often associated with SIADH. Older adults and patients taking diuretics are at increased risk."
       ],
       "warnings_zh": [
         "HLA-B*1502 基因篩檢：強烈建議亞洲血統患者於開始用藥前篩檢。",
-        "CYP3A4 自體誘導：會自體誘導自身的肝臟代謝，於用藥前 3-5 週內使半衰期逐漸縮短。"
+        "CYP3A4 自體誘導：會自體誘導自身的肝臟代謝，於用藥前 3-5 週內使半衰期逐漸縮短。",
+        "嚴重皮膚反應：固定型藥疹（FDE）可表現為再次接觸致敏藥物時，在相同部位反覆出現界線清楚的皮膚斑塊。反覆接觸本藥可能進展為全身大皰型固定型藥疹（GBFDE），其臨床表現可能類似 SJS/TEN。一旦出現皮疹即應停用 carbamazepine，除非已明確判定皮疹與本藥無關。若懷疑 SJS/TEN、FDE 或 GBFDE，不得重新使用本藥，並應考慮替代治療。應立即聯絡開藥醫師處理停藥事宜，因癲癇患者突然停藥可能誘發癲癇發作或癲癇重積狀態。若懷疑 SJS/TEN 或 GBFDE，應立即接受急診評估。",
+        "HLA-A*3101（HLA-A*31:01）：與 carbamazepine 相關過敏反應具有中度關聯，包括 SJS/TEN、斑丘疹及 DRESS。已知攜帶此等位基因的患者，用藥前須審慎權衡治療效益與風險。HLA 檢測陰性並不代表完全沒有發生過敏反應的風險。",
+        "低血鈉風險，常與抗利尿激素分泌不當症候群（SIADH）相關。高齡患者及使用利尿劑者風險較高。"
       ],
       "contraindications_en": [
         "History of bone marrow depression",
         "Hypersensitivity to carbamazepine or tricyclic compounds",
-        "Co-administration with or within 14 days of MAOIs"
+        "Co-administration with or within 14 days of MAOIs",
+        "Coadministration with nefazodone"
       ],
       "contraindications_zh": [
         "骨髓抑制病史",
         "對卡馬西平或三環類化合物過敏",
-        "併用或 14 天內曾使用 MAO 抑制劑"
+        "併用或 14 天內曾使用 MAO 抑制劑",
+        "與 nefazodone 併用"
       ],
       "pregnancy_lactation_en": "Pregnancy Category D. Causes major congenital malformations (neural tube defects / spina bifida).",
       "pregnancy_lactation_zh": "懷孕級別 D。造成重大先天性畸形（神經管缺陷 / 脊柱裂）。",
-      "renal_considerations_en": "Monitor renal function and serum sodium; clearance may be altered.",
-      "hepatic_considerations_en": "Contraindicated in active severe hepatic disease; baseline and periodic LFTs required.",
+      "renal_considerations_en": "Baseline and periodic complete urinalysis and blood urea nitrogen (BUN) testing are recommended because renal dysfunction has been reported. Carefully assess treatment benefits and risks in patients with previous renal damage.",
+      "hepatic_considerations_en": "Liver function must be assessed before treatment and periodically thereafter, particularly in patients with a history of liver disease. Carefully assess the benefits and risks before prescribing to patients with previous hepatic damage. Discontinue carbamazepine, based on clinical judgment, when new or worsening clinical or laboratory evidence of hepatic dysfunction or injury warrants withdrawal, or in the presence of active liver disease. Avoid use in patients with a history of hepatic porphyria.",
       "monitoring_requirements_en": "Monitor baseline CBC & platelet count, LFTs, serum sodium, HLA-B*1502 status, and therapeutic levels (4-12 mcg/mL).",
       "drug_interactions_graded": [
         {
@@ -4611,8 +4621,7 @@
         }
       ],
       "integrative_clinical_flags": [
-        "sedation_dizziness",
-        "electrolyte_hypokalemia"
+        "sedation_dizziness"
       ],
       "tcm_relation_note_zh": "Carbamazepine 為三叉神經痛（中醫面痛、頭風）首選西藥。具經典黑框警告「再生不良性貧血」與 HLA-B*1502 基因型史蒂芬斯-強森症候群（SJS）毒性。中醫診治三叉神經痛患者，須詢問基因篩檢與全血球複查狀況。",
       "board_priority": "high",
@@ -4654,10 +4663,12 @@
           "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ],
         "renal_considerations_en": [
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PREGNANCY"
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS"
         ],
         "hepatic_considerations_en": [
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PREGNANCY"
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS"
         ],
         "physiologic_effect_en": [
           "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#MECHANISM_OF_ACTION"
@@ -4670,7 +4681,7 @@
       "medlineplus_scope": "ingredient_broad",
       "physiologic_effect_en": "In animal models carbamazepine reduces polysynaptic responses and blocks post-tetanic potentiation, depresses thalamic potential and bulbar and polysynaptic reflexes, and greatly reduces or abolishes pain induced by stimulation of the infraorbital nerve. The label states that the mechanism of action remains unknown.",
       "physiologic_effect_zh": "在動物模式中,carbamazepine 可減少多突觸反應並阻斷強直後增益,抑制視丘電位與延腦、多突觸反射,且能大幅減輕或消除刺激眶下神經所誘發的疼痛。標籤明載其作用機轉仍屬未知。",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-12-24"
     },
     {
       "id": "drug.ethosuximide",
