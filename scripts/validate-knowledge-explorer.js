@@ -40,3 +40,30 @@ assert(graph.edges.get("pattern.heart_kidney_not_communicating").has("point/EX-H
 assert(!graph.edges.get("sym.headache").has("point/EX-HN16"));
 console.log("Direct record pairs",directed/2,"unresolved", [...graph.gaps].map(([id,s])=>[id,...s]));
 console.log("Zero direct links",K.symptoms.records.filter(s=>!graph.edges.get(s.id).size).map(s=>s.id));
+
+/* 症狀樹:每一層的每一筆都要是 graph 裡真有的直接關聯;治療知識沒選證型不給;未解析引用不得變多 */
+const has=(a,b)=>graph.edges.get(a)?.has(b);
+let steps=0;
+for(const [id,{kind}] of graph.nodes) {
+  if(!E.LAYERS[kind]) { assert.equal(E.walk(K,graph,id),null); continue; }
+  const w=E.walk(K,graph,id);
+  assert.deepEqual(w.layers,E.LAYERS[kind]);
+  assert.equal(w.treatment.length>0&&kind!=="pattern",false,id+" 沒選證型就給了治療知識");
+  if(kind==="point"||kind==="formula") assert.equal(w.symptom.length+w.condition.length,0,id+" 沒選證型就列了症狀或病症");
+  const picks=[{},...w.condition.slice(0,3).map(x=>({condition:x.to})),...w.pattern.slice(0,3).map(x=>({pattern:x.to})),{condition:"cond.not_here",pattern:"pattern.not_here"}];
+  for(const pick of picks) {
+    const v=E.walk(K,graph,id,pick);
+    for(const layer of ["condition","exam","pattern","treatment","symptom","herb","tdis","differ"]) for(const x of v[layer]) {
+      assert(graph.nodes.has(x.to)); if(x.to===id)continue;
+      assert(x.via&&has(x.via,x.to),[id,layer,x.to,"不是直接關聯"].join(" ")); steps++;
+    }
+    for(const x of v.treatment) assert(has(v.chosenPattern,x.to));
+    if(pick.condition==="cond.not_here") assert.equal(v.chosenCondition+(kind==="pattern"?"":v.chosenPattern),"");
+    if(kind==="symptom"&&(K.symptoms.records.find(s=>s.id===id).red_flags_zh||[]).length) assert(v.flags.some(x=>x.to===id),id+" 的警訊不見了");
+  }
+}
+const shoulder=E.walk(K,graph,"sym.shoulder_pain");
+assert(shoulder.condition.length&&shoulder.exam.length&&shoulder.flags.length&&shoulder.pattern.length&&!shoulder.treatment.length);
+const unresolved=[...graph.gaps.values()].reduce((n,s)=>n+s.size,0);
+assert(unresolved<=5,"未解析引用 "+unresolved+" 筆,超過 5");
+console.log("Symptom path links checked",steps,"unresolved",unresolved);

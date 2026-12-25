@@ -438,6 +438,9 @@ jobs:
       # Provider 行(含全形冒號)不是問題且與診前單一致、知識卡反查只回有答案的、雲端鍵受保護且在 D1 備份裡。虛構病例 + 真知識庫。
       - name: learning queue (derived items, state-only storage, merge same question, one-click status, card back-links)
         run: node scripts/validate-learning-queue.js
+      # 就診日期改過或那一診被刪掉,學習筆記會從病例上無聲消失 → 學習佇列要列出來(只列,不改不刪)。跑真正的畫面程式,附負控。虛構病例。
+      - name: learning notes that no longer match a visit are listed, not silently hidden
+        run: node scripts/test-learning-audit-ui.js
       # ★ 病例深入研究資料層(2026-12-02 Phase B3;畫面歸 Codex):只看 ★、不產生任何反思文字(提示只是欄位名)、
       # 欄位清單跟 app.js CASE_REFLECTION_QUESTIONS / SOAP 正規化 / 表單逐字一致、「若無效」預測配下一診判定、不改輸入。虛構病例。
       - name: deep-study data layer for starred cases (no generated text, field lists match app.js, prediction pairing)
@@ -966,6 +969,15 @@ jobs:
         run: node scripts/build-board-tags.js --check
       - name: school exam scope selectors resolve and never pose as an official blueprint
         run: node scripts/validate-school-exam-scope.js
+      # 入診考學習頁(C11 T2):課件引文真的在那一頁、穴位代碼存在且與卡片分類一致、題庫不重複有答案、
+      # 每頁中英文都畫得出來、進度讀不懂時唯讀不覆寫、不連網不碰病例。
+      - name: clinic entry exam pages (quotes on cited pages, codes resolve, progress never overwritten)
+        run: node scripts/validate-study-cee.js
+      - name: school course topics panel (17 topics, gaps shown, filters)
+        run: node scripts/validate-school-study-ui.js
+      # 症狀樹(C11 T4):每一層都是卡片上真有的直接關聯、沒選證型不給治療知識、未解析引用 ≤ 5。
+      - name: knowledge explorer and symptom path (direct links only, unresolved references capped)
+        run: node scripts/validate-knowledge-explorer.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: ids, field names and file paths are turned into card names before they reach the reader
