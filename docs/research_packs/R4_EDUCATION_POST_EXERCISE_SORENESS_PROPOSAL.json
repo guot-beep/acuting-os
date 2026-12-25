@@ -1,0 +1,200 @@
+{
+  "schema": "acuting-r4-education-proposal-v1",
+  "status": "PROPOSED — 未核准,不可交給病人",
+  "base": {
+    "ref": "origin/antigravity/p08-patient-education-research-20261216",
+    "sha": "1cf9e82f050a8cd4b179b500655df5b564d5fa02",
+    "file": "data/staging/package08/r4/r4_modules_15.json"
+  },
+  "modules": [
+    {
+      "id": "edu.post_exercise_soreness",
+      "title_en": "Post-Exercise Muscle Soreness Recovery",
+      "title_zh": "運動後肌肉痠痛恢復照護",
+      "review_status": "draft",
+      "auto_selectable": false,
+      "mode_b_enabled": false,
+      "external_image": "allowed",
+      "illustration_scene_en": "Person walking at an easy pace on a flat path and carrying a water bottle",
+      "trigger_refs": [
+        "sym.myalgia"
+      ],
+      "actions": [
+        {
+          "action_id": "edu.post_exercise_soreness.active_recovery",
+          "domain": "exercise_and_mobility",
+          "evidence_layer": "evidence_informed",
+          "evidence_status": "source_verified",
+          "source_ids": [
+            "pmid_29755363",
+            "medlineplus_myalgia"
+          ],
+          "requires": [
+            "functional.fallRisk"
+          ],
+          "instruction_en": "If the soreness is mild and you have none of the warning signs on this sheet, keep moving gently, such as easy walking. When it settles, start again slowly and build up little by little.",
+          "instruction_zh": "痠痛輕微、也沒有這張單子上的任何警訊時，可以做輕鬆的活動，例如慢慢散步。等痠痛緩解後，再從少量開始，慢慢加回訓練量。"
+        },
+        {
+          "action_id": "edu.post_exercise_soreness.hydration",
+          "domain": "home_self_care",
+          "evidence_layer": "clinical_safety",
+          "evidence_status": "source_verified",
+          "source_ids": [
+            "medlineplus_myalgia",
+            "medlineplus_rhabdo",
+            "cdc_rhabdo_prevention"
+          ],
+          "requires": [],
+          "instruction_en": "Drink water before, during and after exercise. If your doctor has told you to limit fluids, follow that limit instead.",
+          "instruction_zh": "運動前、運動中、運動後都要喝水。如果醫師要你限制水分，就照醫師說的量。"
+        },
+        {
+          "action_id": "edu.post_exercise_soreness.what_to_expect",
+          "domain": "practical_daily_tips",
+          "evidence_layer": "evidence_informed",
+          "evidence_status": "source_verified",
+          "source_ids": [
+            "pmid_30537791",
+            "cdc_rhabdo_signs"
+          ],
+          "requires": [],
+          "instruction_en": "Ordinary soreness after exercise is usually worst at 48 to 72 hours, then eases. A serious muscle injury can also start hours to days later, so timing alone cannot tell them apart. Check the warning signs on this sheet every day until the soreness is gone.",
+          "instruction_zh": "一般的運動後痠痛，通常在 48 到 72 小時最明顯，之後慢慢好轉。但嚴重的肌肉損傷也可能過幾小時到幾天才出現症狀，不能只看時間分辨。痠痛消失之前，請每天對照這張單子上的警訊。"
+        }
+      ],
+      "defined_red_flags": [
+        {
+          "tier": "emergency",
+          "text_en": "If post-exercise muscle pain is accompanied by new muscle weakness (an actual loss of muscle strength rather than ordinary fatigue) or reduced urine output compared with usual, call 911 or the local emergency number immediately. Do not wait for weakness to worsen or urine output to decrease dramatically.",
+          "text_zh": "運動後肌肉疼痛若合併新出現的肌肉無力（實際肌力下降，而非單純疲倦）或尿量比平常減少，立即撥打911或當地急救電話。不要等待無力加重或尿量銳減才求助。"
+        },
+        {
+          "tier": "emergency",
+          "text_en": "Also call 911 for muscle pain with any of these: a body part you cannot move; trouble breathing or swallowing; chest pain, a new pounding or irregular heartbeat, fainting or a seizure; vomiting; sudden weight gain or swelling from fluid; a very stiff neck or high fever.",
+          "text_zh": "肌肉痛合併以下任何一項，也要立刻打 911：身體某個部位不能動；呼吸或吞嚥困難；胸痛、新出現的心悸（心跳很重或不規則）、昏倒或抽搐；嘔吐；體重突然增加或水腫；脖子很僵硬或發高燒。"
+        },
+        {
+          "tier": "emergency",
+          "text_en": "Stop exercising and go to the emergency room now for any one of these: pain much worse than expected for what you did; dark urine, like tea or cola; or unusual tiredness that keeps you from things you could do before. Ask for a CK (creatine kinase) blood test, repeated if needed. Normal urine color or one early normal CK test does not rule out a serious muscle injury (rhabdomyolysis).",
+          "text_zh": "有以下任何一項，立刻停止運動並去急診：痛得遠超過這次活動該有的程度；尿色變深，像茶或可樂；異常疲倦，連平常做得到的事都做不完。請急診抽血檢查 CK（肌酸激酶），必要時重複檢查。尿色正常，或早期一次 CK 正常，都不能排除嚴重的肌肉損傷（橫紋肌溶解症）。"
+        },
+        {
+          "tier": "emergency",
+          "text_en": "Also go to the emergency room now for any one of these: severe muscle pain that has no clear cause, starts suddenly, or keeps getting worse; severe pain that gets much worse when the muscle is stretched, especially with swelling, tightness or tingling; an arm or leg that suddenly turns pale, cold or numb; or redness and swelling spreading quickly with severe pain. If you cannot get there safely, call 911.",
+          "text_zh": "有以下任何一項，也要立刻去急診：找不到原因、突然發作，或一直加重的劇烈肌肉痛；已經很痛，一拉到那塊肌肉又痛得更厲害，特別是又腫、又緊或刺麻時；手或腳突然變蒼白、冰冷或麻木；紅腫很快擴散，而且非常痛。沒辦法安全到急診，就打 911。"
+        },
+        {
+          "tier": "same_day",
+          "text_en": "If you have none of the signs above, contact a medical provider the same day if: the sore area is red, warm or swollen; you have a tick bite or a rash; you have new pain where your circulation was already poor; or the pain began after you started a medicine or changed its dose, such as a statin (a cholesterol medicine). Ask the prescriber that same day whether to pause it.",
+          "text_zh": "沒有上面的警訊，但有以下任何一項，當天就聯絡醫師：痠痛的地方發紅、發熱或腫起來；被蜱蟲叮咬過，或出現皮疹；原本血液循環就不好的地方，出現新的疼痛；開始用某種藥或改變劑量後才痛，例如降膽固醇的 statin。那種藥要不要先停，當天就問開藥醫師。"
+        },
+        {
+          "tier": "routine_follow_up",
+          "text_en": "Make an appointment if you have none of the signs above but the soreness lasts more than 3 days, or muscle pain keeps coming back after light activity. If a sign above appears, do not wait.",
+          "text_zh": "沒有上面任何警訊，但痠痛超過 3 天，或輕微活動後肌肉痛一再發作，請預約就診。一出現上面的警訊，就不要等到預約的日子。"
+        }
+      ],
+      "contraindications": [
+        {
+          "text_en": "If you have any sign that calls for 911 or the emergency room, do not exercise, get a massage, or have acupuncture. Get medical care first.",
+          "text_zh": "出現任何要打 911 或去急診的警訊時，不要運動、按摩、推拿或針灸，先就醫。"
+        },
+        {
+          "text_en": "While you are still in pain, do not do high-impact exercise, lift weights, or exercise in the heat.",
+          "text_zh": "還在痛的時候，不要做高衝擊運動或重量訓練，也不要在很熱的地方運動。"
+        },
+        {
+          "text_en": "If you are recovering from rhabdomyolysis, do not go back to exercise, massage or acupuncture until your treating doctor agrees.",
+          "text_zh": "橫紋肌溶解症還在恢復的人，要等主治醫師同意，才能恢復運動、按摩、推拿或針灸。"
+        }
+      ],
+      "stop_conditions": [
+        {
+          "text_en": "Stop right away if the pain turns sharp, gets worse, or one side swells more than the other, or if any warning sign on this sheet appears, even if your urine looks normal.",
+          "text_zh": "變成尖銳痛、越來越痛、有一邊比另一邊腫，或出現這張單子上的任何警訊，就立刻停下來，尿色看起來正常也一樣。"
+        }
+      ],
+      "teach_back_en": "Which signs after exercise mean you should call 911, and which mean you should go to the emergency room?",
+      "teach_back_zh": "運動後出現哪些情況要打 911？哪些情況要馬上去急診？",
+      "sources": [
+        {
+          "id": "medlineplus_myalgia",
+          "type": "url",
+          "locator": "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm"
+        },
+        {
+          "id": "medlineplus_rhabdo",
+          "type": "url",
+          "locator": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm"
+        },
+        {
+          "id": "cdc_rhabdo_signs",
+          "type": "url",
+          "locator": "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html"
+        },
+        {
+          "id": "cdc_rhabdo_prevention",
+          "type": "url",
+          "locator": "CDC/NIOSH: Reducing Risk for Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/prevention/index.html"
+        },
+        {
+          "id": "cdc_rhabdo_about",
+          "type": "url",
+          "locator": "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html"
+        },
+        {
+          "id": "cdc_rhabdo_treatment",
+          "type": "url",
+          "locator": "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html"
+        },
+        {
+          "id": "medlineplus_palpitations",
+          "type": "url",
+          "locator": "MedlinePlus: Heart palpitations — https://medlineplus.gov/ency/article/003081.htm"
+        },
+        {
+          "id": "aaos_compartment",
+          "type": "url",
+          "locator": "AAOS OrthoInfo: Compartment Syndrome — https://orthoinfo.aaos.org/en/diseases--conditions/compartment-syndrome/"
+        },
+        {
+          "id": "svs_limb_ischemia",
+          "type": "url",
+          "locator": "Society for Vascular Surgery: Acute Limb Ischemia — https://vascular.org/patients-and-referring-physicians/conditions/acute-limb-ischemia"
+        },
+        {
+          "id": "cdc_necrotizing_fasciitis",
+          "type": "url",
+          "locator": "CDC: About Necrotizing Fasciitis — https://www.cdc.gov/group-a-strep/about/necrotizing-fasciitis.html"
+        },
+        {
+          "id": "medlineplus_gsd5",
+          "type": "url",
+          "locator": "MedlinePlus Genetics: Glycogen storage disease type V — https://medlineplus.gov/genetics/condition/glycogen-storage-disease-type-v/"
+        },
+        {
+          "id": "lipitor_label",
+          "type": "dailymed",
+          "locator": "LIPITOR (atorvastatin), section 17 and Patient Information, muscle problems — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65"
+        },
+        {
+          "id": "pmid_29755363",
+          "type": "pubmed",
+          "locator": "PMID 29755363 — Dupuy et al., Front Physiol 2018 (99 studies; full text PMC5932411)"
+        },
+        {
+          "id": "pmid_30537791",
+          "type": "pubmed",
+          "locator": "PMID 30537791 — Advances in Delayed-Onset Muscle Soreness Part I, 2018 (abstract)"
+        },
+        {
+          "id": "pmid_19005354",
+          "type": "pubmed",
+          "locator": "PMID 19005354 — Return to physical activity after exertional rhabdomyolysis, 2008 (abstract)"
+        }
+      ],
+      "translations": {}
+    }
+  ]
+}
