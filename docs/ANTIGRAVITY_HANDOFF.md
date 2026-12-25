@@ -17,7 +17,7 @@
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 49(Ting 44 · SOL/安全 40)· 退件 4 | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `867dca86`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張待核准(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `867dca86`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張已入庫(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -193,10 +193,7 @@
 - **日、韓、西、俄、越五語 700/700 條是「AI 草稿」標籤加英文原文,沒有翻譯。** `zh-Hans` 半轉換。契約檢查只看格式,15/15 PASS 看不出來。沒翻就留空寫進 `gaps`。
 - `edu.post_exercise_soreness` 五處:快速加重的無力要列 911,不是當天就醫;例行回診 7 天,來源是超過 3 天;高峰 24–72 小時,來源是 48–72;要寫「尿色正常也不能排除」;PMID 30537791 不支持主動恢復的建議。
 - **SOL 2026-12-24 的分級比現稿嚴**:`edu.post_exercise_soreness` 不可再用「快速加重的無力」「尿量銳減」當門檻;有肌肉無力、尿量比平常少就打 911。中英定稿在上面那份原文的 Q-B,照抄;這只核准這一句,不是整個模組。
-- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)SOL 2026-12-24 覆審通過([原文](research_packs/sol_batches_20261224/sol_verdict_c1_rev3_20261224.md)),revision 4 在分支 `claude/sol-c1-verdict-20261224`,等 Ting 同意入庫。核准檔照原話寫好後才跑:
-```bash
-node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_cards.patch.json --approvals data/ingest/approvals/<核准檔>.json
-```
+- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)已於 2026-12-24 入庫(SOL 覆審核准、Ting「入庫並上線」,[原文](research_packs/sol_batches_20261224/sol_verdict_c1_rev3_20261224.md))。不要再送、不要再改稿。
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
