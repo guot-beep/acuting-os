@@ -20,20 +20,20 @@
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3843,
+    "needs_approval": 3864,
     "blocked": 0,
     "awaiting": {
-      "ting": 1281,
-      "sol": 1794,
-      "clinical_safety": 1794
+      "ting": 1297,
+      "sol": 1815,
+      "clinical_safety": 1815
     },
     "no_sol_or_ting_gate": 1593,
     "superseded_items": 60,
-    "returned_by_review": 101,
+    "returned_by_review": 80,
     "by_class": {
       "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 101,
-      "C_clinical_safety": 1794,
+      "B_shape_or_evidence_returned": 80,
+      "C_clinical_safety": 1815,
       "D_ting": 2049,
       "E_superseded": 60
     }
@@ -144,7 +144,7 @@
     {
       "package_id": "package08",
       "branch": "antigravity/p08-patient-education-research-20261216",
-      "head_sha": "867dca86",
+      "head_sha": "51a96b57",
       "base_main_sha": "cc267d8e",
       "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev8);R4 子包:個人化衛教 15 模組、8 語言、插圖規格(SOL-ANTI-20261221-R4)",
       "record_count": "15 主題",
@@ -156,7 +156,7 @@
       "blockers": [
         "正式上線繼續暫停(Production Authorization = NOT_GRANTED);Ting 2026-12-22 只解除研究與 staging",
         "R4 十五模組只有中英文:日、韓、西、俄、越與 zh-Hans 的假譯文已清空(867dca86),還沒有真正的翻譯",
-        "第 15 題 edu.post_exercise_soreness 五處已改(867dca86),剩兩處用字:tick bite 要譯「蜱蟲叮咬」、「症兆」改「徵兆」",
+        "第 15 題 edu.post_exercise_soreness 用字已全部改對(51a96b57)",
         "SOL 未驗收;驗收前不開放選取",
         "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層"
       ],
@@ -1462,7 +1462,7 @@
           "clinical_safety": 73
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 14,
+        "returned_by_review": 10,
         "superseded": 54,
         "note": "數字以 claude_lift 為準"
       },
@@ -1474,7 +1474,7 @@
     {
       "package_id": "package21_batch2",
       "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-      "head_sha": "67ce6eb3",
+      "head_sha": "e3b403dc",
       "base_main_sha": "3c58a110",
       "scope": "臨床安全證據續:其餘病症紅旗來源、登記檔 40 條 rf.* 引文",
       "record_count": "200",
@@ -1487,11 +1487,11 @@
       "touches_outside_staging": false,
       "architecture_review": "pending",
       "blockers": [
-        "登記檔 40 條:8 條有整條依據、放 non_whitelist_evidence;32 條退件",
+        "登記檔 40 條:第十二輪再收 5 條,還退 27 條",
         "病症紅旗來源跟 package21 併在同一份 claude_lift",
         "provenance_status 不改",
         "SOL + 臨床安全未核准",
-        "第十輪退件重交 15 條:收 12(5 張病症卡 10 條、登記檔 2 條,說過頭的已改),更年期泌尿生殖症候群 2 條與子宮肌瘤 1 條仍退"
+        "第十二輪重交 21 條全收:PMID、PMC 編號與引句對過;文獻沒寫到的部分已標「established biomedical knowledge」。病症紅旗來源的退件清完"
       ],
       "staging_dir": "data/staging/package21_batch2",
       "merges_clean_with_main": true,
@@ -1504,19 +1504,20 @@
           "batch8_red_flags_final12_conditions.patch.json",
           "batch9_registry_final12_red_flags.patch.json",
           "p21_returned_conditions_recovery.patch.json",
-          "p21_returned_rf_recovery.patch.json"
+          "p21_returned_rf_recovery.patch.json",
+          "p21_r12_recovery.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 156,
+        "needs_approval": 177,
         "blocked": 0,
         "awaiting": {
-          "architecture": 156,
-          "ting": 148,
-          "sol": 156,
-          "clinical_safety": 156
+          "architecture": 177,
+          "ting": 164,
+          "sol": 177,
+          "clinical_safety": 177
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 44,
+        "returned_by_review": 27,
         "superseded": 0,
         "note": "數字以 claude_lift 為準"
       },
