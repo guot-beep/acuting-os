@@ -5,18 +5,6 @@
   "rule_zh": "白名單以外的出處放 non_whitelist_evidence;填進 evidence 會被登記表驗證器擋(RF5),卡片也會少掉「查無官方出處」。",
   "condition_sources_returned": [
     {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_en",
-      "record_id": "cond.multiple_system_atrophy",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42444112 Prospective Validation of the Movement Disorder Society Prodromal Multiple System Atrophy Criteria in Pure Autonomic Failure."
-    },
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_zh",
-      "record_id": "cond.multiple_system_atrophy",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42444112 Prospective Validation of the Movement Disorder Society Prodromal Multiple System Atrophy Criteria in Pure Autonomic Failure."
-    },
-    {
       "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
       "record_id": "cond.vocal_cord_dysfunction",
       "field": "field_sources.red_flags_en",
@@ -41,40 +29,16 @@
       "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43114038 Management of Fistula in Ano-Can We Optimise Management?"
     },
     {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_en",
-      "record_id": "cond.rectal_prolapse",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43001538 The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse."
-    },
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_zh",
-      "record_id": "cond.rectal_prolapse",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43001538 The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse."
-    },
-    {
       "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
       "record_id": "cond.genitourinary_syndrome_menopause",
       "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause"
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause 12/24 重交(PMID 35576939)仍退:期刊寫成 Medicina,其實是 RBGO Gynecology & Obstetrics;文中只說「使用陰道雌激素期間出現停經後出血要評估」,沒講排除子宮內膜或子宮頸病變,也沒講分泌物;第 2、3 條找不到。"
     },
     {
       "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
       "record_id": "cond.genitourinary_syndrome_menopause",
       "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause"
-    },
-    {
-      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_en",
-      "record_id": "cond.patellar_tendinopathy",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42881687 Clinical Management of Patellar Tendinopathy in Athletes: A Narrative Review of Diagnosis, Treatment, and Return to Sport."
-    },
-    {
-      "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_zh",
-      "record_id": "cond.patellar_tendinopathy",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42881687 Clinical Management of Patellar Tendinopathy in Athletes: A Narrative Review of Diagnosis, Treatment, and Return to Sport."
+      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause 12/24 重交(PMID 35576939)仍退:期刊寫成 Medicina,其實是 RBGO Gynecology & Obstetrics;文中只說「使用陰道雌激素期間出現停經後出血要評估」,沒講排除子宮內膜或子宮頸病變,也沒講分泌物;第 2、3 條找不到。"
     },
     {
       "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_en",
@@ -101,18 +65,6 @@
       "reason_zh": "2 條紅旗在引用的文獻裡一條都找不到。引用:42144272 Epidemiological, Clinical and Allergic Profile of Patients With Dyshidrotic Eczema (Acute and Recurrent Vesicular Dermatitis): Evaluation of the Spanish Registry of Research in Contact Dermatitis and Cutaneous Allergy (REIDAC)."
     },
     {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_en",
-      "record_id": "cond.prolonged_grief_disorder",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42576470 Prolonged grief disorder in end-of-life care: current literature and future directions."
-    },
-    {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_zh",
-      "record_id": "cond.prolonged_grief_disorder",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42576470 Prolonged grief disorder in end-of-life care: current literature and future directions."
-    },
-    {
       "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_en",
       "record_id": "cond.excoriation_disorder",
       "field": "field_sources.red_flags_en",
@@ -123,18 +75,6 @@
       "record_id": "cond.excoriation_disorder",
       "field": "field_sources.red_flags_zh",
       "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42858128 Excoriation (Skin-Picking) Disorder: A Comprehensive Review"
-    },
-    {
-      "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_en",
-      "record_id": "cond.hyperventilation_syndrome",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42151863 A comprehensive comparison of primary hyperventilation syndrome versus hyperventilation syndrome secondary to respiratory infections.;19127893 [The hyperventilation syndrome]."
-    },
-    {
-      "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_zh",
-      "record_id": "cond.hyperventilation_syndrome",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42151863 A comprehensive comparison of primary hyperventilation syndrome versus hyperventilation syndrome secondary to respiratory infections.;19127893 [The hyperventilation syndrome]."
     },
     {
       "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_en",
@@ -256,7 +196,7 @@
       "item_id": "package21_batch2.batch9.rf.uterine_fibroids.legacy03.evidence",
       "record_id": "rf.uterine_fibroids.legacy03",
       "field": "evidence",
-      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
+      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到 12/24 重交(PMID 42942324)仍退:引句講近停經期快速長大;「停經後仍長大」只有一個個案,而且那位不是肉瘤。同一篇還寫快速長大的證據不一致,交件沒有提。"
     },
     {
       "item_id": "package21_batch2.batch9.rf.diminished_ovarian_reserve.legacy02.evidence",
@@ -299,20 +239,6 @@
       "record_id": "rf.tmd.legacy03",
       "field": "evidence",
       "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
-    },
-    {
-      "item_id": "package21_batch2.batch7.rf.endometriosis.legacy02.evidence",
-      "record_id": "rf.endometriosis.legacy02",
-      "field": "evidence",
-      "reason_zh": "只找到一部分依據(只講到腸,膀胱沒有)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
-      "partial_evidence": {
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/33620854/",
-        "source_org": "StatPearls (NCBI Bookshelf)",
-        "page_title": "Endometriosis",
-        "section": "History and Physical",
-        "quote_en": "can produce gastrointestinal symptoms or cyclic rectal bleeding",
-        "retrieved_at": "2026-12-24"
-      }
     },
     {
       "item_id": "package21_batch2.batch7.rf.frozen_shoulder.legacy02.evidence",
@@ -439,20 +365,6 @@
         "quote_en": "often cause mechanical symptoms such as locking, restricted motion, and pain",
         "retrieved_at": "2026-12-24"
       }
-    },
-    {
-      "item_id": "package21_batch2.batch9.rf.meniscus_injury.legacy02.evidence",
-      "record_id": "rf.meniscus_injury.legacy02",
-      "field": "evidence",
-      "reason_zh": "只找到一部分依據(只寫常合併前十字韌帶斷裂,沒提關節積血或骨軟骨骨折)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
-      "partial_evidence": {
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/30252255/",
-        "source_org": "StatPearls (NCBI Bookshelf)",
-        "page_title": "Hemarthrosis",
-        "section": "History and Physical",
-        "quote_en": "Anterior cruciate ligament rupture is the most common associated injury",
-        "retrieved_at": "2026-12-24"
-      }
     }
   ],
   "verdict_by_card_zh": "1=文獻裡找得到,0=找不到;順序同卡片 red_flags_en",
@@ -468,14 +380,14 @@
     "cond.cubital_tunnel_syndrome": "100",
     "cond.peroneal_nerve_entrapment": "011",
     "cond.radial_nerve_palsy": "101",
-    "cond.multiple_system_atrophy": "000",
+    "cond.multiple_system_atrophy": "010",
     "cond.hypersensitivity_pneumonitis": "1111",
     "cond.emphysema": "1111",
     "cond.pneumoconiosis": "1111",
     "cond.vocal_cord_dysfunction": "000",
     "cond.gastroparesis": "10111",
     "cond.anal_fistula": "000",
-    "cond.rectal_prolapse": "0000",
+    "cond.rectal_prolapse": "1000",
     "cond.genitourinary_syndrome_menopause": "000",
     "cond.pelvic_organ_prolapse": "0010",
     "cond.endometrial_polyp": "101",
@@ -488,7 +400,7 @@
     "cond.si_joint_dysfunction": "1111",
     "cond.subacromial_impingement": "0001",
     "cond.shoulder_labral_tear": "0011",
-    "cond.patellar_tendinopathy": "000",
+    "cond.patellar_tendinopathy": "100",
     "cond.shin_splints": "1110",
     "cond.generalized_osteoarthritis": "0010",
     "cond.shoulder_instability": "0110",
@@ -521,7 +433,7 @@
     "cond.seasonal_affective_disorder": "100",
     "cond.tourette_syndrome": "1111",
     "cond.trichotillomania": "1010",
-    "cond.prolonged_grief_disorder": "000",
+    "cond.prolonged_grief_disorder": "100",
     "cond.separation_anxiety_disorder": "011",
     "cond.excoriation_disorder": "0000",
     "cond.acute_stress_disorder": "1111",
@@ -571,5 +483,110 @@
     "cond.vocal_cord_paralysis": "111",
     "cond.impetigo": "1111",
     "cond.furuncle_carbuncle": "1101"
+  },
+  "recovered_2026_12_24": {
+    "note_zh": "重交後收下的條目,修正稿在 data/staging/queue_lift_20261223/p21_returned_recovery.patch.json;保留原退件理由備查",
+    "items": [
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_en",
+        "record_id": "cond.multiple_system_atrophy",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42444112 Prospective Validation of the Movement Disorder Society Prodromal Multiple System Atrophy Criteria in Pure Autonomic Failure.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.multiple_system_atrophy.field_sources.red_flags_zh",
+        "record_id": "cond.multiple_system_atrophy",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42444112 Prospective Validation of the Movement Disorder Society Prodromal Multiple System Atrophy Criteria in Pure Autonomic Failure.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_en",
+        "record_id": "cond.rectal_prolapse",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43001538 The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.rectal_prolapse.field_sources.red_flags_zh",
+        "record_id": "cond.rectal_prolapse",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43001538 The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Surgical Management of Full-Thickness Rectal Prolapse.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_en",
+        "record_id": "cond.patellar_tendinopathy",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42881687 Clinical Management of Patellar Tendinopathy in Athletes: A Narrative Review of Diagnosis, Treatment, and Return to Sport.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch5_cardio_msk_uro_endo.cond.patellar_tendinopathy.field_sources.red_flags_zh",
+        "record_id": "cond.patellar_tendinopathy",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42881687 Clinical Management of Patellar Tendinopathy in Athletes: A Narrative Review of Diagnosis, Treatment, and Return to Sport.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_en",
+        "record_id": "cond.prolonged_grief_disorder",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42576470 Prolonged grief disorder in end-of-life care: current literature and future directions.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.prolonged_grief_disorder.field_sources.red_flags_zh",
+        "record_id": "cond.prolonged_grief_disorder",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42576470 Prolonged grief disorder in end-of-life care: current literature and future directions.",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_en",
+        "record_id": "cond.hyperventilation_syndrome",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42151863 A comprehensive comparison of primary hyperventilation syndrome versus hyperventilation syndrome secondary to respiratory infections.;19127893 [The hyperventilation syndrome].",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch8.cond.hyperventilation_syndrome.field_sources.red_flags_zh",
+        "record_id": "cond.hyperventilation_syndrome",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42151863 A comprehensive comparison of primary hyperventilation syndrome versus hyperventilation syndrome secondary to respiratory infections.;19127893 [The hyperventilation syndrome].",
+        "list": "condition_sources_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch7.rf.endometriosis.legacy02.evidence",
+        "record_id": "rf.endometriosis.legacy02",
+        "field": "evidence",
+        "reason_zh": "只找到一部分依據(只講到腸,膀胱沒有)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+        "partial_evidence": {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/33620854/",
+          "source_org": "StatPearls (NCBI Bookshelf)",
+          "page_title": "Endometriosis",
+          "section": "History and Physical",
+          "quote_en": "can produce gastrointestinal symptoms or cyclic rectal bleeding",
+          "retrieved_at": "2026-12-24"
+        },
+        "list": "registry_evidence_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch9.rf.meniscus_injury.legacy02.evidence",
+        "record_id": "rf.meniscus_injury.legacy02",
+        "field": "evidence",
+        "reason_zh": "只找到一部分依據(只寫常合併前十字韌帶斷裂,沒提關節積血或骨軟骨骨折)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+        "partial_evidence": {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/30252255/",
+          "source_org": "StatPearls (NCBI Bookshelf)",
+          "page_title": "Hemarthrosis",
+          "section": "History and Physical",
+          "quote_en": "Anterior cruciate ligament rupture is the most common associated injury",
+          "retrieved_at": "2026-12-24"
+        },
+        "list": "registry_evidence_returned"
+      }
+    ]
   }
 }
