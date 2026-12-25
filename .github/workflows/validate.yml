@@ -969,6 +969,15 @@ jobs:
         run: node scripts/build-board-tags.js --check
       - name: school exam scope selectors resolve and never pose as an official blueprint
         run: node scripts/validate-school-exam-scope.js
+      # 入診考學習頁(C11 T2):課件引文真的在那一頁、穴位代碼存在且與卡片分類一致、題庫不重複有答案、
+      # 每頁中英文都畫得出來、進度讀不懂時唯讀不覆寫、不連網不碰病例。
+      - name: clinic entry exam pages (quotes on cited pages, codes resolve, progress never overwritten)
+        run: node scripts/validate-study-cee.js
+      - name: school course topics panel (17 topics, gaps shown, filters)
+        run: node scripts/validate-school-study-ui.js
+      # 症狀樹(C11 T4):每一層都是卡片上真有的直接關聯、沒選證型不給治療知識、未解析引用 ≤ 5。
+      - name: knowledge explorer and symptom path (direct links only, unresolved references capped)
+        run: node scripts/validate-knowledge-explorer.js
       - name: card learning hints never leak field names or record ids to readers
         run: node scripts/validate-card-text-audience.js
       - name: ids, field names and file paths are turned into card names before they reach the reader
