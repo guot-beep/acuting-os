@@ -301,6 +301,8 @@ jobs:
         run: node scripts/knowledge-ingest.js queue --check
       - name: patient education contract (red flags, clinical states, D39 triggers, external image allowlist)
         run: node scripts/test-patient-education-contract.js
+      - name: patient education prototype (screen behaviour)
+        run: node scripts/test-patient-education-ui.js
 
       - name: CARE draft PHI export boundary (never claims a draft is clean)
         run: node scripts/validate-care-draft-phi.js
@@ -781,6 +783,10 @@ jobs:
       # 上面那支只看 redFlagRows 認不認得兩種形狀,看不到「有沒有人呼叫它」;這支跑真的渲染讀畫面。
       - name: TCM disease cards print their own red flags (real renderer, both languages, negative controls included)
         run: node scripts/test-tdis-red-flag-render.js
+      # 2026-12-24:436 張有針灸範圍的病症卡,221 張沒說來源、151 張拿沒提針灸的機構頁當來源。
+      # 這支跑真的渲染,每張卡都要剛好一行來源,沒有就印「未載明」。
+      - name: condition cards state where the acupuncture scope comes from (real renderer, both languages, negative controls included)
+        run: node scripts/test-scope-source-render.js
 
       # 2026-08-28:A1(a) 把方劑安全欄按方向拆成 contraindications_*/cautions_*,
       # 資料層零遺失、所有驗證器全綠、棘輪 flat —— 而卡面上少了 423 句,
@@ -821,6 +827,8 @@ jobs:
       # SQLite、寫進去、再讀回來逐欄比對,並印出 105 條規則的互斥分桶
       # (自動 70 / 逐條 28 / 有值就停 2 / 刻意不做 5,合計必須等於 105)。
       # 寫到 os.tmpdir(),不碰 repo,也不需要真實臨床資料。
+      - name: patient education data layer (unknown never becomes absent, append-only, immutable snapshot, round trip)
+        run: node scripts/test-education-data-layer.js
       - name: SQLite shadow export runs (mapping rules actually execute)
         run: node scripts/export-clinical-to-sqlite.js --self-test
 

@@ -12,7 +12,7 @@
 | 衛教模組 `edu.*`(零病人資料) | 現在:`data/staging/package08/r4/`(R4 是 P08 的子包,同一條分支)。正式集合預留 `data/patient_education/modules.json`(key `records`) | Antigravity → 閘門 → Claude 落庫 |
 | 這次就診選了哪些(P08 Schema 2) | `soap.avsSnapshots[]` 的草稿與定稿,不另開紀錄表 | 醫師在 checkout |
 | 下次追蹤(P08 Schema 3) | 下一次 SOAP 既有欄位:`ifIneffectivePlan`、`adverseEvents`、`outcomeMetrics`、`prePostScores` | 醫師 |
-| 臨床狀態、功能、語言、飲食(§4) | 病例的 additive 欄位,**尚未實作** | 醫師 / 病人自述 |
+| 臨床狀態、功能、語言、飲食(§4) | 病例的 additive 欄位(存檔層已接,`scripts/test-education-data-layer.js`;**還沒有畫面會寫**) | 醫師 / 病人自述 |
 
 正式集合**現在不登記**進 `scripts/lib/knowledge-collections.js`:那張表的規則是沒有正式檔就不登記。之前用
 `node scripts/patient-education-contract.js check <檔>` 自檢。第一批內容核准後,同一個 commit 做完這五件:
@@ -85,7 +85,7 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 
 這些 token 還**沒有**加進 `js/avs.js`;加的時候 AVS 建議庫驗證器要同一批改。
 
-### 三個欄位的最小格式(schema 提案,未實作)
+### 三個欄位的最小格式(存檔層已實作)
 
 查過病例現有欄位:沒有功能狀態、語言、飲食的結構化欄位,只有自由文字 `lifestyle`,所以確實要新增。`handoutPreference.language` 就是 P09 說的
 `patient_preferred_language`,只留這一個,不開第二個。
@@ -130,7 +130,7 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 
 | 步驟 | 畫面 | 呼叫 | 規則 |
 |---|---|---|---|
-| 1 最新病情 | checkout 帶出目前狀態 | `resolveClinicalState()`、`resolveThermalSensation()` | 「不知道」要顯示成「還沒問」,不能留白或顯示成「沒有」 |
+| 1 最新病情 | checkout 帶出目前狀態 | `resolveClinicalState()`、`resolveThermalSensation()`;每條 `requires` 一律問 `resolveRequirement()` | 「不知道」要顯示成「還沒問」,不能留白或顯示成「沒有」 |
 | 2 急症攔截 | 在所有衛教之前 | `assessRedFlags()` | 急症或當日就醫:不顯示生活衛教與外部 AI 按鈕。`manualConfirmationRequired`:停下來請醫師判斷 |
 | 3 候選建議 | 依結構化連結列出 | `collectTriggers()` | 只列候選,不預先勾選;不讀學習層 |
 | 4 選擇與編輯 | 醫師選 0–3 條 | `requires` 逐條對步驟 1 | 被擋的要顯示原因;醫師放行要寫理由。改過的文字標「醫師修改」,**不能進 Mode B**,翻譯也失效 |

@@ -87,6 +87,24 @@ function resolveThermalSensation(profile, site) {
   return rows.length && rows.every((r) => r.state === "intact") ? "intact" : "unknown";
 }
 
+/** 功能狀態只有「確認沒問題」才放行:沒問、問了不知道、有限制,都擋住需要它的那一條。 */
+const FUNCTIONAL_CLEAR = { mobilitySupport: "independent", visionFormat: "standard", handDexterity: "intact", fallRisk: "absent" };
+/**
+ * action.requires 裡的一個 key 現在擋不擋。畫面只問這一支,不自己分辨 safety / cond / functional。
+ * ctx = { clinicalStates, functionalStatus, visitId, evaluationDate, targetSite }
+ */
+function resolveRequirement(key, ctx = {}) {
+  if (/^(safety|cond)\./.test(String(key))) return resolveClinicalState(ctx.clinicalStates, key, ctx);
+  const field = String(key).replace(/^functional\./, "");
+  if (key === "functional.thermalSensation") {
+    const state = resolveThermalSensation(ctx.functionalStatus, ctx.targetSite);
+    return { key, state, blocks: state !== "intact", reason: state === "unknown" ? "site_not_asked" : "recorded" };
+  }
+  if (!Object.prototype.hasOwnProperty.call(FUNCTIONAL_CLEAR, field)) return { key, state: "unknown", blocks: true, reason: "requirement_unknown" };
+  const state = text(isObj(ctx.functionalStatus) ? ctx.functionalStatus[field] : "") || "unknown";
+  return { key, state, blocks: state !== FUNCTIONAL_CLEAR[field], reason: state === "unknown" ? "never_recorded" : "recorded" };
+}
+
 // ---------------------------------------------------------------------------
 // 觸發(契約 §5;D39)
 const TRIGGER_FIELDS = ["tcmPatternSelections", "westernConditionLinks", "easternDiseaseLinks", "symptomLinks"];
@@ -317,7 +335,7 @@ function buildPosterDraftPrompt(input) {
 }
 
 module.exports = { CONTRACT, DOMAINS, EVIDENCE_LAYERS, TIERS, REGISTRY_TIER, NEW_SAFETY_KEYS, EXISTING_SAFETY_KEYS, REJECTED_SAFETY_KEYS,
-  FUNCTIONAL_KEYS, PER_VISIT_KEYS, STATES, TRIGGER_FIELDS, resolveClinicalState, resolveThermalSensation, collectTriggers, assessRedFlags,
+  FUNCTIONAL_KEYS, PER_VISIT_KEYS, STATES, TRIGGER_FIELDS, resolveClinicalState, resolveThermalSensation, resolveRequirement, collectTriggers, assessRedFlags,
   BASE_LOCALES, EXTRA_LOCALES, sourceHash, localeDeliverable, checkModule, buildIllustrationPrompt, buildPosterDraftPrompt };
 
 // ---------------------------------------------------------------------------

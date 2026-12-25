@@ -1,3 +1,57 @@
+## 2026-12-24 — 衛教存檔層併入 main 並上線(Claude;Ting「CI 過了就併入 main 並上線」)
+
+- main `c4c5df61`:本機 191 步全過、分支 CI 通過;線上 8 個檔與 main 一致,12 個工作區(手機英文、桌機雙語)沒有程式錯誤。沒有輸入通行碼,真實病例畫面沒有測。
+- 病例多四欄(clinicalStates、functionalStatus、handoutPreference、foodPreference),目前全空;index.html 沒有載入衛教畫面。衛教內容、正式開放、Mode B 仍未核准。
+- 下一步:C8 落地後把衛教接進結帳視窗;SOL 與臨床安全審內容。
+
+## 2026-12-24 — 衛教存檔層同步 main 並實測往返(Claude;Ting「開始同步測試」;D41 只核准架構,併 main 要她另外同意)
+
+- 真瀏覽器、虛構病例、記憶體病例庫:`node scripts/validate-education-roundtrip.js` 25/25(要 PLAYWRIGHT_DIR、CHROMIUM_EXE,不在 CI)。走過編輯病例、新增 SOAP、結帳定稿、交接匯入、匯出、合併匯入、完整還原、換裝置重開。
+- 抓到兩個會掉資料的洞,已修:(1) 合併匯入時,備份裡「還沒填」的功能/語言/飲食會洗掉填過的 → `AcuTingClinicalStore.keepAnswered`;(2) 加欄位之前就開著的舊網頁一存檔,四欄整組消失 → 雲端已有值時,沒帶 `X-AcuTing-Case-Fields` 的寫入回 409(舊網頁本來就會備份並請她重新載入)。
+- 兩項都有 CI 測試(`test-education-data-layer` 13 條、`test-clinical-handler` H7);故意弄壞 5 處全部抓到。
+- 已知:帳本有內容之後,加欄位之前的舊備份不能合併匯入那位病人(會被擋下並說明),只能走完整還原。
+- 下一步:Ting 決定要不要併 main;還沒有任何畫面會寫這四欄。
+
+## 2026-12-24 — C11 Track 3:病人衛教 R4 畫面原型(Claude;SOL C11,Ting 轉交;隔離分支;D41 架構同日稍後核准)
+
+- 新檔 `js/patient-education-ui.js`(index.html 沒載入)、`prototypes/patient-education/`(預覽頁,虛構病例)。判定全部呼叫契約原檔,新增一支 `resolveRequirement()`。
+- 急症、當日就醫、沒問警訊:整塊衛教不出現。「不知道」一律印「還沒問」。未核准的內容、未審的語言印不出來並說原因。插圖只有 Mode A。
+- `node scripts/test-patient-education-ui.js` 154 條;故意弄壞 7 處全部抓到。瀏覽器 3 寬 × 2 語言 × 5 病例,橫向溢出 0、錯誤 0。
+- 已知未解:韓、日、俄文沒有審過的譯文;R4 模組沒有一個核准;病情摘要不在契約欄位裡,所以不印;用藥安全提醒沒有內容。
+- 下一步:SOL 審模組。
+
+# 2026-12-24 — apixaban、rivaroxaban 兩張藥卡拿掉已撤市的逆轉劑建議(Ting 核准)
+
+- Ting:「核准，兩張藥卡的修正上線」(決策佇列 T9 結案)。只改兩張卡 `warnings_*` 第 1 條,中英各一句,共 4 句;其他欄位 0 筆變動。
+- **原本**:危及生命的出血可考慮 andexanet alfa。**現在**:apixaban 寫藥效可持續至少 24 小時(現行 ELIQUIS 標籤);rivaroxaban 寫現行標籤指出沒有專用逆轉劑;兩張都註明 Andexxa 已不在美國販售、FDA 認為風險大於效益。
+- 出處:FDA 安全通告 2025-12-18 https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa ;DailyMed ELIQUIS v39(2026-12-07)、rivaroxaban v2(2026-09-07)。
+- 這兩份標籤從重查佇列結案(3 → 1,剩 carbamazepine,見 T10)。
+
+# 2026-12-24 — 重查 52 份 DailyMed 標籤:49 份結案,3 份留下;發現兩張抗凝血藥卡的逆轉劑建議已過時
+
+- 新工具 `scripts/check-dailymed-label-versions.js`(唯讀、要連網、不在 CI;`--self-test` 6 組):比官方版本歷史與上次查證日。結果 58 份:沒改版 39、有新版 16、同一天 3、查不到 0。
+- 有新版與同一天的 19 份,下載新舊兩版比安全章節與全文:16 份安全章節一字未改(改的是包裝、成分表、NDC 等);carbidopa/levodopa 只修錯字;**apixaban 刪掉 andexanet alfa 逆轉劑、carbamazepine 新增固定型藥疹**。
+- **rivaroxaban 標籤沒變,但卡片跟標籤相反**:標籤寫沒有專用逆轉劑,卡片寫 andexanet alfa 可用。兩張卡的修正已備在 `claude/andexanet-withdrawn-20261224`,等 Ting(決策佇列 T9)。
+- 清單的 `label_published_date` 原本 39 筆有 32 筆不在官方歷史裡(19 筆是 2023-01-01);重查的 49 份改成官方發布日並加 `spl_version`。
+- 重查佇列 52 → 3,棘輪 `source_freshness_overdue` 52 → 3。**這只代表標籤有沒有換版,不代表卡片內容已跟標籤核對過。** 卡片文字、病例、庫存 0 筆變動。
+## 2026-12-24 — 修 bug:病症卡「針灸範圍」說清楚來源(Claude;Ting「照這樣改，直接上線」)
+
+- **問題**:436 張有針灸範圍的卡,221 張沒印來源也沒說沒有;另有一批印著 NIDDK、CDC 等機構名,原文卻沒提針灸,容易讀成機構替針灸背書。
+- 151 張標「疾病資料，原文未提針灸」(直接印機構名 47、AcuTing 整理 104),原本的來源字樣都保留。逐頁打開核對;「未提」只指引用的那幾頁,不代表針灸無效。
+- 先前報 152 張,更正為 151:慢性攝護腺炎引用的 NIDDK,在「Prostatitis」頁把針灸列在輔助療法,所以不標。
+- 122 張把資料裡早就記著、畫面沒印的寫出來(臨床判斷 105、未找到可核實指引 4、搜尋摘要 3、有記來源 10;那 10 個逐一打開核對過,其中薄內膜只查到摘要)。99 張什麼都沒記,畫面印「未載明」。
+- 梅尼爾氏症卡備註補上 NIDCD 的結論:目前沒有證據顯示針灸或穴位按壓有效。
+- 針灸範圍、注意、共同照護、證據等級一個字都沒動(寫入腳本逐張比對)。
+- 新測試 `scripts/test-scope-source-render.js`(跑真的渲染、中英兩種模式、3 個負控),已進 CI。
+- 沒做:課件 15 張沒逐句核對;「guideline」只有一個字的 3 張、4 張沒有連結、膀胱結石的 NIDDK 網頁已不存在,都還沒處理。
+
+# 2026-12-24 — 6 支瀏覽器檢查以前直接跑會空轉;補執行器,並重驗今天上線的版本
+
+- **問題**:`validate-{condition-preview,language-render,preshift-return-ui,reader-resilience,study-preview,workspace-display}.js` 的內容只是一個函式,`node` 直接跑會 exit 0 但什麼都沒測,也不在 CI。
+- 新增 `scripts/run-browser-checks.js`:自己開空的埠、只服務本目錄的 `dist/`、逐支真的執行;任一支失敗或抓到 0 支都 exit 1(負控試過)。
+- **在 main `7d80efb3` 上重驗**:6 支通過(一支第一次因記憶體不足分頁當掉,單獨重跑通過);藥櫃實際操作、精簡門診流程在現在、跨年夜 20:00、2027-01-02 都通過。
+- 跨年檢查 90 支:通過(`validate-ui-freeze` 第一次因分支落後 main 沒過,跟上後重跑通過)。
+- 畫面程式、醫學資料、病例、庫存 0 筆變動。
 ## 2026-12-24 — D41 病人衛教架構核准(Ting「核准 D41」;只動文件)
 
 - Ting 看過衛教原型(虛構病人)後核准。DECISIONS、契約、交接檔、待裁清單同步改狀態;T2 從待裁清單移除。
