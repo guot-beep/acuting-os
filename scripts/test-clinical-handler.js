@@ -220,7 +220,7 @@ const LOCAL = "http://127.0.0.1:8797";
     ok("ping 200 → 裝上 D1 backend,state 帶 backend/email");
     assert.deepStrictEqual(S.load(), []);
     S.save([{ id: "case.a", patientCode: "P-1", soapNotes: [] }]);
-    assert.strictEqual(seenHeaders["X-AcuTing-Client"], "clinical-store"); assert.strictEqual(seenHeaders["If-Match"], "5");
+    assert.strictEqual(seenHeaders["X-AcuTing-Client"], "clinical-store"); assert.strictEqual(seenHeaders["If-Match"], "5"); assert.strictEqual(seenHeaders["X-AcuTing-Case-Fields"], "d41");
     assert.strictEqual(global.AcuTingClinicalBackend.state().revision, 6);
     ok("store.save() → PUT 帶 X-AcuTing-Client 與 If-Match,revision 跟著服務走");
     const st = global.AcuTingClinicalBackend.state();
@@ -239,6 +239,23 @@ const LOCAL = "http://127.0.0.1:8797";
     assert.strictEqual(global.AcuTingClinicalBackend.state().revision, revBefore);
     assert.strictEqual(global.AcuTingClinicalBackend.read(), "[]", "鏡像不得被更新成沒寫進去的內容");
     ok("寫入拿到 200 + 登入頁 HTML → 拋錯、鏡像與 revision 不變(不會把沒存到的當存到)");
+  }
+
+  console.log("\nH7 舊版網頁不能把衛教四欄洗掉");
+  {
+    const { handle, core } = mk(), P = "/__clinical/kv/" + KEY, NEW = { ...W, "x-acuting-case-fields": "d41" };
+    const put = async (headers, body) => call(handle, PROD, "PUT", P, { body: JSON.stringify(body), headers: { ...headers, "if-match": String(await core.revision()) } });
+    const blank = { id: "a", clinicalStates: [], functionalStatus: { fallRisk: "", thermalSensation: [] }, handoutPreference: { language: "" }, foodPreference: { rules: [] } };
+    assert.strictEqual((await put(W, [{ id: "a" }])).status, 200); assert.strictEqual((await put(W, [blank])).status, 200); assert.strictEqual((await put(W, [{ id: "a" }])).status, 200);
+    ok("還沒有人填過:舊版網頁照常存檔");
+    for (const f of [{ clinicalStates: [{ key: "k" }] }, { functionalStatus: { fallRisk: "unknown" } }, { functionalStatus: { thermalSensation: [{ site: "s" }] } }, { handoutPreference: { language: "en" } }, { foodPreference: { rules: ["halal"] } }]) {
+      const full = [{ ...blank, ...f }]; assert.strictEqual((await put(NEW, full)).status, 200);
+      const rev = await core.revision(), r = await put(W, [{ id: "a" }]);
+      assert.strictEqual(r.status, 409); assert.strictEqual(r.json.revision, rev); assert.strictEqual(await core.revision(), rev); assert.strictEqual(await core.get(KEY), JSON.stringify(full));
+    }
+    ok("任何一欄有值:沒帶標頭 → 409、零寫入");
+    assert.strictEqual((await put(NEW, [blank])).status, 200); assert.strictEqual((await call(handle, PROD, "PUT", "/__clinical/kv/acuting-preshift-v1", { body: "{}", headers: { ...W, "if-match": String(await core.revision()) } })).status, 200);
+    ok("新版網頁與其他鍵不受影響");
   }
 
   console.log("\nH6 log 不含值");

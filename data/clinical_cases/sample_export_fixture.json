@@ -376,7 +376,52 @@
         }
       ],
       "createdAt": "2026-01-05T09:00:00.000Z",
-      "updatedAt": "2026-01-05T09:40:00.000Z"
+      "updatedAt": "2026-01-05T09:40:00.000Z",
+      "clinicalStates": [
+        {
+          "key": "safety.pregnancy",
+          "state": "known_absent",
+          "asOf": "2026-01-05",
+          "visitId": "soap.fixture_synthetic_2.v1",
+          "source": "recorded",
+          "confirmedBy": "",
+          "reason": ""
+        },
+        {
+          "key": "safety.bleeding_tendency",
+          "state": "unknown",
+          "asOf": "2026-01-05",
+          "visitId": "soap.fixture_synthetic_2.v1",
+          "source": "recorded",
+          "confirmedBy": "",
+          "reason": ""
+        }
+      ],
+      "functionalStatus": {
+        "mobilitySupport": "assisted",
+        "visionFormat": "large_print",
+        "handDexterity": "unknown",
+        "fallRisk": "present",
+        "thermalSensation": [
+          {
+            "site": "foot_left",
+            "state": "impaired",
+            "asOf": "2026-01-05"
+          }
+        ]
+      },
+      "handoutPreference": {
+        "language": "bilingual",
+        "interpreterNeeded": "no"
+      },
+      "foodPreference": {
+        "rules": [
+          "vegetarian"
+        ],
+        "cuisines": [
+          "fixture_cuisine"
+        ]
+      }
     }
   ]
 }

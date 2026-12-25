@@ -51,6 +51,15 @@ eq("評估日缺", C.resolveClinicalState([e(K, "known_absent", "2026-01-01")], 
 const prof = { thermalSensation: [{ site: "shoulder", state: "intact" }, { site: "foot", state: "impaired" }] };
 eq("溫覺看部位", ["shoulder", "foot", "abdomen"].map((s) => C.resolveThermalSensation(prof, s)), ["intact", "impaired", "unknown"]);
 
+// --- requires 逐條判定(畫面只呼叫這一支)
+const req = (key, x = {}) => { const r = C.resolveRequirement(key, { evaluationDate: "2026-12-22", visitId: "v2", ...x }); return [r.state, r.blocks]; };
+eq("requires:沒問過就擋", req(K), ["unknown", true]);
+eq("requires:問過沒有才放行", req(K, { clinicalStates: [e(K, "known_absent", "2026-12-01")] }), ["known_absent", false]);
+eq("requires:溫覺只看那個部位", [req("functional.thermalSensation", { functionalStatus: prof, targetSite: "shoulder" }), req("functional.thermalSensation", { functionalStatus: prof, targetSite: "abdomen" })], [["intact", false], ["unknown", true]]);
+eq("requires:跌倒風險", ["", "unknown", "present", "absent"].map((v) => req("functional.fallRisk", { functionalStatus: { fallRisk: v } })), [["unknown", true], ["unknown", true], ["present", true], ["absent", false]]);
+eq("requires:行動要人扶也擋", req("functional.mobilitySupport", { functionalStatus: { mobilitySupport: "assisted" } }), ["assisted", true]);
+eq("requires:不認得的 key 擋", [req("functional.constructor")[1], req("lifestyle")[1]], [true, true]);
+
 // --- D39
 eq("只讀結構化連結", C.collectTriggers({ westernConditionLinks: ["cond.migraine", "偏頭痛"], tcmPatternSelections: [{ patternId: "pattern.a" }, { patternId: "pattern.b", source: "ai_learning" }],
   assessment: "cond.insomnia", learning: [{ id: "cond.gerd" }] }), { candidateIds: ["pattern.a", "cond.migraine"], requiresClinicianConfirmation: true });
