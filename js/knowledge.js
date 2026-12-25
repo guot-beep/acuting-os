@@ -4197,7 +4197,7 @@
     };
 
     /* 名稱歷史(D38 第 8 點):病名會改(PCOS → PMOS,Lancet 2026-05-12),代碼不改。
-       正本是 name_history;每一列都畫出狀態、日期與出處連結。沒有出處的列照畫,但標「⃠ 沒有來源」——
+       正本是 name_history;每一列都畫出狀態、日期與出處連結。沒有出處的列照畫,但標「⊘ 沒有來源」——
        不靜默丟掉(validate-name-history.js 本來就不准沒來源的列進庫,這裡是第二道)。 */
     const sourceLabel = (url) => {
       const m = String(url || "").match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/);
@@ -4206,7 +4206,7 @@
     };
     const sourceAnchor = (url) => (/^https?:\/\//.test(String(url || ""))
       ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceLabel(url))} ↗</a>`
-      : `<span class="k-muted">${esc(modeText("⃠ 沒有來源", "⃠ no source"))}</span>`);
+      : `<span class="k-muted">${esc(modeText("⊘ 沒有來源", "⊘ no source"))}</span>`);
     const nameHistoryBlock = (c) => {
       const rows = asList(c.name_history).filter((h) => h && h.name_en);
       if (!rows.length) return "";
